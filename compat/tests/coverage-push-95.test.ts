@@ -248,5 +248,16 @@ describe('coverage push — symbolic algebra (#1790)', () => {
     expect(String(core('z+z'))).toBe('z + z');
     const fracSimp = createCompatSimplify({ number: 'Fraction' });
     expect(String(fracSimp('2/4'))).toBe('1 / 2');
+
+    const scope = buildMathjsSymbolicAlgebraScope({ number: 'number' });
+    const parse = scope.parse as (expr: string) => unknown;
+    const simp = scope.simplify as (expr: unknown, rules?: unknown[]) => { toString: () => string };
+    const defaults = (simp as typeof simp & { rules?: unknown[] }).rules ?? [];
+    for (const rule of defaults.slice(0, 40)) {
+      simp(parse('x + y + x'), [rule]);
+    }
+    for (const expr of ['[1, 2+x]', '{a: 1+1}', '(-x)+y', 'A[1]']) {
+      simp(parse(expr));
+    }
   });
 });
