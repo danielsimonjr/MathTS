@@ -264,6 +264,10 @@ describe('mathjs symbolic port coverage (#1790)', () => {
       void mathjs;
     });
 
+    it('derivative wrapper remaps TypeError messages', () => {
+      expect(() => create(all).derivative('x')).toThrow(/Too few arguments/);
+    });
+
     it('rejects unsupported operators and bad arguments', () => {
       const { compat } = instances();
       const c12 = new compat.ConstantNode(12);
@@ -568,15 +572,21 @@ describe('mathjs symbolic port coverage (#1790)', () => {
     });
 
     it('per-config simplify uses dedicated scope', () => {
-      const math = create(all, { number: 'fraction' }) as MathInst;
+      const math = create(all, { number: 'Fraction' }) as MathInst;
       const ctx = adapterCtx(math);
-      const simp = createCompatSimplify({ number: 'fraction' }, ctx);
+      const simp = createCompatSimplify({ number: 'Fraction' }, ctx);
       expect(String(simp('1/3 + 1/3'))).toBe('2 / 3');
     });
 
     it('buildMathjsSymbolicAlgebraScope bigint mixed add', () => {
       const scope = buildMathjsSymbolicAlgebraScope({ number: 'bigint' });
-      expect(scope.add(1n, 2)).toBe(3);
+      const add = scope.add as (a: unknown, b: unknown) => unknown;
+      expect(add(1n, 2)).toBe(3);
+    });
+
+    it('simplifyCore wrapper drops trailing undefined', () => {
+      const core = createCompatSimplifyCore();
+      expect(String(core('x+0', undefined))).toBe('x');
     });
 
     it('createCompat wrappers match module simplify paths', () => {
