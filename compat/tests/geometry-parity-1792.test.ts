@@ -177,6 +177,52 @@ describe('geometry parity (#1792)', () => {
     ).toEqual([7, -4, 3]);
   });
 
+  it('intersect matrix stubs and validation branches', () => {
+    expect(
+      (
+        math.intersect(
+          math.matrix([[0], [0], [0]]),
+          [[10, 10, 0]],
+          [10, 0, 0],
+          math.matrix([0, 10, 0])
+        ) as { valueOf(): unknown }
+      ).valueOf()
+    ).toEqual([5, 5, 0]);
+    expect(
+      (
+        math.intersect(
+          math.matrix([[1], [0], [1]]),
+          math.matrix([4, -2, 2]),
+          math.matrix([[1, 1, 1, 6]])
+        ) as { valueOf(): unknown }
+      ).valueOf()
+    ).toEqual([7, -4, 3]);
+    expect(math.intersect([300, 90], [400, 97], [300, 130], [400, 125])).toEqual([
+      633.3333333333334, 113.33333333333334,
+    ]);
+    expect(() => math.intersect(['a', 0], [0, 0], [10, 0], [0, 10])).toThrow(TypeError);
+    expect(() => math.intersect([0, 0, 0], [1, 1, 0], [1, 0, 'x'], [0, 10, 0])).toThrow(TypeError);
+    expect(() => math.intersect([1, 0, 1], [4, -2, 2], [1, 1, 1])).toThrow(TypeError);
+    expect(() => math.intersect([0, 0], [10, 10], ['a', 0], [0, 10])).toThrow(TypeError);
+    expect(() => math.intersect([0, 0, 0], ['b', 1, 0], [1, 0, 0], [0, 10, 0])).toThrow(TypeError);
+    expect(() => math.intersect([0, 0, 0], [1, 1, 0], [1, 0, 0], [0, 1, 'c'])).toThrow(TypeError);
+    expect(() =>
+      math.distance(
+        { wrongkeyname: 2, english: 3, pointZ: 1 },
+        { x0: 1, y0: 1, z0: 2, a: 5, b: 0, c: 1 }
+      )
+    ).toThrow('Key names do not match');
+    expect(() =>
+      math.distance(
+        { pointX: 2, pointY: 3, pointZ: 1 },
+        { wrongkeyname: 1, y0: 1, z0: 2, a: 5, b: 0, c: 1 }
+      )
+    ).toThrow('Key names do not match');
+    expect(() =>
+      math.distance({ pointX: 'a', pointY: 'b' }, { xCoeffLine: 8, yCoeffLine: 1, constant: 3 })
+    ).toThrow(TypeError);
+  });
+
   it('intersect throws for argument count and types like mathjs', () => {
     expect(() => math.intersect([2, 0, 1], [1, 1, 6], [2, 0, 1], [1, 1, 6], [0, 8, 1])).toThrow(
       /Too many arguments/
@@ -213,6 +259,25 @@ describe('geometry parity (#1792)', () => {
     ).toEqual([5, 5, 0]);
     expect(math.intersect([0, 1], [0, 0], [1, 1], [1, 0])).toBeNull();
     expect(() => math.intersect([2, 0, 1], [1, 1, 6])).toThrow(/Too few arguments/);
+  });
+
+  it('distance and intersect with BigNumber config match mathjs', () => {
+    const bigmath = math.create({ number: 'BigNumber', precision: 32 });
+    const bn = bigmath.bignumber;
+    expect(bigmath.distance([bn(1), bn(2)], [bn(4), bn(6)]).toString()).toBe('5');
+    const cross2d = bigmath.intersect(
+      [bn(0), bn(0)],
+      [bn(10), bn(10)],
+      [bn(10), bn(0)],
+      [bn(0), bn(10)]
+    ) as { toString(): string }[];
+    expect(cross2d.map((x) => x.toString())).toEqual(['5', '5']);
+    const linePlane = bigmath.intersect(
+      [bn(1), bn(0), bn(1)],
+      [bn(4), bn(-2), bn(2)],
+      [bn(1), bn(1), bn(1), bn(6)]
+    ) as { toString(): string }[];
+    expect(linePlane.map((x) => x.toString())).toEqual(['7', '-4', '3']);
   });
 
   it('intersect supports fraction coordinates', () => {
