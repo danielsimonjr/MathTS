@@ -264,7 +264,7 @@ describe('geometry parity (#1792)', () => {
   it('distance and intersect with BigNumber config match mathjs', () => {
     const bigmath = math.create({ number: 'BigNumber', precision: 32 });
     const bn = bigmath.bignumber;
-    expect(bigmath.distance([bn(1), bn(2)], [bn(4), bn(6)]).toString()).toBe('5');
+    expect(String(bigmath.distance([bn(1), bn(2)], [bn(4), bn(6)]))).toBe('5');
     const cross2d = bigmath.intersect(
       [bn(0), bn(0)],
       [bn(10), bn(10)],

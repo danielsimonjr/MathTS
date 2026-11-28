@@ -171,7 +171,13 @@ describe('coverage push — geometry distance and intersect (#1792)', () => {
     expect(math.evaluate('distance([[0,2],[-2,0],[0,2]])')).toEqual([
       2.8284271247461903, 0, 2.8284271247461903,
     ]);
-    expect(math.evaluate('intersect([0, 0], [10, 10], [10, 0], [0, 10])')).toEqual([5, 5]);
+    expect(
+      (
+        math.evaluate('intersect([0, 0], [10, 10], [10, 0], [0, 10])') as {
+          valueOf(): unknown;
+        }
+      ).valueOf()
+    ).toEqual([5, 5]);
     expect(
       math.evaluate(
         'distance({pointX: 1, pointY: 4}, {lineOnePtX: 6, lineOnePtY: 3}, {lineTwoPtX: 2, lineTwoPtY: 8})'
