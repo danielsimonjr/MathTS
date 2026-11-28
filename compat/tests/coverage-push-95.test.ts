@@ -259,5 +259,10 @@ describe('coverage push — symbolic algebra (#1790)', () => {
     for (const expr of ['[1, 2+x]', '{a: 1+1}', '(-x)+y', 'A[1]']) {
       simp(parse(expr));
     }
+
+    buildMathjsSymbolicAlgebraScope({ number: 'Fraction' });
+    buildMathjsSymbolicAlgebraScope({ number: 'BigNumber' });
+    expect(String(scope.derivative('tan(x)', 'x'))).toBe('sec(x) ^ 2');
+    expect(String(scope.resolve('x+y+z', { x: 1, y: 2, z: 3 }))).toBe('1 + 2 + 3');
   });
 });
