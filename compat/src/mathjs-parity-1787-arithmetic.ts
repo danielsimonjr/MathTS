@@ -60,16 +60,6 @@ function decimalJsOtherOperand(value: unknown): string | number | unknown {
   if (isOwnBigNumber(value)) {
     return (value as { toString(): string }).toString();
   }
-  if (isBigNumberLike(value)) {
-    return value;
-  }
-  if (
-    typeof value === 'object' &&
-    value !== null &&
-    (value as { isBigNumber?: boolean }).isBigNumber === true
-  ) {
-    return (value as { toString(): string }).toString();
-  }
   return value;
 }
 
