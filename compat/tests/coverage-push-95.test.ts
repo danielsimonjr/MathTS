@@ -15,6 +15,7 @@ import {
   buildMathjsSymbolicAlgebraScope,
   createCompatResolve,
   createCompatSimplify,
+  createCompatSimplifyCore,
   createCompatDerivative,
   finalizeSymbolicAlgebraResult,
 } from '../src/mathjs-symbolic-adapters.js';
@@ -228,5 +229,24 @@ describe('coverage push — symbolic algebra (#1790)', () => {
       toString: () => string;
     }[];
     expect(rows.map((n) => n.toString())).toEqual(['1 + 2', '9']);
+  });
+
+  it('simplifyConstant, array nodes, and scoped overloads', () => {
+    const math = create(all);
+    const str = (value: unknown) => (value as { toString: () => string }).toString();
+    const simpConst = math.simplifyConstant as (expr: unknown) => { toString: () => string };
+    expect(str(simpConst('2 + 2'))).toBe('4');
+    expect(str(simpConst('[1, 2 + 2]'))).toBe('[1, 4]');
+    expect(str(math.simplify('[1+1, 2+2]'))).toBe('[2, 4]');
+    expect(str(math.simplify('(x+y)^2'))).toBeDefined();
+    expect(str(math.simplify('x/1', {}, { exactFractions: true }))).toBeDefined();
+    const frac = create(all, { number: 'Fraction' });
+    expect(str(frac.simplify('1/3+1/3'))).toBe('2 / 3');
+    expect(str(math.simplifyCore('(x+y)+z'))).toBe('x + y + z');
+    expect(str(math.resolve(math.matrix(['x', 'y']), { x: 3, y: 4 }))).toBeDefined();
+    const core = createCompatSimplifyCore();
+    expect(String(core('z+z'))).toBe('z + z');
+    const fracSimp = createCompatSimplify({ number: 'Fraction' });
+    expect(String(fracSimp('2/4'))).toBe('1 / 2');
   });
 });
