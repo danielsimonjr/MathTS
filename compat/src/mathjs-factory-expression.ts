@@ -498,10 +498,8 @@ export function compileParsedFactoryNode(
     (factoryNode.isAssignmentNode === true || factoryNode.type === 'AssignmentNode') &&
     factoryNode.value !== undefined
   ) {
-    const evalValue = factoryNode.value._compile.call(factoryNode.value, math, {});
     const runAssign = evalFn;
     evalFn = (scope, args, context) => {
-      const returnedValue = snapshotAssignmentValue(evalValue(scope, args, context));
       const valueNode = factoryNode.value;
       let savedRhs: unknown;
       let rhsName: string | undefined;
@@ -513,11 +511,11 @@ export function compileParsedFactoryNode(
         rhsName = valueNode.name;
         savedRhs = snapshotAssignmentValue(scope.get(rhsName));
       }
-      runAssign(scope, args, context);
+      const assignmentResult = runAssign(scope, args, context);
       if (rhsName !== undefined) {
         scope.set(rhsName, savedRhs);
       }
-      return returnedValue;
+      return assignmentResult;
     };
   }
   const unitCtor = ctx.unitCtor as UnitConstructor | undefined;

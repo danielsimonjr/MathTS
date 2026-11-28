@@ -18,7 +18,6 @@ import { isFraction as isCoreFraction } from '@danielsimonjr/mathts-core';
 import type { mathTyped } from '@danielsimonjr/mathts-core';
 import { deepMap, isIndex, isMatrix, isUnit } from '@danielsimonjr/mathts-core/internal';
 import { isComplex } from '@danielsimonjr/mathts-core';
-import { isCompatFactory } from './create-factory-validation.js';
 import { createCompatParserApi, installParserHasInstance } from './compat-parser-api.js';
 import { newOperatorGuard } from './constructors-without-new.js';
 import { createHelpClass } from '@danielsimonjr/mathts-expression';
@@ -220,36 +219,6 @@ function scrubDenylist(scope: Record<string, unknown>): void {
   }
 }
 
-/** mathjs defers evaluator rebuild until plain values are imported; lazy factories stay unread (#1575 G20 D5). */
-function importRequiresEvaluatorRebind(functions: unknown): boolean {
-  if (functions === null || typeof functions !== 'object') return false;
-  const queue: unknown[] = Array.isArray(functions) ? [...functions] : [functions];
-  while (queue.length > 0) {
-    const current = queue.pop();
-    if (current === null || typeof current !== 'object') {
-      if (!isCompatFactory(current)) return true;
-      continue;
-    }
-    if (Array.isArray(current)) {
-      queue.push(...current);
-      continue;
-    }
-    for (const key of Object.keys(current)) {
-      const desc = Object.getOwnPropertyDescriptor(current, key);
-      if (desc === undefined) continue;
-      if ('value' in desc) {
-        const value = desc.value;
-        if (value !== null && typeof value === 'object' && !isCompatFactory(value)) {
-          queue.push(value);
-        } else if (!isCompatFactory(value)) {
-          return true;
-        }
-      }
-    }
-  }
-  return false;
-}
-
 /**
  * Attach mathjs `import` / `typed` / `compile`, rebind evaluate to merged import
  * scope, and keep sandbox denylist intact.
@@ -421,6 +390,8 @@ export function wireMathjsInstanceApi(
   );
 
   let evaluator: InstanceEvaluator;
+  /** Wired `evaluate` that `import` must not replace (#1549 safe-policy opt-in). */
+  let wiredEvaluate: CompatEvaluate | undefined;
   const expressionApi: CompatExpressionApi = {
     evaluate() {
       throw new Error('compat expression API not wired yet');
@@ -964,9 +935,8 @@ export function wireMathjsInstanceApi(
       if (arguments.length === 0) {
         throw tooFewArgumentsError('evaluate', 0);
       }
-      const effectiveArgc = arguments.length === 3 && options === undefined ? 2 : arguments.length;
-      if (effectiveArgc > 2) {
-        throw tooManyArgumentsError('evaluate', 2, arguments.length);
+      if (arguments.length > 3) {
+        throw tooManyArgumentsError('evaluate', 3, arguments.length);
       }
       const opts = policyOptions(options);
       if (typeof expression === 'boolean') {
@@ -1060,6 +1030,7 @@ export function wireMathjsInstanceApi(
     expressionApi.parser = (options) => new ParserClass(options);
     rebindInstanceHelp();
     rebuildFactoryCompileMath();
+    wiredEvaluate = instance.evaluate as CompatEvaluate;
     return evaluator;
   }
 
@@ -1074,11 +1045,12 @@ export function wireMathjsInstanceApi(
       );
     }
     internalImport(functions, options);
+    if (wiredEvaluate !== undefined) {
+      instance.evaluate = wiredEvaluate;
+    }
     scrubDenylist(expressionLayers.mathWithTransform);
     syncEvaluateScopeOverrides();
-    if (importRequiresEvaluatorRebind(functions)) {
-      rebindEvaluator();
-    }
+    rebuildFactoryCompileMath();
   }
 
   // The parser of the functions package evaluates in the module scope. The instance
