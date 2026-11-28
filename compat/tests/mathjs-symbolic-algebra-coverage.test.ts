@@ -6,6 +6,7 @@ import {
   createCompatResolve,
   createCompatSimplify,
   createCompatSimplifyCore,
+  finalizeSymbolicAlgebraResult,
   type SymbolicAlgebraContext,
 } from '../src/mathjs-symbolic-adapters.js';
 import { typeOf } from '../src/mathjs-symbolic-algebra/mathjs-is.js';
@@ -524,6 +525,56 @@ describe('mathjs symbolic port coverage (#1790)', () => {
         compat.simplify(compat.parse('x+x'), rules, {}, { exactFractions: true })
       ).not.toThrow();
     });
+
+    it('simplify overloads: plain-object scope, false scope, and bad rule syntax', () => {
+      const { compat, mathjs } = instances();
+      expect(simplifyString(compat, 'x+y', { x: 2, y: 3 })).toBe(
+        simplifyString(mathjs, 'x+y', { x: 2, y: 3 })
+      );
+      const rules =
+        (compat.simplify as typeof compat.simplify & { rules?: unknown[] }).rules?.slice(0, 5) ??
+        [];
+      expect(
+        (
+          compat.simplify(
+            compat.parse('x+x+y'),
+            rules,
+            { y: 0 },
+            { exactFractions: true }
+          ) as ToStringNode
+        ).toString()
+      ).toBe(
+        (
+          mathjs.simplify(
+            mathjs.parse('x+x+y'),
+            rules,
+            { y: 0 },
+            { exactFractions: true }
+          ) as ToStringNode
+        ).toString()
+      );
+      const scope = buildMathjsSymbolicAlgebraScope({ number: 'number' });
+      const parse = scope.parse as (expr: string) => { toString: () => string };
+      const simp = scope.simplify as (
+        expr: unknown,
+        rules?: unknown[]
+      ) => { toString: () => string };
+      expect(() => simp(parse('x'), [{ s: 'not-a-rule' }])).toThrow(/Could not parse rule/);
+      const defaults = (simp as typeof simp & { rules?: unknown[] }).rules?.slice(0, 20) ?? [];
+      expect(simp(parse('p*q*r*s'), defaults).toString()).toBeDefined();
+      expect(simp(parse('p-q-r'), defaults).toString()).toBeDefined();
+    });
+
+    it('simplify rule objects with evaluate metadata', () => {
+      const scope = buildMathjsSymbolicAlgebraScope({ number: 'number' });
+      const parse = scope.parse as (expr: string) => unknown;
+      const simp = scope.simplify as (
+        expr: unknown,
+        rules?: unknown[]
+      ) => { toString: () => string };
+      const rule = { l: 'n1+n2', r: 'n2+n1', evaluate: 'n1+n2' };
+      expect(simp(parse('x+y'), [rule]).toString()).toBeDefined();
+    });
   });
 
   describe('resolve vs mathjs', () => {
@@ -650,6 +701,51 @@ describe('mathjs symbolic port coverage (#1790)', () => {
       const tree = bigmath.matrix([bigmath.parse('1+1'), bigmath.parse('2+2')]);
       patchSymbolicAlgebraEvaluateCoercion(tree, ctor);
       expect(bigmath.parse('1').toString()).toBe('1');
+    });
+
+    it('finalizeSymbolicAlgebraResult tolerates evaluate errors in BigNumber scope', () => {
+      const math = create(all, { number: 'BigNumber' }) as MathInst;
+      const broken = {
+        ...math,
+        evaluate: () => {
+          throw new Error('no sample');
+        },
+      } as unknown as MathInst;
+      const node = math.parse('1+1');
+      expect(
+        finalizeSymbolicAlgebraResult(node, {
+          mathScope: broken as unknown as Record<string, unknown>,
+          Unit: math.Unit,
+        })
+      ).toBeDefined();
+    });
+
+    it('resolve adapter reparses matrix and vector children', () => {
+      const math = create(all) as MathInst;
+      const ctx = adapterCtx(math);
+      const res = createCompatResolve(ctx);
+      const nested = [math.parse('x+y'), math.parse('z')];
+      const out = res(nested, { x: 1, y: 2, z: 3 }) as ToStringNode[];
+      expect(out.map((n) => n.toString())).toEqual(['1 + 2', '3']);
+      const grid = res([['x+y', 'z']], { x: 1, y: 2, z: 3 }) as ToStringNode[][];
+      expect(grid[0].map((n) => n.toString())).toEqual(['1 + 2', '3']);
+    });
+
+    it('simplify bigint scope enrichment and mixed add', () => {
+      const math = create(all, { number: 'bigint' }) as MathInst;
+      const ctx = adapterCtx(math);
+      const simp = createCompatSimplify({ number: 'bigint' }, ctx);
+      expect(String(simp('x+0', { x: 1n }))).toBe('1');
+      const scope = buildMathjsSymbolicAlgebraScope({ number: 'bigint' });
+      expect((scope.add as (a: unknown, b: unknown) => unknown)(1n, 2)).toBe(3);
+      const rawScope = { x: 1n };
+      expect(String(simp('x', rawScope))).toBe('1');
+    });
+
+    it('derivative remap includes node-type hint on bad input', () => {
+      const deriv = createCompatDerivative();
+      expect(() => deriv(12, 'x')).toThrow(/expected: Node or string/);
+      expect(() => create(all).derivative('x', 12)).toThrow(/SymbolNode/);
     });
   });
 });

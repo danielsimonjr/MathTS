@@ -13,8 +13,10 @@ import { setCompatSparseBignumberFactory } from '../src/compat-sparse-matrix.js'
 import { compareMathjsFractionSign } from '../src/mathjs-parity-g06.js';
 import {
   buildMathjsSymbolicAlgebraScope,
+  createCompatResolve,
   createCompatSimplify,
   createCompatDerivative,
+  finalizeSymbolicAlgebraResult,
 } from '../src/mathjs-symbolic-adapters.js';
 import { patchSymbolicAlgebraEvaluateCoercion } from '../src/bignumber.js';
 
@@ -206,5 +208,25 @@ describe('coverage push — symbolic algebra (#1790)', () => {
     expect((createCompatDerivative()('x^3', 'x') as { toString: () => string }).toString()).toBe(
       '3 * x ^ 2'
     );
+
+    const brokenEvaluate = {
+      ...math,
+      evaluate: () => {
+        throw new Error('no sample');
+      },
+    };
+    finalizeSymbolicAlgebraResult(math.parse('2+2'), {
+      mathScope: brokenEvaluate as unknown as Record<string, unknown>,
+      Unit: math.Unit,
+    });
+
+    const res = createCompatResolve(() => ({
+      mathScope: math as unknown as Record<string, unknown>,
+      Unit: math.Unit,
+    }));
+    const rows = res([math.parse('x+y'), 'z'], { x: 1, y: 2, z: 9 }) as {
+      toString: () => string;
+    }[];
+    expect(rows.map((n) => n.toString())).toEqual(['1 + 2', '9']);
   });
 });
