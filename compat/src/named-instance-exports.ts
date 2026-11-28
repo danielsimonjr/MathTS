@@ -23,10 +23,7 @@ import {
   type PhysicsEvaluateOptions,
 } from '@danielsimonjr/mathts-functions';
 import { createChain } from './chain-create.js';
-import {
-  createZetaFactorial,
-  createZetaSmallerEq,
-} from './mathjs-parity-1787-arithmetic.js';
+import { createZetaFactorial, createZetaSmallerEq } from './mathjs-parity-1787-arithmetic.js';
 import { installParserHasInstance } from './compat-parser-api.js';
 import type { BoundInstanceConfig, CompatCreate, CompatFactoryInput } from './compat-types.js';
 import {
