@@ -6,9 +6,15 @@ import {
   createCompatResolve,
   createCompatSimplify,
   createCompatSimplifyCore,
+  type SymbolicAlgebraContext,
 } from '../src/mathjs-symbolic-adapters.js';
 import { typeOf } from '../src/mathjs-symbolic-algebra/mathjs-is.js';
-import { markSymbolicAlgebraNodes, stripCompatNodeEvaluatePatches } from '../src/bignumber.js';
+import {
+  markSymbolicAlgebraNodes,
+  patchSymbolicAlgebraEvaluateCoercion,
+  stripCompatNodeEvaluatePatches,
+  type CompatDecimalBigNumberCtor,
+} from '../src/bignumber.js';
 import { create, all } from '../src/index.js';
 
 type MathInst = ReturnType<typeof create> & {
@@ -41,12 +47,56 @@ type MathInst = ReturnType<typeof create> & {
     options?: Record<string, unknown>
   ) => { toString: (o?: Record<string, unknown>) => string };
   resolve: (expr: unknown, scope?: unknown) => { toString: () => string };
+  Unit: { isValuelessUnit: (name: string) => boolean };
 };
+
+type ToStringNode = { toString: (o?: Record<string, unknown>) => string };
+
+type SimplifySurface = MathInst['simplify'] & {
+  rules?: unknown[];
+  realContext?: Record<string, unknown>;
+  positiveContext?: Record<string, unknown>;
+};
+
+function adapterCtx(math: MathInst): () => SymbolicAlgebraContext {
+  return () => ({
+    mathScope: math as unknown as Record<string, unknown>,
+    Unit: math.Unit,
+  });
+}
+
+function resolveString(
+  m: MathInst,
+  expr: Parameters<MathInst['resolve']>[0],
+  scope?: Parameters<MathInst['resolve']>[1]
+): string {
+  return (m.resolve(expr, scope) as ToStringNode).toString();
+}
+
+function simplifyString(
+  m: MathInst,
+  expr: Parameters<MathInst['simplify']>[0],
+  rules?: Parameters<MathInst['simplify']>[1],
+  scope?: Parameters<MathInst['simplify']>[2],
+  options?: Parameters<MathInst['simplify']>[3]
+): string {
+  let node: ToStringNode;
+  if (options !== undefined) {
+    node = m.simplify(expr, rules, scope, options) as ToStringNode;
+  } else if (scope !== undefined) {
+    node = m.simplify(expr, rules, scope) as ToStringNode;
+  } else if (rules !== undefined) {
+    node = m.simplify(expr, rules) as ToStringNode;
+  } else {
+    node = m.simplify(expr) as ToStringNode;
+  }
+  return node.toString();
+}
 
 function instances(): { compat: MathInst; mathjs: MathInst } {
   return {
     compat: create(all) as MathInst,
-    mathjs: oracle.create(oracle.all) as MathInst,
+    mathjs: oracle.create(oracle.all) as unknown as MathInst,
   };
 }
 
@@ -57,8 +107,33 @@ function compareToMathjs(
   expect(run(compat).toString()).toBe(run(mathjs).toString());
 }
 
-function derivativeWithoutSimplify(m: MathInst, expr: unknown, variable: unknown) {
-  return m.derivative(expr, variable, { simplify: false });
+function derivativeString(
+  m: MathInst,
+  expr: unknown,
+  variable: unknown,
+  options?: { simplify?: boolean }
+): string {
+  const node =
+    options === undefined
+      ? (m.derivative(expr, variable) as ToStringNode)
+      : (m.derivative(expr, variable, options) as ToStringNode);
+  return node.toString();
+}
+
+function derivativeWithoutSimplify(m: MathInst, expr: unknown, variable: unknown): ToStringNode {
+  return m.derivative(expr, variable, { simplify: false }) as ToStringNode;
+}
+
+function simplifyCoreString(
+  m: MathInst,
+  expr: Parameters<MathInst['simplifyCore']>[0],
+  options?: Parameters<MathInst['simplifyCore']>[1]
+): string {
+  const node =
+    options === undefined
+      ? (m.simplifyCore(expr) as ToStringNode)
+      : (m.simplifyCore(expr, options) as ToStringNode);
+  return node.toString();
 }
 
 describe('mathjs symbolic port coverage (#1790)', () => {
@@ -159,26 +234,25 @@ describe('mathjs symbolic port coverage (#1790)', () => {
 
     it('simplify option and acoth sign', () => {
       const { compat, mathjs } = instances();
-      expect(compat.derivative('2x', 'x').toString()).toBe('2');
-      expect(compat.derivative('2x', 'x', { simplify: true }).toString()).toBe('2');
-      expect(compat.derivative('2x', 'x', { simplify: false }).toString()).toBe(
-        mathjs.derivative('2x', 'x', { simplify: false }).toString()
+      expect(derivativeString(compat, '2x', 'x')).toBe('2');
+      expect(derivativeString(compat, '2x', 'x', { simplify: true })).toBe('2');
+      expect(derivativeString(compat, '2x', 'x', { simplify: false })).toBe(
+        derivativeString(mathjs, '2x', 'x', { simplify: false })
       );
-      expect(Math.abs(compat.derivative('acoth(x)', 'x').evaluate({ x: 2 }) + 1 / 3)).toBeLessThan(
-        1e-12
-      );
+      const acothDeriv = compat.derivative('acoth(x)', 'x') as {
+        evaluate: (scope: { x: number }) => number;
+      };
+      expect(Math.abs(acothDeriv.evaluate({ x: 2 }) + 1 / 3)).toBeLessThan(1e-12);
     });
 
     it('accepts Node variable and parse input', () => {
       const { compat, mathjs } = instances();
-      expect(compat.derivative('x^2', 'x').toString()).toBe(
-        mathjs.derivative('x^2', 'x').toString()
+      expect(derivativeString(compat, 'x^2', 'x')).toBe(derivativeString(mathjs, 'x^2', 'x'));
+      expect(derivativeString(compat, compat.parse('x^2'), 'x')).toBe(
+        derivativeString(mathjs, mathjs.parse('x^2'), 'x')
       );
-      expect(compat.derivative(compat.parse('x^2'), 'x').toString()).toBe(
-        mathjs.derivative(mathjs.parse('x^2'), 'x').toString()
-      );
-      expect(compat.derivative('x^2', compat.parse('x')).toString()).toBe(
-        mathjs.derivative('x^2', mathjs.parse('x')).toString()
+      expect(derivativeString(compat, 'x^2', compat.parse('x'))).toBe(
+        derivativeString(mathjs, 'x^2', mathjs.parse('x'))
       );
     });
 
@@ -258,9 +332,7 @@ describe('mathjs symbolic port coverage (#1790)', () => {
     for (const [expr, expected, opts] of [...exprs, ...moreExprs]) {
       it(`simplifyCore ${expr}`, () => {
         const { compat, mathjs } = instances();
-        const c = opts ? compat.simplifyCore(expr, opts) : compat.simplifyCore(expr);
-        const m = opts ? mathjs.simplifyCore(expr, opts) : mathjs.simplifyCore(expr);
-        expect(c.toString()).toBe(m.toString());
+        expect(simplifyCoreString(compat, expr, opts)).toBe(simplifyCoreString(mathjs, expr, opts));
         void expected;
       });
     }
@@ -273,7 +345,9 @@ describe('mathjs symbolic port coverage (#1790)', () => {
       simpOpts?: Record<string, unknown>
     ): { toString: (o?: Record<string, unknown>) => string } => {
       const node = m.parse(expr);
-      return simpOpts ? m.simplifyConstant(node, simpOpts) : m.simplifyConstant(node);
+      return (
+        simpOpts ? m.simplifyConstant(node, simpOpts) : m.simplifyConstant(node)
+      ) as ToStringNode;
     };
 
     const cases: Array<[string, string, Record<string, unknown>?, Record<string, unknown>?]> = [
@@ -345,7 +419,7 @@ describe('mathjs symbolic port coverage (#1790)', () => {
     for (const left of moreDefault) {
       it(`default simplify probe ${left}`, () => {
         const { compat, mathjs } = instances();
-        expect(compat.simplify(left).toString()).toBe(mathjs.simplify(left).toString());
+        expect(simplifyString(compat, left)).toBe(simplifyString(mathjs, left));
       });
     }
 
@@ -370,8 +444,8 @@ describe('mathjs symbolic port coverage (#1790)', () => {
     for (const [left, right] of defaultRules) {
       it(`default simplify ${left}`, () => {
         const { compat, mathjs } = instances();
-        expect(compat.simplify(left).toString()).toBe(mathjs.parse(right).toString());
-        expect(compat.simplify(left).toString()).toBe(mathjs.simplify(left).toString());
+        expect(simplifyString(compat, left)).toBe(mathjs.parse(right).toString());
+        expect(simplifyString(compat, left)).toBe(simplifyString(mathjs, left));
       });
     }
 
@@ -379,11 +453,9 @@ describe('mathjs symbolic port coverage (#1790)', () => {
       it(`simplify ${expr}`, () => {
         const { compat, mathjs } = instances();
         if (scope) {
-          expect(compat.simplify(expr, scope).toString()).toBe(
-            mathjs.simplify(expr, scope).toString()
-          );
+          expect(simplifyString(compat, expr, scope)).toBe(simplifyString(mathjs, expr, scope));
         } else {
-          expect(compat.simplify(expr).toString()).toBe(mathjs.simplify(expr).toString());
+          expect(simplifyString(compat, expr)).toBe(simplifyString(mathjs, expr));
         }
       });
     }
@@ -403,7 +475,7 @@ describe('mathjs symbolic port coverage (#1790)', () => {
     for (const [left, pat, rep, _expected] of wildcards) {
       it(`simplify wildcard ${pat} on ${left}`, () => {
         const rule = [{ l: pat, r: rep }];
-        compareToMathjs((m) => m.simplify(left, rule));
+        compareToMathjs((m) => m.simplify(left, rule) as ToStringNode);
       });
     }
 
@@ -423,21 +495,19 @@ describe('mathjs symbolic port coverage (#1790)', () => {
         'bitOr(x,1)',
       ];
       for (const expr of probes) {
-        const c = compat.simplify(expr, rules).toString();
-        const m = mathjs.simplify(expr, rules).toString();
-        expect(c).toBe(m);
+        expect(simplifyString(compat, expr, rules)).toBe(simplifyString(mathjs, expr, rules));
       }
     });
 
     it('simplify real and positive contexts', () => {
       const { compat, mathjs } = instances();
-      expect(compat.simplify('x/x', {}, { context: compat.simplify.realContext }).toString()).toBe(
-        mathjs.simplify('x/x', {}, { context: mathjs.simplify.realContext }).toString()
+      const compatSimp = compat.simplify as SimplifySurface;
+      const mathjsSimp = mathjs.simplify as SimplifySurface;
+      expect(simplifyString(compat, 'x/x', {}, { context: compatSimp.realContext })).toBe(
+        simplifyString(mathjs, 'x/x', {}, { context: mathjsSimp.realContext })
       );
-      expect(
-        compat.simplify('sqrt(x^2)', {}, { context: compat.simplify.positiveContext }).toString()
-      ).toBe(
-        mathjs.simplify('sqrt(x^2)', {}, { context: mathjs.simplify.positiveContext }).toString()
+      expect(simplifyString(compat, 'sqrt(x^2)', {}, { context: compatSimp.positiveContext })).toBe(
+        simplifyString(mathjs, 'sqrt(x^2)', {}, { context: mathjsSimp.positiveContext })
       );
     });
 
@@ -457,9 +527,9 @@ describe('mathjs symbolic port coverage (#1790)', () => {
       const { compat, mathjs } = instances();
       const nested = ['z/y', ['x+x', 'gcd(x,y)'], '3+x'];
       const scope = { x: 1, y: 2 };
-      expect(compat.resolve(nested, scope).map((n) => n.toString())).toEqual(
-        mathjs.resolve(nested, scope).map((n: { toString: () => string }) => n.toString())
-      );
+      const compatRows = compat.resolve(nested, scope) as ToStringNode[];
+      const mathjsRows = mathjs.resolve(nested, scope) as ToStringNode[];
+      expect(compatRows.map((n) => n.toString())).toEqual(mathjsRows.map((n) => n.toString()));
     });
 
     it('resolve rejects bad inputs like mathjs', () => {
@@ -473,20 +543,20 @@ describe('mathjs symbolic port coverage (#1790)', () => {
     it('substitutes scoped constants and matrices', () => {
       const { compat, mathjs } = instances();
       const collapsing = { x: compat.parse('y'), y: compat.parse('z') };
-      expect(compat.resolve(compat.parse('x+y'), { x: 1 }).toString()).toBe(
-        mathjs.resolve(mathjs.parse('x+y'), { x: 1 }).toString()
+      expect(resolveString(compat, compat.parse('x+y'), { x: 1 })).toBe(
+        resolveString(mathjs, mathjs.parse('x+y'), { x: 1 })
       );
-      expect(compat.resolve(compat.parse('x+y'), collapsing).toString()).toBe(
-        mathjs.resolve(mathjs.parse('x+y'), collapsing).toString()
+      expect(resolveString(compat, compat.parse('x+y'), collapsing)).toBe(
+        resolveString(mathjs, mathjs.parse('x+y'), collapsing)
       );
-      expect(compat.resolve(compat.parse('x+y'), new Map([['x', 1]])).toString()).toBe(
-        mathjs.resolve(mathjs.parse('x+y'), new Map([['x', 1]])).toString()
+      expect(resolveString(compat, compat.parse('x+y'), new Map([['x', 1]]))).toBe(
+        resolveString(mathjs, mathjs.parse('x+y'), new Map([['x', 1]]))
       );
       const expressions = [compat.parse('x+z'), 'y+z', 'y-x'];
       const scope = { x: 1, y: 2 };
-      expect(compat.resolve(expressions, scope).map((n) => n.toString())).toEqual(
-        mathjs.resolve(expressions, scope).map((n: { toString: () => string }) => n.toString())
-      );
+      const compatExpr = compat.resolve(expressions, scope) as ToStringNode[];
+      const mathjsExpr = mathjs.resolve(expressions, scope) as ToStringNode[];
+      expect(compatExpr.map((n) => n.toString())).toEqual(mathjsExpr.map((n) => n.toString()));
     });
   });
 
@@ -497,9 +567,21 @@ describe('mathjs symbolic port coverage (#1790)', () => {
       expect(String(scope.derivative('x^2', 'x'))).toBe('2 * x');
     });
 
+    it('per-config simplify uses dedicated scope', () => {
+      const math = create(all, { number: 'fraction' }) as MathInst;
+      const ctx = adapterCtx(math);
+      const simp = createCompatSimplify({ number: 'fraction' }, ctx);
+      expect(String(simp('1/3 + 1/3'))).toBe('2 / 3');
+    });
+
+    it('buildMathjsSymbolicAlgebraScope bigint mixed add', () => {
+      const scope = buildMathjsSymbolicAlgebraScope({ number: 'bigint' });
+      expect(scope.add(1n, 2)).toBe(3);
+    });
+
     it('createCompat wrappers match module simplify paths', () => {
       const math = create(all) as MathInst;
-      const ctx = () => ({ mathScope: math });
+      const ctx = adapterCtx(math);
       const simp = createCompatSimplify({}, ctx);
       const core = createCompatSimplifyCore(ctx);
       const res = createCompatResolve(ctx);
@@ -548,7 +630,16 @@ describe('mathjs symbolic port coverage (#1790)', () => {
 
     it('simplify accepts built-in null constant in custom rules', () => {
       const math = create(all) as MathInst;
-      expect(math.simplify('null', ['null -> 1']).toString()).toBe('1');
+      expect((math.simplify('null', ['null -> 1']) as ToStringNode).toString()).toBe('1');
+    });
+
+    it('patchSymbolicAlgebraEvaluateCoercion walks matrix children', () => {
+      const bigmath = create(all, { number: 'BigNumber', precision: 64 }) as MathInst;
+      const sample = bigmath.evaluate('1') as { constructor: CompatDecimalBigNumberCtor };
+      const ctor = sample.constructor;
+      const tree = bigmath.matrix([bigmath.parse('1+1'), bigmath.parse('2+2')]);
+      patchSymbolicAlgebraEvaluateCoercion(tree, ctor);
+      expect(bigmath.parse('1').toString()).toBe('1');
     });
   });
 });

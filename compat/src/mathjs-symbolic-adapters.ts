@@ -200,10 +200,20 @@ function resolveSymbolicCtx(ctx?: SymbolicContextSource): SymbolicAlgebraContext
   return typeof ctx === 'function' ? ctx() : ctx;
 }
 
+function dropTrailingUndefined(args: unknown[]): unknown[] {
+  if (args.length > 1 && args[args.length - 1] === undefined) {
+    return args.slice(0, -1);
+  }
+  return args;
+}
+
 /** Create a compat `simplifyCore` matching mathjs 15.3.0. */
 export function createCompatSimplifyCore(ctx?: SymbolicContextSource): SymbolicFn {
   return (...args: unknown[]) =>
-    finalizeSymbolicAlgebraResult(moduleScope.simplifyCore(...args), resolveSymbolicCtx(ctx));
+    finalizeSymbolicAlgebraResult(
+      moduleScope.simplifyCore(...dropTrailingUndefined(args)),
+      resolveSymbolicCtx(ctx)
+    );
 }
 
 function matrixChildList(matrixValue: object): unknown[] | undefined {
