@@ -187,9 +187,7 @@ export const createMathjsSimplify = /* #__PURE__ */ factory(
         convert: createMap,
       });
     } catch (e) {
-      if (!e?.message?.includes('already a conversion')) {
-        throw e;
-      }
+      if (!String(e?.message ?? '').includes('already a conversion')) throw e;
     }
     const simplify = typed('simplify', {
       Node: _simplify,
@@ -205,18 +203,6 @@ export const createMathjsSimplify = /* #__PURE__ */ factory(
       'Node, Array, Object, Object': (expr, rules, scope, options) =>
         _simplify(expr, rules, asSimplifyScope(scope), options),
     });
-    try {
-      typed.removeConversion({
-        from: 'Object',
-        to: 'Map',
-        convert: createMap,
-      });
-    } catch (e) {
-      if (!e?.message?.includes('conversion not found')) {
-        throw e;
-      }
-    }
-
     simplify.defaultContext = defaultContext;
     simplify.realContext = realContext;
     simplify.positiveContext = positiveContext;
