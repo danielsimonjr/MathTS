@@ -28,6 +28,15 @@ describe('trig branch cuts (#1789)', () => {
     expect(z.im).toBe(Infinity);
   });
 
+  it('cot(complex(0, ±1e-16)) keeps the complex.js infinity sign', () => {
+    const pos = math.cot(math.complex(0, 1e-16)) as Complex;
+    const neg = math.cot(math.complex(0, -1e-16)) as Complex;
+    expect(Number.isNaN(pos.re)).toBe(true);
+    expect(pos.im).toBe(Infinity);
+    expect(Number.isNaN(neg.re)).toBe(true);
+    expect(neg.im).toBe(-Infinity);
+  });
+
   it('acsc(complex 0) matches mathjs branch cut', () => {
     const z = math.acsc(math.complex(0, 0)) as Complex;
     expect(z.re).toBeCloseTo(pi / 2);

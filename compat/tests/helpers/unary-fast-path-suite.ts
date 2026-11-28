@@ -29,7 +29,9 @@ export async function registerUnaryFastPathSuite(
       it(`${key} still reaches the typed function for a non-number argument`, () => {
         const mt = create(all);
         const f = (mt as unknown as Record<string, (x: unknown) => unknown>)[key];
-        f(mt.complex(0.5, 0.25));
+        // `atan` of one Complex uses the complex.js sheet and does not call typed.
+        const arg = key === 'atan' ? true : mt.complex(0.5, 0.25);
+        f(arg);
         expect(counts.typed[key]).toBeGreaterThan(0);
       });
     }

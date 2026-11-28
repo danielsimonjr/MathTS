@@ -20,25 +20,42 @@ type RunWithConfigOverlay = Parameters<typeof runWithConfig>[0];
 /** Symbol storing the owning compat instance's precision getter on its BigNumber class. */
 export const INSTANCE_PRECISION_GETTER = Symbol('compatInstancePrecisionGetter');
 
-/** Create a BigNumber class bound to one compat instance config. */
+/**
+ * Create a BigNumber class bound to one compat instance config.
+ *
+ * `BigNumber.precision` follows mathjs 15.3.0 / decimal.js: the getter and
+ * setter are the class's own precision (used by BigNumber trig), independent of
+ * `config().precision` until `config` actually changes precision. The setter
+ * does not write the module-level `NativeBigNumber` config.
+ *
+ * @param getConfig - Active compat instance configuration slice.
+ * @param usesOverlay - Whether method calls must run inside `runWithConfig`.
+ * @param bindPrecisionSync - Receives the function `config()` calls when precision changes.
+ */
 export function createInstanceBigNumberClass(
   getConfig: () => RunWithConfigOverlay,
-  usesOverlay: () => boolean
+  usesOverlay: () => boolean,
+  bindPrecisionSync?: (apply: () => void) => void
 ): InstanceBigNumberCtor {
+  let classPrecision = getConfig().precision ?? 64;
+  bindPrecisionSync?.(() => {
+    classPrecision = getConfig().precision ?? 64;
+  });
   class InstanceBigNumber extends CompatBigNumber {}
   Object.defineProperty(InstanceBigNumber, INSTANCE_PRECISION_GETTER, {
-    value: () => getConfig().precision ?? 64,
+    value: () => classPrecision,
     enumerable: false,
     configurable: true,
   });
   /** mathjs `BigNumber.precision` on the per-instance class (#1789). */
   Object.defineProperty(InstanceBigNumber, 'precision', {
     get(): number {
-      return getConfig().precision ?? 64;
+      return classPrecision;
     },
     set(value: number) {
-      NativeBigNumber.config({ precision: value });
+      classPrecision = value;
     },
+    enumerable: false,
     configurable: true,
   });
 

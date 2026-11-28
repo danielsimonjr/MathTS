@@ -22,6 +22,24 @@ export function complexJsAtan(z: Complex): Complex {
   return complexJsAtanPair(z.re, z.im);
 }
 
+/**
+ * complex.js 2.4.2 `cot` (compat oracle only).
+ *
+ * `d = cos(2x) - cosh(2y)` keeps the signed zero that `cosh(2·1e-16) === 1`
+ * produces, so `cot(0 ± 1e-16 i)` is `NaN ± Infinity i`. The core closed form
+ * flips that infinity because it multiplies the quotient by −1 after a `+0`
+ * denominator.
+ *
+ * @param z - Complex argument.
+ * @returns Cotangent on the complex.js sheet.
+ */
+export function complexJsCot(z: Complex): Complex {
+  const a = 2 * z.re;
+  const b = 2 * z.im;
+  const d = Math.cos(a) - Math.cosh(b);
+  return new Complex(-Math.sin(a) / d, Math.sinh(b) / d);
+}
+
 /** complex.js-style `acot` via `atan` on the reciprocal (compat oracle only). */
 export function complexJsAcot(z: Complex): Complex {
   const a = z.re;
@@ -51,8 +69,9 @@ export function wrapCompatTrigComplexBranch(
 ): UnaryFn {
   const wrapped: UnaryFn = (...args: unknown[]) => {
     const x = args[0];
-    if (isComplex(x)) {
-      base(...args);
+    // A single Complex argument is already a successful dispatch. Other arities
+    // and types go through `base` so typed-function still reports those errors.
+    if (args.length === 1 && isComplex(x)) {
       return compatDecimalResult(mathjs(x));
     }
     return base(...args);

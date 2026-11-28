@@ -79,6 +79,7 @@ import { createCompatAtan2 } from './compat-atan2-sparse.js';
 import {
   complexJsAcot,
   complexJsAtan,
+  complexJsCot,
   wrapCompatTrigComplexBranch,
 } from './compat-trig-complex.js';
 import { compatFreqz, compatZpk2tf } from './compat-signal-factories.js';
@@ -881,11 +882,18 @@ export function create(
   const localUnits = rawLocalUnits
     ? wrapCompatUnitSources(rawLocalUnits, () => currentConfig.number)
     : undefined;
+  // Filled when the instance BigNumber class is built (below). mathjs applies
+  // a precision config change onto that class and leaves a direct
+  // `BigNumber.precision = n` assignment in place until then.
+  let applyInstanceBigNumberPrecision: () => void = () => {};
   const instanceConfig = mathFunctions.factory_mathjsCompat.configFactory(
     currentConfig as RuntimeConfig,
     (event, current, previous, changes) => {
       configGeneration += 1;
       localUnits?.update(current, previous);
+      if (current.precision !== previous.precision) {
+        applyInstanceBigNumberPrecision();
+      }
       if (current.number !== previous.number || current.precision !== previous.precision) {
         for (const [key, read] of Object.entries(constantReaders)) {
           if (!Object.isFrozen(instance)) instance[key] = read();
@@ -904,7 +912,13 @@ export function create(
     return overlayNeeded;
   };
 
-  const instanceBigNumberClass = createInstanceBigNumberClass(() => currentConfig, usesOverlay);
+  const instanceBigNumberClass = createInstanceBigNumberClass(
+    () => currentConfig,
+    usesOverlay,
+    (apply) => {
+      applyInstanceBigNumberPrecision = apply;
+    }
+  );
   const compatBignumberBackend = (value: unknown): unknown =>
     (
       mathFunctions.factory_mathjsCompat.compatFactoryExports().createBignumber({
@@ -1332,6 +1346,10 @@ export function create(
     },
     { predictable: () => Boolean(currentConfig.predictable) }
   );
+  const cotComplexBranch = wrapCompatTrigComplexBranch(
+    mathFunctions.factory_cot as (...args: unknown[]) => unknown,
+    complexJsCot
+  );
   const atanComplexBranch = wrapCompatTrigComplexBranch(
     shims.atan as (...args: unknown[]) => unknown,
     complexJsAtan
@@ -1433,7 +1451,7 @@ export function create(
       wrapBnTrig(mathFunctions.factory_cosh, compatDecimalTrigCosh, { extendedPrecision: true })
     ),
     cot: withFractionRejection(
-      wrapBnTrig(mathFunctions.factory_cot, compatDecimalTrigCot, { workExtraDigits: 10 })
+      wrapBnTrig(cotComplexBranch, compatDecimalTrigCot, { workExtraDigits: 10 })
     ),
     coth: withFractionRejection(
       wrapBnTrig(mathFunctions.coth as (...args: unknown[]) => unknown, compatDecimalTrigCoth, {
