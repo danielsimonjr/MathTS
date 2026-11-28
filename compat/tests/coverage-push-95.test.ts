@@ -11,6 +11,12 @@ import {
 } from '../src/mathjs-parity-errors.js';
 import { setCompatSparseBignumberFactory } from '../src/compat-sparse-matrix.js';
 import { compareMathjsFractionSign } from '../src/mathjs-parity-g06.js';
+import {
+  buildMathjsSymbolicAlgebraScope,
+  createCompatSimplify,
+  createCompatDerivative,
+} from '../src/mathjs-symbolic-adapters.js';
+import { patchSymbolicAlgebraEvaluateCoercion } from '../src/bignumber.js';
 
 describe('coverage push — matrix model, sparse, shims, parity (#1785)', () => {
   it('hits compare fraction sign, nested matrix data, subset arity, and empty map', () => {
@@ -157,5 +163,48 @@ describe('coverage push — matrix model, sparse, shims, parity (#1785)', () => 
     const parser = bn.parser();
     parser.set('x', 4);
     expect(parser.evaluate('x')).toBe(4);
+  });
+});
+
+describe('coverage push — symbolic algebra (#1790)', () => {
+  it('exercises simplify, resolve, derivative, and BigNumber evaluate coercion', () => {
+    const math = create(all);
+    const str = (value: unknown) => (value as { toString: () => string }).toString();
+    expect(str(math.simplify('3 + 2 / 4'))).toBe('7 / 2');
+    expect(str(math.simplify('null', ['null -> 1']))).toBe('1');
+    expect(str(math.simplifyCore('x+0'))).toBe('x');
+    expect(str(math.resolve('x + y', { x: 1, y: 2 }))).toBe('1 + 2');
+    expect(str(math.resolve('x + y', new Map([['x', 3]])))).toBe('3 + y');
+    expect(str(math.derivative('x^2', 'x'))).toBe('2 * x');
+    expect(str(math.derivative('acoth(x)', 'x'))).toBe('1 / (1 - x ^ 2)');
+
+    const bn = create(all, { number: 'BigNumber', precision: 64 });
+    const node = bn.simplify('111111111111111111 + 111111111111111111') as {
+      evaluate: () => { constructor: unknown };
+    };
+    const ref = bn.evaluate('222222222222222222') as { constructor: unknown };
+    expect(node.evaluate().constructor).toBe(ref.constructor);
+
+    const big = create(all, { number: 'bigint' });
+    expect(
+      (big.simplify('70000000000000000123 + 1') as { evaluate: () => unknown }).evaluate()
+    ).toBe(70000000000000000124n);
+
+    const scope = buildMathjsSymbolicAlgebraScope({ number: 'number' });
+    expect(String(scope.simplify('(x+1)^2'))).toBe('(x + 1) ^ 2');
+    expect(String(scope.derivative('sin(x)', 'x'))).toBe('cos(x)');
+
+    const bnMath = create(all, { number: 'BigNumber' });
+    const simp = createCompatSimplify({ number: 'BigNumber' }, () => ({
+      mathScope: bnMath as unknown as Record<string, unknown>,
+      Unit: bnMath.Unit,
+    }));
+    const tree = simp('2 + 3') as { evaluate: () => unknown };
+    const sample = bnMath.evaluate('5') as { constructor: new (v: string) => unknown };
+    patchSymbolicAlgebraEvaluateCoercion(tree, sample.constructor as never);
+    expect(tree.evaluate()).toBeDefined();
+    expect((createCompatDerivative()('x^3', 'x') as { toString: () => string }).toString()).toBe(
+      '3 * x ^ 2'
+    );
   });
 });
