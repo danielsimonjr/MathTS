@@ -420,6 +420,30 @@ describe('mathjs symbolic port coverage (#1790)', () => {
       '(x+1)/(x+1)',
       'sin(x)^2+cos(x)^2',
       '2/(1+sqrt(2))',
+      'bitOr(x,1)',
+      'bitAnd(x,3)',
+      'mod(x,3)',
+      'gcd(x,y)',
+      'lcm(x,y)',
+      'not(x)',
+      'sqrt(x^2)',
+      'log(exp(x))',
+      'cbrt(x^3)',
+      'abs(x * y)',
+      'sign(x)',
+      'round(x)',
+      'floor(x)',
+      'ceil(x)',
+      'max(x,y)',
+      'min(x,y)',
+      '(x+y)^0',
+      '0^x',
+      '1^x',
+      'x^1',
+      '(x*y)/y',
+      'x - x',
+      'x + -x',
+      'conj(x)',
     ];
     for (const left of moreDefault) {
       it(`default simplify probe ${left}`, () => {
@@ -498,6 +522,11 @@ describe('mathjs symbolic port coverage (#1790)', () => {
         'abs(-x)',
         'mod(x,2)',
         'bitOr(x,1)',
+        'p*q*r*s',
+        'x*(y+z+w)',
+        '(a+b)*(c+d)',
+        'log(x^2)',
+        'nthRoot(x,3)',
       ];
       for (const expr of probes) {
         expect(simplifyString(compat, expr, rules)).toBe(simplifyString(mathjs, expr, rules));
