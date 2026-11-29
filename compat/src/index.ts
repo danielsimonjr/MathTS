@@ -21,7 +21,6 @@ import { compatMatrixConstructors, instanceSymbols } from './instance-symbols.js
 import { setCompatSparseBignumberFactory } from './compat-sparse-matrix.js';
 import * as allFactories from './all-factories.js';
 import { shims, createCompatPow } from './shims.js';
-import { compatInstanceGcd } from './compat-instance-gcd.js';
 import {
   BigNumber as CompatBigNumberCtor,
   compatDecimalResult,
@@ -1231,9 +1230,11 @@ export function create(
       );
     },
 
-    // Number theory — oracle gcd tests expect factory `ArgumentsError` throws (#1785).
-    gcd: compatInstanceGcd,
-    lcm: shims.lcm,
+    // Number theory
+    // mathjs dispatch (compat-number-theory.ts); foreign oracle scalars convert first.
+    gcd: withConvertedScalars(convertForeignScalar, shims.gcd),
+    lcm: withConvertedScalars(convertForeignScalar, shims.lcm),
+    invmod: withConvertedScalars(convertForeignScalar, shims.invmod),
 
     // Rounding — #1550: mathjs-shaped factories; foreign oracle scalars convert first.
     round: withRoundDigitsGuard(withConvertedScalars(convertForeignScalar, shims.round)),
@@ -1491,7 +1492,7 @@ export function create(
     createUnit: localUnits?.createUnit ?? namedCreateUnit,
     combinations: namedCombinations,
     combinationsWithRep: namedCombinationsWithRep,
-    xgcd: namedXgcd,
+    xgcd: withConvertedScalars(convertForeignScalar, namedXgcd),
     mod: (...args: unknown[]) =>
       compatDecimalResult(
         (mathFunctions.factory_mod as (...a: unknown[]) => unknown)(...args),

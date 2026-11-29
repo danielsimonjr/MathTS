@@ -85,8 +85,6 @@ import {
   variance as _variance,
   min as _min,
   max as _max,
-  gcd as _gcd,
-  lcm as _lcm,
   round as _round,
   floor as _floor,
   ceil as _ceil,
@@ -112,6 +110,7 @@ import {
   factory_fix as _factoryFix,
 } from '@danielsimonjr/mathts-functions';
 import { inheritMatrixDatatype, promoteToCompatMatrix } from './compat-matrix-model.js';
+import { compatGcd, compatInvmod, compatLcm } from './compat-number-theory.js';
 import {
   shouldUnionSparsePatterns,
   unionSparseForAdd,
@@ -1003,10 +1002,11 @@ export const max: TypedFunction = _max;
 // Number Theory Shims
 // =============================================================================
 
-import { compatInstanceGcd } from './compat-instance-gcd.js';
-
-export const gcd: TypedFunction = _gcd;
-export const lcm: TypedFunction = _lcm;
+// `gcd`, `lcm` and `invmod` dispatch as mathjs 15.3.0 does (bigint to number first, no
+// Fraction with BigNumber); the instance members and the named exports are the same functions.
+export const gcd: TypedFunction = compatGcd;
+export const lcm: TypedFunction = compatLcm;
+export const invmod: TypedFunction = compatInvmod;
 
 // =============================================================================
 // Rounding Shims
@@ -1236,9 +1236,10 @@ const _shims = {
   min,
   max,
 
-  // Number theory — instance `gcd` is the mathjs factory; the export `gcd` is the alias.
-  gcd: compatInstanceGcd,
+  // Number theory
+  gcd,
   lcm,
+  invmod,
 
   // Rounding
   round,

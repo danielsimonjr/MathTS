@@ -3,9 +3,5 @@
  */
 
 import { register } from 'node:module';
-import { fileURLToPath } from 'node:url';
-import { dirname, join } from 'node:path';
 
-const here = dirname(fileURLToPath(import.meta.url));
-const loader = join(here, 'mathjs-unit-oracle-loader.mjs');
-register(loader, import.meta.url);
+register('./mathjs-unit-oracle-loader.mjs', import.meta.url);

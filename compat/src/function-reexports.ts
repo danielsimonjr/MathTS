@@ -75,7 +75,6 @@ export {
   ifft,
   index,
   intersect,
-  invmod,
   isBounded,
   isFinite,
   isInteger,

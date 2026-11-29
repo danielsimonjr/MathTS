@@ -1,10 +1,12 @@
 /**
  * Durable mathjs v15.3.0 mocha oracle harness (#1785).
  *
- * Canonical loader: `compat/scripts/mathjs-unit-oracle-loader.mjs` redirects
- * `defaultInstance.js`, `create.js`, `factory.js`, and public error modules to
- * `compat/dist/index.js`. Redirecting only `defaultInstance.js` leaves mathjs
- * error classes on the import path and breaks `assert.throws(fn, ArgumentsError)`.
+ * Canonical loader: `compat/scripts/mathjs-unit-oracle-loader.mjs` redirects every
+ * mathjs `src/` module that the pinned tests import to `compat/dist/index.js` and
+ * refuses any other one, so no mathjs code stands in for compat
+ * (`mathjs-unit-oracle-loader.test.ts` pins that behaviour without the mathjs sources).
+ * Redirecting only `defaultInstance.js` leaves mathjs error classes on the import path
+ * and breaks `assert.throws(fn, ArgumentsError)`.
  */
 
 import { describe, it, expect } from 'vitest';
@@ -12,6 +14,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
+import { realNode } from './helpers/real-node.js';
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const compatRoot = join(repoRoot, 'compat');
@@ -27,9 +30,9 @@ function loadManifest(name: string): { files: string[]; expected: Record<string,
 }
 
 function runOracle(suite: 'matrix' | 'unit1784'): ReturnType<typeof spawnSync> {
-  return spawnSync(process.execPath, [join(scripts, 'run-mathjs-unit-oracle.mjs'), suite], {
+  return spawnSync(realNode(), [join(scripts, 'run-mathjs-unit-oracle.mjs'), suite], {
     cwd: repoRoot,
-    env: { ...process.env, MATHTS_COMPAT_DIST: distIndex },
+    env: { ...process.env, MATHTS_COMPAT_DIST: distIndex, MATHJS_SOURCE_ROOT: mathjsRoot },
     encoding: 'utf8',
     maxBuffer: 25 * 1024 * 1024,
   });
