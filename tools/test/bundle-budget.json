@@ -6,8 +6,8 @@
     "packages/workerpool/dist/index.js": 59392,
     "packages/workerpool/dist/worker.js": 26624,
     "packages/workerpool/package.json": 2816,
-    "core/dist/index.js": 282624,
-    "core/dist/internal.js": 274432,
+    "core/dist/index.js": 286720,
+    "core/dist/internal.js": 282624,
     "core/package.json": 2048,
     "matrix/dist/index.js": 245760,
     "matrix/package.json": 2816,
@@ -75,7 +75,7 @@
       "sentinelPresent": true
     },
     "core/dist/internal.js": {
-      "export": "CoreUnit",
+      "export": "ArgumentsError",
       "treeShake": true
     },
     "matrix/dist/index.js": {

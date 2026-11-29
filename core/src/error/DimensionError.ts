@@ -1,3 +1,5 @@
+import { captureStack, formatErrorMessage, type ErrorCode } from './messages.js';
+
 /**
  * Create a range error with the message:
  *     'Dimension mismatch (<actual size> != <expected size>)'
@@ -32,14 +34,11 @@ export class DimensionError extends RangeError {
       message = actual;
     } else {
       // Standard usage: new DimensionError(actual, expected, relation)
-      message =
-        'Dimension mismatch (' +
-        (Array.isArray(actual) ? '[' + actual.join(', ') + ']' : actual) +
-        ' ' +
-        (relation || '!=') +
-        ' ' +
-        (Array.isArray(expected) ? '[' + expected.join(', ') + ']' : expected) +
-        ')';
+      message = formatErrorMessage('DIMENSION_MISMATCH', {
+        actual: actual as number | number[],
+        expected,
+        relation,
+      });
     }
 
     super(message);
@@ -58,11 +57,16 @@ export class DimensionError extends RangeError {
     }
 
     // Maintains proper stack trace for where our error was thrown (only available on V8)
-    const ErrorWithCapture = Error as unknown as {
-      captureStackTrace?(targetObject: object, constructorOpt?: unknown): void;
-    };
-    if (ErrorWithCapture.captureStackTrace) {
-      ErrorWithCapture.captureStackTrace(this, DimensionError);
-    }
+    captureStack(this, DimensionError);
+  }
+
+  /** The machine-readable code: `DIMENSION_MISMATCH`. */
+  get code(): ErrorCode {
+    return 'DIMENSION_MISMATCH';
+  }
+
+  /** Brand of the MathTS error framework. */
+  get isMathError(): true {
+    return true;
   }
 }

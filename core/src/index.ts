@@ -58,8 +58,33 @@ export { I as i } from './types/complex.js';
 // Canonical error classes (#1567). One `DimensionError`/`IndexError` identity for
 // the whole monorepo: `functions` and `expression` import these, so a mismatch
 // thrown anywhere is `instanceof DimensionError` against this export.
-export { DimensionError } from './error/DimensionError.js';
-export { IndexError, createIndexError } from './error/IndexError.js';
+// #1799: the unified hierarchy. `ArgumentsError` moved here from `functions`, and
+// `MathError`, `DomainError`, `NumericError`, `ParseError` and the message catalog
+// are new. The unit errors of the same hierarchy are exported with `Unit` below.
+export {
+  MathError,
+  ArgumentsError,
+  DimensionError,
+  IndexError,
+  createIndexError,
+  DomainError,
+  NumericError,
+  ParseError,
+  ERROR_CODES,
+  formatErrorMessage,
+  isErrorCode,
+  isMathError,
+} from './error/index.js';
+export type {
+  MathErrorOptions,
+  DomainErrorParams,
+  NumericErrorParams,
+  NumericErrorReason,
+  ParseErrorOptions,
+  ErrorCode,
+  ErrorMessageParams,
+  MathErrorLike,
+} from './error/index.js';
 
 // Fractions (exact rationals)
 export {

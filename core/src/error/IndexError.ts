@@ -1,3 +1,5 @@
+import { captureStack, formatErrorMessage, type ErrorCode } from './messages.js';
+
 /**
  * Custom error type for index out of range errors.
  *
@@ -42,16 +44,7 @@ export class IndexError extends RangeError {
       actualMax = max;
     }
 
-    let message: string;
-    if (actualMin !== undefined && index < actualMin) {
-      message = 'Index out of range (' + index + ' < ' + actualMin + ')';
-    } else if (actualMax !== undefined && index >= actualMax) {
-      message = 'Index out of range (' + index + ' > ' + (actualMax - 1) + ')';
-    } else {
-      message = 'Index out of range (' + index + ')';
-    }
-
-    super(message);
+    super(formatErrorMessage('INDEX_OUT_OF_RANGE', { index, min: actualMin, max: actualMax }));
 
     this.index = index;
     this.min = actualMin;
@@ -59,12 +52,17 @@ export class IndexError extends RangeError {
     this.name = 'IndexError';
 
     // Maintains proper stack trace for where error was thrown (V8)
-    const ErrorWithCapture = Error as unknown as {
-      captureStackTrace?(targetObject: object, constructorOpt?: unknown): void;
-    };
-    if (ErrorWithCapture.captureStackTrace) {
-      ErrorWithCapture.captureStackTrace(this, IndexError);
-    }
+    captureStack(this, IndexError);
+  }
+
+  /** The machine-readable code: `INDEX_OUT_OF_RANGE`. */
+  get code(): ErrorCode {
+    return 'INDEX_OUT_OF_RANGE';
+  }
+
+  /** Brand of the MathTS error framework. */
+  get isMathError(): true {
+    return true;
   }
 }
 

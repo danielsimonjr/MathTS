@@ -375,14 +375,13 @@ The main ones:
 
 > **Generated** — do not edit by hand. Run `npm run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-core` (176 exports).
+> `@danielsimonjr/mathts-core` (185 exports).
 
-### Functions (104)
+### Functions (105)
 
 `abs`
 `addExactScales`
 `addScalar`
-`AmbiguousUnitError`
 `bignumber`
 `binaryExactScale`
 `boxMuller`
@@ -396,11 +395,10 @@ The main ones:
 `createTypedFunction`
 `decimalExactScale`
 `dim`
-`DimensionError`
-`DimensionMismatchError`
 `divideByScale`
 `divideExactScales`
 `divideScalar`
+`DomainError`
 `equal`
 `exactScaleNumberCacheSize`
 `exactScaleOf`
@@ -409,6 +407,7 @@ The main ones:
 `extrema`
 `factory`
 `fix`
+`formatErrorMessage`
 `formatExactScale`
 `fromSiDimensions`
 `fromSiDimensionVector`
@@ -416,7 +415,6 @@ The main ones:
 `getUnitDef`
 `getUnitPrefix`
 `getUnitRow`
-`IndexError`
 `initTypedWasm`
 `irrationalPower`
 `isArray`
@@ -427,8 +425,10 @@ The main ones:
 `isDenseMatrix`
 `isDeterministic`
 `isDual`
+`isErrorCode`
 `isFraction`
 `isFunction`
+`isMathError`
 `isMatrix`
 `isNull`
 `isNumber`
@@ -441,6 +441,7 @@ The main ones:
 `isUndefined`
 `isUnit`
 `isUnitValue`
+`MathError`
 `mathTyped`
 `mulberry32`
 `multiplyExactScales`
@@ -451,6 +452,7 @@ The main ones:
 `neumaierSum`
 `norm2`
 `number`
+`NumericError`
 `pairwiseDot`
 `pairwiseDotChecked`
 `pairwiseSum`
@@ -477,14 +479,13 @@ The main ones:
 `toSiDimensions`
 `toSiDimensionVector`
 `typed`
-`UnitParseError`
 `unitPrefixExactScale`
 `unitReadingSearchSteps`
 `unitRowExactOffset`
 `unitRowExactScale`
 `unitRowValue`
 
-### Constants & values (62)
+### Constants & values (63)
 
 `ALL_UNITS`
 `AMBIGUOUS_UNIT_SPELLINGS`
@@ -507,6 +508,7 @@ The main ones:
 `DUAL_UNARY_RULES`
 `e`
 `E`
+`ERROR_CODES`
 `FRACTION_HALF`
 `FRACTION_NEG_ONE`
 `FRACTION_ONE`
@@ -549,17 +551,24 @@ The main ones:
 `UNIT_ROWS`
 `VERSION`
 
-### Classes & types (10)
+### Classes & types (17)
 
+`AmbiguousUnitError`
+`ArgumentsError`
 `BigNumber`
 `Complex`
+`DimensionError`
+`DimensionMismatchError`
 `Dual`
 `Fraction`
 `FunctionRegistry`
+`IndexError`
 `ObjectWrappingMap`
+`ParseError`
 `PartitionedMap`
 `Range`
 `TypeRegistry`
 `Unit`
+`UnitParseError`
 
 <!-- END GENERATED EXPORT INDEX -->

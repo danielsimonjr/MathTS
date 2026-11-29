@@ -4576,8 +4576,7 @@ await terminatePool();
 `terminateSignal`
 `terminateStatistics`
 
-**Other exports (uncategorized)** (160):
-`ArgumentsError`
+**Other exports (uncategorized)** (159):
 `compile`
 `createAbs`
 `createAcos`
@@ -4814,8 +4813,9 @@ await terminatePool();
 `weakMixingAngle`
 `wienDisplacement`
 
-### Classes & types (7)
+### Classes & types (8)
 
+`ArgumentsError`
 `Chain`
 `FibonacciHeap`
 `Help`

@@ -4,13 +4,28 @@
  * compatibility surface can import them without a circular dependency, and so
  * callers can `catch (e) { if (e instanceof UnitParseError) … }` as before the
  * two Unit implementations merged.
+ *
+ * They belong to the error framework of `core/src/error/` (#1799): each has a
+ * catalog `code` and the `isMathError` brand as prototype accessors, and
+ * `core/src/error/index.ts` re-exports them.
  */
+import { formatErrorMessage, type ErrorCode } from '../../error/messages.js';
 
 /** Thrown when a unit notation string cannot be parsed against the registry. */
 export class UnitParseError extends Error {
   readonly name = 'UnitParseError';
   constructor(message: string) {
     super(message);
+  }
+
+  /** The machine-readable code: `UNIT_PARSE`. */
+  get code(): ErrorCode {
+    return 'UNIT_PARSE';
+  }
+
+  /** Brand of the MathTS error framework. */
+  get isMathError(): true {
+    return true;
   }
 }
 
@@ -19,6 +34,16 @@ export class DimensionMismatchError extends Error {
   readonly name = 'DimensionMismatchError';
   constructor(message: string) {
     super(message);
+  }
+
+  /** The machine-readable code: `UNIT_DIMENSION_MISMATCH`. */
+  get code(): ErrorCode {
+    return 'UNIT_DIMENSION_MISMATCH';
+  }
+
+  /** Brand of the MathTS error framework. */
+  get isMathError(): true {
+    return true;
   }
 }
 
@@ -37,9 +62,14 @@ export class AmbiguousUnitError extends UnitParseError {
     hint = 'Write the product with "*" or use a single unit.'
   ) {
     const sortedReadings = Object.freeze([...readings].sort());
-    super(`Unit "${token}" is ambiguous: ${sortedReadings.join(' or ')}. ${hint}`);
+    super(formatErrorMessage('UNIT_AMBIGUOUS', { token, readings: sortedReadings, hint }));
     (this as { name: string }).name = 'AmbiguousUnitError';
     this.token = token;
     this.readings = sortedReadings;
+  }
+
+  /** The machine-readable code: `UNIT_AMBIGUOUS`. */
+  override get code(): ErrorCode {
+    return 'UNIT_AMBIGUOUS';
   }
 }

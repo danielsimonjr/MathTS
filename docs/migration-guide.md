@@ -462,6 +462,64 @@ Do not confuse this decision with the promotions above. The 63 `create*` names o
 | `typed`                      | Each `create()` instance gets its own `typed` through dependency injection.                        | `typed` is the shared typed-function instance (`mathTyped`); `createMathTSTyped()` builds a separate one. There is no per-instance `typed`.                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 | The name `create`            | `create(factories, config)` builds a math instance.                                                | Root `create()` (core and `@danielsimonjr/mathts-typed-function`) builds a typed-function instance. `create(factories, scope)` of `@danielsimonjr/mathts-core/internal` only sorts and invokes factories. mathjs `create(all)` is compat.                                                                                                                                                                                                                                                                                                                                                                 |
 
+### Errors and messages (#1799)
+
+`@danielsimonjr/mathts-core` exports one error hierarchy, and every package takes
+its classes from there, so `instanceof` gives the same answer in all of them
+(`functions.ArgumentsError === core.ArgumentsError`).
+
+| Class                    | Extends          | `code`                                                                                        | Data fields                                               |
+| ------------------------ | ---------------- | --------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| `MathError`              | `Error`          | `MATH_ERROR`, or the `code` option (core uses `FACTORY_MISSING_DEPENDENCIES`)                 | `details`, `cause`                                        |
+| `ArgumentsError`         | `Error`          | `ARGUMENTS_COUNT`                                                                             | `fn`, `count`, `min`, `max`                               |
+| `DimensionError`         | `RangeError`     | `DIMENSION_MISMATCH`                                                                          | `actual`, `expected`, `relation`                          |
+| `IndexError`             | `RangeError`     | `INDEX_OUT_OF_RANGE`                                                                          | `index`, `min`, `max`                                     |
+| `DomainError`            | `MathError`      | `DOMAIN_ERROR`                                                                                | `fn`, `value`, `domain`, `cause`                          |
+| `NumericError`           | `MathError`      | `SINGULAR_MATRIX`, `NO_CONVERGENCE`, `NUMERIC_OVERFLOW`, `PRECISION_LOSS`, or `NUMERIC_ERROR` | `reason`, `fn`, `iterations`, `cause`                     |
+| `ParseError`             | `SyntaxError`    | `PARSE_ERROR`                                                                                 | `offset`, `char`, `line`, `column`, `expression`, `cause` |
+| `UnitParseError`         | `Error`          | `UNIT_PARSE`                                                                                  |                                                           |
+| `DimensionMismatchError` | `Error`          | `UNIT_DIMENSION_MISMATCH`                                                                     |                                                           |
+| `AmbiguousUnitError`     | `UnitParseError` | `UNIT_AMBIGUOUS`                                                                              | `token`, `readings`                                       |
+
+```typescript
+import { IndexError, isMathError, formatErrorMessage } from '@danielsimonjr/mathts-core';
+
+try {
+  throw new IndexError(5, 3);
+} catch (error) {
+  if (isMathError(error) && error.code === 'INDEX_OUT_OF_RANGE') {
+    error.message; // 'Index out of range (5 > 2)'
+  }
+}
+formatErrorMessage('ARGUMENTS_COUNT', { fn: 'add', count: 1, min: 2 });
+// 'Wrong number of arguments in function add (1 provided, 2 expected)'
+```
+
+- **Codes.** `ErrorCode` is the union of the codes above, `ERROR_CODES` lists them, and
+  `formatErrorMessage(code, params)` builds the message of a code from typed parameters.
+- **The test for "an error of MathTS" is `isMathError(error)`, not `instanceof MathError`.**
+  `ArgumentsError`, `DimensionError`, `IndexError` and `ParseError` keep the prototype chain
+  of their mathjs counterpart, so they do not extend `MathError`. On those classes and on
+  the unit errors, `code` and `isMathError` are prototype accessors: the own properties,
+  `Object.keys` and `JSON.stringify` of an instance are the same as before.
+- **The message text is frozen.** The messages of `ArgumentsError`, `DimensionError` and
+  `IndexError` equal the mathjs 15.3.0 text byte for byte, and
+  `core/tests/error/error-framework.test.ts` compares them with the mathjs classes. The
+  constructors, the `name` values and the data fields did not change either. Read `code`
+  and the data fields in a program; do not match on the message.
+- **`ArgumentsError` moved to core.** `@danielsimonjr/mathts-functions` still exports it,
+  as a re-export of the core class.
+- **`DomainError`, `NumericError` and `ParseError` are new, and no existing call site
+  throws them yet.** The functions keep the error classes and messages that they had
+  (the mathjs parity tests compare them), and the expression parser still throws a plain
+  `SyntaxError`. `ParseError.from(syntaxError, expression)` wraps such an error and adds
+  `offset`, `line` and `column`.
+- **`MathjsError` is deprecated.** The former base class is now `MathError`
+  (`core/src/error/MathError.ts`). `@danielsimonjr/mathts-core/internal` still exports
+  `MathjsError` as an alias of the same class, for the compat package; the package root
+  does not export it. An error that the alias creates has the `name` `MathError`, and the
+  `isMathjsError` property is gone (`isMathError` replaces it).
+
 ---
 
 ## Breaking changes from mathjs v15

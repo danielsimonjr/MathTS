@@ -277,6 +277,9 @@
       "AmbiguousUnitError": {
         "kind": "function"
       },
+      "ArgumentsError": {
+        "kind": "function"
+      },
       "BASE_UNITS": {
         "kind": "object"
       },
@@ -352,6 +355,12 @@
       "Dimensions": {
         "kind": "type"
       },
+      "DomainError": {
+        "kind": "function"
+      },
+      "DomainErrorParams": {
+        "kind": "type"
+      },
       "Dual": {
         "kind": "function"
       },
@@ -363,6 +372,15 @@
       },
       "E": {
         "kind": "number"
+      },
+      "ERROR_CODES": {
+        "kind": "object"
+      },
+      "ErrorCode": {
+        "kind": "type"
+      },
+      "ErrorMessageParams": {
+        "kind": "type"
       },
       "ExactScale": {
         "kind": "type"
@@ -451,6 +469,15 @@
       "MAX_UNIT_STRING_LENGTH": {
         "kind": "number"
       },
+      "MathError": {
+        "kind": "function"
+      },
+      "MathErrorLike": {
+        "kind": "type"
+      },
+      "MathErrorOptions": {
+        "kind": "type"
+      },
       "MathTSConfig": {
         "kind": "type"
       },
@@ -469,6 +496,15 @@
       "NAMED_SCALES": {
         "kind": "object"
       },
+      "NumericError": {
+        "kind": "function"
+      },
+      "NumericErrorParams": {
+        "kind": "type"
+      },
+      "NumericErrorReason": {
+        "kind": "type"
+      },
       "NumericScalar": {
         "kind": "type"
       },
@@ -486,6 +522,12 @@
       },
       "PI_EXACT_SCALE": {
         "kind": "object"
+      },
+      "ParseError": {
+        "kind": "function"
+      },
+      "ParseErrorOptions": {
+        "kind": "type"
       },
       "PartitionedMap": {
         "kind": "function"
@@ -700,6 +742,9 @@
       "fix": {
         "kind": "function"
       },
+      "formatErrorMessage": {
+        "kind": "function"
+      },
       "formatExactScale": {
         "kind": "function"
       },
@@ -754,10 +799,16 @@
       "isDual": {
         "kind": "function"
       },
+      "isErrorCode": {
+        "kind": "function"
+      },
       "isFraction": {
         "kind": "function"
       },
       "isFunction": {
+        "kind": "function"
+      },
+      "isMathError": {
         "kind": "function"
       },
       "isMatrix": {
@@ -942,6 +993,9 @@
       "AbortSignalLike": {
         "kind": "type"
       },
+      "ArgumentsError": {
+        "kind": "function"
+      },
       "BaseUnitDef": {
         "kind": "type"
       },
@@ -999,7 +1053,22 @@
       "DimensionError": {
         "kind": "function"
       },
+      "DomainError": {
+        "kind": "function"
+      },
+      "DomainErrorParams": {
+        "kind": "type"
+      },
+      "ERROR_CODES": {
+        "kind": "object"
+      },
       "EntryRange": {
+        "kind": "type"
+      },
+      "ErrorCode": {
+        "kind": "type"
+      },
+      "ErrorMessageParams": {
         "kind": "type"
       },
       "FOURTH": {
@@ -1044,6 +1113,15 @@
       "LoadingMetrics": {
         "kind": "type"
       },
+      "MathError": {
+        "kind": "function"
+      },
+      "MathErrorLike": {
+        "kind": "type"
+      },
+      "MathErrorOptions": {
+        "kind": "type"
+      },
       "MathJsConfig": {
         "kind": "type"
       },
@@ -1071,8 +1149,23 @@
       "Numeric": {
         "kind": "type"
       },
+      "NumericError": {
+        "kind": "function"
+      },
+      "NumericErrorParams": {
+        "kind": "type"
+      },
+      "NumericErrorReason": {
+        "kind": "type"
+      },
       "ObjectWrappingMap": {
         "kind": "function"
+      },
+      "ParseError": {
+        "kind": "function"
+      },
+      "ParseErrorOptions": {
+        "kind": "type"
       },
       "ParseOptions": {
         "kind": "type"
@@ -1317,6 +1410,9 @@
       "formatBigNumber": {
         "kind": "function"
       },
+      "formatErrorMessage": {
+        "kind": "function"
+      },
       "formatGeneric": {
         "kind": "function"
       },
@@ -1380,6 +1476,9 @@
       "isEmptyIndex": {
         "kind": "function"
       },
+      "isErrorCode": {
+        "kind": "function"
+      },
       "isFactory": {
         "kind": "function"
       },
@@ -1399,6 +1498,9 @@
         "kind": "function"
       },
       "isMap": {
+        "kind": "function"
+      },
+      "isMathError": {
         "kind": "function"
       },
       "isMatrix": {

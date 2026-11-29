@@ -1886,8 +1886,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `terminateSignal`
 `terminateStatistics`
 
-**Other exports (uncategorized)** (160):
-`ArgumentsError`
+**Other exports (uncategorized)** (159):
 `compile`
 `createAbs`
 `createAcos`
@@ -2124,8 +2123,9 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `weakMixingAngle`
 `wienDisplacement`
 
-### Classes & types (7)
+### Classes & types (8)
 
+`ArgumentsError`
 `Chain`
 `FibonacciHeap`
 `Help`

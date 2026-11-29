@@ -34,9 +34,33 @@ export { DEFAULT_CONFIG } from './config.js';
 // these as shims, so `instanceof DimensionError`/`instanceof IndexError` holds across
 // package boundaries. `createIndexError` is the back-compat factory form that
 // originated in functions' copy.
-export { MathjsError } from './error/MathjsError.js';
-export { DimensionError } from './error/DimensionError.js';
-export { IndexError, createIndexError } from './error/IndexError.js';
+// Since #1799 the whole hierarchy comes from `./error/index.js` (`MathError` is the
+// former `MathjsError`; the deprecated alias below keeps the compat package working).
+export {
+  MathError,
+  ArgumentsError,
+  DimensionError,
+  IndexError,
+  createIndexError,
+  DomainError,
+  NumericError,
+  ParseError,
+  ERROR_CODES,
+  formatErrorMessage,
+  isErrorCode,
+  isMathError,
+} from './error/index.js';
+export type {
+  MathErrorOptions,
+  DomainErrorParams,
+  NumericErrorParams,
+  NumericErrorReason,
+  ParseErrorOptions,
+  ErrorCode,
+  ErrorMessageParams,
+  MathErrorLike,
+} from './error/index.js';
+export { MathjsError } from './error/deprecated-aliases.js';
 // The one bigint greatest common divisor of the monorepo (non-negative for any signs).
 export { gcdBigInt } from './types/bigint-gcd.js';
 
