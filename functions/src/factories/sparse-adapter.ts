@@ -3,7 +3,7 @@
  *
  * Two classes carry the typed name `SparseMatrix`:
  *  - `SparseMatrix` of `@danielsimonjr/mathts-matrix` (public, CSR, `Float64Array` storage);
- *  - `MathJSSparseMatrix` (CSC with `size()`, `_index`, `_ptr`, `_values`, `density()`), the
+ *  - `BridgeSparseMatrix` (CSC with `size()`, `_index`, `_ptr`, `_values`, `density()`), the
  *    form that the factory sparse algorithms read.
  *
  * The factory functions work on the CSC form only. This module converts at the factory
@@ -11,7 +11,7 @@
  * when a CSR argument was present (sparse in, sparse out). Nothing inside a factory sees CSR.
  *
  * The public `DenseMatrix` converts the same way. The public `DenseMatrix` becomes a
- * `MathJSDenseMatrix` on entry. A dense result becomes the public class on exit (dense in,
+ * `BridgeDenseMatrix` on entry. A dense result becomes the public class on exit (dense in,
  * dense out). Nothing inside a factory sees the public dense class.
  */
 
@@ -23,10 +23,10 @@ import {
   isDenseMatrix,
   isSparseMatrix,
 } from '@danielsimonjr/mathts-matrix';
-import { MathJSDenseMatrix, MathJSSparseMatrix } from './matrix-bridge.js';
+import { BridgeDenseMatrix, BridgeSparseMatrix } from './matrix-bridge.js';
 
 /** Convert the public CSR `SparseMatrix` to the CSC form. Exact zeros are dropped. */
-export function csrToCsc(m: SparseMatrix): MathJSSparseMatrix {
+export function csrToCsc(m: SparseMatrix): BridgeSparseMatrix {
   const { rows, cols } = m;
   const { values, colIndices, rowPointers } = m.getCSR();
   const count = new Array<number>(cols + 1).fill(0);
@@ -47,7 +47,7 @@ export function csrToCsc(m: SparseMatrix): MathJSSparseMatrix {
       outIndex[dest] = i;
     }
   }
-  return new MathJSSparseMatrix({ values: outValues, index: outIndex, ptr, size: [rows, cols] });
+  return new BridgeSparseMatrix({ values: outValues, index: outIndex, ptr, size: [rows, cols] });
 }
 
 /**
@@ -63,7 +63,7 @@ export function csrToCsc(m: SparseMatrix): MathJSSparseMatrix {
  *  - A Complex, BigNumber or Fraction entry cannot be stored. The result is then the nested
  *    `Array` of the same values (never the CSC class), so no value is lost.
  */
-export function cscToPublic(m: MathJSSparseMatrix): SparseMatrix | unknown[][] {
+export function cscToPublic(m: BridgeSparseMatrix): SparseMatrix | unknown[][] {
   const values = m._values;
   const [rows, cols] = m._size;
   const stored = m._ptr[cols];
@@ -102,7 +102,7 @@ export function cscToPublic(m: MathJSSparseMatrix): SparseMatrix | unknown[][] {
  * Complex, BigNumber or Fraction entry, or one dimension) is the nested `Array` of the same
  * values. The public class stores a `Float64Array`, and cannot hold such a result.
  */
-export function denseToPublic(m: MathJSDenseMatrix): DenseMatrix | unknown[] {
+export function denseToPublic(m: BridgeDenseMatrix): DenseMatrix | unknown[] {
   const size = m.size();
   if (isEmpty2DSize(size)) return DenseMatrix.zeros(size[0], size[1]);
   const data = m.toArray() as unknown[];
@@ -113,8 +113,8 @@ export function denseToPublic(m: MathJSDenseMatrix): DenseMatrix | unknown[] {
 }
 
 function toPublicDeep(x: unknown, dense = false): unknown {
-  if (x instanceof MathJSSparseMatrix) return cscToPublic(x);
-  if (dense && x instanceof MathJSDenseMatrix) return denseToPublic(x);
+  if (x instanceof BridgeSparseMatrix) return cscToPublic(x);
+  if (dense && x instanceof BridgeDenseMatrix) return denseToPublic(x);
   if (Array.isArray(x)) {
     let changed = false;
     const out = x.map((e) => {
@@ -192,7 +192,7 @@ export function adaptSparse<F extends (...args: never[]) => unknown>(fn: F, name
         // The factory functions read the mathjs matrix API (`size()`, `datatype()`, `_data`),
         // which the public class lacks, and core `deepMap` reads the public class as one leaf.
         adapted ??= args.slice();
-        adapted[i] = MathJSDenseMatrix.fromNative(a);
+        adapted[i] = BridgeDenseMatrix.fromNative(a);
         denseIn = true;
       } else if (arrays !== TypedArrayMode.Never && holdsTypedArray(a)) {
         hasTyped = true;

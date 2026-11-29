@@ -8,7 +8,7 @@
  * Extra core names stay on the closed-over table (so `createUnit` override and
  * `_findUnit` still see them) but are hidden from `Object.keys` and from
  * `isValuelessUnit`. Do not wrap `isValuelessUnit` again in `instance-api.ts`.
- * Never assign onto `factory_mathjsCompat.constructors.Unit`.
+ * Never assign onto `factory_compatBridge.constructors.Unit`.
  */
 
 import { Complex } from '@danielsimonjr/mathts-core';

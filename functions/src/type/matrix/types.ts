@@ -29,6 +29,7 @@ export type { RangeForEachCallback, RangeFormatOptions, RangeJSON, RangeMapCallb
 // subpath (see `@danielsimonjr/mathts-core/internal`'s header) rather than core's
 // public entry.
 import type { NestedArray as CoreNestedArray } from '@danielsimonjr/mathts-core/internal';
+import type { JsonTagged } from '@danielsimonjr/mathts-core/internal';
 
 // =============================================================================
 // External Type Imports (avoid circular dependencies)
@@ -380,22 +381,15 @@ export interface MatrixFormatOptions {
 /**
  * JSON representation of an ImmutableDenseMatrix
  */
-export interface ImmutableDenseMatrixJSON<T = MatrixValue> {
-  mathjs: 'ImmutableDenseMatrix';
-  data: DenseMatrixData<T>;
-  size: number[];
-  datatype?: DataType;
-  min?: T;
-  max?: T;
-}
+export type ImmutableDenseMatrixJSON<T = MatrixValue> = JsonTagged<
+  'ImmutableDenseMatrix',
+  { data: DenseMatrixData<T>; size: number[]; datatype?: DataType; min?: T; max?: T }
+>;
 
 /**
  * JSON representation of an Index
  */
-export interface IndexJSON {
-  mathjs: 'Index';
-  dimensions: unknown[];
-}
+export type IndexJSON = JsonTagged<'Index', { dimensions: unknown[] }>;
 
 // =============================================================================
 // Matrix Entry Type (for iteration)

@@ -1,6 +1,6 @@
 import { isBigNumber } from '@danielsimonjr/mathts-core';
 import { BigNumber, compatDecimalResult } from './bignumber.js';
-import { evaluate, factory_mathjsCompat, runWithConfig } from '@danielsimonjr/mathts-functions';
+import { evaluate, factory_compatBridge, runWithConfig } from '@danielsimonjr/mathts-functions';
 import { MATHJS_UNIT_CONSTANTS } from './parity-names.generated.js';
 
 const mathConstants = {
@@ -31,7 +31,7 @@ const scalarConstants = {
 export type CompatConstantName =
   keyof typeof mathConstants | keyof typeof scalarConstants | 'Infinity' | 'NaN';
 
-const Unit = factory_mathjsCompat.constructors.Unit;
+const Unit = factory_compatBridge.constructors.Unit;
 /** Resolve the MathJS numeric value of a constant using the supplied configuration. */
 export function configuredMathjsConstant(
   name: keyof typeof mathConstants | 'Infinity' | 'NaN',

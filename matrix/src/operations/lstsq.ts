@@ -31,7 +31,7 @@ const LSTSQ_EPS = 2.220446049250313e-16;
  * @param b - Right-hand side, read by `readRightHandSide`: a vector with one entry per row of `A`
  *   (a 1-D array or a typed array of numbers), an `m x k` nested array, a `DenseMatrix` or a
  *   `SparseMatrix` (`m` rows: an `m x k` right side; one row and `m` columns: a vector), or an
- *   object with a `toArray` method (the MathJS matrix). An entry that is a numeric string, a
+ *   object with a `toArray` method (the bridge matrix of the functions package). An entry that is a numeric string, a
  *   boolean or a bigint is read as its number; `null` and `undefined` are 0.
  * @returns The `n`-vector `x` for a vector `b`, or the `n x k` nested array for a matrix `b`.
  * @throws {RangeError} if `b` has the wrong length or any entry is not finite.

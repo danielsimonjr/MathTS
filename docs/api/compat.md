@@ -479,7 +479,7 @@ honours `includeEnd` on those paths.
 **Dependencies** (1):
 `createTyped`
 
-**Factory / uncategorized** (673):
+**Factory / uncategorized** (670):
 `abs`
 `acos`
 `acosh`
@@ -492,7 +492,6 @@ honours `includeEnd` on those paths.
 `and`
 `apply`
 `arg`
-`ArgumentsError`
 `asec`
 `asech`
 `asin`
@@ -919,7 +918,6 @@ honours `includeEnd` on those paths.
 `det`
 `diag`
 `diff`
-`DimensionError`
 `distance`
 `divide`
 `divideScalar`
@@ -958,7 +956,6 @@ honours `includeEnd` on those paths.
 `ifft`
 `im`
 `index`
-`IndexError`
 `intersect`
 `inv`
 `invmod`
@@ -1612,9 +1609,10 @@ honours `includeEnd` on those paths.
 `zetaDependencies`
 `zpk2tfDependencies`
 
-### Classes & types (31)
+### Classes & types (34)
 
 `AccessorNode`
+`ArgumentsError`
 `ArrayNode`
 `AssignmentNode`
 `BigNumber`
@@ -1624,6 +1622,7 @@ honours `includeEnd` on those paths.
 `ConditionalNode`
 `ConstantNode`
 `DenseMatrix`
+`DimensionError`
 `FibonacciHeap`
 `Fraction`
 `FunctionAssignmentNode`
@@ -1631,6 +1630,7 @@ honours `includeEnd` on those paths.
 `Help`
 `ImmutableDenseMatrix`
 `Index`
+`IndexError`
 `IndexNode`
 `Matrix`
 `Node`

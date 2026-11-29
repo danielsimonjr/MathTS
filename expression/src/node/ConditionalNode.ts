@@ -3,6 +3,7 @@ import { isBigNumber, isComplex, isNode, isUnit, typeOf } from '../utils/is.js';
 import { factory } from '../utils/factory.js';
 import { getPrecedence } from '../operators.js';
 import type { MathNode, StringOptions } from './Node.js';
+import { jsonTagged, type JsonTagged } from '@danielsimonjr/mathts-core/internal';
 
 const name = 'ConditionalNode';
 const dependencies = ['Node'];
@@ -212,13 +213,15 @@ export const createConditionalNode = /* #__PURE__ */ factory(
       /**
        * Get a JSON representation of the node
        */
-      toJSON(): { mathjs: string; condition: MathNode; trueExpr: MathNode; falseExpr: MathNode } {
-        return {
-          mathjs: name,
+      toJSON(): JsonTagged<
+        string,
+        { condition: MathNode; trueExpr: MathNode; falseExpr: MathNode }
+      > {
+        return jsonTagged(name, {
           condition: this.condition,
           trueExpr: this.trueExpr,
           falseExpr: this.falseExpr,
-        };
+        });
       }
 
       /**

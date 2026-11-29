@@ -19,8 +19,8 @@ export function buildMockedFunctionsModule(
   const out: Record<string, unknown> = { ...orig };
   for (const k of WRAPPED) {
     const exported = k === 'abs' || k === 'sqrt' ? k : `factory_${k}`;
-    const bindings = k === 'sqrt' ? (orig.factory_mathjsCompat as Record<string, unknown>) : orig;
-    const targetExports = k === 'sqrt' ? (out.factory_mathjsCompat = { ...bindings }) : out;
+    const bindings = k === 'sqrt' ? (orig.factory_compatBridge as Record<string, unknown>) : orig;
+    const targetExports = k === 'sqrt' ? (out.factory_compatBridge = { ...bindings }) : out;
     targetExports[exported] = new Proxy(bindings[exported] as (...a: unknown[]) => unknown, {
       apply(target, thisArg, args) {
         counts.typed[k] = (counts.typed[k] ?? 0) + 1;

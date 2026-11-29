@@ -1,14 +1,14 @@
-import { factory_mathjsCompat } from '@danielsimonjr/mathts-functions';
+import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
 import { compatHelpDocForSearch } from './compat-help.js';
 import { instanceSymbols } from './instance-symbols.js';
 
 import { compatReplacer as replacer, reviveWithClasses } from './serialization.js';
 
-const factory: typeof factory_mathjsCompat.factory = factory_mathjsCompat.factory;
-const fractionPart: typeof factory_mathjsCompat.fractionPart = factory_mathjsCompat.fractionPart;
-const factories = /* #__PURE__ */ factory_mathjsCompat.compatFactoryExports();
+const factory: typeof factory_compatBridge.factory = factory_compatBridge.factory;
+const fractionPart: typeof factory_compatBridge.fractionPart = factory_compatBridge.fractionPart;
+const factories = /* #__PURE__ */ factory_compatBridge.compatFactoryExports();
 type ConstructorFactory<T> = ReturnType<typeof factory<Record<string, unknown>, T>>;
-type CompatFactoryExports = ReturnType<typeof factory_mathjsCompat.compatFactoryExports>;
+type CompatFactoryExports = ReturnType<typeof factory_compatBridge.compatFactoryExports>;
 
 const mathjsCreateAcos: CompatFactoryExports['createAcos'] = factories.createAcos;
 const mathjsCreateAcosh: CompatFactoryExports['createAcosh'] = factories.createAcosh;
@@ -107,11 +107,11 @@ const createMatrixClass: ConstructorFactory<(typeof instanceSymbols)['Matrix']> 
 
 /** Factory for the DenseMatrix constructor in a selected dependency bundle. */
 const createDenseMatrixClass: ConstructorFactory<
-  (typeof factory_mathjsCompat.constructors)['DenseMatrix']
+  (typeof factory_compatBridge.constructors)['DenseMatrix']
 > = /* #__PURE__ */ factory(
   'DenseMatrix',
   ['Matrix', 'config'],
-  () => factory_mathjsCompat.constructors.DenseMatrix,
+  () => factory_compatBridge.constructors.DenseMatrix,
   { isClass: true }
 );
 
@@ -413,11 +413,11 @@ const typeOfDependencies: UnaryBundle<'createTypeOf'> = {
 };
 
 const createSparseMatrixClass: ConstructorFactory<
-  (typeof factory_mathjsCompat.constructors)['SparseMatrix']
+  (typeof factory_compatBridge.constructors)['SparseMatrix']
 > = /* #__PURE__ */ factory(
   'SparseMatrix',
   ['Matrix', 'isZero', 'numeric', 'typed'],
-  () => factory_mathjsCompat.constructors.SparseMatrix,
+  () => factory_compatBridge.constructors.SparseMatrix,
   { isClass: true }
 );
 

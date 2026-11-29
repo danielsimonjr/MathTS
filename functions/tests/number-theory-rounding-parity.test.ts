@@ -37,7 +37,10 @@ describe('rounding and complex scalar parity (#1339)', () => {
   });
 
   it('matches the principal complex root and keeps the exact imaginary zero', () => {
-    expect(JSON.stringify(pow(-8, 1 / 3))).toBe(JSON.stringify(ref.pow(-8, 1 / 3)));
+    // The serialized fields agree with mathjs; the type key is `mathts` here, `mathjs` there.
+    expect(JSON.stringify(pow(-8, 1 / 3))).toBe(
+      JSON.stringify(ref.pow(-8, 1 / 3)).replace('"mathjs"', '"mathts"')
+    );
     expect(evaluate('sqrt(-4)^2')).toMatchObject({ re: -4, im: 0 });
     const result = hypot(bignumber(2), NaN);
     expect(result).toBeInstanceOf(BigNumber);

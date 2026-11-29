@@ -1,11 +1,22 @@
 import { isBigNumber, isFraction } from '@danielsimonjr/mathts-core';
+import {
+  LEGACY_JSON_TYPE_KEY,
+  findJsonTypeKey,
+  readJsonTypeTag,
+  setJsonTypeKey,
+} from '@danielsimonjr/mathts-core/internal';
 import { isMathjsFraction } from './mathjs-fraction-class.js';
 import {
-  factory_mathjsCompat,
+  factory_compatBridge,
   replacer as nativeReplacer,
   reviver as nativeReviver,
 } from '@danielsimonjr/mathts-functions';
 import { instanceSymbols } from './instance-symbols.js';
+
+// compat output must equal that of mathjs, whose type tag is the key `mathjs`. The native
+// packages write `mathts` by default and share their classes with compat, so the key is a
+// process-wide setting: loading compat selects the mathjs key for every `toJSON()`.
+setJsonTypeKey(LEGACY_JSON_TYPE_KEY);
 
 /** Serialize MathTS numeric values in MathJS's JSON representation. */
 export function compatReplacer(this: unknown, key: string, value: unknown): unknown {
@@ -24,13 +35,13 @@ export function compatReplacer(this: unknown, key: string, value: unknown): unkn
     };
   }
   if (isBigNumber(original)) {
-    return { mathjs: 'BigNumber', value: factory_mathjsCompat.string(original) };
+    return { mathjs: 'BigNumber', value: factory_compatBridge.string(original) };
   }
   return nativeReplacer(key, value);
 }
 
 function assertReviverTagShape(value: object): void {
-  const tag = Reflect.get(value, 'mathjs');
+  const tag = readJsonTypeTag(value);
   if (tag === 'BigNumber' && !Object.hasOwn(value, 'value')) {
     throw new Error('[DecimalError] Invalid argument: undefined');
   }
@@ -41,10 +52,12 @@ function assertReviverTagShape(value: object): void {
 
 /** Revive tagged values using only the supplied classes. */
 export function reviveWithClasses(value: unknown, classes: Record<string, unknown>): unknown {
-  if (typeof value !== 'object' || value === null || !Object.hasOwn(value, 'mathjs')) return value;
+  if (typeof value !== 'object' || value === null || findJsonTypeKey(value) === undefined) {
+    return value;
+  }
   assertReviverTagShape(value);
-  const tag = Reflect.get(value, 'mathjs');
-  if (typeof tag !== 'string' || !Object.hasOwn(classes, tag)) return value;
+  const tag = readJsonTypeTag(value);
+  if (tag === undefined || !Object.hasOwn(classes, tag)) return value;
   const constructor = classes[tag] as { fromJSON?: (input: unknown) => unknown } | undefined;
   return typeof constructor?.fromJSON === 'function' ? constructor.fromJSON(value) : value;
 }
@@ -63,10 +76,10 @@ export function reviveInstanceValue(
   Unit: typeof instanceSymbols.Unit,
   classes: Record<string, unknown> = instanceSymbols
 ): unknown {
-  if (value && typeof value === 'object' && Object.hasOwn(value, 'mathjs')) {
+  if (value && typeof value === 'object' && findJsonTypeKey(value) !== undefined) {
     assertReviverTagShape(value);
-    const tag = Reflect.get(value, 'mathjs');
-    if (typeof tag === 'string' && INSTANCE_WRAPPED_TAGS.has(tag)) {
+    const tag = readJsonTypeTag(value);
+    if (tag !== undefined && INSTANCE_WRAPPED_TAGS.has(tag)) {
       return reviveWithClasses(value, {
         ...classes,
         Unit,
@@ -109,7 +122,7 @@ export function buildInstanceReviveClasses(instance: SerializationHost): Record<
 export function bindInstanceSerialization(instance: SerializationHost): void {
   instance.replacer = compatReplacer;
   instance.reviver = (key: string, value: unknown) => {
-    if (value && typeof value === 'object' && Object.hasOwn(value, 'mathjs')) {
+    if (value && typeof value === 'object' && findJsonTypeKey(value) !== undefined) {
       return reviveInstanceValue(key, value, instance.Unit, buildInstanceReviveClasses(instance));
     }
     return nativeReviver(key, value);

@@ -1,13 +1,10 @@
 import { Complex as ComplexClass } from 'complex.js';
+import type { JsonTagged } from '@danielsimonjr/mathts-core/internal';
 
 /**
  * JSON representation of a Complex number
  */
-export interface ComplexJSON {
-  mathjs: 'Complex';
-  re: number;
-  im: number;
-}
+export type ComplexJSON = JsonTagged<'Complex', { re: number; im: number }>;
 
 /**
  * Polar representation of a Complex number

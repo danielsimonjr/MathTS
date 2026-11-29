@@ -48,7 +48,7 @@ describe('#975 divide(matrix, matrix) is a * inv(b)', () => {
   });
   it('divide(matrix(A), matrix(A)) is a dense identity matrix', () => {
     const r = divide(matrix(A), matrix(A)) as { constructor: { name: string }; toArray(): unknown };
-    expect(r.constructor.name).toBe('MathJSDenseMatrix');
+    expect(r.constructor.name).toBe('BridgeDenseMatrix');
     expect(r.toArray()).toEqual(I2);
   });
   it('divide(A, [[2,0],[0,4]]) is [[0.5,0.5],[1.5,1]]', () => {
@@ -83,7 +83,7 @@ describe('#975 divide(matrix, matrix) is a * inv(b)', () => {
       _index: number[];
       _ptr: number[];
     };
-    expect(r.constructor.name).toBe('MathJSSparseMatrix');
+    expect(r.constructor.name).toBe('BridgeSparseMatrix');
     expect(round(plain(r))).toEqual(I2);
     expect(r._index).toEqual(live._index);
     expect(r._ptr).toEqual(live._ptr);

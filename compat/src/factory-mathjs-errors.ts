@@ -1,4 +1,4 @@
-import { MathjsError } from '@danielsimonjr/mathts-core/internal';
+import { MathError } from '@danielsimonjr/mathts-core/internal';
 
 /** mathjs factory function plus `isFactory`, `fn`, and `dependencies` metadata. */
 export type CompatFactory = ((scope: Record<string, unknown>) => unknown) & {
@@ -14,7 +14,7 @@ export function wrapFactoryMathjsErrors(factory: CompatFactory): CompatFactory {
     try {
       return inner(scope);
     } catch (error) {
-      if (error instanceof MathjsError) {
+      if (error instanceof MathError) {
         throw new Error(error.message);
       }
       throw error;

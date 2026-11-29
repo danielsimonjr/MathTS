@@ -13,7 +13,7 @@ const config = mathFunctions.config();
 const scope: Record<string, unknown> = {
   ...(mathFunctions as unknown as Record<string, unknown>),
   config,
-  typed: mathFunctions.factory_mathjsCompat.createCompatTyped(),
+  typed: mathFunctions.factory_compatBridge.createCompatTyped(),
 };
 
 export const compatMathjsEigs = createEigs(scope) as (...args: unknown[]) => unknown;

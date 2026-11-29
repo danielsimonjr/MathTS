@@ -9,7 +9,7 @@ import { describe, it, expect, expectTypeOf } from 'vitest';
 import { median, mode, mad, matrix, bignumber, parallelFFT } from '../src/index.js';
 import { DenseMatrix, SparseMatrix } from '@danielsimonjr/mathts-matrix';
 import type { BridgeMatrix } from '../src/index.js';
-import type { MathJSDenseMatrix, MathJSSparseMatrix } from '../src/factories/matrix-bridge.js';
+import type { BridgeDenseMatrix, BridgeSparseMatrix } from '../src/factories/matrix-bridge.js';
 
 const XS: number[] = [4, 1, 3, 2, 5];
 const GRID: number[][] = [
@@ -117,8 +117,8 @@ describe('matrix() and sparse() return the bridge matrix', () => {
   it('both run-time classes have every member of BridgeMatrix', () => {
     // `BridgeMatrix` is the public name of the two classes that are not exported. A member that
     // one class lacks, or types in another way, fails here at compile time.
-    expectTypeOf<MathJSDenseMatrix>().toMatchTypeOf<BridgeMatrix>();
-    expectTypeOf<MathJSSparseMatrix>().toMatchTypeOf<BridgeMatrix>();
+    expectTypeOf<BridgeDenseMatrix>().toMatchTypeOf<BridgeMatrix>();
+    expectTypeOf<BridgeSparseMatrix>().toMatchTypeOf<BridgeMatrix>();
     expectTypeOf(matrix([1, 2])).toEqualTypeOf<BridgeMatrix>();
   });
 

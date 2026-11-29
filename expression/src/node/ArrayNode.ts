@@ -5,6 +5,7 @@ import { factory } from '../utils/factory.js';
 import { currentConfig } from '../utils/current-config.js';
 import type { MathNode, StringOptions } from './Node.js';
 import { mapChildArray } from './Node.js';
+import { jsonTagged, type JsonTagged } from '@danielsimonjr/mathts-core/internal';
 
 const name = 'ArrayNode';
 const dependencies = ['Node'];
@@ -132,11 +133,8 @@ export const createArrayNode = /* #__PURE__ */ factory(
       /**
        * Get a JSON representation of the node
        */
-      toJSON(): { mathjs: string; items: MathNode[] } {
-        return {
-          mathjs: name,
-          items: this.items,
-        };
+      toJSON(): JsonTagged<string, { items: MathNode[] }> {
+        return jsonTagged(name, { items: this.items });
       }
 
       /**

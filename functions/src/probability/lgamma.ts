@@ -97,8 +97,9 @@ function lgammaFactory(compatibility = false) {
       bigint: (n: bigint): number => evaluateReal(bigintToNumber(n)),
       Complex: lgammaComplex,
       BigNumber: function () {
+        // The compat variant keeps the text of mathjs, which its parity tests compare.
         throw new Error(
-          "mathjs doesn't yet provide an implementation of the algorithm lgamma for BigNumber"
+          `${compatibility ? 'mathjs' : 'MathTS'} doesn't yet provide an implementation of the algorithm lgamma for BigNumber`
         );
       },
     });
@@ -189,5 +190,5 @@ function lgammaFactory(compatibility = false) {
 /** Create the native logarithm of the gamma magnitude. */
 export const createLgamma = /* #__PURE__ */ lgammaFactory();
 
-/** Create the MathJS real and complex log-gamma function. */
-export const createMathJSLgamma = /* #__PURE__ */ lgammaFactory(true);
+/** Create the mathjs-compatible real and complex log-gamma function. */
+export const createCompatLgamma = /* #__PURE__ */ lgammaFactory(true);

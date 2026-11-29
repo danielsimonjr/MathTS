@@ -3,14 +3,12 @@ import { format } from '../../utils/string.js';
 import { hasOwnProperty, lazy } from '../../utils/object.js';
 import { factory } from '../../utils/factory.js';
 import type { TypedFunction } from '../../core/function/typed.js';
+import { jsonTagged, type JsonTagged } from '@danielsimonjr/mathts-core/internal';
 
 /**
  * JSON representation of a Chain
  */
-export interface ChainJSON {
-  mathjs: 'Chain';
-  value: unknown;
-}
+export type ChainJSON = JsonTagged<'Chain', { value: unknown }>;
 
 /**
  * Chain instance interface
@@ -143,10 +141,7 @@ export const createChainClass = /* #__PURE__ */ factory(
      * @returns {Object}
      */
     Chain.prototype.toJSON = function (this: ChainInstance): ChainJSON {
-      return {
-        mathjs: 'Chain',
-        value: this.value,
-      };
+      return jsonTagged('Chain', { value: this.value });
     };
 
     /**

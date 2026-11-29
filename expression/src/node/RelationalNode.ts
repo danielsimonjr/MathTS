@@ -6,6 +6,7 @@ import { latexOperators } from '../utils/latex.js';
 import { escapeMathML, inlineOperator } from '../utils/mathml.js';
 import { factory } from '../utils/factory.js';
 import type { MathNode } from './Node.js';
+import { jsonTagged, type JsonTagged } from '@danielsimonjr/mathts-core/internal';
 
 // Type definitions
 
@@ -216,12 +217,8 @@ export const createRelationalNode = /* #__PURE__ */ factory(
       /**
        * Get a JSON representation of the node
        */
-      toJSON(): { mathjs: string; conditionals: string[]; params: MathNode[] } {
-        return {
-          mathjs: name,
-          conditionals: this.conditionals,
-          params: this.params,
-        };
+      toJSON(): JsonTagged<string, { conditionals: string[]; params: MathNode[] }> {
+        return jsonTagged(name, { conditionals: this.conditionals, params: this.params });
       }
 
       /**

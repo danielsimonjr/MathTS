@@ -6,7 +6,7 @@
 import { describe, expect, it } from 'vitest';
 import { DenseMatrix, SparseMatrix } from '@danielsimonjr/mathts-matrix';
 import { bignumber, diag, evaluate, matrix, sparse, transpose } from '../src/index.js';
-import { MathJSSparseMatrix } from '../src/factories/matrix-bridge.js';
+import { BridgeSparseMatrix } from '../src/factories/matrix-bridge.js';
 
 type M = { storage(): string; size(): number[]; valueOf(): unknown };
 const asM = (x: unknown): M => x as M;
@@ -165,18 +165,18 @@ describe('diagonal: index checks, pattern matrices and the matrix package', () =
     expect(got(1)).toEqual([[0]]);
     expect(got(-1)).toEqual([[3], [0]]);
     expect(got(-2)).toEqual([[5]]);
-    const big = (m as unknown as MathJSSparseMatrix).diagonal(3);
+    const big = (m as unknown as BridgeSparseMatrix).diagonal(3);
     expect(big.size()).toEqual([0, 1]);
   });
 
   it('a BigNumber k works, and a non-integer k throws', () => {
     expect(asM(diag(S() as never, bignumber(2) as never)).valueOf()).toEqual([[3]]);
     expect(() => diag(S() as never, 0.5)).toThrow(TypeError);
-    expect(() => (S() as MathJSSparseMatrix).diagonal(0.5)).toThrow(/must be an integer/);
+    expect(() => (S() as BridgeSparseMatrix).diagonal(0.5)).toThrow(/must be an integer/);
   });
 
   it('a pattern matrix gives a pattern column', () => {
-    const p = new MathJSSparseMatrix({ values: null, index: [0, 1], ptr: [0, 1, 2], size: [2, 2] });
+    const p = new BridgeSparseMatrix({ values: null, index: [0, 1], ptr: [0, 1, 2], size: [2, 2] });
     const d = p.diagonal();
     expect(d.size()).toEqual([2, 1]);
     expect(d._values).toBeNull();

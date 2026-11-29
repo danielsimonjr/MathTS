@@ -192,7 +192,7 @@ describe('G11 multinomial overflow: the result is NaN, as mathjs 15.3.0 (a pinne
 describe('sparse element-wise ops drop sub-absTol results, as mathjs 15.3.0 does', () => {
   // mathjs's SparseMatrix `isZero` is `typed.find(isZero, [datatype])`, and `isZero` is
   // `equalScalar(x, 0)` — the `absTol`-tolerant test. A result below `absTol` (default 1e-15)
-  // is therefore not stored. The PR's new `MathJSSparseMatrix.isZero` / `isZero_Full` in
+  // is therefore not stored. The PR's new `BridgeSparseMatrix.isZero` / `isZero_Full` in
   // `functions/src/factories/matrix-bridge.ts` call `isZeroScalar`, an EXACT `=== 0` test
   // (`isExactZero`), so a sub-`absTol` entry is stored where mathjs drops it. This regressed
   // from the base branch, where the sparse helpers used `equalScalar(v, 0)`.

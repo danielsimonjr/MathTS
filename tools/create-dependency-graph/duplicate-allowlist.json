@@ -219,7 +219,7 @@
     {
       "names": ["ConfigOptions"],
       "filesGlob": ["core/src/config.ts", "functions/src/core/function/config.ts"],
-      "reason": "functions' copy is Partial<MathJsConfig> & {epsilon}, a legacy-compat partial wrapper for the config() function's overload \u2014 not a copy of core's full ConfigOptions (which functions/src/core/config.ts already re-exports as-is from @danielsimonjr/mathts-core/internal). 2026-07 type-dedup pass."
+      "reason": "functions' copy is a Partial of core's ConfigOptions plus {epsilon}, a legacy-compat partial wrapper for the config() function's overload \u2014 not a copy of core's full ConfigOptions (which functions/src/core/config.ts already re-exports as-is from @danielsimonjr/mathts-core/internal). 2026-07 type-dedup pass."
     },
     {
       "names": ["ExecutionMode"],
@@ -469,7 +469,7 @@
     {
       "names": ["create"],
       "filesGlob": ["compat/src/index.ts", "functions/src/core/create.ts"],
-      "reason": "three distinct instance-creators: compat/src/index.ts's create builds a mathjs-compat MathInstance; functions/src/core/create.ts's builds a MathJsInstance from factories; core/src/factory.ts's create (left canonical) is the core factory-registry constructor. Different contracts per package. 2026-07 dedup campaign, closing tail slice."
+      "reason": "three distinct instance-creators: compat/src/index.ts's create builds a mathjs-compat MathInstance; functions/src/core/create.ts's builds a MathTSInstance from factories; core/src/factory.ts's create (left canonical) is the core factory-registry constructor. Different contracts per package. 2026-07 dedup campaign, closing tail slice."
     },
     {
       "names": ["createChain"],

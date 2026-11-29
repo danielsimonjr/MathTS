@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeAll } from 'vitest';
 import { create, all } from 'mathjs';
 import { Fraction, Unit as CoreUnit } from '@danielsimonjr/mathts-core';
-import { factory_mathjsCompat } from '@danielsimonjr/mathts-functions';
+import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
 import { create as createCompat, all as compatAll } from '../../src/index.js';
 
 /**
@@ -215,7 +215,7 @@ describe('F4: the source-scan guard catches multi-line Fraction signatures', () 
 // ---------------------------------------------------------------------------
 describe('compat Unit converter patch does not mutate native Unit', () => {
   const third = new Fraction(1n, 3n);
-  const nativeShared = factory_mathjsCompat.constructors.Unit as {
+  const nativeShared = factory_compatBridge.constructors.Unit as {
     typeConverters: { BigNumber: (x: never) => unknown };
   };
 
@@ -236,7 +236,7 @@ describe('compat Unit converter patch does not mutate native Unit', () => {
     expect(converterThrows(CoreUnit.typeConverters.BigNumber)).toBe(threwBefore);
   });
 
-  it('leaves functions factory_mathjsCompat Unit converters unchanged', () => {
+  it('leaves functions factory_compatBridge Unit converters unchanged', () => {
     const before = nativeShared.typeConverters.BigNumber;
     const convertersBefore = nativeShared.typeConverters;
     const threwBefore = converterThrows(before);

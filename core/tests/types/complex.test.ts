@@ -93,7 +93,7 @@ describe('Complex', () => {
 
     it('should convert to JSON', () => {
       const json = new Complex(3, 4).toJSON();
-      expect(json.mathjs).toBe('Complex');
+      expect(json.mathts).toBe('Complex');
       expect(json.re).toBe(3);
       expect(json.im).toBe(4);
     });

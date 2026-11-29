@@ -16,6 +16,7 @@ import { escape } from '../utils/string.js';
 import { toMathMLSymbol } from '../utils/mathml.js';
 import type { MathNode } from './Node.js';
 import { mapChildArray } from './Node.js';
+import { jsonTagged, type JsonTagged } from '@danielsimonjr/mathts-core/internal';
 
 // Type definitions
 
@@ -247,12 +248,8 @@ export const createIndexNode = /* #__PURE__ */ factory(
       /**
        * Get a JSON representation of the node
        */
-      toJSON(): { mathjs: string; dimensions: MathNode[]; dotNotation: boolean } {
-        return {
-          mathjs: name,
-          dimensions: this.dimensions,
-          dotNotation: this.dotNotation,
-        };
+      toJSON(): JsonTagged<string, { dimensions: MathNode[]; dotNotation: boolean }> {
+        return jsonTagged(name, { dimensions: this.dimensions, dotNotation: this.dotNotation });
       }
 
       /**

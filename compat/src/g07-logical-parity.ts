@@ -7,7 +7,7 @@
  * row (keep a non-nullish left value, including a plain object) is unchanged.
  */
 import * as mathFunctions from '@danielsimonjr/mathts-functions';
-import { factory_mathjsCompat } from '@danielsimonjr/mathts-functions';
+import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
 import { createAnd, createNot, createNullish, createOr, createXor } from './all-factories.js';
 
 /** Factory-bound logical/nullish callables used on the compat instance (mathjs 15.3.0). */
@@ -21,7 +21,7 @@ export type G07LogicalFns = {
 
 /** Factory-built logical surface matching mathjs 15.3.0. */
 export function createG07LogicalParity(): G07LogicalFns {
-  const typed = factory_mathjsCompat.createCompatTyped();
+  const typed = factory_compatBridge.createCompatTyped();
   const matrix = mathFunctions.matrix;
   const not = createNot({ typed }) as G07LogicalFns['not'];
   const and = createAnd({
@@ -30,7 +30,7 @@ export function createG07LogicalParity(): G07LogicalFns {
     zeros: mathFunctions.zeros,
     not,
   }) as G07LogicalFns['and'];
-  const { DenseMatrix, SparseMatrix } = factory_mathjsCompat.constructors;
+  const { DenseMatrix, SparseMatrix } = factory_compatBridge.constructors;
   const or = createOr({
     typed,
     matrix,

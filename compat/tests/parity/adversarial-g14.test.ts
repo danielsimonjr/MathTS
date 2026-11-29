@@ -31,7 +31,7 @@ import { describe, it, expect } from 'vitest';
 import { create, all } from 'mathjs';
 import { create as createCompat, all as compatAll } from '../../src/index.js';
 import { parse as nativeParse } from '@danielsimonjr/mathts-expression';
-import { factory_mathjsCompat } from '@danielsimonjr/mathts-functions';
+import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
 
 type Instance = ReturnType<typeof createCompat> & ReturnType<typeof create>;
 
@@ -99,7 +99,7 @@ describe('G14 #1577: every mathjs unit name, bare and under every SI prefix', ()
     // `dB`, `lm`, `lx`, `ly`, `pc`, `au`, `Å`, `Ω`, …) must NOT become units in `toTex`,
     // because mathjs prints them as plain symbols.
     /** Native core carries a wider table than mathjs; compat `Unit.UNITS` is already pinned. */
-    const coreOnly = (Object.keys(factory_mathjsCompat.constructors.Unit.UNITS) as string[]).filter(
+    const coreOnly = (Object.keys(factory_compatBridge.constructors.Unit.UNITS) as string[]).filter(
       (n) => !UNIT_NAMES.includes(n)
     );
     expect(coreOnly.length).toBeGreaterThan(50);
@@ -484,7 +484,7 @@ describe('G14: creating a compat instance must not mutate native', () => {
   });
 
   it('does not rewrite native Unit.UNITS or isValuelessUnit', () => {
-    const NativeUnit = factory_mathjsCompat.constructors.Unit;
+    const NativeUnit = factory_compatBridge.constructors.Unit;
     const keysBefore = Object.keys(NativeUnit.UNITS).sort();
     const unitsObjectBefore = NativeUnit.UNITS;
     const isValuelessBefore = NativeUnit.isValuelessUnit;
@@ -511,7 +511,7 @@ describe('G14: creating a compat instance must not mutate native', () => {
   });
 
   it('does not leak a UNITS write on the compat instance into native', () => {
-    const NativeUnit = factory_mathjsCompat.constructors.Unit;
+    const NativeUnit = factory_compatBridge.constructors.Unit;
     expect(Object.hasOwn(NativeUnit.UNITS, '__g14_probe__')).toBe(false);
     const math = createCompat(compatAll);
     const units = math.Unit.UNITS as Record<string, unknown>;

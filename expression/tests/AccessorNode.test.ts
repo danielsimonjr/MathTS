@@ -262,7 +262,7 @@ describe('AccessorNode - toJSON / fromJSON', () => {
     const idx = makePropertyIndex('bar');
     const node = new AccessorNode(sym, idx, false);
     const json = node.toJSON();
-    expect(json.mathjs).toBe('AccessorNode');
+    expect(json.mathts).toBe('AccessorNode');
     expect(json.object).toBe(sym);
     expect(json.index).toBe(idx);
     expect(json.optionalChaining).toBe(false);

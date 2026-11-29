@@ -37,7 +37,7 @@
 | 9 matrix operations (characteristicPolynomial, cholesky, jordanForm, etc.)                     | Done                            | 2026-04-10 |
 | WASM backend integration (WASM loader, BackendManager routing)                                 | Done                            | 2026-04-05 |
 | Expression compiler/evaluator (16 node types, evaluate())                                      | Done                            | 2026-04-03 |
-| Matrix bridge (MathJSDenseMatrix, MathJSSparseMatrix CSC)                                      | Done                            | 2026-04-03 |
+| Matrix bridge (BridgeDenseMatrix, BridgeSparseMatrix CSC)                                      | Done                            | 2026-04-03 |
 | BigNumber math methods (22 Taylor series)                                                      | Done                            | 2026-04-03 |
 | Type bridge (duck-typing markers)                                                              | Done                            | 2026-04-03 |
 | WASM FFT + eig/svd + parallel dispatch                                                         | Done                            | 2026-04-05 |

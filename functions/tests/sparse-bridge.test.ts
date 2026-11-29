@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { MathJSSparseMatrix, createMatrixBridge } from '../src/factories/matrix-bridge.js';
+import { BridgeSparseMatrix, createMatrixBridge } from '../src/factories/matrix-bridge.js';
 
 /** Duck-type markers attached to bridge matrix instances. */
 type MatrixMarkers = {
@@ -9,12 +9,12 @@ type MatrixMarkers = {
   type?: string;
 };
 
-describe('MathJSSparseMatrix', () => {
+describe('BridgeSparseMatrix', () => {
   // ---- Construction ----
 
   describe('construction', () => {
     it('creates empty matrix with no args', () => {
-      const s = new MathJSSparseMatrix();
+      const s = new BridgeSparseMatrix();
       expect(s._values).toEqual([]);
       expect(s._index).toEqual([]);
       expect(s._ptr).toEqual([0]);
@@ -23,7 +23,7 @@ describe('MathJSSparseMatrix', () => {
     });
 
     it('constructs from dense 2D array', () => {
-      const s = new MathJSSparseMatrix([
+      const s = new BridgeSparseMatrix([
         [1, 0],
         [0, 2],
       ]);
@@ -34,7 +34,7 @@ describe('MathJSSparseMatrix', () => {
     });
 
     it('constructs from CSC object with values/index/ptr/size', () => {
-      const s = new MathJSSparseMatrix({
+      const s = new BridgeSparseMatrix({
         values: [3, 5, 7],
         index: [0, 1, 0],
         ptr: [0, 2, 3],
@@ -47,7 +47,7 @@ describe('MathJSSparseMatrix', () => {
     });
 
     it('constructs from CSC object with underscore-prefixed fields', () => {
-      const s = new MathJSSparseMatrix({
+      const s = new BridgeSparseMatrix({
         _values: [10, 20],
         _index: [0, 1],
         _ptr: [0, 1, 2],
@@ -59,7 +59,7 @@ describe('MathJSSparseMatrix', () => {
     });
 
     it('constructs from { data, size } object', () => {
-      const s = new MathJSSparseMatrix({
+      const s = new BridgeSparseMatrix({
         data: [
           [1, 0, 3],
           [0, 2, 0],
@@ -73,7 +73,7 @@ describe('MathJSSparseMatrix', () => {
     });
 
     it('handles pattern-only matrix (values = null)', () => {
-      const s = new MathJSSparseMatrix({
+      const s = new BridgeSparseMatrix({
         values: null,
         index: [0, 1],
         ptr: [0, 1, 2],
@@ -91,7 +91,7 @@ describe('MathJSSparseMatrix', () => {
 
   describe('duck-typing', () => {
     it('has correct type markers', () => {
-      const s = new MathJSSparseMatrix();
+      const s = new BridgeSparseMatrix();
       expect((s as MatrixMarkers).isSparseMatrix).toBe(true);
       expect((s as MatrixMarkers).isMatrix).toBe(true);
       expect((s as MatrixMarkers).isDenseMatrix).toBe(false);
@@ -99,7 +99,7 @@ describe('MathJSSparseMatrix', () => {
     });
 
     it('has rows and cols getters', () => {
-      const s = new MathJSSparseMatrix([
+      const s = new BridgeSparseMatrix([
         [1, 0, 3],
         [0, 2, 0],
       ]);
@@ -112,7 +112,7 @@ describe('MathJSSparseMatrix', () => {
 
   describe('get', () => {
     it('returns correct values', () => {
-      const s = new MathJSSparseMatrix([
+      const s = new BridgeSparseMatrix([
         [1, 0, 3],
         [0, 2, 0],
       ]);
@@ -125,7 +125,7 @@ describe('MathJSSparseMatrix', () => {
     });
 
     it('throws on out-of-range index', () => {
-      const s = new MathJSSparseMatrix([[1]]);
+      const s = new BridgeSparseMatrix([[1]]);
       expect(() => s.get([1, 0])).toThrow(RangeError);
       expect(() => s.get([0, 1])).toThrow(RangeError);
     });
@@ -133,7 +133,7 @@ describe('MathJSSparseMatrix', () => {
 
   describe('set', () => {
     it('updates existing entry', () => {
-      const s = new MathJSSparseMatrix([
+      const s = new BridgeSparseMatrix([
         [1, 0],
         [0, 2],
       ]);
@@ -143,7 +143,7 @@ describe('MathJSSparseMatrix', () => {
     });
 
     it('inserts new entry', () => {
-      const s = new MathJSSparseMatrix([
+      const s = new BridgeSparseMatrix([
         [1, 0],
         [0, 2],
       ]);
@@ -154,7 +154,7 @@ describe('MathJSSparseMatrix', () => {
     });
 
     it('removes entry when set to zero', () => {
-      const s = new MathJSSparseMatrix([
+      const s = new BridgeSparseMatrix([
         [1, 0],
         [0, 2],
       ]);
@@ -164,14 +164,14 @@ describe('MathJSSparseMatrix', () => {
     });
 
     it('expands matrix dimensions as needed', () => {
-      const s = new MathJSSparseMatrix([[1]]);
+      const s = new BridgeSparseMatrix([[1]]);
       s.set([2, 3], 5);
       expect(s._size).toEqual([3, 4]);
       expect(s.get([2, 3])).toBe(5);
     });
 
     it('returns this for chaining', () => {
-      const s = new MathJSSparseMatrix([[0]]);
+      const s = new BridgeSparseMatrix([[0]]);
       const result = s.set([0, 0], 1);
       expect(result).toBe(s);
     });
@@ -185,7 +185,7 @@ describe('MathJSSparseMatrix', () => {
         [1, 0],
         [0, 2],
       ];
-      const s = new MathJSSparseMatrix(data);
+      const s = new BridgeSparseMatrix(data);
       expect(s.valueOf()).toEqual(data);
       expect(s.toArray()).toEqual(data);
     });
@@ -196,7 +196,7 @@ describe('MathJSSparseMatrix', () => {
         [4, 0, 0],
         [0, 5, 0],
       ];
-      const s = new MathJSSparseMatrix(data);
+      const s = new BridgeSparseMatrix(data);
       expect(s.valueOf()).toEqual(data);
     });
   });
@@ -205,7 +205,7 @@ describe('MathJSSparseMatrix', () => {
 
   describe('clone', () => {
     it('creates independent copy', () => {
-      const s = new MathJSSparseMatrix([
+      const s = new BridgeSparseMatrix([
         [1, 0],
         [0, 2],
       ]);
@@ -216,7 +216,7 @@ describe('MathJSSparseMatrix', () => {
     });
 
     it('preserves datatype', () => {
-      const s = new MathJSSparseMatrix([
+      const s = new BridgeSparseMatrix([
         [1, 0],
         [0, 2],
       ]);
@@ -230,25 +230,25 @@ describe('MathJSSparseMatrix', () => {
 
   describe('create / createSparseMatrix', () => {
     it('create() builds from dense array', () => {
-      const s = new MathJSSparseMatrix();
+      const s = new BridgeSparseMatrix();
       const m = s.create([
         [1, 2],
         [3, 4],
       ]);
-      expect(m).toBeInstanceOf(MathJSSparseMatrix);
+      expect(m).toBeInstanceOf(BridgeSparseMatrix);
       expect(m.get([0, 0])).toBe(1);
       expect(m.get([1, 1])).toBe(4);
     });
 
     it('createSparseMatrix() builds from CSC opts', () => {
-      const s = new MathJSSparseMatrix();
+      const s = new BridgeSparseMatrix();
       const m = s.createSparseMatrix({
         values: [5, 10],
         index: [0, 1],
         ptr: [0, 1, 2],
         size: [2, 2],
       });
-      expect(m).toBeInstanceOf(MathJSSparseMatrix);
+      expect(m).toBeInstanceOf(BridgeSparseMatrix);
       expect(m.get([0, 0])).toBe(5);
       expect(m.get([1, 1])).toBe(10);
     });
@@ -264,7 +264,7 @@ describe('MathJSSparseMatrix', () => {
     //   math.sparse([[1],[0],[2]]).map(() => 7) => [[7],[7],[7]]
     //   s.map(() => false)                      => no stored entries
     it('visits every element when skipZeros is omitted (#985)', () => {
-      const s = new MathJSSparseMatrix([
+      const s = new BridgeSparseMatrix([
         [1, 0],
         [0, 2],
       ]);
@@ -276,7 +276,7 @@ describe('MathJSSparseMatrix', () => {
         [1, 1],
         [10, 13],
       ]);
-      expect(new MathJSSparseMatrix([[1], [0], [2]]).map(() => 7).valueOf()).toEqual([
+      expect(new BridgeSparseMatrix([[1], [0], [2]]).map(() => 7).valueOf()).toEqual([
         [7],
         [7],
         [7],
@@ -284,7 +284,7 @@ describe('MathJSSparseMatrix', () => {
     });
 
     it('visits only the stored entries when skipZeros is true', () => {
-      const s = new MathJSSparseMatrix([
+      const s = new BridgeSparseMatrix([
         [1, 0],
         [0, 2],
       ]);
@@ -295,7 +295,7 @@ describe('MathJSSparseMatrix', () => {
     });
 
     it('does not store a result that equals zero', () => {
-      const s = new MathJSSparseMatrix([
+      const s = new BridgeSparseMatrix([
         [1, 0],
         [0, 2],
       ]);
@@ -305,7 +305,7 @@ describe('MathJSSparseMatrix', () => {
     });
 
     it('maps non-zero values', () => {
-      const s = new MathJSSparseMatrix([
+      const s = new BridgeSparseMatrix([
         [1, 0],
         [0, 2],
       ]);
@@ -317,7 +317,7 @@ describe('MathJSSparseMatrix', () => {
     });
 
     it('removes entries that map to zero', () => {
-      const s = new MathJSSparseMatrix([
+      const s = new BridgeSparseMatrix([
         [1, 0],
         [0, 2],
       ]);
@@ -333,7 +333,7 @@ describe('MathJSSparseMatrix', () => {
     //   => [0,0,1],[1,0,0],[0,1,0],[1,1,2],[0,2,3],[1,2,0]   (column-major, zeros included)
     //   with skipZeros=true => [0,0,1],[1,1,2],[0,2,3]
     it('visits every element column by column when skipZeros is omitted (#985)', () => {
-      const s = new MathJSSparseMatrix([
+      const s = new BridgeSparseMatrix([
         [1, 0, 3],
         [0, 2, 0],
       ]);
@@ -352,7 +352,7 @@ describe('MathJSSparseMatrix', () => {
     });
 
     it('visits only stored entries when skipZeros is true', () => {
-      const s = new MathJSSparseMatrix([
+      const s = new BridgeSparseMatrix([
         [1, 0, 3],
         [0, 2, 0],
       ]);
@@ -372,7 +372,7 @@ describe('MathJSSparseMatrix', () => {
 
   describe('resize', () => {
     it('truncates rows', () => {
-      const s = new MathJSSparseMatrix([
+      const s = new BridgeSparseMatrix([
         [1, 0],
         [0, 2],
         [3, 0],
@@ -386,7 +386,7 @@ describe('MathJSSparseMatrix', () => {
     });
 
     it('truncates columns', () => {
-      const s = new MathJSSparseMatrix([
+      const s = new BridgeSparseMatrix([
         [1, 0, 3],
         [0, 2, 0],
       ]);
@@ -399,7 +399,7 @@ describe('MathJSSparseMatrix', () => {
     });
 
     it('extends columns', () => {
-      const s = new MathJSSparseMatrix([
+      const s = new BridgeSparseMatrix([
         [1, 0],
         [0, 2],
       ]);
@@ -417,7 +417,7 @@ describe('MathJSSparseMatrix', () => {
       const values = [1, 3, 2, 4];
       const index = [0, 1, 0, 1];
       const ptr = [0, 2, 4];
-      MathJSSparseMatrix._swapRows(0, 1, 2, values, index, ptr);
+      BridgeSparseMatrix._swapRows(0, 1, 2, values, index, ptr);
       // After swap: [[3, 4], [1, 2]]
       // Col 0: row 0->3, row 1->1 => swap => row 0->1, row 1->3
       expect(values).toEqual([3, 1, 4, 2]);
@@ -428,7 +428,7 @@ describe('MathJSSparseMatrix', () => {
       const values = [1, 2];
       const index = [0, 1];
       const ptr = [0, 1, 2];
-      MathJSSparseMatrix._swapRows(0, 1, 2, values, index, ptr);
+      BridgeSparseMatrix._swapRows(0, 1, 2, values, index, ptr);
       // After swap: row indices should change
       expect(index).toEqual([1, 0]);
     });
@@ -441,7 +441,7 @@ describe('MathJSSparseMatrix', () => {
       const index = [0, 1, 0, 1, 0, 1];
       const ptr = [0, 2, 4, 6];
       const col0: [number, number][] = [];
-      MathJSSparseMatrix._forEachRow(0, values, index, ptr, (row, val) => {
+      BridgeSparseMatrix._forEachRow(0, values, index, ptr, (row, val) => {
         col0.push([row, val as number]);
       });
       expect(col0).toEqual([
@@ -453,7 +453,7 @@ describe('MathJSSparseMatrix', () => {
 
   describe('static diagonal', () => {
     it('creates identity-like diagonal', () => {
-      const s = MathJSSparseMatrix.diagonal([3, 3], 1);
+      const s = BridgeSparseMatrix.diagonal([3, 3], 1);
       expect(s.valueOf()).toEqual([
         [1, 0, 0],
         [0, 1, 0],
@@ -462,7 +462,7 @@ describe('MathJSSparseMatrix', () => {
     });
 
     it('creates diagonal from array of values', () => {
-      const s = MathJSSparseMatrix.diagonal([3, 3], [2, 4, 6]);
+      const s = BridgeSparseMatrix.diagonal([3, 3], [2, 4, 6]);
       expect(s.valueOf()).toEqual([
         [2, 0, 0],
         [0, 4, 0],
@@ -471,7 +471,7 @@ describe('MathJSSparseMatrix', () => {
     });
 
     it('handles offset diagonal', () => {
-      const s = MathJSSparseMatrix.diagonal([3, 3], 1, 1);
+      const s = BridgeSparseMatrix.diagonal([3, 3], 1, 1);
       expect(s.valueOf()).toEqual([
         [0, 1, 0],
         [0, 0, 1],
@@ -487,7 +487,7 @@ describe('MathJSSparseMatrix', () => {
 
     it('creates sparse matrix via matrix("sparse")', () => {
       const s = matrix('sparse');
-      expect(s).toBeInstanceOf(MathJSSparseMatrix);
+      expect(s).toBeInstanceOf(BridgeSparseMatrix);
       expect(s.storage()).toBe('sparse');
     });
 
@@ -499,7 +499,7 @@ describe('MathJSSparseMatrix', () => {
         ],
         'sparse'
       );
-      expect(s).toBeInstanceOf(MathJSSparseMatrix);
+      expect(s).toBeInstanceOf(BridgeSparseMatrix);
       expect(s.get([0, 0])).toBe(1);
     });
   });
@@ -508,12 +508,12 @@ describe('MathJSSparseMatrix', () => {
 
   describe('serialization', () => {
     it('toJSON returns CSC representation', () => {
-      const s = new MathJSSparseMatrix([
+      const s = new BridgeSparseMatrix([
         [1, 0],
         [0, 2],
       ]);
       const json = s.toJSON();
-      expect(json.mathjs).toBe('SparseMatrix');
+      expect(json.mathts).toBe('SparseMatrix');
       expect(json.values).toEqual([1, 2]);
       expect(json.index).toEqual([0, 1]);
       expect(json.ptr).toEqual([0, 1, 2]);
@@ -521,7 +521,7 @@ describe('MathJSSparseMatrix', () => {
     });
 
     it('toString prints the nested-array form', () => {
-      const s = new MathJSSparseMatrix([
+      const s = new BridgeSparseMatrix([
         [1, 0],
         [0, 2],
       ]);

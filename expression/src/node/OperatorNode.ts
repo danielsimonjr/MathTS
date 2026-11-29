@@ -10,6 +10,7 @@ import { escapeMathML, inlineOperator, parenthesizeLower } from '../utils/mathml
 import { factory } from '../utils/factory.js';
 import type { MathNode } from './Node.js';
 import { mapChildArray } from './Node.js';
+import { jsonTagged, type JsonTagged } from '@danielsimonjr/mathts-core/internal';
 
 // Type definitions
 
@@ -626,22 +627,17 @@ export const createOperatorNode = /* #__PURE__ */ factory(
       /**
        * Get a JSON representation of the node
        */
-      toJSON(): {
-        mathjs: string;
-        op: string;
-        fn: string;
-        args: MathNode[];
-        implicit: boolean;
-        isPercentage: boolean;
-      } {
-        return {
-          mathjs: name,
+      toJSON(): JsonTagged<
+        string,
+        { op: string; fn: string; args: MathNode[]; implicit: boolean; isPercentage: boolean }
+      > {
+        return jsonTagged(name, {
           op: this.op,
           fn: this.fn,
           args: this.args,
           implicit: this.implicit,
           isPercentage: this.isPercentage,
-        };
+        });
       }
 
       /**

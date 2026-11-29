@@ -162,7 +162,7 @@ export const createProd = /* #__PURE__ */ factory(
   }
 );
 
-export const createMathjsProd = /* #__PURE__ */ factory(
+export const createCompatProd = /* #__PURE__ */ factory(
   name,
   ['typed', 'config', 'multiplyScalar', 'numeric'],
   (deps: Omit<ProdDependencies, 'parseNumberWithConfig'>) =>

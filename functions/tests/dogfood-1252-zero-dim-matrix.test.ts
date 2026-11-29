@@ -10,7 +10,7 @@
 
 import { describe, it, expect } from 'vitest';
 import * as math from '../src/index.js';
-import { MathJSDenseMatrix } from '../src/factories/matrix-bridge.js';
+import { BridgeDenseMatrix } from '../src/factories/matrix-bridge.js';
 
 const { matrix, bignumber, complex } = math;
 const m = math as unknown as Record<string, (...a: unknown[]) => unknown>;
@@ -31,7 +31,7 @@ describe('#1252 matrix rejects a scalar', () => {
   });
 
   it('the DenseMatrix constructor rejects a scalar', () => {
-    expect(() => new MathJSDenseMatrix(5 as never)).toThrow(TypeError);
+    expect(() => new BridgeDenseMatrix(5 as never)).toThrow(TypeError);
   });
 
   it('the edge forms are unchanged', () => {
@@ -84,7 +84,7 @@ describe('#1272 matrix rejects a malformed storage object', () => {
   });
 
   it('the DenseMatrix constructor rejects data that is not an Array', () => {
-    expect(() => new MathJSDenseMatrix({ data: 5, size: [1] } as never)).toThrow(TypeError);
+    expect(() => new BridgeDenseMatrix({ data: 5, size: [1] } as never)).toThrow(TypeError);
   });
 
   it('the valid storage objects are unchanged', () => {

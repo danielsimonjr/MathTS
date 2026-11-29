@@ -1,4 +1,4 @@
-import { factory_mathjsCompat } from '@danielsimonjr/mathts-functions';
+import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
 import {
   formatGeneric as format,
   typeOf,
@@ -17,7 +17,7 @@ import { createRealSymmetric } from './realSymmetric.js';
 import { realScale, squaresLeaveRange } from './real-scale.js';
 import { isExactZero } from './isExactZero.js';
 
-const factory = factory_mathjsCompat.factory;
+const factory = factory_compatBridge.factory;
 
 /** Scalar types supported by eigs */
 type Scalar = number | BigNumber | Complex;

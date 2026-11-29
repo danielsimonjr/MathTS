@@ -30,7 +30,7 @@ interface ParserInstance {
   remove(name: string): void;
   clear(): void;
   toJSON(): {
-    mathjs: string;
+    mathts?: string;
     variables: Record<string, unknown>;
     functions: Record<string, string>;
   };
@@ -308,7 +308,7 @@ describe('Parser - toJSON and fromJSON', () => {
     p.set('a', 42);
     p.set('b', 'hello');
     const json = p.toJSON();
-    expect(json.mathjs).toBe('Parser');
+    expect(json.mathts).toBe('Parser');
     expect(json.variables.a).toBe(42);
     expect(json.variables.b).toBe('hello');
   });
@@ -316,7 +316,7 @@ describe('Parser - toJSON and fromJSON', () => {
   it('toJSON produces empty variables and functions for empty parser', () => {
     const p = new ParserClass();
     const json = p.toJSON();
-    expect(json.mathjs).toBe('Parser');
+    expect(json.mathts).toBe('Parser');
     expect(json.variables).toEqual({});
     expect(json.functions).toEqual({});
   });

@@ -229,7 +229,7 @@ describe('#975 rich scalars against a collection', () => {
 describe('#975 result storage', () => {
   it('Array in, Array out; a factory matrix in, a factory dense matrix out', () => {
     expect(Array.isArray(MT.larger([1, 2], 1))).toBe(true);
-    expect((MT.larger(MT.matrix(A), 2) as object).constructor.name).toBe('MathJSDenseMatrix');
+    expect((MT.larger(MT.matrix(A), 2) as object).constructor.name).toBe('BridgeDenseMatrix');
   });
   it('two CSC operands give a CSC matrix with the mathjs structure', () => {
     const r = MT.smaller(
@@ -253,13 +253,13 @@ describe('#975 result storage', () => {
       _index: number[];
       _ptr: number[];
     };
-    expect(r.constructor.name).toBe('MathJSSparseMatrix');
+    expect(r.constructor.name).toBe('BridgeSparseMatrix');
     expect(r._index).toEqual(live._index);
     expect(r._ptr).toEqual(live._ptr);
   });
   it('a CSC matrix and a scalar give a dense matrix (mathjs)', () => {
     const r = MT.larger(MT.sparse(A), 1) as { constructor: { name: string } };
-    expect(r.constructor.name).toBe('MathJSDenseMatrix');
+    expect(r.constructor.name).toBe('BridgeDenseMatrix');
     expect(norm(r)).toEqual([
       [0, 1],
       [1, 1],
@@ -268,7 +268,7 @@ describe('#975 result storage', () => {
   const csr = (d: number[][]) => SparseMatrix.fromDense(DenseMatrix.fromArray(d));
   it('a public CSR matrix and a scalar give a factory dense matrix of booleans', () => {
     const r = MT.larger(csr(A), 1) as { constructor: { name: string } };
-    expect(r.constructor.name).toBe('MathJSDenseMatrix');
+    expect(r.constructor.name).toBe('BridgeDenseMatrix');
     expect(plain(r)).toEqual([
       [false, true],
       [true, true],
@@ -293,7 +293,7 @@ describe('#975 result storage', () => {
       [0, 5],
       [3, 1],
     ]) as { constructor: { name: string } };
-    expect(r.constructor.name).toBe('MathJSDenseMatrix');
+    expect(r.constructor.name).toBe('BridgeDenseMatrix');
   });
 });
 

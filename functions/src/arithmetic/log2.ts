@@ -3,7 +3,7 @@ import { promoteLogarithm } from '../utils/bigint.js';
 import { deepMap } from '../utils/collection.js';
 import { factory } from '../utils/factory.js';
 import type { TypedFunction } from '../core/function/typed.js';
-import type { MathJsConfig } from '../core/config.js';
+import type { ConfigOptions } from '../core/config.js';
 
 // Type definitions for log2
 interface ComplexType {
@@ -23,7 +23,7 @@ interface BigNumberType {
 
 interface Log2Dependencies {
   typed: TypedFunction;
-  config: MathJsConfig;
+  config: ConfigOptions;
   Complex: ComplexConstructor;
 }
 

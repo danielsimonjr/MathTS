@@ -29,7 +29,7 @@ const dependencies = ['typed', 'config', '?bignumber', '?fraction'];
 export const createUnaryMinus = /* #__PURE__ */ factory(name, dependencies, buildUnaryMinus);
 
 /** MathJS negation always converts a Boolean operand to a number. */
-export const createMathjsUnaryMinus = /* #__PURE__ */ factory(
+export const createCompatUnaryMinus = /* #__PURE__ */ factory(
   name,
   ['typed'],
   ({ typed }: Pick<UnaryMinusDependencies, 'typed'>) => buildUnaryMinus({ typed })
@@ -83,7 +83,7 @@ function buildUnaryMinus({ typed, config, bignumber, fraction }: UnaryMinusDepen
       switch (numberType) {
         case 'BigNumber':
           if (!bignumber) {
-            throw new Error('BigNumber not available. Configure mathjs with BigNumber support.');
+            throw new Error('BigNumber not available. Configure MathTS with BigNumber support.');
           }
           return bignumber(negValue);
 
@@ -92,7 +92,7 @@ function buildUnaryMinus({ typed, config, bignumber, fraction }: UnaryMinusDepen
 
         case 'Fraction':
           if (!fraction) {
-            throw new Error('Fraction not available. Configure mathjs with Fraction support.');
+            throw new Error('Fraction not available. Configure MathTS with Fraction support.');
           }
           return fraction(negValue);
 

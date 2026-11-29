@@ -452,7 +452,7 @@ export interface SymbolNodeCtor {
  */
 export type MathNodeCommon = MathNode;
 
-export type MathJsFunctionName = keyof MathJsInstance;
+export type MathTSFunctionName = keyof MathTSInstance;
 
 export interface LUDecomposition {
   L: MathCollection;
@@ -497,7 +497,7 @@ export interface DiscreteDistribution {
   variance: number;
 }
 
-export interface MathJsInstance extends MathJsFactory {
+export interface MathTSInstance extends MathTSFactory {
   e: number;
   pi: number;
   i: number;
@@ -699,7 +699,7 @@ export interface MathJsInstance extends MathJsFactory {
    * @returns The created chain
    */
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  chain<TValue>(value?: TValue): MathJsChain<TValue>;
+  chain<TValue>(value?: TValue): MathTSChain<TValue>;
 
   /**
    * Create a complex value or convert a value to a complex value.
@@ -1752,8 +1752,8 @@ export interface MathJsInstance extends MathJsFactory {
    * @param x A complex number or array with complex numbers
    * @returns The imaginary part of x
    */
-  im(x: MathJsChain<number | Complex>): MathJsChain<number>;
-  im<T extends BigNumber | MathCollection>(x: MathJsChain<T>): MathJsChain<T>;
+  im(x: MathTSChain<number | Complex>): MathTSChain<number>;
+  im<T extends BigNumber | MathCollection>(x: MathTSChain<T>): MathTSChain<T>;
 
   /**
    * Get the real part of a complex number. For a complex number a + bi,
@@ -1762,8 +1762,8 @@ export interface MathJsInstance extends MathJsFactory {
    * @param x A complex number or array of complex numbers
    * @returns The real part of x
    */
-  re(x: MathJsChain<number | Complex>): MathJsChain<number>;
-  re<T extends BigNumber | MathCollection>(x: MathJsChain<T>): MathJsChain<T>;
+  re(x: MathTSChain<number | Complex>): MathTSChain<number>;
+  re<T extends BigNumber | MathCollection>(x: MathTSChain<T>): MathTSChain<T>;
 
   /*************************************************************************
    * Geometry functions
@@ -1893,7 +1893,7 @@ export interface MathJsInstance extends MathJsFactory {
   /**
    * @deprecated backwards-compatibility old name of mapSlices
    */
-  apply: MathJsInstance['mapSlices'];
+  apply: MathTSInstance['mapSlices'];
 
   /**
    * Concatenate two or more matrices. dim: number is a zero-based
@@ -3777,7 +3777,7 @@ export interface MathJsInstance extends MathJsFactory {
 
   isSymbolNode(x: unknown): x is SymbolNode;
 
-  isChain(x: unknown): x is MathJsChain<unknown>;
+  isChain(x: unknown): x is MathTSChain<unknown>;
 
   /*************************************************************************
    * Functions -> Utils
@@ -3904,8 +3904,8 @@ export interface MathJsInstance extends MathJsFactory {
    *
    * @example
    * // imported_math_functions.ts
-   * declare module 'mathjs' {
-   *      interface MathJsInterface {
+   * declare module '@danielsimonjr/mathts-functions' {
+   *      interface MathTSInterface {
    *          hello(a: number): number;
    *      }
    * }
@@ -3917,25 +3917,20 @@ export interface MathJsInstance extends MathJsFactory {
 }
 
 /**
- * @deprecated since v12.0.0. The interface MathJsStatic has been renamed to MathJsInstance
- */
-export type MathJsStatic = MathJsInstance;
-
-/**
- * @deprecated since v12.0.0. Use MathJsFactory instead and import dependency maps directly from the library
+ * @deprecated since v12.0.0. Use MathTSFactory instead and import dependency maps directly from the library
  */
 export type FactoryDependencies = void;
 
 /*************************************************************************
  * Factory and Dependencies
  ************************************************************************/
-export interface MathJsFactory {
-  create: (factories: FactoryFunctionMap, config?: ConfigOptions) => MathJsInstance;
+export interface MathTSFactory {
+  create: (factories: FactoryFunctionMap, config?: ConfigOptions) => MathTSInstance;
 
-  factory: <T, TDeps extends readonly MathJsFunctionName[]>(
+  factory: <T, TDeps extends readonly MathTSFunctionName[]>(
     name: string,
     dependencies: TDeps,
-    create: (injected: Pick<MathJsInstance, Extract<MathJsFunctionName, TDeps[number]>>) => T,
+    create: (injected: Pick<MathTSInstance, Extract<MathTSFunctionName, TDeps[number]>>) => T,
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     meta?: any
   ) => FactoryFunction<T>;
@@ -4451,7 +4446,10 @@ export interface PolarCoordinates {
   phi: number;
 }
 
-export interface MathJSON {
+export interface UnitJSON {
+  /** The type tag that MathTS writes. */
+  mathts?: string;
+  /** The type tag that mathjs writes; read for compatibility. */
   mathjs?: string;
   value: number;
   unit: string;
@@ -4500,7 +4498,7 @@ export interface Unit {
   toNumeric(unit?: string): number | Fraction | BigNumber;
   toSI(): Unit;
   toString(): string;
-  toJSON(): MathJSON;
+  toJSON(): UnitJSON;
   formatUnits(): string;
   format(options: FormatOptions): string;
   simplify(): Unit;
@@ -4523,7 +4521,7 @@ export interface UnitStatic {
   UNITS: Record<string, Unit>;
   parse(str: string): Unit;
   isValuelessUnit(name: string): boolean;
-  fromJSON(json: MathJSON): Unit;
+  fromJSON(json: UnitJSON): Unit;
   isValidAlpha(c: string): boolean;
   createUnit(
     obj: Record<string, string | Unit | UnitDefinition>,
@@ -4638,7 +4636,7 @@ export interface ResultSet {
   entries: unknown[];
   valueOf(): unknown[];
   toString(): string;
-  toJSON(): MathJSON;
+  toJSON(): UnitJSON;
 }
 
 export interface MathNode {
@@ -4921,7 +4919,7 @@ export interface ConfigOptions {
   randomSeed?: string | null;
 }
 
-export interface MathJsChain<TValue> {
+export interface MathTSChain<TValue> {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   done(): TValue;
 
@@ -4935,18 +4933,18 @@ export interface MathJsChain<TValue> {
    * BigNumber.
    */
   bignumber(
-    this: MathJsChain<number | string | Fraction | BigNumber | bigint | Unit | boolean | null>
-  ): MathJsChain<BigNumber>;
-  bignumber<T extends MathCollection>(this: MathJsChain<T>): MathJsChain<T>;
+    this: MathTSChain<number | string | Fraction | BigNumber | bigint | Unit | boolean | null>
+  ): MathTSChain<BigNumber>;
+  bignumber<T extends MathCollection>(this: MathTSChain<T>): MathTSChain<T>;
 
   /**
    * Create a bigint, which can store integers with arbitrary precision.
    * When a matrix is provided, all elements will be converted to bigint.
    */
   bigint(
-    this: MathJsChain<number | string | Fraction | BigNumber | bigint | boolean | null>
-  ): MathJsChain<bigint>;
-  bigint<T extends MathCollection>(this: MathJsChain<T>): MathJsChain<T>;
+    this: MathTSChain<number | string | Fraction | BigNumber | bigint | boolean | null>
+  ): MathTSChain<bigint>;
+  bigint<T extends MathCollection>(this: MathTSChain<T>): MathTSChain<T>;
 
   /**
    * Create a boolean or convert a string or number to a boolean. In case
@@ -4954,8 +4952,8 @@ export interface MathJsChain<TValue> {
    * of zero. Strings can be 'true' or 'false', or can contain a number.
    * When value is a matrix, all elements will be converted to boolean.
    */
-  boolean(this: MathJsChain<string | number | boolean | null>): MathJsChain<boolean>;
-  boolean(this: MathJsChain<MathCollection>): MathJsChain<MathCollection>;
+  boolean(this: MathTSChain<string | number | boolean | null>): MathTSChain<boolean>;
+  boolean(this: MathTSChain<MathCollection>): MathTSChain<MathCollection>;
 
   /**
    * Create a complex value or convert a value to a complex value.
@@ -4963,10 +4961,10 @@ export interface MathJsChain<TValue> {
    * number
    */
   complex(
-    this: MathJsChain<Complex | string | PolarCoordinates>,
+    this: MathTSChain<Complex | string | PolarCoordinates>,
     im?: number
-  ): MathJsChain<Complex>;
-  complex(this: MathJsChain<MathCollection>): MathJsChain<MathCollection>;
+  ): MathTSChain<Complex>;
+  complex(this: MathTSChain<MathCollection>): MathTSChain<MathCollection>;
 
   /**
    * Create a user-defined unit and register it with the Unit type.
@@ -4981,10 +4979,10 @@ export interface MathJsChain<TValue> {
    * 0.
    */
   createUnit(
-    this: MathJsChain<string>,
+    this: MathTSChain<string>,
     definition?: string | UnitDefinition | Unit,
     options?: CreateUnitOptions
-  ): MathJsChain<Unit>;
+  ): MathTSChain<Unit>;
   /**
    * Create a user-defined unit and register it with the Unit type.
    * @param options (optional) An object containing any of the following
@@ -4996,9 +4994,9 @@ export interface MathJsChain<TValue> {
    * 0.
    */
   createUnit(
-    this: MathJsChain<Record<string, string | UnitDefinition | Unit>>,
+    this: MathTSChain<Record<string, string | UnitDefinition | Unit>>,
     options?: CreateUnitOptions
-  ): MathJsChain<Unit>;
+  ): MathTSChain<Unit>;
 
   /**
    * Create a fraction convert a value to a fraction.
@@ -5006,10 +5004,10 @@ export interface MathJsChain<TValue> {
    * fraction
    */
   fraction(
-    this: MathJsChain<number | string | BigNumber | bigint | Unit | Fraction | FractionDefinition>,
+    this: MathTSChain<number | string | BigNumber | bigint | Unit | Fraction | FractionDefinition>,
     denominator?: number
-  ): MathJsChain<Fraction>;
-  fraction(this: MathJsChain<MathCollection>): MathJsChain<MathCollection>;
+  ): MathTSChain<Fraction>;
+  fraction(this: MathTSChain<MathCollection>): MathTSChain<MathCollection>;
 
   /**
    * Create an index. An Index can store ranges having start, step, and
@@ -5017,7 +5015,7 @@ export interface MathJsChain<TValue> {
    * accept an Index as input.
    */
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  index(this: MathJsChain<any[]>): MathJsChain<Index>;
+  index(this: MathTSChain<any[]>): MathTSChain<Index>;
 
   /**
    * Create a Matrix. The function creates a new math.type.Matrix object
@@ -5026,10 +5024,10 @@ export interface MathJsChain<TValue> {
    * the matrix. Supported storage formats are 'dense' and 'sparse'.
    */
   matrix(
-    this: MathJsChain<MathCollection>,
+    this: MathTSChain<MathCollection>,
     format?: 'sparse' | 'dense',
     dataType?: string
-  ): MathJsChain<Matrix>;
+  ): MathTSChain<Matrix>;
 
   /**
    * Create a number or convert a string, boolean, or unit to a number.
@@ -5038,34 +5036,34 @@ export interface MathJsChain<TValue> {
    * number
    */
   number(
-    this: MathJsChain<string | number | BigNumber | bigint | Fraction | boolean | Unit | null>,
+    this: MathTSChain<string | number | BigNumber | bigint | Fraction | boolean | Unit | null>,
     valuelessUnit?: Unit | string
-  ): MathJsChain<number>;
+  ): MathTSChain<number>;
   number(
-    this: MathJsChain<MathCollection>,
+    this: MathTSChain<MathCollection>,
     valuelessUnit?: Unit | string
-  ): MathJsChain<MathCollection>;
+  ): MathTSChain<MathCollection>;
 
   /**
    * Convert a numeric input to a specific numeric type: number, BigNumber, bigint, or Fraction.
    * @param outputType The desired numeric output type
    */
   numeric(
-    this: MathJsChain<string | number | BigNumber | bigint | Fraction>,
+    this: MathTSChain<string | number | BigNumber | bigint | Fraction>,
     outputType: 'number'
-  ): MathJsChain<number>;
+  ): MathTSChain<number>;
   numeric(
-    this: MathJsChain<string | number | BigNumber | bigint | Fraction>,
+    this: MathTSChain<string | number | BigNumber | bigint | Fraction>,
     outputType: 'BigNumber'
-  ): MathJsChain<BigNumber>;
+  ): MathTSChain<BigNumber>;
   numeric(
-    this: MathJsChain<string | number | BigNumber | bigint | Fraction>,
+    this: MathTSChain<string | number | BigNumber | bigint | Fraction>,
     outputType: 'bigint'
-  ): MathJsChain<bigint>;
+  ): MathTSChain<bigint>;
   numeric(
-    this: MathJsChain<string | number | BigNumber | bigint | Fraction>,
+    this: MathTSChain<string | number | BigNumber | bigint | Fraction>,
     outputType: 'Fraction'
-  ): MathJsChain<Fraction>;
+  ): MathTSChain<Fraction>;
 
   /**
    * Create a Sparse Matrix. The function creates a new math.type.Matrix
@@ -5074,21 +5072,21 @@ export interface MathJsChain<TValue> {
    * values in the matrix.
    * @param dataType Sparse Matrix data type
    */
-  sparse(this: MathJsChain<MathCollection>, dataType?: string): MathJsChain<Matrix>;
+  sparse(this: MathTSChain<MathCollection>, dataType?: string): MathTSChain<Matrix>;
 
   /**
    * Split a unit in an array of units whose sum is equal to the original
    * unit.
    * @param parts An array of strings or valueless units
    */
-  splitUnit(this: MathJsChain<Unit>, parts: Unit[]): MathJsChain<Unit[]>;
+  splitUnit(this: MathTSChain<Unit>, parts: Unit[]): MathTSChain<Unit[]>;
 
   /**
    * Create a string or convert any object into a string. Elements of
    * Arrays and Matrices are processed element wise.
    */
-  string(this: MathJsChain<MathNumericType | string | Unit | null>): MathJsChain<string>;
-  string(this: MathJsChain<MathCollection>): MathJsChain<MathCollection>;
+  string(this: MathTSChain<MathNumericType | string | Unit | null>): MathTSChain<string>;
+  string(this: MathTSChain<MathCollection>): MathTSChain<MathCollection>;
 
   /**
    * Create a unit. Depending on the passed arguments, the function will
@@ -5096,9 +5094,9 @@ export interface MathJsChain<TValue> {
    * provided, all elements will be converted to units.
    * @param unit The unit to be created
    */
-  unit(this: MathJsChain<string>, unit?: string): MathJsChain<Unit>;
-  unit(this: MathJsChain<MathNumericType>, unit?: string): MathJsChain<Unit>;
-  unit(this: MathJsChain<MathCollection>): MathJsChain<Unit[]>;
+  unit(this: MathTSChain<string>, unit?: string): MathTSChain<Unit>;
+  unit(this: MathTSChain<MathNumericType>, unit?: string): MathTSChain<Unit>;
+  unit(this: MathTSChain<MathCollection>): MathTSChain<Unit[]>;
 
   /*************************************************************************
    * Expression functions
@@ -5108,7 +5106,7 @@ export interface MathJsChain<TValue> {
    * Parse and compile an expression. Returns a an object with a function
    * evaluate([scope]) to evaluate the compiled expression.
    */
-  compile(this: MathJsChain<MathExpression>): MathJsChain<EvalFunction>;
+  compile(this: MathTSChain<MathExpression>): MathTSChain<EvalFunction>;
 
   // TODO properly type this
   /**
@@ -5116,30 +5114,30 @@ export interface MathJsChain<TValue> {
    * @param scope Scope to read/write variables
    */
   evaluate(
-    this: MathJsChain<MathExpression | Matrix>,
+    this: MathTSChain<MathExpression | Matrix>,
     scope?: MathScope
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  ): MathJsChain<any>;
+  ): MathTSChain<any>;
   evaluate(
-    this: MathJsChain<MathExpression[]>,
+    this: MathTSChain<MathExpression[]>,
     scope?: MathScope
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  ): MathJsChain<any[]>;
+  ): MathTSChain<any[]>;
 
   /**
    * Retrieve help on a function or data type. Help files are retrieved
    * from the documentation in math.expression.docs.
    */
-  help(this: MathJsChain<unknown>): MathJsChain<unknown>;
+  help(this: MathTSChain<unknown>): MathTSChain<unknown>;
 
   /**
    * @param options Available options: nodes - a set of custome nodes
    */
   parse(
-    this: MathJsChain<MathExpression[]>,
+    this: MathTSChain<MathExpression[]>,
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     options?: any
-  ): MathJsChain<MathNode[]>;
+  ): MathTSChain<MathNode[]>;
 
   /**
    * Parse an expression. Returns a node tree, which can be evaluated by
@@ -5147,25 +5145,25 @@ export interface MathJsChain<TValue> {
    * @param options Available options: nodes - a set of custome nodes
    */
   parse(
-    this: MathJsChain<MathExpression>,
+    this: MathTSChain<MathExpression>,
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     options?: any
-  ): MathJsChain<MathNode>;
+  ): MathTSChain<MathNode>;
 
   /**
    *  Replaces variable nodes with their scoped values
    * @param scope Scope to read/write variables
    */
   resolve(
-    this: MathJsChain<MathNode>,
+    this: MathTSChain<MathNode>,
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     scope?: MathScope
-  ): MathJsChain<MathNode>;
+  ): MathTSChain<MathNode>;
   resolve(
-    this: MathJsChain<MathNode[]>,
+    this: MathTSChain<MathNode[]>,
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     scope?: MathScope
-  ): MathJsChain<MathNode[]>;
+  ): MathTSChain<MathNode[]>;
 
   /*************************************************************************
    * Algebra functions
@@ -5176,25 +5174,25 @@ export interface MathJsChain<TValue> {
    * by default. When false, output will not be simplified.
    */
   derivative(
-    this: MathJsChain<MathNode | string>,
+    this: MathTSChain<MathNode | string>,
     variable: MathNode | string,
     options?: { simplify: boolean }
-  ): MathJsChain<MathNode>;
+  ): MathTSChain<MathNode>;
 
   /**
    * Solves the linear equation system by forwards substitution. Matrix
    * must be a lower triangular matrix.
    * @param b A column vector with the b values
    */
-  lsolve(this: MathJsChain<Matrix>, b: MathCollection): MathJsChain<Matrix>;
-  lsolve(this: MathJsChain<MathArray>, b: MathCollection): MathJsChain<MathArray>;
+  lsolve(this: MathTSChain<Matrix>, b: MathCollection): MathTSChain<Matrix>;
+  lsolve(this: MathTSChain<MathArray>, b: MathCollection): MathTSChain<MathArray>;
 
   /**
    * Calculate the Matrix LU decomposition with partial pivoting. Matrix A
    * is decomposed in two matrices (L, U) and a row permutation vector p
    * where A[p,:] = L * U
    */
-  lup(this: MathJsChain<MathCollection>): MathJsChain<LUDecomposition>;
+  lup(this: MathTSChain<MathCollection>): MathTSChain<LUDecomposition>;
 
   /**
    * Solves the linear system A * x = b where A is an [n x n] matrix and b
@@ -5206,27 +5204,27 @@ export interface MathJsChain<TValue> {
    * see slu for details. Matrix must be a SparseMatrix.
    */
   lusolve(
-    this: MathJsChain<Matrix>,
+    this: MathTSChain<Matrix>,
     b: MathCollection,
     order?: number,
     threshold?: number
-  ): MathJsChain<Matrix>;
+  ): MathTSChain<Matrix>;
 
   lusolve(
-    this: MathJsChain<MathArray>,
+    this: MathTSChain<MathArray>,
     b: MathCollection,
     order?: number,
     threshold?: number
-  ): MathJsChain<MathArray>;
+  ): MathTSChain<MathArray>;
 
-  lusolve(this: MathJsChain<LUDecomposition>, b: MathCollection): MathJsChain<Matrix>;
+  lusolve(this: MathTSChain<LUDecomposition>, b: MathCollection): MathTSChain<Matrix>;
 
   /**
    * Calculate the Matrix QR decomposition. Matrix A is decomposed in two
    * matrices (Q, R) where Q is an orthogonal matrix and R is an upper
    * triangular matrix.
    */
-  qr(this: MathJsChain<MathCollection>): MathJsChain<QRDecomposition>;
+  qr(this: MathTSChain<MathCollection>): MathTSChain<QRDecomposition>;
 
   /**
    * Transform a rationalizable expression in a rational fraction. If
@@ -5239,10 +5237,10 @@ export interface MathJsChain<TValue> {
    * expression node (default)
    */
   rationalize(
-    this: MathJsChain<MathNode | string>,
+    this: MathTSChain<MathNode | string>,
     optional?: object | boolean,
     detailed?: boolean
-  ): MathJsChain<MathNode>;
+  ): MathTSChain<MathNode>;
 
   /**
    * Simplify an expression tree.
@@ -5254,20 +5252,20 @@ export interface MathJsChain<TValue> {
    * @param options Options to configure the behavior of simplify
    */
   simplify(
-    this: MathJsChain<MathNode | string>,
+    this: MathTSChain<MathNode | string>,
     rules?: SimplifyRule[],
     scope?: Map<string, MathType> | object,
     options?: SimplifyOptions
-  ): MathJsChain<MathNode>;
+  ): MathTSChain<MathNode>;
 
   simplifyConstant(
-    this: MathJsChain<MathNode | string>,
+    this: MathTSChain<MathNode | string>,
     options?: SimplifyOptions
-  ): MathJsChain<MathNode>;
+  ): MathTSChain<MathNode>;
   simplifyCore(
-    this: MathJsChain<MathNode | string>,
+    this: MathTSChain<MathNode | string>,
     options?: SimplifyOptions
-  ): MathJsChain<MathNode>;
+  ): MathTSChain<MathNode>;
 
   /**
    * Gives the number of “leaf nodes” in the parse tree of the given
@@ -5276,7 +5274,7 @@ export interface MathJsChain<TValue> {
    * the unary factorial operator does not add a leaf. On the other hand,
    * function symbols do add leaves, so `sin(x)/cos(x)` has four leaves.
    */
-  leafCount(this: MathJsChain<MathNode>): MathJsChain<number>;
+  leafCount(this: MathTSChain<MathNode>): MathTSChain<number>;
 
   /**
    * Calculate the Sparse Matrix LU decomposition with full pivoting.
@@ -5293,15 +5291,15 @@ export interface MathJsChain<TValue> {
    * with more than 10*sqr(columns) entries.
    * @param threshold Partial pivoting threshold (1 for partial pivoting)
    */
-  slu(this: MathJsChain<Matrix>, order: number, threshold: number): MathJsChain<SLUDecomposition>;
+  slu(this: MathTSChain<Matrix>, order: number, threshold: number): MathTSChain<SLUDecomposition>;
 
   /**
    * Solves the linear equation system by backward substitution. Matrix
    * must be an upper triangular matrix. U * x = b
    * @param b A column vector with the b values
    */
-  usolve(this: MathJsChain<Matrix>, b: MathCollection): MathJsChain<Matrix>;
-  usolve(this: MathJsChain<MathArray>, b: MathCollection): MathJsChain<MathArray>;
+  usolve(this: MathTSChain<Matrix>, b: MathCollection): MathTSChain<Matrix>;
+  usolve(this: MathTSChain<MathArray>, b: MathCollection): MathTSChain<MathArray>;
 
   /*************************************************************************
    * Arithmetic functions
@@ -5311,8 +5309,8 @@ export interface MathJsChain<TValue> {
    * Calculate the absolute value of a number. For matrices, the function
    * is evaluated element wise.
    */
-  abs(this: MathJsChain<Complex>): MathJsChain<number>;
-  abs<T extends MathType>(this: MathJsChain<T>): MathJsChain<T>;
+  abs(this: MathTSChain<Complex>): MathTSChain<number>;
+  abs<T extends MathType>(this: MathTSChain<T>): MathTSChain<T>;
 
   /**
    * Add two values, x + y. For matrices, the function is evaluated
@@ -5320,10 +5318,10 @@ export interface MathJsChain<TValue> {
    * @param y Second value to add
    */
   // Node overloads - return OperatorNode for symbolic computation
-  add(this: MathJsChain<MathNode>, y: MathType): MathJsChain<OperatorNode>;
-  add(this: MathJsChain<MathNumericType>, y: MathNode): MathJsChain<OperatorNode>;
-  add<T extends MathType>(this: MathJsChain<T>, y: T): MathJsChain<T>;
-  add(this: MathJsChain<MathType>, y: MathType): MathJsChain<MathType>;
+  add(this: MathTSChain<MathNode>, y: MathType): MathTSChain<OperatorNode>;
+  add(this: MathTSChain<MathNumericType>, y: MathNode): MathTSChain<OperatorNode>;
+  add<T extends MathType>(this: MathTSChain<T>, y: T): MathTSChain<T>;
+  add(this: MathTSChain<MathType>, y: MathType): MathTSChain<MathType>;
 
   /**
    * Apply a function that maps an array to a scalar along a given axis of the
@@ -5335,14 +5333,14 @@ export interface MathJsChain<TValue> {
    * @returns The residual matrix with the function applied over some dimension.
    */
   mapSlices<T extends MathCollection>(
-    this: MathJsChain<T>,
+    this: MathTSChain<T>,
     dim: number,
     callback: (array: Array<MathType> | Matrix) => number
-  ): MathJsChain<T>;
+  ): MathTSChain<T>;
   /**
    * @deprecated backwards-compatibility old name of mapSlices
    **/
-  apply: MathJsChain<TValue>['mapSlices'];
+  apply: MathTSChain<TValue>['mapSlices'];
 
   /**
    * Calculate the cubic root of a value. For matrices, the function is
@@ -5352,9 +5350,9 @@ export interface MathJsChain<TValue> {
    * if false (default) the principal root is returned.
    */
   cbrt<T extends number | BigNumber | Complex | Unit>(
-    this: MathJsChain<T>,
+    this: MathTSChain<T>,
     allRoots?: boolean
-  ): MathJsChain<T>;
+  ): MathTSChain<T>;
 
   // Rounding functions grouped for similarity
 
@@ -5365,18 +5363,18 @@ export interface MathJsChain<TValue> {
    * @param n Number of decimals Default value: 0.
    */
   ceil<T extends MathNumericType | MathCollection>(
-    this: MathJsChain<T>,
+    this: MathTSChain<T>,
     n?: number | BigNumber | MathCollection
-  ): MathJsChain<T>;
-  ceil<U extends MathCollection>(this: MathJsChain<MathNumericType | U>, n: U): MathJsChain<U>;
-  ceil(this: MathJsChain<Unit>, unit: Unit): MathJsChain<Unit>;
-  ceil<U extends MathCollection<Unit>>(this: MathJsChain<U>, unit: Unit): MathJsChain<U>;
-  ceil(this: MathJsChain<Unit>, n: number | BigNumber, unit: Unit): MathJsChain<Unit>;
+  ): MathTSChain<T>;
+  ceil<U extends MathCollection>(this: MathTSChain<MathNumericType | U>, n: U): MathTSChain<U>;
+  ceil(this: MathTSChain<Unit>, unit: Unit): MathTSChain<Unit>;
+  ceil<U extends MathCollection<Unit>>(this: MathTSChain<U>, unit: Unit): MathTSChain<U>;
+  ceil(this: MathTSChain<Unit>, n: number | BigNumber, unit: Unit): MathTSChain<Unit>;
   ceil<U extends MathCollection<Unit>>(
-    this: MathJsChain<U>,
+    this: MathTSChain<U>,
     n: number | BigNumber,
     unit: Unit
-  ): MathJsChain<U>;
+  ): MathTSChain<U>;
 
   /**
    * Round a value towards zero. For matrices, the function is evaluated
@@ -5384,18 +5382,18 @@ export interface MathJsChain<TValue> {
    * @param n Number of decimals Default value: 0.
    */
   fix<T extends MathNumericType | MathCollection>(
-    this: MathJsChain<T>,
+    this: MathTSChain<T>,
     n?: number | BigNumber | MathCollection
-  ): MathJsChain<T>;
-  fix<U extends MathCollection>(this: MathJsChain<MathNumericType | U>, n: U): MathJsChain<U>;
-  fix(this: MathJsChain<Unit>, unit: Unit): MathJsChain<Unit>;
-  fix<U extends MathCollection<Unit>>(this: MathJsChain<U>, unit: Unit): MathJsChain<U>;
-  fix(this: MathJsChain<Unit>, n: number | BigNumber, unit: Unit): MathJsChain<Unit>;
+  ): MathTSChain<T>;
+  fix<U extends MathCollection>(this: MathTSChain<MathNumericType | U>, n: U): MathTSChain<U>;
+  fix(this: MathTSChain<Unit>, unit: Unit): MathTSChain<Unit>;
+  fix<U extends MathCollection<Unit>>(this: MathTSChain<U>, unit: Unit): MathTSChain<U>;
+  fix(this: MathTSChain<Unit>, n: number | BigNumber, unit: Unit): MathTSChain<Unit>;
   fix<U extends MathCollection<Unit>>(
-    this: MathJsChain<U>,
+    this: MathTSChain<U>,
     n: number | BigNumber,
     unit: Unit
-  ): MathJsChain<U>;
+  ): MathTSChain<U>;
 
   /**
    * Round a value towards minus infinity. For matrices, the function is
@@ -5403,18 +5401,18 @@ export interface MathJsChain<TValue> {
    * @param n Number of decimals Default value: 0.
    */
   floor<T extends MathNumericType | MathCollection>(
-    this: MathJsChain<T>,
+    this: MathTSChain<T>,
     n?: number | BigNumber | MathCollection
-  ): MathJsChain<T>;
-  floor<U extends MathCollection>(this: MathJsChain<MathNumericType | U>, n: U): MathJsChain<U>;
-  floor(this: MathJsChain<Unit>, unit: Unit): MathJsChain<Unit>;
-  floor<U extends MathCollection<Unit>>(this: MathJsChain<U>, unit: Unit): MathJsChain<U>;
-  floor(this: MathJsChain<Unit>, n: number | BigNumber, unit: Unit): MathJsChain<Unit>;
+  ): MathTSChain<T>;
+  floor<U extends MathCollection>(this: MathTSChain<MathNumericType | U>, n: U): MathTSChain<U>;
+  floor(this: MathTSChain<Unit>, unit: Unit): MathTSChain<Unit>;
+  floor<U extends MathCollection<Unit>>(this: MathTSChain<U>, unit: Unit): MathTSChain<U>;
+  floor(this: MathTSChain<Unit>, n: number | BigNumber, unit: Unit): MathTSChain<Unit>;
   floor<U extends MathCollection<Unit>>(
-    this: MathJsChain<U>,
+    this: MathTSChain<U>,
     n: number | BigNumber,
     unit: Unit
-  ): MathJsChain<U>;
+  ): MathTSChain<U>;
 
   /**
    * Round a value towards the nearest integer. For matrices, the function
@@ -5422,18 +5420,18 @@ export interface MathJsChain<TValue> {
    * @param n Number of decimals Default value: 0.
    */
   round<T extends MathNumericType | MathCollection>(
-    this: MathJsChain<T>,
+    this: MathTSChain<T>,
     n?: number | BigNumber | MathCollection
-  ): MathJsChain<T>;
-  round<U extends MathCollection>(this: MathJsChain<MathNumericType | U>, n: U): MathJsChain<U>;
-  round(this: MathJsChain<Unit>, unit: Unit): MathJsChain<Unit>;
-  round<U extends MathCollection<Unit>>(this: MathJsChain<U>, unit: Unit): MathJsChain<U>;
-  round(this: MathJsChain<Unit>, n: number | BigNumber, unit: Unit): MathJsChain<Unit>;
+  ): MathTSChain<T>;
+  round<U extends MathCollection>(this: MathTSChain<MathNumericType | U>, n: U): MathTSChain<U>;
+  round(this: MathTSChain<Unit>, unit: Unit): MathTSChain<Unit>;
+  round<U extends MathCollection<Unit>>(this: MathTSChain<U>, unit: Unit): MathTSChain<U>;
+  round(this: MathTSChain<Unit>, n: number | BigNumber, unit: Unit): MathTSChain<Unit>;
   round<U extends MathCollection<Unit>>(
-    this: MathJsChain<U>,
+    this: MathTSChain<U>,
     n: number | BigNumber,
     unit: Unit
-  ): MathJsChain<U>;
+  ): MathTSChain<U>;
 
   // End of rounding group
 
@@ -5441,7 +5439,7 @@ export interface MathJsChain<TValue> {
    * Compute the cube of a value, x * x * x. For matrices, the function is
    * evaluated element wise.
    */
-  cube<T extends MathNumericType | Unit>(this: MathJsChain<T>): MathJsChain<T>;
+  cube<T extends MathNumericType | Unit>(this: MathTSChain<T>): MathTSChain<T>;
 
   /**
    * Divide two values, x / y. To divide matrices, x is multiplied with
@@ -5449,61 +5447,61 @@ export interface MathJsChain<TValue> {
    * @param y Denominator
    */
   // Node overloads - return OperatorNode for symbolic computation
-  divide(this: MathJsChain<MathNode>, y: MathType): MathJsChain<OperatorNode>;
-  divide(this: MathJsChain<MathNumericType>, y: MathNode): MathJsChain<OperatorNode>;
-  divide(this: MathJsChain<Unit>, y: Unit): MathJsChain<Unit | number>;
-  divide(this: MathJsChain<Unit>, y: number): MathJsChain<Unit>;
-  divide(this: MathJsChain<number>, y: number): MathJsChain<number>;
-  divide(this: MathJsChain<MathType>, y: MathType): MathJsChain<MathType>;
+  divide(this: MathTSChain<MathNode>, y: MathType): MathTSChain<OperatorNode>;
+  divide(this: MathTSChain<MathNumericType>, y: MathNode): MathTSChain<OperatorNode>;
+  divide(this: MathTSChain<Unit>, y: Unit): MathTSChain<Unit | number>;
+  divide(this: MathTSChain<Unit>, y: number): MathTSChain<Unit>;
+  divide(this: MathTSChain<number>, y: number): MathTSChain<number>;
+  divide(this: MathTSChain<MathType>, y: MathType): MathTSChain<MathType>;
 
   /**
    * Divide two matrices element wise. The function accepts both matrices
    * and scalar values.
    * @param y Denominator
    */
-  dotDivide<T extends MathCollection>(this: MathJsChain<T>, y: MathType): MathJsChain<T>;
-  dotDivide<T extends MathCollection>(this: MathJsChain<MathType>, y: T): MathJsChain<T>;
-  dotDivide(this: MathJsChain<Unit>, y: MathType): MathJsChain<Unit>;
-  dotDivide(this: MathJsChain<MathType>, y: Unit): MathJsChain<Unit>;
-  dotDivide(this: MathJsChain<MathNumericType>, y: MathNumericType): MathJsChain<MathNumericType>;
+  dotDivide<T extends MathCollection>(this: MathTSChain<T>, y: MathType): MathTSChain<T>;
+  dotDivide<T extends MathCollection>(this: MathTSChain<MathType>, y: T): MathTSChain<T>;
+  dotDivide(this: MathTSChain<Unit>, y: MathType): MathTSChain<Unit>;
+  dotDivide(this: MathTSChain<MathType>, y: Unit): MathTSChain<Unit>;
+  dotDivide(this: MathTSChain<MathNumericType>, y: MathNumericType): MathTSChain<MathNumericType>;
 
   /**
    * Multiply two matrices element wise. The function accepts both
    * matrices and scalar values.
    * @param y Right hand value
    */
-  dotMultiply<T extends MathCollection>(this: MathJsChain<T>, y: MathType): MathJsChain<T>;
-  dotMultiply<T extends MathCollection>(this: MathJsChain<MathType>, y: T): MathJsChain<T>;
-  dotMultiply(this: MathJsChain<Unit>, y: MathType): MathJsChain<Unit>;
-  dotMultiply(this: MathJsChain<MathType>, y: Unit): MathJsChain<Unit>;
-  dotMultiply(this: MathJsChain<MathNumericType>, y: MathNumericType): MathJsChain<MathNumericType>;
+  dotMultiply<T extends MathCollection>(this: MathTSChain<T>, y: MathType): MathTSChain<T>;
+  dotMultiply<T extends MathCollection>(this: MathTSChain<MathType>, y: T): MathTSChain<T>;
+  dotMultiply(this: MathTSChain<Unit>, y: MathType): MathTSChain<Unit>;
+  dotMultiply(this: MathTSChain<MathType>, y: Unit): MathTSChain<Unit>;
+  dotMultiply(this: MathTSChain<MathNumericType>, y: MathNumericType): MathTSChain<MathNumericType>;
 
   /**
    * Calculates the power of x to y element wise.
    * @param y The exponent
    */
-  dotPow<T extends MathType>(this: MathJsChain<T>, y: MathType): MathJsChain<T>;
+  dotPow<T extends MathType>(this: MathTSChain<T>, y: MathType): MathTSChain<T>;
 
   /**
    * Calculate the exponent of a value. For matrices, the function is
    * evaluated element wise.
    */
-  exp<T extends number | BigNumber | Complex>(this: MathJsChain<T>): MathJsChain<T>;
+  exp<T extends number | BigNumber | Complex>(this: MathTSChain<T>): MathTSChain<T>;
 
   /**
    * Calculate the value of subtracting 1 from the exponential value. For
    * matrices, the function is evaluated element wise.
    */
-  expm1<T extends number | BigNumber | Complex>(this: MathJsChain<T>): MathJsChain<T>;
+  expm1<T extends number | BigNumber | Complex>(this: MathTSChain<T>): MathTSChain<T>;
 
   /**
    * Calculate the greatest common divisor for two or more values or
    * arrays. For matrices, the function is evaluated element wise.
    */
   gcd<T extends number | BigNumber | Fraction | Matrix>(
-    this: MathJsChain<T[]>,
+    this: MathTSChain<T[]>,
     ...args: T[]
-  ): MathJsChain<T>;
+  ): MathTSChain<T>;
 
   /**
    * Calculate the hypotenuse of a list with values. The hypotenuse is
@@ -5511,7 +5509,7 @@ export interface MathJsChain<TValue> {
    * matrix input, the hypotenuse is calculated for all values in the
    * matrix.
    */
-  hypot<T extends number | BigNumber>(this: MathJsChain<T[]>): MathJsChain<T>;
+  hypot<T extends number | BigNumber>(this: MathTSChain<T[]>): MathTSChain<T>;
 
   /**
    * Calculate the least common multiple for two or more values or arrays.
@@ -5519,7 +5517,7 @@ export interface MathJsChain<TValue> {
    * the function is evaluated element wise.
    * @param b An integer number
    */
-  lcm<T extends number | BigNumber | MathCollection>(this: MathJsChain<T>, b: T): MathJsChain<T>;
+  lcm<T extends number | BigNumber | MathCollection>(this: MathTSChain<T>, b: T): MathTSChain<T>;
 
   /**
    * Calculate the logarithm of a value. For matrices, the function is
@@ -5528,9 +5526,9 @@ export interface MathJsChain<TValue> {
    * natural logarithm of x is calculated. Default value: e.
    */
   log<T extends number | BigNumber | Complex | MathCollection>(
-    this: MathJsChain<T>,
+    this: MathTSChain<T>,
     base?: number | BigNumber | Complex
-  ): MathJsChain<NoLiteralType<T>>;
+  ): MathTSChain<NoLiteralType<T>>;
 
   /**
    * Calculate the 10-base of a value. This is the same as calculating
@@ -5538,18 +5536,18 @@ export interface MathJsChain<TValue> {
    */
 
   log10<T extends number | BigNumber | Complex | MathCollection>(
-    this: MathJsChain<T>
-  ): MathJsChain<T>;
+    this: MathTSChain<T>
+  ): MathTSChain<T>;
 
   /**
    * Calculate the logarithm of a value+1. For matrices, the function is
    * evaluated element wise.
    */
-  log1p(this: MathJsChain<number>, base?: number | BigNumber | Complex): MathJsChain<number>;
-  log1p(this: MathJsChain<BigNumber>, base?: number | BigNumber | Complex): MathJsChain<BigNumber>;
-  log1p(this: MathJsChain<Complex>, base?: number | BigNumber | Complex): MathJsChain<Complex>;
-  log1p(this: MathJsChain<MathArray>, base?: number | BigNumber | Complex): MathJsChain<MathArray>;
-  log1p(this: MathJsChain<Matrix>, base?: number | BigNumber | Complex): MathJsChain<Matrix>;
+  log1p(this: MathTSChain<number>, base?: number | BigNumber | Complex): MathTSChain<number>;
+  log1p(this: MathTSChain<BigNumber>, base?: number | BigNumber | Complex): MathTSChain<BigNumber>;
+  log1p(this: MathTSChain<Complex>, base?: number | BigNumber | Complex): MathTSChain<Complex>;
+  log1p(this: MathTSChain<MathArray>, base?: number | BigNumber | Complex): MathTSChain<MathArray>;
+  log1p(this: MathTSChain<Matrix>, base?: number | BigNumber | Complex): MathTSChain<Matrix>;
 
   /**
    * Calculate the 2-base of a value. This is the same as calculating
@@ -5557,8 +5555,8 @@ export interface MathJsChain<TValue> {
    */
 
   log2<T extends number | BigNumber | Complex | MathCollection>(
-    this: MathJsChain<T>
-  ): MathJsChain<T>;
+    this: MathTSChain<T>
+  ): MathTSChain<T>;
 
   /**
    * Calculates the modulus, the remainder of an integer division. For
@@ -5568,9 +5566,9 @@ export interface MathJsChain<TValue> {
    * @param y Divisor
    */
   mod<T extends number | BigNumber | bigint | Fraction | MathCollection>(
-    this: MathJsChain<T>,
+    this: MathTSChain<T>,
     y: number | BigNumber | bigint | Fraction | MathCollection
-  ): MathJsChain<NoLiteralType<T>>;
+  ): MathTSChain<NoLiteralType<T>>;
 
   /**
    * Multiply two values, x * y. The result is squeezed. For matrices, the
@@ -5578,12 +5576,12 @@ export interface MathJsChain<TValue> {
    * @param y The second value to multiply
    */
   // Node overloads - return OperatorNode for symbolic computation
-  multiply(this: MathJsChain<MathNode>, y: MathType): MathJsChain<OperatorNode>;
-  multiply(this: MathJsChain<MathNumericType>, y: MathNode): MathJsChain<OperatorNode>;
-  multiply<T extends MathCollection>(this: MathJsChain<T>, y: MathType): MathJsChain<T>;
-  multiply(this: MathJsChain<Unit>, y: Unit): MathJsChain<Unit>;
-  multiply(this: MathJsChain<number>, y: number): MathJsChain<number>;
-  multiply(this: MathJsChain<MathType>, y: MathType): MathJsChain<MathType>;
+  multiply(this: MathTSChain<MathNode>, y: MathType): MathTSChain<OperatorNode>;
+  multiply(this: MathTSChain<MathNumericType>, y: MathNode): MathTSChain<OperatorNode>;
+  multiply<T extends MathCollection>(this: MathTSChain<T>, y: MathType): MathTSChain<T>;
+  multiply(this: MathTSChain<Unit>, y: Unit): MathTSChain<Unit>;
+  multiply(this: MathTSChain<number>, y: number): MathTSChain<number>;
+  multiply(this: MathTSChain<MathType>, y: MathType): MathTSChain<MathType>;
 
   /**
    * Calculate the norm of a number, vector or matrix. The second
@@ -5593,9 +5591,9 @@ export interface MathJsChain<TValue> {
    * Frobenius norm) Default value: 2.
    */
   norm(
-    this: MathJsChain<number | BigNumber | Complex | MathCollection>,
+    this: MathTSChain<number | BigNumber | Complex | MathCollection>,
     p?: number | BigNumber | string
-  ): MathJsChain<number | BigNumber>;
+  ): MathTSChain<number | BigNumber>;
 
   /**
    * Calculate the nth root of a value. The principal nth root of a
@@ -5604,26 +5602,26 @@ export interface MathJsChain<TValue> {
    * @param root The root. Default value: 2.
    */
   nthRoot(
-    this: MathJsChain<number | BigNumber | Complex>,
+    this: MathTSChain<number | BigNumber | Complex>,
     root?: number | BigNumber
-  ): MathJsChain<number | Complex>;
-  nthRoot(this: MathCollection, root?: number | BigNumber): MathJsChain<MathCollection>;
+  ): MathTSChain<number | Complex>;
+  nthRoot(this: MathCollection, root?: number | BigNumber): MathTSChain<MathCollection>;
 
   /**
    * Calculate all nth roots of a value.
    * @param n  Which root to take. Default value: 2.
    */
   nthRoots(
-    this: MathJsChain<number | BigNumber | Complex>,
+    this: MathTSChain<number | BigNumber | Complex>,
     n?: number
-  ): MathJsChain<Array<Complex>>;
+  ): MathTSChain<Array<Complex>>;
 
   /**
    * Calculates the power of x to y, x ^ y. Matrix exponentiation is
    * supported for square matrices x, and positive integer exponents y.
    * @param y The exponent
    */
-  pow(this: MathJsChain<MathType>, y: number | BigNumber | bigint | Complex): MathJsChain<MathType>;
+  pow(this: MathTSChain<MathType>, y: number | BigNumber | bigint | Complex): MathTSChain<MathType>;
 
   /**
    * Compute the sign of a value. The sign of a value x is: 1 when x > 1
@@ -5632,7 +5630,7 @@ export interface MathJsChain<TValue> {
    * @param x The number for which to determine the sign
    * @returns The sign of x
    */
-  sign<T extends MathType>(this: MathJsChain<T>): MathJsChain<T>;
+  sign<T extends MathType>(this: MathTSChain<T>): MathTSChain<T>;
 
   /**
    * Calculate the square root of a value. For matrices, the function is
@@ -5640,15 +5638,15 @@ export interface MathJsChain<TValue> {
    */
 
   sqrt<T extends number | BigNumber | Complex | MathCollection | Unit>(
-    this: MathJsChain<T>
-  ): MathJsChain<T>;
+    this: MathTSChain<T>
+  ): MathTSChain<T>;
 
   /**
    * Compute the square of a value, x * x. For matrices, the function is
    * evaluated element wise.
    */
 
-  square<T extends MathType>(this: MathJsChain<T>): MathJsChain<T>;
+  square<T extends MathType>(this: MathTSChain<T>): MathTSChain<T>;
 
   /**
    * Subtract two values, x - y. For matrices, the function is evaluated
@@ -5656,9 +5654,9 @@ export interface MathJsChain<TValue> {
    * @param y Value to subtract from x
    */
   // Node overloads - return OperatorNode for symbolic computation
-  subtract(this: MathJsChain<MathNode>, y: MathType): MathJsChain<OperatorNode>;
-  subtract(this: MathJsChain<MathNumericType>, y: MathNode): MathJsChain<OperatorNode>;
-  subtract<T extends MathType>(this: MathJsChain<T>, y: T): MathJsChain<T>;
+  subtract(this: MathTSChain<MathNode>, y: MathType): MathTSChain<OperatorNode>;
+  subtract(this: MathTSChain<MathNumericType>, y: MathNode): MathTSChain<OperatorNode>;
+  subtract<T extends MathType>(this: MathTSChain<T>, y: T): MathTSChain<T>;
 
   /**
    * Inverse the sign of a value, apply a unary minus operation. For
@@ -5667,7 +5665,7 @@ export interface MathJsChain<TValue> {
    * and complex value are inverted.
    */
 
-  unaryMinus<T extends MathType>(this: MathJsChain<T>): MathJsChain<T>;
+  unaryMinus<T extends MathType>(this: MathTSChain<T>): MathTSChain<T>;
 
   /**
    * Unary plus operation. Boolean values and strings will be converted to
@@ -5675,28 +5673,28 @@ export interface MathJsChain<TValue> {
    * function is evaluated element wise.
    */
 
-  unaryPlus<T extends string | MathType>(this: MathJsChain<T>): MathJsChain<T>;
+  unaryPlus<T extends string | MathType>(this: MathTSChain<T>): MathTSChain<T>;
 
   /**
    * Calculate the extended greatest common divisor for two values. See
    * http://en.wikipedia.org/wiki/Extended_Euclidean_algorithm.
    * @param b An integer number
    */
-  xgcd(this: MathJsChain<number | BigNumber>, b: number | BigNumber): MathJsChain<MathArray>;
+  xgcd(this: MathTSChain<number | BigNumber>, b: number | BigNumber): MathTSChain<MathArray>;
 
   /**
    * Count the number of elements of a matrix, array or string.
    */
-  count(this: MathJsChain<MathCollection>): MathJsChain<number>;
-  count(this: MathJsChain<string>): MathJsChain<number>;
+  count(this: MathTSChain<MathCollection>): MathTSChain<number>;
+  count(this: MathTSChain<string>): MathTSChain<number>;
 
   /**
    * Compute the sum of a matrix or a list with values. In case of a
    * (multi dimensional) array or matrix, the sum of all elements will be
    * calculated.
    */
-  sum(this: MathJsChain<Array<number | BigNumber | Fraction>>): MathJsChain<number>;
-  sum(this: MathJsChain<MathCollection>): MathJsChain<number>;
+  sum(this: MathTSChain<Array<number | BigNumber | Fraction>>): MathTSChain<number>;
+  sum(this: MathTSChain<MathCollection>): MathTSChain<number>;
   /*************************************************************************
    * Bitwise functions
    ************************************************************************/
@@ -5707,9 +5705,9 @@ export interface MathJsChain<TValue> {
    * @param y Second value to and
    */
   bitAnd<T extends number | BigNumber | bigint | MathCollection>(
-    this: MathJsChain<T>,
+    this: MathTSChain<T>,
     y: number | BigNumber | bigint | MathCollection
-  ): MathJsChain<NoLiteralType<T>>;
+  ): MathTSChain<NoLiteralType<T>>;
 
   /**
    * Bitwise NOT value, ~x. For matrices, the function is evaluated
@@ -5718,8 +5716,8 @@ export interface MathJsChain<TValue> {
    */
 
   bitNot<T extends number | BigNumber | bigint | MathCollection>(
-    this: MathJsChain<T>
-  ): MathJsChain<T>;
+    this: MathTSChain<T>
+  ): MathTSChain<T>;
 
   /**
    * Bitwise OR two values, x | y. For matrices, the function is evaluated
@@ -5728,9 +5726,9 @@ export interface MathJsChain<TValue> {
    * @param y Second value to or
    */
   bitOr<T extends number | BigNumber | bigint | MathCollection>(
-    this: MathJsChain<T>,
+    this: MathTSChain<T>,
     y: T
-  ): MathJsChain<T>;
+  ): MathTSChain<T>;
 
   /**
    * Bitwise XOR two values, x ^ y. For matrices, the function is
@@ -5738,9 +5736,9 @@ export interface MathJsChain<TValue> {
    * @param y Second value to xor
    */
   bitXor<T extends number | BigNumber | bigint | MathCollection>(
-    this: MathJsChain<T>,
+    this: MathTSChain<T>,
     y: number | BigNumber | bigint | MathCollection
-  ): MathJsChain<NoLiteralType<T>>;
+  ): MathTSChain<NoLiteralType<T>>;
 
   /**
    * Bitwise left logical shift of a value x by y number of bits, x << y.
@@ -5749,9 +5747,9 @@ export interface MathJsChain<TValue> {
    * @param y Amount of shifts
    */
   leftShift<T extends number | BigNumber | bigint | MathCollection>(
-    this: MathJsChain<T>,
+    this: MathTSChain<T>,
     y: number | BigNumber | bigint
-  ): MathJsChain<NoLiteralType<T>>;
+  ): MathTSChain<NoLiteralType<T>>;
 
   /**
    * Bitwise right arithmetic shift of a value x by y number of bits, x >>
@@ -5760,9 +5758,9 @@ export interface MathJsChain<TValue> {
    * @param y Amount of shifts
    */
   rightArithShift<T extends number | BigNumber | bigint | MathCollection>(
-    this: MathJsChain<T>,
+    this: MathTSChain<T>,
     y: number | BigNumber | bigint
-  ): MathJsChain<NoLiteralType<T>>;
+  ): MathTSChain<NoLiteralType<T>>;
 
   /**
    * Bitwise right logical shift of value x by y number of bits, x >>> y.
@@ -5771,9 +5769,9 @@ export interface MathJsChain<TValue> {
    * @param y Amount of shifts
    */
   rightLogShift<T extends number | MathCollection>(
-    this: MathJsChain<T>,
+    this: MathTSChain<T>,
     y: number
-  ): MathJsChain<NoLiteralType<T>>;
+  ): MathTSChain<NoLiteralType<T>>;
 
   /*************************************************************************
    * Combinatorics functions
@@ -5786,8 +5784,8 @@ export interface MathJsChain<TValue> {
    * >= 0
    */
 
-  bellNumbers(this: MathJsChain<number>): MathJsChain<number>;
-  bellNumbers(this: MathJsChain<BigNumber>): MathJsChain<BigNumber>;
+  bellNumbers(this: MathTSChain<number>): MathTSChain<number>;
+  bellNumbers(this: MathTSChain<BigNumber>): MathTSChain<BigNumber>;
 
   /**
    * The Catalan Numbers enumerate combinatorial structures of many
@@ -5795,8 +5793,8 @@ export interface MathJsChain<TValue> {
    * condition must be enforced: n >= 0
    */
 
-  catalan(this: MathJsChain<number>): MathJsChain<number>;
-  catalan(this: MathJsChain<BigNumber>): MathJsChain<BigNumber>;
+  catalan(this: MathTSChain<number>): MathTSChain<number>;
+  catalan(this: MathTSChain<BigNumber>): MathTSChain<BigNumber>;
 
   /**
    * The composition counts of n into k parts. Composition only takes
@@ -5804,9 +5802,9 @@ export interface MathJsChain<TValue> {
    * @param k Number of objects in the subset
    */
   composition<T extends number | BigNumber>(
-    this: MathJsChain<T>,
+    this: MathTSChain<T>,
     k: number | BigNumber
-  ): MathJsChain<NoLiteralType<T>>;
+  ): MathTSChain<NoLiteralType<T>>;
 
   /**
    * The Stirling numbers of the second kind, counts the number of ways to
@@ -5817,9 +5815,9 @@ export interface MathJsChain<TValue> {
    * @param k Number of objects in the subset
    */
   stirlingS2<T extends number | BigNumber>(
-    this: MathJsChain<T>,
+    this: MathTSChain<T>,
     k: number | BigNumber
-  ): MathJsChain<NoLiteralType<T>>;
+  ): MathTSChain<NoLiteralType<T>>;
 
   /*************************************************************************
    * Complex functions
@@ -5831,10 +5829,10 @@ export interface MathJsChain<TValue> {
    * is evaluated element wise.
    */
 
-  arg(this: MathJsChain<number | Complex>): MathJsChain<number>;
-  arg(this: MathJsChain<BigNumber | Complex>): MathJsChain<BigNumber>;
-  arg(this: MathJsChain<MathArray>): MathJsChain<MathArray>;
-  arg(this: MathJsChain<Matrix>): MathJsChain<Matrix>;
+  arg(this: MathTSChain<number | Complex>): MathTSChain<number>;
+  arg(this: MathTSChain<BigNumber | Complex>): MathTSChain<BigNumber>;
+  arg(this: MathTSChain<MathArray>): MathTSChain<MathArray>;
+  arg(this: MathTSChain<Matrix>): MathTSChain<Matrix>;
 
   /**
    * Compute the complex conjugate of a complex value. If x = a+bi, the
@@ -5842,26 +5840,26 @@ export interface MathJsChain<TValue> {
    * evaluated element wise.
    */
   conj<T extends number | BigNumber | Complex | MathCollection>(
-    this: MathJsChain<T>
-  ): MathJsChain<NoLiteralType<T>>;
+    this: MathTSChain<T>
+  ): MathTSChain<NoLiteralType<T>>;
 
   /**
    * Get the imaginary part of a complex number. For a complex number a +
    * bi, the function returns b. For matrices, the function is evaluated
    * element wise.
    */
-  im(this: MathJsChain<number | Complex>): MathJsChain<number>;
-  im(this: MathJsChain<BigNumber>): MathJsChain<BigNumber>;
-  im(this: MathJsChain<MathCollection>): MathJsChain<MathCollection>;
+  im(this: MathTSChain<number | Complex>): MathTSChain<number>;
+  im(this: MathTSChain<BigNumber>): MathTSChain<BigNumber>;
+  im(this: MathTSChain<MathCollection>): MathTSChain<MathCollection>;
 
   /**
    * Get the real part of a complex number. For a complex number a + bi,
    * the function returns a. For matrices, the function is evaluated
    * element wise.
    */
-  re(this: MathJsChain<number | Complex>): MathJsChain<number>;
-  re(this: MathJsChain<BigNumber>): MathJsChain<BigNumber>;
-  re(this: MathJsChain<MathCollection>): MathJsChain<MathCollection>;
+  re(this: MathTSChain<number | Complex>): MathTSChain<number>;
+  re(this: MathTSChain<BigNumber>): MathTSChain<BigNumber>;
+  re(this: MathTSChain<MathCollection>): MathTSChain<MathCollection>;
 
   /*************************************************************************
    * Geometry functions
@@ -5878,9 +5876,9 @@ export interface MathJsChain<TValue> {
    * @param y Coordinates of the second point
    */
   distance(
-    this: MathJsChain<MathCollection | object>,
+    this: MathTSChain<MathCollection | object>,
     y: MathCollection | object
-  ): MathJsChain<number | BigNumber>;
+  ): MathTSChain<number | BigNumber>;
 
   /**
    * Calculates the point of intersection of two lines in two or three
@@ -5896,11 +5894,11 @@ export interface MathJsChain<TValue> {
    * the calculation is for line and plane
    */
   intersect(
-    this: MathJsChain<MathCollection>,
+    this: MathTSChain<MathCollection>,
     x: MathCollection,
     y: MathCollection,
     z?: MathCollection
-  ): MathJsChain<MathArray>;
+  ): MathTSChain<MathArray>;
 
   /*************************************************************************
    * Logical functions
@@ -5913,17 +5911,17 @@ export interface MathJsChain<TValue> {
    * @param y Second value to and
    */
   and(
-    this: MathJsChain<number | BigNumber | bigint | Complex | Unit | MathCollection>,
+    this: MathTSChain<number | BigNumber | bigint | Complex | Unit | MathCollection>,
     y: number | BigNumber | bigint | Complex | Unit | MathCollection
-  ): MathJsChain<boolean | MathCollection>;
+  ): MathTSChain<boolean | MathCollection>;
 
   /**
    * Logical not. Flips boolean value of a given parameter. For matrices,
    * the function is evaluated element wise.
    */
   not(
-    this: MathJsChain<number | BigNumber | bigint | Complex | Unit | MathCollection>
-  ): MathJsChain<boolean | MathCollection>;
+    this: MathTSChain<number | BigNumber | bigint | Complex | Unit | MathCollection>
+  ): MathTSChain<boolean | MathCollection>;
 
   /**
    * Logical or. Test if at least one value is defined with a
@@ -5932,9 +5930,9 @@ export interface MathJsChain<TValue> {
    * @param y Second value to or
    */
   or(
-    this: MathJsChain<number | BigNumber | bigint | Complex | Unit | MathCollection>,
+    this: MathTSChain<number | BigNumber | bigint | Complex | Unit | MathCollection>,
     y: number | BigNumber | bigint | Complex | Unit | MathCollection
-  ): MathJsChain<boolean | MathCollection>;
+  ): MathTSChain<boolean | MathCollection>;
 
   /**
    * Nullish coalescing operator. Returns the fallback value when the
@@ -5942,7 +5940,7 @@ export interface MathJsChain<TValue> {
    * For matrices, the function is evaluated element wise.
    * @param y Fallback value
    */
-  nullish<T, U>(this: MathJsChain<T>, y: U): MathJsChain<T | U>;
+  nullish<T, U>(this: MathTSChain<T>, y: U): MathTSChain<T | U>;
 
   /**
    * Logical xor. Test whether one and only one value is defined with a
@@ -5951,9 +5949,9 @@ export interface MathJsChain<TValue> {
    * @param y Second value to xor
    */
   xor(
-    this: MathJsChain<number | BigNumber | bigint | Complex | Unit | MathCollection>,
+    this: MathTSChain<number | BigNumber | bigint | Complex | Unit | MathCollection>,
     y: number | BigNumber | bigint | Complex | Unit | MathCollection
-  ): MathJsChain<boolean | MathCollection>;
+  ): MathTSChain<boolean | MathCollection>;
 
   /*************************************************************************
    * Matrix functions
@@ -5966,8 +5964,8 @@ export interface MathJsChain<TValue> {
    */
 
   concat(
-    this: MathJsChain<Array<MathCollection | number | BigNumber>>
-  ): MathJsChain<MathCollection>;
+    this: MathTSChain<Array<MathCollection | number | BigNumber>>
+  ): MathTSChain<MathCollection>;
 
   /**
    * Calculate the cross product for two vectors in three dimensional
@@ -5976,26 +5974,26 @@ export interface MathJsChain<TValue> {
    * * b2 - a2 * b1 ]
    * @param y Second vector
    */
-  cross(this: MathJsChain<MathCollection>, y: MathCollection): MathJsChain<MathCollection>;
+  cross(this: MathTSChain<MathCollection>, y: MathCollection): MathTSChain<MathCollection>;
 
   /**
    * Transpose and complex conjugate a matrix. All values of the matrix are
    * reflected over its main diagonal and then the complex conjugate is taken.
    * This is equivalent to complex conjugation for scalars and vectors.
    */
-  ctranspose(this: MathJsChain<MathCollection>): MathJsChain<MathCollection>;
+  ctranspose(this: MathTSChain<MathCollection>): MathTSChain<MathCollection>;
 
   /**
    * Calculate the difference between adjacent elements of the chained matrix or array.
    * @param dim The dimension to apply the difference on.
    */
-  diff<T extends MathCollection>(this: MathJsChain<T>, dim?: number | BigNumber): MathJsChain<T>;
+  diff<T extends MathCollection>(this: MathTSChain<T>, dim?: number | BigNumber): MathTSChain<T>;
 
   /**
    * Calculate the determinant of a matrix.
    */
 
-  det(this: MathJsChain<MathCollection>): MathJsChain<number>;
+  det(this: MathTSChain<MathCollection>): MathTSChain<number>;
 
   /**
    * Create a diagonal matrix or retrieve the diagonal of a matrix. When x
@@ -6008,12 +6006,12 @@ export interface MathJsChain<TValue> {
    * retrieved. Default value: 0.
    * @param format The matrix storage format. Default value: 'dense'.
    */
-  diag(this: MathJsChain<MathCollection>, format?: string): MathJsChain<Matrix>;
+  diag(this: MathTSChain<MathCollection>, format?: string): MathTSChain<Matrix>;
   diag(
-    this: MathJsChain<MathCollection>,
+    this: MathTSChain<MathCollection>,
     k: number | BigNumber,
     format?: string
-  ): MathJsChain<MathCollection>;
+  ): MathTSChain<MathCollection>;
 
   /**
    * Calculate the dot product of two vectors. The dot product of A = [a1,
@@ -6021,7 +6019,7 @@ export interface MathJsChain<TValue> {
    * B) = a1 * b1 + a2 * b2 + a3 * b3 + ... + an * bn
    * @param y Second vector
    */
-  dot(this: MathJsChain<MathCollection>, y: MathCollection): MathJsChain<number>;
+  dot(this: MathTSChain<MathCollection>, y: MathCollection): MathTSChain<number>;
 
   /**
    * Compute the matrix exponential, expm(A) = e^A. The matrix must be
@@ -6031,7 +6029,7 @@ export interface MathJsChain<TValue> {
    * Compute the Exponential of a Matrix,” by Moler and Van Loan.
    */
 
-  expm(this: MathJsChain<Matrix>): MathJsChain<Matrix>;
+  expm(this: MathTSChain<Matrix>): MathTSChain<Matrix>;
 
   /**
    * Performs a real Schur decomposition of the real matrix A = UTU' where U is orthogonal
@@ -6039,7 +6037,7 @@ export interface MathJsChain<TValue> {
    * https://en.wikipedia.org/wiki/Schur_decomposition
    * @returns Object containing both matrix U and T of the Schur Decomposition A=UTU'
    */
-  schur(this: MathJsChain<MathCollection>): SchurDecomposition;
+  schur(this: MathTSChain<MathCollection>): SchurDecomposition;
 
   /**
    * Solves the Continuous-time Lyapunov equation AP+PA'=Q for P, where Q is a positive semidefinite
@@ -6048,7 +6046,7 @@ export interface MathJsChain<TValue> {
    * @param Q  Matrix Q
    * @returns  Matrix P solution to the Continuous-time Lyapunov equation AP+PA'=Q
    */
-  lyap(this: MathJsChain<MathCollection>, Q: MathCollection): MathJsChain<MathCollection>;
+  lyap(this: MathTSChain<MathCollection>, Q: MathCollection): MathTSChain<MathCollection>;
 
   /**
    * Create a 2-dimensional identity matrix with size m x n or n x n. The
@@ -6056,25 +6054,25 @@ export interface MathJsChain<TValue> {
    * @param format The Matrix storage format
    */
   identity(
-    this: MathJsChain<number | number[] | MathCollection>,
+    this: MathTSChain<number | number[] | MathCollection>,
     format?: string
-  ): MathJsChain<MathCollection | number>;
+  ): MathTSChain<MathCollection | number>;
 
   /**
    * @param n The y dimension for the matrix
    * @param format The Matrix storage format
    */
   identity(
-    this: MathJsChain<number>,
+    this: MathTSChain<number>,
     n: number,
     format?: string
-  ): MathJsChain<MathCollection | number>;
+  ): MathTSChain<MathCollection | number>;
 
   /**
    * Filter the items in an array or one dimensional matrix.
    */
   filter(
-    this: MathJsChain<MathCollection | string[]>,
+    this: MathTSChain<MathCollection | string[]>,
     test:
       | ((
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -6083,20 +6081,20 @@ export interface MathJsChain<TValue> {
           matrix: MathCollection | string[]
         ) => boolean)
       | RegExp
-  ): MathJsChain<MathCollection>;
+  ): MathTSChain<MathCollection>;
 
   /**
    * Flatten a multi dimensional matrix into a single dimensional matrix.
    */
 
-  flatten<T extends MathCollection>(x: MathJsChain<T>): MathJsChain<T>;
+  flatten<T extends MathCollection>(x: MathTSChain<T>): MathTSChain<T>;
 
   /**
    * Iterate over all elements of a matrix/array, and executes the given
    * callback function.
    */
   forEach<T extends MathCollection>(
-    this: MathJsChain<T>,
+    this: MathTSChain<T>,
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     callback: (value: any, index: number[], matrix: T) => void
   ): void;
@@ -6104,21 +6102,21 @@ export interface MathJsChain<TValue> {
   /**
    * Get the data type in a collection
    */
-  getMatrixDataType(this: MathJsChain<MathCollection>): MathJsChain<string>;
+  getMatrixDataType(this: MathTSChain<MathCollection>): MathTSChain<string>;
 
   /**
    * Calculate the inverse of a square matrix.
    */
 
   inv<T extends number | Complex | MathCollection>(
-    this: MathJsChain<T>
-  ): MathJsChain<NoLiteralType<T>>;
+    this: MathTSChain<T>
+  ): MathTSChain<NoLiteralType<T>>;
 
   /**
    * Calculate the Kronecker product of two matrices or vectors
    * @param y Second vector
    */
-  kron(this: MathJsChain<MathCollection>, y: MathCollection): MathJsChain<Matrix>;
+  kron(this: MathTSChain<MathCollection>, y: MathCollection): MathTSChain<Matrix>;
 
   /**
    * Iterate over all elements of a matrix/array, and executes the given
@@ -6128,10 +6126,10 @@ export interface MathJsChain<TValue> {
    * the Matrix/array being traversed.
    */
   map<T extends MathCollection>(
-    this: MathJsChain<T>,
+    this: MathTSChain<T>,
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     callback: (value: any, index: number[], matrix: T) => MathType | string
-  ): MathJsChain<T>;
+  ): MathTSChain<T>;
 
   /**
    * Create a matrix filled with ones. The created matrix can have one or
@@ -6139,9 +6137,9 @@ export interface MathJsChain<TValue> {
    * @param format The matrix storage format
    */
   ones(
-    this: MathJsChain<number | number[] | BigNumber | BigNumber[]>,
+    this: MathTSChain<number | number[] | BigNumber | BigNumber[]>,
     format?: string
-  ): MathJsChain<MathCollection>;
+  ): MathTSChain<MathCollection>;
 
   /**
    * Partition-based selection of an array or 1D matrix. Will find the kth
@@ -6152,11 +6150,11 @@ export interface MathJsChain<TValue> {
    * and 0 when a == b. Default value: 'asc'.
    */
   partitionSelect(
-    this: MathJsChain<MathCollection>,
+    this: MathTSChain<MathCollection>,
     k: number,
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     compare?: 'asc' | 'desc' | ((a: any, b: any) => number)
-  ): MathJsChain<MathCollection>;
+  ): MathTSChain<MathCollection>;
 
   /**
    * Create an array from a range. By default, the range end is excluded.
@@ -6167,25 +6165,25 @@ export interface MathJsChain<TValue> {
    * @param includeEnd: Option to specify whether to include the end or
    * not. False by default
    */
-  range(this: MathJsChain<string>, includeEnd?: boolean): MathJsChain<Matrix>;
+  range(this: MathTSChain<string>, includeEnd?: boolean): MathTSChain<Matrix>;
   range(
-    this: MathJsChain<number | BigNumber>,
+    this: MathTSChain<number | BigNumber>,
     end: number | BigNumber,
     includeEnd?: boolean
-  ): MathJsChain<Matrix>;
+  ): MathTSChain<Matrix>;
   range(
-    this: MathJsChain<number | BigNumber | Unit>,
+    this: MathTSChain<number | BigNumber | Unit>,
     end: number | BigNumber | Unit,
     step: number | BigNumber | Unit,
     includeEnd?: boolean
-  ): MathJsChain<Matrix>;
+  ): MathTSChain<Matrix>;
 
   /**
    * Reshape a multi dimensional array to fit the specified dimensions
    * @param sizes One dimensional array with integral sizes for each
    * dimension
    */
-  reshape<T extends MathCollection>(this: MathJsChain<T>, sizes: number[]): MathJsChain<T>;
+  reshape<T extends MathCollection>(this: MathTSChain<T>, sizes: number[]): MathTSChain<T>;
 
   /**
    * Resize a matrix
@@ -6194,17 +6192,17 @@ export interface MathJsChain<TValue> {
    * that case defaultValue = ' ' Default value: 0.
    */
   resize<T extends MathCollection>(
-    this: MathJsChain<T>,
+    this: MathTSChain<T>,
     size: MathCollection,
     defaultValue?: number | string
-  ): MathJsChain<T>;
+  ): MathTSChain<T>;
 
   /**
    * Calculate the size of a matrix or scalar.
    */
   size(
-    this: MathJsChain<boolean | number | Complex | Unit | string | MathCollection>
-  ): MathJsChain<MathCollection>;
+    this: MathTSChain<boolean | number | Complex | Unit | string | MathCollection>
+  ): MathTSChain<MathCollection>;
 
   /**
    * Sort the items in a matrix
@@ -6213,24 +6211,24 @@ export interface MathJsChain<TValue> {
    * b, and 0 when a == b. Default value: ‘asc’
    */
   sort<T extends MathCollection>(
-    this: MathJsChain<T>,
+    this: MathTSChain<T>,
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     compare: ((a: any, b: any) => number) | 'asc' | 'desc' | 'natural'
-  ): MathJsChain<T>;
+  ): MathTSChain<T>;
 
   /**
    * Calculate the principal square root of a square matrix. The principal
    * square root matrix X of another matrix A is such that X * X = A.
    */
 
-  sqrtm<T extends MathCollection>(A: MathJsChain<T>): MathJsChain<T>;
+  sqrtm<T extends MathCollection>(A: MathTSChain<T>): MathTSChain<T>;
 
   /**
    * Squeeze a matrix, remove inner and outer singleton dimensions from a
    * matrix.
    */
 
-  squeeze<T extends MathCollection>(x: MathJsChain<T>): MathJsChain<T>;
+  squeeze<T extends MathCollection>(x: MathTSChain<T>): MathTSChain<T>;
 
   /**
    * Get or set a subset of a matrix or string.
@@ -6244,27 +6242,27 @@ export interface MathJsChain<TValue> {
    */
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   subset<T extends MathCollection | string>(
-    this: MathJsChain<T>,
+    this: MathTSChain<T>,
     index: Index,
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     replacement?: any,
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     defaultValue?: any
-  ): MathJsChain<T>;
+  ): MathTSChain<T>;
 
   /**
    * Calculate the trace of a matrix: the sum of the elements on the main
    * diagonal of a square matrix.
    */
 
-  trace(this: MathJsChain<MathCollection>): MathJsChain<number>;
+  trace(this: MathTSChain<MathCollection>): MathTSChain<number>;
 
   /**
    * Transpose a matrix. All values of the matrix are reflected over its
    * main diagonal. Only two dimensional matrices are supported.
    */
 
-  transpose<T extends MathCollection>(x: MathJsChain<T>): MathJsChain<T>;
+  transpose<T extends MathCollection>(x: MathTSChain<T>): MathTSChain<T>;
 
   /**
    * Create a matrix filled with zeros. The created matrix can have one or
@@ -6273,9 +6271,9 @@ export interface MathJsChain<TValue> {
    * @returns A matrix filled with zeros
    */
   zeros(
-    this: MathJsChain<number | number[] | BigNumber | BigNumber[]>,
+    this: MathTSChain<number | number[] | BigNumber | BigNumber[]>,
     format?: string
-  ): MathJsChain<MathCollection>;
+  ): MathTSChain<MathCollection>;
 
   /*************************************************************************
    * Probability functions
@@ -6285,9 +6283,9 @@ export interface MathJsChain<TValue> {
    * Bernoulli number at this index
    */
   bernoulli<T extends number | BigNumber | Fraction>(
-    this: MathJsChain<T>
-  ): MathJsChain<NoLiteralType<T>>;
-  bernoulli(this: MathJsChain<bigint>): MathJsChain<Fraction>;
+    this: MathTSChain<T>
+  ): MathTSChain<NoLiteralType<T>>;
+  bernoulli(this: MathTSChain<bigint>): MathTSChain<Fraction>;
 
   /**
    * Compute the number of ways of picking k unordered outcomes from n
@@ -6296,9 +6294,9 @@ export interface MathJsChain<TValue> {
    * @param k Number of objects in the subset
    */
   combinations<T extends number | BigNumber>(
-    n: MathJsChain<T>,
+    n: MathTSChain<T>,
     k: number | BigNumber
-  ): MathJsChain<NoLiteralType<T>>;
+  ): MathTSChain<NoLiteralType<T>>;
 
   /**
    * Compute the factorial of a value Factorial only supports an integer
@@ -6307,8 +6305,8 @@ export interface MathJsChain<TValue> {
    */
 
   factorial<T extends number | BigNumber | MathCollection>(
-    n: MathJsChain<T>
-  ): MathJsChain<NoLiteralType<T>>;
+    n: MathTSChain<T>
+  ): MathTSChain<NoLiteralType<T>>;
 
   /**
    * Compute the gamma function of a value using Lanczos approximation for
@@ -6317,15 +6315,15 @@ export interface MathJsChain<TValue> {
    */
 
   gamma<T extends number | BigNumber | Complex | MathCollection>(
-    n: MathJsChain<T>
-  ): MathJsChain<NoLiteralType<T>>;
+    n: MathTSChain<T>
+  ): MathTSChain<NoLiteralType<T>>;
 
   /**
    * Calculate the Kullback-Leibler (KL) divergence between two
    * distributions
    * @param p Second vector
    */
-  kldivergence(this: MathJsChain<MathCollection>, p: MathCollection): MathJsChain<number>;
+  kldivergence(this: MathTSChain<MathCollection>, p: MathCollection): MathTSChain<number>;
 
   /**
    * Multinomial Coefficients compute the number of ways of picking a1,
@@ -6334,7 +6332,7 @@ export interface MathJsChain<TValue> {
    * must be enforced: every ai <= 0
    */
 
-  multinomial<T extends number | BigNumber>(a: MathJsChain<T[]>): MathJsChain<NoLiteralType<T>>;
+  multinomial<T extends number | BigNumber>(a: MathTSChain<T[]>): MathTSChain<NoLiteralType<T>>;
 
   /**
    * Compute the number of ways of obtaining an ordered subset of k
@@ -6343,9 +6341,9 @@ export interface MathJsChain<TValue> {
    * @param k The number of objects in the subset
    */
   permutations<T extends number | BigNumber>(
-    n: MathJsChain<T>,
+    n: MathTSChain<T>,
     k?: number | BigNumber
-  ): MathJsChain<NoLiteralType<T>>;
+  ): MathTSChain<NoLiteralType<T>>;
 
   /**
    * Random pick a value from a one dimensional array. Array element is
@@ -6353,9 +6351,9 @@ export interface MathJsChain<TValue> {
    * @param number An int or float
    * @param weights An array of ints or floats
    */
-  pickRandom<T>(this: MathJsChain<T[]>): MathJsChain<T>;
-  pickRandom<T>(this: MathJsChain<T[]>, number: number): MathJsChain<T[]>;
-  pickRandom<T>(this: MathJsChain<T[]>, number: number, weights: number[]): MathJsChain<T[]>;
+  pickRandom<T>(this: MathTSChain<T[]>): MathTSChain<T>;
+  pickRandom<T>(this: MathTSChain<T[]>, number: number): MathTSChain<T[]>;
+  pickRandom<T>(this: MathTSChain<T[]>, number: number, weights: number[]): MathTSChain<T[]>;
 
   /**
    * Return a random number larger or equal to min and smaller than max
@@ -6363,14 +6361,14 @@ export interface MathJsChain<TValue> {
    * @param min Minimum boundary for the random value, included
    * @param max Maximum boundary for the random value, excluded
    */
-  random(this: MathJsChain<number>, max?: number): MathJsChain<number>;
+  random(this: MathTSChain<number>, max?: number): MathTSChain<number>;
 
   // tslint:disable-next-line unified-signatures
   random<T extends MathCollection>(
-    this: MathJsChain<T>,
+    this: MathTSChain<T>,
     min?: number,
     max?: number
-  ): MathJsChain<T>;
+  ): MathTSChain<T>;
 
   /**
    * Return a random integer number larger or equal to min and smaller
@@ -6378,14 +6376,14 @@ export interface MathJsChain<TValue> {
    * @param min Minimum boundary for the random value, included
    * @param max Maximum boundary for the random value, excluded
    */
-  randomInt<T extends MathCollection>(this: MathJsChain<T>, max?: number): MathJsChain<T>;
-  randomInt<T extends MathCollection>(this: MathJsChain<T>, max?: number): MathJsChain<T>;
+  randomInt<T extends MathCollection>(this: MathTSChain<T>, max?: number): MathTSChain<T>;
+  randomInt<T extends MathCollection>(this: MathTSChain<T>, max?: number): MathTSChain<T>;
   // tslint:disable-next-line unified-signatures
   randomInt<T extends MathCollection>(
-    this: MathJsChain<T>,
+    this: MathTSChain<T>,
     min: number,
     max: number
-  ): MathJsChain<T>;
+  ): MathTSChain<T>;
 
   /*************************************************************************
    * Relational functions
@@ -6400,9 +6398,9 @@ export interface MathJsChain<TValue> {
    * @param y Second value to compare
    */
   compare(
-    this: MathJsChain<MathType | string>,
+    this: MathTSChain<MathType | string>,
     y: MathType | string
-  ): MathJsChain<number | BigNumber | Fraction | MathCollection>;
+  ): MathTSChain<number | BigNumber | Fraction | MathCollection>;
 
   /**
    * Compare two values of any type in a deterministic, natural way. For
@@ -6412,7 +6410,7 @@ export interface MathJsChain<TValue> {
    * @param y Second value to compare
    */
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  compareNatural(this: MathJsChain<any>, y: any): MathJsChain<number>;
+  compareNatural(this: MathTSChain<any>, y: any): MathTSChain<number>;
 
   /**
    * Compare two strings lexically. Comparison is case sensitive. Returns
@@ -6421,16 +6419,16 @@ export interface MathJsChain<TValue> {
    * @param y Second string to compare
    */
   compareText(
-    this: MathJsChain<string | MathCollection>,
+    this: MathTSChain<string | MathCollection>,
     y: string | MathCollection
-  ): MathJsChain<number | MathCollection>;
+  ): MathTSChain<number | MathCollection>;
 
   /**
    * Test element wise whether two matrices are equal. The function
    * accepts both matrices and scalar values.
    * @param y Second amtrix to compare
    */
-  deepEqual(this: MathJsChain<MathType>, y: MathType): MathJsChain<MathType>;
+  deepEqual(this: MathTSChain<MathType>, y: MathType): MathTSChain<MathType>;
 
   /**
    * Test whether two values are equal.
@@ -6445,9 +6443,9 @@ export interface MathJsChain<TValue> {
    * @param y Second value to compare
    */
   equal(
-    this: MathJsChain<MathType | string>,
+    this: MathTSChain<MathType | string>,
     y: MathType | string
-  ): MathJsChain<boolean | MathCollection>;
+  ): MathTSChain<boolean | MathCollection>;
 
   /**
    * Check equality of two strings. Comparison is case sensitive. For
@@ -6455,9 +6453,9 @@ export interface MathJsChain<TValue> {
    * @param y Second string to compare
    */
   equalText(
-    this: MathJsChain<string | MathCollection>,
+    this: MathTSChain<string | MathCollection>,
     y: string | MathCollection
-  ): MathJsChain<number | MathCollection>;
+  ): MathTSChain<number | MathCollection>;
 
   /**
    * Test whether value x is larger than y. The function returns true when
@@ -6468,9 +6466,9 @@ export interface MathJsChain<TValue> {
    * @param y Second value to compare
    */
   larger(
-    this: MathJsChain<MathType | string>,
+    this: MathTSChain<MathType | string>,
     y: MathType | string
-  ): MathJsChain<boolean | MathCollection>;
+  ): MathTSChain<boolean | MathCollection>;
 
   /**
    * Test whether value x is larger or equal to y. The function returns
@@ -6481,9 +6479,9 @@ export interface MathJsChain<TValue> {
    * @param y Second value to vcompare
    */
   largerEq(
-    this: MathJsChain<MathType | string>,
+    this: MathTSChain<MathType | string>,
     y: MathType | string
-  ): MathJsChain<boolean | MathCollection>;
+  ): MathTSChain<boolean | MathCollection>;
 
   /**
    * Test whether value x is smaller than y. The function returns true
@@ -6494,9 +6492,9 @@ export interface MathJsChain<TValue> {
    * @param y Second value to vcompare
    */
   smaller(
-    this: MathJsChain<MathType | string>,
+    this: MathTSChain<MathType | string>,
     y: MathType | string
-  ): MathJsChain<boolean | MathCollection>;
+  ): MathTSChain<boolean | MathCollection>;
 
   /**
    * Test whether value x is smaller or equal to y. The function returns
@@ -6507,9 +6505,9 @@ export interface MathJsChain<TValue> {
    * @param y Second value to compare
    */
   smallerEq(
-    this: MathJsChain<MathType | string>,
+    this: MathTSChain<MathType | string>,
     y: MathType | string
-  ): MathJsChain<boolean | MathCollection>;
+  ): MathTSChain<boolean | MathCollection>;
 
   /**
    * Determines if two expressions are symbolically equal, i.e. one is the
@@ -6520,10 +6518,10 @@ export interface MathJsChain<TValue> {
    * expressions equal is found.
    */
   symbolicEqual(
-    this: MathJsChain<MathNode>,
+    this: MathTSChain<MathNode>,
     expr2: MathNode,
     options?: SimplifyOptions
-  ): MathJsChain<boolean>;
+  ): MathTSChain<boolean>;
 
   /**
    * Test whether two values are unequal. The function tests whether the
@@ -6537,9 +6535,9 @@ export interface MathJsChain<TValue> {
    * @param y Second value to vcompare
    */
   unequal(
-    this: MathJsChain<MathType | string>,
+    this: MathTSChain<MathType | string>,
     y: MathType | string
-  ): MathJsChain<boolean | MathCollection>;
+  ): MathTSChain<boolean | MathCollection>;
 
   /*************************************************************************
    * Set functions
@@ -6551,7 +6549,7 @@ export interface MathJsChain<TValue> {
    * will be sorted in ascending order before the operation.
    * @param a2 A (multi)set
    */
-  setCartesian<T extends MathCollection>(this: MathJsChain<T>, a2: MathCollection): MathJsChain<T>;
+  setCartesian<T extends MathCollection>(this: MathTSChain<T>, a2: MathCollection): MathTSChain<T>;
 
   /**
    * Create the difference of two (multi)sets: every element of set1, that
@@ -6559,21 +6557,21 @@ export interface MathJsChain<TValue> {
    * to single-dimension arrays before the operation
    * @param a2 A (multi)set
    */
-  setDifference<T extends MathCollection>(this: MathJsChain<T>, a2: MathCollection): MathJsChain<T>;
+  setDifference<T extends MathCollection>(this: MathTSChain<T>, a2: MathCollection): MathTSChain<T>;
 
   /**
    * Collect the distinct elements of a multiset. A multi-dimension array
    * will be converted to a single-dimension array before the operation.
    */
 
-  setDistinct<T extends MathCollection>(a: MathJsChain<T>): MathJsChain<T>;
+  setDistinct<T extends MathCollection>(a: MathTSChain<T>): MathTSChain<T>;
 
   /**
    * Create the intersection of two (multi)sets. Multi-dimension arrays
    * will be converted to single-dimension arrays before the operation.
    * @param a2 A (multi)set
    */
-  setIntersect<T extends MathCollection>(this: MathJsChain<T>, a2: MathCollection): MathJsChain<T>;
+  setIntersect<T extends MathCollection>(this: MathTSChain<T>, a2: MathCollection): MathTSChain<T>;
 
   /**
    * Check whether a (multi)set is a subset of another (multi)set. (Every
@@ -6581,7 +6579,7 @@ export interface MathJsChain<TValue> {
    * be converted to single-dimension arrays before the operation.
    * @param a2 A (multi)set
    */
-  setIsSubset(this: MathJsChain<MathCollection>, a2: MathCollection): MathJsChain<boolean>;
+  setIsSubset(this: MathTSChain<MathCollection>, a2: MathCollection): MathTSChain<boolean>;
 
   /**
    * Count the multiplicity of an element in a multiset. A multi-dimension
@@ -6589,7 +6587,7 @@ export interface MathJsChain<TValue> {
    * operation.
    * @param a A multiset
    */
-  setMultiplicity(e: MathJsChain<MathNumericType>, a: MathCollection): MathJsChain<number>;
+  setMultiplicity(e: MathTSChain<MathNumericType>, a: MathCollection): MathTSChain<number>;
 
   /**
    * Create the powerset of a (multi)set. (The powerset contains very
@@ -6597,7 +6595,7 @@ export interface MathJsChain<TValue> {
    * converted to a single-dimension array before the operation.
    */
 
-  setPowerset<T extends MathCollection>(a: MathJsChain<T>): MathJsChain<T>;
+  setPowerset<T extends MathCollection>(a: MathTSChain<T>): MathTSChain<T>;
 
   /**
    * Count the number of elements of a (multi)set. When a second parameter
@@ -6605,7 +6603,7 @@ export interface MathJsChain<TValue> {
    * be converted to a single-dimension array before the operation.
    */
 
-  setSize(this: MathJsChain<MathCollection>): MathJsChain<number>;
+  setSize(this: MathTSChain<MathCollection>): MathTSChain<number>;
 
   /**
    * Create the symmetric difference of two (multi)sets. Multi-dimension
@@ -6614,16 +6612,16 @@ export interface MathJsChain<TValue> {
    * @param a2 A (multi)set
    */
   setSymDifference<T extends MathCollection>(
-    this: MathJsChain<T>,
+    this: MathTSChain<T>,
     a2: MathCollection
-  ): MathJsChain<T>;
+  ): MathTSChain<T>;
 
   /**
    * Create the union of two (multi)sets. Multi-dimension arrays will be
    * converted to single-dimension arrays before the operation.
    * @param a2 A (multi)set
    */
-  setUnion<T extends MathCollection>(this: MathJsChain<T>, a2: MathCollection): MathJsChain<T>;
+  setUnion<T extends MathCollection>(this: MathTSChain<T>, a2: MathCollection): MathTSChain<T>;
 
   /*************************************************************************
    * Signal functions
@@ -6632,19 +6630,19 @@ export interface MathJsChain<TValue> {
    * Compute the transfer function of a zero-pole-gain model.
    */
   zpk2tf<T extends MathCollection>(
-    this: MathJsChain<T>, // chained variable will be used as z
+    this: MathTSChain<T>, // chained variable will be used as z
     p: T,
     k?: number
-  ): MathJsChain<T>;
+  ): MathTSChain<T>;
 
   /**
    * Calculates the frequency response of a filter given its numerator and denominator coefficients.
    */
   freqz<T extends number | MathArray | MathArray[]>(
-    this: MathJsChain<T>,
+    this: MathTSChain<T>,
     a: T,
     w?: T | number
-  ): MathJsChain<{ w: T; h: T }>;
+  ): MathTSChain<{ w: T; h: T }>;
 
   /*************************************************************************
    * Special functions
@@ -6654,42 +6652,42 @@ export interface MathJsChain<TValue> {
    * Compute the erf function of a value using a rational Chebyshev
    * approximations for different intervals of x.
    */
-  erf<T extends number | MathCollection>(this: MathJsChain<T>): MathJsChain<NoLiteralType<T>>;
+  erf<T extends number | MathCollection>(this: MathTSChain<T>): MathTSChain<NoLiteralType<T>>;
 
   /**
    * Compute the Riemann Zeta function of a value using an infinite series
    * and Riemann's Functional equation.
    */
-  zeta<T extends number | Complex | BigNumber>(this: MathJsChain<T>): MathJsChain<T>;
+  zeta<T extends number | Complex | BigNumber>(this: MathTSChain<T>): MathTSChain<T>;
 
   /** Compute the Bessel function J_n for given order. */
-  besselJ(this: MathJsChain<number>, n: number): MathJsChain<number>;
+  besselJ(this: MathTSChain<number>, n: number): MathTSChain<number>;
   /** Compute the Bessel function Y_n for given order. */
-  besselY(this: MathJsChain<number>, n: number): MathJsChain<number>;
+  besselY(this: MathTSChain<number>, n: number): MathTSChain<number>;
   /** Compute the digamma (psi) function. */
-  digamma(this: MathJsChain<number>): MathJsChain<number>;
+  digamma(this: MathTSChain<number>): MathTSChain<number>;
   /** Compute the upper incomplete gamma function. */
-  gammaInc(this: MathJsChain<number>, x: number): MathJsChain<number>;
+  gammaInc(this: MathTSChain<number>, x: number): MathTSChain<number>;
   /** Compute the lower incomplete gamma function. */
-  gammaIncLower(this: MathJsChain<number>, x: number): MathJsChain<number>;
+  gammaIncLower(this: MathTSChain<number>, x: number): MathTSChain<number>;
   /** Compute the Lambert W function. */
-  lambertW(this: MathJsChain<number>): MathJsChain<number>;
+  lambertW(this: MathTSChain<number>): MathTSChain<number>;
   /** Compute the sine integral Si(x). */
-  sineIntegral(this: MathJsChain<number>): MathJsChain<number>;
+  sineIntegral(this: MathTSChain<number>): MathTSChain<number>;
   /** Compute the cosine integral Ci(x). */
-  cosineIntegral(this: MathJsChain<number>): MathJsChain<number>;
+  cosineIntegral(this: MathTSChain<number>): MathTSChain<number>;
   /** Compute the exponential integral Ei(x). */
-  expIntegral(this: MathJsChain<number>): MathJsChain<number>;
+  expIntegral(this: MathTSChain<number>): MathTSChain<number>;
   /** Compute the Fresnel sine integral S(x). */
-  fresnelS(this: MathJsChain<number>): MathJsChain<number>;
+  fresnelS(this: MathTSChain<number>): MathTSChain<number>;
   /** Compute the Fresnel cosine integral C(x). */
-  fresnelC(this: MathJsChain<number>): MathJsChain<number>;
+  fresnelC(this: MathTSChain<number>): MathTSChain<number>;
   /** Compute the hyperbolic sine integral Shi(x). */
-  sinhIntegral(this: MathJsChain<number>): MathJsChain<number>;
+  sinhIntegral(this: MathTSChain<number>): MathTSChain<number>;
   /** Compute the hyperbolic cosine integral Chi(x). */
-  coshIntegral(this: MathJsChain<number>): MathJsChain<number>;
+  coshIntegral(this: MathTSChain<number>): MathTSChain<number>;
   /** Compute the logarithmic integral li(x). */
-  logIntegral(this: MathJsChain<number>): MathJsChain<number>;
+  logIntegral(this: MathTSChain<number>): MathTSChain<number>;
 
   /*************************************************************************
    * Statistics functions
@@ -6701,7 +6699,7 @@ export interface MathJsChain<TValue> {
    * absolute deviations from the median.
    */
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  mad(this: MathJsChain<MathCollection>): MathJsChain<any>;
+  mad(this: MathTSChain<MathCollection>): MathTSChain<any>;
 
   /**
    * Compute the maximum value of a matrix or a list with values. In case
@@ -6712,9 +6710,9 @@ export interface MathJsChain<TValue> {
    */
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  max(this: MathJsChain<MathType[]>, dim?: number): MathJsChain<any>;
+  max(this: MathTSChain<MathType[]>, dim?: number): MathTSChain<any>;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  max(this: MathJsChain<MathCollection>, dim?: number): MathJsChain<any>;
+  max(this: MathTSChain<MathCollection>, dim?: number): MathTSChain<any>;
 
   /**
    * Compute the mean value of matrix or a list with values. In case of a
@@ -6724,9 +6722,9 @@ export interface MathJsChain<TValue> {
    * @param dim The mean over the selected dimension
    */
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  mean(this: MathJsChain<MathType[]>, dim?: number): MathJsChain<any>;
+  mean(this: MathTSChain<MathType[]>, dim?: number): MathTSChain<any>;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  mean(this: MathJsChain<MathCollection>, dim?: number): MathJsChain<any>;
+  mean(this: MathTSChain<MathCollection>, dim?: number): MathTSChain<any>;
 
   /**
    * Compute the median of a matrix or a list with values. The values are
@@ -6737,9 +6735,9 @@ export interface MathJsChain<TValue> {
    * calculated.
    */
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  median(this: MathJsChain<MathType[]>, dim?: number): MathJsChain<any>;
+  median(this: MathTSChain<MathType[]>, dim?: number): MathTSChain<any>;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  median(this: MathJsChain<MathCollection>, dim?: number): MathJsChain<any>;
+  median(this: MathTSChain<MathCollection>, dim?: number): MathTSChain<any>;
 
   /**
    * Compute the minimum value of a matrix or a list of values. In case of
@@ -6749,9 +6747,9 @@ export interface MathJsChain<TValue> {
    * @param dim The minimum over the selected dimension
    */
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  min(this: MathJsChain<MathType[]>): MathJsChain<MathType[]>;
+  min(this: MathTSChain<MathType[]>): MathTSChain<MathType[]>;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  min(this: MathJsChain<MathCollection>, dim?: number): MathJsChain<any>;
+  min(this: MathTSChain<MathCollection>, dim?: number): MathTSChain<any>;
 
   /**
    * Computes the mode of a set of numbers or a list with values(numbers
@@ -6759,7 +6757,7 @@ export interface MathJsChain<TValue> {
    * of those values.
    */
 
-  mode(this: MathJsChain<MathType[]>): MathJsChain<MathType[]>;
+  mode(this: MathTSChain<MathType[]>): MathTSChain<MathType[]>;
 
   /**
    * Compute the product of a matrix or a list with values. In case of a
@@ -6767,7 +6765,7 @@ export interface MathJsChain<TValue> {
    * calculated.
    */
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  prod(this: MathJsChain<MathType[]>): MathJsChain<any>;
+  prod(this: MathTSChain<MathType[]>): MathTSChain<any>;
 
   /**
    * Compute the prob order quantile of a matrix or a list with values.
@@ -6782,10 +6780,10 @@ export interface MathJsChain<TValue> {
    * @param sorted =false is data sorted in ascending order
    */
   quantileSeq(
-    A: MathJsChain<MathCollection>,
+    A: MathTSChain<MathCollection>,
     prob: number | BigNumber | MathArray,
     sorted?: boolean
-  ): MathJsChain<number | BigNumber | Unit | MathArray>;
+  ): MathTSChain<number | BigNumber | Unit | MathArray>;
 
   /**
    * Compute the standard deviation of a matrix or a list with values. The
@@ -6804,10 +6802,10 @@ export interface MathJsChain<TValue> {
    * @returns The standard deviation
    */
   std(
-    this: MathJsChain<number[]>,
+    this: MathTSChain<number[]>,
     dim?: number,
     normalization?: 'unbiased' | 'uncorrected' | 'biased'
-  ): MathJsChain<number>;
+  ): MathTSChain<number>;
 
   /**
    * Compute the standard deviation of a matrix or a list with values. The
@@ -6825,10 +6823,10 @@ export interface MathJsChain<TValue> {
    * @returns The standard deviation
    */
   std(
-    this: MathJsChain<MathCollection>,
+    this: MathTSChain<MathCollection>,
     dimension?: number,
     normalization?: 'unbiased' | 'uncorrected' | 'biased'
-  ): MathJsChain<number[]>;
+  ): MathTSChain<number[]>;
 
   /**
    * Compute the sum of a matrix or a list with values. In case of a
@@ -6836,9 +6834,9 @@ export interface MathJsChain<TValue> {
    * calculated.
    */
   std(
-    this: MathJsChain<MathCollection>,
+    this: MathTSChain<MathCollection>,
     normalization: 'unbiased' | 'uncorrected' | 'biased'
-  ): MathJsChain<number>;
+  ): MathTSChain<number>;
 
   /**
    * Compute the variance of a matrix or a list with values. In case of a
@@ -6857,7 +6855,7 @@ export interface MathJsChain<TValue> {
    * Default value: ‘unbiased’.
    * @returns The variance
    */
-  variance(this: MathJsChain<Array<Array<number | BigNumber | Fraction>>>): MathJsChain<number>;
+  variance(this: MathTSChain<Array<Array<number | BigNumber | Fraction>>>): MathTSChain<number>;
 
   /**
    * Compute the variance of a matrix or a list with values. In case of a
@@ -6876,15 +6874,15 @@ export interface MathJsChain<TValue> {
    * @returns The variance
    */
   variance(
-    this: MathJsChain<MathCollection>,
+    this: MathTSChain<MathCollection>,
     dimension?: number,
     normalization?: 'unbiased' | 'uncorrected' | 'biased'
-  ): MathJsChain<number[]>;
+  ): MathTSChain<number[]>;
 
   variance(
-    this: MathJsChain<MathCollection>,
+    this: MathTSChain<MathCollection>,
     normalization: 'unbiased' | 'uncorrected' | 'biased'
-  ): MathJsChain<number>;
+  ): MathTSChain<number>;
 
   /*************************************************************************
    * String functions
@@ -6903,14 +6901,14 @@ export interface MathJsChain<TValue> {
    */
   format(
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    this: MathJsChain<any>,
+    this: MathTSChain<any>,
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     value: any,
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     options?: FormatOptions | number | ((item: any) => string),
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     callback?: (value: any) => string
-  ): MathJsChain<string>;
+  ): MathTSChain<string>;
 
   /**
    * Interpolate values into a string template.
@@ -6922,12 +6920,12 @@ export interface MathJsChain<TValue> {
    * numbers. See function math.format for a description of all options.
    */
   print(
-    this: MathJsChain<string>,
+    this: MathTSChain<string>,
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     values: any,
     precision?: number,
     options?: number | object
-  ): MathJsChain<string>;
+  ): MathTSChain<string>;
 
   /*************************************************************************
    * Trigonometry functions
@@ -6939,8 +6937,8 @@ export interface MathJsChain<TValue> {
    */
 
   acos<T extends number | BigNumber | Complex | MathCollection>(
-    this: MathJsChain<T>
-  ): MathJsChain<T>;
+    this: MathTSChain<T>
+  ): MathTSChain<T>;
 
   /**
    * Calculate the hyperbolic arccos of a value, defined as acosh(x) =
@@ -6949,8 +6947,8 @@ export interface MathJsChain<TValue> {
    */
 
   acosh<T extends number | BigNumber | Complex | MathCollection>(
-    this: MathJsChain<T>
-  ): MathJsChain<T>;
+    this: MathTSChain<T>
+  ): MathTSChain<T>;
 
   /**
    * Calculate the inverse cotangent of a value. For matrices, the
@@ -6958,8 +6956,8 @@ export interface MathJsChain<TValue> {
    */
 
   acot<T extends number | BigNumber | Complex | MathCollection>(
-    this: MathJsChain<T>
-  ): MathJsChain<T>;
+    this: MathTSChain<T>
+  ): MathTSChain<T>;
 
   /**
    * Calculate the inverse hyperbolic tangent of a value, defined as acoth(x)
@@ -6968,8 +6966,8 @@ export interface MathJsChain<TValue> {
    */
 
   acoth<T extends number | BigNumber | Complex | MathCollection>(
-    this: MathJsChain<T>
-  ): MathJsChain<T>;
+    this: MathTSChain<T>
+  ): MathTSChain<T>;
 
   /**
    * Calculate the inverse cosecant of a value. For matrices, the function
@@ -6977,8 +6975,8 @@ export interface MathJsChain<TValue> {
    */
 
   acsc<T extends number | BigNumber | Complex | MathCollection>(
-    this: MathJsChain<T>
-  ): MathJsChain<T>;
+    this: MathTSChain<T>
+  ): MathTSChain<T>;
 
   /**
    * Calculate the inverse hyperbolic cosecant of a value, defined as acsch(x)
@@ -6987,8 +6985,8 @@ export interface MathJsChain<TValue> {
    */
 
   acsch<T extends number | BigNumber | Complex | MathCollection>(
-    this: MathJsChain<T>
-  ): MathJsChain<T>;
+    this: MathTSChain<T>
+  ): MathTSChain<T>;
 
   /**
    * Calculate the inverse secant of a value. For matrices, the function
@@ -6996,8 +6994,8 @@ export interface MathJsChain<TValue> {
    */
 
   asec<T extends number | BigNumber | Complex | MathCollection>(
-    this: MathJsChain<T>
-  ): MathJsChain<T>;
+    this: MathTSChain<T>
+  ): MathTSChain<T>;
 
   /**
    * Calculate the hyperbolic arcsecant of a value, defined as asech(x) =
@@ -7006,8 +7004,8 @@ export interface MathJsChain<TValue> {
    */
 
   asech<T extends number | BigNumber | Complex | MathCollection>(
-    this: MathJsChain<T>
-  ): MathJsChain<T>;
+    this: MathTSChain<T>
+  ): MathTSChain<T>;
 
   /**
    * Calculate the inverse sine of a value. For matrices, the function is
@@ -7015,8 +7013,8 @@ export interface MathJsChain<TValue> {
    */
 
   asin<T extends number | BigNumber | Complex | MathCollection>(
-    this: MathJsChain<T>
-  ): MathJsChain<T>;
+    this: MathTSChain<T>
+  ): MathTSChain<T>;
 
   /**
    * Calculate the hyperbolic arcsine of a value, defined as asinh(x) =
@@ -7025,8 +7023,8 @@ export interface MathJsChain<TValue> {
    */
 
   asinh<T extends number | BigNumber | Complex | MathCollection>(
-    this: MathJsChain<T>
-  ): MathJsChain<T>;
+    this: MathTSChain<T>
+  ): MathTSChain<T>;
 
   /**
    * Calculate the inverse tangent of a value. For matrices, the function
@@ -7034,8 +7032,8 @@ export interface MathJsChain<TValue> {
    */
 
   atan<T extends number | BigNumber | Complex | MathCollection>(
-    this: MathJsChain<T>
-  ): MathJsChain<T>;
+    this: MathTSChain<T>
+  ): MathTSChain<T>;
 
   /**
    * Calculate the inverse tangent function with two arguments, y/x. By
@@ -7044,9 +7042,9 @@ export interface MathJsChain<TValue> {
    */
 
   atan2<T extends number | BigNumber | Complex | MathCollection>(
-    this: MathJsChain<T>,
+    this: MathTSChain<T>,
     x: number
-  ): MathJsChain<T>;
+  ): MathTSChain<T>;
 
   /**
    * Calculate the hyperbolic arctangent of a value, defined as atanh(x) =
@@ -7055,8 +7053,8 @@ export interface MathJsChain<TValue> {
    */
 
   atanh<T extends number | BigNumber | Complex | MathCollection>(
-    this: MathJsChain<T>
-  ): MathJsChain<T>;
+    this: MathTSChain<T>
+  ): MathTSChain<T>;
 
   /**
    * Calculate the cosine of a value. For matrices, the function is
@@ -7064,8 +7062,8 @@ export interface MathJsChain<TValue> {
    */
 
   cos<T extends number | BigNumber | Complex | MathCollection>(
-    this: MathJsChain<T>
-  ): MathJsChain<T>;
+    this: MathTSChain<T>
+  ): MathTSChain<T>;
 
   /**
    * Calculate the hyperbolic cosine of a value, defined as cosh(x) = 1/2
@@ -7074,8 +7072,8 @@ export interface MathJsChain<TValue> {
    */
 
   cosh<T extends number | BigNumber | Complex | MathCollection>(
-    this: MathJsChain<T>
-  ): MathJsChain<T>;
+    this: MathTSChain<T>
+  ): MathTSChain<T>;
 
   /**
    * Calculate the cotangent of a value. cot(x) is defined as 1 / tan(x).
@@ -7083,8 +7081,8 @@ export interface MathJsChain<TValue> {
    */
 
   cot<T extends number | BigNumber | Complex | MathCollection>(
-    this: MathJsChain<T>
-  ): MathJsChain<T>;
+    this: MathTSChain<T>
+  ): MathTSChain<T>;
 
   /**
    * Calculate the hyperbolic cotangent of a value, defined as coth(x) = 1
@@ -7092,8 +7090,8 @@ export interface MathJsChain<TValue> {
    */
 
   coth<T extends number | BigNumber | Complex | MathCollection>(
-    this: MathJsChain<T>
-  ): MathJsChain<T>;
+    this: MathTSChain<T>
+  ): MathTSChain<T>;
 
   /**
    * Calculate the cosecant of a value, defined as csc(x) = 1/sin(x). For
@@ -7101,8 +7099,8 @@ export interface MathJsChain<TValue> {
    */
 
   csc<T extends number | BigNumber | Complex | MathCollection>(
-    this: MathJsChain<T>
-  ): MathJsChain<T>;
+    this: MathTSChain<T>
+  ): MathTSChain<T>;
 
   /**
    * Calculate the hyperbolic cosecant of a value, defined as csch(x) = 1
@@ -7110,8 +7108,8 @@ export interface MathJsChain<TValue> {
    */
 
   csch<T extends number | BigNumber | Complex | MathCollection>(
-    this: MathJsChain<T>
-  ): MathJsChain<T>;
+    this: MathTSChain<T>
+  ): MathTSChain<T>;
 
   /**
    * Calculate the secant of a value, defined as sec(x) = 1/cos(x). For
@@ -7119,8 +7117,8 @@ export interface MathJsChain<TValue> {
    */
 
   sec<T extends number | BigNumber | Complex | MathCollection>(
-    this: MathJsChain<T>
-  ): MathJsChain<T>;
+    this: MathTSChain<T>
+  ): MathTSChain<T>;
 
   /**
    * Calculate the hyperbolic secant of a value, defined as sech(x) = 1 /
@@ -7128,8 +7126,8 @@ export interface MathJsChain<TValue> {
    */
 
   sech<T extends number | BigNumber | Complex | MathCollection>(
-    this: MathJsChain<T>
-  ): MathJsChain<T>;
+    this: MathTSChain<T>
+  ): MathTSChain<T>;
 
   /**
    * Calculate the sine of a value. For matrices, the function is
@@ -7137,8 +7135,8 @@ export interface MathJsChain<TValue> {
    */
 
   sin<T extends number | BigNumber | Complex | MathCollection>(
-    this: MathJsChain<T>
-  ): MathJsChain<T>;
+    this: MathTSChain<T>
+  ): MathTSChain<T>;
 
   /**
    * Calculate the hyperbolic sine of a value, defined as sinh(x) = 1/2 *
@@ -7147,8 +7145,8 @@ export interface MathJsChain<TValue> {
    */
 
   sinh<T extends number | BigNumber | Complex | MathCollection>(
-    this: MathJsChain<T>
-  ): MathJsChain<T>;
+    this: MathTSChain<T>
+  ): MathTSChain<T>;
 
   /**
    * Calculate the tangent of a value. tan(x) is equal to sin(x) / cos(x).
@@ -7156,8 +7154,8 @@ export interface MathJsChain<TValue> {
    */
 
   tan<T extends number | BigNumber | Complex | MathCollection>(
-    this: MathJsChain<T>
-  ): MathJsChain<T>;
+    this: MathTSChain<T>
+  ): MathTSChain<T>;
 
   /**
    * Calculate the hyperbolic tangent of a value, defined as tanh(x) =
@@ -7166,8 +7164,8 @@ export interface MathJsChain<TValue> {
    */
 
   tanh<T extends number | BigNumber | Complex | MathCollection>(
-    this: MathJsChain<T>
-  ): MathJsChain<T>;
+    this: MathTSChain<T>
+  ): MathTSChain<T>;
 
   /*************************************************************************
    * Unit functions
@@ -7180,9 +7178,9 @@ export interface MathJsChain<TValue> {
    * value.
    */
   to(
-    this: MathJsChain<Unit | MathCollection>,
+    this: MathTSChain<Unit | MathCollection>,
     unit: Unit | string
-  ): MathJsChain<Unit | MathCollection>;
+  ): MathTSChain<Unit | MathCollection>;
 
   /**
    * Converts a unit to the most appropriate display unit.
@@ -7192,8 +7190,8 @@ export interface MathJsChain<TValue> {
    * @param preferredUnits - Optional preferred target units
    * @param options - Optional options object
    */
-  toBest(this: MathJsChain<Unit>): MathJsChain<Unit>;
-  toBest(this: MathJsChain<Unit>, units: string[] | Unit[], options: object): MathJsChain<Unit>;
+  toBest(this: MathTSChain<Unit>): MathTSChain<Unit>;
+  toBest(this: MathTSChain<Unit>, units: string[] | Unit[], options: object): MathTSChain<Unit>;
 
   /*************************************************************************
    * Utils functions
@@ -7204,7 +7202,7 @@ export interface MathJsChain<TValue> {
    */
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  clone<TValue>(this: MathJsChain<TValue>): MathJsChain<TValue>;
+  clone<TValue>(this: MathTSChain<TValue>): MathTSChain<TValue>;
 
   /**
    * Test whether a value is an integer number. The function supports
@@ -7213,8 +7211,8 @@ export interface MathJsChain<TValue> {
    */
 
   isInteger(
-    this: MathJsChain<number | BigNumber | bigint | Fraction | MathCollection>
-  ): MathJsChain<boolean>;
+    this: MathTSChain<number | BigNumber | bigint | Fraction | MathCollection>
+  ): MathTSChain<boolean>;
 
   /**
    * Test whether a value is NaN (not a number). The function supports
@@ -7223,19 +7221,19 @@ export interface MathJsChain<TValue> {
    */
 
   isNaN(
-    this: MathJsChain<number | BigNumber | Fraction | MathCollection | Unit>
-  ): MathJsChain<boolean>;
+    this: MathTSChain<number | BigNumber | Fraction | MathCollection | Unit>
+  ): MathTSChain<boolean>;
 
   /**
    * Test whether a value is bounded, works on entire collection at once
    */
-  isBounded(this: MathJsChain<MathType>): MathJsChain<boolean>;
+  isBounded(this: MathTSChain<MathType>): MathTSChain<boolean>;
 
   /**
    * Test whether a value is finite, works elementwise on collections
    */
-  isFinite(this: MathJsChain<MathScalarType>): MathJsChain<boolean>;
-  isFinite(this: MathJsChain<MathCollection>): MathJsChain<MathCollection>;
+  isFinite(this: MathTSChain<MathScalarType>): MathTSChain<boolean>;
+  isFinite(this: MathTSChain<MathCollection>): MathTSChain<MathCollection>;
 
   /**
    * Test whether a value is negative: smaller than zero. The function
@@ -7244,8 +7242,8 @@ export interface MathJsChain<TValue> {
    */
 
   isNegative(
-    this: MathJsChain<number | BigNumber | Fraction | MathCollection | Unit>
-  ): MathJsChain<boolean>;
+    this: MathTSChain<number | BigNumber | Fraction | MathCollection | Unit>
+  ): MathTSChain<boolean>;
 
   /**
    * Test whether a value is a numeric value. The function is evaluated
@@ -7253,7 +7251,7 @@ export interface MathJsChain<TValue> {
    */
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  isNumeric(this: MathJsChain<any>): MathJsChain<boolean>;
+  isNumeric(this: MathTSChain<any>): MathTSChain<boolean>;
 
   /**
    * Test whether a value is positive: larger than zero. The function
@@ -7262,8 +7260,8 @@ export interface MathJsChain<TValue> {
    */
 
   isPositive(
-    this: MathJsChain<number | BigNumber | bigint | Fraction | MathCollection | Unit>
-  ): MathJsChain<boolean>;
+    this: MathTSChain<number | BigNumber | bigint | Fraction | MathCollection | Unit>
+  ): MathTSChain<boolean>;
 
   /**
    * Test whether a value is prime: has no divisors other than itself and
@@ -7271,7 +7269,7 @@ export interface MathJsChain<TValue> {
    * evaluated element-wise in case of Array or Matrix input.
    */
 
-  isPrime(this: MathJsChain<number | BigNumber | bigint | MathCollection>): MathJsChain<boolean>;
+  isPrime(this: MathTSChain<number | BigNumber | bigint | MathCollection>): MathTSChain<boolean>;
 
   /**
    * Test whether a value is zero. The function can check for zero for
@@ -7279,14 +7277,14 @@ export interface MathJsChain<TValue> {
    * evaluated element-wise in case of Array or Matrix input.
    */
 
-  isZero(this: MathJsChain<MathType>): MathJsChain<boolean>;
+  isZero(this: MathTSChain<MathType>): MathTSChain<boolean>;
 
   /**
    * Determine the type of a variable.
    */
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  typeOf(this: MathJsChain<any>): MathJsChain<string>;
+  typeOf(this: MathTSChain<any>): MathTSChain<string>;
 }
 
 export interface ImportOptions {
@@ -7816,4 +7814,4 @@ export const {
   isPrime,
   isZero,
   typeOf,
-}: MathJsInstance;
+}: MathTSInstance;

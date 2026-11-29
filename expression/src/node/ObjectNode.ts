@@ -6,6 +6,7 @@ import { hasOwnProperty } from '../utils/object.js';
 import { escape, stringify } from '../utils/string.js';
 import { escapeMathML } from '../utils/mathml.js';
 import type { MathNode } from './Node.js';
+import { jsonTagged, type JsonTagged } from '@danielsimonjr/mathts-core/internal';
 
 // Type definitions
 
@@ -192,11 +193,8 @@ export const createObjectNode = /* #__PURE__ */ factory(
       /**
        * Get a JSON representation of the node
        */
-      toJSON(): { mathjs: string; properties: Record<string, MathNode> } {
-        return {
-          mathjs: name,
-          properties: this.properties,
-        };
+      toJSON(): JsonTagged<string, { properties: Record<string, MathNode> }> {
+        return jsonTagged(name, { properties: this.properties });
       }
 
       /**

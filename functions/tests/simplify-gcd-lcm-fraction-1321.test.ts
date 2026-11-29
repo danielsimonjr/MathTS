@@ -48,13 +48,13 @@ describe('#1321 gcd and lcm factories on Fraction operands', () => {
 });
 
 describe('#1321 a bigint constant in simplify and in replacer', () => {
-  it('replacer tags a bigint as mathjs does', () => {
-    expect(JSON.stringify({ a: 5n }, replacer)).toBe('{"a":{"mathjs":"bigint","value":"5"}}');
+  it('replacer tags a bigint', () => {
+    expect(JSON.stringify({ a: 5n }, replacer)).toBe('{"a":{"mathts":"bigint","value":"5"}}');
   });
 
   it('the factory scope uses the same replacer', () => {
     const scoped = (factoryScope as unknown as { replacer: typeof replacer }).replacer;
-    expect(JSON.stringify([5n], scoped)).toBe('[{"mathjs":"bigint","value":"5"}]');
+    expect(JSON.stringify([5n], scoped)).toBe('[{"mathts":"bigint","value":"5"}]');
   });
 
   it('reviver reads back the bigint tag that replacer writes', () => {

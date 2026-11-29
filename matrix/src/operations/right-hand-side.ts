@@ -90,7 +90,7 @@ function readNested(name: string, b: readonly unknown[]): RightHandSide {
  * - A matrix-package `SparseMatrix` is densified (`densifyForSolver`) and read as a `DenseMatrix`.
  * - A `DenseMatrix` is a matrix, except a `DenseMatrix` with one row when `A` has another row
  *   count: that is a 1-D `DenseMatrix` (a 1 x n row), so it is a vector.
- * - An object with a `toArray` method (the MathJS matrix; this package cannot import it) is read
+ * - An object with a `toArray` method (the bridge matrix of the functions package; this package cannot import it) is read
  *   through `toArray`.
  *
  * @param name - The name of the solver, for the error message.

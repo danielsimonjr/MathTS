@@ -2,10 +2,10 @@
 
 MathTS exposes **two** configuration objects with the same export name `DEFAULT_CONFIG` on different entry points. They are intentionally not merged.
 
-| Entry                                 | Type                                   | Role                                                                      |
-| ------------------------------------- | -------------------------------------- | ------------------------------------------------------------------------- |
-| `@danielsimonjr/mathts-core`          | `MathTSConfig`                         | Factory / backend / parallel defaults for direct MathTS use               |
-| `@danielsimonjr/mathts-core/internal` | `ConfigOptions` (alias `MathJsConfig`) | mathjs-shaped settings for expression evaluation, comparisons, and compat |
+| Entry                                 | Type            | Role                                                                      |
+| ------------------------------------- | --------------- | ------------------------------------------------------------------------- |
+| `@danielsimonjr/mathts-core`          | `MathTSConfig`  | Factory / backend / parallel defaults for direct MathTS use               |
+| `@danielsimonjr/mathts-core/internal` | `ConfigOptions` | mathjs-shaped settings for expression evaluation, comparisons, and compat |
 
 ## Factory defaults (`MathTSConfig`)
 
@@ -127,7 +127,7 @@ Override `MathTSConfig` at startup by spreading `DEFAULT_CONFIG` from the main e
 
 ## `./internal` subpath
 
-`@danielsimonjr/mathts-core/internal` also exports tree helpers (`deepMap`, `deepForEach`, `reduce`), formatting (`format`, `formatGeneric`, `formatBigNumber`), factory utilities (`factory`, `sortFactories`), error types (`DimensionError`, `IndexError`, `MathjsError`), safe property accessors, and WASM manifest helpers. Prefer the main entry for public types and `mathTyped`; use `./internal` only when you need these mathjs-compat or tooling surfaces.
+`@danielsimonjr/mathts-core/internal` also exports tree helpers (`deepMap`, `deepForEach`, `reduce`), formatting (`format`, `formatGeneric`, `formatBigNumber`), factory utilities (`factory`, `sortFactories`), error types (the hierarchy of the package root, plus `MathjsError`, the deprecated alias of `MathError`), safe property accessors, and WASM manifest helpers. Prefer the main entry for public types and `mathTyped`; use `./internal` only when you need these mathjs-compat or tooling surfaces.
 
 Those collection helpers accept nested arrays as well as matrices: `deepMap` / `deepForEach` recurse into nested structure, and `reduce` of a one-dimensional array along dimension 0 returns a scalar (not a one-element array). With `skipZeros: true`, `deepMap` leaves numeric zeros as the original value.
 
@@ -137,7 +137,7 @@ Those collection helpers accept nested arrays as well as matrices: `deepMap` / `
 
 ```typescript
 import type { MathTSConfig } from '@danielsimonjr/mathts-core';
-import type { ConfigOptions, MathJsConfig } from '@danielsimonjr/mathts-core/internal';
+import type { ConfigOptions } from '@danielsimonjr/mathts-core/internal';
 ```
 
-`ConfigOptions` and `MathJsConfig` are not exported from the main `.` entry.
+`ConfigOptions` is not exported from the main `.` entry.

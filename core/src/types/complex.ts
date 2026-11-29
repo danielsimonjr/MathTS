@@ -6,6 +6,7 @@
 import { ldexp, pow2ScaleExponent } from '../pow2-scale.js';
 import type { Scalar, IComplex } from './interfaces.js';
 import { COMPLEX_BRAND, defineTypeMarkers } from './type-marker.js';
+import { jsonTagged, type JsonTagged } from '../json-tag.js';
 
 /** Beyond this, `cosh`/`sinh` of the argument is within a factor e^-700 of overflowing to Infinity. */
 const HYPERBOLIC_OVERFLOW_ARG = 700;
@@ -301,8 +302,8 @@ export class Complex implements IComplex {
     return `${this.re}${sign}${imStr}`;
   }
 
-  toJSON(): { mathjs: string; re: number; im: number } {
-    return { mathjs: 'Complex', re: this.re, im: this.im };
+  toJSON(): JsonTagged<'Complex', { re: number; im: number }> {
+    return jsonTagged('Complex', { re: this.re, im: this.im });
   }
 
   /** Components in rectangular coordinates. */

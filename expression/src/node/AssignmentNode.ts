@@ -8,6 +8,7 @@ import { getPrecedence } from '../operators.js';
 import { escapeMathML, toMathMLSymbol } from '../utils/mathml.js';
 import type { MathNode, StringOptions } from './Node.js';
 import type { IndexLike } from './utils/stringSubset.js';
+import { jsonTagged, type JsonTagged } from '@danielsimonjr/mathts-core/internal';
 
 const name = 'AssignmentNode';
 const dependencies = ['subset', '?matrix', 'Node'];
@@ -329,18 +330,11 @@ export const createAssignmentNode = /* #__PURE__ */ factory(
       /**
        * Get a JSON representation of the node
        */
-      toJSON(): {
-        mathjs: string;
-        object: MathNode;
-        index: IndexNodeChild | null;
-        value: MathNode;
-      } {
-        return {
-          mathjs: name,
-          object: this.object,
-          index: this.index,
-          value: this.value,
-        };
+      toJSON(): JsonTagged<
+        string,
+        { object: MathNode; index: IndexNodeChild | null; value: MathNode }
+      > {
+        return jsonTagged(name, { object: this.object, index: this.index, value: this.value });
       }
 
       /**

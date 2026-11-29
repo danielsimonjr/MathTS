@@ -2,7 +2,7 @@
  * mathjs 15.3.0 `fraction()` factory: returns fraction.js instances (#1779).
  */
 import type { BigNumber } from '@danielsimonjr/mathts-core';
-import { factory_mathjsCompat } from '@danielsimonjr/mathts-functions';
+import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
 import { isDenseMatrix, isSparseMatrix } from '@danielsimonjr/mathts-matrix';
 import { isBigNumberLike, isOwnBigNumber } from './mathjs-parity-g02.js';
 import {
@@ -37,7 +37,7 @@ function mapCollection(value: unknown, convert: (entry: unknown) => unknown): un
   return convert(value);
 }
 
-const typed = factory_mathjsCompat.createCompatTyped();
+const typed = factory_compatBridge.createCompatTyped();
 
 /**
  * Typed `fraction` matching mathjs 15.3.0: fraction.js in/out, integer two-arg

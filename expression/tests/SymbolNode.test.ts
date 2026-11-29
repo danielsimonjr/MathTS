@@ -158,7 +158,7 @@ describe('SymbolNode - toJSON / fromJSON', () => {
   it('toJSON returns correct shape', () => {
     const node = new SymbolNode('myVar');
     const json = node.toJSON();
-    expect(json).toEqual({ mathjs: 'SymbolNode', name: 'myVar' });
+    expect(json).toEqual({ mathts: 'SymbolNode', name: 'myVar' });
   });
 
   it('fromJSON creates a node from JSON', () => {

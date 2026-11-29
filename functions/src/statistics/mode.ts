@@ -21,7 +21,7 @@ export const createMode = /* #__PURE__ */ factory(name, dependencies, (deps: Mod
   buildMode(deps, true)
 );
 
-export const createMathjsMode = /* #__PURE__ */ factory(
+export const createCompatMode = /* #__PURE__ */ factory(
   name,
   dependencies,
   (deps: ModeDependencies) => buildMode(deps, false)
@@ -101,7 +101,7 @@ function buildMode(
       // A Matrix value would reach the NaN test below, and `isNaN(matrix)` is a Matrix, which
       // is truthy: the false message "array containing NaN values" (#964).
       if (includeMathTSExtensions && isMatrix(value)) {
-        // `.type` is the mathjs type name ('DenseMatrix'); the class name is 'MathJSDenseMatrix'.
+        // `.type` is the mathjs type name ('DenseMatrix'); the class name is 'BridgeDenseMatrix'.
         const kind = (value as { type?: unknown }).type;
         throw new TypeError(
           'Cannot calculate mode, unexpected type of argument (type: ' +

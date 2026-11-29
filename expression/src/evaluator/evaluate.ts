@@ -31,8 +31,8 @@ export function getDefaultEvaluate(): ReturnType<typeof createEvaluate> {
   return defaultEvaluate;
 }
 
-/** Evaluate policy: `'safe'` (default validator) or `'mathjs'` (no validator). */
-export type EvaluatePolicy = 'safe' | 'mathjs';
+/** Evaluate policy: `'safe'` (default validator) or `'compat'` (no validator). */
+export type EvaluatePolicy = 'safe' | 'compat';
 
 /**
  * Options accepted by evaluate / compileExpression.
@@ -44,7 +44,7 @@ export type EvaluatePolicy = 'safe' | 'mathjs';
  * @property safe - When `true`, forces the safe policy (validator and result
  *   sanitizer on). Passing this together with `unsafe: true` throws a
  *   `TypeError` before the expression is parsed.
- * @property policy - `'mathjs'` runs the mathjs policy: no AST validator and
+ * @property policy - `'compat'` runs the mathjs-compatible policy: no AST validator and
  *   no result sanitizer, with a scope that may expose the expression-building
  *   names. `'safe'` is the default validator-plus-sanitizer policy.
  */
@@ -58,10 +58,10 @@ export interface EvaluateOptions {
 type PolicyMode = 'validate' | 'skip';
 
 /**
- * Resolve the policy of one call. `unsafe: true` and `policy: 'mathjs'` both
+ * Resolve the policy of one call. `unsafe: true` and `policy: 'compat'` both
  * skip the validator and the sanitizer; `safe: true` forces the safe policy.
  * The combination of `safe` and `unsafe` is rejected before any parse. Exported
- * so a host that picks a runner (safe or mathjs scope) can validate the options
+ * so a host that picks a runner (safe or compat scope) can validate the options
  * with the same rule the runner applies.
  */
 export function resolveMode(options?: EvaluateOptions): PolicyMode {
@@ -71,7 +71,7 @@ export function resolveMode(options?: EvaluateOptions): PolicyMode {
     }
     return 'validate';
   }
-  return options?.unsafe === true || options?.policy === 'mathjs' ? 'skip' : 'validate';
+  return options?.unsafe === true || options?.policy === 'compat' ? 'skip' : 'validate';
 }
 
 /**

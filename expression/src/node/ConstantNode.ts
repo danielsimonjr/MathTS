@@ -5,6 +5,7 @@ import { escapeLatex } from '../utils/latex.js';
 import { constantToMathML } from '../utils/mathml.js';
 import { factory } from '../utils/factory.js';
 import type { MathNode, StringOptions } from './Node.js';
+import { jsonTagged, type JsonTagged } from '@danielsimonjr/mathts-core/internal';
 
 const name = 'ConstantNode';
 const dependencies = ['Node', 'isBounded'];
@@ -135,8 +136,8 @@ export const createConstantNode = /* #__PURE__ */ factory(
       /**
        * Get a JSON representation of the node
        */
-      toJSON(): { mathjs: string; value: unknown } {
-        return { mathjs: name, value: this.value };
+      toJSON(): JsonTagged<string, { value: unknown }> {
+        return jsonTagged(name, { value: this.value });
       }
 
       /**

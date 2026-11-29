@@ -263,7 +263,7 @@ describe('RelationalNode - toJSON / fromJSON', () => {
     const b = makeConst(2);
     const node = new RelationalNode(['smaller'], [a, b]);
     const json = node.toJSON();
-    expect(json.mathjs).toBe('RelationalNode');
+    expect(json.mathts).toBe('RelationalNode');
     expect(json.conditionals).toEqual(['smaller']);
     expect(json.params).toHaveLength(2);
   });

@@ -28,7 +28,7 @@ import {
   pow2ScaleExponent,
 } from '@danielsimonjr/mathts-core/internal';
 import { pivotTolerance } from '../algebra/solver/pivot-tolerance.js';
-import type { Matrix as MathJSMatrix } from '../utils/is.js';
+import type { Matrix as FactoryMatrix } from '../utils/is.js';
 import { collectionSize, matrixRows, squareOrder, type MatrixArgument } from './number-matrix.js';
 import { factoryScope } from '../factories/scope.js';
 import { numericJacobian } from '../numeric/numeric-jacobian.js';
@@ -247,10 +247,10 @@ function typedSolve(rows: unknown[][], column: readonly unknown[]): unknown[] {
  * mathjs `lusolve` does, and the result holds values of that type.
  *
  * @param A - Coefficient matrix (n x n), read by `matrixRows`: a nested array, a matrix-package
- *   `DenseMatrix` or `SparseMatrix` (a `SparseMatrix` is densified first), or a MathJS matrix.
+ *   `DenseMatrix` or `SparseMatrix` (a `SparseMatrix` is densified first), or a bridge matrix (the matrix class of `matrix()`).
  * @param b - Right-hand side, read by the matrix-package `readRightHandSide`: a vector (length n;
  *   a 1-D array or a typed array of numbers), an `n x 1` nested column, a `DenseMatrix` or
- *   `SparseMatrix` with one column or one row, or a MathJS matrix of size `[n]` or `[n, 1]`.
+ *   `SparseMatrix` with one column or one row, or a bridge matrix of size `[n]` or `[n, 1]`.
  * @returns Solution vector x: numbers, or values of the typed entry type.
  * @throws TypeError if `A` is not a matrix type, `b` has another shape, or an entry has no
  *   conversion to number and is no BigNumber, Fraction or Complex.
@@ -267,11 +267,11 @@ export function linsolve(
 ): number[];
 export function linsolve(
   A: MatrixArgument | unknown[][],
-  b: unknown[] | NumberTypedArray | unknown[][] | DenseMatrix | SparseMatrix | MathJSMatrix
+  b: unknown[] | NumberTypedArray | unknown[][] | DenseMatrix | SparseMatrix | FactoryMatrix
 ): unknown[];
 export function linsolve(
   A: MatrixArgument | unknown[][],
-  b: unknown[] | NumberTypedArray | unknown[][] | DenseMatrix | SparseMatrix | MathJSMatrix
+  b: unknown[] | NumberTypedArray | unknown[][] | DenseMatrix | SparseMatrix | FactoryMatrix
 ): unknown[] {
   const rows = matrixRows('linsolve', A);
   // The nested rows of a matrix with no rows are `[]`, so the order comes from the size that the

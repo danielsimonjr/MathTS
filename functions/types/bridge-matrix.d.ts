@@ -1,6 +1,6 @@
 /**
  * The matrix values that `matrix()` and `sparse()` return, and that the statistics functions
- * read. The runtime classes (`MathJSDenseMatrix`, `MathJSSparseMatrix`) are not public, and they
+ * read. The runtime classes (`BridgeDenseMatrix`, `BridgeSparseMatrix`) are not public, and they
  * are not the matrix-package `DenseMatrix` and `SparseMatrix`: a size is a method here, and a
  * property there. These two interfaces name the members that both bridge classes have.
  */

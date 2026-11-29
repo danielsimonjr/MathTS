@@ -126,7 +126,7 @@ export interface ExpmOptions {
  * Accurate to near machine precision for general real matrices.
  *
  * @param input - Square matrix (n × n): a `DenseMatrix`, a `SparseMatrix`, a nested `number[][]`, or an
- *   object with a `toArray` method that returns a nested array (the MathJS matrix).
+ *   object with a `toArray` method that returns a nested array (the bridge matrix of the functions package).
  * @returns expm(input) as a DenseMatrix (n × n).
  * @throws Error if `input` is not square.
  * @throws {TypeError} if `input` is not an accepted input.

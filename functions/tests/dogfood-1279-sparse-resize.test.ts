@@ -1,7 +1,7 @@
 /**
  * Sparse resize (found with #1279 and #1288).
  *
- * `MathJSSparseMatrix.resize` ignored the default value, ignored the `copy` flag and did not
+ * `BridgeSparseMatrix.resize` ignored the default value, ignored the `copy` flag and did not
  * check the number of dimensions, so `ones(2, 3, 'sparse')` was all zero, `resize(s, [3, 3])`
  * changed `s`, and `zeros(3, 'sparse')` had the size `[3, undefined]`. The oracle is the
  * `resize`, `zeros` and `ones` of the mathjs devDependency.

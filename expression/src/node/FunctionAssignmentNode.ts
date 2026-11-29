@@ -9,6 +9,7 @@ import { getPrecedence } from '../operators.js';
 import { factory } from '../utils/factory.js';
 import { toMathMLSymbol } from '../utils/mathml.js';
 import type { MathNode, StringOptions } from './Node.js';
+import { jsonTagged, type JsonTagged } from '@danielsimonjr/mathts-core/internal';
 
 const name = 'FunctionAssignmentNode';
 const dependencies = ['typed', 'Node'];
@@ -219,11 +220,10 @@ export const createFunctionAssignmentNode = /* #__PURE__ */ factory(
       /**
        * Get a JSON representation of the node
        */
-      toJSON(): { mathjs: string; name: string; params: ParamWithType[]; expr: MathNode } {
+      toJSON(): JsonTagged<string, { name: string; params: ParamWithType[]; expr: MathNode }> {
         const types = this.types;
 
-        return {
-          mathjs: name,
+        return jsonTagged(name, {
           name: this.name,
           params: this.params.map(function (param, index) {
             return {
@@ -232,7 +232,7 @@ export const createFunctionAssignmentNode = /* #__PURE__ */ factory(
             };
           }),
           expr: this.expr,
-        };
+        });
       }
 
       /**

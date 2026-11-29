@@ -1,5 +1,5 @@
 import { clone, deepExtend } from '../../utils/object.js';
-import { DEFAULT_CONFIG, MathJsConfig } from '../config.js';
+import { DEFAULT_CONFIG, type ConfigOptions as CoreConfigOptions } from '../config.js';
 
 export const MATRIX_OPTIONS = ['Matrix', 'Array'] as const; // valid values for option matrix
 export const NUMBER_OPTIONS = ['number', 'BigNumber', 'bigint', 'Fraction'] as const; // valid values for option number
@@ -12,7 +12,7 @@ export type NumberOption = (typeof NUMBER_OPTIONS)[number];
 /**
  * Type for partial config options
  */
-export type ConfigOptions = Partial<MathJsConfig> & {
+export type ConfigOptions = Partial<CoreConfigOptions> & {
   // Legacy option for backwards compatibility
   epsilon?: number;
 };
@@ -21,8 +21,8 @@ export type ConfigOptions = Partial<MathJsConfig> & {
  * Type for the config function
  */
 export interface ConfigFunction {
-  (): MathJsConfig;
-  (options: ConfigOptions): MathJsConfig;
+  (): CoreConfigOptions;
+  (options: ConfigOptions): CoreConfigOptions;
   MATRIX_OPTIONS: readonly string[];
   NUMBER_OPTIONS: readonly string[];
   readonly relTol: number;
@@ -41,9 +41,9 @@ export interface ConfigFunction {
  */
 export type EmitFunction = (
   event: string,
-  curr: MathJsConfig,
-  prev: MathJsConfig,
-  changes: Partial<MathJsConfig>
+  curr: CoreConfigOptions,
+  prev: CoreConfigOptions,
+  changes: Partial<CoreConfigOptions>
 ) => void;
 
 /**
@@ -77,7 +77,7 @@ export function translateDeprecatedEpsilon<T extends { epsilon?: number }>(
  * The created function reads and changes `config`, and calls `emit` with the event
  * `'config'`.
  */
-export function configFactory(config: MathJsConfig, emit: EmitFunction): ConfigFunction {
+export function configFactory(config: CoreConfigOptions, emit: EmitFunction): ConfigFunction {
   /**
    * Set configuration options for math.js, and get current options.
    * Will emit a 'config' event, with arguments (curr, prev, changes).
@@ -122,7 +122,7 @@ export function configFactory(config: MathJsConfig, emit: EmitFunction): ConfigF
    *                              Set to null to randomly seed.
    * @return Returns the current configuration
    */
-  function _config(options?: ConfigOptions): MathJsConfig {
+  function _config(options?: ConfigOptions): CoreConfigOptions {
     if (options) {
       if (options.epsilon !== undefined) {
         // this if is only for backwards compatibility, it can be removed in the future.
@@ -168,7 +168,7 @@ export function configFactory(config: MathJsConfig, emit: EmitFunction): ConfigF
   // attach the config properties as readonly properties to the config function
   Object.keys(DEFAULT_CONFIG).forEach((key) => {
     Object.defineProperty(_config, key, {
-      get: () => config[key as keyof MathJsConfig],
+      get: () => config[key as keyof CoreConfigOptions],
       enumerable: true,
       configurable: true,
     });

@@ -19,7 +19,7 @@ import {
   runCentralityRestarts,
 } from '../src/typed/centrality-restarts.js';
 import { column, row, matrixFromColumns, matrixFromRows } from '../src/factories/index.js';
-import { MathJSSparseMatrix, createMatrixBridge } from '../src/factories/matrix-bridge.js';
+import { BridgeSparseMatrix, createMatrixBridge } from '../src/factories/matrix-bridge.js';
 import { fft, ifft } from '../src/index.js';
 import { kdTreeKNN } from '../src/geometry/geometry-extra.js';
 import { knnClassify, rankNearest } from '../src/ml/dbscan-knn.js';
@@ -229,7 +229,7 @@ describe('clone batch7 pin — CSC tail (buildSparseCscFromEntries)', () => {
   it('sparse matrixFromColumns CSC matches hand-built ptr/index/values', () => {
     const c0 = matrixBridge([[1], [0], [3]], 'sparse');
     const c1 = matrixBridge([[0], [2], [0]], 'sparse');
-    const result = matrixFromColumns(c0, c1) as MathJSSparseMatrix;
+    const result = matrixFromColumns(c0, c1) as BridgeSparseMatrix;
     expect(result.storage()).toBe('sparse');
     expect(result.size()).toEqual([3, 2]);
     expect(result._ptr).toEqual([0, 2, 3]);
@@ -240,7 +240,7 @@ describe('clone batch7 pin — CSC tail (buildSparseCscFromEntries)', () => {
   it('sparse matrixFromRows builds the swapped [N,M] CSC pattern', () => {
     const r0 = matrixBridge([[1, 0, 3]], 'sparse');
     const r1 = matrixBridge([[0, 2, 0]], 'sparse');
-    const result = matrixFromRows(r0, r1) as MathJSSparseMatrix;
+    const result = matrixFromRows(r0, r1) as BridgeSparseMatrix;
     expect(result.size()).toEqual([2, 3]);
     expect(result._ptr).toEqual([0, 1, 2, 3]);
     expect(result._index).toEqual([0, 1, 0]);

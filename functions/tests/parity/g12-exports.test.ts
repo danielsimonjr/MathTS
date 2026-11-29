@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import * as functions from '../../src/index.js';
 import * as core from '@danielsimonjr/mathts-core';
 import * as mathjs from 'mathjs';
-import { factory_mathjsCompat } from '../../src/factories/index.js';
+import { factory_compatBridge } from '../../src/factories/index.js';
 import { factoryScope } from '../../src/factories/scope.js';
 import type { FactoryFunction } from '../../src/utils/factory.js';
 
@@ -236,7 +236,7 @@ describe('G12 functions export surface (#1567, #1568, #1570)', () => {
   });
 
   it('the create* factories are the ones compat hands out, except the mathjs variants', () => {
-    const compat = factory_mathjsCompat.compatFactoryExports() as unknown as Record<
+    const compat = factory_compatBridge.compatFactoryExports() as unknown as Record<
       string,
       unknown
     >;

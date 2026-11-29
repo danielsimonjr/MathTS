@@ -39,7 +39,7 @@ export const createParseNumberWithConfig = /* #__PURE__ */ factory(
       switch (numberType) {
         case 'BigNumber':
           if (!bignumber) {
-            throw new Error('BigNumber not available. Configure mathjs with BigNumber support.');
+            throw new Error('BigNumber not available. Configure MathTS with BigNumber support.');
           }
           return bignumber(str);
 
@@ -60,7 +60,7 @@ export const createParseNumberWithConfig = /* #__PURE__ */ factory(
 
         case 'Fraction': {
           if (!fraction) {
-            throw new Error('Fraction not available. Configure mathjs with Fraction support.');
+            throw new Error('Fraction not available. Configure MathTS with Fraction support.');
           }
           return fraction(str);
         }

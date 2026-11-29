@@ -1,5 +1,6 @@
 import { pickShallow } from './object.js';
-import { MathjsError } from './error/MathjsError.js';
+import { MathError } from './error/MathError.js';
+import { formatErrorMessage } from './error/messages.js';
 
 /**
  * Type for a factory function that creates instances
@@ -268,9 +269,12 @@ export function assertDependencies(
       (dependency) => scope[dependency] === undefined
     );
 
-    throw new MathjsError(
-      `Cannot create function "${name}", ` +
-        `some dependencies are missing: ${missingDependencies.map((d) => `"${d}"`).join(', ')}.`
+    throw new MathError(
+      formatErrorMessage('FACTORY_MISSING_DEPENDENCIES', {
+        name,
+        missing: missingDependencies,
+      }),
+      { code: 'FACTORY_MISSING_DEPENDENCIES', details: { name, missing: missingDependencies } }
     );
   }
 }

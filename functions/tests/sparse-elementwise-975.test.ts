@@ -1,7 +1,7 @@
 /**
  * #975 items 3, 3b (comment) and 5: element-wise functions of a sparse or a dense factory matrix.
  *
- * - `sqrt`, `square` and `exp` of a CSC matrix return a `MathJSSparseMatrix` (pins, green at
+ * - `sqrt`, `square` and `exp` of a CSC matrix return a `BridgeSparseMatrix` (pins, green at
  *   base).
  * - `sqrt` of a matrix with a negative entry gave a plain Array of Complex. The cause is
  *   `unaryOnMatrix` (`typed/f64-kernels.ts`), shared by every function of `unaryCollection`
@@ -44,7 +44,7 @@ describe('#975 item 3 (pins): sqrt, square and exp of a CSC matrix are CSC matri
   ];
   it('sqrt', () => {
     const r = sqrt(sparse(m)) as Csc;
-    expect(r.constructor.name).toBe('MathJSSparseMatrix');
+    expect(r.constructor.name).toBe('BridgeSparseMatrix');
     expect(r.toArray()).toEqual([
       [2, 0],
       [0, 3],
@@ -52,14 +52,14 @@ describe('#975 item 3 (pins): sqrt, square and exp of a CSC matrix are CSC matri
   });
   it('square', () => {
     const r = square(sparse(m)) as Csc;
-    expect(r.constructor.name).toBe('MathJSSparseMatrix');
+    expect(r.constructor.name).toBe('BridgeSparseMatrix');
     expect(r.toArray()).toEqual([
       [16, 0],
       [0, 81],
     ]);
   });
   it('exp', () => {
-    expect((exp(sparse(m)) as Csc).constructor.name).toBe('MathJSSparseMatrix');
+    expect((exp(sparse(m)) as Csc).constructor.name).toBe('BridgeSparseMatrix');
   });
 });
 
@@ -71,7 +71,7 @@ describe('#975 item 3b: a leaf outside the real domain keeps the class of a fact
         [0, -1],
       ])
     ) as Csc;
-    expect(r.constructor.name).toBe('MathJSSparseMatrix');
+    expect(r.constructor.name).toBe('BridgeSparseMatrix');
     expect(r._index).toEqual([0, 1]);
     expect(r._ptr).toEqual([0, 1, 2]);
     const out = r.toArray();
@@ -87,12 +87,12 @@ describe('#975 item 3b: a leaf outside the real domain keeps the class of a fact
         [0, -1],
       ])
     ) as Csc;
-    expect(r.constructor.name).toBe('MathJSDenseMatrix');
+    expect(r.constructor.name).toBe('BridgeDenseMatrix');
     expect(isComplex(r.toArray()[1][1])).toBe(true);
   });
   it('log of a factory dense matrix with a negative entry is a dense factory matrix', () => {
     const r = log(matrix([[1, -1]])) as Csc;
-    expect(r.constructor.name).toBe('MathJSDenseMatrix');
+    expect(r.constructor.name).toBe('BridgeDenseMatrix');
     expect(isComplex(r.toArray()[0][1])).toBe(true);
   });
   it('sqrt of a public CSR matrix with a negative entry stays a nested Array (declared type)', () => {
@@ -118,7 +118,7 @@ describe('#975 item 3b: a leaf outside the real domain keeps the class of a fact
   });
   it('an all-real matrix keeps its class and its values', () => {
     const r = sqrt(matrix([[4, 9]])) as Csc;
-    expect(r.constructor.name).toBe('MathJSDenseMatrix');
+    expect(r.constructor.name).toBe('BridgeDenseMatrix');
     expect(r.toArray()).toEqual([[2, 3]]);
   });
 });
@@ -126,7 +126,7 @@ describe('#975 item 3b: a leaf outside the real domain keeps the class of a fact
 describe('#975 sqrt of a 1-D factory matrix (a matrix of size [n])', () => {
   it('sqrt(matrix([4,-1])) is a dense matrix of size [2] with 2 and Complex i', () => {
     const r = sqrt(matrix([4, -1])) as unknown as Csc;
-    expect(r.constructor.name).toBe('MathJSDenseMatrix');
+    expect(r.constructor.name).toBe('BridgeDenseMatrix');
     expect(r.size()).toEqual([2]);
     const out = r.toArray() as unknown[];
     expect(out[0]).toBe(2);

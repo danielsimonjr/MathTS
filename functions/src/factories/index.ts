@@ -22,7 +22,7 @@ import type { DenseMatrix, SparseMatrix } from '@danielsimonjr/mathts-matrix';
 import {
   factoryScope,
   parseBigNumberString,
-  registerMathjsFactoryTypes,
+  registerCompatFactoryTypes,
   type TypedBuilder,
 } from './scope.js';
 import { replacer } from '../utils/json-replacer.js';
@@ -35,7 +35,7 @@ import { factory, isFactory, type FactoryFunction } from '../utils/factory.js';
 import { create as createFactoryInstance, type FactoriesInput } from '../core/create.js';
 import { mixin as attachEmitter } from '../utils/emitter.js';
 import { ArgumentsError } from '../error/ArgumentsError.js';
-import { MathJSDenseMatrix, MathJSSparseMatrix } from './matrix-bridge.js';
+import { BridgeDenseMatrix, BridgeSparseMatrix } from './matrix-bridge.js';
 import { add, multiply } from '../typed/arithmetic.js';
 import { registerDivideInverse } from '../typed/divide-inverse.js';
 import { registerCollectionBinary } from '../typed/collection-binary.js';
@@ -85,10 +85,10 @@ import { createLog10 } from '../arithmetic/log10.js';
 import { createLog2 } from '../arithmetic/log2.js';
 import { createMultiplyScalar } from '../arithmetic/multiplyScalar.js';
 import { createSign } from '../arithmetic/sign.js';
-import { createMathjsSqrt, createSqrt } from '../arithmetic/sqrt.js';
+import { createCompatSqrt, createSqrt } from '../arithmetic/sqrt.js';
 import { createSquare } from '../arithmetic/square.js';
 import { createSubtractScalar } from '../arithmetic/subtractScalar.js';
-import { createMathjsUnaryMinus, createUnaryMinus } from '../arithmetic/unaryMinus.js';
+import { createCompatUnaryMinus, createUnaryMinus } from '../arithmetic/unaryMinus.js';
 
 // bitwise
 import { createBitNot } from '../bitwise/bitNot.js';
@@ -120,7 +120,7 @@ import {
   multinomial as typedMultinomial,
   permutations as typedPermutations,
 } from '../typed/probability.js';
-import { createLgamma, createMathJSLgamma } from '../probability/lgamma.js';
+import { createLgamma, createCompatLgamma } from '../probability/lgamma.js';
 import { createPickRandom } from '../probability/pickRandom.js';
 import { createRandom } from '../probability/random.js';
 
@@ -161,7 +161,7 @@ import { createTan } from '../trigonometry/tan.js';
 import { createTanh } from '../trigonometry/tanh.js';
 
 // unit
-import { createMathJSToBest, createToBest } from '../unit/toBest.js';
+import { createCompatToBest, createToBest } from '../unit/toBest.js';
 
 // utils
 import { createClone } from '../utils/clone.js';
@@ -189,8 +189,8 @@ import { createDot } from '../matrix/dot.js';
 import { createRandomInt } from '../probability/randomInt.js';
 
 // statistics
-import { createMathjsMode, createMode } from '../statistics/mode.js';
-import { createMathjsProd, createProd } from '../statistics/prod.js';
+import { createCompatMode, createMode } from '../statistics/mode.js';
+import { createCompatProd, createProd } from '../statistics/prod.js';
 
 // string
 import { createBin } from '../string/bin.js';
@@ -577,8 +577,8 @@ import { createCatalan } from '../combinatorics/catalan.js';
 // matrix
 import { createConcat } from '../matrix/concat.js';
 import { createInv } from '../matrix/inv.js';
-import { createMapSlices, createMathjsMapSlices } from '../matrix/mapSlices.js';
-import { createMathjsResize, createResize } from '../matrix/resize.js';
+import { createMapSlices, createCompatMapSlices } from '../matrix/mapSlices.js';
+import { createCompatResize, createResize } from '../matrix/resize.js';
 import { createSubset } from '../matrix/subset.js';
 
 // probability
@@ -595,7 +595,7 @@ import { createZpk2tf } from '../signal/zpk2tf.js';
 
 // statistics
 import { createCumSum } from '../statistics/cumsum.js';
-import { createMathjsSum, createSum } from '../statistics/sum.js';
+import { createCompatBridgeSum, createSum } from '../statistics/sum.js';
 
 // --- Activate tier 4 ---
 
@@ -1229,7 +1229,7 @@ factoryScope.Chain = Chain;
 // Tier 12: subtract, divide, and dependent types
 // ---------------------------------------------------------------------------
 
-import { createMathjsSubtract, createSubtract } from '../arithmetic/subtract.js';
+import { createCompatSubtract, createSubtract } from '../arithmetic/subtract.js';
 import { createDivide, createSelectedDivide } from '../arithmetic/divide.js';
 import { createIfft, createSelectedIfft } from '../matrix/ifft.js';
 import { createIndexClass } from '../type/matrix/MatrixIndex.js';
@@ -1248,7 +1248,7 @@ import {
   createMathTSTyped,
 } from '@danielsimonjr/mathts-core';
 import {
-  createMathjsUnitClass,
+  createCompatUnitClass,
   createUnitClass,
   notSquareError,
 } from '@danielsimonjr/mathts-core/internal';
@@ -1741,57 +1741,57 @@ import {
 } from '../type/unit/physicalConstants.js';
 
 import {
-  mathjsCreateAtomicMass,
-  mathjsCreateAvogadro,
-  mathjsCreateBohrMagneton,
-  mathjsCreateBohrRadius,
-  mathjsCreateBoltzmann,
-  mathjsCreateClassicalElectronRadius,
-  mathjsCreateConductanceQuantum,
-  mathjsCreateCoulomb,
-  mathjsCreateCoulombConstant,
-  mathjsCreateDeuteronMass,
-  mathjsCreateEfimovFactor,
-  mathjsCreateElectricConstant,
-  mathjsCreateElectronMass,
-  mathjsCreateElementaryCharge,
-  mathjsCreateFaraday,
-  mathjsCreateFermiCoupling,
-  mathjsCreateFineStructure,
-  mathjsCreateFirstRadiation,
-  mathjsCreateGasConstant,
-  mathjsCreateGravitationConstant,
-  mathjsCreateGravity,
-  mathjsCreateHartreeEnergy,
-  mathjsCreateInverseConductanceQuantum,
-  mathjsCreateKlitzing,
-  mathjsCreateLoschmidt,
-  mathjsCreateMagneticConstant,
-  mathjsCreateMagneticFluxQuantum,
-  mathjsCreateMolarMass,
-  mathjsCreateMolarMassC12,
-  mathjsCreateMolarPlanckConstant,
-  mathjsCreateMolarVolume,
-  mathjsCreateNeutronMass,
-  mathjsCreateNuclearMagneton,
-  mathjsCreatePlanckCharge,
-  mathjsCreatePlanckConstant,
-  mathjsCreatePlanckLength,
-  mathjsCreatePlanckMass,
-  mathjsCreatePlanckTemperature,
-  mathjsCreatePlanckTime,
-  mathjsCreateProtonMass,
-  mathjsCreateQuantumOfCirculation,
-  mathjsCreateReducedPlanckConstant,
-  mathjsCreateRydberg,
-  mathjsCreateSackurTetrode,
-  mathjsCreateSecondRadiation,
-  mathjsCreateSpeedOfLight,
-  mathjsCreateStefanBoltzmann,
-  mathjsCreateThomsonCrossSection,
-  mathjsCreateVacuumImpedance,
-  mathjsCreateWeakMixingAngle,
-  mathjsCreateWienDisplacement,
+  compatCreateAtomicMass,
+  compatCreateAvogadro,
+  compatCreateBohrMagneton,
+  compatCreateBohrRadius,
+  compatCreateBoltzmann,
+  compatCreateClassicalElectronRadius,
+  compatCreateConductanceQuantum,
+  compatCreateCoulomb,
+  compatCreateCoulombConstant,
+  compatCreateDeuteronMass,
+  compatCreateEfimovFactor,
+  compatCreateElectricConstant,
+  compatCreateElectronMass,
+  compatCreateElementaryCharge,
+  compatCreateFaraday,
+  compatCreateFermiCoupling,
+  compatCreateFineStructure,
+  compatCreateFirstRadiation,
+  compatCreateGasConstant,
+  compatCreateGravitationConstant,
+  compatCreateGravity,
+  compatCreateHartreeEnergy,
+  compatCreateInverseConductanceQuantum,
+  compatCreateKlitzing,
+  compatCreateLoschmidt,
+  compatCreateMagneticConstant,
+  compatCreateMagneticFluxQuantum,
+  compatCreateMolarMass,
+  compatCreateMolarMassC12,
+  compatCreateMolarPlanckConstant,
+  compatCreateMolarVolume,
+  compatCreateNeutronMass,
+  compatCreateNuclearMagneton,
+  compatCreatePlanckCharge,
+  compatCreatePlanckConstant,
+  compatCreatePlanckLength,
+  compatCreatePlanckMass,
+  compatCreatePlanckTemperature,
+  compatCreatePlanckTime,
+  compatCreateProtonMass,
+  compatCreateQuantumOfCirculation,
+  compatCreateReducedPlanckConstant,
+  compatCreateRydberg,
+  compatCreateSackurTetrode,
+  compatCreateSecondRadiation,
+  compatCreateSpeedOfLight,
+  compatCreateStefanBoltzmann,
+  compatCreateThomsonCrossSection,
+  compatCreateVacuumImpedance,
+  compatCreateWeakMixingAngle,
+  compatCreateWienDisplacement,
 } from '../type/unit/physicalConstants.js';
 
 export const speedOfLight = createSpeedOfLight(
@@ -2049,7 +2049,7 @@ const createSelectedParse: FactoryFunction<
   Record<string, unknown>,
   ReturnType<typeof createParse>
 > = /* #__PURE__ */ factory('parse', createParse.dependencies, (deps: Record<string, unknown>) => {
-  const parse = createParse(Object.assign(Object.create(deps), { mathjsSyntax: true }));
+  const parse = createParse(Object.assign(Object.create(deps), { compatSyntax: true }));
   const typed = deps.typed as typeof coreTyped;
   typed.addConversion(
     { from: 'string', to: 'Node', convert: (value) => parse(value as string) },
@@ -2222,7 +2222,7 @@ const createSelectedFraction = /* #__PURE__ */ factory(
   'fraction',
   ['typed', 'Fraction'],
   ({ typed, Fraction }: { typed: TypedBuilder; Fraction: typeof CoreFraction }) => {
-    const fromMathJSNotation = (value: string | number): CoreFraction => {
+    const fromFractionJsNotation = (value: string | number): CoreFraction => {
       const { s, n, d } = new FractionJS(value);
       return new Fraction(s * n, d);
     };
@@ -2231,13 +2231,13 @@ const createSelectedFraction = /* #__PURE__ */ factory(
       number: (value: number) => {
         if (!Number.isFinite(value))
           throw new Error(`${value} cannot be represented as a fraction`);
-        return fromMathJSNotation(value);
+        return fromFractionJsNotation(value);
       },
       string: (value: string) => {
         try {
           return new Fraction(value);
         } catch {
-          return fromMathJSNotation(value);
+          return fromFractionJsNotation(value);
         }
       },
       'number, number': (numerator: number, denominator: number) =>
@@ -2572,7 +2572,7 @@ const compatConstructors: {
   BlockNode: ReturnType<typeof createBlockNode>;
   ConditionalNode: ReturnType<typeof createConditionalNode>;
   ConstantNode: ReturnType<typeof createConstantNode>;
-  DenseMatrix: typeof MathJSDenseMatrix;
+  DenseMatrix: typeof BridgeDenseMatrix;
   FibonacciHeap: ReturnType<typeof createFibonacciHeapClass>;
   FunctionAssignmentNode: ReturnType<typeof createFunctionAssignmentNode>;
   FunctionNode: ReturnType<typeof createFunctionNode>;
@@ -2587,7 +2587,7 @@ const compatConstructors: {
   RelationalNode: ReturnType<typeof createRelationalNode>;
   ResultSet: ReturnType<typeof createResultSet>;
   Spa: ReturnType<typeof createSpaClass>;
-  SparseMatrix: typeof MathJSSparseMatrix;
+  SparseMatrix: typeof BridgeSparseMatrix;
   SymbolNode: ReturnType<typeof createSymbolNode>;
   Unit: ReturnType<typeof createUnitClass>;
 } = {
@@ -2598,7 +2598,7 @@ const compatConstructors: {
   BlockNode: _BlockNode,
   ConditionalNode: _ConditionalNode,
   ConstantNode: _ConstantNode,
-  DenseMatrix: MathJSDenseMatrix,
+  DenseMatrix: BridgeDenseMatrix,
   FibonacciHeap: _FibonacciHeap,
   FunctionAssignmentNode: _FunctionAssignmentNode,
   FunctionNode: _FunctionNode,
@@ -2613,9 +2613,9 @@ const compatConstructors: {
   RelationalNode: _RelationalNode,
   ResultSet: _ResultSet,
   Spa: _Spa,
-  SparseMatrix: MathJSSparseMatrix,
+  SparseMatrix: BridgeSparseMatrix,
   SymbolNode: _SymbolNode,
-  Unit: createMathjsUnitClass(factoryScope),
+  Unit: createCompatUnitClass(factoryScope),
 };
 
 /** Construct the mathjs RNG functions with instance-local configuration and events. */
@@ -2635,7 +2635,7 @@ function createCompatRandomSources(
 /** Create a typed registry with the factory signatures and conversions used by compat. */
 function createCompatTyped(): typeof coreTyped {
   const typed = createMathTSTyped() as typeof coreTyped;
-  registerMathjsFactoryTypes(typed);
+  registerCompatFactoryTypes(typed);
   typed.addConversion(
     {
       from: 'string',
@@ -2732,7 +2732,7 @@ const createSelectedSumTransform: FactoryFunction<
   ReturnType<typeof createSumTransform>
 > = /* #__PURE__ */ selectedTransform(
   createSumTransform,
-  createMathjsSum,
+  createCompatBridgeSum,
   [],
   ['typed', 'config', 'add', 'numeric']
 );
@@ -2752,7 +2752,7 @@ const createSelectedMapSlicesTransform: FactoryFunction<
   ReturnType<typeof createMapSlicesTransform>
 > = /* #__PURE__ */ selectedTransform(
   createMapSlicesTransform,
-  createMathjsMapSlices,
+  createCompatMapSlices,
   [],
   ['typed', 'isInteger']
 );
@@ -3095,7 +3095,7 @@ function selectedStatisticsDispatcher(
 }
 
 function statisticsMapSlices(deps: Record<string, unknown>) {
-  return createMathjsMapSlices({
+  return createCompatMapSlices({
     ...deps,
     isInteger: (value: unknown) => Number.isInteger(Number(value)),
   });
@@ -3373,7 +3373,7 @@ function compatFactoryExports(): {
   createSquare: typeof createSquare;
   createSubtractScalar: typeof createSubtractScalar;
   createSqrt: typeof createSqrt;
-  createUnaryMinus: typeof createMathjsUnaryMinus;
+  createUnaryMinus: typeof createCompatUnaryMinus;
   createFormat: typeof createFormat;
   createPrint: typeof createPrint;
   createPickRandom: typeof createPickRandom;
@@ -3431,14 +3431,14 @@ function compatFactoryExports(): {
   createOr: typeof createOr;
   createXor: typeof createXor;
   createAdd: typeof createSelectedAdd;
-  createSubtract: typeof createMathjsSubtract;
+  createSubtract: typeof createCompatSubtract;
   createDiag: typeof createDiag;
   createIdentity: typeof createIdentity;
   createMatrixFromColumns: typeof createSelectedMatrixFromColumns;
   createMatrixFromRows: typeof createSelectedMatrixFromRows;
   createOnes: typeof createOnes;
   createReshape: typeof createReshape;
-  createResize: typeof createMathjsResize;
+  createResize: typeof createCompatResize;
   createTranspose: typeof createTranspose;
   createZeros: typeof createZeros;
   createBin: typeof createBin;
@@ -3460,8 +3460,8 @@ function compatFactoryExports(): {
   createRound: typeof createRound;
   createSubset: typeof createSubset;
   createTrace: typeof createTrace;
-  createMapSlices: typeof createMathjsMapSlices;
-  createMode: typeof createMathjsMode;
+  createMapSlices: typeof createCompatMapSlices;
+  createMode: typeof createCompatMode;
   createNumber: typeof createSelectedNumber;
   createCeil: typeof createCeil;
   createFloor: typeof createFloor;
@@ -3529,8 +3529,8 @@ function compatFactoryExports(): {
   createMin: typeof createMin;
   createCumSum: typeof createCumSum;
   createSetSymDifference: typeof createSetSymDifference;
-  createSum: typeof createMathjsSum;
-  createProd: typeof createMathjsProd;
+  createSum: typeof createCompatBridgeSum;
+  createProd: typeof createCompatProd;
   createCount: typeof createCount;
   createMultiply: typeof createSelectedMultiply;
   createDet: typeof createDet;
@@ -3548,57 +3548,57 @@ function compatFactoryExports(): {
   createParse: typeof createSelectedParse;
   createCompile: typeof createSelectedCompile;
   createEvaluate: typeof createSelectedEvaluate;
-  createAtomicMass: typeof mathjsCreateAtomicMass;
-  createAvogadro: typeof mathjsCreateAvogadro;
-  createBohrMagneton: typeof mathjsCreateBohrMagneton;
-  createBohrRadius: typeof mathjsCreateBohrRadius;
-  createBoltzmann: typeof mathjsCreateBoltzmann;
-  createClassicalElectronRadius: typeof mathjsCreateClassicalElectronRadius;
-  createConductanceQuantum: typeof mathjsCreateConductanceQuantum;
-  createCoulomb: typeof mathjsCreateCoulomb;
-  createCoulombConstant: typeof mathjsCreateCoulombConstant;
-  createDeuteronMass: typeof mathjsCreateDeuteronMass;
-  createEfimovFactor: typeof mathjsCreateEfimovFactor;
-  createElectricConstant: typeof mathjsCreateElectricConstant;
-  createElectronMass: typeof mathjsCreateElectronMass;
-  createElementaryCharge: typeof mathjsCreateElementaryCharge;
-  createFaraday: typeof mathjsCreateFaraday;
-  createFermiCoupling: typeof mathjsCreateFermiCoupling;
-  createFineStructure: typeof mathjsCreateFineStructure;
-  createFirstRadiation: typeof mathjsCreateFirstRadiation;
-  createGasConstant: typeof mathjsCreateGasConstant;
-  createGravitationConstant: typeof mathjsCreateGravitationConstant;
-  createGravity: typeof mathjsCreateGravity;
-  createHartreeEnergy: typeof mathjsCreateHartreeEnergy;
-  createInverseConductanceQuantum: typeof mathjsCreateInverseConductanceQuantum;
-  createKlitzing: typeof mathjsCreateKlitzing;
-  createLoschmidt: typeof mathjsCreateLoschmidt;
-  createMagneticConstant: typeof mathjsCreateMagneticConstant;
-  createMagneticFluxQuantum: typeof mathjsCreateMagneticFluxQuantum;
-  createMolarMass: typeof mathjsCreateMolarMass;
-  createMolarMassC12: typeof mathjsCreateMolarMassC12;
-  createMolarPlanckConstant: typeof mathjsCreateMolarPlanckConstant;
-  createMolarVolume: typeof mathjsCreateMolarVolume;
-  createNeutronMass: typeof mathjsCreateNeutronMass;
-  createNuclearMagneton: typeof mathjsCreateNuclearMagneton;
-  createPlanckCharge: typeof mathjsCreatePlanckCharge;
-  createPlanckConstant: typeof mathjsCreatePlanckConstant;
-  createPlanckLength: typeof mathjsCreatePlanckLength;
-  createPlanckMass: typeof mathjsCreatePlanckMass;
-  createPlanckTemperature: typeof mathjsCreatePlanckTemperature;
-  createPlanckTime: typeof mathjsCreatePlanckTime;
-  createProtonMass: typeof mathjsCreateProtonMass;
-  createQuantumOfCirculation: typeof mathjsCreateQuantumOfCirculation;
-  createReducedPlanckConstant: typeof mathjsCreateReducedPlanckConstant;
-  createRydberg: typeof mathjsCreateRydberg;
-  createSackurTetrode: typeof mathjsCreateSackurTetrode;
-  createSecondRadiation: typeof mathjsCreateSecondRadiation;
-  createSpeedOfLight: typeof mathjsCreateSpeedOfLight;
-  createStefanBoltzmann: typeof mathjsCreateStefanBoltzmann;
-  createThomsonCrossSection: typeof mathjsCreateThomsonCrossSection;
-  createVacuumImpedance: typeof mathjsCreateVacuumImpedance;
-  createWeakMixingAngle: typeof mathjsCreateWeakMixingAngle;
-  createWienDisplacement: typeof mathjsCreateWienDisplacement;
+  createAtomicMass: typeof compatCreateAtomicMass;
+  createAvogadro: typeof compatCreateAvogadro;
+  createBohrMagneton: typeof compatCreateBohrMagneton;
+  createBohrRadius: typeof compatCreateBohrRadius;
+  createBoltzmann: typeof compatCreateBoltzmann;
+  createClassicalElectronRadius: typeof compatCreateClassicalElectronRadius;
+  createConductanceQuantum: typeof compatCreateConductanceQuantum;
+  createCoulomb: typeof compatCreateCoulomb;
+  createCoulombConstant: typeof compatCreateCoulombConstant;
+  createDeuteronMass: typeof compatCreateDeuteronMass;
+  createEfimovFactor: typeof compatCreateEfimovFactor;
+  createElectricConstant: typeof compatCreateElectricConstant;
+  createElectronMass: typeof compatCreateElectronMass;
+  createElementaryCharge: typeof compatCreateElementaryCharge;
+  createFaraday: typeof compatCreateFaraday;
+  createFermiCoupling: typeof compatCreateFermiCoupling;
+  createFineStructure: typeof compatCreateFineStructure;
+  createFirstRadiation: typeof compatCreateFirstRadiation;
+  createGasConstant: typeof compatCreateGasConstant;
+  createGravitationConstant: typeof compatCreateGravitationConstant;
+  createGravity: typeof compatCreateGravity;
+  createHartreeEnergy: typeof compatCreateHartreeEnergy;
+  createInverseConductanceQuantum: typeof compatCreateInverseConductanceQuantum;
+  createKlitzing: typeof compatCreateKlitzing;
+  createLoschmidt: typeof compatCreateLoschmidt;
+  createMagneticConstant: typeof compatCreateMagneticConstant;
+  createMagneticFluxQuantum: typeof compatCreateMagneticFluxQuantum;
+  createMolarMass: typeof compatCreateMolarMass;
+  createMolarMassC12: typeof compatCreateMolarMassC12;
+  createMolarPlanckConstant: typeof compatCreateMolarPlanckConstant;
+  createMolarVolume: typeof compatCreateMolarVolume;
+  createNeutronMass: typeof compatCreateNeutronMass;
+  createNuclearMagneton: typeof compatCreateNuclearMagneton;
+  createPlanckCharge: typeof compatCreatePlanckCharge;
+  createPlanckConstant: typeof compatCreatePlanckConstant;
+  createPlanckLength: typeof compatCreatePlanckLength;
+  createPlanckMass: typeof compatCreatePlanckMass;
+  createPlanckTemperature: typeof compatCreatePlanckTemperature;
+  createPlanckTime: typeof compatCreatePlanckTime;
+  createProtonMass: typeof compatCreateProtonMass;
+  createQuantumOfCirculation: typeof compatCreateQuantumOfCirculation;
+  createReducedPlanckConstant: typeof compatCreateReducedPlanckConstant;
+  createRydberg: typeof compatCreateRydberg;
+  createSackurTetrode: typeof compatCreateSackurTetrode;
+  createSecondRadiation: typeof compatCreateSecondRadiation;
+  createSpeedOfLight: typeof compatCreateSpeedOfLight;
+  createStefanBoltzmann: typeof compatCreateStefanBoltzmann;
+  createThomsonCrossSection: typeof compatCreateThomsonCrossSection;
+  createVacuumImpedance: typeof compatCreateVacuumImpedance;
+  createWeakMixingAngle: typeof compatCreateWeakMixingAngle;
+  createWienDisplacement: typeof compatCreateWienDisplacement;
   createLeafCount: typeof createLeafCount;
   createPinv: typeof createPinv;
   createZpk2tf: typeof createZpk2tf;
@@ -3706,7 +3706,7 @@ function compatFactoryExports(): {
     createIsNumeric,
     createIsPositive,
     createIsPrime,
-    createLgamma: createMathJSLgamma,
+    createLgamma: createCompatLgamma,
     createLog10,
     createLog2,
     createMultiplyScalar,
@@ -3714,8 +3714,8 @@ function compatFactoryExports(): {
     createRe,
     createSquare,
     createSubtractScalar,
-    createSqrt: createMathjsSqrt,
-    createUnaryMinus: createMathjsUnaryMinus,
+    createSqrt: createCompatSqrt,
+    createUnaryMinus: createCompatUnaryMinus,
     createFormat,
     createPrint,
     createPickRandom,
@@ -3773,14 +3773,14 @@ function compatFactoryExports(): {
     createOr,
     createXor,
     createAdd: createSelectedAdd,
-    createSubtract: createMathjsSubtract,
+    createSubtract: createCompatSubtract,
     createDiag,
     createIdentity,
     createMatrixFromColumns: createSelectedMatrixFromColumns,
     createMatrixFromRows: createSelectedMatrixFromRows,
     createOnes,
     createReshape,
-    createResize: createMathjsResize,
+    createResize: createCompatResize,
     createTranspose,
     createZeros,
     createBin,
@@ -3802,8 +3802,8 @@ function compatFactoryExports(): {
     createRound,
     createSubset,
     createTrace,
-    createMapSlices: createMathjsMapSlices,
-    createMode: createMathjsMode,
+    createMapSlices: createCompatMapSlices,
+    createMode: createCompatMode,
     createNumber: createSelectedNumber,
     createCeil,
     createFloor,
@@ -3871,8 +3871,8 @@ function compatFactoryExports(): {
     createMin,
     createCumSum,
     createSetSymDifference,
-    createSum: createMathjsSum,
-    createProd: createMathjsProd,
+    createSum: createCompatBridgeSum,
+    createProd: createCompatProd,
     createCount,
     createMultiply: createSelectedMultiply,
     createDet,
@@ -3881,7 +3881,7 @@ function compatFactoryExports(): {
     createCross,
     createDotPow,
     createSlu,
-    createUnitClass: createMathjsUnitClass,
+    createUnitClass: createCompatUnitClass,
     createUnitFunction,
     createCreateUnit,
     createSymbolNode,
@@ -3890,62 +3890,62 @@ function compatFactoryExports(): {
     createParse: createSelectedParse,
     createCompile: createSelectedCompile,
     createEvaluate: createSelectedEvaluate,
-    createAtomicMass: mathjsCreateAtomicMass,
-    createAvogadro: mathjsCreateAvogadro,
-    createBohrMagneton: mathjsCreateBohrMagneton,
-    createBohrRadius: mathjsCreateBohrRadius,
-    createBoltzmann: mathjsCreateBoltzmann,
-    createClassicalElectronRadius: mathjsCreateClassicalElectronRadius,
-    createConductanceQuantum: mathjsCreateConductanceQuantum,
-    createCoulomb: mathjsCreateCoulomb,
-    createCoulombConstant: mathjsCreateCoulombConstant,
-    createDeuteronMass: mathjsCreateDeuteronMass,
-    createEfimovFactor: mathjsCreateEfimovFactor,
-    createElectricConstant: mathjsCreateElectricConstant,
-    createElectronMass: mathjsCreateElectronMass,
-    createElementaryCharge: mathjsCreateElementaryCharge,
-    createFaraday: mathjsCreateFaraday,
-    createFermiCoupling: mathjsCreateFermiCoupling,
-    createFineStructure: mathjsCreateFineStructure,
-    createFirstRadiation: mathjsCreateFirstRadiation,
-    createGasConstant: mathjsCreateGasConstant,
-    createGravitationConstant: mathjsCreateGravitationConstant,
-    createGravity: mathjsCreateGravity,
-    createHartreeEnergy: mathjsCreateHartreeEnergy,
-    createInverseConductanceQuantum: mathjsCreateInverseConductanceQuantum,
-    createKlitzing: mathjsCreateKlitzing,
-    createLoschmidt: mathjsCreateLoschmidt,
-    createMagneticConstant: mathjsCreateMagneticConstant,
-    createMagneticFluxQuantum: mathjsCreateMagneticFluxQuantum,
-    createMolarMass: mathjsCreateMolarMass,
-    createMolarMassC12: mathjsCreateMolarMassC12,
-    createMolarPlanckConstant: mathjsCreateMolarPlanckConstant,
-    createMolarVolume: mathjsCreateMolarVolume,
-    createNeutronMass: mathjsCreateNeutronMass,
-    createNuclearMagneton: mathjsCreateNuclearMagneton,
-    createPlanckCharge: mathjsCreatePlanckCharge,
-    createPlanckConstant: mathjsCreatePlanckConstant,
-    createPlanckLength: mathjsCreatePlanckLength,
-    createPlanckMass: mathjsCreatePlanckMass,
-    createPlanckTemperature: mathjsCreatePlanckTemperature,
-    createPlanckTime: mathjsCreatePlanckTime,
-    createProtonMass: mathjsCreateProtonMass,
-    createQuantumOfCirculation: mathjsCreateQuantumOfCirculation,
-    createReducedPlanckConstant: mathjsCreateReducedPlanckConstant,
-    createRydberg: mathjsCreateRydberg,
-    createSackurTetrode: mathjsCreateSackurTetrode,
-    createSecondRadiation: mathjsCreateSecondRadiation,
-    createSpeedOfLight: mathjsCreateSpeedOfLight,
-    createStefanBoltzmann: mathjsCreateStefanBoltzmann,
-    createThomsonCrossSection: mathjsCreateThomsonCrossSection,
-    createVacuumImpedance: mathjsCreateVacuumImpedance,
-    createWeakMixingAngle: mathjsCreateWeakMixingAngle,
-    createWienDisplacement: mathjsCreateWienDisplacement,
+    createAtomicMass: compatCreateAtomicMass,
+    createAvogadro: compatCreateAvogadro,
+    createBohrMagneton: compatCreateBohrMagneton,
+    createBohrRadius: compatCreateBohrRadius,
+    createBoltzmann: compatCreateBoltzmann,
+    createClassicalElectronRadius: compatCreateClassicalElectronRadius,
+    createConductanceQuantum: compatCreateConductanceQuantum,
+    createCoulomb: compatCreateCoulomb,
+    createCoulombConstant: compatCreateCoulombConstant,
+    createDeuteronMass: compatCreateDeuteronMass,
+    createEfimovFactor: compatCreateEfimovFactor,
+    createElectricConstant: compatCreateElectricConstant,
+    createElectronMass: compatCreateElectronMass,
+    createElementaryCharge: compatCreateElementaryCharge,
+    createFaraday: compatCreateFaraday,
+    createFermiCoupling: compatCreateFermiCoupling,
+    createFineStructure: compatCreateFineStructure,
+    createFirstRadiation: compatCreateFirstRadiation,
+    createGasConstant: compatCreateGasConstant,
+    createGravitationConstant: compatCreateGravitationConstant,
+    createGravity: compatCreateGravity,
+    createHartreeEnergy: compatCreateHartreeEnergy,
+    createInverseConductanceQuantum: compatCreateInverseConductanceQuantum,
+    createKlitzing: compatCreateKlitzing,
+    createLoschmidt: compatCreateLoschmidt,
+    createMagneticConstant: compatCreateMagneticConstant,
+    createMagneticFluxQuantum: compatCreateMagneticFluxQuantum,
+    createMolarMass: compatCreateMolarMass,
+    createMolarMassC12: compatCreateMolarMassC12,
+    createMolarPlanckConstant: compatCreateMolarPlanckConstant,
+    createMolarVolume: compatCreateMolarVolume,
+    createNeutronMass: compatCreateNeutronMass,
+    createNuclearMagneton: compatCreateNuclearMagneton,
+    createPlanckCharge: compatCreatePlanckCharge,
+    createPlanckConstant: compatCreatePlanckConstant,
+    createPlanckLength: compatCreatePlanckLength,
+    createPlanckMass: compatCreatePlanckMass,
+    createPlanckTemperature: compatCreatePlanckTemperature,
+    createPlanckTime: compatCreatePlanckTime,
+    createProtonMass: compatCreateProtonMass,
+    createQuantumOfCirculation: compatCreateQuantumOfCirculation,
+    createReducedPlanckConstant: compatCreateReducedPlanckConstant,
+    createRydberg: compatCreateRydberg,
+    createSackurTetrode: compatCreateSackurTetrode,
+    createSecondRadiation: compatCreateSecondRadiation,
+    createSpeedOfLight: compatCreateSpeedOfLight,
+    createStefanBoltzmann: compatCreateStefanBoltzmann,
+    createThomsonCrossSection: compatCreateThomsonCrossSection,
+    createVacuumImpedance: compatCreateVacuumImpedance,
+    createWeakMixingAngle: compatCreateWeakMixingAngle,
+    createWienDisplacement: compatCreateWienDisplacement,
     createLeafCount,
     createPinv,
     createZpk2tf,
     createTo,
-    createToBest: createMathJSToBest,
+    createToBest: createCompatToBest,
     createSplitUnit,
     createSparse: createSelectedSparse,
     createIntersect: createSelectedIntersect,
@@ -4084,12 +4084,12 @@ export {
 };
 
 /** Internal host bindings for the mathjs compatibility package. */
-export const factory_mathjsCompat = {
+export const factory_compatBridge = {
   fractionPart,
   /** Create a parser whose nodes compile with the expression bindings of one instance. */
   createScopedParse(
     mathWithTransform: Record<string, unknown>,
-    mathjsSyntax: boolean,
+    compatSyntax: boolean,
     decimalLiteral?: (value: unknown) => unknown
   ): ReturnType<typeof createParse> {
     const parseNumeric = decimalLiteral
@@ -4098,7 +4098,7 @@ export const factory_mathjsCompat = {
           return type === 'BigNumber' ? decimalLiteral(parsed) : parsed;
         }
       : numeric;
-    return createParse({ ..._parseScope, numeric: parseNumeric, mathWithTransform, mathjsSyntax });
+    return createParse({ ..._parseScope, numeric: parseNumeric, mathWithTransform, compatSyntax });
   },
   constructors: compatConstructors,
   checks,
@@ -4106,9 +4106,9 @@ export const factory_mathjsCompat = {
   attachEmitter,
   configFactory,
   /** Build the unit constructor and registration functions for one compatibility instance. */
-  createCompatUnitSources(config: Parameters<typeof createMathjsUnitClass>[0]['config']) {
+  createCompatUnitSources(config: Parameters<typeof createCompatUnitClass>[0]['config']) {
     const listeners: ((current: typeof config, previous: typeof config) => void)[] = [];
-    const Unit = createMathjsUnitClass({
+    const Unit = createCompatUnitClass({
       ...factoryScope,
       config,
       on: (_event: string, callback: (current: typeof config, previous: typeof config) => void) =>
@@ -4147,8 +4147,8 @@ export const factory_mathjsCompat = {
   }),
   unit: createUnitFunction({ typed: factoryScope.typed, Unit: compatConstructors.Unit }),
   createUnit: createCreateUnit({ typed: factoryScope.typed, Unit: compatConstructors.Unit }),
-  sqrt: createMathjsSqrt(factoryScope),
-  lgamma: createMathJSLgamma(factoryScope as Parameters<typeof createMathJSLgamma>[0]),
+  sqrt: createCompatSqrt(factoryScope),
+  lgamma: createCompatLgamma(factoryScope as Parameters<typeof createCompatLgamma>[0]),
   fraction: createSelectedFraction(factoryScope as Parameters<typeof createSelectedFraction>[0]),
-  toBest: createMathJSToBest(factoryScope as Parameters<typeof createMathJSToBest>[0]),
+  toBest: createCompatToBest(factoryScope as Parameters<typeof createCompatToBest>[0]),
 };

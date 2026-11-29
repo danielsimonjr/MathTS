@@ -1,6 +1,6 @@
 import { factory } from '../utils/factory.js';
 import type { TypedFunction } from '../core/function/typed.js';
-import type { MathJsConfig } from '../core/config.js';
+import type { ConfigOptions } from '../core/config.js';
 import { promoteLogarithm } from '../utils/bigint.js';
 import { logNumber } from '../plain/number/index.js';
 
@@ -26,7 +26,7 @@ interface FractionType {
 interface LogDependencies {
   typed: TypedFunction;
   typeOf: (x: unknown) => string;
-  config: MathJsConfig;
+  config: ConfigOptions;
   divideScalar: TypedFunction;
   Complex: ComplexConstructor;
 }

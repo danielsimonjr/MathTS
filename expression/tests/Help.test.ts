@@ -185,14 +185,14 @@ describe('Help - toJSON', () => {
     expect(json.description).toBe('Sine function');
   });
 
-  it('adds mathjs: "Help" marker', () => {
+  it('adds mathts: "Help" marker', () => {
     const h = new Help({ name: 'cos' });
     const json = h.toJSON();
-    expect(json.mathjs).toBe('Help');
+    expect(json.mathts).toBe('Help');
   });
 
-  it('does not include mathjs property from the doc', () => {
-    // The doc itself should not have mathjs — it's added separately
+  it('does not include the type tag in the doc', () => {
+    // The doc itself has no type tag — it is added separately
     const h = new Help({ name: 'tan', syntax: ['tan(x)'] });
     const json = h.toJSON();
     expect(json.syntax).toEqual(['tan(x)']);
@@ -222,6 +222,12 @@ describe('Help - fromJSON', () => {
     const json = { mathjs: 'Help', name: 'abs' };
     const h = Help.fromJSON(json);
     expect(h.doc.mathjs).toBeUndefined();
+  });
+
+  it('strips the mathts property from the doc', () => {
+    const h = Help.fromJSON({ mathts: 'Help', name: 'abs' });
+    expect(h.doc.mathts).toBeUndefined();
+    expect(h.doc.name).toBe('abs');
   });
 
   it('round-trips toJSON -> fromJSON', () => {

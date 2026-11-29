@@ -30,7 +30,7 @@ import {
   subtract,
   zeros,
 } from '../src/index.js';
-import { MathJSSparseMatrix } from '../src/factories/matrix-bridge.js';
+import { BridgeSparseMatrix } from '../src/factories/matrix-bridge.js';
 
 type Bin = (a: unknown, b: unknown) => unknown;
 type Boxed = { size(): number[]; toArray(): unknown; storage?: () => string };
@@ -158,7 +158,7 @@ describe('S4 sparse results: publicSparseOrDense, sparseOfSize, sparse-product',
   });
   it('add of CSC matrices with a zero axis keeps the size', () => {
     const csc = (r: number, c: number) =>
-      new MathJSSparseMatrix({
+      new BridgeSparseMatrix({
         values: [],
         index: [],
         ptr: new Array(c + 1).fill(0),
@@ -225,9 +225,9 @@ describe('S8 the class guard: one constructor, no size read from the result data
     'functions/src/factories/matrix-bridge.ts',
     'functions/src/factories/scope.ts',
   ]);
-  it('no file under functions/src or compat/src but the two allowed calls `new MathJSDenseMatrix(`', () => {
+  it('no file under functions/src or compat/src but the two allowed calls `new BridgeDenseMatrix(`', () => {
     const hits = files
-      .filter((file) => readFileSync(file, 'utf8').includes('new MathJSDenseMatrix('))
+      .filter((file) => readFileSync(file, 'utf8').includes('new BridgeDenseMatrix('))
       .map(rel)
       .filter((name) => !allowed.has(name));
     expect(hits).toEqual([]);

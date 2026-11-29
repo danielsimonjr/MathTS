@@ -277,6 +277,9 @@
       "AmbiguousUnitError": {
         "kind": "function"
       },
+      "ArgumentsError": {
+        "kind": "function"
+      },
       "BASE_UNITS": {
         "kind": "object"
       },
@@ -352,6 +355,12 @@
       "Dimensions": {
         "kind": "type"
       },
+      "DomainError": {
+        "kind": "function"
+      },
+      "DomainErrorParams": {
+        "kind": "type"
+      },
       "Dual": {
         "kind": "function"
       },
@@ -363,6 +372,15 @@
       },
       "E": {
         "kind": "number"
+      },
+      "ERROR_CODES": {
+        "kind": "object"
+      },
+      "ErrorCode": {
+        "kind": "type"
+      },
+      "ErrorMessageParams": {
+        "kind": "type"
       },
       "ExactScale": {
         "kind": "type"
@@ -451,6 +469,15 @@
       "MAX_UNIT_STRING_LENGTH": {
         "kind": "number"
       },
+      "MathError": {
+        "kind": "function"
+      },
+      "MathErrorLike": {
+        "kind": "type"
+      },
+      "MathErrorOptions": {
+        "kind": "type"
+      },
       "MathTSConfig": {
         "kind": "type"
       },
@@ -469,6 +496,15 @@
       "NAMED_SCALES": {
         "kind": "object"
       },
+      "NumericError": {
+        "kind": "function"
+      },
+      "NumericErrorParams": {
+        "kind": "type"
+      },
+      "NumericErrorReason": {
+        "kind": "type"
+      },
       "NumericScalar": {
         "kind": "type"
       },
@@ -486,6 +522,12 @@
       },
       "PI_EXACT_SCALE": {
         "kind": "object"
+      },
+      "ParseError": {
+        "kind": "function"
+      },
+      "ParseErrorOptions": {
+        "kind": "type"
       },
       "PartitionedMap": {
         "kind": "function"
@@ -700,6 +742,9 @@
       "fix": {
         "kind": "function"
       },
+      "formatErrorMessage": {
+        "kind": "function"
+      },
       "formatExactScale": {
         "kind": "function"
       },
@@ -754,10 +799,16 @@
       "isDual": {
         "kind": "function"
       },
+      "isErrorCode": {
+        "kind": "function"
+      },
       "isFraction": {
         "kind": "function"
       },
       "isFunction": {
+        "kind": "function"
+      },
+      "isMathError": {
         "kind": "function"
       },
       "isMatrix": {
@@ -942,6 +993,9 @@
       "AbortSignalLike": {
         "kind": "type"
       },
+      "ArgumentsError": {
+        "kind": "function"
+      },
       "BaseUnitDef": {
         "kind": "type"
       },
@@ -999,7 +1053,22 @@
       "DimensionError": {
         "kind": "function"
       },
+      "DomainError": {
+        "kind": "function"
+      },
+      "DomainErrorParams": {
+        "kind": "type"
+      },
+      "ERROR_CODES": {
+        "kind": "object"
+      },
       "EntryRange": {
+        "kind": "type"
+      },
+      "ErrorCode": {
+        "kind": "type"
+      },
+      "ErrorMessageParams": {
         "kind": "type"
       },
       "FOURTH": {
@@ -1038,17 +1107,35 @@
       "IndexError": {
         "kind": "function"
       },
+      "JSON_TYPE_KEY": {
+        "kind": "string"
+      },
+      "JsonTagged": {
+        "kind": "type"
+      },
+      "JsonTypeKey": {
+        "kind": "type"
+      },
+      "JsonTypeTag": {
+        "kind": "type"
+      },
+      "LEGACY_JSON_TYPE_KEY": {
+        "kind": "string"
+      },
       "LegacyFactory": {
         "kind": "type"
       },
       "LoadingMetrics": {
         "kind": "type"
       },
-      "MathJsConfig": {
+      "MathError": {
+        "kind": "function"
+      },
+      "MathErrorLike": {
         "kind": "type"
       },
-      "MathjsError": {
-        "kind": "function"
+      "MathErrorOptions": {
+        "kind": "type"
       },
       "Matrix": {
         "kind": "type"
@@ -1071,8 +1158,23 @@
       "Numeric": {
         "kind": "type"
       },
+      "NumericError": {
+        "kind": "function"
+      },
+      "NumericErrorParams": {
+        "kind": "type"
+      },
+      "NumericErrorReason": {
+        "kind": "type"
+      },
       "ObjectWrappingMap": {
         "kind": "function"
+      },
+      "ParseError": {
+        "kind": "function"
+      },
+      "ParseErrorOptions": {
+        "kind": "type"
       },
       "ParseOptions": {
         "kind": "type"
@@ -1239,6 +1341,9 @@
       "create": {
         "kind": "function"
       },
+      "createCompatUnitClass": {
+        "kind": "function"
+      },
       "createEmptyMap": {
         "kind": "function"
       },
@@ -1246,9 +1351,6 @@
         "kind": "function"
       },
       "createMap": {
-        "kind": "function"
-      },
-      "createMathjsUnitClass": {
         "kind": "function"
       },
       "createUnitClass": {
@@ -1305,6 +1407,9 @@
       "filterRegExp": {
         "kind": "function"
       },
+      "findJsonTypeKey": {
+        "kind": "function"
+      },
       "flatten": {
         "kind": "function"
       },
@@ -1315,6 +1420,9 @@
         "kind": "function"
       },
       "formatBigNumber": {
+        "kind": "function"
+      },
+      "formatErrorMessage": {
         "kind": "function"
       },
       "formatGeneric": {
@@ -1333,6 +1441,9 @@
         "kind": "function"
       },
       "getArrayElement": {
+        "kind": "function"
+      },
+      "getJsonTypeKey": {
         "kind": "function"
       },
       "guardWasmAborts": {
@@ -1380,6 +1491,9 @@
       "isEmptyIndex": {
         "kind": "function"
       },
+      "isErrorCode": {
+        "kind": "function"
+      },
       "isFactory": {
         "kind": "function"
       },
@@ -1395,10 +1509,16 @@
       "isInteger": {
         "kind": "function"
       },
+      "isJsonTypeKey": {
+        "kind": "function"
+      },
       "isLegacyFactory": {
         "kind": "function"
       },
       "isMap": {
+        "kind": "function"
+      },
+      "isMathError": {
         "kind": "function"
       },
       "isMatrix": {
@@ -1447,6 +1567,9 @@
         "kind": "function"
       },
       "join": {
+        "kind": "function"
+      },
+      "jsonTagged": {
         "kind": "function"
       },
       "last": {
@@ -1509,6 +1632,9 @@
       "processSizesWildcard": {
         "kind": "function"
       },
+      "readJsonTypeTag": {
+        "kind": "function"
+      },
       "reduce": {
         "kind": "function"
       },
@@ -1546,6 +1672,9 @@
         "kind": "function"
       },
       "set": {
+        "kind": "function"
+      },
+      "setJsonTypeKey": {
         "kind": "function"
       },
       "sha384OfBuffer": {
@@ -4957,6 +5086,9 @@
       "factory_compare": {
         "kind": "function"
       },
+      "factory_compatBridge": {
+        "kind": "object"
+      },
       "factory_cos": {
         "kind": "function"
       },
@@ -5028,9 +5160,6 @@
       },
       "factory_log2": {
         "kind": "function"
-      },
-      "factory_mathjsCompat": {
-        "kind": "object"
       },
       "factory_max": {
         "kind": "function"

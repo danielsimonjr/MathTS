@@ -81,4 +81,4 @@ function sqrtFactory(normalizeImaginaryZero: boolean) {
 export const createSqrt = /* #__PURE__ */ sqrtFactory(false);
 
 /** Square root with the mathjs complex branch convention on the real axis. */
-export const createMathjsSqrt = /* #__PURE__ */ sqrtFactory(true);
+export const createCompatSqrt = /* #__PURE__ */ sqrtFactory(true);

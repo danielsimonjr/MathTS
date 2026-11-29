@@ -37,6 +37,7 @@ interface Scope {
   set(key: string, value: unknown): void;
 }
 
+import { readJsonTypeTag } from '@danielsimonjr/mathts-core/internal';
 import { factoryScope } from './scope.js';
 import * as activatedFactories from './index.js';
 import * as typedFns from '../typed/expression-eval-barrel.js';
@@ -560,12 +561,14 @@ export { replacer } from '../utils/json-replacer.js';
 
 /**
  * `JSON.parse` reviver that reconstructs `Complex`, `Fraction`, bigint values and
- * non-finite numbers tagged by {@link replacer} / the types' own `toJSON()`.
+ * non-finite numbers tagged by {@link replacer} / the types' own `toJSON()`. The type tag is
+ * read under the key `mathts` and under the mathjs key `mathjs`.
  */
 export function reviver(_key: string, value: unknown): unknown {
-  if (value && typeof value === 'object' && 'mathjs' in value) {
-    const tagged = value as { mathjs: string; [k: string]: unknown };
-    switch (tagged.mathjs) {
+  const tag = readJsonTypeTag(value);
+  if (tag !== undefined) {
+    const tagged = value as Record<string, unknown>;
+    switch (tag) {
       case 'Complex':
         return Complex.fromJSON(tagged as unknown as { re: number; im: number });
       case 'Fraction':
@@ -661,7 +664,7 @@ function buildUnsafeScopedMathNamespace(
  *   name resolves even when it is in this list. Default: none.
  * @param matrixLiterals - Whether the host enables Matrix literals according to its live config.
  * @param constants - Optional live reads of the host's built-in constants.
- * @param mathjsSyntax - Use the mathjs tokenizer for this instance.
+ * @param compatSyntax - Use the mathjs tokenizer for this instance.
  * @param decimalLiteral - Convert parsed BigNumber literals to the host decimal type.
  */
 export function createInstanceEvaluator(
@@ -669,7 +672,7 @@ export function createInstanceEvaluator(
   hiddenNames: Iterable<string> = [],
   matrixLiterals = false,
   constants: Readonly<Record<string, () => unknown>> = {},
-  mathjsSyntax = false,
+  compatSyntax = false,
   decimalLiteral?: (value: unknown) => unknown,
   /**
    * Optional expression-only names for the unsafe scope (compat `create(all)`).
@@ -719,9 +722,9 @@ export function createInstanceEvaluator(
     Object.defineProperty(safeScope, key, { value: enabled });
     Object.defineProperty(unsafeScope, key, { value: enabled });
   }
-  const scopedParse = activatedFactories.factory_mathjsCompat.createScopedParse(
+  const scopedParse = activatedFactories.factory_compatBridge.createScopedParse(
     parseScope,
-    mathjsSyntax,
+    compatSyntax,
     decimalLiteral
   );
   const safeEvaluate = createEvaluate(scopedParse, safeScope, configFingerprint);

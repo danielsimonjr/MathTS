@@ -2,6 +2,7 @@ import { nodeDefaults } from './default-node.js';
 import { isNode } from '../utils/is.js';
 import { factory } from '../utils/factory.js';
 import type { MathNode } from './Node.js';
+import { jsonTagged, type JsonTagged } from '@danielsimonjr/mathts-core/internal';
 
 // Type definitions
 
@@ -128,8 +129,8 @@ export const createParenthesisNode = /* #__PURE__ */ factory(
       /**
        * Get a JSON representation of the node
        */
-      toJSON(): { mathjs: string; content: MathNode } {
-        return { mathjs: name, content: this.content };
+      toJSON(): JsonTagged<string, { content: MathNode }> {
+        return jsonTagged(name, { content: this.content });
       }
 
       /**

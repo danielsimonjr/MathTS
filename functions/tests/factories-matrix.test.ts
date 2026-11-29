@@ -1,14 +1,14 @@
 /**
  * Matrix Bridge and Matrix Factory Tests
  *
- * Tests the MathJSDenseMatrix compatibility adapter and the factory
+ * Tests the BridgeDenseMatrix compatibility adapter and the factory
  * functions it unlocks (transpose, identity, zeros, ones, diag, etc.).
  */
 
 import { describe, it, expect } from 'vitest';
 import {
-  MathJSDenseMatrix,
-  MathJSSparseMatrix,
+  BridgeDenseMatrix,
+  BridgeSparseMatrix,
   createMatrixBridge,
 } from '../src/factories/matrix-bridge.js';
 import {
@@ -37,12 +37,12 @@ type MatrixMarkers = {
 };
 
 // ---------------------------------------------------------------------------
-// MathJSDenseMatrix adapter
+// BridgeDenseMatrix adapter
 // ---------------------------------------------------------------------------
 
-describe('MathJSDenseMatrix', () => {
+describe('BridgeDenseMatrix', () => {
   it('creates from nested array with correct _data and _size', () => {
-    const m = new MathJSDenseMatrix([
+    const m = new BridgeDenseMatrix([
       [1, 2],
       [3, 4],
     ]);
@@ -54,7 +54,7 @@ describe('MathJSDenseMatrix', () => {
   });
 
   it('creates from {data, size} object', () => {
-    const m = new MathJSDenseMatrix({
+    const m = new BridgeDenseMatrix({
       data: [
         [5, 6],
         [7, 8],
@@ -69,14 +69,14 @@ describe('MathJSDenseMatrix', () => {
   });
 
   it('creates empty matrix when called with no args', () => {
-    const m = new MathJSDenseMatrix();
+    const m = new BridgeDenseMatrix();
     expect(m._data).toEqual([]);
     // One axis of length 0, as in mathjs.
     expect(m._size).toEqual([0]);
   });
 
   it('storage() returns "dense"', () => {
-    const m = new MathJSDenseMatrix([[1]]);
+    const m = new BridgeDenseMatrix([[1]]);
     expect(m.storage()).toBe('dense');
   });
 
@@ -85,14 +85,14 @@ describe('MathJSDenseMatrix', () => {
       [1, 2],
       [3, 4],
     ];
-    const m = new MathJSDenseMatrix(data);
+    const m = new BridgeDenseMatrix(data);
     expect(m.valueOf()).toBe(m._data);
     expect(m.valueOf()).not.toBe(data);
     expect(m.valueOf()).toEqual(data);
   });
 
   it('size() returns a copy of _size', () => {
-    const m = new MathJSDenseMatrix([
+    const m = new BridgeDenseMatrix([
       [1, 2, 3],
       [4, 5, 6],
     ]);
@@ -104,14 +104,14 @@ describe('MathJSDenseMatrix', () => {
   });
 
   it('has isDenseMatrix and isMatrix duck-type markers', () => {
-    const m = new MathJSDenseMatrix([[1]]);
+    const m = new BridgeDenseMatrix([[1]]);
     expect((m as MatrixMarkers).isDenseMatrix).toBe(true);
     expect((m as MatrixMarkers).isMatrix).toBe(true);
     expect((m as MatrixMarkers).type).toBe('DenseMatrix');
   });
 
   it('get() retrieves element by [row, col]', () => {
-    const m = new MathJSDenseMatrix([
+    const m = new BridgeDenseMatrix([
       [10, 20],
       [30, 40],
     ]);
@@ -122,7 +122,7 @@ describe('MathJSDenseMatrix', () => {
   });
 
   it('set() mutates element in place', () => {
-    const m = new MathJSDenseMatrix([
+    const m = new BridgeDenseMatrix([
       [1, 2],
       [3, 4],
     ]);
@@ -131,7 +131,7 @@ describe('MathJSDenseMatrix', () => {
   });
 
   it('map() produces a new matrix with transformed values', () => {
-    const m = new MathJSDenseMatrix([
+    const m = new BridgeDenseMatrix([
       [1, 2],
       [3, 4],
     ]);
@@ -148,7 +148,7 @@ describe('MathJSDenseMatrix', () => {
   });
 
   it('forEach() visits every element', () => {
-    const m = new MathJSDenseMatrix([
+    const m = new BridgeDenseMatrix([
       [1, 2],
       [3, 4],
     ]);
@@ -163,7 +163,7 @@ describe('MathJSDenseMatrix', () => {
   });
 
   it('clone() creates an independent copy', () => {
-    const m = new MathJSDenseMatrix([
+    const m = new BridgeDenseMatrix([
       [1, 2],
       [3, 4],
     ]);
@@ -174,7 +174,7 @@ describe('MathJSDenseMatrix', () => {
   });
 
   it('toArray() returns a deep copy', () => {
-    const m = new MathJSDenseMatrix([
+    const m = new BridgeDenseMatrix([
       [1, 2],
       [3, 4],
     ]);
@@ -184,12 +184,12 @@ describe('MathJSDenseMatrix', () => {
   });
 
   it('toJSON() returns mathjs-compatible format', () => {
-    const m = new MathJSDenseMatrix([
+    const m = new BridgeDenseMatrix([
       [1, 2],
       [3, 4],
     ]);
     const json = m.toJSON();
-    expect(json.mathjs).toBe('DenseMatrix');
+    expect(json.mathts).toBe('DenseMatrix');
     expect(json.data).toEqual([
       [1, 2],
       [3, 4],
@@ -198,7 +198,7 @@ describe('MathJSDenseMatrix', () => {
   });
 
   it('resize() pads with default value (mutates in place)', () => {
-    const m = new MathJSDenseMatrix([
+    const m = new BridgeDenseMatrix([
       [1, 2],
       [3, 4],
     ]);
@@ -213,14 +213,14 @@ describe('MathJSDenseMatrix', () => {
   });
 
   it('converts to/from native DenseMatrix', () => {
-    const m = new MathJSDenseMatrix([
+    const m = new BridgeDenseMatrix([
       [1, 2],
       [3, 4],
     ]);
     const native = m.toNative();
     expect(native.rows).toBe(2);
     expect(native.cols).toBe(2);
-    const back = MathJSDenseMatrix.fromNative(native);
+    const back = BridgeDenseMatrix.fromNative(native);
     expect(back._data).toEqual([
       [1, 2],
       [3, 4],
@@ -229,12 +229,12 @@ describe('MathJSDenseMatrix', () => {
 });
 
 // ---------------------------------------------------------------------------
-// MathJSSparseMatrix stub
+// BridgeSparseMatrix stub
 // ---------------------------------------------------------------------------
 
-describe('MathJSSparseMatrix', () => {
+describe('BridgeSparseMatrix', () => {
   it('reports storage as "sparse"', () => {
-    const m = new MathJSSparseMatrix([
+    const m = new BridgeSparseMatrix([
       [1, 0],
       [0, 2],
     ]);
@@ -242,7 +242,7 @@ describe('MathJSSparseMatrix', () => {
   });
 
   it('has isSparseMatrix marker', () => {
-    const m = new MathJSSparseMatrix([[1]]);
+    const m = new BridgeSparseMatrix([[1]]);
     expect((m as MatrixMarkers).isSparseMatrix).toBe(true);
     expect((m as MatrixMarkers).isMatrix).toBe(true);
     expect((m as MatrixMarkers).isDenseMatrix).toBe(false);
@@ -257,7 +257,7 @@ describe('createMatrixBridge', () => {
   const matrix = createMatrixBridge();
 
   it('creates empty matrix with no args', () => {
-    const m = matrix() as MathJSDenseMatrix;
+    const m = matrix() as BridgeDenseMatrix;
     expect(m._data).toEqual([]);
   });
 
@@ -265,7 +265,7 @@ describe('createMatrixBridge', () => {
     const m = matrix([
       [1, 2],
       [3, 4],
-    ]) as MathJSDenseMatrix;
+    ]) as BridgeDenseMatrix;
     expect(m._data).toEqual([
       [1, 2],
       [3, 4],
@@ -303,12 +303,12 @@ describe('transpose factory', () => {
     ]);
   });
 
-  it('transposes a MathJSDenseMatrix', () => {
-    const m = new MathJSDenseMatrix([
+  it('transposes a BridgeDenseMatrix', () => {
+    const m = new BridgeDenseMatrix([
       [1, 2],
       [3, 4],
     ]);
-    const result = factory_transpose(m) as MathJSDenseMatrix;
+    const result = factory_transpose(m) as BridgeDenseMatrix;
     expect((result as MatrixMarkers).isMatrix).toBe(true);
     expect(result.valueOf()).toEqual([
       [1, 3],
@@ -337,7 +337,7 @@ describe('ctranspose factory', () => {
 describe('identity factory', () => {
   it('creates 3x3 identity (default config returns Matrix)', () => {
     // Default config: matrix='Matrix', so identity(n) returns a Matrix
-    const result = identity(3) as MathJSDenseMatrix;
+    const result = identity(3) as BridgeDenseMatrix;
     expect((result as MatrixMarkers).isMatrix).toBe(true);
     expect(result.valueOf()).toEqual([
       [1, 0, 0],
@@ -356,7 +356,7 @@ describe('identity factory', () => {
   });
 
   it('creates identity matrix with explicit dense format', () => {
-    const result = identity([2, 2], 'dense') as MathJSDenseMatrix;
+    const result = identity([2, 2], 'dense') as BridgeDenseMatrix;
     expect((result as MatrixMarkers).isMatrix).toBe(true);
     expect(result.valueOf()).toEqual([
       [1, 0],
@@ -367,7 +367,7 @@ describe('identity factory', () => {
 
 describe('zeros factory', () => {
   it('creates zero matrix (default config returns Matrix)', () => {
-    const result = zeros(2, 3) as MathJSDenseMatrix;
+    const result = zeros(2, 3) as BridgeDenseMatrix;
     expect((result as MatrixMarkers).isMatrix).toBe(true);
     expect(result.valueOf()).toEqual([
       [0, 0, 0],
@@ -376,7 +376,7 @@ describe('zeros factory', () => {
   });
 
   it('creates zero vector (default config returns Matrix)', () => {
-    const result = zeros(3) as MathJSDenseMatrix;
+    const result = zeros(3) as BridgeDenseMatrix;
     expect((result as MatrixMarkers).isMatrix).toBe(true);
     // 1D matrix stores flat values
     expect(result.size()).toEqual([3]);
@@ -385,7 +385,7 @@ describe('zeros factory', () => {
 
 describe('ones factory', () => {
   it('creates ones matrix (default config returns Matrix)', () => {
-    const result = ones(2, 2) as MathJSDenseMatrix;
+    const result = ones(2, 2) as BridgeDenseMatrix;
     expect((result as MatrixMarkers).isMatrix).toBe(true);
     expect(result.valueOf()).toEqual([
       [1, 1],
@@ -406,12 +406,12 @@ describe('diag factory', () => {
   });
 
   it('extracts diagonal from matrix', () => {
-    const m = new MathJSDenseMatrix([
+    const m = new BridgeDenseMatrix([
       [1, 2, 3],
       [4, 5, 6],
       [7, 8, 9],
     ]);
-    const result = diag(m) as MathJSDenseMatrix;
+    const result = diag(m) as BridgeDenseMatrix;
     expect((result as MatrixMarkers).isMatrix).toBe(true);
     const vals = result.valueOf();
     expect(vals).toEqual([1, 5, 9]);
@@ -464,8 +464,8 @@ describe('trace factory', () => {
     expect(result).toBe(5);
   });
 
-  it('computes trace of a MathJSDenseMatrix', () => {
-    const m = new MathJSDenseMatrix([
+  it('computes trace of a BridgeDenseMatrix', () => {
+    const m = new BridgeDenseMatrix([
       [10, 0],
       [0, 20],
     ]);
@@ -541,11 +541,11 @@ describe('matrixFromRows factory', () => {
   });
 });
 
-describe('MathJSDenseMatrix 1-D handling (regression: row2 is not iterable)', () => {
+describe('BridgeDenseMatrix 1-D handling (regression: row2 is not iterable)', () => {
   // cbrt(x, true) and similar return 1-D vector matrices whose _data is flat.
   // toArray/map/forEach/clone must not assume 2-D (which threw on spread).
   const make1D = () =>
-    new MathJSDenseMatrix({ data: [10, 20, 30] as unknown as number[][], size: [3] });
+    new BridgeDenseMatrix({ data: [10, 20, 30] as unknown as number[][], size: [3] });
 
   it('toArray returns the flat array for a 1-D matrix', () => {
     expect(make1D().toArray()).toEqual([10, 20, 30]);
@@ -574,7 +574,7 @@ describe('MathJSDenseMatrix 1-D handling (regression: row2 is not iterable)', ()
   });
 
   it('2-D behaviour is unchanged', () => {
-    const m = new MathJSDenseMatrix([
+    const m = new BridgeDenseMatrix([
       [1, 2],
       [3, 4],
     ]);

@@ -293,7 +293,7 @@ describe('FunctionNode - toJSON / fromJSON', () => {
     const arg = makeConst(5);
     const node = new FunctionNode(fnSym, [arg]);
     const json = node.toJSON();
-    expect(json.mathjs).toBe('FunctionNode');
+    expect(json.mathts).toBe('FunctionNode');
     expect(json.fn).toBe(fnSym);
     expect(json.args).toHaveLength(1);
     expect(json.args[0]).toBe(arg);

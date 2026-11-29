@@ -334,7 +334,7 @@ describe('OperatorNode - toJSON / fromJSON', () => {
   it('toJSON returns correct shape', () => {
     const node = makeOp('+', 'add', [makeConst(1), makeConst(2)]);
     const json = node.toJSON();
-    expect(json.mathjs).toBe('OperatorNode');
+    expect(json.mathts).toBe('OperatorNode');
     expect(json.op).toBe('+');
     expect(json.fn).toBe('add');
     expect(json.implicit).toBe(false);

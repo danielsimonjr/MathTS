@@ -276,7 +276,7 @@ describe('ConditionalNode - toJSON / fromJSON', () => {
     const no = makeConst(0);
     const node = new ConditionalNode(cond, yes, no);
     const json = node.toJSON();
-    expect(json.mathjs).toBe('ConditionalNode');
+    expect(json.mathts).toBe('ConditionalNode');
     expect(json.condition).toBe(cond);
     expect(json.trueExpr).toBe(yes);
     expect(json.falseExpr).toBe(no);

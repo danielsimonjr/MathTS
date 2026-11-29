@@ -160,7 +160,7 @@ export const createSum = /* #__PURE__ */ factory(
   }
 );
 
-export const createMathjsSum = /* #__PURE__ */ factory(
+export const createCompatBridgeSum = /* #__PURE__ */ factory(
   name,
   ['typed', 'config', 'add', 'numeric'],
   (deps: Omit<SumDependencies, 'parseNumberWithConfig'>) =>

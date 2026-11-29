@@ -1,5 +1,6 @@
 import { isComplex, isUnit, typeOf } from '../../is.js';
 import { factory } from '../../factory.js';
+import { jsonTagged } from '../../json-tag.js';
 import { clone } from '../../object.js';
 import { endsWith, hasOwnProperty, warnOnce, isPollutingKey } from '../../shared.js';
 import { BigNumber as CoreBigNumber } from '../bignumber.js';
@@ -2350,29 +2351,29 @@ const buildUnitClass =
      * Get a JSON representation of the unit
      * @memberof Unit
      * @returns Returns a JSON object structured as:
-     *                   `{"mathjs": "Unit", "value": 2, "unit": "cm", "fixPrefix": false, "skipSimp": true}`
+     *                   `{"mathts": "Unit", "value": 2, "unit": "cm", "fixPrefix": false, "skipSimp": true}`
      */
     Unit.prototype.toJSON = function (this: UnitInstance): UnitJSON {
-      return {
-        mathjs: 'Unit',
+      return jsonTagged('Unit', {
         value: this._denormalize(this.value),
         unit: this.units.length > 0 ? this.formatUnits() : null,
         fixPrefix: this.fixPrefix,
         skipSimp: this.skipAutomaticSimplification,
-      };
+      });
     };
 
     /**
      * Instantiate a Unit from a JSON object
      * @memberof Unit
      * @param json - A JSON object structured as:
-     *                       `{"mathjs": "Unit", "value": 2, "unit": "cm", "fixPrefix": false}`
+     *                       `{"mathts": "Unit", "value": 2, "unit": "cm", "fixPrefix": false}`; the
+     *                       type key may also be `"mathjs"`
      * @return
      */
     Unit.fromJSON = function (json: UnitJSON): UnitInstance {
-      // Accept BOTH envelopes: the mathjs `{ mathjs, value, unit, fixPrefix, skipSimp }`
-      // and the old core `{ mathts, value, notation }` — so units serialized by either
-      // predecessor rehydrate without loss.
+      // Accept every envelope: `{ value, unit, fixPrefix, skipSimp }` under the type key
+      // `mathts` or `mathjs`, and the old core `{ mathts, value, notation }`. The type key
+      // is not read here, so units serialized by any predecessor rehydrate without loss.
       const legacy = json as { notation?: string };
       const unitStr = json.unit ?? legacy.notation ?? undefined;
       const unit = new Unit(json.value, unitStr);
@@ -3690,7 +3691,7 @@ export const createUnitClass = /* #__PURE__ */ factory(name, dependencies, build
 });
 
 /** Build a mathjs-compatible unit class with floating-point conversion scales. */
-export const createMathjsUnitClass = /* #__PURE__ */ factory(
+export const createCompatUnitClass = /* #__PURE__ */ factory(
   name,
   dependencies,
   buildUnitClass(false),

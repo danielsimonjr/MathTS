@@ -20,15 +20,15 @@ export const createMapSlices = /* #__PURE__ */ factory(
   { formerly: 'apply' }
 );
 
-interface MathjsMapSlicesDependencies {
+interface CompatMapSlicesDependencies {
   typed: TypedFunction;
   isInteger: (value: number | BigNumber) => boolean;
 }
 
-export const createMathjsMapSlices = /* #__PURE__ */ factory(
+export const createCompatMapSlices = /* #__PURE__ */ factory(
   name,
   ['typed', 'isInteger'],
-  ({ typed, isInteger }: MathjsMapSlicesDependencies): TypedFunction =>
+  ({ typed, isInteger }: CompatMapSlicesDependencies): TypedFunction =>
     buildMapSlices(typed, (dim, dimension, rank) => {
       if (!isInteger(dim)) {
         throw new TypeError('Integer number expected for dimension');

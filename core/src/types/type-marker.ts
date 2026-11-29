@@ -40,10 +40,10 @@ export const DUAL_BRAND: unique symbol = Symbol.for('mathts.core.Dual');
 export function defineTypeMarkers(
   proto: object,
   brand: symbol,
-  mathjsMarker?: 'isComplex' | 'isFraction' | 'isBigNumber'
+  duckTypeMarker?: 'isComplex' | 'isFraction' | 'isBigNumber'
 ): void {
   Object.defineProperty(proto, brand, { value: true });
-  if (mathjsMarker !== undefined) Object.defineProperty(proto, mathjsMarker, { value: true });
+  if (duckTypeMarker !== undefined) Object.defineProperty(proto, duckTypeMarker, { value: true });
 }
 
 /**

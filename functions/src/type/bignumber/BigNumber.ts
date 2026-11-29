@@ -1,12 +1,10 @@
 import { Decimal } from 'decimal.js';
+import type { JsonTagged } from '@danielsimonjr/mathts-core/internal';
 
 /**
  * JSON representation of a BigNumber
  */
-export interface BigNumberJSON {
-  mathjs: 'BigNumber';
-  value: string;
-}
+export type BigNumberJSON = JsonTagged<'BigNumber', { value: string }>;
 
 /**
  * BigNumber class constructor interface
