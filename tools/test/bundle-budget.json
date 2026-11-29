@@ -7,7 +7,7 @@
     "packages/workerpool/dist/worker.js": 26624,
     "packages/workerpool/package.json": 2816,
     "core/dist/index.js": 290816,
-    "core/dist/internal.js": 282624,
+    "core/dist/internal.js": 286720,
     "core/package.json": 2048,
     "matrix/dist/index.js": 245760,
     "matrix/package.json": 2816,
@@ -204,13 +204,13 @@
       "label": "compat create(all)",
       "import": "import { create, all } from '@danielsimonjr/mathts-compat';",
       "platform": "node",
-      "maxBytes": 2260992
+      "maxBytes": 2326528
     },
     {
       "label": "compat create(all) browser",
       "import": "import { create, all } from '@danielsimonjr/mathts-compat';",
       "platform": "browser",
-      "maxBytes": 2293760
+      "maxBytes": 2326528
     }
   ]
 }

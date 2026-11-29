@@ -5,7 +5,7 @@ import FractionJS from 'fraction.js';
 import { createSelectedAdd } from '../arithmetic/selectedAdd.js';
 import { createSelectedMultiply } from '../arithmetic/selectedMultiply.js';
 import { createSelectedMatrix, createSelectedSparse } from './selected-matrix.js';
-import { createTyped } from '../core/function/typed.js';
+import { createTyped, fractionToNumberConversion } from '../core/function/typed.js';
 import { configFactory } from '../core/function/config.js';
 import type { MathNode } from '@danielsimonjr/mathts-expression';
 import type { DenseMatrix, SparseMatrix } from '@danielsimonjr/mathts-matrix';
@@ -4083,6 +4083,26 @@ export {
   createXgcd,
 };
 
+/**
+ * A typed registry with exactly the type order and the conversions of mathjs 15.3.0.
+ *
+ * The native registry prefers the exact conversion (bigint to Fraction) and converts between
+ * Fraction and BigNumber. mathjs converts a bigint to a number first and refuses to mix
+ * Fraction with BigNumber. A factory built on this registry dispatches as mathjs does, with
+ * the same result types and the same `TypeError` messages (#1785, #1836).
+ */
+function createMathjsDispatchTyped(): ReturnType<typeof createTyped> {
+  const typed = createTyped(factoryScope);
+  typed.removeConversion(fractionToNumberConversion);
+  return typed;
+}
+
+const mathjsDispatchTyped = /* #__PURE__ */ createMathjsDispatchTyped();
+const mathjsDispatchXgcd = /* #__PURE__ */ createSelectedXgcd({
+  ...factoryScope,
+  typed: mathjsDispatchTyped,
+} as Parameters<typeof createSelectedXgcd>[0]);
+
 /** Internal host bindings for the mathjs compatibility package. */
 export const factory_compatBridge = {
   fractionPart,
@@ -4138,9 +4158,18 @@ export const factory_compatBridge = {
   re,
   combinationsWithRep: createSelectedCombinationsWithRep({ typed: createTyped(factoryScope) }),
   combinations: createSelectedCombinations({ typed: createTyped(factoryScope) }),
-  xgcd: createSelectedXgcd({ ...factoryScope, typed: createTyped(factoryScope) } as Parameters<
-    typeof createSelectedXgcd
+  xgcd: mathjsDispatchXgcd,
+  gcd: createGcd({ ...factoryScope, typed: mathjsDispatchTyped } as Parameters<
+    typeof createGcd
   >[0]),
+  lcm: createLcm({ ...factoryScope, typed: mathjsDispatchTyped } as Parameters<
+    typeof createLcm
+  >[0]),
+  invmod: createSelectedInvmod({
+    ...factoryScope,
+    typed: mathjsDispatchTyped,
+    xgcd: mathjsDispatchXgcd,
+  } as Parameters<typeof createSelectedInvmod>[0]),
   permutations: createSelectedPermutations({
     typed: createTyped(factoryScope),
     factorial: factoryScope.factorial,
