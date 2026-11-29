@@ -475,6 +475,9 @@
       "NumericType": {
         "kind": "type"
       },
+      "ObjectWrappingMap": {
+        "kind": "function"
+      },
       "PHI": {
         "kind": "number"
       },
@@ -483,6 +486,9 @@
       },
       "PI_EXACT_SCALE": {
         "kind": "object"
+      },
+      "PartitionedMap": {
+        "kind": "function"
       },
       "REFUSED_UNIT_SPELLINGS": {
         "kind": "object"
@@ -686,6 +692,9 @@
         "kind": "function"
       },
       "extrema": {
+        "kind": "function"
+      },
+      "factory": {
         "kind": "function"
       },
       "fix": {
@@ -3076,6 +3085,12 @@
       "Matrix": {
         "kind": "type"
       },
+      "MatrixIndex": {
+        "kind": "function"
+      },
+      "MatrixIndexInstance": {
+        "kind": "type"
+      },
       "MatrixValue": {
         "kind": "type"
       },
@@ -3281,6 +3296,9 @@
         "kind": "type"
       },
       "PublicAtanh": {
+        "kind": "type"
+      },
+      "PublicConfigOptions": {
         "kind": "type"
       },
       "PublicCos": {

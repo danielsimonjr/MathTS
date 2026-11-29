@@ -14,6 +14,7 @@
  */
 import { BigNumber, isDeterministic, setDeterministic } from '@danielsimonjr/mathts-core';
 import { DEFAULT_CONFIG, type ConfigOptions } from './core/config.js';
+import { translateDeprecatedEpsilon } from './core/function/config.js';
 import { pushConfigOverlay, popConfigOverlay } from './factories/scope.js';
 
 /**
@@ -57,6 +58,18 @@ export function runWithConfig<T>(overlay: Partial<ConfigOptions>, fn: () => T): 
   }
 }
 
+/** The options that the package-level {@link config} accepts. */
+export type PublicConfigOptions = Partial<ConfigOptions> & {
+  /** Forwarded to core's `setDeterministic`; not stored in the config object. */
+  deterministic?: boolean;
+  /**
+   * Sets `relTol` to this value and `absTol` to this value times `1e-3`.
+   *
+   * @deprecated Use `relTol` and `absTol`.
+   */
+  epsilon?: number;
+};
+
 /**
  * Read or update the global MathTS runtime config. Call with no argument to
  * read the current config; pass a partial to merge it (in place on
@@ -65,14 +78,17 @@ export function runWithConfig<T>(overlay: Partial<ConfigOptions>, fn: () => T): 
  * `setDeterministic` (it is not stored in `DEFAULT_CONFIG`), and the returned copy
  * reports the current mode.
  *
+ * The deprecated mathjs option `epsilon` is accepted and translated exactly as on
+ * a mathjs instance: it sets `relTol` to `epsilon` and `absTol` to
+ * `epsilon * 1e-3`, prints the mathjs deprecation warning, and is not stored as a
+ * key. {@link runWithConfig} overlays do not translate it.
+ *
  * Does not read or write active {@link runWithConfig} overlays; compat
  * `create(all, config)` uses overlays instead of mutating this singleton.
  */
-export function config(
-  options?: Partial<ConfigOptions> & { deterministic?: boolean }
-): ConfigOptions & { deterministic: boolean } {
+export function config(options?: PublicConfigOptions): ConfigOptions & { deterministic: boolean } {
   if (options) {
-    const { deterministic, ...rest } = options;
+    const { deterministic, ...rest } = translateDeprecatedEpsilon(options);
     if (deterministic !== undefined) setDeterministic(deterministic === true);
     Object.assign(DEFAULT_CONFIG, rest);
   }
