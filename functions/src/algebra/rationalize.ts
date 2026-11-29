@@ -123,6 +123,48 @@ function estimateExpandedTerms(node: MathNode): number {
   }
 }
 
+/**
+ * The degree in `variable` that the expansion of a polynomial expression has before any terms
+ * cancel: a sum takes the larger degree of its terms, a product adds the degrees of its factors,
+ * and a power with a non-negative integer exponent multiplies. Null when the node is not one of
+ * these (the caller then pads nothing).
+ */
+function formalDegree(node: MathNode, variable: string): number | null {
+  if (node.type === 'ParenthesisNode') {
+    return formalDegree((node as ParenthesisNode).content, variable);
+  }
+  if (node.type === 'ConstantNode') return 0;
+  if (node.type === 'SymbolNode') return (node as SymbolNode).name === variable ? 1 : 0;
+  if (node.type !== 'OperatorNode') return null;
+  const operator = node as OperatorNode;
+  const degrees: number[] = [];
+  for (const arg of operator.args) {
+    const degree = formalDegree(arg, variable);
+    if (degree === null) return null;
+    degrees.push(degree);
+  }
+  switch (operator.fn) {
+    case 'add':
+    case 'subtract':
+      return Math.max(...degrees);
+    case 'multiply':
+      return degrees.reduce((total, degree) => total + degree, 0);
+    case 'divide':
+      return degrees[1] === 0 ? degrees[0] : null;
+    case 'unaryMinus':
+    case 'unaryPlus':
+      return degrees[0];
+    case 'pow': {
+      const exponent = operator.args[1];
+      const power =
+        exponent.type === 'ConstantNode' ? Number((exponent as ConstantNode).value) : NaN;
+      return Number.isInteger(power) && power >= 0 ? degrees[0] * power : null;
+    }
+    default:
+      return null;
+  }
+}
+
 const name = 'rationalize';
 const dependencies = [
   'config',
@@ -251,6 +293,10 @@ export const createRationalize = /* #__PURE__ */ factory(
 
       // A large expansion is read exactly and skips the rule engine (see DIRECT_READ_TERM_LIMIT).
       const direct = nVars === 1 ? directCanonical(expr, polyRet.variables[0]) : null;
+      // The rule engine path reports one coefficient per power up to the degree the expansion
+      // has before its terms cancel ((x+1)^3 - x^3 gives [1, 3, 3, 0]), as mathjs does. The
+      // direct read drops cancelled leading powers, so its coefficients are padded to that length.
+      const directDegree = direct !== null ? formalDegree(expr, polyRet.variables[0]) : null;
 
       if (direct !== null) {
         expr = direct;
@@ -329,6 +375,9 @@ export const createRationalize = /* #__PURE__ */ factory(
       // nVars
 
       if (!detailed) return expr;
+      if (directDegree !== null) {
+        while (coefficients.length <= directDegree) coefficients.push(0);
+      }
       retRationalize.coefficients = coefficients;
       retRationalize.variables = polyRet.variables;
       retRationalize.expression = expr;
