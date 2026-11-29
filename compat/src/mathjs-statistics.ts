@@ -12,6 +12,7 @@
  * dependencies of the instance kernel (see `mathjs-kernel.ts`).
  */
 import type { KernelResolver } from './mathjs-kernel.js';
+import { withMathjsDispatchOrder, type DispatchRegistry } from './mathjs-dispatch-order.js';
 
 type Fn = (...args: unknown[]) => unknown;
 type Signatures = Record<string, (...args: never[]) => unknown>;
@@ -391,6 +392,8 @@ export function mathjsStatisticsOverrides(
 
   const dep = (resolve: KernelResolver, name: string): Fn => resolve(name) as Fn;
   const typedOf = (resolve: KernelResolver): TypedBuilder => resolve('typed') as TypedBuilder;
+  const typedRegistry = (resolve: KernelResolver): TypedBuilder & DispatchRegistry =>
+    resolve('typed') as TypedBuilder & DispatchRegistry;
 
   /** mathjs `improveErrorMessage`; `value` is passed only by the call sites that pass it. */
   function improveErrorMessage(
@@ -1072,7 +1075,6 @@ export function mathjsStatisticsOverrides(
     },
 
     quantileSeq: (resolve) => {
-      const typed = typedOf(resolve);
       const bignumber = dep(resolve, 'bignumber');
       const add = dep(resolve, 'add');
       const subtract = dep(resolve, 'subtract');
@@ -1172,7 +1174,8 @@ export function mathjsStatisticsOverrides(
       const alongDim = (data: unknown, prob: unknown, sorted: unknown, dim: number, fn: Kernel) =>
         mapSlices(data, dim, (x: unknown) => (fn as Fn)(x, prob, sorted));
 
-      return typed('quantileSeq', {
+      // `'a'` in `quantileSeq(matrix, 'a', 0)` is converted as typed-function 4.2.1 converts it
+      return withMathjsDispatchOrder(typedRegistry(resolve), 'quantileSeq', {
         'Array | Matrix, number | BigNumber': (data: Collection, p: number | BigProb) =>
           probNumber(data, p, false),
         'Array | Matrix, number | BigNumber, number': (data: unknown, prob: unknown, dim: number) =>

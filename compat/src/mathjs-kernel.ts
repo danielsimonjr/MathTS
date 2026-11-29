@@ -68,7 +68,30 @@ function mathjsIdentifierTest(value: unknown): boolean {
 
 /** The part of a typed-function registry that the kernel changes. */
 interface TypeRegistry {
-  _findType(name: string): { test: (value: unknown) => boolean };
+  _findType(name: string): {
+    test: (value: unknown) => boolean;
+    conversionsTo?: { from: string; convert: (value: unknown) => unknown }[];
+  };
+  removeConversion(conversion: {
+    from: string;
+    to: string;
+    convert: (value: unknown) => unknown;
+  }): void;
+}
+
+/**
+ * Remove the implicit Fraction to number conversion of the `typed` factory. mathjs
+ * 15.3.0 has none: a function without a Fraction signature rejects a Fraction there
+ * (`quantileSeq(data, 0.5, fraction(1))` throws), and the conversion indices of the
+ * kernel then equal those of mathjs, which its dispatch order reads (see
+ * `mathjs-dispatch-order.ts`). The native package keeps it (`createMathjsDispatchTyped`
+ * of `@danielsimonjr/mathts-functions` removes it the same way).
+ */
+function removeFractionToNumber(typed: TypeRegistry): void {
+  const existing = typed._findType('number').conversionsTo?.find((c) => c.from === 'Fraction');
+  if (existing !== undefined) {
+    typed.removeConversion({ from: 'Fraction', to: 'number', convert: existing.convert });
+  }
 }
 
 /** The classes and the config that every kernel function of one instance shares. */
@@ -126,6 +149,7 @@ export function createMathjsKernel(
           // returns the registry's own record, and each typed function reads the test
           // when it is created, so the change is made before any function exists.
           (value as TypeRegistry)._findType('identifier').test = mathjsIdentifierTest;
+          removeFractionToNumber(value as TypeRegistry);
         }
       }
       made.set(name, value);
