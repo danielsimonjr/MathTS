@@ -202,3 +202,37 @@ describe('coverage push — matrix model, sparse, shims, parity (#1785)', () => 
     expect(parser.evaluate('x')).toBe(4);
   });
 });
+
+describe('coverage push — geometry distance and intersect (#1792)', () => {
+  it('exercises evaluate and mixed-type distance branches', () => {
+    const math = create(all);
+    expect(math.evaluate('distance([3, 5], [10, 1])')).toBeCloseTo(8.062257748298549, 12);
+    expect(math.evaluate('distance([1, 2, 3], [-2, -3, -4])')).toBeCloseTo(9.110433579144299, 12);
+    expect(
+      math.evaluate('distance({pointOneX: 0, pointOneY: 0}, {pointTwoX: 10, pointTwoY: 10})')
+    ).toBeCloseTo(14.142135623730951, 12);
+    expect(math.evaluate('distance([[0,2],[-2,0],[0,2]])')).toEqual([
+      2.8284271247461903, 0, 2.8284271247461903,
+    ]);
+    expect(
+      (
+        math.evaluate('intersect([0, 0], [10, 10], [10, 0], [0, 10])') as {
+          valueOf(): unknown;
+        }
+      ).valueOf()
+    ).toEqual([5, 5]);
+    expect(
+      math.evaluate(
+        'distance({pointX: 1, pointY: 4}, {lineOnePtX: 6, lineOnePtY: 3}, {lineTwoPtX: 2, lineTwoPtY: 8})'
+      )
+    ).toBeCloseTo(3.2796489996607274, 12);
+    expect(math.distance(math.matrix([-1, 8]), [5, 10])).toBe(6.324555320336759);
+    expect(
+      math.distance(
+        { pointX: 1, pointY: 4 },
+        { lineOnePtX: 6, lineOnePtY: 3 },
+        { lineTwoPtX: 2, lineTwoPtY: 8 }
+      )
+    ).toBe(3.2796489996607274);
+  });
+});

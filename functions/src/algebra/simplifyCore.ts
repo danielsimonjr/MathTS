@@ -203,16 +203,16 @@ export const createSimplifyCore = /* #__PURE__ */ factory(
           return _simplifyCore((nodeToSimplify as unknown as FuncNode).args[0], options);
         }
         // For other node types, we try the generic methods
-        let simpChild: MathNode | false = false;
-        let childCount = 0;
+        // Only record the first child here. Simplifying it inside the loop
+        // would do the work a second time for every node with two children
+        // (the binary branch below simplifies both), which doubles the cost
+        // at each level of a left-nested sum or product: 2^depth (#1794).
+        const children: MathNode[] = [];
         nodeToSimplify.forEach((c: MathNode) => {
-          ++childCount;
-          if (childCount === 1) {
-            simpChild = _simplifyCore(c, options);
-          }
+          if (children.length < 2) children.push(c);
         });
-        if (childCount === 1 && simpChild !== false) {
-          return simpChild;
+        if (children.length === 1) {
+          return _simplifyCore(children[0], options);
         }
       }
       let node: MathNode = nodeToSimplify;
