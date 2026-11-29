@@ -14,7 +14,7 @@
  * classes of this instance and the live config of this instance. A dependency is
  * resolved by name and built once, on first use.
  */
-import type { MathJSConfig } from './index.js';
+import type { MathJSConfig } from './config-types.js';
 import * as factoryExports from './all-factories.js';
 import { isCompatWrappedMatrix, promoteToCompatMatrix } from './compat-matrix-model.js';
 import { toCompatComplex } from './mathjs-complex-prototype.js';

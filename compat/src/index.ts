@@ -206,30 +206,9 @@ import { bindSparseCellZeroTest } from './sparse-structural-zero.js';
 // Configuration
 // =============================================================================
 
-/**
- * The shared functions runtime config that `config()` forwards to and merges back.
- */
-type RuntimeConfig = ReturnType<typeof mathFunctions.config>;
+import type { MathJSConfig, FunctionsRuntimeConfig as RuntimeConfig } from './config-types.js';
 
-/**
- * mathjs-compatible configuration interface.
- *
- * Every runtime key is here (`relTol`, `absTol`, `numberFallback`, `predictable`,
- * `legacySubset`, ...), because `config()` returns the merged functions config: a
- * narrower type hid keys the returned object always carries.
- */
-export interface MathJSConfig extends Partial<RuntimeConfig> {
-  /** Numeric precision for BigNumber (default: 64) */
-  precision?: number;
-  /** Matrix type: 'Matrix' or 'Array' */
-  matrix?: 'Matrix' | 'Array';
-  /** Number type for parsing */
-  number?: RuntimeConfig['number'];
-  /** Epsilon for floating point comparisons (mathjs < 13; superseded by `relTol`) */
-  epsilon?: number;
-  /** Predictable random seed */
-  randomSeed?: string | null;
-}
+export type { MathJSConfig } from './config-types.js';
 
 /**
  * Default configuration

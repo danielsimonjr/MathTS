@@ -30,7 +30,7 @@ import {
 import { createCompatHelpEvaluate } from './help-evaluate.js';
 import { createCompatTypedHelp } from './compat-help.js';
 import { importFactory, type ImportOptions } from '@danielsimonjr/mathts-functions';
-import type { MathJSConfig } from './index.js';
+import type { MathJSConfig } from './config-types.js';
 import {
   attachParserJsonMethods,
   parserToJSON,
