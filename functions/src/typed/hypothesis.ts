@@ -29,6 +29,7 @@
  * @packageDocumentation
  */
 
+import { NumericError } from '@danielsimonjr/mathts-core/internal';
 import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 import {
   mulberry32 as _makeMulberry32,
@@ -2226,7 +2227,8 @@ function _matInverse(m: number[][]): number[][] {
   for (let col = 0; col < n; col++) {
     let pivot = col;
     for (let r = col + 1; r < n; r++) if (Math.abs(a[r][col]) > Math.abs(a[pivot][col])) pivot = r;
-    if (Math.abs(a[pivot][col]) < 1e-15) throw new Error('matrix inverse: singular matrix');
+    if (Math.abs(a[pivot][col]) < 1e-15)
+      throw new NumericError({ reason: 'singular', message: 'matrix inverse: singular matrix' });
     [a[col], a[pivot]] = [a[pivot], a[col]];
     const d = a[col][col];
     for (let j = 0; j < 2 * n; j++) a[col][j] /= d;

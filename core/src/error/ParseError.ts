@@ -16,8 +16,8 @@ export interface ParseErrorOptions {
  * It is a `SyntaxError` subclass, and with an `offset` its message ends in
  * ` (char N)` and it has the 1-based `char` property, as the syntax errors of
  * the mathjs 15.3.0 parser do. The expression parser of `mathts-expression`
- * still throws plain `SyntaxError`s; `ParseError.from` attaches the position
- * metadata to such an error.
+ * throws it; `ParseError.from` wraps the plain `SyntaxError` of another parser
+ * and attaches the position metadata.
  *
  * @extends SyntaxError
  */

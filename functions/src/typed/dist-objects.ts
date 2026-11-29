@@ -23,6 +23,7 @@
  * @packageDocumentation
  */
 
+import { prefixedDomainError } from '../utils/domain-error.js';
 import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 import { isDeterministic, mulberry32 as _makeMulberry32 } from '@danielsimonjr/mathts-core';
 import { computePool } from '@danielsimonjr/mathts-parallel';
@@ -347,7 +348,7 @@ export function normalDist(mu: f64 = 0, sigma: f64 = 1): Distribution {
   _noIgnoredOptions('normalDist', arguments, 2);
   mu = _numberArg('normalDist', 'mu', mu);
   sigma = _numberArg('normalDist', 'sigma', sigma);
-  if (sigma <= 0) throw new Error('normalDist: sigma must be positive');
+  if (sigma <= 0) throw prefixedDomainError('normalDist', 'sigma must be positive');
   return _withSampleCount({
     pdf: (x: f64) => Math.exp(-0.5 * ((x - mu) / sigma) ** 2) / (sigma * SQRT_2PI),
     cdf: (x: f64) => _normalCdfStd((x - mu) / sigma),
@@ -400,7 +401,8 @@ export function betaDist(alpha: f64, beta_: f64): Distribution {
   _noIgnoredOptions('betaDist', arguments, 2);
   alpha = _numberArg('betaDist', 'alpha', alpha);
   beta_ = _numberArg('betaDist', 'beta_', beta_);
-  if (alpha <= 0 || beta_ <= 0) throw new Error('betaDist: alpha and beta must be positive');
+  if (alpha <= 0 || beta_ <= 0)
+    throw prefixedDomainError('betaDist', 'alpha and beta must be positive');
   const B = (_gamma(alpha) * _gamma(beta_)) / _gamma(alpha + beta_);
   return _withSampleCount({
     pdf: (x: f64) => {
@@ -492,7 +494,7 @@ export function binomialDist(n: number, p: f64): Distribution {
   p = _numberArg('binomialDist', 'p', p);
   if (!Number.isInteger(n) || n < 0)
     throw new Error('binomialDist: n must be a non-negative integer');
-  if (p < 0 || p > 1) throw new Error('binomialDist: p must be in [0, 1]');
+  if (p < 0 || p > 1) throw prefixedDomainError('binomialDist', 'p must be in [0, 1]');
   const q = 1 - p;
   return _withSampleCount({
     pdf: (k: f64) => {
@@ -563,7 +565,7 @@ export function binomialDist(n: number, p: f64): Distribution {
 export function chiSquaredDist(k: number): Distribution {
   _noIgnoredOptions('chiSquaredDist', arguments, 1);
   k = _numberArg('chiSquaredDist', 'k', k);
-  if (k <= 0) throw new Error('chiSquaredDist: k must be positive');
+  if (k <= 0) throw prefixedDomainError('chiSquaredDist', 'k must be positive');
   const halfK = k / 2;
   return _withSampleCount({
     pdf: (x: f64) => {
@@ -633,7 +635,7 @@ export function chiSquaredDist(k: number): Distribution {
 export function exponentialDist(lambda: f64 = 1): Distribution {
   _noIgnoredOptions('exponentialDist', arguments, 1);
   lambda = _numberArg('exponentialDist', 'lambda', lambda);
-  if (lambda <= 0) throw new Error('exponentialDist: lambda must be positive');
+  if (lambda <= 0) throw prefixedDomainError('exponentialDist', 'lambda must be positive');
   return _withSampleCount({
     pdf: (x: f64) => (x < 0 ? 0 : lambda * Math.exp(-lambda * x)),
     cdf: (x: f64) => (x < 0 ? 0 : 1 - Math.exp(-lambda * x)),
@@ -677,7 +679,7 @@ export function fDist(d1: f64, d2: f64): Distribution {
   _noIgnoredOptions('fDist', arguments, 2);
   d1 = _numberArg('fDist', 'd1', d1);
   d2 = _numberArg('fDist', 'd2', d2);
-  if (d1 <= 0 || d2 <= 0) throw new Error('fDist: d1 and d2 must be positive');
+  if (d1 <= 0 || d2 <= 0) throw prefixedDomainError('fDist', 'd1 and d2 must be positive');
   return _withSampleCount({
     pdf: (x: f64) => {
       if (x < 0) return 0;
@@ -898,7 +900,7 @@ export function logNormalDist(mu: f64 = 0, sigma: f64 = 1): Distribution {
   _noIgnoredOptions('logNormalDist', arguments, 2);
   mu = _numberArg('logNormalDist', 'mu', mu);
   sigma = _numberArg('logNormalDist', 'sigma', sigma);
-  if (sigma <= 0) throw new Error('logNormalDist: sigma must be positive');
+  if (sigma <= 0) throw prefixedDomainError('logNormalDist', 'sigma must be positive');
   return _withSampleCount({
     pdf: (x: f64) => {
       if (x <= 0) return 0;
@@ -946,7 +948,7 @@ export function logNormalDist(mu: f64 = 0, sigma: f64 = 1): Distribution {
 export function poissonDist(lambda: f64): Distribution {
   _noIgnoredOptions('poissonDist', arguments, 1);
   lambda = _numberArg('poissonDist', 'lambda', lambda);
-  if (lambda <= 0) throw new Error('poissonDist: lambda must be positive');
+  if (lambda <= 0) throw prefixedDomainError('poissonDist', 'lambda must be positive');
   return _withSampleCount({
     pdf: (k: f64) => {
       if (!Number.isInteger(k) || k < 0) return 0;
@@ -1017,7 +1019,7 @@ export function poissonDist(lambda: f64): Distribution {
 export function tDist(nu: f64): Distribution {
   _noIgnoredOptions('tDist', arguments, 1);
   nu = _numberArg('tDist', 'nu', nu);
-  if (nu <= 0) throw new Error('tDist: nu must be positive');
+  if (nu <= 0) throw prefixedDomainError('tDist', 'nu must be positive');
   const coeff = Math.exp(_lgamma((nu + 1) / 2) - _lgamma(nu / 2)) / Math.sqrt(nu * Math.PI);
   return _withSampleCount({
     pdf: (x: f64) => {
@@ -1134,7 +1136,8 @@ export function weibullDist(k: f64, lambda: f64 = 1): Distribution {
   _noIgnoredOptions('weibullDist', arguments, 2);
   k = _numberArg('weibullDist', 'k', k);
   lambda = _numberArg('weibullDist', 'lambda', lambda);
-  if (k <= 0 || lambda <= 0) throw new Error('weibullDist: k and lambda must be positive');
+  if (k <= 0 || lambda <= 0)
+    throw prefixedDomainError('weibullDist', 'k and lambda must be positive');
   return _withSampleCount({
     pdf: (x: f64) => {
       if (x < 0) return 0;
@@ -1266,7 +1269,7 @@ export function negativeBinomialDist(r: number, p: f64): Distribution {
   p = _numberArg('negativeBinomialDist', 'p', p);
   if (!Number.isInteger(r) || r < 1)
     throw new Error('negativeBinomialDist: r must be a positive integer');
-  if (p <= 0 || p > 1) throw new Error('negativeBinomialDist: p must be in (0, 1]');
+  if (p <= 0 || p > 1) throw prefixedDomainError('negativeBinomialDist', 'p must be in (0, 1]');
   const pmf = (k: f64): f64 => {
     if (!Number.isInteger(k) || k < 0) return 0;
     return Math.exp(_logChoose(k + r - 1, k) + r * Math.log(p) + k * Math.log(1 - p));
@@ -1324,7 +1327,8 @@ export function paretoDist(b: number, xm: number): Distribution {
   _noIgnoredOptions('paretoDist', arguments, 2);
   b = _numberArg('paretoDist', 'b', b);
   xm = _numberArg('paretoDist', 'xm', xm);
-  if (b <= 0 || xm <= 0) throw new Error('paretoDist: shape b and scale xm must be positive');
+  if (b <= 0 || xm <= 0)
+    throw prefixedDomainError('paretoDist', 'shape b and scale xm must be positive');
   const quantile = (p: f64): f64 => (p <= 0 ? xm : p >= 1 ? Infinity : xm / Math.pow(1 - p, 1 / b));
   return _withSampleCount({
     pdf: (x: f64) => (x < xm ? 0 : (b * Math.pow(xm, b)) / Math.pow(x, b + 1)),
@@ -1349,7 +1353,7 @@ export function paretoDist(b: number, xm: number): Distribution {
 export function rayleighDist(sigma: number): Distribution {
   _noIgnoredOptions('rayleighDist', arguments, 1);
   sigma = _numberArg('rayleighDist', 'sigma', sigma);
-  if (sigma <= 0) throw new Error('rayleighDist: sigma must be positive');
+  if (sigma <= 0) throw prefixedDomainError('rayleighDist', 'sigma must be positive');
   const s2 = sigma * sigma;
   const quantile = (p: f64): f64 =>
     p <= 0 ? 0 : p >= 1 ? Infinity : sigma * Math.sqrt(-2 * Math.log(1 - p));
@@ -1465,7 +1469,7 @@ export function gumbelDist(mu: number, beta: number): Distribution {
   _noIgnoredOptions('gumbelDist', arguments, 2);
   mu = _numberArg('gumbelDist', 'mu', mu);
   beta = _numberArg('gumbelDist', 'beta', beta);
-  if (beta <= 0) throw new Error('gumbelDist: scale beta must be positive');
+  if (beta <= 0) throw prefixedDomainError('gumbelDist', 'scale beta must be positive');
   const quantile = (p: f64): f64 =>
     p <= 0 ? -Infinity : p >= 1 ? Infinity : mu - beta * Math.log(-Math.log(p));
   return _withSampleCount({
@@ -1497,7 +1501,8 @@ export function invGaussDist(mu: number, lambda: number): Distribution {
   _noIgnoredOptions('invGaussDist', arguments, 2);
   mu = _numberArg('invGaussDist', 'mu', mu);
   lambda = _numberArg('invGaussDist', 'lambda', lambda);
-  if (mu <= 0 || lambda <= 0) throw new Error('invGaussDist: mu and lambda must be positive');
+  if (mu <= 0 || lambda <= 0)
+    throw prefixedDomainError('invGaussDist', 'mu and lambda must be positive');
   const quantile = (p: f64): f64 => {
     if (p !== p) return NaN;
     // No closed form — bisection on the (monotone) CDF.

@@ -11,6 +11,7 @@ import {
 import { deepMap } from './utils/collection.js';
 import { safeNumberType } from './utils/number.js';
 import type { NumberTypeConfig } from './utils/number.js';
+import { ParseError } from '@danielsimonjr/mathts-core/internal';
 import { hasOwnProperty } from './utils/object.js';
 import { isSafeProperty, setSafeProperty } from './utils/customs.js';
 import { MAX_EXPRESSION_LENGTH, MAX_PARSE_NESTING, MAX_PARSE_RECURSION } from './limits.js';
@@ -251,7 +252,7 @@ export const createParse = /* #__PURE__ */ factory(
     const parse = typed(name, {
       string: function (expression: string): MathNode {
         if (expression.length > MAX_EXPRESSION_LENGTH) {
-          throw new SyntaxError(`expression exceeds ${MAX_EXPRESSION_LENGTH} characters`);
+          throw new ParseError(`expression exceeds ${MAX_EXPRESSION_LENGTH} characters`);
         }
         return parseStart(expression, {});
       },
@@ -260,7 +261,7 @@ export const createParse = /* #__PURE__ */ factory(
       },
       'string, Object': function (expression: string, options: ParseOptions): MathNode {
         if (expression.length > MAX_EXPRESSION_LENGTH) {
-          throw new SyntaxError(`expression exceeds ${MAX_EXPRESSION_LENGTH} characters`);
+          throw new ParseError(`expression exceeds ${MAX_EXPRESSION_LENGTH} characters`);
         }
         const extraNodes = options.nodes !== undefined ? options.nodes : {};
 
@@ -2039,7 +2040,7 @@ export const createParse = /* #__PURE__ */ factory(
           typeof value === 'number' &&
           (value === Infinity || value === -Infinity)
         ) {
-          throw new SyntaxError(
+          throw new ParseError(
             `Numeric overflow: "${numberStr.length > 48 ? numberStr.slice(0, 48) + '…' : numberStr}" is out of IEEE-754 range`
           );
         }
@@ -2121,14 +2122,8 @@ export const createParse = /* #__PURE__ */ factory(
      * @returns instantiated error
      * @private
      */
-    function createSyntaxError(state: ParserState, message: string): SyntaxError {
-      const c = col(state);
-      const error = new SyntaxError(message + ' (char ' + c + ')') as SyntaxError & {
-        char: number;
-      };
-      error.char = c;
-
-      return error;
+    function createSyntaxError(state: ParserState, message: string): ParseError {
+      return new ParseError(message, { offset: col(state) - 1, expression: state.expression });
     }
 
     /**
@@ -2139,13 +2134,7 @@ export const createParse = /* #__PURE__ */ factory(
      * @private
      */
     function createError(state: ParserState, message: string): Error {
-      const c = col(state);
-      const error = new SyntaxError(message + ' (char ' + c + ')') as SyntaxError & {
-        char: number;
-      };
-      error.char = c;
-
-      return error;
+      return createSyntaxError(state, message);
     }
 
     // This factory does not register a string-to-Node conversion. `typed` is often the

@@ -1,3 +1,4 @@
+import { NumericError } from '@danielsimonjr/mathts-core/internal';
 /**
  * Symplectic Gauss–Legendre 4th-order ODE integrator.
  *
@@ -49,9 +50,9 @@ export const GL4_B: readonly [number, number] = [0.5, 0.5];
  * Thrown when Picard iteration on a GL4 step does not reach `picardTol`
  * within `picardMaxIter`. The message matches `/Picard iteration did not converge/`.
  */
-export class GL4ConvergenceError extends Error {
+export class GL4ConvergenceError extends NumericError {
   constructor(message = 'Picard iteration did not converge') {
-    super(message);
+    super({ reason: 'convergence', fn: 'gaussLegendre4', message });
     this.name = 'GL4ConvergenceError';
   }
 }

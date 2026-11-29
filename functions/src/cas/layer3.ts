@@ -11,6 +11,7 @@
  * string form is not contractual.
  */
 
+import { NumericError } from '@danielsimonjr/mathts-core/internal';
 import { eig } from '@danielsimonjr/mathts-matrix';
 import { gcdBigInt } from '@danielsimonjr/mathts-core/internal';
 import {
@@ -142,7 +143,7 @@ function solveLinearSystemRat(matrix: readonly Rat[][], rhs: readonly Rat[]): Ra
   for (let col = 0; col < n; col += 1) {
     let pivot = col;
     while (pivot < n && a[pivot][col].num === 0n) pivot += 1;
-    if (pivot === n) throw new Error('singular Rat system');
+    if (pivot === n) throw new NumericError({ reason: 'singular', message: 'singular Rat system' });
     if (pivot !== col) [a[col], a[pivot]] = [a[pivot], a[col]];
     const pv = a[col][col];
     for (let j = col; j <= n; j += 1) a[col][j] = ratDiv(a[col][j], pv);

@@ -1,3 +1,4 @@
+import { NumericError } from '@danielsimonjr/mathts-core/internal';
 /**
  * Open (non-bracketing) scalar root-finders.
  *
@@ -55,7 +56,10 @@ function iterateRoot(
     x = xNext;
   }
 
-  throw new Error(`${name}: failed to converge within ${maxIter} iterations`);
+  throw new NumericError({
+    reason: 'convergence',
+    message: `${name}: failed to converge within ${maxIter} iterations`,
+  });
 }
 
 /**
@@ -150,7 +154,11 @@ export function secant(f: (x: f64) => f64, x0: f64, x1: f64, opts?: SecantOption
     x = xNext;
   }
 
-  throw new Error(`secant: failed to converge within ${maxIter} iterations`);
+  throw new NumericError({
+    reason: 'convergence',
+    fn: 'secant',
+    message: `secant: failed to converge within ${maxIter} iterations`,
+  });
 }
 
 /**

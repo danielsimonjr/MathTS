@@ -1,3 +1,4 @@
+import { prefixedDomainError } from '../utils/domain-error.js';
 /**
  * Jacobi elliptic functions sn, cn, dn.
  *
@@ -47,7 +48,7 @@ function jacobiElliptic(u: number, m: number): JacobiElliptic {
   // When m is NaN, both m < 0 and m > 1 are false. Test NaN first.
   if (Number.isNaN(u) || Number.isNaN(m)) return { sn: NaN, cn: NaN, dn: NaN };
   if (m < 0 || m > 1) {
-    throw new Error('jacobiElliptic: m (=k^2) must be in [0, 1]');
+    throw prefixedDomainError('jacobiElliptic', 'm (=k^2) must be in [0, 1]');
   }
   if (m === 0) {
     return { sn: Math.sin(u), cn: Math.cos(u), dn: 1 };

@@ -1,3 +1,4 @@
+import { NumericError } from '@danielsimonjr/mathts-core/internal';
 import { isBigNumber } from '@danielsimonjr/mathts-core';
 import { clone } from '../../utils/object.js';
 import { realScale } from '../../utils/real-scale.js';
@@ -674,12 +675,16 @@ export function createComplexEigs({
 
     // the algorithm didn't converge
     if (lastConvergenceBefore > 100) {
-      const err = new Error(
-        'The eigenvalues failed to converge. Only found these eigenvalues: ' + lambdas.join(', ')
-      ) as Error & { values: Scalar[]; vectors: Scalar[][] };
-      err.values = lambdas;
-      err.vectors = [];
-      throw err;
+      throw Object.assign(
+        new NumericError({
+          reason: 'convergence',
+          fn: 'eigs',
+          message:
+            'The eigenvalues failed to converge. Only found these eigenvalues: ' +
+            lambdas.join(', '),
+        }),
+        { values: lambdas, vectors: [] as Scalar[][] }
+      );
     }
 
     // combine the overall QR transformation Qtotal with the subsequent

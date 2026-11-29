@@ -12,6 +12,8 @@ export interface NumericErrorParams {
   fn?: string;
   /** For `convergence`: the number of iterations that ran. */
   iterations?: number;
+  /** The complete message. The default is the catalog text built from the other fields. */
+  message?: string;
 }
 
 const REASON_CODES = {
@@ -28,6 +30,7 @@ const REASON_CODES = {
  * @returns The message.
  */
 function numericMessage(params: NumericErrorParams): string {
+  if (params.message !== undefined) return params.message;
   if (params.reason === 'convergence') {
     return formatErrorMessage('NO_CONVERGENCE', { fn: params.fn, iterations: params.iterations });
   }
@@ -53,7 +56,7 @@ export class NumericError extends MathError {
   /**
    * Create a NumericError.
    *
-   * @param messageOrParams - A complete message, or the structured description from which the catalog builds the message.
+   * @param messageOrParams - A complete message, or the structured description. The catalog builds the message from the description unless it holds a `message`.
    * @param options - The error that led to this one.
    */
   constructor(messageOrParams: string | NumericErrorParams, options: { cause?: unknown } = {}) {

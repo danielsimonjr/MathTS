@@ -46,7 +46,7 @@ import {
 } from './mathjs-expression-bindings.js';
 import { wrapBlockArrayAsResultSet } from './g12-mathjs-parity.js';
 import { wrapCompatUnitConstructor } from './mathjs-unit.js';
-import { wrapFactoryCreator, type CompatFactory } from './factory-mathjs-errors.js';
+import { runWithMathjsErrors, wrapFactoryCreator, type CompatFactory } from './error-mapping.js';
 import { patchParseForMathjsToTex } from './totex-parity.js';
 import {
   buildExpressionTransforms,
@@ -406,8 +406,11 @@ export function wireMathjsInstanceApi(
     },
     () => instance.createUnit as (...args: unknown[]) => unknown
   );
+  // Every expression entry point of the instance runs through here, so this is
+  // also where a native error becomes the mathjs error (#1799).
   const runBound = <T extends (...args: never[]) => unknown>(fn: T): T =>
-    ((...args: never[]) => runWithConfig(currentConfig, () => fn(...args))) as T;
+    ((...args: never[]) =>
+      runWithMathjsErrors(() => runWithConfig(currentConfig, () => fn(...args)))) as T;
 
   /** Compat shims that must win over the functions singleton in `evaluate` (#1589). */
   const EVALUATE_SCOPE_OVERRIDES = [
@@ -975,8 +978,8 @@ export function wireMathjsInstanceApi(
   if (bindParse) {
     instance.parse = new Proxy(initialEvaluator.parse, {
       apply: (_target, receiver, args) => {
-        const node = runWithConfig(currentConfig, () =>
-          Reflect.apply(evaluator.parse, receiver, args)
+        const node = runWithMathjsErrors(() =>
+          runWithConfig(currentConfig, () => Reflect.apply(evaluator.parse, receiver, args))
         );
         const wrapped = wrapMathjsFactoryCompiledNode(
           node as import('@danielsimonjr/mathts-expression').MathNode,

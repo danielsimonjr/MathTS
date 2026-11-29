@@ -31,6 +31,7 @@ import {
   createCompatPrint,
   createCompatString,
 } from './fraction-format-parity.js';
+import { withMathjsErrors } from './error-mapping.js';
 import { instanceSymbols } from './instance-symbols.js';
 import {
   createMathjsRange,
@@ -226,17 +227,21 @@ const namedEqualText = mathFunctions.factory_compatBridge.equalText as {
 };
 const namedCombinationsWithRep = mathFunctions.factory_compatBridge
   .combinationsWithRep as typeof mathFunctions.combinationsWithRep;
-const namedCombinations = mathFunctions.factory_compatBridge
-  .combinations as typeof mathFunctions.combinations;
+const namedCombinations = /* #__PURE__ */ withMathjsErrors(
+  mathFunctions.factory_compatBridge.combinations as typeof mathFunctions.combinations
+);
 const namedXgcd = mathFunctions.factory_compatBridge.xgcd as unknown as (
   a: unknown,
   b: unknown
 ) => unknown[] | mathFunctions.BridgeMatrix;
-const namedPermutations = mathFunctions.factory_compatBridge
-  .permutations as typeof mathFunctions.permutations;
-const namedLgamma = mathFunctions.factory_compatBridge.lgamma as (
-  ...args: unknown[]
-) => ReturnType<typeof mathFunctions.lgamma>;
+const namedPermutations = /* #__PURE__ */ withMathjsErrors(
+  mathFunctions.factory_compatBridge.permutations as typeof mathFunctions.permutations
+);
+const namedLgamma = /* #__PURE__ */ withMathjsErrors(
+  mathFunctions.factory_compatBridge.lgamma as (
+    ...args: unknown[]
+  ) => ReturnType<typeof mathFunctions.lgamma>
+);
 const namedToBest = mathFunctions.factory_compatBridge.toBest as (
   ...args: unknown[]
 ) => ReturnType<typeof mathFunctions.toBest>;
@@ -292,7 +297,9 @@ export function g18InstanceOverrides(config: () => G18ParityConfig): {
 }
 
 const namedZeta = createMathjsZeta(mathjsZetaDeps(() => mathFunctions.config() as G18ParityConfig));
-const namedSymbolicEqual = createMathjsSymbolicEqual({ typed: g18Typed });
+const namedSymbolicEqual = /* #__PURE__ */ withMathjsErrors(
+  createMathjsSymbolicEqual({ typed: g18Typed })
+);
 const namedRange = createMathjsRange({
   nativeRange: mathFunctions.range as RangeFn,
   config: () => mathFunctions.config() as G18ParityConfig,

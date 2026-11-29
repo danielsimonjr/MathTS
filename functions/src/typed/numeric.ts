@@ -11,6 +11,7 @@
  * @packageDocumentation
  */
 
+import { NumericError } from '@danielsimonjr/mathts-core/internal';
 import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 import {
   decompositionInputToNestedArray,
@@ -331,7 +332,11 @@ function solvePivoted(A: number[][], b: number[], pivotTol: number): number[] {
       if (term > cancelScale) cancelScale = term;
     }
     if (maxVal === 0 || maxVal < pivotTol * cancelScale) {
-      throw new Error('linsolve: singular matrix');
+      throw new NumericError({
+        reason: 'singular',
+        fn: 'linsolve',
+        message: 'linsolve: singular matrix',
+      });
     }
     if (maxRow !== col) [M[col], M[maxRow]] = [M[maxRow], M[col]];
 
@@ -477,7 +482,12 @@ export function leastSquares(AInput: NativeMatrixInput<number[][]>, b: number[])
     let s = 0;
     if (big > 0) for (let k = 0; k < m; k++) s += (A[k][i] / big) ** 2;
     norms[i] = big * Math.sqrt(s);
-    if (norms[i] === 0) throw new Error('linsolve: singular matrix');
+    if (norms[i] === 0)
+      throw new NumericError({
+        reason: 'singular',
+        fn: 'linsolve',
+        message: 'linsolve: singular matrix',
+      });
   }
 
   // (A D^-1)^T (A D^-1) and (A D^-1)^T b, with D = diag(norms)

@@ -1,3 +1,4 @@
+import { NumericError } from '@danielsimonjr/mathts-core/internal';
 import { isDenseMatrix, isSparseMatrix } from '../../utils/is.js';
 import { isBadLuFactorPivot, LUSOLVE_SINGULAR_MESSAGE } from './pivot-tolerance.js';
 
@@ -48,7 +49,7 @@ export function validateUpperTriangularPivots(U: Factor, L: Factor): void {
 }
 
 function failSingular(): never {
-  throw new Error(LUSOLVE_SINGULAR_MESSAGE);
+  throw new NumericError({ reason: 'singular', fn: 'usolve', message: LUSOLVE_SINGULAR_MESSAGE });
 }
 
 /**

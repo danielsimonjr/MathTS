@@ -1,4 +1,4 @@
-import { bigintToNumber } from '@danielsimonjr/mathts-core/internal';
+import { bigintToNumber, DomainError } from '@danielsimonjr/mathts-core/internal';
 import { deepMap } from '../utils/collection.js';
 import { factory } from '../utils/factory.js';
 import type { TypedFunction } from '../core/function/typed.js';
@@ -53,7 +53,12 @@ export const createFactorial = /* #__PURE__ */ factory(
      */
     function factorialNumber(n: number): number {
       if (n < 0) {
-        throw new Error('Value must be non-negative');
+        throw new DomainError({
+          fn: name,
+          value: n,
+          domain: 'n >= 0',
+          message: 'Value must be non-negative',
+        });
       }
 
       return gamma(n + 1) as number;
@@ -65,7 +70,12 @@ export const createFactorial = /* #__PURE__ */ factory(
 
       BigNumber: function (n: BigNumberType): unknown {
         if (n.isNegative()) {
-          throw new Error('Value must be non-negative');
+          throw new DomainError({
+            fn: name,
+            value: n.toString(),
+            domain: 'n >= 0',
+            message: 'Value must be non-negative',
+          });
         }
 
         if (n.isFinite() && !n.isInteger()) {

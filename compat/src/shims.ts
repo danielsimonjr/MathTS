@@ -1,3 +1,4 @@
+import { withMathjsErrors } from './error-mapping.js';
 import { BigNumber as CompatBigNumber, compatDecimalResult } from './bignumber.js';
 import {
   tooFewArgumentsError,
@@ -790,28 +791,30 @@ function mathjsFractionDivide(a: unknown, b: unknown): unknown | null {
   return null;
 }
 
-export const divide = withTypedSurface(function (a?: unknown, b?: unknown): unknown {
-  try {
-    if (arguments.length === 2 && isDenseMatrix(a) && isDenseMatrix(b)) {
-      return _matMultiply(a, _inv(b) as DenseMatrix);
+export const divide = withMathjsErrors(
+  withTypedSurface(function (a?: unknown, b?: unknown): unknown {
+    try {
+      if (arguments.length === 2 && isDenseMatrix(a) && isDenseMatrix(b)) {
+        return _matMultiply(a, _inv(b) as DenseMatrix);
+      }
+      if (arguments.length === 2 && (isComplex(a) || isComplex(b))) {
+        return _compatDivideScalar(a, b);
+      }
+      if (arguments.length === 2) {
+        const frac = mathjsFractionDivide(a, b);
+        if (frac !== null) return frac;
+      }
+      // The mathjs-shaped factory carries the 15.3.0 sparse semantics (a sparse result only
+      // when the image of zero is zero, #1565); the typed surface keeps its older sparse path.
+      return (_factoryDivide as unknown as (...args: unknown[]) => unknown).apply(
+        undefined,
+        arguments as unknown as unknown[]
+      );
+    } catch (err) {
+      mapDivideBroadcastError(err, b);
     }
-    if (arguments.length === 2 && (isComplex(a) || isComplex(b))) {
-      return _compatDivideScalar(a, b);
-    }
-    if (arguments.length === 2) {
-      const frac = mathjsFractionDivide(a, b);
-      if (frac !== null) return frac;
-    }
-    // The mathjs-shaped factory carries the 15.3.0 sparse semantics (a sparse result only
-    // when the image of zero is zero, #1565); the typed surface keeps its older sparse path.
-    return (_factoryDivide as unknown as (...args: unknown[]) => unknown).apply(
-      undefined,
-      arguments as unknown as unknown[]
-    );
-  } catch (err) {
-    mapDivideBroadcastError(err, b);
-  }
-}, _divide) as TypedFunction;
+  }, _divide) as TypedFunction
+);
 /** Bridges a mathjs fraction.js value into a MathTS core `Fraction` for matrix internals. */
 export function mathjsToCoreFraction(v: MathjsFraction): Fraction {
   const s = typeof v.s === 'bigint' ? v.s : BigInt(v.s);
@@ -888,7 +891,7 @@ export function createCompatPow(predictable: () => boolean): TypedFunction {
 }
 
 /** Default `pow` shim (singleton config); instances should use `createCompatPow`. */
-export const pow = createCompatPow(() => Boolean(config().predictable));
+export const pow = withMathjsErrors(createCompatPow(() => Boolean(config().predictable)));
 
 /** mathjs 15.3.0 fraction.js predicate parity (s/n/d fields, #1779 / G03). */
 export const isPositive = wrapUnaryForMathjsFraction(

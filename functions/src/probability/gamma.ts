@@ -1,3 +1,4 @@
+import { NumericError } from '@danielsimonjr/mathts-core/internal';
 import { bigintToNumber } from '@danielsimonjr/mathts-core/internal';
 import { factory } from '../utils/factory.js';
 import { gammaG, gammaNumber, gammaP } from '../plain/number/index.js';
@@ -236,7 +237,12 @@ export const createGamma = /* #__PURE__ */ factory(
         const numerator = stirlingFactorial(shifted, m);
         // The shifted argument is at least precision + STIRLING_GUARD_DIGITS, so the series
         // converges; a non-convergence is a defect, not a fallback case.
-        if (!numerator) throw new Error('gamma: the Stirling series did not converge');
+        if (!numerator)
+          throw new NumericError({
+            reason: 'convergence',
+            fn: 'gamma',
+            message: 'gamma: the Stirling series did not converge',
+          });
         return numerator.div(divisor);
       });
     }
