@@ -21,6 +21,9 @@ export * from './typed/cas.js';
 // Activated mathjs leaf factory functions
 export * from './factories/index.js';
 export { config, runWithConfig } from './config-api.js'; // GC12: runtime config accessor
+export type { PublicConfigOptions } from './config-api.js';
+export { MatrixIndex } from './matrix-index-api.js'; // #1818: the mathjs matrix `Index` class
+export type { MatrixIndexInstance } from './matrix-index-api.js';
 export { importFactory, type ImportOptions } from './core/function/import.js';
 
 // Canonical `ArgumentsError` (#1567): the one class identity for the argument-count

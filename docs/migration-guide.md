@@ -180,7 +180,7 @@ import { Complex, Fraction, BigNumber } from '@danielsimonjr/mathts-core';
 ### Typed packages and the mathjs instance
 
 What the typed packages export, and what stays on `create(all)` from
-`@danielsimonjr/mathts-compat` (#1567–#1571):
+`@danielsimonjr/mathts-compat` (#1567–#1571, updated by #1818–#1824):
 
 - **Error and matrix classes (#1567).** `DimensionError` and `IndexError` come
   from `@danielsimonjr/mathts-core` (one class identity for the whole monorepo
@@ -202,20 +202,26 @@ What the typed packages export, and what stays on `create(all)` from
   `@danielsimonjr/mathts-expression` (also as `embeddedDocs`). `all` and the
   instance `expression` namespace stay compat-only: they are the instance
   bundle, not a module export.
-- **Factories (#1570, decision b).** mathjs-style `create*` / `*Dependencies`
-  tree-shaking is a compat feature. The typed packages export the 63 factories
-  that exist under both names: `factory_abs` and `createAbs` are the same
-  function object from `@danielsimonjr/mathts-functions` (and likewise for the
-  other 62). The remaining mathjs `create*` factories and the `*Dependencies`
-  bundles are not generated on the typed packages; use compat for a fully
-  tree-shaken mathjs-style build.
+- **Factories (#1570, #1821).** `@danielsimonjr/mathts-functions` exports 63
+  mathjs `create*` names (`createAbs` … `createXgcd`). Since #1821 each one is
+  the lazy mathjs-shaped factory: `createAbs(scope)` returns the function, and
+  the factory carries `fn` and `dependencies`. `factory_abs` is the function
+  that the package already built from it, so `createAbs !== factory_abs`.
+  Before #1821 the two names were the same function object, and
+  `createAbs(-2)` returned `2`; call `abs` or `factory_abs` for that now. The
+  remaining 258 mathjs `create*` factories and the `*Dependencies` bundles are
+  not on the typed packages; use compat for a mathjs-style build. See
+  [Native packages vs mathjs 15.3.0](#native-packages-vs-mathjs-1530-what-lives-where).
 - **Renamed constants and classes (#1571).** `pi`, `e`, `tau`, `phi`, `i` are
   exported from `@danielsimonjr/mathts-core` as the same values as
   `PI`, `E`, `TAU`, `PHI`, `I`. The Node classes and `Parser` are listed above.
-  `factory` stays `createFactory`, and `import` stays `importFactory`
-  (factory-only). The ten JS literals (`Infinity`, `NaN`, `true`, `false`,
-  `null`, and the `_`-prefixed forms) are not exported; `version` is the
-  emulated mathjs version on the compat instance, not a typed-package constant.
+  mathjs `factory(name, dependencies, create)` is `factory` on the
+  `@danielsimonjr/mathts-core` root (#1820); `createFactory` on the same root
+  is a different helper, for the MathTS `FunctionRegistry`. `import` stays
+  `importFactory` (factory-only). The ten JS literals (`Infinity`, `NaN`,
+  `true`, `false`, `null`, and the `_`-prefixed forms) are not exported;
+  `version` is the emulated mathjs version on the compat instance, and core
+  `VERSION` is the MathTS version.
 
 ### Scalar dispatch (synchronous)
 
@@ -292,6 +298,169 @@ evolution and simulated annealing, modular arithmetic and Diophantine solvers, H
 Sturm real roots, Lomb–Scargle, `tf2ss`/`cont2discrete`, DTW, special matrices and
 computational-geometry predicates. None of these exist in mathjs; browse them at
 <https://danielsimonjr.com/MathTS/> or in [`docs/reference/functions.md`](./reference/functions.md).
+
+---
+
+## Native packages vs mathjs 15.3.0: what lives where
+
+"Native" means every workspace package except `@danielsimonjr/mathts-compat`.
+The inventory behind this section is
+[`docs/reports/2026-11-27-native-mathts-vs-mathjs-parity.md`](./reports/2026-11-27-native-mathts-vs-mathjs-parity.md).
+No mathjs 15.3.0 export name is absent from both native MathTS and compat. The
+three lists below say where each remaining difference lives:
+
+- **Promoted to native** (#1818–#1822): the code was already in native source,
+  and it is now on a public native entry.
+- **Stays on compat** (#1823): the mathjs container. It will not be
+  re-exported from a native entry.
+- **Intentional differences** (#1824): native MathTS differs from mathjs by
+  design.
+
+### Promoted to native
+
+**`MatrixIndex`, the mathjs `Index` class (#1818).** The class that `index()`
+constructs and `subset()` accepts is a public export of
+`@danielsimonjr/mathts-functions` under the name `MatrixIndex`. The name
+`Index` on `@danielsimonjr/mathts-tensor` is a different class (named tensor
+axes). `@danielsimonjr/mathts-compat` still exports the mathjs class as `Index`.
+
+```ts
+import { MatrixIndex, index, subset } from '@danielsimonjr/mathts-functions';
+
+const ix = index(0, 1); // programmatic indexes are 0-based
+ix instanceof MatrixIndex; // true
+subset(
+  [
+    [1, 2],
+    [3, 4],
+  ],
+  new MatrixIndex(0, 1)
+); // 2
+```
+
+**`epsilon` on the public `config()` (#1819).** `config()` of
+`@danielsimonjr/mathts-functions` accepts the deprecated mathjs key `epsilon`
+and translates it as the compat instance does: `relTol` is set to `epsilon`,
+`absTol` is set to `epsilon * 1e-3`, the `epsilon` key itself is not stored,
+and the mathjs deprecation warning is printed. A `relTol` or `absTol` given
+beside `epsilon` is overwritten, as in mathjs. A `runWithConfig` overlay does
+not translate `epsilon`.
+
+```ts
+import { config, runWithConfig, evaluate } from '@danielsimonjr/mathts-functions';
+
+config({ epsilon: 1e-10 });
+config().relTol; // 1e-10
+config().absTol; // 1e-10 * 1e-3
+
+// A synchronous per-call overlay; the process-wide config is not changed.
+runWithConfig({ number: 'Fraction' }, () => evaluate('1/2')); // Fraction 1/2
+```
+
+The native config is still one process-wide singleton. There is no
+per-`create()` instance config on the native packages: `config()` changes the
+config that every caller in the process reads, and `runWithConfig(overlay, fn)`
+applies an overlay for the synchronous run of `fn` only (a `Promise`
+continuation does not see it). Per-instance config is `create(all, config)` on
+compat.
+
+**`factory` on the core root (#1820).** mathjs
+`factory(name, dependencies, create, meta?)` is exported from the
+`@danielsimonjr/mathts-core` package root. Before #1820 it was on
+`@danielsimonjr/mathts-core/internal` only.
+
+```ts
+import { factory, typed } from '@danielsimonjr/mathts-core';
+
+const createDouble = factory('double', ['typed'], ({ typed }) =>
+  typed('double', { number: (x: number) => 2 * x })
+);
+createDouble.fn; // 'double'
+createDouble.dependencies; // ['typed']
+const double = createDouble({ typed });
+double(4); // 8
+```
+
+The root `create` is still the typed-function `create` (it builds a
+typed-function instance). It is not mathjs `create(all)`; that is compat. The
+root type `FactoryFunction` and the root `createFactory` belong to the MathTS
+`FunctionRegistry`, not to this helper.
+
+**63 real `create*` factories on functions (#1821).** The 63 `create*` names of
+`@danielsimonjr/mathts-functions` (`createAbs` … `createXgcd`; the list is the
+A2 table of `functions/tests/parity/g12-exports.test.ts`) are lazy
+mathjs-shaped factories. Each takes a dependency scope, returns the function,
+and carries `fn` and `dependencies`. `factory_*` and the short names are
+unchanged.
+
+```ts
+import { typed } from '@danielsimonjr/mathts-core';
+import { abs, createAbs, factory_abs } from '@danielsimonjr/mathts-functions';
+
+createAbs.fn; // 'abs'
+createAbs.dependencies; // ['typed']
+const myAbs = createAbs({ typed });
+myAbs(-2); // 2
+
+// Already constructed, as before:
+abs(-2); // 2
+factory_abs(-2); // 2
+```
+
+This is a behavior change. Before #1821, `createAbs` was an alias of the
+constructed `factory_abs`, so `createAbs(-2)` returned `2`. That call now
+passes `-2` as the dependency scope. Replace a direct call of a `create*` name
+with the short name (`abs`) or with `factory_abs`.
+
+**`PartitionedMap` and `ObjectWrappingMap` on the core root (#1822).** The two
+mathjs scope maps are exported from the `@danielsimonjr/mathts-core` root.
+Before #1822 they were on `/internal` only.
+
+```ts
+import { ObjectWrappingMap, PartitionedMap } from '@danielsimonjr/mathts-core';
+
+const scope = new ObjectWrappingMap<string, number>({ x: 1 });
+scope.get('x'); // 1
+
+// Keys in the set go to the second map; all other keys go to the first.
+const args = new Map<string, number>([['y', 2]]);
+const child = new PartitionedMap(scope, args, new Set(['y']));
+child.get('y'); // 2
+```
+
+### Stays on compat (decision, #1823)
+
+These are the mathjs dependency-injection container, not part of the native
+module graph. They stay on `@danielsimonjr/mathts-compat`, and the native
+entries will not re-export them.
+
+| mathjs feature                                           | Native equivalent                                                                  | Where the mathjs shape lives |
+| -------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------- |
+| `all` and `create(all, config)`                          | Import functions by name from the native packages.                                 | compat                       |
+| Instance `import()` with `override`, `wrap` and `silent` | Only `importFactory` (`@danielsimonjr/mathts-functions`).                          | compat instance              |
+| `on` / `off` / `once` / `emit` config events             | None. The native packages export functions, not an emitter.                        | compat instance              |
+| `expression.mathWithTransform` as one object             | The individual `create*Transform` factories of `@danielsimonjr/mathts-expression`. | compat instance              |
+| The 258 `create*` factories not listed under #1821       | The constructed function under its short name (`add`, `simplify`, …).              | compat                       |
+| All 371 `*Dependencies` bundles                          | None. Native packages are explicit ESM imports.                                    | compat                       |
+
+Do not confuse this decision with the promotions above. The 63 `create*` names of
+#1821 are real factories on native. `MatrixIndex` (#1818) and `epsilon`
+(#1819) were promoted to native. Everything in this table was not.
+
+### Intentional differences (decision, #1824)
+
+| Topic                        | mathjs 15.3.0                                                                                      | Native MathTS                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| ---------------------------- | -------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Underscored constant aliases | Exports `_false`, `_true`, `_null`, `_NaN`, `_Infinity`.                                           | Not exported. Use the JavaScript values. compat re-exports the aliases.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| `version`                    | `version` is `"15.3.0"`.                                                                           | core `VERSION` is the MathTS version of `@danielsimonjr/mathts-core`. The emulated mathjs version is on the compat instance.                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| Index base                   | 0-based in programmatic `subset` / `index`, 1-based inside the expression language.                | The same split, and it is kept: `subset(m, index(0, 1))` is 0-based, `evaluate('m[1, 2]')` is 1-based.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| Expression sandbox           | `evaluate` and `parser.evaluate` allow assignment, function definitions and any function in scope. | A security invariant. All property and method access goes through the helpers of `expression/src/utils/customs.ts`. By default, native `evaluate`, `compileExpr` and `parser().evaluate` reject assignment, function definitions and a denylist of host functions (`import`, `createUnit`, `evaluate`, `parse`, `compile`, `typed`, `simplify`, `derivative`, `help`, `chain`). So `parser().evaluate('x = 1')` throws, by design, and the default will not change to match mathjs. Trusted input can opt out per call with `{ unsafe: true }`. `Parser` JSON serialization was not compared with mathjs. |
+| `BigNumber`                  | decimal.js `Decimal`.                                                                              | MathTS's own decimal type in `@danielsimonjr/mathts-core`, not decimal.js. `config.precision` sets its precision.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| CLI / REPL                   | Ships the `mathjs` command-line REPL.                                                              | No mathjs CLI or REPL. The native CLI is `mtsw` from `@danielsimonjr/mathts-workbook`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| Module formats               | ESM, CommonJS, a UMD bundle and the `mathjs/number` entry.                                         | ESM only. There is no CJS build, no UMD bundle and no number-only bundle.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| TypeScript types             | One hand-written `types/` bundle.                                                                  | Each package emits its `.d.ts` tree from its TypeScript source with `tsc`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| `typed`                      | Each `create()` instance gets its own `typed` through dependency injection.                        | `typed` is the shared typed-function instance (`mathTyped`); `createMathTSTyped()` builds a separate one. There is no per-instance `typed`.                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| The name `create`            | `create(factories, config)` builds a math instance.                                                | Root `create()` (core and `@danielsimonjr/mathts-typed-function`) builds a typed-function instance. `create(factories, scope)` of `@danielsimonjr/mathts-core/internal` only sorts and invokes factories. mathjs `create(all)` is compat.                                                                                                                                                                                                                                                                                                                                                                 |
 
 ---
 

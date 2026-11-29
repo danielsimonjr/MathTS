@@ -375,9 +375,9 @@ The main ones:
 
 > **Generated** — do not edit by hand. Run `npm run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-core` (173 exports).
+> `@danielsimonjr/mathts-core` (176 exports).
 
-### Functions (103)
+### Functions (104)
 
 `abs`
 `addExactScales`
@@ -407,6 +407,7 @@ The main ones:
 `exactScalesEqual`
 `exactScaleToNumber`
 `extrema`
+`factory`
 `fix`
 `formatExactScale`
 `fromSiDimensions`
@@ -548,13 +549,15 @@ The main ones:
 `UNIT_ROWS`
 `VERSION`
 
-### Classes & types (8)
+### Classes & types (10)
 
 `BigNumber`
 `Complex`
 `Dual`
 `Fraction`
 `FunctionRegistry`
+`ObjectWrappingMap`
+`PartitionedMap`
 `Range`
 `TypeRegistry`
 `Unit`

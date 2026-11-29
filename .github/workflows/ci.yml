@@ -557,7 +557,10 @@ jobs:
     runs-on: ubuntu-latest
     # Runs in parallel with Compile & Lint: this job builds everything it needs itself.
     needs: [changes]
-    timeout-minutes: 20
+    # The Node 22 leg shards `functions` four ways beside the other packages and now needs
+    # about 20 minutes on a 4-core runner: at a 20-minute limit it was cancelled on `main`
+    # itself (runs 4790 and 4823 at dede039), with every test passing on the 24.x leg.
+    timeout-minutes: 35
 
     strategy:
       # Independent legs so one Node version failing doesn't cancel the others.

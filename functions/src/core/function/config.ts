@@ -47,6 +47,31 @@ export type EmitFunction = (
 ) => void;
 
 /**
+ * Translate the deprecated mathjs option `epsilon` (mathjs < 13).
+ *
+ * When `options.epsilon` is set, this warns once per call and returns a clone in which
+ * `relTol` is `epsilon`, `absTol` is `epsilon * 1e-3` and the key `epsilon` is absent.
+ * An explicit `relTol` or `absTol` beside `epsilon` is overwritten, as in mathjs.
+ * Without `epsilon` the input object is returned unchanged.
+ *
+ * The one mapping shared by the instance `config` of {@link configFactory} and the
+ * package-level `config()` of `config-api.ts`.
+ */
+export function translateDeprecatedEpsilon<T extends { epsilon?: number }>(
+  options: T
+): Omit<T, 'epsilon'> & { relTol?: number; absTol?: number } {
+  if (options.epsilon === undefined) return options;
+  console.warn(
+    'Warning: The configuration option "epsilon" is deprecated. Use "relTol" and "absTol" instead.'
+  );
+  const optionsFix: T & { relTol?: number; absTol?: number } = clone(options);
+  optionsFix.relTol = options.epsilon;
+  optionsFix.absTol = options.epsilon * 1e-3;
+  delete optionsFix.epsilon;
+  return optionsFix;
+}
+
+/**
  * Create the `config` function for a math.js instance.
  *
  * The created function reads and changes `config`, and calls `emit` with the event
@@ -101,14 +126,7 @@ export function configFactory(config: MathJsConfig, emit: EmitFunction): ConfigF
     if (options) {
       if (options.epsilon !== undefined) {
         // this if is only for backwards compatibility, it can be removed in the future.
-        console.warn(
-          'Warning: The configuration option "epsilon" is deprecated. Use "relTol" and "absTol" instead.'
-        );
-        const optionsFix: ConfigOptions = clone(options);
-        optionsFix.relTol = options.epsilon;
-        optionsFix.absTol = options.epsilon * 1e-3;
-        delete optionsFix.epsilon;
-        return _config(optionsFix);
+        return _config(translateDeprecatedEpsilon(options));
       }
 
       if (options.legacySubset === true) {

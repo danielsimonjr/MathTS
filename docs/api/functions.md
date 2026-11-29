@@ -648,7 +648,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 
 > **Generated** — do not edit by hand. Run `npm run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (1500 exports).
+> `@danielsimonjr/mathts-functions` (1501 exports).
 
 ### Functions by category
 
@@ -2124,13 +2124,14 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `weakMixingAngle`
 `wienDisplacement`
 
-### Classes & types (6)
+### Classes & types (7)
 
 `Chain`
 `FibonacciHeap`
 `Help`
 `ImmutableDenseMatrix`
 `Interval`
+`MatrixIndex`
 `Spa`
 
 ### Factory-shadowed (`factory_*`, 65)
