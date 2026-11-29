@@ -85,8 +85,6 @@ import {
   variance as _variance,
   min as _min,
   max as _max,
-  gcd as _gcd,
-  lcm as _lcm,
   round as _round,
   floor as _floor,
   ceil as _ceil,
@@ -102,7 +100,6 @@ import {
   det as _det,
   size as _size,
   factory_compatBridge,
-  factory_gcd,
   complex as _complex,
   config,
   isPositive as _isPositive,
@@ -112,8 +109,8 @@ import {
   isZero as _isZero,
   factory_fix as _factoryFix,
 } from '@danielsimonjr/mathts-functions';
-import { instanceSymbols } from './instance-symbols.js';
 import { inheritMatrixDatatype, promoteToCompatMatrix } from './compat-matrix-model.js';
+import { compatGcd, compatInvmod, compatLcm } from './compat-number-theory.js';
 import {
   shouldUnionSparsePatterns,
   unionSparseForAdd,
@@ -1005,29 +1002,11 @@ export const max: TypedFunction = _max;
 // Number Theory Shims
 // =============================================================================
 
-const _compatGcd = withTypedSurface((...args: unknown[]): unknown => {
-  try {
-    return compatDecimalResult((factory_gcd as (...a: unknown[]) => unknown)(...args));
-  } catch (err) {
-    if (err instanceof Error && err.message === 'gcd() supports only 1d matrices!') {
-      const ArgsError = instanceSymbols.ArgumentsError as unknown as new (fn: string) => Error;
-      throw new ArgsError('gcd() supports only 1d matrices!');
-    }
-    throw err;
-  }
-}, factory_gcd);
-
-/**
- * Instance `gcd` (mathjs factory, Fraction results promoted). The public
- * `gcd` export stays an alias of the functions implementation so it is not a
- * second definition of `gcd`.
- */
-function compatInstanceGcd(...args: unknown[]): unknown {
-  return _compatGcd(...args);
-}
-
-export const gcd: TypedFunction = _gcd;
-export const lcm: TypedFunction = _lcm;
+// `gcd`, `lcm` and `invmod` dispatch as mathjs 15.3.0 does (bigint to number first, no
+// Fraction with BigNumber); the instance members and the named exports are the same functions.
+export const gcd: TypedFunction = compatGcd;
+export const lcm: TypedFunction = compatLcm;
+export const invmod: TypedFunction = compatInvmod;
 
 // =============================================================================
 // Rounding Shims
@@ -1257,9 +1236,10 @@ const _shims = {
   min,
   max,
 
-  // Number theory — instance `gcd` is the mathjs factory; the export `gcd` is the alias.
-  gcd: compatInstanceGcd,
+  // Number theory
+  gcd,
   lcm,
+  invmod,
 
   // Rounding
   round,

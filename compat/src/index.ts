@@ -1239,8 +1239,10 @@ export function create(
     },
 
     // Number theory
-    gcd: shims.gcd,
-    lcm: shims.lcm,
+    // mathjs dispatch (compat-number-theory.ts); foreign oracle scalars convert first.
+    gcd: withConvertedScalars(convertForeignScalar, shims.gcd),
+    lcm: withConvertedScalars(convertForeignScalar, shims.lcm),
+    invmod: withConvertedScalars(convertForeignScalar, shims.invmod),
 
     // Rounding — #1550: mathjs-shaped factories; foreign oracle scalars convert first.
     round: withRoundDigitsGuard(withConvertedScalars(convertForeignScalar, shims.round)),
@@ -1475,7 +1477,7 @@ export function create(
     createUnit: localUnits?.createUnit ?? namedCreateUnit,
     combinations: namedCombinations,
     combinationsWithRep: namedCombinationsWithRep,
-    xgcd: namedXgcd,
+    xgcd: withConvertedScalars(convertForeignScalar, namedXgcd),
     mod: (...args: unknown[]) =>
       compatDecimalResult(
         (mathFunctions.factory_mod as (...a: unknown[]) => unknown)(...args),

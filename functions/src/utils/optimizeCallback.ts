@@ -226,12 +226,12 @@ function _createCallbackError(
     }
 
     throw new TypeError(
-      `AnyFunction ${mappingFnName} cannot apply callback arguments ` +
+      `Function ${mappingFnName} cannot apply callback arguments ` +
         `${callbackName}(${argsDesc.join(', ')}) at index ${JSON.stringify(args[1])}`
     );
   } else {
     throw new TypeError(
-      `AnyFunction ${mappingFnName} cannot apply callback arguments ` +
+      `Function ${mappingFnName} cannot apply callback arguments ` +
         `to function ${callbackName}: ${err.message}`
     );
   }
