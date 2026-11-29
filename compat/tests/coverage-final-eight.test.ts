@@ -57,6 +57,16 @@ describe('final eight lines — index compare, G02 count/variance/reduce', () =>
     expect(variance(cm, 'biased')).toBeDefined();
   });
 
+  it('#1787 arithmetic surface smoke (addScalar, norm, log, bitwise)', () => {
+    const math = create(all);
+    expect(math.addScalar(math.fraction(1, 3), math.fraction(1, 6))).toBeDefined();
+    expect(math.norm(math.matrix([3, 4]), 2)).toBe(5);
+    expect(math.log(math.bignumber(2))).toBeDefined();
+    expect(math.evaluate('bitXor(5, 1)')).toBeDefined();
+    expect(math.evaluate('bitNot(4)')).toBeDefined();
+    expect(math.unaryPlus(math.fraction(-1, 2))).toBeDefined();
+  });
+
   it('BigNumber unary bind and sparse QR empty-axis shim paths', () => {
     const bn = create(all, { number: 'BigNumber' });
     const logged = bn.log(bn.bignumber(10));
