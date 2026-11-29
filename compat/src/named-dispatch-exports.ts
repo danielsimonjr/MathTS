@@ -1,0 +1,146 @@
+/**
+ * The named arithmetic and bitwise exports of the compat root (#1787, #1848).
+ *
+ * In mathjs 15.3.0 a named export such as `import { mod } from 'mathjs'` is the function
+ * of the default instance. The compat instance builds these 45 functions from the mathjs
+ * factories (`mathjs-dispatch-bundle.ts`), so every operand combination takes the mathjs
+ * signature. The named exports used to be the native functions or the earlier compat
+ * shims, which dispatch differently (`mod(8, fraction(3))` threw, `mod(true,
+ * bignumber(3))` returned a number). Each export here forwards its call and its typed
+ * surface (`signatures`, `name`, ...) to the function of the default compat instance,
+ * which is created on first use.
+ *
+ * The declared type of each export is the type of the function it replaces, so the
+ * published declarations do not change. Each export is an alias of a forwarding constant:
+ * it delegates to the instance function and defines no implementation of its own.
+ *
+ * @packageDocumentation
+ */
+
+import { defaultInstanceMember } from './named-instance-exports.js';
+
+type AnyFunction = (this: unknown, ...args: unknown[]) => unknown;
+
+/**
+ * A function that forwards to the member `name` of the default compat instance.
+ *
+ * The member is read on every call: the default instance is created lazily, and a call
+ * before the module graph has finished loading must not cache a missing member.
+ *
+ * @param name - The function name.
+ * @returns The forwarding function, a proxy whose properties are those of the member.
+ */
+function forward<T>(name: string): T {
+  const member = (): AnyFunction => defaultInstanceMember(name) as AnyFunction;
+  const target = {
+    [name](this: unknown, ...args: unknown[]): unknown {
+      return Reflect.apply(member(), this, args);
+    },
+  }[name];
+  const proxy: unknown = new Proxy(target, {
+    get: (fn, key) => (key === 'prototype' ? Reflect.get(fn, key) : Reflect.get(member(), key)),
+    has: (_fn, key) => Reflect.has(member(), key),
+  });
+  return proxy as T;
+}
+
+type Shims = typeof import('./shims.js');
+type Reexports = typeof import('./function-reexports.js');
+type NamedInstance = typeof import('./named-instance-exports.js');
+
+const forwardedAdd: Shims['add'] = /* #__PURE__ */ forward('add');
+const forwardedSubtract: Shims['subtract'] = /* #__PURE__ */ forward('subtract');
+const forwardedMultiply: Shims['multiply'] = /* #__PURE__ */ forward('multiply');
+const forwardedDivide: Shims['divide'] = /* #__PURE__ */ forward('divide');
+const forwardedMod: Reexports['mod'] = /* #__PURE__ */ forward('mod');
+const forwardedPow: Shims['pow'] = /* #__PURE__ */ forward('pow');
+const forwardedSqrt: Shims['sqrt'] = /* #__PURE__ */ forward('sqrt');
+const forwardedCbrt: Reexports['cbrt'] = /* #__PURE__ */ forward('cbrt');
+const forwardedNthRoot: Reexports['nthRoot'] = /* #__PURE__ */ forward('nthRoot');
+const forwardedExp: Shims['exp'] = /* #__PURE__ */ forward('exp');
+const forwardedExpm1: Reexports['expm1'] = /* #__PURE__ */ forward('expm1');
+const forwardedLog: Shims['log'] = /* #__PURE__ */ forward('log');
+const forwardedLog2: Reexports['log2'] = /* #__PURE__ */ forward('log2');
+const forwardedLog10: Reexports['log10'] = /* #__PURE__ */ forward('log10');
+const forwardedLog1p: Reexports['log1p'] = /* #__PURE__ */ forward('log1p');
+const forwardedAbs: Shims['abs'] = /* #__PURE__ */ forward('abs');
+const forwardedSign: Reexports['sign'] = /* #__PURE__ */ forward('sign');
+const forwardedSquare: Reexports['square'] = /* #__PURE__ */ forward('square');
+const forwardedCube: Reexports['cube'] = /* #__PURE__ */ forward('cube');
+const forwardedUnaryMinus: Reexports['unaryMinus'] = /* #__PURE__ */ forward('unaryMinus');
+const forwardedUnaryPlus: Reexports['unaryPlus'] = /* #__PURE__ */ forward('unaryPlus');
+const forwardedCeil: Shims['ceil'] = /* #__PURE__ */ forward('ceil');
+const forwardedFloor: Shims['floor'] = /* #__PURE__ */ forward('floor');
+const forwardedFix: Shims['fix'] = /* #__PURE__ */ forward('fix');
+const forwardedRound: Shims['round'] = /* #__PURE__ */ forward('round');
+const forwardedGcd: Shims['gcd'] = /* #__PURE__ */ forward('gcd');
+const forwardedLcm: Shims['lcm'] = /* #__PURE__ */ forward('lcm');
+const forwardedXgcd: NamedInstance['xgcd'] = /* #__PURE__ */ forward('xgcd');
+const forwardedInvmod: Shims['invmod'] = /* #__PURE__ */ forward('invmod');
+const forwardedHypot: Reexports['hypot'] = /* #__PURE__ */ forward('hypot');
+const forwardedNorm: Reexports['norm'] = /* #__PURE__ */ forward('norm');
+const forwardedDotMultiply: Reexports['dotMultiply'] = /* #__PURE__ */ forward('dotMultiply');
+const forwardedDotDivide: Reexports['dotDivide'] = /* #__PURE__ */ forward('dotDivide');
+const forwardedDotPow: Reexports['dotPow'] = /* #__PURE__ */ forward('dotPow');
+const forwardedAddScalar: Reexports['addScalar'] = /* #__PURE__ */ forward('addScalar');
+const forwardedSubtractScalar: Reexports['subtractScalar'] =
+  /* #__PURE__ */ forward('subtractScalar');
+const forwardedMultiplyScalar: Reexports['multiplyScalar'] =
+  /* #__PURE__ */ forward('multiplyScalar');
+const forwardedDivideScalar: Reexports['divideScalar'] = /* #__PURE__ */ forward('divideScalar');
+const forwardedBitAnd: Reexports['bitAnd'] = /* #__PURE__ */ forward('bitAnd');
+const forwardedBitOr: Reexports['bitOr'] = /* #__PURE__ */ forward('bitOr');
+const forwardedBitXor: Reexports['bitXor'] = /* #__PURE__ */ forward('bitXor');
+const forwardedBitNot: Reexports['bitNot'] = /* #__PURE__ */ forward('bitNot');
+const forwardedLeftShift: Reexports['leftShift'] = /* #__PURE__ */ forward('leftShift');
+const forwardedRightArithShift: Reexports['rightArithShift'] =
+  /* #__PURE__ */ forward('rightArithShift');
+const forwardedRightLogShift: Reexports['rightLogShift'] = /* #__PURE__ */ forward('rightLogShift');
+
+export {
+  forwardedAdd as add,
+  forwardedSubtract as subtract,
+  forwardedMultiply as multiply,
+  forwardedDivide as divide,
+  forwardedMod as mod,
+  forwardedPow as pow,
+  forwardedSqrt as sqrt,
+  forwardedCbrt as cbrt,
+  forwardedNthRoot as nthRoot,
+  forwardedExp as exp,
+  forwardedExpm1 as expm1,
+  forwardedLog as log,
+  forwardedLog2 as log2,
+  forwardedLog10 as log10,
+  forwardedLog1p as log1p,
+  forwardedAbs as abs,
+  forwardedSign as sign,
+  forwardedSquare as square,
+  forwardedCube as cube,
+  forwardedUnaryMinus as unaryMinus,
+  forwardedUnaryPlus as unaryPlus,
+  forwardedCeil as ceil,
+  forwardedFloor as floor,
+  forwardedFix as fix,
+  forwardedRound as round,
+  forwardedGcd as gcd,
+  forwardedLcm as lcm,
+  forwardedXgcd as xgcd,
+  forwardedInvmod as invmod,
+  forwardedHypot as hypot,
+  forwardedNorm as norm,
+  forwardedDotMultiply as dotMultiply,
+  forwardedDotDivide as dotDivide,
+  forwardedDotPow as dotPow,
+  forwardedAddScalar as addScalar,
+  forwardedSubtractScalar as subtractScalar,
+  forwardedMultiplyScalar as multiplyScalar,
+  forwardedDivideScalar as divideScalar,
+  forwardedBitAnd as bitAnd,
+  forwardedBitOr as bitOr,
+  forwardedBitXor as bitXor,
+  forwardedBitNot as bitNot,
+  forwardedLeftShift as leftShift,
+  forwardedRightArithShift as rightArithShift,
+  forwardedRightLogShift as rightLogShift,
+};

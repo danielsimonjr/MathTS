@@ -111,6 +111,11 @@ export function isMathjsIdentifierValue(value: unknown): boolean {
   }
 }
 
+/** Whether a value is a compat `Chain`, a type that mathjs registers and MathTS does not. */
+function isChainValue(value: unknown): boolean {
+  return typeof value === 'object' && value !== null && Reflect.get(value, 'isChain') === true;
+}
+
 /** One type of a parameter, as the dispatcher records it. */
 interface DispatchType {
   name: string;
@@ -443,6 +448,27 @@ function signaturesOf(fn: unknown): DispatchSignature[] | undefined {
   return Array.isArray(signatures) ? signatures : undefined;
 }
 
+/** What the typed-error boundary knows of the function beyond the function itself. */
+export interface TypedErrorBoundaryOptions {
+  /** The public name of the function. */
+  name?: string;
+  /** The function of a name built from the mathjs factory (its signature table). */
+  mathjsTable?: (name: string) => unknown;
+}
+
+/** The signatures of the mathjs-factory function `name`; none when it cannot be built. */
+function signaturesOfTable(
+  table: ((name: string) => unknown) | undefined,
+  name: string
+): DispatchSignature[] | undefined {
+  if (!table) return undefined;
+  try {
+    return signaturesOf(table(name));
+  } catch {
+    return undefined;
+  }
+}
+
 /**
  * The `expected` list of typed-function 4.2.1 for a failure at `index`: the types
  * that the signatures still matching the earlier arguments accept there, in the
@@ -482,6 +508,13 @@ function mathjsActual(actual: readonly string[], identifier: boolean): string[] 
   if (identifier) names.push('identifier');
   return names.sort((a, b) => (TYPE_INDEX.get(a) ?? 0) - (TYPE_INDEX.get(b) ?? 0));
 }
+
+/**
+ * The functions whose dispatch-style error mathjs 15.3.0 writes by hand instead of
+ * typed-function (`compareText` in `utils/string.js`, also reached from `equalText`,
+ * `sort` and `compareNatural`): the error has no `data` and names the `typeOf` type.
+ */
+const HANDWRITTEN_ERRORS: ReadonlySet<string> = new Set(['compareText']);
 
 const WRONG_TYPE_MESSAGE =
   /^Unexpected type of argument in function (\w+) \(expected: (.+), actual: ([^,]+), index: (\d+)\)$/;
@@ -543,19 +576,29 @@ function dataFromMessage(message: string): MathjsTypedErrorData | undefined {
  * @param fn - The function that was called.
  * @param args - The arguments of the call.
  * @param resolve - Finds a function of the surface by name, for a nested error.
+ * @param options - `name`: the public name of `fn`, when an adapter gave the function
+ *   another one. `mathjsTable`: finds the function of a name built from the mathjs factory,
+ *   whose signature table is the one of mathjs; its signatures, when it has them, order
+ *   the `expected:` list, since the native table can list the same types in another order.
  * @returns `error`, or a `TypeError` with the mathjs message and data.
  */
 export function toMathjsTypedError(
   error: unknown,
   fn: unknown,
   args: ArrayLike<unknown>,
-  resolve: (name: string) => unknown
+  resolve: (name: string) => unknown,
+  options: TypedErrorBoundaryOptions = {}
 ): unknown {
+  const { mathjsTable } = options;
   if (!(error instanceof TypeError)) return error;
   const carried = (error as { data?: MathjsTypedErrorData }).data;
   const written = dataFromMessage(error.message);
   let data = carried !== null && typeof carried === 'object' ? carried : written;
   if (!data) return error;
+  // mathjs writes this message by hand: no `data`, and `typeOf` as the actual type.
+  if (data === written && typeof written.fn === 'string' && HANDWRITTEN_ERRORS.has(written.fn)) {
+    return error;
+  }
   // An adapter that changed the `actual:` label of the message kept the data of the
   // native error; the message is what it corrected.
   if (
@@ -577,8 +620,9 @@ export function toMathjsTypedError(
   if (typeof name !== 'string' || typeof index !== 'number' || !Array.isArray(data.expected)) {
     return error;
   }
-  const own = typeof fn === 'function' && fn.name === name && index <= args.length;
-  const signatures = signaturesOf(own ? fn : resolve(name));
+  const own =
+    typeof fn === 'function' && (fn.name === name || options.name === name) && index <= args.length;
+  const signatures = signaturesOfTable(mathjsTable, name) ?? signaturesOf(own ? fn : resolve(name));
 
   let expected = data.expected;
   if (signatures && (own || index === 0)) {
@@ -595,7 +639,11 @@ export function toMathjsTypedError(
     const identifier =
       data.actual.includes('identifier') ||
       (own ? isMathjsIdentifierValue(args[index]) : onlyNullish);
-    const actual = mathjsActual(data.actual, identifier);
+    // The native typed universe has no `Chain` type; mathjs reports one as `Chain`.
+    const actual = mathjsActual(
+      own && isChainValue(args[index]) ? ['Chain'] : data.actual,
+      identifier
+    );
     message = `Unexpected type of argument in function ${name} (expected: ${expected.join(' or ')}, actual: ${actual.join(' | ')}, index: ${index})`;
     next = { category: 'wrongType', fn: name, index, actual, expected };
   } else {

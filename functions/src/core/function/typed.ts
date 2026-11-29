@@ -142,6 +142,8 @@ export interface TypedFunction {
   addTypes: (types: TypeDefinition[]) => void;
   addConversions: (conversions: TypeConversion[]) => void;
   addConversion: (conversion: TypeConversion) => void;
+  /** Remove a conversion; `conversion.convert` must be the registered function. */
+  removeConversion: (conversion: TypeConversion) => void;
   clear: () => void;
   onMismatch: (name: string, args: unknown[], signatures: TypedSignatures) => unknown;
   createError: (name: string, args: unknown[], signatures: TypedSignatures) => Error;
@@ -218,6 +220,25 @@ export type TypeDefinition = {
 };
 
 const dependencies = ['?BigNumber', '?Complex', '?DenseMatrix', '?Fraction'];
+
+/**
+ * The one conversion of {@link createTyped} that mathjs 15.3.0 does not have. mathjs has no
+ * implicit Fraction to number conversion, so a function with no Fraction signature rejects a
+ * Fraction there. A caller that needs the mathjs dispatch removes it with
+ * `typed.removeConversion(fractionToNumberConversion)`.
+ */
+export const fractionToNumberConversion: {
+  from: string;
+  to: string;
+  convert: (x: unknown) => number;
+} = {
+  from: 'Fraction',
+  to: 'number',
+  convert: function (x: unknown): number {
+    const frac = x as { valueOf: () => number };
+    return frac.valueOf();
+  },
+};
 
 /**
  * Factory function for creating a new typed instance
@@ -411,14 +432,7 @@ export const createTyped = /* #__PURE__ */ factory(
           return f;
         },
       },
-      {
-        from: 'Fraction',
-        to: 'number',
-        convert: function (x: unknown) {
-          const frac = x as { valueOf: () => number };
-          return frac.valueOf();
-        },
-      },
+      fractionToNumberConversion,
       {
         from: 'string',
         to: 'number',

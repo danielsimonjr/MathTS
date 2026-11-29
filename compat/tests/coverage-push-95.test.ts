@@ -35,8 +35,13 @@ describe('coverage push — matrix model, sparse, shims, parity (#1785)', () => 
     const fromMatrix = new DenseCtor(math.matrix([[1, 2]]));
     expect(fromMatrix.toArray()).toEqual([[1, 2]]);
     const empty = math.matrix([]);
-    expect(() => (empty as { map: (cb: unknown) => unknown }).map('not-a-fn')).toThrow(
-      /Function map/
+    // mathjs 15.3.0 never calls the callback of an empty matrix, so a value that is not a
+    // function does not throw there (pinned against mathjs in
+    // matrix-map-callback-errors-1785.test.ts); on a matrix with elements it is a TypeError.
+    const mappedEmpty = (empty as { map: (cb: unknown) => { toArray(): unknown } }).map('not-a-fn');
+    expect(mappedEmpty.toArray()).toEqual([]);
+    expect(() => (math.matrix([1]) as { map: (cb: unknown) => unknown }).map('not-a-fn')).toThrow(
+      /^fastCallbackFn is not a function$/
     );
     for (const _ of empty as unknown as Iterable<unknown>) {
       void _;

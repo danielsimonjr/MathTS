@@ -1,0 +1,104 @@
+#!/usr/bin/env node
+/**
+ * Run a pinned mathjs v15.3.0 mocha file list against the built compat (`dist/index.js`).
+ *
+ * Usage:
+ *   MATHJS_SOURCE_ROOT=/path/to/mathjs-15.3.0 \
+ *     node compat/scripts/run-mathjs-unit-oracle.mjs matrix|unit1784|arithmetic1787
+ *
+ * `MATHJS_SOURCE_ROOT` is a checkout of the mathjs sources at tag `v15.3.0` (`src/`, `test/`,
+ * `tools/`) with its dependencies and mocha installed. The npm package of mathjs does not
+ * contain the tests. `MATHTS_COMPAT_DIST` defaults to `compat/dist/index.js` of this repo.
+ *
+ * The loader redirects every mathjs `src/` import of the tests to compat and refuses any
+ * other one, so no mathjs code stands in for compat (see `mathjs-unit-oracle-loader.mjs`).
+ *
+ * Exit code 0 only when mocha passed AND its tally equals the `expected` tally of the
+ * manifest. A run that prints no tally (a crash before the first test) fails.
+ */
+
+import { spawnSync } from 'node:child_process';
+import { existsSync, readFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const here = dirname(fileURLToPath(import.meta.url));
+
+const MANIFESTS = {
+  matrix: 'mathjs-matrix-oracle-files.json',
+  unit1784: 'mathjs-unit-oracle-1784-files.json',
+  arithmetic1787: 'mathjs-arithmetic-oracle-1787-files.json',
+};
+
+const suite = process.argv[2];
+if (!Object.hasOwn(MANIFESTS, suite)) {
+  console.error('Usage: node run-mathjs-unit-oracle.mjs <matrix|unit1784|arithmetic1787>');
+  process.exit(2);
+}
+
+const manifest = JSON.parse(readFileSync(join(here, MANIFESTS[suite]), 'utf8'));
+
+const compatDist = resolve(process.env.MATHTS_COMPAT_DIST ?? join(here, '../dist/index.js'));
+if (!existsSync(compatDist)) {
+  console.error(`[oracle ${suite}] compat dist not found: ${compatDist} (run the compat build)`);
+  process.exit(2);
+}
+
+const mathjsRoot = process.env.MATHJS_SOURCE_ROOT;
+if (!mathjsRoot) {
+  console.error(
+    `[oracle ${suite}] MATHJS_SOURCE_ROOT must point at a mathjs v15.3.0 source checkout`
+  );
+  process.exit(2);
+}
+const mocha = join(mathjsRoot, 'node_modules/mocha/bin/mocha.js');
+const mathjsPackage = join(mathjsRoot, 'package.json');
+if (!existsSync(mathjsPackage) || !existsSync(mocha)) {
+  console.error(
+    `[oracle ${suite}] ${mathjsRoot} is not a mathjs checkout with mocha installed ` +
+      '(package.json or node_modules/mocha is missing)'
+  );
+  process.exit(2);
+}
+const mathjsVersion = JSON.parse(readFileSync(mathjsPackage, 'utf8')).version;
+if (mathjsVersion !== manifest.mathjsVersion) {
+  console.error(
+    `[oracle ${suite}] ${mathjsRoot} is mathjs ${mathjsVersion}; the manifest pins ` +
+      `${manifest.mathjsVersion}`
+  );
+  process.exit(2);
+}
+
+const result = spawnSync(
+  process.execPath,
+  ['--import', join(here, 'mathjs-unit-oracle-register.mjs'), mocha, ...manifest.files],
+  {
+    cwd: mathjsRoot,
+    env: { ...process.env, MATHTS_COMPAT_DIST: compatDist, MATHJS_SOURCE_ROOT: mathjsRoot },
+    encoding: 'utf8',
+    maxBuffer: 20 * 1024 * 1024,
+  }
+);
+
+process.stdout.write(result.stdout ?? '');
+process.stderr.write(result.stderr ?? '');
+
+const out = `${result.stdout ?? ''}\n${result.stderr ?? ''}`;
+const passing = out.match(/(\d+) passing/)?.[1];
+const got = {
+  passing: passing === undefined ? NaN : Number(passing),
+  pending: Number(out.match(/(\d+) pending/)?.[1] ?? 0),
+  failing: Number(out.match(/(\d+) failing/)?.[1] ?? 0),
+};
+
+const exp = manifest.expected;
+let ok = result.status === 0;
+if (got.passing !== exp.passing || got.pending !== exp.pending || got.failing !== exp.failing) {
+  ok = false;
+  console.error(
+    `[oracle ${suite}] tally mismatch: got ${got.passing}/${got.pending}/${got.failing}, ` +
+      `expected ${exp.passing}/${exp.pending}/${exp.failing} (passing/pending/failing)`
+  );
+}
+
+process.exit(ok ? 0 : 1);

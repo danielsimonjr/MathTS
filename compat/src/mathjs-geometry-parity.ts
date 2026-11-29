@@ -12,7 +12,7 @@
  */
 
 import { isBigNumber } from '@danielsimonjr/mathts-core';
-import { isMathjsIdentifierValue } from './mathjs-typed-errors.js';
+import { isMathjsIdentifierValue, toMathjsTypedError } from './mathjs-typed-errors.js';
 import * as mathFunctions from '@danielsimonjr/mathts-functions';
 import { defaultInstanceMember, moduleDefaults } from './named-instance-exports.js';
 
@@ -25,98 +25,33 @@ type AnyFunction = (...args: unknown[]) => unknown;
 
 // mathjs registers an `identifier` type whose test applies to the string form of ANY
 // value, so it reports `identifier | string` for `'abc'`, `identifier | null` for `null`
-// and `identifier | number` for `NaN`. The test lives with the typed-error boundary
-// (#1787), which every compat function shares.
+// and `identifier | number` for `NaN`. The test and the relabelling live with the typed-error
+// boundary (#1787), which every compat function shares.
 export { isMathjsIdentifierValue };
-
-/** Type names of the native typed universe that mathjs 15.3.0 does not have. */
-const NATIVE_ONLY_TYPE_NAMES = new Set(['BigInt', 'Function']);
-
-/** The mathjs types that are registered before `identifier`; it follows them in a label. */
-const TYPES_BEFORE_IDENTIFIER = new Set([
-  'number',
-  'Complex',
-  'BigNumber',
-  'bigint',
-  'Fraction',
-  'Unit',
-]);
-
-/**
- * The `actual:` label of mathjs 15.3.0 for a native label such as `bigint | BigInt`.
- * mathjs joins the names of every type that matches, in registration order.
- */
-function mathjsActualLabel(actual: string, isIdentifier: boolean): string {
-  const parts = actual.split(' | ');
-  const names = parts.filter((part) => !NATIVE_ONLY_TYPE_NAMES.has(part) && part !== 'identifier');
-  // A scalar function of the mathjs dispatch bundle (#1787) already names the identifier type.
-  if (isIdentifier || parts.includes('identifier')) {
-    let at = 0;
-    while (at < names.length && TYPES_BEFORE_IDENTIFIER.has(names[at])) at++;
-    names.splice(at, 0, 'identifier');
-  }
-  return names.join(' | ');
-}
-
-function isChainValue(value: unknown): boolean {
-  return typeof value === 'object' && value !== null && Reflect.get(value, 'isChain') === true;
-}
 
 /** mathjs 15.3.0 default `relTol`, for a config object that leaves it out. */
 const DEFAULT_REL_TOL = 1e-12;
 
-const WRONG_TYPE_MESSAGE =
-  /^(Unexpected type of argument in function (\w+) \(expected: .*, actual: )([^,]+)(, index: (\d+)\))$/;
-
 /**
- * Give a typed-function "wrong type" message the `actual:` label of mathjs 15.3.0.
+ * Wrap a typed function so that its dispatch errors are the errors of mathjs 15.3.0: the
+ * typed-error boundary of every compat function (`toMathjsTypedError`) gives them the mathjs
+ * type lists. The named exports do not pass through the instance wrapper, so the geometry
+ * functions apply the boundary themselves. The wrapper keeps the typed surface (`name`,
+ * `signatures`, `toString`, ...).
  *
- * For an error of the function itself the argument at the reported index decides.
- * An error of a nested scalar function (`subtractScalar`, ...) carries no value, so
- * only `undefined` and `null` are relabelled: both are always identifiers.
- *
- * @param name - The public function whose call failed.
- * @param args - The arguments of that call.
- * @param err - The error that the call threw.
- * @returns `err`, or a `TypeError` with the mathjs message and the same `data`.
+ * @param fn - The typed function.
+ * @param resolve - Finds a function by name, for an error of a nested function.
  */
-export function withMathjsActualLabel(
-  name: string,
-  args: readonly unknown[],
-  err: unknown
-): unknown {
-  if (!(err instanceof TypeError)) return err;
-  const match = WRONG_TYPE_MESSAGE.exec(err.message);
-  if (!match) return err;
-  const [, head, fnName, actual, tail, index] = match;
-  let label: string;
-  if (fnName === name) {
-    const value = args[Number(index)];
-    // The native typed universe has no `Chain` type and reports `any` for one.
-    label = isChainValue(value)
-      ? 'Chain'
-      : mathjsActualLabel(actual, isMathjsIdentifierValue(value));
-  } else {
-    label = mathjsActualLabel(actual, actual === 'undefined' || actual === 'null');
-  }
-  if (label === actual) return err;
-  const relabelled = new TypeError(`${head}${label}${tail}`);
-  const data: unknown = Reflect.get(err, 'data');
-  if (data !== undefined) Reflect.set(relabelled, 'data', data);
-  return relabelled;
-}
-
-/**
- * Wrap a typed function so that its "wrong type" errors carry the mathjs label.
- * The wrapper keeps the typed surface (`name`, `signatures`, `toString`, ...).
- */
-function withMathjsDispatchErrors(name: string, fn: GeometryTypedFunction): GeometryTypedFunction {
+function withMathjsDispatchErrors(
+  fn: GeometryTypedFunction,
+  resolve: (name: string) => unknown
+): GeometryTypedFunction {
   const call: AnyFunction = fn;
   const wrapped = function (this: unknown, ...args: unknown[]): unknown {
     try {
       return call.apply(this, args);
     } catch (err) {
-      throw withMathjsActualLabel(name, args, err);
+      throw toMathjsTypedError(err, fn, args, resolve);
     }
   };
   for (const key of Reflect.ownKeys(fn)) {
@@ -869,17 +804,6 @@ export function createCompatGeometry(options: CompatGeometryOptions): CompatGeom
   };
 
   const typed = mathFunctions.factory_compatBridge.createCompatTyped();
-  const scalarSubtract = binary('subtract');
-  /**
-   * mathjs `subtract` on two arrays of one length is `subtract` per element. The compat
-   * `subtract` gives a Fraction for a bigint minus a number inside an array and rejects
-   * an array of mathjs Fractions, while its scalar form follows mathjs for both.
-   */
-  const subtract: Binary = (a, b) =>
-    Array.isArray(a) && Array.isArray(b) && a.length === b.length
-      ? a.map((entry: unknown, i) => subtract(entry, b[i]))
-      : scalarSubtract(a, b);
-
   const distance = createCompatDistance({
     typed,
     addScalar: binary('addScalar'),
@@ -898,7 +822,7 @@ export function createCompatGeometry(options: CompatGeometryOptions): CompatGeom
     matrix: unary('matrix'),
     multiplyScalar: binary('multiplyScalar'),
     divideScalar: binary('divideScalar'),
-    subtract,
+    subtract: binary('subtract'),
     smaller: tolerant('smaller', mathFunctions.factory_smaller),
     equalScalar: tolerant('equalScalar', mathFunctions.factory_equal),
     flatten: unary('flatten'),
@@ -906,8 +830,8 @@ export function createCompatGeometry(options: CompatGeometryOptions): CompatGeom
     isNumeric: unary('isNumeric'),
   });
   return {
-    distance: withMathjsDispatchErrors('distance', distance),
-    intersect: withMathjsDispatchErrors('intersect', intersect),
+    distance: withMathjsDispatchErrors(distance, scope),
+    intersect: withMathjsDispatchErrors(intersect, scope),
   };
 }
 

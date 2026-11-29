@@ -9,7 +9,9 @@
  * of the error.
  */
 import { describe, it, expect } from 'vitest';
+import * as mathjsNamed from 'mathjs';
 import { create as createMathjs, all as mathjsAll } from 'mathjs';
+import * as compatNamed from '../../src/index.js';
 import { create, all } from '../../src/index.js';
 import {
   OPERANDS,
@@ -81,6 +83,57 @@ describe('#1787 arithmetic and bitwise dispatch sweep against mathjs 15.3.0', ()
     },
     240_000
   );
+});
+
+describe('#1787 named exports against the named exports of mathjs 15.3.0', () => {
+  /**
+   * The named functions of mathjs are the functions of its default instance. The 45 named
+   * compat functions are the functions of the default compat instance; the operands come
+   * from the default instance of each library, so the sweep tests the functions.
+   */
+  it('every named arithmetic and bitwise function matches on every case', () => {
+    const named = compatNamed as unknown as Record<string, unknown>;
+    const instance = compatNamed.default as unknown as Record<string, unknown>;
+    const functions = new Set(SWEEP_FUNCTIONS);
+    const compat = new Proxy(instance, {
+      get: (target, key) =>
+        typeof key === 'string' && functions.has(key) ? named[key] : Reflect.get(target, key),
+    }) as unknown as SweepLib;
+    const config: SweepConfig = { number: 'number', predictable: false };
+    const { total, mismatches } = runSweep(config, mathjsNamed as unknown as SweepLib, compat);
+    expect(total).toBe(CASES_PER_CONFIG);
+    expect(mismatches.map(call).sort()).toEqual([...ARGUMENTS_ERROR_SHAPE].sort());
+  }, 120_000);
+
+  it('the named functions keep their name and typed surface', () => {
+    const named = compatNamed as unknown as Record<string, { name: string; signatures: object }>;
+    const mj = mathjsNamed as unknown as Record<string, { signatures: object }>;
+    for (const name of SWEEP_FUNCTIONS) {
+      expect(named[name].name).toBe(name);
+      expect(Object.keys(named[name].signatures)).toEqual(Object.keys(mj[name].signatures));
+    }
+  });
+});
+
+describe('#1848 rows 1 and 2: mod with a Fraction and with a boolean', () => {
+  const cases: [string, (L: SweepLib) => unknown[]][] = [
+    ['mod(8, fraction(3))', (L) => [8, L.fraction(3)]],
+    ['mod(true, bignumber(3))', (L) => [true, L.bignumber(3)]],
+  ];
+  it.each(cases)('%s matches on a create(all) instance and on the named export', (_, args) => {
+    expectSame('instance', 'mod', args);
+    const sweepCase = (L: SweepLib): SweepCase => ({
+      fn: 'mod',
+      operands: args(L).map((value) => ({ type: '', label: '', make: () => value })),
+    });
+    const named = compatNamed as unknown as SweepLib;
+    expect(describeOutcome(named, sweepCase(named))).toBe(
+      describeOutcome(
+        mathjsNamed as unknown as SweepLib,
+        sweepCase(mathjsNamed as unknown as SweepLib)
+      )
+    );
+  });
 });
 
 describe('#1787 signature tables', () => {
@@ -216,6 +269,40 @@ describe('#1787 typed errors of the functions outside the sweep', () => {
     expectSame('cross', 'cross', () => ['a', 'b']);
     expectSame('sin', 'sin', () => [null]);
     expectSame('gamma', 'gamma', () => [null]);
+  });
+
+  it('a function with an adapter of another name reports identifier too', () => {
+    expectSame("diag('a')", 'diag', () => ['a']);
+    expectSame("map('a')", 'map', () => ['a']);
+    expectSame('matrixFromFunction(true)', 'matrixFromFunction', () => [true]);
+  });
+
+  it('a number argument on the fast path gets the mathjs labels', () => {
+    expectSame('column(NaN)', 'column', () => [NaN]);
+    expectSame('cross(NaN)', 'cross', () => [NaN]);
+    expectSame('flatten(NaN)', 'flatten', () => [NaN]);
+  });
+
+  it('compareText keeps the error that mathjs writes by hand: no data, the typeOf type', () => {
+    expectSame('compareText(null, null)', 'compareText', () => [null, null]);
+    expectSame("equalText(1, 'a')", 'equalText', () => [1, 'a']);
+    // The map callback error of mathjs names the nested compareText error (map.test.js).
+    expectSame('map with equalText', 'map', (L) => [[1], L.equalText]);
+  });
+
+  it('a Chain argument is reported as Chain', () => {
+    expectSame('sin(chain)', 'sin', (L) => [(L.chain as (value: unknown) => unknown)(3)]);
+  });
+
+  it('the expected list follows the mathjs signature table of the function', () => {
+    expectSame('arg(null)', 'arg', () => [null]);
+    expectSame('and(true)', 'and', () => [true]);
+    expectSame('and(1, null)', 'and', () => [1, null]);
+    expectSame('bernoulli(null)', 'bernoulli', () => [null]);
+    expectSame('atan2(1, null)', 'atan2', () => [1, null]);
+    expectSame('concat(1, null)', 'concat', () => [1, null]);
+    expectSame('combinations(1, null)', 'combinations', () => [1, null]);
+    expectSame('bin(1, null)', 'bin', () => [1, null]);
   });
 
   it('the expected types of a scalar function come in the mathjs order', () => {

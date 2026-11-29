@@ -17,71 +17,93 @@ export type InstanceBigNumberCtor = typeof CompatBigNumber & {
 /** Build a BigNumber class scoped to one compat instance config overlay. */
 type RunWithConfigOverlay = Parameters<typeof runWithConfig>[0];
 
+/** Depth of instance BigNumber method calls that already run inside their instance config. */
+let scopedMethodDepth = 0;
+
 /** Symbol storing the owning compat instance's precision getter on its BigNumber class. */
 export const INSTANCE_PRECISION_GETTER = Symbol('compatInstancePrecisionGetter');
 
-/**
- * Symbol storing, on the BigNumber class of an instance, the pair of functions that
- * mark a region in which the config of the instance is already applied.
- */
-export const INSTANCE_CONFIG_SCOPE = Symbol('compatInstanceConfigScope');
-
-/** Marks a region in which the methods of the class do not apply the config again. */
+/** Marks a region in which the methods of an instance BigNumber class do not apply the config. */
 export interface InstanceConfigScope {
   enter(): void;
   exit(): void;
 }
 
-/** Create a BigNumber class bound to one compat instance config. */
+/**
+ * The region of a function that has applied the config of its instance already (the
+ * mathjs dispatch bundle, #1787). Inside it a native decimal calls the methods of an
+ * operand of an instance class without a second application, which would reset the
+ * guard digits of the computation, as a nested method call would.
+ */
+export const instanceConfigScope: InstanceConfigScope = {
+  enter: () => {
+    scopedMethodDepth += 1;
+  },
+  exit: () => {
+    scopedMethodDepth -= 1;
+  },
+};
+
+/**
+ * Create a BigNumber class bound to one compat instance config.
+ *
+ * `BigNumber.precision` follows mathjs 15.3.0 / decimal.js: the getter and
+ * setter are the class's own precision (used by BigNumber trig), independent of
+ * `config().precision` until `config` actually changes precision. The setter
+ * does not write the module-level `NativeBigNumber` config.
+ *
+ * @param getConfig - Active compat instance configuration slice.
+ * @param usesOverlay - Whether method calls must run inside `runWithConfig`.
+ * @param bindPrecisionSync - Receives the function `config()` calls when precision changes.
+ */
 export function createInstanceBigNumberClass(
   getConfig: () => RunWithConfigOverlay,
-  usesOverlay: () => boolean
+  usesOverlay: () => boolean,
+  bindPrecisionSync?: (apply: () => void) => void
 ): InstanceBigNumberCtor {
+  let classPrecision = getConfig().precision ?? 64;
+  bindPrecisionSync?.(() => {
+    classPrecision = getConfig().precision ?? 64;
+  });
   class InstanceBigNumber extends CompatBigNumber {}
   Object.defineProperty(InstanceBigNumber, INSTANCE_PRECISION_GETTER, {
-    value: () => getConfig().precision ?? 64,
+    value: () => classPrecision,
+    enumerable: false,
+    configurable: true,
+  });
+  /** mathjs `BigNumber.precision` on the per-instance class (#1789). */
+  Object.defineProperty(InstanceBigNumber, 'precision', {
+    get(): number {
+      return classPrecision;
+    },
+    set(value: number) {
+      classPrecision = value;
+    },
     enumerable: false,
     configurable: true,
   });
 
-  // A method of the native class raises the precision for its guard digits and then
-  // calls other methods on its operands. Only the outermost call applies the config of
-  // the instance: a nested call that applied it again would reset the precision, and the
-  // result would lose its last digits (`ln` of 2.5 at 64 digits, #1787).
-  let scopedDepth = 0;
   const installScopedMethod = (name: string, method: (...args: unknown[]) => unknown) => {
     Object.defineProperty(InstanceBigNumber.prototype, name, {
       value(this: InstanceBigNumber, ...args: unknown[]) {
         const run = () => Reflect.apply(method, this, args);
-        if (scopedDepth > 0 || !usesOverlay()) return run();
-        scopedDepth++;
+        // A native method calls other methods of `this` while it holds a raised
+        // working precision (its guard digits). Only the outermost call installs
+        // the instance config: a nested one would reset the precision to the
+        // instance's and round the intermediate values (#1789: `tanh`, `atanh`
+        // and `acos` lost their last digits on every instance with an overlay).
+        if (scopedMethodDepth > 0 || !usesOverlay()) return run();
+        scopedMethodDepth += 1;
         try {
           return runWithConfig(getConfig(), run);
         } finally {
-          scopedDepth--;
+          scopedMethodDepth -= 1;
         }
       },
       writable: true,
       configurable: true,
     });
   };
-
-  // A function that has applied the config of the instance (the mathjs dispatch bundle,
-  // #1787) enters this scope. Its native decimals then call the methods of an operand of
-  // this class without a second application, which would reset their guard digits.
-  const scope: InstanceConfigScope = {
-    enter: () => {
-      scopedDepth++;
-    },
-    exit: () => {
-      scopedDepth--;
-    },
-  };
-  Object.defineProperty(InstanceBigNumber, INSTANCE_CONFIG_SCOPE, {
-    value: scope,
-    enumerable: false,
-    configurable: true,
-  });
 
   for (const name of Object.getOwnPropertyNames(NativeBigNumber.prototype)) {
     if (name === 'constructor') continue;

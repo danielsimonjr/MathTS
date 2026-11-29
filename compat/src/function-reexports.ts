@@ -73,7 +73,6 @@ export {
   hypot,
   ifft,
   index,
-  invmod,
   isBounded,
   isFinite,
   isInteger,

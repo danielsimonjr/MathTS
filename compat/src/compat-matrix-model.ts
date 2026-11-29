@@ -3,7 +3,7 @@
  * `factory_compatBridge` matrix constructors (no native package prototype mutation).
  */
 
-import { isMatrix as coreIsMatrix } from '@danielsimonjr/mathts-core';
+import { isMatrix as coreIsMatrix, mathTyped } from '@danielsimonjr/mathts-core';
 import {
   arraySize,
   clone,
@@ -12,7 +12,7 @@ import {
   validate,
   type NestedArray,
 } from '@danielsimonjr/mathts-core/internal';
-import { config as mathtsConfig } from '@danielsimonjr/mathts-functions';
+import { config as mathtsConfig, typeOf } from '@danielsimonjr/mathts-functions';
 import { isDenseMatrix, isSparseMatrix } from '@danielsimonjr/mathts-matrix';
 import {
   NEW_OPERATOR_MESSAGE,
@@ -309,23 +309,111 @@ function defineEnumerableMatrixFlags(proto: Record<string, unknown>): void {
   }
 }
 
-function wrapDenseMap(
-  nativeMap: (callback: unknown, skipZeros?: unknown, isUnary?: unknown) => MatrixLike
-): (callback: unknown, skipZeros?: unknown, isUnary?: unknown) => MatrixLike {
-  // mathjs 15.3.0 enriches only the error of a typed callback, and the native map does
-  // that; an error of a plain callback (a scalar kernel of a matrix algorithm) passes.
-  return function mapWrapped(
+/** The typed-function statics that the callback handling needs. */
+const callbackTyped = mathTyped as unknown as {
+  isTypedFunction(value: unknown): boolean;
+  resolve(fn: unknown, args: unknown[]): unknown;
+};
+
+/**
+ * The error that mathjs 15.3.0 throws when a typed-function callback of `map` or `forEach`
+ * fails (`_createCallbackError` of its `optimizeCallback`): a `TypeError` that names the
+ * callback. A wrong argument type lists the types of the arguments that were passed; any
+ * other failure keeps the message of the original error.
+ */
+function typedCallbackError(err: unknown, callbackName: string, args: unknown[]): TypeError {
+  const wrongType =
+    err instanceof TypeError &&
+    (err as TypeError & { data?: { category?: string } }).data?.category === 'wrongType';
+  if (!wrongType) {
+    const message = err instanceof Error ? err.message : String(err);
+    return new TypeError(
+      `Function map cannot apply callback arguments to function ${callbackName}: ${message}`
+    );
+  }
+  const describe = (value: unknown): string => String(typeOf(value));
+  const parts = [`value: ${describe(args[0])}`];
+  if (args.length >= 2) parts.push(`index: ${describe(args[1])}`);
+  if (args.length >= 3) parts.push(`array: ${describe(args[2])}`);
+  return new TypeError(
+    `Function map cannot apply callback arguments ${callbackName}(${parts.join(', ')}) at index ${JSON.stringify(args[1])}`
+  );
+}
+
+/**
+ * The callback that mathjs 15.3.0 runs for a typed-function `callback` (its
+ * `optimizeCallback`): the arity is the widest of `(value, index, matrix)`, `(value, index)`
+ * and `(value)` that the typed function resolves for the first element (1 when `isUnary`),
+ * every call passes that many arguments, and a failure is the {@link typedCallbackError}.
+ * As in mathjs, a first element of `undefined` leaves the callback as it is.
+ */
+function typedElementCallback(
+  callback: (...args: unknown[]) => unknown,
+  isUnary: unknown
+): (value: unknown, index: unknown, matrix: unknown) => unknown {
+  let arity: number | undefined;
+  let raw = false;
+  let first = true;
+  return (value: unknown, index: unknown, matrix: unknown): unknown => {
+    const all = [value, index, matrix];
+    if (first) {
+      first = false;
+      if (isUnary) {
+        arity = 1;
+      } else if (value === undefined) {
+        raw = true;
+      } else {
+        arity = [3, 2, 1].find((n) => callbackTyped.resolve(callback, all.slice(0, n)) !== null);
+      }
+    }
+    if (raw) return callback(value, index, matrix);
+    const args = arity === undefined ? all : all.slice(0, arity);
+    try {
+      return callback(...args);
+    } catch (err) {
+      throw typedCallbackError(err, callback.name, args);
+    }
+  };
+}
+
+/**
+ * Stands in for a callback that is not a function. mathjs calls the value as
+ * `fastCallbackFn(...)`, so the engine reports that name.
+ */
+function callNonFunctionCallback(): never {
+  throw new TypeError('fastCallbackFn is not a function');
+}
+
+/**
+ * `map` and `forEach` of a dense matrix with the callback contract of mathjs 15.3.0. An
+ * error of a plain callback passes unchanged, whatever its class: mathjs wraps only a
+ * typed-function callback. The element-wise functions (`gcd(matrix, 2.5)`,
+ * `mod(matrix, complex)`, ...) map a plain callback, so their own error reaches the caller.
+ */
+function wrapDenseCallbackMethod<R>(
+  nativeMethod: (this: MatrixLike, callback: unknown, skipZeros?: unknown, isUnary?: unknown) => R
+): (this: MatrixLike, callback: unknown, skipZeros?: unknown, isUnary?: unknown) => R {
+  return function withMathjsCallback(
     this: MatrixLike,
     callback: unknown,
     skipZeros?: unknown,
     isUnary?: unknown
-  ): MatrixLike {
+  ): R {
     if (typeof callback !== 'function') {
-      throw new TypeError(
-        `Function map cannot apply callback arguments ${String(callback)}(value: undefined) at index ${JSON.stringify(this._size.map(() => 0))}`
-      );
+      // mathjs reads `callback.length` first, so `null` and `undefined` fail there; any
+      // other value fails when the first element calls it, and never on an empty matrix.
+      void (callback as { length: unknown }).length;
+      return nativeMethod.call(this, callNonFunctionCallback, skipZeros, isUnary);
     }
-    return nativeMap.call(this, callback, skipZeros, isUnary);
+    if (!callbackTyped.isTypedFunction(callback)) {
+      return nativeMethod.call(this, callback, skipZeros, isUnary);
+    }
+    return nativeMethod.call(
+      this,
+      typedElementCallback(callback as (...args: unknown[]) => unknown, isUnary),
+      skipZeros,
+      isUnary
+    );
   };
 }
 
@@ -477,13 +565,27 @@ export function patchCompatDenseMatrixPrototype(Native: MatrixCtor): object {
     skipZeros?: unknown,
     isUnary?: unknown
   ) => MatrixLike;
-  wrapperProto.map = wrapDenseMap(function mapNative(
+  wrapperProto.map = wrapDenseCallbackMethod(function mapNative(
     this: MatrixLike,
     callback: unknown,
     skipZeros?: unknown,
     isUnary?: unknown
   ) {
     return boundMap.call(this, callback, skipZeros, isUnary);
+  });
+
+  const boundForEach = nativeProto.forEach as (
+    callback: unknown,
+    skipZeros?: unknown,
+    isUnary?: unknown
+  ) => void;
+  wrapperProto.forEach = wrapDenseCallbackMethod(function forEachNative(
+    this: MatrixLike,
+    callback: unknown,
+    skipZeros?: unknown,
+    isUnary?: unknown
+  ) {
+    boundForEach.call(this, callback, skipZeros, isUnary);
   });
 
   Object.defineProperty(wrapperProto, Symbol.iterator, {

@@ -8,6 +8,9 @@ import { isMathjsFraction } from '../src/mathjs-fraction-class.js';
 import { mathjsPowFractionPair } from '../src/mathjs-fraction-pow.js';
 import { isCompatZeroScalar, isSparseStructuralZero } from '../src/sparse-structural-zero.js';
 import FractionJS from 'fraction.js';
+import { create as createMathjs, all as mathjsAll } from 'mathjs';
+
+const mathjsOracle = createMathjs(mathjsAll);
 
 const math = create(all);
 
@@ -225,7 +228,18 @@ describe('#1779 fraction helpers and edge cases', () => {
     equalFraction(math.fix(math.fraction(-3, 2)) as MathjsFraction, new FractionJS(-1));
     equalFraction(math.fix(math.fraction(1, 3), 2) as MathjsFraction, new FractionJS(33, 100));
     equalFraction(math.fix(math.fraction(1, 3), 2n) as MathjsFraction, new FractionJS(33, 100));
-    expect(() => math.fix(math.fraction(1, 3), 1.5)).toThrow(/^Not an integer$/);
+    // #1787: a non-integer digit count throws the error of mathjs 15.3.0 (the oracle), the
+    // RangeError of its bigint conversion; the earlier shim threw "Not an integer".
+    const fixError = (L: typeof math | typeof mathjsOracle): string => {
+      try {
+        (L.fix as (x: unknown, n: unknown) => unknown)(L.fraction(1, 3), 1.5);
+      } catch (error) {
+        return `${(error as Error).constructor.name}: ${(error as Error).message}`;
+      }
+      return 'returned';
+    };
+    expect(fixError(math)).toBe(fixError(mathjsOracle));
+    expect(fixError(math)).toMatch(/^RangeError: /);
     const fixedArr = math.fix([math.fraction(3, 2), math.fraction(-3, 2)]) as MathjsFraction[];
     equalFraction(fixedArr[0] as MathjsFraction, new FractionJS(1));
     equalFraction(fixedArr[1] as MathjsFraction, new FractionJS(-1));

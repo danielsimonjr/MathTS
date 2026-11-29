@@ -20,7 +20,7 @@
 import { compatMatrixConstructors, instanceSymbols } from './instance-symbols.js';
 import { setCompatSparseBignumberFactory } from './compat-sparse-matrix.js';
 import * as allFactories from './all-factories.js';
-import { toMathjsTypedError } from './mathjs-typed-errors.js';
+import { toMathjsTypedError, type TypedErrorBoundaryOptions } from './mathjs-typed-errors.js';
 import {
   MATHJS_DISPATCH_NAMES,
   createMathjsDispatchBundle,
@@ -36,8 +36,7 @@ import {
   type CompatDecimalBigNumberCtor,
 } from './bignumber.js';
 import {
-  INSTANCE_CONFIG_SCOPE,
-  type InstanceConfigScope,
+  instanceConfigScope,
   createCompatDiag,
   createInstanceBigNumberClass,
   normalizeCompatRangeResult,
@@ -62,27 +61,9 @@ import { TRANSFORM_KEYS } from './g13-transforms.js';
 import { configuredMathjsConstant } from './instance-constants.js';
 import { withCompatLog2BigNumberExact } from './compat-log2-bignumber.js';
 import { withCompatLogBigNumberDecimalJs } from './compat-log-bignumber.js';
-import {
-  compatDecimalTrigAcosh,
-  compatDecimalTrigAcot,
-  compatDecimalTrigAcoth,
-  compatDecimalTrigAcsc,
-  compatDecimalTrigAcsch,
-  compatDecimalTrigAsin,
-  compatDecimalTrigAsinh,
-  compatDecimalTrigCsc,
-  compatDecimalTrigCsch,
-  compatDecimalTrigSec,
-  compatDecimalTrigSech,
-  compatDecimalTrigSin,
-  compatDecimalTrigCos,
-  compatDecimalTrigCosh,
-  compatDecimalTrigSinh,
-  compatDecimalTrigCot,
-  compatDecimalTrigCoth,
-  createCompatBigNumberTrigWrap,
-} from './compat-bignumber-trig.js';
 import { applyG08CompatOverrides } from './g08-inverse-hyperbolic-compat.js';
+import { createCompatAtan2 } from './compat-atan2-sparse.js';
+import { createCompatTrigOverrides } from './compat-trig-overrides.js';
 import { compatFreqz, compatZpk2tf } from './compat-signal-factories.js';
 import { MATHJS_PARITY_NAMES } from './parity-names.generated.js';
 import { COMPAT_INTERNAL_NAMES, type CompatInternalName } from './internal-names.generated.js';
@@ -704,27 +685,34 @@ function wrapWithInstanceConfig<T extends (...args: unknown[]) => unknown>(
   fn: T,
   currentConfig: MathJSConfig,
   usesOverlay: () => boolean,
-  BigNumberCtor: CompatDecimalBigNumberCtor = CompatBigNumberCtor
+  BigNumberCtor: CompatDecimalBigNumberCtor = CompatBigNumberCtor,
+  boundary: TypedErrorBoundaryOptions = {}
 ): T {
   const wrapped = function (this: unknown, a: unknown, b: unknown) {
     const construct = new.target;
-    if (!construct && !usesOverlay()) {
-      if (arguments.length === 2 && typeof a === 'number' && typeof b === 'number') {
-        const raw = fn.call(this, a, b);
-        if (typeof raw === 'number' || typeof raw === 'boolean') return raw;
-        return compatDecimalResult(
-          coerceBigNumberResultForNumberMode(currentConfig, [a, b], raw),
-          BigNumberCtor
-        );
+    // The typed-error boundary of the wrapped native functions (#1787) covers the number
+    // fast paths too (`column(NaN)` reports `number | identifier`, as in mathjs).
+    try {
+      if (!construct && !usesOverlay()) {
+        if (arguments.length === 2 && typeof a === 'number' && typeof b === 'number') {
+          const raw = fn.call(this, a, b);
+          if (typeof raw === 'number' || typeof raw === 'boolean') return raw;
+          return compatDecimalResult(
+            coerceBigNumberResultForNumberMode(currentConfig, [a, b], raw),
+            BigNumberCtor
+          );
+        }
+        if (arguments.length === 1 && typeof a === 'number') {
+          const raw = fn.call(this, a);
+          if (typeof raw === 'number' || typeof raw === 'boolean') return raw;
+          return compatDecimalResult(
+            coerceBigNumberResultForNumberMode(currentConfig, [a], raw),
+            BigNumberCtor
+          );
+        }
       }
-      if (arguments.length === 1 && typeof a === 'number') {
-        const raw = fn.call(this, a);
-        if (typeof raw === 'number' || typeof raw === 'boolean') return raw;
-        return compatDecimalResult(
-          coerceBigNumberResultForNumberMode(currentConfig, [a], raw),
-          BigNumberCtor
-        );
-      }
+    } catch (error) {
+      throw toMathjsTypedError(error, fn, arguments, nativeFunctionByName, boundary);
     }
     const args: unknown[] = new Array(arguments.length);
     for (let i = 0; i < arguments.length; i++) args[i] = arguments[i];
@@ -749,8 +737,7 @@ function wrapWithInstanceConfig<T extends (...args: unknown[]) => unknown>(
       }
       return finish(mathFunctions.runWithConfig(currentConfig, invoke));
     } catch (error) {
-      // The typed-error boundary of the wrapped native functions (#1787).
-      throw toMathjsTypedError(error, fn, callArgs, nativeFunctionByName);
+      throw toMathjsTypedError(error, fn, args, nativeFunctionByName, boundary);
     }
   };
   copyFunctionSurface(fn, wrapped);
@@ -927,11 +914,18 @@ export function create(
   const localUnits = rawLocalUnits
     ? wrapCompatUnitSources(rawLocalUnits, () => currentConfig.number)
     : undefined;
+  // Filled when the instance BigNumber class is built (below). mathjs applies
+  // a precision config change onto that class and leaves a direct
+  // `BigNumber.precision = n` assignment in place until then.
+  let applyInstanceBigNumberPrecision: () => void = () => {};
   const instanceConfig = mathFunctions.factory_compatBridge.configFactory(
     currentConfig as RuntimeConfig,
     (event, current, previous, changes) => {
       configGeneration += 1;
       localUnits?.update(current, previous);
+      if (current.precision !== previous.precision) {
+        applyInstanceBigNumberPrecision();
+      }
       if (current.number !== previous.number || current.precision !== previous.precision) {
         for (const [key, read] of Object.entries(constantReaders)) {
           if (!Object.isFrozen(instance)) instance[key] = read();
@@ -950,7 +944,13 @@ export function create(
     return overlayNeeded;
   };
 
-  const instanceBigNumberClass = createInstanceBigNumberClass(() => currentConfig, usesOverlay);
+  const instanceBigNumberClass = createInstanceBigNumberClass(
+    () => currentConfig,
+    usesOverlay,
+    (apply) => {
+      applyInstanceBigNumberPrecision = apply;
+    }
+  );
   const compatBignumberBackend = (value: unknown): unknown =>
     (
       mathFunctions.factory_compatBridge.compatFactoryExports().createBignumber({
@@ -1126,37 +1126,45 @@ export function create(
     asin: withFractionRejection(shims.asin),
     acos: withFractionRejection(shims.acos),
     atan: withFractionRejection(shims.atan),
-    atan2: withFractionRejection((...args: unknown[]) => {
-      if (args.length === 2) {
-        const [a, b] = args;
-        const aBn = isBigNumber(a);
-        const bBn = isBigNumber(b);
-        if (
-          (aBn || bBn) &&
-          (aBn || typeof a === 'number' || typeof a === 'boolean') &&
-          (bBn || typeof b === 'number' || typeof b === 'boolean')
-        ) {
-          const outPrec = currentConfig.precision ?? 64;
-          const prev = NativeBigNumber.config();
-          try {
-            NativeBigNumber.config({ precision: outPrec + 8 });
-            const yVal = new NativeBigNumber(
-              aBn ? (a as { toString(): string }).toString() : Number(a)
-            );
-            const xVal = new NativeBigNumber(
-              bBn ? (b as { toString(): string }).toString() : Number(b)
-            );
-            const raw = NativeBigNumber.atan2(yVal, xVal);
-            NativeBigNumber.config({ precision: outPrec });
-            const rounded = raw.toSignificantDigits(outPrec);
-            return new instanceBigNumberClass(rounded.toString());
-          } finally {
-            NativeBigNumber.config(prev);
+    atan2: (() => {
+      const atan2BigNumberAndTyped = (...args: unknown[]) => {
+        if (args.length === 2) {
+          const [a, b] = args;
+          const aBn = isBigNumber(a);
+          const bBn = isBigNumber(b);
+          if (
+            (aBn || bBn) &&
+            (aBn || typeof a === 'number' || typeof a === 'boolean') &&
+            (bBn || typeof b === 'number' || typeof b === 'boolean')
+          ) {
+            const outPrec = currentConfig.precision ?? 64;
+            const prev = NativeBigNumber.config();
+            try {
+              NativeBigNumber.config({ precision: outPrec + 8 });
+              const yVal = new NativeBigNumber(
+                aBn ? (a as { toString(): string }).toString() : Number(a)
+              );
+              const xVal = new NativeBigNumber(
+                bBn ? (b as { toString(): string }).toString() : Number(b)
+              );
+              const raw = NativeBigNumber.atan2(yVal, xVal);
+              NativeBigNumber.config({ precision: outPrec });
+              const rounded = raw.toSignificantDigits(outPrec);
+              return new instanceBigNumberClass(rounded.toString());
+            } finally {
+              NativeBigNumber.config(prev);
+            }
           }
         }
-      }
-      return (shims.atan2 as (...a: unknown[]) => unknown)(...args);
-    }),
+        return (shims.atan2 as (...a: unknown[]) => unknown)(...args);
+      };
+      return withFractionRejection(
+        createCompatAtan2(atan2BigNumberAndTyped, {
+          DenseMatrix: compatMatrixConstructors.DenseMatrix,
+          SparseMatrix: compatMatrixConstructors.SparseMatrix,
+        })
+      );
+    })(),
 
     // Statistics
     ...((): Record<string, unknown> => {
@@ -1284,8 +1292,10 @@ export function create(
     },
 
     // Number theory
-    gcd: shims.gcd,
-    lcm: shims.lcm,
+    // mathjs dispatch (compat-number-theory.ts); foreign oracle scalars convert first.
+    gcd: withConvertedScalars(convertForeignScalar, shims.gcd),
+    lcm: withConvertedScalars(convertForeignScalar, shims.lcm),
+    invmod: withConvertedScalars(convertForeignScalar, shims.invmod),
 
     // Rounding — #1550: mathjs-shaped factories; foreign oracle scalars convert first.
     round: withRoundDigitsGuard(withConvertedScalars(convertForeignScalar, shims.round)),
@@ -1358,19 +1368,49 @@ export function create(
   // Internal names of the functions namespace (#1216) are not surfaced: not own, not
   // inherited. A value that the caller supplies under such a name stays (#1250).
   const functionsNamespace = mathFunctions as unknown as Record<string, unknown>;
-  const wrapBnTrig = createCompatBigNumberTrigWrap(
-    () => currentConfig,
-    () => instanceBigNumberClass
+  const g08Overrides = applyG08CompatOverrides(
+    {
+      factory_asinh: mathFunctions.factory_asinh,
+      factory_acosh: mathFunctions.factory_acosh,
+      factory_atanh: mathFunctions.factory_atanh,
+      acoth: mathFunctions.acoth,
+      acsch: mathFunctions.acsch,
+      asech: mathFunctions.asech,
+      factory_acsc: mathFunctions.factory_acsc,
+      factory_asec: mathFunctions.factory_asec,
+    },
+    { predictable: () => Boolean(currentConfig.predictable) }
   );
-  const g08Overrides = applyG08CompatOverrides({
-    factory_asinh: mathFunctions.factory_asinh,
-    factory_acosh: mathFunctions.factory_acosh,
-    factory_atanh: mathFunctions.factory_atanh,
-    acoth: mathFunctions.acoth,
-    acsch: mathFunctions.acsch,
-    asech: mathFunctions.asech,
-    factory_acsc: mathFunctions.factory_acsc,
-    factory_asec: mathFunctions.factory_asec,
+  type TrigBase = (...args: unknown[]) => unknown;
+  const compatTrigOverrides = createCompatTrigOverrides({
+    getConfig: () => currentConfig,
+    getBigNumberCtor: () => instanceBigNumberClass,
+    bases: {
+      sin: mathFunctions.factory_sin,
+      cos: mathFunctions.factory_cos,
+      tan: mathFunctions.factory_tan,
+      cot: mathFunctions.factory_cot,
+      sec: mathFunctions.factory_sec,
+      csc: mathFunctions.factory_csc,
+      asin: shims.asin as TrigBase,
+      acos: shims.acos as TrigBase,
+      atan: shims.atan as TrigBase,
+      acot: mathFunctions.factory_acot,
+      asec: g08Overrides.asec,
+      acsc: g08Overrides.acsc,
+      sinh: mathFunctions.factory_sinh,
+      cosh: mathFunctions.factory_cosh,
+      tanh: mathFunctions.factory_tanh,
+      coth: mathFunctions.coth as TrigBase,
+      sech: mathFunctions.sech as TrigBase,
+      csch: mathFunctions.csch as TrigBase,
+      asinh: g08Overrides.asinh,
+      acosh: g08Overrides.acosh,
+      atanh: g08Overrides.atanh,
+      acoth: g08Overrides.acoth,
+      asech: g08Overrides.asech,
+      acsch: g08Overrides.acsch,
+    },
   });
   const g07Logical = createG07LogicalParity();
   const {
@@ -1426,72 +1466,16 @@ export function create(
   };
   copyFunctionSurface(g18RangeNative as (...args: unknown[]) => unknown, g18Range);
   const compatDefaultOverrides = {
-    // #1587: a Fraction argument throws the mathjs conversion error, on top of
-    // the G08 complex.js adapters (inverse hyperbolics) and the factories.
-    acosh: withFractionRejection(
-      wrapBnTrig(g08Overrides.acosh, compatDecimalTrigAcosh, { extendedPrecision: true })
-    ),
-    acot: withFractionRejection(
-      wrapBnTrig(mathFunctions.factory_acot, compatDecimalTrigAcot, { extendedPrecision: true })
-    ),
-    acoth: withFractionRejection(
-      wrapBnTrig(g08Overrides.acoth, compatDecimalTrigAcoth, { extendedPrecision: true })
-    ),
-    acsc: withFractionRejection(
-      wrapBnTrig(g08Overrides.acsc, compatDecimalTrigAcsc, { extendedPrecision: true })
-    ),
-    asin: withFractionRejection(
-      wrapBnTrig(shims.asin as (...args: unknown[]) => unknown, compatDecimalTrigAsin, {
-        extendedPrecision: true,
-      })
-    ),
-    acsch: withFractionRejection(
-      wrapBnTrig(g08Overrides.acsch, compatDecimalTrigAcsch, { extendedPrecision: true })
-    ),
-    asec: withFractionRejection(g08Overrides.asec),
-    asech: withFractionRejection(g08Overrides.asech),
-    asinh: withFractionRejection(
-      wrapBnTrig(g08Overrides.asinh, compatDecimalTrigAsinh, { extendedPrecision: true })
-    ),
-    atanh: withFractionRejection(g08Overrides.atanh),
+    // #1789: the 24 unary trig functions, with the mathjs BigNumber and Complex
+    // conventions and the #1587 Fraction rejection.
+    ...compatTrigOverrides,
     cbrt: withFractionRejection(mathFunctions.factory_cbrt),
-    cosh: withFractionRejection(
-      wrapBnTrig(mathFunctions.factory_cosh, compatDecimalTrigCosh, { extendedPrecision: true })
-    ),
-    cot: withFractionRejection(
-      wrapBnTrig(mathFunctions.factory_cot, compatDecimalTrigCot, { extendedPrecision: true })
-    ),
-    coth: withFractionRejection(
-      wrapBnTrig(mathFunctions.coth as (...args: unknown[]) => unknown, compatDecimalTrigCoth, {
-        extendedPrecision: true,
-      })
-    ),
-    csc: withFractionRejection(wrapBnTrig(mathFunctions.factory_csc, compatDecimalTrigCsc)),
     bernoulli: compatBernoulli,
     cube: mathFunctions.factory_cube,
     expm1: withMatrixMapHintOnUnary('expm1', withFractionRejection(mathFunctions.factory_expm1)),
     erf: compatErf,
     gamma: withMatrixMapHintOnUnary('gamma', withFractionRejection(compatGamma)),
-    sec: withFractionRejection(wrapBnTrig(mathFunctions.factory_sec, compatDecimalTrigSec)),
-    sin: withFractionRejection(
-      wrapBnTrig(mathFunctions.factory_sin, compatDecimalTrigSin, {
-        extendedPrecision: true,
-      })
-    ),
-    cos: withFractionRejection(
-      wrapBnTrig(mathFunctions.factory_cos, compatDecimalTrigCos, {
-        extendedPrecision: true,
-      })
-    ),
-    sinh: withFractionRejection(
-      wrapBnTrig(mathFunctions.factory_sinh, compatDecimalTrigSinh, { extendedPrecision: true })
-    ),
     square: mathFunctions.factory_square,
-    tanh: withFractionRejection(mathFunctions.factory_tanh),
-    // #1587: the remaining trigonometry surface rejects a Fraction argument as
-    // mathjs does; acoth/asech/acsch keep their G08 adapters above.
-    csch: withFractionRejection(wrapBnTrig(mathFunctions.csch, compatDecimalTrigCsch)),
-    sech: withFractionRejection(wrapBnTrig(mathFunctions.sech, compatDecimalTrigSech)),
     // #1550: the mathjs-shaped factories keep a Unit operand and broadcast nthRoot.
     unaryMinus: mathFunctions.factory_unaryMinus,
     unaryPlus: compatUnaryPlus,
@@ -1546,7 +1530,7 @@ export function create(
     createUnit: localUnits?.createUnit ?? namedCreateUnit,
     combinations: namedCombinations,
     combinationsWithRep: namedCombinationsWithRep,
-    xgcd: namedXgcd,
+    xgcd: withConvertedScalars(convertForeignScalar, namedXgcd),
     mod: (...args: unknown[]) =>
       compatDecimalResult(
         (mathFunctions.factory_mod as (...a: unknown[]) => unknown)(...args),
@@ -1936,11 +1920,14 @@ export function create(
     MATHJS_DISPATCH_NAMES.filter((name) => originalSurface[name] === functionsNamespace[name])
   );
   let dispatchBundle: Record<string, unknown> | undefined;
+  // #1787: the mathjs signature table of a function orders the `expected:` list of its
+  // dispatch errors; the bundle is built on the first error that needs it.
+  const mathjsTable = (name: string): unknown => {
+    dispatchBundle ??= createMathjsDispatchBundle(instance, allFactories, { ...currentConfig });
+    return dispatchBundle[name];
+  };
   const dispatchFunction = (key: string, legacy: () => unknown): unknown => {
-    const resolveTyped = (): unknown => {
-      dispatchBundle ??= createMathjsDispatchBundle(instance, allFactories, { ...currentConfig });
-      return dispatchBundle[key];
-    };
+    const resolveTyped = (): unknown => mathjsTable(key);
     return createMathjsDispatchFunction(
       key,
       resolveTyped,
@@ -1954,22 +1941,28 @@ export function create(
             ImmutableDenseMatrix: compatMatrixConstructors.ImmutableDenseMatrix,
           }),
       },
-      (instanceBigNumberClass as unknown as Record<symbol, InstanceConfigScope>)[
-        INSTANCE_CONFIG_SCOPE
-      ]
+      instanceConfigScope
     );
   };
   for (const name of dispatchNames) expressionConstants[name] = () => instance[name];
 
   /** The config-scoped wrapper of a surfaced function, built on first read. */
-  const buildConfigWrapper = (key: string, raw: (...args: unknown[]) => unknown): unknown =>
-    Object.prototype.hasOwnProperty.call(UNARY_NUMBER_FAST_PATH, key)
+  const buildConfigWrapper = (key: string, raw: (...args: unknown[]) => unknown): unknown => {
+    const wrapped = wrapWithInstanceConfig(
+      raw,
+      currentConfig,
+      usesOverlay,
+      instanceBigNumberClass,
+      { name: key, mathjsTable }
+    );
+    return Object.prototype.hasOwnProperty.call(UNARY_NUMBER_FAST_PATH, key)
       ? withNumberFront(
           raw,
           UNARY_NUMBER_FAST_PATH[key as keyof typeof UNARY_NUMBER_FAST_PATH],
-          wrapWithInstanceConfig(raw, currentConfig, usesOverlay, instanceBigNumberClass)
+          wrapped
         )
-      : wrapWithInstanceConfig(raw, currentConfig, usesOverlay, instanceBigNumberClass);
+      : wrapped;
+  };
   const buildWrapper = (key: string, raw: (...args: unknown[]) => unknown): unknown =>
     dispatchNames.has(key)
       ? dispatchFunction(key, () =>
@@ -2198,7 +2191,6 @@ export {
   namedPermutations as permutations,
   namedCombinations as combinations,
   namedCombinationsWithRep as combinationsWithRep,
-  namedXgcd as xgcd,
   namedLgamma as lgamma,
   namedRange as range,
   namedSymbolicEqual as symbolicEqual,
@@ -2257,7 +2249,58 @@ export { compatExpm as expm, compatMad as mad, compatArgDefault as arg };
 // These four names are also star-exported by ./shims.js (the G03 sign-predicate
 // wrappers). The explicit re-export keeps the functions implementation winning,
 // exactly as the previous explicit block in this file did.
-export { fix, isInteger, isNegative, isPositive, isPrime, isZero } from './shims.js';
+export { isInteger, isNegative, isPositive, isPrime, isZero } from './shims.js';
+
+// #1787, #1848: the named arithmetic and bitwise functions are the functions of the
+// default instance, as in mathjs. The explicit re-export shadows the native and shim
+// star exports.
+export {
+  abs,
+  add,
+  addScalar,
+  bitAnd,
+  bitNot,
+  bitOr,
+  bitXor,
+  cbrt,
+  ceil,
+  cube,
+  divide,
+  divideScalar,
+  dotDivide,
+  dotMultiply,
+  dotPow,
+  exp,
+  expm1,
+  fix,
+  floor,
+  gcd,
+  hypot,
+  invmod,
+  lcm,
+  leftShift,
+  log,
+  log10,
+  log1p,
+  log2,
+  mod,
+  multiply,
+  multiplyScalar,
+  norm,
+  nthRoot,
+  pow,
+  rightArithShift,
+  rightLogShift,
+  round,
+  sign,
+  sqrt,
+  square,
+  subtract,
+  subtractScalar,
+  unaryMinus,
+  unaryPlus,
+  xgcd,
+} from './named-dispatch-exports.js';
 
 type UnitMagnitude = number | ConfiguredBigNumber | MathjsFraction;
 
