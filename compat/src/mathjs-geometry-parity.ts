@@ -1,153 +1,252 @@
 /**
- * mathjs 15.3.0 `distance` and `intersect` factories for the compat surface (#1792).
+ * mathjs 15.3.0 `distance` and `intersect` for the compat surface (#1792).
  *
- * Native MathTS geometry uses stable scaled distance and stricter matrix coercion;
- * the compat instance matches mathjs's arithmetic, row/column coercion, and messages.
+ * The native functions are correct and stay as they are. They differ from mathjs
+ * by design: native `distance` scales its sum of squares (no overflow near 1e154,
+ * and the IEEE rule for an infinite coordinate), and native `intersect` returns
+ * `null` for a line parallel to a plane. mathjs squares and sums in a plain loop
+ * and divides by zero for the parallel plane. This module ports the mathjs
+ * algorithms so that the compat instance gives the mathjs results and errors.
+ *
+ * @packageDocumentation
  */
 
 import { isBigNumber } from '@danielsimonjr/mathts-core';
-import type { TypedFunction } from '@danielsimonjr/mathts-core';
 import * as mathFunctions from '@danielsimonjr/mathts-functions';
-import {
-  isMathjsFraction,
-  mathjsFractionClass,
-  type MathjsFraction,
-} from './mathjs-fraction-class.js';
-type Scalar = unknown;
+import { defaultInstanceMember, moduleDefaults } from './named-instance-exports.js';
 
-type MatrixLike = {
-  valueOf(): unknown;
-};
+type Scalar = unknown;
+type ScalarRecord = Record<string, Scalar>;
+type CompatTyped = ReturnType<typeof mathFunctions.factory_compatBridge.createCompatTyped>;
+/** The typed function that `CompatTyped` builds. */
+export type GeometryTypedFunction = ReturnType<CompatTyped>;
+type AnyFunction = (...args: unknown[]) => unknown;
 
 /**
- * `subtract` that accepts mathjs `Fraction` pairs like mathjs 15.3.0 (native
- * typed `subtract` expects core `Fraction` instances with `.subtract`).
+ * mathjs registers an `identifier` type whose test is the regular expression
+ * below applied to the string form of ANY value (its `isString &&` guard is the
+ * function, not a call). So mathjs reports `identifier | string` for `'abc'`,
+ * `identifier | null` for `null` and `identifier | number` for `NaN`.
  */
-export function geometrySubtract(a: unknown, b: unknown): unknown {
-  if (Array.isArray(a) && Array.isArray(b)) {
-    return a.map((entry, index) => geometrySubtract(entry, b[index]));
+const MATHJS_IDENTIFIER = /^\p{L}[\p{L}\d]*$/u;
+
+/**
+ * Whether mathjs 15.3.0 lists `identifier` among the types of `value`.
+ *
+ * @param value - Any value.
+ * @returns True when the string form of `value` is a mathjs identifier.
+ */
+export function isMathjsIdentifierValue(value: unknown): boolean {
+  if (typeof value === 'symbol' || typeof value === 'function') return false;
+  try {
+    return MATHJS_IDENTIFIER.test(String(value));
+  } catch {
+    return false;
   }
-  if (isMathjsFraction(a) && isMathjsFraction(b)) {
-    return new mathjsFractionClass(a as MathjsFraction).sub(b as MathjsFraction);
-  }
-  return mathFunctions.subtract(a, b);
 }
 
-type NumericBinary = (a: unknown, b: unknown) => unknown;
-type NumericUnary = (x: unknown) => unknown;
-type NumericArrayBinary = (a: unknown | unknown[], b: unknown | unknown[]) => unknown | unknown[];
+/** Type names of the native typed universe that mathjs 15.3.0 does not have. */
+const NATIVE_ONLY_TYPE_NAMES = new Set(['BigInt', 'Function']);
 
-/** Factory dependency bundle for {@link createMathjsDistance}. */
-export interface MathjsDistanceDeps {
-  typed: TypedFunction;
-  addScalar: NumericBinary;
-  subtractScalar: NumericBinary;
-  multiplyScalar: NumericBinary;
-  divideScalar: NumericBinary;
-  deepEqual: (a: unknown, b: unknown) => boolean;
-  sqrt: NumericUnary;
-  abs: NumericUnary;
+/** The mathjs types that are registered before `identifier`; it follows them in a label. */
+const TYPES_BEFORE_IDENTIFIER = new Set([
+  'number',
+  'Complex',
+  'BigNumber',
+  'bigint',
+  'Fraction',
+  'Unit',
+]);
+
+/**
+ * The `actual:` label of mathjs 15.3.0 for a native label such as `bigint | BigInt`.
+ * mathjs joins the names of every type that matches, in registration order.
+ */
+function mathjsActualLabel(actual: string, isIdentifier: boolean): string {
+  const names = actual
+    .split(' | ')
+    .filter((part) => !NATIVE_ONLY_TYPE_NAMES.has(part) && part !== 'identifier');
+  if (isIdentifier) {
+    let at = 0;
+    while (at < names.length && TYPES_BEFORE_IDENTIFIER.has(names[at])) at++;
+    names.splice(at, 0, 'identifier');
+  }
+  return names.join(' | ');
 }
 
-function distanceIsNumber(a: unknown): a is Scalar {
+function isChainValue(value: unknown): boolean {
+  return typeof value === 'object' && value !== null && Reflect.get(value, 'isChain') === true;
+}
+
+/** mathjs 15.3.0 default `relTol`, for a config object that leaves it out. */
+const DEFAULT_REL_TOL = 1e-12;
+
+const WRONG_TYPE_MESSAGE =
+  /^(Unexpected type of argument in function (\w+) \(expected: .*, actual: )([^,]+)(, index: (\d+)\))$/;
+
+/**
+ * Give a typed-function "wrong type" message the `actual:` label of mathjs 15.3.0.
+ *
+ * For an error of the function itself the argument at the reported index decides.
+ * An error of a nested scalar function (`subtractScalar`, ...) carries no value, so
+ * only `undefined` and `null` are relabelled: both are always identifiers.
+ *
+ * @param name - The public function whose call failed.
+ * @param args - The arguments of that call.
+ * @param err - The error that the call threw.
+ * @returns `err`, or a `TypeError` with the mathjs message and the same `data`.
+ */
+export function withMathjsActualLabel(
+  name: string,
+  args: readonly unknown[],
+  err: unknown
+): unknown {
+  if (!(err instanceof TypeError)) return err;
+  const match = WRONG_TYPE_MESSAGE.exec(err.message);
+  if (!match) return err;
+  const [, head, fnName, actual, tail, index] = match;
+  let label: string;
+  if (fnName === name) {
+    const value = args[Number(index)];
+    // The native typed universe has no `Chain` type and reports `any` for one.
+    label = isChainValue(value)
+      ? 'Chain'
+      : mathjsActualLabel(actual, isMathjsIdentifierValue(value));
+  } else {
+    label = mathjsActualLabel(actual, actual === 'undefined' || actual === 'null');
+  }
+  if (label === actual) return err;
+  const relabelled = new TypeError(`${head}${label}${tail}`);
+  const data: unknown = Reflect.get(err, 'data');
+  if (data !== undefined) Reflect.set(relabelled, 'data', data);
+  return relabelled;
+}
+
+/**
+ * Wrap a typed function so that its "wrong type" errors carry the mathjs label.
+ * The wrapper keeps the typed surface (`name`, `signatures`, `toString`, ...).
+ */
+function withMathjsDispatchErrors(name: string, fn: GeometryTypedFunction): GeometryTypedFunction {
+  const call: AnyFunction = fn;
+  const wrapped = function (this: unknown, ...args: unknown[]): unknown {
+    try {
+      return call.apply(this, args);
+    } catch (err) {
+      throw withMathjsActualLabel(name, args, err);
+    }
+  };
+  for (const key of Reflect.ownKeys(fn)) {
+    if (key === 'prototype') continue;
+    const desc = Object.getOwnPropertyDescriptor(fn, key);
+    if (!desc) continue;
+    try {
+      Object.defineProperty(wrapped, key, desc);
+    } catch {
+      // non-configurable exotic keys (caller/arguments) stay as they are
+    }
+  }
+  return Object.setPrototypeOf(wrapped, Object.getPrototypeOf(fn)) as GeometryTypedFunction;
+}
+
+type Binary = (a: unknown, b: unknown) => unknown;
+type Unary = (x: unknown) => unknown;
+
+/** Factory dependency bundle for {@link createCompatDistance}. */
+export interface CompatDistanceDeps {
+  typed: CompatTyped;
+  addScalar: Binary;
+  subtractScalar: Binary;
+  multiplyScalar: Binary;
+  divideScalar: Binary;
+  deepEqual: Binary;
+  sqrt: Unary;
+  abs: Unary;
+}
+
+function distanceIsNumber(a: unknown): boolean {
   return typeof a === 'number' || isBigNumber(a);
+}
+
+function objectToArray(o: ScalarRecord): Scalar[] {
+  const keys = Object.keys(o);
+  const a: Scalar[] = [];
+  for (let i = 0; i < keys.length; i++) {
+    a.push(o[keys[i]]);
+  }
+  return a;
+}
+
+/** mathjs reads an Array as is and any other object through its own values. */
+function coordinates(a: Scalar[] | ScalarRecord): Scalar[] {
+  return Array.isArray(a) ? a : objectToArray(a);
+}
+
+function distanceIs2d(a: Scalar[] | ScalarRecord): boolean {
+  const arr = coordinates(a);
+  return distanceIsNumber(arr[0]) && distanceIsNumber(arr[1]);
+}
+
+function distanceIs3d(a: Scalar[] | ScalarRecord): boolean {
+  const arr = coordinates(a);
+  return distanceIsNumber(arr[0]) && distanceIsNumber(arr[1]) && distanceIsNumber(arr[2]);
+}
+
+function containsOnlyNumbers(a: Scalar[] | ScalarRecord): boolean {
+  return coordinates(a).every(distanceIsNumber);
+}
+
+function parametricLine(a: Scalar[] | ScalarRecord): boolean {
+  const arr = coordinates(a);
+  return (
+    distanceIsNumber(arr[0]) &&
+    distanceIsNumber(arr[1]) &&
+    distanceIsNumber(arr[2]) &&
+    distanceIsNumber(arr[3]) &&
+    distanceIsNumber(arr[4]) &&
+    distanceIsNumber(arr[5])
+  );
+}
+
+/** The parameter is named as in mathjs: JavaScriptCore quotes it in the TypeError for `[]`. */
+function pairwise(a: Scalar[][]): boolean {
+  if (a[0].length === 2 && distanceIsNumber(a[0][0]) && distanceIsNumber(a[0][1])) {
+    if (a.some((aI) => aI.length !== 2 || !distanceIsNumber(aI[0]) || !distanceIsNumber(aI[1]))) {
+      return false;
+    }
+  } else if (
+    a[0].length === 3 &&
+    distanceIsNumber(a[0][0]) &&
+    distanceIsNumber(a[0][1]) &&
+    distanceIsNumber(a[0][2])
+  ) {
+    if (
+      a.some(
+        (aI) =>
+          aI.length !== 3 ||
+          !distanceIsNumber(aI[0]) ||
+          !distanceIsNumber(aI[1]) ||
+          !distanceIsNumber(aI[2])
+      )
+    ) {
+      return false;
+    }
+  } else {
+    return false;
+  }
+  return true;
 }
 
 /**
  * Builds the mathjs 15.3.0 `distance` typed function from factory dependencies.
+ *
+ * @param deps - The scalar functions that mathjs' `createDistance` depends on.
+ * @returns The typed `distance` function.
  */
-export function createMathjsDistance(deps: MathjsDistanceDeps): TypedFunction {
+export function createCompatDistance(deps: CompatDistanceDeps): GeometryTypedFunction {
   const { typed, addScalar, subtractScalar, multiplyScalar, divideScalar, deepEqual, sqrt, abs } =
     deps;
 
   const name = 'distance';
-
-  function objectToArray(o: Record<string, Scalar>): Scalar[] {
-    const keys = Object.keys(o);
-    const a: Scalar[] = [];
-    for (let i = 0; i < keys.length; i++) {
-      a.push(o[keys[i]]);
-    }
-    return a;
-  }
-
-  function asRecord(x: Scalar[] | Record<string, Scalar>): Record<string, Scalar> {
-    return x as Record<string, Scalar>;
-  }
-
-  function is2d(a: Scalar[] | Record<string, Scalar>): boolean {
-    if ((a as { constructor?: unknown }).constructor !== Array) {
-      a = objectToArray(asRecord(a));
-    }
-    const arr = a as Scalar[];
-    return distanceIsNumber(arr[0]) && distanceIsNumber(arr[1]);
-  }
-
-  function is3d(a: Scalar[] | Record<string, Scalar>): boolean {
-    if ((a as { constructor?: unknown }).constructor !== Array) {
-      a = objectToArray(asRecord(a));
-    }
-    const arr = a as Scalar[];
-    return distanceIsNumber(arr[0]) && distanceIsNumber(arr[1]) && distanceIsNumber(arr[2]);
-  }
-
-  function containsOnlyNumbers(a: Scalar[] | Record<string, Scalar>): boolean {
-    if (!Array.isArray(a)) {
-      a = objectToArray(asRecord(a));
-    }
-    return (a as Scalar[]).every(distanceIsNumber);
-  }
-
-  function parametricLine(a: Scalar[] | Record<string, Scalar>): boolean {
-    if ((a as { constructor?: unknown }).constructor !== Array) {
-      a = objectToArray(asRecord(a));
-    }
-    const arr = a as Scalar[];
-    return (
-      distanceIsNumber(arr[0]) &&
-      distanceIsNumber(arr[1]) &&
-      distanceIsNumber(arr[2]) &&
-      distanceIsNumber(arr[3]) &&
-      distanceIsNumber(arr[4]) &&
-      distanceIsNumber(arr[5])
-    );
-  }
-
-  function pairwise(points: Scalar[][]): boolean {
-    if (
-      points[0].length === 2 &&
-      distanceIsNumber(points[0][0]) &&
-      distanceIsNumber(points[0][1])
-    ) {
-      if (
-        points.some(
-          (row) => row.length !== 2 || !distanceIsNumber(row[0]) || !distanceIsNumber(row[1])
-        )
-      ) {
-        return false;
-      }
-    } else if (
-      points[0].length === 3 &&
-      distanceIsNumber(points[0][0]) &&
-      distanceIsNumber(points[0][1]) &&
-      distanceIsNumber(points[0][2])
-    ) {
-      if (
-        points.some(
-          (row) =>
-            row.length !== 3 ||
-            !distanceIsNumber(row[0]) ||
-            !distanceIsNumber(row[1]) ||
-            !distanceIsNumber(row[2])
-        )
-      ) {
-        return false;
-      }
-    } else {
-      return false;
-    }
-    return true;
-  }
 
   function distancePointLine2D(x: Scalar, y: Scalar, a: Scalar, b: Scalar, c: Scalar): Scalar {
     const num = abs(addScalar(addScalar(multiplyScalar(a, x), multiplyScalar(b, y)), c));
@@ -192,6 +291,7 @@ export function createMathjsDistance(deps: MathjsDistanceDeps): TypedFunction {
     return divideScalar(num, den);
   }
 
+  /** mathjs' plain square-and-sum loop; the summation order fixes the last bit. */
   function euclideanDistance(x: Scalar[], y: Scalar[]): Scalar {
     const vectorSize = x.length;
     let result: Scalar = 0;
@@ -224,13 +324,13 @@ export function createMathjsDistance(deps: MathjsDistanceDeps): TypedFunction {
   return typed(name, {
     'Array, Array, Array': function (x: Scalar[], y: Scalar[], z: Scalar[]) {
       if (x.length === 2 && y.length === 2 && z.length === 2) {
-        if (!is2d(x)) {
+        if (!distanceIs2d(x)) {
           throw new TypeError('Array with 2 numbers or BigNumbers expected for first argument');
         }
-        if (!is2d(y)) {
+        if (!distanceIs2d(y)) {
           throw new TypeError('Array with 2 numbers or BigNumbers expected for second argument');
         }
-        if (!is2d(z)) {
+        if (!distanceIs2d(z)) {
           throw new TypeError('Array with 2 numbers or BigNumbers expected for third argument');
         }
         if (deepEqual(y, z)) {
@@ -243,25 +343,21 @@ export function createMathjsDistance(deps: MathjsDistanceDeps): TypedFunction {
       }
       throw new TypeError('Invalid Arguments: Try again');
     },
-    'Object, Object, Object': function (
-      x: Record<string, Scalar>,
-      y: Record<string, Scalar>,
-      z: Record<string, Scalar>
-    ) {
+    'Object, Object, Object': function (x: ScalarRecord, y: ScalarRecord, z: ScalarRecord) {
       if (
         Object.keys(x).length === 2 &&
         Object.keys(y).length === 2 &&
         Object.keys(z).length === 2
       ) {
-        if (!is2d(x)) {
+        if (!distanceIs2d(x)) {
           throw new TypeError('Values of pointX and pointY should be numbers or BigNumbers');
         }
-        if (!is2d(y)) {
+        if (!distanceIs2d(y)) {
           throw new TypeError(
             'Values of lineOnePtX and lineOnePtY should be numbers or BigNumbers'
           );
         }
-        if (!is2d(z)) {
+        if (!distanceIs2d(z)) {
           throw new TypeError(
             'Values of lineTwoPtX and lineTwoPtY should be numbers or BigNumbers'
           );
@@ -291,16 +387,16 @@ export function createMathjsDistance(deps: MathjsDistanceDeps): TypedFunction {
     },
     'Array, Array': function (x: Scalar[], y: Scalar[]) {
       if (x.length === 2 && y.length === 3) {
-        if (!is2d(x)) {
+        if (!distanceIs2d(x)) {
           throw new TypeError('Array with 2 numbers or BigNumbers expected for first argument');
         }
-        if (!is3d(y)) {
+        if (!distanceIs3d(y)) {
           throw new TypeError('Array with 3 numbers or BigNumbers expected for second argument');
         }
         return distancePointLine2D(x[0], x[1], y[0], y[1], y[2]);
       }
       if (x.length === 3 && y.length === 6) {
-        if (!is3d(x)) {
+        if (!distanceIs3d(x)) {
           throw new TypeError('Array with 3 numbers or BigNumbers expected for first argument');
         }
         if (!parametricLine(y)) {
@@ -319,12 +415,12 @@ export function createMathjsDistance(deps: MathjsDistanceDeps): TypedFunction {
       }
       throw new TypeError('Invalid Arguments: Try again');
     },
-    'Object, Object': function (x: Record<string, Scalar>, y: Record<string, Scalar>) {
+    'Object, Object': function (x: ScalarRecord, y: ScalarRecord) {
       if (Object.keys(x).length === 2 && Object.keys(y).length === 3) {
-        if (!is2d(x)) {
+        if (!distanceIs2d(x)) {
           throw new TypeError('Values of pointX and pointY should be numbers or BigNumbers');
         }
-        if (!is3d(y)) {
+        if (!distanceIs3d(y)) {
           throw new TypeError(
             'Values of xCoeffLine, yCoeffLine and constant should be numbers or BigNumbers'
           );
@@ -341,7 +437,7 @@ export function createMathjsDistance(deps: MathjsDistanceDeps): TypedFunction {
         throw new TypeError('Key names do not match');
       }
       if (Object.keys(x).length === 3 && Object.keys(y).length === 6) {
-        if (!is3d(x)) {
+        if (!distanceIs3d(x)) {
           throw new TypeError(
             'Values of pointX, pointY and pointZ should be numbers or BigNumbers'
           );
@@ -364,10 +460,10 @@ export function createMathjsDistance(deps: MathjsDistanceDeps): TypedFunction {
         throw new TypeError('Key names do not match');
       }
       if (Object.keys(x).length === 2 && Object.keys(y).length === 2) {
-        if (!is2d(x)) {
+        if (!distanceIs2d(x)) {
           throw new TypeError('Values of pointOneX and pointOneY should be numbers or BigNumbers');
         }
-        if (!is2d(y)) {
+        if (!distanceIs2d(y)) {
           throw new TypeError('Values of pointTwoX and pointTwoY should be numbers or BigNumbers');
         }
         if ('pointOneX' in x && 'pointOneY' in x && 'pointTwoX' in y && 'pointTwoY' in y) {
@@ -376,12 +472,12 @@ export function createMathjsDistance(deps: MathjsDistanceDeps): TypedFunction {
         throw new TypeError('Key names do not match');
       }
       if (Object.keys(x).length === 3 && Object.keys(y).length === 3) {
-        if (!is3d(x)) {
+        if (!distanceIs3d(x)) {
           throw new TypeError(
             'Values of pointOneX, pointOneY and pointOneZ should be numbers or BigNumbers'
           );
         }
-        if (!is3d(y)) {
+        if (!distanceIs3d(y)) {
           throw new TypeError(
             'Values of pointTwoX, pointTwoY and pointTwoZ should be numbers or BigNumbers'
           );
@@ -409,40 +505,46 @@ export function createMathjsDistance(deps: MathjsDistanceDeps): TypedFunction {
       }
       return distancePairwise(arr);
     },
-  }) as TypedFunction;
+  });
 }
 
-/** Factory dependency bundle for {@link createMathjsIntersect}. */
-export interface MathjsIntersectDeps {
-  typed: TypedFunction;
-  config: { relTol: number };
-  abs: NumericUnary;
-  add: NumericArrayBinary;
-  addScalar: NumericBinary;
-  matrix: (data: unknown) => MatrixLike;
-  multiply: NumericArrayBinary;
-  multiplyScalar: NumericBinary;
-  divideScalar: NumericBinary;
-  subtract: NumericArrayBinary;
-  smaller: (a: unknown, b: number) => boolean;
-  equalScalar: NumericBinary;
-  flatten: (arr: Scalar[][]) => Scalar[];
-  isZero: (x: Scalar) => boolean;
-  isNumeric: (x: unknown) => boolean;
+/** Factory dependency bundle for {@link createCompatIntersect}. */
+export interface CompatIntersectDeps {
+  typed: CompatTyped;
+  /** Read at call time, so `math.config({ relTol })` takes effect. */
+  config: { relTol?: number };
+  abs: Unary;
+  addScalar: Binary;
+  matrix: Unary;
+  multiplyScalar: Binary;
+  divideScalar: Binary;
+  subtract: Binary;
+  /** Must honour the configured `relTol` / `absTol`, as mathjs' `smaller` does. */
+  smaller: Binary;
+  /** Must honour the configured `relTol` / `absTol`, as mathjs' `equalScalar` does. */
+  equalScalar: Binary;
+  flatten: Unary;
+  isZero: Unary;
+  isNumeric: Unary;
 }
 
 /**
  * Builds the mathjs 15.3.0 `intersect` typed function from factory dependencies.
+ *
+ * mathjs' `add` and `multiply` appear here as `addScalar` and `multiplyScalar` per
+ * coordinate: at their one call site the operands are a validated 2-vector and a
+ * scalar, where the mathjs matrix functions do exactly that.
+ *
+ * @param deps - The functions that mathjs' `createIntersect` depends on.
+ * @returns The typed `intersect` function.
  */
-export function createMathjsIntersect(deps: MathjsIntersectDeps): TypedFunction {
+export function createCompatIntersect(deps: CompatIntersectDeps): GeometryTypedFunction {
   const {
     typed,
     config,
     abs,
-    add,
     addScalar,
     matrix,
-    multiply,
     multiplyScalar,
     divideScalar,
     subtract,
@@ -453,77 +555,40 @@ export function createMathjsIntersect(deps: MathjsIntersectDeps): TypedFunction 
     isNumeric,
   } = deps;
 
-  /** Read numeric data from a typed-function Matrix stub or compat matrix value. */
-  function matrixValueAsArray(value: object): Scalar[] | Scalar[][] {
-    const vo = (value as { valueOf?: () => unknown }).valueOf?.();
-    if (Array.isArray(vo)) {
-      return vo as Scalar[] | Scalar[][];
-    }
-    const stub = value as {
-      rows?: number;
-      cols?: number;
-      data?: Scalar[];
-      get?: (r: number, c: number) => Scalar;
-    };
-    const rows = stub.rows ?? 0;
-    const cols = stub.cols ?? 0;
-    if (Array.isArray(stub.data) && cols === 0) {
-      return stub.data;
-    }
-    if (
-      rows === 1 &&
-      cols > 1 &&
-      Array.isArray(stub.data) &&
-      stub.data.length === cols &&
-      typeof stub.get === 'function'
-    ) {
-      return stub.data;
-    }
-    if (cols === 1 && rows > 0 && typeof stub.get === 'function') {
-      const out: Scalar[] = [];
-      for (let i = 0; i < rows; i++) out.push(stub.get(i, 0));
-      return out;
-    }
-    if (rows === 1 && cols > 0 && typeof stub.get === 'function') {
-      const out: Scalar[] = [];
-      for (let j = 0; j < cols; j++) out.push(stub.get(0, j));
-      return out;
-    }
-    return (matrix(value) as { valueOf(): unknown }).valueOf() as Scalar[] | Scalar[][];
-  }
-
-  /** Coerce a matrix or array argument to a flat coordinate list (mathjs 15.3.0). */
-  function toPointCoords(value: unknown): Scalar[] {
-    if (Array.isArray(value)) {
-      return coerceArr(value as Scalar[] | Scalar[][]);
-    }
-    if (typeof value === 'object' && value !== null) {
-      return coerceArr(matrixValueAsArray(value));
-    }
-    return coerceArr(value as Scalar[] | Scalar[][]);
-  }
-
-  function coerceArr(arr: Scalar[] | Scalar[][]): Scalar[] {
+  /** Coerce row and column 2-dim arrays to a 1-dim array (mathjs `_coerceArr`). */
+  function coerceArr(value: unknown): Scalar[] {
+    const arr = value as Scalar[];
+    // row matrix
     if (arr.length === 1) return arr[0] as Scalar[];
+    // column matrix
     if (arr.length > 1 && Array.isArray(arr[0])) {
-      if ((arr as Scalar[][]).every((el) => Array.isArray(el) && el.length === 1)) {
-        return flatten(arr as Scalar[][]);
+      if (arr.every((el) => Array.isArray(el) && el.length === 1)) {
+        return flatten(arr) as Scalar[];
       }
     }
-    return arr as Scalar[];
+    return arr;
   }
 
   function is2d(x: Scalar[]): boolean {
-    return x.length === 2 && isNumeric(x[0]) && isNumeric(x[1]);
+    return x.length === 2 && Boolean(isNumeric(x[0])) && Boolean(isNumeric(x[1]));
   }
 
   function is3d(x: Scalar[]): boolean {
-    return x.length === 3 && isNumeric(x[0]) && isNumeric(x[1]) && isNumeric(x[2]);
+    return (
+      x.length === 3 &&
+      Boolean(isNumeric(x[0])) &&
+      Boolean(isNumeric(x[1])) &&
+      Boolean(isNumeric(x[2]))
+    );
   }
 
   function is4d(x: Scalar[]): boolean {
     return (
-      x.length === 4 && isNumeric(x[0]) && isNumeric(x[1]) && isNumeric(x[2]) && isNumeric(x[3])
+      x.length === 4 &&
+      Boolean(isNumeric(x[0])) &&
+      Boolean(isNumeric(x[1])) &&
+      Boolean(isNumeric(x[2])) &&
+      Boolean(isNumeric(x[3]))
     );
   }
 
@@ -537,22 +602,20 @@ export function createMathjsIntersect(deps: MathjsIntersectDeps): TypedFunction 
     const o2 = p2a;
     const d1 = subtract(o1, p1b) as Scalar[];
     const d2 = subtract(o2, p2b) as Scalar[];
-    const det = subtract(multiplyScalar(d1[0], d2[1]), multiplyScalar(d2[0], d1[1])) as Scalar;
+    const det = subtract(multiplyScalar(d1[0], d2[1]), multiplyScalar(d2[0], d1[1]));
     if (isZero(det)) return null;
-    if (smaller(abs(det), config.relTol)) {
+    if (smaller(abs(det), config.relTol ?? DEFAULT_REL_TOL)) {
       return null;
     }
     const d20o11 = multiplyScalar(d2[0], o1[1]);
     const d21o10 = multiplyScalar(d2[1], o1[0]);
     const d20o21 = multiplyScalar(d2[0], o2[1]);
     const d21o20 = multiplyScalar(d2[1], o2[0]);
-    const t = divideScalar(
-      addScalar(subtract(subtract(d20o11, d21o10) as Scalar, d20o21) as Scalar, d21o20),
-      det
-    );
-    return add(multiply(d1, t), o1) as Scalar[];
+    const t = divideScalar(addScalar(subtract(subtract(d20o11, d21o10), d20o21), d21o20), det);
+    return [addScalar(multiplyScalar(d1[0], t), o1[0]), addScalar(multiplyScalar(d1[1], t), o1[1])];
   }
 
+  /** `(a - b)*(c - d) + (e - f)*(g - h) + (i - j)*(k - l)` */
   function intersect3dHelper(
     a: Scalar,
     b: Scalar,
@@ -567,9 +630,9 @@ export function createMathjsIntersect(deps: MathjsIntersectDeps): TypedFunction 
     k: Scalar,
     l: Scalar
   ): Scalar {
-    const add1 = multiplyScalar(subtract(a, b) as Scalar, subtract(c, d) as Scalar);
-    const add2 = multiplyScalar(subtract(e, f) as Scalar, subtract(g, h) as Scalar);
-    const add3 = multiplyScalar(subtract(i, j) as Scalar, subtract(k, l) as Scalar);
+    const add1 = multiplyScalar(subtract(a, b), subtract(c, d));
+    const add2 = multiplyScalar(subtract(e, f), subtract(g, h));
+    const add3 = multiplyScalar(subtract(i, j), subtract(k, l));
     return addScalar(addScalar(add1, add2), add3);
   }
 
@@ -592,30 +655,25 @@ export function createMathjsIntersect(deps: MathjsIntersectDeps): TypedFunction 
     const d1321 = intersect3dHelper(x1, x3, x2, x1, y1, y3, y2, y1, z1, z3, z2, z1);
     const d4343 = intersect3dHelper(x4, x3, x4, x3, y4, y3, y4, y3, z4, z3, z4, z3);
     const d2121 = intersect3dHelper(x2, x1, x2, x1, y2, y1, y2, y1, z2, z1, z2, z1);
-    const numerator = subtract(
-      multiplyScalar(d1343, d4321),
-      multiplyScalar(d1321, d4343)
-    ) as Scalar;
-    const denominator = subtract(
-      multiplyScalar(d2121, d4343),
-      multiplyScalar(d4321, d4321)
-    ) as Scalar;
+    const numerator = subtract(multiplyScalar(d1343, d4321), multiplyScalar(d1321, d4343));
+    const denominator = subtract(multiplyScalar(d2121, d4343), multiplyScalar(d4321, d4321));
     if (isZero(denominator)) return null;
     const ta = divideScalar(numerator, denominator);
     const tb = divideScalar(addScalar(d1343, multiplyScalar(ta, d4321)), d4343);
 
-    const pax = addScalar(x1, multiplyScalar(ta, subtract(x2, x1) as Scalar));
-    const pay = addScalar(y1, multiplyScalar(ta, subtract(y2, y1) as Scalar));
-    const paz = addScalar(z1, multiplyScalar(ta, subtract(z2, z1) as Scalar));
-    const pbx = addScalar(x3, multiplyScalar(tb, subtract(x4, x3) as Scalar));
-    const pby = addScalar(y3, multiplyScalar(tb, subtract(y4, y3) as Scalar));
-    const pbz = addScalar(z3, multiplyScalar(tb, subtract(z4, z3) as Scalar));
+    const pax = addScalar(x1, multiplyScalar(ta, subtract(x2, x1)));
+    const pay = addScalar(y1, multiplyScalar(ta, subtract(y2, y1)));
+    const paz = addScalar(z1, multiplyScalar(ta, subtract(z2, z1)));
+    const pbx = addScalar(x3, multiplyScalar(tb, subtract(x4, x3)));
+    const pby = addScalar(y3, multiplyScalar(tb, subtract(y4, y3)));
+    const pbz = addScalar(z3, multiplyScalar(tb, subtract(z4, z3)));
     if (equalScalar(pax, pbx) && equalScalar(pay, pby) && equalScalar(paz, pbz)) {
       return [pax, pay, paz];
     }
     return null;
   }
 
+  /** mathjs has no parallel-plane case: a zero denominator gives Infinity / NaN. */
   function intersectLinePlane(
     x1: Scalar,
     y1: Scalar,
@@ -635,24 +693,24 @@ export function createMathjsIntersect(deps: MathjsIntersectDeps): TypedFunction 
     const z1z = multiplyScalar(z1, z);
     const z2z = multiplyScalar(z2, z);
 
-    const numerator = subtract(subtract(subtract(c, x1x) as Scalar, y1y) as Scalar, z1z) as Scalar;
+    const numerator = subtract(subtract(subtract(c, x1x), y1y), z1z);
     const denominator = subtract(
-      subtract(subtract(addScalar(addScalar(x2x, y2y), z2z), x1x) as Scalar, y1y) as Scalar,
+      subtract(subtract(addScalar(addScalar(x2x, y2y), z2z), x1x), y1y),
       z1z
-    ) as Scalar;
+    );
 
     const t = divideScalar(numerator, denominator);
 
-    const px = addScalar(x1, multiplyScalar(t, subtract(x2, x1) as Scalar));
-    const py = addScalar(y1, multiplyScalar(t, subtract(y2, y1) as Scalar));
-    const pz = addScalar(z1, multiplyScalar(t, subtract(z2, z1) as Scalar));
+    const px = addScalar(x1, multiplyScalar(t, subtract(x2, x1)));
+    const py = addScalar(y1, multiplyScalar(t, subtract(y2, y1)));
+    const pz = addScalar(z1, multiplyScalar(t, subtract(z2, z1)));
     return [px, py, pz];
   }
 
-  function linePlane(x: unknown, y: unknown, plane: unknown): Scalar[] | null {
-    const xArr = toPointCoords(x);
-    const yArr = toPointCoords(y);
-    const planeArr = toPointCoords(plane);
+  function linePlane(x: unknown, y: unknown, plane: unknown): Scalar[] {
+    const xArr = coerceArr(x);
+    const yArr = coerceArr(y);
+    const planeArr = coerceArr(plane);
     if (!is3d(xArr)) {
       throw new TypeError('Array with 3 numbers or BigNumbers expected for first argument');
     }
@@ -677,10 +735,10 @@ export function createMathjsIntersect(deps: MathjsIntersectDeps): TypedFunction 
   }
 
   function lineLine(w: unknown, x: unknown, y: unknown, z: unknown): Scalar[] | null {
-    const wArr = toPointCoords(w);
-    const xArr = toPointCoords(x);
-    const yArr = toPointCoords(y);
-    const zArr = toPointCoords(z);
+    const wArr = coerceArr(w);
+    const xArr = coerceArr(x);
+    const yArr = coerceArr(y);
+    const zArr = coerceArr(z);
 
     if (wArr.length === 2) {
       if (!is2d(wArr)) {
@@ -732,21 +790,157 @@ export function createMathjsIntersect(deps: MathjsIntersectDeps): TypedFunction 
     'Array, Array, Array': linePlane,
     'Array, Array, Array, Array': lineLine,
     'Matrix, Matrix, Matrix': function (x: unknown, y: unknown, plane: unknown) {
-      const arr = linePlane(
-        (x as { valueOf(): unknown }).valueOf(),
-        (y as { valueOf(): unknown }).valueOf(),
-        (plane as { valueOf(): unknown }).valueOf()
-      );
-      return arr === null ? null : matrix(arr);
+      return matrix(linePlane(matrixData(x), matrixData(y), matrixData(plane)));
     },
     'Matrix, Matrix, Matrix, Matrix': function (w: unknown, x: unknown, y: unknown, z: unknown) {
-      const arr = lineLine(
-        (w as { valueOf(): unknown }).valueOf(),
-        (x as { valueOf(): unknown }).valueOf(),
-        (y as { valueOf(): unknown }).valueOf(),
-        (z as { valueOf(): unknown }).valueOf()
-      );
+      const arr = lineLine(matrixData(w), matrixData(x), matrixData(y), matrixData(z));
       return arr === null ? null : matrix(arr);
     },
-  }) as TypedFunction;
+  });
 }
+
+/** The record that the native typed `Array -> Matrix` conversion makes of an array. */
+interface ConvertedArray {
+  rows: number;
+  cols: number;
+  data: Scalar[];
+}
+
+function isConvertedArray(value: unknown): value is ConvertedArray {
+  if (typeof value !== 'object' || value === null) return false;
+  const record = value as Partial<ConvertedArray>;
+  return (
+    typeof record.rows === 'number' && typeof record.cols === 'number' && Array.isArray(record.data)
+  );
+}
+
+/**
+ * The array data of a `Matrix` argument (mathjs `x.valueOf()`).
+ *
+ * When Matrix and Array arguments are mixed, mathjs converts each Array with its
+ * `matrix` function. The native typed universe converts it to a plain
+ * `{ rows, cols, data }` record instead: `cols` is 0 for a 1-dim array, and `data`
+ * is the array flattened by one level.
+ */
+function matrixData(value: unknown): unknown {
+  if (isConvertedArray(value)) {
+    const { rows, cols, data } = value;
+    if (cols === 0) return data;
+    const nested: Scalar[][] = [];
+    for (let r = 0; r < rows; r++) nested.push(data.slice(r * cols, (r + 1) * cols));
+    return nested;
+  }
+  return (value as { valueOf(): unknown }).valueOf();
+}
+
+/** What a compat instance supplies to its geometry functions. */
+export interface CompatGeometryOptions {
+  /** The live instance config: `relTol` is read on every `intersect` call. */
+  config: { relTol?: number };
+  /**
+   * Reads a function of the instance by name, at call time. mathjs builds
+   * `distance` and `intersect` from the functions of its own instance, so the
+   * compat ones use the compat instance functions (`subtract`, `multiplyScalar`,
+   * `matrix`, ...), which already follow mathjs for mixed scalar types.
+   */
+  scope: (name: string) => unknown;
+}
+
+/** The mathjs 15.3.0 `distance` and `intersect` of one compat instance. */
+export interface CompatGeometry {
+  distance: GeometryTypedFunction;
+  intersect: GeometryTypedFunction;
+}
+
+function isNumberOrBigNumber(x: unknown): boolean {
+  return typeof x === 'number' || isBigNumber(x);
+}
+
+/**
+ * Build `distance` and `intersect` for a compat instance.
+ *
+ * Every dependency is the instance function of that name, read when it is called.
+ * Two exceptions: for number and BigNumber operands `smaller` and `equalScalar`
+ * are the factory relationals, which apply the ambient `relTol` / `absTol` (the
+ * instance wrapper sets it with `runWithConfig`) as mathjs does. The compat
+ * `smaller` and `equalScalar` use the default tolerances whatever the config.
+ *
+ * @param options - The instance config and the lookup of its functions.
+ * @returns The two typed functions.
+ */
+export function createCompatGeometry(options: CompatGeometryOptions): CompatGeometry {
+  const { config, scope } = options;
+  const unary =
+    (name: string): Unary =>
+    (x) =>
+      (scope(name) as Unary)(x);
+  const binary =
+    (name: string): Binary =>
+    (a, b) =>
+      (scope(name) as Binary)(a, b);
+  const tolerant = (name: string, withTolerance: Binary): Binary => {
+    const fallback = binary(name);
+    return (a, b) =>
+      isNumberOrBigNumber(a) && isNumberOrBigNumber(b) ? withTolerance(a, b) : fallback(a, b);
+  };
+
+  const typed = mathFunctions.factory_compatBridge.createCompatTyped();
+  const scalarSubtract = binary('subtract');
+  /**
+   * mathjs `subtract` on two arrays of one length is `subtract` per element. The compat
+   * `subtract` gives a Fraction for a bigint minus a number inside an array and rejects
+   * an array of mathjs Fractions, while its scalar form follows mathjs for both.
+   */
+  const subtract: Binary = (a, b) =>
+    Array.isArray(a) && Array.isArray(b) && a.length === b.length
+      ? a.map((entry: unknown, i) => subtract(entry, b[i]))
+      : scalarSubtract(a, b);
+
+  const distance = createCompatDistance({
+    typed,
+    addScalar: binary('addScalar'),
+    subtractScalar: binary('subtractScalar'),
+    multiplyScalar: binary('multiplyScalar'),
+    divideScalar: binary('divideScalar'),
+    deepEqual: binary('deepEqual'),
+    sqrt: unary('sqrt'),
+    abs: unary('abs'),
+  });
+  const intersect = createCompatIntersect({
+    typed,
+    config,
+    abs: unary('abs'),
+    addScalar: binary('addScalar'),
+    matrix: unary('matrix'),
+    multiplyScalar: binary('multiplyScalar'),
+    divideScalar: binary('divideScalar'),
+    subtract,
+    smaller: tolerant('smaller', mathFunctions.factory_smaller),
+    equalScalar: tolerant('equalScalar', mathFunctions.factory_equal),
+    flatten: unary('flatten'),
+    isZero: unary('isZero'),
+    isNumeric: unary('isNumeric'),
+  });
+  return {
+    distance: withMathjsDispatchErrors('distance', distance),
+    intersect: withMathjsDispatchErrors('intersect', intersect),
+  };
+}
+
+/** The functions behind the named `distance` / `intersect` exports (default config). */
+const namedGeometry = /* #__PURE__ */ createCompatGeometry({
+  config: moduleDefaults,
+  scope: defaultInstanceMember,
+});
+
+/**
+ * Distance between two points, between a point and a line, or pairwise over a
+ * list of points, as mathjs 15.3.0 computes it.
+ */
+export const namedDistance: GeometryTypedFunction = namedGeometry.distance;
+
+/**
+ * Intersection of two lines (2D or 3D) or of a line and a plane, as mathjs
+ * 15.3.0 computes it. `null` when two lines do not meet.
+ */
+export const namedIntersect: GeometryTypedFunction = namedGeometry.intersect;

@@ -89,6 +89,16 @@ function getDefaultInstance(): Record<string, unknown> {
   return (defaultInstance ??= createInstance(allBundle, moduleDefaults));
 }
 
+/**
+ * Read a member of the default compatibility instance, which is created on first use.
+ *
+ * @param name - The member name, such as `subtract`.
+ * @returns The member; `undefined` when the instance has none of that name.
+ */
+export function defaultInstanceMember(name: string): unknown {
+  return Reflect.get(getDefaultInstance(), name);
+}
+
 /** Evaluate an expression or a collection in the default compatibility instance. */
 const defaultEvaluate = ((...args: unknown[]) =>
   (getDefaultInstance().evaluate as (...args: unknown[]) => unknown)(

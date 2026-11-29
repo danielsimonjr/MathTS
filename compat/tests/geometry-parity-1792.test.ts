@@ -2,7 +2,6 @@
  * #1792 — `distance` and `intersect` match mathjs 15.3.0 on the compat instance.
  */
 import { describe, expect, it } from 'vitest';
-import { geometrySubtract } from '../src/mathjs-geometry-parity.js';
 import { all, create } from '../src/index.js';
 
 describe('geometry parity (#1792)', () => {
@@ -137,15 +136,6 @@ describe('geometry parity (#1792)', () => {
         { pointTwoX: 2, pointTwoY: 7, pointTwoZ: 9 }
       )
     ).toBe(3);
-  });
-
-  it('geometrySubtract handles fraction pairs like mathjs', () => {
-    const f = math.fraction;
-    const a = f(7, 4);
-    const b = f(1, 4);
-    const diff = geometrySubtract(a, b) as ReturnType<typeof f>;
-    expect(diff.toString()).toBe('1.5');
-    expect(geometrySubtract([f(3, 2), f(1, 2)], [f(1, 2), f(1, 4)])).toEqual([f(1, 1), f(1, 4)]);
   });
 
   it('intersect accepts row and column vectors', () => {
