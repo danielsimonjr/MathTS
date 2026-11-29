@@ -321,6 +321,89 @@ describe('Complex', () => {
       expect(atan.im).toBeCloseTo(0);
     });
 
+    it('atan at the poles ±i is ±i∞, not NaN (#1789)', () => {
+      // (i + z)/(i − z) is 2i/0 at z = i and 0/2i at z = −i: the naive quotient gave NaN.
+      for (const re of [0, -0]) {
+        const up = new Complex(re, 1).atan();
+        expect(Object.is(up.re, re)).toBe(true);
+        expect(up.im).toBe(Infinity);
+        const down = new Complex(re, -1).atan();
+        expect(Object.is(down.re, re)).toBe(true);
+        expect(down.im).toBe(-Infinity);
+      }
+    });
+
+    it('atan on the imaginary axis: real zero inside (−i, i), ±π/2 by the side of the cut outside (#1789)', () => {
+      const inside = new Complex(0, 0.5).atan();
+      expect(Object.is(inside.re, 0)).toBe(true);
+      expect(inside.im).toBeCloseTo(Math.atanh(0.5), 15);
+      // On the cut |y| > 1 the sign of the real zero selects the side (C99 catan):
+      // +0 is continuous with Re z > 0, where Re atan → +π/2. It was −π/2 for both zeros.
+      const right = new Complex(0, 2).atan();
+      expect(right.re).toBe(Math.PI / 2);
+      expect(right.im).toBeCloseTo(0.5493061443340548, 15);
+      const left = new Complex(-0, 2).atan();
+      expect(left.re).toBe(-Math.PI / 2);
+      expect(left.im).toBeCloseTo(0.5493061443340548, 15);
+      const below = new Complex(0, -2).atan();
+      expect(below.re).toBe(Math.PI / 2);
+      expect(below.im).toBeCloseTo(-0.5493061443340548, 15);
+      // Continuity with a point just off the cut, on each side.
+      const near = new Complex(1e-12, 2).atan();
+      expect(near.re).toBeCloseTo(right.re, 10);
+      expect(near.im).toBeCloseTo(right.im, 10);
+      const nearLeft = new Complex(-1e-12, 2).atan();
+      expect(nearLeft.re).toBeCloseTo(left.re, 10);
+    });
+
+    it('atan of a large or infinite argument is ±π/2 − 1/z, not NaN or the wrong side (#1789)', () => {
+      // (i + z)/(i − z) overflowed: atan(1e200 + 1e200i) was −π/2 and atan(∞) was NaN.
+      const big = new Complex(1e200, 1e200).atan();
+      expect(big.re).toBe(Math.PI / 2);
+      expect(big.im).toBeCloseTo(5e-201, 210);
+      expect(new Complex(-1e200, 1e200).atan().re).toBe(-Math.PI / 2);
+      const realInf = new Complex(Infinity, 0).atan();
+      expect(realInf.re).toBe(Math.PI / 2);
+      expect(Object.is(realInf.im, 0)).toBe(true);
+      const negInf = new Complex(-Infinity, -0).atan();
+      expect(negInf.re).toBe(-Math.PI / 2);
+      expect(Object.is(negInf.im, -0)).toBe(true);
+      expect(new Complex(3, Infinity).atan().re).toBe(Math.PI / 2);
+      // 1 + b rounds to b from 2^53: the quotient lost the side there.
+      expect(new Complex(1, 1e17).atan().re).toBe(Math.PI / 2);
+      expect(new Complex(-1, 1e17).atan().re).toBe(-Math.PI / 2);
+      // The asymptotic branch meets the formula at the 1e8 switch, on both parts.
+      for (const [re, im] of [
+        [9e7, 3e7],
+        [3e7, -9e7],
+        [-9e7, 2],
+      ]) {
+        const below = new Complex(re, im).atan();
+        const above = new Complex(re * 1.2, im * 1.2).atan();
+        const h2 = re * re + im * im;
+        const side = re < 0 ? -Math.PI / 2 : Math.PI / 2;
+        expect(below.re).toBeCloseTo(side - re / h2, 15);
+        expect(above.re).toBeCloseTo(side - re / (1.2 * h2), 15);
+        expect(below.im / (im / h2)).toBeCloseTo(1, 7);
+        expect(above.im / (im / (1.2 * h2))).toBeCloseTo(1, 12);
+      }
+      const nan = new Complex(NaN, 1).atan();
+      expect(Number.isNaN(nan.re) && Number.isNaN(nan.im)).toBe(true);
+      // An ordinary argument is unchanged.
+      const z = new Complex(2, 3).atan();
+      expect(z.re).toBeCloseTo(1.4099210495965755, 14);
+      expect(z.im).toBeCloseTo(0.22907268296853878, 14);
+    });
+
+    it('atanh at the poles ±1 is ±∞, not NaN (#1789)', () => {
+      const plus = new Complex(1, 0).atanh();
+      expect(plus.re).toBe(Infinity);
+      expect(Object.is(plus.im, 0)).toBe(true);
+      const minus = new Complex(-1, -0).atanh();
+      expect(minus.re).toBe(-Infinity);
+      expect(Object.is(minus.im, -0)).toBe(true);
+    });
+
     it('asin/acos/atanh of infinities follow C99 / cmath (not Inf*0 NaN)', () => {
       const asinPos = new Complex(Infinity, 0).asin();
       expect(asinPos.re).toBeCloseTo(Math.PI / 2);
