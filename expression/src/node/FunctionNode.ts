@@ -7,13 +7,7 @@ import {
 } from '../utils/is.js';
 import { escape, format } from '../utils/string.js';
 import { hasOwnProperty } from '../utils/object.js';
-import {
-  getMathNamespaceBinding,
-  getSafeMethod,
-  getSafeProperty,
-  isSafeMethod,
-  isSafeProperty,
-} from '../utils/customs.js';
+import { customsFor } from '../utils/customs.js';
 import { createSubScope } from '../utils/scope.js';
 import { factory } from '../utils/factory.js';
 import type { DefaultDependencies } from '../utils/factory.js';
@@ -43,30 +37,44 @@ const functionNodeDefaults: DefaultDependencies = (supplied, missing) => {
   return fill;
 };
 
-/**
- * Sandbox-safe "is this member undefined?" test for `obj?.method()`. It never
- * reads an unsafe member: an unsafe name (`__proto__`, `constructor`, ...) that
- * exists is reported as present so the caller's getSafeMethod rejects it.
- */
-function isMissingMember(object: unknown, prop: string): boolean {
-  if (!(prop in Object(object))) return true; // absent: `in` reads no value
-  if (isSafeMethod(object, prop)) return false;
-  if (isSafeProperty(object, prop)) return getSafeProperty(object, prop) === undefined;
-  return false;
-}
-
 export const createFunctionNode = /* #__PURE__ */ factory(
   name,
   dependencies,
-  ({
-    math,
-    Node,
-    SymbolNode,
-  }: {
-    math: Record<string, unknown>;
-    Node: new (...args: unknown[]) => MathNode;
-    SymbolNode: new (name: string) => MathNode;
-  }) => {
+  (
+    {
+      math,
+      Node,
+      SymbolNode,
+    }: {
+      math: Record<string, unknown>;
+      Node: new (...args: unknown[]) => MathNode;
+      SymbolNode: new (name: string) => MathNode;
+    },
+    supplied
+  ) => {
+    const compat = supplied?.compatSyntax === true;
+    const {
+      getMathNamespaceBinding,
+      getSafeMethod,
+      getSafeProperty,
+      isSafeMethod,
+      isSafeProperty,
+    } = customsFor(supplied);
+
+    /**
+     * Sandbox-safe "is this member undefined?" test for `obj?.method()`. It never
+     * reads an unsafe member: an unsafe name (`__proto__`, `constructor`, ...) that
+     * exists is reported as present so the caller's getSafeMethod rejects it.
+     * Under the mathjs policy the test is the one of mathjs: `object[prop] === undefined`
+     * (a read, never a call; getSafeMethod still decides whether the member may be called).
+     */
+    function isMissingMember(object: unknown, prop: string): boolean {
+      if (compat) return (object as Record<string, unknown>)[prop] === undefined;
+      if (!(prop in Object(object))) return true; // absent: `in` reads no value
+      if (isSafeMethod(object, prop)) return false;
+      if (isSafeProperty(object, prop)) return getSafeProperty(object, prop) === undefined;
+      return false;
+    }
     type CompileFunction = (
       scope: Map<string, unknown>,
       args: Record<string, unknown>,

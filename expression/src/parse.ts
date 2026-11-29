@@ -443,6 +443,8 @@ export const createParse = /* #__PURE__ */ factory(
             state.comment += currentCharacter(state);
             next(state);
           }
+        } else if (compatSyntax) {
+          // mathjs has the `#` comment only: `//` and `/*` are operators there.
         } else if (c1 === '//') {
           while (currentCharacter(state) !== '\n' && currentCharacter(state) !== '') {
             next(state);
@@ -636,7 +638,8 @@ export const createParse = /* #__PURE__ */ factory(
           ) {
             next(state);
             throw createSyntaxError(state, 'Digit expected, got "' + currentCharacter(state) + '"');
-          } else {
+          } else if (!compatSyntax) {
+            // mathjs ends the number here and reads the `e` as a symbol (`2e` is `2 * e`).
             throw createSyntaxError(
               state,
               'Digit expected, got "' + (nextCharacter(state) || 'end of expression') + '"'
@@ -1993,7 +1996,20 @@ export const createParse = /* #__PURE__ */ factory(
             getToken(state);
 
             const valueNode = parseAssignment(state);
-            if (isSafeProperty(properties, key)) {
+            if (compatSyntax) {
+              // mathjs keeps every key on the node (`properties[key] = ...`), so that
+              // compiling `{constructor: 1}` throws `No access to property`. Its
+              // assignment to `__proto__` creates no key; define the others as own
+              // data properties, which never runs a setter.
+              if (key !== '__proto__') {
+                Object.defineProperty(properties, key, {
+                  value: valueNode,
+                  writable: true,
+                  enumerable: true,
+                  configurable: true,
+                });
+              }
+            } else if (isSafeProperty(properties, key)) {
               setSafeProperty(properties, key, valueNode);
             }
           }
@@ -2035,7 +2051,9 @@ export const createParse = /* #__PURE__ */ factory(
         // (`1` followed by hundreds of zeros, then `.5` is Infinity).
         // NaN is a different token result (radix suffixes such as `0xFFi16`
         // and `0b1.1`); the identifiers Infinity and NaN are symbols.
+        // mathjs has no overflow check: `1e999999` is the constant Infinity.
         if (
+          !compatSyntax &&
           numericType === 'number' &&
           typeof value === 'number' &&
           (value === Infinity || value === -Infinity)

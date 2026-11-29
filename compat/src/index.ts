@@ -2160,9 +2160,29 @@ export { docs };
 
 export { typed };
 
-export { Parser } from './named-instance-exports.js';
+export {
+  AccessorNode,
+  ArrayNode,
+  AssignmentNode,
+  BlockNode,
+  ConditionalNode,
+  ConstantNode,
+  FunctionAssignmentNode,
+  FunctionNode,
+  IndexNode,
+  Node,
+  ObjectNode,
+  OperatorNode,
+  ParenthesisNode,
+  Parser,
+  RangeNode,
+  RelationalNode,
+  SymbolNode,
+  help,
+  reviver,
+} from './named-instance-exports.js';
 
-export { compatReplacer as replacer, compatReviver as reviver } from './serialization.js';
+export { compatReplacer as replacer } from './serialization.js';
 export { compatMathjsEigs as eigs };
 export {
   compatMathjsLyap as lyap,
@@ -2201,9 +2221,12 @@ export { fix, isInteger, isNegative, isPositive, isPrime, isZero } from './shims
 type UnitMagnitude = number | ConfiguredBigNumber | MathjsFraction;
 
 /** Construct or clone a unit using the MathJS scalar signatures. */
-const namedCreateUnit: typeof mathFunctions.createUnit =
-  mathFunctions.factory_compatBridge.createUnit;
-const namedUnit = mathFunctions.factory_compatBridge.unit as {
+// Both parse a unit string: a native `UnitParseError` leaves as the mathjs
+// plain `SyntaxError`, as on a `create(all)` instance (#1843).
+const namedCreateUnit: typeof mathFunctions.createUnit = withMathjsErrors(
+  mathFunctions.factory_compatBridge.createUnit
+);
+const namedUnit = withMathjsErrors(mathFunctions.factory_compatBridge.unit) as {
   (value: string | UnitMagnitude | UnitInstance): UnitInstance;
   (value: UnitMagnitude | Complex, unit: string | UnitInstance): UnitInstance;
 } & typeof mathFunctions.unit;

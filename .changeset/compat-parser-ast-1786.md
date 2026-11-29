@@ -1,5 +1,7 @@
 ---
 '@danielsimonjr/mathts-compat': patch
+'@danielsimonjr/mathts-expression': minor
+'@danielsimonjr/mathts-functions': patch
 ---
 
-Expression parser/AST parity for mathjs 15.3.0 (#1786): deep-wrap parsed nodes for factory compile, matrix batch evaluate results, nullish scope lookup, and typed `identifier` / bigint→Fraction conversions.
+Parser, `evaluate`, `compile`, `parser()` and AST node parity with mathjs 15.3.0 (#1786, #1843 rows 1 and 6). compat builds its node classes under an opt-in mathjs policy of the expression package (`compatSyntax: true`: the mathjs member-access rules, tokenizer and LaTeX output); the default of the expression package is unchanged. `OperatorNode` lists its own keys in the mathjs order. The compat matrix bridge of functions reports a negative index with the axis length.

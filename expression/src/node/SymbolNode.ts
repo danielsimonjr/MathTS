@@ -1,7 +1,7 @@
 import { EXPRESSION_SCOPE_OMIT } from '../default-math-scope.js';
 import { nodeDefaults } from './default-node.js';
 import { escape } from '../utils/string.js';
-import { getMathNamespaceBinding, getSafeProperty } from '../utils/customs.js';
+import { customsFor } from '../utils/customs.js';
 import { factory } from '../utils/factory.js';
 import { toSymbol } from '../utils/latex.js';
 import { toMathMLSymbol } from '../utils/mathml.js';
@@ -37,7 +37,8 @@ const dependencies = ['math', '?Unit', 'Node'];
 export const createSymbolNode = /* #__PURE__ */ factory(
   name,
   dependencies,
-  ({ math, Unit, Node }: Dependencies) => {
+  ({ math, Unit, Node }: Dependencies, supplied) => {
+    const { getMathNamespaceBinding, getSafeProperty } = customsFor(supplied);
     /**
      * Check whether some name is a valueless unit like "inch".
      * @param name

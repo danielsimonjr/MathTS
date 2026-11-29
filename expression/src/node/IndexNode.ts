@@ -1,6 +1,6 @@
 import { nodeDefaults } from './default-node.js';
 import { map } from '../utils/array.js';
-import { getSafeProperty } from '../utils/customs.js';
+import { customsFor } from '../utils/customs.js';
 import { factory } from '../utils/factory.js';
 import {
   isArray,
@@ -64,7 +64,8 @@ const dependencies = ['Node', 'size'];
 export const createIndexNode = /* #__PURE__ */ factory(
   name,
   dependencies,
-  ({ Node, size }: Dependencies) => {
+  ({ Node, size }: Dependencies, supplied) => {
+    const { getSafeProperty } = customsFor(supplied);
     class IndexNode extends Node {
       dimensions: MathNode[];
       dotNotation: boolean;

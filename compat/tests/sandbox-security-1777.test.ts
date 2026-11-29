@@ -1,14 +1,10 @@
 import { describe, it, expect } from 'vitest';
 import { create, all } from '../src/index.js';
+import * as mathjs from 'mathjs';
 import {
   asMathjsExpressionScopeValue,
   unwrapMathjsExpressionScopeValue,
-  wrapCompatSandboxIndex,
 } from '../src/mathjs-factory-expression.js';
-import {
-  guardMathjsForbiddenArrayMemberAssignment,
-  guardMathjsObjectLiteralKeys,
-} from '../src/mathjs-parse-sandbox.js';
 import { remapMathjsSandboxEvaluateError } from '../src/mathjs-sandbox-errors.js';
 
 const math = create(all);
@@ -71,25 +67,62 @@ describe('#1777 compat sandbox error messages (mathjs 15.3.0 oracle)', () => {
     expect(unwrapMathjsExpressionScopeValue(123)).toBe(123);
   });
 
-  it('wrapCompatSandboxIndex passes primitives through and keeps constructor unbound', () => {
-    const prim = wrapCompatSandboxIndex(() => null);
-    expect(prim()).toBeNull();
-    const wrapped = wrapCompatSandboxIndex(() => math.index(0, 1));
-    const idx = wrapped() as { isTensor?: boolean; dimension: (n: number) => unknown };
-    expect(idx.isTensor).toBe(true);
-    expect(typeof idx.dimension).toBe('function');
-  });
+  /** The error of one evaluate call, as `Constructor: message`, or the value. */
+  function outcome(lib: { evaluate: (expr: string) => unknown }, expr: string): string {
+    try {
+      return 'value ' + JSON.stringify(lib.evaluate(expr));
+    } catch (error) {
+      return `${(error as Error).constructor.name}: ${(error as Error).message}`;
+    }
+  }
+  const oracle = mathjs.create(mathjs.all) as unknown as { evaluate: (expr: string) => unknown };
+  const subject = math as unknown as { evaluate: (expr: string) => unknown };
 
-  it('guardMathjsObjectLiteralKeys and guardMathjsForbiddenArrayMemberAssignment cover unicode and array assignments', () => {
-    expect(() => guardMathjsForbiddenArrayMemberAssignment('a.map = 1')).toThrow(
-      /No access to property "map"/
-    );
-    expect(() => guardMathjsObjectLiteralKeys('{"\\u0063onstructor": 1}')).toThrow(
+  // #1786: the index wrapper (`wrapCompatSandboxIndex`) is gone; an Index is a
+  // receiver under the mathjs member-access rules, so its methods need no proxy.
+  it('an Index answers its methods inside an expression, as in mathjs', () => {
+    for (const expr of [
+      'index(1, 2).dimension(0)',
+      'index(1, 2).size()',
+      'index(1, 2).isScalar()',
+      'index(1, 2).constructor',
+      'index(1, 2).toString()',
+    ]) {
+      expect(outcome(subject, expr), expr).toBe(outcome(oracle, expr));
+    }
+    expect(outcome(subject, 'index(1, 2).constructor')).toMatch(
       /No access to property "constructor"/
     );
-    expect(() => guardMathjsObjectLiteralKeys('x = { toString: 1 }')).toThrow(
-      /No access to property "toString"/
+  });
+
+  // #1786: the source-text guards (`guardMathjsObjectLiteralKeys`,
+  // `guardMathjsForbiddenArrayMemberAssignment`) are gone; the member-access helpers of
+  // the node classes throw the same errors, for every spelling of the key.
+  it('forbidden object-literal keys and array member assignments throw as in mathjs', () => {
+    expect(() => math.evaluate('a = [1, 2]; a.map = 1')).toThrow(/No access to property "map"/);
+    expect(() => math.evaluate('{"\\u0063onstructor": 1}')).toThrow(
+      /No access to property "constructor"/
     );
+    expect(() => math.evaluate('x = { toString: 1 }')).toThrow(/No access to property "toString"/);
+    for (const expr of [
+      'a = [1, 2]; a.map = 1',
+      'a = [1, 2]; a.filter = 1',
+      'a = [1, 2]; a.foo = 1',
+      'a = [1, 2]; a.length = 0',
+      '{"\\u0063onstructor": 1}',
+      'x = { toString: 1 }',
+      '{valueOf: 1}',
+      '{isPrototypeOf: 1}',
+      '{__proto__: 1}',
+      '{"__proto__": 1}.a',
+      '{hasOwnProperty: 2}',
+      '{constructor: 2}.constructor',
+      'o = {a: 1}; o.constructor = 2',
+      'o = {a: 1}; o.__proto__ = 2',
+      'o = {a: 1}; o["__proto__"]',
+    ]) {
+      expect(outcome(subject, expr), expr).toBe(outcome(oracle, expr));
+    }
   });
 
   it('remapMathjsSandboxEvaluateError maps index and subset errors and rethrows others', () => {

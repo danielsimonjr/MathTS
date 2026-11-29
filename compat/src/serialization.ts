@@ -115,13 +115,42 @@ export function buildInstanceReviveClasses(instance: SerializationHost): Record<
     Help: instance.Help,
     Parser: instance.Parser,
     ResultSet: instanceSymbols.ResultSet,
+    ...instanceNodeClasses(instance),
   };
+}
+
+const NODE_CLASS_NAMES = [
+  'Node',
+  'AccessorNode',
+  'ArrayNode',
+  'AssignmentNode',
+  'BlockNode',
+  'ConditionalNode',
+  'ConstantNode',
+  'FunctionAssignmentNode',
+  'FunctionNode',
+  'IndexNode',
+  'ObjectNode',
+  'OperatorNode',
+  'ParenthesisNode',
+  'RangeNode',
+  'RelationalNode',
+  'SymbolNode',
+] as const;
+
+/** The node classes of the instance: a revived node evaluates in the scope of the instance. */
+function instanceNodeClasses(instance: SerializationHost): Record<string, unknown> {
+  const classes: Record<string, unknown> = {};
+  for (const name of NODE_CLASS_NAMES) {
+    if (typeof instance[name] === 'function') classes[name] = instance[name];
+  }
+  return classes;
 }
 
 /** Bind `replacer` / `reviver` once Chain, Help, and Parser exist on the instance (#1782). */
 export function bindInstanceSerialization(instance: SerializationHost): void {
   instance.replacer = compatReplacer;
-  instance.reviver = (key: string, value: unknown) => {
+  instance.reviver = function reviver(key: string, value: unknown): unknown {
     if (value && typeof value === 'object' && findJsonTypeKey(value) !== undefined) {
       return reviveInstanceValue(key, value, instance.Unit, buildInstanceReviveClasses(instance));
     }

@@ -69,7 +69,6 @@ export {
   getMatrixDataType,
   hasNumericValue,
   Help,
-  help,
   hypot,
   ifft,
   index,

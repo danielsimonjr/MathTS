@@ -100,7 +100,9 @@ function validateIndexSelection(dimensions: IndexSelector[], size: number[]): vo
     let min = sel[0];
     let max = sel[0];
     for (const index of sel) {
-      validateIndex(index);
+      // A negative index is reported below with the axis length, as mathjs does
+      // (`IndexError(index, length)`); only the integer test runs here.
+      if (!(index < 0)) validateIndex(index);
       if (index < min) min = index;
       if (index > max) max = index;
     }

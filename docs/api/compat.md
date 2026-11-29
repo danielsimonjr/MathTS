@@ -479,7 +479,7 @@ honours `includeEnd` on those paths.
 **Dependencies** (1):
 `createTyped`
 
-**Factory / uncategorized** (670):
+**Factory / uncategorized** (669):
 `abs`
 `acos`
 `acosh`
@@ -1063,7 +1063,6 @@ honours `includeEnd` on those paths.
 `or`
 `parse`
 `parser`
-`Parser`
 `partitionSelect`
 `permutations`
 `pickRandom`
@@ -1609,7 +1608,7 @@ honours `includeEnd` on those paths.
 `zetaDependencies`
 `zpk2tfDependencies`
 
-### Classes & types (34)
+### Classes & types (35)
 
 `AccessorNode`
 `ArgumentsError`
@@ -1637,6 +1636,7 @@ honours `includeEnd` on those paths.
 `ObjectNode`
 `OperatorNode`
 `ParenthesisNode`
+`Parser`
 `Range`
 `RangeNode`
 `RelationalNode`

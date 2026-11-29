@@ -1,5 +1,5 @@
 import { nodeDefaults } from './default-node.js';
-import { getSafeProperty, setSafeProperty } from '../utils/customs.js';
+import { customsFor } from '../utils/customs.js';
 import { factory } from '../utils/factory.js';
 import { isNode } from '../utils/is.js';
 import { hasOwnProperty } from '../utils/object.js';
@@ -30,7 +30,8 @@ const dependencies = ['Node'];
 export const createObjectNode = /* #__PURE__ */ factory(
   name,
   dependencies,
-  ({ Node }: Dependencies) => {
+  ({ Node }: Dependencies, supplied) => {
+    const { getSafeProperty, setSafeProperty } = customsFor(supplied);
     function renderObjectEntries(
       properties: Record<string, MathNode>,
       entry: (key: string, node: MathNode) => string,

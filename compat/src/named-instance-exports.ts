@@ -23,7 +23,6 @@ import {
   type PhysicsEvaluateOptions,
 } from '@danielsimonjr/mathts-functions';
 import { createChain } from './chain-create.js';
-import { installParserHasInstance } from './compat-parser-api.js';
 import type { BoundInstanceConfig, CompatCreate, CompatFactoryInput } from './compat-types.js';
 import {
   createCompatBaseFormat,
@@ -124,18 +123,36 @@ const defaultParse = /* #__PURE__ */ new Proxy(mathFunctions.parse, {
 
 type CompatParser = ReturnType<typeof functionsParser>;
 
-/** Stateful expression parser for the default compatibility instance. */
-export const Parser = function Parser(options?: PhysicsEvaluateOptions): CompatParser {
-  // mathjs 15.3.0 throws this SyntaxError on a new-less call (#1774).
-  if (new.target === undefined) {
-    throw new SyntaxError('Constructor must be called with the new operator');
+/**
+ * Stateful expression parser of the default compatibility instance. The class of that
+ * instance is built on first use, so this is a forwarding stand-in: `prototype`,
+ * `fromJSON` and construction are the instance's own, and a call without `new` throws
+ * the mathjs 15.3.0 SyntaxError (#1774).
+ */
+export const Parser = /* #__PURE__ */ new Proxy(
+  function Parser(): void {} as unknown as { new (options?: PhysicsEvaluateOptions): CompatParser },
+  {
+    apply(): never {
+      throw new SyntaxError('Constructor must be called with the new operator');
+    },
+    construct(_target, args): object {
+      const Default = getDefaultInstance().Parser as new (...a: unknown[]) => object;
+      return new Default(...args);
+    },
+    get(target, key, receiver): unknown {
+      if (key === 'prototype' || key === 'fromJSON') {
+        return Reflect.get(getDefaultInstance().Parser as object, key);
+      }
+      return Reflect.get(target, key, receiver);
+    },
   }
-  return Reflect.construct(getDefaultInstance().Parser as typeof Parser, [options], new.target);
-} as unknown as { new (options?: PhysicsEvaluateOptions): CompatParser };
-installParserHasInstance(Parser);
+);
 
 /** Create a compatibility parser with its own retained scope. */
-const defaultParser = (options?: PhysicsEvaluateOptions) => new Parser(options);
+const defaultParser = ((...args: unknown[]) =>
+  (getDefaultInstance().parser as (...a: unknown[]) => unknown)(...args)) as (
+  options?: PhysicsEvaluateOptions
+) => CompatParser;
 
 const defaultChainApi = /* #__PURE__ */ createChain(
   /* #__PURE__ */ new Proxy<Record<string, unknown>>(
@@ -339,7 +356,109 @@ export {
 /** Embedded documentation — byte-identical to mathjs 15.3.0 `create(all).docs` (#G12 F5). */
 export const docs = mathjsDocs1530 as Record<string, unknown>;
 
-export { compatReplacer as replacer, compatReviver as reviver } from './serialization.js';
+export { compatReplacer as replacer } from './serialization.js';
+
+/**
+ * Restore a value from its JSON form with the classes of the default compatibility
+ * instance: a revived node, parser or unit is the one that instance would have made.
+ *
+ * @param key - The property name that `JSON.parse` passes.
+ * @param value - The parsed value.
+ * @returns The restored value, or `value` when it carries no type tag.
+ */
+export function reviver(key: string, value: unknown): unknown {
+  return (getDefaultInstance().reviver as (k: string, v: unknown) => unknown)(key, value);
+}
+
+/**
+ * Documentation of a function or constant, from the default compatibility instance: its
+ * examples run through the `evaluate` of that instance, as in mathjs.
+ */
+export const help = ((...args: unknown[]) => {
+  const instanceHelp = getDefaultInstance().help as (...a: unknown[]) => unknown;
+  try {
+    return instanceHelp(...args);
+  } catch (error) {
+    // A named function is not the function object of the default instance: mathjs finds
+    // a function by identity in its namespace, so look the named one up by its name.
+    const search = args[0];
+    if (args.length === 1 && typeof search === 'function' && search.name !== '') {
+      try {
+        return instanceHelp(search.name);
+      } catch {
+        throw error;
+      }
+    }
+    throw error;
+  }
+}) as typeof mathFunctions.help;
+
+type AnyClass = new (...args: unknown[]) => object;
+
+/**
+ * A class of the default compatibility instance as a named export. The instance is
+ * created on first use, so the export is a forwarding stand-in: construction, statics,
+ * `prototype` (so `instanceof` and `extends`) and a call without `new` all reach the
+ * class of the instance.
+ *
+ * @param name - The class name on the instance, such as `ConstantNode`.
+ * @returns The stand-in, typed as the class.
+ */
+function defaultInstanceClass<T>(name: string): T {
+  const resolve = (): AnyClass => getDefaultInstance()[name] as AnyClass;
+  // A plain function: its `prototype` is writable, so the proxy may answer with another.
+  const standIn = function (): void {} as unknown as AnyClass;
+  const proxy: AnyClass = new Proxy(standIn, {
+    construct: (_target, args: unknown[], newTarget) => {
+      const Target = resolve();
+      return Reflect.construct(Target, args, newTarget === proxy ? Target : newTarget);
+    },
+    apply: (_target, thisArg, args: unknown[]) =>
+      Reflect.apply(resolve() as unknown as (...a: unknown[]) => unknown, thisArg, args),
+    get: (_target, key) => Reflect.get(resolve(), key),
+    has: (_target, key) => Reflect.has(resolve(), key),
+    getPrototypeOf: () => Reflect.getPrototypeOf(resolve()),
+    ownKeys: () => Reflect.ownKeys(resolve()),
+    getOwnPropertyDescriptor: (_target, key) => {
+      const descriptor = Reflect.getOwnPropertyDescriptor(resolve(), key);
+      // `prototype` of the stand-in is writable and not configurable; report it so.
+      return descriptor !== undefined && key === 'prototype'
+        ? { ...descriptor, writable: true }
+        : descriptor && { ...descriptor, configurable: true };
+    },
+  });
+  return proxy as unknown as T;
+}
+
+type Symbols = typeof instanceSymbols;
+
+// The expression node classes. Those of an instance evaluate in the scope of that
+// instance, under the mathjs policy; the named ones are those of the default instance.
+export const Node: Symbols['Node'] = /* #__PURE__ */ defaultInstanceClass('Node');
+export const AccessorNode: Symbols['AccessorNode'] =
+  /* #__PURE__ */ defaultInstanceClass('AccessorNode');
+export const ArrayNode: Symbols['ArrayNode'] = /* #__PURE__ */ defaultInstanceClass('ArrayNode');
+export const AssignmentNode: Symbols['AssignmentNode'] =
+  /* #__PURE__ */ defaultInstanceClass('AssignmentNode');
+export const BlockNode: Symbols['BlockNode'] = /* #__PURE__ */ defaultInstanceClass('BlockNode');
+export const ConditionalNode: Symbols['ConditionalNode'] =
+  /* #__PURE__ */ defaultInstanceClass('ConditionalNode');
+export const ConstantNode: Symbols['ConstantNode'] =
+  /* #__PURE__ */ defaultInstanceClass('ConstantNode');
+export const FunctionAssignmentNode: Symbols['FunctionAssignmentNode'] =
+  /* #__PURE__ */ defaultInstanceClass('FunctionAssignmentNode');
+export const FunctionNode: Symbols['FunctionNode'] =
+  /* #__PURE__ */ defaultInstanceClass('FunctionNode');
+export const IndexNode: Symbols['IndexNode'] = /* #__PURE__ */ defaultInstanceClass('IndexNode');
+export const ObjectNode: Symbols['ObjectNode'] = /* #__PURE__ */ defaultInstanceClass('ObjectNode');
+export const OperatorNode: Symbols['OperatorNode'] =
+  /* #__PURE__ */ defaultInstanceClass('OperatorNode');
+export const ParenthesisNode: Symbols['ParenthesisNode'] =
+  /* #__PURE__ */ defaultInstanceClass('ParenthesisNode');
+export const RangeNode: Symbols['RangeNode'] = /* #__PURE__ */ defaultInstanceClass('RangeNode');
+export const RelationalNode: Symbols['RelationalNode'] =
+  /* #__PURE__ */ defaultInstanceClass('RelationalNode');
+export const SymbolNode: Symbols['SymbolNode'] = /* #__PURE__ */ defaultInstanceClass('SymbolNode');
 
 export * from './named-symbols.js';
 export * from './native-factory-exports.js';

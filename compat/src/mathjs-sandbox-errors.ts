@@ -1,4 +1,5 @@
 import { IndexError } from '@danielsimonjr/mathts-core/internal';
+import { toMathjsError } from './error-mapping.js';
 
 const MATHTS_SCALAR_GUARD = /^(\w+): unexpected type (.+) at index (\d+)$/;
 
@@ -78,5 +79,5 @@ export function remapMathjsSandboxEvaluateError(error: unknown): never {
       if (remapped !== null) throw remapped;
     }
   }
-  throw error;
+  throw toMathjsError(error);
 }

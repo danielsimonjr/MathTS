@@ -255,6 +255,131 @@ const safeNativeMethods = {
   toLocaleString: true,
 };
 
+/**
+ * The member-access helpers one node class uses. Every property read, property
+ * write and method lookup of an expression goes through one of these.
+ */
+export interface Customs {
+  getSafeProperty(object: unknown, prop: unknown): unknown;
+  setSafeProperty(object: unknown, prop: unknown, value: unknown): unknown;
+  getSafeMethod(object: unknown, method: unknown): unknown;
+  isSafeMethod(object: unknown, method: unknown): boolean;
+  isSafeProperty(object: unknown, prop: unknown): boolean;
+  getMathNamespaceBinding(object: unknown, prop: unknown): unknown;
+}
+
+/** The default helpers: the hardened rules of this package. */
+export const strictCustoms: Customs = {
+  getSafeProperty,
+  setSafeProperty,
+  getSafeMethod,
+  isSafeMethod,
+  isSafeProperty,
+  getMathNamespaceBinding,
+};
+
+const COMPAT_SAFE_NATIVE_METHODS: ReadonlySet<string> = new Set([
+  'toString',
+  'valueOf',
+  'toLocaleString',
+]);
+
+function compatIsSafeObjectProperty(object: unknown, prop: unknown): boolean {
+  if (!isPlainObject(object)) return false;
+  return !((prop as string) in Object.prototype);
+}
+
+function compatIsSafeArrayProperty(array: unknown, prop: unknown): boolean {
+  if (!Array.isArray(array)) return false;
+  return (
+    typeof prop === 'number' ||
+    (typeof prop === 'string' && /^\d+$/.test(prop)) ||
+    prop === 'length'
+  );
+}
+
+function compatIsSafeProperty(object: unknown, prop: unknown): boolean {
+  return compatIsSafeObjectProperty(object, prop) || compatIsSafeArrayProperty(object, prop);
+}
+
+function compatIsSafeMethod(object: unknown, method: unknown): boolean {
+  if (
+    object === null ||
+    object === undefined ||
+    typeof (object as Record<string, unknown>)[method as string] !== 'function'
+  ) {
+    return false;
+  }
+  // UNSAFE: ghosted, e.g. an own `toString` over the inherited one
+  if (
+    hasOwnProperty(object, method as string) &&
+    (method as string) in Object.getPrototypeOf(object)
+  ) {
+    return false;
+  }
+  // SAFE: whitelisted
+  if (COMPAT_SAFE_NATIVE_METHODS.has(method as string)) return true;
+  // UNSAFE: inherited from the Object prototype, e.g. constructor
+  if ((method as string) in Object.prototype) return false;
+  // UNSAFE: inherited from the Function prototype, e.g. call, apply
+  if ((method as string) in Function.prototype) return false;
+  return true;
+}
+
+function compatGetSafeProperty(object: unknown, prop: unknown): unknown {
+  if (compatIsSafeProperty(object, prop)) {
+    return (object as Record<string, unknown>)[prop as string];
+  }
+  if (compatIsSafeMethod(object, prop)) {
+    throw new Error('Cannot access method "' + String(prop) + '" as a property');
+  }
+  if (object === null || object === undefined) {
+    throw new TypeError('Cannot access property "' + String(prop) + '": object is ' + object);
+  }
+  throw new Error('No access to property "' + String(prop) + '"');
+}
+
+function compatSetSafeProperty(object: unknown, prop: unknown, value: unknown): unknown {
+  if (compatIsSafeProperty(object, prop)) {
+    (object as Record<string, unknown>)[prop as string] = value;
+    return value;
+  }
+  throw new Error('No access to property "' + String(prop) + '"');
+}
+
+function compatGetSafeMethod(object: unknown, method: unknown): unknown {
+  if (!compatIsSafeMethod(object, method)) {
+    throw new Error('No access to method "' + String(method) + '"');
+  }
+  return (object as Record<string, unknown>)[method as string];
+}
+
+/**
+ * The helpers of the `'compat'` policy: the rules of mathjs 15.3.0
+ * (`utils/customs.js`), rule for rule. They still refuse `constructor`,
+ * `__proto__` and every other name of `Object.prototype` and
+ * `Function.prototype`, and a ghosted method. They are wider than
+ * {@link strictCustoms} in what mathjs allows: a method of any receiver that
+ * its prototype defines (`"a".toUpperCase()`), and every own-named property of
+ * a plain object. Only a node class built with `compatSyntax: true` gets them.
+ */
+export const compatCustoms: Customs = {
+  getSafeProperty: compatGetSafeProperty,
+  setSafeProperty: compatSetSafeProperty,
+  getSafeMethod: compatGetSafeMethod,
+  isSafeMethod: compatIsSafeMethod,
+  isSafeProperty: compatIsSafeProperty,
+  getMathNamespaceBinding: compatGetSafeProperty,
+};
+
+/**
+ * The helpers for one factory call: {@link compatCustoms} when the caller
+ * supplied `compatSyntax: true` (the mathjs policy), else {@link strictCustoms}.
+ */
+export function customsFor(supplied?: Record<string, unknown>): Customs {
+  return supplied?.compatSyntax === true ? compatCustoms : strictCustoms;
+}
+
 export { getSafeProperty, getMathNamespaceBinding };
 export { setSafeProperty };
 export { isSafeProperty };

@@ -87,6 +87,7 @@ export function wrapBlockArrayAsResultSet(
   ResultSetCtor: new (entries?: unknown[]) => unknown
 ): unknown {
   if (!isMultiStatementExpression(expr)) return value;
+  if (value === undefined || value === null) return value;
   const ctor = (value as { constructor?: { prototype?: { isResultSet?: boolean } } }).constructor;
   if (ctor?.prototype?.isResultSet === true) return value;
   if (Array.isArray(value)) return new ResultSetCtor(value);

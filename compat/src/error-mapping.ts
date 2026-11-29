@@ -18,7 +18,11 @@
  * `mathjs-parity-g02.ts` are a different thing: they depend on the arguments of
  * one function and rewrite a message.
  */
-import { AmbiguousUnitError, UnitParseError } from '@danielsimonjr/mathts-core';
+import {
+  AmbiguousUnitError,
+  DimensionMismatchError,
+  UnitParseError,
+} from '@danielsimonjr/mathts-core';
 import {
   DomainError,
   MathError,
@@ -56,9 +60,10 @@ const MATHJS_SHAPE_BY_CODE: Readonly<Record<ErrorCode, MathjsShape>> = {
   PARSE_ERROR: 'SyntaxError',
   UNIT_PARSE: 'SyntaxError',
   // mathjs has no error class for an ambiguous unit or a unit dimension
-  // mismatch of its own: the first is a parse failure, the second passes.
+  // mismatch of its own: the first is a parse failure, the second a plain
+  // Error (`Units do not match ('kg' != '5 cm')`, #1786).
   UNIT_AMBIGUOUS: 'SyntaxError',
-  UNIT_DIMENSION_MISMATCH: 'same',
+  UNIT_DIMENSION_MISMATCH: 'Error',
 };
 
 /**
@@ -73,6 +78,7 @@ const TRANSLATED_PROTOTYPES: ReadonlySet<object> = new Set<object>([
   ParseError.prototype,
   UnitParseError.prototype,
   AmbiguousUnitError.prototype,
+  DimensionMismatchError.prototype,
 ]);
 
 /**

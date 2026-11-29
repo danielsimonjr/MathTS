@@ -1,12 +1,8 @@
 /**
- * Compat-only `toTex` adapters for #1577 (unit names) and #1578 (boolean spacing).
- * Native expression output is unchanged; these run only on compat instance parse.
+ * Compat-only `toTex` adapter for #1577 (unit names). The operator spacing of #1578 and
+ * the relational parenthesis are the mathjs policy of the expression package's nodes.
  */
 
-import {
-  mathjsCompatRelationalParenthesisToTex,
-  mathjsCompatToTexString,
-} from './totex-boolean-spacing.js';
 import { MATHJS_PARITY_NAMES } from './parity-names.generated.js';
 
 const MATHJS_PARITY_NAME_SET = new Set<string>(MATHJS_PARITY_NAMES);
@@ -23,11 +19,6 @@ type MathNodeLike = {
 
 type UnitLike = { isValuelessUnit: (name: string) => boolean };
 
-function visitMathNode(node: MathNodeLike, visit: (node: MathNodeLike) => void): void {
-  visit(node);
-  node.forEach((child) => visitMathNode(child, visit));
-}
-
 /** mathjs suppresses unit TeX only when the name is also on the mathjs instance. */
 function instanceNameBlocksUnitSymbol(name: string, math: Record<string, unknown>): boolean {
   if (typeof math[name] === 'undefined') return false;
@@ -40,73 +31,40 @@ function symbolUnitToTex(name: string): string {
   return symbol[0] === '\\' ? symbol : ` ${symbol}`;
 }
 
-function patchSymbolNodesForMathjsToTex(
-  node: MathNodeLike,
+/**
+ * Make `SymbolNode._toTex` of one compat instance print a unit name as mathjs 15.3.0 does.
+ * mathjs prints a symbol as a unit when the name is a valueless unit and its own
+ * namespace does not define it; compat defines more names than mathjs, so the test
+ * reads the mathjs name list.
+ *
+ * The override sits on the class prototype. Nothing is defined on a node: an own
+ * method over an inherited one is a ghosted method, which the member-access rules
+ * refuse (`parse("x").toTex()` inside an expression), and a node made by `map`,
+ * `transform`, `clone` or a constructor call is covered too.
+ */
+export function installCompatSymbolToTex(
+  SymbolNodeClass: { prototype: object },
   math: Record<string, unknown>,
   Unit: UnitLike
 ): void {
-  visitMathNode(node, (current) => {
-    if (current.type !== 'SymbolNode' || typeof current.name !== 'string') return;
-    const symbolName = current.name;
-    const original = current._toTex.bind(current);
-    current._toTex = (options?: ToTexOptions) => {
-      const isUnit =
-        Unit.isValuelessUnit(symbolName) && !instanceNameBlocksUnitSymbol(symbolName, math);
-      if (!isUnit) return original(options);
-      return symbolUnitToTex(symbolName);
-    };
-  });
-}
-
-function patchRelationalNodesForMathjsParenthesisQuirk(node: MathNodeLike): void {
-  visitMathNode(node, (current) => {
-    if (current.type !== 'RelationalNode') return;
-    const original = current._toTex.bind(current);
-    current._toTex = (options?: ToTexOptions) => {
-      let tex = original(options);
-      if (options?.parenthesis === 'all') tex = mathjsCompatRelationalParenthesisToTex(tex);
-      return tex;
-    };
-  });
-}
-
-function patchBooleanOperatorToTex(node: MathNodeLike): void {
-  if (typeof node.toTex !== 'function') return;
-  const original = node.toTex.bind(node);
-  Object.defineProperty(node, 'toTex', {
-    value: (options?: ToTexOptions) => mathjsCompatToTexString(original(options)),
-    writable: true,
-    enumerable: false,
-    configurable: true,
-  });
-}
-
-function patchOneParsedTree(
-  node: MathNodeLike,
-  mathScope: Record<string, unknown>,
-  Unit: UnitLike
-): void {
-  patchSymbolNodesForMathjsToTex(node, mathScope, Unit);
-  patchRelationalNodesForMathjsParenthesisQuirk(node);
-  patchBooleanOperatorToTex(node);
-}
-
-/**
- * Wrap a scoped parse function so its nodes match mathjs 15.3.0 `toTex`.
- */
-export function patchParseForMathjsToTex<T extends MathNodeLike>(
-  parseFn: (expr: string, options?: ToTexOptions) => T,
-  mathScope: Record<string, unknown>,
-  Unit: UnitLike
-): typeof parseFn {
-  const wrapped = (expr: string, options?: ToTexOptions) => {
-    const node = options === undefined ? parseFn(expr) : parseFn(expr, options);
-    if (Array.isArray(node)) {
-      for (const entry of node) patchOneParsedTree(entry, mathScope, Unit);
-    } else {
-      patchOneParsedTree(node, mathScope, Unit);
-    }
-    return node;
+  const proto = SymbolNodeClass.prototype as {
+    _toTex: (this: MathNodeLike, options?: ToTexOptions) => string;
   };
-  return Object.assign(wrapped, parseFn) as typeof parseFn;
+  const original = proto._toTex;
+  Object.defineProperty(proto, '_toTex', {
+    value: function _toTex(this: MathNodeLike, options?: ToTexOptions): string {
+      const symbolName = this.name;
+      if (
+        typeof symbolName === 'string' &&
+        Unit.isValuelessUnit(symbolName) &&
+        !instanceNameBlocksUnitSymbol(symbolName, math)
+      ) {
+        return symbolUnitToTex(symbolName);
+      }
+      return original.call(this, options);
+    },
+    writable: true,
+    configurable: true,
+    enumerable: false,
+  });
 }

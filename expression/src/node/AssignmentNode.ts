@@ -1,6 +1,6 @@
 import { nodeDefaults } from './default-node.js';
 import { isAccessorNode, isIndexNode, isNode, isSymbolNode } from '../utils/is.js';
-import { getSafeProperty, setSafeProperty } from '../utils/customs.js';
+import { customsFor } from '../utils/customs.js';
 import { factory } from '../utils/factory.js';
 import { accessFactory } from './utils/access.js';
 import { assignFactory } from './utils/assign.js';
@@ -36,19 +36,25 @@ type RuntimeIndex = {
 export const createAssignmentNode = /* #__PURE__ */ factory(
   name,
   dependencies,
-  ({
-    subset,
-    matrix,
-    Node,
-  }: {
-    subset: (...args: unknown[]) => unknown;
-    matrix?: (data: unknown[]) => {
-      subset(index: unknown, value: unknown): { valueOf(): unknown[] };
-    };
-    Node: new (...args: unknown[]) => MathNode;
-  }) => {
-    const access = accessFactory({ subset });
-    const assign = assignFactory({ subset, matrix });
+  (
+    {
+      subset,
+      matrix,
+      Node,
+    }: {
+      subset: (...args: unknown[]) => unknown;
+      matrix?: (data: unknown[]) => {
+        subset(index: unknown, value: unknown): { valueOf(): unknown[] };
+      };
+      Node: new (...args: unknown[]) => MathNode;
+    },
+    supplied
+  ) => {
+    const compat = supplied?.compatSyntax === true;
+    const customs = customsFor(supplied);
+    const { getSafeProperty, setSafeProperty } = customs;
+    const access = accessFactory({ subset, customs, compat });
+    const assign = assignFactory({ subset, matrix, customs, compat });
 
     /*
      * Is parenthesis needed?
