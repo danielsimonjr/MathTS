@@ -47,10 +47,10 @@ const TYPES_BEFORE_IDENTIFIER = new Set([
  * mathjs joins the names of every type that matches, in registration order.
  */
 function mathjsActualLabel(actual: string, isIdentifier: boolean): string {
-  const names = actual
-    .split(' | ')
-    .filter((part) => !NATIVE_ONLY_TYPE_NAMES.has(part) && part !== 'identifier');
-  if (isIdentifier) {
+  const parts = actual.split(' | ');
+  const names = parts.filter((part) => !NATIVE_ONLY_TYPE_NAMES.has(part) && part !== 'identifier');
+  // A scalar function of the mathjs dispatch bundle (#1787) already names the identifier type.
+  if (isIdentifier || parts.includes('identifier')) {
     let at = 0;
     while (at < names.length && TYPES_BEFORE_IDENTIFIER.has(names[at])) at++;
     names.splice(at, 0, 'identifier');

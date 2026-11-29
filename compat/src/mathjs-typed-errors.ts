@@ -553,9 +553,20 @@ export function toMathjsTypedError(
 ): unknown {
   if (!(error instanceof TypeError)) return error;
   const carried = (error as { data?: MathjsTypedErrorData }).data;
-  const data =
-    carried !== null && typeof carried === 'object' ? carried : dataFromMessage(error.message);
+  const written = dataFromMessage(error.message);
+  let data = carried !== null && typeof carried === 'object' ? carried : written;
   if (!data) return error;
+  // An adapter that changed the `actual:` label of the message kept the data of the
+  // native error; the message is what it corrected.
+  if (
+    written?.category === 'wrongType' &&
+    data.category === 'wrongType' &&
+    data !== written &&
+    Array.isArray(data.actual) &&
+    written.actual?.join(' | ') !== data.actual.join(' | ')
+  ) {
+    data = { ...data, actual: written.actual };
+  }
   if (data.category === 'tooManyArgs') {
     // An adapter that wrote the message of typed-function left out its data.
     return carried === data ? error : Object.assign(new TypeError(error.message), { data });
@@ -592,5 +603,14 @@ export function toMathjsTypedError(
     next = { category: 'tooFewArgs', fn: name, index, expected };
   }
   if (message === error.message && carried === data) return error;
+  if (
+    message === error.message &&
+    carried !== null &&
+    typeof carried === 'object' &&
+    Array.isArray(carried.actual) &&
+    next.actual?.join(' | ') === carried.actual.join(' | ')
+  ) {
+    return error;
+  }
   return Object.assign(new TypeError(message), { data: next });
 }

@@ -1594,13 +1594,13 @@ describe('#1792 oracle sweep: the surface around the two functions', () => {
 });
 
 /**
- * Cases where `intersect` still differs from mathjs because a compat SCALAR function that it
- * calls differs from mathjs. mathjs builds `intersect` from the functions of its instance,
- * and so does compat, so the divergence is the scalar function's, shown by `cause`. Each
- * entry must keep failing in both places: when the scalar function is fixed, the entry
- * fails this test and is removed.
+ * Cases where `intersect` differed from mathjs because a compat SCALAR function that it
+ * calls differed from mathjs. mathjs builds `intersect` from the functions of its instance,
+ * and so does compat, so the divergence was the scalar function's, shown by `cause`.
+ * #1787 gave the scalar functions the dispatch of mathjs: the scalar call and `intersect`
+ * both equal the oracle now.
  */
-const INHERITED: { label: string; args: Args; cause: [string, Args] }[] = [
+const SCALAR_DISPATCH: { label: string; args: Args; cause: [string, Args] }[] = [
   {
     label: 'Fraction and BigNumber coordinates (mathjs refuses the implicit conversion)',
     args: (m) => [
@@ -1640,6 +1640,24 @@ const INHERITED: { label: string; args: Args; cause: [string, Args] }[] = [
     ],
     cause: ['subtract', (m) => [m.fraction(1, 3), 7n]],
   },
+];
+
+describe('#1792 scalar dispatch that #1787 aligned with mathjs', () => {
+  for (const { label, args, cause } of SCALAR_DISPATCH) {
+    it(`${label}: the scalar function and intersect equal the oracle`, () => {
+      const [causeFn, causeArgs] = cause;
+      expect(outcome(compat, causeFn, causeArgs)).toBe(outcome(oracle, causeFn, causeArgs));
+      expect(outcome(compat, 'intersect', args)).toBe(outcome(oracle, 'intersect', args));
+    });
+  }
+});
+
+/**
+ * Cases where `intersect` still differs from mathjs because a compat SCALAR function that it
+ * calls differs from mathjs. Each entry must keep failing in both places: when the scalar
+ * function is fixed, the entry fails this test and is removed.
+ */
+const INHERITED: { label: string; args: Args; cause: [string, Args] }[] = [
   {
     label: 'a matrix as a coordinate',
     args: (m) => [

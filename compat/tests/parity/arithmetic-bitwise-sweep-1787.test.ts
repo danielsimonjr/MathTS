@@ -225,6 +225,51 @@ describe('#1787 typed errors of the functions outside the sweep', () => {
   });
 });
 
+describe('#1787 the dispatch functions follow the instance', () => {
+  it('a config change after the first call changes the results as in mathjs', () => {
+    const { mathjs, compat } = pair();
+    const outcomes = (L: SweepLib): string[] => {
+      const run = (fn: string, ...values: unknown[]): string =>
+        describeOutcome(L, {
+          fn,
+          operands: values.map((value) => ({ type: '', label: '', make: () => value })),
+        });
+      const before = [run('sqrt', -4), run('log', -1), run('pow', -8, 1 / 3), run('add', '2', 3)];
+      (L.config as (options: Record<string, unknown>) => unknown)({
+        predictable: true,
+        number: 'BigNumber',
+      });
+      const after = [run('sqrt', -4), run('log', -1), run('pow', -8, 1 / 3), run('add', '2', 3)];
+      return [...before, ...after];
+    };
+    const expected = outcomes(mathjs);
+    expect(outcomes(compat)).toEqual(expected);
+    expect(expected[0]).not.toBe(expected[4]);
+  });
+
+  it('a function that the caller imports with override replaces the dispatch function', () => {
+    const { compat } = pair();
+    (compat.import as (functions: Record<string, unknown>, options: { override: boolean }) => void)(
+      { add: () => 'mine' },
+      { override: true }
+    );
+    expect((compat.add as (a: number, b: number) => unknown)(1, 2)).toBe('mine');
+  });
+
+  it('results carry the BigNumber and matrix classes of the instance', () => {
+    const { compat } = pair({ number: 'BigNumber' });
+    const BigNumber = compat.BigNumber as new (value: number) => object;
+    const DenseMatrix = compat.DenseMatrix as new (data: unknown) => object;
+    const call = (name: string, ...args: unknown[]): unknown =>
+      (compat[name] as (...values: unknown[]) => unknown)(...args);
+    expect(call('add', new BigNumber(1), 2)).toBeInstanceOf(BigNumber);
+    expect(call('pow', new BigNumber(2), new BigNumber(0.5))).toBeInstanceOf(BigNumber);
+    expect(call('multiply', compat.matrix([[1, 2]]), 2)).toBeInstanceOf(DenseMatrix);
+    const unit = call('pow', compat.unit(5, 'cm'), new BigNumber(2)) as { value: unknown };
+    expect(unit.value).toBeInstanceOf(BigNumber);
+  });
+});
+
 describe('#1787 complex.js arithmetic on the Complex class', () => {
   it('the imaginary unit constant has the arithmetic of the instance', () => {
     expectSame('i * Infinity', 'multiply', (L) => [L.i, Infinity]);
