@@ -14,6 +14,7 @@ import { getSafeProperty } from '../utils/customs.js';
 import { factory } from '../utils/factory.js';
 import { accessFactory } from './utils/access.js';
 import type { MathNode, StringOptions } from './Node.js';
+import { jsonTagged, type JsonTagged } from '@danielsimonjr/mathts-core/internal';
 
 const name = 'AccessorNode';
 const dependencies = ['subset', 'Node'];
@@ -272,18 +273,15 @@ export const createAccessorNode = /* #__PURE__ */ factory(
       /**
        * Get a JSON representation of the node
        */
-      toJSON(): {
-        mathjs: string;
-        object: MathNode;
-        index: IndexNodeChild;
-        optionalChaining: boolean;
-      } {
-        return {
-          mathjs: name,
+      toJSON(): JsonTagged<
+        string,
+        { object: MathNode; index: IndexNodeChild; optionalChaining: boolean }
+      > {
+        return jsonTagged(name, {
           object: this.object,
           index: this.index,
           optionalChaining: this.optionalChaining,
-        };
+        });
       }
 
       /**

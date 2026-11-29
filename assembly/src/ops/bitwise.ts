@@ -13,8 +13,7 @@
  * stored in a parallel `Int32Array`.
  *
  * These elementwise variants are what `functions/src/typed/bitwise.ts`
- * dispatches to for large `Int32Array` inputs when the AS backend is
- * selected via `MATHJS_WASM_BACKEND=assemblyscript`.
+ * dispatches to for large `Int32Array` inputs once the AS binary is loaded.
  */
 
 /**

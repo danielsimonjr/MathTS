@@ -6,6 +6,7 @@
 import type { Scalar, IFraction } from './interfaces.js';
 import { FRACTION_BRAND, defineTypeMarkers } from './type-marker.js';
 import { gcdBigInt } from './bigint-gcd.js';
+import { jsonTagged, type JsonTagged } from '../json-tag.js';
 
 /** A BigNumber, seen through its type marker, so this module does not import the BigNumber module. */
 interface BigNumberLike {
@@ -447,14 +448,13 @@ export class Fraction implements IFraction {
     );
   }
 
-  toJSON(): { mathjs: string; n: number | string; d: number | string } {
+  toJSON(): JsonTagged<'Fraction', { n: number | string; d: number | string }> {
     const nNum = Number(this.numerator);
     const dNum = Number(this.denominator);
-    return {
-      mathjs: 'Fraction',
+    return jsonTagged('Fraction', {
       n: Number.isSafeInteger(nNum) ? nNum : this.numerator.toString(),
       d: Number.isSafeInteger(dNum) ? dNum : this.denominator.toString(),
-    };
+    });
   }
 
   /**

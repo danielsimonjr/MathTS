@@ -3,7 +3,7 @@
  * parity, #1575 G20), split beside the method helpers in
  * {@link ./chain-methods.ts}.
  */
-import { factory_mathjsCompat } from '@danielsimonjr/mathts-functions';
+import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
 import { attachImportProxies, chainify } from './chain-methods.js';
 import type {
   Chain,
@@ -14,7 +14,7 @@ import type {
   TypedLike,
 } from './chain-types.js';
 
-const { isChain: isChainValue } = factory_mathjsCompat.checks;
+const { isChain: isChainValue } = factory_compatBridge.checks;
 
 /** Reads the typed dispatcher off a math-like instance when one is available, so
  * `createChain` can resolve methods against the instance's own typed functions
@@ -44,9 +44,9 @@ export function createChain(
   Chain: CompatChainCtor;
 } {
   const format: FormatFn =
-    options?.format ?? ((value) => String(factory_mathjsCompat.string(value)));
+    options?.format ?? ((value) => String(factory_compatBridge.string(value)));
   const typed: TypedLike =
-    options?.typed ?? (factory_mathjsCompat.createCompatTyped() as TypedLike);
+    options?.typed ?? (factory_compatBridge.createCompatTyped() as TypedLike);
 
   class ChainClass implements CompatChainInstance {
     readonly type = 'Chain';

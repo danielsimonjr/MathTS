@@ -1,7 +1,7 @@
 import { factory } from '../utils/factory.js';
 import { assertAllocSize } from '../utils/limits.js';
 import type { TypedFunction } from '../core/function/typed.js';
-import type { MathJsConfig } from '../core/config.js';
+import type { ConfigOptions } from '../core/config.js';
 
 // Type definitions for nthRoots
 interface ComplexType {
@@ -18,7 +18,7 @@ interface ComplexConstructor {
 
 interface NthRootsDependencies {
   typed: TypedFunction;
-  config: MathJsConfig;
+  config: ConfigOptions;
   divideScalar: TypedFunction;
   Complex: ComplexConstructor;
 }

@@ -2,7 +2,7 @@ import { factory } from '../utils/factory.js';
 import { noBignumber, noMatrix } from '../utils/noop.js';
 import { assertAllocSize } from '../utils/limits.js';
 import type { TypedFunction } from '../core/function/typed.js';
-import type { MathJsConfig } from '../core/config.js';
+import type { ConfigOptions } from '../core/config.js';
 
 // Type definitions for range
 interface MatrixType {
@@ -19,7 +19,7 @@ interface BigNumberConstructor {
 
 interface RangeDependencies {
   typed: TypedFunction;
-  config: MathJsConfig;
+  config: ConfigOptions;
   matrix?: MatrixConstructor;
   bignumber?: BigNumberConstructor;
   smaller: (a: unknown, b: unknown) => boolean;

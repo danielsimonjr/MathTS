@@ -247,7 +247,7 @@ describe('FunctionAssignmentNode - toJSON / fromJSON', () => {
   it('toJSON returns correct shape with params as objects', () => {
     const node = new FunctionAssignmentNode('f', ['x'], makeConst(1));
     const json = node.toJSON();
-    expect(json.mathjs).toBe('FunctionAssignmentNode');
+    expect(json.mathts).toBe('FunctionAssignmentNode');
     expect(json.name).toBe('f');
     expect(json.params).toEqual([{ name: 'x', type: 'any' }]);
   });

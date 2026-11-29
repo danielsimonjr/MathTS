@@ -338,7 +338,7 @@ describe('OperatorNode - structural helpers', () => {
   it('toJSON / fromJSON roundtrip', () => {
     const n = new OperatorNode('+', 'add', [new ConstantNode(1), new ConstantNode(2)]);
     const json = n.toJSON();
-    expect(json.mathjs).toBe('OperatorNode');
+    expect(json.mathts).toBe('OperatorNode');
     expect(json.op).toBe('+');
     expect(json.fn).toBe('add');
     const restored = OperatorNode.fromJSON({

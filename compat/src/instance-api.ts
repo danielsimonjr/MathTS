@@ -20,7 +20,7 @@ import { newOperatorGuard } from './constructors-without-new.js';
 import { createHelpClass } from '@danielsimonjr/mathts-expression';
 import {
   createInstanceEvaluator,
-  factory_mathjsCompat,
+  factory_compatBridge,
   EVALUATE_SCOPE_OMIT,
   parser as functionsParser,
   runWithConfig,
@@ -74,7 +74,7 @@ export interface CompatExpressionLayers {
   mathWithTransform: Record<string, unknown>;
 }
 
-type Emitter = ReturnType<typeof factory_mathjsCompat.attachEmitter>;
+type Emitter = ReturnType<typeof factory_compatBridge.attachEmitter>;
 type InstanceEvaluator = ReturnType<typeof createInstanceEvaluator>;
 type CompiledExpression = ReturnType<InstanceEvaluator['compile']>;
 type ExpressionScope = Parameters<CompiledExpression['evaluate']>[0];
@@ -266,7 +266,7 @@ export function wireMathjsInstanceApi(
     },
   };
 
-  const instanceTyped = factory_mathjsCompat.createCompatTyped();
+  const instanceTyped = factory_compatBridge.createCompatTyped();
   const instanceBigNumber =
     (instance.BigNumber as typeof CompatBigNumber | undefined) ?? CompatBigNumber;
   instanceTyped.addConversion(
@@ -291,15 +291,15 @@ export function wireMathjsInstanceApi(
   // those 26 replaced by their transforms (the mathjs layout).
   const transforms = buildExpressionTransforms(mathNs as Record<string, unknown>);
   expressionLayers.transform = transforms;
-  const emitter = factory_mathjsCompat.attachEmitter({});
+  const emitter = factory_compatBridge.attachEmitter({});
   mathNs.emit = emitter.emit;
   instance.on = emitter.on;
   instance.off = emitter.off;
   instance.once = emitter.once;
 
   if (defaultRandom.size > 0) {
-    const factories = factory_mathjsCompat.createCompatRandomSources(
-      currentConfig as Parameters<typeof factory_mathjsCompat.createCompatRandomSources>[0],
+    const factories = factory_compatBridge.createCompatRandomSources(
+      currentConfig as Parameters<typeof factory_compatBridge.createCompatRandomSources>[0],
       (event: string, callback: (current: MathJSConfig, previous: MathJSConfig) => void) =>
         emitter.on(event, (...args) => {
           callback(...(args as Parameters<typeof callback>));
@@ -690,7 +690,7 @@ export function wireMathjsInstanceApi(
       unit as { isValuelessUnit: (name: string) => boolean }
     );
     // Copy `isValidLatinOrGreek` / other parse statics from the *scoped* parser
-    // (mathjsSyntax). Assigning `functionsParse` overwrote those with the typed
+    // (compatSyntax). Assigning `functionsParse` overwrote those with the typed
     // namespace parser, so `compat.parse.isValidLatinOrGreek('×')` became false.
     Object.assign(patched, originalParse);
     bound.parse = patched as typeof bound.parse;
@@ -832,7 +832,7 @@ export function wireMathjsInstanceApi(
       compileTree: (expr: string, options?: PhysicsEvaluateOptions) =>
         evaluator.compile(expr, options),
     };
-    const ResultSetCtor = factory_mathjsCompat.constructors.ResultSet as new (
+    const ResultSetCtor = factory_compatBridge.constructors.ResultSet as new (
       entries?: unknown[]
     ) => unknown;
     instance.evaluate = runBound(

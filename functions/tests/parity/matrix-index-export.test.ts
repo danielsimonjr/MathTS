@@ -3,7 +3,7 @@ import * as mathjs from 'mathjs';
 import * as functions from '../../src/index.js';
 import {
   MatrixIndex,
-  factory_mathjsCompat,
+  factory_compatBridge,
   index,
   range,
   subset,
@@ -36,7 +36,7 @@ describe('MatrixIndex export (#1818)', () => {
   });
 
   it('is the class object that the factory scope and compat use', () => {
-    expect(MatrixIndex).toBe(factory_mathjsCompat.constructors.Index);
+    expect(MatrixIndex).toBe(factory_compatBridge.constructors.Index);
   });
 
   it('constructs with `new`', () => {

@@ -42,7 +42,7 @@ describe('native eigs: public result SHAPE for a native DenseMatrix (#1179, pre-
         [2.3, 1],
       ]) as never
     ) as unknown as Pairs;
-    // `main`: `r.values.constructor.name === 'MathJSDenseMatrix'`.
+    // `main`: `r.values.constructor.name === 'BridgeDenseMatrix'`.
     // builder: plain Array (the typed factory resolves Matrix -> Array and never matricizes).
     expect(typeof (r.values as { toArray?: unknown }).toArray).toBe('function');
     expect(r.eigenvectors!.length).toBe(2);

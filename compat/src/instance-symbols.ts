@@ -6,7 +6,7 @@ import {
   IndexError,
   isObjectWrappingMap,
 } from '@danielsimonjr/mathts-core/internal';
-import { factory_mathjsCompat, Help, num, den } from '@danielsimonjr/mathts-functions';
+import { factory_compatBridge, Help, num, den } from '@danielsimonjr/mathts-functions';
 import { isDenseMatrix, isSparseMatrix, isMatrix } from '@danielsimonjr/mathts-matrix';
 import {
   callableWithoutNew,
@@ -32,7 +32,7 @@ export const MATHJS_PARITY_VERSION = '15.3.0';
 /** The compat package's own version, under a name mathjs does not use (#1581). */
 export const compatVersion: string = packageMetadata.version;
 
-const { checks, constructors, factory } = factory_mathjsCompat;
+const { checks, constructors, factory } = factory_compatBridge;
 
 export const compatMatrixConstructors = buildCompatMatrixWrappers(
   {
@@ -84,7 +84,7 @@ type NativeCompatSymbols = {
   Matrix: typeof compatMatrixConstructors.Matrix;
   DimensionError: typeof DimensionError;
   IndexError: typeof IndexError;
-  factory: typeof factory_mathjsCompat.factory;
+  factory: typeof factory_compatBridge.factory;
   PI: number;
   E: number;
   false: false;
@@ -136,14 +136,14 @@ const checkNames = [
   'isSymbolNode',
 ] as const;
 
-type CompatChecks = Pick<typeof factory_mathjsCompat.checks, (typeof checkNames)[number]>;
+type CompatChecks = Pick<typeof factory_compatBridge.checks, (typeof checkNames)[number]>;
 
 const compatChecks = Object.fromEntries(
   checkNames.map((name) => [name, checks[name]])
 ) as CompatChecks;
 
 /** Mathjs host API names that are independent of a particular instance. */
-export const instanceSymbols: typeof factory_mathjsCompat.constructors &
+export const instanceSymbols: typeof factory_compatBridge.constructors &
   NativeCompatSymbols &
   CompatChecks = {
   ...constructors,

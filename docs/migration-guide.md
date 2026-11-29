@@ -514,11 +514,58 @@ formatErrorMessage('ARGUMENTS_COUNT', { fn: 'add', count: 1, min: 2 });
   (the mathjs parity tests compare them), and the expression parser still throws a plain
   `SyntaxError`. `ParseError.from(syntaxError, expression)` wraps such an error and adds
   `offset`, `line` and `column`.
-- **`MathjsError` is deprecated.** The former base class is now `MathError`
-  (`core/src/error/MathError.ts`). `@danielsimonjr/mathts-core/internal` still exports
-  `MathjsError` as an alias of the same class, for the compat package; the package root
-  does not export it. An error that the alias creates has the `name` `MathError`, and the
-  `isMathjsError` property is gone (`isMathError` replaces it).
+- **`MathjsError` is removed.** The base class is `MathError`
+  (`core/src/error/MathError.ts`), on the package root and on
+  `@danielsimonjr/mathts-core/internal`. No alias remains (#1800): import `MathError`. The
+  error `name` is `MathError`, and `isMathError` replaces the `isMathjsError` property.
+
+---
+
+## Renamed in the #1800 release: no `mathjs` in MathTS-owned names
+
+MathTS-owned identifiers that were named after mathjs have MathTS names. These
+are breaking renames with no deprecated alias. Names of
+`@danielsimonjr/mathts-compat` (`MathJSConfig`, `MathjsFraction`, ...) are
+unchanged: they describe the mathjs API that compat emulates.
+
+| Package                                            | Old                                                                                                                       | New                                                                     |
+| -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| `functions`                                        | `factory_mathjsCompat`                                                                                                    | `factory_compatBridge`                                                  |
+| `functions`                                        | `MathJSDenseMatrix`, `MathJSSparseMatrix` (classes, and their `constructor.name`)                                         | `BridgeDenseMatrix`, `BridgeSparseMatrix`                               |
+| `functions`                                        | `MathJsInstance`                                                                                                          | `MathTSInstance`                                                        |
+| `functions` (`types/index.d.ts`)                   | `MathJsFactory`, `MathJsChain`, `MathJsFunctionName`, `MathJsInterface`                                                   | `MathTSFactory`, `MathTSChain`, `MathTSFunctionName`, `MathTSInterface` |
+| `functions` (`types/index.d.ts`)                   | `MathJsStatic` (deprecated alias)                                                                                         | removed; use `MathTSInstance`                                           |
+| `functions` (`types/index.d.ts`)                   | `MathJSON`                                                                                                                | `UnitJSON`                                                              |
+| `core/internal`                                    | `MathJsConfig` (alias)                                                                                                    | removed; use `ConfigOptions`                                            |
+| `core/internal`                                    | `createMathjsUnitClass`                                                                                                   | `createCompatUnitClass`                                                 |
+| `expression`, `parser`, `ast`, `evaluator`         | `EvaluatePolicy` value `'mathjs'`, `{ policy: 'mathjs' }`                                                                 | `'compat'`, `{ policy: 'compat' }`                                      |
+| `expression`                                       | `createParse` option `mathjsSyntax`                                                                                       | `compatSyntax`                                                          |
+| `functions` (internal factory, not a root export)  | `createMathjsSum`                                                                                                         | `createCompatBridgeSum`                                                 |
+| `functions` (internal factories, not root exports) | `createMathjs<Name>` / `createMathJS<Name>` for Subtract, MapSlices, Mode, Prod, Resize, Sqrt, UnaryMinus, Lgamma, ToBest | `createCompat<Name>`                                                    |
+| `functions` (internal factories, not root exports) | `MathjsMapSlicesDependencies`, `registerMathjsFactoryTypes`                                                               | `CompatMapSlicesDependencies`, `registerCompatFactoryTypes`             |
+| `functions` (internal factories, not root exports) | the 51 `mathjsCreate*` physical-constant factories                                                                        | `compatCreate*`                                                         |
+
+**The JSON type key is `mathts`.** Native `toJSON()` (Complex, Fraction,
+BigNumber, Unit, Range, the matrices, Index, ResultSet, Chain, Help, Parser,
+every expression node) and the `replacer` of `functions` write the type under
+the key `mathts`:
+
+```ts
+import { complex, reviver } from '@danielsimonjr/mathts-functions';
+
+JSON.stringify(complex(1, 2)); // '{"mathts":"Complex","re":1,"im":2}' (was "mathjs")
+JSON.parse('{"mathts":"Complex","re":1,"im":2}', reviver); // Complex 1 + 2i
+JSON.parse('{"mathjs":"Complex","re":1,"im":2}', reviver); // Complex 1 + 2i: the mathjs key still reads
+```
+
+- **Reading:** every native `reviver` and `fromJSON` accepts both keys, so JSON
+  written by mathjs or by an earlier MathTS still revives. Code of your own that
+  tests `'mathjs' in value` must also accept `mathts`.
+- **compat:** `@danielsimonjr/mathts-compat` keeps writing `mathjs`, so its
+  output equals that of mathjs, and its `reviver` reads both keys.
+- **One key per process:** compat shares the native classes, so the write key is
+  a process-wide setting. Loading compat selects `mathjs` for every `toJSON()`,
+  including values built through the native packages in the same process.
 
 ---
 
@@ -553,7 +600,7 @@ must match". Use `DenseMatrix.fromArray(array)` for the convenience constructor.
 
 mathjs uses `m.get([row, col])` (array index). MathTS `DenseMatrix` uses
 `m.get(row, col)` (positional args). The compat shim normalizes this via
-`MathJSDenseMatrix`.
+`BridgeDenseMatrix`.
 
 ### `math.bignumber` vs `BigNumber.parse`
 

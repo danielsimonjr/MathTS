@@ -2,6 +2,7 @@ import { isHelp } from './utils/is.js';
 import { clone } from './utils/object.js';
 import { format } from './utils/string.js';
 import { factory } from './utils/factory.js';
+import { getJsonTypeKey, isJsonTypeKey } from '@danielsimonjr/mathts-core/internal';
 import { getDefaultEvaluate } from './evaluator/evaluate.js';
 
 const name = 'Help';
@@ -129,8 +130,9 @@ export const createHelpClass = /* #__PURE__ */ factory(
      * Export the help object to JSON
      */
     Help.prototype.toJSON = function (this: { doc: HelpDoc }): Record<string, unknown> {
+      // The type tag comes last, as in mathjs.
       const obj = clone(this.doc);
-      obj.mathjs = 'Help';
+      obj[getJsonTypeKey()] = 'Help';
       return obj;
     };
 
@@ -143,7 +145,7 @@ export const createHelpClass = /* #__PURE__ */ factory(
       const doc: HelpDoc = {};
 
       Object.keys(json)
-        .filter((prop) => prop !== 'mathjs')
+        .filter((prop) => !isJsonTypeKey(prop))
         .forEach((prop) => {
           doc[prop] = json[prop];
         });

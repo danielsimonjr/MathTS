@@ -313,7 +313,7 @@ describe('AssignmentNode — structural helpers', () => {
   it('toJSON / fromJSON round-trips', () => {
     const node = new AssignmentNode(s('a'), dotIndex('b'), c(5));
     const json = node.toJSON();
-    expect(json.mathjs).toBe('AssignmentNode');
+    expect(json.mathts).toBe('AssignmentNode');
     expect(AssignmentNode.fromJSON(json).equals(node)).toBe(true);
   });
 });
@@ -399,7 +399,7 @@ describe('AccessorNode — rendering', () => {
   it('toJSON / fromJSON round-trips', () => {
     const node = new AccessorNode(s('obj'), dotIndex('prop'));
     const json = node.toJSON();
-    expect(json.mathjs).toBe('AccessorNode');
+    expect(json.mathts).toBe('AccessorNode');
     expect(AccessorNode.fromJSON(json).equals(node)).toBe(true);
   });
   it('clone and map preserve structure', () => {
@@ -509,7 +509,7 @@ describe('IndexNode — object property vs matrix index', () => {
   it('toJSON / fromJSON round-trips', () => {
     const idx = matIndex(1, 2);
     const json = idx.toJSON();
-    expect(json.mathjs).toBe('IndexNode');
+    expect(json.mathts).toBe('IndexNode');
     expect(IndexNode.fromJSON(json).dimensions.length).toBe(2);
   });
 });
@@ -608,7 +608,7 @@ describe('ConditionalNode — rendering', () => {
     node.forEach((_c: MathNode, p: string) => paths.push(p));
     expect(paths).toEqual(['condition', 'trueExpr', 'falseExpr']);
     const json = node.toJSON();
-    expect(json.mathjs).toBe('ConditionalNode');
+    expect(json.mathts).toBe('ConditionalNode');
     expect(ConditionalNode.fromJSON(json).equals(node)).toBe(true);
   });
 
@@ -678,7 +678,7 @@ describe('ConstantNode — rendering for all value types', () => {
   it('toJSON / fromJSON round-trips', () => {
     const n = c(42);
     const json = n.toJSON();
-    expect(json.mathjs).toBe('ConstantNode');
+    expect(json.mathts).toBe('ConstantNode');
     expect(ConstantNode.fromJSON(json).equals(n)).toBe(true);
   });
 

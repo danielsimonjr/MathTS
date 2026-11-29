@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { MathJSDenseMatrix } from '../src/factories/matrix-bridge.js';
+import { BridgeDenseMatrix } from '../src/factories/matrix-bridge.js';
 
 /**
  * Accelerated matrix-bridge multiply/transpose (EXPANSION_PLAN W6).
@@ -7,11 +7,11 @@ import { MathJSDenseMatrix } from '../src/factories/matrix-bridge.js';
  */
 describe('matrix-bridge accelerated operations', () => {
   it('multiplies two matrices via the native backend', () => {
-    const a = new MathJSDenseMatrix([
+    const a = new BridgeDenseMatrix([
       [1, 2],
       [3, 4],
     ]);
-    const b = new MathJSDenseMatrix([
+    const b = new BridgeDenseMatrix([
       [5, 6],
       [7, 8],
     ]);
@@ -22,7 +22,7 @@ describe('matrix-bridge accelerated operations', () => {
   });
 
   it('transposes a matrix via the native backend', () => {
-    const a = new MathJSDenseMatrix([
+    const a = new BridgeDenseMatrix([
       [1, 2, 3],
       [4, 5, 6],
     ]);
@@ -40,7 +40,7 @@ describe('matrix-bridge accelerated operations', () => {
     const A = grid((i, j) => (i * 7 + j) % 11);
     const B = grid((i, j) => (i + j * 3) % 13);
 
-    const got = new MathJSDenseMatrix(A).multiply(new MathJSDenseMatrix(B)).valueOf();
+    const got = new BridgeDenseMatrix(A).multiply(new BridgeDenseMatrix(B)).valueOf();
 
     const expected = grid(() => 0);
     for (let i = 0; i < n; i++) {

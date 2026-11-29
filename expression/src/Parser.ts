@@ -2,6 +2,7 @@ import { factory } from './utils/factory.js';
 import { getDefaultEvaluate, getDefaultParse } from './evaluator/evaluate.js';
 import { isFunction } from './utils/is.js';
 import { createEmptyMap, toObject } from './utils/map.js';
+import { jsonTagged, type JsonTagged } from '@danielsimonjr/mathts-core/internal';
 
 const name = 'Parser';
 const dependencies = ['evaluate', 'parse'] as const;
@@ -26,11 +27,10 @@ interface ParserInstance {
   set(name: string, value: unknown): unknown;
   remove(name: string): void;
   clear(): void;
-  toJSON(): {
-    mathjs: string;
-    variables: Record<string, unknown>;
-    functions: Record<string, string>;
-  };
+  toJSON(): JsonTagged<
+    string,
+    { variables: Record<string, unknown>; functions: Record<string, string> }
+  >;
 }
 
 export const createParserClass = /* #__PURE__ */ factory(
@@ -194,16 +194,16 @@ export const createParserClass = /* #__PURE__ */ factory(
       this.scope.clear();
     };
 
-    Parser.prototype.toJSON = function (this: ParserInstance): {
-      mathjs: string;
-      variables: Record<string, unknown>;
-      functions: Record<string, string>;
-    } {
-      const json = {
-        mathjs: 'Parser',
+    Parser.prototype.toJSON = function (
+      this: ParserInstance
+    ): JsonTagged<
+      string,
+      { variables: Record<string, unknown>; functions: Record<string, string> }
+    > {
+      const json = jsonTagged('Parser', {
         variables: {} as Record<string, unknown>,
         functions: {} as Record<string, string>,
-      };
+      });
 
       for (const [name, value] of this.scope) {
         if (isFunction(value)) {

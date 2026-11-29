@@ -39,12 +39,6 @@ export interface ConfigOptions {
   legacySubset: boolean;
 }
 
-// Keep MathJsConfig as an alias for backwards compatibility
-/**
- * Alias of `ConfigOptions`, kept for backward compatibility.
- */
-export type MathJsConfig = ConfigOptions;
-
 export const DEFAULT_CONFIG: ConfigOptions = {
   // minimum relative difference between two compared values,
   // used by all comparison functions

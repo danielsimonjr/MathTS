@@ -205,7 +205,7 @@ describe('ObjectNode - toJSON / fromJSON', () => {
   it('toJSON returns correct shape', () => {
     const node = new ObjectNode({ a: makeConst(1) });
     const json = node.toJSON();
-    expect(json.mathjs).toBe('ObjectNode');
+    expect(json.mathts).toBe('ObjectNode');
     expect(json.properties).toHaveProperty('a');
   });
 

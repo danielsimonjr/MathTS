@@ -2152,6 +2152,7 @@ These duplicate a typed export under a `factory_` prefix.
 `factory_cbrt`
 `factory_ceil`
 `factory_compare`
+`factory_compatBridge`
 `factory_cos`
 `factory_cosh`
 `factory_cot`
@@ -2176,7 +2177,6 @@ These duplicate a typed export under a `factory_` prefix.
 `factory_log10`
 `factory_log1p`
 `factory_log2`
-`factory_mathjsCompat`
 `factory_max`
 `factory_mean`
 `factory_min`

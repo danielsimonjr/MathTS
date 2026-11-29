@@ -2,19 +2,19 @@ import type { TypedFunction } from '../core/function/typed.js';
 import { factory } from '../utils/factory.js';
 import {
   createMatrixBridge,
-  type MathJSDenseMatrix,
-  type MathJSSparseMatrix,
+  type BridgeDenseMatrix,
+  type BridgeSparseMatrix,
 } from './matrix-bridge.js';
 
 interface SelectedMatrixDependencies {
-  DenseMatrix: typeof MathJSDenseMatrix;
-  SparseMatrix: typeof MathJSSparseMatrix;
+  DenseMatrix: typeof BridgeDenseMatrix;
+  SparseMatrix: typeof BridgeSparseMatrix;
   typed: TypedFunction;
 }
 
 type MatrixData = Parameters<ReturnType<typeof createMatrixBridge>>[0];
 
-/** Build a MathJS matrix function using the constructors of the selected instance. */
+/** Build a bridge-matrix function using the constructors of the selected instance. */
 export const createSelectedMatrix = /* #__PURE__ */ factory(
   'matrix',
   ['DenseMatrix', 'Matrix', 'SparseMatrix', 'typed'],
@@ -46,7 +46,7 @@ export const createSelectedSparse = /* #__PURE__ */ factory(
   ['typed', 'SparseMatrix'],
   ({ typed, SparseMatrix }: Pick<SelectedMatrixDependencies, 'typed' | 'SparseMatrix'>) => {
     function fromData(
-      data: ConstructorParameters<typeof MathJSSparseMatrix>[0],
+      data: ConstructorParameters<typeof BridgeSparseMatrix>[0],
       datatype?: string
     ) {
       const matrix = new SparseMatrix(data);

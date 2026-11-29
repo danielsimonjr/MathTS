@@ -3,6 +3,7 @@ import { clone } from '../../utils/object.js';
 import { isInteger } from '../../utils/number.js';
 import { factory } from '../../utils/factory.js';
 import type { IndexJSON, RangeInterface, MatrixValue } from './types.js';
+import { jsonTagged } from '@danielsimonjr/mathts-core/internal';
 
 const name = 'Index';
 const dependencies = ['ImmutableDenseMatrix', 'getMatrixDataType'];
@@ -381,10 +382,7 @@ export const createIndexClass = /* #__PURE__ */ factory(
        *                   `{"mathjs": "Index", "ranges": [{"mathjs": "Range", start: 0, end: 10, step:1}, ...]}`
        */
       toJSON(): IndexJSON {
-        return {
-          mathjs: 'Index',
-          dimensions: this._dimensions,
-        };
+        return jsonTagged('Index', { dimensions: this._dimensions });
       }
 
       /**

@@ -5,7 +5,7 @@ import * as F from '@danielsimonjr/mathts-functions';
 import { SparseMatrix, DenseMatrix } from '@danielsimonjr/mathts-matrix';
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import { factoryScope } from '../src/factories/scope.js';
-import { MathJSSparseMatrix } from '../src/factories/matrix-bridge.js';
+import { BridgeSparseMatrix } from '../src/factories/matrix-bridge.js';
 import { adaptSparse, cscToPublic } from '../src/factories/sparse-adapter.js';
 import '../src/factories/index.js';
 
@@ -51,7 +51,7 @@ function kindOf(x: unknown): 'sparse' | 'dense' | 'scalar' {
 
 /** True when the CSC class of the factory sparse algorithms is anywhere in `x`. */
 function leaksCsc(x: unknown): boolean {
-  if (x instanceof MathJSSparseMatrix) return true;
+  if (x instanceof BridgeSparseMatrix) return true;
   if (Array.isArray(x)) return x.some(leaksCsc);
   if (x !== null && typeof x === 'object' && Object.getPrototypeOf(x) === Object.prototype) {
     return Object.values(x).some(leaksCsc);
@@ -204,7 +204,7 @@ describe('issue #949: one SparseMatrix contract for the factory functions', () =
     it(`${name}(${label}) returns a ${kind} matrix`, () => {
       const result = fn(name)(...args);
       expect(kindOf(result)).toBe(kind);
-      expect(result).not.toBeInstanceOf(MathJSSparseMatrix);
+      expect(result).not.toBeInstanceOf(BridgeSparseMatrix);
     });
   }
 
@@ -426,8 +426,8 @@ describe('issue #949: an unsupported signature names the shape and toDense()', (
 });
 
 describe('issue #949: the output rule of cscToPublic', () => {
-  const csc = (values: unknown[] | null): MathJSSparseMatrix =>
-    new MathJSSparseMatrix({
+  const csc = (values: unknown[] | null): BridgeSparseMatrix =>
+    new BridgeSparseMatrix({
       values: values as never,
       index: [0, 1],
       ptr: [0, 1, 2],

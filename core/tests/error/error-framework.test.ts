@@ -508,19 +508,20 @@ describe('#1799 isMathError, identity and stacks', () => {
   });
 });
 
-describe('#1799 the deprecated MathjsError alias', () => {
-  it('is MathError, on /internal only', () => {
-    expect(internal.MathjsError).toBe(MathError);
+describe('#1800 the former mathjs-named alias is gone', () => {
+  it('MathError is the one base class; no legacy alias on the root or /internal', () => {
     expect('MathjsError' in core).toBe(false);
-    const error = new internal.MathjsError('legacy');
+    expect('MathjsError' in internal).toBe(false);
+    expect(internal.MathError).toBe(MathError);
+    const error = new internal.MathError('legacy');
     expect(error).toBeInstanceOf(MathError);
     expect(error.message).toBe('legacy');
     expect(error.code).toBe('MATH_ERROR');
   });
 
-  it('a missing factory dependency throws a MathError that the alias recognises', () => {
+  it('a missing factory dependency throws a MathError', () => {
     const error = thrown(() => assertDependencies('log', ['typed', 'Complex'], {}));
-    expect(error).toBeInstanceOf(internal.MathjsError);
+    expect(error).toBeInstanceOf(internal.MathError);
     expect(error).toBeInstanceOf(MathError);
     const mathError = error as MathError;
     expect(mathError.message).toBe(

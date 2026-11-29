@@ -1,6 +1,6 @@
 /**
  * mathjs 15.3.0 matrix model parity (#1785): compat-only wrappers around
- * `factory_mathjsCompat` matrix constructors (no native package prototype mutation).
+ * `factory_compatBridge` matrix constructors (no native package prototype mutation).
  */
 
 import { isMatrix as coreIsMatrix } from '@danielsimonjr/mathts-core';

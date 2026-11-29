@@ -63,4 +63,4 @@ function toBestFactory(defaultOffset?: number) {
 export const createToBest = /* #__PURE__ */ toBestFactory();
 
 /** Create the unit display conversion with MathJS's default engineering offset. */
-export const createMathJSToBest = /* #__PURE__ */ toBestFactory(1.2);
+export const createCompatToBest = /* #__PURE__ */ toBestFactory(1.2);

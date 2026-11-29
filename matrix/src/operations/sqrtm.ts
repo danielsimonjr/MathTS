@@ -515,7 +515,7 @@ export interface SqrtmOptions {
  *     may also fail. Full Schur-based Björck-Hammarling deferred to Slice 5.9b.
  *
  * @param input - Square matrix (n × n): a `DenseMatrix`, a `SparseMatrix`, a nested `number[][]`, or an
- *   object with a `toArray` method that returns a nested array (the MathJS matrix).
+ *   object with a `toArray` method that returns a nested array (the bridge matrix of the functions package).
  * @param opts  - Optional flags.
  * @returns sqrtm(input), the principal square root.
  * @throws Error for matrices with negative or complex eigenvalues.

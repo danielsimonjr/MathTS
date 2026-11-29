@@ -18,7 +18,7 @@ import {
 } from './utils/solveValidation.js';
 import { csIpvec } from '../sparse/csIpvec.js';
 import type { TypedFunction } from '../../core/function/typed.js';
-import { MathJSSparseMatrix } from '../../factories/matrix-bridge.js';
+import { BridgeSparseMatrix } from '../../factories/matrix-bridge.js';
 import { LUSOLVE_SINGULAR_MESSAGE } from './pivot-tolerance.js';
 import {
   validatePackedUpperTriangularPivots,
@@ -399,7 +399,7 @@ function buildLusolve(
     const index = a._index;
     const ptr = a._ptr;
     if (!index || !ptr) return { a, b };
-    const copy = new MathJSSparseMatrix({
+    const copy = new BridgeSparseMatrix({
       values: (values as number[]).map((v) => v / scale),
       index: index.slice(),
       ptr: ptr.slice(),

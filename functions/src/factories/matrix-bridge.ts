@@ -36,6 +36,7 @@ import { BigNumber, Complex, Fraction } from '@danielsimonjr/mathts-core';
 import { nearlyEqualBigNumber } from '@danielsimonjr/mathts-core/internal';
 import { DEFAULT_CONFIG } from '../core/config.js';
 import { nearlyEqual } from '../utils/number.js';
+import { jsonTagged, type JsonTagged } from '@danielsimonjr/mathts-core/internal';
 
 // Do not call `backendManager.initialize()` at import time. That compiles and
 // instantiates the AssemblyScript module on every process that loads the
@@ -171,7 +172,7 @@ function diagonalIndex(k: unknown): number {
  * The matrix keeps its data as a nested array in `_data`. Use `toNative` and `fromNative`
  * to convert to and from the MathTS `DenseMatrix`.
  */
-export class MathJSDenseMatrix {
+export class BridgeDenseMatrix {
   /** The matrix flag. The prototype holds the value (see `Object.defineProperty` below). */
   declare readonly isMatrix: boolean;
   _data: number[][];
@@ -187,7 +188,7 @@ export class MathJSDenseMatrix {
       // Untrusted nested data: every row must match the size of the first one (mathjs `validate`).
       // A producer that knows the size passes `{ data, size }`, which is not validated or copied.
       // As in mathjs, the matrix holds a copy, so a write to the matrix does not change `data`.
-      const { rows, size } = MathJSDenseMatrix._validateRows(data);
+      const { rows, size } = BridgeDenseMatrix._validateRows(data);
       this._size = size;
       this._data = copyAxes(rows, size.length) as number[][];
     } else if (
@@ -239,12 +240,8 @@ export class MathJSDenseMatrix {
     return copyAxes(this._data, this._size.length) as number[][] | number[];
   }
 
-  toJSON(): { mathjs: string; data: number[][]; size: number[] } {
-    return {
-      mathjs: 'DenseMatrix',
-      data: this._data,
-      size: this._size,
-    };
+  toJSON(): JsonTagged<string, { data: number[][]; size: number[] }> {
+    return jsonTagged('DenseMatrix', { data: this._data, size: this._size });
   }
 
   format(options?: unknown): string {
@@ -257,7 +254,7 @@ export class MathJSDenseMatrix {
 
   swapRows(i: number, j: number): this {
     validateRowSwap(i, j, this._size);
-    MathJSDenseMatrix._swapRows(i, j, this._data);
+    BridgeDenseMatrix._swapRows(i, j, this._data);
     return this;
   }
 
@@ -265,8 +262,8 @@ export class MathJSDenseMatrix {
    * Create a new matrix of the same type from nested array data.
    * Used internally by mathjs factories (e.g. transpose calls x.create(...)).
    */
-  create(data: number[][], datatype?: string): MathJSDenseMatrix {
-    const m = new MathJSDenseMatrix(data);
+  create(data: number[][], datatype?: string): BridgeDenseMatrix {
+    const m = new BridgeDenseMatrix(data);
     m._datatype = datatype;
     return m;
   }
@@ -279,8 +276,8 @@ export class MathJSDenseMatrix {
     data: number[][];
     size: number[];
     datatype?: string;
-  }): MathJSDenseMatrix {
-    const m = new MathJSDenseMatrix({ data: opts.data, size: opts.size });
+  }): BridgeDenseMatrix {
+    const m = new BridgeDenseMatrix({ data: opts.data, size: opts.size });
     m._datatype = opts.datatype;
     return m;
   }
@@ -294,13 +291,13 @@ export class MathJSDenseMatrix {
    * previously threw "Too many arguments" out of the expression language.
    */
   map(
-    callback: (value: number, index: number[], matrix: MathJSDenseMatrix) => number
-  ): MathJSDenseMatrix {
+    callback: (value: number, index: number[], matrix: BridgeDenseMatrix) => number
+  ): BridgeDenseMatrix {
     const cb = _adaptCallbackArity(callback as (...args: unknown[]) => unknown);
     // The result keeps the size of this matrix, as in mathjs. Inferring the size from the
     // result would add an axis when the callback returns an array, and would re-shape a
     // vector of arrays as a matrix.
-    return new MathJSDenseMatrix({
+    return new BridgeDenseMatrix({
       data: walkAxes(this._data, this._size.length, [], (val, index) =>
         cb(val, index, this)
       ) as number[][],
@@ -311,7 +308,7 @@ export class MathJSDenseMatrix {
   /**
    * Iterate over all elements (callback invoked arity-appropriately; see map).
    */
-  forEach(callback: (value: number, index: number[], matrix: MathJSDenseMatrix) => void): void {
+  forEach(callback: (value: number, index: number[], matrix: BridgeDenseMatrix) => void): void {
     const cb = _adaptCallbackArity(callback as (...args: unknown[]) => unknown);
     eachAxes(this._data, this._size.length, [], (val, index) => cb(val, index, this));
   }
@@ -359,7 +356,7 @@ export class MathJSDenseMatrix {
    * @throws DimensionError when `index` has fewer entries than the matrix has axes
    * @throws TypeError or IndexError when an index is not a non-negative integer
    */
-  set(index: number[], value: number, defaultValue?: number): MathJSDenseMatrix {
+  set(index: number[], value: number, defaultValue?: number): BridgeDenseMatrix {
     if (!Array.isArray(index)) throw new TypeError('Array expected');
     if (index.length < this._size.length) {
       throw new DimensionError(index.length, this._size.length, '<');
@@ -400,7 +397,7 @@ export class MathJSDenseMatrix {
     index: number[] | MatrixIndexLike,
     replacement?: unknown,
     defaultValue?: number
-  ): number | MathJSDenseMatrix {
+  ): number | BridgeDenseMatrix {
     if (Array.isArray(index)) {
       return replacement === undefined
         ? this.get(index)
@@ -416,7 +413,7 @@ export class MathJSDenseMatrix {
    * Read a scalar (Index.isScalar) or a sub-matrix from selected indices, one selector per axis.
    * A dimension that the Index gives as a number adds no axis to the result, as in mathjs.
    */
-  private _getSubset(index: MatrixIndexLike, dims: IndexSelector[]): number | MathJSDenseMatrix {
+  private _getSubset(index: MatrixIndexLike, dims: IndexSelector[]): number | BridgeDenseMatrix {
     if (dims.length !== this._size.length) {
       throw new DimensionError(dims.length, this._size.length);
     }
@@ -429,7 +426,7 @@ export class MathJSDenseMatrix {
         depth === last ? (data as unknown[])[i] : read((data as unknown[])[i], depth + 1);
       return scalar ? pick(sel[0]) : sel.map(pick);
     };
-    const result = new MathJSDenseMatrix({
+    const result = new BridgeDenseMatrix({
       data: read(this._data, 0) as number[][],
       size: dims.filter((d) => !d.scalar).map((d) => d.sel.length),
     });
@@ -450,7 +447,7 @@ export class MathJSDenseMatrix {
     dims: IndexSelector[],
     replacement: unknown,
     defaultValue?: number
-  ): MathJSDenseMatrix {
+  ): BridgeDenseMatrix {
     if (dims.length < this._size.length) {
       throw new DimensionError(dims.length, this._size.length, '<');
     }
@@ -546,8 +543,8 @@ export class MathJSDenseMatrix {
   /**
    * Deep clone.
    */
-  clone(): MathJSDenseMatrix {
-    const m = new MathJSDenseMatrix({
+  clone(): BridgeDenseMatrix {
+    const m = new BridgeDenseMatrix({
       data: copyAxes(this._data, this._size.length) as number[][],
       size: [...this._size],
     });
@@ -567,12 +564,12 @@ export class MathJSDenseMatrix {
     sizeArg: number[] | { valueOf(): unknown },
     defaultValue?: number,
     copy?: boolean
-  ): MathJSDenseMatrix;
+  ): BridgeDenseMatrix;
   resize(
     sizeArg: number[] | { valueOf(): unknown },
     defaultValue?: number,
     copy?: boolean
-  ): MathJSDenseMatrix | number {
+  ): BridgeDenseMatrix | number {
     const newSize = sizeList(sizeArg);
     if (newSize.length === 0) {
       // An empty size gives the first entry, as in mathjs.
@@ -589,7 +586,7 @@ export class MathJSDenseMatrix {
       defaultValue ?? 0
     ) as number[][];
     if (copy) {
-      const m = new MathJSDenseMatrix({ data, size: [...newSize] });
+      const m = new BridgeDenseMatrix({ data, size: [...newSize] });
       m._datatype = this._datatype;
       return m;
     }
@@ -604,7 +601,7 @@ export class MathJSDenseMatrix {
    * returned; with `copy` the result is a new matrix and this matrix is not changed.
    * @throws DimensionError when the new size has another number of entries
    */
-  reshape(newSize: number[], copy?: boolean): MathJSDenseMatrix {
+  reshape(newSize: number[], copy?: boolean): BridgeDenseMatrix {
     const count = this._size.reduce((p, n) => p * n, 1);
     const size = processSizesWildcard(newSize, count);
     const data = reshapeArray(this._data as number[][], newSize) as number[][];
@@ -618,7 +615,7 @@ export class MathJSDenseMatrix {
    * Extract the k-th diagonal as a new column vector matrix.
    * k=0 is main diagonal, k>0 is above, k<0 is below.
    */
-  diagonal(kArg: number = 0): MathJSDenseMatrix {
+  diagonal(kArg: number = 0): BridgeDenseMatrix {
     const k = diagonalIndex(kArg);
     const [rows, cols] = this._size;
     const kRow = k < 0 ? -k : 0;
@@ -629,7 +626,7 @@ export class MathJSDenseMatrix {
       values.push(this._data[kRow + i][kCol + i]);
     }
     // Return as a 1D matrix (column vector)
-    const m = new MathJSDenseMatrix();
+    const m = new BridgeDenseMatrix();
     m._data = values as unknown as number[][];
     m._size = [diagLen];
     return m;
@@ -653,17 +650,17 @@ export class MathJSDenseMatrix {
   /**
    * Matrix product `this · other` via the native backend.
    */
-  multiply(other: MathJSDenseMatrix): MathJSDenseMatrix {
+  multiply(other: BridgeDenseMatrix): BridgeDenseMatrix {
     const result = backendManager.multiply(this.toNative(), other.toNative());
-    return MathJSDenseMatrix.fromNative(result);
+    return BridgeDenseMatrix.fromNative(result);
   }
 
   /**
    * Matrix transpose via the native backend.
    */
-  transpose(): MathJSDenseMatrix {
+  transpose(): BridgeDenseMatrix {
     const result = backendManager.transpose(this.toNative());
-    return MathJSDenseMatrix.fromNative(result);
+    return BridgeDenseMatrix.fromNative(result);
   }
 
   // ---------------------------------------------------------------------------
@@ -676,7 +673,7 @@ export class MathJSDenseMatrix {
   }
 
   /** Create from native DenseMatrix. */
-  static fromNative(dm: DenseMatrix): MathJSDenseMatrix {
+  static fromNative(dm: DenseMatrix): BridgeDenseMatrix {
     const size = dm.shape;
     const data = size.length === 1 ? dm.toFlatArray() : dm.toArray();
     return denseOfSize(data, size);
@@ -706,7 +703,7 @@ export class MathJSDenseMatrix {
    * dense `lup` factory's partial-pivoting step (`DenseMatrix._swapRows(j, pi,
    * data)`); its absence made any LU decomposition that needed a pivot swap
    * throw `_swapRows is not a function`. Mirrors mathjs's static of the same
-   * name and the sibling `MathJSSparseMatrix._swapRows`.
+   * name and the sibling `BridgeSparseMatrix._swapRows`.
    */
   static _swapRows(i: number, j: number, data: unknown[][]): void {
     const vi = data[i];
@@ -727,7 +724,7 @@ export class MathJSDenseMatrix {
     value: number | number[],
     k: number = 0,
     defaultValue: number = 0
-  ): MathJSDenseMatrix {
+  ): BridgeDenseMatrix {
     const [rows, cols] = size;
     // A matrix of diagonal values gives its entries, as in mathjs.
     if (isBridgeMatrix(value)) value = value.valueOf() as unknown as number[];
@@ -740,22 +737,22 @@ export class MathJSDenseMatrix {
       const val = Array.isArray(value) ? value[i] : value;
       data[kRow + i][kCol + i] = val;
     }
-    return new MathJSDenseMatrix({ data, size: [rows, cols] });
+    return new BridgeDenseMatrix({ data, size: [rows, cols] });
   }
 }
 
 // Duck-typing markers that mathjs uses to identify matrix types
-Object.defineProperty(MathJSDenseMatrix.prototype, 'isDenseMatrix', {
+Object.defineProperty(BridgeDenseMatrix.prototype, 'isDenseMatrix', {
   value: true,
   writable: false,
   enumerable: false,
 });
-Object.defineProperty(MathJSDenseMatrix.prototype, 'isMatrix', {
+Object.defineProperty(BridgeDenseMatrix.prototype, 'isMatrix', {
   value: true,
   writable: false,
   enumerable: false,
 });
-Object.defineProperty(MathJSDenseMatrix.prototype, 'type', {
+Object.defineProperty(BridgeDenseMatrix.prototype, 'type', {
   value: 'DenseMatrix',
   writable: true,
   configurable: true,
@@ -869,7 +866,7 @@ function sparseZeroFor(datatype: string | undefined): unknown {
  * This enables the algebra/sparse factories (csChol, csLu, slu, csPermute,
  * etc.) to operate directly on CSC data without conversion.
  */
-export class MathJSSparseMatrix {
+export class BridgeSparseMatrix {
   /** The matrix flag. The prototype holds the value (see `Object.defineProperty` below). */
   declare readonly isMatrix: boolean;
   _values!: unknown[] | null;
@@ -883,7 +880,7 @@ export class MathJSSparseMatrix {
   constructor(
     data?:
       | unknown[][]
-      | MathJSDenseMatrix
+      | BridgeDenseMatrix
       | {
           values?: unknown[] | null;
           index?: number[];
@@ -905,7 +902,7 @@ export class MathJSSparseMatrix {
   private _construct(
     data?:
       | unknown[][]
-      | MathJSDenseMatrix
+      | BridgeDenseMatrix
       | {
           values?: unknown[] | null;
           index?: number[];
@@ -934,7 +931,7 @@ export class MathJSSparseMatrix {
     if (typeof data !== 'object') {
       throw new RangeError('Matrix must be two dimensional (size: [])');
     }
-    if (data instanceof MathJSSparseMatrix) {
+    if (data instanceof BridgeSparseMatrix) {
       // A sparse matrix is copied: its `size` is a method, not a field
       this._values = data._values ? [...data._values] : null;
       this._index = [...data._index];
@@ -943,7 +940,7 @@ export class MathJSSparseMatrix {
       this._datatype = data._datatype;
       return;
     }
-    if (data instanceof MathJSDenseMatrix) {
+    if (data instanceof BridgeDenseMatrix) {
       this._values = [];
       this._index = [];
       this._ptr = [];
@@ -1095,7 +1092,7 @@ export class MathJSSparseMatrix {
    * k>0 is above the main diagonal. k<0 is below the main diagonal. The column holds the stored entries of
    * the diagonal; a pattern matrix gives a pattern column.
    */
-  diagonal(kArg: number = 0): MathJSSparseMatrix {
+  diagonal(kArg: number = 0): BridgeSparseMatrix {
     const k = diagonalIndex(kArg);
     const [rows, cols] = this._size;
     const kRow = k < 0 ? -k : 0;
@@ -1113,7 +1110,7 @@ export class MathJSSparseMatrix {
         }
       }
     }
-    return new MathJSSparseMatrix({
+    return new BridgeSparseMatrix({
       values: this._values === null ? null : values,
       index,
       ptr: [0, index.length],
@@ -1158,7 +1155,7 @@ export class MathJSSparseMatrix {
    * Set element at [row, col]. Inserts, updates, or removes entries as needed.
    * Returns this for chaining (mathjs convention).
    */
-  set(index: number[], value: unknown, _defaultValue?: unknown): MathJSSparseMatrix {
+  set(index: number[], value: unknown, _defaultValue?: unknown): BridgeSparseMatrix {
     const [i, j] = index;
 
     // Expand matrix dimensions if needed
@@ -1242,7 +1239,7 @@ export class MathJSSparseMatrix {
       }
       ptr.push(index.length);
     }
-    return new MathJSSparseMatrix({
+    return new BridgeSparseMatrix({
       values,
       index,
       ptr,
@@ -1355,8 +1352,8 @@ export class MathJSSparseMatrix {
   /**
    * Deep clone.
    */
-  clone(): MathJSSparseMatrix {
-    const m = new MathJSSparseMatrix({
+  clone(): BridgeSparseMatrix {
+    const m = new BridgeSparseMatrix({
       values: this._values ? [...this._values] : null,
       index: [...this._index],
       ptr: [...this._ptr],
@@ -1370,8 +1367,8 @@ export class MathJSSparseMatrix {
    * Create a new matrix of the same type from nested array data.
    * Used internally by mathjs factories (e.g., transpose calls x.create(...)).
    */
-  create(data: unknown[][], datatype?: string): MathJSSparseMatrix {
-    const m = new MathJSSparseMatrix(data);
+  create(data: unknown[][], datatype?: string): BridgeSparseMatrix {
+    const m = new BridgeSparseMatrix(data);
     m._datatype = datatype;
     return m;
   }
@@ -1386,8 +1383,8 @@ export class MathJSSparseMatrix {
     ptr?: number[];
     size: number[];
     datatype?: string;
-  }): MathJSSparseMatrix {
-    return new MathJSSparseMatrix(opts);
+  }): BridgeSparseMatrix {
+    return new BridgeSparseMatrix(opts);
   }
 
   /**
@@ -1401,9 +1398,9 @@ export class MathJSSparseMatrix {
    * function with a rest parameter work as they do on a dense matrix.
    */
   map(
-    callback: (value: unknown, index: number[], matrix: MathJSSparseMatrix) => unknown,
+    callback: (value: unknown, index: number[], matrix: BridgeSparseMatrix) => unknown,
     skipZeros = false
-  ): MathJSSparseMatrix {
+  ): BridgeSparseMatrix {
     const [rows, cols] = this._size;
     const cb = _adaptCallbackArity(callback as (...args: unknown[]) => unknown);
     const newValues: unknown[] = [];
@@ -1435,7 +1432,7 @@ export class MathJSSparseMatrix {
       newPtr.push(newValues.length);
     }
 
-    const m = new MathJSSparseMatrix({
+    const m = new BridgeSparseMatrix({
       values: newValues,
       index: newIndex,
       ptr: newPtr,
@@ -1452,7 +1449,7 @@ export class MathJSSparseMatrix {
    * Callback signature: (value, index, matrix) => void
    */
   forEach(
-    callback: (value: unknown, index: number[], matrix: MathJSSparseMatrix) => void,
+    callback: (value: unknown, index: number[], matrix: BridgeSparseMatrix) => void,
     skipZeros = false
   ): void {
     const [rows, cols] = this._size;
@@ -1488,7 +1485,7 @@ export class MathJSSparseMatrix {
     sizeArg: number[] | { valueOf(): unknown },
     defaultValue?: unknown,
     copy?: boolean
-  ): MathJSSparseMatrix {
+  ): BridgeSparseMatrix {
     const newSize = sizeList(sizeArg);
     if (newSize.length !== 2) throw new Error('Only two dimensions matrix are supported');
     if (newSize.some((n) => !Number.isInteger(n) || n < 0)) {
@@ -1530,7 +1527,7 @@ export class MathJSSparseMatrix {
       ptr.push(index.length);
     }
     if (copy) {
-      const m = new MathJSSparseMatrix({
+      const m = new BridgeSparseMatrix({
         values: hasValues ? values : null,
         index,
         ptr,
@@ -1553,7 +1550,7 @@ export class MathJSSparseMatrix {
    * @throws TypeError when the size is not an Array of positive integers or -1
    * @throws Error when the size does not have two dimensions or has another number of entries
    */
-  reshape(sizes: number[], copy?: boolean): MathJSSparseMatrix {
+  reshape(sizes: number[], copy?: boolean): BridgeSparseMatrix {
     if (!Array.isArray(sizes)) throw new TypeError('Array expected');
     if (sizes.length !== 2) {
       throw new Error('Sparse matrices can only be reshaped in two dimensions');
@@ -1593,20 +1590,16 @@ export class MathJSSparseMatrix {
     return m;
   }
 
-  toJSON(): {
-    mathjs: string;
-    values: unknown[] | null;
-    index: number[];
-    ptr: number[];
-    size: number[];
-  } {
-    return {
-      mathjs: 'SparseMatrix',
+  toJSON(): JsonTagged<
+    string,
+    { values: unknown[] | null; index: number[]; ptr: number[]; size: number[] }
+  > {
+    return jsonTagged('SparseMatrix', {
       values: this._values,
       index: this._index,
       ptr: this._ptr,
       size: this._size,
-    };
+    });
   }
 
   format(options?: unknown): string {
@@ -1628,7 +1621,7 @@ export class MathJSSparseMatrix {
 
   swapRows(i: number, j: number): this {
     validateRowSwap(i, j, this._size);
-    MathJSSparseMatrix._swapRows(i, j, this._size[1], this._values, this._index, this._ptr);
+    BridgeSparseMatrix._swapRows(i, j, this._size[1], this._values, this._index, this._ptr);
     return this;
   }
 
@@ -1646,7 +1639,7 @@ export class MathJSSparseMatrix {
     k: number = 0,
     defaultValue: number = 0,
     _datatype?: string
-  ): MathJSSparseMatrix {
+  ): BridgeSparseMatrix {
     const [rows, cols] = size;
     // A matrix of diagonal values gives its entries, as in mathjs.
     if (isBridgeMatrix(value)) value = value.valueOf();
@@ -1669,7 +1662,7 @@ export class MathJSSparseMatrix {
       ptr.push(values.length);
     }
 
-    return new MathJSSparseMatrix({
+    return new BridgeSparseMatrix({
       values,
       index,
       ptr,
@@ -1753,22 +1746,22 @@ export class MathJSSparseMatrix {
   }
 }
 
-Object.defineProperty(MathJSSparseMatrix.prototype, 'isDenseMatrix', {
+Object.defineProperty(BridgeSparseMatrix.prototype, 'isDenseMatrix', {
   value: false,
   writable: false,
   enumerable: false,
 });
-Object.defineProperty(MathJSSparseMatrix.prototype, 'isSparseMatrix', {
+Object.defineProperty(BridgeSparseMatrix.prototype, 'isSparseMatrix', {
   value: true,
   writable: false,
   enumerable: false,
 });
-Object.defineProperty(MathJSSparseMatrix.prototype, 'isMatrix', {
+Object.defineProperty(BridgeSparseMatrix.prototype, 'isMatrix', {
   value: true,
   writable: false,
   enumerable: false,
 });
-Object.defineProperty(MathJSSparseMatrix.prototype, 'type', {
+Object.defineProperty(BridgeSparseMatrix.prototype, 'type', {
   value: 'SparseMatrix',
   writable: false,
   enumerable: false,
@@ -1791,8 +1784,8 @@ Object.defineProperty(MathJSSparseMatrix.prototype, 'type', {
  * @param size - The size of the result.
  * @returns A dense matrix of that size.
  */
-export function denseOfSize(data: unknown[], size: readonly number[]): MathJSDenseMatrix {
-  return new MathJSDenseMatrix({ data: data as number[][], size: [...size] });
+export function denseOfSize(data: unknown[], size: readonly number[]): BridgeDenseMatrix {
+  return new BridgeDenseMatrix({ data: data as number[][], size: [...size] });
 }
 
 /**
@@ -1803,8 +1796,8 @@ export function denseOfSize(data: unknown[], size: readonly number[]): MathJSDen
  * @param size - The size of the result.
  * @returns A sparse matrix of that size.
  */
-export function sparseOfSize(data: unknown[][], size: readonly number[]): MathJSSparseMatrix {
-  return new MathJSSparseMatrix({ data, size: [...size] });
+export function sparseOfSize(data: unknown[][], size: readonly number[]): BridgeSparseMatrix {
+  return new BridgeSparseMatrix({ data, size: [...size] });
 }
 
 // ---------------------------------------------------------------------------
@@ -1845,13 +1838,13 @@ function matrixFormat(format: unknown): 'sparse' | 'dense' | undefined {
  * argument throws a TypeError, as in mathjs; a call with no argument is an empty matrix.
  */
 export function createMatrixBridge(
-  DenseMatrix = MathJSDenseMatrix,
-  SparseMatrix = MathJSSparseMatrix
+  DenseMatrix = BridgeDenseMatrix,
+  SparseMatrix = BridgeSparseMatrix
 ) {
   return function matrix(
-    data?: unknown[][] | MathJSDenseMatrix | MathJSSparseMatrix | string,
+    data?: unknown[][] | BridgeDenseMatrix | BridgeSparseMatrix | string,
     storageType?: string
-  ): MathJSDenseMatrix | MathJSSparseMatrix {
+  ): BridgeDenseMatrix | BridgeSparseMatrix {
     // matrix('sparse'), matrix('dense') or matrix('default'): the format alone. As in mathjs, a
     // boolean is converted to a format string, and any other format string throws. The second
     // argument of this form is a datatype, which is not checked. The parameter type does not
@@ -2056,8 +2049,8 @@ function eachAxes(
 }
 
 /** True for a dense or sparse bridge matrix. */
-function isBridgeMatrix(x: unknown): x is MathJSDenseMatrix | MathJSSparseMatrix {
-  return x instanceof MathJSDenseMatrix || x instanceof MathJSSparseMatrix;
+function isBridgeMatrix(x: unknown): x is BridgeDenseMatrix | BridgeSparseMatrix {
+  return x instanceof BridgeDenseMatrix || x instanceof BridgeSparseMatrix;
 }
 
 /**

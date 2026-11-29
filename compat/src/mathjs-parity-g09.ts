@@ -57,7 +57,7 @@ const SHAPE_MISMATCH_ZERO_INDEX =
 /** Marker on a dense matrix prototype once `installG09BridgeMatrixSubsetPatch` ran (#1557 / #1785). */
 export const G09_MATRIX_SUBSET_PATCHED = Symbol('g09MatrixSubsetPatched');
 
-const MATHJS_DENSE_MATRIX_NAME = 'MathJSDenseMatrix';
+const MATHJS_DENSE_MATRIX_NAME = 'BridgeDenseMatrix';
 
 function apply(fn: UnaryLike, args: unknown[]): unknown {
   return (fn as (...args: unknown[]) => unknown)(...args);

@@ -316,7 +316,7 @@ interface MathInstanceOverrides {
 
   // Configuration
   config: ((newConfig?: Partial<MathJSConfig>) => MathJSConfig) &
-    Omit<ReturnType<typeof mathFunctions.factory_mathjsCompat.configFactory>, never>;
+    Omit<ReturnType<typeof mathFunctions.factory_compatBridge.configFactory>, never>;
 
   /** mathjs extension API — register functions visible to `evaluate`. */
   import: (
@@ -757,7 +757,7 @@ export function create(
     factories === all ||
     Object.getOwnPropertyDescriptor(factories, fullFactoryBundle)?.value === true;
   if (!canonical) {
-    const selected = mathFunctions.factory_mathjsCompat.tryCreateFactoryBundle(factories, config);
+    const selected = mathFunctions.factory_compatBridge.tryCreateFactoryBundle(factories, config);
     if (selected !== undefined) return selected as MathInstance;
     const explicitConfig = arguments.length >= 2;
     const rejectNonFactoryImports =
@@ -816,10 +816,10 @@ export function create(
   // G06 (#1554): pinv and bernoulli keep BigNumber / Fraction / Complex inputs;
   // compare rejects a Complex operand the mathjs way. All compat-only adapters.
   // mathjs 15.3.0 `to` broadcasts over Array and Matrix; the functions `to` is scalar-only.
-  const compatTo = mathFunctions.factory_mathjsCompat.compatFactoryExports().createTo({
-    typed: mathFunctions.factory_mathjsCompat.createCompatTyped(),
+  const compatTo = mathFunctions.factory_compatBridge.compatFactoryExports().createTo({
+    typed: mathFunctions.factory_compatBridge.createCompatTyped(),
     matrix: shims.matrix as Parameters<
-      ReturnType<typeof mathFunctions.factory_mathjsCompat.compatFactoryExports>['createTo']
+      ReturnType<typeof mathFunctions.factory_compatBridge.compatFactoryExports>['createTo']
     >[0]['matrix'],
   }) as (...args: unknown[]) => unknown;
   const compatPinv = createCompatPinv(mathFunctions.pinv as (...args: unknown[]) => unknown, {
@@ -868,12 +868,12 @@ export function create(
   // `typeConverters` on `instanceSymbols.Unit` would mutate the shared native
   // constructor that functions/core use (#1551).
   const rawLocalUnits = fullBundle
-    ? mathFunctions.factory_mathjsCompat.createCompatUnitSources(currentConfig)
+    ? mathFunctions.factory_compatBridge.createCompatUnitSources(currentConfig)
     : undefined;
   const localUnits = rawLocalUnits
     ? wrapCompatUnitSources(rawLocalUnits, () => currentConfig.number)
     : undefined;
-  const instanceConfig = mathFunctions.factory_mathjsCompat.configFactory(
+  const instanceConfig = mathFunctions.factory_compatBridge.configFactory(
     currentConfig as RuntimeConfig,
     (event, current, previous, changes) => {
       configGeneration += 1;
@@ -899,8 +899,8 @@ export function create(
   const instanceBigNumberClass = createInstanceBigNumberClass(() => currentConfig, usesOverlay);
   const compatBignumberBackend = (value: unknown): unknown =>
     (
-      mathFunctions.factory_mathjsCompat.compatFactoryExports().createBignumber({
-        typed: mathFunctions.factory_mathjsCompat.createCompatTyped(),
+      mathFunctions.factory_compatBridge.compatFactoryExports().createBignumber({
+        typed: mathFunctions.factory_compatBridge.createCompatTyped(),
         BigNumber: instanceBigNumberClass,
       }) as (v: unknown) => unknown
     )(value);
@@ -2132,8 +2132,8 @@ type UnitMagnitude = number | ConfiguredBigNumber | MathjsFraction;
 
 /** Construct or clone a unit using the MathJS scalar signatures. */
 const namedCreateUnit: typeof mathFunctions.createUnit =
-  mathFunctions.factory_mathjsCompat.createUnit;
-const namedUnit = mathFunctions.factory_mathjsCompat.unit as {
+  mathFunctions.factory_compatBridge.createUnit;
+const namedUnit = mathFunctions.factory_compatBridge.unit as {
   (value: string | UnitMagnitude | UnitInstance): UnitInstance;
   (value: UnitMagnitude | Complex, unit: string | UnitInstance): UnitInstance;
 } & typeof mathFunctions.unit;

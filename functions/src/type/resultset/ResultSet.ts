@@ -1,4 +1,5 @@
 import { factory } from '../../utils/factory.js';
+import { jsonTagged, type JsonTagged } from '@danielsimonjr/mathts-core/internal';
 
 const name = 'ResultSet';
 const dependencies: string[] = [];
@@ -6,10 +7,7 @@ const dependencies: string[] = [];
 /**
  * JSON representation of a ResultSet
  */
-export interface ResultSetJSON {
-  mathjs: 'ResultSet';
-  entries: unknown[];
-}
+export type ResultSetJSON = JsonTagged<'ResultSet', { entries: unknown[] }>;
 
 /**
  * ResultSet instance interface
@@ -81,10 +79,7 @@ export const createResultSet = /* #__PURE__ */ factory(
      *                   `{"mathjs": "ResultSet", "entries": [...]}`
      */
     ResultSet.prototype.toJSON = function (this: ResultSetInstance): ResultSetJSON {
-      return {
-        mathjs: 'ResultSet',
-        entries: this.entries,
-      };
+      return jsonTagged('ResultSet', { entries: this.entries });
     };
 
     /**

@@ -219,7 +219,7 @@ describe('AssignmentNode - toJSON / fromJSON', () => {
     const val = makeConst(5);
     const node = new AssignmentNode(sym, val);
     const json = node.toJSON();
-    expect(json.mathjs).toBe('AssignmentNode');
+    expect(json.mathts).toBe('AssignmentNode');
     expect(json.object).toBe(sym);
     expect(json.index).toBeNull();
     expect(json.value).toBe(val);

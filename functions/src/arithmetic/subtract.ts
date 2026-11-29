@@ -32,7 +32,7 @@ const dependencies = ['typed', 'matrix', 'subtractScalar', 'DenseMatrix'];
 export const createSubtract = /* #__PURE__ */ factory(name, dependencies, buildSubtract);
 
 /** MathJS subtraction with the binary scalar and matrix signatures. */
-export const createMathjsSubtract = /* #__PURE__ */ factory(
+export const createCompatSubtract = /* #__PURE__ */ factory(
   name,
   ['typed', 'matrix', 'subtractScalar', 'DenseMatrix'],
   buildSubtract

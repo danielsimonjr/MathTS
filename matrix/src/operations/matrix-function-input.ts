@@ -12,7 +12,7 @@ import { decompositionInputToDenseMatrix, type DecompositionMatrixInput } from '
 
 /**
  * Argument of a matrix function: any {@link DecompositionMatrixInput}, or an object with a
- * `toArray` method that returns a nested array (the MathJS matrix; this package cannot import it).
+ * `toArray` method that returns a nested array (the bridge matrix of the functions package; this package cannot import it).
  */
 export type SquareFunctionInput = DecompositionMatrixInput | { toArray(): number[][] };
 

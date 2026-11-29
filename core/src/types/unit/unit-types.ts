@@ -9,6 +9,7 @@
  * @module @danielsimonjr/mathts-core/types/unit/unit-types
  */
 import type { ExactScale } from './exact-scale.js';
+import type { JsonTagged } from '../../json-tag.js';
 import type { Complex as ComplexShape } from '../../is.js';
 import type { BigNumber } from '../bignumber.js';
 import type { Complex } from '../complex.js';
@@ -104,13 +105,10 @@ export interface UnitSystemEntry {
 export type UnitSystem = Record<string, UnitSystemEntry>;
 
 /** JSON serialization shape produced by `Unit#toJSON`. */
-export interface UnitJSON {
-  mathjs: 'Unit';
-  value: Numeric | null;
-  unit: string | null;
-  fixPrefix: boolean;
-  skipSimp: boolean;
-}
+export type UnitJSON = JsonTagged<
+  'Unit',
+  { value: Numeric | null; unit: string | null; fixPrefix: boolean; skipSimp: boolean }
+>;
 
 /** A numeric-type converter (number → BigNumber/Fraction/Complex/number). */
 export type ConverterFn = (x: Numeric) => Numeric;

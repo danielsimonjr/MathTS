@@ -44,7 +44,7 @@ const forInNames = (math: Record<string, unknown>): string[] => {
 
 describe('compat instance hides the internal names of the functions namespace (#1216)', () => {
   it('the generated list holds the factory_* functions and the internal constants', () => {
-    expect(COMPAT_INTERNAL_NAMES).toContain('factory_mathjsCompat');
+    expect(COMPAT_INTERNAL_NAMES).toContain('factory_compatBridge');
     expect(COMPAT_INTERNAL_NAMES.filter((k) => !k.startsWith('factory_'))).toEqual(
       INTERNAL_CONSTANTS
     );

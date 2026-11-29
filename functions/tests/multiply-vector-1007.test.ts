@@ -94,7 +94,7 @@ describe('#1007 matrix x vector and vector x matrix', () => {
   });
   it('matrix(A) x matrix([1,1]) is a dense matrix of size [2] with [3,7]', () => {
     const r = multiply(matrix(A), matrix([1, 1])) as Mat;
-    expect(r.constructor.name).toBe('MathJSDenseMatrix');
+    expect(r.constructor.name).toBe('BridgeDenseMatrix');
     expect(r.size()).toEqual([2]);
     expect(r.toArray()).toEqual([3, 7]);
   });
@@ -113,7 +113,7 @@ describe('#1007 matrix x vector and vector x matrix', () => {
     const r = multiply(sparse(A), matrix([1, 1])) as Mat;
     expect(r.size()).toEqual([2, 1]);
     expect(r.toArray()).toEqual([[3], [7]]);
-    expect(r.constructor.name).toBe('MathJSSparseMatrix');
+    expect(r.constructor.name).toBe('BridgeSparseMatrix');
   });
   it('evaluate("[[1,2],[3,4]] * [1,1]") has the value [3,7], in functions and in compat', () => {
     expect(flat(plain((math.evaluate as unknown as Fn)('[[1,2],[3,4]] * [1,1]')))).toEqual([3, 7]);

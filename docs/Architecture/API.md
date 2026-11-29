@@ -249,7 +249,7 @@ formatting (`format`, `toExponential`, `toPrecision`, `splitNumber`, `nearlyEqua
 …), portability math (`sign`, `log2`, `cbrt`, `expm1`, `acosh`, …), object/array
 utilities (`clone`, `memoize`, `deepStrictEqual`, `arraySize`, `resize`, `reshape`,
 `broadcastTo`, `deepMap`, `reduce`, …), map wrappers (`ObjectWrappingMap`,
-`PartitionedMap`), error classes (`MathError` and its deprecated alias `MathjsError`, `ArgumentsError`, `DimensionError`, `IndexError`, `DomainError`, `NumericError`, `ParseError`),
+`PartitionedMap`), error classes (`MathError`, `ArgumentsError`, `DimensionError`, `IndexError`, `DomainError`, `NumericError`, `ParseError`),
 and unit factory internals.
 
 **WASM integrity helpers** (JS side of the SHA-384 manifest security invariant),

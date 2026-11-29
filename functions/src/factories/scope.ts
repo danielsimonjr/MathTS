@@ -16,7 +16,7 @@ import {
 } from '@danielsimonjr/mathts-core';
 import { initTypeBridge } from '../typed/typed-bridge.js';
 import { DEFAULT_CONFIG, type ConfigOptions } from '../core/config.js';
-import { MathJSDenseMatrix, MathJSSparseMatrix, createMatrixBridge } from './matrix-bridge.js';
+import { BridgeDenseMatrix, BridgeSparseMatrix, createMatrixBridge } from './matrix-bridge.js';
 import { acceptsMatrix, adaptSparse } from './sparse-adapter.js';
 
 // Initialize type bridge so typed-function recognizes native types
@@ -136,11 +136,11 @@ const extraTypes = [
   // Map type — needed by resolve() and other factories that accept scope maps
   { name: 'Map', test: (x: unknown): x is Map<string, unknown> => x instanceof Map },
   // Note: DenseMatrix, SparseMatrix, Matrix types are already registered by @danielsimonjr/mathts-core.
-  // MathJSDenseMatrix passes their duck-type tests via .rows, .cols, .get, .type properties.
+  // BridgeDenseMatrix passes their duck-type tests via .rows, .cols, .get, .type properties.
 ];
 
 /** Register the additional types used by the mathjs-derived factories. */
-export function registerMathjsFactoryTypes(typed: typeof mathTyped): void {
+export function registerCompatFactoryTypes(typed: typeof mathTyped): void {
   for (const type of extraTypes) {
     try {
       typed.addType(type, false);
@@ -150,7 +150,7 @@ export function registerMathjsFactoryTypes(typed: typeof mathTyped): void {
   }
 }
 
-registerMathjsFactoryTypes(mathTyped);
+registerCompatFactoryTypes(mathTyped);
 
 /** Synchronous config overlay stack for {@link runWithConfig} (see config-api.ts). */
 const configOverlayStack: ConfigOptions[] = [];
@@ -569,10 +569,10 @@ export const factoryScope: Record<string, unknown> = {
   Fraction,
 
   // Matrix bridge classes
-  DenseMatrix: MathJSDenseMatrix,
-  SparseMatrix: MathJSSparseMatrix,
+  DenseMatrix: BridgeDenseMatrix,
+  SparseMatrix: BridgeSparseMatrix,
 
-  // Matrix factory function — creates MathJSDenseMatrix/MathJSSparseMatrix
+  // Matrix factory function — creates BridgeDenseMatrix/BridgeSparseMatrix
   matrix: createMatrixBridge(),
 
   // Helper factory functions (lowercase) — factories call `complex(re, im)` etc.
@@ -582,8 +582,8 @@ export const factoryScope: Record<string, unknown> = {
   number: Number,
 
   // Matrix helper factories
-  createDenseMatrix: (data: ConstructorParameters<typeof MathJSDenseMatrix>[0]) =>
-    new MathJSDenseMatrix(data),
-  createSparseMatrix: (data: ConstructorParameters<typeof MathJSSparseMatrix>[0]) =>
-    new MathJSSparseMatrix(data),
+  createDenseMatrix: (data: ConstructorParameters<typeof BridgeDenseMatrix>[0]) =>
+    new BridgeDenseMatrix(data),
+  createSparseMatrix: (data: ConstructorParameters<typeof BridgeSparseMatrix>[0]) =>
+    new BridgeSparseMatrix(data),
 };

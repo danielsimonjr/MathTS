@@ -9,6 +9,7 @@ import type {
   ImmutableDenseMatrixJSON,
   ImmutableDenseMatrixConstructorData,
 } from './types.js';
+import { jsonTagged } from '@danielsimonjr/mathts-core/internal';
 
 const name = 'ImmutableDenseMatrix';
 const dependencies = ['smaller', 'DenseMatrix'];
@@ -264,12 +265,11 @@ export const createImmutableDenseMatrixClass = /* #__PURE__ */ factory(
        * @returns {ImmutableDenseMatrixJSON}
        */
       toJSON(): ImmutableDenseMatrixJSON {
-        return {
-          mathjs: 'ImmutableDenseMatrix',
+        return jsonTagged('ImmutableDenseMatrix', {
           data: this._data,
           size: this._size,
           datatype: this._datatype,
-        };
+        });
       }
 
       /**

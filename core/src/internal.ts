@@ -23,19 +23,19 @@ export type { MemoizedFunction } from './shared.js';
 // confused with — the publicly-exported `MathTSConfig`/`DEFAULT_CONFIG` from
 // `./factory/factory.ts` (the factory-registry/backend-routing config); the two
 // serve different subsystems and are intentionally NOT merged.
-export type { ConfigOptions, MathJsConfig } from './config.js';
+export type { ConfigOptions } from './config.js';
 export { DEFAULT_CONFIG } from './config.js';
 
 // Error classes (Bucket B, commit 1), consolidated from the 2-3 way duplicated
-// copies formerly in expression/src/error/{MathjsError,DimensionError,IndexError}.ts
-// and functions/src/error/{MathjsError,DimensionError,IndexError}.ts. Verified
+// copies formerly in expression/src/error/ (base, DimensionError, IndexError)
+// and functions/src/error/ (the same three). Verified
 // behaviorally identical across all three prior copies (same constructor signature,
 // same message format, same custom fields); expression and functions now re-export
 // these as shims, so `instanceof DimensionError`/`instanceof IndexError` holds across
 // package boundaries. `createIndexError` is the back-compat factory form that
 // originated in functions' copy.
-// Since #1799 the whole hierarchy comes from `./error/index.js` (`MathError` is the
-// former `MathjsError`; the deprecated alias below keeps the compat package working).
+// Since #1799 the whole hierarchy comes from `./error/index.js` (`MathError` replaced
+// the former mathjs-named base class; #1800 removed its alias).
 export {
   MathError,
   ArgumentsError,
@@ -60,7 +60,6 @@ export type {
   ErrorMessageParams,
   MathErrorLike,
 } from './error/index.js';
-export { MathjsError } from './error/deprecated-aliases.js';
 // The one bigint greatest common divisor of the monorepo (non-negative for any signs).
 export { gcdBigInt } from './types/bigint-gcd.js';
 
@@ -145,7 +144,7 @@ export type {
 // bundle, and a ready-instantiated class — for the functions package to adopt as it
 // retires its own copy (Unit-merge Phase 3). `CoreUnit` is the value export; the
 // `Unit` *type* continues to come from `is.js`.
-export { createMathjsUnitClass } from './types/unit/Unit.js';
+export { createCompatUnitClass } from './types/unit/Unit.js';
 export { createUnitClass, unitDependencies, Unit as CoreUnit } from './types/unit/index.js';
 
 // Cold array/collection/map utilities (Bucket B slice 2), consolidated from the
@@ -270,6 +269,20 @@ export {
 export type { EntryRange } from './pow2-scale.js';
 export { bigintToNumber, convertToNumber, isNumberTypedArray } from './typed/number-input.js';
 export { NATIVE_MATRIX_BRAND } from './types/type-marker.js';
+
+// The type tag of serialized values (`{ mathts: 'Complex', ... }`): the one place that
+// knows the key names. Writers use `jsonTagged`; readers accept `mathts` and `mathjs`.
+export {
+  JSON_TYPE_KEY,
+  LEGACY_JSON_TYPE_KEY,
+  findJsonTypeKey,
+  getJsonTypeKey,
+  isJsonTypeKey,
+  jsonTagged,
+  readJsonTypeTag,
+  setJsonTypeKey,
+} from './json-tag.js';
+export type { JsonTagged, JsonTypeKey, JsonTypeTag } from './json-tag.js';
 export { notSquareError } from './square-error.js';
 
 export { isUnaryCollectionCallback, unaryCollectionCallback } from './typed/collection-callback.js';

@@ -84,7 +84,7 @@ describe('#1007 item 3: add(matrix([1,2]), 2x2)', () => {
       [4, 6],
     ]);
     expect(r.size()).toEqual([2, 2]);
-    expect(r.constructor.name).toBe('MathJSDenseMatrix');
+    expect(r.constructor.name).toBe('BridgeDenseMatrix');
   });
   it('the mixed Array / matrix call has the same values (its class is #993)', () => {
     expect(plain(add(matrix([1, 2]), A))).toEqual([

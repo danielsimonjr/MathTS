@@ -151,7 +151,7 @@ describe('ConstantNode - toJSON / fromJSON', () => {
   it('toJSON returns correct shape', () => {
     const node = new ConstantNode(42);
     const json = node.toJSON();
-    expect(json).toEqual({ mathjs: 'ConstantNode', value: 42 });
+    expect(json).toEqual({ mathts: 'ConstantNode', value: 42 });
   });
 
   it('fromJSON creates a node from JSON', () => {

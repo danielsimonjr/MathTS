@@ -194,11 +194,11 @@ describe('G09 src surface (#1557)', () => {
     expect(rhs.length).toBeGreaterThan(0);
   });
 
-  it('reshapeG09AssignmentRhsInPlace unsqueezes a fake MathJSDenseMatrix', () => {
-    function MathJSDenseMatrix() {
+  it('reshapeG09AssignmentRhsInPlace unsqueezes a fake BridgeDenseMatrix', () => {
+    function BridgeDenseMatrix() {
       /* bridge ctor name */
     }
-    const replacement = Object.assign(new (MathJSDenseMatrix as unknown as { new (): object })(), {
+    const replacement = Object.assign(new (BridgeDenseMatrix as unknown as { new (): object })(), {
       isMatrix: true,
       _size: [2, 2],
       _data: [

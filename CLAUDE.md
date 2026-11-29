@@ -165,6 +165,8 @@ Three main systems:
 - **typed-function integration**: `mathTyped` instance, `createMathTSTyped()`, `TypeRegistry`, type test functions (`isNumber`, `isComplex`, `isMatrix`, etc.)
 - **Factory pattern**: `FunctionRegistry`, `createFactory()`, `registry`, `math` singleton, `DEFAULT_CONFIG`
 
+**JSON type key (#1800).** Native `toJSON()` writes `{ mathts: 'Complex', ... }`; mathjs writes the same shape under `mathjs`. The key names live only in `core/src/json-tag.ts` (on `/internal`): a `toJSON()` builds its result with `jsonTagged(type, fields)`, and a reader takes the type from `readJsonTypeTag(value)`, which accepts both keys. Do not write the literal key in a package. compat calls `setJsonTypeKey('mathjs')` when it loads (`compat/src/serialization.ts`), because it shares the native classes and its output must equal that of mathjs; the write key is therefore one setting for the process. A native test that asserts the `mathts` key must not import compat.
+
 ### Matrix Backends
 
 `@danielsimonjr/mathts-matrix` uses `BackendManager` for **JS and WASM** selection (GPU is not registered there):

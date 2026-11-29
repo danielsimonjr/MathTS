@@ -75,7 +75,7 @@ const f = new Fraction(1n, 3n);
 
 f.toNumber(); // 0.3333333333333333  (JS number)
 f.toString(); // '1/3'
-f.toJSON(); // { mathjs: 'Fraction', n: '1', d: '3' }
+f.toJSON(); // { mathts: 'Fraction', n: 1, d: 3 }
 ```
 
 ## Why Fractions?

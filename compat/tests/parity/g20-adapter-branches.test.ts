@@ -11,7 +11,7 @@ import {
   isCompatFactory,
 } from '../../src/create-factory-validation.js';
 import { wrapFactoryMathjsErrors, type CompatFactory } from '../../src/factory-mathjs-errors.js';
-import { MathjsError } from '@danielsimonjr/mathts-core/internal';
+import { MathError } from '@danielsimonjr/mathts-core/internal';
 
 /**
  * Branch coverage for the compat adapter branches that the G20/G05 fixes added
@@ -241,10 +241,10 @@ function brandedFactory(run: (scope: Record<string, unknown>) => unknown): Compa
 }
 
 describe('G20 adapter branches: factory error mapping', () => {
-  it('a MathjsError from a factory becomes a plain Error like mathjs', () => {
+  it('a MathError from a factory becomes a plain Error like mathjs', () => {
     const failing = wrapFactoryMathjsErrors(
       brandedFactory(() => {
-        throw new MathjsError('dependency "x" is missing');
+        throw new MathError('dependency "x" is missing');
       })
     );
     expect(errorOf(() => failing({}))).toBe('Error: dependency "x" is missing');

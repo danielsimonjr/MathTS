@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 
 import { schur, lup, qr, slu, sparse, matrix } from '../src/factories/index.js';
-import { MathJSDenseMatrix } from '../src/factories/matrix-bridge.js';
+import { BridgeDenseMatrix } from '../src/factories/matrix-bridge.js';
 
 /**
  * External-oracle pins for the four **factory-layer** decompositions
@@ -12,10 +12,10 @@ import { MathJSDenseMatrix } from '../src/factories/matrix-bridge.js';
  *
  * Writing these oracles surfaced real bugs, all fixed alongside this file:
  *
- *  1. `MathJSDenseMatrix` (the factory-scope `DenseMatrix`, in `matrix-bridge.ts`)
+ *  1. `BridgeDenseMatrix` (the factory-scope `DenseMatrix`, in `matrix-bridge.ts`)
  *     lacked the static `_swapRows` the dense `lup` partial-pivoting step calls —
  *     any LU needing a pivot swap threw.
- *  2. `MathJSDenseMatrix.get` accepted only the mathjs array form `get([i,j])`,
+ *  2. `BridgeDenseMatrix.get` accepted only the mathjs array form `get([i,j])`,
  *     not the `@danielsimonjr/mathts-core` scalar form `get(i,j)` its
  *     `Matrix~>Array` typed-function conversion uses — so e.g. `multiply(R,Q)`
  *     inside `schur` (no direct `Matrix,Matrix` signature ⇒ Array-conversion
@@ -50,9 +50,9 @@ function sortedAsc(a: number[]): number[] {
   return [...a].sort((x, y) => x - y);
 }
 
-describe('MathJSDenseMatrix bridge — regression pins for the two fixes', () => {
+describe('BridgeDenseMatrix bridge — regression pins for the two fixes', () => {
   it('get accepts BOTH get([i,j]) (mathjs) and get(i,j) (core) conventions', () => {
-    const m = new MathJSDenseMatrix([
+    const m = new BridgeDenseMatrix([
       [10, 20],
       [30, 40],
     ]);
@@ -71,7 +71,7 @@ describe('MathJSDenseMatrix bridge — regression pins for the two fixes', () =>
       [3, 4],
       [5, 6],
     ];
-    MathJSDenseMatrix._swapRows(0, 2, data);
+    BridgeDenseMatrix._swapRows(0, 2, data);
     expect(data).toEqual([
       [5, 6],
       [3, 4],

@@ -89,7 +89,7 @@ describe('Node base class extensibility (subclass via createNode)', () => {
 
     toJSON(): Record<string, unknown> {
       return {
-        mathjs: 'BridgeEquationNode',
+        mathts: 'BridgeEquationNode',
         domain: this.domain,
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         child: (this.child as any).toJSON?.(),
@@ -158,7 +158,7 @@ describe('Node base class extensibility (subclass via createNode)', () => {
     const inner = new ConstantNode(11);
     const node = new BridgeEquationNode(inner, 'relativity');
     const json = node.toJSON();
-    expect(json.mathjs).toBe('BridgeEquationNode');
+    expect(json.mathts).toBe('BridgeEquationNode');
     expect(json.domain).toBe('relativity');
   });
 

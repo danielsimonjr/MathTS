@@ -200,7 +200,7 @@ export const createParse = /* #__PURE__ */ factory(
     }: ParseDependencies,
     supplied
   ) => {
-    const mathjsSyntax = supplied?.mathjsSyntax === true;
+    const compatSyntax = supplied?.compatSyntax === true;
     const explicitScope = supplied?.mathWithTransform;
     const runtimeMath =
       explicitScope && typeof explicitScope === 'object'
@@ -489,7 +489,7 @@ export const createParse = /* #__PURE__ */ factory(
       const c3 = currentString(state, 3);
 
       if (
-        !mathjsSyntax &&
+        !compatSyntax &&
         (hasOwnProperty(RADICAL_SYMBOLS, c1) || hasOwnProperty(OPERATOR_SYMBOLS, c1))
       ) {
         state.tokenType = TOKENTYPE.DELIMITER;
@@ -498,7 +498,7 @@ export const createParse = /* #__PURE__ */ factory(
         return;
       }
 
-      if (!mathjsSyntax && isMathDigitPair(c2.charAt(0), c2.charAt(1))) {
+      if (!compatSyntax && isMathDigitPair(c2.charAt(0), c2.charAt(1))) {
         throw createSyntaxError(
           state,
           `Unicode mathematical digit "${c2}" is not allowed; use ASCII digits 0-9`
@@ -743,7 +743,7 @@ export const createParse = /* #__PURE__ */ factory(
      * @param c
      */
     parse.isValidLatinOrGreek = function isValidLatinOrGreek(c: string): boolean {
-      return isLatinOrGreekLetter(c) || (mathjsSyntax && (c === '×' || c === '÷'));
+      return isLatinOrGreekLetter(c) || (compatSyntax && (c === '×' || c === '÷'));
     };
 
     /**
@@ -761,7 +761,7 @@ export const createParse = /* #__PURE__ */ factory(
      * @param low
      */
     parse.isValidMathSymbol = function isValidMathSymbol(high: string, low: string): boolean {
-      return isMathLetterPair(high, low) || (mathjsSyntax && isMathDigitPair(high, low));
+      return isMathLetterPair(high, low) || (compatSyntax && isMathDigitPair(high, low));
     };
 
     /**

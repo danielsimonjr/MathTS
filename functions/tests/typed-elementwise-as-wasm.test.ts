@@ -220,7 +220,6 @@ describeIfDist('functions WASM loader default backend (Phase 3a cutover)', () =>
 
   it('no-arg load() resolves to the AS binary (mathts-as.wasm)', async () => {
     delete process.env.MATHTS_WASM_BACKEND;
-    delete process.env.MATHJS_WASM_BACKEND;
     wasmLoader.reset();
     resetScratch();
     const mod = (await wasmLoader.load()) as unknown as Record<string, unknown>;

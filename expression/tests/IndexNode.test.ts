@@ -292,7 +292,7 @@ describe('IndexNode - toJSON / fromJSON', () => {
     const d0 = makeConst(1);
     const node = new IndexNode([d0]);
     const json = node.toJSON();
-    expect(json.mathjs).toBe('IndexNode');
+    expect(json.mathts).toBe('IndexNode');
     expect(json.dimensions).toHaveLength(1);
     expect(json.dotNotation).toBe(false);
   });

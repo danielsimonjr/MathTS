@@ -3,6 +3,7 @@ import { isNode, isSymbolNode } from '../utils/is.js';
 import { factory } from '../utils/factory.js';
 import { getPrecedence } from '../operators.js';
 import type { MathNode } from './Node.js';
+import { jsonTagged, type JsonTagged } from '@danielsimonjr/mathts-core/internal';
 
 // Type definitions
 
@@ -251,13 +252,8 @@ export const createRangeNode = /* #__PURE__ */ factory(
       /**
        * Get a JSON representation of the node
        */
-      toJSON(): { mathjs: string; start: MathNode; end: MathNode; step: MathNode | null } {
-        return {
-          mathjs: name,
-          start: this.start,
-          end: this.end,
-          step: this.step,
-        };
+      toJSON(): JsonTagged<string, { start: MathNode; end: MathNode; step: MathNode | null }> {
+        return jsonTagged(name, { start: this.start, end: this.end, step: this.step });
       }
 
       /**

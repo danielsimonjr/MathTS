@@ -1,5 +1,5 @@
 import type { TypedFunction } from '../core/function/typed.js';
-import { MathJSDenseMatrix, MathJSSparseMatrix } from '../factories/matrix-bridge.js';
+import { BridgeDenseMatrix, BridgeSparseMatrix } from '../factories/matrix-bridge.js';
 import { cscProduct } from '../typed/sparse-product.js';
 import { createMatAlgo11xS0s } from '../type/matrix/utils/matAlgo11xS0s.js';
 import { createMatAlgo14xDs } from '../type/matrix/utils/matAlgo14xDs.js';
@@ -7,7 +7,7 @@ import { factory } from '../utils/factory.js';
 import { isMatrix } from '../utils/is.js';
 import { multiplyMatrixEntries } from './matrix-product.js';
 
-type Matrix = MathJSDenseMatrix | MathJSSparseMatrix;
+type Matrix = BridgeDenseMatrix | BridgeSparseMatrix;
 
 interface SelectedMultiplyDependencies {
   typed: TypedFunction;
@@ -56,10 +56,10 @@ export const createSelectedMultiply = /* #__PURE__ */ factory(
     const scalarForDense = multiplyScalar as Parameters<typeof scaleDense>[2];
 
     function mixedProduct(
-      dense: MathJSDenseMatrix,
-      sparse: MathJSSparseMatrix,
+      dense: BridgeDenseMatrix,
+      sparse: BridgeSparseMatrix,
       sparseOnLeft: boolean
-    ): MathJSSparseMatrix {
+    ): BridgeSparseMatrix {
       const sparseValues = sparse._values;
       if (!sparseValues) {
         throw new Error(
@@ -131,15 +131,15 @@ export const createSelectedMultiply = /* #__PURE__ */ factory(
       if (vectorA && sparseB) throw new Error('Support for SparseMatrix not implemented');
       if (sparseA && sparseB) {
         return cscProduct(
-          a as MathJSSparseMatrix,
-          b as MathJSSparseMatrix,
+          a as BridgeSparseMatrix,
+          b as BridgeSparseMatrix,
           addScalar,
           multiplyScalar,
           false
         );
       }
-      if (sparseA) return mixedProduct(b as MathJSDenseMatrix, a as MathJSSparseMatrix, true);
-      if (sparseB) return mixedProduct(a as MathJSDenseMatrix, b as MathJSSparseMatrix, false);
+      if (sparseA) return mixedProduct(b as BridgeDenseMatrix, a as BridgeSparseMatrix, true);
+      if (sparseB) return mixedProduct(a as BridgeDenseMatrix, b as BridgeSparseMatrix, false);
       const rows = vectorA ? 1 : sizeA[0];
       const inner = vectorA ? sizeA[0] : sizeA[1];
       const columns = vectorB ? 1 : sizeB[1];
@@ -160,7 +160,7 @@ export const createSelectedMultiply = /* #__PURE__ */ factory(
       const data = vectorA ? entries[0] : vectorB ? entries.map((row) => row[0]) : entries;
       const size = vectorA ? [columns] : vectorB ? [rows] : [rows, columns];
       const datatype = a.datatype() === b.datatype() ? a.datatype() : undefined;
-      return (a as MathJSDenseMatrix).createDenseMatrix({
+      return (a as BridgeDenseMatrix).createDenseMatrix({
         data: data as number[][],
         size,
         datatype,
@@ -198,7 +198,7 @@ export const createSelectedMultiply = /* #__PURE__ */ factory(
             b,
             scalarForDense,
             false
-          ) as MathJSDenseMatrix
+          ) as BridgeDenseMatrix
         ).valueOf(),
       'any, Array': (a: Parameters<typeof scaleDense>[1], b: unknown[]) =>
         (
@@ -207,7 +207,7 @@ export const createSelectedMultiply = /* #__PURE__ */ factory(
             a,
             scalarForDense,
             true
-          ) as MathJSDenseMatrix
+          ) as BridgeDenseMatrix
         ).valueOf(),
       'any, any': multiplyScalar,
       'any, any, ...any': typed.referToSelf(

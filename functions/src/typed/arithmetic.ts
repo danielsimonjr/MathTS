@@ -92,13 +92,13 @@ import {
   singularValues,
 } from '@danielsimonjr/mathts-matrix';
 import {
-  MathJSDenseMatrix,
-  MathJSSparseMatrix,
+  BridgeDenseMatrix,
+  BridgeSparseMatrix,
   denseOfSize,
   sparseOfSize,
 } from '../factories/matrix-bridge.js';
 import { createSelectedAdd } from '../arithmetic/selectedAdd.js';
-import { createMathjsSubtract } from '../arithmetic/subtract.js';
+import { createCompatSubtract } from '../arithmetic/subtract.js';
 import { createSelectedMultiply } from '../arithmetic/selectedMultiply.js';
 import { isUnit } from '../utils/is.js';
 import { arraySize, broadcastTo } from '../utils/array.js';
@@ -414,11 +414,11 @@ function elementwiseMatrixNumber(
   b: unknown,
   scalarKeepsSparse: boolean | 'left' = false,
   factoryCscOp?: 'add' | 'subtract'
-): MathJSDenseMatrix | MathJSSparseMatrix | SparseMatrix {
+): BridgeDenseMatrix | BridgeSparseMatrix | SparseMatrix {
   if (factoryCscOp && factoryCscHasUnitPair(a, b)) {
     const routed =
       factoryCscOp === 'add' ? getFactoryCscAdd()(a, b) : getFactoryCscSubtract()(a, b);
-    return routed as MathJSDenseMatrix | MathJSSparseMatrix;
+    return routed as BridgeDenseMatrix | BridgeSparseMatrix;
   }
   const data = elementwiseNumber(tf, fallback, toNested(a), toNested(b)) as unknown[][];
   const size = elementwiseSize(a, b);
@@ -445,7 +445,7 @@ function elementwiseMatrixNumber(
 function publicSparseOrDense(
   data: unknown[][],
   size: readonly number[]
-): SparseMatrix | MathJSDenseMatrix {
+): SparseMatrix | BridgeDenseMatrix {
   if (isEmpty2DSize(size)) {
     return SparseMatrix.fromDense(DenseMatrix.zeros(size[0], size[1]));
   }
@@ -496,12 +496,12 @@ function getFactoryCscAdd(): (a: unknown, b: unknown) => unknown {
 }
 
 function getFactoryCscSubtract(): (a: unknown, b: unknown) => unknown {
-  factoryCscSubtract ??= createMathjsSubtract({
+  factoryCscSubtract ??= createCompatSubtract({
     typed: factoryScope.typed,
     matrix: factoryScope.matrix,
     subtractScalar: factoryScope.subtractScalar,
     DenseMatrix: factoryScope.DenseMatrix,
-  } as Parameters<typeof createMathjsSubtract>[0]) as (a: unknown, b: unknown) => unknown;
+  } as Parameters<typeof createCompatSubtract>[0]) as (a: unknown, b: unknown) => unknown;
   return factoryCscSubtract;
 }
 
@@ -692,7 +692,7 @@ function denseVectorProduct(a: unknown, b: unknown): unknown {
 }
 
 /** The product of two matrix operands with two axes each, as a dense matrix of the product size. */
-function denseMatrixProduct(a: unknown, b: unknown): MathJSDenseMatrix {
+function denseMatrixProduct(a: unknown, b: unknown): BridgeDenseMatrix {
   return denseOfSize(matrixProduct(a, b), productSize(a, b));
 }
 
@@ -1119,12 +1119,12 @@ subtractForNumberPath.fn = subtract;
 // =============================================================================
 
 /** An Array as a dense matrix of its size (`collectionSize` reads every axis of the Array). */
-function arrayAsDense(a: unknown[]): MathJSDenseMatrix {
+function arrayAsDense(a: unknown[]): BridgeDenseMatrix {
   return denseOfSize(a, collectionSize(a));
 }
 
 /** A 2-D Array as a sparse matrix; any other Array (a vector, an N-D Array) as a dense matrix. */
-function arrayAsSparseOrDense(a: unknown[]): MathJSDenseMatrix | MathJSSparseMatrix {
+function arrayAsSparseOrDense(a: unknown[]): BridgeDenseMatrix | BridgeSparseMatrix {
   const size = collectionSize(a);
   return size.length === 2 ? sparseOfSize(a as unknown[][], size) : denseOfSize(a, size);
 }
@@ -1487,7 +1487,7 @@ function matrixPowNumber(m: number[][], b: f64): number[][] {
  * @returns A boxed `n` x `n` matrix.
  * @throws A `TypeError` for a 1-D matrix, a `RangeError` for a matrix that is not square, and an `Error` for a bad exponent.
  */
-function powBoxedDense(a: { toArray(): unknown }, b: f64): MathJSDenseMatrix {
+function powBoxedDense(a: { toArray(): unknown }, b: f64): BridgeDenseMatrix {
   const size = collectionSize(a);
   if (size.length === 1 && size[0] > 0) throw new TypeError(POW_NOT_2D);
   const n = squareOrder('pow', size);
@@ -2244,7 +2244,7 @@ function floorDivBigInt(a: bigint, b: bigint): bigint {
 
 /**
  * Extended Euclid on bigints for **number** inputs (floored division). See the comment on
- * `xgcdBigIntMathjs` for the bigint-native path.
+ * `xgcdBigIntTruncating` for the bigint-native path.
  */
 function xgcdBigIntFloored(a: bigint, b: bigint): [bigint, bigint, bigint] {
   let x = 0n;
@@ -2269,7 +2269,7 @@ function xgcdBigIntFloored(a: bigint, b: bigint): [bigint, bigint, bigint] {
 /**
  * mathjs 15.3.0 `_xgcdBigint` (truncating `a / b`). Used when either operand is a bigint.
  */
-function xgcdBigIntMathjs(a: bigint, b: bigint): [bigint, bigint, bigint] {
+function xgcdBigIntTruncating(a: bigint, b: bigint): [bigint, bigint, bigint] {
   // mathjs 15.3.0 `_xgcdBigint` (node_modules/mathjs/.../xgcd.js): truncating `a / b`, not floored.
   let x = 0n;
   let lastx = 1n;
@@ -2335,14 +2335,14 @@ function xgcdNumber(a: f64, b: f64): [f64, f64, f64] {
  */
 export const xgcd = mathTyped('xgcd', {
   'number, number': xgcdNumber,
-  'bigint, bigint': (a: i64, b: i64): [i64, i64, i64] => xgcdBigIntMathjs(a, b),
+  'bigint, bigint': (a: i64, b: i64): [i64, i64, i64] => xgcdBigIntTruncating(a, b),
   'bigint, number': (a: i64, b: f64) => {
     if (!Number.isInteger(b)) throw new Error(`xgcd: second argument ${b} not an integer`);
-    return xgcdBigIntMathjs(a, BigInt(b));
+    return xgcdBigIntTruncating(a, BigInt(b));
   },
   'number, bigint': (a: f64, b: i64) => {
     if (!Number.isInteger(a)) throw new Error(`xgcd: first argument ${a} not an integer`);
-    return xgcdBigIntMathjs(BigInt(a), b);
+    return xgcdBigIntTruncating(BigInt(a), b);
   },
   'BigNumber, BigNumber': xgcdBigNumber,
   'BigNumber, number': (a: BigNumber, b: f64) => xgcdBigNumber(a, BigNumber.fromNumber(b)),

@@ -8,7 +8,7 @@
 
 import { describe, it, expect } from 'vitest';
 import { sparse, matrix, zeros, lusolve } from '../src/factories/index.js';
-import { MathJSSparseMatrix } from '../src/factories/matrix-bridge.js';
+import { BridgeSparseMatrix } from '../src/factories/matrix-bridge.js';
 
 const a3 = [
   [[1], [2]],
@@ -34,9 +34,9 @@ describe('#1263 sparse rejects an input that is not two dimensional', () => {
   });
 
   it('the constructor throws for an Array, a { data } object and a Matrix', () => {
-    expect(call(() => new MathJSSparseMatrix(a3 as never))).toThrow(RangeError);
-    expect(call(() => new MathJSSparseMatrix({ data: a3 } as never))).toThrow(RangeError);
-    expect(call(() => new MathJSSparseMatrix(matrix(a3) as never))).toThrow(RangeError);
+    expect(call(() => new BridgeSparseMatrix(a3 as never))).toThrow(RangeError);
+    expect(call(() => new BridgeSparseMatrix({ data: a3 } as never))).toThrow(RangeError);
+    expect(call(() => new BridgeSparseMatrix(matrix(a3) as never))).toThrow(RangeError);
   });
 
   it('a 4-D array and a nested non-first row throw', () => {
@@ -86,9 +86,9 @@ describe('#1263 valid inputs are unchanged', () => {
 });
 
 describe('#1263 a plain object with dense fields is not a dense matrix', () => {
-  it('new MathJSSparseMatrix({ _data, _size }) throws TypeError, as mathjs does', () => {
+  it('new BridgeSparseMatrix({ _data, _size }) throws TypeError, as mathjs does', () => {
     const fake = { _data: [[1]], _size: [1, 1] };
-    expect(call(() => new MathJSSparseMatrix(fake as never))).toThrow(
+    expect(call(() => new BridgeSparseMatrix(fake as never))).toThrow(
       new TypeError('Unsupported type of data (Object)')
     );
   });
@@ -96,7 +96,7 @@ describe('#1263 a plain object with dense fields is not a dense matrix', () => {
 
 describe('#1263 inputs with no axis, a datatype string and a dense datatype', () => {
   it('a { data } object whose data is not an Array throws RangeError', () => {
-    expect(call(() => new MathJSSparseMatrix({ data: 5 } as never))).toThrow(
+    expect(call(() => new BridgeSparseMatrix({ data: 5 } as never))).toThrow(
       new RangeError('Matrix must be two dimensional (size: [])')
     );
   });
@@ -128,8 +128,8 @@ describe('#1263 inputs with no axis, a datatype string and a dense datatype', ()
     const s = sparse([
       [1, 0],
       [0, 2],
-    ]) as unknown as MathJSSparseMatrix;
-    const c = sparse(s) as unknown as MathJSSparseMatrix;
+    ]) as unknown as BridgeSparseMatrix;
+    const c = sparse(s) as unknown as BridgeSparseMatrix;
     expect(c).not.toBe(s);
     expect(c._values).not.toBe(s._values);
     expect(c._index).not.toBe(s._index);

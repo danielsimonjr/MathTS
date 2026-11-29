@@ -17,7 +17,7 @@ import {
   type SparseMatrix,
 } from '@danielsimonjr/mathts-matrix';
 import { arraySize } from '../utils/array.js';
-import { isMatrix, type Matrix as MathJSMatrix } from '../utils/is.js';
+import { isMatrix, type Matrix as FactoryMatrix } from '../utils/is.js';
 
 /**
  * Tells if every entry of a 2-D array is a number.
@@ -190,20 +190,20 @@ export function numberVector(name: string, x: ArrayLike<unknown>): number[] {
 }
 
 /** A matrix argument of a function that works on `number[][]`: a nested array or a matrix object. */
-export type MatrixArgument = number[][] | DenseMatrix | SparseMatrix | MathJSMatrix;
+export type MatrixArgument = number[][] | DenseMatrix | SparseMatrix | FactoryMatrix;
 
 /**
  * Rows of a matrix argument, with the entries as the argument holds them. A nested array is
  * returned as it is. A matrix-package `DenseMatrix` or `SparseMatrix` is read by the
  * matrix-package reader `decompositionInputToNestedArray` (a `SparseMatrix` keeps the size limit
- * of `densifyForSolver`), so its rows hold numbers. A MathJS matrix is read through `toArray`. The
+ * of `densifyForSolver`), so its rows hold numbers. A bridge matrix (the matrix class of `matrix()`) is read through `toArray`. The
  * caller applies the entry rule: `decompositionInputToNestedArray` for number rows, or a typed
  * path for BigNumber, Fraction and Complex entries (see `linsolve`).
  *
  * @param name - The name of the function, for the error message.
  * @param A - The argument.
  * @returns The rows of `A`.
- * @throws A `TypeError` when `A` is no nested array and no matrix, or a MathJS matrix is 1-D.
+ * @throws A `TypeError` when `A` is no nested array and no matrix, or a bridge matrix is 1-D.
  */
 export function matrixRows(name: string, A: unknown): unknown[][] {
   if (Array.isArray(A)) return A as unknown[][];
@@ -212,7 +212,7 @@ export function matrixRows(name: string, A: unknown): unknown[][] {
   const native = isNativeDenseMatrix(A) ? A : densifyForSolver(A);
   if (native !== undefined) return decompositionInputToNestedArray(native);
   if (isMatrix(A)) {
-    // The size decides the kind: a MathJS matrix of size [n] with n above 0 is a vector, which is
+    // The size decides the kind: a bridge matrix of size [n] with n above 0 is a vector, which is
     // no matrix argument. The size [0] (`matrix([])`) is the 0 x 0 matrix.
     const size = collectionSize(A);
     if (size.length === 2 || (size.length === 1 && size[0] === 0)) {
@@ -220,6 +220,6 @@ export function matrixRows(name: string, A: unknown): unknown[][] {
     }
   }
   throw new TypeError(
-    `${name}: A must be a number[][], DenseMatrix, SparseMatrix or MathJS matrix (got ${typeNameOf(A)})`
+    `${name}: A must be a number[][], DenseMatrix, SparseMatrix or bridge matrix (got ${typeNameOf(A)})`
   );
 }

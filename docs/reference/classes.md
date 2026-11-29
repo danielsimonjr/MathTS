@@ -60,7 +60,7 @@ Complex.compare(a, b); // ordering comparison (number)
 | `isNaN()` `isInfinite()`                | `boolean`    | Non-finite tests                         |
 | `round(d?)` `floor()` `ceil()` `sign()` | `Complex`    | Component-wise rounding                  |
 | `clone()`                               | `Complex`    | Copy                                     |
-| `toString()` `toJSON()`                 | —            | Render / `{ mathjs: 'Complex', re, im }` |
+| `toString()` `toJSON()`                 | —            | Render / `{ mathts: 'Complex', re, im }` |
 
 ### Type guard
 
@@ -123,7 +123,7 @@ Fraction.compare(a, b); // ordering comparison (number)
 | `toLatex()`                                                       | `string`            | LaTeX `\frac{n}{d}`                               |
 | `toMixed()`                                                       | object              | `{ whole, numerator, denominator }`               |
 | `toContinuedFraction()`                                           | `bigint[]`          | Continued-fraction terms                          |
-| `toJSON()`                                                        | object              | `{ mathjs: 'Fraction', n, d }`                    |
+| `toJSON()`                                                        | object              | `{ mathts: 'Fraction', n, d }`                    |
 
 ### Type guard
 
@@ -194,7 +194,7 @@ BigNumber.compare(a, b); // ordering comparison (number)
 | `equals(o)` `lessThan(o)` `greaterThan(o)` `compareTo(o)`                                    | boolean / number              | Comparisons (also `…OrEqual` variants)          |
 | `isNaN()` `isFinite()` `isInfinite()` `isZero()` `isPositive()` `isNegative()` `isInteger()` | `boolean`                     | Tests                                           |
 | `sign()` `clone()` `e`                                                                       | number / `BigNumber` / number | Sign, copy, decimal exponent (getter)           |
-| `toJSON()`                                                                                   | object                        | `{ mathjs: 'BigNumber', value }`                |
+| `toJSON()`                                                                                   | object                        | `{ mathts: 'BigNumber', value }`                |
 
 ### Type guard
 
@@ -284,7 +284,7 @@ d.equalBase(new Unit(1, 'cm')); // true — same dimension as meters
 import { Unit } from '@danielsimonjr/mathts-core';
 
 Unit.parse('9.8 m/s^2'); // parse a unit string
-Unit.fromJSON(new Unit(5, 'm').toJSON()); // deserialize the { mathjs: 'Unit', value, unit, fixPrefix, skipSimp } envelope
+Unit.fromJSON(new Unit(5, 'm').toJSON()); // deserialize the { mathts: 'Unit', value, unit, fixPrefix, skipSimp } envelope
 Unit.setUnitSystem('si'); // select the unit system used for conversions
 ```
 
@@ -325,7 +325,7 @@ import { Range } from '@danielsimonjr/mathts-core';
 
 const r = new Range(0, 10, 2);
 r.toArray(); // [0, 2, 4, 6, 8] — end is exclusive
-r.toJSON(); // { mathjs: 'Range', start: 0, end: 10, step: 2 }
+r.toJSON(); // { mathts: 'Range', start: 0, end: 10, step: 2 }
 ```
 
 ### Static factories
@@ -334,7 +334,7 @@ r.toJSON(); // { mathjs: 'Range', start: 0, end: 10, step: 2 }
 import { Range } from '@danielsimonjr/mathts-core';
 
 Range.parse('0:2:11'); // 'start:step:end' string -> Range, or null when invalid
-Range.fromJSON({ mathjs: 'Range', start: 0, end: 10, step: 2 });
+Range.fromJSON({ mathts: 'Range', start: 0, end: 10, step: 2 });
 ```
 
 ### Instance methods

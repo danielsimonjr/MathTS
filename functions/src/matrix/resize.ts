@@ -7,7 +7,7 @@ import { clone } from '../utils/object.js';
 import { resize as arrayResize } from '../utils/array.js';
 import { factory } from '../utils/factory.js';
 import { assertAllocSize } from '../utils/limits.js';
-import type { MathJsConfig } from '../core/config.js';
+import type { ConfigOptions } from '../core/config.js';
 import type { TypedFunction } from '../core/function/typed.js';
 
 interface MatrixType {
@@ -21,7 +21,7 @@ interface MatrixConstructor {
 
 interface ResizeDependencies {
   typed: TypedFunction;
-  config: MathJsConfig;
+  config: ConfigOptions;
   matrix: MatrixConstructor;
 }
 
@@ -76,7 +76,7 @@ export const createResize = /* #__PURE__ */ factory(
 );
 
 /** Build the selected MathJS resize function with its original dependency contract. */
-export const createMathjsResize = /* #__PURE__ */ factory(
+export const createCompatResize = /* #__PURE__ */ factory(
   'resize',
   ['config', 'matrix'],
   ({ config, matrix }: Omit<ResizeDependencies, 'typed'>) => {
@@ -90,7 +90,7 @@ export const createMathjsResize = /* #__PURE__ */ factory(
   }
 );
 
-function buildResize(config: MathJsConfig, matrix: MatrixConstructor) {
+function buildResize(config: ConfigOptions, matrix: MatrixConstructor) {
   return resizeValue;
 
   function resizeValue(x: unknown, size: unknown, defaultValue?: unknown): unknown {

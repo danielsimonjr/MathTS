@@ -14,7 +14,7 @@
  */
 
 import { SparseMatrix, isSparseMatrix } from '@danielsimonjr/mathts-matrix';
-import { MathJSDenseMatrix, MathJSSparseMatrix, denseOfSize } from '../factories/matrix-bridge.js';
+import { BridgeDenseMatrix, BridgeSparseMatrix, denseOfSize } from '../factories/matrix-bridge.js';
 import { csrToCsc, cscToPublic } from '../factories/sparse-adapter.js';
 import { collectionSize } from './number-matrix.js';
 
@@ -22,7 +22,7 @@ import { collectionSize } from './number-matrix.js';
 export type SparseScalarOp = (a: unknown, b: unknown) => unknown;
 
 /** The result of a sparse x sparse product. */
-export type SparseProduct = MathJSSparseMatrix | SparseMatrix | MathJSDenseMatrix;
+export type SparseProduct = BridgeSparseMatrix | SparseMatrix | BridgeDenseMatrix;
 
 /**
  * Throw the dimension error of a matrix product.
@@ -125,12 +125,12 @@ const TALL_ROW_FLOOR = 1 << 16;
  * @throws Error when the inner dimensions differ.
  */
 export function cscProduct(
-  a: MathJSSparseMatrix,
-  b: MathJSSparseMatrix,
+  a: BridgeSparseMatrix,
+  b: BridgeSparseMatrix,
   add: SparseScalarOp,
   mul: SparseScalarOp,
   useNumericFastPath = true
-): MathJSSparseMatrix {
+): BridgeSparseMatrix {
   assertInnerDimensions(a._size, b._size);
   const rows = a._size[0];
   const inner = a._size[1];
@@ -191,7 +191,7 @@ export function cscProduct(
     ptr[j + 1] = index.length;
   }
 
-  return new MathJSSparseMatrix({
+  return new BridgeSparseMatrix({
     values,
     index,
     ptr,
@@ -203,7 +203,7 @@ export function cscProduct(
 /**
  * The product of two sparse matrices of any storage.
  *
- * - Two CSC matrices (`MathJSSparseMatrix`) give a CSC matrix, as mathjs does.
+ * - Two CSC matrices (`BridgeSparseMatrix`) give a CSC matrix, as mathjs does.
  * - Two public CSR matrices (`SparseMatrix`) use the row product of that class. It stores no
  *   zero, so a sum that cancels is dropped.
  * - A mixed pair converts the CSR operand to CSC, then gives the public `SparseMatrix` when
@@ -228,11 +228,11 @@ export function sparseProduct(
   const publicB = isSparseMatrix(b);
   if (publicA && publicB) return (a as SparseMatrix).multiply(b as SparseMatrix);
   if (!publicA && !publicB) {
-    return cscProduct(a as MathJSSparseMatrix, b as MathJSSparseMatrix, add, mul);
+    return cscProduct(a as BridgeSparseMatrix, b as BridgeSparseMatrix, add, mul);
   }
   const product = cscProduct(
-    publicA ? csrToCsc(a as SparseMatrix) : (a as MathJSSparseMatrix),
-    publicB ? csrToCsc(b as SparseMatrix) : (b as MathJSSparseMatrix),
+    publicA ? csrToCsc(a as SparseMatrix) : (a as BridgeSparseMatrix),
+    publicB ? csrToCsc(b as SparseMatrix) : (b as BridgeSparseMatrix),
     add,
     mul
   );

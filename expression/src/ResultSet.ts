@@ -1,3 +1,4 @@
+import { jsonTagged, type JsonTagged } from '@danielsimonjr/mathts-core/internal';
 /**
  * The `ResultSet` a block of statements returns.
  *
@@ -10,10 +11,7 @@
  */
 
 /** JSON representation of a ResultSet. */
-export interface ResultSetJSON {
-  mathjs: 'ResultSet';
-  entries: unknown[];
-}
+export type ResultSetJSON = JsonTagged<'ResultSet', { entries: unknown[] }>;
 
 /** The class `new ResultSet(entries)` builds. */
 export class ResultSet {
@@ -42,7 +40,7 @@ export class ResultSet {
   }
 
   toJSON(): ResultSetJSON {
-    return { mathjs: 'ResultSet', entries: this.entries };
+    return jsonTagged('ResultSet', { entries: this.entries });
   }
 
   static fromJSON(json: ResultSetJSON): ResultSet {

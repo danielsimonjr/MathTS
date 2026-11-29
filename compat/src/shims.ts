@@ -100,7 +100,7 @@ import {
   factory_transpose as _transpose,
   det as _det,
   size as _size,
-  factory_mathjsCompat,
+  factory_compatBridge,
   factory_gcd,
   complex as _complex,
   config,
@@ -198,8 +198,8 @@ type CompatFraction = CompatFractionFn;
  */
 export const fraction = compatFractionFnExport as CompatFraction;
 
-const compatBignumber = factory_mathjsCompat.compatFactoryExports().createBignumber({
-  typed: factory_mathjsCompat.createCompatTyped(),
+const compatBignumber = factory_compatBridge.compatFactoryExports().createBignumber({
+  typed: factory_compatBridge.createCompatTyped(),
   BigNumber: CompatBigNumber,
 });
 
@@ -915,7 +915,7 @@ export const fix = wrapFixForMathjsFraction(_factoryFix as unknown as TypedFunct
 
 // sqrt and log leave the real domain for x < 0 (they return Complex there).
 export const sqrt = makeUnaryFastPath(
-  factory_mathjsCompat.sqrt as (...args: unknown[]) => unknown,
+  factory_compatBridge.sqrt as (...args: unknown[]) => unknown,
   UNARY_NUMBER_FAST_PATH.sqrt
 ) as PublicSqrt;
 export const abs = makeUnaryFastPath(
@@ -1047,7 +1047,7 @@ type ComplexProjection = {
 };
 
 /** Complex conjugate applied elementwise to collections. */
-export const conj = factory_mathjsCompat.conj as {
+export const conj = factory_compatBridge.conj as {
   (value: Complex): Complex;
   (value: number): number;
   (value: readonly unknown[]): unknown[];
@@ -1055,13 +1055,13 @@ export const conj = factory_mathjsCompat.conj as {
 };
 
 /** Real part applied elementwise to collections. */
-export const re = factory_mathjsCompat.re as ComplexProjection;
+export const re = factory_compatBridge.re as ComplexProjection;
 
 /** Imaginary part applied elementwise to collections. */
-export const im = factory_mathjsCompat.im as ComplexProjection;
+export const im = factory_compatBridge.im as ComplexProjection;
 
 /** Complex phase applied elementwise to collections. */
-export const arg = factory_mathjsCompat.arg as ComplexProjection;
+export const arg = factory_compatBridge.arg as ComplexProjection;
 
 // =============================================================================
 // Matrix-specific Shims

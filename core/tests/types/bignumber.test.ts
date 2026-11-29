@@ -101,7 +101,7 @@ describe('BigNumber', () => {
 
     it('should convert to JSON', () => {
       const json = BigNumber.fromNumber(123.456).toJSON();
-      expect(json.mathjs).toBe('BigNumber');
+      expect(json.mathts).toBe('BigNumber');
       expect(json.value).toBe('123.456');
     });
 

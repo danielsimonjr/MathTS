@@ -3,6 +3,7 @@ import { isNode } from '../utils/is.js';
 import { forEach, map } from '../utils/array.js';
 import { factory } from '../utils/factory.js';
 import type { MathNode, StringOptions } from './Node.js';
+import { jsonTagged, type JsonTagged } from '@danielsimonjr/mathts-core/internal';
 
 const name = 'BlockNode';
 const dependencies = ['ResultSet', 'Node'];
@@ -161,11 +162,8 @@ export const createBlockNode = /* #__PURE__ */ factory(
       /**
        * Get a JSON representation of the node
        */
-      toJSON(): { mathjs: string; blocks: BlockItem[] } {
-        return {
-          mathjs: name,
-          blocks: this.blocks,
-        };
+      toJSON(): JsonTagged<string, { blocks: BlockItem[] }> {
+        return jsonTagged(name, { blocks: this.blocks });
       }
 
       /**

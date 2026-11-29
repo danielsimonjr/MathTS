@@ -325,7 +325,7 @@ describe('RangeNode - toJSON / fromJSON', () => {
     const end = makeConst(5);
     const node = new RangeNode(start, end);
     const json = node.toJSON();
-    expect(json.mathjs).toBe('RangeNode');
+    expect(json.mathts).toBe('RangeNode');
     expect(json.start).toBe(start);
     expect(json.end).toBe(end);
     expect(json.step).toBeNull();

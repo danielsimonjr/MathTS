@@ -2,7 +2,7 @@ import { afterEach, describe, it, expect } from 'vitest';
 import { BigNumber, Fraction } from '@danielsimonjr/mathts-core';
 import { gcdBigInt } from '@danielsimonjr/mathts-core/internal';
 import * as f from '../src/index.js';
-import { MathJSDenseMatrix, MathJSSparseMatrix } from '../src/factories/matrix-bridge.js';
+import { BridgeDenseMatrix, BridgeSparseMatrix } from '../src/factories/matrix-bridge.js';
 import {
   bitAndBigNumber,
   bitNotBigNumber,
@@ -713,7 +713,7 @@ describe('#1093 multinomial', () => {
 });
 
 describe('#1093 a matrix of matrices is one matrix', () => {
-  const M = (data: unknown): MathJSDenseMatrix => new MathJSDenseMatrix(data as number[][]);
+  const M = (data: unknown): BridgeDenseMatrix => new BridgeDenseMatrix(data as number[][]);
 
   it('#1093 an array of matrices is a 2-D matrix (mathjs: [2, 2])', () => {
     const m = M([M([1, 2]), M([3, 4])]);
@@ -722,14 +722,14 @@ describe('#1093 a matrix of matrices is one matrix', () => {
       [1, 2],
       [3, 4],
     ]);
-    expect((f.matrix([f.matrix([1, 2]), f.matrix([3, 4])]) as MathJSDenseMatrix).size()).toEqual([
+    expect((f.matrix([f.matrix([1, 2]), f.matrix([3, 4])]) as BridgeDenseMatrix).size()).toEqual([
       2, 2,
     ]);
   });
 
   it('#1093 a sparse matrix of matrices is one sparse matrix (mathjs: [2, 2])', () => {
     // The sparse constructor reads the same nested data, so it needs the same unwrap.
-    const S = (data: unknown): MathJSSparseMatrix => new MathJSSparseMatrix(data as number[][]);
+    const S = (data: unknown): BridgeSparseMatrix => new BridgeSparseMatrix(data as number[][]);
     const sp = S([M([1, 2]), M([3, 4])]);
     expect(sp.size()).toEqual([2, 2]);
     expect(sp.toArray()).toEqual([
@@ -770,7 +770,7 @@ describe('#1093 a matrix of matrices is one matrix', () => {
 
   it('#1093 the { data, size } form is not scanned', () => {
     const inner = M([1, 2]);
-    const m = new MathJSDenseMatrix({ data: [inner] as unknown as number[][], size: [1] });
+    const m = new BridgeDenseMatrix({ data: [inner] as unknown as number[][], size: [1] });
     expect(m.size()).toEqual([1]);
     expect(m._data[0]).toBe(inner as unknown as number[]);
   });

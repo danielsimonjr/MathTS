@@ -1,6 +1,7 @@
 import { isBigInt, isBigNumber } from '../../is.js';
 import { format, sign, nearlyEqual } from '../../number.js';
 import { factory } from '../../factory.js';
+import { jsonTagged, type JsonTagged } from '../../json-tag.js';
 
 // BigNumber type (avoid circular dependency)
 interface BigNumber {
@@ -32,12 +33,7 @@ export interface RangeFormatOptions {
 /**
  * JSON representation of a Range
  */
-export interface RangeJSON {
-  mathjs: 'Range';
-  start: number;
-  end: number;
-  step: number;
-}
+export type RangeJSON = JsonTagged<'Range', { start: number; end: number; step: number }>;
 
 export const createRangeClass = /* #__PURE__ */ factory(
   name,
@@ -409,22 +405,18 @@ export const createRangeClass = /* #__PURE__ */ factory(
        * Get a JSON representation of the range
        * @memberof Range
        * @returns Returns a JSON object structured as:
-       *                   `{"mathjs": "Range", "start": 2, "end": 4, "step": 1}`
+       *                   `{"mathts": "Range", "start": 2, "end": 4, "step": 1}`
        */
       toJSON(): RangeJSON {
-        return {
-          mathjs: 'Range',
-          start: this.start,
-          end: this.end,
-          step: this.step,
-        };
+        return jsonTagged('Range', { start: this.start, end: this.end, step: this.step });
       }
 
       /**
        * Instantiate a Range from a JSON object
        * @memberof Range
        * @param json - A JSON object structured as:
-       *                      `{"mathjs": "Range", "start": 2, "end": 4, "step": 1}`
+       *                      `{"mathts": "Range", "start": 2, "end": 4, "step": 1}`; the type key
+       *                      may also be `"mathjs"`
        * @return
        */
       static fromJSON(json: RangeJSON): Range {

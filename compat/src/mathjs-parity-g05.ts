@@ -20,14 +20,14 @@
  */
 
 import * as mathFunctions from '@danielsimonjr/mathts-functions';
-import { factory_mathjsCompat } from '@danielsimonjr/mathts-functions';
+import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
 import { typeOf as compatTypeOf } from '@danielsimonjr/mathts-core/internal';
 import { isDenseMatrix, isSparseMatrix } from '@danielsimonjr/mathts-matrix';
 import { createLyap, createSylvester } from './all-factories.js';
 import { createRealSymmetric } from './mathjs-eigs/realSymmetric.js';
 import type BigNumber from 'bignumber.js';
 
-const factory = factory_mathjsCompat.factory;
+const factory = factory_compatBridge.factory;
 
 type BnScalar = number | BigNumber;
 type LexEigs = (
@@ -111,7 +111,7 @@ interface CompatTyped {
 }
 
 const compatTyped =
-  mathFunctions.factory_mathjsCompat.createCompatTyped() as unknown as CompatTyped;
+  mathFunctions.factory_compatBridge.createCompatTyped() as unknown as CompatTyped;
 
 /** Numeric/comparison dependency surface, loosely typed over `unknown`. */
 interface G05Deps {

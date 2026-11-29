@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import * as F from '../src/index.js';
 import { isComplex, isMatrix } from '@danielsimonjr/mathts-core';
-import type { MathJsInstance } from '../types/index.js';
+import type { MathTSInstance } from '../types/index.js';
 
 // Oracle: NumPy 2.3.5 / SciPy (values below were generated with it).
 type Bin = { re: number; im: number };
@@ -449,7 +449,7 @@ describe('review fixes (#1010, #1090)', () => {
   });
   it('F8: the declarations accept ifft(arr, n)', () => {
     // Type-level: this compiles only when types/index.d.ts declares the n overload.
-    const ifftN = (m: MathJsInstance): number[] => m.ifft([1, 2, 3, 4], 2);
+    const ifftN = (m: MathTSInstance): number[] => m.ifft([1, 2, 3, 4], 2);
     expect(typeof ifftN).toBe('function');
   });
 });

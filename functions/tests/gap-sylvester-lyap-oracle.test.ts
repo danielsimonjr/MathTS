@@ -5,8 +5,8 @@ import { subset, index, range, matrix, lyap, sylvester } from '../src/factories/
 /**
  * `sylvester` and `lyap` were shipped **smoke-only** (`typeof … === 'function'`)
  * and broken: `sylvester(A,B,C)` threw in `subset(G, index(k,k))` →
- * `MathJSDenseMatrix.get`. Root cause: the factory `subset(matrix, Index)` calls
- * `matrix.subset(indexObject)`, but the bridge `MathJSDenseMatrix.subset` only
+ * `BridgeDenseMatrix.get`. Root cause: the factory `subset(matrix, Index)` calls
+ * `matrix.subset(indexObject)`, but the bridge `BridgeDenseMatrix.subset` only
  * understood a plain coordinate `number[]` — it passed the whole `Index` object
  * to `get`, reading `_data[IndexObject]` = undefined. The bridge now understands
  * mathjs `Index` objects (scalar element + range/array sub-matrix extraction).
@@ -20,7 +20,7 @@ const idx = index as (...a: unknown[]) => unknown;
 const rng = range as (a: number, b: number) => unknown;
 const dense = (v: unknown) => (v as { valueOf(): unknown }).valueOf();
 
-describe('MathJSDenseMatrix.subset — mathjs Index support (regression pin)', () => {
+describe('BridgeDenseMatrix.subset — mathjs Index support (regression pin)', () => {
   it('scalar index extracts one element', () => {
     const M = matrix([
       [10, 20],

@@ -243,7 +243,7 @@ describe('BlockNode - toJSON / fromJSON', () => {
     const c = makeConst(7);
     const node = makeBlock([{ node: c, visible: true }]);
     const json = node.toJSON();
-    expect(json.mathjs).toBe('BlockNode');
+    expect(json.mathts).toBe('BlockNode');
     expect(json.blocks).toHaveLength(1);
     expect(json.blocks[0].node).toBe(c);
     expect(json.blocks[0].visible).toBe(true);

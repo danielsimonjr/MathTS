@@ -1,7 +1,7 @@
 import { describe, it, expect, afterEach, beforeEach, vi, type MockInstance } from 'vitest';
 import { config, equal, identity } from '../src/index.js';
 import { configFactory } from '../src/core/function/config.js';
-import { DEFAULT_CONFIG, type MathJsConfig } from '../src/core/config.js';
+import { DEFAULT_CONFIG, type ConfigOptions } from '../src/core/config.js';
 
 /**
  * #1819 (NAT-CFG-1): the package-level `config()` accepts the deprecated mathjs
@@ -55,7 +55,7 @@ describe('config({ epsilon }) on the public API (#1819)', () => {
   });
 
   it('maps exactly as the instance config of configFactory does', () => {
-    const instanceState: MathJsConfig = { ...snapshot };
+    const instanceState: ConfigOptions = { ...snapshot };
     const instanceConfig = configFactory(instanceState, () => {});
     const viaInstance = instanceConfig({ epsilon: 1e-7, relTol: 0.5, matrix: 'Array' });
     const viaPublic = config({ epsilon: 1e-7, relTol: 0.5, matrix: 'Array' });

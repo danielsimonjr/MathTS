@@ -1,6 +1,6 @@
 /**
  * Compat sparse matrix wrappers (#1582, #1785): mathjs 15.3.0 SparseMatrix model on
- * `MathJSSparseMatrix` without mutating the functions implementation.
+ * `BridgeSparseMatrix` without mutating the functions implementation.
  */
 
 import { DimensionError } from '@danielsimonjr/mathts-core';
@@ -11,7 +11,7 @@ import {
   validateIndex,
   type NestedArray,
 } from '@danielsimonjr/mathts-core/internal';
-import { factory_mathjsCompat } from '@danielsimonjr/mathts-functions';
+import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
 import { compatDecimalResult } from './bignumber.js';
 import { COMPAT_MATRIX_WRAPPER } from './compat-matrix-model.js';
 import { NEW_OPERATOR_MESSAGE, newOperatorGuard } from './constructors-without-new.js';
@@ -68,7 +68,7 @@ type SparseConstructable = new (...args: unknown[]) => SparseInstance & {
   type?: string;
 };
 
-const typed = factory_mathjsCompat.createCompatTyped();
+const typed = factory_compatBridge.createCompatTyped();
 
 function isArray(x: unknown): x is unknown[] {
   return Array.isArray(x);
@@ -466,7 +466,7 @@ export function wrapCompatSparseMatrixClass(
       const inst = Reflect.construct(target, nativeArgs, newTarget) as SparseInstance;
       if (isMatrixInput(data)) {
         const source = data as SparseInstance;
-        // The native constructor copies CSC storage only for `instanceof MathJSSparseMatrix`.
+        // The native constructor copies CSC storage only for `instanceof BridgeSparseMatrix`.
         // A compat-wrapped source has a different prototype, so the CSC path keeps the
         // caller's arrays. Copy them here (#1785).
         if (source._values && inst._values === source._values) {

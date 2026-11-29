@@ -7,6 +7,7 @@ import type { Scalar, MathTSValue } from './interfaces.js';
 import { BIGNUMBER_BRAND, defineTypeMarkers } from './type-marker.js';
 import { gcdBigInt } from './bigint-gcd.js';
 import { isFraction } from './fraction.js';
+import { jsonTagged, type JsonTagged } from '../json-tag.js';
 
 /**
  * Check if a value is a BigNumber.
@@ -779,11 +780,8 @@ export class BigNumber implements MathTSValue {
     }
   }
 
-  toJSON(): { mathjs: string; value: string } {
-    return {
-      mathjs: 'BigNumber',
-      value: this.toString(),
-    };
+  toJSON(): JsonTagged<'BigNumber', { value: string }> {
+    return jsonTagged('BigNumber', { value: this.toString() });
   }
 
   /**

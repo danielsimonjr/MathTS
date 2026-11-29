@@ -178,7 +178,7 @@ describe('ParenthesisNode - toJSON / fromJSON', () => {
     const inner = makeConst(7);
     const node = makeParen(inner);
     const json = node.toJSON();
-    expect(json.mathjs).toBe('ParenthesisNode');
+    expect(json.mathts).toBe('ParenthesisNode');
     expect(json.content).toBe(inner);
   });
 

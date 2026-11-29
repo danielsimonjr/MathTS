@@ -134,7 +134,7 @@ function leavesStayReal(value: unknown, domain: UnaryRealSpec['inRealDomain']): 
  * Element-wise unary on a Matrix. A numeric result is `matrix.map`, so the container class is
  * unchanged. A leaf that leaves the real domain gives a result that the class may not store:
  *
- * - A factory matrix (`MathJSDenseMatrix`, `MathJSSparseMatrix`) stores any value and has
+ * - A factory matrix (`BridgeDenseMatrix`, `BridgeSparseMatrix`) stores any value and has
  *   `create(data)`. It keeps its class, with the typed scalar results as entries. It may have
  *   one axis or three, and `rows x cols` reads two axes only (a matrix of size `[n]` has `cols`
  *   0), so a factory matrix that is not 2-D is read through `toArray()`.

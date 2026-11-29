@@ -168,12 +168,12 @@ const defaultConfigReader = /* #__PURE__ */ Object.assign(
 );
 
 const namedRandomSources =
-  /* #__PURE__ */ mathFunctions.factory_mathjsCompat.createCompatRandomSources(
+  /* #__PURE__ */ mathFunctions.factory_compatBridge.createCompatRandomSources(
     moduleDefaults,
     undefined
   );
 type NamedRandomSources = ReturnType<
-  typeof mathFunctions.factory_mathjsCompat.createCompatRandomSources
+  typeof mathFunctions.factory_compatBridge.createCompatRandomSources
 >;
 
 const defaultRandom: ReturnType<NamedRandomSources['random']> =
@@ -190,7 +190,7 @@ export {
   defaultRandomInt as randomInt,
 };
 
-const namedString = mathFunctions.factory_mathjsCompat.string as typeof mathFunctions.string;
+const namedString = mathFunctions.factory_compatBridge.string as typeof mathFunctions.string;
 const namedCompatString = /* #__PURE__ */ createCompatString(namedString);
 const namedBin = /* #__PURE__ */ createCompatBaseFormat(
   mathFunctions.bin as (...args: unknown[]) => string
@@ -206,32 +206,32 @@ const namedPrint = /* #__PURE__ */ createCompatPrint(
   mathFunctions.print as (template: string, values: unknown, options?: unknown) => string,
   mathFunctions.format
 );
-const namedCompareText = mathFunctions.factory_mathjsCompat.compareText as {
+const namedCompareText = mathFunctions.factory_compatBridge.compareText as {
   (left: string, right: string): number;
   (left: unknown, right: unknown): unknown;
 };
-const namedEqualText = mathFunctions.factory_mathjsCompat.equalText as {
+const namedEqualText = mathFunctions.factory_compatBridge.equalText as {
   (left: string, right: string): boolean;
   (left: unknown, right: unknown): unknown;
 };
-const namedCombinationsWithRep = mathFunctions.factory_mathjsCompat
+const namedCombinationsWithRep = mathFunctions.factory_compatBridge
   .combinationsWithRep as typeof mathFunctions.combinationsWithRep;
-const namedCombinations = mathFunctions.factory_mathjsCompat
+const namedCombinations = mathFunctions.factory_compatBridge
   .combinations as typeof mathFunctions.combinations;
-const namedXgcd = mathFunctions.factory_mathjsCompat.xgcd as unknown as (
+const namedXgcd = mathFunctions.factory_compatBridge.xgcd as unknown as (
   a: unknown,
   b: unknown
 ) => unknown[] | mathFunctions.BridgeMatrix;
-const namedPermutations = mathFunctions.factory_mathjsCompat
+const namedPermutations = mathFunctions.factory_compatBridge
   .permutations as typeof mathFunctions.permutations;
-const namedLgamma = mathFunctions.factory_mathjsCompat.lgamma as (
+const namedLgamma = mathFunctions.factory_compatBridge.lgamma as (
   ...args: unknown[]
 ) => ReturnType<typeof mathFunctions.lgamma>;
-const namedToBest = mathFunctions.factory_mathjsCompat.toBest as (
+const namedToBest = mathFunctions.factory_compatBridge.toBest as (
   ...args: unknown[]
 ) => ReturnType<typeof mathFunctions.toBest>;
 
-const g18Typed = mathFunctions.factory_mathjsCompat.createCompatTyped();
+const g18Typed = mathFunctions.factory_compatBridge.createCompatTyped();
 const parityIsBounded = Reflect.get(mathFunctions, 'isBounded') as (x: unknown) => boolean;
 const parityIsNegative = Reflect.get(mathFunctions, 'isNegative') as (x: unknown) => boolean;
 
@@ -330,7 +330,7 @@ export * from './constant-factory-exports.js';
 export * from './named-physical-constants.generated.js';
 
 const defaultTyped: typeof mathTyped & { isTypedFunction: (value: unknown) => boolean } =
-  /* #__PURE__ */ mathFunctions.factory_mathjsCompat.createCompatTyped();
+  /* #__PURE__ */ mathFunctions.factory_compatBridge.createCompatTyped();
 export { defaultTyped as typed };
 
 /** G04 named exports — same unit-relational adapters as `create(all)` (#1552). */

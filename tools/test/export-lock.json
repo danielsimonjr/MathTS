@@ -1107,6 +1107,21 @@
       "IndexError": {
         "kind": "function"
       },
+      "JSON_TYPE_KEY": {
+        "kind": "string"
+      },
+      "JsonTagged": {
+        "kind": "type"
+      },
+      "JsonTypeKey": {
+        "kind": "type"
+      },
+      "JsonTypeTag": {
+        "kind": "type"
+      },
+      "LEGACY_JSON_TYPE_KEY": {
+        "kind": "string"
+      },
       "LegacyFactory": {
         "kind": "type"
       },
@@ -1121,12 +1136,6 @@
       },
       "MathErrorOptions": {
         "kind": "type"
-      },
-      "MathJsConfig": {
-        "kind": "type"
-      },
-      "MathjsError": {
-        "kind": "function"
       },
       "Matrix": {
         "kind": "type"
@@ -1332,6 +1341,9 @@
       "create": {
         "kind": "function"
       },
+      "createCompatUnitClass": {
+        "kind": "function"
+      },
       "createEmptyMap": {
         "kind": "function"
       },
@@ -1339,9 +1351,6 @@
         "kind": "function"
       },
       "createMap": {
-        "kind": "function"
-      },
-      "createMathjsUnitClass": {
         "kind": "function"
       },
       "createUnitClass": {
@@ -1398,6 +1407,9 @@
       "filterRegExp": {
         "kind": "function"
       },
+      "findJsonTypeKey": {
+        "kind": "function"
+      },
       "flatten": {
         "kind": "function"
       },
@@ -1429,6 +1441,9 @@
         "kind": "function"
       },
       "getArrayElement": {
+        "kind": "function"
+      },
+      "getJsonTypeKey": {
         "kind": "function"
       },
       "guardWasmAborts": {
@@ -1494,6 +1509,9 @@
       "isInteger": {
         "kind": "function"
       },
+      "isJsonTypeKey": {
+        "kind": "function"
+      },
       "isLegacyFactory": {
         "kind": "function"
       },
@@ -1549,6 +1567,9 @@
         "kind": "function"
       },
       "join": {
+        "kind": "function"
+      },
+      "jsonTagged": {
         "kind": "function"
       },
       "last": {
@@ -1611,6 +1632,9 @@
       "processSizesWildcard": {
         "kind": "function"
       },
+      "readJsonTypeTag": {
+        "kind": "function"
+      },
       "reduce": {
         "kind": "function"
       },
@@ -1648,6 +1672,9 @@
         "kind": "function"
       },
       "set": {
+        "kind": "function"
+      },
+      "setJsonTypeKey": {
         "kind": "function"
       },
       "sha384OfBuffer": {
@@ -5059,6 +5086,9 @@
       "factory_compare": {
         "kind": "function"
       },
+      "factory_compatBridge": {
+        "kind": "object"
+      },
       "factory_cos": {
         "kind": "function"
       },
@@ -5130,9 +5160,6 @@
       },
       "factory_log2": {
         "kind": "function"
-      },
-      "factory_mathjsCompat": {
-        "kind": "object"
       },
       "factory_max": {
         "kind": "function"

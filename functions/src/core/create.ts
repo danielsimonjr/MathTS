@@ -53,10 +53,10 @@ import { deepFlatten, isLegacyFactory } from '../utils/object.js';
 import { isObjectWrappingMap } from '../utils/map.js';
 import * as emitter from './../utils/emitter.js';
 import { DEFAULT_CONFIG } from './config.js';
-import type { ConfigOptions, MathJsConfig } from './config.js';
+import type { ConfigOptions } from './config.js';
 
-// Re-export MathJsConfig for backward compatibility
-export type { MathJsConfig };
+// Re-export ConfigOptions for backward compatibility
+export type { ConfigOptions };
 import { configFactory } from './function/config.js';
 import { importFactory } from './function/import.js';
 import type { ImportOptions } from './function/import.js';
@@ -65,7 +65,7 @@ import type { TypedFunction } from './function/typed.js';
 /**
  * Type for the mathjs instance
  */
-export interface MathJsInstance {
+export interface MathTSInstance {
   // Type checking functions
   isNumber: typeof isNumber;
   isComplex: typeof isComplex;
@@ -114,7 +114,7 @@ export interface MathJsInstance {
   // Core functions
   config: (config?: Partial<ConfigOptions>) => ConfigOptions;
   import: (factories: FactoriesInput, options?: ImportOptions) => void;
-  create: (factories?: FactoriesInput, config?: Partial<ConfigOptions>) => MathJsInstance;
+  create: (factories?: FactoriesInput, config?: Partial<ConfigOptions>) => MathTSInstance;
   factory: typeof factory;
   typed: typeof typedFunction & { isTypedFunction?: (value: unknown) => boolean };
 
@@ -136,10 +136,10 @@ export interface MathJsInstance {
   type?: Record<string, unknown>;
 
   // Event emitter methods
-  on: (event: string, callback: (...args: unknown[]) => void) => MathJsInstance;
-  off: (event: string, callback: (...args: unknown[]) => void) => MathJsInstance;
-  once: (event: string, callback: (...args: unknown[]) => void) => MathJsInstance;
-  emit: (event: string, ...args: unknown[]) => MathJsInstance;
+  on: (event: string, callback: (...args: unknown[]) => void) => MathTSInstance;
+  off: (event: string, callback: (...args: unknown[]) => void) => MathTSInstance;
+  once: (event: string, callback: (...args: unknown[]) => void) => MathTSInstance;
+  emit: (event: string, ...args: unknown[]) => MathTSInstance;
 
   // Additional dynamically added functions
   [key: string]: unknown;
@@ -172,9 +172,9 @@ interface LazyTyped {
  *
  * Usage:
  *
- *     const mathjs1 = create({ createAdd, createMultiply, ...})
+ *     const math1 = create({ createAdd, createMultiply, ...})
  *     const config = { number: 'BigNumber' }
- *     const mathjs2 = create(all, config)
+ *     const math2 = create(all, config)
  *
  * @param factories An object with factory functions.
  *                  The object can contain nested objects,
@@ -212,7 +212,7 @@ interface LazyTyped {
 export function create(
   factories?: FactoriesInput,
   config?: Partial<ConfigOptions>
-): MathJsInstance {
+): MathTSInstance {
   const configInternal: ConfigOptions = Object.assign({}, DEFAULT_CONFIG, config);
 
   // simple test for ES5 support
@@ -271,7 +271,7 @@ export function create(
     isSymbolNode,
 
     isChain,
-  }) as MathJsInstance;
+  }) as MathTSInstance;
 
   // load config function and apply provided config
   math.config = configFactory(configInternal, math.emit);
@@ -395,9 +395,9 @@ export function create(
 
   // the create function exposed on the mathjs instance is bound to
   // the factory functions passed before. Binding fixes `factories`, so the
-  // bound function's runtime signature is `(config?) => MathJsInstance`; the
+  // bound function's runtime signature is `(config?) => MathTSInstance`; the
   // public `create` field keeps the general signature, hence the cast.
-  math.create = create.bind(null, factories) as unknown as MathJsInstance['create'];
+  math.create = create.bind(null, factories) as unknown as MathTSInstance['create'];
 
   // export factory function
   math.factory = factory;

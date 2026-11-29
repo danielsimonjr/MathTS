@@ -245,7 +245,7 @@ describe('ArrayNode - toJSON / fromJSON', () => {
     const c = makeConst(7);
     const node = new ArrayNode([c]);
     const json = node.toJSON();
-    expect(json.mathjs).toBe('ArrayNode');
+    expect(json.mathts).toBe('ArrayNode');
     expect(json.items).toHaveLength(1);
     expect(json.items[0]).toBe(c);
   });

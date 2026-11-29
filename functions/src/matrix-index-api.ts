@@ -9,7 +9,7 @@
  *
  * Kept in its own file (not factories/index.ts), like `config-api.ts`.
  */
-import { factory_mathjsCompat } from './factories/index.js';
+import { factory_compatBridge } from './factories/index.js';
 import type { createIndexClass } from './type/matrix/MatrixIndex.js';
 
 /**
@@ -24,7 +24,7 @@ import type { createIndexClass } from './type/matrix/MatrixIndex.js';
  * ```
  */
 export const MatrixIndex: ReturnType<typeof createIndexClass> =
-  factory_mathjsCompat.constructors.Index;
+  factory_compatBridge.constructors.Index;
 /**
  * An instance of {@link MatrixIndex}.
  *

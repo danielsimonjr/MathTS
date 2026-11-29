@@ -87,7 +87,7 @@ describe('prototype brand and marker', () => {
       expect(Object.keys(value)).not.toContain('isComplex');
       expect(Object.keys(value)).not.toContain('isFraction');
     }
-    expect(JSON.stringify(new Complex(1, 2))).toBe('{"mathjs":"Complex","re":1,"im":2}');
+    expect(JSON.stringify(new Complex(1, 2))).toBe('{"mathts":"Complex","re":1,"im":2}');
   });
 });
 

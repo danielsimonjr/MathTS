@@ -2,10 +2,10 @@
 
 MathTS exposes **two** configuration objects with the same export name `DEFAULT_CONFIG` on different entry points. They are intentionally not merged.
 
-| Entry                                 | Type                                   | Role                                                                      |
-| ------------------------------------- | -------------------------------------- | ------------------------------------------------------------------------- |
-| `@danielsimonjr/mathts-core`          | `MathTSConfig`                         | Factory / backend / parallel defaults for direct MathTS use               |
-| `@danielsimonjr/mathts-core/internal` | `ConfigOptions` (alias `MathJsConfig`) | mathjs-shaped settings for expression evaluation, comparisons, and compat |
+| Entry                                 | Type            | Role                                                                      |
+| ------------------------------------- | --------------- | ------------------------------------------------------------------------- |
+| `@danielsimonjr/mathts-core`          | `MathTSConfig`  | Factory / backend / parallel defaults for direct MathTS use               |
+| `@danielsimonjr/mathts-core/internal` | `ConfigOptions` | mathjs-shaped settings for expression evaluation, comparisons, and compat |
 
 ## Factory defaults (`MathTSConfig`)
 
@@ -137,7 +137,7 @@ Those collection helpers accept nested arrays as well as matrices: `deepMap` / `
 
 ```typescript
 import type { MathTSConfig } from '@danielsimonjr/mathts-core';
-import type { ConfigOptions, MathJsConfig } from '@danielsimonjr/mathts-core/internal';
+import type { ConfigOptions } from '@danielsimonjr/mathts-core/internal';
 ```
 
-`ConfigOptions` and `MathJsConfig` are not exported from the main `.` entry.
+`ConfigOptions` is not exported from the main `.` entry.

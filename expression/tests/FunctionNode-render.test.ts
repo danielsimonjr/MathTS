@@ -450,7 +450,7 @@ describe('FunctionNode - structural', () => {
   it('toJSON / fromJSON round-trips', () => {
     const node = fn('sqrt', [c(9)]);
     const json = node.toJSON();
-    expect(json.mathjs).toBe('FunctionNode');
+    expect(json.mathts).toBe('FunctionNode');
     const restored = FunctionNode.fromJSON(json);
     expect(restored.isFunctionNode).toBe(true);
     expect(restored.name).toBe('sqrt');

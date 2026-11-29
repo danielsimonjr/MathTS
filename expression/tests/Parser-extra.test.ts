@@ -14,7 +14,7 @@ interface ParserInstance {
   set(name: string, value: unknown): unknown;
   get(name: string): unknown;
   toJSON(): {
-    mathjs: string;
+    mathts?: string;
     variables: Record<string, unknown>;
     functions: Record<string, string>;
   };
@@ -62,7 +62,7 @@ describe('Parser.toJSON', () => {
     const p = new ParserClass();
     p.set('x', 42);
     const json = p.toJSON();
-    expect(json.mathjs).toBe('Parser');
+    expect(json.mathts).toBe('Parser');
     expect(json.variables.x).toBe(42);
   });
 

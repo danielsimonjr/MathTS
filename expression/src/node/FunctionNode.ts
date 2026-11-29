@@ -23,6 +23,7 @@ import { defaultTemplate, latexFunctions } from '../utils/latex.js';
 import { toMathMLSymbol } from '../utils/mathml.js';
 import type { MathNode, StringOptions } from './Node.js';
 import { mapChildArray } from './Node.js';
+import { jsonTagged, type JsonTagged } from '@danielsimonjr/mathts-core/internal';
 
 const name = 'FunctionNode';
 const dependencies = ['math', 'Node', 'SymbolNode'];
@@ -527,12 +528,8 @@ export const createFunctionNode = /* #__PURE__ */ factory(
       /**
        * Get a JSON representation of the node
        */
-      toJSON(): { mathjs: string; fn: MathNode; args: MathNode[] } {
-        return {
-          mathjs: name,
-          fn: this.fn,
-          args: this.args,
-        };
+      toJSON(): JsonTagged<string, { fn: MathNode; args: MathNode[] }> {
+        return jsonTagged(name, { fn: this.fn, args: this.args });
       }
 
       /**
