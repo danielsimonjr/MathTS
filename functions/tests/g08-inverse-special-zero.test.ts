@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { Complex, isComplex } from '@danielsimonjr/mathts-core';
-import { acoth, acsc, asec, acsch } from '../src/index.js';
+import { acoth, acsc, asec, acsch, runWithConfig } from '../src/index.js';
 import { create, all } from '@danielsimonjr/mathts-compat';
 
 describe('G08 native zero and Complex inverse hyperbolic fixes', () => {
@@ -20,7 +20,21 @@ describe('G08 native zero and Complex inverse hyperbolic fixes', () => {
     expect(c.im).toBeCloseTo(Math.PI / 2, 12);
   });
 
-  it('acsc(0) is π/2 + i∞ (casin(+∞)), not mathjs 0+i∞', () => {
+  it('acoth(±0) with predictable:true is a NaN number, like every other number argument (#1789)', () => {
+    // `predictable` promises that the result type depends only on the argument
+    // type. acoth(2) is a number, so acoth(0) is one too: the real formula, NaN.
+    for (const zero of [0, -0]) {
+      const r = runWithConfig({ predictable: true }, () => acoth(zero));
+      expect(typeof r).toBe('number');
+      expect(Number.isNaN(r)).toBe(true);
+    }
+    expect(typeof runWithConfig({ predictable: true }, () => acoth(0.5))).toBe('number');
+    expect(runWithConfig({ predictable: true }, () => acoth(2))).toBe(acoth(2));
+    // Outside the overlay the complex value is unchanged.
+    expect(isComplex(acoth(0))).toBe(true);
+  });
+
+  it('acsc(0) is π/2 + i∞ (casin(+∞)), as in mathjs 15.3.0', () => {
     const z = acsc(0);
     expect(isComplex(z)).toBe(true);
     const c = z as Complex;
@@ -64,8 +78,9 @@ describe('G08 native zero and Complex inverse hyperbolic fixes', () => {
     expect(after.asec.im).toBe(before.asec.im);
     expect(after.acoth.re).toBe(before.acoth.re);
     expect(after.acoth.im).toBe(before.acoth.im);
+    // mathjs 15.3.0 matches native MathTS: π/2 + i∞ (see #1789).
     const compatAcsc = math.acsc(0) as Complex;
-    expect(compatAcsc.re).toBe(0);
+    expect(compatAcsc.re).toBeCloseTo(Math.PI / 2, 12);
     expect(compatAcsc.im).toBe(Infinity);
   });
 });
