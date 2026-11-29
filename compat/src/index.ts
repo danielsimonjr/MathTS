@@ -178,6 +178,7 @@ import {
   compatMathjsSolveODE,
   compatMathjsSylvester,
 } from './mathjs-parity-g05.js';
+import { createCompatGeometry } from './mathjs-geometry-parity.js';
 import {
   bindDefaultInstanceSource,
   Chain,
@@ -859,6 +860,10 @@ export function create(
       precision: () => currentConfig.precision ?? 64,
     }
   );
+  const compatGeometry = createCompatGeometry({
+    config: currentConfig,
+    scope: (name) => instance[name],
+  });
   const compatUnaryPlus = withInvalidNumericStringGuard(
     withConvertedScalars(
       convertForeignScalar,
@@ -1287,6 +1292,9 @@ export function create(
     sylvester: bindShim(compatMathjsSylvester),
     lyap: bindShim(compatMathjsLyap),
     solveODE: bindShim(compatMathjsSolveODE),
+    // #1792 — mathjs 15.3.0 geometry (the native functions differ by design).
+    distance: compatGeometry.distance,
+    intersect: compatGeometry.intersect,
 
     // Placeholder; rebound below once `instance` exists so chain methods can
     // resolve against the full surfaced namespace.
@@ -2127,6 +2135,11 @@ export {
   compatMathjsSolveODE as solveODE,
   compatMathjsSylvester as sylvester,
 };
+
+export {
+  namedDistance as distance,
+  namedIntersect as intersect,
+} from './mathjs-geometry-parity.js';
 
 export * from './named-symbols.js';
 export * from './native-factory-exports.js';
