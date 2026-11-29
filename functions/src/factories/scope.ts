@@ -181,6 +181,23 @@ function readLiveConfig(key: string | symbol): unknown {
 }
 
 /**
+ * `relTol` of the active config: the `runWithConfig` overlay when it sets one, else the
+ * process-wide value. Typed fast paths read the tolerance through this on every call (#1844).
+ * @internal
+ */
+export function liveRelTol(): number {
+  return readLiveConfig('relTol') as number;
+}
+
+/**
+ * `absTol` of the active config; see {@link liveRelTol}.
+ * @internal
+ */
+export function liveAbsTol(): number {
+  return readLiveConfig('absTol') as number;
+}
+
+/**
  * Push/pop helpers used by `runWithConfig` in config-api.ts.
  * @internal
  */

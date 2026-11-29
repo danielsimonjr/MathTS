@@ -304,6 +304,10 @@ function wrapDenseMap(
     skipZeros?: unknown,
     isUnary?: unknown
   ): MatrixLike {
+    // mathjs passes `isUnary` from its own element-wise algorithms (a typed function
+    // applied to each value). It then calls the callback directly, so the error of the
+    // callback reaches the caller unchanged (#1788); only a user callback gets the hint.
+    if (isUnary === true) return nativeMap.call(this, callback, skipZeros, isUnary);
     try {
       return nativeMap.call(this, callback, skipZeros, isUnary);
     } catch (err) {

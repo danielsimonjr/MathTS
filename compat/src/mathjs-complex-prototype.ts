@@ -101,6 +101,49 @@ Object.defineProperty(CompatComplexBase.prototype, 'format', {
   configurable: true,
 });
 
+/** `Complex.EPSILON` of complex.js: `toString` prints a smaller part as zero. */
+const COMPLEX_JS_EPSILON = 1e-15;
+
+/**
+ * `toString` of complex.js, which mathjs 15.3.0 uses unchanged (#1788). It differs
+ * from the native text in three ways: a NaN part gives `'NaN'`, an infinite part
+ * gives `'Infinity'`, and a part below `Complex.EPSILON` (1e-15) prints as zero, so
+ * `1 + 1e-17i` is `'1'`. mathjs `deepEqual` compares `valueOf()` of its operands, and
+ * `valueOf` is this text, so the text decides whether a Complex converts to a number.
+ */
+function complexJsToString(this: CoreComplex): string {
+  let a = this.re;
+  let b = this.im;
+  if (Number.isNaN(a) || Number.isNaN(b)) return 'NaN';
+  if (!Number.isFinite(a) || !Number.isFinite(b)) return 'Infinity';
+  if (Math.abs(a) < COMPLEX_JS_EPSILON) a = 0;
+  if (Math.abs(b) < COMPLEX_JS_EPSILON) b = 0;
+  if (b === 0) return '' + a;
+  let ret = '';
+  if (a !== 0) {
+    ret += a;
+    ret += ' ';
+    if (b < 0) {
+      b = -b;
+      ret += '-';
+    } else {
+      ret += '+';
+    }
+    ret += ' ';
+  } else if (b < 0) {
+    b = -b;
+    ret += '-';
+  }
+  if (b !== 1) ret += b;
+  return ret + 'i';
+}
+
+Object.defineProperty(CompatComplexBase.prototype, 'toString', {
+  value: complexJsToString,
+  writable: true,
+  configurable: true,
+});
+
 Object.defineProperty(CompatComplexBase.prototype, 'valueOf', {
   value: function (this: CoreComplex): string {
     return this.toString();
