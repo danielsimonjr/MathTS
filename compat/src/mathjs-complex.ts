@@ -40,7 +40,7 @@ function asComplex(value: unknown): Complex | null {
 }
 
 /** complex.js `add` for two Complex operands. */
-function complexJsAdd(a: Complex, b: Complex): Complex {
+export function complexJsAdd(a: Complex, b: Complex): Complex {
   const tInf = riemannNonFinite(a.re, a.im);
   const zInf = riemannNonFinite(b.re, b.im);
   if (tInf || zInf) {
@@ -54,7 +54,7 @@ function complexJsAdd(a: Complex, b: Complex): Complex {
 }
 
 /** complex.js `sub` for two Complex operands. */
-function complexJsSubtract(a: Complex, b: Complex): Complex {
+export function complexJsSubtract(a: Complex, b: Complex): Complex {
   const tInf = riemannNonFinite(a.re, a.im);
   const zInf = riemannNonFinite(b.re, b.im);
   if (tInf || zInf) {
@@ -68,7 +68,7 @@ function complexJsSubtract(a: Complex, b: Complex): Complex {
 }
 
 /** complex.js `mul` for two Complex operands. */
-function complexJsMultiply(a: Complex, b: Complex): Complex {
+export function complexJsMultiply(a: Complex, b: Complex): Complex {
   const tInf = riemannNonFinite(a.re, a.im);
   const zInf = riemannNonFinite(b.re, b.im);
   const tZero = riemannZero(a.re, a.im);
@@ -84,7 +84,7 @@ function complexJsMultiply(a: Complex, b: Complex): Complex {
 }
 
 /** complex.js `div` for two Complex operands. */
-function complexJsDivide(a: Complex, b: Complex): Complex {
+export function complexJsDivide(a: Complex, b: Complex): Complex {
   const tInf = riemannNonFinite(a.re, a.im);
   const zInf = riemannNonFinite(b.re, b.im);
   const tZero = riemannZero(a.re, a.im);

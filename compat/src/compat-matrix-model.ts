@@ -82,6 +82,38 @@ export function isCompatWrappedMatrix(value: unknown): boolean {
   return proto != null && proto[COMPAT_MATRIX_WRAPPER] != null;
 }
 
+/** The wrapper prototypes of one set of compat matrix classes, read from a sample instance. */
+const wrapperPrototypes = new WeakMap<object, { dense: object; sparse: object }>();
+
+/**
+ * Give a matrix that a matrix algorithm built the prototype of the compat class, in
+ * place. The compat classes decorate the instances they construct in the same way; an
+ * algorithm of the functions package creates its result from an operand and skips the
+ * constructor, so the result would lack the compat methods (a pattern matrix would
+ * accept `map`). The storage is kept: a pattern matrix stays a pattern matrix.
+ *
+ * @param value - A result of a function.
+ * @param ctors - The compat matrix classes of the instance.
+ * @returns `value`.
+ */
+export function adoptCompatMatrix(value: unknown, ctors: CompatMatrixCtors): unknown {
+  if (typeof value !== 'object' || value === null) return value;
+  const type = (value as { type?: unknown; isMatrix?: unknown }).type;
+  if ((value as { isMatrix?: unknown }).isMatrix !== true) return value;
+  if (type !== 'DenseMatrix' && type !== 'SparseMatrix') return value;
+  if (isCompatWrappedMatrix(value)) return value;
+  let prototypes = wrapperPrototypes.get(ctors.DenseMatrix);
+  if (!prototypes) {
+    prototypes = {
+      dense: Object.getPrototypeOf(Reflect.construct(ctors.DenseMatrix, [[]])) as object,
+      sparse: Object.getPrototypeOf(Reflect.construct(ctors.SparseMatrix, [[[0]]])) as object,
+    };
+    wrapperPrototypes.set(ctors.DenseMatrix, prototypes);
+  }
+  Object.setPrototypeOf(value, type === 'SparseMatrix' ? prototypes.sparse : prototypes.dense);
+  return value;
+}
+
 /** Read mathjs-style `_datatype` / `datatype()` from a matrix instance (#1785). */
 export function readMatrixDatatype(value: unknown): string | undefined {
   if (typeof value !== 'object' || value === null) return undefined;
@@ -277,45 +309,23 @@ function defineEnumerableMatrixFlags(proto: Record<string, unknown>): void {
   }
 }
 
-function mapCallbackTypeError(err: unknown, callback: unknown, args: unknown[]): TypeError {
-  const callbackName =
-    typeof callback === 'function' && callback.name ? callback.name : String(callback);
-  const describe = (value: unknown): string => {
-    if (value === null) return 'null';
-    if (value === undefined) return 'undefined';
-    if (Array.isArray(value)) return 'Array';
-    return typeName(value);
-  };
-  const parts = [`value: ${describe(args[0])}`];
-  if (args.length >= 2) parts.push(`index: ${describe(args[1])}`);
-  if (args.length >= 3) parts.push(`array: ${describe(args[2])}`);
-  void err;
-  return new TypeError(
-    `Function map cannot apply callback arguments ${callbackName}(${parts.join(', ')}) at index ${JSON.stringify(args[1])}`
-  );
-}
-
 function wrapDenseMap(
   nativeMap: (callback: unknown, skipZeros?: unknown, isUnary?: unknown) => MatrixLike
 ): (callback: unknown, skipZeros?: unknown, isUnary?: unknown) => MatrixLike {
+  // mathjs 15.3.0 enriches only the error of a typed callback, and the native map does
+  // that; an error of a plain callback (a scalar kernel of a matrix algorithm) passes.
   return function mapWrapped(
     this: MatrixLike,
     callback: unknown,
     skipZeros?: unknown,
     isUnary?: unknown
   ): MatrixLike {
-    try {
-      return nativeMap.call(this, callback, skipZeros, isUnary);
-    } catch (err) {
-      const sampleIndex = this._size.map(() => 0);
-      let sampleValue: unknown = undefined;
-      try {
-        sampleValue = (this as unknown as DenseInstance).get(sampleIndex);
-      } catch {
-        /* empty matrix — still format like mathjs */
-      }
-      throw mapCallbackTypeError(err, callback, [sampleValue, sampleIndex, this]);
+    if (typeof callback !== 'function') {
+      throw new TypeError(
+        `Function map cannot apply callback arguments ${String(callback)}(value: undefined) at index ${JSON.stringify(this._size.map(() => 0))}`
+      );
     }
+    return nativeMap.call(this, callback, skipZeros, isUnary);
   };
 }
 

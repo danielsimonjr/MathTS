@@ -225,7 +225,7 @@ describe('#1779 fraction helpers and edge cases', () => {
     equalFraction(math.fix(math.fraction(-3, 2)) as MathjsFraction, new FractionJS(-1));
     equalFraction(math.fix(math.fraction(1, 3), 2) as MathjsFraction, new FractionJS(33, 100));
     equalFraction(math.fix(math.fraction(1, 3), 2n) as MathjsFraction, new FractionJS(33, 100));
-    expect(() => math.fix(math.fraction(1, 3), 1.5)).toThrow(/not an integer/);
+    expect(() => math.fix(math.fraction(1, 3), 1.5)).toThrow(/^Not an integer$/);
     const fixedArr = math.fix([math.fraction(3, 2), math.fraction(-3, 2)]) as MathjsFraction[];
     equalFraction(fixedArr[0] as MathjsFraction, new FractionJS(1));
     equalFraction(fixedArr[1] as MathjsFraction, new FractionJS(-1));

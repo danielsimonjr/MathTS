@@ -1225,7 +1225,8 @@ export function isMatrix(x: unknown): x is DenseMatrix | SparseMatrix {
 // Constants (mathjs-compatible)
 // =============================================================================
 
-export const i = I;
+// The compat Complex class: its arithmetic is the complex.js arithmetic of mathjs (#1787).
+export const i = toCompatComplex(I);
 export const pi = Math.PI;
 export const e = Math.E;
 export const phi = (1 + Math.sqrt(5)) / 2; // Golden ratio

@@ -20,6 +20,12 @@
 import { compatMatrixConstructors, instanceSymbols } from './instance-symbols.js';
 import { setCompatSparseBignumberFactory } from './compat-sparse-matrix.js';
 import * as allFactories from './all-factories.js';
+import { toMathjsTypedError } from './mathjs-typed-errors.js';
+import {
+  MATHJS_DISPATCH_NAMES,
+  createMathjsDispatchBundle,
+  createMathjsDispatchFunction,
+} from './mathjs-dispatch-bundle.js';
 import { shims, createCompatPow } from './shims.js';
 import { factoryAddScalar1787, factorySubtractScalar1787 } from './compat-shim-factory-scalars.js';
 import {
@@ -30,6 +36,8 @@ import {
   type CompatDecimalBigNumberCtor,
 } from './bignumber.js';
 import {
+  INSTANCE_CONFIG_SCOPE,
+  type InstanceConfigScope,
   createCompatDiag,
   createInstanceBigNumberClass,
   normalizeCompatRangeResult,
@@ -167,6 +175,7 @@ import {
 import {
   bindCompatMatrixPromotion,
   inheritMatrixDatatype,
+  adoptCompatMatrix,
   promoteToCompatMatrix,
 } from './compat-matrix-model.js';
 import {
@@ -685,6 +694,11 @@ function withCoercedNumberConfigScalar<T extends (...args: unknown[]) => unknown
   return wrapped;
 }
 
+/** A function of the functions namespace, for the nested function that a typed error names. */
+function nativeFunctionByName(name: string): unknown {
+  return Reflect.get(mathFunctions, name);
+}
+
 function wrapWithInstanceConfig<T extends (...args: unknown[]) => unknown>(
   fn: T,
   currentConfig: MathJSConfig,
@@ -728,10 +742,15 @@ function wrapWithInstanceConfig<T extends (...args: unknown[]) => unknown>(
         coerceBigNumberResultForNumberMode(currentConfig, callArgs, raw),
         BigNumberCtor
       );
-    if (!usesOverlay()) {
-      return finish(invoke());
+    try {
+      if (!usesOverlay()) {
+        return finish(invoke());
+      }
+      return finish(mathFunctions.runWithConfig(currentConfig, invoke));
+    } catch (error) {
+      // The typed-error boundary of the wrapped native functions (#1787).
+      throw toMathjsTypedError(error, fn, callArgs, nativeFunctionByName);
     }
-    return finish(mathFunctions.runWithConfig(currentConfig, invoke));
   };
   copyFunctionSurface(fn, wrapped);
   return wrapped as T;
@@ -1902,8 +1921,40 @@ export function create(
   expressionConstants.erf = () =>
     createCompatErfExpression(mathFunctions.erf as (...args: unknown[]) => unknown);
 
+  // #1787: the arithmetic and bitwise functions come from the mathjs factories, built for
+  // this instance on the first read of one of them. A function that the caller replaced in
+  // the factories argument stays as given.
+  const dispatchNames = new Set(
+    MATHJS_DISPATCH_NAMES.filter((name) => originalSurface[name] === functionsNamespace[name])
+  );
+  let dispatchBundle: Record<string, unknown> | undefined;
+  const dispatchFunction = (key: string, legacy: () => unknown): unknown => {
+    const resolveTyped = (): unknown => {
+      dispatchBundle ??= createMathjsDispatchBundle(instance, allFactories, { ...currentConfig });
+      return dispatchBundle[key];
+    };
+    return createMathjsDispatchFunction(
+      key,
+      resolveTyped,
+      legacy,
+      {
+        decimal: (value) => new instanceBigNumberClass(String(value)),
+        result: (result) =>
+          adoptCompatMatrix(compatDecimalResult(result, instanceBigNumberClass), {
+            DenseMatrix: compatMatrixConstructors.DenseMatrix,
+            SparseMatrix: compatMatrixConstructors.SparseMatrix,
+            ImmutableDenseMatrix: compatMatrixConstructors.ImmutableDenseMatrix,
+          }),
+      },
+      (instanceBigNumberClass as unknown as Record<symbol, InstanceConfigScope>)[
+        INSTANCE_CONFIG_SCOPE
+      ]
+    );
+  };
+  for (const name of dispatchNames) expressionConstants[name] = () => instance[name];
+
   /** The config-scoped wrapper of a surfaced function, built on first read. */
-  const buildWrapper = (key: string, raw: (...args: unknown[]) => unknown): unknown =>
+  const buildConfigWrapper = (key: string, raw: (...args: unknown[]) => unknown): unknown =>
     Object.prototype.hasOwnProperty.call(UNARY_NUMBER_FAST_PATH, key)
       ? withNumberFront(
           raw,
@@ -1911,13 +1962,19 @@ export function create(
           wrapWithInstanceConfig(raw, currentConfig, usesOverlay, instanceBigNumberClass)
         )
       : wrapWithInstanceConfig(raw, currentConfig, usesOverlay, instanceBigNumberClass);
+  const buildWrapper = (key: string, raw: (...args: unknown[]) => unknown): unknown =>
+    dispatchNames.has(key)
+      ? dispatchFunction(key, () =>
+          HOT_SCALAR_SHIM_KEYS.has(key) ? raw : buildConfigWrapper(key, raw)
+        )
+      : buildConfigWrapper(key, raw);
   const isLazy = (key: string, value: unknown): value is (...args: unknown[]) => unknown =>
     typeof value === 'function' &&
     key !== 'config' &&
     key !== 'create' &&
     key !== 'chain' &&
     key !== 'format' &&
-    !HOT_SCALAR_SHIM_KEYS.has(key);
+    (!HOT_SCALAR_SHIM_KEYS.has(key) || dispatchNames.has(key));
 
   inheritedKeys.forEach((key, index) => {
     const value = flat[key];
@@ -2040,6 +2097,14 @@ export function create(
         (name) => originalSurface[name] === functionsNamespace[name]
       )
     )
+  );
+
+  // #1787: the dispatch bundle follows the config of the instance.
+  (instance.on as (event: string, callback: (...args: unknown[]) => void) => void)(
+    'config',
+    (current) => {
+      if (dispatchBundle) (dispatchBundle.config as (options: unknown) => unknown)(current);
+    }
   );
 
   // GC12 — fluent chain API after the instance API is wired (typed, on, format).

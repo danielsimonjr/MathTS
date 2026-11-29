@@ -20,6 +20,18 @@ type RunWithConfigOverlay = Parameters<typeof runWithConfig>[0];
 /** Symbol storing the owning compat instance's precision getter on its BigNumber class. */
 export const INSTANCE_PRECISION_GETTER = Symbol('compatInstancePrecisionGetter');
 
+/**
+ * Symbol storing, on the BigNumber class of an instance, the pair of functions that
+ * mark a region in which the config of the instance is already applied.
+ */
+export const INSTANCE_CONFIG_SCOPE = Symbol('compatInstanceConfigScope');
+
+/** Marks a region in which the methods of the class do not apply the config again. */
+export interface InstanceConfigScope {
+  enter(): void;
+  exit(): void;
+}
+
 /** Create a BigNumber class bound to one compat instance config. */
 export function createInstanceBigNumberClass(
   getConfig: () => RunWithConfigOverlay,
@@ -32,16 +44,44 @@ export function createInstanceBigNumberClass(
     configurable: true,
   });
 
+  // A method of the native class raises the precision for its guard digits and then
+  // calls other methods on its operands. Only the outermost call applies the config of
+  // the instance: a nested call that applied it again would reset the precision, and the
+  // result would lose its last digits (`ln` of 2.5 at 64 digits, #1787).
+  let scopedDepth = 0;
   const installScopedMethod = (name: string, method: (...args: unknown[]) => unknown) => {
     Object.defineProperty(InstanceBigNumber.prototype, name, {
       value(this: InstanceBigNumber, ...args: unknown[]) {
         const run = () => Reflect.apply(method, this, args);
-        return usesOverlay() ? runWithConfig(getConfig(), run) : run();
+        if (scopedDepth > 0 || !usesOverlay()) return run();
+        scopedDepth++;
+        try {
+          return runWithConfig(getConfig(), run);
+        } finally {
+          scopedDepth--;
+        }
       },
       writable: true,
       configurable: true,
     });
   };
+
+  // A function that has applied the config of the instance (the mathjs dispatch bundle,
+  // #1787) enters this scope. Its native decimals then call the methods of an operand of
+  // this class without a second application, which would reset their guard digits.
+  const scope: InstanceConfigScope = {
+    enter: () => {
+      scopedDepth++;
+    },
+    exit: () => {
+      scopedDepth--;
+    },
+  };
+  Object.defineProperty(InstanceBigNumber, INSTANCE_CONFIG_SCOPE, {
+    value: scope,
+    enumerable: false,
+    configurable: true,
+  });
 
   for (const name of Object.getOwnPropertyNames(NativeBigNumber.prototype)) {
     if (name === 'constructor') continue;

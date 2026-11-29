@@ -1,4 +1,5 @@
 import { create as createCompat, all as compatAll } from '@danielsimonjr/mathts-compat';
+import { SWEEP_FUNCTIONS } from './arithmetic-bitwise-sweep.js';
 import { pair, show, type HarnessInstance } from './oracle.js';
 
 export type Lib = HarnessInstance;
@@ -174,8 +175,13 @@ const SKIP_FUNCTIONS = new Set([
   'pickRandom',
 ]);
 
-/** G07 factory logical fns on compat reject mathjs-typed pool values; compare with compat types. */
-const FACTORY_TYPED_POOL_OPS = new Set(['nullish', 'not', 'and', 'or', 'xor']);
+/**
+ * G07 factory logical fns on compat reject mathjs-typed pool values; compare with compat types.
+ * The arithmetic and bitwise functions are built from the mathjs factories too (#1787), with
+ * the classes of the compat instance, so each library gets the pool of its own classes: a
+ * mathjs Complex or Matrix is no operand that mathjs code passes to another library.
+ */
+const FACTORY_TYPED_POOL_OPS = new Set(['nullish', 'not', 'and', 'or', 'xor', ...SWEEP_FUNCTIONS]);
 
 export function sweepPool(options?: { only?: string[] }): {
   labels: Set<string>;

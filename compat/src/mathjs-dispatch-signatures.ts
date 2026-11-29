@@ -1,0 +1,507 @@
+/**
+ * The signature tables of mathjs 15.3.0, where a factory of the functions package
+ * defines another table (#1787).
+ *
+ * A factory of the functions package may accept more than mathjs does (`sqrt` of a
+ * bigint or a Fraction), list its signatures in another order, implement a signature
+ * with a method that only the native Fraction class has, or compute a result more
+ * accurately than mathjs does. The table of a typed function decides which calls it
+ * accepts and what its errors list, so compat edits the table before the function is
+ * built: it drops the signatures that mathjs does not have, restores the mathjs
+ * order, and replaces the implementations whose result differs from mathjs.
+ */
+import { BigNumber as NativeBigNumber } from '@danielsimonjr/mathts-core';
+import { tryDecimalJsBinary } from './mathjs-parity-1787-arithmetic.js';
+import { isBigNumberLike } from './mathjs-parity-g02.js';
+
+/** What an implementation of {@link SignatureEdit.replace} can reach. */
+export interface SignatureContext {
+  /** A function of the bundle, resolved at call time. */
+  call(name: string, ...args: unknown[]): unknown;
+  /** A class of the instance (`Fraction`, `BigNumber`, ...). */
+  construct(name: string, ...args: unknown[]): unknown;
+  /** A field of the live config of the instance. */
+  config(key: string): unknown;
+}
+
+type Implementation = (...args: never[]) => unknown;
+
+/**
+ * Builds the implementation of one signature. `original` is the implementation of
+ * the functions factory, for a replacement that only adds a check before it.
+ */
+type Replacement = (context: SignatureContext, original: unknown) => Implementation;
+
+/** The edit of one signature table. */
+interface SignatureEdit {
+  /** Signatures that mathjs 15.3.0 does not define. */
+  drop?: readonly string[];
+  /** The signatures in mathjs order; a signature that is not listed keeps its place after them. */
+  order?: readonly string[];
+  /** Implementations for the classes and the numeric conventions of a mathjs instance. */
+  replace?: Readonly<Record<string, Replacement>>;
+}
+
+/** A Fraction of fraction.js, as mathjs 15.3.0 uses it. */
+interface MathjsFractionLike {
+  s: bigint;
+  n: bigint;
+  d: bigint;
+  ceil(places?: number): MathjsFractionLike;
+  floor(places?: number): MathjsFractionLike;
+  pow(exponent: MathjsFractionLike): MathjsFractionLike | null;
+  valueOf(): number;
+}
+
+/** The decimal methods that the replacements call. */
+interface DecimalLike {
+  isNegative(): boolean;
+  isZero(): boolean;
+  isInteger(): boolean;
+  toNumber(): number;
+}
+
+interface MatrixLike {
+  clone(): unknown;
+  map(callback: (value: unknown) => unknown, skipZeros?: boolean): unknown;
+  size(): number[];
+  storage(): string;
+  toArray(): unknown[];
+  valueOf(): unknown;
+}
+
+/**
+ * Run a computation of the native decimal class at a given precision. The methods
+ * are called on the native prototype, because a method of the BigNumber class of an
+ * instance applies the precision of that instance again.
+ */
+function atPrecision<T>(precision: number, run: () => T): T {
+  const previous = NativeBigNumber.precision;
+  if (previous === precision) return run();
+  NativeBigNumber.config({ precision });
+  try {
+    return run();
+  } finally {
+    NativeBigNumber.config({ precision: previous });
+  }
+}
+
+const nativeDecimal = NativeBigNumber.prototype;
+
+/**
+ * `ceil(x, n)` and `floor(x, n)` of two BigNumbers. mathjs 15.3.0 computes the
+ * shift `10^n` with a decimal.js constant of the default precision, 20 digits,
+ * whatever the precision of the instance is.
+ */
+function shiftedRounding(name: 'ceil' | 'floor'): Replacement {
+  return (context) => (x: NativeBigNumber, n: NativeBigNumber) => {
+    const shift = atPrecision(20, () => nativeDecimal.pow.call(new NativeBigNumber(10), n));
+    const rounded = context.call(name, x.mul(shift)) as NativeBigNumber;
+    return rounded.div(shift);
+  };
+}
+
+/** mathjs 15.3.0 `nthRoot` of two BigNumbers (`_bigNthRoot`). */
+const bigNthRoot: Replacement = (context) => (a: NativeBigNumber, rootArg: NativeBigNumber) => {
+  const precision = NativeBigNumber.precision;
+  let root = rootArg;
+  const inverse = root.isNegative();
+  if (inverse) root = root.neg();
+  if (root.isZero()) throw new Error('Root must be non-zero');
+  if (a.isNegative() && !root.abs().mod(2).equals(1)) {
+    throw new Error('Root must be odd when a is negative.');
+  }
+  if (a.isZero()) return inverse ? context.construct('BigNumber', Infinity) : 0;
+  if (!a.isFinite()) return inverse ? context.construct('BigNumber', 0) : a;
+  // decimal.js computes with the precision of the class of the receiver: the two
+  // divisions have a receiver of precision + 2, the power has the receiver `a`.
+  const one = new NativeBigNumber(1);
+  const exponent = atPrecision(precision + 2, () => nativeDecimal.div.call(one, root));
+  let x = atPrecision(precision, () => nativeDecimal.pow.call(nativeDecimal.abs.call(a), exponent));
+  if (a.isNegative()) x = x.neg();
+  const result = inverse ? atPrecision(precision + 2, () => nativeDecimal.div.call(one, x)) : x;
+  return context.construct('BigNumber', result.toPrecision(precision));
+};
+
+/** mathjs 15.3.0 `hypot` of a list of values (`_hypot`). */
+function mathjsHypot(context: SignatureContext, args: unknown[]): unknown {
+  let result: unknown = 0;
+  let largest: unknown = 0;
+  for (const arg of args) {
+    if (typeof arg === 'object' && arg !== null && Reflect.get(arg, 'isComplex') === true) {
+      throw new TypeError('Unexpected type of argument to hypot');
+    }
+    const value = context.call('abs', arg);
+    // mathjs tests the result for truthiness: for an Array operand it is an Array.
+    if (context.call('smaller', largest, value)) {
+      const ratio = context.call('divideScalar', largest, value);
+      result = context.call('multiplyScalar', result, context.call('multiplyScalar', ratio, ratio));
+      result = context.call('addScalar', result, 1);
+      largest = value;
+    } else if (context.call('isPositive', value)) {
+      const ratio = context.call('divideScalar', value, largest);
+      result = context.call('addScalar', result, context.call('multiplyScalar', ratio, ratio));
+    } else {
+      result = context.call('addScalar', result, value);
+    }
+  }
+  return context.call('multiplyScalar', largest, context.call('sqrt', result));
+}
+
+function isNonFiniteNumber(value: unknown): boolean {
+  if (typeof value === 'number') return !Number.isFinite(value);
+  return value instanceof NativeBigNumber && !value.isFinite();
+}
+
+/**
+ * `hypot` of a list. A non-finite number keeps the implementation of the functions
+ * factory: compat follows the IEEE 754 rule there on purpose (#1259), where mathjs
+ * gives NaN.
+ */
+const hypotOf: Replacement = (context, original) => (args: unknown[]) =>
+  args.some(isNonFiniteNumber)
+    ? (original as (list: unknown[]) => unknown)(args)
+    : mathjsHypot(context, args);
+
+/**
+ * `x + y` and `x - y` of two BigNumbers. A decimal of the decimal.js package that the
+ * caller constructed is no BigNumber of the instance; mathjs calls its `plus` or
+ * `minus` method, which converts the other operand.
+ */
+function decimalJsScalar(op: 'add' | 'sub'): Replacement {
+  return (_context, original) => (x: unknown, y: unknown) => {
+    const foreign = isBigNumberLike(x) || isBigNumberLike(y) ? tryDecimalJsBinary(op, x, y) : null;
+    return foreign !== null ? foreign : (original as (a: unknown, b: unknown) => unknown)(x, y);
+  };
+}
+
+function flattenDeep(value: unknown, out: unknown[] = []): unknown[] {
+  if (Array.isArray(value)) {
+    for (const entry of value) flattenDeep(entry, out);
+  } else {
+    out.push(value);
+  }
+  return out;
+}
+
+/**
+ * `rightLogShift` of a matrix and a BigNumber. mathjs 15.3.0 lists BigNumber as a
+ * scalar of the matrix signatures but has no scalar signature for it, so a zero
+ * count copies the matrix and any other count fails on the first element.
+ */
+const logShiftMatrixByDecimal =
+  (skipZeros: boolean): Replacement =>
+  (context) =>
+  (x: MatrixLike, y: DecimalLike) =>
+    y.isZero() ? x.clone() : x.map((value) => context.call('rightLogShift', value, y), skipZeros);
+
+const logShiftDecimalByMatrix: Replacement = (context) => (x: DecimalLike, y: MatrixLike) =>
+  x.isZero()
+    ? context.call('zeros', y.size(), y.storage())
+    : (context.call('matrix', y.toArray()) as MatrixLike).map((value) =>
+        context.call('rightLogShift', x, value)
+      );
+
+function isOneDimensional(array: unknown[]): boolean {
+  return !array.some((entry) => Array.isArray(entry));
+}
+
+/**
+ * `norm` of a vector for a numeric `p`, as mathjs 15.3.0 computes it: the sum of
+ * `abs(x)^p` raised to `1/p`, without the scaling of the native kernel. Any other
+ * operand goes to the implementation of the functions factory.
+ */
+function vectorNormOr(fromArray: boolean): Replacement {
+  return (context, original) =>
+    (x: unknown, ...rest: unknown[]) => {
+      const matrix = (fromArray ? context.call('matrix', x) : x) as MatrixLike;
+      const p = rest.length === 0 || rest[0] === 'fro' ? 2 : rest[0];
+      if (
+        matrix.size().length === 1 &&
+        typeof p === 'number' &&
+        !Number.isNaN(p) &&
+        Number.isFinite(p) &&
+        // A non-finite entry keeps the IEEE 754 rule of compat (#1259), as in hypot.
+        !matrix.toArray().some(isNonFiniteNumber)
+      ) {
+        if (p === 0) return Number.POSITIVE_INFINITY;
+        let sum: unknown = 0;
+        (
+          matrix as unknown as {
+            forEach(callback: (value: unknown) => void, skipZeros: boolean): void;
+          }
+        ).forEach((value) => {
+          sum = context.call('add', context.call('pow', context.call('abs', value), p), sum);
+        }, true);
+        return context.call('pow', sum, 1 / p);
+      }
+      return (original as (...args: unknown[]) => unknown)(x, ...rest);
+    };
+}
+
+const SHIFT_ORDER: readonly string[] = [
+  'number,number',
+  'BigNumber,BigNumber',
+  'bigint,bigint',
+  'SparseMatrix,number',
+  'SparseMatrix,BigNumber',
+  'DenseMatrix,number',
+  'DenseMatrix,BigNumber',
+  'Array,number',
+  'Array,BigNumber',
+  'number,SparseMatrix',
+  'BigNumber,SparseMatrix',
+  'number,DenseMatrix',
+  'BigNumber,DenseMatrix',
+  'number,Array',
+  'BigNumber,Array',
+  'DenseMatrix,DenseMatrix',
+  'Array,Array',
+  'Array,DenseMatrix',
+  'DenseMatrix,Array',
+  'SparseMatrix,SparseMatrix',
+  'DenseMatrix,SparseMatrix',
+  'Array,SparseMatrix',
+  'SparseMatrix,DenseMatrix',
+  'SparseMatrix,Array',
+];
+
+const SIGNATURE_EDITS: Readonly<Record<string, SignatureEdit>> = {
+  sqrt: { drop: ['bigint', 'Fraction'] },
+  cbrt: { drop: ['number,boolean'] },
+  unaryMinus: { drop: ['boolean'] },
+  multiply: {
+    order: [
+      'number,number',
+      'Complex,Complex',
+      'BigNumber,BigNumber',
+      'bigint,bigint',
+      'Fraction,Fraction',
+      'number,Unit',
+      'Fraction,Unit',
+      'BigNumber,Unit',
+      'Complex,Unit',
+      'Unit,number',
+      'Unit,Fraction',
+      'Unit,BigNumber',
+      'Unit,Complex',
+      'Unit,Unit',
+      'Array,Array',
+      'Matrix,Matrix',
+      'Matrix,Array',
+      'Array,Matrix',
+      'SparseMatrix,any',
+      'DenseMatrix,any',
+      'any,SparseMatrix',
+      'any,DenseMatrix',
+      'Array,any',
+      'any,Array',
+      'any,any',
+      'any,any,...any',
+    ],
+  },
+  leftShift: { order: SHIFT_ORDER },
+  rightArithShift: { order: SHIFT_ORDER },
+  rightLogShift: {
+    order: SHIFT_ORDER,
+    replace: {
+      'DenseMatrix,BigNumber': logShiftMatrixByDecimal(false),
+      'SparseMatrix,BigNumber': logShiftMatrixByDecimal(true),
+      'Array,BigNumber': (context) => (x: unknown[], y: unknown) =>
+        (context.call('rightLogShift', context.call('matrix', x), y) as MatrixLike).valueOf(),
+      'BigNumber,DenseMatrix': logShiftDecimalByMatrix,
+      'BigNumber,SparseMatrix': logShiftDecimalByMatrix,
+      'BigNumber,Array': (context) => (x: unknown, y: unknown[]) =>
+        (context.call('rightLogShift', x, context.call('matrix', y)) as MatrixLike).valueOf(),
+    },
+  },
+  fix: {
+    replace: {
+      Fraction: () => (x: MathjsFractionLike) => (x.s < 0n ? x.ceil() : x.floor()),
+      'Fraction,number': (context) => (x: MathjsFractionLike, n: unknown) =>
+        context.call(x.s < 0n ? 'ceil' : 'floor', x, n),
+      'Fraction,BigNumber': (context) => (x: MathjsFractionLike, n: unknown) =>
+        context.call(x.s < 0n ? 'ceil' : 'floor', x, n),
+    },
+  },
+  sign: {
+    replace: {
+      Fraction: (context) => (x: MathjsFractionLike) =>
+        context.construct('Fraction', x.n === 0n ? 0 : x.s),
+    },
+  },
+  ceil: { replace: { 'BigNumber,BigNumber': shiftedRounding('ceil') } },
+  floor: { replace: { 'BigNumber,BigNumber': shiftedRounding('floor') } },
+  round: {
+    replace: {
+      // decimal.js `toDecimalPlaces` rejects a negative number of decimals.
+      'BigNumber,BigNumber': (_context, original) => (x: unknown, n: DecimalLike) => {
+        if (n.isInteger() && n.isNegative()) {
+          throw new Error(`[DecimalError] Invalid argument: ${n.toNumber()}`);
+        }
+        return (original as (a: unknown, b: unknown) => unknown)(x, n);
+      },
+    },
+  },
+  nthRoot: {
+    replace: {
+      BigNumber: (context, original) => {
+        const root = bigNthRoot(context, original) as (a: unknown, b: unknown) => unknown;
+        return (x: unknown) => root(x, new NativeBigNumber(2));
+      },
+      'BigNumber,BigNumber': bigNthRoot,
+    },
+  },
+  hypot: {
+    replace: {
+      '...number|BigNumber': hypotOf,
+      Array: hypotOf,
+      Matrix: (context) => (matrix: MatrixLike) =>
+        mathjsHypot(context, flattenDeep(matrix.toArray())),
+    },
+  },
+  pow: {
+    replace: {
+      // fraction.js `pow` gives null for an irrational result.
+      'Fraction,Fraction': (context) => (x: MathjsFractionLike, y: MathjsFractionLike) => {
+        const result = x.pow(y);
+        if (result != null) return result;
+        if (context.config('predictable') === true) {
+          throw new Error('Result of pow is non-rational and cannot be expressed as a fraction');
+        }
+        return context.call('pow', x.valueOf(), y.valueOf());
+      },
+    },
+  },
+  addScalar: { replace: { 'BigNumber,BigNumber': decimalJsScalar('add') } },
+  subtractScalar: { replace: { 'BigNumber,BigNumber': decimalJsScalar('sub') } },
+  gcd: {
+    replace: {
+      // mathjs passes the message to ArgumentsError, whose first parameter is the function name.
+      Array: (context) => (array: unknown[]) => {
+        const first = array[0];
+        if (array.length === 1 && Array.isArray(first) && isOneDimensional(first)) {
+          return context.call('gcd', ...first);
+        }
+        if (isOneDimensional(array)) return context.call('gcd', ...array);
+        throw context.construct('ArgumentsError', 'gcd() supports only 1d matrices!');
+      },
+    },
+  },
+  norm: {
+    replace: {
+      Array: vectorNormOr(true),
+      Matrix: vectorNormOr(false),
+      'Array,number': vectorNormOr(true),
+      'Array,string': vectorNormOr(true),
+      'Matrix,number': vectorNormOr(false),
+      'Matrix,string': vectorNormOr(false),
+    },
+  },
+  unaryPlus: {
+    replace: {
+      // decimal.js reports a string that is no number with its own error.
+      string: (_context, original) => (x: string) => {
+        try {
+          return (original as (value: string) => unknown)(x);
+        } catch (error) {
+          if (error instanceof SyntaxError && error.message.startsWith('BigNumber cannot parse')) {
+            throw new Error(`[DecimalError] Invalid argument: ${x}`);
+          }
+          throw error;
+        }
+      },
+    },
+  },
+};
+
+/** One signature with its implementation. */
+type Entry = [signature: string, implementation: unknown];
+
+/** `'A | B, C'` as its signatures of single types: `A,C` and `B,C`. */
+function atomicSignatures(signature: string): string[] {
+  const params = signature.split(',').map((param) => param.trim());
+  let combos: string[][] = [[]];
+  for (const param of params) {
+    if (param.startsWith('...')) {
+      // A rest parameter keeps its union: typed-function does not split it.
+      const rest = param.replace(/\s+/g, '');
+      combos = combos.map((combo) => [...combo, rest]);
+      continue;
+    }
+    const types = param.split('|').map((type) => type.trim());
+    combos = combos.flatMap((combo) => types.map((type) => [...combo, type]));
+  }
+  return combos.map((combo) => combo.join(','));
+}
+
+/**
+ * The signatures that one argument of a `typed` call contributes: a map of
+ * signatures, or a typed function, whose signatures `typed` merges.
+ */
+function signatureMapOf(value: unknown): Record<string, unknown> | undefined {
+  if (typeof value === 'object' && value !== null) return value as Record<string, unknown>;
+  if (typeof value === 'function') {
+    const signatures = (value as { signatures?: unknown }).signatures;
+    if (typeof signatures === 'object' && signatures !== null) {
+      return signatures as Record<string, unknown>;
+    }
+  }
+  return undefined;
+}
+
+/**
+ * The arguments of a `typed(name, ...signatureMaps)` call, with the table of the
+ * function edited to the table of mathjs 15.3.0. A function without an edit keeps
+ * its arguments.
+ *
+ * @param args - The arguments of the `typed` call.
+ * @param context - What a replaced implementation can reach.
+ * @returns The arguments to pass on.
+ */
+export function editSignatureTable(args: unknown[], context: SignatureContext): unknown[] {
+  const name = args[0];
+  if (typeof name !== 'string' || !Object.hasOwn(SIGNATURE_EDITS, name)) return args;
+  const maps: Record<string, unknown>[] = [];
+  for (const arg of args.slice(1)) {
+    const map = signatureMapOf(arg);
+    if (!map) return args;
+    maps.push(map);
+  }
+  const edit = SIGNATURE_EDITS[name];
+
+  let entries: Entry[] = [];
+  const seen = new Set<string>();
+  for (const map of maps) {
+    for (const [signature, implementation] of Object.entries(map)) {
+      for (const atomic of atomicSignatures(signature)) {
+        if (seen.has(atomic)) continue;
+        seen.add(atomic);
+        entries.push([atomic, implementation]);
+      }
+    }
+  }
+
+  if (edit.drop) {
+    const drop = new Set(edit.drop);
+    entries = entries.filter(([signature]) => !drop.has(signature));
+  }
+  if (edit.replace) {
+    const replace = edit.replace;
+    entries = entries.map(([signature, implementation]) =>
+      Object.hasOwn(replace, signature)
+        ? [signature, replace[signature](context, implementation)]
+        : [signature, implementation]
+    );
+  }
+  const order = edit.order;
+  if (order) {
+    const position = new Map(order.map((signature, index) => [signature, index]));
+    const rank = (signature: string): number => position.get(signature) ?? order.length;
+    entries = entries
+      .map((entry, index) => ({ entry, index }))
+      .sort((a, b) => rank(a.entry[0]) - rank(b.entry[0]) || a.index - b.index)
+      .map(({ entry }) => entry);
+  }
+  return [name, Object.fromEntries(entries)];
+}
