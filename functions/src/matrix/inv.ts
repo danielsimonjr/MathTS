@@ -1,3 +1,4 @@
+import { NumericError } from '@danielsimonjr/mathts-core/internal';
 import { isMatrix } from '../utils/is.js';
 import { arraySize } from '../utils/array.js';
 import { factory } from '../utils/factory.js';
@@ -239,14 +240,22 @@ export const createInv = /* #__PURE__ */ factory(
         // this is a 1 x 1 matrix
         value = mat[0][0];
         if (isExactZero(value)) {
-          throw Error('Cannot calculate inverse, determinant is zero');
+          throw new NumericError({
+            reason: 'singular',
+            fn: 'inv',
+            message: 'Cannot calculate inverse, determinant is zero',
+          });
         }
         return [[divideScalar(1, value)]];
       } else if (rows === 2) {
         // this is a 2 x 2 matrix
         const d = det(mat);
         if (isExactZero(d)) {
-          throw Error('Cannot calculate inverse, determinant is zero');
+          throw new NumericError({
+            reason: 'singular',
+            fn: 'inv',
+            message: 'Cannot calculate inverse, determinant is zero',
+          });
         }
         return [
           [divideScalar(mat[1][1], d), divideScalar(unaryMinus(mat[0][1]), d)],
@@ -283,7 +292,11 @@ export const createInv = /* #__PURE__ */ factory(
             r++;
           }
           if (isExactZero(ABig)) {
-            throw Error('Cannot calculate inverse, determinant is zero');
+            throw new NumericError({
+              reason: 'singular',
+              fn: 'inv',
+              message: 'Cannot calculate inverse, determinant is zero',
+            });
           }
           r = rBig;
           if (r !== c) {

@@ -1,3 +1,4 @@
+import { NumericError } from '@danielsimonjr/mathts-core/internal';
 import { densifyForSolver } from '@danielsimonjr/mathts-matrix';
 import { factory } from '../../utils/factory.js';
 import { isZeroEntry } from '../../utils/isExactZero.js';
@@ -192,7 +193,11 @@ export const createLsolve = /* #__PURE__ */ factory(
             // is absolute. A zero diagonal entry is a degenerate row for a right side that is zero within
             // the tolerance (a rounding residue). Any other right side has no solution.
             if (!isZero(bj)) {
-              throw new Error('Linear system cannot be solved since matrix is singular');
+              throw new NumericError({
+                reason: 'singular',
+                fn: 'lsolve',
+                message: 'Linear system cannot be solved since matrix is singular',
+              });
             }
             x[j] = [0];
             continue;
@@ -265,7 +270,11 @@ export const createLsolve = /* #__PURE__ */ factory(
               x[j] = [0];
               continue;
             }
-            throw new Error('Linear system cannot be solved since matrix is singular');
+            throw new NumericError({
+              reason: 'singular',
+              fn: 'lsolve',
+              message: 'Linear system cannot be solved since matrix is singular',
+            });
           }
 
           xj = divideScalar(bj, vjj);
@@ -344,7 +353,11 @@ export const createLsolve = /* #__PURE__ */ factory(
               x[j] = [0];
               continue;
             }
-            throw new Error('Linear system cannot be solved since matrix is singular');
+            throw new NumericError({
+              reason: 'singular',
+              fn: 'lsolve',
+              message: 'Linear system cannot be solved since matrix is singular',
+            });
           }
 
           const xj = divideScalar(bj, vjj);

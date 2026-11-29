@@ -8,6 +8,7 @@
  * @packageDocumentation
  */
 
+import { NumericError } from '@danielsimonjr/mathts-core/internal';
 import { norm2 } from '@danielsimonjr/mathts-core';
 import { numericJacobian, type VectorField } from './numeric-jacobian.js';
 import { linsolve } from '../typed/numeric.js';
@@ -140,7 +141,14 @@ export function fsolve(
       delta = linsolve(J, rhs);
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);
-      throw new Error(`fsolve: singular Jacobian at iteration ${iter} (${msg})`, { cause: err });
+      throw new NumericError(
+        {
+          reason: 'singular',
+          fn: 'fsolve',
+          message: `fsolve: singular Jacobian at iteration ${iter} (${msg})`,
+        },
+        { cause: err }
+      );
     }
 
     const residualNorm = norm2(Fx);
@@ -180,7 +188,11 @@ export function fsolve(
   if (maxNorm(Fx) < tol) return x;
   const resid = maxNorm(Fx);
   const iters = `${maxIter} iteration${maxIter === 1 ? '' : 's'}`;
-  throw new Error(`fsolve: failed to converge within ${iters} (max |F| = ${resid})`);
+  throw new NumericError({
+    reason: 'convergence',
+    fn: 'fsolve',
+    message: `fsolve: failed to converge within ${iters} (max |F| = ${resid})`,
+  });
 }
 
 /** Alias for `fsolve` — `root(F, x0)` solves `F(x) = 0`. */

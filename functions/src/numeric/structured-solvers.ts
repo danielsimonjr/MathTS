@@ -1,3 +1,4 @@
+import { NumericError } from '@danielsimonjr/mathts-core/internal';
 import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 import { notSquareError } from '@danielsimonjr/mathts-core/internal';
 /**
@@ -310,7 +311,12 @@ export function ldl(AInput: NativeMatrixInput<number[][]>): LDLResult {
       const d = W[k][k];
       L[k][k] = 1;
       D[k][k] = d;
-      if (d === 0) throw new Error(`ldl: singular 1x1 pivot at step ${k}`);
+      if (d === 0)
+        throw new NumericError({
+          reason: 'singular',
+          fn: 'ldl',
+          message: `ldl: singular 1x1 pivot at step ${k}`,
+        });
       for (let i = k + 1; i < n; i++) L[i][k] = W[i][k] / d;
       for (let i = k + 1; i < n; i++) {
         for (let j = k + 1; j < n; j++) {
@@ -325,7 +331,12 @@ export function ldl(AInput: NativeMatrixInput<number[][]>): LDLResult {
       const cVal = W[k + 1][k];
       const dd = W[k + 1][k + 1];
       const det = a * dd - bVal * cVal;
-      if (det === 0) throw new Error(`ldl: singular 2x2 pivot at step ${k}`);
+      if (det === 0)
+        throw new NumericError({
+          reason: 'singular',
+          fn: 'ldl',
+          message: `ldl: singular 2x2 pivot at step ${k}`,
+        });
       D[k][k] = a;
       D[k][k + 1] = bVal;
       D[k + 1][k] = cVal;

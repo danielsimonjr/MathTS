@@ -1,3 +1,4 @@
+import { NumericError } from '@danielsimonjr/mathts-core/internal';
 import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 /**
  * Graph Coloring, Cliques, Community Detection, Katz Centrality, Isomorphism
@@ -348,9 +349,11 @@ function _solveLinearSystem(A: number[][], b: number[]): number[] {
       }
     }
     if (maxVal < 1e-14) {
-      throw new Error(
-        'katzCentrality: singular system — reduce alpha (must be < 1/largest eigenvalue)'
-      );
+      throw new NumericError({
+        reason: 'singular',
+        fn: 'katzCentrality',
+        message: 'katzCentrality: singular system — reduce alpha (must be < 1/largest eigenvalue)',
+      });
     }
     if (pivotRow !== col) {
       const tmp = M[col];

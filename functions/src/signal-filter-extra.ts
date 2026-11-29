@@ -4,6 +4,7 @@
  * and zero-phase filtering (`filtfilt`). Matches `scipy.signal`. `butter` reuses the
  * core `Complex` type for the analog-pole bilinear-transform pipeline.
  */
+import { NumericError } from '@danielsimonjr/mathts-core/internal';
 import { Complex } from '@danielsimonjr/mathts-core';
 import { inv as _invRaw } from './factories/index.js';
 import { companion } from './linalg-extra.js';
@@ -101,9 +102,12 @@ export function lfilterZi(b: Vec, a: Vec): number[] {
     // (I − Aᵀ) is singular ⇔ the denominator has a root at z = 1 (a pure integrator /
     // marginally-stable filter); the steady state is undefined. Fail with a clear message
     // instead of leaking inv's cryptic "determinant is zero".
-    throw new Error(
-      'lfilterZi: filter has a pole at z=1 (singular I − Aᵀ); steady-state zi is undefined'
-    );
+    throw new NumericError({
+      reason: 'singular',
+      fn: 'lfilterZi',
+      message:
+        'lfilterZi: filter has a pole at z=1 (singular I − Aᵀ); steady-state zi is undefined',
+    });
   }
   const zi = Minv.map((row) => row.reduce((s, v, k) => s + v * B[k], 0));
   if (zi.some((v) => !Number.isFinite(v)))

@@ -1,3 +1,4 @@
+import { NumericError } from '@danielsimonjr/mathts-core/internal';
 /**
  * Exact Parks-McClellan (Remez exchange) optimal equiripple FIR design.
  *
@@ -622,7 +623,12 @@ export function remezExchange(
   iext[nfcns + 1] = ngrid;
 
   const res = remezCore(des, grid, edge, wt, ngrid, numbands, iext, alpha, nfcns, maxiter);
-  if (res.status < 0) throw new Error('remez: Remez exchange failed to converge');
+  if (res.status < 0)
+    throw new NumericError({
+      reason: 'convergence',
+      fn: 'remez',
+      message: 'remez: Remez exchange failed to converge',
+    });
 
   // --- Map cosine coefficients back to the impulse response ----------------
   const h = new Array<number>(numtaps + 1).fill(0); // 1-based

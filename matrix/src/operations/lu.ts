@@ -13,6 +13,7 @@
  *   // P[i] gives the original row moved to position i, so P · A = L · U.
  */
 
+import { NumericError } from '@danielsimonjr/mathts-core/internal';
 import { DenseMatrix } from '../types/DenseMatrix.js';
 import { decompositionInputToDenseMatrix, type DecompositionMatrixInput } from './as-packed.js';
 import { notSquareError } from '@danielsimonjr/mathts-core/internal';
@@ -66,7 +67,11 @@ export function lu(A: DecompositionMatrixInput): LUResult {
     }
 
     if (pivotVal === 0) {
-      throw new Error('lu: matrix is singular (zero pivot encountered)');
+      throw new NumericError({
+        reason: 'singular',
+        fn: 'lu',
+        message: 'lu: matrix is singular (zero pivot encountered)',
+      });
     }
 
     // --- Swap rows in W and perm ---

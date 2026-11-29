@@ -1,3 +1,4 @@
+import { NumericError } from '@danielsimonjr/mathts-core/internal';
 import { isMatrix } from '../utils/is.js';
 import { format } from '../utils/string.js';
 import { arraySize } from '../utils/array.js';
@@ -131,7 +132,11 @@ export const createSqrtm = /* #__PURE__ */ factory(
         error = max(abs(subtract(Y, Yk))) as number;
 
         if (error > _tolerance && ++iterations > _maxIterations) {
-          throw new Error('computing square root of matrix: iterative method could not converge');
+          throw new NumericError({
+            reason: 'convergence',
+            fn: 'sqrtm',
+            message: 'computing square root of matrix: iterative method could not converge',
+          });
         }
       } while (error > _tolerance);
 
@@ -211,7 +216,11 @@ export const createSqrtm = /* #__PURE__ */ factory(
           const root = _denmanBeavers(map(A, (v: unknown) => ldexp(v as number, e)) as Scalar[][]);
           // The stop test passes a NaN error, so a scaled run that overflowed returns NaN.
           if (!allFinite(root)) {
-            throw new Error('computing square root of matrix: iterative method could not converge');
+            throw new NumericError({
+              reason: 'convergence',
+              fn: 'sqrtm',
+              message: 'computing square root of matrix: iterative method could not converge',
+            });
           }
           return map(root, (v: unknown) => ldexp(v as number, -e / 2)) as Scalar[][];
         },
@@ -277,7 +286,11 @@ export const createSqrtm = /* #__PURE__ */ factory(
         // No real root by the Schur method either.
       }
 
-      throw new Error('computing square root of matrix: iterative method could not converge');
+      throw new NumericError({
+        reason: 'convergence',
+        fn: 'sqrtm',
+        message: 'computing square root of matrix: iterative method could not converge',
+      });
     }
 
     /**

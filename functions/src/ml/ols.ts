@@ -6,6 +6,7 @@
  * to an arbitrary number of predictors via the normal equations, with the same
  * `studentTTwoSidedP`-based significance testing (the tail computed directly).
  */
+import { NumericError } from '@danielsimonjr/mathts-core/internal';
 import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 import { pairwiseDot, sumSquaredDeviations } from '@danielsimonjr/mathts-core';
 import { matMul as matmul } from '@danielsimonjr/mathts-matrix';
@@ -64,7 +65,11 @@ function matVec(a: number[][], v: number[]): number[] {
 function invert(a: number[][]): number[][] {
   const scale = a.map((row, i) => Math.sqrt(Math.abs(row[i])));
   if (scale.some((s) => !(s > 0) || !Number.isFinite(s))) {
-    throw new Error('ols: X^T X is singular (predictors are collinear)');
+    throw new NumericError({
+      reason: 'singular',
+      fn: 'ols',
+      message: 'ols: X^T X is singular (predictors are collinear)',
+    });
   }
   const equilibrated = a.map((row, i) => row.map((v, j) => v / (scale[i] * scale[j])));
   const inv = invertUnscaled(equilibrated);
@@ -85,7 +90,12 @@ function invertUnscaled(a: number[][]): number[][] {
         pivotRow = row;
       }
     }
-    if (maxVal < 1e-12) throw new Error('ols: X^T X is singular (predictors are collinear)');
+    if (maxVal < 1e-12)
+      throw new NumericError({
+        reason: 'singular',
+        fn: 'ols',
+        message: 'ols: X^T X is singular (predictors are collinear)',
+      });
     if (pivotRow !== col) [M[col], M[pivotRow]] = [M[pivotRow], M[col]];
 
     const pivot = M[col][col];
