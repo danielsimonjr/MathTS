@@ -29,17 +29,24 @@ export async function registerUnaryFastPathSuite(
       it(`${key} still reaches the typed function for a non-number argument`, () => {
         const mt = create(all);
         const f = (mt as unknown as Record<string, (x: unknown) => unknown>)[key];
-        f(mt.complex(0.5, 0.25));
+        // #1789: one Complex argument of tan/asin/acos/atan runs the complex.js
+        // formula in compat and does not call typed; a boolean still does.
+        const complexInCompat = ['tan', 'asin', 'acos', 'atan'].includes(key);
+        const arg = complexInCompat ? true : mt.complex(0.5, 0.25);
+        f(arg);
         expect(counts.typed[key]).toBeGreaterThan(0);
       });
     }
 
-    it('a number outside the real domain (sqrt(-1), asin(2)) reaches the typed function', () => {
+    it('a number outside the real domain (sqrt(-1), asin(2)) is not answered by the fast path', () => {
       const mt = create(all);
       mt.sqrt(-1);
-      mt.asin(2);
       expect(counts.typed.sqrt).toBe(1);
-      expect(counts.typed.asin).toBe(1);
+      // #1789: asin of a number outside [-1, 1] is the complex.js value of
+      // mathjs, computed in compat; the fast path would return Math.asin(2), NaN.
+      const z = mt.asin(2) as { re: number; im: number };
+      expect(z.re).toBe(Math.PI / 2);
+      expect(z.im).toBeCloseTo(-1.3169578969248166, 15);
     });
 
     it('config() after creation still reaches the wrapper for non-number input', () => {

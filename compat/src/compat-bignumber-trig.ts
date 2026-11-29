@@ -1,48 +1,169 @@
 /**
- * BigNumber unary trig using core's NativeBigNumber (#1780), matching mathjs 15.3.0
- * per-instance BigNumber precision and constructor identity without external decimal.js.
+ * BigNumber unary trig for mathjs 15.3.0 (#1780, #1789).
+ *
+ * mathjs evaluates every BigNumber trig function with decimal.js, and the
+ * precision is a property of a BigNumber class, not of the call:
+ *
+ *  - a method of the operand (`x.sin()`) runs at the precision of the class of
+ *    `x`, and its result belongs to that class;
+ *  - `new BigNumber(1).div(...)` runs at the precision of the instance that
+ *    owns the function, and its result belongs to that instance.
+ *
+ * So `cos` of a 238-digit BigNumber on a 15-digit instance has 238 digits, and
+ * `cot` of the same operand has 15. This module evaluates the mathjs formula of
+ * each function with decimal.js itself, on a class of each of the two
+ * precisions, so every digit, every pole and every out-of-range NaN is the one
+ * mathjs returns. The native BigNumber keeps guard digits and rounds correctly,
+ * which is a different (and for most arguments more accurate) last digit.
  */
 
-import { BigNumber as NativeBigNumber, isBigNumber } from '@danielsimonjr/mathts-core';
+import { Decimal } from 'decimal.js';
+import { isBigNumber } from '@danielsimonjr/mathts-core';
 import { runWithConfig } from '@danielsimonjr/mathts-functions';
 import { BigNumber as CompatBigNumber, type CompatDecimalBigNumberCtor } from './bignumber.js';
 import { INSTANCE_PRECISION_GETTER } from './compat-bignumber-instance.js';
+import { copyTrigFunctionSurface } from './compat-trig-complex.js';
 
 type ConfigSlice = Parameters<typeof runWithConfig>[0];
 type UnaryFn = (...args: unknown[]) => unknown;
-type BigNumberCtor = typeof NativeBigNumber;
+type DecimalCtor = typeof Decimal;
 
-type TrigContext = {
-  x: NativeBigNumber;
-  D: BigNumberCtor;
-  operandPrec: number;
-  instancePrec: number;
-  atOperandPrec: (fn: (d: NativeBigNumber) => NativeBigNumber) => NativeBigNumber;
-  atInstancePrec: (fn: (D: BigNumberCtor) => NativeBigNumber) => NativeBigNumber;
+/**
+ * One mathjs BigNumber trig formula.
+ *
+ * `run` receives the operand as a decimal.js value of the operand's class, and
+ * `Instance`, the decimal.js class at the precision of the owning instance.
+ * `owner` names the class the result belongs to. Above `nativeAbove` (in
+ * absolute value) the argument goes to the wrapped native function instead.
+ */
+export type TrigCompute = {
+  owner: 'operand' | 'instance';
+  run: (x: Decimal, Instance: DecimalCtor) => Decimal;
+  nativeAbove?: number;
 };
 
-type TrigCompute = {
-  run: (ctx: TrigContext) => NativeBigNumber;
-  resultOwner: 'operand' | 'instance';
+/**
+ * The largest |x| the decimal.js hyperbolic functions get.
+ *
+ * decimal.js reduces the argument of `sinh` / `cosh` / `tanh` by repeated
+ * division and takes time in proportion to |x|: about 0.7 s at 1e5 and no
+ * answer within 30 s from 1e6 (measured with mathjs 15.3.0, precision 64), so
+ * `mathjs.tanh(bignumber('1e50'))` does not return. There is no mathjs value to
+ * match above this bound, and the native BigNumber answers at once (`tanh` is
+ * 1, `sinh` overflows to Infinity), as it did before #1789.
+ */
+export const DECIMAL_HYPERBOLIC_LIMIT = 1e5;
+
+const hyperbolic = (compute: TrigCompute): TrigCompute => ({
+  ...compute,
+  nativeAbove: DECIMAL_HYPERBOLIC_LIMIT,
+});
+
+/** The 24 unary trig functions that mathjs defines for a BigNumber. */
+export type CompatTrigName =
+  | 'sin'
+  | 'cos'
+  | 'tan'
+  | 'cot'
+  | 'sec'
+  | 'csc'
+  | 'asin'
+  | 'acos'
+  | 'atan'
+  | 'acot'
+  | 'asec'
+  | 'acsc'
+  | 'sinh'
+  | 'cosh'
+  | 'tanh'
+  | 'coth'
+  | 'sech'
+  | 'csch'
+  | 'asinh'
+  | 'acosh'
+  | 'atanh'
+  | 'acoth'
+  | 'asech'
+  | 'acsch';
+
+const onOperand = (run: (x: Decimal) => Decimal): TrigCompute => ({ owner: 'operand', run });
+/** `new BigNumber(1).div(f(x))`: the method at the operand's precision, the division at the instance's. */
+const reciprocalOf = (run: (x: Decimal) => Decimal): TrigCompute => ({
+  owner: 'instance',
+  run: (x, Instance) => new Instance(1).div(run(x)),
+});
+/** `g(new BigNumber(1).div(x))`: both steps at the instance's precision. */
+const ofReciprocal = (run: (inverse: Decimal) => Decimal): TrigCompute => ({
+  owner: 'instance',
+  run: (x, Instance) => run(new Instance(1).div(x)),
+});
+
+/**
+ * The BigNumber signature of each mathjs 15.3.0 trig function
+ * (`mathjs/src/function/trigonometry/*.js`), formula for formula.
+ */
+export const COMPAT_BIGNUMBER_TRIG: Readonly<Record<CompatTrigName, TrigCompute>> = {
+  sin: onOperand((x) => x.sin()),
+  cos: onOperand((x) => x.cos()),
+  tan: onOperand((x) => x.tan()),
+  cot: reciprocalOf((x) => x.tan()),
+  sec: reciprocalOf((x) => x.cos()),
+  csc: reciprocalOf((x) => x.sin()),
+  asin: onOperand((x) => x.asin()),
+  acos: onOperand((x) => x.acos()),
+  atan: onOperand((x) => x.atan()),
+  acot: ofReciprocal((inverse) => inverse.atan()),
+  asec: ofReciprocal((inverse) => inverse.acos()),
+  acsc: ofReciprocal((inverse) => inverse.asin()),
+  sinh: hyperbolic(onOperand((x) => x.sinh())),
+  cosh: hyperbolic(onOperand((x) => x.cosh())),
+  tanh: hyperbolic(onOperand((x) => x.tanh())),
+  coth: hyperbolic(reciprocalOf((x) => x.tanh())),
+  sech: hyperbolic(reciprocalOf((x) => x.cosh())),
+  csch: hyperbolic(reciprocalOf((x) => x.sinh())),
+  asinh: onOperand((x) => x.asinh()),
+  acosh: onOperand((x) => x.acosh()),
+  atanh: onOperand((x) => x.atanh()),
+  acoth: ofReciprocal((inverse) => inverse.atanh()),
+  asech: ofReciprocal((inverse) => inverse.acosh()),
+  acsch: ofReciprocal((inverse) => inverse.asinh()),
 };
 
-function isCompatBigNumberArgument(x: unknown): boolean {
+/** decimal.js classes configured as mathjs configures its BigNumber, by precision. */
+const decimalClasses = new Map<number, DecimalCtor>();
+
+function decimalClassAt(precision: number): DecimalCtor {
+  let cls = decimalClasses.get(precision);
+  if (cls === undefined) {
+    cls = Decimal.clone({ precision, modulo: Decimal.EUCLID });
+    decimalClasses.set(precision, cls);
+  }
+  return cls;
+}
+
+function isCompatBigNumberArgument(x: unknown): x is { toString(): string } {
   if (isBigNumber(x)) return true;
   return (
     typeof x === 'object' && x !== null && (x as { isBigNumber?: boolean }).isBigNumber === true
   );
 }
 
+/** The precision a compat instance BigNumber class carries, or `fallback` for another class. */
+function precisionOfClass(ctor: unknown, fallback: number): number {
+  const getter =
+    typeof ctor === 'function'
+      ? (ctor as unknown as Record<symbol, unknown>)[INSTANCE_PRECISION_GETTER]
+      : undefined;
+  return typeof getter === 'function' ? (getter as () => number)() : fallback;
+}
+
+/** The precision of the class of `operand`: its own instance's, or `fallback` for a classless value. */
 function precisionOfOperand(operand: unknown, fallback: number): number {
-  if (operand instanceof CompatBigNumber) {
-    const ctor = (Object.getPrototypeOf(operand) as { constructor: Record<symbol, unknown> })
-      .constructor;
-    const getter = ctor?.[INSTANCE_PRECISION_GETTER];
-    if (typeof getter === 'function') {
-      return (getter as () => number)();
-    }
-  }
-  return fallback;
+  if (!(operand instanceof CompatBigNumber)) return fallback;
+  return precisionOfClass(
+    (Object.getPrototypeOf(operand) as { constructor: unknown }).constructor,
+    fallback
+  );
 }
 
 function ctorOfOperand(
@@ -50,186 +171,56 @@ function ctorOfOperand(
   instanceCtor: CompatDecimalBigNumberCtor
 ): CompatDecimalBigNumberCtor {
   if (!(operand instanceof CompatBigNumber)) return instanceCtor;
-  const bn = operand as CompatBigNumber;
-  if (bn instanceof instanceCtor) return instanceCtor;
-  const operandCtor = (Object.getPrototypeOf(bn) as { constructor: CompatDecimalBigNumberCtor })
-    .constructor;
+  if (operand instanceof instanceCtor) return instanceCtor;
+  const operandCtor = (
+    Object.getPrototypeOf(operand) as { constructor: CompatDecimalBigNumberCtor }
+  ).constructor;
   return operandCtor !== CompatBigNumber ? operandCtor : instanceCtor;
 }
 
-function copyFunctionSurface(from: UnaryFn, to: UnaryFn): void {
-  Object.defineProperty(to, 'name', { value: from.name, configurable: true });
-  Object.defineProperty(to, 'length', { value: from.length, configurable: true });
-  for (const key of Reflect.ownKeys(from)) {
-    if (key === 'length' || key === 'name' || key === 'prototype') continue;
-    if (Object.prototype.hasOwnProperty.call(to, key)) continue;
-    const desc = Object.getOwnPropertyDescriptor(from, key);
-    if (desc) Object.defineProperty(to, key, desc);
-  }
-}
-
-/** Apply one NativeBigNumber unary trig op when the sole argument is a BigNumber (#1780). */
+/**
+ * Build the wrapper that sends a single BigNumber argument through a mathjs
+ * decimal.js formula and every other call to the wrapped function.
+ *
+ * @param getConfig - Active compat instance configuration slice.
+ * @param getBigNumberCtor - The instance-scoped `BigNumber` class constructor.
+ * @returns A helper that wraps a function with a {@link TrigCompute} formula.
+ */
 export function createCompatBigNumberTrigWrap(
   getConfig: () => ConfigSlice,
   getBigNumberCtor: () => CompatDecimalBigNumberCtor
 ) {
   const applyBigNumberUnary = (operand: { toString(): string }, compute: TrigCompute): unknown => {
     const configSlice = getConfig();
-    const instancePrec = configSlice.precision ?? 64;
-    const operandPrec = precisionOfOperand(operand, instancePrec);
     const instanceCtor = getBigNumberCtor();
-    const resultCtor =
-      compute.resultOwner === 'operand' ? ctorOfOperand(operand, instanceCtor) : instanceCtor;
-    const outputPrec = compute.resultOwner === 'operand' ? operandPrec : instancePrec;
-
-    const prev = NativeBigNumber.config();
-    try {
-      NativeBigNumber.config({ precision: Math.max(operandPrec, instancePrec) + 24 });
-      const x = new NativeBigNumber(operand.toString());
-      const ctx: TrigContext = {
-        x,
-        D: NativeBigNumber,
-        operandPrec,
-        instancePrec,
-        atOperandPrec(fn) {
-          NativeBigNumber.config({ precision: operandPrec + 24 });
-          const res = fn(x);
-          NativeBigNumber.config({ precision: operandPrec });
-          return res.isFinite() ? res.toSignificantDigits(operandPrec) : res;
-        },
-        atInstancePrec(fn) {
-          NativeBigNumber.config({ precision: instancePrec + 24 });
-          const res = fn(NativeBigNumber);
-          NativeBigNumber.config({ precision: instancePrec });
-          return res.isFinite() ? res.toSignificantDigits(instancePrec) : res;
-        },
-      };
-      const out = compute.run(ctx);
-      NativeBigNumber.config({ precision: outputPrec });
-      const rounded = out.isFinite() ? out.toSignificantDigits(outputPrec) : out;
-      return runWithConfig(
-        { ...configSlice, precision: outputPrec },
-        () => new resultCtor(rounded.toString())
-      );
-    } finally {
-      NativeBigNumber.config(prev);
-    }
+    const instancePrec = precisionOfClass(instanceCtor, configSlice.precision ?? 64);
+    const operandPrec = precisionOfOperand(operand, instancePrec);
+    const Operand = decimalClassAt(operandPrec);
+    const result = compute.run(new Operand(operand.toString()), decimalClassAt(instancePrec));
+    const ownedByOperand = compute.owner === 'operand';
+    const resultCtor = ownedByOperand ? ctorOfOperand(operand, instanceCtor) : instanceCtor;
+    // The text of a decimal.js value is exact, and the result already has the
+    // digits of its class; the overlay only keeps the constructor from reading
+    // another instance's precision.
+    return runWithConfig(
+      { ...configSlice, precision: ownedByOperand ? operandPrec : instancePrec },
+      () => new resultCtor(result.toString())
+    );
   };
 
-  return function wrapCompatBigNumberUnaryTrig(
-    base: UnaryFn,
-    compute: TrigCompute,
-    _options?: { extendedPrecision?: boolean }
-  ): UnaryFn {
+  return function wrapCompatBigNumberUnaryTrig(base: UnaryFn, compute: TrigCompute): UnaryFn {
     const wrapped: UnaryFn = (...args: unknown[]) => {
       const x = args[0];
-      if (isCompatBigNumberArgument(x)) {
-        return applyBigNumberUnary(x as { toString(): string }, compute);
+      if (args.length === 1 && isCompatBigNumberArgument(x)) {
+        if (compute.nativeAbove === undefined) return applyBigNumberUnary(x, compute);
+        // A decimal.js comparison: the operand can exceed the range of a number.
+        const magnitude = new Decimal(x.toString()).abs();
+        const tooLarge = magnitude.isFinite() && magnitude.greaterThan(compute.nativeAbove);
+        if (!tooLarge) return applyBigNumberUnary(x, compute);
       }
       return base(...args);
     };
-    copyFunctionSurface(base, wrapped);
+    copyTrigFunctionSurface(base, wrapped);
     return wrapped;
   };
 }
-
-export const compatDecimalTrigAsin: TrigCompute = {
-  resultOwner: 'operand',
-  run: (ctx) => ctx.atOperandPrec((d) => d.asin()),
-};
-export const compatDecimalTrigAsinh: TrigCompute = {
-  resultOwner: 'operand',
-  run: (ctx) => ctx.atOperandPrec((d) => d.asinh()),
-};
-export const compatDecimalTrigAcosh: TrigCompute = {
-  resultOwner: 'operand',
-  run: (ctx) => ctx.atOperandPrec((d) => d.acosh()),
-};
-export const compatDecimalTrigSin: TrigCompute = {
-  resultOwner: 'operand',
-  run: (ctx) => ctx.atOperandPrec((d) => d.sin()),
-};
-export const compatDecimalTrigCos: TrigCompute = {
-  resultOwner: 'operand',
-  run: (ctx) => ctx.atOperandPrec((d) => d.cos()),
-};
-export const compatDecimalTrigCosh: TrigCompute = {
-  resultOwner: 'operand',
-  run: (ctx) => ctx.atOperandPrec((d) => d.cosh()),
-};
-export const compatDecimalTrigSinh: TrigCompute = {
-  resultOwner: 'operand',
-  run: (ctx) => ctx.atOperandPrec((d) => d.sinh()),
-};
-export const compatDecimalTrigCoth: TrigCompute = {
-  resultOwner: 'instance',
-  run: (ctx) => {
-    const t = ctx.atOperandPrec((d) => d.tanh());
-    return ctx.atInstancePrec((D) => new D(1).div(t));
-  },
-};
-export const compatDecimalTrigAcot: TrigCompute = {
-  resultOwner: 'instance',
-  run: (ctx) => {
-    const inv = ctx.atInstancePrec((D) => new D(1).div(ctx.x));
-    return ctx.atInstancePrec(() => inv.atan());
-  },
-};
-export const compatDecimalTrigAcoth: TrigCompute = {
-  resultOwner: 'instance',
-  run: (ctx) => {
-    const inv = ctx.atInstancePrec((D) => new D(1).div(ctx.x));
-    return ctx.atInstancePrec(() => inv.atanh());
-  },
-};
-export const compatDecimalTrigAcsc: TrigCompute = {
-  resultOwner: 'instance',
-  run: (ctx) => {
-    const inv = ctx.atInstancePrec((D) => new D(1).div(ctx.x));
-    return ctx.atInstancePrec(() => inv.asin());
-  },
-};
-export const compatDecimalTrigCsc: TrigCompute = {
-  resultOwner: 'instance',
-  run: (ctx) => {
-    const s = ctx.atOperandPrec((d) => d.sin());
-    return ctx.atInstancePrec((D) => new D(1).div(s));
-  },
-};
-export const compatDecimalTrigSec: TrigCompute = {
-  resultOwner: 'instance',
-  run: (ctx) => {
-    const c = ctx.atOperandPrec((d) => d.cos());
-    return ctx.atInstancePrec((D) => new D(1).div(c));
-  },
-};
-export const compatDecimalTrigSech: TrigCompute = {
-  resultOwner: 'instance',
-  run: (ctx) => {
-    const c = ctx.atOperandPrec((d) => d.cosh());
-    return ctx.atInstancePrec((D) => new D(1).div(c));
-  },
-};
-export const compatDecimalTrigCot: TrigCompute = {
-  resultOwner: 'instance',
-  run: (ctx) => {
-    const t = ctx.atOperandPrec((d) => d.tan());
-    return ctx.atInstancePrec((D) => new D(1).div(t));
-  },
-};
-export const compatDecimalTrigCsch: TrigCompute = {
-  resultOwner: 'instance',
-  run: (ctx) => {
-    const s = ctx.atOperandPrec((d) => d.sinh());
-    return ctx.atInstancePrec((D) => new D(1).div(s));
-  },
-};
-export const compatDecimalTrigAcsch: TrigCompute = {
-  resultOwner: 'instance',
-  run: (ctx) =>
-    ctx.atInstancePrec((D) => {
-      const d = ctx.atOperandPrec((v) => v);
-      if (d.isZero()) return new D(Infinity);
-      return new D(1).div(d).asinh();
-    }),
-};

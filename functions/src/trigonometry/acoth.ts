@@ -53,8 +53,9 @@ export const createAcoth = /* #__PURE__ */ factory(
      */
     return typed(name, {
       number: function (x: number) {
-        if (x === 0) {
+        if (x === 0 && !config.predictable) {
           // acoth(0) = atanh(±∞) = ±0 + iπ/2 (C99 / cmath). `-0` keeps the signed real zero.
+          // With `predictable`, a number argument gives a number: the real formula, NaN (#1789).
           return new Complex(1 / x, 0).atanh();
         }
         if (x >= 1 || x <= -1 || config.predictable) {
