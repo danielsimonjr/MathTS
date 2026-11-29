@@ -16,6 +16,7 @@
  * `jacobiSN`/`jacobiCN`/`jacobiDN` (Phase 5 special functions, `m = k²`
  * convention, matching scipy's `ellipk`/`ellipj`).
  */
+import { NumericError } from '@danielsimonjr/mathts-core/internal';
 import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 import { Complex, isComplex } from '@danielsimonjr/mathts-core';
 import {
@@ -168,7 +169,11 @@ function arcJacSn(w: Complex, m: number): Complex {
     ks.push(next);
     niter++;
     if (niter > ARC_JAC_SN_MAX_ITER)
-      throw new Error('arcJacSn: Landen transformation did not converge');
+      throw new NumericError({
+        reason: 'convergence',
+        fn: 'ellip',
+        message: 'arcJacSn: Landen transformation did not converge',
+      });
     if (next < 1e-18) {
       ks[ks.length - 1] = 0;
       break;
@@ -191,7 +196,11 @@ function arcJacSn(w: Complex, m: number): Complex {
 function arcJacSc1(w: number, m: number): number {
   const z = arcJacSn(new Complex(0, w), m);
   if (Math.abs(z.re) > 1e-9)
-    throw new Error('ellip: elliptic filter design failed to converge (arcJacSc1)');
+    throw new NumericError({
+      reason: 'convergence',
+      fn: 'ellip',
+      message: 'ellip: elliptic filter design failed to converge (arcJacSc1)',
+    });
   return z.im;
 }
 

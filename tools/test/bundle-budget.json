@@ -198,7 +198,7 @@
       "label": "expression evaluate",
       "import": "import { evaluate } from '@danielsimonjr/mathts-expression';",
       "platform": "node",
-      "maxBytes": 286720
+      "maxBytes": 290816
     },
     {
       "label": "compat create(all)",

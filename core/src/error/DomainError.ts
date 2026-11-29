@@ -9,6 +9,8 @@ export interface DomainErrorParams {
   value?: string | number | bigint;
   /** A description of the domain, such as `x > 0`. */
   domain?: string;
+  /** The complete message. The default is the catalog text built from the other fields. */
+  message?: string;
 }
 
 /**
@@ -29,7 +31,7 @@ export class DomainError extends MathError {
   /**
    * Create a DomainError.
    *
-   * @param messageOrParams - A complete message, or the structured description from which the catalog builds the message.
+   * @param messageOrParams - A complete message, or the structured description. The catalog builds the message from the description unless it holds a `message`.
    * @param options - The error that led to this one.
    */
   constructor(messageOrParams: string | DomainErrorParams, options: { cause?: unknown } = {}) {
@@ -37,7 +39,7 @@ export class DomainError extends MathError {
     super(
       typeof messageOrParams === 'string'
         ? messageOrParams
-        : formatErrorMessage('DOMAIN_ERROR', messageOrParams),
+        : (messageOrParams.message ?? formatErrorMessage('DOMAIN_ERROR', messageOrParams)),
       { code: 'DOMAIN_ERROR', cause: options.cause }
     );
     this.name = 'DomainError';

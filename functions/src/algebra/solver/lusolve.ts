@@ -1,3 +1,4 @@
+import { NumericError } from '@danielsimonjr/mathts-core/internal';
 import {
   decompositionInputToNestedArray,
   isPackedMatrixDescriptor,
@@ -184,7 +185,11 @@ function buildLusolve(
       fac = lu(aRows);
     } catch (err) {
       if (err instanceof Error && /singular/i.test(err.message)) {
-        throw new Error(LUSOLVE_SINGULAR_MESSAGE);
+        throw new NumericError({
+          reason: 'singular',
+          fn: 'lusolve',
+          message: LUSOLVE_SINGULAR_MESSAGE,
+        });
       }
       throw err;
     }
@@ -345,14 +350,24 @@ function buildLusolve(
     if (Array.isArray(b[0])) {
       const rows = b as unknown[][];
       const rhsScale = maxAbsFinite(rows);
-      if (Number.isNaN(rhsScale)) throw new Error(LUSOLVE_SINGULAR_MESSAGE);
+      if (Number.isNaN(rhsScale))
+        throw new NumericError({
+          reason: 'singular',
+          fn: 'lusolve',
+          message: LUSOLVE_SINGULAR_MESSAGE,
+        });
       if (rhsScale === null) return null;
       return scaleRows(rows, scale);
     }
     for (let i = 0; i < b.length; i++) {
       const v = b[i];
       if (typeof v !== 'number') return null;
-      if (!Number.isFinite(v)) throw new Error(LUSOLVE_SINGULAR_MESSAGE);
+      if (!Number.isFinite(v))
+        throw new NumericError({
+          reason: 'singular',
+          fn: 'lusolve',
+          message: LUSOLVE_SINGULAR_MESSAGE,
+        });
     }
     return (b as number[]).map((v) => v / scale);
   }
@@ -370,7 +385,12 @@ function buildLusolve(
     if (scale === null) return { a: rows, b };
     if (!Number.isFinite(scale))
       throw new TypeError('lusolve: coefficient matrix must have finite entries');
-    if (scale === 0) throw new Error(LUSOLVE_SINGULAR_MESSAGE);
+    if (scale === 0)
+      throw new NumericError({
+        reason: 'singular',
+        fn: 'lusolve',
+        message: LUSOLVE_SINGULAR_MESSAGE,
+      });
     if (scale >= 1) return { a: rows, b };
     const sb = scaleRhs(b, scale);
     if (sb === null) return { a: rows, b };
@@ -382,7 +402,12 @@ function buildLusolve(
     b: unknown[][] | DenseMatrix | SparseMatrix
   ): { a: SparseMatrix; b: unknown[][] | DenseMatrix | SparseMatrix | unknown[] } {
     const values = a._values;
-    if (!values) throw new Error(LUSOLVE_SINGULAR_MESSAGE);
+    if (!values)
+      throw new NumericError({
+        reason: 'singular',
+        fn: 'lusolve',
+        message: LUSOLVE_SINGULAR_MESSAGE,
+      });
     let scale = 0;
     for (let k = 0; k < values.length; k++) {
       const v = values[k];
@@ -392,7 +417,12 @@ function buildLusolve(
       const av = Math.abs(v);
       if (av > scale) scale = av;
     }
-    if (scale === 0) throw new Error(LUSOLVE_SINGULAR_MESSAGE);
+    if (scale === 0)
+      throw new NumericError({
+        reason: 'singular',
+        fn: 'lusolve',
+        message: LUSOLVE_SINGULAR_MESSAGE,
+      });
     if (scale >= 1) return { a, b };
     const sb = scaleRhs(b, scale);
     if (sb === null) return { a, b };

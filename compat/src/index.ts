@@ -107,6 +107,11 @@ import {
   type CompatExpressionLayers,
   type WiredCompatInstance,
 } from './instance-api.js';
+import {
+  applyMathjsErrorBoundaries,
+  applySelectedBundleErrorBoundaries,
+  withMathjsErrors,
+} from './error-mapping.js';
 import { bindInstanceSerialization } from './serialization.js';
 import { wrapCompatUnitSources } from './mathjs-unit.js';
 import { withMathjsComplexBinary } from './mathjs-complex.js';
@@ -469,9 +474,11 @@ const compatArgDefault = createCompatArg(
   withBigNumberPrecision,
   () => Math.PI
 );
-const compatExpm = createCompatExpm(
-  mathFunctions.expm as (...args: unknown[]) => unknown,
-  mathFunctions.matrix as (...args: unknown[]) => unknown
+const compatExpm = withMathjsErrors(
+  createCompatExpm(
+    mathFunctions.expm as (...args: unknown[]) => unknown,
+    mathFunctions.matrix as (...args: unknown[]) => unknown
+  )
 );
 const compatMad = createCompatMad({
   subtract: shims.subtract as (...args: unknown[]) => unknown,
@@ -758,7 +765,10 @@ export function create(
     Object.getOwnPropertyDescriptor(factories, fullFactoryBundle)?.value === true;
   if (!canonical) {
     const selected = mathFunctions.factory_compatBridge.tryCreateFactoryBundle(factories, config);
-    if (selected !== undefined) return selected as MathInstance;
+    if (selected !== undefined) {
+      applySelectedBundleErrorBoundaries(selected as Record<string, unknown>);
+      return selected as MathInstance;
+    }
     const explicitConfig = arguments.length >= 2;
     const rejectNonFactoryImports =
       (explicitConfig || Array.isArray(factories)) && !isCompatMathInstance(factories);
@@ -1780,6 +1790,9 @@ export function create(
     usesOverlay
   );
   if (localUnits) flat.Unit = localUnits.Unit;
+  // #1799: the functions that can reach a native ParseError, NumericError or
+  // DomainError throw the mathjs error instead.
+  const errorBoundaryNames = applyMathjsErrorBoundaries(flat);
   const flatKeys = Object.keys(flat).filter(
     (key) => !(INTERNAL_NAMES.has(key) && Object.is(flat[key], functionsNamespace[key]))
   );
@@ -1803,6 +1816,11 @@ export function create(
       continue;
     }
     expressionConstants[name] = () => instance[name];
+  }
+  for (const name of errorBoundaryNames) {
+    if (!(TRANSFORM_KEYS as readonly string[]).includes(name)) {
+      expressionConstants[name] ??= () => instance[name];
+    }
   }
   if (originalSurface.add === mathFunctions.add) expressionConstants.add = () => instance.add;
   if (originalSurface.multiply === mathFunctions.multiply) {
@@ -2118,6 +2136,10 @@ export * from './named-physical-constants.generated.js';
 // Mathematical functions shared with the functions package: one name per line, in
 // sorted order, in function-reexports.ts so parallel additions don't conflict.
 export * from './function-reexports.js';
+
+// #1799: the named functions that can reach a native ParseError, NumericError
+// or DomainError, wrapped so that they throw the mathjs error.
+export * from './error-boundary-exports.js';
 
 // G02 (#1550, #1583, #1588): the named mathjs-shaped adapters shadow the native
 // re-exports above (an explicit export wins over a star export).

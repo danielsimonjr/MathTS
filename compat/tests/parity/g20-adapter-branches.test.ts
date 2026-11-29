@@ -10,7 +10,7 @@ import {
   assertValidCreateFactories,
   isCompatFactory,
 } from '../../src/create-factory-validation.js';
-import { wrapFactoryMathjsErrors, type CompatFactory } from '../../src/factory-mathjs-errors.js';
+import { wrapFactoryMathjsErrors, type CompatFactory } from '../../src/error-mapping.js';
 import { MathError } from '@danielsimonjr/mathts-core/internal';
 
 /**

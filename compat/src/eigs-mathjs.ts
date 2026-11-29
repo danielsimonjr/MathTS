@@ -6,6 +6,7 @@
  * `compat/src/mathjs-eigs/` so the critical functions library is not the
  * home of mathjs quirks (precision collapse, non-unit vectors, value order).
  */
+import { withMathjsErrors } from './error-mapping.js';
 import * as mathFunctions from '@danielsimonjr/mathts-functions';
 import { createEigs } from './mathjs-eigs/eigs.js';
 
@@ -16,4 +17,6 @@ const scope: Record<string, unknown> = {
   typed: mathFunctions.factory_compatBridge.createCompatTyped(),
 };
 
-export const compatMathjsEigs = createEigs(scope) as (...args: unknown[]) => unknown;
+export const compatMathjsEigs = withMathjsErrors(
+  createEigs(scope) as (...args: unknown[]) => unknown
+);

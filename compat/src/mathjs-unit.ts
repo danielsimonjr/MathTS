@@ -11,6 +11,7 @@
  * Never assign onto `factory_compatBridge.constructors.Unit`.
  */
 
+import { toMathjsError } from './error-mapping.js';
 import { Complex } from '@danielsimonjr/mathts-core';
 import {
   MATHJS_PREFIX_GROUPS,
@@ -165,16 +166,6 @@ type LocalUnitSources = {
   update: (current: unknown, previous: unknown) => void;
 };
 
-/** Parse failures that native `core` raises as its own classes; mathjs 15.3.0 throws `SyntaxError`. */
-const NATIVE_PARSE_ERROR_NAMES = new Set(['UnitParseError', 'AmbiguousUnitError']);
-
-function toMathjsSyntaxError(error: unknown): unknown {
-  if (error instanceof Error && NATIVE_PARSE_ERROR_NAMES.has(error.name)) {
-    return new SyntaxError(error.message);
-  }
-  return error;
-}
-
 /** The part of an instance unit class that builds a unit with a non-finite magnitude. */
 type NonFiniteUnitClass = new (
   value: null,
@@ -273,7 +264,7 @@ export function wrapCompatUnitSources<T extends LocalUnitSources>(
       }
       return unit(...args);
     } catch (error) {
-      throw toMathjsSyntaxError(error);
+      throw toMathjsError(error);
     }
   };
   const isProtectedUnitName = (name: string): boolean =>

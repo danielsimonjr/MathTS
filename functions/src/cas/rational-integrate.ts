@@ -14,6 +14,7 @@
  * fractions, and per-factor closed-form integration on top of this module.
  */
 
+import { NumericError } from '@danielsimonjr/mathts-core/internal';
 import {
   polyFromExpression,
   polyToDenseCoefficients,
@@ -440,7 +441,11 @@ function solveLinearSystemRat(matrix: readonly Rat[][], rhs: readonly Rat[]): Ra
       }
     }
     if (pivotRow === -1) {
-      throw new Error('partialFractions: singular partial-fraction linear system');
+      throw new NumericError({
+        reason: 'singular',
+        fn: 'partialFractions',
+        message: 'partialFractions: singular partial-fraction linear system',
+      });
     }
     if (pivotRow !== col) {
       const tmp = rows[col];

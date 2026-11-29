@@ -196,6 +196,23 @@ one JSON file per issue group (`known-gaps/index.ts` merges them) for the same
 reason: append gap labels only to the issue's own file. The surface is pinned by
 `tools/test/export-lock.json`, the packed-consumer checks and the parity harness.
 
+**Error mapping lives in one module (#1799).** The native packages throw the
+canonical classes of `core/src/error/` (`ParseError` from the expression parser,
+`NumericError` for a singular matrix or no convergence, `DomainError`); mathjs
+15.3.0 throws a plain `SyntaxError` (with `char`) or `Error` with the same
+message. `compat/src/error-mapping.ts` is the only place that makes that
+translation (`toMathjsError`, keyed by the error `code`; a new `ErrorCode` does
+not compile until it has an entry there). It is applied in three places:
+`runBound` and the `parse` proxy of `instance-api.ts` (every expression entry
+point of an instance), `applyMathjsErrorBoundaries` in `create` (the instance
+functions named in `MATHJS_ERROR_BOUNDARY_NAMES`), and
+`error-boundary-exports.ts` plus the `withMathjsErrors(...)` calls at the named
+adapters (the named exports). When a native function that mathjs also has starts
+to throw a framework class, add its name to `MATHJS_ERROR_BOUNDARY_NAMES`, move
+its named export to `error-boundary-exports.ts`, and add an oracle row to
+`compat/tests/error-mapping-1799.test.ts`. Do not put a mathjs class or text in
+`core`, and do not translate an error anywhere else in compat.
+
 ### Workbook Runtime
 
 Headless runtime for YAML notebooks (`.mtsw` files). Code/test cells evaluate

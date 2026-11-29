@@ -8,6 +8,7 @@
  * `noncentralChi2PDF` (`typed/distributions.ts`). No distribution math is
  * duplicated: only the mixture weighting is new.
  */
+import { prefixedDomainError } from '../utils/domain-error.js';
 import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 import { chiSquaredCDF, chiSquaredSF, fCDF } from '../distribution-functions.js';
 import { chiSquaredDist, normalDist } from '../typed/dist-objects.js';
@@ -46,8 +47,8 @@ function poissonMixture(nc: number, term: (j: number) => number): number {
  * noncentralChi2CDF(10, 3, 2); // ~0.89856 (scipy ncx2.cdf)
  */
 export function noncentralChi2CDF(x: number, df: number, nc: number): number {
-  if (df <= 0) throw new Error('noncentralChi2CDF: df must be positive');
-  if (nc < 0) throw new Error('noncentralChi2CDF: nc must be non-negative');
+  if (df <= 0) throw prefixedDomainError('noncentralChi2CDF', 'df must be positive');
+  if (nc < 0) throw prefixedDomainError('noncentralChi2CDF', 'nc must be non-negative');
   if (x <= 0) return 0;
 
   return poissonMixture(nc, (j) => chiSquaredCDF(x, df + 2 * j));
@@ -65,8 +66,9 @@ export function noncentralChi2CDF(x: number, df: number, nc: number): number {
  * noncentralFCDF(2, 3, 10, 4); // ~0.46636 (scipy ncf.cdf)
  */
 export function noncentralFCDF(x: number, dfn: number, dfd: number, nc: number): number {
-  if (dfn <= 0 || dfd <= 0) throw new Error('noncentralFCDF: dfn and dfd must be positive');
-  if (nc < 0) throw new Error('noncentralFCDF: nc must be non-negative');
+  if (dfn <= 0 || dfd <= 0)
+    throw prefixedDomainError('noncentralFCDF', 'dfn and dfd must be positive');
+  if (nc < 0) throw prefixedDomainError('noncentralFCDF', 'nc must be non-negative');
   if (x <= 0) return 0;
 
   return poissonMixture(nc, (j) => {
@@ -90,7 +92,7 @@ export function noncentralFCDF(x: number, dfn: number, dfd: number, nc: number):
  * noncentralTCDF(1.5, 10, 2); // ~0.30479 (scipy nct.cdf)
  */
 export function noncentralTCDF(t: number, df: number, nc: number): number {
-  if (df <= 0) throw new Error('noncentralTCDF: df must be positive');
+  if (df <= 0) throw prefixedDomainError('noncentralTCDF', 'df must be positive');
 
   const chi2 = chiSquaredDist(df);
   const std = normalDist();
@@ -197,7 +199,7 @@ export function circstd(angles: readonly number[], opts: CircularOptions = {}): 
  * vonMisesPDF(0, 0, 2); // ~0.51589 (scipy vonmises.pdf(0, 2))
  */
 export function vonMisesPDF(theta: number, mu: number, kappa: number): number {
-  if (kappa < 0) throw new Error('vonMisesPDF: kappa must be non-negative');
+  if (kappa < 0) throw prefixedDomainError('vonMisesPDF', 'kappa must be non-negative');
   return Math.exp(kappa * Math.cos(theta - mu)) / (TWO_PI * besselIScalar(0, kappa));
 }
 

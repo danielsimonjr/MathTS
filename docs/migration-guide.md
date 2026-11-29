@@ -509,11 +509,68 @@ formatErrorMessage('ARGUMENTS_COUNT', { fn: 'add', count: 1, min: 2 });
   and the data fields in a program; do not match on the message.
 - **`ArgumentsError` moved to core.** `@danielsimonjr/mathts-functions` still exports it,
   as a re-export of the core class.
-- **`DomainError`, `NumericError` and `ParseError` are new, and no existing call site
-  throws them yet.** The functions keep the error classes and messages that they had
-  (the mathjs parity tests compare them), and the expression parser still throws a plain
-  `SyntaxError`. `ParseError.from(syntaxError, expression)` wraps such an error and adds
-  `offset`, `line` and `column`.
+- **The native packages throw `ParseError`, `NumericError` and `DomainError` (breaking).**
+  The message text of every site is the same as before; the class, the `name` and the own
+  properties changed.
+
+  | Failure                          | Before                 | Now                                           | Thrown by                                                                                                                                                                                                                    |
+  | -------------------------------- | ---------------------- | --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+  | Syntax error in an expression    | `SyntaxError` + `char` | `ParseError` (`PARSE_ERROR`), a `SyntaxError` | `parse`, `evaluate`, `compileExpr`, `parser().evaluate`, and the functions that take an expression string (`simplify`, `derivative`, `rationalize`, `resolve`, ...)                                                          |
+  | Singular matrix                  | `Error`                | `NumericError` (`SINGULAR_MATRIX`)            | `inv`, `lsolve`, `usolve`, `lusolve`, `slu`, `linsolve`, `matrixPower`, `ols`, `ldl`, `katzCentrality`, `lfilterZi`, `fsolve` (singular Jacobian), and `lu` of `@danielsimonjr/mathts-matrix`                                |
+  | Iteration that does not converge | `Error`                | `NumericError` (`NO_CONVERGENCE`)             | `sqrtm`, `eigs`, `gamma` (BigNumber), `remez`, `ellip`, `fsolve`, `newton`, `secant`, `ridders`, `fixedPoint`, the symmetric tridiagonal eigen solvers; `GL4ConvergenceError` is now a `NumericError` subclass (same `name`) |
+  | Internal overflow                | `Error`                | `NumericError` (`NUMERIC_OVERFLOW`)           | `matrixLogm`                                                                                                                                                                                                                 |
+  | Argument outside the domain      | `Error`                | `DomainError` (`DOMAIN_ERROR`)                | `factorial` of a negative value; the parameter checks of the distribution objects (`normalDist`, `betaDist`, ...), of the noncentral CDFs and `vonMisesPDF`, and of `lerchPhi`, `coulombF`, `coulombG`, `jacobiElliptic`     |
+
+  ```typescript
+  import { isMathError, NumericError, ParseError } from '@danielsimonjr/mathts-core';
+  import { evaluate, inv } from '@danielsimonjr/mathts-functions';
+
+  try {
+    inv([
+      [1, 2],
+      [2, 4],
+    ]);
+  } catch (error) {
+    if (isMathError(error) && error.code === 'SINGULAR_MATRIX') {
+      error.message; // 'Cannot calculate inverse, determinant is zero' (unchanged)
+      (error as NumericError).fn; // 'inv'
+    }
+  }
+  try {
+    evaluate('x = 1\ny = (2');
+  } catch (error) {
+    if (error instanceof ParseError) {
+      error.char; // 13, as before
+      [error.line, error.column]; // [2, 7]
+    }
+  }
+  ```
+
+  What to change in a caller:
+  - `error instanceof SyntaxError` and `error.char` still hold for a syntax error.
+    `error.name === 'SyntaxError'`, `error.constructor === SyntaxError` and
+    `Object.keys(error)` do not: the name is `'ParseError'` and the error has `offset`,
+    `line`, `column` and `expression` as well.
+  - `error instanceof Error` still holds for the numeric and the domain errors.
+    `error.constructor === Error` and `error.name === 'Error'` do not. Test
+    `isMathError(error) && error.code === '...'`.
+  - A site that threw a `RangeError` or a `TypeError` keeps that class (for example the
+    `RangeError` of `eigs` for a non-finite entry, and of the signal and statistics
+    parameter checks). They have no code yet.
+  - `new NumericError({ reason, fn, message })` and `new DomainError({ fn, value, domain,
+message })` take an optional `message`: the error keeps that text and still carries the
+    structured fields and the code.
+
+- **`@danielsimonjr/mathts-compat` still throws the mathjs errors.** Its module
+  `error-mapping.ts` turns a `ParseError` into a plain `SyntaxError` with `char`, and a
+  `NumericError`, a `DomainError` or a `MathError` into a plain `Error`, with the same
+  message and no other own property. It does so in `evaluate`, `compile`, `parse`,
+  `parser`, the chain, and the functions that can reach one of the native sites above
+  (`MATHJS_ERROR_BOUNDARY_NAMES`). So `error.name`, `error.constructor` and
+  `Object.keys(error)` of an error from compat are those of mathjs 15.3.0, also when the
+  same process uses the native packages. `compat.ArgumentsError`, `compat.DimensionError`
+  and `compat.IndexError` are the core classes (behind a guard that throws when the
+  constructor is called without `new`, as mathjs does).
 - **`MathjsError` is removed.** The base class is `MathError`
   (`core/src/error/MathError.ts`), on the package root and on
   `@danielsimonjr/mathts-core/internal`. No alias remains (#1800): import `MathError`. The

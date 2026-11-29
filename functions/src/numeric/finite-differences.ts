@@ -1,3 +1,4 @@
+import { NumericError } from '@danielsimonjr/mathts-core/internal';
 /**
  * Finite-difference weights and two scalar fixed-point / bracketing solvers.
  *
@@ -129,7 +130,11 @@ export function ridders(
       fl = fnew;
     }
   }
-  throw new Error('ridders: did not converge within maxIter');
+  throw new NumericError({
+    reason: 'convergence',
+    fn: 'ridders',
+    message: 'ridders: did not converge within maxIter',
+  });
 }
 
 /**
@@ -165,5 +170,9 @@ export function fixedPoint(
     if (Math.abs(next - x) <= tol * Math.max(1, Math.abs(next))) return next;
     x = next;
   }
-  throw new Error('fixedPoint: did not converge within maxIter');
+  throw new NumericError({
+    reason: 'convergence',
+    fn: 'fixedPoint',
+    message: 'fixedPoint: did not converge within maxIter',
+  });
 }
