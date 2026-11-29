@@ -806,14 +806,41 @@ export class Complex implements IComplex {
   }
 
   /**
-   * Arc tangent: atan(z) = (i/2)·ln((i + z)/(i - z))
+   * Arc tangent: atan(z) = (i/2)·ln((i + z)/(i - z)), evaluated by parts:
+   *
+   *   Re = ½·atan2(2a, (1 − b)(1 + b) − a²)
+   *   Im = ¼·ln((a² + (1 + b)²) / (a² + (1 − b)²))
+   *
+   * The quotient form is 2i/0 at the pole z = i and 0/2i at z = −i (it gave
+   * NaN there), and once `1 + b` rounds to `b` its imaginary part cancels to a
+   * zero of either sign, so the result landed on the wrong side of ±π/2
+   * (`atan(1 + 1e17i)` and `atan(+0 + 2i)` were −π/2). The parts have neither
+   * defect and give the C99 `catan` values:
+   *
+   *  - `atan(±0 ± i) = ±0 ± i∞` at the poles;
+   *  - on the cuts (`a = ±0`, |b| > 1) the sign of the real zero selects the
+   *    side: `atan(+0 + 2i) = +π/2 + i·0.549…`, `atan(−0 + 2i) = −π/2 + …`;
+   *  - above 1e150 the squares overflow, and `atan(z) = ±π/2 − 1/z` holds to
+   *    the last bit (`atan(∞) = π/2`).
    */
   atan(): Complex {
-    const i = new Complex(0, 1);
-    const iHalf = new Complex(0, 0.5);
-    const num = i.add(this);
-    const denom = i.subtract(this);
-    return num.divide(denom).log().multiply(iHalf);
+    const a = this.re;
+    const b = this.im;
+    if (Number.isNaN(a) || Number.isNaN(b)) return new Complex(NaN, NaN);
+    const below = b < 0 || Object.is(b, -0);
+    if (Math.abs(a) > 1e150 || Math.abs(b) > 1e150) {
+      // −1/z = (−a + ib) / |z|², divided twice by |z| so that |z|² does not overflow.
+      const h = Math.hypot(a, b);
+      const side = a < 0 || Object.is(a, -0) ? -Math.PI / 2 : Math.PI / 2;
+      if (h === Infinity) return new Complex(side, below ? -0 : 0);
+      return new Complex(side - a / h / h, b / h / h);
+    }
+    // Im is odd in b. With y = |b| the ratio is 1 + 4y / (a² + (1 − y)²) ≥ 1, so
+    // log1p has no cancellation near z = −i and keeps every digit near b = 0.
+    const y = Math.abs(b);
+    const re = 0.5 * Math.atan2(2 * a, (1 - y) * (1 + y) - a * a);
+    const im = 0.25 * Math.log1p((4 * y) / (a * a + (1 - y) * (1 - y)));
+    return new Complex(re, below ? -im : im);
   }
 
   /** Arc cotangent, with real arguments in the interval [0, π]. */
@@ -877,10 +904,12 @@ export class Complex implements IComplex {
    *
    * Infinite arguments follow C99 / `cmath`: `atanh(±∞) = ±0 + iπ/2`.
    * The unscaled divide overflows to `NaN` for a non-finite real input.
+   * At the poles `±1` the quotient is x/0 or 0/x: `atanh(±1 ± 0i) = ±∞ ± 0i`.
    */
   atanh(): Complex {
     const a = this.re;
     const b = this.im;
+    if (b === 0 && (a === 1 || a === -1)) return new Complex(a * Infinity, b);
     if (a === Infinity || a === -Infinity || b === Infinity || b === -Infinity) {
       if (Number.isNaN(a) || Number.isNaN(b)) return new Complex(NaN, NaN);
       if (b === Infinity || b === -Infinity) {
