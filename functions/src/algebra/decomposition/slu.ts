@@ -1,3 +1,4 @@
+import { NumericError } from '@danielsimonjr/mathts-core/internal';
 import { isInteger } from '../../utils/number.js';
 import { factory } from '../../utils/factory.js';
 import { createCsSqr } from '../sparse/csSqr.js';
@@ -209,7 +210,11 @@ export const createSlu = /* #__PURE__ */ factory(
 
         // csLu returns null when a column has no usable pivot: the matrix is singular.
         if (!f) {
-          throw new Error('Linear system cannot be solved since matrix is singular');
+          throw new NumericError({
+            reason: 'singular',
+            fn: 'slu',
+            message: 'Linear system cannot be solved since matrix is singular',
+          });
         }
 
         return result(f.L, f.U, f.pinv, s.q);

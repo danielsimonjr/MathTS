@@ -1,0 +1,339 @@
+/**
+ * The one place where compat turns an error of the MathTS error framework
+ * (#1799) into the error that mathjs 15.3.0 throws for the same failure.
+ *
+ * The native packages throw the canonical classes of
+ * `@danielsimonjr/mathts-core`: a `ParseError` for a syntax error, a
+ * `NumericError` for a singular matrix or an iteration that does not converge,
+ * a `DomainError` for an argument outside the domain, a `UnitParseError` for a
+ * bad unit string. mathjs 15.3.0 throws a plain `SyntaxError` or `Error` with
+ * the same message and, for a syntax error of the expression parser, the
+ * `char` property. {@link toMathjsError} makes that translation, keyed by the
+ * error `code`; {@link withMathjsErrors} applies it to a function, and
+ * {@link applyMathjsErrorBoundaries} to the functions of a surface that can
+ * reach a native throw site of one of those classes.
+ *
+ * The message is never rewritten here: the native text already equals the
+ * mathjs text. The adapters of `mathjs-parity-errors.ts` and
+ * `mathjs-parity-g02.ts` are a different thing: they depend on the arguments of
+ * one function and rewrite a message.
+ */
+import { AmbiguousUnitError, UnitParseError } from '@danielsimonjr/mathts-core';
+import {
+  DomainError,
+  MathError,
+  NumericError,
+  ParseError,
+  isMathError,
+  type ErrorCode,
+} from '@danielsimonjr/mathts-core/internal';
+
+/** What mathjs 15.3.0 throws for an error of a given code. */
+type MathjsShape =
+  /** A plain `SyntaxError`, with `char` when the native error has it. */
+  | 'SyntaxError'
+  /** A plain `Error`. */
+  | 'Error'
+  /** The native class is the mathjs class; the error passes unchanged. */
+  | 'same';
+
+/**
+ * The mathjs shape of every catalog code. A new code does not compile until it
+ * has an entry here.
+ */
+const MATHJS_SHAPE_BY_CODE: Readonly<Record<ErrorCode, MathjsShape>> = {
+  MATH_ERROR: 'Error',
+  FACTORY_MISSING_DEPENDENCIES: 'Error',
+  ARGUMENTS_COUNT: 'same',
+  DIMENSION_MISMATCH: 'same',
+  INDEX_OUT_OF_RANGE: 'same',
+  DOMAIN_ERROR: 'Error',
+  NUMERIC_ERROR: 'Error',
+  SINGULAR_MATRIX: 'Error',
+  NO_CONVERGENCE: 'Error',
+  NUMERIC_OVERFLOW: 'Error',
+  PRECISION_LOSS: 'Error',
+  PARSE_ERROR: 'SyntaxError',
+  UNIT_PARSE: 'SyntaxError',
+  // mathjs has no error class for an ambiguous unit or a unit dimension
+  // mismatch of its own: the first is a parse failure, the second passes.
+  UNIT_AMBIGUOUS: 'SyntaxError',
+  UNIT_DIMENSION_MISMATCH: 'same',
+};
+
+/**
+ * The canonical classes that are translated. A subclass that a native package
+ * defines for a function mathjs does not have (`GL4ConvergenceError`) is not
+ * in the set and passes unchanged.
+ */
+const TRANSLATED_PROTOTYPES: ReadonlySet<object> = new Set<object>([
+  MathError.prototype,
+  DomainError.prototype,
+  NumericError.prototype,
+  ParseError.prototype,
+  UnitParseError.prototype,
+  AmbiguousUnitError.prototype,
+]);
+
+/**
+ * The own fields that the framework classes add to an error. They do not exist
+ * on a mathjs error, so the translation drops them; any other own enumerable
+ * property (the `values` and `vectors` of the eigs convergence error) is data
+ * of the failure and is copied.
+ */
+const FRAMEWORK_FIELDS: ReadonlySet<string> = new Set([
+  'name',
+  'code',
+  'details',
+  'isMathError',
+  'cause',
+  'reason',
+  'fn',
+  'iterations',
+  'value',
+  'domain',
+  'offset',
+  'char',
+  'line',
+  'column',
+  'expression',
+  'token',
+  'readings',
+  'hint',
+]);
+
+/** `Error.captureStackTrace` of V8, absent on other engines. */
+const captureStackTrace = (
+  Error as unknown as {
+    captureStackTrace?: (target: object, constructorOpt?: object) => void;
+  }
+).captureStackTrace;
+
+/**
+ * Translate an error of the MathTS error framework into the error that mathjs
+ * 15.3.0 throws: the same message in a plain `SyntaxError` or `Error`, with the
+ * `char` of a syntax error and without the framework fields. Any other value,
+ * and an error whose native class already is the mathjs class
+ * (`ArgumentsError`, `DimensionError`, `IndexError`), is returned unchanged.
+ *
+ * @param error - The value that was thrown.
+ * @returns The value to throw from compat.
+ */
+export function toMathjsError(error: unknown): unknown {
+  if (!isMathError(error)) return error;
+  if (!TRANSLATED_PROTOTYPES.has(Object.getPrototypeOf(error) as object)) return error;
+  const shape = MATHJS_SHAPE_BY_CODE[error.code];
+  if (shape === 'same') return error;
+
+  const translated =
+    shape === 'SyntaxError' ? new SyntaxError(error.message) : new Error(error.message);
+  const data: Record<string, unknown> = {};
+  if (error instanceof ParseError && error.char !== undefined) data.char = error.char;
+  for (const [key, value] of Object.entries(error)) {
+    if (!FRAMEWORK_FIELDS.has(key)) data[key] = value;
+  }
+  Object.assign(translated, data);
+  if (captureStackTrace) captureStackTrace(translated, toMathjsError);
+  return translated;
+}
+
+/**
+ * Run a function and translate what it throws with {@link toMathjsError}.
+ *
+ * @param run - The function to run.
+ * @returns The result of `run`.
+ */
+export function runWithMathjsErrors<T>(run: () => T): T {
+  try {
+    return run();
+  } catch (error) {
+    throw toMathjsError(error);
+  }
+}
+
+/** The functions that {@link withMathjsErrors} has made, so that none is wrapped twice. */
+const wrappedFunctions = new WeakSet<object>();
+
+/**
+ * Wrap a function so that the errors it throws are the mathjs errors. The
+ * wrapper keeps the `this` value and every own property of the function (its
+ * name, its length, the signatures of a typed function, statics such as
+ * `simplify.rules`), so it can replace the function on a surface.
+ *
+ * @param fn - The function to wrap.
+ * @returns The wrapper, or `fn` itself when it already is one.
+ */
+export function withMathjsErrors<F extends (...args: never[]) => unknown>(fn: F): F {
+  if (wrappedFunctions.has(fn)) return fn;
+  const inner = fn as unknown as (this: unknown, ...args: unknown[]) => unknown;
+  // A method has no `prototype` property, as an arrow function, and has `this`.
+  const { wrapped } = {
+    wrapped(this: unknown, ...args: unknown[]): unknown {
+      try {
+        return inner.apply(this, args);
+      } catch (error) {
+        throw toMathjsError(error);
+      }
+    },
+  };
+  for (const key of Reflect.ownKeys(fn)) {
+    if (key === 'prototype') continue;
+    const descriptor = Object.getOwnPropertyDescriptor(fn, key);
+    if (descriptor) Object.defineProperty(wrapped, key, descriptor);
+  }
+  wrappedFunctions.add(wrapped);
+  return wrapped as unknown as F;
+}
+
+/**
+ * The functions of the mathjs surface whose native implementation can reach a
+ * throw site of a translated class: they parse an expression string
+ * (`ParseError`), solve or invert a matrix (`NumericError`), or have a
+ * restricted domain (`DomainError`). `evaluate`, `compile`, `parse` and
+ * `parser` are not in the list: `instance-api.ts` binds them per instance and
+ * translates there.
+ */
+export const MATHJS_ERROR_BOUNDARY_NAMES: readonly string[] = [
+  // Expression strings.
+  'derivative',
+  'leafCount',
+  'rationalize',
+  'resolve',
+  'simplify',
+  'simplifyConstant',
+  'simplifyCore',
+  'symbolicEqual',
+  // Singular matrices and iterations that do not converge.
+  'divide',
+  'eigs',
+  'expm',
+  'inv',
+  'lsolve',
+  'lsolveAll',
+  'lusolve',
+  'lyap',
+  'pinv',
+  'pow',
+  'schur',
+  'slu',
+  'sqrtm',
+  'sylvester',
+  'usolve',
+  'usolveAll',
+  // Restricted domains.
+  'combinations',
+  'factorial',
+  'gamma',
+  'lgamma',
+  'multinomial',
+  'permutations',
+];
+
+/**
+ * Replace each boundary function of a surface by its {@link withMathjsErrors}
+ * wrapper.
+ *
+ * @param surface - The surface to change in place.
+ * @returns The names that were wrapped.
+ */
+export function applyMathjsErrorBoundaries(surface: Record<string, unknown>): string[] {
+  const applied: string[] = [];
+  for (const name of MATHJS_ERROR_BOUNDARY_NAMES) {
+    const value = surface[name];
+    if (typeof value !== 'function') continue;
+    surface[name] = withMathjsErrors(value as (...args: never[]) => unknown);
+    applied.push(name);
+  }
+  return applied;
+}
+
+/** The expression entry points: they parse a string, and what they return evaluates. */
+const EXPRESSION_ENTRY_NAMES: readonly string[] = ['compile', 'evaluate', 'parse', 'parser'];
+
+/**
+ * Wrap the `evaluate` and `compile` methods of what an expression entry point
+ * returned (a compiled expression, a parser, a node, or an array of them), so
+ * that a later evaluation throws the mathjs error too. An own method keeps its
+ * property attributes; an inherited one gets a non-enumerable own wrapper, so
+ * the keys of the object do not change.
+ *
+ * @param value - The returned value.
+ * @returns The same value.
+ */
+function wrapExpressionResult<T>(value: T): T {
+  if (Array.isArray(value)) {
+    for (const entry of value) wrapExpressionResult(entry as unknown);
+    return value;
+  }
+  if (value === null || typeof value !== 'object') return value;
+  const target = value as Record<string, unknown>;
+  for (const method of ['evaluate', 'compile'] as const) {
+    const current = target[method];
+    if (typeof current !== 'function' || wrappedFunctions.has(current)) continue;
+    const inner = current as (this: unknown, ...args: unknown[]) => unknown;
+    const wrapped = withMathjsErrors(
+      method === 'compile'
+        ? function (this: unknown, ...args: unknown[]): unknown {
+            return wrapExpressionResult(inner.apply(this, args));
+          }
+        : inner
+    );
+    const own = Object.getOwnPropertyDescriptor(target, method);
+    if (own && !own.configurable) continue;
+    Object.defineProperty(target, method, {
+      value: wrapped,
+      writable: true,
+      configurable: true,
+      enumerable: own?.enumerable ?? false,
+    });
+  }
+  return value;
+}
+
+/**
+ * Apply the error boundaries to an instance that the native factory loader
+ * built from a selection of factories (`create({ parseDependencies })`). Its
+ * functions do not pass through `create`, so the boundary functions and the
+ * expression entry points are wrapped here, with what the entry points return.
+ *
+ * @param surface - The instance to change in place.
+ */
+export function applySelectedBundleErrorBoundaries(surface: Record<string, unknown>): void {
+  applyMathjsErrorBoundaries(surface);
+  for (const name of EXPRESSION_ENTRY_NAMES) {
+    const entry = surface[name];
+    if (typeof entry !== 'function' || wrappedFunctions.has(entry)) continue;
+    const inner = entry as (this: unknown, ...args: unknown[]) => unknown;
+    const wrapped = withMathjsErrors(function (this: unknown, ...args: unknown[]): unknown {
+      return wrapExpressionResult(inner.apply(this, args));
+    });
+    for (const key of Reflect.ownKeys(inner)) {
+      if (key === 'prototype') continue;
+      const descriptor = Object.getOwnPropertyDescriptor(inner, key);
+      if (descriptor) Object.defineProperty(wrapped, key, descriptor);
+    }
+    surface[name] = wrapped;
+  }
+}
+
+/** mathjs factory function plus `isFactory`, `fn`, and `dependencies` metadata. */
+export type CompatFactory = ((scope: Record<string, unknown>) => unknown) & {
+  isFactory: true;
+  fn: string;
+  dependencies: string[];
+};
+
+/** mathjs 15.3.0 throws plain `Error` for missing factory dependencies (#1575 G20 D5). */
+export function wrapFactoryMathjsErrors(factory: CompatFactory): CompatFactory {
+  const wrapped = (scope: Record<string, unknown>): unknown =>
+    runWithMathjsErrors(() => factory(scope));
+  Object.assign(wrapped, factory);
+  return wrapped as CompatFactory;
+}
+
+/** Wrap `math.factory` so instantiated factories match mathjs error types. */
+export function wrapFactoryCreator(
+  create: (...args: unknown[]) => CompatFactory
+): (...args: unknown[]) => CompatFactory {
+  return (...args: unknown[]) => wrapFactoryMathjsErrors(create(...args));
+}

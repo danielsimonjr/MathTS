@@ -12,6 +12,7 @@
  * @packageDocumentation
  */
 
+import { NumericError } from '@danielsimonjr/mathts-core/internal';
 import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 import {
   eig,
@@ -498,7 +499,12 @@ function matrixInverse(A: number[][]): number[][] {
         maxRow = row;
       }
     }
-    if (maxVal < 1e-15) throw new Error('matrixPower: singular matrix cannot be inverted');
+    if (maxVal < 1e-15)
+      throw new NumericError({
+        reason: 'singular',
+        fn: 'matrixPower',
+        message: 'matrixPower: singular matrix cannot be inverted',
+      });
     if (maxRow !== col) [M[col], M[maxRow]] = [M[maxRow], M[col]];
 
     const scale = M[col][col];

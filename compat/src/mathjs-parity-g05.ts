@@ -19,6 +19,7 @@
  *   whose initial step is `(tEnd - tStart) / 1`.
  */
 
+import { withMathjsErrors } from './error-mapping.js';
 import * as mathFunctions from '@danielsimonjr/mathts-functions';
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
 import { typeOf as compatTypeOf } from '@danielsimonjr/mathts-core/internal';
@@ -371,7 +372,10 @@ function needsNativePath(x: unknown): boolean {
 }
 
 /** Schur decomposition with the mathjs 15.3.0 QR iteration (#1553, #1584). */
-export const compatMathjsSchur: G05Fn = function schur(this: unknown, X?: unknown): unknown {
+export const compatMathjsSchur: G05Fn = withMathjsErrors(function schur(
+  this: unknown,
+  X?: unknown
+): unknown {
   if (arguments.length === 0) {
     throw new TypeError(
       'Too few arguments in function schur (expected: Array or Matrix, index: 0)'
@@ -402,16 +406,16 @@ export const compatMathjsSchur: G05Fn = function schur(this: unknown, X?: unknow
   }
   const r = schurArrays(rawData(X));
   return { U: mathFunctions.matrix(r.U), T: mathFunctions.matrix(r.T) };
-};
+});
 
 /** `sylvester` factory wired to the compat schur (mathjs QR iteration). */
-export const compatMathjsSylvester: G05Fn = function sylvester(
+export const compatMathjsSylvester: G05Fn = withMathjsErrors(function sylvester(
   this: unknown,
   ...args: unknown[]
 ): unknown {
   if (args.some(needsNativePath)) return mathFunctions.sylvester(...args);
   return compatSylvesterCore(...args);
-};
+});
 
 const compatSylvesterCore: G05Fn = createSylvester({
   typed: compatTyped,
@@ -432,10 +436,13 @@ const compatSylvesterCore: G05Fn = createSylvester({
 } as unknown as Parameters<typeof createSylvester>[0]) as G05Fn;
 
 /** `lyap` factory wired to the compat sylvester. */
-export const compatMathjsLyap: G05Fn = function lyap(this: unknown, ...args: unknown[]): unknown {
+export const compatMathjsLyap: G05Fn = withMathjsErrors(function lyap(
+  this: unknown,
+  ...args: unknown[]
+): unknown {
   if (args.some(needsNativePath)) return mathFunctions.lyap(...args);
   return compatLyapCore(...args);
-};
+});
 
 const compatLyapCore: G05Fn = createLyap({
   typed: compatTyped,

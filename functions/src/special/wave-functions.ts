@@ -16,6 +16,7 @@
  * @packageDocumentation
  */
 
+import { prefixedDomainError } from '../utils/domain-error.js';
 import { _lgamma, rgammaScalar } from '../wasm/special/scalars.js';
 import { hyp1f1 } from './hypergeometric.js';
 import { MAX_SIEGEL_Z_T, assertLoopOrder } from '../utils/limits.js';
@@ -365,7 +366,7 @@ export function lerchPhi(z: f64, s: f64, a: f64): f64 {
     throw new Error('lerchPhi: only |z| < 1 is supported (analytic continuation not implemented)');
   }
   if (a <= 0) {
-    throw new Error('lerchPhi: a must be > 0');
+    throw prefixedDomainError('lerchPhi', 'a must be > 0');
   }
 
   let sum: f64 = 0;
@@ -465,10 +466,10 @@ function coulombC(L: f64, eta: f64): f64 {
  */
 export function coulombF(L: f64, eta: f64, rho: f64): f64 {
   if (rho < 0) {
-    throw new Error('coulombF: rho must be >= 0');
+    throw prefixedDomainError('coulombF', 'rho must be >= 0');
   }
   if (L < 0) {
-    throw new Error('coulombF: L must be >= 0');
+    throw prefixedDomainError('coulombF', 'L must be >= 0');
   }
   if (rho === 0) return 0;
 
@@ -591,10 +592,10 @@ export interface CoulombFG {
  */
 function coulombSteed(L: f64, eta: f64, rho: f64): CoulombFG {
   if (rho <= 0) {
-    throw new Error('coulombG: rho must be > 0 (G is singular at the origin)');
+    throw prefixedDomainError('coulombG', 'rho must be > 0 (G is singular at the origin)');
   }
   if (L < 0) {
-    throw new Error('coulombG: L must be >= 0');
+    throw prefixedDomainError('coulombG', 'L must be >= 0');
   }
 
   const sign = coulombF(L, eta, rho) >= 0 ? 1 : -1;

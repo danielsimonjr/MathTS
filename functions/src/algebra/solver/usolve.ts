@@ -1,3 +1,4 @@
+import { NumericError } from '@danielsimonjr/mathts-core/internal';
 import { densifyForSolver } from '@danielsimonjr/mathts-matrix';
 import { factory } from '../../utils/factory.js';
 import { isZeroEntry } from '../../utils/isExactZero.js';
@@ -178,7 +179,11 @@ export const createUsolve = /* #__PURE__ */ factory(
         // A merely tiny pivot is not: `1e-20 * x = 0` has the unique solution 0,
         // and `lusolve` judges near-singularity relative to the factor's scale.
         if (vjj === 0) {
-          throw new Error(LUSOLVE_SINGULAR_MESSAGE);
+          throw new NumericError({
+            reason: 'singular',
+            fn: 'usolve',
+            message: LUSOLVE_SINGULAR_MESSAGE,
+          });
         }
         let xj: number;
         // A right side that is only small is not zero (#1287): the tolerance of `equalScalar`
@@ -246,7 +251,11 @@ export const createUsolve = /* #__PURE__ */ factory(
 
         const vjj = mdata[j][j];
         if (isZeroEntry(vjj)) {
-          throw new Error(LUSOLVE_SINGULAR_MESSAGE);
+          throw new NumericError({
+            reason: 'singular',
+            fn: 'usolve',
+            message: LUSOLVE_SINGULAR_MESSAGE,
+          });
         }
 
         if (!isZeroEntry(bj)) {
@@ -319,7 +328,11 @@ export const createUsolve = /* #__PURE__ */ factory(
         }
 
         if (isZeroEntry(vjj)) {
-          throw new Error(LUSOLVE_SINGULAR_MESSAGE);
+          throw new NumericError({
+            reason: 'singular',
+            fn: 'usolve',
+            message: LUSOLVE_SINGULAR_MESSAGE,
+          });
         }
 
         if (!isZeroEntry(bj)) {

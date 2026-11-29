@@ -5,6 +5,7 @@
  * `firwinBandpass`, `firls`, and `remez` (the last is now the exact
  * Parks-McClellan / Remez exchange — see `./remez-exchange.ts`).
  */
+import { NumericError } from '@danielsimonjr/mathts-core/internal';
 import { sinc } from '../signal-filter-extra.js';
 import { convDirect } from './conv.js';
 import { remezExchange, type RemezType } from './remez-exchange.js';
@@ -36,7 +37,12 @@ function solveLinearSystem(Ain: readonly (readonly number[])[], bin: readonly nu
       [b[col], b[piv]] = [b[piv], b[col]];
     }
     const pivotVal = A[col][col];
-    if (Math.abs(pivotVal) < 1e-14) throw new Error('solveLinearSystem: singular matrix');
+    if (Math.abs(pivotVal) < 1e-14)
+      throw new NumericError({
+        reason: 'singular',
+        fn: 'solveLinearSystem',
+        message: 'solveLinearSystem: singular matrix',
+      });
     for (let r = col + 1; r < n; r++) {
       const factor = A[r][col] / pivotVal;
       if (factor === 0) continue;

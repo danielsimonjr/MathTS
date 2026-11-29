@@ -1,3 +1,4 @@
+import { NumericError } from '@danielsimonjr/mathts-core/internal';
 /**
  * Eigenvalues and eigenvectors of a real symmetric tridiagonal matrix.
  *
@@ -55,7 +56,11 @@ export function symTridiagEigenvalues(diag: ArrayLike<number>, off: ArrayLike<nu
       }
       if (m !== l) {
         if (iterations++ === MAX_QL_ITERATIONS) {
-          throw new Error('symTridiagEigenvalues: the QL iteration did not converge');
+          throw new NumericError({
+            reason: 'convergence',
+            fn: 'symTridiagEigenvalues',
+            message: 'symTridiagEigenvalues: the QL iteration did not converge',
+          });
         }
         // Wilkinson shift from the leading 2 x 2 block.
         let g = (d[l + 1] - d[l]) / (2 * e[l]);
@@ -262,7 +267,11 @@ export function symTridiagEigenvector(
     let big = 0;
     for (let i = 0; i < n; i++) big = Math.max(big, Math.abs(x[i]));
     if (!Number.isFinite(big) || big === 0) {
-      throw new Error('symTridiagEigenvector: inverse iteration did not converge');
+      throw new NumericError({
+        reason: 'convergence',
+        fn: 'symTridiagEigenvector',
+        message: 'symTridiagEigenvector: inverse iteration did not converge',
+      });
     }
     for (let i = 0; i < n; i++) x[i] /= big;
   }

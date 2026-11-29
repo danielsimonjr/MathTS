@@ -18,6 +18,7 @@
  * eigenvalues): logm(A) = V · diag(log(λ)) · V^{-1}.
  */
 
+import { NumericError } from '@danielsimonjr/mathts-core/internal';
 import { DenseMatrix } from '../types/DenseMatrix.js';
 import { squareFunctionInput, type SquareFunctionInput } from './matrix-function-input.js';
 import { eig } from './eig.js';
@@ -586,7 +587,11 @@ export function matrixLogm(input: SquareFunctionInput, opts?: LogmOptions): Dens
  */
 export function assertFiniteLogm(result: Float64Array, input: Float64Array): void {
   if (!result.every(Number.isFinite) && input.every(Number.isFinite))
-    throw new Error('matrixLogm: the result is not finite for a finite matrix (internal overflow)');
+    throw new NumericError({
+      reason: 'overflow',
+      fn: 'matrixLogm',
+      message: 'matrixLogm: the result is not finite for a finite matrix (internal overflow)',
+    });
 }
 
 /** The logarithm of an n×n array (n ≥ 1), without scaling. */

@@ -375,6 +375,39 @@ describe('#1799 MathError and the new classes', () => {
     expect(custom.cause).toBe(cause);
   });
 
+  it('a structured description may carry its own message', () => {
+    const numeric = new NumericError({
+      reason: 'singular',
+      fn: 'inv',
+      message: 'Cannot calculate inverse, determinant is zero',
+    });
+    expect(numeric.message).toBe('Cannot calculate inverse, determinant is zero');
+    expect(numeric.code).toBe('SINGULAR_MATRIX');
+    expect(numeric.reason).toBe('singular');
+    expect(numeric.fn).toBe('inv');
+
+    const convergence = new NumericError({
+      reason: 'convergence',
+      iterations: 4,
+      message: 'did not converge',
+    });
+    expect(convergence.message).toBe('did not converge');
+    expect(convergence.code).toBe('NO_CONVERGENCE');
+    expect(convergence.iterations).toBe(4);
+
+    const domain = new DomainError({
+      fn: 'factorial',
+      value: -1,
+      domain: 'n >= 0',
+      message: 'Value must be non-negative',
+    });
+    expect(domain.message).toBe('Value must be non-negative');
+    expect(domain.code).toBe('DOMAIN_ERROR');
+    expect(domain.fn).toBe('factorial');
+    expect(domain.value).toBe(-1);
+    expect(domain.domain).toBe('n >= 0');
+  });
+
   it('ParseError: a SyntaxError with position metadata', () => {
     const error = new ParseError('Value expected', { offset: 6, expression: '1 +\n2 *' });
     expect(error).toBeInstanceOf(SyntaxError);
