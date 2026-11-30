@@ -109,10 +109,14 @@ export const createCompareNatural = /* #__PURE__ */ factory(
       const typeY = typeOf(y);
       let c;
 
-      // numeric types
+      // numeric types; a bigint is one of them (mathjs 15.2), so two bigints compare by
+      // value and a bigint orders against a number, a BigNumber or a Fraction (#1788)
       if (
-        (typeX === 'number' || typeX === 'BigNumber' || typeX === 'Fraction') &&
-        (typeY === 'number' || typeY === 'BigNumber' || typeY === 'Fraction')
+        (typeX === 'number' ||
+          typeX === 'BigNumber' ||
+          typeX === 'Fraction' ||
+          typeX === 'bigint') &&
+        (typeY === 'number' || typeY === 'BigNumber' || typeY === 'Fraction' || typeY === 'bigint')
       ) {
         c = compare(x, y);
         if (String(c) !== '0') {

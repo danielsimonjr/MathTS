@@ -42,20 +42,14 @@ import {
   normalizeCompatRangeResult,
 } from './compat-bignumber-instance.js';
 import {
-  createCompatBigintStatisticsReducer,
-  createCompatEmptySum,
   createCompatMap,
   createCompatMatrixFromFunction,
   createCompatMatrixFromRows,
-  compareMixedTypes,
-  createCompatMixedTypeReducer,
   createCompatConcat,
   createCompatRangeDispatch,
   createCompatReshape,
-  createCompatSum,
   guardCompatRangeZeroStep,
   normalizeCompatRotationMatrix,
-  withMixedTypeVariadicMaxMin,
 } from './mathjs-parity-1785-surfaces.js';
 import { TRANSFORM_KEYS } from './g13-transforms.js';
 import { configuredMathjsConstant } from './instance-constants.js';
@@ -101,13 +95,13 @@ import {
 import {
   applyMathjsErrorBoundaries,
   applySelectedBundleErrorBoundaries,
+  toMathjsError,
   withMathjsErrors,
 } from './error-mapping.js';
 import { bindInstanceSerialization } from './serialization.js';
 import { wrapCompatUnitSources } from './mathjs-unit.js';
 import { withMathjsComplexBinary } from './mathjs-complex.js';
 import { patchCompatUnitDenormalize } from './patch-unit-denormalize.js';
-import { wrapEqualForMathjsFraction } from './mathjs-fraction-relational.js';
 import {
   wrapCompatDivideScalarSurface,
   wrapFactoryScalarSkipUnitFraction,
@@ -122,7 +116,6 @@ import {
 import {
   compareMathjsFractionSign,
   createCompatBernoulli,
-  createCompatCompare,
   createCompatPinv,
 } from './mathjs-parity-g06.js';
 import * as mathFunctions from '@danielsimonjr/mathts-functions';
@@ -132,26 +125,17 @@ import {
   createCompatExpm,
   createCompatGammaBigNumberGuard,
   createCompatMad,
-  createCompatMathjsStatistics,
   createForeignScalarConverter,
-  isComplexLike as g02IsComplexLike,
   keepSurface,
   tooManyArgumentsError,
-  withComplexOrderingGuard,
   withConvertedScalars,
   withCountBoolean,
   withFixedArity,
   withIdentityValidation,
   withMaxArity,
   withRoundDigitsGuard,
-  withSingleNumericStringGuard,
   withFractionRejection,
   withInvalidNumericStringGuard,
-  withRawSingleValue,
-  withReductionDim0ScalarReturn,
-  withStatisticsEmptyCollectionThrow,
-  withStatisticsMultiCollectionGuard,
-  withBigIntStatisticsStrings,
 } from './mathjs-parity-g02.js';
 import {
   bindCompatMatrixPromotion,
@@ -223,43 +207,27 @@ import {
   symbolicEqual as namedSymbolicEqual,
   range as namedRange,
 } from './named-instance-exports.js';
+import { factorySignUnits, wrapUnitExtrema } from './unit-relational.js';
 import {
-  applyUnitRelationalParity,
-  factoryMaxUnits,
-  factoryMinUnits,
-  factorySignUnits,
-  wrapUnitExtrema,
-  type UnitRelationalOps,
-} from './unit-relational.js';
+  MATHJS_KERNEL_FUNCTION_NAMES,
+  bindKernelFunction,
+  createKernelArgumentConverter,
+  createMathjsKernel,
+  toMathjsKernelError,
+  type KernelBinding,
+  type KernelResolver,
+} from './mathjs-kernel.js';
+import { mathjsStatisticsOverrides } from './mathjs-statistics.js';
+import { sharedKernelFunction } from './mathjs-shared-kernel.js';
+import { bindSparseCellZeroTest } from './sparse-structural-zero.js';
 
 // =============================================================================
 // Configuration
 // =============================================================================
 
-/**
- * The shared functions runtime config that `config()` forwards to and merges back.
- */
-type RuntimeConfig = ReturnType<typeof mathFunctions.config>;
+import type { MathJSConfig, FunctionsRuntimeConfig as RuntimeConfig } from './config-types.js';
 
-/**
- * mathjs-compatible configuration interface.
- *
- * Every runtime key is here (`relTol`, `absTol`, `numberFallback`, `predictable`,
- * `legacySubset`, ...), because `config()` returns the merged functions config: a
- * narrower type hid keys the returned object always carries.
- */
-export interface MathJSConfig extends Partial<RuntimeConfig> {
-  /** Numeric precision for BigNumber (default: 64) */
-  precision?: number;
-  /** Matrix type: 'Matrix' or 'Array' */
-  matrix?: 'Matrix' | 'Array';
-  /** Number type for parsing */
-  number?: RuntimeConfig['number'];
-  /** Epsilon for floating point comparisons (mathjs < 13; superseded by `relTol`) */
-  epsilon?: number;
-  /** Predictable random seed */
-  randomSeed?: string | null;
-}
+export type { MathJSConfig } from './config-types.js';
 
 /**
  * Default configuration
@@ -268,7 +236,10 @@ const defaultConfig: MathJSConfig = {
   precision: 64,
   matrix: 'Matrix',
   number: 'number',
-  epsilon: 1e-12,
+  // No `epsilon` key (#1788): mathjs 15.3.0 has none in its config, and `config()` reads a
+  // given `epsilon` as the deprecated way to set `relTol` and `absTol`. With a default
+  // `epsilon` here, `math.config(math.config())` (save and restore) reset both tolerances
+  // to the default and printed the deprecation warning.
   randomSeed: null,
 };
 
@@ -467,6 +438,9 @@ const convertForeignScalar = createForeignScalarConverter({
   sparseFrom: mathFunctions.sparse as (nested: unknown) => unknown,
   isOwnMatrix: isOwnBridgeMatrix,
 });
+const kernelArgumentConverter = createKernelArgumentConverter(convertForeignScalar);
+// #1788: a SparseMatrix asks the mathjs `isZero` whether it can store a cell.
+bindSparseCellZeroTest((value) => sharedKernelFunction('isZero')(value));
 const withBigNumberPrecision = (precision: number, build: () => unknown): unknown =>
   mathFunctions.runWithConfig({ precision }, build);
 const compatArgDefault = createCompatArg(
@@ -580,7 +554,11 @@ function bindShim<T extends (...args: unknown[]) => unknown>(
 /** Hot scalar ops skip lazy config wrappers (#735); still per-instance refs. */
 const HOT_SCALAR_SHIM_KEYS = new Set(['add', 'subtract', 'multiply']);
 /** Already applies `runWithConfig` / parity logic — skip the generic wrapper (#1780). */
-const SELF_SCOPED_FUNCTION_KEYS = new Set(['bignumber']);
+const SELF_SCOPED_FUNCTION_KEYS = new Set<string>([
+  'bignumber',
+  // #1788: the kernel functions run in the instance scope themselves.
+  ...MATHJS_KERNEL_FUNCTION_NAMES,
+]);
 
 /**
  * Front for a unary scalar shim (#889): a lone number in the real domain takes the Math
@@ -815,24 +793,6 @@ export function create(
   const createdWithCustomConfig = instanceConfigUsesOverlay(configBaseline, defaultsAtCreate);
   const currentConfig: MathJSConfig = { ...configBaseline };
 
-  const g02StatisticsDeps = {
-    add: mathFunctions.add as (...args: unknown[]) => unknown,
-    subtract: mathFunctions.subtract as (...args: unknown[]) => unknown,
-    multiply: mathFunctions.multiply as (...args: unknown[]) => unknown,
-    divide: mathFunctions.divide as (...args: unknown[]) => unknown,
-    sqrt: mathFunctions.sqrt as (...args: unknown[]) => unknown,
-    matrix: mathFunctions.matrix as (data: unknown, storage?: string) => unknown,
-  };
-  const compatStd = createCompatMathjsStatistics(
-    'std',
-    shims.std as (...args: unknown[]) => unknown,
-    g02StatisticsDeps
-  );
-  const compatVariance = createCompatMathjsStatistics(
-    'variance',
-    shims.variance as (...args: unknown[]) => unknown,
-    g02StatisticsDeps
-  );
   const compatErf = createCompatErfExpression(mathFunctions.erf as (...args: unknown[]) => unknown);
   const compatGamma = createCompatGammaBigNumberGuard(
     mathFunctions.gamma as (...args: unknown[]) => unknown,
@@ -1020,19 +980,46 @@ export function create(
         ),
       }
     : surfaceOf(factories);
-  const unitRelationalBase: UnitRelationalOps = {
-    equal: mathFunctions.equal as UnitRelationalOps['equal'],
-    unequal: mathFunctions.unequal as UnitRelationalOps['unequal'],
-    equalScalar: mathFunctions.equalScalar as UnitRelationalOps['equalScalar'],
-    deepEqual: mathFunctions.deepEqual as UnitRelationalOps['deepEqual'],
-    // #1550: the activated compare factory keeps a Fraction/BigNumber result.
-    compare: mathFunctions.factory_compare as UnitRelationalOps['compare'],
-    larger: mathFunctions.larger as UnitRelationalOps['larger'],
-    smaller: mathFunctions.smaller as UnitRelationalOps['smaller'],
-    largerEq: mathFunctions.largerEq as UnitRelationalOps['largerEq'],
-    smallerEq: mathFunctions.smallerEq as UnitRelationalOps['smallerEq'],
+  // #1788: the relational and the statistics functions come from the mathjs kernel of
+  // this instance (mathjs-kernel.ts), built on first use.
+  let kernelResolver: KernelResolver | undefined;
+  const kernelBinding: KernelBinding = {
+    kernel: () =>
+      (kernelResolver ??= createMathjsKernel(
+        {
+          config: currentConfig,
+          BigNumber: instanceBigNumberClass,
+          Complex: instanceSymbols.Complex,
+          Fraction: mathjsFractionClass,
+          DenseMatrix: compatMatrixConstructors.DenseMatrix,
+          SparseMatrix: compatMatrixConstructors.SparseMatrix,
+          Unit: localUnits?.Unit ?? instanceSymbols.Unit,
+        },
+        mathjsStatisticsOverrides({
+          IndexError: instanceSymbols.IndexError,
+          config: currentConfig,
+          nativeVariance: mathFunctions.variance as (data: number[], n: string) => unknown,
+          nativeStd: mathFunctions.std as (data: number[], n: string) => unknown,
+        })
+      )),
+    convert: kernelArgumentConverter,
+    result: (value) => compatDecimalResult(value, instanceBigNumberClass),
+    scope: (run) => {
+      try {
+        return usesOverlay()
+          ? mathFunctions.runWithConfig(currentConfig as RuntimeConfig, run)
+          : run();
+      } catch (error) {
+        throw toMathjsKernelError(toMathjsError(error));
+      }
+    },
   };
-  const unitRelational = applyUnitRelationalParity(unitRelationalBase);
+  const kernelFunctions = Object.fromEntries(
+    MATHJS_KERNEL_FUNCTION_NAMES.map((name) => [
+      name,
+      bindKernelFunction(name, kernelBinding, originalSurface[name]),
+    ])
+  );
 
   const compatDivideScalarSurface = wrapCompatDivideScalarSurface(
     mathFunctions.divideScalar as unknown as TypedFunction
@@ -1047,16 +1034,8 @@ export function create(
     ...originalSurface,
     create: createSibling,
 
-    // G04: mathjs unit equality / ordering through activated factories (#1552).
-    equal: wrapEqualForMathjsFraction(unitRelational.equal as TypedFunction),
-    unequal: unitRelational.unequal,
-    equalScalar: wrapEqualForMathjsFraction(unitRelational.equalScalar as TypedFunction),
-    deepEqual: unitRelational.deepEqual,
-    compare: createCompatCompare(unitRelational.compare, convertForeignScalar),
-    larger: unitRelational.larger,
-    smaller: unitRelational.smaller,
-    largerEq: unitRelational.largerEq,
-    smallerEq: unitRelational.smallerEq,
+    // #1788: relational and statistics functions of the mathjs kernel.
+    ...kernelFunctions,
 
     // Per-instance config — does not mutate the functions singleton; wrapped
     // methods run under runWithConfig(currentConfig, …).
@@ -1166,102 +1145,6 @@ export function create(
       );
     })(),
 
-    // Statistics
-    ...((): Record<string, unknown> => {
-      const compatVariadicMaxScalar = createCompatMixedTypeReducer(
-        (a, b) => compareMixedTypes(a, b) > 0,
-        true
-      );
-      const compatVariadicMinScalar = createCompatMixedTypeReducer(
-        (a, b) => compareMixedTypes(a, b) < 0,
-        false
-      );
-      return {
-        sum: createCompatSum(
-          createCompatEmptySum(
-            withReductionDim0ScalarReturn(
-              withStatisticsMultiCollectionGuard(
-                withBigIntStatisticsStrings(
-                  withSingleNumericStringGuard(withRawSingleValue(shims.sum)),
-                  () => currentConfig.number ?? 'number'
-                )
-              )
-            ),
-            () => currentConfig.number ?? 'number',
-            instanceBigNumberClass
-          )
-        ),
-        mean: shims.mean,
-        std: compatStd,
-        variance: compatVariance,
-        min: withMixedTypeVariadicMaxMin(
-          withReductionDim0ScalarReturn(
-            withStatisticsMultiCollectionGuard(
-              withStatisticsEmptyCollectionThrow(
-                'min',
-                withBigIntStatisticsStrings(
-                  withComplexOrderingGuard(
-                    'min',
-                    withRawSingleValue((...args: unknown[]) => {
-                      const mapped =
-                        currentConfig.number === 'BigNumber'
-                          ? args.map((arg) =>
-                              typeof arg === 'string' &&
-                              arg.trim() !== '' &&
-                              !Number.isNaN(Number(arg))
-                                ? new instanceBigNumberClass(arg)
-                                : arg
-                            )
-                          : args;
-                      return wrapUnitExtrema(
-                        shims.min as (...a: unknown[]) => unknown,
-                        factoryMinUnits
-                      )(...mapped);
-                    }, g02IsComplexLike)
-                  ),
-                  () => currentConfig.number ?? 'number',
-                  createCompatBigintStatisticsReducer(false, () => currentConfig.number ?? 'number')
-                )
-              )
-            )
-          ),
-          compatVariadicMinScalar
-        ),
-        max: withMixedTypeVariadicMaxMin(
-          withReductionDim0ScalarReturn(
-            withStatisticsMultiCollectionGuard(
-              withStatisticsEmptyCollectionThrow(
-                'max',
-                withBigIntStatisticsStrings(
-                  withComplexOrderingGuard(
-                    'max',
-                    withRawSingleValue((...args: unknown[]) => {
-                      const mapped =
-                        currentConfig.number === 'BigNumber'
-                          ? args.map((arg) =>
-                              typeof arg === 'string' &&
-                              arg.trim() !== '' &&
-                              !Number.isNaN(Number(arg))
-                                ? new instanceBigNumberClass(arg)
-                                : arg
-                            )
-                          : args;
-                      return wrapUnitExtrema(
-                        shims.max as (...a: unknown[]) => unknown,
-                        factoryMaxUnits
-                      )(...mapped);
-                    }, g02IsComplexLike)
-                  ),
-                  () => currentConfig.number ?? 'number',
-                  createCompatBigintStatisticsReducer(true, () => currentConfig.number ?? 'number')
-                )
-              )
-            )
-          ),
-          compatVariadicMaxScalar
-        ),
-      };
-    })(),
     sign: (...args: unknown[]) => {
       if (
         args.length === 1 &&
@@ -1488,7 +1371,6 @@ export function create(
     size: withFixedArity('size', 1, mathFunctions.size),
     inv: withFixedArity('inv', 1, mathFunctions.inv),
     // #1583 / #1588: the mathjs-shaped mad and the Matrix-returning expm.
-    mad: compatMad,
     expm: compatExpm,
     pinv: compatPinv,
     format: (() => {
@@ -1522,8 +1404,6 @@ export function create(
     setPowerset: namedSetPowerset,
     setSize: namedSetSize,
     setSymDifference: namedSetSymDifference,
-    compareText: namedCompareText,
-    equalText: namedEqualText,
     toBest: namedToBest,
     to: compatTo,
     unit: localUnits?.unit ?? namedUnit,

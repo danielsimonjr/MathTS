@@ -8,7 +8,7 @@ import {
 } from '@danielsimonjr/mathts-core';
 import { toCompatComplex } from './mathjs-complex-prototype.js';
 import { isMathjsFraction, mathjsFractionClass } from './mathjs-fraction-class.js';
-import { isBigNumberLike } from './mathjs-parity-g02.js';
+import { isBigNumberLike } from './foreign-decimal.js';
 
 /** decimal.js (and mathjs) use exponent `0`, never `-0`, in deep equality tests. */
 function fixNegativeZeroExponent(bn: CompatBigNumber): CompatBigNumber {
