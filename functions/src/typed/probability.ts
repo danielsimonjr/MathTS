@@ -32,7 +32,8 @@
 import { unaryCollectionCallback } from '@danielsimonjr/mathts-core/internal';
 import { mathTyped, BigNumber, isBigNumber } from '@danielsimonjr/mathts-core';
 import { bigintToNumber } from '@danielsimonjr/mathts-core/internal';
-import type { Fraction } from '@danielsimonjr/mathts-core';
+import { Fraction } from '@danielsimonjr/mathts-core';
+import { factorySignatures } from './factory-signatures.js';
 import type { IMatrix as Matrix } from '@danielsimonjr/mathts-core';
 import { deepMap } from '../utils/collection.js';
 import { assertAllocSize, assertLoopOrder } from '../utils/limits.js';
@@ -158,14 +159,38 @@ function bernoulliNumber(n: number): number {
 // =============================================================================
 
 /**
- * A bigint or a Fraction as a number. `combinations` and `permutations` read such an argument as a
- * number and give a number, as they did before they had BigNumber signatures. Without the explicit
- * signatures that use this function, the engine would convert the argument to a BigNumber.
+ * A bigint or a Fraction as a number. `permutations`, and `combinations` with a number argument,
+ * read such an argument as a number and give a number, as they did before they had BigNumber
+ * signatures (two exact arguments of `combinations` give an exact result, #1860). Without the
+ * explicit signatures that use this function, the engine would convert the argument to a BigNumber.
  */
 function scalarToNumber(value: number | bigint | Fraction): number {
   if (typeof value === 'number') return value;
   // The implicit bigint conversion carries the 15.3.0 safe-range guard (#3803, #1566).
   return typeof value === 'bigint' ? bigintToNumber(value) : value.toNumber();
+}
+
+/** The integer of a bigint or of an integer Fraction, for `combinations` (#1860). */
+function integerOfExact(value: bigint | Fraction): bigint {
+  if (typeof value === 'bigint') return value;
+  if (value.denominator !== 1n) {
+    throw new TypeError('Positive integer value expected in function combinations');
+  }
+  return value.numerator;
+}
+
+/**
+ * `combinations` of two integers as the exact bigint C(n, k), with the checks of the number path.
+ * @throws TypeError when an argument is negative, or when `k > n`
+ * @throws RangeError when the loop would need more than the supported number of steps
+ */
+function combinationsBigInt(n: bigint, k: bigint): bigint {
+  if (n < 0n || k < 0n) {
+    throw new TypeError('Positive integer value expected in function combinations');
+  }
+  if (k > n) throw new TypeError('k must be less than or equal to n');
+  assertLoopOrder('combinations', 'k', Number(k < n - k ? k : n - k));
+  return binomialBigInt(n, k);
 }
 
 /** True when `n` is a non-negative integer BigNumber (false for NaN, Infinity and a fraction). */
@@ -235,7 +260,26 @@ function combinationsExact(n: number, k: number): number {
  */
 export const bernoulli = mathTyped('bernoulli', {
   number: (n: number): number => bernoulliNumber(n),
+  // An exact index gives the exact rational B_n as a Fraction (#1860): the Fraction recursion of the
+  // factory. B_2 is 1/6, not the double 0.1666...
+  ...factorySignatures('bernoulli', ['bigint', 'Fraction']),
+  // A BigNumber index gives the exact rational rounded once to the precision (#1860).
+  BigNumber: mathTyped.referToSelf((self) => (n: BigNumber): BigNumber => {
+    if (!n.isInteger() || n.isNegative()) {
+      throw new RangeError('Bernoulli index must be a non-negative integer');
+    }
+    const exact = self(n.toBigInt()) as Fraction;
+    return exactQuotientBigNumber(exact.numerator, exact.denominator);
+  }),
 });
+
+/**
+ * The BigNumber nearest to `numerator / denominator` at the configured precision. Both operands
+ * are exact (a BigNumber of a bigint keeps every digit), and the division rounds once.
+ */
+function exactQuotientBigNumber(numerator: bigint, denominator: bigint): BigNumber {
+  return BigNumber.fromBigInt(numerator).div(BigNumber.fromBigInt(denominator));
+}
 
 /** Throws the mathjs `TypeError` when an argument is not a non-negative integer BigNumber. */
 function assertNonNegativeIntegers(fnName: string, n: BigNumber, k: BigNumber): void {
@@ -286,10 +330,15 @@ function combinationsBigNumber(n: BigNumber, k: BigNumber): BigNumber {
  */
 export const combinations = mathTyped('combinations', {
   'number, number': (n: number, k: number): number => combinationsExact(n, k),
-  'bigint | Fraction, number | bigint | Fraction': (
-    n: bigint | Fraction,
-    k: number | bigint | Fraction
-  ): number => combinationsExact(scalarToNumber(n), scalarToNumber(k)),
+  'bigint | Fraction, number': (n: bigint | Fraction, k: number): number =>
+    combinationsExact(scalarToNumber(n), k),
+  // Exact inputs keep an exact result (#1860): two bigints give the bigint, and a Fraction gives a
+  // Fraction. The number result above lost digits from C(57, 28) on (2^53).
+  'bigint, bigint': (n: bigint, k: bigint): bigint => combinationsBigInt(n, k),
+  'bigint | Fraction, Fraction': (n: bigint | Fraction, k: Fraction): Fraction =>
+    new Fraction(combinationsBigInt(integerOfExact(n), integerOfExact(k)), 1n),
+  'Fraction, bigint': (n: Fraction, k: bigint): Fraction =>
+    new Fraction(combinationsBigInt(integerOfExact(n), k), 1n),
   'number, bigint | Fraction': (n: number, k: bigint | Fraction): number =>
     combinationsExact(n, scalarToNumber(k)),
   'BigNumber, BigNumber': combinationsBigNumber,

@@ -125,12 +125,17 @@ export interface LogCallable {
   (a: BigNumber, b: BigNumber): BigNumber | Complex;
   (a: BigNumber, b: number): BigNumber | Complex;
   (a: number, b: BigNumber): BigNumber | Complex;
+  (a: bigint, b: number | bigint | BigNumber): BigNumber | Complex;
+  (a: number | BigNumber, b: bigint): BigNumber | Complex;
+  (a: Complex, b: bigint): unknown;
+  (a: bigint, b: Complex): unknown;
   (a: NumberTypedArray): Float64Array;
   (a: number[]): (number | Complex)[];
   (a: number[][]): (number | Complex)[][];
   (a: readonly ElementwiseLeaf[]): unknown[];
   (a: DenseMatrix): DenseMatrix | (number | Complex)[][];
   (a: SparseMatrix): SparseMatrix | (number | Complex)[][];
+  (a: unknown, b: unknown): unknown;
   readonly name: string;
   readonly signatures: Readonly<Record<string, (...args: readonly unknown[]) => unknown>>;
 }
@@ -199,6 +204,7 @@ export interface VarianceCallable {
   (...rest: (number | bigint | Fraction | BigNumber | Complex | UnitInstance)[]): number;
   <T extends Fraction | BigNumber>(a: ExactData<T>): T;
   (a: ExactData<Complex | bigint>): number;
+  (a: number | bigint | Fraction | BigNumber | Complex | UnitInstance | readonly unknown[] | Matrix | MatrixValue, b: number | bigint | Fraction | BigNumber | Complex | UnitInstance | readonly unknown[] | Matrix | MatrixValue, ...rest: (number | bigint | Fraction | BigNumber | Complex | UnitInstance | readonly unknown[] | Matrix | MatrixValue)[]): unknown;
   (a: readonly unknown[] | Matrix | MatrixValue, b?: number | BigNumber | string | StatReduceOptions, c?: string | StatReduceOptions): unknown;
   readonly name: string;
   readonly signatures: Readonly<Record<string, (...args: readonly unknown[]) => unknown>>;
@@ -230,6 +236,7 @@ export interface StdCallable {
   (...rest: (number | bigint | Fraction | BigNumber | Complex | UnitInstance)[]): number;
   (a: ExactData<BigNumber>): BigNumber;
   (a: ExactData<Fraction | Complex | bigint>): number;
+  (a: number | bigint | Fraction | BigNumber | Complex | UnitInstance | readonly unknown[] | Matrix | MatrixValue, b: number | bigint | Fraction | BigNumber | Complex | UnitInstance | readonly unknown[] | Matrix | MatrixValue, ...rest: (number | bigint | Fraction | BigNumber | Complex | UnitInstance | readonly unknown[] | Matrix | MatrixValue)[]): unknown;
   (a: readonly unknown[] | Matrix | MatrixValue, b?: number | BigNumber | string | StatReduceOptions, c?: string | StatReduceOptions): unknown;
   readonly name: string;
   readonly signatures: Readonly<Record<string, (...args: readonly unknown[]) => unknown>>;

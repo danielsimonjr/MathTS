@@ -54,6 +54,11 @@ const RANDOM_DOMAIN = v(
   'native-stricter',
   'a negative bound or count; mathjs returns, native rejects the out-of-domain argument'
 );
+const COMPLEX_DECIMALS = v(
+  'native-stricter',
+  'a non-integer decimal count (0.5); mathjs (complex.js) returns ceil(x * 10^0.5) / 10^0.5, ' +
+    'native rejects the count as it does for a number'
+);
 const KEEP_EXACT = v(
   'by-design',
   'native keeps the exact input type (plan G06 "Keep BigNumber and Fraction results", #1554)'
@@ -141,11 +146,6 @@ export const VERDICTS: Readonly<Record<string, VerdictNote>> = {
     'native parser() returns a plain object with the Parser methods, not an instance of the ' +
       'exported Parser class (isParser, instanceof Parser fail); the methods work'
   ),
-  'pow(Unit,BigNumber)': v(
-    'native-wrong',
-    'pow(2 m, bignumber(2)): native drops the BigNumber to a number value (4 m^2 as number); ' +
-      'the exact type is lost (plan G06 keeps BigNumber results)'
-  ),
   'std(Matrix,BigNumber)': STAT_SPARSE,
   'std(Matrix,BigNumber,string)': STAT_SPARSE,
   'std(Matrix,number)': STAT_SPARSE,
@@ -183,22 +183,30 @@ export const VERDICTS: Readonly<Record<string, VerdictNote>> = {
   'atan2(SparseMatrix,BigNumber)': v('equivalent', 'same values; native keeps sparse storage'),
   'atan2(SparseMatrix,DenseMatrix)': v('equivalent', 'same values; native keeps sparse storage'),
   'atan2(SparseMatrix,number)': v('equivalent', 'same values; native keeps sparse storage'),
-  'bernoulli(BigNumber)': v(
-    'native-wrong',
-    'bernoulli(bignumber(2)) is the number 1/6 natively; mathjs keeps BigNumber (exact type lost)'
-  ),
-  'bernoulli(Fraction)': v(
-    'native-wrong',
-    'bernoulli(fraction(2)) is the float 0.1666... natively; mathjs returns the exact Fraction 1/6'
-  ),
-  'bernoulli(bigint)': v(
-    'native-wrong',
-    'bernoulli(2n) is the float 0.1666... natively; mathjs returns the exact Fraction 1/6'
-  ),
   'cbrt(Complex,boolean)': CONFIG_MATRIX,
-  'ceil(bigint)': v('native-wrong', 'ceil(2n) returns a Fraction natively; a bigint is expected'),
-  'fix(bigint)': v('native-wrong', 'fix(2n) returns a Fraction natively; a bigint is expected'),
-  'floor(bigint)': v('native-wrong', 'floor(2n) returns a Fraction natively; a bigint is expected'),
+  // #1860 (family D): the variadic form flattens collections and takes the array form, the NumPy
+  // definition for complex data: np.var(x, ddof=1) = sum(|x - mean(x)|^2) / (n - 1), a real
+  // non-negative number. variance(2, 2+i) = (1/4 + 1/4) / 1 = 0.5; mathjs gives the complex
+  // sum((x - mean)^2) / (n - 1) = -0.5 + 0i, which is not a variance.
+  'variance(...any)': v(
+    'native-better',
+    'variance(2, 2+i) is 0.5 (NumPy np.var(ddof=1) of complex data); mathjs -0.5+0i is not real-valued variance'
+  ),
+  'std(...any)': v(
+    'native-better',
+    'std(2, 2+i) is sqrt(0.5) (NumPy np.std(ddof=1)); mathjs returns 0.707i, the root of its negative "variance"'
+  ),
+  // #1860: a decimal count of a Complex must be an integer, as for a number (mathjs's own number
+  // kernel and fix(Complex, 0.5) refuse 0.5); complex.js scales by 10^0.5, which rounds to no
+  // decimal grid at all.
+  'ceil(Complex,number)': COMPLEX_DECIMALS,
+  'ceil(Complex,BigNumber)': COMPLEX_DECIMALS,
+  'ceil(Complex,Array)': COMPLEX_DECIMALS,
+  'ceil(Complex,Matrix)': COMPLEX_DECIMALS,
+  'floor(Complex,number)': COMPLEX_DECIMALS,
+  'floor(Complex,BigNumber)': COMPLEX_DECIMALS,
+  'floor(Complex,Array)': COMPLEX_DECIMALS,
+  'floor(Complex,Matrix)': COMPLEX_DECIMALS,
   'compare(BigNumber,BigNumber)': v(
     'equivalent',
     'native compare returns the number -1/0/1 for every type; mathjs returns the operand type'
@@ -219,12 +227,6 @@ export const VERDICTS: Readonly<Record<string, VerdictNote>> = {
   'log2(bigint)': v('equivalent', 'log2(2n) is a BigNumber natively; see log(bigint)'),
   'mean(Matrix,BigNumber)': STAT_SPARSE,
   'mean(Matrix,number)': STAT_SPARSE,
-  'nthRoot(Array,BigNumber)': v(
-    'native-wrong',
-    'nthRoot([1,2], bignumber(2)) loses the BigNumber root type natively (number elements)'
-  ),
-  'nthRoot(DenseMatrix,BigNumber)': v('native-wrong', 'BigNumber root type lost; see Array'),
-  'nthRoot(SparseMatrix,BigNumber)': v('native-wrong', 'BigNumber root type lost; see Array'),
   'nthRoot(BigNumber)': v(
     'equivalent',
     'nthRoot(bignumber(0)) is BigNumber 0 natively, number 0 in mathjs; native keeps the type'
