@@ -77,8 +77,6 @@ export const createResolve = /* #__PURE__ */ factory(
     OperatorNode,
     ParenthesisNode,
   }: ResolveDependencies) => {
-    type Fn = (...args: unknown[]) => unknown;
-    const referTo = typed.referTo;
     /**
      * resolve(expr, scope) replaces variable nodes with their scoped values
      *
@@ -172,19 +170,16 @@ export const createResolve = /* #__PURE__ */ factory(
         (self: TypedFunction) => (A: { map: (fn: (n: MathNode) => MathNode) => unknown }) =>
           A.map((n: MathNode) => self(n) as MathNode)
       ),
-      'Array, Object': referTo(
-        'Array,Map',
-        (selfAM: Fn) => (A: unknown[], scope: Record<string, unknown>) =>
-          selfAM(A, createMap(scope))
-      ),
-      'Matrix, Object': referTo(
-        'Matrix,Map',
-        (selfMM: Fn) =>
+      // An object scope goes to each entry as it is: the `Node, Object` signature wraps it. The
+      // wrapper of `createMap` is not a `Map` to the type test, so passing it on to the
+      // `Array | Matrix, Map` signature failed dispatch for every entry.
+      'Array | Matrix, Object': typed.referToSelf(
+        (self: TypedFunction) =>
           (
             A: { map: (fn: (n: MathNode) => MathNode) => unknown },
             scope: Record<string, unknown>
           ) =>
-            selfMM(A, createMap(scope))
+            A.map((n: MathNode) => self(n, scope) as MathNode)
       ),
       'Array | Matrix, Map': typed.referToSelf(
         (self: TypedFunction) =>

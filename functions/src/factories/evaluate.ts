@@ -43,6 +43,7 @@ interface Scope {
 }
 
 import { readJsonTypeTag } from '@danielsimonjr/mathts-core/internal';
+import type { BridgeMatrix } from '../typed/public-type-exports.js';
 import { factoryScope } from './scope.js';
 import * as activatedFactories from './index.js';
 import * as typedFns from '../typed/expression-eval-barrel.js';
@@ -282,6 +283,22 @@ const _evaluateUnsafe = createEvaluate(parse, unsafeMathScope, configFingerprint
 type EvaluateRunner = ReturnType<typeof createEvaluate>;
 type ExpressionScope = Parameters<typeof _compileExpression>[1];
 
+/** Expression strings in nested arrays, as `evaluate` and `compile` take them (mathjs). */
+export type NestedExpressions = ReadonlyArray<string | NestedExpressions>;
+
+/**
+ * Apply `one` to every expression string of a collection: each entry of a nested Array, or of a
+ * matrix (the result is a matrix of the same kind). Anything else is one expression. Each string
+ * goes through `one` exactly as a single string does, so the sandbox sees every entry.
+ */
+function eachExpression<R>(exprs: unknown, one: (expr: string) => R): unknown {
+  if (Array.isArray(exprs)) return exprs.map((e: unknown) => eachExpression(e, one));
+  if ((exprs as { isMatrix?: unknown } | null)?.isMatrix === true) {
+    return (exprs as BridgeMatrix).map((e) => eachExpression(e, one));
+  }
+  return one(exprs as string);
+}
+
 /**
  * Evaluate with the safe or the unsafe runner of one scope pair. The module-level `evaluate`
  * and the instance evaluator of `createInstanceEvaluator` share this body.
@@ -289,7 +306,7 @@ type ExpressionScope = Parameters<typeof _compileExpression>[1];
 function runEvaluate(
   safeRunner: EvaluateRunner,
   unsafeRunner: EvaluateRunner,
-  exprOrExprs: string | string[],
+  exprOrExprs: string | NestedExpressions | BridgeMatrix,
   scope: Record<string, unknown> | Scope | undefined,
   options: PhysicsEvaluateOptions | undefined
 ): unknown {
@@ -297,8 +314,13 @@ function runEvaluate(
   const bound = physics === undefined ? scope : physicsScope(scope, physics);
   const inner = options?.unsafe === true ? { unsafe: true as const } : undefined;
   const runner = options?.unsafe === true ? unsafeRunner : safeRunner;
-  if (Array.isArray(exprOrExprs)) return runner(exprOrExprs, bound, inner);
-  return runner(exprOrExprs, bound, inner);
+  // A collection evaluates each string with the same scope (mathjs).
+  return eachExpression(exprOrExprs, (expr) => runner(expr, bound, inner));
+}
+
+/** A compiled expression: `evaluate(scope?)` runs it. */
+export interface CompiledExpressionResult {
+  evaluate(scope?: Record<string, unknown> | Scope): unknown;
 }
 
 /**
@@ -311,7 +333,7 @@ function compileInScope(
   expr: string,
   options: PhysicsEvaluateOptions | undefined,
   parseExpression: typeof parse = parse
-) {
+): CompiledExpressionResult {
   const compiled = _compileExpression(
     parseExpression,
     options?.unsafe === true ? unsafeScope : safeScope,
@@ -495,6 +517,7 @@ function assertPhysicsOptions(options?: PhysicsEvaluateOptions): PhysicsScopeOpt
  * evaluate('e0', undefined, { physics: true, charge: 'scalar' }); // 1.602176634e-19
  * evaluate('1 - e0^2', undefined, { physics: true, charge: 'scalar' }); // near 1
  * evaluate('exp(1)', undefined, { physics: true }); // Euler's number
+ * evaluate([['1 + 1'], ['x']], { x: 3 });          // [[2], [3]]: each string, one scope
  * ```
  */
 export function evaluate(
@@ -507,24 +530,39 @@ export function evaluate(
   scope?: Record<string, unknown> | Scope,
   options?: PhysicsEvaluateOptions
 ): number[];
-/** Implementation signature of the overloads above; the documented contract is on the first overload. */
+/** Nested arrays of expressions give nested arrays of results. */
 export function evaluate(
-  exprOrExprs: string | string[],
+  exprs: NestedExpressions,
   scope?: Record<string, unknown> | Scope,
   options?: PhysicsEvaluateOptions
-): number | number[] {
-  return runEvaluate(_evaluate, _evaluateUnsafe, exprOrExprs, scope, options) as number | number[];
+): unknown[];
+/** A matrix of expressions gives a matrix of results. */
+export function evaluate(
+  exprs: BridgeMatrix,
+  scope?: Record<string, unknown> | Scope,
+  options?: PhysicsEvaluateOptions
+): BridgeMatrix;
+/** Implementation signature of the overloads above; the documented contract is on the first overload. */
+export function evaluate(
+  exprOrExprs: string | NestedExpressions | BridgeMatrix,
+  scope?: Record<string, unknown> | Scope,
+  options?: PhysicsEvaluateOptions
+): number | unknown[] | BridgeMatrix {
+  return runEvaluate(_evaluate, _evaluateUnsafe, exprOrExprs, scope, options) as
+    number | unknown[] | BridgeMatrix;
 }
 
 /**
  * Compile a math expression into a reusable CompiledExpression.
  *
  * More efficient than `evaluate` when the same expression is evaluated
- * many times with different variable bindings.
+ * many times with different variable bindings. An Array (nested or not) or a matrix of
+ * expression strings compiles each string, as `evaluate` evaluates each one, and gives the
+ * collection of compiled expressions in the same container.
  *
- * @param expr - Expression string to compile
+ * @param expr - Expression string to compile, or a collection of them
  * @param options - Optional flags. `{ physics: true }` adds CODATA physics constants.
- * @returns CompiledExpression with an evaluate(scope?) method
+ * @returns CompiledExpression with an evaluate(scope?) method, or the collection of them
  *
  * @example
  * ```ts
@@ -533,10 +571,24 @@ export function evaluate(
  * compiled.evaluate({ x: 3, y: 2 }); // 11
  * compileExpr('e0', { physics: true }).evaluate(); // 1.602176634e-19 C
  * compileExpr('1 - e0^2', { physics: true, charge: 'scalar' }).evaluate(); // near 1
+ * compileExpr(['2', '3 + 1']).map((c) => c.evaluate()); // [2, 4]
  * ```
  */
-export function compileExpr(expr: string, options?: PhysicsEvaluateOptions) {
-  return compileInScope(mathScope, unsafeMathScope, expr, options);
+export function compileExpr(exprs: BridgeMatrix, options?: PhysicsEvaluateOptions): BridgeMatrix;
+/** Nested arrays of expressions give nested arrays of compiled expressions. */
+export function compileExpr(exprs: NestedExpressions, options?: PhysicsEvaluateOptions): unknown[];
+/** One expression string gives one compiled expression. */
+export function compileExpr(
+  expr: string,
+  options?: PhysicsEvaluateOptions
+): CompiledExpressionResult;
+/** Implementation signature of the overloads above. */
+export function compileExpr(
+  expr: string | NestedExpressions | BridgeMatrix,
+  options?: PhysicsEvaluateOptions
+): CompiledExpressionResult | unknown[] | BridgeMatrix {
+  return eachExpression(expr, (one) => compileInScope(mathScope, unsafeMathScope, one, options)) as
+    CompiledExpressionResult | unknown[] | BridgeMatrix;
 }
 
 // ---------------------------------------------------------------------------
@@ -868,15 +920,20 @@ export function createInstanceEvaluator(
   const unsafeEvaluate = createEvaluate(scopedParse, unsafeScope, configFingerprint);
 
   function evaluateBound(
-    exprOrExprs: string | string[],
+    exprOrExprs: string | NestedExpressions | BridgeMatrix,
     scope?: Record<string, unknown> | Scope,
     options?: PhysicsEvaluateOptions
-  ): unknown | unknown[] {
+  ): unknown {
     return runEvaluate(safeEvaluate, unsafeEvaluate, exprOrExprs, scope, options);
   }
 
-  function compileBound(expr: string, options?: PhysicsEvaluateOptions) {
-    return compileInScope(safeScope, unsafeScope, expr, options, scopedParse);
+  function compileBound(
+    expr: string | NestedExpressions | BridgeMatrix,
+    options?: PhysicsEvaluateOptions
+  ): unknown {
+    return eachExpression(expr, (one) =>
+      compileInScope(safeScope, unsafeScope, one, options, scopedParse)
+    );
   }
 
   return {

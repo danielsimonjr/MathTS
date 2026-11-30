@@ -3,6 +3,7 @@ import { clone } from '../utils/object.js';
 import {
   arraySize,
   broadcastSizes,
+  broadcastTo,
   isEmptyIndex,
   validateIndexSourceSize,
 } from '../utils/array.js';
@@ -183,6 +184,26 @@ export const createSubset = /* #__PURE__ */ factory(
      * @returns broadcasted replacement that matches the size of index
      */
 
+    /**
+     * The replacement repeated to `size` by the broadcast rule; the replacement itself when the
+     * sizes do not broadcast, so the matrix reports the mismatch.
+     */
+    function broadcastEntries(replacement: unknown, size: number[]): unknown {
+      const rep = (replacement as { toArray?: () => unknown } | null)?.toArray
+        ? (replacement as { toArray(): unknown }).toArray()
+        : replacement;
+      if (!Array.isArray(rep)) {
+        const fill = (axis: number): unknown =>
+          axis === size.length ? rep : Array.from({ length: size[axis] }, () => fill(axis + 1));
+        return fill(0);
+      }
+      try {
+        return broadcastTo(rep, size);
+      } catch {
+        return replacement;
+      }
+    }
+
     function _broadcastReplacement(replacement: unknown, index: IndexLike): unknown {
       if (typeof replacement === 'string') {
         throw new Error("can't boradcast a string");
@@ -215,7 +236,11 @@ export const createSubset = /* #__PURE__ */ factory(
         try {
           return add(replacement, zeros(indexSize));
         } catch {
-          return replacement;
+          // `add` of the factory scope can be the scalar `addScalar` (the native scope binds the
+          // element-wise `add` after this factory), and an operand that `add` does not take
+          // (a Unit) also lands here. Repeat the entries to the index size instead, as the sum
+          // with zeros would: a scalar fills it, and an axis of length 1 stretches.
+          return broadcastEntries(replacement, indexSize);
         }
       } else {
         return replacement;

@@ -58,11 +58,13 @@ export const createAcsc = /* #__PURE__ */ factory(
           return acscNumber(x);
         }
         // acsc(x) = asin(1/x). At 0 this is casin(±∞) = ±π/2 + i∞ (C99), not mathjs `∞i`.
-        return new Complex(1 / x, 0).asin();
+        return new Complex(1 / x, x > 0 && 1 / x !== Infinity ? -0 : 0).asin();
       },
 
       Complex: function (x: Complex) {
-        return x.inverse().asin();
+        // At 0 this stays asin(1/0) = asin(∞ + ∞i); elsewhere the Complex method stays finite
+        // where 1/x overflows (|x| < 2^-1000).
+        return x.re === 0 && x.im === 0 ? x.inverse().asin() : x.acsc();
       },
 
       BigNumber: function (x: BigNumber): BigNumber {

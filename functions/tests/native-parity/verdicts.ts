@@ -41,10 +41,22 @@ const CONFIG_MATRIX = v(
   'equivalent',
   'same values; mathjs follows config.matrix (Matrix), native returns an Array or keeps the input storage'
 );
-const COMPLEX_INFINITY = v(
-  'needs-review',
-  'the result is complex infinity; mathjs and native pick different (Infinity / NaN) parts. ' +
-    'C99 Annex G and NumPy return inf+nanj style values; no single right answer'
+const POLE_INFINITY = v(
+  'native-better',
+  'a pole at 0+0i: the value is complex infinity. Native gives inf + inf i (the reciprocal of ' +
+    '0+0i, an infinity as C99 G.5.1 requires for a nonzero over zero); mathjs NaN + NaN i, which ' +
+    'loses that the result is infinite'
+);
+const DIVIDE_BY_COMPLEX_ZERO = v(
+  'equivalent',
+  '(5+0i)/(0+0i): both are complex infinity. Native inf + NaN i is exactly the C99 G.5.1 ' +
+    '_Cdivd recovery (copysign(inf, c)*a, copysign(inf, c)*b); mathjs gives inf + inf i'
+);
+const INVERSE_OF_COMPLEX_ZERO = v(
+  'equivalent',
+  'the argument 1/(0+0i) is complex infinity, so the result has no single real part. Native ' +
+    'evaluates the C99 value at 1/0 = inf + inf i (G.6.1: casin(inf + i inf) = pi/4 + i inf, ' +
+    'cacos(inf + i inf) = pi/4 - i inf); mathjs special-cases the limit along the real axis'
 );
 const NOT_A_FILTER = v(
   'native-stricter',
@@ -53,6 +65,11 @@ const NOT_A_FILTER = v(
 const RANDOM_DOMAIN = v(
   'native-stricter',
   'a negative bound or count; mathjs returns, native rejects the out-of-domain argument'
+);
+const COMPLEX_DECIMALS = v(
+  'native-stricter',
+  'a non-integer decimal count (0.5); mathjs (complex.js) returns ceil(x * 10^0.5) / 10^0.5, ' +
+    'native rejects the count as it does for a number'
 );
 const KEEP_EXACT = v(
   'by-design',
@@ -72,30 +89,31 @@ export const VERDICTS: Readonly<Record<string, VerdictNote>> = {
       'mathjs Complex gives -1.8184'
   ),
   'asech(Complex)': v(
-    'needs-review',
-    'asech(-3+0i): native -1.9106i, mathjs and SymPy +1.9106i; native asech(-3) (number) gives ' +
-      '+1.9106i, so the two native paths disagree (1/z turns +0i into -0i before acosh)'
+    'equivalent',
+    'asech(-3+0i) lies on the cut (-inf, 0]: the two values are its two edges. Native follows ' +
+      'the sign of the zero (C99 Annex G): 1/(-3+0i) = -1/3 - 0i and acosh(-1/3 - 0i) = ' +
+      '-1.9106i, the limit from the upper half-plane (asech(-3 + 1e-300i) = -1.9106i, checked ' +
+      'against a 448-bit reference in core/tests/types/complex-reciprocal-inverses-1847.test.ts). ' +
+      'mathjs, SymPy and the native number path evaluate the real -3: +1.9106i'
   ),
-  'acsc(Complex)': COMPLEX_INFINITY,
-  'asec(Complex)': COMPLEX_INFINITY,
+  'acsc(Complex)': INVERSE_OF_COMPLEX_ZERO,
+  'asec(Complex)': INVERSE_OF_COMPLEX_ZERO,
   'asec(number)': v(
-    'needs-review',
-    'asec(0): native 0 - inf i (C99 cacos(+inf + 0i) = +0 - i inf), mathjs 0 + inf i'
+    'equivalent',
+    'asec(0) is complex infinity on the cut: native acos(1/0) with the IEEE 1/0 = +inf, C99 ' +
+      'cacos(+inf + 0i) = +0 - i inf (pinned by functions/tests/g08-inverse-special-zero.test.ts); ' +
+      'mathjs gives the other edge, 0 + inf i'
   ),
-  'cot(Complex)': COMPLEX_INFINITY,
-  'csc(Complex)': COMPLEX_INFINITY,
-  'csch(Complex)': COMPLEX_INFINITY,
-  'divide(Unit,Complex)': COMPLEX_INFINITY,
-  'divideScalar(Unit,Complex)': COMPLEX_INFINITY,
-  'dotDivide(Unit,Complex)': COMPLEX_INFINITY,
+  'cot(Complex)': POLE_INFINITY,
+  'csc(Complex)': POLE_INFINITY,
+  'csch(Complex)': POLE_INFINITY,
+  'divide(Unit,Complex)': DIVIDE_BY_COMPLEX_ZERO,
+  'divideScalar(Unit,Complex)': DIVIDE_BY_COMPLEX_ZERO,
+  'dotDivide(Unit,Complex)': DIVIDE_BY_COMPLEX_ZERO,
   'log10(Complex)': v(
-    'native-wrong',
-    'log10(0+0i): native -inf + NaN i, mathjs +inf + inf i; the C99 / NumPy value is -inf + 0i ' +
-      '(native has the right real part, a NaN imaginary part)'
-  ),
-  'log2(Complex)': v(
-    'native-wrong',
-    'log2(0+0i): native -inf + NaN i; mathjs and C99 / NumPy give -inf + 0i'
+    'native-better',
+    'log10(0+0i): native -inf + 0i, the C99 G.6.3.2 value clog(+0 + i0) = -inf + i0 divided by ' +
+      'ln 10 (NumPy follows C99 here); mathjs +inf + inf i'
   ),
   'lgamma(Complex)': v(
     'native-better',
@@ -136,11 +154,6 @@ export const VERDICTS: Readonly<Record<string, VerdictNote>> = {
     'a sparse map whose callback returns an array per element; mathjs drops the results to 0, ' +
       'native stores them (#1852 row 8: native keeps the datatype of sparse map results)'
   ),
-  'pow(Unit,BigNumber)': v(
-    'native-wrong',
-    'pow(2 m, bignumber(2)): native drops the BigNumber to a number value (4 m^2 as number); ' +
-      'the exact type is lost (plan G06 keeps BigNumber results)'
-  ),
   'std(Matrix,BigNumber)': STAT_SPARSE,
   'std(Matrix,BigNumber,string)': STAT_SPARSE,
   'std(Matrix,number)': STAT_SPARSE,
@@ -178,22 +191,30 @@ export const VERDICTS: Readonly<Record<string, VerdictNote>> = {
   'atan2(SparseMatrix,BigNumber)': v('equivalent', 'same values; native keeps sparse storage'),
   'atan2(SparseMatrix,DenseMatrix)': v('equivalent', 'same values; native keeps sparse storage'),
   'atan2(SparseMatrix,number)': v('equivalent', 'same values; native keeps sparse storage'),
-  'bernoulli(BigNumber)': v(
-    'native-wrong',
-    'bernoulli(bignumber(2)) is the number 1/6 natively; mathjs keeps BigNumber (exact type lost)'
-  ),
-  'bernoulli(Fraction)': v(
-    'native-wrong',
-    'bernoulli(fraction(2)) is the float 0.1666... natively; mathjs returns the exact Fraction 1/6'
-  ),
-  'bernoulli(bigint)': v(
-    'native-wrong',
-    'bernoulli(2n) is the float 0.1666... natively; mathjs returns the exact Fraction 1/6'
-  ),
   'cbrt(Complex,boolean)': CONFIG_MATRIX,
-  'ceil(bigint)': v('native-wrong', 'ceil(2n) returns a Fraction natively; a bigint is expected'),
-  'fix(bigint)': v('native-wrong', 'fix(2n) returns a Fraction natively; a bigint is expected'),
-  'floor(bigint)': v('native-wrong', 'floor(2n) returns a Fraction natively; a bigint is expected'),
+  // #1860 (family D): the variadic form flattens collections and takes the array form, the NumPy
+  // definition for complex data: np.var(x, ddof=1) = sum(|x - mean(x)|^2) / (n - 1), a real
+  // non-negative number. variance(2, 2+i) = (1/4 + 1/4) / 1 = 0.5; mathjs gives the complex
+  // sum((x - mean)^2) / (n - 1) = -0.5 + 0i, which is not a variance.
+  'variance(...any)': v(
+    'native-better',
+    'variance(2, 2+i) is 0.5 (NumPy np.var(ddof=1) of complex data); mathjs -0.5+0i is not real-valued variance'
+  ),
+  'std(...any)': v(
+    'native-better',
+    'std(2, 2+i) is sqrt(0.5) (NumPy np.std(ddof=1)); mathjs returns 0.707i, the root of its negative "variance"'
+  ),
+  // #1860: a decimal count of a Complex must be an integer, as for a number (mathjs's own number
+  // kernel and fix(Complex, 0.5) refuse 0.5); complex.js scales by 10^0.5, which rounds to no
+  // decimal grid at all.
+  'ceil(Complex,number)': COMPLEX_DECIMALS,
+  'ceil(Complex,BigNumber)': COMPLEX_DECIMALS,
+  'ceil(Complex,Array)': COMPLEX_DECIMALS,
+  'ceil(Complex,Matrix)': COMPLEX_DECIMALS,
+  'floor(Complex,number)': COMPLEX_DECIMALS,
+  'floor(Complex,BigNumber)': COMPLEX_DECIMALS,
+  'floor(Complex,Array)': COMPLEX_DECIMALS,
+  'floor(Complex,Matrix)': COMPLEX_DECIMALS,
   'compare(BigNumber,BigNumber)': v(
     'equivalent',
     'native compare returns the number -1/0/1 for every type; mathjs returns the operand type'
@@ -214,12 +235,6 @@ export const VERDICTS: Readonly<Record<string, VerdictNote>> = {
   'log2(bigint)': v('equivalent', 'log2(2n) is a BigNumber natively; see log(bigint)'),
   'mean(Matrix,BigNumber)': STAT_SPARSE,
   'mean(Matrix,number)': STAT_SPARSE,
-  'nthRoot(Array,BigNumber)': v(
-    'native-wrong',
-    'nthRoot([1,2], bignumber(2)) loses the BigNumber root type natively (number elements)'
-  ),
-  'nthRoot(DenseMatrix,BigNumber)': v('native-wrong', 'BigNumber root type lost; see Array'),
-  'nthRoot(SparseMatrix,BigNumber)': v('native-wrong', 'BigNumber root type lost; see Array'),
   'nthRoot(BigNumber)': v(
     'equivalent',
     'nthRoot(bignumber(0)) is BigNumber 0 natively, number 0 in mathjs; native keeps the type'
@@ -284,12 +299,25 @@ export const VERDICTS: Readonly<Record<string, VerdictNote>> = {
   ),
   'freqz(Matrix,Matrix,number)': v('native-stricter', 'a 2-D coefficient matrix; see Array'),
   'leftShift(BigNumber,BigNumber)': v(
-    'needs-review',
-    'a negative shift count; mathjs returns a value, native rejects it'
+    'native-stricter',
+    'a negative shift count: x << n is x * 2^n only for n >= 0. Python int raises ValueError ' +
+      '("negative shift count") and NumPy documents no meaning for it (the C shift is undefined); ' +
+      'native rejects it, mathjs returns NaN'
   ),
-  'leftShift(bigint,bigint)': v('needs-review', 'a negative shift count; see BigNumber'),
-  'rightArithShift(BigNumber,BigNumber)': v('needs-review', 'a negative shift count'),
-  'rightArithShift(bigint,bigint)': v('needs-review', 'a negative shift count'),
+  'leftShift(bigint,bigint)': v(
+    'native-stricter',
+    'a negative shift count; see leftShift(BigNumber,BigNumber). mathjs returns the JavaScript ' +
+      'BigInt result (-3n << -3n = -1n, a right shift)'
+  ),
+  'rightArithShift(BigNumber,BigNumber)': v(
+    'native-stricter',
+    'a negative shift count; see leftShift(BigNumber,BigNumber)'
+  ),
+  'rightArithShift(bigint,bigint)': v(
+    'native-stricter',
+    'a negative shift count; see leftShift(BigNumber,BigNumber). mathjs returns the JavaScript ' +
+      'BigInt result (-3n >> -3n = -24n, a left shift)'
+  ),
   'pickRandom(Array,Array)': v(
     'native-stricter',
     'weights with another length than the values; mathjs returns, native rejects'

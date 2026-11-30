@@ -124,7 +124,7 @@
     },
     "bernoulli": {
       "signatures": 4,
-      "ok": 1,
+      "ok": 4,
       "native": "typed",
       "owner": "functions"
     },
@@ -190,7 +190,7 @@
     },
     "ceil": {
       "signatures": 38,
-      "ok": 6,
+      "ok": 31,
       "native": "typed",
       "owner": "functions"
     },
@@ -244,7 +244,7 @@
     },
     "compile": {
       "signatures": 3,
-      "ok": 1,
+      "ok": 2,
       "native": "untyped",
       "owner": "functions"
     },
@@ -268,7 +268,7 @@
     },
     "conj": {
       "signatures": 7,
-      "ok": 5,
+      "ok": 6,
       "native": "typed",
       "owner": "functions"
     },
@@ -496,7 +496,7 @@
     },
     "fix": {
       "signatures": 38,
-      "ok": 6,
+      "ok": 35,
       "native": "typed",
       "owner": "functions"
     },
@@ -508,7 +508,7 @@
     },
     "floor": {
       "signatures": 38,
-      "ok": 6,
+      "ok": 31,
       "native": "typed",
       "owner": "functions"
     },
@@ -724,7 +724,7 @@
     },
     "log": {
       "signatures": 5,
-      "ok": 3,
+      "ok": 4,
       "native": "typed",
       "owner": "functions"
     },
@@ -742,7 +742,7 @@
     },
     "log2": {
       "signatures": 6,
-      "ok": 4,
+      "ok": 5,
       "native": "typed",
       "owner": "functions"
     },
@@ -856,7 +856,7 @@
     },
     "multinomial": {
       "signatures": 3,
-      "ok": 2,
+      "ok": 3,
       "native": "typed",
       "owner": "functions"
     },
@@ -886,7 +886,7 @@
     },
     "nthRoot": {
       "signatures": 30,
-      "ok": 9,
+      "ok": 25,
       "native": "typed",
       "owner": "functions"
     },
@@ -958,13 +958,13 @@
     },
     "pickRandom": {
       "signatures": 18,
-      "ok": 2,
+      "ok": 4,
       "native": "typed",
       "owner": "functions"
     },
     "pinv": {
       "signatures": 3,
-      "ok": 2,
+      "ok": 3,
       "native": "typed",
       "owner": "functions"
     },
@@ -976,7 +976,7 @@
     },
     "pow": {
       "signatures": 11,
-      "ok": 6,
+      "ok": 11,
       "native": "typed",
       "owner": "functions"
     },
@@ -1042,7 +1042,7 @@
     },
     "resolve": {
       "signatures": 15,
-      "ok": 9,
+      "ok": 10,
       "native": "typed",
       "owner": "functions"
     },
@@ -1162,7 +1162,7 @@
     },
     "sign": {
       "signatures": 8,
-      "ok": 7,
+      "ok": 8,
       "native": "typed",
       "owner": "functions"
     },
@@ -1288,7 +1288,7 @@
     },
     "subset": {
       "signatures": 11,
-      "ok": 9,
+      "ok": 11,
       "native": "typed",
       "owner": "functions"
     },
@@ -1336,7 +1336,7 @@
     },
     "to": {
       "signatures": 10,
-      "ok": 2,
+      "ok": 4,
       "native": "typed",
       "owner": "functions"
     },
@@ -1366,13 +1366,13 @@
     },
     "unaryMinus": {
       "signatures": 8,
-      "ok": 7,
+      "ok": 8,
       "native": "typed",
       "owner": "functions"
     },
     "unaryPlus": {
       "signatures": 10,
-      "ok": 9,
+      "ok": 10,
       "native": "typed",
       "owner": "functions"
     },
@@ -1454,8 +1454,8 @@
       "fn": "acsc",
       "sig": "Complex",
       "cls": "value-differs",
-      "verdict": "needs-review",
-      "note": "the result is complex infinity; mathjs and native pick different (Infinity / NaN) parts. C99 Annex G and NumPy return inf+nanj style values; no single right answer",
+      "verdict": "equivalent",
+      "note": "the argument 1/(0+0i) is complex infinity, so the result has no single real part. Native evaluates the C99 value at 1/0 = inf + inf i (G.6.1: casin(inf + i inf) = pi/4 + i inf, cacos(inf + i inf) = pi/4 - i inf); mathjs special-cases the limit along the real axis",
       "sample": {
         "args": "cx(0,0)",
         "mathjs": "{\"k\":\"Complex\",\"v\":[1.570796327,\"Infinity\"]}",
@@ -1498,8 +1498,8 @@
       "fn": "asec",
       "sig": "Complex",
       "cls": "value-differs",
-      "verdict": "needs-review",
-      "note": "the result is complex infinity; mathjs and native pick different (Infinity / NaN) parts. C99 Annex G and NumPy return inf+nanj style values; no single right answer",
+      "verdict": "equivalent",
+      "note": "the argument 1/(0+0i) is complex infinity, so the result has no single real part. Native evaluates the C99 value at 1/0 = inf + inf i (G.6.1: casin(inf + i inf) = pi/4 + i inf, cacos(inf + i inf) = pi/4 - i inf); mathjs special-cases the limit along the real axis",
       "sample": {
         "args": "cx(0,0)",
         "mathjs": "{\"k\":\"Complex\",\"v\":[0,\"Infinity\"]}",
@@ -1510,8 +1510,8 @@
       "fn": "asec",
       "sig": "number",
       "cls": "value-differs",
-      "verdict": "needs-review",
-      "note": "asec(0): native 0 - inf i (C99 cacos(+inf + 0i) = +0 - i inf), mathjs 0 + inf i",
+      "verdict": "equivalent",
+      "note": "asec(0) is complex infinity on the cut: native acos(1/0) with the IEEE 1/0 = +inf, C99 cacos(+inf + 0i) = +0 - i inf (pinned by functions/tests/g08-inverse-special-zero.test.ts); mathjs gives the other edge, 0 + inf i",
       "sample": {
         "args": "0",
         "mathjs": "{\"k\":\"Complex\",\"v\":[0,\"Infinity\"]}",
@@ -1522,8 +1522,8 @@
       "fn": "asech",
       "sig": "Complex",
       "cls": "value-differs",
-      "verdict": "needs-review",
-      "note": "asech(-3+0i): native -1.9106i, mathjs and SymPy +1.9106i; native asech(-3) (number) gives +1.9106i, so the two native paths disagree (1/z turns +0i into -0i before acosh)",
+      "verdict": "equivalent",
+      "note": "asech(-3+0i) lies on the cut (-inf, 0]: the two values are its two edges. Native follows the sign of the zero (C99 Annex G): 1/(-3+0i) = -1/3 - 0i and acosh(-1/3 - 0i) = -1.9106i, the limit from the upper half-plane (asech(-3 + 1e-300i) = -1.9106i, checked against a 448-bit reference in core/tests/types/complex-reciprocal-inverses-1847.test.ts). mathjs, SymPy and the native number path evaluate the real -3: +1.9106i",
       "sample": {
         "args": "cx(-3,0)",
         "mathjs": "{\"k\":\"Complex\",\"v\":[0,1.910633236]}",
@@ -1579,42 +1579,6 @@
       }
     },
     {
-      "fn": "bernoulli",
-      "sig": "BigNumber",
-      "cls": "kind-differs",
-      "verdict": "native-wrong",
-      "note": "bernoulli(bignumber(2)) is the number 1/6 natively; mathjs keeps BigNumber (exact type lost)",
-      "sample": {
-        "args": "bn(2)",
-        "mathjs": "{\"k\":\"BigNumber\",\"v\":0.1666666667}",
-        "native": "{\"k\":\"number\",\"v\":0.1666666667}"
-      }
-    },
-    {
-      "fn": "bernoulli",
-      "sig": "Fraction",
-      "cls": "kind-differs",
-      "verdict": "native-wrong",
-      "note": "bernoulli(fraction(2)) is the float 0.1666... natively; mathjs returns the exact Fraction 1/6",
-      "sample": {
-        "args": "frac(2)",
-        "mathjs": "{\"k\":\"Fraction\",\"v\":0.1666666667}",
-        "native": "{\"k\":\"number\",\"v\":0.1666666667}"
-      }
-    },
-    {
-      "fn": "bernoulli",
-      "sig": "bigint",
-      "cls": "kind-differs",
-      "verdict": "native-wrong",
-      "note": "bernoulli(2n) is the float 0.1666... natively; mathjs returns the exact Fraction 1/6",
-      "sample": {
-        "args": "2n",
-        "mathjs": "{\"k\":\"Fraction\",\"v\":0.1666666667}",
-        "native": "{\"k\":\"number\",\"v\":0.1666666667}"
-      }
-    },
-    {
       "fn": "bin",
       "sig": "number,BigNumber",
       "cls": "native-throws-other",
@@ -1652,200 +1616,50 @@
     },
     {
       "fn": "ceil",
-      "sig": "Array,BigNumber",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "[1,2], bn(2)",
-        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":1},{\"k\":\"BigNumber\",\"v\":2}]}",
-        "native": "TypeError: Too many arguments in function ceil (expected: 1, actual: 2)"
-      }
-    },
-    {
-      "fn": "ceil",
-      "sig": "Array,BigNumber,Unit",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "[2.567 m,3.123 m], bn(2), unit(cm)",
-        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"Unit\",\"v\":[{\"k\":\"number\",\"v\":2.567},\"cm\"]},{\"k\":\"Unit\",\"v\":[{\"k\":\"number\",\"v\":3.123},\"cm\"]}]}",
-        "native": "TypeError: Too many arguments in function ceil (expected: 1, actual: 3)"
-      }
-    },
-    {
-      "fn": "ceil",
-      "sig": "Array,Unit",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "[2.567 m,3.123 m], unit(cm)",
-        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"Unit\",\"v\":[{\"k\":\"number\",\"v\":2.57},\"cm\"]},{\"k\":\"Unit\",\"v\":[{\"k\":\"number\",\"v\":3.13},\"cm\"]}]}",
-        "native": "TypeError: Too many arguments in function ceil (expected: 1, actual: 2)"
-      }
-    },
-    {
-      "fn": "ceil",
-      "sig": "Array,number",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "[1,2], 2",
-        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":2}]}",
-        "native": "TypeError: Too many arguments in function ceil (expected: 1, actual: 2)"
-      }
-    },
-    {
-      "fn": "ceil",
-      "sig": "Array,number,Unit",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "[2.567 m,3.123 m], 2, unit(cm)",
-        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"Unit\",\"v\":[{\"k\":\"number\",\"v\":2.567},\"cm\"]},{\"k\":\"Unit\",\"v\":[{\"k\":\"number\",\"v\":3.123},\"cm\"]}]}",
-        "native": "TypeError: Too many arguments in function ceil (expected: 1, actual: 3)"
-      }
-    },
-    {
-      "fn": "ceil",
-      "sig": "BigNumber,Array",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "bn(2), [1,2]",
-        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":2},{\"k\":\"BigNumber\",\"v\":2}]}",
-        "native": "TypeError: Too many arguments in function ceil (expected: 1, actual: 2)"
-      }
-    },
-    {
-      "fn": "ceil",
-      "sig": "BigNumber,BigNumber",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "bn(2), bn(2)",
-        "mathjs": "{\"k\":\"BigNumber\",\"v\":2}",
-        "native": "TypeError: Too many arguments in function ceil (expected: 1, actual: 2)"
-      }
-    },
-    {
-      "fn": "ceil",
-      "sig": "BigNumber,Matrix",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "bn(2), dense([1,2])",
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"BigNumber\",\"v\":2},{\"k\":\"BigNumber\",\"v\":2}]}",
-        "native": "TypeError: Too many arguments in function ceil (expected: 1, actual: 2)"
-      }
-    },
-    {
-      "fn": "ceil",
       "sig": "Complex,Array",
-      "cls": "native-missing",
-      "verdict": "gap",
+      "cls": "native-throws-other",
+      "verdict": "native-stricter",
+      "note": "a non-integer decimal count (0.5); mathjs (complex.js) returns ceil(x * 10^0.5) / 10^0.5, native rejects the count as it does for a number",
       "sample": {
-        "args": "cx(2,1), [1,2]",
-        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[2,1]},{\"k\":\"Complex\",\"v\":[2,1]}]}",
-        "native": "TypeError: Too many arguments in function ceil (expected: 1, actual: 2)"
+        "args": "cx(0.5,-2), [-1,0.5,3]",
+        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[10,0]},{\"k\":\"Complex\",\"v\":[0.632455532,-1.897366596]},{\"k\":\"Complex\",\"v\":[0.5,-2]}]}",
+        "native": "RangeError: number of decimals in function ceil must be an integer"
       }
     },
     {
       "fn": "ceil",
       "sig": "Complex,BigNumber",
-      "cls": "native-missing",
-      "verdict": "gap",
+      "cls": "native-throws-other",
+      "verdict": "native-stricter",
+      "note": "a non-integer decimal count (0.5); mathjs (complex.js) returns ceil(x * 10^0.5) / 10^0.5, native rejects the count as it does for a number",
       "sample": {
-        "args": "cx(2,1), bn(2)",
-        "mathjs": "{\"k\":\"Complex\",\"v\":[2,1]}",
-        "native": "TypeError: Too many arguments in function ceil (expected: 1, actual: 2)"
+        "args": "cx(0.5,-2), bn(0.5)",
+        "mathjs": "{\"k\":\"Complex\",\"v\":[0.632455532,-1.897366596]}",
+        "native": "RangeError: number of decimals in function ceil must be an integer"
       }
     },
     {
       "fn": "ceil",
       "sig": "Complex,Matrix",
-      "cls": "native-missing",
-      "verdict": "gap",
+      "cls": "native-throws-other",
+      "verdict": "native-stricter",
+      "note": "a non-integer decimal count (0.5); mathjs (complex.js) returns ceil(x * 10^0.5) / 10^0.5, native rejects the count as it does for a number",
       "sample": {
-        "args": "cx(2,1), dense([1,2])",
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Complex\",\"v\":[2,1]},{\"k\":\"Complex\",\"v\":[2,1]}]}",
-        "native": "TypeError: Too many arguments in function ceil (expected: 1, actual: 2)"
+        "args": "cx(0.5,-2), dense([-1,0.5,3])",
+        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Complex\",\"v\":[10,0]},{\"k\":\"Complex\",\"v\":[0.632455532,-1.897366596]},{\"k\":\"Complex\",\"v\":[0.5,-2]}]}",
+        "native": "RangeError: number of decimals in function ceil must be an integer"
       }
     },
     {
       "fn": "ceil",
       "sig": "Complex,number",
-      "cls": "native-missing",
-      "verdict": "gap",
+      "cls": "native-throws-other",
+      "verdict": "native-stricter",
+      "note": "a non-integer decimal count (0.5); mathjs (complex.js) returns ceil(x * 10^0.5) / 10^0.5, native rejects the count as it does for a number",
       "sample": {
-        "args": "cx(2,1), 2",
-        "mathjs": "{\"k\":\"Complex\",\"v\":[2,1]}",
-        "native": "TypeError: Too many arguments in function ceil (expected: 1, actual: 2)"
-      }
-    },
-    {
-      "fn": "ceil",
-      "sig": "DenseMatrix,BigNumber",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "dense([1,2]), bn(2)",
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"BigNumber\",\"v\":1},{\"k\":\"BigNumber\",\"v\":2}]}",
-        "native": "TypeError: Too many arguments in function ceil (expected: 1, actual: 2)"
-      }
-    },
-    {
-      "fn": "ceil",
-      "sig": "DenseMatrix,number",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "dense([1,2]), 2",
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":2}]}",
-        "native": "TypeError: Too many arguments in function ceil (expected: 1, actual: 2)"
-      }
-    },
-    {
-      "fn": "ceil",
-      "sig": "Fraction,Array",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "frac(2), [1,2]",
-        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"Fraction\",\"v\":2},{\"k\":\"Fraction\",\"v\":2}]}",
-        "native": "TypeError: Too many arguments in function ceil (expected: 1, actual: 2)"
-      }
-    },
-    {
-      "fn": "ceil",
-      "sig": "Fraction,BigNumber",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "frac(2), bn(2)",
-        "mathjs": "{\"k\":\"Fraction\",\"v\":2}",
-        "native": "TypeError: Too many arguments in function ceil (expected: 1, actual: 2)"
-      }
-    },
-    {
-      "fn": "ceil",
-      "sig": "Fraction,Matrix",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "frac(2), dense([1,2])",
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Fraction\",\"v\":2},{\"k\":\"Fraction\",\"v\":2}]}",
-        "native": "TypeError: Too many arguments in function ceil (expected: 1, actual: 2)"
-      }
-    },
-    {
-      "fn": "ceil",
-      "sig": "Fraction,number",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "frac(2), 2",
-        "mathjs": "{\"k\":\"Fraction\",\"v\":2}",
-        "native": "TypeError: Too many arguments in function ceil (expected: 1, actual: 2)"
+        "args": "cx(0.5,-2), 0.5",
+        "mathjs": "{\"k\":\"Complex\",\"v\":[0.632455532,-1.897366596]}",
+        "native": "RangeError: number of decimals in function ceil must be an integer"
       }
     },
     {
@@ -1855,7 +1669,7 @@
       "sample": {
         "args": "dense([1,2]), bn(2), unit(2 m)",
         "mathjs": "TypeError: Too many arguments in function ceil (expected: 2, actual: 3)",
-        "native": "TypeError: Too many arguments in function ceil (expected: 1, actual: 3)"
+        "native": "TypeError: Too many arguments in function ceil (expected: 2, actual: 3)"
       }
     },
     {
@@ -1865,7 +1679,7 @@
       "sample": {
         "args": "dense([1,2]), unit(2 m)",
         "mathjs": "TypeError: Too many arguments in function ceil (expected: 2, actual: 3)",
-        "native": "TypeError: Too many arguments in function ceil (expected: 1, actual: 2)"
+        "native": "TypeError: Too many arguments in function ceil (expected: 2, actual: 3)"
       }
     },
     {
@@ -1875,129 +1689,7 @@
       "sample": {
         "args": "dense([1,2]), 2, unit(2 m)",
         "mathjs": "TypeError: Too many arguments in function ceil (expected: 2, actual: 3)",
-        "native": "TypeError: Too many arguments in function ceil (expected: 1, actual: 3)"
-      }
-    },
-    {
-      "fn": "ceil",
-      "sig": "SparseMatrix,BigNumber",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "sparse([[1,0],[0,2]]), bn(2)",
-        "mathjs": "{\"k\":\"SparseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":1},{\"k\":\"number\",\"v\":0}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0},{\"k\":\"BigNumber\",\"v\":2}]}]}",
-        "native": "TypeError: Too many arguments in function ceil (expected: 1, actual: 2)"
-      }
-    },
-    {
-      "fn": "ceil",
-      "sig": "SparseMatrix,number",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "sparse([[1,0],[0,2]]), 2",
-        "mathjs": "{\"k\":\"SparseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":0}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":2}]}]}",
-        "native": "TypeError: Too many arguments in function ceil (expected: 1, actual: 2)"
-      }
-    },
-    {
-      "fn": "ceil",
-      "sig": "Unit,BigNumber,Unit",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "unit(cm), bn(2), unit(cm)",
-        "mathjs": "{\"k\":\"Unit\",\"v\":[{\"k\":\"number\",\"v\":0.01},\"cm\"]}",
-        "native": "TypeError: Unexpected type of argument in function ceil (expected: number or Array or Complex or Fraction or BigNumber or Float64Array or..."
-      }
-    },
-    {
-      "fn": "ceil",
-      "sig": "Unit,Unit",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "unit(cm), unit(cm)",
-        "mathjs": "{\"k\":\"Unit\",\"v\":[{\"k\":\"number\",\"v\":0.01},\"cm\"]}",
-        "native": "TypeError: Unexpected type of argument in function ceil (expected: number or Array or Complex or Fraction or BigNumber or Float64Array or..."
-      }
-    },
-    {
-      "fn": "ceil",
-      "sig": "Unit,number,Unit",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "unit(cm), 2, unit(cm)",
-        "mathjs": "{\"k\":\"Unit\",\"v\":[{\"k\":\"number\",\"v\":0.01},\"cm\"]}",
-        "native": "TypeError: Unexpected type of argument in function ceil (expected: number or Array or Complex or Fraction or BigNumber or Float64Array or..."
-      }
-    },
-    {
-      "fn": "ceil",
-      "sig": "bigint",
-      "cls": "kind-differs",
-      "verdict": "native-wrong",
-      "note": "ceil(2n) returns a Fraction natively; a bigint is expected",
-      "sample": {
-        "args": "2n",
-        "mathjs": "{\"k\":\"bigint\",\"v\":\"2\"}",
-        "native": "{\"k\":\"Fraction\",\"v\":2}"
-      }
-    },
-    {
-      "fn": "ceil",
-      "sig": "bigint,BigNumber",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "2n, bn(2)",
-        "mathjs": "{\"k\":\"bigint\",\"v\":\"2\"}",
-        "native": "TypeError: Too many arguments in function ceil (expected: 1, actual: 2)"
-      }
-    },
-    {
-      "fn": "ceil",
-      "sig": "bigint,number",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "2n, 2",
-        "mathjs": "{\"k\":\"bigint\",\"v\":\"2\"}",
-        "native": "TypeError: Too many arguments in function ceil (expected: 1, actual: 2)"
-      }
-    },
-    {
-      "fn": "ceil",
-      "sig": "number,Array",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "2, [1,2]",
-        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":2},{\"k\":\"number\",\"v\":2}]}",
-        "native": "TypeError: Too many arguments in function ceil (expected: 1, actual: 2)"
-      }
-    },
-    {
-      "fn": "ceil",
-      "sig": "number,Matrix",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "2, dense([1,2])",
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":2},{\"k\":\"number\",\"v\":2}]}",
-        "native": "TypeError: Too many arguments in function ceil (expected: 1, actual: 2)"
-      }
-    },
-    {
-      "fn": "ceil",
-      "sig": "number,number",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "2, 2",
-        "mathjs": "{\"k\":\"number\",\"v\":2}",
-        "native": "TypeError: Too many arguments in function ceil (expected: 1, actual: 2)"
+        "native": "TypeError: Too many arguments in function ceil (expected: 2, actual: 3)"
       }
     },
     {
@@ -2128,23 +1820,12 @@
     },
     {
       "fn": "compile",
-      "sig": "Array",
-      "cls": "native-throws-other",
-      "verdict": "probable-gap",
-      "sample": {
-        "args": "[\"2\",\"3+1\"]",
-        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"Object\",\"v\":[[\"evaluate\",{\"k\":\"function\"}]]},{\"k\":\"Object\",\"v\":[[\"evaluate\",{\"k\":\"function\"}]]}]}",
-        "native": "Error: Unknown node type: Array"
-      }
-    },
-    {
-      "fn": "compile",
       "sig": "Matrix",
       "cls": "both-throw",
       "sample": {
         "args": "dense([1,2])",
         "mathjs": "TypeError: Unexpected type of argument in function parse (expected: string or Array or Matrix or boolean, actual: number, index: 0)",
-        "native": "TypeError: String expected"
+        "native": "TypeError: Unexpected type of argument in function parse (expected: string or Array or Matrix, actual: number, index: 0)"
       }
     },
     {
@@ -2160,22 +1841,11 @@
       }
     },
     {
-      "fn": "conj",
-      "sig": "Unit",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "unit(2 m)",
-        "mathjs": "{\"k\":\"Unit\",\"v\":[{\"k\":\"number\",\"v\":2},\"m\"]}",
-        "native": "TypeError: Unexpected type of argument in function conj (expected: number or Array or bigint or Complex or BigNumber or Matrix or string ..."
-      }
-    },
-    {
       "fn": "cot",
       "sig": "Complex",
       "cls": "value-differs",
-      "verdict": "needs-review",
-      "note": "the result is complex infinity; mathjs and native pick different (Infinity / NaN) parts. C99 Annex G and NumPy return inf+nanj style values; no single right answer",
+      "verdict": "native-better",
+      "note": "a pole at 0+0i: the value is complex infinity. Native gives inf + inf i (the reciprocal of 0+0i, an infinity as C99 G.5.1 requires for a nonzero over zero); mathjs NaN + NaN i, which loses that the result is infinite",
       "sample": {
         "args": "cx(0,0)",
         "mathjs": "{\"k\":\"Complex\",\"v\":[\"NaN\",\"NaN\"]}",
@@ -2186,8 +1856,8 @@
       "fn": "csc",
       "sig": "Complex",
       "cls": "value-differs",
-      "verdict": "needs-review",
-      "note": "the result is complex infinity; mathjs and native pick different (Infinity / NaN) parts. C99 Annex G and NumPy return inf+nanj style values; no single right answer",
+      "verdict": "native-better",
+      "note": "a pole at 0+0i: the value is complex infinity. Native gives inf + inf i (the reciprocal of 0+0i, an infinity as C99 G.5.1 requires for a nonzero over zero); mathjs NaN + NaN i, which loses that the result is infinite",
       "sample": {
         "args": "cx(0,0)",
         "mathjs": "{\"k\":\"Complex\",\"v\":[\"NaN\",\"NaN\"]}",
@@ -2198,8 +1868,8 @@
       "fn": "csch",
       "sig": "Complex",
       "cls": "value-differs",
-      "verdict": "needs-review",
-      "note": "the result is complex infinity; mathjs and native pick different (Infinity / NaN) parts. C99 Annex G and NumPy return inf+nanj style values; no single right answer",
+      "verdict": "native-better",
+      "note": "a pole at 0+0i: the value is complex infinity. Native gives inf + inf i (the reciprocal of 0+0i, an infinity as C99 G.5.1 requires for a nonzero over zero); mathjs NaN + NaN i, which loses that the result is infinite",
       "sample": {
         "args": "cx(0,0)",
         "mathjs": "{\"k\":\"Complex\",\"v\":[\"NaN\",\"NaN\"]}",
@@ -2252,8 +1922,8 @@
       "fn": "divide",
       "sig": "Unit,Complex",
       "cls": "value-differs",
-      "verdict": "needs-review",
-      "note": "the result is complex infinity; mathjs and native pick different (Infinity / NaN) parts. C99 Annex G and NumPy return inf+nanj style values; no single right answer",
+      "verdict": "equivalent",
+      "note": "(5+0i)/(0+0i): both are complex infinity. Native inf + NaN i is exactly the C99 G.5.1 _Cdivd recovery (copysign(inf, c)*a, copysign(inf, c)*b); mathjs gives inf + inf i",
       "sample": {
         "args": "unit(5 cm), cx(0,0)",
         "mathjs": "{\"k\":\"Unit\",\"v\":[{\"k\":\"Complex\",\"v\":[\"Infinity\",\"Infinity\"]},\"cm\"]}",
@@ -2264,8 +1934,8 @@
       "fn": "divideScalar",
       "sig": "Unit,Complex",
       "cls": "value-differs",
-      "verdict": "needs-review",
-      "note": "the result is complex infinity; mathjs and native pick different (Infinity / NaN) parts. C99 Annex G and NumPy return inf+nanj style values; no single right answer",
+      "verdict": "equivalent",
+      "note": "(5+0i)/(0+0i): both are complex infinity. Native inf + NaN i is exactly the C99 G.5.1 _Cdivd recovery (copysign(inf, c)*a, copysign(inf, c)*b); mathjs gives inf + inf i",
       "sample": {
         "args": "unit(5 cm), cx(0,0)",
         "mathjs": "{\"k\":\"Unit\",\"v\":[{\"k\":\"Complex\",\"v\":[\"Infinity\",\"Infinity\"]},\"cm\"]}",
@@ -2276,8 +1946,8 @@
       "fn": "dotDivide",
       "sig": "Unit,Complex",
       "cls": "value-differs",
-      "verdict": "needs-review",
-      "note": "the result is complex infinity; mathjs and native pick different (Infinity / NaN) parts. C99 Annex G and NumPy return inf+nanj style values; no single right answer",
+      "verdict": "equivalent",
+      "note": "(5+0i)/(0+0i): both are complex infinity. Native inf + NaN i is exactly the C99 G.5.1 _Cdivd recovery (copysign(inf, c)*a, copysign(inf, c)*b); mathjs gives inf + inf i",
       "sample": {
         "args": "unit(5 cm), cx(0,0)",
         "mathjs": "{\"k\":\"Unit\",\"v\":[{\"k\":\"Complex\",\"v\":[\"Infinity\",\"Infinity\"]},\"cm\"]}",
@@ -2383,7 +2053,7 @@
       "sample": {
         "args": "dense([1,2])",
         "mathjs": "TypeError: Unexpected type of argument in function parse (expected: string or Array or Matrix or boolean, actual: number, index: 0)",
-        "native": "TypeError: String expected"
+        "native": "TypeError: Unexpected type of argument in function parse (expected: string or Array or Matrix, actual: number, index: 0)"
       }
     },
     {
@@ -2393,7 +2063,7 @@
       "sample": {
         "args": "dense([1,2]), Map{a:2}",
         "mathjs": "TypeError: Unexpected type of argument in function parse (expected: string or Array or Matrix or boolean, actual: number, index: 0)",
-        "native": "TypeError: String expected"
+        "native": "TypeError: Unexpected type of argument in function parse (expected: string or Array or Matrix, actual: number, index: 0)"
       }
     },
     {
@@ -2403,205 +2073,7 @@
       "sample": {
         "args": "dense([1,2]), {a:2}",
         "mathjs": "TypeError: Unexpected type of argument in function parse (expected: string or Array or Matrix or boolean, actual: number, index: 0)",
-        "native": "TypeError: String expected"
-      }
-    },
-    {
-      "fn": "fix",
-      "sig": "Array,BigNumber",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "[1,2], bn(2)",
-        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":1},{\"k\":\"BigNumber\",\"v\":2}]}",
-        "native": "TypeError: Too many arguments in function fix (expected: 1, actual: 2)"
-      }
-    },
-    {
-      "fn": "fix",
-      "sig": "Array,BigNumber,Unit",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "[2.567 m,3.123 m], bn(2), unit(cm)",
-        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"Unit\",\"v\":[{\"k\":\"number\",\"v\":2.567},\"cm\"]},{\"k\":\"Unit\",\"v\":[{\"k\":\"number\",\"v\":3.123},\"cm\"]}]}",
-        "native": "TypeError: Too many arguments in function fix (expected: 1, actual: 3)"
-      }
-    },
-    {
-      "fn": "fix",
-      "sig": "Array,Unit",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "[2.567 m,3.123 m], unit(cm)",
-        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"Unit\",\"v\":[{\"k\":\"number\",\"v\":2.56},\"cm\"]},{\"k\":\"Unit\",\"v\":[{\"k\":\"number\",\"v\":3.12},\"cm\"]}]}",
-        "native": "TypeError: Too many arguments in function fix (expected: 1, actual: 2)"
-      }
-    },
-    {
-      "fn": "fix",
-      "sig": "Array,number",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "[1,2], 2",
-        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":2}]}",
-        "native": "TypeError: Too many arguments in function fix (expected: 1, actual: 2)"
-      }
-    },
-    {
-      "fn": "fix",
-      "sig": "Array,number,Unit",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "[2.567 m,3.123 m], 2, unit(cm)",
-        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"Unit\",\"v\":[{\"k\":\"number\",\"v\":2.567},\"cm\"]},{\"k\":\"Unit\",\"v\":[{\"k\":\"number\",\"v\":3.123},\"cm\"]}]}",
-        "native": "TypeError: Too many arguments in function fix (expected: 1, actual: 3)"
-      }
-    },
-    {
-      "fn": "fix",
-      "sig": "BigNumber,Array",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "bn(2), [1,2]",
-        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":2},{\"k\":\"BigNumber\",\"v\":2}]}",
-        "native": "TypeError: Too many arguments in function fix (expected: 1, actual: 2)"
-      }
-    },
-    {
-      "fn": "fix",
-      "sig": "BigNumber,BigNumber",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "bn(2), bn(2)",
-        "mathjs": "{\"k\":\"BigNumber\",\"v\":2}",
-        "native": "TypeError: Too many arguments in function fix (expected: 1, actual: 2)"
-      }
-    },
-    {
-      "fn": "fix",
-      "sig": "BigNumber,Matrix",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "bn(2), dense([1,2])",
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"BigNumber\",\"v\":2},{\"k\":\"BigNumber\",\"v\":2}]}",
-        "native": "TypeError: Too many arguments in function fix (expected: 1, actual: 2)"
-      }
-    },
-    {
-      "fn": "fix",
-      "sig": "BigNumber,number",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "bn(2), 2",
-        "mathjs": "{\"k\":\"BigNumber\",\"v\":2}",
-        "native": "TypeError: Too many arguments in function fix (expected: 1, actual: 2)"
-      }
-    },
-    {
-      "fn": "fix",
-      "sig": "Complex,Array",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "cx(2,1), [1,2]",
-        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[2,1]},{\"k\":\"Complex\",\"v\":[2,1]}]}",
-        "native": "TypeError: Too many arguments in function fix (expected: 1, actual: 2)"
-      }
-    },
-    {
-      "fn": "fix",
-      "sig": "Complex,BigNumber",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "cx(2,1), bn(2)",
-        "mathjs": "{\"k\":\"Complex\",\"v\":[2,1]}",
-        "native": "TypeError: Too many arguments in function fix (expected: 1, actual: 2)"
-      }
-    },
-    {
-      "fn": "fix",
-      "sig": "Complex,Matrix",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "cx(2,1), dense([1,2])",
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Complex\",\"v\":[2,1]},{\"k\":\"Complex\",\"v\":[2,1]}]}",
-        "native": "TypeError: Too many arguments in function fix (expected: 1, actual: 2)"
-      }
-    },
-    {
-      "fn": "fix",
-      "sig": "Complex,number",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "cx(2,1), 2",
-        "mathjs": "{\"k\":\"Complex\",\"v\":[2,1]}",
-        "native": "TypeError: Too many arguments in function fix (expected: 1, actual: 2)"
-      }
-    },
-    {
-      "fn": "fix",
-      "sig": "Fraction,Array",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "frac(2), [1,2]",
-        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"Fraction\",\"v\":2},{\"k\":\"Fraction\",\"v\":2}]}",
-        "native": "TypeError: Too many arguments in function fix (expected: 1, actual: 2)"
-      }
-    },
-    {
-      "fn": "fix",
-      "sig": "Fraction,BigNumber",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "frac(2), bn(2)",
-        "mathjs": "{\"k\":\"Fraction\",\"v\":2}",
-        "native": "TypeError: Too many arguments in function fix (expected: 1, actual: 2)"
-      }
-    },
-    {
-      "fn": "fix",
-      "sig": "Fraction,Matrix",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "frac(2), dense([1,2])",
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Fraction\",\"v\":2},{\"k\":\"Fraction\",\"v\":2}]}",
-        "native": "TypeError: Too many arguments in function fix (expected: 1, actual: 2)"
-      }
-    },
-    {
-      "fn": "fix",
-      "sig": "Fraction,number",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "frac(2), 2",
-        "mathjs": "{\"k\":\"Fraction\",\"v\":2}",
-        "native": "TypeError: Too many arguments in function fix (expected: 1, actual: 2)"
-      }
-    },
-    {
-      "fn": "fix",
-      "sig": "Matrix,BigNumber",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "dense([1,2]), bn(2)",
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"BigNumber\",\"v\":1},{\"k\":\"BigNumber\",\"v\":2}]}",
-        "native": "TypeError: Too many arguments in function fix (expected: 1, actual: 2)"
+        "native": "TypeError: Unexpected type of argument in function parse (expected: string or Array or Matrix, actual: number, index: 0)"
       }
     },
     {
@@ -2611,7 +2083,7 @@
       "sample": {
         "args": "dense([1,2]), bn(2), unit(2 m)",
         "mathjs": "TypeError: Too many arguments in function fix (expected: 2, actual: 3)",
-        "native": "TypeError: Too many arguments in function fix (expected: 1, actual: 3)"
+        "native": "TypeError: Too many arguments in function fix (expected: 2, actual: 3)"
       }
     },
     {
@@ -2621,18 +2093,7 @@
       "sample": {
         "args": "dense([1,2]), unit(2 m)",
         "mathjs": "TypeError: Too many arguments in function fix (expected: 2, actual: 3)",
-        "native": "TypeError: Too many arguments in function fix (expected: 1, actual: 2)"
-      }
-    },
-    {
-      "fn": "fix",
-      "sig": "Matrix,number",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "dense([1,2]), 2",
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":2}]}",
-        "native": "TypeError: Too many arguments in function fix (expected: 1, actual: 2)"
+        "native": "TypeError: Too many arguments in function fix (expected: 2, actual: 3)"
       }
     },
     {
@@ -2642,118 +2103,7 @@
       "sample": {
         "args": "dense([1,2]), 2, unit(2 m)",
         "mathjs": "TypeError: Too many arguments in function fix (expected: 2, actual: 3)",
-        "native": "TypeError: Too many arguments in function fix (expected: 1, actual: 3)"
-      }
-    },
-    {
-      "fn": "fix",
-      "sig": "Unit,BigNumber,Unit",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "unit(cm), bn(2), unit(cm)",
-        "mathjs": "{\"k\":\"Unit\",\"v\":[{\"k\":\"number\",\"v\":0.01},\"cm\"]}",
-        "native": "TypeError: Unexpected type of argument in function fix (expected: number or Array or Complex or Fraction or BigNumber or Float64Array or ..."
-      }
-    },
-    {
-      "fn": "fix",
-      "sig": "Unit,Unit",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "unit(cm), unit(cm)",
-        "mathjs": "{\"k\":\"Unit\",\"v\":[{\"k\":\"number\",\"v\":0.01},\"cm\"]}",
-        "native": "TypeError: Unexpected type of argument in function fix (expected: number or Array or Complex or Fraction or BigNumber or Float64Array or ..."
-      }
-    },
-    {
-      "fn": "fix",
-      "sig": "Unit,number,Unit",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "unit(cm), 2, unit(cm)",
-        "mathjs": "{\"k\":\"Unit\",\"v\":[{\"k\":\"number\",\"v\":0.01},\"cm\"]}",
-        "native": "TypeError: Unexpected type of argument in function fix (expected: number or Array or Complex or Fraction or BigNumber or Float64Array or ..."
-      }
-    },
-    {
-      "fn": "fix",
-      "sig": "bigint",
-      "cls": "kind-differs",
-      "verdict": "native-wrong",
-      "note": "fix(2n) returns a Fraction natively; a bigint is expected",
-      "sample": {
-        "args": "2n",
-        "mathjs": "{\"k\":\"bigint\",\"v\":\"2\"}",
-        "native": "{\"k\":\"Fraction\",\"v\":2}"
-      }
-    },
-    {
-      "fn": "fix",
-      "sig": "bigint,BigNumber",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "2n, bn(2)",
-        "mathjs": "{\"k\":\"bigint\",\"v\":\"2\"}",
-        "native": "TypeError: Too many arguments in function fix (expected: 1, actual: 2)"
-      }
-    },
-    {
-      "fn": "fix",
-      "sig": "bigint,number",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "2n, 2",
-        "mathjs": "{\"k\":\"bigint\",\"v\":\"2\"}",
-        "native": "TypeError: Too many arguments in function fix (expected: 1, actual: 2)"
-      }
-    },
-    {
-      "fn": "fix",
-      "sig": "number,Array",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "2, [1,2]",
-        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":2},{\"k\":\"number\",\"v\":2}]}",
-        "native": "TypeError: Too many arguments in function fix (expected: 1, actual: 2)"
-      }
-    },
-    {
-      "fn": "fix",
-      "sig": "number,BigNumber",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "2, bn(2)",
-        "mathjs": "{\"k\":\"BigNumber\",\"v\":2}",
-        "native": "TypeError: Too many arguments in function fix (expected: 1, actual: 2)"
-      }
-    },
-    {
-      "fn": "fix",
-      "sig": "number,Matrix",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "2, dense([1,2])",
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":2},{\"k\":\"number\",\"v\":2}]}",
-        "native": "TypeError: Too many arguments in function fix (expected: 1, actual: 2)"
-      }
-    },
-    {
-      "fn": "fix",
-      "sig": "number,number",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "2, 2",
-        "mathjs": "{\"k\":\"number\",\"v\":2}",
-        "native": "TypeError: Too many arguments in function fix (expected: 1, actual: 2)"
+        "native": "TypeError: Too many arguments in function fix (expected: 2, actual: 3)"
       }
     },
     {
@@ -2768,200 +2118,50 @@
     },
     {
       "fn": "floor",
-      "sig": "Array,BigNumber",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "[1,2], bn(2)",
-        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":1},{\"k\":\"BigNumber\",\"v\":2}]}",
-        "native": "TypeError: Too many arguments in function floor (expected: 1, actual: 2)"
-      }
-    },
-    {
-      "fn": "floor",
-      "sig": "Array,BigNumber,Unit",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "[2.567 m,3.123 m], bn(2), unit(cm)",
-        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"Unit\",\"v\":[{\"k\":\"number\",\"v\":2.567},\"cm\"]},{\"k\":\"Unit\",\"v\":[{\"k\":\"number\",\"v\":3.123},\"cm\"]}]}",
-        "native": "TypeError: Too many arguments in function floor (expected: 1, actual: 3)"
-      }
-    },
-    {
-      "fn": "floor",
-      "sig": "Array,Unit",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "[2.567 m,3.123 m], unit(cm)",
-        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"Unit\",\"v\":[{\"k\":\"number\",\"v\":2.56},\"cm\"]},{\"k\":\"Unit\",\"v\":[{\"k\":\"number\",\"v\":3.12},\"cm\"]}]}",
-        "native": "TypeError: Too many arguments in function floor (expected: 1, actual: 2)"
-      }
-    },
-    {
-      "fn": "floor",
-      "sig": "Array,number",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "[1,2], 2",
-        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":2}]}",
-        "native": "TypeError: Too many arguments in function floor (expected: 1, actual: 2)"
-      }
-    },
-    {
-      "fn": "floor",
-      "sig": "Array,number,Unit",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "[2.567 m,3.123 m], 2, unit(cm)",
-        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"Unit\",\"v\":[{\"k\":\"number\",\"v\":2.567},\"cm\"]},{\"k\":\"Unit\",\"v\":[{\"k\":\"number\",\"v\":3.123},\"cm\"]}]}",
-        "native": "TypeError: Too many arguments in function floor (expected: 1, actual: 3)"
-      }
-    },
-    {
-      "fn": "floor",
-      "sig": "BigNumber,Array",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "bn(2), [1,2]",
-        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":2},{\"k\":\"BigNumber\",\"v\":2}]}",
-        "native": "TypeError: Too many arguments in function floor (expected: 1, actual: 2)"
-      }
-    },
-    {
-      "fn": "floor",
-      "sig": "BigNumber,BigNumber",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "bn(2), bn(2)",
-        "mathjs": "{\"k\":\"BigNumber\",\"v\":2}",
-        "native": "TypeError: Too many arguments in function floor (expected: 1, actual: 2)"
-      }
-    },
-    {
-      "fn": "floor",
-      "sig": "BigNumber,Matrix",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "bn(2), dense([1,2])",
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"BigNumber\",\"v\":2},{\"k\":\"BigNumber\",\"v\":2}]}",
-        "native": "TypeError: Too many arguments in function floor (expected: 1, actual: 2)"
-      }
-    },
-    {
-      "fn": "floor",
       "sig": "Complex,Array",
-      "cls": "native-missing",
-      "verdict": "gap",
+      "cls": "native-throws-other",
+      "verdict": "native-stricter",
+      "note": "a non-integer decimal count (0.5); mathjs (complex.js) returns ceil(x * 10^0.5) / 10^0.5, native rejects the count as it does for a number",
       "sample": {
-        "args": "cx(2,1), [1,2]",
-        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[2,1]},{\"k\":\"Complex\",\"v\":[2,1]}]}",
-        "native": "TypeError: Too many arguments in function floor (expected: 1, actual: 2)"
+        "args": "cx(0.5,-2), [-1,0.5,3]",
+        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[0,-10]},{\"k\":\"Complex\",\"v\":[0.316227766,-2.213594362]},{\"k\":\"Complex\",\"v\":[0.5,-2]}]}",
+        "native": "RangeError: number of decimals in function floor must be an integer"
       }
     },
     {
       "fn": "floor",
       "sig": "Complex,BigNumber",
-      "cls": "native-missing",
-      "verdict": "gap",
+      "cls": "native-throws-other",
+      "verdict": "native-stricter",
+      "note": "a non-integer decimal count (0.5); mathjs (complex.js) returns ceil(x * 10^0.5) / 10^0.5, native rejects the count as it does for a number",
       "sample": {
-        "args": "cx(2,1), bn(2)",
-        "mathjs": "{\"k\":\"Complex\",\"v\":[2,1]}",
-        "native": "TypeError: Too many arguments in function floor (expected: 1, actual: 2)"
+        "args": "cx(0.5,-2), bn(0.5)",
+        "mathjs": "{\"k\":\"Complex\",\"v\":[0.316227766,-2.213594362]}",
+        "native": "RangeError: number of decimals in function floor must be an integer"
       }
     },
     {
       "fn": "floor",
       "sig": "Complex,Matrix",
-      "cls": "native-missing",
-      "verdict": "gap",
+      "cls": "native-throws-other",
+      "verdict": "native-stricter",
+      "note": "a non-integer decimal count (0.5); mathjs (complex.js) returns ceil(x * 10^0.5) / 10^0.5, native rejects the count as it does for a number",
       "sample": {
-        "args": "cx(2,1), dense([1,2])",
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Complex\",\"v\":[2,1]},{\"k\":\"Complex\",\"v\":[2,1]}]}",
-        "native": "TypeError: Too many arguments in function floor (expected: 1, actual: 2)"
+        "args": "cx(0.5,-2), dense([-1,0.5,3])",
+        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Complex\",\"v\":[0,-10]},{\"k\":\"Complex\",\"v\":[0.316227766,-2.213594362]},{\"k\":\"Complex\",\"v\":[0.5,-2]}]}",
+        "native": "RangeError: number of decimals in function floor must be an integer"
       }
     },
     {
       "fn": "floor",
       "sig": "Complex,number",
-      "cls": "native-missing",
-      "verdict": "gap",
+      "cls": "native-throws-other",
+      "verdict": "native-stricter",
+      "note": "a non-integer decimal count (0.5); mathjs (complex.js) returns ceil(x * 10^0.5) / 10^0.5, native rejects the count as it does for a number",
       "sample": {
-        "args": "cx(2,1), 2",
-        "mathjs": "{\"k\":\"Complex\",\"v\":[2,1]}",
-        "native": "TypeError: Too many arguments in function floor (expected: 1, actual: 2)"
-      }
-    },
-    {
-      "fn": "floor",
-      "sig": "DenseMatrix,BigNumber",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "dense([1,2]), bn(2)",
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"BigNumber\",\"v\":1},{\"k\":\"BigNumber\",\"v\":2}]}",
-        "native": "TypeError: Too many arguments in function floor (expected: 1, actual: 2)"
-      }
-    },
-    {
-      "fn": "floor",
-      "sig": "DenseMatrix,number",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "dense([1,2]), 2",
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":2}]}",
-        "native": "TypeError: Too many arguments in function floor (expected: 1, actual: 2)"
-      }
-    },
-    {
-      "fn": "floor",
-      "sig": "Fraction,Array",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "frac(2), [1,2]",
-        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"Fraction\",\"v\":2},{\"k\":\"Fraction\",\"v\":2}]}",
-        "native": "TypeError: Too many arguments in function floor (expected: 1, actual: 2)"
-      }
-    },
-    {
-      "fn": "floor",
-      "sig": "Fraction,BigNumber",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "frac(2), bn(2)",
-        "mathjs": "{\"k\":\"Fraction\",\"v\":2}",
-        "native": "TypeError: Too many arguments in function floor (expected: 1, actual: 2)"
-      }
-    },
-    {
-      "fn": "floor",
-      "sig": "Fraction,Matrix",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "frac(2), dense([1,2])",
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Fraction\",\"v\":2},{\"k\":\"Fraction\",\"v\":2}]}",
-        "native": "TypeError: Too many arguments in function floor (expected: 1, actual: 2)"
-      }
-    },
-    {
-      "fn": "floor",
-      "sig": "Fraction,number",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "frac(2), 2",
-        "mathjs": "{\"k\":\"Fraction\",\"v\":2}",
-        "native": "TypeError: Too many arguments in function floor (expected: 1, actual: 2)"
+        "args": "cx(0.5,-2), 0.5",
+        "mathjs": "{\"k\":\"Complex\",\"v\":[0.316227766,-2.213594362]}",
+        "native": "RangeError: number of decimals in function floor must be an integer"
       }
     },
     {
@@ -2971,7 +2171,7 @@
       "sample": {
         "args": "dense([1,2]), bn(2), unit(2 m)",
         "mathjs": "TypeError: Too many arguments in function floor (expected: 2, actual: 3)",
-        "native": "TypeError: Too many arguments in function floor (expected: 1, actual: 3)"
+        "native": "TypeError: Too many arguments in function floor (expected: 2, actual: 3)"
       }
     },
     {
@@ -2981,7 +2181,7 @@
       "sample": {
         "args": "dense([1,2]), unit(2 m)",
         "mathjs": "TypeError: Too many arguments in function floor (expected: 2, actual: 3)",
-        "native": "TypeError: Too many arguments in function floor (expected: 1, actual: 2)"
+        "native": "TypeError: Too many arguments in function floor (expected: 2, actual: 3)"
       }
     },
     {
@@ -2991,129 +2191,7 @@
       "sample": {
         "args": "dense([1,2]), 2, unit(2 m)",
         "mathjs": "TypeError: Too many arguments in function floor (expected: 2, actual: 3)",
-        "native": "TypeError: Too many arguments in function floor (expected: 1, actual: 3)"
-      }
-    },
-    {
-      "fn": "floor",
-      "sig": "SparseMatrix,BigNumber",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "sparse([[1,0],[0,2]]), bn(2)",
-        "mathjs": "{\"k\":\"SparseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":1},{\"k\":\"number\",\"v\":0}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0},{\"k\":\"BigNumber\",\"v\":2}]}]}",
-        "native": "TypeError: Too many arguments in function floor (expected: 1, actual: 2)"
-      }
-    },
-    {
-      "fn": "floor",
-      "sig": "SparseMatrix,number",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "sparse([[1,0],[0,2]]), 2",
-        "mathjs": "{\"k\":\"SparseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":0}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":2}]}]}",
-        "native": "TypeError: Too many arguments in function floor (expected: 1, actual: 2)"
-      }
-    },
-    {
-      "fn": "floor",
-      "sig": "Unit,BigNumber,Unit",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "unit(cm), bn(2), unit(cm)",
-        "mathjs": "{\"k\":\"Unit\",\"v\":[{\"k\":\"number\",\"v\":0.01},\"cm\"]}",
-        "native": "TypeError: Unexpected type of argument in function floor (expected: number or Array or Complex or Fraction or BigNumber or Float64Array o..."
-      }
-    },
-    {
-      "fn": "floor",
-      "sig": "Unit,Unit",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "unit(cm), unit(cm)",
-        "mathjs": "{\"k\":\"Unit\",\"v\":[{\"k\":\"number\",\"v\":0.01},\"cm\"]}",
-        "native": "TypeError: Unexpected type of argument in function floor (expected: number or Array or Complex or Fraction or BigNumber or Float64Array o..."
-      }
-    },
-    {
-      "fn": "floor",
-      "sig": "Unit,number,Unit",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "unit(cm), 2, unit(cm)",
-        "mathjs": "{\"k\":\"Unit\",\"v\":[{\"k\":\"number\",\"v\":0.01},\"cm\"]}",
-        "native": "TypeError: Unexpected type of argument in function floor (expected: number or Array or Complex or Fraction or BigNumber or Float64Array o..."
-      }
-    },
-    {
-      "fn": "floor",
-      "sig": "bigint",
-      "cls": "kind-differs",
-      "verdict": "native-wrong",
-      "note": "floor(2n) returns a Fraction natively; a bigint is expected",
-      "sample": {
-        "args": "2n",
-        "mathjs": "{\"k\":\"bigint\",\"v\":\"2\"}",
-        "native": "{\"k\":\"Fraction\",\"v\":2}"
-      }
-    },
-    {
-      "fn": "floor",
-      "sig": "bigint,BigNumber",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "2n, bn(2)",
-        "mathjs": "{\"k\":\"bigint\",\"v\":\"2\"}",
-        "native": "TypeError: Too many arguments in function floor (expected: 1, actual: 2)"
-      }
-    },
-    {
-      "fn": "floor",
-      "sig": "bigint,number",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "2n, 2",
-        "mathjs": "{\"k\":\"bigint\",\"v\":\"2\"}",
-        "native": "TypeError: Too many arguments in function floor (expected: 1, actual: 2)"
-      }
-    },
-    {
-      "fn": "floor",
-      "sig": "number,Array",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "2, [1,2]",
-        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":2},{\"k\":\"number\",\"v\":2}]}",
-        "native": "TypeError: Too many arguments in function floor (expected: 1, actual: 2)"
-      }
-    },
-    {
-      "fn": "floor",
-      "sig": "number,Matrix",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "2, dense([1,2])",
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":2},{\"k\":\"number\",\"v\":2}]}",
-        "native": "TypeError: Too many arguments in function floor (expected: 1, actual: 2)"
-      }
-    },
-    {
-      "fn": "floor",
-      "sig": "number,number",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "2, 2",
-        "mathjs": "{\"k\":\"number\",\"v\":2}",
-        "native": "TypeError: Too many arguments in function floor (expected: 1, actual: 2)"
+        "native": "TypeError: Too many arguments in function floor (expected: 2, actual: 3)"
       }
     },
     {
@@ -3284,8 +2362,8 @@
       "fn": "leftShift",
       "sig": "BigNumber,BigNumber",
       "cls": "native-throws-other",
-      "verdict": "needs-review",
-      "note": "a negative shift count; mathjs returns a value, native rejects it",
+      "verdict": "native-stricter",
+      "note": "a negative shift count: x << n is x * 2^n only for n >= 0. Python int raises ValueError (\"negative shift count\") and NumPy documents no meaning for it (the C shift is undefined); native rejects it, mathjs returns NaN",
       "sample": {
         "args": "bn(-3), bn(-3)",
         "mathjs": "{\"k\":\"BigNumber\",\"v\":\"NaN\"}",
@@ -3296,8 +2374,8 @@
       "fn": "leftShift",
       "sig": "bigint,bigint",
       "cls": "native-throws-other",
-      "verdict": "needs-review",
-      "note": "a negative shift count; see BigNumber",
+      "verdict": "native-stricter",
+      "note": "a negative shift count; see leftShift(BigNumber,BigNumber). mathjs returns the JavaScript BigInt result (-3n << -3n = -1n, a right shift)",
       "sample": {
         "args": "-3n, -3n",
         "mathjs": "{\"k\":\"bigint\",\"v\":\"-1\"}",
@@ -3340,17 +2418,6 @@
     },
     {
       "fn": "log",
-      "sig": "any,any",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "cx(2,1), cx(2,1)",
-        "mathjs": "{\"k\":\"Complex\",\"v\":[1,-5.178981547e-17]}",
-        "native": "TypeError: Too many arguments in function log (expected: 1, actual: 2)"
-      }
-    },
-    {
-      "fn": "log",
       "sig": "bigint",
       "cls": "kind-differs",
       "verdict": "equivalent",
@@ -3365,12 +2432,12 @@
       "fn": "log10",
       "sig": "Complex",
       "cls": "value-differs",
-      "verdict": "native-wrong",
-      "note": "log10(0+0i): native -inf + NaN i, mathjs +inf + inf i; the C99 / NumPy value is -inf + 0i (native has the right real part, a NaN imaginary part)",
+      "verdict": "native-better",
+      "note": "log10(0+0i): native -inf + 0i, the C99 G.6.3.2 value clog(+0 + i0) = -inf + i0 divided by ln 10 (NumPy follows C99 here); mathjs +inf + inf i",
       "sample": {
         "args": "cx(0,0)",
         "mathjs": "{\"k\":\"Complex\",\"v\":[\"Infinity\",\"Infinity\"]}",
-        "native": "{\"k\":\"Complex\",\"v\":[\"-Infinity\",\"NaN\"]}"
+        "native": "{\"k\":\"Complex\",\"v\":[\"-Infinity\",0]}"
       }
     },
     {
@@ -3383,18 +2450,6 @@
         "args": "2n",
         "mathjs": "{\"k\":\"number\",\"v\":0.3010299957}",
         "native": "{\"k\":\"BigNumber\",\"v\":0.3010299957}"
-      }
-    },
-    {
-      "fn": "log2",
-      "sig": "Complex",
-      "cls": "value-differs",
-      "verdict": "native-wrong",
-      "note": "log2(0+0i): native -inf + NaN i; mathjs and C99 / NumPy give -inf + 0i",
-      "sample": {
-        "args": "cx(0,0)",
-        "mathjs": "{\"k\":\"Complex\",\"v\":[\"-Infinity\",0]}",
-        "native": "{\"k\":\"Complex\",\"v\":[\"-Infinity\",\"NaN\"]}"
       }
     },
     {
@@ -3702,17 +2757,6 @@
       }
     },
     {
-      "fn": "multinomial",
-      "sig": "...number|BigNumber|bigint|Fraction",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "bn(2), 2n",
-        "mathjs": "{\"k\":\"BigNumber\",\"v\":6}",
-        "native": "TypeError: Nonnegative integer value expected in function multinomial, but got 2"
-      }
-    },
-    {
       "fn": "norm",
       "sig": "Array,BigNumber",
       "cls": "mathjs-throws-native-returns",
@@ -3734,51 +2778,6 @@
     },
     {
       "fn": "nthRoot",
-      "sig": "Array,Array",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "[1,2], [1,2]",
-        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":1.414213562}]}",
-        "native": "TypeError: Unexpected type of argument in function nthRoot (expected: number or string or boolean or bigint or Fraction or BigNumber, act..."
-      }
-    },
-    {
-      "fn": "nthRoot",
-      "sig": "Array,BigNumber",
-      "cls": "kind-differs",
-      "verdict": "native-wrong",
-      "note": "nthRoot([1,2], bignumber(2)) loses the BigNumber root type natively (number elements)",
-      "sample": {
-        "args": "[1,2], bn(2)",
-        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":1},{\"k\":\"BigNumber\",\"v\":1.414213562}]}",
-        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":1.414213562}]}"
-      }
-    },
-    {
-      "fn": "nthRoot",
-      "sig": "Array,DenseMatrix",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "[1,2], dense([1,2])",
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":1.414213562}]}",
-        "native": "TypeError: Unexpected type of argument in function nthRoot (expected: number or string or boolean or bigint or Fraction or BigNumber, act..."
-      }
-    },
-    {
-      "fn": "nthRoot",
-      "sig": "Array,SparseMatrix",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "[[1,2],[3,4]], sparse([[1,2],[3,4]])",
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":1.414213562}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1.44224957},{\"k\":\"number\"...",
-        "native": "TypeError: Unexpected type of argument in function nthRoot (expected: number or string or boolean or bigint or Fraction or BigNumber, act..."
-      }
-    },
-    {
-      "fn": "nthRoot",
       "sig": "BigNumber",
       "cls": "kind-differs",
       "verdict": "equivalent",
@@ -3791,34 +2790,12 @@
     },
     {
       "fn": "nthRoot",
-      "sig": "BigNumber,Array",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "bn(2), [1,2]",
-        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":2},{\"k\":\"BigNumber\",\"v\":1.414213562}]}",
-        "native": "TypeError: Unexpected type of argument in function nthRoot (expected: number or BigNumber or string or boolean or bigint or Fraction, act..."
-      }
-    },
-    {
-      "fn": "nthRoot",
-      "sig": "BigNumber,DenseMatrix",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "bn(2), dense([1,2])",
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"BigNumber\",\"v\":2},{\"k\":\"BigNumber\",\"v\":1.414213562}]}",
-        "native": "TypeError: Unexpected type of argument in function nthRoot (expected: number or BigNumber or string or boolean or bigint or Fraction, act..."
-      }
-    },
-    {
-      "fn": "nthRoot",
       "sig": "BigNumber,SparseMatrix",
       "cls": "both-throw",
       "sample": {
         "args": "bn(2), sparse([[1,0],[0,2]])",
         "mathjs": "Error: Root must be non-zero",
-        "native": "TypeError: Unexpected type of argument in function nthRoot (expected: number or BigNumber or string or boolean or bigint or Fraction, act..."
+        "native": "Error: Root must be non-zero"
       }
     },
     {
@@ -3843,124 +2820,12 @@
     },
     {
       "fn": "nthRoot",
-      "sig": "DenseMatrix,Array",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "dense([1,2]), [1,2]",
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":1.414213562}]}",
-        "native": "TypeError: Unexpected type of argument in function nthRoot (expected: number or string or boolean or bigint or Fraction or BigNumber, act..."
-      }
-    },
-    {
-      "fn": "nthRoot",
-      "sig": "DenseMatrix,BigNumber",
-      "cls": "kind-differs",
-      "verdict": "native-wrong",
-      "note": "BigNumber root type lost; see Array",
-      "sample": {
-        "args": "dense([1,2]), bn(2)",
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"BigNumber\",\"v\":1},{\"k\":\"BigNumber\",\"v\":1.414213562}]}",
-        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":1.414213562}]}"
-      }
-    },
-    {
-      "fn": "nthRoot",
-      "sig": "DenseMatrix,DenseMatrix",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "dense([1,2]), dense([1,2])",
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":1.414213562}]}",
-        "native": "TypeError: Unexpected type of argument in function nthRoot (expected: number or string or boolean or bigint or Fraction or BigNumber, act..."
-      }
-    },
-    {
-      "fn": "nthRoot",
-      "sig": "DenseMatrix,SparseMatrix",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "dense([[1,2],[3,4]]), sparse([[1,2],[3,4]])",
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":1.414213562}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1.44224957},{\"k\":\"number\"...",
-        "native": "TypeError: Unexpected type of argument in function nthRoot (expected: number or string or boolean or bigint or Fraction or BigNumber, act..."
-      }
-    },
-    {
-      "fn": "nthRoot",
-      "sig": "SparseMatrix,Array",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "sparse([[1,0],[0,2]]), [1,2]",
-        "mathjs": "{\"k\":\"SparseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":0}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":1.414213562}]}]}",
-        "native": "TypeError: Unexpected type of argument in function nthRoot (expected: number or string or boolean or bigint or Fraction or BigNumber, act..."
-      }
-    },
-    {
-      "fn": "nthRoot",
-      "sig": "SparseMatrix,BigNumber",
-      "cls": "kind-differs",
-      "verdict": "native-wrong",
-      "note": "BigNumber root type lost; see Array",
-      "sample": {
-        "args": "sparse([[1,0],[0,2]]), bn(2)",
-        "mathjs": "{\"k\":\"SparseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":1},{\"k\":\"number\",\"v\":0}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0},{\"k\":\"BigNumber\",\"v\":1.41421...",
-        "native": "{\"k\":\"SparseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":0}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":1.414213562}]}]}"
-      }
-    },
-    {
-      "fn": "nthRoot",
-      "sig": "SparseMatrix,DenseMatrix",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "sparse([[1,0],[0,2]]), dense([1,2])",
-        "mathjs": "{\"k\":\"SparseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":0}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":1.414213562}]}]}",
-        "native": "TypeError: Unexpected type of argument in function nthRoot (expected: number or string or boolean or bigint or Fraction or BigNumber, act..."
-      }
-    },
-    {
-      "fn": "nthRoot",
-      "sig": "SparseMatrix,SparseMatrix",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "sparse([[1,2],[3,4]]), sparse([[1,2],[3,4]])",
-        "mathjs": "{\"k\":\"SparseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":1.414213562}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1.44224957},{\"k\":\"number...",
-        "native": "TypeError: Unexpected type of argument in function nthRoot (expected: number or string or boolean or bigint or Fraction or BigNumber, act..."
-      }
-    },
-    {
-      "fn": "nthRoot",
-      "sig": "number,Array",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "2, [1,2]",
-        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":2},{\"k\":\"number\",\"v\":1.414213562}]}",
-        "native": "TypeError: Unexpected type of argument in function nthRoot (expected: number or string or boolean or bigint or Fraction or BigNumber, act..."
-      }
-    },
-    {
-      "fn": "nthRoot",
-      "sig": "number,DenseMatrix",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "2, dense([1,2])",
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":2},{\"k\":\"number\",\"v\":1.414213562}]}",
-        "native": "TypeError: Unexpected type of argument in function nthRoot (expected: number or string or boolean or bigint or Fraction or BigNumber, act..."
-      }
-    },
-    {
-      "fn": "nthRoot",
       "sig": "number,SparseMatrix",
       "cls": "both-throw",
       "sample": {
         "args": "2, sparse([[1,0],[0,2]])",
         "mathjs": "Error: Root must be non-zero",
-        "native": "TypeError: Unexpected type of argument in function nthRoot (expected: number or string or boolean or bigint or Fraction or BigNumber, act..."
+        "native": "Error: Root must be non-zero"
       }
     },
     {
@@ -4025,7 +2890,7 @@
       "note": "weights with another length than the values; mathjs returns, native rejects",
       "sample": {
         "args": "[[1,2],[3,4]], [[1,2],[3,4]]",
-        "mathjs": "{\"k\":\"number\",\"v\":3}",
+        "mathjs": "{\"k\":\"number\",\"v\":4}",
         "native": "RangeError: weights must have the same length as the array"
       }
     },
@@ -4049,7 +2914,7 @@
       "note": "weights length mismatch",
       "sample": {
         "args": "[[1,2],[3,4]], sparse([[1,2],[3,4]])",
-        "mathjs": "{\"k\":\"number\",\"v\":1}",
+        "mathjs": "{\"k\":\"number\",\"v\":2}",
         "native": "RangeError: weights must have the same length as the array"
       }
     },
@@ -4063,17 +2928,6 @@
         "args": "[[1,2],[3,4]], sparse([[1,2],[3,4]]), -3",
         "mathjs": "{\"k\":\"SparseMatrix\",\"v\":[]}",
         "native": "RangeError: number of picks must be a positive integer"
-      }
-    },
-    {
-      "fn": "pickRandom",
-      "sig": "Array,Object",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "[1,2], {a:2}",
-        "mathjs": "{\"k\":\"number\",\"v\":2}",
-        "native": "TypeError: Unexpected type of argument in function pickRandom (expected: number or Array or string or boolean or bigint or Fraction or Bi..."
       }
     },
     {
@@ -4120,7 +2974,7 @@
       "note": "weights length mismatch",
       "sample": {
         "args": "sparse([[1,2],[3,4]]), [[1,2],[3,4]]",
-        "mathjs": "{\"k\":\"number\",\"v\":3}",
+        "mathjs": "{\"k\":\"number\",\"v\":4}",
         "native": "RangeError: weights must have the same length as the array"
       }
     },
@@ -4144,7 +2998,7 @@
       "note": "weights length mismatch",
       "sample": {
         "args": "sparse([[1,2],[3,4]]), sparse([[1,2],[3,4]])",
-        "mathjs": "{\"k\":\"number\",\"v\":3}",
+        "mathjs": "{\"k\":\"number\",\"v\":2}",
         "native": "RangeError: weights must have the same length as the array"
       }
     },
@@ -4158,17 +3012,6 @@
         "args": "sparse([[1,2],[3,4]]), sparse([[1,2],[3,4]]), -3",
         "mathjs": "{\"k\":\"SparseMatrix\",\"v\":[]}",
         "native": "RangeError: number of picks must be a positive integer"
-      }
-    },
-    {
-      "fn": "pickRandom",
-      "sig": "Matrix,Object",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "dense([1,2]), {a:2}",
-        "mathjs": "{\"k\":\"number\",\"v\":1}",
-        "native": "TypeError: Unexpected type of argument in function pickRandom (expected: number or Array or string or boolean or bigint or Fraction or Bi..."
       }
     },
     {
@@ -4205,73 +3048,6 @@
         "args": "sparse([[1,2],[3,4]]), -3, sparse([[1,2],[3,4]])",
         "mathjs": "{\"k\":\"SparseMatrix\",\"v\":[]}",
         "native": "RangeError: number of picks must be a positive integer"
-      }
-    },
-    {
-      "fn": "pinv",
-      "sig": "any",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "cx(2,1)",
-        "mathjs": "{\"k\":\"Complex\",\"v\":[0.4,-0.2]}",
-        "native": "TypeError: Unexpected type of argument in function pinv (expected: number or Array or DenseMatrix or SparseMatrix or string or boolean or..."
-      }
-    },
-    {
-      "fn": "pow",
-      "sig": "Array,BigNumber",
-      "cls": "native-throws-other",
-      "verdict": "probable-gap",
-      "sample": {
-        "args": "[[1,2],[3,4]], bn(-3)",
-        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":-14.75},{\"k\":\"number\",\"v\":6.75}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":10.125},{\"k\":\"number\",\"v\":-4.625}...",
-        "native": "Error: pow: only non-negative integer exponents are supported for matrices here; use matrixPower(A, p) for negative or fractional powers"
-      }
-    },
-    {
-      "fn": "pow",
-      "sig": "Array,number",
-      "cls": "native-throws-other",
-      "verdict": "probable-gap",
-      "sample": {
-        "args": "[[1,2],[3,4]], -3",
-        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":-14.75},{\"k\":\"number\",\"v\":6.75}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":10.125},{\"k\":\"number\",\"v\":-4.625}...",
-        "native": "Error: pow: only non-negative integer exponents are supported for matrices here; use matrixPower(A, p) for negative or fractional powers"
-      }
-    },
-    {
-      "fn": "pow",
-      "sig": "Matrix,BigNumber",
-      "cls": "native-throws-other",
-      "verdict": "probable-gap",
-      "sample": {
-        "args": "sparse([[1,2],[3,4]]), bn(-3)",
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":-14.75},{\"k\":\"number\",\"v\":6.75}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":10.125},{\"k\":\"number\",\"v\":-...",
-        "native": "Error: pow: only non-negative integer exponents are supported for matrices here; use matrixPower(A, p) for negative or fractional powers"
-      }
-    },
-    {
-      "fn": "pow",
-      "sig": "Matrix,number",
-      "cls": "native-throws-other",
-      "verdict": "probable-gap",
-      "sample": {
-        "args": "sparse([[1,2],[3,4]]), -3",
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":-14.75},{\"k\":\"number\",\"v\":6.75}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":10.125},{\"k\":\"number\",\"v\":-...",
-        "native": "Error: pow: only non-negative integer exponents are supported for matrices here; use matrixPower(A, p) for negative or fractional powers"
-      }
-    },
-    {
-      "fn": "pow",
-      "sig": "Unit,BigNumber",
-      "cls": "value-differs",
-      "verdict": "native-wrong",
-      "note": "pow(2 m, bignumber(2)): native drops the BigNumber to a number value (4 m^2 as number); the exact type is lost (plan G06 keeps BigNumber results)",
-      "sample": {
-        "args": "unit(2 m), bn(2)",
-        "mathjs": "{\"k\":\"Unit\",\"v\":[{\"k\":\"BigNumber\",\"v\":4},\"m^2\"]}",
-        "native": "{\"k\":\"Unit\",\"v\":[{\"k\":\"number\",\"v\":4},\"m^2\"]}"
       }
     },
     {
@@ -4536,7 +3312,7 @@
       "note": "a negative bound or count; mathjs returns, native rejects the out-of-domain argument",
       "sample": {
         "args": "-3",
-        "mathjs": "{\"k\":\"number\",\"v\":-2.802668314}",
+        "mathjs": "{\"k\":\"number\",\"v\":-0.1702901345}",
         "native": "RangeError: max must be non-negative"
       }
     },
@@ -4596,7 +3372,7 @@
       "note": "a negative bound or count; mathjs returns, native rejects the out-of-domain argument",
       "sample": {
         "args": "-3n",
-        "mathjs": "{\"k\":\"bigint\",\"v\":\"-3\"}",
+        "mathjs": "{\"k\":\"bigint\",\"v\":\"-1\"}",
         "native": "RangeError: max must be a positive integer"
       }
     },
@@ -4620,7 +3396,7 @@
       "note": "a negative bound or count; mathjs returns, native rejects the out-of-domain argument",
       "sample": {
         "args": "-3",
-        "mathjs": "{\"k\":\"number\",\"v\":-3}",
+        "mathjs": "{\"k\":\"number\",\"v\":-1}",
         "native": "RangeError: max must be a positive integer"
       }
     },
@@ -4666,17 +3442,6 @@
         "args": "frac(2)",
         "mathjs": "{\"k\":\"Fraction\",\"v\":2}",
         "native": "{\"k\":\"number\",\"v\":2}"
-      }
-    },
-    {
-      "fn": "resolve",
-      "sig": "Array,Object",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "[parse(x),parse(2)], {x:3}",
-        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"Node\",\"v\":\"3\"},{\"k\":\"Node\",\"v\":\"2\"}]}",
-        "native": "TypeError: Unexpected type of argument in function resolve (expected: Object or null or undefined or Map, actual: any, index: 1)"
       }
     },
     {
@@ -4733,8 +3498,8 @@
       "fn": "rightArithShift",
       "sig": "BigNumber,BigNumber",
       "cls": "native-throws-other",
-      "verdict": "needs-review",
-      "note": "a negative shift count",
+      "verdict": "native-stricter",
+      "note": "a negative shift count; see leftShift(BigNumber,BigNumber)",
       "sample": {
         "args": "bn(-3), bn(-3)",
         "mathjs": "{\"k\":\"BigNumber\",\"v\":\"NaN\"}",
@@ -4745,8 +3510,8 @@
       "fn": "rightArithShift",
       "sig": "bigint,bigint",
       "cls": "native-throws-other",
-      "verdict": "needs-review",
-      "note": "a negative shift count",
+      "verdict": "native-stricter",
+      "note": "a negative shift count; see leftShift(BigNumber,BigNumber). mathjs returns the JavaScript BigInt result (-3n >> -3n = -24n, a left shift)",
       "sample": {
         "args": "-3n, -3n",
         "mathjs": "{\"k\":\"bigint\",\"v\":\"-24\"}",
@@ -4988,17 +3753,6 @@
       }
     },
     {
-      "fn": "sign",
-      "sig": "Unit",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "unit(2 m)",
-        "mathjs": "{\"k\":\"number\",\"v\":1}",
-        "native": "TypeError: Unexpected type of argument in function sign (expected: number or Array or bigint or Complex or Fraction or BigNumber or Float..."
-      }
-    },
-    {
       "fn": "smaller",
       "sig": "Complex,Complex",
       "cls": "both-throw",
@@ -5211,12 +3965,13 @@
     {
       "fn": "std",
       "sig": "...any",
-      "cls": "native-missing",
-      "verdict": "gap",
+      "cls": "value-differs",
+      "verdict": "native-better",
+      "note": "std(2, 2+i) is sqrt(0.5) (NumPy np.std(ddof=1)); mathjs returns 0.707i, the root of its negative \"variance\"",
       "sample": {
-        "args": "cx(2,1), [1,2]",
-        "mathjs": "{\"k\":\"Complex\",\"v\":[0.4082482905,0.4082482905]}",
-        "native": "TypeError: Unexpected type of argument in function std (expected: number or bigint or Fraction or BigNumber or Complex or Unit or string ..."
+        "args": "2, cx(2,1)",
+        "mathjs": "{\"k\":\"Complex\",\"v\":[0,0.7071067812]}",
+        "native": "{\"k\":\"number\",\"v\":0.7071067812}"
       }
     },
     {
@@ -5265,28 +4020,6 @@
         "args": "sparse([[1,2],[3,4]]), 1, \"uncorrected\"",
         "mathjs": "{\"k\":\"SparseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0.5}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0.5}]}]}",
         "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0.5},{\"k\":\"number\",\"v\":0.5}]}"
-      }
-    },
-    {
-      "fn": "subset",
-      "sig": "Matrix,Index,any",
-      "cls": "native-throws-other",
-      "verdict": "probable-gap",
-      "sample": {
-        "args": "sparse([[1,2],[3,4]]), index([0,1]), cx(2,1)",
-        "mathjs": "{\"k\":\"SparseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[2,1]},{\"k\":\"number\",\"v\":2}]},{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[2,1]},{\"k\":\"number\",\"v\":4}]}]}",
-        "native": "DimensionError: Dimension mismatch ([2] > [1])"
-      }
-    },
-    {
-      "fn": "subset",
-      "sig": "Matrix,Index,any,any",
-      "cls": "native-throws-other",
-      "verdict": "probable-gap",
-      "sample": {
-        "args": "sparse([[1,2],[3,4]]), index([0,1]), cx(2,1), cx(2,1)",
-        "mathjs": "{\"k\":\"SparseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[2,1]},{\"k\":\"number\",\"v\":2}]},{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[2,1]},{\"k\":\"number\",\"v\":4}]}]}",
-        "native": "DimensionError: Dimension mismatch ([2] > [1])"
       }
     },
     {
@@ -5344,7 +4077,7 @@
       "sample": {
         "args": "[1,2], [1,2]",
         "mathjs": "TypeError: Unexpected type of argument in function to (expected: Array or DenseMatrix or Matrix, actual: number, index: 1)",
-        "native": "TypeError: Unexpected type of argument in function to (expected: number or Unit or string or boolean or bigint or Fraction or BigNumber, ..."
+        "native": "TypeError: Unexpected type of argument in function to (expected: string or Array or Matrix, actual: number, index: 1)"
       }
     },
     {
@@ -5354,18 +4087,7 @@
       "sample": {
         "args": "[1,2], dense([1,2])",
         "mathjs": "TypeError: Unexpected type of argument in function to (expected: Array or DenseMatrix or Matrix, actual: number, index: 1)",
-        "native": "TypeError: Unexpected type of argument in function to (expected: number or Unit or string or boolean or bigint or Fraction or BigNumber, ..."
-      }
-    },
-    {
-      "fn": "to",
-      "sig": "Array,any",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "[2 m,3 cm], unit(cm)",
-        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"Unit\",\"v\":[{\"k\":\"number\",\"v\":2},\"cm\"]},{\"k\":\"Unit\",\"v\":[{\"k\":\"number\",\"v\":0.03},\"cm\"]}]}",
-        "native": "TypeError: Unexpected type of argument in function to (expected: number or Unit or string or boolean or bigint or Fraction or BigNumber, ..."
+        "native": "TypeError: Unexpected type of argument in function to (expected: string or Array or Matrix, actual: number, index: 1)"
       }
     },
     {
@@ -5375,7 +4097,7 @@
       "sample": {
         "args": "dense([1,2]), [1,2]",
         "mathjs": "TypeError: Unexpected type of argument in function to (expected: Array or DenseMatrix or Matrix, actual: number, index: 1)",
-        "native": "TypeError: Unexpected type of argument in function to (expected: number or Unit or string or boolean or bigint or Fraction or BigNumber, ..."
+        "native": "TypeError: Unexpected type of argument in function to (expected: string or Array or Matrix, actual: number, index: 1)"
       }
     },
     {
@@ -5385,18 +4107,7 @@
       "sample": {
         "args": "dense([1,2]), dense([1,2])",
         "mathjs": "TypeError: Unexpected type of argument in function to (expected: Array or DenseMatrix or Matrix, actual: number, index: 1)",
-        "native": "TypeError: Unexpected type of argument in function to (expected: number or Unit or string or boolean or bigint or Fraction or BigNumber, ..."
-      }
-    },
-    {
-      "fn": "to",
-      "sig": "DenseMatrix,any",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "dense([2 m,3 cm]), unit(cm)",
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Unit\",\"v\":[{\"k\":\"number\",\"v\":2},\"cm\"]},{\"k\":\"Unit\",\"v\":[{\"k\":\"number\",\"v\":0.03},\"cm\"]}]}",
-        "native": "TypeError: Unexpected type of argument in function to (expected: number or Unit or string or boolean or bigint or Fraction or BigNumber, ..."
+        "native": "TypeError: Unexpected type of argument in function to (expected: string or Array or Matrix, actual: number, index: 1)"
       }
     },
     {
@@ -5406,7 +4117,7 @@
       "sample": {
         "args": "2, [1,2]",
         "mathjs": "TypeError: Unexpected type of argument in function to (expected: Array or DenseMatrix or Matrix, actual: number, index: 1)",
-        "native": "TypeError: Unexpected type of argument in function to (expected: string, actual: Array, index: 1)"
+        "native": "TypeError: Unexpected type of argument in function to (expected: string or Array or Matrix, actual: number, index: 1)"
       }
     },
     {
@@ -5416,40 +4127,19 @@
       "sample": {
         "args": "2, dense([1,2])",
         "mathjs": "TypeError: Unexpected type of argument in function to (expected: Array or DenseMatrix or Matrix, actual: number, index: 1)",
-        "native": "TypeError: Unexpected type of argument in function to (expected: string, actual: DenseMatrix | Matrix, index: 1)"
-      }
-    },
-    {
-      "fn": "unaryMinus",
-      "sig": "Unit",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "unit(2 m)",
-        "mathjs": "{\"k\":\"Unit\",\"v\":[{\"k\":\"number\",\"v\":-2},\"m\"]}",
-        "native": "TypeError: Unexpected type of argument in function unaryMinus (expected: number or Array or bigint or Complex or Fraction or BigNumber or..."
-      }
-    },
-    {
-      "fn": "unaryPlus",
-      "sig": "Unit",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "unit(2 m)",
-        "mathjs": "{\"k\":\"Unit\",\"v\":[{\"k\":\"number\",\"v\":2},\"m\"]}",
-        "native": "TypeError: Unexpected type of argument in function unaryPlus (expected: number or Array or bigint or Complex or Fraction or BigNumber or ..."
+        "native": "TypeError: Unexpected type of argument in function to (expected: string or Array or Matrix, actual: number, index: 1)"
       }
     },
     {
       "fn": "variance",
       "sig": "...any",
-      "cls": "native-missing",
-      "verdict": "gap",
+      "cls": "value-differs",
+      "verdict": "native-better",
+      "note": "variance(2, 2+i) is 0.5 (NumPy np.var(ddof=1) of complex data); mathjs -0.5+0i is not real-valued variance",
       "sample": {
-        "args": "cx(2,1), [1,2]",
-        "mathjs": "{\"k\":\"Complex\",\"v\":[-4.857225733e-17,0.3333333333]}",
-        "native": "TypeError: Unexpected type of argument in function variance (expected: number or bigint or Fraction or BigNumber or Complex or Unit or st..."
+        "args": "2, cx(2,1)",
+        "mathjs": "{\"k\":\"Complex\",\"v\":[-0.5,0]}",
+        "native": "{\"k\":\"number\",\"v\":0.5}"
       }
     },
     {

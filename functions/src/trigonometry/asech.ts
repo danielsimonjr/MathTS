@@ -59,6 +59,8 @@ export const createAsech = /* #__PURE__ */ factory(
             return asechNumber(x);
           }
 
+          // Not `new Complex(xInv, 0).acosh()`: compat reproduces mathjs through this factory, and
+          // its #1789 oracle sweep pins these values (see acosh.ts).
           const ret = Math.sqrt(xInv * xInv - 1);
           return new Complex(Math.log(ret - xInv), Math.PI);
         }
@@ -68,7 +70,8 @@ export const createAsech = /* #__PURE__ */ factory(
       },
 
       Complex: function (x: Complex) {
-        return x.inverse().acosh();
+        // The Complex method stays finite where 1/x overflows (|x| < 2^-1000).
+        return x.asech();
       },
 
       BigNumber: function (x: BigNumber): BigNumber {

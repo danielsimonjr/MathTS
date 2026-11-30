@@ -328,8 +328,13 @@ describe('#1278 pow of a 0 x 0 matrix and of a non-empty Matrix', () => {
       expect(Array.isArray(r)).toBe(false);
       expect(r.toArray()).toEqual(cube);
     }
-    expect(() => pow(M(), -1)).toThrow(/non-negative integer/);
-    expect(() => pow(M(), 1.5)).toThrow(/non-negative integer/);
+    // #1860: a negative integer exponent raises the inverse (NumPy `matrix_power`); before, it
+    // threw. M = [[1, 1], [0, 1]] has the inverse [[1, -1], [0, 1]].
+    expect((pow(M(), -1) as BridgeMatrix).toArray()).toEqual([
+      [1, -1],
+      [0, 1],
+    ]);
+    expect(() => pow(M(), 1.5)).toThrow(/integer exponents/);
     expect(() => pow(matrix([1, 2]), 2)).toThrow(TypeError);
     expect(() => pow(matrix([1, 2]), 2)).toThrow(/2-D/);
 
@@ -356,10 +361,12 @@ describe('#1278 pow of a 0 x 0 matrix and of a non-empty Matrix', () => {
     expect(sz(csr00)[0]).toBe(0);
   });
 
-  it('T12c an exponent that is not a non-negative integer fails before an empty result', () => {
+  it('T12c an exponent that is not an integer fails before an empty result', () => {
     for (const a of [[], matrix([]), zeros(0, 0), sparse([]), DenseMatrix.zeros(0, 0)]) {
-      expect(() => pow(a, 1.5)).toThrow(/non-negative integer/);
-      expect(() => pow(a, -1)).toThrow(/non-negative integer/);
+      expect(() => pow(a, 1.5)).toThrow(/integer exponents/);
+      // #1860: -1 is a valid exponent now (the inverse); the 0 x 0 matrix is its own inverse.
+      const inverse = pow(a, -1);
+      expect(Array.isArray(inverse) ? inverse.length : sz(inverse)[0]).toBe(0);
     }
   });
 });

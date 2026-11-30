@@ -40,7 +40,7 @@ import {
   matMul as denseMatMul,
   transposeNestedArray as transpose,
 } from '@danielsimonjr/mathts-matrix';
-import { mathTyped } from '@danielsimonjr/mathts-core';
+import { mathTyped, BigNumber, Complex, Fraction } from '@danielsimonjr/mathts-core';
 import { factoryScope } from '../factories/scope.js';
 import {
   collectionSize,
@@ -1090,8 +1090,12 @@ function solveApprox(A: number[][], b: number[], n: i32): number[] {
  * const Ap2 = pinv(A, { rcond: 1e-6 });
  */
 export const pinv = mathTyped('pinv', {
-  // The pseudo-inverse of a nonzero scalar is its reciprocal; of zero, zero (mathjs).
+  // The pseudo-inverse of a nonzero scalar is its reciprocal; of zero, zero (mathjs). Each
+  // scalar type keeps its type, so BigNumber and Fraction stay exact.
   number: (x: number): number => (x === 0 ? 0 : 1 / x),
+  BigNumber: (x: BigNumber): BigNumber => (x.isZero() ? x : BigNumber.fromNumber(1).divide(x)),
+  Fraction: (x: Fraction): Fraction => (x.isZero() ? x : x.inverse()),
+  Complex: complexPseudoInverse,
   // A native DenseMatrix goes to the SVD path. A boxed matrix (from `matrix()`) of numbers goes
   // to the same path and keeps its class; one with another entry type takes the generic path.
   DenseMatrix: (A: Parameters<typeof matrixPinv>[0]) =>
@@ -1105,6 +1109,24 @@ export const pinv = mathTyped('pinv', {
   Array: (A: unknown[]) => pinvOfSize(A, arraySize(A)).data,
   'Array, Object': (A: unknown[], opts: PinvOptions) => pinvOfSize(A, arraySize(A), opts).data,
 });
+
+/**
+ * The pseudo-inverse of a complex scalar: 0 for 0, else 1/z. Both parts are scaled by the larger
+ * magnitude first, so |z|² neither overflows (z = 1e300 + 1e300i) nor underflows
+ * (z = 1e-310i), as it does in the textbook z̄/|z|².
+ *
+ * @param z - The complex scalar.
+ * @returns Its reciprocal, or 0 + 0i.
+ */
+function complexPseudoInverse(z: Complex): Complex {
+  if (z.re === 0 && z.im === 0) return new Complex(0, 0);
+  const s = Math.max(Math.abs(z.re), Math.abs(z.im));
+  if (!Number.isFinite(s)) return new Complex(1, 0).divide(z);
+  const a = z.re / s;
+  const b = z.im / s;
+  const d = a * a + b * b;
+  return new Complex(a / d / s, -b / d / s);
+}
 
 /**
  * The pseudo-inverse of a boxed dense matrix (from `matrix()`), in the boxed class. The size

@@ -567,12 +567,17 @@ export function besselJYTemme(xnu: f64, x: f64, yScale: f64 = 1): [f64, f64] {
     let q: f64 = 1;
     const br = 2 * x;
     let bi: f64 = 2;
+    // Complex reciprocals and quotients by Smith's method (1962): the ratio of the smaller to the
+    // larger part, never |z|², so no square overflows or underflows. It is the algorithm of
+    // core's `Complex.inverse` (`complexInverseParts`), written inline because this module may
+    // not import (see the serialization invariant above).
     let fct = (a * xi) / (p * p + q * q);
     let cr = br + q * fct;
     let ci = bi + p * fct;
-    let den = br * br + bi * bi;
-    let dr = br / den;
-    let di = -bi / den;
+    let sr = bi / br;
+    let sd = br + bi * sr;
+    let dr = 1 / sd;
+    let di = -sr / sd;
     let dlr = cr * dr - ci * di;
     let dli = cr * di + ci * dr;
     let temp = p * dlr - q * dli;
@@ -585,13 +590,31 @@ export function besselJYTemme(xnu: f64, x: f64, yScale: f64 = 1): [f64, f64] {
       dr = a * dr + br;
       di = a * di + bi;
       if (Math.abs(dr) + Math.abs(di) < FPMIN) dr = FPMIN;
-      fct = a / (cr * cr + ci * ci);
-      cr = br + cr * fct;
-      ci = bi - ci * fct;
+      // C = b + a/C, with a/C = a·(1/C) by Smith's method.
+      if (Math.abs(ci) <= Math.abs(cr)) {
+        sr = ci / cr;
+        sd = cr + ci * sr;
+        cr = br + a / sd;
+        ci = bi - (a * sr) / sd;
+      } else {
+        sr = cr / ci;
+        sd = ci + cr * sr;
+        cr = br + (a * sr) / sd;
+        ci = bi - a / sd;
+      }
       if (Math.abs(cr) + Math.abs(ci) < FPMIN) cr = FPMIN;
-      den = dr * dr + di * di;
-      dr /= den;
-      di /= -den;
+      // D = 1/D.
+      if (Math.abs(di) <= Math.abs(dr)) {
+        sr = di / dr;
+        sd = dr + di * sr;
+        dr = 1 / sd;
+        di = -sr / sd;
+      } else {
+        sr = dr / di;
+        sd = di + dr * sr;
+        dr = sr / sd;
+        di = -1 / sd;
+      }
       dlr = cr * dr - ci * di;
       dli = cr * di + ci * dr;
       temp = p * dlr - q * dli;

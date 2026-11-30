@@ -25,10 +25,8 @@
     "classes": {
       "BigNumber:by-design": 99,
       "Chain:by-design": 80,
-      "Complex:missing": 11,
-      "DenseMatrix:missing": 3,
-      "Fraction:missing": 11,
-      "SparseMatrix:missing": 2
+      "Complex:missing": 8,
+      "Fraction:alias": 8
     }
   },
   "instanceNames": [
@@ -1526,24 +1524,6 @@
     },
     {
       "surface": "Complex",
-      "side": "prototype",
-      "name": "acoth",
-      "status": "missing"
-    },
-    {
-      "surface": "Complex",
-      "side": "prototype",
-      "name": "acsch",
-      "status": "missing"
-    },
-    {
-      "surface": "Complex",
-      "side": "prototype",
-      "name": "asech",
-      "status": "missing"
-    },
-    {
-      "surface": "Complex",
       "side": "static",
       "name": "E",
       "status": "missing"
@@ -1591,100 +1571,60 @@
       "status": "missing"
     },
     {
-      "surface": "DenseMatrix",
-      "side": "prototype",
-      "name": "columns",
-      "status": "missing"
-    },
-    {
-      "surface": "DenseMatrix",
-      "side": "static",
-      "name": "diagonal",
-      "status": "missing"
-    },
-    {
-      "surface": "DenseMatrix",
-      "side": "static",
-      "name": "fromJSON",
-      "status": "missing"
-    },
-    {
       "surface": "Fraction",
       "side": "prototype",
       "name": "d",
-      "status": "missing"
-    },
-    {
-      "surface": "Fraction",
-      "side": "prototype",
-      "name": "divisible",
-      "status": "missing"
+      "status": "alias",
+      "ref": "denominator: the bigint (#1860)"
     },
     {
       "surface": "Fraction",
       "side": "prototype",
       "name": "gt",
-      "status": "missing"
+      "status": "alias",
+      "ref": "greaterThan (#1860)"
     },
     {
       "surface": "Fraction",
       "side": "prototype",
       "name": "gte",
-      "status": "missing"
+      "status": "alias",
+      "ref": "greaterThanOrEqual (#1860)"
     },
     {
       "surface": "Fraction",
       "side": "prototype",
       "name": "lcm",
-      "status": "missing"
-    },
-    {
-      "surface": "Fraction",
-      "side": "prototype",
-      "name": "log",
-      "status": "missing"
+      "status": "alias",
+      "ref": "lcm(a, b) of functions takes Fractions: lcm(a, c) / gcd(b, d) (#1860)"
     },
     {
       "surface": "Fraction",
       "side": "prototype",
       "name": "lt",
-      "status": "missing"
+      "status": "alias",
+      "ref": "lessThan (#1860)"
     },
     {
       "surface": "Fraction",
       "side": "prototype",
       "name": "lte",
-      "status": "missing"
+      "status": "alias",
+      "ref": "lessThanOrEqual (#1860)"
     },
     {
       "surface": "Fraction",
       "side": "prototype",
       "name": "n",
-      "status": "missing"
-    },
-    {
-      "surface": "Fraction",
-      "side": "prototype",
-      "name": "roundTo",
-      "status": "missing"
+      "status": "alias",
+      "ref": "numerator: the signed bigint numerator; abs().numerator is fraction.js n (#1860)"
     },
     {
       "surface": "Fraction",
       "side": "prototype",
       "name": "s",
-      "status": "missing"
-    },
-    {
-      "surface": "SparseMatrix",
-      "side": "static",
-      "name": "diagonal",
-      "status": "missing"
-    },
-    {
-      "surface": "SparseMatrix",
-      "side": "static",
-      "name": "fromJSON",
-      "status": "missing"
+      "status": "alias",
+      "ref": "sign(): the number -1, 0 or 1 (fraction.js s is the bigint -1n or 1n) (#1860)"
     }
   ],
   "nativeExtraPrototypeNames": {

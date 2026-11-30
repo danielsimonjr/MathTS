@@ -20,6 +20,57 @@ import { mathTyped } from '@danielsimonjr/mathts-core';
 // The single, merged Unit. `Unit` (the value) constructs it; `UnitInstance` is the
 // instance type used in signatures.
 import { Unit, type UnitInstance } from '@danielsimonjr/mathts-core';
+import { arraySize, broadcastSizes, broadcastTo } from '../utils/array.js';
+
+/** A matrix operand of `to`: its entries as an array, and a matrix of its own kind for a result. */
+interface UnitMatrix {
+  isMatrix: true;
+  toArray(): unknown[];
+  create(data: unknown[]): unknown;
+}
+
+function isUnitMatrix(x: unknown): x is UnitMatrix {
+  return (x as { isMatrix?: unknown } | null)?.isMatrix === true;
+}
+
+/** Apply `f` to the entries of two nested arrays of one size. */
+function zipNested(a: unknown, b: unknown, f: (x: unknown, y: unknown) => unknown): unknown {
+  if (!Array.isArray(a)) return f(a, b);
+  const bs = b as unknown[];
+  return a.map((x, i) => zipNested(x, bs[i], f));
+}
+
+/**
+ * `to` with a collection on either side, element by element (mathjs builds the same forms with
+ * its matrix algorithm suite): a collection and one target, one unit and a collection of targets,
+ * or two collections, which broadcast to their common size. The result is a matrix of the kind of
+ * the matrix operand (the first one when both are matrices), else an Array.
+ *
+ * @param value - The units, or one unit.
+ * @param target - The target units or notations, or one target.
+ * @param one - `to` of one unit and one target.
+ * @returns The converted units, in the container described above.
+ * @throws Error when two collections do not broadcast.
+ */
+function toCollection(
+  value: unknown,
+  target: unknown,
+  one: (v: unknown, t: unknown) => unknown
+): unknown {
+  const values = isUnitMatrix(value) ? value.toArray() : value;
+  const targets = isUnitMatrix(target) ? target.toArray() : target;
+  let out: unknown;
+  if (!Array.isArray(targets)) {
+    out = zipNested(values, values, (v) => one(v, targets));
+  } else if (!Array.isArray(values)) {
+    out = zipNested(targets, targets, (t) => one(values, t));
+  } else {
+    const size = broadcastSizes(arraySize(values), arraySize(targets));
+    out = zipNested(broadcastTo(values, size), broadcastTo(targets, size), one);
+  }
+  const owner = isUnitMatrix(value) ? value : isUnitMatrix(target) ? target : undefined;
+  return owner === undefined ? out : owner.create(out as unknown[]);
+}
 
 // =============================================================================
 // to(value, target)
@@ -35,11 +86,15 @@ import { Unit, type UnitInstance } from '@danielsimonjr/mathts-core';
  *    the given notation. (No conversion happens — the result simply *labels*
  *    the value with the target notation. Useful for entering a quantity
  *    into the unit system.)
+ *  - an Array or a Matrix on either side — element by element; two collections
+ *    broadcast to their common size. A Matrix operand gives a Matrix.
  *
  * @example
  * ```ts
  * to(new Unit(1, 'm'), 'ft');       // 1 m → 3.28084 ft
  * to(20, '°C');                     // construct: 20 °C
+ * to([new Unit(2, 'm'), new Unit(3, 'cm')], 'cm'); // [200 cm, 3 cm]
+ * to(new Unit(2, 'm'), ['cm', 'mm']);              // [200 cm, 2000 mm]
  * ```
  *
  * @throws {DimensionMismatchError} when converting between incompatible
@@ -50,6 +105,11 @@ export const to = mathTyped('to', {
   // Expression `5 km to m` evaluates the target as a valueless Unit symbol, not a string.
   'Unit, Unit': (value: UnitInstance, target: UnitInstance): UnitInstance => value.to(target),
   'number, string': (value: number, target: string): UnitInstance => new Unit(value, target),
+  // A collection of units, or of targets, converts element by element.
+  'Array | Matrix, string | Unit | Array | Matrix': (value: unknown, target: unknown): unknown =>
+    toCollection(value, target, (v, t) => to(v as UnitInstance, t as string)),
+  'Unit | number, Array | Matrix': (value: UnitInstance | number, target: unknown): unknown =>
+    toCollection(value, target, (v, t) => to(v as UnitInstance, t as string)),
 });
 
 // =============================================================================
