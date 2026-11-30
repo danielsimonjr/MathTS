@@ -123,8 +123,23 @@ interface ExpressionEntry {
  * The names `mathWithTransform` holds that native `evaluate(name)` resolves. A constant is
  * compared by value as well: the lowercase native name is tried for `E` / `PI`.
  */
+/**
+ * Names that native exports but deliberately keeps out of the expression scope, and why.
+ * `reviver` is a `JSON.parse` callback, not a math function; mathjs lets an expression call it,
+ * which would let an expression build host objects (parsers, nodes) from strings. Native is
+ * stricter (docs/expressions/security.md, "What expressions can do"; #1860 work package 7).
+ */
+const EXPRESSION_DECIDED: Readonly<Record<string, string>> = {
+  reviver:
+    'JSON reviver stays out of the expression scope (native stricter; docs/expressions/security.md, #1860)',
+};
+
 function classifyExpressionName(name: string): ExpressionEntry {
   const mathjs = attempt(() => oracleEvaluate(name));
+  const outside = EXPRESSION_DECIDED[name];
+  if (outside !== undefined && !attempt(() => nativeEvaluate(name)).ok) {
+    return { name, status: 'by-design', ref: outside };
+  }
   if (EXPRESSION_SCOPE_OMIT.has(name)) {
     return {
       name,
@@ -261,6 +276,22 @@ interface SurfaceEntry {
   readonly ref?: string;
 }
 
+/**
+ * Why a mathjs `Chain` member is no native chain method, or `undefined` when it should be one.
+ * mathjs proxies every name of its instance; a constant or a class resolves to a member that
+ * is no function of the chain value (`chain(2).pi` is undefined, `chain(2).Range()` throws).
+ * Native proxies every public function (#1860 work package 7).
+ */
+function chainNonMethod(name: string): string | undefined {
+  const value = oracle[name];
+  if (DECIDED[name]?.status === 'by-design' || ['create', 'factory'].includes(name)) {
+    return 'instance machinery or literal, stays on compat (#1823)';
+  }
+  if (typeof value !== 'function') return 'a constant, not a function of the chain value (#1860)';
+  if (/^[A-Z]/.test(name)) return 'a class, not a function of the chain value (#1860)';
+  return undefined;
+}
+
 function surfaceGaps(): { entries: SurfaceEntry[]; extra: Record<string, number> } {
   const entries: SurfaceEntry[] = [];
   const extra: Record<string, number> = {};
@@ -269,8 +300,13 @@ function surfaceGaps(): { entries: SurfaceEntry[]; extra: Record<string, number>
     const mine = protoNames(s.instance(native));
     const theirs = protoNames(s.instance(oracle));
     for (const n of [...theirs].sort()) {
-      if (!mine.has(n))
-        entries.push({ surface: s.surface, side: 'prototype', name: n, status, ref: s.ref });
+      if (mine.has(n)) continue;
+      const chainRef = s.surface === 'Chain' ? chainNonMethod(n) : undefined;
+      entries.push(
+        chainRef === undefined
+          ? { surface: s.surface, side: 'prototype', name: n, status, ref: s.ref }
+          : { surface: s.surface, side: 'prototype', name: n, status: 'by-design', ref: chainRef }
+      );
     }
     const mineStatic = staticNames(native[s.nativeClass]);
     const theirStatic = staticNames(oracle[s.surface] ?? oracleExports[s.surface]);

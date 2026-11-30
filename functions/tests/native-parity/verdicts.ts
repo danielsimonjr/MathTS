@@ -136,11 +136,6 @@ export const VERDICTS: Readonly<Record<string, VerdictNote>> = {
     'a sparse map whose callback returns an array per element; mathjs drops the results to 0, ' +
       'native stores them (#1852 row 8: native keeps the datatype of sparse map results)'
   ),
-  'parser()': v(
-    'needs-review',
-    'native parser() returns a plain object with the Parser methods, not an instance of the ' +
-      'exported Parser class (isParser, instanceof Parser fail); the methods work'
-  ),
   'pow(Unit,BigNumber)': v(
     'native-wrong',
     'pow(2 m, bignumber(2)): native drops the BigNumber to a number value (4 m^2 as number); ' +

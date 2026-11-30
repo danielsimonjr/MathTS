@@ -13,7 +13,7 @@ import { NATIVE_MATRIX_BRAND } from '@danielsimonjr/mathts-core/internal';
  * @packageDocumentation
  */
 
-import { ObjectWrappingMap } from '../utils/map.js';
+import { ObjectWrappingMap, PartitionedMap } from '../utils/map.js';
 import {
   getSafeProperty,
   setSafeProperty,
@@ -365,12 +365,16 @@ function compileFunctionNode(
       : undefined;
     if (typeof staticFn === 'function' && staticFn.rawArgs === true) {
       const rawNodes = fnNodeOuter.args;
-      return function evalFunctionNodeRaw(scope: Scope) {
+      return function evalFunctionNodeRaw(scope: Scope, args: Record<string, unknown>) {
         // the name can be shadowed in scope by a non-rawArgs function
         const shadow = scope.has(name) ? scope.get(name) : undefined;
-        if (typeof shadow === 'function' && (shadow as { rawArgs?: boolean }).rawArgs !== true) {
+        if (typeof shadow === 'function') {
+          // A caller's own rawArgs function in the scope gets the nodes, like any other one.
+          if (isRawArgsFunction(shadow as MathFunction)) {
+            return (shadow as MathFunction)(rawNodes, math, rawArgsScope(scope, args));
+          }
           const values = rawNodes.map((rn) =>
-            compileNode(rn, math, argNames, depth)(scope, {}, undefined)
+            compileNode(rn, math, argNames, depth)(scope, args, undefined)
           );
           return (shadow as MathFunction)(...values);
         }
@@ -381,6 +385,7 @@ function compileFunctionNode(
     const evalArgs: EvalFunction[] = fnNodeOuter.args.map((arg) =>
       compileNode(arg, math, argNames, depth)
     );
+    const rawNodes = fnNodeOuter.args;
 
     const resolveFn = (scope: Scope): MathFunction => {
       if (scope.has(name)) {
@@ -396,15 +401,21 @@ function compileFunctionNode(
       throw new Error(`Undefined function "${name}"`);
     };
 
-    // Optimize for common arities
+    // Optimize for common arities. A function that the caller placed in the scope with
+    // `rawArgs = true` receives the unevaluated argument nodes, the namespace this expression
+    // was compiled against (the sandboxed one for a default evaluate) and the scope, as in
+    // mathjs. Only the caller can set the flag: an expression cannot write a property of a
+    // function (`setSafeProperty` accepts plain objects and arrays only).
     switch (evalArgs.length) {
       case 0:
         return function evalFunctionNode(
           scope: Scope,
-          _args: Record<string, unknown>,
+          args: Record<string, unknown>,
           _context: unknown
         ) {
-          return resolveFn(scope)();
+          const fn = resolveFn(scope);
+          if (isRawArgsFunction(fn)) return fn(rawNodes, math, rawArgsScope(scope, args));
+          return fn();
         };
       case 1: {
         const evalArg0 = evalArgs[0];
@@ -413,7 +424,9 @@ function compileFunctionNode(
           args: Record<string, unknown>,
           context: unknown
         ) {
-          return resolveFn(scope)(evalArg0(scope, args, context));
+          const fn = resolveFn(scope);
+          if (isRawArgsFunction(fn)) return fn(rawNodes, math, rawArgsScope(scope, args));
+          return fn(evalArg0(scope, args, context));
         };
       }
       case 2: {
@@ -424,7 +437,9 @@ function compileFunctionNode(
           args: Record<string, unknown>,
           context: unknown
         ) {
-          return resolveFn(scope)(evalArg0(scope, args, context), evalArg1(scope, args, context));
+          const fn = resolveFn(scope);
+          if (isRawArgsFunction(fn)) return fn(rawNodes, math, rawArgsScope(scope, args));
+          return fn(evalArg0(scope, args, context), evalArg1(scope, args, context));
         };
       }
       default:
@@ -433,8 +448,10 @@ function compileFunctionNode(
           args: Record<string, unknown>,
           context: unknown
         ) {
+          const fn = resolveFn(scope);
+          if (isRawArgsFunction(fn)) return fn(rawNodes, math, rawArgsScope(scope, args));
           const values = evalArgs.map((e) => e(scope, args, context));
-          return resolveFn(scope)(...values);
+          return fn(...values);
         };
     }
   }
@@ -823,6 +840,7 @@ function compileFunctionAssignmentNode(
   }
 
   const evalExpr = compileNode(faNode.expr, math, childArgNames, depth);
+  const bodyText = String(faNode.expr);
   const name: string = faNode.name;
   const params: string[] = faNode.params;
 
@@ -839,6 +857,9 @@ function compileFunctionAssignmentNode(
       return evalExpr(scope, childArgs, undefined);
     };
     (fn as unknown as { syntax: string }).syntax = name + '(' + params.join(', ') + ')';
+    // The body text, as mathjs keeps it: `Parser#toJSON` serializes a function as
+    // `syntax = expr`, and `Parser.fromJSON` defines it again from that text.
+    (fn as unknown as { expr: string }).expr = bodyText;
     // The declared name is the function's `.name` (#1580); the closure variable
     // would otherwise infer the name `fn`.
     Object.defineProperty(fn, 'name', { value: name, configurable: true });
@@ -960,6 +981,30 @@ function compileIndexNode(
 }
 
 // ---- Utilities ----
+
+/** True for a function that asks for its argument nodes unevaluated (`fn.rawArgs = true`). */
+function isRawArgsFunction(fn: MathFunction): boolean {
+  return (fn as MathFunction & { rawArgs?: unknown }).rawArgs === true;
+}
+
+/**
+ * The scope a `rawArgs` function receives: the evaluation scope, plus the parameters of the
+ * enclosing expression function (`g(x) = raw(x + 1)`), so the raw nodes can be evaluated
+ * where they stand (mathjs `createSubScope`).
+ */
+function rawArgsScope(scope: Scope, args: Record<string, unknown>): Scope {
+  const params = new Map<string, unknown>();
+  // Parameters are stored on a prototype chain of plain objects (see the function
+  // assignment compiler); `for...in` lists them and no Object.prototype member.
+  for (const key in args) params.set(key, args[key]);
+  if (params.size === 0) return scope;
+  // A `Map` view (as mathjs passes), so `node.evaluate(scope)` accepts it.
+  return new PartitionedMap(
+    scope as unknown as Map<string, unknown>,
+    params,
+    new Set(params.keys())
+  ) as unknown as Scope;
+}
 
 /**
  * Test whether a condition is truthy.

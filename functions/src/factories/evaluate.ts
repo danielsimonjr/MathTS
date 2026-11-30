@@ -12,7 +12,11 @@ import {
   createEvaluate,
   type createParse,
   compileExpressionWithDeps as _compileExpression,
+  createParserClass,
   EXPRESSION_SCOPE_OMIT,
+  reviveFunctionDefinition,
+  type ParserConstructor,
+  type ParserInstance,
 } from '@danielsimonjr/mathts-expression';
 import {
   BigNumber,
@@ -26,6 +30,7 @@ import {
   LN10,
   LOG2E,
   LOG10E,
+  Range,
   Unit,
   type UnitInstance,
 } from '@danielsimonjr/mathts-core';
@@ -159,6 +164,32 @@ for (const key of scopeNames) {
     if (!EVALUATE_SCOPE_OMIT.has(key)) mathScope[key] = binding;
     break;
   }
+}
+
+/**
+ * The functions of the native math namespace for `chain` (#1860): every function an
+ * expression can call (the factory scope, the activated factories and the typed functions,
+ * not the 1-based expression transforms), plus the expression builders that the sandbox keeps
+ * out of expressions (`evaluate`, `compile`, `parser`, `reviver`, ...), which a caller may
+ * chain like any function. Read on the first `chain(...)` call only, so a bundle that does not
+ * import `chain` keeps no reference to it.
+ */
+export function chainableNamespace(): Record<string, unknown> {
+  const out: Record<string, unknown> = {};
+  for (const layer of [factoryScope, activatedFactories, typedFns] as ReadonlyArray<
+    Record<string, unknown>
+  >) {
+    for (const key of Object.keys(layer)) {
+      if (!Object.hasOwn(out, key)) out[key] = layer[key];
+    }
+  }
+  out.evaluate = evaluate;
+  out.compile = compileExpr;
+  out.compileExpr = compileExpr;
+  out.parser = parser;
+  out.reviver = reviver;
+  out.physicsScope = physicsScope;
+  return out;
 }
 
 // ---------------------------------------------------------------------------
@@ -509,17 +540,75 @@ export function compileExpr(expr: string, options?: PhysicsEvaluateOptions) {
 }
 
 // ---------------------------------------------------------------------------
-// Stateful parser (EXPANSION_PLAN W9)
+// Stateful parser (EXPANSION_PLAN W9; the Parser class, audit work package 7)
 // ---------------------------------------------------------------------------
 
+/** The evaluate a native `Parser` runs: this module's `evaluate`, with the parser's options. */
+function parserEvaluate(
+  expr: string | string[],
+  scope?: Map<string, unknown>,
+  options?: Readonly<Record<string, unknown>>
+): unknown {
+  return runEvaluate(
+    _evaluate,
+    _evaluateUnsafe,
+    expr,
+    scope,
+    options as PhysicsEvaluateOptions | undefined
+  );
+}
+
 /**
- * A stateful parser with a retained scope. Variables persist across
- * `evaluate` calls.
+ * The native `Parser` class: a scope `Map` of variables and functions with `evaluate` (a
+ * string or an array of strings), `get`, `getAll`, `getAllAsMap`, `set`, `remove`, `clear`,
+ * `toJSON` and the static `fromJSON`, as in mathjs. `parser(options)` returns an instance.
  *
- * Assignment expressions (`x = 5`) are rejected by the expression security
- * validator — manage retained state with `set` / `get` instead.
+ * The parser evaluates with this package's `evaluate`, so it is sandboxed by default:
+ * assignment (`x = 3`) and function definitions (`f(x) = x^2`) throw a `Security:` error.
+ * The opt-out is per parser, `new Parser({ unsafe: true })` or `parser({ unsafe: true })`,
+ * never per call. `toJSON` does not write the options, and `Parser.fromJSON` builds a parser
+ * with the default policy: its variables are set by name (a name such as `__proto__` is a
+ * plain key of the scope `Map`), and each serialized function must be one function
+ * definition whose body passes the sandbox; it is compiled against the sandboxed namespace.
  *
- * @param options - Optional flags. `{ physics: true }` reads bare `e` as the elementary charge.
+ * @example
+ * ```ts
+ * const p = new Parser();
+ * p.set('x', 3);
+ * p.evaluate('x^2'); // 9
+ * const q = new Parser({ unsafe: true });
+ * q.evaluate('f(x) = x^2');
+ * Parser.fromJSON(JSON.parse(JSON.stringify(q))).evaluate('f(3)'); // 9
+ * ```
+ */
+export const Parser: ParserConstructor = /* #__PURE__ */ createParserClass({
+  evaluate: parserEvaluate,
+  parse,
+  reviveFunction: (source: string, scope: Map<string, unknown>): unknown =>
+    reviveFunctionDefinition(parse, mathScope, source, scope),
+} as unknown as Parameters<typeof createParserClass>[0]);
+
+/**
+ * The instance type `parser()` returns: a {@link Parser} whose `scope` is the variables
+ * `Map`. The scope is also typed as a record of `unknown` (true of any object: a property
+ * read gives `unknown`), so code typed against the earlier plain-object parser, whose
+ * `scope` was a record, still compiles.
+ */
+export type ParserScopeInstance = ParserInstance & {
+  readonly scope: Map<string, unknown> & Record<string, unknown>;
+};
+
+/**
+ * A stateful parser with a retained scope: an instance of {@link Parser}. Variables persist
+ * across `evaluate` calls.
+ *
+ * By default the parser is sandboxed like {@link evaluate}: assignment (`x = 5`) and function
+ * definitions throw a `Security:` error, so manage retained state with `set` / `get`. Pass
+ * `{ unsafe: true }` to this call to build a parser that allows them; the choice holds for
+ * every `evaluate` of that parser.
+ *
+ * @param options - Optional flags for every evaluate of the parser. `{ unsafe: true }` allows
+ *   assignment and function definitions; `{ physics: true }` binds the physics constants.
  * @example
  * ```ts
  * const p = parser();
@@ -527,39 +616,17 @@ export function compileExpr(expr: string, options?: PhysicsEvaluateOptions) {
  * p.evaluate('x^2');               // 9
  * p.set('y', p.evaluate('x + 1')); // retain a computed value
  * p.get('y');                      // 4
+ * p.getAll();                      // { x: 3, y: 4 }
+ * parser({ unsafe: true }).evaluate('a = 2'); // 2
  * parser({ physics: true }).evaluate('exp(1)'); // Euler's number
  * ```
  */
-export function parser(options?: PhysicsEvaluateOptions) {
-  const scope: Record<string, unknown> = {};
-  const callOptions: PhysicsEvaluateOptions | undefined =
+export function parser(options?: PhysicsEvaluateOptions): ParserScopeInstance {
+  const own: PhysicsEvaluateOptions | undefined =
     options?.physics === true || options?.unsafe === true || options?.charge !== undefined
       ? { physics: options?.physics, unsafe: options?.unsafe, charge: options?.charge }
       : undefined;
-  return {
-    /** The live scope object — assignments during `evaluate` land here. */
-    scope,
-    /** Evaluate an expression against the retained scope. */
-    evaluate(expr: string): unknown {
-      return evaluate(expr, scope, callOptions);
-    },
-    /** Read a retained variable. */
-    get(name: string): unknown {
-      return scope[name];
-    },
-    /** Set a retained variable. */
-    set(name: string, value: unknown): void {
-      scope[name] = value;
-    },
-    /** Remove a retained variable. */
-    remove(name: string): void {
-      delete scope[name];
-    },
-    /** Clear all retained variables. */
-    clear(): void {
-      for (const key of Object.keys(scope)) delete scope[key];
-    },
-  };
+  return new Parser(own as Readonly<Record<string, unknown>> | undefined) as ParserScopeInstance;
 }
 
 // ---------------------------------------------------------------------------
@@ -569,19 +636,76 @@ export function parser(options?: PhysicsEvaluateOptions) {
 export { replacer } from '../utils/json-replacer.js';
 
 /**
- * `JSON.parse` reviver that reconstructs `Complex`, `Fraction`, bigint values and
- * non-finite numbers tagged by {@link replacer} / the types' own `toJSON()`. The type tag is
- * read under the key `mathts` and under the mathjs key `mathjs`.
+ * The classes whose JSON {@link reviver} turns back into instances through their static
+ * `fromJSON`: the AST node classes that this package's `parse` builds (default policy; a
+ * revived tree compiles against the sandboxed expression namespace, exactly as a parsed
+ * one) and the `ResultSet` of a block. A lookup goes through `Object.hasOwn`, so a tag such
+ * as `constructor` or `__proto__` names no class and the value stays as it is. A parser
+ * revives with `Parser.fromJSON` (its variables through this reviver). `Parser` and `Chain`
+ * are not revived here: the compat reviver delegates every tag it does not wrap to this
+ * function, and an instance must revive its own `Parser` and `Chain` (#1782, #1786).
+ */
+const REVIVABLE_CLASSES: Readonly<Record<string, { fromJSON(json: unknown): unknown }>> =
+  /* #__PURE__ */ (() => {
+    const classes: Record<string, { fromJSON(json: unknown): unknown }> = Object.create(null);
+    const scope = factoryScope as Record<string, unknown>;
+    for (const name of [
+      'AccessorNode',
+      'ArrayNode',
+      'AssignmentNode',
+      'BlockNode',
+      'ConditionalNode',
+      'ConstantNode',
+      'FunctionAssignmentNode',
+      'FunctionNode',
+      'IndexNode',
+      'ObjectNode',
+      'OperatorNode',
+      'ParenthesisNode',
+      'RangeNode',
+      'RelationalNode',
+      'SymbolNode',
+      'ResultSet',
+    ]) {
+      const cls = scope[name] as { fromJSON?: unknown } | undefined;
+      if (typeof cls?.fromJSON === 'function') {
+        classes[name] = cls as { fromJSON(json: unknown): unknown };
+      }
+    }
+    return classes;
+  })();
+
+/**
+ * `JSON.parse` reviver that reconstructs `Complex`, `Fraction`, `BigNumber`, `Unit`, `Range`,
+ * matrices (with their `datatype` when the JSON has one),
+ * bigint values and non-finite numbers tagged by {@link replacer} / the types' own `toJSON()`,
+ * and the expression classes: every AST node class and `ResultSet`. The type tag is read
+ * under the key `mathts` and under the mathjs key `mathjs`.
+ *
+ * A revived node tree is built from the node classes of this package's `parse`, so it is the
+ * tree `parse` would give: `node.evaluate()` compiles against the sandboxed expression
+ * namespace and the default member-access rules. A parser revives with
+ * `Parser.fromJSON(JSON.parse(text, reviver))`, with the default policy.
+ *
+ * @example
+ * ```ts
+ * const node = JSON.parse(JSON.stringify(parse('2 + x')), reviver);
+ * node.evaluate({ x: 3 }); // 5
+ * ```
  */
 export function reviver(_key: string, value: unknown): unknown {
   const tag = readJsonTypeTag(value);
   if (tag !== undefined) {
     const tagged = value as Record<string, unknown>;
+    if (Object.hasOwn(REVIVABLE_CLASSES, tag)) return REVIVABLE_CLASSES[tag].fromJSON(tagged);
     switch (tag) {
       case 'Complex':
         return Complex.fromJSON(tagged as unknown as { re: number; im: number });
       case 'Fraction':
         return Fraction.fromJSON(tagged as unknown as { n: string; d: string });
+      case 'Range':
+        // core's Range: start, end and step were revived first (a BigNumber stays one).
+        return Range.fromJSON(tagged as unknown as Parameters<typeof Range.fromJSON>[0]);
       case 'Unit':
         return Unit.fromJSON(tagged as unknown as Parameters<typeof Unit.fromJSON>[0]);
       case 'BigNumber':
@@ -592,10 +716,12 @@ export function reviver(_key: string, value: unknown): unknown {
         const Ctor = factoryScope.DenseMatrix as new (data: {
           data: unknown;
           size: number[];
+          datatype?: unknown;
         }) => unknown;
         const data = tagged.data;
         const size = Array.isArray(tagged.size) ? (tagged.size as number[]) : [];
-        return new Ctor({ data, size });
+        // The datatype is kept when the JSON carries one (the constructor reads it).
+        return new Ctor({ data, size, datatype: tagged.datatype });
       }
       case 'SparseMatrix': {
         const Ctor = factoryScope.SparseMatrix as new (data: {
@@ -603,12 +729,14 @@ export function reviver(_key: string, value: unknown): unknown {
           index: unknown;
           ptr: unknown;
           size: unknown;
+          datatype?: unknown;
         }) => unknown;
         return new Ctor({
           values: tagged.values,
           index: tagged.index,
           ptr: tagged.ptr,
           size: tagged.size,
+          datatype: tagged.datatype,
         });
       }
       case 'number':

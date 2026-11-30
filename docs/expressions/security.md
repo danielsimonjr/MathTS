@@ -71,10 +71,30 @@ evaluate('y = 99', scope, { unsafe: true }); // 99 — writes y to scope
 | Access JavaScript globals | No        | Not in scope                                            |
 | Call arbitrary JS code    | No        | No code generation                                      |
 | Import modules            | No        | `import` is a forbidden function                        |
+| Build objects from JSON   | No        | `reviver` is not in the expression scope                |
 | Access the file system    | No        | Not in scope                                            |
 | Infinite loops            | Partially | `for`/`while` don't exist; recursion can stack-overflow |
 
 ---
+
+## Entry points that take data or code from the caller
+
+Each of these is the caller's own choice, and each stays inside the sandbox:
+
+- **`rawArgs` functions.** A function in the scope with `rawArgs = true` receives the
+  argument nodes, the namespace the expression was compiled against (the sandboxed one by
+  default) and the scope. Only the caller can set the flag: an expression cannot write a
+  property of a function (`f.rawArgs = true` throws `No access to property`).
+- **Revived nodes.** `reviver` builds nodes with the classes of `parse`, so a revived tree
+  resolves names against the sandboxed namespace and uses the default member-access rules,
+  exactly like a parsed one. A JSON type tag that names no class stays plain data.
+- **Revived parsers.** `Parser.fromJSON` builds a parser with the default
+  policy, whatever the policy of the serialized one. A serialized function must be one
+  function definition (`f(x) = ...`) whose body passes the validator; it is compiled against
+  the sandboxed namespace. Variable names such as `__proto__` are plain keys of the scope
+  `Map`.
+- **Block results.** `parse(text).compile().evaluate()` returns a `ResultSet`; the node API
+  does not run the `evaluate` validator, so use it on text you trust.
 
 ## High-risk expression functions
 

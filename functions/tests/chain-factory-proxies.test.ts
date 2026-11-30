@@ -34,40 +34,59 @@ describe('native chain proxies the factory functions', () => {
     expect(doubled.done()).toBe(14);
   });
 
-  it('has a method for every mathjs function', () => {
+  it('has a method for every mathjs function, the type guards included', () => {
     chain(1);
     const proto = Chain.prototype as unknown as Record<string, unknown>;
     const oracle = mathjs.create(mathjs.all) as unknown as Record<string, unknown>;
-    // Instance machinery that stays on compat (#1823), and the type guards.
-    const decided = new Set(['config', 'create', 'emit', 'factory', 'import', 'off', 'on', 'once']);
+    // Instance machinery that stays on compat (#1823); native has no such function. mathjs
+    // itself leaves out `isChain` (it collides with the chain's own flag).
+    const decided = new Set([
+      'create',
+      'emit',
+      'factory',
+      'import',
+      'isChain',
+      'off',
+      'on',
+      'once',
+    ]);
     const missing = Object.keys(oracle).filter(
       (name) =>
         typeof oracle[name] === 'function' &&
         !/^[A-Z]/.test(name) &&
-        !/^is[A-Z]/.test(name) &&
         !decided.has(name) &&
         !(name in proto)
     );
-    // Not on the factory scope, so not chain methods yet (work package 7 of
-    // docs/reports/2026-11-30-native-mathjs-parity-audit.md). Shrink this list as they are added.
-    expect(missing.sort()).toEqual([
-      'apply',
-      'bigint',
-      'bin',
-      'boolean',
-      'compile',
-      'den',
-      'evaluate',
-      'help',
-      'hex',
-      'mode',
-      'num',
-      'oct',
-      'parser',
-      'randomInt',
-      'reviver',
-      'sparse',
-      'string',
-    ]);
+    // Work package 7 of docs/reports/2026-11-30-native-mathjs-parity-audit.md: the 17
+    // functions (apply, bigint, bin, boolean, compile, den, evaluate, help, hex, mode, num,
+    // oct, parser, randomInt, reviver, sparse, string) and the 43 type guards were missing.
+    expect(missing).toEqual([]);
+  });
+
+  it('chains the functions that only the package barrel has, with the right values', () => {
+    expect(step(255, 'hex')).toBe('0xff');
+    expect(step(5, 'bin')).toBe('0b101');
+    expect(step(8, 'oct')).toBe('0o10');
+    expect(step(7, 'bigint')).toBe(7n);
+    expect(step(0, 'boolean')).toBe(false);
+    expect(step(12, 'string')).toBe('12');
+    expect(step([1, 2, 2, 3], 'mode')).toEqual([2]);
+    expect(step('2 + 3', 'evaluate')).toBe(5);
+    expect(step(5, 'isNumber')).toBe(true);
+    expect(step('5', 'isNumber')).toBe(false);
+    // A native-only function: the chain value is the first argument.
+    expect(step(10, 'fibonacci')).toBe(55);
+  });
+
+  it('the chained evaluate is the sandboxed one', () => {
+    expect(() => step('x = 1', 'evaluate')).toThrow(/^Security: assignment/);
+  });
+
+  it('does not chain classes, factory constructors or isChain', () => {
+    chain(1);
+    const proto = Chain.prototype as unknown as Record<string, unknown>;
+    expect(Object.hasOwn(proto, 'Parser')).toBe(false);
+    expect(Object.hasOwn(proto, 'createAdd')).toBe(false);
+    expect(proto.isChain).toBe(true);
   });
 });

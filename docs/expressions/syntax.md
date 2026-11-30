@@ -12,7 +12,10 @@ mathematical audience and is close to standard calculator notation.
 - Implicit multiplication: `2 pi` is valid and equals `2 * pi`.
 - Chained relational operators: `5 < x < 10` means `5 < x and x < 10`.
 - Function definition syntax: `f(x) = x^2` (requires `{ unsafe: true }` on `evaluate`, like `=` assignment).
-- Multi-statement blocks with `;` or newlines produce an array of visible results.
+- Multi-statement blocks with `;` or newlines: `evaluate` returns the visible results
+  (a statement ended by `;` is hidden): one visible value as itself, several as an Array.
+  `parse(expr).compile().evaluate(scope)` returns them as a `ResultSet`, as mathjs
+  `evaluate` does.
 
 ## Operators
 
@@ -109,6 +112,12 @@ The following constants are available by name:
 
 Semicolons and newlines separate statements. Statements ending with `;` are evaluated
 for side effect only and their result is suppressed:
+
+```typescript
+evaluate('1; 2; 3'); // 3: only the last statement is visible
+evaluate('1\n2\n1 + 2'); // [1, 2, 3]
+parse('1\n2\n1 + 2').compile().evaluate(); // ResultSet { entries: [1, 2, 3] }
+```
 
 ## Implicit multiplication
 

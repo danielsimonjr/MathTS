@@ -18,18 +18,16 @@
     },
     "expression": {
       "alias": 2,
-      "by-design": 11,
-      "missing": 1,
+      "by-design": 12,
       "native": 296,
       "value-differs": 5
     },
     "classes": {
       "BigNumber:by-design": 99,
-      "Chain:missing": 139,
+      "Chain:by-design": 80,
       "Complex:missing": 11,
       "DenseMatrix:missing": 3,
       "Fraction:missing": 11,
-      "Parser:missing": 5,
       "SparseMatrix:missing": 2
     }
   },
@@ -243,8 +241,8 @@
     },
     {
       "name": "reviver",
-      "status": "missing",
-      "note": "Undefined symbol \"reviver\""
+      "status": "by-design",
+      "ref": "JSON reviver stays out of the expression scope (native stricter; docs/expressions/security.md, #1860)"
     },
     {
       "name": "sackurTetrode",
@@ -970,835 +968,561 @@
       "surface": "Chain",
       "side": "prototype",
       "name": "ArgumentsError",
-      "status": "missing"
+      "status": "by-design",
+      "ref": "a class, not a function of the chain value (#1860)"
     },
     {
       "surface": "Chain",
       "side": "prototype",
       "name": "DimensionError",
-      "status": "missing"
+      "status": "by-design",
+      "ref": "a class, not a function of the chain value (#1860)"
     },
     {
       "surface": "Chain",
       "side": "prototype",
       "name": "E",
-      "status": "missing"
+      "status": "by-design",
+      "ref": "a constant, not a function of the chain value (#1860)"
     },
     {
       "surface": "Chain",
       "side": "prototype",
       "name": "Help",
-      "status": "missing"
+      "status": "by-design",
+      "ref": "a class, not a function of the chain value (#1860)"
     },
     {
       "surface": "Chain",
       "side": "prototype",
       "name": "IndexError",
-      "status": "missing"
+      "status": "by-design",
+      "ref": "a class, not a function of the chain value (#1860)"
     },
     {
       "surface": "Chain",
       "side": "prototype",
       "name": "Infinity",
-      "status": "missing"
+      "status": "by-design",
+      "ref": "instance machinery or literal, stays on compat (#1823)"
     },
     {
       "surface": "Chain",
       "side": "prototype",
       "name": "LN10",
-      "status": "missing"
+      "status": "by-design",
+      "ref": "a constant, not a function of the chain value (#1860)"
     },
     {
       "surface": "Chain",
       "side": "prototype",
       "name": "LN2",
-      "status": "missing"
+      "status": "by-design",
+      "ref": "a constant, not a function of the chain value (#1860)"
     },
     {
       "surface": "Chain",
       "side": "prototype",
       "name": "LOG10E",
-      "status": "missing"
+      "status": "by-design",
+      "ref": "a constant, not a function of the chain value (#1860)"
     },
     {
       "surface": "Chain",
       "side": "prototype",
       "name": "LOG2E",
-      "status": "missing"
+      "status": "by-design",
+      "ref": "a constant, not a function of the chain value (#1860)"
     },
     {
       "surface": "Chain",
       "side": "prototype",
       "name": "Matrix",
-      "status": "missing"
+      "status": "by-design",
+      "ref": "a class, not a function of the chain value (#1860)"
     },
     {
       "surface": "Chain",
       "side": "prototype",
       "name": "NaN",
-      "status": "missing"
+      "status": "by-design",
+      "ref": "instance machinery or literal, stays on compat (#1823)"
     },
     {
       "surface": "Chain",
       "side": "prototype",
       "name": "PI",
-      "status": "missing"
+      "status": "by-design",
+      "ref": "a constant, not a function of the chain value (#1860)"
     },
     {
       "surface": "Chain",
       "side": "prototype",
       "name": "Parser",
-      "status": "missing"
+      "status": "by-design",
+      "ref": "a class, not a function of the chain value (#1860)"
     },
     {
       "surface": "Chain",
       "side": "prototype",
       "name": "Range",
-      "status": "missing"
+      "status": "by-design",
+      "ref": "a class, not a function of the chain value (#1860)"
     },
     {
       "surface": "Chain",
       "side": "prototype",
       "name": "SQRT1_2",
-      "status": "missing"
+      "status": "by-design",
+      "ref": "a constant, not a function of the chain value (#1860)"
     },
     {
       "surface": "Chain",
       "side": "prototype",
       "name": "SQRT2",
-      "status": "missing"
-    },
-    {
-      "surface": "Chain",
-      "side": "prototype",
-      "name": "apply",
-      "status": "missing"
+      "status": "by-design",
+      "ref": "a constant, not a function of the chain value (#1860)"
     },
     {
       "surface": "Chain",
       "side": "prototype",
       "name": "atomicMass",
-      "status": "missing"
+      "status": "by-design",
+      "ref": "a constant, not a function of the chain value (#1860)"
     },
     {
       "surface": "Chain",
       "side": "prototype",
       "name": "avogadro",
-      "status": "missing"
-    },
-    {
-      "surface": "Chain",
-      "side": "prototype",
-      "name": "bigint",
-      "status": "missing"
-    },
-    {
-      "surface": "Chain",
-      "side": "prototype",
-      "name": "bin",
-      "status": "missing"
+      "status": "by-design",
+      "ref": "a constant, not a function of the chain value (#1860)"
     },
     {
       "surface": "Chain",
       "side": "prototype",
       "name": "bohrMagneton",
-      "status": "missing"
+      "status": "by-design",
+      "ref": "a constant, not a function of the chain value (#1860)"
     },
     {
       "surface": "Chain",
       "side": "prototype",
       "name": "bohrRadius",
-      "status": "missing"
+      "status": "by-design",
+      "ref": "a constant, not a function of the chain value (#1860)"
     },
     {
       "surface": "Chain",
       "side": "prototype",
       "name": "boltzmann",
-      "status": "missing"
-    },
-    {
-      "surface": "Chain",
-      "side": "prototype",
-      "name": "boolean",
-      "status": "missing"
+      "status": "by-design",
+      "ref": "a constant, not a function of the chain value (#1860)"
     },
     {
       "surface": "Chain",
       "side": "prototype",
       "name": "classicalElectronRadius",
-      "status": "missing"
-    },
-    {
-      "surface": "Chain",
-      "side": "prototype",
-      "name": "compile",
-      "status": "missing"
+      "status": "by-design",
+      "ref": "a constant, not a function of the chain value (#1860)"
     },
     {
       "surface": "Chain",
       "side": "prototype",
       "name": "conductanceQuantum",
-      "status": "missing"
+      "status": "by-design",
+      "ref": "a constant, not a function of the chain value (#1860)"
     },
     {
       "surface": "Chain",
       "side": "prototype",
       "name": "coulomb",
-      "status": "missing"
+      "status": "by-design",
+      "ref": "a constant, not a function of the chain value (#1860)"
     },
     {
       "surface": "Chain",
       "side": "prototype",
       "name": "coulombConstant",
-      "status": "missing"
+      "status": "by-design",
+      "ref": "a constant, not a function of the chain value (#1860)"
     },
     {
       "surface": "Chain",
       "side": "prototype",
       "name": "create",
-      "status": "missing"
-    },
-    {
-      "surface": "Chain",
-      "side": "prototype",
-      "name": "den",
-      "status": "missing"
+      "status": "by-design",
+      "ref": "instance machinery or literal, stays on compat (#1823)"
     },
     {
       "surface": "Chain",
       "side": "prototype",
       "name": "deuteronMass",
-      "status": "missing"
+      "status": "by-design",
+      "ref": "a constant, not a function of the chain value (#1860)"
     },
     {
       "surface": "Chain",
       "side": "prototype",
       "name": "efimovFactor",
-      "status": "missing"
+      "status": "by-design",
+      "ref": "a constant, not a function of the chain value (#1860)"
     },
     {
       "surface": "Chain",
       "side": "prototype",
       "name": "electricConstant",
-      "status": "missing"
+      "status": "by-design",
+      "ref": "a constant, not a function of the chain value (#1860)"
     },
     {
       "surface": "Chain",
       "side": "prototype",
       "name": "electronMass",
-      "status": "missing"
+      "status": "by-design",
+      "ref": "a constant, not a function of the chain value (#1860)"
     },
     {
       "surface": "Chain",
       "side": "prototype",
       "name": "elementaryCharge",
-      "status": "missing"
+      "status": "by-design",
+      "ref": "a constant, not a function of the chain value (#1860)"
     },
     {
       "surface": "Chain",
       "side": "prototype",
       "name": "emit",
-      "status": "missing"
-    },
-    {
-      "surface": "Chain",
-      "side": "prototype",
-      "name": "evaluate",
-      "status": "missing"
+      "status": "by-design",
+      "ref": "instance machinery or literal, stays on compat (#1823)"
     },
     {
       "surface": "Chain",
       "side": "prototype",
       "name": "factory",
-      "status": "missing"
+      "status": "by-design",
+      "ref": "instance machinery or literal, stays on compat (#1823)"
     },
     {
       "surface": "Chain",
       "side": "prototype",
       "name": "false",
-      "status": "missing"
+      "status": "by-design",
+      "ref": "instance machinery or literal, stays on compat (#1823)"
     },
     {
       "surface": "Chain",
       "side": "prototype",
       "name": "faraday",
-      "status": "missing"
+      "status": "by-design",
+      "ref": "a constant, not a function of the chain value (#1860)"
     },
     {
       "surface": "Chain",
       "side": "prototype",
       "name": "fermiCoupling",
-      "status": "missing"
+      "status": "by-design",
+      "ref": "a constant, not a function of the chain value (#1860)"
     },
     {
       "surface": "Chain",
       "side": "prototype",
       "name": "fineStructure",
-      "status": "missing"
+      "status": "by-design",
+      "ref": "a constant, not a function of the chain value (#1860)"
     },
     {
       "surface": "Chain",
       "side": "prototype",
       "name": "firstRadiation",
-      "status": "missing"
+      "status": "by-design",
+      "ref": "a constant, not a function of the chain value (#1860)"
     },
     {
       "surface": "Chain",
       "side": "prototype",
       "name": "gasConstant",
-      "status": "missing"
+      "status": "by-design",
+      "ref": "a constant, not a function of the chain value (#1860)"
     },
     {
       "surface": "Chain",
       "side": "prototype",
       "name": "gravitationConstant",
-      "status": "missing"
+      "status": "by-design",
+      "ref": "a constant, not a function of the chain value (#1860)"
     },
     {
       "surface": "Chain",
       "side": "prototype",
       "name": "gravity",
-      "status": "missing"
+      "status": "by-design",
+      "ref": "a constant, not a function of the chain value (#1860)"
     },
     {
       "surface": "Chain",
       "side": "prototype",
       "name": "hartreeEnergy",
-      "status": "missing"
-    },
-    {
-      "surface": "Chain",
-      "side": "prototype",
-      "name": "help",
-      "status": "missing"
-    },
-    {
-      "surface": "Chain",
-      "side": "prototype",
-      "name": "hex",
-      "status": "missing"
+      "status": "by-design",
+      "ref": "a constant, not a function of the chain value (#1860)"
     },
     {
       "surface": "Chain",
       "side": "prototype",
       "name": "import",
-      "status": "missing"
+      "status": "by-design",
+      "ref": "instance machinery or literal, stays on compat (#1823)"
     },
     {
       "surface": "Chain",
       "side": "prototype",
       "name": "inverseConductanceQuantum",
-      "status": "missing"
-    },
-    {
-      "surface": "Chain",
-      "side": "prototype",
-      "name": "isAccessorNode",
-      "status": "missing"
-    },
-    {
-      "surface": "Chain",
-      "side": "prototype",
-      "name": "isArray",
-      "status": "missing"
-    },
-    {
-      "surface": "Chain",
-      "side": "prototype",
-      "name": "isArrayNode",
-      "status": "missing"
-    },
-    {
-      "surface": "Chain",
-      "side": "prototype",
-      "name": "isAssignmentNode",
-      "status": "missing"
-    },
-    {
-      "surface": "Chain",
-      "side": "prototype",
-      "name": "isBigInt",
-      "status": "missing"
-    },
-    {
-      "surface": "Chain",
-      "side": "prototype",
-      "name": "isBigNumber",
-      "status": "missing"
-    },
-    {
-      "surface": "Chain",
-      "side": "prototype",
-      "name": "isBlockNode",
-      "status": "missing"
-    },
-    {
-      "surface": "Chain",
-      "side": "prototype",
-      "name": "isBoolean",
-      "status": "missing"
-    },
-    {
-      "surface": "Chain",
-      "side": "prototype",
-      "name": "isCollection",
-      "status": "missing"
-    },
-    {
-      "surface": "Chain",
-      "side": "prototype",
-      "name": "isComplex",
-      "status": "missing"
-    },
-    {
-      "surface": "Chain",
-      "side": "prototype",
-      "name": "isConditionalNode",
-      "status": "missing"
-    },
-    {
-      "surface": "Chain",
-      "side": "prototype",
-      "name": "isConstantNode",
-      "status": "missing"
-    },
-    {
-      "surface": "Chain",
-      "side": "prototype",
-      "name": "isDate",
-      "status": "missing"
-    },
-    {
-      "surface": "Chain",
-      "side": "prototype",
-      "name": "isDenseMatrix",
-      "status": "missing"
-    },
-    {
-      "surface": "Chain",
-      "side": "prototype",
-      "name": "isFraction",
-      "status": "missing"
-    },
-    {
-      "surface": "Chain",
-      "side": "prototype",
-      "name": "isFunction",
-      "status": "missing"
-    },
-    {
-      "surface": "Chain",
-      "side": "prototype",
-      "name": "isFunctionAssignmentNode",
-      "status": "missing"
-    },
-    {
-      "surface": "Chain",
-      "side": "prototype",
-      "name": "isFunctionNode",
-      "status": "missing"
-    },
-    {
-      "surface": "Chain",
-      "side": "prototype",
-      "name": "isHelp",
-      "status": "missing"
-    },
-    {
-      "surface": "Chain",
-      "side": "prototype",
-      "name": "isIndex",
-      "status": "missing"
-    },
-    {
-      "surface": "Chain",
-      "side": "prototype",
-      "name": "isIndexNode",
-      "status": "missing"
-    },
-    {
-      "surface": "Chain",
-      "side": "prototype",
-      "name": "isMap",
-      "status": "missing"
-    },
-    {
-      "surface": "Chain",
-      "side": "prototype",
-      "name": "isMatrix",
-      "status": "missing"
-    },
-    {
-      "surface": "Chain",
-      "side": "prototype",
-      "name": "isNode",
-      "status": "missing"
-    },
-    {
-      "surface": "Chain",
-      "side": "prototype",
-      "name": "isNull",
-      "status": "missing"
-    },
-    {
-      "surface": "Chain",
-      "side": "prototype",
-      "name": "isNumber",
-      "status": "missing"
-    },
-    {
-      "surface": "Chain",
-      "side": "prototype",
-      "name": "isObject",
-      "status": "missing"
-    },
-    {
-      "surface": "Chain",
-      "side": "prototype",
-      "name": "isObjectNode",
-      "status": "missing"
-    },
-    {
-      "surface": "Chain",
-      "side": "prototype",
-      "name": "isObjectWrappingMap",
-      "status": "missing"
-    },
-    {
-      "surface": "Chain",
-      "side": "prototype",
-      "name": "isOperatorNode",
-      "status": "missing"
-    },
-    {
-      "surface": "Chain",
-      "side": "prototype",
-      "name": "isParenthesisNode",
-      "status": "missing"
-    },
-    {
-      "surface": "Chain",
-      "side": "prototype",
-      "name": "isPartitionedMap",
-      "status": "missing"
-    },
-    {
-      "surface": "Chain",
-      "side": "prototype",
-      "name": "isRange",
-      "status": "missing"
-    },
-    {
-      "surface": "Chain",
-      "side": "prototype",
-      "name": "isRangeNode",
-      "status": "missing"
-    },
-    {
-      "surface": "Chain",
-      "side": "prototype",
-      "name": "isRegExp",
-      "status": "missing"
-    },
-    {
-      "surface": "Chain",
-      "side": "prototype",
-      "name": "isRelationalNode",
-      "status": "missing"
-    },
-    {
-      "surface": "Chain",
-      "side": "prototype",
-      "name": "isResultSet",
-      "status": "missing"
-    },
-    {
-      "surface": "Chain",
-      "side": "prototype",
-      "name": "isSparseMatrix",
-      "status": "missing"
-    },
-    {
-      "surface": "Chain",
-      "side": "prototype",
-      "name": "isString",
-      "status": "missing"
-    },
-    {
-      "surface": "Chain",
-      "side": "prototype",
-      "name": "isSymbolNode",
-      "status": "missing"
-    },
-    {
-      "surface": "Chain",
-      "side": "prototype",
-      "name": "isUndefined",
-      "status": "missing"
-    },
-    {
-      "surface": "Chain",
-      "side": "prototype",
-      "name": "isUnit",
-      "status": "missing"
+      "status": "by-design",
+      "ref": "a constant, not a function of the chain value (#1860)"
     },
     {
       "surface": "Chain",
       "side": "prototype",
       "name": "klitzing",
-      "status": "missing"
+      "status": "by-design",
+      "ref": "a constant, not a function of the chain value (#1860)"
     },
     {
       "surface": "Chain",
       "side": "prototype",
       "name": "loschmidt",
-      "status": "missing"
+      "status": "by-design",
+      "ref": "a constant, not a function of the chain value (#1860)"
     },
     {
       "surface": "Chain",
       "side": "prototype",
       "name": "magneticConstant",
-      "status": "missing"
+      "status": "by-design",
+      "ref": "a constant, not a function of the chain value (#1860)"
     },
     {
       "surface": "Chain",
       "side": "prototype",
       "name": "magneticFluxQuantum",
-      "status": "missing"
-    },
-    {
-      "surface": "Chain",
-      "side": "prototype",
-      "name": "mode",
-      "status": "missing"
+      "status": "by-design",
+      "ref": "a constant, not a function of the chain value (#1860)"
     },
     {
       "surface": "Chain",
       "side": "prototype",
       "name": "molarMass",
-      "status": "missing"
+      "status": "by-design",
+      "ref": "a constant, not a function of the chain value (#1860)"
     },
     {
       "surface": "Chain",
       "side": "prototype",
       "name": "molarMassC12",
-      "status": "missing"
+      "status": "by-design",
+      "ref": "a constant, not a function of the chain value (#1860)"
     },
     {
       "surface": "Chain",
       "side": "prototype",
       "name": "molarPlanckConstant",
-      "status": "missing"
+      "status": "by-design",
+      "ref": "a constant, not a function of the chain value (#1860)"
     },
     {
       "surface": "Chain",
       "side": "prototype",
       "name": "molarVolume",
-      "status": "missing"
+      "status": "by-design",
+      "ref": "a constant, not a function of the chain value (#1860)"
     },
     {
       "surface": "Chain",
       "side": "prototype",
       "name": "neutronMass",
-      "status": "missing"
+      "status": "by-design",
+      "ref": "a constant, not a function of the chain value (#1860)"
     },
     {
       "surface": "Chain",
       "side": "prototype",
       "name": "nuclearMagneton",
-      "status": "missing"
+      "status": "by-design",
+      "ref": "a constant, not a function of the chain value (#1860)"
     },
     {
       "surface": "Chain",
       "side": "prototype",
       "name": "null",
-      "status": "missing"
-    },
-    {
-      "surface": "Chain",
-      "side": "prototype",
-      "name": "num",
-      "status": "missing"
-    },
-    {
-      "surface": "Chain",
-      "side": "prototype",
-      "name": "oct",
-      "status": "missing"
+      "status": "by-design",
+      "ref": "instance machinery or literal, stays on compat (#1823)"
     },
     {
       "surface": "Chain",
       "side": "prototype",
       "name": "off",
-      "status": "missing"
+      "status": "by-design",
+      "ref": "instance machinery or literal, stays on compat (#1823)"
     },
     {
       "surface": "Chain",
       "side": "prototype",
       "name": "on",
-      "status": "missing"
+      "status": "by-design",
+      "ref": "instance machinery or literal, stays on compat (#1823)"
     },
     {
       "surface": "Chain",
       "side": "prototype",
       "name": "once",
-      "status": "missing"
-    },
-    {
-      "surface": "Chain",
-      "side": "prototype",
-      "name": "parser",
-      "status": "missing"
+      "status": "by-design",
+      "ref": "instance machinery or literal, stays on compat (#1823)"
     },
     {
       "surface": "Chain",
       "side": "prototype",
       "name": "phi",
-      "status": "missing"
+      "status": "by-design",
+      "ref": "a constant, not a function of the chain value (#1860)"
     },
     {
       "surface": "Chain",
       "side": "prototype",
       "name": "planckCharge",
-      "status": "missing"
+      "status": "by-design",
+      "ref": "a constant, not a function of the chain value (#1860)"
     },
     {
       "surface": "Chain",
       "side": "prototype",
       "name": "planckConstant",
-      "status": "missing"
+      "status": "by-design",
+      "ref": "a constant, not a function of the chain value (#1860)"
     },
     {
       "surface": "Chain",
       "side": "prototype",
       "name": "planckLength",
-      "status": "missing"
+      "status": "by-design",
+      "ref": "a constant, not a function of the chain value (#1860)"
     },
     {
       "surface": "Chain",
       "side": "prototype",
       "name": "planckMass",
-      "status": "missing"
+      "status": "by-design",
+      "ref": "a constant, not a function of the chain value (#1860)"
     },
     {
       "surface": "Chain",
       "side": "prototype",
       "name": "planckTemperature",
-      "status": "missing"
+      "status": "by-design",
+      "ref": "a constant, not a function of the chain value (#1860)"
     },
     {
       "surface": "Chain",
       "side": "prototype",
       "name": "planckTime",
-      "status": "missing"
+      "status": "by-design",
+      "ref": "a constant, not a function of the chain value (#1860)"
     },
     {
       "surface": "Chain",
       "side": "prototype",
       "name": "protonMass",
-      "status": "missing"
+      "status": "by-design",
+      "ref": "a constant, not a function of the chain value (#1860)"
     },
     {
       "surface": "Chain",
       "side": "prototype",
       "name": "quantumOfCirculation",
-      "status": "missing"
-    },
-    {
-      "surface": "Chain",
-      "side": "prototype",
-      "name": "randomInt",
-      "status": "missing"
+      "status": "by-design",
+      "ref": "a constant, not a function of the chain value (#1860)"
     },
     {
       "surface": "Chain",
       "side": "prototype",
       "name": "reducedPlanckConstant",
-      "status": "missing"
-    },
-    {
-      "surface": "Chain",
-      "side": "prototype",
-      "name": "reviver",
-      "status": "missing"
+      "status": "by-design",
+      "ref": "a constant, not a function of the chain value (#1860)"
     },
     {
       "surface": "Chain",
       "side": "prototype",
       "name": "rydberg",
-      "status": "missing"
+      "status": "by-design",
+      "ref": "a constant, not a function of the chain value (#1860)"
     },
     {
       "surface": "Chain",
       "side": "prototype",
       "name": "sackurTetrode",
-      "status": "missing"
+      "status": "by-design",
+      "ref": "a constant, not a function of the chain value (#1860)"
     },
     {
       "surface": "Chain",
       "side": "prototype",
       "name": "secondRadiation",
-      "status": "missing"
-    },
-    {
-      "surface": "Chain",
-      "side": "prototype",
-      "name": "sparse",
-      "status": "missing"
+      "status": "by-design",
+      "ref": "a constant, not a function of the chain value (#1860)"
     },
     {
       "surface": "Chain",
       "side": "prototype",
       "name": "speedOfLight",
-      "status": "missing"
+      "status": "by-design",
+      "ref": "a constant, not a function of the chain value (#1860)"
     },
     {
       "surface": "Chain",
       "side": "prototype",
       "name": "stefanBoltzmann",
-      "status": "missing"
-    },
-    {
-      "surface": "Chain",
-      "side": "prototype",
-      "name": "string",
-      "status": "missing"
+      "status": "by-design",
+      "ref": "a constant, not a function of the chain value (#1860)"
     },
     {
       "surface": "Chain",
       "side": "prototype",
       "name": "thomsonCrossSection",
-      "status": "missing"
+      "status": "by-design",
+      "ref": "a constant, not a function of the chain value (#1860)"
     },
     {
       "surface": "Chain",
       "side": "prototype",
       "name": "true",
-      "status": "missing"
+      "status": "by-design",
+      "ref": "instance machinery or literal, stays on compat (#1823)"
     },
     {
       "surface": "Chain",
       "side": "prototype",
       "name": "vacuumImpedance",
-      "status": "missing"
+      "status": "by-design",
+      "ref": "a constant, not a function of the chain value (#1860)"
     },
     {
       "surface": "Chain",
       "side": "prototype",
       "name": "version",
-      "status": "missing"
+      "status": "by-design",
+      "ref": "instance machinery or literal, stays on compat (#1823)"
     },
     {
       "surface": "Chain",
       "side": "prototype",
       "name": "weakMixingAngle",
-      "status": "missing"
+      "status": "by-design",
+      "ref": "a constant, not a function of the chain value (#1860)"
     },
     {
       "surface": "Chain",
       "side": "prototype",
       "name": "wienDisplacement",
-      "status": "missing"
+      "status": "by-design",
+      "ref": "a constant, not a function of the chain value (#1860)"
     },
     {
       "surface": "Complex",
@@ -1951,36 +1675,6 @@
       "status": "missing"
     },
     {
-      "surface": "Parser",
-      "side": "prototype",
-      "name": "getAll",
-      "status": "missing"
-    },
-    {
-      "surface": "Parser",
-      "side": "prototype",
-      "name": "getAllAsMap",
-      "status": "missing"
-    },
-    {
-      "surface": "Parser",
-      "side": "prototype",
-      "name": "isParser",
-      "status": "missing"
-    },
-    {
-      "surface": "Parser",
-      "side": "prototype",
-      "name": "toJSON",
-      "status": "missing"
-    },
-    {
-      "surface": "Parser",
-      "side": "prototype",
-      "name": "type",
-      "status": "missing"
-    },
-    {
       "surface": "SparseMatrix",
       "side": "static",
       "name": "diagonal",
@@ -2003,8 +1697,8 @@
     "Range": 0,
     "Index": 1,
     "ResultSet": 0,
-    "Chain": 15,
-    "Parser": 1,
+    "Chain": 372,
+    "Parser": 0,
     "Help": 0,
     "AccessorNode": 3,
     "ArrayNode": 3,

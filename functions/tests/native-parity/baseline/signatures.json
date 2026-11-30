@@ -940,7 +940,7 @@
     },
     "parser": {
       "signatures": 1,
-      "ok": 0,
+      "ok": 1,
       "native": "untyped",
       "owner": "functions"
     },
@@ -4008,18 +4008,6 @@
       }
     },
     {
-      "fn": "parser",
-      "sig": "",
-      "cls": "value-differs",
-      "verdict": "needs-review",
-      "note": "native parser() returns a plain object with the Parser methods, not an instance of the exported Parser class (isParser, instanceof Parser fail); the methods work",
-      "sample": {
-        "args": "",
-        "mathjs": "{\"k\":\"instance:Parser\"}",
-        "native": "{\"k\":\"Object\",\"v\":[[\"clear\",{\"k\":\"function\"}],[\"evaluate\",{\"k\":\"function\"}],[\"get\",{\"k\":\"function\"}],[\"remove\",{\"k\":\"function\"}],[\"scope\",{\"k\":\"Object\",\"v\":[..."
-      }
-    },
-    {
       "fn": "partitionSelect",
       "sig": "Matrix,number,function",
       "cls": "both-throw",
@@ -4037,7 +4025,7 @@
       "note": "weights with another length than the values; mathjs returns, native rejects",
       "sample": {
         "args": "[[1,2],[3,4]], [[1,2],[3,4]]",
-        "mathjs": "{\"k\":\"number\",\"v\":1}",
+        "mathjs": "{\"k\":\"number\",\"v\":3}",
         "native": "RangeError: weights must have the same length as the array"
       }
     },
@@ -4061,7 +4049,7 @@
       "note": "weights length mismatch",
       "sample": {
         "args": "[[1,2],[3,4]], sparse([[1,2],[3,4]])",
-        "mathjs": "{\"k\":\"number\",\"v\":3}",
+        "mathjs": "{\"k\":\"number\",\"v\":1}",
         "native": "RangeError: weights must have the same length as the array"
       }
     },
@@ -4132,7 +4120,7 @@
       "note": "weights length mismatch",
       "sample": {
         "args": "sparse([[1,2],[3,4]]), [[1,2],[3,4]]",
-        "mathjs": "{\"k\":\"number\",\"v\":2}",
+        "mathjs": "{\"k\":\"number\",\"v\":3}",
         "native": "RangeError: weights must have the same length as the array"
       }
     },
@@ -4156,7 +4144,7 @@
       "note": "weights length mismatch",
       "sample": {
         "args": "sparse([[1,2],[3,4]]), sparse([[1,2],[3,4]])",
-        "mathjs": "{\"k\":\"number\",\"v\":4}",
+        "mathjs": "{\"k\":\"number\",\"v\":3}",
         "native": "RangeError: weights must have the same length as the array"
       }
     },
@@ -4548,7 +4536,7 @@
       "note": "a negative bound or count; mathjs returns, native rejects the out-of-domain argument",
       "sample": {
         "args": "-3",
-        "mathjs": "{\"k\":\"number\",\"v\":-2.697931683}",
+        "mathjs": "{\"k\":\"number\",\"v\":-2.802668314}",
         "native": "RangeError: max must be non-negative"
       }
     },
@@ -4632,7 +4620,7 @@
       "note": "a negative bound or count; mathjs returns, native rejects the out-of-domain argument",
       "sample": {
         "args": "-3",
-        "mathjs": "{\"k\":\"number\",\"v\":-2}",
+        "mathjs": "{\"k\":\"number\",\"v\":-3}",
         "native": "RangeError: max must be a positive integer"
       }
     },
