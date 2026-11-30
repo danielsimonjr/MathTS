@@ -51,7 +51,6 @@ import {
   namedSetSymDifference,
   namedSetUnion,
 } from './mathjs-parity-set.js';
-import { applyUnitRelationalParity, type UnitRelationalOps } from './unit-relational.js';
 
 let createInstance:
   | ((factories: CompatFactoryInput, config: BoundInstanceConfig) => Record<string, unknown>)
@@ -352,28 +351,3 @@ export * from './named-physical-constants.generated.js';
 const defaultTyped: typeof mathTyped & { isTypedFunction: (value: unknown) => boolean } =
   /* #__PURE__ */ mathFunctions.factory_compatBridge.createCompatTyped();
 export { defaultTyped as typed };
-
-/** G04 named exports — same unit-relational adapters as `create(all)` (#1552). */
-const namedUnitRelational = applyUnitRelationalParity({
-  equal: mathFunctions.equal as UnitRelationalOps['equal'],
-  unequal: mathFunctions.unequal as UnitRelationalOps['unequal'],
-  equalScalar: mathFunctions.equalScalar as UnitRelationalOps['equalScalar'],
-  deepEqual: mathFunctions.deepEqual as UnitRelationalOps['deepEqual'],
-  compare: mathFunctions.compare as UnitRelationalOps['compare'],
-  larger: mathFunctions.larger as UnitRelationalOps['larger'],
-  smaller: mathFunctions.smaller as UnitRelationalOps['smaller'],
-  largerEq: mathFunctions.largerEq as UnitRelationalOps['largerEq'],
-  smallerEq: mathFunctions.smallerEq as UnitRelationalOps['smallerEq'],
-});
-
-export const {
-  equal,
-  unequal,
-  equalScalar,
-  deepEqual,
-  compare,
-  larger,
-  smaller,
-  largerEq,
-  smallerEq,
-} = namedUnitRelational;

@@ -275,11 +275,12 @@ function preprocessMatrixData(data: unknown, checks: MatrixChecks): unknown {
   return data;
 }
 
+/** The type name that the mathjs `typeOf` of `utils/is.js` gives (`number`, `Object`, ...). */
 function typeName(value: unknown): string {
   if (value === null) return 'null';
-  if (value === undefined) return 'undefined';
+  if (typeof value !== 'object') return typeof value;
   if (Array.isArray(value)) return 'Array';
-  return (value as { constructor?: { name?: string } }).constructor?.name ?? typeof value;
+  return (value as { constructor?: { name?: string } }).constructor?.name ?? 'Object';
 }
 
 function decorateDenseInstance(

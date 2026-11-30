@@ -151,11 +151,6 @@ function mathjsFractionDiv(a: unknown, b: unknown): unknown | null {
   return null;
 }
 
-/** divideScalar without typed-function coercion (unit magnitude paths). */
-export function mathjsCompatibleDivideScalar(a: unknown, b: unknown): unknown | null {
-  return mathjsFractionDiv(a, b);
-}
-
 /** Run factory `divideScalar` through mathjs fraction.js for magnitude pairs. */
 export function wrapDivideScalarForMathjsFraction(fn: TypedFunction): TypedFunction {
   const shim = function (this: unknown, ...args: unknown[]): unknown {

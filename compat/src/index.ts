@@ -104,7 +104,6 @@ import {
 } from './error-mapping.js';
 import { bindInstanceSerialization } from './serialization.js';
 import { wrapCompatUnitSources } from './mathjs-unit.js';
-import { withMathjsComplexBinary } from './mathjs-complex.js';
 import { patchCompatUnitDenormalize } from './patch-unit-denormalize.js';
 import {
   wrapCompatDivideScalarSurface,
@@ -2002,13 +2001,10 @@ export function create(
   // Only the parser of the functions namespace is bound to the instance: a parser that
   // the caller supplies stays as given (#1250).
   if (localUnits) {
-    // complex.js division keeps a complex magnitude to the last digit (#1784).
-    const unitDivideScalar = withMathjsComplexBinary(
-      (a, b) => (compatDivideScalarSurface as (x: unknown, y: unknown) => unknown)(a, b),
-      'div'
-    );
     patchCompatUnitDenormalize(localUnits.Unit, {
-      divideScalar: unitDivideScalar,
+      // The mathjs `divideScalar` of the instance (#1787): complex.js division keeps a
+      // complex magnitude to the last digit (#1784).
+      divideScalar: (a, b) => (instance.divideScalar as (x: unknown, y: unknown) => unknown)(a, b),
       multiplyScalar: (a, b) =>
         (instance.multiplyScalar as (x: unknown, y: unknown) => unknown)(a, b),
       pow: (base, exponent) =>
@@ -2131,18 +2127,6 @@ export {
   namedZeta as zeta,
 };
 
-export {
-  equal,
-  unequal,
-  equalScalar,
-  deepEqual,
-  compare,
-  larger,
-  smaller,
-  largerEq,
-  smallerEq,
-} from './named-instance-exports.js';
-
 export { docs };
 
 export { typed };
@@ -2188,13 +2172,22 @@ export { compatExpm as expm, compatMad as mad, compatArgDefault as arg };
 // exactly as the previous explicit block in this file did.
 export { isInteger, isNegative, isPositive, isPrime, isZero } from './shims.js';
 
-// #1787, #1848: the named arithmetic and bitwise functions are the functions of the
-// default instance, as in mathjs. The explicit re-export shadows the native and shim
+// #1787, #1848: the named arithmetic, bitwise and relational functions are the functions
+// of the default instance, as in mathjs. The explicit re-export shadows the native and shim
 // star exports.
 export {
   abs,
   add,
   addScalar,
+  compare,
+  deepEqual,
+  equal,
+  equalScalar,
+  larger,
+  largerEq,
+  smaller,
+  smallerEq,
+  unequal,
   bitAnd,
   bitNot,
   bitOr,
