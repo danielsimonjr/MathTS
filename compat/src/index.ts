@@ -61,7 +61,10 @@ import { COMPAT_INTERNAL_NAMES, type CompatInternalName } from './internal-names
 import { createPrototypeLevels, definePrototypeAccessor } from './instance-layout.js';
 import { UNARY_NUMBER_FAST_PATH, type UnaryNumberFastPath } from './unary-fast-path.js';
 import { chainTypedFromInstance, createChain } from './chain-create.js';
-import { normalizeInstanceFormatOptions } from './fraction-format-parity.js';
+import {
+  normalizeInstanceFormatOptions,
+  wrapParseNodeForCompatToString,
+} from './fraction-format-parity.js';
 import { CompatComplexBase, toCompatComplex } from './mathjs-complex-prototype.js';
 import { compatConstantReaders, type CompatConstantName } from './instance-constants.js';
 import { assertNoNullImport } from './create-factory-validation.js';
@@ -83,6 +86,7 @@ import {
 } from './mathjs-fraction-class.js';
 import {
   wireMathjsInstanceApi,
+  withInstanceCompile,
   type CompatExpressionLayers,
   type WiredCompatInstance,
 } from './instance-api.js';
@@ -129,6 +133,8 @@ import { isComplex, isUnit } from '@danielsimonjr/mathts-core';
 import { createCompatSubsetG09, installG09BridgeMatrixSubsetPatch } from './mathjs-parity-g09.js';
 import { bindMathjsFactorySetSource } from './mathjs-parity-set.js';
 import { compatMathjsEigs } from './eigs-mathjs.js';
+import { createSymbolicAlgebra, registerNodesOnlySimplifyConstant } from './symbolic-algebra.js';
+import { patchParsedTreeForMathjsCompat } from './totex-parity.js';
 import {
   compatMathjsLyap,
   compatMathjsSchur,
@@ -175,7 +181,6 @@ import {
   string as namedCompatString,
   g18InstanceOverrides,
   zeta as namedZeta,
-  symbolicEqual as namedSymbolicEqual,
   range as namedRange,
 } from './named-instance-exports.js';
 import type { NamedXgcd } from './named-instance-exports.js';
@@ -1124,6 +1129,27 @@ export function create(
     );
   };
   copyFunctionSurface(g18RangeNative as (...args: unknown[]) => unknown, g18Range);
+  // #1790, #1846: the symbolic algebra of this instance. Its dependencies are members of the
+  // finished instance, read at call time.
+  const symbolicAlgebraHolder: { instance?: Record<string, unknown> } = {};
+  const symbolicAlgebra = createSymbolicAlgebra({
+    config: currentConfig,
+    member: (name) => (symbolicAlgebraHolder.instance ?? flat)[name],
+    finishNode: (node) => {
+      patchParsedTreeForMathjsCompat(
+        node as Parameters<typeof patchParsedTreeForMathjsCompat>[0],
+        symbolicAlgebraHolder.instance ?? flat,
+        (localUnits?.Unit ?? instanceSymbols.Unit) as { isValuelessUnit: (name: string) => boolean }
+      );
+      const owner = symbolicAlgebraHolder.instance;
+      return wrapParseNodeForCompatToString(
+        (owner ? withInstanceCompile(owner, node) : node) as {
+          toString(options?: unknown): string;
+        },
+        currentConfig.number
+      );
+    },
+  });
   const compatDefaultOverrides = {
     // #1789: the 24 unary trig functions, with the mathjs BigNumber and Complex
     // conventions and the #1587 Fraction rejection.
@@ -1386,6 +1412,14 @@ export function create(
       }
       return promoted;
     },
+    simplify: symbolicAlgebra.simplify,
+    simplifyConstant: symbolicAlgebra.simplifyConstant,
+    simplifyCore: symbolicAlgebra.simplifyCore,
+    resolve: symbolicAlgebra.resolve,
+    derivative: symbolicAlgebra.derivative,
+    rationalize: symbolicAlgebra.rationalize,
+    symbolicEqual: symbolicAlgebra.symbolicEqual,
+    leafCount: symbolicAlgebra.leafCount,
   };
   const overriddenNames = Object.keys(compatDefaultOverrides).filter(
     (name) => originalSurface[name] === functionsNamespace[name]
@@ -1442,6 +1476,14 @@ export function create(
   const inheritedKeys = flatKeys.filter((key) => !parityNames.has(key));
   const { levels, perLevel } = createPrototypeLevels(inheritedKeys.length);
   const instance = Object.create(levels[0] ?? Object.prototype) as Record<string, unknown>;
+  symbolicAlgebraHolder.instance = instance;
+  // #1790: the named `simplifyConstant` of mathjs is created before its parser and rejects a string.
+  registerNodesOnlySimplifyConstant(
+    instance,
+    withMathjsErrors(
+      withCompatInstanceSurface(symbolicAlgebra.simplifyConstantOfNodes, currentConfig, usesOverlay)
+    )
+  );
   const constantReaders = compatConstantReaders(
     flat,
     currentConfig,
@@ -1774,7 +1816,6 @@ export {
   namedCombinationsWithRep as combinationsWithRep,
   namedLgamma as lgamma,
   namedRange as range,
-  namedSymbolicEqual as symbolicEqual,
   namedZeta as zeta,
 };
 
@@ -1810,6 +1851,9 @@ export * from './function-reexports.js';
 // #1799: the named functions that can reach a native ParseError, NumericError
 // or DomainError, wrapped so that they throw the mathjs error.
 export * from './error-boundary-exports.js';
+
+// #1790, #1846: the named symbolic functions are the members of the default instance.
+export * from './symbolic-algebra-exports.js';
 
 // G02 (#1550, #1583, #1588): the named mathjs-shaped adapters shadow the native
 // re-exports above (an explicit export wins over a star export).

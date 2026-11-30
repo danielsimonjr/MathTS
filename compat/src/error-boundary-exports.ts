@@ -15,9 +15,6 @@
 import * as mathFunctions from '@danielsimonjr/mathts-functions';
 import { withMathjsErrors } from './error-mapping.js';
 
-const derivativeBoundary: typeof mathFunctions.derivative = /* #__PURE__ */ withMathjsErrors(
-  mathFunctions.derivative
-);
 const factorialBoundary: typeof mathFunctions.factorial = /* #__PURE__ */ withMathjsErrors(
   mathFunctions.factorial
 );
@@ -25,9 +22,6 @@ const gammaBoundary: typeof mathFunctions.gamma = /* #__PURE__ */ withMathjsErro
   mathFunctions.gamma
 );
 const invBoundary: typeof mathFunctions.inv = /* #__PURE__ */ withMathjsErrors(mathFunctions.inv);
-const leafCountBoundary: typeof mathFunctions.leafCount = /* #__PURE__ */ withMathjsErrors(
-  mathFunctions.leafCount
-);
 const lsolveBoundary: typeof mathFunctions.lsolve = /* #__PURE__ */ withMathjsErrors(
   mathFunctions.lsolve
 );
@@ -43,20 +37,6 @@ const multinomialBoundary: typeof mathFunctions.multinomial = /* #__PURE__ */ wi
 const pinvBoundary: typeof mathFunctions.pinv = /* #__PURE__ */ withMathjsErrors(
   mathFunctions.pinv
 );
-const rationalizeBoundary: typeof mathFunctions.rationalize = /* #__PURE__ */ withMathjsErrors(
-  mathFunctions.rationalize
-);
-const resolveBoundary: typeof mathFunctions.resolve = /* #__PURE__ */ withMathjsErrors(
-  mathFunctions.resolve
-);
-const simplifyBoundary: typeof mathFunctions.simplify = /* #__PURE__ */ withMathjsErrors(
-  mathFunctions.simplify
-);
-const simplifyConstantBoundary: typeof mathFunctions.simplifyConstant =
-  /* #__PURE__ */ withMathjsErrors(mathFunctions.simplifyConstant);
-const simplifyCoreBoundary: typeof mathFunctions.simplifyCore = /* #__PURE__ */ withMathjsErrors(
-  mathFunctions.simplifyCore
-);
 const sluBoundary: typeof mathFunctions.slu = /* #__PURE__ */ withMathjsErrors(mathFunctions.slu);
 const sqrtmBoundary: typeof mathFunctions.sqrtm = /* #__PURE__ */ withMathjsErrors(
   mathFunctions.sqrtm
@@ -69,21 +49,14 @@ const usolveAllBoundary: typeof mathFunctions.usolveAll = /* #__PURE__ */ withMa
 );
 
 export {
-  derivativeBoundary as derivative,
   factorialBoundary as factorial,
   gammaBoundary as gamma,
   invBoundary as inv,
-  leafCountBoundary as leafCount,
   lsolveBoundary as lsolve,
   lsolveAllBoundary as lsolveAll,
   lusolveBoundary as lusolve,
   multinomialBoundary as multinomial,
   pinvBoundary as pinv,
-  rationalizeBoundary as rationalize,
-  resolveBoundary as resolve,
-  simplifyBoundary as simplify,
-  simplifyConstantBoundary as simplifyConstant,
-  simplifyCoreBoundary as simplifyCore,
   sluBoundary as slu,
   sqrtmBoundary as sqrtm,
   usolveBoundary as usolve,

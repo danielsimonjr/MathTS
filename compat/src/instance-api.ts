@@ -227,6 +227,24 @@ function importRequiresEvaluatorRebind(functions: unknown): boolean {
   return false;
 }
 
+/** Each wired instance, mapped to the function that gives a node the `compile` of that instance. */
+const instanceNodeWrappers = new WeakMap<object, (node: object) => object>();
+
+/**
+ * Give a node the `compile` and `evaluate` of an instance, as the parser of that instance does
+ * for the nodes it returns: its functions, its constants and its number type. The nodes that
+ * `simplify`, `resolve`, `derivative` and `rationalize` return are built by shared node
+ * classes, so without this they evaluate in the default math scope (#1790).
+ *
+ * @param instance - A compat instance.
+ * @param node - A node that a function of the instance returns.
+ * @returns The node to hand out; `node` itself when the instance is not wired.
+ */
+export function withInstanceCompile(instance: object, node: object): object {
+  const wrap = instanceNodeWrappers.get(instance);
+  return wrap ? wrap(node) : node;
+}
+
 /**
  * Attach mathjs `import` / `typed` / `compile`, rebind evaluate to merged import
  * scope, and keep sandbox denylist intact.
@@ -248,6 +266,12 @@ export function wireMathjsInstanceApi(
   defaultRandom: ReadonlySet<string> = new Set()
 ): WiredCompatInstance {
   wiredInstances.add(instance);
+  instanceNodeWrappers.set(instance, (node) =>
+    wrapMathjsFactoryCompiledNode(
+      node as import('@danielsimonjr/mathts-expression').MathNode,
+      factoryCompileCtx
+    )
+  );
   const brandHolder: object = Object.getPrototypeOf(instance) ?? instance;
   Object.defineProperty(brandHolder === Object.prototype ? instance : brandHolder, INSTANCE_BRAND, {
     value: true,

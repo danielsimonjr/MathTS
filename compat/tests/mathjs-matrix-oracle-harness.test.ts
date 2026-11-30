@@ -33,7 +33,9 @@ function loadManifest(name: string): { files: string[]; expected: Record<string,
   };
 }
 
-function runOracle(suite: 'matrix' | 'unit1784' | 'arithmetic1787'): ReturnType<typeof spawnSync> {
+function runOracle(
+  suite: 'matrix' | 'unit1784' | 'arithmetic1787' | 'algebra1790'
+): ReturnType<typeof spawnSync> {
   return spawnSync(realNode(), [join(scripts, 'run-mathjs-unit-oracle.mjs'), suite], {
     cwd: repoRoot,
     env: { ...process.env, MATHTS_COMPAT_DIST: distIndex, MATHJS_SOURCE_ROOT: mathjsRoot },
@@ -57,6 +59,12 @@ describe('mathjs matrix oracle harness (#1785)', () => {
     expect(unit.files).toHaveLength(8);
     expect(unit.expected.passing).toBe(204);
     expect(unit.expected.failing).toBe(0);
+  });
+
+  it('pins the symbolic algebra #1790 oracle manifest (8 files, 130 passing)', () => {
+    const algebra = loadManifest('mathjs-algebra-oracle-1790-files.json');
+    expect(algebra.files).toHaveLength(8);
+    expect(algebra.expected).toEqual({ passing: 130, pending: 1, failing: 0 });
   });
 
   it('pins the arithmetic and bitwise #1787 oracle manifest (45 files, none failing)', () => {
@@ -89,5 +97,10 @@ describe('mathjs matrix oracle harness (#1785)', () => {
       const result = runOracle('unit1784');
       expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0);
     }, 120_000);
+
+    it('mocha symbolic algebra oracle (#1790) matches 130 / 1 pending / 0 failing', () => {
+      const result = runOracle('algebra1790');
+      expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0);
+    }, 180_000);
   }
 });

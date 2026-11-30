@@ -3425,8 +3425,9 @@ const simplifyCoreDependencies: UnaryBundle<'createSimplifyCore'> & {
   createSimplifyCore: mathjsCreateSimplifyCore,
 };
 
+// #1790: the mathjs factory writes a negative Fraction as mathjs does under a BigNumber config.
 const mathjsCreateSimplifyConstant: CompatFactoryExports['createSimplifyConstant'] =
-  factories.createSimplifyConstant;
+  factories.createReferenceSimplifyConstant;
 const simplifyConstantDependencies: UnaryBundle<'createSimplifyConstant'> & {
   bignumberDependencies: typeof bignumberDependencies;
   fractionDependencies: typeof fractionDependencies;
@@ -3457,7 +3458,9 @@ const simplifyConstantDependencies: UnaryBundle<'createSimplifyConstant'> & {
   createSimplifyConstant: mathjsCreateSimplifyConstant,
 };
 
-const mathjsCreateSimplify: CompatFactoryExports['createSimplify'] = factories.createSimplify;
+// #1790: the mathjs factory is the rule list alone, without the native canonical forms.
+const mathjsCreateSimplify: CompatFactoryExports['createSimplify'] =
+  factories.createRuleListSimplify;
 const simplifyDependencies: UnaryBundle<'createSimplify'> & {
   AccessorNodeDependencies: typeof AccessorNodeDependencies;
   ArrayNodeDependencies: typeof ArrayNodeDependencies;
@@ -3535,8 +3538,9 @@ const derivativeDependencies: UnaryBundle<'createDerivative'> & {
   createDerivative: mathjsCreateDerivative,
 };
 
+// #1846: the mathjs factory is the rule engine alone, without the native exact reader.
 const mathjsCreateRationalize: CompatFactoryExports['createRationalize'] =
-  factories.createRationalize;
+  factories.createRuleEngineRationalize;
 const rationalizeDependencies: UnaryBundle<'createRationalize'> & {
   bignumberDependencies: typeof bignumberDependencies;
   fractionDependencies: typeof fractionDependencies;
