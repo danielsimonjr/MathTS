@@ -230,10 +230,8 @@ const namedCombinationsWithRep = mathFunctions.factory_compatBridge
 const namedCombinations = /* #__PURE__ */ withMathjsErrors(
   mathFunctions.factory_compatBridge.combinations as typeof mathFunctions.combinations
 );
-const namedXgcd = mathFunctions.factory_compatBridge.xgcd as unknown as (
-  a: unknown,
-  b: unknown
-) => unknown[] | mathFunctions.BridgeMatrix;
+/** The declared type of `xgcd`, a function of the default instance (#1787). */
+export type NamedXgcd = (a: unknown, b: unknown) => unknown[] | mathFunctions.BridgeMatrix;
 const namedPermutations = /* #__PURE__ */ withMathjsErrors(
   mathFunctions.factory_compatBridge.permutations as typeof mathFunctions.permutations
 );
@@ -329,7 +327,6 @@ export {
   namedPermutations as permutations,
   namedCombinations as combinations,
   namedCombinationsWithRep as combinationsWithRep,
-  namedXgcd as xgcd,
   namedLgamma as lgamma,
   namedRange as range,
   namedSymbolicEqual as symbolicEqual,

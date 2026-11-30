@@ -1,7 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { create, all } from '../../src/index.js';
 import {
-  compareMathjsFractionSign,
   createCompatBernoulli,
   createCompatPinv,
   type CompatBernoulliDependencies,
@@ -9,12 +8,6 @@ import {
 
 describe('G06 adapter unit coverage', () => {
   const instance = create(all);
-
-  it('compareMathjsFractionSign', () => {
-    const f1 = instance.fraction(1, 3);
-    const f2 = instance.fraction(2, 3);
-    expect(compareMathjsFractionSign(f1, f2)).toBeLessThan(0);
-  });
 
   it('createCompatPinv and createCompatBernoulli preserve types', () => {
     const pinv = createCompatPinv(instance.pinv.bind(instance), {

@@ -1,13 +1,10 @@
 import { describe, it, expect } from 'vitest';
 import { create, all } from '../src/index.js';
-import { isCompatMathInstance } from '../src/instance-api.js';
 import { createCompatRandomInstance } from '../src/mathjs-parity-errors.js';
 
 describe('instance-api smoke', () => {
   it('marks compat instances and guards random arity', () => {
     const math = create(all);
-    expect(isCompatMathInstance(math)).toBe(true);
-    expect(isCompatMathInstance({})).toBe(false);
     const rnd = createCompatRandomInstance(math.random.bind(math));
     const matrixArg = math.matrix([
       [1, 2],

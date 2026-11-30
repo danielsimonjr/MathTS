@@ -4147,6 +4147,15 @@ export const factory_compatBridge = {
   createCompatRandomSources,
   createCompatTyped,
   tryCreateFactoryBundle,
+  /**
+   * The mathjs `create` of the factory loader, for any input: compat calls it for the
+   * inputs that are not the complete bundle, including the empty ones that build a bare
+   * instance (#1853).
+   */
+  createFactoryInstance: (
+    factories: unknown,
+    config?: NonNullable<Parameters<typeof createFactoryInstance>[1]>
+  ): unknown => createFactoryInstance(factories as FactoriesInput, config),
   compatFactoryExports,
   string: createSelectedString({ typed: createTyped(factoryScope) }),
   setUnion: compatSetUnion,

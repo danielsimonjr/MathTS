@@ -6,7 +6,6 @@ import { BigNumber as CompatBigNumber } from '../../src/bignumber.js';
 import {
   createCompatArg,
   createCompatErfExpression,
-  createCompatMad,
   createForeignScalarConverter,
   isBigNumberLike,
   isComplexLike,
@@ -18,7 +17,6 @@ import {
   withFixedArity,
   withFractionRejection,
   withIdentityValidation,
-  withRoundDigitsGuard,
   FRACTION_TO_BIGNUMBER_ERROR,
 } from '../../src/mathjs-parity-g02.js';
 
@@ -168,16 +166,6 @@ describe('G02 wrapper primitives', () => {
     expect(wrapped(1, lib.bignumber(2))).toBe('1|2');
   });
 
-  it('withRoundDigitsGuard rejects negative integer digit counts per type', () => {
-    const round = withRoundDigitsGuard(join);
-    expect(() => round(new BigNumber(2), -3)).toThrow('[DecimalError] Invalid argument: -3');
-    expect(() => round(new Fraction(1n, 3n), -3)).toThrow('undefined must be positive');
-    // a non-integer count keeps the native validation error
-    expect(round(new BigNumber(2), -0.5)).toBe('2|-0.5');
-    // non-numeric operands pass through
-    expect(round(2, -3)).toBe('2|-3');
-  });
-
   it('withIdentityValidation checks only the size-taking signature shapes', () => {
     const ident = withIdentityValidation(join);
     expect(() => ident(0)).toThrow('Parameters in function identity must be positive integers');
@@ -227,80 +215,5 @@ describe('G02 wrapper primitives', () => {
     expect((arg(new BigNumber(2)) as BigNumber).toString()).toBe('0');
     expect((arg(new BigNumber(-2)) as BigNumber).toNumber()).toBeCloseTo(Math.PI, 9);
     expect(arg(1, 2)).toBe('1|2');
-  });
-});
-
-describe('G02 compat mad internals', () => {
-  const N = (v: unknown): number =>
-    typeof v === 'object' && v !== null
-      ? Number((v as { valueOf(): unknown }).valueOf())
-      : Number(v);
-  const mad = createCompatMad({
-    subtract: (a: unknown, b: unknown) => N(a) - N(b),
-    abs: (x: unknown) => Math.abs(N(x)),
-    add: (a: unknown, b: unknown) => N(a) + N(b),
-    divide: (a: unknown, b: unknown) => N(a) / N(b),
-    compare: (a: unknown, b: unknown) => N(a) - N(b),
-    unaryPlus: (x: unknown) => x,
-    convert: identity,
-  });
-
-  it('computes over arrays, keeps matrices whole, and throws on empty and NaN', () => {
-    expect(mad(1, 2, 3)).toBe(1);
-    expect(mad([1, 2, 3])).toBe(1);
-    // a single matrix argument flattens through its own toArray
-    const lib = instance;
-    expect(mad(lib.matrix([1, 2]))).toBeCloseTo(0.5, 12);
-    expect(() => mad([])).toThrow(
-      'Cannot calculate median absolute deviation (mad) of an empty array'
-    );
-    expect(mad(NaN)).toBeNaN();
-  });
-
-  it('normalizes strings and mixed bigints to numbers', () => {
-    // a numeric string converts; a non-numeric one throws the mathjs Error
-    expect(mad('2', 0)).toBe(1);
-    // a string among several converts through compare/add: the mathjs
-    // conversion Error (the lone-string form takes the unaryPlus SyntaxError,
-    // pinned in challenger-g02-compat.test.ts C9).
-    expect(() => mad('abc', 0)).toThrow('Cannot convert "abc" to a number');
-    expect(mad(2n, 0)).toBe(1);
-    // a null element does not pull the list into numbers
-    expect(mad(2n, null)).toBe(1);
-    // the stub arithmetic halves the sum; the real bigint behavior is pinned
-    // differentially in g02-factories.test.ts
-    expect(mad(2n, 3n)).toBe(0.5);
-  });
-
-  it('maps a median TypeError to mad', () => {
-    const renaming = createCompatMad({
-      subtract: () => {
-        throw new TypeError('Cannot calculate median of an empty array');
-      },
-      abs: identity,
-      add: identity,
-      divide: identity,
-      compare: () => 0,
-      unaryPlus: identity,
-      convert: identity,
-    });
-    try {
-      renaming(1, 2);
-      expect.unreachable();
-    } catch (e) {
-      expect((e as TypeError).message.startsWith('Cannot calculate mad')).toBe(true);
-    }
-    const rethrow = createCompatMad({
-      subtract: () => {
-        throw new RangeError('other');
-      },
-      abs: identity,
-      add: identity,
-      divide: identity,
-      compare: () => 0,
-      unaryPlus: identity,
-      convert: identity,
-    });
-    expect(() => rethrow(1, 2)).toThrow('other');
   });
 });

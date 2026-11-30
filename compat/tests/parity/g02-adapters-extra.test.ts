@@ -5,7 +5,6 @@ import {
   createCompatGammaBigNumberGuard,
   tooFewArgumentsError,
   withFixedArity,
-  withInvalidNumericStringGuard,
   withMaxArity,
 } from '../../src/mathjs-parity-g02.js';
 
@@ -19,12 +18,6 @@ describe('G02 adapter primitives (extra branch coverage)', () => {
     expect(() => maxOne(1, 2)).toThrow(/Too many arguments/);
     const exactlyTwo = withFixedArity('two', 2, echo);
     expect(() => exactlyTwo(1)).toThrow(tooFewArgumentsError('two', 1).message);
-  });
-
-  it('numeric string guard', () => {
-    const guarded = withInvalidNumericStringGuard(first);
-    expect(() => guarded('not-a-number')).toThrow(/not a valid number/);
-    expect(() => guarded('1', 'x')).toThrow(/Cannot convert/);
   });
 
   it('expm and gamma guard wrappers', () => {

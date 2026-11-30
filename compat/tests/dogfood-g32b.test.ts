@@ -2,14 +2,13 @@ import { describe, it, expect } from 'vitest';
 import * as oracle from 'mathjs';
 import { create, all } from '../src/index.js';
 import { fraction } from '../src/shims.js';
-import { withMathjsFractionJson } from '../src/fraction-mathjs-json.js';
 import { Fraction } from '@danielsimonjr/mathts-core';
 
 type UnitOut = { toString(): string; toNumber(): number };
 type Formattable = { format(options: { precision: number }): string };
 
 type G32bApi = {
-  fraction: (n: number, d: number) => unknown;
+  fraction: (n: number | string, d?: number) => unknown;
   config: (c?: { matrix: string }) => { matrix: string };
   size: (x: unknown) => { constructor: { name: string }; toArray?: () => number[] };
   zeros: (...dims: number[]) => unknown;
@@ -28,9 +27,10 @@ describe('dogfood G32b formatting and units', () => {
     expect(String(third)).toBe('0.(3)');
     const j = JSON.parse(JSON.stringify(third));
     expect(j).toEqual({ mathjs: 'Fraction', n: '1', d: '3' });
-    const huge = JSON.parse(
-      JSON.stringify(withMathjsFractionJson(new Fraction(2n ** 60n, 3n)))
-    ) as { n: string; d: string };
+    const huge = JSON.parse(JSON.stringify(mt.fraction(`${2n ** 60n}/3`))) as {
+      n: string;
+      d: string;
+    };
     expect(huge.n).toBe((2n ** 60n).toString());
     expect(huge.d).toBe('3');
   });
