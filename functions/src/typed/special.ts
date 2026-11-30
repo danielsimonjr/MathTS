@@ -19,6 +19,8 @@ import { logSinPiForReflection } from '../probability/log-sin-pi.js';
  */
 
 import { mathTyped, Complex } from '@danielsimonjr/mathts-core';
+import type { BigNumber, Fraction } from '@danielsimonjr/mathts-core';
+import { factoryScope } from '../factories/scope.js';
 import { bigintToNumber } from '@danielsimonjr/mathts-core/internal';
 import { gammaG, gammaP } from '../plain/number/index.js';
 import { elementwiseUnaryDispatch } from '../wasm/elementwise/wasm-bridge.js';
@@ -684,6 +686,15 @@ function lgammaComplex(z: Complex): Complex {
 export const lgamma = mathTyped('lgamma', {
   number: _lgamma,
   bigint: (n: bigint): number => _lgamma(bigintToNumber(n)),
+  // ln|Γ(x)| of a rational is irrational (except at 1 and 2), so a Fraction gives the number of
+  // its value, as the number row does. Before, the Fraction went to the Complex row (#1860).
+  Fraction: (x: Fraction): number => _lgamma(x.valueOf()),
+  // A BigNumber gives ln|Γ(x)| at the precision: the BigNumber Γ, then its logarithm, so the error
+  // is at most a unit in the last place of the precision in absolute terms. A pole (0, -1, ...)
+  // gives +Infinity, as for a number (SciPy gammaln). Before, a BigNumber went to the Complex row
+  // and lgamma(bignumber(2)) was -4.4e-16 + 0i instead of 0 (#1860).
+  BigNumber: (x: BigNumber): BigNumber =>
+    (factoryScope.gamma as (value: BigNumber) => BigNumber)(x).abs().ln(),
   Complex: lgammaComplex,
   Float64Array: (x: Float64Array): Float64Array => {
     if (x.length >= WASM_SPECIAL_THRESHOLD) {

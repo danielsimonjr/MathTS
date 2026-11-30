@@ -19,9 +19,10 @@ describe('special-function bigint dispatch', () => {
     expect(lgamma(2n)).toBe(lgamma(2));
   });
 
-  it('factorial(2n) is a number matching factorial(2)', () => {
-    expect(typeOf(factorial(2n))).toBe('number');
-    expect(factorial(2n)).toBe(factorial(2));
+  it('factorial(2n) is the exact bigint 2n (#1860: an exact input keeps an exact result)', () => {
+    // Was a number, matching mathjs; #1860 keeps the bigint, so factorial(30n) is exact.
+    expect(typeOf(factorial(2n))).toBe('bigint');
+    expect(factorial(2n)).toBe(2n);
   });
 
   it('erf(2n) is a number matching erf(2) (no BigNumber signature to steal the conversion)', () => {
@@ -33,6 +34,7 @@ describe('special-function bigint dispatch', () => {
     const huge = BigInt(Number.MAX_SAFE_INTEGER) + 1n;
     expect(() => gamma(huge)).toThrow(TypeError);
     expect(() => lgamma(huge)).toThrow(TypeError);
-    expect(() => factorial(huge)).toThrow(TypeError);
+    // #1860: factorial of a bigint is exact; 2^53! is above its size limit of 10^6.
+    expect(() => factorial(huge)).toThrow(RangeError);
   });
 });

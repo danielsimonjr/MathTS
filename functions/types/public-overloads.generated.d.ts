@@ -169,9 +169,10 @@ export interface MeanCallable {
   (a: Matrix, b: StatReduceOptions): number;
   (a: Matrix, b: number | BigNumber): number | number[];
   (a: Matrix, b: number | BigNumber, c: StatReduceOptions): number | number[];
+  (...values: bigint[]): Fraction;
   (...rest: (number | bigint | Fraction | BigNumber | Complex | UnitInstance)[]): number;
   <T extends Fraction | BigNumber | Complex>(a: ExactData<T>): T;
-  (a: ExactData<bigint>): number;
+  (a: ExactData<bigint>): Fraction;
   (a: readonly unknown[] | Matrix | MatrixValue, b?: number | BigNumber | StatReduceOptions, c?: StatReduceOptions): unknown;
   readonly name: string;
   readonly signatures: Readonly<Record<string, (...args: readonly unknown[]) => unknown>>;

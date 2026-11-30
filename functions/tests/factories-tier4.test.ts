@@ -11,7 +11,6 @@ import {
   factory_sum,
   factory_cumsum,
   nthRoots,
-  catalan,
   concat,
   inv,
   mapSlices,
@@ -284,15 +283,21 @@ import {
   factory_min,
   factory_hypot,
   gamma,
-  factorial,
   qr,
   range,
   partitionSelect,
-  bellNumbers,
-  stirlingS2,
-  composition,
   sort,
 } from '../src/factories/index.js';
+
+// factorial/catalan/bellNumbers/stirlingS2/composition: the public functions add exact bigint and
+// Fraction rows to the factories (#1860) — import them from the typed layer
+import {
+  bellNumbers,
+  catalan,
+  composition,
+  factorial,
+  stirlingS2,
+} from '../src/typed/exact-counting.js';
 
 // bitAnd/bitOr/bitXor/leftShift moved from factories/ to typed/ — import them from the typed layer
 import { bitAnd, bitOr, bitXor, leftShift } from '../src/typed/bitwise.js';

@@ -58,18 +58,41 @@ const INVERSE_OF_COMPLEX_ZERO = v(
     'evaluates the C99 value at 1/0 = inf + inf i (G.6.1: casin(inf + i inf) = pi/4 + i inf, ' +
     'cacos(inf + i inf) = pi/4 - i inf); mathjs special-cases the limit along the real axis'
 );
+// The `native-stricter` verdicts below were reviewed again for #1860 under one test: is the
+// mathjs result mathematically meaningful and well defined? Where it was (nested pickRandom
+// weights, zero picks), native now computes it and the entry is gone. Every remaining one names the
+// mathematical reason, and what NumPy or SciPy document for the same input where that is known.
 const NOT_A_FILTER = v(
   'native-stricter',
-  'a non-integer dimension (0.5); mathjs returns an unusable value, native rejects it'
+  'a non-integer dimension (0.5): an axis of an array is an integer index, so a reduction along ' +
+    'axis 0.5 has no meaning, and mathjs returns an array of undefined. NumPy documents axis as ' +
+    'None, an int or a tuple of ints'
 );
-const RANDOM_DOMAIN = v(
+const NEGATIVE_PICKS = v(
   'native-stricter',
-  'a negative bound or count; mathjs returns, native rejects the out-of-domain argument'
+  'a negative number of picks (-3): a sample has a non-negative size, and mathjs returns an ' +
+    'empty array for -3. NumPy Generator.choice(a, size=-3) raises ValueError (negative ' +
+    'dimensions). Zero picks is the empty sample, which native returns, as NumPy does'
+);
+const EMPTY_INTEGER_RANGE = v(
+  'native-stricter',
+  'randomInt(min, max) draws from the half-open [min, max) of integers; min = max = 2 leaves no ' +
+    'integer to draw, and mathjs returns min, which is outside the interval. NumPy ' +
+    'Generator.integers(low, high) documents the same half-open interval and raises ValueError ' +
+    'for high <= low'
+);
+const NEGATIVE_INTEGER_BOUND = v(
+  'native-stricter',
+  'randomInt(max) draws from [0, max); max = -3 leaves no integer to draw, and mathjs returns a ' +
+    'value outside that set. NumPy Generator.integers(-3) (one bound, read as [0, -3)) raises ' +
+    'ValueError'
 );
 const COMPLEX_DECIMALS = v(
   'native-stricter',
-  'a non-integer decimal count (0.5); mathjs (complex.js) returns ceil(x * 10^0.5) / 10^0.5, ' +
-    'native rejects the count as it does for a number'
+  'a non-integer decimal count (0.5): rounding to n decimals is rounding to the grid 10^-n, which ' +
+    'needs an integer n; complex.js returns ceil(x * 10^0.5) / 10^0.5, a grid of no decimal ' +
+    'digits, and native rejects the count as it does for a number. NumPy documents the decimals ' +
+    'of numpy.around as an int'
 );
 const KEEP_EXACT = v(
   'by-design',
@@ -143,11 +166,14 @@ export const VERDICTS: Readonly<Record<string, VerdictNote>> = {
   'schur(Matrix)': v('equivalent', 'both are Schur forms of 2I; the orthogonal factor differs'),
   'format(any,BigNumber)': v(
     'native-stricter',
-    'a negative precision (-3); mathjs prints "00000 + i", native ignores the invalid precision'
+    'a negative precision (-3): the precision is a count of significant digits, a positive ' +
+      'integer; mathjs prints "00000 + i" for 2+i, which is not the value, and native ignores the ' +
+      'count. NumPy format_float_positional documents precision as a non-negative integer'
   ),
   'format(any,number)': v(
     'native-stricter',
-    'a negative precision (-3); mathjs prints "i", native ignores the invalid precision'
+    'a negative precision (-3); mathjs prints "i" for 2+i, which drops the real part; see ' +
+      'format(any,BigNumber)'
   ),
   'map(Matrix,function)': v(
     'needs-review',
@@ -275,15 +301,22 @@ export const VERDICTS: Readonly<Record<string, VerdictNote>> = {
   'sum(Array,number)': NOT_A_FILTER,
   'sum(Matrix,BigNumber)': NOT_A_FILTER,
   'sum(Matrix,number)': NOT_A_FILTER,
-  'randomInt(number,number)': RANDOM_DOMAIN,
+  'randomInt(number,number)': v(
+    'native-stricter',
+    'non-integer bounds (0.5, 0.5): randomInt draws integers from [min, max), and [0.5, 0.5) holds ' +
+      'none; mathjs returns 0, which is outside the interval. NumPy Generator.integers takes ' +
+      'integer bounds'
+  ),
   ...Object.fromEntries(
     ['Array', 'DenseMatrix', 'SparseMatrix'].map((m) => [
       `rightLogShift(BigNumber,${m})`,
       v(
         'native-stricter',
-        'mathjs has no BigNumber logical shift; it returns only through its zero shortcut ' +
-          '(rightLogShift(bignumber(0), M) is zeros). Native rejects BigNumber operands on purpose ' +
-          '(functions/src/bitwise/rightLogShift.ts rejectBigNumberShift)'
+        'a logical right shift fills zeros into the top of a fixed-width word (JavaScript >>> on ' +
+          '32 bits); a BigNumber has no word width, so x >>> n has no value for it except at x = 0, ' +
+          'the one case mathjs returns (through its zero shortcut, zeros of the matrix shape). ' +
+          'NumPy defines right_shift only for fixed-width integer dtypes. Native rejects BigNumber ' +
+          'operands (functions/src/bitwise/rightLogShift.ts rejectBigNumberShift)'
       ),
     ])
   ),
@@ -291,16 +324,21 @@ export const VERDICTS: Readonly<Record<string, VerdictNote>> = {
   // --- native-throws-other ------------------------------------------------------------------
   'bin(number,BigNumber)': v(
     'native-stricter',
-    'word size 0; mathjs ignores it, native rejects it'
+    "word size 0: the word size is the number of bits of the two's complement word, and a word " +
+      'of 0 bits holds no value; mathjs reads the 0 as "no word size" (a falsy option) and prints ' +
+      '0b0, native rejects it'
   ),
-  'bin(number,number)': v('native-stricter', 'word size 0; mathjs ignores it, native rejects it'),
-  'hex(number,BigNumber)': v('native-stricter', 'word size 0; see bin'),
-  'hex(number,number)': v('native-stricter', 'word size 0; see bin'),
-  'oct(number,BigNumber)': v('native-stricter', 'word size 0; see bin'),
-  'oct(number,number)': v('native-stricter', 'word size 0; see bin'),
+  'bin(number,number)': v('native-stricter', 'word size 0; see bin(number,BigNumber)'),
+  'hex(number,BigNumber)': v('native-stricter', 'word size 0; see bin(number,BigNumber)'),
+  'hex(number,number)': v('native-stricter', 'word size 0; see bin(number,BigNumber)'),
+  'oct(number,BigNumber)': v('native-stricter', 'word size 0; see bin(number,BigNumber)'),
+  'oct(number,number)': v('native-stricter', 'word size 0; see bin(number,BigNumber)'),
   'freqz(Array,Array,number)': v(
     'native-stricter',
-    'a 2-D coefficient array; native requires a vector'
+    'a 2-D coefficient array: the frequency response B(e^jw) / A(e^jw) of one filter takes ' +
+      'coefficient vectors. mathjs computes nothing here: with N = 0 points it returns empty h ' +
+      'and w, and with N = 4 it throws "Matrix must be square". SciPy freqz reads an N-D b as a ' +
+      'batch of filters along the first axis, a contract mathjs does not have'
   ),
   'freqz(Matrix,Matrix,number)': v('native-stricter', 'a 2-D coefficient matrix; see Array'),
   'leftShift(BigNumber,BigNumber)': v(
@@ -323,26 +361,20 @@ export const VERDICTS: Readonly<Record<string, VerdictNote>> = {
     'a negative shift count; see leftShift(BigNumber,BigNumber). mathjs returns the JavaScript ' +
       'BigInt result (-3n >> -3n = -24n, a left shift)'
   ),
-  'pickRandom(Array,Array)': v(
-    'native-stricter',
-    'weights with another length than the values; mathjs returns, native rejects'
-  ),
-  'pickRandom(Array,Array,number)': RANDOM_DOMAIN,
-  'pickRandom(Array,Matrix)': v('native-stricter', 'weights length mismatch'),
-  'pickRandom(Array,Matrix,number)': RANDOM_DOMAIN,
-  'pickRandom(Array,number)': RANDOM_DOMAIN,
-  'pickRandom(Array,number,Array)': RANDOM_DOMAIN,
-  'pickRandom(Array,number,Matrix)': RANDOM_DOMAIN,
-  'pickRandom(Matrix,Array)': v('native-stricter', 'weights length mismatch'),
-  'pickRandom(Matrix,Array,number)': RANDOM_DOMAIN,
-  'pickRandom(Matrix,Matrix)': v('native-stricter', 'weights length mismatch'),
-  'pickRandom(Matrix,Matrix,number)': RANDOM_DOMAIN,
-  'pickRandom(Matrix,number)': RANDOM_DOMAIN,
-  'pickRandom(Matrix,number,Array)': RANDOM_DOMAIN,
-  'pickRandom(Matrix,number,Matrix)': RANDOM_DOMAIN,
+  'pickRandom(Array,Array,number)': NEGATIVE_PICKS,
+  'pickRandom(Array,Matrix,number)': NEGATIVE_PICKS,
+  'pickRandom(Array,number)': NEGATIVE_PICKS,
+  'pickRandom(Array,number,Array)': NEGATIVE_PICKS,
+  'pickRandom(Array,number,Matrix)': NEGATIVE_PICKS,
+  'pickRandom(Matrix,Array,number)': NEGATIVE_PICKS,
+  'pickRandom(Matrix,Matrix,number)': NEGATIVE_PICKS,
+  'pickRandom(Matrix,number)': NEGATIVE_PICKS,
+  'pickRandom(Matrix,number,Array)': NEGATIVE_PICKS,
+  'pickRandom(Matrix,number,Matrix)': NEGATIVE_PICKS,
   'quantileSeq(Array,Array,boolean)': v(
     'native-stricter',
-    'probabilities above 1 with N=true (count mode misread); native rejects'
+    'the probability 2 is outside [0, 1]: the p-quantile is defined only for p in [0, 1], and ' +
+      'mathjs returns undefined for it. NumPy quantile raises ValueError for q outside [0, 1]'
   ),
   'quantileSeq(Array,Matrix,boolean)': v('native-stricter', 'see quantileSeq(Array,Array,boolean)'),
   'quantileSeq(Matrix,Array,boolean)': v('native-stricter', 'see quantileSeq(Array,Array,boolean)'),
@@ -350,10 +382,15 @@ export const VERDICTS: Readonly<Record<string, VerdictNote>> = {
     'native-stricter',
     'see quantileSeq(Array,Array,boolean)'
   ),
-  'random(number)': RANDOM_DOMAIN,
-  'randomInt(Array,number,number)': RANDOM_DOMAIN,
-  'randomInt(Matrix,number,number)': RANDOM_DOMAIN,
-  'randomInt(bigint)': RANDOM_DOMAIN,
-  'randomInt(bigint,bigint)': RANDOM_DOMAIN,
-  'randomInt(number)': RANDOM_DOMAIN,
+  'random(number)': v(
+    'native-stricter',
+    'random(max) is uniform on [0, max); max = -3 gives an empty interval, and mathjs draws from ' +
+      '(-3, 0] instead. NumPy documents Generator.uniform(low, high) with high < low as officially ' +
+      'undefined'
+  ),
+  'randomInt(Array,number,number)': EMPTY_INTEGER_RANGE,
+  'randomInt(Matrix,number,number)': EMPTY_INTEGER_RANGE,
+  'randomInt(bigint)': NEGATIVE_INTEGER_BOUND,
+  'randomInt(bigint,bigint)': EMPTY_INTEGER_RANGE,
+  'randomInt(number)': NEGATIVE_INTEGER_BOUND,
 };

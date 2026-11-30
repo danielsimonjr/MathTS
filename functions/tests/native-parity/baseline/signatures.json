@@ -64,7 +64,7 @@
     },
     "apply": {
       "signatures": 4,
-      "ok": 2,
+      "ok": 4,
       "native": "typed",
       "owner": "functions"
     },
@@ -190,7 +190,7 @@
     },
     "ceil": {
       "signatures": 38,
-      "ok": 31,
+      "ok": 34,
       "native": "typed",
       "owner": "functions"
     },
@@ -244,7 +244,7 @@
     },
     "compile": {
       "signatures": 3,
-      "ok": 2,
+      "ok": 3,
       "native": "untyped",
       "owner": "functions"
     },
@@ -382,7 +382,7 @@
     },
     "distance": {
       "signatures": 5,
-      "ok": 2,
+      "ok": 5,
       "native": "typed",
       "owner": "functions"
     },
@@ -454,7 +454,7 @@
     },
     "evaluate": {
       "signatures": 9,
-      "ok": 6,
+      "ok": 9,
       "native": "untyped",
       "owner": "functions"
     },
@@ -496,7 +496,7 @@
     },
     "fix": {
       "signatures": 38,
-      "ok": 35,
+      "ok": 38,
       "native": "typed",
       "owner": "functions"
     },
@@ -508,7 +508,7 @@
     },
     "floor": {
       "signatures": 38,
-      "ok": 31,
+      "ok": 34,
       "native": "typed",
       "owner": "functions"
     },
@@ -604,7 +604,7 @@
     },
     "intersect": {
       "signatures": 4,
-      "ok": 2,
+      "ok": 4,
       "native": "typed",
       "owner": "functions"
     },
@@ -766,7 +766,7 @@
     },
     "lusolve": {
       "signatures": 10,
-      "ok": 6,
+      "ok": 10,
       "native": "typed",
       "owner": "functions"
     },
@@ -778,7 +778,7 @@
     },
     "mad": {
       "signatures": 3,
-      "ok": 2,
+      "ok": 3,
       "native": "typed",
       "owner": "functions"
     },
@@ -790,7 +790,7 @@
     },
     "mapSlices": {
       "signatures": 4,
-      "ok": 2,
+      "ok": 4,
       "native": "typed",
       "owner": "functions"
     },
@@ -802,7 +802,7 @@
     },
     "matrixFromColumns": {
       "signatures": 2,
-      "ok": 1,
+      "ok": 2,
       "native": "typed",
       "owner": "functions"
     },
@@ -814,13 +814,13 @@
     },
     "matrixFromRows": {
       "signatures": 2,
-      "ok": 1,
+      "ok": 2,
       "native": "typed",
       "owner": "functions"
     },
     "max": {
       "signatures": 7,
-      "ok": 2,
+      "ok": 3,
       "native": "typed",
       "owner": "functions"
     },
@@ -832,13 +832,13 @@
     },
     "median": {
       "signatures": 7,
-      "ok": 2,
+      "ok": 3,
       "native": "typed",
       "owner": "functions"
     },
     "min": {
       "signatures": 7,
-      "ok": 2,
+      "ok": 3,
       "native": "typed",
       "owner": "functions"
     },
@@ -886,7 +886,7 @@
     },
     "nthRoot": {
       "signatures": 30,
-      "ok": 25,
+      "ok": 27,
       "native": "typed",
       "owner": "functions"
     },
@@ -934,7 +934,7 @@
     },
     "parse": {
       "signatures": 6,
-      "ok": 4,
+      "ok": 6,
       "native": "typed",
       "owner": "functions"
     },
@@ -946,7 +946,7 @@
     },
     "partitionSelect": {
       "signatures": 6,
-      "ok": 5,
+      "ok": 6,
       "native": "typed",
       "owner": "functions"
     },
@@ -958,7 +958,7 @@
     },
     "pickRandom": {
       "signatures": 18,
-      "ok": 4,
+      "ok": 8,
       "native": "typed",
       "owner": "functions"
     },
@@ -1042,7 +1042,7 @@
     },
     "resolve": {
       "signatures": 15,
-      "ok": 10,
+      "ok": 15,
       "native": "typed",
       "owner": "functions"
     },
@@ -1060,7 +1060,7 @@
     },
     "rotate": {
       "signatures": 24,
-      "ok": 21,
+      "ok": 24,
       "native": "typed",
       "owner": "functions"
     },
@@ -1072,7 +1072,7 @@
     },
     "round": {
       "signatures": 43,
-      "ok": 33,
+      "ok": 36,
       "native": "typed",
       "owner": "functions"
     },
@@ -1222,7 +1222,7 @@
     },
     "solveODE": {
       "signatures": 16,
-      "ok": 0,
+      "ok": 4,
       "native": "typed",
       "owner": "functions"
     },
@@ -1336,7 +1336,7 @@
     },
     "to": {
       "signatures": 10,
-      "ok": 4,
+      "ok": 10,
       "native": "typed",
       "owner": "functions"
     },
@@ -1472,26 +1472,6 @@
         "args": "cx(-3,0)",
         "mathjs": "{\"k\":\"Complex\",\"v\":[-1.818446459,0]}",
         "native": "{\"k\":\"Complex\",\"v\":[-0.3274501502,0]}"
-      }
-    },
-    {
-      "fn": "apply",
-      "sig": "Array,BigNumber,function",
-      "cls": "both-throw",
-      "sample": {
-        "args": "[1,2], bn(2), x=>add(x,1)",
-        "mathjs": "IndexError: Index out of range (2 > 0)",
-        "native": "IndexError: Index out of range (2 > 0)"
-      }
-    },
-    {
-      "fn": "apply",
-      "sig": "Matrix,BigNumber,function",
-      "cls": "both-throw",
-      "sample": {
-        "args": "dense([1,2]), bn(2), x=>add(x,1)",
-        "mathjs": "IndexError: Index out of range (2 > 0)",
-        "native": "IndexError: Index out of range (2 > 0)"
       }
     },
     {
@@ -1663,36 +1643,6 @@
       }
     },
     {
-      "fn": "ceil",
-      "sig": "Matrix,BigNumber,Unit",
-      "cls": "both-throw",
-      "sample": {
-        "args": "dense([1,2]), bn(2), unit(2 m)",
-        "mathjs": "TypeError: Too many arguments in function ceil (expected: 2, actual: 3)",
-        "native": "TypeError: Too many arguments in function ceil (expected: 2, actual: 3)"
-      }
-    },
-    {
-      "fn": "ceil",
-      "sig": "Matrix,Unit",
-      "cls": "both-throw",
-      "sample": {
-        "args": "dense([1,2]), unit(2 m)",
-        "mathjs": "TypeError: Too many arguments in function ceil (expected: 2, actual: 3)",
-        "native": "TypeError: Too many arguments in function ceil (expected: 2, actual: 3)"
-      }
-    },
-    {
-      "fn": "ceil",
-      "sig": "Matrix,number,Unit",
-      "cls": "both-throw",
-      "sample": {
-        "args": "dense([1,2]), 2, unit(2 m)",
-        "mathjs": "TypeError: Too many arguments in function ceil (expected: 2, actual: 3)",
-        "native": "TypeError: Too many arguments in function ceil (expected: 2, actual: 3)"
-      }
-    },
-    {
       "fn": "compare",
       "sig": "BigNumber,BigNumber",
       "cls": "kind-differs",
@@ -1819,16 +1769,6 @@
       }
     },
     {
-      "fn": "compile",
-      "sig": "Matrix",
-      "cls": "both-throw",
-      "sample": {
-        "args": "dense([1,2])",
-        "mathjs": "TypeError: Unexpected type of argument in function parse (expected: string or Array or Matrix or boolean, actual: number, index: 0)",
-        "native": "TypeError: Unexpected type of argument in function parse (expected: string or Array or Matrix, actual: number, index: 0)"
-      }
-    },
-    {
       "fn": "conj",
       "sig": "Fraction",
       "cls": "kind-differs",
@@ -1886,36 +1826,6 @@
         "args": "parse(x^2+2x), parse(x), {a:2}",
         "mathjs": "{\"k\":\"Node\",\"v\":\"2*1*x^(2-1)+2*1\"}",
         "native": "{\"k\":\"Node\",\"v\":\"2*(x+1)\"}"
-      }
-    },
-    {
-      "fn": "distance",
-      "sig": "Array,Array,Array",
-      "cls": "both-throw",
-      "sample": {
-        "args": "[1,2], [1,2], [1,2]",
-        "mathjs": "TypeError: LinePoint1 should not be same with LinePoint2",
-        "native": "TypeError: LinePoint1 should not be same with LinePoint2"
-      }
-    },
-    {
-      "fn": "distance",
-      "sig": "Object,Object",
-      "cls": "both-throw",
-      "sample": {
-        "args": "{a:2}, {a:2}",
-        "mathjs": "TypeError: Invalid Arguments: Try again",
-        "native": "TypeError: Invalid Arguments: Try again"
-      }
-    },
-    {
-      "fn": "distance",
-      "sig": "Object,Object,Object",
-      "cls": "both-throw",
-      "sample": {
-        "args": "{a:2}, {a:2}, {a:2}",
-        "mathjs": "TypeError: Invalid Arguments: Try again",
-        "native": "TypeError: Invalid Arguments: Try again"
       }
     },
     {
@@ -2047,66 +1957,6 @@
       }
     },
     {
-      "fn": "evaluate",
-      "sig": "Matrix",
-      "cls": "both-throw",
-      "sample": {
-        "args": "dense([1,2])",
-        "mathjs": "TypeError: Unexpected type of argument in function parse (expected: string or Array or Matrix or boolean, actual: number, index: 0)",
-        "native": "TypeError: Unexpected type of argument in function parse (expected: string or Array or Matrix, actual: number, index: 0)"
-      }
-    },
-    {
-      "fn": "evaluate",
-      "sig": "Matrix,Map",
-      "cls": "both-throw",
-      "sample": {
-        "args": "dense([1,2]), Map{a:2}",
-        "mathjs": "TypeError: Unexpected type of argument in function parse (expected: string or Array or Matrix or boolean, actual: number, index: 0)",
-        "native": "TypeError: Unexpected type of argument in function parse (expected: string or Array or Matrix, actual: number, index: 0)"
-      }
-    },
-    {
-      "fn": "evaluate",
-      "sig": "Matrix,Object",
-      "cls": "both-throw",
-      "sample": {
-        "args": "dense([1,2]), {a:2}",
-        "mathjs": "TypeError: Unexpected type of argument in function parse (expected: string or Array or Matrix or boolean, actual: number, index: 0)",
-        "native": "TypeError: Unexpected type of argument in function parse (expected: string or Array or Matrix, actual: number, index: 0)"
-      }
-    },
-    {
-      "fn": "fix",
-      "sig": "Matrix,BigNumber,Unit",
-      "cls": "both-throw",
-      "sample": {
-        "args": "dense([1,2]), bn(2), unit(2 m)",
-        "mathjs": "TypeError: Too many arguments in function fix (expected: 2, actual: 3)",
-        "native": "TypeError: Too many arguments in function fix (expected: 2, actual: 3)"
-      }
-    },
-    {
-      "fn": "fix",
-      "sig": "Matrix,Unit",
-      "cls": "both-throw",
-      "sample": {
-        "args": "dense([1,2]), unit(2 m)",
-        "mathjs": "TypeError: Too many arguments in function fix (expected: 2, actual: 3)",
-        "native": "TypeError: Too many arguments in function fix (expected: 2, actual: 3)"
-      }
-    },
-    {
-      "fn": "fix",
-      "sig": "Matrix,number,Unit",
-      "cls": "both-throw",
-      "sample": {
-        "args": "dense([1,2]), 2, unit(2 m)",
-        "mathjs": "TypeError: Too many arguments in function fix (expected: 2, actual: 3)",
-        "native": "TypeError: Too many arguments in function fix (expected: 2, actual: 3)"
-      }
-    },
-    {
       "fn": "flatten",
       "sig": "SparseMatrix",
       "cls": "both-throw",
@@ -2162,36 +2012,6 @@
         "args": "cx(0.5,-2), 0.5",
         "mathjs": "{\"k\":\"Complex\",\"v\":[0.316227766,-2.213594362]}",
         "native": "RangeError: number of decimals in function floor must be an integer"
-      }
-    },
-    {
-      "fn": "floor",
-      "sig": "Matrix,BigNumber,Unit",
-      "cls": "both-throw",
-      "sample": {
-        "args": "dense([1,2]), bn(2), unit(2 m)",
-        "mathjs": "TypeError: Too many arguments in function floor (expected: 2, actual: 3)",
-        "native": "TypeError: Too many arguments in function floor (expected: 2, actual: 3)"
-      }
-    },
-    {
-      "fn": "floor",
-      "sig": "Matrix,Unit",
-      "cls": "both-throw",
-      "sample": {
-        "args": "dense([1,2]), unit(2 m)",
-        "mathjs": "TypeError: Too many arguments in function floor (expected: 2, actual: 3)",
-        "native": "TypeError: Too many arguments in function floor (expected: 2, actual: 3)"
-      }
-    },
-    {
-      "fn": "floor",
-      "sig": "Matrix,number,Unit",
-      "cls": "both-throw",
-      "sample": {
-        "args": "dense([1,2]), 2, unit(2 m)",
-        "mathjs": "TypeError: Too many arguments in function floor (expected: 2, actual: 3)",
-        "native": "TypeError: Too many arguments in function floor (expected: 2, actual: 3)"
       }
     },
     {
@@ -2299,26 +2119,6 @@
       }
     },
     {
-      "fn": "intersect",
-      "sig": "Array,Array,Array",
-      "cls": "both-throw",
-      "sample": {
-        "args": "[1,2], [1,2], [1,2]",
-        "mathjs": "TypeError: Array with 3 numbers or BigNumbers expected for first argument",
-        "native": "TypeError: Array with 3 numbers or BigNumbers expected for first argument"
-      }
-    },
-    {
-      "fn": "intersect",
-      "sig": "Matrix,Matrix,Matrix",
-      "cls": "both-throw",
-      "sample": {
-        "args": "dense([1,2]), dense([1,2]), dense([1,2])",
-        "mathjs": "TypeError: Array with 3 numbers or BigNumbers expected for first argument",
-        "native": "TypeError: Array with 3 numbers or BigNumbers expected for first argument"
-      }
-    },
-    {
       "fn": "larger",
       "sig": "Complex,Complex",
       "cls": "both-throw",
@@ -2389,7 +2189,7 @@
       "sample": {
         "args": "bn(2)",
         "mathjs": "Error: mathjs doesn't yet provide an implementation of the algorithm lgamma for BigNumber",
-        "native": "{\"k\":\"Complex\",\"v\":[-4.440892099e-16,0]}"
+        "native": "{\"k\":\"BigNumber\",\"v\":0}"
       }
     },
     {
@@ -2465,56 +2265,6 @@
       }
     },
     {
-      "fn": "lusolve",
-      "sig": "Object,Array",
-      "cls": "both-throw",
-      "sample": {
-        "args": "{a:2}, [1,2]",
-        "mathjs": "TypeError: Invalid Matrix LU decomposition",
-        "native": "TypeError: Invalid Matrix LU decomposition"
-      }
-    },
-    {
-      "fn": "lusolve",
-      "sig": "Object,Matrix",
-      "cls": "both-throw",
-      "sample": {
-        "args": "{a:2}, dense([1,2])",
-        "mathjs": "TypeError: Invalid Matrix LU decomposition",
-        "native": "TypeError: Invalid Matrix LU decomposition"
-      }
-    },
-    {
-      "fn": "lusolve",
-      "sig": "SparseMatrix,Array,number,number",
-      "cls": "both-throw",
-      "sample": {
-        "args": "sparse([[1,0],[0,2]]), [1,2], 2, 2",
-        "mathjs": "Error: Partial pivoting threshold must be a number from 0 to 1",
-        "native": "Error: Partial pivoting threshold must be a number from 0 to 1"
-      }
-    },
-    {
-      "fn": "lusolve",
-      "sig": "SparseMatrix,Matrix,number,number",
-      "cls": "both-throw",
-      "sample": {
-        "args": "sparse([[1,0],[0,2]]), dense([1,2]), 2, 2",
-        "mathjs": "Error: Partial pivoting threshold must be a number from 0 to 1",
-        "native": "Error: Partial pivoting threshold must be a number from 0 to 1"
-      }
-    },
-    {
-      "fn": "mad",
-      "sig": "...any",
-      "cls": "both-throw",
-      "sample": {
-        "args": "2, cx(2,1)",
-        "mathjs": "TypeError: Cannot calculate mad, no ordering relation is defined for complex numbers",
-        "native": "TypeError: Cannot calculate mad, no ordering relation is defined for complex numbers"
-      }
-    },
-    {
       "fn": "map",
       "sig": "Matrix,function",
       "cls": "value-differs",
@@ -2524,56 +2274,6 @@
         "args": "sparse([[1,2],[3,4]]), (a,b)=>compare(a,b)",
         "mathjs": "{\"k\":\"SparseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":0}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":0}]}]}",
         "native": "{\"k\":\"SparseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":1}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\"..."
-      }
-    },
-    {
-      "fn": "mapSlices",
-      "sig": "Array,BigNumber,function",
-      "cls": "both-throw",
-      "sample": {
-        "args": "[1,2], bn(2), x=>add(x,1)",
-        "mathjs": "IndexError: Index out of range (2 > 0)",
-        "native": "IndexError: Index out of range (2 > 0)"
-      }
-    },
-    {
-      "fn": "mapSlices",
-      "sig": "Matrix,BigNumber,function",
-      "cls": "both-throw",
-      "sample": {
-        "args": "dense([1,2]), bn(2), x=>add(x,1)",
-        "mathjs": "IndexError: Index out of range (2 > 0)",
-        "native": "IndexError: Index out of range (2 > 0)"
-      }
-    },
-    {
-      "fn": "matrixFromColumns",
-      "sig": "...Matrix",
-      "cls": "both-throw",
-      "sample": {
-        "args": "dense([1,2]), sparse([[1,2],[3,4]])",
-        "mathjs": "TypeError: At least one of the arguments is not a vector.",
-        "native": "TypeError: At least one of the arguments is not a vector."
-      }
-    },
-    {
-      "fn": "matrixFromRows",
-      "sig": "...Matrix",
-      "cls": "both-throw",
-      "sample": {
-        "args": "dense([1,2]), sparse([[1,2],[3,4]])",
-        "mathjs": "TypeError: At least one of the arguments is not a vector.",
-        "native": "TypeError: At least one of the arguments is not a vector."
-      }
-    },
-    {
-      "fn": "max",
-      "sig": "...any",
-      "cls": "both-throw",
-      "sample": {
-        "args": "2, cx(2,1)",
-        "mathjs": "TypeError: Cannot calculate max, no ordering relation is defined for complex numbers (type: Complex, value: {\"mathjs\":\"Complex\",\"re\":2,\"i...",
-        "native": "TypeError: Unexpected type of argument in function max (expected: number or bigint or Fraction or BigNumber or string or boolean, actual:..."
       }
     },
     {
@@ -2650,16 +2350,6 @@
     },
     {
       "fn": "median",
-      "sig": "...any",
-      "cls": "both-throw",
-      "sample": {
-        "args": "2, cx(2,1)",
-        "mathjs": "TypeError: Cannot calculate median, no ordering relation is defined for complex numbers",
-        "native": "TypeError: Cannot calculate median, no ordering relation is defined for complex numbers"
-      }
-    },
-    {
-      "fn": "median",
       "sig": "Array,BigNumber",
       "cls": "mathjs-throws-native-returns",
       "sample": {
@@ -2696,16 +2386,6 @@
         "args": "dense([[2,0],[0,2]]), 0",
         "mathjs": "Error: median(A, dim) is not yet supported",
         "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":1}]}"
-      }
-    },
-    {
-      "fn": "min",
-      "sig": "...any",
-      "cls": "both-throw",
-      "sample": {
-        "args": "2, cx(2,1)",
-        "mathjs": "TypeError: Cannot calculate min, no ordering relation is defined for complex numbers (type: Complex, value: {\"mathjs\":\"Complex\",\"re\":2,\"i...",
-        "native": "TypeError: Unexpected type of argument in function min (expected: number or bigint or Fraction or BigNumber or string or boolean, actual:..."
       }
     },
     {
@@ -2790,16 +2470,6 @@
     },
     {
       "fn": "nthRoot",
-      "sig": "BigNumber,SparseMatrix",
-      "cls": "both-throw",
-      "sample": {
-        "args": "bn(2), sparse([[1,0],[0,2]])",
-        "mathjs": "Error: Root must be non-zero",
-        "native": "Error: Root must be non-zero"
-      }
-    },
-    {
-      "fn": "nthRoot",
       "sig": "Complex",
       "cls": "both-throw",
       "sample": {
@@ -2816,16 +2486,6 @@
         "args": "cx(2,1), 2",
         "mathjs": "Error: Complex number not supported in function nthRoot. Use nthRoots instead.",
         "native": "{\"k\":\"Complex\",\"v\":[1.45534669,0.3435607497]}"
-      }
-    },
-    {
-      "fn": "nthRoot",
-      "sig": "number,SparseMatrix",
-      "cls": "both-throw",
-      "sample": {
-        "args": "2, sparse([[1,0],[0,2]])",
-        "mathjs": "Error: Root must be non-zero",
-        "native": "Error: Root must be non-zero"
       }
     },
     {
@@ -2853,26 +2513,6 @@
       }
     },
     {
-      "fn": "parse",
-      "sig": "Matrix",
-      "cls": "both-throw",
-      "sample": {
-        "args": "dense([1,2])",
-        "mathjs": "TypeError: String expected",
-        "native": "TypeError: String expected"
-      }
-    },
-    {
-      "fn": "parse",
-      "sig": "Matrix,Object",
-      "cls": "both-throw",
-      "sample": {
-        "args": "dense([1,2]), {a:2}",
-        "mathjs": "TypeError: String expected",
-        "native": "TypeError: String expected"
-      }
-    },
-    {
       "fn": "parser",
       "sig": "",
       "cls": "value-differs",
@@ -2885,28 +2525,6 @@
       }
     },
     {
-      "fn": "partitionSelect",
-      "sig": "Matrix,number,function",
-      "cls": "both-throw",
-      "sample": {
-        "args": "sparse([[1,2],[3,4]]), -3, (a,b)=>compare(a,b)",
-        "mathjs": "Error: k must be a non-negative integer",
-        "native": "Error: k must be a non-negative integer"
-      }
-    },
-    {
-      "fn": "pickRandom",
-      "sig": "Array,Array",
-      "cls": "native-throws-other",
-      "verdict": "native-stricter",
-      "note": "weights with another length than the values; mathjs returns, native rejects",
-      "sample": {
-        "args": "[[1,2],[3,4]], [[1,2],[3,4]]",
-        "mathjs": "{\"k\":\"number\",\"v\":1}",
-        "native": "RangeError: weights must have the same length as the array"
-      }
-    },
-    {
       "fn": "pickRandom",
       "sig": "Array,Array,number",
       "cls": "native-throws-other",
@@ -2915,19 +2533,7 @@
       "sample": {
         "args": "[[1,2],[3,4]], [[1,2],[3,4]], -3",
         "mathjs": "{\"k\":\"Array\",\"v\":[]}",
-        "native": "RangeError: number of picks must be a positive integer"
-      }
-    },
-    {
-      "fn": "pickRandom",
-      "sig": "Array,Matrix",
-      "cls": "native-throws-other",
-      "verdict": "native-stricter",
-      "note": "weights length mismatch",
-      "sample": {
-        "args": "[[1,2],[3,4]], sparse([[1,2],[3,4]])",
-        "mathjs": "{\"k\":\"number\",\"v\":1}",
-        "native": "RangeError: weights must have the same length as the array"
+        "native": "RangeError: number of picks must be a non-negative integer"
       }
     },
     {
@@ -2939,7 +2545,7 @@
       "sample": {
         "args": "[[1,2],[3,4]], sparse([[1,2],[3,4]]), -3",
         "mathjs": "{\"k\":\"SparseMatrix\",\"v\":[]}",
-        "native": "RangeError: number of picks must be a positive integer"
+        "native": "RangeError: number of picks must be a non-negative integer"
       }
     },
     {
@@ -2951,7 +2557,7 @@
       "sample": {
         "args": "[[1,2],[3,4]], -3",
         "mathjs": "{\"k\":\"Array\",\"v\":[]}",
-        "native": "RangeError: number of picks must be a positive integer"
+        "native": "RangeError: number of picks must be a non-negative integer"
       }
     },
     {
@@ -2963,7 +2569,7 @@
       "sample": {
         "args": "[[1,2],[3,4]], -3, [[1,2],[3,4]]",
         "mathjs": "{\"k\":\"Array\",\"v\":[]}",
-        "native": "RangeError: number of picks must be a positive integer"
+        "native": "RangeError: number of picks must be a non-negative integer"
       }
     },
     {
@@ -2975,19 +2581,7 @@
       "sample": {
         "args": "[[1,2],[3,4]], -3, sparse([[1,2],[3,4]])",
         "mathjs": "{\"k\":\"SparseMatrix\",\"v\":[]}",
-        "native": "RangeError: number of picks must be a positive integer"
-      }
-    },
-    {
-      "fn": "pickRandom",
-      "sig": "Matrix,Array",
-      "cls": "native-throws-other",
-      "verdict": "native-stricter",
-      "note": "weights length mismatch",
-      "sample": {
-        "args": "sparse([[1,2],[3,4]]), [[1,2],[3,4]]",
-        "mathjs": "{\"k\":\"number\",\"v\":4}",
-        "native": "RangeError: weights must have the same length as the array"
+        "native": "RangeError: number of picks must be a non-negative integer"
       }
     },
     {
@@ -2999,19 +2593,7 @@
       "sample": {
         "args": "sparse([[1,2],[3,4]]), [[1,2],[3,4]], -3",
         "mathjs": "{\"k\":\"SparseMatrix\",\"v\":[]}",
-        "native": "RangeError: number of picks must be a positive integer"
-      }
-    },
-    {
-      "fn": "pickRandom",
-      "sig": "Matrix,Matrix",
-      "cls": "native-throws-other",
-      "verdict": "native-stricter",
-      "note": "weights length mismatch",
-      "sample": {
-        "args": "sparse([[1,2],[3,4]]), sparse([[1,2],[3,4]])",
-        "mathjs": "{\"k\":\"number\",\"v\":4}",
-        "native": "RangeError: weights must have the same length as the array"
+        "native": "RangeError: number of picks must be a non-negative integer"
       }
     },
     {
@@ -3023,7 +2605,7 @@
       "sample": {
         "args": "sparse([[1,2],[3,4]]), sparse([[1,2],[3,4]]), -3",
         "mathjs": "{\"k\":\"SparseMatrix\",\"v\":[]}",
-        "native": "RangeError: number of picks must be a positive integer"
+        "native": "RangeError: number of picks must be a non-negative integer"
       }
     },
     {
@@ -3035,7 +2617,7 @@
       "sample": {
         "args": "sparse([[1,2],[3,4]]), -3",
         "mathjs": "{\"k\":\"SparseMatrix\",\"v\":[]}",
-        "native": "RangeError: number of picks must be a positive integer"
+        "native": "RangeError: number of picks must be a non-negative integer"
       }
     },
     {
@@ -3047,7 +2629,7 @@
       "sample": {
         "args": "sparse([[1,2],[3,4]]), -3, [[1,2],[3,4]]",
         "mathjs": "{\"k\":\"SparseMatrix\",\"v\":[]}",
-        "native": "RangeError: number of picks must be a positive integer"
+        "native": "RangeError: number of picks must be a non-negative integer"
       }
     },
     {
@@ -3059,7 +2641,7 @@
       "sample": {
         "args": "sparse([[1,2],[3,4]]), -3, sparse([[1,2],[3,4]])",
         "mathjs": "{\"k\":\"SparseMatrix\",\"v\":[]}",
-        "native": "RangeError: number of picks must be a positive integer"
+        "native": "RangeError: number of picks must be a non-negative integer"
       }
     },
     {
@@ -3324,7 +2906,7 @@
       "note": "a negative bound or count; mathjs returns, native rejects the out-of-domain argument",
       "sample": {
         "args": "-3",
-        "mathjs": "{\"k\":\"number\",\"v\":-2.493337846}",
+        "mathjs": "{\"k\":\"number\",\"v\":-1.899158436}",
         "native": "RangeError: max must be non-negative"
       }
     },
@@ -3384,7 +2966,7 @@
       "note": "a negative bound or count; mathjs returns, native rejects the out-of-domain argument",
       "sample": {
         "args": "-3n",
-        "mathjs": "{\"k\":\"bigint\",\"v\":\"-2\"}",
+        "mathjs": "{\"k\":\"bigint\",\"v\":\"-3\"}",
         "native": "RangeError: max must be a positive integer"
       }
     },
@@ -3454,56 +3036,6 @@
         "args": "frac(2)",
         "mathjs": "{\"k\":\"Fraction\",\"v\":2}",
         "native": "{\"k\":\"number\",\"v\":2}"
-      }
-    },
-    {
-      "fn": "resolve",
-      "sig": "Matrix",
-      "cls": "both-throw",
-      "sample": {
-        "args": "dense([1,2])",
-        "mathjs": "TypeError: Unexpected type of argument in function resolve (expected: Array or Matrix or Node or string, actual: number, index: 0)",
-        "native": "TypeError: Unexpected type of argument in function resolve (expected: Array or Matrix or Node or string, actual: number, index: 0)"
-      }
-    },
-    {
-      "fn": "resolve",
-      "sig": "Matrix,Map",
-      "cls": "both-throw",
-      "sample": {
-        "args": "dense([1,2]), Map{a:2}",
-        "mathjs": "TypeError: Unexpected type of argument in function resolve (expected: Array or Matrix or Node or string, actual: number, index: 0)",
-        "native": "TypeError: Unexpected type of argument in function resolve (expected: Array or Matrix or Node or string, actual: number, index: 0)"
-      }
-    },
-    {
-      "fn": "resolve",
-      "sig": "Matrix,Object",
-      "cls": "both-throw",
-      "sample": {
-        "args": "dense([1,2]), {a:2}",
-        "mathjs": "TypeError: Unexpected type of argument in function resolve (expected: Array or Matrix or Node or string, actual: number, index: 0)",
-        "native": "TypeError: Unexpected type of argument in function resolve (expected: Array or Matrix or Node or string, actual: number, index: 0)"
-      }
-    },
-    {
-      "fn": "resolve",
-      "sig": "Matrix,null",
-      "cls": "both-throw",
-      "sample": {
-        "args": "dense([1,2]), null",
-        "mathjs": "TypeError: Unexpected type of argument in function resolve (expected: Array or Matrix or Node or string, actual: number, index: 0)",
-        "native": "TypeError: Unexpected type of argument in function resolve (expected: Array or Matrix or Node or string, actual: number, index: 0)"
-      }
-    },
-    {
-      "fn": "resolve",
-      "sig": "Matrix,undefined",
-      "cls": "both-throw",
-      "sample": {
-        "args": "dense([1,2]), undefined",
-        "mathjs": "TypeError: Unexpected type of argument in function resolve (expected: Array or Matrix or Node or string, actual: number, index: 0)",
-        "native": "TypeError: Unexpected type of argument in function resolve (expected: Array or Matrix or Node or string, actual: number, index: 0)"
       }
     },
     {
@@ -3597,36 +3129,6 @@
       }
     },
     {
-      "fn": "rotate",
-      "sig": "Array,Unit,Array",
-      "cls": "both-throw",
-      "sample": {
-        "args": "[1,2], unit(2 m), [1,2]",
-        "mathjs": "RangeError: Vector must be of dimensions 1x3",
-        "native": "RangeError: Vector must be of dimensions 1x3"
-      }
-    },
-    {
-      "fn": "rotate",
-      "sig": "Array,Unit,Matrix",
-      "cls": "both-throw",
-      "sample": {
-        "args": "[1,2], unit(2 m), dense([1,2])",
-        "mathjs": "RangeError: Vector must be of dimensions 1x3",
-        "native": "RangeError: Vector must be of dimensions 1x3"
-      }
-    },
-    {
-      "fn": "rotate",
-      "sig": "Matrix,Unit,Array",
-      "cls": "both-throw",
-      "sample": {
-        "args": "dense([1,2]), unit(2 m), [1,2]",
-        "mathjs": "RangeError: Vector must be of dimensions 1x3",
-        "native": "RangeError: Vector must be of dimensions 1x3"
-      }
-    },
-    {
       "fn": "round",
       "sig": "BigNumber,DenseMatrix",
       "cls": "kind-differs",
@@ -3696,36 +3198,6 @@
         "args": "frac(2), sparse([[1,0],[0,2]])",
         "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Fraction\",\"v\":2},{\"k\":\"Fraction\",\"v\":2}]},{\"k\":\"Array\",\"v\":[{\"k\":\"Fraction\",\"v\":2},{\"k\":\"Fraction\",\"v\":2}]}]}",
         "native": "{\"k\":\"SparseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Fraction\",\"v\":2},{\"k\":\"Fraction\",\"v\":2}]},{\"k\":\"Array\",\"v\":[{\"k\":\"Fraction\",\"v\":2},{\"k\":\"Fraction\",\"v\":2}]}]}"
-      }
-    },
-    {
-      "fn": "round",
-      "sig": "Matrix,BigNumber,Unit",
-      "cls": "both-throw",
-      "sample": {
-        "args": "dense([1,2]), bn(2), unit(2 m)",
-        "mathjs": "TypeError: Too many arguments in function round (expected: 2, actual: 3)",
-        "native": "TypeError: Too many arguments in function round (expected: 2, actual: 3)"
-      }
-    },
-    {
-      "fn": "round",
-      "sig": "Matrix,Unit",
-      "cls": "both-throw",
-      "sample": {
-        "args": "dense([1,2]), unit(2 m)",
-        "mathjs": "TypeError: Too many arguments in function round (expected: 2, actual: 3)",
-        "native": "TypeError: Too many arguments in function round (expected: 2, actual: 3)"
-      }
-    },
-    {
-      "fn": "round",
-      "sig": "Matrix,number,Unit",
-      "cls": "both-throw",
-      "sample": {
-        "args": "dense([1,2]), 2, unit(2 m)",
-        "mathjs": "TypeError: Too many arguments in function round (expected: 2, actual: 3)",
-        "native": "TypeError: Too many arguments in function round (expected: 2, actual: 3)"
       }
     },
     {
@@ -3826,26 +3298,6 @@
     },
     {
       "fn": "solveODE",
-      "sig": "function,Array,Unit",
-      "cls": "both-throw",
-      "sample": {
-        "args": "x=>add(x,1), [1,2], unit(2 m)",
-        "mathjs": "TypeError: Unexpected type of argument in function addScalar (expected: Unit, actual: number, index: 1)",
-        "native": "TypeError: Too few arguments in function add (expected: any, index: 2)"
-      }
-    },
-    {
-      "fn": "solveODE",
-      "sig": "function,Array,Unit,Object",
-      "cls": "both-throw",
-      "sample": {
-        "args": "x=>add(x,1), [1,2], unit(2 m), {a:2}",
-        "mathjs": "TypeError: Unexpected type of argument in function addScalar (expected: Unit, actual: number, index: 1)",
-        "native": "TypeError: Too few arguments in function add (expected: any, index: 2)"
-      }
-    },
-    {
-      "fn": "solveODE",
       "sig": "function,Array,number",
       "cls": "mathjs-throws-native-returns",
       "sample": {
@@ -3902,26 +3354,6 @@
         "args": "x=>add(x,1), dense([1,2]), dense([1,2]), {a:2}",
         "mathjs": "TypeError: Unexpected type of argument in function map (expected: Array or Matrix, actual: number, index: 0)",
         "native": "{\"k\":\"Object\",\"v\":[[\"t\",{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":1.007905694},{\"k\":\"number\",\"v\":1.047434165},{\"k\":\"number\",\"v\":1.245076..."
-      }
-    },
-    {
-      "fn": "solveODE",
-      "sig": "function,Matrix,Unit",
-      "cls": "both-throw",
-      "sample": {
-        "args": "x=>add(x,1), dense([1,2]), unit(2 m)",
-        "mathjs": "TypeError: Unexpected type of argument in function addScalar (expected: Unit, actual: number, index: 1)",
-        "native": "TypeError: Too few arguments in function add (expected: any, index: 2)"
-      }
-    },
-    {
-      "fn": "solveODE",
-      "sig": "function,Matrix,Unit,Object",
-      "cls": "both-throw",
-      "sample": {
-        "args": "x=>add(x,1), dense([1,2]), unit(2 m), {a:2}",
-        "mathjs": "TypeError: Unexpected type of argument in function addScalar (expected: Unit, actual: number, index: 1)",
-        "native": "TypeError: Too few arguments in function add (expected: any, index: 2)"
       }
     },
     {
@@ -4080,66 +3512,6 @@
         "args": "dense([-1,0.5,3]), 0.5",
         "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"undefined\"},{\"k\":\"undefined\"},{\"k\":\"undefined\"}]}",
         "native": "TypeError: Integer number expected for dimension"
-      }
-    },
-    {
-      "fn": "to",
-      "sig": "Array,Array",
-      "cls": "both-throw",
-      "sample": {
-        "args": "[1,2], [1,2]",
-        "mathjs": "TypeError: Unexpected type of argument in function to (expected: Array or DenseMatrix or Matrix, actual: number, index: 1)",
-        "native": "TypeError: Unexpected type of argument in function to (expected: string or Array or Matrix, actual: number, index: 1)"
-      }
-    },
-    {
-      "fn": "to",
-      "sig": "Array,DenseMatrix",
-      "cls": "both-throw",
-      "sample": {
-        "args": "[1,2], dense([1,2])",
-        "mathjs": "TypeError: Unexpected type of argument in function to (expected: Array or DenseMatrix or Matrix, actual: number, index: 1)",
-        "native": "TypeError: Unexpected type of argument in function to (expected: string or Array or Matrix, actual: number, index: 1)"
-      }
-    },
-    {
-      "fn": "to",
-      "sig": "DenseMatrix,Array",
-      "cls": "both-throw",
-      "sample": {
-        "args": "dense([1,2]), [1,2]",
-        "mathjs": "TypeError: Unexpected type of argument in function to (expected: Array or DenseMatrix or Matrix, actual: number, index: 1)",
-        "native": "TypeError: Unexpected type of argument in function to (expected: string or Array or Matrix, actual: number, index: 1)"
-      }
-    },
-    {
-      "fn": "to",
-      "sig": "DenseMatrix,DenseMatrix",
-      "cls": "both-throw",
-      "sample": {
-        "args": "dense([1,2]), dense([1,2])",
-        "mathjs": "TypeError: Unexpected type of argument in function to (expected: Array or DenseMatrix or Matrix, actual: number, index: 1)",
-        "native": "TypeError: Unexpected type of argument in function to (expected: string or Array or Matrix, actual: number, index: 1)"
-      }
-    },
-    {
-      "fn": "to",
-      "sig": "any,Array",
-      "cls": "both-throw",
-      "sample": {
-        "args": "2, [1,2]",
-        "mathjs": "TypeError: Unexpected type of argument in function to (expected: Array or DenseMatrix or Matrix, actual: number, index: 1)",
-        "native": "TypeError: Unexpected type of argument in function to (expected: string or Array or Matrix, actual: number, index: 1)"
-      }
-    },
-    {
-      "fn": "to",
-      "sig": "any,DenseMatrix",
-      "cls": "both-throw",
-      "sample": {
-        "args": "2, dense([1,2])",
-        "mathjs": "TypeError: Unexpected type of argument in function to (expected: Array or DenseMatrix or Matrix, actual: number, index: 1)",
-        "native": "TypeError: Unexpected type of argument in function to (expected: string or Array or Matrix, actual: number, index: 1)"
       }
     },
     {
