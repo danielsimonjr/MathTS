@@ -257,8 +257,50 @@ interface SurfaceEntry {
   readonly surface: string;
   readonly side: 'prototype' | 'static';
   readonly name: string;
-  readonly status: 'missing' | 'by-design';
+  readonly status: 'missing' | 'by-design' | 'alias';
   readonly ref?: string;
+}
+
+/**
+ * Class members that native offers under another name or in another form (#1860). Parity is
+ * capability: the entry is `alias` while its target exists natively, a member of the native
+ * instance (`member`) or a native export (`export`); without its target it counts as missing.
+ */
+const MEMBER_ALIAS: Readonly<
+  Record<string, { readonly member?: string; readonly export?: string; readonly ref: string }>
+> = {
+  'Fraction.prototype.s': {
+    member: 'sign',
+    ref: 'sign(): the number -1, 0 or 1 (fraction.js s is the bigint -1n or 1n) (#1860)',
+  },
+  'Fraction.prototype.n': {
+    member: 'numerator',
+    ref: 'numerator: the signed bigint numerator; abs().numerator is fraction.js n (#1860)',
+  },
+  'Fraction.prototype.d': { member: 'denominator', ref: 'denominator: the bigint (#1860)' },
+  'Fraction.prototype.gt': { member: 'greaterThan', ref: 'greaterThan (#1860)' },
+  'Fraction.prototype.gte': { member: 'greaterThanOrEqual', ref: 'greaterThanOrEqual (#1860)' },
+  'Fraction.prototype.lt': { member: 'lessThan', ref: 'lessThan (#1860)' },
+  'Fraction.prototype.lte': { member: 'lessThanOrEqual', ref: 'lessThanOrEqual (#1860)' },
+  'Fraction.prototype.lcm': {
+    export: 'lcm',
+    ref: 'lcm(a, b) of functions takes Fractions: lcm(a, c) / gcd(b, d) (#1860)',
+  },
+};
+
+function memberEntry(
+  surface: string,
+  side: 'prototype' | 'static',
+  name: string,
+  mine: ReadonlySet<string>,
+  fallback: SurfaceEntry
+): SurfaceEntry {
+  const alias = MEMBER_ALIAS[`${surface}.${side}.${name}`];
+  if (alias === undefined) return fallback;
+  const found =
+    (alias.member !== undefined && mine.has(alias.member)) ||
+    (alias.export !== undefined && native[alias.export] !== undefined);
+  return found ? { surface, side, name, status: 'alias', ref: alias.ref } : fallback;
 }
 
 function surfaceGaps(): { entries: SurfaceEntry[]; extra: Record<string, number> } {
@@ -270,13 +312,29 @@ function surfaceGaps(): { entries: SurfaceEntry[]; extra: Record<string, number>
     const theirs = protoNames(s.instance(oracle));
     for (const n of [...theirs].sort()) {
       if (!mine.has(n))
-        entries.push({ surface: s.surface, side: 'prototype', name: n, status, ref: s.ref });
+        entries.push(
+          memberEntry(s.surface, 'prototype', n, mine, {
+            surface: s.surface,
+            side: 'prototype',
+            name: n,
+            status,
+            ref: s.ref,
+          })
+        );
     }
     const mineStatic = staticNames(native[s.nativeClass]);
     const theirStatic = staticNames(oracle[s.surface] ?? oracleExports[s.surface]);
     for (const n of [...theirStatic].sort()) {
       if (!mineStatic.has(n))
-        entries.push({ surface: s.surface, side: 'static', name: n, status, ref: s.ref });
+        entries.push(
+          memberEntry(s.surface, 'static', n, mineStatic, {
+            surface: s.surface,
+            side: 'static',
+            name: n,
+            status,
+            ref: s.ref,
+          })
+        );
     }
     extra[s.surface] = [...mine].filter((n) => !theirs.has(n)).length;
   }

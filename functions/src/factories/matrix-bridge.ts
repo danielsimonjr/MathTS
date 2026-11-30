@@ -181,7 +181,7 @@ export class BridgeDenseMatrix {
   _size: number[];
   _datatype: string | undefined;
 
-  constructor(data?: number[][] | { data: number[][]; size: number[] }) {
+  constructor(data?: number[][] | { data: number[][]; size: number[]; datatype?: string }) {
     if (!data) {
       // An empty dense matrix has one axis of length 0, as in mathjs.
       this._data = [];
@@ -203,6 +203,8 @@ export class BridgeDenseMatrix {
     } else {
       this._data = data.data;
       this._size = data.size;
+      // A storage object may declare the datatype, as the mathjs constructor reads it.
+      if (typeof data.datatype === 'string') this._datatype = data.datatype;
     }
   }
 
@@ -242,8 +244,39 @@ export class BridgeDenseMatrix {
     return copyAxes(this._data, this._size.length) as number[][] | number[];
   }
 
-  toJSON(): JsonTagged<string, { data: number[][]; size: number[] }> {
-    return jsonTagged('DenseMatrix', { data: this._data, size: this._size });
+  /**
+   * The JSON form, as mathjs writes it: `{ data, size }` under the type key, and `datatype`
+   * when the matrix declares one.
+   */
+  toJSON(): JsonTagged<string, { data: number[][]; size: number[]; datatype?: string }> {
+    return this._datatype === undefined
+      ? jsonTagged('DenseMatrix', { data: this._data, size: this._size })
+      : jsonTagged('DenseMatrix', {
+          data: this._data,
+          size: this._size,
+          datatype: this._datatype,
+        });
+  }
+
+  /**
+   * The columns of a 2-D matrix, each an n x 1 matrix with the datatype of this one (mathjs
+   * `DenseMatrix.columns`). The row count is the getter `rows`, so mathjs `rows()` has no
+   * method of that name here; `row(matrix, i)` gives one row.
+   * @throws TypeError when the matrix is not 2-D
+   */
+  columns(): BridgeDenseMatrix[] {
+    if (this._size.length !== 2) {
+      throw new TypeError('Columns can only be returned for a 2D matrix.');
+    }
+    const [rows, cols] = this._size;
+    const result: BridgeDenseMatrix[] = [];
+    for (let j = 0; j < cols; j++) {
+      const data = this._data.map((row) => [row[j]]);
+      const m = new BridgeDenseMatrix({ data, size: [rows, 1] });
+      m._datatype = this._datatype;
+      result.push(m);
+    }
+    return result;
   }
 
   format(options?: unknown): string {
@@ -1610,14 +1643,24 @@ export class BridgeSparseMatrix {
 
   toJSON(): JsonTagged<
     string,
-    { values: unknown[] | null; index: number[]; ptr: number[]; size: number[] }
+    {
+      values: unknown[] | null;
+      index: number[];
+      ptr: number[];
+      size: number[];
+      datatype?: string;
+    }
   > {
-    return jsonTagged('SparseMatrix', {
+    const fields = {
       values: this._values,
       index: this._index,
       ptr: this._ptr,
       size: this._size,
-    });
+    };
+    // mathjs writes the datatype too; it is left out when the matrix declares none.
+    return this._datatype === undefined
+      ? jsonTagged('SparseMatrix', fields)
+      : jsonTagged('SparseMatrix', { ...fields, datatype: this._datatype });
   }
 
   format(options?: unknown): string {
