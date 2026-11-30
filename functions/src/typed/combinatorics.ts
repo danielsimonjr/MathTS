@@ -32,6 +32,7 @@ import {
   integerDigitsBigInt,
   integerOfFraction,
   jacobiBigInt,
+  lazyExactNumbers,
   lucasBigInt,
   moebiusMuBigInt,
   nextPrimeBigInt,
@@ -47,8 +48,6 @@ import {
 const DOUBLE_FACTORIAL_MAX_FINITE = 300;
 /** Largest n with a finite !n as a double (171 overflows). */
 const SUBFACTORIAL_MAX_FINITE = 170;
-/** Largest n with a finite Lucas number L(n) as a double (L(1475) overflows). */
-const LUCAS_MAX_FINITE = 1474;
 /** Smallest n with p(n) above the largest double. */
 const PARTITIONS_FIRST_INFINITE = 79446;
 /** Above this n, harmonicNumber uses the asymptotic series. */
@@ -101,41 +100,15 @@ function exactIntegerPair(
 }
 
 // =============================================================================
-// fibonacci - Fibonacci Number (Fast Doubling)
+// fibonacci - Fibonacci Number
 // =============================================================================
 
-/** Fast doubling: returns [F(n), F(n+1)] for n >= 0 (n=0 → [0, 1]). */
-function fibPair(n: number): [number, number] {
-  let a = 0;
-  let b = 1;
-  let bits = 0;
-  let temp = n;
-  while (temp > 0) {
-    bits++;
-    temp >>>= 1;
-  }
-  for (let i = bits - 1; i >= 0; i--) {
-    const c = a * (2 * b - a);
-    const d = a * a + b * b;
-    if ((n >>> i) & 1) {
-      a = d;
-      b = c + d;
-    } else {
-      a = c;
-      b = d;
-    }
-  }
-  return [a, b];
-}
-
 /**
- * Compute the nth Fibonacci number using the fast doubling method.
+ * Compute the nth Fibonacci number.
  *
- * Fast doubling uses the identities:
- *   F(2k) = F(k) * [2*F(k+1) - F(k)]
- *   F(2k+1) = F(k)^2 + F(k+1)^2
- *
- * Time complexity: O(log n)
+ * A number argument gives the correctly rounded double of the exact F(n) (a table of the exact
+ * values, built once on bigints up to F(1476), the last finite one; Infinity beyond). A bigint
+ * gives the exact bigint by fast doubling (`fibonacciBigInt`).
  *
  * @param n - Non-negative integer index
  * @returns The nth Fibonacci number
@@ -150,10 +123,11 @@ const fibonacciNumber = (n: number): number => {
   if (n < 0 || !Number.isInteger(n)) {
     throw new Error('fibonacci requires a non-negative integer');
   }
-  if (n === 0) return 0;
-  if (n === 1) return 1;
-  return fibPair(n)[0];
+  return fibonacciNumbers(n);
 };
+
+/** F(n) as the correctly rounded double of the exact integer, Infinity from F(1477) on (#1872). */
+const fibonacciNumbers = lazyExactNumbers([0n, 1n], (i, a) => a[i - 1] + a[i - 2]);
 
 export const fibonacci = mathTyped('fibonacci', {
   number: fibonacciNumber,
@@ -172,14 +146,10 @@ export const fibonacci = mathTyped('fibonacci', {
 // =============================================================================
 
 /**
- * Compute the nth Lucas number.
+ * Compute the nth Lucas number (L(0) = 2, L(1) = 1, L(n) = L(n − 1) + L(n − 2)).
  *
- * Lucas numbers follow the same recurrence as Fibonacci but with
- * L(0) = 2, L(1) = 1. Related to Fibonacci by L(n) = F(n-1) + F(n+1).
- *
- * Uses the fast doubling identities:
- *   L(2k) = L(k)^2 - 2*(-1)^k
- *   L(2k+1) = L(k)*L(k+1) - (-1)^k * ... (via Fibonacci relation)
+ * A number argument gives the correctly rounded double of the exact L(n) (a table of the exact
+ * values up to L(1474), the last finite one; Infinity beyond). A bigint gives the exact bigint.
  *
  * @param n - Non-negative integer index
  * @returns The nth Lucas number
@@ -193,12 +163,11 @@ const lucasNumber = (n: number): number => {
   if (n < 0 || !Number.isInteger(n)) {
     throw new Error('lucas requires a non-negative integer');
   }
-  if (n === 0) return 2;
-  if (n === 1) return 1;
-
-  const [fn, fn1] = fibPair(n);
-  return 2 * fn1 - fn;
+  return lucasNumbers(n);
 };
+
+/** L(n) as the correctly rounded double of the exact integer, Infinity from L(1475) on (#1872). */
+const lucasNumbers = lazyExactNumbers([2n, 1n], (i, a) => a[i - 1] + a[i - 2]);
 
 export const lucas = mathTyped('lucas', {
   number: lucasNumber,
@@ -240,13 +209,11 @@ const doubleFactorialNumber = (n: number): number => {
   }
   if (n <= 0) return 1;
   if (n > DOUBLE_FACTORIAL_MAX_FINITE) return Infinity;
-
-  let result = 1;
-  for (let k = n; k >= 2; k -= 2) {
-    result *= k;
-  }
-  return result;
+  return doubleFactorialNumbers(n);
 };
+
+/** n!! as the correctly rounded double of the exact integer, Infinity from 301!! on (#1872). */
+const doubleFactorialNumbers = lazyExactNumbers([1n, 1n], (i, a) => BigInt(i) * a[i - 2]);
 
 export const doubleFactorial = mathTyped('doubleFactorial', {
   number: doubleFactorialNumber,
@@ -406,22 +373,18 @@ const subfactorialNumber = (n: number): number => {
   if (n < 0 || !Number.isInteger(n)) {
     throw new Error('subfactorial requires a non-negative integer');
   }
-  if (n === 0) return 1;
-  if (n === 1) return 0;
   if (n > SUBFACTORIAL_MAX_FINITE) return Infinity;
-
-  // Use recurrence: !n = (n-1) * (!(n-1) + !(n-2))
-  let prev2 = 1; // !(0)
-  let prev1 = 0; // !(1)
-
-  for (let k = 2; k <= n; k++) {
-    const current = (k - 1) * (prev1 + prev2);
-    prev2 = prev1;
-    prev1 = current;
-  }
-
-  return prev1;
+  return subfactorialNumbers(n);
 };
+
+/**
+ * !n as the correctly rounded double of the exact integer, by !n = (n − 1)(!(n − 1) + !(n − 2)) on
+ * bigints; Infinity from !171 on (#1872).
+ */
+const subfactorialNumbers = lazyExactNumbers(
+  [1n, 0n],
+  (i, a) => BigInt(i - 1) * (a[i - 1] + a[i - 2])
+);
 
 export const subfactorial = mathTyped('subfactorial', {
   number: subfactorialNumber,
@@ -1055,11 +1018,8 @@ function _modInverse(a: number, m: number): number {
 /**
  * Compute the nth Lucas number L(n).
  *
- * This is a standalone implementation using iterative computation.
- * L(0) = 2, L(1) = 1, L(n) = L(n-1) + L(n-2).
- *
- * Note: the `lucas` export above uses a Fibonacci-based approach.
- * This provides a direct iterative alternative.
+ * L(0) = 2, L(1) = 1, L(n) = L(n-1) + L(n-2): the same values as `lucas` (the correctly rounded
+ * double of the exact integer for a number argument).
  *
  * @param n - Non-negative integer
  * @returns L(n); `Infinity` for `n > 1474`
@@ -1073,15 +1033,8 @@ const lucasLNumber = (n: number): number => {
   if (n < 0 || !Number.isInteger(n)) {
     throw new Error('lucasL requires a non-negative integer');
   }
-  if (n === 0) return 2;
-  if (n === 1) return 1;
-  if (n > LUCAS_MAX_FINITE) return Infinity;
-  let a = 2;
-  let b = 1;
-  for (let i = 2; i <= n; i++) {
-    [a, b] = [b, a + b];
-  }
-  return b;
+  // The correctly rounded double of the exact L(n), as `lucas` (#1872).
+  return lucasNumbers(n);
 };
 
 export const lucasL = mathTyped('lucasL', {
@@ -1121,15 +1074,11 @@ const partitionsNumber = (n: number): number => {
     throw new Error('partitions requires a non-negative integer');
   }
   if (n >= PARTITIONS_FIRST_INFINITE) return Infinity;
-  // dp[i] = number of partitions of i
-  const dp = new Array(n + 1).fill(0);
-  dp[0] = 1;
-  for (let k = 1; k <= n; k++) {
-    for (let i = k; i <= n; i++) {
-      dp[i] += dp[i - k];
-    }
-  }
-  return dp[n];
+  // The exact p(n) (Euler's pentagonal recurrence on bigints, O(n^1.5) additions), converted once:
+  // the correctly rounded double, exact up to 2^53 (#1872: the O(n^2) double DP accumulated
+  // roundings, partitions(400) was 6727090051741039000, p(400) = 6727090051741041926). It is also
+  // faster than that DP (10^4: 50 ms instead of 90 ms).
+  return Number(partitionsBigInt(BigInt(n)));
 };
 
 export const partitions = mathTyped('partitions', {

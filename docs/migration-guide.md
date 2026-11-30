@@ -233,6 +233,18 @@ add(BigNumber.parse('0.1'), BigNumber.parse('0.2')); // BigNumber('0.3')
 add(1n, 2n); // 3n  (bigint)
 ```
 
+### Result types of mixed exact and number arguments (#1861, #1872)
+
+The counting functions follow one rule when exact and number arguments meet: a `number` argument
+makes the result a number (the correctly rounded value of the exact integer); a bigint with a
+Fraction gives a Fraction; a BigNumber gives a BigNumber; a Fraction with a BigNumber throws
+`Cannot implicitly convert a Fraction to BigNumber or vice versa`. `combinations` and
+`composition` follow it (`composition(5n, 2)` is the number `10`). Exceptions, kept for mathjs
+15.3.0 parity of the compat re-exports: `stirlingS2` of a bigint and a number or a BigNumber is a bigint. The
+arithmetic functions (`add`, `pow`, `divide`, …) keep the conversion table of the typed dispatch
+(a Fraction with a number is a Fraction, as in mathjs); see the #1872 report for the cases that
+still differ from the rule.
+
 ### Float64Array overloads (synchronous)
 
 ```ts

@@ -21,7 +21,6 @@ import { logSinPiForReflection } from '../probability/log-sin-pi.js';
 import { mathTyped, Complex } from '@danielsimonjr/mathts-core';
 import type { BigNumber, Fraction } from '@danielsimonjr/mathts-core';
 import { factoryScope } from '../factories/scope.js';
-import { bigintToNumber } from '@danielsimonjr/mathts-core/internal';
 import { gammaG, gammaP } from '../plain/number/index.js';
 import { elementwiseUnaryDispatch } from '../wasm/elementwise/wasm-bridge.js';
 import { f64Unary } from './f64-kernels.js';
@@ -84,6 +83,9 @@ import {
   airyBiScalar,
   ellipticKScalar,
   ellipticECompleteScalar,
+  LGAMMA_KERNEL_DEPS,
+  gammaStirlingDD,
+  lgammaScalar,
 } from '../wasm/special/scalars.js';
 import {
   WASM_SPECIAL_THRESHOLD,
@@ -683,12 +685,35 @@ function lgammaComplex(z: Complex): Complex {
   return halfLog2Pi.add(term).sub(t).add(x.log());
 }
 
+/**
+ * ln Γ(n) of a bigint: +Infinity at a pole (n ≤ 0); otherwise n = h + l exactly as a
+ * double-double (h the nearest double, l the remainder) and Stirling's series at that argument,
+ * so the result is within an ulp also where n is not a double. Above about 2.55e305 ln Γ(n)
+ * overflows to +Infinity.
+ */
+function lgammaOfBigint(n: bigint): number {
+  if (n <= 0n) return Infinity;
+  const h = Number(n);
+  if (h < 12) return lgammaScalar(h);
+  if (h === Infinity) return Infinity;
+  const l = Number(n - BigInt(h));
+  const out = [0, 0];
+  gammaStirlingDD(h, l, out);
+  return out[0] + out[1];
+}
+
+/**
+ * ln|Γ(x)|. A number is within one ulp (`lgammaScalar`: double-double arithmetic, rounded once;
+ * #1872: the Lanczos approximation of before was 5 ulps off at 0.5 and lost the relative accuracy
+ * of the small values next to 1 and 2). A bigint is read exactly, also beyond 2^53 (#1872:
+ * `lgamma(2n ** 60n)` threw from the safe-integer guard).
+ */
 export const lgamma = mathTyped('lgamma', {
-  number: _lgamma,
-  bigint: (n: bigint): number => _lgamma(bigintToNumber(n)),
+  number: lgammaScalar,
+  bigint: lgammaOfBigint,
   // ln|Γ(x)| of a rational is irrational (except at 1 and 2), so a Fraction gives the number of
   // its value, as the number row does. Before, the Fraction went to the Complex row (#1860).
-  Fraction: (x: Fraction): number => _lgamma(x.valueOf()),
+  Fraction: (x: Fraction): number => lgammaScalar(x.valueOf()),
   // A BigNumber gives ln|Γ(x)| at the precision: the BigNumber Γ, then its logarithm, so the error
   // is at most a unit in the last place of the precision in absolute terms. A pole (0, -1, ...)
   // gives +Infinity, as for a number (SciPy gammaln). Before, a BigNumber went to the Complex row
@@ -700,7 +725,7 @@ export const lgamma = mathTyped('lgamma', {
     if (x.length >= WASM_SPECIAL_THRESHOLD) {
       return lgammaDispatch(x);
     }
-    return f64Unary(x, _lgamma);
+    return f64Unary(x, lgammaScalar);
   },
 });
 
@@ -1469,7 +1494,7 @@ export const ellipticPi = mathTyped('ellipticPi', {
 registerWorkerKernels({
   erfc: [0, 0, () => kernelSource([erfcSelfContained, erfcScalar], '(x) => erfcScalar(x)')],
   erfi: [0, 0, () => kernelSource([erfiScalar], '(x) => erfiScalar(x)')],
-  lgamma: [0, 0, () => kernelSource([sinPiScalar, _lgamma], '(x) => _lgamma(x)')],
+  lgamma: [0, 0, () => kernelSource(LGAMMA_KERNEL_DEPS, '(x) => lgammaScalar(x)')],
   beta: [
     1,
     1,

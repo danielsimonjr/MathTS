@@ -154,7 +154,10 @@ describe('#1860 binomial-type counts keep the exact type', () => {
     expect(stirlingS2(50n, 25n)).toBe(stirlingRef(50, 25));
     const r = stirlingS2(fraction(50), fraction(25)) as unknown;
     expect(isFraction(r) && r.equals(frac(stirlingRef(50, 25)))).toBe(true);
-    const mixed = stirlingS2(fraction(5), 3) as unknown;
+    // #1872, the mixed-argument rule: a number argument makes the result a number (before: the
+    // Fraction 25); a Fraction with a bigint stays exact.
+    expect(stirlingS2(fraction(5), 3)).toBe(25);
+    const mixed = stirlingS2(fraction(5), 3n) as unknown;
     expect(isFraction(mixed) && mixed.equals(frac(25n))).toBe(true);
     expect(() => stirlingS2(fraction(5, 2), 3n)).toThrow(TypeError);
   });

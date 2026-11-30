@@ -1,0 +1,9 @@
+### Fixed
+
+- **Complex composite inverses near their branch points (#1867):** `asec`, `acsc`, `asech` and `acsch` take the distance to the branch points from z, not from the rounded 1/z (`reciprocalUnitGap`, Hull–Fairgrieve–Tang on exact inputs), and `acoth`/`acot` use the identities Re acoth z = Re atanh z, Im acoth z = −½·atan2(2y, x² + y² − 1). Within 3 ulps of the exact composite on all quadrants, 5e-324…1.7e308 and a dense grid within 1e-12 of every branch point (measured maximum 2.49 ulps); `asec(0.9999999999999999 + 1e-20i)` had a real part 30% off. Real Complex arguments of `acot` keep [0, π] (compat shares the method with mathjs).
+- **`lgamma` within one ulp (#1872):** ln|Γ| in double-double arithmetic (Stirling after an exact shift, Taylor series at 1 and 2, reflection with sin πx in double-double), rounded once; measured 0.500 ulp on positive and 0.503 on negative arguments (`lgamma(0.5)` was 5 ulps off). `lgamma(2n ** 60n)` is computed instead of throwing. The AssemblyScript `lgamma_f64` kernel is a port of the same algorithm and returns the same bits.
+- **Counting functions on numbers are correctly rounded (#1872):** `partitions`, `fibonacci`, `lucas`, `lucasL`, `subfactorial`, `doubleFactorial`, `bellNumbers`, `catalan`, `combinations`, `composition` and `stirlingS2` of numbers return the correctly rounded value of the exact integer (`partitions(400)` was 6727090051741039000, now 6727090051741041926; `combinations(56, 28)` was 7648690600760441). `stirlingS2` of bigints is bounded (10^6 table cells, a `RangeError` above), and `stirlingS2(n, n)` is 1 at every size.
+
+### Changed
+
+- **Mixed arguments of `composition` and `stirlingS2` (#1872):** a number argument gives a number (`composition(5n, 2)` was a BigNumber), a Fraction with a BigNumber throws the "Cannot implicitly convert" error. `stirlingS2` of a bigint and a number stays a bigint, as in mathjs (compat re-exports it).

@@ -61,11 +61,510 @@ export function cosPiScalar(x: f64): f64 {
 }
 
 // =============================================================================
-// Log-gamma
+// Log-gamma and gamma in double-double arithmetic (#1872)
 // =============================================================================
+//
+// `lgammaScalar` (the public `lgamma`) and `gammaNonIntegerScalar` evaluate ln|Γ(x)| as an unevaluated sum hi + lo of two doubles
+// (double-double arithmetic: Dekker 1971, Knuth's two-sum), with an absolute error of about
+// 1e-20 + 1e-30·|ln Γ|, and round once at the end, so the result is within one ulp (measured:
+// see `functions/tests/special-gamma-accuracy-1872.test.ts`). The pieces:
+//
+// - ln x (`gammaLnDD`): x = m·2^k with m in [1/√2, √2), ln m = 2·atanh(s), s = (m − 1)/(m + 1),
+//   |s| ≤ 0.1716; s, s² and s²/3 as double-doubles, the remaining series s⁴/5 + … in double.
+// - ln Γ(z) for z ≥ 12 (`gammaStirlingDD`): Stirling's series
+//   ln Γ(z) = (z − ½)(ln z − 1) + (½ ln 2π − ½) + Σ_{k=1}^{10} B_2k / (2k(2k − 1) z^(2k−1)),
+//   the product and sums in double-double, the series (below 0.007) in double; the truncation
+//   error at z = 12 is below 2e-22.
+// - 0 < x < 12: ln Γ(x) = ln Γ(x + n) − ln(x(x + 1)…(x + n − 1)), the product exact as a
+//   double-double; near the zeros at 1 and 2 (|x − 1| ≤ 0.1, |x − 2| ≤ 0.1) the Taylor series
+//   ln Γ(1 + ε) = −γε + Σ_{k≥2} (−1)^k ζ(k) ε^k / k and ln Γ(2 + ε) = ln Γ(1 + ε) + ln(1 + ε),
+//   which keep the relative accuracy of the small result (ε = x − 1 or x − 2 is exact).
+// - x < 0: the same shift for x > −12 (exact factors x + i); for x ≤ −12 the reflection
+//   ln|Γ(x)| = ln π − ln|sin πx| − ln Γ(1 − x), with sin πx in double-double after the exact
+//   reduction of `sinPiScalar`.
+// - Γ(x) = ±exp(ln|Γ(x)|) with exp in double-double (`gammaExpDD`): k = round(L/ln 2),
+//   r = (L − k ln 2)/16, the Taylor series of e^r − 1, four squarings, 2^k.
+//
+// Constants: π, ln 2, ln π, ½ ln 2π, Euler's γ and ζ(k) were evaluated with Python's `decimal` at
+// 120 digits (π by Machin's formula, γ and ζ(k) by Euler–Maclaurin summation, ζ(2) checked
+// against π²/6) and split into a double and the double of the remainder. Every function below is
+// standalone (the serialization invariant above): constants are literals.
+
+/** The exact error of the rounded sum s = fl(a + b) (Knuth's two-sum). */
+export function gammaSumErr(a: f64, b: f64, s: f64): f64 {
+  const z = s - a;
+  return a - (s - z) + (b - z);
+}
+
+/** The exact error of the rounded product p = fl(a·b) (Dekker), for |a|, |b| ≤ 2^995. */
+export function gammaProdErr(a: f64, b: f64, p: f64): f64 {
+  let t = 134217729 * a;
+  const ah = t - (t - a);
+  const al = a - ah;
+  t = 134217729 * b;
+  const bh = t - (t - b);
+  const bl = b - bh;
+  return ah * bh - p + ah * bl + al * bh + al * bl;
+}
+
+/** x · 2^e for an integer e in about ±2200, by factors that are themselves finite doubles. */
+export function gammaScale2(x: f64, e: f64): f64 {
+  let v = x;
+  let k = e;
+  while (k > 1000) {
+    v *= 2 ** 1000;
+    k -= 1000;
+  }
+  while (k < -1000) {
+    v *= 2 ** -1000;
+    k += 1000;
+  }
+  return v * 2 ** k;
+}
+
+/** (ah + al)·(bh + bl) as a double-double into out[0], out[1] (|ah| ≤ 2^995). */
+export function gammaMulDD(ah: f64, al: f64, bh: f64, bl: f64, out: f64[]): void {
+  const p = ah * bh;
+  const e = gammaProdErr(ah, bh, p) + (ah * bl + al * bh);
+  const h = p + e;
+  out[0] = h;
+  out[1] = e - (h - p);
+}
+
+/** (ah + al) + (bh + bl) as a double-double into out[0], out[1]. */
+export function gammaAddDD(ah: f64, al: f64, bh: f64, bl: f64, out: f64[]): void {
+  const s = ah + bh;
+  const e = gammaSumErr(ah, bh, s) + (al + bl);
+  const h = s + e;
+  out[0] = h;
+  out[1] = e - (h - s);
+}
+
+/** (h + l)/c for a small integer c, as a double-double into out[0], out[1]. */
+export function gammaDivSmallDD(h: f64, l: f64, c: f64, out: f64[]): void {
+  const q = h / c;
+  const p = c * q;
+  // h − c·q exactly: h − p is exact (Sterbenz), and the product error is exact (Dekker).
+  const r = h - p - gammaProdErr(c, q, p) + l;
+  const lo = r / c;
+  const s = q + lo;
+  out[0] = s;
+  out[1] = lo - (s - q);
+}
 
 /**
- * Log-gamma function using Lanczos approximation (g=7, n=9).
+ * ln x for a positive finite double x, as a double-double into out[0], out[1], with an absolute
+ * error below 2e-20 (the double tail of the atanh series) plus 1e-32·|ln x|.
+ */
+export function gammaLnDD(x: f64, out: f64[]): void {
+  let k = Math.round(Math.log2(x));
+  let m = gammaScale2(x, -k);
+  if (m > 1.4142135623730951) {
+    m *= 0.5;
+    k += 1;
+  } else if (m < 0.7071067811865476) {
+    m *= 2;
+    k -= 1;
+  }
+  // s = (m − 1)/(m + 1): m − 1 is exact (Sterbenz), m + 1 is a two-sum, one correction step.
+  const num = m - 1;
+  const dh = m + 1;
+  const dl = gammaSumErr(m, 1, dh);
+  const sh = num / dh;
+  const p = sh * dh;
+  const sl = (num - p - gammaProdErr(sh, dh, p) - sh * dl) / dh;
+  // s² and s²/3 as double-doubles; s⁴/5 + s⁶/7 + … + s²⁶/27 in double (below 1.8e-4).
+  const s2h = sh * sh;
+  const s2l = gammaProdErr(sh, sh, s2h) + 2 * sh * sl;
+  gammaDivSmallDD(s2h, s2l, 3, out);
+  const th = out[0];
+  const tl = out[1];
+  const u = s2h;
+  const rest =
+    u *
+    u *
+    (1 / 5 +
+      u *
+        (1 / 7 +
+          u *
+            (1 / 9 +
+              u *
+                (1 / 11 +
+                  u *
+                    (1 / 13 +
+                      u *
+                        (1 / 15 +
+                          u *
+                            (1 / 17 +
+                              u *
+                                (1 / 19 +
+                                  u * (1 / 21 + u * (1 / 23 + u * (1 / 25 + u / 27)))))))))));
+  // T = s²/3 + rest; ln m = 2s + 2s·T.
+  const Th = th + rest;
+  const Tl = gammaSumErr(th, rest, Th) + tl;
+  gammaMulDD(sh, sl, Th, Tl, out);
+  gammaAddDD(2 * sh, 2 * sl, 2 * out[0], 2 * out[1], out);
+  const lmh = out[0];
+  const lml = out[1];
+  // + k·ln 2 (ln 2 = 0.6931471805599453 + 2.3190468138462996e-17).
+  const kh = k * 0.6931471805599453;
+  const kl = gammaProdErr(k, 0.6931471805599453, kh) + k * 2.3190468138462996e-17;
+  gammaAddDD(kh, kl, lmh, lml, out);
+}
+
+/**
+ * ln Γ(z) for z = zh + zl ≥ 12 by Stirling's series (see the section comment), as a double-double
+ * into out[0], out[1]. Overflows to +Infinity above about 2.55e305, as ln Γ does.
+ */
+export function gammaStirlingDD(zh: f64, zl: f64, out: f64[]): void {
+  gammaLnDD(zh, out);
+  // ln(zh + zl) = ln zh + zl/zh (the next term, (zl/zh)²/2, is below 2^-107), minus 1.
+  const l1h = out[0] - 1;
+  const l1l = gammaSumErr(out[0], -1, l1h) + out[1] + zl / zh;
+  // a = z − ½ as a double-double.
+  const ah = zh - 0.5;
+  const al = gammaSumErr(zh, -0.5, ah) + zl;
+  // (z − ½)(ln z − 1), with a power-of-two scale where Dekker's split would overflow.
+  const sc = ah > 2 ** 900 ? 2 ** -100 : 1;
+  gammaMulDD(ah * sc, al * sc, l1h, l1l, out);
+  const ph = out[0] / sc;
+  const pl = out[1] / sc;
+  if (ph === Infinity) {
+    // ln Γ(z) itself overflows (z above about 2.55e305).
+    out[1] = 0;
+    out[0] = Infinity;
+    return;
+  }
+  // 1/(12z) as a double-double (w = 1/z with one correction step, then /12); the rest of the
+  // series, below 1.7e-6, in double.
+  const w = 1 / zh;
+  // (Above 2^500 the whole series is below 2^-500 of the result: no correction, and no split.)
+  const wl = zh > 2 ** 500 ? 0 : (1 - zh * w - gammaProdErr(zh, w, zh * w)) / zh - (w * zl) / zh;
+  const w2 = w * w;
+  const rest =
+    w *
+    w2 *
+    (-1 / 360 +
+      w2 *
+        (1 / 1260 +
+          w2 *
+            (-1 / 1680 +
+              w2 *
+                (1 / 1188 +
+                  w2 *
+                    (-691 / 360360 +
+                      w2 *
+                        (1 / 156 +
+                          w2 *
+                            (-3617 / 122400 +
+                              w2 * (43867 / 244188 + w2 * (-174611 / 125400)))))))));
+  // + (½ ln 2π − ½): ½ ln 2π = 0.9189385332046728 − 3.8782941580672414e-17, and the subtraction
+  // of ½ from its leading double is exact (Sterbenz).
+  gammaDivSmallDD(w, wl, 12, out);
+  const lh = out[0];
+  const ll = out[1] + rest;
+  gammaAddDD(ph, pl, 0.9189385332046728 - 0.5, -3.8782941580672414e-17, out);
+  gammaAddDD(out[0], out[1], lh, ll, out);
+}
+
+/**
+ * ln Γ(1 + ε) (`two` false) or ln Γ(2 + ε) (`two` true) for |ε| ≤ 0.1, ε = eh + el, by the Taylor
+ * series at 1 or 2 (see the section comment), into out[0], out[1]. The first two terms are
+ * double-doubles, the rest (below 0.0007 of the result) is in double.
+ */
+export function gammaNearOneTwoDD(eh: f64, el: f64, two: boolean, out: f64[]): void {
+  const e = eh;
+  let rest: f64;
+  if (two) {
+    // (ζ(k) − 1)/k·(−1)^k, k = 3…16.
+    rest =
+      -0.0673523010531981 +
+      e *
+        (0.020580808427784546 +
+          e *
+            (-0.007385551028673986 +
+              e *
+                (0.0028905103307415234 +
+                  e *
+                    (-0.001192753911703261 +
+                      e *
+                        (0.0005096695247430425 +
+                          e *
+                            (-0.00022315475845357939 +
+                              e *
+                                (9.945751278180853e-5 +
+                                  e *
+                                    (-4.492623673813314e-5 +
+                                      e *
+                                        (2.050721277567069e-5 +
+                                          e *
+                                            (-9.439488275268397e-6 +
+                                              e *
+                                                (4.374866789907488e-6 +
+                                                  e *
+                                                    (-2.039215753801366e-6 +
+                                                      e * 9.55141213040742e-7))))))))))));
+  } else {
+    // ζ(k)/k·(−1)^k, k = 3…22.
+    rest =
+      -0.40068563438653143 +
+      e *
+        (0.27058080842778454 +
+          e *
+            (-0.20738555102867398 +
+              e *
+                (0.1695571769974082 +
+                  e *
+                    (-0.1440498967688461 +
+                      e *
+                        (0.12550966952474304 +
+                          e *
+                            (-0.11133426586956469 +
+                              e *
+                                (0.1000994575127818 +
+                                  e *
+                                    (-0.09095401714582904 +
+                                      e *
+                                        (0.083353840546109 +
+                                          e *
+                                            (-0.0769325164113522 +
+                                              e *
+                                                (0.07143294629536133 +
+                                                  e *
+                                                    (-0.06666870588242046 +
+                                                      e *
+                                                        (0.06250095514121304 +
+                                                          e *
+                                                            (-0.058823978658684585 +
+                                                              e *
+                                                                (0.055555767627403614 +
+                                                                  e *
+                                                                    (-0.05263167937961666 +
+                                                                      e *
+                                                                        (0.05000004769810169 +
+                                                                          e *
+                                                                            (-0.047619070330142226 +
+                                                                              e *
+                                                                                0.04545455629320467))))))))))))))))));
+  }
+  rest *= e * e * e;
+  // c1·ε with c1 = −γ (at 1) or 1 − γ (at 2), c2·ε² with c2 = ζ(2)/2 or (ζ(2) − 1)/2.
+  const c1h = two ? 0.42278433509846713 : -0.5772156649015329;
+  const c1l = two ? 4.942915152430645e-18 : 4.942915152430645e-18;
+  const c2h = two ? 0.3224670334241132 : 0.8224670334241132;
+  gammaMulDD(eh, el, eh, el, out);
+  const e2h = out[0];
+  const e2l = out[1];
+  gammaMulDD(c2h, 1.520336175199238e-17, e2h, e2l, out);
+  const bh = out[0];
+  const bl = out[1];
+  gammaMulDD(c1h, c1l, eh, el, out);
+  gammaAddDD(out[0], out[1], bh, bl, out);
+  gammaAddDD(out[0], out[1], rest, 0, out);
+}
+
+/**
+ * sin(πx) as a double-double into out[0], out[1], for a finite x: the exact reduction of
+ * `sinPiScalar` to t in [0, ¼] and a sine or cosine of u = πt (π as a double-double), whose
+ * Taylor series has its terms up to u⁴ in double-double and the rest (below 5e-5) in double.
+ */
+export function gammaSinPiDD(x: f64, out: f64[]): void {
+  const r = x - 2 * Math.round(x / 2);
+  let a = Math.abs(r);
+  if (a > 0.5) a = 1 - a;
+  const useCos = a > 0.25;
+  const t = useCos ? 0.5 - a : a;
+  // u = π·t, π = 3.141592653589793 + 1.2246467991473532e-16.
+  const uh = 3.141592653589793 * t;
+  const ul = gammaProdErr(3.141592653589793, t, uh) + 1.2246467991473532e-16 * t;
+  gammaMulDD(uh, ul, uh, ul, out);
+  const u2h = out[0];
+  const u2l = out[1];
+  gammaMulDD(u2h, u2l, u2h, u2l, out);
+  const u4h = out[0];
+  const u4l = out[1];
+  const v = u2h;
+  let sh: f64;
+  let sl: f64;
+  if (useCos) {
+    // cos u = 1 − u²/2 + u⁴/24 − u⁶/720 + … + u²⁰/20!
+    const tail =
+      v *
+      v *
+      v *
+      (-1 / 720 +
+        v *
+          (1 / 40320 +
+            v *
+              (-1 / 3628800 +
+                v *
+                  (1 / 479001600 +
+                    v *
+                      (-1 / 87178291200 +
+                        v *
+                          (1 / 20922789888000 +
+                            v * (-1 / 6402373705728000 + v / 2432902008176640000)))))));
+    gammaDivSmallDD(u4h, u4l, 24, out);
+    gammaAddDD(1, 0, -0.5 * u2h, -0.5 * u2l, out);
+    const ch = out[0];
+    const cl = out[1];
+    gammaDivSmallDD(u4h, u4l, 24, out);
+    gammaAddDD(ch, cl, out[0], out[1], out);
+    gammaAddDD(out[0], out[1], tail, 0, out);
+    sh = out[0];
+    sl = out[1];
+  } else {
+    // sin u = u·(1 − u²/6 + u⁴/120 − u⁶/5040 + … + u²⁰/21!)
+    const tail =
+      v *
+      v *
+      v *
+      (-1 / 5040 +
+        v *
+          (1 / 362880 +
+            v *
+              (-1 / 39916800 +
+                v *
+                  (1 / 6227020800 +
+                    v *
+                      (-1 / 1307674368000 +
+                        v *
+                          (1 / 355687428096000 +
+                            v * (-1 / 121645100408832000 + v / 51090942171709440000)))))));
+    gammaDivSmallDD(u2h, u2l, 6, out);
+    gammaAddDD(1, 0, -out[0], -out[1], out);
+    const fh = out[0];
+    const fl = out[1];
+    gammaDivSmallDD(u4h, u4l, 120, out);
+    gammaAddDD(fh, fl, out[0], out[1], out);
+    gammaAddDD(out[0], out[1], tail, 0, out);
+    gammaMulDD(uh, ul, out[0], out[1], out);
+    sh = out[0];
+    sl = out[1];
+  }
+  if (r < 0) {
+    sh = -sh;
+    sl = -sl;
+  }
+  out[0] = sh;
+  out[1] = sl;
+}
+
+/**
+ * ln|Γ(x)| for a finite double x that is not a pole (0, −1, −2, …), as a double-double into
+ * out[0], out[1], and the sign of Γ(x) into out[2] (see the section comment).
+ */
+export function gammaLogAbsDD(x: f64, out: f64[]): void {
+  out[2] = 1;
+  if (x >= 12) {
+    gammaStirlingDD(x, 0, out);
+    return;
+  }
+  if (x > 0 && x < 2 ** -54) {
+    // ln Γ(x) = −ln x − γx + O(x²), and x² is below 2^-108 of ln x.
+    gammaLnDD(x, out);
+    gammaAddDD(-out[0], -out[1], -0.5772156649015329 * x, 0, out);
+    return;
+  }
+  if (x > -12) {
+    if (Math.abs(x - 1) <= 0.1) {
+      gammaNearOneTwoDD(x - 1, 0, false, out);
+      return;
+    }
+    if (Math.abs(x - 2) <= 0.1) {
+      gammaNearOneTwoDD(x - 2, 0, true, out);
+      return;
+    }
+    // ln|Γ(x)| = ln Γ(x + n) − ln|x(x + 1)…(x + n − 1)|, x + n ≥ 12; each factor is an exact
+    // two-sum, and the product a double-double.
+    const n = Math.ceil(12 - x);
+    let ph = x;
+    let pl = 0;
+    for (let i = 1; i < n; i++) {
+      const fh = x + i;
+      const fl = gammaSumErr(x, i, fh);
+      gammaMulDD(ph, pl, fh, fl, out);
+      ph = out[0];
+      pl = out[1];
+    }
+    const sign = ph < 0 ? -1 : 1;
+    gammaLnDD(sign * ph, out);
+    const lph = out[0];
+    const lpl = out[1] + pl / ph;
+    const zh = x + n;
+    const zl = gammaSumErr(x, n, zh);
+    gammaStirlingDD(zh, zl, out);
+    gammaAddDD(out[0], out[1], -lph, -lpl, out);
+    out[2] = sign;
+    return;
+  }
+  // x ≤ −12: ln|Γ(x)| = ln π − ln|sin πx| − ln Γ(1 − x), Γ(x) with the sign of sin πx.
+  gammaSinPiDD(x, out);
+  const sign = out[0] < 0 ? -1 : 1;
+  const sh = sign * out[0];
+  const sl = sign * out[1];
+  gammaLnDD(sh, out);
+  // ln π = 1.1447298858494002 + 1.0265951162707826e-17
+  gammaAddDD(1.1447298858494002, 1.0265951162707826e-17, -out[0], -(out[1] + sl / sh), out);
+  const ah = out[0];
+  const al = out[1];
+  const zh = 1 - x;
+  const zl = gammaSumErr(1, -x, zh);
+  gammaStirlingDD(zh, zl, out);
+  gammaAddDD(ah, al, -out[0], -out[1], out);
+  out[2] = sign;
+}
+
+/**
+ * exp(ah + al), rounded once, for the double-double argument of `gammaScalar` (|ah| < 750):
+ * k = round(a/ln 2), r = (a − k·ln 2)/16 as a double-double (|r| < 0.022), e^r − 1 by its Taylor
+ * series (r + r²/2 in double-double, the rest below 2e-6 in double), four squarings
+ * (e ← 2e + e²), then 2^k.
+ */
+export function gammaExpDD(ah: f64, al: f64, out: f64[]): f64 {
+  if (ah > 710) return Infinity;
+  if (ah < -746) return 0;
+  // floor(· + ½), not Math.round: the AssemblyScript port rounds a tie the same way.
+  const k = Math.floor(ah / 0.6931471805599453 + 0.5);
+  const kh = k * 0.6931471805599453;
+  // a − k ln 2: ah − kh is exact (Sterbenz) for k ≠ 0.
+  const rh0 = ah - kh;
+  const rl0 = al - gammaProdErr(k, 0.6931471805599453, kh) - k * 2.3190468138462996e-17;
+  const rh1 = rh0 + rl0;
+  const rl1 = rl0 - (rh1 - rh0);
+  const rh = rh1 / 16;
+  const rl = rl1 / 16;
+  const rest =
+    rh *
+    rh *
+    rh *
+    (1 / 6 +
+      rh *
+        (1 / 24 +
+          rh *
+            (1 / 120 +
+              rh *
+                (1 / 720 +
+                  rh * (1 / 5040 + rh * (1 / 40320 + rh * (1 / 362880 + rh / 3628800)))))));
+  gammaMulDD(rh, rl, rh, rl, out);
+  gammaAddDD(rh, rl, 0.5 * out[0], 0.5 * out[1], out);
+  gammaAddDD(out[0], out[1], rest, 0, out);
+  for (let i = 0; i < 4; i++) {
+    const eh = out[0];
+    const el = out[1];
+    gammaMulDD(eh, el, eh, el, out);
+    gammaAddDD(2 * eh, 2 * el, out[0], out[1], out);
+  }
+  gammaAddDD(1, 0, out[0], out[1], out);
+  // One rounding: (h + l) is a double after the two-sum; the scaling by 2^k is exact unless the
+  // result is subnormal.
+  return gammaScale2(out[0] + out[1], k);
+}
+
+/**
+ * Log-gamma function using Lanczos approximation (g=7, n=9), within a few ulps away from the zeros
+ * of ln Γ (the internal ln Γ of the beta, incomplete gamma and Bessel kernels, whose pinned
+ * values it keeps). The public `lgamma` is `lgammaScalar` (one ulp, #1872).
  * Poles at non-positive integers return +Infinity; negative non-integers use
  * the reflection formula.
  */
@@ -95,6 +594,56 @@ export function _lgamma(x: f64): f64 {
   const t = x + g + 0.5;
   return 0.5 * Math.log(2 * Math.PI) + (x + 0.5) * Math.log(t) - t + Math.log(sum);
 }
+
+/**
+ * ln|Γ(x)| (SciPy `gammaln`): +Infinity at the poles 0, −1, −2, … and at ±Infinity, NaN for NaN,
+ * finite at every negative non-integer (`_lgamma(-0.5) = ln(2√π)`). Within one ulp (see the
+ * section comment; near the zeros of ln|Γ| on the negative axis, where the result is small, the
+ * error is below 1e-19 absolute).
+ */
+export function lgammaScalar(x: f64): f64 {
+  if (x !== x) return NaN;
+  if (x <= 0 && x === Math.floor(x)) return Infinity;
+  if (x === Infinity) return Infinity;
+  if (x === 1 || x === 2) return 0;
+  const out = [0, 0, 0];
+  gammaLogAbsDD(x, out);
+  return out[0] + out[1];
+}
+
+/**
+ * Γ(x) for a finite non-integer x: the sign and exp of ln|Γ(x)|, both in double-double, rounded
+ * once (within one ulp; see the section comment). Overflows to ±Infinity above 171.62 and below
+ * about 5.6e-309, and underflows to ±0 below about −190.
+ */
+export function gammaNonIntegerScalar(x: f64): f64 {
+  if (x > 172) return Infinity;
+  const out = [0, 0, 0];
+  gammaLogAbsDD(x, out);
+  const sign = out[2];
+  return sign * gammaExpDD(out[0], out[1], out);
+}
+
+/**
+ * The functions `lgammaScalar` and `gammaNonIntegerScalar` call, in an order a worker kernel source
+ * can declare them in (`kernelSource`): a kernel that runs `lgammaScalar` lists these. Not referenced by any
+ * function of this module (the serialization invariant).
+ */
+export const LGAMMA_KERNEL_DEPS = [
+  gammaSumErr,
+  gammaProdErr,
+  gammaScale2,
+  gammaMulDD,
+  gammaAddDD,
+  gammaDivSmallDD,
+  gammaLnDD,
+  gammaStirlingDD,
+  gammaNearOneTwoDD,
+  gammaSinPiDD,
+  gammaLogAbsDD,
+  gammaExpDD,
+  lgammaScalar,
+];
 
 /**
  * Reciprocal gamma 1 / Gamma(z), with the sign of Gamma. It is 0 at a non-positive integer

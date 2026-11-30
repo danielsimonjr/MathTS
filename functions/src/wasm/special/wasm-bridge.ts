@@ -43,7 +43,7 @@ import {
   type RawWasm,
 } from '../bridges/common.js';
 import {
-  _lgamma,
+  lgammaScalar,
   cosPiScalar,
   sinPiScalar,
   besselJUnderflows,
@@ -437,10 +437,10 @@ export const airyBiDispatch = makeUnaryArrayDispatch({
 // kernel and the JS fallback.
 // ---------------------------------------------------------------------------
 
-/** JS fallback: lgamma(x) applied element-wise (canonical `_lgamma`). */
+/** JS fallback: lgamma(x) applied element-wise (`lgammaScalar`, the algorithm of the AS kernel, #1872). */
 export function lgammaJS(xs: Float64Array): Float64Array {
   const out = new Float64Array(xs.length);
-  for (let i = 0; i < xs.length; i++) out[i] = _lgamma(xs[i]);
+  for (let i = 0; i < xs.length; i++) out[i] = lgammaScalar(xs[i]);
   return out;
 }
 
