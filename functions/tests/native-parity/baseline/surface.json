@@ -1,0 +1,2026 @@
+{
+  "description": "Native parity, names and class surfaces (functions/tests/native-parity/surface.test.ts). Only entries that are not native are listed; counts cover every name.",
+  "counts": {
+    "instanceNames": {
+      "alias": 3,
+      "by-design": 12,
+      "native": 387
+    },
+    "exports": {
+      "class:alias": 1,
+      "class:native": 34,
+      "constant:by-design": 7,
+      "constant:native": 63,
+      "dependencies:by-design": 371,
+      "factory:by-design": 261,
+      "factory:native": 110,
+      "function:native": 291
+    },
+    "expression": {
+      "alias": 2,
+      "by-design": 11,
+      "missing": 1,
+      "native": 296,
+      "value-differs": 5
+    },
+    "classes": {
+      "BigNumber:by-design": 99,
+      "Chain:missing": 139,
+      "Complex:missing": 11,
+      "DenseMatrix:missing": 3,
+      "Fraction:missing": 11,
+      "Parser:missing": 5,
+      "SparseMatrix:missing": 2
+    }
+  },
+  "instanceNames": [
+    {
+      "name": "E",
+      "group": "constant",
+      "status": "alias",
+      "ref": "e on core and in expressions (#1571, report 2026-11-27)"
+    },
+    {
+      "name": "Index",
+      "group": "class",
+      "status": "alias",
+      "ref": "MatrixIndex on functions (#1818)"
+    },
+    {
+      "name": "Infinity",
+      "group": "constant",
+      "status": "by-design",
+      "ref": "JS global, not exported (#1571, #1824)"
+    },
+    {
+      "name": "NaN",
+      "group": "constant",
+      "status": "by-design",
+      "ref": "JS global, not exported (#1571, #1824)"
+    },
+    {
+      "name": "PI",
+      "group": "constant",
+      "status": "alias",
+      "ref": "pi on core and in expressions (#1571, report 2026-11-27)"
+    },
+    {
+      "name": "emit",
+      "group": "function",
+      "status": "by-design",
+      "ref": "config events stay on compat (#1823, #1568)"
+    },
+    {
+      "name": "expression",
+      "group": "constant",
+      "status": "by-design",
+      "ref": "mathWithTransform as one object stays on compat (#1823, G13)"
+    },
+    {
+      "name": "false",
+      "group": "constant",
+      "status": "by-design",
+      "ref": "JS literal, not exported (#1571, #1824)"
+    },
+    {
+      "name": "import",
+      "group": "function",
+      "status": "by-design",
+      "ref": "instance import() stays on compat (#1823)"
+    },
+    {
+      "name": "null",
+      "group": "constant",
+      "status": "by-design",
+      "ref": "JS literal, not exported (#1571, #1824)"
+    },
+    {
+      "name": "off",
+      "group": "function",
+      "status": "by-design",
+      "ref": "config events stay on compat (#1823, #1568)"
+    },
+    {
+      "name": "on",
+      "group": "function",
+      "status": "by-design",
+      "ref": "config events stay on compat (#1823, #1568)"
+    },
+    {
+      "name": "once",
+      "group": "function",
+      "status": "by-design",
+      "ref": "config events stay on compat (#1823, #1568)"
+    },
+    {
+      "name": "true",
+      "group": "constant",
+      "status": "by-design",
+      "ref": "JS literal, not exported (#1571, #1824)"
+    },
+    {
+      "name": "version",
+      "group": "constant",
+      "status": "by-design",
+      "ref": "core VERSION is the MathTS version (#1824, G16)"
+    }
+  ],
+  "exports": [
+    {
+      "name": "Index",
+      "group": "class",
+      "status": "alias",
+      "ref": "MatrixIndex on functions (#1818)"
+    },
+    {
+      "name": "_Infinity",
+      "group": "constant",
+      "status": "by-design",
+      "ref": "underscored aliases stay on compat (#1824)"
+    },
+    {
+      "name": "_NaN",
+      "group": "constant",
+      "status": "by-design",
+      "ref": "underscored aliases stay on compat (#1824)"
+    },
+    {
+      "name": "_false",
+      "group": "constant",
+      "status": "by-design",
+      "ref": "underscored aliases stay on compat (#1824)"
+    },
+    {
+      "name": "_null",
+      "group": "constant",
+      "status": "by-design",
+      "ref": "underscored aliases stay on compat (#1824)"
+    },
+    {
+      "name": "_true",
+      "group": "constant",
+      "status": "by-design",
+      "ref": "underscored aliases stay on compat (#1824)"
+    },
+    {
+      "name": "all",
+      "group": "constant",
+      "status": "by-design",
+      "ref": "stays on compat (#1823)"
+    },
+    {
+      "name": "version",
+      "group": "constant",
+      "status": "by-design",
+      "ref": "core VERSION is the MathTS version (#1824, G16)"
+    }
+  ],
+  "expression": [
+    {
+      "name": "E",
+      "status": "alias",
+      "ref": "e on core and in expressions (#1571, report 2026-11-27)"
+    },
+    {
+      "name": "PI",
+      "status": "alias",
+      "ref": "pi on core and in expressions (#1571, report 2026-11-27)"
+    },
+    {
+      "name": "compile",
+      "status": "by-design",
+      "ref": "refused by the native expression sandbox (#1824; plan S3); mathjs 15.3.0 resolves it"
+    },
+    {
+      "name": "createUnit",
+      "status": "by-design",
+      "ref": "refused by the native expression sandbox (#1824; plan S3); mathjs 15.3.0 resolves it"
+    },
+    {
+      "name": "derivative",
+      "status": "by-design",
+      "ref": "refused by the native expression sandbox (#1824; plan S3); mathjs 15.3.0 resolves it"
+    },
+    {
+      "name": "evaluate",
+      "status": "by-design",
+      "ref": "refused by the native expression sandbox (#1824; plan S3); mathjs 15.3.0 resolves it"
+    },
+    {
+      "name": "help",
+      "status": "by-design",
+      "ref": "refused by the native expression sandbox (#1824; plan S3); mathjs 15.3.0 resolves it"
+    },
+    {
+      "name": "molarMass",
+      "status": "value-differs",
+      "note": "mathjs {\"k\":\"Unit\",\"v\":[{\"k\":\"number\",\"v\":0.0009999999997},\"kg / mol\"]}, native {\"k\":\"Unit\",\"v\":[{\"k\":\"number\",\"v\":0.001000000001},\"kg / mol\"]}"
+    },
+    {
+      "name": "molarMassC12",
+      "status": "value-differs",
+      "note": "mathjs {\"k\":\"Unit\",\"v\":[{\"k\":\"number\",\"v\":0.012},\"kg / mol\"]}, native {\"k\":\"Unit\",\"v\":[{\"k\":\"number\",\"v\":0.01200000001},\"kg / mol\"]}"
+    },
+    {
+      "name": "parse",
+      "status": "by-design",
+      "ref": "refused by the native expression sandbox (#1824; plan S3); mathjs 15.3.0 resolves it"
+    },
+    {
+      "name": "parser",
+      "status": "by-design",
+      "ref": "refused by the native expression sandbox (#1824; plan S3); mathjs 15.3.0 resolves it"
+    },
+    {
+      "name": "planckTemperature",
+      "status": "value-differs",
+      "note": "mathjs {\"k\":\"Unit\",\"v\":[{\"k\":\"number\",\"v\":1.416785e+32},\"K\"]}, native {\"k\":\"Unit\",\"v\":[{\"k\":\"number\",\"v\":1.416784e+32},\"K\"]}"
+    },
+    {
+      "name": "resolve",
+      "status": "by-design",
+      "ref": "refused by the native expression sandbox (#1824; plan S3); mathjs 15.3.0 resolves it"
+    },
+    {
+      "name": "reviver",
+      "status": "missing",
+      "note": "Undefined symbol \"reviver\""
+    },
+    {
+      "name": "sackurTetrode",
+      "status": "value-differs",
+      "note": "mathjs {\"k\":\"number\",\"v\":-1.164870524}, native {\"k\":\"number\",\"v\":-1.164870521}"
+    },
+    {
+      "name": "simplify",
+      "status": "by-design",
+      "ref": "refused by the native expression sandbox (#1824; plan S3); mathjs 15.3.0 resolves it"
+    },
+    {
+      "name": "typed",
+      "status": "by-design",
+      "ref": "refused by the native expression sandbox (#1824; plan S3); mathjs 15.3.0 resolves it"
+    },
+    {
+      "name": "version",
+      "status": "by-design",
+      "ref": "core VERSION is the MathTS version (#1824, G16)"
+    },
+    {
+      "name": "weakMixingAngle",
+      "status": "value-differs",
+      "note": "mathjs {\"k\":\"number\",\"v\":0.2229}, native {\"k\":\"number\",\"v\":0.22305}"
+    }
+  ],
+  "classes": [
+    {
+      "surface": "BigNumber",
+      "side": "prototype",
+      "name": "absoluteValue",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "prototype",
+      "name": "clamp",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "prototype",
+      "name": "clampedTo",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "prototype",
+      "name": "comparedTo",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "prototype",
+      "name": "constructor",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "prototype",
+      "name": "cosine",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "prototype",
+      "name": "cubeRoot",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "prototype",
+      "name": "d",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "prototype",
+      "name": "decimalPlaces",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "prototype",
+      "name": "divToInt",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "prototype",
+      "name": "dividedToIntegerBy",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "prototype",
+      "name": "dp",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "prototype",
+      "name": "greaterThanOrEqualTo",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "prototype",
+      "name": "hyperbolicCosine",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "prototype",
+      "name": "hyperbolicSine",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "prototype",
+      "name": "hyperbolicTangent",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "prototype",
+      "name": "inverseCosine",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "prototype",
+      "name": "inverseHyperbolicCosine",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "prototype",
+      "name": "inverseHyperbolicSine",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "prototype",
+      "name": "inverseHyperbolicTangent",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "prototype",
+      "name": "inverseSine",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "prototype",
+      "name": "inverseTangent",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "prototype",
+      "name": "lessThanOrEqualTo",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "prototype",
+      "name": "logarithm",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "prototype",
+      "name": "modulo",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "prototype",
+      "name": "naturalExponential",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "prototype",
+      "name": "naturalLogarithm",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "prototype",
+      "name": "negated",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "prototype",
+      "name": "precision",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "prototype",
+      "name": "s",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "prototype",
+      "name": "sd",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "prototype",
+      "name": "sine",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "prototype",
+      "name": "squareRoot",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "prototype",
+      "name": "tangent",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "prototype",
+      "name": "toDP",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "prototype",
+      "name": "toFraction",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "prototype",
+      "name": "toHex",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "prototype",
+      "name": "toNearest",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "prototype",
+      "name": "toPower",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "prototype",
+      "name": "toSD",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "prototype",
+      "name": "toStringTag",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "prototype",
+      "name": "truncated",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "static",
+      "name": "EUCLID",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "static",
+      "name": "ROUND_CEIL",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "static",
+      "name": "ROUND_DOWN",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "static",
+      "name": "ROUND_FLOOR",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "static",
+      "name": "ROUND_HALF_CEIL",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "static",
+      "name": "ROUND_HALF_DOWN",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "static",
+      "name": "ROUND_HALF_EVEN",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "static",
+      "name": "ROUND_HALF_FLOOR",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "static",
+      "name": "ROUND_HALF_UP",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "static",
+      "name": "ROUND_UP",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "static",
+      "name": "abs",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "static",
+      "name": "acos",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "static",
+      "name": "acosh",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "static",
+      "name": "add",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "static",
+      "name": "asin",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "static",
+      "name": "asinh",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "static",
+      "name": "atan",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "static",
+      "name": "atanh",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "static",
+      "name": "cbrt",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "static",
+      "name": "ceil",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "static",
+      "name": "clamp",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "static",
+      "name": "clone",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "static",
+      "name": "cos",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "static",
+      "name": "cosh",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "static",
+      "name": "crypto",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "static",
+      "name": "div",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "static",
+      "name": "exp",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "static",
+      "name": "floor",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "static",
+      "name": "hypot",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "static",
+      "name": "isDecimal",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "static",
+      "name": "ln",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "static",
+      "name": "log",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "static",
+      "name": "log10",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "static",
+      "name": "log2",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "static",
+      "name": "max",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "static",
+      "name": "maxE",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "static",
+      "name": "min",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "static",
+      "name": "minE",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "static",
+      "name": "mod",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "static",
+      "name": "modulo",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "static",
+      "name": "mul",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "static",
+      "name": "pow",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "static",
+      "name": "random",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "static",
+      "name": "round",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "static",
+      "name": "rounding",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "static",
+      "name": "set",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "static",
+      "name": "sign",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "static",
+      "name": "sin",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "static",
+      "name": "sinh",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "static",
+      "name": "sqrt",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "static",
+      "name": "sub",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "static",
+      "name": "sum",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "static",
+      "name": "tan",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "static",
+      "name": "tanh",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "static",
+      "name": "toExpNeg",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "static",
+      "name": "toExpPos",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "BigNumber",
+      "side": "static",
+      "name": "trunc",
+      "status": "by-design",
+      "ref": "core decimal, not decimal.js (#1824)"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "ArgumentsError",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "DimensionError",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "E",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "Help",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "IndexError",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "Infinity",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "LN10",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "LN2",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "LOG10E",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "LOG2E",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "Matrix",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "NaN",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "PI",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "Parser",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "Range",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "SQRT1_2",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "SQRT2",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "apply",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "atomicMass",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "avogadro",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "bigint",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "bin",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "bohrMagneton",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "bohrRadius",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "boltzmann",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "boolean",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "classicalElectronRadius",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "compile",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "conductanceQuantum",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "coulomb",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "coulombConstant",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "create",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "den",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "deuteronMass",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "efimovFactor",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "electricConstant",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "electronMass",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "elementaryCharge",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "emit",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "evaluate",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "factory",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "false",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "faraday",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "fermiCoupling",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "fineStructure",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "firstRadiation",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "gasConstant",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "gravitationConstant",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "gravity",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "hartreeEnergy",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "help",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "hex",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "import",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "inverseConductanceQuantum",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "isAccessorNode",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "isArray",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "isArrayNode",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "isAssignmentNode",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "isBigInt",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "isBigNumber",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "isBlockNode",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "isBoolean",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "isCollection",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "isComplex",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "isConditionalNode",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "isConstantNode",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "isDate",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "isDenseMatrix",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "isFraction",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "isFunction",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "isFunctionAssignmentNode",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "isFunctionNode",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "isHelp",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "isIndex",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "isIndexNode",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "isMap",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "isMatrix",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "isNode",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "isNull",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "isNumber",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "isObject",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "isObjectNode",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "isObjectWrappingMap",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "isOperatorNode",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "isParenthesisNode",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "isPartitionedMap",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "isRange",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "isRangeNode",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "isRegExp",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "isRelationalNode",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "isResultSet",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "isSparseMatrix",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "isString",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "isSymbolNode",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "isUndefined",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "isUnit",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "klitzing",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "loschmidt",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "magneticConstant",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "magneticFluxQuantum",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "mode",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "molarMass",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "molarMassC12",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "molarPlanckConstant",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "molarVolume",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "neutronMass",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "nuclearMagneton",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "null",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "num",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "oct",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "off",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "on",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "once",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "parser",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "phi",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "planckCharge",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "planckConstant",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "planckLength",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "planckMass",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "planckTemperature",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "planckTime",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "protonMass",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "quantumOfCirculation",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "randomInt",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "reducedPlanckConstant",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "reviver",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "rydberg",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "sackurTetrode",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "secondRadiation",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "sparse",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "speedOfLight",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "stefanBoltzmann",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "string",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "thomsonCrossSection",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "true",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "vacuumImpedance",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "version",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "weakMixingAngle",
+      "status": "missing"
+    },
+    {
+      "surface": "Chain",
+      "side": "prototype",
+      "name": "wienDisplacement",
+      "status": "missing"
+    },
+    {
+      "surface": "Complex",
+      "side": "prototype",
+      "name": "acoth",
+      "status": "missing"
+    },
+    {
+      "surface": "Complex",
+      "side": "prototype",
+      "name": "acsch",
+      "status": "missing"
+    },
+    {
+      "surface": "Complex",
+      "side": "prototype",
+      "name": "asech",
+      "status": "missing"
+    },
+    {
+      "surface": "Complex",
+      "side": "static",
+      "name": "E",
+      "status": "missing"
+    },
+    {
+      "surface": "Complex",
+      "side": "static",
+      "name": "EPSILON",
+      "status": "missing"
+    },
+    {
+      "surface": "Complex",
+      "side": "static",
+      "name": "I",
+      "status": "missing"
+    },
+    {
+      "surface": "Complex",
+      "side": "static",
+      "name": "INFINITY",
+      "status": "missing"
+    },
+    {
+      "surface": "Complex",
+      "side": "static",
+      "name": "NAN",
+      "status": "missing"
+    },
+    {
+      "surface": "Complex",
+      "side": "static",
+      "name": "ONE",
+      "status": "missing"
+    },
+    {
+      "surface": "Complex",
+      "side": "static",
+      "name": "PI",
+      "status": "missing"
+    },
+    {
+      "surface": "Complex",
+      "side": "static",
+      "name": "ZERO",
+      "status": "missing"
+    },
+    {
+      "surface": "DenseMatrix",
+      "side": "prototype",
+      "name": "columns",
+      "status": "missing"
+    },
+    {
+      "surface": "DenseMatrix",
+      "side": "static",
+      "name": "diagonal",
+      "status": "missing"
+    },
+    {
+      "surface": "DenseMatrix",
+      "side": "static",
+      "name": "fromJSON",
+      "status": "missing"
+    },
+    {
+      "surface": "Fraction",
+      "side": "prototype",
+      "name": "d",
+      "status": "missing"
+    },
+    {
+      "surface": "Fraction",
+      "side": "prototype",
+      "name": "divisible",
+      "status": "missing"
+    },
+    {
+      "surface": "Fraction",
+      "side": "prototype",
+      "name": "gt",
+      "status": "missing"
+    },
+    {
+      "surface": "Fraction",
+      "side": "prototype",
+      "name": "gte",
+      "status": "missing"
+    },
+    {
+      "surface": "Fraction",
+      "side": "prototype",
+      "name": "lcm",
+      "status": "missing"
+    },
+    {
+      "surface": "Fraction",
+      "side": "prototype",
+      "name": "log",
+      "status": "missing"
+    },
+    {
+      "surface": "Fraction",
+      "side": "prototype",
+      "name": "lt",
+      "status": "missing"
+    },
+    {
+      "surface": "Fraction",
+      "side": "prototype",
+      "name": "lte",
+      "status": "missing"
+    },
+    {
+      "surface": "Fraction",
+      "side": "prototype",
+      "name": "n",
+      "status": "missing"
+    },
+    {
+      "surface": "Fraction",
+      "side": "prototype",
+      "name": "roundTo",
+      "status": "missing"
+    },
+    {
+      "surface": "Fraction",
+      "side": "prototype",
+      "name": "s",
+      "status": "missing"
+    },
+    {
+      "surface": "Parser",
+      "side": "prototype",
+      "name": "getAll",
+      "status": "missing"
+    },
+    {
+      "surface": "Parser",
+      "side": "prototype",
+      "name": "getAllAsMap",
+      "status": "missing"
+    },
+    {
+      "surface": "Parser",
+      "side": "prototype",
+      "name": "isParser",
+      "status": "missing"
+    },
+    {
+      "surface": "Parser",
+      "side": "prototype",
+      "name": "toJSON",
+      "status": "missing"
+    },
+    {
+      "surface": "Parser",
+      "side": "prototype",
+      "name": "type",
+      "status": "missing"
+    },
+    {
+      "surface": "SparseMatrix",
+      "side": "static",
+      "name": "diagonal",
+      "status": "missing"
+    },
+    {
+      "surface": "SparseMatrix",
+      "side": "static",
+      "name": "fromJSON",
+      "status": "missing"
+    }
+  ],
+  "nativeExtraPrototypeNames": {
+    "Complex": 13,
+    "Fraction": 26,
+    "BigNumber": 27,
+    "Unit": 3,
+    "DenseMatrix": 4,
+    "SparseMatrix": 3,
+    "Range": 0,
+    "Index": 1,
+    "ResultSet": 0,
+    "Chain": 15,
+    "Parser": 1,
+    "Help": 0,
+    "AccessorNode": 3,
+    "ArrayNode": 3,
+    "AssignmentNode": 3,
+    "BlockNode": 3,
+    "ConditionalNode": 3,
+    "ConstantNode": 3,
+    "FunctionAssignmentNode": 3,
+    "FunctionNode": 3,
+    "IndexNode": 3,
+    "Node": 3,
+    "ObjectNode": 3,
+    "OperatorNode": 3,
+    "ParenthesisNode": 3,
+    "RangeNode": 3,
+    "RelationalNode": 3,
+    "SymbolNode": 3
+  }
+}

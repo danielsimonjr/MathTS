@@ -20,6 +20,7 @@ import {
   planckTime,
   gravitationConstant,
   propagateUncertainty,
+  codataUncertainty,
 } from '../src/index.js';
 
 const C = 299792458;
@@ -104,7 +105,14 @@ describe('propagateUncertainty accepts CODATA constants (#910)', () => {
   });
 
   it('reads a dimensionless CODATA scalar', () => {
-    const result = propagateUncertainty('2 * a', { a: fineStructure });
+    // #1860: fineStructure is a plain number, so the uncertain scalar is built from it and
+    // codataUncertainty (it was a CodataScalar object that carried `.uncertainty` itself).
+    const alpha = {
+      valueOf: () => fineStructure as number,
+      uncertainty: codataUncertainty('fineStructure') as number,
+    };
+    expect(propagateUncertainty('2 * a', { a: fineStructure }).sigma).toBe(0);
+    const result = propagateUncertainty('2 * a', { a: alpha });
     expect(result.value / (2 * Number(fineStructure))).toBeCloseTo(1, 12);
     expect(result.sigma / (2 * 1.1e-12)).toBeCloseTo(1, 12);
   });

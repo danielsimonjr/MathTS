@@ -23,9 +23,11 @@
  * `options.covariance` for a full matrix, in `Object.keys(values)` order.
  * Supplying both `sigmas` and `covariance` is rejected.
  *
- * A value may be a CODATA constant (`electronMass`, `fineStructure`, ...) in place of a
+ * A value may be a CODATA Unit constant (`electronMass`, `rydberg`, ...) in place of a
  * number. The callback and the expression read its SI magnitude, and its absolute
- * `.uncertainty`, converted to the same SI scale, is the input sigma. A `sigmas` entry
+ * `.uncertainty`, converted to the same SI scale, is the input sigma. A dimensionless
+ * constant (`fineStructure`, ...) is a plain number and adds no variance by itself: pass
+ * `{ valueOf: () => fineStructure, uncertainty: codataUncertainty('fineStructure') }`. A `sigmas` entry
  * for the same name wins. `options.covariance` replaces every constant uncertainty, so
  * its diagonal must state a positive variance for each constant that has one; pass the bare
  * number for an input that is exact. A `Unit` that has no `.uncertainty` adds no variance
@@ -49,8 +51,8 @@ import type { createFineStructure } from '../type/unit/physicalConstants.js';
 export type UncertaintyExpression = string | ((values: Record<string, number>) => number);
 
 /**
- * A dimensionless CODATA scalar (`fineStructure`, `weakMixingAngle`, ...): a number by
- * `valueOf()` with an absolute `.uncertainty`.
+ * An uncertain scalar: a number by `valueOf()` with an absolute `.uncertainty`, for example
+ * a dimensionless CODATA constant with its `codataUncertainty`.
  */
 export interface UncertainScalar {
   valueOf(): number;
@@ -60,14 +62,14 @@ export interface UncertainScalar {
 /**
  * The declared type of a dimensionless CODATA constant such as `fineStructure`
  * (`number | Decimal`, the result type of its factory). The constant of the default
- * configuration is an {@link UncertainScalar} at run time; with `number: 'BigNumber'` it is a
- * `Decimal` that carries the same `.uncertainty`.
+ * configuration is a plain number; with `number: 'BigNumber'` it is a `Decimal` that carries
+ * its `.uncertainty`.
  */
 type DeclaredScalarConstant = ReturnType<typeof createFineStructure>;
 
 /**
  * One entry of `values`: a number, a `Unit` (read as its SI magnitude; a CODATA constant
- * also carries its `.uncertainty`) or a dimensionless CODATA scalar.
+ * also carries its `.uncertainty`) or an {@link UncertainScalar}.
  */
 export type UncertaintyInput = number | UnitInstance | UncertainScalar | DeclaredScalarConstant;
 

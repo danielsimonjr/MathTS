@@ -41,6 +41,7 @@ import { readJsonTypeTag } from '@danielsimonjr/mathts-core/internal';
 import { factoryScope } from './scope.js';
 import * as activatedFactories from './index.js';
 import * as typedFns from '../typed/expression-eval-barrel.js';
+import { bindLivePhysicalConstants } from '../type/unit/physicalConstants.js';
 
 /**
  * Symbols that build or evaluate other expressions, or that are the typed-function
@@ -216,6 +217,13 @@ function evaluatePreciseConstant(compute: () => BigNumber): BigNumber {
   }
 }
 
+/** The live config and classes the physical constants are built with (see bindLivePhysicalConstants). */
+const physicalConstantDeps = {
+  config: liveConfig,
+  Unit: factoryScope.Unit,
+  BigNumber: factoryScope.BigNumber,
+} as unknown as Parameters<typeof bindLivePhysicalConstants>[3];
+
 /** Bind built-in constants under the live numeric config while preserving imported overrides. */
 function bindNumericConstants(
   scope: Record<string, unknown>,
@@ -230,6 +238,7 @@ function bindNumericConstants(
       get: () => (liveConfig.number === 'BigNumber' ? evaluatePreciseConstant(precise) : number),
     });
   }
+  bindLivePhysicalConstants(scope, imported, activatedFactories, physicalConstantDeps);
 }
 
 bindNumericConstants(mathScope);

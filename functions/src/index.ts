@@ -195,6 +195,10 @@ export {
   type UncertaintyPropagationResult,
 } from './numeric/propagate-uncertainty.js';
 
+// CODATA 2022 absolute uncertainty of a physical constant by name. The dimensionless
+// constants (`fineStructure`, ...) are plain numbers, so their uncertainty lives here (#1860).
+export { codataUncertainty } from './type/unit/physicalConstants.js';
+
 // GC4 — mathjs canonical `help(search)` export (Help class + embedded docs).
 export { help, Help } from './help.js';
 

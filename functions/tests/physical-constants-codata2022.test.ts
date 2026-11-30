@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import * as F from '../src/factories/index.js';
+import { codataUncertainty } from '../src/index.js';
 
 /**
  * CODATA-2022 oracle guard for the physical constants.
@@ -124,6 +125,10 @@ describe('physical constants — CODATA-2022 oracle (scipy.constants)', () => {
     expect(F.planckConstant.unc).toBe(0);
     expect(F.elementaryCharge.unc).toBe(0);
     expect(F.rydberg.unc).toBe(1.2e-5);
-    expect((F.fineStructure as unknown as { unc: number }).unc).toBe(1.1e-12);
+    // #1860: fineStructure is a plain number (as in mathjs), so it cannot carry `.unc`; its
+    // CODATA uncertainty moved to codataUncertainty. Before, it was a CodataScalar object
+    // that arithmetic and evaluate rejected.
+    expect(typeof F.fineStructure).toBe('number');
+    expect(codataUncertainty('fineStructure')).toBe(1.1e-12);
   });
 });

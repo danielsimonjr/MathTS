@@ -2,6 +2,7 @@ import { flatten } from '../utils/array.js';
 import { factory } from '../utils/factory.js';
 import { isMatrix, isNumber } from '../utils/is.js';
 import { createRng } from './util/seededRNG.js';
+import { liveRng } from './util/live-rng.js';
 import type { TypedFunction } from '../core/function/typed.js';
 import type { ConfigOptions } from '../core/config.js';
 
@@ -30,8 +31,9 @@ export const createPickRandom = /* #__PURE__ */ factory(
   name,
   dependencies,
   ({ typed, config, on }: PickRandomDependencies) => {
-    // seeded pseudo random number generator
-    let rng = createRng(config.randomSeed);
+    // seeded pseudo random number generator. Without a config emitter (the native factory
+    // scope) it draws from the live config's generator, which follows `randomSeed` (#1860).
+    let rng = on ? createRng(config.randomSeed) : liveRng;
 
     if (on) {
       on('config', function (curr: ConfigOptions, prev: ConfigOptions) {
