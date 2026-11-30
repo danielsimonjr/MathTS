@@ -64,8 +64,8 @@ function addNativeMethods(): void {
  * Wrap a value in a chain: `chain(3).add(4).multiply(2).done()` is `14`. Every native
  * function is a method that takes the chain value as its first argument.
  *
- * @param value - The value to start the chain with.
- * @returns A `Chain` holding `value`.
+ * @param args - The arguments of the typed `chain`: the value to start the chain with (or none).
+ * @returns A `Chain` holding the value.
  */
 function chainWithNativeMethods(
   ...args: Parameters<typeof factoryChain>
