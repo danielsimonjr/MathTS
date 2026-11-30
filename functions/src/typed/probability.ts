@@ -39,33 +39,12 @@ import { assertAllocSize, assertLoopOrder } from '../utils/limits.js';
 import { product } from '../utils/product.js';
 import { binomialBigInt, rangeProductBigInt } from '../probability/bigint-binomial.js';
 import { binomialLoop, roundedLoop } from '../probability/rounded-loop.js';
-import seedrandom from 'seedrandom';
+import { activeRng, seedProcessRng } from '../probability/util/live-rng.js';
 import { gammaNumber } from '../plain/number/probability.js';
 import { denseOfSize } from '../factories/matrix-bridge.js';
 import { arraySize } from '../utils/array.js';
 import { DimensionError } from '../error/DimensionError.js';
 import { multinomialExact } from '../probability/multinomial-exact.js';
-
-// =============================================================================
-// Seeded-RNG helper (shared across random / randomInt / pickRandom)
-//
-// Each exported function that needs randomness is constructed with its OWN rng
-// instance. The rng is re-seeded by calling `<fn>.seed(s)`. The default seed is
-// null → uses a time-based singleton (consistent with the mathjs default).
-// =============================================================================
-
-type RngFn = () => number;
-
-/**
- * Create a seedrandom-based PRNG.
- * seed === null → time-seeded singleton (not reproducible across sessions).
- * seed is string | number → reproducible.
- */
-function makeRng(seed: string | number | null): RngFn {
-  return seed === null
-    ? (seedrandom as (s?: unknown) => RngFn)()
-    : (seedrandom as (s: unknown) => RngFn)(String(seed));
-}
 
 // =============================================================================
 // Bernoulli numbers (number-theoretic, NOT the Bernoulli PMF)
@@ -598,16 +577,19 @@ export const permutations = /* #__PURE__ */ unaryCollectionCallback(
 // =============================================================================
 // Seeded random number generation
 //
-// Each RNG function carries a `.seed(s)` method so tests can reset the sequence.
-// This keeps the typed/ layer stateless at the module level while allowing
-// reproducible streams.
+// random / randomInt / pickRandom draw from the generator of the live config
+// (`probability/util/live-rng.ts`): `config({ randomSeed })` restarts it, and a
+// `runWithConfig({ randomSeed }, fn)` overlay has its own (#1860).
 // =============================================================================
 
-/** Internal RNG state for random / randomInt / pickRandom (shared). */
-let _rng: RngFn = makeRng(null);
+/** One draw from the generator of the live config. */
+function _rng(): number {
+  return activeRng()();
+}
 
 /**
- * Reset the internal RNG used by `random`, `randomInt`, and `pickRandom`.
+ * Reset the process-wide generator used by `random`, `randomInt`, and `pickRandom`,
+ * without changing the config. `config({ randomSeed })` is the config-level equivalent.
  *
  * Pass `null` to re-initialize with a time-based seed (non-reproducible).
  * Pass a string or number for a reproducible sequence.
@@ -618,7 +600,7 @@ let _rng: RngFn = makeRng(null);
  * randomInt(10); // same sequence
  */
 export function seedProbabilityRng(seed: string | number | null): void {
-  _rng = makeRng(seed);
+  seedProcessRng(seed);
 }
 
 /**

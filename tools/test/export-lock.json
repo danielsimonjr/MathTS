@@ -4210,6 +4210,9 @@
       "cochranQ": {
         "kind": "function"
       },
+      "codataUncertainty": {
+        "kind": "function"
+      },
       "coefficientList": {
         "kind": "function"
       },
@@ -5291,7 +5294,7 @@
         "kind": "function"
       },
       "fineStructure": {
-        "kind": "object"
+        "kind": "number"
       },
       "finiteDifferenceCoefficients": {
         "kind": "function"
@@ -7337,7 +7340,7 @@
         "kind": "object"
       },
       "sackurTetrode": {
-        "kind": "object"
+        "kind": "number"
       },
       "savgol": {
         "kind": "function"
@@ -8087,7 +8090,7 @@
         "kind": "function"
       },
       "weakMixingAngle": {
-        "kind": "object"
+        "kind": "number"
       },
       "weibullDist": {
         "kind": "function"

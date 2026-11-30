@@ -1,6 +1,7 @@
 import { factory } from '../utils/factory.js';
 import { isMatrix } from '../utils/is.js';
 import { createRng } from './util/seededRNG.js';
+import { liveRng } from './util/live-rng.js';
 import { randomMatrix } from './util/randomMatrix.js';
 import type { TypedFunction } from '../core/function/typed.js';
 import type { ConfigOptions } from '../core/config.js';
@@ -21,6 +22,9 @@ const name = 'random';
 const dependencies = ['typed', 'config', '?on'];
 
 function _createRng(config: ConfigOptions, on?: RandomDependencies['on']) {
+  // Without a config emitter (the native factory scope) draw from the live config's
+  // generator, which follows `randomSeed` (#1860).
+  if (!on) return liveRng;
   let rng = createRng(config.randomSeed);
 
   if (on) {
