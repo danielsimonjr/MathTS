@@ -120,6 +120,51 @@ export function rationalPow(base: Fraction, exp: Fraction): Fraction | null {
   return new Fraction(n, d);
 }
 
+function absBig(n: bigint): bigint {
+  return n < 0n ? -n : n;
+}
+
+/** `floor(a / b)` for `b > 0`. */
+function floorDiv(a: bigint, b: bigint): bigint {
+  const q = a / b;
+  return a % b !== 0n && a < 0n ? q - 1n : q;
+}
+
+/**
+ * The denominator of the simplest rational in the closed interval `[lo, hi]` (`lo <= hi`): the
+ * smallest denominator of any rational in it. The simplest rational of an interval holding an
+ * integer is an integer (denominator 1); otherwise both ends share the integer part `n`, and
+ * the simplest rational is `n + 1 / y` with `y` the simplest rational of the reciprocal
+ * interval, so the descent is Euclid's algorithm on the continued fractions of the two ends.
+ */
+function simplestDenominator(lo: Fraction, hi: Fraction): bigint {
+  // An interval below zero is the mirror of one above it; one holding 0 holds an integer.
+  if (hi.numerator < 0n) return simplestDenominator(hi.negate(), lo.negate());
+  if (lo.numerator <= 0n) return 1n;
+  let [ln, ld, hn, hd] = [lo.numerator, lo.denominator, hi.numerator, hi.denominator];
+  const parts: bigint[] = [];
+  let tail: bigint;
+  for (;;) {
+    const n = ln / ld; // floor: both positive
+    if (n * ld === ln) {
+      tail = n; // lo is an integer
+      break;
+    }
+    if ((n + 1n) * hd <= hn) {
+      tail = n + 1n; // the smallest integer above lo is at most hi
+      break;
+    }
+    // Both ends lie in (n, n + 1): x = n + 1/y with y in [1/(hi - n), 1/(lo - n)].
+    parts.push(n);
+    [ln, ld, hn, hd] = [hd, hn - n * hd, ld, ln - n * ld];
+  }
+  // Fold back: x = n + 1/y with y = num/den gives x = (n * num + den) / num.
+  let num = tail;
+  let den = 1n;
+  for (let i = parts.length - 1; i >= 0; i--) [num, den] = [parts[i]! * num + den, num];
+  return den;
+}
+
 /** An operand of the exact methods `divisible`, `roundTo` and `log`. */
 export type FractionOperand = Fraction | bigint | number | string;
 
@@ -706,14 +751,31 @@ export class Fraction implements IFraction {
   }
 
   /**
-   * Power (integer exponent).
+   * Power.
    *
-   * Raises numerator and denominator separately: powers of coprime integers stay coprime, so the
-   * result is already in lowest terms and no gcd or intermediate Fraction is needed.
+   * An integer exponent (a number, a bigint, or a Fraction or string with denominator 1) raises
+   * numerator and denominator separately: powers of coprime integers stay coprime, so the result
+   * is already in lowest terms and no gcd or intermediate Fraction is needed.
    *
-   * @throws TypeError if `n` is not an integer (a non-integer power is generally irrational)
+   * A Fraction (or string) exponent `p/q` gives the exact power when it is a rational number:
+   * `(9/4)^(1/2)` is `3/2`, `(8/27)^(2/3)` is `4/9`. It gives `null` when it is not (`2^(1/2)`),
+   * as `log` does (mathjs / fraction.js `pow`). A negative base with a non-integer exponent is
+   * `null` too: the principal power is not real (`(-8)^(1/3)` is `1 + 1.732i`, as `pow` of
+   * numbers gives). `null` also stands for a result beyond the exact budget of `rationalPow`.
+   *
+   * @throws TypeError if a number exponent is not an integer (read it as a Fraction instead)
+   * @throws Error `Cannot invert zero` for zero to a negative power
    */
-  pow(n: number | bigint): Fraction {
+  pow(n: number | bigint): Fraction;
+  pow(n: Fraction | string): Fraction | null;
+  pow(n: number | bigint | Fraction | string): Fraction | null {
+    if (typeof n !== 'number' && typeof n !== 'bigint') {
+      const e = toFraction(n);
+      if (e.denominator === 1n) return this.pow(e.numerator);
+      if (this.numerator < 0n) return null;
+      if (this.numerator === 0n && e.numerator < 0n) throw new Error('Cannot invert zero');
+      return rationalPow(this, e);
+    }
     if (typeof n === 'number' && !Number.isInteger(n)) {
       throw new TypeError(`Fraction.pow: exponent must be an integer (got ${n})`);
     }
@@ -793,10 +855,25 @@ export class Fraction implements IFraction {
   // ============================================================
 
   /**
-   * Return fraction already in lowest terms (no-op since constructor reduces)
+   * The fraction with the smallest denominator within `eps` of this value (`|p/q - x| <= eps`),
+   * the closest one when several share that denominator (mathjs / fraction.js
+   * `simplify(eps)`): `(3333/10000).simplify(0.01)` is `1/3`, `(415/93).simplify(0.001)` is
+   * `58/13`. The smallest denominator is the one of the simplest rational of the interval
+   * `[x - eps, x + eps]` (the Stern-Brocot / continued-fraction descent), in exact arithmetic.
+   * Returns this instance when nothing simpler is within `eps` (`eps = 0` keeps the value).
+   *
+   * Before #1878 this was a no-op that returned `this` (the constructor already reduces).
+   * @param eps - the error bound, 0.001 by default (a Fraction, a bigint, a number or a string)
+   * @throws RangeError when `eps` is negative
    */
-  simplify(): Fraction {
-    return this; // Already simplified in constructor
+  simplify(eps: FractionOperand = 0.001): Fraction {
+    const e = toFraction(eps);
+    if (e.numerator < 0n) throw new RangeError('Fraction.simplify: eps must not be negative');
+    const q = simplestDenominator(this.subtract(e), this.add(e));
+    if (q === this.denominator) return this;
+    // The integer p nearest to x * q, a tie toward +Infinity (`round`).
+    const p = floorDiv(2n * this.numerator * q + this.denominator, 2n * this.denominator);
+    return new Fraction(p, q);
   }
 
   /**
@@ -950,10 +1027,32 @@ export class Fraction implements IFraction {
   }
 
   /**
-   * Get the GCD of numerator and denominator (always 1 since we reduce)
+   * The greatest common divisor of two rationals (mathjs / fraction.js `gcd`): the largest
+   * rational `g >= 0` with `this / g` and `other / g` both integers, which is the gcd of the
+   * numerators over the lcm of the denominators. `(3/4).gcd(1/6)` is `1/12`; `gcd(0, 0)` is 0.
+   *
+   * Before #1878 this took no argument and returned `1n` (the gcd of the reduced numerator and
+   * denominator), which every caller expecting the gcd of two values read as a wrong result.
+   * @param other - a Fraction, a bigint, a number or a string (read by the constructor)
    */
-  gcd(): bigint {
-    return 1n; // Always reduced
+  gcd(other: FractionOperand): Fraction {
+    const b = toFraction(other);
+    const den = (this.denominator / gcd(this.denominator, b.denominator)) * b.denominator;
+    return new Fraction(gcd(absBig(this.numerator), absBig(b.numerator)), den);
+  }
+
+  /**
+   * The least common multiple of two rationals (mathjs / fraction.js `lcm`): the smallest
+   * rational `m >= 0` that is an integer multiple of both, which is the lcm of the numerators
+   * over the gcd of the denominators. `(3/4).lcm(1/6)` is `3/2`; it is 0 when either is 0.
+   * @param other - a Fraction, a bigint, a number or a string (read by the constructor)
+   */
+  lcm(other: FractionOperand): Fraction {
+    const b = toFraction(other);
+    if (this.numerator === 0n || b.numerator === 0n) return new Fraction(0n, 1n);
+    const a = absBig(this.numerator);
+    const c = absBig(b.numerator);
+    return new Fraction((a / gcd(a, c)) * c, gcd(this.denominator, b.denominator));
   }
 
   /**

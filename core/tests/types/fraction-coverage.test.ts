@@ -145,9 +145,13 @@ describe('Fraction (coverage supplement)', () => {
     });
   });
 
-  describe('gcd of a reduced fraction', () => {
-    it('is always 1', () => {
-      expect(new Fraction(6n, 8n).gcd()).toBe(1n);
+  describe('gcd of two fractions', () => {
+    // #1878: `gcd()` took no argument and returned 1n (the gcd of the reduced numerator and
+    // denominator), a stub. It is now the gcd of two rationals (fraction.js semantics):
+    // gcd(6/8, 1/6) = gcd(3/4, 1/6) = gcd(3, 1) / lcm(4, 6) = 1/12.
+    it('is the gcd of the numerators over the lcm of the denominators', () => {
+      const g = new Fraction(6n, 8n).gcd(new Fraction(1n, 6n));
+      expect([g.numerator, g.denominator]).toEqual([1n, 12n]);
     });
   });
 

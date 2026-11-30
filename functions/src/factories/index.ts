@@ -2131,9 +2131,35 @@ interface NumberFunction {
 /** Read the text of a number: `'NaN'` gives NaN, and a text that is not a number throws. */
 function numberOfText(x: string): number {
   if (x === 'NaN') return NaN;
+  const sized = numberOfSizedRadixText(x);
+  if (sized !== undefined) return sized;
   const n = Number(x);
   if (Number.isNaN(n)) throw new SyntaxError(`String "${x}" is not a valid number`);
   return n;
+}
+
+/**
+ * A binary, octal or hexadecimal integer with a word-size suffix (`0b11111111i8`, `0xffi8`,
+ * `0o777i16`) as the signed integer of that many bits in two's complement: `0xffi8` is -1,
+ * `0x7fi8` is 127 (mathjs `number`, #1878). Undefined for any other text. The digits are read
+ * exactly (a bigint), so a 64-bit word is not rounded before the range check.
+ * @throws SyntaxError when the digits do not fit in the word
+ */
+function numberOfSizedRadixText(x: string): number | undefined {
+  const match = /^\s*(0[box][0-9a-fA-F]+)i([0-9]+)\s*$/.exec(x);
+  if (match === null) return undefined;
+  const [, digits, size] = match;
+  let value: bigint;
+  try {
+    value = BigInt(digits!);
+  } catch {
+    throw new SyntaxError(`String "${x}" is not a valid number`);
+  }
+  const bits = BigInt(size!);
+  if (bits === 0n || value > (1n << bits) - 1n) {
+    throw new SyntaxError(`String "${x}" is out of range for a ${size}-bit word`);
+  }
+  return Number(value >= 1n << (bits - 1n) ? value - (1n << bits) : value);
 }
 
 /**

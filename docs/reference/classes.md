@@ -102,28 +102,29 @@ Fraction.compare(a, b); // ordering comparison (number)
 
 ### Instance methods
 
-| Method                                                            | Returns             | Description                                       |
-| ----------------------------------------------------------------- | ------------------- | ------------------------------------------------- |
-| `add(other)`                                                      | `Fraction`          | Addition                                          |
-| `subtract(other)` (alias `sub`)                                   | `Fraction`          | Subtraction                                       |
-| `multiply(other)` (alias `mul`)                                   | `Fraction`          | Multiplication                                    |
-| `divide(other)` (alias `div`)                                     | `Fraction`          | Division                                          |
-| `negate()`                                                        | `Fraction`          | Negation                                          |
-| `abs()`                                                           | `Fraction`          | Absolute value                                    |
-| `inverse()`                                                       | `Fraction`          | Reciprocal                                        |
-| `pow(n)`                                                          | `Fraction`          | Integer power                                     |
-| `mod(other)`                                                      | `Fraction`          | Remainder                                         |
-| `simplify()`                                                      | `Fraction`          | Reduce to lowest terms                            |
-| `floor()` `ceil()` `round()` `trunc()`                            | `Fraction`          | Integer rounding                                  |
-| `equals(other)` `compare(other)`                                  | boolean / number    | Comparison (also `lessThan`, `greaterThan`, …)    |
-| `isZero()` `isPositive()` `isNegative()` `isInteger()` `isUnit()` | `boolean`           | Tests                                             |
-| `sign()` `clone()`                                                | number / `Fraction` | Sign / copy                                       |
-| `toNumber()`                                                      | `number`            | Convert to floating-point                         |
-| `toDecimal(precision?)`                                           | `string`            | Decimal expansion (repeating part in parentheses) |
-| `toLatex()`                                                       | `string`            | LaTeX `\frac{n}{d}`                               |
-| `toMixed()`                                                       | object              | `{ whole, numerator, denominator }`               |
-| `toContinuedFraction()`                                           | `bigint[]`          | Continued-fraction terms                          |
-| `toJSON()`                                                        | object              | `{ mathts: 'Fraction', n, d }`                    |
+| Method                                                            | Returns             | Description                                                                       |
+| ----------------------------------------------------------------- | ------------------- | --------------------------------------------------------------------------------- |
+| `add(other)`                                                      | `Fraction`          | Addition                                                                          |
+| `subtract(other)` (alias `sub`)                                   | `Fraction`          | Subtraction                                                                       |
+| `multiply(other)` (alias `mul`)                                   | `Fraction`          | Multiplication                                                                    |
+| `divide(other)` (alias `div`)                                     | `Fraction`          | Division                                                                          |
+| `negate()`                                                        | `Fraction`          | Negation                                                                          |
+| `abs()`                                                           | `Fraction`          | Absolute value                                                                    |
+| `inverse()`                                                       | `Fraction`          | Reciprocal                                                                        |
+| `pow(n)`                                                          | `Fraction` / `null` | Power; a Fraction exponent gives the exact power, or `null` when it is irrational |
+| `mod(other)`                                                      | `Fraction`          | Remainder                                                                         |
+| `simplify(eps = 0.001)`                                           | `Fraction`          | Fraction with the smallest denominator within `eps`                               |
+| `gcd(other)` `lcm(other)`                                         | `Fraction`          | gcd / lcm of two rationals                                                        |
+| `floor()` `ceil()` `round()` `trunc()`                            | `Fraction`          | Integer rounding                                                                  |
+| `equals(other)` `compare(other)`                                  | boolean / number    | Comparison (also `lessThan`, `greaterThan`, …)                                    |
+| `isZero()` `isPositive()` `isNegative()` `isInteger()` `isUnit()` | `boolean`           | Tests                                                                             |
+| `sign()` `clone()`                                                | number / `Fraction` | Sign / copy                                                                       |
+| `toNumber()`                                                      | `number`            | Convert to floating-point                                                         |
+| `toDecimal(precision?)`                                           | `string`            | Decimal expansion (repeating part in parentheses)                                 |
+| `toLatex()`                                                       | `string`            | LaTeX `\frac{n}{d}`                                                               |
+| `toMixed()`                                                       | object              | `{ whole, numerator, denominator }`                                               |
+| `toContinuedFraction()`                                           | `bigint[]`          | Continued-fraction terms                                                          |
+| `toJSON()`                                                        | object              | `{ mathts: 'Fraction', n, d }`                                                    |
 
 ### Type guard
 
@@ -287,6 +288,8 @@ Unit.parse('9.8 m/s^2'); // parse a unit string
 Unit.fromJSON(new Unit(5, 'm').toJSON()); // deserialize the { mathts: 'Unit', value, unit, fixPrefix, skipSimp } envelope
 Unit.setUnitSystem('si'); // select the unit system used for conversions
 ```
+
+The product or quotient of units prints in the unit system's unit for its dimension when there is one (`2 N * 3 m` is `6 J`). The default `auto` system takes an operand's own unit for that dimension and the SI unit otherwise; a unit parsed elsewhere does not change it. See the units package README for the full rule.
 
 `Unit.createUnit(defs, options?)` defines units, `Unit.deleteUnit(name)` removes one, `Unit.isValuelessUnit(name)` tests whether a name resolves to a known unit, and `Unit.PREFIXES` / `Unit.UNITS` expose the prefix and unit tables.
 

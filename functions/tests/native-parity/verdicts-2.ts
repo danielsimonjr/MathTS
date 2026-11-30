@@ -55,10 +55,6 @@ const NONNUMBER_MATRIX = v(
   'gap',
   'matrix algorithms that accept only number elements: pow(matrix, n), schur, lyap, sylvester with BigNumber or bigint entries ("DenseMatrix nested array must contain numbers", "schur: only real (number) matrices")'
 );
-const SET_BIGINT = v(
-  'native-wrong',
-  'set functions of bigint elements throw "Do not know how to serialize a BigInt" (JSON.stringify used as a set key); the sets of [1n, 2n, 3n, 4n] and [3n, 4n, 5n, 6n] are well defined'
-);
 const CONFIG_TYPE = v(
   'gap',
   'the result type does not follow config.number: compare(...), re/im and unary plus of a boolean/string give a number where mathjs gives the configured type (BigNumber, Fraction, bigint)'
@@ -75,10 +71,6 @@ const STRING_ADD = v(
   'gap',
   'add and multiply refuse string operands (their variadic fast paths check the type first); subtract, divide, pow and the others convert strings like mathjs'
 );
-const COMPARE_TEXT = v(
-  'native-wrong',
-  'compareText / equalText of a string and a collection are element-wise in mathjs ([1, 0, -1], [false, true, false]); native compares with the joined string "A,B,C" and returns one scalar'
-);
 const UNIT_FUNCTION_PARAM = v(
   'native-wrong',
   'a function-valued parameter cannot be called inside a user function: twice(func, x) = func(func(x)) gives "Undefined function func"; when the scope has a function of the same name, native calls that one instead of the argument'
@@ -86,8 +78,6 @@ const UNIT_FUNCTION_PARAM = v(
 
 export const EXAMPLE_VERDICTS: Readonly<Record<string, Verdict>> = {
   'eval|default|add#4: "2.3" + "4"': STRING_ADD,
-  'eval|default|compareText#7: compareText("B", ["A", "B", "C"])': COMPARE_TEXT,
-  'eval|default|equalText#4: equalText("B", ["A", "B", "C"])': COMPARE_TEXT,
   'eval|default|eigs#1: eigs([[1, 2, 3], [4, 5, 6], [7, 8, 9]], { precision: 1e-6, eigenvectors: false })':
     v(
       'native-better',
@@ -142,7 +132,6 @@ export const EXAMPLE_PATTERNS: ReadonlyArray<VerdictPattern> = [
   [/^eval\|(BigNumber|bigint)\|(sin|cos|tan|atan2)#/, UNIT_TRIG],
   [/^eval\|[^|]+\|(reshape|random|randomInt)#/, SIZE_ARG],
   [/^eval\|[^|]+\|(pow#[34]|schur|lyap|sylvester)/, NONNUMBER_MATRIX],
-  [/^eval\|bigint\|set(Difference|Intersect|IsSubset|SymDifference|Union)#/, SET_BIGINT],
   [
     /^eval\|bigint\|setMultiplicity#/,
     v(
@@ -185,8 +174,15 @@ export const EXAMPLE_PATTERNS: ReadonlyArray<VerdictPattern> = [
   [
     /^eval\|[^|]+\|zpk2tf#/,
     v(
-      'native-wrong',
-      'zpk2tf([1, 2], [-1, -2]) under number: "bigint" / "Fraction": native coefficients contain NaN or differ; (x-1)(x-2) / ((x+1)(x+2)) has coefficients [1, -3, 2] / [1, 3, 2] exactly'
+      'native-better',
+      'zpk2tf([1, 2], [-1, -2]): (x-1)(x-2) / ((x+1)(x+2)) has the coefficients [1, -3, 2] / [1, 3, 2] exactly. Native expands bigint, Fraction and BigNumber roots in their own type and gives exactly that (#1878); mathjs gives Infinity coefficients under bigint and Fraction, refuses a non-number gain, and turns BigNumber roots into Complex numbers. Complex roots take the Complex route on both sides'
+    ),
+  ],
+  [
+    /^eval\|bigint\|hypot#3/,
+    v(
+      'native-better',
+      'hypot([3, 4, 5]) = sqrt(9 + 16 + 25) = sqrt(50) = 7.0710678118654752...; native gives that (a BigNumber, as hypot(3n, 4n, 5n)), mathjs gives 5 under number: "bigint"'
     ),
   ],
   [
@@ -195,20 +191,6 @@ export const EXAMPLE_PATTERNS: ReadonlyArray<VerdictPattern> = [
     /->native-/,
   ],
   [/^eval\|bigint\|/, BIGINT_PROMOTE, /->(kind|value)-differs$/],
-  [
-    /^eval\|Fraction\|log(10)?#4/,
-    v(
-      'gap',
-      'log(Fraction, Fraction) with an exact result (log(10000, 10) = 4) throws "Cannot implicitly convert a Fraction to BigNumber"; mathjs returns the Fraction 4'
-    ),
-  ],
-  [
-    /^eval\|Fraction\|log#[67]/,
-    v(
-      'gap',
-      'the log(Fraction, Fraction) family: log(1024, 2) and the following 2 ^ b fail under number: "Fraction"'
-    ),
-  ],
   [
     /^eval\|BigNumber\|diag#/,
     v(
@@ -222,10 +204,6 @@ export const EXAMPLE_PATTERNS: ReadonlyArray<VerdictPattern> = [
       'gap',
       'format(x, precision) with a bigint precision (what 3 is under number: "bigint") is refused'
     ),
-  ],
-  [
-    /^eval\|bigint\|hypot#3/,
-    v('gap', 'hypot of a bigint collection is refused ("expects number or BigNumber values")'),
   ],
   [
     /^unsafe\|/,
@@ -266,41 +244,17 @@ export const CLASS_VERDICTS: Readonly<Record<string, Verdict>> = {
     'equivalent',
     'n and d as numbers natively, strings in mathjs; both revive'
   ),
-  'Fraction.prototype.gcd(fraction(1,6))': v(
-    'native-wrong',
-    'Fraction.prototype.gcd is a stub that returns 1n; gcd(3/4, 1/6) = gcd(3, 1) / lcm(4, 6) = 1/12 (the function gcd(a, b) gives 1/12)'
-  ),
-  'Fraction.prototype.simplify(0.01)': v(
-    'native-wrong',
-    'Fraction.prototype.simplify is a stub that returns this; fraction.js simplify(eps) gives the simplest fraction within eps: 0.3333 -> 1/3'
-  ),
-  'Fraction.prototype.pow(fraction(1,2))': v(
-    'gap',
-    '(9/4)^(1/2) = 3/2 exactly; the method throws a RangeError, the function pow(fraction(9, 4), fraction(1, 2)) returns 3/2'
-  ),
   'Unit.prototype.hasBase("VELOCITY")': v(
     'native-better',
     'm/s has the dimensions of VELOCITY (LENGTH TIME^-1, mathjs BASE_UNITS.VELOCITY); mathjs returns false'
-  ),
-  'Unit.prototype.simplify()': v(
-    'native-wrong',
-    '2 N * 3 m prints as "37.449 EeV" natively (the same energy in exa-electronvolts); mathjs and SI give 6 J'
   ),
   'Unit.prototype.toBest(0.000000123 A)': v(
     'by-design',
     'native toBest default offset 0 (see the docs-examples verdict)'
   ),
-  'unit.system.us.toBest': v(
-    'equivalent',
-    'the value 6.000000000000001 ft^2 (float round trip through m^2) is printed in full natively; mathjs formats to 14 digits'
-  ),
-  'unit.parse|VAR': v(
-    'native-wrong',
-    'unit("1.5 VAR") throws in multiplyScalar natively: the reactive volt-ampere (value i VA in mathjs) cannot be constructed'
-  ),
   'unit.parse|ton': v(
     'by-design',
-    'native refuses the ambiguous "ton" and asks for shortton / longton / t (a deliberate native choice)'
+    '"ton" names several masses: mathjs reads it as the US short ton (2000 lb = 907.18474 kg), but it is also the UK long ton (2240 lb = 1016.0469088 kg) and, in most of the world, the metric tonne (1000 kg). Native refuses it with an AmbiguousUnitError that names the readings; each is a native unit (shortton, longton, t / tonne), so the capability is there under an unambiguous name'
   ),
   'unit.parse|tons': v('by-design', 'as ton'),
 };
@@ -309,13 +263,6 @@ export const CLASS_PATTERNS: ReadonlyArray<VerdictPattern> = [
   [
     /^Complex\.static\./,
     v('gap', 'Complex constants ZERO ONE I PI E EPSILON INFINITY NAN (pass 1 work package 9)'),
-  ],
-  [
-    /^(DenseMatrix|SparseMatrix)\.static\./,
-    v(
-      'native-wrong',
-      'the exported DenseMatrix/SparseMatrix class is not the class of matrix() results: its static diagonal / fromJSON return an instance whose isMatrix is not true'
-    ),
   ],
   [
     /^BigNumber\.prototype\.(clamp|clampedTo)\(/,
@@ -337,14 +284,12 @@ export const CLASS_PATTERNS: ReadonlyArray<VerdictPattern> = [
     v('gap', 'round to the nearest multiple of a step: no native member or function'),
   ],
   [
-    /^unit\.prefix\|.*Ah$/,
+    /^unit\.prefix\|.*tons?$/,
     v(
-      'gap',
-      'native parses "Ah" as the compound "A h", so prefixed ampere-hours (mAh, kAh, ...) are not found; mathjs defines Ah as a unit with prefixes'
+      'by-design',
+      'a prefixed ton is as ambiguous as the ton: mathjs reads kton as 1000 short tons (907 184.74 kg), but a kiloton is also 1000 metric tonnes (kt, 1e6 kg) and, most often, the energy of 1000 t of TNT (4.184e12 J). Native refuses it with an AmbiguousUnitError naming kt, 1000 shortton and 1000 longton (#1877); the masses are native units (kt, Mt, shortton, longton)'
     ),
   ],
-  [/^unit\.prefix\|.*VAR$/, v('native-wrong', 'as unit.parse|VAR')],
-  [/^unit\.prefix\|.*tons?$/, v('by-design', 'as unit.parse|ton')],
 ];
 
 export const OPTION_VERDICTS: Readonly<Record<string, Verdict>> = {
@@ -352,18 +297,12 @@ export const OPTION_VERDICTS: Readonly<Record<string, Verdict>> = {
   'add|string+number': STRING_ADD,
   'multiply|strings': STRING_ADD,
   'multiply|string*number': STRING_ADD,
-  'compareText|array': COMPARE_TEXT,
-  'equalText|array': COMPARE_TEXT,
   'eigs|complex': v('equivalent', 'the same eigenvalues +-i in another order'),
   'format|bn(1234.5678),3': v(
     'native-wrong',
     'notation "auto" with precision 3 uses fixed notation for exponents in [lowerExp, upperExp) = [-3, 5) (mathjs documented rule, and native for numbers): 1230; native prints 1.23e+3 for a BigNumber'
   ),
   'isNumeric|every kind': v('equivalent', 'isNumeric(chain) is false natively; mathjs throws'),
-  'number|bin string word': v(
-    'gap',
-    'number("0b11111111i8"): the word-size suffix of a radix literal is not parsed (also in expressions, see syntax)'
-  ),
   'pickRandom|matrix': v(
     'needs-review',
     'pickRandom(Matrix, { number }) returns an Array natively, a Matrix in mathjs'
@@ -439,11 +378,6 @@ export const SYNTAX_PATTERNS: ReadonlyArray<VerdictPattern> = [
 ];
 
 export const CONFIG_VERDICTS: Readonly<Record<string, Verdict>> = {
-  'tolerance|ceil(Array,number,Unit)': v(
-    'native-wrong',
-    'ceil([2.567 m], 2, cm) under relTol 1e-3: native 256.71 cm, exact 256.7 cm (2.567 m is 256.7 cm; the float 256.70000000000005 must snap, as it does under the default config and for ceil(256.7, 2))'
-  ),
-  'tolerance|ceil(Array,BigNumber,Unit)': v('native-wrong', 'as ceil(Array,number,Unit)'),
   'tolerance|expm(Matrix)': v(
     'native-better',
     'expm([[1, 2], [3, 4]])[0][0] = 51.968956198705 (SciPy expm); native 51.9689562, mathjs 51.96915977 under relTol 1e-3 (its Pade series stops at the config tolerance)'
@@ -456,6 +390,13 @@ export const CONFIG_VERDICTS: Readonly<Record<string, Verdict>> = {
 };
 
 export const CONFIG_PATTERNS: ReadonlyArray<VerdictPattern> = [
+  [
+    /^tolerance\|ceil\((Array|Matrix)(,number|,BigNumber)?,Unit\)$/,
+    v(
+      'native-better',
+      'ceil of [2.567 m, 3.123 m] to whole centimetres is [257 cm, 313 cm] (ceil(312.3) = 313). Native rounds the exact value of a unit in the target unit, so the comparison tolerance does not enter (#1877); mathjs under relTol 1e-3 takes 312.3 as "nearly equal" to 312 and gives 312 cm, a ceiling below the value'
+    ),
+  ],
   [/\|(sin|cos|tan|sec|csc|cot)\(Unit\)$/, UNIT_TRIG, /->native-missing$/],
   [/\|(compare\(Unit,Unit\)|unaryPlus\((boolean|string)\))$/, CONFIG_TYPE],
   [/^Fraction\|(parse|resolve|simplify|simplifyCore|derivative)\(/, FRACTION_PRINT],

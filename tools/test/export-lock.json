@@ -1404,6 +1404,9 @@
       "escape": {
         "kind": "function"
       },
+      "exactUnitValueIn": {
+        "kind": "function"
+      },
       "expm1": {
         "kind": "function"
       },

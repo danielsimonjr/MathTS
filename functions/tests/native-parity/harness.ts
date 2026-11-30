@@ -503,7 +503,10 @@ export interface Norm {
   readonly v?: unknown;
 }
 
-type Rec = Record<string, unknown>;
+type Rec = Record<string | symbol, unknown>;
+/** The prototype brands of the `@danielsimonjr/mathts-matrix` classes (`matrix/src/types/type-marker.ts`). */
+const NATIVE_DENSE_BRAND = Symbol.for('mathts.matrix.DenseMatrix');
+const NATIVE_SPARSE_BRAND = Symbol.for('mathts.matrix.SparseMatrix');
 const flag = (x: Rec, name: string): boolean => x[name] === true;
 const method = (x: Rec, name: string): AnyFn | undefined =>
   typeof x[name] === 'function' ? (x[name] as AnyFn).bind(x) : undefined;
@@ -550,6 +553,14 @@ export function normalize(x: unknown, depth = 0): Norm {
     return {
       k: storage === 'sparse' ? 'SparseMatrix' : 'DenseMatrix',
       v: normalize(data, depth + 1).v,
+    };
+  }
+  // A matrix of `@danielsimonjr/mathts-matrix` (the second native matrix family, #1878): it
+  // carries the package brand instead of the mathjs flags, and is compared by its entries.
+  if (r[NATIVE_DENSE_BRAND] === true || r[NATIVE_SPARSE_BRAND] === true) {
+    return {
+      k: r[NATIVE_SPARSE_BRAND] === true ? 'SparseMatrix' : 'DenseMatrix',
+      v: normalize(method(r, 'toArray')?.(), depth + 1).v,
     };
   }
   if (flag(r, 'isRange')) return { k: 'Range', v: [num(r.start), num(r.end), num(r.step)] };

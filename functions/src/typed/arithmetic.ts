@@ -2010,6 +2010,17 @@ function logMixedReal(a: BigNumber | number, base: BigNumber | number): BigNumbe
   );
 }
 
+/**
+ * log(x, base) of two Fractions (#1878): the exact Fraction when the logarithm is rational
+ * (`log(10000, 10)` is 4, `log(27/8, 9/4)` is 3/2; `Fraction#log`), else the logarithm of the
+ * two values as numbers (`log(3, 2)` is 1.584962500721156), as `pow` of two Fractions falls back
+ * to a number when the power is irrational. A zero or negative operand takes the number route
+ * too (-Infinity, NaN or a Complex, as `log(number, number)`).
+ */
+function logFractionBase(x: Fraction, base: Fraction): Fraction | f64 | Complex {
+  return x.log(base) ?? logRealBase(x.valueOf(), base.valueOf());
+}
+
 /** A mixed real log with Fractions cannot choose the BigNumber signature. */
 function rejectFractionLog(): never {
   throw new TypeError(
@@ -2021,7 +2032,7 @@ function rejectFractionLog(): never {
 const mixedFractionLogGuards = {
   'number | BigNumber, Fraction': rejectFractionLog,
   'Fraction, number | BigNumber': rejectFractionLog,
-  'Fraction, Fraction': rejectFractionLog,
+  'Fraction, Fraction': logFractionBase,
 };
 
 /** The public `log` of a BigNumber or number with a BigNumber or number base. */

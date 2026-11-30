@@ -172,9 +172,11 @@ describe('clone-near numeric oracles — set selectById multiplicity', () => {
     expect(setDifference([2, 2, 3], [2])).toEqual([2, 3]);
   });
 
-  it('naturalCompare string order is lexicographic, not numeric-aware', () => {
-    // 'a10' < 'a2' because '1' < '2'. Output follows sorted b1, not input order.
-    expect(setIntersect(['a2', 'a10'], ['a10', 'a2'])).toEqual(['a10', 'a2']);
+  it('naturalCompare string order is natural (numeric-aware), as compareNatural', () => {
+    // #1878: set identity and order are compareNatural, as in mathjs, so 'a2' < 'a10' (the
+    // digit runs compare as numbers). This test pinned the lexicographic order of the former
+    // JSON-text key ('a10' < 'a2'); mathjs 15.3.0 gives ['a2', 'a10']. Output follows sorted b1.
+    expect(setIntersect(['a2', 'a10'], ['a10', 'a2'])).toEqual(['a2', 'a10']);
   });
 });
 

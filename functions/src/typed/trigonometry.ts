@@ -28,7 +28,7 @@ import type {
  */
 
 import { collectionBinaryRows } from './collection-binary.js';
-import { mathTyped, Complex, BigNumber, Dual } from '@danielsimonjr/mathts-core';
+import { mathTyped, Complex, BigNumber, Dual, isFraction } from '@danielsimonjr/mathts-core';
 import type { UnitInstance } from '@danielsimonjr/mathts-core';
 
 import {
@@ -357,12 +357,14 @@ function bigHypot(xs: readonly unknown[]): BigNumber {
 }
 
 function checkedRealList(xs: readonly unknown[]): (number | BigNumber)[] {
-  for (const x of xs) {
-    if (typeof x !== 'number' && !(x instanceof BigNumber)) {
-      throw new TypeError('hypot: expects number or BigNumber values');
-    }
-  }
-  return xs as (number | BigNumber)[];
+  // A bigint or a Fraction entry is read as the BigNumber it equals, as the scalar rows do
+  // through the conversion (`hypot(3n, 4n, 5n)` is a BigNumber): a bigint array threw (#1878).
+  return xs.map((x) => {
+    if (typeof x === 'number' || x instanceof BigNumber) return x;
+    if (typeof x === 'bigint') return BigNumber.fromBigInt(x);
+    if (isFraction(x)) return BigNumber.fromFraction(x);
+    throw new TypeError('hypot: expects number, BigNumber, bigint or Fraction values');
+  });
 }
 
 // =============================================================================
