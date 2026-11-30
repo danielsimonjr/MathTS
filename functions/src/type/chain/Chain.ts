@@ -31,6 +31,12 @@ export interface ChainConstructor {
   new (value?: unknown): ChainInstance;
   fromJSON(json: ChainJSON): ChainInstance;
   createProxy(arg0: string | Record<string, unknown>, arg1?: unknown): void;
+  /**
+   * A namespace whose functions the first chain adds as methods, when the chain does not have
+   * them yet. The constructor calls it once. The native factory scope sets it, because the class
+   * is built before most factories are registered (`factories/index.ts`).
+   */
+  pendingProxies?: () => Record<string, unknown>;
   prototype: ChainInstance;
 }
 
@@ -95,6 +101,20 @@ export const createChainClass = /* #__PURE__ */ factory(
     function Chain(this: ChainInstance, value?: unknown): void {
       if (!(this instanceof Chain)) {
         throw new SyntaxError('Constructor must be called with the new operator');
+      }
+
+      const ctor = Chain as unknown as ChainConstructor;
+      const pending = ctor.pendingProxies;
+      if (pending !== undefined) {
+        ctor.pendingProxies = undefined;
+        const source = pending();
+        const prototype = Chain.prototype as Record<string, unknown>;
+        const missing: Record<string, unknown> = {};
+        for (const key of Object.keys(source)) {
+          if (key in prototype) continue;
+          Object.defineProperty(missing, key, { enumerable: true, get: () => source[key] });
+        }
+        ctor.createProxy(missing);
       }
 
       if (isChain(value)) {
