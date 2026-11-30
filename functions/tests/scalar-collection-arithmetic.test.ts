@@ -22,6 +22,7 @@ import {
   dotDivide,
   evaluate,
   matrix,
+  runWithConfig,
   sparse,
 } from '../src/index.js';
 
@@ -119,10 +120,21 @@ describe('a scalar and an array give the per-element results (#911)', () => {
   });
 
   it('reaches the same results from an expression string', () => {
-    expect(evaluate('[1,2]/2')).toEqual([0.5, 1]);
-    expect(texts(evaluate('2 m + [1 m, 2 m]'))).toEqual(['3 m', '4 m']);
-    expect(texts(evaluate('[5 m, 6 m] - 1 m'))).toEqual(['4 m', '5 m']);
-    expect(texts(evaluate('[2 m, 4 m] / 2'))).toEqual(['1 m', '2 m']);
+    // #1860: a matrix literal follows config.matrix: a matrix under the default 'Matrix' (a
+    // dense matrix, as the scalar-and-matrix rows below keep it), an Array under 'Array'.
+    expect(matrixTexts(evaluate('[1,2]/2'))).toEqual({ storage: 'dense', rows: ['0.5', '1'] });
+    expect(matrixTexts(evaluate('2 m + [1 m, 2 m]'))).toEqual({
+      storage: 'dense',
+      rows: ['3 m', '4 m'],
+    });
+    expect(matrixTexts(evaluate('[5 m, 6 m] - 1 m')).rows).toEqual(['4 m', '5 m']);
+    expect(matrixTexts(evaluate('[2 m, 4 m] / 2')).rows).toEqual(['1 m', '2 m']);
+    runWithConfig({ matrix: 'Array' }, () => {
+      expect(evaluate('[1,2]/2')).toEqual([0.5, 1]);
+      expect(texts(evaluate('2 m + [1 m, 2 m]'))).toEqual(['3 m', '4 m']);
+      expect(texts(evaluate('[5 m, 6 m] - 1 m'))).toEqual(['4 m', '5 m']);
+      expect(texts(evaluate('[2 m, 4 m] / 2'))).toEqual(['1 m', '2 m']);
+    });
   });
 });
 

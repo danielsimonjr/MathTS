@@ -13,6 +13,7 @@ export {
   compileExpr,
   parse,
   parser,
+  Parser,
   physicsScope,
   reviver,
   replacer,

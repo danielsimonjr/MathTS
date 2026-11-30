@@ -74,6 +74,18 @@ evaluate('speedOfLight'); // 2.99792458e+8 m / s, in either mode
 
 ### Scope
 
+A function that you put in the scope with `fn.rawArgs = true` receives its arguments
+unevaluated, as mathjs does: `fn(args, math, scope)`, where `args` are the argument nodes,
+`math` is the namespace the expression resolves against (the sandboxed one by default) and
+`scope` is the evaluation scope. Only your own code can set the flag; an expression cannot
+write a property of a function.
+
+```typescript
+const show = (args) => args.map(String).join('|');
+show.rawArgs = true;
+evaluate('show(x + 1, 2y)', { show }); // 'x + 1|2 y'
+```
+
 The optional scope is a plain object with variable bindings. **Assignment is disabled by
 default** (sandbox). Pass `{ unsafe: true }` as the third argument to allow `=` and
 write-back to the scope:
@@ -97,6 +109,16 @@ the result; statements on their own line are included. Assignments require
 evaluate('a = 3; b = 4; a + b', {}, { unsafe: true }); // 7  (assignments suppressed)
 evaluate('1\n2\n1+2'); // [1, 2, 3]  (newline-separated values, no assignment)
 ```
+
+One visible value is returned as itself, several as an Array, none as `undefined`. The node
+API returns every visible value as a `ResultSet` (the mathjs shape):
+
+```typescript
+parse('a = 3; b = 4\na + b').compile().evaluate({}); // ResultSet { entries: [4, 7] }
+```
+
+`parse(...).compile()` and `node.evaluate()` run the tree you built: they do not apply the
+`evaluate` validator, so use them on text you trust, or check the tree first.
 
 ---
 
@@ -205,5 +227,27 @@ scope.a; // 5
 scope.b; // 10
 ```
 
-`parser({ unsafe: true })` from `@danielsimonjr/mathts-functions` is the mathjs-style
-stateful scope (`.evaluate`, `.get`, `.set`, `.clear`).
+`parser()` from `@danielsimonjr/mathts-functions` returns an instance of its `Parser`
+class, the mathjs-style stateful scope: `evaluate` (a string or an array of strings), `get`,
+`set`, `remove`, `clear`, `getAll`, `getAllAsMap`, `toJSON` and the static
+`Parser.fromJSON`. A parser is sandboxed like `evaluate`; the opt-out is per parser,
+`parser({ unsafe: true })`, and holds for every `evaluate` of that parser:
+
+```typescript
+const p = parser({ unsafe: true });
+p.evaluate('f(x) = x^2');
+p.evaluate('f(3)'); // 9
+const back = Parser.fromJSON(JSON.parse(JSON.stringify(p), reviver));
+back.evaluate('f(3)'); // 9
+back.evaluate('y = 1'); // throws: a revived parser has the default policy
+```
+
+The JSON never carries the opt-out. `Parser.fromJSON` sets each variable by name and defines
+each function from its text; the text must be one function definition whose body passes the
+sandbox.
+
+## JSON
+
+`reviver` (with `replacer` for non-finite numbers) restores the values of `toJSON`, the AST
+nodes included: `JSON.parse(JSON.stringify(parse('2 + x')), reviver)` is the tree `parse`
+gives, and it evaluates against the same sandboxed namespace.

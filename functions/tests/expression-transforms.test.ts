@@ -25,6 +25,16 @@ const val = (r: unknown): unknown => {
   return r;
 };
 
+/**
+ * #1860: a matrix literal follows config.matrix, so under the default `'Matrix'` these results
+ * are matrices (as in mathjs). The checks below are about the one-based values: the helper
+ * asserts the matrix kind and compares the entries.
+ */
+const matrixEntries = (r: unknown): unknown => {
+  expect((r as { isMatrix?: unknown }).isMatrix).toBe(true);
+  return (r as { toArray(): unknown }).toArray();
+};
+
 describe('expression transforms — 1-based callback indices', () => {
   it('map with (value, index) callback gets ONE-based index ARRAYS (mathjs-exact)', () => {
     // The callback's index argument is a one-based index ARRAY (mathjs contract;
@@ -56,21 +66,21 @@ describe('expression transforms — 1-based callback indices', () => {
 
 describe('expression transforms — 1-based dimensions/indices on reductions', () => {
   it('row(M, 1) returns the FIRST row (was 0-based: returned the second)', () => {
-    expect(evaluate('row([[1, 2], [3, 4]], 1)')).toEqual([[1, 2]]);
+    expect(matrixEntries(evaluate('row([[1, 2], [3, 4]], 1)'))).toEqual([[1, 2]]);
   });
 
   it('column(M, 1) returns the FIRST column', () => {
-    expect(evaluate('column([[1, 2], [3, 4]], 1)')).toEqual([[1], [3]]);
+    expect(matrixEntries(evaluate('column([[1, 2], [3, 4]], 1)'))).toEqual([[1], [3]]);
   });
 
   it('max/min accept a 1-based dim argument (previously rejected)', () => {
-    expect(evaluate('max([[1, 2], [3, 4]], 1)')).toEqual([3, 4]);
-    expect(evaluate('min([[1, 2], [3, 4]], 2)')).toEqual([1, 3]);
+    expect(matrixEntries(evaluate('max([[1, 2], [3, 4]], 1)'))).toEqual([3, 4]);
+    expect(matrixEntries(evaluate('min([[1, 2], [3, 4]], 2)'))).toEqual([1, 3]);
   });
 
   it('sum/mean accept a 1-based dim argument', () => {
-    expect(evaluate('sum([[1, 2], [3, 4]], 1)')).toEqual([4, 6]);
-    expect(evaluate('mean([[1, 2], [3, 4]], 2)')).toEqual([1.5, 3.5]);
+    expect(matrixEntries(evaluate('sum([[1, 2], [3, 4]], 1)'))).toEqual([4, 6]);
+    expect(matrixEntries(evaluate('mean([[1, 2], [3, 4]], 2)'))).toEqual([1.5, 3.5]);
   });
 });
 
@@ -109,8 +119,8 @@ describe('expression transforms — 1-based subsetting and inclusive ranges (the
   });
 
   it('diff/concat/quantileSeq unchanged', () => {
-    expect(evaluate('diff([1, 4, 9, 16])')).toEqual([3, 5, 7]);
-    expect(evaluate('concat([1, 2], [3, 4])')).toEqual([1, 2, 3, 4]);
+    expect(matrixEntries(evaluate('diff([1, 4, 9, 16])'))).toEqual([3, 5, 7]);
+    expect(matrixEntries(evaluate('concat([1, 2], [3, 4])'))).toEqual([1, 2, 3, 4]);
     expect(evaluate('quantileSeq([1, 2, 3, 4, 5], 0.5)')).toBe(3);
   });
 });

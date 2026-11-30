@@ -8,6 +8,7 @@ import {
   bignumber,
   fraction,
   matrix,
+  runWithConfig,
   sparse,
   solveODE,
   solveODESystem,
@@ -472,7 +473,13 @@ describe('#923 — the public mod applies the rule to each element of an array o
   it('mod([10, 20], 0) returns [10, 20] on the public and the factory function', () => {
     expect(publicMod([10, 20], 0)).toEqual([10, 20]);
     expect(factoryModulo([10, 20], 0)).toEqual([10, 20]);
-    expect(evaluate('mod([10, 20], 0)')).toEqual([10, 20]);
+    // #1860: a matrix literal follows config.matrix: a matrix under the default 'Matrix'.
+    expect((evaluate('mod([10, 20], 0)') as unknown as { toArray(): unknown }).toArray()).toEqual([
+      10, 20,
+    ]);
+    expect(runWithConfig({ matrix: 'Array' }, () => evaluate('mod([10, 20], 0)'))).toEqual([
+      10, 20,
+    ]);
     expect((arithmeticMod as unknown as Modulo)([10, 20], 0)).toEqual([10, 20]);
   });
 

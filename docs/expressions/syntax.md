@@ -8,11 +8,20 @@ mathematical audience and is close to standard calculator notation.
 - No namespace prefix: write `sin(pi / 4)` not `Math.sin(Math.PI / 4)`.
 - Matrix indexes are **one-based** (not zero-based). Upper bound is **inclusive**.
 - Range operator: `1:4` produces a dense matrix whose `toArray()` is `[1, 2, 3, 4]`.
+- A matrix literal `[1, 2, 3]` follows `config.matrix`: a dense matrix under the default
+  `'Matrix'`, a plain Array under `'Array'` (the process-wide `config` or a `runWithConfig`
+  overlay), as in mathjs. Nested literals give one matrix: `[[1, 2], [3, 4]]` is 2 x 2, and a
+  ragged literal is a `DimensionError` under `'Matrix'`. A function without a Matrix signature
+  (a signal, point or coefficient list such as `dct`, `distance2D` or `polyFit`) receives the
+  Array form of a matrix argument, so it returns what it returns for an Array.
 - `^` is exponentiation, not bitwise XOR.
 - Implicit multiplication: `2 pi` is valid and equals `2 * pi`.
 - Chained relational operators: `5 < x < 10` means `5 < x and x < 10`.
 - Function definition syntax: `f(x) = x^2` (requires `{ unsafe: true }` on `evaluate`, like `=` assignment).
-- Multi-statement blocks with `;` or newlines produce an array of visible results.
+- Multi-statement blocks with `;` or newlines: `evaluate` returns the visible results
+  (a statement ended by `;` is hidden): one visible value as itself, several as an Array.
+  `parse(expr).compile().evaluate(scope)` returns them as a `ResultSet`, as mathjs
+  `evaluate` does.
 
 ## Operators
 
@@ -109,6 +118,12 @@ The following constants are available by name:
 
 Semicolons and newlines separate statements. Statements ending with `;` are evaluated
 for side effect only and their result is suppressed:
+
+```typescript
+evaluate('1; 2; 3'); // 3: only the last statement is visible
+evaluate('1\n2\n1 + 2'); // [1, 2, 3]
+parse('1\n2\n1 + 2').compile().evaluate(); // ResultSet { entries: [1, 2, 3] }
+```
 
 ## Implicit multiplication
 

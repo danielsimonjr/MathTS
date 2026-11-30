@@ -1,5 +1,10 @@
 import { factory } from './utils/factory.js';
-import { getDefaultEvaluate, getDefaultParse } from './evaluator/evaluate.js';
+import {
+  getDefaultEvaluate,
+  getDefaultParse,
+  reviveFunctionDefinition,
+} from './evaluator/evaluate.js';
+import { getDefaultMathScope } from './default-math-scope.js';
 import { isFunction } from './utils/is.js';
 import { createEmptyMap, toObject } from './utils/map.js';
 import { jsonTagged, type JsonTagged } from '@danielsimonjr/mathts-core/internal';
@@ -7,8 +12,31 @@ import { jsonTagged, type JsonTagged } from '@danielsimonjr/mathts-core/internal
 const name = 'Parser';
 const dependencies = ['evaluate', 'parse'] as const;
 
-/** The injected `evaluate` dependency: parse + evaluate against a scope map. */
-type EvaluateFn = (expr: string | string[], scope?: Map<string, unknown>) => unknown;
+/**
+ * The injected `evaluate` dependency: parse + evaluate against a scope map. A parser built
+ * with options (`new Parser({ unsafe: true })`) passes them as the third argument.
+ */
+type EvaluateFn = (
+  expr: string | string[],
+  scope?: Map<string, unknown>,
+  options?: Readonly<Record<string, unknown>>
+) => unknown;
+
+/**
+ * How `Parser.fromJSON` defines one serialized function (`"f(x) = x^2"`) in a parser scope
+ * under the sandbox. It must accept exactly one function definition and validate its body like
+ * any expression of a default parser, so a revived parser is as sandboxed as a fresh one. A
+ * host passes it in the factory scope as `reviveFunction`, next to its `evaluate` (it is not a
+ * mathjs dependency, so the factory's dependency list stays the mathjs one).
+ */
+type ReviveFunctionFn = (source: string, scope: Map<string, unknown>) => unknown;
+
+/**
+ * The per-parser evaluate options (`{ unsafe: true }`, or a host's own options). They live in
+ * this map, not on the object, so neither `toJSON` nor an expression can see or change them,
+ * and `Parser.fromJSON` never restores them: a revived parser has the default policy.
+ */
+const parserOptions = new WeakMap<object, Readonly<Record<string, unknown>>>();
 
 /** The subset of the injected `parse` dependency used by the Parser class. */
 interface ParseFn {
@@ -16,10 +44,17 @@ interface ParseFn {
   isDigit(c: string): boolean;
 }
 
-/** Runtime shape of a Parser instance (holds its own variable scope plus the
- *  prototype methods used internally, e.g. by `fromJSON`). */
-interface ParserInstance {
-  scope: Map<string, unknown>;
+/** The JSON of a parser: its variables, and its expression functions as definition text. */
+export type ParserJSON = JsonTagged<
+  string,
+  { variables: Record<string, unknown>; functions: Record<string, string> }
+>;
+
+/** A parser: a scope `Map` of variables and functions, and the methods that use it. */
+export interface ParserInstance {
+  readonly type: 'Parser';
+  readonly isParser: true;
+  readonly scope: Map<string, unknown>;
   evaluate(expr: string | string[]): unknown;
   get(name: string): unknown;
   getAll(): Record<string, unknown>;
@@ -27,16 +62,29 @@ interface ParserInstance {
   set(name: string, value: unknown): unknown;
   remove(name: string): void;
   clear(): void;
-  toJSON(): JsonTagged<
-    string,
-    { variables: Record<string, unknown>; functions: Record<string, string> }
-  >;
+  toJSON(): ParserJSON;
+}
+
+/** The `Parser` class: `new Parser(options?)` and `Parser.fromJSON(json)`. */
+export interface ParserConstructor {
+  /**
+   * @param options - Evaluate options of this parser, passed to every `evaluate` it runs
+   *   (`{ unsafe: true }` allows assignment and function definitions). Not serialized.
+   */
+  new (options?: Readonly<Record<string, unknown>>): ParserInstance;
+  /** A parser with the variables and functions of `json`, and the default policy. */
+  fromJSON(json: {
+    variables?: Record<string, unknown>;
+    functions?: Record<string, string>;
+  }): ParserInstance;
+  readonly prototype: ParserInstance;
 }
 
 export const createParserClass = /* #__PURE__ */ factory(
   name,
   dependencies as unknown as string[],
-  ({ evaluate, parse }: { evaluate: EvaluateFn; parse: ParseFn }) => {
+  ({ evaluate, parse }: { evaluate: EvaluateFn; parse: ParseFn }, supplied) => {
+    const reviveFunction = parserFunctionReviver(supplied);
     /**
      * @constructor Parser
      * Parser contains methods to evaluate or parse expressions, and has a number
@@ -85,7 +133,7 @@ export const createParserClass = /* #__PURE__ */ factory(
      *    parser.clear()
      *
      */
-    function Parser(this: ParserInstance) {
+    function Parser(this: ParserInstance, options?: Readonly<Record<string, unknown>>) {
       if (!(this instanceof Parser)) {
         throw new SyntaxError('Constructor must be called with the new operator');
       }
@@ -94,6 +142,10 @@ export const createParserClass = /* #__PURE__ */ factory(
         value: createEmptyMap(),
         writable: false,
       });
+      // The sandbox opt-out is per parser (`new Parser({ unsafe: true })`), never per call.
+      if (options !== undefined && options !== null && typeof options === 'object') {
+        parserOptions.set(this, Object.freeze({ ...options }));
+      }
     }
 
     /**
@@ -113,7 +165,10 @@ export const createParserClass = /* #__PURE__ */ factory(
       if (typeof expr !== 'string' && !Array.isArray(expr)) {
         throw new TypeError('String or string array expected for parameter "expr"');
       }
-      return evaluate(expr, this.scope);
+      const options = parserOptions.get(this);
+      return options === undefined
+        ? evaluate(expr, this.scope)
+        : evaluate(expr, this.scope, options);
     };
 
     /**
@@ -194,12 +249,7 @@ export const createParserClass = /* #__PURE__ */ factory(
       this.scope.clear();
     };
 
-    Parser.prototype.toJSON = function (
-      this: ParserInstance
-    ): JsonTagged<
-      string,
-      { variables: Record<string, unknown>; functions: Record<string, string> }
-    > {
+    Parser.prototype.toJSON = function (this: ParserInstance): ParserJSON {
       const json = jsonTagged('Parser', {
         variables: {} as Record<string, unknown>,
         functions: {} as Record<string, string>,
@@ -220,6 +270,14 @@ export const createParserClass = /* #__PURE__ */ factory(
       return json;
     };
 
+    /**
+     * Revive a parser from its JSON. The parser has the default policy whatever policy the
+     * serialized one had: the options are not part of the JSON. Each variable is set by name
+     * (a name such as `__proto__` is a plain key of the scope `Map`), and each function is
+     * defined through `reviveFunction`, which accepts one function definition whose body
+     * passes the sandbox. Without that dependency (a host that supplied its own `evaluate`),
+     * the function text is evaluated by the parser, under the host's policy.
+     */
     Parser.fromJSON = function (json: {
       variables?: Record<string, unknown>;
       functions?: Record<string, string>;
@@ -227,12 +285,18 @@ export const createParserClass = /* #__PURE__ */ factory(
       const parser = new (Parser as unknown as new () => ParserInstance)();
 
       Object.entries(json.variables || {}).forEach(([name, value]) => parser.set(name, value));
-      Object.entries(json.functions || {}).forEach(([_name, fn]) => parser.evaluate(fn));
+      Object.entries(json.functions || {}).forEach(([_name, fn]) => {
+        if (typeof fn !== 'string') {
+          throw new TypeError('Parser.fromJSON: a function must be given by its definition text');
+        }
+        if (reviveFunction === undefined) parser.evaluate(fn);
+        else reviveFunction(fn, parser.scope);
+      });
 
       return parser;
     };
 
-    return Parser;
+    return Parser as unknown as ParserConstructor;
   },
   { isClass: true },
   (_supplied, missing) => {
@@ -243,6 +307,21 @@ export const createParserClass = /* #__PURE__ */ factory(
     return fill;
   }
 );
+
+/**
+ * The function definer of `Parser.fromJSON` for one factory call: the host's `reviveFunction`,
+ * the sandboxed default when the parser uses the package's default `evaluate`, or `undefined`
+ * when a host supplied its own `evaluate` without one (that host keeps its own policy).
+ */
+function parserFunctionReviver(
+  supplied: Record<string, unknown> | undefined
+): ReviveFunctionFn | undefined {
+  const own = supplied?.reviveFunction;
+  if (typeof own === 'function') return own as ReviveFunctionFn;
+  if (supplied?.evaluate !== undefined) return undefined;
+  return (source, scope) =>
+    reviveFunctionDefinition(getDefaultParse(), getDefaultMathScope(), source, scope);
+}
 
 /** A compiled expression function carries its source `syntax` and `expr`. */
 type ExpressionFunction = ((...args: unknown[]) => unknown) & {

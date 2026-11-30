@@ -88,6 +88,10 @@ export function reviveInstanceValue(
         Complex: classes.Complex ?? instanceSymbols.Complex,
       });
     }
+    if (tag !== undefined && INSTANCE_CLASS_TAGS.has(tag)) {
+      const own = reviveWithClasses(value, classes);
+      if (own !== value) return own;
+    }
   }
   const numeric = nativeReviver(key, value);
   return numeric === value ? reviveWithClasses(value, classes) : numeric;
@@ -137,6 +141,15 @@ const NODE_CLASS_NAMES = [
   'RelationalNode',
   'SymbolNode',
 ] as const;
+
+/** Tags the instance revives with its own class before the native reviver (node classes too). */
+const INSTANCE_CLASS_TAGS: ReadonlySet<string> = new Set<string>([
+  'Chain',
+  'Help',
+  'Parser',
+  'ResultSet',
+  ...NODE_CLASS_NAMES,
+]);
 
 /** The node classes of the instance: a revived node evaluates in the scope of the instance. */
 function instanceNodeClasses(instance: SerializationHost): Record<string, unknown> {
