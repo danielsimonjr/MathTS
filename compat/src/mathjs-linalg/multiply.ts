@@ -715,28 +715,14 @@ export const createMultiply: LinalgFactory = /* #__PURE__ */ factory(
       const brows = b._size[0];
       const bcolumns = b._size[1];
 
-      // datatype
-      let dt: string | undefined;
-      // addScalar signature to use
-      let af: Fn = addScalar;
-      let focusAddition = false;
-      // multiplyScalar signature to use
-      let mf: Fn = multiplyScalar;
-      // zero test
-      let isZ: Fn = isZero;
-
       // process data types
       if (bothTyped(adt, bdt)) {
-        // mathjs looks the signature up before `dt` has a value, so a typed pair fails here.
-        mf = typed.find(multiplyScalar, [dt, dt]);
-        focusAddition = true;
-        if (adt === bdt) {
-          // datatype
-          dt = adt;
-          af = typed.find(addScalar, [dt, dt]);
-          isZ = typed.find(isZero, [dt]);
-          focusAddition = false;
-        }
+        // mathjs 15.3.0 looks the signature up before its `dt` has a value
+        // (`typed.find(multiplyScalar, [dt, dt])` with `dt` undefined), and that lookup throws
+        // for every typed pair. The rest of its datatype branch (the typed `addScalar`,
+        // `isZero` and the result datatype) is never reached, so it is not ported: the product
+        // below always runs on the generic scalar functions and has no datatype.
+        typed.find(multiplyScalar, [undefined, undefined]);
       }
 
       // result
@@ -749,7 +735,7 @@ export const createMultiply: LinalgFactory = /* #__PURE__ */ factory(
         index: cindex,
         ptr: cptr,
         size: [arows, bcolumns],
-        datatype: adt === a._datatype && bdt === b._datatype ? dt : undefined,
+        datatype: undefined,
       });
 
       // workspace
@@ -768,7 +754,7 @@ export const createMultiply: LinalgFactory = /* #__PURE__ */ factory(
           // b[ib, jb]
           const vbij = bdata[ib][jb];
           // check b[ib, jb] != 0, avoid loops
-          if (!isZ(vbij)) {
+          if (!isZero(vbij)) {
             // A values & index in ib column
             for (let ka0 = aptr[ib], ka1 = aptr[ib + 1], ka = ka0; ka < ka1; ka++) {
               // a row
@@ -780,15 +766,10 @@ export const createMultiply: LinalgFactory = /* #__PURE__ */ factory(
                 // add i to pattern of C
                 cindex.push(ia);
                 // x(ia) = A
-                x[ia] = mf(vbij, avalues[ka]);
+                x[ia] = multiplyScalar(vbij, avalues[ka]);
               } else {
                 // i exists in C already
-                const prod = mf(vbij, avalues[ka]);
-                if (focusAddition) {
-                  af = typed.resolve(addScalar, [x[ia], prod]).implementation;
-                  focusAddition = false;
-                }
-                x[ia] = af(x[ia], prod);
+                x[ia] = addScalar(x[ia], multiplyScalar(vbij, avalues[ka]));
               }
             }
           }

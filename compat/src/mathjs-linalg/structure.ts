@@ -26,7 +26,6 @@ import {
   type MatrixFn,
   type Scalar,
   type Sparse,
-  type SparseCtor,
   type Test,
   type Typed,
 } from './types.js';
@@ -142,10 +141,8 @@ export const createMatrix: LinalgFactory = /* #__PURE__ */ factory(
 interface IdentityDependencies {
   typed: Typed;
   config: { matrix: string };
-  matrix: MatrixFn;
   BigNumber: new (value: number) => Scalar;
   DenseMatrix: DenseCtor & DiagonalCtor;
-  SparseMatrix: SparseCtor & DiagonalCtor;
 }
 
 interface DiagonalCtor {
@@ -158,104 +155,58 @@ interface NumberLike {
 
 /** mathjs `isInteger` of a number (`utils/number.js`). */
 function isInteger(value: unknown): boolean {
-  if (typeof value === 'boolean') {
-    return true;
-  }
   return isFinite(value as number) ? value === Math.round(value as number) : false;
 }
 
-/** mathjs 15.3.0 `identity` (`function/matrix/identity.js`). */
+/**
+ * mathjs 15.3.0 `identity` (`function/matrix/identity.js`), as the functions of this scope call
+ * it: with the size of a square matrix (a number, a BigNumber under `config.number:
+ * 'BigNumber'`, or the size as an Array, which is what `size` returns in mathjs 15), and with
+ * the format `'dense'` or none. The public `identity` of the compat package is another function; this one is only
+ * reachable from the linear-algebra functions, so the signatures and formats that none of them
+ * uses (no argument, a format string alone, two sizes, a Matrix size, a sparse or unknown
+ * format, a size vector of 0 or 3 entries) are not ported.
+ */
 export const createIdentity: LinalgFactory = /* #__PURE__ */ factory(
   'identity',
-  ['typed', 'config', 'matrix', 'BigNumber', 'DenseMatrix', 'SparseMatrix'],
-  ({ typed, config, matrix, BigNumber, DenseMatrix, SparseMatrix }: IdentityDependencies) => {
-    function identity(rowsArg: unknown, colsArg: unknown, format?: string): unknown {
+  ['typed', 'config', 'BigNumber', 'DenseMatrix'],
+  ({ typed, config, BigNumber, DenseMatrix }: IdentityDependencies) => {
+    function identity(sizeArg: unknown, format?: string): unknown {
       // BigNumber constructor with the right precision
-      const big = hasFlag(rowsArg, 'isBigNumber') || hasFlag(colsArg, 'isBigNumber');
-      const rows = hasFlag(rowsArg, 'isBigNumber') ? (rowsArg as NumberLike).toNumber() : rowsArg;
-      const cols = hasFlag(colsArg, 'isBigNumber') ? (colsArg as NumberLike).toNumber() : colsArg;
-      if (!isInteger(rows) || (rows as number) < 1) {
-        throw new Error('Parameters in function identity must be positive integers');
-      }
-      if (!isInteger(cols) || (cols as number) < 1) {
+      const big = hasFlag(sizeArg, 'isBigNumber');
+      const n = big ? (sizeArg as NumberLike).toNumber() : sizeArg;
+      if (!isInteger(n) || (n as number) < 1) {
         throw new Error('Parameters in function identity must be positive integers');
       }
       const one = big ? new BigNumber(1) : 1;
       const defaultValue = big ? new BigNumber(0) : 0;
-      const size = [rows as number, cols as number];
+      const size = [n as number, n as number];
 
       // check we need to return a matrix
       if (format) {
-        // create diagonal matrix (use optimized implementation for storage format)
-        if (format === 'sparse') {
-          return SparseMatrix.diagonal(size, one, 0, defaultValue);
-        }
-        if (format === 'dense') {
-          return DenseMatrix.diagonal(size, one, 0, defaultValue);
-        }
-        throw new TypeError(`Unknown matrix type "${format}"`);
+        return DenseMatrix.diagonal(size, one, 0, defaultValue);
       }
 
       // create and resize array
       const res = (
         resize as (array: unknown[], size: number[], defaultValue: Scalar) => Scalar[][]
       )([], size, defaultValue);
-      // fill in ones on the diagonal
-      const minimum = size[0] < size[1] ? size[0] : size[1];
       // fill diagonal
-      for (let d = 0; d < minimum; d++) {
+      for (let d = 0; d < size[0]; d++) {
         res[d][d] = one;
       }
       return res;
     }
 
-    function identityVector(size: unknown[], format?: string): unknown {
-      switch (size.length) {
-        case 0:
-          return format ? matrix(format) : [];
-        case 1:
-          return identity(size[0], size[0], format);
-        case 2:
-          return identity(size[0], size[1], format);
-        default:
-          throw new Error('Vector containing two values expected');
-      }
-    }
-
     return typed('identity', {
-      '': function () {
-        return config.matrix === 'Matrix' ? matrix([]) : [];
-      },
-      string: function (format: string) {
-        return matrix(format);
-      },
       'number | BigNumber': function (rows: unknown) {
-        return identity(rows, rows, config.matrix === 'Matrix' ? 'dense' : undefined);
-      },
-      'number | BigNumber, string': function (rows: unknown, format: string) {
-        return identity(rows, rows, format);
-      },
-      'number | BigNumber, number | BigNumber': function (rows: unknown, cols: unknown) {
-        return identity(rows, cols, config.matrix === 'Matrix' ? 'dense' : undefined);
-      },
-      'number | BigNumber, number | BigNumber, string': function (
-        rows: unknown,
-        cols: unknown,
-        format: string
-      ) {
-        return identity(rows, cols, format);
+        return identity(rows, config.matrix === 'Matrix' ? 'dense' : undefined);
       },
       Array: function (size: unknown[]) {
-        return identityVector(size);
+        return identity(size[0]);
       },
       'Array, string': function (size: unknown[], format: string) {
-        return identityVector(size, format);
-      },
-      Matrix: function (size: Dense) {
-        return identityVector(size.valueOf(), size.storage());
-      },
-      'Matrix, string': function (size: Dense, format: string) {
-        return identityVector(size.valueOf(), format);
+        return identity(size[0], format);
       },
     });
   }

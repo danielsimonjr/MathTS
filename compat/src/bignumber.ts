@@ -136,8 +136,30 @@ export function compatDecimalResult(
     return changed ? mapped : value;
   }
   if (isBridgeMatrix(value)) {
-    if ((value as { _values?: unknown[] | null })._values === null) {
+    const sparseValues = (value as { _values?: unknown[] | null })._values;
+    if (sparseValues === null) {
       return value;
+    }
+    const cloneSparse: unknown = Reflect.get(value, 'clone');
+    if (
+      Reflect.get(value, 'isSparseMatrix') === true &&
+      Array.isArray(sparseValues) &&
+      typeof cloneSparse === 'function'
+    ) {
+      // A SparseMatrix keeps its layout: `map` visits every row of a column in order and
+      // would sort the row indices of a column that mathjs left unsorted (the product of
+      // two sparse matrices). Only the stored values change.
+      let changed = false;
+      const mapped = sparseValues.map((entry) => {
+        const next = compatDecimalResult(entry, instanceCtor);
+        if (next !== entry) changed = true;
+        return next;
+      });
+      if (!changed) return value;
+      const copy: unknown = Reflect.apply(cloneSparse, value, []);
+      if (typeof copy !== 'object' || copy === null) return copy;
+      Reflect.set(copy, '_values', mapped);
+      return copy;
     }
     let changed = false;
     const mapped = value.map((entry) => {

@@ -105,7 +105,6 @@ import {
   compareMathjsFractionSign,
   createCompatBernoulli,
   createCompatCompare,
-  createCompatPinv,
 } from './mathjs-parity-g06.js';
 import {
   compatLinalg,
@@ -809,8 +808,8 @@ export function create(
     () => currentConfig.legacySubset === true
   );
 
-  // G06 (#1554): pinv and bernoulli keep BigNumber / Fraction / Complex inputs;
-  // compare rejects a Complex operand the mathjs way. All compat-only adapters.
+  // G06 (#1554): bernoulli keeps BigNumber / Fraction inputs; compare rejects a Complex
+  // operand the mathjs way. All compat-only adapters.
   // mathjs 15.3.0 `to` broadcasts over Array and Matrix; the functions `to` is scalar-only.
   const compatTo = mathFunctions.factory_compatBridge.compatFactoryExports().createTo({
     typed: mathFunctions.factory_compatBridge.createCompatTyped(),
@@ -818,21 +817,12 @@ export function create(
       ReturnType<typeof mathFunctions.factory_compatBridge.compatFactoryExports>['createTo']
     >[0]['matrix'],
   }) as (...args: unknown[]) => unknown;
-  const compatPinv = createCompatPinv(mathFunctions.pinv as (...args: unknown[]) => unknown, {
-    convert: convertForeignScalar,
-    divide: shims.divide as (...args: unknown[]) => unknown,
-    equal: mathFunctions.equal as (...args: unknown[]) => unknown,
-    inv: mathFunctions.inv as (...args: unknown[]) => unknown,
-    deepEqual: mathFunctions.deepEqual as (...args: unknown[]) => unknown,
-    dotDivide: mathFunctions.dotDivide as (...args: unknown[]) => unknown,
-    dot: mathFunctions.dot as (...args: unknown[]) => unknown,
-    ctranspose: mathFunctions.ctranspose as (...args: unknown[]) => unknown,
-    multiply: shims.multiply as (...args: unknown[]) => unknown,
-    add: shims.add as (...args: unknown[]) => unknown,
-    matrix: shims.matrix as (data: unknown, storage?: 'dense' | 'sparse') => unknown,
-    complex: shims.complex as (re: number, im: number) => unknown,
-    isMatrix: shims.isMatrix as (x: unknown) => boolean,
-  });
+  // #1791: `pinv` is a function of the mathjs linear-algebra scope (see the LINALG_NAMES loop
+  // below). This entry is the path that loop keeps for a matrix of
+  // `@danielsimonjr/mathts-matrix`: the native `pinv`, after the foreign-scalar conversion.
+  const nativeClassPinv = keepSurface(mathFunctions.pinv, (...args: unknown[]) =>
+    (mathFunctions.pinv as (...a: unknown[]) => unknown)(...args.map(convertForeignScalar))
+  );
   const compatBernoulli = createCompatBernoulli(
     mathFunctions.bernoulli as (...args: unknown[]) => unknown,
     {
@@ -1437,7 +1427,7 @@ export function create(
     // #1583 / #1588: the mathjs-shaped mad and the Matrix-returning expm.
     mad: compatMad,
     expm: compatExpm,
-    pinv: compatPinv,
+    pinv: nativeClassPinv,
     format: (() => {
       const formatImpl = namedFormat as (...args: unknown[]) => string;
       const formatFn = (...args: unknown[]): string => {

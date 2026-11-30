@@ -46,43 +46,26 @@ interface UpstreamTyped {
   onMismatch: (name: string, args: unknown[], signatures: { params: string }[]) => never;
 }
 
+/**
+ * mathjs names the four classes as optional dependencies (`?BigNumber`, ...) for a custom
+ * bundle without them, and each conversion throws "no class ... provided" when its class is
+ * missing. The scope of this port always has the four classes, so those checks are not ported.
+ */
 interface TypedDependencies {
-  BigNumber?: new (value: unknown) => unknown;
-  Complex?: new (re: unknown, im?: number) => unknown;
-  DenseMatrix?: new (data: unknown[]) => unknown;
-  Fraction?: new (value: unknown) => { valueOf(): number };
+  BigNumber: new (value: unknown) => unknown;
+  Complex: new (re: unknown, im?: number) => unknown;
+  DenseMatrix: new (data: unknown[]) => unknown;
+  Fraction: new (value: unknown) => { valueOf(): number };
 }
 
 const checks: Record<string, Test> = factory_compatBridge.checks as unknown as Record<string, Test>;
-
-function throwNoBignumber(x: unknown): never {
-  throw new Error(
-    `Cannot convert value ${String(x)} into a BigNumber: no class 'BigNumber' provided`
-  );
-}
-
-function throwNoComplex(x: unknown): never {
-  throw new Error(
-    `Cannot convert value ${String(x)} into a Complex number: no class 'Complex' provided`
-  );
-}
-
-function throwNoMatrix(): never {
-  throw new Error("Cannot convert array into a Matrix: no class 'DenseMatrix' provided");
-}
-
-function throwNoFraction(x: unknown): never {
-  throw new Error(
-    `Cannot convert value ${String(x)} into a Fraction, no class 'Fraction' provided.`
-  );
-}
 
 /** The letter test of the mathjs `identifier` type. */
 const IDENTIFIER = /^\p{L}[\p{L}\d]*$/u;
 
 export const createTyped: LinalgFactory = /* #__PURE__ */ factory(
   'typed',
-  ['?BigNumber', '?Complex', '?DenseMatrix', '?Fraction'],
+  ['BigNumber', 'Complex', 'DenseMatrix', 'Fraction'],
   function createTyped({ BigNumber, Complex, DenseMatrix, Fraction }: TypedDependencies) {
     const typed = (typedFunction as UpstreamTyped).create();
 
@@ -147,10 +130,6 @@ export const createTyped: LinalgFactory = /* #__PURE__ */ factory(
         from: 'number',
         to: 'BigNumber',
         convert: function (x: number) {
-          if (!BigNumber) {
-            throwNoBignumber(x);
-          }
-
           // note: conversion from number to BigNumber can fail if x has >15 digits
           if (digits(x) > 15) {
             throw new TypeError(
@@ -168,10 +147,6 @@ export const createTyped: LinalgFactory = /* #__PURE__ */ factory(
         from: 'number',
         to: 'Complex',
         convert: function (x: number) {
-          if (!Complex) {
-            throwNoComplex(x);
-          }
-
           return new Complex(x, 0);
         },
       },
@@ -179,10 +154,6 @@ export const createTyped: LinalgFactory = /* #__PURE__ */ factory(
         from: 'BigNumber',
         to: 'Complex',
         convert: function (x: { toNumber(): number }) {
-          if (!Complex) {
-            throwNoComplex(x);
-          }
-
           return new Complex(x.toNumber(), 0);
         },
       },
@@ -214,10 +185,6 @@ export const createTyped: LinalgFactory = /* #__PURE__ */ factory(
         from: 'bigint',
         to: 'BigNumber',
         convert: function (x: bigint) {
-          if (!BigNumber) {
-            throwNoBignumber(x);
-          }
-
           return new BigNumber(x.toString());
         },
       },
@@ -225,10 +192,6 @@ export const createTyped: LinalgFactory = /* #__PURE__ */ factory(
         from: 'bigint',
         to: 'Fraction',
         convert: function (x: bigint) {
-          if (!Fraction) {
-            throwNoFraction(x);
-          }
-
           return new Fraction(x);
         },
       },
@@ -246,10 +209,6 @@ export const createTyped: LinalgFactory = /* #__PURE__ */ factory(
         from: 'Fraction',
         to: 'Complex',
         convert: function (x: { valueOf(): number }) {
-          if (!Complex) {
-            throwNoComplex(x);
-          }
-
           return new Complex(x.valueOf(), 0);
         },
       },
@@ -257,10 +216,6 @@ export const createTyped: LinalgFactory = /* #__PURE__ */ factory(
         from: 'number',
         to: 'Fraction',
         convert: function (x: number) {
-          if (!Fraction) {
-            throwNoFraction(x);
-          }
-
           const f = new Fraction(x);
           if (f.valueOf() !== x) {
             throw new TypeError(
@@ -296,10 +251,6 @@ export const createTyped: LinalgFactory = /* #__PURE__ */ factory(
         from: 'string',
         to: 'BigNumber',
         convert: function (x: string) {
-          if (!BigNumber) {
-            throwNoBignumber(x);
-          }
-
           try {
             return new BigNumber(x);
           } catch {
@@ -322,10 +273,6 @@ export const createTyped: LinalgFactory = /* #__PURE__ */ factory(
         from: 'string',
         to: 'Fraction',
         convert: function (x: string) {
-          if (!Fraction) {
-            throwNoFraction(x);
-          }
-
           try {
             return new Fraction(x);
           } catch {
@@ -337,10 +284,6 @@ export const createTyped: LinalgFactory = /* #__PURE__ */ factory(
         from: 'string',
         to: 'Complex',
         convert: function (x: string) {
-          if (!Complex) {
-            throwNoComplex(x);
-          }
-
           try {
             return new Complex(x);
           } catch {
@@ -359,10 +302,6 @@ export const createTyped: LinalgFactory = /* #__PURE__ */ factory(
         from: 'boolean',
         to: 'BigNumber',
         convert: function (x: boolean) {
-          if (!BigNumber) {
-            throwNoBignumber(x);
-          }
-
           return new BigNumber(+x);
         },
       },
@@ -377,10 +316,6 @@ export const createTyped: LinalgFactory = /* #__PURE__ */ factory(
         from: 'boolean',
         to: 'Fraction',
         convert: function (x: boolean) {
-          if (!Fraction) {
-            throwNoFraction(x);
-          }
-
           return new Fraction(+x);
         },
       },
@@ -395,10 +330,6 @@ export const createTyped: LinalgFactory = /* #__PURE__ */ factory(
         from: 'Array',
         to: 'Matrix',
         convert: function (array: unknown[]) {
-          if (!DenseMatrix) {
-            throwNoMatrix();
-          }
-
           return new DenseMatrix(array);
         },
       },
