@@ -1,0 +1,459 @@
+{
+  "description": "Native parity pass 2: documented option objects and argument forms of mathjs functions (format, print, simplify, derivative, rationalize, rounding with units, sort, eigs, solvers, norm, statistics, random, range, index/subset, concat, map/filter, matrix construction, fft, freqz, zpk2tf, solveODE, geometry, bin/oct/hex, numeric, typeOf, is*, strings). functions/tests/native-parity/options.test.ts.",
+  "mathjsVersion": "15.3.0",
+  "counts": {
+    "both-throw": 21,
+    "kind-differs": 2,
+    "mathjs-throws-native-returns": 4,
+    "native-missing": 4,
+    "native-throws-other": 1,
+    "ok": 471,
+    "value-differs": 17
+  },
+  "entries": [
+    {
+      "key": "add|string+number",
+      "cls": "native-missing",
+      "verdict": "gap",
+      "note": "add and multiply refuse string operands (their variadic fast paths check the type first); subtract, divide, pow and the others convert strings like mathjs",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":5}",
+        "native": "TypeError: add: unexpected type string at index 0"
+      }
+    },
+    {
+      "key": "add|strings",
+      "cls": "native-missing",
+      "verdict": "gap",
+      "note": "add and multiply refuse string operands (their variadic fast paths check the type first); subtract, divide, pow and the others convert strings like mathjs",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":6.3}",
+        "native": "TypeError: add: unexpected type string at index 0"
+      }
+    },
+    {
+      "key": "ceil|negative digits",
+      "cls": "both-throw",
+      "sample": {
+        "mathjs": "RangeError: number of decimals in ceil number must be in range 0-15",
+        "native": "RangeError: number of decimals in ceil number must be in range 0-15"
+      }
+    },
+    {
+      "key": "compareText|array",
+      "cls": "value-differs",
+      "verdict": "native-wrong",
+      "note": "compareText / equalText of a string and a collection are element-wise in mathjs ([1, 0, -1], [false, true, false]); native compares with the joined string \"A,B,C\" and returns one scalar",
+      "sample": {
+        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":-1}]}",
+        "native": "{\"k\":\"number\",\"v\":1}"
+      }
+    },
+    {
+      "key": "decomposition|lup toString",
+      "cls": "value-differs",
+      "verdict": "gap",
+      "note": "decomposition results (lup, qr, slu) of a mathjs expression carry a toString() that prints L, U, p; native results print as [object Object]",
+      "sample": {
+        "mathjs": "{\"k\":\"string\",\"v\":\"L: [[1, 0], [0.5, 1]]\\nU: [[2, 1], [0, 3.5]]\\nP: 0,1\"}",
+        "native": "{\"k\":\"string\",\"v\":\"[object Object]\"}"
+      }
+    },
+    {
+      "key": "decomposition|qr toString",
+      "cls": "value-differs",
+      "verdict": "gap",
+      "note": "as lup",
+      "sample": {
+        "mathjs": "{\"k\":\"string\",\"v\":\"Q: [[0.316227766016838, 0.9486832980505138], [0.9486832980505138, -0.316227766016838]]\\nR: [[3.162277660168379, 4.427188724235731], [0, 0....",
+        "native": "{\"k\":\"string\",\"v\":\"[object Object]\"}"
+      }
+    },
+    {
+      "key": "decomposition|slu toString",
+      "cls": "value-differs",
+      "verdict": "gap",
+      "note": "as lup",
+      "sample": {
+        "mathjs": "{\"k\":\"string\",\"v\":\"L: [[1, 0], [0.25, 1]]\\nU: [[4, 1], [0, 2.75]]\\np: 0,1\\nq: 0,1\\n\"}",
+        "native": "{\"k\":\"string\",\"v\":\"[object Object]\"}"
+      }
+    },
+    {
+      "key": "eigs|complex",
+      "cls": "value-differs",
+      "verdict": "equivalent",
+      "note": "the same eigenvalues +-i in another order",
+      "sample": {
+        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[0,1]},{\"k\":\"Complex\",\"v\":[0,-1]}]}",
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[0,-1]},{\"k\":\"Complex\",\"v\":[0,1]}]}"
+      }
+    },
+    {
+      "key": "equalText|array",
+      "cls": "value-differs",
+      "verdict": "native-wrong",
+      "note": "compareText / equalText of a string and a collection are element-wise in mathjs ([1, 0, -1], [false, true, false]); native compares with the joined string \"A,B,C\" and returns one scalar",
+      "sample": {
+        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"boolean\",\"v\":false},{\"k\":\"boolean\",\"v\":true},{\"k\":\"boolean\",\"v\":false}]}",
+        "native": "{\"k\":\"boolean\",\"v\":false}"
+      }
+    },
+    {
+      "key": "fix|negative digits",
+      "cls": "both-throw",
+      "sample": {
+        "mathjs": "RangeError: number of decimals in floor number must be in range 0 - 15",
+        "native": "RangeError: number of decimals in fix number must be in range 0-15"
+      }
+    },
+    {
+      "key": "floor|negative digits",
+      "cls": "both-throw",
+      "sample": {
+        "mathjs": "RangeError: number of decimals in floor number must be in range 0 - 15",
+        "native": "RangeError: number of decimals in floor number must be in range 0-15"
+      }
+    },
+    {
+      "key": "format|-255,{notation:bin,wordSize:8}",
+      "cls": "both-throw",
+      "sample": {
+        "mathjs": "Error: Value must be in range [-2^7, 2^7-1]",
+        "native": "Error: Value must be in range [-2^7, 2^7-1]"
+      }
+    },
+    {
+      "key": "format|0.000012345,{notation:bin,wordSize:8}",
+      "cls": "both-throw",
+      "sample": {
+        "mathjs": "Error: Value must be an integer",
+        "native": "Error: Value must be an integer"
+      }
+    },
+    {
+      "key": "format|0.000012345,{notation:hex,wordSize:16}",
+      "cls": "both-throw",
+      "sample": {
+        "mathjs": "Error: Value must be an integer",
+        "native": "Error: Value must be an integer"
+      }
+    },
+    {
+      "key": "format|1234.5678,{notation:bin,wordSize:8}",
+      "cls": "both-throw",
+      "sample": {
+        "mathjs": "Error: Value must be in range [-2^7, 2^7-1]",
+        "native": "Error: Value must be in range [-2^7, 2^7-1]"
+      }
+    },
+    {
+      "key": "format|1234.5678,{notation:hex,wordSize:16}",
+      "cls": "both-throw",
+      "sample": {
+        "mathjs": "Error: Value must be an integer",
+        "native": "Error: Value must be an integer"
+      }
+    },
+    {
+      "key": "format|[1/3,2],{notation:bin,wordSize:8}",
+      "cls": "both-throw",
+      "sample": {
+        "mathjs": "Error: Value must be an integer",
+        "native": "Error: Value must be an integer"
+      }
+    },
+    {
+      "key": "format|[1/3,2],{notation:hex,wordSize:16}",
+      "cls": "both-throw",
+      "sample": {
+        "mathjs": "Error: Value must be an integer",
+        "native": "Error: Value must be an integer"
+      }
+    },
+    {
+      "key": "format|bn(1234.5678),3",
+      "cls": "value-differs",
+      "verdict": "native-wrong",
+      "note": "notation \"auto\" with precision 3 uses fixed notation for exponents in [lowerExp, upperExp) = [-3, 5) (mathjs documented rule, and native for numbers): 1230; native prints 1.23e+3 for a BigNumber",
+      "sample": {
+        "mathjs": "{\"k\":\"string\",\"v\":\"1230\"}",
+        "native": "{\"k\":\"string\",\"v\":\"1.23e+3\"}"
+      }
+    },
+    {
+      "key": "format|bn(1234.5678),{notation:bin,wordSize:8}",
+      "cls": "both-throw",
+      "sample": {
+        "mathjs": "Error: Value must be in range [-2^7, 2^7-1]",
+        "native": "Error: Value must be in range [-2^7, 2^7-1]"
+      }
+    },
+    {
+      "key": "format|bn(1234.5678),{notation:hex,wordSize:16}",
+      "cls": "both-throw",
+      "sample": {
+        "mathjs": "Error: Value must be an integer",
+        "native": "Error: Value must be an integer"
+      }
+    },
+    {
+      "key": "format|cx(1/3,-2),3",
+      "cls": "value-differs",
+      "verdict": "gap",
+      "note": "format(Complex, options) ignores precision and notation (exponential, engineering, bin/oct/hex): native prints the full digits",
+      "sample": {
+        "mathjs": "{\"k\":\"string\",\"v\":\"0.333 - 2i\"}",
+        "native": "{\"k\":\"string\",\"v\":\"0.3333333333333333 - 2i\"}"
+      }
+    },
+    {
+      "key": "format|cx(1/3,-2),{notation:bin,wordSize:8}",
+      "cls": "mathjs-throws-native-returns",
+      "verdict": "gap",
+      "note": "format(Complex, options) ignores precision and notation (exponential, engineering, bin/oct/hex): native prints the full digits",
+      "sample": {
+        "mathjs": "Error: Value must be an integer",
+        "native": "{\"k\":\"string\",\"v\":\"0.3333333333333333 - 2i\"}"
+      }
+    },
+    {
+      "key": "format|cx(1/3,-2),{notation:bin}",
+      "cls": "value-differs",
+      "verdict": "gap",
+      "note": "format(Complex, options) ignores precision and notation (exponential, engineering, bin/oct/hex): native prints the full digits",
+      "sample": {
+        "mathjs": "{\"k\":\"string\",\"v\":\"0b0.010101010101010101010101010101010101010101010101010101 - 0b10i\"}",
+        "native": "{\"k\":\"string\",\"v\":\"0.3333333333333333 - 2i\"}"
+      }
+    },
+    {
+      "key": "format|cx(1/3,-2),{notation:engineering,precision:4}",
+      "cls": "value-differs",
+      "verdict": "gap",
+      "note": "format(Complex, options) ignores precision and notation (exponential, engineering, bin/oct/hex): native prints the full digits",
+      "sample": {
+        "mathjs": "{\"k\":\"string\",\"v\":\"333.3e-3 - 2.000e+0i\"}",
+        "native": "{\"k\":\"string\",\"v\":\"0.3333 - 2i\"}"
+      }
+    },
+    {
+      "key": "format|cx(1/3,-2),{notation:engineering}",
+      "cls": "value-differs",
+      "verdict": "gap",
+      "note": "format(Complex, options) ignores precision and notation (exponential, engineering, bin/oct/hex): native prints the full digits",
+      "sample": {
+        "mathjs": "{\"k\":\"string\",\"v\":\"333.3333333333333e-3 - 2e+0i\"}",
+        "native": "{\"k\":\"string\",\"v\":\"0.3333333333333333 - 2i\"}"
+      }
+    },
+    {
+      "key": "format|cx(1/3,-2),{notation:exponential,precision:3}",
+      "cls": "value-differs",
+      "verdict": "gap",
+      "note": "format(Complex, options) ignores precision and notation (exponential, engineering, bin/oct/hex): native prints the full digits",
+      "sample": {
+        "mathjs": "{\"k\":\"string\",\"v\":\"3.33e-1 - 2.00e+0i\"}",
+        "native": "{\"k\":\"string\",\"v\":\"3.333e-1 - 2.000e+0i\"}"
+      }
+    },
+    {
+      "key": "format|cx(1/3,-2),{notation:exponential}",
+      "cls": "value-differs",
+      "verdict": "gap",
+      "note": "format(Complex, options) ignores precision and notation (exponential, engineering, bin/oct/hex): native prints the full digits",
+      "sample": {
+        "mathjs": "{\"k\":\"string\",\"v\":\"3.333333333333333e-1 - 2e+0i\"}",
+        "native": "{\"k\":\"string\",\"v\":\"0.3333333333333333 - 2i\"}"
+      }
+    },
+    {
+      "key": "format|cx(1/3,-2),{notation:hex,wordSize:16}",
+      "cls": "mathjs-throws-native-returns",
+      "verdict": "gap",
+      "note": "format(Complex, options) ignores precision and notation (exponential, engineering, bin/oct/hex): native prints the full digits",
+      "sample": {
+        "mathjs": "Error: Value must be an integer",
+        "native": "{\"k\":\"string\",\"v\":\"0.3333333333333333 - 2i\"}"
+      }
+    },
+    {
+      "key": "format|cx(1/3,-2),{notation:hex}",
+      "cls": "value-differs",
+      "verdict": "gap",
+      "note": "format(Complex, options) ignores precision and notation (exponential, engineering, bin/oct/hex): native prints the full digits",
+      "sample": {
+        "mathjs": "{\"k\":\"string\",\"v\":\"0x0.55555555555554 - 0x2i\"}",
+        "native": "{\"k\":\"string\",\"v\":\"0.3333333333333333 - 2i\"}"
+      }
+    },
+    {
+      "key": "format|cx(1/3,-2),{notation:oct}",
+      "cls": "value-differs",
+      "verdict": "gap",
+      "note": "format(Complex, options) ignores precision and notation (exponential, engineering, bin/oct/hex): native prints the full digits",
+      "sample": {
+        "mathjs": "{\"k\":\"string\",\"v\":\"0o0.252525252525252525 - 0o2i\"}",
+        "native": "{\"k\":\"string\",\"v\":\"0.3333333333333333 - 2i\"}"
+      }
+    },
+    {
+      "key": "format|unit(1234.5 m),{notation:bin,wordSize:8}",
+      "cls": "both-throw",
+      "sample": {
+        "mathjs": "Error: Value must be an integer",
+        "native": "Error: Value must be an integer"
+      }
+    },
+    {
+      "key": "format|unit(1234.5 m),{notation:hex,wordSize:16}",
+      "cls": "both-throw",
+      "sample": {
+        "mathjs": "Error: Value must be an integer",
+        "native": "Error: Value must be an integer"
+      }
+    },
+    {
+      "key": "isNumeric|every kind",
+      "cls": "value-differs",
+      "verdict": "equivalent",
+      "note": "isNumeric(chain) is false natively; mathjs throws",
+      "sample": {
+        "mathjs": "{\"k\":\"string\",\"v\":\"number NaN bigint BigNumber Fraction boolean Range:throws Index:throws Object:throws Map:throws function:throws RegExp:throws Date:throws ...",
+        "native": "{\"k\":\"string\",\"v\":\"number NaN bigint BigNumber Fraction boolean Range:throws Index:throws Object:throws Map:throws function:throws RegExp:throws Date:throws ..."
+      }
+    },
+    {
+      "key": "multiply|string*number",
+      "cls": "native-missing",
+      "verdict": "gap",
+      "note": "add and multiply refuse string operands (their variadic fast paths check the type first); subtract, divide, pow and the others convert strings like mathjs",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":6}",
+        "native": "TypeError: multiply: unexpected type string at index 1"
+      }
+    },
+    {
+      "key": "multiply|strings",
+      "cls": "native-missing",
+      "verdict": "gap",
+      "note": "add and multiply refuse string operands (their variadic fast paths check the type first); subtract, divide, pow and the others convert strings like mathjs",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":6}",
+        "native": "TypeError: multiply: unexpected type string at index 0"
+      }
+    },
+    {
+      "key": "norm|matrix,-Infinity",
+      "cls": "both-throw",
+      "sample": {
+        "mathjs": "Error: Unsupported parameter value -Infinity",
+        "native": "Error: Unsupported matrix norm p=-Infinity (use 'fro', 1, 2, or Infinity)"
+      }
+    },
+    {
+      "key": "norm|matrix,3",
+      "cls": "both-throw",
+      "sample": {
+        "mathjs": "Error: Unsupported parameter value 3",
+        "native": "Error: Unsupported matrix norm p=3 (use 'fro', 1, 2, or Infinity)"
+      }
+    },
+    {
+      "key": "number|bin string word",
+      "cls": "native-throws-other",
+      "verdict": "gap",
+      "note": "number(\"0b11111111i8\"): the word-size suffix of a radix literal is not parsed (also in expressions, see syntax)",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":-1}",
+        "native": "SyntaxError: String \"0b11111111i8\" is not a valid number"
+      }
+    },
+    {
+      "key": "numeric|bigint->BigNumber",
+      "cls": "both-throw",
+      "sample": {
+        "mathjs": "TypeError: Cannot convert 12 of type \"bigint\"; valid input types are string, number, BigNumber, Fraction",
+        "native": "TypeError: Cannot convert 12 of type \"bigint\"; valid input types are string, number, BigNumber, Fraction"
+      }
+    },
+    {
+      "key": "numeric|bigint->Fraction",
+      "cls": "both-throw",
+      "sample": {
+        "mathjs": "TypeError: Cannot convert 12 of type \"bigint\"; valid input types are string, number, BigNumber, Fraction",
+        "native": "TypeError: Cannot convert 12 of type \"bigint\"; valid input types are string, number, BigNumber, Fraction"
+      }
+    },
+    {
+      "key": "numeric|bigint->bigint",
+      "cls": "both-throw",
+      "sample": {
+        "mathjs": "TypeError: Cannot convert 12 of type \"bigint\"; valid input types are string, number, BigNumber, Fraction",
+        "native": "TypeError: Cannot convert 12 of type \"bigint\"; valid input types are string, number, BigNumber, Fraction"
+      }
+    },
+    {
+      "key": "numeric|bigint->number",
+      "cls": "both-throw",
+      "sample": {
+        "mathjs": "TypeError: Cannot convert 12 of type \"bigint\"; valid input types are string, number, BigNumber, Fraction",
+        "native": "TypeError: Cannot convert 12 of type \"bigint\"; valid input types are string, number, BigNumber, Fraction"
+      }
+    },
+    {
+      "key": "pickRandom|matrix",
+      "cls": "kind-differs",
+      "verdict": "needs-review",
+      "note": "pickRandom(Matrix, { number }) returns an Array natively, a Matrix in mathjs",
+      "sample": {
+        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":3}]}",
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":2}]}"
+      }
+    },
+    {
+      "key": "prod|dim 0",
+      "cls": "mathjs-throws-native-returns",
+      "sample": {
+        "mathjs": "Error: prod(A, dim) is not yet supported",
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":4},{\"k\":\"number\",\"v\":12},{\"k\":\"number\",\"v\":24}]}"
+      }
+    },
+    {
+      "key": "randomInt|bigint",
+      "cls": "kind-differs",
+      "verdict": "gap",
+      "note": "randomInt(1n, 6n) returns a number natively; mathjs returns a bigint",
+      "sample": {
+        "mathjs": "{\"k\":\"bigint\",\"v\":\"2\"}",
+        "native": "{\"k\":\"number\",\"v\":3}"
+      }
+    },
+    {
+      "key": "round|negative digits",
+      "cls": "mathjs-throws-native-returns",
+      "sample": {
+        "mathjs": "Error: Number of decimals in function round must be an integer from 0 to 15 inclusive",
+        "native": "{\"k\":\"number\",\"v\":1200}"
+      }
+    },
+    {
+      "key": "solveODE|maxIter",
+      "cls": "both-throw",
+      "sample": {
+        "mathjs": "Error: Maximum number of iterations reached, try changing options",
+        "native": "Error: solveODE RK45: exceeded maxIter=3 accepted steps (3 accepted of 3 attempts, last t=0.31, target t=100). Explicit RK stopped before..."
+      }
+    },
+    {
+      "key": "solveODE|method RK23",
+      "cls": "value-differs",
+      "verdict": "native-better",
+      "note": "y(1) of y' = -y: native RK23 is within 1e-4 of exp(-1); mathjs RK23 with its default tolerances is not",
+      "sample": {
+        "mathjs": "{\"k\":\"boolean\",\"v\":false}",
+        "native": "{\"k\":\"boolean\",\"v\":true}"
+      }
+    }
+  ]
+}
