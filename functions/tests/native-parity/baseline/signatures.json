@@ -2518,8 +2518,8 @@
       "fn": "map",
       "sig": "Matrix,function",
       "cls": "value-differs",
-      "verdict": "needs-review",
-      "note": "a sparse map whose callback returns an array per element; mathjs drops the results to 0, native stores them (#1852 row 8: native keeps the datatype of sparse map results)",
+      "verdict": "native-better",
+      "note": "map(A, f)[i,j] is f(A[i,j], [i,j], A) by definition. The sample callback returns an array (compare(value, index) is element-wise); native stores that result, mathjs 15.3.0 tests it with equalScalar against 0, reads the array as zero and drops it, so its sparse map does not hold f values (#1852 row 8)",
       "sample": {
         "args": "sparse([[1,2],[3,4]]), (a,b)=>compare(a,b)",
         "mathjs": "{\"k\":\"SparseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":0}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":0}]}]}",
@@ -2914,7 +2914,7 @@
       "note": "weights length mismatch",
       "sample": {
         "args": "[[1,2],[3,4]], sparse([[1,2],[3,4]])",
-        "mathjs": "{\"k\":\"number\",\"v\":2}",
+        "mathjs": "{\"k\":\"number\",\"v\":3}",
         "native": "RangeError: weights must have the same length as the array"
       }
     },
@@ -2974,7 +2974,7 @@
       "note": "weights length mismatch",
       "sample": {
         "args": "sparse([[1,2],[3,4]]), [[1,2],[3,4]]",
-        "mathjs": "{\"k\":\"number\",\"v\":4}",
+        "mathjs": "{\"k\":\"number\",\"v\":2}",
         "native": "RangeError: weights must have the same length as the array"
       }
     },
@@ -2998,7 +2998,7 @@
       "note": "weights length mismatch",
       "sample": {
         "args": "sparse([[1,2],[3,4]]), sparse([[1,2],[3,4]])",
-        "mathjs": "{\"k\":\"number\",\"v\":2}",
+        "mathjs": "{\"k\":\"number\",\"v\":3}",
         "native": "RangeError: weights must have the same length as the array"
       }
     },
@@ -3312,7 +3312,7 @@
       "note": "a negative bound or count; mathjs returns, native rejects the out-of-domain argument",
       "sample": {
         "args": "-3",
-        "mathjs": "{\"k\":\"number\",\"v\":-0.1702901345}",
+        "mathjs": "{\"k\":\"number\",\"v\":-0.0009665082933}",
         "native": "RangeError: max must be non-negative"
       }
     },
@@ -3372,7 +3372,7 @@
       "note": "a negative bound or count; mathjs returns, native rejects the out-of-domain argument",
       "sample": {
         "args": "-3n",
-        "mathjs": "{\"k\":\"bigint\",\"v\":\"-1\"}",
+        "mathjs": "{\"k\":\"bigint\",\"v\":\"-3\"}",
         "native": "RangeError: max must be a positive integer"
       }
     },
@@ -4290,8 +4290,8 @@
       "fn": "zpk2tf",
       "sig": "Array,Array",
       "cls": "value-differs",
-      "verdict": "needs-review",
-      "note": "a 2-D zeros/poles input that mathjs does not define (#1589 / plan G19); both produce non-finite coefficients",
+      "verdict": "native-better",
+      "note": "the zeros/poles [[1,2],[3,4]] are 2-D: an entry [1,2] is no complex root, so the factor (s - root) and every coefficient it enters are undefined. Native returns NaN there (the IEEE value of an undefined result); mathjs 15.3.0 returns Infinity + Infinity i, a magnitude claim the input does not support. Native does not throw: compat matches mathjs through this path (compat/tests/parity/g19-zpk2tf.test.ts). SciPy zpk2tf defines a 2-D z as one numerator per row, which neither library implements",
       "sample": {
         "args": "[[1,2],[3,4]], [[1,2],[3,4]]",
         "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[1,0]},{\"k\":\"Complex\",\"v\":[\"Infinity\",\"Infinity\"]},{\"k\":\"Complex\",\"v\":[\"Infinity\",\"Infinity\"]}]},{\"k\":...",
@@ -4302,7 +4302,7 @@
       "fn": "zpk2tf",
       "sig": "Array,Array,number",
       "cls": "value-differs",
-      "verdict": "needs-review",
+      "verdict": "native-better",
       "note": "see zpk2tf(Array,Array)",
       "sample": {
         "args": "[[1,2],[3,4]], [[1,2],[3,4]], -3",
@@ -4314,7 +4314,7 @@
       "fn": "zpk2tf",
       "sig": "Matrix,Matrix",
       "cls": "value-differs",
-      "verdict": "needs-review",
+      "verdict": "native-better",
       "note": "see zpk2tf(Array,Array)",
       "sample": {
         "args": "sparse([[1,2],[3,4]]), sparse([[1,2],[3,4]])",
@@ -4326,7 +4326,7 @@
       "fn": "zpk2tf",
       "sig": "Matrix,Matrix,number",
       "cls": "value-differs",
-      "verdict": "needs-review",
+      "verdict": "native-better",
       "note": "see zpk2tf(Array,Array)",
       "sample": {
         "args": "sparse([[1,2],[3,4]]), sparse([[1,2],[3,4]]), -3",

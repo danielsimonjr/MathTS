@@ -150,9 +150,11 @@ export const VERDICTS: Readonly<Record<string, VerdictNote>> = {
     'a negative precision (-3); mathjs prints "i", native ignores the invalid precision'
   ),
   'map(Matrix,function)': v(
-    'needs-review',
-    'a sparse map whose callback returns an array per element; mathjs drops the results to 0, ' +
-      'native stores them (#1852 row 8: native keeps the datatype of sparse map results)'
+    'native-better',
+    'map(A, f)[i,j] is f(A[i,j], [i,j], A) by definition. The sample callback returns an array ' +
+      '(compare(value, index) is element-wise); native stores that result, mathjs 15.3.0 tests ' +
+      'it with equalScalar against 0, reads the array as zero and drops it, so its sparse map ' +
+      'does not hold f values (#1852 row 8)'
   ),
   'std(Matrix,BigNumber)': STAT_SPARSE,
   'std(Matrix,BigNumber,string)': STAT_SPARSE,
@@ -175,13 +177,17 @@ export const VERDICTS: Readonly<Record<string, VerdictNote>> = {
     'zeta(-3) = 1/120; native 0.008333333333, mathjs 0.008333334577 (plan G18, #1585)'
   ),
   'zpk2tf(Array,Array)': v(
-    'needs-review',
-    'a 2-D zeros/poles input that mathjs does not define (#1589 / plan G19); both produce ' +
-      'non-finite coefficients'
+    'native-better',
+    'the zeros/poles [[1,2],[3,4]] are 2-D: an entry [1,2] is no complex root, so the factor ' +
+      '(s - root) and every coefficient it enters are undefined. Native returns NaN there (the ' +
+      'IEEE value of an undefined result); mathjs 15.3.0 returns Infinity + Infinity i, a ' +
+      'magnitude claim the input does not support. Native does not throw: compat matches ' +
+      'mathjs through this path (compat/tests/parity/g19-zpk2tf.test.ts). SciPy zpk2tf defines ' +
+      'a 2-D z as one numerator per row, which neither library implements'
   ),
-  'zpk2tf(Array,Array,number)': v('needs-review', 'see zpk2tf(Array,Array)'),
-  'zpk2tf(Matrix,Matrix)': v('needs-review', 'see zpk2tf(Array,Array)'),
-  'zpk2tf(Matrix,Matrix,number)': v('needs-review', 'see zpk2tf(Array,Array)'),
+  'zpk2tf(Array,Array,number)': v('native-better', 'see zpk2tf(Array,Array)'),
+  'zpk2tf(Matrix,Matrix)': v('native-better', 'see zpk2tf(Array,Array)'),
+  'zpk2tf(Matrix,Matrix,number)': v('native-better', 'see zpk2tf(Array,Array)'),
 
   // --- kind-differs -------------------------------------------------------------------------
   'atan2(SparseMatrix,Array)': v(

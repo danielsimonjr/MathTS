@@ -3,11 +3,10 @@
   "counts": {
     "by-design": 5,
     "differs": 1,
-    "kind-differs": 6,
     "native-better": 5,
     "native-equivalent": 18,
     "native-stricter": 1,
-    "ok": 67
+    "ok": 73
   },
   "checks": [
     {
@@ -387,13 +386,13 @@
     },
     {
       "id": "syntax.transpose",
-      "status": "kind-differs",
-      "note": "mathjs DenseMatrix; native Array"
+      "status": "ok",
+      "note": ""
     },
     {
       "id": "syntax.bitwise",
-      "status": "kind-differs",
-      "note": "mathjs DenseMatrix; native Array"
+      "status": "ok",
+      "note": ""
     },
     {
       "id": "syntax.optional-chaining",
@@ -422,8 +421,8 @@
     },
     {
       "id": "syntax.elementwise",
-      "status": "kind-differs",
-      "note": "mathjs DenseMatrix; native Array"
+      "status": "ok",
+      "note": ""
     },
     {
       "id": "syntax.hex-binary",
@@ -452,8 +451,8 @@
     },
     {
       "id": "transform.max-dim",
-      "status": "kind-differs",
-      "note": "mathjs DenseMatrix; native Array"
+      "status": "ok",
+      "note": ""
     },
     {
       "id": "transform.subset-index",
@@ -462,8 +461,8 @@
     },
     {
       "id": "transform.column",
-      "status": "kind-differs",
-      "note": "mathjs DenseMatrix; native Array"
+      "status": "ok",
+      "note": ""
     },
     {
       "id": "transform.range-inclusive",
@@ -482,8 +481,8 @@
     },
     {
       "id": "transform.sum-dim",
-      "status": "kind-differs",
-      "note": "mathjs DenseMatrix; native Array"
+      "status": "ok",
+      "note": ""
     },
     {
       "id": "rawArgs",

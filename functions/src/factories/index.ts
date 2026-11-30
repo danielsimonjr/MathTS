@@ -1958,8 +1958,16 @@ export const bignumber = factoryScope.bignumber as {
   /** A collection (an array, a matrix, a unit) converts element by element. */
   (x: object): unknown;
 };
-/** A dense matrix, or a sparse matrix when `format` is `'sparse'`. */
-export const matrix = factoryScope.matrix as (data?: unknown, format?: string) => BridgeMatrix;
+/**
+ * A dense matrix, or a sparse matrix when `format` is `'sparse'`. `datatype` sets the datatype
+ * of the result (a matrix argument keeps its own when none is given); `matrix(format, datatype)`
+ * is an empty matrix of that datatype.
+ */
+export const matrix = factoryScope.matrix as (
+  data?: unknown,
+  format?: string,
+  datatype?: string
+) => BridgeMatrix;
 export const sparse = factoryScope.createSparseMatrix as (data?: unknown) => BridgeMatrix;
 /**
  * Map a conversion over an array or a matrix, element-wise. The function returns `undefined`

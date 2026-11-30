@@ -8,6 +8,12 @@ mathematical audience and is close to standard calculator notation.
 - No namespace prefix: write `sin(pi / 4)` not `Math.sin(Math.PI / 4)`.
 - Matrix indexes are **one-based** (not zero-based). Upper bound is **inclusive**.
 - Range operator: `1:4` produces a dense matrix whose `toArray()` is `[1, 2, 3, 4]`.
+- A matrix literal `[1, 2, 3]` follows `config.matrix`: a dense matrix under the default
+  `'Matrix'`, a plain Array under `'Array'` (the process-wide `config` or a `runWithConfig`
+  overlay), as in mathjs. Nested literals give one matrix: `[[1, 2], [3, 4]]` is 2 x 2, and a
+  ragged literal is a `DimensionError` under `'Matrix'`. A function without a Matrix signature
+  (a signal, point or coefficient list such as `dct`, `distance2D` or `polyFit`) receives the
+  Array form of a matrix argument, so it returns what it returns for an Array.
 - `^` is exponentiation, not bitwise XOR.
 - Implicit multiplication: `2 pi` is valid and equals `2 * pi`.
 - Chained relational operators: `5 < x < 10` means `5 < x and x < 10`.

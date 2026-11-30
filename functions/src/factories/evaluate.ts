@@ -146,6 +146,120 @@ const transforms: Record<string, unknown> = {};
   for (const key of EVALUATE_SCOPE_OMIT) delete mwt[key];
 }
 
+// ---------------------------------------------------------------------------
+// Step 1c: Array arguments for the plain-array functions (#1860)
+// ---------------------------------------------------------------------------
+// A matrix literal is a matrix under the default `config.matrix: 'Matrix'`. The typed functions
+// declare their Matrix signatures, and the expression passes them the matrix. Most of the other
+// (plain) functions of the namespace take plain arrays (`number[]`, `number[][]`): a signal, a
+// point, a coefficient list, an adjacency array. Given a matrix, they throw or read `m[0]` as
+// undefined. The expression language hands such a function the Array form of a matrix argument,
+// so `dct([1, 2, 3, 4])` gives what `dct([1, 2, 3, 4])` gives in JavaScript.
+
+/**
+ * Plain functions that take a matrix as a matrix and are passed it unchanged: the constructors
+ * keep the storage, the type guards test the kind, the converters and decompositions return a
+ * matrix for a matrix, and `matrixPinv` and the CSparse kernels (`cs*`) need a matrix.
+ */
+const MATRIX_ARGUMENT_FUNCTIONS: ReadonlySet<string> = new Set([
+  'bigint',
+  'bignumber',
+  'boolean',
+  'complex',
+  'eigs',
+  'generalizedEig',
+  'identityMutation',
+  'integerNthRoot',
+  'inv',
+  'isArray',
+  'isCollection',
+  'isDenseMatrix',
+  'isMatrix',
+  'isObject',
+  'isSparseMatrix',
+  'matrix',
+  'matrixPinv',
+  'sparse',
+  'string',
+]);
+
+/** True for a matrix of this package (dense or sparse): the flag that both classes define. */
+function isMatrixArgument(value: unknown): value is { toArray(): unknown } {
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    (value as { isMatrix?: unknown }).isMatrix === true &&
+    typeof (value as { toArray?: unknown }).toArray === 'function'
+  );
+}
+
+/**
+ * The Array form of an argument: a matrix gives its nested array, a plain object gives a copy
+ * whose matrix fields (at any plain-object depth) are arrays. Anything else, and a plain object
+ * that holds no matrix, is returned as it is.
+ */
+function arrayFormOf(value: unknown, depth = 0): unknown {
+  if (isMatrixArgument(value)) return value.toArray();
+  if (
+    depth > 3 ||
+    typeof value !== 'object' ||
+    value === null ||
+    Object.getPrototypeOf(value) !== Object.prototype
+  ) {
+    return value;
+  }
+  let copy: Record<string, unknown> | undefined;
+  for (const key of Object.keys(value)) {
+    const field = (value as Record<string, unknown>)[key];
+    const converted = arrayFormOf(field, depth + 1);
+    if (converted !== field) {
+      copy ??= { ...(value as Record<string, unknown>) };
+      // A data property, so a key such as `__proto__` stays an own key of the copy.
+      Object.defineProperty(copy, key, {
+        value: converted,
+        writable: true,
+        enumerable: true,
+        configurable: true,
+      });
+    }
+  }
+  return copy ?? value;
+}
+
+/**
+ * The binding of `name` in the expression namespace: a plain function (no typed-function
+ * signatures, no `rawArgs`, no own properties) that is not in {@link MATRIX_ARGUMENT_FUNCTIONS}
+ * is wrapped so that each matrix argument arrives as its Array form. Every other value is
+ * returned as it is.
+ */
+function expressionBinding(name: string, value: unknown): unknown {
+  if (
+    typeof value !== 'function' ||
+    MATRIX_ARGUMENT_FUNCTIONS.has(name) ||
+    /^[A-Z]|^cs[A-Z]/.test(name) ||
+    typeof (value as { signatures?: unknown }).signatures === 'object' ||
+    Object.keys(value).length > 0
+  ) {
+    return value;
+  }
+  const fn = value as (...args: unknown[]) => unknown;
+  const withArrays = function (this: unknown, ...args: unknown[]): unknown {
+    for (let i = 0; i < args.length; i++) args[i] = arrayFormOf(args[i]);
+    return fn.apply(this, args);
+  };
+  Object.defineProperty(withArrays, 'name', { value: fn.name });
+  return withArrays;
+}
+
+{
+  const mwt = factoryScope.mathWithTransform as Record<string, unknown>;
+  for (const key of Object.keys(mwt)) {
+    const binding = Object.getOwnPropertyDescriptor(mwt, key);
+    if (binding !== undefined && 'value' in binding)
+      mwt[key] = expressionBinding(key, binding.value);
+  }
+}
+
 const scopeLayers: ReadonlyArray<Record<string, unknown>> = [
   factoryScope,
   activatedFactories,
@@ -160,7 +274,7 @@ for (const key of scopeNames) {
   for (let i = scopeLayers.length - 1; i >= 0; i--) {
     const layer = scopeLayers[i];
     if (!Object.hasOwn(layer, key)) continue;
-    const binding = layer[key];
+    const binding = expressionBinding(key, layer[key]);
     unsafeMathScope[key] = binding;
     if (!EVALUATE_SCOPE_OMIT.has(key)) mathScope[key] = binding;
     break;
@@ -276,6 +390,19 @@ function bindNumericConstants(
 bindNumericConstants(mathScope);
 bindNumericConstants(unsafeMathScope);
 bindNumericConstants(factoryScope.mathWithTransform as Record<string, unknown>);
+
+/**
+ * The compiler's host setting for the kind of a matrix literal `[...]` (a symbol, so no
+ * expression can name it). A literal is a matrix unless the live config (the process-wide
+ * config or a `runWithConfig` overlay) says `matrix: 'Array'`, as the node classes of `parse`
+ * decide it and as mathjs does (#1860). The kind is fixed when an expression compiles; the
+ * compile cache keys on the config, so a later compile under the other setting does not reuse it.
+ */
+const MATRIX_LITERALS = Symbol.for('mathts.expression.matrixLiterals');
+const matrixLiteralsFollowConfig = (): boolean => liveConfig.matrix !== 'Array';
+for (const scope of [mathScope, unsafeMathScope]) {
+  Object.defineProperty(scope, MATRIX_LITERALS, { value: matrixLiteralsFollowConfig });
+}
 
 const _evaluate = createEvaluate(parse, mathScope, configFingerprint);
 const _evaluateUnsafe = createEvaluate(parse, unsafeMathScope, configFingerprint);
@@ -906,10 +1033,8 @@ export function createInstanceEvaluator(
     Object.defineProperty(parseScope, name, descriptor);
   }
   if (matrixLiterals) {
-    const key = Symbol.for('mathts.expression.matrixLiterals');
-    const enabled = () => liveConfig.matrix === 'Matrix';
-    Object.defineProperty(safeScope, key, { value: enabled });
-    Object.defineProperty(unsafeScope, key, { value: enabled });
+    Object.defineProperty(safeScope, MATRIX_LITERALS, { value: matrixLiteralsFollowConfig });
+    Object.defineProperty(unsafeScope, MATRIX_LITERALS, { value: matrixLiteralsFollowConfig });
   }
   const scopedParse = activatedFactories.factory_compatBridge.createScopedParse(
     parseScope,

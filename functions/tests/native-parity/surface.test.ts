@@ -298,8 +298,24 @@ function chainNonMethod(name: string): string | undefined {
  * instance (`member`) or a native export (`export`); without its target it counts as missing.
  */
 const MEMBER_ALIAS: Readonly<
-  Record<string, { readonly member?: string; readonly export?: string; readonly ref: string }>
+  Record<
+    string,
+    {
+      readonly member?: string;
+      readonly export?: string;
+      /** The native member of the same name means something else (it is no counterpart). */
+      readonly shadowed?: true;
+      readonly ref: string;
+    }
+  >
 > = {
+  'DenseMatrix.prototype.rows': {
+    member: 'rowList',
+    shadowed: true,
+    ref:
+      'rowList(): the 1 x n row matrices; the native getter rows is the row count, which ' +
+      "core's isMatrix duck typing reads (#1860)",
+  },
   'Fraction.prototype.s': {
     member: 'sign',
     ref: 'sign(): the number -1, 0 or 1 (fraction.js s is the bigint -1n or 1n) (#1860)',
@@ -342,7 +358,7 @@ function surfaceGaps(): { entries: SurfaceEntry[]; extra: Record<string, number>
     const mine = protoNames(s.instance(native));
     const theirs = protoNames(s.instance(oracle));
     for (const n of [...theirs].sort()) {
-      if (mine.has(n)) continue;
+      if (mine.has(n) && MEMBER_ALIAS[`${s.surface}.prototype.${n}`]?.shadowed !== true) continue;
       const chainRef = s.surface === 'Chain' ? chainNonMethod(n) : undefined;
       entries.push(
         chainRef === undefined

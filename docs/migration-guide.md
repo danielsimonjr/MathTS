@@ -797,6 +797,38 @@ If you used `math.parse` / `math.compile` / `math.evaluate` directly, these
 packages are the MathTS equivalents. Their own READMEs (when written) will
 document the full API.
 
+### Breaking: a matrix literal follows `config.matrix` (#1860)
+
+The literal `[...]` in an expression of the native packages used to be a plain Array in
+`evaluate`, `compileExpr` and `parser().evaluate` (only `parse(expr).evaluate()` gave a
+matrix). It now follows `config.matrix` in every entry point, as in mathjs: a dense matrix
+under the default `'Matrix'`, an Array under `'Array'`, for the process-wide `config` and for
+a `runWithConfig` overlay. Everything built on these entry points follows: the workbook
+cells, `ResultSet` entries, function definitions and `map`/`filter` callbacks that return a
+literal.
+
+| Expression                    | Before (native)          | Now, `matrix: 'Matrix'` (default)           | Now, `matrix: 'Array'` |
+| ----------------------------- | ------------------------ | ------------------------------------------- | ---------------------- |
+| `[1, 2, 3]`                   | `[1, 2, 3]` (Array)      | dense matrix, `toArray()` is `[1, 2, 3]`    | `[1, 2, 3]`            |
+| `[1, 2; 3, 4]'`               | `[[1, 3], [2, 4]]`       | 2 x 2 dense matrix                          | Array                  |
+| `[1, 2, 3] + [4, 5, 6]`       | `[5, 7, 9]`              | dense matrix                                | Array                  |
+| `[[1, 2], [3]]`               | `[[1, 2], [3]]` (ragged) | `DimensionError`                            | ragged Array           |
+| `[]`                          | `[]`                     | empty dense matrix of size `[0]`            | `[]`                   |
+| `String(evaluate('[1, 2]'))`  | `'1,2'`                  | `'[1, 2]'`                                  | `'1,2'`                |
+| `JSON.stringify(...)`         | `[1,2]`                  | `{"mathts":"DenseMatrix","data":[1,2],...}` | `[1,2]`                |
+| `sum([1, 2, 3])`, `[1, 2][2]` | a number                 | the same number                             | the same number        |
+
+A function with a Matrix signature receives the matrix, so the result is that of the
+programmatic call with `matrix(...)` input. A function without one (a signal, point,
+coefficient or adjacency list: `dct`, `distance2D`, `polyFit`, `convolve`, ...) receives the
+Array form of a matrix argument and returns what it returns for an Array. The constructors
+(`matrix`, `sparse`), the type guards and the converters that return a matrix for a matrix
+(`bignumber`, `complex`, `eigs`, ...) still receive the matrix.
+
+To keep Arrays, set `config({ matrix: 'Array' })`, or run the call in
+`runWithConfig({ matrix: 'Array' }, () => evaluate(expr))`. A compiled expression keeps the
+kind of the config it was compiled under.
+
 ---
 
 ## See also

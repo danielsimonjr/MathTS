@@ -135,7 +135,13 @@ describe('#1040 the other inputs of the same paths', () => {
   });
 
   it('evaluate reaches the same pinv', () => {
-    expect(str(evaluate('pinv([[1+i, 0], [0, 2]])') as unknown as unknown[][])).toEqual([
+    // #1860: a matrix literal follows config.matrix, so the result is a matrix (as in mathjs).
+    const r = evaluate('pinv([[1+i, 0], [0, 2]])') as unknown as {
+      isMatrix: boolean;
+      toArray(): unknown[][];
+    };
+    expect(r.isMatrix).toBe(true);
+    expect(str(r.toArray())).toEqual([
       ['0.5 - 0.5i', '0'],
       ['0', '0.5'],
     ]);

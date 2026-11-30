@@ -26,6 +26,7 @@
       "BigNumber:by-design": 99,
       "Chain:by-design": 80,
       "Complex:missing": 8,
+      "DenseMatrix:alias": 1,
       "Fraction:alias": 8
     }
   },
@@ -1571,6 +1572,13 @@
       "status": "missing"
     },
     {
+      "surface": "DenseMatrix",
+      "side": "prototype",
+      "name": "rows",
+      "status": "alias",
+      "ref": "rowList(): the 1 x n row matrices; the native getter rows is the row count, which core's isMatrix duck typing reads (#1860)"
+    },
+    {
       "surface": "Fraction",
       "side": "prototype",
       "name": "d",
@@ -1632,8 +1640,8 @@
     "Fraction": 26,
     "BigNumber": 27,
     "Unit": 3,
-    "DenseMatrix": 4,
-    "SparseMatrix": 3,
+    "DenseMatrix": 6,
+    "SparseMatrix": 6,
     "Range": 0,
     "Index": 1,
     "ResultSet": 0,

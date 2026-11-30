@@ -501,16 +501,27 @@ function compileFunctionNode(
   };
 }
 
+/**
+ * Compile a matrix literal. With the host's matrix-literal setting on, the literal is a matrix;
+ * a literal nested directly in another (`[[1, 2], [3, 4]]`) evaluates to its plain rows and only
+ * the outermost one builds the matrix. The matrix constructor reads nested Arrays and nested
+ * matrices alike, so the result is the same as building a matrix per row, without the copies.
+ */
 function compileArrayNode(
   node: MathNode,
   math: Record<string, unknown>,
   argNames: Record<string, boolean>,
-  depth: number
+  depth: number,
+  nested = false
 ): EvalFunction {
   const items = (node as MathNode & { items: MathNode[] }).items;
-  const evalItems: EvalFunction[] = items.map((item) => compileNode(item, math, argNames, depth));
+  const evalItems: EvalFunction[] = items.map((item) =>
+    (item as MathNode & NodeFlags).isArrayNode === true && depth < MAX_COMPILE_DEPTH
+      ? compileArrayNode(item, math, argNames, depth + 1, true)
+      : compileNode(item, math, argNames, depth)
+  );
   const useMatrix = (math as Record<symbol, (() => boolean) | undefined>)[MATRIX_LITERALS];
-  const matrix = useMatrix?.() ? (math.matrix as MathFunction) : undefined;
+  const matrix = !nested && useMatrix?.() ? (math.matrix as MathFunction) : undefined;
   return function evalArrayNode(scope: Scope, args: Record<string, unknown>, context: unknown) {
     const values = evalItems.map((e) => e(scope, args, context));
     return matrix ? matrix(values) : values;

@@ -259,12 +259,29 @@ export class BridgeDenseMatrix {
   }
 
   /**
-   * The columns of a 2-D matrix, each an n x 1 matrix with the datatype of this one (mathjs
-   * `DenseMatrix.columns`). The row count is the getter `rows`, so mathjs `rows()` has no
-   * method of that name here; `row(matrix, i)` gives one row.
+   * The rows of a 2-D matrix, each a 1 x n matrix with the datatype of this one (mathjs
+   * `DenseMatrix.rows()`). The getter `rows` is the row count (core's `isMatrix` duck typing
+   * reads it), so the list has this name.
    * @throws TypeError when the matrix is not 2-D
    */
-  columns(): BridgeDenseMatrix[] {
+  rowList(): BridgeDenseMatrix[] {
+    if (this._size.length !== 2) {
+      throw new TypeError('Rows can only be returned for a 2D matrix.');
+    }
+    const cols = this._size[1];
+    return this._data.map((row) => {
+      const m = new BridgeDenseMatrix({ data: [[...row]], size: [1, cols] });
+      m._datatype = this._datatype;
+      return m;
+    });
+  }
+
+  /**
+   * The columns of a 2-D matrix, each an n x 1 matrix with the datatype of this one (mathjs
+   * `DenseMatrix.columns()`). {@link rowList} gives the rows.
+   * @throws TypeError when the matrix is not 2-D
+   */
+  columnList(): BridgeDenseMatrix[] {
     if (this._size.length !== 2) {
       throw new TypeError('Columns can only be returned for a 2D matrix.');
     }
@@ -277,6 +294,11 @@ export class BridgeDenseMatrix {
       result.push(m);
     }
     return result;
+  }
+
+  /** The columns of a 2-D matrix: the same list as {@link columnList} (mathjs name). */
+  columns(): BridgeDenseMatrix[] {
+    return this.columnList();
   }
 
   format(options?: unknown): string {
@@ -1125,6 +1147,50 @@ export class BridgeSparseMatrix {
     return this._size[1] ?? 0;
   }
 
+  /**
+   * The rows of the matrix, each a 1 x n sparse matrix with the datatype of this one. The
+   * getter `rows` is the row count.
+   * @throws TypeError when the matrix is not 2-D
+   */
+  rowList(): BridgeSparseMatrix[] {
+    if (this._size.length !== 2) {
+      throw new TypeError('Rows can only be returned for a 2D matrix.');
+    }
+    const cols = this._size[1];
+    const data = this.toArray() as unknown[][];
+    return data.map(
+      (row) => new BridgeSparseMatrix({ data: [row], size: [1, cols], datatype: this._datatype })
+    );
+  }
+
+  /**
+   * The columns of the matrix, each an n x 1 sparse matrix with the datatype of this one.
+   * @throws TypeError when the matrix is not 2-D
+   */
+  columnList(): BridgeSparseMatrix[] {
+    if (this._size.length !== 2) {
+      throw new TypeError('Columns can only be returned for a 2D matrix.');
+    }
+    const [rows, cols] = this._size;
+    const data = this.toArray() as unknown[][];
+    const result: BridgeSparseMatrix[] = [];
+    for (let j = 0; j < cols; j++) {
+      result.push(
+        new BridgeSparseMatrix({
+          data: data.map((row) => [row[j]]),
+          size: [rows, 1],
+          datatype: this._datatype,
+        })
+      );
+    }
+    return result;
+  }
+
+  /** The columns of the matrix: the same list as {@link columnList}. */
+  columns(): BridgeSparseMatrix[] {
+    return this.columnList();
+  }
+
   // ---- Interface methods used by mathjs factories ----
 
   storage(): string {
@@ -1902,20 +1968,47 @@ export function createMatrixBridge(
   DenseMatrix = BridgeDenseMatrix,
   SparseMatrix = BridgeSparseMatrix
 ) {
+  /**
+   * Set the datatype of a new matrix, as the mathjs constructors take it: a datatype argument
+   * wins, else the source matrix's datatype is kept. A sparse matrix also takes the zero of the
+   * datatype, and its stored entries are converted to the datatype (mathjs `SparseMatrix` converts
+   * them; a sparse source keeps its entries when the datatype does not change). A dense matrix
+   * keeps its entries, as the mathjs `DenseMatrix` does. Returns the matrix.
+   */
+  function withDatatype<M extends BridgeDenseMatrix | BridgeSparseMatrix>(
+    m: M,
+    datatype: string | undefined,
+    source?: BridgeDenseMatrix | BridgeSparseMatrix
+  ): M {
+    const declared = datatype ?? source?._datatype;
+    if (declared === undefined) return m;
+    m._datatype = declared;
+    if (m instanceof SparseMatrix) {
+      m.zero = sparseZeroFor(declared);
+      const unchanged = source instanceof SparseMatrix && source._datatype === declared;
+      if (!unchanged && m._values) m._values = m._values.map((v) => convertEntry(v, declared));
+    }
+    return m;
+  }
+
   return function matrix(
     data?: unknown[][] | BridgeDenseMatrix | BridgeSparseMatrix | string,
-    storageType?: string
+    storageType?: string,
+    datatype?: string
   ): BridgeDenseMatrix | BridgeSparseMatrix {
     // matrix('sparse'), matrix('dense') or matrix('default'): the format alone. As in mathjs, a
     // boolean is converted to a format string, and any other format string throws. The second
-    // argument of this form is a datatype, which is not checked. The parameter type does not
+    // argument of this form is the datatype of the empty matrix. The parameter type does not
     // list boolean, because a boolean never gives a matrix.
     if (typeof data === 'string' || typeof (data as unknown) === 'boolean') {
       const format = String(data);
-      if (format === 'sparse') return new SparseMatrix();
-      if (format === 'dense' || format === 'default') return new DenseMatrix();
+      const emptyDatatype = checkDatatype(storageType);
+      if (format === 'sparse') return withDatatype(new SparseMatrix(), emptyDatatype);
+      if (format === 'dense' || format === 'default')
+        return withDatatype(new DenseMatrix(), emptyDatatype);
       throw new TypeError('Unknown matrix type ' + JSON.stringify(format) + '.');
     }
+    const declared = checkDatatype(datatype);
     const isMatrix = data instanceof SparseMatrix || data instanceof DenseMatrix;
     // An explicit undefined data argument is not 'no argument': only a call with no argument
     // gives an empty matrix.
@@ -1930,29 +2023,65 @@ export function createMatrixBridge(
     }
     const format = matrixFormat(storageType);
     const sparse = format === 'sparse';
-    if (data === undefined) return sparse ? new SparseMatrix() : new DenseMatrix();
-    if (Array.isArray(data))
-      return sparse ? new SparseMatrix(data) : new DenseMatrix(data as number[][]);
-    if (data instanceof SparseMatrix) {
-      return format === 'dense'
-        ? new DenseMatrix({ data: data.toArray() as number[][], size: data.size() })
-        : data.clone();
+    if (data === undefined) {
+      return withDatatype(sparse ? new SparseMatrix() : new DenseMatrix(), declared);
     }
-    if (data instanceof DenseMatrix) return sparse ? new SparseMatrix(data) : data.clone();
+    if (Array.isArray(data)) {
+      return withDatatype(
+        sparse ? new SparseMatrix(data) : new DenseMatrix(data as number[][]),
+        declared
+      );
+    }
+    if (data instanceof SparseMatrix) {
+      return withDatatype(
+        format === 'dense'
+          ? new DenseMatrix({ data: data.toArray() as number[][], size: data.size() })
+          : data.clone(),
+        declared,
+        data
+      );
+    }
+    if (data instanceof DenseMatrix) {
+      return withDatatype(sparse ? new SparseMatrix(data) : data.clone(), declared, data);
+    }
     // A storage object from a caller: the constructor trusts { data, size } (internal producers
     // pass it), so check here that the data has the size, as mathjs does.
     if (!sparse) {
       const o = data as { data?: unknown; size?: unknown };
       if (Array.isArray(o.data) && Array.isArray(o.size)) validate(o.data, o.size as number[]);
-      return new DenseMatrix(data as never);
+      return withDatatype(new DenseMatrix(data as never), declared);
     }
     if (!isStorageObject(data)) {
       throw new TypeError(
         'Unsupported type of data: expected Array data and size, or CSC values, index, ptr and size'
       );
     }
-    return new SparseMatrix(data);
+    return withDatatype(new SparseMatrix(data), declared);
   };
+}
+
+/**
+ * An entry converted to a datatype with the typed-function conversions (a BigNumber or a numeric
+ * string to `'number'`, a number to `'BigNumber'`, ...). An entry that has no conversion to the
+ * datatype, or a datatype that names no type, keeps the entry.
+ */
+function convertEntry(value: unknown, datatype: string): unknown {
+  try {
+    return mathTyped.convert(value, datatype);
+  } catch {
+    return value;
+  }
+}
+
+/**
+ * A datatype argument of `matrix`: undefined, or a string. As in the mathjs constructors, any
+ * other value that is set throws (a falsy value such as `''` or `null` means no datatype).
+ * @throws TypeError `Invalid datatype: <value>` for a set value that is not a string
+ */
+function checkDatatype(datatype: unknown): string | undefined {
+  if (!datatype) return undefined;
+  if (typeof datatype === 'string') return datatype;
+  throw new TypeError('Invalid datatype: ' + String(datatype));
 }
 
 // ---------------------------------------------------------------------------
