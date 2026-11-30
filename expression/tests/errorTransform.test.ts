@@ -107,12 +107,13 @@ describe('errorTransform - IndexError zero-based to one-based conversion', () =>
     expect(original.max).toBeUndefined();
 
     const transformed = errorTransform(original) as IndexError;
-    // errorTransform calls new IndexError(7+1=8, 0+1=1, undefined)
-    // IndexError(8, 1, undefined): max===undefined => actualMin=0, actualMax=1
-    // So: index=8, min=0, max=1
+    // mathjs 15.3.0 builds `new IndexError(8, 1, undefined)`, whose constructor reads the
+    // explicit third argument: min 1, no max (#1786). Before, the result read as the
+    // two-argument form (min 0, max 1), a bound that the index 8 does not even break.
     expect(transformed.index).toBe(8);
-    expect(transformed.min).toBe(0);
-    expect(transformed.max).toBe(1);
+    expect(transformed.min).toBe(1);
+    expect(transformed.max).toBeUndefined();
+    expect(transformed.message).toBe('Index out of range (8)');
   });
 });
 
@@ -130,5 +131,27 @@ describe('errorTransform - isIndexError flag detection', () => {
     expect(result.index).toBe(4); // 3 + 1
     expect(result.min).toBe(1); // 0 + 1
     expect(result.max).toBe(11); // 10 + 1
+  });
+});
+
+describe('errorTransform - an IndexError without an upper bound (#1786)', () => {
+  it('keeps no upper bound and moves the lower one, as mathjs 15.3.0 does', () => {
+    // `IndexError(index)` (validateIndex with no length): min 0, no max.
+    const original = new IndexError(-1);
+    expect(original.min).toBe(0);
+    expect(original.max).toBeUndefined();
+    const transformed = errorTransform(original) as IndexError;
+    expect(transformed).toBeInstanceOf(IndexError);
+    expect([transformed.index, transformed.min, transformed.max, transformed.message]).toEqual([
+      0,
+      1,
+      undefined,
+      'Index out of range (0 < 1)',
+    ]);
+    // compat compares the same error with the mathjs package itself
+    // (compat/tests/parity/issue-1786-config-and-assignment.test.ts, sparse assignments).
+    // An index above the lower bound without an upper bound names only the index.
+    const above = errorTransform(new IndexError(4)) as IndexError;
+    expect([above.index, above.min, above.max]).toEqual([5, 1, undefined]);
   });
 });

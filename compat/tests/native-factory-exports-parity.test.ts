@@ -477,13 +477,24 @@ describe('native compatibility dependency bundles', () => {
       oracle.parse('x[2] + 3'),
     ];
     const serialized = JSON.stringify(upstream, oracle.replacer);
-    for (const reviver of [compat.reviver, math.reviver]) {
+    // As in mathjs 15.3.0, a reviver builds the nodes of its own instance: the named
+    // reviver those of the default instance (the named classes), an instance reviver
+    // those of that instance (#1786).
+    const oracleInstance = oracle.create(oracle.all);
+    const oracleNode = JSON.parse(serialized, oracleInstance.reviver)[2];
+    expect(oracleNode instanceof oracle.OperatorNode).toBe(false);
+    expect(oracleNode instanceof oracleInstance.OperatorNode).toBe(true);
+    for (const [reviver, owner] of [
+      [compat.reviver, compat],
+      [math.reviver, math],
+    ] as const) {
       const [range, index, expression] = JSON.parse(serialized, reviver);
       expect(compat.isRange(range)).toBe(true);
       expect(range.toArray()).toEqual([1, 3, 5, 7, 9]);
       expect(compat.isIndex(index)).toBe(true);
       expect(index.size()).toEqual([1, 1]);
-      expect(expression).toBeInstanceOf(compat.OperatorNode);
+      expect(expression).toBeInstanceOf(owner.OperatorNode);
+      expect(expression instanceof compat.OperatorNode).toBe(owner === compat);
       expect(expression.toString()).toBe('x[2] + 3');
       expect(JSON.stringify([range, index, expression], math.replacer)).toBe(serialized);
     }

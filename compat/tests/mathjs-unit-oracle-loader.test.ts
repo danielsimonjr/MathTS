@@ -27,8 +27,10 @@ const IMPORTED_BY_PINNED_TESTS = [
   'src/defaultInstance.js',
   'src/error/ArgumentsError.js',
   'src/error/DimensionError.js',
+  'src/expression/embeddedDocs/embeddedDocs.js',
   'src/type/unit/physicalConstants.js',
   'src/utils/is.js',
+  'src/utils/map.js',
   'src/utils/object.js',
 ];
 
@@ -72,6 +74,8 @@ import { IndexError } from '../src/error/IndexError.js';
 import { isCollection, isBigNumber, isFraction } from '../src/utils/is.js';
 import { hasOwnProperty } from '../src/utils/object.js';
 import { createAvogadro, createJosephson } from '../src/type/unit/physicalConstants.js';
+import { createMap, toObject, ObjectWrappingMap, PartitionedMap } from '../src/utils/map.js';
+import { embeddedDocs } from '../src/expression/embeddedDocs/embeddedDocs.js';
 import * as compat from ${JSON.stringify(distIndex)};
 
 const dependencies = {
@@ -97,6 +101,17 @@ console.log(JSON.stringify({
   hasOwnProperty: [hasOwnProperty({ a: 1 }, 'a'), hasOwnProperty({ a: 1 }, 'toString')],
   hasOwnPropertyIsNotACompatExport: !('hasOwnProperty' in compat),
   gcd: math.gcd(12n, 8n),
+  // #1786: the scope helpers are the MathTS classes that compat recognises, and the
+  // scope helper createMap is not the mathjs factory of the same public name.
+  scopeHelpers: [
+    toObject(createMap({ a: 1 })),
+    math.isObjectWrappingMap(createMap({ a: 1 })),
+    math.isObjectWrappingMap(new ObjectWrappingMap({})),
+    math.isPartitionedMap(new PartitionedMap(new Map(), new Map(), new Set(['x']))),
+    createMap !== compat.createMap,
+    !('toObject' in compat) && !('PartitionedMap' in compat),
+  ],
+  embeddedDocsAreCompatDocs: embeddedDocs === compat.docs && !('embeddedDocs' in compat),
 }));
 `
   );
@@ -137,6 +152,8 @@ describe('mathjs unit oracle loader (#1785, #1836)', () => {
       hasOwnProperty: [true, false],
       hasOwnPropertyIsNotACompatExport: true,
       gcd: 4,
+      scopeHelpers: [{ a: 1 }, true, true, true, true, true],
+      embeddedDocsAreCompatDocs: true,
     });
   });
 

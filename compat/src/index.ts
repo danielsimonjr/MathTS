@@ -86,7 +86,6 @@ import {
 } from './mathjs-fraction-class.js';
 import {
   wireMathjsInstanceApi,
-  withInstanceCompile,
   type CompatExpressionLayers,
   type WiredCompatInstance,
 } from './instance-api.js';
@@ -98,6 +97,7 @@ import {
   withMathjsErrors,
 } from './error-mapping.js';
 import { bindInstanceSerialization } from './serialization.js';
+import { parseMathjsNumberLiteral } from './mathjs-number-literal.js';
 import { wrapCompatUnitSources } from './mathjs-unit.js';
 import { patchCompatUnitDenormalize } from './patch-unit-denormalize.js';
 import { createG07LogicalParity } from './g07-logical-parity.js';
@@ -140,7 +140,7 @@ import { isComplex, isUnit } from '@danielsimonjr/mathts-core';
 import { createCompatSubsetG09, installG09BridgeMatrixSubsetPatch } from './mathjs-parity-g09.js';
 import { bindMathjsFactorySetSource } from './mathjs-parity-set.js';
 import { createSymbolicAlgebra, registerNodesOnlySimplifyConstant } from './symbolic-algebra.js';
-import { patchParsedTreeForMathjsCompat } from './totex-parity.js';
+import { rebuildWithNodeClasses } from './compat-node-rebuild.js';
 import { compatMathjsSolveODE } from './mathjs-parity-g05.js';
 import { createCompatGeometry } from './mathjs-geometry-parity.js';
 import {
@@ -1109,14 +1109,9 @@ export function create(
     config: currentConfig,
     member: (name) => (symbolicAlgebraHolder.instance ?? flat)[name],
     finishNode: (node) => {
-      patchParsedTreeForMathjsCompat(
-        node as Parameters<typeof patchParsedTreeForMathjsCompat>[0],
-        symbolicAlgebraHolder.instance ?? flat,
-        (localUnits?.Unit ?? instanceSymbols.Unit) as { isValuelessUnit: (name: string) => boolean }
-      );
       const owner = symbolicAlgebraHolder.instance;
       return wrapParseNodeForCompatToString(
-        (owner ? withInstanceCompile(owner, node) : node) as {
+        (owner ? rebuildWithNodeClasses(node, owner) : node) as {
           toString(options?: unknown): string;
         },
         currentConfig.number
@@ -1152,7 +1147,14 @@ export function create(
           ? (mathFunctions.runWithConfig(currentConfig, call) as string)
           : call();
       };
-      return Object.assign(formatFn, namedFormat);
+      // The typed signatures of mathjs 15.3.0 (`format(value)` and
+      // `format(value, Object | function | number | BigNumber)`): a callback user such as
+      // `map` reads the arity from them, and other options throw the typed TypeError.
+      return mathFunctions.factory_compatBridge.createCompatTyped()('format', {
+        any: (value: unknown) => formatFn(value),
+        'any, Object | function | number | BigNumber': (value: unknown, options: unknown) =>
+          formatFn(value, options),
+      });
     })() as typeof namedFormat,
     bin: namedBin,
     oct: namedOct,
@@ -1180,6 +1182,9 @@ export function create(
     typeOf: withFixedArity('typeOf', 1, mathFunctions.typeOf),
     number: keepSurface(mathFunctions.number, (...args: unknown[]) => {
       if (args.length === 0) return 0;
+      if (args.length === 1 && typeof args[0] === 'string') {
+        return parseMathjsNumberLiteral(args[0]);
+      }
       if (args.length === 1) return mathFunctions.number(args[0]);
       if (isUnit(args[0])) {
         if (args.length > 2) throw tooManyArgumentsError('number', 2, args.length);
@@ -1725,6 +1730,10 @@ export function create(
   instance.SparseMatrix = compatMatrixConstructors.SparseMatrix;
   instance.ImmutableDenseMatrix = compatMatrixConstructors.ImmutableDenseMatrix;
   instance.FibonacciHeap = compatMatrixConstructors.FibonacciHeap;
+  const canonicalI = new CompatComplexBase(0, 1);
+  instance.i = canonicalI;
+  instance.Complex = instanceSymbols.Complex;
+  flat.i = canonicalI;
   wireMathjsInstanceApi(
     instance as Record<string, unknown>,
     currentConfig,
@@ -1838,9 +1847,29 @@ export { docs };
 
 export { typed };
 
-export { Parser } from './named-instance-exports.js';
+export {
+  AccessorNode,
+  ArrayNode,
+  AssignmentNode,
+  BlockNode,
+  ConditionalNode,
+  ConstantNode,
+  FunctionAssignmentNode,
+  FunctionNode,
+  IndexNode,
+  Node,
+  ObjectNode,
+  OperatorNode,
+  ParenthesisNode,
+  Parser,
+  RangeNode,
+  RelationalNode,
+  SymbolNode,
+  help,
+  reviver,
+} from './named-instance-exports.js';
 
-export { compatReplacer as replacer, compatReviver as reviver } from './serialization.js';
+export { compatReplacer as replacer } from './serialization.js';
 export { compatMathjsSolveODE as solveODE };
 
 // #1791 / #1843: the mathjs 15.3.0 linear algebra (see mathjs-linalg/scope.ts). The explicit
@@ -1967,9 +1996,12 @@ export {
 type UnitMagnitude = number | ConfiguredBigNumber | MathjsFraction;
 
 /** Construct or clone a unit using the MathJS scalar signatures. */
-const namedCreateUnit: typeof mathFunctions.createUnit =
-  mathFunctions.factory_compatBridge.createUnit;
-const namedUnit = mathFunctions.factory_compatBridge.unit as {
+// Both parse a unit string: a native `UnitParseError` leaves as the mathjs
+// plain `SyntaxError`, as on a `create(all)` instance (#1843).
+const namedCreateUnit: typeof mathFunctions.createUnit = withMathjsErrors(
+  mathFunctions.factory_compatBridge.createUnit
+);
+const namedUnit = withMathjsErrors(mathFunctions.factory_compatBridge.unit) as {
   (value: string | UnitMagnitude | UnitInstance): UnitInstance;
   (value: UnitMagnitude | Complex, unit: string | UnitInstance): UnitInstance;
 } & typeof mathFunctions.unit;

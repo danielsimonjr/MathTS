@@ -10,7 +10,7 @@ import {
   isParenthesisNode,
   isSymbolNode,
 } from '../utils/is.js';
-import { getSafeProperty } from '../utils/customs.js';
+import { customsFor } from '../utils/customs.js';
 import { factory } from '../utils/factory.js';
 import { accessFactory } from './utils/access.js';
 import type { MathNode, StringOptions } from './Node.js';
@@ -34,14 +34,20 @@ interface EvalContext {
 export const createAccessorNode = /* #__PURE__ */ factory(
   name,
   dependencies,
-  ({
-    subset,
-    Node,
-  }: {
-    subset: (...args: unknown[]) => unknown;
-    Node: new (...args: unknown[]) => MathNode;
-  }) => {
-    const access = accessFactory({ subset });
+  (
+    {
+      subset,
+      Node,
+    }: {
+      subset: (...args: unknown[]) => unknown;
+      Node: new (...args: unknown[]) => MathNode;
+    },
+    supplied
+  ) => {
+    const compat = supplied?.compatSyntax === true;
+    const customs = customsFor(supplied);
+    const { getSafeProperty } = customs;
+    const access = accessFactory({ subset, customs, compat });
 
     /**
      * Are parenthesis needed?

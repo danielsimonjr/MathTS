@@ -92,6 +92,9 @@ function isSafeProperty(object: unknown, prop: unknown): boolean {
   if (!isPlainObject(object) && !Array.isArray(object)) {
     return false;
   }
+  // The root prototypes pass both tests (`Object.prototype.constructor` is Object and
+  // `Array.prototype` is an Array); a name written there would reach every object.
+  if (isRootPrototype(object)) return false;
   // SAFE: whitelisted
   // e.g length
   if (hasOwnProperty(safeNativeProperties, prop as string)) {
@@ -226,6 +229,11 @@ function isSafeMethod(object: unknown, method: unknown): boolean {
   return true;
 }
 
+/** `Object.prototype` or `Array.prototype`: never a receiver of a property read or write. */
+function isRootPrototype(object: unknown): boolean {
+  return object === Object.prototype || object === Array.prototype;
+}
+
 function isPlainObject(object: unknown): boolean {
   return (
     typeof object === 'object' &&
@@ -254,6 +262,185 @@ const safeNativeMethods = {
   valueOf: true,
   toLocaleString: true,
 };
+
+/**
+ * The member-access helpers one node class uses. Every property read, property
+ * write and method lookup of an expression goes through one of these.
+ */
+export interface Customs {
+  getSafeProperty(object: unknown, prop: unknown): unknown;
+  setSafeProperty(object: unknown, prop: unknown, value: unknown): unknown;
+  getSafeMethod(object: unknown, method: unknown): unknown;
+  isSafeMethod(object: unknown, method: unknown): boolean;
+  isSafeProperty(object: unknown, prop: unknown): boolean;
+  getMathNamespaceBinding(object: unknown, prop: unknown): unknown;
+  /**
+   * Whether `object?.prop()` finds no member (`undefined`). It never calls the member;
+   * the caller's `getSafeMethod` still decides whether a present member may be called.
+   */
+  isMissingMember(object: unknown, prop: string): boolean;
+}
+
+/**
+ * Sandbox-safe "is this member undefined?" test for `obj?.method()`. It never reads an
+ * unsafe member: an unsafe name (`__proto__`, `constructor`, ...) that exists is reported
+ * as present so the caller's getSafeMethod rejects it.
+ */
+function isMissingMember(object: unknown, prop: string): boolean {
+  if (!(prop in Object(object))) return true; // absent: `in` reads no value
+  if (isSafeMethod(object, prop)) return false;
+  if (isSafeProperty(object, prop)) return getSafeProperty(object, prop) === undefined;
+  return false;
+}
+
+/** The default helpers: the hardened rules of this package. */
+export const strictCustoms: Customs = {
+  getSafeProperty,
+  setSafeProperty,
+  getSafeMethod,
+  isSafeMethod,
+  isSafeProperty,
+  getMathNamespaceBinding,
+  isMissingMember,
+};
+
+const COMPAT_SAFE_NATIVE_METHODS: ReadonlySet<string> = new Set([
+  'toString',
+  'valueOf',
+  'toLocaleString',
+]);
+
+function compatIsSafeObjectProperty(object: unknown, prop: unknown): boolean {
+  // `Object.prototype` passes the mathjs plain-object test (its `constructor` is Object), so
+  // mathjs would write a new name onto it. Refuse it: stricter than mathjs, never weaker.
+  if (!isPlainObject(object) || isRootPrototype(object)) return false;
+  return !((prop as string) in Object.prototype);
+}
+
+function compatIsSafeArrayProperty(array: unknown, prop: unknown): boolean {
+  // `Array.prototype` is an Array; an index written there reaches every Array.
+  if (!Array.isArray(array) || isRootPrototype(array)) return false;
+  return (
+    typeof prop === 'number' ||
+    (typeof prop === 'string' && /^\d+$/.test(prop)) ||
+    prop === 'length'
+  );
+}
+
+function compatIsSafeProperty(object: unknown, prop: unknown): boolean {
+  return compatIsSafeObjectProperty(object, prop) || compatIsSafeArrayProperty(object, prop);
+}
+
+function compatIsSafeMethod(object: unknown, method: unknown): boolean {
+  if (
+    object === null ||
+    object === undefined ||
+    typeof (object as Record<string, unknown>)[method as string] !== 'function'
+  ) {
+    return false;
+  }
+  // UNSAFE: ghosted, e.g. an own `toString` over the inherited one
+  if (
+    hasOwnProperty(object, method as string) &&
+    (method as string) in Object.getPrototypeOf(object)
+  ) {
+    return false;
+  }
+  // SAFE: whitelisted
+  if (COMPAT_SAFE_NATIVE_METHODS.has(method as string)) return true;
+  // UNSAFE: inherited from the Object prototype, e.g. constructor
+  if ((method as string) in Object.prototype) return false;
+  // UNSAFE: inherited from the Function prototype, e.g. call, apply
+  if ((method as string) in Function.prototype) return false;
+  return true;
+}
+
+function compatGetSafeProperty(object: unknown, prop: unknown): unknown {
+  if (compatIsSafeProperty(object, prop)) {
+    return (object as Record<string, unknown>)[prop as string];
+  }
+  if (compatIsSafeMethod(object, prop)) {
+    throw new Error('Cannot access method "' + String(prop) + '" as a property');
+  }
+  if (object === null || object === undefined) {
+    throw new TypeError('Cannot access property "' + String(prop) + '": object is ' + object);
+  }
+  throw new Error('No access to property "' + String(prop) + '"');
+}
+
+function compatSetSafeProperty(object: unknown, prop: unknown, value: unknown): unknown {
+  if (compatIsSafeProperty(object, prop)) {
+    (object as Record<string, unknown>)[prop as string] = value;
+    return value;
+  }
+  throw new Error('No access to property "' + String(prop) + '"');
+}
+
+/**
+ * The test of mathjs 15.3.0 for `object?.prop()`: `object[prop] === undefined`. It reads
+ * the member (a getter runs, as in mathjs) and never calls it; `compatGetSafeMethod`
+ * then refuses `constructor`, `__proto__` and the other unsafe names that are present.
+ */
+function compatIsMissingMember(object: unknown, prop: string): boolean {
+  return (object as Record<string, unknown>)[prop] === undefined;
+}
+
+function compatGetSafeMethod(object: unknown, method: unknown): unknown {
+  if (!compatIsSafeMethod(object, method)) {
+    throw new Error('No access to method "' + String(method) + '"');
+  }
+  return (object as Record<string, unknown>)[method as string];
+}
+
+/**
+ * The helpers of the `'compat'` policy: the rules of mathjs 15.3.0
+ * (`utils/customs.js`), rule for rule. They still refuse `constructor`,
+ * `__proto__` and every other name of `Object.prototype` and
+ * `Function.prototype`, and a ghosted method. They are wider than
+ * {@link strictCustoms} in what mathjs allows: a method of any receiver that
+ * its prototype defines (`"a".toUpperCase()`), and every own-named property of
+ * a plain object. Only a node class built with `compatSyntax: true` gets them.
+ */
+export const compatCustoms: Customs = {
+  getSafeProperty: compatGetSafeProperty,
+  setSafeProperty: compatSetSafeProperty,
+  getSafeMethod: compatGetSafeMethod,
+  isSafeMethod: compatIsSafeMethod,
+  isSafeProperty: compatIsSafeProperty,
+  getMathNamespaceBinding: compatGetSafeProperty,
+  isMissingMember: compatIsMissingMember,
+};
+
+/**
+ * The helpers for one factory call: {@link compatCustoms} when the caller
+ * supplied `compatSyntax: true` (the mathjs policy), else {@link strictCustoms}.
+ */
+export function customsFor(supplied?: Record<string, unknown>): Customs {
+  return supplied?.compatSyntax === true ? compatCustoms : strictCustoms;
+}
+
+/** The static flag of a `Node` class built under the mathjs policy (`compatSyntax: true`). */
+const MATHJS_POLICY_NODE: unique symbol = Symbol('mathts.expression.mathjsPolicyNode');
+
+/**
+ * Mark a `Node` base class as built under the mathjs policy. Its subclasses inherit the
+ * static flag, so {@link isMathjsPolicyNode} answers for every node class built on it.
+ */
+export function markMathjsPolicyNode(nodeClass: object): void {
+  Object.defineProperty(nodeClass, MATHJS_POLICY_NODE, { value: true });
+}
+
+/**
+ * Whether a node class was built under the mathjs policy (on a `Node` marked by
+ * {@link markMathjsPolicyNode}). The default `createParse` does not build trees of such
+ * classes: they resolve names under the mathjs member-access rules.
+ */
+export function isMathjsPolicyNode(nodeClass: unknown): boolean {
+  return (
+    (typeof nodeClass === 'function' || (typeof nodeClass === 'object' && nodeClass !== null)) &&
+    Reflect.get(nodeClass, MATHJS_POLICY_NODE) === true
+  );
+}
 
 export { getSafeProperty, getMathNamespaceBinding };
 export { setSafeProperty };

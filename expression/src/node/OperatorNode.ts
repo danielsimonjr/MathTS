@@ -3,7 +3,7 @@ import { isNode, isConstantNode, isOperatorNode, isParenthesisNode } from '../ut
 import { map } from '../utils/array.js';
 import { createSubScope } from '../utils/scope.js';
 import { escape } from '../utils/string.js';
-import { getSafeProperty, isSafeMethod } from '../utils/customs.js';
+import { customsFor } from '../utils/customs.js';
 import { getAssociativity, getPrecedence, isAssociativeWith, properties } from '../operators.js';
 import { latexOperators } from '../utils/latex.js';
 import { escapeMathML, inlineOperator, parenthesizeLower } from '../utils/mathml.js';
@@ -46,14 +46,23 @@ const dependencies = ['Node'];
  * `false` and `null` starts with a letter, and the TeX of a symbol carries its own leading space.
  * A digit, a bracket or a command needs no space.
  */
-function joinOperatorTex(op: string, operand: string): string {
-  return op + (/\\[A-Za-z]+$/.test(op) && /^[A-Za-z]/.test(operand) ? ' ' : '') + operand;
-}
-
 export const createOperatorNode = /* #__PURE__ */ factory(
   name,
   dependencies,
-  ({ Node }: Dependencies) => {
+  ({ Node }: Dependencies, supplied) => {
+    const { getSafeProperty, isSafeMethod } = customsFor(supplied);
+    const compat = supplied?.compatSyntax === true;
+    /**
+     * Join the LaTeX of an operator and of its operand. A command (`\\neg`, `\\cdot`, `\\wedge`)
+     * that meets a letter needs a space, or TeX reads one command (`\\negtrue`): the TeX of `true`,
+     * `false` and `null` starts with a letter, and the TeX of a symbol carries its own leading space.
+     * A digit, a bracket or a command needs no space. mathjs adds no space; the mathjs
+     * policy follows it.
+     */
+    function joinOperatorTex(op: string, operand: string): string {
+      if (compat) return op + operand;
+      return op + (/\\[A-Za-z]+$/.test(op) && /^[A-Za-z]/.test(operand) ? ' ' : '') + operand;
+    }
     /**
      * Returns true if the expression starts with a constant, under
      * the current parenthesization.
@@ -361,11 +370,12 @@ export const createOperatorNode = /* #__PURE__ */ factory(
     }
 
     class OperatorNode extends Node {
+      // Declared in the order mathjs assigns them, which is the order of `Object.keys`.
+      implicit: boolean;
+      isPercentage: boolean;
       op: string;
       fn: string;
       args: MathNode[];
-      implicit: boolean;
-      isPercentage: boolean;
 
       /**
        * @constructor OperatorNode

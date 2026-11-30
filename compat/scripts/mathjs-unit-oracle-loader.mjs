@@ -58,6 +58,9 @@ export const COMPAT_REDIRECTS = [
 export const INTERNAL_REDIRECTS = {
   '/src/utils/object.js': ['hasOwnProperty'],
   '/src/type/unit/physicalConstants.js': ['createJosephson'],
+  // #1786: the scope helpers of the expression tests and the embedded docs of `help`.
+  '/src/utils/map.js': ['createMap', 'toObject', 'ObjectWrappingMap', 'PartitionedMap'],
+  '/src/expression/embeddedDocs/embeddedDocs.js': ['embeddedDocs'],
 };
 
 /**

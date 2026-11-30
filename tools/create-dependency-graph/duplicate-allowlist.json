@@ -699,6 +699,35 @@
         "functions/src/type/resultset/ResultSet.ts"
       ],
       "reason": "#1567: functions' createResultSet factory and expression's canonical ResultSet class are two independent implementations of the mathjs JSON shape; merging them is a consolidation-backlog item, not a G12 behavior change."
+    },
+    {
+      "names": [
+        "Node",
+        "AccessorNode",
+        "ArrayNode",
+        "AssignmentNode",
+        "BlockNode",
+        "ConditionalNode",
+        "ConstantNode",
+        "FunctionAssignmentNode",
+        "FunctionNode",
+        "IndexNode",
+        "ObjectNode",
+        "OperatorNode",
+        "ParenthesisNode",
+        "RangeNode",
+        "RelationalNode",
+        "SymbolNode",
+        "help",
+        "reviver"
+      ],
+      "filesGlob": [
+        "compat/src/named-instance-exports.ts",
+        "expression/src/node/classes.ts",
+        "functions/src/help.ts",
+        "functions/src/factories/evaluate.ts"
+      ],
+      "reason": "#1786: compat's named node classes, help and reviver are forwarding stand-ins for the members of the lazily created default compat instance (the classes built under the mathjs policy of the expression package), not independent bodies; expression/src/node/classes.ts holds the native classes at the default policy and functions holds the native help/reviver. Guarded by compat/tests/parity/issue-1786-parser-ast.test.ts against live mathjs 15.3.0."
     }
   ]
 }

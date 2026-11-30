@@ -1,5 +1,5 @@
 import { errorTransform } from '../../transform/utils/errorTransform.js';
-import { getSafeProperty } from '../../utils/customs.js';
+import { strictCustoms, type Customs } from '../../utils/customs.js';
 import { describeType } from './describeType.js';
 import { getStringSubset } from './stringSubset.js';
 
@@ -10,7 +10,18 @@ import { getStringSubset } from './stringSubset.js';
  * It throws a TypeError for a numeric index on an object and for other value types.
  * Before it throws an IndexError again, it changes the indices to one-based.
  */
-export function accessFactory({ subset }: { subset: (...args: unknown[]) => unknown }) {
+export function accessFactory({
+  subset,
+  customs = strictCustoms,
+  compat = false,
+}: {
+  subset: (...args: unknown[]) => unknown;
+  /** The member-access helpers of the caller's policy. */
+  customs?: Customs;
+  /** Use the mathjs 15.3.0 messages. */
+  compat?: boolean;
+}) {
+  const { getSafeProperty } = customs;
   /**
    * Retrieve part of an object:
    *
@@ -38,14 +49,18 @@ export function accessFactory({ subset }: { subset: (...args: unknown[]) => unkn
       } else if (typeof object === 'object') {
         if (!index.isObjectProperty()) {
           throw new TypeError(
-            `Cannot apply a numeric index as object property (object is ${describeType(object)})`
+            compat
+              ? 'Cannot apply a numeric index as object property'
+              : `Cannot apply a numeric index as object property (object is ${describeType(object)})`
           );
         }
 
         return getSafeProperty(object, index.getObjectProperty());
       } else {
         throw new TypeError(
-          `Cannot apply index: unsupported type of object (got ${describeType(object)})`
+          compat
+            ? 'Cannot apply index: unsupported type of object'
+            : `Cannot apply index: unsupported type of object (got ${describeType(object)})`
         );
       }
     } catch (err) {

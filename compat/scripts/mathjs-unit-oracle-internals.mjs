@@ -9,6 +9,8 @@
  * compat or to this file.
  */
 
+import { pathToFileURL } from 'node:url';
+
 /**
  * `hasOwnProperty` of `src/utils/object.js`. The tests use it only to walk the keys of an
  * object under test (`Unit.UNITS`).
@@ -39,3 +41,25 @@ export function createJosephson({ config, Unit, BigNumber }) {
   unit.fixPrefix = true;
   return unit;
 }
+
+/**
+ * The scope helpers of `src/utils/map.js` (#1786). The expression tests use them to build a
+ * scope (`createMap`), to read one back (`toObject`), and to pass a scope of a given kind to
+ * compat (`ObjectWrappingMap`, `PartitionedMap`). They are the MathTS classes of
+ * `@danielsimonjr/mathts-core`, the ones that compat itself creates and that its
+ * `isObjectWrappingMap` / `isPartitionedMap` recognise; no mathjs code runs.
+ */
+export {
+  createMap,
+  toObject,
+  ObjectWrappingMap,
+  PartitionedMap,
+} from '@danielsimonjr/mathts-core/internal';
+
+/**
+ * `embeddedDocs` of `src/expression/embeddedDocs/embeddedDocs.js` (#1786): the docs of the
+ * compat build under test (`docs`, which mathjs also exposes as `math.docs`). The help tests
+ * compare `help(name).doc` with it, so both sides are compat.
+ */
+const compatModule = await import(pathToFileURL(process.env.MATHTS_COMPAT_DIST ?? '').href);
+export const embeddedDocs = compatModule.docs;

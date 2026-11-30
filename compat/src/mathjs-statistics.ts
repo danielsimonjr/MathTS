@@ -326,7 +326,8 @@ export interface MathjsStatisticsContext {
    * The native `variance` and `std` of flat number data: `(data, normalization)`.
    * compat keeps them for data of finite numbers (#1280): they rescale data whose
    * squared deviations leave the range of a double, where the mathjs formula gives 0
-   * or Infinity. On other number data the two agree to the last digits.
+   * or Infinity. On other number data the mathjs formula runs (`mathjsNumberVariance`):
+   * the two can differ in the last digit (`variance` of a 4x3x2 Array along dim 1).
    */
   nativeVariance: (data: number[], normalization: string) => unknown;
   nativeStd: (data: number[], normalization: string) => unknown;
@@ -343,6 +344,40 @@ function finiteNumberLeavesOf(collection: Collection): number[] | undefined {
     if (!Number.isFinite(leaves[i])) return undefined;
   }
   return leaves;
+}
+
+/** The smallest positive normal double: a square below it has lost digits. */
+const MIN_NORMAL = 2.2250738585072014e-308;
+
+/**
+ * The variance of finite numbers by the formula of mathjs 15.3.0 (the sum, the mean, the
+ * sum of the squared deviations, in the order of the values), or `undefined` when that
+ * formula leaves the range of a double: a sum that overflows, or a squared deviation that
+ * underflows to a subnormal or to 0. There compat keeps the native variance (#1280), which
+ * rescales the data; everywhere else the result is the double that mathjs returns.
+ */
+function mathjsNumberVariance(leaves: number[], normalization: string): number | undefined {
+  const n = leaves.length;
+  let sum = leaves[0];
+  for (let i = 1; i < n; i++) sum += leaves[i];
+  const mean = sum / n;
+  if (!Number.isFinite(mean)) return undefined;
+  let sq = 0;
+  for (let i = 0; i < n; i++) {
+    const diff = leaves[i] - mean;
+    const term = diff * diff;
+    if (term === 0 ? diff !== 0 : term < MIN_NORMAL) return undefined;
+    sq = i === 0 ? term : sq + term;
+  }
+  if (!Number.isFinite(sq)) return undefined;
+  switch (normalization) {
+    case 'uncorrected':
+      return sq / n;
+    case 'biased':
+      return sq / (n + 1);
+    default:
+      return n === 1 ? 0 : sq / (n - 1);
+  }
 }
 
 const STATISTICS_NAMES = [
@@ -892,7 +927,11 @@ export function mathjsStatisticsOverrides(
       function all(array: Collection, normalization: string): unknown {
         if (NORMALIZATIONS.has(normalization)) {
           const leaves = finiteNumberLeavesOf(array);
-          if (leaves !== undefined) return nativeVariance(leaves, normalization);
+          if (leaves !== undefined) {
+            return (
+              mathjsNumberVariance(leaves, normalization) ?? nativeVariance(leaves, normalization)
+            );
+          }
         }
         let sum: unknown;
         let num = 0;
@@ -977,7 +1016,9 @@ export function mathjsStatisticsOverrides(
         if (args.length === 1 || (args.length === 2 && NORMALIZATIONS.has(args[1] as string))) {
           const leaves = isCollection(args[0]) ? finiteNumberLeavesOf(args[0]) : undefined;
           if (leaves !== undefined) {
-            return nativeStd(leaves, args.length === 2 ? (args[1] as string) : 'unbiased');
+            const normalization = args.length === 2 ? (args[1] as string) : 'unbiased';
+            const v = mathjsNumberVariance(leaves, normalization);
+            return v === undefined ? nativeStd(leaves, normalization) : Math.sqrt(v);
           }
         }
         try {

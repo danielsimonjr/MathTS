@@ -11,7 +11,20 @@ const dependencies = ['Node'];
 export const createConditionalNode = /* #__PURE__ */ factory(
   name,
   dependencies,
-  ({ Node }: { Node: new (...args: unknown[]) => MathNode }) => {
+  ({ Node }: { Node: new (...args: unknown[]) => MathNode }, supplied) => {
+    const compat = supplied?.compatSyntax === true;
+    /**
+     * The type name in the error of an unsupported condition. Under the mathjs policy a
+     * value that names its own type (`DenseMatrix`, `SparseMatrix`) is called by that
+     * name, as in mathjs, and not by the name of the class that implements it.
+     */
+    function conditionType(condition: unknown): string {
+      if (compat) {
+        const own = (condition as { type?: unknown } | null)?.type;
+        if (typeof own === 'string') return own;
+      }
+      return typeOf(condition);
+    }
     /**
      * Test whether a condition is met
      * @param condition
@@ -44,7 +57,7 @@ export const createConditionalNode = /* #__PURE__ */ factory(
         return false;
       }
 
-      throw new TypeError('Unsupported type of condition "' + typeOf(condition) + '"');
+      throw new TypeError('Unsupported type of condition "' + conditionType(condition) + '"');
     }
 
     type BranchRender = (node: MathNode) => string;

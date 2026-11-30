@@ -34,7 +34,7 @@ function loadManifest(name: string): { files: string[]; expected: Record<string,
 }
 
 function runOracle(
-  suite: 'matrix' | 'unit1784' | 'arithmetic1787' | 'algebra1790'
+  suite: 'matrix' | 'unit1784' | 'arithmetic1787' | 'algebra1790' | 'expression1786'
 ): ReturnType<typeof spawnSync> {
   return spawnSync(realNode(), [join(scripts, 'run-mathjs-unit-oracle.mjs'), suite], {
     cwd: repoRoot,
@@ -78,6 +78,13 @@ describe('mathjs matrix oracle harness (#1785)', () => {
     });
   });
 
+  it('pins the parser, evaluate and AST #1786 oracle manifest (33 files, none failing)', () => {
+    const expression = loadManifest('mathjs-expression-oracle-1786-files.json');
+    expect(expression.files).toHaveLength(33);
+    expect(expression.files).toContain('test/unit-tests/expression/parse.test.js');
+    expect(expression.expected).toEqual({ passing: 2279, pending: 5, failing: 0 });
+  });
+
   const oracleReady = existsSync(distIndex) && existsSync(join(mathjsRoot, 'package.json'));
 
   // Full mocha replay needs mathjs *sources* (not the published npm tarball). Omit tests
@@ -102,5 +109,10 @@ describe('mathjs matrix oracle harness (#1785)', () => {
       const result = runOracle('algebra1790');
       expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0);
     }, 180_000);
+
+    it('mocha parser, evaluate and AST oracle (#1786) matches 2279 / 5 pending / 0 failing', () => {
+      const result = runOracle('expression1786');
+      expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0);
+    }, 300_000);
   }
 });

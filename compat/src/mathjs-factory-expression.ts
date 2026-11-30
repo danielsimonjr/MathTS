@@ -14,7 +14,6 @@ import type { CompiledExpression, MathNode } from '@danielsimonjr/mathts-express
 import { keywords } from '@danielsimonjr/mathts-expression';
 import type { PhysicsEvaluateOptions } from '@danielsimonjr/mathts-functions';
 import { createMap } from '@danielsimonjr/mathts-core/internal';
-import { guardMathjsObjectLiteralKeys } from './mathjs-parse-sandbox.js';
 import { remapMathjsSandboxEvaluateError } from './mathjs-sandbox-errors.js';
 
 type ScopedParse = (expr: string) => MathNode;
@@ -24,7 +23,9 @@ type TreeCompile = (expr: string, options?: PhysicsEvaluateOptions) => CompiledE
 /** Factory AST node with `_compile` (not on the public MathNode type). */
 type FactoryCompileNode = MathNode & {
   isSymbolNode?: boolean;
+  isAssignmentNode?: boolean;
   name?: string;
+  value?: FactoryCompileNode;
   _compile(
     math: Record<string, unknown>,
     argNames: Record<string, boolean>
@@ -49,6 +50,8 @@ export interface CompatFactoryCompileContext {
   unitCtor?: unknown;
   /** Resolves inherited API names (e.g. lazy `besselJ0`) like mathjs `name in math`. */
   instance?: Record<string, unknown>;
+  /** Post-process compiled literal results (Fraction number mode, …). */
+  normalizeValue?: (value: unknown) => unknown;
 }
 
 function resolveInheritedInstanceBinding(
@@ -74,8 +77,10 @@ export function compileScopeForFactoryCompile(
   unitCtor?: unknown,
   instance?: Record<string, unknown>
 ): Record<string, unknown> {
-  const cached = compileScopeCache.get(mathWithTransform);
-  if (cached !== undefined) return cached;
+  if (instance === undefined) {
+    const cached = compileScopeCache.get(mathWithTransform);
+    if (cached !== undefined) return cached;
+  }
   const withUnit =
     unitCtor === undefined
       ? mathWithTransform
@@ -94,6 +99,7 @@ export function compileScopeForFactoryCompile(
     return withUnit;
   }
   const unitClass = unitCtor as UnitConstructor | undefined;
+  const instanceOverrides = new Set(['createUnit', 'unit']);
   const wrapped = new Proxy(withUnit, {
     has(target, prop) {
       if (prop === 'chain' || prop === 'import') return false;
@@ -104,6 +110,13 @@ export function compileScopeForFactoryCompile(
     },
     get(target, prop, receiver) {
       if (prop === 'chain' || prop === 'import') return undefined;
+      if (
+        typeof prop === 'string' &&
+        instanceOverrides.has(prop) &&
+        typeof (instance as Record<string, unknown>)[prop] === 'function'
+      ) {
+        return asMathjsExpressionScopeValue((instance as Record<string, unknown>)[prop]);
+      }
       if (Reflect.has(target, prop)) return Reflect.get(target, prop, receiver);
       if (typeof prop === 'string') {
         const inherited = resolveInheritedInstanceBinding(instance, prop);
@@ -112,7 +125,6 @@ export function compileScopeForFactoryCompile(
       return Reflect.get(target, prop, receiver);
     },
   });
-  compileScopeCache.set(mathWithTransform, wrapped);
   return wrapped;
 }
 
@@ -175,62 +187,28 @@ function validateScope(scope: Map<string, unknown>): void {
   }
 }
 
-/** Route `node.compile()` through mathjs factory `_compile` (#1777). */
-export function wrapMathjsFactoryCompiledNode<T extends MathNode>(
-  node: T,
-  ctx: CompatFactoryCompileContext,
-  sandboxMethods = false
-): T {
-  return new Proxy(node, {
-    get(target, prop, receiver) {
-      if (sandboxMethods && prop === 'isTensor') return true;
-      if (prop === 'compile') {
-        return () => compileParsedFactoryNode(target, ctx);
-      }
-      // mathjs `node.evaluate(scope)` is `node.compile().evaluate(scope)`: it evaluates with the
-      // functions, constants and number type of the instance, like `compile` above (#1790).
-      if (prop === 'evaluate') {
-        return (scope?: Record<string, unknown>) =>
-          compileParsedFactoryNode(target, ctx).evaluate(scope);
-      }
-      const value = Reflect.get(target, prop, receiver);
-      if (typeof value !== 'function' || prop === 'constructor') return value;
-      if (sandboxMethods && (prop === 'map' || prop === 'transform' || prop === 'clone')) {
-        return (...args: unknown[]) => {
-          const result = (value as (...a: unknown[]) => unknown).apply(target, args);
-          if (
-            result !== null &&
-            typeof result === 'object' &&
-            (result as { isNode?: boolean }).isNode === true
-          ) {
-            return wrapMathjsFactoryCompiledNode(result as MathNode, ctx, true);
-          }
-          return result;
-        };
-      }
-      return value.bind(target);
-    },
-  }) as T;
-}
-
 /**
- * Wrap an `index(...)` factory for compat expression evaluation so `a.dimension(...)`
- * passes `isSafeMethod` without widening the global `expression/` sandbox (#1777).
+ * Make `compile()` of every node of one compat instance run the mathjs path: factory
+ * `_compile` against the live `mathWithTransform` of the instance (#1786).
+ *
+ * The override sits on the prototype of the instance's `Node` base class, as in mathjs,
+ * where `Node.prototype.compile` closes over `mathWithTransform`. Nothing is defined on a
+ * node itself: an own `compile`, `map` or `_compile` on a node is a ghosted method, which
+ * the member-access rules refuse (`parse("x").map(f)` inside an expression).
+ * `Node.prototype.evaluate` calls `this.compile()`, so it follows.
  */
-export function wrapCompatSandboxIndex(
-  indexFn: (...args: unknown[]) => unknown
-): (...args: unknown[]) => unknown {
-  return function compatSandboxIndex(...args: unknown[]): unknown {
-    const result = indexFn(...args);
-    if (result === null || typeof result !== 'object') return result;
-    return new Proxy(result, {
-      get(target, prop, receiver) {
-        if (prop === 'isTensor') return true;
-        const value = Reflect.get(target, prop, receiver);
-        return typeof value === 'function' && prop !== 'constructor' ? value.bind(target) : value;
-      },
-    });
-  };
+export function installCompatNodeCompile(
+  NodeBase: { prototype: object },
+  getCtx: () => CompatFactoryCompileContext
+): void {
+  Object.defineProperty(NodeBase.prototype, 'compile', {
+    value: function compile(this: MathNode): CompiledExpression {
+      return compileParsedFactoryNode(this, getCtx());
+    },
+    writable: true,
+    configurable: true,
+    enumerable: false,
+  });
 }
 
 /** Compile a parsed AST with mathjs factory `_compile` (#1777). */
@@ -240,7 +218,7 @@ export function compileParsedFactoryNode(
 ): CompiledExpression {
   const math = compileScopeForFactoryCompile(ctx.mathWithTransform, ctx.unitCtor, ctx.instance);
   const factoryNode = node as FactoryCompileNode;
-  const evalFn = factoryNode._compile(math, {});
+  const evalFn = factoryNode._compile.call(node, math, {});
   const unitCtor = ctx.unitCtor as UnitConstructor | undefined;
   const symbolName =
     factoryNode.isSymbolNode === true && typeof factoryNode.name === 'string'
@@ -264,7 +242,8 @@ export function compileParsedFactoryNode(
         return new unitCtor(null, symbolName);
       }
       try {
-        return evalFn(s, args, context);
+        const value = evalFn(s, args, context);
+        return ctx.normalizeValue === undefined ? value : ctx.normalizeValue(value);
       } catch (error) {
         remapMathjsSandboxEvaluateError(error);
       }
@@ -272,7 +251,7 @@ export function compileParsedFactoryNode(
   };
 }
 
-/** Evaluate one expression under the mathjs compile path (#1777). */
+/** Evaluate one expression string via factory `node._compile` / compat preprocess (#1777, #1786). */
 export function evaluateWithMathjsFactoryCompile(
   api: CompatExpressionCompileApi,
   expr: string,
@@ -281,11 +260,11 @@ export function evaluateWithMathjsFactoryCompile(
   mathjsPolicy: boolean,
   ctx: CompatFactoryCompileContext
 ): unknown {
-  guardMathjsObjectLiteralKeys(expr);
+  const input = expr;
   if (!mathjsPolicy) {
-    return api.compileTree(expr, options).evaluate(scope);
+    return api.compileTree(input, options).evaluate(scope);
   }
-  const node = api.parse(expr);
+  const node = api.parse(input);
   try {
     return compileParsedFactoryNode(node, ctx).evaluate(scope);
   } catch (error) {
@@ -301,9 +280,9 @@ export function compileWithMathjsFactory(
   mathjsPolicy: boolean,
   ctx: CompatFactoryCompileContext
 ): CompiledExpression {
-  guardMathjsObjectLiteralKeys(expr);
+  const input = expr;
   if (!mathjsPolicy) {
-    return api.compileTree(expr, options);
+    return api.compileTree(input, options);
   }
-  return compileParsedFactoryNode(api.parse(expr), ctx);
+  return compileParsedFactoryNode(api.parse(input), ctx);
 }

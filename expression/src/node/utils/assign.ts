@@ -1,5 +1,5 @@
 import { errorTransform } from '../../transform/utils/errorTransform.js';
-import { setSafeProperty } from '../../utils/customs.js';
+import { strictCustoms, type Customs } from '../../utils/customs.js';
 import { describeType } from './describeType.js';
 import { setStringSubset } from './stringSubset.js';
 import type { IndexLike } from './stringSubset.js';
@@ -15,7 +15,13 @@ import type { IndexLike } from './stringSubset.js';
 export function assignFactory({
   subset,
   matrix,
+  customs = strictCustoms,
+  compat = false,
 }: {
+  /** The member-access helpers of the caller's policy. */
+  customs?: Customs;
+  /** Use the mathjs 15.3.0 messages. */
+  compat?: boolean;
   subset: (...args: unknown[]) => unknown;
   matrix?: (data: unknown[]) => {
     subset(index: unknown, value: unknown): { valueOf(): unknown[] };
@@ -34,6 +40,7 @@ export function assignFactory({
    * @return {Object | Array | Matrix | string} Returns the original object
    *                                            except in case of a string
    */
+  const { setSafeProperty } = customs;
   // TODO: change assign to return the value instead of the object
   return function assign(
     object: unknown,
@@ -64,14 +71,18 @@ export function assignFactory({
       } else if (typeof object === 'object') {
         if (!index.isObjectProperty()) {
           throw TypeError(
-            `Cannot apply a numeric index as object property (object is ${describeType(object)})`
+            compat
+              ? 'Cannot apply a numeric index as object property'
+              : `Cannot apply a numeric index as object property (object is ${describeType(object)})`
           );
         }
         setSafeProperty(object, index.getObjectProperty(), value);
         return object;
       } else {
         throw new TypeError(
-          `Cannot apply index: unsupported type of object (got ${describeType(object)})`
+          compat
+            ? 'Cannot apply index: unsupported type of object'
+            : `Cannot apply index: unsupported type of object (got ${describeType(object)})`
         );
       }
     } catch (err) {

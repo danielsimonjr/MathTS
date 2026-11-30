@@ -4,9 +4,12 @@ import {
   type CompatDecimalBigNumberCtor,
 } from './bignumber.js';
 import { wrapParseNodeForCompatToString } from './fraction-format-parity.js';
-import { isMathjsFraction } from './mathjs-fraction-class.js';
-import { mathjsToCoreFraction } from './shims.js';
-import { Fraction as CoreFraction, isFraction as isCoreFraction } from '@danielsimonjr/mathts-core';
+import {
+  isMathjsFraction,
+  mathjsFractionClass,
+  type MathjsFraction,
+} from './mathjs-fraction-class.js';
+import { isFraction as isCoreFraction } from '@danielsimonjr/mathts-core';
 /**
  * mathjs instance methods on `create(all)`: import, typed, compile, and
  * expression scope wired for per-instance evaluate.
@@ -14,8 +17,6 @@ import { Fraction as CoreFraction, isFraction as isCoreFraction } from '@daniels
 
 import type { mathTyped } from '@danielsimonjr/mathts-core';
 import { deepMap, isIndex, isMatrix } from '@danielsimonjr/mathts-core/internal';
-import { isCompatFactory } from './create-factory-validation.js';
-import { createCompatParserApi, installParserHasInstance } from './compat-parser-api.js';
 import { newOperatorGuard } from './constructors-without-new.js';
 import { createHelpClass } from '@danielsimonjr/mathts-expression';
 import {
@@ -31,11 +32,7 @@ import { createCompatHelpEvaluate } from './help-evaluate.js';
 import { createCompatTypedHelp } from './compat-help.js';
 import { importFactory, type ImportOptions } from '@danielsimonjr/mathts-functions';
 import type { MathJSConfig } from './config-types.js';
-import {
-  attachParserJsonMethods,
-  parserToJSON,
-  patchParserFunctionExpr,
-} from './compat-parser-json.js';
+import { parserToJSON } from './compat-parser-json.js';
 import { compatReplacer, compatReviver } from './serialization.js';
 import { COMPAT_INTERNAL_NAMES } from './internal-names.generated.js';
 const INTERNAL_NAMES: ReadonlySet<string> = new Set<string>(COMPAT_INTERNAL_NAMES);
@@ -44,10 +41,19 @@ import {
   type CompatEvaluatorEvaluate,
   type CompatExpressionApi,
 } from './mathjs-expression-bindings.js';
+import { createParseScopeNumber, createParseScopeNumeric } from './mathjs-number-literal.js';
+import { createCompatScopedParse } from './compat-scoped-parse.js';
+import { buildCompatExpressionNodeConstructors } from './compat-expression-nodes.js';
+import { sanitizeMathjsConfigOptions, scrubConfigCloneFunction } from './mathjs-config-sanitize.js';
+import { numeric as functionsNumeric } from '@danielsimonjr/mathts-functions';
+import {
+  installCompatNodeCompile,
+  type CompatFactoryCompileContext,
+} from './mathjs-factory-expression.js';
 import { wrapBlockArrayAsResultSet } from './g12-mathjs-parity.js';
 import { wrapCompatUnitConstructor } from './mathjs-unit.js';
 import { runWithMathjsErrors, wrapFactoryCreator, type CompatFactory } from './error-mapping.js';
-import { patchParseForMathjsToTex } from './totex-parity.js';
+import { installCompatSymbolToTex } from './totex-parity.js';
 import {
   buildExpressionTransforms,
   mathWithTransformValue,
@@ -57,9 +63,6 @@ import {
   asMathjsExpressionScopeValue,
   compileWithMathjsFactory,
   evaluateWithMathjsFactoryCompile,
-  wrapCompatSandboxIndex,
-  wrapMathjsFactoryCompiledNode,
-  type CompatFactoryCompileContext,
 } from './mathjs-factory-expression.js';
 
 /** Compat instance evaluate options: adds `{ safe: true }` mathjs opt-in (#1549). */
@@ -128,15 +131,38 @@ function patchBatchEvaluateScope(
   }) as InstanceEvaluator['evaluate'];
 }
 
-function mapExpressions(expression: unknown, operation: (expression: string) => unknown): unknown {
-  function run(value: unknown): unknown {
-    if (typeof value !== 'string') throw new TypeError('Expression must be a string');
-    return operation(value);
+function mapExpressions(expression: unknown, operation: (entry: unknown) => unknown): unknown {
+  if (Array.isArray(expression)) return deepMap(expression as unknown[], operation);
+  if (isMatrix(expression)) {
+    const matrix = expression as BridgeMatrix;
+    return matrix.map((value: unknown) => operation(value));
   }
+  return operation(expression);
+}
 
-  if (Array.isArray(expression)) return deepMap(expression as unknown[], run);
-  if (isMatrix(expression)) return (expression as unknown as BridgeMatrix).map(run);
-  return run(expression);
+/** The arguments without the `undefined` ones at the end. */
+function withoutTrailingUndefined(args: unknown[]): unknown[] {
+  let length = args.length;
+  while (length > 0 && args[length - 1] === undefined) length--;
+  return args.slice(0, length);
+}
+
+/**
+ * The `{ safe }` / `{ unsafe }` options object, a compat extension that follows the
+ * mathjs arguments (#1549). Only an object that names one of the two keys is an
+ * options object; every other extra argument is a mathjs `Too many arguments` error.
+ */
+function expressionOptionsArgument(
+  args: unknown[],
+  position: number
+): CompatEvaluateOptions | undefined {
+  if (args.length !== position + 1) return undefined;
+  const candidate = args[position];
+  if (candidate === null || typeof candidate !== 'object' || Array.isArray(candidate)) {
+    return undefined;
+  }
+  if (!Object.hasOwn(candidate, 'safe') && !Object.hasOwn(candidate, 'unsafe')) return undefined;
+  return candidate as CompatEvaluateOptions;
 }
 
 /** mathjs instance API attached by {@link wireMathjsInstanceApi}. */
@@ -191,58 +217,65 @@ function containsInstance(value: unknown, seen: Set<object>): boolean {
   return false;
 }
 
+/**
+ * Copy one own enumerable property of `source` onto `target` by value, as a spread does,
+ * except that a getter that throws (an imported factory with a missing dependency) is
+ * kept as a getter of `target`: mathjs reads such a factory lazily, so it fails where it
+ * is read (#1575 G20 D5). A write to the kept getter makes a data property of `target`.
+ */
+function copyOwnProperty(
+  target: Record<string, unknown>,
+  source: Record<string, unknown>,
+  key: string
+): void {
+  const desc = Object.getOwnPropertyDescriptor(source, key);
+  if (desc === undefined) return;
+  if ('value' in desc) {
+    target[key] = desc.value;
+    return;
+  }
+  const get = desc.get;
+  if (get === undefined) {
+    target[key] = undefined;
+    return;
+  }
+  try {
+    target[key] = get.call(source);
+  } catch {
+    Object.defineProperty(target, key, {
+      get: () => get.call(source),
+      set(value: unknown) {
+        Object.defineProperty(target, key, {
+          value,
+          writable: true,
+          enumerable: true,
+          configurable: true,
+        });
+      },
+      enumerable: true,
+      configurable: true,
+    });
+  }
+}
+
+/**
+ * `Object.assign` that keeps a throwing getter lazy ({@link copyOwnProperty}): the own
+ * enumerable string keys of `source`, in order, onto `target`.
+ *
+ * @returns `target`.
+ */
+function copyOwnProperties(
+  target: Record<string, unknown>,
+  source: Record<string, unknown>
+): Record<string, unknown> {
+  for (const key of Object.keys(source)) copyOwnProperty(target, source, key);
+  return target;
+}
+
 function scrubDenylist(scope: Record<string, unknown>): void {
   for (const key of EVALUATE_SCOPE_OMIT) {
     delete scope[key];
   }
-}
-
-/** mathjs defers evaluator rebuild until plain values are imported; lazy factories stay unread (#1575 G20 D5). */
-function importRequiresEvaluatorRebind(functions: unknown): boolean {
-  if (functions === null || typeof functions !== 'object') return false;
-  const queue: unknown[] = Array.isArray(functions) ? [...functions] : [functions];
-  while (queue.length > 0) {
-    const current = queue.pop();
-    if (current === null || typeof current !== 'object') {
-      if (!isCompatFactory(current)) return true;
-      continue;
-    }
-    if (Array.isArray(current)) {
-      queue.push(...current);
-      continue;
-    }
-    for (const key of Object.keys(current)) {
-      const desc = Object.getOwnPropertyDescriptor(current, key);
-      if (desc === undefined) continue;
-      if ('value' in desc) {
-        const value = desc.value;
-        if (value !== null && typeof value === 'object' && !isCompatFactory(value)) {
-          queue.push(value);
-        } else if (!isCompatFactory(value)) {
-          return true;
-        }
-      }
-    }
-  }
-  return false;
-}
-
-/** Each wired instance, mapped to the function that gives a node the `compile` of that instance. */
-const instanceNodeWrappers = new WeakMap<object, (node: object) => object>();
-
-/**
- * Give a node the `compile` and `evaluate` of an instance, as the parser of that instance does
- * for the nodes it returns: its functions, its constants and its number type. The nodes that
- * `simplify`, `resolve`, `derivative` and `rationalize` return are built by shared node
- * classes, so without this they evaluate in the default math scope (#1790).
- *
- * @param instance - A compat instance.
- * @param node - A node that a function of the instance returns.
- * @returns The node to hand out; `node` itself when the instance is not wired.
- */
-export function withInstanceCompile(instance: object, node: object): object {
-  const wrap = instanceNodeWrappers.get(instance);
-  return wrap ? wrap(node) : node;
 }
 
 /**
@@ -266,12 +299,6 @@ export function wireMathjsInstanceApi(
   defaultRandom: ReadonlySet<string> = new Set()
 ): WiredCompatInstance {
   wiredInstances.add(instance);
-  instanceNodeWrappers.set(instance, (node) =>
-    wrapMathjsFactoryCompiledNode(
-      node as import('@danielsimonjr/mathts-expression').MathNode,
-      factoryCompileCtx
-    )
-  );
   const brandHolder: object = Object.getPrototypeOf(instance) ?? instance;
   Object.defineProperty(brandHolder === Object.prototype ? instance : brandHolder, INSTANCE_BRAND, {
     value: true,
@@ -285,6 +312,79 @@ export function wireMathjsInstanceApi(
   };
 
   const instanceTyped = factory_compatBridge.createCompatTyped();
+  try {
+    instanceTyped.addTypes(
+      [
+        {
+          name: 'identifier',
+          // The test of mathjs 15.3.0, which applies the pattern to any value: the text
+          // of `null`, `undefined`, `true` and `NaN` is an identifier too.
+          test: (s: unknown): boolean => /^\p{L}[\p{L}\d]*$/u.test(s as string),
+        },
+      ],
+      'string'
+    );
+  } catch {
+    /* already registered on this typed instance */
+  }
+  // mathjs converts a boolean argument to a string (`evaluate(true)`), and lists
+  // `boolean` among the expected types of a string parameter.
+  instanceTyped.addConversion({
+    from: 'boolean',
+    to: 'string',
+    convert: (x: unknown) => String(x),
+  });
+  // The argument checks of mathjs `evaluate`, `compile` and `parse`: the same typed
+  // signatures, so a wrong call throws the mathjs TypeError (message and `data`).
+  const accept = (): void => {};
+  const evaluateArguments = instanceTyped('evaluate', {
+    string: accept,
+    'string, Map | Object': accept,
+    'Array | Matrix': accept,
+    'Array | Matrix, Map | Object': accept,
+  }) as (...args: unknown[]) => void;
+  const compileArguments = instanceTyped('compile', {
+    string: accept,
+    'Array | Matrix': accept,
+  }) as (...args: unknown[]) => void;
+  const parserArguments = instanceTyped('parser', { '': accept }) as (...args: unknown[]) => void;
+  /** A scope that mathjs accepts as a `Map`: a Map, or an object with the Map methods. */
+  const isMapLike = (value: unknown): boolean => {
+    if (value instanceof Map) return true;
+    if (value === null || typeof value !== 'object') return false;
+    const map = value as Record<string, unknown>;
+    return (
+      typeof map.set === 'function' &&
+      typeof map.get === 'function' &&
+      typeof map.keys === 'function' &&
+      typeof map.has === 'function'
+    );
+  };
+  /** Check the arguments of `evaluate` and throw what mathjs throws. */
+  const checkEvaluateArguments = (args: unknown[]): void => {
+    if (args.length === 2 && isMapLike(args[1])) {
+      evaluateArguments(args[0]);
+      return;
+    }
+    try {
+      evaluateArguments(...args);
+    } catch (error) {
+      // mathjs registers `Map` before `Object`; the typed instance here lists them reversed.
+      const data = (error as { data?: { category?: string; index?: number; expected?: string[] } })
+        .data;
+      if (error instanceof TypeError && data?.category === 'wrongType' && data.index === 1) {
+        data.expected = ['Map', 'Object'];
+        error.message = error.message.replace('expected: Object or Map', 'expected: Map or Object');
+      }
+      throw error;
+    }
+  };
+  const parseArguments = instanceTyped('parse', {
+    string: accept,
+    'Array | Matrix': accept,
+    'string, Object': accept,
+    'Array | Matrix, Object': accept,
+  }) as (...args: unknown[]) => void;
   const instanceBigNumber =
     (instance.BigNumber as typeof CompatBigNumber | undefined) ?? CompatBigNumber;
   instanceTyped.addConversion(
@@ -292,6 +392,14 @@ export function wireMathjsInstanceApi(
       from: 'bigint',
       to: 'BigNumber',
       convert: (x: unknown) => new instanceBigNumber((x as bigint).toString()),
+    },
+    { override: true }
+  );
+  instanceTyped.addConversion(
+    {
+      from: 'bigint',
+      to: 'Fraction',
+      convert: (x: unknown) => new mathjsFractionClass((x as bigint).toString()) as MathjsFraction,
     },
     { override: true }
   );
@@ -400,6 +508,8 @@ export function wireMathjsInstanceApi(
   );
 
   let evaluator: InstanceEvaluator;
+  /** Wired `evaluate` that `import` must not replace (#1549 safe-policy opt-in). */
+  let wiredEvaluate: CompatEvaluate | undefined;
   const expressionApi: CompatExpressionApi = {
     evaluate() {
       throw new Error('compat expression API not wired yet');
@@ -455,9 +565,11 @@ export function wireMathjsInstanceApi(
 
   /** mathjs `node._compile(math, …)` namespace: includes `parse`/`evaluate`/… unlike public `mathWithTransform`. */
   let factoryCompileMath: Record<string, unknown> = {};
+  let normalizeCompiledValue: (value: unknown) => unknown = (value) => value;
   let factoryCompileCtx: CompatFactoryCompileContext = {
     mathWithTransform: factoryCompileMath,
     unitCtor: undefined,
+    normalizeValue: (value) => normalizeCompiledValue(value),
   };
 
   function rebuildFactoryCompileMath(): void {
@@ -469,7 +581,7 @@ export function wireMathjsInstanceApi(
       scope.apply = asMathjsExpressionScopeValue(applyTransform);
     }
     const imported = buildEvaluatorScope();
-    const scrubbedImports = { ...imported };
+    const scrubbedImports = copyOwnProperties({}, imported);
     for (const key of EVALUATE_SCOPE_OMIT) {
       delete scrubbedImports[key];
     }
@@ -491,21 +603,15 @@ export function wireMathjsInstanceApi(
         },
       });
     }
-    for (const [key, val] of Object.entries(scrubbedImports)) {
+    for (const key of Object.keys(scrubbedImports)) {
       // Instance wholesale getters (config-aware) must win over stale `mathWithTransform` copies.
       if (wholesaleGetters.has(key)) continue;
-      scope[key] = val;
+      copyOwnProperty(scope, scrubbedImports, key);
     }
     delete scope.chain;
     delete scope.import;
     /** mathjs keeps `import` off the compile namespace (security tests expect `Undefined function import`). */
-    const FACTORY_OMIT_NO_RESTORE = new Set([
-      'import',
-      'chain',
-      'typed',
-      'importFactory',
-      'compileExpr',
-    ]);
+    const FACTORY_OMIT_NO_RESTORE = new Set(['import', 'chain', 'importFactory', 'compileExpr']);
     for (const key of EVALUATE_SCOPE_OMIT) {
       if (
         FACTORY_OMIT_NO_RESTORE.has(key) ||
@@ -554,6 +660,9 @@ export function wireMathjsInstanceApi(
     for (const [name, get] of Object.entries(constants)) {
       if (EVALUATE_SCOPE_OMIT.has(name)) continue;
       if (Object.hasOwn(scrubbedImports, name)) continue;
+      // An expression calls the transform of a function that has one (mathjs
+      // `mathWithTransform`): `true | x` short-circuits in the `bitOr` transform.
+      if (Object.hasOwn(expressionLayers.transform, name)) continue;
       Object.defineProperty(scope, name, { enumerable: true, get });
     }
     if (typeof instance.num === 'function') scope.num = asMathjsExpressionScopeValue(instance.num);
@@ -562,16 +671,7 @@ export function wireMathjsInstanceApi(
     if (instance.ResultSet !== undefined) scope.ResultSet = instance.ResultSet;
     if (evaluator !== undefined) {
       const innerParse = evaluator.parse;
-      const sandboxParse = (expr: string) =>
-        wrapMathjsFactoryCompiledNode(
-          innerParse(expr),
-          {
-            mathWithTransform: factoryCompileMath,
-            unitCtor: instance.Unit,
-            instance: instance as Record<string, unknown>,
-          },
-          true
-        );
+      const sandboxParse = (expr: string) => innerParse(expr);
       Object.defineProperty(scope, 'parse', {
         value: sandboxParse,
         writable: true,
@@ -579,11 +679,17 @@ export function wireMathjsInstanceApi(
         configurable: true,
       });
     }
-    if (typeof scope.index === 'function') {
-      scope.index = asMathjsExpressionScopeValue(
-        wrapCompatSandboxIndex(scope.index as (...args: unknown[]) => unknown)
-      );
-    }
+    const parseScopeNumber = createParseScopeNumber((...args: unknown[]) =>
+      typeof instance.number === 'function'
+        ? (instance.number as (...a: unknown[]) => unknown)(...args)
+        : Number(args[0])
+    );
+    scope.number = parseScopeNumber;
+    scope.numeric = createParseScopeNumeric(
+      parseScopeNumber,
+      functionsNumeric as (v: unknown, t?: string) => unknown,
+      (value: unknown) => (instance.fraction as (v: unknown) => unknown)(value)
+    );
     if (typeof mathjsExpressionBindings.parser === 'function') {
       scope.parser = mathjsExpressionBindings.parser;
     }
@@ -600,26 +706,13 @@ export function wireMathjsInstanceApi(
         scope[key] = asMathjsExpressionScopeValue(val);
       }
     }
-    const userReviver = instance.reviver as (key: string, value: unknown) => unknown;
-    scope.reviver = (key: string, value: unknown) => {
-      const revived = userReviver(key, value);
-      if (
-        revived !== null &&
-        revived !== undefined &&
-        typeof revived === 'object' &&
-        (revived as { isNode?: boolean }).isNode === true
-      ) {
-        return wrapMathjsFactoryCompiledNode(
-          revived as import('@danielsimonjr/mathts-expression').MathNode,
-          factoryCompileCtx
-        );
-      }
-      return revived;
-    };
+    scope.reviver = instance.reviver;
     const innerConfigFn = instance.config;
     if (typeof innerConfigFn === 'function') {
       const configWrapper = (...args: unknown[]) => {
-        const result = (innerConfigFn as (...a: unknown[]) => unknown)(...args);
+        const configArgs = args.length > 0 ? sanitizeMathjsConfigOptions(args[0]) : args;
+        const result = (innerConfigFn as (...a: unknown[]) => unknown)(...configArgs);
+        scrubConfigCloneFunction(result);
         syncEvaluateScopeOverrides();
         rebuildFactoryCompileMath();
         return result;
@@ -634,8 +727,16 @@ export function wireMathjsInstanceApi(
     if (typeof scope.subset === 'function') {
       const origSubset = scope.subset as (...args: unknown[]) => unknown;
       const subsetWrapper = (...args: unknown[]) => {
-        if (args.length >= 2) {
-          const idx = args[1];
+        let callArgs = args;
+        if (args.length >= 3) {
+          const value = args[2];
+          if (Array.isArray(value)) {
+            callArgs = args.slice();
+            callArgs[2] = value.slice();
+          }
+        }
+        if (callArgs.length >= 2) {
+          const idx = callArgs[1];
           if (
             idx !== null &&
             typeof idx === 'object' &&
@@ -647,7 +748,7 @@ export function wireMathjsInstanceApi(
             );
           }
         }
-        return origSubset(...args);
+        return origSubset(...callArgs);
       };
       Object.defineProperty(scope, 'subset', {
         value: subsetWrapper,
@@ -661,6 +762,7 @@ export function wireMathjsInstanceApi(
       mathWithTransform: scope,
       unitCtor: instance.Unit,
       instance: instance as Record<string, unknown>,
+      normalizeValue: (value) => normalizeCompiledValue(value),
     };
   }
 
@@ -678,22 +780,6 @@ export function wireMathjsInstanceApi(
       return rest;
     }
     return { ...options, unsafe: true };
-  }
-
-  function patchEvaluatorToTex(bound: InstanceEvaluator): void {
-    const unit = instance.Unit as { isValuelessUnit?: (name: string) => boolean } | undefined;
-    if (typeof unit?.isValuelessUnit !== 'function') return;
-    const originalParse = bound.parse;
-    const patched = patchParseForMathjsToTex(
-      originalParse.bind(bound),
-      instance as Record<string, unknown>,
-      unit as { isValuelessUnit: (name: string) => boolean }
-    );
-    // Copy `isValidLatinOrGreek` / other parse statics from the *scoped* parser
-    // (compatSyntax). Assigning `functionsParse` overwrote those with the typed
-    // namespace parser, so `compat.parse.isValidLatinOrGreek('×')` became false.
-    Object.assign(patched, originalParse);
-    bound.parse = patched as typeof bound.parse;
   }
 
   function rebindInstanceHelp(): void {
@@ -725,6 +811,19 @@ export function wireMathjsInstanceApi(
    * `import` added or overrode (data properties, not the wholesale getters)
    * need to reach the evaluator.
    */
+  function buildInstanceParseScope(): Record<string, unknown> {
+    // Kept for parity with mathjs `mathWithTransform` spread shape; merged into live compile scope.
+    const imported = buildEvaluatorScope();
+    const scope: Record<string, unknown> = copyOwnProperties(
+      copyOwnProperties({}, expressionLayers.mathWithTransform as Record<string, unknown>),
+      imported
+    );
+    for (const key of EVALUATE_SCOPE_OMIT) {
+      delete scope[key];
+    }
+    return scope;
+  }
+
   function buildEvaluatorScope(): Record<string, unknown> {
     const scope: Record<string, unknown> = {
       // mathjs 15.3.0: every block evaluates to a ResultSet (#1556) — compat only.
@@ -762,11 +861,41 @@ export function wireMathjsInstanceApi(
         // `import` installed later (a lazy factory import) resolves here, like
         // the scope spread did before the G13 split.
         if (wholesaleGetters.get(key) === desc.get) continue;
-        scope[key] = desc.get();
+        try {
+          scope[key] = desc.get();
+        } catch {
+          // mathjs resolves an imported factory on first read, so a factory with a missing
+          // dependency fails only where it is read (#1575 G20 D5): keep the getter.
+          const get = desc.get;
+          Object.defineProperty(scope, key, {
+            get: () => get.call(mwt),
+            set(value: unknown) {
+              Object.defineProperty(scope, key, {
+                value,
+                writable: true,
+                enumerable: true,
+                configurable: true,
+              });
+            },
+            enumerable: true,
+            configurable: true,
+          });
+        }
       } else if ('value' in desc) {
         scope[key] = desc.value;
       }
     }
+    const parseScopeNumber = createParseScopeNumber((...args: unknown[]) =>
+      typeof instance.number === 'function'
+        ? (instance.number as (...a: unknown[]) => unknown)(...args)
+        : Number(args[0])
+    );
+    scope.number = parseScopeNumber;
+    scope.numeric = createParseScopeNumeric(
+      parseScopeNumber,
+      functionsNumeric as (v: unknown, t?: string) => unknown,
+      (value: unknown) => (instance.fraction as (v: unknown) => unknown)(value)
+    );
     return scope;
   }
 
@@ -776,8 +905,11 @@ export function wireMathjsInstanceApi(
     const instanceBigNumberCtor = instance.BigNumber as CompatDecimalBigNumberCtor;
     const coerceFractionConfig = (value: unknown): unknown => {
       if (currentConfig.number !== 'Fraction') return value;
-      if (isMathjsFraction(value)) return mathjsToCoreFraction(value);
-      if (isCoreFraction(value)) return value;
+      if (isMathjsFraction(value)) return value;
+      if (isCoreFraction(value)) {
+        const core = value as unknown as { n: number | bigint; d: number | bigint };
+        return new mathjsFractionClass(core.n, core.d);
+      }
       if (Array.isArray(value)) {
         let changed = false;
         const mapped = value.map((entry) => {
@@ -808,12 +940,15 @@ export function wireMathjsInstanceApi(
         const s = typeof parts.s === 'bigint' ? parts.s : BigInt(parts.s ?? 1);
         const n = typeof parts.n === 'bigint' ? parts.n : BigInt(parts.n);
         const d = typeof parts.d === 'bigint' ? parts.d : BigInt(parts.d);
-        return new CoreFraction(s < 0n ? -n : n, d);
+        return new mathjsFractionClass(s < 0n ? -n : n, d);
       }
+      // A number or a string result stays one (mathjs: `SQRT2`, `2^0.5`, `"abc"` under
+      // `number: 'Fraction'` are a number and a string).
       return value;
     };
     const normalizeDecimal = (value: unknown): unknown =>
       coerceFractionConfig(compatDecimalResult(value, instanceBigNumberCtor));
+    normalizeCompiledValue = normalizeDecimal;
     evaluator = createInstanceEvaluator(
       buildEvaluatorScope(),
       COMPAT_INTERNAL_NAMES,
@@ -823,136 +958,245 @@ export function wireMathjsInstanceApi(
       normalizeDecimal,
       mathjsExpressionBindings
     );
+    const parseScopeNumber = createParseScopeNumber((...args: unknown[]) =>
+      typeof instance.number === 'function'
+        ? (instance.number as (...a: unknown[]) => unknown)(...args)
+        : Number(args[0])
+    );
+    const parseScopeNumeric = createParseScopeNumeric(
+      parseScopeNumber,
+      functionsNumeric as (v: unknown, t?: string) => unknown,
+      (value: unknown) => (instance.fraction as (v: unknown) => unknown)(value)
+    );
+    const liveParseScope = copyOwnProperties(buildInstanceParseScope(), factoryCompileMath);
+    const expressionNodes = buildCompatExpressionNodeConstructors(
+      liveParseScope,
+      instance as Record<string, unknown>
+    );
+    for (const [name, ctor] of Object.entries(expressionNodes)) {
+      instance[name] = ctor;
+    }
+    installCompatNodeCompile(expressionNodes.Node, () => factoryCompileCtx);
+    const unitForTex = instance.Unit as { isValuelessUnit?: (name: string) => boolean } | undefined;
+    if (typeof unitForTex?.isValuelessUnit === 'function') {
+      installCompatSymbolToTex(
+        expressionNodes.SymbolNode,
+        instance as Record<string, unknown>,
+        unitForTex as { isValuelessUnit: (name: string) => boolean }
+      );
+    }
+    evaluator.parse = createCompatScopedParse(
+      liveParseScope,
+      instance as Record<string, unknown>,
+      true,
+      parseScopeNumeric,
+      (value: unknown) => coerceFractionConfig(compatDecimalResult(value, instanceBigNumberCtor)),
+      instance as Record<string, unknown>
+    );
     evaluator.evaluate = patchBatchEvaluateScope(evaluator.evaluate);
     evaluatorEvaluateRef.current = evaluator.evaluate;
-    patchEvaluatorToTex(evaluator);
     const expressionCompileApi = {
-      parse: (expr: string) =>
-        wrapMathjsFactoryCompiledNode(evaluator.parse(expr), factoryCompileCtx),
+      parse: (expr: string) => evaluator.parse(expr),
       compileTree: (expr: string, options?: PhysicsEvaluateOptions) =>
         evaluator.compile(expr, options),
     };
     const ResultSetCtor = factory_compatBridge.constructors.ResultSet as new (
       entries?: unknown[]
     ) => unknown;
-    instance.evaluate = runBound(
-      (expression: unknown, scope?: ExpressionScope, options?: CompatEvaluateOptions) => {
-        const opts = policyOptions(options);
-        if (
-          Array.isArray(expression) &&
-          expression.length > 0 &&
-          expression.every((entry) => typeof entry === 'string')
-        ) {
-          const sharedScope = scope === undefined ? {} : scope;
-          return normalizeDecimal(evaluator.evaluate(expression as string[], sharedScope, opts));
-        }
-        return normalizeDecimal(
-          mapExpressions(expression, (text) =>
-            wrapBlockArrayAsResultSet(
-              evaluateWithMathjsFactoryCompile(
-                expressionCompileApi,
-                text,
-                scope as Record<string, unknown> | undefined,
-                opts,
-                options?.safe !== true,
-                {
-                  mathWithTransform: factoryCompileMath,
-                  unitCtor: instance.Unit,
-                  instance: instance as Record<string, unknown>,
-                }
-              ),
-              text,
-              ResultSetCtor
-            )
-          )
-        );
+    const factoryCtx = (): CompatFactoryCompileContext => ({
+      mathWithTransform: factoryCompileMath,
+      unitCtor: instance.Unit,
+      instance: instance as Record<string, unknown>,
+    });
+    /** One expression text, under the mathjs policy or (`{ safe: true }`) the safe one. */
+    const evaluateText = (
+      text: string,
+      scope: ExpressionScope | undefined,
+      options: CompatEvaluateOptions | undefined
+    ): unknown => {
+      const mathjsPolicy = options?.safe !== true;
+      const value = evaluateWithMathjsFactoryCompile(
+        expressionCompileApi,
+        text,
+        scope as Record<string, unknown> | undefined,
+        policyOptions(options),
+        mathjsPolicy,
+        factoryCtx()
+      );
+      // A mathjs-policy block is already a ResultSet (BlockNode); the safe compiler returns an array.
+      return mathjsPolicy ? value : wrapBlockArrayAsResultSet(value, text, ResultSetCtor);
+    };
+    /** A non-string entry fails as in mathjs, where `evaluate` hands every entry to `parse`. */
+    const entryText = (entry: unknown): string => {
+      if (typeof entry !== 'string') {
+        parseArguments(entry);
+        throw new TypeError('String expected');
       }
-    );
-    instance.compile = runBound((expression: unknown, options?: CompatEvaluateOptions) =>
-      mapExpressions(expression, (text) => {
+      return entry;
+    };
+    instance.evaluate = runBound((...args: unknown[]): unknown => {
+      const options = expressionOptionsArgument(args, 2);
+      checkEvaluateArguments(options === undefined ? args : args.slice(0, 2));
+      const expression = args[0];
+      const scope = args[1] as ExpressionScope | undefined;
+      if (typeof expression === 'boolean') {
+        // typed-function converts a boolean to its text; `true` and `false` are constants.
+        return expression;
+      }
+      if (typeof expression === 'string') {
+        return normalizeDecimal(evaluateText(expression, scope, options));
+      }
+      // mathjs shares one scope between the entries of a batch.
+      const shared: ExpressionScope = scope === undefined ? new Map<string, unknown>() : scope;
+      return normalizeDecimal(
+        mapExpressions(expression, (entry) => evaluateText(entryText(entry), shared, options))
+      );
+    });
+    instance.compile = runBound((...args: unknown[]): unknown => {
+      const options = expressionOptionsArgument(args, 1);
+      compileArguments(...(options === undefined ? args : args.slice(0, 1)));
+      return mapExpressions(args[0], (entry) => {
         const compiled = compileWithMathjsFactory(
           expressionCompileApi,
-          text,
+          entryText(entry),
           policyOptions(options),
           options?.safe !== true,
-          {
-            mathWithTransform: factoryCompileMath,
-            unitCtor: instance.Unit,
-            instance: instance as Record<string, unknown>,
-          }
+          factoryCtx()
         );
         return {
           evaluate: runBound((...ea: unknown[]) =>
             normalizeDecimal((compiled.evaluate as (...a: unknown[]) => unknown)(...ea))
           ),
         };
-      })
-    );
+      });
+    });
     instance.compileExpr = instance.compile;
-    expressionApi.evaluate = (expr, scope, options) =>
-      (instance.evaluate as CompatEvaluate)(expr, scope, options);
-    expressionApi.compile = (expr, options) => (instance.compile as CompatCompile)(expr, options);
+    // The instance functions count their arguments as mathjs does: pass none that is absent.
+    expressionApi.evaluate = (...args: unknown[]) =>
+      (instance.evaluate as (...a: unknown[]) => unknown)(...withoutTrailingUndefined(args));
+    expressionApi.compile = (...args: unknown[]) =>
+      (instance.compile as (...a: unknown[]) => unknown)(...withoutTrailingUndefined(args)) as {
+        evaluate(scope?: Record<string, unknown>): unknown;
+      };
     expressionApi.parser = (options) => new ParserClass(options);
     rebindInstanceHelp();
     rebuildFactoryCompileMath();
+    wiredEvaluate = instance.evaluate as CompatEvaluate;
     return evaluator;
   }
 
   function mathImport(functions: unknown, options?: ImportOptions): void {
+    if (arguments.length === 0 || arguments.length > 2) {
+      const ArgsError = instance.ArgumentsError as new (name: string) => Error;
+      throw new ArgsError('import');
+    }
     if (containsInstance(functions, new Set())) {
       throw new TypeError(
         'import of a math instance is not supported; import its functions (an object of functions or factories) instead'
       );
     }
     internalImport(functions, options);
+    if (wiredEvaluate !== undefined) {
+      instance.evaluate = wiredEvaluate;
+    }
     scrubDenylist(expressionLayers.mathWithTransform);
     syncEvaluateScopeOverrides();
-    if (importRequiresEvaluatorRebind(functions)) {
-      rebindEvaluator();
-    }
+    rebuildFactoryCompileMath();
   }
 
-  // The parser of the functions package evaluates in the module scope. The instance
-  // parser keeps its retained scope and evaluates with the current instance evaluator,
-  // so it resolves imported names, uses the instance config and hides the internal
-  // names (#1216).
-  function Parser(
-    this: object,
-    options?: CompatEvaluateOptions
-  ): ReturnType<typeof functionsParser> {
-    const made = functionsParser(options);
-    const boundEvaluate = instance.evaluate as CompatEvaluate;
-    const evaluateSingle = (expr: string): unknown => {
-      const result = boundEvaluate(expr, made.scope, options);
-      if (typeof expr === 'string') {
-        patchParserFunctionExpr(made.scope, expr);
-      }
-      return result;
-    };
-    const evaluateParserExpr = (expr: string | string[]) => {
-      if (Array.isArray(expr)) {
-        return expr.map((entry) => evaluateSingle(entry));
-      }
-      return evaluateSingle(expr);
-    };
-    const api = {
-      scope: made.scope,
-      evaluate: evaluateParserExpr,
-      get: made.get.bind(made),
-      set: made.set.bind(made),
-      remove: made.remove.bind(made),
-      clear: made.clear.bind(made),
-      toJSON: () => parserToJSON(made.scope),
-    };
-    return createCompatParserApi(api) as ReturnType<typeof functionsParser>;
+  // The mathjs 15.3.0 `Parser` (expression/Parser.js), member for member: the scope is
+  // a `Map` held in a non-writable own `scope`, and everything else lives on the
+  // prototype. It evaluates with the instance evaluator, so it resolves imported names,
+  // uses the instance config and hides the internal names (#1216).
+  interface ParserThis {
+    readonly scope: Map<string, unknown>;
+    evaluate(expr: unknown): unknown;
+    set(name: string, value: unknown): unknown;
   }
-  installParserHasInstance(Parser);
-  const ParserClass = newOperatorGuard(Parser) as unknown as WiredCompatInstance['Parser'];
-  installParserHasInstance(ParserClass);
+  /** The `{ safe }` options of a parser, a compat extension; kept off the object. */
+  const parserOptions = new WeakMap<object, CompatEvaluateOptions>();
+  const Parser = function Parser(this: ParserThis, options?: CompatEvaluateOptions): void {
+    if (!(this instanceof Parser)) {
+      throw new SyntaxError('Constructor must be called with the new operator');
+    }
+    Object.defineProperty(this, 'scope', { value: new Map<string, unknown>(), writable: false });
+    if (options !== undefined && options !== null && typeof options === 'object') {
+      parserOptions.set(this, options);
+    }
+  } as unknown as {
+    new (options?: CompatEvaluateOptions): ParserThis;
+    prototype: Record<string, unknown>;
+    fromJSON?: (json: { variables: object; functions: object }) => ParserThis;
+  };
+  const isValidParserVariableName = (name: string): boolean => {
+    if (name.length === 0) return false;
+    const parseFn = instance.parse as {
+      isAlpha: (c: string, p: string, n: string) => boolean;
+      isDigit: (c: string) => boolean;
+    };
+    for (let i = 0; i < name.length; i++) {
+      const valid =
+        parseFn.isAlpha(name.charAt(i), name.charAt(i - 1), name.charAt(i + 1)) ||
+        (i > 0 && parseFn.isDigit(name.charAt(i)));
+      if (!valid) return false;
+    }
+    return true;
+  };
+  Parser.prototype.type = 'Parser';
+  Parser.prototype.isParser = true;
+  Parser.prototype.evaluate = function (this: ParserThis, expr: unknown): unknown {
+    const run = instance.evaluate as (...args: unknown[]) => unknown;
+    const options = parserOptions.get(this);
+    return options === undefined ? run(expr, this.scope) : run(expr, this.scope, options);
+  };
+  Parser.prototype.get = function (this: ParserThis, name: string): unknown {
+    if (this.scope.has(name)) return this.scope.get(name);
+    return undefined;
+  };
+  Parser.prototype.getAll = function (this: ParserThis): Record<string, unknown> {
+    const object: Record<string, unknown> = {};
+    for (const [key, value] of this.scope) {
+      // mathjs copies with `setSafeProperty`: a name of Object.prototype is refused.
+      if (key in Object.prototype) throw new Error('No access to property "' + key + '"');
+      object[key] = value;
+    }
+    return object;
+  };
+  Parser.prototype.getAllAsMap = function (this: ParserThis): Map<string, unknown> {
+    return this.scope;
+  };
+  Parser.prototype.set = function (this: ParserThis, name: string, value: unknown): unknown {
+    if (!isValidParserVariableName(name)) {
+      throw new Error(
+        `Invalid variable name: '${name}'. Variable names must follow the specified rules.`
+      );
+    }
+    this.scope.set(name, value);
+    return value;
+  };
+  Parser.prototype.remove = function (this: ParserThis, name: string): void {
+    this.scope.delete(name);
+  };
+  Parser.prototype.clear = function (this: ParserThis): void {
+    this.scope.clear();
+  };
+  Parser.prototype.toJSON = function (this: ParserThis): unknown {
+    return parserToJSON(this.scope);
+  };
+  Parser.fromJSON = function (json: { variables: object; functions: object }): ParserThis {
+    const parser = new Parser();
+    Object.entries(json.variables).forEach(([name, value]) => parser.set(name, value));
+    Object.entries(json.functions).forEach(([_name, fn]) => parser.evaluate(fn));
+    return parser;
+  };
+  const ParserClass = Parser as unknown as WiredCompatInstance['Parser'];
   instance.Parser = ParserClass;
-  attachParserJsonMethods(ParserClass, (options) => new ParserClass(options));
   if (bindParser) {
-    const instanceParser: typeof functionsParser = (options) => new ParserClass(options);
+    const instanceParser = ((...args: unknown[]) => {
+      const options = expressionOptionsArgument(args, 0);
+      if (options === undefined) parserArguments(...args);
+      return new ParserClass(options);
+    }) as typeof functionsParser;
     instance.parser = instanceParser;
   }
 
@@ -964,7 +1208,9 @@ export function wireMathjsInstanceApi(
   const innerConfig = instance.config as ((...args: unknown[]) => unknown) | undefined;
   if (typeof innerConfig === 'function') {
     const configWrapper = ((...args: unknown[]) => {
-      const result = innerConfig(...args);
+      const configArgs = args.length > 0 ? sanitizeMathjsConfigOptions(args[0]) : args;
+      const result = innerConfig(...configArgs);
+      scrubConfigCloneFunction(result);
       syncEvaluateScopeOverrides();
       rebuildFactoryCompileMath();
       return result;
@@ -975,15 +1221,40 @@ export function wireMathjsInstanceApi(
   if (bindParse) {
     instance.parse = new Proxy(initialEvaluator.parse, {
       apply: (_target, receiver, args) => {
+        parseArguments(...args);
+        let parseArgs: unknown[] = args;
+        if (parseArgs[1] !== null && typeof parseArgs[1] === 'object') {
+          const opts = { ...(parseArgs[1] as Record<string, unknown>) };
+          const nodes = opts.nodes;
+          if (nodes !== null && typeof nodes === 'object') {
+            const wrappedNodes: Record<string, unknown> = {};
+            for (const [key, ctor] of Object.entries(nodes as Record<string, unknown>)) {
+              if (typeof ctor !== 'function') {
+                wrappedNodes[key] = ctor;
+                continue;
+              }
+              const Ctor = ctor as new (args: unknown) => unknown;
+              function WrappedCustomNode(this: unknown, ...ctorArgs: unknown[]): unknown {
+                if (new.target === undefined) {
+                  throw new TypeError(`Class constructor ${key} cannot be invoked without 'new'`);
+                }
+                const nodeArgs =
+                  ctorArgs.length > 0 && ctorArgs[0] !== undefined ? ctorArgs[0] : [];
+                return Reflect.construct(Ctor, [nodeArgs], new.target);
+              }
+              Object.setPrototypeOf(WrappedCustomNode, Ctor);
+              WrappedCustomNode.prototype = Ctor.prototype;
+              wrappedNodes[key] = WrappedCustomNode;
+            }
+            opts.nodes = wrappedNodes;
+            parseArgs = [parseArgs[0], opts];
+          }
+        }
         const node = runWithMathjsErrors(() =>
-          runWithConfig(currentConfig, () => Reflect.apply(evaluator.parse, receiver, args))
-        );
-        const wrapped = wrapMathjsFactoryCompiledNode(
-          node as import('@danielsimonjr/mathts-expression').MathNode,
-          factoryCompileCtx
+          runWithConfig(currentConfig, () => Reflect.apply(evaluator.parse, receiver, parseArgs))
         );
         return wrapParseNodeForCompatToString(
-          wrapped as { toString(options?: unknown): string },
+          node as { toString(options?: unknown): string },
           currentConfig.number as string | undefined
         );
       },

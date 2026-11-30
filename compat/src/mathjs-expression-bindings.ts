@@ -3,24 +3,8 @@
  * Lives in compat so `functions` does not import `help` from a cycle with `evaluate`.
  */
 import { createHelpClass } from '@danielsimonjr/mathts-expression';
-import { isMatrix } from '@danielsimonjr/mathts-core';
 import type { PhysicsEvaluateOptions } from '@danielsimonjr/mathts-functions';
 import { compatHelpDocForSearch } from './compat-help.js';
-
-function stringExpressionBatch(input: unknown): string[] | undefined {
-  if (Array.isArray(input) && input.every((entry) => typeof entry === 'string')) {
-    return input;
-  }
-  if (isMatrix(input)) {
-    const raw =
-      (input as { toArray?: () => unknown[] }).toArray?.() ??
-      (input as { _data?: unknown[] })._data;
-    if (Array.isArray(raw) && raw.every((entry) => typeof entry === 'string')) {
-      return raw as string[];
-    }
-  }
-  return undefined;
-}
 
 type HelpResult = ReturnType<ReturnType<typeof createHelpClass>['fromJSON']>;
 type HelpCtor = new (doc: unknown) => HelpResult;
@@ -59,7 +43,7 @@ export type CompatEvaluatorEvaluate = (
 export function createMathjsExpressionBindings(
   getApi: () => CompatExpressionApi,
   mathWithTransform: () => Record<string, unknown>,
-  getEvaluatorEvaluate: () => CompatEvaluatorEvaluate,
+  _getEvaluatorEvaluate: () => CompatEvaluatorEvaluate,
   getCreateUnit: () => (...args: unknown[]) => unknown
 ): Record<string, unknown> {
   let savedConfig: Record<string, unknown> = {};
@@ -87,19 +71,8 @@ export function createMathjsExpressionBindings(
   return {
     createUnit: (...args: unknown[]) => getCreateUnit()(...args),
     help,
-    evaluate: (
-      expr: string | string[],
-      scope?: Record<string, unknown>,
-      options?: PhysicsEvaluateOptions
-    ) => {
-      const opts = { ...options, unsafe: true as const };
-      const batch = stringExpressionBatch(expr);
-      if (batch !== undefined) {
-        const shared = scope === undefined ? {} : scope;
-        return getEvaluatorEvaluate()(batch, shared, opts);
-      }
-      return getEvaluatorEvaluate()(expr, scope, opts);
-    },
+    // `evaluate` inside an expression is the `evaluate` of the instance, as in mathjs.
+    evaluate: (...args: unknown[]) => (getApi().evaluate as (...a: unknown[]) => unknown)(...args),
     compile: (expr: string, options?: PhysicsEvaluateOptions) => getApi().compile(expr, options),
     parser: (options?: PhysicsEvaluateOptions) => getApi().parser(options),
   };

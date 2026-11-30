@@ -3,6 +3,7 @@
  */
 import { describe, it, expect } from 'vitest';
 import { Fraction as CoreFraction } from '@danielsimonjr/mathts-core';
+import * as mathjs from 'mathjs';
 import { create, all } from '../src/index.js';
 import { compatReplacer, reviveInstanceValue } from '../src/serialization.js';
 
@@ -71,11 +72,51 @@ describe('#1782 JSON serialization', () => {
       expect(() => ParserCtor.fromJSON(bad)).toThrow(TypeError);
     }
 
+    // #1786: the parser scope is a `Map`, as in mathjs 15.3.0, so a variable named
+    // `__proto__`, `constructor` or `prototype` is a Map key and reaches no prototype. The
+    // outcome of each payload (an error without `functions`, a parser with it) and the
+    // refusal of `constructor.constructor` inside the revived parser are those of mathjs.
+    type JsonParser = {
+      getAllAsMap(): Map<string, unknown>;
+      evaluate(expr: string): unknown;
+    };
+    const oracleInstance = mathjs.create(mathjs.all) as unknown as {
+      Parser: { fromJSON: (input: unknown) => JsonParser };
+    };
+    const OracleParser = oracleInstance.Parser;
+    const outcome = (run: () => unknown): string => {
+      try {
+        return 'value ' + JSON.stringify(run());
+      } catch (error) {
+        return `${(error as Error).constructor.name}: ${(error as Error).message}`;
+      }
+    };
     for (const key of ['__proto__', 'constructor', 'prototype']) {
-      const payload = JSON.parse(`{"mathjs":"Parser","variables":{"${key}":{"polluted":true}}}`);
-      expect(() => ParserCtor.fromJSON(payload)).toThrow(/Unsafe variable name/);
+      for (const text of [
+        `{"mathjs":"Parser","variables":{"${key}":{"polluted":true}}}`,
+        `{"mathjs":"Parser","variables":{"${key}":{"polluted":true}},"functions":{}}`,
+      ]) {
+        const probe = (P: { fromJSON: (input: unknown) => unknown }): string[] => {
+          let revived: JsonParser | undefined;
+          const made = outcome(() => {
+            revived = P.fromJSON(JSON.parse(text)) as JsonParser;
+            return [...revived.getAllAsMap().keys()];
+          });
+          if (revived === undefined) return [made];
+          const parser = revived;
+          return [
+            made,
+            outcome(() => parser.evaluate(key)),
+            outcome(() => parser.evaluate(`${key}.polluted`)),
+            outcome(() => parser.evaluate('constructor.constructor')),
+            outcome(() => parser.evaluate(`${key}.constructor`)),
+          ];
+        };
+        expect(probe(ParserCtor), text).toEqual(probe(OracleParser));
+      }
     }
     expect(({} as Record<string, unknown>).polluted).toBeUndefined();
+    expect(Object.getPrototypeOf({})).toBe(Object.prototype);
   });
 
   it('revives Complex with the compat Complex prototype', () => {

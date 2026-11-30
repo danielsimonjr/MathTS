@@ -100,7 +100,9 @@ function validateIndexSelection(dimensions: IndexSelector[], size: number[]): vo
     let min = sel[0];
     let max = sel[0];
     for (const index of sel) {
-      validateIndex(index);
+      // A negative index is reported below with the axis length, as mathjs does
+      // (`IndexError(index, length)`); only the integer test runs here.
+      if (!(index < 0)) validateIndex(index);
       if (index < min) min = index;
       if (index > max) max = index;
     }
@@ -363,7 +365,7 @@ export class BridgeDenseMatrix {
     }
     let grow = index.length > this._size.length;
     for (let k = 0; k < index.length; k++) {
-      validateIndex(index[k]);
+      if (!(index[k] < 0)) validateIndex(index[k]);
       if (index[k] >= this._size[k]) grow = true;
     }
     if (grow) {
@@ -371,6 +373,10 @@ export class BridgeDenseMatrix {
         index.map((i) => i + 1),
         defaultValue
       );
+    }
+    // As mathjs `set`: after the fit, a negative index is `IndexError(index, length)`.
+    for (let k = 0; k < index.length; k++) {
+      if (index[k] < 0) validateIndex(index[k], this._size[k]);
     }
     if (this._size.length === 1) {
       (this._data as unknown as number[])[index[0]] = value;
@@ -497,12 +503,17 @@ export class BridgeDenseMatrix {
     const fit = dims.map(({ sel }) => {
       let max = -1;
       for (const i of sel) {
-        validateIndex(i);
+        if (!(i < 0)) validateIndex(i);
         if (i > max) max = i;
       }
       return max + 1;
     });
     this._fit(fit, defaultValue);
+    // mathjs validates after the fit, with the length of the axis: a negative index is
+    // `IndexError(index, length)`.
+    dims.forEach(({ sel }, axis) => {
+      for (const i of sel) if (i < 0) validateIndex(i, this._size[axis]);
+    });
     // Write one axis at a time. An Array replacement has the size of the selection here; any
     // other replacement is one value for every selected entry.
     const nested = Array.isArray(rep);
@@ -1285,12 +1296,19 @@ export class BridgeSparseMatrix {
     const columns = dimensions[1]?.sel ?? [0];
     let [height, width] = this._size;
     for (const row of rows) {
-      validateIndex(row);
+      if (!(row < 0)) validateIndex(row);
       height = Math.max(height, row + 1);
     }
     for (const column of columns) {
-      validateIndex(column);
+      if (!(column < 0)) validateIndex(column);
       width = Math.max(width, column + 1);
+    }
+    // As mathjs: a scalar index goes through `set`, where a negative index is
+    // `IndexError(index, length)` of its axis; any other index is checked without a length.
+    const scalar = dimensions.every((dimension) => dimension.scalar);
+    for (const row of rows) if (row < 0) validateIndex(row, scalar ? height : undefined);
+    for (const column of columns) {
+      if (column < 0) validateIndex(column, scalar ? width : undefined);
     }
     if (rows.length === 0 || columns.length === 0) return this;
     if (defaultValue && (height !== this._size[0] || width !== this._size[1])) {

@@ -1,7 +1,7 @@
 import { nodeDefaults } from './default-node.js';
 import { getPrecedence } from '../operators.js';
 import { escape } from '../utils/string.js';
-import { getSafeProperty } from '../utils/customs.js';
+import { customsFor } from '../utils/customs.js';
 import { latexOperators } from '../utils/latex.js';
 import { escapeMathML, inlineOperator } from '../utils/mathml.js';
 import { factory } from '../utils/factory.js';
@@ -32,7 +32,11 @@ const dependencies = ['Node'];
 export const createRelationalNode = /* #__PURE__ */ factory(
   name,
   dependencies,
-  ({ Node }: Dependencies) => {
+  ({ Node }: Dependencies, supplied) => {
+    const { getSafeProperty } = customsFor(supplied);
+    // mathjs 15.3.0 writes the closing parenthesis as '\right)' in a plain string: a
+    // carriage return followed by `ight)`. The mathjs policy reproduces that output.
+    const texClose = supplied?.compatSyntax === true ? '\right)' : '\\right)';
     const operatorMap: Record<string, string> = {
       equal: '==',
       unequal: '!=',
@@ -278,7 +282,7 @@ export const createRelationalNode = /* #__PURE__ */ factory(
           this,
           options,
           (p) => p.toTex(options),
-          (inner) => '\\left(' + inner + '\\right)',
+          (inner) => '\\left(' + inner + texClose,
           (cond, rhs) => latex[cond] + rhs
         );
       }

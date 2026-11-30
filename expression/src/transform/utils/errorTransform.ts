@@ -15,7 +15,16 @@ interface IndexErrorLike {
 export function errorTransform(err: unknown): unknown {
   const e = err as IndexErrorLike;
   if (e && e.isIndexError) {
-    return new IndexError(e.index + 1, e.min + 1, e.max !== undefined ? e.max + 1 : undefined);
+    if (e.max === undefined) {
+      // An error without an upper bound keeps none. The constructor reads a missing third
+      // argument as the two-argument form `IndexError(index, max)`, so construct with an
+      // unreachable bound (the message is then that of the lower bound or of the index)
+      // and drop it, as mathjs 15.3.0 does (`IndexError(index + 1, min + 1, undefined)`).
+      const out = new IndexError(e.index + 1, e.min + 1, Number.POSITIVE_INFINITY);
+      out.max = undefined;
+      return out;
+    }
+    return new IndexError(e.index + 1, e.min + 1, e.max + 1);
   }
 
   return err;
