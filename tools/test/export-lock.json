@@ -418,6 +418,9 @@
       "Fraction": {
         "kind": "function"
       },
+      "FractionOperand": {
+        "kind": "type"
+      },
       "FunctionRegistry": {
         "kind": "function"
       },
@@ -1816,6 +1819,9 @@
       "DenseMatrix": {
         "kind": "function"
       },
+      "DenseMatrixJSON": {
+        "kind": "type"
+      },
       "DensifyOptions": {
         "kind": "type"
       },
@@ -1947,6 +1953,9 @@
       },
       "SparseMatrix": {
         "kind": "function"
+      },
+      "SparseMatrixJSON": {
+        "kind": "type"
       },
       "SqrtmOptions": {
         "kind": "type"

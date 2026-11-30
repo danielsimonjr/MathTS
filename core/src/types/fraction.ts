@@ -120,6 +120,45 @@ export function rationalPow(base: Fraction, exp: Fraction): Fraction | null {
   return new Fraction(n, d);
 }
 
+/** An operand of the exact methods `divisible`, `roundTo` and `log`. */
+export type FractionOperand = Fraction | bigint | number | string;
+
+/**
+ * A pairwise coprime base of the given integers (each > 1): every input is a product of powers
+ * of the base elements. Splitting `a`, `b` with `g = gcd(a, b) > 1` into `g, a/g, b/g` keeps that
+ * property and lowers the product, so the loop ends. No integer is factored.
+ */
+function coprimeBase(values: readonly bigint[]): bigint[] {
+  let base = values.filter((v) => v > 1n);
+  for (;;) {
+    let split: bigint[] | null = null;
+    search: for (let i = 0; i < base.length; i++) {
+      for (let j = i + 1; j < base.length; j++) {
+        const a = base[i];
+        const b = base[j];
+        const g = a === b ? a : gcd(a, b);
+        if (g === 1n) continue;
+        const rest = base.filter((_, t) => t !== i && t !== j);
+        const parts = a === b ? [a] : [g, a / g, b / g];
+        split = rest.concat(parts.filter((v) => v > 1n));
+        break search;
+      }
+    }
+    if (split === null) return base;
+    base = split;
+  }
+}
+
+/** The exponent of `e` (> 1) in `n` (> 0). */
+function valuation(n: bigint, e: bigint): bigint {
+  let k = 0n;
+  while (n % e === 0n) {
+    n /= e;
+    k++;
+  }
+  return k;
+}
+
 /** Reduce `num/den` to lowest terms with a positive denominator. */
 function reducePair(num: bigint, den: bigint): [bigint, bigint] {
   if (den === 0n) {
@@ -950,12 +989,77 @@ export class Fraction implements IFraction {
   }
 
   /**
+   * True when `this / other` is an integer (mathjs / fraction.js `divisible`). The signs do not
+   * matter; zero is divisible by every non-zero value, and nothing is divisible by zero.
+   * @param other - a Fraction, a bigint, a number or a string (read by the constructor)
+   */
+  divisible(other: FractionOperand): boolean {
+    const b = toFraction(other);
+    if (b.numerator === 0n) return false;
+    return (this.numerator * b.denominator) % (b.numerator * this.denominator) === 0n;
+  }
+
+  /**
+   * The multiple of `|multiple|` nearest to this value (mathjs / fraction.js `roundTo`). A tie
+   * rounds away from zero, so `roundTo` is symmetric in the sign: `(-1/2).roundTo(1)` is `-1`.
+   * That is the rule of fraction.js `roundTo`; `round()` sends a tie toward +Infinity instead.
+   * @param multiple - a Fraction, a bigint, a number or a string (read by the constructor)
+   * @throws Error `Division by zero` when the multiple is zero
+   */
+  roundTo(multiple: FractionOperand): Fraction {
+    const m = toFraction(multiple);
+    if (m.numerator === 0n) throw new Error('Division by zero');
+    const step = m.numerator < 0n ? -m.numerator : m.numerator;
+    const negative = this.numerator < 0n;
+    // |this| / (step / m.d) = n / d; k = round-half-up(n / d) on the magnitude.
+    const n = (negative ? -this.numerator : this.numerator) * m.denominator;
+    const d = this.denominator * step;
+    let k = n / d;
+    const r = n % d;
+    if (r + r >= d) k++;
+    return new Fraction(negative ? -k * step : k * step, m.denominator);
+  }
+
+  /**
+   * The logarithm of this value to `base` as an exact Fraction, when it is rational (mathjs /
+   * fraction.js `log`): `(27/8).log(9/4)` is `3/2`, `(1).log(b)` is `0`.
+   *
+   * Returns `null` when the logarithm is not a rational number (`(3).log(2)`) and where the real
+   * logarithm is undefined: this value or the base is zero or negative, or the base is 1. The
+   * integers are not factored: a pairwise coprime base of the four numerators and denominators
+   * gives the exponent vectors, and the logarithm is rational exactly when they are proportional.
+   * @param base - a Fraction, a bigint, a number or a string (read by the constructor)
+   */
+  log(base: FractionOperand): Fraction | null {
+    const b = toFraction(base);
+    if (this.numerator <= 0n || b.numerator <= 0n) return null;
+    const elements = coprimeBase([this.numerator, this.denominator, b.numerator, b.denominator]);
+    const ofThis = elements.map(
+      (e) => valuation(this.numerator, e) - valuation(this.denominator, e)
+    );
+    const ofBase = elements.map((e) => valuation(b.numerator, e) - valuation(b.denominator, e));
+    const pivot = ofBase.findIndex((v) => v !== 0n);
+    if (pivot < 0) return null; // base 1
+    const num = ofThis[pivot];
+    const den = ofBase[pivot];
+    for (let i = 0; i < elements.length; i++) {
+      if (ofThis[i] * den !== ofBase[i] * num) return null;
+    }
+    return new Fraction(num, den);
+  }
+
+  /**
    * Mediant of two fractions: (a+c)/(b+d)
    * Used in Stern-Brocot tree and Farey sequences
    */
   mediant(other: Fraction): Fraction {
     return new Fraction(this.numerator + other.numerator, this.denominator + other.denominator);
   }
+}
+
+/** An operand as a Fraction: a Fraction is used as it is, anything else goes through the constructor. */
+function toFraction(x: FractionOperand): Fraction {
+  return isFraction(x) ? x : new Fraction(x);
 }
 
 // Prototype markers: the brand that `isFraction` reads, and the mathjs marker.

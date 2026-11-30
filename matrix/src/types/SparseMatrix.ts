@@ -16,7 +16,14 @@ import { Matrix, MatrixEntry, SliceSpec } from './Matrix.js';
 import { DenseMatrix, registerSparseMatrixFactory } from './DenseMatrix.js';
 import { sqrtOfSumSquares } from './dense/reduction.js';
 import { SPARSE_MATRIX_BRAND, defineMatrixBrand } from './type-marker.js';
-import { notSquareError } from '@danielsimonjr/mathts-core/internal';
+import { jsonTagged, notSquareError, type JsonTagged } from '@danielsimonjr/mathts-core/internal';
+import {
+  checkJsonTag,
+  diagonalLayout,
+  readJsonNumber,
+  readJsonSize,
+  type SparseMatrixJSON,
+} from './matrix-json.js';
 
 /**
  * Sparse matrix using Compressed Sparse Row (CSR) format
@@ -292,6 +299,109 @@ export class SparseMatrix extends Matrix<number> {
     }
 
     return new SparseMatrix(n, n, vals, new Int32Array(colIndices), new Int32Array(rowPointers));
+  }
+
+  /**
+   * An m x n sparse matrix with `value` on the k-th diagonal and `defaultValue` elsewhere (mathjs
+   * `SparseMatrix.diagonal`). Zero entries are not stored, so a non-zero default fills the matrix.
+   * The storage is Float64, so there is no `datatype` argument.
+   * @param size - `[rows, cols]`
+   * @param value - one number for every diagonal entry, or one number per entry (an array or a
+   *   dense matrix whose length is the length of the diagonal)
+   * @param k - the diagonal, an integer: 0 the main one, > 0 above it, < 0 below it
+   * @param defaultValue - the value off the diagonal
+   * @throws TypeError for a bad size or a non-integer k
+   * @throws RangeError when the values do not have the length of the diagonal
+   */
+  static diagonal(
+    size: readonly number[],
+    value: number | readonly number[] | DenseMatrix,
+    k: number = 0,
+    defaultValue: number = 0
+  ): SparseMatrix {
+    const values = value instanceof DenseMatrix ? value.toFlatArray() : value;
+    const d = diagonalLayout('SparseMatrix', size, values, k);
+    const entries: Array<{ row: number; col: number; value: number }> = [];
+    for (let row = 0; row < d.rows; row++) {
+      const i = row - d.rowStart;
+      const onDiagonal = i >= 0 && i < d.length ? d.colStart + i : -1;
+      if (defaultValue !== 0) {
+        for (let col = 0; col < d.cols; col++) {
+          if (col !== onDiagonal) entries.push({ row, col, value: defaultValue });
+        }
+      }
+      if (onDiagonal >= 0) entries.push({ row, col: onDiagonal, value: d.valueAt(i) });
+    }
+    return SparseMatrix.fromCOO(d.rows, d.cols, entries);
+  }
+
+  /**
+   * Read the JSON of a sparse matrix (mathjs `SparseMatrix.fromJSON`): the CSC layout
+   * `{ values, index, ptr, size }` with the `mathts` or `mathjs` type key or none, as
+   * {@link SparseMatrix.toJSON} and mathjs write it. The values must be numbers (or the
+   * `replacer` form of a non-finite number); `reviver` of functions revives any value type.
+   * @throws TypeError for a pattern matrix (no values), other values, a malformed CSC or the
+   *   JSON of another type
+   * @throws RangeError for a row index outside the matrix
+   */
+  static fromJSON(json: SparseMatrixJSON): SparseMatrix {
+    checkJsonTag(json, 'SparseMatrix');
+    const [rows, cols] = readJsonSize(json.size, 'SparseMatrix', false);
+    const { values, index, ptr } = json;
+    if (!Array.isArray(values)) {
+      throw new TypeError('SparseMatrix.fromJSON stores numbers; a pattern matrix has no values');
+    }
+    const isIntArray = (a: unknown): a is number[] =>
+      Array.isArray(a) && a.every((n) => Number.isInteger(n));
+    if (
+      !isIntArray(index) ||
+      !isIntArray(ptr) ||
+      ptr.length !== cols + 1 ||
+      ptr[0] !== 0 ||
+      ptr[cols] !== values.length ||
+      index.length !== values.length
+    ) {
+      throw new TypeError('SparseMatrix.fromJSON: malformed CSC values, index and ptr');
+    }
+    const entries: Array<{ row: number; col: number; value: number }> = [];
+    for (let col = 0; col < cols; col++) {
+      if (ptr[col + 1] < ptr[col]) {
+        throw new TypeError('SparseMatrix.fromJSON: malformed CSC values, index and ptr');
+      }
+      for (let p = ptr[col]; p < ptr[col + 1]; p++) {
+        entries.push({ row: index[p], col, value: readJsonNumber(values[p], 'SparseMatrix') });
+      }
+    }
+    return SparseMatrix.fromCOO(rows, cols, entries);
+  }
+
+  /**
+   * The JSON form, the mathjs CSC layout: `{ values, index, ptr, size }` under the type key,
+   * entries ordered by column and then by row. {@link SparseMatrix.fromJSON} reads it back, and
+   * `reviver` of functions revives it as a functions sparse matrix.
+   */
+  toJSON(): JsonTagged<
+    'SparseMatrix',
+    { values: number[]; index: number[]; ptr: number[]; size: number[] }
+  > {
+    const { rows, cols } = this;
+    const rp = this._rowPointers;
+    const ci = this._colIndices;
+    const nnz = this._data.length;
+    const ptr = new Array<number>(cols + 1).fill(0);
+    for (let p = 0; p < nnz; p++) ptr[ci[p] + 1]++;
+    for (let c = 0; c < cols; c++) ptr[c + 1] += ptr[c];
+    const next = ptr.slice(0, cols);
+    const values = new Array<number>(nnz);
+    const index = new Array<number>(nnz);
+    for (let row = 0; row < rows; row++) {
+      for (let p = rp[row]; p < rp[row + 1]; p++) {
+        const at = next[ci[p]]++;
+        values[at] = this._data[p];
+        index[at] = row;
+      }
+    }
+    return jsonTagged('SparseMatrix', { values, index, ptr, size: [rows, cols] });
   }
 
   // =========================================================================

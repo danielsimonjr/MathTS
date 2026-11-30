@@ -6,10 +6,10 @@
     "packages/workerpool/dist/index.js": 59392,
     "packages/workerpool/dist/worker.js": 26624,
     "packages/workerpool/package.json": 2816,
-    "core/dist/index.js": 290816,
+    "core/dist/index.js": 294912,
     "core/dist/internal.js": 286720,
     "core/package.json": 2048,
-    "matrix/dist/index.js": 245760,
+    "matrix/dist/index.js": 249856,
     "matrix/package.json": 2816,
     "matrix/dist/wasm/mathts-as.wasm": 70656,
     "tensor/dist/index.js": 90112,
@@ -192,7 +192,7 @@
       "label": "functions barrel evaluate",
       "import": "import { evaluate } from '@danielsimonjr/mathts-functions';",
       "platform": "node",
-      "maxBytes": 1441792
+      "maxBytes": 1474560
     },
     {
       "label": "expression evaluate",
