@@ -7,13 +7,20 @@
  * @packageDocumentation
  */
 
-import { typeOf } from '@danielsimonjr/mathts-core/internal';
+import { jsonTagged, typeOf, type JsonTagged } from '@danielsimonjr/mathts-core/internal';
 import { Matrix, MatrixEntry, SliceSpec } from './Matrix.js';
 import * as arithmetic from './dense/arithmetic.js';
 import * as reduction from './dense/reduction.js';
 import { assertDenseMatrixSize } from './dense/limits.js';
 import { contiguousDenseData } from './dense/storage.js';
 import { DENSE_MATRIX_BRAND, defineMatrixBrand } from './type-marker.js';
+import {
+  checkJsonTag,
+  diagonalLayout,
+  readJsonNumber,
+  readJsonSize,
+  type DenseMatrixJSON,
+} from './matrix-json.js';
 
 /**
  * Throw the TypeError of the constructor when an entry of row `i`, column `j` of a nested matrix
@@ -336,6 +343,65 @@ export class DenseMatrix extends Matrix<number> {
     return new DenseMatrix(rows, cols, data);
   }
 
+  /**
+   * An m x n matrix with `value` on the k-th diagonal and `defaultValue` elsewhere (mathjs
+   * `DenseMatrix.diagonal`). k = 0 is the main diagonal, k > 0 above it, k < 0 below it.
+   * The storage is Float64, so there is no `datatype` argument; `diagonal` of functions'
+   * matrices takes any value type.
+   * @param size - `[rows, cols]`
+   * @param value - one number for every diagonal entry, or one number per entry (an array or a
+   *   matrix whose length is the length of the diagonal)
+   * @param k - the diagonal, an integer
+   * @param defaultValue - the value off the diagonal
+   * @throws TypeError for a bad size or a non-integer k
+   * @throws RangeError when the values do not have the length of the diagonal
+   */
+  static diagonal(
+    size: readonly number[],
+    value: number | readonly number[] | DenseMatrix,
+    k: number = 0,
+    defaultValue: number = 0
+  ): DenseMatrix {
+    const values = value instanceof DenseMatrix ? value.toFlatArray() : value;
+    const d = diagonalLayout('DenseMatrix', size, values, k);
+    assertDenseMatrixSize(d.rows, d.cols);
+    const data = new Float64Array(d.rows * d.cols);
+    if (defaultValue !== 0) data.fill(defaultValue);
+    for (let i = 0; i < d.length; i++) {
+      data[(d.rowStart + i) * d.cols + d.colStart + i] = d.valueAt(i);
+    }
+    return new DenseMatrix(d.rows, d.cols, data);
+  }
+
+  /**
+   * Read the JSON of a dense matrix (mathjs `DenseMatrix.fromJSON`): `{ data, size }` with the
+   * `mathts` or `mathjs` type key or none, as {@link DenseMatrix.toJSON} and mathjs write it.
+   * The entries must be numbers (or the `replacer` form of a non-finite number); `reviver` of
+   * functions revives a matrix of any value type.
+   * @throws TypeError for other data, a size that does not match it, or the JSON of another type
+   */
+  static fromJSON(json: DenseMatrixJSON): DenseMatrix {
+    checkJsonTag(json, 'DenseMatrix');
+    const size = readJsonSize(json.size, 'DenseMatrix', true);
+    const data = json.data;
+    const mismatch = (): TypeError =>
+      new TypeError(`DenseMatrix.fromJSON: data does not have size ${JSON.stringify(size)}`);
+    if (!Array.isArray(data) || data.length !== size[0]) throw mismatch();
+    if (size.length === 1) {
+      const flat = data.map((v: unknown) => readJsonNumber(v, 'DenseMatrix'));
+      return DenseMatrix.fromArray(flat);
+    }
+    const [rows, cols] = size;
+    assertDenseMatrixSize(rows, cols);
+    const out = new Float64Array(rows * cols);
+    for (let i = 0; i < rows; i++) {
+      const row: unknown = data[i];
+      if (!Array.isArray(row) || row.length !== cols) throw mismatch();
+      for (let j = 0; j < cols; j++) out[i * cols + j] = readJsonNumber(row[j], 'DenseMatrix');
+    }
+    return new DenseMatrix(rows, cols, out);
+  }
+
   // =========================================================================
   // Element Access
   // =========================================================================
@@ -615,6 +681,17 @@ export class DenseMatrix extends Matrix<number> {
    */
   toFloat64Array(): Float64Array {
     return this.toFlatFloat64Array();
+  }
+
+  /**
+   * The JSON form, the mathjs layout: `{ data, size }` under the type key, `data` nested by
+   * `size` (a flat array for a 1-D matrix). {@link DenseMatrix.fromJSON} reads it back, and
+   * `reviver` of functions revives it as a functions matrix.
+   */
+  toJSON(): JsonTagged<'DenseMatrix', { data: number[][] | number[]; size: number[] }> {
+    const size = this.shape;
+    const data = size.length === 1 ? this.toFlatArray() : this.toArray();
+    return jsonTagged('DenseMatrix', { data, size });
   }
 
   /**

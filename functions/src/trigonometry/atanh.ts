@@ -50,7 +50,8 @@ export const createAtanh = /* #__PURE__ */ factory(
         if ((x <= 1 && x >= -1) || config.predictable) {
           return atanhNumber(x);
         }
-        return new Complex(x, 0).atanh();
+        // Past the cut x > 1 a real argument takes the side below the axis (mathjs convention).
+        return new Complex(x, x > 1 && x !== Infinity ? -0 : 0).atanh();
       },
 
       Complex: function (x: Complex) {

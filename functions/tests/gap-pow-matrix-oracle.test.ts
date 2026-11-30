@@ -6,7 +6,7 @@ import { pow } from '@danielsimonjr/mathts-functions';
  * public `pow` had only scalar signatures, so `pow([[…]], n)` threw "Unexpected type
  * of argument". mathjs supports matrix powers. The fix adds a synchronous
  * non-negative-integer matrix-power path (repeated multiply on the native DenseMatrix
- * backend); negative/fractional powers still route to the async `matrixPower`.
+ * backend); fractional powers still route to the async `matrixPower`; a negative integer power raises the inverse (#1860).
  *
  * Oracles are closed-form matrix products.
  * See [[feedback-oracle-tests-implementation-independent]].
@@ -84,14 +84,28 @@ describe('pow — square-matrix power (non-negative integer)', () => {
     ).toThrow(/square/);
   });
 
-  it('directs fractional/negative powers to the async matrixPower', () => {
-    expect(() =>
+  it('directs fractional powers to the async matrixPower', () => {
+    // #1860: a negative integer power is the inverse raised to |n| (NumPy `matrix_power`); it threw
+    // before. diag(2, 2)^-1 = diag(1/2, 1/2).
+    expect(
       pow(
         [
           [2, 0],
           [0, 2],
         ],
         -1
+      )
+    ).toEqual([
+      [0.5, 0],
+      [0, 0.5],
+    ]);
+    expect(() =>
+      pow(
+        [
+          [2, 0],
+          [0, 2],
+        ],
+        0.5
       )
     ).toThrow(/matrixPower/);
   });

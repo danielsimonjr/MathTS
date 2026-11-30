@@ -53,7 +53,7 @@ import { eig } from '@danielsimonjr/mathts-matrix';
  * docs/Architecture/duplicate-symbols.json) rather than redeclared locally.
  */
 import type { ComplexValue } from '@danielsimonjr/mathts-core/internal';
-import { notSquareError } from '@danielsimonjr/mathts-core/internal';
+import { complexDivideParts, notSquareError } from '@danielsimonjr/mathts-core/internal';
 
 export type { ComplexValue };
 
@@ -87,9 +87,11 @@ function cMul(a: ComplexValue, b: ComplexValue): ComplexValue {
   return { re: a.re * b.re - a.im * b.im, im: a.re * b.im + a.im * b.re };
 }
 
+/** a/b by the core kernel behind `Complex.divide` (no overflow in |b|², correctly rounded). */
 function cDiv(a: ComplexValue, b: ComplexValue): ComplexValue {
-  const d = b.re * b.re + b.im * b.im;
-  return { re: (a.re * b.re + a.im * b.im) / d, im: (a.im * b.re - a.re * b.im) / d };
+  const out = { re: 0, im: 0 };
+  complexDivideParts(a.re, a.im, b.re, b.im, out);
+  return out;
 }
 
 function cAbs(a: ComplexValue): number {

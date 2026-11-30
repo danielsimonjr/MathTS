@@ -98,6 +98,7 @@ export {
   FRACTION_THIRD,
   FRACTION_QUARTER,
 } from './types/fraction.js';
+export type { FractionOperand } from './types/fraction.js';
 
 // BigNumber (arbitrary precision decimals)
 export {

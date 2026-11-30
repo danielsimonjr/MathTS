@@ -167,7 +167,10 @@ export const cot = mathTyped('cot', {
 export const asin = mathTyped('asin', {
   number: (a: number): number | Complex => {
     if (staysRealUnitInterval(a)) return Math.asin(a);
-    return new Complex(a, 0).asin();
+    // A real argument past the cut x > 1 takes the side below the axis (imaginary part -0), the
+    // convention of mathjs and of the previous native result; a Complex argument picks its side by
+    // the sign of its zero imaginary part (C99 Annex G).
+    return new Complex(a, a > 1 && a !== Infinity ? -0 : 0).asin();
   },
   Complex: (a: Complex): Complex => a.asin(),
   BigNumber: (a: BigNumber): BigNumber => a.asin(),
@@ -183,7 +186,7 @@ export const asin = mathTyped('asin', {
 export const acos = mathTyped('acos', {
   number: (a: number): number | Complex => {
     if (staysRealUnitInterval(a)) return Math.acos(a);
-    return new Complex(a, 0).acos();
+    return new Complex(a, a > 1 && a !== Infinity ? -0 : 0).acos();
   },
   Complex: (a: Complex): Complex => a.acos(),
   BigNumber: (a: BigNumber): BigNumber => a.acos(),
@@ -218,7 +221,8 @@ export const atan2 = mathTyped('atan2', {
  */
 export const acsc = mathTyped('acsc', {
   number: (a: number): number | Complex => acscReal(a),
-  Complex: (a: Complex): Complex => a.inverse().asin(),
+  // At 0, asin(1/0) = asin(∞ + ∞i); elsewhere `acsc` stays finite where 1/a overflows.
+  Complex: (a: Complex): Complex => (a.re === 0 && a.im === 0 ? a.inverse().asin() : a.acsc()),
   // BigNumber: acsc(a) = asin(1/a) — matches the forward csc's BigNumber path.
   BigNumber: (a: BigNumber): BigNumber => BigNumber.fromNumber(1).divide(a).asin(),
   'Array | Matrix': unaryCollection({
@@ -232,7 +236,7 @@ export const acsc = mathTyped('acsc', {
  */
 export const asec = mathTyped('asec', {
   number: (a: number): number | Complex => asecReal(a),
-  Complex: (a: Complex): Complex => a.inverse().acos(),
+  Complex: (a: Complex): Complex => (a.re === 0 && a.im === 0 ? a.inverse().acos() : a.asec()),
   // BigNumber: asec(a) = acos(1/a).
   BigNumber: (a: BigNumber): BigNumber => BigNumber.fromNumber(1).divide(a).acos(),
   'Array | Matrix': unaryCollection({
@@ -274,9 +278,7 @@ export const asinh = mathTyped('asinh', {
 export const acosh = mathTyped('acosh', {
   number: (a: number): number | Complex => {
     if (staysRealAcosh(a)) return Math.acosh(a);
-    if (a <= -1) {
-      return new Complex(Math.log(Math.sqrt(a * a - 1) - a), Math.PI);
-    }
+    // acosh(x + 0i) = acosh|x| + iπ for x ≤ −1, without the overflow of `x² − 1` (Hull et al.).
     return new Complex(a, 0).acosh();
   },
   Complex: (a: Complex): Complex => a.acosh(),
@@ -292,7 +294,7 @@ export const acosh = mathTyped('acosh', {
 export const atanh = mathTyped('atanh', {
   number: (a: number): number | Complex => {
     if (staysRealUnitInterval(a)) return Math.atanh(a);
-    return new Complex(a, 0).atanh();
+    return new Complex(a, a > 1 && a !== Infinity ? -0 : 0).atanh();
   },
   Complex: (a: Complex): Complex => a.atanh(),
   BigNumber: (a: BigNumber): BigNumber => a.atanh(),

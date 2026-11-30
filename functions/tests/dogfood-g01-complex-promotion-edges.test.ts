@@ -76,12 +76,17 @@ describe('G01 edge probes', () => {
 
   it('acosh and atanh cover both sides of the cut', () => {
     expectComplex(acosh(-2), Math.log(Math.sqrt(3) + 2), Math.PI);
-    const above = new Complex(2, 0).atanh();
+    // A real argument past the cut takes, for x > 1, the side below the axis (x − 0i) and, for
+    // x < −1, the side above (x + 0i): the mathjs values, unchanged. A Complex argument now picks
+    // its side by the sign of its zero imaginary part (C99 Annex G, as NumPy's arctanh of a
+    // complex): before #1847, `new Complex(2, 0).atanh()` (+0) gave the −π/2 of the lower side.
+    const above = new Complex(2, -0).atanh();
     const below = new Complex(-2, 0).atanh();
     expectComplex(atanh(2), above.re, above.im);
     expectComplex(atanh(-2), below.re, below.im);
     expect(above.im).toBeCloseTo(-Math.PI / 2, 12);
     expect(below.im).toBeCloseTo(Math.PI / 2, 12);
+    expect(new Complex(2, 0).atanh().im).toBeCloseTo(Math.PI / 2, 12);
     expect(atanh(1)).toBe(Infinity);
     expect(atanh(-1)).toBe(-Infinity);
   });

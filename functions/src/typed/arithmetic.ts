@@ -125,6 +125,7 @@ import {
   unitsEqual,
 } from './collection-binary.js';
 import { exactReductions } from './exact-reductions.js';
+import { factoryImplementation, factorySignatures } from './factory-signatures.js';
 import {
   ROUND_DECIMALS_NOT_INTEGER,
   roundBigNumberDecimals,
@@ -465,6 +466,21 @@ function publicSparseOrDense(
 /** True for an Array or a matrix; false for a scalar of any type. */
 function isCollection(x: unknown): boolean {
   return Array.isArray(x) || typeof (x as { toArray?: unknown } | null)?.toArray === 'function';
+}
+
+/**
+ * Separate arguments as one flat list of values: an Array or a matrix argument gives its elements
+ * (mathjs `...` of the reductions, #1860).
+ */
+function flatValues(values: unknown[]): unknown[] {
+  const out: unknown[] = [];
+  const add = (value: unknown): void => {
+    if (Array.isArray(value)) for (const element of value) add(element);
+    else if (isCollection(value)) add((value as { toArray(): unknown[] }).toArray());
+    else out.push(value);
+  };
+  for (const value of values) add(value);
+  return out;
 }
 
 /** True if `m` is a matrix in sparse storage (the public CSR class or the factory CSC class). */
@@ -1381,6 +1397,8 @@ export const unaryMinus = mathTyped('unaryMinus', {
   // Float64Array negation (synchronous)
   Float64Array: (a: Float64Array): Float64Array => f64Unary(a, (x) => -x),
   'Array | Matrix': unaryCollection({ real: (x) => -x }),
+  // A unit: a copy with the value negated by this function (#1860).
+  ...factorySignatures('unaryMinus', ['Unit']),
 });
 
 /**
@@ -1394,6 +1412,8 @@ export const unaryPlus = mathTyped('unaryPlus', {
   BigNumber: (a: BigNumber): BigNumber => a,
   Float64Array: (a: Float64Array): Float64Array => a, // Identity, no copy needed
   'Array | Matrix': unaryCollection({ real: (x) => +x }),
+  // A unit: a copy of the unit (#1860).
+  ...factorySignatures('unaryPlus', ['Unit']),
 });
 
 /**
@@ -1430,6 +1450,8 @@ export const sign = mathTyped('sign', {
   // Float64Array sign (synchronous)
   Float64Array: (a: Float64Array): Float64Array => f64Unary(a, (x) => Math.sign(x)),
   'Array | Matrix': unaryCollection({ real: Math.sign }),
+  // A unit: the sign of its value, a plain number or a BigNumber (#1860).
+  ...factorySignatures('sign', ['Unit']),
 });
 
 // =============================================================================
@@ -1445,25 +1467,28 @@ const POW_NOT_2D =
  * result, an empty result included, so the exponent rule does not depend on the size.
  *
  * @param b - The exponent.
- * @throws An `Error` when `b` is not a non-negative integer.
+ * @throws An `Error` when `b` is not an integer.
  */
 function assertMatrixExponent(b: f64): void {
-  if (!Number.isInteger(b) || b < 0) {
+  if (!Number.isInteger(b)) {
     throw new Error(
-      'pow: only non-negative integer exponents are supported for matrices here; ' +
-        'use matrixPower(A, p) for negative or fractional powers'
+      'pow: only integer exponents are supported for matrices here; ' +
+        'use matrixPower(A, p) for fractional powers'
     );
   }
 }
 
 /**
  * The power of a square matrix of numbers by binary exponentiation on the native `DenseMatrix`
- * backend. The 0 x 0 matrix `[]` gives `[]` for every valid exponent.
+ * backend. A negative exponent raises the inverse, as NumPy `matrix_power` does: `A^-n` is
+ * `(A^-1)^n`, and a singular matrix has no negative power (the inverse throws). The 0 x 0 matrix
+ * `[]` gives `[]` for every integer exponent.
  *
  * @param m - The square matrix as a nested array.
- * @param b - The exponent, a non-negative integer.
+ * @param b - The exponent, an integer.
  * @returns The power as a nested array.
- * @throws A `RangeError` when `m` is not square, and an `Error` when `b` is not a non-negative integer.
+ * @throws A `RangeError` when `m` is not square, an `Error` when `b` is not an integer, and the
+ *   error of `inv` when `b` is negative and `m` is singular.
  */
 function matrixPowNumber(m: number[][], b: f64): number[][] {
   const n = m.length;
@@ -1473,8 +1498,8 @@ function matrixPowNumber(m: number[][], b: f64): number[][] {
   assertMatrixExponent(b);
   if (n === 0) return [];
   let result = DenseMatrix.identity(n);
-  let base = DenseMatrix.fromArray(m);
-  let e = b;
+  let base = DenseMatrix.fromArray(b < 0 ? (divideInverse()(m) as number[][]) : m);
+  let e = Math.abs(b);
   while (e > 0) {
     if (e % 2 === 1) result = backendManager.multiply(result, base);
     e = Math.floor(e / 2);
@@ -1488,7 +1513,7 @@ function matrixPowNumber(m: number[][], b: f64): number[][] {
  * `collectionSize`, because a 0 x n matrix converts to `[]` and loses its shape.
  *
  * @param a - The boxed matrix.
- * @param b - The exponent, a non-negative integer.
+ * @param b - The exponent, an integer.
  * @returns A boxed `n` x `n` matrix.
  * @throws A `TypeError` for a 1-D matrix, a `RangeError` for a matrix that is not square, and an `Error` for a bad exponent.
  */
@@ -1528,11 +1553,13 @@ export const pow = mathTyped('pow', {
   'Dual, Dual': (a: Dual, b: Dual): Dual => a.pow(b),
   // Dimensional power, including physics-mode `e^2` (elementary charge squared).
   'Unit, number': (a: Unit, b: f64): Unit | f64 => a.pow(b) as Unit | f64,
+  // A BigNumber exponent keeps a BigNumber value (plan G06, #1860).
+  ...factorySignatures('pow', ['Unit,BigNumber']),
 
-  // Matrix power A^n for a square 2-D array and non-negative integer n, via binary
-  // exponentiation on the native DenseMatrix backend (accelerated matmul, B2). Element-
-  // wise power is `dotPow`; negative/fractional matrix powers need eigendecomposition —
-  // use the async `matrixPower(A, p)`.
+  // Matrix power A^n for a square 2-D array and an integer n, via binary exponentiation on the
+  // native DenseMatrix backend (accelerated matmul, B2); a negative n raises the inverse (#1860).
+  // Element-wise power is `dotPow`; fractional matrix powers need an eigendecomposition: use
+  // the async `matrixPower(A, p)`.
   // A matrix argument gives a matrix of a class that the argument decides (#1264, #1278). The shape
   // is read here, before the Matrix to Array conversion, because a 0 x n matrix converts to [].
   'DenseMatrix, number': (a: DenseMatrix, b: f64) => {
@@ -1655,6 +1682,28 @@ export const nthRoot = mathTyped('nthRoot', {
   'BigNumber, BigNumber': (a: BigNumber, n: BigNumber): BigNumber => bigNthRoot(a, n.toNumber()),
   'Array | Matrix': mapEachLeaf((self, x) => self(x)),
   'Array | Matrix, number': mapEachLeaf((self, x, n) => self(x, n)),
+  // A BigNumber root gives BigNumber elements, as the scalar row does (#1860). Without this row
+  // the root converted to a number.
+  'Array | Matrix, BigNumber': mapEachLeaf((self, x, n) => self(x, n)),
+  // A collection of roots: the element-wise matrix algorithms of the factory, with each pair of
+  // elements served by the rows above (#1860).
+  ...factorySignatures('nthRoot', [
+    'SparseMatrix,SparseMatrix',
+    'DenseMatrix,SparseMatrix',
+    'Array,SparseMatrix',
+    'number,SparseMatrix',
+    'BigNumber,SparseMatrix',
+    'DenseMatrix,DenseMatrix',
+    'Array,Array',
+    'Array,DenseMatrix',
+    'DenseMatrix,Array',
+    'SparseMatrix,DenseMatrix',
+    'SparseMatrix,Array',
+    'number,DenseMatrix',
+    'BigNumber,DenseMatrix',
+    'number,Array',
+    'BigNumber,Array',
+  ]),
 });
 
 /**
@@ -1820,6 +1869,114 @@ const floorBigNumberSnapped = (a: BigNumber): BigNumber =>
   snapDirectedBigNumber(a, (v) => v.floor());
 const ceilBigNumberSnapped = (a: BigNumber): BigNumber => snapDirectedBigNumber(a, (v) => v.ceil());
 
+/** Every double of magnitude 2^52 or more is an integer. */
+const TWO_POW_52 = 2 ** 52;
+
+/**
+ * `toward(x * 10^n) / 10^n`: the directed rounding of `x` to `n` decimals. With `n >= 0`, a double
+ * of magnitude 2^52 or more is returned as it is: it is an integer, so it is its own floor and
+ * ceiling at every count, and `x * 10^n` can overflow to an infinity (the mathjs kernel gives
+ * `ceil(1e300, 15) = Infinity`).
+ */
+function scaledDirected(x: f64, n: f64, toward: (v: f64) => f64): f64 {
+  if (n >= 0 && Math.abs(x) >= TWO_POW_52) return x;
+  const shift = 10 ** n;
+  return toward(x * shift) / shift;
+}
+
+/** The directed roundings: `ceil`, `floor` and `fix` (toward zero). */
+type DirectedKind = 'ceil' | 'floor' | 'fix';
+
+/** The snapped rounding of a number to an integer, for each kind (mathjs `snapNumber`). */
+const DIRECTED_NUMBER: Record<DirectedKind, (a: f64) => f64> = {
+  ceil: (a) => ceilNumberSnapped(a),
+  floor: (a) => floorNumberSnapped(a),
+  fix: (a) => fixNumberSnapped(a),
+};
+
+/** The rounding of a part of a Complex, which does not snap (complex.js). */
+const DIRECTED_PART: Record<DirectedKind, (a: f64) => f64> = {
+  ceil: Math.ceil,
+  floor: Math.floor,
+  fix: (a) => (a > 0 ? Math.floor(a) : Math.ceil(a)),
+};
+
+/**
+ * Checks a decimal count of `ceil`, `floor` or `fix`: an integer, and from 0 to 15 for a number
+ * (the mathjs range of the number kernel).
+ */
+function assertDirectedDecimals(kind: DirectedKind, n: f64, numberRange: boolean): void {
+  if (!Number.isInteger(n)) {
+    throw new RangeError(`number of decimals in function ${kind} must be an integer`);
+  }
+  if (numberRange && (n < 0 || n > 15)) {
+    throw new RangeError(`number of decimals in ${kind} number must be in range 0-15`);
+  }
+}
+
+/** A Complex rounded to `n` decimals, each part on its own (#1860). */
+function directedComplex(kind: DirectedKind, z: Complex, n: f64): Complex {
+  // A NaN count propagates, as in `round` (IEEE 754: an operation on NaN gives NaN).
+  if (Number.isNaN(n)) return new Complex(NaN, NaN);
+  assertDirectedDecimals(kind, n, false);
+  const part = DIRECTED_PART[kind];
+  return new Complex(scaledDirected(z.re, n, part), scaledDirected(z.im, n, part));
+}
+
+/**
+ * The native rows of `ceil`, `floor` and `fix` with a decimal count, and of a bigint (#1860). A
+ * bigint is an integer, so it is its own rounding at every count, and it stays a bigint.
+ */
+function directedDecimalRows(kind: DirectedKind) {
+  return {
+    'number, number': (x: f64, n: f64): f64 => {
+      // A NaN count propagates, as in `round` (IEEE 754: an operation on NaN gives NaN).
+      if (Number.isNaN(n)) return NaN;
+      assertDirectedDecimals(kind, n, true);
+      return scaledDirected(x, n, DIRECTED_NUMBER[kind]);
+    },
+    'Complex, number': (z: Complex, n: f64): Complex => directedComplex(kind, z, n),
+    'Complex, BigNumber': (z: Complex, n: BigNumber): Complex =>
+      directedComplex(kind, z, n.toNumber()),
+    bigint: (a: i64): i64 => a,
+    'bigint, number | BigNumber': (a: i64): i64 => a,
+  };
+}
+
+/**
+ * The signatures that `ceil` and `floor` take from their factory (#1860): a BigNumber or Fraction
+ * count, a valueless unit, and the collection forms. Their elements go back through the public
+ * function.
+ */
+const DIRECTED_FACTORY_KEYS = [
+  'BigNumber,BigNumber',
+  'Fraction,number',
+  'Fraction,BigNumber',
+  'Unit,number,Unit',
+  'Unit,BigNumber,Unit',
+  'Array,number,Unit',
+  'Array,BigNumber,Unit',
+  'Matrix,number,Unit',
+  'Matrix,BigNumber,Unit',
+  'Array,Unit',
+  'Matrix,Unit',
+  'Unit,Unit',
+  'Array,number',
+  'Array,BigNumber',
+  'SparseMatrix,number',
+  'SparseMatrix,BigNumber',
+  'DenseMatrix,number',
+  'DenseMatrix,BigNumber',
+  'number,Array',
+  'Complex,Array',
+  'Fraction,Array',
+  'BigNumber,Array',
+  'number,Matrix',
+  'Complex,Matrix',
+  'Fraction,Matrix',
+  'BigNumber,Matrix',
+] as const;
+
 /** Throws the mathjs TypeError for a decimal count that is not an integer. */
 function assertIntegerDecimals(decimals: f64): void {
   if (!Number.isInteger(decimals)) throw new TypeError(ROUND_DECIMALS_NOT_INTEGER);
@@ -1854,6 +2011,23 @@ const mixedFractionLogGuards = {
   'Fraction, Fraction': rejectFractionLog,
 };
 
+/** The public `log` of a BigNumber or number with a BigNumber or number base. */
+function logOfReals(x: number | BigNumber, base: number | BigNumber): BigNumber | Complex {
+  return (log as (a: number | BigNumber, b: number | BigNumber) => BigNumber | Complex)(x, base);
+}
+
+/** The factory's `any, any` row of `log`, resolved against the public `log` on first use. */
+let logQuotient: ((x: unknown, base: unknown) => unknown) | undefined;
+
+/**
+ * log(x) / log(base) through the public `log` (#1860): the `any, any` row of the factory, so a
+ * Complex operand, and the quotient, follow mathjs `log(x, base)`.
+ */
+function logOfBase(x: unknown, base: unknown): unknown {
+  logQuotient ??= factoryImplementation('log', 'any,any', log as unknown as TypedFunction);
+  return logQuotient(x, base);
+}
+
 export const log = mathTyped('log', {
   ...mixedFractionLogGuards,
   number: (a: f64): f64 | Complex => logReal(a),
@@ -1865,6 +2039,23 @@ export const log = mathTyped('log', {
     logBigNumberBase(a, base),
   'BigNumber, number': (a: BigNumber, base: number): BigNumber | Complex => logMixedReal(a, base),
   'number, BigNumber': (a: number, base: BigNumber): BigNumber | Complex => logMixedReal(a, base),
+  // log(x, base) = log(x) / log(base) for every other pair, a Complex operand among them (#1860).
+  'any, any': (x: unknown, base: unknown): unknown => logOfBase(x, base),
+  // A bigint operand is exact, so it takes the BigNumber rows, as `log(bigint)` does. Without
+  // these rows the bigint converts to a Fraction and meets the Fraction guard above (a
+  // conversion outranks an `any` parameter, so the other operand is named here).
+  'bigint, number | bigint | BigNumber': (
+    x: bigint,
+    base: number | bigint | BigNumber
+  ): BigNumber | Complex =>
+    logOfReals(
+      BigNumber.fromBigInt(x),
+      typeof base === 'bigint' ? BigNumber.fromBigInt(base) : base
+    ),
+  'number | BigNumber, bigint': (x: number | BigNumber, base: bigint): BigNumber | Complex =>
+    logOfReals(x, BigNumber.fromBigInt(base)),
+  'Complex, bigint': (x: Complex, base: bigint): unknown => logOfBase(x, base),
+  'bigint, Complex': (x: bigint, base: Complex): unknown => logOfBase(x, base),
   // Float64Array log (synchronous)
   Float64Array: (a: Float64Array): Float64Array => f64UnaryDispatched(a, 'log', (x) => Math.log(x)),
   'Array | Matrix': unaryCollection({
@@ -2040,6 +2231,8 @@ export const floor = mathTyped('floor', {
     real: floorNumberSnapped,
     realOfCall: () => snappedNumbersOfCall('floor'),
   }),
+  ...directedDecimalRows('floor'),
+  ...factorySignatures('floor', DIRECTED_FACTORY_KEYS),
 });
 
 /**
@@ -2057,6 +2250,8 @@ export const ceil = mathTyped('ceil', {
     real: ceilNumberSnapped,
     realOfCall: () => snappedNumbersOfCall('ceil'),
   }),
+  ...directedDecimalRows('ceil'),
+  ...factorySignatures('ceil', DIRECTED_FACTORY_KEYS),
 });
 
 /**
@@ -2078,6 +2273,37 @@ export const fix = mathTyped('fix', {
     real: fixNumberSnapped,
     realOfCall: () => snappedNumbersOfCall('fix'),
   }),
+  ...directedDecimalRows('fix'),
+  // The keys of the fix factory differ from those of ceil and floor: a number with a BigNumber
+  // count, a BigNumber with a number count, and one Matrix row for both storages.
+  ...factorySignatures('fix', [
+    'number,BigNumber',
+    'BigNumber,number',
+    'BigNumber,BigNumber',
+    'Fraction,number',
+    'Fraction,BigNumber',
+    'Unit,number,Unit',
+    'Unit,BigNumber,Unit',
+    'Array,number,Unit',
+    'Array,BigNumber,Unit',
+    'Matrix,number,Unit',
+    'Matrix,BigNumber,Unit',
+    'Array,Unit',
+    'Matrix,Unit',
+    'Unit,Unit',
+    'Array,number',
+    'Array,BigNumber',
+    'Matrix,number',
+    'Matrix,BigNumber',
+    'number,Array',
+    'Complex,Array',
+    'Fraction,Array',
+    'BigNumber,Array',
+    'number,Matrix',
+    'Complex,Matrix',
+    'Fraction,Matrix',
+    'BigNumber,Matrix',
+  ]),
 });
 
 // =============================================================================
@@ -3405,6 +3631,11 @@ export const variance = mathTyped('variance', {
   // computes the result, so an exact scalar type stays exact.
   '...number | bigint | Fraction | BigNumber | Complex | Unit': (values: unknown[]): f64 =>
     variance(values) as f64,
+  // Separate values that include an Array or a Matrix (mathjs `...`): the collections are
+  // flattened into the values (#1860). A rest of collections would conflict with the one-argument
+  // collection rows; an `any` rest ranks below every typed row, so it takes only the calls that
+  // no other row takes.
+  '...': (values: unknown[]): unknown => variance(flatValues(values)),
 }) as PublicVariance;
 
 /**
@@ -3645,6 +3876,11 @@ const stdSignatures = {
   // computes the result, so an exact scalar type stays exact.
   '...number | bigint | Fraction | BigNumber | Complex | Unit': (values: unknown[]): f64 =>
     std(values) as f64,
+  // Separate values that include an Array or a Matrix (mathjs `...`): the collections are
+  // flattened into the values (#1860). A rest of collections would conflict with the one-argument
+  // collection rows; an `any` rest ranks below every typed row, so it takes only the calls that
+  // no other row takes.
+  '...': (values: unknown[]): unknown => std(flatValues(values)),
 };
 
 export const std = mathTyped('std', withScaledStd(stdSignatures)) as unknown as PublicStd;

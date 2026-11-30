@@ -57,7 +57,8 @@ export const createAsin = /* #__PURE__ */ factory(
         if ((x >= -1 && x <= 1) || config.predictable) {
           return Math.asin(x);
         } else {
-          return new Complex(x, 0).asin();
+          // Past the cut x > 1 a real argument takes the side below the axis (mathjs convention).
+          return new Complex(x, x > 1 && x !== Infinity ? -0 : 0).asin();
         }
       },
 

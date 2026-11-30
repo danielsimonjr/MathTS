@@ -57,7 +57,7 @@ export const createAcos = /* #__PURE__ */ factory(
         if ((x >= -1 && x <= 1) || config.predictable) {
           return Math.acos(x);
         } else {
-          return new Complex(x, 0).acos();
+          return new Complex(x, x > 1 && x !== Infinity ? -0 : 0).acos();
         }
       },
 
