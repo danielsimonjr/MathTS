@@ -41,7 +41,7 @@ jobs:
 
       - name: Open or update the drift issue
         if: steps.check.outputs.drifted == 'true'
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const latest = '${{ steps.check.outputs.latest }}';
