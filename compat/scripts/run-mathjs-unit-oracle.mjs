@@ -4,7 +4,7 @@
  *
  * Usage:
  *   MATHJS_SOURCE_ROOT=/path/to/mathjs-15.3.0 \
- *     node compat/scripts/run-mathjs-unit-oracle.mjs matrix|unit1784|algebra1790
+ *     node compat/scripts/run-mathjs-unit-oracle.mjs matrix|unit1784|arithmetic1787|algebra1790
  *
  * `MATHJS_SOURCE_ROOT` is a checkout of the mathjs sources at tag `v15.3.0` (`src/`, `test/`,
  * `tools/`) with its dependencies and mocha installed. The npm package of mathjs does not
@@ -27,12 +27,15 @@ const here = dirname(fileURLToPath(import.meta.url));
 const MANIFESTS = {
   matrix: 'mathjs-matrix-oracle-files.json',
   unit1784: 'mathjs-unit-oracle-1784-files.json',
+  arithmetic1787: 'mathjs-arithmetic-oracle-1787-files.json',
   algebra1790: 'mathjs-algebra-oracle-1790-files.json',
 };
 
 const suite = process.argv[2];
 if (!Object.hasOwn(MANIFESTS, suite)) {
-  console.error('Usage: node run-mathjs-unit-oracle.mjs <matrix|unit1784|algebra1790>');
+  console.error(
+    'Usage: node run-mathjs-unit-oracle.mjs <matrix|unit1784|arithmetic1787|algebra1790>'
+  );
   process.exit(2);
 }
 

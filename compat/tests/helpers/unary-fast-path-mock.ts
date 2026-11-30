@@ -28,6 +28,39 @@ export function buildMockedFunctionsModule(
       },
     });
   }
+  // #1787: sqrt, abs, exp and log of an instance are the typed functions of its mathjs
+  // dispatch bundle, which the factory loader builds. Count the calls of those functions.
+  const bridge = (
+    out.factory_compatBridge === orig.factory_compatBridge
+      ? (out.factory_compatBridge = { ...(orig.factory_compatBridge as Record<string, unknown>) })
+      : out.factory_compatBridge
+  ) as Record<string, unknown>;
+  const createBundle = bridge.tryCreateFactoryBundle as (...a: unknown[]) => unknown;
+  const bundleNames = new Set<string>(WRAPPED);
+  bridge.tryCreateFactoryBundle = (...args: unknown[]): unknown => {
+    const bundle = createBundle(...args);
+    if (typeof bundle !== 'object' || bundle === null) return bundle;
+    const counted = new Map<string, unknown>();
+    return new Proxy(bundle, {
+      get(target, key, receiver) {
+        const value: unknown = Reflect.get(target, key, receiver);
+        if (typeof key !== 'string' || !bundleNames.has(key) || typeof value !== 'function') {
+          return value;
+        }
+        let wrapped = counted.get(key);
+        if (!wrapped) {
+          wrapped = new Proxy(value as (...a: unknown[]) => unknown, {
+            apply(fn, thisArg, callArgs) {
+              counts.typed[key] = (counts.typed[key] ?? 0) + 1;
+              return Reflect.apply(fn, thisArg, callArgs);
+            },
+          });
+          counted.set(key, wrapped);
+        }
+        return wrapped;
+      },
+    });
+  };
   out.runWithConfig = (...args: unknown[]) => {
     counts.runWithConfig += 1;
     return (orig.runWithConfig as (...a: unknown[]) => unknown)(...args);

@@ -30,7 +30,7 @@ import {
 import { createCompatHelpEvaluate } from './help-evaluate.js';
 import { createCompatTypedHelp } from './compat-help.js';
 import { importFactory, type ImportOptions } from '@danielsimonjr/mathts-functions';
-import type { MathJSConfig } from './index.js';
+import type { MathJSConfig } from './config-types.js';
 import {
   attachParserJsonMethods,
   parserToJSON,
@@ -496,27 +496,6 @@ export function wireMathjsInstanceApi(
           });
         },
       });
-    }
-    if (evaluator !== undefined) {
-      const activeEval = evaluator;
-      for (const name of ['mean', 'quantileSeq'] as const) {
-        Object.defineProperty(scope, name, {
-          enumerable: true,
-          configurable: true,
-          get: () => {
-            const fn = activeEval.evaluate(name);
-            return typeof fn === 'function' ? asMathjsExpressionScopeValue(fn) : undefined;
-          },
-          set(value: unknown) {
-            Object.defineProperty(scope, name, {
-              value,
-              writable: true,
-              enumerable: true,
-              configurable: true,
-            });
-          },
-        });
-      }
     }
     for (const [key, val] of Object.entries(scrubbedImports)) {
       // Instance wholesale getters (config-aware) must win over stale `mathWithTransform` copies.

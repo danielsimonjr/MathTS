@@ -15,6 +15,7 @@ import {
   promoteBooleanScalarsForBigNumber,
 } from './bignumber.js';
 import { isComplex, isFraction } from '@danielsimonjr/mathts-core';
+import { isBigNumberLike } from './foreign-decimal.js';
 import type { Fraction as CompatFractionType } from '@danielsimonjr/mathts-core';
 import type { CompatBigNumberInstance as CompatBigNumberType } from './bignumber.js';
 
@@ -107,16 +108,7 @@ export function isFractionLike(x: unknown): boolean {
   return numeric(f.s) && numeric(f.n) && numeric(f.d) && f.d !== 0 && f.d !== 0n;
 }
 
-/**
- * A decimal.js-style BigNumber: the foreign decimal.js shape (`Decimal`
- * constructor with the `d`/`e`/`s` fields). The compat BigNumber class is
- * named `CompatBigNumber`, so the constructor name separates the two.
- */
-export function isBigNumberLike(x: unknown): boolean {
-  if (typeof x !== 'object' || x === null) return false;
-  const b = x as { constructor?: { name?: string }; d?: unknown; s?: unknown };
-  return b.constructor?.name === 'Decimal' && Array.isArray(b.d) && typeof b.s === 'number';
-}
+export { isBigNumberLike };
 
 /**
  * The compat's own BigNumber. Both the compat and the foreign mathjs decimal
@@ -866,6 +858,11 @@ export function createCompatMad(deps: MadDependencies): (...args: unknown[]) => 
     }
     for (const x of arr) {
       if (typeof x === 'number' && Number.isNaN(x)) return x;
+      // A BigNumber NaN is numeric and NaN for mathjs too. Without this return the
+      // quickselect below never ends: no value compares as larger or smaller (#1788).
+      if ((isBigNumberLike(x) || isOwnBigNumber(x)) && (x as { isNaN(): boolean }).isNaN()) {
+        return x;
+      }
     }
     let from = 0;
     let to = arr.length - 1;

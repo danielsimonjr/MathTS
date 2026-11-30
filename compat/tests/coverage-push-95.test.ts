@@ -2,6 +2,7 @@
  * Targeted branch coverage to hold compat line floor >= 95% (Bun 1.4.2 lcov).
  */
 import { describe, it, expect } from 'vitest';
+import Decimal from 'decimal.js';
 import { create, all } from '../src/index.js';
 import { bignumber as shimBignumber } from '../src/shims.js';
 import {
@@ -11,6 +12,16 @@ import {
 } from '../src/mathjs-parity-errors.js';
 import { setCompatSparseBignumberFactory } from '../src/compat-sparse-matrix.js';
 import { compareMathjsFractionSign } from '../src/mathjs-parity-g06.js';
+import { withCompatLogBigNumberDecimalJs } from '../src/compat-log-bignumber.js';
+import {
+  createFactoryScalar1787Wrapper,
+  withFractionLogParity,
+  withMathjsNormZeroInfinity,
+  operandsUseDecimalJs,
+} from '../src/mathjs-parity-1787-arithmetic.js';
+
+type UnaryLike = (...args: never[]) => unknown;
+import { factoryAddScalar1787 } from '../src/compat-shim-factory-scalars.js';
 
 describe('coverage push — matrix model, sparse, shims, parity (#1785)', () => {
   it('hits compare fraction sign, nested matrix data, subset arity, and empty map', () => {
@@ -153,6 +164,38 @@ describe('coverage push — matrix model, sparse, shims, parity (#1785)', () => 
         math.matrix([[1], [2]])
       )
     ).toBeDefined();
+  });
+
+  it('#1787 arithmetic dispatch branches (decimal.js, factory scalars, log guards)', () => {
+    const math = create(all);
+    const baseLog: UnaryLike = (x) => math.log(x);
+    const log = withFractionLogParity(baseLog);
+    expect(() => log(math.fraction(1, 3))).toThrow(
+      /Cannot implicitly convert a Fraction to BigNumber/
+    );
+    const logPositive = math.log as (x: unknown) => unknown;
+    const guarded = withCompatLogBigNumberDecimalJs((...args: unknown[]) => logPositive(args[0]));
+    expect(guarded(math.bignumber(4))).toBeDefined();
+    expect(guarded(math.bignumber(-2))).toBeDefined();
+    const baseNorm = (...args: unknown[]) => math.norm(...args);
+    const norm = withMathjsNormZeroInfinity(baseNorm);
+    expect(norm([1, 2], 0)).toBe(Number.POSITIVE_INFINITY);
+    expect(operandsUseDecimalJs([Decimal(1), 2])).toBe(true);
+    const addThrough = (...args: unknown[]) => factoryAddScalar1787(...args);
+    const wrapped = createFactoryScalar1787Wrapper(
+      'add',
+      addThrough,
+      () => null,
+      (args) => args,
+      () => null
+    );
+    expect(wrapped(1, 2)).toBe(3);
+    const mathBn = create(all, { number: 'BigNumber' });
+    expect(String(mathBn.subtractScalar(Decimal(0.3), mathBn.bignumber(0.1)))).toBe('0.2');
+    expect(math.and(5, 3)).toBe(true);
+    expect(math.or(4, 1)).toBeDefined();
+    expect(math.xor(6, 3)).toBeDefined();
+    expect(math.not(4)).toBeDefined();
   });
 
   it('BigNumber unary shim fast path and matrix mode helpers', () => {

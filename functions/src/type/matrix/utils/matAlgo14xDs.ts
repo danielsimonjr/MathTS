@@ -9,7 +9,11 @@ interface DenseMatrix {
   _data: unknown;
   _size: number[];
   _datatype?: DataType;
-  map(callback: (value: MatrixValue, index: number[], matrix: unknown) => MatrixValue): DenseMatrix;
+  map(
+    callback: (value: MatrixValue, index: number[], matrix: unknown) => MatrixValue,
+    skipZeros?: boolean,
+    isUnary?: boolean
+  ): DenseMatrix;
 }
 
 const name = 'matAlgo14xDs';
@@ -69,8 +73,10 @@ export const createMatAlgo14xDs = /* #__PURE__ */ factory(
         }
       }
 
-      // map over the matrix elements, as in mathjs 15.3.0 (the matrix keeps its size)
-      return inverse ? a.map((v) => cf(b, v)) : a.map((v) => cf(v, b));
+      // map over the matrix elements, as in mathjs 15.3.0 (the matrix keeps its size). The
+      // two flags are the mathjs call: no zero skipping, and a unary callback, which a matrix
+      // class that reports callback errors (the compat one) calls without that report.
+      return inverse ? a.map((v) => cf(b, v), false, true) : a.map((v) => cf(v, b), false, true);
     };
   }
 );
