@@ -2,14 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { create as createCompat, all as compatAll } from '../../src/index.js';
 import { create as createMathjs, all as mathjsAll } from 'mathjs';
 import { compatMathjsSchur, compatMathjsSolveODE } from '../../src/mathjs-parity-g05.js';
-import {
-  ensureMathjsFractionToJson,
-  installMathjsFractionJson,
-} from '../../src/fraction-mathjs-json.js';
-import {
-  assertValidCreateFactories,
-  isCompatFactory,
-} from '../../src/create-factory-validation.js';
+import { isCompatFactory } from '../../src/create-factory-validation.js';
 import { wrapFactoryMathjsErrors, type CompatFactory } from '../../src/error-mapping.js';
 import { MathError } from '@danielsimonjr/mathts-core/internal';
 
@@ -191,44 +184,12 @@ describe('G20 adapter branches: evaluate policy and docs lookup', () => {
   });
 });
 
-describe('G20 adapter branches: Fraction JSON installation', () => {
-  it('ensureMathjsFractionToJson passes non-fractions through', () => {
-    expect(ensureMathjsFractionToJson(5)).toBe(5);
-    const f = compat.fraction as (n: number, d?: number) => { toJSON?: () => unknown };
-    const value = f(3, 4) as { toJSON?: () => unknown };
-    const kept = ensureMathjsFractionToJson(value);
-    expect(kept).toBe(value);
-    expect((value.toJSON as () => unknown)()).toEqual({ mathjs: 'Fraction', n: '3', d: '4' });
-  });
-
-  it('installMathjsFractionJson is idempotent', () => {
-    installMathjsFractionJson();
-    installMathjsFractionJson();
-    const f = compat.fraction as (n: number, d?: number) => unknown;
-    expect(JSON.parse(JSON.stringify({ v: f(1, 2) })).v).toEqual({
-      mathjs: 'Fraction',
-      n: '1',
-      d: '2',
-    });
-  });
-});
-
 describe('G20 adapter branches: create factory validation', () => {
   it('isCompatFactory accepts factories and rejects the rest', () => {
     expect(isCompatFactory({})).toBe(false);
     expect(isCompatFactory(() => 1)).toBe(false);
     const branded = Object.assign(() => 1, { isFactory: true, fn: 'g20branded' });
     expect(isCompatFactory(branded)).toBe(true);
-  });
-
-  it('assertValidCreateFactories rejects non-factory inputs like mathjs create', () => {
-    expect(() => assertValidCreateFactories(5)).toThrow(/Factory, Object, or Array expected/);
-    expect(() => assertValidCreateFactories({})).toThrow(/Factory, Object, or Array expected/);
-    expect(() => assertValidCreateFactories([5])).toThrow(/Factory, Object, or Array expected/);
-    const factory = (
-      compat.factory as unknown as (name: string, deps: string[], create: () => unknown) => unknown
-    )('g20fac', [], () => (x: unknown) => x);
-    expect(() => assertValidCreateFactories([factory])).not.toThrow();
   });
 });
 

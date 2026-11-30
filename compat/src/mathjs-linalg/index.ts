@@ -3,14 +3,13 @@
  * named exports and as the entries of a `create(all)` instance.
  *
  * Every function is a function of the mathjs linear-algebra scope (`scope.ts`), behind the
- * error boundary of `error-mapping.ts`.
+ * error boundary of `error-mapping.ts`. A matrix of `@danielsimonjr/mathts-matrix` becomes the
+ * compat matrix of the same data and storage first (#1853).
  */
-import * as mathFunctions from '@danielsimonjr/mathts-functions';
 import { isDenseMatrix, isSparseMatrix } from '@danielsimonjr/mathts-matrix';
 import { isCompatWrappedMatrix, promoteToCompatMatrix } from '../compat-matrix-model.js';
 import { toMathjsError } from '../error-mapping.js';
 import { compatMatrixConstructors } from '../instance-symbols.js';
-import * as shims from '../shims.js';
 import { lazyScopeFunction } from './scope.js';
 import {
   isDense,
@@ -60,34 +59,15 @@ export const LINALG_NAMES = [
 /** One of {@link LINALG_NAMES}. */
 export type LinalgName = (typeof LINALG_NAMES)[number];
 
-/** True for a matrix of `@danielsimonjr/mathts-matrix`: the native class, not a mathjs Matrix. */
-function isNativeMatrix(value: unknown): boolean {
+/**
+ * True for a matrix of `@danielsimonjr/mathts-matrix`: the native class, not a mathjs Matrix.
+ * mathjs has no such class; the compat package converts it to the compat matrix of the same
+ * data and storage, and the call then takes the mathjs path (#1853).
+ */
+export function isNativeMatrix(value: unknown): boolean {
   if (value === null || typeof value !== 'object' || Array.isArray(value)) return false;
   if (Reflect.get(value, 'isMatrix') === true) return false;
   return isDenseMatrix(value) || isSparseMatrix(value);
-}
-
-/**
- * True when an argument is a matrix of `@danielsimonjr/mathts-matrix`. mathjs has no such
- * class; the compat package has always taken it, and answers it on the path that the
- * function had before the mathjs linear-algebra scope (a native matrix in, a native matrix
- * out).
- */
-export function hasNativeMatrixArgument(args: readonly unknown[]): boolean {
-  for (const arg of args) {
-    if (typeof arg === 'object' && arg !== null && isNativeMatrix(arg)) return true;
-  }
-  return false;
-}
-
-/**
- * A native dense matrix as its nested array, a native sparse matrix as a mathjs SparseMatrix
- * (which the mathjs decompositions reject, as they did); every other value unchanged.
- */
-function nativeToMathjsValue(value: unknown): unknown {
-  if (!isNativeMatrix(value)) return value;
-  if (isSparseMatrix(value)) return promoteToCompatMatrix(value);
-  return (value as { toArray(): unknown }).toArray();
 }
 
 function isPlainRecord(value: unknown): value is Record<string, unknown> {
@@ -163,34 +143,6 @@ const NUMBER_PAIRS: Partial<Record<LinalgName, (a: number, b: number) => number>
   divide: (a, b) => a / b,
 };
 
-/**
- * The paths of a call with a native matrix that are not the earlier function of the name:
- * `schur` and `eigs` run the mathjs algorithm on the entries and give Arrays (`eigs` had no
- * native path), `sylvester` and `lyap` give the native result.
- */
-export const NATIVE_CLASS_PATHS: Partial<Record<LinalgName, Fn>> = {
-  schur: (...args: unknown[]) => compatLinalg.schur(...args.map(nativeToMathjsValue)),
-  eigs: (...args: unknown[]) => compatLinalg.eigs(...args.map(nativeToMathjsValue)),
-  sylvester: mathFunctions.sylvester as Fn,
-  lyap: mathFunctions.lyap as Fn,
-};
-
-/**
- * The same choice for the named exports: the function that the name was before the scope,
- * where it took the native classes.
- */
-const NAMED_NATIVE_CLASS_PATHS: Partial<Record<LinalgName, Fn>> = {
-  ...(Object.fromEntries(
-    LINALG_NAMES.map((name) => [name, Reflect.get(mathFunctions, name) as Fn | undefined])
-  ) as Partial<Record<LinalgName, Fn>>),
-  det: shims.det as Fn,
-  divide: shims.divide as Fn,
-  multiply: shims.multiply as Fn,
-  pow: shims.pow as Fn,
-  transpose: shims.transpose as Fn,
-  ...NATIVE_CLASS_PATHS,
-};
-
 function build(): Record<LinalgName, Fn> {
   const out: Partial<Record<LinalgName, Fn>> = {};
   for (const name of LINALG_NAMES) {
@@ -201,8 +153,9 @@ function build(): Record<LinalgName, Fn> {
         const b = args[1];
         if (typeof a === 'number' && typeof b === 'number') return onNumbers(a, b);
       }
-      const nativePath = NAMED_NATIVE_CLASS_PATHS[name];
-      if (nativePath && hasNativeMatrixArgument(args)) return nativePath.apply(thisArg, args);
+      for (let i = 0; i < args.length; i++) {
+        if (isNativeMatrix(args[i])) args[i] = promoteToCompatMatrix(args[i]);
+      }
       let result: unknown;
       try {
         result = typedFunction.apply(thisArg, args);

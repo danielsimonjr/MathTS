@@ -7,7 +7,6 @@
 
 import { BigNumber, Fraction, Complex } from '@danielsimonjr/mathts-core';
 import { isMathjsFraction } from './mathjs-fraction-class.js';
-import { DEFAULT_CONFIG, nearlyEqualBigNumber } from '@danielsimonjr/mathts-core/internal';
 
 const VALUELESS_UNIT_ERROR = 'Signature not found (signature: isZero(null))';
 
@@ -28,48 +27,6 @@ function isUnitLike(value: unknown): boolean {
     (value as { constructor?: { prototype?: { isUnit?: boolean } } }).constructor?.prototype
       ?.isUnit === true
   );
-}
-
-function nearlyEqual(a: number, b: number, relTol: number, absTol: number): boolean {
-  if (a === b) return true;
-  const diff = Math.abs(a - b);
-  if (diff <= absTol) return true;
-  const largest = Math.max(Math.abs(a), Math.abs(b));
-  return diff <= largest * relTol;
-}
-
-/** mathjs `isZero` surface (relTol/absTol on numbers) for sparse arithmetic / map. */
-export function isCompatZeroScalar(value: unknown): boolean {
-  const relTol = DEFAULT_CONFIG.relTol;
-  const absTol = DEFAULT_CONFIG.absTol;
-  if (typeof value === 'number') {
-    return nearlyEqual(value, 0, relTol, absTol);
-  }
-  if (typeof value === 'boolean') return value === false;
-  if (typeof value === 'bigint') return value === 0n;
-  if (typeof value === 'string') return nearlyEqual(Number(value), 0, relTol, absTol);
-  if (value !== null && typeof value === 'object') {
-    if (isBigNumberLike(value)) {
-      return value.isZero() || nearlyEqualBigNumber(value, BigNumber.fromNumber(0), relTol, absTol);
-    }
-    if (isComplexParts(value)) {
-      return nearlyEqual(value.re, 0, relTol, absTol) && nearlyEqual(value.im, 0, relTol, absTol);
-    }
-    if (value instanceof Fraction) return value.isZero();
-    if (isMathjsFraction(value)) {
-      const n = typeof value.n === 'bigint' ? value.n : BigInt(value.n as number);
-      return n === 0n;
-    }
-    if (isUnitLike(value)) {
-      const unit = value as { value: unknown };
-      if (unit.value === null) throw new TypeError(VALUELESS_UNIT_ERROR);
-      return isCompatZeroScalar(unit.value);
-    }
-    const maybeZero = value as { isZero?: () => boolean; n?: unknown };
-    if (typeof maybeZero.isZero === 'function') return maybeZero.isZero();
-    if ('n' in maybeZero) return Number(maybeZero.n) === 0;
-  }
-  return false;
 }
 
 /**

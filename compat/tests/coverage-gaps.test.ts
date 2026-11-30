@@ -8,6 +8,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
+import * as mathjs from 'mathjs';
 import {
   fraction,
   bignumber,
@@ -77,20 +78,31 @@ describe('empty constructors (mathjs returns an empty matrix)', () => {
 });
 
 describe('det() remaining branches', () => {
-  it('returns 1 for the 0x0 (empty) matrix', () => {
-    // det of the empty matrix is the empty product = 1 (matches mathjs).
-    expect(det(DenseMatrix.zeros(0, 0))).toBe(1);
+  // #1791 / #1853: the named `det` is the mathjs 15.3.0 `det`, and a native matrix becomes the
+  // compat matrix of the same data; the expected outcome is the one of mathjs for that data.
+  const outcome = (run: () => unknown): string => {
+    try {
+      return `ok ${String(run())}`;
+    } catch (error) {
+      return `throws ${(error as Error).constructor.name}: ${(error as Error).message}`;
+    }
+  };
+
+  it('a native 0x0 matrix gives the mathjs outcome of a 0x0 Matrix', () => {
+    expect(outcome(() => det(DenseMatrix.zeros(0, 0)))).toBe(
+      outcome(() => mathjs.det(mathjs.zeros([0, 0], 'dense')))
+    );
   });
 
-  it('throws a TypeError when given a SparseMatrix', () => {
-    const s = SparseMatrix.fromDense(
-      DenseMatrix.fromArray([
-        [1, 2],
-        [3, 4],
-      ])
+  it('a native SparseMatrix gives the mathjs determinant of the sparse Matrix', () => {
+    const data = [
+      [1, 2],
+      [3, 4],
+    ];
+    const s = SparseMatrix.fromDense(DenseMatrix.fromArray(data));
+    expect(outcome(() => det(s as unknown as DenseMatrix))).toBe(
+      outcome(() => mathjs.det(mathjs.sparse(data)))
     );
-    expect(() => det(s as unknown as DenseMatrix)).toThrow(TypeError);
-    expect(() => det(s as unknown as DenseMatrix)).toThrow('Expected DenseMatrix or 2D array');
   });
 
   it('returns 0 for a 4x4 singular matrix (LU pivot underflow path)', () => {

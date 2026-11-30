@@ -20,6 +20,7 @@
  * @packageDocumentation
  */
 
+import type * as Arithmetic from './compat-arithmetic-types.js';
 import { defaultInstanceMember } from './named-instance-exports.js';
 
 type AnyFunction = (this: unknown, ...args: unknown[]) => unknown;
@@ -56,41 +57,40 @@ function forward<T>(name: string): T {
   return proxy as T;
 }
 
-type Shims = typeof import('./shims.js');
 type Reexports = typeof import('./function-reexports.js');
-type NamedInstance = typeof import('./named-instance-exports.js');
 /** The declared type of the nine named relational exports. */
 type Relational = (...args: unknown[]) => unknown;
 
-const forwardedAdd: Shims['add'] = /* #__PURE__ */ forward('add');
-const forwardedSubtract: Shims['subtract'] = /* #__PURE__ */ forward('subtract');
-const forwardedMultiply: Shims['multiply'] = /* #__PURE__ */ forward('multiply');
-const forwardedDivide: Shims['divide'] = /* #__PURE__ */ forward('divide');
+const forwardedAdd: Arithmetic.CompatAdd = /* #__PURE__ */ forward('add');
+const forwardedSubtract: Arithmetic.CompatSubtract = /* #__PURE__ */ forward('subtract');
+const forwardedMultiply: Arithmetic.CompatMultiply = /* #__PURE__ */ forward('multiply');
+const forwardedDivide: Arithmetic.CompatTypedArithmetic = /* #__PURE__ */ forward('divide');
 const forwardedMod: Reexports['mod'] = /* #__PURE__ */ forward('mod');
-const forwardedPow: Shims['pow'] = /* #__PURE__ */ forward('pow');
-const forwardedSqrt: Shims['sqrt'] = /* #__PURE__ */ forward('sqrt');
+const forwardedPow: Arithmetic.CompatTypedArithmetic = /* #__PURE__ */ forward('pow');
+const forwardedSqrt: Arithmetic.CompatSqrt = /* #__PURE__ */ forward('sqrt');
 const forwardedCbrt: Reexports['cbrt'] = /* #__PURE__ */ forward('cbrt');
 const forwardedNthRoot: Reexports['nthRoot'] = /* #__PURE__ */ forward('nthRoot');
-const forwardedExp: Shims['exp'] = /* #__PURE__ */ forward('exp');
+const forwardedExp: Arithmetic.CompatExp = /* #__PURE__ */ forward('exp');
 const forwardedExpm1: Reexports['expm1'] = /* #__PURE__ */ forward('expm1');
-const forwardedLog: Shims['log'] = /* #__PURE__ */ forward('log');
+const forwardedLog: Arithmetic.CompatLog = /* #__PURE__ */ forward('log');
 const forwardedLog2: Reexports['log2'] = /* #__PURE__ */ forward('log2');
 const forwardedLog10: Reexports['log10'] = /* #__PURE__ */ forward('log10');
 const forwardedLog1p: Reexports['log1p'] = /* #__PURE__ */ forward('log1p');
-const forwardedAbs: Shims['abs'] = /* #__PURE__ */ forward('abs');
+const forwardedAbs: Arithmetic.CompatAbs = /* #__PURE__ */ forward('abs');
 const forwardedSign: Reexports['sign'] = /* #__PURE__ */ forward('sign');
 const forwardedSquare: Reexports['square'] = /* #__PURE__ */ forward('square');
 const forwardedCube: Reexports['cube'] = /* #__PURE__ */ forward('cube');
 const forwardedUnaryMinus: Reexports['unaryMinus'] = /* #__PURE__ */ forward('unaryMinus');
 const forwardedUnaryPlus: Reexports['unaryPlus'] = /* #__PURE__ */ forward('unaryPlus');
-const forwardedCeil: Shims['ceil'] = /* #__PURE__ */ forward('ceil');
-const forwardedFloor: Shims['floor'] = /* #__PURE__ */ forward('floor');
-const forwardedFix: Shims['fix'] = /* #__PURE__ */ forward('fix');
-const forwardedRound: Shims['round'] = /* #__PURE__ */ forward('round');
-const forwardedGcd: Shims['gcd'] = /* #__PURE__ */ forward('gcd');
-const forwardedLcm: Shims['lcm'] = /* #__PURE__ */ forward('lcm');
-const forwardedXgcd: NamedInstance['xgcd'] = /* #__PURE__ */ forward('xgcd');
-const forwardedInvmod: Shims['invmod'] = /* #__PURE__ */ forward('invmod');
+const forwardedCeil: Arithmetic.CompatTypedArithmetic = /* #__PURE__ */ forward('ceil');
+const forwardedFloor: Arithmetic.CompatTypedArithmetic = /* #__PURE__ */ forward('floor');
+const forwardedFix: Arithmetic.CompatTypedArithmetic = /* #__PURE__ */ forward('fix');
+const forwardedRound: Arithmetic.CompatTypedArithmetic = /* #__PURE__ */ forward('round');
+const forwardedGcd: Arithmetic.CompatTypedArithmetic = /* #__PURE__ */ forward('gcd');
+const forwardedLcm: Arithmetic.CompatTypedArithmetic = /* #__PURE__ */ forward('lcm');
+const forwardedXgcd: import('./named-instance-exports.js').NamedXgcd =
+  /* #__PURE__ */ forward('xgcd');
+const forwardedInvmod: Arithmetic.CompatTypedArithmetic = /* #__PURE__ */ forward('invmod');
 const forwardedHypot: Reexports['hypot'] = /* #__PURE__ */ forward('hypot');
 const forwardedNorm: Reexports['norm'] = /* #__PURE__ */ forward('norm');
 const forwardedDotMultiply: Reexports['dotMultiply'] = /* #__PURE__ */ forward('dotMultiply');
@@ -122,6 +122,8 @@ const forwardedLarger: Relational = /* #__PURE__ */ forward('larger');
 const forwardedSmaller: Relational = /* #__PURE__ */ forward('smaller');
 const forwardedLargerEq: Relational = /* #__PURE__ */ forward('largerEq');
 const forwardedSmallerEq: Relational = /* #__PURE__ */ forward('smallerEq');
+// #1853: `mad` is the function of the default instance too (the mathjs kernel, #1788).
+const forwardedMad: Relational = /* #__PURE__ */ forward('mad');
 
 export {
   forwardedEqual as equal,
@@ -133,6 +135,7 @@ export {
   forwardedSmaller as smaller,
   forwardedLargerEq as largerEq,
   forwardedSmallerEq as smallerEq,
+  forwardedMad as mad,
   forwardedAdd as add,
   forwardedSubtract as subtract,
   forwardedMultiply as multiply,

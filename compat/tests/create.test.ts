@@ -22,9 +22,12 @@ describe('compat create(all)', () => {
     expect(typeof math.simplify).toBe('function');
   });
 
-  it('create() with no arguments defaults to all', () => {
-    const math = create();
-    expect(typeof math.det).toBe('function');
+  it('create() with no arguments is the bare instance of mathjs (#1853)', () => {
+    const math = create() as unknown as Record<string, unknown>;
+    // The mathjs declarations require the factories; at run time `create()` is the bare instance.
+    const expected = oracle.create(undefined as never) as unknown as Record<string, unknown>;
+    expect(Object.keys(math).sort()).toEqual(Object.keys(expected).sort());
+    expect(typeof math.det).toBe(typeof expected.det);
   });
 
   it('keeps the compat shims for type constructors and arithmetic', () => {
@@ -149,11 +152,15 @@ describe('compat create(all) lazy wrapping', () => {
 });
 
 describe('compat create(m) and import with inherited names (#1200)', () => {
-  it('create(m) of an instance keeps every name', () => {
-    const math = create(all) as unknown as Record<string, unknown>;
-    const copy = create(math as never) as unknown as Record<string, unknown>;
-    for (const key in math) expect(key in copy).toBe(true);
-    expect(typeof copy.integrate).toBe('function');
+  it('create(m) of an instance throws as in mathjs (#1853)', () => {
+    const math = create(all);
+    const mathjs = oracle.create(oracle.all);
+    expect(() => oracle.create(mathjs as never)).toThrow(
+      new TypeError('Factory, Object, or Array expected')
+    );
+    expect(() => create(math as never)).toThrow(
+      new TypeError('Factory, Object, or Array expected')
+    );
   });
 
   // A factory import is lazy (as in mathjs): the "already exists" error comes on the

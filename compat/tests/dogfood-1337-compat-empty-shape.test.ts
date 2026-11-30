@@ -9,10 +9,26 @@
  */
 import { describe, expect, it } from 'vitest';
 import { DenseMatrix, SparseMatrix } from '@danielsimonjr/mathts-matrix';
+import * as mathjs from 'mathjs';
 import { create, all } from '../src/index.js';
 
 type Fn = (...a: unknown[]) => unknown;
 const m = create(all) as unknown as Record<string, Fn>;
+const oracle = mathjs.create(mathjs.all) as unknown as Record<string, Fn>;
+
+/** The type, storage, size and data of a result, for the comparison with mathjs. */
+const shapeOf = (r: unknown): string => {
+  const x = r as { storage(): string; size(): number[]; toArray(): unknown; type: string };
+  return `${x.type} ${x.storage()} ${JSON.stringify(x.size())} ${JSON.stringify(x.toArray())}`;
+};
+/** {@link shapeOf} of what a call returns, or the class and message of what it throws. */
+const outcomeOf = (run: () => unknown): string => {
+  try {
+    return shapeOf(run());
+  } catch (error) {
+    return `throws ${(error as Error).constructor.name}: ${(error as Error).message}`;
+  }
+};
 
 const sizeOf = (r: unknown): unknown[] => {
   if (Array.isArray(r)) return ['Array', JSON.stringify(r)];
@@ -57,16 +73,15 @@ describe('compat add, subtract and multiply keep the size of an empty matrix', (
     expect(sizeOf(m.multiply(dense(0, 3), dense(3, 2)))).toEqual([0, 2]);
   });
 
-  it('a non-empty result is unchanged: Array for public operands, as before', () => {
-    const d22 = () =>
-      DenseMatrix.fromArray([
-        [1, 2],
-        [3, 4],
-      ]);
-    expect(m.add(d22(), d22())).toEqual([
-      [2, 4],
-      [6, 8],
-    ]);
+  it('a non-empty result is the matrix that mathjs returns for the same data (#1853)', () => {
+    const data = [
+      [1, 2],
+      [3, 4],
+    ];
+    const d22 = () => DenseMatrix.fromArray(data);
+    expect(shapeOf(m.add(d22(), d22()))).toBe(
+      shapeOf(oracle.add(oracle.matrix(data), oracle.matrix(data)))
+    );
     expect(m.add([[1]], [[2]])).toEqual([[3]]);
   });
 
@@ -89,21 +104,29 @@ describe('compat matrix(x, format) keeps the size of a native matrix with a zero
   });
 });
 
-// The divide shim was the typed function itself, which gives the boxed class for every matrix
-// operand; inv, sqrtm and the matrix path of add and multiply give the native class.
-describe('compat divide of two native dense matrices is a native DenseMatrix', () => {
-  it('0 x 0 and 2 x 2 operands, as inv and sqrtm', () => {
-    for (const fn of ['divide', 'add', 'multiply', 'subtract']) {
-      expect(m[fn](dense(0, 0), dense(0, 0)) instanceof DenseMatrix).toBe(true);
+// #1853: a native matrix operand of the arithmetic and linear-algebra functions becomes the
+// compat matrix of the same data, so divide, add, multiply, subtract, inv and sqrtm give what
+// mathjs gives for that data.
+describe('compat divide of two native dense matrices follows mathjs', () => {
+  it('0 x 0 and 2 x 2 operands', () => {
+    for (const fn of ['add', 'multiply', 'subtract', 'divide']) {
+      expect(outcomeOf(() => m[fn](dense(0, 0), dense(0, 0)))).toBe(
+        outcomeOf(() => oracle[fn](oracle.zeros(0, 0), oracle.zeros(0, 0)))
+      );
     }
-    expect(m.inv(dense(0, 0)) instanceof DenseMatrix).toBe(true);
-    expect(m.sqrtm(dense(0, 0)) instanceof DenseMatrix).toBe(true);
-    const A = DenseMatrix.fromArray([
+    // mathjs rejects the 0 x 0 matrix in `inv` and `sqrtm` (its `identity(0)` throws).
+    for (const fn of ['inv', 'sqrtm']) {
+      expect(outcomeOf(() => m[fn](dense(0, 0)))).toBe(
+        outcomeOf(() => oracle[fn](oracle.zeros(0, 0)))
+      );
+    }
+    const data = [
       [2, 1],
       [1, 3],
-    ]);
+    ];
+    const A = DenseMatrix.fromArray(data);
     const q = m.divide(A, A) as DenseMatrix;
-    expect(q instanceof DenseMatrix).toBe(true);
+    expect(shapeOf(q)).toBe(shapeOf(oracle.divide(oracle.matrix(data), oracle.matrix(data))));
     const got = q.toArray() as number[][];
     expect(got[0][0]).toBeCloseTo(1, 12);
     expect(got[0][1]).toBeCloseTo(0, 12);
@@ -118,9 +141,11 @@ describe('compat divide of two native dense matrices is a native DenseMatrix', (
 });
 
 describe('compat square rule and freqz', () => {
-  it('det of a native 0 x 3 matrix throws a RangeError (it was a plain Error)', () => {
+  it('det of a native 0 x 3 matrix throws the RangeError of mathjs (it was a plain Error)', () => {
     expect(() => m.det(dense(0, 3))).toThrow(RangeError);
-    expect(() => m.det(dense(0, 3))).toThrow('Determinant requires a square matrix');
+    expect(outcomeOf(() => m.det(dense(0, 3)))).toBe(
+      outcomeOf(() => oracle.det(oracle.zeros(0, 3)))
+    );
   });
   it('freqz of matrices that are not vectors throws a RangeError (mathjs throws too)', () => {
     expect(() => m.freqz(m.zeros(0, 3), m.zeros(3, 0))).toThrow(RangeError);

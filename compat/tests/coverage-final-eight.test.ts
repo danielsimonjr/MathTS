@@ -2,9 +2,6 @@ import { describe, it, expect } from 'vitest';
 import { create, all } from '../src/index.js';
 import * as oracle from 'mathjs';
 import { withCountBoolean } from '../src/mathjs-parity-g02.js';
-import { ensureMathjsFractionToJson } from '../src/fraction-mathjs-json.js';
-import { mapElementwiseBroadcastError } from '../src/g12-mathjs-parity.js';
-import { Fraction } from '@danielsimonjr/mathts-core';
 import { DenseMatrix } from '@danielsimonjr/mathts-matrix';
 
 describe('final eight lines — index compare, G02 count/variance/reduce', () => {
@@ -80,23 +77,6 @@ describe('final eight lines — index compare, G02 count/variance/reduce', () =>
     right.resize([0, 2], 0);
     expect(math.add(left, right)).toBeDefined();
     expect(math.isNegative(math.matrix([-1, -2]))).toBeDefined();
-    const core = new Fraction(1, 3);
-    ensureMathjsFractionToJson(core);
-    expect(ensureMathjsFractionToJson(core)).toBe(core);
     expect(() => math.multiply([1, 2], [1, 2, 3])).toThrow(/Dimension mismatch/);
-    const mismatch = new Error('Dimension mismatch in element-wise operation');
-    expect(() => mapElementwiseBroadcastError(mismatch, [1, 2], [1, 2, 3])).toThrow(/broadcast/);
-    expect(() => mapElementwiseBroadcastError(mismatch, [1, 2], [1, 2])).toThrow(mismatch);
-    const err2 = new Error('Matrix dimensions must match in element-wise op');
-    expect(() =>
-      mapElementwiseBroadcastError(
-        err2,
-        math.matrix([
-          [1, 2],
-          [3, 4],
-        ]),
-        [1, 2, 3]
-      )
-    ).toThrow();
   });
 });

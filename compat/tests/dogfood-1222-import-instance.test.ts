@@ -5,6 +5,9 @@ import { create, all } from '../src/index.js';
  * #1222: mathjs 15.2.0 throws for every `math.import(otherInstance)` call, with
  * accidental messages that change with the instance content. compat throws one
  * deliberate TypeError instead. Plain objects, arrays and factories still import.
+ *
+ * Since #1853 `create(all)` is the bare instance of mathjs, which the factory loader
+ * builds as mathjs does; the instance that these tests import is a `create(all)` one.
  */
 type Rec = Record<string, unknown> & Record<'triple1222' | 'quadruple1222', (x: number) => number>;
 const MSG = /import of a math instance is not supported/;
@@ -12,9 +15,11 @@ const MSG = /import of a math instance is not supported/;
 describe('compat import(instance) (#1222)', () => {
   it('throws one TypeError for a full instance', () => {
     const m1 = create(all);
-    expect(() => create({}).import(m1)).toThrow(TypeError);
-    expect(() => create({}).import(m1)).toThrow(MSG);
+    expect(() => create(all).import(m1)).toThrow(TypeError);
     expect(() => create(all).import(m1)).toThrow(MSG);
+    // The bare instance imports with the mathjs importer, which throws on the first name
+    // that it meets twice, as mathjs does.
+    expect(() => create({}).import(m1)).toThrow(/^Cannot import "\w+" twice$/);
   });
 
   it('throws the same error with override and silent', () => {
@@ -23,15 +28,15 @@ describe('compat import(instance) (#1222)', () => {
     expect(() => create(all).import(m1, { silent: true })).toThrow(MSG);
   });
 
-  it('throws for a partial instance and for an instance inside an array or object', () => {
-    const p = create({});
+  it('throws for an instance inside an array or object', () => {
+    const p = create(all);
     expect(() => create(all).import(p)).toThrow(MSG);
     expect(() => create(all).import([p])).toThrow(MSG);
     expect(() => create(all).import({ inner: p })).toThrow(MSG);
   });
 
   it('leaves the target unchanged after the throw', () => {
-    const m2 = create({});
+    const m2 = create(all);
     const before = Object.keys(m2);
     expect(() => m2.import(create(all))).toThrow(MSG);
     expect(() => m2.import({ inner: create(all) }, { override: true })).toThrow(MSG);
@@ -69,8 +74,8 @@ describe('compat import(instance) (#1222)', () => {
     )) as typeof import('../src/index.js');
     expect(copyB.create).not.toBe(create);
     expect(() => copyB.create(all).import(create(all))).toThrow(MSG);
-    expect(() => copyB.create(copyB.all).import({ inner: create({}) })).toThrow(MSG);
-    expect(() => create(all).import([copyB.create({})])).toThrow(MSG);
+    expect(() => copyB.create(copyB.all).import({ inner: create(all) })).toThrow(MSG);
+    expect(() => create(all).import([copyB.create(all)])).toThrow(MSG);
   });
 
   it('runs no user getter in the instance check', () => {
@@ -80,7 +85,7 @@ describe('compat import(instance) (#1222)', () => {
       enumerable: true,
       get() {
         reads += 1;
-        return create({});
+        return create(all);
       },
     });
     let mainReads = 0;
@@ -108,7 +113,7 @@ describe('compat import(instance) (#1222)', () => {
 
   it('keeps the brand out of the enumerable surface', () => {
     const brand = Symbol.for('mathts.compat.instance');
-    for (const m of [create(all), create({})]) {
+    for (const m of [create(all)]) {
       const names: PropertyKey[] = [];
       for (const key in m) names.push(key);
       expect(names).not.toContain(brand);
@@ -125,7 +130,7 @@ describe('compat import(instance) (#1222)', () => {
     expect(Object.getOwnPropertySymbols(create(all))).toEqual([]);
     expect(Object.getOwnPropertySymbols(Object.prototype)).not.toContain(brand);
     expect(
-      JSON.stringify(create({}), (_k, v: unknown) => (typeof v === 'function' ? undefined : v))
+      JSON.stringify(create(all), (_k, v: unknown) => (typeof v === 'function' ? undefined : v))
     ).not.toContain('mathts.compat.instance');
   });
 
@@ -144,12 +149,12 @@ describe('compat import(instance) (#1222)', () => {
     notInstance(() => m.import({ c: m.chain(1) }, { silent: true }));
     m.import(Object.freeze({ frozen1222: (x: number) => x + 1 }));
     expect((m as unknown as Record<string, (x: number) => number>).frozen1222(1)).toBe(2);
-    expect(() => m.import(Object.freeze(create({})))).toThrow(MSG);
+    expect(() => m.import(Object.freeze(create(all)))).toThrow(MSG);
     // The check stops at an object that it has seen; the importer of mathjs does not.
     const cyclic: Record<string, unknown> = {};
     cyclic.self = cyclic;
     notInstance(() => m.import(cyclic, { silent: true }));
-    expect(() => m.import({ cyclic, inst: create({}) })).toThrow(MSG);
+    expect(() => m.import({ cyclic, inst: create(all) })).toThrow(MSG);
   });
 
   it('runs no get trap of a Proxy in the check, and a revoked Proxy throws a TypeError', () => {
@@ -163,7 +168,7 @@ describe('compat import(instance) (#1222)', () => {
         },
       }
     );
-    const proxied = new Proxy({ inst: create({}) }, handler);
+    const proxied = new Proxy({ inst: create(all) }, handler);
     expect(() => create(all).import(proxied)).toThrow(MSG);
     expect(traps).not.toContain('get');
     expect(() => create(all).import(new Proxy(create(all), {}))).toThrow(MSG);

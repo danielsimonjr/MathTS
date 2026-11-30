@@ -1,13 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import Decimal from 'decimal.js';
 import { create, all } from '../src/index.js';
-import {
-  isLossyNumberToFraction,
-  multiplyMatrixRowLists,
-  promoteBooleanForBigIntOperands,
-  tryDecimalJsBinary,
-} from '../src/mathjs-parity-1787-arithmetic.js';
-import { mathjsBigIntFractionPair } from '../src/mathjs-fraction-scalar-pairs.js';
+import { create as createMathjs, all as mathjsAll } from 'mathjs';
+import { tryDecimalJsBinary } from '../src/mathjs-parity-1787-arithmetic.js';
 
 const math = create(all);
 
@@ -60,27 +55,27 @@ describe('mathjs 15.3.0 arithmetic dispatch parity (#1787)', () => {
   });
 
   it('rejects lossy number beside an existing Fraction (math.pi + 1/3)', () => {
-    expect(isLossyNumberToFraction(Math.PI)).toBe(true);
-    expect(isLossyNumberToFraction(0.5)).toBe(false);
     expect(() => math.add(math.pi, math.fraction(1, 3))).toThrow(FRACTION_LOSSY);
   });
 
-  it('bigint×Fraction scalar pairs and boolean promotion beside bigint', () => {
-    expect(String(mathjsBigIntFractionPair('add', 1n, math.fraction(1, 3)))).toBe('1.(3)');
-    expect(String(mathjsBigIntFractionPair('mul', 2n, math.fraction(1, 2)))).toBe('1');
-    expect(promoteBooleanForBigIntOperands([true, 2n])).toEqual([1n, 2n]);
+  it('bigint×Fraction scalar pairs and boolean promotion beside bigint, as in mathjs', () => {
+    // The mathjs declarations take no bigint; the oracle is read through a loose surface.
+    const oracle = createMathjs(mathjsAll) as unknown as {
+      add(a: unknown, b: unknown): unknown;
+      multiply(a: unknown, b: unknown): unknown;
+      fraction(n: number, d: number): unknown;
+    };
+    expect(String(math.add(1n, math.fraction(1, 3)))).toBe(
+      String(oracle.add(1n, oracle.fraction(1, 3)))
+    );
+    expect(String(math.multiply(2n, math.fraction(1, 2)))).toBe(
+      String(oracle.multiply(2n, oracle.fraction(1, 2)))
+    );
+    expect(String(math.add(true, 2n))).toBe(String(oracle.add(true, 2n)));
   });
 
-  it('decimal.js operand order on add/subtract and stacked matrix multiply', () => {
+  it('decimal.js operand order on add/subtract', () => {
     const left = new math.BigNumber(0.1);
     expect(String(tryDecimalJsBinary('add', left, Decimal(0.2)))).toBe('0.3');
-    const row = math.matrix([1, 2]);
-    const stacked = multiplyMatrixRowLists(
-      (nested) => math.matrix(nested),
-      () => math.matrix([[1]]),
-      [row],
-      [row]
-    );
-    expect(stacked).toBeDefined();
   });
 });

@@ -5,7 +5,9 @@
  */
 import { beforeAll, describe, expect, it } from 'vitest';
 import * as m1 from '@danielsimonjr/mathts-matrix';
-import { add, det, matrix, transpose } from '../src/shims.js';
+import { det, matrix, transpose } from '../src/shims.js';
+import { add } from '../src/index.js';
+import * as oracle from 'mathjs';
 
 type M = typeof m1;
 let m2: M;
@@ -75,15 +77,21 @@ describe('#1041 the matrix shims with a matrix of a second copy', () => {
     );
   });
 
-  it('add of two dense matrices of the second copy returns the sum as an array', () => {
-    const d = () =>
-      m2.DenseMatrix.fromArray([
-        [1, 2],
-        [3, 4],
-      ]);
-    expect(add(d() as never, d() as never)).toEqual([
-      [2, 4],
-      [6, 8],
-    ]);
+  it('add of two dense matrices of the second copy is the matrix that mathjs returns (#1853)', () => {
+    const data = [
+      [1, 2],
+      [3, 4],
+    ];
+    const d = () => m2.DenseMatrix.fromArray(data);
+    const sum = add(d() as never, d() as never) as unknown as {
+      storage(): string;
+      toArray(): unknown;
+    };
+    const expected = oracle.add(oracle.matrix(data), oracle.matrix(data)) as unknown as {
+      storage(): string;
+      toArray(): unknown;
+    };
+    expect(sum.storage()).toBe(expected.storage());
+    expect(sum.toArray()).toEqual(expected.toArray());
   });
 });

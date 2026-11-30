@@ -1,0 +1,50 @@
+/**
+ * The declared types of the arithmetic functions of the compat root (#1787, #1853).
+ *
+ * The functions themselves are those of the default compat instance, built from the
+ * mathjs 15.3.0 factories (`named-dispatch-exports.ts`). These are the types that the
+ * earlier hand-written shims declared, kept so that the published declarations of the
+ * named exports, of the `shims` namespace and of `MathInstance` do not change.
+ *
+ * @packageDocumentation
+ */
+import type { TypedFunction } from '@danielsimonjr/mathts-core';
+import type {
+  PublicAbs,
+  PublicAdd,
+  PublicExp,
+  PublicLog,
+  PublicSqrt,
+  dotMultiply,
+  multiply,
+  subtract,
+} from '@danielsimonjr/mathts-functions';
+
+/** Text operands of the variadic arithmetic convert to numbers. */
+type NumericStringArithmetic = (
+  left: string | number,
+  right: string | number,
+  ...rest: (string | number)[]
+) => number;
+type OneArg = <T>(value: T) => T;
+
+/** `add`: variadic, text operands convert. */
+export type CompatAdd = NumericStringArithmetic & PublicAdd & OneArg;
+/** `shims.add`. */
+export type CompatNamespaceAdd = NumericStringArithmetic & PublicAdd;
+/** `subtract`. */
+export type CompatSubtract = typeof subtract;
+/** `multiply`: variadic, text operands convert. */
+export type CompatMultiply = NumericStringArithmetic & typeof multiply;
+/** `dotMultiply`. */
+export type CompatDotMultiply = typeof dotMultiply;
+/** `sqrt`. */
+export type CompatSqrt = PublicSqrt;
+/** `abs`. */
+export type CompatAbs = PublicAbs;
+/** `exp`. */
+export type CompatExp = PublicExp;
+/** `log`. */
+export type CompatLog = PublicLog;
+/** `divide`, `pow`, `fix`, `gcd`, `lcm`, `invmod`, `round`, `floor` and `ceil`. */
+export type CompatTypedArithmetic = TypedFunction;

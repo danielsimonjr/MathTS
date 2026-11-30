@@ -1,19 +1,12 @@
 import { describe, it, expect } from 'vitest';
 import { create, all } from '../../src/index.js';
 import {
-  compareMathjsFractionSign,
   createCompatBernoulli,
   type CompatBernoulliDependencies,
 } from '../../src/mathjs-parity-g06.js';
 
 describe('G06 adapter unit coverage', () => {
   const instance = create(all);
-
-  it('compareMathjsFractionSign', () => {
-    const f1 = instance.fraction(1, 3);
-    const f2 = instance.fraction(2, 3);
-    expect(compareMathjsFractionSign(f1, f2)).toBeLessThan(0);
-  });
 
   it('createCompatBernoulli preserves types', () => {
     const bernDeps: CompatBernoulliDependencies = {

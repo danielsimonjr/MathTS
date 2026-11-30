@@ -3,16 +3,10 @@
  */
 import { describe, it, expect } from 'vitest';
 import { create, all } from '../src/index.js';
-import { ensureCompatSparse } from '../src/compat-sparse-matrix.js';
 
 const math = create(all);
 
 describe('compat sparse matrix wrappers (#1785)', () => {
-  it('ensureCompatSparse is identity on instances', () => {
-    const s = math.sparse([[1]]);
-    expect(ensureCompatSparse(s)).toBe(s);
-  });
-
   it('pattern matrices reject map and forEach when values are absent', () => {
     const pattern = math.add(
       new math.SparseMatrix({

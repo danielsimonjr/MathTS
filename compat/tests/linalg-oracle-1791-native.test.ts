@@ -1,17 +1,12 @@
 /**
- * #1791 — a matrix of `@danielsimonjr/mathts-matrix` (the native class, which mathjs does not
- * have) on the linear algebra of a compat instance. The instance answers it on the path that the
- * function had before the mathjs linear-algebra scope (`create` keeps that path for every name
- * of `LINALG_NAMES`). The values must still be the values that mathjs 15.3.0 computes for the
- * same entries: each case runs the oracle on a mathjs Matrix (or Array) and the compat instance
- * on the native matrix of the same entries, and the two results are compared entry by entry,
- * with their scalar types, after both are read as nested Arrays. No expected value is typed by
- * hand.
- *
- * Three native paths do not give the mathjs values and are not compared here: `pinv` of a
- * native matrix (the native algorithm, which differs in the last digits), and `rotate` and
- * `rotationMatrix` with a BigNumber angle (computed at a higher precision and rounded, which
- * differs in the last digit; `rotationMatrix` returns the higher-precision digits).
+ * #1791 / #1853 — a matrix of `@danielsimonjr/mathts-matrix` (the native class, which mathjs
+ * does not have) on the linear algebra of a compat instance. The instance converts it to the
+ * compat matrix of the same data and storage and then takes the mathjs path, so each case runs
+ * the oracle on the mathjs Matrix of the same data (`toArray()` of the native matrix; a native
+ * matrix is always two-dimensional, so the data of `new DenseMatrix([a, b])` is `[[a, b]]`) and
+ * the compat instance on the native matrix. The two results (or errors) are compared entry by
+ * entry, with their scalar types, after both are read as nested Arrays. No expected value is
+ * typed by hand.
  */
 import { describe, expect, it } from 'vitest';
 import { DenseMatrix as NativeDenseMatrix } from '@danielsimonjr/mathts-matrix';
@@ -47,7 +42,9 @@ function outcome(run: () => unknown): string {
 function nativeMismatches(cases: readonly NativeCase[]): string[] {
   const lines: string[] = [];
   for (const { fn, label, args } of cases) {
-    const expected = outcome(() => oracle[fn](...args(oracle, (data) => oracle.matrix(data))));
+    const expected = outcome(() =>
+      oracle[fn](...args(oracle, (data) => oracle.matrix(new NativeDenseMatrix(data).toArray())))
+    );
     const actual = outcome(() =>
       compat[fn](...args(compat, (data) => new NativeDenseMatrix(data)))
     );
@@ -75,6 +72,7 @@ function nativeCases(): NativeCase[] {
     ['square', SQUARE],
   ] as const) {
     cases.push({ fn: 'ctranspose', label, args: (_m, matrix) => [matrix(data)] });
+    cases.push({ fn: 'pinv', label, args: (_m, matrix) => [matrix(data)] });
   }
   for (let k = 0; k < 6; k++) {
     const angle = 0.3 + k * 0.41;
@@ -96,12 +94,22 @@ function nativeCases(): NativeCase[] {
       label: `axis #${k}`,
       args: (_m, matrix) => [angle, matrix(axis)],
     });
+    cases.push({
+      fn: 'rotationMatrix',
+      label: `BigNumber angle, axis #${k}`,
+      args: (m, matrix) => [m.bignumber(String(angle)), matrix([axis])],
+    });
+    cases.push({
+      fn: 'rotate',
+      label: `column 2-D #${k}, BigNumber angle`,
+      args: (m, matrix) => [matrix(v2.map((x) => [x])), m.bignumber(String(angle))],
+    });
   }
   return cases;
 }
 
 describe('a native matrix on the compat linear algebra gets the mathjs 15.3.0 values (#1791)', () => {
-  it('ctranspose, rotate and rotationMatrix with number angles', () => {
+  it('ctranspose, pinv, rotate and rotationMatrix', () => {
     const cases = nativeCases();
     expect(cases.length).toBeGreaterThan(15);
     expect(nativeMismatches(cases)).toEqual([]);
