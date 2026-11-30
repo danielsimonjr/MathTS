@@ -1,10 +1,10 @@
 import { describe, it, expect, afterEach } from 'vitest';
-import { create, all } from '../src/index.js';
+import { create, all, divide as compatDivide } from '../src/index.js';
+import { det as mathjsDet, divide as mathjsDivide } from 'mathjs';
 import {
   config as barrelConfig,
   evaluate as barrelEvaluate,
   factory_sin as barrelSin,
-  det as barrelDet,
   Interval,
 } from '@danielsimonjr/mathts-functions';
 import { BigNumber, Fraction } from '@danielsimonjr/mathts-core';
@@ -115,10 +115,15 @@ describe('create(all, config) instance isolation (#425)', () => {
     expect((math.sin as TypedFn).name).toBe((barrelSin as TypedFn).name);
     expect((math.sin as TypedFn).length).toBe((barrelSin as TypedFn).length);
     expect((math.sin as TypedFn).signatures).toBe((barrelSin as TypedFn).signatures);
-    // divide is built from the mathjs factory per instance (#1787), so its table is checked
-    // against the mathjs oracle in parity/arithmetic-bitwise-sweep-1787.test.ts; det keeps
-    // the wrapped native function.
-    expect((math.det as TypedFn).signatures).toBe((barrelDet as TypedFn).signatures);
+    // #1787 / #1791: `divide` and `det` are mathjs 15.3.0 typed functions, built per instance
+    // (`divide`, from the mathjs factory) or by the compat linear algebra (`det`); their
+    // signature tables are the tables of mathjs, and the named `divide` has the same table.
+    const mathjsDivideKeys = Object.keys((mathjsDivide as TypedFn).signatures as object);
+    expect(Object.keys((math.divide as TypedFn).signatures as object)).toEqual(mathjsDivideKeys);
+    expect(Object.keys((compatDivide as TypedFn).signatures as object)).toEqual(mathjsDivideKeys);
+    expect(Object.keys((math.det as TypedFn).signatures as object)).toEqual(
+      Object.keys((mathjsDet as TypedFn).signatures as object)
+    );
 
     const Ctor = math.Interval as typeof Interval;
     const iv = new Ctor(0, 1);

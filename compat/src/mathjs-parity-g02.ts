@@ -284,25 +284,6 @@ export function withConvertedScalars(
 }
 
 // =============================================================================
-// #1588 — expm always returns a Matrix
-// =============================================================================
-
-/**
- * mathjs `expm` returns a DenseMatrix even for Array input. The native
- * `matrixExpm` returns the input kind, so the compat surface wraps an Array
- * result.
- */
-export function createCompatExpm(
-  native: UnaryLike,
-  matrix: (data: unknown) => unknown
-): (...args: unknown[]) => unknown {
-  return (x?: unknown): unknown => {
-    const result = apply(native, [x]);
-    return Array.isArray(result) && Array.isArray(x) ? matrix(result) : result;
-  };
-}
-
-// =============================================================================
 // #1550 — foreign oracle scalars reach compat arithmetic
 // =============================================================================
 

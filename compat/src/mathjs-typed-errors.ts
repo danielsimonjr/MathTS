@@ -518,6 +518,7 @@ const HANDWRITTEN_ERRORS: ReadonlySet<string> = new Set(['compareText']);
 
 const WRONG_TYPE_MESSAGE =
   /^Unexpected type of argument in function (\w+) \(expected: (.+), actual: ([^,]+), index: (\d+)\)$/;
+const MATRIX_HINT_MESSAGE = /^Function '\w+' doesn't apply to matrices\. /;
 const TOO_FEW_MESSAGE = /^Too few arguments in function (\w+) \(expected: (.+), index: (\d+)\)$/;
 const TOO_MANY_MESSAGE =
   /^Too many arguments in function (\w+) \(expected: (\d+), actual: (\d+)\)$/;
@@ -615,6 +616,9 @@ export function toMathjsTypedError(
     return carried === data ? error : Object.assign(new TypeError(error.message), { data });
   }
   if (data.category !== 'wrongType' && data.category !== 'tooFewArgs') return error;
+  // The collection hint of the mathjs `onMismatch` (`Function 'slu' doesn't apply to
+  // matrices. ...`) is the final mathjs error; its data is the data of mathjs.
+  if (MATRIX_HINT_MESSAGE.test(error.message)) return error;
   const name = data.fn;
   const index = data.index;
   if (typeof name !== 'string' || typeof index !== 'number' || !Array.isArray(data.expected)) {

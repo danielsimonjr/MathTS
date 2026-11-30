@@ -41,9 +41,18 @@ function forward<T>(name: string): T {
       return Reflect.apply(member(), this, args);
     },
   }[name];
+  // The own properties are those of the member too: the mathjs named export is the typed
+  // function itself (`_typedFunctionData`, `name`, `signatures`).
   const proxy: unknown = new Proxy(target, {
     get: (fn, key) => (key === 'prototype' ? Reflect.get(fn, key) : Reflect.get(member(), key)),
     has: (_fn, key) => Reflect.has(member(), key),
+    ownKeys: () => Reflect.ownKeys(member()).filter((key) => key !== 'prototype'),
+    getOwnPropertyDescriptor: (_fn, key) => {
+      if (key === 'prototype') return undefined;
+      const descriptor = Reflect.getOwnPropertyDescriptor(member(), key);
+      // A proxy may only report a key of its target as non-configurable.
+      return descriptor ? { ...descriptor, configurable: true } : undefined;
+    },
   });
   return proxy as T;
 }

@@ -1,7 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { create, all } from '../../src/index.js';
 import {
-  createCompatExpm,
   createCompatGammaBigNumberGuard,
   tooFewArgumentsError,
   withFixedArity,
@@ -20,16 +19,8 @@ describe('G02 adapter primitives (extra branch coverage)', () => {
     expect(() => exactlyTwo(1)).toThrow(tooFewArgumentsError('two', 1).message);
   });
 
-  it('expm and gamma guard wrappers', () => {
+  it('gamma guard wrapper', () => {
     const instance = create(all);
-    const expm = createCompatExpm(instance.expm.bind(instance), instance.matrix.bind(instance));
-    const out = expm(
-      instance.matrix([
-        [0, 0],
-        [0, 0],
-      ]) as unknown
-    ) as { isMatrix?: boolean };
-    expect(out.isMatrix).toBe(true);
     const gamma = createCompatGammaBigNumberGuard(instance.gamma.bind(instance), (v) =>
       instance.bignumber(v as number)
     );

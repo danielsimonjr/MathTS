@@ -66,6 +66,7 @@ function schurOutcome(
 /** The instance surface these probes touch, typed for the harness. */
 interface G05Instance {
   schur(m: unknown): { U: unknown; T: unknown };
+  matrix(data: number[][]): unknown;
   sylvester(a: unknown, b: unknown, c: unknown): unknown;
   lyap(a: unknown, q: unknown): unknown;
   bignumber(v: number): unknown;
@@ -125,16 +126,18 @@ describe('F1: BigNumber schur matches the oracle at precision 14', () => {
 });
 
 // ---------------------------------------------------------------------------
-// F2 — `schur` of a native DenseMatrix takes the native Francis-QR path.
+// F2 — `schur` of a native DenseMatrix takes the native Francis-QR path (fixed: the mathjs path).
 // ---------------------------------------------------------------------------
 describe('F2: schur of a native DenseMatrix matches the oracle', () => {
-  it('compat schur(native DenseMatrix) equals mathjs schur(array)', () => {
+  it('compat schur(native DenseMatrix) equals mathjs schur(matrix)', () => {
     const { mathjs, compat } = pair({});
     const A = [
       [1, 2],
       [3, 4],
     ];
-    const oracle = schurOutcome(mathjs, (l) => g05(l).schur(A));
+    // #1853: the native matrix becomes the compat Matrix of the same data, so the oracle is
+    // mathjs on its Matrix of that data.
+    const oracle = schurOutcome(mathjs, (l) => g05(l).schur(g05(l).matrix(A)));
     const native = new DenseMatrix(A);
     const actual = schurOutcome(compat, (l) => g05(l).schur(native));
     expect(actual).toEqual(oracle);

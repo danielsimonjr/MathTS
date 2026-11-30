@@ -104,24 +104,22 @@ describe('compat matrix(x, format) keeps the size of a native matrix with a zero
   });
 });
 
-// #1853: a native matrix operand of the arithmetic functions becomes the compat matrix of the
-// same data, so divide, add, multiply and subtract give what mathjs gives for that data; inv
-// and sqrtm keep the native class.
+// #1853: a native matrix operand of the arithmetic and linear-algebra functions becomes the
+// compat matrix of the same data, so divide, add, multiply, subtract, inv and sqrtm give what
+// mathjs gives for that data.
 describe('compat divide of two native dense matrices follows mathjs', () => {
   it('0 x 0 and 2 x 2 operands', () => {
-    for (const fn of ['add', 'multiply', 'subtract']) {
+    for (const fn of ['add', 'multiply', 'subtract', 'divide']) {
       expect(outcomeOf(() => m[fn](dense(0, 0), dense(0, 0)))).toBe(
         outcomeOf(() => oracle[fn](oracle.zeros(0, 0), oracle.zeros(0, 0)))
       );
     }
-    // divide of two 0 x 0 matrices throws in mathjs (its `inv` rejects the size); the
-    // compat `inv` returns the 0 x 0 matrix, for a compat operand as well. The native
-    // operand takes the path of the compat matrix of the same data.
-    expect(outcomeOf(() => m.divide(dense(0, 0), dense(0, 0)))).toBe(
-      outcomeOf(() => m.divide(m.zeros(0, 0), m.zeros(0, 0)))
-    );
-    expect(m.inv(dense(0, 0)) instanceof DenseMatrix).toBe(true);
-    expect(m.sqrtm(dense(0, 0)) instanceof DenseMatrix).toBe(true);
+    // mathjs rejects the 0 x 0 matrix in `inv` and `sqrtm` (its `identity(0)` throws).
+    for (const fn of ['inv', 'sqrtm']) {
+      expect(outcomeOf(() => m[fn](dense(0, 0)))).toBe(
+        outcomeOf(() => oracle[fn](oracle.zeros(0, 0)))
+      );
+    }
     const data = [
       [2, 1],
       [1, 3],
@@ -143,9 +141,11 @@ describe('compat divide of two native dense matrices follows mathjs', () => {
 });
 
 describe('compat square rule and freqz', () => {
-  it('det of a native 0 x 3 matrix throws a RangeError (it was a plain Error)', () => {
+  it('det of a native 0 x 3 matrix throws the RangeError of mathjs (it was a plain Error)', () => {
     expect(() => m.det(dense(0, 3))).toThrow(RangeError);
-    expect(() => m.det(dense(0, 3))).toThrow('Determinant requires a square matrix');
+    expect(outcomeOf(() => m.det(dense(0, 3)))).toBe(
+      outcomeOf(() => oracle.det(oracle.zeros(0, 3)))
+    );
   });
   it('freqz of matrices that are not vectors throws a RangeError (mathjs throws too)', () => {
     expect(() => m.freqz(m.zeros(0, 3), m.zeros(3, 0))).toThrow(RangeError);

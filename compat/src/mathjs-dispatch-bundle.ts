@@ -16,7 +16,12 @@ import { UNARY_NUMBER_FAST_PATH, type UnaryNumberFastPath } from './unary-fast-p
 import { editSignatureTable, type SignatureContext } from './mathjs-dispatch-signatures.js';
 import { installMathjsTypedErrors, type TypedRegistryLike } from './mathjs-typed-errors.js';
 
-/** The functions that the bundle provides. */
+/**
+ * The 45 arithmetic and bitwise functions of mathjs that the instance builds from the mathjs
+ * factories. Four of them (`multiply`, `divide`, `pow`, `norm`) are functions of the mathjs
+ * linear-algebra scope (`mathjs-linalg/`, #1791): the instance takes those from there, and
+ * the bundle builds them only as dependencies of its own functions.
+ */
 export const MATHJS_DISPATCH_NAMES: readonly string[] = [
   'add',
   'subtract',
@@ -169,7 +174,6 @@ function mathjsTyped(typed: unknown, context: SignatureContext): unknown {
 const NUMBER_KERNELS: Readonly<Record<string, (a: number, b: number) => number>> = {
   add: (a, b) => a + b,
   subtract: (a, b) => a - b,
-  multiply: (a, b) => a * b,
 };
 
 type AnyFunction = (this: unknown, ...args: unknown[]) => unknown;

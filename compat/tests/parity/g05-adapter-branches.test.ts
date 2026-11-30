@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { create as createCompat, all as compatAll } from '../../src/index.js';
 import { DenseMatrix } from '@danielsimonjr/mathts-matrix';
+import * as mathjs from 'mathjs';
 import {
   compatMathjsLyap,
   compatMathjsSchur,
@@ -47,15 +48,18 @@ describe('G05 compatMathjsSchur branches', () => {
     expect(wrapped.T).toBeDefined();
   });
 
-  it('accepts a native DenseMatrix and returns raw arrays', () => {
-    const native = new DenseMatrix([
+  it('takes a native DenseMatrix as the compat Matrix of the same data (#1853)', () => {
+    const data = [
       [1, 2],
       [3, 4],
-    ]);
-    const out = compatMathjsSchur(native) as { U: unknown[][]; T: unknown[][] };
-    expect(Array.isArray(out.U)).toBe(true);
-    expect(Array.isArray(out.T)).toBe(true);
-    expect(out.T[0][0]).toBeCloseTo(5.37228132326901, 10);
+    ];
+    const native = new DenseMatrix(data);
+    const out = compatMathjsSchur(native) as { U: unknown; T: unknown };
+    const expected = mathjs.schur(mathjs.matrix(data));
+    const entries = (m: unknown): unknown => (m as { toArray(): unknown }).toArray();
+    expect(instance.isMatrix(out.T)).toBe(true);
+    expect(entries(out.U)).toEqual(entries(expected.U));
+    expect(entries(out.T)).toEqual(entries(expected.T));
   });
 });
 
