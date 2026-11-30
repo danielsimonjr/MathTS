@@ -208,25 +208,20 @@ describe('#1799 compat throws the mathjs error, not the native class', () => {
 });
 
 describe('#1799 convergence failure', () => {
-  // mathjs 15.3.0 and compat reach the square-root iteration limit on different
-  // inputs (mathjs inverts first and throws "determinant is zero" for this
-  // one), so the oracle for the class is a plain Error and the text is the
-  // mathjs text of the iteration failure.
-  it('sqrtm throws a plain Error with the mathjs message', () => {
+  // #1843 row 4: mathjs 15.3.0 inverts the matrix in the first step of the square-root
+  // iteration, so a nilpotent matrix throws the "determinant is zero" error of `inv`. The
+  // expected shape is the oracle's.
+  it('sqrtm of a nilpotent matrix throws the mathjs error', () => {
     const nilpotent = [
       [0, 1],
       [0, 0],
     ];
+    const expected = shapeOf(() => oracle.sqrtm(nilpotent));
+    expect(expected.constructorName).toBe('Error');
+    expect(expected.plainPrototype).toBe(true);
+    expect(shapeOf(() => oracleInstance.sqrtm(nilpotent))).toEqual(expected);
     for (const surface of [named, instance]) {
-      const shape = shapeOf(() => surface.sqrtm(nilpotent));
-      expect(shape).toEqual({
-        constructorName: 'Error',
-        plainPrototype: true,
-        name: 'Error',
-        message: 'computing square root of matrix: iterative method could not converge',
-        ownNames: [],
-        enumerable: {},
-      });
+      expect(shapeOf(() => surface.sqrtm(nilpotent))).toEqual(expected);
     }
     expect(() => functions.sqrtm(nilpotent)).toThrow(NumericError);
   });

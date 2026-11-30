@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { create, all } from '../src/index.js';
+import * as oracle from 'mathjs';
 import { Complex } from '@danielsimonjr/mathts-core';
 import {
   createCompatMathjsStatistics,
@@ -81,12 +82,24 @@ describe('final eight lines — index compare, G02 count/variance/reduce', () =>
         ])
       )
     ).toBeDefined();
-    const empty = math.matrix([]);
-    empty.resize([0, 2], 0);
-    expect(math.qr(empty)).toBeDefined();
-    const sparse = math.sparse([]);
-    sparse.resize([0, 2], 0);
-    expect(math.qr(sparse)).toBeDefined();
+    // #1791: mathjs 15.3.0 rejects both (its `identity(0)` and its sparse qr throw); the
+    // expected errors are the oracle's.
+    interface QrSurface {
+      matrix(data: unknown[]): { resize(size: number[], value: number): unknown };
+      sparse(data: unknown[]): { resize(size: number[], value: number): unknown };
+      qr(matrix: unknown): unknown;
+    }
+    // The one cast of this test: compat and mathjs are read through the same loose surface.
+    for (const lib of [math, oracle] as unknown as QrSurface[]) {
+      const empty = lib.matrix([]);
+      empty.resize([0, 2], 0);
+      expect(() => lib.qr(empty)).toThrow(
+        'Parameters in function identity must be positive integers'
+      );
+      const sparse = lib.sparse([]);
+      sparse.resize([0, 2], 0);
+      expect(() => lib.qr(sparse)).toThrow('qr not implemented for sparse matrices yet');
+    }
     const left = math.matrix([]);
     left.resize([0, 2], 0);
     const right = math.matrix([]);

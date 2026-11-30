@@ -107,6 +107,14 @@ import {
   createCompatCompare,
   createCompatPinv,
 } from './mathjs-parity-g06.js';
+import {
+  compatLinalg,
+  hasNativeMatrixArgument,
+  LINALG_NAMES,
+  mapLinalgResult,
+  NATIVE_CLASS_PATHS,
+  promoteMatrixResult,
+} from './mathjs-linalg/index.js';
 import * as mathFunctions from '@danielsimonjr/mathts-functions';
 import {
   createCompatArg,
@@ -138,6 +146,7 @@ import {
 import {
   bindCompatMatrixPromotion,
   inheritMatrixDatatype,
+  isCompatWrappedMatrix,
   promoteToCompatMatrix,
 } from './compat-matrix-model.js';
 import {
@@ -153,13 +162,7 @@ import {
 import { isComplex, isUnit } from '@danielsimonjr/mathts-core';
 import { createCompatSubsetG09, installG09BridgeMatrixSubsetPatch } from './mathjs-parity-g09.js';
 import { bindMathjsFactorySetSource } from './mathjs-parity-set.js';
-import { compatMathjsEigs } from './eigs-mathjs.js';
-import {
-  compatMathjsLyap,
-  compatMathjsSchur,
-  compatMathjsSolveODE,
-  compatMathjsSylvester,
-} from './mathjs-parity-g05.js';
+import { compatMathjsSolveODE } from './mathjs-parity-g05.js';
 import { createCompatGeometry } from './mathjs-geometry-parity.js';
 import {
   bindDefaultInstanceSource,
@@ -983,10 +986,13 @@ export function create(
     deepEqual: mathFunctions.deepEqual as UnitRelationalOps['deepEqual'],
     // #1550: the activated compare factory keeps a Fraction/BigNumber result.
     compare: mathFunctions.factory_compare as UnitRelationalOps['compare'],
-    larger: mathFunctions.larger as UnitRelationalOps['larger'],
-    smaller: mathFunctions.smaller as UnitRelationalOps['smaller'],
-    largerEq: mathFunctions.largerEq as UnitRelationalOps['largerEq'],
-    smallerEq: mathFunctions.smallerEq as UnitRelationalOps['smallerEq'],
+    // #1791: the relational factories apply the configured tolerances to two numbers, as
+    // mathjs does (`smallerEq(0.4000000000000001, 0.4)` is true); `max` and the `maxStep` test
+    // of `solveODE` rest on that.
+    larger: mathFunctions.factory_larger as UnitRelationalOps['larger'],
+    smaller: mathFunctions.factory_smaller as UnitRelationalOps['smaller'],
+    largerEq: mathFunctions.factory_largerEq as UnitRelationalOps['largerEq'],
+    smallerEq: mathFunctions.factory_smallerEq as UnitRelationalOps['smallerEq'],
   };
   const unitRelational = applyUnitRelationalParity(unitRelationalBase);
 
@@ -1288,14 +1294,8 @@ export function create(
     Infinity: shims.Infinity,
     NaN: shims.NaN,
 
-    // #1561 — mathjs 15.3.0 eigs (precision, vector scale, value order); native solver stays in functions.
-    eigs: compatMathjsEigs,
-
-    // #1553 / #1584 — mathjs 15.3.0 schur/sylvester/lyap/solveODE; the native
-    // Francis-QR schur and scipy-style solveODE stay in matrix/functions.
-    schur: bindShim(compatMathjsSchur),
-    sylvester: bindShim(compatMathjsSylvester),
-    lyap: bindShim(compatMathjsLyap),
+    // #1553 / #1584 — mathjs 15.3.0 solveODE; the scipy-style solveODE stays in functions.
+    // eigs, schur, sylvester and lyap come from the mathjs linear-algebra scope (#1791).
     solveODE: bindShim(compatMathjsSolveODE),
     // #1792 — mathjs 15.3.0 geometry (the native functions differ by design).
     distance: compatGeometry.distance,
@@ -1777,6 +1777,38 @@ export function create(
     usesOverlay
   );
   if (localUnits) flat.Unit = localUnits.Unit;
+  // #1791 / #1843: the mathjs 15.3.0 linear algebra (see mathjs-linalg/scope.ts). A call with
+  // a matrix of `@danielsimonjr/mathts-matrix` keeps the path it had: mathjs has no such
+  // class, and the instance answers it with the native class.
+  // The BigNumbers of a part become the BigNumbers of the instance; `map` of a matrix gives
+  // the class below the compat class, so the matrix is promoted again after it.
+  const finishLinalgPart = (part: unknown): unknown => {
+    const finished = compatDecimalResult(part, instanceBigNumberClass);
+    return finished === part ? part : promoteMatrixResult(finished);
+  };
+  for (const name of LINALG_NAMES) {
+    const fn = compatLinalg[name];
+    const nativeClassPath = (NATIVE_CLASS_PATHS[name] ?? flat[name]) as
+      ((...args: unknown[]) => unknown) | undefined;
+    const bound = function (this: unknown, ...args: unknown[]): unknown {
+      if (nativeClassPath && hasNativeMatrixArgument(args)) {
+        return nativeClassPath.apply(this, args);
+      }
+      for (let i = 0; i < args.length; i++) {
+        const arg = args[i];
+        // A matrix of the compat classes stays as it is (the conversion would rebuild it
+        // from its entries and drop its datatype); a foreign value becomes a compat one.
+        if (typeof arg === 'object' && arg !== null && !isCompatWrappedMatrix(arg)) {
+          args[i] = convertForeignScalar(arg);
+        }
+      }
+      const run = (): unknown => fn.apply(this, args);
+      const raw = usesOverlay() ? mathFunctions.runWithConfig(currentConfig, run) : run();
+      return typeof raw === 'object' && raw !== null ? mapLinalgResult(raw, finishLinalgPart) : raw;
+    };
+    copyFunctionSurface(fn, bound);
+    flat[name] = bound;
+  }
   // #1799: the functions that can reach a native ParseError, NumericError or
   // DomainError throw the mathjs error instead.
   const errorBoundaryNames = applyMathjsErrorBoundaries(flat);
@@ -1807,6 +1839,11 @@ export function create(
   for (const name of errorBoundaryNames) {
     if (!(TRANSFORM_KEYS as readonly string[]).includes(name)) {
       expressionConstants[name] ??= () => instance[name];
+    }
+  }
+  for (const name of LINALG_NAMES) {
+    if (!(TRANSFORM_KEYS as readonly string[]).includes(name)) {
+      expressionConstants[name] = () => instance[name];
     }
   }
   if (originalSurface.add === mathFunctions.add) expressionConstants.add = () => instance.add;
@@ -2107,13 +2144,41 @@ export { typed };
 export { Parser } from './named-instance-exports.js';
 
 export { compatReplacer as replacer, compatReviver as reviver } from './serialization.js';
-export { compatMathjsEigs as eigs };
+export { compatMathjsSolveODE as solveODE };
+
+// #1791 / #1843: the mathjs 15.3.0 linear algebra (see mathjs-linalg/scope.ts). The explicit
+// export shadows the star exports of the same names below.
 export {
-  compatMathjsLyap as lyap,
-  compatMathjsSchur as schur,
-  compatMathjsSolveODE as solveODE,
-  compatMathjsSylvester as sylvester,
-};
+  cross,
+  ctranspose,
+  det,
+  divide,
+  dot,
+  eigs,
+  expm,
+  inv,
+  kron,
+  lsolve,
+  lsolveAll,
+  lup,
+  lusolve,
+  lyap,
+  multiply,
+  norm,
+  pinv,
+  pow,
+  qr,
+  rotate,
+  rotationMatrix,
+  schur,
+  slu,
+  sqrtm,
+  sylvester,
+  trace,
+  transpose,
+  usolve,
+  usolveAll,
+} from './mathjs-linalg/named.js';
 
 export {
   namedDistance as distance,
@@ -2135,7 +2200,7 @@ export * from './error-boundary-exports.js';
 
 // G02 (#1550, #1583, #1588): the named mathjs-shaped adapters shadow the native
 // re-exports above (an explicit export wins over a star export).
-export { compatExpm as expm, compatMad as mad, compatArgDefault as arg };
+export { compatMad as mad, compatArgDefault as arg };
 
 // These four names are also star-exported by ./shims.js (the G03 sign-predicate
 // wrappers). The explicit re-export keeps the functions implementation winning,

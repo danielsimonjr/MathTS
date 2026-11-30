@@ -6,6 +6,11 @@
     "declaration": false,
     "declarationMap": false
   },
-  "include": ["src/index.ts", "types/**/*.d.ts", "tests/**/*.ts"],
+  "include": [
+    "src/index.ts",
+    "types/**/*.d.ts",
+    "tests/**/*.ts",
+    "../compat/src/mathjs-linalg/typed-function-upstream.d.ts"
+  ],
   "exclude": ["node_modules", "dist"]
 }

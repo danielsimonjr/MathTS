@@ -10,6 +10,7 @@
 import { describe, expect, it } from 'vitest';
 import { DenseMatrix } from '@danielsimonjr/mathts-matrix';
 import { create, all } from '../src/index.js';
+import * as mathjs from 'mathjs';
 
 type Fn = (...a: unknown[]) => unknown;
 const m = create(all) as unknown as Record<string, Fn>;
@@ -27,28 +28,38 @@ const I2 = [
 ];
 
 describe('#1278 compat pow of an empty matrix', () => {
-  it('T13 a native 0 x 0 matrix and the expression give a 0 x 0 matrix', () => {
+  it('T13 a native 0 x 0 matrix gives a 0 x 0 matrix', () => {
     // #1550: `identity(0)` throws the mathjs validation error now, so the
     // identity row of the old table is a throw on the compat surface too.
     expect(() => m.pow(m.identity(0), 2)).toThrow(
       'Parameters in function identity must be positive integers'
     );
-    for (const r of [m.pow(DenseMatrix.zeros(0, 0), 2), m.evaluate('zeros(0, 0)^2')]) {
-      expect(Array.isArray(r)).toBe(false);
-      expect(sz(r)).toEqual([0, 0]);
-    }
+    const r = m.pow(DenseMatrix.zeros(0, 0), 2);
+    expect(Array.isArray(r)).toBe(false);
+    expect(sz(r)).toEqual([0, 0]);
   });
 
-  it('T13 the other rows of the issue table', () => {
-    expect(m.pow([], 2)).toEqual([]);
-    expect(m.pow([], 0)).toEqual([]);
-    const dense = m.pow(m.matrix([]), 2) as BridgeMatrix;
-    expect(Array.isArray(dense)).toBe(false);
-    expect(dense.size()).toEqual([0, 0]);
-    const sparse = m.pow(m.sparse([]), 2) as BridgeMatrix;
-    expect(Array.isArray(sparse)).toBe(false);
-    expect(sparse.storage()).toBe('sparse');
-    expect(sparse.size()).toEqual([0, 0]);
+  it('T13 the other rows of the issue table throw the mathjs error (#1791)', () => {
+    // mathjs 15.3.0 sizes `[]`, `matrix([])`, `sparse([])` and `zeros(0, 0)` as [0] (one
+    // dimension), so `pow` rejects them; the expected outcome is the oracle's.
+    const oracle = mathjs as unknown as Record<string, Fn>;
+    const calls: ((lib: Record<string, Fn>) => unknown)[] = [
+      (lib) => lib.pow([], 2),
+      (lib) => lib.pow([], 0),
+      (lib) => lib.pow(lib.matrix([]), 2),
+      (lib) => lib.pow(lib.sparse([]), 2),
+      (lib) => lib.evaluate('zeros(0, 0)^2'),
+    ];
+    for (const call of calls) {
+      let message = '';
+      try {
+        call(oracle);
+      } catch (error) {
+        message = (error as Error).message;
+      }
+      expect(message).toBe('For A^b, A must be 2 dimensional (A has 1 dimensions)');
+      expect(() => call(m)).toThrow(message);
+    }
   });
 });
 

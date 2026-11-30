@@ -26,6 +26,7 @@ import {
   type TypedBuilder,
 } from './scope.js';
 import { replacer } from '../utils/json-replacer.js';
+import type { ConfigOptions } from '../core/config.js';
 import { DimensionError } from '../error/DimensionError.js';
 import { format as formatNumber } from '../utils/number.js';
 import { createMap as createScopeMap } from '../utils/map.js';
@@ -4121,6 +4122,27 @@ export const factory_compatBridge = {
     return createParse({ ..._parseScope, numeric: parseNumeric, mathWithTransform, compatSyntax });
   },
   constructors: compatConstructors,
+  /**
+   * The config object that the factories of this package close over: every read goes to the
+   * active `runWithConfig` overlay, or to the process config when none is active. The
+   * compatibility package instantiates its own factories against it, so that they follow the
+   * config of the instance that calls them.
+   */
+  liveConfig: factoryScope.config as ConfigOptions,
+  /**
+   * The CSparse symbolic analysis and numeric LU factories. `slu` of the compatibility package
+   * builds them against its own scalar functions; they are not factories of a mathjs bundle.
+   */
+  sparseFactories: {
+    createCsSqr: createCsSqr as FactoryFunction<
+      Record<string, unknown>,
+      (...args: unknown[]) => unknown
+    >,
+    createCsLu: createCsLu as FactoryFunction<
+      Record<string, unknown>,
+      (...args: unknown[]) => unknown
+    >,
+  },
   checks,
   factory,
   attachEmitter,

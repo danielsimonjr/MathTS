@@ -51,6 +51,7 @@
     "@types/node": "^26.4.0",
     "mathjs": "15.3.0",
     "tsdown": "^0.23.0",
+    "typed-function-upstream": "npm:typed-function@4.2.1",
     "typescript": "^7.0.2",
     "vitest": "^5.0.0"
   },
