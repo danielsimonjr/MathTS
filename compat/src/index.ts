@@ -101,12 +101,18 @@ import { bindInstanceSerialization } from './serialization.js';
 import { wrapCompatUnitSources } from './mathjs-unit.js';
 import { patchCompatUnitDenormalize } from './patch-unit-denormalize.js';
 import { createG07LogicalParity } from './g07-logical-parity.js';
-import { createCompatBernoulli, createCompatPinv } from './mathjs-parity-g06.js';
+import { createCompatBernoulli } from './mathjs-parity-g06.js';
+import {
+  compatLinalg,
+  isNativeMatrix,
+  LINALG_NAMES,
+  mapLinalgResult,
+  promoteMatrixResult,
+} from './mathjs-linalg/index.js';
 import * as mathFunctions from '@danielsimonjr/mathts-functions';
 import {
   createCompatArg,
   createCompatErfExpression,
-  createCompatExpm,
   createCompatGammaBigNumberGuard,
   createForeignScalarConverter,
   keepSurface,
@@ -121,6 +127,7 @@ import {
 import {
   bindCompatMatrixPromotion,
   inheritMatrixDatatype,
+  isCompatWrappedMatrix,
   adoptCompatMatrix,
   promoteToCompatMatrix,
 } from './compat-matrix-model.js';
@@ -132,15 +139,9 @@ import {
 import { isComplex, isUnit } from '@danielsimonjr/mathts-core';
 import { createCompatSubsetG09, installG09BridgeMatrixSubsetPatch } from './mathjs-parity-g09.js';
 import { bindMathjsFactorySetSource } from './mathjs-parity-set.js';
-import { compatMathjsEigs } from './eigs-mathjs.js';
 import { createSymbolicAlgebra, registerNodesOnlySimplifyConstant } from './symbolic-algebra.js';
 import { patchParsedTreeForMathjsCompat } from './totex-parity.js';
-import {
-  compatMathjsLyap,
-  compatMathjsSchur,
-  compatMathjsSolveODE,
-  compatMathjsSylvester,
-} from './mathjs-parity-g05.js';
+import { compatMathjsSolveODE } from './mathjs-parity-g05.js';
 import { createCompatGeometry } from './mathjs-geometry-parity.js';
 import {
   bindDefaultInstanceSource,
@@ -426,12 +427,6 @@ const compatArgDefault = createCompatArg(
   withBigNumberPrecision,
   () => Math.PI
 );
-const compatExpm = withMathjsErrors(
-  createCompatExpm(
-    mathFunctions.expm as (...args: unknown[]) => unknown,
-    mathFunctions.matrix as (...args: unknown[]) => unknown
-  )
-);
 /** Per-instance forwarder (unique identity, no config wrapper overhead). */
 function bindShim<T extends (...args: unknown[]) => unknown>(
   fn: T,
@@ -704,8 +699,8 @@ export function create(
     () => currentConfig.legacySubset === true
   );
 
-  // G06 (#1554): pinv and bernoulli keep BigNumber / Fraction / Complex inputs;
-  // compare rejects a Complex operand the mathjs way. All compat-only adapters.
+  // G06 (#1554): bernoulli keeps BigNumber / Fraction inputs; compare rejects a Complex
+  // operand the mathjs way. All compat-only adapters.
   // mathjs 15.3.0 `to` broadcasts over Array and Matrix; the functions `to` is scalar-only.
   const compatTo = mathFunctions.factory_compatBridge.compatFactoryExports().createTo({
     typed: mathFunctions.factory_compatBridge.createCompatTyped(),
@@ -713,22 +708,6 @@ export function create(
       ReturnType<typeof mathFunctions.factory_compatBridge.compatFactoryExports>['createTo']
     >[0]['matrix'],
   }) as (...args: unknown[]) => unknown;
-  const compatPinv = createCompatPinv(mathFunctions.pinv as (...args: unknown[]) => unknown, {
-    convert: convertForeignScalar,
-    // The mathjs pinv takes divide, multiply and add of its instance (#1853).
-    divide: (...args: unknown[]) => (instance.divide as (...a: unknown[]) => unknown)(...args),
-    equal: mathFunctions.equal as (...args: unknown[]) => unknown,
-    inv: mathFunctions.inv as (...args: unknown[]) => unknown,
-    deepEqual: mathFunctions.deepEqual as (...args: unknown[]) => unknown,
-    dotDivide: mathFunctions.dotDivide as (...args: unknown[]) => unknown,
-    dot: mathFunctions.dot as (...args: unknown[]) => unknown,
-    ctranspose: mathFunctions.ctranspose as (...args: unknown[]) => unknown,
-    multiply: (...args: unknown[]) => (instance.multiply as (...a: unknown[]) => unknown)(...args),
-    add: (...args: unknown[]) => (instance.add as (...a: unknown[]) => unknown)(...args),
-    matrix: shims.matrix as (data: unknown, storage?: 'dense' | 'sparse') => unknown,
-    complex: shims.complex as (re: number, im: number) => unknown,
-    isMatrix: shims.isMatrix as (x: unknown) => boolean,
-  });
   const compatBernoulli = createCompatBernoulli(
     mathFunctions.bernoulli as (...args: unknown[]) => unknown,
     {
@@ -1005,14 +984,8 @@ export function create(
     Infinity: shims.Infinity,
     NaN: shims.NaN,
 
-    // #1561 — mathjs 15.3.0 eigs (precision, vector scale, value order); native solver stays in functions.
-    eigs: compatMathjsEigs,
-
-    // #1553 / #1584 — mathjs 15.3.0 schur/sylvester/lyap/solveODE; the native
-    // Francis-QR schur and scipy-style solveODE stay in matrix/functions.
-    schur: bindShim(compatMathjsSchur),
-    sylvester: bindShim(compatMathjsSylvester),
-    lyap: bindShim(compatMathjsLyap),
+    // #1553 / #1584 — mathjs 15.3.0 solveODE; the scipy-style solveODE stays in functions.
+    // eigs, schur, sylvester and lyap come from the mathjs linear-algebra scope (#1791).
     solveODE: bindShim(compatMathjsSolveODE),
     // #1792 — mathjs 15.3.0 geometry (the native functions differ by design).
     distance: compatGeometry.distance,
@@ -1165,8 +1138,6 @@ export function create(
     size: withFixedArity('size', 1, mathFunctions.size),
     inv: withFixedArity('inv', 1, mathFunctions.inv),
     // #1583 / #1588: the mathjs-shaped mad and the Matrix-returning expm.
-    expm: compatExpm,
-    pinv: compatPinv,
     format: (() => {
       const formatImpl = namedFormat as (...args: unknown[]) => string;
       const formatFn = (...args: unknown[]): string => {
@@ -1467,6 +1438,42 @@ export function create(
     usesOverlay
   );
   flat.Unit = localUnits.Unit;
+  // #1791 / #1843: the mathjs 15.3.0 linear algebra (see mathjs-linalg/scope.ts).
+  // The BigNumbers of a part become the BigNumbers of the instance; `map` of a matrix gives
+  // the class below the compat class, so the matrix is promoted again after it.
+  const finishLinalgPart = (part: unknown): unknown => {
+    const finished = compatDecimalResult(part, instanceBigNumberClass);
+    return finished === part ? part : promoteMatrixResult(finished);
+  };
+  for (const name of LINALG_NAMES) {
+    const fn = compatLinalg[name];
+    const bound = function (this: unknown, ...args: unknown[]): unknown {
+      for (let i = 0; i < args.length; i++) {
+        const arg = args[i];
+        // A matrix of the compat classes stays as it is (the conversion would rebuild it from
+        // its entries and drop its datatype), and the scope function converts a matrix of
+        // `@danielsimonjr/mathts-matrix` to the compat matrix of the same data and storage
+        // (#1853); a foreign value becomes a compat one.
+        if (typeof arg !== 'object' || arg === null) continue;
+        if (isCompatWrappedMatrix(arg) || isNativeMatrix(arg)) continue;
+        args[i] = convertForeignScalar(arg);
+      }
+      // The scope function applies the config of the instance: inside it, a BigNumber of the
+      // instance class keeps the guard digits of the computation (#1787).
+      const run = (): unknown => {
+        instanceConfigScope.enter();
+        try {
+          return fn.apply(this, args);
+        } finally {
+          instanceConfigScope.exit();
+        }
+      };
+      const raw = usesOverlay() ? mathFunctions.runWithConfig(currentConfig, run) : run();
+      return typeof raw === 'object' && raw !== null ? mapLinalgResult(raw, finishLinalgPart) : raw;
+    };
+    copyFunctionSurface(fn, bound);
+    flat[name] = bound;
+  }
   // #1799: the functions that can reach a native ParseError, NumericError or
   // DomainError throw the mathjs error instead.
   const errorBoundaryNames = applyMathjsErrorBoundaries(flat);
@@ -1505,6 +1512,11 @@ export function create(
   for (const name of errorBoundaryNames) {
     if (!(TRANSFORM_KEYS as readonly string[]).includes(name)) {
       expressionConstants[name] ??= () => instance[name];
+    }
+  }
+  for (const name of LINALG_NAMES) {
+    if (!(TRANSFORM_KEYS as readonly string[]).includes(name)) {
+      expressionConstants[name] = () => instance[name];
     }
   }
   if (originalSurface.fraction === mathFunctions.fraction) {
@@ -1550,7 +1562,10 @@ export function create(
 
   // #1787: the arithmetic and bitwise functions come from the mathjs factories, built for
   // this instance on the first read of one of them.
-  const dispatchNames: ReadonlySet<string> = new Set(MATHJS_DISPATCH_NAMES);
+  // `multiply`, `divide`, `pow` and `norm` are functions of the linear-algebra scope (#1791).
+  const dispatchNames: ReadonlySet<string> = new Set(
+    MATHJS_DISPATCH_NAMES.filter((name) => !(LINALG_NAMES as readonly string[]).includes(name))
+  );
   let dispatchBundle: Record<string, unknown> | undefined;
   // #1787: the mathjs signature table of a function orders the `expected:` list of its
   // dispatch errors; the bundle is built on the first error that needs it.
@@ -1826,13 +1841,37 @@ export { typed };
 export { Parser } from './named-instance-exports.js';
 
 export { compatReplacer as replacer, compatReviver as reviver } from './serialization.js';
-export { compatMathjsEigs as eigs };
+export { compatMathjsSolveODE as solveODE };
+
+// #1791 / #1843: the mathjs 15.3.0 linear algebra (see mathjs-linalg/scope.ts). The explicit
+// export shadows the star exports of the same names below.
 export {
-  compatMathjsLyap as lyap,
-  compatMathjsSchur as schur,
-  compatMathjsSolveODE as solveODE,
-  compatMathjsSylvester as sylvester,
-};
+  cross,
+  ctranspose,
+  det,
+  dot,
+  eigs,
+  expm,
+  inv,
+  kron,
+  lsolve,
+  lsolveAll,
+  lup,
+  lusolve,
+  lyap,
+  pinv,
+  qr,
+  rotate,
+  rotationMatrix,
+  schur,
+  slu,
+  sqrtm,
+  sylvester,
+  trace,
+  transpose,
+  usolve,
+  usolveAll,
+} from './mathjs-linalg/named.js';
 
 export {
   namedDistance as distance,
@@ -1857,7 +1896,7 @@ export * from './symbolic-algebra-exports.js';
 
 // G02 (#1550, #1583, #1588): the named mathjs-shaped adapters shadow the native
 // re-exports above (an explicit export wins over a star export).
-export { compatExpm as expm, compatArgDefault as arg };
+export { compatArgDefault as arg };
 
 // These four names are also star-exported by ./shims.js (the G03 sign-predicate
 // wrappers). The explicit re-export keeps the functions implementation winning,

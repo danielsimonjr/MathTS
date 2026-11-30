@@ -572,7 +572,14 @@ export function patchCompatDenseMatrixPrototype(Native: MatrixCtor): object {
     skipZeros?: unknown,
     isUnary?: unknown
   ) {
-    return boundMap.call(this, callback, skipZeros, isUnary);
+    const result = boundMap.call(this, callback, skipZeros, isUnary);
+    // mathjs 15.3.0 `DenseMatrix.map` gives the result the datatype of the matrix
+    // (`me.create(undefined, me._datatype)`), whatever the callback returns (#1791).
+    const datatype = (this as { _datatype?: unknown })._datatype;
+    if (datatype !== undefined && result !== this) {
+      (result as { _datatype?: unknown })._datatype = datatype;
+    }
+    return result;
   });
 
   const boundForEach = nativeProto.forEach as (

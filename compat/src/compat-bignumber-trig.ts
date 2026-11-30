@@ -224,3 +224,26 @@ export function createCompatBigNumberTrigWrap(
     return wrapped;
   };
 }
+
+/**
+ * `x.pow(y)` of decimal.js for two BigNumbers, as mathjs 15.3.0 `pow` computes it: at the
+ * precision of the class of `x`, with a result of that class. The native BigNumber differs
+ * at the special values (`NaN^0` is `1`, `(-Infinity)^0.5` is `Infinity` in decimal.js).
+ *
+ * @param x - The base.
+ * @param y - The exponent.
+ * @param config - The active config slice (its `precision` applies to a classless operand).
+ * @returns The power, a BigNumber of the class of `x`.
+ */
+export function compatDecimalPow(
+  x: { toString(): string },
+  y: { toString(): string },
+  config: ConfigSlice
+): unknown {
+  const fallback = config.precision ?? 64;
+  const precision = precisionOfOperand(x, fallback);
+  const Operand = decimalClassAt(precision);
+  const result = new Operand(x.toString()).pow(new Operand(y.toString()));
+  const resultCtor = ctorOfOperand(x, CompatBigNumber);
+  return runWithConfig({ ...config, precision }, () => new resultCtor(result.toString()));
+}

@@ -1,10 +1,17 @@
-import { describe, it, expect } from 'vitest';
+import { afterAll, beforeAll, describe, it, expect } from 'vitest';
+import * as mathjs from 'mathjs';
 import { create, all } from '../src/index.js';
 
 /**
- * Dogfood #1179: `eigs` of a Matrix runs the native solver. The compat instance delegates to the
- * functions `eigs`, so `math.eigs(math.matrix(A))` converges for a matrix with a complex pair
- * (it threw "failed to converge" for the matrix below) and returns Matrix values and vectors.
+ * Dogfood #1179: `eigs` of a Matrix. Since #1791 the compat `eigs` is the mathjs 15.3.0
+ * function (the native solver stays in `@danielsimonjr/mathts-functions`), so the expected
+ * outcome of each call is the oracle's: mathjs 15.3.0 does not converge on the matrix with a
+ * complex pair below, and throws with the eigenvalues it found; the 3x3 triage matrix has the
+ * mathjs values and vectors, to the bit.
+ *
+ * mathjs starts the inverse iteration of an eigenvector from `Math.random()`, so the sign of
+ * a vector varies from call to call in mathjs itself; both libraries draw from one seeded
+ * generator, reset before every call.
  */
 const A = [
   [1.552, -1.952, 1.325, 4.959],
@@ -12,79 +19,59 @@ const A = [
   [2.073, 3.275, 2.394, -1.623],
   [2.939, -3.078, 0.799, -2.662],
 ];
+const T = [
+  [-2.28, -4.27, -4.75],
+  [-2.03, 3.95, -0.25],
+  [-3, -0.76, 1.39],
+];
 
-type Ri = { re: number; im: number };
-const toRi = (x: unknown): Ri => {
-  if (typeof x === 'number') return { re: x, im: 0 };
-  const o = x as { re: number; im: number };
-  return { re: o.re, im: o.im };
-};
+interface Surface {
+  eigs(m: unknown): unknown;
+  matrix(a: unknown): unknown;
+  evaluate(e: string, scope?: Record<string, unknown>): unknown;
+}
+
+let randomState = 1;
+const nativeRandom = Math.random;
+beforeAll(() => {
+  Math.random = () => {
+    randomState = (randomState * 1103515245 + 12345) % 2147483648;
+    return randomState / 2147483648;
+  };
+});
+afterAll(() => {
+  Math.random = nativeRandom;
+});
+
+/** The result as JSON, or the error with its class, message and own data. */
+function outcome(run: () => unknown): string {
+  randomState = 1;
+  try {
+    return `ok ${JSON.stringify(run())}`;
+  } catch (error) {
+    const e = error as Error;
+    return `throw ${e.constructor.name}|${e.message}|${JSON.stringify(Object.keys(e))}`;
+  }
+}
 
 describe('compat eigs of a Matrix (#1179)', () => {
-  const math = create(all) as unknown as {
-    eigs(m: unknown): {
-      values: { toArray(): unknown[] };
-      eigenvectors: Array<{ value: unknown; vector: { toArray(): unknown[] } }>;
-    };
-    matrix(a: unknown): unknown;
-    evaluate(e: string, scope?: Record<string, unknown>): unknown;
-  };
+  // The one cast of this file: compat and mathjs are read through the same loose surface.
+  const math = create(all) as unknown as Surface;
+  const oracle = mathjs.create(mathjs.all) as unknown as Surface;
+  const calls: [string, (lib: Surface) => unknown][] = [
+    ['the matrix with a complex pair', (lib) => lib.eigs(lib.matrix(A))],
+    ['the 3x3 triage matrix', (lib) => lib.eigs(lib.matrix(T))],
+    ['evaluate("eigs(A)")', (lib) => lib.evaluate('eigs(A)', { A: lib.matrix(A) })],
+  ];
 
-  it('converges for the matrix with a complex pair and gives small residuals', () => {
-    const r = math.eigs(math.matrix(A));
-    expect(r.values.toArray()).toHaveLength(4);
-    expect(r.eigenvectors).toHaveLength(4);
-    for (const { value, vector } of r.eigenvectors) {
-      const l = toRi(value);
-      const v = vector.toArray().map(toRi);
-      let worst = 0;
-      for (let i = 0; i < 4; i++) {
-        let re = 0;
-        let im = 0;
-        for (let j = 0; j < 4; j++) {
-          re += A[i][j] * v[j].re;
-          im += A[i][j] * v[j].im;
-        }
-        re -= l.re * v[i].re - l.im * v[i].im;
-        im -= l.re * v[i].im + l.im * v[i].re;
-        worst = Math.max(worst, Math.hypot(re, im));
-      }
-      expect(worst).toBeLessThan(1e-12);
-    }
+  it.each(calls)('%s gives what mathjs 15.3.0 gives', (_label, call) => {
+    const expected = outcome(() => call(oracle));
+    expect(outcome(() => call(math))).toBe(expected);
   });
 
-  it('the 3x3 triage matrix has eigenvector residuals below 1e-13 (5.3e-7 before the fix)', () => {
-    const T = [
-      [-2.28, -4.27, -4.75],
-      [-2.03, 3.95, -0.25],
-      [-3, -0.76, 1.39],
-    ];
-    const r = math.eigs(math.matrix(T));
-    expect(r.eigenvectors).toHaveLength(3);
-    for (const { value, vector } of r.eigenvectors) {
-      const l = toRi(value);
-      const v = vector.toArray().map(toRi);
-      let worst = 0;
-      for (let i = 0; i < 3; i++) {
-        let re = 0;
-        let im = 0;
-        for (let j = 0; j < 3; j++) {
-          re += T[i][j] * v[j].re;
-          im += T[i][j] * v[j].im;
-        }
-        re -= l.re * v[i].re - l.im * v[i].im;
-        im -= l.re * v[i].im + l.im * v[i].re;
-        worst = Math.max(worst, Math.hypot(re, im));
-      }
-      expect(worst).toBeLessThan(1e-13);
-    }
-  });
-
-  it('evaluate("eigs(A)") reaches the same solver', () => {
-    const r = math.evaluate('eigs(A)', { A: math.matrix(A) }) as {
-      values: { toArray(): unknown[] };
-    };
-    const values = r.values.toArray().map(toRi);
-    expect(values.some((v) => Math.abs(v.im - 5.0001436666267844) < 1e-12)).toBe(true);
+  it('mathjs does not converge on the matrix with a complex pair', () => {
+    expect(() => math.eigs(math.matrix(A))).toThrow(
+      'The eigenvalues failed to converge. Only found these eigenvalues: 4.549990885267571'
+    );
   });
 });
