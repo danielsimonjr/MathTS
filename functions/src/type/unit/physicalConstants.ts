@@ -390,34 +390,49 @@ function unitFactory(
 }
 
 /**
- * Helper function to create a factory function which creates a numeric constant,
- * either a number or BigNumber depending on the configuration
- * @param name - The name of the constant
- * @param value - The numeric value of the constant
- * @returns A factory function that creates the numeric constant
+ * The CODATA 2022 absolute uncertainty of a native physical constant, or `undefined` for a
+ * name that has none (`efimovFactor`, which is not a CODATA entry, or an unknown name).
+ * Exact constants of the 2019 SI (`speedOfLight`, `planckConstant`, `elementaryCharge`,
+ * `boltzmann`, `avogadro`, and the constants derived only from them) give `0`.
+ *
+ * The Unit constants also carry it as `.uncertainty` / `.unc`. The dimensionless constants
+ * (`fineStructure`, `sackurTetrode`, `weakMixingAngle`) are plain numbers, as in mathjs, so
+ * that they work everywhere a number does; this accessor is where their uncertainty lives.
+ *
+ * @param name - The export name of the constant, e.g. `'fineStructure'`
+ * @returns The absolute uncertainty, in the unit the constant is written in
+ * @example
+ * codataUncertainty('fineStructure'); // 1.1e-12
+ * codataUncertainty('speedOfLight');  // 0 (exact)
  */
-/** Dimensionless CODATA value that still participates in arithmetic via valueOf. */
-class CodataScalar {
-  readonly unc: number;
-  readonly uncertainty: number;
-  constructor(
-    private readonly magnitude: number,
-    unc: number
-  ) {
-    this.unc = unc;
-    this.uncertainty = unc;
-  }
-  valueOf(): number {
-    return this.magnitude;
-  }
-  toJSON(): number {
-    return this.magnitude;
-  }
-  [Symbol.toPrimitive](hint: string): number | string {
-    return hint === 'string' ? String(this.magnitude) : this.magnitude;
-  }
+export function codataUncertainty(name: string): number | undefined {
+  return Object.hasOwn(CODATA_2022_UNCERTAINTY, name)
+    ? parseFloat(CODATA_2022_UNCERTAINTY[name])
+    : undefined;
 }
 
+/** Attach the uncertainty to a BigNumber constant without changing its enumerable shape. */
+function attachScalarUncertainty(value: Decimal, unc: number): Decimal {
+  Object.defineProperty(value, 'unc', { value: unc, enumerable: false, configurable: true });
+  Object.defineProperty(value, 'uncertainty', {
+    value: unc,
+    enumerable: false,
+    configurable: true,
+  });
+  return value;
+}
+
+/**
+ * Helper function to create a factory function which creates a numeric constant,
+ * either a number or BigNumber depending on the configuration.
+ *
+ * A number stays a primitive number (a number cannot carry a property; its uncertainty is
+ * on {@link codataUncertainty}). A BigNumber carries a non-enumerable `.uncertainty`.
+ * @param name - The name of the constant
+ * @param value - The numeric value of the constant
+ * @param includeUncertainty - Attach the MathTS CODATA uncertainty to a BigNumber value
+ * @returns A factory function that creates the numeric constant
+ */
 function numberFactory(name: string, value: number, includeUncertainty = true) {
   const dependencies = ['config', 'BigNumber'];
 
@@ -425,17 +440,11 @@ function numberFactory(name: string, value: number, includeUncertainty = true) {
     name,
     dependencies,
     ({ config, BigNumber }: NumberFactoryDependencies): number | Decimal => {
-      const numeric = config.number === 'BigNumber' ? new BigNumber(value) : value;
-      const uncText = includeUncertainty ? CODATA_2022_UNCERTAINTY[name] : undefined;
-      if (uncText === undefined) return numeric;
-      const unc = parseFloat(uncText);
-      if (typeof numeric === 'number') {
-        // Published type stays `number` (valueOf). `.unc` is the CODATA uncertainty.
-        return new CodataScalar(numeric, unc) as unknown as number;
-      }
-      Object.defineProperty(numeric, 'unc', { value: unc, enumerable: true });
-      Object.defineProperty(numeric, 'uncertainty', { value: unc, enumerable: true });
-      return numeric;
+      if (config.number !== 'BigNumber') return value;
+      // From the decimal text of the double, which is the published value (no binary tail).
+      const big = new BigNumber(String(value));
+      const unc = includeUncertainty ? codataUncertainty(name) : undefined;
+      return unc === undefined ? big : attachScalarUncertainty(big, unc);
     }
   );
 }
@@ -786,3 +795,115 @@ export const compatCreateWienDisplacement = /* #__PURE__ */ unitFactory(
   undefined,
   false
 );
+
+/**
+ * The native (CODATA 2022) constant factories, by export name. The expression scope uses it
+ * to build each constant under the live `number` config (see {@link bindLivePhysicalConstants}).
+ */
+const NATIVE_PHYSICAL_CONSTANT_FACTORIES: Readonly<
+  Record<string, (scope: Record<string, unknown>) => UnitInstance | number | Decimal>
+> = {
+  speedOfLight: createSpeedOfLight,
+  gravitationConstant: createGravitationConstant,
+  planckConstant: createPlanckConstant,
+  reducedPlanckConstant: createReducedPlanckConstant,
+  magneticConstant: createMagneticConstant,
+  electricConstant: createElectricConstant,
+  vacuumImpedance: createVacuumImpedance,
+  coulomb: createCoulomb,
+  coulombConstant: createCoulombConstant,
+  elementaryCharge: createElementaryCharge,
+  bohrMagneton: createBohrMagneton,
+  conductanceQuantum: createConductanceQuantum,
+  inverseConductanceQuantum: createInverseConductanceQuantum,
+  magneticFluxQuantum: createMagneticFluxQuantum,
+  nuclearMagneton: createNuclearMagneton,
+  klitzing: createKlitzing,
+  josephson: createJosephson,
+  bohrRadius: createBohrRadius,
+  classicalElectronRadius: createClassicalElectronRadius,
+  electronMass: createElectronMass,
+  fermiCoupling: createFermiCoupling,
+  fineStructure: createFineStructure,
+  hartreeEnergy: createHartreeEnergy,
+  protonMass: createProtonMass,
+  deuteronMass: createDeuteronMass,
+  neutronMass: createNeutronMass,
+  quantumOfCirculation: createQuantumOfCirculation,
+  rydberg: createRydberg,
+  thomsonCrossSection: createThomsonCrossSection,
+  weakMixingAngle: createWeakMixingAngle,
+  efimovFactor: createEfimovFactor,
+  atomicMass: createAtomicMass,
+  avogadro: createAvogadro,
+  boltzmann: createBoltzmann,
+  faraday: createFaraday,
+  firstRadiation: createFirstRadiation,
+  spectralRadiance: createSpectralRadiance,
+  loschmidt: createLoschmidt,
+  gasConstant: createGasConstant,
+  molarPlanckConstant: createMolarPlanckConstant,
+  molarVolume: createMolarVolume,
+  sackurTetrode: createSackurTetrode,
+  secondRadiation: createSecondRadiation,
+  stefanBoltzmann: createStefanBoltzmann,
+  wienDisplacement: createWienDisplacement,
+  molarMass: createMolarMass,
+  molarMassC12: createMolarMassC12,
+  gravity: createGravity,
+  planckLength: createPlanckLength,
+  planckMass: createPlanckMass,
+  planckTime: createPlanckTime,
+  planckCharge: createPlanckCharge,
+  planckTemperature: createPlanckTemperature,
+};
+
+/** The BigNumber-config form of each constant, built once from its decimal string. */
+const bigNumberConstants = new Map<string, unknown>();
+
+function bigNumberConstant(name: string, deps: UnitFactoryDependencies): unknown {
+  let value = bigNumberConstants.get(name);
+  if (value === undefined) {
+    const create = NATIVE_PHYSICAL_CONSTANT_FACTORIES[name];
+    value = create({
+      config: { ...deps.config, number: 'BigNumber' },
+      Unit: deps.Unit,
+      BigNumber: deps.BigNumber,
+    });
+    bigNumberConstants.set(name, value);
+  }
+  return value;
+}
+
+/**
+ * Bind the physical constants of an expression scope to the live config: under
+ * `number: 'BigNumber'` a name resolves to the constant built from its decimal string (a
+ * BigNumber, or a Unit with a BigNumber value), as on a mathjs BigNumber instance; otherwise
+ * to the value in `plain` (the package's named export). Binding the load-time number form
+ * alone made 19 constants unusable there: `reducedPlanckConstant * 2` threw "Cannot
+ * implicitly convert a number with >15 significant digits".
+ *
+ * A name that `scope` does not have, or that `imported` overrides, is left as it is.
+ * @param scope - The expression namespace to bind in
+ * @param imported - Names an instance imported; they keep their own value
+ * @param plain - The number-config value of each constant
+ * @param deps - The live (overlay-aware) config and the `Unit` / `BigNumber` classes
+ * @internal
+ */
+export function bindLivePhysicalConstants(
+  scope: Record<string, unknown>,
+  imported: Record<string, unknown>,
+  plain: Record<string, unknown>,
+  deps: UnitFactoryDependencies
+): void {
+  for (const name of Object.keys(NATIVE_PHYSICAL_CONSTANT_FACTORIES)) {
+    if (!Object.hasOwn(scope, name) || Object.hasOwn(imported, name)) continue;
+    if (!Object.hasOwn(plain, name)) continue;
+    const value = plain[name];
+    Object.defineProperty(scope, name, {
+      configurable: true,
+      enumerable: true,
+      get: () => (deps.config.number === 'BigNumber' ? bigNumberConstant(name, deps) : value),
+    });
+  }
+}

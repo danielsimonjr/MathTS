@@ -24,6 +24,7 @@ import {
   rydberg,
 } from '../src/factories/index.js';
 import { evaluate, physicsScope } from '../src/factories/evaluate.js';
+import { codataUncertainty } from '../src/index.js';
 
 describe('G23 dogfood (#811 Unit.parse DoS)', () => {
   it('rejects over-long unit strings without superlinear factor search', () => {
@@ -132,8 +133,9 @@ describe('G23 dogfood (#827 CODATA uncertainties)', () => {
     expect(planckConstant.unc).toBe(0);
     expect(elementaryCharge.unc).toBe(0);
     expect(rydberg.unc).toBe(1.2e-5);
-    const alpha = fineStructure as unknown as { unc: number };
-    expect(Number(fineStructure)).toBeCloseTo(7.2973525643e-3, 16);
-    expect(alpha.unc).toBe(1.1e-12);
+    // #1860: fineStructure is a plain number (as in mathjs) so that arithmetic and
+    // expressions accept it; its uncertainty is on codataUncertainty, not on `.unc`.
+    expect(fineStructure).toBeCloseTo(7.2973525643e-3, 16);
+    expect(codataUncertainty('fineStructure')).toBe(1.1e-12);
   });
 });

@@ -62,6 +62,17 @@ Unit-valued constants are `Unit` instances (use `.toNumeric(targetUnit?)` to rea
 a number); dimensionless constants (`fineStructure`, `weakMixingAngle`,
 `efimovFactor`, `sackurTetrode`) are plain numbers.
 
+The values are CODATA 2022 (`scipy.constants`, pinned by
+`functions/tests/physical-constants-codata2022.test.ts`). The CODATA absolute
+uncertainty of a constant is `codataUncertainty(name)`; it is `0` for the
+exact constants of the 2019 SI and `undefined` for `efimovFactor`. A Unit
+constant also carries it as `.uncertainty` (alias `.unc`).
+
+In an expression, a constant follows the live `number` config: under
+`runWithConfig({ number: 'BigNumber' }, ...)`, `evaluate('fineStructure')` is
+a BigNumber and `evaluate('reducedPlanckConstant')` is a Unit with a BigNumber
+value, both built from the decimal value rather than from the double.
+
 ```typescript
 import { speedOfLight, planckConstant, avogadro } from '@danielsimonjr/mathts-functions';
 

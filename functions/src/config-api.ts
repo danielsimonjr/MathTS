@@ -16,6 +16,7 @@ import { BigNumber, isDeterministic, setDeterministic } from '@danielsimonjr/mat
 import { DEFAULT_CONFIG, type ConfigOptions } from './core/config.js';
 import { translateDeprecatedEpsilon } from './core/function/config.js';
 import { pushConfigOverlay, popConfigOverlay } from './factories/scope.js';
+import { enterSeedFrame, exitSeedFrame, reseedProcessRng } from './probability/util/live-rng.js';
 
 /**
  * Run `fn` while factories see `overlay` merged on the config proxy stack.
@@ -24,6 +25,10 @@ import { pushConfigOverlay, popConfigOverlay } from './factories/scope.js';
  * `runWithConfig({ number: 'Fraction' }, …)` still uses the default `matrix`).
  * Nested calls **replace** the overlay (they do not stack-merge with the parent);
  * the stack is restored in `finally`, including when `fn` throws.
+ *
+ * An overlay that sets `randomSeed` gives `random`, `randomInt` and `pickRandom` their own
+ * generator for that seed, new on every entry, so the same seed gives the same draws each
+ * time and the process-wide sequence does not move; `randomSeed: null` draws unseeded.
  *
  * Overlays are **synchronous only**. `runWithConfig` pops before the return
  * value is used: if `fn` returns a Promise, any config read in a `.then` /
@@ -48,9 +53,11 @@ export function runWithConfig<T>(overlay: Partial<ConfigOptions>, fn: () => T): 
   const previous = precision === undefined ? undefined : BigNumber.precision;
   if (precision !== undefined && precision !== previous) BigNumber.config({ precision });
   pushConfigOverlay(overlay as ConfigOptions);
+  enterSeedFrame(overlay);
   try {
     return fn();
   } finally {
+    exitSeedFrame();
     popConfigOverlay();
     if (previous !== undefined && precision !== previous) {
       BigNumber.config({ precision: previous });
@@ -76,7 +83,9 @@ export type PublicConfigOptions = Partial<ConfigOptions> & {
  * `DEFAULT_CONFIG`) and get the updated copy back. mathjs-compatible
  * `math.config(...)`. The key `deterministic` is forwarded to core's
  * `setDeterministic` (it is not stored in `DEFAULT_CONFIG`), and the returned copy
- * reports the current mode.
+ * reports the current mode. A `randomSeed` key restarts the generator of `random`,
+ * `randomInt` and `pickRandom` from that seed (`null`: unseeded), also when the seed is
+ * the one already set.
  *
  * The deprecated mathjs option `epsilon` is accepted and translated exactly as on
  * a mathjs instance: it sets `relTol` to `epsilon` and `absTol` to
@@ -91,6 +100,8 @@ export function config(options?: PublicConfigOptions): ConfigOptions & { determi
     const { deterministic, ...rest } = translateDeprecatedEpsilon(options);
     if (deterministic !== undefined) setDeterministic(deterministic === true);
     Object.assign(DEFAULT_CONFIG, rest);
+    // A `randomSeed` key restarts the sequence, also when it repeats the current seed.
+    if (Object.hasOwn(rest, 'randomSeed')) reseedProcessRng();
   }
   return { ...DEFAULT_CONFIG, deterministic: isDeterministic() };
 }

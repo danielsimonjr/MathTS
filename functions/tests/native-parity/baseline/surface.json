@@ -19,9 +19,9 @@
     "expression": {
       "alias": 2,
       "by-design": 11,
-      "missing": 4,
-      "native": 295,
-      "value-differs": 3
+      "missing": 1,
+      "native": 296,
+      "value-differs": 5
     },
     "classes": {
       "BigNumber:by-design": 99,
@@ -207,11 +207,6 @@
       "ref": "refused by the native expression sandbox (#1824; plan S3); mathjs 15.3.0 resolves it"
     },
     {
-      "name": "fineStructure",
-      "status": "missing",
-      "note": "Security: evaluate cannot return a host object. Scope values are not exfiltrated by identity."
-    },
-    {
       "name": "help",
       "status": "by-design",
       "ref": "refused by the native expression sandbox (#1824; plan S3); mathjs 15.3.0 resolves it"
@@ -253,8 +248,8 @@
     },
     {
       "name": "sackurTetrode",
-      "status": "missing",
-      "note": "Security: evaluate cannot return a host object. Scope values are not exfiltrated by identity."
+      "status": "value-differs",
+      "note": "mathjs {\"k\":\"number\",\"v\":-1.164870524}, native {\"k\":\"number\",\"v\":-1.164870521}"
     },
     {
       "name": "simplify",
@@ -273,8 +268,8 @@
     },
     {
       "name": "weakMixingAngle",
-      "status": "missing",
-      "note": "Security: evaluate cannot return a host object. Scope values are not exfiltrated by identity."
+      "status": "value-differs",
+      "note": "mathjs {\"k\":\"number\",\"v\":0.2229}, native {\"k\":\"number\",\"v\":0.22305}"
     }
   ],
   "classes": [
