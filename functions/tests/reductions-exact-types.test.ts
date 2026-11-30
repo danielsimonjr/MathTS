@@ -386,7 +386,9 @@ describe('mean, variance and std keep exact types', () => {
         0
       )
     ).toEqual([2, 3]);
-    expect(mean([1n, 2n, 3n])).toBe(2);
+    // #1860: the mean of bigints is their exact rational mean, a Fraction (mathjs gives the
+    // number 2, which rounds above 2^53).
+    expect((mean([1n, 2n, 3n]) as Fraction).equals(new Fraction(2))).toBe(true);
   });
 
   it('an exact sparse matrix along a dimension keeps its values', () => {

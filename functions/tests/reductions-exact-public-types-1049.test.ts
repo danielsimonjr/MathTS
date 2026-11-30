@@ -17,9 +17,14 @@ describe('#1049 exact element types in the public reduction types', () => {
     const f: Fraction = mean(F);
     const b: BigNumber = mean([B, B]);
     const c: Complex = mean(C);
-    const i: number = mean(I);
-    expect([f, b, c].map((x) => x.constructor)).toEqual([Fraction, BigNumber, Complex]);
-    expect(typeof i).toBe('number');
+    // #1860: the mean of bigints is their exact rational mean, a Fraction (was a rounded number).
+    const i: Fraction = mean(I);
+    expect([f, b, c, i].map((x) => x.constructor)).toEqual([
+      Fraction,
+      BigNumber,
+      Complex,
+      Fraction,
+    ]);
   });
 
   it('variance and std', () => {

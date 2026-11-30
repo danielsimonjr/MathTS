@@ -273,7 +273,8 @@ export const isNaN = createIsNaN(factoryScope as Parameters<typeof createIsNaN>[
 export const isNegative = createIsNegative(factoryScope as Parameters<typeof createIsNegative>[0]);
 export const isNumeric = createIsNumeric(factoryScope as Parameters<typeof createIsNumeric>[0]);
 export const isPositive = createIsPositive(factoryScope as Parameters<typeof createIsPositive>[0]);
-export const isPrime = createIsPrime(factoryScope as Parameters<typeof createIsPrime>[0]);
+// The public `isPrime` adds exact rows to this factory (typed/exact-counting.ts, #1860).
+const isPrimeFactory = createIsPrime(factoryScope as Parameters<typeof createIsPrime>[0]);
 export const numeric = createNumeric(factoryScope as Parameters<typeof createNumeric>[0]) as {
   (value: unknown, outputType?: 'number'): number;
   (value: unknown, outputType: 'bigint'): bigint;
@@ -355,7 +356,7 @@ factoryScope.isNaN = isNaN;
 factoryScope.isNegative = isNegative;
 factoryScope.isNumeric = isNumeric;
 factoryScope.isPositive = isPositive;
-factoryScope.isPrime = isPrime;
+factoryScope.isPrime = isPrimeFactory;
 factoryScope.lgamma = lgamma;
 factoryScope.log2 = factory_log2;
 factoryScope.log10 = factory_log10;
@@ -660,8 +661,9 @@ export const factory_log = createLog(factoryScope as Parameters<typeof createLog
 factoryScope.log = factory_log;
 
 // combinatorics
-export const catalan = createCatalan(factoryScope as Parameters<typeof createCatalan>[0]);
-factoryScope.catalan = catalan;
+// The public `catalan` adds exact rows to this factory (typed/exact-counting.ts, #1860).
+const catalanFactory = createCatalan(factoryScope as Parameters<typeof createCatalan>[0]);
+factoryScope.catalan = catalanFactory;
 
 // probability (activated factory — superseded by typed/probability; kept internal for factoryScope wiring)
 const bernoulli_factory = createBernoulli(factoryScope as Parameters<typeof createBernoulli>[0]);
@@ -922,8 +924,9 @@ factoryScope.dotPow = dotPow;
 export const factory_fix = createFix(factoryScope as Parameters<typeof createFix>[0]);
 factoryScope.fix = factory_fix;
 
-export const invmod = createInvmod(factoryScope as Parameters<typeof createInvmod>[0]);
-factoryScope.invmod = invmod;
+// The public `invmod` adds exact rows to this factory (typed/exact-counting.ts, #1860).
+const invmodFactory = createInvmod(factoryScope as Parameters<typeof createInvmod>[0]);
+factoryScope.invmod = invmodFactory;
 
 // logical (activated factories — superseded by typed/logical; kept internal for factoryScope wiring)
 const and = createAnd(factoryScope as Parameters<typeof createAnd>[0]);
@@ -933,10 +936,11 @@ const nullish = createNullish(factoryScope as Parameters<typeof createNullish>[0
 factoryScope.nullish = nullish;
 
 // combinatorics
-export const composition = createComposition(
+// The public `composition` adds exact rows to this factory (typed/exact-counting.ts, #1860).
+const compositionFactory = createComposition(
   factoryScope as Parameters<typeof createComposition>[0]
 );
-factoryScope.composition = composition;
+factoryScope.composition = compositionFactory;
 
 // matrix
 export const partitionSelect = createPartitionSelect(
@@ -982,8 +986,9 @@ import { createFactorial, createSelectedFactorial } from '../probability/factori
 import { createSetSize } from '../set/setSize.js';
 import { createSort } from '../matrix/sort.js';
 
-export const factorial = createFactorial(factoryScope as Parameters<typeof createFactorial>[0]);
-factoryScope.factorial = factorial;
+// The public `factorial` adds exact rows to this factory (typed/exact-counting.ts, #1860).
+const factorialFactory = createFactorial(factoryScope as Parameters<typeof createFactorial>[0]);
+factoryScope.factorial = factorialFactory;
 
 // setSize (activated factory — superseded by typed/set; kept internal for factoryScope wiring)
 const setSize = createSetSize(factoryScope as Parameters<typeof createSetSize>[0]);
@@ -998,8 +1003,9 @@ factoryScope.sort = sort;
 
 import { createStirlingS2 } from '../combinatorics/stirlingS2.js';
 
-export const stirlingS2 = createStirlingS2(factoryScope as Parameters<typeof createStirlingS2>[0]);
-factoryScope.stirlingS2 = stirlingS2;
+// The public `stirlingS2` adds exact rows to this factory (typed/exact-counting.ts, #1860).
+const stirlingS2Factory = createStirlingS2(factoryScope as Parameters<typeof createStirlingS2>[0]);
+factoryScope.stirlingS2 = stirlingS2Factory;
 
 factoryScope.permutations = typedPermutations;
 
@@ -1009,10 +1015,11 @@ factoryScope.permutations = typedPermutations;
 
 import { createBellNumbers } from '../combinatorics/bellNumbers.js';
 
-export const bellNumbers = createBellNumbers(
+// The public `bellNumbers` adds exact rows to this factory (typed/exact-counting.ts, #1860).
+const bellNumbersFactory = createBellNumbers(
   factoryScope as Parameters<typeof createBellNumbers>[0]
 );
-factoryScope.bellNumbers = bellNumbers;
+factoryScope.bellNumbers = bellNumbersFactory;
 
 // ---------------------------------------------------------------------------
 // Expression node injection: build node constructors and inject into scope

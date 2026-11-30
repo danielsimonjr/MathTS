@@ -282,6 +282,25 @@ const angle = (text: string): Spec => spec(`unit(${text})`, (l) => l.unit(text))
 const STORAGE = [s1('dense'), s1('sparse')];
 const DIM = [lit('0', 0), lit('1', 1)];
 const VEC_ONLY = [spec('[1,2]', () => [1, 2]), spec('[3,4]', () => [3, 4])];
+const VEC_MATRIX = [
+  spec('dense([1,2])', (l) => l.dense([1, 2])),
+  spec('dense([3,4])', (l) => l.dense([3, 4])),
+];
+const BN_DIM = [spec('bn(0)', (l) => l.bignumber('0')), spec('bn(1)', (l) => l.bignumber('1'))];
+const SUM_SLICE = spec('x=>sum(x)', (l) => (x: unknown) => l.call('sum', x));
+const COMPARATOR = spec(
+  '(a,b)=>compare(a,b)',
+  (l) => (a: unknown, b: unknown) => l.call('compare', a, b)
+);
+const REAL_ANY = [lit('2', 2), lit('5', 5), lit('-1', -1)];
+const EXPRESSION_MATRIX = spec('dense(["2","3+1"])', (l) => l.dense(['2', '3+1']));
+const UNIT_ROUNDING: TypeOverrides = {
+  Array: [units('2.567 m', '3.123 m')],
+  Matrix: [
+    spec('dense([2.567 m,3.123 m])', (l) => l.dense([l.unit('2.567 m'), l.unit('3.123 m')])),
+  ],
+  Unit: [spec('unit(cm)', (l) => l.unit('cm'))],
+};
 
 /**
  * Domain-specific values for functions whose parameter types carry a meaning the generic
@@ -304,9 +323,9 @@ export const ARG_OVERRIDES: Readonly<Record<string, TypeOverrides>> = {
     number: DIM,
     BigNumber: [spec('bn(0)', (l) => l.bignumber('0'))],
   },
-  apply: { number: DIM, BigNumber: [spec('bn(1)', (l) => l.bignumber('1'))] },
-  mapSlices: { number: DIM, BigNumber: [spec('bn(1)', (l) => l.bignumber('1'))] },
-  partitionSelect: { string: [s1('asc'), s1('desc')], number: DIM },
+  apply: { number: DIM, BigNumber: BN_DIM, function: [SUM_SLICE] },
+  mapSlices: { number: DIM, BigNumber: BN_DIM, function: [SUM_SLICE] },
+  partitionSelect: { string: [s1('asc'), s1('desc')], number: DIM, function: [COMPARATOR] },
   sort: { string: [s1('asc'), s1('desc'), s1('natural')] },
   norm: { string: [s1('fro'), s1('inf')] },
   range: { string: [s1('0:3'), s1('1:2:7')] },
@@ -341,20 +360,29 @@ export const ARG_OVERRIDES: Readonly<Record<string, TypeOverrides>> = {
     Unit: [spec('unit(2 m)', (l) => l.unit('2 m')), spec('unit(cm)', (l) => l.unit('cm'))],
     string: [s1('cm'), s1('mm')],
   },
-  round: { Array: [units('2.567 m', '3.123 m')], Unit: [spec('unit(cm)', (l) => l.unit('cm'))] },
-  ceil: { Array: [units('2.567 m', '3.123 m')], Unit: [spec('unit(cm)', (l) => l.unit('cm'))] },
-  floor: { Array: [units('2.567 m', '3.123 m')], Unit: [spec('unit(cm)', (l) => l.unit('cm'))] },
-  fix: { Array: [units('2.567 m', '3.123 m')], Unit: [spec('unit(cm)', (l) => l.unit('cm'))] },
-  evaluate: { Array: [spec('["2","3+1"]', () => ['2', '3+1'])] },
-  compile: { Array: [spec('["2","3+1"]', () => ['2', '3+1'])] },
-  parse: { Array: [spec('["2","3+1"]', () => ['2', '3+1'])] },
+  round: UNIT_ROUNDING,
+  ceil: UNIT_ROUNDING,
+  floor: UNIT_ROUNDING,
+  fix: UNIT_ROUNDING,
+  evaluate: { Array: [spec('["2","3+1"]', () => ['2', '3+1'])], Matrix: [EXPRESSION_MATRIX] },
+  compile: { Array: [spec('["2","3+1"]', () => ['2', '3+1'])], Matrix: [EXPRESSION_MATRIX] },
+  parse: { Array: [spec('["2","3+1"]', () => ['2', '3+1'])], Matrix: [EXPRESSION_MATRIX] },
   resolve: {
     Array: [spec('[parse(x),parse(2)]', (l) => [l.parse('x'), l.parse('2')])],
+    Matrix: [spec('dense([parse(x),parse(2)])', (l) => l.dense([l.parse('x'), l.parse('2')]))],
     Object: [spec('{x:3}', () => ({ x: 3 }))],
   },
   simplify: { Array: [spec('["n+n -> 2*n"]', () => ['n+n -> 2*n'])] },
-  matrixFromColumns: { Array: VEC_ONLY },
-  matrixFromRows: { Array: VEC_ONLY },
+  matrixFromColumns: { Array: VEC_ONLY, Matrix: VEC_MATRIX },
+  matrixFromRows: { Array: VEC_ONLY, Matrix: VEC_MATRIX },
+  // Real values for the variadic order statistics: the generic `any` values mix a Complex in,
+  // which has no order, so the signature was never exercised (both threw).
+  mad: { any: REAL_ANY },
+  median: { any: REAL_ANY },
+  max: { any: REAL_ANY },
+  min: { any: REAL_ANY },
+  // Roots without a zero: a zero root is undefined for both libraries.
+  nthRoot: { SparseMatrix: [spec('sparse([[1,2],[3,4]])', (l) => l.sparse(copy(ARR_2D)))] },
   subset: { Index: [spec('index("a")', (l) => l.index('a'))] },
   help: { any: [s1('sin'), s1('add')] },
   complex: {
@@ -395,13 +423,74 @@ function solveTuples(a: Spec): Readonly<Record<string, Spec[][]>> {
   };
 }
 
-/** Explicit tuples for signatures the generic diagonal cannot satisfy. */
+const obj = (label: string, value: Record<string, number>): Spec =>
+  spec(label, () => ({ ...value }));
+const vec = (values: number[]): Spec => spec(`[${values.join(',')}]`, () => [...values]);
+const DEG90 = angle('90 deg');
+const valueless = (...names: string[]): Spec =>
+  spec(`[${names.join(',')}]`, (l) => names.map((n) => l.unit(n)));
+const TO_VALUES = units('2 m', '3 cm');
+const TO_TARGETS = valueless('cm', 'mm');
+const ODE_RHS = spec('(t,y)=>y', () => (_t: unknown, y: unknown) => y);
+const ODE_Y0 = spec('unit(2 m)', (l) => l.unit('2 m'));
+
+/**
+ * Explicit tuples for signatures the generic diagonal cannot satisfy: arguments of the same type
+ * that must differ (two points and a line, a vector and an axis), a decomposition object, and the
+ * ordering and threshold of a sparse LU solve.
+ */
 export const SIG_TUPLES: Readonly<Record<string, Readonly<Record<string, Spec[][]>>>> = {
   lsolve: solveTuples(A2),
   lsolveAll: solveTuples(A2),
   usolve: solveTuples(U2),
   usolveAll: solveTuples(U2),
-  lusolve: solveTuples(A2),
+  lusolve: {
+    ...solveTuples(A2),
+    'Object,Array': [[spec('lup(A2)', (l) => l.call('lup', A2.make(l))), B2]],
+    'Object,Matrix': [[spec('lup(A2)', (l) => l.call('lup', A2.make(l))), dm(B2)]],
+    'SparseMatrix,Array,number,number': [[sp(A2), B2, lit('0', 0), lit('1', 1)]],
+    'SparseMatrix,Matrix,number,number': [[sp(A2), dm(B2), lit('0', 0), lit('1', 1)]],
+  },
+  distance: {
+    'Array,Array,Array': [[vec([1, 2]), vec([0, 0]), vec([3, 4])]],
+    'Object,Object': [
+      [
+        obj('{pointOneX:4,pointOneY:5}', { pointOneX: 4, pointOneY: 5 }),
+        obj('{pointTwoX:2,pointTwoY:7}', { pointTwoX: 2, pointTwoY: 7 }),
+      ],
+    ],
+    'Object,Object,Object': [
+      [
+        obj('{pointX:1,pointY:2}', { pointX: 1, pointY: 2 }),
+        obj('{lineOnePtX:0,lineOnePtY:0}', { lineOnePtX: 0, lineOnePtY: 0 }),
+        obj('{lineTwoPtX:3,lineTwoPtY:4}', { lineTwoPtX: 3, lineTwoPtY: 4 }),
+      ],
+    ],
+  },
+  intersect: {
+    'Array,Array,Array': [[vec([0, 0, 0]), vec([1, 1, 1]), vec([1, 1, 1, 3])]],
+    'Matrix,Matrix,Matrix': [[dm(vec([0, 0, 0])), dm(vec([1, 1, 1])), dm(vec([1, 1, 1, 3]))]],
+  },
+  rotate: {
+    'Array,Unit,Array': [[vec([1, 0, 0]), DEG90, vec([0, 0, 1])]],
+    'Array,Unit,Matrix': [[vec([1, 0, 0]), DEG90, dm(vec([0, 0, 1]))]],
+    'Matrix,Unit,Array': [[dm(vec([1, 0, 0])), DEG90, vec([0, 0, 1])]],
+  },
+  // dy/dt = y from y(0) = 2 m on [0, 1]: a quantity with a unit as the state.
+  solveODE: {
+    'function,Array,Unit': [[ODE_RHS, vec([0, 1]), ODE_Y0]],
+    'function,Array,Unit,Object': [[ODE_RHS, vec([0, 1]), ODE_Y0, obj('{}', {})]],
+    'function,Matrix,Unit': [[ODE_RHS, dm(vec([0, 1])), ODE_Y0]],
+    'function,Matrix,Unit,Object': [[ODE_RHS, dm(vec([0, 1])), ODE_Y0, obj('{}', {})]],
+  },
+  to: {
+    'Array,Array': [[TO_VALUES, TO_TARGETS]],
+    'Array,DenseMatrix': [[TO_VALUES, dm(TO_TARGETS)]],
+    'DenseMatrix,Array': [[dm(TO_VALUES), TO_TARGETS]],
+    'DenseMatrix,DenseMatrix': [[dm(TO_VALUES), dm(TO_TARGETS)]],
+    'any,Array': [[spec('unit(2 m)', (l) => l.unit('2 m')), TO_TARGETS]],
+    'any,DenseMatrix': [[spec('unit(2 m)', (l) => l.unit('2 m')), dm(TO_TARGETS)]],
+  },
 };
 
 // ---------------------------------------------------------------------------

@@ -125,6 +125,7 @@ import {
   unitsEqual,
 } from './collection-binary.js';
 import { exactReductions } from './exact-reductions.js';
+import { deepMap } from '../utils/collection.js';
 import { factoryImplementation, factorySignatures } from './factory-signatures.js';
 import {
   ROUND_DECIMALS_NOT_INTEGER,
@@ -1526,12 +1527,24 @@ function powBoxedDense(a: { toArray(): unknown }, b: f64): BridgeDenseMatrix {
 }
 
 /**
+ * a^b of a bigint and a negative bigint exponent: the exact Fraction 1 / a^(-b).
+ * @throws RangeError for a = 0, which has no inverse
+ */
+function bigintInversePower(a: bigint, b: bigint): Fraction {
+  if (a === 0n) throw new RangeError('pow: 0 has no inverse, so 0n ** b with b < 0 is not defined');
+  return new Fraction(1n, a ** -b);
+}
+
+/**
  * Power function
  */
 export const pow = mathTyped('pow', {
   // Hot cases stay inline.
   'number, number': (a: f64, b: f64): f64 | Complex => powReal(a, b),
-  'bigint, bigint': (a: i64, b: i64): i64 => a ** b,
+  // A negative exponent gives the exact rational 1 / a^|b| (#1860; SymPy Rational). 0 has no
+  // inverse.
+  'bigint, bigint': (a: i64, b: i64): i64 | Fraction =>
+    b >= 0n ? a ** b : bigintInversePower(a, b),
 
   // Rich-type policy cases DELEGATE to core's scalar `pow`, which correctly guards
   // non-integer exponents of exact types (falling back to double-precision Math.pow,
@@ -3320,7 +3333,9 @@ function exactWithOptions(
 
 /** The exact mean of `leaves`. No leaves give NaN, as on number data. */
 function exactMeanOf(leaves: unknown[]): unknown {
-  return leaves.length === 0 ? NaN : exactReductions('mean').mean(leaves);
+  return leaves.length === 0
+    ? NaN
+    : exactReductions('mean').mean(bigintDataAsFractions(leaves) ?? leaves);
 }
 
 /**
@@ -3377,8 +3392,36 @@ function asAlongResult(input: unknown, result: unknown): unknown {
     : data;
 }
 
-const exactMean = (...args: unknown[]): unknown =>
-  asAlongResult(args[0], exactReductions('mean').mean(...args));
+/**
+ * The data of a mean whose values are all bigints, as Fractions; `undefined` for any other data.
+ * The mean of integers is a rational number, so bigint data gives an exact Fraction, as `median`
+ * does, instead of a rounded number (#1860).
+ */
+function bigintDataAsFractions(input: unknown): unknown[] | undefined {
+  const data = (
+    input !== null && typeof input === 'object' && 'toArray' in input
+      ? (input as { toArray(): unknown }).toArray()
+      : input
+  ) as unknown[];
+  let all = true;
+  let any = false;
+  const converted = deepMap(data, (value: unknown) => {
+    if (typeof value !== 'bigint') {
+      all = false;
+      return value;
+    }
+    any = true;
+    return new Fraction(value, 1n);
+  }) as unknown[];
+  return all && any ? converted : undefined;
+}
+
+const exactMean = (...args: unknown[]): unknown => {
+  const fractions = bigintDataAsFractions(args[0]);
+  return fractions === undefined
+    ? asAlongResult(args[0], exactReductions('mean').mean(...args))
+    : asAlongResult(fractions, exactReductions('mean').mean(fractions, ...args.slice(1)));
+};
 
 export const mean = mathTyped('mean', {
   // The number keys keep `number` as their public type. Exact data is not a number, so the
@@ -3429,7 +3472,9 @@ export const mean = mathTyped('mean', {
   // computes the result, so an exact scalar type stays exact.
   '...number | bigint | Fraction | BigNumber | Complex | Unit': (values: unknown[]): f64 =>
     mean(values) as f64,
-}) as PublicMean;
+  // The manifest puts `(...values: bigint[]): Fraction` ahead of the rest key (#1860), which the
+  // inferred `number` of that key does not overlap, so the cast goes through `unknown`.
+}) as unknown as PublicMean;
 
 /**
  * Variance normalization, matching mathjs's `variance(array, normalization)`:
