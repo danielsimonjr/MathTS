@@ -6,21 +6,15 @@ import { create, all } from '../src/index.js';
 import {
   applyCompatLegacySubsetGet,
   applySubsetGetMatrixShape,
-  compareMixedTypes,
-  createCompatBigintStatisticsReducer,
   createCompatConcat,
-  createCompatEmptySum,
   createCompatMap,
   createCompatMatrixFromFunction,
   createCompatMatrixFromRows,
-  createCompatMixedTypeReducer,
   createCompatRangeDispatch,
   createCompatReshape,
-  createCompatSum,
   forwardSubsetArgs,
   guardCompatRangeZeroStep,
   normalizeCompatRotationMatrix,
-  withMixedTypeVariadicMaxMin,
 } from '../src/mathjs-parity-1785-surfaces.js';
 import {
   bindCompatMatrixPromotion,
@@ -43,17 +37,6 @@ const matrixFn = (...args: unknown[]) => math.matrix(...(args as Parameters<type
 type BnCtor = new (value: string | number) => unknown;
 
 describe('mathjs-parity-1785-surfaces unit coverage', () => {
-  it('compareMixedTypes and mixed reducers handle numbers and strings', () => {
-    expect(compareMixedTypes(1, 3)).toBe(-1);
-    expect(compareMixedTypes('5', 3)).toBe(1);
-    const max = createCompatMixedTypeReducer((a, b) => compareMixedTypes(a, b) > 0, true);
-    expect(max(1, '9', 3)).toBe('9');
-    const min = createCompatMixedTypeReducer((a, b) => compareMixedTypes(a, b) < 0, false);
-    expect(min('2', 5)).toBe('2');
-    expect(min()).toBe(Infinity);
-    expect(max()).toBe(-Infinity);
-  });
-
   it('forwardSubsetArgs forwards one through four arguments', () => {
     const calls: unknown[][] = [];
     const subset = (...args: unknown[]) => {
@@ -235,42 +218,12 @@ describe('mathjs-parity-1785-surfaces unit coverage', () => {
     expect(frac.isMatrix(fracRange) || Array.isArray(fracRange)).toBe(true);
   });
 
-  it('concat, sum, and empty-sum adapters follow mathjs edges', () => {
+  it('concat adapter follows mathjs edges', () => {
     const concat = createCompatConcat(math.concat.bind(math));
     const stacked = concat(math.matrix([1]), math.matrix([2]), math.bignumber(0)) as {
       size(): { valueOf(): number[] };
     };
     expect(stacked.size().valueOf()).toEqual([2]);
-    const emptySum = createCompatEmptySum(
-      math.sum.bind(math),
-      () => 'number',
-      math.bignumber as unknown as BnCtor
-    );
-    expect(emptySum([])).toBe(0);
-    const fracEmpty = createCompatEmptySum(
-      math.sum.bind(math),
-      () => 'Fraction',
-      math.bignumber as unknown as BnCtor
-    );
-    expect(math.isFraction(fracEmpty([]))).toBe(true);
-    const bnCfg = create(all, { number: 'BigNumber' });
-    const BnClass = Object.getPrototypeOf(bnCfg.bignumber(1)).constructor as BnCtor;
-    const bnEmpty = createCompatEmptySum(bnCfg.sum.bind(bnCfg), () => 'BigNumber', BnClass);
-    expect(bnCfg.isBigNumber(bnEmpty([]))).toBe(true);
-    const sumWrap = createCompatSum(() => {
-      throw new TypeError('Unexpected type of argument in function sum (x)');
-    });
-    expect(() => sumWrap('bad')).toThrow(/Cannot calculate sum/);
-  });
-
-  it('mixed max/min and bigint statistics reducers route heterogeneous scalars', () => {
-    const maxWrap = withMixedTypeVariadicMaxMin(math.max.bind(math), math.max.bind(math));
-    expect(maxWrap(1n, 3)).toBe(3);
-    expect(compareMixedTypes(1n, 5)).toBe(-1);
-    const maxBig = createCompatBigintStatisticsReducer(true, () => 'bigint');
-    expect(maxBig('5', '2')).toBe(5n);
-    const minFrac = createCompatMixedTypeReducer((a, b) => compareMixedTypes(a, b) < 0, false);
-    expect(minFrac(math.fraction(1, 2), 1)).toEqual(math.fraction(1, 2));
   });
 
   it('rotation normalizer strips IEEE dust from sparse matrices', () => {

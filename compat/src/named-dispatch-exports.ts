@@ -1,5 +1,6 @@
 /**
- * The named arithmetic and bitwise exports of the compat root (#1787, #1848).
+ * The named arithmetic, bitwise and relational exports of the compat root (#1787, #1788,
+ * #1848).
  *
  * In mathjs 15.3.0 a named export such as `import { mod } from 'mathjs'` is the function
  * of the default instance. The compat instance builds these 45 functions from the mathjs
@@ -8,7 +9,9 @@
  * shims, which dispatch differently (`mod(8, fraction(3))` threw, `mod(true,
  * bignumber(3))` returned a number). Each export here forwards its call and its typed
  * surface (`signatures`, `name`, ...) to the function of the default compat instance,
- * which is created on first use.
+ * which is created on first use. The nine relational exports (`equal`, `compare`,
+ * `larger`, ...) forward the same way to the mathjs kernel functions of that instance
+ * (#1788); they used to be the native functions with a unit adapter.
  *
  * The declared type of each export is the type of the function it replaces, so the
  * published declarations do not change. Each export is an alias of a forwarding constant:
@@ -47,6 +50,8 @@ function forward<T>(name: string): T {
 type Shims = typeof import('./shims.js');
 type Reexports = typeof import('./function-reexports.js');
 type NamedInstance = typeof import('./named-instance-exports.js');
+/** The declared type of the nine named relational exports. */
+type Relational = (...args: unknown[]) => unknown;
 
 const forwardedAdd: Shims['add'] = /* #__PURE__ */ forward('add');
 const forwardedSubtract: Shims['subtract'] = /* #__PURE__ */ forward('subtract');
@@ -97,7 +102,28 @@ const forwardedRightArithShift: Reexports['rightArithShift'] =
   /* #__PURE__ */ forward('rightArithShift');
 const forwardedRightLogShift: Reexports['rightLogShift'] = /* #__PURE__ */ forward('rightLogShift');
 
+// #1788: the named relational exports are the functions of the default instance too,
+// which come from the mathjs kernel of that instance (`mathjs-kernel.ts`).
+const forwardedEqual: Relational = /* #__PURE__ */ forward('equal');
+const forwardedUnequal: Relational = /* #__PURE__ */ forward('unequal');
+const forwardedEqualScalar: Relational = /* #__PURE__ */ forward('equalScalar');
+const forwardedDeepEqual: Relational = /* #__PURE__ */ forward('deepEqual');
+const forwardedCompare: Relational = /* #__PURE__ */ forward('compare');
+const forwardedLarger: Relational = /* #__PURE__ */ forward('larger');
+const forwardedSmaller: Relational = /* #__PURE__ */ forward('smaller');
+const forwardedLargerEq: Relational = /* #__PURE__ */ forward('largerEq');
+const forwardedSmallerEq: Relational = /* #__PURE__ */ forward('smallerEq');
+
 export {
+  forwardedEqual as equal,
+  forwardedUnequal as unequal,
+  forwardedEqualScalar as equalScalar,
+  forwardedDeepEqual as deepEqual,
+  forwardedCompare as compare,
+  forwardedLarger as larger,
+  forwardedSmaller as smaller,
+  forwardedLargerEq as largerEq,
+  forwardedSmallerEq as smallerEq,
   forwardedAdd as add,
   forwardedSubtract as subtract,
   forwardedMultiply as multiply,

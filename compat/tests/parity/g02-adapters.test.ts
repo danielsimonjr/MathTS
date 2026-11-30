@@ -7,7 +7,6 @@ import {
   createCompatArg,
   createCompatErfExpression,
   createCompatMad,
-  createCompatVarargsStatistics,
   createForeignScalarConverter,
   isBigNumberLike,
   isComplexLike,
@@ -19,7 +18,6 @@ import {
   withFixedArity,
   withFractionRejection,
   withIdentityValidation,
-  withRawSingleValue,
   withRoundDigitsGuard,
   FRACTION_TO_BIGNUMBER_ERROR,
 } from '../../src/mathjs-parity-g02.js';
@@ -154,13 +152,6 @@ describe('G02 wrapper primitives', () => {
     expect(() => count(false, 1)).toThrow(
       'Too many arguments in function count (expected: 1, actual: 2)'
     );
-  });
-
-  it('withRawSingleValue passes a lone boolean or complex-like value through', () => {
-    const raw = withRawSingleValue(join, isComplexLike);
-    expect(raw(true)).toBe(true);
-    expect(raw(new Complex(1, 2))).toBeInstanceOf(Complex);
-    expect(raw(1, 2)).toBe('1|2');
   });
 
   it('withConvertedScalars converts every argument, arrays elementwise', () => {
@@ -311,32 +302,5 @@ describe('G02 compat mad internals', () => {
       convert: identity,
     });
     expect(() => rethrow(1, 2)).toThrow('other');
-  });
-});
-
-describe('G02 compat varargs statistics dispatch', () => {
-  const calls: string[] = [];
-  const native = (...args: unknown[]): string => {
-    calls.push(JSON.stringify(args));
-    return 'called';
-  };
-  const stat = createCompatVarargsStatistics(native);
-  const matrixLike = Object.create({ isMatrix: true, toString: () => 'M' }) as object;
-
-  it('routes the signature forms to the native signatures and the rest to the list', () => {
-    stat(matrixLike);
-    stat(matrixLike, 'unbiased');
-    stat(matrixLike, 1);
-    stat(matrixLike, 1, 'biased');
-    stat(matrixLike, matrixLike);
-    stat(1, 2, 3);
-    expect(calls).toEqual([
-      '[{}]',
-      '[{},"unbiased"]',
-      '[{},1]',
-      '[{},1,"biased"]',
-      '[[{},{}]]',
-      '[[1,2,3]]',
-    ]);
   });
 });

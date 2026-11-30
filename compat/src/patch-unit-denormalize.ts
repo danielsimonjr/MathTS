@@ -12,8 +12,7 @@ import {
   isFraction as isCoreFraction,
   type Fraction,
 } from '@danielsimonjr/mathts-core';
-import { isMathjsFraction, mathjsFractionClass } from './mathjs-fraction-class.js';
-import { mathjsCompatibleDivideScalar } from './mathjs-fraction-unary-predicates.js';
+import { isMathjsFraction } from './mathjs-fraction-class.js';
 
 type FactorLists = { numerators: string[]; denominators: string[] };
 
@@ -50,9 +49,10 @@ function mathjsValuelessUnitProductLabel(left: string, right: string): string {
   const b = parseUnitFactors(right);
   const numerators = [...a.numerators, ...b.numerators];
   const denominators = [...a.denominators, ...b.denominators];
+  // Without a denominator mathjs lists the factors without parentheses (`m s`).
+  if (denominators.length === 0) return numerators.join(' ');
   const num = formatFactorGroup(numerators);
   const den = formatFactorGroup(denominators);
-  if (den.length === 0) return num;
   if (num.length === 0) return `${den} ^ -1`.replace(' ^ -1', ' / 1');
   return `${num} / ${den}`;
 }
@@ -271,44 +271,23 @@ function installValuelessUnitMultiply(Unit: { prototype: object }, scalars: Scal
       otherClone.value = magnitudeForNativeKernel(otherMag);
       const res = nativeDiv.call(selfClone, otherClone) as
         { value: unknown; _exactSI?: unknown; isUnit?: boolean } | number | bigint;
-      if (
-        typeof res !== 'object' ||
-        res === null ||
-        (res as { isUnit?: boolean }).isUnit !== true
-      ) {
-        const direct = mathjsCompatibleDivideScalar(selfVal, otherMag);
-        if (direct !== null) return direct;
-        if (typeof otherMag === 'number' || typeof otherMag === 'bigint') {
-          const left = isMathjsFraction(selfVal)
-            ? selfVal
-            : isCoreFraction(selfVal)
-              ? new mathjsFractionClass(
-                  (selfVal as Fraction).numerator,
-                  (selfVal as Fraction).denominator
-                )
-              : new mathjsFractionClass(String(selfVal));
-          return left.div(typeof otherMag === 'bigint' ? otherMag.toString() : otherMag);
-        }
+      // mathjs divides the magnitudes with its `divideScalar` (`Unit.prototype.divide`).
+      if (typeof res !== 'object' || res === null || res.isUnit !== true) {
         return scalars.divideScalar(selfVal, otherMag);
       }
-      const resUnit = res as { value: unknown; _exactSI?: unknown };
+      const resUnit = res as {
+        value: unknown;
+        _exactSI?: unknown;
+        skipAutomaticSimplification?: boolean;
+      };
       if (resUnit._exactSI === undefined) {
-        const direct = mathjsCompatibleDivideScalar(selfVal, otherMag);
-        if (direct !== null) {
-          resUnit.value = direct;
-        } else if (typeof otherMag === 'number' || typeof otherMag === 'bigint') {
-          const left = isMathjsFraction(selfVal)
-            ? selfVal
-            : isCoreFraction(selfVal)
-              ? new mathjsFractionClass(
-                  (selfVal as Fraction).numerator,
-                  (selfVal as Fraction).denominator
-                )
-              : new mathjsFractionClass(String(selfVal));
-          resUnit.value = left.div(typeof otherMag === 'bigint' ? otherMag.toString() : otherMag);
-        } else {
-          resUnit.value = scalars.divideScalar(selfVal, otherMag);
-        }
+        resUnit.value = scalars.divideScalar(selfVal, otherMag);
+      }
+      // A scalar divisor keeps the simplification flag of the dividend, as in mathjs.
+      if (!unitOther) {
+        resUnit.skipAutomaticSimplification = (
+          self as unknown as { skipAutomaticSimplification?: boolean }
+        ).skipAutomaticSimplification;
       }
       return resUnit;
     }

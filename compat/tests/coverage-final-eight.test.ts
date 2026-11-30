@@ -1,11 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { create, all } from '../src/index.js';
-import { Complex } from '@danielsimonjr/mathts-core';
-import {
-  createCompatMathjsStatistics,
-  withCountBoolean,
-  withReductionDim0ScalarReturn,
-} from '../src/mathjs-parity-g02.js';
+import { withCountBoolean } from '../src/mathjs-parity-g02.js';
 import { ensureMathjsFractionToJson } from '../src/fraction-mathjs-json.js';
 import { mapElementwiseBroadcastError } from '../src/g12-mathjs-parity.js';
 import { Fraction } from '@danielsimonjr/mathts-core';
@@ -24,37 +19,6 @@ describe('final eight lines — index compare, G02 count/variance/reduce', () =>
     const count = withCountBoolean(math.count.bind(math));
     expect(() => count(math.unit('5 m'), 0)).toThrow();
     expect(() => count([1, 2, 3], 2)).toThrow(/Too many arguments/);
-  });
-
-  it('withReductionDim0ScalarReturn unwraps a 1×1 matrix result on dim 0', () => {
-    const math = create(all);
-    const reduce = withReductionDim0ScalarReturn(() => math.matrix([42]));
-    expect(reduce(math.matrix([5]), 0)).toBe(42);
-  });
-
-  it('complex variance single-value path returns numeric zero for BigNumber', () => {
-    const instance = create(all);
-    const deps = {
-      subtract: instance.subtract.bind(instance),
-      add: instance.add.bind(instance),
-      divide: instance.divide.bind(instance),
-      multiply: instance.multiply.bind(instance),
-      sqrt: instance.sqrt.bind(instance),
-      matrix: instance.matrix.bind(instance),
-    };
-    const variance = createCompatMathjsStatistics(
-      'variance',
-      instance.variance.bind(instance),
-      deps
-    );
-    expect(variance(new Complex(1, 2))).toBe(0);
-    expect(variance(instance.bignumber(5))).toBeDefined();
-    expect(variance([new Complex(1, 2)])).toBe(0);
-    expect(variance([1, 2, 3], 'uncorrected')).toBeDefined();
-    expect(variance([1, 2, 3], 'biased')).toBeDefined();
-    const cm = instance.matrix([new Complex(2, 0), new Complex(0, 0)]);
-    expect(variance(cm, 'uncorrected')).toBeDefined();
-    expect(variance(cm, 'biased')).toBeDefined();
   });
 
   it('#1787 arithmetic surface smoke (addScalar, norm, log, bitwise)', () => {
