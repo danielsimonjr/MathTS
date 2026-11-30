@@ -15,7 +15,33 @@
  */
 
 import { mathTyped } from '@danielsimonjr/mathts-core';
+import type { Fraction } from '@danielsimonjr/mathts-core';
 import { assertLoopOrder } from '../utils/limits.js';
+import {
+  carmichaelLambdaBigInt,
+  divisorSigmaBigInt,
+  divisorsBigInt,
+  doubleFactorialBigInt,
+  eulerPhiBigInt,
+  fallingFactorialFraction,
+  fallingProductBigInt,
+  fibonacciBigInt,
+  fractionOf,
+  fractionsOf,
+  harmonicFraction,
+  integerDigitsBigInt,
+  integerOfFraction,
+  jacobiBigInt,
+  lucasBigInt,
+  moebiusMuBigInt,
+  nextPrimeBigInt,
+  partitionsBigInt,
+  primeFactorsBigInt,
+  refuseLike,
+  risingFactorialFraction,
+  subfactorialBigInt,
+  unaryExactRows,
+} from './exact-integers.js';
 
 /** Largest n with a finite n!! as a double (301!! overflows). */
 const DOUBLE_FACTORIAL_MAX_FINITE = 300;
@@ -35,6 +61,44 @@ const PRIME_SIEVE_MAX = 1_000_000_000;
 const SIEVE_SEGMENT = 262144;
 /** Largest sqrt(n) for the trial-division loop of divisors and divisorSigma. */
 const DIVISOR_LOOP_MAX = 2e9;
+
+/** The value of a number, a bigint or a Fraction, for a number row that rejects it. */
+function valueOfExact(value: number | bigint | Fraction): number {
+  return typeof value === 'number'
+    ? value
+    : Number(typeof value === 'bigint' ? value : value.valueOf());
+}
+
+/**
+ * The count n of a rising or falling factorial with an exact base x: a non-negative integer.
+ * @throws the error of the number row for any other count
+ */
+function exactCount(
+  fn: string,
+  numberRow: (x: number, n: number) => number,
+  x: bigint | Fraction,
+  n: bigint | Fraction
+): bigint {
+  const count = typeof n === 'bigint' ? n : integerOfFraction(n);
+  if (count !== undefined && count >= 0n) return count;
+  return refuseLike(fn, (v) => numberRow(valueOfExact(x), v), valueOfExact(n));
+}
+
+/**
+ * The integer of an exact argument of a two-argument function, or the error of its number row.
+ * @throws the error of the number row for a non-integer Fraction
+ */
+function exactIntegerPair(
+  fn: string,
+  numberRow: (a: number, b: number) => unknown,
+  a: bigint | Fraction,
+  b: bigint | Fraction
+): [bigint, bigint] {
+  const x = typeof a === 'bigint' ? a : integerOfFraction(a);
+  const y = typeof b === 'bigint' ? b : integerOfFraction(b);
+  if (x !== undefined && y !== undefined) return [x, y];
+  return refuseLike(fn, (v) => numberRow(valueOfExact(a), v), valueOfExact(b));
+}
 
 // =============================================================================
 // fibonacci - Fibonacci Number (Fast Doubling)
@@ -82,15 +146,25 @@ function fibPair(n: number): [number, number] {
  * fibonacci(10) // => 55
  * fibonacci(20) // => 6765
  */
+const fibonacciNumber = (n: number): number => {
+  if (n < 0 || !Number.isInteger(n)) {
+    throw new Error('fibonacci requires a non-negative integer');
+  }
+  if (n === 0) return 0;
+  if (n === 1) return 1;
+  return fibPair(n)[0];
+};
+
 export const fibonacci = mathTyped('fibonacci', {
-  number: (n: number): number => {
-    if (n < 0 || !Number.isInteger(n)) {
-      throw new Error('fibonacci requires a non-negative integer');
-    }
-    if (n === 0) return 0;
-    if (n === 1) return 1;
-    return fibPair(n)[0];
-  },
+  number: fibonacciNumber,
+  // An exact argument keeps an exact result (#1860).
+  ...unaryExactRows(
+    'fibonacci',
+    fibonacciNumber,
+    (n) => n >= 0n,
+    (n) => fibonacciBigInt('fibonacci', n),
+    fractionOf
+  ),
 });
 
 // =============================================================================
@@ -115,17 +189,27 @@ export const fibonacci = mathTyped('fibonacci', {
  * lucas(1)  // => 1
  * lucas(10) // => 123
  */
-export const lucas = mathTyped('lucas', {
-  number: (n: number): number => {
-    if (n < 0 || !Number.isInteger(n)) {
-      throw new Error('lucas requires a non-negative integer');
-    }
-    if (n === 0) return 2;
-    if (n === 1) return 1;
+const lucasNumber = (n: number): number => {
+  if (n < 0 || !Number.isInteger(n)) {
+    throw new Error('lucas requires a non-negative integer');
+  }
+  if (n === 0) return 2;
+  if (n === 1) return 1;
 
-    const [fn, fn1] = fibPair(n);
-    return 2 * fn1 - fn;
-  },
+  const [fn, fn1] = fibPair(n);
+  return 2 * fn1 - fn;
+};
+
+export const lucas = mathTyped('lucas', {
+  number: lucasNumber,
+  // An exact argument keeps an exact result (#1860).
+  ...unaryExactRows(
+    'lucas',
+    lucasNumber,
+    (n) => n >= 0n,
+    (n) => lucasBigInt('lucas', n),
+    fractionOf
+  ),
 });
 
 // =============================================================================
@@ -150,20 +234,30 @@ export const lucas = mathTyped('lucas', {
  * doubleFactorial(6) // => 48 (6*4*2)
  * doubleFactorial(0) // => 1
  */
-export const doubleFactorial = mathTyped('doubleFactorial', {
-  number: (n: number): number => {
-    if (!Number.isInteger(n) || n < -1) {
-      throw new Error('doubleFactorial requires an integer >= -1');
-    }
-    if (n <= 0) return 1;
-    if (n > DOUBLE_FACTORIAL_MAX_FINITE) return Infinity;
+const doubleFactorialNumber = (n: number): number => {
+  if (!Number.isInteger(n) || n < -1) {
+    throw new Error('doubleFactorial requires an integer >= -1');
+  }
+  if (n <= 0) return 1;
+  if (n > DOUBLE_FACTORIAL_MAX_FINITE) return Infinity;
 
-    let result = 1;
-    for (let k = n; k >= 2; k -= 2) {
-      result *= k;
-    }
-    return result;
-  },
+  let result = 1;
+  for (let k = n; k >= 2; k -= 2) {
+    result *= k;
+  }
+  return result;
+};
+
+export const doubleFactorial = mathTyped('doubleFactorial', {
+  number: doubleFactorialNumber,
+  // An exact argument keeps an exact result (#1860).
+  ...unaryExactRows(
+    'doubleFactorial',
+    doubleFactorialNumber,
+    (n) => n >= -1n,
+    doubleFactorialBigInt,
+    fractionOf
+  ),
 });
 
 // =============================================================================
@@ -186,31 +280,46 @@ export const doubleFactorial = mathTyped('doubleFactorial', {
  * risingFactorial(3, 4) // => 3*4*5*6 = 360
  * risingFactorial(1, 5) // => 1*2*3*4*5 = 120 = 5!
  */
-export const risingFactorial = mathTyped('risingFactorial', {
-  'number, number': (x: number, n: number): number => {
-    if (!Number.isInteger(n) || n < 0) {
-      throw new Error('risingFactorial requires a non-negative integer for n');
-    }
-    if (n === 0) return 1;
+const risingFactorialNumber = (x: number, n: number): number => {
+  if (!Number.isInteger(n) || n < 0) {
+    throw new Error('risingFactorial requires a non-negative integer for n');
+  }
+  if (n === 0) return 1;
 
-    // A NaN stays NaN. A zero stays a zero, because every later factor is positive and
-    // finite. After an infinity, only a zero factor and the signs of the later factors count.
-    let result = 1;
-    for (let i = 0; i < n; i++) {
-      result *= x + i;
-      if (Number.isNaN(result)) return NaN;
-      if (result === 0) return result;
-      if (Math.abs(result) === Infinity) {
-        // Factors i+1 .. n-1 remain. The factor x + j is negative for j < -x and zero for j = -x.
-        const zeroAt = -x;
-        if (Number.isInteger(x) && zeroAt > i && zeroAt <= n - 1) return NaN;
-        const lastNegative = Math.min(n - 1, Math.ceil(zeroAt) - 1);
-        if (lastNegative <= i) return result;
-        return lastNegative % 2 === i % 2 ? result : -result;
-      }
+  // A NaN stays NaN. A zero stays a zero, because every later factor is positive and
+  // finite. After an infinity, only a zero factor and the signs of the later factors count.
+  let result = 1;
+  for (let i = 0; i < n; i++) {
+    result *= x + i;
+    if (Number.isNaN(result)) return NaN;
+    if (result === 0) return result;
+    if (Math.abs(result) === Infinity) {
+      // Factors i+1 .. n-1 remain. The factor x + j is negative for j < -x and zero for j = -x.
+      const zeroAt = -x;
+      if (Number.isInteger(x) && zeroAt > i && zeroAt <= n - 1) return NaN;
+      const lastNegative = Math.min(n - 1, Math.ceil(zeroAt) - 1);
+      if (lastNegative <= i) return result;
+      return lastNegative % 2 === i % 2 ? result : -result;
     }
-    return result;
-  },
+  }
+  return result;
+};
+
+export const risingFactorial = mathTyped('risingFactorial', {
+  'number, number': risingFactorialNumber,
+  // Exact arguments keep an exact result (#1860): an integer x gives the bigint product, a
+  // rational x the Fraction. The count n must be a non-negative integer, as for numbers.
+  'bigint, bigint': (x: bigint, n: bigint): bigint =>
+    n >= 0n
+      ? fallingProductBigInt('risingFactorial', x + n - 1n, n)
+      : refuseLike('risingFactorial', (v) => risingFactorialNumber(Number(x), v), Number(n)),
+  'Fraction, bigint | Fraction': (x: Fraction, n: bigint | Fraction): Fraction =>
+    risingFactorialFraction(x, exactCount('risingFactorial', risingFactorialNumber, x, n)),
+  'bigint, Fraction': (x: bigint, n: Fraction): Fraction =>
+    risingFactorialFraction(
+      fractionOf(x),
+      exactCount('risingFactorial', risingFactorialNumber, x, n)
+    ),
 });
 
 // =============================================================================
@@ -232,31 +341,45 @@ export const risingFactorial = mathTyped('risingFactorial', {
  * fallingFactorial(5, 3) // => 5*4*3 = 60
  * fallingFactorial(5, 5) // => 5*4*3*2*1 = 120 = 5!
  */
-export const fallingFactorial = mathTyped('fallingFactorial', {
-  'number, number': (x: number, n: number): number => {
-    if (!Number.isInteger(n) || n < 0) {
-      throw new Error('fallingFactorial requires a non-negative integer for n');
-    }
-    if (n === 0) return 1;
+const fallingFactorialNumber = (x: number, n: number): number => {
+  if (!Number.isInteger(n) || n < 0) {
+    throw new Error('fallingFactorial requires a non-negative integer for n');
+  }
+  if (n === 0) return 1;
 
-    // A NaN stays NaN. After a zero, every later factor is a finite negative number, so
-    // the zero only changes its sign. After an infinity, only a zero factor and the signs
-    // of the later factors count.
-    let result = 1;
-    for (let i = 0; i < n; i++) {
-      result *= x - i;
-      if (Number.isNaN(result)) return NaN;
-      if (result === 0) return (n - i - 1) % 2 === 0 ? result : -result;
-      if (Math.abs(result) === Infinity) {
-        // Factors i+1 .. n-1 remain. The factor x - j is negative for j > x and zero for j = x.
-        if (Number.isInteger(x) && x > i && x <= n - 1) return NaN;
-        const firstNegative = Math.max(i + 1, Math.floor(x) + 1);
-        if (firstNegative > n - 1) return result;
-        return n % 2 === firstNegative % 2 ? result : -result;
-      }
+  // A NaN stays NaN. After a zero, every later factor is a finite negative number, so
+  // the zero only changes its sign. After an infinity, only a zero factor and the signs
+  // of the later factors count.
+  let result = 1;
+  for (let i = 0; i < n; i++) {
+    result *= x - i;
+    if (Number.isNaN(result)) return NaN;
+    if (result === 0) return (n - i - 1) % 2 === 0 ? result : -result;
+    if (Math.abs(result) === Infinity) {
+      // Factors i+1 .. n-1 remain. The factor x - j is negative for j > x and zero for j = x.
+      if (Number.isInteger(x) && x > i && x <= n - 1) return NaN;
+      const firstNegative = Math.max(i + 1, Math.floor(x) + 1);
+      if (firstNegative > n - 1) return result;
+      return n % 2 === firstNegative % 2 ? result : -result;
     }
-    return result;
-  },
+  }
+  return result;
+};
+
+export const fallingFactorial = mathTyped('fallingFactorial', {
+  'number, number': fallingFactorialNumber,
+  // Exact arguments keep an exact result (#1860), as for risingFactorial.
+  'bigint, bigint': (x: bigint, n: bigint): bigint =>
+    n >= 0n
+      ? fallingProductBigInt('fallingFactorial', x, n)
+      : refuseLike('fallingFactorial', (v) => fallingFactorialNumber(Number(x), v), Number(n)),
+  'Fraction, bigint | Fraction': (x: Fraction, n: bigint | Fraction): Fraction =>
+    fallingFactorialFraction(x, exactCount('fallingFactorial', fallingFactorialNumber, x, n)),
+  'bigint, Fraction': (x: bigint, n: Fraction): Fraction =>
+    fallingFactorialFraction(
+      fractionOf(x),
+      exactCount('fallingFactorial', fallingFactorialNumber, x, n)
+    ),
 });
 
 // =============================================================================
@@ -279,27 +402,37 @@ export const fallingFactorial = mathTyped('fallingFactorial', {
  * subfactorial(2) // => 1
  * subfactorial(5) // => 44
  */
+const subfactorialNumber = (n: number): number => {
+  if (n < 0 || !Number.isInteger(n)) {
+    throw new Error('subfactorial requires a non-negative integer');
+  }
+  if (n === 0) return 1;
+  if (n === 1) return 0;
+  if (n > SUBFACTORIAL_MAX_FINITE) return Infinity;
+
+  // Use recurrence: !n = (n-1) * (!(n-1) + !(n-2))
+  let prev2 = 1; // !(0)
+  let prev1 = 0; // !(1)
+
+  for (let k = 2; k <= n; k++) {
+    const current = (k - 1) * (prev1 + prev2);
+    prev2 = prev1;
+    prev1 = current;
+  }
+
+  return prev1;
+};
+
 export const subfactorial = mathTyped('subfactorial', {
-  number: (n: number): number => {
-    if (n < 0 || !Number.isInteger(n)) {
-      throw new Error('subfactorial requires a non-negative integer');
-    }
-    if (n === 0) return 1;
-    if (n === 1) return 0;
-    if (n > SUBFACTORIAL_MAX_FINITE) return Infinity;
-
-    // Use recurrence: !n = (n-1) * (!(n-1) + !(n-2))
-    let prev2 = 1; // !(0)
-    let prev1 = 0; // !(1)
-
-    for (let k = 2; k <= n; k++) {
-      const current = (k - 1) * (prev1 + prev2);
-      prev2 = prev1;
-      prev1 = current;
-    }
-
-    return prev1;
-  },
+  number: subfactorialNumber,
+  // An exact argument keeps an exact result (#1860).
+  ...unaryExactRows(
+    'subfactorial',
+    subfactorialNumber,
+    (n) => n >= 0n,
+    subfactorialBigInt,
+    fractionOf
+  ),
 });
 
 // =============================================================================
@@ -325,24 +458,34 @@ export const subfactorial = mathTyped('subfactorial', {
  * prime(4)  // => 7
  * prime(10) // => 29
  */
-export const prime = mathTyped('prime', {
-  number: (n: number): number => {
-    if (n < 1 || !Number.isInteger(n)) {
-      throw new Error('prime requires a positive integer');
-    }
-    const small = [2, 3, 5, 7, 11, 13];
-    if (n <= small.length) return small[n - 1];
+const primeNumber = (n: number): number => {
+  if (n < 1 || !Number.isInteger(n)) {
+    throw new Error('prime requires a positive integer');
+  }
+  const small = [2, 3, 5, 7, 11, 13];
+  if (n <= small.length) return small[n - 1];
 
-    // Upper bound for nth prime: p_n < n * (ln(n) + ln(ln(n))) for n >= 6
-    const lnN = Math.log(n);
-    const limit = Math.ceil(n * (lnN + Math.log(lnN)));
-    assertLoopOrder('prime', 'sieve limit', limit, PRIME_SIEVE_MAX);
-    const { nth } = _walkPrimes(limit, n);
-    if (nth === 0) {
-      throw new Error('prime: sieve too small (internal error)');
-    }
-    return nth;
-  },
+  // Upper bound for nth prime: p_n < n * (ln(n) + ln(ln(n))) for n >= 6
+  const lnN = Math.log(n);
+  const limit = Math.ceil(n * (lnN + Math.log(lnN)));
+  assertLoopOrder('prime', 'sieve limit', limit, PRIME_SIEVE_MAX);
+  const { nth } = _walkPrimes(limit, n);
+  if (nth === 0) {
+    throw new Error('prime: sieve too small (internal error)');
+  }
+  return nth;
+};
+
+export const prime = mathTyped('prime', {
+  number: primeNumber,
+  // An exact argument keeps an exact result (#1860).
+  ...unaryExactRows(
+    'prime',
+    primeNumber,
+    (n) => n >= 1n,
+    (n) => BigInt(primeNumber(Number(n))),
+    fractionOf
+  ),
 });
 
 /**
@@ -401,20 +544,24 @@ function _walkPrimes(limit: number, target: number): { count: number; nth: numbe
  * nextPrime(7)  // => 11
  * nextPrime(10) // => 11
  */
+const nextPrimeNumber = (n: number): number => {
+  if (!Number.isFinite(n) || n >= Number.MAX_SAFE_INTEGER) {
+    throw new RangeError('nextPrime requires a finite number below Number.MAX_SAFE_INTEGER');
+  }
+  if (n < 0) throw new Error('nextPrime requires a non-negative number');
+  let candidate = Math.floor(n) + 1;
+  if (candidate <= 2) return 2;
+  if (candidate % 2 === 0) candidate++;
+  while (!_isPrime(candidate)) {
+    candidate += 2;
+  }
+  return candidate;
+};
+
 export const nextPrime = mathTyped('nextPrime', {
-  number: (n: number): number => {
-    if (!Number.isFinite(n) || n >= Number.MAX_SAFE_INTEGER) {
-      throw new RangeError('nextPrime requires a finite number below Number.MAX_SAFE_INTEGER');
-    }
-    if (n < 0) throw new Error('nextPrime requires a non-negative number');
-    let candidate = Math.floor(n) + 1;
-    if (candidate <= 2) return 2;
-    if (candidate % 2 === 0) candidate++;
-    while (!_isPrime(candidate)) {
-      candidate += 2;
-    }
-    return candidate;
-  },
+  number: nextPrimeNumber,
+  // An exact argument keeps an exact result (#1860).
+  ...unaryExactRows('nextPrime', nextPrimeNumber, (n) => n >= 0n, nextPrimeBigInt, fractionOf),
 });
 
 /**
@@ -445,14 +592,24 @@ function _isPrime(n: number): boolean {
  * primePi(10) // => 4 (primes: 2, 3, 5, 7)
  * primePi(1)  // => 0
  */
+const primePiNumber = (n: number): number => {
+  if (n !== n) return NaN;
+  if (n < 2) return 0;
+  const limit = Math.floor(n);
+  assertLoopOrder('primePi', 'n', limit, PRIME_SIEVE_MAX);
+  return _walkPrimes(limit, Infinity).count;
+};
+
 export const primePi = mathTyped('primePi', {
-  number: (n: number): number => {
-    if (n !== n) return NaN;
-    if (n < 2) return 0;
-    const limit = Math.floor(n);
-    assertLoopOrder('primePi', 'n', limit, PRIME_SIEVE_MAX);
-    return _walkPrimes(limit, Infinity).count;
-  },
+  number: primePiNumber,
+  // An exact argument keeps an exact result (#1860).
+  ...unaryExactRows(
+    'primePi',
+    primePiNumber,
+    () => true,
+    (n) => (n < 2n ? 0n : BigInt(primePiNumber(Number(n)))),
+    fractionOf
+  ),
 });
 
 // =============================================================================
@@ -471,22 +628,32 @@ export const primePi = mathTyped('primePi', {
  * primeFactors(60)  // => [2, 2, 3, 5]
  * primeFactors(7)   // => [7]
  */
+const primeFactorsNumber = (n: number): number[] => {
+  if (n < 2 || !Number.isInteger(n)) {
+    throw new Error('primeFactors requires an integer >= 2');
+  }
+  const factors: number[] = [];
+  let m = n;
+  for (let d = 2; d * d <= m; d++) {
+    while (m % d === 0) {
+      factors.push(d);
+      m /= d;
+    }
+  }
+  if (m > 1) factors.push(m);
+  return factors;
+};
+
 export const primeFactors = mathTyped('primeFactors', {
-  number: (n: number): number[] => {
-    if (n < 2 || !Number.isInteger(n)) {
-      throw new Error('primeFactors requires an integer >= 2');
-    }
-    const factors: number[] = [];
-    let m = n;
-    for (let d = 2; d * d <= m; d++) {
-      while (m % d === 0) {
-        factors.push(d);
-        m /= d;
-      }
-    }
-    if (m > 1) factors.push(m);
-    return factors;
-  },
+  number: primeFactorsNumber,
+  // An exact argument keeps an exact result (#1860).
+  ...unaryExactRows(
+    'primeFactors',
+    primeFactorsNumber,
+    (n) => n >= 2n,
+    primeFactorsBigInt,
+    fractionsOf
+  ),
 });
 
 // =============================================================================
@@ -504,22 +671,26 @@ export const primeFactors = mathTyped('primeFactors', {
  * divisors(12) // => [1, 2, 3, 4, 6, 12]
  * divisors(7)  // => [1, 7]
  */
+const divisorsNumber = (n: number): number[] => {
+  if (n < 1 || !Number.isInteger(n)) {
+    throw new Error('divisors requires a positive integer');
+  }
+  assertLoopOrder('divisors', 'sqrt(n)', Math.sqrt(n), DIVISOR_LOOP_MAX);
+  const small: number[] = [];
+  const large: number[] = [];
+  for (let i = 1; i * i <= n; i++) {
+    if (n % i === 0) {
+      small.push(i);
+      if (i !== n / i) large.push(n / i);
+    }
+  }
+  return small.concat(large.reverse());
+};
+
 export const divisors = mathTyped('divisors', {
-  number: (n: number): number[] => {
-    if (n < 1 || !Number.isInteger(n)) {
-      throw new Error('divisors requires a positive integer');
-    }
-    assertLoopOrder('divisors', 'sqrt(n)', Math.sqrt(n), DIVISOR_LOOP_MAX);
-    const small: number[] = [];
-    const large: number[] = [];
-    for (let i = 1; i * i <= n; i++) {
-      if (n % i === 0) {
-        small.push(i);
-        if (i !== n / i) large.push(n / i);
-      }
-    }
-    return small.concat(large.reverse());
-  },
+  number: divisorsNumber,
+  // An exact argument keeps an exact result (#1860).
+  ...unaryExactRows('divisors', divisorsNumber, (n) => n >= 1n, divisorsBigInt, fractionsOf),
 });
 
 // =============================================================================
@@ -537,22 +708,26 @@ export const divisors = mathTyped('divisors', {
  * eulerPhi(10) // => 4 (1, 3, 7, 9)
  * eulerPhi(12) // => 4 (1, 5, 7, 11)
  */
+const eulerPhiNumber = (n: number): number => {
+  if (n < 1 || !Number.isInteger(n)) {
+    throw new Error('eulerPhi requires a positive integer');
+  }
+  let result = n;
+  let m = n;
+  for (let p = 2; p * p <= m; p++) {
+    if (m % p === 0) {
+      while (m % p === 0) m /= p;
+      result -= result / p;
+    }
+  }
+  if (m > 1) result -= result / m;
+  return result;
+};
+
 export const eulerPhi = mathTyped('eulerPhi', {
-  number: (n: number): number => {
-    if (n < 1 || !Number.isInteger(n)) {
-      throw new Error('eulerPhi requires a positive integer');
-    }
-    let result = n;
-    let m = n;
-    for (let p = 2; p * p <= m; p++) {
-      if (m % p === 0) {
-        while (m % p === 0) m /= p;
-        result -= result / p;
-      }
-    }
-    if (m > 1) result -= result / m;
-    return result;
-  },
+  number: eulerPhiNumber,
+  // An exact argument keeps an exact result (#1860).
+  ...unaryExactRows('eulerPhi', eulerPhiNumber, (n) => n >= 1n, eulerPhiBigInt, fractionOf),
 });
 
 // =============================================================================
@@ -583,7 +758,25 @@ export const divisorSigma = mathTyped('divisorSigma', {
   'number, number': (n: number, k: number): number => {
     return _divisorSigmaImpl(n, k);
   },
+  // Exact arguments keep an exact result (#1860): the product formula on the factorization.
+  bigint: (n: bigint): bigint => divisorSigmaExact(n, 1n),
+  'bigint, bigint': divisorSigmaExact,
+  Fraction: (n: Fraction): Fraction =>
+    fractionOf(divisorSigmaExact(...exactIntegerPair('divisorSigma', _divisorSigmaImpl, n, 1n))),
+  'Fraction, bigint | Fraction': (n: Fraction, k: bigint | Fraction): Fraction =>
+    fractionOf(divisorSigmaExact(...exactIntegerPair('divisorSigma', _divisorSigmaImpl, n, k))),
+  'bigint, Fraction': (n: bigint, k: Fraction): Fraction =>
+    fractionOf(divisorSigmaExact(...exactIntegerPair('divisorSigma', _divisorSigmaImpl, n, k))),
 });
+
+/** sigma_k(n) of two bigints, with the checks of the number row. */
+function divisorSigmaExact(n: bigint, k: bigint): bigint {
+  if (n < 1n || k < 0n) {
+    _divisorSigmaImpl(n < 1n ? Number(n) : 1, Number(k));
+    throw new RangeError('divisorSigma: the argument is out of the domain');
+  }
+  return divisorSigmaBigInt(n, k);
+}
 
 function _divisorSigmaImpl(n: number, k: number): number {
   if (n < 1 || !Number.isInteger(n)) {
@@ -619,32 +812,42 @@ function _divisorSigmaImpl(n: number, k: number): number {
  * carmichaelLambda(8)  // => 2
  * carmichaelLambda(15) // => 4
  */
-export const carmichaelLambda = mathTyped('carmichaelLambda', {
-  number: (n: number): number => {
-    if (n < 1 || !Number.isInteger(n)) {
-      throw new Error('carmichaelLambda requires a positive integer');
-    }
-    if (n === 1) return 1;
+const carmichaelLambdaNumber = (n: number): number => {
+  if (n < 1 || !Number.isInteger(n)) {
+    throw new Error('carmichaelLambda requires a positive integer');
+  }
+  if (n === 1) return 1;
 
-    // Factor n into prime powers, compute lambda for each, take LCM
-    let m = n;
-    let result = 1;
-    for (let p = 2; p * p <= m; p++) {
-      if (m % p === 0) {
-        let pk = 1;
-        while (m % p === 0) {
-          pk *= p;
-          m /= p;
-        }
-        const lam = _carmichaelPrimePower(p, pk);
-        result = _lcm(result, lam);
+  // Factor n into prime powers, compute lambda for each, take LCM
+  let m = n;
+  let result = 1;
+  for (let p = 2; p * p <= m; p++) {
+    if (m % p === 0) {
+      let pk = 1;
+      while (m % p === 0) {
+        pk *= p;
+        m /= p;
       }
+      const lam = _carmichaelPrimePower(p, pk);
+      result = _lcm(result, lam);
     }
-    if (m > 1) {
-      result = _lcm(result, m - 1);
-    }
-    return result;
-  },
+  }
+  if (m > 1) {
+    result = _lcm(result, m - 1);
+  }
+  return result;
+};
+
+export const carmichaelLambda = mathTyped('carmichaelLambda', {
+  number: carmichaelLambdaNumber,
+  // An exact argument keeps an exact result (#1860).
+  ...unaryExactRows(
+    'carmichaelLambda',
+    carmichaelLambdaNumber,
+    (n) => n >= 1n,
+    carmichaelLambdaBigInt,
+    fractionOf
+  ),
 });
 
 function _carmichaelPrimePower(p: number, pk: number): number {
@@ -691,25 +894,29 @@ function _lcm(a: number, b: number): number {
  * moebiusMu(4)  // => 0 (4 = 2^2, squared factor)
  * moebiusMu(30) // => -1 (30 = 2*3*5, three distinct primes)
  */
-export const moebiusMu = mathTyped('moebiusMu', {
-  number: (n: number): number => {
-    if (n < 1 || !Number.isInteger(n)) {
-      throw new Error('moebiusMu requires a positive integer');
-    }
-    if (n === 1) return 1;
+const moebiusMuNumber = (n: number): number => {
+  if (n < 1 || !Number.isInteger(n)) {
+    throw new Error('moebiusMu requires a positive integer');
+  }
+  if (n === 1) return 1;
 
-    let m = n;
-    let numFactors = 0;
-    for (let p = 2; p * p <= m; p++) {
-      if (m % p === 0) {
-        m /= p;
-        if (m % p === 0) return 0; // squared factor
-        numFactors++;
-      }
+  let m = n;
+  let numFactors = 0;
+  for (let p = 2; p * p <= m; p++) {
+    if (m % p === 0) {
+      m /= p;
+      if (m % p === 0) return 0; // squared factor
+      numFactors++;
     }
-    if (m > 1) numFactors++;
-    return numFactors % 2 === 0 ? 1 : -1;
-  },
+  }
+  if (m > 1) numFactors++;
+  return numFactors % 2 === 0 ? 1 : -1;
+};
+
+export const moebiusMu = mathTyped('moebiusMu', {
+  number: moebiusMuNumber,
+  // An exact argument keeps an exact result (#1860).
+  ...unaryExactRows('moebiusMu', moebiusMuNumber, (n) => n >= 1n, moebiusMuBigInt, fractionOf),
 });
 
 // =============================================================================
@@ -730,32 +937,48 @@ export const moebiusMu = mathTyped('moebiusMu', {
  * jacobiSymbol(5, 21) // => 1
  * jacobiSymbol(7, 15) // => -1
  */
+const jacobiSymbolNumber = (a: number, n: number): number => {
+  if (n < 1 || !Number.isInteger(n) || n % 2 === 0) {
+    throw new Error('jacobiSymbol: n must be a positive odd integer');
+  }
+  if (!Number.isInteger(a)) {
+    throw new Error('jacobiSymbol: a must be an integer');
+  }
+  if (n === 1) return 1;
+
+  a = ((a % n) + n) % n;
+  let result = 1;
+  let aa = a;
+  let nn = n;
+
+  while (aa !== 0) {
+    while (aa % 2 === 0) {
+      aa /= 2;
+      if (nn % 8 === 3 || nn % 8 === 5) result = -result;
+    }
+    [aa, nn] = [nn, aa];
+    if (aa % 4 === 3 && nn % 4 === 3) result = -result;
+    aa = aa % nn;
+  }
+  return nn === 1 ? result : 0;
+};
+
+/** The Jacobi symbol of two bigints, with the checks of the number row. */
+function jacobiExact(a: bigint, n: bigint): bigint {
+  if (n < 1n || n % 2n === 0n) {
+    return refuseLike('jacobiSymbol', (v) => jacobiSymbolNumber(Number(a), v), Number(n));
+  }
+  return jacobiBigInt(a, n);
+}
+
 export const jacobiSymbol = mathTyped('jacobiSymbol', {
-  'number, number': (a: number, n: number): number => {
-    if (n < 1 || !Number.isInteger(n) || n % 2 === 0) {
-      throw new Error('jacobiSymbol: n must be a positive odd integer');
-    }
-    if (!Number.isInteger(a)) {
-      throw new Error('jacobiSymbol: a must be an integer');
-    }
-    if (n === 1) return 1;
-
-    a = ((a % n) + n) % n;
-    let result = 1;
-    let aa = a;
-    let nn = n;
-
-    while (aa !== 0) {
-      while (aa % 2 === 0) {
-        aa /= 2;
-        if (nn % 8 === 3 || nn % 8 === 5) result = -result;
-      }
-      [aa, nn] = [nn, aa];
-      if (aa % 4 === 3 && nn % 4 === 3) result = -result;
-      aa = aa % nn;
-    }
-    return nn === 1 ? result : 0;
-  },
+  'number, number': jacobiSymbolNumber,
+  // Exact arguments keep an exact result (#1860).
+  'bigint, bigint': (a: bigint, n: bigint): bigint => jacobiExact(a, n),
+  'bigint | Fraction, Fraction': (a: bigint | Fraction, n: Fraction): Fraction =>
+    fractionOf(jacobiExact(...exactIntegerPair('jacobiSymbol', jacobiSymbolNumber, a, n))),
+  'Fraction, bigint': (a: Fraction, n: bigint): Fraction =>
+    fractionOf(jacobiExact(...exactIntegerPair('jacobiSymbol', jacobiSymbolNumber, a, n))),
 });
 
 // =============================================================================
@@ -846,21 +1069,31 @@ function _modInverse(a: number, m: number): number {
  * lucasL(5)  // => 11
  * lucasL(10) // => 123
  */
+const lucasLNumber = (n: number): number => {
+  if (n < 0 || !Number.isInteger(n)) {
+    throw new Error('lucasL requires a non-negative integer');
+  }
+  if (n === 0) return 2;
+  if (n === 1) return 1;
+  if (n > LUCAS_MAX_FINITE) return Infinity;
+  let a = 2;
+  let b = 1;
+  for (let i = 2; i <= n; i++) {
+    [a, b] = [b, a + b];
+  }
+  return b;
+};
+
 export const lucasL = mathTyped('lucasL', {
-  number: (n: number): number => {
-    if (n < 0 || !Number.isInteger(n)) {
-      throw new Error('lucasL requires a non-negative integer');
-    }
-    if (n === 0) return 2;
-    if (n === 1) return 1;
-    if (n > LUCAS_MAX_FINITE) return Infinity;
-    let a = 2;
-    let b = 1;
-    for (let i = 2; i <= n; i++) {
-      [a, b] = [b, a + b];
-    }
-    return b;
-  },
+  number: lucasLNumber,
+  // An exact argument keeps an exact result (#1860).
+  ...unaryExactRows(
+    'lucasL',
+    lucasLNumber,
+    (n) => n >= 0n,
+    (n) => lucasBigInt('lucasL', n),
+    fractionOf
+  ),
 });
 
 // =============================================================================
@@ -883,22 +1116,26 @@ export const lucasL = mathTyped('lucasL', {
  * partitions(4) // => 5 (4, 3+1, 2+2, 2+1+1, 1+1+1+1)
  * partitions(5) // => 7
  */
+const partitionsNumber = (n: number): number => {
+  if (n < 0 || !Number.isInteger(n)) {
+    throw new Error('partitions requires a non-negative integer');
+  }
+  if (n >= PARTITIONS_FIRST_INFINITE) return Infinity;
+  // dp[i] = number of partitions of i
+  const dp = new Array(n + 1).fill(0);
+  dp[0] = 1;
+  for (let k = 1; k <= n; k++) {
+    for (let i = k; i <= n; i++) {
+      dp[i] += dp[i - k];
+    }
+  }
+  return dp[n];
+};
+
 export const partitions = mathTyped('partitions', {
-  number: (n: number): number => {
-    if (n < 0 || !Number.isInteger(n)) {
-      throw new Error('partitions requires a non-negative integer');
-    }
-    if (n >= PARTITIONS_FIRST_INFINITE) return Infinity;
-    // dp[i] = number of partitions of i
-    const dp = new Array(n + 1).fill(0);
-    dp[0] = 1;
-    for (let k = 1; k <= n; k++) {
-      for (let i = k; i <= n; i++) {
-        dp[i] += dp[i - k];
-      }
-    }
-    return dp[n];
-  },
+  number: partitionsNumber,
+  // An exact argument keeps an exact result (#1860).
+  ...unaryExactRows('partitions', partitionsNumber, (n) => n >= 0n, partitionsBigInt, fractionOf),
 });
 
 // =============================================================================
@@ -915,22 +1152,32 @@ export const partitions = mathTyped('partitions', {
  * harmonicNumber(1) // => 1
  * harmonicNumber(4) // => 2.0833... (1 + 1/2 + 1/3 + 1/4)
  */
+const harmonicNumberNumber = (n: number): number => {
+  if (n < 1 || !Number.isInteger(n)) {
+    throw new Error('harmonicNumber requires a positive integer');
+  }
+  if (n > HARMONIC_SERIES_FROM) {
+    // H(n) = ln n + gamma + 1/(2n) - 1/(12 n^2) + 1/(120 n^4) - 1/(252 n^6) + O(1/n^8)
+    const r = 1 / (n * n);
+    return Math.log(n) + EULER_GAMMA + 1 / (2 * n) - r * (1 / 12 - r * (1 / 120 - r * (1 / 252)));
+  }
+  let sum = 0;
+  for (let i = 1; i <= n; i++) {
+    sum += 1 / i;
+  }
+  return sum;
+};
+
 export const harmonicNumber = mathTyped('harmonicNumber', {
-  number: (n: number): number => {
-    if (n < 1 || !Number.isInteger(n)) {
-      throw new Error('harmonicNumber requires a positive integer');
-    }
-    if (n > HARMONIC_SERIES_FROM) {
-      // H(n) = ln n + gamma + 1/(2n) - 1/(12 n^2) + 1/(120 n^4) - 1/(252 n^6) + O(1/n^8)
-      const r = 1 / (n * n);
-      return Math.log(n) + EULER_GAMMA + 1 / (2 * n) - r * (1 / 12 - r * (1 / 120 - r * (1 / 252)));
-    }
-    let sum = 0;
-    for (let i = 1; i <= n; i++) {
-      sum += 1 / i;
-    }
-    return sum;
-  },
+  number: harmonicNumberNumber,
+  // An exact argument keeps an exact result (#1860).
+  ...unaryExactRows(
+    'harmonicNumber',
+    harmonicNumberNumber,
+    (n) => n >= 1n,
+    harmonicFraction,
+    (h: Fraction) => h
+  ),
 });
 
 // =============================================================================
@@ -957,7 +1204,31 @@ export const integerDigits = mathTyped('integerDigits', {
   'number, number': (n: number, base: number): number[] => {
     return _integerDigitsImpl(n, base);
   },
+  // Exact arguments keep exact digits (#1860), at every size of n.
+  bigint: (n: bigint): bigint[] => integerDigitsExact(n, 10n),
+  'bigint, bigint': (n: bigint, base: bigint): bigint[] => integerDigitsExact(n, base),
+  Fraction: (n: Fraction): Fraction[] =>
+    fractionsOf(
+      integerDigitsExact(...exactIntegerPair('integerDigits', _integerDigitsImpl, n, 10n))
+    ),
+  'Fraction, bigint | Fraction': (n: Fraction, base: bigint | Fraction): Fraction[] =>
+    fractionsOf(
+      integerDigitsExact(...exactIntegerPair('integerDigits', _integerDigitsImpl, n, base))
+    ),
+  'bigint, Fraction': (n: bigint, base: Fraction): Fraction[] =>
+    fractionsOf(
+      integerDigitsExact(...exactIntegerPair('integerDigits', _integerDigitsImpl, n, base))
+    ),
 });
+
+/** The digits of two bigints, with the checks of the number row. */
+function integerDigitsExact(n: bigint, base: bigint): bigint[] {
+  if (n < 0n || base < 2n) {
+    _integerDigitsImpl(n < 0n ? Number(n) : 0, Number(base));
+    throw new RangeError('integerDigits: the argument is out of the domain');
+  }
+  return integerDigitsBigInt(n, base);
+}
 
 function _integerDigitsImpl(n: number, base: number): number[] {
   if (n < 0 || !Number.isInteger(n)) {

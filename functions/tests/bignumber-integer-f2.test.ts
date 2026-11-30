@@ -283,9 +283,11 @@ describe('#1164 B2 combinationsWithRep: the same root cause as combinations', ()
     expect(fn('combinationsWithRep')(1e20, 2)).toBe(5e39);
   });
 
-  it('#1164 a bigint or a Fraction argument is read as a number', () => {
-    expect(fn('combinationsWithRep')(5n, 2n)).toBe(15);
-    expect(fn('combinationsWithRep')(F(5n), F(2n))).toBe(15);
+  it('#1164 a bigint or a Fraction argument keeps its exact type (#1860)', () => {
+    // #1860 changed these from the number 15: exact arguments give an exact result.
+    expect(fn('combinationsWithRep')(5n, 2n)).toBe(15n);
+    expect(String(fn('combinationsWithRep')(F(5n), F(2n)))).toBe('15');
+    expect(fn('combinationsWithRep')(5n, 2)).toBe(15);
   });
 });
 

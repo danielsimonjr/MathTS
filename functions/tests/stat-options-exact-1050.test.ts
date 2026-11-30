@@ -13,7 +13,8 @@ const isBig = (x: unknown): boolean => (x as { isBigNumber?: boolean })?.isBigNu
 describe('#1050 options objects on exact data', () => {
   it('bigint data with skipNaN gives the result without options', () => {
     expect(variance([1n, 2n, 3n], { skipNaN: true })).toBe(variance([1n, 2n, 3n]));
-    expect(mean([1n, 2n, 3n], { skipNaN: true })).toBe(mean([1n, 2n, 3n]));
+    // #1860: the mean of bigints is a Fraction (a new object each call), so compare the values.
+    expect(mean([1n, 2n, 3n], { skipNaN: true })).toEqual(mean([1n, 2n, 3n]));
   });
 
   it('ddof 0 and 1 match the uncorrected and unbiased normalizations', () => {

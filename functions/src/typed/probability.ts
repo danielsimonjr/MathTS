@@ -34,6 +34,12 @@ import { mathTyped, BigNumber, isBigNumber } from '@danielsimonjr/mathts-core';
 import { bigintToNumber } from '@danielsimonjr/mathts-core/internal';
 import { Fraction } from '@danielsimonjr/mathts-core';
 import { factorySignatures } from './factory-signatures.js';
+import {
+  factorialBigInt,
+  fallingProductBigInt,
+  fractionOf,
+  integerOfFraction,
+} from './exact-integers.js';
 import type { IMatrix as Matrix } from '@danielsimonjr/mathts-core';
 import { deepMap } from '../utils/collection.js';
 import { assertAllocSize, assertLoopOrder } from '../utils/limits.js';
@@ -156,6 +162,57 @@ function integerOfExact(value: bigint | Fraction): bigint {
     throw new TypeError('Positive integer value expected in function combinations');
   }
   return value.numerator;
+}
+
+/**
+ * The integer of an exact count argument of `permutations` or `combinationsWithRep`.
+ * @throws TypeError for a non-integer Fraction, with the text of the number row
+ */
+function exactCountOf(fn: string, value: bigint | Fraction): bigint {
+  if (typeof value === 'bigint') return value;
+  const integer = integerOfFraction(value);
+  if (integer === undefined) {
+    throw new TypeError(`Positive integer value expected in function ${fn}`);
+  }
+  return integer;
+}
+
+/**
+ * `permutations` of one bigint: n! exactly.
+ * @throws RangeError for a negative n (the error of the number row), or above the size limit
+ */
+function permutationsOfBigInt(n: bigint): bigint {
+  if (n < 0n) throw new RangeError('Value must be non-negative');
+  return factorialBigInt('permutations', n);
+}
+
+/**
+ * `permutations` of two bigints: n (n - 1) ... (n - k + 1) exactly, with the checks of the number row.
+ * @throws TypeError when an argument is negative or when k > n
+ */
+function permutationsOfBigInts(n: bigint, k: bigint): bigint {
+  if (n < 0n || k < 0n) {
+    throw new TypeError('Positive integer value expected in function permutations');
+  }
+  if (k > n) {
+    throw new TypeError('second argument k must be less than or equal to first argument n');
+  }
+  return fallingProductBigInt('permutations', n, k);
+}
+
+/**
+ * `combinationsWithRep` of two bigints: the exact multiset coefficient C(n + k - 1, k), with the
+ * checks of the number row.
+ * @throws TypeError when an argument is negative or when n is 0
+ */
+function combinationsWithRepBigInt(n: bigint, k: bigint): bigint {
+  if (n < 0n || k < 0n) {
+    throw new TypeError('Positive integer value expected in function combinationsWithRep');
+  }
+  if (n < 1n) throw new TypeError('k must be less than or equal to n + k - 1');
+  const steps = k < n - 1n ? k : n - 1n;
+  assertLoopOrder('combinationsWithRep', 'min(k, n - 1)', Number(steps));
+  return binomialBigInt(n + k - 1n, k);
 }
 
 /**
@@ -372,7 +429,7 @@ function combinationsWithRepBigNumber(n: BigNumber, k: BigNumber): BigNumber {
  * WITH replacement: C(n + k - 1, k).
  *
  * Two BigNumbers (or a BigNumber and a number) give the exact value as a BigNumber, rounded one
- * time to the precision.
+ * time to the precision. Two bigints give the exact bigint, and a Fraction the exact Fraction.
  *
  * @example
  * combinationsWithRep(7, 5)  // 462
@@ -380,13 +437,23 @@ function combinationsWithRepBigNumber(n: BigNumber, k: BigNumber): BigNumber {
  */
 export const combinationsWithRep = mathTyped('combinationsWithRep', {
   'number, number': combinationsWithRepOfNumbers,
-  // A bigint or a Fraction is read as a number, as in `combinations`.
-  'bigint | Fraction, number | bigint | Fraction': (
-    n: bigint | Fraction,
-    k: number | bigint | Fraction
-  ): number => combinationsWithRepOfNumbers(scalarToNumber(n), scalarToNumber(k)),
+  // With a number argument, a bigint or a Fraction is read as a number, as in `combinations`.
+  'bigint | Fraction, number': (n: bigint | Fraction, k: number): number =>
+    combinationsWithRepOfNumbers(scalarToNumber(n), k),
   'number, bigint | Fraction': (n: number, k: bigint | Fraction): number =>
     combinationsWithRepOfNumbers(n, scalarToNumber(k)),
+  // Exact arguments keep an exact result (#1860): two bigints give the bigint, and a Fraction gives
+  // a Fraction. The number result above lost digits from C(57, 28) on (2^53).
+  'bigint, bigint': (n: bigint, k: bigint): bigint => combinationsWithRepBigInt(n, k),
+  'bigint | Fraction, Fraction': (n: bigint | Fraction, k: Fraction): Fraction =>
+    fractionOf(
+      combinationsWithRepBigInt(
+        exactCountOf('combinationsWithRep', n),
+        exactCountOf('combinationsWithRep', k)
+      )
+    ),
+  'Fraction, bigint': (n: Fraction, k: bigint): Fraction =>
+    fractionOf(combinationsWithRepBigInt(exactCountOf('combinationsWithRep', n), k)),
   'BigNumber, BigNumber': combinationsWithRepBigNumber,
   'BigNumber, number': (n: BigNumber, k: number): BigNumber =>
     combinationsWithRepBigNumber(n, BigNumber.fromNumber(k)),
@@ -611,7 +678,8 @@ function permutationsBigNumber(n: BigNumber, k: BigNumber): BigNumber {
  *
  * When called with a single argument, returns n! (all permutations of n items).
  * Two BigNumbers (or a BigNumber and a number) give the exact value as a BigNumber, rounded one
- * time to the precision. An Array or a Matrix of `n` (or of `k`) gives the collection of the results.
+ * time to the precision. A bigint gives the exact bigint and an integer Fraction the exact
+ * Fraction; a number beside them gives a number. An Array or a Matrix of `n` (or of `k`) gives the collection of the results.
  *
  * @example
  * permutations(5)     // 120  (= 5!)
@@ -620,7 +688,16 @@ function permutationsBigNumber(n: BigNumber, k: BigNumber): BigNumber {
 export const permutations = /* #__PURE__ */ unaryCollectionCallback(
   mathTyped('permutations', {
     number: permutationsOfNumber,
-    'bigint | Fraction': (n: bigint | Fraction): number => permutationsOfNumber(scalarToNumber(n)),
+    // An exact argument keeps an exact result (#1860): n! as a bigint, or as a Fraction for an
+    // integer Fraction. A non-integer Fraction has the irrational value gamma(n + 1), a number,
+    // as sqrt(fraction(2)) is.
+    bigint: (n: bigint): bigint => permutationsOfBigInt(n),
+    Fraction: (n: Fraction): Fraction | number => {
+      const integer = integerOfFraction(n);
+      return integer === undefined
+        ? permutationsOfNumber(n.valueOf())
+        : fractionOf(permutationsOfBigInt(integer));
+    },
     BigNumber: (n: BigNumber): BigNumber => {
       if (!n.isInteger()) throw new Error('Integer BigNumber expected');
       if (n.isNegative()) throw new Error('Value must be non-negative');
@@ -628,10 +705,17 @@ export const permutations = /* #__PURE__ */ unaryCollectionCallback(
       return roundedRangeProduct(1n, n.toBigInt());
     },
     'number, number': permutationsOfNumbers,
-    'bigint | Fraction, number | bigint | Fraction': (
-      n: bigint | Fraction,
-      k: number | bigint | Fraction
-    ): number => permutationsOfNumbers(scalarToNumber(n), scalarToNumber(k)),
+    // With a number argument, an exact argument is read as a number, as in `combinations`.
+    'bigint | Fraction, number': (n: bigint | Fraction, k: number): number =>
+      permutationsOfNumbers(scalarToNumber(n), k),
+    // Exact arguments keep an exact result (#1860).
+    'bigint, bigint': (n: bigint, k: bigint): bigint => permutationsOfBigInts(n, k),
+    'bigint | Fraction, Fraction': (n: bigint | Fraction, k: Fraction): Fraction =>
+      fractionOf(
+        permutationsOfBigInts(exactCountOf('permutations', n), exactCountOf('permutations', k))
+      ),
+    'Fraction, bigint': (n: Fraction, k: bigint): Fraction =>
+      fractionOf(permutationsOfBigInts(exactCountOf('permutations', n), k)),
     'number, bigint | Fraction': (n: number, k: bigint | Fraction): number =>
       permutationsOfNumbers(n, scalarToNumber(k)),
     'BigNumber, BigNumber': permutationsBigNumber,
@@ -799,12 +883,14 @@ export const pickRandom = mathTyped('pickRandom', {
   'Array | Matrix': (arr: unknown[] | Matrix): unknown => _pick(entries(arr), 1, undefined)[0],
   'Array | Matrix, number': (arr: unknown[] | Matrix, n: number): unknown[] =>
     _pick(entries(arr), n, undefined),
+  // The weights are flattened as the values are, so nested weights of the shape of the values
+  // give one weight per entry (mathjs does the same).
   'Array | Matrix, Array': (arr: unknown[] | Matrix, weights: number[]): unknown =>
-    _pick(entries(arr), 1, weights)[0],
+    _pick(entries(arr), 1, entries(weights) as number[])[0],
   'Array | Matrix, number, Array': (arr: unknown[] | Matrix, n: number, weights: number[]) =>
-    _pick(entries(arr), n, weights),
+    _pick(entries(arr), n, entries(weights) as number[]),
   'Array | Matrix, Array, number': (arr: unknown[] | Matrix, weights: number[], n: number) =>
-    _pick(entries(arr), n, weights),
+    _pick(entries(arr), n, entries(weights) as number[]),
   // The options object of mathjs: `{ number, weights, elementWise }`.
   'Array | Matrix, Object': (arr: unknown[] | Matrix, options: PickRandomOptions): unknown =>
     pickWithOptions(arr, options),
@@ -818,11 +904,31 @@ export const pickRandom = mathTyped('pickRandom', {
     options: PickRandomOptions & { number?: undefined; elementWise?: true }
   ): PickRandomLeaf<T>;
   (values: readonly unknown[] | Matrix, options: PickRandomOptions): unknown;
-  <T>(values: readonly T[], weights?: number[]): PickRandomLeaf<T>;
-  <T>(values: readonly T[], count: number, weights?: number[]): PickRandomLeaf<T>[];
-  <T>(values: readonly T[], weights: number[], count: number): PickRandomLeaf<T>[];
-  (values: Matrix, weights?: number[]): unknown;
-  (values: Matrix, count: number, weights?: number[]): unknown[];
+  <T>(
+    values: readonly T[],
+    weights?: readonly number[] | readonly (readonly number[])[]
+  ): PickRandomLeaf<T>;
+  <T>(
+    values: readonly T[],
+    count: number,
+    weights?: readonly number[] | readonly (readonly number[])[]
+  ): PickRandomLeaf<T>[];
+  <T>(
+    values: readonly T[],
+    weights: readonly number[] | readonly (readonly number[])[],
+    count: number
+  ): PickRandomLeaf<T>[];
+  (values: Matrix, weights?: readonly number[] | readonly (readonly number[])[]): unknown;
+  (
+    values: Matrix,
+    count: number,
+    weights?: readonly number[] | readonly (readonly number[])[]
+  ): unknown[];
+  (
+    values: Matrix,
+    weights: readonly number[] | readonly (readonly number[])[],
+    count: number
+  ): unknown[];
 };
 
 type PickRandomLeaf<T> = T extends readonly (infer Entry)[] ? PickRandomLeaf<Entry> : T;
@@ -867,8 +973,10 @@ function pickWithOptions(values: unknown[] | Matrix, options: PickRandomOptions)
  */
 function _pick(arr: unknown[], n: number, weights: number[] | undefined): unknown[] {
   if (arr.length === 0) throw new RangeError('Cannot pick from an empty array');
-  if (!Number.isInteger(n) || n < 1) {
-    throw new RangeError('number of picks must be a positive integer');
+  // Zero picks is the empty sample, as NumPy's Generator.choice(a, size=0) gives. A negative or
+  // non-integer count has no meaning.
+  if (!Number.isInteger(n) || n < 0) {
+    throw new RangeError('number of picks must be a non-negative integer');
   }
   assertLoopOrder('pickRandom', 'n', n);
   if (weights !== undefined) {

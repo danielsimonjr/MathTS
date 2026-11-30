@@ -156,6 +156,18 @@ export { typedString } from './string.js';
 export * from './probability.js';
 export { typedProbability } from './probability.js';
 
+// The public factorial, stirlingS2, bellNumbers, catalan, composition, invmod and isPrime: the
+// mathjs-derived factories with exact bigint and Fraction rows (#1860).
+export {
+  factorial,
+  stirlingS2,
+  bellNumbers,
+  catalan,
+  composition,
+  invmod,
+  isPrime,
+} from './exact-counting.js';
+
 // Unit dimensional-analysis functions (to, toBest)
 export * from './unit.js';
 export { typedUnit } from './unit.js';

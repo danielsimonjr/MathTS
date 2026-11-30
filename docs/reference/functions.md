@@ -721,14 +721,33 @@ Exact integer functions: the `bigint` entry points are marked in the Types colum
 
 ### Details
 
-- `factorial`, `combinations`, and `permutations` are exact for moderate
-  arguments; large arguments are evaluated through the gamma / log-gamma
-  functions and become floating-point approximations.
+- An exact argument keeps an exact result type (#1860): a `bigint` gives a
+  `bigint` and an integer `Fraction` a `Fraction`, exact at every size, in
+  `factorial`, `permutations`, `combinations`, `combinationsWithRep`,
+  `composition`, `catalan`, `bellNumbers`, `stirlingS2`, `multinomial`,
+  `invmod` and the integer sequences and arithmetic functions of this section
+  (`factorial(30n)` is `265252859812191058636308480000000n`). `bernoulli`,
+  `harmonicNumber` and `mean` of bigints give the exact rational as a
+  `Fraction`; `pow(5n, -2n)` is the `Fraction` 1/25. A `number` argument gives a
+  `number` (exact below 2^53, then rounded), also beside an exact argument. An
+  irrational value of an exact argument is a `number`: `factorial(fraction(5, 2))`
+  is gamma(3.5), and `gamma` and `lgamma` of a `bigint` are numbers (`gamma` is
+  the analytic function with poles at 0, -1, …; `factorial` is the exact
+  counting function).
 - `fibonacci` uses the O(log n) fast-doubling identity rather than naive
   iteration; `catalan`, `bellNumbers`, `stirlingS2`, and `bernoulli` are exact
   for integer arguments.
-- `prime`, `nextPrime`, `primePi`, and `primeFactors` use trial division and
-  sieving — practical for moderate inputs, not industrial-scale factorisation.
+- `prime`, `nextPrime`, `primePi` use trial division and sieving. `primeFactors`,
+  `divisors`, `divisorSigma`, `eulerPhi`, `carmichaelLambda` and `moebiusMu` of a
+  `bigint` factor it by trial division, Miller–Rabin and Pollard's rho (Brent),
+  which finds every factorization whose second-largest prime factor is below
+  about 10^14 (10^7 rho steps; a harder number throws a `RangeError`).
+  `isPrime` of a `bigint` of 2^32 or more runs the Miller–Rabin test.
+- The exact paths bound their argument and throw a `RangeError` above it:
+  10^6 for `factorial`, `permutations` and the rising and falling factorials,
+  2 · 10^6 for `doubleFactorial`, 3 · 10^4 for `subfactorial`, 10^5 for
+  `partitions`, 10^4 for `harmonicNumber`, 2000 for `bellNumbers` and 10^7 for
+  `fibonacci` and `lucas`.
 - `eulerPhi`, `divisorSigma`, `moebiusMu`, and `carmichaelLambda` are
   multiplicative arithmetic functions; `jacobiSymbol` and `chineseRemainder`
   support modular-arithmetic workflows.

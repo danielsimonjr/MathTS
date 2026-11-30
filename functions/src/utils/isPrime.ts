@@ -60,6 +60,9 @@ export function trialPrime(x: number | bigint, c: TrialPrimeConsts<number | bigi
 const NUMBER_TRIAL = { zero: 0, one: 1, two: 2, three: 3, five: 5, six: 6 };
 const BIGINT_TRIAL = { zero: 0n, one: 1n, two: 2n, three: 3n, five: 5n, six: 6n };
 
+/** A bigint below this bound takes trial division; at or above it, the Miller-Rabin test. */
+const TRIAL_DIVISION_BELOW = 1n << 32n;
+
 /** The 13 prime bases 2 to 41: a proof of primality below 3317044064679887385961981. */
 const MILLER_RABIN_BASES = [2n, 3n, 5n, 7n, 11n, 13n, 17n, 19n, 23n, 29n, 31n, 37n, 41n];
 
@@ -77,7 +80,7 @@ const MILLER_RABIN_PROOF_BOUND = 3317044064679887385961981n;
  * probabilistic, as it is in mathjs: a composite number made to pass these bases can pass it. All
  * products are exact, because the arithmetic is bigint.
  */
-function isPrimeBigInt(n: bigint): boolean {
+export function isPrimeBigInt(n: bigint): boolean {
   let d = n - 1n;
   let r = 0;
   while ((d & 1n) === 0n) {
@@ -142,7 +145,12 @@ export const createIsPrime = /* #__PURE__ */ factory(
     return typed(name, {
       number: (x: number): boolean => trialPrime(x, NUMBER_TRIAL),
 
-      bigint: (x: bigint): boolean => trialPrime(x, BIGINT_TRIAL),
+      // Trial division below 2^32, the Miller-Rabin test above: trial division of 2^61 - 1 took
+      // two seconds, and of a 30-digit prime it does not finish (#1860). Same results.
+      bigint: (x: bigint): boolean =>
+        x < TRIAL_DIVISION_BELOW
+          ? trialPrime(x, BIGINT_TRIAL)
+          : x % 2n !== 0n && x % 3n !== 0n && isPrimeBigInt(x),
 
       BigNumber: function (n: BigNumberType): boolean {
         if (n.lessThanOrEqual(3)) return n.gt(1);
