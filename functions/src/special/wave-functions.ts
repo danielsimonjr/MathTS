@@ -16,6 +16,7 @@
  * @packageDocumentation
  */
 
+import { complexDivideParts, complexInverseParts } from '@danielsimonjr/mathts-core/internal';
 import { prefixedDomainError } from '../utils/domain-error.js';
 import { _lgamma, rgammaScalar } from '../wasm/special/scalars.js';
 import { hyp1f1 } from './hypergeometric.js';
@@ -41,17 +42,22 @@ function cMul(a: Cx, b: Cx): Cx {
   return { re: a.re * b.re - a.im * b.im, im: a.re * b.im + a.im * b.re };
 }
 
+/** 1/a by the core kernel (Smith's method; no overflow or underflow in |a|²). */
 function cInv(a: Cx): Cx {
-  const d = a.re * a.re + a.im * a.im;
-  return { re: a.re / d, im: -a.im / d };
+  const out = { re: 0, im: 0 };
+  complexInverseParts(a.re, a.im, out);
+  return out;
 }
 
 function cAdd(a: Cx, b: Cx): Cx {
   return { re: a.re + b.re, im: a.im + b.im };
 }
 
+/** a/b by the core kernel behind `Complex.divide` (correctly rounded in the common range). */
 function cDiv(a: Cx, b: Cx): Cx {
-  return cMul(a, cInv(b));
+  const out = { re: 0, im: 0 };
+  complexDivideParts(a.re, a.im, b.re, b.im, out);
+  return out;
 }
 
 /** Complex modulus |a|. */
@@ -93,10 +99,8 @@ function lnGammaComplex(z: Cx): Cx {
   const x: Cx = { re: z.re - 1, im: z.im };
   let sum: Cx = { re: LANCZOS_C[0], im: 0 };
   for (let i = 1; i < LANCZOS_G + 2; i++) {
-    const dr = x.re + i;
-    const di = x.im;
-    const denom = dr * dr + di * di;
-    sum = { re: sum.re + (LANCZOS_C[i] * dr) / denom, im: sum.im - (LANCZOS_C[i] * di) / denom };
+    const term = cDiv({ re: LANCZOS_C[i], im: 0 }, { re: x.re + i, im: x.im });
+    sum = { re: sum.re + term.re, im: sum.im + term.im };
   }
   const t: Cx = { re: x.re + LANCZOS_G + 0.5, im: x.im };
   const lnT = cLog(t);

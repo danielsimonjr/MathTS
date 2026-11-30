@@ -14,6 +14,8 @@
 import { describe, it, expect } from 'vitest';
 import * as mathjs from 'mathjs';
 import { Complex } from '../src/types/complex.js';
+import { fromParts, precisionFor, refLog } from './helpers/complex-reference.js';
+import { toNumber, ulpError } from './helpers/bigfloat.js';
 
 interface Parts {
   re: number;
@@ -169,20 +171,48 @@ describe('Complex.cbrt and Complex.cbrtRoots equal mathjs cbrt (#1086, M8)', () 
 });
 
 describe('Complex.log and the signed-zero square-root branch', () => {
-  it('matches live mathjs for seeded ordinary inputs', () => {
+  // `ln|z|` is now computed by `logAbs` (#1847/#1852 follow-up), not by the complex.js formula, so
+  // a value can differ from mathjs in the last bit. Every value still equals mathjs, or is closer
+  // to the high-precision reference than the mathjs value: for example `log(445831324.9051571 −
+  // 0.26860523223876953i)` has the real part 19.91545124317055 (0.35 ulp from the exact value),
+  // where mathjs gives 19.915451243170548 (0.65 ulp). The imaginary part is `atan2` in both.
+  it('matches live mathjs for seeded ordinary inputs, or is closer to the exact value', () => {
     const random = lcg(20261122);
+    let differ = 0;
+    let farther = 0;
+    let worstMathjs = 0;
     for (let i = 0; i < 40000; i++) {
       const re = (random() - 0.5) * 10 ** (i % 12);
       const im = (random() - 0.5) * 10 ** (i % 9);
-      same(new Complex(re, im).log(), mathjs.log(mathjs.complex(re, im)), `log(${re}, ${im})`);
+      const got = new Complex(re, im).log();
+      const want = mathjs.log(mathjs.complex(re, im)) as Parts;
+      expect(Object.is(got.im, want.im), `log(${re}, ${im}).im`).toBe(true);
+      if (Object.is(got.re, want.re)) continue;
+      differ++;
+      const z = fromParts(re, im);
+      const ref = refLog(z, precisionFor(z)).re;
+      const gotErr = ulpError(got.re, ref);
+      const wantErr = ulpError(want.re, ref);
+      expect(gotErr, `log(${re}, ${im}).re`).toBeLessThan(1);
+      if (gotErr > wantErr) farther++;
+      worstMathjs = Math.max(worstMathjs, wantErr);
     }
+    // Where the two differ, native is the closer one in more than 95% of the inputs (the rest are
+    // ties of two half-ulp roundings), and mathjs loses up to about 30 ulp near |z| = 1.
+    expect(differ).toBeGreaterThan(0);
+    expect(farther).toBeLessThan(differ * 0.05);
+    expect(worstMathjs).toBeGreaterThan(10);
   });
 
+  // Before: the expected real part was `Math.log(v) + Math.LN2 / 2`, which is 0.87 ulp from the
+  // exact value for v = 1e-200 (−460.1704450085292); the native result is now the correctly
+  // rounded −460.17044500852916. The expected value is the high-precision reference rounded once.
   it.each([Number.MIN_VALUE, 1e-200, 1e300, Number.MAX_VALUE])(
     'keeps the log modulus finite at scale %s',
     (v) => {
       const z = new Complex(v, v).log();
-      expect(z.re).toBe(Math.log(v) + Math.LN2 / 2);
+      const parts = fromParts(v, v);
+      expect(z.re).toBe(toNumber(refLog(parts, precisionFor(parts)).re));
       expect(z.im).toBe(Math.PI / 4);
     }
   );

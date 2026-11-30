@@ -61,12 +61,14 @@ export const createAcoth = /* #__PURE__ */ factory(
         if (x >= 1 || x <= -1 || config.predictable) {
           return acothNumber(x);
         }
-        // acoth(x) = atanh(1/x). The core Complex type has no acoth method.
-        return new Complex(1 / x, 0).atanh();
+        // acoth(x) = atanh(1/x) = atanh(1/(x + 0i)), and 1/(x + 0i) = 1/x − 0i: the side below the
+        // cut, as mathjs gives. The core Complex type has no acoth method.
+        return new Complex(1 / x, x > 0 && 1 / x !== Infinity ? -0 : 0).atanh();
       },
 
       Complex: function (x: Complex) {
-        return x.inverse().atanh();
+        // The Complex method stays finite where 1/x overflows (|x| < 2^-1000).
+        return x.acoth();
       },
 
       BigNumber: function (x: BigNumber): BigNumber {

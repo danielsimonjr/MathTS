@@ -1017,6 +1017,9 @@
       "ComplexConstructor": {
         "kind": "type"
       },
+      "ComplexOut": {
+        "kind": "type"
+      },
       "ComplexValue": {
         "kind": "type"
       },
@@ -1321,6 +1324,12 @@
         "kind": "function"
       },
       "compareText": {
+        "kind": "function"
+      },
+      "complexDivideParts": {
+        "kind": "function"
+      },
+      "complexInverseParts": {
         "kind": "function"
       },
       "concat": {

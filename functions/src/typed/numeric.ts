@@ -11,7 +11,7 @@
  * @packageDocumentation
  */
 
-import { NumericError } from '@danielsimonjr/mathts-core/internal';
+import { NumericError, complexDivideParts } from '@danielsimonjr/mathts-core/internal';
 import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 import {
   decompositionInputToNestedArray,
@@ -1961,6 +1961,7 @@ function polyRoots(coeffs: number[]): number[] {
 
   // Initial guesses on unit circle
   const roots: { re: f64; im: f64 }[] = [];
+  const quotient = { re: 0, im: 0 };
   for (let i = 0; i < n; i++) {
     const angle = (2 * Math.PI * i) / n + 0.4;
     roots.push({ re: 0.4 * Math.cos(angle), im: 0.4 * Math.sin(angle) });
@@ -1991,11 +1992,12 @@ function polyRoots(coeffs: number[]): number[] {
         dIm = newDIm;
       }
 
-      // roots[i] -= p(roots[i]) / prod
-      const denom = dRe * dRe + dIm * dIm;
-      if (denom > 1e-30) {
-        roots[i].re -= (pRe * dRe + pIm * dIm) / denom;
-        roots[i].im -= (pIm * dRe - pRe * dIm) / denom;
+      // roots[i] -= p(roots[i]) / prod (the core division: |prod|² is not formed, so it
+      // cannot overflow or underflow).
+      if (dRe * dRe + dIm * dIm > 1e-30) {
+        complexDivideParts(pRe, pIm, dRe, dIm, quotient);
+        roots[i].re -= quotient.re;
+        roots[i].im -= quotient.im;
       }
     }
   }

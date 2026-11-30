@@ -13,7 +13,7 @@
 
 import { NumericError } from '@danielsimonjr/mathts-core/internal';
 import { eig } from '@danielsimonjr/mathts-matrix';
-import { gcdBigInt } from '@danielsimonjr/mathts-core/internal';
+import { complexDivideParts, gcdBigInt } from '@danielsimonjr/mathts-core/internal';
 import {
   trim,
   degree,
@@ -353,10 +353,11 @@ export function residueIntegral(A: IntPoly, B: IntPoly, v: string): string {
     const r = roots[i];
     const Ar = evalPolyC(A, r.re, r.im);
     const Bpr = evalPolyC(Bp, r.re, r.im);
-    const den = Bpr.re * Bpr.re + Bpr.im * Bpr.im;
-    if (den < 1e-30) continue;
-    const resRe = (Ar.re * Bpr.re + Ar.im * Bpr.im) / den;
-    const resIm = (Ar.im * Bpr.re - Ar.re * Bpr.im) / den;
+    if (Bpr.re * Bpr.re + Bpr.im * Bpr.im < 1e-30) continue;
+    const residue = { re: 0, im: 0 };
+    complexDivideParts(Ar.re, Ar.im, Bpr.re, Bpr.im, residue);
+    const resRe = residue.re;
+    const resIm = residue.im;
 
     if (Math.abs(r.im) < eps) {
       used[i] = true;

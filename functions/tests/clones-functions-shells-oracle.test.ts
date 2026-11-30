@@ -121,16 +121,22 @@ describe('Newton / Halley iterateRoot oracle', () => {
 
 /** Bandpass/bandstop butter(1, …) coefficients pinned from pre-refactor implementation. */
 describe('band quadratic root map (via butter bandpass/bandstop)', () => {
+  // The pins below moved by a few ulps when Complex division became correctly rounded (#1852).
+  // For this denominator the exact values (4·tan(π·Wn/2) prewarping, bilinear map, evaluated at
+  // 300 bits) are a1 = −1.0274862967460157 and a2 = 0.7265425280053609: before, a1 was
+  // −1.0274862967460152 (2.0 ulp) and a2 0.7265425280053606 (3.4 ulp); now −1.0274862967460154
+  // (1.0 ulp) and 0.7265425280053609 (0.36 ulp).
   it('butter(1,[0.25,0.35],bandpass) matches scipy-era oracle', () => {
     const { b, a } = butter(1, [0.25, 0.35], 'bandpass');
     arrObjectIs(b, [0.13672873599731955, 0, -0.13672873599731955]);
-    arrObjectIs(a, [1, -1.0274862967460152, 0.7265425280053606]);
+    arrObjectIs(a, [1, -1.0274862967460154, 0.7265425280053609]);
   });
 
   it('butter(1,[0.25,0.35],bandstop) matches scipy-era oracle', () => {
     const { b, a } = butter(1, [0.25, 0.35], 'bandstop');
-    arrObjectIs(b, [0.8632712640026804, -1.0274862967460152, 0.8632712640026802]);
-    arrObjectIs(a, [1, -1.0274862967460152, 0.7265425280053606]);
+    // Before #1852: b = [0.8632712640026804, -1.0274862967460152, 0.8632712640026802], a as above.
+    arrObjectIs(b, [0.8632712640026804, -1.0274862967460154, 0.8632712640026804]);
+    arrObjectIs(a, [1, -1.0274862967460154, 0.7265425280053609]);
   });
 
   it('bandpass and bandstop share the same denominator for equal Wn', () => {
@@ -148,9 +154,12 @@ describe('band quadratic root map (via butter bandpass/bandstop)', () => {
     const { b, a } = analogToDigital(proto, [0.25, 0.35], 'bandstop');
     expect(b).toHaveLength(5);
     expect(b.every((v) => Number.isNaN(v))).toBe(true);
+    // Recaptured after #1852 (correctly rounded Complex division; each coefficient moved by at
+    // most 2 ulps). Before: [1, -2.1303705805284734, 2.7129789871061423, -1.677982658309819,
+    // 0.619913672162793].
     arrObjectIs(
       a,
-      [1, -2.1303705805284734, 2.7129789871061423, -1.677982658309819, 0.619913672162793]
+      [1, -2.1303705805284734, 2.712978987106143, -1.6779826583098196, 0.6199136721627934]
     );
   });
 
@@ -161,13 +170,17 @@ describe('band quadratic root map (via butter bandpass/bandstop)', () => {
       k: 1,
     };
     const { b, a } = analogToDigital(proto, [0.25, 0.35], 'bandpass');
+    // Recaptured after #1852 (correctly rounded Complex division; each coefficient moved by at
+    // most 2 ulps, and b is now exactly antisymmetric). Before: b = [0.10383654869632251,
+    // -0.12358876674776055, 0, 0.12358876674776056, -0.10383654869632249], a = [1,
+    // -1.9313838267442702, 2.1741542843538535, -1.1898512262577061, 0.37698070782206455].
     arrObjectIs(
       b,
-      [0.10383654869632251, -0.12358876674776055, 0, 0.12358876674776056, -0.10383654869632249]
+      [0.10383654869632253, -0.1235887667477606, 0, 0.1235887667477606, -0.10383654869632253]
     );
     arrObjectIs(
       a,
-      [1, -1.9313838267442702, 2.1741542843538535, -1.1898512262577061, 0.37698070782206455]
+      [1, -1.9313838267442702, 2.174154284353854, -1.1898512262577063, 0.3769807078220646]
     );
   });
 });

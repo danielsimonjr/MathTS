@@ -1602,9 +1602,9 @@ function inverseLaplaceRational(node: AstNode, s: string, t: string, sign: numbe
     const slope = D.slice(1).map((c, i) => c * (i + 1));
     const [nr, ni] = complexHorner(N, pair.re, pair.im);
     const [dr, di] = complexHorner(slope, pair.re, pair.im);
-    const norm = dr * dr + di * di;
-    if (!(norm > 0)) return null;
-    residue = [(nr * dr + ni * di) / norm, (ni * dr - nr * di) / norm];
+    if (!(dr * dr + di * di > 0)) return null;
+    const q = new Complex(nr, ni).divide(new Complex(dr, di));
+    residue = [q.re, q.im];
   }
 
   // Check: the partial fractions must equal N/D at three real points to the right of every pole.

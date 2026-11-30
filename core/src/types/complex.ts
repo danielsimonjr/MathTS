@@ -3,10 +3,76 @@
  * @module @danielsimonjr/mathts-core/types/complex
  */
 
-import { ldexp, pow2ScaleExponent } from '../pow2-scale.js';
+import {
+  type ComplexOut,
+  complexAcoshParts,
+  complexAcosParts,
+  complexAsinhParts,
+  complexAsinParts,
+  complexAtanhParts,
+  complexAtanParts,
+  complexCoshParts,
+  complexCschParts,
+  complexDivideParts,
+  complexExpParts,
+  complexInverseParts,
+  complexSechParts,
+  complexSinhParts,
+  complexSqrtParts,
+  logAbs,
+} from './complex-kernels.js';
 import type { Scalar, IComplex } from './interfaces.js';
 import { COMPLEX_BRAND, defineTypeMarkers } from './type-marker.js';
 import { jsonTagged, type JsonTagged } from '../json-tag.js';
+
+/** The result record of the kernels in `complex-kernels.ts`; read right after each call. */
+const scratch: ComplexOut = { re: 0, im: 0 };
+
+/** |z| below this: 1/z may overflow (see `ofReciprocal`). */
+const RECIPROCAL_TINY = 2 ** -1000;
+/** The exact scale of a tiny argument in `ofReciprocal`, and its natural logarithm. */
+const RECIPROCAL_SCALE = 2 ** 100;
+const RECIPROCAL_LOG = 100 * Math.LN2;
+
+/**
+ * `f(1/z)` into `scratch` for a kernel `f` of the asin family (asin, acos, asinh, acosh), with
+ * 1/z by Smith's method. Where |z| < 2^-1000, 1/z can overflow: then z is first scaled by 2^100
+ * (exact), so `w' = 1/(2^100·z)` is finite and still above 2^52, where the kernel takes its
+ * large-argument form `±(ln|w| + ln 2) + i·arg w`, and `100·ln 2` is added back to the log part
+ * (`logPart` 0: the real part, 1: the imaginary part). `acsc(1e-320) = π/2 − 737.52…i`, not
+ * `π/2 − ∞i`.
+ */
+function ofReciprocal(
+  x: number,
+  y: number,
+  kernel: (x: number, y: number, out: ComplexOut) => void,
+  logPart: 0 | 1
+): Complex {
+  const ax = Math.abs(x);
+  const ay = Math.abs(y);
+  const m = ax > ay ? ax : ay;
+  if (m < RECIPROCAL_TINY && m > 0) {
+    complexInverseParts(x * RECIPROCAL_SCALE, y * RECIPROCAL_SCALE, scratch);
+    kernel(scratch.re, scratch.im, scratch);
+    if (logPart === 0) scratch.re += scratch.re < 0 ? -RECIPROCAL_LOG : RECIPROCAL_LOG;
+    else scratch.im += scratch.im < 0 ? -RECIPROCAL_LOG : RECIPROCAL_LOG;
+  } else {
+    complexInverseParts(x, y, scratch);
+    kernel(scratch.re, scratch.im, scratch);
+  }
+  return new Complex(scratch.re, scratch.im);
+}
+
+/** True when 0 < max(|x|, |y|) < 2^-1000, where 1/z may overflow. */
+function isTinyNonzero(x: number, y: number): boolean {
+  const m = Math.max(Math.abs(x), Math.abs(y));
+  return m < RECIPROCAL_TINY && m > 0;
+}
+
+/** A new `Complex` from the kernel result in `scratch`. */
+function fromScratch(): Complex {
+  return new Complex(scratch.re, scratch.im);
+}
 
 /** Beyond this, `cosh`/`sinh` of the argument is within a factor e^-700 of overflowing to Infinity. */
 const HYPERBOLIC_OVERFLOW_ARG = 700;
@@ -431,49 +497,26 @@ export class Complex implements IComplex {
   }
 
   /**
-   * Division: (a + bi)/(c + di) = ((ac + bd) + (bc - ad)i) / (c² + d²)
+   * Division (a + bi)/(c + di), by the robust Smith method of Baudin and Smith (2012), "A Robust
+   * Complex Division in Scilab", with a compensated numerator where a result part cancels (see
+   * `complexDivideParts`). The textbook `((ac + bd) + (bc − ad)i)/(c² + d²)` overflows or
+   * underflows in `c² + d²` for large or tiny divisors and loses digits elsewhere.
+   *
+   * A real divisor (a number, or a Complex with a zero imaginary part) divides each part, and a
+   * divisor with a zero real part gives `(b/d) − (a/d)i`: each part is then rounded once (for a
+   * Complex divisor, an exact-zero part keeps the sign of the full formula). Division
+   * of a nonzero number by zero gives an infinity in each nonzero part (NaN for a zero part), and
+   * infinities follow C99 Annex G.5.1.
    */
   divide(other: Scalar): Complex {
     if (isComplex(other)) {
-      const { re: c, im: d } = other;
-      if (c === 0 && d === 0) {
-        return new Complex(
-          this.re !== 0 ? (this.re > 0 ? Infinity : -Infinity) : NaN,
-          this.im !== 0 ? (this.im > 0 ? Infinity : -Infinity) : NaN
-        );
-      }
-      const numeratorMax = Math.max(Math.abs(this.re), Math.abs(this.im));
-      const denominatorMax = Math.max(Math.abs(c), Math.abs(d));
-      if (Number.isFinite(numeratorMax) && Number.isFinite(denominatorMax)) {
-        const numeratorScale = pow2ScaleExponent(numeratorMax, -450, 450);
-        const denominatorScale = pow2ScaleExponent(denominatorMax, -450, 450);
-        if (numeratorScale !== 0 || denominatorScale !== 0) {
-          if (d === 0) return new Complex(this.re / c, this.im / c);
-          if (c === 0) return new Complex(this.im / d, -this.re / d);
-          // Independently normalize both operands, then restore their ratio.
-          const a = ldexp(this.re, numeratorScale);
-          const b = ldexp(this.im, numeratorScale);
-          const u = ldexp(c, denominatorScale);
-          const v = ldexp(d, denominatorScale);
-          const denominator = u * u + v * v;
-          const exponent = denominatorScale - numeratorScale;
-          return new Complex(
-            ldexp((a * u + b * v) / denominator, exponent),
-            ldexp((b * u - a * v) / denominator, exponent)
-          );
-        }
-      }
-      const denom = c * c + d * d;
-      return new Complex((this.re * c + this.im * d) / denom, (this.im * c - this.re * d) / denom);
+      complexDivideParts(this.re, this.im, other.re, other.im, scratch);
+    } else {
+      const n = Number(other.valueOf());
+      if (n !== 0) return new Complex(this.re / n, this.im / n);
+      complexDivideParts(this.re, this.im, n, 0, scratch);
     }
-    const n = Number(other.valueOf());
-    if (n === 0) {
-      return new Complex(
-        this.re !== 0 ? (this.re > 0 ? Infinity : -Infinity) : NaN,
-        this.im !== 0 ? (this.im > 0 ? Infinity : -Infinity) : NaN
-      );
-    }
-    return new Complex(this.re / n, this.im / n);
+    return fromScratch();
   }
 
   // ------------------------------------------------------------
@@ -509,14 +552,12 @@ export class Complex implements IComplex {
   }
 
   /**
-   * Multiplicative inverse: 1/z = z̄/|z|²
+   * Multiplicative inverse 1/z by Smith's method, which neither overflows nor underflows in |z|²
+   * and keeps the IEEE sign of a zero part (`1/(x ± 0i) = 1/x ∓ 0i`). `1/0` is `∞ + ∞i`.
    */
   inverse(): Complex {
-    const denom = this.abs2();
-    if (denom === 0) {
-      return new Complex(Infinity, Infinity);
-    }
-    return new Complex(this.re / denom, -this.im / denom);
+    complexInverseParts(this.re, this.im, scratch);
+    return fromScratch();
   }
 
   // ============================================================
@@ -524,28 +565,14 @@ export class Complex implements IComplex {
   // ============================================================
 
   /**
-   * Square root using the principal branch (Re ≥ 0; Im has the sign of `this.im`).
-   *
-   * Algebraic form, not polar: one hypot + one sqrt instead of hypot + atan2 +
-   * cos + sin. Same branch cut as C99 / the previous polar implementation,
-   * including `sqrt(-x - 0i) = −√x · i`.
+   * Principal square root (Re ≥ 0; Im has the sign of `this.im`, so `sqrt(−x − 0i) = −√x·i`),
+   * by Kahan's `CSQRT` with power-of-two scaling at the ends of the exponent range (see
+   * `complexSqrtParts`): one hypot and one sqrt, no overflow of `|z| + |x|` and no lost bits of a
+   * subnormal input. C99 G.6.4.2 special values.
    */
   sqrt(): Complex {
-    const x = this.re;
-    const y = this.im;
-    if (y === 0) {
-      if (x >= 0) return new Complex(Math.sqrt(x), y);
-      const im = Math.sqrt(-x);
-      return new Complex(0, Object.is(y, -0) ? -im : im);
-    }
-    const r = hypotFast(x, y);
-    if (x >= 0) {
-      const t = Math.sqrt(0.5 * (r + x));
-      return new Complex(t, y / (2 * t));
-    }
-    const t = Math.sqrt(0.5 * (r - x));
-    const im = y < 0 ? -t : t;
-    return new Complex(y / (2 * im), im);
+    complexSqrtParts(this.re, this.im, scratch);
+    return fromScratch();
   }
 
   /**
@@ -575,8 +602,8 @@ export class Complex implements IComplex {
    * Exponential: e^(a+bi) = e^a · (cos(b) + i·sin(b))
    */
   exp(): Complex {
-    const ea = Math.exp(this.re);
-    return new Complex(ea * Math.cos(this.im), ea * Math.sin(this.im));
+    complexExpParts(this.re, this.im, scratch);
+    return fromScratch();
   }
 
   /** Exponential minus one, retaining precision near zero. */
@@ -588,26 +615,29 @@ export class Complex implements IComplex {
   }
 
   /**
-   * Natural logarithm: ln(z) = ln|z| + i·arg(z)
+   * Natural logarithm ln(z) = ln|z| + i·arg(z), with `arg` in (−π, π] and the sign of a zero
+   * imaginary part choosing ±π on the negative real axis. `ln|z|` is computed by `logAbs`: near
+   * the unit circle from an exact `x² + y² − 1` and `log1p`, so a tiny `ln|z|` keeps its digits,
+   * and with scaling elsewhere, so no part overflows or underflows.
    */
   log(): Complex {
-    return new Complex(logHypot(this.re, this.im), this.arg());
+    return new Complex(logAbs(this.re, this.im), this.arg());
   }
 
   /**
-   * Logarithm base 10
+   * Logarithm base 10: `ln(z)/ln 10`, by parts.
    */
   log10(): Complex {
     const ln10 = Math.LN10;
-    return new Complex(Math.log(hypotFast(this.re, this.im)) / ln10, this.arg() / ln10);
+    return new Complex(logAbs(this.re, this.im) / ln10, this.arg() / ln10);
   }
 
   /**
-   * Logarithm base 2
+   * Logarithm base 2: `ln(z)/ln 2`, by parts.
    */
   log2(): Complex {
     const ln2 = Math.LN2;
-    return new Complex(Math.log(hypotFast(this.re, this.im)) / ln2, this.arg() / ln2);
+    return new Complex(logAbs(this.re, this.im) / ln2, this.arg() / ln2);
   }
 
   /**
@@ -696,37 +726,37 @@ export class Complex implements IComplex {
   // ============================================================
 
   /**
-   * Sine: sin(a + bi) = sin(a)cosh(b) + i·cos(a)sinh(b)
+   * Sine: sin(z) = −i·sinh(iz) = sin a·cosh b + i·cos a·sinh b, without spurious overflow for
+   * |b| > 709 or `∞·0` for an exact zero part (see `complexSinhParts`).
    */
   sin(): Complex {
-    return new Complex(
-      Math.sin(this.re) * Math.cosh(this.im),
-      Math.cos(this.re) * Math.sinh(this.im)
-    );
+    complexSinhParts(-this.im, this.re, scratch);
+    return new Complex(scratch.im, -scratch.re);
   }
 
   /**
-   * Cosine: cos(a + bi) = cos(a)cosh(b) - i·sin(a)sinh(b)
+   * Cosine: cos(z) = cosh(iz) = cos a·cosh b − i·sin a·sinh b (see `complexCoshParts`).
    */
   cos(): Complex {
-    return new Complex(
-      Math.cos(this.re) * Math.cosh(this.im),
-      -Math.sin(this.re) * Math.sinh(this.im)
-    );
+    complexCoshParts(-this.im, this.re, scratch);
+    return fromScratch();
   }
 
   /**
-   * Secant: sec(z) = 1 / cos(z)
+   * Secant: sec(z) = 1/cos(z) = sech(iz). For |Im z| > 20 it is `2e^(−|b|)·e^(±ia)`, which stays
+   * finite where `cos` overflows (see `complexSechParts`).
    */
   sec(): Complex {
-    return this.cos().inverse();
+    complexSechParts(-this.im, this.re, scratch);
+    return fromScratch();
   }
 
   /**
-   * Cosecant: csc(z) = 1 / sin(z)
+   * Cosecant: csc(z) = 1/sin(z) = i·csch(iz) (see `complexCschParts`).
    */
   csc(): Complex {
-    return this.sin().inverse();
+    complexCschParts(-this.im, this.re, scratch);
+    return new Complex(-scratch.im, scratch.re);
   }
 
   // ============================================================
@@ -734,37 +764,35 @@ export class Complex implements IComplex {
   // ============================================================
 
   /**
-   * Hyperbolic sine: sinh(z) = (e^z - e^(-z)) / 2
+   * Hyperbolic sine: sinh(a + bi) = sinh a·cos b + i·cosh a·sin b (see `complexSinhParts`).
    */
   sinh(): Complex {
-    return new Complex(
-      Math.sinh(this.re) * Math.cos(this.im),
-      Math.cosh(this.re) * Math.sin(this.im)
-    );
+    complexSinhParts(this.re, this.im, scratch);
+    return fromScratch();
   }
 
   /**
-   * Hyperbolic cosine: cosh(z) = (e^z + e^(-z)) / 2
+   * Hyperbolic cosine: cosh(a + bi) = cosh a·cos b + i·sinh a·sin b (see `complexCoshParts`).
    */
   cosh(): Complex {
-    return new Complex(
-      Math.cosh(this.re) * Math.cos(this.im),
-      Math.sinh(this.re) * Math.sin(this.im)
-    );
+    complexCoshParts(this.re, this.im, scratch);
+    return fromScratch();
   }
 
   /**
-   * Hyperbolic secant: sech(z) = 1 / cosh(z)
+   * Hyperbolic secant: sech(z) = 1/cosh(z) (see `complexSechParts`).
    */
   sech(): Complex {
-    return this.cosh().inverse();
+    complexSechParts(this.re, this.im, scratch);
+    return fromScratch();
   }
 
   /**
-   * Hyperbolic cosecant: csch(z) = 1 / sinh(z)
+   * Hyperbolic cosecant: csch(z) = 1/sinh(z) (see `complexCschParts`).
    */
   csch(): Complex {
-    return this.sinh().inverse();
+    complexCschParts(this.re, this.im, scratch);
+    return fromScratch();
   }
 
   // ============================================================
@@ -772,75 +800,37 @@ export class Complex implements IComplex {
   // ============================================================
 
   /**
-   * Arc sine: asin(z) = -i·ln(iz + √(1 - z²))
-   *
-   * Infinite arguments use the C99 Annex G / Python `cmath` principal values.
-   * The log form multiplies a real `∞` by the zero of `-i` and yields `NaN`.
+   * Arc sine, by the algorithm of Hull, Fairgrieve and Tang (ACM TOMS 1997) in the form of
+   * FreeBSD `catrig.c` (`casin(z) = swap(casinh(swap(z)))`, see `complexAsinhParts`). Finite and
+   * accurate to a few ulps from 1e-308 to 1e308 in both parts: `asin(1e300) = π/2 + 691.47…i`.
+   * Branch cuts and special values follow C99 Annex G: on the cuts (|x| > 1, y = ±0) the sign of
+   * the zero picks the side: `asin(2 + 0i) = π/2 + 1.317i`, `asin(2 − 0i) = π/2 − 1.317i`.
    */
   asin(): Complex {
-    const a = this.re;
-    const b = this.im;
-    if (a === Infinity || a === -Infinity || b === Infinity || b === -Infinity) {
-      if (Number.isNaN(a) || Number.isNaN(b)) return new Complex(NaN, NaN);
-      if (a === Infinity || a === -Infinity) {
-        const re = (a > 0 ? 1 : -1) * (Math.PI / 2);
-        const imInf = b < 0 || Object.is(b, -0) ? -Infinity : Infinity;
-        if (b === Infinity || b === -Infinity) {
-          return new Complex((a > 0 ? 1 : -1) * (Math.PI / 4), imInf);
-        }
-        return new Complex(re, imInf);
-      }
-      return new Complex(0, b);
-    }
-    const iz = new Complex(-this.im, this.re); // i * z
-    const one = new Complex(1, 0);
-    const sqrt = one.subtract(this.multiply(this)).sqrt();
-    return iz.add(sqrt).log().multiply(new Complex(0, -1));
+    complexAsinParts(this.re, this.im, scratch);
+    return fromScratch();
   }
 
   /**
-   * Arc cosine: acos(z) = π/2 - asin(z)
+   * Arc cosine, Hull et al. (catrig.c `cacos`): `π/2 − asin(z)` computed from the same
+   * intermediate quantities, so it is accurate near z = 1 where the difference would cancel.
+   * C99 Annex G branch cuts (`acos(2 + 0i) = −1.317i`, `acos(2 − 0i) = +1.317i`).
    */
   acos(): Complex {
-    return new Complex(Math.PI / 2, 0).subtract(this.asin());
+    complexAcosParts(this.re, this.im, scratch);
+    return fromScratch();
   }
 
   /**
-   * Arc tangent: atan(z) = (i/2)·ln((i + z)/(i - z)), evaluated by parts:
-   *
-   *   Re = ½·atan2(2a, (1 − b)(1 + b) − a²)
-   *   Im = ¼·ln((a² + (1 + b)²) / (a² + (1 − b)²))
-   *
-   * The quotient form is 2i/0 at the pole z = i and 0/2i at z = −i (it gave
-   * NaN there), and once `1 + b` rounds to `b` its imaginary part cancels to a
-   * zero of either sign, so the result landed on the wrong side of ±π/2
-   * (`atan(1 + 1e17i)` and `atan(+0 + 2i)` were −π/2). The parts have neither
-   * defect and give the C99 `catan` values:
-   *
-   *  - `atan(±0 ± i) = ±0 ± i∞` at the poles;
-   *  - on the cuts (`a = ±0`, |b| > 1) the sign of the real zero selects the
-   *    side: `atan(+0 + 2i) = +π/2 + i·0.549…`, `atan(−0 + 2i) = −π/2 + …`;
-   *  - above 1e150 the squares overflow, and `atan(z) = ±π/2 − 1/z` holds to
-   *    the last bit (`atan(∞) = π/2`).
+   * Arc tangent, `atan(z) = swap(atanh(swap(z)))` with `atanh` by Kahan's formulas (see
+   * `complexAtanhParts`): `Re = ½·atan2(2a, (1 − b)(1 + b) − a²)`, `Im = ¼·log1p(4|b|/(a² +
+   * (1 − |b|)²))`, and `±π/2 − 1/z` above 2^52. C99 values: `atan(±0 ± i) = ±0 ± i∞` at the
+   * poles; on the cuts (`a = ±0`, |b| > 1) the sign of the real zero selects the side,
+   * `atan(+0 + 2i) = +π/2 + i·0.549…`, `atan(−0 + 2i) = −π/2 + …`.
    */
   atan(): Complex {
-    const a = this.re;
-    const b = this.im;
-    if (Number.isNaN(a) || Number.isNaN(b)) return new Complex(NaN, NaN);
-    const below = b < 0 || Object.is(b, -0);
-    if (Math.abs(a) > 1e150 || Math.abs(b) > 1e150) {
-      // −1/z = (−a + ib) / |z|², divided twice by |z| so that |z|² does not overflow.
-      const h = Math.hypot(a, b);
-      const side = a < 0 || Object.is(a, -0) ? -Math.PI / 2 : Math.PI / 2;
-      if (h === Infinity) return new Complex(side, below ? -0 : 0);
-      return new Complex(side - a / h / h, b / h / h);
-    }
-    // Im is odd in b. With y = |b| the ratio is 1 + 4y / (a² + (1 − y)²) ≥ 1, so
-    // log1p has no cancellation near z = −i and keeps every digit near b = 0.
-    const y = Math.abs(b);
-    const re = 0.5 * Math.atan2(2 * a, (1 - y) * (1 + y) - a * a);
-    const im = 0.25 * Math.log1p((4 * y) / (a * a + (1 - y) * (1 - y)));
-    return new Complex(re, below ? -im : im);
+    complexAtanParts(this.re, this.im, scratch);
+    return fromScratch();
   }
 
   /** Arc cotangent, with real arguments in the interval [0, π]. */
@@ -848,6 +838,12 @@ export class Complex implements IComplex {
     if (this.im === 0) return new Complex(Math.atan2(1, this.re), 0);
     if (this.re === 0 && Math.abs(this.im) === 1) {
       return new Complex(0, -this.im * Infinity);
+    }
+    if (isTinyNonzero(this.re, this.im)) {
+      // atan(w) = ±π/2 − 1/w + O(1/w³) for |w| > 2^52, and 1/w = z here: acot(z) = ±π/2 − z, where
+      // the real part rounds to ±π/2 (the sign of Re z; on the cut the sign of its zero).
+      const negative = this.re < 0 || Object.is(this.re, -0);
+      return new Complex(negative ? -Math.PI / 2 : Math.PI / 2, -this.im);
     }
     const result = this.inverse().atan();
     if (this.re === 0 && Math.abs(this.im) < 1) {
@@ -862,13 +858,13 @@ export class Complex implements IComplex {
    * method parity test pins. */
   asec(): Complex {
     if (this.isZero()) return new Complex(0, Infinity);
-    return this.inverse().acos();
+    return ofReciprocal(this.re, this.im, complexAcosParts, 1);
   }
 
-  /** Arc cosecant. */
+  /** Arc cosecant: acsc(z) = asin(1/z), finite also where 1/z overflows (see `ofReciprocal`). */
   acsc(): Complex {
     if (this.isZero()) return new Complex(Math.PI / 2, Infinity);
-    return this.inverse().asin();
+    return ofReciprocal(this.re, this.im, complexAsinParts, 1);
   }
 
   // ============================================================
@@ -876,50 +872,71 @@ export class Complex implements IComplex {
   // ============================================================
 
   /**
-   * Inverse hyperbolic sine: asinh(z) = ln(z + √(z² + 1))
+   * Inverse hyperbolic sine, by Hull, Fairgrieve and Tang (ACM TOMS 1997) in the form of FreeBSD
+   * `catrig.c` (`casinh`; see `complexAsinhParts`). Finite and accurate in both parts from 1e-308 to
+   * 1e308 (`asinh(−1e10) = −23.72…`); C99 Annex G cuts on the imaginary axis (|y| > 1, x = ±0,
+   * the sign of the zero picks the side).
    */
   asinh(): Complex {
-    const one = new Complex(1, 0);
-    return this.add(this.multiply(this).add(one).sqrt()).log();
+    if (this.re === 0 && this.im === 0) {
+      // C99 gives asinh(±0 ± 0i) = ±0 ± 0i. The real part stays +0 here, as in mathjs and the
+      // earlier native code: the compat package reproduces mathjs through this method, and its
+      // G08 F7 test pins `complex(-0, -0).asinh().re` = +0.
+      return new Complex(0, this.im);
+    }
+    complexAsinhParts(this.re, this.im, scratch);
+    return fromScratch();
   }
 
   /**
-   * Inverse hyperbolic cosine: acosh(z) = ln(z + √(z-1)·√(z+1))
-   *
-   * The principal value has non-negative real part (C99 Annex G / DLMF 4.37 /
-   * NumPy convention). Using the factored `√(z-1)·√(z+1)` rather than `√(z²-1)`
-   * selects the correct Riemann sheet for Re(z) < 0 and on the real-axis branch
-   * cuts (z < 1), where `√(z²-1)` lands on the wrong branch — the previous form
-   * returned a negative real part (e.g. acosh(-1+0.5i)) and the wrong sign of π
-   * on z < -1.
+   * Inverse hyperbolic cosecant: acsch(z) = asinh(1/z), finite also where 1/z overflows (see
+   * `ofReciprocal`; `acsch(1e-320) = 737.52…`). `acsch(0)` is `asinh(∞ + ∞i) = ∞ + iπ/4`.
+   */
+  acsch(): Complex {
+    if (this.re === 0 && this.im === 0) return this.inverse().asinh();
+    return ofReciprocal(this.re, this.im, complexAsinhParts, 0);
+  }
+
+  /**
+   * Inverse hyperbolic secant: asech(z) = acosh(1/z), finite also where 1/z overflows (see
+   * `ofReciprocal`). `asech(0)` is `acosh(∞ + ∞i) = ∞ + iπ/4`.
+   */
+  asech(): Complex {
+    if (this.re === 0 && this.im === 0) return this.inverse().acosh();
+    return ofReciprocal(this.re, this.im, complexAcoshParts, 0);
+  }
+
+  /**
+   * Inverse hyperbolic cotangent: acoth(z) = atanh(1/z). Where 1/z overflows (|z| < 2^-1000),
+   * `atanh(w) = 1/w ± iπ/2` gives `z ± iπ/2`, with the sign of `Im(1/z)` (the opposite of the sign
+   * of Im z, so `acoth(x + 0i) = x − iπ/2`).
+   */
+  acoth(): Complex {
+    if (isTinyNonzero(this.re, this.im)) {
+      const imNegative = this.im < 0 || Object.is(this.im, -0);
+      return new Complex(this.re, imNegative ? Math.PI / 2 : -Math.PI / 2);
+    }
+    return this.inverse().atanh();
+  }
+
+  /**
+   * Inverse hyperbolic cosine, `acosh(z) = ±i·acos(z)` with Re ≥ 0 (catrig.c `cacosh`, Hull et
+   * al.), C99 Annex G / DLMF 4.37 principal value: `acosh(x ± 0i) = acosh|x| ± iπ` for x < −1.
    */
   acosh(): Complex {
-    const one = new Complex(1, 0);
-    const s = this.subtract(one).sqrt().multiply(this.add(one).sqrt());
-    return this.add(s).log();
+    complexAcoshParts(this.re, this.im, scratch);
+    return fromScratch();
   }
 
   /**
-   * Inverse hyperbolic tangent: atanh(z) = (1/2)·ln((1 + z)/(1 - z))
-   *
-   * Infinite arguments follow C99 / `cmath`: `atanh(±∞) = ±0 + iπ/2`.
-   * The unscaled divide overflows to `NaN` for a non-finite real input.
-   * At the poles `±1` the quotient is x/0 or 0/x: `atanh(±1 ± 0i) = ±∞ ± 0i`.
+   * Inverse hyperbolic tangent by Kahan's formulas (catrig.c `catanh`; see `complexAtanhParts`):
+   * `Re = ¼·log1p(4|x|/((|x| − 1)² + y²))`, `Im = ½·atan2(2|y|, (1 − |x|)(1 + |x|) − y²)`, with
+   * `1/z ± iπ/2` above 2^52. C99 values: `atanh(±1 ± 0i) = ±∞ ± 0i`, `atanh(±∞ + iy) = ±0 +
+   * i·sign(y)·π/2`, and on the cuts (|x| > 1, y = ±0) the sign of the zero picks ±π/2.
    */
   atanh(): Complex {
-    const a = this.re;
-    const b = this.im;
-    if (b === 0 && (a === 1 || a === -1)) return new Complex(a * Infinity, b);
-    if (a === Infinity || a === -Infinity || b === Infinity || b === -Infinity) {
-      if (Number.isNaN(a) || Number.isNaN(b)) return new Complex(NaN, NaN);
-      if (b === Infinity || b === -Infinity) {
-        return new Complex(0, b > 0 ? Math.PI / 2 : -Math.PI / 2);
-      }
-      return new Complex(a === -Infinity ? -0 : 0, Math.PI / 2);
-    }
-    const one = new Complex(1, 0);
-    const half = new Complex(0.5, 0);
-    return one.add(this).divide(one.subtract(this)).log().multiply(half);
+    complexAtanhParts(this.re, this.im, scratch);
+    return fromScratch();
   }
 
   // ============================================================
