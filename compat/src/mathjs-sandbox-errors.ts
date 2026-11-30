@@ -14,5 +14,12 @@ export function remapMathjsSandboxEvaluateError(error: unknown): never {
       throw new TypeError(error.message.replace('actual: any', 'actual: Object'));
     }
   }
+  // The native message also names the type of the indexed value; mathjs does not (#1790).
+  if (
+    error instanceof TypeError &&
+    error.message.startsWith('Cannot apply index: unsupported type of object (got ')
+  ) {
+    throw new TypeError('Cannot apply index: unsupported type of object');
+  }
   throw error;
 }

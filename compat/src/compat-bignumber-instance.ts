@@ -23,6 +23,27 @@ let scopedMethodDepth = 0;
 /** Symbol storing the owning compat instance's precision getter on its BigNumber class. */
 export const INSTANCE_PRECISION_GETTER = Symbol('compatInstancePrecisionGetter');
 
+/** Marks a region in which the methods of an instance BigNumber class do not apply the config. */
+export interface InstanceConfigScope {
+  enter(): void;
+  exit(): void;
+}
+
+/**
+ * The region of a function that has applied the config of its instance already (the
+ * mathjs dispatch bundle, #1787). Inside it a native decimal calls the methods of an
+ * operand of an instance class without a second application, which would reset the
+ * guard digits of the computation, as a nested method call would.
+ */
+export const instanceConfigScope: InstanceConfigScope = {
+  enter: () => {
+    scopedMethodDepth += 1;
+  },
+  exit: () => {
+    scopedMethodDepth -= 1;
+  },
+};
+
 /**
  * Create a BigNumber class bound to one compat instance config.
  *

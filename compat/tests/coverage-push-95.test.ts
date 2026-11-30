@@ -2,6 +2,7 @@
  * Targeted branch coverage to hold compat line floor >= 95% (Bun 1.4.2 lcov).
  */
 import { describe, it, expect } from 'vitest';
+import Decimal from 'decimal.js';
 import { create, all } from '../src/index.js';
 import { bignumber as shimBignumber } from '../src/shims.js';
 import {
@@ -11,6 +12,16 @@ import {
 } from '../src/mathjs-parity-errors.js';
 import { setCompatSparseBignumberFactory } from '../src/compat-sparse-matrix.js';
 import { compareMathjsFractionSign } from '../src/mathjs-parity-g06.js';
+import { withCompatLogBigNumberDecimalJs } from '../src/compat-log-bignumber.js';
+import {
+  createFactoryScalar1787Wrapper,
+  withFractionLogParity,
+  withMathjsNormZeroInfinity,
+  operandsUseDecimalJs,
+} from '../src/mathjs-parity-1787-arithmetic.js';
+
+type UnaryLike = (...args: never[]) => unknown;
+import { factoryAddScalar1787 } from '../src/compat-shim-factory-scalars.js';
 
 describe('coverage push — matrix model, sparse, shims, parity (#1785)', () => {
   it('hits compare fraction sign, nested matrix data, subset arity, and empty map', () => {
@@ -155,6 +166,38 @@ describe('coverage push — matrix model, sparse, shims, parity (#1785)', () => 
     ).toBeDefined();
   });
 
+  it('#1787 arithmetic dispatch branches (decimal.js, factory scalars, log guards)', () => {
+    const math = create(all);
+    const baseLog: UnaryLike = (x) => math.log(x);
+    const log = withFractionLogParity(baseLog);
+    expect(() => log(math.fraction(1, 3))).toThrow(
+      /Cannot implicitly convert a Fraction to BigNumber/
+    );
+    const logPositive = math.log as (x: unknown) => unknown;
+    const guarded = withCompatLogBigNumberDecimalJs((...args: unknown[]) => logPositive(args[0]));
+    expect(guarded(math.bignumber(4))).toBeDefined();
+    expect(guarded(math.bignumber(-2))).toBeDefined();
+    const baseNorm = (...args: unknown[]) => math.norm(...args);
+    const norm = withMathjsNormZeroInfinity(baseNorm);
+    expect(norm([1, 2], 0)).toBe(Number.POSITIVE_INFINITY);
+    expect(operandsUseDecimalJs([Decimal(1), 2])).toBe(true);
+    const addThrough = (...args: unknown[]) => factoryAddScalar1787(...args);
+    const wrapped = createFactoryScalar1787Wrapper(
+      'add',
+      addThrough,
+      () => null,
+      (args) => args,
+      () => null
+    );
+    expect(wrapped(1, 2)).toBe(3);
+    const mathBn = create(all, { number: 'BigNumber' });
+    expect(String(mathBn.subtractScalar(Decimal(0.3), mathBn.bignumber(0.1)))).toBe('0.2');
+    expect(math.and(5, 3)).toBe(true);
+    expect(math.or(4, 1)).toBeDefined();
+    expect(math.xor(6, 3)).toBeDefined();
+    expect(math.not(4)).toBeDefined();
+  });
+
   it('BigNumber unary shim fast path and matrix mode helpers', () => {
     const bn = create(all, { number: 'BigNumber' });
     expect(bn.sqrt(bn.bignumber(9)).valueOf()).toBe('3');
@@ -196,5 +239,67 @@ describe('coverage push — geometry distance and intersect (#1792)', () => {
         { lineTwoPtX: 2, lineTwoPtY: 8 }
       )
     ).toBe(3.2796489996607274);
+  });
+});
+
+describe('coverage push — symbolic algebra (#1790)', () => {
+  it('exercises simplify, resolve, derivative, and BigNumber evaluate coercion', () => {
+    const math = create(all);
+    const str = (value: unknown) => (value as { toString: () => string }).toString();
+    expect(str(math.simplify('3 + 2 / 4'))).toBe('7 / 2');
+    expect(str(math.simplify('null', ['null -> 1']))).toBe('1');
+    expect(str(math.simplifyCore('x+0'))).toBe('x');
+    expect(str(math.resolve('x + y', { x: 1, y: 2 }))).toBe('1 + 2');
+    expect(str(math.resolve('x + y', new Map([['x', 3]])))).toBe('3 + y');
+    expect(str(math.derivative('x^2', 'x'))).toBe('2 * x');
+    expect(str(math.derivative('acoth(x)', 'x'))).toBe('1 / (1 - x ^ 2)');
+    expect(str(math.simplify('(x+1)^2'))).toBe('(x + 1) ^ 2');
+    expect(str(math.derivative('sin(x)', 'x'))).toBe('cos(x)');
+    expect(str(math.derivative('x^3', 'x'))).toBe('3 * x ^ 2');
+
+    const bn = create(all, { number: 'BigNumber', precision: 64 });
+    const node = bn.simplify('111111111111111111 + 111111111111111111') as {
+      evaluate: () => { constructor: unknown };
+    };
+    const ref = bn.evaluate('222222222222222222') as { constructor: unknown };
+    expect(node.evaluate().constructor).toBe(ref.constructor);
+    expect((bn.simplify('2 + 3') as { evaluate: () => unknown }).evaluate()).toBeDefined();
+
+    const big = create(all, { number: 'bigint' });
+    expect(
+      (big.simplify('70000000000000000123 + 1') as { evaluate: () => unknown }).evaluate()
+    ).toBe(70000000000000000124n);
+
+    const rows = math.resolve([math.parse('x+y'), 'z'], { x: 1, y: 2, z: 9 }) as {
+      toString: () => string;
+    }[];
+    expect(rows.map((n) => n.toString())).toEqual(['1 + 2', '9']);
+  });
+
+  it('simplifyConstant, array nodes, and scoped overloads', () => {
+    const math = create(all);
+    const str = (value: unknown) => (value as { toString: () => string }).toString();
+    const simpConst = math.simplifyConstant as (expr: unknown) => { toString: () => string };
+    expect(str(simpConst('2 + 2'))).toBe('4');
+    expect(str(simpConst('[1, 2 + 2]'))).toBe('[1, 4]');
+    expect(str(math.simplify('[1+1, 2+2]'))).toBe('[2, 4]');
+    expect(str(math.simplify('(x+y)^2'))).toBeDefined();
+    expect(str(math.simplify('x/1', {}, { exactFractions: true }))).toBeDefined();
+    const frac = create(all, { number: 'Fraction' });
+    expect(str(frac.simplify('1/3+1/3'))).toBe('2 / 3');
+    expect(str(frac.simplify('2/4'))).toBe('1 / 2');
+    expect(str(math.simplifyCore('(x+y)+z'))).toBe('x + y + z');
+    expect(str(math.simplifyCore('z+z'))).toBe('z + z');
+    expect(str(math.resolve(math.matrix(['x', 'y']), { x: 3, y: 4 }))).toBeDefined();
+
+    const simplify = math.simplify as typeof math.simplify & { rules: unknown[] };
+    for (const rule of simplify.rules.slice(0, 40)) {
+      simplify(math.parse('x + y + x'), [rule]);
+    }
+    for (const expr of ['[1, 2+x]', '{a: 1+1}', '(-x)+y', 'A[1]']) {
+      simplify(math.parse(expr));
+    }
+    expect(str(math.derivative('tan(x)', 'x'))).toBe('sec(x) ^ 2');
+    expect(str(math.resolve('x+y+z', { x: 1, y: 2, z: 3 }))).toBe('1 + 2 + 3');
   });
 });

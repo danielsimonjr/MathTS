@@ -8,6 +8,13 @@
  */
 import { Complex as CoreComplex, isBigNumber, isNumber } from '@danielsimonjr/mathts-core';
 import { format as formatNumber } from '@danielsimonjr/mathts-functions';
+import {
+  complexJsAdd,
+  complexJsDivide,
+  complexJsMultiply,
+  complexJsSubtract,
+} from './mathjs-complex.js';
+import { compatComplexPow } from './mathjs-compat-pow.js';
 
 type ComplexFormatOptions =
   number | { precision?: number | { toNumber(): number } } | null | undefined;
@@ -88,6 +95,59 @@ export class CompatComplexBase extends CoreComplex {
   static override fromJSON(json: { re: number; im: number }): CompatComplexBase {
     return new CompatComplexBase(json.re, json.im);
   }
+
+  // complex.js arithmetic of two Complex values (#1589, #1787): a non-finite operand is
+  // the point at infinity. The methods carry it, so every compat path that combines two
+  // Complex values gets the mathjs result, whichever function made the call.
+  override add(other: ComplexOperand): CoreComplex {
+    return compatResult(
+      other instanceof CoreComplex ? complexJsAdd(this, other) : super.add(other)
+    );
+  }
+
+  override subtract(other: ComplexOperand): CoreComplex {
+    return compatResult(
+      other instanceof CoreComplex ? complexJsSubtract(this, other) : super.subtract(other)
+    );
+  }
+
+  override multiply(other: ComplexOperand): CoreComplex {
+    return compatResult(
+      other instanceof CoreComplex ? complexJsMultiply(this, other) : super.multiply(other)
+    );
+  }
+
+  override divide(other: ComplexOperand): CoreComplex {
+    return compatResult(
+      other instanceof CoreComplex ? complexJsDivide(this, other) : super.divide(other)
+    );
+  }
+
+  override pow(exponent: number | CoreComplex): CoreComplex {
+    return compatResult(
+      exponent instanceof CoreComplex ? compatComplexPow(this, exponent) : super.pow(exponent)
+    );
+  }
+
+  override sub(other: ComplexOperand): CoreComplex {
+    return this.subtract(other);
+  }
+
+  override mul(other: ComplexOperand): CoreComplex {
+    return this.multiply(other);
+  }
+
+  override div(other: ComplexOperand): CoreComplex {
+    return this.divide(other);
+  }
+}
+
+type ComplexOperand = Parameters<CoreComplex['add']>[0];
+
+function compatResult(value: CoreComplex): CoreComplex {
+  return Object.getPrototypeOf(value) === CompatComplexBase.prototype
+    ? value
+    : new CompatComplexBase(value.re, value.im);
 }
 
 Object.defineProperty(CompatComplexBase, 'name', {

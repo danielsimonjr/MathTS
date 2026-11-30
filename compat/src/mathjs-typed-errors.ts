@@ -1,0 +1,664 @@
+/**
+ * The dispatch errors of mathjs 15.3.0 (#1787).
+ *
+ * mathjs builds its functions with typed-function 4.2.1. When no signature of a
+ * function accepts the arguments, that library throws a `TypeError` whose message
+ * and `data` list the expected types in the order of its sorted signature list,
+ * and the actual types in the order in which mathjs registers its types. The
+ * dispatcher of MathTS sorts signatures differently, so its list has another
+ * order. This module rebuilds the error the way typed-function 4.2.1 does: it
+ * sorts the signatures with the comparison of that library, with the type and
+ * conversion order of mathjs, and then runs its error analysis.
+ */
+
+/** The types of mathjs 15.3.0, in registration order (`any` has index 0). */
+const MATHJS_TYPE_ORDER: readonly string[] = [
+  'any',
+  'number',
+  'Complex',
+  'BigNumber',
+  'bigint',
+  'Fraction',
+  'Unit',
+  'identifier',
+  'string',
+  'Chain',
+  'Array',
+  'Matrix',
+  'DenseMatrix',
+  'SparseMatrix',
+  'Range',
+  'Index',
+  'boolean',
+  'ResultSet',
+  'Help',
+  'function',
+  'Date',
+  'RegExp',
+  'null',
+  'undefined',
+  'AccessorNode',
+  'ArrayNode',
+  'AssignmentNode',
+  'BlockNode',
+  'ConditionalNode',
+  'ConstantNode',
+  'FunctionNode',
+  'FunctionAssignmentNode',
+  'IndexNode',
+  'Node',
+  'ObjectNode',
+  'OperatorNode',
+  'ParenthesisNode',
+  'RangeNode',
+  'RelationalNode',
+  'SymbolNode',
+  'Map',
+  'Object',
+];
+
+/** The conversions of mathjs 15.3.0 as `from>to`, in registration order. */
+const MATHJS_CONVERSION_ORDER: readonly string[] = [
+  'number>BigNumber',
+  'number>Complex',
+  'BigNumber>Complex',
+  'bigint>number',
+  'bigint>BigNumber',
+  'bigint>Fraction',
+  'Fraction>BigNumber',
+  'Fraction>Complex',
+  'number>Fraction',
+  'string>number',
+  'string>BigNumber',
+  'string>bigint',
+  'string>Fraction',
+  'string>Complex',
+  'boolean>number',
+  'boolean>BigNumber',
+  'boolean>bigint',
+  'boolean>Fraction',
+  'boolean>string',
+  'Array>Matrix',
+  'Matrix>Array',
+];
+
+const TYPE_INDEX: ReadonlyMap<string, number> = new Map(
+  MATHJS_TYPE_ORDER.map((name, index) => [name, index])
+);
+const CONVERSION_INDEX: ReadonlyMap<string, number> = new Map(
+  MATHJS_CONVERSION_ORDER.map((name, index) => [name, index])
+);
+
+/**
+ * mathjs registers an `identifier` type whose test applies this expression to the
+ * string form of any value (its `isString &&` guard names the function and does
+ * not call it). So `'abc'`, `null`, `undefined`, `true` and `NaN` are identifiers.
+ */
+const MATHJS_IDENTIFIER = /^\p{L}[\p{L}\d]*$/u;
+
+/**
+ * Whether mathjs 15.3.0 lists `identifier` among the types of a value.
+ *
+ * @param value - Any value.
+ * @returns True when the string form of `value` is a mathjs identifier.
+ */
+export function isMathjsIdentifierValue(value: unknown): boolean {
+  if (typeof value === 'symbol') return false;
+  try {
+    return MATHJS_IDENTIFIER.test(String(value));
+  } catch {
+    return false;
+  }
+}
+
+/** Whether a value is a compat `Chain`, a type that mathjs registers and MathTS does not. */
+function isChainValue(value: unknown): boolean {
+  return typeof value === 'object' && value !== null && Reflect.get(value, 'isChain') === true;
+}
+
+/** One type of a parameter, as the dispatcher records it. */
+interface DispatchType {
+  name: string;
+  test: (value: unknown) => boolean;
+  isAny?: boolean;
+  conversion?: { from: string; to: string } | null;
+}
+
+/** One parameter of a signature, as the dispatcher records it. */
+interface DispatchParam {
+  types: DispatchType[];
+  hasAny: boolean;
+  hasConversion: boolean;
+  restParam: boolean;
+}
+
+/** One signature of a typed function, as the dispatcher records it. */
+export interface DispatchSignature {
+  params: DispatchParam[];
+}
+
+/** The data that typed-function 4.2.1 attaches to a dispatch error. */
+export interface MathjsTypedErrorData {
+  category: 'wrongType' | 'tooFewArgs' | 'tooManyArgs' | 'mismatch';
+  fn?: string;
+  index?: number;
+  actual?: string[];
+  expected?: string[];
+  expectedLength?: number;
+}
+
+function isExact(type: DispatchType): boolean {
+  return type.conversion === null || type.conversion === undefined;
+}
+
+function typeIndexOf(type: DispatchType): number {
+  return TYPE_INDEX.get(type.name) ?? MATHJS_TYPE_ORDER.length;
+}
+
+function conversionIndexOf(type: DispatchType): number {
+  if (isExact(type) || !type.conversion) return -1;
+  return (
+    CONVERSION_INDEX.get(`${type.conversion.from}>${type.conversion.to}`) ??
+    MATHJS_CONVERSION_ORDER.length
+  );
+}
+
+function lowestTypeIndex(param: DispatchParam): number {
+  let min = MATHJS_TYPE_ORDER.length + 1;
+  for (const type of param.types) {
+    if (isExact(type)) min = Math.min(min, typeIndexOf(type));
+  }
+  return min;
+}
+
+function lowestConversionIndex(param: DispatchParam): number {
+  let min = MATHJS_CONVERSION_ORDER.length + 1;
+  for (const type of param.types) {
+    if (!isExact(type)) min = Math.min(min, conversionIndexOf(type));
+  }
+  return min;
+}
+
+/** `compareParams` of typed-function 4.2.1. */
+function compareParams(a: DispatchParam, b: DispatchParam): number {
+  if (a.hasAny) {
+    if (!b.hasAny) return 1;
+  } else if (b.hasAny) {
+    return -1;
+  }
+  if (a.restParam) {
+    if (!b.restParam) return 1;
+  } else if (b.restParam) {
+    return -1;
+  }
+  if (a.hasConversion) {
+    if (!b.hasConversion) return 1;
+  } else if (b.hasConversion) {
+    return -1;
+  }
+  const typeDiff = lowestTypeIndex(a) - lowestTypeIndex(b);
+  if (typeDiff !== 0) return typeDiff < 0 ? -1 : 1;
+  const conversionDiff = lowestConversionIndex(a) - lowestConversionIndex(b);
+  if (conversionDiff !== 0) return conversionDiff < 0 ? -1 : 1;
+  return 0;
+}
+
+function hasRestParam(params: DispatchParam[]): boolean {
+  const last = params[params.length - 1];
+  return last !== undefined && last.restParam;
+}
+
+/** `compareSignatures` of typed-function 4.2.1. */
+function compareSignatures(first: DispatchSignature, second: DispatchSignature): number {
+  const pars1 = first.params;
+  const pars2 = second.params;
+  const last1 = pars1[pars1.length - 1];
+  const last2 = pars2[pars2.length - 1];
+  const rest1 = hasRestParam(pars1);
+  const rest2 = hasRestParam(pars2);
+  if (rest1 && last1.hasAny) {
+    if (!rest2 || !last2.hasAny) return 1;
+  } else if (rest2 && last2.hasAny) {
+    return -1;
+  }
+  let any1 = 0;
+  let conv1 = 0;
+  for (const param of pars1) {
+    if (param.hasAny) ++any1;
+    if (param.hasConversion) ++conv1;
+  }
+  let any2 = 0;
+  let conv2 = 0;
+  for (const param of pars2) {
+    if (param.hasAny) ++any2;
+    if (param.hasConversion) ++conv2;
+  }
+  if (any1 !== any2) return any1 - any2;
+  if (rest1 && last1.hasConversion) {
+    if (!rest2 || !last2.hasConversion) return 1;
+  } else if (rest2 && last2.hasConversion) {
+    return -1;
+  }
+  if (conv1 !== conv2) return conv1 - conv2;
+  if (rest1) {
+    if (!rest2) return 1;
+  } else if (rest2) {
+    return -1;
+  }
+  const lengthCriterion = (pars1.length - pars2.length) * (rest1 ? -1 : 1);
+  if (lengthCriterion !== 0) return lengthCriterion;
+  const comparisons: number[] = [];
+  let total = 0;
+  for (let i = 0; i < pars1.length; ++i) {
+    const comparison = compareParams(pars1[i], pars2[i]);
+    comparisons.push(comparison);
+    total += comparison;
+  }
+  if (total !== 0) return total;
+  for (const comparison of comparisons) {
+    if (comparison !== 0) return comparison;
+  }
+  return 0;
+}
+
+function paramAt(params: DispatchParam[], index: number): DispatchParam | null {
+  if (index < params.length) return params[index];
+  return hasRestParam(params) ? params[params.length - 1] : null;
+}
+
+function paramAccepts(param: DispatchParam | null, value: unknown): boolean {
+  if (!param || param.types.length === 0) return true;
+  for (const type of param.types) {
+    if (testType(type.name, type.test, value)) return true;
+  }
+  return false;
+}
+
+function testType(name: string, test: (value: unknown) => boolean, value: unknown): boolean {
+  return name === 'identifier' ? isMathjsIdentifierValue(value) : test(value);
+}
+
+function mergeExpected(signatures: DispatchSignature[], index: number): string[] {
+  const names = new Set<string>();
+  for (const signature of signatures) {
+    const param = paramAt(signature.params, index);
+    if (!param) continue;
+    for (const type of param.types) names.add(type.name);
+  }
+  return names.has('any') ? ['any'] : Array.from(names);
+}
+
+/** The signature lists already sorted, keyed by the list that the dispatcher holds. */
+const sortedSignatures = new WeakMap<object, DispatchSignature[]>();
+
+function mathjsOrder(signatures: DispatchSignature[]): DispatchSignature[] {
+  let sorted = sortedSignatures.get(signatures);
+  if (!sorted) {
+    sorted = signatures.slice().sort(compareSignatures);
+    sortedSignatures.set(signatures, sorted);
+  }
+  return sorted;
+}
+
+/** The test of every type of a registry, by name. */
+export type TypeTests = ReadonlyMap<string, (value: unknown) => boolean>;
+
+/**
+ * The names of the mathjs types that match a value, in registration order
+ * (`findTypeNames` of typed-function 4.2.1).
+ *
+ * @param value - Any value.
+ * @param tests - The type tests of the registry.
+ * @returns The matching names, or `['any']` when no type matches.
+ */
+export function mathjsTypeNames(value: unknown, tests: TypeTests): string[] {
+  const names: string[] = [];
+  for (const name of MATHJS_TYPE_ORDER) {
+    if (name === 'any') continue;
+    const test = tests.get(name);
+    if (test && testType(name, test, value)) names.push(name);
+  }
+  return names.length > 0 ? names : ['any'];
+}
+
+/**
+ * The error that typed-function 4.2.1 creates when no signature of a function
+ * accepts the arguments (`createError` of that library).
+ *
+ * @param name - The name of the typed function.
+ * @param args - The arguments of the call.
+ * @param signatures - The signatures of the function, as the dispatcher holds them.
+ * @param tests - The type tests of the registry.
+ * @returns The `TypeError`, with the `data` property of typed-function.
+ */
+export function createMathjsTypedError(
+  name: string,
+  args: ArrayLike<unknown>,
+  signatures: DispatchSignature[],
+  tests: TypeTests
+): TypeError & { data: MathjsTypedErrorData } {
+  const fn = name || 'unnamed';
+  const withData = (message: string, data: MathjsTypedErrorData) =>
+    Object.assign(new TypeError(message), { data });
+
+  let matching = mathjsOrder(signatures);
+  let index: number;
+  for (index = 0; index < args.length; index++) {
+    const next: DispatchSignature[] = [];
+    for (const signature of matching) {
+      const inRange = index < signature.params.length || hasRestParam(signature.params);
+      if (inRange && paramAccepts(paramAt(signature.params, index), args[index])) {
+        next.push(signature);
+      }
+    }
+    if (next.length === 0) {
+      const expected = mergeExpected(matching, index);
+      if (expected.length > 0) {
+        const actual = mathjsTypeNames(args[index], tests);
+        return withData(
+          `Unexpected type of argument in function ${fn} (expected: ${expected.join(' or ')}, actual: ${actual.join(' | ')}, index: ${index})`,
+          { category: 'wrongType', fn, index, actual, expected }
+        );
+      }
+    } else {
+      matching = next;
+    }
+  }
+
+  const lengths = matching.map((signature) =>
+    hasRestParam(signature.params) ? Infinity : signature.params.length
+  );
+  if (args.length < Math.min(...lengths)) {
+    const expected = mergeExpected(matching, index);
+    return withData(
+      `Too few arguments in function ${fn} (expected: ${expected.join(' or ')}, index: ${args.length})`,
+      { category: 'tooFewArgs', fn, index: args.length, expected }
+    );
+  }
+
+  const maxLength = Math.max(...lengths);
+  if (args.length > maxLength) {
+    return withData(
+      `Too many arguments in function ${fn} (expected: ${maxLength}, actual: ${args.length})`,
+      { category: 'tooManyArgs', fn, index: args.length, expectedLength: maxLength }
+    );
+  }
+
+  const actual: string[] = [];
+  for (let i = 0; i < args.length; ++i) actual.push(mathjsTypeNames(args[i], tests).join('|'));
+  return withData(
+    `Arguments of type "${actual.join(', ')}" do not match any of the defined signatures of function ${fn}.`,
+    { category: 'mismatch', actual }
+  );
+}
+
+/** The part of a typed registry that the error handler uses. */
+export interface TypedRegistryLike {
+  onMismatch: (name: string, args: ArrayLike<unknown>, signatures: DispatchSignature[]) => unknown;
+  _findType(name: string): { test: (value: unknown) => boolean };
+}
+
+/**
+ * Make a typed registry throw the dispatch errors of mathjs 15.3.0. Every typed
+ * function of the registry reads the handler at the moment of the failed call.
+ *
+ * @param typed - The registry to change.
+ */
+export function installMathjsTypedErrors(typed: TypedRegistryLike): void {
+  const tests = new Map<string, (value: unknown) => boolean>();
+  for (const name of MATHJS_TYPE_ORDER) {
+    if (name === 'any') continue;
+    try {
+      tests.set(name, typed._findType(name).test);
+    } catch {
+      // The registry does not have this type; no value has it.
+    }
+  }
+  const isArray = tests.get('Array');
+  const isMatrix = tests.get('Matrix');
+  typed.onMismatch = (name, args, signatures) => {
+    const error = createMathjsTypedError(name, args, signatures, tests);
+    // mathjs replaces the message when the one argument of a call is a collection.
+    const category = error.data.category;
+    if (
+      (category === 'wrongType' || category === 'mismatch') &&
+      args.length === 1 &&
+      (isArray?.(args[0]) === true || isMatrix?.(args[0]) === true) &&
+      signatures.length > 0
+    ) {
+      throw Object.assign(
+        new TypeError(
+          `Function '${name}' doesn't apply to matrices. To call it elementwise on a matrix 'M', try 'map(M, ${name})'.`
+        ),
+        { data: error.data }
+      );
+    }
+    throw error;
+  };
+}
+
+/** The dispatch data that a typed function of the native dispatcher carries. */
+interface TypedFunctionLike {
+  _typedFunctionData?: { signatures?: DispatchSignature[] };
+}
+
+function signaturesOf(fn: unknown): DispatchSignature[] | undefined {
+  if (typeof fn !== 'function') return undefined;
+  const signatures = (fn as TypedFunctionLike)._typedFunctionData?.signatures;
+  return Array.isArray(signatures) ? signatures : undefined;
+}
+
+/** What the typed-error boundary knows of the function beyond the function itself. */
+export interface TypedErrorBoundaryOptions {
+  /** The public name of the function. */
+  name?: string;
+  /** The function of a name built from the mathjs factory (its signature table). */
+  mathjsTable?: (name: string) => unknown;
+}
+
+/** The signatures of the mathjs-factory function `name`; none when it cannot be built. */
+function signaturesOfTable(
+  table: ((name: string) => unknown) | undefined,
+  name: string
+): DispatchSignature[] | undefined {
+  if (!table) return undefined;
+  try {
+    return signaturesOf(table(name));
+  } catch {
+    return undefined;
+  }
+}
+
+/**
+ * The `expected` list of typed-function 4.2.1 for a failure at `index`: the types
+ * that the signatures still matching the earlier arguments accept there, in the
+ * order of the mathjs signature sort.
+ */
+function mathjsExpected(
+  signatures: DispatchSignature[],
+  args: ArrayLike<unknown>,
+  index: number
+): string[] {
+  let matching = mathjsOrder(signatures);
+  for (let i = 0; i < index && i < args.length; i++) {
+    const next: DispatchSignature[] = [];
+    for (const signature of matching) {
+      const inRange = i < signature.params.length || hasRestParam(signature.params);
+      if (inRange && paramAccepts(paramAt(signature.params, i), args[i])) next.push(signature);
+    }
+    if (next.length > 0) matching = next;
+  }
+  return mergeExpected(matching, index);
+}
+
+function sameMembers(a: readonly string[], b: readonly string[]): boolean {
+  if (a.length !== b.length) return false;
+  const members = new Set(a);
+  return b.every((name) => members.has(name));
+}
+
+/**
+ * The `actual` list of mathjs 15.3.0 for a list of the native dispatcher: without
+ * the types that mathjs does not register, with `identifier` when the value is one,
+ * in the registration order of mathjs.
+ */
+function mathjsActual(actual: readonly string[], identifier: boolean): string[] {
+  const names = actual.filter((name) => name !== 'identifier' && TYPE_INDEX.has(name));
+  if (names.length === 0) return actual.slice();
+  if (identifier) names.push('identifier');
+  return names.sort((a, b) => (TYPE_INDEX.get(a) ?? 0) - (TYPE_INDEX.get(b) ?? 0));
+}
+
+/**
+ * The functions whose dispatch-style error mathjs 15.3.0 writes by hand instead of
+ * typed-function (`compareText` in `utils/string.js`, also reached from `equalText`,
+ * `sort` and `compareNatural`): the error has no `data` and names the `typeOf` type.
+ */
+const HANDWRITTEN_ERRORS: ReadonlySet<string> = new Set(['compareText']);
+
+const WRONG_TYPE_MESSAGE =
+  /^Unexpected type of argument in function (\w+) \(expected: (.+), actual: ([^,]+), index: (\d+)\)$/;
+const TOO_FEW_MESSAGE = /^Too few arguments in function (\w+) \(expected: (.+), index: (\d+)\)$/;
+const TOO_MANY_MESSAGE =
+  /^Too many arguments in function (\w+) \(expected: (\d+), actual: (\d+)\)$/;
+
+/**
+ * The data of a typed-function error, read from its message. Some compat adapters
+ * throw a `TypeError` with the message of typed-function and no `data` property.
+ */
+function dataFromMessage(message: string): MathjsTypedErrorData | undefined {
+  const wrongType = WRONG_TYPE_MESSAGE.exec(message);
+  if (wrongType) {
+    return {
+      category: 'wrongType',
+      fn: wrongType[1],
+      index: Number(wrongType[4]),
+      actual: wrongType[3].split(' | '),
+      expected: wrongType[2].split(' or '),
+    };
+  }
+  const tooFew = TOO_FEW_MESSAGE.exec(message);
+  if (tooFew) {
+    return {
+      category: 'tooFewArgs',
+      fn: tooFew[1],
+      index: Number(tooFew[3]),
+      expected: tooFew[2].split(' or '),
+    };
+  }
+  const tooMany = TOO_MANY_MESSAGE.exec(message);
+  if (tooMany) {
+    return {
+      category: 'tooManyArgs',
+      fn: tooMany[1],
+      index: Number(tooMany[3]),
+      expectedLength: Number(tooMany[2]),
+    };
+  }
+  return undefined;
+}
+
+/**
+ * Give a dispatch error of the native typed registry the type lists of mathjs
+ * 15.3.0 (#1787). This is the boundary for the compat functions that wrap a native
+ * typed function; the functions of the mathjs dispatch bundle already throw the
+ * mathjs error.
+ *
+ * The native dispatcher sorts its signatures in another order and has no
+ * `identifier` type, so its `expected:` list has another order and its `actual:`
+ * list lacks `identifier`. For an error of the called function itself the lists are
+ * rebuilt from its signatures and its arguments. An error of a nested function
+ * carries no arguments: its `expected:` list is rebuilt for the first argument only,
+ * and `identifier` is added for `null` and `undefined`, which are always identifiers.
+ * The order is changed only when the rebuilt list has the same members.
+ *
+ * @param error - What the function threw.
+ * @param fn - The function that was called.
+ * @param args - The arguments of the call.
+ * @param resolve - Finds a function of the surface by name, for a nested error.
+ * @param options - `name`: the public name of `fn`, when an adapter gave the function
+ *   another one. `mathjsTable`: finds the function of a name built from the mathjs factory,
+ *   whose signature table is the one of mathjs; its signatures, when it has them, order
+ *   the `expected:` list, since the native table can list the same types in another order.
+ * @returns `error`, or a `TypeError` with the mathjs message and data.
+ */
+export function toMathjsTypedError(
+  error: unknown,
+  fn: unknown,
+  args: ArrayLike<unknown>,
+  resolve: (name: string) => unknown,
+  options: TypedErrorBoundaryOptions = {}
+): unknown {
+  const { mathjsTable } = options;
+  if (!(error instanceof TypeError)) return error;
+  const carried = (error as { data?: MathjsTypedErrorData }).data;
+  const written = dataFromMessage(error.message);
+  let data = carried !== null && typeof carried === 'object' ? carried : written;
+  if (!data) return error;
+  // mathjs writes this message by hand: no `data`, and `typeOf` as the actual type.
+  if (data === written && typeof written.fn === 'string' && HANDWRITTEN_ERRORS.has(written.fn)) {
+    return error;
+  }
+  // An adapter that changed the `actual:` label of the message kept the data of the
+  // native error; the message is what it corrected.
+  if (
+    written?.category === 'wrongType' &&
+    data.category === 'wrongType' &&
+    data !== written &&
+    Array.isArray(data.actual) &&
+    written.actual?.join(' | ') !== data.actual.join(' | ')
+  ) {
+    data = { ...data, actual: written.actual };
+  }
+  if (data.category === 'tooManyArgs') {
+    // An adapter that wrote the message of typed-function left out its data.
+    return carried === data ? error : Object.assign(new TypeError(error.message), { data });
+  }
+  if (data.category !== 'wrongType' && data.category !== 'tooFewArgs') return error;
+  const name = data.fn;
+  const index = data.index;
+  if (typeof name !== 'string' || typeof index !== 'number' || !Array.isArray(data.expected)) {
+    return error;
+  }
+  const own =
+    typeof fn === 'function' && (fn.name === name || options.name === name) && index <= args.length;
+  const signatures = signaturesOfTable(mathjsTable, name) ?? signaturesOf(own ? fn : resolve(name));
+
+  let expected = data.expected;
+  if (signatures && (own || index === 0)) {
+    const rebuilt = mathjsExpected(signatures, own ? args : [], index);
+    if (sameMembers(rebuilt, expected)) expected = rebuilt;
+  }
+
+  let message: string;
+  let next: MathjsTypedErrorData;
+  if (data.category === 'wrongType') {
+    if (!Array.isArray(data.actual)) return error;
+    const onlyNullish = data.actual.every((type) => type === 'null' || type === 'undefined');
+    // A list that already names the identifier type came through this boundary before.
+    const identifier =
+      data.actual.includes('identifier') ||
+      (own ? isMathjsIdentifierValue(args[index]) : onlyNullish);
+    // The native typed universe has no `Chain` type; mathjs reports one as `Chain`.
+    const actual = mathjsActual(
+      own && isChainValue(args[index]) ? ['Chain'] : data.actual,
+      identifier
+    );
+    message = `Unexpected type of argument in function ${name} (expected: ${expected.join(' or ')}, actual: ${actual.join(' | ')}, index: ${index})`;
+    next = { category: 'wrongType', fn: name, index, actual, expected };
+  } else {
+    message = `Too few arguments in function ${name} (expected: ${expected.join(' or ')}, index: ${index})`;
+    next = { category: 'tooFewArgs', fn: name, index, expected };
+  }
+  if (message === error.message && carried === data) return error;
+  if (
+    message === error.message &&
+    carried !== null &&
+    typeof carried === 'object' &&
+    Array.isArray(carried.actual) &&
+    next.actual?.join(' | ') === carried.actual.join(' | ')
+  ) {
+    return error;
+  }
+  return Object.assign(new TypeError(message), { data: next });
+}

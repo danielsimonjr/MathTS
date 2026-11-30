@@ -187,6 +187,12 @@ export function wrapMathjsFactoryCompiledNode<T extends MathNode>(
       if (prop === 'compile') {
         return () => compileParsedFactoryNode(target, ctx);
       }
+      // mathjs `node.evaluate(scope)` is `node.compile().evaluate(scope)`: it evaluates with the
+      // functions, constants and number type of the instance, like `compile` above (#1790).
+      if (prop === 'evaluate') {
+        return (scope?: Record<string, unknown>) =>
+          compileParsedFactoryNode(target, ctx).evaluate(scope);
+      }
       const value = Reflect.get(target, prop, receiver);
       if (typeof value !== 'function' || prop === 'constructor') return value;
       if (sandboxMethods && (prop === 'map' || prop === 'transform' || prop === 'clone')) {
