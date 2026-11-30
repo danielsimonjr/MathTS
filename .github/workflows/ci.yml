@@ -560,7 +560,11 @@ jobs:
     # The Node 22 leg shards `functions` four ways beside the other packages and now needs
     # about 20 minutes on a 4-core runner: at a 20-minute limit it was cancelled on `main`
     # itself (runs 4790 and 4823 at dede039), with every test passing on the 24.x leg.
-    timeout-minutes: 35
+    # A hang guard, not a performance budget. Runner speed varies by 1.75x: on 2026-11-30 the
+    # same suites took 1186 s, 1821 s and 2076 s of wall time on three runs (`vitest compat`,
+    # the longest item, 809 s, 1276 s and 1408 s), and the third was cancelled at 35 minutes
+    # with every suite passing.
+    timeout-minutes: 50
 
     strategy:
       # Independent legs so one Node version failing doesn't cancel the others.
