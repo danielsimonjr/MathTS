@@ -184,9 +184,13 @@ interface MatchResult {
   placeholders: Record<string, MathNode>;
 }
 
-export const createSimplify = /* #__PURE__ */ factory(
-  name,
-  dependencies,
+/**
+ * Build `simplify`. With `canonicalForms` the default rule set also returns the shortcuts of this
+ * package: a sum of distinct symbols unchanged, exact radicals kept, and the canonical polynomial
+ * form. Without it the result is exactly what the rule list produces.
+ */
+const buildSimplify =
+  (canonicalForms: boolean) =>
   ({
     typed,
     parse,
@@ -810,7 +814,12 @@ export const createSimplify = /* #__PURE__ */ factory(
       }
       const selectedRules = rules || simplify.rules!;
       let res = removeParens(resolve(expr, scope));
-      if (!debug && options.context === undefined && selectedRules === simplify.rules) {
+      if (
+        canonicalForms &&
+        !debug &&
+        options.context === undefined &&
+        selectedRules === simplify.rules
+      ) {
         const sum = distinctSymbolSum(res);
         // simplify.rules is public and mutable. Keep custom and edited rules on the general path.
         if (
@@ -822,7 +831,7 @@ export const createSimplify = /* #__PURE__ */ factory(
           return sum;
         }
       }
-      const usesDefaultRules = !rules || rules === simplify.rules;
+      const usesDefaultRules = canonicalForms && (!rules || rules === simplify.rules);
       let retainedRadical = false;
       const exactFolding =
         usesDefaultRules && options.exactFractions !== false
@@ -1158,11 +1167,26 @@ export const createSimplify = /* #__PURE__ */ factory(
 
       const sets = childMatches.reduce(combineChildMatches);
       const uniqueSets: MatchResult[] = [];
-      const unique: Record<string, boolean> = {};
+      const unique = new Set<string>();
+      // Two sets are the same match when their JSON text is equal. The sets are combinations of
+      // the child matches, so one node is a placeholder of many sets: its text is written once
+      // per call. The text of a set joins the names and the texts of its placeholders in order,
+      // which separates exactly the sets that the JSON text of the whole set separates.
+      const textOfNode = new Map<MathNode, string>();
       for (let i = 0; i < sets.length; i++) {
-        const s = JSON.stringify(sets[i], replacer);
-        if (!unique[s]) {
-          unique[s] = true;
+        const placeholders = sets[i].placeholders;
+        let s = '';
+        for (const key of Object.keys(placeholders)) {
+          const node = placeholders[key];
+          let text = textOfNode.get(node);
+          if (text === undefined) {
+            text = JSON.stringify(node, replacer);
+            textOfNode.set(node, text);
+          }
+          s += `${JSON.stringify(key)}:${text},`;
+        }
+        if (!unique.has(s)) {
+          unique.add(s);
           uniqueSets.push(sets[i]);
         }
       }
@@ -1448,5 +1472,13 @@ export const createSimplify = /* #__PURE__ */ factory(
     }
 
     return simplify;
-  }
+  };
+
+export const createSimplify = /* #__PURE__ */ factory(name, dependencies, buildSimplify(true));
+
+/** `simplify` as the rule list alone defines it: no canonical-form shortcut is applied. */
+export const createRuleListSimplify = /* #__PURE__ */ factory(
+  name,
+  dependencies,
+  buildSimplify(false)
 );

@@ -2,6 +2,10 @@
  * The named exports of the mathjs 15.3.0 linear-algebra functions (#1791, #1843): the same
  * functions as the entries of a `create(all)` instance, under the default config.
  *
+ * `multiply`, `divide`, `pow` and `norm` are exported with the arithmetic functions
+ * (`named-dispatch-exports.ts`): each is the function of the default compat instance, which is
+ * the function of this scope.
+ *
  * Each export keeps the declared type that the name had before it moved to the mathjs
  * linear-algebra scope, so the typings of the package do not change with the implementation.
  */
@@ -19,7 +23,6 @@ type EigsFn = (...args: unknown[]) => {
 export const cross = compatLinalg.cross as unknown as typeof mathFunctions.cross;
 export const ctranspose = compatLinalg.ctranspose as unknown as typeof mathFunctions.ctranspose;
 export const det = compatLinalg.det as unknown as typeof shims.det;
-export const divide = compatLinalg.divide as unknown as typeof shims.divide;
 export const dot = compatLinalg.dot as unknown as typeof mathFunctions.dot;
 export const eigs = compatLinalg.eigs as EigsFn;
 export const expm: Fn = compatLinalg.expm;
@@ -30,10 +33,7 @@ export const lsolveAll = compatLinalg.lsolveAll as unknown as typeof mathFunctio
 export const lup = compatLinalg.lup as unknown as typeof mathFunctions.lup;
 export const lusolve = compatLinalg.lusolve as unknown as typeof mathFunctions.lusolve;
 export const lyap: Fn = compatLinalg.lyap;
-export const multiply = compatLinalg.multiply as unknown as typeof shims.multiply;
-export const norm = compatLinalg.norm as unknown as typeof mathFunctions.norm;
 export const pinv = compatLinalg.pinv as unknown as typeof mathFunctions.pinv;
-export const pow = compatLinalg.pow as unknown as typeof shims.pow;
 export const qr = compatLinalg.qr as unknown as typeof mathFunctions.qr;
 export const rotate = compatLinalg.rotate as unknown as typeof mathFunctions.rotate;
 export const rotationMatrix =

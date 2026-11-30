@@ -15,16 +15,18 @@ import type { runWithConfig } from '@danielsimonjr/mathts-functions';
 import * as allFactories from '../all-factories.js';
 import { BigNumber as CompatBigNumber } from '../bignumber.js';
 import { COMPAT_BIGNUMBER_TRIG, createCompatBigNumberTrigWrap } from '../compat-bignumber-trig.js';
+import {
+  complexJsAdd,
+  complexJsDivide,
+  complexJsMultiply,
+  complexJsSubtract,
+} from '../mathjs-complex.js';
 import { factory, type Fn, type LinalgFactory, type Typed } from './types.js';
 
 interface ComplexValue {
   re: number;
   im: number;
   constructor: new (re: number, im: number) => ComplexValue;
-}
-
-function isInfinite(z: ComplexValue): boolean {
-  return !(isFinite(z.re) && isFinite(z.im));
 }
 
 /** `hypot` of complex.js 2.4.3. */
@@ -43,108 +45,25 @@ function hypot(a: number, b: number): number {
   return x * Math.sqrt(1 + y * y);
 }
 
-/** `Complex.prototype.add` of complex.js 2.4.3. */
-export function complexJsAdd(a: ComplexValue, z: ComplexValue): ComplexValue {
-  const Complex = a.constructor;
-  const tInfin = isInfinite(a);
-  const zInfin = isInfinite(z);
+type ComplexJsBinary = (a: ComplexValue, z: ComplexValue) => { re: number; im: number };
 
-  if (tInfin || zInfin) {
-    if (tInfin && zInfin) {
-      // Infinity + Infinity = NaN
-      return new Complex(NaN, NaN);
-    }
-    // Infinity + z = Infinity { where z != Infinity }
-    return new Complex(Infinity, Infinity);
-  }
-
-  return new Complex(a.re + z.re, a.im + z.im);
+/**
+ * A complex.js 2.4.3 operation of `mathjs-complex.ts` (`add`, `sub`, `mul`, `div`), with the
+ * result in the class of the left operand: the Complex class of the scope.
+ */
+function inClassOfLeft(
+  operation: ComplexJsBinary
+): (a: ComplexValue, z: ComplexValue) => ComplexValue {
+  return (a, z) => {
+    const result = operation(a, z);
+    return new a.constructor(result.re, result.im);
+  };
 }
 
-/** `Complex.prototype.sub` of complex.js 2.4.3. */
-export function complexJsSubtract(a: ComplexValue, z: ComplexValue): ComplexValue {
-  const Complex = a.constructor;
-  const tInfin = isInfinite(a);
-  const zInfin = isInfinite(z);
-
-  if (tInfin || zInfin) {
-    if (tInfin && zInfin) {
-      // Infinity - Infinity = NaN
-      return new Complex(NaN, NaN);
-    }
-    // Infinity - z = Infinity { where z != Infinity }
-    return new Complex(Infinity, Infinity);
-  }
-
-  return new Complex(a.re - z.re, a.im - z.im);
-}
-
-/** `Complex.prototype.mul` of complex.js 2.4.3. */
-export function complexJsMultiply(a: ComplexValue, z: ComplexValue): ComplexValue {
-  const Complex = a.constructor;
-  const tInfin = isInfinite(a);
-  const zInfin = isInfinite(z);
-  const tIsZero = a.re === 0 && a.im === 0;
-  const zIsZero = z.re === 0 && z.im === 0;
-
-  // Infinity * 0 = NaN
-  if ((tInfin && zIsZero) || (zInfin && tIsZero)) {
-    return new Complex(NaN, NaN);
-  }
-
-  // Infinity * z = Infinity { where z != 0 }
-  if (tInfin || zInfin) {
-    return new Complex(Infinity, Infinity);
-  }
-
-  // Shortcut for real values
-  if (z.im === 0 && a.im === 0) {
-    return new Complex(a.re * z.re, 0);
-  }
-
-  return new Complex(a.re * z.re - a.im * z.im, a.re * z.im + a.im * z.re);
-}
-
-/** `Complex.prototype.div` of complex.js 2.4.3. */
-export function complexJsDivide(a: ComplexValue, z: ComplexValue): ComplexValue {
-  const Complex = a.constructor;
-  const tInfin = isInfinite(a);
-  const zInfin = isInfinite(z);
-  const tIsZero = a.re === 0 && a.im === 0;
-  const zIsZero = z.re === 0 && z.im === 0;
-
-  // 0 / 0 = NaN and Infinity / Infinity = NaN
-  if ((tIsZero && zIsZero) || (tInfin && zInfin)) {
-    return new Complex(NaN, NaN);
-  }
-
-  // Infinity / 0 = Infinity
-  if (zIsZero || tInfin) {
-    return new Complex(Infinity, Infinity);
-  }
-
-  // 0 / Infinity = 0
-  if (tIsZero || zInfin) {
-    return new Complex(0, 0);
-  }
-
-  if (0 === z.im) {
-    // Divisor is real
-    return new Complex(a.re / z.re, a.im / z.re);
-  }
-
-  if (Math.abs(z.re) < Math.abs(z.im)) {
-    const x = z.re / z.im;
-    const t = z.re * x + z.im;
-
-    return new Complex((a.re * x + a.im) / t, (a.im * x - a.re) / t);
-  } else {
-    const x = z.im / z.re;
-    const t = z.im * x + z.re;
-
-    return new Complex((a.re + a.im * x) / t, (a.im - a.re * x) / t);
-  }
-}
+const complexAdd = inClassOfLeft(complexJsAdd);
+const complexSubtract = inClassOfLeft(complexJsSubtract);
+const complexMultiply = inClassOfLeft(complexJsMultiply);
+const complexDivide = inClassOfLeft(complexJsDivide);
 
 /** `Complex.prototype.abs` of complex.js 2.4.3. */
 export function complexJsAbs(z: ComplexValue): number {
@@ -268,7 +187,7 @@ export const createAddScalar: LinalgFactory = /* #__PURE__ */ factory(
         return a + b;
       },
       'Complex, Complex': function (x: ComplexValue, y: ComplexValue) {
-        return complexJsAdd(x, y);
+        return complexAdd(x, y);
       },
       'BigNumber, BigNumber': function (x: Decimal, y: unknown) {
         return x.plus(y);
@@ -296,7 +215,7 @@ export const createSubtractScalar: LinalgFactory = /* #__PURE__ */ factory(
         return a - b;
       },
       'Complex, Complex': function (x: ComplexValue, y: ComplexValue) {
-        return complexJsSubtract(x, y);
+        return complexSubtract(x, y);
       },
       'BigNumber, BigNumber': function (x: Decimal, y: unknown) {
         return x.minus(y);
@@ -324,7 +243,7 @@ export const createMultiplyScalar: LinalgFactory = /* #__PURE__ */ factory(
         return a * b;
       },
       'Complex, Complex': function (x: ComplexValue, y: ComplexValue) {
-        return complexJsMultiply(x, y);
+        return complexMultiply(x, y);
       },
       'BigNumber, BigNumber': function (x: Decimal, y: unknown) {
         return x.times(y);
@@ -352,7 +271,7 @@ export const createDivideScalar: LinalgFactory = /* #__PURE__ */ factory(
         return x / y;
       },
       'Complex, Complex': function (x: ComplexValue, y: ComplexValue) {
-        return complexJsDivide(x, y);
+        return complexDivide(x, y);
       },
       'BigNumber, BigNumber': function (x: Decimal, y: unknown) {
         return x.div(y);

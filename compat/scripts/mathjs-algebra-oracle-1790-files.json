@@ -1,0 +1,20 @@
+{
+  "mathjsVersion": "15.3.0",
+  "issue": 1790,
+  "description": "mathjs v15.3.0 unit-suite files for the symbolic algebra: simplify, simplifyConstant, simplifyCore, derivative, resolve, rationalize, symbolicEqual, leafCount (#1790, #1846).",
+  "expected": {
+    "passing": 130,
+    "pending": 1,
+    "failing": 0
+  },
+  "files": [
+    "test/unit-tests/function/algebra/derivative.test.js",
+    "test/unit-tests/function/algebra/leafCount.test.js",
+    "test/unit-tests/function/algebra/rationalize.test.js",
+    "test/unit-tests/function/algebra/resolve.test.js",
+    "test/unit-tests/function/algebra/simplify.test.js",
+    "test/unit-tests/function/algebra/simplifyConstant.test.js",
+    "test/unit-tests/function/algebra/simplifyCore.test.js",
+    "test/unit-tests/function/algebra/symbolicEqual.test.js"
+  ]
+}

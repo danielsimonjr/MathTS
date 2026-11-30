@@ -15,6 +15,7 @@ import {
   promoteBooleanScalarsForBigNumber,
 } from './bignumber.js';
 import { isComplex, isFraction } from '@danielsimonjr/mathts-core';
+import { isBigNumberLike } from './foreign-decimal.js';
 import type { Fraction as CompatFractionType } from '@danielsimonjr/mathts-core';
 import type { CompatBigNumberInstance as CompatBigNumberType } from './bignumber.js';
 
@@ -78,11 +79,6 @@ export function invalidNumericStringError(value: string): SyntaxError {
 
 const COMPLEX_ORDERING_ERROR = 'no ordering relation is defined for complex numbers';
 
-/** mathjs statistics empty-input `SyntaxError`. */
-export function statisticsEmptyParametersError(name: string): SyntaxError {
-  return new SyntaxError(`Function ${name} requires one or more parameters (0 provided)`);
-}
-
 /** mathjs typed-function "too many arguments" error. */
 export function tooManyArgumentsError(name: string, expected: number, actual: number): TypeError {
   return new TypeError(
@@ -107,16 +103,7 @@ export function isFractionLike(x: unknown): boolean {
   return numeric(f.s) && numeric(f.n) && numeric(f.d) && f.d !== 0 && f.d !== 0n;
 }
 
-/**
- * A decimal.js-style BigNumber: the foreign decimal.js shape (`Decimal`
- * constructor with the `d`/`e`/`s` fields). The compat BigNumber class is
- * named `CompatBigNumber`, so the constructor name separates the two.
- */
-export function isBigNumberLike(x: unknown): boolean {
-  if (typeof x !== 'object' || x === null) return false;
-  const b = x as { constructor?: { name?: string }; d?: unknown; s?: unknown };
-  return b.constructor?.name === 'Decimal' && Array.isArray(b.d) && typeof b.s === 'number';
-}
+export { isBigNumberLike };
 
 /**
  * The compat's own BigNumber. Both the compat and the foreign mathjs decimal
@@ -211,6 +198,23 @@ export function withFractionRejection(fn: UnaryLike): (...args: unknown[]) => un
   });
 }
 
+/**
+ * mathjs `log(x, base)` asks fraction.js for the logarithm of two Fractions and
+ * returns it when it is rational (`log(1/3, 3)` is the Fraction -1). `simplify`
+ * folds `log(1/3, 3)` to -1 through it (#1790). Any other Fraction argument
+ * reaches the wrapped function.
+ */
+export function withFractionLogarithm(fn: UnaryLike): (...args: unknown[]) => unknown {
+  return keepSurface(fn, (...args: unknown[]): unknown => {
+    if (args.length === 2 && isFractionLike(args[0]) && isFractionLike(args[1])) {
+      const x = args[0] as { log?: (base: unknown) => unknown };
+      const result = typeof x.log === 'function' ? x.log(args[1]) : null;
+      if (result !== null) return result;
+    }
+    return apply(fn, args);
+  });
+}
+
 // =============================================================================
 // #1587 — count of a boolean is the string length
 // =============================================================================
@@ -244,29 +248,6 @@ export function withCountBoolean(fn: UnaryLike): (...args: unknown[]) => unknown
   });
 }
 
-// =============================================================================
-// #1550 — single-value statistics keep the value
-// =============================================================================
-
-/**
- * mathjs's untyped `...any` statistics rest signature returns a lone value as
- * it is: `sum(true)` is `true`, `max(true)` is `true`, `max(complex(1,2))` is
- * the Complex. The compat typed rest converts a boolean to a number first and
- * rejects a Complex, so the compat surface passes those through untouched.
- */
-export function withRawSingleValue(
-  fn: UnaryLike,
-  extraPassthrough?: (x: unknown) => boolean
-): (...args: unknown[]) => unknown {
-  return keepSurface(fn, (...args: unknown[]): unknown => {
-    if (args.length === 1 && typeof args[0] === 'bigint') return args[0];
-    if (args.length === 1 && (typeof args[0] === 'boolean' || extraPassthrough?.(args[0]))) {
-      return args[0];
-    }
-    return apply(fn, args);
-  });
-}
-
 /** mathjs rejects a non-numeric string before the typed conversion path runs. */
 export function withInvalidNumericStringGuard(fn: UnaryLike): (...args: unknown[]) => unknown {
   return keepSurface(fn, (...args: unknown[]): unknown => {
@@ -283,114 +264,24 @@ export function withInvalidNumericStringGuard(fn: UnaryLike): (...args: unknown[
 }
 
 /**
- * 1-D matrix reductions along dimension 0 return a scalar in mathjs 15.3.0 (#1785),
- * not a length-1 matrix.
+ * mathjs converts a Fraction to a Complex when the other operand of an arithmetic function is
+ * a Complex (`pow(fraction(1), complex(0, 1.5))` is the Complex 1). The compat functions
+ * threw on that mix. `simplify` meets it when a folded constant is Complex (#1790).
+ *
+ * @param fn - `add`, `subtract`, `multiply`, `divide` or `pow` of an instance.
+ * @param toComplex - Build the Complex of the instance from a real part.
  */
-export function withReductionDim0ScalarReturn(fn: UnaryLike): (...args: unknown[]) => unknown {
-  return keepSurface(fn, (...args: unknown[]): unknown => {
-    const result = apply(fn, args);
-    if (
-      args.length === 2 &&
-      args[1] === 0 &&
-      typeof args[0] === 'object' &&
-      args[0] !== null &&
-      !Array.isArray(args[0]) &&
-      isMatrixLikeValue(args[0])
-    ) {
-      const size = (args[0] as { size(): number[] }).size();
-      if (size.length === 1) {
-        if (typeof result !== 'object') return result;
-        if (isMatrixLikeValue(result)) {
-          const rSize = (result as { size(): number[] }).size();
-          if (rSize.length === 1 && rSize[0] === 1) {
-            const flat = (result as { toArray(): unknown }).toArray();
-            if (Array.isArray(flat) && flat.length === 1) return flat[0];
-          }
-        }
-      }
-    }
-    return result;
-  });
-}
-
-function isStatisticsCollectionOperand(x: unknown): boolean {
-  if (Array.isArray(x)) return true;
-  return isMatrixLikeValue(x);
-}
-
-/** mathjs rejects multiple bare collections without a dimension (#1785). */
-export function withStatisticsMultiCollectionGuard(fn: UnaryLike): (...args: unknown[]) => unknown {
-  return keepSurface(fn, (...args: unknown[]): unknown => {
-    if (args.length >= 2 && args.every(isStatisticsCollectionOperand)) {
-      throw new Error('Scalar values expected');
-    }
-    return apply(fn, args);
-  });
-}
-
-/** mathjs throws on empty array reductions (#1785). */
-export function withStatisticsEmptyCollectionThrow(
-  name: 'max' | 'min' | 'sum',
-  fn: UnaryLike
-): (...args: unknown[]) => unknown {
-  return keepSurface(fn, (...args: unknown[]): unknown => {
-    if (args.length === 1 && Array.isArray(args[0]) && (args[0] as unknown[]).length === 0) {
-      throw new Error(`Cannot calculate ${name} of an empty array`);
-    }
-    return apply(fn, args);
-  });
-}
-
-/**
- * When `config.number === 'bigint'`, all-integer string args reduce to bigint (#1785).
- */
-export function withBigIntStatisticsStrings(
+export function withFractionToComplex(
   fn: UnaryLike,
-  getNumberMode: () => string,
-  bigintStringReducer?: (...args: unknown[]) => unknown
+  toComplex: (re: number, im: number) => unknown
 ): (...args: unknown[]) => unknown {
   return keepSurface(fn, (...args: unknown[]): unknown => {
-    if (
-      getNumberMode() === 'bigint' &&
-      args.length > 0 &&
-      args.every((a) => typeof a === 'string') &&
-      typeof bigintStringReducer === 'function'
-    ) {
-      return bigintStringReducer(...args);
-    }
-    const result = apply(fn, args);
-    if (getNumberMode() !== 'bigint') return result;
-    const allIntegerStrings =
-      args.length > 0 &&
-      args.every(
-        (a) =>
-          typeof a === 'string' &&
-          a.trim() !== '' &&
-          !Number.isNaN(Number(a)) &&
-          Number.isInteger(Number(a))
-      );
-    if (allIntegerStrings && typeof result === 'number' && Number.isInteger(result)) {
-      return BigInt(result);
-    }
-    return result;
-  });
-}
-
-/** `min` / `max` on Complex values throw mathjs's ordering error, not "Unexpected type". */
-export function withComplexOrderingGuard(
-  name: 'min' | 'max',
-  fn: UnaryLike
-): (...args: unknown[]) => unknown {
-  return keepSurface(fn, (...args: unknown[]): unknown => {
-    if (args.some(isComplexLike) && args.length >= 2) {
-      const sample = args.find(isComplexLike) as { re: number; im: number };
-      throw new TypeError(
-        `Cannot calculate ${name}, ${COMPLEX_ORDERING_ERROR} ` +
-          `(type: Complex, value: ${JSON.stringify({
-            mathjs: 'Complex',
-            re: sample.re,
-            im: sample.im,
-          })})`
+    if (args.length >= 2 && args.some(isComplexLike) && args.some(isFractionLike)) {
+      return apply(
+        fn,
+        args.map((arg) =>
+          isFractionLike(arg) ? toComplex((arg as { valueOf(): number }).valueOf(), 0) : arg
+        )
       );
     }
     return apply(fn, args);
@@ -437,205 +328,6 @@ export function createCompatArg(
     }
     return apply(native, args);
   };
-}
-
-// =============================================================================
-// #1550 / #1587 — variadic statistics dispatch
-// =============================================================================
-
-/**
- * mathjs's untyped `...any` rest signature accepts collections: the argument
- * list itself becomes the collection (`variance([1,2,3], [4,5,6])` is the
- * variance of all six values, `std(m1, m2)` the elementwise std through the
- * matrix multiply of the deviations). The compat typed rest rejects
- * collections, so the compat surface re-dispatches exactly like the mathjs
- * signature set: the `(A)`, `(A, normalization)`, `(A, dim)` and
- * `(A, dim, normalization)` forms go to the native signatures, every other
- * call passes the argument list as one collection.
- */
-function flattenScalars(source: unknown, out: unknown[]): void {
-  if (Array.isArray(source)) {
-    for (const item of source) flattenScalars(item, out);
-  } else {
-    out.push(source);
-  }
-}
-
-function reboxMatrixStatistics(
-  args: unknown[],
-  result: unknown,
-  matrix: (data: unknown, storage?: string) => unknown
-): unknown {
-  if (!Array.isArray(result)) return result;
-  const source = args
-    .flat()
-    .find((a) => typeof a === 'object' && a !== null && isMatrixLikeValue(a) && !Array.isArray(a));
-  if (source === undefined) return result;
-  const boxed = source as { storage?: () => string; isSparseMatrix?: boolean };
-  const sparse = boxed.isSparseMatrix === true || boxed.storage?.() === 'sparse';
-  return matrix(result, sparse ? 'sparse' : 'dense');
-}
-
-type StatisticsNormalization = 'unbiased' | 'uncorrected' | 'biased';
-
-/**
- * The scalar operations the mathjs-shaped complex statistics path needs,
- * taken from the compat instance surface (the matrix factory re-boxes a
- * matrix result).
- */
-export interface CompatStatisticsDeps {
-  add: UnaryLike;
-  subtract: UnaryLike;
-  multiply: UnaryLike;
-  divide: UnaryLike;
-  sqrt: UnaryLike;
-  matrix: (data: unknown, storage?: string) => unknown;
-}
-
-function mathjsComplexVariance(
-  values: unknown[],
-  normalization: StatisticsNormalization,
-  ops: Pick<CompatStatisticsDeps, 'add' | 'subtract' | 'multiply' | 'divide'>
-): unknown {
-  const { add, subtract, multiply, divide } = ops;
-  const n = values.length;
-  let sum = values[0];
-  for (let i = 1; i < n; i++) sum = apply(add, [sum, values[i]]);
-  const mean = apply(divide, [sum, n]);
-  let sqSum: unknown;
-  for (const v of values) {
-    const diff = apply(subtract, [v, mean]);
-    const sq = apply(multiply, [diff, diff]);
-    sqSum = sqSum === undefined ? sq : apply(add, [sqSum, sq]);
-  }
-  switch (normalization) {
-    case 'uncorrected':
-      return apply(divide, [sqSum, n]);
-    case 'biased':
-      return apply(divide, [sqSum, n + 1]);
-    default:
-      // A single value has no deviation: mathjs returns its numeric zero (a
-      // BigNumber zero for BigNumber data, the number 0 otherwise — also for a
-      // lone Complex, whose squared deviation is the complex zero).
-      if (n === 1) {
-        if (isBigNumberLike(sqSum) || isOwnBigNumber(sqSum)) {
-          return apply(multiply, [sqSum, 0]);
-        }
-        return 0;
-      }
-      return apply(divide, [sqSum, n - 1]);
-  }
-}
-
-/**
- * Variadic mathjs statistics (`variance` / `std`): untyped collections, empty-input
- * errors, matrix re-boxing, and complex data through the mathjs `diff * diff` path
- * (native critical libraries keep NumPy-style `re(diff * conj(diff))`).
- */
-export function createCompatMathjsStatistics(
-  name: 'variance' | 'std',
-  native: UnaryLike,
-  deps: CompatStatisticsDeps
-): (...args: unknown[]) => unknown {
-  const isDim = (x: unknown): boolean =>
-    typeof x === 'number' || isBigNumberLike(x) || isOwnBigNumber(x);
-  const isNorm = (x: unknown): x is StatisticsNormalization =>
-    x === 'unbiased' || x === 'uncorrected' || x === 'biased';
-
-  /** The mathjs complex path (`diff * diff`, no conjugation), sqrt for std. */
-  const complexVariance = (values: unknown[], normalization: StatisticsNormalization): unknown => {
-    const variance = mathjsComplexVariance(values, normalization, deps);
-    return name === 'std' ? apply(deps.sqrt, [variance]) : variance;
-  };
-
-  return keepSurface(native, (...args: unknown[]): unknown => {
-    // mathjs rejects the empty forms before any dispatch: no argument is the
-    // typed-function rest error, an empty Array is the statistics SyntaxError.
-    if (args.length === 0) {
-      throw new TypeError(`Too few arguments in function ${name} (expected: any, index: 0)`);
-    }
-    for (const arg of args) {
-      if (
-        typeof arg === 'string' &&
-        !isNorm(arg) &&
-        (arg.trim() === '' || Number.isNaN(Number(arg)))
-      ) {
-        if (args.length === 1 && !Array.isArray(arg)) {
-          throw invalidNumericStringError(arg);
-        }
-        throw new Error(`Cannot convert "${arg}" to a number`);
-      }
-    }
-    if (args.length === 1 && Array.isArray(args[0]) && args[0].length === 0) {
-      throw statisticsEmptyParametersError(name);
-    }
-    if (args.length > 0 && isMatrixLikeValue(args[0])) {
-      // The signature forms: (A), (A, normalization), (A, dim) and
-      // (A, dim, normalization). A normalization string that mathjs would
-      // reject keeps the native rejection.
-      if (args.length === 2 && typeof args[1] === 'string') {
-        if (!isNorm(args[1])) return apply(native, args);
-        const flat: unknown[] = [];
-        flattenScalars(args[0], flat);
-        if (flat.some(isComplexLike)) return complexVariance(flat, args[1]);
-        return reboxMatrixStatistics(args, apply(native, args), deps.matrix);
-      }
-      if (args.length === 3 && isDim(args[1]) && typeof args[2] === 'string') {
-        if (!isNorm(args[2])) return apply(native, args);
-        return reboxMatrixStatistics(args, apply(native, args), deps.matrix);
-      }
-      if (args.length === 1) {
-        const flat: unknown[] = [];
-        flattenScalars(args[0], flat);
-        if (flat.some(isComplexLike)) return complexVariance(flat, 'unbiased');
-        return reboxMatrixStatistics(args, apply(native, args), deps.matrix);
-      }
-      if (args.length === 2 && isDim(args[1])) {
-        return reboxMatrixStatistics(args, apply(native, args), deps.matrix);
-      }
-      // The untyped rest with collections: the argument list itself is the
-      // collection (mathjs flattens plain arrays and keeps matrix elements
-      // whole, which drives the whole computation).
-      const flat: unknown[] = [];
-      flattenScalars(args, flat);
-      if (
-        flat.some(isComplexLike) &&
-        !flat.some((v) => isMatrixLikeValue(v) && !Array.isArray(v))
-      ) {
-        return complexVariance(flat, 'unbiased');
-      }
-      return reboxMatrixStatistics(args, apply(native, [args]), deps.matrix);
-    }
-    // Scalar variadic: mathjs treats every argument as one value of the list.
-    if (args.some(isComplexLike)) {
-      return complexVariance(args, 'unbiased');
-    }
-    return reboxMatrixStatistics(args, apply(native, args), deps.matrix);
-  });
-}
-
-/** Untyped variadic dispatch only (unit tests); production uses {@link createCompatMathjsStatistics}. */
-export function createCompatVarargsStatistics(native: UnaryLike): (...args: unknown[]) => unknown {
-  const isDim = (x: unknown): boolean =>
-    typeof x === 'number' || isBigNumberLike(x) || isOwnBigNumber(x);
-  return keepSurface(native, (...args: unknown[]): unknown => {
-    if (args.length > 0 && isMatrixLikeValue(args[0])) {
-      if (args.length === 1) return apply(native, args);
-      if (args.length === 2 && typeof args[1] === 'string') return apply(native, args);
-      if (args.length === 2 && isDim(args[1])) return apply(native, args);
-      if (args.length === 3 && isDim(args[1]) && typeof args[2] === 'string') {
-        return apply(native, args);
-      }
-      return apply(native, [args]);
-    }
-    if (
-      args.length > 1 &&
-      !(args.length === 2 && (typeof args[1] === 'string' || isDim(args[1])))
-    ) {
-      return apply(native, [args]);
-    }
-    return apply(native, args);
-  });
 }
 
 /** Wrap a function so every argument (and Array element) is converted first. */
@@ -1070,25 +762,5 @@ export function createCompatGammaBigNumberGuard(
       return apply(native, [bn]);
     }
     return apply(native, args);
-  });
-}
-
-/**
- * mathjs converts a lone string argument of `sum` at the end of the reduction
- * (`numeric(sum, config)`), which raises its SyntaxError; the compat typed
- * surface converts earlier and raises its own Error. Only the single-argument
- * form takes this path — a string among several goes through compare/add and
- * keeps the conversion Error.
- */
-export function withSingleNumericStringGuard(fn: UnaryLike): (...args: unknown[]) => unknown {
-  return keepSurface(fn, (...args: unknown[]): unknown => {
-    if (
-      args.length === 1 &&
-      typeof args[0] === 'string' &&
-      (args[0].trim() === '' || Number.isNaN(Number(args[0])))
-    ) {
-      throw invalidNumericStringError(args[0]);
-    }
-    return apply(fn, args);
   });
 }

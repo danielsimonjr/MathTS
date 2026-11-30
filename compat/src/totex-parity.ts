@@ -40,50 +40,79 @@ function symbolUnitToTex(name: string): string {
   return symbol[0] === '\\' ? symbol : ` ${symbol}`;
 }
 
-function patchSymbolNodesForMathjsToTex(
-  node: MathNodeLike,
-  math: Record<string, unknown>,
-  Unit: UnitLike
-): void {
-  visitMathNode(node, (current) => {
-    if (current.type !== 'SymbolNode' || typeof current.name !== 'string') return;
-    const symbolName = current.name;
-    const original = current._toTex.bind(current);
-    current._toTex = (options?: ToTexOptions) => {
-      const isUnit =
-        Unit.isValuelessUnit(symbolName) && !instanceNameBlocksUnitSymbol(symbolName, math);
-      if (!isUnit) return original(options);
-      return symbolUnitToTex(symbolName);
-    };
+/** The nodes whose `_toTex` is patched, and the roots whose `toTex` is. A node is patched once. */
+const patchedNodes = new WeakSet<object>();
+const patchedRoots = new WeakSet<object>();
+
+function defineHidden(node: MathNodeLike, key: '_toTex' | 'toTex', value: unknown): void {
+  // Not enumerable: the own enumerable keys of a node stay those of the mathjs node.
+  Object.defineProperty(node, key, {
+    value,
+    enumerable: false,
+    configurable: true,
+    writable: true,
   });
 }
 
-function patchRelationalNodesForMathjsParenthesisQuirk(node: MathNodeLike): void {
-  visitMathNode(node, (current) => {
-    if (current.type !== 'RelationalNode') return;
-    const original = current._toTex.bind(current);
-    current._toTex = (options?: ToTexOptions) => {
-      let tex = original(options);
-      if (options?.parenthesis === 'all') tex = mathjsCompatRelationalParenthesisToTex(tex);
-      return tex;
-    };
+function patchSymbolNodeForMathjsToTex(
+  current: MathNodeLike,
+  math: Record<string, unknown>,
+  Unit: UnitLike
+): void {
+  const symbolName = current.name as string;
+  const original = current._toTex.bind(current);
+  defineHidden(current, '_toTex', (options?: ToTexOptions) => {
+    const isUnit =
+      Unit.isValuelessUnit(symbolName) && !instanceNameBlocksUnitSymbol(symbolName, math);
+    if (!isUnit) return original(options);
+    return symbolUnitToTex(symbolName);
+  });
+}
+
+function patchRelationalNodeForMathjsParenthesisQuirk(current: MathNodeLike): void {
+  const original = current._toTex.bind(current);
+  defineHidden(current, '_toTex', (options?: ToTexOptions) => {
+    let tex = original(options);
+    if (options?.parenthesis === 'all') tex = mathjsCompatRelationalParenthesisToTex(tex);
+    return tex;
   });
 }
 
 function patchBooleanOperatorToTex(node: MathNodeLike): void {
-  if (typeof node.toTex !== 'function') return;
+  if (typeof node.toTex !== 'function' || patchedRoots.has(node)) return;
+  patchedRoots.add(node);
   const original = node.toTex.bind(node);
-  node.toTex = (options?: ToTexOptions) => mathjsCompatToTexString(original(options));
+  defineHidden(node, 'toTex', (options?: ToTexOptions) =>
+    mathjsCompatToTexString(original(options))
+  );
 }
 
+/**
+ * Patch one tree in a single walk. A tree that `simplify` or `resolve` returns shares nodes
+ * with its parsed input, so a node that is already patched is left as it is (#1790).
+ */
 function patchOneParsedTree(
   node: MathNodeLike,
   mathScope: Record<string, unknown>,
   Unit: UnitLike
 ): void {
-  patchSymbolNodesForMathjsToTex(node, mathScope, Unit);
-  patchRelationalNodesForMathjsParenthesisQuirk(node);
+  visitMathNode(node, (current) => {
+    const isSymbol = current.type === 'SymbolNode' && typeof current.name === 'string';
+    if ((!isSymbol && current.type !== 'RelationalNode') || patchedNodes.has(current)) return;
+    patchedNodes.add(current);
+    if (isSymbol) patchSymbolNodeForMathjsToTex(current, mathScope, Unit);
+    else patchRelationalNodeForMathjsParenthesisQuirk(current);
+  });
   patchBooleanOperatorToTex(node);
+}
+
+/** Apply mathjs `parse` toTex patches to trees from `resolve` / symbolic algebra (#1790). */
+export function patchParsedTreeForMathjsCompat(
+  node: MathNodeLike,
+  mathScope: Record<string, unknown>,
+  Unit: UnitLike
+): void {
+  patchOneParsedTree(node, mathScope, Unit);
 }
 
 /**

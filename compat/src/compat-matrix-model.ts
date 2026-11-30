@@ -82,6 +82,38 @@ export function isCompatWrappedMatrix(value: unknown): boolean {
   return proto != null && proto[COMPAT_MATRIX_WRAPPER] != null;
 }
 
+/** The wrapper prototypes of one set of compat matrix classes, read from a sample instance. */
+const wrapperPrototypes = new WeakMap<object, { dense: object; sparse: object }>();
+
+/**
+ * Give a matrix that a matrix algorithm built the prototype of the compat class, in
+ * place. The compat classes decorate the instances they construct in the same way; an
+ * algorithm of the functions package creates its result from an operand and skips the
+ * constructor, so the result would lack the compat methods (a pattern matrix would
+ * accept `map`). The storage is kept: a pattern matrix stays a pattern matrix.
+ *
+ * @param value - A result of a function.
+ * @param ctors - The compat matrix classes of the instance.
+ * @returns `value`.
+ */
+export function adoptCompatMatrix(value: unknown, ctors: CompatMatrixCtors): unknown {
+  if (typeof value !== 'object' || value === null) return value;
+  const type = (value as { type?: unknown; isMatrix?: unknown }).type;
+  if ((value as { isMatrix?: unknown }).isMatrix !== true) return value;
+  if (type !== 'DenseMatrix' && type !== 'SparseMatrix') return value;
+  if (isCompatWrappedMatrix(value)) return value;
+  let prototypes = wrapperPrototypes.get(ctors.DenseMatrix);
+  if (!prototypes) {
+    prototypes = {
+      dense: Object.getPrototypeOf(Reflect.construct(ctors.DenseMatrix, [[]])) as object,
+      sparse: Object.getPrototypeOf(Reflect.construct(ctors.SparseMatrix, [[[0]]])) as object,
+    };
+    wrapperPrototypes.set(ctors.DenseMatrix, prototypes);
+  }
+  Object.setPrototypeOf(value, type === 'SparseMatrix' ? prototypes.sparse : prototypes.dense);
+  return value;
+}
+
 /** Read mathjs-style `_datatype` / `datatype()` from a matrix instance (#1785). */
 export function readMatrixDatatype(value: unknown): string | undefined {
   if (typeof value !== 'object' || value === null) return undefined;
@@ -243,11 +275,12 @@ function preprocessMatrixData(data: unknown, checks: MatrixChecks): unknown {
   return data;
 }
 
+/** The type name that the mathjs `typeOf` of `utils/is.js` gives (`number`, `Object`, ...). */
 function typeName(value: unknown): string {
   if (value === null) return 'null';
-  if (value === undefined) return 'undefined';
+  if (typeof value !== 'object') return typeof value;
   if (Array.isArray(value)) return 'Array';
-  return (value as { constructor?: { name?: string } }).constructor?.name ?? typeof value;
+  return (value as { constructor?: { name?: string } }).constructor?.name ?? 'Object';
 }
 
 function decorateDenseInstance(

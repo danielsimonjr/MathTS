@@ -195,9 +195,13 @@ const dependencies = [
   'ParenthesisNode',
 ];
 
-export const createRationalize = /* #__PURE__ */ factory(
-  name,
-  dependencies,
+/**
+ * Build `rationalize`. With `exactReader` a large one-variable expansion is read with exact
+ * polynomial arithmetic, and a near canonical form that the reader of the rule engine rejects is
+ * expanded and read again. Without it every expression takes the rule engine alone.
+ */
+const buildRationalize =
+  (exactReader: boolean) =>
   ({
     config: _config,
     typed,
@@ -292,7 +296,8 @@ export const createRationalize = /* #__PURE__ */ factory(
       expr = polyRet.expression;
 
       // A large expansion is read exactly and skips the rule engine (see DIRECT_READ_TERM_LIMIT).
-      const direct = nVars === 1 ? directCanonical(expr, polyRet.variables[0]) : null;
+      const direct =
+        exactReader && nVars === 1 ? directCanonical(expr, polyRet.variables[0]) : null;
       // The rule engine path reports one coefficient per power up to the degree the expansion
       // has before its terms cancel ((x+1)^3 - x^3 gives [1, 3, 3, 0]), as mathjs does. The
       // direct read drops cancelled leading powers, so its coefficients are padded to that length.
@@ -362,7 +367,7 @@ export const createRationalize = /* #__PURE__ */ factory(
           try {
             expr = polyToCanonical(expr, coefficients);
           } catch (error) {
-            if (!/\^/.test(expr.toString())) throw error;
+            if (!exactReader || !/\^/.test(expr.toString())) throw error;
             coefficients.length = 0;
             expr = polyToCanonical(_parse(algebraExpand(expr.toString())), coefficients);
           }
@@ -396,7 +401,9 @@ export const createRationalize = /* #__PURE__ */ factory(
       if (estimateExpandedTerms(node) <= DIRECT_READ_TERM_LIMIT) return null;
       let coefficients: number[];
       try {
-        coefficients = polyToDenseCoefficients(polyFromExpression(node.toString(), [variable]));
+        coefficients = polyToDenseCoefficients(
+          polyFromExpression(node.toString({ implicit: 'show' }), [variable])
+        );
       } catch {
         // The reader accepts constants, the variable, + - * / ^, and refuses anything else (a call
         // such as log(2), a degree or a term count over the limit): the rule engine path decides then.
@@ -949,5 +956,17 @@ export const createRationalize = /* #__PURE__ */ factory(
         }
       } // End of recurPol
     } // End of polyToCanonical
-  }
+  };
+
+export const createRationalize = /* #__PURE__ */ factory(
+  name,
+  dependencies,
+  buildRationalize(true)
+);
+
+/** `rationalize` through the rule engine alone: no exact reader and no second read. */
+export const createRuleEngineRationalize = /* #__PURE__ */ factory(
+  name,
+  dependencies,
+  buildRationalize(false)
 );

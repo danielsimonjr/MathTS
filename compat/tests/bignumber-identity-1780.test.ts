@@ -204,8 +204,10 @@ describe('BigNumber class identity and valueOf (#1780)', () => {
     expect(bigmath.bitNot(inf)).toEqual(ninf);
     expect(String(bigmath.leftShift(Big(2), -3))).toBe('NaN');
     expect(String(bigmath.leftShift(inf, inf))).toBe('NaN');
-    expect(String(bigmath.leftShift(ninf, inf))).toBe('-1');
-    expect(String(bigmath.leftShift(ninf, Infinity))).toBe('-1');
+    // mathjs 15.3.0 gives NaN when both operands are infinite (the oracle check is in
+    // parity/arithmetic-bitwise-sweep-1787.test.ts); the earlier compat shim gave -1.
+    expect(String(bigmath.leftShift(ninf, inf))).toBe('NaN');
+    expect(String(bigmath.leftShift(ninf, Infinity))).toBe('NaN');
     expect(String(bigmath.leftShift(inf, 2))).toBe('Infinity');
     expect(String(bigmath.rightArithShift(Big(2), -1))).toBe('NaN');
     expect(bigmath.log2(Big(1))).toEqual(Big(0));

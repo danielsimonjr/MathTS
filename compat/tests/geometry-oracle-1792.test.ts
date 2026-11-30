@@ -11,11 +11,17 @@ import assert from 'node:assert';
 import { describe, expect, it } from 'vitest';
 import * as mathjsNamed from 'mathjs';
 import * as compatNamed from '../src/index.js';
-import {
-  isMathjsIdentifierValue,
-  withMathjsActualLabel,
-  createCompatGeometry,
-} from '../src/mathjs-geometry-parity.js';
+import { isMathjsIdentifierValue, createCompatGeometry } from '../src/mathjs-geometry-parity.js';
+import { toMathjsTypedError } from '../src/mathjs-typed-errors.js';
+
+/**
+ * The typed-error boundary that the geometry functions share with every compat function
+ * (#1787), applied to an error of `distance` called with `args`.
+ */
+function distanceError(args: unknown[], err: unknown): unknown {
+  const distance = function distance(): void {};
+  return toMathjsTypedError(err, distance, args, () => undefined);
+}
 
 type Fn = (...args: unknown[]) => unknown;
 /** The structural surface that this file needs from either library. */
@@ -1594,13 +1600,13 @@ describe('#1792 oracle sweep: the surface around the two functions', () => {
 });
 
 /**
- * Cases where `intersect` still differs from mathjs because a compat SCALAR function that it
- * calls differs from mathjs. mathjs builds `intersect` from the functions of its instance,
- * and so does compat, so the divergence is the scalar function's, shown by `cause`. Each
- * entry must keep failing in both places: when the scalar function is fixed, the entry
- * fails this test and is removed.
+ * Cases where `intersect` differed from mathjs because a compat SCALAR function that it
+ * calls differed from mathjs. mathjs builds `intersect` from the functions of its instance,
+ * and so does compat, so the divergence was the scalar function's, shown by `cause`.
+ * #1787 gave the scalar functions the dispatch of mathjs: the scalar call and `intersect`
+ * both equal the oracle now.
  */
-const INHERITED: { label: string; args: Args; cause: [string, Args] }[] = [
+const SCALAR_DISPATCH: { label: string; args: Args; cause: [string, Args] }[] = [
   {
     label: 'Fraction and BigNumber coordinates (mathjs refuses the implicit conversion)',
     args: (m) => [
@@ -1640,6 +1646,29 @@ const INHERITED: { label: string; args: Args; cause: [string, Args] }[] = [
     ],
     cause: ['subtract', (m) => [m.fraction(1, 3), 7n]],
   },
+];
+
+describe('#1792 scalar dispatch that #1787 aligned with mathjs', () => {
+  for (const { label, args, cause } of SCALAR_DISPATCH) {
+    it(`${label}: the scalar function and intersect equal the oracle`, () => {
+      const [causeFn, causeArgs] = cause;
+      expect(outcome(compat, causeFn, causeArgs)).toBe(outcome(oracle, causeFn, causeArgs));
+      expect(outcome(compat, 'intersect', args)).toBe(outcome(oracle, 'intersect', args));
+    });
+  }
+});
+
+/**
+ * Cases where `intersect` still differs from mathjs because a compat SCALAR function that it
+ * calls differs from mathjs. Each entry must keep failing in both places: when the scalar
+ * function is fixed, the entry fails this test and is removed.
+ *
+ * Since #1787 the one entry left throws the mathjs `DimensionError`, with the mathjs name
+ * and message, in both places; it differs only in the class: the MathTS error framework's
+ * `DimensionError` is its own constructor, where mathjs reports `RangeError` (the shape of
+ * the error classes, #1773).
+ */
+const INHERITED: { label: string; args: Args; cause: [string, Args] }[] = [
   {
     label: 'a matrix as a coordinate',
     args: (m) => [
@@ -1878,34 +1907,48 @@ describe('#1792 helpers', () => {
     expect(isMathjsIdentifierValue(Object.create(null))).toBe(false);
   });
 
-  it('withMathjsActualLabel leaves other errors as they are', () => {
+  it('the typed-error boundary leaves other errors as they are', () => {
     const range = new RangeError('x');
-    expect(withMathjsActualLabel('distance', [], range)).toBe(range);
+    expect(distanceError([], range)).toBe(range);
     const other = new TypeError('Key names do not match');
-    expect(withMathjsActualLabel('distance', [], other)).toBe(other);
+    expect(distanceError([], other)).toBe(other);
     const plain = new TypeError(
       'Unexpected type of argument in function distance (expected: Array, actual: number, index: 0)'
     );
-    expect(withMathjsActualLabel('distance', [1], plain)).toBe(plain);
-    expect(withMathjsActualLabel('distance', [1], 'not an error')).toBe('not an error');
+    // The label is already the mathjs label; the boundary adds the typed-function data.
+    const same = distanceError([1], plain) as TypeError;
+    expect(same.message).toBe(plain.message);
+    expect(Reflect.get(same, 'data')).toMatchObject({ category: 'wrongType', actual: ['number'] });
+    expect(distanceError([1], 'not an error')).toBe('not an error');
   });
 
-  it('withMathjsActualLabel relabels and keeps the data of the typed error', () => {
+  it('the typed-error boundary relabels and keeps the typed-error data', () => {
     const err = new TypeError(
       'Unexpected type of argument in function distance (expected: Array, actual: string, index: 0)'
     );
-    Reflect.set(err, 'data', { category: 'wrongType' });
-    const out = withMathjsActualLabel('distance', ['abc'], err) as TypeError;
+    Reflect.set(err, 'data', {
+      category: 'wrongType',
+      fn: 'distance',
+      index: 0,
+      actual: ['string'],
+      expected: ['Array'],
+    });
+    const out = distanceError(['abc'], err) as TypeError;
     expect(out).not.toBe(err);
     expect(out.message).toBe(
       'Unexpected type of argument in function distance (expected: Array, actual: identifier | string, index: 0)'
     );
-    expect(Reflect.get(out, 'data')).toEqual({ category: 'wrongType' });
+    expect(Reflect.get(out, 'data')).toEqual({
+      category: 'wrongType',
+      fn: 'distance',
+      index: 0,
+      actual: ['identifier', 'string'],
+      expected: ['Array'],
+    });
     // A nested function reports no value: only `undefined` and `null` are certain identifiers.
     const nested = (actual: string): string =>
       (
-        withMathjsActualLabel(
-          'distance',
+        distanceError(
           [],
           new TypeError(
             `Unexpected type of argument in function subtractScalar (expected: number, actual: ${actual}, index: 1)`
