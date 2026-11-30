@@ -22,6 +22,10 @@ const scripts = join(compatRoot, 'scripts');
 const distIndex = join(compatRoot, 'dist/index.js');
 const mathjsRoot = process.env.MATHJS_SOURCE_ROOT ?? '/tmp/mathjs-15.3.0';
 
+/** The tally of the #1787 oracle manifest: every test of the 45 files passes. */
+const PASSING_1787 = 996;
+const PENDING_1787 = 4;
+
 function loadManifest(name: string): { files: string[]; expected: Record<string, number> } {
   return JSON.parse(readFileSync(join(scripts, name), 'utf8')) as {
     files: string[];
@@ -29,7 +33,9 @@ function loadManifest(name: string): { files: string[]; expected: Record<string,
   };
 }
 
-function runOracle(suite: 'matrix' | 'unit1784'): ReturnType<typeof spawnSync> {
+function runOracle(
+  suite: 'matrix' | 'unit1784' | 'arithmetic1787' | 'algebra1790' | 'expression1786'
+): ReturnType<typeof spawnSync> {
   return spawnSync(realNode(), [join(scripts, 'run-mathjs-unit-oracle.mjs'), suite], {
     cwd: repoRoot,
     env: { ...process.env, MATHTS_COMPAT_DIST: distIndex, MATHJS_SOURCE_ROOT: mathjsRoot },
@@ -55,6 +61,30 @@ describe('mathjs matrix oracle harness (#1785)', () => {
     expect(unit.expected.failing).toBe(0);
   });
 
+  it('pins the symbolic algebra #1790 oracle manifest (8 files, 130 passing)', () => {
+    const algebra = loadManifest('mathjs-algebra-oracle-1790-files.json');
+    expect(algebra.files).toHaveLength(8);
+    expect(algebra.expected).toEqual({ passing: 130, pending: 1, failing: 0 });
+  });
+
+  it('pins the arithmetic and bitwise #1787 oracle manifest (45 files, none failing)', () => {
+    const arithmetic = loadManifest('mathjs-arithmetic-oracle-1787-files.json');
+    expect(arithmetic.files).toHaveLength(45);
+    expect(arithmetic.files).toContain('test/unit-tests/function/arithmetic/mod.test.js');
+    expect(arithmetic.expected).toEqual({
+      passing: PASSING_1787,
+      pending: PENDING_1787,
+      failing: 0,
+    });
+  });
+
+  it('pins the parser, evaluate and AST #1786 oracle manifest (33 files, none failing)', () => {
+    const expression = loadManifest('mathjs-expression-oracle-1786-files.json');
+    expect(expression.files).toHaveLength(33);
+    expect(expression.files).toContain('test/unit-tests/expression/parse.test.js');
+    expect(expression.expected).toEqual({ passing: 2279, pending: 5, failing: 0 });
+  });
+
   const oracleReady = existsSync(distIndex) && existsSync(join(mathjsRoot, 'package.json'));
 
   // Full mocha replay needs mathjs *sources* (not the published npm tarball). Omit tests
@@ -65,9 +95,24 @@ describe('mathjs matrix oracle harness (#1785)', () => {
       expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0);
     }, 120_000);
 
+    it('mocha arithmetic and bitwise oracle (#1787, #1848 mod.test.js) passes every test', () => {
+      const result = runOracle('arithmetic1787');
+      expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0);
+    }, 120_000);
+
     it('mocha unit oracle (#1784) matches pinned passing tally', () => {
       const result = runOracle('unit1784');
       expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0);
     }, 120_000);
+
+    it('mocha symbolic algebra oracle (#1790) matches 130 / 1 pending / 0 failing', () => {
+      const result = runOracle('algebra1790');
+      expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0);
+    }, 180_000);
+
+    it('mocha parser, evaluate and AST oracle (#1786) matches 2279 / 5 pending / 0 failing', () => {
+      const result = runOracle('expression1786');
+      expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0);
+    }, 300_000);
   }
 });

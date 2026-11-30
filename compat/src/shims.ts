@@ -1,10 +1,5 @@
-import { withMathjsErrors } from './error-mapping.js';
 import { BigNumber as CompatBigNumber, compatDecimalResult } from './bignumber.js';
-import {
-  tooFewArgumentsError,
-  tooManyArgumentsError,
-  withFixedArity,
-} from './mathjs-parity-g02.js';
+import { tooFewArgumentsError, tooManyArgumentsError } from './mathjs-parity-g02.js';
 /**
  * mathjs Compatibility Shims
  *
@@ -24,7 +19,6 @@ import {
   isFraction,
   isBigNumber,
   isNumber,
-  mathTyped,
   LN2 as CORE_LN2,
   LN10 as CORE_LN10,
   LOG2E as CORE_LOG2E,
@@ -35,30 +29,22 @@ import {
 import type { TypedFunction } from '@danielsimonjr/mathts-core';
 import type {
   BridgeMatrix,
-  PublicAbs,
-  PublicAdd,
   PublicCos,
-  PublicExp,
-  PublicLog,
   PublicMean,
   PublicSin,
-  PublicSqrt,
   PublicStd,
   PublicTan,
   PublicVariance,
 } from '@danielsimonjr/mathts-functions';
 
-import { withMathjsComplexBinary } from './mathjs-complex.js';
 import { compatFractionFnExport, type CompatFractionFn } from './mathjs-compat-fraction.js';
 import {
   isMathjsFraction,
   mathjsFractionClass,
   type MathjsFraction,
 } from './mathjs-fraction-class.js';
-import { compatComplexPow } from './mathjs-compat-pow.js';
 import {
   add as _add,
-  addScalar as _addScalar,
   subtract as _subtract,
   factory_subtract as _factorySubtract,
   multiply as _multiply,
@@ -101,7 +87,6 @@ import {
   size as _size,
   factory_compatBridge,
   complex as _complex,
-  config,
   isPositive as _isPositive,
   isNegative as _isNegative,
   isInteger as _isInteger,
@@ -110,26 +95,16 @@ import {
   factory_fix as _factoryFix,
 } from '@danielsimonjr/mathts-functions';
 import { inheritMatrixDatatype, promoteToCompatMatrix } from './compat-matrix-model.js';
-import { compatGcd, compatInvmod, compatLcm } from './compat-number-theory.js';
-import {
-  shouldUnionSparsePatterns,
-  unionSparseForAdd,
-  type CscLike,
-} from './compat-sparse-pattern.js';
 import { createCompatMatrixFactory, createCompatSparseFactory } from './compat-matrix-factory.js';
 import { compatMatrixConstructors } from './instance-symbols.js';
 import {
-  wrapFixForMathjsFraction,
   wrapUnaryForMathjsFraction,
-  wrapMultiplyScalarForMathjsFraction,
   compatFractionIsInteger,
   compatFractionIsNegative,
   compatFractionIsPositive,
   compatFractionIsPrime,
   compatFractionIsZero,
 } from './mathjs-fraction-unary-predicates.js';
-import { mathjsPowFractionPair } from './mathjs-fraction-pow.js';
-import { createDotMultiply } from './all-factories.js';
 import { UNARY_NUMBER_FAST_PATH, type UnaryNumberFastPath } from './unary-fast-path.js';
 import { sanitizeSparseNestedInput } from './compat-sparse-matrix.js';
 import {
@@ -141,10 +116,7 @@ import {
   subtract as _matSubtract,
   multiply as _matMultiply,
 } from '@danielsimonjr/mathts-matrix';
-import { isEmpty2DSize, matrixSize, notSquareError } from '@danielsimonjr/mathts-core/internal';
-import { mapDivideBroadcastError, mapElementwiseBroadcastError } from './g12-mathjs-parity.js';
-import { withPublicFactoryScalar } from './mathjs-parity-errors.js';
-import { subtractScalar as _factorySubtractScalar } from '@danielsimonjr/mathts-functions';
+import { notSquareError } from '@danielsimonjr/mathts-core/internal';
 import { toCompatComplex } from './mathjs-complex-prototype.js';
 
 // =============================================================================
@@ -242,24 +214,6 @@ function promoteIfMatrix<T>(value: T): T {
   return promoteToCompatMatrix(value) as T;
 }
 
-function finishMatrixArithmetic(result: unknown, sources: readonly unknown[]): unknown {
-  if (
-    result !== null &&
-    typeof result === 'object' &&
-    (result as { isMatrix?: boolean }).isMatrix === true
-  ) {
-    inheritMatrixDatatype(result, sources);
-    return promoteIfMatrix(result);
-  }
-  return result;
-}
-
-function isSparseStorageMatrix(x: unknown): boolean {
-  if (!isCompatBridgeMatrix(x)) return false;
-  if (isSparseMatrix(x)) return true;
-  return (x as { storage?: () => string }).storage?.() === 'sparse';
-}
-
 /** mathjs bridge matrix from `functions` factories (`prototype.isMatrix === true`). */
 function isCompatBridgeMatrix(x: unknown): boolean {
   if (isDenseMatrix(x) || isSparseMatrix(x)) {
@@ -270,43 +224,6 @@ function isCompatBridgeMatrix(x: unknown): boolean {
     return proto?.isMatrix === true;
   }
   return false;
-}
-
-function isBoxedMatrix(x: unknown): boolean {
-  return isCompatBridgeMatrix(x) && !isDenseMatrix(x) && !isSparseMatrix(x);
-}
-
-/**
- * A native `DenseMatrix` of the nested data `arr`. `DenseMatrix.fromArray` holds no empty axis,
- * and the nested data of a matrix with a zero axis does not show its size (`[]` is 0 x 3 as well
- * as 0 x 0). So the size of the operand `m` decides the empty case.
- */
-function denseOfNested(arr: unknown[], m: unknown): DenseMatrix {
-  const size = axesOf(m);
-  if (size !== null && isEmpty2DSize(size)) {
-    return DenseMatrix.zeros(size[0], size[1]);
-  }
-  return DenseMatrix.fromArray(arr as number[][]);
-}
-
-/** Normalize compat/matrix inputs to a native `DenseMatrix` for linear algebra shims. */
-function compatToDenseMatrix(m: unknown): DenseMatrix {
-  if (isDenseMatrix(m)) {
-    return m;
-  }
-  if (isSparseMatrix(m)) {
-    return denseOfNested(m.toArray(), m);
-  }
-  if (Array.isArray(m)) {
-    return DenseMatrix.fromArray(m as number[][]);
-  }
-  if (typeof m === 'object' && m !== null && 'toArray' in m) {
-    const arr = (m as { toArray(): unknown }).toArray();
-    if (Array.isArray(arr)) {
-      return denseOfNested(arr, m);
-    }
-  }
-  throw new TypeError('Expected DenseMatrix or 2D array');
 }
 
 /**
@@ -350,192 +267,6 @@ export const sparse: typeof _factorySparse = withTypedSurface(
   _factorySparse as object
 ) as typeof _factorySparse;
 
-// =============================================================================
-// Arithmetic Function Shims
-// =============================================================================
-
-// add/subtract/multiply send a pair that the matrix package can take (a scalar with a 2-D
-// operand, or two 2-D operands; see `matrixPackageCanTake`) to the matrix package. Every other
-// pair goes to the typed function of the functions package, which has the vector and broadcast
-// rules of mathjs.
-type MatrixLike = number[][] | DenseMatrix | CompatMatrixValue;
-
-const isMatrixLike = (x: unknown): x is MatrixLike =>
-  isCompatBridgeMatrix(x) ||
-  (Array.isArray(x) && x.length > 0 && Array.isArray((x as unknown[])[0]));
-
-const toDenseMatrix = (x: MatrixLike): DenseMatrix => compatToDenseMatrix(x);
-
-/**
- * An arithmetic result as the nested Array of its entries. A matrix with a zero axis stays a
- * matrix: its nested Array `[]` does not show the size, and reads as 0 x 0.
- */
-const unwrap = (r: unknown): unknown => {
-  if (!isCompatBridgeMatrix(r)) return r;
-  const size = axesOf(r);
-  if (isEmpty2DSize(size)) return r;
-  return (r as { toArray(): unknown }).toArray();
-};
-
-/** True when a nested array is a full 2-D rectangle (every row is an array of equal width, no deeper nesting). */
-const isRectangularNestedArray = (x: unknown): boolean => {
-  if (!Array.isArray(x)) return false;
-  if (x.length === 0) return true;
-  const head = x[0];
-  if (!Array.isArray(head)) return false;
-  const width = head.length;
-  for (const row of x) {
-    if (!Array.isArray(row) || row.length !== width) return false;
-    for (const cell of row) {
-      if (Array.isArray(cell)) return false;
-    }
-  }
-  return true;
-};
-
-/** The axis lengths of an Array or a matrix operand, read along the first elements; null for a scalar. */
-const axesOf = (x: unknown): number[] | null => {
-  if (isCompatBridgeMatrix(x)) return matrixSize(x) ?? null;
-  if (!Array.isArray(x)) return null;
-  const axes: number[] = [];
-  for (let level: unknown = x; Array.isArray(level); level = level[0]) axes.push(level.length);
-  return axes;
-};
-
-/**
- * True when the matrix package can take the pair: a scalar with a 2-D operand, or two 2-D
- * operands. An element-wise operation also needs equal sizes. Every other pair (a 1-D operand, a
- * size-1 axis, another rank) needs the broadcast and vector rules of the typed function (#1007, #1302).
- */
-const matrixPackageCanTake = (a: unknown, b: unknown, elementwise: boolean): boolean => {
-  const sa = axesOf(a);
-  const sb = axesOf(b);
-  if (sa !== null && sa.length !== 2) return false;
-  if (sb !== null && sb.length !== 2) return false;
-  if (Array.isArray(a) && !isRectangularNestedArray(a)) return false;
-  if (Array.isArray(b) && !isRectangularNestedArray(b)) return false;
-  return !(elementwise && sa !== null && sb !== null && (sa[0] !== sb[0] || sa[1] !== sb[1]));
-};
-
-/** True when a nested array holds a leaf the numeric backend cannot take (#1774). */
-const hasNonNumberEntry = (x: unknown): boolean => {
-  if (!Array.isArray(x)) return false;
-  return x.some((entry) =>
-    Array.isArray(entry) ? hasNonNumberEntry(entry) : typeof entry !== 'number'
-  );
-};
-
-const coerceNumericStringOperand = (x: unknown): unknown =>
-  typeof x === 'string' ? _number(x) : x;
-
-const callWithNumericStringOperands = (
-  fn: (a: unknown, b: unknown) => unknown,
-  a: unknown,
-  b: unknown
-): unknown => fn(coerceNumericStringOperand(a), coerceNumericStringOperand(b));
-
-const applyArithmetic = (
-  scalarFn: (a: unknown, b: unknown) => unknown,
-  matrixFn: (a: unknown, b: unknown) => unknown,
-  a: unknown,
-  b: unknown,
-  elementwise: boolean,
-  complexFn?: (a: unknown, b: unknown) => unknown
-): unknown => {
-  if (
-    elementwise &&
-    isSparseStorageMatrix(a) &&
-    isSparseStorageMatrix(b) &&
-    shouldUnionSparsePatterns(a, b)
-  ) {
-    return finishMatrixArithmetic(
-      unionSparseForAdd(
-        compatMatrixConstructors.SparseMatrix as new (data: unknown) => CscLike,
-        a as CscLike,
-        b as CscLike
-      ),
-      [a, b]
-    );
-  }
-  // Boxed operands carry the storage format and may hold non-double scalar types.
-  // Keep them in the typed path rather than coercing them to the numeric backend.
-  if (isBoxedMatrix(a) || isBoxedMatrix(b)) {
-    const boxedA = Array.isArray(a) ? _factoryMatrix(a) : a;
-    const boxedB = Array.isArray(b) ? _factoryMatrix(b) : b;
-    if (complexFn && (isComplex(boxedA) || isComplex(boxedB))) {
-      return compatDecimalResult(complexFn(boxedA, boxedB));
-    }
-    return compatDecimalResult(finishMatrixArithmetic(scalarFn(boxedA, boxedB), [boxedA, boxedB]));
-  }
-  // Riemann-sphere only for Complex scalars; number/BigNumber/bigint stay native.
-  if (complexFn && (isComplex(a) || isComplex(b))) {
-    return compatDecimalResult(complexFn(a, b));
-  }
-  if (isMatrixLike(a) || isMatrixLike(b)) {
-    // A nested array with a BigNumber / Fraction / Complex leaf leaves the
-    // numeric backend; the typed function keeps the scalar type (#1774).
-    if ((Array.isArray(a) && hasNonNumberEntry(a)) || (Array.isArray(b) && hasNonNumberEntry(b))) {
-      return compatDecimalResult(unwrap(scalarFn(a, b)));
-    }
-    if (!matrixPackageCanTake(a, b, elementwise)) {
-      if (
-        complexFn &&
-        (Array.isArray(a) ||
-          Array.isArray(b) ||
-          isMatrixLike(a) ||
-          isMatrixLike(b) ||
-          isCompatBridgeMatrix(a) ||
-          isCompatBridgeMatrix(b))
-      ) {
-        return compatDecimalResult(unwrap(callWithNumericStringOperands(complexFn, a, b)));
-      }
-      return compatDecimalResult(unwrap(scalarFn(a, b)));
-    }
-    const aa = isMatrixLike(a) ? toDenseMatrix(a) : a;
-    const bb = isMatrixLike(b) ? toDenseMatrix(b) : b;
-    return compatDecimalResult(finishMatrixArithmetic(unwrap(matrixFn(aa, bb)), [a, b]));
-  }
-  if ((Array.isArray(a) || Array.isArray(b)) && complexFn) {
-    return compatDecimalResult(unwrap(callWithNumericStringOperands(complexFn, a, b)));
-  }
-  return compatDecimalResult(scalarFn(a, b));
-};
-
-// mathjs `add`/`subtract`/`multiply` are variadic and left-fold over all
-// arguments: add(x, y, z, …) === add(add(x, y), z), …. A 2-arg-only wrapper
-// silently dropped the 3rd+ operand (add(1,2,3) returned 3), which also broke
-// internal callers like polynomialRoot's cubic branch. Fold over every arg.
-const makeArithmetic =
-  (
-    name: string,
-    scalarFn: (a: unknown, b: unknown) => unknown,
-    matrixFn: (a: unknown, b: unknown) => unknown,
-    elementwise: boolean,
-    fastNumberPair?: (a: number, b: number) => number,
-    complexFn?: (a: unknown, b: unknown) => unknown
-  ) =>
-  (...args: unknown[]): unknown => {
-    if (args.length === 0) {
-      throw tooFewArgumentsError(name, 0);
-    }
-    // #1587: mathjs rejects a lone argument ("Too few arguments in function add
-    // (expected: any, index: 1)"); the compat fold used to return it as is.
-    if (args.length === 1) {
-      throw tooFewArgumentsError(name);
-    }
-    if (
-      args.length === 2 &&
-      fastNumberPair &&
-      typeof args[0] === 'number' &&
-      typeof args[1] === 'number'
-    ) {
-      return fastNumberPair(args[0], args[1]);
-    }
-    return args.reduce((acc, next) =>
-      applyArithmetic(scalarFn, matrixFn, acc, next, elementwise, complexFn)
-    );
-  };
-
 /**
  * One-argument shim with the same number fast path as `add` (#735, #889). A number
  * argument inside `inReal` takes `fastNumber` directly. Every other input (Complex,
@@ -567,251 +298,6 @@ function withTypedSurface<T extends object>(shim: T, typedFn: object): T {
   return shim;
 }
 
-type OneArg = <T>(value: T) => T;
-type BinaryArithmetic = (left: unknown, right: unknown) => unknown;
-type NumericStringArithmetic = (
-  left: string | number,
-  right: string | number,
-  ...rest: (string | number)[]
-) => number;
-
-function withNumericText(arithmetic: BinaryArithmetic, scalar: BinaryArithmetic): BinaryArithmetic {
-  return (left, right) => {
-    if (typeof left !== 'string' && typeof right !== 'string') return arithmetic(left, right);
-    if (
-      Array.isArray(left) ||
-      Array.isArray(right) ||
-      isCompatBridgeMatrix(left) ||
-      isCompatBridgeMatrix(right)
-    ) {
-      return arithmetic(
-        typeof left === 'string' ? _number(left) : left,
-        typeof right === 'string' ? _number(right) : right
-      );
-    }
-    return scalar(left, right);
-  };
-}
-
-const _compatAdd = withMathjsComplexBinary(_add as BinaryArithmetic, 'add');
-const _compatSubtract = withMathjsComplexBinary(_subtract as BinaryArithmetic, 'sub');
-const _compatMultiply = withMathjsComplexBinary(_multiply as BinaryArithmetic, 'mul');
-
-const publicAddScalar = withPublicFactoryScalar('add', 'addScalar', _addScalar as BinaryArithmetic);
-const publicMultiplyScalar = withPublicFactoryScalar(
-  'multiply',
-  'multiplyScalar',
-  _multiplyScalar as BinaryArithmetic,
-  {
-    guardFractionBigNumber: true,
-  }
-);
-const compatMultiplyScalar = wrapMultiplyScalarForMathjsFraction(
-  publicMultiplyScalar as unknown as TypedFunction
-);
-
-/** Factory `dotMultiply` closes over `multiplyScalar`; rebuild when sparse Fraction × scalar needs fraction.js. */
-let fractionAwareDotMultiply: typeof _dotMultiply | null = null;
-function operandCarriesMathjsFraction(value: unknown): boolean {
-  if (isMathjsFraction(value)) return true;
-  if (Array.isArray(value)) {
-    for (const entry of value) {
-      if (operandCarriesMathjsFraction(entry)) return true;
-    }
-    return false;
-  }
-  if (typeof value === 'object' && value !== null) {
-    const values = (value as { _values?: unknown[] })._values;
-    if (Array.isArray(values) && values.some((v) => isMathjsFraction(v))) return true;
-    const data = (value as { valueOf?: () => unknown }).valueOf?.();
-    if (data !== value && operandCarriesMathjsFraction(data)) return true;
-  }
-  return false;
-}
-function dotMultiplyWithCompatScalar(a: unknown, b: unknown): unknown {
-  if (!operandCarriesMathjsFraction(a) && !operandCarriesMathjsFraction(b)) {
-    return _dotMultiply(a, b);
-  }
-  if (fractionAwareDotMultiply === null) {
-    fractionAwareDotMultiply = withTypedSurface(
-      createDotMultiply({
-        typed: mathTyped,
-        matrix: _factoryMatrix,
-        multiplyScalar: compatMultiplyScalar,
-      }) as typeof _dotMultiply,
-      _dotMultiply
-    );
-  }
-  return fractionAwareDotMultiply(a, b);
-}
-const publicSubtractScalar = withPublicFactoryScalar(
-  'subtract',
-  'subtractScalar',
-  _factorySubtractScalar as BinaryArithmetic
-);
-
-/** Factory scalars reject matrix operands; typed `add`/`multiply`/`subtract` keep Matrix results (#993). */
-const useTypedArithmeticForPair = (a: unknown, b: unknown): boolean =>
-  isCompatBridgeMatrix(a) || isCompatBridgeMatrix(b) || isBoxedMatrix(a) || isBoxedMatrix(b);
-
-function mathjsFractionAdd(a: unknown, b: unknown): unknown | null {
-  if (isMathjsFraction(a) && (isMathjsFraction(b) || typeof b === 'number')) {
-    return a.add(b as number | MathjsFraction);
-  }
-  if (isMathjsFraction(b) && (isMathjsFraction(a) || typeof a === 'number')) {
-    const left = isMathjsFraction(a) ? a : (new mathjsFractionClass(a as number) as MathjsFraction);
-    return left.add(b as number | MathjsFraction);
-  }
-  return null;
-}
-
-const addPairScalars = (a: unknown, b: unknown): unknown => {
-  const frac = mathjsFractionAdd(a, b);
-  if (frac !== null) return frac;
-  return useTypedArithmeticForPair(a, b) ? _add(a, b) : publicAddScalar(a, b);
-};
-
-const multiplyPairScalars = (a: unknown, b: unknown): unknown => {
-  if (useTypedArithmeticForPair(a, b)) return _multiply(a, b);
-  if ((Array.isArray(a) && hasNonNumberEntry(a)) || (Array.isArray(b) && hasNonNumberEntry(b))) {
-    return _multiply(a, b);
-  }
-  return compatMultiplyScalar(a, b);
-};
-
-function mathjsFractionSub(a: unknown, b: unknown): unknown | null {
-  if (isMathjsFraction(a) && (isMathjsFraction(b) || typeof b === 'number')) {
-    return a.sub(b as number | MathjsFraction);
-  }
-  if (isMathjsFraction(b) && (isMathjsFraction(a) || typeof a === 'number')) {
-    const left = isMathjsFraction(a) ? a : (new mathjsFractionClass(a as number) as MathjsFraction);
-    return left.sub(b as number | MathjsFraction);
-  }
-  return null;
-}
-
-const subtractPairScalars = (a: unknown, b: unknown): unknown => {
-  const frac = mathjsFractionSub(a, b);
-  if (frac !== null) return frac;
-  return useTypedArithmeticForPair(a, b) ? _subtract(a, b) : publicSubtractScalar(a, b);
-};
-
-function isProtoSparseMatrix(x: unknown): boolean {
-  return (
-    typeof x === 'object' &&
-    x !== null &&
-    (Object.getPrototypeOf(x) as { isSparseMatrix?: boolean } | null)?.isSparseMatrix === true
-  );
-}
-
-const subtractPair = (a: unknown, b: unknown): unknown => {
-  if (isProtoSparseMatrix(a) || isProtoSparseMatrix(b)) return _factorySubtract(a, b);
-  // A native-class DenseMatrix operand takes the matrix package (the scalar
-  // broadcast included), as the variadic fold routed it before (#1337).
-  if (isDenseMatrix(a) || isDenseMatrix(b)) return _matSubtract(a, b);
-  if (typeof a === 'bigint' || typeof b === 'bigint') return _factorySubtract(a, b);
-  return applyArithmetic(
-    subtractPairScalars,
-    _matSubtract as (a: unknown, b: unknown) => unknown,
-    a,
-    b,
-    true,
-    _compatSubtract
-  );
-};
-
-const addCore = makeArithmetic(
-  'add',
-  withNumericText(addPairScalars, addPairScalars),
-  _matAdd as (a: unknown, b: unknown) => unknown,
-  true,
-  (a, b) => a + b,
-  _compatAdd
-);
-export const add = withTypedSurface(function (...args: unknown[]): unknown {
-  try {
-    return addCore(...args);
-  } catch (err) {
-    if (args.length >= 2) {
-      mapElementwiseBroadcastError(err, args[0], args[1]);
-    }
-    throw err;
-  }
-}, _add) as NumericStringArithmetic & PublicAdd & OneArg;
-export const subtract = withTypedSurface(function (a?: unknown, b?: unknown): unknown {
-  if (arguments.length < 2) throw tooFewArgumentsError('subtract', arguments.length);
-  if (arguments.length > 2) throw tooManyArgumentsError('subtract', 2, arguments.length);
-  return subtractPair(a, b);
-}, _subtract) as typeof _subtract;
-export const multiply = makeArithmetic(
-  'multiply',
-  withNumericText(multiplyPairScalars, multiplyPairScalars),
-  _matMultiply as (a: unknown, b: unknown) => unknown,
-  false,
-  (a, b) => a * b,
-  _compatMultiply
-) as NumericStringArithmetic & typeof _multiply;
-const _dotMultiplyComplex = withMathjsComplexBinary(_dotMultiply as BinaryArithmetic, 'mul');
-const compatDotMultiply = withTypedSurface(
-  withFixedArity('dotMultiply', 2, function dotMultiplyCompat(a: unknown, b: unknown): unknown {
-    if (isMathjsFraction(a) && (isMathjsFraction(b) || typeof b === 'number')) {
-      return a.mul(b as number | MathjsFraction);
-    }
-    if (isMathjsFraction(b) && (isMathjsFraction(a) || typeof a === 'number')) {
-      const left = isMathjsFraction(a) ? a : (new mathjsFractionClass(a) as MathjsFraction);
-      return left.mul(b);
-    }
-    if (isComplex(a) || isComplex(b)) return _dotMultiplyComplex(a, b);
-    return dotMultiplyWithCompatScalar(a, b);
-  }),
-  _dotMultiply
-) as typeof _dotMultiply;
-/**
- * `divide(a, b)` is `multiply(a, inv(b))` (mathjs). Two native `DenseMatrix` operands give a native
- * `DenseMatrix`, as `inv`, `sqrtm` and the matrix path of `add` and `multiply` do: the typed
- * function gives the boxed class for every matrix operand. Every other call goes to the typed
- * function.
- */
-const _compatDivideScalar = withMathjsComplexBinary(
-  ((a: unknown, b: unknown) =>
-    (_factoryDivide as (x: unknown, y: unknown) => unknown)(a, b)) as BinaryArithmetic,
-  'div'
-);
-function mathjsFractionDivide(a: unknown, b: unknown): unknown | null {
-  if (isMathjsFraction(a) && (isMathjsFraction(b) || typeof b === 'number')) {
-    return a.div(b as number | MathjsFraction);
-  }
-  if (isMathjsFraction(b) && (isMathjsFraction(a) || typeof a === 'number')) {
-    const left = isMathjsFraction(a) ? a : (new mathjsFractionClass(a as number) as MathjsFraction);
-    return left.div(b as number | MathjsFraction);
-  }
-  return null;
-}
-
-export const divide = withMathjsErrors(
-  withTypedSurface(function (a?: unknown, b?: unknown): unknown {
-    try {
-      if (arguments.length === 2 && isDenseMatrix(a) && isDenseMatrix(b)) {
-        return _matMultiply(a, _inv(b) as DenseMatrix);
-      }
-      if (arguments.length === 2 && (isComplex(a) || isComplex(b))) {
-        return _compatDivideScalar(a, b);
-      }
-      if (arguments.length === 2) {
-        const frac = mathjsFractionDivide(a, b);
-        if (frac !== null) return frac;
-      }
-      // The mathjs-shaped factory carries the 15.3.0 sparse semantics (a sparse result only
-      // when the image of zero is zero, #1565); the typed surface keeps its older sparse path.
-      return (_factoryDivide as unknown as (...args: unknown[]) => unknown).apply(
-        undefined,
-        arguments as unknown as unknown[]
-      );
-    } catch (err) {
-      mapDivideBroadcastError(err, b);
-    }
-  }, _divide) as TypedFunction
-);
 /** Bridges a mathjs fraction.js value into a MathTS core `Fraction` for matrix internals. */
 export function mathjsToCoreFraction(v: MathjsFraction): Fraction {
   const s = typeof v.s === 'bigint' ? v.s : BigInt(v.s);
@@ -824,71 +310,6 @@ export function mathjsToCoreFraction(v: MathjsFraction): Fraction {
 export function coreFractionToMathjs(v: Fraction): MathjsFraction {
   return new mathjsFractionClass(v.numerator, v.denominator) as MathjsFraction;
 }
-
-const NON_RATIONAL_POW = 'Result of pow is non-rational and cannot be expressed as a fraction';
-
-function powWithFractionOperands(base: unknown, exponent: unknown, predictable: boolean): unknown {
-  if (isMathjsFraction(base) || isMathjsFraction(exponent)) {
-    const x = isMathjsFraction(base) ? base : new mathjsFractionClass(base as number | string);
-    const y = isMathjsFraction(exponent)
-      ? exponent
-      : new mathjsFractionClass(exponent as number | string);
-    const result = x.pow(y);
-    if (result != null) return result;
-    if (predictable) throw new Error(NON_RATIONAL_POW);
-    return _factoryPow(x.valueOf(), y.valueOf());
-  }
-  const toFractionOperand = (v: unknown): Fraction | null => {
-    if (isMathjsFraction(v)) return mathjsToCoreFraction(v);
-    if (isFraction(v)) return v;
-    if (typeof v === 'number' && Number.isFinite(v)) return mathjsToCoreFraction(fraction(v));
-    return null;
-  };
-  const b = toFractionOperand(base);
-  const e = toFractionOperand(exponent);
-  if (b != null && e != null) {
-    const result = mathjsPowFractionPair(b, e, predictable, (n) =>
-      mathjsToCoreFraction(fraction(n))
-    );
-    if (result instanceof Fraction) return coreFractionToMathjs(result);
-    return result;
-  }
-  return _factoryPow(base, exponent);
-}
-
-/**
- * Adapter over native `factory_pow`: mathjs principal Complex roots (and
- * `predictable` throws) for a negative Fraction with a non-integer exponent.
- * Complex×Complex uses complex.js `pow` (#1589).
- */
-export function createCompatPow(predictable: () => boolean): TypedFunction {
-  return withTypedSurface(
-    function (base?: unknown, exponent?: unknown): unknown {
-      if (arguments.length === 2 && isComplex(base) && isComplex(exponent)) {
-        return compatComplexPow(base, exponent);
-      }
-      if (
-        arguments.length === 2 &&
-        (Array.isArray(base) || isCompatBridgeMatrix(base)) &&
-        (typeof exponent === 'number' ||
-          typeof exponent === 'bigint' ||
-          isBigNumber(exponent) ||
-          isFraction(exponent)) &&
-        Number(exponent) < 0
-      ) {
-        return _factoryPow(base, exponent);
-      }
-      if (arguments.length === 2 && (isFraction(base) || isFraction(exponent))) {
-        return powWithFractionOperands(base, exponent, Boolean(predictable()));
-      }
-      return _factoryPow.apply(undefined, arguments as unknown as unknown[]);
-    },
-    _factoryPow as unknown as TypedFunction
-  ) as TypedFunction;
-}
-
-/** Default `pow` shim (singleton config); instances should use `createCompatPow`. */
-export const pow = withMathjsErrors(createCompatPow(() => Boolean(config().predictable)));
 
 /** mathjs 15.3.0 fraction.js predicate parity (s/n/d fields, #1779 / G03). */
 export const isPositive = wrapUnaryForMathjsFraction(
@@ -911,26 +332,6 @@ export const isZero = wrapUnaryForMathjsFraction(
   _isZero as unknown as TypedFunction,
   compatFractionIsZero
 );
-export const fix = wrapFixForMathjsFraction(_factoryFix as unknown as TypedFunction);
-
-// sqrt and log leave the real domain for x < 0 (they return Complex there).
-export const sqrt = makeUnaryFastPath(
-  factory_compatBridge.sqrt as (...args: unknown[]) => unknown,
-  UNARY_NUMBER_FAST_PATH.sqrt
-) as PublicSqrt;
-export const abs = makeUnaryFastPath(
-  _abs as (...args: unknown[]) => unknown,
-  UNARY_NUMBER_FAST_PATH.abs
-) as PublicAbs;
-export const exp = makeUnaryFastPath(
-  _exp as (...args: unknown[]) => unknown,
-  UNARY_NUMBER_FAST_PATH.exp
-) as PublicExp;
-export const log = makeUnaryFastPath(
-  _log as (...args: unknown[]) => unknown,
-  UNARY_NUMBER_FAST_PATH.log
-) as PublicLog;
-
 // =============================================================================
 // Trigonometric Function Shims
 // =============================================================================
@@ -997,26 +398,6 @@ export const std = withTypedSurface(function (...args: unknown[]): unknown {
 }, _std) as PublicStd;
 export const min: TypedFunction = _min;
 export const max: TypedFunction = _max;
-
-// =============================================================================
-// Number Theory Shims
-// =============================================================================
-
-// `gcd`, `lcm` and `invmod` dispatch as mathjs 15.3.0 does (bigint to number first, no
-// Fraction with BigNumber); the instance members and the named exports are the same functions.
-export const gcd: TypedFunction = compatGcd;
-export const lcm: TypedFunction = compatLcm;
-export const invmod: TypedFunction = compatInvmod;
-
-// =============================================================================
-// Rounding Shims
-// =============================================================================
-
-// #1550: the mathjs-shaped factories, not the one-argument typed surface —
-// mathjs ceil/floor/fix/round take (x, digits?) and a Unit.
-export const round: TypedFunction = _factoryRound as unknown as TypedFunction;
-export const floor: TypedFunction = _factoryFloor as unknown as TypedFunction;
-export const ceil: TypedFunction = _factoryCeil as unknown as TypedFunction;
 
 // =============================================================================
 // Complex-specific Shims
@@ -1182,7 +563,8 @@ export function isMatrix(x: unknown): x is DenseMatrix | SparseMatrix {
 // Constants (mathjs-compatible)
 // =============================================================================
 
-export const i = I;
+// The compat Complex class: its arithmetic is the complex.js arithmetic of mathjs (#1787).
+export const i = toCompatComplex(I);
 export const pi = Math.PI;
 export const e = Math.E;
 export const phi = (1 + Math.sqrt(5)) / 2; // Golden ratio
@@ -1199,98 +581,3 @@ export const NaN_ = NaN;
 // =============================================================================
 // Export all shims
 // =============================================================================
-
-const _shims = {
-  // Type creation
-  complex,
-  fraction,
-  bignumber,
-  matrix,
-  sparse,
-
-  // Arithmetic
-  add,
-  subtract,
-  multiply,
-  divide,
-  pow,
-  isPositive,
-  isNegative,
-  isInteger,
-  isPrime,
-  isZero,
-  fix,
-  sqrt,
-  abs,
-  exp,
-  log,
-
-  // Trigonometry
-  sin,
-  cos,
-  tan,
-  asin,
-  acos,
-  atan,
-  atan2,
-
-  // Statistics
-  sum,
-  mean,
-  std,
-  variance,
-  min,
-  max,
-
-  // Number theory
-  gcd,
-  lcm,
-  invmod,
-
-  // Rounding
-  round,
-  floor,
-  ceil,
-
-  // Complex-specific
-  conj,
-  re,
-  im,
-  arg,
-
-  // Matrix-specific
-  transpose,
-  det,
-  identity,
-  zeros,
-  ones,
-  size,
-
-  // Type checking
-  isComplex: isComplex_,
-  isFraction: isFraction_,
-  isBigNumber: isBigNumber_,
-  isNumber: isNumber_,
-  isMatrix,
-
-  // Constants
-  i,
-  pi,
-  e,
-  phi,
-  tau,
-  LN2,
-  LN10,
-  LOG2E,
-  LOG10E,
-  SQRT2,
-  SQRT1_2,
-  Infinity: Infinity_,
-  NaN: NaN_,
-};
-
-export const shims: Omit<typeof _shims, 'add' | 'sin'> & {
-  add: NumericStringArithmetic & PublicAdd;
-  sin: PublicSin;
-  dotMultiply: typeof _dotMultiply;
-} = { ..._shims, dotMultiply: compatDotMultiply };

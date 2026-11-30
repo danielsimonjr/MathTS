@@ -2,13 +2,14 @@
  * mathjs 15.3.0 {@link help} wiring for compat (#1776): live `mathWithTransform`
  * name resolution, safe embedded-doc lookup, and compat-only doc entries.
  */
-import { embeddedDocs } from '@danielsimonjr/mathts-expression';
+import mathjsDocs1530 from './mathjs-docs-15.3.0.generated.json' with { type: 'json' };
 import { hasOwnProperty } from '@danielsimonjr/mathts-core/internal';
 import { unwrapMathjsExpressionScopeValue } from './mathjs-factory-expression.js';
 
 /** Shape of one mathjs 15.3.0 embedded documentation entry used by compat `help()`. */
 export interface CompatHelpDoc {
-  name: string;
+  /** Absent on some mathjs entries (the physical constants). */
+  name?: string;
   category?: string;
   description?: string | string[];
   syntax?: string[];
@@ -44,7 +45,9 @@ export function compatEmbeddedDoc(name: string): CompatHelpDoc | undefined {
   if (hasOwnProperty(COMPAT_EMBEDDED_DOCS, name)) {
     return COMPAT_EMBEDDED_DOCS[name];
   }
-  const docs = embeddedDocs as Record<string, CompatHelpDoc>;
+  // The embedded documentation of mathjs 15.3.0 (`math.docs`), not the native docs of the
+  // expression package: those have entries and examples that mathjs does not have.
+  const docs: Readonly<Record<string, CompatHelpDoc | undefined>> = mathjsDocs1530;
   if (hasOwnProperty(docs, name)) {
     return docs[name];
   }

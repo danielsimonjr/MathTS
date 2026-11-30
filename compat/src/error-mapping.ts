@@ -305,6 +305,19 @@ function wrapExpressionResult<T>(value: T): T {
  * @param surface - The instance to change in place.
  */
 export function applySelectedBundleErrorBoundaries(surface: Record<string, unknown>): void {
+  // A function of the selection is built on its first read; a missing dependency
+  // throws then, the plain mathjs Error (#1853).
+  for (const key of Object.keys(surface)) {
+    const descriptor = Object.getOwnPropertyDescriptor(surface, key);
+    const read = descriptor?.get;
+    if (read === undefined || descriptor?.configurable !== true) continue;
+    Object.defineProperty(surface, key, {
+      ...descriptor,
+      get(this: unknown): unknown {
+        return runWithMathjsErrors(() => read.call(this) as unknown);
+      },
+    });
+  }
   applyMathjsErrorBoundaries(surface);
   for (const name of EXPRESSION_ENTRY_NAMES) {
     const entry = surface[name];

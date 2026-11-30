@@ -95,41 +95,55 @@ const dependencies = [
   'SymbolNode',
 ];
 
-function buildSimplifyConstant({
-  typed,
-  config,
-  mathWithTransform,
-  matrix,
-  parse,
-  isBounded,
-  fraction,
-  bignumber,
-  AccessorNode,
-  ArrayNode,
-  ConstantNode,
-  FunctionNode,
-  IndexNode,
-  ObjectNode,
-  OperatorNode,
-  SymbolNode,
-}: {
-  typed: TypedFunction;
-  config: { number?: string };
-  mathWithTransform: Record<string, TransformFn>;
-  matrix: (data: unknown) => unknown;
-  parse?: (expr: string) => MathNode;
-  isBounded: (n: unknown) => boolean;
-  fraction?: (n: unknown) => FractionLike;
-  bignumber?: (v: unknown) => unknown;
-  AccessorNode: AccessorNodeCtor;
-  ArrayNode: ArrayNodeCtor;
-  ConstantNode: ConstantNodeCtor;
-  FunctionNode: FunctionNodeCtor;
-  IndexNode: IndexNodeCtor;
-  ObjectNode: ObjectNodeCtor;
-  OperatorNode: OperatorNodeCtor;
-  SymbolNode: SymbolNodeCtor;
-}) {
+/**
+ * Build `simplifyConstant`. `'reference'` follows the reference algorithm in the two places where
+ * this package is more careful, for a caller whose functions already behave as the reference
+ * functions do:
+ *
+ * - a Complex result with a zero imaginary part stays Complex, and has no node form (the default
+ *   folds it to its real part);
+ * - when numbers are BigNumbers, the magnitude of a negative Fraction is negated with the
+ *   JavaScript operator, which leaves a plain number under the unary minus (the default writes
+ *   the BigNumber of the magnitude).
+ */
+function buildSimplifyConstant(
+  {
+    typed,
+    config,
+    mathWithTransform,
+    matrix,
+    parse,
+    isBounded,
+    fraction,
+    bignumber,
+    AccessorNode,
+    ArrayNode,
+    ConstantNode,
+    FunctionNode,
+    IndexNode,
+    ObjectNode,
+    OperatorNode,
+    SymbolNode,
+  }: {
+    typed: TypedFunction;
+    config: { number?: string };
+    mathWithTransform: Record<string, TransformFn>;
+    matrix: (data: unknown) => unknown;
+    parse?: (expr: string) => MathNode;
+    isBounded: (n: unknown) => boolean;
+    fraction?: (n: unknown) => FractionLike;
+    bignumber?: (v: unknown) => unknown;
+    AccessorNode: AccessorNodeCtor;
+    ArrayNode: ArrayNodeCtor;
+    ConstantNode: ConstantNodeCtor;
+    FunctionNode: FunctionNodeCtor;
+    IndexNode: IndexNodeCtor;
+    ObjectNode: ObjectNodeCtor;
+    OperatorNode: OperatorNodeCtor;
+    SymbolNode: SymbolNodeCtor;
+  },
+  mode: 'careful' | 'reference' = 'careful'
+) {
   const { isCommutative, isAssociative, allChildren, createMakeNodeFunction } = createUtil({
     FunctionNode,
     OperatorNode,
@@ -194,7 +208,7 @@ function buildSimplifyConstant({
   // real number, so fold it to a plain number. A Complex with a non-zero imaginary part has
   // no node form: it stays Complex, and the caller refuses it as before (as mathjs does).
   function _realPart(value: unknown): unknown {
-    return isComplex(value) && value.im === 0 ? value.re : value;
+    return mode === 'careful' && isComplex(value) && value.im === 0 ? value.re : value;
   }
 
   // True when no Fraction has the exact value of the number. The test does not read the
@@ -428,7 +442,13 @@ function buildSimplifyConstant({
     const denominator = f.denominator;
     const numeratorNode =
       numeratorValue < 0n
-        ? new OperatorNode('-', 'unaryMinus', [new ConstantNode(fromBigInt(-numeratorValue))])
+        ? new OperatorNode('-', 'unaryMinus', [
+            new ConstantNode(
+              mode === 'reference'
+                ? -(fromBigInt(numeratorValue) as number)
+                : fromBigInt(-numeratorValue)
+            ),
+          ])
         : new ConstantNode(fromBigInt(numeratorValue));
 
     return denominator === 1n
@@ -759,14 +779,23 @@ function buildSimplifyConstant({
   return simplifyConstant;
 }
 
+type SimplifyConstantDependencies = Parameters<typeof buildSimplifyConstant>[0];
+
 export const createSimplifyConstant = /* #__PURE__ */ factory(
   name,
   [...dependencies, 'parse'],
-  buildSimplifyConstant
+  (deps: SimplifyConstantDependencies) => buildSimplifyConstant(deps)
 );
 
 export const createSelectedSimplifyConstant = /* #__PURE__ */ factory(
   name,
   dependencies,
-  buildSimplifyConstant
+  (deps: SimplifyConstantDependencies) => buildSimplifyConstant(deps)
+);
+
+/** `simplifyConstant` as the reference algorithm folds (see `buildSimplifyConstant`). */
+export const createReferenceSimplifyConstant = /* #__PURE__ */ factory(
+  name,
+  dependencies,
+  (deps: SimplifyConstantDependencies) => buildSimplifyConstant(deps, 'reference')
 );

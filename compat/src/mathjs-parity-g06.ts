@@ -10,14 +10,9 @@
  */
 
 import { Fraction } from '@danielsimonjr/mathts-core';
-import {
-  isMathjsFraction,
-  mathjsFractionClass,
-  type MathjsFraction,
-} from './mathjs-fraction-class.js';
+import { isMathjsFraction } from './mathjs-fraction-class.js';
 import { coreFractionToMathjs, mathjsToCoreFraction } from './shims.js';
 import {
-  FRACTION_TO_BIGNUMBER_ERROR,
   isBigNumberLike,
   isComplexLike,
   isFractionLike,
@@ -39,9 +34,6 @@ type FractionCtor = new (n: bigint, d: bigint) => CompatFractionType;
 
 /** mathjs `bernoulli` rejects a non-integer or negative index with this message. */
 export const BERNOULLI_INDEX_ERROR = 'Bernoulli index must be nonnegative integer';
-
-/** mathjs `compare` throws this for any Complex operand. */
-export const COMPLEX_ORDERING_ERROR = 'No ordering relation is defined for complex numbers';
 
 /** mathjs `pinv` / `inv` singular-matrix message (factory rank-factorization path). */
 export const PINV_DETERMINANT_ZERO = 'Cannot calculate inverse, determinant is zero';
@@ -459,59 +451,5 @@ export function createCompatBernoulli(native: AnyFn, deps: CompatBernoulliDepend
       return bernoulliBig(bernoulliIndex(x));
     }
     return native(x);
-  });
-}
-
-// =============================================================================
-// #1554 — compare rejects Complex the way mathjs does
-// =============================================================================
-
-function hasBigNumberLike(x: unknown): boolean {
-  return isOwnBigNumber(x) || isBigNumberLike(x);
-}
-
-function mixedFractionBigNumber(a: unknown, b: unknown): boolean {
-  return (hasBigNumberLike(a) && isFractionLike(b)) || (isFractionLike(a) && hasBigNumberLike(b));
-}
-
-/**
- * mathjs `compare` throws `No ordering relation is defined for complex numbers`
- * for a Complex operand and rejects mixed BigNumber / Fraction pairs with the
- * implicit-conversion error. The wrapper converts foreign scalars first.
- */
-export function compareMathjsFractionSign(a: unknown, b: unknown): number {
-  return compareWithMathjsFractions(a, b).valueOf();
-}
-
-function compareWithMathjsFractions(a: unknown, b: unknown): MathjsFraction {
-  const left = isMathjsFraction(a)
-    ? a
-    : (new mathjsFractionClass(a as number | string) as MathjsFraction);
-  const right = isMathjsFraction(b)
-    ? b
-    : (new mathjsFractionClass(b as number | string) as MathjsFraction);
-  const cmp = left.compare(right);
-  if (cmp === 0) return new mathjsFractionClass(0, 1) as MathjsFraction;
-  if (cmp > 0) return new mathjsFractionClass(1, 1) as MathjsFraction;
-  return new mathjsFractionClass(-1, 1) as MathjsFraction;
-}
-
-/** `compare` with mathjs fraction.js sign results and foreign-scalar conversion. */
-export function createCompatCompare(native: AnyFn, convert: (v: unknown) => unknown): AnyFn {
-  return keepSurface(native, (...args: unknown[]): unknown => {
-    const converted = args.map(convert);
-    for (const arg of converted) {
-      if (isComplexLike(arg)) throw new TypeError(COMPLEX_ORDERING_ERROR);
-    }
-    if (converted.length >= 2 && mixedFractionBigNumber(converted[0], converted[1])) {
-      throw new TypeError(FRACTION_TO_BIGNUMBER_ERROR);
-    }
-    if (
-      converted.length === 2 &&
-      (isMathjsFraction(converted[0]) || isMathjsFraction(converted[1]))
-    ) {
-      return compareWithMathjsFractions(converted[0], converted[1]);
-    }
-    return native(...converted);
   });
 }

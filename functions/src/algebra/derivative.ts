@@ -636,9 +636,8 @@ export const createDerivative = /* #__PURE__ */ factory(
             ]);
             break;
           case 'acoth':
-            // d/dx(acoth(x)) = -1 / (1 - x^2)
+            // d/dx(acoth(x)) = 1 / (1 - x^2)
             div = true;
-            negative = true;
             funcDerivative = new OperatorNode('-', 'subtract', [
               createConstantNode(1),
               new OperatorNode('^', 'pow', [arg0.clone(), createConstantNode(2)]),

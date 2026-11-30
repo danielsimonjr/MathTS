@@ -8,6 +8,13 @@
  */
 import { Complex as CoreComplex, isBigNumber, isNumber } from '@danielsimonjr/mathts-core';
 import { format as formatNumber } from '@danielsimonjr/mathts-functions';
+import {
+  complexJsAdd,
+  complexJsDivide,
+  complexJsMultiply,
+  complexJsSubtract,
+} from './mathjs-complex.js';
+import { compatComplexPow } from './mathjs-compat-pow.js';
 
 type ComplexFormatOptions =
   number | { precision?: number | { toNumber(): number } } | null | undefined;
@@ -88,6 +95,59 @@ export class CompatComplexBase extends CoreComplex {
   static override fromJSON(json: { re: number; im: number }): CompatComplexBase {
     return new CompatComplexBase(json.re, json.im);
   }
+
+  // complex.js arithmetic of two Complex values (#1589, #1787): a non-finite operand is
+  // the point at infinity. The methods carry it, so every compat path that combines two
+  // Complex values gets the mathjs result, whichever function made the call.
+  override add(other: ComplexOperand): CoreComplex {
+    return compatResult(
+      other instanceof CoreComplex ? complexJsAdd(this, other) : super.add(other)
+    );
+  }
+
+  override subtract(other: ComplexOperand): CoreComplex {
+    return compatResult(
+      other instanceof CoreComplex ? complexJsSubtract(this, other) : super.subtract(other)
+    );
+  }
+
+  override multiply(other: ComplexOperand): CoreComplex {
+    return compatResult(
+      other instanceof CoreComplex ? complexJsMultiply(this, other) : super.multiply(other)
+    );
+  }
+
+  override divide(other: ComplexOperand): CoreComplex {
+    return compatResult(
+      other instanceof CoreComplex ? complexJsDivide(this, other) : super.divide(other)
+    );
+  }
+
+  override pow(exponent: number | CoreComplex): CoreComplex {
+    return compatResult(
+      exponent instanceof CoreComplex ? compatComplexPow(this, exponent) : super.pow(exponent)
+    );
+  }
+
+  override sub(other: ComplexOperand): CoreComplex {
+    return this.subtract(other);
+  }
+
+  override mul(other: ComplexOperand): CoreComplex {
+    return this.multiply(other);
+  }
+
+  override div(other: ComplexOperand): CoreComplex {
+    return this.divide(other);
+  }
+}
+
+type ComplexOperand = Parameters<CoreComplex['add']>[0];
+
+function compatResult(value: CoreComplex): CoreComplex {
+  return Object.getPrototypeOf(value) === CompatComplexBase.prototype
+    ? value
+    : new CompatComplexBase(value.re, value.im);
 }
 
 Object.defineProperty(CompatComplexBase, 'name', {
@@ -97,6 +157,49 @@ Object.defineProperty(CompatComplexBase, 'name', {
 
 Object.defineProperty(CompatComplexBase.prototype, 'format', {
   value: mathjsComplexFormat,
+  writable: true,
+  configurable: true,
+});
+
+/** `Complex.EPSILON` of complex.js: `toString` prints a smaller part as zero. */
+const COMPLEX_JS_EPSILON = 1e-15;
+
+/**
+ * `toString` of complex.js, which mathjs 15.3.0 uses unchanged (#1788). It differs
+ * from the native text in three ways: a NaN part gives `'NaN'`, an infinite part
+ * gives `'Infinity'`, and a part below `Complex.EPSILON` (1e-15) prints as zero, so
+ * `1 + 1e-17i` is `'1'`. mathjs `deepEqual` compares `valueOf()` of its operands, and
+ * `valueOf` is this text, so the text decides whether a Complex converts to a number.
+ */
+function complexJsToString(this: CoreComplex): string {
+  let a = this.re;
+  let b = this.im;
+  if (Number.isNaN(a) || Number.isNaN(b)) return 'NaN';
+  if (!Number.isFinite(a) || !Number.isFinite(b)) return 'Infinity';
+  if (Math.abs(a) < COMPLEX_JS_EPSILON) a = 0;
+  if (Math.abs(b) < COMPLEX_JS_EPSILON) b = 0;
+  if (b === 0) return '' + a;
+  let ret = '';
+  if (a !== 0) {
+    ret += a;
+    ret += ' ';
+    if (b < 0) {
+      b = -b;
+      ret += '-';
+    } else {
+      ret += '+';
+    }
+    ret += ' ';
+  } else if (b < 0) {
+    b = -b;
+    ret += '-';
+  }
+  if (b !== 1) ret += b;
+  return ret + 'i';
+}
+
+Object.defineProperty(CompatComplexBase.prototype, 'toString', {
+  value: complexJsToString,
   writable: true,
   configurable: true,
 });

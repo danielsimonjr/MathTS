@@ -19,8 +19,11 @@ export const createConditionalNode = /* #__PURE__ */ factory(
      * name, as in mathjs, and not by the name of the class that implements it.
      */
     function conditionType(condition: unknown): string {
-      const own = (condition as { type?: unknown } | null)?.type;
-      return compat && typeof own === 'string' ? own : typeOf(condition);
+      if (compat) {
+        const own = (condition as { type?: unknown } | null)?.type;
+        if (typeof own === 'string') return own;
+      }
+      return typeOf(condition);
     }
     /**
      * Test whether a condition is met

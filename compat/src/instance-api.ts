@@ -31,7 +31,7 @@ import {
 import { createCompatHelpEvaluate } from './help-evaluate.js';
 import { createCompatTypedHelp } from './compat-help.js';
 import { importFactory, type ImportOptions } from '@danielsimonjr/mathts-functions';
-import type { MathJSConfig } from './index.js';
+import type { MathJSConfig } from './config-types.js';
 import { parserToJSON } from './compat-parser-json.js';
 import { compatReplacer, compatReviver } from './serialization.js';
 import { COMPAT_INTERNAL_NAMES } from './internal-names.generated.js';
@@ -192,12 +192,6 @@ const wiredInstances = new WeakSet<object>();
  * level, or on the instance when it has no level (`create({})`).
  */
 const INSTANCE_BRAND = Symbol.for('mathts.compat.instance');
-
-/** True when `value` is a compat instance built by `create` / `wireMathjsInstanceApi`. */
-export function isCompatMathInstance(value: unknown): boolean {
-  if (value === null || typeof value !== 'object') return false;
-  return isInstance(value as object);
-}
 
 function isInstance(value: object): boolean {
   if (wiredInstances.has(value)) return true;
@@ -609,27 +603,6 @@ export function wireMathjsInstanceApi(
         },
       });
     }
-    if (evaluator !== undefined) {
-      const activeEval = evaluator;
-      for (const name of ['mean', 'quantileSeq'] as const) {
-        Object.defineProperty(scope, name, {
-          enumerable: true,
-          configurable: true,
-          get: () => {
-            const fn = activeEval.evaluate(name);
-            return typeof fn === 'function' ? asMathjsExpressionScopeValue(fn) : undefined;
-          },
-          set(value: unknown) {
-            Object.defineProperty(scope, name, {
-              value,
-              writable: true,
-              enumerable: true,
-              configurable: true,
-            });
-          },
-        });
-      }
-    }
     for (const key of Object.keys(scrubbedImports)) {
       // Instance wholesale getters (config-aware) must win over stale `mathWithTransform` copies.
       if (wholesaleGetters.has(key)) continue;
@@ -687,6 +660,9 @@ export function wireMathjsInstanceApi(
     for (const [name, get] of Object.entries(constants)) {
       if (EVALUATE_SCOPE_OMIT.has(name)) continue;
       if (Object.hasOwn(scrubbedImports, name)) continue;
+      // An expression calls the transform of a function that has one (mathjs
+      // `mathWithTransform`): `true | x` short-circuits in the `bitOr` transform.
+      if (Object.hasOwn(expressionLayers.transform, name)) continue;
       Object.defineProperty(scope, name, { enumerable: true, get });
     }
     if (typeof instance.num === 'function') scope.num = asMathjsExpressionScopeValue(instance.num);

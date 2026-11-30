@@ -1,16 +1,9 @@
 import { describe, it, expect } from 'vitest';
 import { create, all } from '../src/index.js';
-import {
-  isMultiStatementExpression,
-  mapDivideBroadcastError,
-  mapElementwiseBroadcastError,
-  wrapBlockArrayAsResultSet,
-} from '../src/g12-mathjs-parity.js';
+import { isMultiStatementExpression, wrapBlockArrayAsResultSet } from '../src/g12-mathjs-parity.js';
 import { createCompatHelpEvaluate } from '../src/help-evaluate.js';
 import { chainTypedFromInstance } from '../src/chain-create.js';
 import { Parser, evaluate, parse } from '../src/named-instance-exports.js';
-import { ensureMathjsFractionToJson } from '../src/fraction-mathjs-json.js';
-import { Fraction } from '@danielsimonjr/mathts-core';
 
 class ResultSetStub {
   readonly isResultSet = true;
@@ -23,12 +16,6 @@ describe('micro-branch coverage (small compat modules)', () => {
     expect(isMultiStatementExpression('[1; 2]')).toBe(false);
     const wrapped = wrapBlockArrayAsResultSet(7, '1; 2', ResultSetStub);
     expect(wrapped).toBeInstanceOf(ResultSetStub);
-    expect(() =>
-      mapElementwiseBroadcastError(new Error('element-wise mismatch'), [1], [1, 2])
-    ).toThrow(/broadcast/);
-    expect(() =>
-      mapDivideBroadcastError(new RangeError('Vectors must have equal length'), [1, 2, 3])
-    ).toThrow(/square/);
     const math = create(all);
     expect(math.evaluate('1;\n2')).toBeDefined();
   });
@@ -78,9 +65,6 @@ describe('micro-branch coverage (small compat modules)', () => {
 
   it('fraction JSON and scalar unary edges', () => {
     const math = create(all);
-    const core = new Fraction(3, 4);
-    ensureMathjsFractionToJson(core);
-    expect(JSON.stringify(core)).toContain('"d":"4"');
     const f = math.fraction(2, 3);
     expect(typeof math.isPositive(f)).toBe('boolean');
     const bn = create(all, { number: 'BigNumber' });

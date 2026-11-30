@@ -991,9 +991,11 @@ math.add(1, 2, 3); // variadic left-fold → 6
 math.chain(3).add(4).multiply(2).done(); // → 14
 ```
 
-- **Entry points**: `create(factories?, config?): MathInstance` (`factories`
-  defaults to `all`), `all` (full re-exported `functions` factory surface), `shims`
-  (a plain bag of every shim by name).
+- **Entry points**: `create(factories?, config?): MathInstance` (as in mathjs 15.3.0:
+  `create(all)` is the complete instance, a selection of dependency bundles holds those
+  functions, `create()` or an input without a factory is the bare instance, and an input
+  with anything but a factory throws), `all` (full re-exported `functions` factory
+  surface), `shims` (a plain bag of every shim by name).
 - **Chain API**: `chain(value): Chain` — every math function becomes a chain method;
   `done()`/`valueOf()`/`toString()` terminate.
 - **Type creation**: `complex(re?, im?)`, `fraction(n?, d?)`, `bignumber(value?)`,

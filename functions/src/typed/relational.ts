@@ -9,7 +9,8 @@
  * and used only as an algorithm reference.
  *
  * Semantics follow the mathjs convention:
- *   - nearlyEqual tolerance uses DEFAULT_CONFIG.relTol / absTol.
+ *   - nearlyEqual tolerance is the relTol / absTol of the active config, read on every call
+ *     (the process-wide `config()` or a `runWithConfig` overlay; #1844).
  *   - deepEqual recurses over nested arrays; non-array scalars delegate to equalScalar.
  *   - compareNatural orders mixed types by type name (natural sort) as a tiebreak.
  *   - compareText is pure lexicographic (locale-independent).
@@ -35,49 +36,16 @@ import {
   isUnit,
 } from '@danielsimonjr/mathts-core';
 import { isDenseMatrix, isSparseMatrix } from '../utils/is.js';
-import { nearlyEqual } from '../utils/number.js';
+import {
+  tolEqualBigNumber,
+  tolEqualComplex,
+  tolEqualNumber,
+} from '../relational/live-tolerance.js';
 import { collectionBinaryRows, unitSiValue, unitsEqual } from './collection-binary.js';
 
 // =============================================================================
 // Internal helpers
 // =============================================================================
-
-/**
- * Relative tolerance for scalar comparisons.
- * Mirrors ConfigOptions.relTol from the activated mathjs-derived layer (1e-12 default).
- */
-const REL_TOL = 1e-12;
-
-/**
- * Absolute tolerance for scalar comparisons.
- * Mirrors ConfigOptions.absTol from the activated mathjs-derived layer (1e-15 default).
- */
-const ABS_TOL = 1e-15;
-
-/**
- * Nearly-equal check for two numbers using the configured tolerances.
- */
-function numbersNearlyEqual(x: number, y: number): boolean {
-  return nearlyEqual(x, y, REL_TOL, ABS_TOL);
-}
-
-/**
- * Nearly-equal check for two BigNumbers using the configured tolerances.
- * Converts to number for the tolerance check — sufficient for reasonable magnitudes.
- */
-function bigNumbersNearlyEqual(x: BigNumber, y: BigNumber): boolean {
-  if (x.equals(y)) return true;
-  const xn = x.toNumber();
-  const yn = y.toNumber();
-  return nearlyEqual(xn, yn, REL_TOL, ABS_TOL);
-}
-
-/**
- * Nearly-equal check for two Complex numbers (real and imaginary parts).
- */
-function complexNearlyEqual(x: Complex, y: Complex): boolean {
-  return numbersNearlyEqual(x.re, y.re) && numbersNearlyEqual(x.im, y.im);
-}
 
 /**
  * Determine the mathjs-style type name of a value.
@@ -144,15 +112,15 @@ function compareObjects(
 export const equalScalar = mathTyped('equalScalar', {
   'boolean, boolean': (x: boolean, y: boolean): boolean => x === y,
 
-  'number, number': (x: number, y: number): boolean => numbersNearlyEqual(x, y),
+  'number, number': (x: number, y: number): boolean => tolEqualNumber(x, y),
 
   'bigint, bigint': (x: bigint, y: bigint): boolean => x === y,
 
-  'BigNumber, BigNumber': (x: BigNumber, y: BigNumber): boolean => bigNumbersNearlyEqual(x, y),
+  'BigNumber, BigNumber': (x: BigNumber, y: BigNumber): boolean => tolEqualBigNumber(x, y),
 
   'Fraction, Fraction': (x: Fraction, y: Fraction): boolean => x.equals(y),
 
-  'Complex, Complex': (x: Complex, y: Complex): boolean => complexNearlyEqual(x, y),
+  'Complex, Complex': (x: Complex, y: Complex): boolean => tolEqualComplex(x, y),
 
   'string, string': (x: string, y: string): boolean => x === y,
 
@@ -295,7 +263,9 @@ export const equalText = mathTyped('equalText', {
 /**
  * Compare two values of any type in a deterministic, natural way.
  *
- * For numeric types (number, BigNumber, Fraction), uses tolerance-aware comparison.
+ * Numeric types (number, BigNumber, Fraction, bigint) compare by their exact value, with no
+ * tolerance: the order is the one a sort needs, so `compareNatural(1, 1 + 1e-13)` is -1 where
+ * `compare` gives 0. (The mathjs `compareNatural` uses `compare`; the compat package has it.)
  * For strings, uses natural sort (so "10" > "2").
  * For Complex numbers, compares real part first then imaginary.
  * For arrays, compares element-by-element then by length.
@@ -387,7 +357,8 @@ function _compareNatural(x: unknown, y: unknown): number {
  */
 function _numericCompare(x: unknown, y: unknown): number {
   // Two values of one exact type compare exactly. A cast to number loses the digits past 2^53,
-  // so two BigNumbers or two Fractions that differ there would compare as equal.
+  // so two BigNumbers or two Fractions that differ there would compare as equal. No tolerance
+  // applies here: a sort needs an order in which only identical values are equal.
   if (isFraction(x) && isFraction(y)) return Fraction.compare(x, y);
   if (typeof x === 'bigint' && typeof y === 'bigint') return x > y ? 1 : x < y ? -1 : 0;
   if (isBigNumber(x) && isBigNumber(y) && !x.isNaN() && !y.isNaN()) {

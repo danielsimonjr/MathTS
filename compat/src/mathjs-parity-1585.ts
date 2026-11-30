@@ -4,7 +4,7 @@
  * compat instances call these instead.
  */
 
-import { isConstantNode, parse, simplify } from '@danielsimonjr/mathts-functions';
+import { isConstantNode, parse as nativeParse } from '@danielsimonjr/mathts-functions';
 interface ParityConfig {
   relTol?: number;
   number?: string;
@@ -162,21 +162,22 @@ export function createMathjsZeta(deps: ZetaDeps): CompatTyped {
 
 interface SymbolicEqualDeps {
   typed: CompatTyped;
+  /** The `simplify` of the instance: the rule list of mathjs (#1790). */
+  simplify: (expr: unknown, scope: Record<string, unknown>, options: unknown) => unknown;
 }
 
 /** mathjs 15.3.0 symbolicEqual (simplify-only; no exact polynomial shortcuts). */
 export function createMathjsSymbolicEqual(deps: SymbolicEqualDeps): CompatTyped {
-  const { typed } = deps;
+  const { typed, simplify } = deps;
   const OperatorNode = (
-    parse('a-b') as unknown as {
+    nativeParse('a-b') as unknown as {
       constructor: new (op: string, fn: string, args: unknown[]) => unknown;
     }
   ).constructor;
 
+  // A string argument arrives as a node: the typed universe of the caller converts it.
   function symbolicEqual(e1: unknown, e2: unknown, options: Record<string, unknown> = {}): boolean {
-    const n1 = typeof e1 === 'string' ? parse(e1) : e1;
-    const n2 = typeof e2 === 'string' ? parse(e2) : e2;
-    const diff = new OperatorNode('-', 'subtract', [n1, n2]);
+    const diff = new OperatorNode('-', 'subtract', [e1, e2]);
     const simplified = simplify(diff, {}, options);
     return Boolean(
       isConstantNode(simplified) && !(simplified as unknown as { value: unknown }).value
@@ -184,9 +185,6 @@ export function createMathjsSymbolicEqual(deps: SymbolicEqualDeps): CompatTyped 
   }
 
   return typed('symbolicEqual', {
-    'string, string': (s1: string, s2: string) => symbolicEqual(s1, s2),
-    'string, string, Object': (s1: string, s2: string, options: Record<string, unknown>) =>
-      symbolicEqual(s1, s2, options),
     'Node, Node': symbolicEqual,
     'Node, Node, Object': symbolicEqual,
   }) as CompatTyped;

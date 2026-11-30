@@ -460,17 +460,6 @@ export function fractionCompatConstantStringOptions(options?: StringOptions): St
   };
 }
 
-/** `node.toString()` with Fraction-config ConstantNode ratios when `number` is `Fraction`. */
-export function compatParseExpressionToString(
-  node: { toString(options?: StringOptions): string },
-  numberMode: string | undefined
-): string {
-  if (numberMode !== 'Fraction') {
-    return node.toString();
-  }
-  return node.toString(fractionCompatConstantStringOptions());
-}
-
 type ParseableNode = { toString(options?: StringOptions): string };
 
 /** Proxy a parsed node so `toString()` matches mathjs under Fraction config (#1586). */

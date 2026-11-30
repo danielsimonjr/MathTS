@@ -95,7 +95,12 @@ function buildMapSlices(
         const m = mat as Matrix & {
           create(data: unknown, datatype?: string): unknown;
         };
-        return m.create(_mapSlices(m.valueOf(), dimNum, callback), m.datatype());
+        const res = _mapSlices(m.valueOf(), dimNum, callback);
+        // The callback result for a one-dimensional matrix need not be an Array (mathjs
+        // 15.3.0): a scalar is returned as it is. `create` rejects a scalar of a type it
+        // does not store (a BigNumber, `undefined`), which made `variance(matrix, 0)` of a
+        // BigNumber vector throw (#1788).
+        return Array.isArray(res) ? m.create(res, m.datatype()) : res;
       } else {
         return _mapSlices(mat, dimNum, callback);
       }

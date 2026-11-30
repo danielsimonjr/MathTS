@@ -122,6 +122,37 @@ Native MathTS differences (import the names from
   matrices use the same in-tree Householder QR / Schur loop (no `mathjs`
   runtime import).
 
+### Relational compares and statistics (#1788)
+
+On a `create(all)` instance, `equal`, `unequal`, `larger`, `largerEq`, `smaller`, `smallerEq`,
+`compare`, `compareNatural`, `compareText`, `deepEqual`, `equalText`, `equalScalar` and `min`,
+`max`, `sum`, `prod`, `mean`, `median`, `mode`, `mad`, `variance`, `std`, `cumsum`,
+`quantileSeq`, `corr` come from the mathjs kernel of the instance
+(`compat/src/mathjs-kernel.ts`): the activated mathjs factories, built on first use on a
+typed-function registry that holds the mathjs types, in the mathjs order, with the mathjs
+conversions. The statistics follow the mathjs 15.3.0 source statement by statement
+(`compat/src/mathjs-statistics.ts`). So a call gives the mathjs result and, when it has no
+signature, the mathjs error: `relTol` / `absTol` of the instance apply to every compare,
+`prod(A, dim)` and `median(A, dim)` throw `... is not yet supported`, `std([1, NaN])` is NaN,
+a dimension out of range is an `IndexError`. The expression language uses the same
+functions.
+
+Differences that remain, each pinned by `compat/tests/parity/relational-statistics-1788.test.ts`:
+
+- `std` and `variance` of finite numbers keep the native computation, which rescales data whose
+  squared deviations leave the range of a double (#1280): `std([1e308, 1e308])` is `0`, where
+  mathjs gives `Infinity`. On other data the results agree to the last digits.
+- The type list of a typed-function mismatch (`expected: number or string or ...`) names the
+  same types as mathjs, in the order of the typed-function version of this package.
+- With `number: 'Fraction'`, a statistic of units throws `Invalid argument`: `multiply(unit, 3)`
+  and `divide(unit, 3)` of a Fraction-valued Unit do (the Unit class, not the statistics).
+- A Unit with a non-finite value is rejected (`Unit value must be finite`); mathjs builds it.
+- `pow([], 2)` is `[]` (#1233); mathjs throws. `corr` of a matrix with an empty row reaches it.
+- In an expression, with `number: 'BigNumber'`, `quantileSeq(A, p, dim)` reduces along the
+  BigNumber dimension; mathjs has no signature for a BigNumber dimension there and throws.
+- The named exports (`import { std } from '@danielsimonjr/mathts-compat'`) are the native
+  functions, as before; the instance functions are the mathjs ones.
+
 ### Fraction formatting (#1579, #1586)
 
 On the compat instance, `format(fraction(2))` is `"2/1"` (the same `n/1` form inside arrays,
@@ -472,14 +503,14 @@ honours `includeEnd` on those paths.
 
 > **Generated** — do not edit by hand. Run `npm run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-compat` (1161 exports).
+> `@danielsimonjr/mathts-compat` (1160 exports).
 
 ### Functions by category
 
 **Dependencies** (1):
 `createTyped`
 
-**Factory / uncategorized** (669):
+**Factory / uncategorized** (668):
 `abs`
 `acos`
 `acosh`
@@ -589,7 +620,6 @@ honours `includeEnd` on those paths.
 `createCompare`
 `createCompareNatural`
 `createCompareText`
-`createCompatPow`
 `createCompile`
 `createComplex`
 `createComplexClass`

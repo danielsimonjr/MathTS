@@ -16,12 +16,7 @@ import { compatDecimalResult } from './bignumber.js';
 import { COMPAT_MATRIX_WRAPPER } from './compat-matrix-model.js';
 import { NEW_OPERATOR_MESSAGE, newOperatorGuard } from './constructors-without-new.js';
 import { mathjsFractionClass } from './mathjs-fraction-class.js';
-import { sanitizeDenseSparseInput } from './sparse-structural-zero.js';
-
-/** Pass-through; native CSC sparse already matches mathjs 15.3.0 storage (#1582). */
-export function ensureCompatSparse(m: unknown): unknown {
-  return m;
-}
+import { assertSparseDataStorable, sanitizeDenseSparseInput } from './sparse-structural-zero.js';
 
 /** Sanitize nested sparse input before `_factorySparse` (valueless Unit throw). */
 export function sanitizeSparseNestedInput(data: unknown[][]): unknown[][] {
@@ -463,6 +458,8 @@ export function wrapCompatSparseMatrixClass(
         dataArg = { ...(data as Record<string, unknown>), values: null };
       }
       const nativeArgs = dataArg !== data ? [dataArg, ...argArray.slice(1)] : argArray;
+      // mathjs asks `isZero` for every cell of Array data, and throws its error (#1788).
+      if (Array.isArray(data)) assertSparseDataStorable(data);
       const inst = Reflect.construct(target, nativeArgs, newTarget) as SparseInstance;
       if (isMatrixInput(data)) {
         const source = data as SparseInstance;

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import * as oracle from 'mathjs';
 import * as mathFunctions from '@danielsimonjr/mathts-functions';
 import { all, create, type MathInstance } from '../src/index.js';
 import { COMPAT_INTERNAL_NAMES } from '../src/internal-names.generated.js';
@@ -98,39 +99,32 @@ describe('compat instance hides the internal names of the functions namespace (#
   });
 });
 
-describe('create keeps the names of user factories (#1250)', () => {
-  it('keeps user names with the internal shape', () => {
-    const mine = (): number => 1;
-    const math = create({ MY_CONST: 5, R: 8.31, factory_mine: mine }) as unknown as Record<
-      string,
-      unknown
-    >;
-    expect(math.MY_CONST).toBe(5);
-    expect(math.R).toBe(8.31);
-    expect('factory_mine' in math).toBe(true);
-    expect(forInNames(math)).toEqual(expect.arrayContaining(['MY_CONST', 'R', 'factory_mine']));
-  });
-
-  it('keeps a user name added to all', () => {
-    const math = create({ ...all, X1: 7 }) as unknown as Record<string, unknown>;
-    expect(math.X1).toBe(7);
-    expect('GL4_A' in math).toBe(false);
-  });
-
-  it('keeps a parser that the caller supplies', () => {
-    const mine = (): { evaluate: () => string } => ({ evaluate: () => 'mine' });
-    const math = create({ ...all, parser: mine }) as unknown as {
-      parser: () => { evaluate: (expr: string) => unknown };
-    };
-    expect(math.parser().evaluate('1 + 1')).toBe('mine');
-  });
-
-  it('keeps a user value under an internal name', () => {
-    const a = create({ ...all, GL4_A: 99 }) as unknown as Record<string, unknown>;
-    expect(a.GL4_A).toBe(99);
-    const b = create({ GL4_A: 99 }) as unknown as Record<string, unknown>;
-    expect(b.GL4_A).toBe(99);
-  });
+// #1853: mathjs 15.3.0 `create` imports only factories. A namespace that holds a plain
+// value or function (#1250 kept such names) throws there, and compat throws the same.
+describe('create of user values and functions throws as in mathjs (#1250, #1853)', () => {
+  const mine = (): number => 1;
+  const inputs: Record<string, (bundle: Record<string, unknown>) => Record<string, unknown>> = {
+    'user names with the internal shape': () => ({ MY_CONST: 5, R: 8.31, factory_mine: mine }),
+    'a user name added to all': (bundle) => ({ ...bundle, X1: 7 }),
+    'a parser that the caller supplies': (bundle) => ({ ...bundle, parser: mine }),
+    'a user value under an internal name': (bundle) => ({ ...bundle, GL4_A: 99 }),
+    'an internal name alone': () => ({ GL4_A: 99 }),
+  };
+  const thrown = (run: () => unknown): string => {
+    try {
+      run();
+      return 'no error';
+    } catch (error) {
+      return `${(error as Error).constructor.name}: ${(error as Error).message}`;
+    }
+  };
+  for (const [label, input] of Object.entries(inputs)) {
+    it(label, () => {
+      const expected = thrown(() => oracle.create(input(oracle.all) as never));
+      expect(expected).toBe('TypeError: Factory, Object, or Array expected');
+      expect(thrown(() => create(input(all) as never))).toBe(expected);
+    });
+  }
 });
 
 describe('the expression scope of a compat instance hides the internal names (#1216)', () => {
