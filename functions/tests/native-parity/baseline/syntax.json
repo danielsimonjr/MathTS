@@ -1,0 +1,890 @@
+{
+  "description": "Native parity pass 2: the expression language (mathjs 15.3.0 docs/expressions/syntax.md examples, operator table, implicit multiplication, and generated precedence/associativity pairs compared by value and parse-tree shape). functions/tests/native-parity/syntax.test.ts.",
+  "mathjsVersion": "15.3.0",
+  "counts": {
+    "both-throw": 15,
+    "kind-differs": 23,
+    "mathjs-throws-native-returns": 2,
+    "native-missing": 6,
+    "native-throws-other": 2,
+    "ok": 1435,
+    "ok-unsafe": 34,
+    "value-differs": 15
+  },
+  "entries": [
+    {
+      "key": "doc|bigint-config#3: \"0xffn\"",
+      "cls": "mathjs-throws-native-returns",
+      "verdict": "native-wrong",
+      "note": "an invalid literal evaluates to NaN natively instead of a syntax error (mathjs: SyntaxError)",
+      "sample": {
+        "mathjs": "SyntaxError: String \"0xffn\" is not a valid number",
+        "native": "{\"k\":\"number\",\"v\":\"NaN\"}"
+      }
+    },
+    {
+      "key": "doc|blocks#0: \"1 * 3 \\n 2 * 3 \\n 3 * 3\"",
+      "cls": "kind-differs",
+      "verdict": "other-package",
+      "note": "multi-statement / trailing \";\" expressions return the last value, not a ResultSet (pass-2 package \"expression features\")",
+      "sample": {
+        "mathjs": "{\"k\":\"ResultSet\",\"v\":[{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":6},{\"k\":\"number\",\"v\":9}]}",
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":6},{\"k\":\"number\",\"v\":9}]}"
+      }
+    },
+    {
+      "key": "doc|blocks#1: \"a=3; b=4; a + b \\n a * b\"",
+      "cls": "kind-differs",
+      "verdict": "other-package",
+      "note": "multi-statement / trailing \";\" expressions return the last value, not a ResultSet (pass-2 package \"expression features\")",
+      "sample": {
+        "mathjs": "{\"k\":\"ResultSet\",\"v\":[{\"k\":\"number\",\"v\":7},{\"k\":\"number\",\"v\":12}]}",
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":7},{\"k\":\"number\",\"v\":12}]}"
+      }
+    },
+    {
+      "key": "doc|blocks#2: \"a = 2 +\\n  3\"",
+      "cls": "ok-unsafe",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":5}",
+        "native": "{\"k\":\"number\",\"v\":5}"
+      }
+    },
+    {
+      "key": "doc|blocks#3: \"[\\n  1, 2;\\n  3, 4\\n]\"",
+      "cls": "kind-differs",
+      "verdict": "other-package",
+      "note": "expression matrix literals are Arrays natively under the default matrix: \"Matrix\" (pass-2 package \"expression features\")",
+      "sample": {
+        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":2}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":4}]}]}",
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":2}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":4}]}]}"
+      }
+    },
+    {
+      "key": "doc|blocks#6: \"x = 1;\"",
+      "cls": "value-differs",
+      "verdict": "other-package",
+      "note": "multi-statement / trailing \";\" expressions return the last value, not a ResultSet (pass-2 package \"expression features\")",
+      "sample": {
+        "mathjs": "{\"k\":\"ResultSet\",\"v\":[]}",
+        "native": "{\"k\":\"undefined\"}"
+      }
+    },
+    {
+      "key": "doc|blocks#7: \"1; 2\"",
+      "cls": "value-differs",
+      "verdict": "other-package",
+      "note": "multi-statement / trailing \";\" expressions return the last value, not a ResultSet (pass-2 package \"expression features\")",
+      "sample": {
+        "mathjs": "{\"k\":\"ResultSet\",\"v\":[{\"k\":\"number\",\"v\":2}]}",
+        "native": "{\"k\":\"number\",\"v\":2}"
+      }
+    },
+    {
+      "key": "doc|blocks#8: \"width = 3\"",
+      "cls": "ok-unsafe",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":3}",
+        "native": "{\"k\":\"number\",\"v\":3}"
+      }
+    },
+    {
+      "key": "doc|blocks#9: \"height = 4\"",
+      "cls": "ok-unsafe",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":4}",
+        "native": "{\"k\":\"number\",\"v\":4}"
+      }
+    },
+    {
+      "key": "doc|closure#0: \"x = 7\"",
+      "cls": "ok-unsafe",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":7}",
+        "native": "{\"k\":\"number\",\"v\":7}"
+      }
+    },
+    {
+      "key": "doc|closure#1: \"h(y) = x + y\"",
+      "cls": "ok-unsafe",
+      "sample": {
+        "mathjs": "{\"k\":\"function\"}",
+        "native": "{\"k\":\"function\"}"
+      }
+    },
+    {
+      "key": "doc|closure#3: \"x = 3\"",
+      "cls": "ok-unsafe",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":3}",
+        "native": "{\"k\":\"number\",\"v\":3}"
+      }
+    },
+    {
+      "key": "doc|complex#0: \"a = 2 + 3i\"",
+      "cls": "ok-unsafe",
+      "sample": {
+        "mathjs": "{\"k\":\"Complex\",\"v\":[2,3]}",
+        "native": "{\"k\":\"Complex\",\"v\":[2,3]}"
+      }
+    },
+    {
+      "key": "doc|complex#1: \"b = 4 - i\"",
+      "cls": "ok-unsafe",
+      "sample": {
+        "mathjs": "{\"k\":\"Complex\",\"v\":[4,-1]}",
+        "native": "{\"k\":\"Complex\",\"v\":[4,-1]}"
+      }
+    },
+    {
+      "key": "doc|evaluate-in-expr#0: \"evaluate(\\\"2 + 3\\\")\"",
+      "cls": "native-missing",
+      "verdict": "by-design",
+      "note": "compile/evaluate/help/parser are not callable inside a native expression, even unsafe (#1824, plan S3; FORBIDDEN_FUNCTIONS in expression/src/evaluator/evaluate.ts)",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":5}",
+        "native": "Error: Undefined function \"evaluate\""
+      }
+    },
+    {
+      "key": "doc|fndef#0: \"f(x) = x ^ 2 - 5\"",
+      "cls": "ok-unsafe",
+      "sample": {
+        "mathjs": "{\"k\":\"function\"}",
+        "native": "{\"k\":\"function\"}"
+      }
+    },
+    {
+      "key": "doc|fndef#3: \"g(x, y) = x ^ y\"",
+      "cls": "ok-unsafe",
+      "sample": {
+        "mathjs": "{\"k\":\"function\"}",
+        "native": "{\"k\":\"function\"}"
+      }
+    },
+    {
+      "key": "doc|higher-order#0: \"square(x) = x ^ 2\"",
+      "cls": "ok-unsafe",
+      "sample": {
+        "mathjs": "{\"k\":\"function\"}",
+        "native": "{\"k\":\"function\"}"
+      }
+    },
+    {
+      "key": "doc|higher-order#1: \"twice(func, x) = func(func(x))\"",
+      "cls": "ok-unsafe",
+      "sample": {
+        "mathjs": "{\"k\":\"function\"}",
+        "native": "{\"k\":\"function\"}"
+      }
+    },
+    {
+      "key": "doc|higher-order#2: \"twice(square, 2)\"",
+      "cls": "native-missing",
+      "verdict": "native-wrong",
+      "note": "a function-valued parameter cannot be called inside a user function: twice(func, x) = func(func(x)) gives \"Undefined function func\"; when the scope has a function of the same name, native calls that one instead of the argument",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":16}",
+        "native": "Error: Undefined function \"func\""
+      }
+    },
+    {
+      "key": "doc|higher-order#3: \"f(x) = 3*x\"",
+      "cls": "ok-unsafe",
+      "sample": {
+        "mathjs": "{\"k\":\"function\"}",
+        "native": "{\"k\":\"function\"}"
+      }
+    },
+    {
+      "key": "doc|higher-order#4: \"twice(f, 2)\"",
+      "cls": "native-missing",
+      "verdict": "native-wrong",
+      "note": "a function-valued parameter cannot be called inside a user function: twice(func, x) = func(func(x)) gives \"Undefined function func\"; when the scope has a function of the same name, native calls that one instead of the argument",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":18}",
+        "native": "Error: Undefined function \"func\""
+      }
+    },
+    {
+      "key": "doc|higher-order#5: \"eps = 1e-10\"",
+      "cls": "ok-unsafe",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":1e-10}",
+        "native": "{\"k\":\"number\",\"v\":1e-10}"
+      }
+    },
+    {
+      "key": "doc|higher-order#6: \"nd(f, x) = (f(x+eps) - f(x-eps))/(2*eps)\"",
+      "cls": "ok-unsafe",
+      "sample": {
+        "mathjs": "{\"k\":\"function\"}",
+        "native": "{\"k\":\"function\"}"
+      }
+    },
+    {
+      "key": "doc|higher-order#7: \"nd(square,2)\"",
+      "cls": "value-differs",
+      "verdict": "native-wrong",
+      "note": "nd(f, x) = (f(x+eps) - f(x-eps))/(2 eps) with f = square at 2 is 4 (the derivative of x^2); native returns 3 because it calls the scope function f(x) = 3x instead of the parameter f",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":4.000000331}",
+        "native": "{\"k\":\"number\",\"v\":3.000000248}"
+      }
+    },
+    {
+      "key": "doc|indexing#0: \"a = [1, 2; 3, 4]\"",
+      "cls": "kind-differs",
+      "verdict": "other-package",
+      "note": "expression matrix literals are Arrays natively under the default matrix: \"Matrix\" (pass-2 package \"expression features\")",
+      "sample": {
+        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":2}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":4}]}]}",
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":2}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":4}]}]}"
+      }
+    },
+    {
+      "key": "doc|indexing#12: \"m = [1, 2, 3; 4, 5, 6]\"",
+      "cls": "kind-differs",
+      "verdict": "other-package",
+      "note": "expression matrix literals are Arrays natively under the default matrix: \"Matrix\" (pass-2 package \"expression features\")",
+      "sample": {
+        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":2},{\"k\":\"number\",\"v\":3}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":4},{\"k\":\"numbe...",
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":2},{\"k\":\"number\",\"v\":3}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":4},{\"k\":\"number\",\"v\"..."
+      }
+    },
+    {
+      "key": "doc|indexing#13: \"m[2, 2:3]\"",
+      "cls": "kind-differs",
+      "verdict": "other-package",
+      "note": "expression matrix literals are Arrays natively under the default matrix: \"Matrix\" (pass-2 package \"expression features\")",
+      "sample": {
+        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":5},{\"k\":\"number\",\"v\":6}]}",
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":5},{\"k\":\"number\",\"v\":6}]}"
+      }
+    },
+    {
+      "key": "doc|indexing#14: \"m[:, 1]\"",
+      "cls": "kind-differs",
+      "verdict": "other-package",
+      "note": "expression matrix literals are Arrays natively under the default matrix: \"Matrix\" (pass-2 package \"expression features\")",
+      "sample": {
+        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":4}]}",
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":4}]}"
+      }
+    },
+    {
+      "key": "doc|indexing#1: \"b = zeros(2, 2)\"",
+      "cls": "ok-unsafe",
+      "sample": {
+        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":0}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":0}]}]}",
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":0}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":0}]}]}"
+      }
+    },
+    {
+      "key": "doc|indexing#2: \"c = 5:9\"",
+      "cls": "ok-unsafe",
+      "sample": {
+        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":5},{\"k\":\"number\",\"v\":6},{\"k\":\"number\",\"v\":7},{\"k\":\"number\",\"v\":8},{\"k\":\"number\",\"v\":9}]}",
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":5},{\"k\":\"number\",\"v\":6},{\"k\":\"number\",\"v\":7},{\"k\":\"number\",\"v\":8},{\"k\":\"number\",\"v\":9}]}"
+      }
+    },
+    {
+      "key": "doc|indexing#3: \"b[1, 1:2] = [5, 6]\"",
+      "cls": "kind-differs",
+      "verdict": "other-package",
+      "note": "expression matrix literals are Arrays natively under the default matrix: \"Matrix\" (pass-2 package \"expression features\")",
+      "sample": {
+        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":5},{\"k\":\"number\",\"v\":6}]}",
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":5},{\"k\":\"number\",\"v\":6}]}"
+      }
+    },
+    {
+      "key": "doc|indexing#4: \"b[2, :] = [7, 8]\"",
+      "cls": "kind-differs",
+      "verdict": "other-package",
+      "note": "expression matrix literals are Arrays natively under the default matrix: \"Matrix\" (pass-2 package \"expression features\")",
+      "sample": {
+        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":7},{\"k\":\"number\",\"v\":8}]}",
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":7},{\"k\":\"number\",\"v\":8}]}"
+      }
+    },
+    {
+      "key": "doc|indexing#6: \"d = a * b\"",
+      "cls": "ok-unsafe",
+      "sample": {
+        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":19},{\"k\":\"number\",\"v\":22}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":43},{\"k\":\"number\",\"v\":50}]}]}",
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":19},{\"k\":\"number\",\"v\":22}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":43},{\"k\":\"number\",\"v\":50}]}]}"
+      }
+    },
+    {
+      "key": "doc|map#0: \"square(x) = x ^ 2\"",
+      "cls": "ok-unsafe",
+      "sample": {
+        "mathjs": "{\"k\":\"function\"}",
+        "native": "{\"k\":\"function\"}"
+      }
+    },
+    {
+      "key": "doc|map#1: \"result = map([1, 2, 3, 4], square)\"",
+      "cls": "ok-unsafe",
+      "sample": {
+        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":4},{\"k\":\"number\",\"v\":9},{\"k\":\"number\",\"v\":16}]}",
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":4},{\"k\":\"number\",\"v\":9},{\"k\":\"number\",\"v\":16}]}"
+      }
+    },
+    {
+      "key": "doc|map#2: \"result = map([1, 2, 3, 4], f(x) = x ^ 2)\"",
+      "cls": "ok-unsafe",
+      "sample": {
+        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":4},{\"k\":\"number\",\"v\":9},{\"k\":\"number\",\"v\":16}]}",
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":4},{\"k\":\"number\",\"v\":9},{\"k\":\"number\",\"v\":16}]}"
+      }
+    },
+    {
+      "key": "doc|map#3: \"result = map([1, 2, 3, 4], x ^ 2)\"",
+      "cls": "ok-unsafe",
+      "sample": {
+        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":4},{\"k\":\"number\",\"v\":9},{\"k\":\"number\",\"v\":16}]}",
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":4},{\"k\":\"number\",\"v\":9},{\"k\":\"number\",\"v\":16}]}"
+      }
+    },
+    {
+      "key": "doc|map#4: \"forEach([1, 2, 3, 4], f(x) = x ^ 2)\"",
+      "cls": "ok-unsafe",
+      "sample": {
+        "mathjs": "{\"k\":\"undefined\"}",
+        "native": "{\"k\":\"undefined\"}"
+      }
+    },
+    {
+      "key": "doc|matrices#0: \"[1, 2, 3]\"",
+      "cls": "kind-differs",
+      "verdict": "other-package",
+      "note": "expression matrix literals are Arrays natively under the default matrix: \"Matrix\" (pass-2 package \"expression features\")",
+      "sample": {
+        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":2},{\"k\":\"number\",\"v\":3}]}",
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":2},{\"k\":\"number\",\"v\":3}]}"
+      }
+    },
+    {
+      "key": "doc|matrices#10: \"[]\"",
+      "cls": "kind-differs",
+      "verdict": "other-package",
+      "note": "expression matrix literals are Arrays natively under the default matrix: \"Matrix\" (pass-2 package \"expression features\")",
+      "sample": {
+        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[]}",
+        "native": "{\"k\":\"Array\",\"v\":[]}"
+      }
+    },
+    {
+      "key": "doc|matrices#11: \"[[]]\"",
+      "cls": "kind-differs",
+      "verdict": "other-package",
+      "note": "expression matrix literals are Arrays natively under the default matrix: \"Matrix\" (pass-2 package \"expression features\")",
+      "sample": {
+        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[]}]}",
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[]}]}"
+      }
+    },
+    {
+      "key": "doc|matrices#12: \"[1; 2]\"",
+      "cls": "kind-differs",
+      "verdict": "other-package",
+      "note": "expression matrix literals are Arrays natively under the default matrix: \"Matrix\" (pass-2 package \"expression features\")",
+      "sample": {
+        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":2}]}]}",
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":2}]}]}"
+      }
+    },
+    {
+      "key": "doc|matrices#1: \"[[1, 2, 3], [4, 5, 6]]\"",
+      "cls": "kind-differs",
+      "verdict": "other-package",
+      "note": "expression matrix literals are Arrays natively under the default matrix: \"Matrix\" (pass-2 package \"expression features\")",
+      "sample": {
+        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":2},{\"k\":\"number\",\"v\":3}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":4},{\"k\":\"numbe...",
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":2},{\"k\":\"number\",\"v\":3}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":4},{\"k\":\"number\",\"v\"..."
+      }
+    },
+    {
+      "key": "doc|matrices#2: \"[[[1, 2], [3, 4]], [[5, 6], [7, 8]]]\"",
+      "cls": "kind-differs",
+      "verdict": "other-package",
+      "note": "expression matrix literals are Arrays natively under the default matrix: \"Matrix\" (pass-2 package \"expression features\")",
+      "sample": {
+        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":2}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":3},{\"k\":\"number\",...",
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":2}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":4}..."
+      }
+    },
+    {
+      "key": "doc|matrices#3: \"[1, 2, 3; 4, 5, 6]\"",
+      "cls": "kind-differs",
+      "verdict": "other-package",
+      "note": "expression matrix literals are Arrays natively under the default matrix: \"Matrix\" (pass-2 package \"expression features\")",
+      "sample": {
+        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":2},{\"k\":\"number\",\"v\":3}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":4},{\"k\":\"numbe...",
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":2},{\"k\":\"number\",\"v\":3}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":4},{\"k\":\"number\",\"v\"..."
+      }
+    },
+    {
+      "key": "doc|methods#0: \"a = 1 m\"",
+      "cls": "ok-unsafe",
+      "sample": {
+        "mathjs": "{\"k\":\"Unit\",\"v\":[{\"k\":\"number\",\"v\":1},\"m\"]}",
+        "native": "{\"k\":\"Unit\",\"v\":[{\"k\":\"number\",\"v\":1},\"m\"]}"
+      }
+    },
+    {
+      "key": "doc|methods#2: \"M = [4, 9, 25]\"",
+      "cls": "kind-differs",
+      "verdict": "other-package",
+      "note": "expression matrix literals are Arrays natively under the default matrix: \"Matrix\" (pass-2 package \"expression features\")",
+      "sample": {
+        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":4},{\"k\":\"number\",\"v\":9},{\"k\":\"number\",\"v\":25}]}",
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":4},{\"k\":\"number\",\"v\":9},{\"k\":\"number\",\"v\":25}]}"
+      }
+    },
+    {
+      "key": "doc|methods#3: \"M.map(sqrt)\"",
+      "cls": "native-missing",
+      "verdict": "other-package",
+      "note": "M is a JS Array natively (matrix literal), so .map is Array.prototype.map, which passes 3 arguments to sqrt",
+      "sample": {
+        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":2},{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":5}]}",
+        "native": "TypeError: Too many arguments in function sqrt (expected: 1, actual: 3)"
+      }
+    },
+    {
+      "key": "doc|numbers#7: \"1e309\"",
+      "cls": "native-throws-other",
+      "verdict": "native-stricter",
+      "note": "pass 1: an out-of-range literal is a ParseError natively (deliberate, expression/src/parse.ts); mathjs documents Infinity",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":\"Infinity\"}",
+        "native": "ParseError: Numeric overflow: \"1e309\" is out of IEEE-754 range"
+      }
+    },
+    {
+      "key": "doc|numbers#8: \"-1e309\"",
+      "cls": "native-throws-other",
+      "verdict": "native-stricter",
+      "note": "as 1e309",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":\"-Infinity\"}",
+        "native": "ParseError: Numeric overflow: \"1e309\" is out of IEEE-754 range"
+      }
+    },
+    {
+      "key": "doc|objects#5: \"obj.prop = 43\"",
+      "cls": "ok-unsafe",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":43}",
+        "native": "{\"k\":\"number\",\"v\":43}"
+      }
+    },
+    {
+      "key": "doc|objects#6: \"obj[\\\"prop\\\"] = 43\"",
+      "cls": "ok-unsafe",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":43}",
+        "native": "{\"k\":\"number\",\"v\":43}"
+      }
+    },
+    {
+      "key": "doc|operator-table#16: \"[2,3] .^ [3,3]\"",
+      "cls": "kind-differs",
+      "verdict": "other-package",
+      "note": "expression matrix literals are Arrays natively under the default matrix: \"Matrix\" (pass-2 package \"expression features\")",
+      "sample": {
+        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":8},{\"k\":\"number\",\"v\":27}]}",
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":8},{\"k\":\"number\",\"v\":27}]}"
+      }
+    },
+    {
+      "key": "doc|operator-table#17: \"[[1,2],[3,4]]'\"",
+      "cls": "kind-differs",
+      "verdict": "other-package",
+      "note": "expression matrix literals are Arrays natively under the default matrix: \"Matrix\" (pass-2 package \"expression features\")",
+      "sample": {
+        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":3}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":2},{\"k\":\"number\",\"v\":4}]}]}",
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":3}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":2},{\"k\":\"number\",\"v\":4}]}]}"
+      }
+    },
+    {
+      "key": "doc|operator-table#2: \"obj={a: 12}; obj.a\"",
+      "cls": "value-differs",
+      "verdict": "other-package",
+      "note": "multi-statement / trailing \";\" expressions return the last value, not a ResultSet (pass-2 package \"expression features\")",
+      "sample": {
+        "mathjs": "{\"k\":\"ResultSet\",\"v\":[{\"k\":\"number\",\"v\":12}]}",
+        "native": "{\"k\":\"number\",\"v\":12}"
+      }
+    },
+    {
+      "key": "doc|operator-table#30: \"a = 5\"",
+      "cls": "ok-unsafe",
+      "verdict": "other-package",
+      "note": "multi-statement / trailing \";\" expressions return the last value, not a ResultSet (pass-2 package \"expression features\")",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":5}",
+        "native": "{\"k\":\"number\",\"v\":5}"
+      }
+    },
+    {
+      "key": "doc|operator-table#33: \"obj={}; obj?.a\"",
+      "cls": "value-differs",
+      "verdict": "other-package",
+      "note": "multi-statement / trailing \";\" expressions return the last value, not a ResultSet (pass-2 package \"expression features\")",
+      "sample": {
+        "mathjs": "{\"k\":\"ResultSet\",\"v\":[{\"k\":\"undefined\"}]}",
+        "native": "{\"k\":\"undefined\"}"
+      }
+    },
+    {
+      "key": "doc|operator-table#3: \"a=2; b=3; a*b\"",
+      "cls": "value-differs",
+      "verdict": "other-package",
+      "note": "multi-statement / trailing \";\" expressions return the last value, not a ResultSet (pass-2 package \"expression features\")",
+      "sample": {
+        "mathjs": "{\"k\":\"ResultSet\",\"v\":[{\"k\":\"number\",\"v\":6}]}",
+        "native": "{\"k\":\"number\",\"v\":6}"
+      }
+    },
+    {
+      "key": "doc|operator-table#4: \"[1,2;3,4]\"",
+      "cls": "kind-differs",
+      "verdict": "other-package",
+      "note": "expression matrix literals are Arrays natively under the default matrix: \"Matrix\" (pass-2 package \"expression features\")",
+      "sample": {
+        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":2}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":4}]}]}",
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":2}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":4}]}]}"
+      }
+    },
+    {
+      "key": "doc|operator-table#5: \"a=2 \\n b=3 \\n a*b\"",
+      "cls": "kind-differs",
+      "verdict": "other-package",
+      "note": "multi-statement / trailing \";\" expressions return the last value, not a ResultSet (pass-2 package \"expression features\")",
+      "sample": {
+        "mathjs": "{\"k\":\"ResultSet\",\"v\":[{\"k\":\"number\",\"v\":2},{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":6}]}",
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":2},{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":6}]}"
+      }
+    },
+    {
+      "key": "doc|operator-table#8: \"[1,2,3] .* [1,2,3]\"",
+      "cls": "kind-differs",
+      "verdict": "other-package",
+      "note": "expression matrix literals are Arrays natively under the default matrix: \"Matrix\" (pass-2 package \"expression features\")",
+      "sample": {
+        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":4},{\"k\":\"number\",\"v\":9}]}",
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":4},{\"k\":\"number\",\"v\":9}]}"
+      }
+    },
+    {
+      "key": "doc|operator-table#9: \"[9,6,4] ./ [3,2,2]\"",
+      "cls": "kind-differs",
+      "verdict": "other-package",
+      "note": "expression matrix literals are Arrays natively under the default matrix: \"Matrix\" (pass-2 package \"expression features\")",
+      "sample": {
+        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":2}]}",
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":2}]}"
+      }
+    },
+    {
+      "key": "doc|precedence-special#19: \"1 + 2 to m\"",
+      "cls": "both-throw",
+      "sample": {
+        "mathjs": "TypeError: Unexpected type of argument in function to (expected: Array or DenseMatrix or Matrix, actual: Unit | identifier, index: 1)",
+        "native": "TypeError: Unexpected type of argument in function to (expected: string or Array or Matrix, actual: Unit, index: 1)"
+      }
+    },
+    {
+      "key": "doc|precedence-special#21: \"x = y = 3\"",
+      "cls": "ok-unsafe",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":3}",
+        "native": "{\"k\":\"number\",\"v\":3}"
+      }
+    },
+    {
+      "key": "doc|precedence-special#22: \"f(x) = x + 1; f(f(1))\"",
+      "cls": "value-differs",
+      "verdict": "other-package",
+      "note": "multi-statement / trailing \";\" expressions return the last value, not a ResultSet (pass-2 package \"expression features\")",
+      "sample": {
+        "mathjs": "{\"k\":\"ResultSet\",\"v\":[{\"k\":\"number\",\"v\":3}]}",
+        "native": "{\"k\":\"number\",\"v\":3}"
+      }
+    },
+    {
+      "key": "doc|precedence-special#23: \"(x) = 2\"",
+      "cls": "both-throw",
+      "sample": {
+        "mathjs": "SyntaxError: Invalid left hand side of assignment operator = (char 5)",
+        "native": "ParseError: Invalid left hand side of assignment operator = (char 5)"
+      }
+    },
+    {
+      "key": "doc|precedence-special#25: \"x = 2; 3x^2\"",
+      "cls": "value-differs",
+      "verdict": "other-package",
+      "note": "multi-statement / trailing \";\" expressions return the last value, not a ResultSet (pass-2 package \"expression features\")",
+      "sample": {
+        "mathjs": "{\"k\":\"ResultSet\",\"v\":[{\"k\":\"number\",\"v\":12}]}",
+        "native": "{\"k\":\"number\",\"v\":12}"
+      }
+    },
+    {
+      "key": "doc|precedence-special#26: \"x = 2; 2(x+1)\"",
+      "cls": "value-differs",
+      "verdict": "other-package",
+      "note": "multi-statement / trailing \";\" expressions return the last value, not a ResultSet (pass-2 package \"expression features\")",
+      "sample": {
+        "mathjs": "{\"k\":\"ResultSet\",\"v\":[{\"k\":\"number\",\"v\":6}]}",
+        "native": "{\"k\":\"number\",\"v\":6}"
+      }
+    },
+    {
+      "key": "doc|precedence-special#27: \"x = 2; (x+1)2\"",
+      "cls": "value-differs",
+      "verdict": "other-package",
+      "note": "multi-statement / trailing \";\" expressions return the last value, not a ResultSet (pass-2 package \"expression features\")",
+      "sample": {
+        "mathjs": "{\"k\":\"ResultSet\",\"v\":[{\"k\":\"number\",\"v\":6}]}",
+        "native": "{\"k\":\"number\",\"v\":6}"
+      }
+    },
+    {
+      "key": "doc|precedence-special#32: \"0x1p3\"",
+      "cls": "mathjs-throws-native-returns",
+      "verdict": "native-wrong",
+      "note": "an invalid literal evaluates to NaN natively instead of a syntax error (mathjs: SyntaxError)",
+      "sample": {
+        "mathjs": "SyntaxError: String \"0x1p3\" is not a valid number",
+        "native": "{\"k\":\"number\",\"v\":\"NaN\"}"
+      }
+    },
+    {
+      "key": "doc|precedence-special#39: \"E\"",
+      "cls": "native-missing",
+      "verdict": "by-design",
+      "note": "#1571: E is e",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":2.718281828}",
+        "native": "Error: Undefined symbol \"E\""
+      }
+    },
+    {
+      "key": "doc|precedence-special#40: \"PI\"",
+      "cls": "native-missing",
+      "verdict": "by-design",
+      "note": "#1571: PI is pi",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":3.141592654}",
+        "native": "Error: Undefined symbol \"PI\""
+      }
+    },
+    {
+      "key": "doc|radix#3: \"0xffi8\"",
+      "cls": "value-differs",
+      "verdict": "native-wrong",
+      "note": "a radix literal with a word-size suffix evaluates to NaN natively (silently); 0xffi8 is -1 (two's complement in 8 bits, mathjs syntax.md)",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":-1}",
+        "native": "{\"k\":\"number\",\"v\":\"NaN\"}"
+      }
+    },
+    {
+      "key": "doc|radix#4: \"0xffffffffi32\"",
+      "cls": "value-differs",
+      "verdict": "native-wrong",
+      "note": "as 0xffi8: -1",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":-1}",
+        "native": "{\"k\":\"number\",\"v\":\"NaN\"}"
+      }
+    },
+    {
+      "key": "doc|radix#5: \"0b1.1\"",
+      "cls": "value-differs",
+      "verdict": "native-wrong",
+      "note": "a fractional radix literal evaluates to NaN natively; 0b1.1 = 1.5",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":1.5}",
+        "native": "{\"k\":\"number\",\"v\":\"NaN\"}"
+      }
+    },
+    {
+      "key": "doc|radix#6: \"0o1.4\"",
+      "cls": "value-differs",
+      "verdict": "native-wrong",
+      "note": "0o1.4 = 1 + 4/8 = 1.5; native NaN",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":1.5}",
+        "native": "{\"k\":\"number\",\"v\":\"NaN\"}"
+      }
+    },
+    {
+      "key": "doc|radix#7: \"0x1.8\"",
+      "cls": "value-differs",
+      "verdict": "native-wrong",
+      "note": "0x1.8 = 1 + 8/16 = 1.5; native NaN",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":1.5}",
+        "native": "{\"k\":\"number\",\"v\":\"NaN\"}"
+      }
+    },
+    {
+      "key": "doc|strings#13: \"\\\"a\\\" + \\\"b\\\"\"",
+      "cls": "both-throw",
+      "sample": {
+        "mathjs": "Error: Cannot convert \"a\" to a number",
+        "native": "TypeError: add: unexpected type string at index 0"
+      }
+    },
+    {
+      "key": "doc|strings#1: \"a = concat(\\\"hello\\\", \\\" world\\\")\"",
+      "cls": "ok-unsafe",
+      "sample": {
+        "mathjs": "{\"k\":\"string\",\"v\":\"hello world\"}",
+        "native": "{\"k\":\"string\",\"v\":\"hello world\"}"
+      }
+    },
+    {
+      "key": "doc|strings#4: \"a[1] = \\\"H\\\"\"",
+      "cls": "ok-unsafe",
+      "sample": {
+        "mathjs": "{\"k\":\"string\",\"v\":\"H\"}",
+        "native": "{\"k\":\"string\",\"v\":\"H\"}"
+      }
+    },
+    {
+      "key": "doc|strings#5: \"a[7:12] = \\\"there!\\\"\"",
+      "cls": "ok-unsafe",
+      "sample": {
+        "mathjs": "{\"k\":\"string\",\"v\":\"there!\"}",
+        "native": "{\"k\":\"string\",\"v\":\"there!\"}"
+      }
+    },
+    {
+      "key": "doc|typed#0: \"f = typed({\\\"number\\\": f(x) = x ^ 2 - 5})\"",
+      "cls": "ok-unsafe",
+      "sample": {
+        "mathjs": "{\"k\":\"function\"}",
+        "native": "{\"k\":\"function\"}"
+      }
+    },
+    {
+      "key": "doc|variables#0: \"a = 3.4\"",
+      "cls": "ok-unsafe",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":3.4}",
+        "native": "{\"k\":\"number\",\"v\":3.4}"
+      }
+    },
+    {
+      "key": "doc|variables#1: \"b = 5 / 2\"",
+      "cls": "ok-unsafe",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":2.5}",
+        "native": "{\"k\":\"number\",\"v\":2.5}"
+      }
+    },
+    {
+      "key": "prec|6 & 3 ./ 2",
+      "cls": "both-throw",
+      "sample": {
+        "mathjs": "Error: Integers expected in function bitAnd",
+        "native": "Error: Integers expected in function bitAnd"
+      }
+    },
+    {
+      "key": "prec|6 & 3 / 2",
+      "cls": "both-throw",
+      "sample": {
+        "mathjs": "Error: Integers expected in function bitAnd",
+        "native": "Error: Integers expected in function bitAnd"
+      }
+    },
+    {
+      "key": "prec|6 << 3 ./ 2",
+      "cls": "both-throw",
+      "sample": {
+        "mathjs": "Error: Integers expected in function leftShift",
+        "native": "Error: Integers expected in function leftShift"
+      }
+    },
+    {
+      "key": "prec|6 << 3 / 2",
+      "cls": "both-throw",
+      "sample": {
+        "mathjs": "Error: Integers expected in function leftShift",
+        "native": "Error: Integers expected in function leftShift"
+      }
+    },
+    {
+      "key": "prec|6 >> 3 ./ 2",
+      "cls": "both-throw",
+      "sample": {
+        "mathjs": "Error: Integers expected in function rightArithShift",
+        "native": "Error: Integers expected in function rightArithShift"
+      }
+    },
+    {
+      "key": "prec|6 >> 3 / 2",
+      "cls": "both-throw",
+      "sample": {
+        "mathjs": "Error: Integers expected in function rightArithShift",
+        "native": "Error: Integers expected in function rightArithShift"
+      }
+    },
+    {
+      "key": "prec|6 >>> 3 ./ 2",
+      "cls": "both-throw",
+      "sample": {
+        "mathjs": "Error: Integers expected in function rightLogShift",
+        "native": "Error: Integers expected in function rightLogShift"
+      }
+    },
+    {
+      "key": "prec|6 >>> 3 / 2",
+      "cls": "both-throw",
+      "sample": {
+        "mathjs": "Error: Integers expected in function rightLogShift",
+        "native": "Error: Integers expected in function rightLogShift"
+      }
+    },
+    {
+      "key": "prec|6 ^| 3 ./ 2",
+      "cls": "both-throw",
+      "sample": {
+        "mathjs": "Error: Integers expected in function bitXor",
+        "native": "Error: Integers expected in function bitXor"
+      }
+    },
+    {
+      "key": "prec|6 ^| 3 / 2",
+      "cls": "both-throw",
+      "sample": {
+        "mathjs": "Error: Integers expected in function bitXor",
+        "native": "Error: Integers expected in function bitXor"
+      }
+    },
+    {
+      "key": "prec|6 | 3 ./ 2",
+      "cls": "both-throw",
+      "sample": {
+        "mathjs": "Error: Integers expected in function bitOr",
+        "native": "Error: Integers expected in function bitOr"
+      }
+    },
+    {
+      "key": "prec|6 | 3 / 2",
+      "cls": "both-throw",
+      "sample": {
+        "mathjs": "Error: Integers expected in function bitOr",
+        "native": "Error: Integers expected in function bitOr"
+      }
+    }
+  ]
+}

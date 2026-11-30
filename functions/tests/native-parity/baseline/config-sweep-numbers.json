@@ -1,0 +1,948 @@
+{
+  "description": "Native parity pass 2: the pass-1 signature tuples under BigNumber, Fraction, bigint (stored only where the class differs from the default config, as \"<default>-><under config>\"), plus expression probes per config (functions/tests/native-parity/config-sweep.ts).",
+  "mathjsVersion": "15.3.0",
+  "counts": {
+    "both-throw": 1,
+    "kind-differs": 8,
+    "mathjs-throws-native-returns": 4,
+    "ok": 62,
+    "ok->both-throw": 7,
+    "ok->kind-differs": 8,
+    "ok->mathjs-throws-native-returns": 39,
+    "ok->native-missing": 6,
+    "ok->value-differs": 21,
+    "same-as-default": 6036,
+    "value-differs": 1
+  },
+  "entries": [
+    {
+      "key": "BigNumber|compare(Unit,Unit)",
+      "cls": "ok->kind-differs",
+      "verdict": "gap",
+      "note": "the result type does not follow config.number: compare(...), re/im and unary plus of a boolean/string give a number where mathjs gives the configured type (BigNumber, Fraction, bigint)",
+      "sample": {
+        "args": "unit(2 m), unit(2 m)",
+        "mathjs": "{\"k\":\"BigNumber\",\"v\":0}",
+        "native": "{\"k\":\"number\",\"v\":0}"
+      }
+    },
+    {
+      "key": "BigNumber|cos(Unit)",
+      "cls": "ok->native-missing",
+      "verdict": "gap",
+      "note": "sin/cos/tan/sec/csc/cot of an angle Unit whose value is a BigNumber (number: \"BigNumber\") or bigint throw \"Unexpected type of angle unit value\" (functions/src/typed/trigonometry.ts angle-unit path)",
+      "sample": {
+        "args": "unit(30 deg)",
+        "mathjs": "{\"k\":\"BigNumber\",\"v\":0.8660254038}",
+        "native": "TypeError: Unexpected type of angle unit value in function cos (expected: number or Complex)"
+      }
+    },
+    {
+      "key": "BigNumber|cot(Unit)",
+      "cls": "ok->native-missing",
+      "verdict": "gap",
+      "note": "sin/cos/tan/sec/csc/cot of an angle Unit whose value is a BigNumber (number: \"BigNumber\") or bigint throw \"Unexpected type of angle unit value\" (functions/src/typed/trigonometry.ts angle-unit path)",
+      "sample": {
+        "args": "unit(30 deg)",
+        "mathjs": "{\"k\":\"BigNumber\",\"v\":1.732050808}",
+        "native": "TypeError: Unexpected type of angle unit value in function cot (expected: number or Complex)"
+      }
+    },
+    {
+      "key": "BigNumber|csc(Unit)",
+      "cls": "ok->native-missing",
+      "verdict": "gap",
+      "note": "sin/cos/tan/sec/csc/cot of an angle Unit whose value is a BigNumber (number: \"BigNumber\") or bigint throw \"Unexpected type of angle unit value\" (functions/src/typed/trigonometry.ts angle-unit path)",
+      "sample": {
+        "args": "unit(30 deg)",
+        "mathjs": "{\"k\":\"BigNumber\",\"v\":2}",
+        "native": "TypeError: Unexpected type of angle unit value in function csc (expected: number or Complex)"
+      }
+    },
+    {
+      "key": "BigNumber|divide(Fraction,Unit)",
+      "cls": "ok->mathjs-throws-native-returns",
+      "sample": {
+        "args": "frac(2), unit(2 m)",
+        "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
+        "native": "{\"k\":\"Unit\",\"v\":[{\"k\":\"BigNumber\",\"v\":1},\"m^-1\"]}"
+      }
+    },
+    {
+      "key": "BigNumber|divide(Unit,Fraction)",
+      "cls": "ok->mathjs-throws-native-returns",
+      "sample": {
+        "args": "unit(2 m), frac(2)",
+        "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
+        "native": "{\"k\":\"Unit\",\"v\":[{\"k\":\"BigNumber\",\"v\":1},\"m\"]}"
+      }
+    },
+    {
+      "key": "BigNumber|divideScalar(Fraction,Unit)",
+      "cls": "ok->mathjs-throws-native-returns",
+      "sample": {
+        "args": "frac(2), unit(2 m)",
+        "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
+        "native": "{\"k\":\"Unit\",\"v\":[{\"k\":\"BigNumber\",\"v\":1},\"m^-1\"]}"
+      }
+    },
+    {
+      "key": "BigNumber|divideScalar(Unit,Fraction)",
+      "cls": "ok->mathjs-throws-native-returns",
+      "sample": {
+        "args": "unit(2 m), frac(2)",
+        "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
+        "native": "{\"k\":\"Unit\",\"v\":[{\"k\":\"BigNumber\",\"v\":1},\"m\"]}"
+      }
+    },
+    {
+      "key": "BigNumber|dotDivide(Fraction,Unit)",
+      "cls": "ok->mathjs-throws-native-returns",
+      "sample": {
+        "args": "frac(2), unit(2 m)",
+        "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
+        "native": "{\"k\":\"Unit\",\"v\":[{\"k\":\"BigNumber\",\"v\":1},\"m^-1\"]}"
+      }
+    },
+    {
+      "key": "BigNumber|dotDivide(Unit,Fraction)",
+      "cls": "ok->mathjs-throws-native-returns",
+      "sample": {
+        "args": "unit(2 m), frac(2)",
+        "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
+        "native": "{\"k\":\"Unit\",\"v\":[{\"k\":\"BigNumber\",\"v\":1},\"m\"]}"
+      }
+    },
+    {
+      "key": "BigNumber|dotMultiply(Fraction,Unit)",
+      "cls": "ok->mathjs-throws-native-returns",
+      "sample": {
+        "args": "frac(2), unit(2 m)",
+        "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
+        "native": "{\"k\":\"Unit\",\"v\":[{\"k\":\"BigNumber\",\"v\":4},\"m\"]}"
+      }
+    },
+    {
+      "key": "BigNumber|dotMultiply(Unit,Fraction)",
+      "cls": "ok->mathjs-throws-native-returns",
+      "sample": {
+        "args": "unit(2 m), frac(2)",
+        "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
+        "native": "{\"k\":\"Unit\",\"v\":[{\"k\":\"BigNumber\",\"v\":4},\"m\"]}"
+      }
+    },
+    {
+      "key": "BigNumber|multiply(Fraction,Unit)",
+      "cls": "ok->mathjs-throws-native-returns",
+      "sample": {
+        "args": "frac(2), unit(2 m)",
+        "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
+        "native": "{\"k\":\"Unit\",\"v\":[{\"k\":\"BigNumber\",\"v\":4},\"m\"]}"
+      }
+    },
+    {
+      "key": "BigNumber|multiply(Unit,Fraction)",
+      "cls": "ok->mathjs-throws-native-returns",
+      "sample": {
+        "args": "unit(2 m), frac(2)",
+        "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
+        "native": "{\"k\":\"Unit\",\"v\":[{\"k\":\"BigNumber\",\"v\":4},\"m\"]}"
+      }
+    },
+    {
+      "key": "BigNumber|multiplyScalar(Fraction,Unit)",
+      "cls": "ok->mathjs-throws-native-returns",
+      "sample": {
+        "args": "frac(2), unit(2 m)",
+        "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
+        "native": "{\"k\":\"Unit\",\"v\":[{\"k\":\"BigNumber\",\"v\":4},\"m\"]}"
+      }
+    },
+    {
+      "key": "BigNumber|multiplyScalar(Unit,Fraction)",
+      "cls": "ok->mathjs-throws-native-returns",
+      "sample": {
+        "args": "unit(2 m), frac(2)",
+        "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
+        "native": "{\"k\":\"Unit\",\"v\":[{\"k\":\"BigNumber\",\"v\":4},\"m\"]}"
+      }
+    },
+    {
+      "key": "BigNumber|range(string,boolean)",
+      "cls": "ok->value-differs",
+      "verdict": "native-better",
+      "note": "range(\"0:3\", true) includes the end (0..3) as by default; mathjs ignores includeEnd under BigNumber (G18 family)",
+      "sample": {
+        "args": "\"0:3\", true",
+        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"BigNumber\",\"v\":0},{\"k\":\"BigNumber\",\"v\":1},{\"k\":\"BigNumber\",\"v\":2}]}",
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"BigNumber\",\"v\":0},{\"k\":\"BigNumber\",\"v\":1},{\"k\":\"BigNumber\",\"v\":2},{\"k\":\"BigNumber\",\"v\":3}]}"
+      }
+    },
+    {
+      "key": "BigNumber|rotate(Matrix,Unit,Matrix)",
+      "cls": "ok->both-throw",
+      "sample": {
+        "args": "dense([1,2]), unit(2 m), dense([1,2])",
+        "mathjs": "RangeError: Vector must be of dimensions 1x3",
+        "native": "RangeError: Vector must be of dimensions 1x3"
+      }
+    },
+    {
+      "key": "BigNumber|sec(Unit)",
+      "cls": "ok->native-missing",
+      "verdict": "gap",
+      "note": "sin/cos/tan/sec/csc/cot of an angle Unit whose value is a BigNumber (number: \"BigNumber\") or bigint throw \"Unexpected type of angle unit value\" (functions/src/typed/trigonometry.ts angle-unit path)",
+      "sample": {
+        "args": "unit(30 deg)",
+        "mathjs": "{\"k\":\"BigNumber\",\"v\":1.154700538}",
+        "native": "TypeError: Unexpected type of angle unit value in function sec (expected: number or Complex)"
+      }
+    },
+    {
+      "key": "BigNumber|sin(Unit)",
+      "cls": "ok->native-missing",
+      "verdict": "gap",
+      "note": "sin/cos/tan/sec/csc/cot of an angle Unit whose value is a BigNumber (number: \"BigNumber\") or bigint throw \"Unexpected type of angle unit value\" (functions/src/typed/trigonometry.ts angle-unit path)",
+      "sample": {
+        "args": "unit(30 deg)",
+        "mathjs": "{\"k\":\"BigNumber\",\"v\":0.5}",
+        "native": "TypeError: Unexpected type of angle unit value in function sin (expected: number or Complex)"
+      }
+    },
+    {
+      "key": "BigNumber|tan(Unit)",
+      "cls": "ok->native-missing",
+      "verdict": "gap",
+      "note": "sin/cos/tan/sec/csc/cot of an angle Unit whose value is a BigNumber (number: \"BigNumber\") or bigint throw \"Unexpected type of angle unit value\" (functions/src/typed/trigonometry.ts angle-unit path)",
+      "sample": {
+        "args": "unit(30 deg)",
+        "mathjs": "{\"k\":\"BigNumber\",\"v\":0.5773502692}",
+        "native": "TypeError: Unexpected type of angle unit value in function tan (expected: number or Complex)"
+      }
+    },
+    {
+      "key": "BigNumber|unaryPlus(boolean)",
+      "cls": "ok->kind-differs",
+      "verdict": "gap",
+      "note": "the result type does not follow config.number: compare(...), re/im and unary plus of a boolean/string give a number where mathjs gives the configured type (BigNumber, Fraction, bigint)",
+      "sample": {
+        "args": "true",
+        "mathjs": "{\"k\":\"BigNumber\",\"v\":1}",
+        "native": "{\"k\":\"number\",\"v\":1}"
+      }
+    },
+    {
+      "key": "BigNumber|unaryPlus(string)",
+      "cls": "ok->kind-differs",
+      "verdict": "gap",
+      "note": "the result type does not follow config.number: compare(...), re/im and unary plus of a boolean/string give a number where mathjs gives the configured type (BigNumber, Fraction, bigint)",
+      "sample": {
+        "args": "\"2\"",
+        "mathjs": "{\"k\":\"BigNumber\",\"v\":2}",
+        "native": "{\"k\":\"number\",\"v\":2}"
+      }
+    },
+    {
+      "key": "Fraction|and(Unit,Unit)",
+      "cls": "ok->mathjs-throws-native-returns",
+      "sample": {
+        "args": "unit(2 m), unit(2 m)",
+        "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
+        "native": "{\"k\":\"boolean\",\"v\":true}"
+      }
+    },
+    {
+      "key": "Fraction|compare(Unit,Unit)",
+      "cls": "ok->kind-differs",
+      "verdict": "gap",
+      "note": "the result type does not follow config.number: compare(...), re/im and unary plus of a boolean/string give a number where mathjs gives the configured type (BigNumber, Fraction, bigint)",
+      "sample": {
+        "args": "unit(2 m), unit(2 m)",
+        "mathjs": "{\"k\":\"Fraction\",\"v\":0}",
+        "native": "{\"k\":\"number\",\"v\":0}"
+      }
+    },
+    {
+      "key": "Fraction|cos(Unit)",
+      "cls": "ok->both-throw",
+      "sample": {
+        "args": "unit(2 m)",
+        "mathjs": "TypeError: Unit in function cot is no angle",
+        "native": "DimensionError: Unit in function cos is no angle"
+      }
+    },
+    {
+      "key": "Fraction|cot(Unit)",
+      "cls": "ok->both-throw",
+      "sample": {
+        "args": "unit(2 m)",
+        "mathjs": "TypeError: Unit in function cot is no angle",
+        "native": "DimensionError: Unit in function cot is no angle"
+      }
+    },
+    {
+      "key": "Fraction|csc(Unit)",
+      "cls": "ok->both-throw",
+      "sample": {
+        "args": "unit(2 m)",
+        "mathjs": "TypeError: Unit in function cot is no angle",
+        "native": "DimensionError: Unit in function csc is no angle"
+      }
+    },
+    {
+      "key": "Fraction|derivative(Node,string,Object)",
+      "cls": "ok->value-differs",
+      "verdict": "equivalent",
+      "note": "mathjs prints a Fraction constant node as \"2/1\"; native keeps the literal text (form only)",
+      "sample": {
+        "args": "parse(2), \"x\", {}",
+        "mathjs": "{\"k\":\"Node\",\"v\":\"0/1\"}",
+        "native": "{\"k\":\"Node\",\"v\":\"0\"}"
+      }
+    },
+    {
+      "key": "Fraction|divide(BigNumber,Unit)",
+      "cls": "ok->mathjs-throws-native-returns",
+      "sample": {
+        "args": "bn(2), unit(2 m)",
+        "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
+        "native": "{\"k\":\"Unit\",\"v\":[{\"k\":\"BigNumber\",\"v\":1},\"m^-1\"]}"
+      }
+    },
+    {
+      "key": "Fraction|divide(Unit,BigNumber)",
+      "cls": "ok->mathjs-throws-native-returns",
+      "sample": {
+        "args": "unit(2 m), bn(2)",
+        "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
+        "native": "{\"k\":\"Unit\",\"v\":[{\"k\":\"BigNumber\",\"v\":1},\"m\"]}"
+      }
+    },
+    {
+      "key": "Fraction|divideScalar(BigNumber,Unit)",
+      "cls": "ok->mathjs-throws-native-returns",
+      "sample": {
+        "args": "bn(2), unit(2 m)",
+        "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
+        "native": "{\"k\":\"Unit\",\"v\":[{\"k\":\"BigNumber\",\"v\":1},\"m^-1\"]}"
+      }
+    },
+    {
+      "key": "Fraction|divideScalar(Unit,BigNumber)",
+      "cls": "ok->mathjs-throws-native-returns",
+      "sample": {
+        "args": "unit(2 m), bn(2)",
+        "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
+        "native": "{\"k\":\"Unit\",\"v\":[{\"k\":\"BigNumber\",\"v\":1},\"m\"]}"
+      }
+    },
+    {
+      "key": "Fraction|dotDivide(BigNumber,Unit)",
+      "cls": "ok->mathjs-throws-native-returns",
+      "sample": {
+        "args": "bn(2), unit(2 m)",
+        "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
+        "native": "{\"k\":\"Unit\",\"v\":[{\"k\":\"BigNumber\",\"v\":1},\"m^-1\"]}"
+      }
+    },
+    {
+      "key": "Fraction|dotDivide(Unit,BigNumber)",
+      "cls": "ok->mathjs-throws-native-returns",
+      "sample": {
+        "args": "unit(2 m), bn(2)",
+        "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
+        "native": "{\"k\":\"Unit\",\"v\":[{\"k\":\"BigNumber\",\"v\":1},\"m\"]}"
+      }
+    },
+    {
+      "key": "Fraction|dotMultiply(BigNumber,Unit)",
+      "cls": "ok->mathjs-throws-native-returns",
+      "sample": {
+        "args": "bn(2), unit(2 m)",
+        "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
+        "native": "{\"k\":\"Unit\",\"v\":[{\"k\":\"BigNumber\",\"v\":4},\"m\"]}"
+      }
+    },
+    {
+      "key": "Fraction|dotMultiply(Unit,BigNumber)",
+      "cls": "ok->mathjs-throws-native-returns",
+      "sample": {
+        "args": "unit(2 m), bn(2)",
+        "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
+        "native": "{\"k\":\"Unit\",\"v\":[{\"k\":\"BigNumber\",\"v\":4},\"m\"]}"
+      }
+    },
+    {
+      "key": "Fraction|dotPow(Unit,BigNumber)",
+      "cls": "ok->mathjs-throws-native-returns",
+      "sample": {
+        "args": "unit(2 m), bn(2)",
+        "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
+        "native": "{\"k\":\"Unit\",\"v\":[{\"k\":\"BigNumber\",\"v\":4},\"m^2\"]}"
+      }
+    },
+    {
+      "key": "Fraction|multiply(BigNumber,Unit)",
+      "cls": "ok->mathjs-throws-native-returns",
+      "sample": {
+        "args": "bn(2), unit(2 m)",
+        "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
+        "native": "{\"k\":\"Unit\",\"v\":[{\"k\":\"BigNumber\",\"v\":4},\"m\"]}"
+      }
+    },
+    {
+      "key": "Fraction|multiply(Unit,BigNumber)",
+      "cls": "ok->mathjs-throws-native-returns",
+      "sample": {
+        "args": "unit(2 m), bn(2)",
+        "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
+        "native": "{\"k\":\"Unit\",\"v\":[{\"k\":\"BigNumber\",\"v\":4},\"m\"]}"
+      }
+    },
+    {
+      "key": "Fraction|multiplyScalar(BigNumber,Unit)",
+      "cls": "ok->mathjs-throws-native-returns",
+      "sample": {
+        "args": "bn(2), unit(2 m)",
+        "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
+        "native": "{\"k\":\"Unit\",\"v\":[{\"k\":\"BigNumber\",\"v\":4},\"m\"]}"
+      }
+    },
+    {
+      "key": "Fraction|multiplyScalar(Unit,BigNumber)",
+      "cls": "ok->mathjs-throws-native-returns",
+      "sample": {
+        "args": "unit(2 m), bn(2)",
+        "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
+        "native": "{\"k\":\"Unit\",\"v\":[{\"k\":\"BigNumber\",\"v\":4},\"m\"]}"
+      }
+    },
+    {
+      "key": "Fraction|not(Unit)",
+      "cls": "ok->mathjs-throws-native-returns",
+      "sample": {
+        "args": "unit(2 m)",
+        "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
+        "native": "{\"k\":\"boolean\",\"v\":false}"
+      }
+    },
+    {
+      "key": "Fraction|or(Unit,Unit)",
+      "cls": "ok->mathjs-throws-native-returns",
+      "sample": {
+        "args": "unit(2 m), unit(2 m)",
+        "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
+        "native": "{\"k\":\"boolean\",\"v\":true}"
+      }
+    },
+    {
+      "key": "Fraction|parse(Array)",
+      "cls": "ok->value-differs",
+      "verdict": "equivalent",
+      "note": "mathjs prints a Fraction constant node as \"2/1\"; native keeps the literal text (form only)",
+      "sample": {
+        "args": "[\"2\",\"3+1\"]",
+        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"Node\",\"v\":\"2/1\"},{\"k\":\"Node\",\"v\":\"3/1+1/1\"}]}",
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"Node\",\"v\":\"2\"},{\"k\":\"Node\",\"v\":\"3+1\"}]}"
+      }
+    },
+    {
+      "key": "Fraction|parse(Array,Object)",
+      "cls": "ok->value-differs",
+      "verdict": "equivalent",
+      "note": "mathjs prints a Fraction constant node as \"2/1\"; native keeps the literal text (form only)",
+      "sample": {
+        "args": "[\"2\",\"3+1\"], {a:2}",
+        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"Node\",\"v\":\"2/1\"},{\"k\":\"Node\",\"v\":\"3/1+1/1\"}]}",
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"Node\",\"v\":\"2\"},{\"k\":\"Node\",\"v\":\"3+1\"}]}"
+      }
+    },
+    {
+      "key": "Fraction|parse(string)",
+      "cls": "ok->value-differs",
+      "verdict": "equivalent",
+      "note": "mathjs prints a Fraction constant node as \"2/1\"; native keeps the literal text (form only)",
+      "sample": {
+        "args": "\"2\"",
+        "mathjs": "{\"k\":\"Node\",\"v\":\"2/1\"}",
+        "native": "{\"k\":\"Node\",\"v\":\"2\"}"
+      }
+    },
+    {
+      "key": "Fraction|parse(string,Object)",
+      "cls": "ok->value-differs",
+      "verdict": "equivalent",
+      "note": "mathjs prints a Fraction constant node as \"2/1\"; native keeps the literal text (form only)",
+      "sample": {
+        "args": "\"2\", {a:2}",
+        "mathjs": "{\"k\":\"Node\",\"v\":\"2/1\"}",
+        "native": "{\"k\":\"Node\",\"v\":\"2\"}"
+      }
+    },
+    {
+      "key": "Fraction|pow(Unit,BigNumber)",
+      "cls": "ok->mathjs-throws-native-returns",
+      "sample": {
+        "args": "unit(2 m), bn(2)",
+        "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
+        "native": "{\"k\":\"Unit\",\"v\":[{\"k\":\"BigNumber\",\"v\":4},\"m^2\"]}"
+      }
+    },
+    {
+      "key": "Fraction|resolve(Array)",
+      "cls": "ok->value-differs",
+      "verdict": "equivalent",
+      "note": "mathjs prints a Fraction constant node as \"2/1\"; native keeps the literal text (form only)",
+      "sample": {
+        "args": "[parse(x),parse(2)]",
+        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"Node\",\"v\":\"x\"},{\"k\":\"Node\",\"v\":\"2/1\"}]}",
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"Node\",\"v\":\"x\"},{\"k\":\"Node\",\"v\":\"2\"}]}"
+      }
+    },
+    {
+      "key": "Fraction|resolve(Array,Map)",
+      "cls": "ok->value-differs",
+      "verdict": "equivalent",
+      "note": "mathjs prints a Fraction constant node as \"2/1\"; native keeps the literal text (form only)",
+      "sample": {
+        "args": "[parse(x),parse(2)], Map{a:2}",
+        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"Node\",\"v\":\"x\"},{\"k\":\"Node\",\"v\":\"2/1\"}]}",
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"Node\",\"v\":\"x\"},{\"k\":\"Node\",\"v\":\"2\"}]}"
+      }
+    },
+    {
+      "key": "Fraction|resolve(Array,Object)",
+      "cls": "ok->value-differs",
+      "verdict": "equivalent",
+      "note": "mathjs prints a Fraction constant node as \"2/1\"; native keeps the literal text (form only)",
+      "sample": {
+        "args": "[parse(x),parse(2)], {x:3}",
+        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"Node\",\"v\":\"3/1\"},{\"k\":\"Node\",\"v\":\"2/1\"}]}",
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"Node\",\"v\":\"3\"},{\"k\":\"Node\",\"v\":\"2\"}]}"
+      }
+    },
+    {
+      "key": "Fraction|resolve(Array,null)",
+      "cls": "ok->value-differs",
+      "verdict": "equivalent",
+      "note": "mathjs prints a Fraction constant node as \"2/1\"; native keeps the literal text (form only)",
+      "sample": {
+        "args": "[parse(x),parse(2)], null",
+        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"Node\",\"v\":\"x\"},{\"k\":\"Node\",\"v\":\"2/1\"}]}",
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"Node\",\"v\":\"x\"},{\"k\":\"Node\",\"v\":\"2\"}]}"
+      }
+    },
+    {
+      "key": "Fraction|resolve(Array,undefined)",
+      "cls": "ok->value-differs",
+      "verdict": "equivalent",
+      "note": "mathjs prints a Fraction constant node as \"2/1\"; native keeps the literal text (form only)",
+      "sample": {
+        "args": "[parse(x),parse(2)], undefined",
+        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"Node\",\"v\":\"x\"},{\"k\":\"Node\",\"v\":\"2/1\"}]}",
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"Node\",\"v\":\"x\"},{\"k\":\"Node\",\"v\":\"2\"}]}"
+      }
+    },
+    {
+      "key": "Fraction|resolve(Node)",
+      "cls": "ok->value-differs",
+      "verdict": "equivalent",
+      "note": "mathjs prints a Fraction constant node as \"2/1\"; native keeps the literal text (form only)",
+      "sample": {
+        "args": "parse(x^2+2x)",
+        "mathjs": "{\"k\":\"Node\",\"v\":\"x^2/1+2/1x\"}",
+        "native": "{\"k\":\"Node\",\"v\":\"x^2+2x\"}"
+      }
+    },
+    {
+      "key": "Fraction|resolve(Node,Map)",
+      "cls": "ok->value-differs",
+      "verdict": "equivalent",
+      "note": "mathjs prints a Fraction constant node as \"2/1\"; native keeps the literal text (form only)",
+      "sample": {
+        "args": "parse(x^2+2x), Map{a:2}",
+        "mathjs": "{\"k\":\"Node\",\"v\":\"x^2/1+2/1x\"}",
+        "native": "{\"k\":\"Node\",\"v\":\"x^2+2x\"}"
+      }
+    },
+    {
+      "key": "Fraction|resolve(Node,Object)",
+      "cls": "ok->value-differs",
+      "verdict": "equivalent",
+      "note": "mathjs prints a Fraction constant node as \"2/1\"; native keeps the literal text (form only)",
+      "sample": {
+        "args": "parse(x^2+2x), {a:2}",
+        "mathjs": "{\"k\":\"Node\",\"v\":\"x^2/1+2/1x\"}",
+        "native": "{\"k\":\"Node\",\"v\":\"x^2+2x\"}"
+      }
+    },
+    {
+      "key": "Fraction|resolve(Node,null)",
+      "cls": "ok->value-differs",
+      "verdict": "equivalent",
+      "note": "mathjs prints a Fraction constant node as \"2/1\"; native keeps the literal text (form only)",
+      "sample": {
+        "args": "parse(x^2+2x), null",
+        "mathjs": "{\"k\":\"Node\",\"v\":\"x^2/1+2/1x\"}",
+        "native": "{\"k\":\"Node\",\"v\":\"x^2+2x\"}"
+      }
+    },
+    {
+      "key": "Fraction|resolve(Node,undefined)",
+      "cls": "ok->value-differs",
+      "verdict": "equivalent",
+      "note": "mathjs prints a Fraction constant node as \"2/1\"; native keeps the literal text (form only)",
+      "sample": {
+        "args": "parse(x^2+2x), undefined",
+        "mathjs": "{\"k\":\"Node\",\"v\":\"x^2/1+2/1x\"}",
+        "native": "{\"k\":\"Node\",\"v\":\"x^2+2x\"}"
+      }
+    },
+    {
+      "key": "Fraction|rotate(Array,Unit)",
+      "cls": "ok->mathjs-throws-native-returns",
+      "sample": {
+        "args": "[1,2], unit(90 deg)",
+        "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[-2,0]},{\"k\":\"Complex\",\"v\":[1,0]}]}"
+      }
+    },
+    {
+      "key": "Fraction|rotate(Matrix,Unit)",
+      "cls": "ok->mathjs-throws-native-returns",
+      "sample": {
+        "args": "dense([1,2]), unit(90 deg)",
+        "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Complex\",\"v\":[-2,0]},{\"k\":\"Complex\",\"v\":[1,0]}]}"
+      }
+    },
+    {
+      "key": "Fraction|rotate(Matrix,Unit,Matrix)",
+      "cls": "ok->mathjs-throws-native-returns",
+      "sample": {
+        "args": "dense([-1,0.5,3]), unit(90 deg), dense([-1,0.5,3])",
+        "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Complex\",\"v\":[-1,0]},{\"k\":\"Complex\",\"v\":[0.5,0]},{\"k\":\"Complex\",\"v\":[3,0]}]}"
+      }
+    },
+    {
+      "key": "Fraction|rotationMatrix(Unit)",
+      "cls": "ok->mathjs-throws-native-returns",
+      "sample": {
+        "args": "unit(90 deg)",
+        "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[-2.062788257e-11,0]},{\"k\":\"Complex\",\"v\":[-1,0]}]},{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[1,0]},{..."
+      }
+    },
+    {
+      "key": "Fraction|rotationMatrix(Unit,Array)",
+      "cls": "ok->mathjs-throws-native-returns",
+      "sample": {
+        "args": "unit(90 deg), [0,0,1]",
+        "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[-2.062788257e-11,0]},{\"k\":\"Complex\",\"v\":[-1,0]},{\"k\":\"Complex\",\"v\":[0,0]}]},{\"k\":\"Array\",\"v\":[{\"k\":\"C..."
+      }
+    },
+    {
+      "key": "Fraction|rotationMatrix(Unit,Array,string)",
+      "cls": "ok->mathjs-throws-native-returns",
+      "sample": {
+        "args": "unit(90 deg), [0,0,1], \"dense\"",
+        "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[-2.062788257e-11,0]},{\"k\":\"Complex\",\"v\":[-1,0]},{\"k\":\"Complex\",\"v\":[0,0]}]},{\"k\":\"Array\",\"v\":[{..."
+      }
+    },
+    {
+      "key": "Fraction|rotationMatrix(Unit,Matrix)",
+      "cls": "ok->mathjs-throws-native-returns",
+      "sample": {
+        "args": "unit(90 deg), dense([0,0,1])",
+        "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[-2.062788257e-11,0]},{\"k\":\"Complex\",\"v\":[-1,0]},{\"k\":\"Complex\",\"v\":[0,0]}]},{\"k\":\"Array\",\"v\":[{..."
+      }
+    },
+    {
+      "key": "Fraction|rotationMatrix(Unit,Matrix,string)",
+      "cls": "ok->mathjs-throws-native-returns",
+      "sample": {
+        "args": "unit(90 deg), dense([0,0,1]), \"dense\"",
+        "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[-2.062788257e-11,0]},{\"k\":\"Complex\",\"v\":[-1,0]},{\"k\":\"Complex\",\"v\":[0,0]}]},{\"k\":\"Array\",\"v\":[{..."
+      }
+    },
+    {
+      "key": "Fraction|rotationMatrix(Unit,string)",
+      "cls": "ok->mathjs-throws-native-returns",
+      "sample": {
+        "args": "unit(90 deg), \"dense\"",
+        "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[-2.062788257e-11,0]},{\"k\":\"Complex\",\"v\":[-1,0]}]},{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[1,0]},{..."
+      }
+    },
+    {
+      "key": "Fraction|sec(Unit)",
+      "cls": "ok->both-throw",
+      "sample": {
+        "args": "unit(2 m)",
+        "mathjs": "TypeError: Unit in function cot is no angle",
+        "native": "DimensionError: Unit in function sec is no angle"
+      }
+    },
+    {
+      "key": "Fraction|simplify(Node,Array)",
+      "cls": "ok->value-differs",
+      "verdict": "equivalent",
+      "note": "mathjs prints a Fraction constant node as \"2/1\"; native keeps the literal text (form only)",
+      "sample": {
+        "args": "parse(x^2+2x), [\"n+n -> 2*n\"]",
+        "mathjs": "{\"k\":\"Node\",\"v\":\"x^2/1+2/1x\"}",
+        "native": "{\"k\":\"Node\",\"v\":\"x^2+2x\"}"
+      }
+    },
+    {
+      "key": "Fraction|simplify(Node,Array,Map)",
+      "cls": "ok->value-differs",
+      "verdict": "equivalent",
+      "note": "mathjs prints a Fraction constant node as \"2/1\"; native keeps the literal text (form only)",
+      "sample": {
+        "args": "parse(x^2+2x), [\"n+n -> 2*n\"], Map{a:2}",
+        "mathjs": "{\"k\":\"Node\",\"v\":\"x^2/1+2/1x\"}",
+        "native": "{\"k\":\"Node\",\"v\":\"x^2+2x\"}"
+      }
+    },
+    {
+      "key": "Fraction|simplify(Node,Array,Map,Object)",
+      "cls": "ok->value-differs",
+      "verdict": "equivalent",
+      "note": "mathjs prints a Fraction constant node as \"2/1\"; native keeps the literal text (form only)",
+      "sample": {
+        "args": "parse(x^2+2x), [\"n+n -> 2*n\"], Map{a:2}, {a:2}",
+        "mathjs": "{\"k\":\"Node\",\"v\":\"x^2/1+2/1x\"}",
+        "native": "{\"k\":\"Node\",\"v\":\"x^2+2x\"}"
+      }
+    },
+    {
+      "key": "Fraction|simplifyCore(Node)",
+      "cls": "ok->value-differs",
+      "verdict": "equivalent",
+      "note": "mathjs prints a Fraction constant node as \"2/1\"; native keeps the literal text (form only)",
+      "sample": {
+        "args": "parse(x^2+2x)",
+        "mathjs": "{\"k\":\"Node\",\"v\":\"x^2/1+2/1x\"}",
+        "native": "{\"k\":\"Node\",\"v\":\"x^2+2x\"}"
+      }
+    },
+    {
+      "key": "Fraction|simplifyCore(Node,Object)",
+      "cls": "ok->value-differs",
+      "verdict": "equivalent",
+      "note": "mathjs prints a Fraction constant node as \"2/1\"; native keeps the literal text (form only)",
+      "sample": {
+        "args": "parse(x^2+2x), {a:2}",
+        "mathjs": "{\"k\":\"Node\",\"v\":\"x^2/1+2/1x\"}",
+        "native": "{\"k\":\"Node\",\"v\":\"x^2+2x\"}"
+      }
+    },
+    {
+      "key": "Fraction|sin(Unit)",
+      "cls": "ok->both-throw",
+      "sample": {
+        "args": "unit(2 m)",
+        "mathjs": "TypeError: Unit in function cot is no angle",
+        "native": "DimensionError: Unit in function sin is no angle"
+      }
+    },
+    {
+      "key": "Fraction|tan(Unit)",
+      "cls": "ok->both-throw",
+      "sample": {
+        "args": "unit(2 m)",
+        "mathjs": "TypeError: Unit in function cot is no angle",
+        "native": "DimensionError: Unit in function tan is no angle"
+      }
+    },
+    {
+      "key": "Fraction|unaryPlus(boolean)",
+      "cls": "ok->kind-differs",
+      "verdict": "gap",
+      "note": "the result type does not follow config.number: compare(...), re/im and unary plus of a boolean/string give a number where mathjs gives the configured type (BigNumber, Fraction, bigint)",
+      "sample": {
+        "args": "true",
+        "mathjs": "{\"k\":\"Fraction\",\"v\":1}",
+        "native": "{\"k\":\"number\",\"v\":1}"
+      }
+    },
+    {
+      "key": "Fraction|unaryPlus(string)",
+      "cls": "ok->kind-differs",
+      "verdict": "gap",
+      "note": "the result type does not follow config.number: compare(...), re/im and unary plus of a boolean/string give a number where mathjs gives the configured type (BigNumber, Fraction, bigint)",
+      "sample": {
+        "args": "\"2\"",
+        "mathjs": "{\"k\":\"Fraction\",\"v\":2}",
+        "native": "{\"k\":\"number\",\"v\":2}"
+      }
+    },
+    {
+      "key": "Fraction|xor(Unit,Unit)",
+      "cls": "ok->mathjs-throws-native-returns",
+      "sample": {
+        "args": "unit(2 m), unit(2 m)",
+        "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
+        "native": "{\"k\":\"boolean\",\"v\":false}"
+      }
+    },
+    {
+      "key": "bigint|unaryPlus(boolean)",
+      "cls": "ok->kind-differs",
+      "verdict": "gap",
+      "note": "the result type does not follow config.number: compare(...), re/im and unary plus of a boolean/string give a number where mathjs gives the configured type (BigNumber, Fraction, bigint)",
+      "sample": {
+        "args": "true",
+        "mathjs": "{\"k\":\"bigint\",\"v\":\"1\"}",
+        "native": "{\"k\":\"number\",\"v\":1}"
+      }
+    },
+    {
+      "key": "bigint|unaryPlus(string)",
+      "cls": "ok->kind-differs",
+      "verdict": "gap",
+      "note": "the result type does not follow config.number: compare(...), re/im and unary plus of a boolean/string give a number where mathjs gives the configured type (BigNumber, Fraction, bigint)",
+      "sample": {
+        "args": "\"2\"",
+        "mathjs": "{\"k\":\"bigint\",\"v\":\"2\"}",
+        "native": "{\"k\":\"number\",\"v\":2}"
+      }
+    },
+    {
+      "key": "probe|BigNumber|cross([1, 0, 0], [0, 1, 0])",
+      "cls": "kind-differs",
+      "verdict": "other-package",
+      "note": "expression matrix literals are Arrays natively under the default matrix: \"Matrix\" (pass-2 package \"expression features\")",
+      "sample": {
+        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"BigNumber\",\"v\":0},{\"k\":\"BigNumber\",\"v\":0},{\"k\":\"BigNumber\",\"v\":1}]}",
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":0},{\"k\":\"BigNumber\",\"v\":0},{\"k\":\"BigNumber\",\"v\":1}]}"
+      }
+    },
+    {
+      "key": "probe|BigNumber|erf(0.5)",
+      "cls": "mathjs-throws-native-returns",
+      "sample": {
+        "mathjs": "TypeError: Unexpected type of argument in function name (expected: number or Array or Matrix or bigint or string or boolean, actual: BigN...",
+        "native": "{\"k\":\"number\",\"v\":0.5204998778}"
+      }
+    },
+    {
+      "key": "probe|BigNumber|gamma(5.5)",
+      "cls": "mathjs-throws-native-returns",
+      "sample": {
+        "mathjs": "Error: Integer BigNumber expected",
+        "native": "{\"k\":\"BigNumber\",\"v\":52.34277778}"
+      }
+    },
+    {
+      "key": "probe|BigNumber|inv([[1, 2], [3, 4]])",
+      "cls": "kind-differs",
+      "verdict": "other-package",
+      "note": "expression matrix literals are Arrays natively under the default matrix: \"Matrix\" (pass-2 package \"expression features\")",
+      "sample": {
+        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":-2},{\"k\":\"BigNumber\",\"v\":1}]},{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":1.5},{\"k\":\"BigNumber\",\"v\"...",
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":-2},{\"k\":\"BigNumber\",\"v\":1}]},{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":1.5},{\"k\":\"BigNumber\",\"v\":-0.5}..."
+      }
+    },
+    {
+      "key": "probe|BigNumber|lusolve([[2, 0], [0, 2]], [1, 2])",
+      "cls": "kind-differs",
+      "verdict": "other-package",
+      "note": "expression matrix literals are Arrays natively under the default matrix: \"Matrix\" (pass-2 package \"expression features\")",
+      "sample": {
+        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":0.5}]},{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":1}]}]}",
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":0.5}]},{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":1}]}]}"
+      }
+    },
+    {
+      "key": "probe|BigNumber|zeta(3)",
+      "cls": "value-differs",
+      "verdict": "native-better",
+      "note": "zeta(3) = 1.2020569031595942854 (Apery's constant); native exact to 60 digits, mathjs off by 1.7e-8",
+      "sample": {
+        "mathjs": "{\"k\":\"BigNumber\",\"v\":1.20205692}",
+        "native": "{\"k\":\"BigNumber\",\"v\":1.202056903}"
+      }
+    },
+    {
+      "key": "probe|Fraction|inv([[1, 2], [3, 4]])",
+      "cls": "kind-differs",
+      "verdict": "other-package",
+      "note": "expression matrix literals are Arrays natively under the default matrix: \"Matrix\" (pass-2 package \"expression features\")",
+      "sample": {
+        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Fraction\",\"v\":-2},{\"k\":\"Fraction\",\"v\":1}]},{\"k\":\"Array\",\"v\":[{\"k\":\"Fraction\",\"v\":1.5},{\"k\":\"Fraction\",\"v\":-0....",
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Fraction\",\"v\":-2},{\"k\":\"Fraction\",\"v\":1}]},{\"k\":\"Array\",\"v\":[{\"k\":\"Fraction\",\"v\":1.5},{\"k\":\"Fraction\",\"v\":-0.5}]}]}"
+      }
+    },
+    {
+      "key": "probe|Fraction|lusolve([[2, 0], [0, 2]], [1, 2])",
+      "cls": "kind-differs",
+      "verdict": "other-package",
+      "note": "expression matrix literals are Arrays natively under the default matrix: \"Matrix\" (pass-2 package \"expression features\")",
+      "sample": {
+        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Fraction\",\"v\":0.5}]},{\"k\":\"Array\",\"v\":[{\"k\":\"Fraction\",\"v\":1}]}]}",
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Fraction\",\"v\":0.5}]},{\"k\":\"Array\",\"v\":[{\"k\":\"Fraction\",\"v\":1}]}]}"
+      }
+    },
+    {
+      "key": "probe|Fraction|sqrt(4)",
+      "cls": "mathjs-throws-native-returns",
+      "sample": {
+        "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
+        "native": "{\"k\":\"number\",\"v\":2}"
+      }
+    },
+    {
+      "key": "probe|Fraction|zeros(2)",
+      "cls": "mathjs-throws-native-returns",
+      "sample": {
+        "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"BigNumber\",\"v\":0},{\"k\":\"BigNumber\",\"v\":0}]}"
+      }
+    },
+    {
+      "key": "probe|bigint|bitAnd(12, 10)",
+      "cls": "both-throw",
+      "sample": {
+        "mathjs": "TypeError: Cannot convert a BigInt value to a number",
+        "native": "TypeError: Cannot convert a BigInt value to a number"
+      }
+    },
+    {
+      "key": "probe|bigint|combinations(30, 15)",
+      "cls": "kind-differs",
+      "verdict": "other-package",
+      "note": "bigint results of number theory (pass-2 package \"exact result types\")",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":155117520}",
+        "native": "{\"k\":\"bigint\",\"v\":\"155117520\"}"
+      }
+    },
+    {
+      "key": "probe|bigint|gcd(12, 18)",
+      "cls": "kind-differs",
+      "verdict": "other-package",
+      "note": "bigint results of number theory (pass-2 package \"exact result types\")",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":6}",
+        "native": "{\"k\":\"bigint\",\"v\":\"6\"}"
+      }
+    },
+    {
+      "key": "probe|bigint|zeros(2)",
+      "cls": "kind-differs",
+      "verdict": "needs-review",
+      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
+      "sample": {
+        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":0}]}",
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"BigNumber\",\"v\":0},{\"k\":\"BigNumber\",\"v\":0}]}"
+      }
+    }
+  ]
+}

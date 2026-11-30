@@ -1,0 +1,1332 @@
+{
+  "description": "Native parity pass 2: behaviour of the mathjs classes (Complex, Fraction, BigNumber by decimal.js capability, Unit incl. every unit and prefix, DenseMatrix, SparseMatrix, Range, Index, ResultSet, Help, Chain, AST nodes). functions/tests/native-parity/class-behaviour.test.ts.",
+  "mathjsVersion": "15.3.0",
+  "counts": {
+    "both-throw": 1,
+    "native-missing": 117,
+    "native-throws-other": 1,
+    "ok": 3481,
+    "value-differs": 23
+  },
+  "entries": [
+    {
+      "key": "BigNumber.prototype.clamp(bn(0),bn(0.5))",
+      "cls": "native-missing",
+      "verdict": "gap",
+      "note": "clamp of BigNumbers: the function clamp takes numbers only",
+      "sample": {
+        "mathjs": "{\"k\":\"BigNumber\",\"v\":0.5}",
+        "native": "TypeError: clamp: expects number data, got a BigNumber"
+      }
+    },
+    {
+      "key": "BigNumber.prototype.clampedTo(bn(0),bn(0.5))",
+      "cls": "native-missing",
+      "verdict": "gap",
+      "note": "clamp of BigNumbers: the function clamp takes numbers only",
+      "sample": {
+        "mathjs": "{\"k\":\"BigNumber\",\"v\":0.5}",
+        "native": "TypeError: clamp: expects number data, got a BigNumber"
+      }
+    },
+    {
+      "key": "BigNumber.prototype.decimalPlaces()",
+      "cls": "native-missing",
+      "verdict": "gap",
+      "note": "number of decimal places / significant digits of a BigNumber: no native member or function",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":2}",
+        "native": "TypeError: BigNumber has no method decimalPlaces"
+      }
+    },
+    {
+      "key": "BigNumber.prototype.divToInt(bn(0.3))",
+      "cls": "native-missing",
+      "verdict": "equivalent-route",
+      "note": "fix(divide(a, b)); no single member",
+      "sample": {
+        "mathjs": "{\"k\":\"BigNumber\",\"v\":2}",
+        "native": "TypeError: BigNumber has no method divToInt"
+      }
+    },
+    {
+      "key": "BigNumber.prototype.dividedToIntegerBy(bn(0.3))",
+      "cls": "native-missing",
+      "verdict": "equivalent-route",
+      "note": "fix(divide(a, b)); no single member",
+      "sample": {
+        "mathjs": "{\"k\":\"BigNumber\",\"v\":2}",
+        "native": "TypeError: BigNumber has no method dividedToIntegerBy"
+      }
+    },
+    {
+      "key": "BigNumber.prototype.dp()",
+      "cls": "native-missing",
+      "verdict": "gap",
+      "note": "number of decimal places / significant digits of a BigNumber: no native member or function",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":2}",
+        "native": "TypeError: BigNumber has no method dp"
+      }
+    },
+    {
+      "key": "BigNumber.prototype.precision()",
+      "cls": "native-missing",
+      "verdict": "gap",
+      "note": "number of decimal places / significant digits of a BigNumber: no native member or function",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":2}",
+        "native": "TypeError: BigNumber has no method precision"
+      }
+    },
+    {
+      "key": "BigNumber.prototype.sd()",
+      "cls": "native-missing",
+      "verdict": "gap",
+      "note": "number of decimal places / significant digits of a BigNumber: no native member or function",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":2}",
+        "native": "TypeError: BigNumber has no method sd"
+      }
+    },
+    {
+      "key": "BigNumber.prototype.toBinary(8)",
+      "cls": "value-differs",
+      "verdict": "gap",
+      "note": "toBinary/toHex/toOctal(significantDigits): decimal.js rounds to sd digits in binary exponent notation (-0b1.100011p+3); native ignores the argument",
+      "sample": {
+        "mathjs": "{\"k\":\"string\",\"v\":\"-0b1.100011p+3\"}",
+        "native": "{\"k\":\"string\",\"v\":\"-0b1100.010110000111111001101001100100100110101011010001001011110011\"}"
+      }
+    },
+    {
+      "key": "BigNumber.prototype.toFraction()",
+      "cls": "value-differs",
+      "verdict": "equivalent",
+      "note": "fraction(x) gives the exact Fraction 3/4; decimal.js returns [3, 4] as BigNumbers",
+      "sample": {
+        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":3},{\"k\":\"BigNumber\",\"v\":4}]}",
+        "native": "{\"k\":\"Fraction\",\"v\":0.75}"
+      }
+    },
+    {
+      "key": "BigNumber.prototype.toFraction(100)",
+      "cls": "value-differs",
+      "verdict": "gap",
+      "note": "best rational approximation with a maximum denominator (decimal.js toFraction(maxD): -1000/81); native fraction(x) is exact only",
+      "sample": {
+        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":-1000},{\"k\":\"BigNumber\",\"v\":81}]}",
+        "native": "{\"k\":\"Fraction\",\"v\":-0.123456789}"
+      }
+    },
+    {
+      "key": "BigNumber.prototype.toHex(4)",
+      "cls": "value-differs",
+      "verdict": "gap",
+      "note": "as toBinary(8)",
+      "sample": {
+        "mathjs": "{\"k\":\"string\",\"v\":\"-0x1.8b1p+3\"}",
+        "native": "{\"k\":\"string\",\"v\":\"-0xc.587e69926ad12f321cb2be2dcd98a4a713d59fda257ae3cbecd2fc91b676493\"}"
+      }
+    },
+    {
+      "key": "BigNumber.prototype.toNearest(bn(0.3))",
+      "cls": "native-missing",
+      "verdict": "gap",
+      "note": "round to the nearest multiple of a step: no native member or function",
+      "sample": {
+        "mathjs": "{\"k\":\"BigNumber\",\"v\":0.9}",
+        "native": "TypeError: BigNumber has no method toNearest"
+      }
+    },
+    {
+      "key": "BigNumber.prototype.toOctal(3)",
+      "cls": "value-differs",
+      "verdict": "gap",
+      "note": "as toBinary(8)",
+      "sample": {
+        "mathjs": "{\"k\":\"string\",\"v\":\"-0o1.43p+3\"}",
+        "native": "{\"k\":\"string\",\"v\":\"-0o14.26077151444653211363103454537055633142445161172547755045365617\"}"
+      }
+    },
+    {
+      "key": "BigNumber.prototype.valueOf()",
+      "cls": "value-differs",
+      "verdict": "by-design",
+      "note": "core decimal (#1824): valueOf is the number; decimal.js returns the string",
+      "sample": {
+        "mathjs": "{\"k\":\"string\",\"v\":\"0.75\"}",
+        "native": "{\"k\":\"number\",\"v\":0.75}"
+      }
+    },
+    {
+      "key": "Chain.evaluate-then",
+      "cls": "native-missing",
+      "verdict": "other-package",
+      "note": "chain methods (pass-2 package \"expression features\"; pass 1 listed evaluate among the 17)",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":5}",
+        "native": "TypeError: Chain has no method evaluate"
+      }
+    },
+    {
+      "key": "Complex.prototype.valueOf()",
+      "cls": "value-differs",
+      "verdict": "needs-review",
+      "note": "native valueOf() is |z| (so z1 < z2 compares magnitudes); mathjs returns the string form",
+      "sample": {
+        "mathjs": "{\"k\":\"string\",\"v\":\"0.5 + 0.25i\"}",
+        "native": "{\"k\":\"number\",\"v\":0.5590169944}"
+      }
+    },
+    {
+      "key": "Complex.static.E",
+      "cls": "native-missing",
+      "verdict": "gap",
+      "note": "Complex constants ZERO ONE I PI E EPSILON INFINITY NAN (pass 1 work package 9)",
+      "sample": {
+        "mathjs": "{\"k\":\"Complex\",\"v\":[2.718281828,0]}",
+        "native": "TypeError: Complex.E is not defined"
+      }
+    },
+    {
+      "key": "Complex.static.EPSILON",
+      "cls": "native-missing",
+      "verdict": "gap",
+      "note": "Complex constants ZERO ONE I PI E EPSILON INFINITY NAN (pass 1 work package 9)",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":1e-15}",
+        "native": "TypeError: Complex.EPSILON is not defined"
+      }
+    },
+    {
+      "key": "Complex.static.I",
+      "cls": "native-missing",
+      "verdict": "gap",
+      "note": "Complex constants ZERO ONE I PI E EPSILON INFINITY NAN (pass 1 work package 9)",
+      "sample": {
+        "mathjs": "{\"k\":\"Complex\",\"v\":[0,1]}",
+        "native": "TypeError: Complex.I is not defined"
+      }
+    },
+    {
+      "key": "Complex.static.INFINITY",
+      "cls": "native-missing",
+      "verdict": "gap",
+      "note": "Complex constants ZERO ONE I PI E EPSILON INFINITY NAN (pass 1 work package 9)",
+      "sample": {
+        "mathjs": "{\"k\":\"Complex\",\"v\":[\"Infinity\",\"Infinity\"]}",
+        "native": "TypeError: Complex.INFINITY is not defined"
+      }
+    },
+    {
+      "key": "Complex.static.NAN",
+      "cls": "native-missing",
+      "verdict": "gap",
+      "note": "Complex constants ZERO ONE I PI E EPSILON INFINITY NAN (pass 1 work package 9)",
+      "sample": {
+        "mathjs": "{\"k\":\"Complex\",\"v\":[\"NaN\",\"NaN\"]}",
+        "native": "TypeError: Complex.NAN is not defined"
+      }
+    },
+    {
+      "key": "Complex.static.ONE",
+      "cls": "native-missing",
+      "verdict": "gap",
+      "note": "Complex constants ZERO ONE I PI E EPSILON INFINITY NAN (pass 1 work package 9)",
+      "sample": {
+        "mathjs": "{\"k\":\"Complex\",\"v\":[1,0]}",
+        "native": "TypeError: Complex.ONE is not defined"
+      }
+    },
+    {
+      "key": "Complex.static.PI",
+      "cls": "native-missing",
+      "verdict": "gap",
+      "note": "Complex constants ZERO ONE I PI E EPSILON INFINITY NAN (pass 1 work package 9)",
+      "sample": {
+        "mathjs": "{\"k\":\"Complex\",\"v\":[3.141592654,0]}",
+        "native": "TypeError: Complex.PI is not defined"
+      }
+    },
+    {
+      "key": "Complex.static.ZERO",
+      "cls": "native-missing",
+      "verdict": "gap",
+      "note": "Complex constants ZERO ONE I PI E EPSILON INFINITY NAN (pass 1 work package 9)",
+      "sample": {
+        "mathjs": "{\"k\":\"Complex\",\"v\":[0,0]}",
+        "native": "TypeError: Complex.ZERO is not defined"
+      }
+    },
+    {
+      "key": "DenseMatrix.prototype.rows()",
+      "cls": "value-differs",
+      "verdict": "gap",
+      "note": "mathjs rows() returns the rows as matrices; native rows() is the row count (row(M, i) gives one row)",
+      "sample": {
+        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":2}]}]},{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"num...",
+        "native": "{\"k\":\"number\",\"v\":2}"
+      }
+    },
+    {
+      "key": "DenseMatrix.prototype.toJSON()",
+      "cls": "value-differs",
+      "verdict": "equivalent",
+      "note": "native omits an undefined datatype field",
+      "sample": {
+        "mathjs": "{\"k\":\"Object\",\"v\":[[\"$type\",{\"k\":\"string\",\"v\":\"DenseMatrix\"}],[\"data\",{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":2}]},{\"k\":\"A...",
+        "native": "{\"k\":\"Object\",\"v\":[[\"$type\",{\"k\":\"string\",\"v\":\"DenseMatrix\"}],[\"data\",{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":2}]},{\"k\":\"A..."
+      }
+    },
+    {
+      "key": "DenseMatrix.static.diagonal([2,2],[1,2])",
+      "cls": "value-differs",
+      "verdict": "native-wrong",
+      "note": "the exported DenseMatrix/SparseMatrix class is not the class of matrix() results: its static diagonal / fromJSON return an instance whose isMatrix is not true",
+      "sample": {
+        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":0}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":2}]}]}",
+        "native": "{\"k\":\"instance:DenseMatrix\"}"
+      }
+    },
+    {
+      "key": "DenseMatrix.static.diagonal([2,3],1,1)",
+      "cls": "value-differs",
+      "verdict": "native-wrong",
+      "note": "the exported DenseMatrix/SparseMatrix class is not the class of matrix() results: its static diagonal / fromJSON return an instance whose isMatrix is not true",
+      "sample": {
+        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":0}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0},{\"k\":\"numbe...",
+        "native": "{\"k\":\"instance:DenseMatrix\"}"
+      }
+    },
+    {
+      "key": "DenseMatrix.static.fromJSON",
+      "cls": "value-differs",
+      "verdict": "native-wrong",
+      "note": "the exported DenseMatrix/SparseMatrix class is not the class of matrix() results: its static diagonal / fromJSON return an instance whose isMatrix is not true",
+      "sample": {
+        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":2}]}]}",
+        "native": "{\"k\":\"instance:DenseMatrix\"}"
+      }
+    },
+    {
+      "key": "Fraction.prototype.gcd(fraction(1,6))",
+      "cls": "value-differs",
+      "verdict": "native-wrong",
+      "note": "Fraction.prototype.gcd is a stub that returns 1n; gcd(3/4, 1/6) = gcd(3, 1) / lcm(4, 6) = 1/12 (the function gcd(a, b) gives 1/12)",
+      "sample": {
+        "mathjs": "{\"k\":\"Fraction\",\"v\":0.08333333333}",
+        "native": "{\"k\":\"bigint\",\"v\":\"1\"}"
+      }
+    },
+    {
+      "key": "Fraction.prototype.pow(fraction(1,2))",
+      "cls": "native-throws-other",
+      "verdict": "gap",
+      "note": "(9/4)^(1/2) = 3/2 exactly; the method throws a RangeError, the function pow(fraction(9, 4), fraction(1, 2)) returns 3/2",
+      "sample": {
+        "mathjs": "{\"k\":\"Fraction\",\"v\":1.5}",
+        "native": "RangeError: The number 0.5 cannot be converted to a BigInt because it is not an integer"
+      }
+    },
+    {
+      "key": "Fraction.prototype.simplify(0.01)",
+      "cls": "value-differs",
+      "verdict": "native-wrong",
+      "note": "Fraction.prototype.simplify is a stub that returns this; fraction.js simplify(eps) gives the simplest fraction within eps: 0.3333 -> 1/3",
+      "sample": {
+        "mathjs": "{\"k\":\"Fraction\",\"v\":0.3333333333}",
+        "native": "{\"k\":\"Fraction\",\"v\":0.3333}"
+      }
+    },
+    {
+      "key": "Fraction.prototype.toJSON()",
+      "cls": "value-differs",
+      "verdict": "equivalent",
+      "note": "n and d as numbers natively, strings in mathjs; both revive",
+      "sample": {
+        "mathjs": "{\"k\":\"Object\",\"v\":[[\"$type\",{\"k\":\"string\",\"v\":\"Fraction\"}],[\"d\",{\"k\":\"string\",\"v\":\"4\"}],[\"n\",{\"k\":\"string\",\"v\":\"3\"}]]}",
+        "native": "{\"k\":\"Object\",\"v\":[[\"$type\",{\"k\":\"string\",\"v\":\"Fraction\"}],[\"d\",{\"k\":\"number\",\"v\":4}],[\"n\",{\"k\":\"number\",\"v\":3}]]}"
+      }
+    },
+    {
+      "key": "SparseMatrix.prototype.toJSON()",
+      "cls": "value-differs",
+      "verdict": "equivalent",
+      "note": "native omits an undefined datatype field",
+      "sample": {
+        "mathjs": "{\"k\":\"Object\",\"v\":[[\"$type\",{\"k\":\"string\",\"v\":\"SparseMatrix\"}],[\"datatype\",{\"k\":\"undefined\"}],[\"index\",{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"...",
+        "native": "{\"k\":\"Object\",\"v\":[[\"$type\",{\"k\":\"string\",\"v\":\"SparseMatrix\"}],[\"index\",{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":1}]}],[\"ptr\",{\"k\":\"Array\",\"v..."
+      }
+    },
+    {
+      "key": "SparseMatrix.static.diagonal([2,2],[1,2])",
+      "cls": "value-differs",
+      "verdict": "native-wrong",
+      "note": "the exported DenseMatrix/SparseMatrix class is not the class of matrix() results: its static diagonal / fromJSON return an instance whose isMatrix is not true",
+      "sample": {
+        "mathjs": "{\"k\":\"SparseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":0}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":2}]}]}",
+        "native": "{\"k\":\"instance:SparseMatrix\"}"
+      }
+    },
+    {
+      "key": "SparseMatrix.static.diagonal([2,3],1,1)",
+      "cls": "value-differs",
+      "verdict": "native-wrong",
+      "note": "the exported DenseMatrix/SparseMatrix class is not the class of matrix() results: its static diagonal / fromJSON return an instance whose isMatrix is not true",
+      "sample": {
+        "mathjs": "{\"k\":\"SparseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":0}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0},{\"k\":\"numb...",
+        "native": "{\"k\":\"instance:SparseMatrix\"}"
+      }
+    },
+    {
+      "key": "SparseMatrix.static.fromJSON",
+      "cls": "value-differs",
+      "verdict": "native-wrong",
+      "note": "the exported DenseMatrix/SparseMatrix class is not the class of matrix() results: its static diagonal / fromJSON return an instance whose isMatrix is not true",
+      "sample": {
+        "mathjs": "{\"k\":\"SparseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":2}]}]}",
+        "native": "{\"k\":\"instance:SparseMatrix\"}"
+      }
+    },
+    {
+      "key": "Unit.prototype.hasBase(\"VELOCITY\")",
+      "cls": "value-differs",
+      "verdict": "native-better",
+      "note": "m/s has the dimensions of VELOCITY (LENGTH TIME^-1, mathjs BASE_UNITS.VELOCITY); mathjs returns false",
+      "sample": {
+        "mathjs": "{\"k\":\"boolean\",\"v\":false}",
+        "native": "{\"k\":\"boolean\",\"v\":true}"
+      }
+    },
+    {
+      "key": "Unit.prototype.simplify()",
+      "cls": "value-differs",
+      "verdict": "native-wrong",
+      "note": "2 N * 3 m prints as \"37.449 EeV\" natively (the same energy in exa-electronvolts); mathjs and SI give 6 J",
+      "sample": {
+        "mathjs": "{\"k\":\"Unit\",\"v\":[{\"k\":\"number\",\"v\":6},\"J\"]}",
+        "native": "{\"k\":\"Unit\",\"v\":[{\"k\":\"number\",\"v\":6},\"GeV\"]}"
+      }
+    },
+    {
+      "key": "Unit.prototype.toBest(0.000000123 A)",
+      "cls": "value-differs",
+      "verdict": "by-design",
+      "note": "native toBest default offset 0 (see the docs-examples verdict)",
+      "sample": {
+        "mathjs": "{\"k\":\"Unit\",\"v\":[{\"k\":\"number\",\"v\":1.23e-7},\"nA\"]}",
+        "native": "{\"k\":\"Unit\",\"v\":[{\"k\":\"number\",\"v\":1.23e-7},\"uA\"]}"
+      }
+    },
+    {
+      "key": "unit.fn.nthRoot(16 m^4, 4)",
+      "cls": "both-throw",
+      "sample": {
+        "mathjs": "TypeError: Unexpected type of argument in function nthRoot (expected: number or Complex or BigNumber or Array or DenseMatrix or SparseMat...",
+        "native": "TypeError: Unexpected type of argument in function nthRoot (expected: number or Array or BigNumber or Matrix or Complex or DenseMatrix or..."
+      }
+    },
+    {
+      "key": "unit.parse|VAR",
+      "cls": "native-missing",
+      "verdict": "native-wrong",
+      "sample": {
+        "native": "Unexpected type of argument in function multiplyScalar (expected: number or bigint or Complex or Fraction or BigNumber o"
+      },
+      "note": "unit(\"1.5 VAR\") throws in multiplyScalar natively: the reactive volt-ampere (value i VA in mathjs) cannot be constructed"
+    },
+    {
+      "key": "unit.parse|ton",
+      "cls": "native-missing",
+      "verdict": "by-design",
+      "sample": {
+        "native": "Unit \"ton\" is ambiguous: longton or shortton or t. Use shortton (US, 2000 lb), longton (UK, 2240 lb), or t / tonne (1000"
+      },
+      "note": "native refuses the ambiguous \"ton\" and asks for shortton / longton / t (a deliberate native choice)"
+    },
+    {
+      "key": "unit.parse|tons",
+      "cls": "native-missing",
+      "verdict": "by-design",
+      "sample": {
+        "native": "Unit \"tons\" is ambiguous: longton or shortton or t. Use shortton (US, 2000 lb), longton (UK, 2240 lb), or t / tonne (100"
+      },
+      "note": "as ton"
+    },
+    {
+      "key": "unit.prefix|EAh",
+      "cls": "native-missing",
+      "verdict": "gap",
+      "sample": {
+        "native": "Unit \"EAh\" not found."
+      },
+      "note": "native parses \"Ah\" as the compound \"A h\", so prefixed ampere-hours (mAh, kAh, ...) are not found; mathjs defines Ah as a unit with prefixes"
+    },
+    {
+      "key": "unit.prefix|EVAR",
+      "cls": "native-missing",
+      "verdict": "native-wrong",
+      "sample": {
+        "native": "Unexpected type of argument in function multiplyScalar (expected: number or bigint or Complex or Fraction or BigNumber o"
+      },
+      "note": "as unit.parse|VAR"
+    },
+    {
+      "key": "unit.prefix|Eton",
+      "cls": "native-missing",
+      "verdict": "by-design",
+      "sample": {
+        "native": "Unit \"Eton\" not found."
+      },
+      "note": "as unit.parse|ton"
+    },
+    {
+      "key": "unit.prefix|Etons",
+      "cls": "native-missing",
+      "verdict": "by-design",
+      "sample": {
+        "native": "Unit \"Etons\" not found."
+      },
+      "note": "as unit.parse|ton"
+    },
+    {
+      "key": "unit.prefix|GAh",
+      "cls": "native-missing",
+      "verdict": "gap",
+      "sample": {
+        "native": "Unit \"GAh\" not found."
+      },
+      "note": "native parses \"Ah\" as the compound \"A h\", so prefixed ampere-hours (mAh, kAh, ...) are not found; mathjs defines Ah as a unit with prefixes"
+    },
+    {
+      "key": "unit.prefix|GVAR",
+      "cls": "native-missing",
+      "verdict": "native-wrong",
+      "sample": {
+        "native": "Unexpected type of argument in function multiplyScalar (expected: number or bigint or Complex or Fraction or BigNumber o"
+      },
+      "note": "as unit.parse|VAR"
+    },
+    {
+      "key": "unit.prefix|Gton",
+      "cls": "native-missing",
+      "verdict": "by-design",
+      "sample": {
+        "native": "Unit \"Gton\" not found."
+      },
+      "note": "as unit.parse|ton"
+    },
+    {
+      "key": "unit.prefix|Gtons",
+      "cls": "native-missing",
+      "verdict": "by-design",
+      "sample": {
+        "native": "Unit \"Gtons\" not found."
+      },
+      "note": "as unit.parse|ton"
+    },
+    {
+      "key": "unit.prefix|MAh",
+      "cls": "native-missing",
+      "verdict": "gap",
+      "sample": {
+        "native": "Unit \"MAh\" not found."
+      },
+      "note": "native parses \"Ah\" as the compound \"A h\", so prefixed ampere-hours (mAh, kAh, ...) are not found; mathjs defines Ah as a unit with prefixes"
+    },
+    {
+      "key": "unit.prefix|MVAR",
+      "cls": "native-missing",
+      "verdict": "native-wrong",
+      "sample": {
+        "native": "Unexpected type of argument in function multiplyScalar (expected: number or bigint or Complex or Fraction or BigNumber o"
+      },
+      "note": "as unit.parse|VAR"
+    },
+    {
+      "key": "unit.prefix|Mton",
+      "cls": "native-missing",
+      "verdict": "by-design",
+      "sample": {
+        "native": "Unit \"Mton\" not found."
+      },
+      "note": "as unit.parse|ton"
+    },
+    {
+      "key": "unit.prefix|Mtons",
+      "cls": "native-missing",
+      "verdict": "by-design",
+      "sample": {
+        "native": "Unit \"Mtons\" not found."
+      },
+      "note": "as unit.parse|ton"
+    },
+    {
+      "key": "unit.prefix|PAh",
+      "cls": "native-missing",
+      "verdict": "gap",
+      "sample": {
+        "native": "Unit \"PAh\" not found."
+      },
+      "note": "native parses \"Ah\" as the compound \"A h\", so prefixed ampere-hours (mAh, kAh, ...) are not found; mathjs defines Ah as a unit with prefixes"
+    },
+    {
+      "key": "unit.prefix|PVAR",
+      "cls": "native-missing",
+      "verdict": "native-wrong",
+      "sample": {
+        "native": "Unexpected type of argument in function multiplyScalar (expected: number or bigint or Complex or Fraction or BigNumber o"
+      },
+      "note": "as unit.parse|VAR"
+    },
+    {
+      "key": "unit.prefix|Pton",
+      "cls": "native-missing",
+      "verdict": "by-design",
+      "sample": {
+        "native": "Unit \"Pton\" not found."
+      },
+      "note": "as unit.parse|ton"
+    },
+    {
+      "key": "unit.prefix|Ptons",
+      "cls": "native-missing",
+      "verdict": "by-design",
+      "sample": {
+        "native": "Unit \"Ptons\" not found."
+      },
+      "note": "as unit.parse|ton"
+    },
+    {
+      "key": "unit.prefix|QAh",
+      "cls": "native-missing",
+      "verdict": "gap",
+      "sample": {
+        "native": "Unit \"QAh\" not found."
+      },
+      "note": "native parses \"Ah\" as the compound \"A h\", so prefixed ampere-hours (mAh, kAh, ...) are not found; mathjs defines Ah as a unit with prefixes"
+    },
+    {
+      "key": "unit.prefix|QVAR",
+      "cls": "native-missing",
+      "verdict": "native-wrong",
+      "sample": {
+        "native": "Unexpected type of argument in function multiplyScalar (expected: number or bigint or Complex or Fraction or BigNumber o"
+      },
+      "note": "as unit.parse|VAR"
+    },
+    {
+      "key": "unit.prefix|Qton",
+      "cls": "native-missing",
+      "verdict": "by-design",
+      "sample": {
+        "native": "Unit \"Qton\" not found."
+      },
+      "note": "as unit.parse|ton"
+    },
+    {
+      "key": "unit.prefix|Qtons",
+      "cls": "native-missing",
+      "verdict": "by-design",
+      "sample": {
+        "native": "Unit \"Qtons\" not found."
+      },
+      "note": "as unit.parse|ton"
+    },
+    {
+      "key": "unit.prefix|RAh",
+      "cls": "native-missing",
+      "verdict": "gap",
+      "sample": {
+        "native": "Unit \"RAh\" not found."
+      },
+      "note": "native parses \"Ah\" as the compound \"A h\", so prefixed ampere-hours (mAh, kAh, ...) are not found; mathjs defines Ah as a unit with prefixes"
+    },
+    {
+      "key": "unit.prefix|RVAR",
+      "cls": "native-missing",
+      "verdict": "native-wrong",
+      "sample": {
+        "native": "Unexpected type of argument in function multiplyScalar (expected: number or bigint or Complex or Fraction or BigNumber o"
+      },
+      "note": "as unit.parse|VAR"
+    },
+    {
+      "key": "unit.prefix|Rton",
+      "cls": "native-missing",
+      "verdict": "by-design",
+      "sample": {
+        "native": "Unit \"Rton\" not found."
+      },
+      "note": "as unit.parse|ton"
+    },
+    {
+      "key": "unit.prefix|Rtons",
+      "cls": "native-missing",
+      "verdict": "by-design",
+      "sample": {
+        "native": "Unit \"Rtons\" not found."
+      },
+      "note": "as unit.parse|ton"
+    },
+    {
+      "key": "unit.prefix|TAh",
+      "cls": "native-missing",
+      "verdict": "gap",
+      "sample": {
+        "native": "Unit \"TAh\" not found."
+      },
+      "note": "native parses \"Ah\" as the compound \"A h\", so prefixed ampere-hours (mAh, kAh, ...) are not found; mathjs defines Ah as a unit with prefixes"
+    },
+    {
+      "key": "unit.prefix|TVAR",
+      "cls": "native-missing",
+      "verdict": "native-wrong",
+      "sample": {
+        "native": "Unexpected type of argument in function multiplyScalar (expected: number or bigint or Complex or Fraction or BigNumber o"
+      },
+      "note": "as unit.parse|VAR"
+    },
+    {
+      "key": "unit.prefix|Tton",
+      "cls": "native-missing",
+      "verdict": "by-design",
+      "sample": {
+        "native": "Unit \"Tton\" not found."
+      },
+      "note": "as unit.parse|ton"
+    },
+    {
+      "key": "unit.prefix|Ttons",
+      "cls": "native-missing",
+      "verdict": "by-design",
+      "sample": {
+        "native": "Unit \"Ttons\" not found."
+      },
+      "note": "as unit.parse|ton"
+    },
+    {
+      "key": "unit.prefix|YAh",
+      "cls": "native-missing",
+      "verdict": "gap",
+      "sample": {
+        "native": "Unit \"YAh\" not found."
+      },
+      "note": "native parses \"Ah\" as the compound \"A h\", so prefixed ampere-hours (mAh, kAh, ...) are not found; mathjs defines Ah as a unit with prefixes"
+    },
+    {
+      "key": "unit.prefix|YVAR",
+      "cls": "native-missing",
+      "verdict": "native-wrong",
+      "sample": {
+        "native": "Unexpected type of argument in function multiplyScalar (expected: number or bigint or Complex or Fraction or BigNumber o"
+      },
+      "note": "as unit.parse|VAR"
+    },
+    {
+      "key": "unit.prefix|Yton",
+      "cls": "native-missing",
+      "verdict": "by-design",
+      "sample": {
+        "native": "Unit \"Yton\" not found."
+      },
+      "note": "as unit.parse|ton"
+    },
+    {
+      "key": "unit.prefix|Ytons",
+      "cls": "native-missing",
+      "verdict": "by-design",
+      "sample": {
+        "native": "Unit \"Ytons\" not found."
+      },
+      "note": "as unit.parse|ton"
+    },
+    {
+      "key": "unit.prefix|ZAh",
+      "cls": "native-missing",
+      "verdict": "gap",
+      "sample": {
+        "native": "Unit \"ZAh\" not found."
+      },
+      "note": "native parses \"Ah\" as the compound \"A h\", so prefixed ampere-hours (mAh, kAh, ...) are not found; mathjs defines Ah as a unit with prefixes"
+    },
+    {
+      "key": "unit.prefix|ZVAR",
+      "cls": "native-missing",
+      "verdict": "native-wrong",
+      "sample": {
+        "native": "Unexpected type of argument in function multiplyScalar (expected: number or bigint or Complex or Fraction or BigNumber o"
+      },
+      "note": "as unit.parse|VAR"
+    },
+    {
+      "key": "unit.prefix|Zton",
+      "cls": "native-missing",
+      "verdict": "by-design",
+      "sample": {
+        "native": "Unit \"Zton\" not found."
+      },
+      "note": "as unit.parse|ton"
+    },
+    {
+      "key": "unit.prefix|Ztons",
+      "cls": "native-missing",
+      "verdict": "by-design",
+      "sample": {
+        "native": "Unit \"Ztons\" not found."
+      },
+      "note": "as unit.parse|ton"
+    },
+    {
+      "key": "unit.prefix|aAh",
+      "cls": "native-missing",
+      "verdict": "gap",
+      "sample": {
+        "native": "Unit \"aAh\" not found."
+      },
+      "note": "native parses \"Ah\" as the compound \"A h\", so prefixed ampere-hours (mAh, kAh, ...) are not found; mathjs defines Ah as a unit with prefixes"
+    },
+    {
+      "key": "unit.prefix|aVAR",
+      "cls": "native-missing",
+      "verdict": "native-wrong",
+      "sample": {
+        "native": "Unexpected type of argument in function multiplyScalar (expected: number or bigint or Complex or Fraction or BigNumber o"
+      },
+      "note": "as unit.parse|VAR"
+    },
+    {
+      "key": "unit.prefix|aton",
+      "cls": "native-missing",
+      "verdict": "by-design",
+      "sample": {
+        "native": "Unit \"aton\" not found."
+      },
+      "note": "as unit.parse|ton"
+    },
+    {
+      "key": "unit.prefix|atons",
+      "cls": "native-missing",
+      "verdict": "by-design",
+      "sample": {
+        "native": "Unit \"atons\" not found."
+      },
+      "note": "as unit.parse|ton"
+    },
+    {
+      "key": "unit.prefix|cAh",
+      "cls": "native-missing",
+      "verdict": "gap",
+      "sample": {
+        "native": "Unit \"cAh\" not found."
+      },
+      "note": "native parses \"Ah\" as the compound \"A h\", so prefixed ampere-hours (mAh, kAh, ...) are not found; mathjs defines Ah as a unit with prefixes"
+    },
+    {
+      "key": "unit.prefix|cVAR",
+      "cls": "native-missing",
+      "verdict": "native-wrong",
+      "sample": {
+        "native": "Unexpected type of argument in function multiplyScalar (expected: number or bigint or Complex or Fraction or BigNumber o"
+      },
+      "note": "as unit.parse|VAR"
+    },
+    {
+      "key": "unit.prefix|cton",
+      "cls": "native-missing",
+      "verdict": "by-design",
+      "sample": {
+        "native": "Unit \"cton\" not found."
+      },
+      "note": "as unit.parse|ton"
+    },
+    {
+      "key": "unit.prefix|ctons",
+      "cls": "native-missing",
+      "verdict": "by-design",
+      "sample": {
+        "native": "Unit \"ctons\" not found."
+      },
+      "note": "as unit.parse|ton"
+    },
+    {
+      "key": "unit.prefix|dAh",
+      "cls": "native-missing",
+      "verdict": "gap",
+      "sample": {
+        "native": "Unit \"dAh\" not found."
+      },
+      "note": "native parses \"Ah\" as the compound \"A h\", so prefixed ampere-hours (mAh, kAh, ...) are not found; mathjs defines Ah as a unit with prefixes"
+    },
+    {
+      "key": "unit.prefix|dVAR",
+      "cls": "native-missing",
+      "verdict": "native-wrong",
+      "sample": {
+        "native": "Unexpected type of argument in function multiplyScalar (expected: number or bigint or Complex or Fraction or BigNumber o"
+      },
+      "note": "as unit.parse|VAR"
+    },
+    {
+      "key": "unit.prefix|daAh",
+      "cls": "native-missing",
+      "verdict": "gap",
+      "sample": {
+        "native": "Unit \"daAh\" not found."
+      },
+      "note": "native parses \"Ah\" as the compound \"A h\", so prefixed ampere-hours (mAh, kAh, ...) are not found; mathjs defines Ah as a unit with prefixes"
+    },
+    {
+      "key": "unit.prefix|daVAR",
+      "cls": "native-missing",
+      "verdict": "native-wrong",
+      "sample": {
+        "native": "Unexpected type of argument in function multiplyScalar (expected: number or bigint or Complex or Fraction or BigNumber o"
+      },
+      "note": "as unit.parse|VAR"
+    },
+    {
+      "key": "unit.prefix|daton",
+      "cls": "native-missing",
+      "verdict": "by-design",
+      "sample": {
+        "native": "Unit \"daton\" not found."
+      },
+      "note": "as unit.parse|ton"
+    },
+    {
+      "key": "unit.prefix|datons",
+      "cls": "native-missing",
+      "verdict": "by-design",
+      "sample": {
+        "native": "Unit \"datons\" not found."
+      },
+      "note": "as unit.parse|ton"
+    },
+    {
+      "key": "unit.prefix|dton",
+      "cls": "native-missing",
+      "verdict": "by-design",
+      "sample": {
+        "native": "Unit \"dton\" not found."
+      },
+      "note": "as unit.parse|ton"
+    },
+    {
+      "key": "unit.prefix|dtons",
+      "cls": "native-missing",
+      "verdict": "by-design",
+      "sample": {
+        "native": "Unit \"dtons\" not found."
+      },
+      "note": "as unit.parse|ton"
+    },
+    {
+      "key": "unit.prefix|fAh",
+      "cls": "native-missing",
+      "verdict": "gap",
+      "sample": {
+        "native": "Unit \"fAh\" not found."
+      },
+      "note": "native parses \"Ah\" as the compound \"A h\", so prefixed ampere-hours (mAh, kAh, ...) are not found; mathjs defines Ah as a unit with prefixes"
+    },
+    {
+      "key": "unit.prefix|fVAR",
+      "cls": "native-missing",
+      "verdict": "native-wrong",
+      "sample": {
+        "native": "Unexpected type of argument in function multiplyScalar (expected: number or bigint or Complex or Fraction or BigNumber o"
+      },
+      "note": "as unit.parse|VAR"
+    },
+    {
+      "key": "unit.prefix|fton",
+      "cls": "native-missing",
+      "verdict": "by-design",
+      "sample": {
+        "native": "Unit \"fton\" not found."
+      },
+      "note": "as unit.parse|ton"
+    },
+    {
+      "key": "unit.prefix|ftons",
+      "cls": "native-missing",
+      "verdict": "by-design",
+      "sample": {
+        "native": "Unit \"ftons\" not found."
+      },
+      "note": "as unit.parse|ton"
+    },
+    {
+      "key": "unit.prefix|hAh",
+      "cls": "native-missing",
+      "verdict": "gap",
+      "sample": {
+        "native": "Unit \"hAh\" not found."
+      },
+      "note": "native parses \"Ah\" as the compound \"A h\", so prefixed ampere-hours (mAh, kAh, ...) are not found; mathjs defines Ah as a unit with prefixes"
+    },
+    {
+      "key": "unit.prefix|hVAR",
+      "cls": "native-missing",
+      "verdict": "native-wrong",
+      "sample": {
+        "native": "Unexpected type of argument in function multiplyScalar (expected: number or bigint or Complex or Fraction or BigNumber o"
+      },
+      "note": "as unit.parse|VAR"
+    },
+    {
+      "key": "unit.prefix|hton",
+      "cls": "native-missing",
+      "verdict": "by-design",
+      "sample": {
+        "native": "Unit \"hton\" not found."
+      },
+      "note": "as unit.parse|ton"
+    },
+    {
+      "key": "unit.prefix|htons",
+      "cls": "native-missing",
+      "verdict": "by-design",
+      "sample": {
+        "native": "Unit \"htons\" not found."
+      },
+      "note": "as unit.parse|ton"
+    },
+    {
+      "key": "unit.prefix|kAh",
+      "cls": "native-missing",
+      "verdict": "gap",
+      "sample": {
+        "native": "Unit \"kAh\" not found."
+      },
+      "note": "native parses \"Ah\" as the compound \"A h\", so prefixed ampere-hours (mAh, kAh, ...) are not found; mathjs defines Ah as a unit with prefixes"
+    },
+    {
+      "key": "unit.prefix|kVAR",
+      "cls": "native-missing",
+      "verdict": "native-wrong",
+      "sample": {
+        "native": "Unexpected type of argument in function multiplyScalar (expected: number or bigint or Complex or Fraction or BigNumber o"
+      },
+      "note": "as unit.parse|VAR"
+    },
+    {
+      "key": "unit.prefix|kton",
+      "cls": "native-missing",
+      "verdict": "by-design",
+      "sample": {
+        "native": "Unit \"kton\" not found."
+      },
+      "note": "as unit.parse|ton"
+    },
+    {
+      "key": "unit.prefix|ktons",
+      "cls": "native-missing",
+      "verdict": "by-design",
+      "sample": {
+        "native": "Unit \"ktons\" not found."
+      },
+      "note": "as unit.parse|ton"
+    },
+    {
+      "key": "unit.prefix|mAh",
+      "cls": "native-missing",
+      "verdict": "gap",
+      "sample": {
+        "native": "Unit \"mAh\" not found."
+      },
+      "note": "native parses \"Ah\" as the compound \"A h\", so prefixed ampere-hours (mAh, kAh, ...) are not found; mathjs defines Ah as a unit with prefixes"
+    },
+    {
+      "key": "unit.prefix|mVAR",
+      "cls": "native-missing",
+      "verdict": "native-wrong",
+      "sample": {
+        "native": "Unexpected type of argument in function multiplyScalar (expected: number or bigint or Complex or Fraction or BigNumber o"
+      },
+      "note": "as unit.parse|VAR"
+    },
+    {
+      "key": "unit.prefix|mton",
+      "cls": "native-missing",
+      "verdict": "by-design",
+      "sample": {
+        "native": "Unit \"mton\" not found."
+      },
+      "note": "as unit.parse|ton"
+    },
+    {
+      "key": "unit.prefix|mtons",
+      "cls": "native-missing",
+      "verdict": "by-design",
+      "sample": {
+        "native": "Unit \"mtons\" not found."
+      },
+      "note": "as unit.parse|ton"
+    },
+    {
+      "key": "unit.prefix|nAh",
+      "cls": "native-missing",
+      "verdict": "gap",
+      "sample": {
+        "native": "Unit \"nAh\" not found."
+      },
+      "note": "native parses \"Ah\" as the compound \"A h\", so prefixed ampere-hours (mAh, kAh, ...) are not found; mathjs defines Ah as a unit with prefixes"
+    },
+    {
+      "key": "unit.prefix|nVAR",
+      "cls": "native-missing",
+      "verdict": "native-wrong",
+      "sample": {
+        "native": "Unexpected type of argument in function multiplyScalar (expected: number or bigint or Complex or Fraction or BigNumber o"
+      },
+      "note": "as unit.parse|VAR"
+    },
+    {
+      "key": "unit.prefix|nton",
+      "cls": "native-missing",
+      "verdict": "by-design",
+      "sample": {
+        "native": "Unit \"nton\" not found."
+      },
+      "note": "as unit.parse|ton"
+    },
+    {
+      "key": "unit.prefix|ntons",
+      "cls": "native-missing",
+      "verdict": "by-design",
+      "sample": {
+        "native": "Unit \"ntons\" not found."
+      },
+      "note": "as unit.parse|ton"
+    },
+    {
+      "key": "unit.prefix|pAh",
+      "cls": "native-missing",
+      "verdict": "gap",
+      "sample": {
+        "native": "Unit \"pAh\" not found."
+      },
+      "note": "native parses \"Ah\" as the compound \"A h\", so prefixed ampere-hours (mAh, kAh, ...) are not found; mathjs defines Ah as a unit with prefixes"
+    },
+    {
+      "key": "unit.prefix|pVAR",
+      "cls": "native-missing",
+      "verdict": "native-wrong",
+      "sample": {
+        "native": "Unexpected type of argument in function multiplyScalar (expected: number or bigint or Complex or Fraction or BigNumber o"
+      },
+      "note": "as unit.parse|VAR"
+    },
+    {
+      "key": "unit.prefix|pton",
+      "cls": "native-missing",
+      "verdict": "by-design",
+      "sample": {
+        "native": "Unit \"pton\" not found."
+      },
+      "note": "as unit.parse|ton"
+    },
+    {
+      "key": "unit.prefix|ptons",
+      "cls": "native-missing",
+      "verdict": "by-design",
+      "sample": {
+        "native": "Unit \"ptons\" not found."
+      },
+      "note": "as unit.parse|ton"
+    },
+    {
+      "key": "unit.prefix|qAh",
+      "cls": "native-missing",
+      "verdict": "gap",
+      "sample": {
+        "native": "Unit \"qAh\" not found."
+      },
+      "note": "native parses \"Ah\" as the compound \"A h\", so prefixed ampere-hours (mAh, kAh, ...) are not found; mathjs defines Ah as a unit with prefixes"
+    },
+    {
+      "key": "unit.prefix|qVAR",
+      "cls": "native-missing",
+      "verdict": "native-wrong",
+      "sample": {
+        "native": "Unexpected type of argument in function multiplyScalar (expected: number or bigint or Complex or Fraction or BigNumber o"
+      },
+      "note": "as unit.parse|VAR"
+    },
+    {
+      "key": "unit.prefix|qton",
+      "cls": "native-missing",
+      "verdict": "by-design",
+      "sample": {
+        "native": "Unit \"qton\" not found."
+      },
+      "note": "as unit.parse|ton"
+    },
+    {
+      "key": "unit.prefix|qtons",
+      "cls": "native-missing",
+      "verdict": "by-design",
+      "sample": {
+        "native": "Unit \"qtons\" not found."
+      },
+      "note": "as unit.parse|ton"
+    },
+    {
+      "key": "unit.prefix|rAh",
+      "cls": "native-missing",
+      "verdict": "gap",
+      "sample": {
+        "native": "Unit \"rAh\" not found."
+      },
+      "note": "native parses \"Ah\" as the compound \"A h\", so prefixed ampere-hours (mAh, kAh, ...) are not found; mathjs defines Ah as a unit with prefixes"
+    },
+    {
+      "key": "unit.prefix|rVAR",
+      "cls": "native-missing",
+      "verdict": "native-wrong",
+      "sample": {
+        "native": "Unexpected type of argument in function multiplyScalar (expected: number or bigint or Complex or Fraction or BigNumber o"
+      },
+      "note": "as unit.parse|VAR"
+    },
+    {
+      "key": "unit.prefix|rton",
+      "cls": "native-missing",
+      "verdict": "by-design",
+      "sample": {
+        "native": "Unit \"rton\" not found."
+      },
+      "note": "as unit.parse|ton"
+    },
+    {
+      "key": "unit.prefix|rtons",
+      "cls": "native-missing",
+      "verdict": "by-design",
+      "sample": {
+        "native": "Unit \"rtons\" not found."
+      },
+      "note": "as unit.parse|ton"
+    },
+    {
+      "key": "unit.prefix|uAh",
+      "cls": "native-missing",
+      "verdict": "gap",
+      "sample": {
+        "native": "Unit \"uAh\" not found."
+      },
+      "note": "native parses \"Ah\" as the compound \"A h\", so prefixed ampere-hours (mAh, kAh, ...) are not found; mathjs defines Ah as a unit with prefixes"
+    },
+    {
+      "key": "unit.prefix|uVAR",
+      "cls": "native-missing",
+      "verdict": "native-wrong",
+      "sample": {
+        "native": "Unexpected type of argument in function multiplyScalar (expected: number or bigint or Complex or Fraction or BigNumber o"
+      },
+      "note": "as unit.parse|VAR"
+    },
+    {
+      "key": "unit.prefix|uton",
+      "cls": "native-missing",
+      "verdict": "by-design",
+      "sample": {
+        "native": "Unit \"uton\" not found."
+      },
+      "note": "as unit.parse|ton"
+    },
+    {
+      "key": "unit.prefix|utons",
+      "cls": "native-missing",
+      "verdict": "by-design",
+      "sample": {
+        "native": "Unit \"utons\" not found."
+      },
+      "note": "as unit.parse|ton"
+    },
+    {
+      "key": "unit.prefix|yAh",
+      "cls": "native-missing",
+      "verdict": "gap",
+      "sample": {
+        "native": "Unit \"yAh\" not found."
+      },
+      "note": "native parses \"Ah\" as the compound \"A h\", so prefixed ampere-hours (mAh, kAh, ...) are not found; mathjs defines Ah as a unit with prefixes"
+    },
+    {
+      "key": "unit.prefix|yVAR",
+      "cls": "native-missing",
+      "verdict": "native-wrong",
+      "sample": {
+        "native": "Unexpected type of argument in function multiplyScalar (expected: number or bigint or Complex or Fraction or BigNumber o"
+      },
+      "note": "as unit.parse|VAR"
+    },
+    {
+      "key": "unit.prefix|yton",
+      "cls": "native-missing",
+      "verdict": "by-design",
+      "sample": {
+        "native": "Unit \"yton\" not found."
+      },
+      "note": "as unit.parse|ton"
+    },
+    {
+      "key": "unit.prefix|ytons",
+      "cls": "native-missing",
+      "verdict": "by-design",
+      "sample": {
+        "native": "Unit \"ytons\" not found."
+      },
+      "note": "as unit.parse|ton"
+    },
+    {
+      "key": "unit.prefix|zAh",
+      "cls": "native-missing",
+      "verdict": "gap",
+      "sample": {
+        "native": "Unit \"zAh\" not found."
+      },
+      "note": "native parses \"Ah\" as the compound \"A h\", so prefixed ampere-hours (mAh, kAh, ...) are not found; mathjs defines Ah as a unit with prefixes"
+    },
+    {
+      "key": "unit.prefix|zVAR",
+      "cls": "native-missing",
+      "verdict": "native-wrong",
+      "sample": {
+        "native": "Unexpected type of argument in function multiplyScalar (expected: number or bigint or Complex or Fraction or BigNumber o"
+      },
+      "note": "as unit.parse|VAR"
+    },
+    {
+      "key": "unit.prefix|zton",
+      "cls": "native-missing",
+      "verdict": "by-design",
+      "sample": {
+        "native": "Unit \"zton\" not found."
+      },
+      "note": "as unit.parse|ton"
+    },
+    {
+      "key": "unit.prefix|ztons",
+      "cls": "native-missing",
+      "verdict": "by-design",
+      "sample": {
+        "native": "Unit \"ztons\" not found."
+      },
+      "note": "as unit.parse|ton"
+    },
+    {
+      "key": "unit.system.us.toBest",
+      "cls": "value-differs",
+      "verdict": "equivalent",
+      "note": "the value 6.000000000000001 ft^2 (float round trip through m^2) is printed in full natively; mathjs formats to 14 digits",
+      "sample": {
+        "mathjs": "{\"k\":\"string\",\"v\":\"6 ft^2\"}",
+        "native": "{\"k\":\"string\",\"v\":\"6.000000000000001 ft^2\"}"
+      }
+    }
+  ]
+}
