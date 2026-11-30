@@ -824,6 +824,11 @@ export function createCompatMad(deps: MadDependencies): (...args: unknown[]) => 
     }
     for (const x of arr) {
       if (typeof x === 'number' && Number.isNaN(x)) return x;
+      // A BigNumber NaN is numeric and NaN for mathjs too. Without this return the
+      // quickselect below never ends: no value compares as larger or smaller (#1788).
+      if ((isBigNumberLike(x) || isOwnBigNumber(x)) && (x as { isNaN(): boolean }).isNaN()) {
+        return x;
+      }
     }
     let from = 0;
     let to = arr.length - 1;

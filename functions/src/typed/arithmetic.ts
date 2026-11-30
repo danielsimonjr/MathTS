@@ -108,6 +108,11 @@ import { withBinaryScalarGuards } from './invalid-scalar-guards.js';
 import { atWorkPrecision } from '../utils/bignumber/work-precision.js';
 import { flooredModSnappedBigNumber } from '../utils/bignumber/floored-mod.js';
 import { nearlyEqual as bigNearlyEqual } from '../utils/bignumber/nearlyEqual.js';
+import {
+  tolEqualBigNumber,
+  tolEqualComplex,
+  tolEqualNumber,
+} from '../relational/live-tolerance.js';
 import { snapBig, snapNumber } from '../arithmetic/snap-to-round.js';
 import { modWithFloor } from '../arithmetic/mod-with-floor.js';
 import { pNormSumInRange } from '../utils/bignumber-hypot.js';
@@ -2587,30 +2592,34 @@ export const tanh = mathTyped('tanh', {
 // match. Ordering across incompatible dimensions is an error; equality across
 // them is simply false.
 export const equal = mathTyped('equal', {
-  // number,number DELEGATES to core's TOLERANCE-based equality (relTol/absTol via
-  // nearlyEqual) — mathjs parity. The old strict `a === b` made equal(0.1+0.2, 0.3)
-  // return false; core (and mathjs) return true. Floats are almost never bit-equal
-  // after arithmetic, so strict === is the wrong policy for a public math `equal`.
-  'number, number': (a: f64, b: f64): boolean => coreEqual(a, b),
-  // bigint stays inline (core also compares bigints with ===; tolerance is meaningless).
+  // Tolerance-based equality (relTol / absTol), as in mathjs: floats are almost never bit-equal
+  // after arithmetic, so `equal(0.1 + 0.2, 0.3)` is true. The tolerance is read from the active
+  // config on every call (#1844), so `config()` and a `runWithConfig` overlay both apply.
+  'number, number': tolEqualNumber,
+  // bigint and Fraction are exact types; a tolerance has no meaning for them.
   'bigint, bigint': (a: i64, b: i64): boolean => a === b,
-  // Rich-type cases delegate to core (exact equality for Fraction/BigNumber; Complex.equals).
-  'Complex, Complex': (a: Complex, b: Complex): boolean => coreEqual(a, b),
+  'Complex, Complex': tolEqualComplex,
   'Fraction, Fraction': (a: Fraction, b: Fraction): boolean => coreEqual(a, b),
-  'BigNumber, BigNumber': (a: BigNumber, b: BigNumber): boolean => coreEqual(a, b),
+  'BigNumber, BigNumber': tolEqualBigNumber,
   'Unit, Unit': (a: Unit, b: Unit): boolean => unitsEqual(a, b),
   // An Array or a matrix against any operand: the element-wise comparison of mathjs (#975).
   ...collectionBinaryRows('equal'),
 });
 
+// The ordering functions below treat two numbers or two BigNumbers that are equal within the
+// active tolerance as equal (#1844), as mathjs does: `larger(1 + 1e-13, 1)` is false at the
+// default `relTol` of 1e-12. The cheap comparison runs first, so the tolerance is read only
+// when it can change the result. A NaN is never nearly equal to anything.
+
 /**
  * Check if a < b
  */
 export const smaller = mathTyped('smaller', {
-  'number, number': (a: f64, b: f64): boolean => a < b,
+  'number, number': (a: f64, b: f64): boolean => a < b && !tolEqualNumber(a, b),
   'bigint, bigint': (a: i64, b: i64): boolean => a < b,
   'Fraction, Fraction': (a: Fraction, b: Fraction): boolean => a.compare(b) < 0,
-  'BigNumber, BigNumber': (a: BigNumber, b: BigNumber): boolean => a.compare(b) < 0,
+  'BigNumber, BigNumber': (a: BigNumber, b: BigNumber): boolean =>
+    a.compare(b) < 0 && !tolEqualBigNumber(a, b),
   'Unit, Unit': (a: Unit, b: Unit): boolean => unitCmp(a, b) < 0,
   'number, Fraction': (a: number, b: Fraction): boolean =>
     (mathTyped.convert(a, 'BigNumber') as BigNumber).compare(BigNumber.fromFraction(b)) < 0,
@@ -2623,12 +2632,19 @@ export const smaller = mathTyped('smaller', {
  * Check if a > b
  */
 export const larger = mathTyped('larger', {
-  'number, number': (a: f64, b: f64): boolean => a > b,
+  'number, number': (a: f64, b: f64): boolean => a > b && !tolEqualNumber(a, b),
   'bigint, bigint': (a: i64, b: i64): boolean => a > b,
-  'bigint, number': (a: i64, b: f64): boolean => bigintToNumber(a) > b,
-  'number, bigint': (a: f64, b: i64): boolean => a > bigintToNumber(b),
+  'bigint, number': (a: i64, b: f64): boolean => {
+    const x = bigintToNumber(a);
+    return x > b && !tolEqualNumber(x, b);
+  },
+  'number, bigint': (a: f64, b: i64): boolean => {
+    const y = bigintToNumber(b);
+    return a > y && !tolEqualNumber(a, y);
+  },
   'Fraction, Fraction': (a: Fraction, b: Fraction): boolean => a.compare(b) > 0,
-  'BigNumber, BigNumber': (a: BigNumber, b: BigNumber): boolean => a.compare(b) > 0,
+  'BigNumber, BigNumber': (a: BigNumber, b: BigNumber): boolean =>
+    a.compare(b) > 0 && !tolEqualBigNumber(a, b),
   'Unit, Unit': (a: Unit, b: Unit): boolean => unitCmp(a, b) > 0,
   'number, Fraction': (a: number, b: Fraction): boolean =>
     (mathTyped.convert(a, 'BigNumber') as BigNumber).compare(BigNumber.fromFraction(b)) > 0,
@@ -2641,10 +2657,11 @@ export const larger = mathTyped('larger', {
  * Check if a <= b
  */
 export const smallerEq = mathTyped('smallerEq', {
-  'number, number': (a: f64, b: f64): boolean => a <= b,
+  'number, number': (a: f64, b: f64): boolean => a <= b || tolEqualNumber(a, b),
   'bigint, bigint': (a: i64, b: i64): boolean => a <= b,
   'Fraction, Fraction': (a: Fraction, b: Fraction): boolean => a.compare(b) <= 0,
-  'BigNumber, BigNumber': (a: BigNumber, b: BigNumber): boolean => a.compare(b) <= 0,
+  'BigNumber, BigNumber': (a: BigNumber, b: BigNumber): boolean =>
+    a.compare(b) <= 0 || tolEqualBigNumber(a, b),
   'Unit, Unit': (a: Unit, b: Unit): boolean => unitCmp(a, b) <= 0,
   ...collectionBinaryRows('smallerEq'),
 });
@@ -2653,10 +2670,11 @@ export const smallerEq = mathTyped('smallerEq', {
  * Check if a >= b
  */
 export const largerEq = mathTyped('largerEq', {
-  'number, number': (a: f64, b: f64): boolean => a >= b,
+  'number, number': (a: f64, b: f64): boolean => a >= b || tolEqualNumber(a, b),
   'bigint, bigint': (a: i64, b: i64): boolean => a >= b,
   'Fraction, Fraction': (a: Fraction, b: Fraction): boolean => a.compare(b) >= 0,
-  'BigNumber, BigNumber': (a: BigNumber, b: BigNumber): boolean => a.compare(b) >= 0,
+  'BigNumber, BigNumber': (a: BigNumber, b: BigNumber): boolean =>
+    a.compare(b) >= 0 || tolEqualBigNumber(a, b),
   'Unit, Unit': (a: Unit, b: Unit): boolean => unitCmp(a, b) >= 0,
   ...collectionBinaryRows('largerEq'),
 });
@@ -2665,11 +2683,14 @@ export const largerEq = mathTyped('largerEq', {
  * Compare two values: -1, 0, or 1
  */
 export const compare = mathTyped('compare', {
-  // NaN compares as -1, the same as mathjs compare.
-  'number, number': (a: f64, b: f64): i32 => (a > b ? 1 : a === b ? 0 : -1),
+  // Two values that are equal within the active tolerance compare as 0. NaN compares as -1, the
+  // same as mathjs compare.
+  'number, number': (a: f64, b: f64): i32 =>
+    a === b ? 0 : tolEqualNumber(a, b) ? 0 : a > b ? 1 : -1,
   'bigint, bigint': (a: i64, b: i64): i32 => (a > b ? 1 : a < b ? -1 : 0),
   'Fraction, Fraction': (a: Fraction, b: Fraction): i32 => a.compare(b),
-  'BigNumber, BigNumber': (a: BigNumber, b: BigNumber): i32 => a.compare(b),
+  'BigNumber, BigNumber': (a: BigNumber, b: BigNumber): i32 =>
+    tolEqualBigNumber(a, b) ? 0 : a.compare(b),
   'Unit, Unit': (a: Unit, b: Unit): i32 => unitCmp(a, b),
   ...collectionBinaryRows('compare'),
 });
