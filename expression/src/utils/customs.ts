@@ -1,6 +1,8 @@
 import { hasOwnProperty } from './object.js';
 import { isExactStorageArray } from './plain-numeric-buffer.js';
 import { isBigNumber, isComplex, isFraction, isMatrix, isResultSet, isUnit } from './is.js';
+import { EXPRESSION_SCOPE_OMIT } from '../scope-denylist.js';
+import { NATIVE_MATRIX_BRAND } from '@danielsimonjr/mathts-core/internal';
 
 /**
  * Values the expression sandbox may read or call methods on.
@@ -168,6 +170,9 @@ function isExpressionDefinedFunction(object: unknown): boolean {
  * @return {boolean} Returns true when safe, false otherwise
  */
 function isSafeMethod(object: unknown, method: unknown): boolean {
+  // A name with a leading underscore is an internal of its class (`_fit`, `_setSubset`,
+  // `_normalize`): no receiver exposes it to an expression (#1874).
+  if (typeof method !== 'string' || method.startsWith('_')) return false;
   // User-defined expression functions expose toString/valueOf like mathjs (#1580).
   if (
     isExpressionDefinedFunction(object) &&
@@ -205,6 +210,11 @@ function isSafeMethod(object: unknown, method: unknown): boolean {
   ) {
     return false;
   }
+  // A value of a math class, a list or a tensor: only the methods its list names (default deny,
+  // #1874). A new method of such a class is refused until it is listed here and in
+  // `docs/expressions/security.md`.
+  const allowed = expressionMethodsOf(object);
+  if (allowed !== undefined) return allowed.has(method);
   // SAFE: whitelisted
   // e.g toString
   if (hasOwnProperty(safeNativeMethods, method as string)) {
@@ -227,6 +237,493 @@ function isSafeMethod(object: unknown, method: unknown): boolean {
     return false;
   }
   return true;
+}
+
+/**
+ * The methods an expression may call on a value of each kind. A listed method returns a new
+ * value or reads one: it does not change its receiver or an argument, does not hand out the
+ * receiver's storage by reference, and does not build a matrix of another class. Every other
+ * method of these kinds is refused, including mutators (`set`, `resize`, `reshape` and
+ * `swapRows` of a matrix, every mutator of a typed array), storage views (`valueOf` and
+ * `toNative` of a matrix, `subarray`, `getCSR`), iterators (`entries`, `values`),
+ * constructors (`create`) and internal helpers. The one exception is a plain Array (the
+ * caller's data, or a literal under `matrix: 'Array'`): its mutators
+ * ({@link MUTATING_LIST_METHODS}) are listed, and the `evaluate` validator refuses a call of
+ * one of them unless the caller opted out (`{ unsafe: true }`), as it refuses assignment. The table in
+ * `docs/expressions/security.md` lists the same names; `expression/tests/security/
+ * method-allowlist.test.ts` enumerates the prototypes against them.
+ */
+export const EXPRESSION_METHODS: Readonly<Record<string, ReadonlySet<string>>> = {
+  matrix: new Set([
+    'add',
+    'clone',
+    'column',
+    'columnList',
+    'columns',
+    'datatype',
+    'density',
+    'diagonal',
+    'equals',
+    'forEach',
+    'format',
+    'get',
+    'getDataType',
+    'map',
+    'max',
+    'mean',
+    'min',
+    'multiply',
+    'multiplyElementwise',
+    'negate',
+    'norm',
+    'row',
+    'rowList',
+    'scale',
+    'size',
+    'storage',
+    'subtract',
+    'sum',
+    'toArray',
+    'toJSON',
+    'toString',
+    'trace',
+    'transpose',
+  ]),
+  unit: new Set([
+    'abs',
+    'add',
+    'clone',
+    'divide',
+    'divideInto',
+    'equalBase',
+    'equals',
+    'format',
+    'formatUnits',
+    'hasBase',
+    'multiply',
+    'pow',
+    'simplify',
+    'splitUnit',
+    'to',
+    'toBest',
+    'toJSON',
+    'toNumber',
+    'toNumeric',
+    'toSI',
+    'toString',
+    'valueOf',
+    'valueType',
+  ]),
+  complex: new Set([
+    'abs',
+    'abs2',
+    'acos',
+    'acosh',
+    'acot',
+    'acoth',
+    'acsc',
+    'acsch',
+    'add',
+    'arg',
+    'asec',
+    'asech',
+    'asin',
+    'asinh',
+    'atan',
+    'atanh',
+    'cbrt',
+    'cbrtRoots',
+    'ceil',
+    'clone',
+    'conjugate',
+    'cos',
+    'cosh',
+    'cot',
+    'coth',
+    'csc',
+    'csch',
+    'div',
+    'divide',
+    'equals',
+    'exp',
+    'expm1',
+    'floor',
+    'format',
+    'inverse',
+    'isFinite',
+    'isImaginary',
+    'isInfinite',
+    'isNaN',
+    'isReal',
+    'isZero',
+    'log',
+    'log10',
+    'log2',
+    'mul',
+    'multiply',
+    'neg',
+    'negate',
+    'nthRoot',
+    'nthRoots',
+    'pow',
+    'round',
+    'sec',
+    'sech',
+    'sign',
+    'sin',
+    'sinh',
+    'sqrt',
+    'sub',
+    'subtract',
+    'tan',
+    'tanh',
+    'toJSON',
+    'toPolar',
+    'toString',
+    'toVector',
+    'valueOf',
+  ]),
+  fraction: new Set([
+    'abs',
+    'add',
+    'ceil',
+    'clone',
+    'compare',
+    'compareTo',
+    'div',
+    'divide',
+    'divisible',
+    'equals',
+    'floor',
+    'gcd',
+    'greaterThan',
+    'greaterThanOrEqual',
+    'inverse',
+    'isInteger',
+    'isNegative',
+    'isPositive',
+    'isUnit',
+    'isZero',
+    'lessThan',
+    'lessThanOrEqual',
+    'log',
+    'mediant',
+    'mod',
+    'mul',
+    'multiply',
+    'neg',
+    'negate',
+    'pow',
+    'round',
+    'roundTo',
+    'sign',
+    'simplify',
+    'sub',
+    'subtract',
+    'toContinued',
+    'toContinuedFraction',
+    'toDecimal',
+    'toFraction',
+    'toJSON',
+    'toLatex',
+    'toMixed',
+    'toNumber',
+    'toString',
+    'trunc',
+    'valueOf',
+  ]),
+  bignumber: new Set([
+    'abs',
+    'acos',
+    'acosh',
+    'add',
+    'asin',
+    'asinh',
+    'atan',
+    'atan2',
+    'atanh',
+    'cbrt',
+    'ceil',
+    'clone',
+    'cmp',
+    'compare',
+    'compareTo',
+    'cos',
+    'cosh',
+    'div',
+    'divide',
+    'dividedBy',
+    'eq',
+    'equals',
+    'exp',
+    'expm1',
+    'floor',
+    'greaterThan',
+    'greaterThanOrEqual',
+    'gt',
+    'gte',
+    'hypot',
+    'isFinite',
+    'isInfinite',
+    'isInt',
+    'isInteger',
+    'isNaN',
+    'isNeg',
+    'isNegative',
+    'isPos',
+    'isPositive',
+    'isZero',
+    'lessThan',
+    'lessThanOrEqual',
+    'ln',
+    'log',
+    'log10',
+    'log1p',
+    'log2',
+    'lt',
+    'lte',
+    'minus',
+    'mod',
+    'mul',
+    'multiply',
+    'neg',
+    'negate',
+    'plus',
+    'pow',
+    'round',
+    'sign',
+    'sin',
+    'sinh',
+    'sqrt',
+    'sub',
+    'subtract',
+    'tan',
+    'tanh',
+    'times',
+    'toBigInt',
+    'toBinary',
+    'toDecimalPlaces',
+    'toExponential',
+    'toFixed',
+    'toHexadecimal',
+    'toJSON',
+    'toNumber',
+    'toOctal',
+    'toPrecision',
+    'toSignificantDigits',
+    'toString',
+    'trunc',
+    'valueOf',
+  ]),
+  resultSet: new Set(['toJSON', 'toString', 'valueOf']),
+  list: new Set([
+    'at',
+    'concat',
+    'copyWithin',
+    'every',
+    'fill',
+    'filter',
+    'find',
+    'findIndex',
+    'findLast',
+    'findLastIndex',
+    'flat',
+    'flatMap',
+    'forEach',
+    'includes',
+    'indexOf',
+    'join',
+    'lastIndexOf',
+    'map',
+    'pop',
+    'push',
+    'reduce',
+    'reduceRight',
+    'reverse',
+    'shift',
+    'slice',
+    'some',
+    'sort',
+    'splice',
+    'toLocaleString',
+    'toReversed',
+    'toSorted',
+    'toSpliced',
+    'toString',
+    'unshift',
+    'valueOf',
+    'with',
+  ]),
+  storage: new Set([
+    'at',
+    'concat',
+    'every',
+    'filter',
+    'find',
+    'findIndex',
+    'findLast',
+    'findLastIndex',
+    'flat',
+    'flatMap',
+    'forEach',
+    'includes',
+    'indexOf',
+    'join',
+    'lastIndexOf',
+    'map',
+    'reduce',
+    'reduceRight',
+    'slice',
+    'some',
+    'toLocaleString',
+    'toReversed',
+    'toSorted',
+    'toSpliced',
+    'toString',
+    'valueOf',
+    'with',
+  ]),
+  tensor: new Set([
+    'add',
+    'clone',
+    'contiguous',
+    'contract',
+    'cross',
+    'div',
+    'dot',
+    'isContiguous',
+    'map',
+    'matMul',
+    'matmul',
+    'max',
+    'mean',
+    'min',
+    'mul',
+    'neg',
+    'norm',
+    'normInf',
+    'prod',
+    'reshape',
+    'sameShape',
+    'scale',
+    'slice',
+    'sub',
+    'sum',
+    'tensordot',
+    'toDenseMatrix',
+    'toNested',
+    'transpose',
+  ]),
+};
+
+/** The mutators of a plain Array: an expression may call them only where it may assign. */
+export const MUTATING_LIST_METHODS: ReadonlySet<string> = new Set([
+  'copyWithin',
+  'fill',
+  'pop',
+  'push',
+  'reverse',
+  'shift',
+  'sort',
+  'splice',
+  'unshift',
+]);
+
+/**
+ * The method list of a receiver's kind (see {@link EXPRESSION_METHODS}), or `undefined` for a
+ * plain object, whose own function properties are the caller's data.
+ */
+function expressionMethodsOf(object: unknown): ReadonlySet<string> | undefined {
+  if (Array.isArray(object)) return EXPRESSION_METHODS.list;
+  if (isExactStorageArray(object)) return EXPRESSION_METHODS.storage;
+  if (isMatrix(object) || (object as Record<symbol, unknown>)[NATIVE_MATRIX_BRAND] === true) {
+    return EXPRESSION_METHODS.matrix;
+  }
+  if (isUnit(object)) return EXPRESSION_METHODS.unit;
+  if (isComplex(object)) return EXPRESSION_METHODS.complex;
+  if (isFraction(object)) return EXPRESSION_METHODS.fraction;
+  if (isBigNumber(object)) return EXPRESSION_METHODS.bignumber;
+  if (isResultSet(object)) return EXPRESSION_METHODS.resultSet;
+  if ((object as { isTensor?: unknown }).isTensor === true) return EXPRESSION_METHODS.tensor;
+  return undefined;
+}
+
+/**
+ * The functions of each math namespace, by identity. A namespace function may be a bound or
+ * native-code function (`Function.prototype.toString` shows `[native code]`), and it stays
+ * callable through a parameter like it is by name. The set is rebuilt when the namespace gains
+ * or loses a name.
+ */
+/** Any function value, in an input position. */
+export type CallableValue = (...args: never[]) => unknown;
+
+const namespaceFunctions = new WeakMap<object, { size: number; fns: Set<unknown> }>();
+
+function isNamespaceFunction(fn: unknown, math: Record<string, unknown>): boolean {
+  const keys = Object.keys(math);
+  let entry = namespaceFunctions.get(math);
+  if (entry === undefined || entry.size !== keys.length) {
+    const fns = new Set<unknown>();
+    for (const key of keys) {
+      const value = math[key];
+      if (typeof value === 'function') fns.add(value);
+    }
+    entry = { size: keys.length, fns };
+    namespaceFunctions.set(math, entry);
+  }
+  return entry.fns.has(fn);
+}
+
+/** Source text of a function, or `undefined` when the host refuses to print it. */
+function functionSource(fn: CallableValue): string | undefined {
+  try {
+    return Function.prototype.toString.call(fn);
+  } catch {
+    return undefined;
+  }
+}
+
+/**
+ * Why a function value that a parameter of an expression function holds may not be called, or
+ * `undefined` when it may. A parameter holds a value its caller chose: an expression passes a
+ * scope value, a namespace function or an expression function, and host code that calls the
+ * expression function may pass anything. So the call refuses what no expression can call by
+ * name: a host function (native code, or a global such as `Function` or `eval`, bound methods
+ * of host objects included), a class constructor, and a function named in the expression
+ * denylist (`evaluate`, `parse`, `import`, ...). A function of the math namespace and an
+ * expression-defined function are always callable, as they are by name.
+ */
+function refusedParameterCall(
+  fn: CallableValue,
+  math: Record<string, unknown>
+): string | undefined {
+  if (isExpressionDefinedFunction(fn)) return undefined;
+  const source = functionSource(fn);
+  let refused: string | undefined;
+  if (source === undefined || source.includes('[native code]')) refused = 'a host function';
+  else if (/^class[\s{]/.test(source)) refused = 'a class constructor';
+  else if (EXPRESSION_SCOPE_OMIT.has(fn.name)) {
+    refused = 'the expression function "' + fn.name + '"';
+  }
+  // The namespace lookup runs only for a function the rules above refuse.
+  return refused !== undefined && isNamespaceFunction(fn, math) ? undefined : refused;
+}
+
+/**
+ * Throw when the function that parameter `param` holds may not be called (see
+ * {@link refusedParameterCall}).
+ */
+function assertParameterCallable(
+  param: string,
+  fn: CallableValue,
+  math: Record<string, unknown>
+): void {
+  const refused = refusedParameterCall(fn, math);
+  if (refused !== undefined) {
+    throw new Error(
+      'Security: parameter "' + param + '" holds ' + refused + ', which an expression cannot call'
+    );
+  }
 }
 
 /** `Object.prototype` or `Array.prototype`: never a receiver of a property read or write. */
@@ -279,6 +776,11 @@ export interface Customs {
    * the caller's `getSafeMethod` still decides whether a present member may be called.
    */
   isMissingMember(object: unknown, prop: string): boolean;
+  /**
+   * Throw when the function a parameter of an expression function holds may not be called
+   * (`twice(func, x) = func(func(x))`). The mathjs policy calls any function.
+   */
+  assertParameterCallable(param: string, fn: CallableValue, math: Record<string, unknown>): void;
 }
 
 /**
@@ -302,6 +804,7 @@ export const strictCustoms: Customs = {
   isSafeProperty,
   getMathNamespaceBinding,
   isMissingMember,
+  assertParameterCallable,
 };
 
 const COMPAT_SAFE_NATIVE_METHODS: ReadonlySet<string> = new Set([
@@ -409,6 +912,7 @@ export const compatCustoms: Customs = {
   isSafeProperty: compatIsSafeProperty,
   getMathNamespaceBinding: compatGetSafeProperty,
   isMissingMember: compatIsMissingMember,
+  assertParameterCallable: () => undefined,
 };
 
 /**
@@ -448,4 +952,4 @@ export { isSafeProperty };
 export { getSafeMethod };
 export { isSafeMethod };
 export { isPlainObject };
-export { isSandboxReceiver, assertSandboxReceiver };
+export { isSandboxReceiver, assertSandboxReceiver, assertParameterCallable };

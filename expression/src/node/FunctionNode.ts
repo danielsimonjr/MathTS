@@ -52,8 +52,13 @@ export const createFunctionNode = /* #__PURE__ */ factory(
     },
     supplied
   ) => {
-    const { getMathNamespaceBinding, getSafeMethod, getSafeProperty, isMissingMember } =
-      customsFor(supplied);
+    const {
+      getMathNamespaceBinding,
+      getSafeMethod,
+      getSafeProperty,
+      isMissingMember,
+      assertParameterCallable,
+    } = customsFor(supplied);
     type CompileFunction = (
       scope: Map<string, unknown>,
       args: Record<string, unknown>,
@@ -345,6 +350,7 @@ export const createFunctionNode = /* #__PURE__ */ factory(
                   `Argument '${name}' was not a function; received: ${strin(fn)}`
                 );
               }
+              assertParameterCallable(name, fn, math);
               if (fn.rawArgs) {
                 // "Raw" evaluation
                 return fn(rawArgs, math, createSubScope(scope, args));

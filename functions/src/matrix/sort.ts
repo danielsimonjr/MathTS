@@ -101,8 +101,12 @@ export const createSort = /* #__PURE__ */ factory(
      * @return {Matrix | Array} Returns the sorted matrix.
      */
     return typed(name, {
-      Array: function (x: unknown[]) {
-        _arrayIsVector(x);
+      // Each Array signature sorts a copy: `sort` returns the sorted values and leaves its
+      // argument as it was (mathjs sorts the Array in place, so `sort(a)` in an expression
+      // reordered the caller's scope variable).
+      Array: function (input: unknown[]) {
+        _arrayIsVector(input);
+        const x = input.slice();
         const cmp = arrayAllNumbers(x) ? getNumberCompare() : null;
         if (cmp) return sortNumberArray(x, cmp, false);
         return x.sort(compareAsc);
@@ -115,7 +119,7 @@ export const createSort = /* #__PURE__ */ factory(
 
       'Array, function': function (x: unknown[], _comparator: CompareFn): unknown[] {
         _arrayIsVector(x);
-        return x.sort(_comparator);
+        return x.slice().sort(_comparator);
       },
 
       'Matrix, function': function (x: Matrix, _comparator: CompareFn): Matrix {
@@ -123,8 +127,9 @@ export const createSort = /* #__PURE__ */ factory(
         return matrix(x.toArray().sort(_comparator), x.storage());
       },
 
-      'Array, string': function (x: unknown[], order: string): unknown[] {
-        _arrayIsVector(x);
+      'Array, string': function (input: unknown[], order: string): unknown[] {
+        _arrayIsVector(input);
+        const x = input.slice();
         // Descending missed the P7-0 gain bar on Bun at n = 100 (0.960 after R=9),
         // so only ascending uses the number comparator.
         if (order === 'asc') {

@@ -20,6 +20,7 @@ import {
   getSafeMethod,
   isSafeProperty,
   assertSandboxReceiver,
+  assertParameterCallable,
 } from '../utils/customs.js';
 import { accessFactory } from '../node/utils/access.js';
 import { assignFactory } from '../node/utils/assign.js';
@@ -356,6 +357,12 @@ function compileFunctionNode(
   if (fnNode && fnNode.isSymbolNode) {
     const name: string = fnNode.name as string;
 
+    // A parameter of an enclosing expression function (`twice(func, x) = func(func(x))`)
+    // shadows the scope and the namespace, as in mathjs: the innermost definition binds it.
+    if (argNames[name] === true) {
+      return compileParameterCall(name, fnNodeOuter.args, math, argNames, depth);
+    }
+
     // rawArgs (expression-language transforms, e.g. map/filter/forEach with
     // 1-based callback indices): statically detectable from the namespace,
     // mirroring mathjs FunctionNode._compile. The function receives the raw
@@ -495,6 +502,37 @@ function compileFunctionNode(
     const fn = evalFn(scope, args, context);
     if (typeof fn !== 'function') {
       throw new TypeError('Expression does not evaluate to a function');
+    }
+    const values = evalArgs.map((e) => e(scope, args, context));
+    return (fn as MathFunction)(...values);
+  };
+}
+
+/**
+ * Call the function that a parameter of an enclosing expression function holds. The value is
+ * whatever the caller of that function passed, so the call goes through the sandbox check of
+ * `assertParameterCallable` (a host function, a class constructor or a denylisted function is
+ * refused). A `rawArgs` function gets the argument nodes, the namespace and the scope with the
+ * parameters, like a scope function with the flag.
+ */
+function compileParameterCall(
+  name: string,
+  argNodes: MathNode[],
+  math: Record<string, unknown>,
+  argNames: Record<string, boolean>,
+  depth: number
+): EvalFunction {
+  const evalArgs: EvalFunction[] = argNodes.map((arg) => compileNode(arg, math, argNames, depth));
+  return function evalParameterCall(scope: Scope, args: Record<string, unknown>, context: unknown) {
+    // `argNames` marks `name` as a parameter, so `args` (a prototype chain of plain objects that
+    // the function assignment compiler builds) holds it.
+    const fn = args[name];
+    if (typeof fn !== 'function') {
+      throw new TypeError(`Argument '${name}' was not a function; received: ${String(fn)}`);
+    }
+    assertParameterCallable(name, fn as MathFunction, math);
+    if (isRawArgsFunction(fn as MathFunction)) {
+      return (fn as MathFunction)(argNodes, math, rawArgsScope(scope, args));
     }
     const values = evalArgs.map((e) => e(scope, args, context));
     return (fn as MathFunction)(...values);

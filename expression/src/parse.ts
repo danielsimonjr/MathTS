@@ -11,7 +11,12 @@ import {
 import { deepMap } from './utils/collection.js';
 import { safeNumberType } from './utils/number.js';
 import type { NumberTypeConfig } from './utils/number.js';
-import { ParseError } from '@danielsimonjr/mathts-core/internal';
+import {
+  ParseError,
+  isRadixLiteralText,
+  radixLiteralDecimalText,
+  readRadixLiteral,
+} from '@danielsimonjr/mathts-core/internal';
 import { hasOwnProperty } from './utils/object.js';
 import { isMathjsPolicyNode, isSafeProperty, setSafeProperty } from './utils/customs.js';
 import { MAX_EXPRESSION_LENGTH, MAX_PARSE_NESTING, MAX_PARSE_RECURSION } from './limits.js';
@@ -2123,14 +2128,35 @@ export const createParse = /* #__PURE__ */ factory(
       if (state.tokenType === TOKENTYPE.NUMBER) {
         // this is a number
         numberStr = state.token;
+        const settings = currentConfig(config);
+        let numericType = safeNumberType(numberStr, settings);
+        let numericText = numberStr;
+        if (!compatSyntax && isRadixLiteralText(numberStr)) {
+          // A binary, octal or hexadecimal literal reads exactly: its decimal text goes to the
+          // configured type (`0b1.1` is 1.5, Fraction 3/2 or BigNumber 1.5), and an integer
+          // literal is a bigint under `number: 'bigint'` (`0xffi8` is -1n). A malformed one is
+          // a syntax error at the literal, never a silent NaN.
+          const read = readRadixLiteral(numberStr);
+          if (read === undefined || !read.ok) {
+            throw createSyntaxError(
+              state,
+              read !== undefined && read.reason === 'range'
+                ? `Number literal "${numberStr}" is out of range for its word size`
+                : `Invalid number literal "${numberStr}"`
+            );
+          }
+          numericText = radixLiteralDecimalText(read.literal);
+          if (settings.number === 'bigint') {
+            numericType = read.literal.integer ? 'bigint' : settings.numberFallback;
+          }
+        }
         getToken(state);
 
-        const numericType = safeNumberType(numberStr, currentConfig(config));
-        const value = numeric(numberStr, numericType);
+        const value = numeric(numericText, numericType);
         // ±Infinity is an overflow. A decimal point must not sneak past
         // (`1` followed by hundreds of zeros, then `.5` is Infinity).
-        // NaN is a different token result (radix suffixes such as `0xFFi16`
-        // and `0b1.1`); the identifiers Infinity and NaN are symbols.
+        // A radix literal reaches here as its decimal text (above); the identifiers
+        // Infinity and NaN are symbols.
         // mathjs has no overflow check: `1e999999` is the constant Infinity.
         if (
           !compatSyntax &&

@@ -12,8 +12,8 @@ describe('G26 #712 sort on number[]', () => {
   });
 
   it('NaN follows factory compare order (P7-9 parity)', () => {
-    const a = [3, Number.NaN, 1];
-    sort(a);
+    // #1879: sort returns the sorted copy and leaves its argument unchanged (it sorted in place).
+    const a = sort([3, Number.NaN, 1]) as number[];
     expect(a[0]).toBe(1);
     expect(Number.isNaN(a[1])).toBe(true);
     expect(a[2]).toBe(3);
@@ -26,9 +26,10 @@ describe('G26 #712 sort on number[]', () => {
     const src: number[] = [];
     for (let i = 0; i < n; i++) src.push(Math.sin(i));
     const want = Array.from(new Float64Array(src).sort());
-    const got = src.slice();
-    sort(got);
+    // #1879: sort returns the sorted copy (it sorted its argument in place).
+    const got = sort(src) as number[];
     expect(got).toEqual(want);
+    expect(src[1]).toBe(Math.sin(1));
   });
 });
 

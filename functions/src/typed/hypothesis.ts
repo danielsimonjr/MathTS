@@ -1619,6 +1619,10 @@ export function kolmogorovSmirnov2Test(
   sample2: f64[],
   opts?: KS2Options
 ): KSTestResult {
+  // The merge walk needs two flat lists of numbers: an element that is not a number (a nested
+  // row of `[[4, 1], [1, 3]]`) compares false with everything, and the walk never advanced.
+  sample1 = numberVector('kolmogorovSmirnov2Test', sample1);
+  sample2 = numberVector('kolmogorovSmirnov2Test', sample2);
   const n1 = sample1.length;
   const n2 = sample2.length;
   if (n1 < 1 || n2 < 1) {
@@ -1634,7 +1638,12 @@ export function kolmogorovSmirnov2Test(
   let i = 0;
   let j = 0;
   let d = 0;
-  while (i < n1 && j < n2) {
+  // Each pass advances i or j (x is a[i] or b[j]), so the walk ends after at most n1 + n2
+  // passes. The bound states it: a pass that advances neither would repeat forever.
+  for (let pass = 0; i < n1 && j < n2; pass++) {
+    if (pass >= n1 + n2) {
+      throw new Error('kolmogorovSmirnov2Test: the samples could not be ordered');
+    }
     const x = Math.min(a[i], b[j]);
     while (i < n1 && a[i] <= x) i++;
     while (j < n2 && b[j] <= x) j++;
