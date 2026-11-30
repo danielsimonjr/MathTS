@@ -52,7 +52,8 @@ function isExpressionNode(value: object): value is {
   return candidate.isNode === true && typeof candidate.evaluate === 'function';
 }
 
-const nodeEvaluateWrapped = Symbol('compatNodeEvaluateWrapped');
+/** The nodes whose `evaluate` already returns the decimal class of their instance. */
+const nodeEvaluateWrapped = new WeakSet<object>();
 
 /** When one operand is a BigNumber, mathjs promotes booleans to 0/1 BigNumbers. */
 export function promoteBooleanScalarsForBigNumber(
@@ -95,13 +96,19 @@ function patchNodeEvaluate(
   node: { evaluate: (...args: unknown[]) => unknown },
   instanceCtor: CompatDecimalBigNumberCtor
 ): void {
-  const marker = node as { [nodeEvaluateWrapped]?: boolean };
-  if (marker[nodeEvaluateWrapped]) return;
+  if (nodeEvaluateWrapped.has(node)) return;
   const original = node.evaluate;
-  node.evaluate = function (this: unknown, ...args: unknown[]) {
-    return compatDecimalResult(original.apply(this, args), instanceCtor);
-  };
-  marker[nodeEvaluateWrapped] = true;
+  // Not enumerable, and no marker property: a node that compat returns has the own enumerable
+  // keys of the node that mathjs returns, so the two compare equal key by key (#1790).
+  Object.defineProperty(node, 'evaluate', {
+    value: function (this: unknown, ...args: unknown[]) {
+      return compatDecimalResult(original.apply(this, args), instanceCtor);
+    },
+    writable: true,
+    configurable: true,
+    enumerable: false,
+  });
+  nodeEvaluateWrapped.add(node);
 }
 
 /** Give a native decimal result the compatibility display convention (deep). */

@@ -211,6 +211,23 @@ export function withFractionRejection(fn: UnaryLike): (...args: unknown[]) => un
   });
 }
 
+/**
+ * mathjs `log(x, base)` asks fraction.js for the logarithm of two Fractions and
+ * returns it when it is rational (`log(1/3, 3)` is the Fraction -1). `simplify`
+ * folds `log(1/3, 3)` to -1 through it (#1790). Any other Fraction argument
+ * reaches the wrapped function.
+ */
+export function withFractionLogarithm(fn: UnaryLike): (...args: unknown[]) => unknown {
+  return keepSurface(fn, (...args: unknown[]): unknown => {
+    if (args.length === 2 && isFractionLike(args[0]) && isFractionLike(args[1])) {
+      const x = args[0] as { log?: (base: unknown) => unknown };
+      const result = typeof x.log === 'function' ? x.log(args[1]) : null;
+      if (result !== null) return result;
+    }
+    return apply(fn, args);
+  });
+}
+
 // =============================================================================
 // #1587 — count of a boolean is the string length
 // =============================================================================
@@ -373,6 +390,31 @@ export function withBigIntStatisticsStrings(
       return BigInt(result);
     }
     return result;
+  });
+}
+
+/**
+ * mathjs converts a Fraction to a Complex when the other operand of an arithmetic function is
+ * a Complex (`pow(fraction(1), complex(0, 1.5))` is the Complex 1). The compat functions
+ * threw on that mix. `simplify` meets it when a folded constant is Complex (#1790).
+ *
+ * @param fn - `add`, `subtract`, `multiply`, `divide` or `pow` of an instance.
+ * @param toComplex - Build the Complex of the instance from a real part.
+ */
+export function withFractionToComplex(
+  fn: UnaryLike,
+  toComplex: (re: number, im: number) => unknown
+): (...args: unknown[]) => unknown {
+  return keepSurface(fn, (...args: unknown[]): unknown => {
+    if (args.length >= 2 && args.some(isComplexLike) && args.some(isFractionLike)) {
+      return apply(
+        fn,
+        args.map((arg) =>
+          isFractionLike(arg) ? toComplex((arg as { valueOf(): number }).valueOf(), 0) : arg
+        )
+      );
+    }
+    return apply(fn, args);
   });
 }
 

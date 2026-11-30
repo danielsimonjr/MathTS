@@ -7,6 +7,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import * as oracle from 'mathjs';
+import * as compatNamed from '../src/index.js';
 import { all, create } from '../src/index.js';
 
 const math = create(all);
@@ -21,6 +22,7 @@ interface RationalizeApi {
 }
 
 const compatApi = math as unknown as RationalizeApi;
+const compatNamedApi = compatNamed as unknown as RationalizeApi;
 const oracleApi = oracle as unknown as RationalizeApi;
 
 interface DetailedResult {
@@ -349,6 +351,10 @@ describe('#1794 adversarial sweep', () => {
       'sin(3)*x+7^6',
       '(x+y)^4',
       'x^10 - 1',
+      // #1846: the last digit of a decimal expansion follows the float order of mathjs.
+      '(0.1*x+0.2)^4',
+      '(0.1x+0.2)^4',
+      '(0.3x - 0.7)^3',
     ]) {
       expectParity(expr);
     }
@@ -383,8 +389,105 @@ describe('#1794 adversarial sweep', () => {
       '(x^2+1)^2 - x^4',
       '((x+1)^3 - x^3)/(x+2)',
       '(x+1)^3 - x^3 + 1/x',
+      // #1846: mathjs 15.3.0 throws `Invalid ^ placing` on these.
+      '-(x+1)^2 + x^2',
+      '-(x+1)^3 + x^3',
+      '-(x+2)^2 + x^2 + 1',
     ]) {
       expectParity(expr);
+    }
+  });
+});
+
+/** The number of `toJSON` calls on the nodes of `api` during `run`: a cost without a clock. */
+function countToJson(api: RationalizeApi, run: () => void): number {
+  const prototypes = new Set<Record<string, (...args: unknown[]) => unknown>>();
+  for (const expr of ['a + b', '2', 'x', 'f(x)', '(x)', '-x']) {
+    let proto = Object.getPrototypeOf(api.parse(expr)) as Record<
+      string,
+      (...args: unknown[]) => unknown
+    > | null;
+    while (proto !== null && proto !== Object.prototype) {
+      if (Object.hasOwn(proto, 'toJSON')) {
+        prototypes.add(proto);
+        break;
+      }
+      proto = Object.getPrototypeOf(proto) as typeof proto;
+    }
+  }
+  let calls = 0;
+  const saved = [...prototypes].map((proto) => [proto, proto.toJSON] as const);
+  for (const [proto, original] of saved) {
+    proto.toJSON = function (this: unknown, ...args: unknown[]) {
+      calls++;
+      return original.apply(this, args);
+    };
+  }
+  try {
+    run();
+  } finally {
+    for (const [proto, original] of saved) proto.toJSON = original;
+  }
+  return calls;
+}
+
+const SURFACES_1846: ReadonlyArray<{
+  name: string;
+  oracle: RationalizeApi;
+  compat: RationalizeApi;
+}> = [
+  { name: 'named exports', oracle: oracleApi, compat: compatNamedApi },
+  {
+    name: 'create(all) instance',
+    oracle: oracle.create(oracle.all) as unknown as RationalizeApi,
+    compat: compatApi,
+  },
+];
+
+describe('#1846 the three remaining differences, on both surfaces', () => {
+  it('row 1: mathjs throws `Invalid ^ placing`, and so does compat', () => {
+    for (const { name, oracle: o, compat: c } of SURFACES_1846) {
+      for (const expr of ['-(x+1)^2 + x^2', '-(x+1)^3 + x^3']) {
+        const expected = plain(o, expr);
+        expect(expected, `${expr} [${name}]`).toBe('THROW Error: Invalid ^ placing');
+        expect(plain(c, expr), `${expr} [${name}]`).toBe(expected);
+        expect(detailed(c, expr), `${expr} detailed [${name}]`).toBe(detailed(o, expr));
+      }
+    }
+  });
+
+  it('row 2: decimal expansions have the digits of mathjs', () => {
+    for (const { name, oracle: o, compat: c } of SURFACES_1846) {
+      for (const expr of ['(0.1*x+0.2)^4', '(0.1x+0.2)^4']) {
+        const expected = plain(o, expr);
+        expect(expected, `${expr} [${name}]`).toContain('8.000000000000003e-4 * x ^ 3');
+        expect(plain(c, expr), `${expr} [${name}]`).toBe(expected);
+        expect(detailed(c, expr), `${expr} detailed [${name}]`).toBe(detailed(o, expr));
+      }
+    }
+  });
+
+  // A wall clock on a shared runner measures the other processes as well. The rule engine
+  // serializes nodes to tell its matches apart, so the number of `toJSON` calls is its cost.
+  it('row 3: the implicit form costs no more than the explicit form, nor than in mathjs', () => {
+    for (const power of [4, 5]) {
+      const implicit = `(2x+1)^${power}`;
+      const explicit = `(2*x+1)^${power}`;
+      let implicitText = '';
+      let explicitText = '';
+      const compatImplicit = countToJson(compatNamedApi, () => {
+        implicitText = plain(compatNamedApi, implicit);
+      });
+      const compatExplicit = countToJson(compatNamedApi, () => {
+        explicitText = plain(compatNamedApi, explicit);
+      });
+      const oracleImplicit = countToJson(oracleApi, () => {
+        expect(plain(oracleApi, implicit)).toBe(implicitText);
+      });
+      expect(implicitText).toBe(explicitText);
+      expect(oracleImplicit).toBeGreaterThan(0);
+      expect(compatImplicit, implicit).toBeLessThanOrEqual(compatExplicit);
+      expect(compatImplicit, implicit).toBeLessThanOrEqual(oracleImplicit);
     }
   });
 });

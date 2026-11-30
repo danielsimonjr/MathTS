@@ -1185,6 +1185,7 @@ import { createResolve } from '../algebra/resolve.js';
 import { createSubstitute } from '../algebra/substitute.js';
 import {
   createSimplifyConstant,
+  createReferenceSimplifyConstant,
   createSelectedSimplifyConstant,
 } from '../algebra/simplifyConstant.js';
 import { createUtil as createSimplifyUtil } from '../algebra/simplify/util.js';
@@ -1526,7 +1527,7 @@ import { createCorr, createSelectedCorr } from '../statistics/corr.js';
 import { createMad } from '../statistics/mad.js';
 import { createStd } from '../statistics/std.js';
 import { createSetSymDifference } from '../set/setSymDifference.js';
-import { createSimplify } from '../algebra/simplify.js';
+import { createRuleListSimplify, createSimplify } from '../algebra/simplify.js';
 
 const factoryEigs = createEigs(factoryScope as Parameters<typeof createEigs>[0]);
 factoryScope.eigs = factoryEigs;
@@ -1615,7 +1616,7 @@ export type { MathNode, StringOptions, SimplifyOptions } from '../scalar-node-br
 
 import { createDerivative } from '../algebra/derivative.js';
 import { createNorm } from '../arithmetic/norm.js';
-import { createRationalize } from '../algebra/rationalize.js';
+import { createRationalize, createRuleEngineRationalize } from '../algebra/rationalize.js';
 import { createSetUnion } from '../set/setUnion.js';
 import { createSymbolicEqual } from '../algebra/symbolicEqual.js';
 
@@ -3648,9 +3649,12 @@ function compatFactoryExports(): {
   createGamma: typeof createSelectedGamma;
   createSymbolicEqual: typeof createSymbolicEqual;
   createRationalize: typeof createRationalize;
+  createRuleEngineRationalize: typeof createRuleEngineRationalize;
   createDerivative: typeof createDerivative;
   createSimplify: typeof createSimplify;
+  createRuleListSimplify: typeof createRuleListSimplify;
   createSimplifyConstant: typeof createSelectedSimplifyConstant;
+  createReferenceSimplifyConstant: typeof createReferenceSimplifyConstant;
   createSimplifyCore: typeof createSimplifyCore;
   createString: typeof createSelectedString;
   createBoolean: typeof createSelectedBoolean;
@@ -3990,9 +3994,12 @@ function compatFactoryExports(): {
     createGamma: createSelectedGamma,
     createSymbolicEqual,
     createRationalize,
+    createRuleEngineRationalize,
     createDerivative,
     createSimplify,
+    createRuleListSimplify,
     createSimplifyConstant: createSelectedSimplifyConstant,
+    createReferenceSimplifyConstant,
     createSimplifyCore,
     createString: createSelectedString,
     createBoolean: createSelectedBoolean,

@@ -88,6 +88,34 @@ function withUnits(
   };
 }
 
+function isCollection(value: unknown): boolean {
+  return (
+    Array.isArray(value) ||
+    (typeof value === 'object' &&
+      value !== null &&
+      (value as { isMatrix?: unknown }).isMatrix === true)
+  );
+}
+
+/**
+ * The `any, any` signature of mathjs `equal`: `null` equals `null` only, and `undefined` equals
+ * `undefined` only. A collection operand takes the element-wise signatures instead. `simplify`
+ * relies on it: a rule constant is compared with the `value` of every node, which a symbol
+ * does not have (#1790).
+ */
+function withNullishEquality(op: UnitFactoryOp): UnitFactoryOp {
+  return function (this: unknown, ...args: unknown[]) {
+    if (args.length === 2 && !isCollection(args[0]) && !isCollection(args[1])) {
+      const [x, y] = args;
+      if (x === null) return y === null;
+      if (y === null) return false;
+      if (x === undefined) return y === undefined;
+      if (y === undefined) return false;
+    }
+    return Reflect.apply(op, this, args);
+  } as UnitFactoryOp;
+}
+
 function wrapUnequal(native: UnitFactoryOp, factoryEqual: UnitFactoryOp): UnitFactoryOp {
   return (x: unknown, y: unknown) => {
     if (!isUnit(x) || !isUnit(y)) {
@@ -158,7 +186,7 @@ export function applyUnitRelationalParity(ops: UnitRelationalOps): UnitRelationa
     factory_equal as unknown as import('@danielsimonjr/mathts-core').TypedFunction
   ) as UnitFactoryOp;
 
-  const equal = withUnits(ops.equal, factoryEqual, true);
+  const equal = withNullishEquality(withUnits(ops.equal, factoryEqual, true));
   const unequal = wrapUnequal(ops.unequal, factoryEqual);
   const equalScalar = withUnits(
     wrapEqualForMathjsFraction(

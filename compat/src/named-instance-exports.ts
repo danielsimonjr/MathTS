@@ -36,7 +36,6 @@ import { instanceSymbols } from './instance-symbols.js';
 import {
   createMathjsRange,
   createMathjsRangeEvaluate,
-  createMathjsSymbolicEqual,
   createMathjsZeta,
 } from './mathjs-parity-1585.js';
 import {
@@ -88,6 +87,15 @@ function getDefaultInstance(): Record<string, unknown> {
     throw new Error('compat default instance source is not bound by src/index.ts');
   }
   return (defaultInstance ??= createInstance(allBundle, moduleDefaults));
+}
+
+/**
+ * The default compatibility instance, which is created on first use.
+ *
+ * @returns The instance that the named functions share.
+ */
+export function defaultInstanceObject(): Record<string, unknown> {
+  return getDefaultInstance();
 }
 
 /**
@@ -276,10 +284,9 @@ function mathjsZetaDeps(config: () => G18ParityConfig) {
 
 type RangeFn = ((...args: unknown[]) => unknown) & { signatures?: Record<string, unknown> };
 
-/** Instance overrides for #1585 (mathjs zeta / symbolicEqual / range adapters). */
+/** Instance overrides for #1585 (mathjs zeta / range adapters). */
 export function g18InstanceOverrides(config: () => G18ParityConfig): {
   zeta: ReturnType<typeof createMathjsZeta>;
-  symbolicEqual: ReturnType<typeof createMathjsSymbolicEqual>;
   range: ReturnType<typeof createMathjsRange>;
   rangeEvaluate: ReturnType<typeof createMathjsRangeEvaluate>;
 } {
@@ -290,16 +297,12 @@ export function g18InstanceOverrides(config: () => G18ParityConfig): {
   });
   return {
     zeta: createMathjsZeta(mathjsZetaDeps(config)),
-    symbolicEqual: createMathjsSymbolicEqual({ typed: g18Typed }),
     range,
     rangeEvaluate: createMathjsRangeEvaluate(range, g18Typed),
   };
 }
 
 const namedZeta = createMathjsZeta(mathjsZetaDeps(() => mathFunctions.config() as G18ParityConfig));
-const namedSymbolicEqual = /* #__PURE__ */ withMathjsErrors(
-  createMathjsSymbolicEqual({ typed: g18Typed })
-);
 const namedRange = createMathjsRange({
   nativeRange: mathFunctions.range as RangeFn,
   config: () => mathFunctions.config() as G18ParityConfig,
@@ -332,7 +335,6 @@ export {
   namedXgcd as xgcd,
   namedLgamma as lgamma,
   namedRange as range,
-  namedSymbolicEqual as symbolicEqual,
   namedZeta as zeta,
 };
 
