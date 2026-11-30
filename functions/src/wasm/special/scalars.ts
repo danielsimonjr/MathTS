@@ -71,11 +71,12 @@ export function cosPiScalar(x: f64): f64 {
 //
 // - ln x (`gammaLnDD`): x = m·2^k with m in [1/√2, √2), ln m = 2·atanh(s), s = (m − 1)/(m + 1),
 //   |s| ≤ 0.1716; s, s² and s²/3 as double-doubles, the remaining series s⁴/5 + … in double.
-// - ln Γ(z) for z ≥ 12 (`gammaStirlingDD`): Stirling's series
+// - ln Γ(z) for z ≥ 8 (`gammaStirlingDD`): Stirling's series
 //   ln Γ(z) = (z − ½)(ln z − 1) + (½ ln 2π − ½) + Σ_{k=1}^{10} B_2k / (2k(2k − 1) z^(2k−1)),
-//   the product and sums in double-double, the series (below 0.007) in double; the truncation
-//   error at z = 12 is below 2e-22.
-// - 0 < x < 12: ln Γ(x) = ln Γ(x + n) − ln(x(x + 1)…(x + n − 1)), the product exact as a
+//   the product, the sums and the first series term 1/(12z) in double-double, the rest of the
+//   series (below 6e-6) in double; the truncation error (the first omitted term,
+//   B_22/(22·21·z^21)) is below 2e-18 at z = 8, where ln Γ(8) = 8.5.
+// - 0 < x < 8: ln Γ(x) = ln Γ(x + n) − ln(x(x + 1)…(x + n − 1)), the product exact as a
 //   double-double; near the zeros at 1 and 2 (|x − 1| ≤ 0.1, |x − 2| ≤ 0.1) the Taylor series
 //   ln Γ(1 + ε) = −γε + Σ_{k≥2} (−1)^k ζ(k) ε^k / k and ln Γ(2 + ε) = ln Γ(1 + ε) + ln(1 + ε),
 //   which keep the relative accuracy of the small result (ε = x − 1 or x − 2 is exact).
@@ -107,19 +108,37 @@ export function gammaProdErr(a: f64, b: f64, p: f64): f64 {
   return ah * bh - p + ah * bl + al * bh + al * bl;
 }
 
+/**
+ * 2^k for an integer k in [−1022, 1023], exactly, by binary powering of 2 (every factor and product
+ * is a power of two in range). `2 ** k` gives the same value but costs about 85 ns on V8, where
+ * this loop takes a few: it dominated the logarithm of `lgammaScalar`.
+ */
+export function gammaPow2(k: f64): f64 {
+  // Integer operations on |k| ≤ 1100 (a double `%` is a library call on V8).
+  let a = (k < 0 ? -k : k) | 0;
+  let p = 1;
+  let b = 2;
+  while (a !== 0) {
+    if ((a & 1) !== 0) p *= b;
+    a >>= 1;
+    if (a !== 0) b *= b;
+  }
+  return k < 0 ? 1 / p : p;
+}
+
 /** x · 2^e for an integer e in about ±2200, by factors that are themselves finite doubles. */
 export function gammaScale2(x: f64, e: f64): f64 {
   let v = x;
   let k = e;
   while (k > 1000) {
-    v *= 2 ** 1000;
+    v *= 1.0715086071862673e301; // 2^1000
     k -= 1000;
   }
   while (k < -1000) {
-    v *= 2 ** -1000;
+    v *= 9.332636185032189e-302; // 2^-1000
     k += 1000;
   }
-  return v * 2 ** k;
+  return v * gammaPow2(k);
 }
 
 /** (ah + al)·(bh + bl) as a double-double into out[0], out[1] (|ah| ≤ 2^995). */
@@ -157,12 +176,20 @@ export function gammaDivSmallDD(h: f64, l: f64, c: f64, out: f64[]): void {
  * error below 2e-20 (the double tail of the atanh series) plus 1e-32·|ln x|.
  */
 export function gammaLnDD(x: f64, out: f64[]): void {
-  let k = Math.round(Math.log2(x));
-  let m = gammaScale2(x, -k);
-  if (m > 1.4142135623730951) {
+  // x = m·2^k with m in [1/√2, √2): halving or doubling (exact) for |k| ≤ 64, the common range,
+  // else a first guess from log2 and an exact scaling. The interval is half-open, so the result
+  // does not depend on the guess.
+  let k = 0;
+  let m = x;
+  if (x > 1.8446744073709552e19 || x < 5.421010862427522e-20) {
+    k = Math.round(Math.log2(x));
+    m = gammaScale2(x, -k);
+  }
+  while (m > 1.4142135623730951) {
     m *= 0.5;
     k += 1;
-  } else if (m < 0.7071067811865476) {
+  }
+  while (m < 0.7071067811865476) {
     m *= 2;
     k -= 1;
   }
@@ -213,7 +240,7 @@ export function gammaLnDD(x: f64, out: f64[]): void {
 }
 
 /**
- * ln Γ(z) for z = zh + zl ≥ 12 by Stirling's series (see the section comment), as a double-double
+ * ln Γ(z) for z = zh + zl ≥ 8 by Stirling's series (see the section comment), as a double-double
  * into out[0], out[1]. Overflows to +Infinity above about 2.55e305, as ln Γ does.
  */
 export function gammaStirlingDD(zh: f64, zl: f64, out: f64[]): void {
@@ -225,7 +252,7 @@ export function gammaStirlingDD(zh: f64, zl: f64, out: f64[]): void {
   const ah = zh - 0.5;
   const al = gammaSumErr(zh, -0.5, ah) + zl;
   // (z − ½)(ln z − 1), with a power-of-two scale where Dekker's split would overflow.
-  const sc = ah > 2 ** 900 ? 2 ** -100 : 1;
+  const sc = ah > 8.452712498170644e270 ? 7.888609052210118e-31 : 1; // 2^900, 2^-100
   gammaMulDD(ah * sc, al * sc, l1h, l1l, out);
   const ph = out[0] / sc;
   const pl = out[1] / sc;
@@ -239,7 +266,10 @@ export function gammaStirlingDD(zh: f64, zl: f64, out: f64[]): void {
   // series, below 1.7e-6, in double.
   const w = 1 / zh;
   // (Above 2^500 the whole series is below 2^-500 of the result: no correction, and no split.)
-  const wl = zh > 2 ** 500 ? 0 : (1 - zh * w - gammaProdErr(zh, w, zh * w)) / zh - (w * zl) / zh;
+  const wl =
+    zh > 3.273390607896142e150 /* 2^500 */
+      ? 0
+      : (1 - zh * w - gammaProdErr(zh, w, zh * w)) / zh - (w * zl) / zh;
   const w2 = w * w;
   const rest =
     w *
@@ -364,6 +394,89 @@ export function gammaNearOneTwoDD(eh: f64, el: f64, two: boolean, out: f64[]): v
 }
 
 /**
+ * ln Γ(2 + ε) for |ε| ≤ 0.5, ε = eh + el, into out[0], out[1]: the Taylor series at 2,
+ * (1 − γ)ε + Σ_{k≥2} (−1)^k (ζ(k) − 1) ε^k / k, whose terms fall like 2^-k·|ε|^k; with 30 terms
+ * (to k = 32) the truncation is below 3e-20 at |ε| = 0.5. The first two terms are double-doubles,
+ * the rest (below 0.012) is in double. The common mid-range of `lgammaScalar` (0.5 ≤ x < 8) shifts
+ * to this series with one logarithm instead of Stirling's series with two.
+ */
+export function gammaNearTwoWideDD(eh: f64, el: f64, out: f64[]): void {
+  const e = eh;
+  const rest =
+    e *
+    e *
+    e *
+    (-0.0673523010531981 +
+      e *
+        (0.020580808427784546 +
+          e *
+            (-0.007385551028673986 +
+              e *
+                (0.0028905103307415234 +
+                  e *
+                    (-0.001192753911703261 +
+                      e *
+                        (0.0005096695247430425 +
+                          e *
+                            (-0.00022315475845357939 +
+                              e *
+                                (9.945751278180853e-5 +
+                                  e *
+                                    (-4.492623673813314e-5 +
+                                      e *
+                                        (2.050721277567069e-5 +
+                                          e *
+                                            (-9.439488275268397e-6 +
+                                              e *
+                                                (4.374866789907488e-6 +
+                                                  e *
+                                                    (-2.039215753801366e-6 +
+                                                      e *
+                                                        (9.55141213040742e-7 +
+                                                          e *
+                                                            (-4.492469198764566e-7 +
+                                                              e *
+                                                                (2.1207184805554665e-7 +
+                                                                  e *
+                                                                    (-1.0043224823968099e-7 +
+                                                                      e *
+                                                                        (4.7698101693639804e-8 +
+                                                                          e *
+                                                                            (-2.2711094608943164e-8 +
+                                                                              e *
+                                                                                (1.0838659214896955e-8 +
+                                                                                  e *
+                                                                                    (-5.183475041970047e-9 +
+                                                                                      e *
+                                                                                        (2.4836745438024785e-9 +
+                                                                                          e *
+                                                                                            (-1.1921401405860912e-9 +
+                                                                                              e *
+                                                                                                (5.731367241678862e-10 +
+                                                                                                  e *
+                                                                                                    (-2.7595228851242334e-10 +
+                                                                                                      e *
+                                                                                                        (1.330476437424449e-10 +
+                                                                                                          e *
+                                                                                                            (-6.4229645638381e-11 +
+                                                                                                              e *
+                                                                                                                (3.1044247747322276e-11 +
+                                                                                                                  e *
+                                                                                                                    (-1.5021384080754142e-11 +
+                                                                                                                      e *
+                                                                                                                        7.275974480239079e-12)))))))))))))))))))))))))))));
+  gammaMulDD(eh, el, eh, el, out);
+  const e2h = out[0];
+  const e2l = out[1];
+  gammaMulDD(0.3224670334241132, 1.520336175199238e-17, e2h, e2l, out);
+  const bh = out[0];
+  const bl = out[1];
+  gammaMulDD(0.42278433509846713, 4.942915152430645e-18, eh, el, out);
+  gammaAddDD(out[0], out[1], bh, bl, out);
+  gammaAddDD(out[0], out[1], rest, 0, out);
+}
+
+/**
  * sin(πx) as a double-double into out[0], out[1], for a finite x: the exact reduction of
  * `sinPiScalar` to t in [0, ¼] and a sine or cosine of u = πt (π as a double-double), whose
  * Taylor series has its terms up to u⁴ in double-double and the rest (below 5e-5) in double.
@@ -456,11 +569,11 @@ export function gammaSinPiDD(x: f64, out: f64[]): void {
  */
 export function gammaLogAbsDD(x: f64, out: f64[]): void {
   out[2] = 1;
-  if (x >= 12) {
+  if (x >= 8) {
     gammaStirlingDD(x, 0, out);
     return;
   }
-  if (x > 0 && x < 2 ** -54) {
+  if (x > 0 && x < 5.551115123125783e-17 /* 2^-54 */) {
     // ln Γ(x) = −ln x − γx + O(x²), and x² is below 2^-108 of ln x.
     gammaLnDD(x, out);
     gammaAddDD(-out[0], -out[1], -0.5772156649015329 * x, 0, out);
@@ -471,13 +584,40 @@ export function gammaLogAbsDD(x: f64, out: f64[]): void {
       gammaNearOneTwoDD(x - 1, 0, false, out);
       return;
     }
-    if (Math.abs(x - 2) <= 0.1) {
-      gammaNearOneTwoDD(x - 2, 0, true, out);
+    if (x >= 1.5) {
+      // x = t + j with t in [1.5, 2.5) (x − j is exact): ln Γ(x) = ln Γ(t) + ln((x − 1)…(x − j)).
+      const j = Math.floor(x - 1.5);
+      gammaNearTwoWideDD(x - j - 2, 0, out);
+      if (j === 0) return;
+      const sh = out[0];
+      const sl = out[1];
+      let ph = x - 1;
+      let pl = 0;
+      for (let i = 2; i <= j; i++) {
+        gammaMulDD(ph, pl, x - i, 0, out);
+        ph = out[0];
+        pl = out[1];
+      }
+      gammaLnDD(ph, out);
+      gammaAddDD(sh, sl, out[0], out[1] + pl / ph, out);
       return;
     }
-    // ln|Γ(x)| = ln Γ(x + n) − ln|x(x + 1)…(x + n − 1)|, x + n ≥ 12; each factor is an exact
+    if (x >= 0.5) {
+      // ln Γ(x) = ln Γ(x + 1) − ln x, x + 1 in [1.5, 2.5) as a two-sum.
+      const th = x + 1;
+      const tl = gammaSumErr(x, 1, th);
+      gammaNearTwoWideDD(th - 2, tl, out);
+      const sh = out[0];
+      const sl = out[1];
+      gammaLnDD(x, out);
+      gammaAddDD(sh, sl, -out[0], -out[1], out);
+      return;
+    }
+    // ln|Γ(x)| = ln Γ(x + n) − ln|x(x + 1)…(x + n − 1)|, x + n ≥ 8 (≥ 12 for x < 0); each factor is an exact
     // two-sum, and the product a double-double.
-    const n = Math.ceil(12 - x);
+    // Shift to 8 for x > 0; to 12 for x < 0, where ln|Γ| has zeros and the truncation error of
+    // Stirling's series at 8 (2e-18) would be ulps of a small result.
+    const n = Math.ceil((x > 0 ? 8 : 12) - x);
     let ph = x;
     let pl = 0;
     for (let i = 1; i < n; i++) {
@@ -632,6 +772,7 @@ export function gammaNonIntegerScalar(x: f64): f64 {
 export const LGAMMA_KERNEL_DEPS = [
   gammaSumErr,
   gammaProdErr,
+  gammaPow2,
   gammaScale2,
   gammaMulDD,
   gammaAddDD,
@@ -639,6 +780,7 @@ export const LGAMMA_KERNEL_DEPS = [
   gammaLnDD,
   gammaStirlingDD,
   gammaNearOneTwoDD,
+  gammaNearTwoWideDD,
   gammaSinPiDD,
   gammaLogAbsDD,
   gammaExpDD,

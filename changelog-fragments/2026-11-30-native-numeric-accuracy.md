@@ -7,3 +7,7 @@
 ### Changed
 
 - **Mixed arguments of `composition` and `stirlingS2` (#1872):** a number argument gives a number (`composition(5n, 2)` was a BigNumber), a Fraction with a BigNumber throws the "Cannot implicitly convert" error. `stirlingS2` of a bigint and a number stays a bigint, as in mathjs (compat re-exports it).
+- **Exact bigint quotients (#1872):** `divide(bigint, bigint)` and the `/` operator return the exact Fraction for every pair (`divide(3n, 2n)` was `1n`); the new `floorDivide` (number, bigint, Fraction, BigNumber) is the floored integer division of the floored `mod`. `pow(bigint, bigint)` with a negative exponent is a RangeError naming `pow(fraction(a), b)`; a bigint with a number in `subtract`, `divide` and `pow` gives a number, as in `add`.
+- **A Fraction argument of exp, log, sin, cbrt and the other real transcendental functions takes the number row (#1872):** `exp(fraction(0))` was the Complex 1.
+- **Plain number-theory helpers (#1872):** `chineseRemainder` is exact on bigints (and throws for numbers above 2^53 − 1 instead of losing digits), `digitSum` of a bigint is a bigint, `isPerfect` accepts bigints, `modPow` of numbers returns a number.
+- **lgamma speed:** the double-double path costs about 120–160 ns per call in the mid-range (first version 240–490 ns); the WASM `lgamma_f64` kernel dispatches from 131,072 elements (two benchmark runs).

@@ -296,9 +296,13 @@ describe('#1860 mean, pow and lgamma of exact values', () => {
     expect(mean([1n, 2])).toBe(1.5);
   });
 
-  it('a negative bigint exponent gives the exact Fraction', () => {
-    expect((pow(5n, -2n) as Fraction).equals(frac(1n, 25n))).toBe(true);
-    expect((pow(-2n, -3n) as Fraction).equals(frac(-1n, 8n))).toBe(true);
+  it('a negative bigint exponent is a RangeError that names the Fraction form (#1872)', () => {
+    // #1872: pow of two bigints is a bigint for every exponent value; before, a negative exponent
+    // returned the Fraction 1/25, a type that depended on the sign of the exponent. The exact
+    // rational is pow(fraction(a), b).
+    expect(() => pow(5n, -2n)).toThrow(/pow\(fraction\(5\), -2\)/);
+    expect((pow(fraction(5), -2n) as Fraction).equals(frac(1n, 25n))).toBe(true);
+    expect((pow(fraction(-2), -3n) as Fraction).equals(frac(-1n, 8n))).toBe(true);
     expect(pow(5n, 2n)).toBe(25n);
     expect(() => pow(0n, -1n)).toThrow(RangeError);
   });

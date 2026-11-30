@@ -388,7 +388,7 @@
     },
     "divide": {
       "signatures": 23,
-      "ok": 22,
+      "ok": 21,
       "native": "typed",
       "owner": "functions"
     },
@@ -724,13 +724,13 @@
     },
     "log": {
       "signatures": 5,
-      "ok": 4,
+      "ok": 5,
       "native": "typed",
       "owner": "functions"
     },
     "log10": {
       "signatures": 6,
-      "ok": 4,
+      "ok": 5,
       "native": "typed",
       "owner": "functions"
     },
@@ -742,7 +742,7 @@
     },
     "log2": {
       "signatures": 6,
-      "ok": 5,
+      "ok": 6,
       "native": "typed",
       "owner": "functions"
     },
@@ -1841,6 +1841,17 @@
       }
     },
     {
+      "fn": "divide",
+      "sig": "bigint,bigint",
+      "cls": "kind-differs",
+      "verdict": "unreviewed",
+      "sample": {
+        "args": "2n, 2n",
+        "mathjs": "{\"k\":\"bigint\",\"v\":\"1\"}",
+        "native": "{\"k\":\"Fraction\",\"v\":1}"
+      }
+    },
+    {
       "fn": "divideScalar",
       "sig": "Unit,Complex",
       "cls": "value-differs",
@@ -2217,18 +2228,6 @@
       }
     },
     {
-      "fn": "log",
-      "sig": "bigint",
-      "cls": "kind-differs",
-      "verdict": "equivalent",
-      "note": "log(2n) is a BigNumber natively, a number in mathjs; same value to 1e-9",
-      "sample": {
-        "args": "2n",
-        "mathjs": "{\"k\":\"number\",\"v\":0.6931471806}",
-        "native": "{\"k\":\"BigNumber\",\"v\":0.6931471806}"
-      }
-    },
-    {
       "fn": "log10",
       "sig": "Complex",
       "cls": "value-differs",
@@ -2238,30 +2237,6 @@
         "args": "cx(0,0)",
         "mathjs": "{\"k\":\"Complex\",\"v\":[\"Infinity\",\"Infinity\"]}",
         "native": "{\"k\":\"Complex\",\"v\":[\"-Infinity\",0]}"
-      }
-    },
-    {
-      "fn": "log10",
-      "sig": "bigint",
-      "cls": "kind-differs",
-      "verdict": "equivalent",
-      "note": "log10(2n) is a BigNumber natively; see log(bigint)",
-      "sample": {
-        "args": "2n",
-        "mathjs": "{\"k\":\"number\",\"v\":0.3010299957}",
-        "native": "{\"k\":\"BigNumber\",\"v\":0.3010299957}"
-      }
-    },
-    {
-      "fn": "log2",
-      "sig": "bigint",
-      "cls": "kind-differs",
-      "verdict": "equivalent",
-      "note": "log2(2n) is a BigNumber natively; see log(bigint)",
-      "sample": {
-        "args": "2n",
-        "mathjs": "{\"k\":\"number\",\"v\":1}",
-        "native": "{\"k\":\"BigNumber\",\"v\":1}"
       }
     },
     {
@@ -2894,7 +2869,7 @@
       "note": "random(max) is uniform on [0, max); max = -3 gives an empty interval, and mathjs draws from (-3, 0] instead. NumPy documents Generator.uniform(low, high) with high < low as officially undefined",
       "sample": {
         "args": "-3",
-        "mathjs": "{\"k\":\"number\",\"v\":-1.650305047}",
+        "mathjs": "{\"k\":\"number\",\"v\":-1.943849509}",
         "native": "RangeError: max must be non-negative"
       }
     },
@@ -2954,7 +2929,7 @@
       "note": "randomInt(max) draws from [0, max); max = -3 leaves no integer to draw, and mathjs returns a value outside that set. NumPy Generator.integers(-3) (one bound, read as [0, -3)) raises ValueError",
       "sample": {
         "args": "-3n",
-        "mathjs": "{\"k\":\"bigint\",\"v\":\"-1\"}",
+        "mathjs": "{\"k\":\"bigint\",\"v\":\"-3\"}",
         "native": "RangeError: max must be a positive integer"
       }
     },
@@ -2978,7 +2953,7 @@
       "note": "randomInt(max) draws from [0, max); max = -3 leaves no integer to draw, and mathjs returns a value outside that set. NumPy Generator.integers(-3) (one bound, read as [0, -3)) raises ValueError",
       "sample": {
         "args": "-3",
-        "mathjs": "{\"k\":\"number\",\"v\":-3}",
+        "mathjs": "{\"k\":\"number\",\"v\":-1}",
         "native": "RangeError: max must be a positive integer"
       }
     },

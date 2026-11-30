@@ -694,7 +694,7 @@ function lgammaComplex(z: Complex): Complex {
 function lgammaOfBigint(n: bigint): number {
   if (n <= 0n) return Infinity;
   const h = Number(n);
-  if (h < 12) return lgammaScalar(h);
+  if (h < 8) return lgammaScalar(h);
   if (h === Infinity) return Infinity;
   const l = Number(n - BigInt(h));
   const out = [0, 0];

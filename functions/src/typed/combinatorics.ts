@@ -963,52 +963,72 @@ export const jacobiSymbol = mathTyped('jacobiSymbol', {
  * // x === 2 (mod 3), x === 3 (mod 5), x === 2 (mod 7)
  */
 export const chineseRemainder = mathTyped('chineseRemainder', {
-  'Array, Array': (remainders: number[], moduli: number[]): number => {
-    if (remainders.length !== moduli.length) {
-      throw new Error('chineseRemainder: remainders and moduli must have same length');
-    }
-    if (remainders.length === 0) {
-      throw new Error('chineseRemainder: arrays must be non-empty');
-    }
-
-    const n = remainders.length;
-    let M = 1;
-    for (let i = 0; i < n; i++) {
-      if (moduli[i] < 1 || !Number.isInteger(moduli[i])) {
-        throw new Error('chineseRemainder: moduli must be positive integers');
-      }
-      M *= moduli[i];
-    }
-
-    let x = 0;
-    for (let i = 0; i < n; i++) {
-      const Mi = M / moduli[i];
-      const yi = _modInverse(Mi, moduli[i]);
-      if (yi === -1) {
-        throw new Error('chineseRemainder: moduli must be pairwise coprime');
-      }
-      x += remainders[i] * Mi * yi;
-    }
-    return ((x % M) + M) % M;
-  },
+  'Array, Array': (remainders: (number | bigint)[], moduli: (number | bigint)[]): number | bigint =>
+    chineseRemainderExact(remainders, moduli),
 });
 
 /**
- * Modular multiplicative inverse of a mod m using extended Euclidean algorithm.
- * Returns -1 if inverse doesn't exist.
+ * The CRT solution, computed exactly on bigints (#1872). The rule of the number-theory helpers: a
+ * bigint entry gives the exact bigint; all-number entries give a number when the solution is a
+ * safe integer, and a RangeError that asks for bigints otherwise (before, the double arithmetic
+ * lost digits silently once the product of the moduli passed 2^53).
  */
-function _modInverse(a: number, m: number): number {
-  let [old_r, r] = [a, m];
-  let [old_s, s] = [1, 0];
-
-  while (r !== 0) {
-    const q = Math.floor(old_r / r);
-    [old_r, r] = [r, old_r - q * r];
-    [old_s, s] = [s, old_s - q * s];
+function chineseRemainderExact(
+  remainders: (number | bigint)[],
+  moduli: (number | bigint)[]
+): number | bigint {
+  if (remainders.length !== moduli.length) {
+    throw new Error('chineseRemainder: remainders and moduli must have same length');
   }
+  if (remainders.length === 0) {
+    throw new Error('chineseRemainder: arrays must be non-empty');
+  }
+  let anyBigint = false;
+  const big = (v: number | bigint, what: string): bigint => {
+    if (typeof v === 'bigint') {
+      anyBigint = true;
+      return v;
+    }
+    if (!Number.isInteger(v)) throw new Error(`chineseRemainder: ${what} must be integers`);
+    return BigInt(v);
+  };
+  const r = remainders.map((v) => big(v, 'remainders'));
+  const m = moduli.map((v) => {
+    const b = big(v, 'moduli');
+    if (b < 1n) throw new Error('chineseRemainder: moduli must be positive integers');
+    return b;
+  });
+  let M = 1n;
+  for (const mi of m) M *= mi;
+  let x = 0n;
+  for (let i = 0; i < m.length; i++) {
+    const Mi = M / m[i];
+    const yi = modInverseBigInt(Mi % m[i], m[i]);
+    if (yi === undefined) throw new Error('chineseRemainder: moduli must be pairwise coprime');
+    x += r[i] * Mi * yi;
+  }
+  x = ((x % M) + M) % M;
+  if (anyBigint) return x;
+  if (x > BigInt(Number.MAX_SAFE_INTEGER)) {
+    throw new RangeError(
+      `chineseRemainder: the solution ${x} is above 2^53 - 1; pass bigints for an exact bigint`
+    );
+  }
+  return Number(x);
+}
 
-  if (old_r !== 1) return -1;
-  return ((old_s % m) + m) % m;
+/** a^-1 mod m for 0 ≤ a < m, or `undefined` when gcd(a, m) ≠ 1. */
+function modInverseBigInt(a: bigint, m: bigint): bigint | undefined {
+  if (m === 1n) return 0n;
+  let [oldR, r] = [a, m];
+  let [oldS, s] = [1n, 0n];
+  while (r !== 0n) {
+    const q = oldR / r;
+    [oldR, r] = [r, oldR - q * r];
+    [oldS, s] = [s, oldS - q * s];
+  }
+  if (oldR !== 1n) return undefined;
+  return ((oldS % m) + m) % m;
 }
 
 // =============================================================================

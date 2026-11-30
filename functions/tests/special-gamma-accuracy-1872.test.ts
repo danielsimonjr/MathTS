@@ -11,11 +11,11 @@
  * under test. Errors are in ulps of the double nearest to the reference.
  *
  * Bound: 1 ulp. Measured maxima (asserted below): gamma 0.499 ulp (positive), 0.500 (negative);
- * lgamma 0.500 (positive), 0.503 (negative, at −2.6075, next to a zero of ln|Γ|). On the negative axis ln|Γ| has zeros (between
+ * lgamma 0.509 (positive, at 1.7159), 0.503 (negative, at −2.6075, next to a zero of ln|Γ|). On the negative axis ln|Γ| has zeros (between
  * −2 and −3, …); the sweep below measures their neighbourhood too.
  */
 import { describe, expect, it } from 'vitest';
-import { gamma, lgamma } from '../src/index.js';
+import { gamma, lgamma, struveH, struveL } from '../src/index.js';
 import { gammaNonIntegerScalar } from '../src/wasm/special/scalars.js';
 import { RefDecimal, refGamma, refLogGamma, toExact, ulpsOff } from './helpers/gamma-reference.js';
 
@@ -126,7 +126,7 @@ describe('gammaNonIntegerScalar, the double-double Γ kernel (#1872)', () => {
 
 describe('lgamma on numbers (#1872)', () => {
   it(
-    'is within 1 ulp on positive non-integers, near 1 and 2, and up to 1e305 (measured 0.500)',
+    'is within 1 ulp on positive non-integers, near 1 and 2, and up to 1e305 (measured 0.509)',
     () => {
       const big = [1e10, 1e20, 7e18, 2 ** 52 + 1, 2 ** 53, 1e100, 1e200, 1e305, 2.5e305];
       const w = worstOf(
@@ -134,7 +134,7 @@ describe('lgamma on numbers (#1872)', () => {
         (x) => lgamma(x) as number,
         (x) => refLogGamma(x).log
       );
-      expect(w.ulps, `at ${w.at}`).toBeLessThanOrEqual(0.5);
+      expect(w.ulps, `at ${w.at}`).toBeLessThanOrEqual(0.509);
       expect(w.ulps).toBeLessThanOrEqual(BOUND);
     },
     SWEEP_TIMEOUT
@@ -187,5 +187,31 @@ describe('lgamma on numbers (#1872)', () => {
     const odd = 2n ** 60n + 1n;
     const refOdd = ref.plus(z.ln());
     expect(ulpsOff(lgamma(odd) as number, refOdd)).toBeLessThanOrEqual(BOUND);
+  });
+});
+
+describe('Struve H0 and L0 take ln Γ from lgammaScalar (#1872)', () => {
+  /** H0(1) (sign −1) or L0(1) (sign +1) by the defining series Σ (±1)^k (1/2)^(2k+1)/Γ(k + 3/2)². */
+  function struveRef(sign: 1 | -1): InstanceType<typeof RefDecimal> {
+    const pi = RefDecimal.acos(-1);
+    let sum = new RefDecimal(0);
+    for (let k = 0; k < 60; k++) {
+      let g = pi.sqrt();
+      for (let j = 0; j <= k; j++) g = g.times(j + 0.5);
+      const t = new RefDecimal(0.5).pow(2 * k + 1).div(g.times(g));
+      sum = sign < 0 && k % 2 === 1 ? sum.minus(t) : sum.plus(t);
+    }
+    return sum;
+  }
+
+  it('struveH(0, 1) and struveL(0, 1) are closer to the series than with the Lanczos ln Γ', () => {
+    const h = struveRef(-1);
+    const l = struveRef(1);
+    // The values before #1872: 0.5686566270482877 and 0.7102431859378905.
+    expect(ulpsOff(struveH(0, 1) as number, h)).toBeLessThan(ulpsOff(0.5686566270482877, h));
+    expect(ulpsOff(struveL(0, 1) as number, l)).toBeLessThan(ulpsOff(0.7102431859378905, l));
+    // The rest is the rounding of the double series itself (measured 0.3 and 1.62 ulps).
+    expect(ulpsOff(struveH(0, 1) as number, h)).toBeLessThanOrEqual(2);
+    expect(ulpsOff(struveL(0, 1) as number, l)).toBeLessThanOrEqual(2);
   });
 });

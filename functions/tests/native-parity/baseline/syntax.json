@@ -7,11 +7,21 @@
     "mathjs-throws-native-returns": 2,
     "native-missing": 5,
     "native-throws-other": 2,
-    "ok": 1451,
+    "ok": 1450,
     "ok-unsafe": 39,
-    "value-differs": 15
+    "value-differs": 16
   },
   "entries": [
+    {
+      "key": "doc|bigint-config#2: \"7 / 2\"",
+      "cls": "value-differs",
+      "verdict": "native-better",
+      "note": "number: \"bigint\": the quotient of two bigint literals is the exact Fraction natively (#1872: 2/3, 7/2, 1/4), the truncated bigint in mathjs (0n, 3n, 0n); every value computed from it (a * 3, 4/2 + 3 as a Fraction, sqrt(1/2), gamma(1/2) = sqrt(pi), lgamma(1/2)) follows",
+      "sample": {
+        "mathjs": "{\"k\":\"bigint\",\"v\":\"3\"}",
+        "native": "{\"k\":\"Fraction\",\"v\":3.5}"
+      }
+    },
     {
       "key": "doc|bigint-config#3: \"0xffn\"",
       "cls": "mathjs-throws-native-returns",

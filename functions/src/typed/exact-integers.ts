@@ -14,7 +14,8 @@
  *
  * Not exported from the package barrel.
  */
-import { Fraction } from '@danielsimonjr/mathts-core';
+import { Fraction, mathTyped } from '@danielsimonjr/mathts-core';
+import type { ReferToSelf } from '@danielsimonjr/mathts-core';
 import { assertLoopOrder } from '../utils/limits.js';
 import { rangeProductBigInt } from '../probability/bigint-binomial.js';
 import { isPrimeBigInt } from '../utils/isPrime.js';
@@ -62,6 +63,22 @@ const DIVISOR_COUNT_MAX = 10_000_000;
 /** The integer of a Fraction with denominator 1, or `undefined` for a non-integer Fraction. */
 export function integerOfFraction(value: Fraction): bigint | undefined {
   return value.denominator === 1n ? value.numerator : undefined;
+}
+
+/**
+ * The row that sends a Fraction argument of a real transcendental function to its number row
+ * (#1872): exp, log, sin, … of a rational are irrational in general, so the number is the honest
+ * result. Before, a Fraction took the Fraction→Complex conversion and `exp(fraction(0))` was the
+ * Complex 1. The number row keeps its own rules (a negative argument of `log`, `predictable`).
+ */
+export function fractionAsNumberRow(): { Fraction: ReferToSelf } {
+  return {
+    Fraction: mathTyped.referToSelf(
+      (self) =>
+        (x: Fraction): unknown =>
+          (self as unknown as (v: number) => unknown)(x.valueOf())
+    ),
+  };
 }
 
 /** A bigint as an exact Fraction. */

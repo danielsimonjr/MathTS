@@ -115,11 +115,18 @@ describe('clone-near numeric oracles — chebyshev/legendre normal equations (JS
 
 describe('clone-near numeric oracles — Struve / Kelvin series', () => {
   it('struveH(0,1) matches origin/main series bits', () => {
-    expect(struveH(0, 1)).toBe(0.5686566270482877);
+    // #1872: the series divides by Γ(k + 3/2)Γ(k + ν + 3/2), now from the one-ulp lgammaScalar
+    // (lgamma(1.5) is the same on V8 and JavaScriptCore). Old 0.5686566270482877; the reference is
+    // 0.56865662704828795… (the defining series in decimal.js, special-gamma-accuracy-1872.test.ts),
+    // half-way between two doubles, and the last bit of Math.exp in the series term differs between
+    // the engines: V8 gives 0.5686566270482879, JavaScriptCore 0.568656627048288, both 0.5 ulp away.
+    expect([0.5686566270482879, 0.568656627048288]).toContain(struveH(0, 1));
   });
 
   it('struveL(0,1) matches origin/main series bits (positive ratio)', () => {
-    expect(struveL(0, 1)).toBe(0.7102431859378905);
+    // #1872, as above. Old 0.7102431859378905; reference 0.71024318593789089…: V8 gives
+    // 0.7102431859378907, JavaScriptCore 0.7102431859378908 (Math.exp), both closer than before.
+    expect([0.7102431859378907, 0.7102431859378908]).toContain(struveL(0, 1));
   });
 
   it('struveH/L z<0 keep wrapper error text; z=0 short-circuits', () => {

@@ -41,7 +41,7 @@ Node 26.13.0, win32 x64). The authority is
 | `cheb_fit_f64`         | n ≥ 1_024                        |
 | `fused_chain`          | n ≥ 1_024                        |
 | `legendre_fit_f64`     | n ≥ 1_024                        |
-| `lgamma_f64`           | n ≥ 1_048_576                    |
+| `lgamma_f64`           | n ≥ 131_072                      |
 | `poly_fit_f64`         | n ≥ 1_024                        |
 | `sort_f64`             | n ≥ 1_048_576                    |
 
