@@ -2,13 +2,11 @@
   "description": "Native parity, feature level (functions/tests/native-parity/features.test.ts). Statuses: ok, native-equivalent, by-design, native-better, differs (form only), gap.",
   "counts": {
     "by-design": 5,
-    "differs": 7,
-    "gap": 4,
-    "kind-differs": 6,
+    "differs": 1,
     "native-better": 5,
-    "native-equivalent": 13,
+    "native-equivalent": 18,
     "native-stricter": 1,
-    "ok": 62
+    "ok": 73
   },
   "checks": [
     {
@@ -183,18 +181,18 @@
     },
     {
       "id": "parser.getAll",
-      "status": "gap",
-      "note": "native parser() has no getAll"
+      "status": "ok",
+      "note": ""
     },
     {
       "id": "parser.getAllAsMap",
-      "status": "gap",
-      "note": "native parser() has no getAllAsMap"
+      "status": "ok",
+      "note": ""
     },
     {
       "id": "parser.instance",
-      "status": "gap",
-      "note": "native parser() is a plain object, not a Parser (isParser is undefined)"
+      "status": "ok",
+      "note": ""
     },
     {
       "id": "help",
@@ -233,13 +231,13 @@
     },
     {
       "id": "Range",
-      "status": "differs",
-      "note": "mathjs {\"k\":\"Range\",\"v\":[0,4,2]}; native {\"k\":\"Object\",\"v\":[[\"end\",{\"k\":\"number\",\"v\":4}],[\"mathts\",{\"k\":\"string\",\"v\":\"Range\"}],[\"start\",{\"k\":\"number\",\"v\":0}],[\"step\",{\"k\":\"number\",\"v\":2}]]}"
+      "status": "ok",
+      "note": ""
     },
     {
       "id": "Node",
-      "status": "differs",
-      "note": "mathjs {\"k\":\"Node\",\"v\":\"x^2+1\"}; native {\"k\":\"Object\",\"v\":[[\"args\",{\"k\":\"Array\",\"v\":[{\"k\":\"Object\",\"v\":[[\"args\",{\"k\":\"Array\",\"v\":[{\"k\":\"Object\",\"v\":[[\"mathts\",{\"k\":\"string\",\"v\":\"SymbolNode\"}],[\"nam..."
+      "status": "ok",
+      "note": ""
     },
     {
       "id": "json.replacer",
@@ -333,13 +331,13 @@
     },
     {
       "id": "syntax.assignment",
-      "status": "differs",
-      "note": "mathjs {\"k\":\"ResultSet\",\"v\":[{\"k\":\"number\",\"v\":4}]}; native {\"k\":\"number\",\"v\":4}"
+      "status": "native-equivalent",
+      "note": "parse(expr).compile().evaluate(scope) returns the ResultSet; evaluate returns the visible values (docs/expressions/parsing.md, #1860)"
     },
     {
       "id": "syntax.function-assignment",
-      "status": "differs",
-      "note": "mathjs {\"k\":\"ResultSet\",\"v\":[{\"k\":\"number\",\"v\":9}]}; native {\"k\":\"number\",\"v\":9}"
+      "status": "native-equivalent",
+      "note": "parse(expr).compile().evaluate(scope) returns the ResultSet; evaluate returns the visible values (docs/expressions/parsing.md, #1860)"
     },
     {
       "id": "syntax.comment",
@@ -348,13 +346,13 @@
     },
     {
       "id": "syntax.result-set",
-      "status": "differs",
-      "note": "mathjs {\"k\":\"ResultSet\",\"v\":[{\"k\":\"number\",\"v\":3}]}; native {\"k\":\"number\",\"v\":3}"
+      "status": "native-equivalent",
+      "note": "parse(expr).compile().evaluate(scope) returns the ResultSet; evaluate returns the visible values (docs/expressions/parsing.md, #1860)"
     },
     {
       "id": "syntax.hidden-statement",
-      "status": "differs",
-      "note": "mathjs {\"k\":\"ResultSet\",\"v\":[{\"k\":\"number\",\"v\":3}]}; native {\"k\":\"number\",\"v\":3}"
+      "status": "native-equivalent",
+      "note": "parse(expr).compile().evaluate(scope) returns the ResultSet; evaluate returns the visible values (docs/expressions/parsing.md, #1860)"
     },
     {
       "id": "syntax.mod",
@@ -388,13 +386,13 @@
     },
     {
       "id": "syntax.transpose",
-      "status": "kind-differs",
-      "note": "mathjs DenseMatrix; native Array"
+      "status": "ok",
+      "note": ""
     },
     {
       "id": "syntax.bitwise",
-      "status": "kind-differs",
-      "note": "mathjs DenseMatrix; native Array"
+      "status": "ok",
+      "note": ""
     },
     {
       "id": "syntax.optional-chaining",
@@ -423,8 +421,8 @@
     },
     {
       "id": "syntax.elementwise",
-      "status": "kind-differs",
-      "note": "mathjs DenseMatrix; native Array"
+      "status": "ok",
+      "note": ""
     },
     {
       "id": "syntax.hex-binary",
@@ -453,8 +451,8 @@
     },
     {
       "id": "transform.max-dim",
-      "status": "kind-differs",
-      "note": "mathjs DenseMatrix; native Array"
+      "status": "ok",
+      "note": ""
     },
     {
       "id": "transform.subset-index",
@@ -463,8 +461,8 @@
     },
     {
       "id": "transform.column",
-      "status": "kind-differs",
-      "note": "mathjs DenseMatrix; native Array"
+      "status": "ok",
+      "note": ""
     },
     {
       "id": "transform.range-inclusive",
@@ -483,13 +481,13 @@
     },
     {
       "id": "transform.sum-dim",
-      "status": "kind-differs",
-      "note": "mathjs DenseMatrix; native Array"
+      "status": "ok",
+      "note": ""
     },
     {
       "id": "rawArgs",
-      "status": "gap",
-      "note": "native throws: Undefined symbol \"x\""
+      "status": "native-equivalent",
+      "note": "a scope function with rawArgs = true (native has no import, #1823)"
     },
     {
       "id": "createUnit",

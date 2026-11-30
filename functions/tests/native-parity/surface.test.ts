@@ -123,8 +123,23 @@ interface ExpressionEntry {
  * The names `mathWithTransform` holds that native `evaluate(name)` resolves. A constant is
  * compared by value as well: the lowercase native name is tried for `E` / `PI`.
  */
+/**
+ * Names that native exports but deliberately keeps out of the expression scope, and why.
+ * `reviver` is a `JSON.parse` callback, not a math function; mathjs lets an expression call it,
+ * which would let an expression build host objects (parsers, nodes) from strings. Native is
+ * stricter (docs/expressions/security.md, "What expressions can do"; #1860 work package 7).
+ */
+const EXPRESSION_DECIDED: Readonly<Record<string, string>> = {
+  reviver:
+    'JSON reviver stays out of the expression scope (native stricter; docs/expressions/security.md, #1860)',
+};
+
 function classifyExpressionName(name: string): ExpressionEntry {
   const mathjs = attempt(() => oracleEvaluate(name));
+  const outside = EXPRESSION_DECIDED[name];
+  if (outside !== undefined && !attempt(() => nativeEvaluate(name)).ok) {
+    return { name, status: 'by-design', ref: outside };
+  }
   if (EXPRESSION_SCOPE_OMIT.has(name)) {
     return {
       name,
@@ -262,13 +277,45 @@ interface SurfaceEntry {
 }
 
 /**
+ * Why a mathjs `Chain` member is no native chain method, or `undefined` when it should be one.
+ * mathjs proxies every name of its instance; a constant or a class resolves to a member that
+ * is no function of the chain value (`chain(2).pi` is undefined, `chain(2).Range()` throws).
+ * Native proxies every public function (#1860 work package 7).
+ */
+function chainNonMethod(name: string): string | undefined {
+  const value = oracle[name];
+  if (DECIDED[name]?.status === 'by-design' || ['create', 'factory'].includes(name)) {
+    return 'instance machinery or literal, stays on compat (#1823)';
+  }
+  if (typeof value !== 'function') return 'a constant, not a function of the chain value (#1860)';
+  if (/^[A-Z]/.test(name)) return 'a class, not a function of the chain value (#1860)';
+  return undefined;
+}
+
+/**
  * Class members that native offers under another name or in another form (#1860). Parity is
  * capability: the entry is `alias` while its target exists natively, a member of the native
  * instance (`member`) or a native export (`export`); without its target it counts as missing.
  */
 const MEMBER_ALIAS: Readonly<
-  Record<string, { readonly member?: string; readonly export?: string; readonly ref: string }>
+  Record<
+    string,
+    {
+      readonly member?: string;
+      readonly export?: string;
+      /** The native member of the same name means something else (it is no counterpart). */
+      readonly shadowed?: true;
+      readonly ref: string;
+    }
+  >
 > = {
+  'DenseMatrix.prototype.rows': {
+    member: 'rowList',
+    shadowed: true,
+    ref:
+      'rowList(): the 1 x n row matrices; the native getter rows is the row count, which ' +
+      "core's isMatrix duck typing reads (#1860)",
+  },
   'Fraction.prototype.s': {
     member: 'sign',
     ref: 'sign(): the number -1, 0 or 1 (fraction.js s is the bigint -1n or 1n) (#1860)',
@@ -311,16 +358,19 @@ function surfaceGaps(): { entries: SurfaceEntry[]; extra: Record<string, number>
     const mine = protoNames(s.instance(native));
     const theirs = protoNames(s.instance(oracle));
     for (const n of [...theirs].sort()) {
-      if (!mine.has(n))
-        entries.push(
-          memberEntry(s.surface, 'prototype', n, mine, {
-            surface: s.surface,
-            side: 'prototype',
-            name: n,
-            status,
-            ref: s.ref,
-          })
-        );
+      if (mine.has(n) && MEMBER_ALIAS[`${s.surface}.prototype.${n}`]?.shadowed !== true) continue;
+      const chainRef = s.surface === 'Chain' ? chainNonMethod(n) : undefined;
+      entries.push(
+        chainRef === undefined
+          ? memberEntry(s.surface, 'prototype', n, mine, {
+              surface: s.surface,
+              side: 'prototype',
+              name: n,
+              status,
+              ref: s.ref,
+            })
+          : { surface: s.surface, side: 'prototype', name: n, status: 'by-design', ref: chainRef }
+      );
     }
     const mineStatic = staticNames(native[s.nativeClass]);
     const theirStatic = staticNames(oracle[s.surface] ?? oracleExports[s.surface]);

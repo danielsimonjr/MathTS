@@ -292,9 +292,9 @@ const result = compiled.evaluate({ x: 2, y: 3 });
 
 > **Generated** — do not edit by hand. Run `npm run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-expression` (102 exports).
+> `@danielsimonjr/mathts-expression` (103 exports).
 
-### Functions (76)
+### Functions (77)
 
 `compile`
 `compileExpression`
@@ -361,6 +361,7 @@ const result = compiled.evaluate({ x: 2, y: 3 });
 `mathMLError`
 `parse`
 `resolveMode`
+`reviveFunctionDefinition`
 `ScalarBuildError`
 `scalarCanonical`
 `scalarCanonicalKey`
