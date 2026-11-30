@@ -244,7 +244,7 @@
     },
     "compile": {
       "signatures": 3,
-      "ok": 1,
+      "ok": 2,
       "native": "untyped",
       "owner": "functions"
     },
@@ -268,7 +268,7 @@
     },
     "conj": {
       "signatures": 7,
-      "ok": 5,
+      "ok": 6,
       "native": "typed",
       "owner": "functions"
     },
@@ -856,7 +856,7 @@
     },
     "multinomial": {
       "signatures": 3,
-      "ok": 2,
+      "ok": 3,
       "native": "typed",
       "owner": "functions"
     },
@@ -958,13 +958,13 @@
     },
     "pickRandom": {
       "signatures": 18,
-      "ok": 2,
+      "ok": 4,
       "native": "typed",
       "owner": "functions"
     },
     "pinv": {
       "signatures": 3,
-      "ok": 2,
+      "ok": 3,
       "native": "typed",
       "owner": "functions"
     },
@@ -1042,7 +1042,7 @@
     },
     "resolve": {
       "signatures": 15,
-      "ok": 9,
+      "ok": 10,
       "native": "typed",
       "owner": "functions"
     },
@@ -1288,7 +1288,7 @@
     },
     "subset": {
       "signatures": 11,
-      "ok": 9,
+      "ok": 11,
       "native": "typed",
       "owner": "functions"
     },
@@ -1336,7 +1336,7 @@
     },
     "to": {
       "signatures": 10,
-      "ok": 2,
+      "ok": 4,
       "native": "typed",
       "owner": "functions"
     },
@@ -2128,23 +2128,12 @@
     },
     {
       "fn": "compile",
-      "sig": "Array",
-      "cls": "native-throws-other",
-      "verdict": "probable-gap",
-      "sample": {
-        "args": "[\"2\",\"3+1\"]",
-        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"Object\",\"v\":[[\"evaluate\",{\"k\":\"function\"}]]},{\"k\":\"Object\",\"v\":[[\"evaluate\",{\"k\":\"function\"}]]}]}",
-        "native": "Error: Unknown node type: Array"
-      }
-    },
-    {
-      "fn": "compile",
       "sig": "Matrix",
       "cls": "both-throw",
       "sample": {
         "args": "dense([1,2])",
         "mathjs": "TypeError: Unexpected type of argument in function parse (expected: string or Array or Matrix or boolean, actual: number, index: 0)",
-        "native": "TypeError: String expected"
+        "native": "TypeError: Unexpected type of argument in function parse (expected: string or Array or Matrix, actual: number, index: 0)"
       }
     },
     {
@@ -2157,17 +2146,6 @@
         "args": "frac(2)",
         "mathjs": "{\"k\":\"Fraction\",\"v\":2}",
         "native": "{\"k\":\"Complex\",\"v\":[2,0]}"
-      }
-    },
-    {
-      "fn": "conj",
-      "sig": "Unit",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "unit(2 m)",
-        "mathjs": "{\"k\":\"Unit\",\"v\":[{\"k\":\"number\",\"v\":2},\"m\"]}",
-        "native": "TypeError: Unexpected type of argument in function conj (expected: number or Array or bigint or Complex or BigNumber or Matrix or string ..."
       }
     },
     {
@@ -2383,7 +2361,7 @@
       "sample": {
         "args": "dense([1,2])",
         "mathjs": "TypeError: Unexpected type of argument in function parse (expected: string or Array or Matrix or boolean, actual: number, index: 0)",
-        "native": "TypeError: String expected"
+        "native": "TypeError: Unexpected type of argument in function parse (expected: string or Array or Matrix, actual: number, index: 0)"
       }
     },
     {
@@ -2393,7 +2371,7 @@
       "sample": {
         "args": "dense([1,2]), Map{a:2}",
         "mathjs": "TypeError: Unexpected type of argument in function parse (expected: string or Array or Matrix or boolean, actual: number, index: 0)",
-        "native": "TypeError: String expected"
+        "native": "TypeError: Unexpected type of argument in function parse (expected: string or Array or Matrix, actual: number, index: 0)"
       }
     },
     {
@@ -2403,7 +2381,7 @@
       "sample": {
         "args": "dense([1,2]), {a:2}",
         "mathjs": "TypeError: Unexpected type of argument in function parse (expected: string or Array or Matrix or boolean, actual: number, index: 0)",
-        "native": "TypeError: String expected"
+        "native": "TypeError: Unexpected type of argument in function parse (expected: string or Array or Matrix, actual: number, index: 0)"
       }
     },
     {
@@ -3702,17 +3680,6 @@
       }
     },
     {
-      "fn": "multinomial",
-      "sig": "...number|BigNumber|bigint|Fraction",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "bn(2), 2n",
-        "mathjs": "{\"k\":\"BigNumber\",\"v\":6}",
-        "native": "TypeError: Nonnegative integer value expected in function multinomial, but got 2"
-      }
-    },
-    {
       "fn": "norm",
       "sig": "Array,BigNumber",
       "cls": "mathjs-throws-native-returns",
@@ -4037,7 +4004,7 @@
       "note": "weights with another length than the values; mathjs returns, native rejects",
       "sample": {
         "args": "[[1,2],[3,4]], [[1,2],[3,4]]",
-        "mathjs": "{\"k\":\"number\",\"v\":1}",
+        "mathjs": "{\"k\":\"number\",\"v\":4}",
         "native": "RangeError: weights must have the same length as the array"
       }
     },
@@ -4061,7 +4028,7 @@
       "note": "weights length mismatch",
       "sample": {
         "args": "[[1,2],[3,4]], sparse([[1,2],[3,4]])",
-        "mathjs": "{\"k\":\"number\",\"v\":3}",
+        "mathjs": "{\"k\":\"number\",\"v\":4}",
         "native": "RangeError: weights must have the same length as the array"
       }
     },
@@ -4075,17 +4042,6 @@
         "args": "[[1,2],[3,4]], sparse([[1,2],[3,4]]), -3",
         "mathjs": "{\"k\":\"SparseMatrix\",\"v\":[]}",
         "native": "RangeError: number of picks must be a positive integer"
-      }
-    },
-    {
-      "fn": "pickRandom",
-      "sig": "Array,Object",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "[1,2], {a:2}",
-        "mathjs": "{\"k\":\"number\",\"v\":2}",
-        "native": "TypeError: Unexpected type of argument in function pickRandom (expected: number or Array or string or boolean or bigint or Fraction or Bi..."
       }
     },
     {
@@ -4132,7 +4088,7 @@
       "note": "weights length mismatch",
       "sample": {
         "args": "sparse([[1,2],[3,4]]), [[1,2],[3,4]]",
-        "mathjs": "{\"k\":\"number\",\"v\":2}",
+        "mathjs": "{\"k\":\"number\",\"v\":4}",
         "native": "RangeError: weights must have the same length as the array"
       }
     },
@@ -4174,17 +4130,6 @@
     },
     {
       "fn": "pickRandom",
-      "sig": "Matrix,Object",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "dense([1,2]), {a:2}",
-        "mathjs": "{\"k\":\"number\",\"v\":1}",
-        "native": "TypeError: Unexpected type of argument in function pickRandom (expected: number or Array or string or boolean or bigint or Fraction or Bi..."
-      }
-    },
-    {
-      "fn": "pickRandom",
       "sig": "Matrix,number",
       "cls": "native-throws-other",
       "verdict": "native-stricter",
@@ -4217,17 +4162,6 @@
         "args": "sparse([[1,2],[3,4]]), -3, sparse([[1,2],[3,4]])",
         "mathjs": "{\"k\":\"SparseMatrix\",\"v\":[]}",
         "native": "RangeError: number of picks must be a positive integer"
-      }
-    },
-    {
-      "fn": "pinv",
-      "sig": "any",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "cx(2,1)",
-        "mathjs": "{\"k\":\"Complex\",\"v\":[0.4,-0.2]}",
-        "native": "TypeError: Unexpected type of argument in function pinv (expected: number or Array or DenseMatrix or SparseMatrix or string or boolean or..."
       }
     },
     {
@@ -4548,7 +4482,7 @@
       "note": "a negative bound or count; mathjs returns, native rejects the out-of-domain argument",
       "sample": {
         "args": "-3",
-        "mathjs": "{\"k\":\"number\",\"v\":-2.697931683}",
+        "mathjs": "{\"k\":\"number\",\"v\":-2.943133499}",
         "native": "RangeError: max must be non-negative"
       }
     },
@@ -4608,7 +4542,7 @@
       "note": "a negative bound or count; mathjs returns, native rejects the out-of-domain argument",
       "sample": {
         "args": "-3n",
-        "mathjs": "{\"k\":\"bigint\",\"v\":\"-3\"}",
+        "mathjs": "{\"k\":\"bigint\",\"v\":\"-1\"}",
         "native": "RangeError: max must be a positive integer"
       }
     },
@@ -4678,17 +4612,6 @@
         "args": "frac(2)",
         "mathjs": "{\"k\":\"Fraction\",\"v\":2}",
         "native": "{\"k\":\"number\",\"v\":2}"
-      }
-    },
-    {
-      "fn": "resolve",
-      "sig": "Array,Object",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "[parse(x),parse(2)], {x:3}",
-        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"Node\",\"v\":\"3\"},{\"k\":\"Node\",\"v\":\"2\"}]}",
-        "native": "TypeError: Unexpected type of argument in function resolve (expected: Object or null or undefined or Map, actual: any, index: 1)"
       }
     },
     {
@@ -5280,28 +5203,6 @@
       }
     },
     {
-      "fn": "subset",
-      "sig": "Matrix,Index,any",
-      "cls": "native-throws-other",
-      "verdict": "probable-gap",
-      "sample": {
-        "args": "sparse([[1,2],[3,4]]), index([0,1]), cx(2,1)",
-        "mathjs": "{\"k\":\"SparseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[2,1]},{\"k\":\"number\",\"v\":2}]},{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[2,1]},{\"k\":\"number\",\"v\":4}]}]}",
-        "native": "DimensionError: Dimension mismatch ([2] > [1])"
-      }
-    },
-    {
-      "fn": "subset",
-      "sig": "Matrix,Index,any,any",
-      "cls": "native-throws-other",
-      "verdict": "probable-gap",
-      "sample": {
-        "args": "sparse([[1,2],[3,4]]), index([0,1]), cx(2,1), cx(2,1)",
-        "mathjs": "{\"k\":\"SparseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[2,1]},{\"k\":\"number\",\"v\":2}]},{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[2,1]},{\"k\":\"number\",\"v\":4}]}]}",
-        "native": "DimensionError: Dimension mismatch ([2] > [1])"
-      }
-    },
-    {
       "fn": "sum",
       "sig": "Array,BigNumber",
       "cls": "native-missing",
@@ -5356,7 +5257,7 @@
       "sample": {
         "args": "[1,2], [1,2]",
         "mathjs": "TypeError: Unexpected type of argument in function to (expected: Array or DenseMatrix or Matrix, actual: number, index: 1)",
-        "native": "TypeError: Unexpected type of argument in function to (expected: number or Unit or string or boolean or bigint or Fraction or BigNumber, ..."
+        "native": "TypeError: Unexpected type of argument in function to (expected: string or Array or Matrix, actual: number, index: 1)"
       }
     },
     {
@@ -5366,18 +5267,7 @@
       "sample": {
         "args": "[1,2], dense([1,2])",
         "mathjs": "TypeError: Unexpected type of argument in function to (expected: Array or DenseMatrix or Matrix, actual: number, index: 1)",
-        "native": "TypeError: Unexpected type of argument in function to (expected: number or Unit or string or boolean or bigint or Fraction or BigNumber, ..."
-      }
-    },
-    {
-      "fn": "to",
-      "sig": "Array,any",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "[2 m,3 cm], unit(cm)",
-        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"Unit\",\"v\":[{\"k\":\"number\",\"v\":2},\"cm\"]},{\"k\":\"Unit\",\"v\":[{\"k\":\"number\",\"v\":0.03},\"cm\"]}]}",
-        "native": "TypeError: Unexpected type of argument in function to (expected: number or Unit or string or boolean or bigint or Fraction or BigNumber, ..."
+        "native": "TypeError: Unexpected type of argument in function to (expected: string or Array or Matrix, actual: number, index: 1)"
       }
     },
     {
@@ -5387,7 +5277,7 @@
       "sample": {
         "args": "dense([1,2]), [1,2]",
         "mathjs": "TypeError: Unexpected type of argument in function to (expected: Array or DenseMatrix or Matrix, actual: number, index: 1)",
-        "native": "TypeError: Unexpected type of argument in function to (expected: number or Unit or string or boolean or bigint or Fraction or BigNumber, ..."
+        "native": "TypeError: Unexpected type of argument in function to (expected: string or Array or Matrix, actual: number, index: 1)"
       }
     },
     {
@@ -5397,18 +5287,7 @@
       "sample": {
         "args": "dense([1,2]), dense([1,2])",
         "mathjs": "TypeError: Unexpected type of argument in function to (expected: Array or DenseMatrix or Matrix, actual: number, index: 1)",
-        "native": "TypeError: Unexpected type of argument in function to (expected: number or Unit or string or boolean or bigint or Fraction or BigNumber, ..."
-      }
-    },
-    {
-      "fn": "to",
-      "sig": "DenseMatrix,any",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "args": "dense([2 m,3 cm]), unit(cm)",
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Unit\",\"v\":[{\"k\":\"number\",\"v\":2},\"cm\"]},{\"k\":\"Unit\",\"v\":[{\"k\":\"number\",\"v\":0.03},\"cm\"]}]}",
-        "native": "TypeError: Unexpected type of argument in function to (expected: number or Unit or string or boolean or bigint or Fraction or BigNumber, ..."
+        "native": "TypeError: Unexpected type of argument in function to (expected: string or Array or Matrix, actual: number, index: 1)"
       }
     },
     {
@@ -5418,7 +5297,7 @@
       "sample": {
         "args": "2, [1,2]",
         "mathjs": "TypeError: Unexpected type of argument in function to (expected: Array or DenseMatrix or Matrix, actual: number, index: 1)",
-        "native": "TypeError: Unexpected type of argument in function to (expected: string, actual: Array, index: 1)"
+        "native": "TypeError: Unexpected type of argument in function to (expected: string or Array or Matrix, actual: number, index: 1)"
       }
     },
     {
@@ -5428,7 +5307,7 @@
       "sample": {
         "args": "2, dense([1,2])",
         "mathjs": "TypeError: Unexpected type of argument in function to (expected: Array or DenseMatrix or Matrix, actual: number, index: 1)",
-        "native": "TypeError: Unexpected type of argument in function to (expected: string, actual: DenseMatrix | Matrix, index: 1)"
+        "native": "TypeError: Unexpected type of argument in function to (expected: string or Array or Matrix, actual: number, index: 1)"
       }
     },
     {
