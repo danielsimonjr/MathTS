@@ -59,11 +59,13 @@ export const createAsec = /* #__PURE__ */ factory(
           return asecNumber(x);
         }
         // asec(x) = acos(1/x). The core Complex type has no asec method.
-        return new Complex(1 / x, 0).acos();
+        return new Complex(1 / x, x > 0 && 1 / x !== Infinity ? -0 : 0).acos();
       },
 
       Complex: function (x: Complex) {
-        return x.inverse().acos();
+        // At 0 this stays acos(1/0) = acos(∞ + ∞i); elsewhere the Complex method stays finite
+        // where 1/x overflows (|x| < 2^-1000).
+        return x.re === 0 && x.im === 0 ? x.inverse().acos() : x.asec();
       },
 
       BigNumber: function (x: BigNumber): BigNumber {

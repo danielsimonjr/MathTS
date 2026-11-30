@@ -267,6 +267,10 @@ export {
   withPow2Scale,
 } from './pow2-scale.js';
 export type { EntryRange } from './pow2-scale.js';
+// Allocation-free complex division and reciprocal: the kernels behind `Complex.divide` and
+// `Complex.inverse`, for code that keeps complex numbers as plain `{ re, im }` pairs.
+export { complexDivideParts, complexInverseParts } from './types/complex-kernels.js';
+export type { ComplexOut } from './types/complex-kernels.js';
 export { bigintToNumber, convertToNumber, isNumberTypedArray } from './typed/number-input.js';
 export { NATIVE_MATRIX_BRAND } from './types/type-marker.js';
 

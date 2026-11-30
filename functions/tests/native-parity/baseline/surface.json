@@ -26,7 +26,7 @@
     "classes": {
       "BigNumber:by-design": 99,
       "Chain:missing": 139,
-      "Complex:missing": 11,
+      "Complex:missing": 8,
       "DenseMatrix:missing": 3,
       "Fraction:missing": 11,
       "Parser:missing": 5,
@@ -1798,24 +1798,6 @@
       "surface": "Chain",
       "side": "prototype",
       "name": "wienDisplacement",
-      "status": "missing"
-    },
-    {
-      "surface": "Complex",
-      "side": "prototype",
-      "name": "acoth",
-      "status": "missing"
-    },
-    {
-      "surface": "Complex",
-      "side": "prototype",
-      "name": "acsch",
-      "status": "missing"
-    },
-    {
-      "surface": "Complex",
-      "side": "prototype",
-      "name": "asech",
       "status": "missing"
     },
     {

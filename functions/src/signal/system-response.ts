@@ -12,6 +12,7 @@ import { lfilter, realPolyMul } from '../signal-filter-extra.js';
 import type { ComplexNumber } from './fft.js';
 import { numberVector } from '../typed/number-matrix.js';
 import { assertAllocSize } from '../utils/limits.js';
+import { complexDivideParts } from '@danielsimonjr/mathts-core/internal';
 
 type Vec = readonly number[] | Float64Array;
 
@@ -350,14 +351,9 @@ function polyRoots(coeffs: number[]): ComplexNumber[] {
         den = { re: den.re * d.re - den.im * d.im, im: den.re * d.im + den.im * d.re };
       }
       const pv = evalP(r);
-      const q = den.re * den.re + den.im * den.im;
-      const step =
-        q === 0
-          ? { re: 0, im: 0 }
-          : {
-              re: (pv.re * den.re + pv.im * den.im) / q,
-              im: (pv.im * den.re - pv.re * den.im) / q,
-            };
+      // p(r)/den by the core division, which does not form |den|² (no overflow or underflow).
+      const step = { re: 0, im: 0 };
+      if (den.re !== 0 || den.im !== 0) complexDivideParts(pv.re, pv.im, den.re, den.im, step);
       maxStep = Math.max(maxStep, Math.hypot(step.re, step.im));
       return { re: r.re - step.re, im: r.im - step.im };
     });

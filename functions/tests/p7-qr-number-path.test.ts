@@ -5,6 +5,9 @@
  * Complex cell where the earlier result held a number. In `mixed8` every entry becomes Complex,
  * so the products take the Complex formula and the parts move by at most 7.8e-16 (absolute).
  * In `resumeSqrtComplex` only the cell types change, not the values.
+ * The `complex8` and `mixed8` goldens are captured again after the Complex division became
+ * correctly rounded (#1852): the parts move by at most 1.4e-15 (absolute), and the residual
+ * max|QR − A| falls from 8.95e-16 to 6.96e-16 (`complex8`) and from 1.11e-15 to 7.77e-16 (`mixed8`).
  */
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';

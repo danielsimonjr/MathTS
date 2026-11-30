@@ -6,8 +6,8 @@
     "packages/workerpool/dist/index.js": 59392,
     "packages/workerpool/dist/worker.js": 26624,
     "packages/workerpool/package.json": 2816,
-    "core/dist/index.js": 290816,
-    "core/dist/internal.js": 286720,
+    "core/dist/index.js": 311296,
+    "core/dist/internal.js": 303104,
     "core/package.json": 2048,
     "matrix/dist/index.js": 245760,
     "matrix/package.json": 2816,
@@ -192,13 +192,13 @@
       "label": "functions barrel evaluate",
       "import": "import { evaluate } from '@danielsimonjr/mathts-functions';",
       "platform": "node",
-      "maxBytes": 1441792
+      "maxBytes": 1474560
     },
     {
       "label": "expression evaluate",
       "import": "import { evaluate } from '@danielsimonjr/mathts-expression';",
       "platform": "node",
-      "maxBytes": 294912
+      "maxBytes": 303104
     },
     {
       "label": "compat create(all)",
