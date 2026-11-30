@@ -104,4 +104,16 @@ describe('branch cuts and special values', () => {
     expect(new Complex(Infinity, NaN).log().re).toBe(Infinity);
     expect(new Complex(0, 0).log().re).toBe(-Infinity);
   });
+
+  it('log10 and log2 of 0 + 0i are −∞ + 0i (C99 clog(+0 + i0) = −∞ + i0, scaled)', () => {
+    // Before (functions' log10/log2 of a Complex): −∞ + NaN i, because the division of
+    // log(0) = −∞ + 0i by ln 10 + 0i went through ∞·0 in the textbook formula.
+    for (const z of [new Complex(0, 0).log10(), new Complex(0, 0).log2()]) {
+      expect(z.re).toBe(-Infinity);
+      expect(Object.is(z.im, 0)).toBe(true);
+    }
+    const viaDivide = new Complex(0, 0).log().divide(new Complex(Math.LN10, 0));
+    expect(viaDivide.re).toBe(-Infinity);
+    expect(Object.is(viaDivide.im, 0)).toBe(true);
+  });
 });

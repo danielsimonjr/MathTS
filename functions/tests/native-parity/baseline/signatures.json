@@ -742,7 +742,7 @@
     },
     "log2": {
       "signatures": 6,
-      "ok": 4,
+      "ok": 5,
       "native": "typed",
       "owner": "functions"
     },
@@ -1454,8 +1454,8 @@
       "fn": "acsc",
       "sig": "Complex",
       "cls": "value-differs",
-      "verdict": "needs-review",
-      "note": "the result is complex infinity; mathjs and native pick different (Infinity / NaN) parts. C99 Annex G and NumPy return inf+nanj style values; no single right answer",
+      "verdict": "equivalent",
+      "note": "the argument 1/(0+0i) is complex infinity, so the result has no single real part. Native evaluates the C99 value at 1/0 = inf + inf i (G.6.1: casin(inf + i inf) = pi/4 + i inf, cacos(inf + i inf) = pi/4 - i inf); mathjs special-cases the limit along the real axis",
       "sample": {
         "args": "cx(0,0)",
         "mathjs": "{\"k\":\"Complex\",\"v\":[1.570796327,\"Infinity\"]}",
@@ -1498,8 +1498,8 @@
       "fn": "asec",
       "sig": "Complex",
       "cls": "value-differs",
-      "verdict": "needs-review",
-      "note": "the result is complex infinity; mathjs and native pick different (Infinity / NaN) parts. C99 Annex G and NumPy return inf+nanj style values; no single right answer",
+      "verdict": "equivalent",
+      "note": "the argument 1/(0+0i) is complex infinity, so the result has no single real part. Native evaluates the C99 value at 1/0 = inf + inf i (G.6.1: casin(inf + i inf) = pi/4 + i inf, cacos(inf + i inf) = pi/4 - i inf); mathjs special-cases the limit along the real axis",
       "sample": {
         "args": "cx(0,0)",
         "mathjs": "{\"k\":\"Complex\",\"v\":[0,\"Infinity\"]}",
@@ -1510,8 +1510,8 @@
       "fn": "asec",
       "sig": "number",
       "cls": "value-differs",
-      "verdict": "needs-review",
-      "note": "asec(0): native 0 - inf i (C99 cacos(+inf + 0i) = +0 - i inf), mathjs 0 + inf i",
+      "verdict": "equivalent",
+      "note": "asec(0) is complex infinity on the cut: native acos(1/0) with the IEEE 1/0 = +inf, C99 cacos(+inf + 0i) = +0 - i inf (pinned by functions/tests/g08-inverse-special-zero.test.ts); mathjs gives the other edge, 0 + inf i",
       "sample": {
         "args": "0",
         "mathjs": "{\"k\":\"Complex\",\"v\":[0,\"Infinity\"]}",
@@ -1522,8 +1522,8 @@
       "fn": "asech",
       "sig": "Complex",
       "cls": "value-differs",
-      "verdict": "needs-review",
-      "note": "asech(-3+0i): native -1.9106i, mathjs and SymPy +1.9106i; native asech(-3) (number) gives +1.9106i, so the two native paths disagree (1/z turns +0i into -0i before acosh)",
+      "verdict": "equivalent",
+      "note": "asech(-3+0i) lies on the cut (-inf, 0]: the two values are its two edges. Native follows the sign of the zero (C99 Annex G): 1/(-3+0i) = -1/3 - 0i and acosh(-1/3 - 0i) = -1.9106i, the limit from the upper half-plane (asech(-3 + 1e-300i) = -1.9106i, checked against a 448-bit reference in core/tests/types/complex-reciprocal-inverses-1847.test.ts). mathjs, SymPy and the native number path evaluate the real -3: +1.9106i",
       "sample": {
         "args": "cx(-3,0)",
         "mathjs": "{\"k\":\"Complex\",\"v\":[0,1.910633236]}",
@@ -2174,8 +2174,8 @@
       "fn": "cot",
       "sig": "Complex",
       "cls": "value-differs",
-      "verdict": "needs-review",
-      "note": "the result is complex infinity; mathjs and native pick different (Infinity / NaN) parts. C99 Annex G and NumPy return inf+nanj style values; no single right answer",
+      "verdict": "native-better",
+      "note": "a pole at 0+0i: the value is complex infinity. Native gives inf + inf i (the reciprocal of 0+0i, an infinity as C99 G.5.1 requires for a nonzero over zero); mathjs NaN + NaN i, which loses that the result is infinite",
       "sample": {
         "args": "cx(0,0)",
         "mathjs": "{\"k\":\"Complex\",\"v\":[\"NaN\",\"NaN\"]}",
@@ -2186,8 +2186,8 @@
       "fn": "csc",
       "sig": "Complex",
       "cls": "value-differs",
-      "verdict": "needs-review",
-      "note": "the result is complex infinity; mathjs and native pick different (Infinity / NaN) parts. C99 Annex G and NumPy return inf+nanj style values; no single right answer",
+      "verdict": "native-better",
+      "note": "a pole at 0+0i: the value is complex infinity. Native gives inf + inf i (the reciprocal of 0+0i, an infinity as C99 G.5.1 requires for a nonzero over zero); mathjs NaN + NaN i, which loses that the result is infinite",
       "sample": {
         "args": "cx(0,0)",
         "mathjs": "{\"k\":\"Complex\",\"v\":[\"NaN\",\"NaN\"]}",
@@ -2198,8 +2198,8 @@
       "fn": "csch",
       "sig": "Complex",
       "cls": "value-differs",
-      "verdict": "needs-review",
-      "note": "the result is complex infinity; mathjs and native pick different (Infinity / NaN) parts. C99 Annex G and NumPy return inf+nanj style values; no single right answer",
+      "verdict": "native-better",
+      "note": "a pole at 0+0i: the value is complex infinity. Native gives inf + inf i (the reciprocal of 0+0i, an infinity as C99 G.5.1 requires for a nonzero over zero); mathjs NaN + NaN i, which loses that the result is infinite",
       "sample": {
         "args": "cx(0,0)",
         "mathjs": "{\"k\":\"Complex\",\"v\":[\"NaN\",\"NaN\"]}",
@@ -2252,8 +2252,8 @@
       "fn": "divide",
       "sig": "Unit,Complex",
       "cls": "value-differs",
-      "verdict": "needs-review",
-      "note": "the result is complex infinity; mathjs and native pick different (Infinity / NaN) parts. C99 Annex G and NumPy return inf+nanj style values; no single right answer",
+      "verdict": "equivalent",
+      "note": "(5+0i)/(0+0i): both are complex infinity. Native inf + NaN i is exactly the C99 G.5.1 _Cdivd recovery (copysign(inf, c)*a, copysign(inf, c)*b); mathjs gives inf + inf i",
       "sample": {
         "args": "unit(5 cm), cx(0,0)",
         "mathjs": "{\"k\":\"Unit\",\"v\":[{\"k\":\"Complex\",\"v\":[\"Infinity\",\"Infinity\"]},\"cm\"]}",
@@ -2264,8 +2264,8 @@
       "fn": "divideScalar",
       "sig": "Unit,Complex",
       "cls": "value-differs",
-      "verdict": "needs-review",
-      "note": "the result is complex infinity; mathjs and native pick different (Infinity / NaN) parts. C99 Annex G and NumPy return inf+nanj style values; no single right answer",
+      "verdict": "equivalent",
+      "note": "(5+0i)/(0+0i): both are complex infinity. Native inf + NaN i is exactly the C99 G.5.1 _Cdivd recovery (copysign(inf, c)*a, copysign(inf, c)*b); mathjs gives inf + inf i",
       "sample": {
         "args": "unit(5 cm), cx(0,0)",
         "mathjs": "{\"k\":\"Unit\",\"v\":[{\"k\":\"Complex\",\"v\":[\"Infinity\",\"Infinity\"]},\"cm\"]}",
@@ -2276,8 +2276,8 @@
       "fn": "dotDivide",
       "sig": "Unit,Complex",
       "cls": "value-differs",
-      "verdict": "needs-review",
-      "note": "the result is complex infinity; mathjs and native pick different (Infinity / NaN) parts. C99 Annex G and NumPy return inf+nanj style values; no single right answer",
+      "verdict": "equivalent",
+      "note": "(5+0i)/(0+0i): both are complex infinity. Native inf + NaN i is exactly the C99 G.5.1 _Cdivd recovery (copysign(inf, c)*a, copysign(inf, c)*b); mathjs gives inf + inf i",
       "sample": {
         "args": "unit(5 cm), cx(0,0)",
         "mathjs": "{\"k\":\"Unit\",\"v\":[{\"k\":\"Complex\",\"v\":[\"Infinity\",\"Infinity\"]},\"cm\"]}",
@@ -3284,8 +3284,8 @@
       "fn": "leftShift",
       "sig": "BigNumber,BigNumber",
       "cls": "native-throws-other",
-      "verdict": "needs-review",
-      "note": "a negative shift count; mathjs returns a value, native rejects it",
+      "verdict": "native-stricter",
+      "note": "a negative shift count: x << n is x * 2^n only for n >= 0. Python int raises ValueError (\"negative shift count\") and NumPy documents no meaning for it (the C shift is undefined); native rejects it, mathjs returns NaN",
       "sample": {
         "args": "bn(-3), bn(-3)",
         "mathjs": "{\"k\":\"BigNumber\",\"v\":\"NaN\"}",
@@ -3296,8 +3296,8 @@
       "fn": "leftShift",
       "sig": "bigint,bigint",
       "cls": "native-throws-other",
-      "verdict": "needs-review",
-      "note": "a negative shift count; see BigNumber",
+      "verdict": "native-stricter",
+      "note": "a negative shift count; see leftShift(BigNumber,BigNumber). mathjs returns the JavaScript BigInt result (-3n << -3n = -1n, a right shift)",
       "sample": {
         "args": "-3n, -3n",
         "mathjs": "{\"k\":\"bigint\",\"v\":\"-1\"}",
@@ -3365,12 +3365,12 @@
       "fn": "log10",
       "sig": "Complex",
       "cls": "value-differs",
-      "verdict": "native-wrong",
-      "note": "log10(0+0i): native -inf + NaN i, mathjs +inf + inf i; the C99 / NumPy value is -inf + 0i (native has the right real part, a NaN imaginary part)",
+      "verdict": "native-better",
+      "note": "log10(0+0i): native -inf + 0i, the C99 G.6.3.2 value clog(+0 + i0) = -inf + i0 divided by ln 10 (NumPy follows C99 here); mathjs +inf + inf i",
       "sample": {
         "args": "cx(0,0)",
         "mathjs": "{\"k\":\"Complex\",\"v\":[\"Infinity\",\"Infinity\"]}",
-        "native": "{\"k\":\"Complex\",\"v\":[\"-Infinity\",\"NaN\"]}"
+        "native": "{\"k\":\"Complex\",\"v\":[\"-Infinity\",0]}"
       }
     },
     {
@@ -3383,18 +3383,6 @@
         "args": "2n",
         "mathjs": "{\"k\":\"number\",\"v\":0.3010299957}",
         "native": "{\"k\":\"BigNumber\",\"v\":0.3010299957}"
-      }
-    },
-    {
-      "fn": "log2",
-      "sig": "Complex",
-      "cls": "value-differs",
-      "verdict": "native-wrong",
-      "note": "log2(0+0i): native -inf + NaN i; mathjs and C99 / NumPy give -inf + 0i",
-      "sample": {
-        "args": "cx(0,0)",
-        "mathjs": "{\"k\":\"Complex\",\"v\":[\"-Infinity\",0]}",
-        "native": "{\"k\":\"Complex\",\"v\":[\"-Infinity\",\"NaN\"]}"
       }
     },
     {
@@ -4037,7 +4025,7 @@
       "note": "weights with another length than the values; mathjs returns, native rejects",
       "sample": {
         "args": "[[1,2],[3,4]], [[1,2],[3,4]]",
-        "mathjs": "{\"k\":\"number\",\"v\":1}",
+        "mathjs": "{\"k\":\"number\",\"v\":4}",
         "native": "RangeError: weights must have the same length as the array"
       }
     },
@@ -4084,7 +4072,7 @@
       "verdict": "gap",
       "sample": {
         "args": "[1,2], {a:2}",
-        "mathjs": "{\"k\":\"number\",\"v\":2}",
+        "mathjs": "{\"k\":\"number\",\"v\":1}",
         "native": "TypeError: Unexpected type of argument in function pickRandom (expected: number or Array or string or boolean or bigint or Fraction or Bi..."
       }
     },
@@ -4132,7 +4120,7 @@
       "note": "weights length mismatch",
       "sample": {
         "args": "sparse([[1,2],[3,4]]), [[1,2],[3,4]]",
-        "mathjs": "{\"k\":\"number\",\"v\":2}",
+        "mathjs": "{\"k\":\"number\",\"v\":3}",
         "native": "RangeError: weights must have the same length as the array"
       }
     },
@@ -4156,7 +4144,7 @@
       "note": "weights length mismatch",
       "sample": {
         "args": "sparse([[1,2],[3,4]]), sparse([[1,2],[3,4]])",
-        "mathjs": "{\"k\":\"number\",\"v\":4}",
+        "mathjs": "{\"k\":\"number\",\"v\":3}",
         "native": "RangeError: weights must have the same length as the array"
       }
     },
@@ -4179,7 +4167,7 @@
       "verdict": "gap",
       "sample": {
         "args": "dense([1,2]), {a:2}",
-        "mathjs": "{\"k\":\"number\",\"v\":1}",
+        "mathjs": "{\"k\":\"number\",\"v\":2}",
         "native": "TypeError: Unexpected type of argument in function pickRandom (expected: number or Array or string or boolean or bigint or Fraction or Bi..."
       }
     },
@@ -4548,7 +4536,7 @@
       "note": "a negative bound or count; mathjs returns, native rejects the out-of-domain argument",
       "sample": {
         "args": "-3",
-        "mathjs": "{\"k\":\"number\",\"v\":-2.697931683}",
+        "mathjs": "{\"k\":\"number\",\"v\":-1.878453007}",
         "native": "RangeError: max must be non-negative"
       }
     },
@@ -4632,7 +4620,7 @@
       "note": "a negative bound or count; mathjs returns, native rejects the out-of-domain argument",
       "sample": {
         "args": "-3",
-        "mathjs": "{\"k\":\"number\",\"v\":-2}",
+        "mathjs": "{\"k\":\"number\",\"v\":-1}",
         "native": "RangeError: max must be a positive integer"
       }
     },
@@ -4745,8 +4733,8 @@
       "fn": "rightArithShift",
       "sig": "BigNumber,BigNumber",
       "cls": "native-throws-other",
-      "verdict": "needs-review",
-      "note": "a negative shift count",
+      "verdict": "native-stricter",
+      "note": "a negative shift count; see leftShift(BigNumber,BigNumber)",
       "sample": {
         "args": "bn(-3), bn(-3)",
         "mathjs": "{\"k\":\"BigNumber\",\"v\":\"NaN\"}",
@@ -4757,8 +4745,8 @@
       "fn": "rightArithShift",
       "sig": "bigint,bigint",
       "cls": "native-throws-other",
-      "verdict": "needs-review",
-      "note": "a negative shift count",
+      "verdict": "native-stricter",
+      "note": "a negative shift count; see leftShift(BigNumber,BigNumber). mathjs returns the JavaScript BigInt result (-3n >> -3n = -24n, a left shift)",
       "sample": {
         "args": "-3n, -3n",
         "mathjs": "{\"k\":\"bigint\",\"v\":\"-24\"}",

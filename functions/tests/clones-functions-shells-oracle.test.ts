@@ -135,6 +135,8 @@ describe('band quadratic root map (via butter bandpass/bandstop)', () => {
   it('butter(1,[0.25,0.35],bandstop) matches scipy-era oracle', () => {
     const { b, a } = butter(1, [0.25, 0.35], 'bandstop');
     // Before #1852: b = [0.8632712640026804, -1.0274862967460152, 0.8632712640026802], a as above.
+    // Exact (400-bit evaluation): b = [0.8632712640026805, -1.0274862967460157, 0.8632712640026805]:
+    // now 0.7, 1.0, 0.7 ulps off (before 0.7, 2.0, 2.7).
     arrObjectIs(b, [0.8632712640026804, -1.0274862967460154, 0.8632712640026804]);
     arrObjectIs(a, [1, -1.0274862967460154, 0.7265425280053609]);
   });
@@ -154,9 +156,11 @@ describe('band quadratic root map (via butter bandpass/bandstop)', () => {
     const { b, a } = analogToDigital(proto, [0.25, 0.35], 'bandstop');
     expect(b).toHaveLength(5);
     expect(b.every((v) => Number.isNaN(v))).toBe(true);
-    // Recaptured after #1852 (correctly rounded Complex division; each coefficient moved by at
-    // most 2 ulps). Before: [1, -2.1303705805284734, 2.7129789871061423, -1.677982658309819,
-    // 0.619913672162793].
+    // Recaptured after #1852 (correctly rounded Complex division). Checked against the same
+    // pipeline evaluated at 400 bits: exact [1, -2.1303705805284734, 2.7129789871061436,
+    // -1.67798265830982, 0.6199136721627935]; each coefficient is now as close or closer (errors
+    // 0.5, 0.9, 1.8, 1.2 ulps; before 0.5, 2.9, 4.8, 4.2). Before: [1, -2.1303705805284734,
+    // 2.7129789871061423, -1.677982658309819, 0.619913672162793].
     arrObjectIs(
       a,
       [1, -2.1303705805284734, 2.712978987106143, -1.6779826583098196, 0.6199136721627934]
@@ -170,8 +174,10 @@ describe('band quadratic root map (via butter bandpass/bandstop)', () => {
       k: 1,
     };
     const { b, a } = analogToDigital(proto, [0.25, 0.35], 'bandpass');
-    // Recaptured after #1852 (correctly rounded Complex division; each coefficient moved by at
-    // most 2 ulps, and b is now exactly antisymmetric). Before: b = [0.10383654869632251,
+    // Recaptured after #1852 (correctly rounded Complex division). Checked against the same
+    // pipeline evaluated at 400 bits: every coefficient is as close or closer than before (b: 0.3,
+    // 1.3, 1.3, 0.3 ulps, before 1.3, 5.3, 4.3, 3.3; a: 2.2, 1.3, 2.8, 3.6 ulps, before 2.2, 2.3,
+    // 3.8, 4.6), and b is now exactly antisymmetric. Before: b = [0.10383654869632251,
     // -0.12358876674776055, 0, 0.12358876674776056, -0.10383654869632249], a = [1,
     // -1.9313838267442702, 2.1741542843538535, -1.1898512262577061, 0.37698070782206455].
     arrObjectIs(

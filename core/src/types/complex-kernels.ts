@@ -6,9 +6,10 @@
  * uses `complexDivideParts` where it keeps complex numbers as plain `{ re, im }` pairs.
  *
  * Sources:
- * - Division: Baudin and Smith, "A Robust Complex Division in Scilab" (2012), the robust form of
- *   Smith's method (Smith 1962), with a compensated numerator when a part cancels (see
- *   `complexDivideParts`).
+ * - Division: the exact formula with Dekker's error-free products (1971) and compensated sums
+ *   (Ogita, Rump and Oishi 2005), correctly rounded in the common range; at the ends of the
+ *   exponent range Baudin and Smith, "A Robust Complex Division in Scilab" (2012), with the same
+ *   compensation (see `complexDivideParts`). Reciprocal: the exact denominator and a correction.
  * - `asin`, `acos`, `asinh`, `acosh`: Hull, Fairgrieve and Tang, "Implementing the complex arcsine
  *   and arccosine functions using exception handling", ACM TOMS 23(3), 1997, in the form of the
  *   FreeBSD `catrig.c` (Montgomery-Smith, 2012), which replaces the paper's exception handling with
@@ -71,6 +72,13 @@ function hypot(a: number, b: number): number {
 // Division
 // =============================================================================
 
+/** Window of the fast path of `complexSqrtParts`. */
+const SQRT_FAST_HI = 2 ** 500;
+const SQRT_FAST_LO = 2 ** -500;
+/** Window of the plain formula of `logAbs`: no square overflows; |z|² outside [1/4, 4]. */
+const LOG_FAST_HI = 2 ** 500;
+const LOG_FAST_LO = 2 ** -500;
+
 /** Splitter of Dekker's exact product, 2^27 + 1. */
 const SPLITTER = 134217729;
 /** Below this, the square of a number loses the low half of its Dekker product to underflow. */
@@ -78,24 +86,35 @@ const SPLIT_MIN = 2 ** -484;
 /** Operands whose parts lie in [2^-480, 2^400] (or are zero) need no scaling before the exact products. */
 const DIV_SCALE_HI = 2 ** 400;
 const DIV_PART_LO = 2 ** -480;
+/**
+ * After numerator and divisor are scaled to [1, 4), a part at least this fraction of its partner
+ * keeps every product that matters a normal number (a product of two small parts may underflow,
+ * but it is then below an ulp of the large product in the same sum).
+ */
+const SCALED_RATIO = 2 ** -960;
 
 /**
- * (nh + nl)/(dh + dl) for double-double numerator and denominator, rounded once: the quotient
+ * (nh + nl)/(dh + dl) for double-double numerator and denominator (`dhh + dhl` is the Dekker split
+ * of `dh`), rounded once: the quotient
  * `q = nh/dh`, its exact residual `nh + nl − q·(dh + dl)` (with `q·dh` by Dekker's product), and
  * one correction step. The result is the correctly rounded quotient up to an error of about
  * 2^-100 relative, so it is correctly rounded except when the true quotient lies that close to the
  * midpoint of two doubles.
  */
-function divideDoubleDouble(nh: number, nl: number, dh: number, dl: number): number {
+function divideDoubleDouble(
+  nh: number,
+  nl: number,
+  dh: number,
+  dl: number,
+  dhh: number,
+  dhl: number
+): number {
   const q = nh / dh;
   if (q === 0 || q !== q || Math.abs(q) === Infinity) return q;
   const p = q * dh;
-  let t = SPLITTER * q;
+  const t = SPLITTER * q;
   const qh = t - (t - q);
   const ql = q - qh;
-  t = SPLITTER * dh;
-  const dhh = t - (t - dh);
-  const dhl = dh - dhh;
   const pErr = qh * dhh - p + qh * dhl + ql * dhh + ql * dhl;
   const r = nh - p - pErr + nl - q * dl;
   return q + r / dh;
@@ -156,8 +175,12 @@ function divideCompensated(a: number, b: number, c: number, d: number, out: Comp
   const imH = e === 0 ? s : s + e;
   const imL = e - (imH - s);
 
-  out.re = divideDoubleDouble(reH, reL, denH, denL);
-  out.im = divideDoubleDouble(imH, imL, denH, denL);
+  // Dekker split of the denominator, shared by the two quotients.
+  t = SPLITTER * denH;
+  const denHh = t - (t - denH);
+  const denHl = denH - denHh;
+  out.re = divideDoubleDouble(reH, reL, denH, denL, denHh, denHl);
+  out.im = divideDoubleDouble(imH, imL, denH, denL, denHh, denHl);
 }
 
 /**
@@ -206,8 +229,11 @@ export function complexDivideParts(
     return;
   }
   if (c === 0 && d === 0) {
-    out.re = a !== 0 ? (a > 0 ? Infinity : a < 0 ? -Infinity : NaN) : NaN;
-    out.im = b !== 0 ? (b > 0 ? Infinity : b < 0 ? -Infinity : NaN) : NaN;
+    // C99 G.5.1 `_Cdivd`: copysign(∞, c)·a and copysign(∞, c)·b, so a nonzero part is an
+    // infinity and a zero part NaN.
+    const inf = signbit(c) ? -Infinity : Infinity;
+    out.re = inf * a;
+    out.im = inf * b;
     return;
   }
   const ac = Math.abs(c);
@@ -248,9 +274,9 @@ export function complexDivideParts(
   }
   // Far from 1 but with parts of similar size: scale numerator and divisor separately by powers
   // of two (exact) into [1, 4), divide exactly, and scale the quotient back once. A part more than
-  // 2^480 below its partner would make a product underflow after that scaling; Baudin and Smith's
-  // ratio form keeps it.
-  if (abMin >= abMax * 2 ** -480 && cdMin >= cdMax * 2 ** -480) {
+  // 2^960 below its partner would make a needed product underflow after that scaling; Baudin and
+  // Smith's ratio form keeps it.
+  if (abMin >= abMax * SCALED_RATIO && cdMin >= cdMax * SCALED_RATIO) {
     const kn = abMax === 0 ? 0 : Math.floor(Math.log2(abMax));
     const kd = Math.floor(Math.log2(cdMax));
     divideCompensated(
@@ -269,67 +295,94 @@ export function complexDivideParts(
 
 /**
  * Baudin and Smith (2012), "A Robust Complex Division in Scilab", `robust_internal`, for
- * |d| ≤ |c|: `r = d/c`, `t = 1/(c + d·r)`, real part `(a + b·r)·t`, imaginary part
- * `(b − a·r)·t`, reordered when `b·r` or `a·r` underflows and formed as `(a + d·(b/c))·t` when
- * `r` itself underflows to zero. A subnormal `r` (fewer than 53 bits) is rescaled first.
+ * |d| ≤ |c|: with `r = d/c`, the real part `(a + b·r)/(c + d·r)` and the imaginary part
+ * `(b − a·r)/(c + d·r)`, formed as `(a + d·(b/c))/c` when `r` underflows to zero and with a
+ * rescaled `r` when it is subnormal. Unlike their version (which multiplies by `t = 1/(c + d·r)`),
+ * the main branch carries the rounding error of `r` and of each product (see below).
  */
 function robustInternal(a: number, b: number, c: number, d: number, out: ComplexOut): void {
   const r = d / c;
-  const t = 1 / (c + d * r);
-  if (r !== 0) {
-    // A subnormal r has lost bits; then x·r is formed as x·(2^1000·d/c)·2^-1000 (|d| < 8 here,
-    // so 2^1000·d cannot overflow).
-    const exact = Math.abs(r) >= 2 ** -1021;
-    const rs = exact ? r : (d * 2 ** 1000) / c;
-    const k = exact ? 1 : 2 ** -1000;
-    const br = b * rs * k;
-    out.re = br !== 0 ? (a + br) * t : a * t + b * t * rs * k;
-    const ar = a * rs * k;
-    out.im = ar !== 0 ? (b - ar) * t : b * t - a * t * rs * k;
-  } else {
-    out.re = (a + d * (b / c)) * t;
-    out.im = (b - d * (a / c)) * t;
+  if (r === 0) {
+    out.re = (a + d * (b / c)) / c;
+    out.im = (b - d * (a / c)) / c;
+    return;
   }
+  if (Math.abs(r) < 2 ** -1021) {
+    // A subnormal r has lost bits: form x·r as x·(2^1000·d/c)·2^-1000 (|d| < 8 here, so 2^1000·d
+    // cannot overflow). r² is below 2^-2000, so c + d·r is c.
+    const rs = (d * 2 ** 1000) / c;
+    const br = b * rs * 2 ** -1000;
+    out.re = br !== 0 ? (a + br) / c : a / c + (b / c) * rs * 2 ** -1000;
+    const ar = a * rs * 2 ** -1000;
+    out.im = ar !== 0 ? (b - ar) / c : b / c - (a / c) * rs * 2 ** -1000;
+    return;
+  }
+  // r + rLo = d/c to about 2^-106 (the residual d − r·c by Dekker's exact product), then each
+  // numerator and the denominator as one compensated sum, and one division per part: within
+  // 1.5 ulps where Baudin and Smith's r·t form, with three roundings in series, reaches 2.
+  const rc = r * c;
+  const rLo = (d - rc - productError(r, c, rc)) / c;
+  const dr = d * r;
+  let s = c + dr;
+  let z = s - c;
+  const den = s + (c - (s - z) + (dr - z) + (productError(d, r, dr) + d * rLo));
+  const br = b * r;
+  s = a + br;
+  z = s - a;
+  out.re = (s + (a - (s - z) + (br - z) + (largeProductError(b, r, br) + b * rLo))) / den;
+  const ar = -(a * r);
+  s = b + ar;
+  z = s - b;
+  out.im = (s + (b - (s - z) + (ar - z) - (largeProductError(a, r, -ar) + a * rLo))) / den;
 }
 
-const AB_OVERFLOW = DBL_MAX / 2;
+/** Above this, Dekker's split `SPLITTER·x` could overflow. */
+const SPLIT_LIMIT = 2 ** 990;
 const UNDERFLOW_LIMIT = (2 ** -1022 * 2) / DBL_EPSILON;
 const BS = 2 / (DBL_EPSILON * DBL_EPSILON);
 
 /**
- * Baudin and Smith's robust division (2012, Algorithm "robust"), for finite operands outside the
- * window of `divideCompensated`: scale a near-overflow operand by 1/2 and a near-underflow one by
- * 2/ε², then the robust Smith step on the larger part of the divisor. Smith's ratio form keeps a
- * part that is 2^1000 times smaller than the other (which an exponent scaling of the whole operand
- * would flush to zero); the error stays within a few ulps.
+ * Baudin and Smith's robust division (2012), for finite operands whose parts differ by more than
+ * 2^960 inside an operand (where the exact path's products would underflow): scale a divisor near
+ * underflow by 2/ε² (Baudin and Smith; near overflow by 2^-40 instead of their 1/2, so Dekker's
+ * split stays finite), then the robust Smith step on the larger part of the divisor. Baudin and
+ * Smith scale a numerator near overflow by 1/2 and near underflow by 2/ε²; here a numerator near
+ * overflow is scaled by 1/4 and a smaller one up by the largest power of two that keeps it and the
+ * quotient below 2^900, so a small part of it stays a normal number and `a + b·r` does not lose bits in the
+ * subnormal range (with Baudin and Smith's scaling, `(−1.17e-311 + 4.8e-145i)/(−1.48e-45 −
+ * 3.9e-217i)` is 687 ulps off in the real part). The exponents are tracked as integers and the
+ * quotient is scaled back once.
  */
 function divideRobust(a: number, b: number, c: number, d: number, out: ComplexOut): void {
-  let aa = a;
-  let bb = b;
   let cc = c;
   let dd = d;
-  const abMax = Math.max(Math.abs(a), Math.abs(b));
+  let exponent = 0;
   const cdMax = Math.max(Math.abs(c), Math.abs(d));
-  let s = 1;
-  if (abMax >= AB_OVERFLOW) {
-    aa *= 0.5;
-    bb *= 0.5;
-    s *= 2;
-  }
-  if (cdMax >= AB_OVERFLOW) {
-    cc *= 0.5;
-    dd *= 0.5;
-    s *= 0.5;
-  }
-  if (abMax <= UNDERFLOW_LIMIT) {
-    aa *= BS;
-    bb *= BS;
-    s /= BS;
-  }
-  if (cdMax <= UNDERFLOW_LIMIT) {
+  if (cdMax >= SPLIT_LIMIT) {
+    // Keep Dekker's split (SPLITTER·x) finite: 2^-40 is exact and only flushes a part already
+    // 2^1990 below its partner.
+    cc *= 2 ** -40;
+    dd *= 2 ** -40;
+    exponent -= 40;
+  } else if (cdMax <= UNDERFLOW_LIMIT) {
     cc *= BS;
     dd *= BS;
-    s *= BS;
+    exponent += 105;
+  }
+  let aa = a;
+  let bb = b;
+  const abMax = Math.max(Math.abs(a), Math.abs(b));
+  if (abMax > 0) {
+    const ea = Math.floor(Math.log2(abMax));
+    const ec = Math.floor(Math.log2(Math.max(Math.abs(cc), Math.abs(dd))));
+    // Near the top, a factor 1/4 keeps `a + b·r` finite; scaling further down would push a small
+    // quotient into the subnormal range and cost its bits.
+    const k = ea >= 1021 ? -2 : Math.max(0, Math.min(900 - ea, 900 - ea + ec));
+    if (k !== 0) {
+      aa = scalePow2(aa, k);
+      bb = scalePow2(bb, k);
+      exponent -= k;
+    }
   }
   if (Math.abs(dd) <= Math.abs(cc)) {
     robustInternal(aa, bb, cc, dd, out);
@@ -337,9 +390,9 @@ function divideRobust(a: number, b: number, c: number, d: number, out: ComplexOu
     robustInternal(bb, aa, dd, cc, out);
     out.im = -out.im;
   }
-  if (s !== 1) {
-    out.re *= s;
-    out.im *= s;
+  if (exponent !== 0) {
+    out.re = scalePow2(out.re, exponent);
+    out.im = scalePow2(out.im, exponent);
   }
 }
 
@@ -357,27 +410,44 @@ function divideNonFinite(a: number, b: number, c: number, d: number, out: Comple
   out.im = NaN;
 }
 
+/** Window of `complexInverseParts`' fast path: no square of the larger part overflows or underflows. */
+const INVERSE_HI = 2 ** 500;
+const INVERSE_LO = 2 ** -480;
+
 /**
- * 1/(c + di) into `out` by Smith's method on the larger part (`r = d/c`, `1/(c + d·r)` and
- * `−r/(c + d·r)`), which neither overflows nor underflows in `c² + d²` and keeps the IEEE sign of a
- * zero part (`1/(x ± 0i) = 1/x ∓ 0i`). Outside [2^-1000, 2^1000] it goes through
- * `complexDivideParts`. `1/0` is `∞ + ∞i`.
+ * 1/(c + di) into `out`: `(c − di)/(c² + d²)` with `c² + d²` exact as a double-double `h + l`
+ * (Dekker's squares and a two-sum), each part divided by `h` and corrected by `−l/h`. Two
+ * roundings: within 1 ulp (measured 0.995), where the plain formula and Smith's method reach
+ * 1.9. The IEEE sign of a zero part is kept (`1/(x ± 0i) = 1/x ∓ 0i`). Outside [2^-480, 2^500]
+ * it goes through `complexDivideParts`. `1/0` is `∞ + ∞i`.
  */
 export function complexInverseParts(c: number, d: number, out: ComplexOut): void {
   const ac = Math.abs(c);
   const ad = Math.abs(d);
-  if (ac <= 2 ** 1000 && ad <= 2 ** 1000 && (ac >= 2 ** -1000 || ad >= 2 ** -1000)) {
-    if (ad <= ac) {
-      const r = d / c;
-      const den = c + d * r;
-      out.re = 1 / den;
-      out.im = -r / den;
-    } else {
-      const r = c / d;
-      const den = d + c * r;
-      out.re = r / den;
-      out.im = -1 / den;
-    }
+  const m = ac > ad ? ac : ad;
+  if (m <= INVERSE_HI && m >= INVERSE_LO) {
+    let t = SPLITTER * c;
+    const ch = t - (t - c);
+    const cl = c - ch;
+    t = SPLITTER * d;
+    const dh = t - (t - d);
+    const dl = d - dh;
+    const cc = c * c;
+    const dd = d * d;
+    const s = cc + dd;
+    const z = s - cc;
+    const e =
+      cc -
+      (s - z) +
+      (dd - z) +
+      (ch * ch - cc + 2 * ch * cl + cl * cl + (dh * dh - dd + 2 * dh * dl + dl * dl));
+    const h = s + e;
+    const k = (e - (h - s)) / h;
+    const re = c / h;
+    const im = -d / h;
+    // A zero part keeps its sign (−0 − (−0)·k would give +0).
+    out.re = re === 0 ? re : re - re * k;
+    out.im = im === 0 ? im : im - im * k;
     return;
   }
   if (c === 0 && d === 0) {
@@ -402,6 +472,23 @@ export function complexInverseParts(c: number, d: number, out: ComplexOut): void
  * subnormal input loses bits. C99 G.6.4.2 special values.
  */
 export function complexSqrtParts(x: number, y: number, out: ComplexOut): void {
+  // Common case first: y ≠ 0 and both parts finite with the larger in [2^-500, 2^500], where
+  // neither the squares nor |z| + |x| can overflow or lose bits (NaN fails the comparisons).
+  const fx = x < 0 ? -x : x;
+  const fy = y < 0 ? -y : y;
+  const fm = fx > fy ? fx : fy;
+  if (y !== 0 && fm < SQRT_FAST_HI && fm > SQRT_FAST_LO) {
+    const t = Math.sqrt((Math.sqrt(x * x + y * y) + fx) * 0.5);
+    const u = fy / (2 * t);
+    if (x >= 0) {
+      out.re = t;
+      out.im = y < 0 ? -u : u;
+    } else {
+      out.re = u;
+      out.im = y < 0 ? -t : t;
+    }
+    return;
+  }
   if (y === 0 && x === x) {
     if (x >= 0) {
       // `+ 0` turns the −0 of `Math.sqrt(−0)` into +0: C99 csqrt(±0 + 0i) = +0 + 0i.
@@ -466,9 +553,10 @@ export function complexSqrtParts(x: number, y: number, out: ComplexOut): void {
  *
  * Near the unit circle, `w = x² + y² − 1` is computed to about triple precision (Dekker's exact
  * squares and a compensated sum) and `ln|z| = log1p(w)/2`, which keeps the full relative
- * accuracy of a tiny `ln|z|` (Hull, Fairgrieve and Tang 1994, §3). In the rest of the normal range
- * `x² + y²` is a double-double and `ln(h + l) = ln h + l/h`. At the ends of the exponent range it
- * scales to avoid overflow and underflow of the squares. Measured: within 1 ulp everywhere.
+ * accuracy of a tiny `ln|z|` (Hull, Fairgrieve and Tang 1994, §3). For 1/4 ≤ |z|² ≤ 4 otherwise
+ * `x² + y²` is a double-double and `ln(h + l) = ln h + l/h`; outside that band the plain
+ * `ln(x² + y²)/2` is as accurate. At the ends of the exponent range it scales to avoid overflow
+ * and underflow of the squares. Measured: within 1.2 ulps everywhere.
  */
 export function logAbs(x: number, y: number): number {
   let ax = Math.abs(x);
@@ -482,17 +570,24 @@ export function logAbs(x: number, y: number): number {
   if (ax === Infinity || ay === Infinity) return Infinity;
   if (ax !== ax || ay !== ay) return NaN;
   if (ay === 0) return Math.log(ax);
-  if (ax >= 0.5 && ax <= 2) {
-    // w = x² + y² − 1 from the exact squares (Dekker) and an accurate sum of the five terms.
-    // Where |w| ≤ 1/4 (|z| within about 12% of 1), ln|z| = log1p(w)/2 keeps every digit of a
-    // small result; farther out the double-double form below is as accurate and has no
-    // amplification of the rounding of w.
+  if (ax < LOG_FAST_HI && ax > LOG_FAST_LO) {
+    // Common case: where |z|² is below 1/4 or above 4, |ln|z|²| ≥ ln 4 and the rounding of
+    // x² + y² moves the result by less than 0.4 ulp: the plain formula (measured 1.16 ulps).
     const h1 = ax * ax;
-    const l1 = productError(ax, ax, h1);
     const h2 = ay * ay;
+    const q = h1 + h2;
+    if (q > 4 || q < 0.25) return 0.5 * Math.log(q);
+    const l1 = productError(ax, ax, h1);
     const l2 = ay < SPLIT_MIN ? 0 : productError(ay, ay, h2);
-    const w = accurateSum5(h1, -1, h2, l1, l2);
-    if (Math.abs(w) <= 0.25) return 0.5 * Math.log1p(w);
+    if (q >= 0.75 && q <= 1.25) {
+      // w = x² + y² − 1 from the exact squares (Dekker) and an accurate sum of the five terms:
+      // near |z| = 1, ln|z| = log1p(w)/2 keeps every digit of a small result.
+      return 0.5 * Math.log1p(accurateSum5(h1, -1, h2, l1, l2));
+    }
+    // x² + y² as a double-double h + l, then ln(h + l) = ln h + l/h: the rounding of the sum no
+    // longer reaches the result.
+    const l = h1 - q + h2 + (l1 + l2);
+    return 0.5 * (Math.log(q) + l / q);
   }
   if (ax > QUARTER_SQRT_MAX) {
     if (ax > DBL_MAX / 2) return Math.log(hypot(x / Math.E, y / Math.E)) + 1;
@@ -514,6 +609,16 @@ export function logAbs(x: number, y: number): number {
   const h = h1 + h2;
   const l = h1 - h + h2 + (productError(ax, ax, h1) + productError(ay, ay, h2));
   return 0.5 * (Math.log(h) + l / h);
+}
+
+/**
+ * `productError` for a first factor that may be too large for Dekker's split (|p| up to 2^1024,
+ * |q| ≤ 1): the product is formed at 2^-40 scale, where it is exact to the same bits, and the
+ * error scaled back.
+ */
+function largeProductError(p: number, q: number, h: number): number {
+  if (Math.abs(p) < SPLIT_LIMIT) return productError(p, q, h);
+  return productError(p * 2 ** -40, q, h * 2 ** -40) * 2 ** 40;
 }
 
 /** The exact error `p·q − h` of the rounded product `h = fl(p·q)` (Dekker 1971). */

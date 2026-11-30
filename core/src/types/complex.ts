@@ -36,7 +36,7 @@ const RECIPROCAL_LOG = 100 * Math.LN2;
 
 /**
  * `f(1/z)` into `scratch` for a kernel `f` of the asin family (asin, acos, asinh, acosh), with
- * 1/z by Smith's method. Where |z| < 2^-1000, 1/z can overflow: then z is first scaled by 2^100
+ * 1/z by `complexInverseParts`. Where |z| < 2^-1000, 1/z can overflow: then z is first scaled by 2^100
  * (exact), so `w' = 1/(2^100·z)` is finite and still above 2^52, where the kernel takes its
  * large-argument form `±(ln|w| + ln 2) + i·arg w`, and `100·ln 2` is added back to the log part
  * (`logPart` 0: the real part, 1: the imaginary part). `acsc(1e-320) = π/2 − 737.52…i`, not
@@ -497,10 +497,11 @@ export class Complex implements IComplex {
   }
 
   /**
-   * Division (a + bi)/(c + di), by the robust Smith method of Baudin and Smith (2012), "A Robust
-   * Complex Division in Scilab", with a compensated numerator where a result part cancels (see
-   * `complexDivideParts`). The textbook `((ac + bd) + (bc − ad)i)/(c² + d²)` overflows or
-   * underflows in `c² + d²` for large or tiny divisors and loses digits elsewhere.
+   * Division (a + bi)/(c + di): the exact formula `((ac + bd) + (bc − ad)i)/(c² + d²)` evaluated
+   * with error-free products and sums, correctly rounded for parts in [2^-480, 2^400], and a
+   * compensated form of Baudin and Smith's robust method (2012) beyond, within 1.5 ulps (see
+   * `complexDivideParts`). The plain textbook formula overflows or underflows in `c² + d²` for
+   * large or tiny divisors and loses digits elsewhere.
    *
    * A real divisor (a number, or a Complex with a zero imaginary part) divides each part, and a
    * divisor with a zero real part gives `(b/d) − (a/d)i`: each part is then rounded once (for a
@@ -552,8 +553,9 @@ export class Complex implements IComplex {
   }
 
   /**
-   * Multiplicative inverse 1/z by Smith's method, which neither overflows nor underflows in |z|²
-   * and keeps the IEEE sign of a zero part (`1/(x ± 0i) = 1/x ∓ 0i`). `1/0` is `∞ + ∞i`.
+   * Multiplicative inverse 1/z, within 1 ulp: `(c − di)/(c² + d²)` with an exact denominator and a
+   * correction, scaled at the ends of the range (see `complexInverseParts`). Keeps the IEEE sign
+   * of a zero part (`1/(x ± 0i) = 1/x ∓ 0i`). `1/0` is `∞ + ∞i`.
    */
   inverse(): Complex {
     complexInverseParts(this.re, this.im, scratch);
