@@ -1226,6 +1226,9 @@ factoryScope.fft = fft;
 
 export const Chain = createChainClass(factoryScope as Parameters<typeof createChainClass>[0]);
 factoryScope.Chain = Chain;
+// The class proxies the names on the scope now; the factories of the later tiers (subtract,
+// divide, mean, zeta, simplify, ...) are proxied when the first chain is built.
+Chain.pendingProxies = (): Record<string, unknown> => factoryScope;
 
 // ---------------------------------------------------------------------------
 // Tier 12: subtract, divide, and dependent types

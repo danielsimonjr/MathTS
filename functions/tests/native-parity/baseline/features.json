@@ -1,0 +1,530 @@
+{
+  "description": "Native parity, feature level (functions/tests/native-parity/features.test.ts). Statuses: ok, native-equivalent, by-design, native-better, differs (form only), gap.",
+  "counts": {
+    "by-design": 5,
+    "differs": 7,
+    "gap": 6,
+    "kind-differs": 6,
+    "native-better": 5,
+    "native-equivalent": 12,
+    "native-stricter": 1,
+    "ok": 61
+  },
+  "checks": [
+    {
+      "id": "config.keys",
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "id": "config.number.BigNumber",
+      "status": "native-equivalent",
+      "note": "runWithConfig(overlay, fn) or the process-wide config() (#1819, #1824)"
+    },
+    {
+      "id": "config.number.Fraction",
+      "status": "native-equivalent",
+      "note": "runWithConfig(overlay, fn) or the process-wide config() (#1819, #1824)"
+    },
+    {
+      "id": "config.number.bigint",
+      "status": "native-equivalent",
+      "note": "runWithConfig(overlay, fn) or the process-wide config() (#1819, #1824)"
+    },
+    {
+      "id": "config.numberFallback.BigNumber",
+      "status": "native-equivalent",
+      "note": "runWithConfig(overlay, fn) or the process-wide config() (#1819, #1824)"
+    },
+    {
+      "id": "config.numberFallback.number",
+      "status": "native-equivalent",
+      "note": "runWithConfig(overlay, fn) or the process-wide config() (#1819, #1824)"
+    },
+    {
+      "id": "config.matrix.Array",
+      "status": "native-equivalent",
+      "note": "runWithConfig(overlay, fn) or the process-wide config() (#1819, #1824)"
+    },
+    {
+      "id": "config.matrix.Matrix",
+      "status": "native-equivalent",
+      "note": "runWithConfig(overlay, fn) or the process-wide config() (#1819, #1824)"
+    },
+    {
+      "id": "config.precision",
+      "status": "native-equivalent",
+      "note": "runWithConfig(overlay, fn) or the process-wide config() (#1819, #1824)"
+    },
+    {
+      "id": "config.predictable",
+      "status": "native-equivalent",
+      "note": "runWithConfig(overlay, fn) or the process-wide config() (#1819, #1824)"
+    },
+    {
+      "id": "config.relTol",
+      "status": "native-equivalent",
+      "note": "runWithConfig(overlay, fn) or the process-wide config() (#1819, #1824)"
+    },
+    {
+      "id": "config.legacySubset",
+      "status": "native-equivalent",
+      "note": "runWithConfig(overlay, fn) or the process-wide config() (#1819, #1824)"
+    },
+    {
+      "id": "config.epsilon",
+      "status": "native-equivalent",
+      "note": "process-wide config() (#1819)"
+    },
+    {
+      "id": "config.randomSeed",
+      "status": "gap",
+      "note": "native random() ignores a new randomSeed; mathjs reproducible: true"
+    },
+    {
+      "id": "config.events",
+      "status": "by-design",
+      "note": "stays on compat (#1823, #1568); native has no emitter"
+    },
+    {
+      "id": "import",
+      "status": "by-design",
+      "note": "stays on compat (#1823); native equivalent: importFactory, or import functions by name"
+    },
+    {
+      "id": "create",
+      "status": "by-design",
+      "note": "stays on compat (#1823); native: import by name + runWithConfig (#1824)"
+    },
+    {
+      "id": "chain.add-multiply",
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "id": "chain.subtract",
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "id": "chain.divide",
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "id": "chain.mean",
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "id": "chain.std",
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "id": "chain.norm",
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "id": "chain.zeta",
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "id": "chain.simplify",
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "id": "typed.create-function",
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "id": "typed.extend-api",
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "id": "typed.per-instance",
+      "status": "by-design",
+      "note": "native typed is shared (mathTyped); createMathTSTyped() builds a separate one (#1824)"
+    },
+    {
+      "id": "parser.assignment",
+      "status": "by-design",
+      "note": "sandbox refuses assignment; parser({ unsafe: true }) works (#1824)"
+    },
+    {
+      "id": "parser.function-definition",
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "id": "parser.get",
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "id": "parser.set",
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "id": "parser.remove",
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "id": "parser.clear",
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "id": "parser.getAll",
+      "status": "gap",
+      "note": "native parser() has no getAll"
+    },
+    {
+      "id": "parser.getAllAsMap",
+      "status": "gap",
+      "note": "native parser() has no getAllAsMap"
+    },
+    {
+      "id": "parser.instance",
+      "status": "gap",
+      "note": "native parser() is a plain object, not a Parser (isParser is undefined)"
+    },
+    {
+      "id": "help",
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "id": "Complex",
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "id": "Fraction",
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "id": "BigNumber",
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "id": "Unit",
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "id": "DenseMatrix",
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "id": "SparseMatrix",
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "id": "Range",
+      "status": "differs",
+      "note": "mathjs {\"k\":\"Range\",\"v\":[0,4,2]}; native {\"k\":\"Object\",\"v\":[[\"end\",{\"k\":\"number\",\"v\":4}],[\"mathts\",{\"k\":\"string\",\"v\":\"Range\"}],[\"start\",{\"k\":\"number\",\"v\":0}],[\"step\",{\"k\":\"number\",\"v\":2}]]}"
+    },
+    {
+      "id": "Node",
+      "status": "differs",
+      "note": "mathjs {\"k\":\"Node\",\"v\":\"x^2+1\"}; native {\"k\":\"Object\",\"v\":[[\"args\",{\"k\":\"Array\",\"v\":[{\"k\":\"Object\",\"v\":[[\"args\",{\"k\":\"Array\",\"v\":[{\"k\":\"Object\",\"v\":[[\"mathts\",{\"k\":\"string\",\"v\":\"SymbolNode\"}],[\"nam..."
+    },
+    {
+      "id": "json.replacer",
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "id": "node.toString",
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "id": "node.toString.parenthesis-all",
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "id": "node.toString.implicit-show",
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "id": "node.toTex",
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "id": "node.toTex.parenthesis-auto",
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "id": "node.toTex.unit",
+      "status": "differs",
+      "note": "mathjs 5~\\mathrm{cm}+2~\\mathrm{inch}; native 5~ cm+2~ inch"
+    },
+    {
+      "id": "node.toHTML",
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "id": "syntax.range",
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "id": "syntax.range-step",
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "id": "syntax.implicit-multiplication",
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "id": "syntax.conditional",
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "id": "syntax.units",
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "id": "syntax.unit-to",
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "id": "syntax.unit-in",
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "id": "syntax.end",
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "id": "syntax.one-based-index",
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "id": "syntax.matrix-slice",
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "id": "syntax.assignment",
+      "status": "differs",
+      "note": "mathjs {\"k\":\"ResultSet\",\"v\":[{\"k\":\"number\",\"v\":4}]}; native {\"k\":\"number\",\"v\":4}"
+    },
+    {
+      "id": "syntax.function-assignment",
+      "status": "differs",
+      "note": "mathjs {\"k\":\"ResultSet\",\"v\":[{\"k\":\"number\",\"v\":9}]}; native {\"k\":\"number\",\"v\":9}"
+    },
+    {
+      "id": "syntax.comment",
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "id": "syntax.result-set",
+      "status": "differs",
+      "note": "mathjs {\"k\":\"ResultSet\",\"v\":[{\"k\":\"number\",\"v\":3}]}; native {\"k\":\"number\",\"v\":3}"
+    },
+    {
+      "id": "syntax.hidden-statement",
+      "status": "differs",
+      "note": "mathjs {\"k\":\"ResultSet\",\"v\":[{\"k\":\"number\",\"v\":3}]}; native {\"k\":\"number\",\"v\":3}"
+    },
+    {
+      "id": "syntax.mod",
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "id": "syntax.xor",
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "id": "syntax.not",
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "id": "syntax.percentage",
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "id": "syntax.percentage-add",
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "id": "syntax.factorial",
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "id": "syntax.transpose",
+      "status": "kind-differs",
+      "note": "mathjs DenseMatrix; native Array"
+    },
+    {
+      "id": "syntax.bitwise",
+      "status": "kind-differs",
+      "note": "mathjs DenseMatrix; native Array"
+    },
+    {
+      "id": "syntax.optional-chaining",
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "id": "syntax.optional-chaining-null",
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "id": "syntax.nullish",
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "id": "syntax.object",
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "id": "syntax.string-index",
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "id": "syntax.elementwise",
+      "status": "kind-differs",
+      "note": "mathjs DenseMatrix; native Array"
+    },
+    {
+      "id": "syntax.hex-binary",
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "id": "syntax.complex",
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "id": "syntax.unary-power",
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "id": "syntax.relational-chain",
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "id": "syntax.big-literal",
+      "status": "native-stricter",
+      "note": "native parse throws ParseError \"Numeric overflow\" (expression/src/parse.ts); mathjs gives Infinity"
+    },
+    {
+      "id": "transform.max-dim",
+      "status": "kind-differs",
+      "note": "mathjs DenseMatrix; native Array"
+    },
+    {
+      "id": "transform.subset-index",
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "id": "transform.column",
+      "status": "kind-differs",
+      "note": "mathjs DenseMatrix; native Array"
+    },
+    {
+      "id": "transform.range-inclusive",
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "id": "transform.map-callback",
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "id": "transform.filter-inline",
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "id": "transform.sum-dim",
+      "status": "kind-differs",
+      "note": "mathjs DenseMatrix; native Array"
+    },
+    {
+      "id": "rawArgs",
+      "status": "gap",
+      "note": "native throws: Undefined symbol \"x\""
+    },
+    {
+      "id": "createUnit",
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "id": "codata.dimensionless-arithmetic",
+      "status": "gap",
+      "note": "native throws: multiply: unexpected type [object Object] at index 0"
+    },
+    {
+      "id": "g18.zeta-negative",
+      "status": "native-better",
+      "note": "|error| native 1.6e-16, mathjs 1.2e-9"
+    },
+    {
+      "id": "g18.zeta-complex",
+      "status": "native-better",
+      "note": "native finite; mathjs NaN (G18)"
+    },
+    {
+      "id": "g18.zeta-bignumber",
+      "status": "native-better",
+      "note": "|error| native 2.2e-16, mathjs 1.6e-8"
+    },
+    {
+      "id": "g18.symbolicEqual-bignumber",
+      "status": "native-better",
+      "note": "native true; mathjs false (G18)"
+    },
+    {
+      "id": "g18.range-bignumber",
+      "status": "native-better",
+      "note": "native [4..10]; mathjs [4..9] (G18)"
+    }
+  ]
+}
