@@ -35,10 +35,11 @@ describe('compat factory bundles', () => {
     expect(actual.sin(0.25)).toBe(expected.sin(0.25));
   });
 
-  it('preserves the namespace form for raw custom functions', () => {
+  it('rejects a raw custom function as mathjs does (#1853)', () => {
     const answer = () => 42;
-    const math = create({ answer }) as unknown as { answer(): number; sin(x: number): number };
-    expect(math.answer()).toBe(42);
-    expect(math.sin(0)).toBe(0);
+    expect(() => oracle.create({ answer } as never)).toThrow(
+      new TypeError('Factory, Object, or Array expected')
+    );
+    expect(() => create({ answer })).toThrow(new TypeError('Factory, Object, or Array expected'));
   });
 });

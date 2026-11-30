@@ -10,11 +10,7 @@
  */
 
 import { Fraction } from '@danielsimonjr/mathts-core';
-import {
-  isMathjsFraction,
-  mathjsFractionClass,
-  type MathjsFraction,
-} from './mathjs-fraction-class.js';
+import { isMathjsFraction } from './mathjs-fraction-class.js';
 import { coreFractionToMathjs, mathjsToCoreFraction } from './shims.js';
 import {
   isBigNumberLike,
@@ -456,26 +452,4 @@ export function createCompatBernoulli(native: AnyFn, deps: CompatBernoulliDepend
     }
     return native(x);
   });
-}
-
-// =============================================================================
-// #1554 — the sign of a comparison with a mathjs Fraction
-// =============================================================================
-
-/** The sign of `a - b` for two operands of which at least one is a mathjs Fraction. */
-export function compareMathjsFractionSign(a: unknown, b: unknown): number {
-  return compareWithMathjsFractions(a, b).valueOf();
-}
-
-function compareWithMathjsFractions(a: unknown, b: unknown): MathjsFraction {
-  const left = isMathjsFraction(a)
-    ? a
-    : (new mathjsFractionClass(a as number | string) as MathjsFraction);
-  const right = isMathjsFraction(b)
-    ? b
-    : (new mathjsFractionClass(b as number | string) as MathjsFraction);
-  const cmp = left.compare(right);
-  if (cmp === 0) return new mathjsFractionClass(0, 1) as MathjsFraction;
-  if (cmp > 0) return new mathjsFractionClass(1, 1) as MathjsFraction;
-  return new mathjsFractionClass(-1, 1) as MathjsFraction;
 }

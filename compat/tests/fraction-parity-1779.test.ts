@@ -5,8 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { Fraction as CoreFraction } from '@danielsimonjr/mathts-core';
 import { create, all, replacer, reviver, type MathjsFraction } from '../src/index.js';
 import { isMathjsFraction } from '../src/mathjs-fraction-class.js';
-import { mathjsPowFractionPair } from '../src/mathjs-fraction-pow.js';
-import { isCompatZeroScalar, isSparseStructuralZero } from '../src/sparse-structural-zero.js';
+import { isSparseStructuralZero } from '../src/sparse-structural-zero.js';
 import FractionJS from 'fraction.js';
 import { create as createMathjs, all as mathjsAll } from 'mathjs';
 
@@ -269,46 +268,92 @@ describe('#1779 fraction helpers and edge cases', () => {
     expect(() => math.equal(math.fraction(1, 2), Infinity)).toThrow();
     expect(() => math.equal(Infinity, math.fraction(1, 2))).toThrow();
 
-    const toCore = (n: number) => new CoreFraction(n);
-    expect(
-      mathjsPowFractionPair(new CoreFraction(4, 9), new CoreFraction(1, 2), false, toCore)
-    ).toEqual(new CoreFraction(2, 3));
-    expect(() =>
-      mathjsPowFractionPair(new CoreFraction(-8, 1), new CoreFraction(1, 3), true, toCore)
-    ).toThrow(/non-rational/);
-    expect(
-      mathjsPowFractionPair(new CoreFraction(-1, 1), new CoreFraction(1, 2), false, toCore)
-    ).toBeDefined();
-    expect(
-      mathjsPowFractionPair(new CoreFraction(2, 1), new CoreFraction(1, 2), false, toCore)
-    ).toBeCloseTo(Math.SQRT2);
+    // #1853: pow of Fractions is the mathjs factory of the instance; the same calls as the
+    // deleted fraction-pow helper, against the oracle.
+    const powOutcome = (
+      lib: { pow(a: unknown, b: unknown): unknown; fraction(n: number, d: number): unknown },
+      base: [number, number],
+      exponent: [number, number]
+    ): string => {
+      try {
+        return String(lib.pow(lib.fraction(...base), lib.fraction(...exponent)));
+      } catch (error) {
+        return `${(error as Error).name}: ${(error as Error).message}`;
+      }
+    };
+    const predictable = create(all, { predictable: true });
+    const predictableOracle = createMathjs(mathjsAll, { predictable: true });
+    for (const [base, exponent] of [
+      [
+        [4, 9],
+        [1, 2],
+      ],
+      [
+        [-8, 1],
+        [1, 3],
+      ],
+      [
+        [-1, 1],
+        [1, 2],
+      ],
+      [
+        [2, 1],
+        [1, 2],
+      ],
+    ] as [[number, number], [number, number]][]) {
+      expect(powOutcome(math, base, exponent)).toBe(powOutcome(mathjsOracle, base, exponent));
+      expect(powOutcome(predictable, base, exponent)).toBe(
+        powOutcome(predictableOracle, base, exponent)
+      );
+    }
   });
 
-  it('covers isCompatZeroScalar and isSparseStructuralZero across scalar types', () => {
-    expect(isCompatZeroScalar(0)).toBe(true);
-    expect(isCompatZeroScalar(1e-20)).toBe(true);
-    expect(isCompatZeroScalar(1)).toBe(false);
-    expect(isCompatZeroScalar(false)).toBe(true);
-    expect(isCompatZeroScalar(true)).toBe(false);
-    expect(isCompatZeroScalar(0n)).toBe(true);
-    expect(isCompatZeroScalar(1n)).toBe(false);
-    expect(isCompatZeroScalar('0')).toBe(true);
-    expect(isCompatZeroScalar('5')).toBe(false);
-    expect(isCompatZeroScalar(math.bignumber(0))).toBe(true);
-    expect(isCompatZeroScalar(math.bignumber(2))).toBe(false);
-    expect(isCompatZeroScalar(math.complex(0, 0))).toBe(true);
-    expect(isCompatZeroScalar(math.complex(1, 0))).toBe(false);
-    expect(isCompatZeroScalar(new CoreFraction(0, 1))).toBe(true);
-    expect(isCompatZeroScalar(new CoreFraction(1, 2))).toBe(false);
-    expect(isCompatZeroScalar(math.fraction(0, 1))).toBe(true);
-    expect(isCompatZeroScalar(math.fraction(1, 2))).toBe(false);
-    expect(isCompatZeroScalar(math.unit(0, 'm'))).toBe(true);
-    expect(isCompatZeroScalar(math.unit(2, 'm'))).toBe(false);
-    expect(() => isCompatZeroScalar(math.unit('m'))).toThrow(/Signature not found/);
-    expect(isCompatZeroScalar({ isZero: () => true })).toBe(true);
-    expect(isCompatZeroScalar({ n: 0 })).toBe(true);
-    expect(isCompatZeroScalar({})).toBe(false);
+  it('isZero of the instance matches mathjs across scalar types (#1853)', () => {
+    type Lib = {
+      isZero(x: unknown): unknown;
+      bignumber(x: number): unknown;
+      complex(re: number, im: number): unknown;
+      fraction(n: number, d: number): unknown;
+      unit(value: number | string, name?: string): unknown;
+    };
+    const cases: Record<string, (L: Lib) => unknown> = {
+      '0': () => 0,
+      '1e-20': () => 1e-20,
+      '1': () => 1,
+      false: () => false,
+      true: () => true,
+      '0n': () => 0n,
+      '1n': () => 1n,
+      "'0'": () => '0',
+      "'5'": () => '5',
+      'bignumber(0)': (L) => L.bignumber(0),
+      'bignumber(2)': (L) => L.bignumber(2),
+      'complex(0, 0)': (L) => L.complex(0, 0),
+      'complex(1, 0)': (L) => L.complex(1, 0),
+      'fraction(0, 1)': (L) => L.fraction(0, 1),
+      'fraction(1, 2)': (L) => L.fraction(1, 2),
+      '0 m': (L) => L.unit(0, 'm'),
+      '2 m': (L) => L.unit(2, 'm'),
+      m: (L) => L.unit('m'),
+    };
+    const outcome = (L: Lib, input: (L: Lib) => unknown): string => {
+      try {
+        return String(L.isZero(input(L)));
+      } catch (error) {
+        return `${(error as Error).name}: ${(error as Error).message}`;
+      }
+    };
+    // The one cast of this test: both instances are read through the same loose surface.
+    const oracleLib = mathjsOracle as unknown as Lib;
+    const compatLib = math as unknown as Lib;
+    for (const [label, input] of Object.entries(cases)) {
+      expect(`${label}: ${outcome(compatLib, input)}`).toBe(
+        `${label}: ${outcome(oracleLib, input)}`
+      );
+    }
+  });
 
+  it('isSparseStructuralZero across scalar types', () => {
     expect(isSparseStructuralZero(null)).toBe(true);
     expect(isSparseStructuralZero(0)).toBe(true);
     expect(isSparseStructuralZero(1e-100)).toBe(false);

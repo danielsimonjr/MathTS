@@ -77,8 +77,6 @@ export function invalidNumericStringError(value: string): SyntaxError {
   return new SyntaxError(`String "${value}" is not a valid number`);
 }
 
-const COMPLEX_ORDERING_ERROR = 'no ordering relation is defined for complex numbers';
-
 /** mathjs typed-function "too many arguments" error. */
 export function tooManyArgumentsError(name: string, expected: number, actual: number): TypeError {
   return new TypeError(
@@ -198,23 +196,6 @@ export function withFractionRejection(fn: UnaryLike): (...args: unknown[]) => un
   });
 }
 
-/**
- * mathjs `log(x, base)` asks fraction.js for the logarithm of two Fractions and
- * returns it when it is rational (`log(1/3, 3)` is the Fraction -1). `simplify`
- * folds `log(1/3, 3)` to -1 through it (#1790). Any other Fraction argument
- * reaches the wrapped function.
- */
-export function withFractionLogarithm(fn: UnaryLike): (...args: unknown[]) => unknown {
-  return keepSurface(fn, (...args: unknown[]): unknown => {
-    if (args.length === 2 && isFractionLike(args[0]) && isFractionLike(args[1])) {
-      const x = args[0] as { log?: (base: unknown) => unknown };
-      const result = typeof x.log === 'function' ? x.log(args[1]) : null;
-      if (result !== null) return result;
-    }
-    return apply(fn, args);
-  });
-}
-
 // =============================================================================
 // #1587 — count of a boolean is the string length
 // =============================================================================
@@ -244,46 +225,6 @@ export function withCountBoolean(fn: UnaryLike): (...args: unknown[]) => unknown
       throw tooManyArgumentsError('count', 1, args.length);
     }
     if (args.length === 1 && typeof args[0] === 'boolean') return apply(fn, [String(args[0])]);
-    return apply(fn, args);
-  });
-}
-
-/** mathjs rejects a non-numeric string before the typed conversion path runs. */
-export function withInvalidNumericStringGuard(fn: UnaryLike): (...args: unknown[]) => unknown {
-  return keepSurface(fn, (...args: unknown[]): unknown => {
-    for (const arg of args) {
-      if (typeof arg === 'string' && (arg.trim() === '' || Number.isNaN(Number(arg)))) {
-        if (args.length > 1) {
-          throw new Error(`Cannot convert "${arg}" to a number`);
-        }
-        throw invalidNumericStringError(arg);
-      }
-    }
-    return apply(fn, args);
-  });
-}
-
-/**
- * mathjs converts a Fraction to a Complex when the other operand of an arithmetic function is
- * a Complex (`pow(fraction(1), complex(0, 1.5))` is the Complex 1). The compat functions
- * threw on that mix. `simplify` meets it when a folded constant is Complex (#1790).
- *
- * @param fn - `add`, `subtract`, `multiply`, `divide` or `pow` of an instance.
- * @param toComplex - Build the Complex of the instance from a real part.
- */
-export function withFractionToComplex(
-  fn: UnaryLike,
-  toComplex: (re: number, im: number) => unknown
-): (...args: unknown[]) => unknown {
-  return keepSurface(fn, (...args: unknown[]): unknown => {
-    if (args.length >= 2 && args.some(isComplexLike) && args.some(isFractionLike)) {
-      return apply(
-        fn,
-        args.map((arg) =>
-          isFractionLike(arg) ? toComplex((arg as { valueOf(): number }).valueOf(), 0) : arg
-        )
-      );
-    }
     return apply(fn, args);
   });
 }
@@ -418,206 +359,6 @@ export function createForeignScalarConverter(
 }
 
 // =============================================================================
-// #1583 — mad with the mathjs flatten and median behavior
-// =============================================================================
-
-/** Dependencies of the compat `mad`, taken from the compat instance surface. */
-export interface MadDependencies {
-  subtract: UnaryLike;
-  abs: UnaryLike;
-  add: UnaryLike;
-  divide: UnaryLike;
-  compare: UnaryLike;
-  unaryPlus: UnaryLike;
-  /** The shared foreign-scalar converter (oracle values in, compat values out). */
-  convert: (v: unknown) => unknown;
-}
-
-/**
- * mathjs `mad` (#1583):
- *
- * - `flatten` keeps every non-array element whole — a Matrix argument of the
- *   variadic form survives as one "value", which drives the whole rest of the
- *   computation (the median of `[matrix, x]` is the matrix itself, so the
- *   deviations of the matrix elements are 0).
- * - the even median averages the two middle values through `partitionSelect`,
- *   whose raw-compare quickselect (and the elementwise `isNumeric`/`isNaN`
- *   accident on matrices) decides which operand stays the left one — the unit
- *   of the result follows it.
- * - a mixed bigint/number list computes in numbers (mathjs converts
- *   bigint→number, its lowest-index bigint conversion), so `mad(2n, 0)` is the
- *   number 1, not a Fraction.
- */
-export function createCompatMad(deps: MadDependencies): (...args: unknown[]) => unknown {
-  const { subtract, abs, add, divide, compare, unaryPlus, convert } = deps;
-  const compareFn = compare as unknown as (a: unknown, b: unknown) => number;
-
-  /** Flatten plain arrays only; every other element stays whole (mathjs `flatten`). */
-  function flatten(source: unknown, out: unknown[]): void {
-    if (Array.isArray(source)) {
-      for (const item of source) flatten(item, out);
-    } else {
-      out.push(source);
-    }
-  }
-
-  /**
-   * A string becomes its number (mathjs converts through the typed
-   * conversions; a non-numeric string throws the mathjs conversion Error);
-   * everything else goes through the shared foreign-scalar converter.
-   */
-  function toCompatValue(v: unknown, single: boolean): unknown {
-    if (typeof v === 'string') {
-      const n = Number(v);
-      if (v.trim() !== '' && !Number.isNaN(n)) return n;
-      // mathjs converts a string through the value's own path: a lone string
-      // goes through unaryPlus (SyntaxError), a string among several goes
-      // through compare/add (the conversion Error).
-      if (single) throw invalidNumericStringError(v);
-      throw new Error(`Cannot convert "${v}" to a number`);
-    }
-    return convert(v);
-  }
-
-  function assertNoComplexOrdering(values: unknown[]): void {
-    if (values.some(isComplexLike) && values.length >= 2) {
-      throw new TypeError(`Cannot calculate mad, ${COMPLEX_ORDERING_ERROR}`);
-    }
-  }
-
-  /**
-   * mathjs converts a bigint to a number (its lowest-index bigint conversion)
-   * whenever the operand pair is mixed, so a mixed list computes in numbers.
-   */
-  function normalizeNumbers(flat: unknown[]): unknown[] {
-    const hasBigint = flat.some((v) => typeof v === 'bigint');
-    if (!hasBigint) return flat;
-    // A matrix element is one "value" of the list (it stays whole below), so a
-    // bigint next to a matrix keeps its bigint type; every other non-bigint
-    // scalar (number, Unit, Complex, …) pulls the list into numbers, mathjs's
-    // lowest-index bigint conversion.
-    const hasOther = flat.some(
-      (v) => typeof v !== 'bigint' && v !== null && (typeof v !== 'object' || !isMatrixLikeValue(v))
-    );
-    if (!hasOther) return flat;
-    return flat.map((v) => (typeof v === 'bigint' ? Number(v) : v));
-  }
-
-  /**
-   * mathjs `partitionSelect`: the quickselect of mathjs 15.3.0, including the
-   * accident that a Matrix element passes the elementwise `isNumeric`/`isNaN`
-   * pre-check (both come back as truthy matrices) and is returned untouched,
-   * and the real-NaN early return.
-   */
-  function partitionSelect(arr: unknown[], k: number): unknown {
-    if (!Number.isInteger(k) || k < 0) throw new Error('k must be a non-negative integer');
-    for (const x of arr) {
-      if (isMatrixLikeValue(x)) return x;
-    }
-    for (const x of arr) {
-      if (typeof x === 'number' && Number.isNaN(x)) return x;
-      // A BigNumber NaN is numeric and NaN for mathjs too. Without this return the
-      // quickselect below never ends: no value compares as larger or smaller (#1788).
-      if ((isBigNumberLike(x) || isOwnBigNumber(x)) && (x as { isNaN(): boolean }).isNaN()) {
-        return x;
-      }
-    }
-    let from = 0;
-    let to = arr.length - 1;
-    while (from < to) {
-      let r = from;
-      let w = to;
-      const pivot = arr[Math.floor(Math.random() * (to - from + 1)) + from] as unknown;
-      while (r < w) {
-        if (compareFn(arr[r], pivot) >= 0) {
-          const tmp = arr[w];
-          arr[w] = arr[r];
-          arr[r] = tmp;
-          --w;
-        } else {
-          ++r;
-        }
-      }
-      if (compareFn(arr[r], pivot) > 0) --r;
-      if (k <= r) to = r;
-      else from = r + 1;
-    }
-    return arr[k];
-  }
-
-  /** mathjs `_median` over a flat list. */
-  function medianShape(list: unknown[]): unknown {
-    const num = list.length;
-    if (num === 0) throw new Error('Cannot calculate median of an empty array');
-    if (num % 2 === 0) {
-      const mid = num / 2 - 1;
-      const right = partitionSelect(list, mid + 1);
-      let left = list[mid];
-      for (let i = 0; i < mid; ++i) {
-        if (compareFn(list[i], left) > 0) left = list[i];
-      }
-      const sum = apply(add, [left, right]);
-      return apply(divide, [sum, typeof sum === 'bigint' ? 2n : 2]);
-    }
-    return apply(unaryPlus, [partitionSelect(list, (num - 1) / 2)]);
-  }
-
-  function absMatrixSafe(value: unknown): unknown {
-    // Elementwise abs on a compat dense matrix. The functions unary walks
-    // `matrix.get(row, col)`, which mathjs DenseMatrix#get rejects (one array
-    // index). Walk toArray instead.
-    if (isMatrixLikeValue(value) && !Array.isArray(value)) {
-      const matrix = value as {
-        toArray(): unknown;
-        create?: (data: unknown) => unknown;
-      };
-      const mapped = mapAbsLeaves(matrix.toArray());
-      return typeof matrix.create === 'function' ? matrix.create(mapped) : mapped;
-    }
-    return apply(abs, [value]);
-  }
-
-  function mapAbsLeaves(data: unknown): unknown {
-    if (Array.isArray(data)) return data.map((entry) => mapAbsLeaves(entry));
-    return apply(abs, [data]);
-  }
-
-  return (...args: unknown[]): unknown => {
-    if (args.length === 0) throw tooFewArgumentsError('mad', 0);
-    if (
-      args.length === 1 &&
-      typeof args[0] === 'string' &&
-      (args[0].trim() === '' || Number.isNaN(Number(args[0])))
-    ) {
-      throw invalidNumericStringError(args[0]);
-    }
-    const source = args.length === 1 ? args[0] : args;
-    const flat: unknown[] = [];
-    if (isMatrixLikeValue(source) && !Array.isArray(source)) {
-      flatten((source as { toArray(): unknown[] }).toArray(), flat);
-    } else if (Array.isArray(source)) {
-      flatten(source, flat);
-    } else {
-      flat.push(source);
-    }
-    if (flat.length === 0) {
-      throw new Error('Cannot calculate median absolute deviation (mad) of an empty array');
-    }
-    const values = normalizeNumbers(flat.map((v) => toCompatValue(v, flat.length === 1)));
-    assertNoComplexOrdering(values);
-    try {
-      const med = medianShape([...values]);
-      return medianShape(values.map((value) => absMatrixSafe(apply(subtract, [value, med]))));
-    } catch (err) {
-      if (err instanceof TypeError && err.message.includes('median')) {
-        throw new TypeError(err.message.replace('median', 'mad'), { cause: err });
-      }
-      throw err;
-    }
-  };
-}
-
-// =============================================================================
 // #1550 — identity validates positive-integer sizes, round rejects negative
 // =============================================================================
 
@@ -683,30 +424,6 @@ export function withIdentityValidation(fn: UnaryLike): (...args: unknown[]) => u
       }
       if (sizes.some((x) => !check(x))) {
         throw new Error('Parameters in function identity must be positive integers');
-      }
-    }
-    return apply(fn, args);
-  };
-}
-
-/**
- * mathjs `round` rejects a negative digit count for BigNumber (decimal.js
- * raises `[DecimalError] Invalid argument`) and for Fraction (fraction.js
- * raises its `must be positive` RangeError); the number path validates 0–15 in
- * the native factory already. The compat typed round implements negative
- * counts as an extension, so the compat surface rejects them like mathjs.
- */
-export function withRoundDigitsGuard(fn: UnaryLike): (...args: unknown[]) => unknown {
-  return (...args: unknown[]): unknown => {
-    if (
-      args.length === 2 &&
-      typeof args[1] === 'number' &&
-      Number.isInteger(args[1]) &&
-      args[1] < 0
-    ) {
-      if (isFractionLike(args[0])) throw new RangeError('undefined must be positive');
-      if (isBigNumberLike(args[0]) || isOwnBigNumber(args[0])) {
-        throw new Error(`[DecimalError] Invalid argument: ${args[1]}`);
       }
     }
     return apply(fn, args);

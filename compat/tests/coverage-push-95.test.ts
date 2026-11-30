@@ -5,28 +5,12 @@ import { describe, it, expect } from 'vitest';
 import Decimal from 'decimal.js';
 import { create, all } from '../src/index.js';
 import { bignumber as shimBignumber } from '../src/shims.js';
-import {
-  remapPublicScalarFnName,
-  withMatrixMapHintOnUnary,
-  withPublicFactoryScalar,
-} from '../src/mathjs-parity-errors.js';
+import { withMatrixMapHintOnUnary } from '../src/mathjs-parity-errors.js';
 import { setCompatSparseBignumberFactory } from '../src/compat-sparse-matrix.js';
-import { compareMathjsFractionSign } from '../src/mathjs-parity-g06.js';
-import { withCompatLogBigNumberDecimalJs } from '../src/compat-log-bignumber.js';
-import {
-  createFactoryScalar1787Wrapper,
-  withFractionLogParity,
-  withMathjsNormZeroInfinity,
-  operandsUseDecimalJs,
-} from '../src/mathjs-parity-1787-arithmetic.js';
-
-type UnaryLike = (...args: never[]) => unknown;
-import { factoryAddScalar1787 } from '../src/compat-shim-factory-scalars.js';
 
 describe('coverage push — matrix model, sparse, shims, parity (#1785)', () => {
   it('hits compare fraction sign, nested matrix data, subset arity, and empty map', () => {
     const math = create(all);
-    expect(compareMathjsFractionSign(math.fraction(1, 2), math.fraction(2, 3))).toBeLessThan(0);
     expect(math.compare(math.fraction(1, 2), math.fraction(2, 3))).toBeDefined();
     expect(math.compare(1, 2)).toBe(-1);
     const nested = math.matrix(math.matrix([1, 2, 3]));
@@ -88,19 +72,8 @@ describe('coverage push — matrix model, sparse, shims, parity (#1785)', () => 
     const math = create(all);
     const square = withMatrixMapHintOnUnary('square', () => 0);
     expect(() => square(math.range(0, 2))).toThrow(/map\(/);
-    const throwsTyped = (..._args: unknown[]) => {
-      throw new TypeError('addScalar: unexpected type Matrix at index 0');
-    };
-    const add = withPublicFactoryScalar('add', 'addScalar', throwsTyped);
-    expect(() => add(math.matrix([1]), 1)).toThrow(/function add/);
-    const syntaxBn = (..._args: unknown[]) => {
-      throw new SyntaxError('BigNumber cannot parse value');
-    };
-    const add2 = withPublicFactoryScalar('add', 'addScalar', syntaxBn);
-    expect(() => add2('not-a-number', 1)).toThrow(/Cannot convert/);
     const u = math.unit('5 cm');
     expect(() => math.add(u, 3)).toThrow(/expected: Unit/);
-    expect(remapPublicScalarFnName('function addScalar', 'addScalar', 'add')).toContain('add');
     const bn = create(all, { number: 'BigNumber' });
     setCompatSparseBignumberFactory((value) => bn.bignumber(value as number));
     const sp = bn.sparse([
@@ -168,28 +141,6 @@ describe('coverage push — matrix model, sparse, shims, parity (#1785)', () => 
 
   it('#1787 arithmetic dispatch branches (decimal.js, factory scalars, log guards)', () => {
     const math = create(all);
-    const baseLog: UnaryLike = (x) => math.log(x);
-    const log = withFractionLogParity(baseLog);
-    expect(() => log(math.fraction(1, 3))).toThrow(
-      /Cannot implicitly convert a Fraction to BigNumber/
-    );
-    const logPositive = math.log as (x: unknown) => unknown;
-    const guarded = withCompatLogBigNumberDecimalJs((...args: unknown[]) => logPositive(args[0]));
-    expect(guarded(math.bignumber(4))).toBeDefined();
-    expect(guarded(math.bignumber(-2))).toBeDefined();
-    const baseNorm = (...args: unknown[]) => math.norm(...args);
-    const norm = withMathjsNormZeroInfinity(baseNorm);
-    expect(norm([1, 2], 0)).toBe(Number.POSITIVE_INFINITY);
-    expect(operandsUseDecimalJs([Decimal(1), 2])).toBe(true);
-    const addThrough = (...args: unknown[]) => factoryAddScalar1787(...args);
-    const wrapped = createFactoryScalar1787Wrapper(
-      'add',
-      addThrough,
-      () => null,
-      (args) => args,
-      () => null
-    );
-    expect(wrapped(1, 2)).toBe(3);
     const mathBn = create(all, { number: 'BigNumber' });
     expect(String(mathBn.subtractScalar(Decimal(0.3), mathBn.bignumber(0.1)))).toBe('0.2');
     expect(math.and(5, 3)).toBe(true);

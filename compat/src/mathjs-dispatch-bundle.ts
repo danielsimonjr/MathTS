@@ -9,10 +9,7 @@
  * combination takes the path it takes in mathjs.
  */
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
-import {
-  DenseMatrix as NativeDenseMatrix,
-  SparseMatrix as NativeSparseMatrix,
-} from '@danielsimonjr/mathts-matrix';
+import { isDenseMatrix, isSparseMatrix } from '@danielsimonjr/mathts-matrix';
 import type { InstanceConfigScope } from './compat-bignumber-instance.js';
 import { isBigNumberLike } from './mathjs-parity-g02.js';
 import { UNARY_NUMBER_FAST_PATH, type UnaryNumberFastPath } from './unary-fast-path.js';
@@ -183,6 +180,12 @@ export interface InstanceAdoption {
   decimal(value: unknown): unknown;
   /** A result with the BigNumber and matrix classes of the instance. */
   result(value: unknown): unknown;
+  /**
+   * A matrix of the public MathTS matrix package as the compat matrix of the same data
+   * and storage. mathjs has no such class, so no mathjs signature takes it; once
+   * converted, the call takes the signature that mathjs takes for the same data (#1853).
+   */
+  matrix(value: unknown): unknown;
 }
 
 /**
@@ -198,9 +201,13 @@ const DECIMAL_JS_OPERAND_NAMES: ReadonlySet<string> = new Set([
   'subtractScalar',
 ]);
 
-/** A matrix of the public MathTS matrix package, which mathjs does not have. */
+/**
+ * A matrix of the public MathTS matrix package, which mathjs does not have. The package
+ * tests read a prototype brand, so a matrix of a second copy of the package counts too
+ * (#1041).
+ */
 function isNativeMatrix(value: unknown): boolean {
-  return value instanceof NativeDenseMatrix || value instanceof NativeSparseMatrix;
+  return isDenseMatrix(value) || isSparseMatrix(value);
 }
 
 /** The own properties of a typed function that a caller can read before the first call. */
@@ -211,8 +218,8 @@ const LAZY_SURFACE_KEYS: readonly string[] = ['signatures', '_typedFunctionData'
  *
  * Two numbers take the number kernel of mathjs directly, and so does a lone number in the
  * real domain of `sqrt`, `abs`, `exp` and `log`. A matrix of the public MathTS
- * matrix package, which no mathjs signature describes, keeps the earlier compat path.
- * Every other call goes to the typed function of the bundle. The result carries the
+ * matrix package, which no mathjs signature describes, becomes the compat matrix of the
+ * same data first (#1853). Every call goes to the typed function of the bundle. The result carries the
  * typed surface of that function (`name`, `signatures`, `toTex`, ...).
  *
  * The bundle is built on the first call that needs the typed function, or on the first
@@ -220,7 +227,6 @@ const LAZY_SURFACE_KEYS: readonly string[] = ['signatures', '_typedFunctionData'
  *
  * @param name - The function name.
  * @param resolveTyped - Returns the function of the bundle; it builds the bundle.
- * @param nativeMatrixPath - Builds the function that serves a native matrix operand.
  * @param adopt - Gives operands and results the classes of the instance.
  * @param scope - The region in which the BigNumber class of the instance does not apply
  *   the config again; the bundle function has applied it.
@@ -229,7 +235,6 @@ const LAZY_SURFACE_KEYS: readonly string[] = ['signatures', '_typedFunctionData'
 export function createMathjsDispatchFunction(
   name: string,
   resolveTyped: () => unknown,
-  nativeMatrixPath: () => unknown,
   adopt: InstanceAdoption,
   scope: InstanceConfigScope
 ): unknown {
@@ -239,7 +244,6 @@ export function createMathjsDispatchFunction(
     : undefined;
   const adoptDecimals = !DECIMAL_JS_OPERAND_NAMES.has(name);
   let typed: AnyFunction | undefined;
-  let nativePath: AnyFunction | undefined;
   const { front } = {
     front(this: unknown, a: unknown, b: unknown): unknown {
       const count = arguments.length;
@@ -251,17 +255,12 @@ export function createMathjsDispatchFunction(
         return unary.fastNumber(a);
       }
       const args: unknown[] = new Array(count);
-      let native = false;
       for (let i = 0; i < count; i++) {
         const arg: unknown = arguments[i];
         args[i] = arg;
         if (typeof arg !== 'object' || arg === null) continue;
-        if (isNativeMatrix(arg)) native = true;
+        if (isNativeMatrix(arg)) args[i] = adopt.matrix(arg);
         else if (adoptDecimals && isBigNumberLike(arg)) args[i] = adopt.decimal(arg);
-      }
-      if (native) {
-        nativePath ??= nativeMatrixPath() as AnyFunction;
-        return nativePath.apply(this, args);
       }
       const target = typed ?? materialize();
       let result: unknown;

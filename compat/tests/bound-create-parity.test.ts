@@ -19,13 +19,22 @@ describe('compat create factory inputs and instance options', () => {
     expect(actual.config().number).toBe('BigNumber');
   });
 
-  it('keeps the explicit factory and configuration form', () => {
+  it('takes its first argument as the config and ignores a second one, as mathjs (#1853)', () => {
     const actual = create(all);
-    const sibling = actual.create({ answer: () => 42 }, { number: 'Fraction' });
-    expect(Reflect.get(sibling, 'answer')()).toBe(42);
-    expect(sibling.config().number).toBe('Fraction');
-    const custom = create({ answer: () => 42 });
-    expect(Reflect.get(custom.create(), 'answer')()).toBe(42);
+    const expected = oracle.create(oracle.all);
+    const answer = () => 42;
+    const sibling = actual.create({ answer }, { number: 'Fraction' });
+    const original = (
+      expected.create as unknown as (...args: unknown[]) => Record<string, unknown> & {
+        config(): { number?: string };
+      }
+    )({ answer }, { number: 'Fraction' });
+    expect(Reflect.get(sibling, 'answer')).toBe(Reflect.get(original, 'answer'));
+    expect(sibling.config().number).toBe(original.config().number);
+    expect(() => oracle.create({ answer } as never)).toThrow(
+      new TypeError('Factory, Object, or Array expected')
+    );
+    expect(() => create({ answer })).toThrow(new TypeError('Factory, Object, or Array expected'));
   });
 
   it('accepts arrays of MathJS-style factories', () => {

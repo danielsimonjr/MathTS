@@ -1,22 +1,12 @@
 import { describe, it, expect } from 'vitest';
 import { create, all } from '../src/index.js';
-import { assertValidCreateFactories } from '../src/create-factory-validation.js';
-import { ensureMathjsFractionToJson } from '../src/fraction-mathjs-json.js';
 import { normalizeCompatFormatOptions } from '../src/fraction-format-parity.js';
 import { compatReplacer } from '../src/serialization.js';
 
 describe('G20 coverage branches (#1575)', () => {
-  it('assertValidCreateFactories rejects invalid create inputs', () => {
-    expect(() => assertValidCreateFactories({ fn: () => 1 })).toThrow(TypeError);
-    expect(() => assertValidCreateFactories([])).toThrow(TypeError);
-    expect(() => assertValidCreateFactories('not-a-factory')).toThrow(TypeError);
-  });
-
-  it('ensureMathjsFractionToJson is idempotent', () => {
+  it('a compat Fraction serializes with the mathjs JSON shape', () => {
     const math = create(all);
     const f = math.fraction(1, 3);
-    const wrapped = ensureMathjsFractionToJson(f);
-    expect(ensureMathjsFractionToJson(wrapped)).toBe(wrapped);
     expect(JSON.stringify(f)).toBe('{"mathjs":"Fraction","n":"1","d":"3"}');
   });
 
