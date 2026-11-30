@@ -13,7 +13,7 @@ import { safeNumberType } from './utils/number.js';
 import type { NumberTypeConfig } from './utils/number.js';
 import { ParseError } from '@danielsimonjr/mathts-core/internal';
 import { hasOwnProperty } from './utils/object.js';
-import { isSafeProperty, setSafeProperty } from './utils/customs.js';
+import { isMathjsPolicyNode, isSafeProperty, setSafeProperty } from './utils/customs.js';
 import { MAX_EXPRESSION_LENGTH, MAX_PARSE_NESTING, MAX_PARSE_RECURSION } from './limits.js';
 import { bindParsedNodeScope, type MathNode } from './node/Node.js';
 import { expressionView } from './default-math-scope.js';
@@ -175,6 +175,46 @@ const POSTFIX_OPERATORS: Readonly<Record<string, string>> = Object.freeze({
   "'": 'ctranspose',
 });
 
+/** The node classes of the parse dependencies. */
+const NODE_CLASS_NAMES = [
+  'Node',
+  'AccessorNode',
+  'ArrayNode',
+  'AssignmentNode',
+  'BlockNode',
+  'ConditionalNode',
+  'ConstantNode',
+  'FunctionAssignmentNode',
+  'FunctionNode',
+  'IndexNode',
+  'ObjectNode',
+  'OperatorNode',
+  'ParenthesisNode',
+  'RangeNode',
+  'RelationalNode',
+  'SymbolNode',
+] as const;
+
+/**
+ * The node classes for a default-policy parse: `nodes` as given, unless one of them was
+ * built under the mathjs policy; then every class is built by {@link parseDefaults} for
+ * the scope, which is read with its node classes hidden (no getter of it runs here).
+ */
+function nativeNodeClasses<T extends Record<string, unknown>>(
+  supplied: Record<string, unknown> | undefined,
+  nodes: T
+): T {
+  if (supplied === undefined || !Object.values(nodes).some(isMathjsPolicyNode)) return nodes;
+  const hidden: ReadonlySet<PropertyKey> = new Set(NODE_CLASS_NAMES);
+  const scope = new Proxy(supplied, {
+    get: (target, key, receiver) =>
+      hidden.has(key) ? undefined : Reflect.get(target, key, receiver),
+    has: (target, key) => !hidden.has(key) && Reflect.has(target, key),
+  });
+  const built = parseDefaults(scope, Object.keys(nodes));
+  return { ...nodes, ...built } as T;
+}
+
 export const createParse = /* #__PURE__ */ factory(
   name,
   dependencies as unknown as string[],
@@ -202,6 +242,46 @@ export const createParse = /* #__PURE__ */ factory(
     supplied
   ) => {
     const compatSyntax = supplied?.compatSyntax === true;
+    if (!compatSyntax) {
+      // The default parse builds its trees of default-policy nodes only. A scope that
+      // carries node classes of the mathjs policy (the instance of the compat package)
+      // gets nodes built for it here, as for a scope without node classes: the names
+      // that `evaluate` denies stay hidden and member access keeps the hardened rules.
+      const nodes = nativeNodeClasses(supplied, {
+        AccessorNode,
+        ArrayNode,
+        AssignmentNode,
+        BlockNode,
+        ConditionalNode,
+        ConstantNode,
+        FunctionAssignmentNode,
+        FunctionNode,
+        IndexNode,
+        ObjectNode,
+        OperatorNode,
+        ParenthesisNode,
+        RangeNode,
+        RelationalNode,
+        SymbolNode,
+      });
+      ({
+        AccessorNode,
+        ArrayNode,
+        AssignmentNode,
+        BlockNode,
+        ConditionalNode,
+        ConstantNode,
+        FunctionAssignmentNode,
+        FunctionNode,
+        IndexNode,
+        ObjectNode,
+        OperatorNode,
+        ParenthesisNode,
+        RangeNode,
+        RelationalNode,
+        SymbolNode,
+      } = nodes);
+    }
     const explicitScope = supplied?.mathWithTransform;
     const runtimeMath =
       explicitScope && typeof explicitScope === 'object'

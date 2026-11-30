@@ -132,13 +132,16 @@ type CompatParser = ReturnType<typeof functionsParser>;
 export const Parser = /* #__PURE__ */ new Proxy(
   function Parser(): void {} as unknown as { new (options?: PhysicsEvaluateOptions): CompatParser },
   {
+    /** A call without `new` throws the mathjs SyntaxError. */
     apply(): never {
       throw new SyntaxError('Constructor must be called with the new operator');
     },
+    /** `new Parser(options)` constructs the Parser of the default instance. */
     construct(_target, args): object {
       const Default = getDefaultInstance().Parser as new (...a: unknown[]) => object;
       return new Default(...args);
     },
+    /** `prototype` and `fromJSON` are those of the Parser of the default instance. */
     get(target, key, receiver): unknown {
       if (key === 'prototype' || key === 'fromJSON') {
         return Reflect.get(getDefaultInstance().Parser as object, key);

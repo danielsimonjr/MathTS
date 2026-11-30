@@ -51,11 +51,17 @@ export function createParseScopeNumber(
 /** `numeric()` for parse scope: strings route through {@link parseMathjsNumberLiteral}. */
 export function createParseScopeNumeric(
   parseNumber: (...args: unknown[]) => unknown,
-  baseNumeric: (value: unknown, outputType?: string) => unknown
+  baseNumeric: (value: unknown, outputType?: string) => unknown,
+  toFraction?: (value: unknown) => unknown
 ): (value: unknown, outputType?: string) => unknown {
   return (value: unknown, outputType?: string): unknown => {
     if (typeof value === 'string' && (outputType === 'number' || outputType === undefined)) {
       return parseNumber(value);
+    }
+    // mathjs `numeric(text, 'Fraction')` is `fraction(text)` of the instance, so a literal
+    // that the Fraction class cannot read (`1e3`, `0x1F`) throws its `Invalid argument`.
+    if (typeof value === 'string' && outputType === 'Fraction' && toFraction !== undefined) {
+      return toFraction(value);
     }
     return baseNumeric(value, outputType);
   };

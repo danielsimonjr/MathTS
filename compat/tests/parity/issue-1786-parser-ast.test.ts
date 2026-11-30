@@ -114,12 +114,26 @@ const PLAIN_ERROR_PROTOTYPES: readonly object[] = [
   ReferenceError.prototype,
 ];
 
-/** Everything of an error that a caller can observe, except the stack. */
+/**
+ * The own fields of an error that the engine adds where it was thrown: `stack` (V8 and
+ * JavaScriptCore) and the source position of JavaScriptCore (`bun test`). They name a file
+ * and line of the library that threw, not an observable of the call.
+ */
+const ENGINE_ERROR_FIELDS: ReadonlySet<string> = new Set([
+  'stack',
+  'line',
+  'column',
+  'sourceURL',
+  'originalLine',
+  'originalColumn',
+]);
+
+/** Everything of an error that a caller can observe, except the engine's location fields. */
 function exactError(error: unknown): string {
   if (!(error instanceof Error)) return 'THROW non-error ' + String(error);
   const own: Record<string, unknown> = {};
   for (const key of Object.getOwnPropertyNames(error).sort()) {
-    if (key === 'stack') continue;
+    if (ENGINE_ERROR_FIELDS.has(key)) continue;
     own[key] = (error as unknown as Record<string, unknown>)[key];
   }
   const plain = PLAIN_ERROR_PROTOTYPES.includes(Object.getPrototypeOf(error) as object);
@@ -401,10 +415,7 @@ function sweep(
  */
 const FUNCTION_LEVEL: ReadonlyMap<string, string> = new Map([
   ['createUnit("foo1786")', 'createUnit: compat accepts a second definition of a unit name'],
-  ['number(5 cm, "mm")', 'number(Unit, valuelessUnit): compat returns the Unit'],
   ['config()', 'config: compat lists two more options (deterministic, epsilon)'],
-  ['reviver', 'reviver: the function of the instance has no name'],
-  ['y[0]=1', 'subset assignment at index 0: the `max` of the IndexError of the matrix model'],
 ]);
 
 const everyExpression: readonly string[] = [

@@ -1,6 +1,7 @@
 /**
  * Regression tests for mathjs 15.3.0 `format` / `print` parity (#1778).
  */
+import * as mathjs from 'mathjs';
 import { describe, it, expect } from 'vitest';
 import { create, all } from '../src/index.js';
 
@@ -38,8 +39,22 @@ describe('#1778 format precision and notation', () => {
   });
 
   it('rejects null options for BigNumber without raw null-dereference TypeError', () => {
+    // #1786: `format` has the typed signatures of mathjs 15.3.0, so null options are the
+    // typed-function TypeError of mathjs (not a null dereference inside the formatter).
+    const oracle = mathjs.create(mathjs.all);
+    const rejection = (run: () => unknown): string => {
+      try {
+        run();
+        return 'no error';
+      } catch (error) {
+        return `${(error as Error).constructor.name}: ${(error as Error).message.split(' (')[0]}`;
+      }
+    };
+    expect(rejection(() => math.format(math.bignumber(1), null as unknown as number))).toBe(
+      rejection(() => oracle.format(oracle.bignumber(1), null as unknown as number))
+    );
     expect(() => math.format(math.bignumber(1), null as unknown as number)).toThrow(
-      /Unsupported type of options/
+      /^Unexpected type of argument in function format \(/
     );
   });
 

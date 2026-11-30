@@ -52,29 +52,8 @@ export const createFunctionNode = /* #__PURE__ */ factory(
     },
     supplied
   ) => {
-    const compat = supplied?.compatSyntax === true;
-    const {
-      getMathNamespaceBinding,
-      getSafeMethod,
-      getSafeProperty,
-      isSafeMethod,
-      isSafeProperty,
-    } = customsFor(supplied);
-
-    /**
-     * Sandbox-safe "is this member undefined?" test for `obj?.method()`. It never
-     * reads an unsafe member: an unsafe name (`__proto__`, `constructor`, ...) that
-     * exists is reported as present so the caller's getSafeMethod rejects it.
-     * Under the mathjs policy the test is the one of mathjs: `object[prop] === undefined`
-     * (a read, never a call; getSafeMethod still decides whether the member may be called).
-     */
-    function isMissingMember(object: unknown, prop: string): boolean {
-      if (compat) return (object as Record<string, unknown>)[prop] === undefined;
-      if (!(prop in Object(object))) return true; // absent: `in` reads no value
-      if (isSafeMethod(object, prop)) return false;
-      if (isSafeProperty(object, prop)) return getSafeProperty(object, prop) === undefined;
-      return false;
-    }
+    const { getMathNamespaceBinding, getSafeMethod, getSafeProperty, isMissingMember } =
+      customsFor(supplied);
     type CompileFunction = (
       scope: Map<string, unknown>,
       args: Record<string, unknown>,

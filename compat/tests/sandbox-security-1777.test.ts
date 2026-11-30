@@ -154,6 +154,19 @@ describe('#1777 compat sandbox error messages (mathjs 15.3.0 oracle)', () => {
       opts?: { safe?: boolean }
     ) => unknown;
     expect(compileWithOpts('2 + 3', { safe: true }).evaluate()).toBe(5);
-    expect(evalWithOpts('2 + 3', undefined, { safe: true })).toBe(5);
+    // The `{ safe: true }` opt-in (#1549) needs a scope argument: an `undefined` scope is
+    // refused with the mathjs typed-function error, as in mathjs 15.3.0 (#1786).
+    expect(evalWithOpts('2 + 3', {}, { safe: true })).toBe(5);
+    const undefinedScope = (lib: { evaluate: (...args: unknown[]) => unknown }): string => {
+      try {
+        return 'value ' + String(lib.evaluate('2 + 3', undefined));
+      } catch (error) {
+        return `${(error as Error).constructor.name}: ${(error as Error).message}`;
+      }
+    };
+    expect(undefinedScope(math as unknown as { evaluate: (...args: unknown[]) => unknown })).toBe(
+      undefinedScope(oracle as unknown as { evaluate: (...args: unknown[]) => unknown })
+    );
+    expect(() => evalWithOpts('2 + 3', undefined, { safe: true })).toThrow(TypeError);
   });
 });

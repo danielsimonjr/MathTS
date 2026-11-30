@@ -1458,7 +1458,14 @@ export function create(
           ? (mathFunctions.runWithConfig(currentConfig, call) as string)
           : call();
       };
-      return Object.assign(formatFn, namedFormat);
+      // The typed signatures of mathjs 15.3.0 (`format(value)` and
+      // `format(value, Object | function | number | BigNumber)`): a callback user such as
+      // `map` reads the arity from them, and other options throw the typed TypeError.
+      return mathFunctions.factory_compatBridge.createCompatTyped()('format', {
+        any: (value: unknown) => formatFn(value),
+        'any, Object | function | number | BigNumber': (value: unknown, options: unknown) =>
+          formatFn(value, options),
+      });
     })() as typeof namedFormat,
     bin: namedBin,
     oct: namedOct,
@@ -1999,15 +2006,14 @@ export function create(
   instance.Complex = instanceSymbols.Complex;
   flat.i = canonicalI;
   const sqrtImpl = instance.sqrt as (...args: unknown[]) => unknown;
-  const sqrtWithCanonicalI = (...args: unknown[]): unknown => {
-    if (args.length === 1 && args[0] === -1) {
-      if (currentConfig.predictable === true) return NaN;
-      return canonicalI;
-    }
-    return toCompatComplex(sqrtImpl(...args));
-  };
-  instance.sqrt = sqrtWithCanonicalI;
-  flat.sqrt = withFractionRejection(sqrtWithCanonicalI);
+  // A complex root is of the instance Complex class, as `i` is. The wrapper keeps the typed
+  // surface (`signatures`), so `map(M, sqrt)` and the other callback users read the arity of
+  // sqrt as in mathjs; each call returns a new Complex (mathjs: `sqrt(-1) !== i`).
+  const sqrtWithCompatComplex = keepSurface(sqrtImpl, (...args: unknown[]): unknown =>
+    toCompatComplex(sqrtImpl(...args))
+  );
+  instance.sqrt = sqrtWithCompatComplex;
+  flat.sqrt = withFractionRejection(sqrtWithCompatComplex);
   const multiplyImpl = instance.multiply as (...args: unknown[]) => unknown;
   const multiplyWithBigintUnit = (...args: unknown[]): unknown => {
     if (currentConfig.number === 'bigint') {

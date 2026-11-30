@@ -9,6 +9,11 @@ import {
 } from '@danielsimonjr/mathts-functions';
 import { BigNumber, Fraction } from '@danielsimonjr/mathts-core';
 
+/** The Fraction class of an instance, as `math.Fraction` of mathjs. */
+function instanceFraction(math: object): new (...args: never[]) => unknown {
+  return (math as { Fraction: new (...args: never[]) => unknown }).Fraction;
+}
+
 afterEach(() => {
   barrelConfig({ number: 'number', matrix: 'Matrix' });
 });
@@ -32,10 +37,15 @@ describe('create(all, config) instance isolation (#425)', () => {
     expect(aVal).toBeInstanceOf(BigNumber);
     expect(Math.abs(Number((aVal as BigNumber).valueOf()) - Math.E ** 2)).toBeLessThan(1e-12);
 
+    // As in mathjs 15.3.0, the result is of the instance Fraction class, the class of
+    // `b.fraction(1, 2)` (#1786).
     const bHalf = (b.evaluate as EvaluateFn)('1/2');
-    expect(bHalf).toBeInstanceOf(Fraction);
+    expect(bHalf).toBeInstanceOf(instanceFraction(b));
+    expect(bHalf).toBeInstanceOf(Object.getPrototypeOf(b.fraction(1, 2)).constructor);
     expect((bHalf as Fraction).numerator).toBe(1n);
     expect((bHalf as Fraction).denominator).toBe(2n);
+    expect((bHalf as unknown as { n: bigint; d: bigint }).n).toBe(1n);
+    expect((bHalf as unknown as { n: bigint; d: bigint }).d).toBe(2n);
 
     const aAgain = (a.evaluate as EvaluateFn)('e ^ 2');
     expect(aAgain).toBeInstanceOf(BigNumber);
@@ -118,7 +128,7 @@ describe('create(all, config) instance isolation (#425)', () => {
     const a = create(all, { number: 'Fraction' });
     expect(a.chain(3).add(4).done()).toBe(7);
     type EvaluateFn = (expr: string) => unknown;
-    expect((a.evaluate as EvaluateFn)('1/2')).toBeInstanceOf(Fraction);
+    expect((a.evaluate as EvaluateFn)('1/2')).toBeInstanceOf(instanceFraction(a));
     expect(typeof barrelEvaluate('1/2')).toBe('number');
   });
 });

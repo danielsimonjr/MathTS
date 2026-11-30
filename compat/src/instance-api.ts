@@ -223,6 +223,61 @@ function containsInstance(value: unknown, seen: Set<object>): boolean {
   return false;
 }
 
+/**
+ * Copy one own enumerable property of `source` onto `target` by value, as a spread does,
+ * except that a getter that throws (an imported factory with a missing dependency) is
+ * kept as a getter of `target`: mathjs reads such a factory lazily, so it fails where it
+ * is read (#1575 G20 D5). A write to the kept getter makes a data property of `target`.
+ */
+function copyOwnProperty(
+  target: Record<string, unknown>,
+  source: Record<string, unknown>,
+  key: string
+): void {
+  const desc = Object.getOwnPropertyDescriptor(source, key);
+  if (desc === undefined) return;
+  if ('value' in desc) {
+    target[key] = desc.value;
+    return;
+  }
+  const get = desc.get;
+  if (get === undefined) {
+    target[key] = undefined;
+    return;
+  }
+  try {
+    target[key] = get.call(source);
+  } catch {
+    Object.defineProperty(target, key, {
+      get: () => get.call(source),
+      set(value: unknown) {
+        Object.defineProperty(target, key, {
+          value,
+          writable: true,
+          enumerable: true,
+          configurable: true,
+        });
+      },
+      enumerable: true,
+      configurable: true,
+    });
+  }
+}
+
+/**
+ * `Object.assign` that keeps a throwing getter lazy ({@link copyOwnProperty}): the own
+ * enumerable string keys of `source`, in order, onto `target`.
+ *
+ * @returns `target`.
+ */
+function copyOwnProperties(
+  target: Record<string, unknown>,
+  source: Record<string, unknown>
+): Record<string, unknown> {
+  for (const key of Object.keys(source)) copyOwnProperty(target, source, key);
+  return target;
+}
+
 function scrubDenylist(scope: Record<string, unknown>): void {
   for (const key of EVALUATE_SCOPE_OMIT) {
     delete scope[key];
@@ -532,7 +587,7 @@ export function wireMathjsInstanceApi(
       scope.apply = asMathjsExpressionScopeValue(applyTransform);
     }
     const imported = buildEvaluatorScope();
-    const scrubbedImports = { ...imported };
+    const scrubbedImports = copyOwnProperties({}, imported);
     for (const key of EVALUATE_SCOPE_OMIT) {
       delete scrubbedImports[key];
     }
@@ -575,10 +630,10 @@ export function wireMathjsInstanceApi(
         });
       }
     }
-    for (const [key, val] of Object.entries(scrubbedImports)) {
+    for (const key of Object.keys(scrubbedImports)) {
       // Instance wholesale getters (config-aware) must win over stale `mathWithTransform` copies.
       if (wholesaleGetters.has(key)) continue;
-      scope[key] = val;
+      copyOwnProperty(scope, scrubbedImports, key);
     }
     delete scope.chain;
     delete scope.import;
@@ -648,15 +703,16 @@ export function wireMathjsInstanceApi(
         configurable: true,
       });
     }
-    const parseScopeNumber = createParseScopeNumber((value: unknown) =>
+    const parseScopeNumber = createParseScopeNumber((...args: unknown[]) =>
       typeof instance.number === 'function'
-        ? (instance.number as (v: unknown) => unknown)(value)
-        : Number(value)
+        ? (instance.number as (...a: unknown[]) => unknown)(...args)
+        : Number(args[0])
     );
     scope.number = parseScopeNumber;
     scope.numeric = createParseScopeNumeric(
       parseScopeNumber,
-      functionsNumeric as (v: unknown, t?: string) => unknown
+      functionsNumeric as (v: unknown, t?: string) => unknown,
+      (value: unknown) => (instance.fraction as (v: unknown) => unknown)(value)
     );
     if (typeof mathjsExpressionBindings.parser === 'function') {
       scope.parser = mathjsExpressionBindings.parser;
@@ -782,10 +838,10 @@ export function wireMathjsInstanceApi(
   function buildInstanceParseScope(): Record<string, unknown> {
     // Kept for parity with mathjs `mathWithTransform` spread shape; merged into live compile scope.
     const imported = buildEvaluatorScope();
-    const scope: Record<string, unknown> = {
-      ...(expressionLayers.mathWithTransform as Record<string, unknown>),
-      ...imported,
-    };
+    const scope: Record<string, unknown> = copyOwnProperties(
+      copyOwnProperties({}, expressionLayers.mathWithTransform as Record<string, unknown>),
+      imported
+    );
     for (const key of EVALUATE_SCOPE_OMIT) {
       delete scope[key];
     }
@@ -829,20 +885,40 @@ export function wireMathjsInstanceApi(
         // `import` installed later (a lazy factory import) resolves here, like
         // the scope spread did before the G13 split.
         if (wholesaleGetters.get(key) === desc.get) continue;
-        scope[key] = desc.get();
+        try {
+          scope[key] = desc.get();
+        } catch {
+          // mathjs resolves an imported factory on first read, so a factory with a missing
+          // dependency fails only where it is read (#1575 G20 D5): keep the getter.
+          const get = desc.get;
+          Object.defineProperty(scope, key, {
+            get: () => get.call(mwt),
+            set(value: unknown) {
+              Object.defineProperty(scope, key, {
+                value,
+                writable: true,
+                enumerable: true,
+                configurable: true,
+              });
+            },
+            enumerable: true,
+            configurable: true,
+          });
+        }
       } else if ('value' in desc) {
         scope[key] = desc.value;
       }
     }
-    const parseScopeNumber = createParseScopeNumber((value: unknown) =>
+    const parseScopeNumber = createParseScopeNumber((...args: unknown[]) =>
       typeof instance.number === 'function'
-        ? (instance.number as (v: unknown) => unknown)(value)
-        : Number(value)
+        ? (instance.number as (...a: unknown[]) => unknown)(...args)
+        : Number(args[0])
     );
     scope.number = parseScopeNumber;
     scope.numeric = createParseScopeNumeric(
       parseScopeNumber,
-      functionsNumeric as (v: unknown, t?: string) => unknown
+      functionsNumeric as (v: unknown, t?: string) => unknown,
+      (value: unknown) => (instance.fraction as (v: unknown) => unknown)(value)
     );
     return scope;
   }
@@ -890,9 +966,8 @@ export function wireMathjsInstanceApi(
         const d = typeof parts.d === 'bigint' ? parts.d : BigInt(parts.d);
         return new mathjsFractionClass(s < 0n ? -n : n, d);
       }
-      if (typeof value === 'number' || typeof value === 'string') {
-        return new mathjsFractionClass(String(value));
-      }
+      // A number or a string result stays one (mathjs: `SQRT2`, `2^0.5`, `"abc"` under
+      // `number: 'Fraction'` are a number and a string).
       return value;
     };
     const normalizeDecimal = (value: unknown): unknown =>
@@ -907,16 +982,17 @@ export function wireMathjsInstanceApi(
       normalizeDecimal,
       mathjsExpressionBindings
     );
-    const parseScopeNumber = createParseScopeNumber((value: unknown) =>
+    const parseScopeNumber = createParseScopeNumber((...args: unknown[]) =>
       typeof instance.number === 'function'
-        ? (instance.number as (v: unknown) => unknown)(value)
-        : Number(value)
+        ? (instance.number as (...a: unknown[]) => unknown)(...args)
+        : Number(args[0])
     );
     const parseScopeNumeric = createParseScopeNumeric(
       parseScopeNumber,
-      functionsNumeric as (v: unknown, t?: string) => unknown
+      functionsNumeric as (v: unknown, t?: string) => unknown,
+      (value: unknown) => (instance.fraction as (v: unknown) => unknown)(value)
     );
-    const liveParseScope = Object.assign(buildInstanceParseScope(), factoryCompileMath);
+    const liveParseScope = copyOwnProperties(buildInstanceParseScope(), factoryCompileMath);
     const expressionNodes = buildCompatExpressionNodeConstructors(
       liveParseScope,
       instance as Record<string, unknown>

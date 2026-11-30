@@ -10,6 +10,7 @@ import { escapeMathML } from '../utils/mathml.js';
 import { keywords } from '../keywords.js';
 import { deepStrictEqual } from '../utils/object.js';
 import { factory } from '../utils/factory.js';
+import { markMathjsPolicyNode } from '../utils/customs.js';
 import { createMap } from '../utils/map.js';
 import { getDefaultMathScope } from '../default-math-scope.js';
 
@@ -59,7 +60,7 @@ const dependencies = ['mathWithTransform'];
 export const createNode = /* #__PURE__ */ factory(
   name,
   dependencies,
-  ({ mathWithTransform }: Dependencies) => {
+  ({ mathWithTransform }: Dependencies, supplied) => {
     /**
      * Validate the symbol names of a scope.
      * Throws an error when the scope contains an illegal symbol.
@@ -514,6 +515,7 @@ export const createNode = /* #__PURE__ */ factory(
       }
     }
 
+    if (supplied?.compatSyntax === true) markMathjsPolicyNode(Node);
     return Node;
   },
   { isClass: true, isNode: true },

@@ -32,6 +32,7 @@ import { createSymbolNode } from '../../src/node/SymbolNode.js';
 import {
   compatCustoms,
   customsFor,
+  isMathjsPolicyNode,
   getSafeMethod,
   getSafeProperty,
   isSafeMethod,
@@ -164,16 +165,39 @@ describe('member-access helpers: the default set is the hardened one', () => {
         expect(customs.isSafeMethod(() => 1, name)).toBe(false);
         expect(() => customs.getSafeMethod(() => 1, name)).toThrow(`No access to method "${name}"`);
       }
+      // `obj?.name()`: an unsafe name that exists is present, so getSafeMethod refuses it
+      for (const name of ['constructor', '__proto__', 'hasOwnProperty']) {
+        expect(customs.isMissingMember({}, name), `optional ${name}`).toBe(false);
+        expect(
+          customs.isMissingMember(() => 1, name),
+          `optional ${name}`
+        ).toBe(false);
+      }
+      expect(customs.isMissingMember({}, 'absent')).toBe(true);
+      expect(customs.isMissingMember({ k: undefined }, 'k')).toBe(true);
       // a ghosted method: an own member over an inherited one
       const ghost = { toString: () => 'evil' };
       expect(customs.isSafeMethod(ghost, 'toString')).toBe(false);
       expect(() => customs.getSafeMethod(ghost, 'toString')).toThrow('No access to method');
-      // a prototype is never written
+      // a prototype is never written (mathjs 15.3.0 would write both root prototypes)
       expect(() => customs.setSafeProperty(Object.prototype, 'polluted', 1)).toThrow();
-      expect(() => customs.setSafeProperty([], 'polluted', 1)).toThrow();
+      expect(() => customs.setSafeProperty(Array.prototype, '0', 1)).toThrow();
+      expect(() => customs.setSafeProperty(Array.prototype, 'length', 1)).toThrow();
+      expect(() => customs.getSafeProperty(Array.prototype, 'length')).toThrow();
+      // an own named property of an Array instance: the default allows it (unchanged), the
+      // policy refuses it as mathjs does; neither reaches a prototype
+      const own: unknown[] = [];
+      if (customs === strictCustoms) {
+        expect(customs.setSafeProperty(own, 'polluted', 1)).toBe(1);
+      } else {
+        expect(() => customs.setSafeProperty(own, 'polluted', 1)).toThrow(
+          'No access to property "polluted"'
+        );
+      }
       expect(() => customs.setSafeProperty(() => 1, 'polluted', 1)).toThrow();
     }
     expect(({} as Record<string, unknown>).polluted).toBeUndefined();
+    expect(([] as unknown[])[0]).toBeUndefined();
   });
 
   it('the policy set gives the mathjs errors for null, arrays and methods read as properties', () => {
@@ -264,6 +288,10 @@ describe('native default: tokenizer, nodes and LaTeX are unchanged', () => {
         'fn.call(1, 2)',
         'fn.apply(1, [2])',
         'fn.bind(1)',
+        'obj?.constructor("return 1")',
+        'obj?.__proto__',
+        'fn?.constructor("return 1")',
+        's?.constructor("return 1")',
         'constructor',
         '__proto__',
       ]) {
@@ -283,5 +311,59 @@ describe('native default: tokenizer, nodes and LaTeX are unchanged', () => {
     expect(policy('1 < 2 < 3').toTex({ parenthesis: 'all' })).toBe(
       '\\left(1\right)<\\left(2\right)<\\left(3\right)'
     );
+  });
+});
+
+describe('the default parse never builds trees of mathjs-policy node classes', () => {
+  /** A scope that carries node classes built under the mathjs policy, as a compat instance. */
+  function policyScope(): Record<string, unknown> {
+    const math: Record<string, unknown> = { add: (a: number, b: number) => a + b };
+    const flag = { compatSyntax: true };
+    const Node = createNode({ mathWithTransform: math, ...flag });
+    const SymbolNode = createSymbolNode({ math, Node, ...flag });
+    return {
+      ...math,
+      typed: mathTyped,
+      numeric: (value: string) => Number(value),
+      config: { number: 'number', numberFallback: 'number' },
+      Node,
+      SymbolNode,
+      ConstantNode: createConstantNode({ Node, isBounded: Number.isFinite, ...flag }),
+      FunctionNode: createFunctionNode({ math, Node, SymbolNode, ...flag }),
+      AccessorNode: createAccessorNode({ subset: (object: unknown) => object, Node, ...flag }),
+      OperatorNode: createOperatorNode({ Node, ...flag }),
+      ObjectNode: createObjectNode({ Node, ...flag }),
+      subset: (object: unknown) => object,
+      matrix: (data: unknown[]) => data,
+      size: () => [],
+    };
+  }
+
+  it('marks a Node class of the policy and every class built on it', () => {
+    const scope = policyScope();
+    expect(isMathjsPolicyNode(scope.Node)).toBe(true);
+    expect(isMathjsPolicyNode(scope.FunctionNode)).toBe(true);
+    expect(isMathjsPolicyNode(createNode({ mathWithTransform: {} }))).toBe(false);
+    expect(isMathjsPolicyNode(undefined)).toBe(false);
+  });
+
+  it('a default parse given such a scope refuses what only the policy allows', () => {
+    const scope = policyScope();
+    const parse = createParse(scope as Parameters<typeof createParse>[0]);
+    const tree = parse('s.toUpperCase()') as unknown as Evaluable;
+    expect(isMathjsPolicyNode((tree as unknown as object).constructor)).toBe(false);
+    expect(() => tree.compile().evaluate({ s: 'abc' })).toThrow(
+      'No access to method "toUpperCase"'
+    );
+    expect(() =>
+      (parse('{constructor: 1}') as unknown as Evaluable).compile().evaluate({})
+    ).not.toThrow();
+    // with the policy flag the same scope keeps its classes
+    const policyParse = createParse({ ...scope, compatSyntax: true } as Parameters<
+      typeof createParse
+    >[0]);
+    const policyTree = policyParse('s.toUpperCase()') as unknown as Evaluable;
+    expect(isMathjsPolicyNode((policyTree as unknown as object).constructor)).toBe(true);
+    expect(policyTree.compile().evaluate({ s: 'abc' })).toBe('ABC');
   });
 });
