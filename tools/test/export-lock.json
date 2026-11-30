@@ -3373,6 +3373,9 @@
       "PhysicsEvaluateOptions": {
         "kind": "type"
       },
+      "PickRandomOptions": {
+        "kind": "type"
+      },
       "PinvOptions": {
         "kind": "type"
       },

@@ -13,7 +13,7 @@
  * @packageDocumentation
  */
 
-import { mathTyped, Complex, BigNumber } from '@danielsimonjr/mathts-core';
+import { mathTyped, Complex, BigNumber, type UnitInstance } from '@danielsimonjr/mathts-core';
 
 // =============================================================================
 // Internal helpers
@@ -83,7 +83,7 @@ export const arg = mathTyped('arg', {
  * Compute the complex conjugate of a value.
  * For a complex number `a + bi`, the conjugate is `a - bi`.
  * For real numbers (number, bigint, BigNumber), the value is returned as-is
- * (real numbers are self-conjugate).
+ * (real numbers are self-conjugate). A Unit gives the same unit with the conjugated value.
  *
  * For arrays and matrices, the function is applied element-wise. A Matrix gives a Matrix.
  *
@@ -102,6 +102,18 @@ export const conj = mathTyped('conj', {
   BigNumber: (x: BigNumber): BigNumber => x,
 
   Complex: (x: Complex): Complex => x.conjugate(),
+
+  // A unit with a complex value: the same unit with the conjugated value (mathjs). The stored SI
+  // value is the shown value times a real scale (plus a real offset), so conjugating it
+  // conjugates the shown value. A real value is its own conjugate; the copy keeps it exactly.
+  Unit: (x: UnitInstance): UnitInstance => {
+    const out = x.clone();
+    if (out.value instanceof Complex) {
+      out.value = out.value.conjugate();
+      out._exactSI = undefined;
+    }
+    return out;
+  },
 
   Array: (x: unknown[]): unknown[] => deepMapArray(x, (item) => conj(item as number)),
 

@@ -17,7 +17,7 @@
     "autograd/dist/index.js": 75776,
     "autograd/package.json": 2304,
     "functions/dist/index.js": 2424832,
-    "functions/dist/subpath-evaluate.js": 1605632,
+    "functions/dist/subpath-evaluate.js": 1638400,
     "functions/package.json": 3840,
     "functions/dist/wasm/mathts-as.wasm": 70656,
     "expression/dist/index.js": 385024,

@@ -32,7 +32,7 @@
 import { unaryCollectionCallback } from '@danielsimonjr/mathts-core/internal';
 import { mathTyped, BigNumber, isBigNumber } from '@danielsimonjr/mathts-core';
 import { bigintToNumber } from '@danielsimonjr/mathts-core/internal';
-import type { Fraction } from '@danielsimonjr/mathts-core';
+import { Fraction as FractionClass, type Fraction } from '@danielsimonjr/mathts-core';
 import type { IMatrix as Matrix } from '@danielsimonjr/mathts-core';
 import { deepMap } from '../utils/collection.js';
 import { assertAllocSize, assertLoopOrder } from '../utils/limits.js';
@@ -349,24 +349,48 @@ export const combinationsWithRep = mathTyped('combinationsWithRep', {
  * The multinomial of a flat list of non-negative integer counts, as in mathjs 15.3.0: the
  * empty product is the number 1, a zero count contributes nothing, and the exact bigint
  * engine keeps number results exact while they fit a double.
+ *
+ * The result type follows the counts: a BigNumber count gives a BigNumber (rounded one time to
+ * the precision), else a number count (or a boolean or numeric string) gives a number, else an
+ * integer Fraction count gives a Fraction, and bigint counts give a bigint. The last two are
+ * exact at every size.
  */
-function multinomialOfEntries(entries: unknown[]): number | BigNumber {
-  const parts: (number | BigNumber)[] = [];
+function multinomialOfEntries(entries: unknown[]): number | BigNumber | bigint | Fraction {
+  const parts: MultinomialPart[] = [];
   // Validate every entry before any early return, as mathjs does.
   for (const entry of entries) collectMultinomialParts(entry, parts);
   if (parts.length === 0) return 1;
-  if (!parts.some((p) => isBigNumber(p))) return multinomialExact(parts as number[]);
+  const counts = parts.map((p) => p.count);
+  const kinds = new Set(parts.map((p) => p.kind));
   // A BigNumber entry promotes the whole product to BigNumber, as the typed conversion
   // does for the mixed varargs of mathjs 15.3.0 (#3790, #1563).
-  return roundedMultinomial(parts.map((p) => (isBigNumber(p) ? p.toBigInt() : BigInt(p))));
+  if (kinds.has('BigNumber')) return roundedMultinomial(counts);
+  if (kinds.has('number')) {
+    // A number count is exact as a number. A bigint or Fraction count above 2^53 is not, so
+    // that product is computed on the exact counts and rounded once.
+    return parts.every((p) => p.kind === 'number' || p.count <= MAX_SAFE_COUNT)
+      ? multinomialExact(counts.map(Number))
+      : Number(multinomialBigInt(counts));
+  }
+  const exact = multinomialBigInt(counts);
+  return kinds.has('Fraction') ? new FractionClass(exact) : exact;
 }
+
+/** One count of a multinomial: its exact value and the numeric type it came in. */
+interface MultinomialPart {
+  count: bigint;
+  kind: 'number' | 'BigNumber' | 'bigint' | 'Fraction';
+}
+
+const MAX_SAFE_COUNT = BigInt(Number.MAX_SAFE_INTEGER);
 
 /**
  * Read the entries of a multinomial argument, in order, into `parts`. A nested Array or Matrix is
  * read recursively. A boolean is 0 or 1, as in mathjs. A hole of an Array is read as `undefined`.
+ * A bigint and an integer Fraction are read exactly.
  * @throws TypeError for an entry that is not a non-negative integer
  */
-function collectMultinomialParts(value: unknown, parts: (number | BigNumber)[]): void {
+function collectMultinomialParts(value: unknown, parts: MultinomialPart[]): void {
   if (Array.isArray(value)) {
     for (let i = 0; i < value.length; i++) collectMultinomialParts(value[i], parts);
     return;
@@ -376,15 +400,26 @@ function collectMultinomialParts(value: unknown, parts: (number | BigNumber)[]):
     return;
   }
   const entry = typeof value === 'boolean' || typeof value === 'string' ? Number(value) : value;
-  const valid = isBigNumber(entry)
-    ? entry.isInteger() && entry.greaterThanOrEqual(0)
-    : typeof entry === 'number' && Number.isInteger(entry) && entry >= 0;
-  if (!valid) {
+  let part: MultinomialPart | undefined;
+  if (isBigNumber(entry)) {
+    if (entry.isInteger() && entry.greaterThanOrEqual(0)) {
+      part = { count: entry.toBigInt(), kind: 'BigNumber' };
+    }
+  } else if (typeof entry === 'bigint') {
+    if (entry >= 0n) part = { count: entry, kind: 'bigint' };
+  } else if (entry instanceof FractionClass) {
+    if (entry.denominator === 1n && entry.numerator >= 0n) {
+      part = { count: entry.numerator, kind: 'Fraction' };
+    }
+  } else if (typeof entry === 'number' && Number.isInteger(entry) && entry >= 0) {
+    part = { count: BigInt(entry), kind: 'number' };
+  }
+  if (part === undefined) {
     throw new TypeError(
       'Nonnegative integer value expected in function multinomial, but got ' + String(entry)
     );
   }
-  parts.push(entry as number | BigNumber);
+  parts.push(part);
 }
 
 /**
@@ -438,25 +473,28 @@ function roundedMultinomial(parts: readonly bigint[]): BigNumber {
  * Compute the multinomial coefficient n! / (a1! * a2! * … * am!) where
  * n = a1 + a2 + … + am.
  *
- * An entry is a number, a numeric string, a boolean or a BigNumber. With a BigNumber entry the result is a BigNumber:
- * the exact value, rounded one time to the precision. With numbers only the result is a number,
- * and it is Infinity when it overflows.
+ * An entry is a number, a numeric string, a boolean, a BigNumber, a bigint or an integer Fraction.
+ * With a BigNumber entry the result is a BigNumber: the exact value, rounded one time to the
+ * precision. Else, with a number entry the result is a number. Else the result is exact: a
+ * Fraction when an entry is a Fraction, and a bigint for bigint entries.
  *
  * @param a - Array (or Matrix) of positive integers
- * @returns Multinomial coefficient as a number or a BigNumber
+ * @returns Multinomial coefficient as a number, a BigNumber, a Fraction or a bigint
  *
  * @example
  * multinomial([2, 1, 1])  // 12  (= 4! / (2! * 1! * 1!))
  * multinomial([1, 1])     // 2
  * multinomial([3])        // 1
+ * multinomial(2n, 2n)     // 6n
  */
 export const multinomial = mathTyped('multinomial', {
   // Varargs of non-negative integers, as in mathjs 15.3.0 (#3790, #1563).
-  '...number | BigNumber | bigint | Fraction': (values: unknown[]): number | BigNumber =>
-    multinomialOfEntries(values),
+  '...number | BigNumber | bigint | Fraction': (
+    values: unknown[]
+  ): number | BigNumber | bigint | Fraction => multinomialOfEntries(values),
   // A one-dimensional array or matrix of counts. A matrix with more than one axis throws
   // DimensionError, as in mathjs 15.3.0 (#1563).
-  'Array | Matrix': (input: unknown[] | Matrix): number | BigNumber => {
+  'Array | Matrix': (input: unknown[] | Matrix): number | BigNumber | bigint | Fraction => {
     const nested =
       input !== null && typeof input === 'object' && (input as { toArray?: () => unknown }).toArray
         ? ((input as { toArray(): unknown }).toArray() as unknown[])
@@ -698,6 +736,7 @@ export const randomInt = mathTyped('randomInt', {
  *  - `pickRandom(array, n)` → n elements (uniform, with replacement)
  *  - `pickRandom(array, weights)` → single element (weighted)
  *  - `pickRandom(array, n, weights)` → n elements (weighted, with replacement)
+ *  - `pickRandom(array, { number, weights, elementWise })` → see {@link PickRandomOptions}
  *
  * Uses the shared seeded PRNG (reset via `seedProbabilityRng`).
  *
@@ -717,7 +756,19 @@ export const pickRandom = mathTyped('pickRandom', {
     _pick(entries(arr), n, weights),
   'Array | Matrix, Array, number': (arr: unknown[] | Matrix, weights: number[], n: number) =>
     _pick(entries(arr), n, weights),
+  // The options object of mathjs: `{ number, weights, elementWise }`.
+  'Array | Matrix, Object': (arr: unknown[] | Matrix, options: PickRandomOptions): unknown =>
+    pickWithOptions(arr, options),
 }) as {
+  <T>(
+    values: readonly T[],
+    options: PickRandomOptions & { number: number; elementWise?: true }
+  ): PickRandomLeaf<T>[];
+  <T>(
+    values: readonly T[],
+    options: PickRandomOptions & { number?: undefined; elementWise?: true }
+  ): PickRandomLeaf<T>;
+  (values: readonly unknown[] | Matrix, options: PickRandomOptions): unknown;
   <T>(values: readonly T[], weights?: number[]): PickRandomLeaf<T>;
   <T>(values: readonly T[], count: number, weights?: number[]): PickRandomLeaf<T>[];
   <T>(values: readonly T[], weights: number[], count: number): PickRandomLeaf<T>[];
@@ -727,9 +778,39 @@ export const pickRandom = mathTyped('pickRandom', {
 
 type PickRandomLeaf<T> = T extends readonly (infer Entry)[] ? PickRandomLeaf<Entry> : T;
 
+/**
+ * The options of `pickRandom(values, options)`, as in mathjs.
+ *
+ * - `number`: how many values to pick (with replacement). When it is given, the result is an
+ *   array of that many picks, also for 1; without it the result is one pick.
+ * - `weights`: a non-negative weight per candidate (an Array or a Matrix).
+ * - `elementWise`: `true` (the default) picks from all entries of a nested array or a matrix;
+ *   `false` picks whole rows (the entries of the first axis), with one weight per row.
+ */
+export interface PickRandomOptions {
+  number?: number;
+  weights?: readonly number[] | Matrix;
+  elementWise?: boolean;
+}
+
+/** The entries of the first axis of an array or a matrix. */
+function rows(x: unknown[] | Matrix): unknown[] {
+  return Array.isArray(x) ? x : (x.toArray() as unknown[]);
+}
+
 /** All entries of an array or a matrix, in row order. */
 function entries(x: unknown[] | Matrix): unknown[] {
-  return (Array.isArray(x) ? x : (x.toArray() as unknown[])).flat(Infinity);
+  return rows(x).flat(Infinity);
+}
+
+/** `pickRandom` with an options object. Unknown keys are ignored, as in mathjs. */
+function pickWithOptions(values: unknown[] | Matrix, options: PickRandomOptions): unknown {
+  const elementWise = options.elementWise ?? true;
+  const candidates = elementWise ? entries(values) : rows(values);
+  const w = options.weights as unknown[] | Matrix | undefined;
+  const weights = w === undefined ? undefined : ((elementWise ? entries(w) : rows(w)) as number[]);
+  if (options.number === undefined) return _pick(candidates, 1, weights)[0];
+  return _pick(candidates, options.number, weights);
 }
 
 /**
@@ -753,6 +834,8 @@ function _pick(arr: unknown[], n: number, weights: number[] | undefined): unknow
       total += w;
     }
     if (total <= 0) throw new RangeError('sum of weights must be positive');
+    let lastPositive = weights.length - 1;
+    while (weights[lastPositive] === 0) lastPositive--;
     const result: unknown[] = [];
     for (let i = 0; i < n; i++) {
       let r = _rng() * total;
@@ -763,8 +846,9 @@ function _pick(arr: unknown[], n: number, weights: number[] | undefined): unknow
           break;
         }
       }
-      // edge case: floating-point makes r ≥ 0 after all elements — push last
-      if (result.length < i + 1) result.push(arr[arr.length - 1]);
+      // Rounding can leave r ≥ 0 after the last weight: take the last candidate whose weight is
+      // positive, never one of weight zero.
+      if (result.length < i + 1) result.push(arr[lastPositive]);
     }
     return result;
   }
