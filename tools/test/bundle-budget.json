@@ -16,11 +16,11 @@
     "tensor/package.json": 2304,
     "autograd/dist/index.js": 75776,
     "autograd/package.json": 2304,
-    "functions/dist/index.js": 2424832,
-    "functions/dist/subpath-evaluate.js": 1638400,
+    "functions/dist/index.js": 2490368,
+    "functions/dist/subpath-evaluate.js": 1671168,
     "functions/package.json": 3840,
     "functions/dist/wasm/mathts-as.wasm": 70656,
-    "expression/dist/index.js": 385024,
+    "expression/dist/index.js": 393216,
     "expression/package.json": 2304,
     "parser/dist/index.js": 768,
     "parser/package.json": 2560,
@@ -95,7 +95,7 @@
       "treeShake": true
     },
     "functions/dist/subpath-evaluate.js": {
-      "export": "compileExpr",
+      "export": "Parser",
       "treeShake": false
     },
     "expression/dist/index.js": {
@@ -192,7 +192,7 @@
       "label": "functions barrel evaluate",
       "import": "import { evaluate } from '@danielsimonjr/mathts-functions';",
       "platform": "node",
-      "maxBytes": 1474560
+      "maxBytes": 1507328
     },
     {
       "label": "expression evaluate",
@@ -204,7 +204,7 @@
       "label": "compat create(all)",
       "import": "import { create, all } from '@danielsimonjr/mathts-compat';",
       "platform": "node",
-      "maxBytes": 2490368
+      "maxBytes": 2555904
     },
     {
       "label": "compat create(all) browser",

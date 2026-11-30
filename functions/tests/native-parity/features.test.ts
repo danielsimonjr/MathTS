@@ -151,6 +151,29 @@ function syntaxCheck(id: string, expr: string, scope: () => Rec = () => ({})): C
   };
 }
 
+/**
+ * A multi-statement check. mathjs `evaluate` returns a `ResultSet` of the visible statements;
+ * native `evaluate` returns the visible values (one value unwrapped, several as an Array,
+ * docs/expressions/parsing.md), and the `ResultSet` comes from the node API:
+ * `parse(expr).compile().evaluate(scope)` (#1860 work package 7, decision E).
+ */
+function blockCheck(id: string, expr: string): Check {
+  return {
+    id,
+    description: `multi-statement result set: ${expr}`,
+    run: () =>
+      compare(
+        () => mathjsEval(expr),
+        () =>
+          (f(N, 'parse')(expr) as { compile(): { evaluate(s: Rec): unknown } })
+            .compile()
+            .evaluate({}),
+        'native-equivalent',
+        'parse(expr).compile().evaluate(scope) returns the ResultSet; evaluate returns the visible values (docs/expressions/parsing.md, #1860)'
+      ),
+  };
+}
+
 const parseNode = (ns: Rec, text: string): Rec => f(ns, 'parse')(text) as Rec;
 const nodeText = (ns: Rec, text: string, method: string, options?: Rec): string =>
   String((parseNode(ns, text)[method] as AnyFn).call(parseNode(ns, text), options));
@@ -504,11 +527,11 @@ const CHECKS: readonly Check[] = [
       [3, 4],
     ],
   })),
-  syntaxCheck('syntax.assignment', 'x = 3; x + 1'),
-  syntaxCheck('syntax.function-assignment', 'f(x) = x^2; f(3)'),
+  blockCheck('syntax.assignment', 'x = 3; x + 1'),
+  blockCheck('syntax.function-assignment', 'f(x) = x^2; f(3)'),
   syntaxCheck('syntax.comment', '2 + 3 # a comment'),
-  syntaxCheck('syntax.result-set', '1; 2; 3'),
-  syntaxCheck('syntax.hidden-statement', 'a = 2; b = 3'),
+  blockCheck('syntax.result-set', '1; 2; 3'),
+  blockCheck('syntax.hidden-statement', 'a = 2; b = 3'),
   syntaxCheck('syntax.mod', '7 mod 3'),
   syntaxCheck('syntax.xor', 'true xor false'),
   syntaxCheck('syntax.not', 'not true'),

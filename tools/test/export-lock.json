@@ -3385,6 +3385,12 @@
       "ParetoFrontError": {
         "kind": "function"
       },
+      "Parser": {
+        "kind": "function"
+      },
+      "ParserScopeInstance": {
+        "kind": "type"
+      },
       "PermutationOptions": {
         "kind": "type"
       },
@@ -8193,6 +8199,9 @@
       }
     },
     "./evaluate": {
+      "Parser": {
+        "kind": "function"
+      },
       "PhysicsEvaluateOptions": {
         "kind": "type"
       },
@@ -8295,6 +8304,15 @@
       },
       "Parser": {
         "kind": "function"
+      },
+      "ParserConstructor": {
+        "kind": "type"
+      },
+      "ParserInstance": {
+        "kind": "type"
+      },
+      "ParserJSON": {
+        "kind": "type"
       },
       "RangeNode": {
         "kind": "function"
@@ -8558,6 +8576,9 @@
         "kind": "object"
       },
       "resolveMode": {
+        "kind": "function"
+      },
+      "reviveFunctionDefinition": {
         "kind": "function"
       },
       "scalarCanonical": {
@@ -8669,6 +8690,15 @@
       "Parser": {
         "kind": "type"
       },
+      "ParserConstructor": {
+        "kind": "type"
+      },
+      "ParserInstance": {
+        "kind": "type"
+      },
+      "ParserJSON": {
+        "kind": "type"
+      },
       "RangeNode": {
         "kind": "type"
       },
@@ -8931,6 +8961,9 @@
         "kind": "object"
       },
       "resolveMode": {
+        "kind": "type"
+      },
+      "reviveFunctionDefinition": {
         "kind": "type"
       },
       "scalarCanonical": {
@@ -9344,6 +9377,15 @@
       "Parser": {
         "kind": "type"
       },
+      "ParserConstructor": {
+        "kind": "type"
+      },
+      "ParserInstance": {
+        "kind": "type"
+      },
+      "ParserJSON": {
+        "kind": "type"
+      },
       "RangeNode": {
         "kind": "type"
       },
@@ -9606,6 +9648,9 @@
         "kind": "type"
       },
       "resolveMode": {
+        "kind": "type"
+      },
+      "reviveFunctionDefinition": {
         "kind": "type"
       },
       "scalarCanonical": {

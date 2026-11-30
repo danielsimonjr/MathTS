@@ -940,7 +940,7 @@
     },
     "parser": {
       "signatures": 1,
-      "ok": 0,
+      "ok": 1,
       "native": "untyped",
       "owner": "functions"
     },
@@ -1563,7 +1563,7 @@
       "sig": "number,BigNumber",
       "cls": "native-throws-other",
       "verdict": "native-stricter",
-      "note": "word size 0; mathjs ignores it, native rejects it",
+      "note": "word size 0: the word size is the number of bits of the two's complement word, and a word of 0 bits holds no value; mathjs reads the 0 as \"no word size\" (a falsy option) and prints 0b0, native rejects it",
       "sample": {
         "args": "0, bn(0)",
         "mathjs": "{\"k\":\"string\",\"v\":\"0b0\"}",
@@ -1575,7 +1575,7 @@
       "sig": "number,number",
       "cls": "native-throws-other",
       "verdict": "native-stricter",
-      "note": "word size 0; mathjs ignores it, native rejects it",
+      "note": "word size 0; see bin(number,BigNumber)",
       "sample": {
         "args": "0, 0",
         "mathjs": "{\"k\":\"string\",\"v\":\"0b0\"}",
@@ -1599,7 +1599,7 @@
       "sig": "Complex,Array",
       "cls": "native-throws-other",
       "verdict": "native-stricter",
-      "note": "a non-integer decimal count (0.5); mathjs (complex.js) returns ceil(x * 10^0.5) / 10^0.5, native rejects the count as it does for a number",
+      "note": "a non-integer decimal count (0.5): rounding to n decimals is rounding to the grid 10^-n, which needs an integer n; complex.js returns ceil(x * 10^0.5) / 10^0.5, a grid of no decimal digits, and native rejects the count as it does for a number. NumPy documents the decimals of numpy.around as an int",
       "sample": {
         "args": "cx(0.5,-2), [-1,0.5,3]",
         "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[10,0]},{\"k\":\"Complex\",\"v\":[0.632455532,-1.897366596]},{\"k\":\"Complex\",\"v\":[0.5,-2]}]}",
@@ -1611,7 +1611,7 @@
       "sig": "Complex,BigNumber",
       "cls": "native-throws-other",
       "verdict": "native-stricter",
-      "note": "a non-integer decimal count (0.5); mathjs (complex.js) returns ceil(x * 10^0.5) / 10^0.5, native rejects the count as it does for a number",
+      "note": "a non-integer decimal count (0.5): rounding to n decimals is rounding to the grid 10^-n, which needs an integer n; complex.js returns ceil(x * 10^0.5) / 10^0.5, a grid of no decimal digits, and native rejects the count as it does for a number. NumPy documents the decimals of numpy.around as an int",
       "sample": {
         "args": "cx(0.5,-2), bn(0.5)",
         "mathjs": "{\"k\":\"Complex\",\"v\":[0.632455532,-1.897366596]}",
@@ -1623,7 +1623,7 @@
       "sig": "Complex,Matrix",
       "cls": "native-throws-other",
       "verdict": "native-stricter",
-      "note": "a non-integer decimal count (0.5); mathjs (complex.js) returns ceil(x * 10^0.5) / 10^0.5, native rejects the count as it does for a number",
+      "note": "a non-integer decimal count (0.5): rounding to n decimals is rounding to the grid 10^-n, which needs an integer n; complex.js returns ceil(x * 10^0.5) / 10^0.5, a grid of no decimal digits, and native rejects the count as it does for a number. NumPy documents the decimals of numpy.around as an int",
       "sample": {
         "args": "cx(0.5,-2), dense([-1,0.5,3])",
         "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Complex\",\"v\":[10,0]},{\"k\":\"Complex\",\"v\":[0.632455532,-1.897366596]},{\"k\":\"Complex\",\"v\":[0.5,-2]}]}",
@@ -1635,7 +1635,7 @@
       "sig": "Complex,number",
       "cls": "native-throws-other",
       "verdict": "native-stricter",
-      "note": "a non-integer decimal count (0.5); mathjs (complex.js) returns ceil(x * 10^0.5) / 10^0.5, native rejects the count as it does for a number",
+      "note": "a non-integer decimal count (0.5): rounding to n decimals is rounding to the grid 10^-n, which needs an integer n; complex.js returns ceil(x * 10^0.5) / 10^0.5, a grid of no decimal digits, and native rejects the count as it does for a number. NumPy documents the decimals of numpy.around as an int",
       "sample": {
         "args": "cx(0.5,-2), 0.5",
         "mathjs": "{\"k\":\"Complex\",\"v\":[0.632455532,-1.897366596]}",
@@ -1971,7 +1971,7 @@
       "sig": "Complex,Array",
       "cls": "native-throws-other",
       "verdict": "native-stricter",
-      "note": "a non-integer decimal count (0.5); mathjs (complex.js) returns ceil(x * 10^0.5) / 10^0.5, native rejects the count as it does for a number",
+      "note": "a non-integer decimal count (0.5): rounding to n decimals is rounding to the grid 10^-n, which needs an integer n; complex.js returns ceil(x * 10^0.5) / 10^0.5, a grid of no decimal digits, and native rejects the count as it does for a number. NumPy documents the decimals of numpy.around as an int",
       "sample": {
         "args": "cx(0.5,-2), [-1,0.5,3]",
         "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[0,-10]},{\"k\":\"Complex\",\"v\":[0.316227766,-2.213594362]},{\"k\":\"Complex\",\"v\":[0.5,-2]}]}",
@@ -1983,7 +1983,7 @@
       "sig": "Complex,BigNumber",
       "cls": "native-throws-other",
       "verdict": "native-stricter",
-      "note": "a non-integer decimal count (0.5); mathjs (complex.js) returns ceil(x * 10^0.5) / 10^0.5, native rejects the count as it does for a number",
+      "note": "a non-integer decimal count (0.5): rounding to n decimals is rounding to the grid 10^-n, which needs an integer n; complex.js returns ceil(x * 10^0.5) / 10^0.5, a grid of no decimal digits, and native rejects the count as it does for a number. NumPy documents the decimals of numpy.around as an int",
       "sample": {
         "args": "cx(0.5,-2), bn(0.5)",
         "mathjs": "{\"k\":\"Complex\",\"v\":[0.316227766,-2.213594362]}",
@@ -1995,7 +1995,7 @@
       "sig": "Complex,Matrix",
       "cls": "native-throws-other",
       "verdict": "native-stricter",
-      "note": "a non-integer decimal count (0.5); mathjs (complex.js) returns ceil(x * 10^0.5) / 10^0.5, native rejects the count as it does for a number",
+      "note": "a non-integer decimal count (0.5): rounding to n decimals is rounding to the grid 10^-n, which needs an integer n; complex.js returns ceil(x * 10^0.5) / 10^0.5, a grid of no decimal digits, and native rejects the count as it does for a number. NumPy documents the decimals of numpy.around as an int",
       "sample": {
         "args": "cx(0.5,-2), dense([-1,0.5,3])",
         "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Complex\",\"v\":[0,-10]},{\"k\":\"Complex\",\"v\":[0.316227766,-2.213594362]},{\"k\":\"Complex\",\"v\":[0.5,-2]}]}",
@@ -2007,7 +2007,7 @@
       "sig": "Complex,number",
       "cls": "native-throws-other",
       "verdict": "native-stricter",
-      "note": "a non-integer decimal count (0.5); mathjs (complex.js) returns ceil(x * 10^0.5) / 10^0.5, native rejects the count as it does for a number",
+      "note": "a non-integer decimal count (0.5): rounding to n decimals is rounding to the grid 10^-n, which needs an integer n; complex.js returns ceil(x * 10^0.5) / 10^0.5, a grid of no decimal digits, and native rejects the count as it does for a number. NumPy documents the decimals of numpy.around as an int",
       "sample": {
         "args": "cx(0.5,-2), 0.5",
         "mathjs": "{\"k\":\"Complex\",\"v\":[0.316227766,-2.213594362]}",
@@ -2019,7 +2019,7 @@
       "sig": "any,BigNumber",
       "cls": "value-differs",
       "verdict": "native-stricter",
-      "note": "a negative precision (-3); mathjs prints \"00000 + i\", native ignores the invalid precision",
+      "note": "a negative precision (-3): the precision is a count of significant digits, a positive integer; mathjs prints \"00000 + i\" for 2+i, which is not the value, and native ignores the count. NumPy format_float_positional documents precision as a non-negative integer",
       "sample": {
         "args": "cx(2,1), bn(-3)",
         "mathjs": "{\"k\":\"string\",\"v\":\"00000 + i\"}",
@@ -2031,7 +2031,7 @@
       "sig": "any,number",
       "cls": "value-differs",
       "verdict": "native-stricter",
-      "note": "a negative precision (-3); mathjs prints \"i\", native ignores the invalid precision",
+      "note": "a negative precision (-3); mathjs prints \"i\" for 2+i, which drops the real part; see format(any,BigNumber)",
       "sample": {
         "args": "cx(2,1), -3",
         "mathjs": "{\"k\":\"string\",\"v\":\"i\"}",
@@ -2043,7 +2043,7 @@
       "sig": "Array,Array,number",
       "cls": "native-throws-other",
       "verdict": "native-stricter",
-      "note": "a 2-D coefficient array; native requires a vector",
+      "note": "a 2-D coefficient array: the frequency response B(e^jw) / A(e^jw) of one filter takes coefficient vectors. mathjs computes nothing here: with N = 0 points it returns empty h and w, and with N = 4 it throws \"Matrix must be square\". SciPy freqz reads an N-D b as a batch of filters along the first axis, a contract mathjs does not have",
       "sample": {
         "args": "[[2,0],[0,2]], [[2,0],[0,2]], 0",
         "mathjs": "{\"k\":\"Object\",\"v\":[[\"h\",{\"k\":\"Array\",\"v\":[]}],[\"w\",{\"k\":\"Array\",\"v\":[]}]]}",
@@ -2087,7 +2087,7 @@
       "sig": "number,BigNumber",
       "cls": "native-throws-other",
       "verdict": "native-stricter",
-      "note": "word size 0; see bin",
+      "note": "word size 0; see bin(number,BigNumber)",
       "sample": {
         "args": "0, bn(0)",
         "mathjs": "{\"k\":\"string\",\"v\":\"0x0\"}",
@@ -2099,7 +2099,7 @@
       "sig": "number,number",
       "cls": "native-throws-other",
       "verdict": "native-stricter",
-      "note": "word size 0; see bin",
+      "note": "word size 0; see bin(number,BigNumber)",
       "sample": {
         "args": "0, 0",
         "mathjs": "{\"k\":\"string\",\"v\":\"0x0\"}",
@@ -2268,8 +2268,8 @@
       "fn": "map",
       "sig": "Matrix,function",
       "cls": "value-differs",
-      "verdict": "needs-review",
-      "note": "a sparse map whose callback returns an array per element; mathjs drops the results to 0, native stores them (#1852 row 8: native keeps the datatype of sparse map results)",
+      "verdict": "native-better",
+      "note": "map(A, f)[i,j] is f(A[i,j], [i,j], A) by definition. The sample callback returns an array (compare(value, index) is element-wise); native stores that result, mathjs 15.3.0 tests it with equalScalar against 0, reads the array as zero and drops it, so its sparse map does not hold f values (#1852 row 8)",
       "sample": {
         "args": "sparse([[1,2],[3,4]]), (a,b)=>compare(a,b)",
         "mathjs": "{\"k\":\"SparseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":0}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":0}]}]}",
@@ -2281,7 +2281,7 @@
       "sig": "Array,BigNumber",
       "cls": "native-missing",
       "verdict": "native-stricter",
-      "note": "a non-integer dimension (0.5); mathjs returns an unusable value, native rejects it",
+      "note": "a non-integer dimension (0.5): an axis of an array is an integer index, so a reduction along axis 0.5 has no meaning, and mathjs returns an array of undefined. NumPy documents axis as None, an int or a tuple of ints",
       "sample": {
         "args": "[-1,0.5,3], bn(0.5)",
         "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"undefined\"},{\"k\":\"undefined\"},{\"k\":\"undefined\"}]}",
@@ -2293,7 +2293,7 @@
       "sig": "Array,number",
       "cls": "native-missing",
       "verdict": "native-stricter",
-      "note": "a non-integer dimension (0.5); mathjs returns an unusable value, native rejects it",
+      "note": "a non-integer dimension (0.5): an axis of an array is an integer index, so a reduction along axis 0.5 has no meaning, and mathjs returns an array of undefined. NumPy documents axis as None, an int or a tuple of ints",
       "sample": {
         "args": "[-1,0.5,3], 0.5",
         "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"undefined\"},{\"k\":\"undefined\"},{\"k\":\"undefined\"}]}",
@@ -2305,7 +2305,7 @@
       "sig": "Matrix,BigNumber",
       "cls": "native-missing",
       "verdict": "native-stricter",
-      "note": "a non-integer dimension (0.5); mathjs returns an unusable value, native rejects it",
+      "note": "a non-integer dimension (0.5): an axis of an array is an integer index, so a reduction along axis 0.5 has no meaning, and mathjs returns an array of undefined. NumPy documents axis as None, an int or a tuple of ints",
       "sample": {
         "args": "dense([-1,0.5,3]), bn(0.5)",
         "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"undefined\"},{\"k\":\"undefined\"},{\"k\":\"undefined\"}]}",
@@ -2317,7 +2317,7 @@
       "sig": "Matrix,number",
       "cls": "native-missing",
       "verdict": "native-stricter",
-      "note": "a non-integer dimension (0.5); mathjs returns an unusable value, native rejects it",
+      "note": "a non-integer dimension (0.5): an axis of an array is an integer index, so a reduction along axis 0.5 has no meaning, and mathjs returns an array of undefined. NumPy documents axis as None, an int or a tuple of ints",
       "sample": {
         "args": "dense([-1,0.5,3]), 0.5",
         "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"undefined\"},{\"k\":\"undefined\"},{\"k\":\"undefined\"}]}",
@@ -2393,7 +2393,7 @@
       "sig": "Array,BigNumber",
       "cls": "native-missing",
       "verdict": "native-stricter",
-      "note": "a non-integer dimension (0.5); mathjs returns an unusable value, native rejects it",
+      "note": "a non-integer dimension (0.5): an axis of an array is an integer index, so a reduction along axis 0.5 has no meaning, and mathjs returns an array of undefined. NumPy documents axis as None, an int or a tuple of ints",
       "sample": {
         "args": "[-1,0.5,3], bn(0.5)",
         "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"undefined\"},{\"k\":\"undefined\"},{\"k\":\"undefined\"}]}",
@@ -2405,7 +2405,7 @@
       "sig": "Array,number",
       "cls": "native-missing",
       "verdict": "native-stricter",
-      "note": "a non-integer dimension (0.5); mathjs returns an unusable value, native rejects it",
+      "note": "a non-integer dimension (0.5): an axis of an array is an integer index, so a reduction along axis 0.5 has no meaning, and mathjs returns an array of undefined. NumPy documents axis as None, an int or a tuple of ints",
       "sample": {
         "args": "[-1,0.5,3], 0.5",
         "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"undefined\"},{\"k\":\"undefined\"},{\"k\":\"undefined\"}]}",
@@ -2417,7 +2417,7 @@
       "sig": "Matrix,BigNumber",
       "cls": "native-missing",
       "verdict": "native-stricter",
-      "note": "a non-integer dimension (0.5); mathjs returns an unusable value, native rejects it",
+      "note": "a non-integer dimension (0.5): an axis of an array is an integer index, so a reduction along axis 0.5 has no meaning, and mathjs returns an array of undefined. NumPy documents axis as None, an int or a tuple of ints",
       "sample": {
         "args": "dense([-1,0.5,3]), bn(0.5)",
         "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"undefined\"},{\"k\":\"undefined\"},{\"k\":\"undefined\"}]}",
@@ -2429,7 +2429,7 @@
       "sig": "Matrix,number",
       "cls": "native-missing",
       "verdict": "native-stricter",
-      "note": "a non-integer dimension (0.5); mathjs returns an unusable value, native rejects it",
+      "note": "a non-integer dimension (0.5): an axis of an array is an integer index, so a reduction along axis 0.5 has no meaning, and mathjs returns an array of undefined. NumPy documents axis as None, an int or a tuple of ints",
       "sample": {
         "args": "dense([-1,0.5,3]), 0.5",
         "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"undefined\"},{\"k\":\"undefined\"},{\"k\":\"undefined\"}]}",
@@ -2493,7 +2493,7 @@
       "sig": "number,BigNumber",
       "cls": "native-throws-other",
       "verdict": "native-stricter",
-      "note": "word size 0; see bin",
+      "note": "word size 0; see bin(number,BigNumber)",
       "sample": {
         "args": "0, bn(0)",
         "mathjs": "{\"k\":\"string\",\"v\":\"0o0\"}",
@@ -2505,7 +2505,7 @@
       "sig": "number,number",
       "cls": "native-throws-other",
       "verdict": "native-stricter",
-      "note": "word size 0; see bin",
+      "note": "word size 0; see bin(number,BigNumber)",
       "sample": {
         "args": "0, 0",
         "mathjs": "{\"k\":\"string\",\"v\":\"0o0\"}",
@@ -2513,23 +2513,11 @@
       }
     },
     {
-      "fn": "parser",
-      "sig": "",
-      "cls": "value-differs",
-      "verdict": "needs-review",
-      "note": "native parser() returns a plain object with the Parser methods, not an instance of the exported Parser class (isParser, instanceof Parser fail); the methods work",
-      "sample": {
-        "args": "",
-        "mathjs": "{\"k\":\"instance:Parser\"}",
-        "native": "{\"k\":\"Object\",\"v\":[[\"clear\",{\"k\":\"function\"}],[\"evaluate\",{\"k\":\"function\"}],[\"get\",{\"k\":\"function\"}],[\"remove\",{\"k\":\"function\"}],[\"scope\",{\"k\":\"Object\",\"v\":[..."
-      }
-    },
-    {
       "fn": "pickRandom",
       "sig": "Array,Array,number",
       "cls": "native-throws-other",
       "verdict": "native-stricter",
-      "note": "a negative bound or count; mathjs returns, native rejects the out-of-domain argument",
+      "note": "a negative number of picks (-3): a sample has a non-negative size, and mathjs returns an empty array for -3. NumPy Generator.choice(a, size=-3) raises ValueError (negative dimensions). Zero picks is the empty sample, which native returns, as NumPy does",
       "sample": {
         "args": "[[1,2],[3,4]], [[1,2],[3,4]], -3",
         "mathjs": "{\"k\":\"Array\",\"v\":[]}",
@@ -2541,7 +2529,7 @@
       "sig": "Array,Matrix,number",
       "cls": "native-throws-other",
       "verdict": "native-stricter",
-      "note": "a negative bound or count; mathjs returns, native rejects the out-of-domain argument",
+      "note": "a negative number of picks (-3): a sample has a non-negative size, and mathjs returns an empty array for -3. NumPy Generator.choice(a, size=-3) raises ValueError (negative dimensions). Zero picks is the empty sample, which native returns, as NumPy does",
       "sample": {
         "args": "[[1,2],[3,4]], sparse([[1,2],[3,4]]), -3",
         "mathjs": "{\"k\":\"SparseMatrix\",\"v\":[]}",
@@ -2553,7 +2541,7 @@
       "sig": "Array,number",
       "cls": "native-throws-other",
       "verdict": "native-stricter",
-      "note": "a negative bound or count; mathjs returns, native rejects the out-of-domain argument",
+      "note": "a negative number of picks (-3): a sample has a non-negative size, and mathjs returns an empty array for -3. NumPy Generator.choice(a, size=-3) raises ValueError (negative dimensions). Zero picks is the empty sample, which native returns, as NumPy does",
       "sample": {
         "args": "[[1,2],[3,4]], -3",
         "mathjs": "{\"k\":\"Array\",\"v\":[]}",
@@ -2565,7 +2553,7 @@
       "sig": "Array,number,Array",
       "cls": "native-throws-other",
       "verdict": "native-stricter",
-      "note": "a negative bound or count; mathjs returns, native rejects the out-of-domain argument",
+      "note": "a negative number of picks (-3): a sample has a non-negative size, and mathjs returns an empty array for -3. NumPy Generator.choice(a, size=-3) raises ValueError (negative dimensions). Zero picks is the empty sample, which native returns, as NumPy does",
       "sample": {
         "args": "[[1,2],[3,4]], -3, [[1,2],[3,4]]",
         "mathjs": "{\"k\":\"Array\",\"v\":[]}",
@@ -2577,7 +2565,7 @@
       "sig": "Array,number,Matrix",
       "cls": "native-throws-other",
       "verdict": "native-stricter",
-      "note": "a negative bound or count; mathjs returns, native rejects the out-of-domain argument",
+      "note": "a negative number of picks (-3): a sample has a non-negative size, and mathjs returns an empty array for -3. NumPy Generator.choice(a, size=-3) raises ValueError (negative dimensions). Zero picks is the empty sample, which native returns, as NumPy does",
       "sample": {
         "args": "[[1,2],[3,4]], -3, sparse([[1,2],[3,4]])",
         "mathjs": "{\"k\":\"SparseMatrix\",\"v\":[]}",
@@ -2589,7 +2577,7 @@
       "sig": "Matrix,Array,number",
       "cls": "native-throws-other",
       "verdict": "native-stricter",
-      "note": "a negative bound or count; mathjs returns, native rejects the out-of-domain argument",
+      "note": "a negative number of picks (-3): a sample has a non-negative size, and mathjs returns an empty array for -3. NumPy Generator.choice(a, size=-3) raises ValueError (negative dimensions). Zero picks is the empty sample, which native returns, as NumPy does",
       "sample": {
         "args": "sparse([[1,2],[3,4]]), [[1,2],[3,4]], -3",
         "mathjs": "{\"k\":\"SparseMatrix\",\"v\":[]}",
@@ -2601,7 +2589,7 @@
       "sig": "Matrix,Matrix,number",
       "cls": "native-throws-other",
       "verdict": "native-stricter",
-      "note": "a negative bound or count; mathjs returns, native rejects the out-of-domain argument",
+      "note": "a negative number of picks (-3): a sample has a non-negative size, and mathjs returns an empty array for -3. NumPy Generator.choice(a, size=-3) raises ValueError (negative dimensions). Zero picks is the empty sample, which native returns, as NumPy does",
       "sample": {
         "args": "sparse([[1,2],[3,4]]), sparse([[1,2],[3,4]]), -3",
         "mathjs": "{\"k\":\"SparseMatrix\",\"v\":[]}",
@@ -2613,7 +2601,7 @@
       "sig": "Matrix,number",
       "cls": "native-throws-other",
       "verdict": "native-stricter",
-      "note": "a negative bound or count; mathjs returns, native rejects the out-of-domain argument",
+      "note": "a negative number of picks (-3): a sample has a non-negative size, and mathjs returns an empty array for -3. NumPy Generator.choice(a, size=-3) raises ValueError (negative dimensions). Zero picks is the empty sample, which native returns, as NumPy does",
       "sample": {
         "args": "sparse([[1,2],[3,4]]), -3",
         "mathjs": "{\"k\":\"SparseMatrix\",\"v\":[]}",
@@ -2625,7 +2613,7 @@
       "sig": "Matrix,number,Array",
       "cls": "native-throws-other",
       "verdict": "native-stricter",
-      "note": "a negative bound or count; mathjs returns, native rejects the out-of-domain argument",
+      "note": "a negative number of picks (-3): a sample has a non-negative size, and mathjs returns an empty array for -3. NumPy Generator.choice(a, size=-3) raises ValueError (negative dimensions). Zero picks is the empty sample, which native returns, as NumPy does",
       "sample": {
         "args": "sparse([[1,2],[3,4]]), -3, [[1,2],[3,4]]",
         "mathjs": "{\"k\":\"SparseMatrix\",\"v\":[]}",
@@ -2637,7 +2625,7 @@
       "sig": "Matrix,number,Matrix",
       "cls": "native-throws-other",
       "verdict": "native-stricter",
-      "note": "a negative bound or count; mathjs returns, native rejects the out-of-domain argument",
+      "note": "a negative number of picks (-3): a sample has a non-negative size, and mathjs returns an empty array for -3. NumPy Generator.choice(a, size=-3) raises ValueError (negative dimensions). Zero picks is the empty sample, which native returns, as NumPy does",
       "sample": {
         "args": "sparse([[1,2],[3,4]]), -3, sparse([[1,2],[3,4]])",
         "mathjs": "{\"k\":\"SparseMatrix\",\"v\":[]}",
@@ -2709,7 +2697,7 @@
       "sig": "Array,Array,boolean",
       "cls": "native-throws-other",
       "verdict": "native-stricter",
-      "note": "probabilities above 1 with N=true (count mode misread); native rejects",
+      "note": "the probability 2 is outside [0, 1]: the p-quantile is defined only for p in [0, 1], and mathjs returns undefined for it. NumPy quantile raises ValueError for q outside [0, 1]",
       "sample": {
         "args": "[1,2], [1,2], true",
         "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":2},{\"k\":\"undefined\"}]}",
@@ -2903,10 +2891,10 @@
       "sig": "number",
       "cls": "native-throws-other",
       "verdict": "native-stricter",
-      "note": "a negative bound or count; mathjs returns, native rejects the out-of-domain argument",
+      "note": "random(max) is uniform on [0, max); max = -3 gives an empty interval, and mathjs draws from (-3, 0] instead. NumPy documents Generator.uniform(low, high) with high < low as officially undefined",
       "sample": {
         "args": "-3",
-        "mathjs": "{\"k\":\"number\",\"v\":-1.899158436}",
+        "mathjs": "{\"k\":\"number\",\"v\":-1.650305047}",
         "native": "RangeError: max must be non-negative"
       }
     },
@@ -2915,7 +2903,7 @@
       "sig": "Array,number,number",
       "cls": "native-throws-other",
       "verdict": "native-stricter",
-      "note": "a negative bound or count; mathjs returns, native rejects the out-of-domain argument",
+      "note": "randomInt(min, max) draws from the half-open [min, max) of integers; min = max = 2 leaves no integer to draw, and mathjs returns min, which is outside the interval. NumPy Generator.integers(low, high) documents the same half-open interval and raises ValueError for high <= low",
       "sample": {
         "args": "[1,2], 2, 2",
         "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":2},{\"k\":\"number\",\"v\":2}]}]}",
@@ -2951,7 +2939,7 @@
       "sig": "Matrix,number,number",
       "cls": "native-throws-other",
       "verdict": "native-stricter",
-      "note": "a negative bound or count; mathjs returns, native rejects the out-of-domain argument",
+      "note": "randomInt(min, max) draws from the half-open [min, max) of integers; min = max = 2 leaves no integer to draw, and mathjs returns min, which is outside the interval. NumPy Generator.integers(low, high) documents the same half-open interval and raises ValueError for high <= low",
       "sample": {
         "args": "dense([1,2]), 2, 2",
         "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":2},{\"k\":\"number\",\"v\":2}]}]}",
@@ -2963,10 +2951,10 @@
       "sig": "bigint",
       "cls": "native-throws-other",
       "verdict": "native-stricter",
-      "note": "a negative bound or count; mathjs returns, native rejects the out-of-domain argument",
+      "note": "randomInt(max) draws from [0, max); max = -3 leaves no integer to draw, and mathjs returns a value outside that set. NumPy Generator.integers(-3) (one bound, read as [0, -3)) raises ValueError",
       "sample": {
         "args": "-3n",
-        "mathjs": "{\"k\":\"bigint\",\"v\":\"-3\"}",
+        "mathjs": "{\"k\":\"bigint\",\"v\":\"-1\"}",
         "native": "RangeError: max must be a positive integer"
       }
     },
@@ -2975,7 +2963,7 @@
       "sig": "bigint,bigint",
       "cls": "native-throws-other",
       "verdict": "native-stricter",
-      "note": "a negative bound or count; mathjs returns, native rejects the out-of-domain argument",
+      "note": "randomInt(min, max) draws from the half-open [min, max) of integers; min = max = 2 leaves no integer to draw, and mathjs returns min, which is outside the interval. NumPy Generator.integers(low, high) documents the same half-open interval and raises ValueError for high <= low",
       "sample": {
         "args": "2n, 2n",
         "mathjs": "{\"k\":\"bigint\",\"v\":\"2\"}",
@@ -2987,7 +2975,7 @@
       "sig": "number",
       "cls": "native-throws-other",
       "verdict": "native-stricter",
-      "note": "a negative bound or count; mathjs returns, native rejects the out-of-domain argument",
+      "note": "randomInt(max) draws from [0, max); max = -3 leaves no integer to draw, and mathjs returns a value outside that set. NumPy Generator.integers(-3) (one bound, read as [0, -3)) raises ValueError",
       "sample": {
         "args": "-3",
         "mathjs": "{\"k\":\"number\",\"v\":-3}",
@@ -2999,7 +2987,7 @@
       "sig": "number,number",
       "cls": "native-missing",
       "verdict": "native-stricter",
-      "note": "a negative bound or count; mathjs returns, native rejects the out-of-domain argument",
+      "note": "non-integer bounds (0.5, 0.5): randomInt draws integers from [min, max), and [0.5, 0.5) holds none; mathjs returns 0, which is outside the interval. NumPy Generator.integers takes integer bounds",
       "sample": {
         "args": "0.5, 0.5",
         "mathjs": "{\"k\":\"number\",\"v\":0}",
@@ -3077,7 +3065,7 @@
       "sig": "BigNumber,Array",
       "cls": "native-missing",
       "verdict": "native-stricter",
-      "note": "mathjs has no BigNumber logical shift; it returns only through its zero shortcut (rightLogShift(bignumber(0), M) is zeros). Native rejects BigNumber operands on purpose (functions/src/bitwise/rightLogShift.ts rejectBigNumberShift)",
+      "note": "a logical right shift fills zeros into the top of a fixed-width word (JavaScript >>> on 32 bits); a BigNumber has no word width, so x >>> n has no value for it except at x = 0, the one case mathjs returns (through its zero shortcut, zeros of the matrix shape). NumPy defines right_shift only for fixed-width integer dtypes. Native rejects BigNumber operands (functions/src/bitwise/rightLogShift.ts rejectBigNumberShift)",
       "sample": {
         "args": "bn(0), [[2,0],[0,2]]",
         "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":0},{\"k\":\"BigNumber\",\"v\":0}]},{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":0},{\"k\":\"BigNumber\",\"v\":0}]}]}",
@@ -3089,7 +3077,7 @@
       "sig": "BigNumber,DenseMatrix",
       "cls": "native-missing",
       "verdict": "native-stricter",
-      "note": "mathjs has no BigNumber logical shift; it returns only through its zero shortcut (rightLogShift(bignumber(0), M) is zeros). Native rejects BigNumber operands on purpose (functions/src/bitwise/rightLogShift.ts rejectBigNumberShift)",
+      "note": "a logical right shift fills zeros into the top of a fixed-width word (JavaScript >>> on 32 bits); a BigNumber has no word width, so x >>> n has no value for it except at x = 0, the one case mathjs returns (through its zero shortcut, zeros of the matrix shape). NumPy defines right_shift only for fixed-width integer dtypes. Native rejects BigNumber operands (functions/src/bitwise/rightLogShift.ts rejectBigNumberShift)",
       "sample": {
         "args": "bn(0), dense([[2,0],[0,2]])",
         "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":0}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":0}]}]}",
@@ -3101,7 +3089,7 @@
       "sig": "BigNumber,SparseMatrix",
       "cls": "native-missing",
       "verdict": "native-stricter",
-      "note": "mathjs has no BigNumber logical shift; it returns only through its zero shortcut (rightLogShift(bignumber(0), M) is zeros). Native rejects BigNumber operands on purpose (functions/src/bitwise/rightLogShift.ts rejectBigNumberShift)",
+      "note": "a logical right shift fills zeros into the top of a fixed-width word (JavaScript >>> on 32 bits); a BigNumber has no word width, so x >>> n has no value for it except at x = 0, the one case mathjs returns (through its zero shortcut, zeros of the matrix shape). NumPy defines right_shift only for fixed-width integer dtypes. Native rejects BigNumber operands (functions/src/bitwise/rightLogShift.ts rejectBigNumberShift)",
       "sample": {
         "args": "bn(0), sparse([[2,0],[0,2]])",
         "mathjs": "{\"k\":\"SparseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":0}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":0}]}]}",
@@ -3471,7 +3459,7 @@
       "sig": "Array,BigNumber",
       "cls": "native-missing",
       "verdict": "native-stricter",
-      "note": "a non-integer dimension (0.5); mathjs returns an unusable value, native rejects it",
+      "note": "a non-integer dimension (0.5): an axis of an array is an integer index, so a reduction along axis 0.5 has no meaning, and mathjs returns an array of undefined. NumPy documents axis as None, an int or a tuple of ints",
       "sample": {
         "args": "[-1,0.5,3], bn(0.5)",
         "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"undefined\"},{\"k\":\"undefined\"},{\"k\":\"undefined\"}]}",
@@ -3483,7 +3471,7 @@
       "sig": "Array,number",
       "cls": "native-missing",
       "verdict": "native-stricter",
-      "note": "a non-integer dimension (0.5); mathjs returns an unusable value, native rejects it",
+      "note": "a non-integer dimension (0.5): an axis of an array is an integer index, so a reduction along axis 0.5 has no meaning, and mathjs returns an array of undefined. NumPy documents axis as None, an int or a tuple of ints",
       "sample": {
         "args": "[-1,0.5,3], 0.5",
         "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"undefined\"},{\"k\":\"undefined\"},{\"k\":\"undefined\"}]}",
@@ -3495,7 +3483,7 @@
       "sig": "Matrix,BigNumber",
       "cls": "native-missing",
       "verdict": "native-stricter",
-      "note": "a non-integer dimension (0.5); mathjs returns an unusable value, native rejects it",
+      "note": "a non-integer dimension (0.5): an axis of an array is an integer index, so a reduction along axis 0.5 has no meaning, and mathjs returns an array of undefined. NumPy documents axis as None, an int or a tuple of ints",
       "sample": {
         "args": "dense([-1,0.5,3]), bn(0.5)",
         "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"undefined\"},{\"k\":\"undefined\"},{\"k\":\"undefined\"}]}",
@@ -3507,7 +3495,7 @@
       "sig": "Matrix,number",
       "cls": "native-missing",
       "verdict": "native-stricter",
-      "note": "a non-integer dimension (0.5); mathjs returns an unusable value, native rejects it",
+      "note": "a non-integer dimension (0.5): an axis of an array is an integer index, so a reduction along axis 0.5 has no meaning, and mathjs returns an array of undefined. NumPy documents axis as None, an int or a tuple of ints",
       "sample": {
         "args": "dense([-1,0.5,3]), 0.5",
         "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"undefined\"},{\"k\":\"undefined\"},{\"k\":\"undefined\"}]}",
@@ -3674,8 +3662,8 @@
       "fn": "zpk2tf",
       "sig": "Array,Array",
       "cls": "value-differs",
-      "verdict": "needs-review",
-      "note": "a 2-D zeros/poles input that mathjs does not define (#1589 / plan G19); both produce non-finite coefficients",
+      "verdict": "native-better",
+      "note": "the zeros/poles [[1,2],[3,4]] are 2-D: an entry [1,2] is no complex root, so the factor (s - root) and every coefficient it enters are undefined. Native returns NaN there (the IEEE value of an undefined result); mathjs 15.3.0 returns Infinity + Infinity i, a magnitude claim the input does not support. Native does not throw: compat matches mathjs through this path (compat/tests/parity/g19-zpk2tf.test.ts). SciPy zpk2tf defines a 2-D z as one numerator per row, which neither library implements",
       "sample": {
         "args": "[[1,2],[3,4]], [[1,2],[3,4]]",
         "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[1,0]},{\"k\":\"Complex\",\"v\":[\"Infinity\",\"Infinity\"]},{\"k\":\"Complex\",\"v\":[\"Infinity\",\"Infinity\"]}]},{\"k\":...",
@@ -3686,7 +3674,7 @@
       "fn": "zpk2tf",
       "sig": "Array,Array,number",
       "cls": "value-differs",
-      "verdict": "needs-review",
+      "verdict": "native-better",
       "note": "see zpk2tf(Array,Array)",
       "sample": {
         "args": "[[1,2],[3,4]], [[1,2],[3,4]], -3",
@@ -3698,7 +3686,7 @@
       "fn": "zpk2tf",
       "sig": "Matrix,Matrix",
       "cls": "value-differs",
-      "verdict": "needs-review",
+      "verdict": "native-better",
       "note": "see zpk2tf(Array,Array)",
       "sample": {
         "args": "sparse([[1,2],[3,4]]), sparse([[1,2],[3,4]])",
@@ -3710,7 +3698,7 @@
       "fn": "zpk2tf",
       "sig": "Matrix,Matrix,number",
       "cls": "value-differs",
-      "verdict": "needs-review",
+      "verdict": "native-better",
       "note": "see zpk2tf(Array,Array)",
       "sample": {
         "args": "sparse([[1,2],[3,4]]), sparse([[1,2],[3,4]]), -3",

@@ -192,6 +192,41 @@ function validateAst(node: unknown, depth = 0): void {
   }
 }
 
+/**
+ * Define one serialized expression function in a scope under the sandbox: the text must parse
+ * to exactly one function definition (`f(x) = x^2`), and its body must pass the same validator
+ * as any default expression (no assignment, no nested definition, no forbidden call). The body
+ * is compiled against `mathScope`, which must be the sandboxed namespace of the caller. This is
+ * how `Parser.fromJSON` restores the functions of a serialized parser: the definition itself is
+ * allowed (it only puts a function into the parser's own scope, which `parser.set` can do too),
+ * and everything the function can compute is what a sandboxed expression can compute.
+ *
+ * @param parseFn - The parse function.
+ * @param mathScope - The sandboxed math namespace the body resolves against.
+ * @param source - The definition text, as `Parser#toJSON` writes it.
+ * @param scope - The scope that receives the function.
+ * @returns The defined function.
+ * @throws Error - When the text is not one function definition, or its body fails the sandbox.
+ */
+export function reviveFunctionDefinition(
+  parseFn: (expr: string) => MathNode,
+  mathScope: Record<string, unknown>,
+  source: string,
+  scope: Record<string, unknown> | Scope
+): unknown {
+  const node = parseFn(source) as MathNode & {
+    isFunctionAssignmentNode?: boolean;
+    expr?: MathNode;
+  };
+  if (node.isFunctionAssignmentNode !== true || node.expr === undefined) {
+    throw new Error(
+      'Security: a serialized parser function must be one function definition such as "f(x) = x^2"'
+    );
+  }
+  validateAst(node.expr);
+  return compile(node, mathScope).evaluate(scope);
+}
+
 /** Maximum compiled expressions kept per (namespace, parser) pair. */
 const COMPILE_CACHE_SIZE = 256;
 
