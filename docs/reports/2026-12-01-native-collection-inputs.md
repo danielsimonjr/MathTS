@@ -93,3 +93,9 @@ Run `bun functions/scripts/audit-matrix-inputs.mjs --check --timeout-ms=20000` a
 The same combined revision also passed the 74 fixtures with two-dimensional numeric tables using three further input representations. Run check mode with `--table-storage=boxed-sparse`, `--table-storage=native-dense` or `--table-storage=native-sparse`. Each representation produced 60 matching results, nine coordinate-equivalent columns and five list results through both entry points. One-dimensional arguments retain their rank during these checks because sparse matrices are two-dimensional.
 
 A constructor and storage-type check for homogeneous table operands exposed one additional difference that value comparison missed. Multiplying two matrix-package dense matrices returned a boxed dense matrix. Passing both operands directly to the selected native numeric backend preserved the result's class as well as its values and dimensions. With that development change, all 74 table fixtures passed the strengthened check in each of the three additional input representations.
+
+### Calls with callbacks
+
+Workers load callable arguments from the public fixture table by export name and fixture index. Each call receives fresh copies of mutable inputs. The completed callback development build includes the corrected sampled-gradient and complex matrix-function fixtures, and the native root-solving, differentiation, optimization, graph-search and integration changes.
+
+On that build, `--check --timeout-ms=20000` exercised 203 public functions. The direct and expression runs each produced 187 matching results, nine coordinate columns and seven domain-specific lists. The 77 table fixtures passed separately in boxed sparse, native dense and native sparse storage. These counts describe one qualifying fixture per export. Dedicated regression tests cover additional shapes, overloads and callback options.
