@@ -62,6 +62,22 @@ export function unaryVectorTransform<
   }) as unknown as Kernel & ((a: VectorMatrix, ...extra: Extra) => OutputMatrix);
 }
 
+/** A vector transform with one optional argument uses the kernel's default when omitted. */
+export function optionalVectorTransform<Option>(
+  name: string,
+  optionType: 'number' | 'string' | 'Object',
+  kernel: (values: readonly number[], option?: Option) => number[]
+) {
+  const run = (values: readonly number[] | VectorMatrix, option?: Option) =>
+    matrixVector(values)
+      ? vectorResult(values, kernel(vectorMatrixEntries(name, values) as number[], option))
+      : kernel(values, option);
+  return mathTyped(name, {
+    any: run,
+    ['any, ' + optionType + ' | undefined']: run,
+  }) as typeof kernel & ((values: VectorMatrix, option?: Option) => OutputMatrix);
+}
+
 /** A binary vector transform takes its result kind from the first matrix operand. */
 export function binaryVectorTransform<Extra extends number[], Kernel extends Binary<Extra>>(
   name: string,
