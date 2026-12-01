@@ -41,7 +41,7 @@ export const createQuantileSeqTransform = /* #__PURE__ */ factory(
       [`Array | Matrix, ${prob}, boolean, string, number`]: withDim,
     });
     return typed('quantileSeq', {
-      ...forProb('number | BigNumber'),
+      ...forProb('number | BigNumber | bigint'),
       ...forProb('Array | Matrix'),
     });
 
