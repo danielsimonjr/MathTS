@@ -71,17 +71,12 @@ const DATATYPE = v(
   'other-package',
   'matrix(data, format, datatype) / sparse(data, datatype) ignore the datatype argument (pass-2 package "expression features")'
 );
-const STRING_ADD = v(
-  'gap',
-  'add and multiply refuse string operands (their variadic fast paths check the type first); subtract, divide, pow and the others convert strings like mathjs'
-);
 const COMPARE_TEXT = v(
   'native-wrong',
   'compareText / equalText of a string and a collection are element-wise in mathjs ([1, 0, -1], [false, true, false]); native compares with the joined string "A,B,C" and returns one scalar'
 );
 
 export const EXAMPLE_VERDICTS: Readonly<Record<string, Verdict>> = {
-  'eval|default|add#4: "2.3" + "4"': STRING_ADD,
   'eval|default|compareText#7: compareText("B", ["A", "B", "C"])': COMPARE_TEXT,
   'eval|default|equalText#4: equalText("B", ["A", "B", "C"])': COMPARE_TEXT,
   'eval|default|eigs#1: eigs([[1, 2, 3], [4, 5, 6], [7, 8, 9]], { precision: 1e-6, eigenvectors: false })':
@@ -119,6 +114,14 @@ export const EXAMPLE_VERDICTS: Readonly<Record<string, Verdict>> = {
 };
 
 export const EXAMPLE_PATTERNS: ReadonlyArray<VerdictPattern> = [
+  [
+    /^eval\|(BigNumber|Fraction)\|add#4:/,
+    v(
+      'by-design',
+      'Arithmetic converts numeric text directly to the configured BigNumber or Fraction (#1876).'
+    ),
+    /->kind-differs$/,
+  ],
   [/^eval\|[^|]+\|(compile|evaluate|help|parser)#/, SANDBOX],
   [
     /^eval\|default\|solveODE#/,
@@ -344,10 +347,6 @@ export const CLASS_PATTERNS: ReadonlyArray<VerdictPattern> = [
 ];
 
 export const OPTION_VERDICTS: Readonly<Record<string, Verdict>> = {
-  'add|strings': STRING_ADD,
-  'add|string+number': STRING_ADD,
-  'multiply|strings': STRING_ADD,
-  'multiply|string*number': STRING_ADD,
   'compareText|array': COMPARE_TEXT,
   'equalText|array': COMPARE_TEXT,
   'eigs|complex': v('equivalent', 'the same eigenvalues +-i in another order'),

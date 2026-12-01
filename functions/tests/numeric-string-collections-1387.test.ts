@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import * as mathjs from 'mathjs';
-import { add, multiply, matrix, bignumber } from '../src/index.js';
+import { add, multiply, matrix, bignumber, runWithConfig } from '../src/index.js';
 
 type BinaryFn = (left: unknown, right: unknown) => unknown;
 const operations: Record<'add' | 'multiply', BinaryFn> = { add, multiply };
@@ -17,7 +17,7 @@ describe('numeric strings inside collections', () => {
     expect(f(['1', '2'], 2)).toEqual(want(['1', '2'], 2));
     expect(f(2, ['1', '2'])).toEqual(want(2, ['1', '2']));
     expect(() => f(['no-number'], [1])).toThrow(/Cannot convert "no-number" to a number/);
-    expect(() => f('2', 3)).toThrow(/unexpected type string/);
+    expect(f('2', 3)).toBe(want('2', 3));
   });
 
   it.each(['add', 'multiply'] as const)('matches mathjs for %s on boxed matrices', (name) => {
@@ -45,4 +45,16 @@ describe('numeric strings inside collections', () => {
       expect(String(actual[0][0])).toBe(String(expected[0][0]));
     }
   });
+});
+
+it('converts decimal arithmetic strings under the active number configuration', () => {
+  expect(add('2.3', '4')).toBe(6.3);
+  expect(runWithConfig({ number: 'bigint' }, () => add('2', '4'))).toBe(6n);
+  expect(runWithConfig({ number: 'bigint' }, () => add('2.3', '4'))).toBe(6.3);
+  for (const type of ['BigNumber', 'Fraction'] as const) {
+    const result = runWithConfig({ number: type }, () => multiply('1.00000000000000000001', '3'));
+    expect(String(result)).toBe('3.00000000000000000003');
+  }
+  expect(() => add('', 1)).toThrow();
+  expect(() => multiply('i', 2)).toThrow();
 });

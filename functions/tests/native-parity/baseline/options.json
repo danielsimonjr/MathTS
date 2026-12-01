@@ -5,31 +5,10 @@
     "both-throw": 21,
     "kind-differs": 2,
     "mathjs-throws-native-returns": 4,
-    "native-missing": 4,
-    "ok": 472,
+    "ok": 476,
     "value-differs": 17
   },
   "entries": [
-    {
-      "key": "add|string+number",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "note": "add and multiply refuse string operands (their variadic fast paths check the type first); subtract, divide, pow and the others convert strings like mathjs",
-      "sample": {
-        "mathjs": "{\"k\":\"number\",\"v\":5}",
-        "native": "TypeError: add: unexpected type string at index 0"
-      }
-    },
-    {
-      "key": "add|strings",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "note": "add and multiply refuse string operands (their variadic fast paths check the type first); subtract, divide, pow and the others convert strings like mathjs",
-      "sample": {
-        "mathjs": "{\"k\":\"number\",\"v\":6.3}",
-        "native": "TypeError: add: unexpected type string at index 0"
-      }
-    },
     {
       "key": "ceil|negative digits",
       "cls": "both-throw",
@@ -320,26 +299,6 @@
       "sample": {
         "mathjs": "{\"k\":\"string\",\"v\":\"number NaN bigint BigNumber Fraction boolean Range:throws Index:throws Object:throws Map:throws function:throws RegExp:throws Date:throws ...",
         "native": "{\"k\":\"string\",\"v\":\"number NaN bigint BigNumber Fraction boolean Range:throws Index:throws Object:throws Map:throws function:throws RegExp:throws Date:throws ..."
-      }
-    },
-    {
-      "key": "multiply|string*number",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "note": "add and multiply refuse string operands (their variadic fast paths check the type first); subtract, divide, pow and the others convert strings like mathjs",
-      "sample": {
-        "mathjs": "{\"k\":\"number\",\"v\":6}",
-        "native": "TypeError: multiply: unexpected type string at index 1"
-      }
-    },
-    {
-      "key": "multiply|strings",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "note": "add and multiply refuse string operands (their variadic fast paths check the type first); subtract, divide, pow and the others convert strings like mathjs",
-      "sample": {
-        "mathjs": "{\"k\":\"number\",\"v\":6}",
-        "native": "TypeError: multiply: unexpected type string at index 0"
       }
     },
     {

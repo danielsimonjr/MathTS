@@ -841,3 +841,7 @@ kind of the config it was compiled under.
 - [`docs/migration/api-diff.md`](./migration/api-diff.md) — API-level diff
   table (mathjs name vs MathTS equivalent)
 - [Function reference site](https://danielsimonjr.com/MathTS/) — searchable per-function pages generated from `docs/reference/functions.md`
+
+### Numeric text in addition and multiplication
+
+Native `add` and `multiply` convert numeric strings through the registered scalar conversions. For example, `add("2.3", "4")` yields `6.3` with the default configuration. Under `number: "BigNumber"` or `"Fraction"`, conversion starts from the text to retain its digits. An explicit BigNumber or Fraction operand also selects that type. Under `"bigint"`, integer strings use bigint and other numeric strings use the configured `numberFallback`. Empty strings and nonnumeric text raise an error.

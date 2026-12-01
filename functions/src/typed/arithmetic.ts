@@ -934,10 +934,10 @@ const unitDiv = (a: unknown, b: unknown): unknown => asUnit(a).divide(b);
  * add(true, 1);                                // 2 (boolean coerces to 0/1)
  * ```
  *
- * `null`, `undefined`, strings, symbols, functions, and objects that are not a
+ * `null`, `undefined`, nonnumeric strings, symbols, functions, and objects that are not a
  * numeric type, Unit, matrix, array, or typed array throw
  * `TypeError: add: unexpected type …` when passed as scalar arguments.
- * Numeric strings inside collections use the scalar factory conversions.
+ * Numeric text uses the active number configuration. An explicit BigNumber or Fraction operand selects its own conversion.
  * `bigint` mixed with `number` returns a `number`, not a Fraction.
  */
 export const add = withBinaryScalarGuards(
