@@ -13,6 +13,10 @@
  * - `print|...`: where mathjs parses the example, can native parse it, and print the tree
  *   with `toString()` and `toTex()` (a capability check; cosmetic differences are not gaps).
  * - `unsafe|...`: the example works natively only through `{ unsafe: true }` (#1824, S3).
+ *
+ * A random example (`random`, `pickRandom`, ...) is compared by kind and size only. Its
+ * baseline entry keeps the class and the verdict, but not the drawn value, so two writes of
+ * the baseline are byte-identical.
  */
 import { describe, expect, it } from 'vitest';
 import { createRequire } from 'node:module';
