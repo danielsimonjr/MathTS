@@ -1,6 +1,8 @@
 const xs = [1, 2, 3, 4];
 const f64 = new Float64Array(xs);
 const f = (x: number) => x * x - 2;
+const sampleMean = (values: number[]) =>
+  values.reduce((sum, value) => sum + value, 0) / values.length;
 const graph = { A: ['B'], B: [] };
 const I2 = [
   [1, 0],
@@ -14,6 +16,16 @@ const A2 = [
 /** Representative calls — one or more argument lists per export name. */
 export const CALLS: Record<string, unknown[][]> = {
   dct: [[xs]],
+  jackknife: [[xs, sampleMean]],
+  bootstrapCI: [[xs, sampleMean, { seed: 1, resamples: 100 }]],
+  permutationTest: [
+    [
+      [1, 2, 3],
+      [10, 11, 12],
+      (a: number[], b: number[]) => sampleMean(a) - sampleMean(b),
+      { seed: 1, resamples: 100 },
+    ],
+  ],
   distance2D: [
     [
       [0, 0],
@@ -43,6 +55,15 @@ export const CALLS: Record<string, unknown[][]> = {
     ],
   ],
   quickSelect: [[[4, 1, 3, 2], 1]],
+  minSelect: [[xs, 2]],
+  maxSelect: [[xs, 2]],
+  autoCorrelation: [[xs]],
+  crossCorrelation: [
+    [
+      [1, 2],
+      [3, 4],
+    ],
+  ],
   lagrangeInterp: [[[0, 1, 2], [0, 1, 4], 1.5]],
   add: [
     [1, 2],
@@ -60,6 +81,54 @@ export const CALLS: Record<string, unknown[][]> = {
   pow: [[2, 10]],
   sqrt: [[9]],
   cbrt: [[8]],
+  polyval: [[[1, 2, 3], 2]],
+  degree: [[[1, 2, 0]]],
+  discriminant: [[[-4, 0, 1]]],
+  coefficientList: [[[1, 2, 0]]],
+  polyder: [[[1, 2, 3]], [[1, 2, 3], 2]],
+  polyadd: [
+    [
+      [-1, 0, 1],
+      [-1, 1],
+    ],
+  ],
+  polynomialGCD: [
+    [
+      [-1, 0, 1],
+      [-1, 1],
+    ],
+  ],
+  polynomialLCM: [
+    [
+      [-1, 0, 1],
+      [-1, 1],
+    ],
+  ],
+  polynomialQuotient: [
+    [
+      [-1, 0, 1],
+      [-1, 1],
+    ],
+  ],
+  polynomialRemainder: [
+    [
+      [-1, 0, 1],
+      [-1, 1],
+    ],
+  ],
+  resultant: [
+    [
+      [-1, 0, 1],
+      [-1, 1],
+    ],
+  ],
+  residue: [[[2], [-1, 1]]],
+  padeApproximant: [[[1, 1, 0.5], 1, 1]],
+  sturmSequence: [[[-4, 0, 1]]],
+  sturmRootCount: [[[-4, 0, 1], -3, 3]],
+  descartesSignChanges: [[[-4, 0, 1]]],
+  isolateRealRoots: [[[-4, 0, 1]]],
+  realRoots: [[[-4, 0, 1]]],
   abs: [[-3]],
   sign: [[-2]],
   exp: [[0]],
@@ -178,9 +247,9 @@ export const CALLS: Record<string, unknown[][]> = {
   gradient: [[(x: number[]) => x[0] * x[0], [1]]],
   fft: [[[1, 0, 0, 0]]],
   rfft: [[f64]],
-  irfft: [[new Float64Array([1, 0, 0])]],
-  fftshift: [[f64]],
-  ifftshift: [[f64]],
+  irfft: [[{ re: [10, -2, -2], im: [0, 2, 0] }, 4]],
+  fftshift: [[f64], [[1, 2, 3, 4, 5]]],
+  ifftshift: [[f64], [[1, 2, 3, 4, 5]]],
   fftfreq: [[4]],
   rfftfreq: [[4]],
   fftn: [[[1, 0, 0, 0]]],
@@ -633,7 +702,7 @@ export const CALLS: Record<string, unknown[][]> = {
   csd: [[xs, xs]],
   coherence: [[xs, xs]],
   stft: [[f64]],
-  istft: [[{ f: [[1]], t: [0], Zxx: [[1]] }]],
+  istft: [[{ re: [[4, 0, 0, 0]], im: [[0, 0, 0, 0]] }, { window: 'rectangular' }]],
   decimate: [[Array.from({ length: 128 }, (_, i) => Math.sin(i / 8)), 2]],
   slerp: [[[1, 0, 0, 0], [0, 1, 0, 0], 0.5]],
   quaternionMultiply: [
