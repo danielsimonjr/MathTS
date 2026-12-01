@@ -43,11 +43,11 @@ import {
 import type { IMatrix as Matrix } from '@danielsimonjr/mathts-core';
 import { deepMap } from '../utils/collection.js';
 import { assertAllocSize, assertLoopOrder, dimensionNumber } from '../utils/limits.js';
-import { product } from '../utils/product.js';
 import { binomialBigInt, rangeProductBigInt } from '../probability/bigint-binomial.js';
 import { binomialLoop, roundedLoop } from '../probability/rounded-loop.js';
 import { activeRng, seedProcessRng } from '../probability/util/live-rng.js';
 import { gammaNumber } from '../plain/number/probability.js';
+import { product } from '../utils/product.js';
 import { denseOfSize } from '../factories/matrix-bridge.js';
 import { arraySize } from '../utils/array.js';
 import { DimensionError } from '../error/DimensionError.js';
@@ -265,14 +265,43 @@ function combinationsExact(n: number, k: number): number {
   if (k === 0 || k === n) return 1;
   // Use the smaller of k, n-k to minimise multiplications
   const kk = Math.min(k, n - k);
+  // Exact in doubles while every product r·(n − i) stays at or below 2^53: r = C(n, i) is an
+  // integer, the product is exact, and so is its division by i + 1, whose result is the integer
+  // C(n, i + 1). That covers the common sizes.
   let r = 1;
-  for (let i = 0; i < kk; i++) {
-    r = (r * (n - i)) / (i + 1);
-    // C(n, i) grows at least like 2^i, so an infinity comes within about 1030 steps. The
-    // value stays infinite, so the loop does not need to run on.
-    if (r === Infinity) return Infinity;
+  let i = 0;
+  for (; i < kk; i++) {
+    const p = r * (n - i);
+    if (p > 2 ** 53) break;
+    r = p / (i + 1);
   }
-  return Math.round(r);
+  if (i === kk) return r;
+  return roundedOfExactCount(
+    kk,
+    () => binomialBigInt(BigInt(n), BigInt(kk)),
+    () => {
+      // The double loop of before, within about 2·kk ulps: only to tell an overflow apart.
+      let q = r;
+      for (let j = i; j < kk; j++) {
+        q = (q * (n - j)) / (j + 1);
+        if (q === Infinity) return Infinity;
+      }
+      return q;
+    }
+  );
+}
+
+/**
+ * The correctly rounded double of an exact count of `steps` factors (#1872): `Number` of the exact
+ * bigint, unless the double estimate (relative error below 1e-12 for up to 2^12 steps) shows the
+ * value is above the largest double, which is then Infinity without the exact product. Each
+ * factor of such a count is at least 2 (C(n, k) ≥ 2^k for k ≤ n/2, a falling product of integers
+ * ≥ 2), so above 1100 steps the value is above 2^1100 and Infinity.
+ */
+function roundedOfExactCount(steps: number, exact: () => bigint, estimate: () => number): number {
+  if (steps > 1100) return Infinity;
+  if (estimate() > Number.MAX_VALUE * (1 + 1e-9)) return Infinity;
+  return Number(exact());
 }
 
 // =============================================================================

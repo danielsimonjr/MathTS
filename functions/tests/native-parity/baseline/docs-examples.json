@@ -11,17 +11,17 @@
     "native-missing->both-throw": 4,
     "needs-unsafe": 119,
     "not-run": 10,
-    "ok": 1784,
-    "ok->both-throw": 131,
-    "ok->kind-differs": 134,
-    "ok->mathjs-throws-native-returns": 275,
-    "ok->native-missing": 53,
-    "ok->value-differs": 24,
-    "same-as-default": 3004,
-    "value-differs": 18,
+    "ok": 1786,
+    "ok->both-throw": 138,
+    "ok->kind-differs": 98,
+    "ok->mathjs-throws-native-returns": 268,
+    "ok->native-missing": 32,
+    "ok->value-differs": 33,
+    "same-as-default": 3054,
+    "value-differs": 16,
     "value-differs->both-throw": 8,
     "value-differs->mathjs-throws-native-returns": 2,
-    "value-differs->native-missing": 6
+    "value-differs->native-missing": 4
   },
   "entries": [
     {
@@ -377,7 +377,7 @@
       "cls": "kind-differs->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function pickRandom (expected: number or Array or Matrix or Object or bigint or string or boole...",
-        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":3},{\"k\":\"BigNumber\",\"v\":1}]}"
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":6},{\"k\":\"BigNumber\",\"v\":3}]}"
       }
     },
     {
@@ -673,11 +673,21 @@
     {
       "key": "eval|BigNumber|zpk2tf#0: zpk2tf([1, 2], [-1, -2], 1)",
       "cls": "ok->mathjs-throws-native-returns",
-      "verdict": "native-wrong",
-      "note": "zpk2tf([1, 2], [-1, -2]) under number: \"bigint\" / \"Fraction\": native coefficients contain NaN or differ; (x-1)(x-2) / ((x+1)(x+2)) has coefficients [1, -3, 2] / [1, 3, 2] exactly",
+      "verdict": "native-better",
+      "note": "zpk2tf([1, 2], [-1, -2]): (x-1)(x-2) / ((x+1)(x+2)) has the coefficients [1, -3, 2] / [1, 3, 2] exactly. Native expands bigint, Fraction and BigNumber roots in their own type and gives exactly that (#1878); mathjs gives Infinity coefficients under bigint and Fraction, refuses a non-number gain, and turns BigNumber roots into Complex numbers. Complex roots take the Complex route on both sides",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function zpk2tf (expected: number or bigint or string or boolean, actual: BigNumber, index: 2)",
-        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[1,0]},{\"k\":\"Complex\",\"v\":[-3,0]},{\"k\":\"Complex\",\"v\":[2,0]}]},{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[1,..."
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":1},{\"k\":\"BigNumber\",\"v\":-3},{\"k\":\"BigNumber\",\"v\":2}]},{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":1},{\"k\"..."
+      }
+    },
+    {
+      "key": "eval|BigNumber|zpk2tf#1: zpk2tf([1, 2], [-1, -2])",
+      "cls": "ok->kind-differs",
+      "verdict": "native-better",
+      "note": "zpk2tf([1, 2], [-1, -2]): (x-1)(x-2) / ((x+1)(x+2)) has the coefficients [1, -3, 2] / [1, 3, 2] exactly. Native expands bigint, Fraction and BigNumber roots in their own type and gives exactly that (#1878); mathjs gives Infinity coefficients under bigint and Fraction, refuses a non-number gain, and turns BigNumber roots into Complex numbers. Complex roots take the Complex route on both sides",
+      "sample": {
+        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[1,0]},{\"k\":\"Complex\",\"v\":[-3,0]},{\"k\":\"Complex\",\"v\":[2,0]}]},{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[1,...",
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":1},{\"k\":\"BigNumber\",\"v\":-3},{\"k\":\"BigNumber\",\"v\":2}]},{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":1},{\"k\"..."
       }
     },
     {
@@ -693,7 +703,7 @@
       "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"Complex\",\"v\":[7.389056099,0]}"
+        "native": "{\"k\":\"number\",\"v\":7.389056099}"
       }
     },
     {
@@ -709,7 +719,7 @@
       "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"Complex\",\"v\":[2.302585093,0]}"
+        "native": "{\"k\":\"number\",\"v\":2.302585093}"
       }
     },
     {
@@ -717,7 +727,7 @@
       "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"Complex\",\"v\":[0.6931471806,0]}"
+        "native": "{\"k\":\"number\",\"v\":0.6931471806}"
       }
     },
     {
@@ -773,7 +783,7 @@
       "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"Complex\",\"v\":[1.047197551,0]}"
+        "native": "{\"k\":\"number\",\"v\":1.047197551}"
       }
     },
     {
@@ -781,7 +791,7 @@
       "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"Complex\",\"v\":[2.3,0]}"
+        "native": "{\"k\":\"number\",\"v\":2.3}"
       }
     },
     {
@@ -789,7 +799,7 @@
       "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"Complex\",\"v\":[0.9624236501,0]}"
+        "native": "{\"k\":\"number\",\"v\":0.9624236501}"
       }
     },
     {
@@ -797,7 +807,7 @@
       "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"Complex\",\"v\":[1.107148718,0]}"
+        "native": "{\"k\":\"number\",\"v\":1.107148718}"
       }
     },
     {
@@ -805,7 +815,7 @@
       "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"Complex\",\"v\":[0.5,0]}"
+        "native": "{\"k\":\"number\",\"v\":0.5}"
       }
     },
     {
@@ -813,7 +823,7 @@
       "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"Complex\",\"v\":[0.463647609,0]}"
+        "native": "{\"k\":\"number\",\"v\":0.463647609}"
       }
     },
     {
@@ -837,7 +847,7 @@
       "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"Complex\",\"v\":[0.5235987756,0]}"
+        "native": "{\"k\":\"number\",\"v\":0.5235987756}"
       }
     },
     {
@@ -845,7 +855,7 @@
       "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"Complex\",\"v\":[0.5,0]}"
+        "native": "{\"k\":\"number\",\"v\":0.5}"
       }
     },
     {
@@ -893,7 +903,7 @@
       "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"Complex\",\"v\":[0.5,0]}"
+        "native": "{\"k\":\"number\",\"v\":0.5}"
       }
     },
     {
@@ -901,7 +911,7 @@
       "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"Complex\",\"v\":[1.047197551,0]}"
+        "native": "{\"k\":\"number\",\"v\":1.047197551}"
       }
     },
     {
@@ -917,7 +927,7 @@
       "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"Complex\",\"v\":[0.5235987756,0]}"
+        "native": "{\"k\":\"number\",\"v\":0.5235987756}"
       }
     },
     {
@@ -925,7 +935,7 @@
       "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"Complex\",\"v\":[0.5,0]}"
+        "native": "{\"k\":\"number\",\"v\":0.5}"
       }
     },
     {
@@ -933,7 +943,7 @@
       "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"Complex\",\"v\":[0.4812118251,0]}"
+        "native": "{\"k\":\"number\",\"v\":0.4812118251}"
       }
     },
     {
@@ -941,7 +951,7 @@
       "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"Complex\",\"v\":[0.463647609,0]}"
+        "native": "{\"k\":\"number\",\"v\":0.463647609}"
       }
     },
     {
@@ -949,7 +959,7 @@
       "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"Complex\",\"v\":[0.5,0]}"
+        "native": "{\"k\":\"number\",\"v\":0.5}"
       }
     },
     {
@@ -989,7 +999,7 @@
       "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"Complex\",\"v\":[0.5493061443,0]}"
+        "native": "{\"k\":\"number\",\"v\":0.5493061443}"
       }
     },
     {
@@ -1149,7 +1159,7 @@
       "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"Complex\",\"v\":[4,0]}"
+        "native": "{\"k\":\"number\",\"v\":4}"
       }
     },
     {
@@ -1157,7 +1167,7 @@
       "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"Complex\",\"v\":[1,1.732050808]}"
+        "native": "{\"k\":\"number\",\"v\":-2}"
       }
     },
     {
@@ -1321,7 +1331,7 @@
       "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"Complex\",\"v\":[-0.4161468365,0]}"
+        "native": "{\"k\":\"number\",\"v\":-0.4161468365}"
       }
     },
     {
@@ -1350,10 +1360,10 @@
     },
     {
       "key": "eval|Fraction|cos#4: sin(0.2)^2 + cos(0.2)^2",
-      "cls": "ok->mathjs-throws-native-returns",
+      "cls": "ok->both-throw",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"Complex\",\"v\":[1,0]}"
+        "native": "TypeError: Cannot implicitly convert a number to a Fraction when there will be a loss of precision (value: 0.19866933079506122). Use func..."
       }
     },
     {
@@ -1361,7 +1371,7 @@
       "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"Complex\",\"v\":[1.127625965,0]}"
+        "native": "{\"k\":\"number\",\"v\":1.127625965}"
       }
     },
     {
@@ -1369,15 +1379,15 @@
       "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"Complex\",\"v\":[-0.4576575544,0]}"
+        "native": "{\"k\":\"number\",\"v\":-0.4576575544}"
       }
     },
     {
       "key": "eval|Fraction|cot#1: 1 / tan(2)",
-      "cls": "ok->mathjs-throws-native-returns",
+      "cls": "ok->both-throw",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"Complex\",\"v\":[-0.4576575544,0]}"
+        "native": "TypeError: Cannot implicitly convert a number to a Fraction when there will be a loss of precision (value: -2.185039863261519). Use funct..."
       }
     },
     {
@@ -1390,10 +1400,10 @@
     },
     {
       "key": "eval|Fraction|coth#1: 1 / tanh(2)",
-      "cls": "ok->mathjs-throws-native-returns",
+      "cls": "ok->both-throw",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"Complex\",\"v\":[1.037314721,0]}"
+        "native": "TypeError: Cannot implicitly convert a number to a Fraction when there will be a loss of precision (value: 0.9640275800758169). Use funct..."
       }
     },
     {
@@ -1401,15 +1411,15 @@
       "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"Complex\",\"v\":[1.09975017,0]}"
+        "native": "{\"k\":\"number\",\"v\":1.09975017}"
       }
     },
     {
       "key": "eval|Fraction|csc#1: 1 / sin(2)",
-      "cls": "ok->mathjs-throws-native-returns",
+      "cls": "ok->both-throw",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"Complex\",\"v\":[1.09975017,0]}"
+        "native": "TypeError: Cannot implicitly convert a number to a Fraction when there will be a loss of precision (value: 0.9092974268256817). Use funct..."
       }
     },
     {
@@ -1422,10 +1432,10 @@
     },
     {
       "key": "eval|Fraction|csch#1: 1 / sinh(2)",
-      "cls": "ok->mathjs-throws-native-returns",
+      "cls": "ok->both-throw",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"Complex\",\"v\":[0.2757205648,0]}"
+        "native": "TypeError: Cannot implicitly convert a number to a Fraction when there will be a loss of precision (value: 3.626860407847019). Use functi..."
       }
     },
     {
@@ -1549,7 +1559,7 @@
       "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"Complex\",\"v\":[7.389056099,0]}"
+        "native": "{\"k\":\"number\",\"v\":7.389056099}"
       }
     },
     {
@@ -1609,7 +1619,7 @@
       "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"Complex\",\"v\":[3.669296668,0]}"
+        "native": "{\"k\":\"number\",\"v\":3.669296668}"
       }
     },
     {
@@ -1625,7 +1635,7 @@
       "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"Complex\",\"v\":[1.3,0]}"
+        "native": "{\"k\":\"number\",\"v\":1.3}"
       }
     },
     {
@@ -1649,7 +1659,7 @@
       "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"Complex\",\"v\":[6.389056099,0]}"
+        "native": "{\"k\":\"number\",\"v\":6.389056099}"
       }
     },
     {
@@ -1662,10 +1672,10 @@
     },
     {
       "key": "eval|Fraction|expm1#2: log(expm1(2) + 1)",
-      "cls": "ok->mathjs-throws-native-returns",
+      "cls": "ok->both-throw",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"Complex\",\"v\":[2,0]}"
+        "native": "TypeError: Cannot implicitly convert a number to a Fraction when there will be a loss of precision (value: 6.38905609893065). Use functio..."
       }
     },
     {
@@ -1820,10 +1830,10 @@
     },
     {
       "key": "eval|Fraction|hypot#3: hypot([3, 4, 5])",
-      "cls": "ok->both-throw",
+      "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "TypeError: hypot: expects number or BigNumber values"
+        "native": "{\"k\":\"BigNumber\",\"v\":7.071067812}"
       }
     },
     {
@@ -1985,7 +1995,7 @@
       "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"Complex\",\"v\":[1.252762968,0]}"
+        "native": "{\"k\":\"number\",\"v\":1.252762968}"
       }
     },
     {
@@ -1993,7 +2003,7 @@
       "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"Complex\",\"v\":[0.8754687374,0]}"
+        "native": "{\"k\":\"number\",\"v\":0.8754687374}"
       }
     },
     {
@@ -2001,17 +2011,7 @@
       "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "Error: Undefined symbol a",
-        "native": "{\"k\":\"Complex\",\"v\":[2.4,0]}"
-      }
-    },
-    {
-      "key": "eval|Fraction|log#4: log(10000, 10)",
-      "cls": "ok->native-missing",
-      "verdict": "gap",
-      "note": "log(Fraction, Fraction) with an exact result (log(10000, 10) = 4) throws \"Cannot implicitly convert a Fraction to BigNumber\"; mathjs returns the Fraction 4",
-      "sample": {
-        "mathjs": "{\"k\":\"Fraction\",\"v\":4}",
-        "native": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction..."
+        "native": "{\"k\":\"number\",\"v\":2.4}"
       }
     },
     {
@@ -2019,27 +2019,7 @@
       "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"Complex\",\"v\":[4,0]}"
-      }
-    },
-    {
-      "key": "eval|Fraction|log#6: b = log(1024, 2)",
-      "cls": "ok->native-missing",
-      "verdict": "gap",
-      "note": "the log(Fraction, Fraction) family: log(1024, 2) and the following 2 ^ b fail under number: \"Fraction\"",
-      "sample": {
-        "mathjs": "{\"k\":\"Fraction\",\"v\":10}",
-        "native": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction..."
-      }
-    },
-    {
-      "key": "eval|Fraction|log#7: 2 ^ b",
-      "cls": "ok->native-missing",
-      "verdict": "gap",
-      "note": "the log(Fraction, Fraction) family: log(1024, 2) and the following 2 ^ b fail under number: \"Fraction\"",
-      "sample": {
-        "mathjs": "{\"k\":\"Fraction\",\"v\":1024}",
-        "native": "TypeError: Unexpected type of argument in function pow (expected: number or Fraction or string or boolean or bigint or Complex or BigNumb..."
+        "native": "{\"k\":\"number\",\"v\":4}"
       }
     },
     {
@@ -2047,7 +2027,7 @@
       "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"Complex\",\"v\":[-5,0]}"
+        "native": "{\"k\":\"number\",\"v\":-5}"
       }
     },
     {
@@ -2055,7 +2035,7 @@
       "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"Complex\",\"v\":[4,0]}"
+        "native": "{\"k\":\"number\",\"v\":4}"
       }
     },
     {
@@ -2063,17 +2043,7 @@
       "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"Complex\",\"v\":[4,0]}"
-      }
-    },
-    {
-      "key": "eval|Fraction|log10#4: log(10000, 10)",
-      "cls": "ok->native-missing",
-      "verdict": "gap",
-      "note": "log(Fraction, Fraction) with an exact result (log(10000, 10) = 4) throws \"Cannot implicitly convert a Fraction to BigNumber\"; mathjs returns the Fraction 4",
-      "sample": {
-        "mathjs": "{\"k\":\"Fraction\",\"v\":4}",
-        "native": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction..."
+        "native": "{\"k\":\"number\",\"v\":4}"
       }
     },
     {
@@ -2081,7 +2051,7 @@
       "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"Complex\",\"v\":[1.252762968,0]}"
+        "native": "{\"k\":\"number\",\"v\":1.252762968}"
       }
     },
     {
@@ -2089,7 +2059,7 @@
       "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"Complex\",\"v\":[2.4,0]}"
+        "native": "{\"k\":\"number\",\"v\":2.4}"
       }
     },
     {
@@ -2097,7 +2067,7 @@
       "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"Complex\",\"v\":[4,0]}"
+        "native": "{\"k\":\"number\",\"v\":4}"
       }
     },
     {
@@ -2105,7 +2075,7 @@
       "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"Complex\",\"v\":[4,0]}"
+        "native": "{\"k\":\"number\",\"v\":4}"
       }
     },
     {
@@ -2113,7 +2083,7 @@
       "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"Complex\",\"v\":[-5,0]}"
+        "native": "{\"k\":\"number\",\"v\":-5}"
       }
     },
     {
@@ -2121,7 +2091,7 @@
       "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"Complex\",\"v\":[4,0]}"
+        "native": "{\"k\":\"number\",\"v\":4}"
       }
     },
     {
@@ -2129,7 +2099,7 @@
       "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"Complex\",\"v\":[4,0]}"
+        "native": "{\"k\":\"number\",\"v\":4}"
       }
     },
     {
@@ -2509,7 +2479,7 @@
       "cls": "kind-differs->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function pickRandom (expected: number or Array or Matrix or Object or bigint or string or boole...",
-        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"Fraction\",\"v\":3},{\"k\":\"Fraction\",\"v\":1}]}"
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"Fraction\",\"v\":1},{\"k\":\"Fraction\",\"v\":1}]}"
       }
     },
     {
@@ -2907,15 +2877,15 @@
       "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"Complex\",\"v\":[-2.402997962,0]}"
+        "native": "{\"k\":\"number\",\"v\":-2.402997962}"
       }
     },
     {
       "key": "eval|Fraction|sec#1: 1 / cos(2)",
-      "cls": "ok->mathjs-throws-native-returns",
+      "cls": "ok->both-throw",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"Complex\",\"v\":[-2.402997962,0]}"
+        "native": "TypeError: Cannot implicitly convert a number to a Fraction when there will be a loss of precision (value: -0.4161468365471424). Use func..."
       }
     },
     {
@@ -2928,10 +2898,10 @@
     },
     {
       "key": "eval|Fraction|sech#1: 1 / cosh(2)",
-      "cls": "ok->mathjs-throws-native-returns",
+      "cls": "ok->both-throw",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"Complex\",\"v\":[0.2658022288,0]}"
+        "native": "TypeError: Cannot implicitly convert a number to a Fraction when there will be a loss of precision (value: 3.7621956910836314). Use funct..."
       }
     },
     {
@@ -2959,7 +2929,7 @@
       "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"Complex\",\"v\":[0.9092974268,0]}"
+        "native": "{\"k\":\"number\",\"v\":0.9092974268}"
       }
     },
     {
@@ -2988,10 +2958,10 @@
     },
     {
       "key": "eval|Fraction|sin#4: sin(0.2)^2 + cos(0.2)^2",
-      "cls": "ok->mathjs-throws-native-returns",
+      "cls": "ok->both-throw",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"Complex\",\"v\":[1,0]}"
+        "native": "TypeError: Cannot implicitly convert a number to a Fraction when there will be a loss of precision (value: 0.19866933079506122). Use func..."
       }
     },
     {
@@ -2999,7 +2969,7 @@
       "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"Complex\",\"v\":[0.5210953055,0]}"
+        "native": "{\"k\":\"number\",\"v\":0.5210953055}"
       }
     },
     {
@@ -3239,7 +3209,7 @@
       "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"Complex\",\"v\":[0.5463024898,0]}"
+        "native": "{\"k\":\"number\",\"v\":0.5463024898}"
       }
     },
     {
@@ -3247,7 +3217,7 @@
       "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"Complex\",\"v\":[0.5463024898,0]}"
+        "native": "{\"k\":\"number\",\"v\":0.5463024898}"
       }
     },
     {
@@ -3271,7 +3241,7 @@
       "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"Complex\",\"v\":[0.4621171573,0]}"
+        "native": "{\"k\":\"number\",\"v\":0.4621171573}"
       }
     },
     {
@@ -3279,7 +3249,7 @@
       "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"Complex\",\"v\":[0.4621171573,0]}"
+        "native": "{\"k\":\"number\",\"v\":0.4621171573}"
       }
     },
     {
@@ -3393,41 +3363,31 @@
     {
       "key": "eval|Fraction|zpk2tf#0: zpk2tf([1, 2], [-1, -2], 1)",
       "cls": "ok->mathjs-throws-native-returns",
-      "verdict": "native-wrong",
-      "note": "zpk2tf([1, 2], [-1, -2]) under number: \"bigint\" / \"Fraction\": native coefficients contain NaN or differ; (x-1)(x-2) / ((x+1)(x+2)) has coefficients [1, -3, 2] / [1, 3, 2] exactly",
+      "verdict": "native-better",
+      "note": "zpk2tf([1, 2], [-1, -2]): (x-1)(x-2) / ((x+1)(x+2)) has the coefficients [1, -3, 2] / [1, 3, 2] exactly. Native expands bigint, Fraction and BigNumber roots in their own type and gives exactly that (#1878); mathjs gives Infinity coefficients under bigint and Fraction, refuses a non-number gain, and turns BigNumber roots into Complex numbers. Complex roots take the Complex route on both sides",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function zpk2tf (expected: number or bigint or string or boolean, actual: Fraction, index: 2)",
-        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[1,0]},{\"k\":\"Complex\",\"v\":[\"NaN\",\"NaN\"]},{\"k\":\"Complex\",\"v\":[\"NaN\",\"NaN\"]}]},{\"k\":\"Array\",\"v\":[{\"k\":\"C..."
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Fraction\",\"v\":1},{\"k\":\"Fraction\",\"v\":-3},{\"k\":\"Fraction\",\"v\":2}]},{\"k\":\"Array\",\"v\":[{\"k\":\"Fraction\",\"v\":1},{\"k\":\"Fr..."
       }
     },
     {
       "key": "eval|Fraction|zpk2tf#1: zpk2tf([1, 2], [-1, -2])",
       "cls": "ok->value-differs",
-      "verdict": "native-wrong",
-      "note": "zpk2tf([1, 2], [-1, -2]) under number: \"bigint\" / \"Fraction\": native coefficients contain NaN or differ; (x-1)(x-2) / ((x+1)(x+2)) has coefficients [1, -3, 2] / [1, 3, 2] exactly",
+      "verdict": "native-better",
+      "note": "zpk2tf([1, 2], [-1, -2]): (x-1)(x-2) / ((x+1)(x+2)) has the coefficients [1, -3, 2] / [1, 3, 2] exactly. Native expands bigint, Fraction and BigNumber roots in their own type and gives exactly that (#1878); mathjs gives Infinity coefficients under bigint and Fraction, refuses a non-number gain, and turns BigNumber roots into Complex numbers. Complex roots take the Complex route on both sides",
       "sample": {
         "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[1,0]},{\"k\":\"Complex\",\"v\":[\"Infinity\",\"Infinity\"]},{\"k\":\"Complex\",\"v\":[\"Infinity\",\"Infinity\"]}]},{\"k\":...",
-        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[1,0]},{\"k\":\"Complex\",\"v\":[\"NaN\",\"NaN\"]},{\"k\":\"Complex\",\"v\":[\"NaN\",\"NaN\"]}]},{\"k\":\"Array\",\"v\":[{\"k\":\"C..."
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Fraction\",\"v\":1},{\"k\":\"Fraction\",\"v\":-3},{\"k\":\"Fraction\",\"v\":2}]},{\"k\":\"Array\",\"v\":[{\"k\":\"Fraction\",\"v\":1},{\"k\":\"Fr..."
       }
     },
     {
       "key": "eval|Fraction|zpk2tf#2: zpk2tf([1 - 3i, 2 + 2i], [-1, -2])",
       "cls": "ok->value-differs",
-      "verdict": "native-wrong",
-      "note": "zpk2tf([1, 2], [-1, -2]) under number: \"bigint\" / \"Fraction\": native coefficients contain NaN or differ; (x-1)(x-2) / ((x+1)(x+2)) has coefficients [1, -3, 2] / [1, 3, 2] exactly",
+      "verdict": "native-better",
+      "note": "zpk2tf([1, 2], [-1, -2]): (x-1)(x-2) / ((x+1)(x+2)) has the coefficients [1, -3, 2] / [1, 3, 2] exactly. Native expands bigint, Fraction and BigNumber roots in their own type and gives exactly that (#1878); mathjs gives Infinity coefficients under bigint and Fraction, refuses a non-number gain, and turns BigNumber roots into Complex numbers. Complex roots take the Complex route on both sides",
       "sample": {
         "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[1,0]},{\"k\":\"Complex\",\"v\":[-3,1]},{\"k\":\"Complex\",\"v\":[8,-4]}]},{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[1...",
         "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[1,0]},{\"k\":\"Complex\",\"v\":[-3,1]},{\"k\":\"Complex\",\"v\":[8,-4]}]},{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[1..."
-      }
-    },
-    {
-      "key": "eval|bigint|E#2: exp(2)",
-      "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
-      "sample": {
-        "mathjs": "{\"k\":\"number\",\"v\":7.389056099}",
-        "native": "{\"k\":\"BigNumber\",\"v\":7.389056099}"
       }
     },
     {
@@ -3435,27 +3395,7 @@
       "cls": "ok->both-throw",
       "sample": {
         "mathjs": "RangeError: Division by zero",
-        "native": "RangeError: Division by zero"
-      }
-    },
-    {
-      "key": "eval|bigint|LN10#1: log(10)",
-      "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
-      "sample": {
-        "mathjs": "{\"k\":\"number\",\"v\":2.302585093}",
-        "native": "{\"k\":\"BigNumber\",\"v\":2.302585093}"
-      }
-    },
-    {
-      "key": "eval|bigint|LN2#1: log(2)",
-      "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
-      "sample": {
-        "mathjs": "{\"k\":\"number\",\"v\":0.6931471806}",
-        "native": "{\"k\":\"BigNumber\",\"v\":0.6931471806}"
+        "native": "Error: Division by zero"
       }
     },
     {
@@ -3483,27 +3423,17 @@
       "cls": "ok->both-throw",
       "sample": {
         "mathjs": "RangeError: Division by zero",
-        "native": "RangeError: Division by zero"
+        "native": "Error: Division by zero"
       }
     },
     {
-      "key": "eval|bigint|PI#1: sin(pi/2)",
-      "cls": "ok->native-missing",
-      "verdict": "gap",
-      "note": "number: \"bigint\": a non-integer number (pi, e) mixed with a bigint is converted to Fraction/BigNumber and throws \"Cannot implicitly convert\"; mathjs converts to number (numberFallback \"number\")",
+      "key": "eval|bigint|SQRT1_2#1: sqrt(1/2)",
+      "cls": "ok->value-differs",
+      "verdict": "native-better",
+      "note": "number: \"bigint\": the quotient of two bigint literals is the exact Fraction natively (#1872: 2/3, 7/2, 1/4), the truncated bigint in mathjs (0n, 3n, 0n); every value computed from it (a * 3, 4/2 + 3 as a Fraction, sqrt(1/2), gamma(1/2) = sqrt(pi), lgamma(1/2)) follows",
       "sample": {
-        "mathjs": "{\"k\":\"number\",\"v\":1}",
-        "native": "TypeError: Cannot implicitly convert a number to a Fraction when there will be a loss of precision (value: 3.141592653589793). Use functi..."
-      }
-    },
-    {
-      "key": "eval|bigint|acot#2: acot(2)",
-      "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
-      "sample": {
-        "mathjs": "{\"k\":\"number\",\"v\":0.463647609}",
-        "native": "{\"k\":\"BigNumber\",\"v\":0.463647609}"
+        "mathjs": "{\"k\":\"number\",\"v\":0}",
+        "native": "{\"k\":\"number\",\"v\":0.7071067812}"
       }
     },
     {
@@ -3514,16 +3444,6 @@
       "sample": {
         "mathjs": "{\"k\":\"number\",\"v\":0.5493061443}",
         "native": "{\"k\":\"BigNumber\",\"v\":0.5493061443}"
-      }
-    },
-    {
-      "key": "eval|bigint|acsc#0: acsc(2)",
-      "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
-      "sample": {
-        "mathjs": "{\"k\":\"number\",\"v\":0.5235987756}",
-        "native": "{\"k\":\"BigNumber\",\"v\":0.5235987756}"
       }
     },
     {
@@ -3568,16 +3488,6 @@
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function multiplyScalar (expected: bigint or string or boolean or number or Unit or BigNumber o...",
         "native": "{\"k\":\"number\",\"v\":0.9827937232}"
-      }
-    },
-    {
-      "key": "eval|bigint|asec#2: asec(2)",
-      "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
-      "sample": {
-        "mathjs": "{\"k\":\"number\",\"v\":1.047197551}",
-        "native": "{\"k\":\"BigNumber\",\"v\":1.047197551}"
       }
     },
     {
@@ -3680,26 +3590,6 @@
       "sample": {
         "mathjs": "TypeError: Cannot convert a BigInt value to a number",
         "native": "TypeError: Cannot convert a BigInt value to a number"
-      }
-    },
-    {
-      "key": "eval|bigint|cbrt#0: cbrt(64)",
-      "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
-      "sample": {
-        "mathjs": "{\"k\":\"number\",\"v\":4}",
-        "native": "{\"k\":\"BigNumber\",\"v\":4}"
-      }
-    },
-    {
-      "key": "eval|bigint|cbrt#2: cbrt(-8)",
-      "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
-      "sample": {
-        "mathjs": "{\"k\":\"number\",\"v\":-2}",
-        "native": "{\"k\":\"BigNumber\",\"v\":-2}"
       }
     },
     {
@@ -3865,26 +3755,6 @@
       }
     },
     {
-      "key": "eval|bigint|cos#0: cos(2)",
-      "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "sin/cos/tan/sec/csc/cot of an angle Unit whose value is a BigNumber (number: \"BigNumber\") or bigint throw \"Unexpected type of angle unit value\" (functions/src/typed/trigonometry.ts angle-unit path)",
-      "sample": {
-        "mathjs": "{\"k\":\"number\",\"v\":-0.4161468365}",
-        "native": "{\"k\":\"BigNumber\",\"v\":-0.4161468365}"
-      }
-    },
-    {
-      "key": "eval|bigint|cos#1: cos(pi / 4) ^ 2",
-      "cls": "ok->native-missing",
-      "verdict": "gap",
-      "note": "sin/cos/tan/sec/csc/cot of an angle Unit whose value is a BigNumber (number: \"BigNumber\") or bigint throw \"Unexpected type of angle unit value\" (functions/src/typed/trigonometry.ts angle-unit path)",
-      "sample": {
-        "mathjs": "{\"k\":\"number\",\"v\":0.5}",
-        "native": "TypeError: Cannot implicitly convert a number to a Fraction when there will be a loss of precision (value: 3.141592653589793). Use functi..."
-      }
-    },
-    {
       "key": "eval|bigint|cos#2: cos(180 deg)",
       "cls": "ok->native-missing",
       "verdict": "gap",
@@ -3905,26 +3775,6 @@
       }
     },
     {
-      "key": "eval|bigint|cot#0: cot(2)",
-      "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
-      "sample": {
-        "mathjs": "{\"k\":\"number\",\"v\":-0.4576575544}",
-        "native": "{\"k\":\"BigNumber\",\"v\":-0.4576575544}"
-      }
-    },
-    {
-      "key": "eval|bigint|cot#1: 1 / tan(2)",
-      "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
-      "sample": {
-        "mathjs": "{\"k\":\"number\",\"v\":-0.4576575544}",
-        "native": "{\"k\":\"BigNumber\",\"v\":-0.4576575544}"
-      }
-    },
-    {
       "key": "eval|bigint|coth#0: coth(2)",
       "cls": "ok->kind-differs",
       "verdict": "needs-review",
@@ -3935,47 +3785,7 @@
       }
     },
     {
-      "key": "eval|bigint|coth#1: 1 / tanh(2)",
-      "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
-      "sample": {
-        "mathjs": "{\"k\":\"number\",\"v\":1.037314721}",
-        "native": "{\"k\":\"BigNumber\",\"v\":1.037314721}"
-      }
-    },
-    {
-      "key": "eval|bigint|csc#0: csc(2)",
-      "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
-      "sample": {
-        "mathjs": "{\"k\":\"number\",\"v\":1.09975017}",
-        "native": "{\"k\":\"BigNumber\",\"v\":1.09975017}"
-      }
-    },
-    {
-      "key": "eval|bigint|csc#1: 1 / sin(2)",
-      "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
-      "sample": {
-        "mathjs": "{\"k\":\"number\",\"v\":1.09975017}",
-        "native": "{\"k\":\"BigNumber\",\"v\":1.09975017}"
-      }
-    },
-    {
       "key": "eval|bigint|csch#0: csch(2)",
-      "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
-      "sample": {
-        "mathjs": "{\"k\":\"number\",\"v\":0.2757205648}",
-        "native": "{\"k\":\"BigNumber\",\"v\":0.2757205648}"
-      }
-    },
-    {
-      "key": "eval|bigint|csch#1: 1 / sinh(2)",
       "cls": "ok->kind-differs",
       "verdict": "needs-review",
       "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
@@ -4053,13 +3863,43 @@
       }
     },
     {
-      "key": "eval|bigint|divide#2: 4.5 / 2",
-      "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
+      "key": "eval|bigint|divide#0: a = 2 / 3",
+      "cls": "ok->value-differs",
+      "verdict": "native-better",
+      "note": "number: \"bigint\": the quotient of two bigint literals is the exact Fraction natively (#1872: 2/3, 7/2, 1/4), the truncated bigint in mathjs (0n, 3n, 0n); every value computed from it (a * 3, 4/2 + 3 as a Fraction, sqrt(1/2), gamma(1/2) = sqrt(pi), lgamma(1/2)) follows",
       "sample": {
-        "mathjs": "{\"k\":\"number\",\"v\":2.25}",
-        "native": "{\"k\":\"Fraction\",\"v\":2.25}"
+        "mathjs": "{\"k\":\"bigint\",\"v\":\"0\"}",
+        "native": "{\"k\":\"Fraction\",\"v\":0.6666666667}"
+      }
+    },
+    {
+      "key": "eval|bigint|divide#1: a * 3",
+      "cls": "ok->value-differs",
+      "verdict": "native-better",
+      "note": "number: \"bigint\": the quotient of two bigint literals is the exact Fraction natively (#1872: 2/3, 7/2, 1/4), the truncated bigint in mathjs (0n, 3n, 0n); every value computed from it (a * 3, 4/2 + 3 as a Fraction, sqrt(1/2), gamma(1/2) = sqrt(pi), lgamma(1/2)) follows",
+      "sample": {
+        "mathjs": "{\"k\":\"bigint\",\"v\":\"0\"}",
+        "native": "{\"k\":\"Fraction\",\"v\":2}"
+      }
+    },
+    {
+      "key": "eval|bigint|divide#3: 3 + 4 / 2",
+      "cls": "ok->kind-differs",
+      "verdict": "native-better",
+      "note": "number: \"bigint\": the quotient of two bigint literals is the exact Fraction natively (#1872: 2/3, 7/2, 1/4), the truncated bigint in mathjs (0n, 3n, 0n); every value computed from it (a * 3, 4/2 + 3 as a Fraction, sqrt(1/2), gamma(1/2) = sqrt(pi), lgamma(1/2)) follows",
+      "sample": {
+        "mathjs": "{\"k\":\"bigint\",\"v\":\"5\"}",
+        "native": "{\"k\":\"Fraction\",\"v\":5}"
+      }
+    },
+    {
+      "key": "eval|bigint|divide#4: (3 + 4) / 2",
+      "cls": "ok->value-differs",
+      "verdict": "native-better",
+      "note": "number: \"bigint\": the quotient of two bigint literals is the exact Fraction natively (#1872: 2/3, 7/2, 1/4), the truncated bigint in mathjs (0n, 3n, 0n); every value computed from it (a * 3, 4/2 + 3 as a Fraction, sqrt(1/2), gamma(1/2) = sqrt(pi), lgamma(1/2)) follows",
+      "sample": {
+        "mathjs": "{\"k\":\"bigint\",\"v\":\"3\"}",
+        "native": "{\"k\":\"Fraction\",\"v\":3.5}"
       }
     },
     {
@@ -4089,61 +3929,11 @@
       }
     },
     {
-      "key": "eval|bigint|e#2: exp(2)",
-      "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
-      "sample": {
-        "mathjs": "{\"k\":\"number\",\"v\":7.389056099}",
-        "native": "{\"k\":\"BigNumber\",\"v\":7.389056099}"
-      }
-    },
-    {
-      "key": "eval|bigint|equal#3: b = 6-2.8",
-      "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
-      "sample": {
-        "mathjs": "{\"k\":\"number\",\"v\":3.2}",
-        "native": "{\"k\":\"Fraction\",\"v\":3.2}"
-      }
-    },
-    {
       "key": "eval|bigint|expm#0: expm([[0,2],[0,0]])",
       "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Cannot mix BigInt and other types, use explicit conversions",
         "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":2}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":1}]}]}"
-      }
-    },
-    {
-      "key": "eval|bigint|expm1#0: expm1(2)",
-      "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
-      "sample": {
-        "mathjs": "{\"k\":\"number\",\"v\":6.389056099}",
-        "native": "{\"k\":\"BigNumber\",\"v\":6.389056099}"
-      }
-    },
-    {
-      "key": "eval|bigint|expm1#1: pow(e, 2) - 1",
-      "cls": "ok->native-missing",
-      "verdict": "gap",
-      "note": "number: \"bigint\": a non-integer number (pi, e) mixed with a bigint is converted to Fraction/BigNumber and throws \"Cannot implicitly convert\"; mathjs converts to number (numberFallback \"number\")",
-      "sample": {
-        "mathjs": "{\"k\":\"number\",\"v\":6.389056099}",
-        "native": "TypeError: Cannot implicitly convert a number to a Fraction when there will be a loss of precision (value: 7.3890560989306495). Use funct..."
-      }
-    },
-    {
-      "key": "eval|bigint|expm1#2: log(expm1(2) + 1)",
-      "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
-      "sample": {
-        "mathjs": "{\"k\":\"number\",\"v\":2}",
-        "native": "{\"k\":\"BigNumber\",\"v\":2}"
       }
     },
     {
@@ -4202,6 +3992,16 @@
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function multiplyScalar (expected: bigint or string or boolean or number or Unit or BigNumber o...",
         "native": "{\"k\":\"Object\",\"v\":[[\"h\",{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Complex\",\"v\":[0.5,0]},{\"k\":\"Complex\",\"v\":[0.4999989542,0.002045318412]},{\"k\":\"Complex\",\"v\":[0.499995816..."
+      }
+    },
+    {
+      "key": "eval|bigint|gamma#2: gamma(1/2)",
+      "cls": "ok->value-differs",
+      "verdict": "native-better",
+      "note": "number: \"bigint\": the quotient of two bigint literals is the exact Fraction natively (#1872: 2/3, 7/2, 1/4), the truncated bigint in mathjs (0n, 3n, 0n); every value computed from it (a * 3, 4/2 + 3 as a Fraction, sqrt(1/2), gamma(1/2) = sqrt(pi), lgamma(1/2)) follows",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":\"Infinity\"}",
+        "native": "{\"k\":\"number\",\"v\":1.772453851}"
       }
     },
     {
@@ -4264,12 +4064,12 @@
     },
     {
       "key": "eval|bigint|hypot#3: hypot([3, 4, 5])",
-      "cls": "ok->native-missing",
-      "verdict": "gap",
-      "note": "hypot of a bigint collection is refused (\"expects number or BigNumber values\")",
+      "cls": "ok->value-differs",
+      "verdict": "native-better",
+      "note": "hypot([3, 4, 5]) = sqrt(9 + 16 + 25) = sqrt(50) = 7.0710678118654752...; native gives that (a BigNumber, as hypot(3n, 4n, 5n)), mathjs gives 5 under number: \"bigint\"",
       "sample": {
         "mathjs": "{\"k\":\"number\",\"v\":5}",
-        "native": "TypeError: hypot: expects number or BigNumber values"
+        "native": "{\"k\":\"BigNumber\",\"v\":7.071067812}"
       }
     },
     {
@@ -4327,11 +4127,21 @@
       }
     },
     {
+      "key": "eval|bigint|inv#2: 1 / 4",
+      "cls": "ok->value-differs",
+      "verdict": "native-better",
+      "note": "number: \"bigint\": the quotient of two bigint literals is the exact Fraction natively (#1872: 2/3, 7/2, 1/4), the truncated bigint in mathjs (0n, 3n, 0n); every value computed from it (a * 3, 4/2 + 3 as a Fraction, sqrt(1/2), gamma(1/2) = sqrt(pi), lgamma(1/2)) follows",
+      "sample": {
+        "mathjs": "{\"k\":\"bigint\",\"v\":\"0\"}",
+        "native": "{\"k\":\"Fraction\",\"v\":0.25}"
+      }
+    },
+    {
       "key": "eval|bigint|isNaN#1: isNaN(0 / 0)",
       "cls": "ok->both-throw",
       "sample": {
         "mathjs": "RangeError: Division by zero",
-        "native": "RangeError: Division by zero"
+        "native": "Error: Division by zero"
       }
     },
     {
@@ -4340,26 +4150,6 @@
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function multiplyScalar (expected: bigint or string or boolean or number or Unit or BigNumber o...",
         "native": "{\"k\":\"boolean\",\"v\":false}"
-      }
-    },
-    {
-      "key": "eval|bigint|larger#3: b = 6-2.8",
-      "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
-      "sample": {
-        "mathjs": "{\"k\":\"number\",\"v\":3.2}",
-        "native": "{\"k\":\"Fraction\",\"v\":3.2}"
-      }
-    },
-    {
-      "key": "eval|bigint|largerEq#3: b = 6-2.8",
-      "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
-      "sample": {
-        "mathjs": "{\"k\":\"number\",\"v\":3.2}",
-        "native": "{\"k\":\"Fraction\",\"v\":3.2}"
       }
     },
     {
@@ -4393,17 +4183,17 @@
       }
     },
     {
-      "key": "eval|bigint|log#4: log(10000, 10)",
-      "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
+      "key": "eval|bigint|lgamma#1: lgamma(1/2)",
+      "cls": "ok->value-differs",
+      "verdict": "native-better",
+      "note": "number: \"bigint\": the quotient of two bigint literals is the exact Fraction natively (#1872: 2/3, 7/2, 1/4), the truncated bigint in mathjs (0n, 3n, 0n); every value computed from it (a * 3, 4/2 + 3 as a Fraction, sqrt(1/2), gamma(1/2) = sqrt(pi), lgamma(1/2)) follows",
       "sample": {
-        "mathjs": "{\"k\":\"number\",\"v\":4}",
-        "native": "{\"k\":\"BigNumber\",\"v\":4}"
+        "mathjs": "{\"k\":\"number\",\"v\":\"Infinity\"}",
+        "native": "{\"k\":\"number\",\"v\":0.5723649429}"
       }
     },
     {
-      "key": "eval|bigint|log#5: log(10000) / log(10)",
+      "key": "eval|bigint|log#4: log(10000, 10)",
       "cls": "ok->kind-differs",
       "verdict": "needs-review",
       "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
@@ -4433,67 +4223,7 @@
       }
     },
     {
-      "key": "eval|bigint|log10#1: log10(10000)",
-      "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
-      "sample": {
-        "mathjs": "{\"k\":\"number\",\"v\":4}",
-        "native": "{\"k\":\"BigNumber\",\"v\":4}"
-      }
-    },
-    {
-      "key": "eval|bigint|log10#3: log(10000) / log(10)",
-      "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
-      "sample": {
-        "mathjs": "{\"k\":\"number\",\"v\":4}",
-        "native": "{\"k\":\"BigNumber\",\"v\":4}"
-      }
-    },
-    {
       "key": "eval|bigint|log10#4: log(10000, 10)",
-      "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
-      "sample": {
-        "mathjs": "{\"k\":\"number\",\"v\":4}",
-        "native": "{\"k\":\"BigNumber\",\"v\":4}"
-      }
-    },
-    {
-      "key": "eval|bigint|log1p#3: log1p(9999, 10)",
-      "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
-      "sample": {
-        "mathjs": "{\"k\":\"number\",\"v\":4}",
-        "native": "{\"k\":\"BigNumber\",\"v\":4}"
-      }
-    },
-    {
-      "key": "eval|bigint|log1p#4: log1p(9999) / log(10)",
-      "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
-      "sample": {
-        "mathjs": "{\"k\":\"number\",\"v\":4}",
-        "native": "{\"k\":\"BigNumber\",\"v\":4}"
-      }
-    },
-    {
-      "key": "eval|bigint|log2#1: log2(16)",
-      "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
-      "sample": {
-        "mathjs": "{\"k\":\"number\",\"v\":4}",
-        "native": "{\"k\":\"BigNumber\",\"v\":4}"
-      }
-    },
-    {
-      "key": "eval|bigint|log2#2: log2(16) / log2(2)",
       "cls": "ok->kind-differs",
       "verdict": "needs-review",
       "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
@@ -4749,16 +4479,6 @@
       }
     },
     {
-      "key": "eval|bigint|pi#1: sin(pi/2)",
-      "cls": "ok->native-missing",
-      "verdict": "gap",
-      "note": "number: \"bigint\": a non-integer number (pi, e) mixed with a bigint is converted to Fraction/BigNumber and throws \"Cannot implicitly convert\"; mathjs converts to number (numberFallback \"number\")",
-      "sample": {
-        "mathjs": "{\"k\":\"number\",\"v\":1}",
-        "native": "TypeError: Cannot implicitly convert a number to a Fraction when there will be a loss of precision (value: 3.141592653589793). Use functi..."
-      }
-    },
-    {
       "key": "eval|bigint|pickRandom#3: pickRandom([1, 3, 1, 6], [2, 3, 2, 1])",
       "cls": "ok->both-throw",
       "sample": {
@@ -4848,10 +4568,10 @@
     },
     {
       "key": "eval|bigint|quantileSeq#1: quantileSeq([3, -1, 5, 7], [1/3, 2/3])",
-      "cls": "ok->both-throw",
+      "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: prob.times is not a function",
-        "native": "TypeError: Cannot mix BigInt and other types, use explicit conversions"
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"bigint\",\"v\":\"3\"},{\"k\":\"bigint\",\"v\":\"5\"}]}"
       }
     },
     {
@@ -5009,16 +4729,6 @@
       }
     },
     {
-      "key": "eval|bigint|rotate#0: rotate([1, 0], pi / 2)",
-      "cls": "ok->native-missing",
-      "verdict": "gap",
-      "note": "number: \"bigint\": a non-integer number (pi, e) mixed with a bigint is converted to Fraction/BigNumber and throws \"Cannot implicitly convert\"; mathjs converts to number (numberFallback \"number\")",
-      "sample": {
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":6.123233996e-17},{\"k\":\"number\",\"v\":1}]}",
-        "native": "TypeError: Cannot implicitly convert a number to a Fraction when there will be a loss of precision (value: 3.141592653589793). Use functi..."
-      }
-    },
-    {
       "key": "eval|bigint|rotate#2: rotate([1, 0, 0], unit(\"90deg\"), [0, 0, 1])",
       "cls": "ok->both-throw",
       "sample": {
@@ -5032,16 +4742,6 @@
       "sample": {
         "mathjs": "TypeError: Cannot mix BigInt and other types, use explicit conversions",
         "native": "TypeError: Cannot mix BigInt and other types, use explicit conversions"
-      }
-    },
-    {
-      "key": "eval|bigint|rotationMatrix#0: rotationMatrix(pi / 2)",
-      "cls": "ok->native-missing",
-      "verdict": "gap",
-      "note": "number: \"bigint\": a non-integer number (pi, e) mixed with a bigint is converted to Fraction/BigNumber and throws \"Cannot implicitly convert\"; mathjs converts to number (numberFallback \"number\")",
-      "sample": {
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":6.123233996e-17},{\"k\":\"number\",\"v\":-1}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\"...",
-        "native": "TypeError: Cannot implicitly convert a number to a Fraction when there will be a loss of precision (value: 3.141592653589793). Use functi..."
       }
     },
     {
@@ -5109,26 +4809,6 @@
       }
     },
     {
-      "key": "eval|bigint|sec#0: sec(2)",
-      "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
-      "sample": {
-        "mathjs": "{\"k\":\"number\",\"v\":-2.402997962}",
-        "native": "{\"k\":\"BigNumber\",\"v\":-2.402997962}"
-      }
-    },
-    {
-      "key": "eval|bigint|sec#1: 1 / cos(2)",
-      "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
-      "sample": {
-        "mathjs": "{\"k\":\"number\",\"v\":-2.402997962}",
-        "native": "{\"k\":\"BigNumber\",\"v\":-2.402997962}"
-      }
-    },
-    {
       "key": "eval|bigint|sech#0: sech(2)",
       "cls": "ok->kind-differs",
       "verdict": "needs-review",
@@ -5136,76 +4816,6 @@
       "sample": {
         "mathjs": "{\"k\":\"number\",\"v\":0.2658022288}",
         "native": "{\"k\":\"BigNumber\",\"v\":0.2658022288}"
-      }
-    },
-    {
-      "key": "eval|bigint|sech#1: 1 / cosh(2)",
-      "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
-      "sample": {
-        "mathjs": "{\"k\":\"number\",\"v\":0.2658022288}",
-        "native": "{\"k\":\"BigNumber\",\"v\":0.2658022288}"
-      }
-    },
-    {
-      "key": "eval|bigint|setDifference#0: setDifference([1, 2, 3, 4], [3, 4, 5, 6])",
-      "cls": "ok->native-missing",
-      "verdict": "native-wrong",
-      "note": "set functions of bigint elements throw \"Do not know how to serialize a BigInt\" (JSON.stringify used as a set key); the sets of [1n, 2n, 3n, 4n] and [3n, 4n, 5n, 6n] are well defined",
-      "sample": {
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"bigint\",\"v\":\"1\"},{\"k\":\"bigint\",\"v\":\"2\"}]}",
-        "native": "TypeError: Do not know how to serialize a BigInt"
-      }
-    },
-    {
-      "key": "eval|bigint|setDifference#1: setDifference([[1, 2], [3, 4]], [[3, 4], [5, 6]])",
-      "cls": "ok->native-missing",
-      "verdict": "native-wrong",
-      "note": "set functions of bigint elements throw \"Do not know how to serialize a BigInt\" (JSON.stringify used as a set key); the sets of [1n, 2n, 3n, 4n] and [3n, 4n, 5n, 6n] are well defined",
-      "sample": {
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"bigint\",\"v\":\"1\"},{\"k\":\"bigint\",\"v\":\"2\"}]}",
-        "native": "TypeError: Do not know how to serialize a BigInt"
-      }
-    },
-    {
-      "key": "eval|bigint|setIntersect#0: setIntersect([1, 2, 3, 4], [3, 4, 5, 6])",
-      "cls": "ok->native-missing",
-      "verdict": "native-wrong",
-      "note": "set functions of bigint elements throw \"Do not know how to serialize a BigInt\" (JSON.stringify used as a set key); the sets of [1n, 2n, 3n, 4n] and [3n, 4n, 5n, 6n] are well defined",
-      "sample": {
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"bigint\",\"v\":\"3\"},{\"k\":\"bigint\",\"v\":\"4\"}]}",
-        "native": "TypeError: Do not know how to serialize a BigInt"
-      }
-    },
-    {
-      "key": "eval|bigint|setIntersect#1: setIntersect([[1, 2], [3, 4]], [[3, 4], [5, 6]])",
-      "cls": "ok->native-missing",
-      "verdict": "native-wrong",
-      "note": "set functions of bigint elements throw \"Do not know how to serialize a BigInt\" (JSON.stringify used as a set key); the sets of [1n, 2n, 3n, 4n] and [3n, 4n, 5n, 6n] are well defined",
-      "sample": {
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"bigint\",\"v\":\"3\"},{\"k\":\"bigint\",\"v\":\"4\"}]}",
-        "native": "TypeError: Do not know how to serialize a BigInt"
-      }
-    },
-    {
-      "key": "eval|bigint|setIsSubset#0: setIsSubset([1, 2], [3, 4, 5, 6])",
-      "cls": "ok->native-missing",
-      "verdict": "native-wrong",
-      "note": "set functions of bigint elements throw \"Do not know how to serialize a BigInt\" (JSON.stringify used as a set key); the sets of [1n, 2n, 3n, 4n] and [3n, 4n, 5n, 6n] are well defined",
-      "sample": {
-        "mathjs": "{\"k\":\"boolean\",\"v\":false}",
-        "native": "TypeError: Do not know how to serialize a BigInt"
-      }
-    },
-    {
-      "key": "eval|bigint|setIsSubset#1: setIsSubset([3, 4], [3, 4, 5, 6])",
-      "cls": "ok->native-missing",
-      "verdict": "native-wrong",
-      "note": "set functions of bigint elements throw \"Do not know how to serialize a BigInt\" (JSON.stringify used as a set key); the sets of [1n, 2n, 3n, 4n] and [3n, 4n, 5n, 6n] are well defined",
-      "sample": {
-        "mathjs": "{\"k\":\"boolean\",\"v\":true}",
-        "native": "TypeError: Do not know how to serialize a BigInt"
       }
     },
     {
@@ -5229,66 +4839,6 @@
       }
     },
     {
-      "key": "eval|bigint|setSymDifference#0: setSymDifference([1, 2, 3, 4], [3, 4, 5, 6])",
-      "cls": "ok->native-missing",
-      "verdict": "native-wrong",
-      "note": "set functions of bigint elements throw \"Do not know how to serialize a BigInt\" (JSON.stringify used as a set key); the sets of [1n, 2n, 3n, 4n] and [3n, 4n, 5n, 6n] are well defined",
-      "sample": {
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"bigint\",\"v\":\"1\"},{\"k\":\"bigint\",\"v\":\"2\"},{\"k\":\"bigint\",\"v\":\"5\"},{\"k\":\"bigint\",\"v\":\"6\"}]}",
-        "native": "TypeError: Do not know how to serialize a BigInt"
-      }
-    },
-    {
-      "key": "eval|bigint|setSymDifference#1: setSymDifference([[1, 2], [3, 4]], [[3, 4], [5, 6]])",
-      "cls": "ok->native-missing",
-      "verdict": "native-wrong",
-      "note": "set functions of bigint elements throw \"Do not know how to serialize a BigInt\" (JSON.stringify used as a set key); the sets of [1n, 2n, 3n, 4n] and [3n, 4n, 5n, 6n] are well defined",
-      "sample": {
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"bigint\",\"v\":\"1\"},{\"k\":\"bigint\",\"v\":\"2\"},{\"k\":\"bigint\",\"v\":\"5\"},{\"k\":\"bigint\",\"v\":\"6\"}]}",
-        "native": "TypeError: Do not know how to serialize a BigInt"
-      }
-    },
-    {
-      "key": "eval|bigint|setUnion#0: setUnion([1, 2, 3, 4], [3, 4, 5, 6])",
-      "cls": "value-differs->native-missing",
-      "verdict": "native-wrong",
-      "note": "set functions of bigint elements throw \"Do not know how to serialize a BigInt\" (JSON.stringify used as a set key); the sets of [1n, 2n, 3n, 4n] and [3n, 4n, 5n, 6n] are well defined",
-      "sample": {
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"bigint\",\"v\":\"1\"},{\"k\":\"bigint\",\"v\":\"2\"},{\"k\":\"bigint\",\"v\":\"5\"},{\"k\":\"bigint\",\"v\":\"6\"},{\"k\":\"bigint\",\"v\":\"3\"},{\"k\":\"bigint\",\"v\":...",
-        "native": "TypeError: Do not know how to serialize a BigInt"
-      }
-    },
-    {
-      "key": "eval|bigint|setUnion#1: setUnion([[1, 2], [3, 4]], [[3, 4], [5, 6]])",
-      "cls": "value-differs->native-missing",
-      "verdict": "native-wrong",
-      "note": "set functions of bigint elements throw \"Do not know how to serialize a BigInt\" (JSON.stringify used as a set key); the sets of [1n, 2n, 3n, 4n] and [3n, 4n, 5n, 6n] are well defined",
-      "sample": {
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"bigint\",\"v\":\"1\"},{\"k\":\"bigint\",\"v\":\"2\"},{\"k\":\"bigint\",\"v\":\"5\"},{\"k\":\"bigint\",\"v\":\"6\"},{\"k\":\"bigint\",\"v\":\"3\"},{\"k\":\"bigint\",\"v\":...",
-        "native": "TypeError: Do not know how to serialize a BigInt"
-      }
-    },
-    {
-      "key": "eval|bigint|sin#0: sin(2)",
-      "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "sin/cos/tan/sec/csc/cot of an angle Unit whose value is a BigNumber (number: \"BigNumber\") or bigint throw \"Unexpected type of angle unit value\" (functions/src/typed/trigonometry.ts angle-unit path)",
-      "sample": {
-        "mathjs": "{\"k\":\"number\",\"v\":0.9092974268}",
-        "native": "{\"k\":\"BigNumber\",\"v\":0.9092974268}"
-      }
-    },
-    {
-      "key": "eval|bigint|sin#1: sin(pi / 4) ^ 2",
-      "cls": "ok->native-missing",
-      "verdict": "gap",
-      "note": "sin/cos/tan/sec/csc/cot of an angle Unit whose value is a BigNumber (number: \"BigNumber\") or bigint throw \"Unexpected type of angle unit value\" (functions/src/typed/trigonometry.ts angle-unit path)",
-      "sample": {
-        "mathjs": "{\"k\":\"number\",\"v\":0.5}",
-        "native": "TypeError: Cannot implicitly convert a number to a Fraction when there will be a loss of precision (value: 3.141592653589793). Use functi..."
-      }
-    },
-    {
       "key": "eval|bigint|sin#2: sin(90 deg)",
       "cls": "ok->native-missing",
       "verdict": "gap",
@@ -5306,26 +4856,6 @@
       "sample": {
         "mathjs": "{\"k\":\"number\",\"v\":0.5}",
         "native": "TypeError: Unexpected type of angle unit value in function sin (expected: number or Complex)"
-      }
-    },
-    {
-      "key": "eval|bigint|smaller#3: b = 6-2.8",
-      "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
-      "sample": {
-        "mathjs": "{\"k\":\"number\",\"v\":3.2}",
-        "native": "{\"k\":\"Fraction\",\"v\":3.2}"
-      }
-    },
-    {
-      "key": "eval|bigint|smallerEq#3: b = 6-2.8",
-      "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
-      "sample": {
-        "mathjs": "{\"k\":\"number\",\"v\":3.2}",
-        "native": "{\"k\":\"Fraction\",\"v\":3.2}"
       }
     },
     {
@@ -5465,23 +4995,13 @@
       }
     },
     {
-      "key": "eval|bigint|subtract#0: a = 5.3 - 2",
-      "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
+      "key": "eval|bigint|subtract#2: 2/3 - 1/6",
+      "cls": "ok->value-differs",
+      "verdict": "native-better",
+      "note": "number: \"bigint\": the quotient of two bigint literals is the exact Fraction natively (#1872: 2/3, 7/2, 1/4), the truncated bigint in mathjs (0n, 3n, 0n); every value computed from it (a * 3, 4/2 + 3 as a Fraction, sqrt(1/2), gamma(1/2) = sqrt(pi), lgamma(1/2)) follows",
       "sample": {
-        "mathjs": "{\"k\":\"number\",\"v\":3.3}",
-        "native": "{\"k\":\"Fraction\",\"v\":3.3}"
-      }
-    },
-    {
-      "key": "eval|bigint|subtract#1: a + 2",
-      "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
-      "sample": {
-        "mathjs": "{\"k\":\"number\",\"v\":5.3}",
-        "native": "{\"k\":\"Fraction\",\"v\":5.3}"
+        "mathjs": "{\"k\":\"bigint\",\"v\":\"0\"}",
+        "native": "{\"k\":\"Fraction\",\"v\":0.5}"
       }
     },
     {
@@ -5512,16 +5032,6 @@
       "sample": {
         "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":-0.25},{\"k\":\"number\",\"v\":0.25}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1.5},{\"k\":\"number\",\"v\":-1.25...",
         "native": "TypeError: schur: only real (number) matrices are supported"
-      }
-    },
-    {
-      "key": "eval|bigint|tan#2: tan(pi / 4)",
-      "cls": "ok->native-missing",
-      "verdict": "gap",
-      "note": "sin/cos/tan/sec/csc/cot of an angle Unit whose value is a BigNumber (number: \"BigNumber\") or bigint throw \"Unexpected type of angle unit value\" (functions/src/typed/trigonometry.ts angle-unit path)",
-      "sample": {
-        "mathjs": "{\"k\":\"number\",\"v\":1}",
-        "native": "TypeError: Cannot implicitly convert a number to a Fraction when there will be a loss of precision (value: 3.141592653589793). Use functi..."
       }
     },
     {
@@ -5633,16 +5143,6 @@
       }
     },
     {
-      "key": "eval|bigint|unequal#3: b = 6-2.8",
-      "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
-      "sample": {
-        "mathjs": "{\"k\":\"number\",\"v\":3.2}",
-        "native": "{\"k\":\"Fraction\",\"v\":3.2}"
-      }
-    },
-    {
       "key": "eval|bigint|unit#1: 3 inch",
       "cls": "ok->kind-differs",
       "verdict": "needs-review",
@@ -5685,28 +5185,28 @@
     {
       "key": "eval|bigint|zpk2tf#0: zpk2tf([1, 2], [-1, -2], 1)",
       "cls": "ok->value-differs",
-      "verdict": "native-wrong",
-      "note": "zpk2tf([1, 2], [-1, -2]) under number: \"bigint\" / \"Fraction\": native coefficients contain NaN or differ; (x-1)(x-2) / ((x+1)(x+2)) has coefficients [1, -3, 2] / [1, 3, 2] exactly",
+      "verdict": "native-better",
+      "note": "zpk2tf([1, 2], [-1, -2]): (x-1)(x-2) / ((x+1)(x+2)) has the coefficients [1, -3, 2] / [1, 3, 2] exactly. Native expands bigint, Fraction and BigNumber roots in their own type and gives exactly that (#1878); mathjs gives Infinity coefficients under bigint and Fraction, refuses a non-number gain, and turns BigNumber roots into Complex numbers. Complex roots take the Complex route on both sides",
       "sample": {
         "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[1,0]},{\"k\":\"Complex\",\"v\":[\"Infinity\",\"Infinity\"]},{\"k\":\"Complex\",\"v\":[\"Infinity\",\"Infinity\"]}]},{\"k\":...",
-        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[1,0]},{\"k\":\"Complex\",\"v\":[\"NaN\",\"NaN\"]},{\"k\":\"Complex\",\"v\":[\"NaN\",\"NaN\"]}]},{\"k\":\"Array\",\"v\":[{\"k\":\"C..."
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"bigint\",\"v\":\"1\"},{\"k\":\"bigint\",\"v\":\"-3\"},{\"k\":\"bigint\",\"v\":\"2\"}]},{\"k\":\"Array\",\"v\":[{\"k\":\"bigint\",\"v\":\"1\"},{\"k\":\"bi..."
       }
     },
     {
       "key": "eval|bigint|zpk2tf#1: zpk2tf([1, 2], [-1, -2])",
       "cls": "ok->value-differs",
-      "verdict": "native-wrong",
-      "note": "zpk2tf([1, 2], [-1, -2]) under number: \"bigint\" / \"Fraction\": native coefficients contain NaN or differ; (x-1)(x-2) / ((x+1)(x+2)) has coefficients [1, -3, 2] / [1, 3, 2] exactly",
+      "verdict": "native-better",
+      "note": "zpk2tf([1, 2], [-1, -2]): (x-1)(x-2) / ((x+1)(x+2)) has the coefficients [1, -3, 2] / [1, 3, 2] exactly. Native expands bigint, Fraction and BigNumber roots in their own type and gives exactly that (#1878); mathjs gives Infinity coefficients under bigint and Fraction, refuses a non-number gain, and turns BigNumber roots into Complex numbers. Complex roots take the Complex route on both sides",
       "sample": {
         "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[1,0]},{\"k\":\"Complex\",\"v\":[\"Infinity\",\"Infinity\"]},{\"k\":\"Complex\",\"v\":[\"Infinity\",\"Infinity\"]}]},{\"k\":...",
-        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[1,0]},{\"k\":\"Complex\",\"v\":[\"NaN\",\"NaN\"]},{\"k\":\"Complex\",\"v\":[\"NaN\",\"NaN\"]}]},{\"k\":\"Array\",\"v\":[{\"k\":\"C..."
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"bigint\",\"v\":\"1\"},{\"k\":\"bigint\",\"v\":\"-3\"},{\"k\":\"bigint\",\"v\":\"2\"}]},{\"k\":\"Array\",\"v\":[{\"k\":\"bigint\",\"v\":\"1\"},{\"k\":\"bi..."
       }
     },
     {
       "key": "eval|bigint|zpk2tf#2: zpk2tf([1 - 3i, 2 + 2i], [-1, -2])",
       "cls": "ok->mathjs-throws-native-returns",
-      "verdict": "native-wrong",
-      "note": "zpk2tf([1, 2], [-1, -2]) under number: \"bigint\" / \"Fraction\": native coefficients contain NaN or differ; (x-1)(x-2) / ((x+1)(x+2)) has coefficients [1, -3, 2] / [1, 3, 2] exactly",
+      "verdict": "native-better",
+      "note": "zpk2tf([1, 2], [-1, -2]): (x-1)(x-2) / ((x+1)(x+2)) has the coefficients [1, -3, 2] / [1, 3, 2] exactly. Native expands bigint, Fraction and BigNumber roots in their own type and gives exactly that (#1878); mathjs gives Infinity coefficients under bigint and Fraction, refuses a non-number gain, and turns BigNumber roots into Complex numbers. Complex roots take the Complex route on both sides",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function multiplyScalar (expected: bigint or string or boolean or number or Unit or BigNumber o...",
         "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[1,0]},{\"k\":\"Complex\",\"v\":[-3,1]},{\"k\":\"Complex\",\"v\":[8,-4]}]},{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[1..."
@@ -5730,16 +5230,6 @@
       "sample": {
         "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Complex\",\"v\":[1.732050808,1]},{\"k\":\"Complex\",\"v\":[-1.732050808,1]},{\"k\":\"Complex\",\"v\":[1.224646799e-16,-2]}]}",
         "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[1.732050808,1]},{\"k\":\"Complex\",\"v\":[-1.732050808,1]},{\"k\":\"Complex\",\"v\":[1.224646799e-16,-2]}]}"
-      }
-    },
-    {
-      "key": "eval|default|compareText#7: compareText(\"B\", [\"A\", \"B\", \"C\"])",
-      "cls": "value-differs",
-      "verdict": "native-wrong",
-      "note": "compareText / equalText of a string and a collection are element-wise in mathjs ([1, 0, -1], [false, true, false]); native compares with the joined string \"A,B,C\" and returns one scalar",
-      "sample": {
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":-1}]}",
-        "native": "{\"k\":\"number\",\"v\":-1}"
       }
     },
     {
@@ -5825,16 +5315,6 @@
       "sample": {
         "mathjs": "{\"k\":\"Object\",\"v\":[[\"values\",{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":2.022866262e-10},{\"k\":\"number\",\"v\":-1.11684397},{\"k\":\"number\",\"v\":16.11684397}]}]]}",
         "native": "{\"k\":\"Object\",\"v\":[[\"values\",{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":-8.046297179e-16},{\"k\":\"number\",\"v\":-1.11684397},{\"k\":\"number\",\"v\":16.11684397}]}]]}"
-      }
-    },
-    {
-      "key": "eval|default|equalText#4: equalText(\"B\", [\"A\", \"B\", \"C\"])",
-      "cls": "value-differs",
-      "verdict": "native-wrong",
-      "note": "compareText / equalText of a string and a collection are element-wise in mathjs ([1, 0, -1], [false, true, false]); native compares with the joined string \"A,B,C\" and returns one scalar",
-      "sample": {
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"boolean\",\"v\":false},{\"k\":\"boolean\",\"v\":true},{\"k\":\"boolean\",\"v\":false}]}",
-        "native": "{\"k\":\"boolean\",\"v\":false}"
       }
     },
     {
@@ -6049,7 +5529,7 @@
       "note": "expression matrix literals are Arrays natively under the default matrix: \"Matrix\" (pass-2 package \"expression features\")",
       "sample": {
         "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":1}]}",
-        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":6}]}"
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":6},{\"k\":\"number\",\"v\":1}]}"
       }
     },
     {
@@ -6058,8 +5538,8 @@
       "verdict": "other-package",
       "note": "expression matrix literals are Arrays natively under the default matrix: \"Matrix\" (pass-2 package \"expression features\")",
       "sample": {
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":1}]}",
-        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":1}]}"
+        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":3}]}",
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":3}]}"
       }
     },
     {
@@ -6068,8 +5548,8 @@
       "verdict": "other-package",
       "note": "expression matrix literals are Arrays natively under the default matrix: \"Matrix\" (pass-2 package \"expression features\")",
       "sample": {
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":6},{\"k\":\"number\",\"v\":1}]}",
-        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":6}]}"
+        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":1}]}",
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":3}]}"
       }
     },
     {
@@ -6278,8 +5758,8 @@
       "verdict": "equivalent",
       "note": "under matrix: \"Array\" the containers agree (the default-config kind difference disappears)",
       "sample": {
-        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":1}]}",
-        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":6}]}"
+        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":6},{\"k\":\"number\",\"v\":1}]}",
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":6}]}"
       }
     },
     {
@@ -6288,8 +5768,8 @@
       "verdict": "equivalent",
       "note": "under matrix: \"Array\" the containers agree (the default-config kind difference disappears)",
       "sample": {
-        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":6},{\"k\":\"number\",\"v\":1}]}",
-        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":6},{\"k\":\"number\",\"v\":1}]}"
+        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":3}]}",
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":1}]}"
       }
     },
     {
@@ -6298,8 +5778,8 @@
       "verdict": "equivalent",
       "note": "under matrix: \"Array\" the containers agree (the default-config kind difference disappears)",
       "sample": {
-        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":1}]}",
-        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":1}]}"
+        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":1}]}",
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":3}]}"
       }
     },
     {

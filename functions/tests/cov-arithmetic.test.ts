@@ -16,6 +16,7 @@ import {
   subtract,
   multiply,
   divide,
+  floorDivide,
   unaryMinus,
   unaryPlus,
   abs,
@@ -76,7 +77,11 @@ describe('arithmetic — bigint scalar signatures', () => {
     expect(add(2n, 3n)).toBe(5n);
     expect(subtract(7n, 3n)).toBe(4n);
     expect(multiply(4n, 5n)).toBe(20n);
-    expect(divide(20n, 4n)).toBe(5n);
+    // #1872: the quotient of two bigints is the exact Fraction for every pair (before: the
+    // truncated bigint 5n); integer division is floorDivide.
+    expect(String(divide(20n, 4n))).toBe('5');
+    expect((divide(20n, 4n) as { isFraction?: boolean }).isFraction).toBe(true);
+    expect(floorDivide(20n, 4n)).toBe(5n);
     expect(unaryMinus(5n)).toBe(-5n);
     expect(unaryPlus(5n)).toBe(5n);
     expect(abs(-7n)).toBe(7n);

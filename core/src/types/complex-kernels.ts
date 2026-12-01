@@ -686,23 +686,28 @@ let hwNewY = 0;
  * part is `log1p(A − 1 + √((A − 1)(A + 1)))` with `A − 1 = f(x, 1 + y) + f(x, 1 − y)`; near the
  * cuts (B ≈ 1) the imaginary part is `atan2(y, √((A + y)(A − y)))` with
  * `A − y = f(x, y + 1) + f(x, y − 1)`. The remaining branches avoid underflow.
+ *
+ * `ym1` is `y − 1`, the distance of `y` from the branch point, and is the only form in which the
+ * algorithm reads it. For an exact input it is `y − 1` itself (exact by Sterbenz's lemma where it
+ * matters); the reciprocal composites (`asec`, `acsc`, `asech`, `acsch`) pass the value computed
+ * from z instead of from the rounded 1/z (see `reciprocalUnitGap`).
  */
-function doHardWork(x: number, y: number): void {
+function doHardWork(x: number, y: number, ym1: number): void {
   const R = hypot(x, y + 1);
-  const S = hypot(x, y - 1);
+  const S = hypot(x, ym1);
   let A = (R + S) / 2;
   if (A < 1) A = 1;
 
   if (A < A_CROSSOVER) {
-    if (y === 1 && x < (DBL_EPSILON * DBL_EPSILON) / 128) {
+    if (ym1 === 0 && x < (DBL_EPSILON * DBL_EPSILON) / 128) {
       hwRx = Math.sqrt(x);
-    } else if (x >= DBL_EPSILON * Math.abs(y - 1)) {
-      const Am1 = hullF(x, 1 + y, R) + hullF(x, 1 - y, S);
+    } else if (x >= DBL_EPSILON * Math.abs(ym1)) {
+      const Am1 = hullF(x, 1 + y, R) + hullF(x, -ym1, S);
       hwRx = Math.log1p(Am1 + Math.sqrt(Am1 * (A + 1)));
-    } else if (y < 1) {
-      hwRx = x / Math.sqrt((1 - y) * (1 + y));
+    } else if (ym1 < 0) {
+      hwRx = x / Math.sqrt(-ym1 * (1 + y));
     } else {
-      hwRx = Math.log1p(y - 1 + Math.sqrt((y - 1) * (y + 1)));
+      hwRx = Math.log1p(ym1 + Math.sqrt(ym1 * (y + 1)));
     }
   } else {
     hwRx = Math.log(A + Math.sqrt(A * A - 1));
@@ -722,16 +727,16 @@ function doHardWork(x: number, y: number): void {
 
   if (hwB > B_CROSSOVER) {
     hwBUsable = false;
-    if (y === 1 && x < DBL_EPSILON / 128) {
+    if (ym1 === 0 && x < DBL_EPSILON / 128) {
       hwSqrtA2my2 = Math.sqrt(x) * Math.sqrt((A + y) / 2);
-    } else if (x >= DBL_EPSILON * Math.abs(y - 1)) {
-      const Amy = hullF(x, y + 1, R) + hullF(x, y - 1, S);
+    } else if (x >= DBL_EPSILON * Math.abs(ym1)) {
+      const Amy = hullF(x, y + 1, R) + hullF(x, ym1, S);
       hwSqrtA2my2 = Math.sqrt(Amy * (A + y));
-    } else if (y > 1) {
-      hwSqrtA2my2 = (x * (4 / DBL_EPSILON / DBL_EPSILON) * y) / Math.sqrt((y + 1) * (y - 1));
+    } else if (ym1 > 0) {
+      hwSqrtA2my2 = (x * (4 / DBL_EPSILON / DBL_EPSILON) * y) / Math.sqrt((y + 1) * ym1);
       hwNewY = y * (4 / DBL_EPSILON / DBL_EPSILON);
     } else {
-      hwSqrtA2my2 = Math.sqrt((1 - y) * (1 + y));
+      hwSqrtA2my2 = Math.sqrt(-ym1 * (1 + y));
     }
   }
 }
@@ -793,7 +798,7 @@ export function complexAsinhParts(x: number, y: number, out: ComplexOut): void {
     out.im = y;
     return;
   }
-  doHardWork(ax, ay);
+  doHardWork(ax, ay, ay - 1);
   const ry = hwBUsable ? Math.asin(hwB) : Math.atan2(hwNewY, hwSqrtA2my2);
   out.re = copysign(hwRx, x);
   out.im = copysign(ry, y);
@@ -852,7 +857,7 @@ export function complexAcosParts(x: number, y: number, out: ComplexOut): void {
     out.im = -y;
     return;
   }
-  doHardWork(ay, ax);
+  doHardWork(ay, ax, ax - 1);
   const ry = hwRx;
   let rx: number;
   if (hwBUsable) {
@@ -882,6 +887,151 @@ export function complexAcoshParts(x: number, y: number, out: ComplexOut): void {
     out.re = Math.abs(ry);
     out.im = copysign(rx, y);
   }
+}
+
+// =============================================================================
+// The reciprocal composites asec, acsc, asech, acsch (#1867)
+// =============================================================================
+
+/**
+ * `a − (hp + lp) − (hq + lq)` for `a ≥ 0` and the exact squares `hp + lp`, `hq + lq` (Dekker), by
+ * two error-free two-sums and one compensated sum (Ogita, Rump and Oishi's `Sum2`). The first
+ * difference `a − hp` is exact where it cancels (Sterbenz), so the result is within an ulp of the
+ * exact value plus about ε² of the terms, below an ulp of every gap the callers can meet.
+ */
+function oneMinusSquares(a: number, hp: number, hq: number, lp: number, lq: number): number {
+  const t = a - hp;
+  let z = t - a;
+  const te = a - (t - z) + (-hp - z);
+  const u = t - hq;
+  z = u - t;
+  const ue = t - (u - z) + (-hq - z);
+  return u + (te + ue - lp - lq);
+}
+
+/**
+ * `|p|/(p² + q²) − 1` for z with the parts p and q: the distance of one part of 1/z from the
+ * branch point at 1, `|Re(1/z)| − 1` for p = Re z (q = Im z) and `|Im(1/z)| − 1` for p = Im z.
+ *
+ * `asec z = acos(1/z)` and its relatives are ill-conditioned in this distance near the branch
+ * points z = ±1 (±i for the hyperbolic pair): rounding 1/z first moves `Re(1/z) − 1` by up to an
+ * ulp of 1, which can be the whole of it (`asec(0.9999999999999999 + 1e-20i)` lost 30% of its real
+ * part). Here the distance is formed from the exact parts of z instead: the numerator
+ * `|p| − p² − q²` from Dekker's exact squares and a compensated sum (`oneMinusSquares`), the
+ * denominator as a double-double, so the result is within about 2 ulps of the exact distance
+ * wherever 1/z is in the range of `doHardWork` (|z| between about 2^-52 and 2^28).
+ */
+function reciprocalUnitGap(p: number, q: number, other: number): number {
+  const ap = Math.abs(p);
+  const aq = Math.abs(q);
+  const hp = p * p;
+  const hq = q * q;
+  const lp = ap < SPLIT_MIN ? 0 : productError(ap, ap, hp);
+  const lq = aq < SPLIT_MIN ? 0 : productError(aq, aq, hq);
+  const n = oneMinusSquares(ap, hp, hq, lp, lq);
+  // p² + q² = s + e exactly up to the rounding of e (two-sum of the rounded squares).
+  const s = hp + hq;
+  const z = s - hp;
+  const e = hp - (s - z) + (hq - z) + (lp + lq);
+  const g = n / s;
+  const gap = g - (g * e) / s;
+  // Below 2^-104 of the other part of 1/z the gap changes no bit of the result, and it can be
+  // that small only when it is about q⁴/…, with q² (and the gap) losing bits to underflow; the
+  // algorithm expects either 0 or a gap that is not negligible (#1867).
+  return Math.abs(gap) < DBL_EPSILON * DBL_EPSILON * other ? 0 : gap;
+}
+
+/**
+ * True when 1/z = u + iv is in the range where the kernels of the asin family run `doHardWork`:
+ * finite, no part above 2^52, not both parts below √(6ε)/4.
+ */
+function inHardWorkRange(au: number, av: number): boolean {
+  return (
+    au <= RECIP_EPSILON &&
+    av <= RECIP_EPSILON &&
+    (au >= SQRT_6_EPSILON / 4 || av >= SQRT_6_EPSILON / 4)
+  );
+}
+
+/**
+ * asinh(1/z) into `out` (the inverse hyperbolic cosecant), for finite z ≠ 0 with 1/z finite.
+ *
+ * Hull, Fairgrieve and Tang's algorithm (see `complexAsinhParts`) on w = 1/z, with the one input
+ * it is sensitive to near the branch points w = ±i, `|Im w| − 1`, computed from z
+ * (`reciprocalUnitGap`) instead of from the rounded w. Outside the range of `doHardWork` the
+ * composite is not ill-conditioned there and takes `complexAsinhParts(1/z)`.
+ */
+export function complexAsinhOfReciprocalParts(x: number, y: number, out: ComplexOut): void {
+  complexInverseParts(x, y, out);
+  const u = out.re;
+  const v = out.im;
+  const au = Math.abs(u);
+  const av = Math.abs(v);
+  if (!inHardWorkRange(au, av)) {
+    complexAsinhParts(u, v, out);
+    return;
+  }
+  doHardWork(au, av, reciprocalUnitGap(y, x, au));
+  const ry = hwBUsable ? Math.asin(hwB) : Math.atan2(hwNewY, hwSqrtA2my2);
+  out.re = copysign(hwRx, u);
+  out.im = copysign(ry, v);
+}
+
+/**
+ * asin(1/z) into `out` (the arc cosecant): `swap(asinh(swap(1/z)))` with `|Re(1/z)| − 1` from z,
+ * as in `complexAsinhOfReciprocalParts` (branch points z = ±1).
+ */
+export function complexAsinOfReciprocalParts(x: number, y: number, out: ComplexOut): void {
+  complexInverseParts(x, y, out);
+  const u = out.re;
+  const v = out.im;
+  const au = Math.abs(u);
+  const av = Math.abs(v);
+  if (!inHardWorkRange(au, av)) {
+    complexAsinParts(u, v, out);
+    return;
+  }
+  doHardWork(av, au, reciprocalUnitGap(x, y, av));
+  const ry = hwBUsable ? Math.asin(hwB) : Math.atan2(hwNewY, hwSqrtA2my2);
+  out.re = copysign(ry, u);
+  out.im = copysign(hwRx, v);
+}
+
+/**
+ * acos(1/z) into `out` (the arc secant): `complexAcosParts` on w = 1/z with `|Re w| − 1` from z
+ * (branch points z = ±1; see `complexAsinhOfReciprocalParts`).
+ */
+export function complexAcosOfReciprocalParts(x: number, y: number, out: ComplexOut): void {
+  complexInverseParts(x, y, out);
+  const u = out.re;
+  const v = out.im;
+  const au = Math.abs(u);
+  const av = Math.abs(v);
+  if (!inHardWorkRange(au, av) || (u === 1 && v === 0)) {
+    complexAcosParts(u, v, out);
+    return;
+  }
+  doHardWork(av, au, reciprocalUnitGap(x, y, av));
+  const ry = hwRx;
+  let rx: number;
+  if (hwBUsable) {
+    rx = signbit(u) ? Math.acos(-hwB) : Math.acos(hwB);
+  } else {
+    rx = signbit(u) ? Math.atan2(hwSqrtA2my2, -hwNewY) : Math.atan2(hwSqrtA2my2, hwNewY);
+  }
+  out.re = rx;
+  out.im = signbit(v) ? ry : -ry;
+}
+
+/** acosh(1/z) into `out` (the inverse hyperbolic secant): `±i·acos(1/z)` with Re ≥ 0. */
+export function complexAcoshOfReciprocalParts(x: number, y: number, out: ComplexOut): void {
+  complexAcosOfReciprocalParts(x, y, out);
+  const rx = out.re;
+  const ry = out.im;
+  // The sign of Im(1/z), whose zero has the opposite sign of y (1/(x ± 0i) = 1/x ∓ 0i).
+  const imNegative = !signbit(y);
+  out.re = Math.abs(ry);
+  out.im = imNegative ? -Math.abs(rx) : Math.abs(rx);
 }
 
 // =============================================================================
@@ -974,6 +1124,47 @@ export function complexAtanParts(x: number, y: number, out: ComplexOut): void {
   const re = out.re;
   out.re = out.im;
   out.im = re;
+}
+
+/**
+ * acoth z = atanh(1/z) into `out`, for finite z ≠ 0, without forming 1/z (#1867).
+ *
+ * Kahan's formulas for atanh (see `complexAtanhParts`) at w = 1/z simplify exactly: the real part
+ * `¼·ln(|1 + w|²/|1 − w|²) = ¼·ln(|z + 1|²/|z − 1|²)` is the real part of atanh z itself, and in
+ * `Im = ½·atan2(2·Im w, 1 − |w|²)` both arguments carry the positive factor 1/|z|², so
+ * `Im = −½·atan2(2y, x² + y² − 1)`. The real part is taken from `complexAtanhParts(z)`, accurate
+ * at the poles ±1; `x² + y² − 1` is formed from Dekker's exact squares and a compensated sum,
+ * so neither part loses accuracy near the poles, where `atanh` of a rounded 1/z did. The sign of
+ * the imaginary part is that of `Im(1/z)`, the opposite of the sign of y (also of a zero y:
+ * `acoth(x + 0i) = Re − iπ/2` for |x| < 1). Above 2^52, acoth z = 1/z to within an ulp.
+ */
+export function complexAtanhOfReciprocalParts(x: number, y: number, out: ComplexOut): void {
+  const ax = Math.abs(x);
+  const ay = Math.abs(y);
+  if (ax > RECIP_EPSILON || ay > RECIP_EPSILON) {
+    complexInverseParts(x, y, out);
+    return;
+  }
+  const hx = x * x;
+  const hy = y * y;
+  const lx = ax < SPLIT_MIN ? 0 : productError(ax, ax, hx);
+  const ly = ay < SPLIT_MIN ? 0 : productError(ay, ay, hy);
+  const ry = Math.atan2(2 * ay, -oneMinusSquares(1, hx, hy, lx, ly)) / 2;
+  complexAtanhParts(x, y, out);
+  out.im = signbit(y) ? ry : -ry;
+}
+
+/**
+ * acot z = atan(1/z) into `out`, for finite z ≠ 0 (the principal value, C99 `catan` of 1/z):
+ * `atan(1/z) = −swap(acoth(swap z))`, swap(x + iy) = y + ix, because swap(1/z) = −1/swap(z) and
+ * atanh is odd (signed zeros included). Accurate near the branch points ±i through
+ * `complexAtanhOfReciprocalParts`.
+ */
+export function complexAtanOfReciprocalParts(x: number, y: number, out: ComplexOut): void {
+  complexAtanhOfReciprocalParts(y, x, out);
+  const re = out.re;
+  out.re = -out.im;
+  out.im = -re;
 }
 
 // =============================================================================
