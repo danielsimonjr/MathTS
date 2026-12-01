@@ -16,6 +16,8 @@
  * invariants (simplex/SPD membership, moment convergence), while
  * `dirichletPdf` is pinned exactly against `scipy.stats.dirichlet.pdf`.
  */
+import { mathTyped } from '@danielsimonjr/mathts-core';
+import { vectorCoordinates, type ScientificVector } from '../typed/number-matrix.js';
 import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 import { cholesky } from '../typed/matrix-ops.js';
 import { createRng } from '../probability/util/seededRNG.js';
@@ -87,7 +89,17 @@ export function dirichletSample(
  * @example
  * dirichletPdf([0.2, 0.3, 0.5], [2, 3, 4]); // 7.56
  */
-export function dirichletPdf(x: readonly number[], alpha: readonly number[]): number {
+export const dirichletPdf = /* @__PURE__ */ mathTyped('dirichletPdf', {
+  'any, any': dirichletPdfValue,
+}) as typeof dirichletPdfValue;
+
+function dirichletPdfValue(
+  point: readonly number[] | ScientificVector,
+  parameters: readonly number[] | ScientificVector
+): number {
+  const x = 'toArray' in point ? vectorCoordinates('dirichletPdf', point) : point;
+  const alpha =
+    'toArray' in parameters ? vectorCoordinates('dirichletPdf', parameters) : parameters;
   validateAlpha(alpha, 'dirichletPdf');
   if (x.length !== alpha.length) {
     throw new Error(`dirichletPdf: x length ${x.length} must match alpha length ${alpha.length}`);
