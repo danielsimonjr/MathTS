@@ -17,7 +17,7 @@ function matrixVector(x: unknown): x is VectorMatrix {
 }
 
 /** Put transformed samples back in the input vector's orientation and storage. */
-function vectorResult(input: VectorMatrix, samples: number[]): OutputMatrix {
+export function vectorResult(input: VectorMatrix, samples: number[]): OutputMatrix {
   const shape = collectionSize(input);
   if (shape.length === 1) return denseOfSize(samples, [samples.length]);
   const row = shape[0] === 1;
