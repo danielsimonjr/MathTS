@@ -307,7 +307,7 @@ function overloadsForKey(key, body, exportName, aliases, nextKey, overrides) {
   }
 
   let ret = parseReturn(chunk, aliases);
-  if (ret === null && chunk.includes('trigFromAngleUnit')) ret = 'number | Complex';
+  if (ret === null && chunk.includes('trigFromAngleUnit')) ret = 'number | Complex | BigNumber';
   if (ret === null || ret === 'unknown') {
     const explicitUnknown = /\)\s*:\s*unknown\b/.test(chunk);
     if (!explicitUnknown) {

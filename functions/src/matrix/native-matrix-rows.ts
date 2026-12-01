@@ -2,20 +2,20 @@ import {
   decompositionInputToNestedArray,
   isDenseMatrix,
   isSparseMatrix,
-  type DenseMatrix,
-  type SparseMatrix,
+  type DecompositionMatrixInput,
 } from '@danielsimonjr/mathts-matrix';
+import { isMatrix } from '../utils/is.js';
 
-/** An existing row-array input or its native dense or sparse representation. */
-export type NativeMatrixInput<Rows> = Rows | DenseMatrix | SparseMatrix;
+type MatrixContainer = Extract<DecompositionMatrixInput, { toArray(): unknown }>;
 
-/**
- * Read native matrices through the package's numeric row reader.
- * Keep existing row-array inputs by identity, including ragged arrays in APIs that accept them.
- */
+/** Row data or a dense, sparse or boxed matrix accepted by the numeric matrix reader. */
+export type NativeMatrixInput<Rows> = Rows | MatrixContainer;
+
+function isMatrixContainer(input: unknown): input is MatrixContainer {
+  return isDenseMatrix(input) || isSparseMatrix(input) || isMatrix(input);
+}
+
+/** Read numeric matrix rows. Row arrays keep their identity, including ragged input. */
 export function nativeMatrixRows<Rows>(input: NativeMatrixInput<Rows>): Rows | number[][] {
-  if (isDenseMatrix(input) || isSparseMatrix(input)) {
-    return decompositionInputToNestedArray(input);
-  }
-  return input;
+  return isMatrixContainer(input) ? decompositionInputToNestedArray(input) : input;
 }

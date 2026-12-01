@@ -300,16 +300,13 @@ describe('review fixes (#1010, #1090)', () => {
       /multiTaperPSD: signal must have at least 2 samples \(got 1\)/
     );
   });
-  it('F9: periodogram and fft2d name themselves for a Matrix', () => {
+  it('F9: fft2d accepts a boxed matrix and periodogram identifies unsupported inputs', () => {
     expect(() => A.periodogram(A.matrix([1, 2, 3, 4]))).toThrow(/periodogram/);
-    expect(() =>
-      A.fft2d(
-        A.matrix([
-          [1, 2],
-          [3, 4],
-        ])
-      )
-    ).toThrow(/fft2d: expected a 2-D array/);
+    const rows = [
+      [1, 2],
+      [3, 4],
+    ];
+    expect(A.fft2d(A.matrix(rows))).toEqual(A.fft2d(rows));
     const r = A.periodogram(new Float64Array([1, 2, 3, 4])).psd;
     [12.5, 13, 0.5].forEach((v, i) => expect(r[i]).toBeCloseTo(v, 10));
   });
