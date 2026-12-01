@@ -2,6 +2,8 @@ const xs = [1, 2, 3, 4];
 const f64 = new Float64Array(xs);
 const f = (x: number) => x * x - 2;
 const unitSlope = (_t: number, _state: number[]) => [1];
+const sampleMean = (values: number[]) =>
+  values.reduce((sum, value) => sum + value, 0) / values.length;
 const graph = { A: ['B'], B: [] };
 const I2 = [
   [1, 0],
@@ -27,6 +29,16 @@ export const CALLS: Record<string, unknown[][]> = {
   odeAdaptiveStep: [[unitSlope, [2], 0, 0.25]],
   eventDetection: [[unitSlope, [0], [0, 1], (_t: number, y: number[]) => y[0] - 0.5]],
   dct: [[xs]],
+  jackknife: [[xs, sampleMean]],
+  bootstrapCI: [[xs, sampleMean, { seed: 1, resamples: 100 }]],
+  permutationTest: [
+    [
+      [1, 2, 3],
+      [10, 11, 12],
+      (a: number[], b: number[]) => sampleMean(a) - sampleMean(b),
+      { seed: 1, resamples: 100 },
+    ],
+  ],
   distance2D: [
     [
       [0, 0],
