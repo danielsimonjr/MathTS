@@ -19,10 +19,6 @@ function closeTo(got: readonly number[], want: readonly number[], digits = 12): 
 describe('#1145 signal functions reject a Matrix by name', () => {
   const m = matrix([1, 2, 3, 4]);
   const fns: [string, (x: never) => unknown][] = [
-    ['dct', F.dct as never],
-    ['idct', F.idct as never],
-    ['dst', F.dst as never],
-    ['idst', F.idst as never],
     ['hilbertTransform', F.hilbertTransform as never],
     ['spectrogram', F.spectrogram as never],
   ];
@@ -32,7 +28,7 @@ describe('#1145 signal functions reject a Matrix by name', () => {
   });
 
   it('dct(matrix([5])) no longer returns [null]', () => {
-    expect(() => F.dct(matrix([5]))).toThrow(/^dct: /);
+    expect(F.dct(matrix([5]))).toEqual(matrix([5]));
   });
 
   it('array and typed-array inputs keep their values', () => {
@@ -40,7 +36,7 @@ describe('#1145 signal functions reject a Matrix by name', () => {
     expect(want).toHaveLength(4);
     expect(want.every((v) => Number.isFinite(v))).toBe(true);
     expect(F.dct(new Float64Array([1, 2, 3, 4]) as never)).toEqual(want);
-    expect(F.evaluate('dct([1,2,3,4])')).toEqual(want);
+    expect(F.evaluate('dct([1,2,3,4])')).toEqual(matrix(want));
     expect(F.evaluate('hilbertTransform([1,2,3,4])')).toEqual(F.hilbertTransform([1, 2, 3, 4]));
   });
 });

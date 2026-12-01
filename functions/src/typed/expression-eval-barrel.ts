@@ -39,6 +39,9 @@ export { typedComplex } from './complex.js';
 export {
   setCartesian,
   setDifference,
+  setDisjoint,
+  setEqual,
+  setIsSuperset,
   setDistinct,
   setIntersect,
   setIsSubset,
@@ -81,6 +84,7 @@ export * from './combinatorics.js';
 
 // Graph theory functions (pure exports)
 export * from './graph.js';
+export { tril, triu } from '../matrix/triangular-part.js';
 
 // Distribution objects (factory functions returning Distribution objects)
 export * from './dist-objects.js';
