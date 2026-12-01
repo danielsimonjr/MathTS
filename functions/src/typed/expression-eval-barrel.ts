@@ -78,12 +78,18 @@ export * from './interpolation.js';
 
 // Numerical methods (root finding, optimization, ODE, curve fitting, etc.)
 export * from './numeric.js';
+export { eigsh } from '../numeric/eigsh.js';
+export { nnls, lsqBounded } from '../numeric/nnls.js';
+export { cg, minres, gmres, bicgstab } from '../numeric/krylov.js';
 
 // Extended combinatorics functions (mathTyped dispatch)
 export * from './combinatorics.js';
 
 // Graph theory functions (pure exports)
 export * from './graph.js';
+export { maxFlow, minCut, hungarian } from '../graph/optimization.js';
+export { bellmanFord } from '../graph/traversal-centrality.js';
+export { isIsomorphic } from '../graph/community-coloring.js';
 export { tril, triu } from '../matrix/triangular-part.js';
 
 // Distribution objects (factory functions returning Distribution objects)
@@ -111,3 +117,7 @@ export { typedProbability } from './probability.js';
 // Unit dimensional-analysis functions (to, toBest)
 export * from './unit.js';
 export { typedUnit } from './unit.js';
+
+export { ols } from '../ml/ols.js';
+export { logisticRegression } from '../ml/logistic-regression.js';
+export { ridge, lasso, elasticNet } from '../ml/regularized-regression.js';

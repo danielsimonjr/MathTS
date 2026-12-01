@@ -7,6 +7,8 @@
  * @packageDocumentation
  */
 
+import { mathTyped } from '@danielsimonjr/mathts-core';
+import { vectorCoordinates, type ScientificVector } from '../typed/number-matrix.js';
 import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 import { leastSquares } from '../typed/numeric.js';
 
@@ -82,11 +84,17 @@ function residualNorm(
  * @example
  * nnls([[1, 0], [0, 1]], [3, -2]) // => { x: [3, 0], residual: 2 }
  */
-export function nnls(
+export const nnls = /* @__PURE__ */ mathTyped('nnls', {
+  'any, any': nnlsValue,
+  'any, any, Object | undefined': nnlsValue,
+}) as typeof nnlsValue;
+
+function nnlsValue(
   AInput: NativeMatrixInput<number[][]>,
-  b: number[],
+  bInput: ScientificVector,
   opts: NnlsOptions = {}
 ): NnlsResult {
+  const b = vectorCoordinates('nnls', bInput);
   const A: number[][] = nativeMatrixRows(AInput);
   const m = A.length;
   const n = A[0]?.length ?? 0;
@@ -192,13 +200,21 @@ function clip(v: readonly number[], lower: readonly number[], upper: readonly nu
  * @example
  * lsqBounded([[1, 0], [0, 1]], [5, -3], [0, 0], [2, 2]) // => { x: [2, 0], residual: ... }
  */
-export function lsqBounded(
+export const lsqBounded = /* @__PURE__ */ mathTyped('lsqBounded', {
+  'any, any, any, any': lsqBoundedValue,
+  'any, any, any, any, Object | undefined': lsqBoundedValue,
+}) as typeof lsqBoundedValue;
+
+function lsqBoundedValue(
   AInput: NativeMatrixInput<number[][]>,
-  b: number[],
-  lower: number[],
-  upper: number[],
+  bInput: ScientificVector,
+  lowerInput: ScientificVector,
+  upperInput: ScientificVector,
   opts: LsqBoundedOptions = {}
 ): LsqBoundedResult {
+  const b = vectorCoordinates('lsqBounded', bInput);
+  const lower = vectorCoordinates('lsqBounded', lowerInput);
+  const upper = vectorCoordinates('lsqBounded', upperInput);
   const A: number[][] = nativeMatrixRows(AInput);
   const m = A.length;
   const n = A[0]?.length ?? 0;
