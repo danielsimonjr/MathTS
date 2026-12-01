@@ -384,7 +384,7 @@
       "verdict": "gap",
       "note": "randomInt(1n, 6n) returns a number natively; mathjs returns a bigint",
       "sample": {
-        "mathjs": "{\"k\":\"bigint\",\"v\":\"5\"}",
+        "mathjs": "{\"k\":\"bigint\",\"v\":\"2\"}",
         "native": "{\"k\":\"number\",\"v\":3}"
       }
     },
