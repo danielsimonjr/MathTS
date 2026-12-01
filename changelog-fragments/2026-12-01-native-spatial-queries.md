@@ -1,0 +1,1 @@
+- Accept native matrix vectors in ray and segment intersections, spherical interpolation, and nearest-neighbour queries. (#1873)
