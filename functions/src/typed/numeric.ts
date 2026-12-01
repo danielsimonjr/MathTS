@@ -31,7 +31,6 @@ import {
 } from '@danielsimonjr/mathts-core/internal';
 import { pivotTolerance } from '../algebra/solver/pivot-tolerance.js';
 import type { Matrix as FactoryMatrix } from '../utils/is.js';
-import { matrixVector, vectorResult, type OutputMatrix } from './vector-transform.js';
 import {
   collectionSize,
   matrixRows,
@@ -40,7 +39,6 @@ import {
   type ScientificVector,
   type VectorMatrix,
   type MatrixArgument,
-  type VectorMatrix,
 } from './number-matrix.js';
 import { matrixResult, matrixVector, vectorResult, type OutputMatrix } from './vector-transform.js';
 import { factoryScope } from '../factories/scope.js';
