@@ -8,7 +8,7 @@ import { scalarToTex } from '../src/factories/index.js';
 import { scalar } from '../src/scalar-eval.js';
 
 const a = scalar.symbol('a');
-const b = scalar.symbol('b');
+const y = scalar.symbol('y');
 const x = scalar.symbol('x');
 
 /** Hand score: -ln(0.25 / 0.5) / (3 - 1) = ln(2) / 2 = 0.34657359... */
@@ -16,17 +16,17 @@ const ROW2_SCORE = Math.log(2) / 2;
 
 const FIXTURE: ScoredCandidate<ScalarNode>[] = [
   { complexity: 1, loss: 0.5, score: 0, item: x },
-  { complexity: 3, loss: 0.25, score: ROW2_SCORE, item: scalar.op('+', [a, b]) },
-  { complexity: 3, loss: 0.125, score: null, item: scalar.op('*', [a, b]) },
+  { complexity: 3, loss: 0.25, score: ROW2_SCORE, item: scalar.op('+', [a, y]) },
+  { complexity: 3, loss: 0.125, score: null, item: scalar.op('*', [a, y]) },
 ];
 
-// Formula cells are the strings pinned in scalar-node-bridge.test.ts (` x`, ` a+ b`, ` a\cdot b`),
+// Formula cells are the strings pinned in scalar-node-bridge.test.ts (` x`, ` a+ y`, ` a\cdot y`),
 // each in math mode because a `tabular` cell is text mode.
 const EXPECTED_LATEX = String.raw`\begin{tabular}{cccc}
 complexity & loss & score & equation \\
 1 & 0.500000 & 0.00000 & $ x$ \\
-3 & 0.250000 & 0.346574 & $ a+ b$ \\
-3 & 0.125000 &  & $ a\cdot b$ \\
+3 & 0.250000 & 0.346574 & $ a+ y$ \\
+3 & 0.125000 &  & $ a\cdot y$ \\
 \end{tabular}`;
 
 const EXPECTED_JSON: FrontJson = {
@@ -37,15 +37,15 @@ const EXPECTED_JSON: FrontJson = {
       complexity: 3,
       loss: 0.25,
       score: ROW2_SCORE,
-      key: '{"k":"+","a":[{"k":"s","v":"a"},{"k":"s","v":"b"}]}',
-      tex: ' a+ b',
+      key: '{"k":"+","a":[{"k":"s","v":"a"},{"k":"s","v":"y"}]}',
+      tex: ' a+ y',
     },
     {
       complexity: 3,
       loss: 0.125,
       score: null,
-      key: '{"k":"*","a":[{"k":"s","v":"a"},{"k":"s","v":"b"}]}',
-      tex: ' a\\cdot b',
+      key: '{"k":"*","a":[{"k":"s","v":"a"},{"k":"s","v":"y"}]}',
+      tex: ' a\\cdot y',
     },
   ],
 };
@@ -54,8 +54,8 @@ const EXPECTED_JSON: FrontJson = {
 function searchedFront(lossScale?: 'log' | 'linear'): ScoredCandidate<ScalarNode>[] {
   const front = paretoFront([
     { loss: 0.5, complexity: 1, item: x },
-    { loss: 0.25, complexity: 3, item: scalar.op('+', [a, b]) },
-    { loss: 0.125, complexity: 5, item: scalar.op('*', [a, b]) },
+    { loss: 0.25, complexity: 3, item: scalar.op('+', [a, y]) },
+    { loss: 0.125, complexity: 5, item: scalar.op('*', [a, y]) },
   ]);
   return scoreFront(front, lossScale === undefined ? undefined : { lossScale });
 }
@@ -70,8 +70,8 @@ describe('frontToLatexTable', () => {
       String.raw`\begin{tabular}{cccc}
 complexity & loss & score & equation \\
 1 & 0.500000 & 0.00000 & $ x$ \\
-3 & 0.250000 & 0.346574 & $ a+ b$ \\
-5 & 0.125000 & 0.346574 & $ a\cdot b$ \\
+3 & 0.250000 & 0.346574 & $ a+ y$ \\
+5 & 0.125000 & 0.346574 & $ a\cdot y$ \\
 \end{tabular}`
     );
   });
@@ -83,8 +83,8 @@ complexity & loss & score & equation \\
       String.raw`\begin{tabular}{cccc}
 complexity & loss & score & equation \\
 1 & 0.500000 &  & $ x$ \\
-3 & 0.250000 &  & $ a+ b$ \\
-5 & 0.125000 &  & $ a\cdot b$ \\
+3 & 0.250000 &  & $ a+ y$ \\
+5 & 0.125000 &  & $ a\cdot y$ \\
 \end{tabular}`
     );
   });
@@ -123,12 +123,12 @@ complexity & loss & score & equation \\
       String.raw`\begin{tabular}{cccc}
 complexity & loss & score & equation \\
 1 & 0.500 & 0.00 & $ x$ \\
-3 & 0.250 & 0.347 & $ a+ b$ \\
-3 & 0.125 &  & $ a\cdot b$ \\
+3 & 0.250 & 0.347 & $ a+ y$ \\
+3 & 0.125 &  & $ a\cdot y$ \\
 \end{tabular}`
     );
     expect(frontToLatexTable(FIXTURE, { precision: 1 }).split('\n')[3]).toBe(
-      String.raw`3 & 0.3 & 0.3 & $ a+ b$ \\`
+      String.raw`3 & 0.3 & 0.3 & $ a+ y$ \\`
     );
   });
 
@@ -143,7 +143,7 @@ complexity & loss & score & equation \\
     const rows = frontToLatexTable([
       ...FIXTURE,
       { complexity: 4, loss: 0.1, score: Infinity, item: scalar.call('sin', x) },
-      { complexity: 5, loss: 0.1, score: -Infinity, item: scalar.op('/', [a, b]) },
+      { complexity: 5, loss: 0.1, score: -Infinity, item: scalar.op('/', [a, y]) },
     ]).split('\n');
     expect(rows[0]).toBe('\\begin{tabular}{cccc}');
     expect(rows.at(-1)).toBe('\\end{tabular}');
@@ -247,13 +247,13 @@ describe('frontToJson', () => {
 
   it('gives commuted trees one key and two tex strings', () => {
     const rows: ScoredCandidate<ScalarNode>[] = [
-      { complexity: 3, loss: 0.5, score: 0, item: scalar.op('+', [a, b]) },
-      { complexity: 3, loss: 0.5, score: 0, item: scalar.op('+', [b, a]) },
+      { complexity: 3, loss: 0.5, score: 0, item: scalar.op('+', [a, y]) },
+      { complexity: 3, loss: 0.5, score: 0, item: scalar.op('+', [y, a]) },
     ];
     const [first, second] = frontToJson(rows).rows;
     expect(first!.key).toBe(second!.key);
-    expect(first!.tex).toBe(' a+ b');
-    expect(second!.tex).toBe(' b+ a');
+    expect(first!.tex).toBe(' a+ y');
+    expect(second!.tex).toBe(' y+ a');
   });
 
   it('is {schemaVersion: 1, rows: []} for an empty front', () => {
