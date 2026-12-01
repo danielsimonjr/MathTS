@@ -115,7 +115,29 @@ async function startWorker() {
   return worker;
 }
 
-async function run(includeTyped, includeOptions, timeoutMs) {
+// Public results that are lists of groups, vertex IDs, modes, comparisons or matrices.
+const listResults = new Set([
+  'connectedComponents',
+  'louvainCommunities',
+  'maxClique',
+  'mode',
+  'tukeyHSD',
+  'wavedec',
+  'wishartSample',
+]);
+
+function matchesContract(name, result) {
+  return (
+    result?.length === 2 &&
+    result.every(
+      (kind) =>
+        kind === 'match' || kind === 'column vector' || (kind === 'array' && listResults.has(name))
+    )
+  );
+}
+
+async function run(includeTyped, includeOptions, timeoutMs, verify) {
+  const verified = new Set();
   let worker = await startWorker();
   try {
     console.log('function\tdirect\texpression');
@@ -142,9 +164,20 @@ async function run(includeTyped, includeOptions, timeoutMs) {
         worker.postMessage({ name, args });
       });
       console.log([name, ...(result ?? ['timeout'])].join('\t'));
+      if (verify && !matchesContract(name, result)) process.exitCode = 1;
+      verified.add(name);
       if (result === null) {
         await worker.terminate();
         worker = await startWorker();
+      }
+    }
+    if (verify) {
+      for (const [name, calls] of Object.entries(CALLS)) {
+        if (/^[A-Z]/.test(name) || !calls.some((args) => usable(args, true))) continue;
+        if (!verified.has(name)) {
+          console.error(name + ' was not exercised through the public exports');
+          process.exitCode = 1;
+        }
       }
     }
   } finally {
@@ -157,10 +190,12 @@ if (isMainThread) {
   const timeoutMs = option === undefined ? 5000 : Number(option.slice('--timeout-ms='.length));
   if (!Number.isSafeInteger(timeoutMs) || timeoutMs < 1 || timeoutMs > 2 ** 31 - 1)
     throw new RangeError('--timeout-ms must be an integer between 1 and 2147483647');
+  const verify = process.argv.includes('--check');
   await run(
-    process.argv.includes('--include-typed'),
-    process.argv.includes('--include-options'),
-    timeoutMs
+    verify || process.argv.includes('--include-typed'),
+    verify || process.argv.includes('--include-options'),
+    timeoutMs,
+    verify
   );
 } else {
   parentPort.on('message', async (task) => {
