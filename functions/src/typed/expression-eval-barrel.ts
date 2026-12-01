@@ -70,6 +70,9 @@ export * from './geometry.js';
 export * from './algebra.js';
 export { typedAlgebra } from './algebra.js';
 
+export { gradient } from './sample-gradient.js';
+export { funm } from '../numeric/matrix-functions.js';
+
 // Numerical integration functions (plain exports - callback arguments)
 export * from './integration.js';
 

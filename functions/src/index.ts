@@ -338,7 +338,8 @@ export {
 } from './linalg-extra.js';
 
 // Gap-analysis Wave C — numeric Hessian (bridge C3); Wave D — numeric gradient.
-export { hessian, gradient } from './calculus-extra.js';
+export { hessian } from './calculus-extra.js';
+export { gradient } from './typed/sample-gradient.js';
 
 // Phase 1 Task 6 — full SVD (matrix package already has it; only
 // singularValues/pinv were reachable from this surface) + orth (orthonormal
