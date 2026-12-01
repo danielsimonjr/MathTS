@@ -7,23 +7,33 @@
     "kind-differs->mathjs-throws-native-returns": 8,
     "kind-differs->native-missing": 1,
     "kind-differs->ok": 8,
-    "native-missing": 19,
+    "native-missing": 18,
     "native-missing->both-throw": 4,
     "needs-unsafe": 119,
     "not-run": 10,
-    "ok": 1786,
+    "ok": 1787,
     "ok->both-throw": 125,
-    "ok->kind-differs": 124,
+    "ok->kind-differs": 120,
     "ok->mathjs-throws-native-returns": 281,
     "ok->native-missing": 4,
     "ok->value-differs": 33,
-    "same-as-default": 3056,
+    "same-as-default": 3060,
     "value-differs": 16,
     "value-differs->both-throw": 8,
     "value-differs->mathjs-throws-native-returns": 2,
     "value-differs->native-missing": 4
   },
   "entries": [
+    {
+      "key": "eval|BigNumber|add#4: \"2.3\" + \"4\"",
+      "cls": "ok->kind-differs",
+      "verdict": "by-design",
+      "note": "Arithmetic converts numeric text directly to the configured BigNumber or Fraction (#1876).",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":6.3}",
+        "native": "{\"k\":\"BigNumber\",\"v\":6.3}"
+      }
+    },
     {
       "key": "eval|BigNumber|column#1: column(A, 1)",
       "cls": "ok->mathjs-throws-native-returns",
@@ -299,7 +309,7 @@
       "note": "The native random functions accept exact-valued arguments for these draws.",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function random (expected: number or Array or Matrix or bigint or string or boolean, actual: Bi...",
-        "native": "{\"k\":\"number\",\"v\":15.0381237}"
+        "native": "{\"k\":\"number\",\"v\":19.76703751}"
       }
     },
     {
@@ -309,7 +319,7 @@
       "note": "The native random functions accept exact-valued arguments for these draws.",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function randomInt (expected: number or bigint or Array or Matrix or string or boolean, actual:...",
-        "native": "{\"k\":\"number\",\"v\":10}"
+        "native": "{\"k\":\"number\",\"v\":19}"
       }
     },
     {
@@ -319,7 +329,7 @@
       "note": "The native random functions accept exact-valued arguments for these draws.",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function randomInt (expected: number or bigint or string or boolean, actual: BigNumber, index: 1)",
-        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":9},{\"k\":\"number\",\"v\":5}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0},{\"k\":\"numbe..."
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":4},{\"k\":\"number\",\"v\":4},{\"k\":\"number\",\"v\":3}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":5},{\"k\":\"numbe..."
       }
     },
     {
@@ -428,26 +438,6 @@
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function f (expected: number or string or bigint or boolean, actual: BigNumber, index: 0)",
         "native": "{\"k\":\"number\",\"v\":4}"
-      }
-    },
-    {
-      "key": "eval|BigNumber|unaryPlus#0: +true",
-      "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "the result type does not follow config.number: compare(...), re/im and unary plus of a boolean/string give a number where mathjs gives the configured type (BigNumber, Fraction, bigint)",
-      "sample": {
-        "mathjs": "{\"k\":\"BigNumber\",\"v\":1}",
-        "native": "{\"k\":\"number\",\"v\":1}"
-      }
-    },
-    {
-      "key": "eval|BigNumber|unaryPlus#1: +\"2\"",
-      "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "the result type does not follow config.number: compare(...), re/im and unary plus of a boolean/string give a number where mathjs gives the configured type (BigNumber, Fraction, bigint)",
-      "sample": {
-        "mathjs": "{\"k\":\"BigNumber\",\"v\":2}",
-        "native": "{\"k\":\"number\",\"v\":2}"
       }
     },
     {
@@ -682,6 +672,16 @@
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
         "native": "{\"k\":\"Complex\",\"v\":[1.443635475,0]}"
+      }
+    },
+    {
+      "key": "eval|Fraction|add#4: \"2.3\" + \"4\"",
+      "cls": "ok->kind-differs",
+      "verdict": "by-design",
+      "note": "Arithmetic converts numeric text directly to the configured BigNumber or Fraction (#1876).",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":6.3}",
+        "native": "{\"k\":\"Fraction\",\"v\":6.3}"
       }
     },
     {
@@ -2363,7 +2363,7 @@
       "note": "The native random functions accept exact-valued arguments for these draws.",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function random (expected: number or Array or Matrix or bigint or string or boolean, actual: Fr...",
-        "native": "{\"k\":\"number\",\"v\":12.71053134}"
+        "native": "{\"k\":\"number\",\"v\":19.25802015}"
       }
     },
     {
@@ -2373,7 +2373,7 @@
       "note": "The native random functions accept exact-valued arguments for these draws.",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function randomInt (expected: number or bigint or Array or Matrix or string or boolean, actual:...",
-        "native": "{\"k\":\"number\",\"v\":18}"
+        "native": "{\"k\":\"number\",\"v\":15}"
       }
     },
     {
@@ -2383,7 +2383,7 @@
       "note": "The native random functions accept exact-valued arguments for these draws.",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function randomInt (expected: number or bigint or string or boolean, actual: Fraction, index: 1)",
-        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":4},{\"k\":\"number\",\"v\":9}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":8},{\"k\":\"numbe..."
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":3}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":6},{\"k\":\"numbe..."
       }
     },
     {
@@ -3034,26 +3034,6 @@
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function f (expected: number or string or bigint or boolean, actual: Fraction, index: 0)",
         "native": "{\"k\":\"number\",\"v\":4}"
-      }
-    },
-    {
-      "key": "eval|Fraction|unaryPlus#0: +true",
-      "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "the result type does not follow config.number: compare(...), re/im and unary plus of a boolean/string give a number where mathjs gives the configured type (BigNumber, Fraction, bigint)",
-      "sample": {
-        "mathjs": "{\"k\":\"Fraction\",\"v\":1}",
-        "native": "{\"k\":\"number\",\"v\":1}"
-      }
-    },
-    {
-      "key": "eval|Fraction|unaryPlus#1: +\"2\"",
-      "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "the result type does not follow config.number: compare(...), re/im and unary plus of a boolean/string give a number where mathjs gives the configured type (BigNumber, Fraction, bigint)",
-      "sample": {
-        "mathjs": "{\"k\":\"Fraction\",\"v\":2}",
-        "native": "{\"k\":\"number\",\"v\":2}"
       }
     },
     {
@@ -4510,8 +4490,8 @@
       "verdict": "gap",
       "note": "randomInt returns a number for bigint bounds; the result should preserve bigint.",
       "sample": {
-        "mathjs": "{\"k\":\"bigint\",\"v\":\"14\"}",
-        "native": "{\"k\":\"number\",\"v\":17}"
+        "mathjs": "{\"k\":\"bigint\",\"v\":\"13\"}",
+        "native": "{\"k\":\"number\",\"v\":15}"
       }
     },
     {
@@ -5103,26 +5083,6 @@
       }
     },
     {
-      "key": "eval|bigint|unaryPlus#0: +true",
-      "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "the result type does not follow config.number: compare(...), re/im and unary plus of a boolean/string give a number where mathjs gives the configured type (BigNumber, Fraction, bigint)",
-      "sample": {
-        "mathjs": "{\"k\":\"bigint\",\"v\":\"1\"}",
-        "native": "{\"k\":\"number\",\"v\":1}"
-      }
-    },
-    {
-      "key": "eval|bigint|unaryPlus#1: +\"2\"",
-      "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "the result type does not follow config.number: compare(...), re/im and unary plus of a boolean/string give a number where mathjs gives the configured type (BigNumber, Fraction, bigint)",
-      "sample": {
-        "mathjs": "{\"k\":\"bigint\",\"v\":\"2\"}",
-        "native": "{\"k\":\"number\",\"v\":2}"
-      }
-    },
-    {
       "key": "eval|bigint|unit#1: 3 inch",
       "cls": "ok->kind-differs",
       "verdict": "by-design",
@@ -5190,16 +5150,6 @@
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function multiplyScalar (expected: bigint or string or boolean or number or Unit or BigNumber o...",
         "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[1,0]},{\"k\":\"Complex\",\"v\":[-3,1]},{\"k\":\"Complex\",\"v\":[8,-4]}]},{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[1..."
-      }
-    },
-    {
-      "key": "eval|default|add#4: \"2.3\" + \"4\"",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "note": "add and multiply refuse string operands (their variadic fast paths check the type first); subtract, divide, pow and the others convert strings like mathjs",
-      "sample": {
-        "mathjs": "{\"k\":\"number\",\"v\":6.3}",
-        "native": "TypeError: add: unexpected type string at index 0"
       }
     },
     {
