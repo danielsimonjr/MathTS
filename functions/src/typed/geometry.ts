@@ -9,6 +9,7 @@
  * @packageDocumentation
  */
 
+import { unaryVectorTransform, binaryVectorTransform } from './vector-transform.js';
 import { vectorCoordinates, type ScientificVector } from './number-matrix.js';
 import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 import {
@@ -100,9 +101,12 @@ function angle3DValue(v1Input: ScientificVector, v2Input: ScientificVector): f64
  * @param b - Second 3D vector
  * @returns Cross product vector
  */
-export function cross3D(a: number[], b: number[]): number[] {
-  return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
-}
+export const cross3D = /* @__PURE__ */ binaryVectorTransform(
+  'cross3D',
+  (a: number[], b: number[]): number[] => {
+    return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  }
+);
 
 /**
  * Compute the dot product of two 3D vectors.
@@ -286,11 +290,15 @@ export function pointInPolygon(
  * @param angle - Rotation angle in radians
  * @returns Rotated vector
  */
-export function rotateVector2D(v: number[], angle: f64): number[] {
-  const cos: f64 = Math.cos(angle);
-  const sin: f64 = Math.sin(angle);
-  return [v[0] * cos - v[1] * sin, v[0] * sin + v[1] * cos];
-}
+export const rotateVector2D = /* @__PURE__ */ unaryVectorTransform(
+  'rotateVector2D',
+  function (v: number[], angle: f64): number[] {
+    const cos: f64 = Math.cos(angle);
+    const sin: f64 = Math.sin(angle);
+    return [v[0] * cos - v[1] * sin, v[0] * sin + v[1] * cos];
+  },
+  'number'
+);
 
 /**
  * Rotate a 3D vector around an arbitrary axis by a given angle (Rodrigues' formula).
@@ -300,20 +308,28 @@ export function rotateVector2D(v: number[], angle: f64): number[] {
  * @param angle - Rotation angle in radians
  * @returns Rotated vector
  */
-export function rotateVector3D(v: number[], axis: number[], angle: f64): number[] {
-  const mag: f64 = Math.sqrt(axis[0] ** 2 + axis[1] ** 2 + axis[2] ** 2);
-  if (mag === 0) return v.slice();
-  const k = [axis[0] / mag, axis[1] / mag, axis[2] / mag];
-  const cos: f64 = Math.cos(angle);
-  const sin: f64 = Math.sin(angle);
-  const dotKV: f64 = k[0] * v[0] + k[1] * v[1] + k[2] * v[2];
-  const crossKV = [k[1] * v[2] - k[2] * v[1], k[2] * v[0] - k[0] * v[2], k[0] * v[1] - k[1] * v[0]];
-  return [
-    v[0] * cos + crossKV[0] * sin + k[0] * dotKV * (1 - cos),
-    v[1] * cos + crossKV[1] * sin + k[1] * dotKV * (1 - cos),
-    v[2] * cos + crossKV[2] * sin + k[2] * dotKV * (1 - cos),
-  ];
-}
+export const rotateVector3D = /* @__PURE__ */ binaryVectorTransform(
+  'rotateVector3D',
+  function (v: number[], axis: number[], angle: f64): number[] {
+    const mag: f64 = Math.sqrt(axis[0] ** 2 + axis[1] ** 2 + axis[2] ** 2);
+    if (mag === 0) return v.slice();
+    const k = [axis[0] / mag, axis[1] / mag, axis[2] / mag];
+    const cos: f64 = Math.cos(angle);
+    const sin: f64 = Math.sin(angle);
+    const dotKV: f64 = k[0] * v[0] + k[1] * v[1] + k[2] * v[2];
+    const crossKV = [
+      k[1] * v[2] - k[2] * v[1],
+      k[2] * v[0] - k[0] * v[2],
+      k[0] * v[1] - k[1] * v[0],
+    ];
+    return [
+      v[0] * cos + crossKV[0] * sin + k[0] * dotKV * (1 - cos),
+      v[1] * cos + crossKV[1] * sin + k[1] * dotKV * (1 - cos),
+      v[2] * cos + crossKV[2] * sin + k[2] * dotKV * (1 - cos),
+    ];
+  },
+  'number'
+);
 
 function scaledVectorProjection(v: number[], direction: number[]) {
   const scaledDirection = divideByScale(direction, powerOfTwoScaleOf(direction));
@@ -336,15 +352,18 @@ function scaledVectorProjection(v: number[], direction: number[]) {
  * @param normal - The normal of the reflection plane (will be normalized)
  * @returns Reflected vector
  */
-export function reflectVector(v: number[], normal: number[]): number[] {
-  const projection = scaledVectorProjection(v, normal);
-  if (projection === null) return v.slice();
-  const { unit, scale, vector, dot } = projection;
-  return vector.map((c, i) => {
-    const projected = dot * unit[i];
-    return scale * (c - projected - projected);
-  });
-}
+export const reflectVector = /* @__PURE__ */ binaryVectorTransform(
+  'reflectVector',
+  function (v: number[], normal: number[]): number[] {
+    const projection = scaledVectorProjection(v, normal);
+    if (projection === null) return v.slice();
+    const { unit, scale, vector, dot } = projection;
+    return vector.map((c, i) => {
+      const projected = dot * unit[i];
+      return scale * (c - projected - projected);
+    });
+  }
+);
 
 /**
  * Project vector v onto vector onto.
@@ -353,12 +372,15 @@ export function reflectVector(v: number[], normal: number[]): number[] {
  * @param onto - The vector to project onto
  * @returns Projected vector
  */
-export function projectVector(v: number[], onto: number[]): number[] {
-  const projection = scaledVectorProjection(v, onto);
-  if (projection === null) return onto.map(() => 0);
-  const { unit, scale, dot } = projection;
-  return unit.map((component) => scale * (dot * component));
-}
+export const projectVector = /* @__PURE__ */ binaryVectorTransform(
+  'projectVector',
+  function (v: number[], onto: number[]): number[] {
+    const projection = scaledVectorProjection(v, onto);
+    if (projection === null) return onto.map(() => 0);
+    const { unit, scale, dot } = projection;
+    return unit.map((component) => scale * (dot * component));
+  }
+);
 
 // =============================================================================
 // Distance Functions
@@ -618,61 +640,66 @@ export function centroid(verticesInput: NativeMatrixInput<number[][]>): number[]
  * @param to - Target system
  * @returns Converted coordinates
  */
-export function coordinateTransform(
-  point: number[],
-  from: 'cartesian' | 'polar' | 'spherical' | 'cylindrical',
-  to: 'cartesian' | 'polar' | 'spherical' | 'cylindrical'
-): number[] {
-  // Convert to cartesian first
-  let x: f64, y: f64, z: f64;
+export const coordinateTransform = /* @__PURE__ */ unaryVectorTransform(
+  'coordinateTransform',
+  function (
+    point: number[],
+    from: 'cartesian' | 'polar' | 'spherical' | 'cylindrical',
+    to: 'cartesian' | 'polar' | 'spherical' | 'cylindrical'
+  ): number[] {
+    // Convert to cartesian first
+    let x: f64, y: f64, z: f64;
 
-  switch (from) {
-    case 'cartesian':
-      x = point[0];
-      y = point[1];
-      z = point[2] ?? 0;
-      break;
-    case 'polar': {
-      const [r, theta] = point;
-      x = r * Math.cos(theta);
-      y = r * Math.sin(theta);
-      z = 0;
-      break;
+    switch (from) {
+      case 'cartesian':
+        x = point[0];
+        y = point[1];
+        z = point[2] ?? 0;
+        break;
+      case 'polar': {
+        const [r, theta] = point;
+        x = r * Math.cos(theta);
+        y = r * Math.sin(theta);
+        z = 0;
+        break;
+      }
+      case 'spherical': {
+        const [rho, theta, phi] = point;
+        x = rho * Math.sin(phi) * Math.cos(theta);
+        y = rho * Math.sin(phi) * Math.sin(theta);
+        z = rho * Math.cos(phi);
+        break;
+      }
+      case 'cylindrical': {
+        const [r, theta2, zc] = point;
+        x = r * Math.cos(theta2);
+        y = r * Math.sin(theta2);
+        z = zc;
+        break;
+      }
+      default:
+        throw new Error(`coordinateTransform: unknown source "${from}"`);
     }
-    case 'spherical': {
-      const [rho, theta, phi] = point;
-      x = rho * Math.sin(phi) * Math.cos(theta);
-      y = rho * Math.sin(phi) * Math.sin(theta);
-      z = rho * Math.cos(phi);
-      break;
-    }
-    case 'cylindrical': {
-      const [r, theta2, zc] = point;
-      x = r * Math.cos(theta2);
-      y = r * Math.sin(theta2);
-      z = zc;
-      break;
-    }
-    default:
-      throw new Error(`coordinateTransform: unknown source "${from}"`);
-  }
 
-  // Convert from cartesian to target
-  switch (to) {
-    case 'cartesian':
-      return z === 0 ? [x, y] : [x, y, z];
-    case 'polar':
-      return [Math.sqrt(x * x + y * y), Math.atan2(y, x)];
-    case 'spherical': {
-      const rho = Math.sqrt(x * x + y * y + z * z);
-      return [rho, Math.atan2(y, x), rho === 0 ? 0 : Math.acos(z / rho)];
+    // Convert from cartesian to target
+    switch (to) {
+      case 'cartesian':
+        return z === 0 ? [x, y] : [x, y, z];
+      case 'polar':
+        return [Math.sqrt(x * x + y * y), Math.atan2(y, x)];
+      case 'spherical': {
+        const rho = Math.sqrt(x * x + y * y + z * z);
+        return [rho, Math.atan2(y, x), rho === 0 ? 0 : Math.acos(z / rho)];
+      }
+      case 'cylindrical':
+        return [Math.sqrt(x * x + y * y), Math.atan2(y, x), z];
+      default:
+        throw new Error(`coordinateTransform: unknown target "${to}"`);
     }
-    case 'cylindrical':
-      return [Math.sqrt(x * x + y * y), Math.atan2(y, x), z];
-    default:
-      throw new Error(`coordinateTransform: unknown target "${to}"`);
-  }
-}
+  },
+  'string',
+  'string'
+);
 
 /**
  * Perimeter of a polygon.
