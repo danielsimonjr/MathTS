@@ -21,6 +21,7 @@
  * @packageDocumentation
  */
 
+import type { ChainInstance } from './Chain.js';
 import { Chain, chain as factoryChain } from '../../factories/index.js';
 import { chainableNamespace } from '../../factories/evaluate.js';
 import { help } from '../../help.js';
@@ -77,9 +78,14 @@ function chainWithNativeMethods(
 }
 
 // Keep the typed-function data (`signatures`), so the wrapper reads as the typed `chain`.
-const publicChain: typeof factoryChain = /* #__PURE__ */ Object.assign(
+type NativeChain = {
+  <T>(value: ChainInstance<T>): ChainInstance<T>;
+  <T>(value: T): ChainInstance<T>;
+  (): ChainInstance<undefined>;
+} & typeof factoryChain;
+const publicChain: NativeChain = /* #__PURE__ */ Object.assign(
   chainWithNativeMethods,
   factoryChain
-) as typeof factoryChain;
+) as NativeChain;
 
 export { publicChain as chain };
