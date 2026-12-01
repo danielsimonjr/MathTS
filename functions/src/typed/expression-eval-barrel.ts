@@ -117,3 +117,14 @@ export { typedProbability } from './probability.js';
 // Unit dimensional-analysis functions (to, toBest)
 export * from './unit.js';
 export { typedUnit } from './unit.js';
+
+export {
+  spearman,
+  kendallTau,
+  linregress,
+  pearsonr,
+  spearmanr,
+  kendalltau,
+  kendallTauTest,
+} from '../descriptive-stats.js';
+export { linearRegression } from '../regression-extra.js';

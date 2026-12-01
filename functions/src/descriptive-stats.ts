@@ -1,3 +1,4 @@
+import { mathTyped } from '@danielsimonjr/mathts-core';
 /**
  * Descriptive-statistics composites (Wave A of the domain gap analysis).
  *
@@ -136,7 +137,11 @@ export function rankdata(x: Vec): number[] {
  *
  * @throws if the inputs differ in length or a rank vector is constant.
  */
-export function spearman(x: Vec, y: Vec): number {
+export const spearman = /* @__PURE__ */ mathTyped('spearman', {
+  'any, any': spearmanValue,
+}) as typeof spearmanValue;
+
+function spearmanValue(x: Vec | VectorMatrix, y: Vec | VectorMatrix): number {
   x = numberVector('spearman', x);
   y = numberVector('spearman', y);
   const rx = rankdata(x);
@@ -441,7 +446,11 @@ function _kendallTauCore(
 }
 
 /** Kendall's rank correlation τ for paired samples (τ only; use `kendalltau` for p-value). */
-export function kendallTau(x: Vec, y: Vec): number {
+export const kendallTau = /* @__PURE__ */ mathTyped('kendallTau', {
+  'any, any': kendallTauValue,
+}) as typeof kendallTauValue;
+
+function kendallTauValue(x: Vec | VectorMatrix, y: Vec | VectorMatrix): number {
   x = numberVector('kendallTau', x);
   y = numberVector('kendallTau', y);
   return _kendallTauCore(x, y).tau;
@@ -475,7 +484,11 @@ export interface LinRegressResult {
  * {@link linregressFromFit} (`studentTTwoSidedP`, same incomplete-beta tail as SciPy
  * `t.sf`). Unlike `linearRegression`, a zero-variance predictor does not throw.
  */
-export function linregress(x: Vec, y: Vec): LinRegressResult {
+export const linregress = /* @__PURE__ */ mathTyped('linregress', {
+  'any, any': linregressValue,
+}) as typeof linregressValue;
+
+function linregressValue(x: Vec | VectorMatrix, y: Vec | VectorMatrix): LinRegressResult {
   const xs = numberVector('linregress x', x);
   const ys = numberVector('linregress y', y);
   const n = xs.length;
@@ -572,7 +585,11 @@ function _pearson(x: Vec, y: Vec): number {
 }
 
 /** Pearson correlation **test** (coefficient + two-tailed p, t-test). `scipy.stats.pearsonr`. */
-export function pearsonr(x: Vec, y: Vec): CorrelationTestResult {
+export const pearsonr = /* @__PURE__ */ mathTyped('pearsonr', {
+  'any, any': pearsonrValue,
+}) as typeof pearsonrValue;
+
+function pearsonrValue(x: Vec | VectorMatrix, y: Vec | VectorMatrix): CorrelationTestResult {
   x = numberVector('pearsonr', x);
   y = numberVector('pearsonr', y);
   const r = _pearson(x, y);
@@ -590,7 +607,11 @@ function _corrTPValue(r: number, n: number): number {
 }
 
 /** Spearman rank-correlation **test** (rho + two-tailed p, t-test). `scipy.stats.spearmanr`. */
-export function spearmanr(x: Vec, y: Vec): CorrelationTestResult {
+export const spearmanr = /* @__PURE__ */ mathTyped('spearmanr', {
+  'any, any': spearmanrValue,
+}) as typeof spearmanrValue;
+
+function spearmanrValue(x: Vec | VectorMatrix, y: Vec | VectorMatrix): CorrelationTestResult {
   x = numberVector('spearmanr', x);
   y = numberVector('spearmanr', y);
   const rho = spearman(x, y);
@@ -601,7 +622,11 @@ export function spearmanr(x: Vec, y: Vec): CorrelationTestResult {
  * Kendall's τ **test** — τ_b coefficient; p-value matches SciPy `method='auto'`
  * (exact enumeration for n ≤ 33 without ties, else normal approximation).
  */
-export function kendalltau(x: Vec, y: Vec): CorrelationTestResult {
+export const kendalltau = /* @__PURE__ */ mathTyped('kendalltau', {
+  'any, any': kendalltauValue,
+}) as typeof kendalltauValue;
+
+function kendalltauValue(x: Vec | VectorMatrix, y: Vec | VectorMatrix): CorrelationTestResult {
   x = numberVector('kendalltau', x);
   y = numberVector('kendalltau', y);
   const { tau, Q, hasTies, n } = _kendallTauCore(x, y);
@@ -632,7 +657,11 @@ export interface KendallTauTestResult {
  *
  * @example kendallTauTest([1,2,3,4,5], [1,2,3,4,5]) // { tau: 1, pValue: <small> }
  */
-export function kendallTauTest(x: Vec, y: Vec): KendallTauTestResult {
+export const kendallTauTest = /* @__PURE__ */ mathTyped('kendallTauTest', {
+  'any, any': kendallTauTestValue,
+}) as typeof kendallTauTestValue;
+
+function kendallTauTestValue(x: Vec | VectorMatrix, y: Vec | VectorMatrix): KendallTauTestResult {
   x = numberVector('kendallTauTest', x);
   y = numberVector('kendallTauTest', y);
   const { coefficient, pValue } = kendalltau(x, y);
