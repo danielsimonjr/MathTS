@@ -15,9 +15,9 @@
     "ok->both-throw": 130,
     "ok->kind-differs": 127,
     "ok->mathjs-throws-native-returns": 276,
-    "ok->native-missing": 3,
+    "ok->native-missing": 2,
     "ok->value-differs": 34,
-    "same-as-default": 3053,
+    "same-as-default": 3054,
     "value-differs": 16,
     "value-differs->both-throw": 8,
     "value-differs->mathjs-throws-native-returns": 2,
@@ -3848,16 +3848,6 @@
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function multiplyScalar (expected: bigint or string or boolean or number or Unit or BigNumber o...",
         "native": "{\"k\":\"string\",\"v\":\"3 - 4i\"}"
-      }
-    },
-    {
-      "key": "eval|bigint|format#3: format(pi, 3)",
-      "cls": "ok->native-missing",
-      "verdict": "gap",
-      "note": "format(x, precision) with a bigint precision (what 3 is under number: \"bigint\") is refused",
-      "sample": {
-        "mathjs": "{\"k\":\"string\",\"v\":\"3.14\"}",
-        "native": "Error: Unsupported type of options, number, BigNumber, or object expected"
       }
     },
     {

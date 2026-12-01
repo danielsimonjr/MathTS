@@ -1193,8 +1193,9 @@ function arrayAsSparseOrDense(a: unknown[]): BridgeDenseMatrix | BridgeSparseMat
   return size.length === 2 ? sparseOfSize(a as unknown[][], size) : denseOfSize(a, size);
 }
 
-/** The product of two operands, one of them a matrix, as a boxed dense matrix (a vector gives a vector). */
+/** Multiply native dense operands in their storage, or use the boxed matrix and vector paths. */
 function denseProduct(a: unknown, b: unknown): unknown {
+  if (isDenseMatrix(a) && isDenseMatrix(b)) return backendManager.multiply(a, b);
   if (isNotTwoDimensional(a) || isNotTwoDimensional(b)) return denseVectorProduct(a, b);
   return denseMatrixProduct(a, b);
 }
