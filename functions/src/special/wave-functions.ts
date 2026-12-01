@@ -366,6 +366,9 @@ const LERCH_MAX_TERMS = 200000;
  * lerchPhi(0.5, 2, 1) // ~1.1644810529 (= 2·Li_2(0.5))
  */
 export function lerchPhi(z: f64, s: f64, a: f64): f64 {
+  if (typeof z !== 'number' || typeof s !== 'number' || typeof a !== 'number') {
+    throw new TypeError('lerchPhi: expected three numeric scalars');
+  }
   if (Math.abs(z) >= 1) {
     throw new Error('lerchPhi: only |z| < 1 is supported (analytic continuation not implemented)');
   }
@@ -595,6 +598,9 @@ export interface CoulombFG {
  * across the whole domain — only the sign is needed, not the magnitude).
  */
 function coulombSteed(L: f64, eta: f64, rho: f64): CoulombFG {
+  if (typeof L !== 'number' || typeof eta !== 'number' || typeof rho !== 'number') {
+    throw new TypeError('Coulomb wave functions: expected three numeric scalars');
+  }
   if (rho <= 0) {
     throw prefixedDomainError('coulombG', 'rho must be > 0 (G is singular at the origin)');
   }
