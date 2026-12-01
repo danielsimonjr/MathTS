@@ -46,6 +46,12 @@ export const CALLS: Record<string, unknown[][]> = {
   minSelect: [[xs, 2]],
   maxSelect: [[xs, 2]],
   autoCorrelation: [[xs]],
+  crossCorrelation: [
+    [
+      [1, 2],
+      [3, 4],
+    ],
+  ],
   lagrangeInterp: [[[0, 1, 2], [0, 1, 4], 1.5]],
   add: [
     [1, 2],

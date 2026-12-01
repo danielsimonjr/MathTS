@@ -445,7 +445,12 @@ export const parallelAutoCorr = mathTyped('parallelAutoCorr', {
  * @param b - Second signal
  * @returns Cross-correlation array
  */
-export function crossCorrelation(a: number[], b: number[]): number[] {
+export const crossCorrelation = /* @__PURE__ */ binaryVectorTransform(
+  'crossCorrelation',
+  crossCorrelationValues
+);
+
+function crossCorrelationValues(a: number[], b: number[]): number[] {
   const na: i32 = a.length;
   const nb: i32 = b.length;
   if (na === 0 || nb === 0) return [];
@@ -475,7 +480,7 @@ export function crossCorrelation(a: number[], b: number[]): number[] {
  */
 export const autoCorrelation = /* @__PURE__ */ unaryVectorTransform(
   'autoCorrelation',
-  (a: number[]) => crossCorrelation(a, a)
+  (a: number[]) => crossCorrelationValues(a, a)
 );
 
 // =============================================================================
@@ -1459,12 +1464,7 @@ export const convolve = /* @__PURE__ */ binaryVectorTransform(
  * @param b - Second signal
  * @returns Cross-correlation result
  */
-export const correlate = /* @__PURE__ */ binaryVectorTransform(
-  'correlate',
-  (a: number[], b: number[]): number[] => {
-    return crossCorrelation(a, b);
-  }
-);
+export const correlate = /* @__PURE__ */ binaryVectorTransform('correlate', crossCorrelationValues);
 
 // =============================================================================
 // Export All Signal Functions

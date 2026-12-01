@@ -43,3 +43,24 @@ it('preserves the empty row or column when selecting zero elements', () => {
   expect.assert(emptyColumn instanceof DenseMatrix);
   expect([emptyColumn.rows, emptyColumn.cols]).toEqual([0, 1]);
 });
+
+it('crossCorrelation selects the first matrix operand for mixed storage and orientation', () => {
+  const left = [1, 2];
+  const right = [3, 4];
+  const row = math.sparse([left]);
+  const col = DenseMatrix.fromArray(column(right));
+  expect(math.crossCorrelation(left, right)).toEqual([4, 11, 6]);
+  for (const [a, b, exemplar, values] of [
+    [row, right, row, [[4, 11, 6]]],
+    [left, col, col, [[4], [11], [6]]],
+    [row, col, row, [[4, 11, 6]]],
+  ] as const) {
+    for (const result of [
+      Reflect.apply(math.crossCorrelation, undefined, [a, b]),
+      math.evaluate('crossCorrelation(a,b)', { a, b }),
+    ]) {
+      expect(result).toBeInstanceOf(exemplar.constructor);
+      expect((result as typeof exemplar).toArray()).toEqual(values);
+    }
+  }
+});
