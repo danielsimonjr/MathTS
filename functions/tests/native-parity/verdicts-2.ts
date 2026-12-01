@@ -43,10 +43,6 @@ const BIGINT_PROMOTE = v(
   'needs-review',
   'number: "bigint": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback "number")'
 );
-const UNIT_TRIG = v(
-  'gap',
-  'sin/cos/tan/sec/csc/cot of an angle Unit whose value is a BigNumber (number: "BigNumber") or bigint throw "Unexpected type of angle unit value" (functions/src/typed/trigonometry.ts angle-unit path)'
-);
 const SIZE_ARG = v(
   'gap',
   'size / dimension arguments given as BigNumber, Fraction or bigint (what a literal is under the config) are refused: reshape([...], [2, 3]) "Invalid size for dimension", random([2, 3]) under bigint'
@@ -81,6 +77,10 @@ const COMPARE_TEXT = v(
 );
 
 export const EXAMPLE_VERDICTS: Readonly<Record<string, Verdict>> = {
+  'eval|bigint|atan2#1: angle = 60 deg in rad': v(
+    'gap',
+    'The radian magnitude contains pi; its finite Fraction is only an approximation.'
+  ),
   'eval|default|add#4: "2.3" + "4"': STRING_ADD,
   'eval|default|compareText#7: compareText("B", ["A", "B", "C"])': COMPARE_TEXT,
   'eval|default|equalText#4: equalText("B", ["A", "B", "C"])': COMPARE_TEXT,
@@ -135,7 +135,14 @@ export const EXAMPLE_PATTERNS: ReadonlyArray<VerdictPattern> = [
       'under matrix: "Array" the containers agree (the default-config kind difference disappears)'
     ),
   ],
-  [/^eval\|(BigNumber|bigint)\|(sin|cos|tan|atan2)#/, UNIT_TRIG],
+  [
+    /^eval\|bigint\|(sin|cos|tan|atan2)#/,
+    v(
+      'by-design',
+      'Trigonometry of an exact real input uses the decimal kernel and returns a BigNumber.'
+    ),
+    /->kind-differs$/,
+  ],
   [/^eval\|[^|]+\|(reshape|random|randomInt)#/, SIZE_ARG],
   [/^eval\|[^|]+\|(pow#[34]|schur|lyap|sylvester)/, NONNUMBER_MATRIX],
   [/^eval\|bigint\|set(Difference|Intersect|IsSubset|SymDifference|Union)#/, SET_BIGINT],
@@ -423,7 +430,6 @@ export const CONFIG_VERDICTS: Readonly<Record<string, Verdict>> = {
 };
 
 export const CONFIG_PATTERNS: ReadonlyArray<VerdictPattern> = [
-  [/\|(sin|cos|tan|sec|csc|cot)\(Unit\)$/, UNIT_TRIG, /->native-missing$/],
   [/\|(compare\(Unit,Unit\)|unaryPlus\((boolean|string)\))$/, CONFIG_TYPE],
   [/^Fraction\|(parse|resolve|simplify|simplifyCore|derivative)\(/, FRACTION_PRINT],
   [
