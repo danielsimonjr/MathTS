@@ -65,6 +65,23 @@ export { workerKernel } from './worker-kernels.js';
 
 // Geometry functions (pure math)
 export * from './geometry.js';
+export {
+  quaternionToAxisAngle,
+  quaternionFromRotationMatrix,
+  quaternionToRotationMatrix,
+  quaternionMultiply,
+  quaternionConjugate,
+  quaternionNormalize,
+  quaternionInverse,
+  quaternionFromAxisAngle,
+  quaternionRotate,
+  quaternionSlerp,
+  quaternionToEuler,
+  quaternionLog,
+  quaternionExp,
+  quaternionPow,
+  quaternionFromEuler,
+} from '../geometry/quaternion.js';
 
 // Algebra functions (polynomial, expression manipulation)
 export * from './algebra.js';
