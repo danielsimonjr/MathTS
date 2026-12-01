@@ -1,6 +1,8 @@
 const xs = [1, 2, 3, 4];
 const f64 = new Float64Array(xs);
 const f = (x: number) => x * x - 2;
+const sampleMean = (values: number[]) =>
+  values.reduce((sum, value) => sum + value, 0) / values.length;
 const graph = { A: ['B'], B: [] };
 const I2 = [
   [1, 0],
@@ -14,6 +16,16 @@ const A2 = [
 /** Representative calls — one or more argument lists per export name. */
 export const CALLS: Record<string, unknown[][]> = {
   dct: [[xs]],
+  jackknife: [[xs, sampleMean]],
+  bootstrapCI: [[xs, sampleMean, { seed: 1, resamples: 100 }]],
+  permutationTest: [
+    [
+      [1, 2, 3],
+      [10, 11, 12],
+      (a: number[], b: number[]) => sampleMean(a) - sampleMean(b),
+      { seed: 1, resamples: 100 },
+    ],
+  ],
   distance2D: [
     [
       [0, 0],

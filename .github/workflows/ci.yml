@@ -122,7 +122,7 @@ jobs:
         if: needs.changes.outputs.docs_only == 'true'
         run: |
           echo "Documentation-only changes: skipping build, typecheck, packaging, and consumer checks."
-          echo "Required jobs still run; heavy steps in Test, Coverage, and Browser no-op."
+          echo "Documentation gates run on Test (22.x)."
 
       # `typecheck`, `test` and `test:coverage` read `dist/` of the package they check and of the
       # packages that its tests import or compile. A missing Turbo edge lets the `build` of such a
@@ -460,6 +460,7 @@ jobs:
     name: Benchmark baseline
     runs-on: ubuntu-latest
     needs: changes
+    if: needs.changes.outputs.docs_only != 'true'
     timeout-minutes: 45
     permissions:
       contents: read
@@ -472,29 +473,20 @@ jobs:
           # The A/B step builds the pull request base commit in a worktree, so it needs the history.
           fetch-depth: 0
 
-      - name: Documentation-only pull request
-        if: needs.changes.outputs.docs_only == 'true'
-        run: |
-          echo "Documentation-only changes: skipping benchmark and wall-clock gates."
-
       - name: Setup Bun
-        if: needs.changes.outputs.docs_only != 'true'
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
           bun-version-file: package.json
 
       - name: Setup Node.js 22
-        if: needs.changes.outputs.docs_only != 'true'
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: 22.x
 
       - name: Install dependencies
-        if: needs.changes.outputs.docs_only != 'true'
         run: bun install --frozen-lockfile
 
       - name: Build functions, matrix and compat (pulls core + wasm)
-        if: needs.changes.outputs.docs_only != 'true'
         run: >-
           bunx turbo build
           --filter=@danielsimonjr/mathts-functions
@@ -502,7 +494,6 @@ jobs:
           --filter=@danielsimonjr/mathts-compat
 
       - name: Sprint baseline fingerprints
-        if: needs.changes.outputs.docs_only != 'true'
         run: |
           node --test tools/test/sprint-baseline.test.mjs
           node tools/benchmarks/sprint-baseline.mjs --check
@@ -511,7 +502,6 @@ jobs:
       # A/A control (it must measure a ratio of about 1). It runs before the gates, so a broken
       # harness shows first.
       - name: Wall-clock perf gate tests
-        if: needs.changes.outputs.docs_only != 'true'
         run: node --test tools/test/wall-clock-perf-gate.test.mjs
 
       # Plain `node`: under `bun run` the name `node` resolves to Bun, and a gate would time Bun.
@@ -520,7 +510,6 @@ jobs:
       # bound reaches the limit. A gate that reaches its round cap with the limit still inside
       # the interval fails when its median is at or above the limit.
       - name: Wall-clock perf gates
-        if: needs.changes.outputs.docs_only != 'true'
         run: node tools/test/run-wall-clock-gates.mjs
 
       # The gates above compare the candidate with a fixed reference implementation. Each limit
@@ -534,17 +523,17 @@ jobs:
       # tools/benchmark/ab/allowed-output-changes.json lists the case with its pull request and
       # reason.
       - name: Build every package for the A/B
-        if: needs.changes.outputs.docs_only != 'true' && github.event_name == 'pull_request'
+        if: github.event_name == 'pull_request'
         run: bun run build
 
       - name: Build the base tree
-        if: needs.changes.outputs.docs_only != 'true' && github.event_name == 'pull_request'
+        if: github.event_name == 'pull_request'
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: node tools/benchmark/ab/make-base.mjs --ref "$BASE_SHA"
 
       - name: Base-against-head perf gate
-        if: needs.changes.outputs.docs_only != 'true' && github.event_name == 'pull_request'
+        if: github.event_name == 'pull_request'
         run: >-
           node tools/benchmark/ab/run.mjs --slow-only --slow-limit 1.25 --engine node
           --only "median n = 100,000"
@@ -646,6 +635,7 @@ jobs:
     runs-on: ubuntu-latest
     # Runs in parallel with Compile & Lint: this job builds everything it needs itself.
     needs: [changes]
+    if: needs.changes.outputs.docs_only != 'true'
     # A hang guard, not a performance budget. The single coverage run took 16 to 17 minutes
     # on three runs of 2026-11-30 and was cancelled at the former limit of 20 on a fourth,
     # with every finished suite passing.
@@ -657,23 +647,15 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Documentation-only pull request
-        if: needs.changes.outputs.docs_only == 'true'
-        run: |
-          echo "Documentation-only changes: skipping coverage suite."
-
       - name: Setup Bun
-        if: needs.changes.outputs.docs_only != 'true'
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
           bun-version-file: package.json
 
       - name: Check Bun matches the packageManager pin
-        if: needs.changes.outputs.docs_only != 'true'
         run: node tools/test/check-bun-version.mjs
 
       - name: Install dependencies
-        if: needs.changes.outputs.docs_only != 'true'
         run: bun install --frozen-lockfile
 
       # `bun run build` compiles the AssemblyScript wasm itself: turbo.json orders
@@ -681,7 +663,6 @@ jobs:
       # copy-wasm.mjs steps fail when the binary is missing. (A separate `build:wasm` step
       # used to paper over a race between that copy and `asc`.)
       - name: Build
-        if: needs.changes.outputs.docs_only != 'true'
         run: bun run build
 
       # The Bun-runtime suite, ONCE: `bun run test:coverage` runs every package's suite
@@ -692,7 +673,6 @@ jobs:
       # on a Node version. Node 22 is set up so that a tool that starts real Node sees the
       # runtime that the former Test (22.x) run of this step saw.
       - name: Setup Node.js 22
-        if: needs.changes.outputs.docs_only != 'true'
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: 22.x
@@ -701,7 +681,6 @@ jobs:
       # TURBO_CONCURRENCY=2: ubuntu-latest (26.04) once aborted this job with SIGABRT /
       # "Out of memory" (exit 137) when Turbo ran every package's coverage task at once.
       - name: Test with coverage (Bun runtime, single run)
-        if: needs.changes.outputs.docs_only != 'true'
         shell: bash
         run: bun run test:coverage 2>&1 | tee test-output.log
         env:
@@ -713,19 +692,16 @@ jobs:
       # reads the `test:coverage` tasks of the single run above (and still accepts a plain
       # `bun run test` log): its own tests run first.
       - name: Skip budget
-        if: needs.changes.outputs.docs_only != 'true'
         run: |
           node --test tools/test/check-skip-budget.test.mjs
           node tools/test/check-skip-budget.mjs test-output.log
 
       - name: Per-package coverage floors
-        if: needs.changes.outputs.docs_only != 'true'
         run: |
           node --test tools/test/check-coverage-floors.test.mjs
           node tools/test/check-coverage-floors.mjs
 
       - name: Upload coverage to Codecov
-        if: needs.changes.outputs.docs_only != 'true'
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
@@ -737,6 +713,7 @@ jobs:
     runs-on: ubuntu-24.04
     # Runs in parallel with Compile & Lint: this job builds everything it needs itself.
     needs: [changes]
+    if: needs.changes.outputs.docs_only != 'true'
     timeout-minutes: 20
 
     steps:
@@ -745,31 +722,21 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Documentation-only pull request
-        if: needs.changes.outputs.docs_only == 'true'
-        run: |
-          echo "Documentation-only changes: skipping browser smoke tests."
-
       - name: Setup Bun
-        if: needs.changes.outputs.docs_only != 'true'
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
           bun-version-file: package.json
 
       - name: Check Bun matches the packageManager pin
-        if: needs.changes.outputs.docs_only != 'true'
         run: node tools/test/check-bun-version.mjs
 
       - name: Install Mesa lavapipe (software Vulkan adapter for WebGPU)
-        if: needs.changes.outputs.docs_only != 'true'
         run: sudo bash tools/ci/apt-install.sh install mesa-vulkan-drivers libegl1
 
       - name: Install dependencies
-        if: needs.changes.outputs.docs_only != 'true'
         run: bun install --frozen-lockfile
 
       - name: Install Playwright OS dependencies
-        if: needs.changes.outputs.docs_only != 'true'
         run: |
           pkg_file=$(mktemp)
           node tools/ci/playwright-chromium-apt-packages.mjs >"$pkg_file"
@@ -778,7 +745,6 @@ jobs:
           sudo bash tools/ci/apt-install.sh install "${pw_pkgs[@]}"
 
       - name: Install Playwright browsers
-        if: needs.changes.outputs.docs_only != 'true'
         run: bunx --bun playwright install chromium
 
       # `bun run build` compiles the AssemblyScript wasm itself: turbo.json orders
@@ -786,11 +752,9 @@ jobs:
       # copy-wasm.mjs steps fail when the binary is missing. (A separate `build:wasm` step
       # used to paper over a race between that copy and `asc`.)
       - name: Build (required for workspace package resolution)
-        if: needs.changes.outputs.docs_only != 'true'
         run: bun run build
 
       - name: Browser smoke tests (WebGPU)
-        if: needs.changes.outputs.docs_only != 'true'
         run: bun run test:browser
         env:
           LIBGL_ALWAYS_SOFTWARE: '1'
