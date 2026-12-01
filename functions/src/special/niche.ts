@@ -51,6 +51,9 @@ const RELTOL = 1e-16;
  * polylog(1, 0.5) // ~0.6931471806 (= -ln(0.5) = ln 2)
  */
 export function polylog(s: f64, z: f64): f64 {
+  if (typeof s !== 'number' || typeof z !== 'number') {
+    throw new TypeError('polylog: expected numeric scalars');
+  }
   if (Math.abs(z) >= 1) {
     throw new Error('polylog: only |z| < 1 is supported (analytic continuation not implemented)');
   }
