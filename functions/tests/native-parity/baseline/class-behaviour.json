@@ -3,42 +3,12 @@
   "mathjsVersion": "15.3.0",
   "counts": {
     "both-throw": 1,
-    "native-missing": 116,
+    "native-missing": 110,
     "native-throws-other": 1,
-    "ok": 3482,
+    "ok": 3488,
     "value-differs": 23
   },
   "entries": [
-    {
-      "key": "BigNumber.prototype.clamp(bn(0),bn(0.5))",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "note": "clamp of BigNumbers: the function clamp takes numbers only",
-      "sample": {
-        "mathjs": "{\"k\":\"BigNumber\",\"v\":0.5}",
-        "native": "TypeError: clamp: expects number data, got a BigNumber"
-      }
-    },
-    {
-      "key": "BigNumber.prototype.clampedTo(bn(0),bn(0.5))",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "note": "clamp of BigNumbers: the function clamp takes numbers only",
-      "sample": {
-        "mathjs": "{\"k\":\"BigNumber\",\"v\":0.5}",
-        "native": "TypeError: clamp: expects number data, got a BigNumber"
-      }
-    },
-    {
-      "key": "BigNumber.prototype.decimalPlaces()",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "note": "number of decimal places / significant digits of a BigNumber: no native member or function",
-      "sample": {
-        "mathjs": "{\"k\":\"number\",\"v\":2}",
-        "native": "TypeError: BigNumber has no method decimalPlaces"
-      }
-    },
     {
       "key": "BigNumber.prototype.divToInt(bn(0.3))",
       "cls": "native-missing",
@@ -57,36 +27,6 @@
       "sample": {
         "mathjs": "{\"k\":\"BigNumber\",\"v\":2}",
         "native": "TypeError: BigNumber has no method dividedToIntegerBy"
-      }
-    },
-    {
-      "key": "BigNumber.prototype.dp()",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "note": "number of decimal places / significant digits of a BigNumber: no native member or function",
-      "sample": {
-        "mathjs": "{\"k\":\"number\",\"v\":2}",
-        "native": "TypeError: BigNumber has no method dp"
-      }
-    },
-    {
-      "key": "BigNumber.prototype.precision()",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "note": "number of decimal places / significant digits of a BigNumber: no native member or function",
-      "sample": {
-        "mathjs": "{\"k\":\"number\",\"v\":2}",
-        "native": "TypeError: BigNumber has no method precision"
-      }
-    },
-    {
-      "key": "BigNumber.prototype.sd()",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "note": "number of decimal places / significant digits of a BigNumber: no native member or function",
-      "sample": {
-        "mathjs": "{\"k\":\"number\",\"v\":2}",
-        "native": "TypeError: BigNumber has no method sd"
       }
     },
     {

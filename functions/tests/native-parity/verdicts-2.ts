@@ -318,17 +318,6 @@ export const CLASS_PATTERNS: ReadonlyArray<VerdictPattern> = [
     ),
   ],
   [
-    /^BigNumber\.prototype\.(clamp|clampedTo)\(/,
-    v('gap', 'clamp of BigNumbers: the function clamp takes numbers only'),
-  ],
-  [
-    /^BigNumber\.prototype\.(dp|decimalPlaces|sd|precision)\(/,
-    v(
-      'gap',
-      'number of decimal places / significant digits of a BigNumber: no native member or function'
-    ),
-  ],
-  [
     /^BigNumber\.prototype\.(divToInt|dividedToIntegerBy)\(/,
     v('equivalent-route', 'fix(divide(a, b)); no single member'),
   ],
