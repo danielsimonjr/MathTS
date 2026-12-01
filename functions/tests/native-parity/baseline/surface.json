@@ -23,7 +23,7 @@
       "value-differs": 5
     },
     "classes": {
-      "BigNumber:by-design": 99,
+      "BigNumber:by-design": 97,
       "Chain:by-design": 80,
       "Complex:missing": 8,
       "DenseMatrix:alias": 1,
@@ -518,21 +518,7 @@
     {
       "surface": "BigNumber",
       "side": "prototype",
-      "name": "toFraction",
-      "status": "by-design",
-      "ref": "core decimal, not decimal.js (#1824)"
-    },
-    {
-      "surface": "BigNumber",
-      "side": "prototype",
       "name": "toHex",
-      "status": "by-design",
-      "ref": "core decimal, not decimal.js (#1824)"
-    },
-    {
-      "surface": "BigNumber",
-      "side": "prototype",
-      "name": "toNearest",
       "status": "by-design",
       "ref": "core decimal, not decimal.js (#1824)"
     },
@@ -1638,7 +1624,7 @@
   "nativeExtraPrototypeNames": {
     "Complex": 13,
     "Fraction": 26,
-    "BigNumber": 27,
+    "BigNumber": 28,
     "Unit": 3,
     "DenseMatrix": 6,
     "SparseMatrix": 6,
