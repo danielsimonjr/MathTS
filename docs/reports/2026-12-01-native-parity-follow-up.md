@@ -72,3 +72,20 @@ The full native functions suite on the joint numeric and matrix checkout passed 
 At main revision `6321c2e`, direct calls to the built native entry produced `1230` for `format(bignumber('1234.5678'), 3)`, `1.23 - 2.35i` for fixed two-place formatting of `complex(1.23456, -2.34567)`, and `1/2 m` for `unit(fraction(1, 2), 'm').toString()`. The 29 baseline checks passed on that revision. Numeric-string addition still raised a type error there. The integrated numeric-string branch passed its 161 focused tests and all 29 baseline checks against that main revision.
 
 The matrix audit in #1968 now exercises every eligible fixture for each function. Adding odd-length forward and inverse frequency shifts alongside the even-length cases yielded 219 fixtures across 217 functions on the joint checkout. All 219 passed through both direct calls and expressions. Each of the three separate storage runs passed all 80 table fixtures.
+
+## Collection coverage and expression adapter removal (#1873)
+
+The acceptance test has two independent dimensions. Each eligible public collection overload needs a representative input, and each input needs a mathematical reference result through both the programmatic and expression APIs. A passing fixture count measures the second dimension for the cases already registered.
+
+At main revision `c345284`, the strict runner exercised 191 functions. Of these, 130 passed the direct-call contract and 78 passed both entry points. A combined development checkout for draft #1958 passed 219 fixtures across 217 functions, including all 80 table fixtures in boxed sparse, native dense and native sparse form. An independent review then found public functions without applicable fixture entries. Comparing equivalent arrays and matrices before and after adapter removal exposed the following cases.
+
+| Function                        | Reference result or contract                                                                         | Observed matrix behavior on the adapter-removal candidate |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| minSelect and maxSelect         | Selecting two elements from [7, 2, 5] yields [2, 5] and [7, 5], respectively                         | Both returned an empty result                             |
+| mutualInformation               | Identical balanced binary samples have mutual information ln(2)                                      | Returned zero                                             |
+| trapz                           | The audited sample has integral 7.5                                                                  | Returned zero                                             |
+| autoCorrelation and unwrapPhase | The array input provides a finite reference vector                                                   | Matrix inputs threw                                       |
+| leastSquares                    | A full-rank 3-by-2 system with a length-three response gives coefficients [2, 3] in the audited case | Returned NaN coefficients                                 |
+| griddata                        | Four scattered samples on a two-by-two grid reproduce [[0, 1], [2, 3]]                               | Returned an empty array                                   |
+
+PR #1972 covers selection and correlation, and #1973 covers mutual information. Track each additional fix and its regression fixture in #1873. Before marking #1958 ready, reconcile the declared collection overloads with the executable cases, record why any overload is excluded, and rerun the integrated checks after the native dependencies merge. Functions accepting callbacks, returning records, or returning scalars need cases that verify their individual contracts.
