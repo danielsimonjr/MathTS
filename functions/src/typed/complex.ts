@@ -13,7 +13,13 @@
  * @packageDocumentation
  */
 
-import { mathTyped, Complex, BigNumber, type UnitInstance } from '@danielsimonjr/mathts-core';
+import {
+  mathTyped,
+  Complex,
+  BigNumber,
+  Fraction,
+  type UnitInstance,
+} from '@danielsimonjr/mathts-core';
 
 // =============================================================================
 // Internal helpers
@@ -82,7 +88,7 @@ export const arg = mathTyped('arg', {
 /**
  * Compute the complex conjugate of a value.
  * For a complex number `a + bi`, the conjugate is `a - bi`.
- * For real numbers (number, bigint, BigNumber), the value is returned as-is
+ * For real numbers (number, bigint, Fraction, BigNumber), the value is returned as-is
  * (real numbers are self-conjugate). A Unit gives the same unit with the conjugated value.
  *
  * For arrays and matrices, the function is applied element-wise. A Matrix gives a Matrix.
@@ -129,7 +135,7 @@ export const conj = mathTyped('conj', {
 /**
  * Get the imaginary part of a complex number.
  * For a complex number `a + bi`, the function returns `b`.
- * For real numbers (number, bigint, BigNumber), returns 0.
+ * For real numbers (number, bigint, Fraction, BigNumber), returns 0.
  *
  * For arrays and matrices, the function is applied element-wise. A Matrix gives a Matrix.
  *
@@ -144,6 +150,8 @@ export const im = mathTyped('im', {
   number: (_x: number): number => 0,
 
   bigint: (_x: bigint): number => 0,
+
+  Fraction: (_x: Fraction): Fraction => new Fraction(0),
 
   BigNumber: (_x: BigNumber): BigNumber => BigNumber.fromNumber(0),
 
@@ -163,7 +171,7 @@ export const im = mathTyped('im', {
 /**
  * Get the real part of a complex number.
  * For a complex number `a + bi`, the function returns `a`.
- * For real numbers (number, bigint, BigNumber), returns the value itself.
+ * For real numbers (number, bigint, Fraction, BigNumber), returns the value itself.
  *
  * For arrays and matrices, the function is applied element-wise. A Matrix gives a Matrix.
  *
@@ -178,6 +186,8 @@ export const re = mathTyped('re', {
   number: (x: number): number => x,
 
   bigint: (x: bigint): bigint => x,
+
+  Fraction: (x: Fraction): Fraction => x,
 
   BigNumber: (x: BigNumber): BigNumber => x,
 

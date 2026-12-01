@@ -256,7 +256,6 @@ const PLAIN_NOT_SCALAR: Record<string, string> = {
   inCircle: 'takes point arrays',
   integerNthRoot: 'takes a bigint',
   invFourier: 'takes a coefficient array',
-  mutualInformation: 'takes two sample arrays',
   orient2D: 'takes point arrays',
   orient3D: 'takes point arrays',
   polygonArea: 'takes a vertex array',
