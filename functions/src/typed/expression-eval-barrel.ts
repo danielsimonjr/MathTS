@@ -108,3 +108,10 @@ export { typedProbability } from './probability.js';
 // Unit dimensional-analysis functions (to, toBest)
 export * from './unit.js';
 export { typedUnit } from './unit.js';
+
+export { halfspaceIntersection } from '../geometry/halfspace-intersection.js';
+export { convexHull } from '../geometry/hull.js';
+export { delaunay } from '../geometry/delaunay.js';
+export { alphaShape } from '../geometry/alpha-shape.js';
+export { sphericalVoronoi } from '../geometry/spherical-voronoi.js';
+export { boundingBox, procrustes } from '../geometry/geometry-extra.js';
