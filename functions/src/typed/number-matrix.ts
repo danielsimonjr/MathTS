@@ -192,6 +192,7 @@ export function numberVector(name: string, x: ArrayLike<unknown>): number[] {
   return out;
 }
 
+/** A boxed or native matrix accepted by vector operations after its shape is checked. */
 export type VectorMatrix = Extract<DecompositionMatrixInput, { toArray(): unknown }>;
 
 /** A coordinate vector as an array, a boxed vector or a single row or column matrix. */
