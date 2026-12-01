@@ -1,0 +1,1 @@
+- Evaluate irrational constants at the active precision for bigint expressions such as atan2(2, 2) / pi. (#1875)
