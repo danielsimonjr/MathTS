@@ -277,7 +277,6 @@ const PLAIN_NOT_SCALAR: Record<string, string> = {
 const PLAIN_THROWS_ON_NAN: Record<string, string[]> = {
   clebschGordan: ['RangeError'],
   integerSqrt: ['RangeError'],
-  logsumexp: ['TypeError'],
   mvnPdf: ['Error'],
   trapz: ['TypeError'],
   truncatedNormalMean: ['RangeError'],
