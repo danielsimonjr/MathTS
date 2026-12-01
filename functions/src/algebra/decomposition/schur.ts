@@ -1,3 +1,5 @@
+import { decimalSchur } from './decimal-schur.js';
+import type { BigNumber } from '@danielsimonjr/mathts-core';
 import { factory } from '../../utils/factory.js';
 import { matrixSchur, DenseMatrix as NativeDenseMatrix } from '@danielsimonjr/mathts-matrix';
 import type { TypedFunction } from '../../core/function/typed.js';
@@ -50,25 +52,28 @@ interface SchurArrayResult {
 interface Dependencies {
   typed: TypedFunction;
   matrix: MatrixConstructor;
+  qr: (data: BigNumber[][]) => { Q: BigNumber[][] };
+  multiply: (a: BigNumber[][], b: BigNumber[][]) => BigNumber[][];
 }
 
 const name = 'schur';
-const dependencies = ['typed', 'matrix'];
+const dependencies = ['typed', 'matrix', 'qr', 'multiply'];
 
 export const createSchur = /* #__PURE__ */ factory(
   name,
   dependencies,
-  ({ typed, matrix }: Dependencies) => {
+  ({ typed, matrix, qr, multiply }: Dependencies) => {
     /**
      *
      * Performs a real Schur decomposition of the real matrix A = UTU' where U is orthogonal
      * and T is upper quasi-triangular.
      * https://en.wikipedia.org/wiki/Schur_decomposition
      *
-     * Delegates to the maintained, oracle-pinned real-Schur primitive
+     * Number inputs use the maintained, oracle-pinned real-Schur primitive
      * `matrixSchur` in `@danielsimonjr/mathts-matrix` (Francis QR with double
      * shifts + real-2×2 standardization). This is the `native-accel` pattern
-     * already used for `eigs`/`det`/`inv`. The previous in-package
+     * already used for `eigs`/`det`/`inv`. BigNumber, Fraction and bigint inputs use
+     * native decimal QR and return BigNumber factors. The previous in-package
      * unshifted-QR-iteration fallback was broken — its convergence check
      * `norm(subtract(A, A0))` routed through the L2 matrix norm's
      * `eigs(...).values.toArray()`, which crashed because the factory
@@ -109,17 +114,21 @@ export const createSchur = /* #__PURE__ */ factory(
      * plain 2-D array. Returns U and T wrapped in the factory `matrix` type.
      */
     function _schur(data: unknown[][]): SchurResult {
-      if (!isPlainNumberMatrix(data)) {
-        throw new TypeError('schur: only real (number) matrices are supported');
-      }
       const n = data.length;
-      if (n === 0 || (data[0]?.length ?? 0) !== n) {
+      if (n === 0 || data.some((row) => !Array.isArray(row) || row.length !== n)) {
         throw notSquareError('schur: matrix must be square (real Schur decomposition)');
       }
 
-      const { Q, T } = matrixSchur(NativeDenseMatrix.fromArray(data as number[][]));
-      const U = matrix(Q.toArray() as unknown[][]);
-      const Tmatrix = matrix(T.toArray() as unknown[][]);
+      let U: Matrix, Tmatrix: Matrix;
+      if (isPlainNumberMatrix(data)) {
+        const { Q, T } = matrixSchur(NativeDenseMatrix.fromArray(data as number[][]));
+        U = matrix(Q.toArray());
+        Tmatrix = matrix(T.toArray());
+      } else {
+        const factors = decimalSchur(data, (x) => qr(x).Q, multiply);
+        U = matrix(factors.U);
+        Tmatrix = matrix(factors.T);
+      }
 
       return {
         U,
