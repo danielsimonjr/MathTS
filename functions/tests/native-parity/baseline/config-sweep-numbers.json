@@ -3,9 +3,9 @@
   "mathjsVersion": "15.3.0",
   "counts": {
     "both-throw": 1,
-    "kind-differs": 3,
+    "kind-differs": 4,
     "mathjs-throws-native-returns": 4,
-    "ok": 66,
+    "ok": 65,
     "ok->both-throw": 15,
     "ok->kind-differs": 8,
     "ok->mathjs-throws-native-returns": 42,
@@ -1058,6 +1058,15 @@
       "sample": {
         "mathjs": "{\"k\":\"number\",\"v\":155117520}",
         "native": "{\"k\":\"bigint\",\"v\":\"155117520\"}"
+      }
+    },
+    {
+      "key": "probe|bigint|factorial(25)",
+      "cls": "kind-differs",
+      "verdict": "unreviewed",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":1.551121004e+25}",
+        "native": "{\"k\":\"bigint\",\"v\":\"15511210043330985984000000\"}"
       }
     },
     {

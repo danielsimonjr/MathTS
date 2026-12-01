@@ -16,7 +16,7 @@ Use the operation’s mathematical contract to select the result type. Integer c
 
 ### Integer counting functions
 
-**gap** (3 cases). Bell numbers and compositions count discrete objects. Return bigint for bigint inputs.
+**by-design** (3 cases). Expressions and direct calls share the exact bigint implementation for Bell numbers and compositions.
 
 `bellNumbers#0: bellNumbers(3)`, `bellNumbers#1: bellNumbers(8)`, `composition#0: composition(5, 3)`.
 

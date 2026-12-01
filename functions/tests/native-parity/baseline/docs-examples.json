@@ -13,11 +13,11 @@
     "not-run": 10,
     "ok": 1786,
     "ok->both-throw": 144,
-    "ok->kind-differs": 98,
+    "ok->kind-differs": 101,
     "ok->mathjs-throws-native-returns": 262,
     "ok->native-missing": 34,
     "ok->value-differs": 33,
-    "same-as-default": 3052,
+    "same-as-default": 3049,
     "value-differs": 16,
     "value-differs->both-throw": 8,
     "value-differs->mathjs-throws-native-returns": 2,
@@ -3543,21 +3543,21 @@
     {
       "key": "eval|bigint|bellNumbers#0: bellNumbers(3)",
       "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "Bell numbers and compositions should count with bigint. (#1875)",
+      "verdict": "by-design",
+      "note": "Bell numbers and compositions return exact bigint counts for bigint operands. (#1875)",
       "sample": {
         "mathjs": "{\"k\":\"number\",\"v\":5}",
-        "native": "{\"k\":\"BigNumber\",\"v\":5}"
+        "native": "{\"k\":\"bigint\",\"v\":\"5\"}"
       }
     },
     {
       "key": "eval|bigint|bellNumbers#1: bellNumbers(8)",
       "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "Bell numbers and compositions should count with bigint. (#1875)",
+      "verdict": "by-design",
+      "note": "Bell numbers and compositions return exact bigint counts for bigint operands. (#1875)",
       "sample": {
         "mathjs": "{\"k\":\"number\",\"v\":4140}",
-        "native": "{\"k\":\"BigNumber\",\"v\":4140}"
+        "native": "{\"k\":\"bigint\",\"v\":\"4140\"}"
       }
     },
     {
@@ -3723,11 +3723,11 @@
     {
       "key": "eval|bigint|composition#0: composition(5, 3)",
       "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "Bell numbers and compositions should count with bigint. (#1875)",
+      "verdict": "by-design",
+      "note": "Bell numbers and compositions return exact bigint counts for bigint operands. (#1875)",
       "sample": {
         "mathjs": "{\"k\":\"number\",\"v\":6}",
-        "native": "{\"k\":\"BigNumber\",\"v\":6}"
+        "native": "{\"k\":\"bigint\",\"v\":\"6\"}"
       }
     },
     {
@@ -3937,6 +3937,22 @@
       }
     },
     {
+      "key": "eval|bigint|factorial#0: 5!",
+      "cls": "ok->kind-differs",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":120}",
+        "native": "{\"k\":\"bigint\",\"v\":\"120\"}"
+      }
+    },
+    {
+      "key": "eval|bigint|factorial#2: 3!",
+      "cls": "ok->kind-differs",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":6}",
+        "native": "{\"k\":\"bigint\",\"v\":\"6\"}"
+      }
+    },
+    {
       "key": "eval|bigint|fft#0: fft([[1, 0], [1, 0]])",
       "cls": "ok->both-throw",
       "sample": {
@@ -3992,6 +4008,14 @@
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function multiplyScalar (expected: bigint or string or boolean or number or Unit or BigNumber o...",
         "native": "{\"k\":\"Object\",\"v\":[[\"h\",{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Complex\",\"v\":[0.5,0]},{\"k\":\"Complex\",\"v\":[0.4999989542,0.002045318412]},{\"k\":\"Complex\",\"v\":[0.499995816..."
+      }
+    },
+    {
+      "key": "eval|bigint|gamma#1: 3!",
+      "cls": "ok->kind-differs",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":6}",
+        "native": "{\"k\":\"bigint\",\"v\":\"6\"}"
       }
     },
     {

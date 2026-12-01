@@ -104,6 +104,17 @@ export { typedString } from './string.js';
 export * from './probability.js';
 export { typedProbability } from './probability.js';
 
+// Expressions use the same exact integer operations as the native functions entry.
+export {
+  factorial,
+  stirlingS2,
+  bellNumbers,
+  catalan,
+  composition,
+  invmod,
+  isPrime,
+} from './exact-counting.js';
+
 // Unit dimensional-analysis functions (to, toBest)
 export * from './unit.js';
 export { typedUnit } from './unit.js';

@@ -193,7 +193,10 @@ export const EXAMPLE_PATTERNS: ReadonlyArray<VerdictPattern> = [
   ],
   [
     /^eval\|bigint\|(bellNumbers#0|bellNumbers#1|composition#0):/,
-    v('gap', 'Bell numbers and compositions should count with bigint. (#1875)'),
+    v(
+      'by-design',
+      'Bell numbers and compositions return exact bigint counts for bigint operands. (#1875)'
+    ),
     /^ok->kind-differs$/,
   ],
   [
