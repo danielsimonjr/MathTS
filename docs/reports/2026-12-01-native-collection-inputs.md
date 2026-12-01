@@ -23,10 +23,12 @@ Of 168 candidate exports, 23 lacked a usable reference result for their chosen f
 
 ## Reading the results
 
-- `match` means the result agrees after converting a top-level matrix to its Array representation. Dedicated tests verify concrete matrix storage, orientation and empty dimensions.
+- `match` means the result agrees after converting matrices, including matrices in a list of wavelet bands, to their Array representations. Dedicated tests verify concrete matrix storage, orientation and empty dimensions.
 - `array` means the Array input and boxed Matrix input both returned equivalent JavaScript arrays. A vector transform, a list of graph components and a list of decomposition records can have different return contracts.
 - `different value` and `throws` identify reproducible direct-call candidates for investigation. A numeric array may represent dimensions, a coordinate vector, or a matrix, so its role must be confirmed before changing dispatch.
 - `missing name` means the expression evaluator could not resolve the export. Many of these functions are MathTS extensions. This measures agreement between native entry points separately from comparison with mathjs.
+
+For Gaussian KDE the audit compares the fitted bandwidth and densities evaluated at −1, 0 and 1. Each fit creates a fresh evaluation function, so function identity cannot establish agreement.
 
 The baseline exercises boxed dense matrices. Individual function tests cover sparse matrices, matrix-package classes, mixed Array and Matrix operands, and configuration-dependent results.
 

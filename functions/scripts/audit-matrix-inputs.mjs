@@ -21,13 +21,21 @@ function usable(args) {
 }
 
 function arrayForm(x) {
-  return typeof x?.toArray === 'function' ? x.toArray() : x;
+  if (typeof x?.toArray === 'function') return x.toArray();
+  return Array.isArray(x) ? x.map(arrayForm) : x;
 }
 
-async function classify(expected, invoke) {
+function observed(name, value) {
+  if (name === 'gaussianKDE')
+    return { bandwidth: value.bandwidth, densities: value.evaluate([-1, 0, 1]) };
+  return arrayForm(value);
+}
+
+async function classify(name, expected, invoke) {
   try {
     const value = await invoke();
-    if (!isDeepStrictEqual(arrayForm(value), arrayForm(expected))) return 'different value';
+    if (!isDeepStrictEqual(observed(name, value), observed(name, expected)))
+      return 'different value';
     if (Array.isArray(expected) && Array.isArray(value)) return 'array';
     return 'match';
   } catch (error) {
@@ -44,9 +52,9 @@ async function check({ name, args }) {
   )
     return ['invalid reference'];
   const boxed = () => structuredClone(args).map((x) => (numericArray(x) ? math.matrix(x) : x));
-  const direct = await classify(expected, () => math[name](...boxed()));
+  const direct = await classify(name, expected, () => math[name](...boxed()));
   const names = args.map((_, i) => 'arg' + i);
-  const expression = await classify(expected, () => {
+  const expression = await classify(name, expected, () => {
     const scope = Object.fromEntries(boxed().map((v, i) => [names[i], v]));
     return math.evaluate(name + '(' + names.join(',') + ')', scope);
   });
