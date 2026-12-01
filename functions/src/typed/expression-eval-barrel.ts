@@ -21,8 +21,8 @@ export { typedStatistics } from './statistics.js';
 
 // Signal processing functions (parallel-first)
 export * from './signal.js';
-export { firls, remez } from '../signal/fir-smoothing.js';
-export { zpk2sos, sosfilt } from '../signal/iir-design.js';
+export { firls, remez, savgol, wiener, deconvolve } from '../signal/fir-smoothing.js';
+export { zpk2sos, sosfilt, bilinear } from '../signal/iir-design.js';
 export { cwt, idwt, wavedec, waverec } from '../signal/wavelets.js';
 export {
   findPeaks,
@@ -136,3 +136,6 @@ export { typedProbability } from './probability.js';
 // Unit dimensional-analysis functions (to, toBest)
 export * from './unit.js';
 export { typedUnit } from './unit.js';
+
+export { lfilter, lfilterZi, filtfilt } from '../signal-filter-extra.js';
+export { fftn } from '../signal/fft-helpers.js';

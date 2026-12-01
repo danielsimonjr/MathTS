@@ -327,9 +327,21 @@ function trimLeadingZeros(coeffs: number[]): number[] {
  * done — the caller pre-warps `fs`/critical frequencies if needed). Matches
  * `scipy.signal.bilinear(b, a, fs)`.
  */
-export function bilinear(bIn: Vec, aIn: Vec, fs: number): { b: number[]; a: number[] } {
-  const bTrim = trimLeadingZeros(numberVector('bilinear', bIn));
-  const aTrim = trimLeadingZeros(numberVector('bilinear', aIn));
+export const bilinear = /* @__PURE__ */ mathTyped('bilinear', {
+  'any, any, number': bilinearValue,
+}) as typeof bilinearValue;
+
+function bilinearValue(
+  bIn: Vec | VectorMatrix,
+  aIn: Vec | VectorMatrix,
+  fs: number
+): { b: number[]; a: number[] } {
+  const bTrim = trimLeadingZeros(
+    numberVector('bilinear', matrixVector(bIn) ? vectorMatrixEntries('bilinear', bIn) : bIn)
+  );
+  const aTrim = trimLeadingZeros(
+    numberVector('bilinear', matrixVector(aIn) ? vectorMatrixEntries('bilinear', aIn) : aIn)
+  );
   const Q = bTrim.length - 1;
   const P = aTrim.length - 1;
   const N = Math.max(P, Q);
