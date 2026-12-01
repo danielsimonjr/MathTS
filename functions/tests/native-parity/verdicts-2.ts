@@ -47,10 +47,6 @@ const SIZE_ARG = v(
   'gap',
   'size / dimension arguments given as BigNumber, Fraction or bigint (what a literal is under the config) are refused: reshape([...], [2, 3]) "Invalid size for dimension", random([2, 3]) under bigint'
 );
-const NONNUMBER_MATRIX = v(
-  'gap',
-  'matrix algorithms that accept only number elements: pow(matrix, n), schur, lyap, sylvester with BigNumber or bigint entries ("DenseMatrix nested array must contain numbers", "schur: only real (number) matrices")'
-);
 const CONFIG_TYPE = v(
   'gap',
   'the result type does not follow config.number: compare(...), re/im and unary plus of a boolean/string give a number where mathjs gives the configured type (BigNumber, Fraction, bigint)'
@@ -176,7 +172,14 @@ export const EXAMPLE_PATTERNS: ReadonlyArray<VerdictPattern> = [
     ),
     /->kind-differs$/,
   ],
-  [/^eval\|[^|]+\|schur/, NONNUMBER_MATRIX],
+  [
+    /^eval\|Fraction\|schur#[02]:/,
+    v(
+      'native-better',
+      'Native decimal Schur factors reconstruct the rational input and preserve orthogonality (#1875).'
+    ),
+    /->mathjs-throws-native-returns$/,
+  ],
   [
     /^eval\|bigint\|setMultiplicity#/,
     v(

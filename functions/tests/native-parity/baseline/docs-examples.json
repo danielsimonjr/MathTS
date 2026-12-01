@@ -17,11 +17,10 @@
     "ok->mathjs-throws-native-returns": 276,
     "ok->native-missing": 2,
     "ok->value-differs": 34,
-    "same-as-default": 3060,
+    "same-as-default": 3064,
     "value-differs": 16,
-    "value-differs->both-throw": 8,
-    "value-differs->mathjs-throws-native-returns": 2,
-    "value-differs->native-missing": 4
+    "value-differs->both-throw": 6,
+    "value-differs->mathjs-throws-native-returns": 4
   },
   "entries": [
     {
@@ -362,26 +361,6 @@
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function row (expected: number or bigint or string or boolean, actual: BigNumber, index: 1)",
         "native": "IndexError: Index out of range (3 > 2)"
-      }
-    },
-    {
-      "key": "eval|BigNumber|schur#0: schur([[1, 0], [-4, 3]])",
-      "cls": "value-differs->native-missing",
-      "verdict": "gap",
-      "note": "matrix algorithms that accept only number elements: pow(matrix, n), schur, lyap, sylvester with BigNumber or bigint entries (\"DenseMatrix nested array must contain numbers\", \"schur: only real (number) matrices\")",
-      "sample": {
-        "mathjs": "{\"k\":\"Object\",\"v\":[[\"T\",{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":3.000033871},{\"k\":\"BigNumber\",\"v\":3.999983064}]},{\"k\":\"Array\",\"v\":[{\"k...",
-        "native": "TypeError: schur: only real (number) matrices are supported"
-      }
-    },
-    {
-      "key": "eval|BigNumber|schur#2: schur(A)",
-      "cls": "value-differs->native-missing",
-      "verdict": "gap",
-      "note": "matrix algorithms that accept only number elements: pow(matrix, n), schur, lyap, sylvester with BigNumber or bigint entries (\"DenseMatrix nested array must contain numbers\", \"schur: only real (number) matrices\")",
-      "sample": {
-        "mathjs": "{\"k\":\"Object\",\"v\":[[\"T\",{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":3.000033871},{\"k\":\"BigNumber\",\"v\":3.999983064}]},{\"k\":\"Array\",\"v\":[{\"k...",
-        "native": "TypeError: schur: only real (number) matrices are supported"
       }
     },
     {
@@ -2594,22 +2573,22 @@
     },
     {
       "key": "eval|Fraction|schur#0: schur([[1, 0], [-4, 3]])",
-      "cls": "value-differs->both-throw",
-      "verdict": "gap",
-      "note": "matrix algorithms that accept only number elements: pow(matrix, n), schur, lyap, sylvester with BigNumber or bigint entries (\"DenseMatrix nested array must contain numbers\", \"schur: only real (number) matrices\")",
+      "cls": "value-differs->mathjs-throws-native-returns",
+      "verdict": "native-better",
+      "note": "Native decimal Schur factors reconstruct the rational input and preserve orthogonality (#1875).",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "TypeError: schur: only real (number) matrices are supported"
+        "native": "{\"k\":\"Object\",\"v\":[[\"T\",{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":3},{\"k\":\"BigNumber\",\"v\":-4}]},{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":0..."
       }
     },
     {
       "key": "eval|Fraction|schur#2: schur(A)",
-      "cls": "value-differs->both-throw",
-      "verdict": "gap",
-      "note": "matrix algorithms that accept only number elements: pow(matrix, n), schur, lyap, sylvester with BigNumber or bigint entries (\"DenseMatrix nested array must contain numbers\", \"schur: only real (number) matrices\")",
+      "cls": "value-differs->mathjs-throws-native-returns",
+      "verdict": "native-better",
+      "note": "Native decimal Schur factors reconstruct the rational input and preserve orthogonality (#1875).",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "TypeError: schur: only real (number) matrices are supported"
+        "native": "{\"k\":\"Object\",\"v\":[[\"T\",{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":3},{\"k\":\"BigNumber\",\"v\":-4}]},{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":0..."
       }
     },
     {
@@ -4706,26 +4685,6 @@
       "sample": {
         "mathjs": "IndexError: Index out of range (3 > 2)",
         "native": "IndexError: Index out of range (3 > 2)"
-      }
-    },
-    {
-      "key": "eval|bigint|schur#0: schur([[1, 0], [-4, 3]])",
-      "cls": "value-differs->native-missing",
-      "verdict": "gap",
-      "note": "matrix algorithms that accept only number elements: pow(matrix, n), schur, lyap, sylvester with BigNumber or bigint entries (\"DenseMatrix nested array must contain numbers\", \"schur: only real (number) matrices\")",
-      "sample": {
-        "mathjs": "{\"k\":\"Object\",\"v\":[[\"T\",{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":3.000033871},{\"k\":\"number\",\"v\":3.999983064}]},{\"k\":\"Array\",\"v\":[{\"k\":\"num...",
-        "native": "TypeError: schur: only real (number) matrices are supported"
-      }
-    },
-    {
-      "key": "eval|bigint|schur#2: schur(A)",
-      "cls": "value-differs->native-missing",
-      "verdict": "gap",
-      "note": "matrix algorithms that accept only number elements: pow(matrix, n), schur, lyap, sylvester with BigNumber or bigint entries (\"DenseMatrix nested array must contain numbers\", \"schur: only real (number) matrices\")",
-      "sample": {
-        "mathjs": "{\"k\":\"Object\",\"v\":[[\"T\",{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":3.000033871},{\"k\":\"number\",\"v\":3.999983064}]},{\"k\":\"Array\",\"v\":[{\"k\":\"num...",
-        "native": "TypeError: schur: only real (number) matrices are supported"
       }
     },
     {
