@@ -112,6 +112,7 @@ export * from './interpolation.js';
 
 // Numerical methods (root finding, optimization, ODE, curve fitting, etc.)
 export * from './numeric.js';
+export { hessian, numericJacobian } from './numeric-derivatives.js';
 export { bfgs } from '../numeric/bfgs.js';
 export { gradientDescent, levenbergMarquardt, nelderMead } from '../optimization-extra.js';
 export { eigsh } from '../numeric/eigsh.js';
@@ -155,6 +156,7 @@ export * from './unit.js';
 export { typedUnit } from './unit.js';
 
 export { dlyap, care, dare } from '../numeric/control-equations.js';
+export { rankdata, zscore } from '../descriptive-stats.js';
 export { gaussianProcessRegression, gpRegression } from '../stats/gaussian-process.js';
 export { ols } from '../ml/ols.js';
 export { logisticRegression } from '../ml/logistic-regression.js';
