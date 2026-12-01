@@ -18,10 +18,7 @@ function closeTo(got: readonly number[], want: readonly number[], digits = 12): 
 
 describe('#1145 signal functions reject a Matrix by name', () => {
   const m = matrix([1, 2, 3, 4]);
-  const fns: [string, (x: never) => unknown][] = [
-    ['hilbertTransform', F.hilbertTransform as never],
-    ['spectrogram', F.spectrogram as never],
-  ];
+  const fns: [string, (x: never) => unknown][] = [['spectrogram', F.spectrogram as never]];
   it.each(fns)('%s throws a TypeError that names the function', (name, fn) => {
     expect(() => fn(m)).toThrow(TypeError);
     expect(() => fn(m)).toThrow(new RegExp(`^${name}: signal must be an array or a typed array`));
@@ -37,7 +34,9 @@ describe('#1145 signal functions reject a Matrix by name', () => {
     expect(want.every((v) => Number.isFinite(v))).toBe(true);
     expect(F.dct(new Float64Array([1, 2, 3, 4]) as never)).toEqual(want);
     expect(F.evaluate('dct([1,2,3,4])')).toEqual(matrix(want));
-    expect(F.evaluate('hilbertTransform([1,2,3,4])')).toEqual(F.hilbertTransform([1, 2, 3, 4]));
+    const hilbert = F.hilbertTransform([1, 2, 3, 4]);
+    expect(F.hilbertTransform(m)).toEqual(matrix(hilbert));
+    expect(F.evaluate('hilbertTransform([1,2,3,4])')).toEqual(matrix(hilbert));
   });
 });
 
