@@ -79,13 +79,13 @@ The acceptance test has two independent dimensions. Each eligible public collect
 
 At main revision `c345284`, the strict runner exercised 191 functions. Of these, 130 passed the direct-call contract and 78 passed both entry points. A combined development checkout for draft #1958 passed 219 fixtures across 217 functions, including all 80 table fixtures in boxed sparse, native dense and native sparse form. An independent review then found public functions without applicable fixture entries. Comparing equivalent arrays and matrices before and after adapter removal exposed the following cases.
 
-| Function | Reference result or contract | Observed matrix behavior on the adapter-removal candidate |
-| --- | --- | --- |
-| minSelect and maxSelect | Selecting two elements from [7, 2, 5] yields [2, 5] and [7, 5], respectively | Both returned an empty result |
-| mutualInformation | Identical balanced binary samples have mutual information ln(2) | Returned zero |
-| trapz | The audited sample has integral 7.5 | Returned zero |
-| autoCorrelation and unwrapPhase | The array input provides a finite reference vector | Matrix inputs threw |
-| leastSquares | A full-rank 3-by-2 system with a length-three response gives coefficients [2, 3] in the audited case | Returned NaN coefficients |
-| griddata | Four scattered samples on a two-by-two grid reproduce [[0, 1], [2, 3]] | Returned an empty array |
+| Function                        | Reference result or contract                                                                         | Observed matrix behavior on the adapter-removal candidate |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| minSelect and maxSelect         | Selecting two elements from [7, 2, 5] yields [2, 5] and [7, 5], respectively                         | Both returned an empty result                             |
+| mutualInformation               | Identical balanced binary samples have mutual information ln(2)                                      | Returned zero                                             |
+| trapz                           | The audited sample has integral 7.5                                                                  | Returned zero                                             |
+| autoCorrelation and unwrapPhase | The array input provides a finite reference vector                                                   | Matrix inputs threw                                       |
+| leastSquares                    | A full-rank 3-by-2 system with a length-three response gives coefficients [2, 3] in the audited case | Returned NaN coefficients                                 |
+| griddata                        | Four scattered samples on a two-by-two grid reproduce [[0, 1], [2, 3]]                               | Returned an empty array                                   |
 
 PR #1972 covers selection and correlation, and #1973 covers mutual information. Track each additional fix and its regression fixture in #1873. Before marking #1958 ready, reconcile the declared collection overloads with the executable cases, record why any overload is excluded, and rerun the integrated checks after the native dependencies merge. Functions accepting callbacks, returning records, or returning scalars need cases that verify their individual contracts.
