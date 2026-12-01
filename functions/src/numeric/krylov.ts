@@ -15,6 +15,7 @@
  */
 
 import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
+import { notSquareError } from '@danielsimonjr/mathts-core/internal';
 import { sparseOperator } from './sparse-operator.js';
 import {
   collectionSize,
@@ -308,10 +309,10 @@ function matrixSolver<Options extends KrylovOptions>(
     if (typeof input === 'function' || Array.isArray(input)) return solve(input, b, opts);
     const dims = collectionSize(input);
     const n = b.length;
-    if (dims.length !== 2 || dims[0] !== n || dims[1] !== n)
-      throw new RangeError(
-        name + ': coefficient matrix must be square and match the right-hand side'
-      );
+    if (dims.length !== 2 || dims[0] !== dims[1])
+      throw notSquareError(name + ': coefficient matrix must be square');
+    if (dims[0] !== n)
+      throw new RangeError(name + ': coefficient matrix must match the right-hand side');
     const sparse =
       opts?.preconditioner === 'ilu' || opts?.preconditioner === 'ic'
         ? undefined
