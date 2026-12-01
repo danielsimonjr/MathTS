@@ -29,3 +29,24 @@ it('returns matching spectral records for mixed row and column signals', () => {
   expect(m.stft(x, opts)).toEqual(frames);
   expect(m.evaluate('istft(stft(x,opts),opts)', { x, opts })).toEqual(m.istft(frames, opts));
 });
+it('reconstructs sparse multilevel wavelet coefficients with their original orientation', () => {
+  const samples = [1, 4, 2, 7, 3, 8, 5, 1],
+    x = m.sparse(samples.map((v) => [v]));
+  const bands = m.wavedec(x, 'haar', 2);
+  expect(bands.map((band) => band.toArray().length)).toEqual([2, 2, 4]);
+  const reconstructed = m.waverec(bands, 'haar');
+  (reconstructed.toArray() as number[][]).forEach(([v], i) =>
+    expect(v).toBeCloseTo(samples[i], 12)
+  );
+  const roundtrip: unknown = m.evaluate('waverec(wavedec(x,"haar",2),"haar")', { x });
+  expect(roundtrip).toEqual(reconstructed);
+  const { approx, detail } = m.dwt(x);
+  expect(m.idwt(approx, detail)).toEqual(m.waverec([approx, detail]));
+});
+it('continuous wavelet rows correspond to scales including an empty scale axis', () => {
+  const scales = m.matrix([[1, 2]]);
+  const r = m.cwt(y, scales);
+  expect(r.toArray()).toEqual(m.cwt(signal, [1, 2]));
+  expect(m.cwt(y, []).toArray()).toEqual([]);
+  expect(m.evaluate('cwt(y,s)', { y, s: scales })).toBeInstanceOf(DenseMatrix);
+});
