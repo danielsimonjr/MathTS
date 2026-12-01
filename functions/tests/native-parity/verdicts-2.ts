@@ -59,16 +59,12 @@ const DATATYPE = v(
   'other-package',
   'matrix(data, format, datatype) / sparse(data, datatype) ignore the datatype argument (pass-2 package "expression features")'
 );
-const STRING_ADD = v(
-  'gap',
-  'add and multiply refuse string operands (their variadic fast paths check the type first); subtract, divide, pow and the others convert strings like mathjs'
-);
+
 export const EXAMPLE_VERDICTS: Readonly<Record<string, Verdict>> = {
   'eval|bigint|atan2#1: angle = 60 deg in rad': v(
     'gap',
     'The radian magnitude contains pi; its finite Fraction is only an approximation.'
   ),
-  'eval|default|add#4: "2.3" + "4"': STRING_ADD,
   'eval|default|eigs#1: eigs([[1, 2, 3], [4, 5, 6], [7, 8, 9]], { precision: 1e-6, eigenvectors: false })':
     v(
       'native-better',
@@ -104,6 +100,13 @@ export const EXAMPLE_VERDICTS: Readonly<Record<string, Verdict>> = {
 };
 
 export const EXAMPLE_PATTERNS: ReadonlyArray<VerdictPattern> = [
+  [
+    /^eval\|(BigNumber|Fraction)\|add#4:/,
+    v(
+      'by-design',
+      'Arithmetic converts numeric text directly to the configured BigNumber or Fraction (#1876).'
+    ),
+  ],
   [
     /^eval\|bigint\|LOG(2|10)E#1:/,
     v(
@@ -264,8 +267,8 @@ export const EXAMPLE_PATTERNS: ReadonlyArray<VerdictPattern> = [
 
 export const CLASS_VERDICTS: Readonly<Record<string, Verdict>> = {
   'Complex.prototype.valueOf()': v(
-    'needs-review',
-    'native valueOf() is |z| (so z1 < z2 compares magnitudes); mathjs returns the string form'
+    'by-design',
+    'Native numeric coercion returns the magnitude, as documented in docs/datatypes/complex_numbers.md and tested in core/tests/types/complex.test.ts.'
   ),
   'BigNumber.prototype.valueOf()': v(
     'by-design',
@@ -298,11 +301,6 @@ export const CLASS_VERDICTS: Readonly<Record<string, Verdict>> = {
 
 export const CLASS_PATTERNS: ReadonlyArray<VerdictPattern> = [
   [
-    /^Complex\.static\./,
-    v('gap', 'Complex constants ZERO ONE I PI E EPSILON INFINITY NAN (pass 1 work package 9)'),
-  ],
-
-  [
     /^BigNumber\.prototype\.(divToInt|dividedToIntegerBy)\(/,
     v('equivalent-route', 'fix(divide(a, b)); no single member'),
   ],
@@ -317,10 +315,6 @@ export const CLASS_PATTERNS: ReadonlyArray<VerdictPattern> = [
 ];
 
 export const OPTION_VERDICTS: Readonly<Record<string, Verdict>> = {
-  'add|strings': STRING_ADD,
-  'add|string+number': STRING_ADD,
-  'multiply|strings': STRING_ADD,
-  'multiply|string*number': STRING_ADD,
   'eigs|complex': v('equivalent', 'the same eigenvalues +-i in another order'),
 
   'isNumeric|every kind': v('equivalent', 'isNumeric(chain) is false natively; mathjs throws'),
