@@ -11,6 +11,14 @@
  * defaults to Silverman's rule of thumb, which balances bias (too smooth)
  * against variance (too noisy) using the sample spread.
  */
+import { mathTyped } from '@danielsimonjr/mathts-core';
+import { unaryVectorTransform } from '../typed/vector-transform.js';
+import {
+  vectorCoordinates,
+  type ScientificVector,
+  type VectorMatrix,
+} from '../typed/number-matrix.js';
+import type { OutputMatrix } from '../typed/vector-transform.js';
 
 import { stdFromSquaredDeviations } from '@danielsimonjr/mathts-core';
 
@@ -23,7 +31,7 @@ export interface GaussianKDEOptions {
 /** Result of `gaussianKDE`: a density evaluator and the bandwidth it uses. */
 export interface GaussianKDEResult {
   /** Evaluate the estimated density at each of `xs`. */
-  evaluate: (xs: number[]) => number[];
+  evaluate: ((xs: number[]) => number[]) & ((xs: VectorMatrix) => OutputMatrix);
   /** The bandwidth actually used (either supplied or Silverman's rule). */
   bandwidth: number;
 }
@@ -92,7 +100,16 @@ function silvermanBandwidth(samples: number[]): number {
  * const kde = gaussianKDE([-1, 0, 0, 1]);
  * kde.evaluate([0]); // => density near the sample center (a single peak)
  */
-export function gaussianKDE(samples: number[], opts: GaussianKDEOptions = {}): GaussianKDEResult {
+export const gaussianKDE = /* @__PURE__ */ mathTyped('gaussianKDE', {
+  any: gaussianKDEValue,
+  'any, Object | undefined': gaussianKDEValue,
+}) as typeof gaussianKDEValue;
+
+function gaussianKDEValue(
+  input: ScientificVector,
+  opts: GaussianKDEOptions = {}
+): GaussianKDEResult {
+  const samples = vectorCoordinates('gaussianKDE', input);
   if (samples.length === 0) {
     throw new Error('gaussianKDE: `samples` must be non-empty.');
   }
@@ -102,14 +119,15 @@ export function gaussianKDE(samples: number[], opts: GaussianKDEOptions = {}): G
   }
   const n = samples.length;
 
-  const evaluate = (xs: number[]): number[] =>
+  const evaluate = unaryVectorTransform('kdeEvaluate', (xs: number[]): number[] =>
     xs.map((x) => {
       let sum = 0;
       for (const s of samples) {
         sum += standardNormalPdf((x - s) / bandwidth);
       }
       return sum / (n * bandwidth);
-    });
+    })
+  );
 
   return { evaluate, bandwidth };
 }

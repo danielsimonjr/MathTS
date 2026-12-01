@@ -9,6 +9,7 @@
  * (`typed/hypothesis.ts`) with the same three corrections under the name used
  * by `statsmodels.stats.multitest.multipletests`.
  */
+import { optionalVectorTransform } from '../typed/vector-transform.js';
 import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 import { chiSquaredSF } from '../distribution-functions.js';
 
@@ -117,7 +118,13 @@ export type MultipleTestMethod = 'bonferroni' | 'holm' | 'bh';
  *
  * @example multipleTest([0.01, 0.04, 0.5], 'bonferroni'); // [0.03, 0.12, 1]
  */
-export function multipleTest(pValues: readonly number[], method: MultipleTestMethod): number[] {
+export const multipleTest = /* @__PURE__ */ optionalVectorTransform(
+  'multipleTest',
+  'string',
+  adjustPValues
+);
+
+function adjustPValues(pValues: readonly number[], method: MultipleTestMethod = 'bh'): number[] {
   const n = pValues.length;
   if (n === 0) return [];
 

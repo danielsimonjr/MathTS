@@ -17,6 +17,10 @@ export { typedTrigonometry } from './trigonometry.js';
 
 // Statistics functions (parallel-first)
 export * from './statistics.js';
+export { multipleTest } from '../stats/inference-extra.js';
+export { fitDistribution } from '../stats/fit-distribution.js';
+export { gaussianKDE } from '../ml/kde.js';
+export { tukeyHSD } from '../hypothesis-extra.js';
 export { typedStatistics } from './statistics.js';
 
 // Signal processing functions (parallel-first)
