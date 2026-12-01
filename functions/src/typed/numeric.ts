@@ -1248,8 +1248,8 @@ function _adaptiveRK45System(
  * that want a prescribed step, e.g. the BVP shooting driver).
  *
  * @param f - System function (t, y) => dy/dt
- * @param y0 - Initial state vector
- * @param tspan - [t0, tf] time span
+ * @param y0Input - Initial state vector
+ * @param tspanInput - [t0, tf] time span
  * @param opts - Options: `tol` (adaptive local-error tolerance, default 1e-6), `maxSteps` (budget
  *   of accepted steps of the adaptive path, default 100000, counted as `maxIter` is in `solveODE`;
  *   ignored by the fixed-step path), `dt` (fixed step — selects the legacy fixed-step RK4 path)
@@ -1385,9 +1385,9 @@ function _resolveStiffODEArgs(
  * function targets (71% error on `y'=-15y`; `null`/NaN on the stiff mode of `diag(-1,-1000)`).
  *
  * @param f - System function
- * @param arg1 - With default layout, time span `[t0, t1]` (same as `solveODE`); with
+ * @param arg1Input - With default layout, time span `[t0, t1]` (same as `solveODE`); with
  *   `{ legacyArgumentOrder: true }`, initial state `y0`
- * @param arg2 - With default layout, initial state `y0`; with `{ legacyArgumentOrder: true }`,
+ * @param arg2Input - With default layout, initial state `y0`; with `{ legacyArgumentOrder: true }`,
  *   time span `[t0, t1]`
  * @param options - When omitted, `(f, tspan, y0)`. A state that is not a length-2
  *   numeric pair is still read as the old `(f, y0, tspan)` call. When both
@@ -1441,8 +1441,8 @@ export const stiffODESolver = /* @__PURE__ */ mathTyped('stiffODESolver', {
  *
  * @param f - System function (t, y) => dy/dt
  * @param bc - Boundary condition function (y0, yf) => residuals (length n)
- * @param mesh - Initial mesh points (only the endpoints are used — [mesh[0], mesh[last]])
- * @param y0Guess - Initial guess for the shooting unknowns y(t0); its length sets
+ * @param meshInput - Initial mesh points (only the endpoints are used — [mesh[0], mesh[last]])
+ * @param y0GuessInput - Initial guess for the shooting unknowns y(t0); its length sets
  *   the state dimension n. Defaults to `[0, 0]` (back-compat 2-state case).
  * @returns Solution
  */
@@ -1499,7 +1499,7 @@ export const solveBVP = /* @__PURE__ */ mathTyped('solveBVP', {
  * Single adaptive RK step returning (y_new, error_estimate).
  *
  * @param f - System function
- * @param y0 - Current state
+ * @param y0Input - Current state
  * @param t0 - Current time
  * @param h - Step size
  * @param tol - Error tolerance
@@ -1572,8 +1572,8 @@ export const odeAdaptiveStep = /* @__PURE__ */ mathTyped('odeAdaptiveStep', {
  * Stops when event(t, y) crosses zero.
  *
  * @param f - System function
- * @param y0 - Initial state
- * @param tspan - Time span
+ * @param y0Input - Initial state
+ * @param tspanInput - Time span
  * @param event - Event function; integration stops when this crosses zero
  * @returns Solution up to event
  */
