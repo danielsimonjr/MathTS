@@ -27,3 +27,14 @@ it('clamps and maps the logistic sigmoid over every matrix entry, including impl
   }
   expect(clamp([[1], [2]], NaN, 3)).toEqual([[NaN], [NaN]]);
 });
+
+it('clamps a sparse row with widely separated coordinates without visiting implicit zeros', () => {
+  const input = SparseMatrix.fromCOO(1, 100_000_000, [
+    { row: 0, col: 7, value: -3 },
+    { row: 0, col: 99_999_999, value: 8 },
+  ]);
+  const result = clamp(input, -1, 2) as SparseMatrix;
+  expect(result.nnz).toBe(2);
+  expect(result.get(0, 7)).toBe(-1);
+  expect(result.get(0, 99_999_999)).toBe(2);
+});

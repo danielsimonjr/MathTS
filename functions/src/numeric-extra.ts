@@ -7,7 +7,12 @@
  * See `docs/roadmap/DOMAIN_FUNCTION_GAP_ANALYSIS_2026-06-30.md` (C1, Wave A).
  */
 import { mathTyped } from '@danielsimonjr/mathts-core';
-import { isNativeMatrix, type DenseMatrix, type SparseMatrix } from '@danielsimonjr/mathts-matrix';
+import {
+  isNativeMatrix,
+  isSparseMatrix as isNativeSparse,
+  type DenseMatrix,
+  type SparseMatrix,
+} from '@danielsimonjr/mathts-matrix';
 import type { BridgeDenseMatrix, BridgeSparseMatrix } from './factories/matrix-bridge.js';
 import { isMatrix } from './utils/is.js';
 import { sum as _sum } from './typed/arithmetic.js';
@@ -39,8 +44,10 @@ function mapNumbers(
     assertNumberScalar(name, value);
     return fn(value);
   };
+  if (isNativeSparse(input) && fn(0) === 0) return input.mapNonZeros(scalar);
   if (isNativeMatrix(input)) return input.map(scalar);
-  if (isMatrix(input)) return (input as BridgeDenseMatrix | BridgeSparseMatrix).map(scalar);
+  if (isMatrix(input))
+    return (input as BridgeDenseMatrix | BridgeSparseMatrix).map(scalar, fn(0) === 0);
   const visit = (value: NumericTree): unknown =>
     Array.isArray(value) ? value.map(visit) : scalar(value);
   return visit(input as NumericTree);
