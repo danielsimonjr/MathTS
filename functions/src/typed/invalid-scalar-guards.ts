@@ -82,7 +82,8 @@ export function numericOperand(text: string, other?: unknown): unknown {
  */
 export function withBinaryScalarGuards<T extends (...args: never[]) => unknown>(
   name: string,
-  typedFn: T
+  typedFn: T,
+  denseBinary: (a: unknown, b: unknown) => unknown
 ): T {
   const guarded = function (this: unknown, ...args: Parameters<T>) {
     const operands: unknown[] = args;
@@ -90,6 +91,10 @@ export function withBinaryScalarGuards<T extends (...args: never[]) => unknown>(
     const b = args[1];
     if (typeof a === 'number' && typeof b === 'number') {
       return typedFn.apply(this, args);
+    }
+    if (args.length === 2) {
+      const result = denseBinary(a, b);
+      if (result !== undefined) return result;
     }
     if (typeof a === 'string') operands[0] = numericOperand(a, b);
     if (typeof b === 'string') operands[1] = numericOperand(b, a);
