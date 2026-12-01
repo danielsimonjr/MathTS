@@ -26,38 +26,38 @@ function relational(expr: string): {
 }
 
 describe('RelationalNode render oracle — chained comparisons', () => {
-  it('toString keep: a < b <= c', () => {
-    expect(relational('a < b <= c').toString()).toBe('a < b <= c');
-    expect(relational('a < b <= c').toString({ parenthesis: 'keep' })).toBe('a < b <= c');
+  it('toString keep: a < x <= y', () => {
+    expect(relational('a < x <= y').toString()).toBe('a < x <= y');
+    expect(relational('a < x <= y').toString({ parenthesis: 'keep' })).toBe('a < x <= y');
   });
 
   it('toString auto matches keep when the source has no ParenthesisNodes', () => {
-    expect(relational('a < b <= c').toString({ parenthesis: 'auto' })).toBe('a < b <= c');
+    expect(relational('a < x <= y').toString({ parenthesis: 'auto' })).toBe('a < x <= y');
   });
 
   it('toTex keep: SymbolNode leading space + latexOperators.smaller / smallerEq', () => {
     // SymbolNode TeX is " a"; latexOperators.smaller is "<"; smallerEq is "\\leq".
-    expect(relational('a < b <= c').toTex()).toBe(' a< b\\leq c');
-    expect(relational('a < b <= c').toTex({ parenthesis: 'keep' })).toBe(' a< b\\leq c');
+    expect(relational('a < x <= y').toTex()).toBe(' a< x\\leq y');
+    expect(relational('a < x <= y').toTex({ parenthesis: 'keep' })).toBe(' a< x\\leq y');
   });
 
   it('toTex auto matches keep when the source has no ParenthesisNodes', () => {
-    expect(relational('a < b <= c').toTex({ parenthesis: 'auto' })).toBe(' a< b\\leq c');
+    expect(relational('a < x <= y').toTex({ parenthesis: 'auto' })).toBe(' a< x\\leq y');
   });
 
   it('toString all wraps every operand including symbols', () => {
-    expect(relational('a < b <= c').toString({ parenthesis: 'all' })).toBe('(a) < (b) <= (c)');
+    expect(relational('a < x <= y').toString({ parenthesis: 'all' })).toBe('(a) < (x) <= (y)');
   });
 
   it('toTex all wraps every operand with \\left( \\right)', () => {
-    expect(relational('a < b <= c').toTex({ parenthesis: 'all' })).toBe(
-      '\\left( a\\right)<\\left( b\\right)\\leq\\left( c\\right)'
+    expect(relational('a < x <= y').toTex({ parenthesis: 'all' })).toBe(
+      '\\left( a\\right)<\\left( x\\right)\\leq\\left( y\\right)'
     );
   });
 
   it('toString / toTex use operatorMap and latexOperators for == / !=', () => {
-    expect(relational('a == b != c').toString()).toBe('a == b != c');
-    expect(relational('a == b != c').toTex()).toBe(' a= b\\neq c');
+    expect(relational('a == x != y').toString()).toBe('a == x != y');
+    expect(relational('a == x != y').toTex()).toBe(' a= x\\neq y');
   });
 });
 
@@ -85,21 +85,21 @@ describe('RelationalNode render oracle — precedence wrapping', () => {
 
 describe('RelationalNode render oracle — parenthesis keep vs auto', () => {
   it('toString keep preserves source parentheses on an additive operand', () => {
-    expect(relational('(a + b) < c < d').toString({ parenthesis: 'keep' })).toBe('(a + b) < c < d');
+    expect(relational('(a + x) < y < z').toString({ parenthesis: 'keep' })).toBe('(a + x) < y < z');
   });
 
   it('toString auto drops source parentheses when add already binds tighter', () => {
-    expect(relational('(a + b) < c < d').toString({ parenthesis: 'auto' })).toBe('a + b < c < d');
+    expect(relational('(a + x) < y < z').toString({ parenthesis: 'auto' })).toBe('a + x < y < z');
   });
 
   it('toTex keep wraps the ParenthesisNode with \\left( \\right)', () => {
-    expect(relational('(a + b) < c < d').toTex({ parenthesis: 'keep' })).toBe(
-      '\\left( a+ b\\right)< c< d'
+    expect(relational('(a + x) < y < z').toTex({ parenthesis: 'keep' })).toBe(
+      '\\left( a+ x\\right)< y< z'
     );
   });
 
   it('toTex auto drops the ParenthesisNode wrapper', () => {
-    expect(relational('(a + b) < c < d').toTex({ parenthesis: 'auto' })).toBe(' a+ b< c< d');
+    expect(relational('(a + x) < y < z').toTex({ parenthesis: 'auto' })).toBe(' a+ x< y< z');
   });
 });
 
@@ -115,15 +115,15 @@ describe('RelationalNode render oracle — HTML chain', () => {
   const sym = (name: string): string => '<span class="math-symbol">' + name + '</span>';
   const num = (value: string): string => '<span class="math-number">' + value + '</span>';
 
-  it('toHTML keep: a < b <= c', () => {
-    expect(relational('a < b <= c').toHTML()).toBe(
-      sym('a') + op('&lt;') + sym('b') + op('&lt;=') + sym('c')
+  it('toHTML keep: a < x <= y', () => {
+    expect(relational('a < x <= y').toHTML()).toBe(
+      sym('a') + op('&lt;') + sym('x') + op('&lt;=') + sym('y')
     );
   });
 
   it('toHTML all wraps every operand including symbols', () => {
-    expect(relational('a < b <= c').toHTML({ parenthesis: 'all' })).toBe(
-      wrap(sym('a')) + op('&lt;') + wrap(sym('b')) + op('&lt;=') + wrap(sym('c'))
+    expect(relational('a < x <= y').toHTML({ parenthesis: 'all' })).toBe(
+      wrap(sym('a')) + op('&lt;') + wrap(sym('x')) + op('&lt;=') + wrap(sym('y'))
     );
   });
 
