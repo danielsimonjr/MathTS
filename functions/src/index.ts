@@ -53,10 +53,6 @@ export {
   isUnit,
   isString,
   isArray,
-  isMatrix,
-  isCollection,
-  isDenseMatrix,
-  isSparseMatrix,
   isRange,
   isIndex,
   isBoolean,
@@ -88,6 +84,13 @@ export {
   isSymbolNode,
   isChain,
 } from './utils/is.js';
+// True for a matrix of either family (a `matrix()` result or a matrix-package matrix, #1878).
+export {
+  isMatrix,
+  isCollection,
+  isDenseMatrix,
+  isSparseMatrix,
+} from './utils/matrix-predicates.js';
 export { isObjectWrappingMap } from '@danielsimonjr/mathts-core/internal';
 
 // Expression evaluator (wired to full math scope)

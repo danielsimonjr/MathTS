@@ -29,7 +29,7 @@
  *
  * Threshold constant:
  *   `WASM_SPECIAL_THRESHOLD` (1024) is when the bridge is consulted; only kernels
- *   listed in `wasmPolicyAllows` actually call AS (today `lgamma_f64` at n ≥ 1_048_576;
+ *   listed in `wasmPolicyAllows` actually call AS (today `lgamma_f64` at n ≥ 131_072;
  *   Bessel/Airy/elliptic/Carlson exports are absent from the policy and stay JS).
  */
 
@@ -43,7 +43,7 @@ import {
   type RawWasm,
 } from '../bridges/common.js';
 import {
-  _lgamma,
+  lgammaScalar,
   cosPiScalar,
   sinPiScalar,
   besselJUnderflows,
@@ -437,16 +437,16 @@ export const airyBiDispatch = makeUnaryArrayDispatch({
 // kernel and the JS fallback.
 // ---------------------------------------------------------------------------
 
-/** JS fallback: lgamma(x) applied element-wise (canonical `_lgamma`). */
+/** JS fallback: lgamma(x) applied element-wise (`lgammaScalar`, the algorithm of the AS kernel, #1872). */
 export function lgammaJS(xs: Float64Array): Float64Array {
   const out = new Float64Array(xs.length);
-  for (let i = 0; i < xs.length; i++) out[i] = _lgamma(xs[i]);
+  for (let i = 0; i < xs.length; i++) out[i] = lgammaScalar(xs[i]);
   return out;
 }
 
 /**
  * Dispatch lgamma over an array — bridge at WASM_SPECIAL_THRESHOLD, AS only when
- * `wasmPolicyAllows('lgamma_f64', n)` (n ≥ 1_048_576 per `policy.ts`), else `lgammaJS`.
+ * `wasmPolicyAllows('lgamma_f64', n)` (n ≥ 131_072 per `policy.ts`), else `lgammaJS`.
  */
 export const lgammaDispatch = makeUnaryArrayDispatch({
   threshold: WASM_SPECIAL_THRESHOLD,

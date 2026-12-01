@@ -45,21 +45,21 @@ import {
 
 describe('saturated sequences (#989)', () => {
   it('lucasL returns Infinity above 1474 and the exact boundary value at 1474 [slow]', () => {
-    expect(lucasL(1474)).toBe(1.1163020658834692e308);
+    expect(lucasL(1474)).toBe(1.1163020658834682e308); // #1872: the correctly rounded value of the exact integer (Number of the BigInt recurrence); before: 1.1163020658834692e308 (double recurrence)
     expect(lucasL(1475)).toBe(Infinity);
     expect(lucasL(1e308)).toBe(Infinity);
     expect(lucasL(10)).toBe(123);
   });
 
   it('subfactorial returns Infinity above 170 [slow]', () => {
-    expect(subfactorial(170)).toBe(2.669854000908407e306);
+    expect(subfactorial(170)).toBe(2.669854000908406e306); // #1872: the correctly rounded value of the exact integer (Number of the BigInt recurrence); before: 2.669854000908407e306
     expect(subfactorial(171)).toBe(Infinity);
     expect(subfactorial(1e308)).toBe(Infinity);
     expect(subfactorial(5)).toBe(44);
   });
 
   it('doubleFactorial returns Infinity above 300 [slow]', () => {
-    expect(doubleFactorial(300)).toBe(8.154414069380598e307);
+    expect(doubleFactorial(300)).toBe(8.154414069380594e307); // #1872: the correctly rounded value of the exact integer (Number of the BigInt recurrence); before: 8.154414069380598e307
     expect(doubleFactorial(301)).toBe(Infinity);
     expect(doubleFactorial(1e308)).toBe(Infinity);
     expect(doubleFactorial(7)).toBe(105);

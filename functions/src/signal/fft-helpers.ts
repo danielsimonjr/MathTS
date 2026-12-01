@@ -10,6 +10,7 @@
 import { fft, ifft, complex } from '../factories/index.js';
 import { assertAllocSize } from '../utils/limits.js';
 import { isMatrix } from '../utils/is.js';
+import { boxedOfNative } from '../factories/matrix-bridge.js';
 import { arraySize, validate } from '../utils/array.js';
 import { fftshift as fftshiftGeneric, ifftshift as ifftshiftGeneric } from './fft.js';
 
@@ -35,7 +36,9 @@ function toReIm(value: unknown): ComplexLike {
 
 /** A Matrix becomes its nested-array data; a plain array passes through. */
 function unwrapInput(fn: string, x: unknown): unknown[] {
-  const data = isMatrix(x) ? (x as { valueOf(): unknown }).valueOf() : x;
+  // A matrix of either family (a `@danielsimonjr/mathts-matrix` matrix is boxed first, #1878).
+  const boxed = boxedOfNative(x);
+  const data = isMatrix(boxed) ? (boxed as { valueOf(): unknown }).valueOf() : boxed;
   if (ArrayBuffer.isView(data) && !(data instanceof DataView)) {
     return Array.from(data as unknown as ArrayLike<number>);
   }

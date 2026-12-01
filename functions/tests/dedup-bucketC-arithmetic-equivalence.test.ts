@@ -583,10 +583,15 @@ describe('Bucket C — add/subtract/multiply/divide/abs: typed dispatcher ≡ co
       }
   });
 
-  it('divide(bigint, bigint) matches core', () => {
+  it('divide(bigint, bigint) is the exact Fraction; core truncates (#1872)', () => {
+    // #1872: the typed divide of two bigints is the exact quotient (a Fraction), no longer the
+    // truncated bigint of the core scalar primitive. The truncation is floorDivide's job for
+    // exact multiples, where both agree.
     fc.assert(
       fc.property(bigintDomain, bigintDomainNonZero, (a, b) => {
-        expect(resultsMatch(divide(a, b) as bigint, coreDivide(a, b))).toBe(true);
+        const q = divide(a, b) as Fraction;
+        expect(q.equals(new Fraction(a, b))).toBe(true);
+        if (a % b === 0n) expect(q.equals(new Fraction(coreDivide(a, b) as bigint))).toBe(true);
       })
     );
   });
