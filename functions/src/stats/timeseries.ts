@@ -23,7 +23,9 @@
 import { acf } from '../timeseries-extra.js';
 import { chiSquaredSF } from '../distribution-functions.js';
 import { ols } from '../ml/ols.js';
-import { numberVector } from '../typed/number-matrix.js';
+import { mathTyped } from '@danielsimonjr/mathts-core';
+import { unaryVectorTransform } from '../typed/vector-transform.js';
+import { numberVector, type ScientificVector } from '../typed/number-matrix.js';
 
 /**
  * Partial autocorrelation function up to `nlags` (inclusive), via the
@@ -33,7 +35,9 @@ import { numberVector } from '../typed/number-matrix.js';
  * @example
  * pacf([1, 2, 3, 2, 1, 2, 3, 2, 1, 2, 3, 2], 3) // => [1, 0, -0.8333..., 0]
  */
-export function pacf(x: number[], nlags: number): number[] {
+export const pacf = /* @__PURE__ */ unaryVectorTransform('pacf', pacfValue, 'number');
+
+function pacfValue(x: number[], nlags: number): number[] {
   const r = acf(x, nlags); // r[0..nlags], r[0] = 1 (biased estimator)
   const out = new Array<number>(nlags + 1);
   out[0] = 1;
@@ -77,7 +81,12 @@ export interface LjungBoxResult {
  * `Q = n(n+2) * Σ_{k=1}^{lags} ρ_k² / (n-k)`, `pValue = chiSquaredSF(Q, lags)`.
  * Matches `statsmodels.stats.diagnostic.acorr_ljungbox`.
  */
-export function ljungBox(x: number[], lags: number): LjungBoxResult {
+export const ljungBox = /* @__PURE__ */ mathTyped('ljungBox', {
+  'any, number': ljungBoxValue,
+}) as typeof ljungBoxValue;
+
+function ljungBoxValue(samples: ScientificVector, lags: number): LjungBoxResult {
+  const x = numberVector('ljungBox', samples);
   const n = x.length;
   if (lags < 1 || lags >= n)
     throw new Error(`ljungBox: lags ${lags} out of range for series length ${n}`);
@@ -95,7 +104,11 @@ export function ljungBox(x: number[], lags: number): LjungBoxResult {
  * no autocorrelation, <2 positive autocorrelation, >2 negative. Matches
  * `statsmodels.stats.stattools.durbin_watson`.
  */
-export function durbinWatson(residuals: number[]): number {
+export const durbinWatson = /* @__PURE__ */ mathTyped('durbinWatson', {
+  any: durbinWatsonValue,
+}) as typeof durbinWatsonValue;
+
+function durbinWatsonValue(residuals: ScientificVector): number {
   const e = numberVector('durbinWatson', residuals);
   const n = e.length;
   if (n < 2) throw new Error('durbinWatson: need at least 2 residuals');
@@ -177,7 +190,12 @@ function adfPValue(statistic: number, n: number): number {
  * @example
  * adfuller(whiteNoiseSeries) // => { statistic: <very negative>, pValue: <small>, usedLag }
  */
-export function adfuller(x: number[], maxlag?: number): AdfullerResult {
+export const adfuller = /* @__PURE__ */ mathTyped('adfuller', {
+  any: adfullerValue,
+  'any, number | undefined': adfullerValue,
+}) as typeof adfullerValue;
+
+function adfullerValue(x: ScientificVector, maxlag?: number): AdfullerResult {
   const a = numberVector('adfuller', x);
   const n = a.length;
   if (n < 4) throw new Error(`adfuller: series too short (length ${n})`);
