@@ -578,19 +578,9 @@ export const CALLS: Record<string, unknown[][]> = {
     ],
   ],
   multipleTest: [[[0.01, 0.04, 0.2]]],
-  glm: [
-    [
-      [1, 2, 3],
-      [
-        [1, 1],
-        [1, 2],
-        [1, 3],
-      ],
-      { family: 'poisson' },
-    ],
-  ],
+  glm: [[[[1], [2], [3], [4], [5]], [1, 2, 3, 5, 8], { family: 'poisson' }]],
   mvnPdf: [[[0, 0], [0, 0], I2]],
-  mvnSample: [[[0, 0], I2, { n: 2, seed: 1 }]],
+  mvnSample: [[[0, 0], I2, 2, { seed: 1 }]],
   gaussianProcessRegression: [
     [
       [[0], [1], [2]],
@@ -603,14 +593,14 @@ export const CALLS: Record<string, unknown[][]> = {
       [0, 1, 0],
     ],
   ],
-  dirichletSample: [[[1, 1], { n: 2, seed: 1 }]],
+  dirichletSample: [[[1, 1], 2, { seed: 1 }]],
   dirichletPdf: [
     [
       [0.5, 0.5],
       [1, 1],
     ],
   ],
-  wishartSample: [[I2, 4, { n: 1, seed: 1 }]],
+  wishartSample: [[4, I2, 1, { seed: 1 }]],
   firwin: [[5, 0.2]],
   butter: [[2, 0.2]],
   lfilter: [[[1], [1], xs]],

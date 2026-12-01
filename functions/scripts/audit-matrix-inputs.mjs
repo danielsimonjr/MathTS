@@ -10,12 +10,25 @@ function numericArray(x) {
   return Array.isArray(x) && x.every((v) => Number.isFinite(v) || numericArray(v));
 }
 
-function usable(args) {
+// Options are passed intact, exactly as in a scoped expression call.
+function scalarOptions(x) {
+  return (
+    x != null &&
+    Object.getPrototypeOf(x) === Object.prototype &&
+    Object.values(x).every((v) => v === null || ['string', 'number', 'boolean'].includes(typeof v))
+  );
+}
+
+function usable(args, includeOptions) {
   return (
     args.some(numericArray) &&
     args.every(
       (x) =>
-        numericArray(x) || Number.isFinite(x) || typeof x === 'boolean' || typeof x === 'string'
+        numericArray(x) ||
+        Number.isFinite(x) ||
+        typeof x === 'boolean' ||
+        typeof x === 'string' ||
+        (includeOptions && scalarOptions(x))
     )
   );
 }
@@ -26,6 +39,13 @@ function arrayForm(x) {
 }
 
 function observed(name, value) {
+  if (name === 'glm')
+    return {
+      coefficients: value.coefficients,
+      fittedValues: value.fittedValues,
+      deviance: value.deviance,
+      prediction: value.predict([[2.5]]),
+    };
   if (name === 'gaussianKDE')
     return { bandwidth: value.bandwidth, densities: value.evaluate([-1, 0, 1]) };
   if (name === 'gpRegression' || name === 'gaussianProcessRegression')
@@ -95,14 +115,14 @@ async function startWorker() {
   return worker;
 }
 
-async function run(includeTyped, timeoutMs) {
+async function run(includeTyped, includeOptions, timeoutMs) {
   let worker = await startWorker();
   try {
     console.log('function\tdirect\texpression');
     for (const [name, fn] of Object.entries(math).sort(([a], [b]) => a.localeCompare(b))) {
       if (typeof fn !== 'function' || (!includeTyped && fn.signatures) || /^[A-Z]/.test(name))
         continue;
-      const args = CALLS[name]?.find(usable);
+      const args = CALLS[name]?.find((args) => usable(args, includeOptions));
       if (!args) continue;
       const result = await new Promise((resolve) => {
         const receive = (value) => {
@@ -137,7 +157,11 @@ if (isMainThread) {
   const timeoutMs = option === undefined ? 5000 : Number(option.slice('--timeout-ms='.length));
   if (!Number.isSafeInteger(timeoutMs) || timeoutMs < 1 || timeoutMs > 2 ** 31 - 1)
     throw new RangeError('--timeout-ms must be an integer between 1 and 2147483647');
-  await run(process.argv.includes('--include-typed'), timeoutMs);
+  await run(
+    process.argv.includes('--include-typed'),
+    process.argv.includes('--include-options'),
+    timeoutMs
+  );
 } else {
   parentPort.on('message', async (task) => {
     try {

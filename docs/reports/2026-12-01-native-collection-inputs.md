@@ -83,3 +83,7 @@ The combined development build resolved all 187 public names through both entry 
 | Both calls returned equivalent Arrays                                    |         6 |
 
 The nine columns came from closeness, harmonic and Katz centrality, graph coloring, DBSCAN, spectral clustering, grid interpolation, quaternion conversion and wavelet reconstruction. The six Array results came from `connectedComponents`, `louvainCommunities`, `maxClique`, `mode`, `tukeyHSD` and `wavedec`. A value comparison alone cannot decide the storage contract for those six. The inventory covers public fixtures with numeric Arrays and scalar arguments. It does not establish parity for signatures with callbacks or options objects. The combined build includes pending pull requests.
+
+### Calls with options objects
+
+Add `--include-options` to include fixtures whose options contain scalar values. The fixtures now pass sample counts positionally, use a fixed seed and pass the GLM design matrix before the response. This adds four functions to the 187-function inventory. In the initial combined build, three direct calls threw and all four expression names were missing. On the sampling development branch, direct and expression calls reproduced the same seeded multivariate normal and Dirichlet draws as the Array calls. Wishart sampling produced the same list of draws with each draw in matrix storage. The Poisson GLM matched the Array fit's coefficients, fitted values, deviance and prediction for a new observation.
