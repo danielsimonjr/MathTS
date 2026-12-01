@@ -40,7 +40,6 @@ if (typeof globalThis.Bun !== 'undefined') {
 
 const vitestBin = join(repoRoot, 'node_modules', 'vitest', 'vitest.mjs');
 const FUNCTION_SHARDS = 4;
-const COMPAT_SHARDS = 2;
 const concurrency = Math.max(
   1,
   Number.parseInt(process.env.RUN_VITEST_NODE_CONCURRENCY ?? '', 10) || 4
@@ -88,13 +87,12 @@ function collectItems() {
   for (const dir of workspaceDirs()) {
     const cwd = join(repoRoot, dir);
     if (existsSync(join(cwd, 'vitest.config.ts'))) {
-      const shardCount = dir === 'compat' ? COMPAT_SHARDS : FUNCTION_SHARDS;
-      if (dir === 'compat' || (dir === 'functions' && shardFunctions)) {
-        for (let shard = 1; shard <= shardCount; shard++) {
+      if (dir === 'functions' && shardFunctions) {
+        for (let shard = 1; shard <= FUNCTION_SHARDS; shard++) {
           items.push({
-            label: `vitest ${dir} (shard ${shard}/${shardCount})`,
+            label: `vitest ${dir} (shard ${shard}/${FUNCTION_SHARDS})`,
             cwd,
-            args: [vitestBin, 'run', `--shard=${shard}/${shardCount}`, ...workerFlags],
+            args: [vitestBin, 'run', `--shard=${shard}/${FUNCTION_SHARDS}`, ...workerFlags],
             isVitest: true,
           });
         }
@@ -201,10 +199,7 @@ const results = new Array(items.length);
 const isFunctionsItem = (item) => item.label.startsWith('vitest functions');
 const functionIdx = items.map((_, i) => i).filter((i) => isFunctionsItem(items[i]));
 const restIdx = items.map((_, i) => i).filter((i) => !isFunctionsItem(items[i]));
-// Start both halves of the longest single-worker suite early so a lone worker
-// does not keep the runner occupied long after the other packages finish.
-const compatIdx = restIdx.filter((i) => items[i].label.startsWith('vitest compat (shard '));
-const otherIdx = restIdx.filter((i) => !compatIdx.includes(i));
+const allIdx = items.map((_, i) => i);
 const suiteStarted = performance.now();
 
 async function runIndices(indices, phaseConcurrency) {
@@ -221,11 +216,10 @@ async function runIndices(indices, phaseConcurrency) {
 }
 
 if (shardFunctions) {
-  const remaining = Array.from(items.keys()).filter((i) => !compatIdx.includes(i));
-  await runIndices([...compatIdx, ...remaining], concurrency);
+  await runIndices(allIdx, concurrency);
 } else {
   await runIndices(functionIdx, 1);
-  await runIndices([...compatIdx, ...otherIdx], concurrency);
+  await runIndices(restIdx, concurrency);
 }
 const suiteMs = performance.now() - suiteStarted;
 

@@ -1,1 +1,1 @@
-- CI schedules the longest single-worker Node test suite in two shards and skips runner allocation for three documentation-only checks.
+- CI avoids allocating runners for documentation-only benchmark, coverage and browser jobs.

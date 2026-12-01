@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { repoRoot } from './workspaces.mjs';
 
 /**
- * The Node 22 vitest runner shards `functions` into `FUNCTION_SHARDS = 4`
+ * `functions` is the only package the Node vitest runner shards, into `FUNCTION_SHARDS = 4`
  * runs of `vitest run --shard=k/4`. Sharding only preserves "every test file runs exactly
  * once" if the four shards PARTITION the collected file set.
  *
