@@ -121,6 +121,20 @@ export { eigsh } from '../numeric/eigsh.js';
 export { nnls, lsqBounded } from '../numeric/nnls.js';
 export { cg, minres, gmres, bicgstab } from '../numeric/krylov.js';
 
+export {
+  sturmSequenceExpression as sturmSequence,
+  sturmRootCountExpression as sturmRootCount,
+  descartesSignChangesExpression as descartesSignChanges,
+  isolateRealRootsExpression as isolateRealRoots,
+  realRootsExpression as realRoots,
+  polyvalExpression as polyval,
+  degreeExpression as degree,
+  discriminantExpression as discriminant,
+  resultantExpression as resultant,
+  residueExpression as residue,
+  padeApproximantExpression as padeApproximant,
+} from './polynomial-root-expressions.js';
+
 // Extended combinatorics functions (mathTyped dispatch)
 export * from './combinatorics.js';
 
