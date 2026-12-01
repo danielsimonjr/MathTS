@@ -33,6 +33,7 @@ import { mathTyped } from '@danielsimonjr/mathts-core';
 import { NumericError } from '@danielsimonjr/mathts-core/internal';
 import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 import {
+  mathTyped,
   mulberry32 as _makeMulberry32,
   divideByScale,
   scaleForVariance,
@@ -1181,7 +1182,7 @@ export async function mannWhitneyTest(
  * on the main thread but the W-statistic numerator dot-product
  * `dot(coefficients, sorted_values)` is computed via the pool.
  *
- * @param sample - Array of observations (3 to 5000 elements)
+ * @param sampleInput - Array of observations (3 to 5000 elements)
  * @param opts   - Optional bootstrap settings
  * @returns Shapiro-Wilk test result
  *
@@ -1190,18 +1191,19 @@ export async function mannWhitneyTest(
  * shapiroWilkTest(data, { bootstrap: 100, bootstrapSeed: 42 })
  */
 export async function shapiroWilkTest(
-  sample: f64[],
+  sampleInput: ScientificVector,
   opts?: NoBootstrap
 ): Promise<ShapiroWilkResult>;
 export async function shapiroWilkTest(
-  sample: f64[],
+  sampleInput: ScientificVector,
   opts?: BootstrapOptions
 ): Promise<ShapiroWilkResult | SWBootstrapResult>;
 /** Implementation signature of the overloads above; the documented contract is on the first overload. */
 export async function shapiroWilkTest(
-  sample: f64[],
+  sampleInput: ScientificVector,
   opts?: BootstrapOptions
 ): Promise<ShapiroWilkResult | SWBootstrapResult> {
+  const sample = vectorCoordinates('shapiroWilkTest', sampleInput);
   const B = _bootstrapCount('shapiroWilkTest', opts);
   const n = sample.length;
   if (n < 3) throw new Error('shapiroWilkTest: need at least 3 observations');
@@ -1951,7 +1953,8 @@ export interface NormalityTestResult {
  * scipy.stats.anderson, standardized with the ddof=1 sample std) and a p-value
  * from the D'Agostino-Stephens approximation on the small-sample-corrected A^2*.
  */
-export function andersonDarlingTest(data: f64[]): NormalityTestResult {
+function andersonDarlingTestImpl(dataInput: ScientificVector): NormalityTestResult {
+  const data = vectorCoordinates('andersonDarlingTest', dataInput);
   const n = data.length;
   if (n < 8) throw new Error('andersonDarlingTest: need at least 8 observations');
   const sorted = data.slice().sort((p, q) => p - q);
@@ -1976,6 +1979,10 @@ export function andersonDarlingTest(data: f64[]): NormalityTestResult {
   else p = 0;
   return { statistic: a2, pValue: Math.max(0, Math.min(1, p)) };
 }
+
+export const andersonDarlingTest = /* @__PURE__ */ mathTyped('andersonDarlingTest', {
+  any: andersonDarlingTestImpl,
+}) as typeof andersonDarlingTestImpl;
 
 /**
  * D'Agostino-Pearson omnibus normality test (scipy.stats.normaltest):
@@ -2294,11 +2301,13 @@ function _quadForm(d: number[], M: number[][]): f64 {
  *
  * @example mahalanobis([1,2], [2.5,1], [[2,0.5],[0.5,1]]) // 1.8126539343
  */
-export function mahalanobis(
-  u: number[],
-  v: number[],
+function mahalanobisImpl(
+  uInput: ScientificVector,
+  vInput: ScientificVector,
   covInput: NativeMatrixInput<number[][]>
 ): f64 {
+  const u = vectorCoordinates('mahalanobis', uInput);
+  const v = vectorCoordinates('mahalanobis', vInput);
   const cov: number[][] = nativeMatrixRows(covInput);
   if (u.length !== v.length || cov.length !== u.length) {
     throw new Error('mahalanobis: u, v, and cov dimensions must match');
@@ -2307,6 +2316,10 @@ export function mahalanobis(
   const d = u.map((ui, i) => ui - v[i]);
   return Math.sqrt(_quadForm(d, inv));
 }
+
+export const mahalanobis = /* @__PURE__ */ mathTyped('mahalanobis', {
+  'any, any, any': mahalanobisImpl,
+}) as typeof mahalanobisImpl;
 
 /** One-sample Hotelling's T² result. */
 export interface HotellingResult {
@@ -2324,7 +2337,11 @@ export interface HotellingResult {
  *
  * @example hotellingT2(data, [5, 7]) // { statistic, fStatistic, pValue, degreesOfFreedom }
  */
-export function hotellingT2(dataInput: NativeMatrixInput<f64[][]>, mu0: f64[]): HotellingResult {
+function hotellingT2Impl(
+  dataInput: NativeMatrixInput<f64[][]>,
+  mu0Input: ScientificVector
+): HotellingResult {
+  const mu0 = vectorCoordinates('hotellingT2', mu0Input);
   const data: f64[][] = nativeMatrixRows(dataInput);
   const n = data.length;
   const p = mu0.length;
@@ -2350,3 +2367,7 @@ export function hotellingT2(dataInput: NativeMatrixInput<f64[][]>, mu0: f64[]): 
     degreesOfFreedom: [p, n - p],
   };
 }
+
+export const hotellingT2 = /* @__PURE__ */ mathTyped('hotellingT2', {
+  'any, any': hotellingT2Impl,
+}) as typeof hotellingT2Impl;
