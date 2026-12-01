@@ -125,3 +125,14 @@ export { typedProbability } from './probability.js';
 // Unit dimensional-analysis functions (to, toBest)
 export * from './unit.js';
 export { typedUnit } from './unit.js';
+
+export {
+  circulant,
+  companion,
+  toeplitz,
+  vander,
+  generalizedEig,
+  qz,
+  logdet,
+} from '../linalg-extra.js';
+export { ldl } from '../numeric/structured-solvers.js';
