@@ -32,17 +32,21 @@ function vectorResult(input: VectorMatrix, samples: number[]): OutputMatrix {
   return isSparseMatrix(input) ? sparseOfSize(data, dims) : denseOfSize(data, dims);
 }
 
-type Unary = (a: number[]) => number[];
+type Unary<Extra extends (number | string)[]> = (a: number[], ...extra: Extra) => number[];
 type Binary<Extra extends number[]> = (a: number[], b: number[], ...extra: Extra) => number[];
 
 /** A typed public transform uses the existing array kernel for each vector representation. */
-export function unaryVectorTransform(name: string, kernel: Unary) {
+export function unaryVectorTransform<Extra extends (number | string)[]>(
+  name: string,
+  kernel: Unary<Extra>,
+  ...parameters: { [K in keyof Extra]: Extra[K] extends number ? 'number' : 'string' }
+) {
   return mathTyped(name, {
-    any: (a: number[] | VectorMatrix) =>
+    [['any', ...parameters].join(', ')]: (a: number[] | VectorMatrix, ...extra: Extra) =>
       matrixVector(a)
-        ? vectorResult(a, kernel(vectorMatrixEntries(name, a) as number[]))
-        : kernel(a),
-  }) as Unary & ((a: VectorMatrix) => OutputMatrix);
+        ? vectorResult(a, kernel(vectorMatrixEntries(name, a) as number[], ...extra))
+        : kernel(a, ...extra),
+  }) as Unary<Extra> & ((a: VectorMatrix, ...extra: Extra) => OutputMatrix);
 }
 
 /** A binary vector transform takes its result kind from the first matrix operand. */
