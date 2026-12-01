@@ -1,6 +1,8 @@
 const xs = [1, 2, 3, 4];
 const f64 = new Float64Array(xs);
 const f = (x: number) => x * x - 2;
+const sampleMean = (values: number[]) =>
+  values.reduce((sum, value) => sum + value, 0) / values.length;
 const graph = { A: ['B'], B: [] };
 const I2 = [
   [1, 0],
@@ -14,6 +16,16 @@ const A2 = [
 /** Representative calls — one or more argument lists per export name. */
 export const CALLS: Record<string, unknown[][]> = {
   dct: [[xs]],
+  jackknife: [[xs, sampleMean]],
+  bootstrapCI: [[xs, sampleMean, { seed: 1, resamples: 100 }]],
+  permutationTest: [
+    [
+      [1, 2, 3],
+      [10, 11, 12],
+      (a: number[], b: number[]) => sampleMean(a) - sampleMean(b),
+      { seed: 1, resamples: 100 },
+    ],
+  ],
   distance2D: [
     [
       [0, 0],
@@ -24,6 +36,20 @@ export const CALLS: Record<string, unknown[][]> = {
     [
       [1, 0, 0],
       [0, 1, 0],
+    ],
+  ],
+  andersonDarlingTest: [[[1, 2, 4, 3, 5, 9, 8, 6, 7, 10]]],
+  shapiroWilkTest: [[[1, 2, 4, 3, 5, 9, 8, 6, 7, 10]]],
+  mahalanobis: [[[1, 2], [3, 4], I2]],
+  hotellingT2: [
+    [
+      [
+        [1, 2],
+        [3, 4],
+        [5, 3],
+        [4, 2],
+      ],
+      [0, 0],
     ],
   ],
   polyFit: [[[0, 1, 2], [0, 1, 4], 2]],
