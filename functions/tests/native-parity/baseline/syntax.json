@@ -494,7 +494,7 @@
       "cls": "both-throw",
       "sample": {
         "mathjs": "Error: Cannot convert \"a\" to a number",
-        "native": "TypeError: add: unexpected type string at index 0"
+        "native": "TypeError: Cannot convert \"a\" to a number"
       }
     },
     {
