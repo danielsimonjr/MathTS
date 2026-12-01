@@ -282,7 +282,7 @@
       "verdict": "needs-review",
       "note": "pickRandom(Matrix, { number }) returns an Array natively, a Matrix in mathjs",
       "sample": {
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":1}]}",
+        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":2}]}",
         "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":2}]}"
       }
     },
@@ -300,8 +300,8 @@
       "verdict": "gap",
       "note": "randomInt(1n, 6n) returns a number natively; mathjs returns a bigint",
       "sample": {
-        "mathjs": "{\"k\":\"bigint\",\"v\":\"3\"}",
-        "native": "{\"k\":\"number\",\"v\":1}"
+        "mathjs": "{\"k\":\"bigint\",\"v\":\"1\"}",
+        "native": "{\"k\":\"number\",\"v\":3}"
       }
     },
     {
