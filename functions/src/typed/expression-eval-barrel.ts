@@ -57,6 +57,9 @@ export { typedSpecial } from './special.js';
 
 // Probability distribution functions
 export * from './distributions.js';
+export { mvnPdf } from '../stats/mvn.js';
+export { dirichletPdf } from '../stats/multivariate-sampling.js';
+export { pFq } from '../special/hypergeometric.js';
 export { typedDistributions } from './distributions.js';
 export { workerKernel } from './worker-kernels.js';
 
