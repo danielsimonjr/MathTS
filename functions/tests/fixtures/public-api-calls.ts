@@ -26,6 +26,20 @@ export const CALLS: Record<string, unknown[][]> = {
       [0, 1, 0],
     ],
   ],
+  andersonDarlingTest: [[[1, 2, 4, 3, 5, 9, 8, 6, 7, 10]]],
+  shapiroWilkTest: [[[1, 2, 4, 3, 5, 9, 8, 6, 7, 10]]],
+  mahalanobis: [[[1, 2], [3, 4], I2]],
+  hotellingT2: [
+    [
+      [
+        [1, 2],
+        [3, 4],
+        [5, 3],
+        [4, 2],
+      ],
+      [0, 0],
+    ],
+  ],
   polyFit: [[[0, 1, 2], [0, 1, 4], 2]],
   convolve: [
     [
