@@ -62,12 +62,13 @@ async function startWorker() {
   return worker;
 }
 
-async function run() {
+async function run(includeTyped) {
   let worker = await startWorker();
   try {
     console.log('function\tdirect\texpression');
     for (const [name, fn] of Object.entries(math).sort(([a], [b]) => a.localeCompare(b))) {
-      if (typeof fn !== 'function' || fn.signatures || /^[A-Z]/.test(name)) continue;
+      if (typeof fn !== 'function' || (!includeTyped && fn.signatures) || /^[A-Z]/.test(name))
+        continue;
       const args = CALLS[name]?.find(usable);
       if (!args) continue;
       const result = await new Promise((resolve) => {
@@ -94,7 +95,7 @@ async function run() {
 }
 
 if (isMainThread) {
-  await run();
+  await run(process.argv.includes('--include-typed'));
 } else {
   parentPort.on('message', async (task) => {
     try {
