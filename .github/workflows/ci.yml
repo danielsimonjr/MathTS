@@ -320,6 +320,7 @@ jobs:
           node --test tools/test/functions-shard-partition.test.mjs
           node --test tools/test/coverage-suite-scope.test.mjs
           node --test tools/test/prepush-report.test.mjs
+          node --test compat/scripts/bun-test-batches.test.mjs compat/scripts/lcov-merge.test.mjs
 
       - name: Source map backfill tests
         if: needs.changes.outputs.docs_only != 'true'
