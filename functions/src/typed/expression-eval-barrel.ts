@@ -108,3 +108,7 @@ export { typedProbability } from './probability.js';
 // Unit dimensional-analysis functions (to, toBest)
 export * from './unit.js';
 export { typedUnit } from './unit.js';
+
+export { fisherExact } from '../hypothesis-extra.js';
+export { chi2Contingency } from '../stats/inference-extra.js';
+export { cochranQ, mcnemar } from '../stats/inference-extra2.js';
