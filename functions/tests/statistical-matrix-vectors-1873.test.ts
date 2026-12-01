@@ -45,3 +45,19 @@ it('treats rows of a matrix as groups for eta squared', () => {
     )
   ).toThrow(/vector/);
 });
+
+for (const name of ['circmean', 'circstd', 'circvar'] as const) {
+  it(name + ' treats a row and column as angular samples in degrees', () => {
+    const samples = [350, 5, 15],
+      options = { high: 360 };
+    const expected = m[name](samples, options);
+    for (const angles of [
+      m.matrix([samples]),
+      m.sparse(samples.map((x) => [x])),
+      DenseMatrix.fromArray([samples]),
+    ]) {
+      expect(m[name](angles, options)).toBeCloseTo(expected, 14);
+      expect(m.evaluate(name + '(angles, options)', { angles, options })).toBeCloseTo(expected, 14);
+    }
+  });
+}
