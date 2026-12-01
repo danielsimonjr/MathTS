@@ -95,6 +95,8 @@ export * from './interpolation.js';
 
 // Numerical methods (root finding, optimization, ODE, curve fitting, etc.)
 export * from './numeric.js';
+export { bfgs } from '../numeric/bfgs.js';
+export { gradientDescent, levenbergMarquardt, nelderMead } from '../optimization-extra.js';
 export { eigsh } from '../numeric/eigsh.js';
 export { nnls, lsqBounded } from '../numeric/nnls.js';
 export { cg, minres, gmres, bicgstab } from '../numeric/krylov.js';
