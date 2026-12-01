@@ -137,7 +137,25 @@ export const EXAMPLE_PATTERNS: ReadonlyArray<VerdictPattern> = [
   ],
   [/^eval\|(BigNumber|bigint)\|(sin|cos|tan|atan2)#/, UNIT_TRIG],
   [/^eval\|[^|]+\|(reshape|random|randomInt)#/, SIZE_ARG],
-  [/^eval\|[^|]+\|(pow#[34]|schur|lyap|sylvester)/, NONNUMBER_MATRIX],
+  [
+    /^eval\|Fraction\|pow#[34]:/,
+    v('native-better', 'Square and inverse powers preserve exact Fraction entries (#1875).'),
+    /->mathjs-throws-native-returns$/,
+  ],
+  [
+    /^eval\|bigint\|pow#3:/,
+    v('by-design', 'Products of integer matrices keep bigint entries (#1875).'),
+    /->kind-differs$/,
+  ],
+  [
+    /^eval\|bigint\|pow#4:/,
+    v(
+      'native-better',
+      'The exact inverse contains fifths; integer division loses every entry (#1875).'
+    ),
+    /->value-differs$/,
+  ],
+  [/^eval\|[^|]+\|(schur|lyap|sylvester)/, NONNUMBER_MATRIX],
   [/^eval\|bigint\|set(Difference|Intersect|IsSubset|SymDifference|Union)#/, SET_BIGINT],
   [
     /^eval\|bigint\|setMultiplicity#/,

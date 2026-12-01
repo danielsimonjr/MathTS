@@ -34,6 +34,8 @@ import {
   Dual,
   DimensionMismatchError,
   extrema,
+  isBigNumber,
+  isFraction,
   isComplex,
 } from '@danielsimonjr/mathts-core';
 import { gcdBigInt } from '@danielsimonjr/mathts-core/internal';
@@ -1498,15 +1500,56 @@ function matrixPowNumber(m: number[][], b: f64): number[][] {
   }
   assertMatrixExponent(b);
   if (n === 0) return [];
-  let result = DenseMatrix.identity(n);
-  let base = DenseMatrix.fromArray(b < 0 ? (divideInverse()(m) as number[][]) : m);
-  let e = Math.abs(b);
-  while (e > 0) {
-    if (e % 2 === 1) result = backendManager.multiply(result, base);
-    e = Math.floor(e / 2);
-    if (e > 0) base = backendManager.multiply(base, base);
+  const base = DenseMatrix.fromArray(b < 0 ? (divideInverse()(m) as number[][]) : m);
+  return integerPower(base, Math.abs(b), DenseMatrix.identity(n), (x, y) =>
+    backendManager.multiply(x, y)
+  ).toArray();
+}
+
+function integerPower<T>(base: T, exponent: number, identity: T, product: (a: T, b: T) => T): T {
+  let result = identity;
+  while (exponent > 0) {
+    if (exponent % 2 === 1) result = product(result, base);
+    exponent = Math.floor(exponent / 2);
+    if (exponent > 0) base = product(base, base);
   }
-  return result.toArray();
+  return result;
+}
+
+/** Keep exact scalar entries out of the binary64 matrix backend. */
+function matrixPowRows(rows: unknown[][], exponent: number): unknown[][] {
+  if (isNumberMatrix(rows)) return matrixPowNumber(rows, exponent);
+  const n = rows.length;
+  if (!rows.every((row) => Array.isArray(row) && row.length === n)) {
+    throw notSquareError('pow: matrix must be square');
+  }
+  assertMatrixExponent(exponent);
+  const isExact = (x: unknown) => typeof x === 'bigint' || isBigNumber(x) || isFraction(x);
+  if (!rows.every((row) => row.every((x) => typeof x === 'number' || isExact(x)))) {
+    return matrixPowNumber(rows as number[][], exponent);
+  }
+  const decimal = rows.some((row) => row.some(isBigNumber));
+  const rational = !decimal && (exponent < 0 || rows.some((row) => row.some(isFraction)));
+  const scalar = decimal
+    ? (v: number) => BigNumber.fromNumber(v)
+    : rational
+      ? (v: number) => new Fraction(v)
+      : BigInt;
+  const identity = Array.from({ length: n }, (_, i) =>
+    Array.from({ length: n }, (_, j) => scalar(Number(i === j)))
+  );
+  // Lift integer entries before inversion, where exact quotients can be fractional.
+  const promoted =
+    decimal || rational
+      ? rows.map((row) =>
+          row.map((value) => {
+            if (typeof value !== 'bigint') return value;
+            return decimal ? BigNumber.fromBigInt(value) : new Fraction(value);
+          })
+        )
+      : rows;
+  const base = exponent < 0 ? (divideInverse()(promoted) as unknown[][]) : promoted;
+  return integerPower(base, Math.abs(exponent), identity, matrixProduct);
 }
 
 /**
@@ -1522,7 +1565,7 @@ function powBoxedDense(a: { toArray(): unknown }, b: f64): BridgeDenseMatrix {
   const size = collectionSize(a);
   if (size.length === 1 && size[0] > 0) throw new TypeError(POW_NOT_2D);
   const n = squareOrder('pow', size);
-  const data = matrixPowNumber(n === 0 ? [] : (a.toArray() as number[][]), b);
+  const data = matrixPowRows(n === 0 ? [] : (a.toArray() as unknown[][]), b);
   return denseOfSize(data, [n, n]);
 }
 
@@ -1593,12 +1636,12 @@ export const pow = mathTyped('pow', {
         ? SparseMatrix.fromDense(DenseMatrix.zeros(0, 0))
         : sparseOfSize([], [0, 0]);
     }
-    return denseOfSize(matrixPowNumber(sparseToArray(a), b), [n, n]);
+    return denseOfSize(matrixPowRows(sparseToArray(a), b), [n, n]);
   },
-  'Array, number': (a: unknown[], b: f64): number[][] => {
+  'Array, number': (a: unknown[], b: f64): unknown[][] => {
     // [] is the 0 x 0 matrix, the only Array form of an empty matrix
     if (a.length > 0 && !Array.isArray(a[0])) throw new TypeError(POW_NOT_2D);
-    return matrixPowNumber(a as number[][], b);
+    return matrixPowRows(a as unknown[][], b);
   },
 });
 
