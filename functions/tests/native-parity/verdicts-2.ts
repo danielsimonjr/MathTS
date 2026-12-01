@@ -43,10 +43,6 @@ const BIGINT_QUOTIENT = v(
   'native-better',
   'number: "bigint": the quotient of two bigint literals is the exact Fraction natively (#1872: 2/3, 7/2, 1/4), the truncated bigint in mathjs (0n, 3n, 0n); every value computed from it (a * 3, 4/2 + 3 as a Fraction, sqrt(1/2), gamma(1/2) = sqrt(pi), lgamma(1/2)) follows'
 );
-const SIZE_ARG = v(
-  'gap',
-  'size / dimension arguments given as BigNumber, Fraction or bigint (what a literal is under the config) are refused: reshape([...], [2, 3]) "Invalid size for dimension", random([2, 3]) under bigint'
-);
 const NONNUMBER_MATRIX = v(
   'gap',
   'matrix algorithms that accept only number elements: pow(matrix, n), schur, lyap, sylvester with BigNumber or bigint entries ("DenseMatrix nested array must contain numbers", "schur: only real (number) matrices")'
@@ -137,6 +133,24 @@ export const EXAMPLE_PATTERNS: ReadonlyArray<VerdictPattern> = [
     ),
   ],
   [
+    /^eval\|[^|]+\|reshape#/,
+    v(
+      'by-design',
+      'An exact integer dimension, including the reshape wildcard, is accepted natively.'
+    ),
+    /->mathjs-throws-native-returns$/,
+  ],
+  [
+    /^eval\|(BigNumber|Fraction)\|random(Int)?#/,
+    v('by-design', 'The native random functions accept exact-valued arguments for these draws.'),
+    /->mathjs-throws-native-returns$/,
+  ],
+  [
+    /^eval\|bigint\|randomInt#0:/,
+    v('gap', 'randomInt returns a number for bigint bounds; the result should preserve bigint.'),
+    /->kind-differs$/,
+  ],
+  [
     /^eval\|bigint\|(sin|cos|tan|atan2)#/,
     v(
       'by-design',
@@ -144,7 +158,6 @@ export const EXAMPLE_PATTERNS: ReadonlyArray<VerdictPattern> = [
     ),
     /->kind-differs$/,
   ],
-  [/^eval\|[^|]+\|(reshape|random|randomInt)#/, SIZE_ARG],
   [
     /^eval\|Fraction\|(lyap#[03]|sylvester#[02]):/,
     v('native-better', 'Solve the matrix equation in exact rational arithmetic (#1875).'),
@@ -158,7 +171,15 @@ export const EXAMPLE_PATTERNS: ReadonlyArray<VerdictPattern> = [
     ),
     /->kind-differs$/,
   ],
-  [/^eval\|[^|]+\|(pow#[34]|schur)/, NONNUMBER_MATRIX],
+  [
+    /^eval\|Fraction\|schur#[02]:/,
+    v(
+      'native-better',
+      'Native decimal Schur factors reconstruct the rational input and preserve orthogonality (#1875).'
+    ),
+    /->mathjs-throws-native-returns$/,
+  ],
+  [/^eval\|[^|]+\|pow#[34]/, NONNUMBER_MATRIX],
   [
     /^eval\|bigint\|setMultiplicity#/,
     v(
@@ -285,10 +306,6 @@ export const CLASS_VERDICTS: Readonly<Record<string, Verdict>> = {
   'BigNumber.prototype.valueOf()': v(
     'by-design',
     'core decimal (#1824): valueOf is the number; decimal.js returns the string'
-  ),
-  'DenseMatrix.prototype.rows()': v(
-    'gap',
-    'mathjs rows() returns the rows as matrices; native rows() is the row count (row(M, i) gives one row)'
   ),
   'DenseMatrix.prototype.toJSON()': v('equivalent', 'native omits an undefined datatype field'),
   'SparseMatrix.prototype.toJSON()': v('equivalent', 'native omits an undefined datatype field'),
