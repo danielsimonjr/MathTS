@@ -9,6 +9,8 @@
  * @packageDocumentation
  */
 
+import { unaryVectorTransform, binaryVectorTransform } from './vector-transform.js';
+import { vectorCoordinates, type ScientificVector } from './number-matrix.js';
 import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 import {
   divideByScale,
@@ -56,22 +58,26 @@ function angleBetween(v1: number[], v2: number[], n: number): f64 {
 /**
  * Compute the angle (in radians) between two 2D vectors.
  *
- * @param v1 - First 2D vector
- * @param v2 - Second 2D vector
+ * @param v1Input - First 2D vector
+ * @param v2Input - Second 2D vector
  * @returns Angle in radians [0, pi]
  */
-export function angle2D(v1: number[], v2: number[]): f64 {
+export function angle2D(v1Input: ScientificVector, v2Input: ScientificVector): f64 {
+  const v1 = vectorCoordinates('angle2D', v1Input);
+  const v2 = vectorCoordinates('angle2D', v2Input);
   return angleBetween(v1, v2, 2);
 }
 
 /**
  * Compute the angle (in radians) between two 3D vectors.
  *
- * @param v1 - First 3D vector
- * @param v2 - Second 3D vector
+ * @param v1Input - First 3D vector
+ * @param v2Input - Second 3D vector
  * @returns Angle in radians [0, pi]
  */
-export function angle3D(v1: number[], v2: number[]): f64 {
+export function angle3D(v1Input: ScientificVector, v2Input: ScientificVector): f64 {
+  const v1 = vectorCoordinates('angle3D', v1Input);
+  const v2 = vectorCoordinates('angle3D', v2Input);
   return angleBetween(v1, v2, 3);
 }
 
@@ -86,18 +92,23 @@ export function angle3D(v1: number[], v2: number[]): f64 {
  * @param b - Second 3D vector
  * @returns Cross product vector
  */
-export function cross3D(a: number[], b: number[]): number[] {
-  return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
-}
+export const cross3D = /* @__PURE__ */ binaryVectorTransform(
+  'cross3D',
+  (a: number[], b: number[]): number[] => {
+    return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  }
+);
 
 /**
  * Compute the dot product of two 3D vectors.
  *
- * @param a - First 3D vector
- * @param b - Second 3D vector
+ * @param aInput - First 3D vector
+ * @param bInput - Second 3D vector
  * @returns Dot product scalar
  */
-export function dot3D(a: number[], b: number[]): f64 {
+export function dot3D(aInput: ScientificVector, bInput: ScientificVector): f64 {
+  const a = vectorCoordinates('dot3D', aInput);
+  const b = vectorCoordinates('dot3D', bInput);
   return a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 }
 
@@ -108,12 +119,19 @@ export function dot3D(a: number[], b: number[]): f64 {
 /**
  * Compute the area of a triangle given three 2D vertices using the shoelace formula.
  *
- * @param a - First vertex [x, y]
- * @param b - Second vertex [x, y]
- * @param c - Third vertex [x, y]
+ * @param aInput - First vertex [x, y]
+ * @param bInput - Second vertex [x, y]
+ * @param cInput - Third vertex [x, y]
  * @returns Unsigned area of the triangle
  */
-export function triangleArea(a: number[], b: number[], c: number[]): f64 {
+export function triangleArea(
+  aInput: ScientificVector,
+  bInput: ScientificVector,
+  cInput: ScientificVector
+): f64 {
+  const a = vectorCoordinates('triangleArea', aInput);
+  const b = vectorCoordinates('triangleArea', bInput);
+  const c = vectorCoordinates('triangleArea', cInput);
   return Math.abs((a[0] * (b[1] - c[1]) + b[0] * (c[1] - a[1]) + c[0] * (a[1] - b[1])) / 2);
 }
 
@@ -255,11 +273,15 @@ export function pointInPolygon(
  * @param angle - Rotation angle in radians
  * @returns Rotated vector
  */
-export function rotateVector2D(v: number[], angle: f64): number[] {
-  const cos: f64 = Math.cos(angle);
-  const sin: f64 = Math.sin(angle);
-  return [v[0] * cos - v[1] * sin, v[0] * sin + v[1] * cos];
-}
+export const rotateVector2D = /* @__PURE__ */ unaryVectorTransform(
+  'rotateVector2D',
+  function (v: number[], angle: f64): number[] {
+    const cos: f64 = Math.cos(angle);
+    const sin: f64 = Math.sin(angle);
+    return [v[0] * cos - v[1] * sin, v[0] * sin + v[1] * cos];
+  },
+  'number'
+);
 
 /**
  * Rotate a 3D vector around an arbitrary axis by a given angle (Rodrigues' formula).
@@ -269,20 +291,28 @@ export function rotateVector2D(v: number[], angle: f64): number[] {
  * @param angle - Rotation angle in radians
  * @returns Rotated vector
  */
-export function rotateVector3D(v: number[], axis: number[], angle: f64): number[] {
-  const mag: f64 = Math.sqrt(axis[0] ** 2 + axis[1] ** 2 + axis[2] ** 2);
-  if (mag === 0) return v.slice();
-  const k = [axis[0] / mag, axis[1] / mag, axis[2] / mag];
-  const cos: f64 = Math.cos(angle);
-  const sin: f64 = Math.sin(angle);
-  const dotKV: f64 = k[0] * v[0] + k[1] * v[1] + k[2] * v[2];
-  const crossKV = [k[1] * v[2] - k[2] * v[1], k[2] * v[0] - k[0] * v[2], k[0] * v[1] - k[1] * v[0]];
-  return [
-    v[0] * cos + crossKV[0] * sin + k[0] * dotKV * (1 - cos),
-    v[1] * cos + crossKV[1] * sin + k[1] * dotKV * (1 - cos),
-    v[2] * cos + crossKV[2] * sin + k[2] * dotKV * (1 - cos),
-  ];
-}
+export const rotateVector3D = /* @__PURE__ */ binaryVectorTransform(
+  'rotateVector3D',
+  function (v: number[], axis: number[], angle: f64): number[] {
+    const mag: f64 = Math.sqrt(axis[0] ** 2 + axis[1] ** 2 + axis[2] ** 2);
+    if (mag === 0) return v.slice();
+    const k = [axis[0] / mag, axis[1] / mag, axis[2] / mag];
+    const cos: f64 = Math.cos(angle);
+    const sin: f64 = Math.sin(angle);
+    const dotKV: f64 = k[0] * v[0] + k[1] * v[1] + k[2] * v[2];
+    const crossKV = [
+      k[1] * v[2] - k[2] * v[1],
+      k[2] * v[0] - k[0] * v[2],
+      k[0] * v[1] - k[1] * v[0],
+    ];
+    return [
+      v[0] * cos + crossKV[0] * sin + k[0] * dotKV * (1 - cos),
+      v[1] * cos + crossKV[1] * sin + k[1] * dotKV * (1 - cos),
+      v[2] * cos + crossKV[2] * sin + k[2] * dotKV * (1 - cos),
+    ];
+  },
+  'number'
+);
 
 function scaledVectorProjection(v: number[], direction: number[]) {
   const scaledDirection = divideByScale(direction, powerOfTwoScaleOf(direction));
@@ -305,15 +335,18 @@ function scaledVectorProjection(v: number[], direction: number[]) {
  * @param normal - The normal of the reflection plane (will be normalized)
  * @returns Reflected vector
  */
-export function reflectVector(v: number[], normal: number[]): number[] {
-  const projection = scaledVectorProjection(v, normal);
-  if (projection === null) return v.slice();
-  const { unit, scale, vector, dot } = projection;
-  return vector.map((c, i) => {
-    const projected = dot * unit[i];
-    return scale * (c - projected - projected);
-  });
-}
+export const reflectVector = /* @__PURE__ */ binaryVectorTransform(
+  'reflectVector',
+  function (v: number[], normal: number[]): number[] {
+    const projection = scaledVectorProjection(v, normal);
+    if (projection === null) return v.slice();
+    const { unit, scale, vector, dot } = projection;
+    return vector.map((c, i) => {
+      const projected = dot * unit[i];
+      return scale * (c - projected - projected);
+    });
+  }
+);
 
 /**
  * Project vector v onto vector onto.
@@ -322,12 +355,15 @@ export function reflectVector(v: number[], normal: number[]): number[] {
  * @param onto - The vector to project onto
  * @returns Projected vector
  */
-export function projectVector(v: number[], onto: number[]): number[] {
-  const projection = scaledVectorProjection(v, onto);
-  if (projection === null) return onto.map(() => 0);
-  const { unit, scale, dot } = projection;
-  return unit.map((component) => scale * (dot * component));
-}
+export const projectVector = /* @__PURE__ */ binaryVectorTransform(
+  'projectVector',
+  function (v: number[], onto: number[]): number[] {
+    const projection = scaledVectorProjection(v, onto);
+    if (projection === null) return onto.map(() => 0);
+    const { unit, scale, dot } = projection;
+    return unit.map((component) => scale * (dot * component));
+  }
+);
 
 // =============================================================================
 // Distance Functions
@@ -336,7 +372,9 @@ export function projectVector(v: number[], onto: number[]): number[] {
 /**
  * Euclidean distance between two 2D points.
  */
-export function distance2D(a: number[], b: number[]): f64 {
+export function distance2D(aInput: ScientificVector, bInput: ScientificVector): f64 {
+  const a = vectorCoordinates('distance2D', aInput);
+  const b = vectorCoordinates('distance2D', bInput);
   const dx = b[0] - a[0];
   const dy = b[1] - a[1];
   const s = dx ** 2 + dy ** 2;
@@ -351,7 +389,9 @@ export function distance2D(a: number[], b: number[]): f64 {
 /**
  * Euclidean distance between two 3D points.
  */
-export function distance3D(a: number[], b: number[]): f64 {
+export function distance3D(aInput: ScientificVector, bInput: ScientificVector): f64 {
+  const a = vectorCoordinates('distance3D', aInput);
+  const b = vectorCoordinates('distance3D', bInput);
   const dx = b[0] - a[0];
   const dy = b[1] - a[1];
   const dz = b[2] - a[2];
@@ -364,7 +404,9 @@ export function distance3D(a: number[], b: number[]): f64 {
 /**
  * Euclidean distance between two N-dimensional points.
  */
-export function distanceND(a: number[], b: number[]): f64 {
+export function distanceND(aInput: ScientificVector, bInput: ScientificVector): f64 {
+  const a = vectorCoordinates('distanceND', aInput);
+  const b = vectorCoordinates('distanceND', bInput);
   let sum: f64 = 0;
   const n: i32 = Math.min(a.length, b.length);
   for (let i: i32 = 0; i < n; i++) {
@@ -389,16 +431,19 @@ function coincide(a: number[], b: number[], n: i32): boolean {
 /**
  * Shortest distance from a point to a line segment in 2D.
  *
- * @param point - The point [x, y]
- * @param lineStart - Start of the line segment [x, y]
- * @param lineEnd - End of the line segment [x, y]
+ * @param pointInput - The point [x, y]
+ * @param lineStartInput - Start of the line segment [x, y]
+ * @param lineEndInput - End of the line segment [x, y]
  * @returns Distance from point to the line segment
  */
 export function distancePointToLine2D(
-  point: number[],
-  lineStart: number[],
-  lineEnd: number[]
+  pointInput: ScientificVector,
+  lineStartInput: ScientificVector,
+  lineEndInput: ScientificVector
 ): f64 {
+  const point = vectorCoordinates('distancePointToLine2D', pointInput);
+  const lineStart = vectorCoordinates('distancePointToLine2D', lineStartInput);
+  const lineEnd = vectorCoordinates('distancePointToLine2D', lineEndInput);
   const dx: f64 = lineEnd[0] - lineStart[0];
   const dy: f64 = lineEnd[1] - lineStart[1];
   const lenSq: f64 = dx * dx + dy * dy;
@@ -562,61 +607,66 @@ export function centroid(verticesInput: NativeMatrixInput<number[][]>): number[]
  * @param to - Target system
  * @returns Converted coordinates
  */
-export function coordinateTransform(
-  point: number[],
-  from: 'cartesian' | 'polar' | 'spherical' | 'cylindrical',
-  to: 'cartesian' | 'polar' | 'spherical' | 'cylindrical'
-): number[] {
-  // Convert to cartesian first
-  let x: f64, y: f64, z: f64;
+export const coordinateTransform = /* @__PURE__ */ unaryVectorTransform(
+  'coordinateTransform',
+  function (
+    point: number[],
+    from: 'cartesian' | 'polar' | 'spherical' | 'cylindrical',
+    to: 'cartesian' | 'polar' | 'spherical' | 'cylindrical'
+  ): number[] {
+    // Convert to cartesian first
+    let x: f64, y: f64, z: f64;
 
-  switch (from) {
-    case 'cartesian':
-      x = point[0];
-      y = point[1];
-      z = point[2] ?? 0;
-      break;
-    case 'polar': {
-      const [r, theta] = point;
-      x = r * Math.cos(theta);
-      y = r * Math.sin(theta);
-      z = 0;
-      break;
+    switch (from) {
+      case 'cartesian':
+        x = point[0];
+        y = point[1];
+        z = point[2] ?? 0;
+        break;
+      case 'polar': {
+        const [r, theta] = point;
+        x = r * Math.cos(theta);
+        y = r * Math.sin(theta);
+        z = 0;
+        break;
+      }
+      case 'spherical': {
+        const [rho, theta, phi] = point;
+        x = rho * Math.sin(phi) * Math.cos(theta);
+        y = rho * Math.sin(phi) * Math.sin(theta);
+        z = rho * Math.cos(phi);
+        break;
+      }
+      case 'cylindrical': {
+        const [r, theta2, zc] = point;
+        x = r * Math.cos(theta2);
+        y = r * Math.sin(theta2);
+        z = zc;
+        break;
+      }
+      default:
+        throw new Error(`coordinateTransform: unknown source "${from}"`);
     }
-    case 'spherical': {
-      const [rho, theta, phi] = point;
-      x = rho * Math.sin(phi) * Math.cos(theta);
-      y = rho * Math.sin(phi) * Math.sin(theta);
-      z = rho * Math.cos(phi);
-      break;
-    }
-    case 'cylindrical': {
-      const [r, theta2, zc] = point;
-      x = r * Math.cos(theta2);
-      y = r * Math.sin(theta2);
-      z = zc;
-      break;
-    }
-    default:
-      throw new Error(`coordinateTransform: unknown source "${from}"`);
-  }
 
-  // Convert from cartesian to target
-  switch (to) {
-    case 'cartesian':
-      return z === 0 ? [x, y] : [x, y, z];
-    case 'polar':
-      return [Math.sqrt(x * x + y * y), Math.atan2(y, x)];
-    case 'spherical': {
-      const rho = Math.sqrt(x * x + y * y + z * z);
-      return [rho, Math.atan2(y, x), rho === 0 ? 0 : Math.acos(z / rho)];
+    // Convert from cartesian to target
+    switch (to) {
+      case 'cartesian':
+        return z === 0 ? [x, y] : [x, y, z];
+      case 'polar':
+        return [Math.sqrt(x * x + y * y), Math.atan2(y, x)];
+      case 'spherical': {
+        const rho = Math.sqrt(x * x + y * y + z * z);
+        return [rho, Math.atan2(y, x), rho === 0 ? 0 : Math.acos(z / rho)];
+      }
+      case 'cylindrical':
+        return [Math.sqrt(x * x + y * y), Math.atan2(y, x), z];
+      default:
+        throw new Error(`coordinateTransform: unknown target "${to}"`);
     }
-    case 'cylindrical':
-      return [Math.sqrt(x * x + y * y), Math.atan2(y, x), z];
-    default:
-      throw new Error(`coordinateTransform: unknown target "${to}"`);
-  }
-}
+  },
+  'string',
+  'string'
+);
 
 /**
  * Perimeter of a polygon.
@@ -639,11 +689,13 @@ export function polygonPerimeter(verticesInput: NativeMatrixInput<number[][]>): 
 /**
  * Manhattan (L1) distance between two points.
  *
- * @param a - First point
- * @param b - Second point
+ * @param aInput - First point
+ * @param bInput - Second point
  * @returns L1 distance
  */
-export function manhattanDistance(a: number[], b: number[]): f64 {
+export function manhattanDistance(aInput: ScientificVector, bInput: ScientificVector): f64 {
+  const a = vectorCoordinates('manhattanDistance', aInput);
+  const b = vectorCoordinates('manhattanDistance', bInput);
   let sum: f64 = 0;
   const n: i32 = Math.min(a.length, b.length);
   for (let i: i32 = 0; i < n; i++) sum += Math.abs(a[i] - b[i]);
@@ -653,11 +705,13 @@ export function manhattanDistance(a: number[], b: number[]): f64 {
 /**
  * Chebyshev (L-infinity) distance between two points.
  *
- * @param a - First point
- * @param b - Second point
+ * @param aInput - First point
+ * @param bInput - Second point
  * @returns L-infinity distance
  */
-export function chebyshevDistance(a: number[], b: number[]): f64 {
+export function chebyshevDistance(aInput: ScientificVector, bInput: ScientificVector): f64 {
+  const a = vectorCoordinates('chebyshevDistance', aInput);
+  const b = vectorCoordinates('chebyshevDistance', bInput);
   let maxD: f64 = 0;
   const n: i32 = Math.min(a.length, b.length);
   for (let i: i32 = 0; i < n; i++) maxD = Math.max(maxD, Math.abs(a[i] - b[i]));
@@ -667,12 +721,14 @@ export function chebyshevDistance(a: number[], b: number[]): f64 {
 /**
  * Minkowski (Lp) distance between two points.
  *
- * @param a - First point
- * @param b - Second point
+ * @param aInput - First point
+ * @param bInput - Second point
  * @param p - Distance order (p >= 1)
  * @returns Lp distance
  */
-export function minkowskiDistance(a: number[], b: number[], p: f64): f64 {
+export function minkowskiDistance(aInput: ScientificVector, bInput: ScientificVector, p: f64): f64 {
+  const a = vectorCoordinates('minkowskiDistance', aInput);
+  const b = vectorCoordinates('minkowskiDistance', bInput);
   if (p < 1) throw new Error('minkowskiDistance: p must be >= 1');
   if (p === Infinity) return chebyshevDistance(a, b);
 

@@ -23,7 +23,7 @@
       "value-differs": 5
     },
     "classes": {
-      "BigNumber:by-design": 99,
+      "BigNumber:by-design": 95,
       "Chain:by-design": 80,
       "Complex:missing": 8,
       "DenseMatrix:alias": 1,
@@ -280,13 +280,6 @@
     {
       "surface": "BigNumber",
       "side": "prototype",
-      "name": "clamp",
-      "status": "by-design",
-      "ref": "core decimal, not decimal.js (#1824)"
-    },
-    {
-      "surface": "BigNumber",
-      "side": "prototype",
       "name": "clampedTo",
       "status": "by-design",
       "ref": "core decimal, not decimal.js (#1824)"
@@ -323,13 +316,6 @@
       "surface": "BigNumber",
       "side": "prototype",
       "name": "d",
-      "status": "by-design",
-      "ref": "core decimal, not decimal.js (#1824)"
-    },
-    {
-      "surface": "BigNumber",
-      "side": "prototype",
-      "name": "decimalPlaces",
       "status": "by-design",
       "ref": "core decimal, not decimal.js (#1824)"
     },
@@ -518,21 +504,7 @@
     {
       "surface": "BigNumber",
       "side": "prototype",
-      "name": "toFraction",
-      "status": "by-design",
-      "ref": "core decimal, not decimal.js (#1824)"
-    },
-    {
-      "surface": "BigNumber",
-      "side": "prototype",
       "name": "toHex",
-      "status": "by-design",
-      "ref": "core decimal, not decimal.js (#1824)"
-    },
-    {
-      "surface": "BigNumber",
-      "side": "prototype",
-      "name": "toNearest",
       "status": "by-design",
       "ref": "core decimal, not decimal.js (#1824)"
     },
@@ -1631,14 +1603,14 @@
   "nativeExtraPrototypeNames": {
     "Complex": 13,
     "Fraction": 26,
-    "BigNumber": 27,
+    "BigNumber": 29,
     "Unit": 3,
     "DenseMatrix": 6,
     "SparseMatrix": 6,
     "Range": 0,
     "Index": 1,
     "ResultSet": 0,
-    "Chain": 373,
+    "Chain": 374,
     "Parser": 0,
     "Help": 0,
     "AccessorNode": 3,

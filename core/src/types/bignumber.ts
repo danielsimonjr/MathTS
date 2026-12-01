@@ -930,24 +930,80 @@ export class BigNumber implements MathTSValue {
    * Binary string representation, e.g. `255 -> '0b11111111'`, `0.5 -> '0b0.1'`.
    * Mirrors Decimal.js `toBinary()`. Negatives carry a leading `-`.
    */
-  toBinary(): string {
-    return this.toRadixString(2, '0b');
+  toBinary(significantDigits?: number): string {
+    return this.toRadixString(2, '0b', significantDigits);
   }
 
   /**
    * Octal string representation, e.g. `8 -> '0o10'`.
    * Mirrors Decimal.js `toOctal()`.
    */
-  toOctal(): string {
-    return this.toRadixString(8, '0o');
+  toOctal(significantDigits?: number): string {
+    return this.toRadixString(8, '0o', significantDigits);
   }
 
   /**
    * Hexadecimal string representation, e.g. `255 -> '0xff'`, `10.5 -> '0xa.8'`.
    * Mirrors Decimal.js `toHexadecimal()`.
    */
-  toHexadecimal(): string {
-    return this.toRadixString(16, '0x');
+  toHexadecimal(significantDigits?: number): string {
+    return this.toRadixString(16, '0x', significantDigits);
+  }
+
+  /** Magnitude of this finite decimal as a reduced ratio. */
+  private absoluteRatio(): [bigint, bigint] {
+    // |value| = num / den, in lowest terms.
+    let num = this._coefficient;
+    let den = 1n;
+    if (this._exponent >= 0) num *= 10n ** BigInt(this._exponent);
+    else den = 10n ** BigInt(-this._exponent);
+    const g = gcdBigInt(num, den);
+    num /= g;
+    den /= g;
+
+    return [num, den];
+  }
+
+  /** Return the nearest rational pair with denominator at most maxDenominator. */
+  toFraction(
+    maxDenominator?: number | string | bigint | BigNumber
+  ): [BigNumber, BigNumber] | BigNumber {
+    if (!this.isFinite()) return this;
+    const bound = maxDenominator === undefined ? undefined : BigNumber.from(maxDenominator);
+    if (bound && (!bound.isInteger() || bound._sign !== 1))
+      throw new RangeError('Expected a positive integer denominator');
+    if (this.isInteger()) return [this, BigNumber.fromNumber(1)];
+    // If even the smallest positive allowed fraction is more than twice |this|,
+    // zero is closest. The order bound avoids expanding tiny decimal exponents.
+    if (bound && this.e + bound.e < -2) return [BigNumber.fromNumber(0), BigNumber.fromNumber(1)];
+    const [num, den] = this.absoluteRatio();
+    let n = num,
+      d = den;
+    if (bound && bound.compareTo(BigNumber.fromBigInt(den)) < 0) {
+      const limit = bound.toBigInt();
+      let p0 = 0n,
+        q0 = 1n,
+        p1 = 1n,
+        q1 = 0n;
+      while (d !== 0n) {
+        const a = n / d;
+        const q2 = q0 + a * q1;
+        if (q2 > limit) break;
+        [p0, p1] = [p1, p0 + a * p1];
+        [q0, q1] = [q1, q2];
+        [n, d] = [d, n % d];
+      }
+      // Compare the last convergent with the closest allowed intermediate fraction.
+      const k = (limit - q0) / q1;
+      const p2 = p0 + k * p1,
+        q2 = q0 + k * q1;
+      const delta1 = num * q1 - den * p1,
+        delta2 = num * q2 - den * p2;
+      const takeFirst =
+        (delta1 < 0n ? -delta1 : delta1) * q2 <= (delta2 < 0n ? -delta2 : delta2) * q1;
+      [n, d] = takeFirst ? [p1, q1] : [p2, q2];
+    }
+    return [BigNumber.fromBigInt(this._sign < 0 ? -n : n), BigNumber.fromBigInt(d)];
   }
 
   /**
@@ -957,20 +1013,60 @@ export class BigNumber implements MathTSValue {
    * radix digits from the first nonzero digit. The rounding is one exact bigint step, so a
    * carry crosses the point (0.999... -> 1).
    */
-  private toRadixString(radix: number, prefix: string): string {
+  private toRadixString(radix: number, prefix: string, significantDigits?: number): string {
+    if (
+      significantDigits !== undefined &&
+      (!Number.isInteger(significantDigits) || significantDigits < 1 || significantDigits > 1e9)
+    ) {
+      throw new RangeError('Invalid radix precision');
+    }
     if (this._isNaN) return 'NaN';
     if (this._isInfinite) return (this._sign < 0 ? '-' : '') + 'Infinity';
-    if (this._sign === 0) return prefix + '0';
+    if (this._sign === 0) return prefix + (significantDigits === undefined ? '0' : '0p+0');
 
     const r = BigInt(radix);
-    // |value| = num / den, in lowest terms.
-    let num = this._coefficient;
-    let den = 1n;
-    if (this._exponent >= 0) num *= 10n ** BigInt(this._exponent);
-    else den = 10n ** BigInt(-this._exponent);
-    const g = gcdBigInt(num, den);
-    num /= g;
-    den /= g;
+    const [num, den] = this.absoluteRatio();
+    if (significantDigits !== undefined) {
+      // Normalize to [1, 2) and retain the requested radix digits after the leading 1.
+      const numeratorBits = num.toString(2).length;
+      let exponent = numeratorBits - den.toString(2).length;
+      if (exponent >= 0 ? num < den << BigInt(exponent) : num << BigInt(-exponent) < den)
+        exponent--;
+      const radixBits = Math.log2(radix);
+      const places =
+        (den & (den - 1n)) === 0n
+          ? Math.min(significantDigits - 1, Math.ceil((numeratorBits - 1) / radixBits))
+          : significantDigits - 1;
+      const bits = places * radixBits;
+      const shift = bits - exponent;
+      const numerator = shift >= 0 ? num << BigInt(shift) : num;
+      const denominator = shift >= 0 ? den : den << BigInt(-shift);
+      let scaled = numerator / denominator;
+      if (
+        this.shouldRound(
+          numerator % denominator,
+          denominator / 2n,
+          denominator,
+          scaled,
+          globalConfig.rounding
+        )
+      )
+        scaled++;
+      if (scaled === 2n << BigInt(bits)) {
+        scaled >>= 1n;
+        exponent++;
+      }
+      const tail = scaled.toString(radix).slice(1).replace(/0+$/, '');
+      return (
+        (this._sign < 0 ? '-' : '') +
+        prefix +
+        '1' +
+        (tail ? '.' + tail : '') +
+        'p' +
+        (exponent >= 0 ? '+' : '') +
+        exponent
+      );
+    }
 
     const intPart = num / den;
     let rem = num % den;
@@ -1576,6 +1672,50 @@ export class BigNumber implements MathTSValue {
   // ============================================================
 
   /**
+   * Round to a multiple of step using the rounding mode of the quotient.
+   * The integer rounding decision uses the exact decimal operands.
+   */
+  toNearest(
+    step: BigNumber | string | number | bigint = 1,
+    mode: RoundingMode | number = globalConfig.rounding
+  ): BigNumber {
+    const unit = BigNumber.from(step);
+    const rounding = typeof mode === 'number' ? DECIMAL_JS_ROUNDING[mode] : mode;
+    if (!rounding || !DECIMAL_JS_ROUNDING.includes(rounding))
+      throw new RangeError('Invalid rounding mode');
+    if (unit.isNaN()) return unit;
+    if (!this.isFinite()) return this;
+    if (!unit.isFinite()) return this._sign < 0 ? unit.abs().negate() : unit.abs();
+    if (unit.isZero() || this.isZero()) return BigNumber.fromNumber(0);
+    if (this.mod(unit).isZero()) return this;
+
+    // Directed rounding uses the sign of x / step, including for a negative step.
+    const signedQuotient = unit._sign < 0 ? this.negate() : this;
+    if (this.e + 1 < unit.e) {
+      // Below half a step. Avoid constructing a power spanning distant exponents.
+      return signedQuotient.shouldRound(1n, 5n, 10n, 0n, rounding)
+        ? this._sign < 0
+          ? unit.abs().negate()
+          : unit.abs()
+        : BigNumber.fromNumber(0);
+    }
+    const [numerator, denominator] = this.alignExponents(this, unit);
+    let multiple = numerator / denominator;
+    if (
+      signedQuotient.shouldRound(
+        numerator % denominator,
+        denominator / 2n,
+        denominator,
+        multiple,
+        rounding
+      )
+    ) {
+      multiple++;
+    }
+    return this.normalize(this._sign, multiple * unit._coefficient, unit._exponent);
+  }
+
+  /**
    * Round to specified decimal places
    */
   round(decimalPlaces: number = 0, mode: RoundingMode = globalConfig.rounding): BigNumber {
@@ -1692,6 +1832,31 @@ export class BigNumber implements MathTSValue {
 
   trunc(): BigNumber {
     return this.round(0, 'down');
+  }
+
+  /** Number of fractional decimal places in this value after normalization. */
+  decimalPlaces(): number {
+    return this.isFinite() ? Math.max(0, -this._exponent) : NaN;
+  }
+
+  /** Count significant digits, optionally including trailing integer zeros. */
+  significantDigits(includeIntegerZeros = false): number {
+    if (!this.isFinite()) return NaN;
+    return digitCount(this._coefficient) + (includeIntegerZeros ? Math.max(0, this._exponent) : 0);
+  }
+
+  /** Limit this decimal to inclusive bounds using exact BigNumber comparisons. */
+  clamp(
+    min: BigNumber | number | string | bigint,
+    max: BigNumber | number | string | bigint
+  ): BigNumber {
+    const lower = BigNumber.from(min);
+    const upper = BigNumber.from(max);
+    if (lower.isNaN() || upper.isNaN()) return BigNumber.fromNumber(NaN);
+    if (lower.compareTo(upper) > 0) throw new RangeError('clamp: minimum exceeds maximum');
+    if (this.compareTo(lower) < 0) return lower;
+    if (this.compareTo(upper) > 0) return upper;
+    return this;
   }
 
   /**
