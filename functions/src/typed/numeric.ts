@@ -1962,11 +1962,16 @@ export function nullspace(AInput: NativeMatrixInput<number[][]>): number[][] {
  * Partial fraction decomposition residues for P(x)/Q(x).
  * Assumes Q has distinct real roots. Returns residues at roots.
  *
- * @param p - Numerator polynomial coefficients [a0, a1, ..., an] for a0 + a1*x + ...
- * @param q - Denominator polynomial coefficients
+ * @param numerator - Numerator polynomial coefficients [a0, a1, ..., an] for a0 + a1*x + ...
+ * @param denominator - Denominator polynomial coefficients
  * @returns `{ residues: number[], poles: number[] }`
  */
-export function residue(p: number[], q: number[]): { residues: number[]; poles: number[] } {
+export function residue(
+  numerator: ScientificVector,
+  denominator: ScientificVector
+): { residues: number[]; poles: number[] } {
+  const p = vectorCoordinates('residue', numerator);
+  const q = vectorCoordinates('residue', denominator);
   // Find roots of q using companion matrix eigenvalues (simple for small degree)
   // For simplicity, use Durand-Kerner for roots
   const poles = polyRoots(q);
@@ -2101,12 +2106,12 @@ export function chebyshevApprox(f: (x: f64) => f64, a: f64, b: f64, n: i32 = 10)
  * @returns `{ num: number[], den: number[] }` polynomial coefficients
  */
 export function padeApproximant(
-  coeffs: number[],
+  coeffs: ScientificVector,
   m: i32,
   n: i32
 ): { num: number[]; den: number[] } {
   // Need at least m + n + 1 coefficients
-  const c = [...coeffs];
+  const c = [...vectorCoordinates('padeApproximant', coeffs)];
   while (c.length < m + n + 1) c.push(0);
 
   // Solve for denominator coefficients b[1..n]
