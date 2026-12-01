@@ -47,10 +47,6 @@ const BIGINT_PROMOTE = v(
   'needs-review',
   'number: "bigint": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback "number")'
 );
-const UNIT_TRIG = v(
-  'gap',
-  'sin/cos/tan/sec/csc/cot of an angle Unit whose value is a BigNumber (number: "BigNumber") or bigint throw "Unexpected type of angle unit value" (functions/src/typed/trigonometry.ts angle-unit path)'
-);
 const SIZE_ARG = v(
   'gap',
   'size / dimension arguments given as BigNumber, Fraction or bigint (what a literal is under the config) are refused: reshape([...], [2, 3]) "Invalid size for dimension", random([2, 3]) under bigint'
@@ -76,6 +72,10 @@ const STRING_ADD = v(
   'add and multiply refuse string operands (their variadic fast paths check the type first); subtract, divide, pow and the others convert strings like mathjs'
 );
 export const EXAMPLE_VERDICTS: Readonly<Record<string, Verdict>> = {
+  'eval|bigint|atan2#1: angle = 60 deg in rad': v(
+    'gap',
+    'The radian magnitude contains pi; its finite Fraction is only an approximation.'
+  ),
   'eval|default|add#4: "2.3" + "4"': STRING_ADD,
   'eval|default|eigs#1: eigs([[1, 2, 3], [4, 5, 6], [7, 8, 9]], { precision: 1e-6, eigenvectors: false })':
     v(
@@ -129,7 +129,14 @@ export const EXAMPLE_PATTERNS: ReadonlyArray<VerdictPattern> = [
       'under matrix: "Array" the containers agree (the default-config kind difference disappears)'
     ),
   ],
-  [/^eval\|(BigNumber|bigint)\|(sin|cos|tan|atan2)#/, UNIT_TRIG],
+  [
+    /^eval\|bigint\|(sin|cos|tan|atan2)#/,
+    v(
+      'by-design',
+      'Trigonometry of an exact real input uses the decimal kernel and returns a BigNumber.'
+    ),
+    /->kind-differs$/,
+  ],
   [/^eval\|[^|]+\|(reshape|random|randomInt)#/, SIZE_ARG],
   [
     /^eval\|Fraction\|pow#[34]:/,
@@ -392,7 +399,6 @@ export const CONFIG_PATTERNS: ReadonlyArray<VerdictPattern> = [
       'ceil of [2.567 m, 3.123 m] to whole centimetres is [257 cm, 313 cm] (ceil(312.3) = 313). Native rounds the exact value of a unit in the target unit, so the comparison tolerance does not enter (#1877); mathjs under relTol 1e-3 takes 312.3 as "nearly equal" to 312 and gives 312 cm, a ceiling below the value'
     ),
   ],
-  [/\|(sin|cos|tan|sec|csc|cot)\(Unit\)$/, UNIT_TRIG, /->native-missing$/],
   [/\|(compare\(Unit,Unit\)|unaryPlus\((boolean|string)\))$/, CONFIG_TYPE],
   [/^Fraction\|(parse|resolve|simplify|simplifyCore|derivative)\(/, FRACTION_PRINT],
   [

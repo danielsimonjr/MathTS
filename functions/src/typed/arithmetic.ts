@@ -409,6 +409,40 @@ function elementwiseWalk(tf: object, fallback: ScalarOp, a: unknown, b: unknown)
   return fallback(a, b);
 }
 
+/** Use owned dense storage for ordinary matrix pairs and scalar broadcasts. The
+ * element walk builds fresh output axes; the constructor copies the result shape.
+ * Other storage classes and mixed shapes use the full dispatch and broadcast rules.
+ */
+function denseBinaryArithmetic(
+  tf: object,
+  leaf: ScalarOp,
+  a: unknown,
+  b: unknown,
+  matrixAddition: boolean
+): BridgeDenseMatrix | undefined {
+  if (a instanceof BridgeDenseMatrix && a.constructor === BridgeDenseMatrix) {
+    if (typeof b === 'number') {
+      return denseOfSize(elementwiseWalk(tf, leaf, a._data, b) as unknown[], a._size);
+    }
+    if (
+      matrixAddition &&
+      b instanceof BridgeDenseMatrix &&
+      b.constructor === BridgeDenseMatrix &&
+      a._size.length === b._size.length &&
+      a._size.every((n, i) => n === b._size[i])
+    ) {
+      return denseOfSize(elementwiseWalk(tf, leaf, a._data, b._data) as unknown[], a._size);
+    }
+  } else if (
+    typeof a === 'number' &&
+    b instanceof BridgeDenseMatrix &&
+    b.constructor === BridgeDenseMatrix
+  ) {
+    return denseOfSize(elementwiseWalk(tf, leaf, a, b._data) as unknown[], b._size);
+  }
+  return undefined;
+}
+
 /**
  * Element-wise operation on matrix operands. The result storage follows mathjs: two sparse
  * operands give a sparse result; a sparse operand with a number gives a sparse result when
@@ -1044,7 +1078,8 @@ export const add = withBinaryScalarGuards(
       }
       return result;
     },
-  })
+  }),
+  (a, b) => denseBinaryArithmetic(addForNumberPath.fn!, addCollectionOp, a, b, true)
 ) as PublicAdd;
 addForNumberPath.fn = add;
 
@@ -1314,7 +1349,8 @@ export const multiply = withBinaryScalarGuards(
       }
       return result;
     },
-  })
+  }),
+  (a, b) => denseBinaryArithmetic(multiplyForNumberPath.fn!, mulOp, a, b, false)
 );
 multiplyForNumberPath.fn = multiply;
 

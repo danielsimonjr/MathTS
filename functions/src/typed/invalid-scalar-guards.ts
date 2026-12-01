@@ -65,13 +65,18 @@ export function rejectInvalidBinaryScalars(fn: string, args: unknown[]): void {
  */
 export function withBinaryScalarGuards<T extends (...args: never[]) => unknown>(
   name: string,
-  typedFn: T
+  typedFn: T,
+  denseBinary: (a: unknown, b: unknown) => unknown
 ): T {
   const guarded = function (this: unknown, ...args: Parameters<T>) {
     const a = args[0];
     const b = args[1];
     if (typeof a === 'number' && typeof b === 'number') {
       return typedFn.apply(this, args);
+    }
+    if (args.length === 2) {
+      const result = denseBinary(a, b);
+      if (result !== undefined) return result;
     }
     rejectInvalidBinaryScalars(name, args as unknown[]);
     return typedFn.apply(this, args);
