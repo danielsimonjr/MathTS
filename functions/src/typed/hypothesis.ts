@@ -50,8 +50,15 @@ import { kernelSource } from './parallel-map.js';
 import { studentTQuantile, normalQuantile } from '../distribution-functions.js';
 import { multipleTest } from '../stats/inference-extra.js';
 import { assertAllocSize, assertLoopOrder, MAX_LOOP_ORDER } from '../utils/limits.js';
-import { assertNumberScalar, hasNaN, numberVector } from './number-matrix.js';
+import { mathTyped } from '@danielsimonjr/mathts-core';
+import {
+  assertNumberScalar,
+  hasNaN,
+  numberVector,
+  type ScientificVector,
+} from './number-matrix.js';
 import { scaledDeviationSums } from '../utils/deviation-sums.js';
+import { matrixVector } from './vector-transform.js';
 
 /** Largest `n` that `binomialTest` accepts (`binomialTest(5e10 + 1e5, 1e11)` takes 7.1 s). */
 const MAX_BINOMIAL_TEST_N = 100_000_000_000;
@@ -374,7 +381,7 @@ function _fPValue(f: f64, d1: f64, d2: f64): f64 {
  * SciPy `ttest_1samp(x, popmean)`.
  * Two-sample: Welch's t-test (unequal variances) when the second argument is a sample array.
  *
- * @param sample1 - First sample (plain array or `Float64Array`)
+ * @param sample1 - First sample as an array, typed array or matrix vector
  * @param sample2 - Second sample array (two-sample Welch), or hypothesized mean `popmean` (one-sample)
  * @returns Test result with statistic, pValue, degreesOfFreedom
  *
@@ -383,7 +390,16 @@ function _fPValue(f: f64, d1: f64, d2: f64): f64 {
  * studentTTest([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 5.5) // one-sample vs 5.5
  * studentTTest([1, 2, 3], [4, 5, 6]) // two-sample Welch
  */
-export function studentTTest(sample1: f64[], sample2?: f64[] | number | null): TTestResult {
+export const studentTTest = /* @__PURE__ */ mathTyped('studentTTest', {
+  any: studentTTestValue,
+  'any, any': studentTTestValue,
+}) as typeof studentTTestValue;
+
+function studentTTestValue(
+  first: ScientificVector | Float64Array,
+  sample2?: ScientificVector | Float64Array | number | null
+): TTestResult {
+  const sample1 = numberVector('studentTTest', first);
   if (sample1.length < 2) throw new Error('studentTTest: sample1 must have at least 2 elements');
 
   if (sample2 === undefined || sample2 === null) {
@@ -399,19 +415,19 @@ export function studentTTest(sample1: f64[], sample2?: f64[] | number | null): T
     return _oneSampleTTest(sample1, sample2);
   }
 
-  if (!Array.isArray(sample2) && !ArrayBuffer.isView(sample2)) {
+  if (!Array.isArray(sample2) && !ArrayBuffer.isView(sample2) && !matrixVector(sample2)) {
     throw new TypeError(
-      'studentTTest: second argument must be a sample array (two-sample) or a finite number (popmean)'
+      'studentTTest: second argument must be a sample vector (two-sample) or a finite number (popmean)'
     );
   }
-
-  if (sample2.length < 2) throw new Error('studentTTest: sample2 must have at least 2 elements');
+  const second = numberVector('studentTTest', sample2);
+  if (second.length < 2) throw new Error('studentTTest: sample2 must have at least 2 elements');
 
   // Welch's two-sample t-test
   const n1 = sample1.length;
-  const n2 = sample2.length;
+  const n2 = second.length;
   let a = sample1;
-  let b = sample2 as f64[];
+  let b = second;
   let v1 = _variance(a);
   let v2 = _variance(b);
   // The statistic squares the variances. For a variance outside [2^-400, 2^400] both samples are
@@ -1801,7 +1817,13 @@ export function bartlettTest(groupsInput: NativeMatrixInput<f64[][]>): VarianceT
  *
  * @example studentTTestPaired([1.2,2.3,3.1], [1.0,2.0,3.5]) // { statistic, pValue, degreesOfFreedom }
  */
-export function studentTTestPaired(sample1: f64[], sample2: f64[]): TTestResult {
+export const studentTTestPaired = /* @__PURE__ */ mathTyped('studentTTestPaired', {
+  'any, any': pairedTTestValue,
+}) as typeof pairedTTestValue;
+
+function pairedTTestValue(first: ScientificVector, second: ScientificVector): TTestResult {
+  const sample1 = matrixVector(first) ? numberVector('studentTTestPaired', first) : first;
+  const sample2 = matrixVector(second) ? numberVector('studentTTestPaired', second) : second;
   const n = sample1.length;
   if (n < 2 || sample2.length !== n) {
     throw new Error('studentTTestPaired: samples must be the same length ≥ 2');
@@ -1969,7 +1991,12 @@ export function andersonDarlingTest(data: f64[]): NormalityTestResult {
  * D'Agostino-Pearson omnibus normality test (scipy.stats.normaltest):
  * K2 = Z1^2 + Z2^2 (skew + kurtosis Z-tests), chi-square with 2 df, p = e^(-K2/2).
  */
-export function dagostinoTest(data: f64[]): NormalityTestResult {
+export const dagostinoTest = /* @__PURE__ */ mathTyped('dagostinoTest', {
+  any: dagostinoTestValue,
+}) as typeof dagostinoTestValue;
+
+function dagostinoTestValue(sample: ScientificVector): NormalityTestResult {
+  const data = numberVector('dagostinoTest', sample);
   const n = data.length;
   if (n < 8) throw new Error('dagostinoTest: need at least 8 observations');
   const { skew, kurtPearson } = _skewKurt(data);
@@ -2132,7 +2159,14 @@ export interface ConfidenceInterval {
  * Confidence interval for the population mean via the Student-t distribution
  * (`scipy.stats.t.interval`). `confidence` defaults to 0.95.
  */
-export function meanCI(data: f64[], confidence = 0.95): ConfidenceInterval {
+export const meanCI = /* @__PURE__ */ mathTyped('meanCI', {
+  any: meanCIValue,
+  'any, number': meanCIValue,
+  'any, undefined': meanCIValue,
+}) as typeof meanCIValue;
+
+function meanCIValue(sample: ScientificVector, confidence = 0.95): ConfidenceInterval {
+  const data = numberVector('meanCI', sample);
   const n = data.length;
   if (n < 2) throw new Error('meanCI: need at least 2 observations');
   const m = _mean(data);
