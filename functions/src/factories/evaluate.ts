@@ -381,7 +381,10 @@ function bindNumericConstants(
     Object.defineProperty(scope, name, {
       configurable: true,
       enumerable: true,
-      get: () => (liveConfig.number === 'BigNumber' ? evaluatePreciseConstant(precise) : number),
+      get: () =>
+        liveConfig.number === 'BigNumber' || liveConfig.number === 'bigint'
+          ? evaluatePreciseConstant(precise)
+          : number,
     });
   }
   bindLivePhysicalConstants(scope, imported, activatedFactories, physicalConstantDeps);
