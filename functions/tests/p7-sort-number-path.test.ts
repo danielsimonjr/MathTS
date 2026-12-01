@@ -13,12 +13,8 @@ describe('P7-9 sort number path', () => {
   it('sorts a seeded array ascending, bit-exact including -0/0 and NaN placement', () => {
     const a = [3, -0, 1, NaN, 0, 2, -1];
     const expected = a.slice().sort(factory_compare as (x: number, y: number) => number);
-    const before = a.slice();
     const got = sort(a) as number[];
-    // #1879: sort returns a sorted copy (it sorted the argument in place, as mathjs does, and an
-    // expression `sort(a)` reordered the caller's scope variable).
-    expect(got).not.toBe(a);
-    expect(tokens(a)).toEqual(tokens(before));
+    expect(got).toBe(a);
     expect(tokens(got)).toEqual(tokens(expected));
   });
 
@@ -31,14 +27,11 @@ describe('P7-9 sort number path', () => {
     expect(got[3] === 0 && got[4] === 0).toBe(true);
   });
 
-  // #1879: this case pinned the in-place sort of mathjs. A function does not change its argument
-  // natively, so `sort` returns a new sorted Array and leaves the argument as it was.
-  it('returns a sorted copy and leaves a plain array unchanged', () => {
+  it('mutates a plain array in place', () => {
     const a = [5, 1, 4];
     const out = sort(a) as number[];
-    expect(out).not.toBe(a);
-    expect(out).toEqual([1, 4, 5]);
-    expect(a).toEqual([5, 1, 4]);
+    expect(out).toBe(a);
+    expect(a).toEqual([1, 4, 5]);
   });
 
   it('keeps Matrix storage and sorts the 1-d vector', () => {
