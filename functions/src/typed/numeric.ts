@@ -5,8 +5,8 @@
  * ODE solvers, and linear algebra utilities. All implementations are
  * pure TypeScript.
  *
- * These use plain exports (not mathTyped) because most accept function
- * arguments, which typed-function does not handle well.
+ * Most numerical kernels use plain exports. Matrix-aware callback optimizers
+ * dispatch on the objective and coordinate input to preserve result storage.
  *
  * @packageDocumentation
  */
@@ -40,8 +40,16 @@ import {
   type ScientificVector,
   type VectorMatrix,
   type MatrixArgument,
+  type VectorMatrix,
 } from './number-matrix.js';
+import { matrixResult, matrixVector, vectorResult, type OutputMatrix } from './vector-transform.js';
 import { factoryScope } from '../factories/scope.js';
+import {
+  optimizerBounds,
+  optimizerPoint,
+  type OptimizerBounds,
+  type OptimizerPoint,
+} from '../numeric/optimizer-inputs.js';
 import { numericJacobian } from '../numeric/numeric-jacobian.js';
 import { rosenbrockSolve } from '../numeric/solveODE.js';
 import { odeRmsNorm } from '../numeric/ode-norm.js';
@@ -388,26 +396,37 @@ export interface MinimizeOptions {
   step?: f64;
 }
 
-/**
- * Minimize a function using the Nelder-Mead simplex method.
- *
- * Delegates to {@link nelderMead} with an absolute simplex step and absolute vertex
- * spread tolerance (defaults `step` 0.1, `maxIter` 1000). For relative step/tolerance
- * and a full result object, use `nelderMead` directly.
- *
- * @param f - Objective function (n-dimensional input)
- * @param x0 - Initial guess
- * @param opts - Options
- * @returns Approximate minimizer
- *
- * @example
- * minimize(x => (x[0]-1)**2 + (x[1]-2)**2, [0, 0]) // => ~[1, 2]
- */
-export function minimize(f: (x: number[]) => f64, x0: number[], opts?: MinimizeOptions): number[] {
+type Objective = (x: number[]) => number;
+
+/** Dispatch a callback optimizer and restore its coordinate result to matrix storage. */
+function optimizerWithMatrixResult<Input, Options>(
+  name: string,
+  kernel: (objective: Objective, input: Input, opts?: Options) => number[],
+  pack: (input: VectorMatrix, values: number[]) => OutputMatrix
+) {
+  const run = (objective: Objective, input: Input, opts?: Options) => {
+    const values = kernel(objective, input, opts);
+    return matrixVector(input) ? pack(input, values) : values;
+  };
+  return mathTyped(name, {
+    'function, any': run,
+    'function, any, any': run,
+  }) as unknown as <T extends Input>(
+    objective: Objective,
+    input: T,
+    opts?: Options
+  ) => T extends VectorMatrix ? OutputMatrix : number[];
+}
+
+function minimizeArray(
+  f: (x: number[]) => f64,
+  x0: OptimizerPoint,
+  opts?: MinimizeOptions
+): number[] {
   const tol = opts?.tol ?? 1e-8;
   const maxIter = opts?.maxIter ?? 1000;
   const step = opts?.step ?? 0.1;
-  return nelderMead(f, x0, {
+  return nelderMead(f, optimizerPoint('minimize', x0), {
     tol,
     maxIter,
     step,
@@ -417,30 +436,47 @@ export function minimize(f: (x: number[]) => f64, x0: number[], opts?: MinimizeO
 }
 
 /**
+ * Minimize a function using the Nelder-Mead simplex method.
+ *
+ * Delegates to {@link nelderMead} with an absolute simplex step and absolute vertex
+ * spread tolerance (defaults `step` 0.1, `maxIter` 1000). For relative step/tolerance
+ * and a full result object, use `nelderMead` directly.
+ *
+ * @param f - Objective function (n-dimensional input)
+ * @param x0 - Initial coordinates as an array or matrix vector
+ * @param opts - Options
+ * @returns The minimizer, preserving the starting vector’s storage and orientation
+ *
+ * @example
+ * minimize(x => (x[0]-1)**2 + (x[1]-2)**2, [0, 0]) // => ~[1, 2]
+ */
+export const minimize = /* @__PURE__ */ optimizerWithMatrixResult(
+  'minimize',
+  minimizeArray,
+  vectorResult
+);
+
+/**
  * Maximize a function using Nelder-Mead (negates objective).
  *
  * @param f - Objective function
- * @param x0 - Initial guess
+ * @param x0 - Initial coordinates as an array or matrix vector
  * @param opts - Options
  * @returns Approximate maximizer
  */
-export function maximize(f: (x: number[]) => f64, x0: number[], opts?: MinimizeOptions): number[] {
-  return minimize((x) => -f(x), x0, opts);
-}
+export const maximize = /* @__PURE__ */ optimizerWithMatrixResult(
+  'maximize',
+  (f: Objective, x0: OptimizerPoint, opts?: MinimizeOptions) =>
+    minimizeArray((x) => -f(x), x0, opts),
+  vectorResult
+);
 
-/**
- * Global minimization using basin-hopping (random perturbation + local min).
- *
- * @param f - Objective function
- * @param bounds - Array of [min, max] for each dimension
- * @param opts - Options (maxIter controls number of hops)
- * @returns Approximate global minimizer
- */
-export function globalMinimize(
+function globalMinimizeArray(
   f: (x: number[]) => f64,
-  bounds: [number, number][],
+  boundsInput: OptimizerBounds,
   opts?: MinimizeOptions & { nHops?: i32 }
 ): number[] {
+  const bounds = optimizerBounds(boundsInput);
   const nHops = opts?.nHops ?? 20;
 
   // Random initial point within bounds
@@ -453,7 +489,7 @@ export function globalMinimize(
 
   for (let hop = 0; hop < nHops; hop++) {
     const x0 = hop === 0 ? bestX : randomPoint();
-    const localMin = minimize(f, x0, { ...opts, maxIter: opts?.maxIter ?? 200 });
+    const localMin = minimizeArray(f, x0, { ...opts, maxIter: opts?.maxIter ?? 200 });
     const fv = f(localMin);
     if (fv < bestF) {
       bestF = fv;
@@ -463,6 +499,25 @@ export function globalMinimize(
 
   return bestX;
 }
+
+/**
+ * Global minimization using basin-hopping (random perturbation + local min).
+ *
+ * @param f - Objective function
+ * @param boundsInput - One row of lower and upper bounds per dimension
+ * @param opts - Number of hops and local minimizer options
+ * @returns The minimizing coordinates as an array, or as a column in the bounds matrix’s storage
+ */
+export const globalMinimize = /* @__PURE__ */ optimizerWithMatrixResult(
+  'globalMinimize',
+  globalMinimizeArray,
+  (input, values) =>
+    matrixResult(
+      input,
+      values.map((value) => [value]),
+      [values.length, 1]
+    )
+);
 
 /**
  * Pivot limit for the column-equilibrated normal equations of {@link leastSquares}.
