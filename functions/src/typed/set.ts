@@ -8,9 +8,8 @@
  *   - Multi-dimension arrays are flattened before the operation.
  *   - Set operations respect multiplicity (multiset semantics), matching
  *     the mathjs `setUnion`, `setIntersect`, etc. behaviour.
- *   - The "natural" comparison used for identity is strict equality (`===`)
- *     for primitives and structural for objects (via JSON-stable stringify),
- *     matching the relevant subset of mathjs's `compareNatural`.
+ *   - The comparison used for identity and order is `compareNatural` (exact),
+ *     as in mathjs.
  *
  * @packageDocumentation
  */
@@ -18,6 +17,7 @@
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import { flatten as flattenArray } from '../utils/array.js';
 import { denseOfSize } from '../factories/matrix-bridge.js';
+import { compareNatural } from './relational.js';
 
 // =============================================================================
 // Internal helpers
@@ -60,30 +60,22 @@ function binaryMatrixSet(
 }
 
 /**
- * Natural comparison for set element identity.
- * Returns negative, zero, or positive like `Array.prototype.sort` comparators.
- * Handles numbers, strings, bigints, and objects (via JSON stringify).
+ * Natural comparison for set element identity and order: `compareNatural`, exact and without
+ * tolerance, for every element type the functions accept (number, bigint, BigNumber, Fraction,
+ * Complex, Unit, string, boolean, nested arrays and matrices, plain objects). Two elements are
+ * the same element when it gives 0; elements of different types are different elements
+ * (`1` and `1n`). It was a JSON text before #1878, which threw "Do not know how to serialize a
+ * BigInt" on bigint elements and compared a Unit, a Fraction or a BigNumber by its spelling.
  */
 function naturalCompare(a: unknown, b: unknown): number {
+  // Two numbers: the order compareNatural gives (NaN last, two NaN equal), without dispatch.
   if (typeof a === 'number' && typeof b === 'number') {
-    if (Number.isNaN(a) && Number.isNaN(b)) return 0;
-    if (Number.isNaN(a)) return 1;
+    if (a === b) return 0;
+    if (Number.isNaN(a)) return Number.isNaN(b) ? 0 : 1;
     if (Number.isNaN(b)) return -1;
-    return a - b;
+    return a > b ? 1 : -1;
   }
-  if (typeof a === 'bigint' && typeof b === 'bigint') {
-    return a < b ? -1 : a > b ? 1 : 0;
-  }
-  if (typeof a === 'string' && typeof b === 'string') {
-    return a < b ? -1 : a > b ? 1 : 0;
-  }
-  if (typeof a === 'boolean' && typeof b === 'boolean') {
-    return Number(a) - Number(b);
-  }
-  // Complex / BigNumber / other objects: compare by stringified representation
-  const sa = JSON.stringify(a) ?? String(a);
-  const sb = JSON.stringify(b) ?? String(b);
-  return sa < sb ? -1 : sa > sb ? 1 : 0;
+  return compareNatural(a, b) as number;
 }
 
 /**
@@ -105,14 +97,9 @@ interface Identified {
 function identify(sorted: unknown[]): Identified[] {
   const result: Identified[] = [];
   let counter = 0;
-  let prev: unknown = Symbol('sentinel'); // guaranteed !== any real value
-  for (const v of sorted) {
-    if (naturalCompare(v, prev) === 0) {
-      counter++;
-    } else {
-      counter = 0;
-      prev = v;
-    }
+  for (let i = 0; i < sorted.length; i++) {
+    const v = sorted[i];
+    counter = i > 0 && naturalCompare(v, sorted[i - 1]) === 0 ? counter + 1 : 0;
     result.push({ value: v, identifier: counter });
   }
   return result;

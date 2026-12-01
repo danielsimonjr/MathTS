@@ -23,6 +23,7 @@
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import type { ReferToSelf, TypedFunction } from '@danielsimonjr/mathts-core';
 import { factoryScope } from '../factories/scope.js';
+import { boxedOfNative } from '../factories/matrix-bridge.js';
 
 /** An implementation of one signature, called with the arguments of the public function. */
 type Implementation = (...args: unknown[]) => unknown;
@@ -93,8 +94,12 @@ export function factorySignatures<const Keys extends readonly string[]>(
   for (const key of keys as readonly Keys[number][]) {
     signatures[key] = mathTyped.referToSelf((self) => {
       let implementation: Implementation | undefined;
+      // A factory implementation reads the boxed matrix layout. The public dispatch type
+      // `Matrix` also matches a `@danielsimonjr/mathts-matrix` matrix, so such an argument is
+      // boxed first (#1878: `fix(DenseMatrix, 2)` overflowed the stack), and the result is in
+      // the class of `matrix()`, as `add(DenseMatrix, 1)` is.
       return (...args: never[]): unknown =>
-        (implementation ??= factoryImplementation(name, key, self))(...args);
+        (implementation ??= factoryImplementation(name, key, self))(...args.map(boxedOfNative));
     });
   }
   return signatures as Record<Keys[number], ReferToSelf>;

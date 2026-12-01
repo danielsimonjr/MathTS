@@ -1347,6 +1347,47 @@ function expmSparse(A: SparseLike) {
   return sparseOfSize(data, [n, n]);
 }
 
+/**
+ * A square-matrix function of a dense argument, in the class of the argument: a native
+ * `DenseMatrix` goes to the matrix package as it is; a boxed matrix (`matrix()`; the dispatch
+ * type `DenseMatrix` matches both) gives a boxed matrix of the argument's size, read by
+ * `collectionSize` because a 0 x n matrix converts to `[]`.
+ *
+ * @param A - A native or boxed dense matrix.
+ * @param name - The function name, for the square check.
+ * @param f - The matrix-package function on a native `DenseMatrix`.
+ * @returns A matrix of the same class as `A`.
+ */
+function inClassOf(
+  A: Parameters<typeof matrixLogmPrimitive>[0],
+  name: string,
+  f: (D: DenseMatrix) => DenseMatrix
+): DenseMatrix | ReturnType<typeof denseOfSize> {
+  if (isDenseMatrix(A)) return f(A);
+  const n = squareOrder(name, collectionSize(A));
+  if (n === 0) return denseOfSize([], [0, 0]);
+  return denseOfSize(f(DenseMatrix.fromArray(nestedRowsOf(A))).toArray(), [n, n]);
+}
+
+/** As {@link inClassOf}, for a sparse argument: the public CSR class or the boxed CSC one. */
+function inSparseClassOf(
+  A: SparseLike,
+  name: string,
+  f: (D: DenseMatrix) => DenseMatrix
+): SparseMatrix | ReturnType<typeof sparseOfSize> {
+  const n = squareOrder(name, collectionSize(A));
+  const data = n === 0 ? [] : f(DenseMatrix.fromArray(sparseToArray(A))).toArray();
+  if (isSparseMatrix(A)) {
+    return SparseMatrix.fromDense(n === 0 ? DenseMatrix.zeros(0, 0) : DenseMatrix.fromArray(data));
+  }
+  return sparseOfSize(data, [n, n]);
+}
+
+/** The nested rows of a boxed dense matrix. */
+function nestedRowsOf(A: unknown): number[][] {
+  return (A as { toArray(): number[][] }).toArray();
+}
+
 function expmArray(A: number[][]): number[][] {
   // [] is the 0 x 0 matrix; its exponential is [] (#1233). The square rule is `squareOrder`.
   if (squareOrder('matrixExpm', arraySize(A)) === 0) return [];
@@ -1374,9 +1415,14 @@ function expmArray(A: number[][]): number[][] {
  * matrixLogm([[Math.E,0],[0,Math.E]])           // => [[1,0],[0,1]]
  */
 export const matrixLogm = mathTyped('matrixLogm', {
-  DenseMatrix: (A: Parameters<typeof matrixLogmPrimitive>[0]) => matrixLogmPrimitive(A),
+  // The result is in the class of the argument, as `matrixExpm`: a `matrix()` result gives a
+  // `matrix()` result, a native `DenseMatrix` a native one (#1878: it gave the native class
+  // for both, so `isMatrix` of the result of a boxed argument was false).
+  DenseMatrix: (A: Parameters<typeof matrixLogmPrimitive>[0]) =>
+    inClassOf(A, 'matrixLogm', (D) => matrixLogmPrimitive(D)),
   'DenseMatrix, Object': (A: Parameters<typeof matrixLogmPrimitive>[0], opts: LogmOptions) =>
-    matrixLogmPrimitive(A, opts),
+    inClassOf(A, 'matrixLogm', (D) => matrixLogmPrimitive(D, opts)),
+  SparseMatrix: (A: SparseLike) => inSparseClassOf(A, 'matrixLogm', (D) => matrixLogmPrimitive(D)),
   Array: (A: number[][]) => {
     const D = DenseMatrix.fromArray(A);
     return matrixLogmPrimitive(D).toArray();
@@ -1407,9 +1453,13 @@ export const matrixLogm = mathTyped('matrixLogm', {
  * matrixSqrtm([[4,0],[0,9]])                          // => [[2,0],[0,3]]
  */
 export const matrixSqrtm = mathTyped('matrixSqrtm', {
-  DenseMatrix: (A: Parameters<typeof matrixSqrtmPrimitive>[0]) => matrixSqrtmPrimitive(A),
+  // In the class of the argument, as `matrixLogm` (#1878).
+  DenseMatrix: (A: Parameters<typeof matrixSqrtmPrimitive>[0]) =>
+    inClassOf(A, 'matrixSqrtm', (D) => matrixSqrtmPrimitive(D)),
   'DenseMatrix, Object': (A: Parameters<typeof matrixSqrtmPrimitive>[0], opts: SqrtmOptions) =>
-    matrixSqrtmPrimitive(A, opts),
+    inClassOf(A, 'matrixSqrtm', (D) => matrixSqrtmPrimitive(D, opts)),
+  SparseMatrix: (A: SparseLike) =>
+    inSparseClassOf(A, 'matrixSqrtm', (D) => matrixSqrtmPrimitive(D)),
   Array: (A: number[][]) => {
     const D = DenseMatrix.fromArray(A);
     return matrixSqrtmPrimitive(D).toArray();
