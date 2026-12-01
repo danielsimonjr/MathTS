@@ -20,3 +20,11 @@ The starting revision is `66700aa`. Tracker #1860 links the original harness and
 | coulombG([1,2],1,2)          | NaN                        |
 
 Draft PR #1882 owns evaluator changes and the options, syntax and docs-example baseline updates. Coordinate edits to those paths after it lands. PR #1547 owns release aggregation. Keep native changes independent of both.
+
+## Large-array termination probes (#1894)
+
+The original robustness sweep included a 2,000-element array. At `e92df8f`, using `a = Array.from({ length: 2000 }, (_, i) => i)`, each of `coulombFG(a, 1, 2)` and `coulombG(a, 1, 2)` exceeded a 12-second process deadline. Both call the same continued fractions. Their iteration limit bounds loop count, while each iteration can repeatedly convert the array to a string.
+
+Replacing each argument of `lerchPhi(0.5, 2, 1)` separately with the same array returned NaN in about 7–8 seconds per call on the test machine. The corresponding array probes for `noncentralFCDF` and `polylog` completed within their deadline, including omitted-argument, ragged, and 2,000-element cases. The exact input for the reported noncentral F stall remains unknown.
+
+The #1894 regression covers all three positions of the two Coulomb functions and the Lerch function. Each rejects the array before entering its iterative kernel. The scalar oracle suite continues to check finite numeric results.
