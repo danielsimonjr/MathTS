@@ -11,6 +11,7 @@
  * @packageDocumentation
  */
 
+import { mathTyped } from '@danielsimonjr/mathts-core';
 import { NumericError, complexDivideParts } from '@danielsimonjr/mathts-core/internal';
 import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 import {
@@ -30,7 +31,15 @@ import {
 } from '@danielsimonjr/mathts-core/internal';
 import { pivotTolerance } from '../algebra/solver/pivot-tolerance.js';
 import type { Matrix as FactoryMatrix } from '../utils/is.js';
-import { collectionSize, matrixRows, squareOrder, type MatrixArgument } from './number-matrix.js';
+import {
+  collectionSize,
+  matrixRows,
+  squareOrder,
+  type MatrixArgument,
+  type ScientificVector,
+  type VectorMatrix,
+  vectorCoordinates,
+} from './number-matrix.js';
 import { factoryScope } from '../factories/scope.js';
 import { numericJacobian } from '../numeric/numeric-jacobian.js';
 import { rosenbrockSolve } from '../numeric/solveODE.js';
@@ -1246,12 +1255,14 @@ function _adaptiveRK45System(
  *   ignored by the fixed-step path), `dt` (fixed step — selects the legacy fixed-step RK4 path)
  * @returns Solution { t, y }
  */
-export function solveODESystem(
+function solveODESystemImpl(
   f: (t: f64, y: number[]) => number[],
-  y0: number[],
-  tspan: [f64, f64],
+  y0Input: ScientificVector,
+  tspanInput: [f64, f64] | VectorMatrix,
   opts?: { tol?: f64; maxSteps?: i32; dt?: f64 }
 ): ODESolution {
+  const y0 = vectorCoordinates('solveODESystem', y0Input);
+  const tspan = vectorCoordinates('solveODESystem', tspanInput);
   if (!_isNumericTspan(tspan)) {
     throw new TypeError('solveODESystem: tspan must be a finite numeric pair [tStart, tEnd]');
   }
@@ -1301,6 +1312,11 @@ export function solveODESystem(
   return { t: ts, y: ys };
 }
 
+export const solveODESystem = /* @__PURE__ */ mathTyped('solveODESystem', {
+  'any, any, any': solveODESystemImpl,
+  'any, any, any, any': solveODESystemImpl,
+}) as typeof solveODESystemImpl;
+
 /**
  * The step count n when `span/dt` is a positive integer n up to rounding, else `null` (the caller
  * then takes `ceil(span/dt)`). "Up to rounding" is within `4·ε·n` (relative 4ε, ε = 2⁻⁵²).
@@ -1327,7 +1343,7 @@ export interface StiffODESolverOptions {
   legacyArgumentOrder?: boolean;
 }
 
-function _isNumericTspan(v: number[]): boolean {
+function _isNumericTspan(v: number[]): v is [f64, f64] {
   return v.length === 2 && v.every((x) => typeof x === 'number' && Number.isFinite(x));
 }
 
@@ -1379,12 +1395,14 @@ function _resolveStiffODEArgs(
  *   order is not guessed. Set `legacyArgumentOrder: true` for `(f, y0, tspan)`.
  * @returns Solution
  */
-export function stiffODESolver(
+function stiffODESolverImpl(
   f: (t: f64, y: number[]) => number[],
-  arg1: number[],
-  arg2: number[],
+  arg1Input: ScientificVector,
+  arg2Input: ScientificVector,
   options?: StiffODESolverOptions
 ): ODESolution {
+  const arg1 = vectorCoordinates('stiffODESolver', arg1Input);
+  const arg2 = vectorCoordinates('stiffODESolver', arg2Input);
   const { tspan, y0 } = _resolveStiffODEArgs(arg1, arg2, options);
   if (!_isNumericTspan(tspan)) {
     throw new TypeError('stiffODESolver: tspan must be a finite numeric pair [tStart, tEnd]');
@@ -1399,6 +1417,11 @@ export function stiffODESolver(
   }
   return rosenbrockSolve((t, y) => f(t as number, y as number[]), tspan, y0, { tol: 1e-7 });
 }
+
+export const stiffODESolver = /* @__PURE__ */ mathTyped('stiffODESolver', {
+  'any, any, any': stiffODESolverImpl,
+  'any, any, any, any': stiffODESolverImpl,
+}) as typeof stiffODESolverImpl;
 
 /**
  * Solve a boundary value problem for a general first-order system
@@ -1423,12 +1446,14 @@ export function stiffODESolver(
  *   the state dimension n. Defaults to `[0, 0]` (back-compat 2-state case).
  * @returns Solution
  */
-export function solveBVP(
+function solveBVPImpl(
   f: (t: f64, y: number[]) => number[],
   bc: (y0: number[], yf: number[]) => number[],
-  mesh: number[],
-  y0Guess: number[] = [0, 0]
+  meshInput: ScientificVector,
+  y0GuessInput: ScientificVector = [0, 0]
 ): ODESolution {
+  const mesh = vectorCoordinates('solveBVP', meshInput);
+  const y0Guess = vectorCoordinates('solveBVP', y0GuessInput);
   const n = y0Guess.length;
   const tspan: [f64, f64] = [mesh[0], mesh[mesh.length - 1]];
 
@@ -1465,6 +1490,11 @@ export function solveBVP(
   return solveODESystem(f, s, tspan, { dt: (tspan[1] - tspan[0]) / 50 });
 }
 
+export const solveBVP = /* @__PURE__ */ mathTyped('solveBVP', {
+  'any, any, any': solveBVPImpl,
+  'any, any, any, any': solveBVPImpl,
+}) as typeof solveBVPImpl;
+
 /**
  * Single adaptive RK step returning (y_new, error_estimate).
  *
@@ -1475,13 +1505,14 @@ export function solveBVP(
  * @param tol - Error tolerance
  * @returns `{ y: number[], t: number, h: number }` with updated step size
  */
-export function odeAdaptiveStep(
+function odeAdaptiveStepImpl(
   f: (t: f64, y: number[]) => number[],
-  y0: number[],
+  y0Input: ScientificVector,
   t0: f64,
   h: f64,
   tol: f64 = 1e-6
 ): { y: number[]; t: f64; h: f64 } {
+  const y0 = vectorCoordinates('odeAdaptiveStep', y0Input);
   const n = y0.length;
 
   function vadd(a: number[], b: number[], s: f64): number[] {
@@ -1531,6 +1562,11 @@ export function odeAdaptiveStep(
   return { y: yNew, t: t0 + h, h: Math.min(hNew, h * 5) };
 }
 
+export const odeAdaptiveStep = /* @__PURE__ */ mathTyped('odeAdaptiveStep', {
+  'any, any, any, any': odeAdaptiveStepImpl,
+  'any, any, any, any, any': odeAdaptiveStepImpl,
+}) as typeof odeAdaptiveStepImpl;
+
 /**
  * ODE integration with event detection.
  * Stops when event(t, y) crosses zero.
@@ -1541,12 +1577,14 @@ export function odeAdaptiveStep(
  * @param event - Event function; integration stops when this crosses zero
  * @returns Solution up to event
  */
-export function eventDetection(
+function eventDetectionImpl(
   f: (t: f64, y: number[]) => number[],
-  y0: number[],
-  tspan: [f64, f64],
+  y0Input: ScientificVector,
+  tspanInput: [f64, f64] | VectorMatrix,
   event: (t: f64, y: number[]) => f64
 ): ODESolution & { eventTime?: f64 } {
+  const y0 = vectorCoordinates('eventDetection', y0Input);
+  const tspan = vectorCoordinates('eventDetection', tspanInput);
   const nSteps = 1000;
   const h = (tspan[1] - tspan[0]) / nSteps;
   const n = y0.length;
@@ -1624,6 +1662,10 @@ export function eventDetection(
 
   return { t: ts, y: ys };
 }
+
+export const eventDetection = /* @__PURE__ */ mathTyped('eventDetection', {
+  'any, any, any, any': eventDetectionImpl,
+}) as typeof eventDetectionImpl;
 
 // =============================================================================
 // Other Numerical Methods

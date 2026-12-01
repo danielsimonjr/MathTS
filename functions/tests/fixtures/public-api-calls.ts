@@ -1,6 +1,7 @@
 const xs = [1, 2, 3, 4];
 const f64 = new Float64Array(xs);
 const f = (x: number) => x * x - 2;
+const unitSlope = (_t: number, _state: number[]) => [1];
 const graph = { A: ['B'], B: [] };
 const I2 = [
   [1, 0],
@@ -13,6 +14,18 @@ const A2 = [
 
 /** Representative calls — one or more argument lists per export name. */
 export const CALLS: Record<string, unknown[][]> = {
+  solveODESystem: [[unitSlope, [2], [0, 1], { dt: 0.1 }]],
+  stiffODESolver: [[unitSlope, [0, 1], [2]]],
+  solveBVP: [
+    [
+      (_t: number, y: number[]) => [y[1], 0],
+      (a: number[], b: number[]) => [a[0], b[0] - 1],
+      [0, 1],
+      [0, 1],
+    ],
+  ],
+  odeAdaptiveStep: [[unitSlope, [2], 0, 0.25]],
+  eventDetection: [[unitSlope, [0], [0, 1], (_t: number, y: number[]) => y[0] - 0.5]],
   dct: [[xs]],
   distance2D: [
     [
