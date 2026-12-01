@@ -189,6 +189,8 @@ export const CALLS: Record<string, unknown[][]> = {
   kroneckerSymbol: [[5, 3]],
   stirlingS1: [[5, 2]],
   discreteLog: [[3, 2, 5]],
+  linprog: [[[-2, -1], I2, [3, 2]]],
+  quadprog: [[I2, [-4, -3], I2, [3, 2]]],
   primitiveRoot: [[7]],
   multiplicativeOrder: [[3, 7]],
   permutationsGen: [[3]],
