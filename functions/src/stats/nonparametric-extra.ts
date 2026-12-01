@@ -182,8 +182,12 @@ function gTestValue(
  * Delete-one jackknife. `estimate` is the bias-corrected estimate
  * θ̂ − bias, `bias` = (n−1)(θ̄₋ᵢ − θ̂), and `se` = √((n−1)/n · Σ(θ₋ᵢ − θ̄₋ᵢ)²).
  */
-export function jackknife(
-  x: Vec,
+export const jackknife = /* @__PURE__ */ mathTyped('jackknife', {
+  'any, function': jackknifeValue,
+}) as typeof jackknifeValue;
+
+function jackknifeValue(
+  x: Vec | VectorMatrix,
   stat: (sample: number[]) => number
 ): { estimate: number; bias: number; se: number } {
   const xs = numberVector('jackknife', x);

@@ -29,6 +29,7 @@
  * @packageDocumentation
  */
 
+import { mathTyped } from '@danielsimonjr/mathts-core';
 import { NumericError } from '@danielsimonjr/mathts-core/internal';
 import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 import {
@@ -50,12 +51,12 @@ import { kernelSource } from './parallel-map.js';
 import { studentTQuantile, normalQuantile } from '../distribution-functions.js';
 import { multipleTest } from '../stats/inference-extra.js';
 import { assertAllocSize, assertLoopOrder, MAX_LOOP_ORDER } from '../utils/limits.js';
-import { mathTyped } from '@danielsimonjr/mathts-core';
 import {
   assertNumberScalar,
   collectionSize,
   hasNaN,
   numberVector,
+  vectorCoordinates,
   type ScientificVector,
   type VectorMatrix,
 } from './number-matrix.js';
@@ -2198,11 +2199,17 @@ export interface BootstrapCIOptions {
  * single sample (`scipy.stats.bootstrap`, percentile method). Resampling is
  * deterministic when `seed` is given. Returns the CI plus the observed estimate.
  */
-export function bootstrapCI(
-  data: f64[],
+export const bootstrapCI = /* @__PURE__ */ mathTyped('bootstrapCI', {
+  'any, function': bootstrapCIValue,
+  'any, function, any': bootstrapCIValue,
+}) as typeof bootstrapCIValue;
+
+function bootstrapCIValue(
+  sample: ScientificVector,
   statistic: (sample: f64[]) => f64,
   opts: BootstrapCIOptions = {}
 ): ConfidenceInterval {
+  const data = vectorCoordinates('bootstrapCI', sample);
   const n = data.length;
   if (n < 2) throw new Error('bootstrapCI: need at least 2 observations');
   const confidence = opts.confidence ?? 0.95;
@@ -2232,12 +2239,19 @@ export interface PermutationOptions {
  * is the fraction of permuted statistics at least as extreme (in absolute value)
  * as the observed one (`scipy.stats.permutation_test`). Deterministic with `seed`.
  */
-export function permutationTest(
-  a: f64[],
-  b: f64[],
+export const permutationTest = /* @__PURE__ */ mathTyped('permutationTest', {
+  'any, any, function': permutationTestValue,
+  'any, any, function, any': permutationTestValue,
+}) as typeof permutationTestValue;
+
+function permutationTestValue(
+  sampleA: ScientificVector,
+  sampleB: ScientificVector,
   statistic: (x: f64[], y: f64[]) => f64,
   opts: PermutationOptions = {}
 ): { statistic: f64; pValue: f64 } {
+  const a = vectorCoordinates('permutationTest', sampleA);
+  const b = vectorCoordinates('permutationTest', sampleB);
   const na = a.length;
   const nb = b.length;
   const B = opts.resamples ?? 2000;
