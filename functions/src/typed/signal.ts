@@ -473,9 +473,10 @@ export function crossCorrelation(a: number[], b: number[]): number[] {
  * @param a - Input signal
  * @returns Auto-correlation array
  */
-export function autoCorrelation(a: number[]): number[] {
-  return crossCorrelation(a, a);
-}
+export const autoCorrelation = /* @__PURE__ */ unaryVectorTransform(
+  'autoCorrelation',
+  (a: number[]) => crossCorrelation(a, a)
+);
 
 // =============================================================================
 // Group Delay
