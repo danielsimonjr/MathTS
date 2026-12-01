@@ -6,7 +6,7 @@
 ### Changed
 
 - **Breaking: expression method calls are default-deny (#1874).** A method whose name starts with `_` is not callable on any receiver (`M._fit`, `M._setSubset`). On a matrix, Unit, Complex, Fraction, BigNumber, ResultSet, Array, typed array and Tensor only the methods listed in `docs/expressions/security.md` are callable; matrix mutators (`set`, `resize`, `reshape`, `subset`, `swapRows`) and storage views (`valueOf`, `toNative`) are refused. An Array mutator (`a.push(x)`, `a.sort()`) is refused by the `evaluate` validator unless `{ unsafe: true }`, like assignment.
-- **Breaking: `sort` and `partitionSelect` leave their argument unchanged (#1879):** they sorted or reordered an Array (and the storage of a matrix) in place, as mathjs does, so an expression reordered the caller's scope variable.
+- **Breaking: `partitionSelect` leaves its argument unchanged (#1879):** it reordered an Array (and the storage of a matrix) in place, as mathjs does, so an expression reordered the caller's scope variable. `sort` still sorts an Array in place; that change waits for the compat refactor (#1868).
 
 ### Fixed
 
