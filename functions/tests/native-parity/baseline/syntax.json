@@ -2,31 +2,28 @@
   "description": "Native parity pass 2: the expression language (mathjs 15.3.0 docs/expressions/syntax.md examples, operator table, implicit multiplication, and generated precedence/associativity pairs compared by value and parse-tree shape). functions/tests/native-parity/syntax.test.ts.",
   "mathjsVersion": "15.3.0",
   "counts": {
-    "both-throw": 15,
+    "both-throw": 17,
     "kind-differs": 3,
-    "mathjs-throws-native-returns": 2,
-    "native-missing": 5,
+    "native-missing": 3,
     "native-throws-other": 2,
-    "ok": 1451,
+    "ok": 1459,
     "ok-unsafe": 39,
-    "value-differs": 15
+    "value-differs": 9
   },
   "entries": [
     {
       "key": "doc|bigint-config#3: \"0xffn\"",
-      "cls": "mathjs-throws-native-returns",
-      "verdict": "native-wrong",
-      "note": "an invalid literal evaluates to NaN natively instead of a syntax error (mathjs: SyntaxError)",
+      "cls": "both-throw",
       "sample": {
         "mathjs": "SyntaxError: String \"0xffn\" is not a valid number",
-        "native": "{\"k\":\"number\",\"v\":\"NaN\"}"
+        "native": "ParseError: Invalid number literal \"0xffn\" (char 1)"
       }
     },
     {
       "key": "doc|blocks#0: \"1 * 3 \\n 2 * 3 \\n 3 * 3\"",
       "cls": "kind-differs",
-      "verdict": "other-package",
-      "note": "multi-statement / trailing \";\" expressions return the last value, not a ResultSet (pass-2 package \"expression features\")",
+      "verdict": "by-design",
+      "note": "a block evaluated by the typed evaluate returns its visible results: one as itself, several as an Array, none as undefined (#1880, docs/expressions/syntax.md \"Multi-statement blocks\"); the mathjs ResultSet is parse(text).compile().evaluate(scope), and compat evaluate returns it",
       "sample": {
         "mathjs": "{\"k\":\"ResultSet\",\"v\":[{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":6},{\"k\":\"number\",\"v\":9}]}",
         "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":6},{\"k\":\"number\",\"v\":9}]}"
@@ -35,8 +32,8 @@
     {
       "key": "doc|blocks#1: \"a=3; b=4; a + b \\n a * b\"",
       "cls": "kind-differs",
-      "verdict": "other-package",
-      "note": "multi-statement / trailing \";\" expressions return the last value, not a ResultSet (pass-2 package \"expression features\")",
+      "verdict": "by-design",
+      "note": "a block evaluated by the typed evaluate returns its visible results: one as itself, several as an Array, none as undefined (#1880, docs/expressions/syntax.md \"Multi-statement blocks\"); the mathjs ResultSet is parse(text).compile().evaluate(scope), and compat evaluate returns it",
       "sample": {
         "mathjs": "{\"k\":\"ResultSet\",\"v\":[{\"k\":\"number\",\"v\":7},{\"k\":\"number\",\"v\":12}]}",
         "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":7},{\"k\":\"number\",\"v\":12}]}"
@@ -53,8 +50,8 @@
     {
       "key": "doc|blocks#6: \"x = 1;\"",
       "cls": "value-differs",
-      "verdict": "other-package",
-      "note": "multi-statement / trailing \";\" expressions return the last value, not a ResultSet (pass-2 package \"expression features\")",
+      "verdict": "by-design",
+      "note": "a block evaluated by the typed evaluate returns its visible results: one as itself, several as an Array, none as undefined (#1880, docs/expressions/syntax.md \"Multi-statement blocks\"); the mathjs ResultSet is parse(text).compile().evaluate(scope), and compat evaluate returns it",
       "sample": {
         "mathjs": "{\"k\":\"ResultSet\",\"v\":[]}",
         "native": "{\"k\":\"undefined\"}"
@@ -63,8 +60,8 @@
     {
       "key": "doc|blocks#7: \"1; 2\"",
       "cls": "value-differs",
-      "verdict": "other-package",
-      "note": "multi-statement / trailing \";\" expressions return the last value, not a ResultSet (pass-2 package \"expression features\")",
+      "verdict": "by-design",
+      "note": "a block evaluated by the typed evaluate returns its visible results: one as itself, several as an Array, none as undefined (#1880, docs/expressions/syntax.md \"Multi-statement blocks\"); the mathjs ResultSet is parse(text).compile().evaluate(scope), and compat evaluate returns it",
       "sample": {
         "mathjs": "{\"k\":\"ResultSet\",\"v\":[{\"k\":\"number\",\"v\":2}]}",
         "native": "{\"k\":\"number\",\"v\":2}"
@@ -169,31 +166,11 @@
       }
     },
     {
-      "key": "doc|higher-order#2: \"twice(square, 2)\"",
-      "cls": "native-missing",
-      "verdict": "native-wrong",
-      "note": "a function-valued parameter cannot be called inside a user function: twice(func, x) = func(func(x)) gives \"Undefined function func\"; when the scope has a function of the same name, native calls that one instead of the argument",
-      "sample": {
-        "mathjs": "{\"k\":\"number\",\"v\":16}",
-        "native": "Error: Undefined function \"func\""
-      }
-    },
-    {
       "key": "doc|higher-order#3: \"f(x) = 3*x\"",
       "cls": "ok-unsafe",
       "sample": {
         "mathjs": "{\"k\":\"function\"}",
         "native": "{\"k\":\"function\"}"
-      }
-    },
-    {
-      "key": "doc|higher-order#4: \"twice(f, 2)\"",
-      "cls": "native-missing",
-      "verdict": "native-wrong",
-      "note": "a function-valued parameter cannot be called inside a user function: twice(func, x) = func(func(x)) gives \"Undefined function func\"; when the scope has a function of the same name, native calls that one instead of the argument",
-      "sample": {
-        "mathjs": "{\"k\":\"number\",\"v\":18}",
-        "native": "Error: Undefined function \"func\""
       }
     },
     {
@@ -210,16 +187,6 @@
       "sample": {
         "mathjs": "{\"k\":\"function\"}",
         "native": "{\"k\":\"function\"}"
-      }
-    },
-    {
-      "key": "doc|higher-order#7: \"nd(square,2)\"",
-      "cls": "value-differs",
-      "verdict": "native-wrong",
-      "note": "nd(f, x) = (f(x+eps) - f(x-eps))/(2 eps) with f = square at 2 is 4 (the derivative of x^2); native returns 3 because it calls the scope function f(x) = 3x instead of the parameter f",
-      "sample": {
-        "mathjs": "{\"k\":\"number\",\"v\":4.000000331}",
-        "native": "{\"k\":\"number\",\"v\":3.000000248}"
       }
     },
     {
@@ -373,8 +340,8 @@
     {
       "key": "doc|operator-table#2: \"obj={a: 12}; obj.a\"",
       "cls": "value-differs",
-      "verdict": "other-package",
-      "note": "multi-statement / trailing \";\" expressions return the last value, not a ResultSet (pass-2 package \"expression features\")",
+      "verdict": "by-design",
+      "note": "a block evaluated by the typed evaluate returns its visible results: one as itself, several as an Array, none as undefined (#1880, docs/expressions/syntax.md \"Multi-statement blocks\"); the mathjs ResultSet is parse(text).compile().evaluate(scope), and compat evaluate returns it",
       "sample": {
         "mathjs": "{\"k\":\"ResultSet\",\"v\":[{\"k\":\"number\",\"v\":12}]}",
         "native": "{\"k\":\"number\",\"v\":12}"
@@ -383,8 +350,8 @@
     {
       "key": "doc|operator-table#30: \"a = 5\"",
       "cls": "ok-unsafe",
-      "verdict": "other-package",
-      "note": "multi-statement / trailing \";\" expressions return the last value, not a ResultSet (pass-2 package \"expression features\")",
+      "verdict": "by-design",
+      "note": "a block evaluated by the typed evaluate returns its visible results: one as itself, several as an Array, none as undefined (#1880, docs/expressions/syntax.md \"Multi-statement blocks\"); the mathjs ResultSet is parse(text).compile().evaluate(scope), and compat evaluate returns it",
       "sample": {
         "mathjs": "{\"k\":\"number\",\"v\":5}",
         "native": "{\"k\":\"number\",\"v\":5}"
@@ -393,8 +360,8 @@
     {
       "key": "doc|operator-table#33: \"obj={}; obj?.a\"",
       "cls": "value-differs",
-      "verdict": "other-package",
-      "note": "multi-statement / trailing \";\" expressions return the last value, not a ResultSet (pass-2 package \"expression features\")",
+      "verdict": "by-design",
+      "note": "a block evaluated by the typed evaluate returns its visible results: one as itself, several as an Array, none as undefined (#1880, docs/expressions/syntax.md \"Multi-statement blocks\"); the mathjs ResultSet is parse(text).compile().evaluate(scope), and compat evaluate returns it",
       "sample": {
         "mathjs": "{\"k\":\"ResultSet\",\"v\":[{\"k\":\"undefined\"}]}",
         "native": "{\"k\":\"undefined\"}"
@@ -403,8 +370,8 @@
     {
       "key": "doc|operator-table#3: \"a=2; b=3; a*b\"",
       "cls": "value-differs",
-      "verdict": "other-package",
-      "note": "multi-statement / trailing \";\" expressions return the last value, not a ResultSet (pass-2 package \"expression features\")",
+      "verdict": "by-design",
+      "note": "a block evaluated by the typed evaluate returns its visible results: one as itself, several as an Array, none as undefined (#1880, docs/expressions/syntax.md \"Multi-statement blocks\"); the mathjs ResultSet is parse(text).compile().evaluate(scope), and compat evaluate returns it",
       "sample": {
         "mathjs": "{\"k\":\"ResultSet\",\"v\":[{\"k\":\"number\",\"v\":6}]}",
         "native": "{\"k\":\"number\",\"v\":6}"
@@ -413,8 +380,8 @@
     {
       "key": "doc|operator-table#5: \"a=2 \\n b=3 \\n a*b\"",
       "cls": "kind-differs",
-      "verdict": "other-package",
-      "note": "multi-statement / trailing \";\" expressions return the last value, not a ResultSet (pass-2 package \"expression features\")",
+      "verdict": "by-design",
+      "note": "a block evaluated by the typed evaluate returns its visible results: one as itself, several as an Array, none as undefined (#1880, docs/expressions/syntax.md \"Multi-statement blocks\"); the mathjs ResultSet is parse(text).compile().evaluate(scope), and compat evaluate returns it",
       "sample": {
         "mathjs": "{\"k\":\"ResultSet\",\"v\":[{\"k\":\"number\",\"v\":2},{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":6}]}",
         "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":2},{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":6}]}"
@@ -439,8 +406,8 @@
     {
       "key": "doc|precedence-special#22: \"f(x) = x + 1; f(f(1))\"",
       "cls": "value-differs",
-      "verdict": "other-package",
-      "note": "multi-statement / trailing \";\" expressions return the last value, not a ResultSet (pass-2 package \"expression features\")",
+      "verdict": "by-design",
+      "note": "a block evaluated by the typed evaluate returns its visible results: one as itself, several as an Array, none as undefined (#1880, docs/expressions/syntax.md \"Multi-statement blocks\"); the mathjs ResultSet is parse(text).compile().evaluate(scope), and compat evaluate returns it",
       "sample": {
         "mathjs": "{\"k\":\"ResultSet\",\"v\":[{\"k\":\"number\",\"v\":3}]}",
         "native": "{\"k\":\"number\",\"v\":3}"
@@ -457,8 +424,8 @@
     {
       "key": "doc|precedence-special#25: \"x = 2; 3x^2\"",
       "cls": "value-differs",
-      "verdict": "other-package",
-      "note": "multi-statement / trailing \";\" expressions return the last value, not a ResultSet (pass-2 package \"expression features\")",
+      "verdict": "by-design",
+      "note": "a block evaluated by the typed evaluate returns its visible results: one as itself, several as an Array, none as undefined (#1880, docs/expressions/syntax.md \"Multi-statement blocks\"); the mathjs ResultSet is parse(text).compile().evaluate(scope), and compat evaluate returns it",
       "sample": {
         "mathjs": "{\"k\":\"ResultSet\",\"v\":[{\"k\":\"number\",\"v\":12}]}",
         "native": "{\"k\":\"number\",\"v\":12}"
@@ -467,8 +434,8 @@
     {
       "key": "doc|precedence-special#26: \"x = 2; 2(x+1)\"",
       "cls": "value-differs",
-      "verdict": "other-package",
-      "note": "multi-statement / trailing \";\" expressions return the last value, not a ResultSet (pass-2 package \"expression features\")",
+      "verdict": "by-design",
+      "note": "a block evaluated by the typed evaluate returns its visible results: one as itself, several as an Array, none as undefined (#1880, docs/expressions/syntax.md \"Multi-statement blocks\"); the mathjs ResultSet is parse(text).compile().evaluate(scope), and compat evaluate returns it",
       "sample": {
         "mathjs": "{\"k\":\"ResultSet\",\"v\":[{\"k\":\"number\",\"v\":6}]}",
         "native": "{\"k\":\"number\",\"v\":6}"
@@ -477,8 +444,8 @@
     {
       "key": "doc|precedence-special#27: \"x = 2; (x+1)2\"",
       "cls": "value-differs",
-      "verdict": "other-package",
-      "note": "multi-statement / trailing \";\" expressions return the last value, not a ResultSet (pass-2 package \"expression features\")",
+      "verdict": "by-design",
+      "note": "a block evaluated by the typed evaluate returns its visible results: one as itself, several as an Array, none as undefined (#1880, docs/expressions/syntax.md \"Multi-statement blocks\"); the mathjs ResultSet is parse(text).compile().evaluate(scope), and compat evaluate returns it",
       "sample": {
         "mathjs": "{\"k\":\"ResultSet\",\"v\":[{\"k\":\"number\",\"v\":6}]}",
         "native": "{\"k\":\"number\",\"v\":6}"
@@ -486,12 +453,10 @@
     },
     {
       "key": "doc|precedence-special#32: \"0x1p3\"",
-      "cls": "mathjs-throws-native-returns",
-      "verdict": "native-wrong",
-      "note": "an invalid literal evaluates to NaN natively instead of a syntax error (mathjs: SyntaxError)",
+      "cls": "both-throw",
       "sample": {
         "mathjs": "SyntaxError: String \"0x1p3\" is not a valid number",
-        "native": "{\"k\":\"number\",\"v\":\"NaN\"}"
+        "native": "ParseError: Invalid number literal \"0x1p3\" (char 1)"
       }
     },
     {
@@ -512,56 +477,6 @@
       "sample": {
         "mathjs": "{\"k\":\"number\",\"v\":3.141592654}",
         "native": "Error: Undefined symbol \"PI\""
-      }
-    },
-    {
-      "key": "doc|radix#3: \"0xffi8\"",
-      "cls": "value-differs",
-      "verdict": "native-wrong",
-      "note": "a radix literal with a word-size suffix evaluates to NaN natively (silently); 0xffi8 is -1 (two's complement in 8 bits, mathjs syntax.md)",
-      "sample": {
-        "mathjs": "{\"k\":\"number\",\"v\":-1}",
-        "native": "{\"k\":\"number\",\"v\":\"NaN\"}"
-      }
-    },
-    {
-      "key": "doc|radix#4: \"0xffffffffi32\"",
-      "cls": "value-differs",
-      "verdict": "native-wrong",
-      "note": "as 0xffi8: -1",
-      "sample": {
-        "mathjs": "{\"k\":\"number\",\"v\":-1}",
-        "native": "{\"k\":\"number\",\"v\":\"NaN\"}"
-      }
-    },
-    {
-      "key": "doc|radix#5: \"0b1.1\"",
-      "cls": "value-differs",
-      "verdict": "native-wrong",
-      "note": "a fractional radix literal evaluates to NaN natively; 0b1.1 = 1.5",
-      "sample": {
-        "mathjs": "{\"k\":\"number\",\"v\":1.5}",
-        "native": "{\"k\":\"number\",\"v\":\"NaN\"}"
-      }
-    },
-    {
-      "key": "doc|radix#6: \"0o1.4\"",
-      "cls": "value-differs",
-      "verdict": "native-wrong",
-      "note": "0o1.4 = 1 + 4/8 = 1.5; native NaN",
-      "sample": {
-        "mathjs": "{\"k\":\"number\",\"v\":1.5}",
-        "native": "{\"k\":\"number\",\"v\":\"NaN\"}"
-      }
-    },
-    {
-      "key": "doc|radix#7: \"0x1.8\"",
-      "cls": "value-differs",
-      "verdict": "native-wrong",
-      "note": "0x1.8 = 1 + 8/16 = 1.5; native NaN",
-      "sample": {
-        "mathjs": "{\"k\":\"number\",\"v\":1.5}",
-        "native": "{\"k\":\"number\",\"v\":\"NaN\"}"
       }
     },
     {

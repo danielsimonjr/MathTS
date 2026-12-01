@@ -1,3 +1,4 @@
+import { partitionSelectInPlace } from '../matrix/partitionSelect.js';
 import { isNumber, isBigNumber } from '../utils/is.js';
 import { flatten } from '../utils/array.js';
 import { factory } from '../utils/factory.js';
@@ -141,6 +142,8 @@ export const createQuantileSeq = /* #__PURE__ */ factory(
     larger,
     mapSlices,
   }: QuantileSeqDependencies) => {
+    // The selection reorders `flat`, a copy this function owns, and the two-sided case reads it.
+    const selectInPlace = partitionSelectInPlace(partitionSelect);
     // Built on first use. Declared before the `return` below: a `let` after it never runs.
     let bigArith: QuantileArith<BigNumberType> | undefined;
 
@@ -537,9 +540,9 @@ export const createQuantileSeq = /* #__PURE__ */ factory(
           left = flat[leftIdx];
           right = flat[rightIdx];
         } else if (leftIdx === rightIdx) {
-          left = right = partitionSelect(flat, leftIdx, order);
+          left = right = selectInPlace(flat, leftIdx, order);
         } else {
-          right = partitionSelect(flat, rightIdx, order);
+          right = selectInPlace(flat, rightIdx, order);
 
           // max of partition is kth largest
           left = flat[leftIdx];

@@ -24,8 +24,8 @@ const MATRIX_LITERAL = v(
   'expression matrix literals are Arrays natively under the default matrix: "Matrix" (pass-2 package "expression features")'
 );
 const RESULT_SET = v(
-  'other-package',
-  'multi-statement / trailing ";" expressions return the last value, not a ResultSet (pass-2 package "expression features")'
+  'by-design',
+  'a block evaluated by the typed evaluate returns its visible results: one as itself, several as an Array, none as undefined (#1880, docs/expressions/syntax.md "Multi-statement blocks"); the mathjs ResultSet is parse(text).compile().evaluate(scope), and compat evaluate returns it'
 );
 const SANDBOX = v(
   'by-design',
@@ -78,10 +78,6 @@ const STRING_ADD = v(
 const COMPARE_TEXT = v(
   'native-wrong',
   'compareText / equalText of a string and a collection are element-wise in mathjs ([1, 0, -1], [false, true, false]); native compares with the joined string "A,B,C" and returns one scalar'
-);
-const UNIT_FUNCTION_PARAM = v(
-  'native-wrong',
-  'a function-valued parameter cannot be called inside a user function: twice(func, x) = func(func(x)) gives "Undefined function func"; when the scope has a function of the same name, native calls that one instead of the argument'
 );
 
 export const EXAMPLE_VERDICTS: Readonly<Record<string, Verdict>> = {
@@ -178,8 +174,8 @@ export const EXAMPLE_PATTERNS: ReadonlyArray<VerdictPattern> = [
   [
     /^eval\|Fraction\|forEach#/,
     v(
-      'other-package',
-      'scope object written by an assignment inside a user function (ResultSet / assignment family)'
+      'native-better',
+      'forEach(["Dog","Cat","Cat"], addPet) under number: "Fraction": the condition of addPet is a Fraction, which mathjs refuses ("Unsupported type of condition"), so its counts stop at 1; native tests the Fraction and counts Cat 2, Dog 1 (the default-config result)'
     ),
   ],
   [
@@ -349,10 +345,6 @@ export const OPTION_VERDICTS: Readonly<Record<string, Verdict>> = {
     'notation "auto" with precision 3 uses fixed notation for exponents in [lowerExp, upperExp) = [-3, 5) (mathjs documented rule, and native for numbers): 1230; native prints 1.23e+3 for a BigNumber'
   ),
   'isNumeric|every kind': v('equivalent', 'isNumeric(chain) is false natively; mathjs throws'),
-  'number|bin string word': v(
-    'gap',
-    'number("0b11111111i8"): the word-size suffix of a radix literal is not parsed (also in expressions, see syntax)'
-  ),
   'pickRandom|matrix': v(
     'needs-review',
     'pickRandom(Matrix, { number }) returns an Array natively, a Matrix in mathjs'
@@ -384,12 +376,6 @@ export const OPTION_PATTERNS: ReadonlyArray<VerdictPattern> = [
 ];
 
 export const SYNTAX_VERDICTS: Readonly<Record<string, Verdict>> = {
-  'doc|higher-order#2: "twice(square, 2)"': UNIT_FUNCTION_PARAM,
-  'doc|higher-order#4: "twice(f, 2)"': UNIT_FUNCTION_PARAM,
-  'doc|higher-order#7: "nd(square,2)"': v(
-    'native-wrong',
-    'nd(f, x) = (f(x+eps) - f(x-eps))/(2 eps) with f = square at 2 is 4 (the derivative of x^2); native returns 3 because it calls the scope function f(x) = 3x instead of the parameter f'
-  ),
   'doc|numbers#7: "1e309"': v(
     'native-stricter',
     'pass 1: an out-of-range literal is a ParseError natively (deliberate, expression/src/parse.ts); mathjs documents Infinity'
@@ -398,25 +384,6 @@ export const SYNTAX_VERDICTS: Readonly<Record<string, Verdict>> = {
   'doc|evaluate-in-expr#0: "evaluate(\\"2 + 3\\")"': SANDBOX,
   'doc|precedence-special#39: "E"': v('by-design', '#1571: E is e'),
   'doc|precedence-special#40: "PI"': v('by-design', '#1571: PI is pi'),
-  'doc|radix#3: "0xffi8"': v(
-    'native-wrong',
-    "a radix literal with a word-size suffix evaluates to NaN natively (silently); 0xffi8 is -1 (two's complement in 8 bits, mathjs syntax.md)"
-  ),
-  'doc|radix#4: "0xffffffffi32"': v('native-wrong', 'as 0xffi8: -1'),
-  'doc|radix#5: "0b1.1"': v(
-    'native-wrong',
-    'a fractional radix literal evaluates to NaN natively; 0b1.1 = 1.5'
-  ),
-  'doc|radix#6: "0o1.4"': v('native-wrong', '0o1.4 = 1 + 4/8 = 1.5; native NaN'),
-  'doc|radix#7: "0x1.8"': v('native-wrong', '0x1.8 = 1 + 8/16 = 1.5; native NaN'),
-  'doc|precedence-special#32: "0x1p3"': v(
-    'native-wrong',
-    'an invalid literal evaluates to NaN natively instead of a syntax error (mathjs: SyntaxError)'
-  ),
-  'doc|bigint-config#3: "0xffn"': v(
-    'native-wrong',
-    'an invalid literal evaluates to NaN natively instead of a syntax error (mathjs: SyntaxError)'
-  ),
 };
 
 export const SYNTAX_PATTERNS: ReadonlyArray<VerdictPattern> = [

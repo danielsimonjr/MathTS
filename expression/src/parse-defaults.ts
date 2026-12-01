@@ -65,6 +65,7 @@ function defaultOrBuild<T>(isDefault: boolean, exported: T, build: () => T): T {
   return isDefault ? exported : build();
 }
 
+/** The text of a number literal as a number; the parser hands a radix literal as decimal text. */
 function numeric(value: string, _type: string): number {
   return Number(value);
 }

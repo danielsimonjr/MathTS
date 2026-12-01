@@ -14,6 +14,7 @@ import {
   isComplex,
   isFraction,
 } from '@danielsimonjr/mathts-core';
+import { readRadixLiteral, radixLiteralDecimalText } from '@danielsimonjr/mathts-core/internal';
 import { initTypeBridge } from '../typed/typed-bridge.js';
 import { DEFAULT_CONFIG, type ConfigOptions } from '../core/config.js';
 import { BridgeDenseMatrix, BridgeSparseMatrix, createMatrixBridge } from './matrix-bridge.js';
@@ -259,7 +260,6 @@ const factoryTyped = new Proxy(mathTyped, {
   },
 });
 
-const RADIX_BITS: Record<string, number> = { b: 1, o: 3, x: 4 };
 /** The largest magnitude of the binary exponent `p` in a radix string. */
 const MAX_BINARY_EXPONENT = 100_000;
 
@@ -274,49 +274,19 @@ const MAX_BINARY_EXPONENT = 100_000;
  * when the string has a binary exponent). `0x1i8p3` and `0xFFi8.0` throw (mathjs reads them).
  */
 export function parseBigNumberString(text: string): BigNumber {
-  const m =
-    /^([+-]?)0([bBoOxX])([0-9a-fA-F]*)(?:(?:\.([0-9a-fA-F]*))?(?:[pP]([+-]?\d+))?|i(\d+))$/.exec(
-      text
+  const read = readRadixLiteral(text, { sign: true, maxBinaryExponent: MAX_BINARY_EXPONENT });
+  if (read === undefined) return BigNumber.parse(text);
+  if (!read.ok) {
+    throw new SyntaxError(
+      read.reason === 'range'
+        ? `String "${text}" is out of range`
+        : `BigNumber cannot parse '${text}'`
     );
-  if (!m) return BigNumber.parse(text);
-  const [, sign, radixChar, intDigits, fracDigits = '', expText, size] = m;
-  const radix = radixChar.toLowerCase();
-  const valid = { b: /^[01]*$/, o: /^[0-7]*$/, x: /^[0-9a-f]*$/i }[radix] as RegExp;
-  const binaryExp = expText === undefined ? 0 : Number(expText);
-  if (
-    !valid.test(intDigits) ||
-    !valid.test(fracDigits) ||
-    (intDigits + fracDigits).length === 0 ||
-    Math.abs(binaryExp) > MAX_BINARY_EXPONENT
-  ) {
-    throw new SyntaxError(`BigNumber cannot parse '${text}'`);
-  }
-  const prefix = `0${radix}`;
-  let n = BigInt(prefix + (intDigits + fracDigits || '0'));
-  if (size !== undefined) {
-    // Two's complement in BigInt. 2^size is built only when size <= the bit length of n, so a
-    // huge size such as 0xFFi999999999 costs nothing (n < 2^(size-1) gives n unchanged).
-    const s = Number(size);
-    const bitLength = n === 0n ? 0 : n.toString(2).length;
-    if (s <= bitLength) {
-      const twoPowSize = 1n << BigInt(s);
-      if (n > twoPowSize - 1n) throw new SyntaxError(`String "${text}" is out of range`);
-      if (s > 0 && n >= twoPowSize >> 1n) n -= twoPowSize;
-    }
-    return BigNumber.fromBigInt(sign === '-' ? -n : n).roundToPrecision(BigNumber.precision);
-  }
-  // value = n * 2^(binaryExp - bits * fracDigits) = n * 5^scale / 10^scale for scale >= 0
-  const scale = RADIX_BITS[radix] * fracDigits.length - binaryExp;
-  if (scale < 0) n <<= BigInt(-scale);
-  else n *= 5n ** BigInt(scale);
-  let digits = n.toString();
-  if (scale > 0) {
-    digits = digits.padStart(scale + 1, '0');
-    digits = digits.slice(0, -scale) + '.' + digits.slice(-scale);
   }
   // rounded to the configured precision: 0x1p1000 has 302 digits, and 64 are significant
-  const value = BigNumber.parse(digits).roundToPrecision(BigNumber.precision);
-  return sign === '-' ? value.negate() : value;
+  return BigNumber.parse(radixLiteralDecimalText(read.literal)).roundToPrecision(
+    BigNumber.precision
+  );
 }
 
 /**
@@ -462,14 +432,34 @@ function fractionOfOtherValue(x: unknown): unknown {
  * `{ n, d }` builds from numerator and denominator, and an Array or a Matrix converts each entry.
  * A Complex, a Date, undefined and a call with a third argument throw a TypeError.
  */
+/**
+ * A fraction argument as the Fraction class reads it: a binary, octal or hexadecimal string
+ * (`'0b1.1'`, `'0xffi8'`) becomes its exact decimal text (`'1.5'`, `'-1'`), so it converts
+ * exactly, as the same literal does in an expression. Any other value passes unchanged.
+ */
+function fractionInput(x: number | bigint | string | boolean): number | bigint | string | boolean {
+  if (typeof x !== 'string') return x;
+  const read = readRadixLiteral(x, { sign: true });
+  if (read === undefined) return x;
+  if (!read.ok) {
+    throw new SyntaxError(
+      read.reason === 'range'
+        ? `String "${x}" is out of range`
+        : `String "${x}" is not a valid number`
+    );
+  }
+  return radixLiteralDecimalText(read.literal);
+}
+
 const fractionFn = (mathTyped as unknown as TypedBuilder)('fraction', {
-  [FRACTION_SCALAR]: (x: number | bigint | string | boolean) => new Fraction(x as never, 1),
+  [FRACTION_SCALAR]: (x: number | bigint | string | boolean) =>
+    new Fraction(fractionInput(x) as never, 1),
   [`${FRACTION_SCALAR}, ${FRACTION_SCALAR}`]: (
     n: number | bigint | string | boolean,
     d: number | bigint | string | boolean
-  ) => new Fraction(n as never, d as never),
+  ) => new Fraction(fractionInput(n) as never, fractionInput(d) as never),
   [`${FRACTION_SCALAR}, undefined`]: (n: number | bigint | string | boolean) =>
-    new Fraction(n as never, 1),
+    new Fraction(fractionInput(n) as never, 1),
   BigNumber: (x: unknown) => new Fraction(x as never, 1),
   Fraction: (x: unknown) => x,
   null: () => new Fraction(0, 1),

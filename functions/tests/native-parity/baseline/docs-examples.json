@@ -16,8 +16,8 @@
     "ok->kind-differs": 134,
     "ok->mathjs-throws-native-returns": 269,
     "ok->native-missing": 55,
-    "ok->value-differs": 25,
-    "same-as-default": 3001,
+    "ok->value-differs": 24,
+    "same-as-default": 3002,
     "value-differs": 18,
     "value-differs->both-throw": 8,
     "value-differs->mathjs-throws-native-returns": 2,
@@ -377,7 +377,7 @@
       "cls": "kind-differs->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function pickRandom (expected: number or Array or Matrix or Object or bigint or string or boole...",
-        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":6},{\"k\":\"BigNumber\",\"v\":1}]}"
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":3},{\"k\":\"BigNumber\",\"v\":1}]}"
       }
     },
     {
@@ -439,7 +439,7 @@
       "note": "size / dimension arguments given as BigNumber, Fraction or bigint (what a literal is under the config) are refused: reshape([...], [2, 3]) \"Invalid size for dimension\", random([2, 3]) under bigint",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function random (expected: number or Array or Matrix or bigint or string or boolean, actual: Bi...",
-        "native": "{\"k\":\"number\",\"v\":17.54660596}"
+        "native": "{\"k\":\"number\",\"v\":12.45569093}"
       }
     },
     {
@@ -449,7 +449,7 @@
       "note": "size / dimension arguments given as BigNumber, Fraction or bigint (what a literal is under the config) are refused: reshape([...], [2, 3]) \"Invalid size for dimension\", random([2, 3]) under bigint",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function randomInt (expected: number or bigint or Array or Matrix or string or boolean, actual:...",
-        "native": "{\"k\":\"number\",\"v\":19}"
+        "native": "{\"k\":\"number\",\"v\":13}"
       }
     },
     {
@@ -459,7 +459,7 @@
       "note": "size / dimension arguments given as BigNumber, Fraction or bigint (what a literal is under the config) are refused: reshape([...], [2, 3]) \"Invalid size for dimension\", random([2, 3]) under bigint",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function randomInt (expected: number or bigint or string or boolean, actual: BigNumber, index: 1)",
-        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":2},{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":7}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":5},{\"k\":\"numbe..."
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":8},{\"k\":\"number\",\"v\":6},{\"k\":\"number\",\"v\":3}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0},{\"k\":\"numbe..."
       }
     },
     {
@@ -1703,8 +1703,8 @@
     {
       "key": "eval|Fraction|forEach#0: numberOfPets = {}",
       "cls": "ok->value-differs",
-      "verdict": "other-package",
-      "note": "scope object written by an assignment inside a user function (ResultSet / assignment family)",
+      "verdict": "native-better",
+      "note": "forEach([\"Dog\",\"Cat\",\"Cat\"], addPet) under number: \"Fraction\": the condition of addPet is a Fraction, which mathjs refuses (\"Unsupported type of condition\"), so its counts stop at 1; native tests the Fraction and counts Cat 2, Dog 1 (the default-config result)",
       "sample": {
         "mathjs": "{\"k\":\"Object\",\"v\":[[\"Cat\",{\"k\":\"Fraction\",\"v\":1}],[\"Dog\",{\"k\":\"Fraction\",\"v\":1}]]}",
         "native": "{\"k\":\"Object\",\"v\":[[\"Cat\",{\"k\":\"Fraction\",\"v\":2}],[\"Dog\",{\"k\":\"Fraction\",\"v\":1}]]}"
@@ -1713,8 +1713,8 @@
     {
       "key": "eval|Fraction|forEach#2: forEach([\"Dog\",\"Cat\",\"Cat\"], addPet)",
       "cls": "ok->mathjs-throws-native-returns",
-      "verdict": "other-package",
-      "note": "scope object written by an assignment inside a user function (ResultSet / assignment family)",
+      "verdict": "native-better",
+      "note": "forEach([\"Dog\",\"Cat\",\"Cat\"], addPet) under number: \"Fraction\": the condition of addPet is a Fraction, which mathjs refuses (\"Unsupported type of condition\"), so its counts stop at 1; native tests the Fraction and counts Cat 2, Dog 1 (the default-config result)",
       "sample": {
         "mathjs": "TypeError: Function map cannot apply callback arguments to function addPet: Unsupported type of condition \"Fraction\"",
         "native": "{\"k\":\"undefined\"}"
@@ -1723,8 +1723,8 @@
     {
       "key": "eval|Fraction|forEach#3: numberOfPets",
       "cls": "ok->value-differs",
-      "verdict": "other-package",
-      "note": "scope object written by an assignment inside a user function (ResultSet / assignment family)",
+      "verdict": "native-better",
+      "note": "forEach([\"Dog\",\"Cat\",\"Cat\"], addPet) under number: \"Fraction\": the condition of addPet is a Fraction, which mathjs refuses (\"Unsupported type of condition\"), so its counts stop at 1; native tests the Fraction and counts Cat 2, Dog 1 (the default-config result)",
       "sample": {
         "mathjs": "{\"k\":\"Object\",\"v\":[[\"Cat\",{\"k\":\"Fraction\",\"v\":1}],[\"Dog\",{\"k\":\"Fraction\",\"v\":1}]]}",
         "native": "{\"k\":\"Object\",\"v\":[[\"Cat\",{\"k\":\"Fraction\",\"v\":2}],[\"Dog\",{\"k\":\"Fraction\",\"v\":1}]]}"
@@ -2509,7 +2509,7 @@
       "cls": "kind-differs->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function pickRandom (expected: number or Array or Matrix or Object or bigint or string or boole...",
-        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"Fraction\",\"v\":1},{\"k\":\"Fraction\",\"v\":3}]}"
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"Fraction\",\"v\":3},{\"k\":\"Fraction\",\"v\":1}]}"
       }
     },
     {
@@ -2633,7 +2633,7 @@
       "note": "size / dimension arguments given as BigNumber, Fraction or bigint (what a literal is under the config) are refused: reshape([...], [2, 3]) \"Invalid size for dimension\", random([2, 3]) under bigint",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function random (expected: number or Array or Matrix or bigint or string or boolean, actual: Fr...",
-        "native": "{\"k\":\"number\",\"v\":16.75951871}"
+        "native": "{\"k\":\"number\",\"v\":15.72639057}"
       }
     },
     {
@@ -2643,7 +2643,7 @@
       "note": "size / dimension arguments given as BigNumber, Fraction or bigint (what a literal is under the config) are refused: reshape([...], [2, 3]) \"Invalid size for dimension\", random([2, 3]) under bigint",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function randomInt (expected: number or bigint or Array or Matrix or string or boolean, actual:...",
-        "native": "{\"k\":\"number\",\"v\":16}"
+        "native": "{\"k\":\"number\",\"v\":17}"
       }
     },
     {
@@ -2653,7 +2653,7 @@
       "note": "size / dimension arguments given as BigNumber, Fraction or bigint (what a literal is under the config) are refused: reshape([...], [2, 3]) \"Invalid size for dimension\", random([2, 3]) under bigint",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function randomInt (expected: number or bigint or string or boolean, actual: Fraction, index: 1)",
-        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":7},{\"k\":\"number\",\"v\":8},{\"k\":\"number\",\"v\":5}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":2},{\"k\":\"numbe..."
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":7},{\"k\":\"number\",\"v\":5},{\"k\":\"number\",\"v\":8}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":9},{\"k\":\"numbe..."
       }
     },
     {
@@ -4870,7 +4870,7 @@
       "verdict": "gap",
       "note": "size / dimension arguments given as BigNumber, Fraction or bigint (what a literal is under the config) are refused: reshape([...], [2, 3]) \"Invalid size for dimension\", random([2, 3]) under bigint",
       "sample": {
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0.5428327665},{\"k\":\"number\",\"v\":0.8503572555},{\"k\":\"number\",\"v\":0.3505016777}]},{\"k\":\"Array\",\"v\":...",
+        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0.1806369994},{\"k\":\"number\",\"v\":0.8441469579},{\"k\":\"number\",\"v\":0.6943187887}]},{\"k\":\"Array\",\"v\":...",
         "native": "TypeError: Cannot mix BigInt and other types, use explicit conversions"
       }
     },
@@ -4880,8 +4880,8 @@
       "verdict": "gap",
       "note": "size / dimension arguments given as BigNumber, Fraction or bigint (what a literal is under the config) are refused: reshape([...], [2, 3]) \"Invalid size for dimension\", random([2, 3]) under bigint",
       "sample": {
-        "mathjs": "{\"k\":\"bigint\",\"v\":\"14\"}",
-        "native": "{\"k\":\"number\",\"v\":13}"
+        "mathjs": "{\"k\":\"bigint\",\"v\":\"13\"}",
+        "native": "{\"k\":\"number\",\"v\":11}"
       }
     },
     {
@@ -4890,7 +4890,7 @@
       "verdict": "gap",
       "note": "size / dimension arguments given as BigNumber, Fraction or bigint (what a literal is under the config) are refused: reshape([...], [2, 3]) \"Invalid size for dimension\", random([2, 3]) under bigint",
       "sample": {
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":5},{\"k\":\"number\",\"v\":7},{\"k\":\"number\",\"v\":6}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":7},{\"k\":\"numbe...",
+        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":5},{\"k\":\"number\",\"v\":8}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":8},{\"k\":\"numbe...",
         "native": "TypeError: Cannot mix BigInt and other types, use explicit conversions"
       }
     },
@@ -5910,8 +5910,8 @@
     {
       "key": "eval|default|forEach#1: addPet(n) = numberOfPets[n] = (numberOfPets[n] ? numberOfPets[n]:0 ) + 1;",
       "cls": "value-differs",
-      "verdict": "other-package",
-      "note": "multi-statement / trailing \";\" expressions return the last value, not a ResultSet (pass-2 package \"expression features\")",
+      "verdict": "by-design",
+      "note": "a block evaluated by the typed evaluate returns its visible results: one as itself, several as an Array, none as undefined (#1880, docs/expressions/syntax.md \"Multi-statement blocks\"); the mathjs ResultSet is parse(text).compile().evaluate(scope), and compat evaluate returns it",
       "sample": {
         "mathjs": "{\"k\":\"ResultSet\",\"v\":[]}",
         "native": "{\"k\":\"undefined\"}"
@@ -6069,7 +6069,7 @@
       "note": "expression matrix literals are Arrays natively under the default matrix: \"Matrix\" (pass-2 package \"expression features\")",
       "sample": {
         "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":1}]}",
-        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":6},{\"k\":\"number\",\"v\":6}]}"
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":6}]}"
       }
     },
     {
@@ -6078,8 +6078,8 @@
       "verdict": "other-package",
       "note": "expression matrix literals are Arrays natively under the default matrix: \"Matrix\" (pass-2 package \"expression features\")",
       "sample": {
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":6}]}",
-        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":1}]}"
+        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":1}]}",
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":1}]}"
       }
     },
     {
@@ -6088,8 +6088,8 @@
       "verdict": "other-package",
       "note": "expression matrix literals are Arrays natively under the default matrix: \"Matrix\" (pass-2 package \"expression features\")",
       "sample": {
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":1}]}",
-        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":1}]}"
+        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":6},{\"k\":\"number\",\"v\":1}]}",
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":6}]}"
       }
     },
     {
@@ -6205,8 +6205,8 @@
     {
       "key": "eval|default|sylvester#1: A = [[-1, -2], [1, 1]]; B = [[2, -1], [1, -2]]; C = [[-3, 2], [3, 0]]",
       "cls": "value-differs",
-      "verdict": "other-package",
-      "note": "multi-statement / trailing \";\" expressions return the last value, not a ResultSet (pass-2 package \"expression features\")",
+      "verdict": "by-design",
+      "note": "a block evaluated by the typed evaluate returns its visible results: one as itself, several as an Array, none as undefined (#1880, docs/expressions/syntax.md \"Multi-statement blocks\"); the mathjs ResultSet is parse(text).compile().evaluate(scope), and compat evaluate returns it",
       "sample": {
         "mathjs": "{\"k\":\"ResultSet\",\"v\":[{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":-3},{\"k\":\"number\",\"v\":2}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":3},{\"k\":\"num...",
         "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":-3},{\"k\":\"number\",\"v\":2}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":0}]}]}"
@@ -6293,23 +6293,13 @@
       }
     },
     {
-      "key": "eval|matrix:Array|partitionSelect#4: arr",
-      "cls": "ok->value-differs",
-      "verdict": "equivalent",
-      "note": "under matrix: \"Array\" the containers agree (the default-config kind difference disappears)",
-      "sample": {
-        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":5},{\"k\":\"number\",\"v\":2},{\"k\":\"number\",\"v\":1}]}",
-        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":2},{\"k\":\"number\",\"v\":5}]}"
-      }
-    },
-    {
       "key": "eval|matrix:Array|pickRandom#2: pickRandom([1, 3, 1, 6], 2)",
       "cls": "kind-differs->ok",
       "verdict": "equivalent",
       "note": "under matrix: \"Array\" the containers agree (the default-config kind difference disappears)",
       "sample": {
-        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":3}]}",
-        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":6}]}"
+        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":1}]}",
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":6}]}"
       }
     },
     {
@@ -6318,8 +6308,8 @@
       "verdict": "equivalent",
       "note": "under matrix: \"Array\" the containers agree (the default-config kind difference disappears)",
       "sample": {
-        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":3}]}",
-        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":1}]}"
+        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":6},{\"k\":\"number\",\"v\":1}]}",
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":6},{\"k\":\"number\",\"v\":1}]}"
       }
     },
     {
@@ -6328,7 +6318,7 @@
       "verdict": "equivalent",
       "note": "under matrix: \"Array\" the containers agree (the default-config kind difference disappears)",
       "sample": {
-        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":6},{\"k\":\"number\",\"v\":1}]}",
+        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":1}]}",
         "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":1}]}"
       }
     },

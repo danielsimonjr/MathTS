@@ -6,8 +6,7 @@
     "kind-differs": 2,
     "mathjs-throws-native-returns": 4,
     "native-missing": 4,
-    "native-throws-other": 1,
-    "ok": 471,
+    "ok": 472,
     "value-differs": 17
   },
   "entries": [
@@ -360,16 +359,6 @@
       }
     },
     {
-      "key": "number|bin string word",
-      "cls": "native-throws-other",
-      "verdict": "gap",
-      "note": "number(\"0b11111111i8\"): the word-size suffix of a radix literal is not parsed (also in expressions, see syntax)",
-      "sample": {
-        "mathjs": "{\"k\":\"number\",\"v\":-1}",
-        "native": "SyntaxError: String \"0b11111111i8\" is not a valid number"
-      }
-    },
-    {
       "key": "numeric|bigint->BigNumber",
       "cls": "both-throw",
       "sample": {
@@ -408,7 +397,7 @@
       "note": "pickRandom(Matrix, { number }) returns an Array natively, a Matrix in mathjs",
       "sample": {
         "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":3}]}",
-        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":2}]}"
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1}]}"
       }
     },
     {
@@ -425,7 +414,7 @@
       "verdict": "gap",
       "note": "randomInt(1n, 6n) returns a number natively; mathjs returns a bigint",
       "sample": {
-        "mathjs": "{\"k\":\"bigint\",\"v\":\"2\"}",
+        "mathjs": "{\"k\":\"bigint\",\"v\":\"1\"}",
         "native": "{\"k\":\"number\",\"v\":3}"
       }
     },
