@@ -342,10 +342,6 @@ export const OPTION_VERDICTS: Readonly<Record<string, Verdict>> = {
     'notation "auto" with precision 3 uses fixed notation for exponents in [lowerExp, upperExp) = [-3, 5) (mathjs documented rule, and native for numbers): 1230; native prints 1.23e+3 for a BigNumber'
   ),
   'isNumeric|every kind': v('equivalent', 'isNumeric(chain) is false natively; mathjs throws'),
-  'pickRandom|matrix': v(
-    'needs-review',
-    'pickRandom(Matrix, { number }) returns an Array natively, a Matrix in mathjs'
-  ),
   'randomInt|bigint': v(
     'gap',
     'randomInt(1n, 6n) returns a number natively; mathjs returns a bigint'

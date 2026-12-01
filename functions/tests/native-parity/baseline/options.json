@@ -3,10 +3,10 @@
   "mathjsVersion": "15.3.0",
   "counts": {
     "both-throw": 21,
-    "kind-differs": 2,
+    "kind-differs": 1,
     "mathjs-throws-native-returns": 4,
     "native-missing": 4,
-    "ok": 474,
+    "ok": 475,
     "value-differs": 15
   },
   "entries": [
@@ -371,16 +371,6 @@
       }
     },
     {
-      "key": "pickRandom|matrix",
-      "cls": "kind-differs",
-      "verdict": "needs-review",
-      "note": "pickRandom(Matrix, { number }) returns an Array natively, a Matrix in mathjs",
-      "sample": {
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":1}]}",
-        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":2}]}"
-      }
-    },
-    {
       "key": "prod|dim 0",
       "cls": "mathjs-throws-native-returns",
       "sample": {
@@ -394,8 +384,8 @@
       "verdict": "gap",
       "note": "randomInt(1n, 6n) returns a number natively; mathjs returns a bigint",
       "sample": {
-        "mathjs": "{\"k\":\"bigint\",\"v\":\"3\"}",
-        "native": "{\"k\":\"number\",\"v\":1}"
+        "mathjs": "{\"k\":\"bigint\",\"v\":\"5\"}",
+        "native": "{\"k\":\"number\",\"v\":3}"
       }
     },
     {
