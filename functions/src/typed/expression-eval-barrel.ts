@@ -160,6 +160,7 @@ export { svd } from '@danielsimonjr/mathts-matrix';
 export { svds } from '../numeric/svds.js';
 export { incompleteLU, incompleteCholesky } from '../numeric/krylov.js';
 export { cosm, sinm } from '../numeric/matrix-functions.js';
+export { rankdata, zscore } from '../descriptive-stats.js';
 export { gaussianProcessRegression, gpRegression } from '../stats/gaussian-process.js';
 export { ols } from '../ml/ols.js';
 export { logisticRegression } from '../ml/logistic-regression.js';
