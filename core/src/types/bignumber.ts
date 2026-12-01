@@ -1834,6 +1834,31 @@ export class BigNumber implements MathTSValue {
     return this.round(0, 'down');
   }
 
+  /** Number of fractional decimal places in this value after normalization. */
+  decimalPlaces(): number {
+    return this.isFinite() ? Math.max(0, -this._exponent) : NaN;
+  }
+
+  /** Count significant digits, optionally including trailing integer zeros. */
+  significantDigits(includeIntegerZeros = false): number {
+    if (!this.isFinite()) return NaN;
+    return digitCount(this._coefficient) + (includeIntegerZeros ? Math.max(0, this._exponent) : 0);
+  }
+
+  /** Limit this decimal to inclusive bounds using exact BigNumber comparisons. */
+  clamp(
+    min: BigNumber | number | string | bigint,
+    max: BigNumber | number | string | bigint
+  ): BigNumber {
+    const lower = BigNumber.from(min);
+    const upper = BigNumber.from(max);
+    if (lower.isNaN() || upper.isNaN()) return BigNumber.fromNumber(NaN);
+    if (lower.compareTo(upper) > 0) throw new RangeError('clamp: minimum exceeds maximum');
+    if (this.compareTo(lower) < 0) return lower;
+    if (this.compareTo(upper) > 0) return upper;
+    return this;
+  }
+
   /**
    * Round to `n` significant decimal digits and return a new BigNumber.
    * Delegates to `roundToPrecision`, using the global rounding mode unless
