@@ -456,6 +456,12 @@ export function studentizedRangeCDF(q: number, k: number, df: number): number {
   if (k === Infinity) return q === Infinity ? 1 : 0;
   if (!Number.isFinite(df)) return rangeProb(q, k);
   if (!(df > 0)) throw new Error('studentizedRangeCDF: df must be > 0');
+  // For two groups the standardized difference is sqrt(2) times |Student-t|,
+  // so its squared value divided by two has the F distribution with (1, df).
+  if (k === 2) {
+    const f = (q / 2) * q;
+    return f <= df ? fCDF(f, 1, df) : 1 - fSF(f, 1, df);
+  }
   const nu = df;
   const logc = (nu / 2) * Math.log(nu) - (nu / 2 - 1) * Math.log(2) - lgamma(nu / 2);
   const fU = (u: number): number => Math.exp(logc + (nu - 1) * Math.log(u) - (nu * u * u) / 2);
