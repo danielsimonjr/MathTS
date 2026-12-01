@@ -19,7 +19,7 @@ export function matrixVector(x: unknown): x is VectorMatrix {
 }
 
 /** Put transformed samples back in the input vector's orientation and storage. */
-function vectorResult(input: VectorMatrix, samples: number[]): OutputMatrix {
+export function vectorResult(input: VectorMatrix, samples: number[]): OutputMatrix {
   const shape = collectionSize(input);
   if (shape.length === 1) return denseOfSize(samples, [samples.length]);
   const row = shape[0] === 1;
@@ -60,6 +60,22 @@ export function unaryVectorTransform<
         ? vectorResult(a, kernel(vectorMatrixEntries(name, a) as number[], ...extra))
         : kernel(a, ...extra),
   }) as unknown as Kernel & ((a: VectorMatrix, ...extra: Extra) => OutputMatrix);
+}
+
+/** A vector transform with one optional argument uses the kernel's default when omitted. */
+export function optionalVectorTransform<Option>(
+  name: string,
+  optionType: 'number' | 'Object',
+  kernel: (values: readonly number[], option?: Option) => number[]
+) {
+  const run = (values: readonly number[] | VectorMatrix, option?: Option) =>
+    matrixVector(values)
+      ? vectorResult(values, kernel(vectorMatrixEntries(name, values) as number[], option))
+      : kernel(values, option);
+  return mathTyped(name, {
+    any: run,
+    ['any, ' + optionType + ' | undefined']: run,
+  }) as typeof kernel & ((values: VectorMatrix, option?: Option) => OutputMatrix);
 }
 
 /** A binary vector transform takes its result kind from the first matrix operand. */

@@ -15,7 +15,11 @@
  * @packageDocumentation
  */
 
-import { unaryVectorTransform, binaryVectorTransform } from './vector-transform.js';
+import {
+  unaryVectorTransform,
+  binaryVectorTransform,
+  optionalVectorTransform,
+} from './vector-transform.js';
 import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 import { windowFunctionCore, type SpectralSegmentOptions } from '../signal/spectral-segments.js';
 import { mathTyped } from '@danielsimonjr/mathts-core';
@@ -1353,7 +1357,9 @@ export function resample(x: number[], newRate: f64, oldRate?: f64): number[] {
  * @throws TypeError if `x` has an unsupported shape or contains an invalid sample
  * @throws RangeError if `n` is not a positive integer
  */
-export function medfilt(x: number[], n: i32 = 3): number[] {
+export const medfilt = /* @__PURE__ */ optionalVectorTransform('medfilt', 'number', medfiltArray);
+
+function medfiltArray(x: readonly number[], n: i32 = 3): number[] {
   if (!Array.isArray(x)) x = Array.from(toSamples('medfilt', x, 'x'));
   if (!(Number.isInteger(n) && n >= 1)) {
     throw new RangeError(`medfilt: n must be a positive integer (got ${n})`);

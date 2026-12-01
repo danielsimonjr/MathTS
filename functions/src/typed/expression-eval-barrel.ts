@@ -21,6 +21,15 @@ export { typedStatistics } from './statistics.js';
 
 // Signal processing functions (parallel-first)
 export * from './signal.js';
+export {
+  findPeaks,
+  peakWidths,
+  csd,
+  coherence,
+  stft,
+  istft,
+  decimate,
+} from '../signal/spectral-peaks.js';
 export { typedSignal } from './signal.js';
 
 // Bitwise functions (Int32Array elementwise via ComputePool)
