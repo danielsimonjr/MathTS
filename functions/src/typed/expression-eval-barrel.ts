@@ -125,3 +125,9 @@ export { typedProbability } from './probability.js';
 // Unit dimensional-analysis functions (to, toBest)
 export * from './unit.js';
 export { typedUnit } from './unit.js';
+
+export { orth } from '../linalg-svd-extra.js';
+export { svd } from '@danielsimonjr/mathts-matrix';
+export { svds } from '../numeric/svds.js';
+export { incompleteLU, incompleteCholesky } from '../numeric/krylov.js';
+export { cosm, sinm } from '../numeric/matrix-functions.js';
