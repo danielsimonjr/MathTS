@@ -1,4 +1,5 @@
 import { factory } from '../utils/factory.js';
+import { exactRoundedValueIn } from './round-unit-exact.js';
 import { deepMap } from '../utils/collection.js';
 import { createMatAlgo11xS0s } from '../type/matrix/utils/matAlgo11xS0s.js';
 import { createMatAlgo12xSfs } from '../type/matrix/utils/matAlgo12xSfs.js';
@@ -199,6 +200,10 @@ export const createRound = /* #__PURE__ */ factory(
       'Unit, number, Unit': typed.referToSelf(
         (self: TypedFunction) =>
           function (x: UnitType, n: number, unit: UnitType): UnitType {
+            // A unit read from a number rounds its exact value in the target unit: no
+            // comparison tolerance is involved (#1877).
+            const exact = exactRoundedValueIn(x, unit, n, 'round');
+            if (exact !== undefined) return unit.multiply(exact);
             const valueless = x.toNumeric(unit);
             return unit.multiply(self(valueless, n) as number | BigNumberType);
           }

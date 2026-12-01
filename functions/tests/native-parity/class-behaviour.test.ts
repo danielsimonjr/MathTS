@@ -990,6 +990,22 @@ function siValue(u: unknown): number {
   return typeof v === 'number' ? v : Number(String(v));
 }
 
+/**
+ * The SI value as real and imaginary parts: a reactive power (`VAR`) has an imaginary value in
+ * both libraries, which `siValue` reads as NaN (and NaN is never equal to NaN).
+ */
+function siParts(u: unknown): readonly [number, number] {
+  const v = (u as { value: unknown }).value;
+  if (typeof v === 'object' && v !== null && 're' in v && 'im' in v) {
+    return [Number((v as { re: unknown }).re), Number((v as { im: unknown }).im)];
+  }
+  return [siValue(u), 0];
+}
+
+function closeTo(a: number, b: number, tol = 1e-9): boolean {
+  return a === b || Math.abs(a - b) <= tol * Math.max(Math.abs(a), Math.abs(b));
+}
+
 function unitSweep(): AuditEntry[] {
   const out: AuditEntry[] = [];
   const check = (key: string, text: string): void => {
@@ -1005,15 +1021,25 @@ function unitSweep(): AuditEntry[] {
       });
       return;
     }
-    const a = siValue(m.value);
-    const b = siValue(n.value);
-    const close = a === b || Math.abs(a - b) <= 1e-9 * Math.max(Math.abs(a), Math.abs(b));
-    if (!close) {
-      out.push({ key, cls: 'value-differs', sample: { mathjs: String(a), native: String(b) } });
+    const [a, ai] = siParts(m.value);
+    const [b, bi] = siParts(n.value);
+    if (!closeTo(a, b) || !closeTo(ai, bi)) {
+      out.push({
+        key,
+        cls: 'value-differs',
+        sample:
+          ai === 0 && bi === 0
+            ? { mathjs: String(a), native: String(b) }
+            : { mathjs: `${a} + ${ai}i`, native: `${b} + ${bi}i` },
+      });
       return;
     }
     const back = attempt(() => nativeLib.unit(String(n.value)));
-    const backOk = back.ok && Math.abs(siValue(back.value) - b) <= 1e-9 * Math.abs(b || 1);
+    const backParts = back.ok ? siParts(back.value) : undefined;
+    const backOk =
+      backParts !== undefined &&
+      Math.abs(backParts[0] - b) <= 1e-9 * Math.abs(b || 1) &&
+      Math.abs(backParts[1] - bi) <= 1e-9 * Math.abs(bi || 1);
     out.push({
       key,
       cls: backOk ? 'ok' : 'native-format-not-parseable',

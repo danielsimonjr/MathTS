@@ -404,6 +404,7 @@ export const EXPRESSION_METHODS: Readonly<Record<string, ReadonlySet<string>>> =
     'isPositive',
     'isUnit',
     'isZero',
+    'lcm',
     'lessThan',
     'lessThanOrEqual',
     'log',

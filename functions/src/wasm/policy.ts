@@ -53,9 +53,11 @@ const WASM_DISPATCH_POLICY: Readonly<Record<string, WasmBand>> = {
   poly_fit_f64: { min: 1024 },
   cheb_fit_f64: { min: 1024 },
   legendre_fit_f64: { min: 1024 },
-  // Only the largest measured size wins: lgamma 0.77/0.78, sort (median, quantile)
-  // 0.78/0.81 and 0.77/0.79 at 1M; 131K was 0.90-1.05.
-  lgamma_f64: { min: 1048576 },
+  // Only the largest measured size wins: sort (median, quantile) 0.78/0.81 and 0.77/0.79 at 1M;
+  // 131K was 0.90-1.05.
+  // lgamma (#1872, the double-double kernel shared with the JS scalar; two runs, 2026-11-30):
+  // 1K 0.95/0.92, 16K 1.02/0.90, 131K 0.87/0.86, 1M 0.69/0.77. Faster in both runs from 131K.
+  lgamma_f64: { min: 131072 },
   sort_f64: { min: 1048576 },
 };
 

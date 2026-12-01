@@ -1,3 +1,4 @@
+import { BigNumber, Fraction, isBigNumber, isFraction } from '@danielsimonjr/mathts-core';
 import { factory } from '../utils/factory.js';
 import type { Matrix, Complex, TypedFunction } from '../types.js';
 
@@ -15,8 +16,25 @@ export type TransferFunction = [Complex[], Complex[]];
  */
 export type ZPKValue = number | Complex | { type: string; re?: number; im?: number };
 
+/** A real root or gain of an exact type: the coefficients are then of that type. */
+export type ZPKExactValue = bigint | Fraction | BigNumber;
+
+/** The transfer function of exact real roots: coefficients of the roots' type. */
+export type ExactTransferFunction<T extends ZPKExactValue> = [T[], T[]];
+
 /** Call signatures of `zpk2tf` (zeros, poles, optional gain defaulting to 1). */
 interface Zpk2tfOverloads {
+  (z: bigint[], p: bigint[], k?: bigint | number): ExactTransferFunction<bigint>;
+  (
+    z: (bigint | Fraction)[],
+    p: (bigint | Fraction)[],
+    k?: bigint | number | Fraction
+  ): ExactTransferFunction<Fraction>;
+  (
+    z: (bigint | BigNumber)[],
+    p: (bigint | BigNumber)[],
+    k?: bigint | number | BigNumber
+  ): ExactTransferFunction<BigNumber>;
   (z: ZPKValue[], p: ZPKValue[], k?: number): TransferFunction;
   (z: Matrix, p: Matrix, k?: number): TransferFunction;
 }
@@ -52,20 +70,58 @@ export const createZpk2tf = /* #__PURE__ */ factory(
     const mkComplex = (re: number, im: number): Complex => new Complex(re, im) as Complex;
 
     const zpk2tf = typed(name, {
-      'Array,Array,number': function (z: ZPKValue[], p: ZPKValue[], k: number): TransferFunction {
-        return _zpk2tf(z, p, k);
+      'Array,Array,number': function (z: ZPKValue[], p: ZPKValue[], k: number): ZpkResult {
+        return _zpk2tfOf(z, p, k);
       },
-      'Array,Array': function (z: ZPKValue[], p: ZPKValue[]): TransferFunction {
-        return _zpk2tf(z, p, 1);
+      'Array,Array,bigint | Fraction | BigNumber': function (
+        z: ZPKValue[],
+        p: ZPKValue[],
+        k: ZPKExactValue
+      ): ZpkResult {
+        return _zpk2tfOf(z, p, k);
       },
-      'Matrix,Matrix,number': function (z: Matrix, p: Matrix, k: number): TransferFunction {
-        return _zpk2tf(z.valueOf() as ZPKValue[], p.valueOf() as ZPKValue[], k);
+      'Array,Array': function (z: ZPKValue[], p: ZPKValue[]): ZpkResult {
+        return _zpk2tfOf(z, p, undefined);
       },
-      'Matrix,Matrix': function (z: Matrix, p: Matrix): TransferFunction {
-        return _zpk2tf(z.valueOf() as ZPKValue[], p.valueOf() as ZPKValue[], 1);
+      'Matrix,Matrix,number | bigint | Fraction | BigNumber': function (
+        z: Matrix,
+        p: Matrix,
+        k: number | ZPKExactValue
+      ): ZpkResult {
+        return _zpk2tfOf(z.valueOf() as ZPKValue[], p.valueOf() as ZPKValue[], k);
+      },
+      'Matrix,Matrix': function (z: Matrix, p: Matrix): ZpkResult {
+        return _zpk2tfOf(z.valueOf() as ZPKValue[], p.valueOf() as ZPKValue[], undefined);
       },
     }) as unknown as Zpk2tfFunction;
     return zpk2tf;
+
+    /**
+     * The exact route when every root is a real of an exact type (bigint, Fraction, BigNumber)
+     * and the gain is one too or a number: the expansion is done in that type, so
+     * `zpk2tf([1n, 2n], [-1n, -2n])` is `[[1n, -3n, 2n], [1n, 3n, 2n]]` (#1878). Before, every
+     * root was read through `.re` / `.im`, which a bigint or a Fraction lacks, and the
+     * coefficients were NaN. Any other input takes the Complex route of mathjs.
+     */
+    function _zpk2tfOf(
+      z: ZPKValue[],
+      p: ZPKValue[],
+      k: number | ZPKExactValue | undefined
+    ): ZpkResult {
+      const exact = exactField([...z, ...p], k);
+      if (exact !== undefined) {
+        const gain = k === undefined ? exact.one : exact.of(k);
+        const num = expand(exact, z.map(exact.of)).map((c) => exact.mul(c, gain));
+        return [num, expand(exact, p.map(exact.of))];
+      }
+      const kNumber = k === undefined ? 1 : typeof k === 'number' ? k : (number(k) as number);
+      return _zpk2tf(z.map(asInexact), p.map(asInexact), kNumber);
+    }
+
+    /** A root for the Complex route: an exact real is read as a number. */
+    function asInexact(v: ZPKValue): ZPKValue {
+      return typeof v === 'bigint' || isFraction(v) ? (number(v) as number) : v;
+    }
 
     /**
      * Internal implementation of zpk2tf conversion
@@ -138,3 +194,77 @@ export const createZpk2tf = /* #__PURE__ */ factory(
     }
   }
 );
+
+/** The value `zpk2tf` returns: Complex coefficients, or coefficients of the roots' exact type. */
+type ZpkResult = TransferFunction | ExactTransferFunction<ZPKExactValue>;
+
+/** Exact arithmetic of one type: its 1, a conversion into it, its product and difference. */
+interface ExactField {
+  readonly one: ZPKExactValue;
+  of(v: unknown): ZPKExactValue;
+  mul(a: ZPKExactValue, b: ZPKExactValue): ZPKExactValue;
+  sub(a: ZPKExactValue, b: ZPKExactValue): ZPKExactValue;
+}
+
+const BIGINT_FIELD: ExactField = {
+  one: 1n,
+  of: (v) => (typeof v === 'number' ? BigInt(v) : (v as bigint)),
+  mul: (a, b) => (a as bigint) * (b as bigint),
+  sub: (a, b) => (a as bigint) - (b as bigint),
+};
+
+const FRACTION_FIELD: ExactField = {
+  one: new Fraction(1n, 1n),
+  of: (v) => (isFraction(v) ? v : new Fraction(v as bigint | number)),
+  mul: (a, b) => (a as Fraction).multiply(b as Fraction),
+  sub: (a, b) => (a as Fraction).subtract(b as Fraction),
+};
+
+const BIGNUMBER_FIELD: ExactField = {
+  one: BigNumber.fromNumber(1),
+  of: (v) =>
+    isBigNumber(v)
+      ? v
+      : typeof v === 'bigint'
+        ? BigNumber.fromBigInt(v)
+        : BigNumber.fromNumber(v as number),
+  mul: (a, b) => (a as BigNumber).times(b as BigNumber),
+  sub: (a, b) => (a as BigNumber).minus(b as BigNumber),
+};
+
+/**
+ * The exact type the roots and the gain share, or undefined when a root is a number, a Complex
+ * or anything else, or Fractions meet BigNumbers (no exact common type). bigint roots with a
+ * non-integer number gain are expanded in Fractions; a number gain is otherwise read into the
+ * roots' type.
+ */
+function exactField(roots: readonly unknown[], k: unknown): ExactField | undefined {
+  let fraction = false;
+  let big = false;
+  for (const r of roots) {
+    if (isFraction(r)) fraction = true;
+    else if (isBigNumber(r)) big = true;
+    else if (typeof r !== 'bigint') return undefined;
+  }
+  if (isFraction(k)) fraction = true;
+  else if (isBigNumber(k)) big = true;
+  else if (typeof k === 'number') {
+    if (!Number.isFinite(k)) return undefined;
+    if (!Number.isInteger(k) && !big) fraction = true;
+  } else if (k !== undefined && typeof k !== 'bigint') return undefined;
+  if (fraction && big) return undefined;
+  return big ? BIGNUMBER_FIELD : fraction ? FRACTION_FIELD : BIGINT_FIELD;
+}
+
+/** The coefficients of the product of `(x - r)` over the roots, highest power first. */
+function expand(field: ExactField, roots: readonly ZPKExactValue[]): ZPKExactValue[] {
+  const zero = field.sub(field.one, field.one);
+  let poly: ZPKExactValue[] = [field.one];
+  for (const r of roots) {
+    // (c0 x^n + ... + cn)(x - r): the new c_i = c_i - r c_{i-1}
+    const next: ZPKExactValue[] = [...poly, zero];
+    for (let i = 1; i < next.length; i++) next[i] = field.sub(next[i]!, field.mul(r, poly[i - 1]!));
+    poly = next;
+  }
+  return poly;
+}

@@ -3,10 +3,9 @@
   "mathjsVersion": "15.3.0",
   "counts": {
     "both-throw": 1,
-    "native-missing": 110,
-    "native-throws-other": 1,
-    "ok": 3488,
-    "value-differs": 23
+    "native-missing": 61,
+    "ok": 3548,
+    "value-differs": 13
   },
   "entries": [
     {
@@ -210,66 +209,6 @@
       }
     },
     {
-      "key": "DenseMatrix.static.diagonal([2,2],[1,2])",
-      "cls": "value-differs",
-      "verdict": "native-wrong",
-      "note": "the exported DenseMatrix/SparseMatrix class is not the class of matrix() results: its static diagonal / fromJSON return an instance whose isMatrix is not true",
-      "sample": {
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":0}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":2}]}]}",
-        "native": "{\"k\":\"instance:DenseMatrix\"}"
-      }
-    },
-    {
-      "key": "DenseMatrix.static.diagonal([2,3],1,1)",
-      "cls": "value-differs",
-      "verdict": "native-wrong",
-      "note": "the exported DenseMatrix/SparseMatrix class is not the class of matrix() results: its static diagonal / fromJSON return an instance whose isMatrix is not true",
-      "sample": {
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":0}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0},{\"k\":\"numbe...",
-        "native": "{\"k\":\"instance:DenseMatrix\"}"
-      }
-    },
-    {
-      "key": "DenseMatrix.static.fromJSON",
-      "cls": "value-differs",
-      "verdict": "native-wrong",
-      "note": "the exported DenseMatrix/SparseMatrix class is not the class of matrix() results: its static diagonal / fromJSON return an instance whose isMatrix is not true",
-      "sample": {
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":2}]}]}",
-        "native": "{\"k\":\"instance:DenseMatrix\"}"
-      }
-    },
-    {
-      "key": "Fraction.prototype.gcd(fraction(1,6))",
-      "cls": "value-differs",
-      "verdict": "native-wrong",
-      "note": "Fraction.prototype.gcd is a stub that returns 1n; gcd(3/4, 1/6) = gcd(3, 1) / lcm(4, 6) = 1/12 (the function gcd(a, b) gives 1/12)",
-      "sample": {
-        "mathjs": "{\"k\":\"Fraction\",\"v\":0.08333333333}",
-        "native": "{\"k\":\"bigint\",\"v\":\"1\"}"
-      }
-    },
-    {
-      "key": "Fraction.prototype.pow(fraction(1,2))",
-      "cls": "native-throws-other",
-      "verdict": "gap",
-      "note": "(9/4)^(1/2) = 3/2 exactly; the method throws a RangeError, the function pow(fraction(9, 4), fraction(1, 2)) returns 3/2",
-      "sample": {
-        "mathjs": "{\"k\":\"Fraction\",\"v\":1.5}",
-        "native": "RangeError: The number 0.5 cannot be converted to a BigInt because it is not an integer"
-      }
-    },
-    {
-      "key": "Fraction.prototype.simplify(0.01)",
-      "cls": "value-differs",
-      "verdict": "native-wrong",
-      "note": "Fraction.prototype.simplify is a stub that returns this; fraction.js simplify(eps) gives the simplest fraction within eps: 0.3333 -> 1/3",
-      "sample": {
-        "mathjs": "{\"k\":\"Fraction\",\"v\":0.3333333333}",
-        "native": "{\"k\":\"Fraction\",\"v\":0.3333}"
-      }
-    },
-    {
       "key": "Fraction.prototype.toJSON()",
       "cls": "value-differs",
       "verdict": "equivalent",
@@ -290,36 +229,6 @@
       }
     },
     {
-      "key": "SparseMatrix.static.diagonal([2,2],[1,2])",
-      "cls": "value-differs",
-      "verdict": "native-wrong",
-      "note": "the exported DenseMatrix/SparseMatrix class is not the class of matrix() results: its static diagonal / fromJSON return an instance whose isMatrix is not true",
-      "sample": {
-        "mathjs": "{\"k\":\"SparseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":0}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":2}]}]}",
-        "native": "{\"k\":\"instance:SparseMatrix\"}"
-      }
-    },
-    {
-      "key": "SparseMatrix.static.diagonal([2,3],1,1)",
-      "cls": "value-differs",
-      "verdict": "native-wrong",
-      "note": "the exported DenseMatrix/SparseMatrix class is not the class of matrix() results: its static diagonal / fromJSON return an instance whose isMatrix is not true",
-      "sample": {
-        "mathjs": "{\"k\":\"SparseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":0}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0},{\"k\":\"numb...",
-        "native": "{\"k\":\"instance:SparseMatrix\"}"
-      }
-    },
-    {
-      "key": "SparseMatrix.static.fromJSON",
-      "cls": "value-differs",
-      "verdict": "native-wrong",
-      "note": "the exported DenseMatrix/SparseMatrix class is not the class of matrix() results: its static diagonal / fromJSON return an instance whose isMatrix is not true",
-      "sample": {
-        "mathjs": "{\"k\":\"SparseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":2}]}]}",
-        "native": "{\"k\":\"instance:SparseMatrix\"}"
-      }
-    },
-    {
       "key": "Unit.prototype.hasBase(\"VELOCITY\")",
       "cls": "value-differs",
       "verdict": "native-better",
@@ -327,16 +236,6 @@
       "sample": {
         "mathjs": "{\"k\":\"boolean\",\"v\":false}",
         "native": "{\"k\":\"boolean\",\"v\":true}"
-      }
-    },
-    {
-      "key": "Unit.prototype.simplify()",
-      "cls": "value-differs",
-      "verdict": "native-wrong",
-      "note": "2 N * 3 m prints as \"37.449 EeV\" natively (the same energy in exa-electronvolts); mathjs and SI give 6 J",
-      "sample": {
-        "mathjs": "{\"k\":\"Unit\",\"v\":[{\"k\":\"number\",\"v\":6},\"J\"]}",
-        "native": "{\"k\":\"Unit\",\"v\":[{\"k\":\"number\",\"v\":6},\"GeV\"]}"
       }
     },
     {
@@ -358,22 +257,13 @@
       }
     },
     {
-      "key": "unit.parse|VAR",
-      "cls": "native-missing",
-      "verdict": "native-wrong",
-      "sample": {
-        "native": "Unexpected type of argument in function multiplyScalar (expected: number or bigint or Complex or Fraction or BigNumber o"
-      },
-      "note": "unit(\"1.5 VAR\") throws in multiplyScalar natively: the reactive volt-ampere (value i VA in mathjs) cannot be constructed"
-    },
-    {
       "key": "unit.parse|ton",
       "cls": "native-missing",
       "verdict": "by-design",
       "sample": {
         "native": "Unit \"ton\" is ambiguous: longton or shortton or t. Use shortton (US, 2000 lb), longton (UK, 2240 lb), or t / tonne (1000"
       },
-      "note": "native refuses the ambiguous \"ton\" and asks for shortton / longton / t (a deliberate native choice)"
+      "note": "\"ton\" names several masses: mathjs reads it as the US short ton (2000 lb = 907.18474 kg), but it is also the UK long ton (2240 lb = 1016.0469088 kg) and, in most of the world, the metric tonne (1000 kg). Native refuses it with an AmbiguousUnitError that names the readings; each is a native unit (shortton, longton, t / tonne), so the capability is there under an unambiguous name"
     },
     {
       "key": "unit.parse|tons",
@@ -385,878 +275,436 @@
       "note": "as ton"
     },
     {
-      "key": "unit.prefix|EAh",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "native": "Unit \"EAh\" not found."
-      },
-      "note": "native parses \"Ah\" as the compound \"A h\", so prefixed ampere-hours (mAh, kAh, ...) are not found; mathjs defines Ah as a unit with prefixes"
-    },
-    {
-      "key": "unit.prefix|EVAR",
-      "cls": "native-missing",
-      "verdict": "native-wrong",
-      "sample": {
-        "native": "Unexpected type of argument in function multiplyScalar (expected: number or bigint or Complex or Fraction or BigNumber o"
-      },
-      "note": "as unit.parse|VAR"
-    },
-    {
       "key": "unit.prefix|Eton",
       "cls": "native-missing",
       "verdict": "by-design",
       "sample": {
-        "native": "Unit \"Eton\" not found."
+        "native": "Unit \"Eton\" is ambiguous: 1000000000000000000 longton or 1000000000000000000 shortton or Et. A prefixed ton has no singl"
       },
-      "note": "as unit.parse|ton"
+      "note": "a prefixed ton is as ambiguous as the ton: mathjs reads kton as 1000 short tons (907 184.74 kg), but a kiloton is also 1000 metric tonnes (kt, 1e6 kg) and, most often, the energy of 1000 t of TNT (4.184e12 J). Native refuses it with an AmbiguousUnitError naming kt, 1000 shortton and 1000 longton (#1877); the masses are native units (kt, Mt, shortton, longton)"
     },
     {
       "key": "unit.prefix|Etons",
       "cls": "native-missing",
       "verdict": "by-design",
       "sample": {
-        "native": "Unit \"Etons\" not found."
+        "native": "Unit \"Etons\" is ambiguous: 1000000000000000000 longton or 1000000000000000000 shortton or Et. A prefixed ton has no sing"
       },
-      "note": "as unit.parse|ton"
-    },
-    {
-      "key": "unit.prefix|GAh",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "native": "Unit \"GAh\" not found."
-      },
-      "note": "native parses \"Ah\" as the compound \"A h\", so prefixed ampere-hours (mAh, kAh, ...) are not found; mathjs defines Ah as a unit with prefixes"
-    },
-    {
-      "key": "unit.prefix|GVAR",
-      "cls": "native-missing",
-      "verdict": "native-wrong",
-      "sample": {
-        "native": "Unexpected type of argument in function multiplyScalar (expected: number or bigint or Complex or Fraction or BigNumber o"
-      },
-      "note": "as unit.parse|VAR"
+      "note": "a prefixed ton is as ambiguous as the ton: mathjs reads kton as 1000 short tons (907 184.74 kg), but a kiloton is also 1000 metric tonnes (kt, 1e6 kg) and, most often, the energy of 1000 t of TNT (4.184e12 J). Native refuses it with an AmbiguousUnitError naming kt, 1000 shortton and 1000 longton (#1877); the masses are native units (kt, Mt, shortton, longton)"
     },
     {
       "key": "unit.prefix|Gton",
       "cls": "native-missing",
       "verdict": "by-design",
       "sample": {
-        "native": "Unit \"Gton\" not found."
+        "native": "Unit \"Gton\" is ambiguous: 1000000000 longton or 1000000000 shortton or Gt. A prefixed ton has no single meaning: Gt is 1"
       },
-      "note": "as unit.parse|ton"
+      "note": "a prefixed ton is as ambiguous as the ton: mathjs reads kton as 1000 short tons (907 184.74 kg), but a kiloton is also 1000 metric tonnes (kt, 1e6 kg) and, most often, the energy of 1000 t of TNT (4.184e12 J). Native refuses it with an AmbiguousUnitError naming kt, 1000 shortton and 1000 longton (#1877); the masses are native units (kt, Mt, shortton, longton)"
     },
     {
       "key": "unit.prefix|Gtons",
       "cls": "native-missing",
       "verdict": "by-design",
       "sample": {
-        "native": "Unit \"Gtons\" not found."
+        "native": "Unit \"Gtons\" is ambiguous: 1000000000 longton or 1000000000 shortton or Gt. A prefixed ton has no single meaning: Gt is "
       },
-      "note": "as unit.parse|ton"
-    },
-    {
-      "key": "unit.prefix|MAh",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "native": "Unit \"MAh\" not found."
-      },
-      "note": "native parses \"Ah\" as the compound \"A h\", so prefixed ampere-hours (mAh, kAh, ...) are not found; mathjs defines Ah as a unit with prefixes"
-    },
-    {
-      "key": "unit.prefix|MVAR",
-      "cls": "native-missing",
-      "verdict": "native-wrong",
-      "sample": {
-        "native": "Unexpected type of argument in function multiplyScalar (expected: number or bigint or Complex or Fraction or BigNumber o"
-      },
-      "note": "as unit.parse|VAR"
+      "note": "a prefixed ton is as ambiguous as the ton: mathjs reads kton as 1000 short tons (907 184.74 kg), but a kiloton is also 1000 metric tonnes (kt, 1e6 kg) and, most often, the energy of 1000 t of TNT (4.184e12 J). Native refuses it with an AmbiguousUnitError naming kt, 1000 shortton and 1000 longton (#1877); the masses are native units (kt, Mt, shortton, longton)"
     },
     {
       "key": "unit.prefix|Mton",
       "cls": "native-missing",
       "verdict": "by-design",
       "sample": {
-        "native": "Unit \"Mton\" not found."
+        "native": "Unit \"Mton\" is ambiguous: 1000000 longton or 1000000 shortton or Mt. A prefixed ton has no single meaning: Mt is 1000000"
       },
-      "note": "as unit.parse|ton"
+      "note": "a prefixed ton is as ambiguous as the ton: mathjs reads kton as 1000 short tons (907 184.74 kg), but a kiloton is also 1000 metric tonnes (kt, 1e6 kg) and, most often, the energy of 1000 t of TNT (4.184e12 J). Native refuses it with an AmbiguousUnitError naming kt, 1000 shortton and 1000 longton (#1877); the masses are native units (kt, Mt, shortton, longton)"
     },
     {
       "key": "unit.prefix|Mtons",
       "cls": "native-missing",
       "verdict": "by-design",
       "sample": {
-        "native": "Unit \"Mtons\" not found."
+        "native": "Unit \"Mtons\" is ambiguous: 1000000 longton or 1000000 shortton or Mt. A prefixed ton has no single meaning: Mt is 100000"
       },
-      "note": "as unit.parse|ton"
-    },
-    {
-      "key": "unit.prefix|PAh",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "native": "Unit \"PAh\" not found."
-      },
-      "note": "native parses \"Ah\" as the compound \"A h\", so prefixed ampere-hours (mAh, kAh, ...) are not found; mathjs defines Ah as a unit with prefixes"
-    },
-    {
-      "key": "unit.prefix|PVAR",
-      "cls": "native-missing",
-      "verdict": "native-wrong",
-      "sample": {
-        "native": "Unexpected type of argument in function multiplyScalar (expected: number or bigint or Complex or Fraction or BigNumber o"
-      },
-      "note": "as unit.parse|VAR"
+      "note": "a prefixed ton is as ambiguous as the ton: mathjs reads kton as 1000 short tons (907 184.74 kg), but a kiloton is also 1000 metric tonnes (kt, 1e6 kg) and, most often, the energy of 1000 t of TNT (4.184e12 J). Native refuses it with an AmbiguousUnitError naming kt, 1000 shortton and 1000 longton (#1877); the masses are native units (kt, Mt, shortton, longton)"
     },
     {
       "key": "unit.prefix|Pton",
       "cls": "native-missing",
       "verdict": "by-design",
       "sample": {
-        "native": "Unit \"Pton\" not found."
+        "native": "Unit \"Pton\" is ambiguous: 1000000000000000 longton or 1000000000000000 shortton or Pt. A prefixed ton has no single mean"
       },
-      "note": "as unit.parse|ton"
+      "note": "a prefixed ton is as ambiguous as the ton: mathjs reads kton as 1000 short tons (907 184.74 kg), but a kiloton is also 1000 metric tonnes (kt, 1e6 kg) and, most often, the energy of 1000 t of TNT (4.184e12 J). Native refuses it with an AmbiguousUnitError naming kt, 1000 shortton and 1000 longton (#1877); the masses are native units (kt, Mt, shortton, longton)"
     },
     {
       "key": "unit.prefix|Ptons",
       "cls": "native-missing",
       "verdict": "by-design",
       "sample": {
-        "native": "Unit \"Ptons\" not found."
+        "native": "Unit \"Ptons\" is ambiguous: 1000000000000000 longton or 1000000000000000 shortton or Pt. A prefixed ton has no single mea"
       },
-      "note": "as unit.parse|ton"
-    },
-    {
-      "key": "unit.prefix|QAh",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "native": "Unit \"QAh\" not found."
-      },
-      "note": "native parses \"Ah\" as the compound \"A h\", so prefixed ampere-hours (mAh, kAh, ...) are not found; mathjs defines Ah as a unit with prefixes"
-    },
-    {
-      "key": "unit.prefix|QVAR",
-      "cls": "native-missing",
-      "verdict": "native-wrong",
-      "sample": {
-        "native": "Unexpected type of argument in function multiplyScalar (expected: number or bigint or Complex or Fraction or BigNumber o"
-      },
-      "note": "as unit.parse|VAR"
+      "note": "a prefixed ton is as ambiguous as the ton: mathjs reads kton as 1000 short tons (907 184.74 kg), but a kiloton is also 1000 metric tonnes (kt, 1e6 kg) and, most often, the energy of 1000 t of TNT (4.184e12 J). Native refuses it with an AmbiguousUnitError naming kt, 1000 shortton and 1000 longton (#1877); the masses are native units (kt, Mt, shortton, longton)"
     },
     {
       "key": "unit.prefix|Qton",
       "cls": "native-missing",
       "verdict": "by-design",
       "sample": {
-        "native": "Unit \"Qton\" not found."
+        "native": "Unit \"Qton\" is ambiguous: 1e+30 longton or 1e+30 shortton or Qt. A prefixed ton has no single meaning: Qt is 1e+30 metri"
       },
-      "note": "as unit.parse|ton"
+      "note": "a prefixed ton is as ambiguous as the ton: mathjs reads kton as 1000 short tons (907 184.74 kg), but a kiloton is also 1000 metric tonnes (kt, 1e6 kg) and, most often, the energy of 1000 t of TNT (4.184e12 J). Native refuses it with an AmbiguousUnitError naming kt, 1000 shortton and 1000 longton (#1877); the masses are native units (kt, Mt, shortton, longton)"
     },
     {
       "key": "unit.prefix|Qtons",
       "cls": "native-missing",
       "verdict": "by-design",
       "sample": {
-        "native": "Unit \"Qtons\" not found."
+        "native": "Unit \"Qtons\" is ambiguous: 1e+30 longton or 1e+30 shortton or Qt. A prefixed ton has no single meaning: Qt is 1e+30 metr"
       },
-      "note": "as unit.parse|ton"
-    },
-    {
-      "key": "unit.prefix|RAh",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "native": "Unit \"RAh\" not found."
-      },
-      "note": "native parses \"Ah\" as the compound \"A h\", so prefixed ampere-hours (mAh, kAh, ...) are not found; mathjs defines Ah as a unit with prefixes"
-    },
-    {
-      "key": "unit.prefix|RVAR",
-      "cls": "native-missing",
-      "verdict": "native-wrong",
-      "sample": {
-        "native": "Unexpected type of argument in function multiplyScalar (expected: number or bigint or Complex or Fraction or BigNumber o"
-      },
-      "note": "as unit.parse|VAR"
+      "note": "a prefixed ton is as ambiguous as the ton: mathjs reads kton as 1000 short tons (907 184.74 kg), but a kiloton is also 1000 metric tonnes (kt, 1e6 kg) and, most often, the energy of 1000 t of TNT (4.184e12 J). Native refuses it with an AmbiguousUnitError naming kt, 1000 shortton and 1000 longton (#1877); the masses are native units (kt, Mt, shortton, longton)"
     },
     {
       "key": "unit.prefix|Rton",
       "cls": "native-missing",
       "verdict": "by-design",
       "sample": {
-        "native": "Unit \"Rton\" not found."
+        "native": "Unit \"Rton\" is ambiguous: 1e+27 longton or 1e+27 shortton or Rt. A prefixed ton has no single meaning: Rt is 1e+27 metri"
       },
-      "note": "as unit.parse|ton"
+      "note": "a prefixed ton is as ambiguous as the ton: mathjs reads kton as 1000 short tons (907 184.74 kg), but a kiloton is also 1000 metric tonnes (kt, 1e6 kg) and, most often, the energy of 1000 t of TNT (4.184e12 J). Native refuses it with an AmbiguousUnitError naming kt, 1000 shortton and 1000 longton (#1877); the masses are native units (kt, Mt, shortton, longton)"
     },
     {
       "key": "unit.prefix|Rtons",
       "cls": "native-missing",
       "verdict": "by-design",
       "sample": {
-        "native": "Unit \"Rtons\" not found."
+        "native": "Unit \"Rtons\" is ambiguous: 1e+27 longton or 1e+27 shortton or Rt. A prefixed ton has no single meaning: Rt is 1e+27 metr"
       },
-      "note": "as unit.parse|ton"
-    },
-    {
-      "key": "unit.prefix|TAh",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "native": "Unit \"TAh\" not found."
-      },
-      "note": "native parses \"Ah\" as the compound \"A h\", so prefixed ampere-hours (mAh, kAh, ...) are not found; mathjs defines Ah as a unit with prefixes"
-    },
-    {
-      "key": "unit.prefix|TVAR",
-      "cls": "native-missing",
-      "verdict": "native-wrong",
-      "sample": {
-        "native": "Unexpected type of argument in function multiplyScalar (expected: number or bigint or Complex or Fraction or BigNumber o"
-      },
-      "note": "as unit.parse|VAR"
+      "note": "a prefixed ton is as ambiguous as the ton: mathjs reads kton as 1000 short tons (907 184.74 kg), but a kiloton is also 1000 metric tonnes (kt, 1e6 kg) and, most often, the energy of 1000 t of TNT (4.184e12 J). Native refuses it with an AmbiguousUnitError naming kt, 1000 shortton and 1000 longton (#1877); the masses are native units (kt, Mt, shortton, longton)"
     },
     {
       "key": "unit.prefix|Tton",
       "cls": "native-missing",
       "verdict": "by-design",
       "sample": {
-        "native": "Unit \"Tton\" not found."
+        "native": "Unit \"Tton\" is ambiguous: 1000000000000 longton or 1000000000000 shortton or Tt. A prefixed ton has no single meaning: T"
       },
-      "note": "as unit.parse|ton"
+      "note": "a prefixed ton is as ambiguous as the ton: mathjs reads kton as 1000 short tons (907 184.74 kg), but a kiloton is also 1000 metric tonnes (kt, 1e6 kg) and, most often, the energy of 1000 t of TNT (4.184e12 J). Native refuses it with an AmbiguousUnitError naming kt, 1000 shortton and 1000 longton (#1877); the masses are native units (kt, Mt, shortton, longton)"
     },
     {
       "key": "unit.prefix|Ttons",
       "cls": "native-missing",
       "verdict": "by-design",
       "sample": {
-        "native": "Unit \"Ttons\" not found."
+        "native": "Unit \"Ttons\" is ambiguous: 1000000000000 longton or 1000000000000 shortton or Tt. A prefixed ton has no single meaning: "
       },
-      "note": "as unit.parse|ton"
-    },
-    {
-      "key": "unit.prefix|YAh",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "native": "Unit \"YAh\" not found."
-      },
-      "note": "native parses \"Ah\" as the compound \"A h\", so prefixed ampere-hours (mAh, kAh, ...) are not found; mathjs defines Ah as a unit with prefixes"
-    },
-    {
-      "key": "unit.prefix|YVAR",
-      "cls": "native-missing",
-      "verdict": "native-wrong",
-      "sample": {
-        "native": "Unexpected type of argument in function multiplyScalar (expected: number or bigint or Complex or Fraction or BigNumber o"
-      },
-      "note": "as unit.parse|VAR"
+      "note": "a prefixed ton is as ambiguous as the ton: mathjs reads kton as 1000 short tons (907 184.74 kg), but a kiloton is also 1000 metric tonnes (kt, 1e6 kg) and, most often, the energy of 1000 t of TNT (4.184e12 J). Native refuses it with an AmbiguousUnitError naming kt, 1000 shortton and 1000 longton (#1877); the masses are native units (kt, Mt, shortton, longton)"
     },
     {
       "key": "unit.prefix|Yton",
       "cls": "native-missing",
       "verdict": "by-design",
       "sample": {
-        "native": "Unit \"Yton\" not found."
+        "native": "Unit \"Yton\" is ambiguous: 1e+24 longton or 1e+24 shortton or Yt. A prefixed ton has no single meaning: Yt is 1e+24 metri"
       },
-      "note": "as unit.parse|ton"
+      "note": "a prefixed ton is as ambiguous as the ton: mathjs reads kton as 1000 short tons (907 184.74 kg), but a kiloton is also 1000 metric tonnes (kt, 1e6 kg) and, most often, the energy of 1000 t of TNT (4.184e12 J). Native refuses it with an AmbiguousUnitError naming kt, 1000 shortton and 1000 longton (#1877); the masses are native units (kt, Mt, shortton, longton)"
     },
     {
       "key": "unit.prefix|Ytons",
       "cls": "native-missing",
       "verdict": "by-design",
       "sample": {
-        "native": "Unit \"Ytons\" not found."
+        "native": "Unit \"Ytons\" is ambiguous: 1e+24 longton or 1e+24 shortton or Yt. A prefixed ton has no single meaning: Yt is 1e+24 metr"
       },
-      "note": "as unit.parse|ton"
-    },
-    {
-      "key": "unit.prefix|ZAh",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "native": "Unit \"ZAh\" not found."
-      },
-      "note": "native parses \"Ah\" as the compound \"A h\", so prefixed ampere-hours (mAh, kAh, ...) are not found; mathjs defines Ah as a unit with prefixes"
-    },
-    {
-      "key": "unit.prefix|ZVAR",
-      "cls": "native-missing",
-      "verdict": "native-wrong",
-      "sample": {
-        "native": "Unexpected type of argument in function multiplyScalar (expected: number or bigint or Complex or Fraction or BigNumber o"
-      },
-      "note": "as unit.parse|VAR"
+      "note": "a prefixed ton is as ambiguous as the ton: mathjs reads kton as 1000 short tons (907 184.74 kg), but a kiloton is also 1000 metric tonnes (kt, 1e6 kg) and, most often, the energy of 1000 t of TNT (4.184e12 J). Native refuses it with an AmbiguousUnitError naming kt, 1000 shortton and 1000 longton (#1877); the masses are native units (kt, Mt, shortton, longton)"
     },
     {
       "key": "unit.prefix|Zton",
       "cls": "native-missing",
       "verdict": "by-design",
       "sample": {
-        "native": "Unit \"Zton\" not found."
+        "native": "Unit \"Zton\" is ambiguous: 1e+21 longton or 1e+21 shortton or Zt. A prefixed ton has no single meaning: Zt is 1e+21 metri"
       },
-      "note": "as unit.parse|ton"
+      "note": "a prefixed ton is as ambiguous as the ton: mathjs reads kton as 1000 short tons (907 184.74 kg), but a kiloton is also 1000 metric tonnes (kt, 1e6 kg) and, most often, the energy of 1000 t of TNT (4.184e12 J). Native refuses it with an AmbiguousUnitError naming kt, 1000 shortton and 1000 longton (#1877); the masses are native units (kt, Mt, shortton, longton)"
     },
     {
       "key": "unit.prefix|Ztons",
       "cls": "native-missing",
       "verdict": "by-design",
       "sample": {
-        "native": "Unit \"Ztons\" not found."
+        "native": "Unit \"Ztons\" is ambiguous: 1e+21 longton or 1e+21 shortton or Zt. A prefixed ton has no single meaning: Zt is 1e+21 metr"
       },
-      "note": "as unit.parse|ton"
-    },
-    {
-      "key": "unit.prefix|aAh",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "native": "Unit \"aAh\" not found."
-      },
-      "note": "native parses \"Ah\" as the compound \"A h\", so prefixed ampere-hours (mAh, kAh, ...) are not found; mathjs defines Ah as a unit with prefixes"
-    },
-    {
-      "key": "unit.prefix|aVAR",
-      "cls": "native-missing",
-      "verdict": "native-wrong",
-      "sample": {
-        "native": "Unexpected type of argument in function multiplyScalar (expected: number or bigint or Complex or Fraction or BigNumber o"
-      },
-      "note": "as unit.parse|VAR"
+      "note": "a prefixed ton is as ambiguous as the ton: mathjs reads kton as 1000 short tons (907 184.74 kg), but a kiloton is also 1000 metric tonnes (kt, 1e6 kg) and, most often, the energy of 1000 t of TNT (4.184e12 J). Native refuses it with an AmbiguousUnitError naming kt, 1000 shortton and 1000 longton (#1877); the masses are native units (kt, Mt, shortton, longton)"
     },
     {
       "key": "unit.prefix|aton",
       "cls": "native-missing",
       "verdict": "by-design",
       "sample": {
-        "native": "Unit \"aton\" not found."
+        "native": "Unit \"aton\" is ambiguous: 1e-18 longton or 1e-18 shortton or at. A prefixed ton has no single meaning: at is 1e-18 metri"
       },
-      "note": "as unit.parse|ton"
+      "note": "a prefixed ton is as ambiguous as the ton: mathjs reads kton as 1000 short tons (907 184.74 kg), but a kiloton is also 1000 metric tonnes (kt, 1e6 kg) and, most often, the energy of 1000 t of TNT (4.184e12 J). Native refuses it with an AmbiguousUnitError naming kt, 1000 shortton and 1000 longton (#1877); the masses are native units (kt, Mt, shortton, longton)"
     },
     {
       "key": "unit.prefix|atons",
       "cls": "native-missing",
       "verdict": "by-design",
       "sample": {
-        "native": "Unit \"atons\" not found."
+        "native": "Unit \"atons\" is ambiguous: 1e-18 longton or 1e-18 shortton or at. A prefixed ton has no single meaning: at is 1e-18 metr"
       },
-      "note": "as unit.parse|ton"
-    },
-    {
-      "key": "unit.prefix|cAh",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "native": "Unit \"cAh\" not found."
-      },
-      "note": "native parses \"Ah\" as the compound \"A h\", so prefixed ampere-hours (mAh, kAh, ...) are not found; mathjs defines Ah as a unit with prefixes"
-    },
-    {
-      "key": "unit.prefix|cVAR",
-      "cls": "native-missing",
-      "verdict": "native-wrong",
-      "sample": {
-        "native": "Unexpected type of argument in function multiplyScalar (expected: number or bigint or Complex or Fraction or BigNumber o"
-      },
-      "note": "as unit.parse|VAR"
+      "note": "a prefixed ton is as ambiguous as the ton: mathjs reads kton as 1000 short tons (907 184.74 kg), but a kiloton is also 1000 metric tonnes (kt, 1e6 kg) and, most often, the energy of 1000 t of TNT (4.184e12 J). Native refuses it with an AmbiguousUnitError naming kt, 1000 shortton and 1000 longton (#1877); the masses are native units (kt, Mt, shortton, longton)"
     },
     {
       "key": "unit.prefix|cton",
       "cls": "native-missing",
       "verdict": "by-design",
       "sample": {
-        "native": "Unit \"cton\" not found."
+        "native": "Unit \"cton\" is ambiguous: 0.01 longton or 0.01 shortton or ct. A prefixed ton has no single meaning: ct is 0.01 metric t"
       },
-      "note": "as unit.parse|ton"
+      "note": "a prefixed ton is as ambiguous as the ton: mathjs reads kton as 1000 short tons (907 184.74 kg), but a kiloton is also 1000 metric tonnes (kt, 1e6 kg) and, most often, the energy of 1000 t of TNT (4.184e12 J). Native refuses it with an AmbiguousUnitError naming kt, 1000 shortton and 1000 longton (#1877); the masses are native units (kt, Mt, shortton, longton)"
     },
     {
       "key": "unit.prefix|ctons",
       "cls": "native-missing",
       "verdict": "by-design",
       "sample": {
-        "native": "Unit \"ctons\" not found."
+        "native": "Unit \"ctons\" is ambiguous: 0.01 longton or 0.01 shortton or ct. A prefixed ton has no single meaning: ct is 0.01 metric "
       },
-      "note": "as unit.parse|ton"
-    },
-    {
-      "key": "unit.prefix|dAh",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "native": "Unit \"dAh\" not found."
-      },
-      "note": "native parses \"Ah\" as the compound \"A h\", so prefixed ampere-hours (mAh, kAh, ...) are not found; mathjs defines Ah as a unit with prefixes"
-    },
-    {
-      "key": "unit.prefix|dVAR",
-      "cls": "native-missing",
-      "verdict": "native-wrong",
-      "sample": {
-        "native": "Unexpected type of argument in function multiplyScalar (expected: number or bigint or Complex or Fraction or BigNumber o"
-      },
-      "note": "as unit.parse|VAR"
-    },
-    {
-      "key": "unit.prefix|daAh",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "native": "Unit \"daAh\" not found."
-      },
-      "note": "native parses \"Ah\" as the compound \"A h\", so prefixed ampere-hours (mAh, kAh, ...) are not found; mathjs defines Ah as a unit with prefixes"
-    },
-    {
-      "key": "unit.prefix|daVAR",
-      "cls": "native-missing",
-      "verdict": "native-wrong",
-      "sample": {
-        "native": "Unexpected type of argument in function multiplyScalar (expected: number or bigint or Complex or Fraction or BigNumber o"
-      },
-      "note": "as unit.parse|VAR"
+      "note": "a prefixed ton is as ambiguous as the ton: mathjs reads kton as 1000 short tons (907 184.74 kg), but a kiloton is also 1000 metric tonnes (kt, 1e6 kg) and, most often, the energy of 1000 t of TNT (4.184e12 J). Native refuses it with an AmbiguousUnitError naming kt, 1000 shortton and 1000 longton (#1877); the masses are native units (kt, Mt, shortton, longton)"
     },
     {
       "key": "unit.prefix|daton",
       "cls": "native-missing",
       "verdict": "by-design",
       "sample": {
-        "native": "Unit \"daton\" not found."
+        "native": "Unit \"daton\" is ambiguous: 10 longton or 10 shortton or dat. A prefixed ton has no single meaning: dat is 10 metric tonn"
       },
-      "note": "as unit.parse|ton"
+      "note": "a prefixed ton is as ambiguous as the ton: mathjs reads kton as 1000 short tons (907 184.74 kg), but a kiloton is also 1000 metric tonnes (kt, 1e6 kg) and, most often, the energy of 1000 t of TNT (4.184e12 J). Native refuses it with an AmbiguousUnitError naming kt, 1000 shortton and 1000 longton (#1877); the masses are native units (kt, Mt, shortton, longton)"
     },
     {
       "key": "unit.prefix|datons",
       "cls": "native-missing",
       "verdict": "by-design",
       "sample": {
-        "native": "Unit \"datons\" not found."
+        "native": "Unit \"datons\" is ambiguous: 10 longton or 10 shortton or dat. A prefixed ton has no single meaning: dat is 10 metric ton"
       },
-      "note": "as unit.parse|ton"
+      "note": "a prefixed ton is as ambiguous as the ton: mathjs reads kton as 1000 short tons (907 184.74 kg), but a kiloton is also 1000 metric tonnes (kt, 1e6 kg) and, most often, the energy of 1000 t of TNT (4.184e12 J). Native refuses it with an AmbiguousUnitError naming kt, 1000 shortton and 1000 longton (#1877); the masses are native units (kt, Mt, shortton, longton)"
     },
     {
       "key": "unit.prefix|dton",
       "cls": "native-missing",
       "verdict": "by-design",
       "sample": {
-        "native": "Unit \"dton\" not found."
+        "native": "Unit \"dton\" is ambiguous: 0.1 longton or 0.1 shortton or dt. A prefixed ton has no single meaning: dt is 0.1 metric tonn"
       },
-      "note": "as unit.parse|ton"
+      "note": "a prefixed ton is as ambiguous as the ton: mathjs reads kton as 1000 short tons (907 184.74 kg), but a kiloton is also 1000 metric tonnes (kt, 1e6 kg) and, most often, the energy of 1000 t of TNT (4.184e12 J). Native refuses it with an AmbiguousUnitError naming kt, 1000 shortton and 1000 longton (#1877); the masses are native units (kt, Mt, shortton, longton)"
     },
     {
       "key": "unit.prefix|dtons",
       "cls": "native-missing",
       "verdict": "by-design",
       "sample": {
-        "native": "Unit \"dtons\" not found."
+        "native": "Unit \"dtons\" is ambiguous: 0.1 longton or 0.1 shortton or dt. A prefixed ton has no single meaning: dt is 0.1 metric ton"
       },
-      "note": "as unit.parse|ton"
-    },
-    {
-      "key": "unit.prefix|fAh",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "native": "Unit \"fAh\" not found."
-      },
-      "note": "native parses \"Ah\" as the compound \"A h\", so prefixed ampere-hours (mAh, kAh, ...) are not found; mathjs defines Ah as a unit with prefixes"
-    },
-    {
-      "key": "unit.prefix|fVAR",
-      "cls": "native-missing",
-      "verdict": "native-wrong",
-      "sample": {
-        "native": "Unexpected type of argument in function multiplyScalar (expected: number or bigint or Complex or Fraction or BigNumber o"
-      },
-      "note": "as unit.parse|VAR"
+      "note": "a prefixed ton is as ambiguous as the ton: mathjs reads kton as 1000 short tons (907 184.74 kg), but a kiloton is also 1000 metric tonnes (kt, 1e6 kg) and, most often, the energy of 1000 t of TNT (4.184e12 J). Native refuses it with an AmbiguousUnitError naming kt, 1000 shortton and 1000 longton (#1877); the masses are native units (kt, Mt, shortton, longton)"
     },
     {
       "key": "unit.prefix|fton",
       "cls": "native-missing",
       "verdict": "by-design",
       "sample": {
-        "native": "Unit \"fton\" not found."
+        "native": "Unit \"fton\" is ambiguous: 1e-15 longton or 1e-15 shortton or ft. A prefixed ton has no single meaning: ft is 1e-15 metri"
       },
-      "note": "as unit.parse|ton"
+      "note": "a prefixed ton is as ambiguous as the ton: mathjs reads kton as 1000 short tons (907 184.74 kg), but a kiloton is also 1000 metric tonnes (kt, 1e6 kg) and, most often, the energy of 1000 t of TNT (4.184e12 J). Native refuses it with an AmbiguousUnitError naming kt, 1000 shortton and 1000 longton (#1877); the masses are native units (kt, Mt, shortton, longton)"
     },
     {
       "key": "unit.prefix|ftons",
       "cls": "native-missing",
       "verdict": "by-design",
       "sample": {
-        "native": "Unit \"ftons\" not found."
+        "native": "Unit \"ftons\" is ambiguous: 1e-15 longton or 1e-15 shortton or ft. A prefixed ton has no single meaning: ft is 1e-15 metr"
       },
-      "note": "as unit.parse|ton"
-    },
-    {
-      "key": "unit.prefix|hAh",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "native": "Unit \"hAh\" not found."
-      },
-      "note": "native parses \"Ah\" as the compound \"A h\", so prefixed ampere-hours (mAh, kAh, ...) are not found; mathjs defines Ah as a unit with prefixes"
-    },
-    {
-      "key": "unit.prefix|hVAR",
-      "cls": "native-missing",
-      "verdict": "native-wrong",
-      "sample": {
-        "native": "Unexpected type of argument in function multiplyScalar (expected: number or bigint or Complex or Fraction or BigNumber o"
-      },
-      "note": "as unit.parse|VAR"
+      "note": "a prefixed ton is as ambiguous as the ton: mathjs reads kton as 1000 short tons (907 184.74 kg), but a kiloton is also 1000 metric tonnes (kt, 1e6 kg) and, most often, the energy of 1000 t of TNT (4.184e12 J). Native refuses it with an AmbiguousUnitError naming kt, 1000 shortton and 1000 longton (#1877); the masses are native units (kt, Mt, shortton, longton)"
     },
     {
       "key": "unit.prefix|hton",
       "cls": "native-missing",
       "verdict": "by-design",
       "sample": {
-        "native": "Unit \"hton\" not found."
+        "native": "Unit \"hton\" is ambiguous: 100 longton or 100 shortton or ht. A prefixed ton has no single meaning: ht is 100 metric tonn"
       },
-      "note": "as unit.parse|ton"
+      "note": "a prefixed ton is as ambiguous as the ton: mathjs reads kton as 1000 short tons (907 184.74 kg), but a kiloton is also 1000 metric tonnes (kt, 1e6 kg) and, most often, the energy of 1000 t of TNT (4.184e12 J). Native refuses it with an AmbiguousUnitError naming kt, 1000 shortton and 1000 longton (#1877); the masses are native units (kt, Mt, shortton, longton)"
     },
     {
       "key": "unit.prefix|htons",
       "cls": "native-missing",
       "verdict": "by-design",
       "sample": {
-        "native": "Unit \"htons\" not found."
+        "native": "Unit \"htons\" is ambiguous: 100 longton or 100 shortton or ht. A prefixed ton has no single meaning: ht is 100 metric ton"
       },
-      "note": "as unit.parse|ton"
-    },
-    {
-      "key": "unit.prefix|kAh",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "native": "Unit \"kAh\" not found."
-      },
-      "note": "native parses \"Ah\" as the compound \"A h\", so prefixed ampere-hours (mAh, kAh, ...) are not found; mathjs defines Ah as a unit with prefixes"
-    },
-    {
-      "key": "unit.prefix|kVAR",
-      "cls": "native-missing",
-      "verdict": "native-wrong",
-      "sample": {
-        "native": "Unexpected type of argument in function multiplyScalar (expected: number or bigint or Complex or Fraction or BigNumber o"
-      },
-      "note": "as unit.parse|VAR"
+      "note": "a prefixed ton is as ambiguous as the ton: mathjs reads kton as 1000 short tons (907 184.74 kg), but a kiloton is also 1000 metric tonnes (kt, 1e6 kg) and, most often, the energy of 1000 t of TNT (4.184e12 J). Native refuses it with an AmbiguousUnitError naming kt, 1000 shortton and 1000 longton (#1877); the masses are native units (kt, Mt, shortton, longton)"
     },
     {
       "key": "unit.prefix|kton",
       "cls": "native-missing",
       "verdict": "by-design",
       "sample": {
-        "native": "Unit \"kton\" not found."
+        "native": "Unit \"kton\" is ambiguous: 1000 longton or 1000 shortton or kt. A prefixed ton has no single meaning: kt is 1000 metric t"
       },
-      "note": "as unit.parse|ton"
+      "note": "a prefixed ton is as ambiguous as the ton: mathjs reads kton as 1000 short tons (907 184.74 kg), but a kiloton is also 1000 metric tonnes (kt, 1e6 kg) and, most often, the energy of 1000 t of TNT (4.184e12 J). Native refuses it with an AmbiguousUnitError naming kt, 1000 shortton and 1000 longton (#1877); the masses are native units (kt, Mt, shortton, longton)"
     },
     {
       "key": "unit.prefix|ktons",
       "cls": "native-missing",
       "verdict": "by-design",
       "sample": {
-        "native": "Unit \"ktons\" not found."
+        "native": "Unit \"ktons\" is ambiguous: 1000 longton or 1000 shortton or kt. A prefixed ton has no single meaning: kt is 1000 metric "
       },
-      "note": "as unit.parse|ton"
-    },
-    {
-      "key": "unit.prefix|mAh",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "native": "Unit \"mAh\" not found."
-      },
-      "note": "native parses \"Ah\" as the compound \"A h\", so prefixed ampere-hours (mAh, kAh, ...) are not found; mathjs defines Ah as a unit with prefixes"
-    },
-    {
-      "key": "unit.prefix|mVAR",
-      "cls": "native-missing",
-      "verdict": "native-wrong",
-      "sample": {
-        "native": "Unexpected type of argument in function multiplyScalar (expected: number or bigint or Complex or Fraction or BigNumber o"
-      },
-      "note": "as unit.parse|VAR"
+      "note": "a prefixed ton is as ambiguous as the ton: mathjs reads kton as 1000 short tons (907 184.74 kg), but a kiloton is also 1000 metric tonnes (kt, 1e6 kg) and, most often, the energy of 1000 t of TNT (4.184e12 J). Native refuses it with an AmbiguousUnitError naming kt, 1000 shortton and 1000 longton (#1877); the masses are native units (kt, Mt, shortton, longton)"
     },
     {
       "key": "unit.prefix|mton",
       "cls": "native-missing",
       "verdict": "by-design",
       "sample": {
-        "native": "Unit \"mton\" not found."
+        "native": "Unit \"mton\" is ambiguous: 0.001 longton or 0.001 shortton or mt. A prefixed ton has no single meaning: mt is 0.001 metri"
       },
-      "note": "as unit.parse|ton"
+      "note": "a prefixed ton is as ambiguous as the ton: mathjs reads kton as 1000 short tons (907 184.74 kg), but a kiloton is also 1000 metric tonnes (kt, 1e6 kg) and, most often, the energy of 1000 t of TNT (4.184e12 J). Native refuses it with an AmbiguousUnitError naming kt, 1000 shortton and 1000 longton (#1877); the masses are native units (kt, Mt, shortton, longton)"
     },
     {
       "key": "unit.prefix|mtons",
       "cls": "native-missing",
       "verdict": "by-design",
       "sample": {
-        "native": "Unit \"mtons\" not found."
+        "native": "Unit \"mtons\" is ambiguous: 0.001 longton or 0.001 shortton or mt. A prefixed ton has no single meaning: mt is 0.001 metr"
       },
-      "note": "as unit.parse|ton"
-    },
-    {
-      "key": "unit.prefix|nAh",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "native": "Unit \"nAh\" not found."
-      },
-      "note": "native parses \"Ah\" as the compound \"A h\", so prefixed ampere-hours (mAh, kAh, ...) are not found; mathjs defines Ah as a unit with prefixes"
-    },
-    {
-      "key": "unit.prefix|nVAR",
-      "cls": "native-missing",
-      "verdict": "native-wrong",
-      "sample": {
-        "native": "Unexpected type of argument in function multiplyScalar (expected: number or bigint or Complex or Fraction or BigNumber o"
-      },
-      "note": "as unit.parse|VAR"
+      "note": "a prefixed ton is as ambiguous as the ton: mathjs reads kton as 1000 short tons (907 184.74 kg), but a kiloton is also 1000 metric tonnes (kt, 1e6 kg) and, most often, the energy of 1000 t of TNT (4.184e12 J). Native refuses it with an AmbiguousUnitError naming kt, 1000 shortton and 1000 longton (#1877); the masses are native units (kt, Mt, shortton, longton)"
     },
     {
       "key": "unit.prefix|nton",
       "cls": "native-missing",
       "verdict": "by-design",
       "sample": {
-        "native": "Unit \"nton\" not found."
+        "native": "Unit \"nton\" is ambiguous: 1e-9 longton or 1e-9 shortton or nt. A prefixed ton has no single meaning: nt is 1e-9 metric t"
       },
-      "note": "as unit.parse|ton"
+      "note": "a prefixed ton is as ambiguous as the ton: mathjs reads kton as 1000 short tons (907 184.74 kg), but a kiloton is also 1000 metric tonnes (kt, 1e6 kg) and, most often, the energy of 1000 t of TNT (4.184e12 J). Native refuses it with an AmbiguousUnitError naming kt, 1000 shortton and 1000 longton (#1877); the masses are native units (kt, Mt, shortton, longton)"
     },
     {
       "key": "unit.prefix|ntons",
       "cls": "native-missing",
       "verdict": "by-design",
       "sample": {
-        "native": "Unit \"ntons\" not found."
+        "native": "Unit \"ntons\" is ambiguous: 1e-9 longton or 1e-9 shortton or nt. A prefixed ton has no single meaning: nt is 1e-9 metric "
       },
-      "note": "as unit.parse|ton"
-    },
-    {
-      "key": "unit.prefix|pAh",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "native": "Unit \"pAh\" not found."
-      },
-      "note": "native parses \"Ah\" as the compound \"A h\", so prefixed ampere-hours (mAh, kAh, ...) are not found; mathjs defines Ah as a unit with prefixes"
-    },
-    {
-      "key": "unit.prefix|pVAR",
-      "cls": "native-missing",
-      "verdict": "native-wrong",
-      "sample": {
-        "native": "Unexpected type of argument in function multiplyScalar (expected: number or bigint or Complex or Fraction or BigNumber o"
-      },
-      "note": "as unit.parse|VAR"
+      "note": "a prefixed ton is as ambiguous as the ton: mathjs reads kton as 1000 short tons (907 184.74 kg), but a kiloton is also 1000 metric tonnes (kt, 1e6 kg) and, most often, the energy of 1000 t of TNT (4.184e12 J). Native refuses it with an AmbiguousUnitError naming kt, 1000 shortton and 1000 longton (#1877); the masses are native units (kt, Mt, shortton, longton)"
     },
     {
       "key": "unit.prefix|pton",
       "cls": "native-missing",
       "verdict": "by-design",
       "sample": {
-        "native": "Unit \"pton\" not found."
+        "native": "Unit \"pton\" is ambiguous: 1e-12 longton or 1e-12 shortton or pt. A prefixed ton has no single meaning: pt is 1e-12 metri"
       },
-      "note": "as unit.parse|ton"
+      "note": "a prefixed ton is as ambiguous as the ton: mathjs reads kton as 1000 short tons (907 184.74 kg), but a kiloton is also 1000 metric tonnes (kt, 1e6 kg) and, most often, the energy of 1000 t of TNT (4.184e12 J). Native refuses it with an AmbiguousUnitError naming kt, 1000 shortton and 1000 longton (#1877); the masses are native units (kt, Mt, shortton, longton)"
     },
     {
       "key": "unit.prefix|ptons",
       "cls": "native-missing",
       "verdict": "by-design",
       "sample": {
-        "native": "Unit \"ptons\" not found."
+        "native": "Unit \"ptons\" is ambiguous: 1e-12 longton or 1e-12 shortton or pt. A prefixed ton has no single meaning: pt is 1e-12 metr"
       },
-      "note": "as unit.parse|ton"
-    },
-    {
-      "key": "unit.prefix|qAh",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "native": "Unit \"qAh\" not found."
-      },
-      "note": "native parses \"Ah\" as the compound \"A h\", so prefixed ampere-hours (mAh, kAh, ...) are not found; mathjs defines Ah as a unit with prefixes"
-    },
-    {
-      "key": "unit.prefix|qVAR",
-      "cls": "native-missing",
-      "verdict": "native-wrong",
-      "sample": {
-        "native": "Unexpected type of argument in function multiplyScalar (expected: number or bigint or Complex or Fraction or BigNumber o"
-      },
-      "note": "as unit.parse|VAR"
+      "note": "a prefixed ton is as ambiguous as the ton: mathjs reads kton as 1000 short tons (907 184.74 kg), but a kiloton is also 1000 metric tonnes (kt, 1e6 kg) and, most often, the energy of 1000 t of TNT (4.184e12 J). Native refuses it with an AmbiguousUnitError naming kt, 1000 shortton and 1000 longton (#1877); the masses are native units (kt, Mt, shortton, longton)"
     },
     {
       "key": "unit.prefix|qton",
       "cls": "native-missing",
       "verdict": "by-design",
       "sample": {
-        "native": "Unit \"qton\" not found."
+        "native": "Unit \"qton\" is ambiguous: 1e-30 longton or 1e-30 shortton or qt. A prefixed ton has no single meaning: qt is 1e-30 metri"
       },
-      "note": "as unit.parse|ton"
+      "note": "a prefixed ton is as ambiguous as the ton: mathjs reads kton as 1000 short tons (907 184.74 kg), but a kiloton is also 1000 metric tonnes (kt, 1e6 kg) and, most often, the energy of 1000 t of TNT (4.184e12 J). Native refuses it with an AmbiguousUnitError naming kt, 1000 shortton and 1000 longton (#1877); the masses are native units (kt, Mt, shortton, longton)"
     },
     {
       "key": "unit.prefix|qtons",
       "cls": "native-missing",
       "verdict": "by-design",
       "sample": {
-        "native": "Unit \"qtons\" not found."
+        "native": "Unit \"qtons\" is ambiguous: 1e-30 longton or 1e-30 shortton or qt. A prefixed ton has no single meaning: qt is 1e-30 metr"
       },
-      "note": "as unit.parse|ton"
-    },
-    {
-      "key": "unit.prefix|rAh",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "native": "Unit \"rAh\" not found."
-      },
-      "note": "native parses \"Ah\" as the compound \"A h\", so prefixed ampere-hours (mAh, kAh, ...) are not found; mathjs defines Ah as a unit with prefixes"
-    },
-    {
-      "key": "unit.prefix|rVAR",
-      "cls": "native-missing",
-      "verdict": "native-wrong",
-      "sample": {
-        "native": "Unexpected type of argument in function multiplyScalar (expected: number or bigint or Complex or Fraction or BigNumber o"
-      },
-      "note": "as unit.parse|VAR"
+      "note": "a prefixed ton is as ambiguous as the ton: mathjs reads kton as 1000 short tons (907 184.74 kg), but a kiloton is also 1000 metric tonnes (kt, 1e6 kg) and, most often, the energy of 1000 t of TNT (4.184e12 J). Native refuses it with an AmbiguousUnitError naming kt, 1000 shortton and 1000 longton (#1877); the masses are native units (kt, Mt, shortton, longton)"
     },
     {
       "key": "unit.prefix|rton",
       "cls": "native-missing",
       "verdict": "by-design",
       "sample": {
-        "native": "Unit \"rton\" not found."
+        "native": "Unit \"rton\" is ambiguous: 1e-27 longton or 1e-27 shortton or rt. A prefixed ton has no single meaning: rt is 1e-27 metri"
       },
-      "note": "as unit.parse|ton"
+      "note": "a prefixed ton is as ambiguous as the ton: mathjs reads kton as 1000 short tons (907 184.74 kg), but a kiloton is also 1000 metric tonnes (kt, 1e6 kg) and, most often, the energy of 1000 t of TNT (4.184e12 J). Native refuses it with an AmbiguousUnitError naming kt, 1000 shortton and 1000 longton (#1877); the masses are native units (kt, Mt, shortton, longton)"
     },
     {
       "key": "unit.prefix|rtons",
       "cls": "native-missing",
       "verdict": "by-design",
       "sample": {
-        "native": "Unit \"rtons\" not found."
+        "native": "Unit \"rtons\" is ambiguous: 1e-27 longton or 1e-27 shortton or rt. A prefixed ton has no single meaning: rt is 1e-27 metr"
       },
-      "note": "as unit.parse|ton"
-    },
-    {
-      "key": "unit.prefix|uAh",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "native": "Unit \"uAh\" not found."
-      },
-      "note": "native parses \"Ah\" as the compound \"A h\", so prefixed ampere-hours (mAh, kAh, ...) are not found; mathjs defines Ah as a unit with prefixes"
-    },
-    {
-      "key": "unit.prefix|uVAR",
-      "cls": "native-missing",
-      "verdict": "native-wrong",
-      "sample": {
-        "native": "Unexpected type of argument in function multiplyScalar (expected: number or bigint or Complex or Fraction or BigNumber o"
-      },
-      "note": "as unit.parse|VAR"
+      "note": "a prefixed ton is as ambiguous as the ton: mathjs reads kton as 1000 short tons (907 184.74 kg), but a kiloton is also 1000 metric tonnes (kt, 1e6 kg) and, most often, the energy of 1000 t of TNT (4.184e12 J). Native refuses it with an AmbiguousUnitError naming kt, 1000 shortton and 1000 longton (#1877); the masses are native units (kt, Mt, shortton, longton)"
     },
     {
       "key": "unit.prefix|uton",
       "cls": "native-missing",
       "verdict": "by-design",
       "sample": {
-        "native": "Unit \"uton\" not found."
+        "native": "Unit \"uton\" is ambiguous: 0.000001 longton or 0.000001 shortton or ut. A prefixed ton has no single meaning: ut is 0.000"
       },
-      "note": "as unit.parse|ton"
+      "note": "a prefixed ton is as ambiguous as the ton: mathjs reads kton as 1000 short tons (907 184.74 kg), but a kiloton is also 1000 metric tonnes (kt, 1e6 kg) and, most often, the energy of 1000 t of TNT (4.184e12 J). Native refuses it with an AmbiguousUnitError naming kt, 1000 shortton and 1000 longton (#1877); the masses are native units (kt, Mt, shortton, longton)"
     },
     {
       "key": "unit.prefix|utons",
       "cls": "native-missing",
       "verdict": "by-design",
       "sample": {
-        "native": "Unit \"utons\" not found."
+        "native": "Unit \"utons\" is ambiguous: 0.000001 longton or 0.000001 shortton or ut. A prefixed ton has no single meaning: ut is 0.00"
       },
-      "note": "as unit.parse|ton"
-    },
-    {
-      "key": "unit.prefix|yAh",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "native": "Unit \"yAh\" not found."
-      },
-      "note": "native parses \"Ah\" as the compound \"A h\", so prefixed ampere-hours (mAh, kAh, ...) are not found; mathjs defines Ah as a unit with prefixes"
-    },
-    {
-      "key": "unit.prefix|yVAR",
-      "cls": "native-missing",
-      "verdict": "native-wrong",
-      "sample": {
-        "native": "Unexpected type of argument in function multiplyScalar (expected: number or bigint or Complex or Fraction or BigNumber o"
-      },
-      "note": "as unit.parse|VAR"
+      "note": "a prefixed ton is as ambiguous as the ton: mathjs reads kton as 1000 short tons (907 184.74 kg), but a kiloton is also 1000 metric tonnes (kt, 1e6 kg) and, most often, the energy of 1000 t of TNT (4.184e12 J). Native refuses it with an AmbiguousUnitError naming kt, 1000 shortton and 1000 longton (#1877); the masses are native units (kt, Mt, shortton, longton)"
     },
     {
       "key": "unit.prefix|yton",
       "cls": "native-missing",
       "verdict": "by-design",
       "sample": {
-        "native": "Unit \"yton\" not found."
+        "native": "Unit \"yton\" is ambiguous: 1e-24 longton or 1e-24 shortton or yt. A prefixed ton has no single meaning: yt is 1e-24 metri"
       },
-      "note": "as unit.parse|ton"
+      "note": "a prefixed ton is as ambiguous as the ton: mathjs reads kton as 1000 short tons (907 184.74 kg), but a kiloton is also 1000 metric tonnes (kt, 1e6 kg) and, most often, the energy of 1000 t of TNT (4.184e12 J). Native refuses it with an AmbiguousUnitError naming kt, 1000 shortton and 1000 longton (#1877); the masses are native units (kt, Mt, shortton, longton)"
     },
     {
       "key": "unit.prefix|ytons",
       "cls": "native-missing",
       "verdict": "by-design",
       "sample": {
-        "native": "Unit \"ytons\" not found."
+        "native": "Unit \"ytons\" is ambiguous: 1e-24 longton or 1e-24 shortton or yt. A prefixed ton has no single meaning: yt is 1e-24 metr"
       },
-      "note": "as unit.parse|ton"
-    },
-    {
-      "key": "unit.prefix|zAh",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "sample": {
-        "native": "Unit \"zAh\" not found."
-      },
-      "note": "native parses \"Ah\" as the compound \"A h\", so prefixed ampere-hours (mAh, kAh, ...) are not found; mathjs defines Ah as a unit with prefixes"
-    },
-    {
-      "key": "unit.prefix|zVAR",
-      "cls": "native-missing",
-      "verdict": "native-wrong",
-      "sample": {
-        "native": "Unexpected type of argument in function multiplyScalar (expected: number or bigint or Complex or Fraction or BigNumber o"
-      },
-      "note": "as unit.parse|VAR"
+      "note": "a prefixed ton is as ambiguous as the ton: mathjs reads kton as 1000 short tons (907 184.74 kg), but a kiloton is also 1000 metric tonnes (kt, 1e6 kg) and, most often, the energy of 1000 t of TNT (4.184e12 J). Native refuses it with an AmbiguousUnitError naming kt, 1000 shortton and 1000 longton (#1877); the masses are native units (kt, Mt, shortton, longton)"
     },
     {
       "key": "unit.prefix|zton",
       "cls": "native-missing",
       "verdict": "by-design",
       "sample": {
-        "native": "Unit \"zton\" not found."
+        "native": "Unit \"zton\" is ambiguous: 1e-21 longton or 1e-21 shortton or zt. A prefixed ton has no single meaning: zt is 1e-21 metri"
       },
-      "note": "as unit.parse|ton"
+      "note": "a prefixed ton is as ambiguous as the ton: mathjs reads kton as 1000 short tons (907 184.74 kg), but a kiloton is also 1000 metric tonnes (kt, 1e6 kg) and, most often, the energy of 1000 t of TNT (4.184e12 J). Native refuses it with an AmbiguousUnitError naming kt, 1000 shortton and 1000 longton (#1877); the masses are native units (kt, Mt, shortton, longton)"
     },
     {
       "key": "unit.prefix|ztons",
       "cls": "native-missing",
       "verdict": "by-design",
       "sample": {
-        "native": "Unit \"ztons\" not found."
+        "native": "Unit \"ztons\" is ambiguous: 1e-21 longton or 1e-21 shortton or zt. A prefixed ton has no single meaning: zt is 1e-21 metr"
       },
-      "note": "as unit.parse|ton"
-    },
-    {
-      "key": "unit.system.us.toBest",
-      "cls": "value-differs",
-      "verdict": "equivalent",
-      "note": "the value 6.000000000000001 ft^2 (float round trip through m^2) is printed in full natively; mathjs formats to 14 digits",
-      "sample": {
-        "mathjs": "{\"k\":\"string\",\"v\":\"6 ft^2\"}",
-        "native": "{\"k\":\"string\",\"v\":\"6.000000000000001 ft^2\"}"
-      }
+      "note": "a prefixed ton is as ambiguous as the ton: mathjs reads kton as 1000 short tons (907 184.74 kg), but a kiloton is also 1000 metric tonnes (kt, 1e6 kg) and, most often, the energy of 1000 t of TNT (4.184e12 J). Native refuses it with an AmbiguousUnitError naming kt, 1000 shortton and 1000 longton (#1877); the masses are native units (kt, Mt, shortton, longton)"
     }
   ]
 }
