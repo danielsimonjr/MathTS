@@ -13,11 +13,11 @@
     "not-run": 10,
     "ok": 1786,
     "ok->both-throw": 125,
-    "ok->kind-differs": 126,
+    "ok->kind-differs": 124,
     "ok->mathjs-throws-native-returns": 281,
     "ok->native-missing": 4,
     "ok->value-differs": 33,
-    "same-as-default": 3054,
+    "same-as-default": 3056,
     "value-differs": 16,
     "value-differs->both-throw": 8,
     "value-differs->mathjs-throws-native-returns": 2,
@@ -54,26 +54,6 @@
       "sample": {
         "mathjs": "TypeError: Too many arguments in function fraction (expected: 1, actual: 2)",
         "native": "{\"k\":\"bigint\",\"v\":\"8\"}"
-      }
-    },
-    {
-      "key": "eval|BigNumber|diag#0: diag(1:3)",
-      "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "diag(1:3) under BigNumber: native fills the off-diagonal with number 0 next to BigNumber entries (a mixed-type matrix); mathjs uses BigNumber zeros",
-      "sample": {
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":1},{\"k\":\"BigNumber\",\"v\":0},{\"k\":\"BigNumber\",\"v\":0}]},{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":0}...",
-        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":1},{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":0}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0},{\"k\":\"Bi..."
-      }
-    },
-    {
-      "key": "eval|BigNumber|diag#1: diag(1:3, 1)",
-      "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "diag(1:3) under BigNumber: native fills the off-diagonal with number 0 next to BigNumber entries (a mixed-type matrix); mathjs uses BigNumber zeros",
-      "sample": {
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":0},{\"k\":\"BigNumber\",\"v\":1},{\"k\":\"BigNumber\",\"v\":0},{\"k\":\"BigNumber\",\"v\":0}]},{\"k\":\"Array\",\"v\":...",
-        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0},{\"k\":\"BigNumber\",\"v\":1},{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":0}]},{\"k\":\"Array\",\"v\":[{\"k\":\"nu..."
       }
     },
     {
@@ -319,7 +299,7 @@
       "note": "The native random functions accept exact-valued arguments for these draws.",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function random (expected: number or Array or Matrix or bigint or string or boolean, actual: Bi...",
-        "native": "{\"k\":\"number\",\"v\":11.28818475}"
+        "native": "{\"k\":\"number\",\"v\":15.0381237}"
       }
     },
     {
@@ -329,7 +309,7 @@
       "note": "The native random functions accept exact-valued arguments for these draws.",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function randomInt (expected: number or bigint or Array or Matrix or string or boolean, actual:...",
-        "native": "{\"k\":\"number\",\"v\":11}"
+        "native": "{\"k\":\"number\",\"v\":10}"
       }
     },
     {
@@ -339,7 +319,7 @@
       "note": "The native random functions accept exact-valued arguments for these draws.",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function randomInt (expected: number or bigint or string or boolean, actual: BigNumber, index: 1)",
-        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":8},{\"k\":\"number\",\"v\":2},{\"k\":\"number\",\"v\":0}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"numbe..."
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":9},{\"k\":\"number\",\"v\":5}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0},{\"k\":\"numbe..."
       }
     },
     {
@@ -2383,7 +2363,7 @@
       "note": "The native random functions accept exact-valued arguments for these draws.",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function random (expected: number or Array or Matrix or bigint or string or boolean, actual: Fr...",
-        "native": "{\"k\":\"number\",\"v\":17.16326892}"
+        "native": "{\"k\":\"number\",\"v\":12.71053134}"
       }
     },
     {
@@ -2393,7 +2373,7 @@
       "note": "The native random functions accept exact-valued arguments for these draws.",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function randomInt (expected: number or bigint or Array or Matrix or string or boolean, actual:...",
-        "native": "{\"k\":\"number\",\"v\":15}"
+        "native": "{\"k\":\"number\",\"v\":18}"
       }
     },
     {
@@ -2403,7 +2383,7 @@
       "note": "The native random functions accept exact-valued arguments for these draws.",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function randomInt (expected: number or bigint or string or boolean, actual: Fraction, index: 1)",
-        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":5},{\"k\":\"number\",\"v\":5},{\"k\":\"number\",\"v\":3}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0},{\"k\":\"numbe..."
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":4},{\"k\":\"number\",\"v\":9}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":8},{\"k\":\"numbe..."
       }
     },
     {
@@ -4530,8 +4510,8 @@
       "verdict": "gap",
       "note": "randomInt returns a number for bigint bounds; the result should preserve bigint.",
       "sample": {
-        "mathjs": "{\"k\":\"bigint\",\"v\":\"16\"}",
-        "native": "{\"k\":\"number\",\"v\":16}"
+        "mathjs": "{\"k\":\"bigint\",\"v\":\"14\"}",
+        "native": "{\"k\":\"number\",\"v\":17}"
       }
     },
     {
