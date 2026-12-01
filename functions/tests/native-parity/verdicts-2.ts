@@ -39,6 +39,10 @@ const BIGINT_MIX = v(
   'gap',
   'number: "bigint": a non-integer number (pi, e) mixed with a bigint is converted to Fraction/BigNumber and throws "Cannot implicitly convert"; mathjs converts to number (numberFallback "number")'
 );
+const BIGINT_QUOTIENT = v(
+  'native-better',
+  'number: "bigint": the quotient of two bigint literals is the exact Fraction natively (#1872: 2/3, 7/2, 1/4), the truncated bigint in mathjs (0n, 3n, 0n); every value computed from it (a * 3, 4/2 + 3 as a Fraction, sqrt(1/2), gamma(1/2) = sqrt(pi), lgamma(1/2)) follows'
+);
 const BIGINT_PROMOTE = v(
   'needs-review',
   'number: "bigint": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback "number")'
@@ -108,6 +112,7 @@ export const EXAMPLE_VERDICTS: Readonly<Record<string, Verdict>> = {
 };
 
 export const EXAMPLE_PATTERNS: ReadonlyArray<VerdictPattern> = [
+  [/^eval\|bigint\|(divide#[0134]|inv#2|subtract#2|SQRT1_2#1|gamma#2|lgamma#1):/, BIGINT_QUOTIENT],
   [/^eval\|[^|]+\|(compile|evaluate|help|parser)#/, SANDBOX],
   [
     /^eval\|default\|solveODE#/,
@@ -329,6 +334,7 @@ export const OPTION_PATTERNS: ReadonlyArray<VerdictPattern> = [
 ];
 
 export const SYNTAX_VERDICTS: Readonly<Record<string, Verdict>> = {
+  'doc|bigint-config#2: "7 / 2"': BIGINT_QUOTIENT,
   'doc|numbers#7: "1e309"': v(
     'native-stricter',
     'pass 1: an out-of-range literal is a ParseError natively (deliberate, expression/src/parse.ts); mathjs documents Infinity'
@@ -357,6 +363,7 @@ export const CONFIG_VERDICTS: Readonly<Record<string, Verdict>> = {
     "zeta(3) = 1.2020569031595942854 (Apery's constant); native exact to 60 digits, mathjs off by 1.7e-8"
   ),
   'probe|matrix:Array|setUnion([1, 2], [2, 3])': v('equivalent', 'the same set in another order'),
+  'probe|bigint|7 / 2': BIGINT_QUOTIENT,
 };
 
 export const CONFIG_PATTERNS: ReadonlyArray<VerdictPattern> = [

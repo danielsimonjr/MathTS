@@ -14,7 +14,7 @@
  * @packageDocumentation
  */
 
-import { _lgamma } from '../wasm/special/scalars.js';
+import { lgammaScalar as _lgamma } from '../wasm/special/scalars.js';
 
 /** 64-bit float (default for decimals) */
 type f64 = number;

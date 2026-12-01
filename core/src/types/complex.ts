@@ -6,10 +6,16 @@
 import {
   type ComplexOut,
   complexAcoshParts,
+  complexAcoshOfReciprocalParts,
+  complexAcosOfReciprocalParts,
   complexAcosParts,
+  complexAsinhOfReciprocalParts,
   complexAsinhParts,
+  complexAsinOfReciprocalParts,
   complexAsinParts,
+  complexAtanhOfReciprocalParts,
   complexAtanhParts,
+  complexAtanOfReciprocalParts,
   complexAtanParts,
   complexCoshParts,
   complexCschParts,
@@ -35,8 +41,9 @@ const RECIPROCAL_SCALE = 2 ** 100;
 const RECIPROCAL_LOG = 100 * Math.LN2;
 
 /**
- * `f(1/z)` into `scratch` for a kernel `f` of the asin family (asin, acos, asinh, acosh), with
- * 1/z by `complexInverseParts`. Where |z| < 2^-1000, 1/z can overflow: then z is first scaled by 2^100
+ * `f(1/z)` for a kernel `f` of the asin family (asin, acos, asinh, acosh). For finite z it is the
+ * composite's own kernel (`ofReciprocalKernel`, which takes the distance to the branch points from
+ * z, not from a rounded 1/z; #1867); a non-finite z takes `f` at 1/z by `complexInverseParts`. Where |z| < 2^-1000, 1/z can overflow: then z is first scaled by 2^100
  * (exact), so `w' = 1/(2^100·z)` is finite and still above 2^52, where the kernel takes its
  * large-argument form `±(ln|w| + ln 2) + i·arg w`, and `100·ln 2` is added back to the log part
  * (`logPart` 0: the real part, 1: the imaginary part). `acsc(1e-320) = π/2 − 737.52…i`, not
@@ -46,6 +53,7 @@ function ofReciprocal(
   x: number,
   y: number,
   kernel: (x: number, y: number, out: ComplexOut) => void,
+  ofReciprocalKernel: (x: number, y: number, out: ComplexOut) => void,
   logPart: 0 | 1
 ): Complex {
   const ax = Math.abs(x);
@@ -56,17 +64,14 @@ function ofReciprocal(
     kernel(scratch.re, scratch.im, scratch);
     if (logPart === 0) scratch.re += scratch.re < 0 ? -RECIPROCAL_LOG : RECIPROCAL_LOG;
     else scratch.im += scratch.im < 0 ? -RECIPROCAL_LOG : RECIPROCAL_LOG;
+  } else if (m < Infinity) {
+    // Finite z: the kernel of the composite, accurate near the branch points (#1867).
+    ofReciprocalKernel(x, y, scratch);
   } else {
     complexInverseParts(x, y, scratch);
     kernel(scratch.re, scratch.im, scratch);
   }
   return new Complex(scratch.re, scratch.im);
-}
-
-/** True when 0 < max(|x|, |y|) < 2^-1000, where 1/z may overflow. */
-function isTinyNonzero(x: number, y: number): boolean {
-  const m = Math.max(Math.abs(x), Math.abs(y));
-  return m < RECIPROCAL_TINY && m > 0;
 }
 
 /** A new `Complex` from the kernel result in `scratch`. */
@@ -835,24 +840,29 @@ export class Complex implements IComplex {
     return fromScratch();
   }
 
-  /** Arc cotangent, with real arguments in the interval [0, π]. */
+  /**
+   * Arc cotangent: `atan(1/z)` (the principal value, C99 `catan` of 1/z) for every non-real z, by
+   * `complexAtanOfReciprocalParts`, which never forms the rounded 1/z and is accurate near the
+   * branch points ±i (#1867).
+   *
+   * Real arguments (`im === 0`) keep the interval [0, π], `atan2(1, re)`: `acot(−2 + 0i) =
+   * 2.6779…`, where the principal value is `atan(−1/2) = −0.4636…`. The principal convention,
+   * (−π/2, π/2], is the one of mpmath, SymPy (`acot(-2) = -acot(2)`) and Mathematica (NumPy and
+   * SciPy have no complex arc cotangent). It is not used here because compat shares this method
+   * with mathjs 15.3.0, whose complex.js 2.4.2 `acot` returns `atan2(1, re)` on the real axis, and
+   * compat's instance-method parity test (`compat/tests/named-functions-parity.test.ts`, "inverse
+   * reciprocal trigonometry on complex instances", `complex(-2, 0).acot()`) pins that value.
+   */
   acot(): Complex {
     if (this.im === 0) return new Complex(Math.atan2(1, this.re), 0);
     if (this.re === 0 && Math.abs(this.im) === 1) {
       return new Complex(0, -this.im * Infinity);
     }
-    if (isTinyNonzero(this.re, this.im)) {
-      // atan(w) = ±π/2 − 1/w + O(1/w³) for |w| > 2^52, and 1/w = z here: acot(z) = ±π/2 − z, where
-      // the real part rounds to ±π/2 (the sign of Re z; on the cut the sign of its zero).
-      const negative = this.re < 0 || Object.is(this.re, -0);
-      return new Complex(negative ? -Math.PI / 2 : Math.PI / 2, -this.im);
+    if (Number.isFinite(this.re) && Number.isFinite(this.im)) {
+      complexAtanOfReciprocalParts(this.re, this.im, scratch);
+      return fromScratch();
     }
-    const result = this.inverse().atan();
-    if (this.re === 0 && Math.abs(this.im) < 1) {
-      // On the imaginary-axis cut, the signed real zero chooses the side.
-      return new Complex(Math.atan2(this.re, -1) / 2, result.im);
-    }
-    return result;
+    return this.inverse().atan();
   }
 
   /** Arc secant: asec(z) = acos(1/z). At 0, complex.js 2.4.2 — the library of the
@@ -860,13 +870,13 @@ export class Complex implements IComplex {
    * method parity test pins. */
   asec(): Complex {
     if (this.isZero()) return new Complex(0, Infinity);
-    return ofReciprocal(this.re, this.im, complexAcosParts, 1);
+    return ofReciprocal(this.re, this.im, complexAcosParts, complexAcosOfReciprocalParts, 1);
   }
 
   /** Arc cosecant: acsc(z) = asin(1/z), finite also where 1/z overflows (see `ofReciprocal`). */
   acsc(): Complex {
     if (this.isZero()) return new Complex(Math.PI / 2, Infinity);
-    return ofReciprocal(this.re, this.im, complexAsinParts, 1);
+    return ofReciprocal(this.re, this.im, complexAsinParts, complexAsinOfReciprocalParts, 1);
   }
 
   // ============================================================
@@ -896,7 +906,7 @@ export class Complex implements IComplex {
    */
   acsch(): Complex {
     if (this.re === 0 && this.im === 0) return this.inverse().asinh();
-    return ofReciprocal(this.re, this.im, complexAsinhParts, 0);
+    return ofReciprocal(this.re, this.im, complexAsinhParts, complexAsinhOfReciprocalParts, 0);
   }
 
   /**
@@ -905,18 +915,19 @@ export class Complex implements IComplex {
    */
   asech(): Complex {
     if (this.re === 0 && this.im === 0) return this.inverse().acosh();
-    return ofReciprocal(this.re, this.im, complexAcoshParts, 0);
+    return ofReciprocal(this.re, this.im, complexAcoshParts, complexAcoshOfReciprocalParts, 0);
   }
 
   /**
-   * Inverse hyperbolic cotangent: acoth(z) = atanh(1/z). Where 1/z overflows (|z| < 2^-1000),
-   * `atanh(w) = 1/w ± iπ/2` gives `z ± iπ/2`, with the sign of `Im(1/z)` (the opposite of the sign
-   * of Im z, so `acoth(x + 0i) = x − iπ/2`).
+   * Inverse hyperbolic cotangent: acoth(z) = atanh(1/z), by `complexAtanhOfReciprocalParts`:
+   * `Re acoth z = Re atanh z` and `Im = −½·atan2(2y, x² + y² − 1)`, exact identities, so 1/z is
+   * never rounded and the poles ±1 lose no accuracy (#1867). For tiny z this is `z ± iπ/2`, with
+   * the sign of `Im(1/z)` (the opposite of the sign of Im z, so `acoth(x + 0i) = x − iπ/2`).
    */
   acoth(): Complex {
-    if (isTinyNonzero(this.re, this.im)) {
-      const imNegative = this.im < 0 || Object.is(this.im, -0);
-      return new Complex(this.re, imNegative ? Math.PI / 2 : -Math.PI / 2);
+    if ((this.re !== 0 || this.im !== 0) && Number.isFinite(this.re) && Number.isFinite(this.im)) {
+      complexAtanhOfReciprocalParts(this.re, this.im, scratch);
+      return fromScratch();
     }
     return this.inverse().atanh();
   }

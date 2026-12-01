@@ -105,6 +105,7 @@ import { arraySize, broadcastTo } from '../utils/array.js';
 
 import { computePool, ComputePool, matmulSequential } from '@danielsimonjr/mathts-parallel';
 import { withBinaryScalarGuards } from './invalid-scalar-guards.js';
+import { fractionAsNumberRow } from './exact-integers.js';
 import { atWorkPrecision } from '../utils/bignumber/work-precision.js';
 import { flooredModSnappedBigNumber } from '../utils/bignumber/floored-mod.js';
 import { nearlyEqual as bigNearlyEqual } from '../utils/bignumber/nearlyEqual.js';
@@ -1056,6 +1057,10 @@ export const subtract = mathTyped('subtract', {
   'number, number': (a: f64, b: f64): f64 => a - b,
 
   'bigint, bigint': (a: i64, b: i64): i64 => a - b,
+  // A bigint with a number gives a number, as `add` and `multiply` do (#1872; before, both
+  // converted to a Fraction here and `subtract(7n, 3)` was a Fraction).
+  'bigint, number': (a: i64, b: f64): f64 => bigintToNumber(a) - b,
+  'number, bigint': (a: f64, b: i64): f64 => a - bigintToNumber(b),
 
   'Complex, Complex': (a: Complex, b: Complex): Complex => a.subtract(b),
 
@@ -1321,7 +1326,13 @@ multiplyForNumberPath.fn = multiply;
 export const divide = mathTyped('divide', {
   'number, number': (a: f64, b: f64): f64 => a / b,
 
-  'bigint, bigint': (a: i64, b: i64): i64 => a / b,
+  // The quotient of two integers is the exact rational, a Fraction for every pair (#1872): the type
+  // does not depend on the values (as `mean` of bigints). Before, `divide(3n, 2n)` truncated to 1n,
+  // as mathjs does; integer division is `floorDivide`. Division by 0n throws as Fraction division.
+  'bigint, bigint': (a: i64, b: i64): Fraction => new Fraction(a, 1n).divide(new Fraction(b, 1n)),
+  // A bigint with a number gives a number, as `add` and `multiply` do (#1872; before, a Fraction).
+  'bigint, number': (a: i64, b: f64): f64 => bigintToNumber(a) / b,
+  'number, bigint': (a: f64, b: i64): f64 => a / bigintToNumber(b),
 
   'Complex, Complex': (a: Complex, b: Complex): Complex => a.divide(b),
 
@@ -1527,24 +1538,28 @@ function powBoxedDense(a: { toArray(): unknown }, b: f64): BridgeDenseMatrix {
 }
 
 /**
- * a^b of a bigint and a negative bigint exponent: the exact Fraction 1 / a^(-b).
- * @throws RangeError for a = 0, which has no inverse
- */
-function bigintInversePower(a: bigint, b: bigint): Fraction {
-  if (a === 0n) throw new RangeError('pow: 0 has no inverse, so 0n ** b with b < 0 is not defined');
-  return new Fraction(1n, a ** -b);
-}
-
-/**
  * Power function
  */
 export const pow = mathTyped('pow', {
   // Hot cases stay inline.
   'number, number': (a: f64, b: f64): f64 | Complex => powReal(a, b),
-  // A negative exponent gives the exact rational 1 / a^|b| (#1860; SymPy Rational). 0 has no
-  // inverse.
-  'bigint, bigint': (a: i64, b: i64): i64 | Fraction =>
-    b >= 0n ? a ** b : bigintInversePower(a, b),
+  // An integer power of an integer is an integer: two bigints give a bigint, and the type does not
+  // depend on the value of the exponent (#1872). A negative exponent leaves the integers, so it is
+  // a RangeError that names the exact rational form, pow(fraction(a), b) (before #1872 it returned
+  // that Fraction, a result type that depended on the sign of b). JavaScript's own `2n ** -1n`
+  // is a RangeError as well.
+  'bigint, bigint': (a: i64, b: i64): i64 => {
+    if (b < 0n) {
+      throw new RangeError(
+        `pow: the negative exponent ${b} of a bigint leaves the integers; use pow(fraction(${a}), ${b}) for the exact rational`
+      );
+    }
+    return a ** b;
+  },
+  // A bigint with a number gives a number, as `add` and `multiply` do (#1872; before,
+  // `pow(5n, 2)` was the Fraction 25).
+  'bigint, number': (a: i64, b: f64): f64 | Complex => powReal(bigintToNumber(a), b),
+  'number, bigint': (a: f64, b: i64): f64 | Complex => powReal(a, bigintToNumber(b)),
 
   // Rich-type policy cases DELEGATE to core's scalar `pow`, which correctly guards
   // non-integer exponents of exact types (falling back to double-precision Math.pow,
@@ -1659,6 +1674,8 @@ export const cube = mathTyped('cube', {
  * Cube root
  */
 export const cbrt = mathTyped('cbrt', {
+  // A Fraction takes the number row, as `sqrt` does (#1872; before, the Complex row).
+  ...fractionAsNumberRow(),
   number: (a: f64): f64 => Math.cbrt(a),
   // The principal cube root of core `Complex.cbrt`, the mathjs formula (`pow(1 / 3)` rounds
   // differently).
@@ -1758,6 +1775,8 @@ const NTH_ROOT_GUARD_DIGITS = 10;
  * Exponential function (e^x). The Float64Array signature is synchronous.
  */
 export const exp = mathTyped('exp', {
+  // A Fraction takes the number row (#1872; before, the Complex row).
+  ...fractionAsNumberRow(),
   number: (a: f64): f64 => Math.exp(a),
   Complex: (a: Complex): Complex => a.exp(),
   BigNumber: (a: BigNumber): BigNumber => a.exp(),
@@ -2053,6 +2072,8 @@ function logOfBase(x: unknown, base: unknown): unknown {
 }
 
 export const log = mathTyped('log', {
+  // A Fraction takes the number row (#1872; before, the Complex row).
+  ...fractionAsNumberRow(),
   ...mixedFractionLogGuards,
   number: (a: f64): f64 | Complex => logReal(a),
   Complex: (a: Complex): Complex => a.log(),
@@ -2093,6 +2114,8 @@ export const log = mathTyped('log', {
  * Base-10 logarithm
  */
 export const log10 = mathTyped('log10', {
+  // A Fraction takes the number row (#1872; before, the Complex row).
+  ...fractionAsNumberRow(),
   number: (a: f64): f64 | Complex => log10Real(a),
   Complex: (a: Complex): Complex => a.log().divide(Complex.fromNumber(Math.LN10)),
   BigNumber: (a: BigNumber): BigNumber | Complex => logBigNumberScaled(a, 'log10', Math.LN10),
@@ -2111,6 +2134,8 @@ export const log10 = mathTyped('log10', {
  * Base-2 logarithm
  */
 export const log2 = mathTyped('log2', {
+  // A Fraction takes the number row (#1872; before, the Complex row).
+  ...fractionAsNumberRow(),
   number: (a: f64): f64 | Complex => log2Real(a),
   Complex: (a: Complex): Complex => a.log().divide(Complex.fromNumber(Math.LN2)),
   BigNumber: (a: BigNumber): BigNumber | Complex => logBigNumberScaled(a, 'log2', Math.LN2),
@@ -2129,6 +2154,8 @@ export const log2 = mathTyped('log2', {
  * log(1 + x) with higher precision for small x
  */
 export const log1p = mathTyped('log1p', {
+  // A Fraction takes the number row (#1872; before, the Complex row).
+  ...fractionAsNumberRow(),
   number: (a: f64): f64 | Complex => log1pReal(a),
   Complex: (a: Complex): Complex => new Complex(a.re + 1, a.im).log(),
   BigNumber: (a: BigNumber): BigNumber | Complex => log1pBigNumberWith(a, isPredictableMode()),
@@ -2151,6 +2178,8 @@ export const log1p = mathTyped('log1p', {
  * exp(x) - 1 with higher precision for small x
  */
 export const expm1 = mathTyped('expm1', {
+  // A Fraction takes the number row (#1872; before, the Complex row).
+  ...fractionAsNumberRow(),
   Complex: (a: Complex): Complex => (factoryScope.expm1 as (value: Complex) => Complex)(a),
   number: (a: f64): f64 => Math.expm1(a),
   // The method keeps a small argument: exp(x) - 1 rounds it to 0 (#1166).
@@ -2383,6 +2412,33 @@ export const mod = mathTyped('mod', {
     { scalarFirst: modKernels, collectionFirst: modKernels },
     MOD_SCALAR_TYPES
   ),
+});
+
+/**
+ * Floored integer division: the largest integer q with q·b ≤ a for b > 0 (the smallest with
+ * q·b ≥ a for b < 0), so that `a = floorDivide(a, b) * b + mod(a, b)` with the floored `mod`
+ * (the sign of the divisor). Two bigints give the exact bigint (`divide` of two bigints is the
+ * exact Fraction since #1872), a Fraction or a BigNumber the integer of its type, two numbers a
+ * number. A zero divisor: a RangeError for bigints, Infinity/NaN for numbers (floor of a / 0).
+ *
+ * @example
+ * floorDivide(7n, 2n)   // 3n
+ * floorDivide(-7n, 2n)  // -4n
+ * floorDivide(7, -2)    // -4
+ */
+export const floorDivide = mathTyped('floorDivide', {
+  'number, number': (a: f64, b: f64): f64 => {
+    if (b === 0 || !Number.isFinite(a) || !Number.isFinite(b)) return Math.floor(a / b);
+    // a − mod(a, b) is a multiple of b; its quotient is an integer up to rounding.
+    return Math.round((a - modWithFloor(a, b, floorNumberSnapped)) / b);
+  },
+  'bigint, bigint': (a: i64, b: i64): i64 => {
+    if (b === 0n) throw new RangeError('floorDivide: division by zero');
+    const q = a / b;
+    return a % b !== 0n && a < 0n !== b < 0n ? q - 1n : q;
+  },
+  'Fraction, Fraction': (a: Fraction, b: Fraction): Fraction => a.divide(b).floor(),
+  'BigNumber, BigNumber': (a: BigNumber, b: BigNumber): BigNumber => a.div(b).floor(),
 });
 modForNumberPath.fn = mod;
 
@@ -2794,6 +2850,8 @@ export const norm = mathTyped('norm', {
  * Hyperbolic sine
  */
 export const sinh = mathTyped('sinh', {
+  // A Fraction takes the number row (#1872; before, the Complex row).
+  ...fractionAsNumberRow(),
   number: (a: f64): f64 => Math.sinh(a),
   Complex: (a: Complex): Complex => a.sinh(),
   BigNumber: (a: BigNumber): BigNumber => a.sinh(),
@@ -2808,6 +2866,8 @@ export const sinh = mathTyped('sinh', {
  * Hyperbolic cosine
  */
 export const cosh = mathTyped('cosh', {
+  // A Fraction takes the number row (#1872; before, the Complex row).
+  ...fractionAsNumberRow(),
   number: (a: f64): f64 => Math.cosh(a),
   Complex: (a: Complex): Complex => a.cosh(),
   BigNumber: (a: BigNumber): BigNumber => a.cosh(),
@@ -2821,6 +2881,8 @@ export const cosh = mathTyped('cosh', {
  * Hyperbolic tangent
  */
 export const tanh = mathTyped('tanh', {
+  // A Fraction takes the number row (#1872; before, the Complex row).
+  ...fractionAsNumberRow(),
   number: (a: f64): f64 => Math.tanh(a),
   Complex: (a: Complex): Complex => a.tanh(),
   BigNumber: (a: BigNumber): BigNumber => a.tanh(),

@@ -5386,6 +5386,9 @@
       "floor": {
         "kind": "function"
       },
+      "floorDivide": {
+        "kind": "function"
+      },
       "floydWarshall": {
         "kind": "function"
       },

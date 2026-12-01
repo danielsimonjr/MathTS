@@ -9,7 +9,9 @@ import {
 
 describe('modPow', () => {
   it('computes modular exponentiation', () => {
-    expect(modPow(2, 10, 1000)).toBe(24n);
+    // #1872: three numbers give a number (before: 24n); a bigint argument keeps the bigint.
+    expect(modPow(2, 10, 1000)).toBe(24);
+    expect(modPow(2n, 10, 1000)).toBe(24n);
     expect(modPow(3n, 200n, 50n)).toBe(3n ** 200n % 50n);
     expect(modPow(3n, 200n, 50n)).toBe(1n);
   });

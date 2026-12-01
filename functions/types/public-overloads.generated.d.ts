@@ -111,6 +111,7 @@ export interface ExpCallable {
   (a: readonly ElementwiseLeaf[]): unknown[];
   (a: DenseMatrix): DenseMatrix;
   (a: SparseMatrix): SparseMatrix;
+  (a: Fraction): number;
   readonly name: string;
   readonly signatures: Readonly<Record<string, (...args: readonly unknown[]) => unknown>>;
 }
@@ -136,6 +137,7 @@ export interface LogCallable {
   (a: DenseMatrix): DenseMatrix | (number | Complex)[][];
   (a: SparseMatrix): SparseMatrix | (number | Complex)[][];
   (a: unknown, b: unknown): unknown;
+  (a: Fraction): number | Complex;
   readonly name: string;
   readonly signatures: Readonly<Record<string, (...args: readonly unknown[]) => unknown>>;
 }
@@ -151,6 +153,7 @@ export interface Log10Callable {
   (a: readonly ElementwiseLeaf[]): unknown[];
   (a: DenseMatrix): DenseMatrix | (number | Complex)[][];
   (a: SparseMatrix): SparseMatrix | (number | Complex)[][];
+  (a: Fraction): number | Complex;
   readonly name: string;
   readonly signatures: Readonly<Record<string, (...args: readonly unknown[]) => unknown>>;
 }
@@ -256,6 +259,7 @@ export interface SinCallable {
   (a: readonly ElementwiseLeaf[]): unknown[];
   (a: DenseMatrix): DenseMatrix;
   (a: SparseMatrix): SparseMatrix;
+  (a: Fraction): number;
   readonly name: string;
   readonly signatures: Readonly<Record<string, (...args: readonly unknown[]) => unknown>>;
 }
@@ -273,6 +277,7 @@ export interface CosCallable {
   (a: readonly ElementwiseLeaf[]): unknown[];
   (a: DenseMatrix): DenseMatrix;
   (a: SparseMatrix): SparseMatrix;
+  (a: Fraction): number;
   readonly name: string;
   readonly signatures: Readonly<Record<string, (...args: readonly unknown[]) => unknown>>;
 }
@@ -290,6 +295,7 @@ export interface TanCallable {
   (a: readonly ElementwiseLeaf[]): unknown[];
   (a: DenseMatrix): DenseMatrix;
   (a: SparseMatrix): SparseMatrix;
+  (a: Fraction): number;
   readonly name: string;
   readonly signatures: Readonly<Record<string, (...args: readonly unknown[]) => unknown>>;
 }
@@ -367,6 +373,7 @@ export interface CscCallable {
   (a: readonly ElementwiseLeaf[]): unknown[];
   (a: DenseMatrix): DenseMatrix;
   (a: SparseMatrix): SparseMatrix;
+  (a: Fraction): number;
   (a: unknown): unknown;
   readonly name: string;
   readonly signatures: Readonly<Record<string, (...args: readonly unknown[]) => unknown>>;
@@ -384,6 +391,7 @@ export interface SecCallable {
   (a: readonly ElementwiseLeaf[]): unknown[];
   (a: DenseMatrix): DenseMatrix;
   (a: SparseMatrix): SparseMatrix;
+  (a: Fraction): number;
   (a: unknown): unknown;
   readonly name: string;
   readonly signatures: Readonly<Record<string, (...args: readonly unknown[]) => unknown>>;
@@ -401,6 +409,7 @@ export interface CotCallable {
   (a: readonly ElementwiseLeaf[]): unknown[];
   (a: DenseMatrix): DenseMatrix;
   (a: SparseMatrix): SparseMatrix;
+  (a: Fraction): number;
   (a: unknown): unknown;
   readonly name: string;
   readonly signatures: Readonly<Record<string, (...args: readonly unknown[]) => unknown>>;
@@ -417,6 +426,7 @@ export interface AsinCallable {
   (a: readonly ElementwiseLeaf[]): unknown[];
   (a: DenseMatrix): DenseMatrix | (number | Complex)[][];
   (a: SparseMatrix): SparseMatrix | (number | Complex)[][];
+  (a: Fraction): number | Complex;
   (a: unknown): unknown;
   readonly name: string;
   readonly signatures: Readonly<Record<string, (...args: readonly unknown[]) => unknown>>;
@@ -433,6 +443,7 @@ export interface AcosCallable {
   (a: readonly ElementwiseLeaf[]): unknown[];
   (a: DenseMatrix): DenseMatrix | (number | Complex)[][];
   (a: SparseMatrix): SparseMatrix | (number | Complex)[][];
+  (a: Fraction): number | Complex;
   (a: unknown): unknown;
   readonly name: string;
   readonly signatures: Readonly<Record<string, (...args: readonly unknown[]) => unknown>>;
@@ -449,6 +460,7 @@ export interface AtanCallable {
   (a: readonly ElementwiseLeaf[]): unknown[];
   (a: DenseMatrix): DenseMatrix;
   (a: SparseMatrix): SparseMatrix;
+  (a: Fraction): number;
   (a: unknown): unknown;
   readonly name: string;
   readonly signatures: Readonly<Record<string, (...args: readonly unknown[]) => unknown>>;
@@ -464,6 +476,7 @@ export interface AcscCallable {
   (a: readonly ElementwiseLeaf[]): unknown[];
   (a: DenseMatrix): DenseMatrix | (number | Complex)[][];
   (a: SparseMatrix): SparseMatrix | (number | Complex)[][];
+  (a: Fraction): number | Complex;
   (a: unknown): unknown;
   readonly name: string;
   readonly signatures: Readonly<Record<string, (...args: readonly unknown[]) => unknown>>;
@@ -479,6 +492,7 @@ export interface AsecCallable {
   (a: readonly ElementwiseLeaf[]): unknown[];
   (a: DenseMatrix): DenseMatrix | (number | Complex)[][];
   (a: SparseMatrix): SparseMatrix | (number | Complex)[][];
+  (a: Fraction): number | Complex;
   (a: unknown): unknown;
   readonly name: string;
   readonly signatures: Readonly<Record<string, (...args: readonly unknown[]) => unknown>>;
@@ -494,6 +508,7 @@ export interface AcotCallable {
   (a: readonly ElementwiseLeaf[]): unknown[];
   (a: DenseMatrix): DenseMatrix;
   (a: SparseMatrix): SparseMatrix;
+  (a: Fraction): number;
   (a: unknown): unknown;
   readonly name: string;
   readonly signatures: Readonly<Record<string, (...args: readonly unknown[]) => unknown>>;
@@ -510,6 +525,7 @@ export interface AsinhCallable {
   (a: readonly ElementwiseLeaf[]): unknown[];
   (a: DenseMatrix): DenseMatrix;
   (a: SparseMatrix): SparseMatrix;
+  (a: Fraction): number;
   (a: unknown): unknown;
   readonly name: string;
   readonly signatures: Readonly<Record<string, (...args: readonly unknown[]) => unknown>>;
@@ -526,6 +542,7 @@ export interface AcoshCallable {
   (a: readonly ElementwiseLeaf[]): unknown[];
   (a: DenseMatrix): DenseMatrix | (number | Complex)[][];
   (a: SparseMatrix): SparseMatrix | (number | Complex)[][];
+  (a: Fraction): number | Complex;
   (a: unknown): unknown;
   readonly name: string;
   readonly signatures: Readonly<Record<string, (...args: readonly unknown[]) => unknown>>;
@@ -542,6 +559,7 @@ export interface AtanhCallable {
   (a: readonly ElementwiseLeaf[]): unknown[];
   (a: DenseMatrix): DenseMatrix | (number | Complex)[][];
   (a: SparseMatrix): SparseMatrix | (number | Complex)[][];
+  (a: Fraction): number | Complex;
   (a: unknown): unknown;
   readonly name: string;
   readonly signatures: Readonly<Record<string, (...args: readonly unknown[]) => unknown>>;
@@ -558,6 +576,7 @@ export interface SinhCallable {
   (a: readonly ElementwiseLeaf[]): unknown[];
   (a: DenseMatrix): DenseMatrix;
   (a: SparseMatrix): SparseMatrix;
+  (a: Fraction): number;
   (a: unknown): unknown;
   readonly name: string;
   readonly signatures: Readonly<Record<string, (...args: readonly unknown[]) => unknown>>;
@@ -574,6 +593,7 @@ export interface CoshCallable {
   (a: readonly ElementwiseLeaf[]): unknown[];
   (a: DenseMatrix): DenseMatrix;
   (a: SparseMatrix): SparseMatrix;
+  (a: Fraction): number;
   (a: unknown): unknown;
   readonly name: string;
   readonly signatures: Readonly<Record<string, (...args: readonly unknown[]) => unknown>>;
@@ -590,6 +610,7 @@ export interface TanhCallable {
   (a: readonly ElementwiseLeaf[]): unknown[];
   (a: DenseMatrix): DenseMatrix;
   (a: SparseMatrix): SparseMatrix;
+  (a: Fraction): number;
   (a: unknown): unknown;
   readonly name: string;
   readonly signatures: Readonly<Record<string, (...args: readonly unknown[]) => unknown>>;

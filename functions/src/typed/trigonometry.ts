@@ -43,6 +43,7 @@ import { hypotList } from '../utils/hypot-list.js';
 import { f64Unary, f64UnaryDispatched, unaryCollection } from './f64-kernels.js';
 import type { PublicCos, PublicSin, PublicTan } from './public-type-exports.js';
 import { trigFromAngleUnit } from './trig-angle-unit.js';
+import { fractionAsNumberRow } from './exact-integers.js';
 
 // =============================================================================
 // AssemblyScript-Compatible Type Aliases
@@ -59,6 +60,8 @@ type f64 = number;
  * Sine function
  */
 export const sin = mathTyped('sin', {
+  // A Fraction takes the number row (#1872; before, the Complex row).
+  ...fractionAsNumberRow(),
   number: (a: f64): f64 => Math.sin(a),
   Complex: (a: Complex): Complex => a.sin(),
   BigNumber: (a: BigNumber): BigNumber => a.sin(),
@@ -73,6 +76,8 @@ export const sin = mathTyped('sin', {
  * Cosine function
  */
 export const cos = mathTyped('cos', {
+  // A Fraction takes the number row (#1872; before, the Complex row).
+  ...fractionAsNumberRow(),
   number: (a: f64): f64 => Math.cos(a),
   Complex: (a: Complex): Complex => a.cos(),
   BigNumber: (a: BigNumber): BigNumber => a.cos(),
@@ -87,6 +92,8 @@ export const cos = mathTyped('cos', {
  * Tangent function
  */
 export const tan = mathTyped('tan', {
+  // A Fraction takes the number row (#1872; before, the Complex row).
+  ...fractionAsNumberRow(),
   number: (a: f64): f64 => Math.tan(a),
   Complex: (a: Complex): Complex => a.tan(),
   BigNumber: (a: BigNumber): BigNumber => a.tan(),
@@ -101,6 +108,8 @@ export const tan = mathTyped('tan', {
  * Cosecant function (1/sin)
  */
 export const csc = mathTyped('csc', {
+  // A Fraction takes the number row (#1872; before, the Complex row).
+  ...fractionAsNumberRow(),
   number: (a: number): number => 1 / Math.sin(a),
   Complex: (a: Complex): Complex => a.sin().inverse(),
   BigNumber: (a: BigNumber): BigNumber => BigNumber.fromNumber(1).divide(a.sin()),
@@ -121,6 +130,8 @@ export const csc = mathTyped('csc', {
  * Secant function (1/cos)
  */
 export const sec = mathTyped('sec', {
+  // A Fraction takes the number row (#1872; before, the Complex row).
+  ...fractionAsNumberRow(),
   number: (a: number): number => 1 / Math.cos(a),
   Complex: (a: Complex): Complex => a.cos().inverse(),
   BigNumber: (a: BigNumber): BigNumber => BigNumber.fromNumber(1).divide(a.cos()),
@@ -141,6 +152,8 @@ export const sec = mathTyped('sec', {
  * Cotangent function (1/tan)
  */
 export const cot = mathTyped('cot', {
+  // A Fraction takes the number row (#1872; before, the Complex row).
+  ...fractionAsNumberRow(),
   number: (a: number): number => 1 / Math.tan(a),
   Complex: (a: Complex): Complex => a.tan().inverse(),
   BigNumber: (a: BigNumber): BigNumber => BigNumber.fromNumber(1).divide(a.tan()),
@@ -165,6 +178,8 @@ export const cot = mathTyped('cot', {
  * Arc sine (inverse sine)
  */
 export const asin = mathTyped('asin', {
+  // A Fraction takes the number row (#1872; before, the Complex row).
+  ...fractionAsNumberRow(),
   number: (a: number): number | Complex => {
     if (staysRealUnitInterval(a)) return Math.asin(a);
     // A real argument past the cut x > 1 takes the side below the axis (imaginary part -0), the
@@ -184,6 +199,8 @@ export const asin = mathTyped('asin', {
  * Arc cosine (inverse cosine)
  */
 export const acos = mathTyped('acos', {
+  // A Fraction takes the number row (#1872; before, the Complex row).
+  ...fractionAsNumberRow(),
   number: (a: number): number | Complex => {
     if (staysRealUnitInterval(a)) return Math.acos(a);
     return new Complex(a, a > 1 && a !== Infinity ? -0 : 0).acos();
@@ -199,6 +216,8 @@ export const acos = mathTyped('acos', {
  * Arc tangent (inverse tangent)
  */
 export const atan = mathTyped('atan', {
+  // A Fraction takes the number row (#1872; before, the Complex row).
+  ...fractionAsNumberRow(),
   number: (a: number): number => Math.atan(a),
   Complex: (a: Complex): Complex => a.atan(),
   BigNumber: (a: BigNumber): BigNumber => a.atan(),
@@ -220,6 +239,8 @@ export const atan2 = mathTyped('atan2', {
  * Arc cosecant
  */
 export const acsc = mathTyped('acsc', {
+  // A Fraction takes the number row (#1872; before, the Complex row).
+  ...fractionAsNumberRow(),
   number: (a: number): number | Complex => acscReal(a),
   // At 0, asin(1/0) = asin(∞ + ∞i); elsewhere `acsc` stays finite where 1/a overflows.
   Complex: (a: Complex): Complex => (a.re === 0 && a.im === 0 ? a.inverse().asin() : a.acsc()),
@@ -235,6 +256,8 @@ export const acsc = mathTyped('acsc', {
  * Arc secant
  */
 export const asec = mathTyped('asec', {
+  // A Fraction takes the number row (#1872; before, the Complex row).
+  ...fractionAsNumberRow(),
   number: (a: number): number | Complex => asecReal(a),
   Complex: (a: Complex): Complex => (a.re === 0 && a.im === 0 ? a.inverse().acos() : a.asec()),
   // BigNumber: asec(a) = acos(1/a).
@@ -249,6 +272,8 @@ export const asec = mathTyped('asec', {
  * Arc cotangent
  */
 export const acot = mathTyped('acot', {
+  // A Fraction takes the number row (#1872; before, the Complex row).
+  ...fractionAsNumberRow(),
   number: (a: number): number => Math.atan(1 / a),
   Complex: (a: Complex): Complex => a.inverse().atan(),
   // BigNumber: acot(a) = atan(1/a).
@@ -264,6 +289,8 @@ export const acot = mathTyped('acot', {
  * Inverse hyperbolic sine
  */
 export const asinh = mathTyped('asinh', {
+  // A Fraction takes the number row (#1872; before, the Complex row).
+  ...fractionAsNumberRow(),
   number: (a: number): number => Math.asinh(a),
   Complex: (a: Complex): Complex => a.asinh(),
   BigNumber: (a: BigNumber): BigNumber => a.asinh(),
@@ -276,6 +303,8 @@ export const asinh = mathTyped('asinh', {
  * Inverse hyperbolic cosine
  */
 export const acosh = mathTyped('acosh', {
+  // A Fraction takes the number row (#1872; before, the Complex row).
+  ...fractionAsNumberRow(),
   number: (a: number): number | Complex => {
     if (staysRealAcosh(a)) return Math.acosh(a);
     // acosh(x + 0i) = acosh|x| + iπ for x ≤ −1, without the overflow of `x² − 1` (Hull et al.).
@@ -292,6 +321,8 @@ export const acosh = mathTyped('acosh', {
  * Inverse hyperbolic tangent
  */
 export const atanh = mathTyped('atanh', {
+  // A Fraction takes the number row (#1872; before, the Complex row).
+  ...fractionAsNumberRow(),
   number: (a: number): number | Complex => {
     if (staysRealUnitInterval(a)) return Math.atanh(a);
     return new Complex(a, a > 1 && a !== Infinity ? -0 : 0).atanh();
