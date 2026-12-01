@@ -7,23 +7,32 @@
     "kind-differs->mathjs-throws-native-returns": 8,
     "kind-differs->native-missing": 1,
     "kind-differs->ok": 8,
-    "native-missing": 19,
+    "native-missing": 18,
     "native-missing->both-throw": 4,
     "needs-unsafe": 119,
     "not-run": 10,
-    "ok": 1786,
+    "ok": 1787,
     "ok->both-throw": 132,
-    "ok->kind-differs": 124,
+    "ok->kind-differs": 120,
     "ok->mathjs-throws-native-returns": 274,
     "ok->native-missing": 6,
     "ok->value-differs": 33,
-    "same-as-default": 3054,
+    "same-as-default": 3062,
     "value-differs": 16,
-    "value-differs->both-throw": 8,
-    "value-differs->mathjs-throws-native-returns": 2,
-    "value-differs->native-missing": 4
+    "value-differs->both-throw": 6,
+    "value-differs->mathjs-throws-native-returns": 4
   },
   "entries": [
+    {
+      "key": "eval|BigNumber|add#4: \"2.3\" + \"4\"",
+      "cls": "ok->kind-differs",
+      "verdict": "by-design",
+      "note": "Arithmetic converts numeric text directly to the configured BigNumber or Fraction (#1876).",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":6.3}",
+        "native": "{\"k\":\"BigNumber\",\"v\":6.3}"
+      }
+    },
     {
       "key": "eval|BigNumber|column#1: column(A, 1)",
       "cls": "ok->mathjs-throws-native-returns",
@@ -375,26 +384,6 @@
       }
     },
     {
-      "key": "eval|BigNumber|schur#0: schur([[1, 0], [-4, 3]])",
-      "cls": "value-differs->native-missing",
-      "verdict": "gap",
-      "note": "matrix algorithms that accept only number elements: pow(matrix, n), schur, lyap, sylvester with BigNumber or bigint entries (\"DenseMatrix nested array must contain numbers\", \"schur: only real (number) matrices\")",
-      "sample": {
-        "mathjs": "{\"k\":\"Object\",\"v\":[[\"T\",{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":3.000033871},{\"k\":\"BigNumber\",\"v\":3.999983064}]},{\"k\":\"Array\",\"v\":[{\"k...",
-        "native": "TypeError: schur: only real (number) matrices are supported"
-      }
-    },
-    {
-      "key": "eval|BigNumber|schur#2: schur(A)",
-      "cls": "value-differs->native-missing",
-      "verdict": "gap",
-      "note": "matrix algorithms that accept only number elements: pow(matrix, n), schur, lyap, sylvester with BigNumber or bigint entries (\"DenseMatrix nested array must contain numbers\", \"schur: only real (number) matrices\")",
-      "sample": {
-        "mathjs": "{\"k\":\"Object\",\"v\":[[\"T\",{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":3.000033871},{\"k\":\"BigNumber\",\"v\":3.999983064}]},{\"k\":\"Array\",\"v\":[{\"k...",
-        "native": "TypeError: schur: only real (number) matrices are supported"
-      }
-    },
-    {
       "key": "eval|BigNumber|slu#0: slu(sparse([4.5, 0, 3.2, 0; 3.1, 2.9, 0, 0.9; 0, 1.7, 3, 0; 3.5, 0.4, 0, 1]), 1, 0.001)",
       "cls": "kind-differs->mathjs-throws-native-returns",
       "sample": {
@@ -428,26 +417,6 @@
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function f (expected: number or string or bigint or boolean, actual: BigNumber, index: 0)",
         "native": "{\"k\":\"number\",\"v\":4}"
-      }
-    },
-    {
-      "key": "eval|BigNumber|unaryPlus#0: +true",
-      "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "the result type does not follow config.number: compare(...), re/im and unary plus of a boolean/string give a number where mathjs gives the configured type (BigNumber, Fraction, bigint)",
-      "sample": {
-        "mathjs": "{\"k\":\"BigNumber\",\"v\":1}",
-        "native": "{\"k\":\"number\",\"v\":1}"
-      }
-    },
-    {
-      "key": "eval|BigNumber|unaryPlus#1: +\"2\"",
-      "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "the result type does not follow config.number: compare(...), re/im and unary plus of a boolean/string give a number where mathjs gives the configured type (BigNumber, Fraction, bigint)",
-      "sample": {
-        "mathjs": "{\"k\":\"BigNumber\",\"v\":2}",
-        "native": "{\"k\":\"number\",\"v\":2}"
       }
     },
     {
@@ -682,6 +651,16 @@
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
         "native": "{\"k\":\"Complex\",\"v\":[1.443635475,0]}"
+      }
+    },
+    {
+      "key": "eval|Fraction|add#4: \"2.3\" + \"4\"",
+      "cls": "ok->kind-differs",
+      "verdict": "by-design",
+      "note": "Arithmetic converts numeric text directly to the configured BigNumber or Fraction (#1876).",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":6.3}",
+        "native": "{\"k\":\"Fraction\",\"v\":6.3}"
       }
     },
     {
@@ -2614,22 +2593,22 @@
     },
     {
       "key": "eval|Fraction|schur#0: schur([[1, 0], [-4, 3]])",
-      "cls": "value-differs->both-throw",
-      "verdict": "gap",
-      "note": "matrix algorithms that accept only number elements: pow(matrix, n), schur, lyap, sylvester with BigNumber or bigint entries (\"DenseMatrix nested array must contain numbers\", \"schur: only real (number) matrices\")",
+      "cls": "value-differs->mathjs-throws-native-returns",
+      "verdict": "native-better",
+      "note": "Native decimal Schur factors reconstruct the rational input and preserve orthogonality (#1875).",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "TypeError: schur: only real (number) matrices are supported"
+        "native": "{\"k\":\"Object\",\"v\":[[\"T\",{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":3},{\"k\":\"BigNumber\",\"v\":-4}]},{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":0..."
       }
     },
     {
       "key": "eval|Fraction|schur#2: schur(A)",
-      "cls": "value-differs->both-throw",
-      "verdict": "gap",
-      "note": "matrix algorithms that accept only number elements: pow(matrix, n), schur, lyap, sylvester with BigNumber or bigint entries (\"DenseMatrix nested array must contain numbers\", \"schur: only real (number) matrices\")",
+      "cls": "value-differs->mathjs-throws-native-returns",
+      "verdict": "native-better",
+      "note": "Native decimal Schur factors reconstruct the rational input and preserve orthogonality (#1875).",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "TypeError: schur: only real (number) matrices are supported"
+        "native": "{\"k\":\"Object\",\"v\":[[\"T\",{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":3},{\"k\":\"BigNumber\",\"v\":-4}]},{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":0..."
       }
     },
     {
@@ -3034,26 +3013,6 @@
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function f (expected: number or string or bigint or boolean, actual: Fraction, index: 0)",
         "native": "{\"k\":\"number\",\"v\":4}"
-      }
-    },
-    {
-      "key": "eval|Fraction|unaryPlus#0: +true",
-      "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "the result type does not follow config.number: compare(...), re/im and unary plus of a boolean/string give a number where mathjs gives the configured type (BigNumber, Fraction, bigint)",
-      "sample": {
-        "mathjs": "{\"k\":\"Fraction\",\"v\":1}",
-        "native": "{\"k\":\"number\",\"v\":1}"
-      }
-    },
-    {
-      "key": "eval|Fraction|unaryPlus#1: +\"2\"",
-      "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "the result type does not follow config.number: compare(...), re/im and unary plus of a boolean/string give a number where mathjs gives the configured type (BigNumber, Fraction, bigint)",
-      "sample": {
-        "mathjs": "{\"k\":\"Fraction\",\"v\":2}",
-        "native": "{\"k\":\"number\",\"v\":2}"
       }
     },
     {
@@ -4749,26 +4708,6 @@
       }
     },
     {
-      "key": "eval|bigint|schur#0: schur([[1, 0], [-4, 3]])",
-      "cls": "value-differs->native-missing",
-      "verdict": "gap",
-      "note": "matrix algorithms that accept only number elements: pow(matrix, n), schur, lyap, sylvester with BigNumber or bigint entries (\"DenseMatrix nested array must contain numbers\", \"schur: only real (number) matrices\")",
-      "sample": {
-        "mathjs": "{\"k\":\"Object\",\"v\":[[\"T\",{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":3.000033871},{\"k\":\"number\",\"v\":3.999983064}]},{\"k\":\"Array\",\"v\":[{\"k\":\"num...",
-        "native": "TypeError: schur: only real (number) matrices are supported"
-      }
-    },
-    {
-      "key": "eval|bigint|schur#2: schur(A)",
-      "cls": "value-differs->native-missing",
-      "verdict": "gap",
-      "note": "matrix algorithms that accept only number elements: pow(matrix, n), schur, lyap, sylvester with BigNumber or bigint entries (\"DenseMatrix nested array must contain numbers\", \"schur: only real (number) matrices\")",
-      "sample": {
-        "mathjs": "{\"k\":\"Object\",\"v\":[[\"T\",{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":3.000033871},{\"k\":\"number\",\"v\":3.999983064}]},{\"k\":\"Array\",\"v\":[{\"k\":\"num...",
-        "native": "TypeError: schur: only real (number) matrices are supported"
-      }
-    },
-    {
       "key": "eval|bigint|sech#0: sech(2)",
       "cls": "ok->kind-differs",
       "verdict": "by-design",
@@ -5123,26 +5062,6 @@
       }
     },
     {
-      "key": "eval|bigint|unaryPlus#0: +true",
-      "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "the result type does not follow config.number: compare(...), re/im and unary plus of a boolean/string give a number where mathjs gives the configured type (BigNumber, Fraction, bigint)",
-      "sample": {
-        "mathjs": "{\"k\":\"bigint\",\"v\":\"1\"}",
-        "native": "{\"k\":\"number\",\"v\":1}"
-      }
-    },
-    {
-      "key": "eval|bigint|unaryPlus#1: +\"2\"",
-      "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "the result type does not follow config.number: compare(...), re/im and unary plus of a boolean/string give a number where mathjs gives the configured type (BigNumber, Fraction, bigint)",
-      "sample": {
-        "mathjs": "{\"k\":\"bigint\",\"v\":\"2\"}",
-        "native": "{\"k\":\"number\",\"v\":2}"
-      }
-    },
-    {
       "key": "eval|bigint|unit#1: 3 inch",
       "cls": "ok->kind-differs",
       "verdict": "by-design",
@@ -5210,16 +5129,6 @@
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function multiplyScalar (expected: bigint or string or boolean or number or Unit or BigNumber o...",
         "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[1,0]},{\"k\":\"Complex\",\"v\":[-3,1]},{\"k\":\"Complex\",\"v\":[8,-4]}]},{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[1..."
-      }
-    },
-    {
-      "key": "eval|default|add#4: \"2.3\" + \"4\"",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "note": "add and multiply refuse string operands (their variadic fast paths check the type first); subtract, divide, pow and the others convert strings like mathjs",
-      "sample": {
-        "mathjs": "{\"k\":\"number\",\"v\":6.3}",
-        "native": "TypeError: add: unexpected type string at index 0"
       }
     },
     {
