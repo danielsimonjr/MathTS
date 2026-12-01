@@ -15,9 +15,7 @@
  */
 
 import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
-import { isSparseMatrix as isNativeSparse } from '@danielsimonjr/mathts-matrix';
-import { isSparseMatrix as isBoxedSparse } from '../utils/is.js';
-import type { BridgeSparseMatrix } from '../factories/matrix-bridge.js';
+import { sparseOperator } from './sparse-operator.js';
 import {
   collectionSize,
   vectorCoordinates,
@@ -314,36 +312,12 @@ function matrixSolver<Options extends KrylovOptions>(
       throw new RangeError(
         name + ': coefficient matrix must be square and match the right-hand side'
       );
-    if (
-      (isNativeSparse(input) || isBoxedSparse(input)) &&
-      opts?.preconditioner !== 'ilu' &&
-      opts?.preconditioner !== 'ic'
-    ) {
-      const rows: number[] = [],
-        cols: number[] = [],
-        values: number[] = [];
-      const diagonal = opts?.preconditioner === 'jacobi' ? zeros(n) : undefined;
-      const addEntry = (value: unknown, i: number, j: number) => {
-        if (typeof value !== 'number')
-          throw new TypeError(name + ': expected numeric sparse coefficients');
-        rows.push(i);
-        cols.push(j);
-        values.push(value);
-        if (diagonal && i === j) diagonal[i] = value;
-      };
-      if (isNativeSparse(input)) {
-        for (const { row, col, value } of input.entries()) addEntry(value, row, col);
-      } else {
-        (input as unknown as BridgeSparseMatrix).forEach(
-          (value, [i, j]) => addEntry(value, i, j),
-          true
-        );
-      }
-      const multiply = (x: number[]) => {
-        const y = zeros(n);
-        for (let k = 0; k < values.length; k++) y[rows[k]] += values[k] * x[cols[k]];
-        return y;
-      };
+    const sparse =
+      opts?.preconditioner === 'ilu' || opts?.preconditioner === 'ic'
+        ? undefined
+        : sparseOperator(name, input, n, opts?.preconditioner === 'jacobi');
+    if (sparse) {
+      const { multiply, diagonal } = sparse;
       if (!diagonal) return solve(multiply, b, opts);
       const preconditioner = jacobiFromDiagonal(diagonal);
       return solve(multiply, b, { ...opts, preconditioner } as Options);

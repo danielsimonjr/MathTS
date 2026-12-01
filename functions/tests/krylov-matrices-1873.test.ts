@@ -50,3 +50,39 @@ it('solves a sparse system beyond the dense solver size limit', () => {
   expect(result.iterations).toBe(1);
   expect(result.x).toEqual(rhs);
 });
+it('extracts the largest eigenpair directly from sparse coefficients', () => {
+  const a = m.sparse([
+    [2, 1],
+    [1, 2],
+  ]);
+  const copy = vi.spyOn(a, 'toArray').mockImplementation(() => {
+    throw new Error('unexpected dense copy');
+  });
+  expect(m.eigsh(a).eigenvalues[0]).toBeCloseTo(3, 10);
+  expect(m.evaluate('eigsh(a,1)', { a })).toEqual(m.eigsh(a, 1));
+  expect(copy).not.toHaveBeenCalled();
+  copy.mockRestore();
+});
+it('solves constrained least squares using matrix right-hand sides and bounds', () => {
+  const a = m.sparse([
+      [1, 0],
+      [0, 1],
+    ]),
+    b = m.matrix([[-2, 3]]),
+    lower = m.sparse([[0], [0]]),
+    upper = m.matrix([[2, 2]]);
+  const expected = m.nnls(
+    [
+      [1, 0],
+      [0, 1],
+    ],
+    [-2, 3]
+  );
+  expect(expected.x).toEqual([0, 3]);
+  expect(m.nnls(a, b)).toEqual(expected);
+  expect(m.evaluate('nnls(a,b)', { a, b })).toEqual(expected);
+  expect(m.lsqBounded(a, b, lower, upper).x).toEqual([0, 2]);
+  expect(m.evaluate('lsqBounded(a,b,lo,hi)', { a, b, lo: lower, hi: upper })).toEqual(
+    m.lsqBounded(a, b, lower, upper)
+  );
+});
