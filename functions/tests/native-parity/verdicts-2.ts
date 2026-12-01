@@ -281,7 +281,7 @@ export const EXAMPLE_PATTERNS: ReadonlyArray<VerdictPattern> = [
     /^ok->kind-differs$/,
   ],
   [
-    /^eval\|bigint\|(mad#0|mad#1|median#0|median#1|quantileSeq#2):/,
+    /^eval\|bigint\|(mad#0|mad#1|median#0|median#1):/,
     v(
       'gap',
       'Order statistics should preserve bigint selections and exact rational interpolation. (#1875)'
@@ -302,10 +302,6 @@ export const CLASS_VERDICTS: Readonly<Record<string, Verdict>> = {
   'BigNumber.prototype.valueOf()': v(
     'by-design',
     'core decimal (#1824): valueOf is the number; decimal.js returns the string'
-  ),
-  'DenseMatrix.prototype.rows()': v(
-    'gap',
-    'mathjs rows() returns the rows as matrices; native rows() is the row count (row(M, i) gives one row)'
   ),
   'DenseMatrix.prototype.toJSON()': v('equivalent', 'native omits an undefined datatype field'),
   'SparseMatrix.prototype.toJSON()': v('equivalent', 'native omits an undefined datatype field'),
