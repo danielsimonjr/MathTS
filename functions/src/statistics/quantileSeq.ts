@@ -1,3 +1,4 @@
+import { Fraction, isFraction } from '@danielsimonjr/mathts-core';
 import { partitionSelectInPlace } from '../matrix/partitionSelect.js';
 import { isNumber, isBigNumber } from '../utils/is.js';
 import { flatten } from '../utils/array.js';
@@ -55,6 +56,16 @@ interface QuantileSeqDependencies {
 
 /** A probability: a number or a BigNumber. */
 type Prob = number | BigNumberType;
+
+// Quantile locations for bigint observations are exact fractions, including i/(N+1).
+const rationalArithmetic: QuantileArith<Fraction> = {
+  ratio: (num, den = 1) => new Fraction(num, den),
+  add: (a, b) => a.add(b),
+  sub: (a, b) => a.sub(b),
+  mul: (a, b) => a.mul(b),
+  floor: (x) => Number(x.floor().numerator),
+  cmp: (a, b) => a.compare(b),
+};
 
 /** The parsed options of one call, passed through `mapSlices` for the dimension forms. */
 type Options = ParsedQuantileOptions;
@@ -190,62 +201,66 @@ export const createQuantileSeq = /* #__PURE__ */ factory(
      * @return {Number, BigNumber, Unit, Array}   Quantile(s)
      */
     return typed(name, {
-      'Array | Matrix, number | BigNumber': (data: unknown[] | MatrixType, p: Prob): unknown =>
-        _quantileSeqProbNumber(data, p, parseQuantileThirdArg()),
-      'Float64Array | Float32Array, number | BigNumber': (data: FloatTyped, p: Prob): unknown =>
-        _quantileSeqProbNumber(data, p, parseQuantileThirdArg()),
-      'Array | Matrix, number | BigNumber, number': (
+      'Array | Matrix, number | BigNumber | bigint': (
         data: unknown[] | MatrixType,
-        prob: Prob,
+        p: Prob | bigint
+      ): unknown => _quantileSeqProbNumber(data, p, parseQuantileThirdArg()),
+      'Float64Array | Float32Array, number | BigNumber | bigint': (
+        data: FloatTyped,
+        p: Prob | bigint
+      ): unknown => _quantileSeqProbNumber(data, p, parseQuantileThirdArg()),
+      'Array | Matrix, number | BigNumber | bigint, number': (
+        data: unknown[] | MatrixType,
+        prob: Prob | bigint,
         dim: number
       ): unknown =>
         _quantileSeqDim(data, prob, parseQuantileThirdArg(), dim, _quantileSeqProbNumber),
       // Third arg as a string selects the interpolation mode (linear default).
-      'Array | Matrix, number | BigNumber, string': (
+      'Array | Matrix, number | BigNumber | bigint, string': (
         data: unknown[] | MatrixType,
-        prob: Prob,
+        prob: Prob | bigint,
         mode: string
       ): unknown => _quantileSeqProbNumber(data, prob, parseQuantileThirdArg(mode)),
-      'Array | Matrix, number | BigNumber, Object': (
+      'Array | Matrix, number | BigNumber | bigint, Object': (
         data: unknown[] | MatrixType,
-        prob: Prob,
+        prob: Prob | bigint,
         options: QuantileSeqOptions
       ): unknown => _quantileSeqProbNumber(data, prob, parseQuantileThirdArg(options)),
-      'Array | Matrix, number | BigNumber, boolean': (
+      'Array | Matrix, number | BigNumber | bigint, boolean': (
         data: unknown[] | MatrixType,
-        prob: Prob,
+        prob: Prob | bigint,
         sorted: boolean
       ): unknown => _quantileSeqProbNumber(data, prob, parseQuantileThirdArg(sorted)),
-      'Array | Matrix, number | BigNumber, string, number': (
+      'Array | Matrix, number | BigNumber | bigint, string, number': (
         data: unknown[] | MatrixType,
-        prob: Prob,
+        prob: Prob | bigint,
         mode: string,
         dim: number
       ): unknown =>
         _quantileSeqDim(data, prob, parseQuantileThirdArg(mode), dim, _quantileSeqProbNumber),
-      'Array | Matrix, number | BigNumber, Object, number': (
+      'Array | Matrix, number | BigNumber | bigint, Object, number': (
         data: unknown[] | MatrixType,
-        prob: Prob,
+        prob: Prob | bigint,
         options: QuantileSeqOptions,
         dim: number
       ): unknown =>
         _quantileSeqDim(data, prob, parseQuantileThirdArg(options), dim, _quantileSeqProbNumber),
-      'Array | Matrix, number | BigNumber, boolean, number': (
+      'Array | Matrix, number | BigNumber | bigint, boolean, number': (
         data: unknown[] | MatrixType,
-        prob: Prob,
+        prob: Prob | bigint,
         sorted: boolean,
         dim: number
       ): unknown =>
         _quantileSeqDim(data, prob, parseQuantileThirdArg(sorted), dim, _quantileSeqProbNumber),
-      'Array | Matrix, number | BigNumber, boolean, string': (
+      'Array | Matrix, number | BigNumber | bigint, boolean, string': (
         data: unknown[] | MatrixType,
-        prob: Prob,
+        prob: Prob | bigint,
         sorted: boolean,
         mode: string
       ): unknown => _quantileSeqProbNumber(data, prob, parseQuantileThirdArg(sorted, mode)),
-      'Array | Matrix, number | BigNumber, boolean, string, number': (
+      'Array | Matrix, number | BigNumber | bigint, boolean, string, number': (
         data: unknown[] | MatrixType,
-        prob: Prob,
+        prob: Prob | bigint,
         sorted: boolean,
         mode: string,
         dim: number
@@ -344,9 +359,16 @@ export const createQuantileSeq = /* #__PURE__ */ factory(
 
     function _quantileSeqProbNumber(
       data: unknown[] | MatrixType | FloatTyped,
-      probOrN: Prob,
+      input: Prob | bigint,
       options: Options
     ): unknown {
+      // The supported count fits exactly in a number. Keep an explicitly decimal
+      // count or probability as a BigNumber so it can request a decimal result.
+      if (typeof input === 'bigint' && input > 4294967295n)
+        throw new RangeError(
+          'N must be less than or equal to 2^32-1, as that is the maximum length of an Array'
+        );
+      const probOrN = typeof input === 'bigint' ? Number(input) : input;
       const source = isFloatTyped(data) ? data : ((data as MatrixType).valueOf() as unknown[]);
       if (smaller(probOrN, 0)) {
         throw new Error('N/prob must be non-negative');
@@ -377,7 +399,7 @@ export const createQuantileSeq = /* #__PURE__ */ factory(
       for (let i = 0; smaller(i, probOrN); i++) {
         probs.push(divide(i + 1, nPlusOne));
       }
-      const result = _quantileSeq(source, probs, options);
+      const result = _quantileSeq(source, probs, options, true);
       return isNumber(probOrN) ? result : bignumber!(result);
     }
 
@@ -481,7 +503,8 @@ export const createQuantileSeq = /* #__PURE__ */ factory(
     function _quantileSeq(
       source: unknown[] | FloatTyped,
       probs: Prob[],
-      options: Options
+      options: Options,
+      evenlySpaced = false
     ): unknown[] {
       const { sorted, mode, skipNaN } = options;
       // A flat array of numbers (the common case) is read as it is, with no flatten. A nested
@@ -530,9 +553,17 @@ export const createQuantileSeq = /* #__PURE__ */ factory(
       }
       // An exact order, so the result does not depend on the input order (#1292).
       const order = exactOrder(compare);
-      return probs.map((p) => {
+      const bigintData = typeof flat[0] === 'bigint' && flat.every((x) => typeof x === 'bigint');
+      return probs.map((p, i) => {
         if (isNaNProb(p)) return p;
-        const plan = planFor(mode, flat.length, p);
+        const plan = bigintData
+          ? quantilePlan(
+              mode,
+              flat.length,
+              evenlySpaced ? new Fraction(i + 1, probs.length + 1) : new Fraction(String(p)),
+              rationalArithmetic
+            )
+          : planFor(mode, flat.length, p);
         const { leftIdx, rightIdx } = plan;
         let left: unknown;
         let right: unknown;
@@ -552,7 +583,13 @@ export const createQuantileSeq = /* #__PURE__ */ factory(
             }
           }
         }
-        return leftIdx === rightIdx ? left : blend(left, right, plan.gamma);
+        if (leftIdx === rightIdx) return left;
+        if (isFraction(plan.gamma) && typeof left === 'bigint' && typeof right === 'bigint') {
+          const { numerator, denominator } = plan.gamma;
+          const result = new Fraction(left * denominator + (right - left) * numerator, denominator);
+          return result.denominator === 1n ? result.numerator : result;
+        }
+        return blend(left, right, plan.gamma as Prob);
       });
     }
   }
