@@ -37,6 +37,7 @@ function usable(args, includeOptions, tableStorage) {
       (x) =>
         numericArray(x) ||
         Number.isFinite(x) ||
+        typeof x === 'function' ||
         typeof x === 'boolean' ||
         typeof x === 'string' ||
         (includeOptions && scalarOptions(x))
@@ -104,8 +105,13 @@ async function classify(name, expected, invoke, storage) {
   }
 }
 
-async function check({ name, args, tableStorage }) {
-  const expected = await math[name](...structuredClone(args));
+async function check({ name, fixtureIndex, tableStorage }) {
+  const args = CALLS[name][fixtureIndex];
+  // Each worker loads its own fixtures. Clone mutable arguments for each call and
+  // retain callable arguments, which cannot cross a worker's structured-clone boundary.
+  const freshArgs = () =>
+    args.map((arg) => (typeof arg === 'function' ? arg : structuredClone(arg)));
+  const expected = await math[name](...freshArgs());
   if (
     expected == null ||
     typeof expected === 'function' ||
@@ -113,7 +119,7 @@ async function check({ name, args, tableStorage }) {
   )
     return ['invalid reference'];
   const boxed = () =>
-    structuredClone(args).map((x) => {
+    freshArgs().map((x) => {
       if (tableStorage && numericTable(x)) {
         if (tableStorage === 'boxed-sparse') return math.sparse(x);
         const dense = DenseMatrix.fromArray(x);
@@ -198,8 +204,10 @@ async function run(includeTyped, includeOptions, timeoutMs, verify, tableStorage
     for (const [name, fn] of Object.entries(math).sort(([a], [b]) => a.localeCompare(b))) {
       if (typeof fn !== 'function' || (!includeTyped && fn.signatures) || /^[A-Z]/.test(name))
         continue;
-      const args = CALLS[name]?.find((args) => usable(args, includeOptions, tableStorage));
-      if (!args) continue;
+      const fixtureIndex = CALLS[name]?.findIndex((args) =>
+        usable(args, includeOptions, tableStorage)
+      );
+      if (fixtureIndex === undefined || fixtureIndex < 0) continue;
       const result = await new Promise((resolve) => {
         const receive = (value) => {
           if (value === 'direct' || value === 'expression') {
@@ -215,7 +223,7 @@ async function run(includeTyped, includeOptions, timeoutMs, verify, tableStorage
           resolve(null);
         }, timeoutMs);
         worker.on('message', receive);
-        worker.postMessage({ name, args, tableStorage });
+        worker.postMessage({ name, fixtureIndex, tableStorage });
       });
       console.log([name, ...(result ?? ['timeout'])].join('\t'));
       if (verify && !matchesContract(name, result)) process.exitCode = 1;
