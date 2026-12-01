@@ -1,0 +1,1 @@
+- Preserve row and column matrix operands in expression calls to native scalar geometry and order-statistic functions. (#1873)
