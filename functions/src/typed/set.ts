@@ -451,3 +451,54 @@ export const typedSet = {
   setSize,
   setCartesian,
 };
+
+// =============================================================================
+// Multiset comparisons (complement `setIsSubset`/`setMultiplicity`)
+// =============================================================================
+
+type SetCollection = readonly unknown[] | { toArray(): unknown };
+
+function multisetPredicate(name: string, predicate: (a: unknown[], b: unknown[]) => boolean) {
+  return mathTyped(name, {
+    'Array | Matrix, Array | Matrix': (a: SetCollection, b: SetCollection) =>
+      predicate(toFlatArray(a), toFlatArray(b)),
+  }) as (a: SetCollection, b: SetCollection) => boolean;
+}
+
+/**
+ * True when every element of `b` (with multiplicity) appears in `a` — i.e.
+ * `a` is a (multiset) superset of `b`. Complement of `setIsSubset`.
+ *
+ * @example
+ * setIsSuperset([1, 2, 3], [1, 2])  // true
+ * setIsSuperset([1, 2], [1, 2, 3])  // false
+ */
+export const setIsSuperset = /* @__PURE__ */ multisetPredicate(
+  'setIsSuperset',
+  (a, b) => setIsSubset(b, a) as boolean
+);
+
+/**
+ * True when `a` and `b` are equal as multisets (same elements, same
+ * multiplicities, order-independent).
+ *
+ * @example
+ * setEqual([1, 2, 2], [2, 1, 2])  // true
+ * setEqual([1, 2], [1, 2, 2])     // false
+ */
+export const setEqual = /* @__PURE__ */ multisetPredicate(
+  'setEqual',
+  (a, b) => a.length === b.length && (setIsSubset(a, b) as boolean)
+);
+
+/**
+ * True when `a` and `b` share no elements (multiset intersection is empty).
+ *
+ * @example
+ * setDisjoint([1, 2], [3, 4])  // true
+ * setDisjoint([1, 2], [2, 3])  // false
+ */
+export const setDisjoint = /* @__PURE__ */ multisetPredicate(
+  'setDisjoint',
+  (a, b) => !a.some((left) => b.some((right) => naturalCompare(left, right) === 0))
+);
