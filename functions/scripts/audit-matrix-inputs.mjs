@@ -211,33 +211,33 @@ async function run(includeTyped, includeOptions, timeoutMs, verify, tableStorage
     for (const [name, fn] of Object.entries(math).sort(([a], [b]) => a.localeCompare(b))) {
       if (typeof fn !== 'function' || (!includeTyped && fn.signatures) || /^[A-Z]/.test(name))
         continue;
-      const fixtureIndex = CALLS[name]?.findIndex((args) =>
-        usable(args, includeOptions, tableStorage)
-      );
-      if (fixtureIndex === undefined || fixtureIndex < 0) continue;
-      const result = await new Promise((resolve) => {
-        const receive = (value) => {
-          if (value === 'direct' || value === 'expression') {
-            timer.refresh();
-            return;
-          }
-          clearTimeout(timer);
-          worker.off('message', receive);
-          resolve(value);
-        };
-        const timer = setTimeout(() => {
-          worker.off('message', receive);
-          resolve(null);
-        }, timeoutMs);
-        worker.on('message', receive);
-        worker.postMessage({ name, fixtureIndex, tableStorage });
-      });
-      console.log([name, ...(result ?? ['timeout'])].join('\t'));
-      if (verify && !matchesContract(name, result)) process.exitCode = 1;
-      verified.add(name);
-      if (result === null) {
-        await worker.terminate();
-        worker = await startWorker();
+      for (const [fixtureIndex, args] of (CALLS[name] ?? []).entries()) {
+        if (!usable(args, includeOptions, tableStorage)) continue;
+        const result = await new Promise((resolve) => {
+          const receive = (value) => {
+            if (value === 'direct' || value === 'expression') {
+              timer.refresh();
+              return;
+            }
+            clearTimeout(timer);
+            worker.off('message', receive);
+            resolve(value);
+          };
+          const timer = setTimeout(() => {
+            worker.off('message', receive);
+            resolve(null);
+          }, timeoutMs);
+          worker.on('message', receive);
+          worker.postMessage({ name, fixtureIndex, tableStorage });
+        });
+        const label = fixtureIndex === 0 ? name : name + '[' + fixtureIndex + ']';
+        console.log([label, ...(result ?? ['timeout'])].join('\t'));
+        if (verify && !matchesContract(name, result)) process.exitCode = 1;
+        verified.add(name);
+        if (result === null) {
+          await worker.terminate();
+          worker = await startWorker();
+        }
       }
     }
     if (verify) {
