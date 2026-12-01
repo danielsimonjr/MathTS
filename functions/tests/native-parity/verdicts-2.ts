@@ -39,10 +39,6 @@ const BIGINT_QUOTIENT = v(
   'native-better',
   'number: "bigint": the quotient of two bigint literals is the exact Fraction natively (#1872: 2/3, 7/2, 1/4), the truncated bigint in mathjs (0n, 3n, 0n); every value computed from it (a * 3, 4/2 + 3 as a Fraction, sqrt(1/2), gamma(1/2) = sqrt(pi), lgamma(1/2)) follows'
 );
-const NONNUMBER_MATRIX = v(
-  'gap',
-  'matrix algorithms that accept only number elements: pow(matrix, n), schur, lyap, sylvester with BigNumber or bigint entries ("DenseMatrix nested array must contain numbers", "schur: only real (number) matrices")'
-);
 const CONFIG_TYPE = v(
   'gap',
   'the result type does not follow config.number: compare(...) and unary plus of a boolean/string give a number where mathjs gives the configured type (BigNumber, Fraction, bigint)'
@@ -155,6 +151,24 @@ export const EXAMPLE_PATTERNS: ReadonlyArray<VerdictPattern> = [
     /->kind-differs$/,
   ],
   [
+    /^eval\|Fraction\|pow#[34]:/,
+    v('native-better', 'Square and inverse powers preserve exact Fraction entries (#1875).'),
+    /->mathjs-throws-native-returns$/,
+  ],
+  [
+    /^eval\|bigint\|pow#3:/,
+    v('by-design', 'Products of integer matrices keep bigint entries (#1875).'),
+    /->kind-differs$/,
+  ],
+  [
+    /^eval\|bigint\|pow#4:/,
+    v(
+      'native-better',
+      'The exact inverse contains fifths; integer division loses every entry (#1875).'
+    ),
+    /->value-differs$/,
+  ],
+  [
     /^eval\|Fraction\|(lyap#[03]|sylvester#[02]):/,
     v('native-better', 'Solve the matrix equation in exact rational arithmetic (#1875).'),
     /->mathjs-throws-native-returns$/,
@@ -175,7 +189,6 @@ export const EXAMPLE_PATTERNS: ReadonlyArray<VerdictPattern> = [
     ),
     /->mathjs-throws-native-returns$/,
   ],
-  [/^eval\|[^|]+\|pow#[34]/, NONNUMBER_MATRIX],
   [
     /^eval\|bigint\|setMultiplicity#/,
     v(

@@ -11,12 +11,11 @@
     "needs-unsafe": 119,
     "not-run": 10,
     "ok": 1787,
-    "ok->both-throw": 125,
-    "ok->kind-differs": 119,
-    "ok->mathjs-throws-native-returns": 281,
-    "ok->native-missing": 4,
-    "ok->value-differs": 33,
-    "same-as-default": 3066,
+    "ok->both-throw": 123,
+    "ok->kind-differs": 120,
+    "ok->mathjs-throws-native-returns": 283,
+    "ok->value-differs": 34,
+    "same-as-default": 3068,
     "value-differs": 16,
     "value-differs->both-throw": 6,
     "value-differs->mathjs-throws-native-returns": 4
@@ -270,26 +269,6 @@
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function pickRandom (expected: number or bigint or string or boolean, actual: BigNumber, index: 2)",
         "native": "TypeError: weights must be an array of non-negative numbers"
-      }
-    },
-    {
-      "key": "eval|BigNumber|pow#3: pow([[1, 2], [4, 3]], 2)",
-      "cls": "ok->native-missing",
-      "verdict": "gap",
-      "note": "matrix algorithms that accept only number elements: pow(matrix, n), schur, lyap, sylvester with BigNumber or bigint entries (\"DenseMatrix nested array must contain numbers\", \"schur: only real (number) matrices\")",
-      "sample": {
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":9},{\"k\":\"BigNumber\",\"v\":8}]},{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":16},{\"k\":\"BigNumber\",\"v\":1...",
-        "native": "TypeError: DenseMatrix nested array must contain numbers; row 0 column 0 is BigNumber"
-      }
-    },
-    {
-      "key": "eval|BigNumber|pow#4: pow([[1, 2], [4, 3]], -1)",
-      "cls": "ok->native-missing",
-      "verdict": "gap",
-      "note": "matrix algorithms that accept only number elements: pow(matrix, n), schur, lyap, sylvester with BigNumber or bigint entries (\"DenseMatrix nested array must contain numbers\", \"schur: only real (number) matrices\")",
-      "sample": {
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":-0.6},{\"k\":\"BigNumber\",\"v\":0.4}]},{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":0.8},{\"k\":\"BigNumber\"...",
-        "native": "TypeError: DenseMatrix nested array must contain numbers; row 0 column 0 is BigNumber"
       }
     },
     {
@@ -2236,22 +2215,22 @@
     },
     {
       "key": "eval|Fraction|pow#3: pow([[1, 2], [4, 3]], 2)",
-      "cls": "ok->both-throw",
-      "verdict": "gap",
-      "note": "matrix algorithms that accept only number elements: pow(matrix, n), schur, lyap, sylvester with BigNumber or bigint entries (\"DenseMatrix nested array must contain numbers\", \"schur: only real (number) matrices\")",
+      "cls": "ok->mathjs-throws-native-returns",
+      "verdict": "native-better",
+      "note": "Square and inverse powers preserve exact Fraction entries (#1875).",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "TypeError: DenseMatrix nested array must contain numbers; row 0 column 0 is Fraction"
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Fraction\",\"v\":9},{\"k\":\"Fraction\",\"v\":8}]},{\"k\":\"Array\",\"v\":[{\"k\":\"Fraction\",\"v\":16},{\"k\":\"Fraction\",\"v\":17}]}]}"
       }
     },
     {
       "key": "eval|Fraction|pow#4: pow([[1, 2], [4, 3]], -1)",
-      "cls": "ok->both-throw",
-      "verdict": "gap",
-      "note": "matrix algorithms that accept only number elements: pow(matrix, n), schur, lyap, sylvester with BigNumber or bigint entries (\"DenseMatrix nested array must contain numbers\", \"schur: only real (number) matrices\")",
+      "cls": "ok->mathjs-throws-native-returns",
+      "verdict": "native-better",
+      "note": "Square and inverse powers preserve exact Fraction entries (#1875).",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "TypeError: DenseMatrix nested array must contain numbers; row 0 column 0 is Fraction"
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Fraction\",\"v\":-0.6},{\"k\":\"Fraction\",\"v\":0.4}]},{\"k\":\"Array\",\"v\":[{\"k\":\"Fraction\",\"v\":0.8},{\"k\":\"Fraction\",\"v\"..."
       }
     },
     {
@@ -4396,22 +4375,22 @@
     },
     {
       "key": "eval|bigint|pow#3: pow([[1, 2], [4, 3]], 2)",
-      "cls": "ok->native-missing",
-      "verdict": "gap",
-      "note": "matrix algorithms that accept only number elements: pow(matrix, n), schur, lyap, sylvester with BigNumber or bigint entries (\"DenseMatrix nested array must contain numbers\", \"schur: only real (number) matrices\")",
+      "cls": "ok->kind-differs",
+      "verdict": "by-design",
+      "note": "Products of integer matrices keep bigint entries (#1875).",
       "sample": {
         "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":9},{\"k\":\"number\",\"v\":8}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":16},{\"k\":\"number\",\"v\":17}]}]}",
-        "native": "TypeError: DenseMatrix nested array must contain numbers; row 0 column 0 is bigint"
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"bigint\",\"v\":\"9\"},{\"k\":\"bigint\",\"v\":\"8\"}]},{\"k\":\"Array\",\"v\":[{\"k\":\"bigint\",\"v\":\"16\"},{\"k\":\"bigint\",\"v\":\"17\"}]}]}"
       }
     },
     {
       "key": "eval|bigint|pow#4: pow([[1, 2], [4, 3]], -1)",
-      "cls": "ok->native-missing",
-      "verdict": "gap",
-      "note": "matrix algorithms that accept only number elements: pow(matrix, n), schur, lyap, sylvester with BigNumber or bigint entries (\"DenseMatrix nested array must contain numbers\", \"schur: only real (number) matrices\")",
+      "cls": "ok->value-differs",
+      "verdict": "native-better",
+      "note": "The exact inverse contains fifths; integer division loses every entry (#1875).",
       "sample": {
         "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":0}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":0}]}]}",
-        "native": "TypeError: DenseMatrix nested array must contain numbers; row 0 column 0 is bigint"
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Fraction\",\"v\":-0.6},{\"k\":\"Fraction\",\"v\":0.4}]},{\"k\":\"Array\",\"v\":[{\"k\":\"Fraction\",\"v\":0.8},{\"k\":\"Fraction\",\"v\"..."
       }
     },
     {
