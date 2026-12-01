@@ -13,6 +13,8 @@ import {
   decompositionInputToNestedArray,
   densifyForSolver,
   isDenseMatrix as isNativeDenseMatrix,
+  isNativeMatrix,
+  type DecompositionMatrixInput,
   type DenseMatrix,
   type SparseMatrix,
 } from '@danielsimonjr/mathts-matrix';
@@ -187,6 +189,24 @@ export function numberVector(name: string, x: ArrayLike<unknown>): number[] {
     out[i] = v;
   }
   return out;
+}
+
+type VectorMatrix = Extract<DecompositionMatrixInput, { toArray(): unknown }>;
+
+/** A coordinate vector as an array, a boxed vector or a single row or column matrix. */
+export type ScientificVector = number[] | VectorMatrix;
+
+/** Read a numeric vector without changing its input. Preserve the existing array fast path. */
+export function vectorCoordinates(name: string, input: ScientificVector): number[] {
+  if (Array.isArray(input)) return input;
+  if (!isNativeMatrix(input) && !isMatrix(input)) return input as number[];
+  const shape = collectionSize(input);
+  if (shape.length === 1) return numberVector(name, input.toArray() as unknown[]);
+  if (shape.length !== 2 || (shape[0] !== 1 && shape[1] !== 1)) {
+    throw new RangeError(`${name}: expected a vector, got matrix shape [${shape}]`);
+  }
+  const rows = decompositionInputToNestedArray(input);
+  return shape[0] === 1 ? rows[0] : rows.map((row) => row[0]);
 }
 
 /** A matrix argument of a function that works on `number[][]`: a nested array or a matrix object. */
