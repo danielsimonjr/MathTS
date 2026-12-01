@@ -42,6 +42,10 @@ Replacing each argument of `lerchPhi(0.5, 2, 1)` separately with the same array 
 
 The #1894 regression covers all three positions of the two Coulomb functions and the Lerch function. Each rejects the array before entering its iterative kernel. The scalar oracle suite continues to check finite numeric results.
 
+## Noncentral F and polylogarithm scalar inputs
+
+The timeout probe completed for both functions on the tested inputs. A separate check found a numerical error caused by JavaScript coercion. At revision `e8cb640`, `noncentralFCDF(1, 3, 10, 4)` returned `0.2070405321714428`, while wrapping the numerator degrees of freedom in `[3]` returned approximately `9.84606e-8`. The mixture computes `dfn + 2 * j`, so an array could trigger string concatenation. In `polylog`, a one-element array could be accepted as a scalar and a longer array could run the series to its term limit with a NaN result. Both functions now check every scalar argument before arithmetic or iteration. Tests cover ordinary arrays, typed arrays, native matrix values, and the scalar reference cases.
+
 ## Combined numeric verification for #1875 and #1876
 
 A December 1 development build combined the native changes for number configurations, dimensions, matrix operations, formatting and BigNumber methods. The reproduction used mathjs 15.3.0 and the native parity fixtures in `functions/tests/native-parity`. The implementation includes #1884, #1889, #1890–#1893, #1896–#1897, #1899, #1901–#1903, #1907–#1912 and #1928–#1929. Several of those PRs were still in CI when measured.
@@ -56,3 +60,5 @@ A December 1 development build combined the native changes for number configurat
 The stored rows include intentional result-type and representation differences. The nine remaining class gaps concern eight Complex static members and the Matrix row-access convention. The sweep measures documented fixtures and its comparisons normalize some values. The focused native runs checked 256 function tests and 55 core tests. At 40 decimal digits, `atan2(2,2)/pi` under bigint configuration returned `0.25`. The QR test reconstructed a matrix containing integers larger than 2⁵³, and a separate numerical check verified the rectangular example's diagonal magnitudes.
 
 After regenerating the combined baselines, all 29 native parity checks in 11 files passed on a normal run. Integrating all branches made two documentation-example patterns stale: the old comparison/unary-plus pattern and the mixed bigint/constants pattern. The combined verification removed both. The exact real/imaginary-part signature verdict removals come from #1897. Repeat the ordinary suite on the merged revision before closing either issue.
+
+A subsequent combined build included the eight native Complex constants and compared row matrices through the documented native `rowList()` accessor. All nine earlier class gaps cleared. The class comparison recorded 3,563 matching cases and 60 other outcomes, including the documented Complex magnitude coercion. All 29 native parity checks in 11 files passed on the normal verification run. These results describe the combined development build while the constituent changes are in review.
