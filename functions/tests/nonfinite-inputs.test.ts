@@ -250,8 +250,6 @@ function allNumberJobs(values: string[]): Job[] {
  * argument is not checked.
  */
 const PLAIN_NOT_SCALAR: Record<string, string> = {
-  chebyshevDistance: 'takes two point arrays',
-  distanceND: 'takes two point arrays',
   divergence: 'takes a vector field callback and a point',
   graphDistance: 'takes an adjacency matrix',
   hermiteInterp: 'takes node, value and derivative arrays',
@@ -260,8 +258,6 @@ const PLAIN_NOT_SCALAR: Record<string, string> = {
   integerNthRoot: 'takes a bigint',
   invFourier: 'takes a coefficient array',
   lagrangeInterp: 'takes node and value arrays',
-  manhattanDistance: 'takes two point arrays',
-  minkowskiDistance: 'takes two point arrays',
   mutualInformation: 'takes two sample arrays',
   orient2D: 'takes point arrays',
   orient3D: 'takes point arrays',
