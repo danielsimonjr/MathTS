@@ -92,6 +92,7 @@ export * from './interpolation.js';
 
 // Numerical methods (root finding, optimization, ODE, curve fitting, etc.)
 export * from './numeric.js';
+export { thomasSolve, toeplitzSolve, solveBanded } from '../numeric/structured-solvers.js';
 
 // Extended combinatorics functions (mathTyped dispatch)
 export * from './combinatorics.js';
