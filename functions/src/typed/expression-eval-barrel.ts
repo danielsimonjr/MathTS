@@ -39,6 +39,9 @@ export { typedComplex } from './complex.js';
 export {
   setCartesian,
   setDifference,
+  setDisjoint,
+  setEqual,
+  setIsSuperset,
   setDistinct,
   setIntersect,
   setIsSubset,
