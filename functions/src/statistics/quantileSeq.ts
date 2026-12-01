@@ -1,3 +1,4 @@
+import { Fraction, isFraction } from '@danielsimonjr/mathts-core';
 import { partitionSelectInPlace } from '../matrix/partitionSelect.js';
 import { isNumber, isBigNumber } from '../utils/is.js';
 import { flatten } from '../utils/array.js';
@@ -55,6 +56,16 @@ interface QuantileSeqDependencies {
 
 /** A probability: a number or a BigNumber. */
 type Prob = number | BigNumberType;
+
+// Quantile locations for bigint observations are exact fractions, including i/(N+1).
+const rationalArithmetic: QuantileArith<Fraction> = {
+  ratio: (num, den = 1) => new Fraction(num, den),
+  add: (a, b) => a.add(b),
+  sub: (a, b) => a.sub(b),
+  mul: (a, b) => a.mul(b),
+  floor: (x) => Number(x.floor().numerator),
+  cmp: (a, b) => a.compare(b),
+};
 
 /** The parsed options of one call, passed through `mapSlices` for the dimension forms. */
 type Options = ParsedQuantileOptions;
@@ -355,7 +366,9 @@ export const createQuantileSeq = /* #__PURE__ */ factory(
       if (isNaNProb(probOrN) || smallerEq(probOrN, 1)) {
         // quantileSeq([a, b, c, d, ...], prob[,sorted])
         const result = _quantileSeq(source, [probOrN], options)[0];
-        return isNumber(probOrN) ? result : bignumber!(result);
+        return isNumber(probOrN) || typeof result === 'bigint' || isFraction(result)
+          ? result
+          : bignumber!(result);
       }
       // larger(probOrN, 1)
       // quantileSeq([a, b, c, d, ...], N[,sorted])
@@ -377,8 +390,10 @@ export const createQuantileSeq = /* #__PURE__ */ factory(
       for (let i = 0; smaller(i, probOrN); i++) {
         probs.push(divide(i + 1, nPlusOne));
       }
-      const result = _quantileSeq(source, probs, options);
-      return isNumber(probOrN) ? result : bignumber!(result);
+      const result = _quantileSeq(source, probs, options, true);
+      return isNumber(probOrN) || result.every((x) => typeof x === 'bigint' || isFraction(x))
+        ? result
+        : bignumber!(result);
     }
 
     /**
@@ -481,7 +496,8 @@ export const createQuantileSeq = /* #__PURE__ */ factory(
     function _quantileSeq(
       source: unknown[] | FloatTyped,
       probs: Prob[],
-      options: Options
+      options: Options,
+      evenlySpaced = false
     ): unknown[] {
       const { sorted, mode, skipNaN } = options;
       // A flat array of numbers (the common case) is read as it is, with no flatten. A nested
@@ -530,9 +546,17 @@ export const createQuantileSeq = /* #__PURE__ */ factory(
       }
       // An exact order, so the result does not depend on the input order (#1292).
       const order = exactOrder(compare);
-      return probs.map((p) => {
+      const bigintData = typeof flat[0] === 'bigint' && flat.every((x) => typeof x === 'bigint');
+      return probs.map((p, i) => {
         if (isNaNProb(p)) return p;
-        const plan = planFor(mode, flat.length, p);
+        const plan = bigintData
+          ? quantilePlan(
+              mode,
+              flat.length,
+              evenlySpaced ? new Fraction(i + 1, probs.length + 1) : new Fraction(String(p)),
+              rationalArithmetic
+            )
+          : planFor(mode, flat.length, p);
         const { leftIdx, rightIdx } = plan;
         let left: unknown;
         let right: unknown;
@@ -552,7 +576,13 @@ export const createQuantileSeq = /* #__PURE__ */ factory(
             }
           }
         }
-        return leftIdx === rightIdx ? left : blend(left, right, plan.gamma);
+        if (leftIdx === rightIdx) return left;
+        if (isFraction(plan.gamma) && typeof left === 'bigint' && typeof right === 'bigint') {
+          const { numerator, denominator } = plan.gamma;
+          const result = new Fraction(left * denominator + (right - left) * numerator, denominator);
+          return result.denominator === 1n ? result.numerator : result;
+        }
+        return blend(left, right, plan.gamma as Prob);
       });
     }
   }
