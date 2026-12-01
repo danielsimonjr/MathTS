@@ -144,7 +144,15 @@ export const EXAMPLE_PATTERNS: ReadonlyArray<VerdictPattern> = [
     ),
     /->kind-differs$/,
   ],
-  [/^eval\|[^|]+\|(pow#[34]|schur)/, NONNUMBER_MATRIX],
+  [
+    /^eval\|Fraction\|schur#[02]:/,
+    v(
+      'native-better',
+      'Native decimal Schur factors reconstruct the rational input and preserve orthogonality (#1875).'
+    ),
+    /->mathjs-throws-native-returns$/,
+  ],
+  [/^eval\|[^|]+\|pow#[34]/, NONNUMBER_MATRIX],
   [
     /^eval\|bigint\|setMultiplicity#/,
     v(
