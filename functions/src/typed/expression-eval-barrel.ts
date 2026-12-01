@@ -201,6 +201,7 @@ export {
 export * from './unit.js';
 export { typedUnit } from './unit.js';
 
+export { acf, detrend, ewma, movingAverage } from '../timeseries-extra.js';
 export { interpn } from '../numeric/interpn.js';
 export { rankdata, zscore } from '../descriptive-stats.js';
 export { gaussianProcessRegression, gpRegression } from '../stats/gaussian-process.js';
