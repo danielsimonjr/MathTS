@@ -124,3 +124,5 @@ export { typedProbability } from './probability.js';
 // Unit dimensional-analysis functions (to, toBest)
 export * from './unit.js';
 export { typedUnit } from './unit.js';
+
+export { interpn } from '../numeric/interpn.js';
