@@ -338,7 +338,7 @@ export {
 } from './linalg-extra.js';
 
 // Gap-analysis Wave C — numeric Hessian (bridge C3); Wave D — numeric gradient.
-export { hessian, gradient } from './calculus-extra.js';
+export { gradient } from './calculus-extra.js';
 
 // Phase 1 Task 6 — full SVD (matrix package already has it; only
 // singularValues/pinv were reachable from this surface) + orth (orthonormal
@@ -351,7 +351,7 @@ export type { OrthOptions } from './linalg-svd-extra.js';
 // Numeric Jacobian (F: R^n -> R^m; central differences by default, optional
 // forward scheme) — foundation for fsolve (Phase 1 Task 3). Complements the
 // symbolic `jacobian` (typed/cas.ts).
-export { numericJacobian } from './numeric/numeric-jacobian.js';
+export { hessian, numericJacobian } from './typed/numeric-derivatives.js';
 export type { VectorField, NumericJacobianOptions } from './numeric/numeric-jacobian.js';
 
 // Phase 1 Task 2 — open (non-bracketing) scalar root-finders. Complement the
