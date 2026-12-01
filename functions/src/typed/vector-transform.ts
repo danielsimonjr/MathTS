@@ -33,7 +33,7 @@ function vectorResult(input: VectorMatrix, samples: number[]): OutputMatrix {
 }
 
 type Unary = (a: number[]) => number[];
-type Binary = (a: number[], b: number[]) => number[];
+type Binary<Extra extends number[]> = (a: number[], b: number[], ...extra: Extra) => number[];
 
 /** A typed public transform uses the existing array kernel for each vector representation. */
 export function unaryVectorTransform(name: string, kernel: Unary) {
@@ -46,19 +46,28 @@ export function unaryVectorTransform(name: string, kernel: Unary) {
 }
 
 /** A binary vector transform takes its result kind from the first matrix operand. */
-export function binaryVectorTransform(name: string, kernel: Binary) {
+export function binaryVectorTransform<Extra extends number[]>(
+  name: string,
+  kernel: Binary<Extra>,
+  ...parameters: { [K in keyof Extra]: 'number' }
+) {
   return mathTyped(name, {
-    'any, any': (a: number[] | VectorMatrix, b: number[] | VectorMatrix) => {
+    [['any', 'any', ...parameters].join(', ')]: (
+      a: number[] | VectorMatrix,
+      b: number[] | VectorMatrix,
+      ...extra: Extra
+    ) => {
       const left = matrixVector(a);
       const right = matrixVector(b);
       const samples = kernel(
         left ? (vectorMatrixEntries(name, a) as number[]) : a,
-        right ? (vectorMatrixEntries(name, b) as number[]) : b
+        right ? (vectorMatrixEntries(name, b) as number[]) : b,
+        ...extra
       );
       if (left) return vectorResult(a, samples);
       return right ? vectorResult(b, samples) : samples;
     },
-  }) as Binary &
-    ((a: VectorMatrix, b: number[] | VectorMatrix) => OutputMatrix) &
-    ((a: number[], b: VectorMatrix) => OutputMatrix);
+  }) as Binary<Extra> &
+    ((a: VectorMatrix, b: number[] | VectorMatrix, ...extra: Extra) => OutputMatrix) &
+    ((a: number[], b: VectorMatrix, ...extra: Extra) => OutputMatrix);
 }

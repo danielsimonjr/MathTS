@@ -249,12 +249,12 @@ describe('#1860 a typed function gets the matrix: the result of the programmatic
 });
 
 describe('#1860 a plain-array function gets the Array form of a matrix argument', () => {
-  it('dct, distance2D and polyFit give their Array-input results', () => {
+  it('dct and polyFit return matrix vectors and distance2D returns a scalar', () => {
     expect(evaluate('dct([1,2,3,4])')).toEqual(matrix(dct([1, 2, 3, 4])));
     expect(evaluate('distance2D([0,0],[3,4])')).toBe(distance2D([0, 0], [3, 4]));
     expect(evaluate('distance2D([0,0],[3,4])')).toBe(5);
     expect(evaluate('polyFit([0,1,2,3],[0,1,4,9],2)')).toEqual(
-      polyFit([0, 1, 2, 3], [0, 1, 4, 9], 2)
+      matrix(polyFit([0, 1, 2, 3], [0, 1, 4, 9], 2))
     );
   });
 

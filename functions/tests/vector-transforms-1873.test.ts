@@ -37,3 +37,16 @@ for (const [name, args] of cases) {
     }
   });
 }
+
+for (const name of ['polyFit', 'chebyshevFit', 'legendreFit'] as const) {
+  it(name + ' preserves coefficient vector storage with an explicit degree', () => {
+    const xs = [-1, 0, 1, 2];
+    const ys = [1, 0, 1, 4];
+    const expected = m[name](xs, ys, 2);
+    const column = m.sparse(ys.map((y) => [y]));
+    const fitted = m[name](xs, column, 2);
+    expect(fitted.constructor).toBe(column.constructor);
+    expect(fitted.toArray()).toEqual(m.sparse(expected.map((y) => [y])).toArray());
+    expect(m.evaluate(name + '([-1,0,1,2], [1,0,1,4], 2)')).toEqual(m.matrix(expected));
+  });
+}
