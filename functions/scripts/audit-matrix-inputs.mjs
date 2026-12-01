@@ -52,8 +52,10 @@ async function check({ name, args }) {
   )
     return ['invalid reference'];
   const boxed = () => structuredClone(args).map((x) => (numericArray(x) ? math.matrix(x) : x));
+  parentPort.postMessage('direct');
   const direct = await classify(name, expected, () => math[name](...boxed()));
   const names = args.map((_, i) => 'arg' + i);
+  parentPort.postMessage('expression');
   const expression = await classify(name, expected, () => {
     const scope = Object.fromEntries(boxed().map((v, i) => [names[i], v]));
     return math.evaluate(name + '(' + names.join(',') + ')', scope);
@@ -81,14 +83,19 @@ async function run(includeTyped) {
       if (!args) continue;
       const result = await new Promise((resolve) => {
         const receive = (value) => {
+          if (value === 'direct' || value === 'expression') {
+            timer.refresh();
+            return;
+          }
           clearTimeout(timer);
+          worker.off('message', receive);
           resolve(value);
         };
         const timer = setTimeout(() => {
           worker.off('message', receive);
           resolve(null);
         }, 5000);
-        worker.once('message', receive);
+        worker.on('message', receive);
         worker.postMessage({ name, args });
       });
       console.log([name, ...(result ?? ['timeout'])].join('\t'));
