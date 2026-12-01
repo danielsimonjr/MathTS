@@ -50,6 +50,8 @@ function arrayForm(x) {
 }
 
 function observed(name, value) {
+  if (name === 'ecdf')
+    return { x: value.x, y: value.y, probabilities: [-1, 2, 2.5, 10].map(value.evaluate) };
   if (name === 'glm')
     return {
       coefficients: value.coefficients,

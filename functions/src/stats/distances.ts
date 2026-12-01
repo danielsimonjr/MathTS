@@ -2,8 +2,8 @@
  * Distances between samples and discrete information measures (gap-analysis
  * 2026-11-04, Batch A).
  */
-import { hasNaN, numberVector } from '../typed/number-matrix.js';
-type Vec = readonly number[] | Float64Array;
+import { hasNaN, numberVector, type VectorMatrix } from '../typed/number-matrix.js';
+type Vec = readonly number[] | Float64Array | VectorMatrix;
 
 /**
  * 1-D Wasserstein (earth mover's) distance: ∫|F_u(t) − F_v(t)| dt, computed

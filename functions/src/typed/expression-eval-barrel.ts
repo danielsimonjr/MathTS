@@ -17,6 +17,7 @@ export { typedTrigonometry } from './trigonometry.js';
 
 // Statistics functions (parallel-first)
 export * from './statistics.js';
+export * from './robust-distance-expressions.js';
 export { iqr } from '../descriptive-stats.js';
 export { pacf, ljungBox, durbinWatson, adfuller } from '../stats/timeseries.js';
 export { circmean, circstd, circvar } from '../stats/inference-extra2.js';
