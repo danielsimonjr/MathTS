@@ -439,6 +439,7 @@ export const UNIT_ROWS: Readonly<Record<string, UnitRow>> = Object.freeze({
   cmH2O: { base: 'PRESSURE', prefixes: 'NONE', scale: '10*standard_gravity' }, // conventional: 1000 kg/m^3 × g_n × 1 cm
   coulomb: { base: 'ELECTRIC_CHARGE', prefixes: 'LONG', scale: '1' },
   C: { base: 'ELECTRIC_CHARGE', prefixes: 'SHORT', scale: '1' },
+  Ah: { base: 'ELECTRIC_CHARGE', prefixes: 'SHORT', scale: '3600' }, // ampere-hour, 1 A × 3600 s (mAh, kAh, ...)
   farad: { base: 'ELECTRIC_CAPACITANCE', prefixes: 'LONG', scale: '1' },
   F: { base: 'ELECTRIC_CAPACITANCE', prefixes: 'SHORT', scale: '1' },
   volt: { base: 'ELECTRIC_POTENTIAL', prefixes: 'LONG', scale: '1' },

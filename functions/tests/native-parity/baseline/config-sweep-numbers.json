@@ -5,14 +5,14 @@
     "both-throw": 1,
     "kind-differs": 3,
     "mathjs-throws-native-returns": 4,
-    "ok": 67,
+    "ok": 66,
     "ok->both-throw": 15,
     "ok->kind-differs": 2,
     "ok->mathjs-throws-native-returns": 42,
     "ok->native-missing": 6,
     "ok->value-differs": 28,
     "same-as-default": 6024,
-    "value-differs": 1
+    "value-differs": 2
   },
   "entries": [
     {
@@ -964,6 +964,16 @@
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
         "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"BigNumber\",\"v\":0},{\"k\":\"BigNumber\",\"v\":0}]}"
+      }
+    },
+    {
+      "key": "probe|bigint|7 / 2",
+      "cls": "value-differs",
+      "verdict": "native-better",
+      "note": "number: \"bigint\": the quotient of two bigint literals is the exact Fraction natively (#1872: 2/3, 7/2, 1/4), the truncated bigint in mathjs (0n, 3n, 0n); every value computed from it (a * 3, 4/2 + 3 as a Fraction, sqrt(1/2), gamma(1/2) = sqrt(pi), lgamma(1/2)) follows",
+      "sample": {
+        "mathjs": "{\"k\":\"bigint\",\"v\":\"3\"}",
+        "native": "{\"k\":\"Fraction\",\"v\":3.5}"
       }
     },
     {

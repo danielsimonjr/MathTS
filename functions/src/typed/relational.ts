@@ -36,6 +36,9 @@ import {
   isUnit,
 } from '@danielsimonjr/mathts-core';
 import { isDenseMatrix, isSparseMatrix } from '../utils/is.js';
+import { isMatrix as isPublicMatrix } from '../utils/matrix-predicates.js';
+import { arraySize, broadcastArrays, broadcastSizes } from '../utils/array.js';
+import { denseOfSize } from '../factories/matrix-bridge.js';
 import {
   tolEqualBigNumber,
   tolEqualComplex,
@@ -225,6 +228,62 @@ function _deepEqual(x: unknown, y: unknown): boolean {
  * compareText('a', 'a')   // 0
  * ```
  */
+/**
+ * The collection rows of `compareText` and `equalText`: the function on each pair of elements,
+ * through the public function itself (so an element follows the scalar rows above), with a
+ * scalar operand paired with every element and two collections broadcast to one size. A matrix
+ * operand of either family gives a `matrix()` result, Arrays give an Array.
+ */
+function textElementwiseRows() {
+  const each = mathTyped.referToSelf(
+    (self) =>
+      (x: unknown, y: unknown): unknown =>
+        textElementwise(self as (a: unknown, b: unknown) => unknown, x, y)
+  );
+  return { 'Array | Matrix, any': each, 'any, Array | Matrix': each };
+}
+
+function textElementwise(scalar: (a: unknown, b: unknown) => unknown, x: unknown, y: unknown) {
+  const a = nestedOf(x);
+  const b = nestedOf(y);
+  let result: unknown[];
+  let size: number[];
+  if (!Array.isArray(a)) {
+    result = mapNested(b as unknown[], (e) => scalar(a, e));
+    size = sizeOf(y);
+  } else if (!Array.isArray(b)) {
+    result = mapNested(a, (e) => scalar(e, b));
+    size = sizeOf(x);
+  } else {
+    const [left, right] = broadcastArrays(a as never, b as never) as [unknown[], unknown[]];
+    result = zipLeaves(left, right, scalar);
+    size = broadcastSizes(sizeOf(x), sizeOf(y));
+  }
+  return isPublicMatrix(x) || isPublicMatrix(y) ? denseOfSize(result, size) : result;
+}
+
+/** The size of a collection operand (a matrix's own size, not the size of its entries). */
+function sizeOf(x: unknown): number[] {
+  if (!isPublicMatrix(x)) return arraySize(x as unknown[]);
+  const m = x as { size?: () => number[]; rows?: number; cols?: number };
+  return typeof m.size === 'function' ? m.size() : [m.rows ?? 0, m.cols ?? 0];
+}
+
+/** A matrix of either family as its nested entries; any other value as it is. */
+function nestedOf(x: unknown): unknown {
+  return isPublicMatrix(x) ? (x as { toArray(): unknown[] }).toArray() : x;
+}
+
+/** `f` on each element of a nested array. */
+function mapNested(a: unknown[], f: (x: unknown) => unknown): unknown[] {
+  return a.map((x) => (Array.isArray(x) ? mapNested(x, f) : f(x)));
+}
+
+/** `f` on the elements at the same position of two nested arrays of one size. */
+function zipLeaves(a: unknown[], b: unknown[], f: (x: unknown, y: unknown) => unknown): unknown[] {
+  return a.map((x, i) => (Array.isArray(x) ? zipLeaves(x, b[i] as unknown[], f) : f(x, b[i])));
+}
+
 export const compareText = mathTyped('compareText', {
   'string, string': (x: string, y: string): number => {
     return x < y ? -1 : x > y ? 1 : 0;
@@ -235,6 +294,10 @@ export const compareText = mathTyped('compareText', {
     const sy = String(y);
     return sx < sy ? -1 : sx > sy ? 1 : 0;
   },
+  // A collection operand is compared element-wise, as every relational function is:
+  // compareText("B", ["A", "B", "C"]) is [1, 0, -1]. The scalar row above compared "B" with the
+  // joined text "A,B,C" (#1878, #1874).
+  ...textElementwiseRows(),
 });
 
 // =============================================================================
@@ -254,6 +317,9 @@ export const equalText = mathTyped('equalText', {
   'any, any': (x: unknown, y: unknown): boolean => {
     return (compareText(x, y) as number) === 0;
   },
+  // Element-wise for a collection operand: equalText("B", ["A", "B", "C"]) is
+  // [false, true, false] (#1878, #1874).
+  ...textElementwiseRows(),
 });
 
 // =============================================================================

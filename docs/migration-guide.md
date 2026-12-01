@@ -235,6 +235,34 @@ add(BigNumber.parse('0.1'), BigNumber.parse('0.2')); // BigNumber('0.3')
 add(1n, 2n); // 3n  (bigint)
 ```
 
+### Result types of mixed exact and number arguments (#1861, #1872)
+
+The rule the native functions follow, per family:
+
+- **Arithmetic** (`add`, `subtract`, `multiply`, `divide`, `pow`): a bigint with a number gives a
+  number (`pow(5n, 2)` is `25`, `subtract(7n, 3)` is `4`; the bigint must be a safe integer). A
+  Fraction with a number gives a Fraction when the number converts to a Fraction without loss
+  (`add(fraction(1, 3), 0.5)` is the Fraction 5/6), as in mathjs, and is a `TypeError` otherwise.
+  Two bigints stay exact: `divide(3n, 2n)` is the Fraction 3/2 for every pair (integer division is
+  `floorDivide`), and `pow` of two bigints is a bigint, with a negative exponent a `RangeError`
+  that names `pow(fraction(a), b)`.
+- **Counting** (`combinations`, `composition`): a number argument gives a number, the correctly
+  rounded value of the exact count (`composition(5n, 2)` is `4`). `stirlingS2` follows mathjs
+  15.3.0 instead: a bigint with a number or a BigNumber gives the exact bigint.
+- **Number theory and the factorial-type products** (`risingFactorial`, `fallingFactorial`,
+  `divisorSigma`, `jacobiSymbol`, `gcd`, `lcm`): a number with a bigint or a Fraction converts to a
+  Fraction (lossless, or a `TypeError`), and the result is the exact Fraction. `mod` and `invmod`
+  of a bigint and an integer number give the exact bigint.
+- **Real transcendental functions** (`exp`, `log`, `sin`, `cbrt`, …): a Fraction argument takes
+  the number row and gives a number (or the Complex of the number row outside the real domain,
+  `log(fraction(-2))`); before #1872 it took the Complex row. `sqrt` did so already.
+- **Plain number-theory helpers** (`modPow`, `digitSum`, `chineseRemainder`, `isPerfect`): a bigint
+  argument gives the exact bigint; all-number arguments give a number, and `chineseRemainder`
+  throws a `RangeError` that asks for bigints when its solution is above 2^53 − 1.
+- A Fraction with a BigNumber throws `Cannot implicitly convert a Fraction to BigNumber or vice
+versa` in the counting functions; the arithmetic and number-theory functions convert the
+  Fraction to a BigNumber (`gcd(fraction(12), bignumber(8))` is the BigNumber 4).
+
 ### Float64Array overloads (synchronous)
 
 ```ts
@@ -699,7 +727,7 @@ compat-only in earlier releases:
 - **Units** — `unit`, `to`, `toBest`, `createUnit`, `splitUnit` are typed exports
   (`import { unit, to } from '@danielsimonjr/mathts-functions'`); the `Unit` class
   lives in `@danielsimonjr/mathts-core` (also re-exported by `@danielsimonjr/mathts-units`).
-- **Chaining API** — `chain(3).add(4).done()` is a typed export (`chain`).
+- **Chaining API** — `chain(3).add(4).done()` is a typed export (`chain`). For a function exported only by the native functions package, pass the import to `pipe`. For example, importing `chain` and `ptp` gives `chain([2, 4, 8]).pipe(ptp).done() === 6`. Extra arguments follow the function and each call returns a new chain.
 
 The compat shim still covers both through `math.unit` / `math.chain`.
 
@@ -796,6 +824,19 @@ runtime (`.mtsw` files) with a CLI (`mtsw run <file>`). Cells evaluate via
 If you used `math.parse` / `math.compile` / `math.evaluate` directly, these
 packages are the MathTS equivalents. Their own READMEs (when written) will
 document the full API.
+
+### Breaking: exact bigint quotients and type-stable bigint powers (#1872)
+
+- `divide(bigint, bigint)` returns the exact Fraction for every pair: `divide(3n, 2n)` is 3/2
+  (mathjs 15.3.0 and native before: `1n`, the truncated quotient). The `/` operator of the native
+  expression parser follows. Integer division is the new `floorDivide` (number, bigint, Fraction,
+  BigNumber), with `a = floorDivide(a, b) * b + mod(a, b)`. `divideScalar` and `dotDivide` keep
+  the truncating bigint row: compat re-exports them and mathjs pins `1n`.
+- `pow(bigint, bigint)` with a negative exponent is a `RangeError` that names
+  `pow(fraction(a), b)` (before: a Fraction, so the result type depended on the sign of the
+  exponent). A bigint with a number in `subtract`, `divide` and `pow` gives a number, as in `add`.
+- `modPow` of three numbers returns a number (before: a bigint); `digitSum` of a bigint returns a
+  bigint; `chineseRemainder` of numbers throws a `RangeError` when the solution is above 2^53 − 1.
 
 ### Breaking: a matrix literal follows `config.matrix` (#1860)
 
