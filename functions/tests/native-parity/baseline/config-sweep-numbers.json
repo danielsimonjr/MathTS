@@ -1006,8 +1006,8 @@
     {
       "key": "probe|bigint|zeros(2)",
       "cls": "kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
+      "verdict": "gap",
+      "note": "Collection initializers should construct bigint zero elements (#1875).",
       "sample": {
         "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":0}]}",
         "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"BigNumber\",\"v\":0},{\"k\":\"BigNumber\",\"v\":0}]}"
