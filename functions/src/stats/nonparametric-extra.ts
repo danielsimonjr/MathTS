@@ -2,10 +2,11 @@
  * Nonparametric and categorical tests plus the jackknife (gap-analysis
  * 2026-11-04, Batch A).
  */
+import { mathTyped } from '@danielsimonjr/mathts-core';
 import { chiSquaredSF } from '../distribution-functions.js';
 import { normalCDF as _normalCDF } from '../typed/distributions.js';
 import { binomialTest } from '../typed/hypothesis.js';
-import { hasNaN, numberVector } from '../typed/number-matrix.js';
+import { hasNaN, numberVector, type VectorMatrix } from '../typed/number-matrix.js';
 import { medianOf as median } from './robust-stats.js';
 
 type Vec = readonly number[] | Float64Array;
@@ -145,8 +146,12 @@ export function gTest(observed: Vec, expected?: Vec): { statistic: number; pValu
  * Delete-one jackknife. `estimate` is the bias-corrected estimate
  * θ̂ − bias, `bias` = (n−1)(θ̄₋ᵢ − θ̂), and `se` = √((n−1)/n · Σ(θ₋ᵢ − θ̄₋ᵢ)²).
  */
-export function jackknife(
-  x: Vec,
+export const jackknife = /* @__PURE__ */ mathTyped('jackknife', {
+  'any, function': jackknifeValue,
+}) as typeof jackknifeValue;
+
+function jackknifeValue(
+  x: Vec | VectorMatrix,
   stat: (sample: number[]) => number
 ): { estimate: number; bias: number; se: number } {
   const xs = numberVector('jackknife', x);

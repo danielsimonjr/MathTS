@@ -112,6 +112,7 @@ export * from './interpolation.js';
 
 // Numerical methods (root finding, optimization, ODE, curve fitting, etc.)
 export * from './numeric.js';
+export { gradientAtExpression as gradientAt } from '../grad-forward.js';
 export { hessian, numericJacobian } from './numeric-derivatives.js';
 export { bfgs } from '../numeric/bfgs.js';
 export { gradientDescent, levenbergMarquardt, nelderMead } from '../optimization-extra.js';
@@ -148,6 +149,7 @@ export * from './dist-objects.js';
 
 // Statistical hypothesis tests
 export * from './hypothesis.js';
+export { jackknife } from '../stats/nonparametric-extra.js';
 
 // Matrix operations (characteristic polynomial, RREF, Cholesky, etc.)
 export * from './matrix-ops.js';
@@ -169,8 +171,10 @@ export { typedProbability } from './probability.js';
 export * from './unit.js';
 export { typedUnit } from './unit.js';
 
+export { interpn } from '../numeric/interpn.js';
 export { rankdata, zscore } from '../descriptive-stats.js';
 export { gaussianProcessRegression, gpRegression } from '../stats/gaussian-process.js';
 export { ols } from '../ml/ols.js';
 export { logisticRegression } from '../ml/logistic-regression.js';
+export { mutualInformation } from '../stats/distances.js';
 export { ridge, lasso, elasticNet } from '../ml/regularized-regression.js';

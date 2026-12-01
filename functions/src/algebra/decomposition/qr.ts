@@ -5,7 +5,7 @@ import { createNumberFieldOps, type NumberFieldOps } from '../../utils/typed-imp
 import type { TypedFunction } from '../../core/function/typed.js';
 import { isBigNumber, isComplex, isFraction } from '../../utils/is.js';
 import { realScale, squaresLeaveRange } from '../../utils/real-scale.js';
-import { SQUARES_SAFE_MIN } from '@danielsimonjr/mathts-core';
+import { BigNumber, SQUARES_SAFE_MIN } from '@danielsimonjr/mathts-core';
 import {
   UNIT_FLOOR_LO,
   SQUARED,
@@ -350,19 +350,19 @@ export const createQr = /* #__PURE__ */ factory(
     /**
      * The entry type of a matrix (#1206). It is Complex when an entry is Complex and every other
      * entry is a number, a BigNumber or a Complex; a BigNumber entry becomes a Complex (as `det`).
-     * It is BigNumber when an entry is BigNumber and every other entry is a number or BigNumber.
+     * Bigint and BigNumber entries select decimal Householder arithmetic for real inputs.
      * Else it is null (a plain number matrix, or a type with no promotion rule), and the entries
      * stay as they are.
      */
     function entryKind(data: unknown[][]): EntryKind | null {
       let cplx = false;
-      let big: { constructor: new (v: number) => unknown } | null = null;
+      let Big: (new (v: number | bigint) => unknown) | undefined;
       let other = false;
       for (const row of data) {
         for (const v of row) {
           if (isComplex(v)) cplx = true;
-          else if (isBigNumber(v))
-            big = v as unknown as { constructor: new (v: number) => unknown };
+          else if (isBigNumber(v)) Big = v.constructor as typeof BigNumber;
+          else if (typeof v === 'bigint') Big ??= BigNumber;
           else if (typeof v !== 'number') other = true;
         }
       }
@@ -374,12 +374,12 @@ export const createQr = /* #__PURE__ */ factory(
           convert: (v) => (isComplex(v) ? v : complex(Number(v))),
         };
       }
-      if (big) {
-        const Big = big.constructor;
+      if (Big) {
+        const Decimal = Big;
         return {
-          zero: () => new Big(0),
-          one: () => new Big(1),
-          convert: (v) => (typeof v === 'number' ? new Big(v) : v),
+          zero: () => new Decimal(0),
+          one: () => new Decimal(1),
+          convert: (v) => (typeof v === 'number' || typeof v === 'bigint' ? new Decimal(v) : v),
         };
       }
       return null;

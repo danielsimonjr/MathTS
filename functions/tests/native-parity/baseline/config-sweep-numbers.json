@@ -945,11 +945,11 @@
     {
       "key": "probe|bigint|zeros(2)",
       "cls": "kind-differs",
-      "verdict": "gap",
-      "note": "Collection initializers should construct bigint zero elements (#1875).",
+      "verdict": "by-design",
+      "note": "Native collection initializers preserve bigint dimension operands in their zero and one entries (#1875).",
       "sample": {
         "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":0}]}",
-        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"BigNumber\",\"v\":0},{\"k\":\"BigNumber\",\"v\":0}]}"
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"bigint\",\"v\":\"0\"},{\"k\":\"bigint\",\"v\":\"0\"}]}"
       }
     }
   ]

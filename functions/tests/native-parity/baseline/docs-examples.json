@@ -5,18 +5,17 @@
     "kind-differs": 11,
     "kind-differs->both-throw": 6,
     "kind-differs->mathjs-throws-native-returns": 8,
-    "kind-differs->native-missing": 1,
     "kind-differs->ok": 8,
     "native-missing": 18,
     "native-missing->both-throw": 4,
     "needs-unsafe": 119,
     "not-run": 10,
     "ok": 1787,
-    "ok->both-throw": 124,
-    "ok->kind-differs": 122,
-    "ok->mathjs-throws-native-returns": 282,
+    "ok->both-throw": 123,
+    "ok->kind-differs": 120,
+    "ok->mathjs-throws-native-returns": 283,
     "ok->value-differs": 34,
-    "same-as-default": 3065,
+    "same-as-default": 3068,
     "value-differs": 16,
     "value-differs->both-throw": 6,
     "value-differs->mathjs-throws-native-returns": 4
@@ -245,7 +244,7 @@
       "cls": "kind-differs->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function pickRandom (expected: number or Array or Matrix or Object or bigint or string or boole...",
-        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":3},{\"k\":\"BigNumber\",\"v\":1}]}"
+        "native": "<random draw: value not recorded>"
       }
     },
     {
@@ -287,7 +286,7 @@
       "note": "The native random functions accept exact-valued arguments for these draws.",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function random (expected: number or Array or Matrix or bigint or string or boolean, actual: Bi...",
-        "native": "{\"k\":\"number\",\"v\":19.76703751}"
+        "native": "<random draw: value not recorded>"
       }
     },
     {
@@ -297,7 +296,7 @@
       "note": "The native random functions accept exact-valued arguments for these draws.",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function randomInt (expected: number or bigint or Array or Matrix or string or boolean, actual:...",
-        "native": "{\"k\":\"number\",\"v\":19}"
+        "native": "<random draw: value not recorded>"
       }
     },
     {
@@ -307,7 +306,7 @@
       "note": "The native random functions accept exact-valued arguments for these draws.",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function randomInt (expected: number or bigint or string or boolean, actual: BigNumber, index: 1)",
-        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":4},{\"k\":\"number\",\"v\":4},{\"k\":\"number\",\"v\":3}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":5},{\"k\":\"numbe..."
+        "native": "<random draw: value not recorded>"
       }
     },
     {
@@ -1579,16 +1578,6 @@
       }
     },
     {
-      "key": "eval|Fraction|im#3: im(2.4)",
-      "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "the result type does not follow config.number: compare(...), re/im and unary plus of a boolean/string give a number where mathjs gives the configured type (BigNumber, Fraction, bigint)",
-      "sample": {
-        "mathjs": "{\"k\":\"Fraction\",\"v\":0}",
-        "native": "{\"k\":\"number\",\"v\":0}"
-      }
-    },
-    {
       "key": "eval|Fraction|index#1: A[1, :]",
       "cls": "ok->both-throw",
       "sample": {
@@ -2197,7 +2186,7 @@
       "cls": "kind-differs->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function pickRandom (expected: number or Array or Matrix or Object or bigint or string or boole...",
-        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"Fraction\",\"v\":1},{\"k\":\"Fraction\",\"v\":1}]}"
+        "native": "<random draw: value not recorded>"
       }
     },
     {
@@ -2321,7 +2310,7 @@
       "note": "The native random functions accept exact-valued arguments for these draws.",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function random (expected: number or Array or Matrix or bigint or string or boolean, actual: Fr...",
-        "native": "{\"k\":\"number\",\"v\":19.25802015}"
+        "native": "<random draw: value not recorded>"
       }
     },
     {
@@ -2331,7 +2320,7 @@
       "note": "The native random functions accept exact-valued arguments for these draws.",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function randomInt (expected: number or bigint or Array or Matrix or string or boolean, actual:...",
-        "native": "{\"k\":\"number\",\"v\":15}"
+        "native": "<random draw: value not recorded>"
       }
     },
     {
@@ -2341,17 +2330,7 @@
       "note": "The native random functions accept exact-valued arguments for these draws.",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function randomInt (expected: number or bigint or string or boolean, actual: Fraction, index: 1)",
-        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":3}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":6},{\"k\":\"numbe..."
-      }
-    },
-    {
-      "key": "eval|Fraction|re#3: re(2.4)",
-      "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "the result type does not follow config.number: compare(...), re/im and unary plus of a boolean/string give a number where mathjs gives the configured type (BigNumber, Fraction, bigint)",
-      "sample": {
-        "mathjs": "{\"k\":\"Fraction\",\"v\":2.4}",
-        "native": "{\"k\":\"number\",\"v\":2.4}"
+        "native": "<random draw: value not recorded>"
       }
     },
     {
@@ -3903,21 +3882,21 @@
     {
       "key": "eval|bigint|identity#0: identity(3)",
       "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "Collection initializers should construct bigint zero and one elements. (#1875)",
+      "verdict": "by-design",
+      "note": "Native collection initializers preserve bigint dimension operands in their zero and one entries (#1875).",
       "sample": {
         "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":0}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0},{\"k\":\"numbe...",
-        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":1},{\"k\":\"BigNumber\",\"v\":0},{\"k\":\"BigNumber\",\"v\":0}]},{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":0}..."
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"bigint\",\"v\":\"1\"},{\"k\":\"bigint\",\"v\":\"0\"},{\"k\":\"bigint\",\"v\":\"0\"}]},{\"k\":\"Array\",\"v\":[{\"k\":\"bigint\",\"v\":\"0\"},{\"k..."
       }
     },
     {
       "key": "eval|bigint|identity#1: identity(3, 5)",
       "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "Collection initializers should construct bigint zero and one elements. (#1875)",
+      "verdict": "by-design",
+      "note": "Native collection initializers preserve bigint dimension operands in their zero and one entries (#1875).",
       "sample": {
         "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":0}]},{\"k\":\"Ar...",
-        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":1},{\"k\":\"BigNumber\",\"v\":0},{\"k\":\"BigNumber\",\"v\":0},{\"k\":\"BigNumber\",\"v\":0},{\"k\":\"BigNumber\",\"v..."
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"bigint\",\"v\":\"1\"},{\"k\":\"bigint\",\"v\":\"0\"},{\"k\":\"bigint\",\"v\":\"0\"},{\"k\":\"bigint\",\"v\":\"0\"},{\"k\":\"bigint\",\"v\":\"0\"}]..."
       }
     },
     {
@@ -4261,29 +4240,29 @@
     {
       "key": "eval|bigint|ones#0: ones(3)",
       "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "Collection initializers should construct bigint zero and one elements. (#1875)",
+      "verdict": "by-design",
+      "note": "Native collection initializers preserve bigint dimension operands in their zero and one entries (#1875).",
       "sample": {
         "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":1}]}",
-        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"BigNumber\",\"v\":1},{\"k\":\"BigNumber\",\"v\":1},{\"k\":\"BigNumber\",\"v\":1}]}"
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"bigint\",\"v\":\"1\"},{\"k\":\"bigint\",\"v\":\"1\"},{\"k\":\"bigint\",\"v\":\"1\"}]}"
       }
     },
     {
       "key": "eval|bigint|ones#1: ones(3, 5)",
       "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "Collection initializers should construct bigint zero and one elements. (#1875)",
+      "verdict": "by-design",
+      "note": "Native collection initializers preserve bigint dimension operands in their zero and one entries (#1875).",
       "sample": {
         "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":1}]},{\"k\":\"Ar...",
-        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":1},{\"k\":\"BigNumber\",\"v\":1},{\"k\":\"BigNumber\",\"v\":1},{\"k\":\"BigNumber\",\"v\":1},{\"k\":\"BigNumber\",\"v..."
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"bigint\",\"v\":\"1\"},{\"k\":\"bigint\",\"v\":\"1\"},{\"k\":\"bigint\",\"v\":\"1\"},{\"k\":\"bigint\",\"v\":\"1\"},{\"k\":\"bigint\",\"v\":\"1\"}]..."
       }
     },
     {
       "key": "eval|bigint|ones#2: ones([2,3]) * 4.5",
-      "cls": "ok->both-throw",
+      "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "Error: Parameters in function ones must be positive integers",
-        "native": "Error: Parameters in function ones must be positive integers"
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":4.5},{\"k\":\"number\",\"v\":4.5},{\"k\":\"number\",\"v\":4.5}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":4.5},{\"k..."
       }
     },
     {
@@ -4415,16 +4394,6 @@
       }
     },
     {
-      "key": "eval|bigint|qr#0: qr([[1, -1,  4], [1,  4, -2], [1,  4,  2], [1,  -1, 0]])",
-      "cls": "kind-differs->native-missing",
-      "verdict": "gap",
-      "note": "number: \"bigint\": a non-integer number (pi, e) mixed with a bigint is converted to Fraction/BigNumber and throws \"Cannot implicitly convert\"; mathjs converts to number (numberFallback \"number\")",
-      "sample": {
-        "mathjs": "{\"k\":\"Object\",\"v\":[[\"Q\",{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0.5},{\"k\":\"number\",\"v\":-0.5},{\"k\":\"number\",\"v\":0.5},{\"k\":\"number\",\"v\":0.5...",
-        "native": "TypeError: Cannot implicitly convert a number to a Fraction when there will be a loss of precision (value: -1.9999999999999996). Use func..."
-      }
-    },
-    {
       "key": "eval|bigint|quantileSeq#0: quantileSeq([3, -1, 5, 7], 0.5)",
       "cls": "ok->kind-differs",
       "sample": {
@@ -4454,8 +4423,8 @@
       "verdict": "gap",
       "note": "randomInt returns a number for bigint bounds; the result should preserve bigint.",
       "sample": {
-        "mathjs": "{\"k\":\"bigint\",\"v\":\"13\"}",
-        "native": "{\"k\":\"number\",\"v\":15}"
+        "mathjs": "<random draw: value not recorded>",
+        "native": "<random draw: value not recorded>"
       }
     },
     {
@@ -4787,21 +4756,21 @@
     {
       "key": "eval|bigint|squeeze#0: a = zeros(3,2,1)",
       "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "Collection initializers should construct bigint zero and one elements. (#1875)",
+      "verdict": "by-design",
+      "note": "Native collection initializers preserve bigint dimension operands in their zero and one entries (#1875).",
       "sample": {
         "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0}]}]},{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",...",
-        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":0}]},{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":0}]}]},{\"k\":\"Array\",\"v\":[{\"k\":\"A..."
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"bigint\",\"v\":\"0\"}]},{\"k\":\"Array\",\"v\":[{\"k\":\"bigint\",\"v\":\"0\"}]}]},{\"k\":\"Array\",\"v\":[{\"k\":\"Arr..."
       }
     },
     {
       "key": "eval|bigint|squeeze#2: b = zeros(1,1,3)",
       "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "Collection initializers should construct bigint zero and one elements. (#1875)",
+      "verdict": "by-design",
+      "note": "Native collection initializers preserve bigint dimension operands in their zero and one entries (#1875).",
       "sample": {
         "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":0}]}]}]}",
-        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":0},{\"k\":\"BigNumber\",\"v\":0},{\"k\":\"BigNumber\",\"v\":0}]}]}]}"
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"bigint\",\"v\":\"0\"},{\"k\":\"bigint\",\"v\":\"0\"},{\"k\":\"bigint\",\"v\":\"0\"}]}]}]}"
       }
     },
     {
@@ -5049,21 +5018,21 @@
     {
       "key": "eval|bigint|zeros#0: zeros(3)",
       "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "Collection initializers should construct bigint zero and one elements. (#1875)",
+      "verdict": "by-design",
+      "note": "Native collection initializers preserve bigint dimension operands in their zero and one entries (#1875).",
       "sample": {
         "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":0}]}",
-        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"BigNumber\",\"v\":0},{\"k\":\"BigNumber\",\"v\":0},{\"k\":\"BigNumber\",\"v\":0}]}"
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"bigint\",\"v\":\"0\"},{\"k\":\"bigint\",\"v\":\"0\"},{\"k\":\"bigint\",\"v\":\"0\"}]}"
       }
     },
     {
       "key": "eval|bigint|zeros#1: zeros(3, 5)",
       "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "Collection initializers should construct bigint zero and one elements. (#1875)",
+      "verdict": "by-design",
+      "note": "Native collection initializers preserve bigint dimension operands in their zero and one entries (#1875).",
       "sample": {
         "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":0}]},{\"k\":\"Ar...",
-        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":0},{\"k\":\"BigNumber\",\"v\":0},{\"k\":\"BigNumber\",\"v\":0},{\"k\":\"BigNumber\",\"v\":0},{\"k\":\"BigNumber\",\"v..."
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"bigint\",\"v\":\"0\"},{\"k\":\"bigint\",\"v\":\"0\"},{\"k\":\"bigint\",\"v\":\"0\"},{\"k\":\"bigint\",\"v\":\"0\"},{\"k\":\"bigint\",\"v\":\"0\"}]..."
       }
     },
     {
@@ -5402,8 +5371,8 @@
       "verdict": "other-package",
       "note": "expression matrix literals are Arrays natively under the default matrix: \"Matrix\" (pass-2 package \"expression features\")",
       "sample": {
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":3}]}",
-        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":1}]}"
+        "mathjs": "<random draw: value not recorded>",
+        "native": "<random draw: value not recorded>"
       }
     },
     {
@@ -5412,8 +5381,8 @@
       "verdict": "other-package",
       "note": "expression matrix literals are Arrays natively under the default matrix: \"Matrix\" (pass-2 package \"expression features\")",
       "sample": {
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":3}]}",
-        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":1}]}"
+        "mathjs": "<random draw: value not recorded>",
+        "native": "<random draw: value not recorded>"
       }
     },
     {
@@ -5422,8 +5391,8 @@
       "verdict": "other-package",
       "note": "expression matrix literals are Arrays natively under the default matrix: \"Matrix\" (pass-2 package \"expression features\")",
       "sample": {
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":1}]}",
-        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":3}]}"
+        "mathjs": "<random draw: value not recorded>",
+        "native": "<random draw: value not recorded>"
       }
     },
     {
@@ -5632,8 +5601,8 @@
       "verdict": "equivalent",
       "note": "under matrix: \"Array\" the containers agree (the default-config kind difference disappears)",
       "sample": {
-        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":1}]}",
-        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":6}]}"
+        "mathjs": "<random draw: value not recorded>",
+        "native": "<random draw: value not recorded>"
       }
     },
     {
@@ -5642,8 +5611,8 @@
       "verdict": "equivalent",
       "note": "under matrix: \"Array\" the containers agree (the default-config kind difference disappears)",
       "sample": {
-        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":1}]}",
-        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":1}]}"
+        "mathjs": "<random draw: value not recorded>",
+        "native": "<random draw: value not recorded>"
       }
     },
     {
@@ -5652,8 +5621,8 @@
       "verdict": "equivalent",
       "note": "under matrix: \"Array\" the containers agree (the default-config kind difference disappears)",
       "sample": {
-        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":3}]}",
-        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":6},{\"k\":\"number\",\"v\":1}]}"
+        "mathjs": "<random draw: value not recorded>",
+        "native": "<random draw: value not recorded>"
       }
     },
     {
