@@ -62,6 +62,7 @@ const REFUSED: Readonly<Record<string, readonly string[]>> = {
   complex: [],
   fraction: ['addSub', 'scaledBound', 'truncBound'],
   bignumber: [
+    'absoluteRatio',
     'alignExponents',
     'clamp',
     'decimalPlaces',
@@ -73,6 +74,8 @@ const REFUSED: Readonly<Record<string, readonly string[]>> = {
     'shouldRound',
     'significantDigits',
     'toFixedInternal',
+    'toFraction',
+    'toNearest',
     'toRadixString',
   ],
   resultSet: [],

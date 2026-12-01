@@ -15,6 +15,7 @@
  * @packageDocumentation
  */
 
+import { unaryVectorTransform, binaryVectorTransform } from './vector-transform.js';
 import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 import { windowFunctionCore, type SpectralSegmentOptions } from '../signal/spectral-segments.js';
 import { mathTyped } from '@danielsimonjr/mathts-core';
@@ -635,12 +636,12 @@ export function unwrapPhase(phase: number[]): number[] {
  *
  * @param x - Input signal
  * @returns DCT coefficients
- * @throws TypeError if `x` is not an array or a typed array (a Matrix is rejected by name)
+ * @throws TypeError if `x` has an unsupported shape or contains an invalid sample
  *
  * @example
  * dct([1, 2, 3, 4]) // DCT-II coefficients
  */
-export function dct(x: number[]): number[] {
+export const dct = /* @__PURE__ */ unaryVectorTransform('dct', (x: number[]): number[] => {
   const samples = toSamples('dct', x);
   const N: i32 = samples.length;
 
@@ -653,16 +654,16 @@ export function dct(x: number[]): number[] {
     result[k] = sum * (k === 0 ? Math.sqrt(1 / N) : Math.sqrt(2 / N));
   }
   return result;
-}
+});
 
 /**
  * Inverse Discrete Cosine Transform (Type III).
  *
  * @param X - DCT coefficients
  * @returns Reconstructed signal
- * @throws TypeError if `X` is not an array or a typed array (a Matrix is rejected by name)
+ * @throws TypeError if `X` has an unsupported shape or contains an invalid sample
  */
-export function idct(X: number[]): number[] {
+export const idct = /* @__PURE__ */ unaryVectorTransform('idct', (X: number[]): number[] => {
   const coeffs = toSamples('idct', X);
   const N: i32 = coeffs.length;
 
@@ -675,7 +676,7 @@ export function idct(X: number[]): number[] {
     result[n] = sum;
   }
   return result;
-}
+});
 
 // =============================================================================
 // Discrete Sine Transform (DST-II / DST-III)
@@ -686,9 +687,9 @@ export function idct(X: number[]): number[] {
  *
  * @param x - Input signal
  * @returns DST coefficients
- * @throws TypeError if `x` is not an array or a typed array (a Matrix is rejected by name)
+ * @throws TypeError if `x` has an unsupported shape or contains an invalid sample
  */
-export function dst(x: number[]): number[] {
+export const dst = /* @__PURE__ */ unaryVectorTransform('dst', (x: number[]): number[] => {
   const samples = toSamples('dst', x);
   const N: i32 = samples.length;
 
@@ -701,16 +702,16 @@ export function dst(x: number[]): number[] {
     result[k] = sum * Math.sqrt(2 / N);
   }
   return result;
-}
+});
 
 /**
  * Inverse Discrete Sine Transform (Type III).
  *
  * @param X - DST coefficients
  * @returns Reconstructed signal
- * @throws TypeError if `X` is not an array or a typed array (a Matrix is rejected by name)
+ * @throws TypeError if `X` has an unsupported shape or contains an invalid sample
  */
-export function idst(X: number[]): number[] {
+export const idst = /* @__PURE__ */ unaryVectorTransform('idst', (X: number[]): number[] => {
   const coeffs = toSamples('idst', X);
   const N: i32 = coeffs.length;
 
@@ -724,7 +725,7 @@ export function idst(X: number[]): number[] {
     result[n] = sum;
   }
   return result;
-}
+});
 
 // =============================================================================
 // Discrete Wavelet Transform (Haar)
@@ -936,7 +937,7 @@ export function invFourier(F: (omega: f64) => { re: f64; im: f64 }, omega: numbe
  *
  * @param x - Real input signal
  * @returns Imaginary part of the analytic signal
- * @throws TypeError if `x` is not an array or a typed array (a Matrix is rejected by name)
+ * @throws TypeError if `x` has an unsupported shape or contains an invalid sample
  */
 export function hilbertTransform(x: number[]): number[] {
   const samples = toSamples('hilbertTransform', x);
@@ -990,7 +991,7 @@ export function hilbertTransform(x: number[]): number[] {
  * @param x - Input signal
  * @param opts - { windowSize, hopSize, window }
  * @returns `{ magnitude: number[][], frequencies: number[], times: number[] }`
- * @throws TypeError if `x` is not an array or a typed array (a Matrix is rejected by name)
+ * @throws TypeError if `x` has an unsupported shape or contains an invalid sample
  * @throws RangeError if the window has no power (a Hann window of length 2 is all zeros)
  */
 export function spectrogram(
@@ -1349,7 +1350,7 @@ export function resample(x: number[], newRate: f64, oldRate?: f64): number[] {
  * @param x - Input signal
  * @param n - Window size (default 3). An even size is increased by one.
  * @returns Filtered signal
- * @throws TypeError if `x` is not an array or a typed array (a Matrix is rejected by name)
+ * @throws TypeError if `x` has an unsupported shape or contains an invalid sample
  * @throws RangeError if `n` is not a positive integer
  */
 export function medfilt(x: number[], n: i32 = 3): number[] {
@@ -1430,19 +1431,22 @@ export function windowFunction(n: i32 | string, type?: string | i32): number[] {
  * @param b - Second signal
  * @returns Convolution result (length a.length + b.length - 1)
  */
-export function convolve(a: number[], b: number[]): number[] {
-  const na: i32 = a.length;
-  const nb: i32 = b.length;
-  if (na === 0 || nb === 0) return [];
-  const len: i32 = na + nb - 1;
-  const result: number[] = new Array(len).fill(0);
-  for (let i: i32 = 0; i < na; i++) {
-    for (let j: i32 = 0; j < nb; j++) {
-      result[i + j] += a[i] * b[j];
+export const convolve = /* @__PURE__ */ binaryVectorTransform(
+  'convolve',
+  (a: number[], b: number[]): number[] => {
+    const na: i32 = a.length;
+    const nb: i32 = b.length;
+    if (na === 0 || nb === 0) return [];
+    const len: i32 = na + nb - 1;
+    const result: number[] = new Array(len).fill(0);
+    for (let i: i32 = 0; i < na; i++) {
+      for (let j: i32 = 0; j < nb; j++) {
+        result[i + j] += a[i] * b[j];
+      }
     }
+    return result;
   }
-  return result;
-}
+);
 
 /**
  * Cross-correlation of two signals (alias).
@@ -1451,9 +1455,12 @@ export function convolve(a: number[], b: number[]): number[] {
  * @param b - Second signal
  * @returns Cross-correlation result
  */
-export function correlate(a: number[], b: number[]): number[] {
-  return crossCorrelation(a, b);
-}
+export const correlate = /* @__PURE__ */ binaryVectorTransform(
+  'correlate',
+  (a: number[], b: number[]): number[] => {
+    return crossCorrelation(a, b);
+  }
+);
 
 // =============================================================================
 // Export All Signal Functions
