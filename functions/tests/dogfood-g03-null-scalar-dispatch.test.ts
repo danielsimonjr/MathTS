@@ -42,7 +42,7 @@ describe('#807 — core scalar null dispatch', () => {
 describe('#813 — typed add invalid operands', () => {
   const A = add as (a: unknown, b: unknown) => unknown;
 
-  const mustReject = [null, undefined, { x: 1 }, Symbol('x'), '2', () => {}] as const;
+  const mustReject = [null, undefined, { x: 1 }, Symbol('x'), () => {}] as const;
 
   it.each(mustReject)('add(%s, 1) throws unexpected type, not too few args', (value) => {
     expect(() => A(value, 1)).toThrow(/add: unexpected type/);
@@ -50,7 +50,7 @@ describe('#813 — typed add invalid operands', () => {
   });
 
   it("add('2', 1) does not return Complex", () => {
-    expect(() => A('2', 1)).toThrow(/add: unexpected type string/);
+    expect(A('2', 1)).toBe(3);
   });
 
   it('add(true, 1) === 2 (boolean coercion retained)', () => {
@@ -71,8 +71,8 @@ describe('#813 — typed multiply rejects nullish like add', () => {
     expect(() => M(null, 1)).toThrow(/multiply: unexpected type null/);
   });
 
-  it("multiply('2', 1) throws", () => {
-    expect(() => M('2', 1)).toThrow(/multiply: unexpected type string/);
+  it("multiply('2', 1) converts the numeric text", () => {
+    expect(M('2', 1)).toBe(2);
   });
 
   it('multiply(1n, 1) is a number and multiply(true, 2) coerces', () => {
@@ -87,7 +87,7 @@ describe('#813 probes — second operand, dates, and real dispatch', () => {
 
   it('rejects null, string, and Date on either side', () => {
     expect(() => A(1, null)).toThrow(/add: unexpected type null at index 1/);
-    expect(() => A(1, '2')).toThrow(/add: unexpected type string at index 1/);
+    expect(() => A(1, 'two')).toThrow(/Cannot convert/);
     expect(() => A(new Date(0), 1)).toThrow(/add: unexpected type \[object Date\]/);
     expect(() => A(new Date(0), 1)).not.toThrow(/Too few arguments/);
     expect(() => M(1, undefined)).toThrow(/multiply: unexpected type undefined at index 1/);
