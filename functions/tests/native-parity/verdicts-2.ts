@@ -266,14 +266,6 @@ export const EXAMPLE_PATTERNS: ReadonlyArray<VerdictPattern> = [
     /^ok->kind-differs$/,
   ],
   [
-    /^eval\|BigNumber\|diag#/,
-    v(
-      'needs-review',
-      'diag(1:3) under BigNumber: native fills the off-diagonal with number 0 next to BigNumber entries (a mixed-type matrix); mathjs uses BigNumber zeros'
-    ),
-  ],
-
-  [
     /^unsafe\|/,
     v('by-design', 'assignment and function definition need { unsafe: true } (#1824, plan S3)'),
   ],
@@ -281,8 +273,8 @@ export const EXAMPLE_PATTERNS: ReadonlyArray<VerdictPattern> = [
 
 export const CLASS_VERDICTS: Readonly<Record<string, Verdict>> = {
   'Complex.prototype.valueOf()': v(
-    'needs-review',
-    'native valueOf() is |z| (so z1 < z2 compares magnitudes); mathjs returns the string form'
+    'by-design',
+    'Native numeric coercion returns the magnitude, as documented in docs/datatypes/complex_numbers.md and tested in core/tests/types/complex.test.ts.'
   ),
   'BigNumber.prototype.valueOf()': v(
     'by-design',
@@ -314,11 +306,6 @@ export const CLASS_VERDICTS: Readonly<Record<string, Verdict>> = {
 };
 
 export const CLASS_PATTERNS: ReadonlyArray<VerdictPattern> = [
-  [
-    /^Complex\.static\./,
-    v('gap', 'Complex constants ZERO ONE I PI E EPSILON INFINITY NAN (pass 1 work package 9)'),
-  ],
-
   [
     /^BigNumber\.prototype\.(divToInt|dividedToIntegerBy)\(/,
     v('equivalent-route', 'fix(divide(a, b)); no single member'),
