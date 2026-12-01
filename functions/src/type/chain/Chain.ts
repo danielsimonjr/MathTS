@@ -13,11 +13,15 @@ export type ChainJSON = JsonTagged<'Chain', { value: unknown }>;
 /**
  * Chain instance interface
  */
-export interface ChainInstance {
+export interface ChainInstance<T = unknown> {
   type: 'Chain';
   isChain: true;
-  value: unknown;
-  done(): unknown;
+  value: T;
+  pipe<Args extends unknown[], R>(
+    fn: (value: T, ...args: Args) => R,
+    ...args: Args
+  ): ChainInstance<R extends ChainInstance<infer U> ? U : R>;
+  done(): T;
   valueOf(): unknown;
   toString(): string;
   toJSON(): ChainJSON;
@@ -129,6 +133,15 @@ export const createChainClass = /* #__PURE__ */ factory(
      */
     Chain.prototype.type = 'Chain';
     Chain.prototype.isChain = true;
+
+    /** Apply an imported function with the current value as its first argument. */
+    Chain.prototype.pipe = function (
+      this: ChainInstance,
+      fn: (value: unknown, ...args: unknown[]) => unknown,
+      ...args: unknown[]
+    ): ChainInstance {
+      return new (Chain as unknown as ChainConstructor)(fn(this.value, ...args));
+    };
 
     /**
      * Close the chain. Returns the final value.
