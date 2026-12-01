@@ -66,6 +66,8 @@ export { workerKernel } from './worker-kernels.js';
 // Geometry functions (pure math)
 export * from './geometry.js';
 
+export { fftshift, ifftshift, rfft, irfft } from '../signal/fft-helpers.js';
+
 // Algebra functions (polynomial, expression manipulation)
 export * from './algebra.js';
 export { typedAlgebra } from './algebra.js';
