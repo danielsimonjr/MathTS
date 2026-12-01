@@ -63,16 +63,12 @@ const DATATYPE = v(
   'other-package',
   'matrix(data, format, datatype) / sparse(data, datatype) ignore the datatype argument (pass-2 package "expression features")'
 );
-const STRING_ADD = v(
-  'gap',
-  'add and multiply refuse string operands (their variadic fast paths check the type first); subtract, divide, pow and the others convert strings like mathjs'
-);
+
 export const EXAMPLE_VERDICTS: Readonly<Record<string, Verdict>> = {
   'eval|bigint|atan2#1: angle = 60 deg in rad': v(
     'gap',
     'The radian magnitude contains pi; its finite Fraction is only an approximation.'
   ),
-  'eval|default|add#4: "2.3" + "4"': STRING_ADD,
   'eval|default|eigs#1: eigs([[1, 2, 3], [4, 5, 6], [7, 8, 9]], { precision: 1e-6, eigenvectors: false })':
     v(
       'native-better',
@@ -108,6 +104,13 @@ export const EXAMPLE_VERDICTS: Readonly<Record<string, Verdict>> = {
 };
 
 export const EXAMPLE_PATTERNS: ReadonlyArray<VerdictPattern> = [
+  [
+    /^eval\|(BigNumber|Fraction)\|add#4:/,
+    v(
+      'by-design',
+      'Arithmetic converts numeric text directly to the configured BigNumber or Fraction (#1876).'
+    ),
+  ],
   [
     /^eval\|bigint\|LOG(2|10)E#1:/,
     v(
@@ -155,7 +158,15 @@ export const EXAMPLE_PATTERNS: ReadonlyArray<VerdictPattern> = [
     ),
     /->kind-differs$/,
   ],
-  [/^eval\|[^|]+\|(pow#[34]|schur)/, NONNUMBER_MATRIX],
+  [
+    /^eval\|Fraction\|schur#[02]:/,
+    v(
+      'native-better',
+      'Native decimal Schur factors reconstruct the rational input and preserve orthogonality (#1875).'
+    ),
+    /->mathjs-throws-native-returns$/,
+  ],
+  [/^eval\|[^|]+\|pow#[34]/, NONNUMBER_MATRIX],
   [
     /^eval\|bigint\|setMultiplicity#/,
     v(
@@ -321,10 +332,6 @@ export const CLASS_PATTERNS: ReadonlyArray<VerdictPattern> = [
 ];
 
 export const OPTION_VERDICTS: Readonly<Record<string, Verdict>> = {
-  'add|strings': STRING_ADD,
-  'add|string+number': STRING_ADD,
-  'multiply|strings': STRING_ADD,
-  'multiply|string*number': STRING_ADD,
   'eigs|complex': v('equivalent', 'the same eigenvalues +-i in another order'),
 
   'isNumeric|every kind': v('equivalent', 'isNumeric(chain) is false natively; mathjs throws'),

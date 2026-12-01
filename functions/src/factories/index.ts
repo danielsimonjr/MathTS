@@ -3254,7 +3254,7 @@ const createSelectedEigs: typeof createEigs = /* #__PURE__ */ factory(
 
 const createSelectedSchur: typeof createSchur = /* #__PURE__ */ factory(
   'schur',
-  [...createSchur.dependencies, 'identity', 'multiply', 'norm', 'qr', 'subtract'],
+  [...createSchur.dependencies, 'identity', 'norm', 'subtract'],
   (deps: Record<string, unknown>) => createSchur(deps)
 );
 

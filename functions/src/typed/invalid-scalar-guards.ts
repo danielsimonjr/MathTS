@@ -1,13 +1,16 @@
 /**
  * Guards for typed `add` / `multiply`: reject operands that must not be coerced
- * (nullish, strings, plain objects, dates, …). Typed-function conversions (e.g. string→number)
+ * (nullish, nonnumeric strings, plain objects, dates, …). Typed-function conversions (e.g. string→number)
  * run before signature tests, so explicit `string, any` signatures do not fire; these
  * checks run before dispatch instead.
  *
  * Two numbers skip the scan. That is the hot path (`add(1, 2)`); the checks exist
  * for values typed-function would convert or report as a missing argument.
  */
-import { isBigNumber, isComplex, isDual, isFraction } from '@danielsimonjr/mathts-core';
+import { isBigNumber, isComplex, isDual, isFraction, mathTyped } from '@danielsimonjr/mathts-core';
+import { safeNumberType } from '../utils/number.js';
+import type { ConfigOptions } from '../core/config.js';
+import { factoryScope } from '../factories/scope.js';
 import { isNativeMatrix } from '@danielsimonjr/mathts-matrix';
 
 /** Human-readable label for a rejected operand in a `TypeError` message. */
@@ -59,9 +62,23 @@ export function rejectInvalidBinaryScalars(fn: string, args: unknown[]): void {
   }
 }
 
+/** Convert numeric text through the registered scalar conversions before arithmetic dispatch. */
+export function numericOperand(text: string, other?: unknown): unknown {
+  if (text.trim() === '' || Number.isNaN(Number(text))) {
+    throw new TypeError(`Cannot convert "${text}" to a number`);
+  }
+  const config = factoryScope.config as ConfigOptions;
+  const type = isBigNumber(other)
+    ? 'BigNumber'
+    : isFraction(other)
+      ? 'Fraction'
+      : safeNumberType(text, config);
+  return mathTyped.convert(text, type);
+}
+
 /**
  * Run invalid-scalar checks before typed-function dispatch (incl. conversions).
- * Two numbers skip the scan and call `typedFn` directly.
+ * Two numbers skip conversion and call `typedFn` directly.
  */
 export function withBinaryScalarGuards<T extends (...args: never[]) => unknown>(
   name: string,
@@ -69,6 +86,7 @@ export function withBinaryScalarGuards<T extends (...args: never[]) => unknown>(
   denseBinary: (a: unknown, b: unknown) => unknown
 ): T {
   const guarded = function (this: unknown, ...args: Parameters<T>) {
+    const operands: unknown[] = args;
     const a = args[0];
     const b = args[1];
     if (typeof a === 'number' && typeof b === 'number') {
@@ -78,7 +96,9 @@ export function withBinaryScalarGuards<T extends (...args: never[]) => unknown>(
       const result = denseBinary(a, b);
       if (result !== undefined) return result;
     }
-    rejectInvalidBinaryScalars(name, args as unknown[]);
+    if (typeof a === 'string') operands[0] = numericOperand(a, b);
+    if (typeof b === 'string') operands[1] = numericOperand(b, a);
+    rejectInvalidBinaryScalars(name, operands);
     return typedFn.apply(this, args);
   };
   Object.defineProperty(guarded, 'name', { value: name });
