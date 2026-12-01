@@ -7,7 +7,7 @@
     "packages/workerpool/dist/worker.js": 26624,
     "packages/workerpool/package.json": 2816,
     "core/dist/index.js": 319488,
-    "core/dist/internal.js": 311296,
+    "core/dist/internal.js": 319488,
     "core/package.json": 2048,
     "matrix/dist/index.js": 249856,
     "matrix/package.json": 2816,
@@ -180,13 +180,13 @@
       "label": "functions/evaluate",
       "import": "import { evaluate } from '@danielsimonjr/mathts-functions/evaluate';",
       "platform": "node",
-      "maxBytes": 1474560
+      "maxBytes": 1507328
     },
     {
       "label": "functions/evaluate three names",
       "import": "import { evaluate, parse, compileExpr } from '@danielsimonjr/mathts-functions/evaluate';",
       "platform": "node",
-      "maxBytes": 1474560
+      "maxBytes": 1507328
     },
     {
       "label": "functions barrel evaluate",

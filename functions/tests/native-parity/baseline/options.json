@@ -6,8 +6,8 @@
     "kind-differs": 2,
     "mathjs-throws-native-returns": 4,
     "native-missing": 4,
-    "ok": 472,
-    "value-differs": 17
+    "ok": 474,
+    "value-differs": 15
   },
   "entries": [
     {
@@ -36,16 +36,6 @@
       "sample": {
         "mathjs": "RangeError: number of decimals in ceil number must be in range 0-15",
         "native": "RangeError: number of decimals in ceil number must be in range 0-15"
-      }
-    },
-    {
-      "key": "compareText|array",
-      "cls": "value-differs",
-      "verdict": "native-wrong",
-      "note": "compareText / equalText of a string and a collection are element-wise in mathjs ([1, 0, -1], [false, true, false]); native compares with the joined string \"A,B,C\" and returns one scalar",
-      "sample": {
-        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":-1}]}",
-        "native": "{\"k\":\"number\",\"v\":1}"
       }
     },
     {
@@ -86,16 +76,6 @@
       "sample": {
         "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[0,1]},{\"k\":\"Complex\",\"v\":[0,-1]}]}",
         "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[0,-1]},{\"k\":\"Complex\",\"v\":[0,1]}]}"
-      }
-    },
-    {
-      "key": "equalText|array",
-      "cls": "value-differs",
-      "verdict": "native-wrong",
-      "note": "compareText / equalText of a string and a collection are element-wise in mathjs ([1, 0, -1], [false, true, false]); native compares with the joined string \"A,B,C\" and returns one scalar",
-      "sample": {
-        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"boolean\",\"v\":false},{\"k\":\"boolean\",\"v\":true},{\"k\":\"boolean\",\"v\":false}]}",
-        "native": "{\"k\":\"boolean\",\"v\":false}"
       }
     },
     {
@@ -396,8 +376,8 @@
       "verdict": "needs-review",
       "note": "pickRandom(Matrix, { number }) returns an Array natively, a Matrix in mathjs",
       "sample": {
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":3}]}",
-        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1}]}"
+        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":4}]}",
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":3}]}"
       }
     },
     {
@@ -414,8 +394,8 @@
       "verdict": "gap",
       "note": "randomInt(1n, 6n) returns a number natively; mathjs returns a bigint",
       "sample": {
-        "mathjs": "{\"k\":\"bigint\",\"v\":\"1\"}",
-        "native": "{\"k\":\"number\",\"v\":3}"
+        "mathjs": "{\"k\":\"bigint\",\"v\":\"5\"}",
+        "native": "{\"k\":\"number\",\"v\":4}"
       }
     },
     {

@@ -11,17 +11,17 @@
     "native-missing->both-throw": 4,
     "needs-unsafe": 119,
     "not-run": 10,
-    "ok": 1784,
-    "ok->both-throw": 137,
-    "ok->kind-differs": 134,
-    "ok->mathjs-throws-native-returns": 269,
-    "ok->native-missing": 55,
-    "ok->value-differs": 24,
-    "same-as-default": 3002,
-    "value-differs": 18,
+    "ok": 1786,
+    "ok->both-throw": 136,
+    "ok->kind-differs": 135,
+    "ok->mathjs-throws-native-returns": 270,
+    "ok->native-missing": 42,
+    "ok->value-differs": 25,
+    "same-as-default": 3015,
+    "value-differs": 16,
     "value-differs->both-throw": 8,
     "value-differs->mathjs-throws-native-returns": 2,
-    "value-differs->native-missing": 6
+    "value-differs->native-missing": 4
   },
   "entries": [
     {
@@ -377,7 +377,7 @@
       "cls": "kind-differs->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function pickRandom (expected: number or Array or Matrix or Object or bigint or string or boole...",
-        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":3},{\"k\":\"BigNumber\",\"v\":1}]}"
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":6},{\"k\":\"BigNumber\",\"v\":1}]}"
       }
     },
     {
@@ -439,7 +439,7 @@
       "note": "size / dimension arguments given as BigNumber, Fraction or bigint (what a literal is under the config) are refused: reshape([...], [2, 3]) \"Invalid size for dimension\", random([2, 3]) under bigint",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function random (expected: number or Array or Matrix or bigint or string or boolean, actual: Bi...",
-        "native": "{\"k\":\"number\",\"v\":12.45569093}"
+        "native": "{\"k\":\"number\",\"v\":14.51456268}"
       }
     },
     {
@@ -449,7 +449,7 @@
       "note": "size / dimension arguments given as BigNumber, Fraction or bigint (what a literal is under the config) are refused: reshape([...], [2, 3]) \"Invalid size for dimension\", random([2, 3]) under bigint",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function randomInt (expected: number or bigint or Array or Matrix or string or boolean, actual:...",
-        "native": "{\"k\":\"number\",\"v\":13}"
+        "native": "{\"k\":\"number\",\"v\":18}"
       }
     },
     {
@@ -459,7 +459,7 @@
       "note": "size / dimension arguments given as BigNumber, Fraction or bigint (what a literal is under the config) are refused: reshape([...], [2, 3]) \"Invalid size for dimension\", random([2, 3]) under bigint",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function randomInt (expected: number or bigint or string or boolean, actual: BigNumber, index: 1)",
-        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":8},{\"k\":\"number\",\"v\":6},{\"k\":\"number\",\"v\":3}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0},{\"k\":\"numbe..."
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":7},{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":6}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":3},{\"k\":\"numbe..."
       }
     },
     {
@@ -673,11 +673,21 @@
     {
       "key": "eval|BigNumber|zpk2tf#0: zpk2tf([1, 2], [-1, -2], 1)",
       "cls": "ok->mathjs-throws-native-returns",
-      "verdict": "native-wrong",
-      "note": "zpk2tf([1, 2], [-1, -2]) under number: \"bigint\" / \"Fraction\": native coefficients contain NaN or differ; (x-1)(x-2) / ((x+1)(x+2)) has coefficients [1, -3, 2] / [1, 3, 2] exactly",
+      "verdict": "native-better",
+      "note": "zpk2tf([1, 2], [-1, -2]): (x-1)(x-2) / ((x+1)(x+2)) has the coefficients [1, -3, 2] / [1, 3, 2] exactly. Native expands bigint, Fraction and BigNumber roots in their own type and gives exactly that (#1878); mathjs gives Infinity coefficients under bigint and Fraction, refuses a non-number gain, and turns BigNumber roots into Complex numbers. Complex roots take the Complex route on both sides",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function zpk2tf (expected: number or bigint or string or boolean, actual: BigNumber, index: 2)",
-        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[1,0]},{\"k\":\"Complex\",\"v\":[-3,0]},{\"k\":\"Complex\",\"v\":[2,0]}]},{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[1,..."
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":1},{\"k\":\"BigNumber\",\"v\":-3},{\"k\":\"BigNumber\",\"v\":2}]},{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":1},{\"k\"..."
+      }
+    },
+    {
+      "key": "eval|BigNumber|zpk2tf#1: zpk2tf([1, 2], [-1, -2])",
+      "cls": "ok->kind-differs",
+      "verdict": "native-better",
+      "note": "zpk2tf([1, 2], [-1, -2]): (x-1)(x-2) / ((x+1)(x+2)) has the coefficients [1, -3, 2] / [1, 3, 2] exactly. Native expands bigint, Fraction and BigNumber roots in their own type and gives exactly that (#1878); mathjs gives Infinity coefficients under bigint and Fraction, refuses a non-number gain, and turns BigNumber roots into Complex numbers. Complex roots take the Complex route on both sides",
+      "sample": {
+        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[1,0]},{\"k\":\"Complex\",\"v\":[-3,0]},{\"k\":\"Complex\",\"v\":[2,0]}]},{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[1,...",
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":1},{\"k\":\"BigNumber\",\"v\":-3},{\"k\":\"BigNumber\",\"v\":2}]},{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":1},{\"k\"..."
       }
     },
     {
@@ -1820,10 +1830,10 @@
     },
     {
       "key": "eval|Fraction|hypot#3: hypot([3, 4, 5])",
-      "cls": "ok->both-throw",
+      "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "TypeError: hypot: expects number or BigNumber values"
+        "native": "{\"k\":\"BigNumber\",\"v\":7.071067812}"
       }
     },
     {
@@ -2005,41 +2015,11 @@
       }
     },
     {
-      "key": "eval|Fraction|log#4: log(10000, 10)",
-      "cls": "ok->native-missing",
-      "verdict": "gap",
-      "note": "log(Fraction, Fraction) with an exact result (log(10000, 10) = 4) throws \"Cannot implicitly convert a Fraction to BigNumber\"; mathjs returns the Fraction 4",
-      "sample": {
-        "mathjs": "{\"k\":\"Fraction\",\"v\":4}",
-        "native": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction..."
-      }
-    },
-    {
       "key": "eval|Fraction|log#5: log(10000) / log(10)",
       "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
         "native": "{\"k\":\"Complex\",\"v\":[4,0]}"
-      }
-    },
-    {
-      "key": "eval|Fraction|log#6: b = log(1024, 2)",
-      "cls": "ok->native-missing",
-      "verdict": "gap",
-      "note": "the log(Fraction, Fraction) family: log(1024, 2) and the following 2 ^ b fail under number: \"Fraction\"",
-      "sample": {
-        "mathjs": "{\"k\":\"Fraction\",\"v\":10}",
-        "native": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction..."
-      }
-    },
-    {
-      "key": "eval|Fraction|log#7: 2 ^ b",
-      "cls": "ok->native-missing",
-      "verdict": "gap",
-      "note": "the log(Fraction, Fraction) family: log(1024, 2) and the following 2 ^ b fail under number: \"Fraction\"",
-      "sample": {
-        "mathjs": "{\"k\":\"Fraction\",\"v\":1024}",
-        "native": "TypeError: Unexpected type of argument in function pow (expected: number or Fraction or string or boolean or bigint or Complex or BigNumb..."
       }
     },
     {
@@ -2064,16 +2044,6 @@
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
         "native": "{\"k\":\"Complex\",\"v\":[4,0]}"
-      }
-    },
-    {
-      "key": "eval|Fraction|log10#4: log(10000, 10)",
-      "cls": "ok->native-missing",
-      "verdict": "gap",
-      "note": "log(Fraction, Fraction) with an exact result (log(10000, 10) = 4) throws \"Cannot implicitly convert a Fraction to BigNumber\"; mathjs returns the Fraction 4",
-      "sample": {
-        "mathjs": "{\"k\":\"Fraction\",\"v\":4}",
-        "native": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction..."
       }
     },
     {
@@ -2509,7 +2479,7 @@
       "cls": "kind-differs->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function pickRandom (expected: number or Array or Matrix or Object or bigint or string or boole...",
-        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"Fraction\",\"v\":3},{\"k\":\"Fraction\",\"v\":1}]}"
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"Fraction\",\"v\":3},{\"k\":\"Fraction\",\"v\":3}]}"
       }
     },
     {
@@ -2633,7 +2603,7 @@
       "note": "size / dimension arguments given as BigNumber, Fraction or bigint (what a literal is under the config) are refused: reshape([...], [2, 3]) \"Invalid size for dimension\", random([2, 3]) under bigint",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function random (expected: number or Array or Matrix or bigint or string or boolean, actual: Fr...",
-        "native": "{\"k\":\"number\",\"v\":15.72639057}"
+        "native": "{\"k\":\"number\",\"v\":14.72837728}"
       }
     },
     {
@@ -2643,7 +2613,7 @@
       "note": "size / dimension arguments given as BigNumber, Fraction or bigint (what a literal is under the config) are refused: reshape([...], [2, 3]) \"Invalid size for dimension\", random([2, 3]) under bigint",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function randomInt (expected: number or bigint or Array or Matrix or string or boolean, actual:...",
-        "native": "{\"k\":\"number\",\"v\":17}"
+        "native": "{\"k\":\"number\",\"v\":16}"
       }
     },
     {
@@ -2653,7 +2623,7 @@
       "note": "size / dimension arguments given as BigNumber, Fraction or bigint (what a literal is under the config) are refused: reshape([...], [2, 3]) \"Invalid size for dimension\", random([2, 3]) under bigint",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function randomInt (expected: number or bigint or string or boolean, actual: Fraction, index: 1)",
-        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":7},{\"k\":\"number\",\"v\":5},{\"k\":\"number\",\"v\":8}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":9},{\"k\":\"numbe..."
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":5},{\"k\":\"number\",\"v\":5},{\"k\":\"number\",\"v\":4}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":6},{\"k\":\"numbe..."
       }
     },
     {
@@ -3393,28 +3363,28 @@
     {
       "key": "eval|Fraction|zpk2tf#0: zpk2tf([1, 2], [-1, -2], 1)",
       "cls": "ok->mathjs-throws-native-returns",
-      "verdict": "native-wrong",
-      "note": "zpk2tf([1, 2], [-1, -2]) under number: \"bigint\" / \"Fraction\": native coefficients contain NaN or differ; (x-1)(x-2) / ((x+1)(x+2)) has coefficients [1, -3, 2] / [1, 3, 2] exactly",
+      "verdict": "native-better",
+      "note": "zpk2tf([1, 2], [-1, -2]): (x-1)(x-2) / ((x+1)(x+2)) has the coefficients [1, -3, 2] / [1, 3, 2] exactly. Native expands bigint, Fraction and BigNumber roots in their own type and gives exactly that (#1878); mathjs gives Infinity coefficients under bigint and Fraction, refuses a non-number gain, and turns BigNumber roots into Complex numbers. Complex roots take the Complex route on both sides",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function zpk2tf (expected: number or bigint or string or boolean, actual: Fraction, index: 2)",
-        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[1,0]},{\"k\":\"Complex\",\"v\":[\"NaN\",\"NaN\"]},{\"k\":\"Complex\",\"v\":[\"NaN\",\"NaN\"]}]},{\"k\":\"Array\",\"v\":[{\"k\":\"C..."
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Fraction\",\"v\":1},{\"k\":\"Fraction\",\"v\":-3},{\"k\":\"Fraction\",\"v\":2}]},{\"k\":\"Array\",\"v\":[{\"k\":\"Fraction\",\"v\":1},{\"k\":\"Fr..."
       }
     },
     {
       "key": "eval|Fraction|zpk2tf#1: zpk2tf([1, 2], [-1, -2])",
       "cls": "ok->value-differs",
-      "verdict": "native-wrong",
-      "note": "zpk2tf([1, 2], [-1, -2]) under number: \"bigint\" / \"Fraction\": native coefficients contain NaN or differ; (x-1)(x-2) / ((x+1)(x+2)) has coefficients [1, -3, 2] / [1, 3, 2] exactly",
+      "verdict": "native-better",
+      "note": "zpk2tf([1, 2], [-1, -2]): (x-1)(x-2) / ((x+1)(x+2)) has the coefficients [1, -3, 2] / [1, 3, 2] exactly. Native expands bigint, Fraction and BigNumber roots in their own type and gives exactly that (#1878); mathjs gives Infinity coefficients under bigint and Fraction, refuses a non-number gain, and turns BigNumber roots into Complex numbers. Complex roots take the Complex route on both sides",
       "sample": {
         "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[1,0]},{\"k\":\"Complex\",\"v\":[\"Infinity\",\"Infinity\"]},{\"k\":\"Complex\",\"v\":[\"Infinity\",\"Infinity\"]}]},{\"k\":...",
-        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[1,0]},{\"k\":\"Complex\",\"v\":[\"NaN\",\"NaN\"]},{\"k\":\"Complex\",\"v\":[\"NaN\",\"NaN\"]}]},{\"k\":\"Array\",\"v\":[{\"k\":\"C..."
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Fraction\",\"v\":1},{\"k\":\"Fraction\",\"v\":-3},{\"k\":\"Fraction\",\"v\":2}]},{\"k\":\"Array\",\"v\":[{\"k\":\"Fraction\",\"v\":1},{\"k\":\"Fr..."
       }
     },
     {
       "key": "eval|Fraction|zpk2tf#2: zpk2tf([1 - 3i, 2 + 2i], [-1, -2])",
       "cls": "ok->value-differs",
-      "verdict": "native-wrong",
-      "note": "zpk2tf([1, 2], [-1, -2]) under number: \"bigint\" / \"Fraction\": native coefficients contain NaN or differ; (x-1)(x-2) / ((x+1)(x+2)) has coefficients [1, -3, 2] / [1, 3, 2] exactly",
+      "verdict": "native-better",
+      "note": "zpk2tf([1, 2], [-1, -2]): (x-1)(x-2) / ((x+1)(x+2)) has the coefficients [1, -3, 2] / [1, 3, 2] exactly. Native expands bigint, Fraction and BigNumber roots in their own type and gives exactly that (#1878); mathjs gives Infinity coefficients under bigint and Fraction, refuses a non-number gain, and turns BigNumber roots into Complex numbers. Complex roots take the Complex route on both sides",
       "sample": {
         "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[1,0]},{\"k\":\"Complex\",\"v\":[-3,1]},{\"k\":\"Complex\",\"v\":[8,-4]}]},{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[1...",
         "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[1,0]},{\"k\":\"Complex\",\"v\":[-3,1]},{\"k\":\"Complex\",\"v\":[8,-4]}]},{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[1..."
@@ -4264,12 +4234,12 @@
     },
     {
       "key": "eval|bigint|hypot#3: hypot([3, 4, 5])",
-      "cls": "ok->native-missing",
-      "verdict": "gap",
-      "note": "hypot of a bigint collection is refused (\"expects number or BigNumber values\")",
+      "cls": "ok->value-differs",
+      "verdict": "native-better",
+      "note": "hypot([3, 4, 5]) = sqrt(9 + 16 + 25) = sqrt(50) = 7.0710678118654752...; native gives that (a BigNumber, as hypot(3n, 4n, 5n)), mathjs gives 5 under number: \"bigint\"",
       "sample": {
         "mathjs": "{\"k\":\"number\",\"v\":5}",
-        "native": "TypeError: hypot: expects number or BigNumber values"
+        "native": "{\"k\":\"BigNumber\",\"v\":7.071067812}"
       }
     },
     {
@@ -4870,7 +4840,7 @@
       "verdict": "gap",
       "note": "size / dimension arguments given as BigNumber, Fraction or bigint (what a literal is under the config) are refused: reshape([...], [2, 3]) \"Invalid size for dimension\", random([2, 3]) under bigint",
       "sample": {
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0.1806369994},{\"k\":\"number\",\"v\":0.8441469579},{\"k\":\"number\",\"v\":0.6943187887}]},{\"k\":\"Array\",\"v\":...",
+        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0.1571110061},{\"k\":\"number\",\"v\":0.0877136597},{\"k\":\"number\",\"v\":0.5104073123}]},{\"k\":\"Array\",\"v\":...",
         "native": "TypeError: Cannot mix BigInt and other types, use explicit conversions"
       }
     },
@@ -4880,8 +4850,8 @@
       "verdict": "gap",
       "note": "size / dimension arguments given as BigNumber, Fraction or bigint (what a literal is under the config) are refused: reshape([...], [2, 3]) \"Invalid size for dimension\", random([2, 3]) under bigint",
       "sample": {
-        "mathjs": "{\"k\":\"bigint\",\"v\":\"13\"}",
-        "native": "{\"k\":\"number\",\"v\":11}"
+        "mathjs": "{\"k\":\"bigint\",\"v\":\"14\"}",
+        "native": "{\"k\":\"number\",\"v\":18}"
       }
     },
     {
@@ -4890,7 +4860,7 @@
       "verdict": "gap",
       "note": "size / dimension arguments given as BigNumber, Fraction or bigint (what a literal is under the config) are refused: reshape([...], [2, 3]) \"Invalid size for dimension\", random([2, 3]) under bigint",
       "sample": {
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":5},{\"k\":\"number\",\"v\":8}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":8},{\"k\":\"numbe...",
+        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":5},{\"k\":\"number\",\"v\":6},{\"k\":\"number\",\"v\":0}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":4},{\"k\":\"numbe...",
         "native": "TypeError: Cannot mix BigInt and other types, use explicit conversions"
       }
     },
@@ -5169,66 +5139,6 @@
       }
     },
     {
-      "key": "eval|bigint|setDifference#0: setDifference([1, 2, 3, 4], [3, 4, 5, 6])",
-      "cls": "ok->native-missing",
-      "verdict": "native-wrong",
-      "note": "set functions of bigint elements throw \"Do not know how to serialize a BigInt\" (JSON.stringify used as a set key); the sets of [1n, 2n, 3n, 4n] and [3n, 4n, 5n, 6n] are well defined",
-      "sample": {
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"bigint\",\"v\":\"1\"},{\"k\":\"bigint\",\"v\":\"2\"}]}",
-        "native": "TypeError: Do not know how to serialize a BigInt"
-      }
-    },
-    {
-      "key": "eval|bigint|setDifference#1: setDifference([[1, 2], [3, 4]], [[3, 4], [5, 6]])",
-      "cls": "ok->native-missing",
-      "verdict": "native-wrong",
-      "note": "set functions of bigint elements throw \"Do not know how to serialize a BigInt\" (JSON.stringify used as a set key); the sets of [1n, 2n, 3n, 4n] and [3n, 4n, 5n, 6n] are well defined",
-      "sample": {
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"bigint\",\"v\":\"1\"},{\"k\":\"bigint\",\"v\":\"2\"}]}",
-        "native": "TypeError: Do not know how to serialize a BigInt"
-      }
-    },
-    {
-      "key": "eval|bigint|setIntersect#0: setIntersect([1, 2, 3, 4], [3, 4, 5, 6])",
-      "cls": "ok->native-missing",
-      "verdict": "native-wrong",
-      "note": "set functions of bigint elements throw \"Do not know how to serialize a BigInt\" (JSON.stringify used as a set key); the sets of [1n, 2n, 3n, 4n] and [3n, 4n, 5n, 6n] are well defined",
-      "sample": {
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"bigint\",\"v\":\"3\"},{\"k\":\"bigint\",\"v\":\"4\"}]}",
-        "native": "TypeError: Do not know how to serialize a BigInt"
-      }
-    },
-    {
-      "key": "eval|bigint|setIntersect#1: setIntersect([[1, 2], [3, 4]], [[3, 4], [5, 6]])",
-      "cls": "ok->native-missing",
-      "verdict": "native-wrong",
-      "note": "set functions of bigint elements throw \"Do not know how to serialize a BigInt\" (JSON.stringify used as a set key); the sets of [1n, 2n, 3n, 4n] and [3n, 4n, 5n, 6n] are well defined",
-      "sample": {
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"bigint\",\"v\":\"3\"},{\"k\":\"bigint\",\"v\":\"4\"}]}",
-        "native": "TypeError: Do not know how to serialize a BigInt"
-      }
-    },
-    {
-      "key": "eval|bigint|setIsSubset#0: setIsSubset([1, 2], [3, 4, 5, 6])",
-      "cls": "ok->native-missing",
-      "verdict": "native-wrong",
-      "note": "set functions of bigint elements throw \"Do not know how to serialize a BigInt\" (JSON.stringify used as a set key); the sets of [1n, 2n, 3n, 4n] and [3n, 4n, 5n, 6n] are well defined",
-      "sample": {
-        "mathjs": "{\"k\":\"boolean\",\"v\":false}",
-        "native": "TypeError: Do not know how to serialize a BigInt"
-      }
-    },
-    {
-      "key": "eval|bigint|setIsSubset#1: setIsSubset([3, 4], [3, 4, 5, 6])",
-      "cls": "ok->native-missing",
-      "verdict": "native-wrong",
-      "note": "set functions of bigint elements throw \"Do not know how to serialize a BigInt\" (JSON.stringify used as a set key); the sets of [1n, 2n, 3n, 4n] and [3n, 4n, 5n, 6n] are well defined",
-      "sample": {
-        "mathjs": "{\"k\":\"boolean\",\"v\":true}",
-        "native": "TypeError: Do not know how to serialize a BigInt"
-      }
-    },
-    {
       "key": "eval|bigint|setMultiplicity#0: setMultiplicity(1, [1, 2, 2, 4])",
       "cls": "ok->value-differs",
       "verdict": "native-better",
@@ -5246,46 +5156,6 @@
       "sample": {
         "mathjs": "{\"k\":\"number\",\"v\":0}",
         "native": "{\"k\":\"number\",\"v\":2}"
-      }
-    },
-    {
-      "key": "eval|bigint|setSymDifference#0: setSymDifference([1, 2, 3, 4], [3, 4, 5, 6])",
-      "cls": "ok->native-missing",
-      "verdict": "native-wrong",
-      "note": "set functions of bigint elements throw \"Do not know how to serialize a BigInt\" (JSON.stringify used as a set key); the sets of [1n, 2n, 3n, 4n] and [3n, 4n, 5n, 6n] are well defined",
-      "sample": {
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"bigint\",\"v\":\"1\"},{\"k\":\"bigint\",\"v\":\"2\"},{\"k\":\"bigint\",\"v\":\"5\"},{\"k\":\"bigint\",\"v\":\"6\"}]}",
-        "native": "TypeError: Do not know how to serialize a BigInt"
-      }
-    },
-    {
-      "key": "eval|bigint|setSymDifference#1: setSymDifference([[1, 2], [3, 4]], [[3, 4], [5, 6]])",
-      "cls": "ok->native-missing",
-      "verdict": "native-wrong",
-      "note": "set functions of bigint elements throw \"Do not know how to serialize a BigInt\" (JSON.stringify used as a set key); the sets of [1n, 2n, 3n, 4n] and [3n, 4n, 5n, 6n] are well defined",
-      "sample": {
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"bigint\",\"v\":\"1\"},{\"k\":\"bigint\",\"v\":\"2\"},{\"k\":\"bigint\",\"v\":\"5\"},{\"k\":\"bigint\",\"v\":\"6\"}]}",
-        "native": "TypeError: Do not know how to serialize a BigInt"
-      }
-    },
-    {
-      "key": "eval|bigint|setUnion#0: setUnion([1, 2, 3, 4], [3, 4, 5, 6])",
-      "cls": "value-differs->native-missing",
-      "verdict": "native-wrong",
-      "note": "set functions of bigint elements throw \"Do not know how to serialize a BigInt\" (JSON.stringify used as a set key); the sets of [1n, 2n, 3n, 4n] and [3n, 4n, 5n, 6n] are well defined",
-      "sample": {
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"bigint\",\"v\":\"1\"},{\"k\":\"bigint\",\"v\":\"2\"},{\"k\":\"bigint\",\"v\":\"5\"},{\"k\":\"bigint\",\"v\":\"6\"},{\"k\":\"bigint\",\"v\":\"3\"},{\"k\":\"bigint\",\"v\":...",
-        "native": "TypeError: Do not know how to serialize a BigInt"
-      }
-    },
-    {
-      "key": "eval|bigint|setUnion#1: setUnion([[1, 2], [3, 4]], [[3, 4], [5, 6]])",
-      "cls": "value-differs->native-missing",
-      "verdict": "native-wrong",
-      "note": "set functions of bigint elements throw \"Do not know how to serialize a BigInt\" (JSON.stringify used as a set key); the sets of [1n, 2n, 3n, 4n] and [3n, 4n, 5n, 6n] are well defined",
-      "sample": {
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"bigint\",\"v\":\"1\"},{\"k\":\"bigint\",\"v\":\"2\"},{\"k\":\"bigint\",\"v\":\"5\"},{\"k\":\"bigint\",\"v\":\"6\"},{\"k\":\"bigint\",\"v\":\"3\"},{\"k\":\"bigint\",\"v\":...",
-        "native": "TypeError: Do not know how to serialize a BigInt"
       }
     },
     {
@@ -5705,28 +5575,28 @@
     {
       "key": "eval|bigint|zpk2tf#0: zpk2tf([1, 2], [-1, -2], 1)",
       "cls": "ok->value-differs",
-      "verdict": "native-wrong",
-      "note": "zpk2tf([1, 2], [-1, -2]) under number: \"bigint\" / \"Fraction\": native coefficients contain NaN or differ; (x-1)(x-2) / ((x+1)(x+2)) has coefficients [1, -3, 2] / [1, 3, 2] exactly",
+      "verdict": "native-better",
+      "note": "zpk2tf([1, 2], [-1, -2]): (x-1)(x-2) / ((x+1)(x+2)) has the coefficients [1, -3, 2] / [1, 3, 2] exactly. Native expands bigint, Fraction and BigNumber roots in their own type and gives exactly that (#1878); mathjs gives Infinity coefficients under bigint and Fraction, refuses a non-number gain, and turns BigNumber roots into Complex numbers. Complex roots take the Complex route on both sides",
       "sample": {
         "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[1,0]},{\"k\":\"Complex\",\"v\":[\"Infinity\",\"Infinity\"]},{\"k\":\"Complex\",\"v\":[\"Infinity\",\"Infinity\"]}]},{\"k\":...",
-        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[1,0]},{\"k\":\"Complex\",\"v\":[\"NaN\",\"NaN\"]},{\"k\":\"Complex\",\"v\":[\"NaN\",\"NaN\"]}]},{\"k\":\"Array\",\"v\":[{\"k\":\"C..."
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"bigint\",\"v\":\"1\"},{\"k\":\"bigint\",\"v\":\"-3\"},{\"k\":\"bigint\",\"v\":\"2\"}]},{\"k\":\"Array\",\"v\":[{\"k\":\"bigint\",\"v\":\"1\"},{\"k\":\"bi..."
       }
     },
     {
       "key": "eval|bigint|zpk2tf#1: zpk2tf([1, 2], [-1, -2])",
       "cls": "ok->value-differs",
-      "verdict": "native-wrong",
-      "note": "zpk2tf([1, 2], [-1, -2]) under number: \"bigint\" / \"Fraction\": native coefficients contain NaN or differ; (x-1)(x-2) / ((x+1)(x+2)) has coefficients [1, -3, 2] / [1, 3, 2] exactly",
+      "verdict": "native-better",
+      "note": "zpk2tf([1, 2], [-1, -2]): (x-1)(x-2) / ((x+1)(x+2)) has the coefficients [1, -3, 2] / [1, 3, 2] exactly. Native expands bigint, Fraction and BigNumber roots in their own type and gives exactly that (#1878); mathjs gives Infinity coefficients under bigint and Fraction, refuses a non-number gain, and turns BigNumber roots into Complex numbers. Complex roots take the Complex route on both sides",
       "sample": {
         "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[1,0]},{\"k\":\"Complex\",\"v\":[\"Infinity\",\"Infinity\"]},{\"k\":\"Complex\",\"v\":[\"Infinity\",\"Infinity\"]}]},{\"k\":...",
-        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[1,0]},{\"k\":\"Complex\",\"v\":[\"NaN\",\"NaN\"]},{\"k\":\"Complex\",\"v\":[\"NaN\",\"NaN\"]}]},{\"k\":\"Array\",\"v\":[{\"k\":\"C..."
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"bigint\",\"v\":\"1\"},{\"k\":\"bigint\",\"v\":\"-3\"},{\"k\":\"bigint\",\"v\":\"2\"}]},{\"k\":\"Array\",\"v\":[{\"k\":\"bigint\",\"v\":\"1\"},{\"k\":\"bi..."
       }
     },
     {
       "key": "eval|bigint|zpk2tf#2: zpk2tf([1 - 3i, 2 + 2i], [-1, -2])",
       "cls": "ok->mathjs-throws-native-returns",
-      "verdict": "native-wrong",
-      "note": "zpk2tf([1, 2], [-1, -2]) under number: \"bigint\" / \"Fraction\": native coefficients contain NaN or differ; (x-1)(x-2) / ((x+1)(x+2)) has coefficients [1, -3, 2] / [1, 3, 2] exactly",
+      "verdict": "native-better",
+      "note": "zpk2tf([1, 2], [-1, -2]): (x-1)(x-2) / ((x+1)(x+2)) has the coefficients [1, -3, 2] / [1, 3, 2] exactly. Native expands bigint, Fraction and BigNumber roots in their own type and gives exactly that (#1878); mathjs gives Infinity coefficients under bigint and Fraction, refuses a non-number gain, and turns BigNumber roots into Complex numbers. Complex roots take the Complex route on both sides",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function multiplyScalar (expected: bigint or string or boolean or number or Unit or BigNumber o...",
         "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[1,0]},{\"k\":\"Complex\",\"v\":[-3,1]},{\"k\":\"Complex\",\"v\":[8,-4]}]},{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[1..."
@@ -5750,16 +5620,6 @@
       "sample": {
         "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Complex\",\"v\":[1.732050808,1]},{\"k\":\"Complex\",\"v\":[-1.732050808,1]},{\"k\":\"Complex\",\"v\":[1.224646799e-16,-2]}]}",
         "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[1.732050808,1]},{\"k\":\"Complex\",\"v\":[-1.732050808,1]},{\"k\":\"Complex\",\"v\":[1.224646799e-16,-2]}]}"
-      }
-    },
-    {
-      "key": "eval|default|compareText#7: compareText(\"B\", [\"A\", \"B\", \"C\"])",
-      "cls": "value-differs",
-      "verdict": "native-wrong",
-      "note": "compareText / equalText of a string and a collection are element-wise in mathjs ([1, 0, -1], [false, true, false]); native compares with the joined string \"A,B,C\" and returns one scalar",
-      "sample": {
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":-1}]}",
-        "native": "{\"k\":\"number\",\"v\":-1}"
       }
     },
     {
@@ -5845,16 +5705,6 @@
       "sample": {
         "mathjs": "{\"k\":\"Object\",\"v\":[[\"values\",{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":2.022866262e-10},{\"k\":\"number\",\"v\":-1.11684397},{\"k\":\"number\",\"v\":16.11684397}]}]]}",
         "native": "{\"k\":\"Object\",\"v\":[[\"values\",{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":-8.046297179e-16},{\"k\":\"number\",\"v\":-1.11684397},{\"k\":\"number\",\"v\":16.11684397}]}]]}"
-      }
-    },
-    {
-      "key": "eval|default|equalText#4: equalText(\"B\", [\"A\", \"B\", \"C\"])",
-      "cls": "value-differs",
-      "verdict": "native-wrong",
-      "note": "compareText / equalText of a string and a collection are element-wise in mathjs ([1, 0, -1], [false, true, false]); native compares with the joined string \"A,B,C\" and returns one scalar",
-      "sample": {
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"boolean\",\"v\":false},{\"k\":\"boolean\",\"v\":true},{\"k\":\"boolean\",\"v\":false}]}",
-        "native": "{\"k\":\"boolean\",\"v\":false}"
       }
     },
     {
@@ -6068,7 +5918,7 @@
       "verdict": "other-package",
       "note": "expression matrix literals are Arrays natively under the default matrix: \"Matrix\" (pass-2 package \"expression features\")",
       "sample": {
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":1}]}",
+        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":3}]}",
         "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":6}]}"
       }
     },
@@ -6078,8 +5928,8 @@
       "verdict": "other-package",
       "note": "expression matrix literals are Arrays natively under the default matrix: \"Matrix\" (pass-2 package \"expression features\")",
       "sample": {
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":1}]}",
-        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":1}]}"
+        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":6},{\"k\":\"number\",\"v\":1}]}",
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":3}]}"
       }
     },
     {
@@ -6088,7 +5938,7 @@
       "verdict": "other-package",
       "note": "expression matrix literals are Arrays natively under the default matrix: \"Matrix\" (pass-2 package \"expression features\")",
       "sample": {
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":6},{\"k\":\"number\",\"v\":1}]}",
+        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":3}]}",
         "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":6}]}"
       }
     },
@@ -6298,8 +6148,8 @@
       "verdict": "equivalent",
       "note": "under matrix: \"Array\" the containers agree (the default-config kind difference disappears)",
       "sample": {
-        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":1}]}",
-        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":6}]}"
+        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":6}]}",
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":6},{\"k\":\"number\",\"v\":1}]}"
       }
     },
     {
@@ -6308,8 +6158,8 @@
       "verdict": "equivalent",
       "note": "under matrix: \"Array\" the containers agree (the default-config kind difference disappears)",
       "sample": {
-        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":6},{\"k\":\"number\",\"v\":1}]}",
-        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":6},{\"k\":\"number\",\"v\":1}]}"
+        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":3}]}",
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":1}]}"
       }
     },
     {
@@ -6318,8 +6168,8 @@
       "verdict": "equivalent",
       "note": "under matrix: \"Array\" the containers agree (the default-config kind difference disappears)",
       "sample": {
-        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":1}]}",
-        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":1}]}"
+        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":1}]}",
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":3}]}"
       }
     },
     {
