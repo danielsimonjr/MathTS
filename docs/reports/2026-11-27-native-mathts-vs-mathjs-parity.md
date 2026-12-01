@@ -20,6 +20,10 @@ Companion data: [exports-inventory.csv](2026-11-27-native-mathts-vs-mathjs-parit
 >
 > What lives where today is in the migration guide: [Native packages vs mathjs 15.3.0: what lives where](../migration-guide.md#native-packages-vs-mathjs-1530-what-lives-where). The headline counts, the CSV files and `summary.json` still describe the inventory commit.
 
+**Chain and JSON revival update, 1 December 2026.** The original inventory counted the public names. Native chains expose named factory methods and can apply an imported barrel function with `chain(value).pipe(fn, ...args)`. For example, `chain([2, 5, 8]).pipe(ptp).done()` returns `6`. The chain tests enumerate public function exports and verify that the current value reaches the callback as its first argument. [#1866](https://github.com/danielsimonjr/MathTS/issues/1866)
+
+The native JSON reviver reconstructs expression nodes, ranges, result sets and matrices with their recorded datatype. Revived expression nodes evaluate in the native sandbox. A serialized parser can be restored with `Parser.fromJSON`, which uses the default parser policy. Per-instance selection of the JSON type key remains tracked in [#1869](https://github.com/danielsimonjr/MathTS/issues/1869). [#1862](https://github.com/danielsimonjr/MathTS/issues/1862)
+
 This review does not re-run the November 25 value differential. That harness compared **compat** `create(all)` with mathjs and lives in [2026-11-25-mathjs-parity-gap-analysis.md](2026-11-25-mathjs-parity-gap-analysis.md). A `native-full` row here means the symbol is on a public native export and this pass did not record a structural gap. It does not mean the function was executed against mathjs 15.3.0.
 
 ## Headline

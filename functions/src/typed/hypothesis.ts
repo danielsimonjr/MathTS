@@ -29,6 +29,7 @@
  * @packageDocumentation
  */
 
+import { mathTyped } from '@danielsimonjr/mathts-core';
 import { NumericError } from '@danielsimonjr/mathts-core/internal';
 import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 import {
@@ -50,7 +51,13 @@ import { kernelSource } from './parallel-map.js';
 import { studentTQuantile, normalQuantile } from '../distribution-functions.js';
 import { multipleTest } from '../stats/inference-extra.js';
 import { assertAllocSize, assertLoopOrder, MAX_LOOP_ORDER } from '../utils/limits.js';
-import { assertNumberScalar, hasNaN, numberVector } from './number-matrix.js';
+import {
+  assertNumberScalar,
+  hasNaN,
+  numberVector,
+  vectorCoordinates,
+  type ScientificVector,
+} from './number-matrix.js';
 import { scaledDeviationSums } from '../utils/deviation-sums.js';
 
 /** Largest `n` that `binomialTest` accepts (`binomialTest(5e10 + 1e5, 1e11)` takes 7.1 s). */
@@ -1614,15 +1621,20 @@ export interface KS2Options {
  * kolmogorovSmirnov2Test([0.1, 0.4, 0.6], [0.3, 0.5, 0.9]) // { statistic, pValue } (auto)
  * kolmogorovSmirnov2Test(a, b, { method: 'asymp' }) // kstwobign only
  */
-export function kolmogorovSmirnov2Test(
-  sample1: f64[],
-  sample2: f64[],
+export const kolmogorovSmirnov2Test = /* @__PURE__ */ mathTyped('kolmogorovSmirnov2Test', {
+  'any, any': ksTwoSamples,
+  'any, any, any': ksTwoSamples,
+}) as typeof ksTwoSamples;
+
+function ksTwoSamples(
+  first: ScientificVector,
+  second: ScientificVector,
   opts?: KS2Options
 ): KSTestResult {
   // The merge walk needs two flat lists of numbers: an element that is not a number (a nested
   // row of `[[4, 1], [1, 3]]`) compares false with everything, and the walk never advanced.
-  sample1 = numberVector('kolmogorovSmirnov2Test', sample1);
-  sample2 = numberVector('kolmogorovSmirnov2Test', sample2);
+  const sample1 = numberVector('kolmogorovSmirnov2Test', first);
+  const sample2 = numberVector('kolmogorovSmirnov2Test', second);
   const n1 = sample1.length;
   const n2 = sample2.length;
   if (n1 < 1 || n2 < 1) {
@@ -2167,11 +2179,17 @@ export interface BootstrapCIOptions {
  * single sample (`scipy.stats.bootstrap`, percentile method). Resampling is
  * deterministic when `seed` is given. Returns the CI plus the observed estimate.
  */
-export function bootstrapCI(
-  data: f64[],
+export const bootstrapCI = /* @__PURE__ */ mathTyped('bootstrapCI', {
+  'any, function': bootstrapCIValue,
+  'any, function, any': bootstrapCIValue,
+}) as typeof bootstrapCIValue;
+
+function bootstrapCIValue(
+  sample: ScientificVector,
   statistic: (sample: f64[]) => f64,
   opts: BootstrapCIOptions = {}
 ): ConfidenceInterval {
+  const data = vectorCoordinates('bootstrapCI', sample);
   const n = data.length;
   if (n < 2) throw new Error('bootstrapCI: need at least 2 observations');
   const confidence = opts.confidence ?? 0.95;
@@ -2201,12 +2219,19 @@ export interface PermutationOptions {
  * is the fraction of permuted statistics at least as extreme (in absolute value)
  * as the observed one (`scipy.stats.permutation_test`). Deterministic with `seed`.
  */
-export function permutationTest(
-  a: f64[],
-  b: f64[],
+export const permutationTest = /* @__PURE__ */ mathTyped('permutationTest', {
+  'any, any, function': permutationTestValue,
+  'any, any, function, any': permutationTestValue,
+}) as typeof permutationTestValue;
+
+function permutationTestValue(
+  sampleA: ScientificVector,
+  sampleB: ScientificVector,
   statistic: (x: f64[], y: f64[]) => f64,
   opts: PermutationOptions = {}
 ): { statistic: f64; pValue: f64 } {
+  const a = vectorCoordinates('permutationTest', sampleA);
+  const b = vectorCoordinates('permutationTest', sampleB);
   const na = a.length;
   const nb = b.length;
   const B = opts.resamples ?? 2000;

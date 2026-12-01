@@ -17,7 +17,17 @@ export { typedTrigonometry } from './trigonometry.js';
 
 // Statistics functions (parallel-first)
 export * from './statistics.js';
+export { iqr } from '../descriptive-stats.js';
+export { pacf, ljungBox, durbinWatson, adfuller } from '../stats/timeseries.js';
+export { circmean, circstd, circvar } from '../stats/inference-extra2.js';
 export { typedStatistics } from './statistics.js';
+export {
+  weightedMean,
+  weightedVariance,
+  weightedMedian,
+  weightedQuantile,
+} from '../stats/weighted-stats.js';
+export { cohensD, hedgesG, glassDelta, rankBiserial, etaSquared } from '../stats/effect-sizes.js';
 
 // Signal processing functions (parallel-first)
 export * from './signal.js';
@@ -105,11 +115,26 @@ export * from './interpolation.js';
 // Numerical methods (root finding, optimization, ODE, curve fitting, etc.)
 export * from './numeric.js';
 export { fsolve, root } from '../numeric/fsolve.js';
+export { hessian, numericJacobian } from './numeric-derivatives.js';
 export { bfgs } from '../numeric/bfgs.js';
 export { gradientDescent, levenbergMarquardt, nelderMead } from '../optimization-extra.js';
 export { eigsh } from '../numeric/eigsh.js';
 export { nnls, lsqBounded } from '../numeric/nnls.js';
 export { cg, minres, gmres, bicgstab } from '../numeric/krylov.js';
+
+export {
+  sturmSequenceExpression as sturmSequence,
+  sturmRootCountExpression as sturmRootCount,
+  descartesSignChangesExpression as descartesSignChanges,
+  isolateRealRootsExpression as isolateRealRoots,
+  realRootsExpression as realRoots,
+  polyvalExpression as polyval,
+  degreeExpression as degree,
+  discriminantExpression as discriminant,
+  resultantExpression as resultant,
+  residueExpression as residue,
+  padeApproximantExpression as padeApproximant,
+} from './polynomial-root-expressions.js';
 
 // Extended combinatorics functions (mathTyped dispatch)
 export * from './combinatorics.js';
@@ -126,6 +151,7 @@ export * from './dist-objects.js';
 
 // Statistical hypothesis tests
 export * from './hypothesis.js';
+export { jackknife } from '../stats/nonparametric-extra.js';
 
 // Matrix operations (characteristic polynomial, RREF, Cholesky, etc.)
 export * from './matrix-ops.js';
@@ -147,6 +173,7 @@ export { typedProbability } from './probability.js';
 export * from './unit.js';
 export { typedUnit } from './unit.js';
 
+export { rankdata, zscore } from '../descriptive-stats.js';
 export { gaussianProcessRegression, gpRegression } from '../stats/gaussian-process.js';
 export { ols } from '../ml/ols.js';
 export { logisticRegression } from '../ml/logistic-regression.js';

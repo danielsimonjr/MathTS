@@ -15,6 +15,7 @@
  *     as an observation, each column as a variable (the data-matrix convention).
  *   - `zscore` uses population std (`ddof=0`); `sem` uses sample std (`ddof=1`).
  */
+import { unaryVectorTransform } from './typed/vector-transform.js';
 import { nativeMatrixRows, type NativeMatrixInput } from './matrix/native-matrix-rows.js';
 import {
   divideByScale,
@@ -30,7 +31,7 @@ import { betaincScalar } from './wasm/special/scalars.js';
 import { fitLineScaled, linregressFromFit, unscaleLinregress } from './regression-extra.js';
 import { normalCDF as _normalCDF } from './typed/distributions.js';
 import { kendallPExact, kendallShouldUseExact } from './kendall-exact.js';
-import { hasNaN, numberVector } from './typed/number-matrix.js';
+import { hasNaN, numberVector, type VectorMatrix } from './typed/number-matrix.js';
 import { assertAllocSize } from './utils/limits.js';
 import { readSkip } from './statistics/numeric-data.js';
 
@@ -110,7 +111,9 @@ function centralMoment(x: number[], k: number): number {
  * Ranks of the data with tie handling (SciPy `rankdata`, default `'average'`):
  * tied values receive the mean of the ranks they span. Ranks are 1-based.
  */
-export function rankdata(x: Vec): number[] {
+export const rankdata = /* @__PURE__ */ unaryVectorTransform('rankdata', rankdataValue);
+
+function rankdataValue(x: Vec): number[] {
   const a = numberVector('rankdata', x);
   const n = a.length;
   // SciPy `nan_policy='propagate'`: a NaN has no rank, so no entry has one. NaN breaks the
@@ -230,10 +233,10 @@ export function kurtosis(x: Vec, opts: { fisher?: boolean; bias?: boolean } = {}
 }
 
 /** Interquartile range: `Q3 − Q1` via `quantileSeq`. */
-export function iqr(x: Vec, opts?: NaNPolicyOptions): number {
+export function iqr(x: Vec | VectorMatrix, opts?: NaNPolicyOptions): number {
   const skipNaN = skipOf(opts);
   // quantileSeq has an exact path and reads a nested array, so iqr keeps its input as is.
-  const a = (Array.isArray(x) ? x : Array.from(x)) as number[];
+  const a = ('toArray' in x ? x.toArray() : Array.isArray(x) ? x : Array.from(x)) as number[];
   return (
     (_quantileSeq(a, 0.75, { skipNaN }) as number) - (_quantileSeq(a, 0.25, { skipNaN }) as number)
   );
@@ -250,7 +253,9 @@ export function sem(x: Vec): number {
  * Z-scores: `(xᵢ − mean) / std`, using population std (SciPy `zscore` default,
  * `ddof=0`). Returns an array the same length as the input.
  */
-export function zscore(x: Vec): number[] {
+export const zscore = /* @__PURE__ */ unaryVectorTransform('zscore', zscoreValue);
+
+function zscoreValue(x: Vec): number[] {
   const a = numberVector('zscore', x);
   if (a.length === 0) return []; // empty in → empty out (graceful)
   const m = mean(a);
