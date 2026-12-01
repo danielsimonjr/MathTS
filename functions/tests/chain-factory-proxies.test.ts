@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import * as mathjs from 'mathjs';
+import * as native from '../src/index.js';
 import { chain, Chain } from '../src/index.js';
 
 /** Call a chain method by name (the Chain instance type has a string index signature). */
@@ -88,5 +89,36 @@ describe('native chain proxies the factory functions', () => {
     expect(Object.hasOwn(proto, 'Parser')).toBe(false);
     expect(Object.hasOwn(proto, 'createAdd')).toBe(false);
     expect(proto.isChain).toBe(true);
+  });
+});
+
+describe('pipe with native functions (#1866)', () => {
+  it('applies scientific functions, extra arguments and subsequent steps', () => {
+    const initial = chain([2, 4, 8]);
+    expect(initial.pipe(native.ptp).pipe(Math.pow, 2).done()).toBe(36);
+    expect(initial.done()).toEqual([2, 4, 8]);
+  });
+
+  it('forwards to each callable export with the current value first', () => {
+    const current = chain(2);
+    const marker = Symbol();
+    for (const [name, fn] of Object.entries(native)) {
+      if (typeof fn !== 'function' || /^[A-Z]/.test(name)) continue;
+      // Intercept invocation so constructors, expensive functions and stateful APIs
+      // can be checked without fabricating domain-specific input for each export.
+      const observed = new Proxy(fn as (...args: unknown[]) => unknown, {
+        apply(target, _receiver, args) {
+          expect(target).toBe(fn);
+          expect(args).toEqual([2, marker]);
+          return marker;
+        },
+      });
+      expect(current.pipe(observed, marker).done(), name).toBe(marker);
+    }
+    expect(() =>
+      current.pipe(() => {
+        throw new Error('domain');
+      })
+    ).toThrow('domain');
   });
 });

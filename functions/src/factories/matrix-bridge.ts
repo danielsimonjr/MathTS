@@ -31,7 +31,12 @@ import {
 } from '../utils/array.js';
 import { DimensionError } from '../error/DimensionError.js';
 import { assertAllocSize } from '../utils/limits.js';
-import { DenseMatrix, backendManager } from '@danielsimonjr/mathts-matrix';
+import {
+  DenseMatrix,
+  backendManager,
+  isNativeMatrix,
+  isSparseMatrix as isNativeSparseMatrix,
+} from '@danielsimonjr/mathts-matrix';
 import { BigNumber, Complex, Fraction } from '@danielsimonjr/mathts-core';
 import { nearlyEqualBigNumber } from '@danielsimonjr/mathts-core/internal';
 import { DEFAULT_CONFIG } from '../core/config.js';
@@ -1927,6 +1932,24 @@ export function sparseOfSize(data: unknown[][], size: readonly number[]): Bridge
   return new BridgeSparseMatrix({ data, size: [...size] });
 }
 
+/**
+ * The boxed matrix (the class of `matrix()` results) with the entries and the size of a
+ * `@danielsimonjr/mathts-matrix` matrix: a `DenseMatrix` gives a boxed dense matrix, a
+ * `SparseMatrix` a boxed sparse one. Any other value is returned as it is. The function layer
+ * converts a matrix-package argument with it where an implementation reads the boxed layout
+ * (`matrix()`, the factory signatures of the public functions, #1878).
+ *
+ * @param value - Any value.
+ * @returns The boxed matrix, or `value` unchanged.
+ */
+export function boxedOfNative(value: unknown): unknown {
+  if (!isNativeMatrix(value)) return value;
+  const native = value as unknown as { rows: number; cols: number; toArray(): number[][] };
+  const size = [native.rows, native.cols];
+  const data = native.rows === 0 || native.cols === 0 ? [] : native.toArray();
+  return isNativeSparseMatrix(value) ? sparseOfSize(data, size) : denseOfSize(data, size);
+}
+
 // ---------------------------------------------------------------------------
 // matrix() factory function — creates matrices from data
 // ---------------------------------------------------------------------------
@@ -2007,6 +2030,11 @@ export function createMatrixBridge(
       if (format === 'dense' || format === 'default')
         return withDatatype(new DenseMatrix(), emptyDatatype);
       throw new TypeError('Unknown matrix type ' + JSON.stringify(format) + '.');
+    }
+    // A matrix of `@danielsimonjr/mathts-matrix` is copied into this class (#1878), and then
+    // takes the matrix route below (a storage format converts it, a datatype is set).
+    if (isNativeMatrix(data)) {
+      data = boxedOfNative(data) as BridgeDenseMatrix | BridgeSparseMatrix;
     }
     const declared = checkDatatype(datatype);
     const isMatrix = data instanceof SparseMatrix || data instanceof DenseMatrix;

@@ -6,6 +6,7 @@
 
 import { assertLoopOrder, MAX_ALLOC_ELEMENTS } from '../utils/limits.js';
 import { trialFactorize as factorize } from './modular.js';
+import { divisorSigmaBigInt } from '../typed/exact-integers.js';
 
 /** Largest `n` for primorial (n = 1e7 takes about 2 s). */
 const PRIMORIAL_MAX_N = 10_000_000;
@@ -95,8 +96,15 @@ export function mertens(n: number): number {
   return total;
 }
 
-/** True when n equals the sum of its proper divisors (n >= 2). */
-export function isPerfect(n: number): boolean {
+/**
+ * True when n equals the sum of its proper divisors (n >= 2). A bigint is tested exactly
+ * (σ(n) = 2n from the factorization, #1872; before, a bigint was rejected).
+ */
+export function isPerfect(n: number | bigint): boolean {
+  if (typeof n === 'bigint') {
+    if (n < 1n) throw new RangeError('n must be a positive integer');
+    return n >= 2n && divisorSigmaBigInt(n, 1n) === 2n * n;
+  }
   assertPositiveInt(n, 'n');
   return n >= 2 && sigma(n) - n === n;
 }
@@ -167,8 +175,13 @@ export function isPrimePower(n: number): { p: number; k: number } | null {
   return f.length === 1 ? { p: f[0][0], k: f[0][1] } : null;
 }
 
-/** Sum of the digits of n in the given base (default 10). */
-export function digitSum(n: number | bigint, base = 10): number {
+/**
+ * Sum of the digits of n in the given base (default 10), exact on bigints. A bigint n gives a
+ * bigint (#1872; before, the number of the sum), a number n a number.
+ */
+export function digitSum(n: number, base?: number): number;
+export function digitSum(n: bigint, base?: number): bigint;
+export function digitSum(n: number | bigint, base = 10): number | bigint {
   if (!Number.isInteger(base) || base < 2) throw new RangeError('base must be an integer >= 2');
   let m = typeof n === 'bigint' ? n : BigInt(n);
   if (m < 0n) throw new RangeError('digitSum requires a non-negative integer');
@@ -178,7 +191,7 @@ export function digitSum(n: number | bigint, base = 10): number {
     total += m % b;
     m /= b;
   }
-  return Number(total);
+  return typeof n === 'bigint' ? total : Number(total);
 }
 
 /** Digital root (repeated digit sum until a single digit), base 10. */

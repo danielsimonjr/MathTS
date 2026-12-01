@@ -249,6 +249,7 @@ const DEFINITIONS: Record<string, Def> = {
   cmH2O: r(mul(q(10), gn)),
   coulomb: r(q(1)),
   C: r(q(1)),
+  Ah: r(q(3600)), // ampere-hour: 1 A × 1 h = 3600 C (#1877)
   farad: r(q(1)),
   F: r(q(1)),
   volt: r(q(1)),
