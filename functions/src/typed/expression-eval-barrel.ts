@@ -113,11 +113,26 @@ export * from './interpolation.js';
 // Numerical methods (root finding, optimization, ODE, curve fitting, etc.)
 export * from './numeric.js';
 export { thomasSolve, toeplitzSolve, solveBanded } from '../numeric/structured-solvers.js';
+export { hessian, numericJacobian } from './numeric-derivatives.js';
 export { bfgs } from '../numeric/bfgs.js';
 export { gradientDescent, levenbergMarquardt, nelderMead } from '../optimization-extra.js';
 export { eigsh } from '../numeric/eigsh.js';
 export { nnls, lsqBounded } from '../numeric/nnls.js';
 export { cg, minres, gmres, bicgstab } from '../numeric/krylov.js';
+
+export {
+  sturmSequenceExpression as sturmSequence,
+  sturmRootCountExpression as sturmRootCount,
+  descartesSignChangesExpression as descartesSignChanges,
+  isolateRealRootsExpression as isolateRealRoots,
+  realRootsExpression as realRoots,
+  polyvalExpression as polyval,
+  degreeExpression as degree,
+  discriminantExpression as discriminant,
+  resultantExpression as resultant,
+  residueExpression as residue,
+  padeApproximantExpression as padeApproximant,
+} from './polynomial-root-expressions.js';
 
 // Extended combinatorics functions (mathTyped dispatch)
 export * from './combinatorics.js';
@@ -155,6 +170,7 @@ export { typedProbability } from './probability.js';
 export * from './unit.js';
 export { typedUnit } from './unit.js';
 
+export { rankdata, zscore } from '../descriptive-stats.js';
 export { gaussianProcessRegression, gpRegression } from '../stats/gaussian-process.js';
 export { ols } from '../ml/ols.js';
 export { logisticRegression } from '../ml/logistic-regression.js';
