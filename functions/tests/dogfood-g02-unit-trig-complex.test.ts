@@ -206,3 +206,20 @@ describe('G02 — divide Complex×Unit both orders, real scalars stay real', () 
     expect(v.im).toBeLessThan(0);
   });
 });
+
+describe('native trigonometry on exact-valued angles (#1875)', () => {
+  it('preserves decimal precision for small radian angles', () => {
+    const radian = new Unit(BigNumber.parse('1e-400'), 'rad');
+    const result = sin(radian);
+    expect(result).toBeInstanceOf(BigNumber);
+    expect((result as BigNumber).eq('1e-400')).toBe(true);
+  });
+
+  it('applies each decimal kernel to a rational radian value', () => {
+    const radians = new Unit(new Fraction(1, 4), 'rad');
+    const quarter = BigNumber.parse('0.25');
+    for (const fn of [sin, cos, tan, csc, sec, cot]) {
+      expect(String(fn(radians))).toBe(String(fn(quarter)));
+    }
+  });
+});

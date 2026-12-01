@@ -9,6 +9,20 @@
   },
   "gates": [
     {
+      "name": "dense-add",
+      "script": "functions/tests/helpers/dense-add-perf-gate.mjs",
+      "limit": 1.5,
+      "selfTestScale": 12,
+      "needs": ["functions/dist/index.js"]
+    },
+    {
+      "name": "dense-multiply",
+      "script": "functions/tests/helpers/dense-multiply-perf-gate.mjs",
+      "limit": 1.5,
+      "selfTestScale": 12,
+      "needs": ["functions/dist/index.js"]
+    },
+    {
       "name": "sort-number",
       "script": "functions/tests/helpers/sort-number-perf-gate.mjs",
       "limit": 1.5,
