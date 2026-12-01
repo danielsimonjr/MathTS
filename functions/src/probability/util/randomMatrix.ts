@@ -1,4 +1,4 @@
-import { assertAllocSize } from '../../utils/limits.js';
+import { assertAllocSize, dimensionNumber } from '../../utils/limits.js';
 
 // Recursive type for nested arrays
 type NestedNumberArray = number | NestedNumberArray[];
@@ -10,7 +10,9 @@ type NestedNumberArray = number | NestedNumberArray[];
  * @returns {Array}
  */
 export function randomMatrix(size: number[], random: () => number): NestedNumberArray[] {
-  const dimensions = size.map((dimension) => (dimension > 0 ? Math.ceil(dimension) : 0));
+  const dimensions = size
+    .map(dimensionNumber)
+    .map((dimension) => (dimension > 0 ? Math.ceil(dimension) : 0));
   assertAllocSize('random', dimensions);
   const fill = (axis: number): NestedNumberArray[] =>
     Array.from({ length: dimensions[axis] }, () =>
