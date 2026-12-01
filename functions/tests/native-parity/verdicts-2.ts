@@ -112,6 +112,14 @@ export const EXAMPLE_VERDICTS: Readonly<Record<string, Verdict>> = {
 };
 
 export const EXAMPLE_PATTERNS: ReadonlyArray<VerdictPattern> = [
+  [
+    /^eval\|bigint\|LOG(2|10)E#1:/,
+    v(
+      'by-design',
+      'A logarithm with a bigint operand retains its BigNumber approximation (#1875).'
+    ),
+    /->kind-differs$/,
+  ],
   [/^eval\|bigint\|(divide#[0134]|inv#2|subtract#2|SQRT1_2#1|gamma#2|lgamma#1):/, BIGINT_QUOTIENT],
   [/^eval\|[^|]+\|(compile|evaluate|help|parser)#/, SANDBOX],
   [
