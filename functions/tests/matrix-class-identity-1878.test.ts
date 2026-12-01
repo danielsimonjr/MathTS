@@ -170,8 +170,8 @@ describe('#1878 functions accept a matrix-package matrix', () => {
       [5, -1],
       [1, 3],
     ]);
-    expect(fftshift(DenseMatrix.fromArray([[1, 2, 3, 4]]) as never)).toEqual(
-      fftshift(matrix([[1, 2, 3, 4]]) as never)
+    expect(fftshift(DenseMatrix.fromArray([[1, 2, 3, 4]])).toArray()).toEqual(
+      fftshift(matrix([[1, 2, 3, 4]]) as never).toArray()
     );
   });
 });
