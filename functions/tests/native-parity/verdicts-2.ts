@@ -156,7 +156,20 @@ export const EXAMPLE_PATTERNS: ReadonlyArray<VerdictPattern> = [
     ),
     /->value-differs$/,
   ],
-  [/^eval\|[^|]+\|(schur|lyap|sylvester)/, NONNUMBER_MATRIX],
+  [
+    /^eval\|Fraction\|(lyap#[03]|sylvester#[02]):/,
+    v('native-better', 'Solve the matrix equation in exact rational arithmetic (#1875).'),
+    /->mathjs-throws-native-returns$/,
+  ],
+  [
+    /^eval\|bigint\|(lyap#[03]|sylvester#[02]):/,
+    v(
+      'by-design',
+      'An integer-coefficient Sylvester or Lyapunov equation has a rational solution (#1875).'
+    ),
+    /->kind-differs$/,
+  ],
+  [/^eval\|[^|]+\|schur/, NONNUMBER_MATRIX],
   [
     /^eval\|bigint\|setMultiplicity#/,
     v(
@@ -289,17 +302,7 @@ export const CLASS_PATTERNS: ReadonlyArray<VerdictPattern> = [
     /^Complex\.static\./,
     v('gap', 'Complex constants ZERO ONE I PI E EPSILON INFINITY NAN (pass 1 work package 9)'),
   ],
-  [
-    /^BigNumber\.prototype\.(clamp|clampedTo)\(/,
-    v('gap', 'clamp of BigNumbers: the function clamp takes numbers only'),
-  ],
-  [
-    /^BigNumber\.prototype\.(dp|decimalPlaces|sd|precision)\(/,
-    v(
-      'gap',
-      'number of decimal places / significant digits of a BigNumber: no native member or function'
-    ),
-  ],
+
   [
     /^BigNumber\.prototype\.(divToInt|dividedToIntegerBy)\(/,
     v('equivalent-route', 'fix(divide(a, b)); no single member'),
