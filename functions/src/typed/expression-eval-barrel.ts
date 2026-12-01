@@ -128,6 +128,17 @@ export { bellmanFord } from '../graph/traversal-centrality.js';
 export { isIsomorphic } from '../graph/community-coloring.js';
 export { tril, triu } from '../matrix/triangular-part.js';
 
+// Filter responses and transfer-function / state-space conversions.
+export {
+  impulseResponse,
+  stepResponse,
+  tf2ss,
+  tf2zpk,
+  ss2tf,
+  sos2tf,
+  cont2discrete,
+} from '../signal/system-response.js';
+
 // Distribution objects (factory functions returning Distribution objects)
 export * from './dist-objects.js';
 
