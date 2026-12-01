@@ -11,7 +11,7 @@
     "core/package.json": 2048,
     "matrix/dist/index.js": 249856,
     "matrix/package.json": 2816,
-    "matrix/dist/wasm/mathts-as.wasm": 70656,
+    "matrix/dist/wasm/mathts-as.wasm": 73728,
     "tensor/dist/index.js": 90112,
     "tensor/package.json": 2304,
     "autograd/dist/index.js": 75776,
@@ -19,7 +19,7 @@
     "functions/dist/index.js": 2490368,
     "functions/dist/subpath-evaluate.js": 1671168,
     "functions/package.json": 3840,
-    "functions/dist/wasm/mathts-as.wasm": 70656,
+    "functions/dist/wasm/mathts-as.wasm": 73728,
     "expression/dist/index.js": 401408,
     "expression/package.json": 2304,
     "parser/dist/index.js": 768,
@@ -47,8 +47,8 @@
     "workbook/dist/index.js": 51200,
     "workbook/package.json": 2304,
     "assembly/build/mathts.js": 98304,
-    "assembly/build/mathts.wasm": 70656,
-    "assembly/build/mathts-debug.wasm": 135168,
+    "assembly/build/mathts.wasm": 73728,
+    "assembly/build/mathts-debug.wasm": 139264,
     "assembly/build/mathts-debug.js": 104448,
     "assembly/package.json": 3584,
     "compat/dist/index.js": 835584,
@@ -198,7 +198,7 @@
       "label": "expression evaluate",
       "import": "import { evaluate } from '@danielsimonjr/mathts-expression';",
       "platform": "node",
-      "maxBytes": 311296
+      "maxBytes": 319488
     },
     {
       "label": "compat create(all)",

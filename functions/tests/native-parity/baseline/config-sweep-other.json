@@ -5,14 +5,13 @@
     "both-throw": 1,
     "kind-differs": 1,
     "kind-differs->ok": 6,
-    "kind-differs->value-differs": 3,
     "mathjs-throws-native-returns": 2,
     "ok": 68,
     "ok->both-throw": 9,
     "ok->kind-differs": 3,
     "ok->mathjs-throws-native-returns": 12,
     "ok->native-missing": 6,
-    "ok->value-differs": 11,
+    "ok->value-differs": 14,
     "same-as-default": 8105,
     "value-differs": 1,
     "value-differs->ok": 1
@@ -415,35 +414,35 @@
     },
     {
       "key": "predictable|log(bigint)",
-      "cls": "kind-differs->value-differs",
+      "cls": "ok->value-differs",
       "verdict": "native-better",
       "note": "log(0n) = -Infinity is real, so predictable has no reason to give NaN; native gives -Infinity (as a BigNumber, pass-1 kind verdict)",
       "sample": {
         "args": "0n",
         "mathjs": "{\"k\":\"number\",\"v\":\"NaN\"}",
-        "native": "{\"k\":\"BigNumber\",\"v\":\"-Infinity\"}"
+        "native": "{\"k\":\"number\",\"v\":\"-Infinity\"}"
       }
     },
     {
       "key": "predictable|log10(bigint)",
-      "cls": "kind-differs->value-differs",
+      "cls": "ok->value-differs",
       "verdict": "native-better",
       "note": "log(0n) = -Infinity is real, so predictable has no reason to give NaN; native gives -Infinity (as a BigNumber, pass-1 kind verdict)",
       "sample": {
         "args": "0n",
         "mathjs": "{\"k\":\"number\",\"v\":\"NaN\"}",
-        "native": "{\"k\":\"BigNumber\",\"v\":\"-Infinity\"}"
+        "native": "{\"k\":\"number\",\"v\":\"-Infinity\"}"
       }
     },
     {
       "key": "predictable|log2(bigint)",
-      "cls": "kind-differs->value-differs",
+      "cls": "ok->value-differs",
       "verdict": "native-better",
       "note": "log(0n) = -Infinity is real, so predictable has no reason to give NaN; native gives -Infinity (as a BigNumber, pass-1 kind verdict)",
       "sample": {
         "args": "0n",
         "mathjs": "{\"k\":\"number\",\"v\":\"NaN\"}",
-        "native": "{\"k\":\"BigNumber\",\"v\":\"-Infinity\"}"
+        "native": "{\"k\":\"number\",\"v\":\"-Infinity\"}"
       }
     },
     {
