@@ -65,7 +65,7 @@ export function unaryVectorTransform<
 /** A vector transform with one optional argument uses the kernel's default when omitted. */
 export function optionalVectorTransform<Option>(
   name: string,
-  optionType: 'number' | 'Object',
+  optionType: 'number' | 'string' | 'Object',
   kernel: (values: readonly number[], option?: Option) => number[]
 ) {
   const run = (values: readonly number[] | VectorMatrix, option?: Option) =>
