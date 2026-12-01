@@ -11,6 +11,7 @@ import {
 } from '@danielsimonjr/mathts-core/internal';
 import {
   decompositionInputToNestedArray,
+  DEFAULT_SOLVER_MAX_ELEMENTS,
   densifyForSolver,
   isDenseMatrix as isNativeDenseMatrix,
   isNativeMatrix,
@@ -191,7 +192,8 @@ export function numberVector(name: string, x: ArrayLike<unknown>): number[] {
   return out;
 }
 
-type VectorMatrix = Extract<DecompositionMatrixInput, { toArray(): unknown }>;
+/** A boxed or native matrix accepted by vector operations after its shape is checked. */
+export type VectorMatrix = Extract<DecompositionMatrixInput, { toArray(): unknown }>;
 
 /** A coordinate vector as an array, a boxed vector or a single row or column matrix. */
 export type ScientificVector = number[] | VectorMatrix;
@@ -200,12 +202,24 @@ export type ScientificVector = number[] | VectorMatrix;
 export function vectorCoordinates(name: string, input: ScientificVector): number[] {
   if (Array.isArray(input)) return input;
   if (!isNativeMatrix(input) && !isMatrix(input)) return input as number[];
+  return numberVector(name, vectorMatrixEntries(name, input));
+}
+
+/** Read a matrix vector, preserving its entries for the numerical rule of its caller. */
+export function vectorMatrixEntries(name: string, input: VectorMatrix): unknown[] {
   const shape = collectionSize(input);
-  if (shape.length === 1) return numberVector(name, input.toArray() as unknown[]);
+  if (shape.length === 1) return input.toArray() as unknown[];
   if (shape.length !== 2 || (shape[0] !== 1 && shape[1] !== 1)) {
     throw new RangeError(`${name}: expected a vector, got matrix shape [${shape}]`);
   }
-  const rows = decompositionInputToNestedArray(input);
+  if (shape[0] * shape[1] > DEFAULT_SOLVER_MAX_ELEMENTS) {
+    throw new RangeError(
+      `${name}: matrix shape [${shape}] is too large to copy into a dense vector`
+    );
+  }
+  const rows = isNativeMatrix(input)
+    ? decompositionInputToNestedArray(input)
+    : (input.toArray() as unknown[][]);
   return shape[0] === 1 ? rows[0] : rows.map((row) => row[0]);
 }
 

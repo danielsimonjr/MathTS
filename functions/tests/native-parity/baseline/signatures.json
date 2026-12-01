@@ -2870,7 +2870,7 @@
       "note": "random(max) is uniform on [0, max); max = -3 gives an empty interval, and mathjs draws from (-3, 0] instead. NumPy documents Generator.uniform(low, high) with high < low as officially undefined",
       "sample": {
         "args": "-3",
-        "mathjs": "{\"k\":\"number\",\"v\":-0.8305263615}",
+        "mathjs": "{\"k\":\"number\",\"v\":-2.076207245}",
         "native": "RangeError: max must be non-negative"
       }
     },
@@ -2954,7 +2954,7 @@
       "note": "randomInt(max) draws from [0, max); max = -3 leaves no integer to draw, and mathjs returns a value outside that set. NumPy Generator.integers(-3) (one bound, read as [0, -3)) raises ValueError",
       "sample": {
         "args": "-3",
-        "mathjs": "{\"k\":\"number\",\"v\":-2}",
+        "mathjs": "{\"k\":\"number\",\"v\":-3}",
         "native": "RangeError: max must be a positive integer"
       }
     },
