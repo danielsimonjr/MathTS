@@ -12,6 +12,7 @@
 import { vectorCoordinates, type ScientificVector } from './number-matrix.js';
 import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 import {
+  mathTyped,
   divideByScale,
   norm2,
   pairwiseDot,
@@ -61,7 +62,11 @@ function angleBetween(v1: number[], v2: number[], n: number): f64 {
  * @param v2Input - Second 2D vector
  * @returns Angle in radians [0, pi]
  */
-export function angle2D(v1Input: ScientificVector, v2Input: ScientificVector): f64 {
+export const angle2D = /* @__PURE__ */ mathTyped('angle2D', {
+  'any, any': angle2DValue,
+}) as typeof angle2DValue;
+
+function angle2DValue(v1Input: ScientificVector, v2Input: ScientificVector): f64 {
   const v1 = vectorCoordinates('angle2D', v1Input);
   const v2 = vectorCoordinates('angle2D', v2Input);
   return angleBetween(v1, v2, 2);
@@ -74,7 +79,11 @@ export function angle2D(v1Input: ScientificVector, v2Input: ScientificVector): f
  * @param v2Input - Second 3D vector
  * @returns Angle in radians [0, pi]
  */
-export function angle3D(v1Input: ScientificVector, v2Input: ScientificVector): f64 {
+export const angle3D = /* @__PURE__ */ mathTyped('angle3D', {
+  'any, any': angle3DValue,
+}) as typeof angle3DValue;
+
+function angle3DValue(v1Input: ScientificVector, v2Input: ScientificVector): f64 {
   const v1 = vectorCoordinates('angle3D', v1Input);
   const v2 = vectorCoordinates('angle3D', v2Input);
   return angleBetween(v1, v2, 3);
@@ -102,7 +111,11 @@ export function cross3D(a: number[], b: number[]): number[] {
  * @param bInput - Second 3D vector
  * @returns Dot product scalar
  */
-export function dot3D(aInput: ScientificVector, bInput: ScientificVector): f64 {
+export const dot3D = /* @__PURE__ */ mathTyped('dot3D', {
+  'any, any': dot3DValue,
+}) as typeof dot3DValue;
+
+function dot3DValue(aInput: ScientificVector, bInput: ScientificVector): f64 {
   const a = vectorCoordinates('dot3D', aInput);
   const b = vectorCoordinates('dot3D', bInput);
   return a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
@@ -120,7 +133,11 @@ export function dot3D(aInput: ScientificVector, bInput: ScientificVector): f64 {
  * @param cInput - Third vertex [x, y]
  * @returns Unsigned area of the triangle
  */
-export function triangleArea(
+export const triangleArea = /* @__PURE__ */ mathTyped('triangleArea', {
+  'any, any, any': triangleAreaValue,
+}) as typeof triangleAreaValue;
+
+function triangleAreaValue(
   aInput: ScientificVector,
   bInput: ScientificVector,
   cInput: ScientificVector
@@ -350,7 +367,11 @@ export function projectVector(v: number[], onto: number[]): number[] {
 /**
  * Euclidean distance between two 2D points.
  */
-export function distance2D(aInput: ScientificVector, bInput: ScientificVector): f64 {
+export const distance2D = /* @__PURE__ */ mathTyped('distance2D', {
+  'any, any': distance2DValue,
+}) as typeof distance2DValue;
+
+function distance2DValue(aInput: ScientificVector, bInput: ScientificVector): f64 {
   const a = vectorCoordinates('distance2D', aInput);
   const b = vectorCoordinates('distance2D', bInput);
   const dx = b[0] - a[0];
@@ -367,7 +388,11 @@ export function distance2D(aInput: ScientificVector, bInput: ScientificVector): 
 /**
  * Euclidean distance between two 3D points.
  */
-export function distance3D(aInput: ScientificVector, bInput: ScientificVector): f64 {
+export const distance3D = /* @__PURE__ */ mathTyped('distance3D', {
+  'any, any': distance3DValue,
+}) as typeof distance3DValue;
+
+function distance3DValue(aInput: ScientificVector, bInput: ScientificVector): f64 {
   const a = vectorCoordinates('distance3D', aInput);
   const b = vectorCoordinates('distance3D', bInput);
   const dx = b[0] - a[0];
@@ -382,7 +407,11 @@ export function distance3D(aInput: ScientificVector, bInput: ScientificVector): 
 /**
  * Euclidean distance between two N-dimensional points.
  */
-export function distanceND(aInput: ScientificVector, bInput: ScientificVector): f64 {
+export const distanceND = /* @__PURE__ */ mathTyped('distanceND', {
+  'any, any': distanceNDValue,
+}) as typeof distanceNDValue;
+
+function distanceNDValue(aInput: ScientificVector, bInput: ScientificVector): f64 {
   const a = vectorCoordinates('distanceND', aInput);
   const b = vectorCoordinates('distanceND', bInput);
   let sum: f64 = 0;
@@ -414,7 +443,11 @@ function coincide(a: number[], b: number[], n: i32): boolean {
  * @param lineEndInput - End of the line segment [x, y]
  * @returns Distance from point to the line segment
  */
-export function distancePointToLine2D(
+export const distancePointToLine2D = /* @__PURE__ */ mathTyped('distancePointToLine2D', {
+  'any, any, any': distancePointToLine2DValue,
+}) as typeof distancePointToLine2DValue;
+
+function distancePointToLine2DValue(
   pointInput: ScientificVector,
   lineStartInput: ScientificVector,
   lineEndInput: ScientificVector
@@ -666,7 +699,11 @@ export function polygonPerimeter(verticesInput: NativeMatrixInput<number[][]>): 
  * @param bInput - Second point
  * @returns L1 distance
  */
-export function manhattanDistance(aInput: ScientificVector, bInput: ScientificVector): f64 {
+export const manhattanDistance = /* @__PURE__ */ mathTyped('manhattanDistance', {
+  'any, any': manhattanDistanceValue,
+}) as typeof manhattanDistanceValue;
+
+function manhattanDistanceValue(aInput: ScientificVector, bInput: ScientificVector): f64 {
   const a = vectorCoordinates('manhattanDistance', aInput);
   const b = vectorCoordinates('manhattanDistance', bInput);
   let sum: f64 = 0;
@@ -682,7 +719,11 @@ export function manhattanDistance(aInput: ScientificVector, bInput: ScientificVe
  * @param bInput - Second point
  * @returns L-infinity distance
  */
-export function chebyshevDistance(aInput: ScientificVector, bInput: ScientificVector): f64 {
+export const chebyshevDistance = /* @__PURE__ */ mathTyped('chebyshevDistance', {
+  'any, any': chebyshevDistanceValue,
+}) as typeof chebyshevDistanceValue;
+
+function chebyshevDistanceValue(aInput: ScientificVector, bInput: ScientificVector): f64 {
   const a = vectorCoordinates('chebyshevDistance', aInput);
   const b = vectorCoordinates('chebyshevDistance', bInput);
   let maxD: f64 = 0;
@@ -699,7 +740,11 @@ export function chebyshevDistance(aInput: ScientificVector, bInput: ScientificVe
  * @param p - Distance order (p >= 1)
  * @returns Lp distance
  */
-export function minkowskiDistance(aInput: ScientificVector, bInput: ScientificVector, p: f64): f64 {
+export const minkowskiDistance = /* @__PURE__ */ mathTyped('minkowskiDistance', {
+  'any, any, number': minkowskiDistanceValue,
+}) as typeof minkowskiDistanceValue;
+
+function minkowskiDistanceValue(aInput: ScientificVector, bInput: ScientificVector, p: f64): f64 {
   const a = vectorCoordinates('minkowskiDistance', aInput);
   const b = vectorCoordinates('minkowskiDistance', bInput);
   if (p < 1) throw new Error('minkowskiDistance: p must be >= 1');
