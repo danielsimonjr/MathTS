@@ -21,7 +21,17 @@ export { multipleTest } from '../stats/inference-extra.js';
 export { fitDistribution } from '../stats/fit-distribution.js';
 export { gaussianKDE } from '../ml/kde.js';
 export { tukeyHSD } from '../hypothesis-extra.js';
+export { iqr } from '../descriptive-stats.js';
+export { pacf, ljungBox, durbinWatson, adfuller } from '../stats/timeseries.js';
+export { circmean, circstd, circvar } from '../stats/inference-extra2.js';
 export { typedStatistics } from './statistics.js';
+export {
+  weightedMean,
+  weightedVariance,
+  weightedMedian,
+  weightedQuantile,
+} from '../stats/weighted-stats.js';
+export { cohensD, hedgesG, glassDelta, rankBiserial, etaSquared } from '../stats/effect-sizes.js';
 
 // Signal processing functions (parallel-first)
 export * from './signal.js';
