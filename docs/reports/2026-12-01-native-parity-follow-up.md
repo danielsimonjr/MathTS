@@ -41,3 +41,18 @@ The original robustness sweep included a 2,000-element array. At `e92df8f`, usin
 Replacing each argument of `lerchPhi(0.5, 2, 1)` separately with the same array returned NaN in about 7–8 seconds per call on the test machine. The corresponding array probes for `noncentralFCDF` and `polylog` completed within their deadline, including omitted-argument, ragged, and 2,000-element cases. The exact input for the reported noncentral F stall remains unknown.
 
 The #1894 regression covers all three positions of the two Coulomb functions and the Lerch function. Each rejects the array before entering its iterative kernel. The scalar oracle suite continues to check finite numeric results.
+
+## Combined numeric verification for #1875 and #1876
+
+A December 1 development build combined the native changes for number configurations, dimensions, matrix operations, formatting and BigNumber methods. The reproduction used mathjs 15.3.0 and the native parity fixtures in `functions/tests/native-parity`. The implementation includes #1884, #1889, #1890–#1893, #1896–#1897, #1899, #1901–#1903, #1907–#1912 and #1928–#1929. Several of those PRs were still in CI when measured.
+
+| Suite                        | Stored comparison rows | Rows classified as a gap | Bigint rows still marked needs-review |
+| ---------------------------- | ---------------------: | -----------------------: | ------------------------------------: |
+| Numeric configuration sweep  |                     99 |                        0 |                                     0 |
+| Documentation examples       |                    773 |                        0 |                                     0 |
+| Formatting and other options |                     32 |                        0 |                                     0 |
+| Class behavior               |                     69 |                        9 |                                     0 |
+
+The stored rows include intentional result-type and representation differences. The nine remaining class gaps concern eight Complex static members and the Matrix row-access convention. The sweep measures documented fixtures and its comparisons normalize some values. The focused native runs checked 256 function tests and 55 core tests. At 40 decimal digits, `atan2(2,2)/pi` under bigint configuration returned `0.25`. The QR test reconstructed a matrix containing integers larger than 2⁵³, and a separate numerical check verified the rectangular example's diagonal magnitudes.
+
+After regenerating the combined baselines, all 29 native parity checks in 11 files passed on a normal run. Integrating all branches made two documentation-example patterns stale: the old comparison/unary-plus pattern and the mixed bigint/constants pattern. The combined verification removed both. The exact real/imaginary-part signature verdict removals come from #1897. Repeat the ordinary suite on the merged revision before closing either issue.
