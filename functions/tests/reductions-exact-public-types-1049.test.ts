@@ -50,18 +50,17 @@ describe('#1049 exact element types in the public reduction types', () => {
   it('median and mad', () => {
     const mf: Fraction = median(F);
     const mb: BigNumber = median(B);
-    const mi: Fraction = median(I);
+    const mi: bigint | Fraction = median(I);
     const af: Fraction = mad(F);
     const ab: BigNumber = mad([B, B]);
-    const ai: Fraction = mad(I);
-    expect([mf, mb, mi, af, ab, ai].map((x) => x.constructor)).toEqual([
+    const ai: bigint | Fraction = mad(I);
+    expect([mf, mb, af, ab].map((x) => x.constructor)).toEqual([
       Fraction,
       BigNumber,
       Fraction,
-      Fraction,
       BigNumber,
-      Fraction,
     ]);
+    expect([mi, ai]).toEqual([2n, 1n]);
   });
 
   it('mode', () => {
