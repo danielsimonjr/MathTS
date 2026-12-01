@@ -1,0 +1,1 @@
+- Accept native matrix responses and query points for Gaussian process regression. (#1873)
