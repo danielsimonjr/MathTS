@@ -121,7 +121,7 @@ export function createZerosAndOnes(
 
     if (format) {
       // return a matrix
-      const m = matrix(format, usesBigint && format === 'sparse' ? 'bigint' : undefined);
+      const m = usesBigint && format === 'sparse' ? matrix(format, 'bigint') : matrix(format);
       if (dims.length > 0) {
         return m.resize(dims, dflt);
       }
