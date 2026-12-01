@@ -25,6 +25,7 @@ export { typedStatistics } from './statistics.js';
 
 // Signal processing functions (parallel-first)
 export * from './signal.js';
+export { cwt, idwt, wavedec, waverec } from '../signal/wavelets.js';
 export {
   findPeaks,
   peakWidths,
