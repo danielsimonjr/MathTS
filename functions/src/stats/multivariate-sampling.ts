@@ -16,6 +16,8 @@
  * invariants (simplex/SPD membership, moment convergence), while
  * `dirichletPdf` is pinned exactly against `scipy.stats.dirichlet.pdf`.
  */
+import { vectorCoordinates, type VectorMatrix } from '../typed/number-matrix.js';
+import { matrixVector, matrixResult, type OutputMatrix } from '../typed/vector-transform.js';
 import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 import { cholesky } from '../typed/matrix-ops.js';
 import { createRng } from '../probability/util/seededRNG.js';
@@ -53,9 +55,20 @@ function validateAlpha(alpha: readonly number[], fn: string): void {
  */
 export function dirichletSample(
   alpha: readonly number[],
+  n?: number,
+  opts?: SampleSeedOptions
+): number[][];
+export function dirichletSample(
+  alpha: VectorMatrix,
+  n?: number,
+  opts?: SampleSeedOptions
+): OutputMatrix;
+export function dirichletSample(
+  input: readonly number[] | VectorMatrix,
   n = 1,
   opts?: SampleSeedOptions
-): number[][] {
+): number[][] | OutputMatrix {
+  const alpha = matrixVector(input) ? vectorCoordinates('dirichletSample', input) : input;
   validateAlpha(alpha, 'dirichletSample');
   if (!Number.isInteger(n) || n < 1) {
     throw new Error('dirichletSample: n must be a positive integer');
@@ -76,7 +89,7 @@ export function dirichletSample(
     for (let i = 0; i < k; i++) row[i] = g[i] / total;
     samples[s] = row;
   }
-  return samples;
+  return matrixVector(input) ? matrixResult(input, samples, [n, k]) : samples;
 }
 
 /**
@@ -158,10 +171,22 @@ function validateScale(scale: readonly (readonly number[])[], fn: string): numbe
  */
 export function wishartSample(
   df: number,
+  scale: readonly (readonly number[])[],
+  n?: number,
+  opts?: SampleSeedOptions
+): number[][][];
+export function wishartSample(
+  df: number,
+  scale: VectorMatrix,
+  n?: number,
+  opts?: SampleSeedOptions
+): OutputMatrix[];
+export function wishartSample(
+  df: number,
   scaleInput: NativeMatrixInput<readonly (readonly number[])[]>,
   n = 1,
   opts?: SampleSeedOptions
-): number[][][] {
+): number[][][] | OutputMatrix[] {
   const scale: readonly (readonly number[])[] = nativeMatrixRows(scaleInput);
   const p = validateScale(scale, 'wishartSample');
   if (!(df > p - 1)) {
@@ -203,5 +228,7 @@ export function wishartSample(
     }
     samples[s] = W;
   }
-  return samples;
+  return matrixVector(scaleInput)
+    ? samples.map((sample) => matrixResult(scaleInput, sample, [p, p]))
+    : samples;
 }
