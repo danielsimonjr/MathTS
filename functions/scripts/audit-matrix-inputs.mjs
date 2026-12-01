@@ -4,6 +4,7 @@
 import { isMainThread, parentPort, Worker } from 'node:worker_threads';
 import { isDeepStrictEqual } from 'node:util';
 import * as math from '../dist/index.js';
+import { DenseMatrix, SparseMatrix } from '@danielsimonjr/mathts-matrix';
 import { CALLS } from '../tests/fixtures/public-api-calls.ts';
 
 function numericArray(x) {
@@ -19,9 +20,19 @@ function scalarOptions(x) {
   );
 }
 
-function usable(args, includeOptions) {
+// Sparse storage has two dimensions. Keep rank-one operands dense so a sparse-table
+// check preserves the rank of every operand in the corresponding Array call.
+function numericTable(x) {
   return (
-    args.some(numericArray) &&
+    Array.isArray(x) &&
+    x.length > 0 &&
+    x.every((row) => Array.isArray(row) && row.every(Number.isFinite))
+  );
+}
+
+function usable(args, includeOptions, tableStorage) {
+  return (
+    args.some(tableStorage ? numericTable : numericArray) &&
     args.every(
       (x) =>
         numericArray(x) ||
@@ -86,7 +97,7 @@ async function classify(name, expected, invoke) {
   }
 }
 
-async function check({ name, args }) {
+async function check({ name, args, tableStorage }) {
   const expected = await math[name](...structuredClone(args));
   if (
     expected == null ||
@@ -94,7 +105,15 @@ async function check({ name, args }) {
     (typeof expected === 'number' && !Number.isFinite(expected))
   )
     return ['invalid reference'];
-  const boxed = () => structuredClone(args).map((x) => (numericArray(x) ? math.matrix(x) : x));
+  const boxed = () =>
+    structuredClone(args).map((x) => {
+      if (tableStorage && numericTable(x)) {
+        if (tableStorage === 'boxed-sparse') return math.sparse(x);
+        const dense = DenseMatrix.fromArray(x);
+        return tableStorage === 'native-dense' ? dense : SparseMatrix.fromDense(dense);
+      }
+      return numericArray(x) ? math.matrix(x) : x;
+    });
   parentPort.postMessage('direct');
   const direct = await classify(name, expected, () => math[name](...boxed()));
   const names = args.map((_, i) => 'arg' + i);
@@ -136,7 +155,7 @@ function matchesContract(name, result) {
   );
 }
 
-async function run(includeTyped, includeOptions, timeoutMs, verify) {
+async function run(includeTyped, includeOptions, timeoutMs, verify, tableStorage) {
   const verified = new Set();
   let worker = await startWorker();
   try {
@@ -144,7 +163,7 @@ async function run(includeTyped, includeOptions, timeoutMs, verify) {
     for (const [name, fn] of Object.entries(math).sort(([a], [b]) => a.localeCompare(b))) {
       if (typeof fn !== 'function' || (!includeTyped && fn.signatures) || /^[A-Z]/.test(name))
         continue;
-      const args = CALLS[name]?.find((args) => usable(args, includeOptions));
+      const args = CALLS[name]?.find((args) => usable(args, includeOptions, tableStorage));
       if (!args) continue;
       const result = await new Promise((resolve) => {
         const receive = (value) => {
@@ -161,7 +180,7 @@ async function run(includeTyped, includeOptions, timeoutMs, verify) {
           resolve(null);
         }, timeoutMs);
         worker.on('message', receive);
-        worker.postMessage({ name, args });
+        worker.postMessage({ name, args, tableStorage });
       });
       console.log([name, ...(result ?? ['timeout'])].join('\t'));
       if (verify && !matchesContract(name, result)) process.exitCode = 1;
@@ -173,7 +192,8 @@ async function run(includeTyped, includeOptions, timeoutMs, verify) {
     }
     if (verify) {
       for (const [name, calls] of Object.entries(CALLS)) {
-        if (/^[A-Z]/.test(name) || !calls.some((args) => usable(args, true))) continue;
+        if (/^[A-Z]/.test(name) || !calls.some((args) => usable(args, true, tableStorage)))
+          continue;
         if (!verified.has(name)) {
           console.error(name + ' was not exercised through the public exports');
           process.exitCode = 1;
@@ -191,11 +211,18 @@ if (isMainThread) {
   if (!Number.isSafeInteger(timeoutMs) || timeoutMs < 1 || timeoutMs > 2 ** 31 - 1)
     throw new RangeError('--timeout-ms must be an integer between 1 and 2147483647');
   const verify = process.argv.includes('--check');
+  const storage = process.argv
+    .slice(2)
+    .find((arg) => arg.startsWith('--table-storage='))
+    ?.split('=')[1];
+  if (storage !== undefined && !['boxed-sparse', 'native-dense', 'native-sparse'].includes(storage))
+    throw new RangeError('--table-storage must be boxed-sparse, native-dense or native-sparse');
   await run(
     verify || process.argv.includes('--include-typed'),
     verify || process.argv.includes('--include-options'),
     timeoutMs,
-    verify
+    verify,
+    storage
   );
 } else {
   parentPort.on('message', async (task) => {
