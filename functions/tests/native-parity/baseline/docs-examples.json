@@ -13,11 +13,11 @@
     "not-run": 10,
     "ok": 1787,
     "ok->both-throw": 126,
-    "ok->kind-differs": 119,
+    "ok->kind-differs": 120,
     "ok->mathjs-throws-native-returns": 280,
     "ok->native-missing": 4,
     "ok->value-differs": 33,
-    "same-as-default": 3065,
+    "same-as-default": 3064,
     "value-differs": 16,
     "value-differs->both-throw": 6,
     "value-differs->mathjs-throws-native-returns": 4
@@ -4446,6 +4446,14 @@
       }
     },
     {
+      "key": "eval|bigint|quantileSeq#0: quantileSeq([3, -1, 5, 7], 0.5)",
+      "cls": "ok->kind-differs",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":4}",
+        "native": "{\"k\":\"bigint\",\"v\":\"4\"}"
+      }
+    },
+    {
       "key": "eval|bigint|quantileSeq#1: quantileSeq([3, -1, 5, 7], [1/3, 2/3])",
       "cls": "ok->mathjs-throws-native-returns",
       "sample": {
@@ -4454,13 +4462,11 @@
       }
     },
     {
-      "key": "eval|bigint|quantileSeq#2: quantileSeq([3, -1, 5, 7], 2)",
+      "key": "eval|bigint|quantileSeq#3: quantileSeq([-1, 3, 5, 7], 0.5, true)",
       "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "Order statistics should preserve bigint selections and exact rational interpolation. (#1875)",
       "sample": {
-        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"bigint\",\"v\":\"3\"},{\"k\":\"bigint\",\"v\":\"5\"}]}",
-        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":3},{\"k\":\"BigNumber\",\"v\":5}]}"
+        "mathjs": "{\"k\":\"number\",\"v\":4}",
+        "native": "{\"k\":\"bigint\",\"v\":\"4\"}"
       }
     },
     {
