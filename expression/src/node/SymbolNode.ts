@@ -40,11 +40,13 @@ export const createSymbolNode = /* #__PURE__ */ factory(
   ({ math, Unit, Node }: Dependencies, supplied) => {
     const { getMathNamespaceBinding, getSafeProperty } = customsFor(supplied);
     /**
-     * Check whether some name is a valueless unit like "inch".
+     * Resolve the unit registry for a symbol in this namespace.
      * @param name
      */
-    function isValuelessUnit(name: string): boolean {
-      return Unit ? Unit.isValuelessUnit(name) : false;
+    function unitRegistry(name: string): UnitConstructor | undefined {
+      return EXPRESSION_SCOPE_OMIT.has(name)
+        ? Unit
+        : ((math.Unit as UnitConstructor | undefined) ?? Unit);
     }
 
     class SymbolNode extends Node {
@@ -110,9 +112,7 @@ export const createSymbolNode = /* #__PURE__ */ factory(
             return scope.has(name) ? scope.get(name) : getMathNamespaceBinding(math, name);
           };
         } else {
-          const unitClass = EXPRESSION_SCOPE_OMIT.has(name)
-            ? Unit
-            : ((math.Unit as UnitConstructor | undefined) ?? Unit);
+          const unitClass = unitRegistry(name);
           const isUnit = unitClass?.isValuelessUnit(name);
 
           return function (
@@ -226,7 +226,10 @@ export const createSymbolNode = /* #__PURE__ */ factory(
 
       _toTex(_options?: StringOptions): string {
         let isUnit = false;
-        if (typeof math[this.name] === 'undefined' && isValuelessUnit(this.name)) {
+        if (
+          typeof math[this.name] === 'undefined' &&
+          unitRegistry(this.name)?.isValuelessUnit(this.name)
+        ) {
           isUnit = true;
         }
         const symbol = toSymbol(this.name, isUnit);
