@@ -17,6 +17,13 @@ export function assertFormatPrecision(options: unknown): void {
   }
 }
 
+/** Format a value after validating its precision, including bigint expression literals. */
+export function formatWithOptions(value: unknown, options: unknown): string {
+  const normalized = typeof options === 'bigint' ? Number(options) : options;
+  assertFormatPrecision(normalized);
+  return format(value, normalized);
+}
+
 export const printTemplate = /\$([\w.]+)/g;
 
 /**
