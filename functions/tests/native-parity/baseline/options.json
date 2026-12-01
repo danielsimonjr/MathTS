@@ -41,8 +41,8 @@
     {
       "key": "decomposition|lup toString",
       "cls": "value-differs",
-      "verdict": "gap",
-      "note": "decomposition results (lup, qr, slu) of a mathjs expression carry a toString() that prints L, U, p; native results print as [object Object]",
+      "verdict": "equivalent-route",
+      "note": "format(evaluate(expr)) displays L, U and p; default JavaScript string conversion of the returned record gives [object Object].",
       "sample": {
         "mathjs": "{\"k\":\"string\",\"v\":\"L: [[1, 0], [0.5, 1]]\\nU: [[2, 1], [0, 3.5]]\\nP: 0,1\"}",
         "native": "{\"k\":\"string\",\"v\":\"[object Object]\"}"
@@ -51,8 +51,8 @@
     {
       "key": "decomposition|qr toString",
       "cls": "value-differs",
-      "verdict": "gap",
-      "note": "as lup",
+      "verdict": "equivalent-route",
+      "note": "format(evaluate(expr)) displays the Q and R factors.",
       "sample": {
         "mathjs": "{\"k\":\"string\",\"v\":\"Q: [[0.316227766016838, 0.9486832980505138], [0.9486832980505138, -0.316227766016838]]\\nR: [[3.162277660168379, 4.427188724235731], [0, 0....",
         "native": "{\"k\":\"string\",\"v\":\"[object Object]\"}"
@@ -61,8 +61,8 @@
     {
       "key": "decomposition|slu toString",
       "cls": "value-differs",
-      "verdict": "gap",
-      "note": "as lup",
+      "verdict": "equivalent-route",
+      "note": "format(evaluate(expr)) displays sparse L and U plus p and q.",
       "sample": {
         "mathjs": "{\"k\":\"string\",\"v\":\"L: [[1, 0], [0.25, 1]]\\nU: [[4, 1], [0, 2.75]]\\np: 0,1\\nq: 0,1\\n\"}",
         "native": "{\"k\":\"string\",\"v\":\"[object Object]\"}"

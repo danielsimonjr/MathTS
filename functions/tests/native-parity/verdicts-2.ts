@@ -307,11 +307,17 @@ export const OPTION_VERDICTS: Readonly<Record<string, Verdict>> = {
     "y(1) of y' = -y: native RK23 is within 1e-4 of exp(-1); mathjs RK23 with its default tolerances is not"
   ),
   'decomposition|lup toString': v(
-    'gap',
-    'decomposition results (lup, qr, slu) of a mathjs expression carry a toString() that prints L, U, p; native results print as [object Object]'
+    'equivalent-route',
+    'format(evaluate(expr)) displays L, U and p; default JavaScript string conversion of the returned record gives [object Object].'
   ),
-  'decomposition|qr toString': v('gap', 'as lup'),
-  'decomposition|slu toString': v('gap', 'as lup'),
+  'decomposition|qr toString': v(
+    'equivalent-route',
+    'format(evaluate(expr)) displays the Q and R factors.'
+  ),
+  'decomposition|slu toString': v(
+    'equivalent-route',
+    'format(evaluate(expr)) displays sparse L and U plus p and q.'
+  ),
 };
 
 export const OPTION_PATTERNS: ReadonlyArray<VerdictPattern> = [];
