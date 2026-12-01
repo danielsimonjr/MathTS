@@ -7,23 +7,32 @@
     "kind-differs->mathjs-throws-native-returns": 8,
     "kind-differs->native-missing": 1,
     "kind-differs->ok": 8,
-    "native-missing": 19,
+    "native-missing": 18,
     "native-missing->both-throw": 4,
     "needs-unsafe": 119,
     "not-run": 10,
-    "ok": 1786,
-    "ok->both-throw": 132,
-    "ok->kind-differs": 98,
-    "ok->mathjs-throws-native-returns": 274,
-    "ok->native-missing": 8,
+    "ok": 1787,
+    "ok->both-throw": 126,
+    "ok->kind-differs": 120,
+    "ok->mathjs-throws-native-returns": 280,
+    "ok->native-missing": 4,
     "ok->value-differs": 33,
-    "same-as-default": 3078,
+    "same-as-default": 3064,
     "value-differs": 16,
-    "value-differs->both-throw": 8,
-    "value-differs->mathjs-throws-native-returns": 2,
-    "value-differs->native-missing": 4
+    "value-differs->both-throw": 6,
+    "value-differs->mathjs-throws-native-returns": 4
   },
   "entries": [
+    {
+      "key": "eval|BigNumber|add#4: \"2.3\" + \"4\"",
+      "cls": "ok->kind-differs",
+      "verdict": "by-design",
+      "note": "Arithmetic converts numeric text directly to the configured BigNumber or Fraction (#1876).",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":6.3}",
+        "native": "{\"k\":\"BigNumber\",\"v\":6.3}"
+      }
+    },
     {
       "key": "eval|BigNumber|column#1: column(A, 1)",
       "cls": "ok->mathjs-throws-native-returns",
@@ -54,26 +63,6 @@
       "sample": {
         "mathjs": "TypeError: Too many arguments in function fraction (expected: 1, actual: 2)",
         "native": "{\"k\":\"bigint\",\"v\":\"8\"}"
-      }
-    },
-    {
-      "key": "eval|BigNumber|diag#0: diag(1:3)",
-      "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "diag(1:3) under BigNumber: native fills the off-diagonal with number 0 next to BigNumber entries (a mixed-type matrix); mathjs uses BigNumber zeros",
-      "sample": {
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":1},{\"k\":\"BigNumber\",\"v\":0},{\"k\":\"BigNumber\",\"v\":0}]},{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":0}...",
-        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":1},{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":0}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0},{\"k\":\"Bi..."
-      }
-    },
-    {
-      "key": "eval|BigNumber|diag#1: diag(1:3, 1)",
-      "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "diag(1:3) under BigNumber: native fills the off-diagonal with number 0 next to BigNumber entries (a mixed-type matrix); mathjs uses BigNumber zeros",
-      "sample": {
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":0},{\"k\":\"BigNumber\",\"v\":1},{\"k\":\"BigNumber\",\"v\":0},{\"k\":\"BigNumber\",\"v\":0}]},{\"k\":\"Array\",\"v\":...",
-        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0},{\"k\":\"BigNumber\",\"v\":1},{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":0}]},{\"k\":\"Array\",\"v\":[{\"k\":\"nu..."
       }
     },
     {
@@ -257,7 +246,7 @@
       "cls": "kind-differs->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function pickRandom (expected: number or Array or Matrix or Object or bigint or string or boole...",
-        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":6},{\"k\":\"BigNumber\",\"v\":3}]}"
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":3},{\"k\":\"BigNumber\",\"v\":1}]}"
       }
     },
     {
@@ -315,31 +304,31 @@
     {
       "key": "eval|BigNumber|random#1: random(10, 20)",
       "cls": "ok->mathjs-throws-native-returns",
-      "verdict": "gap",
-      "note": "size / dimension arguments given as BigNumber, Fraction or bigint (what a literal is under the config) are refused: reshape([...], [2, 3]) \"Invalid size for dimension\", random([2, 3]) under bigint",
+      "verdict": "by-design",
+      "note": "The native random functions accept exact-valued arguments for these draws.",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function random (expected: number or Array or Matrix or bigint or string or boolean, actual: Bi...",
-        "native": "{\"k\":\"number\",\"v\":14.44227582}"
+        "native": "{\"k\":\"number\",\"v\":19.76703751}"
       }
     },
     {
       "key": "eval|BigNumber|randomInt#0: randomInt(10, 20)",
       "cls": "ok->mathjs-throws-native-returns",
-      "verdict": "gap",
-      "note": "size / dimension arguments given as BigNumber, Fraction or bigint (what a literal is under the config) are refused: reshape([...], [2, 3]) \"Invalid size for dimension\", random([2, 3]) under bigint",
+      "verdict": "by-design",
+      "note": "The native random functions accept exact-valued arguments for these draws.",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function randomInt (expected: number or bigint or Array or Matrix or string or boolean, actual:...",
-        "native": "{\"k\":\"number\",\"v\":12}"
+        "native": "{\"k\":\"number\",\"v\":19}"
       }
     },
     {
       "key": "eval|BigNumber|randomInt#1: randomInt([2, 3], 10)",
       "cls": "ok->mathjs-throws-native-returns",
-      "verdict": "gap",
-      "note": "size / dimension arguments given as BigNumber, Fraction or bigint (what a literal is under the config) are refused: reshape([...], [2, 3]) \"Invalid size for dimension\", random([2, 3]) under bigint",
+      "verdict": "by-design",
+      "note": "The native random functions accept exact-valued arguments for these draws.",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function randomInt (expected: number or bigint or string or boolean, actual: BigNumber, index: 1)",
-        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":5},{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":0}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":8},{\"k\":\"numbe..."
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":4},{\"k\":\"number\",\"v\":4},{\"k\":\"number\",\"v\":3}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":5},{\"k\":\"numbe..."
       }
     },
     {
@@ -354,12 +343,12 @@
     },
     {
       "key": "eval|BigNumber|reshape#3: reshape([1, 2, 3, 4], [-1, 2])",
-      "cls": "ok->both-throw",
-      "verdict": "gap",
-      "note": "size / dimension arguments given as BigNumber, Fraction or bigint (what a literal is under the config) are refused: reshape([...], [2, 3]) \"Invalid size for dimension\", random([2, 3]) under bigint",
+      "cls": "ok->mathjs-throws-native-returns",
+      "verdict": "by-design",
+      "note": "An exact integer dimension, including the reshape wildcard, is accepted natively.",
       "sample": {
         "mathjs": "DimensionError: Dimension mismatch (-2 != 4)",
-        "native": "DimensionError: Dimension mismatch (-2 != 4)"
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":1},{\"k\":\"BigNumber\",\"v\":2}]},{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":3},{\"k\":\"BigNumber\",\"v\":4}..."
       }
     },
     {
@@ -392,26 +381,6 @@
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function row (expected: number or bigint or string or boolean, actual: BigNumber, index: 1)",
         "native": "IndexError: Index out of range (3 > 2)"
-      }
-    },
-    {
-      "key": "eval|BigNumber|schur#0: schur([[1, 0], [-4, 3]])",
-      "cls": "value-differs->native-missing",
-      "verdict": "gap",
-      "note": "matrix algorithms that accept only number elements: pow(matrix, n), schur, lyap, sylvester with BigNumber or bigint entries (\"DenseMatrix nested array must contain numbers\", \"schur: only real (number) matrices\")",
-      "sample": {
-        "mathjs": "{\"k\":\"Object\",\"v\":[[\"T\",{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":3.000033871},{\"k\":\"BigNumber\",\"v\":3.999983064}]},{\"k\":\"Array\",\"v\":[{\"k...",
-        "native": "TypeError: schur: only real (number) matrices are supported"
-      }
-    },
-    {
-      "key": "eval|BigNumber|schur#2: schur(A)",
-      "cls": "value-differs->native-missing",
-      "verdict": "gap",
-      "note": "matrix algorithms that accept only number elements: pow(matrix, n), schur, lyap, sylvester with BigNumber or bigint entries (\"DenseMatrix nested array must contain numbers\", \"schur: only real (number) matrices\")",
-      "sample": {
-        "mathjs": "{\"k\":\"Object\",\"v\":[[\"T\",{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":3.000033871},{\"k\":\"BigNumber\",\"v\":3.999983064}]},{\"k\":\"Array\",\"v\":[{\"k...",
-        "native": "TypeError: schur: only real (number) matrices are supported"
       }
     },
     {
@@ -448,26 +417,6 @@
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function f (expected: number or string or bigint or boolean, actual: BigNumber, index: 0)",
         "native": "{\"k\":\"number\",\"v\":4}"
-      }
-    },
-    {
-      "key": "eval|BigNumber|unaryPlus#0: +true",
-      "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "the result type does not follow config.number: compare(...), re/im and unary plus of a boolean/string give a number where mathjs gives the configured type (BigNumber, Fraction, bigint)",
-      "sample": {
-        "mathjs": "{\"k\":\"BigNumber\",\"v\":1}",
-        "native": "{\"k\":\"number\",\"v\":1}"
-      }
-    },
-    {
-      "key": "eval|BigNumber|unaryPlus#1: +\"2\"",
-      "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "the result type does not follow config.number: compare(...), re/im and unary plus of a boolean/string give a number where mathjs gives the configured type (BigNumber, Fraction, bigint)",
-      "sample": {
-        "mathjs": "{\"k\":\"BigNumber\",\"v\":2}",
-        "native": "{\"k\":\"number\",\"v\":2}"
       }
     },
     {
@@ -702,6 +651,16 @@
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
         "native": "{\"k\":\"Complex\",\"v\":[1.443635475,0]}"
+      }
+    },
+    {
+      "key": "eval|Fraction|add#4: \"2.3\" + \"4\"",
+      "cls": "ok->kind-differs",
+      "verdict": "by-design",
+      "note": "Arithmetic converts numeric text directly to the configured BigNumber or Fraction (#1876).",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":6.3}",
+        "native": "{\"k\":\"Fraction\",\"v\":6.3}"
       }
     },
     {
@@ -2379,31 +2338,31 @@
     {
       "key": "eval|Fraction|random#1: random(10, 20)",
       "cls": "ok->mathjs-throws-native-returns",
-      "verdict": "gap",
-      "note": "size / dimension arguments given as BigNumber, Fraction or bigint (what a literal is under the config) are refused: reshape([...], [2, 3]) \"Invalid size for dimension\", random([2, 3]) under bigint",
+      "verdict": "by-design",
+      "note": "The native random functions accept exact-valued arguments for these draws.",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function random (expected: number or Array or Matrix or bigint or string or boolean, actual: Fr...",
-        "native": "{\"k\":\"number\",\"v\":13.02746832}"
+        "native": "{\"k\":\"number\",\"v\":19.25802015}"
       }
     },
     {
       "key": "eval|Fraction|randomInt#0: randomInt(10, 20)",
       "cls": "ok->mathjs-throws-native-returns",
-      "verdict": "gap",
-      "note": "size / dimension arguments given as BigNumber, Fraction or bigint (what a literal is under the config) are refused: reshape([...], [2, 3]) \"Invalid size for dimension\", random([2, 3]) under bigint",
+      "verdict": "by-design",
+      "note": "The native random functions accept exact-valued arguments for these draws.",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function randomInt (expected: number or bigint or Array or Matrix or string or boolean, actual:...",
-        "native": "{\"k\":\"number\",\"v\":16}"
+        "native": "{\"k\":\"number\",\"v\":15}"
       }
     },
     {
       "key": "eval|Fraction|randomInt#1: randomInt([2, 3], 10)",
       "cls": "ok->mathjs-throws-native-returns",
-      "verdict": "gap",
-      "note": "size / dimension arguments given as BigNumber, Fraction or bigint (what a literal is under the config) are refused: reshape([...], [2, 3]) \"Invalid size for dimension\", random([2, 3]) under bigint",
+      "verdict": "by-design",
+      "note": "The native random functions accept exact-valued arguments for these draws.",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function randomInt (expected: number or bigint or string or boolean, actual: Fraction, index: 1)",
-        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":7},{\"k\":\"number\",\"v\":4},{\"k\":\"number\",\"v\":9}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":2},{\"k\":\"numbe..."
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":3}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":6},{\"k\":\"numbe..."
       }
     },
     {
@@ -2418,12 +2377,12 @@
     },
     {
       "key": "eval|Fraction|reshape#3: reshape([1, 2, 3, 4], [-1, 2])",
-      "cls": "ok->both-throw",
-      "verdict": "gap",
-      "note": "size / dimension arguments given as BigNumber, Fraction or bigint (what a literal is under the config) are refused: reshape([...], [2, 3]) \"Invalid size for dimension\", random([2, 3]) under bigint",
+      "cls": "ok->mathjs-throws-native-returns",
+      "verdict": "by-design",
+      "note": "An exact integer dimension, including the reshape wildcard, is accepted natively.",
       "sample": {
         "mathjs": "DimensionError: Dimension mismatch (-2 != 4)",
-        "native": "DimensionError: Dimension mismatch (-2 != 4)"
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Fraction\",\"v\":1},{\"k\":\"Fraction\",\"v\":2}]},{\"k\":\"Array\",\"v\":[{\"k\":\"Fraction\",\"v\":3},{\"k\":\"Fraction\",\"v\":4}]}]}"
       }
     },
     {
@@ -2634,22 +2593,22 @@
     },
     {
       "key": "eval|Fraction|schur#0: schur([[1, 0], [-4, 3]])",
-      "cls": "value-differs->both-throw",
-      "verdict": "gap",
-      "note": "matrix algorithms that accept only number elements: pow(matrix, n), schur, lyap, sylvester with BigNumber or bigint entries (\"DenseMatrix nested array must contain numbers\", \"schur: only real (number) matrices\")",
+      "cls": "value-differs->mathjs-throws-native-returns",
+      "verdict": "native-better",
+      "note": "Native decimal Schur factors reconstruct the rational input and preserve orthogonality (#1875).",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "TypeError: schur: only real (number) matrices are supported"
+        "native": "{\"k\":\"Object\",\"v\":[[\"T\",{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":3},{\"k\":\"BigNumber\",\"v\":-4}]},{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":0..."
       }
     },
     {
       "key": "eval|Fraction|schur#2: schur(A)",
-      "cls": "value-differs->both-throw",
-      "verdict": "gap",
-      "note": "matrix algorithms that accept only number elements: pow(matrix, n), schur, lyap, sylvester with BigNumber or bigint entries (\"DenseMatrix nested array must contain numbers\", \"schur: only real (number) matrices\")",
+      "cls": "value-differs->mathjs-throws-native-returns",
+      "verdict": "native-better",
+      "note": "Native decimal Schur factors reconstruct the rational input and preserve orthogonality (#1875).",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "TypeError: schur: only real (number) matrices are supported"
+        "native": "{\"k\":\"Object\",\"v\":[[\"T\",{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":3},{\"k\":\"BigNumber\",\"v\":-4}]},{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":0..."
       }
     },
     {
@@ -3057,26 +3016,6 @@
       }
     },
     {
-      "key": "eval|Fraction|unaryPlus#0: +true",
-      "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "the result type does not follow config.number: compare(...), re/im and unary plus of a boolean/string give a number where mathjs gives the configured type (BigNumber, Fraction, bigint)",
-      "sample": {
-        "mathjs": "{\"k\":\"Fraction\",\"v\":1}",
-        "native": "{\"k\":\"number\",\"v\":1}"
-      }
-    },
-    {
-      "key": "eval|Fraction|unaryPlus#1: +\"2\"",
-      "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "the result type does not follow config.number: compare(...), re/im and unary plus of a boolean/string give a number where mathjs gives the configured type (BigNumber, Fraction, bigint)",
-      "sample": {
-        "mathjs": "{\"k\":\"Fraction\",\"v\":2}",
-        "native": "{\"k\":\"number\",\"v\":2}"
-      }
-    },
-    {
       "key": "eval|Fraction|xgcd#0: xgcd(8, 12)",
       "cls": "kind-differs->mathjs-throws-native-returns",
       "sample": {
@@ -3171,11 +3110,71 @@
       }
     },
     {
+      "key": "eval|bigint|E#0: e",
+      "cls": "ok->kind-differs",
+      "verdict": "by-design",
+      "note": "Irrational constants and real-valued expressions using them retain the configured decimal precision under bigint. (#1875)",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":2.718281828}",
+        "native": "{\"k\":\"BigNumber\",\"v\":2.718281828}"
+      }
+    },
+    {
+      "key": "eval|bigint|E#1: e ^ 2",
+      "cls": "ok->kind-differs",
+      "verdict": "by-design",
+      "note": "Irrational constants and real-valued expressions using them retain the configured decimal precision under bigint. (#1875)",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":7.389056099}",
+        "native": "{\"k\":\"BigNumber\",\"v\":7.389056099}"
+      }
+    },
+    {
+      "key": "eval|bigint|E#3: log(e)",
+      "cls": "ok->kind-differs",
+      "verdict": "by-design",
+      "note": "Irrational constants and real-valued expressions using them retain the configured decimal precision under bigint. (#1875)",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":1}",
+        "native": "{\"k\":\"BigNumber\",\"v\":1}"
+      }
+    },
+    {
       "key": "eval|bigint|Infinity#1: 1 / 0",
       "cls": "ok->both-throw",
       "sample": {
         "mathjs": "RangeError: Division by zero",
         "native": "Error: Division by zero"
+      }
+    },
+    {
+      "key": "eval|bigint|LN10#0: LN10",
+      "cls": "ok->kind-differs",
+      "verdict": "by-design",
+      "note": "Irrational constants and real-valued expressions using them retain the configured decimal precision under bigint. (#1875)",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":2.302585093}",
+        "native": "{\"k\":\"BigNumber\",\"v\":2.302585093}"
+      }
+    },
+    {
+      "key": "eval|bigint|LN2#0: LN2",
+      "cls": "ok->kind-differs",
+      "verdict": "by-design",
+      "note": "Irrational constants and real-valued expressions using them retain the configured decimal precision under bigint. (#1875)",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":0.6931471806}",
+        "native": "{\"k\":\"BigNumber\",\"v\":0.6931471806}"
+      }
+    },
+    {
+      "key": "eval|bigint|LOG10E#0: LOG10E",
+      "cls": "ok->kind-differs",
+      "verdict": "by-design",
+      "note": "Irrational constants and real-valued expressions using them retain the configured decimal precision under bigint. (#1875)",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":0.4342944819}",
+        "native": "{\"k\":\"BigNumber\",\"v\":0.4342944819}"
       }
     },
     {
@@ -3186,6 +3185,16 @@
       "sample": {
         "mathjs": "{\"k\":\"number\",\"v\":0.4342944819}",
         "native": "{\"k\":\"BigNumber\",\"v\":0.4342944819}"
+      }
+    },
+    {
+      "key": "eval|bigint|LOG2E#0: LOG2E",
+      "cls": "ok->kind-differs",
+      "verdict": "by-design",
+      "note": "Irrational constants and real-valued expressions using them retain the configured decimal precision under bigint. (#1875)",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":1.442695041}",
+        "native": "{\"k\":\"BigNumber\",\"v\":1.442695041}"
       }
     },
     {
@@ -3207,6 +3216,36 @@
       }
     },
     {
+      "key": "eval|bigint|PI#0: pi",
+      "cls": "ok->kind-differs",
+      "verdict": "by-design",
+      "note": "Irrational constants and real-valued expressions using them retain the configured decimal precision under bigint. (#1875)",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":3.141592654}",
+        "native": "{\"k\":\"BigNumber\",\"v\":3.141592654}"
+      }
+    },
+    {
+      "key": "eval|bigint|PI#1: sin(pi/2)",
+      "cls": "ok->kind-differs",
+      "verdict": "by-design",
+      "note": "Irrational constants and real-valued expressions using them retain the configured decimal precision under bigint. (#1875)",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":1}",
+        "native": "{\"k\":\"BigNumber\",\"v\":1}"
+      }
+    },
+    {
+      "key": "eval|bigint|SQRT1_2#0: SQRT1_2",
+      "cls": "ok->kind-differs",
+      "verdict": "by-design",
+      "note": "Irrational constants and real-valued expressions using them retain the configured decimal precision under bigint. (#1875)",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":0.7071067812}",
+        "native": "{\"k\":\"BigNumber\",\"v\":0.7071067812}"
+      }
+    },
+    {
       "key": "eval|bigint|SQRT1_2#1: sqrt(1/2)",
       "cls": "ok->value-differs",
       "verdict": "native-better",
@@ -3214,6 +3253,16 @@
       "sample": {
         "mathjs": "{\"k\":\"number\",\"v\":0}",
         "native": "{\"k\":\"number\",\"v\":0.7071067812}"
+      }
+    },
+    {
+      "key": "eval|bigint|SQRT2#0: SQRT2",
+      "cls": "ok->kind-differs",
+      "verdict": "by-design",
+      "note": "Irrational constants and real-valued expressions using them retain the configured decimal precision under bigint. (#1875)",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":1.414213562}",
+        "native": "{\"k\":\"BigNumber\",\"v\":1.414213562}"
       }
     },
     {
@@ -3272,12 +3321,12 @@
     },
     {
       "key": "eval|bigint|atan2#0: atan2(2, 2) / pi",
-      "cls": "ok->native-missing",
-      "verdict": "gap",
-      "note": "number: \"bigint\": a non-integer number (pi, e) mixed with a bigint is converted to Fraction/BigNumber and throws \"Cannot implicitly convert\"; mathjs converts to number (numberFallback \"number\")",
+      "cls": "ok->kind-differs",
+      "verdict": "by-design",
+      "note": "Trigonometry of an exact real input uses the decimal kernel and returns a BigNumber.",
       "sample": {
         "mathjs": "{\"k\":\"number\",\"v\":0.25}",
-        "native": "TypeError: Cannot implicitly convert a number with >15 significant digits to BigNumber (value: 3.141592653589793). Use function bignumber..."
+        "native": "{\"k\":\"BigNumber\",\"v\":0.25}"
       }
     },
     {
@@ -3495,6 +3544,16 @@
       }
     },
     {
+      "key": "eval|bigint|cos#1: cos(pi / 4) ^ 2",
+      "cls": "ok->kind-differs",
+      "verdict": "by-design",
+      "note": "Trigonometry of an exact real input uses the decimal kernel and returns a BigNumber.",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":0.5}",
+        "native": "{\"k\":\"BigNumber\",\"v\":0.5}"
+      }
+    },
+    {
       "key": "eval|bigint|cos#2: cos(180 deg)",
       "cls": "ok->kind-differs",
       "verdict": "by-design",
@@ -3669,11 +3728,61 @@
       }
     },
     {
+      "key": "eval|bigint|e#0: e",
+      "cls": "ok->kind-differs",
+      "verdict": "by-design",
+      "note": "Irrational constants and real-valued expressions using them retain the configured decimal precision under bigint. (#1875)",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":2.718281828}",
+        "native": "{\"k\":\"BigNumber\",\"v\":2.718281828}"
+      }
+    },
+    {
+      "key": "eval|bigint|e#1: e ^ 2",
+      "cls": "ok->kind-differs",
+      "verdict": "by-design",
+      "note": "Irrational constants and real-valued expressions using them retain the configured decimal precision under bigint. (#1875)",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":7.389056099}",
+        "native": "{\"k\":\"BigNumber\",\"v\":7.389056099}"
+      }
+    },
+    {
+      "key": "eval|bigint|e#3: log(e)",
+      "cls": "ok->kind-differs",
+      "verdict": "by-design",
+      "note": "Irrational constants and real-valued expressions using them retain the configured decimal precision under bigint. (#1875)",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":1}",
+        "native": "{\"k\":\"BigNumber\",\"v\":1}"
+      }
+    },
+    {
+      "key": "eval|bigint|exp#1: e ^ 1.3",
+      "cls": "ok->kind-differs",
+      "verdict": "by-design",
+      "note": "Irrational constants and real-valued expressions using them retain the configured decimal precision under bigint. (#1875)",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":3.669296668}",
+        "native": "{\"k\":\"BigNumber\",\"v\":3.669296668}"
+      }
+    },
+    {
       "key": "eval|bigint|expm#0: expm([[0,2],[0,0]])",
       "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Cannot mix BigInt and other types, use explicit conversions",
         "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":2}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":1}]}]}"
+      }
+    },
+    {
+      "key": "eval|bigint|expm1#1: pow(e, 2) - 1",
+      "cls": "ok->kind-differs",
+      "verdict": "by-design",
+      "note": "Irrational constants and real-valued expressions using them retain the configured decimal precision under bigint. (#1875)",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":6.389056099}",
+        "native": "{\"k\":\"BigNumber\",\"v\":6.389056099}"
       }
     },
     {
@@ -3698,16 +3807,6 @@
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function multiplyScalar (expected: bigint or string or boolean or number or Unit or BigNumber o...",
         "native": "{\"k\":\"string\",\"v\":\"3 - 4i\"}"
-      }
-    },
-    {
-      "key": "eval|bigint|format#3: format(pi, 3)",
-      "cls": "ok->native-missing",
-      "verdict": "gap",
-      "note": "format(x, precision) with a bigint precision (what 3 is under number: \"bigint\") is refused",
-      "sample": {
-        "mathjs": "{\"k\":\"string\",\"v\":\"3.14\"}",
-        "native": "Error: Unsupported type of options, number, BigNumber, or object expected"
       }
     },
     {
@@ -3742,6 +3841,16 @@
       "sample": {
         "mathjs": "{\"k\":\"number\",\"v\":\"Infinity\"}",
         "native": "{\"k\":\"number\",\"v\":1.772453851}"
+      }
+    },
+    {
+      "key": "eval|bigint|gamma#3: sqrt(pi)",
+      "cls": "ok->kind-differs",
+      "verdict": "by-design",
+      "note": "Irrational constants and real-valued expressions using them retain the configured decimal precision under bigint. (#1875)",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":1.772453851}",
+        "native": "{\"k\":\"BigNumber\",\"v\":1.772453851}"
       }
     },
     {
@@ -4219,6 +4328,36 @@
       }
     },
     {
+      "key": "eval|bigint|phi#0: phi",
+      "cls": "ok->kind-differs",
+      "verdict": "by-design",
+      "note": "Irrational constants and real-valued expressions using them retain the configured decimal precision under bigint. (#1875)",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":1.618033989}",
+        "native": "{\"k\":\"BigNumber\",\"v\":1.618033989}"
+      }
+    },
+    {
+      "key": "eval|bigint|pi#0: pi",
+      "cls": "ok->kind-differs",
+      "verdict": "by-design",
+      "note": "Irrational constants and real-valued expressions using them retain the configured decimal precision under bigint. (#1875)",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":3.141592654}",
+        "native": "{\"k\":\"BigNumber\",\"v\":3.141592654}"
+      }
+    },
+    {
+      "key": "eval|bigint|pi#1: sin(pi/2)",
+      "cls": "ok->kind-differs",
+      "verdict": "by-design",
+      "note": "Irrational constants and real-valued expressions using them retain the configured decimal precision under bigint. (#1875)",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":1}",
+        "native": "{\"k\":\"BigNumber\",\"v\":1}"
+      }
+    },
+    {
       "key": "eval|bigint|pickRandom#3: pickRandom([1, 3, 1, 6], [2, 3, 2, 1])",
       "cls": "ok->both-throw",
       "sample": {
@@ -4325,33 +4464,13 @@
       }
     },
     {
-      "key": "eval|bigint|random#2: random([2, 3])",
-      "cls": "ok->native-missing",
-      "verdict": "gap",
-      "note": "size / dimension arguments given as BigNumber, Fraction or bigint (what a literal is under the config) are refused: reshape([...], [2, 3]) \"Invalid size for dimension\", random([2, 3]) under bigint",
-      "sample": {
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0.9149226173},{\"k\":\"number\",\"v\":0.9166339497},{\"k\":\"number\",\"v\":0.3394850528}]},{\"k\":\"Array\",\"v\":...",
-        "native": "TypeError: Cannot mix BigInt and other types, use explicit conversions"
-      }
-    },
-    {
       "key": "eval|bigint|randomInt#0: randomInt(10, 20)",
       "cls": "ok->kind-differs",
       "verdict": "gap",
-      "note": "size / dimension arguments given as BigNumber, Fraction or bigint (what a literal is under the config) are refused: reshape([...], [2, 3]) \"Invalid size for dimension\", random([2, 3]) under bigint",
+      "note": "randomInt returns a number for bigint bounds; the result should preserve bigint.",
       "sample": {
-        "mathjs": "{\"k\":\"bigint\",\"v\":\"18\"}",
-        "native": "{\"k\":\"number\",\"v\":19}"
-      }
-    },
-    {
-      "key": "eval|bigint|randomInt#1: randomInt([2, 3], 10)",
-      "cls": "ok->native-missing",
-      "verdict": "gap",
-      "note": "size / dimension arguments given as BigNumber, Fraction or bigint (what a literal is under the config) are refused: reshape([...], [2, 3]) \"Invalid size for dimension\", random([2, 3]) under bigint",
-      "sample": {
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":4},{\"k\":\"number\",\"v\":3}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":4},{\"k\":\"numbe...",
-        "native": "TypeError: Cannot mix BigInt and other types, use explicit conversions"
+        "mathjs": "{\"k\":\"bigint\",\"v\":\"13\"}",
+        "native": "{\"k\":\"number\",\"v\":15}"
       }
     },
     {
@@ -4390,42 +4509,42 @@
     },
     {
       "key": "eval|bigint|reshape#0: reshape([1, 2, 3, 4, 5, 6], [2, 3])",
-      "cls": "ok->both-throw",
-      "verdict": "gap",
-      "note": "size / dimension arguments given as BigNumber, Fraction or bigint (what a literal is under the config) are refused: reshape([...], [2, 3]) \"Invalid size for dimension\", random([2, 3]) under bigint",
+      "cls": "ok->mathjs-throws-native-returns",
+      "verdict": "by-design",
+      "note": "An exact integer dimension, including the reshape wildcard, is accepted natively.",
       "sample": {
         "mathjs": "TypeError: Cannot mix BigInt and other types, use explicit conversions",
-        "native": "TypeError: Cannot mix BigInt and other types, use explicit conversions"
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"bigint\",\"v\":\"1\"},{\"k\":\"bigint\",\"v\":\"2\"},{\"k\":\"bigint\",\"v\":\"3\"}]},{\"k\":\"Array\",\"v\":[{\"k\":\"bigint\",\"v\":\"4\"},{\"k..."
       }
     },
     {
       "key": "eval|bigint|reshape#1: reshape([[1, 2], [3, 4]], [1, 4])",
-      "cls": "ok->both-throw",
-      "verdict": "gap",
-      "note": "size / dimension arguments given as BigNumber, Fraction or bigint (what a literal is under the config) are refused: reshape([...], [2, 3]) \"Invalid size for dimension\", random([2, 3]) under bigint",
+      "cls": "ok->mathjs-throws-native-returns",
+      "verdict": "by-design",
+      "note": "An exact integer dimension, including the reshape wildcard, is accepted natively.",
       "sample": {
         "mathjs": "TypeError: Cannot mix BigInt and other types, use explicit conversions",
-        "native": "TypeError: Cannot mix BigInt and other types, use explicit conversions"
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"bigint\",\"v\":\"1\"},{\"k\":\"bigint\",\"v\":\"2\"},{\"k\":\"bigint\",\"v\":\"3\"},{\"k\":\"bigint\",\"v\":\"4\"}]}]}"
       }
     },
     {
       "key": "eval|bigint|reshape#2: reshape([[1, 2], [3, 4]], [4])",
-      "cls": "ok->both-throw",
-      "verdict": "gap",
-      "note": "size / dimension arguments given as BigNumber, Fraction or bigint (what a literal is under the config) are refused: reshape([...], [2, 3]) \"Invalid size for dimension\", random([2, 3]) under bigint",
+      "cls": "ok->mathjs-throws-native-returns",
+      "verdict": "by-design",
+      "note": "An exact integer dimension, including the reshape wildcard, is accepted natively.",
       "sample": {
         "mathjs": "TypeError: Cannot mix BigInt and other types, use explicit conversions",
-        "native": "TypeError: Cannot mix BigInt and other types, use explicit conversions"
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"bigint\",\"v\":\"1\"},{\"k\":\"bigint\",\"v\":\"2\"},{\"k\":\"bigint\",\"v\":\"3\"},{\"k\":\"bigint\",\"v\":\"4\"}]}"
       }
     },
     {
       "key": "eval|bigint|reshape#3: reshape([1, 2, 3, 4], [-1, 2])",
-      "cls": "ok->both-throw",
-      "verdict": "gap",
-      "note": "size / dimension arguments given as BigNumber, Fraction or bigint (what a literal is under the config) are refused: reshape([...], [2, 3]) \"Invalid size for dimension\", random([2, 3]) under bigint",
+      "cls": "ok->mathjs-throws-native-returns",
+      "verdict": "by-design",
+      "note": "An exact integer dimension, including the reshape wildcard, is accepted natively.",
       "sample": {
         "mathjs": "TypeError: Cannot mix BigInt and other types, use explicit conversions",
-        "native": "TypeError: Cannot mix BigInt and other types, use explicit conversions"
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"bigint\",\"v\":\"1\"},{\"k\":\"bigint\",\"v\":\"2\"}]},{\"k\":\"Array\",\"v\":[{\"k\":\"bigint\",\"v\":\"3\"},{\"k\":\"bigint\",\"v\":\"4\"}]}]}"
       }
     },
     {
@@ -4489,6 +4608,16 @@
       }
     },
     {
+      "key": "eval|bigint|rotate#0: rotate([1, 0], pi / 2)",
+      "cls": "ok->kind-differs",
+      "verdict": "by-design",
+      "note": "Irrational constants and real-valued expressions using them retain the configured decimal precision under bigint. (#1875)",
+      "sample": {
+        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":6.123233996e-17},{\"k\":\"number\",\"v\":1}]}",
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"BigNumber\",\"v\":1.539082031e-64},{\"k\":\"BigNumber\",\"v\":1}]}"
+      }
+    },
+    {
       "key": "eval|bigint|rotate#2: rotate([1, 0, 0], unit(\"90deg\"), [0, 0, 1])",
       "cls": "ok->both-throw",
       "sample": {
@@ -4502,6 +4631,16 @@
       "sample": {
         "mathjs": "TypeError: Cannot mix BigInt and other types, use explicit conversions",
         "native": "TypeError: Cannot mix BigInt and other types, use explicit conversions"
+      }
+    },
+    {
+      "key": "eval|bigint|rotationMatrix#0: rotationMatrix(pi / 2)",
+      "cls": "ok->kind-differs",
+      "verdict": "by-design",
+      "note": "Irrational constants and real-valued expressions using them retain the configured decimal precision under bigint. (#1875)",
+      "sample": {
+        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":6.123233996e-17},{\"k\":\"number\",\"v\":-1}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\"...",
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":1.539082031e-64},{\"k\":\"BigNumber\",\"v\":-1}]},{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":1},{\"k\":\"Bi..."
       }
     },
     {
@@ -4549,26 +4688,6 @@
       }
     },
     {
-      "key": "eval|bigint|schur#0: schur([[1, 0], [-4, 3]])",
-      "cls": "value-differs->native-missing",
-      "verdict": "gap",
-      "note": "matrix algorithms that accept only number elements: pow(matrix, n), schur, lyap, sylvester with BigNumber or bigint entries (\"DenseMatrix nested array must contain numbers\", \"schur: only real (number) matrices\")",
-      "sample": {
-        "mathjs": "{\"k\":\"Object\",\"v\":[[\"T\",{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":3.000033871},{\"k\":\"number\",\"v\":3.999983064}]},{\"k\":\"Array\",\"v\":[{\"k\":\"num...",
-        "native": "TypeError: schur: only real (number) matrices are supported"
-      }
-    },
-    {
-      "key": "eval|bigint|schur#2: schur(A)",
-      "cls": "value-differs->native-missing",
-      "verdict": "gap",
-      "note": "matrix algorithms that accept only number elements: pow(matrix, n), schur, lyap, sylvester with BigNumber or bigint entries (\"DenseMatrix nested array must contain numbers\", \"schur: only real (number) matrices\")",
-      "sample": {
-        "mathjs": "{\"k\":\"Object\",\"v\":[[\"T\",{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":3.000033871},{\"k\":\"number\",\"v\":3.999983064}]},{\"k\":\"Array\",\"v\":[{\"k\":\"num...",
-        "native": "TypeError: schur: only real (number) matrices are supported"
-      }
-    },
-    {
       "key": "eval|bigint|sech#0: sech(2)",
       "cls": "ok->kind-differs",
       "verdict": "by-design",
@@ -4596,6 +4715,16 @@
       "sample": {
         "mathjs": "{\"k\":\"number\",\"v\":0}",
         "native": "{\"k\":\"number\",\"v\":2}"
+      }
+    },
+    {
+      "key": "eval|bigint|sin#1: sin(pi / 4) ^ 2",
+      "cls": "ok->kind-differs",
+      "verdict": "by-design",
+      "note": "Trigonometry of an exact real input uses the decimal kernel and returns a BigNumber.",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":0.5}",
+        "native": "{\"k\":\"BigNumber\",\"v\":0.5}"
       }
     },
     {
@@ -4795,6 +4924,16 @@
       }
     },
     {
+      "key": "eval|bigint|tan#2: tan(pi / 4)",
+      "cls": "ok->kind-differs",
+      "verdict": "by-design",
+      "note": "Trigonometry of an exact real input uses the decimal kernel and returns a BigNumber.",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":1}",
+        "native": "{\"k\":\"BigNumber\",\"v\":1}"
+      }
+    },
+    {
       "key": "eval|bigint|tan#3: tan(45 deg)",
       "cls": "ok->kind-differs",
       "verdict": "by-design",
@@ -4802,6 +4941,26 @@
       "sample": {
         "mathjs": "{\"k\":\"number\",\"v\":1}",
         "native": "{\"k\":\"BigNumber\",\"v\":1}"
+      }
+    },
+    {
+      "key": "eval|bigint|tau#0: tau",
+      "cls": "ok->kind-differs",
+      "verdict": "by-design",
+      "note": "Irrational constants and real-valued expressions using them retain the configured decimal precision under bigint. (#1875)",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":6.283185307}",
+        "native": "{\"k\":\"BigNumber\",\"v\":6.283185307}"
+      }
+    },
+    {
+      "key": "eval|bigint|tau#1: 2 * pi",
+      "cls": "ok->kind-differs",
+      "verdict": "by-design",
+      "note": "Irrational constants and real-valued expressions using them retain the configured decimal precision under bigint. (#1875)",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":6.283185307}",
+        "native": "{\"k\":\"BigNumber\",\"v\":6.283185307}"
       }
     },
     {
@@ -4883,26 +5042,6 @@
       }
     },
     {
-      "key": "eval|bigint|unaryPlus#0: +true",
-      "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "the result type does not follow config.number: compare(...), re/im and unary plus of a boolean/string give a number where mathjs gives the configured type (BigNumber, Fraction, bigint)",
-      "sample": {
-        "mathjs": "{\"k\":\"bigint\",\"v\":\"1\"}",
-        "native": "{\"k\":\"number\",\"v\":1}"
-      }
-    },
-    {
-      "key": "eval|bigint|unaryPlus#1: +\"2\"",
-      "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "the result type does not follow config.number: compare(...), re/im and unary plus of a boolean/string give a number where mathjs gives the configured type (BigNumber, Fraction, bigint)",
-      "sample": {
-        "mathjs": "{\"k\":\"bigint\",\"v\":\"2\"}",
-        "native": "{\"k\":\"number\",\"v\":2}"
-      }
-    },
-    {
       "key": "eval|bigint|unit#1: 3 inch",
       "cls": "ok->kind-differs",
       "verdict": "by-design",
@@ -4970,16 +5109,6 @@
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function multiplyScalar (expected: bigint or string or boolean or number or Unit or BigNumber o...",
         "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[1,0]},{\"k\":\"Complex\",\"v\":[-3,1]},{\"k\":\"Complex\",\"v\":[8,-4]}]},{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[1..."
-      }
-    },
-    {
-      "key": "eval|default|add#4: \"2.3\" + \"4\"",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "note": "add and multiply refuse string operands (their variadic fast paths check the type first); subtract, divide, pow and the others convert strings like mathjs",
-      "sample": {
-        "mathjs": "{\"k\":\"number\",\"v\":6.3}",
-        "native": "TypeError: add: unexpected type string at index 0"
       }
     },
     {
@@ -5288,8 +5417,8 @@
       "verdict": "other-package",
       "note": "expression matrix literals are Arrays natively under the default matrix: \"Matrix\" (pass-2 package \"expression features\")",
       "sample": {
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":1}]}",
-        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":6},{\"k\":\"number\",\"v\":1}]}"
+        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":3}]}",
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":1}]}"
       }
     },
     {
@@ -5299,7 +5428,7 @@
       "note": "expression matrix literals are Arrays natively under the default matrix: \"Matrix\" (pass-2 package \"expression features\")",
       "sample": {
         "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":3}]}",
-        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":3}]}"
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":1}]}"
       }
     },
     {
@@ -5308,7 +5437,7 @@
       "verdict": "other-package",
       "note": "expression matrix literals are Arrays natively under the default matrix: \"Matrix\" (pass-2 package \"expression features\")",
       "sample": {
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":1}]}",
+        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":1}]}",
         "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":3}]}"
       }
     },
@@ -5518,8 +5647,8 @@
       "verdict": "equivalent",
       "note": "under matrix: \"Array\" the containers agree (the default-config kind difference disappears)",
       "sample": {
-        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":6},{\"k\":\"number\",\"v\":1}]}",
-        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":6}]}"
+        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":1}]}",
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":6}]}"
       }
     },
     {
@@ -5528,7 +5657,7 @@
       "verdict": "equivalent",
       "note": "under matrix: \"Array\" the containers agree (the default-config kind difference disappears)",
       "sample": {
-        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":3}]}",
+        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":1}]}",
         "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":1}]}"
       }
     },
@@ -5538,8 +5667,8 @@
       "verdict": "equivalent",
       "note": "under matrix: \"Array\" the containers agree (the default-config kind difference disappears)",
       "sample": {
-        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":1}]}",
-        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":3}]}"
+        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":3}]}",
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":6},{\"k\":\"number\",\"v\":1}]}"
       }
     },
     {

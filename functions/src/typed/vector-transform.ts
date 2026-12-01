@@ -9,10 +9,12 @@ import { denseOfSize, sparseOfSize } from '../factories/matrix-bridge.js';
 import { isMatrix, isSparseMatrix } from '../utils/is.js';
 import { collectionSize, vectorMatrixEntries, type VectorMatrix } from './number-matrix.js';
 
-type OutputMatrix =
+/** Matrix representation returned by native numerical transforms. */
+export type OutputMatrix =
   DenseMatrix | SparseMatrix | ReturnType<typeof denseOfSize> | ReturnType<typeof sparseOfSize>;
 
-function matrixVector(x: unknown): x is VectorMatrix {
+/** Whether a transform operand uses boxed or matrix-package storage. */
+export function matrixVector(x: unknown): x is VectorMatrix {
   return isMatrix(x) || isNativeMatrix(x);
 }
 
@@ -21,12 +23,20 @@ export function vectorResult(input: VectorMatrix, samples: number[]): OutputMatr
   const shape = collectionSize(input);
   if (shape.length === 1) return denseOfSize(samples, [samples.length]);
   const row = shape[0] === 1;
-  const dims = row ? [1, samples.length] : [samples.length, 1];
+  const dims: [number, number] = row ? [1, samples.length] : [samples.length, 1];
   const data = row ? [samples] : samples.map((x) => [x]);
+  return matrixResult(input, data, dims);
+}
+
+/** Build a rectangular transform result using the matrix operand's storage. */
+export function matrixResult(
+  input: VectorMatrix,
+  data: number[][],
+  dims: [number, number]
+): OutputMatrix {
   if (isNativeMatrix(input)) {
-    const dense = samples.length
-      ? DenseMatrix.fromArray(data)
-      : DenseMatrix.zeros(dims[0], dims[1]);
+    const dense =
+      dims[0] && dims[1] ? DenseMatrix.fromArray(data) : DenseMatrix.zeros(dims[0], dims[1]);
     return isNativeSparse(input) ? SparseMatrix.fromDense(dense) : dense;
   }
   return isSparseMatrix(input) ? sparseOfSize(data, dims) : denseOfSize(data, dims);
@@ -36,9 +46,12 @@ type Unary<Extra extends (number | string)[]> = (a: number[], ...extra: Extra) =
 type Binary<Extra extends number[]> = (a: number[], b: number[], ...extra: Extra) => number[];
 
 /** A typed public transform uses the existing array kernel for each vector representation. */
-export function unaryVectorTransform<Extra extends (number | string)[]>(
+export function unaryVectorTransform<
+  Extra extends (number | string)[],
+  Kernel extends Unary<Extra>,
+>(
   name: string,
-  kernel: Unary<Extra>,
+  kernel: Unary<Extra> & Kernel,
   ...parameters: { [K in keyof Extra]: Extra[K] extends number ? 'number' : 'string' }
 ) {
   return mathTyped(name, {
@@ -46,13 +59,13 @@ export function unaryVectorTransform<Extra extends (number | string)[]>(
       matrixVector(a)
         ? vectorResult(a, kernel(vectorMatrixEntries(name, a) as number[], ...extra))
         : kernel(a, ...extra),
-  }) as Unary<Extra> & ((a: VectorMatrix, ...extra: Extra) => OutputMatrix);
+  }) as unknown as Kernel & ((a: VectorMatrix, ...extra: Extra) => OutputMatrix);
 }
 
 /** A binary vector transform takes its result kind from the first matrix operand. */
-export function binaryVectorTransform<Extra extends number[]>(
+export function binaryVectorTransform<Extra extends number[], Kernel extends Binary<Extra>>(
   name: string,
-  kernel: Binary<Extra>,
+  kernel: Binary<Extra> & Kernel,
   ...parameters: { [K in keyof Extra]: 'number' }
 ) {
   return mathTyped(name, {
@@ -71,7 +84,7 @@ export function binaryVectorTransform<Extra extends number[]>(
       if (left) return vectorResult(a, samples);
       return right ? vectorResult(b, samples) : samples;
     },
-  }) as Binary<Extra> &
-    ((a: VectorMatrix, b: number[] | VectorMatrix, ...extra: Extra) => OutputMatrix) &
-    ((a: number[], b: VectorMatrix, ...extra: Extra) => OutputMatrix);
+  }) as unknown as Kernel &
+    ((a: VectorMatrix, b: Parameters<Kernel>[1] | VectorMatrix, ...extra: Extra) => OutputMatrix) &
+    ((a: Parameters<Kernel>[0], b: VectorMatrix, ...extra: Extra) => OutputMatrix);
 }
