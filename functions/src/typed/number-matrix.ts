@@ -165,11 +165,12 @@ export function hasNaN(a: ArrayLike<number>): boolean {
  * rejects the element (#1042). The function does not read the element as a double.
  *
  * @param name - The name of the function, for the error message.
- * @param x - A number array, a typed array, an array-like object or an iterable object.
+ * @param x - Number data from an Array, typed array, array-like object, or matrix vector.
  * @returns A new array with the elements of `x`. The function does not change `x`.
  * @throws A `TypeError` when `x` is not a vector or an element is not a number.
  */
-export function numberVector(name: string, x: ArrayLike<unknown>): number[] {
+export function numberVector(name: string, x: ArrayLike<unknown> | VectorMatrix): number[] {
+  if (isNativeMatrix(x) || isMatrix(x)) x = vectorMatrixEntries(name, x as VectorMatrix);
   // `Array.from(5)` and `Array.from('')` are `[]`, so a number or an empty string would read as
   // an empty vector and give a silent wrong value (#1083).
   if (!isVectorInput(x)) {
