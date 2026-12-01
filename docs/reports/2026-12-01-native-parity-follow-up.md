@@ -41,3 +41,7 @@ The original robustness sweep included a 2,000-element array. At `e92df8f`, usin
 Replacing each argument of `lerchPhi(0.5, 2, 1)` separately with the same array returned NaN in about 7–8 seconds per call on the test machine. The corresponding array probes for `noncentralFCDF` and `polylog` completed within their deadline, including omitted-argument, ragged, and 2,000-element cases. The exact input for the reported noncentral F stall remains unknown.
 
 The #1894 regression covers all three positions of the two Coulomb functions and the Lerch function. Each rejects the array before entering its iterative kernel. The scalar oracle suite continues to check finite numeric results.
+
+## Noncentral F and polylogarithm scalar inputs
+
+The timeout probe completed for both functions on the tested inputs. A separate check found a numerical error caused by JavaScript coercion. At revision `e8cb640`, `noncentralFCDF(1, 3, 10, 4)` returned `0.2070405321714428`, while wrapping the numerator degrees of freedom in `[3]` returned approximately `9.84606e-8`. The mixture computes `dfn + 2 * j`, so an array could trigger string concatenation. In `polylog`, a one-element array could be accepted as a scalar and a longer array could run the series to its term limit with a NaN result. Both functions now check every scalar argument before arithmetic or iteration. Tests cover ordinary arrays, typed arrays, native matrix values, and the scalar reference cases.

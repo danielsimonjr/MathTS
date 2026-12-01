@@ -9,8 +9,16 @@
  */
 import { fft, ifft, complex } from '../factories/index.js';
 import { assertAllocSize } from '../utils/limits.js';
-import { isMatrix } from '../utils/is.js';
-import { boxedOfNative } from '../factories/matrix-bridge.js';
+import { mathTyped } from '@danielsimonjr/mathts-core';
+import {
+  DenseMatrix,
+  SparseMatrix,
+  isNativeMatrix,
+  isSparseMatrix as nativeSparse,
+} from '@danielsimonjr/mathts-matrix';
+import { collectionSize, type VectorMatrix } from '../typed/number-matrix.js';
+import { isMatrix, isSparseMatrix } from '../utils/is.js';
+import { boxedOfNative, denseOfSize, sparseOfSize } from '../factories/matrix-bridge.js';
 import { arraySize, validate } from '../utils/array.js';
 import { fftshift as fftshiftGeneric, ifftshift as ifftshiftGeneric } from './fft.js';
 
@@ -137,37 +145,35 @@ function shiftAxes(x: unknown[], roll: (a: unknown[]) => unknown[]): unknown[] {
     : rolled;
 }
 
-/**
- * Shift the zero-frequency component to the center of the spectrum (roll by `floor(n/2)`).
- *
- * Thin public surface over the package's single roll algorithm (`fftshift<T>` in `./fft.ts`) —
- * same behavior, delegated to keep one implementation. A Matrix or a typed array is unwrapped,
- * as in {@link rfft}; the result is always a plain array. A nested array or a 2-D Matrix is
- * shifted along every axis, as NumPy does without `axes`.
- *
- * @throws TypeError if `x` is not an array, a typed array or a Matrix
- * @throws DimensionError (a RangeError) if `x` is a ragged nested array, as {@link rfft} does
- */
-export function fftshift(x: number[]): number[];
-export function fftshift(x: unknown): unknown[];
-export function fftshift(x: unknown): unknown[] {
-  return shiftEveryAxis(unwrapInput('fftshift', x), fftshiftGeneric);
+function spectrumShift(name: string, roll: (data: unknown[]) => unknown[]) {
+  function shift(
+    x: VectorMatrix
+  ): DenseMatrix | SparseMatrix | ReturnType<typeof denseOfSize> | ReturnType<typeof sparseOfSize>;
+  function shift(x: number[]): number[];
+  function shift(x: unknown): unknown[];
+  function shift(x: unknown) {
+    const shifted = shiftEveryAxis(unwrapInput(name, x), roll);
+    if (isNativeMatrix(x)) {
+      const dense =
+        x.rows && x.cols
+          ? DenseMatrix.fromArray(shifted as number[][])
+          : DenseMatrix.zeros(x.rows, x.cols);
+      return nativeSparse(x) ? SparseMatrix.fromDense(dense) : dense;
+    }
+    if (!isMatrix(x)) return shifted;
+    const dims = collectionSize(x);
+    return isSparseMatrix(x)
+      ? sparseOfSize(shifted as unknown[][], dims)
+      : denseOfSize(shifted, dims);
+  }
+  return mathTyped(name, { any: shift }) as unknown as typeof shift;
 }
 
-/**
- * Inverse of {@link fftshift} (roll by `ceil(n/2)`).
- *
- * Thin public surface over `ifftshift<T>` in `./fft.ts`. A Matrix or a typed array is
- * unwrapped; the result is always a plain array.
- *
- * @throws TypeError if `x` is not an array, a typed array or a Matrix
- * @throws DimensionError (a RangeError) if `x` is a ragged nested array, as {@link rfft} does
- */
-export function ifftshift(x: number[]): number[];
-export function ifftshift(x: unknown): unknown[];
-export function ifftshift(x: unknown): unknown[] {
-  return shiftEveryAxis(unwrapInput('ifftshift', x), ifftshiftGeneric);
-}
+/** Move zero frequency to the center along every axis, retaining a matrix's shape and storage. */
+export const fftshift = spectrumShift('fftshift', fftshiftGeneric);
+
+/** Undo the frequency shift along every axis, retaining a matrix's shape and storage. */
+export const ifftshift = spectrumShift('ifftshift', ifftshiftGeneric);
 
 /**
  * DFT sample frequencies: `[0, 1, ..., ceil(n/2)-1, -floor(n/2), ..., -1] / (n*d)`.

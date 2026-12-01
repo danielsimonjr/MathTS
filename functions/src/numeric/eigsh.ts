@@ -17,11 +17,14 @@
  * @packageDocumentation
  */
 
-import { norm2 } from '@danielsimonjr/mathts-core';
+import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
+import { collectionSize } from '../typed/number-matrix.js';
+import { sparseOperator } from './sparse-operator.js';
+import { mathTyped, norm2 } from '@danielsimonjr/mathts-core';
 import { notSquareError } from '@danielsimonjr/mathts-core/internal';
 
 /** A symmetric linear operator: either a dense matrix or a matvec callback `x -> A x`. */
-export type EigshOperatorInput = number[][] | ((x: number[]) => number[]);
+export type EigshOperatorInput = NativeMatrixInput<number[][]> | ((x: number[]) => number[]);
 
 /** Options accepted by {@link eigsh}. */
 export interface EigshOptions {
@@ -58,6 +61,15 @@ function toMatvecAndSize(
   a: EigshOperatorInput,
   nOpt: number | undefined
 ): { matvec: (x: number[]) => number[]; n: number } {
+  if (typeof a !== 'function' && !isDenseMatrix(a)) {
+    const dims = collectionSize(a);
+    if (dims.length !== 2 || dims[0] !== dims[1])
+      throw notSquareError('eigsh: matrix input must be square');
+    if (!dims[0]) throw new Error('eigsh: matrix input must be non-empty');
+    const sparse = sparseOperator('eigsh', a, dims[0]);
+    if (sparse) return { matvec: sparse.multiply, n: dims[0] };
+    return toMatvecAndSize(nativeMatrixRows(a) as number[][], nOpt);
+  }
   if (isDenseMatrix(a)) {
     const rows = a;
     const n = rows.length;
@@ -220,7 +232,13 @@ function jacobiEigenSymmetric(
  * eigsh([[2, 1, 0], [1, 2, 1], [0, 1, 2]], 1, { which: 'LM' })
  * // => { eigenvalues: [2 + Math.SQRT2], eigenvectors: [[...]] }
  */
-export function eigsh(a: EigshOperatorInput, k = 1, opts?: EigshOptions): EigshResult {
+export const eigsh = /* @__PURE__ */ mathTyped('eigsh', {
+  any: eigshValue,
+  'any, number | undefined': eigshValue,
+  'any, number | undefined, Object | undefined': eigshValue,
+}) as typeof eigshValue;
+
+function eigshValue(a: EigshOperatorInput, k = 1, opts?: EigshOptions): EigshResult {
   const which = opts?.which ?? 'LM';
   const { matvec, n } = toMatvecAndSize(a, opts?.n);
 
