@@ -81,6 +81,9 @@ export * from './combinatorics.js';
 
 // Graph theory functions (pure exports)
 export * from './graph.js';
+export { maxFlow, minCut, hungarian } from '../graph/optimization.js';
+export { bellmanFord } from '../graph/traversal-centrality.js';
+export { isIsomorphic } from '../graph/community-coloring.js';
 
 // Distribution objects (factory functions returning Distribution objects)
 export * from './dist-objects.js';
