@@ -65,6 +65,23 @@ export { workerKernel } from './worker-kernels.js';
 
 // Geometry functions (pure math)
 export * from './geometry.js';
+export {
+  quaternionToAxisAngle,
+  quaternionFromRotationMatrix,
+  quaternionToRotationMatrix,
+  quaternionMultiply,
+  quaternionConjugate,
+  quaternionNormalize,
+  quaternionInverse,
+  quaternionFromAxisAngle,
+  quaternionRotate,
+  quaternionSlerp,
+  quaternionToEuler,
+  quaternionLog,
+  quaternionExp,
+  quaternionPow,
+  quaternionFromEuler,
+} from '../geometry/quaternion.js';
 
 // Algebra functions (polynomial, expression manipulation)
 export * from './algebra.js';
@@ -117,3 +134,7 @@ export { typedProbability } from './probability.js';
 // Unit dimensional-analysis functions (to, toBest)
 export * from './unit.js';
 export { typedUnit } from './unit.js';
+
+export { ols } from '../ml/ols.js';
+export { logisticRegression } from '../ml/logistic-regression.js';
+export { ridge, lasso, elasticNet } from '../ml/regularized-regression.js';
