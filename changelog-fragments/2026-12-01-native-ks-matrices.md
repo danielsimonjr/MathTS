@@ -1,0 +1,1 @@
+- Accept matrix vectors in the two-sample Kolmogorov–Smirnov test while rejecting two-dimensional sample tables. (#1873)
