@@ -9,6 +9,7 @@
  * @packageDocumentation
  */
 
+import { binaryVectorTransform } from './vector-transform.js';
 import { vectorCoordinates, type ScientificVector } from './number-matrix.js';
 import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 import {
@@ -91,9 +92,12 @@ export function angle3D(v1Input: ScientificVector, v2Input: ScientificVector): f
  * @param b - Second 3D vector
  * @returns Cross product vector
  */
-export function cross3D(a: number[], b: number[]): number[] {
-  return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
-}
+export const cross3D = /* @__PURE__ */ binaryVectorTransform(
+  'cross3D',
+  (a: number[], b: number[]): number[] => {
+    return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  }
+);
 
 /**
  * Compute the dot product of two 3D vectors.
