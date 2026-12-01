@@ -86,6 +86,8 @@ export {
   quaternionFromEuler,
 } from '../geometry/quaternion.js';
 
+export { fftshift, ifftshift, rfft, irfft } from '../signal/fft-helpers.js';
+
 // Algebra functions (polynomial, expression manipulation)
 export * from './algebra.js';
 export { typedAlgebra } from './algebra.js';
