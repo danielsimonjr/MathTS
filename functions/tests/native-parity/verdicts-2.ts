@@ -43,6 +43,10 @@ const BIGINT_QUOTIENT = v(
   'native-better',
   'number: "bigint": the quotient of two bigint literals is the exact Fraction natively (#1872: 2/3, 7/2, 1/4), the truncated bigint in mathjs (0n, 3n, 0n); every value computed from it (a * 3, 4/2 + 3 as a Fraction, sqrt(1/2), gamma(1/2) = sqrt(pi), lgamma(1/2)) follows'
 );
+const BIGINT_FILL = v(
+  'by-design',
+  'Native collection initializers preserve bigint dimension operands in their zero and one entries (#1875).'
+);
 const BIGINT_PROMOTE = v(
   'needs-review',
   'number: "bigint": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback "number")'
@@ -203,6 +207,7 @@ export const EXAMPLE_PATTERNS: ReadonlyArray<VerdictPattern> = [
     BIGINT_MIX,
     /->native-/,
   ],
+  [/^eval\|bigint\|(identity#[01]|ones#[01]|squeeze#[02]|zeros#[01]):/, BIGINT_FILL],
   [/^eval\|bigint\|/, BIGINT_PROMOTE, /->(kind|value)-differs$/],
   [
     /^eval\|BigNumber\|diag#/,
@@ -416,5 +421,5 @@ export const CONFIG_PATTERNS: ReadonlyArray<VerdictPattern> = [
     /^probe\|bigint\|(gcd|combinations)\(/,
     v('other-package', 'bigint results of number theory (pass-2 package "exact result types")'),
   ],
-  [/^probe\|bigint\|zeros\(/, BIGINT_PROMOTE],
+  [/^probe\|bigint\|zeros\(/, BIGINT_FILL],
 ];
