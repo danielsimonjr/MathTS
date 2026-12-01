@@ -7,9 +7,15 @@
  */
 
 import { mathTyped } from '@danielsimonjr/mathts-core';
-import { DenseMatrix, isDenseMatrix } from '@danielsimonjr/mathts-matrix';
+import {
+  DenseMatrix,
+  isDenseMatrix,
+  SparseMatrix,
+  isSparseMatrix,
+} from '@danielsimonjr/mathts-matrix';
 import { deepMap } from '../utils/collection.js';
-import { collectionSize } from './number-matrix.js';
+import { assertAllocSize } from '../utils/limits.js';
+import { collectionSize, isNumberMatrix } from './number-matrix.js';
 import {
   elementwiseUnaryDispatch,
   type WasmElementwiseOp,
@@ -198,7 +204,7 @@ type ApplyMany = (...args: unknown[]) => unknown;
  * mathjs. Use this signature when a leaf result is not a number (`not`). Use it also when a
  * leaf must reach its own signature for its checks (`bitNot`).
  *
- * A DenseMatrix of the matrix package stores `Float64Array` data. The result for such a matrix
+ * The matrix package stores numeric entries in its dense and sparse classes. A mapped matrix
  * keeps the class when every entry is a number, and is a nested array otherwise, as in
  * `unaryOnMatrix`.
  */
@@ -226,9 +232,16 @@ export function mapEachLeafOfSecond(
 
 /** `one` on each leaf of an array or a matrix; see {@link mapEachLeaf} for the result class. */
 function mapLeaves(value: unknown, one: (x: unknown) => unknown): unknown {
-  if (!isDenseMatrix(value)) return deepMap(value as unknown[], one);
+  const sparse = isSparseMatrix(value);
+  if (!isDenseMatrix(value) && !sparse) return deepMap(value as unknown[], one);
+  if (sparse) assertAllocSize('matrix elementwise map', [value.rows, value.cols]);
+  if (value.rows === 0 || value.cols === 0) {
+    return sparse
+      ? SparseMatrix.zeros(value.rows, value.cols)
+      : DenseMatrix.zeros(value.rows, value.cols);
+  }
   const nested = (value.toArray() as unknown[][]).map((row) => row.map(one));
-  return nested.every((row) => row.every((x) => typeof x === 'number'))
-    ? DenseMatrix.fromArray(nested as number[][])
-    : nested;
+  if (!isNumberMatrix(nested)) return nested;
+  const dense = DenseMatrix.fromArray(nested);
+  return sparse ? SparseMatrix.fromDense(dense) : dense;
 }
