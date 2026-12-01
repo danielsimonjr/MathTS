@@ -111,3 +111,9 @@ For a boxed sparse matrix of boolean results, the sparse representation can retu
 On the combined adapter-removal candidate, the added table cases brought the default inventory from 312 to 370 fixtures. All 370 passed through direct calls and expressions. Each additional representation (boxed sparse, native dense and native sparse) passed all 150 table fixtures. The separate declaration inventory tracks public overloads still lacking an executable case.
 
 Sparse validation also needs to preserve rank. An ordinary vector of length three and a sparse matrix of size 1×3 have distinct contracts. Against the installed mathjs version, both implementations rejected a sparse row in `dot` and returned 16 for sparse columns containing [1, 2, 3] and [2, 1, 4]. For `cumsum`, both returned [[1, 2, 3]] on the row and [[1], [3], [6]] on the column. Both also rejected sparse matrices in `flatten`, whose result would need one-dimensional sparse storage. These shape-specific outcomes are distinct from a failure on equal-rank operands.
+
+### Typed samples and inverse spectra
+
+The inventory converts top-level Float64Array fixtures to ordinary Arrays for the reference call, then constructs matrices for the direct and expression calls. For inverse Fourier transforms it retains the input record and boxes the real and imaginary components separately. The inverse transforms return time-domain sample Arrays.
+
+The combined development build exercised 215 functions. Direct and expression calls each produced 197 matches, nine equivalent coordinate columns, seven domain-specific lists and two reconstructed signals. All 78 table fixtures passed separately in boxed sparse, native dense and native sparse storage. The real FFT test checks both odd and even signal lengths. The inverse STFT test reconstructs overlapping frames and checks that unequal frame dimensions raise an error.
