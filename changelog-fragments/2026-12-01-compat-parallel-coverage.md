@@ -1,0 +1,3 @@
+### Changed
+
+- **compat tests run as parallel `bun test` batches:** `compat/scripts/bun-test.mjs` puts the test files into balanced batches and runs one `bun test` process per batch at the same time, in plain and in `--coverage` mode. `unary-fast-path.test.ts` keeps its own process. `COMPAT_TEST_BATCHES` sets the number of batches (default 3; 1 gives one process). `compat/scripts/bun-test-weights.json` gives the weight of the slow files. Each batch writes its own lcov report, and `compat/scripts/lcov-merge.mjs` merges the reports into `compat/coverage/lcov.info`. The runner prints the full output of each process in batch order, so the skip-budget parser reads each summary, and a failed batch fails the run.

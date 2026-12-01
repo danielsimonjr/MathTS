@@ -13,7 +13,10 @@
  *    process with `--maxWorkers` equal to machine parallelism (CI Test 24.x: 234 s). On Node 22
  *    it is four `--shard=k/4` runs mixed with the other packages at the same concurrency (do
  *    not fill every slot with shards first: that serializes the rest of the suite). Every test
- *    file still runs exactly once.
+ *    file still runs exactly once. `compat`, the longest item (CI Test 24.x: 1320 s as one
+ *    process on one worker), is cut into `--shard=k/4` runs in the pool on every Node, so no
+ *    slot of the pool is empty while it runs. `RUN_VITEST_NODE_POOL_SHARDS` (`name=N`, comma
+ *    separated) sets the count of a package; `name=1` runs it unsharded.
  * 2. `vitest run` with the root `vitest.config.ts` (`tests/integration`, `tests/wasm`).
  * 3. The standalone Node test scripts of packages without a vitest config (`assembly`): every
  *    `node <file>` command in its `test` and `test:diff` scripts.
@@ -23,6 +26,10 @@
  * `concurrency × workers ≤ os.availableParallelism()`. Each child's output is captured to a
  * temp file and printed inside its `::group::` when the batch completes, in item order, with
  * stdout drain so CI pipes never truncate the summary.
+ *
+ * `--changed <base>` limits every vitest item to the test files that the changes since the
+ * commit `<base>` affect (vitest `--changed`), and an item with no such file passes. A pull
+ * request uses it. Without the argument, every test file runs.
  *
  * Prerequisite: `bun run build:wasm && bun run build`.
  */
@@ -39,6 +46,31 @@ if (typeof globalThis.Bun !== 'undefined') {
 }
 
 const vitestBin = join(repoRoot, 'node_modules', 'vitest', 'vitest.mjs');
+
+/**
+ * Reads the base commit of `--changed <base>` or `--changed=<base>` from the arguments.
+ * @param {string[]} argv the arguments after the script path
+ * @returns {string | undefined} the base, or undefined when every test file must run
+ * @throws {Error} on an unknown argument or a missing base
+ */
+function changedBase(argv) {
+  let base;
+  for (let i = 0; i < argv.length; i++) {
+    const arg = argv[i];
+    if (arg === '--changed') base = argv[++i] ?? '';
+    else if (arg.startsWith('--changed=')) base = arg.slice('--changed='.length);
+    else throw new Error(`run-vitest-node: unknown argument "${arg}"`);
+    if (base === '' || base.startsWith('-')) {
+      throw new Error('run-vitest-node: --changed needs a base commit');
+    }
+  }
+  return base;
+}
+
+const changedSince = changedBase(process.argv.slice(2));
+/** The vitest flags of the changed-files mode; empty when every test file runs. */
+const changedFlags =
+  changedSince === undefined ? [] : [`--changed=${changedSince}`, '--passWithNoTests'];
 const FUNCTION_SHARDS = 4;
 const concurrency = Math.max(
   1,
@@ -48,13 +80,34 @@ const machineCpus = availableParallelism();
 const vitestWorkersPerItem = Math.max(1, Math.floor(machineCpus / concurrency));
 const nodeMajor = Number.parseInt(process.versions.node, 10);
 const shardFunctions = nodeMajor < 24;
+/** Packages cut into shards in the concurrent pool on every Node: workspace dir -> count. */
+const DEFAULT_POOL_SHARDS = { compat: 4 };
+
+/**
+ * The pool shard counts: the defaults, with the entries of `RUN_VITEST_NODE_POOL_SHARDS`.
+ * @param {string | undefined} spec `name=N` entries, comma separated
+ * @returns {Record<string, number>}
+ * @throws {Error} when an entry is not `name=<positive integer>`
+ */
+function poolShards(spec) {
+  const shards = { ...DEFAULT_POOL_SHARDS };
+  for (const entry of (spec ?? '').split(',').map((part) => part.trim())) {
+    if (entry === '') continue;
+    const match = /^([^=\s]+)=([1-9]\d*)$/.exec(entry);
+    if (!match) {
+      throw new Error(`RUN_VITEST_NODE_POOL_SHARDS: "${entry}" is not name=<positive integer>`);
+    }
+    shards[match[1]] = Number(match[2]);
+  }
+  return shards;
+}
 
 /**
  * Vitest worker flags so total worker slots stay within machine parallelism.
  * @returns {string[]}
  */
 function vitestWorkerArgs() {
-  return [`--maxWorkers=${vitestWorkersPerItem}`];
+  return [`--maxWorkers=${vitestWorkersPerItem}`, ...changedFlags];
 }
 
 /**
@@ -82,6 +135,7 @@ function writeStdout(text) {
  */
 function collectItems() {
   const workerFlags = vitestWorkerArgs();
+  const shardsByDir = poolShards(process.env.RUN_VITEST_NODE_POOL_SHARDS);
   /** @type {Item[]} */
   const items = [];
   for (const dir of workspaceDirs()) {
@@ -100,9 +154,19 @@ function collectItems() {
         items.push({
           label: `vitest ${dir}`,
           cwd,
-          args: [vitestBin, 'run', `--maxWorkers=${machineCpus}`],
+          args: [vitestBin, 'run', `--maxWorkers=${machineCpus}`, ...changedFlags],
           isVitest: true,
         });
+      } else if ((shardsByDir[dir] ?? 1) > 1) {
+        const count = shardsByDir[dir];
+        for (let shard = 1; shard <= count; shard++) {
+          items.push({
+            label: `vitest ${dir} (shard ${shard}/${count})`,
+            cwd,
+            args: [vitestBin, 'run', `--shard=${shard}/${count}`, ...workerFlags],
+            isVitest: true,
+          });
+        }
       } else {
         items.push({
           label: `vitest ${dir}`,
@@ -185,7 +249,7 @@ function formatDuration(ms) {
 console.log(
   `[runtime-probe] runner process.version=${process.version} typeof Bun=${typeof globalThis.Bun} ` +
     `cpus=${machineCpus} concurrency=${concurrency} vitestWorkersPerItem=${vitestWorkersPerItem} ` +
-    `shardFunctions=${shardFunctions}`
+    `shardFunctions=${shardFunctions} changedSince=${changedSince ?? 'none (every test file)'}`
 );
 
 const items = collectItems();

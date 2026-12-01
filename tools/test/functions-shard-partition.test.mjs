@@ -6,8 +6,8 @@ import { join } from 'node:path';
 import { repoRoot } from './workspaces.mjs';
 
 /**
- * `functions` is the only package the Node vitest runner shards, into `FUNCTION_SHARDS = 4`
- * runs of `vitest run --shard=k/4`. Sharding only preserves "every test file runs exactly
+ * The Node vitest runner shards `functions` (on Node 22) into `FUNCTION_SHARDS = 4` runs of
+ * `vitest run --shard=k/4`, and `compat` (on every Node) into `COMPAT_SHARDS = 4` runs. Sharding only preserves "every test file runs exactly
  * once" if the four shards PARTITION the collected file set.
  *
  * These tests pin that property against the real `functions/tests` tree, using the same
@@ -21,14 +21,24 @@ import { repoRoot } from './workspaces.mjs';
 
 const FUNCTION_SHARDS = 4;
 const FUNCTIONS_DIR = join(repoRoot, 'functions');
+// `compat` is cut the same way on every Node. Its config also collects `*.vitest-spec.ts`
+// and excludes the Bun-only `tests/unary-fast-path.test.ts`.
+const COMPAT_SHARDS = 4;
+const COMPAT_DIR = join(repoRoot, 'compat');
+const isFunctionsSpec = (name) => name.endsWith('.test.ts');
+const isCompatSpec = (name, rel) =>
+  (name.endsWith('.test.ts') || name.endsWith('.vitest-spec.ts')) &&
+  rel !== 'tests/unary-fast-path.test.ts';
 
 /**
  * Every test file vitest would collect for `functions`, relative to the package root.
  * `functions/vitest.config.ts` includes `tests/**\/*.test.ts` and excludes
  * `**\/*.browser.test.ts` and `node_modules/**`.
+ * @param {string} [packageDir] absolute package directory
+ * @param {(name: string, rel: string) => boolean} [accept] the include rule of its config
  * @returns {string[]} slash-separated paths such as `tests/algebra.test.ts`
  */
-function collectedSpecs() {
+function collectedSpecs(packageDir = FUNCTIONS_DIR, accept = isFunctionsSpec) {
   /** @type {string[]} */
   const specs = [];
   /** @param {string} dir absolute directory */
@@ -40,16 +50,15 @@ function collectedSpecs() {
         walk(abs);
         continue;
       }
-      if (!entry.name.endsWith('.test.ts') || entry.name.endsWith('.browser.test.ts')) continue;
-      specs.push(
-        abs
-          .slice(FUNCTIONS_DIR.length + 1)
-          .split('\\')
-          .join('/')
-      );
+      const rel = abs
+        .slice(packageDir.length + 1)
+        .split('\\')
+        .join('/');
+      if (entry.name.endsWith('.browser.test.ts') || !accept(entry.name, rel)) continue;
+      specs.push(rel);
     }
   };
-  walk(join(FUNCTIONS_DIR, 'tests'));
+  walk(join(packageDir, 'tests'));
   return specs.sort();
 }
 
@@ -103,6 +112,26 @@ test('the four functions shards partition every test file exactly once', () => {
   for (let shard = 1; shard <= FUNCTION_SHARDS; shard++) {
     sizes.push(shardSpecs(specs, shard, FUNCTION_SHARDS).length);
   }
+  assert.ok(
+    Math.max(...sizes) - Math.min(...sizes) <= 1,
+    `shard sizes must differ by at most one file, got ${sizes.join(', ')}`
+  );
+});
+
+test('the four compat shards partition every test file exactly once', () => {
+  const specs = collectedSpecs(COMPAT_DIR, isCompatSpec);
+  assert.ok(specs.length > 0, 'the fixture walk must find the compat test files');
+  assert.ok(!specs.includes('tests/unary-fast-path.test.ts'), 'the Bun-only file is excluded');
+
+  /** @type {string[]} */
+  const assigned = [];
+  const sizes = [];
+  for (let shard = 1; shard <= COMPAT_SHARDS; shard++) {
+    const part = shardSpecs(specs, shard, COMPAT_SHARDS);
+    sizes.push(part.length);
+    assigned.push(...part);
+  }
+  assert.deepEqual(assigned.toSorted(), specs, 'every file runs in exactly one shard');
   assert.ok(
     Math.max(...sizes) - Math.min(...sizes) <= 1,
     `shard sizes must differ by at most one file, got ${sizes.join(', ')}`
