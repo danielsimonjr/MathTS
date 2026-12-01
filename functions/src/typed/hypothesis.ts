@@ -1627,15 +1627,20 @@ export interface KS2Options {
  * kolmogorovSmirnov2Test([0.1, 0.4, 0.6], [0.3, 0.5, 0.9]) // { statistic, pValue } (auto)
  * kolmogorovSmirnov2Test(a, b, { method: 'asymp' }) // kstwobign only
  */
-export function kolmogorovSmirnov2Test(
-  sample1: f64[],
-  sample2: f64[],
+export const kolmogorovSmirnov2Test = /* @__PURE__ */ mathTyped('kolmogorovSmirnov2Test', {
+  'any, any': ksTwoSamples,
+  'any, any, any': ksTwoSamples,
+}) as typeof ksTwoSamples;
+
+function ksTwoSamples(
+  first: ScientificVector,
+  second: ScientificVector,
   opts?: KS2Options
 ): KSTestResult {
   // The merge walk needs two flat lists of numbers: an element that is not a number (a nested
   // row of `[[4, 1], [1, 3]]`) compares false with everything, and the walk never advanced.
-  sample1 = numberVector('kolmogorovSmirnov2Test', sample1);
-  sample2 = numberVector('kolmogorovSmirnov2Test', sample2);
+  const sample1 = numberVector('kolmogorovSmirnov2Test', first);
+  const sample2 = numberVector('kolmogorovSmirnov2Test', second);
   const n1 = sample1.length;
   const n2 = sample2.length;
   if (n1 < 1 || n2 < 1) {
