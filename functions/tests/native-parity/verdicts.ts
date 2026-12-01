@@ -257,12 +257,10 @@ export const VERDICTS: Readonly<Record<string, VerdictNote>> = {
     'equivalent',
     'conj(fraction(2)) is Complex 2+0i natively, the Fraction 2 in mathjs; same value'
   ),
-  'log(bigint)': v(
-    'equivalent',
-    'log(2n) is a BigNumber natively, a number in mathjs; same value to 1e-9'
+  'divide(bigint,bigint)': v(
+    'native-better',
+    'divide(3n, 2n) is the exact Fraction 3/2 natively (#1872), the truncated 1n in mathjs: 3/2 is not 1. Integer division is floorDivide'
   ),
-  'log10(bigint)': v('equivalent', 'log10(2n) is a BigNumber natively; see log(bigint)'),
-  'log2(bigint)': v('equivalent', 'log2(2n) is a BigNumber natively; see log(bigint)'),
   'mean(Matrix,BigNumber)': STAT_SPARSE,
   'mean(Matrix,number)': STAT_SPARSE,
   'nthRoot(BigNumber)': v(
