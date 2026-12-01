@@ -16,6 +16,9 @@
  * @packageDocumentation
  */
 
+import { mathTyped } from '@danielsimonjr/mathts-core';
+import { vectorCoordinates, type ScientificVector } from '../typed/number-matrix.js';
+
 /** Hard cap on the number of series terms accumulated. */
 const MAX_TERMS = 500;
 
@@ -39,7 +42,12 @@ const RELTOL = 1e-16;
  * @param z - Argument
  * @returns pFq(a; b; z)
  */
-export function pFq(a: number[], b: number[], z: number): number {
+export const pFq = /* @__PURE__ */ mathTyped('pFq', {
+  'any, any, number': (a: ScientificVector, b: ScientificVector, z: number) =>
+    hypergeometricSeries(vectorCoordinates('pFq', a), vectorCoordinates('pFq', b), z),
+}) as (a: ScientificVector, b: ScientificVector, z: number) => number;
+
+function hypergeometricSeries(a: number[], b: number[], z: number): number {
   let sum = 1;
   let term = 1;
 
@@ -73,7 +81,7 @@ export function pFq(a: number[], b: number[], z: number): number {
  * hyp0f1(2, 0.5) // ~1.2717234563
  */
 export function hyp0f1(b: number, z: number): number {
-  return pFq([], [b], z);
+  return hypergeometricSeries([], [b], z);
 }
 
 /**
@@ -95,7 +103,7 @@ export function hyp0f1(b: number, z: number): number {
  * hyp1f1(1, 2, 0.5) // ~1.2974425414
  */
 export function hyp1f1(a: number, b: number, z: number): number {
-  return pFq([a], [b], z);
+  return hypergeometricSeries([a], [b], z);
 }
 
 /**
@@ -121,5 +129,5 @@ export function hyp2f1(a: number, b: number, c: number, z: number): number {
   if (Math.abs(z) >= 1) {
     throw new Error('hyp2f1: |z| must be < 1 (analytic continuation not yet implemented)');
   }
-  return pFq([a, b], [c], z);
+  return hypergeometricSeries([a, b], [c], z);
 }
