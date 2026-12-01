@@ -169,6 +169,7 @@ export {
 export { spectralClustering, kmeans } from '../clustering-extra.js';
 export { dbscan } from '../ml/dbscan-knn.js';
 export { voronoi } from '../geometry/voronoi.js';
+export { rankdata, zscore } from '../descriptive-stats.js';
 export { gaussianProcessRegression, gpRegression } from '../stats/gaussian-process.js';
 export { ols } from '../ml/ols.js';
 export { logisticRegression } from '../ml/logistic-regression.js';
