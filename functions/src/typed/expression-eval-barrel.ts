@@ -62,6 +62,14 @@ export { workerKernel } from './worker-kernels.js';
 
 // Geometry functions (pure math)
 export * from './geometry.js';
+export { knnClassify, knnRegress } from '../ml/dbscan-knn.js';
+export { slerp } from '../geometry-extra.js';
+export {
+  rayTriangleIntersect,
+  rayPlaneIntersect,
+  segmentSegmentClosest,
+} from '../geometry/intersect3d.js';
+export { kdTreeKNN, kdTreeRadius } from '../geometry/geometry-extra.js';
 export {
   quaternionToAxisAngle,
   quaternionFromRotationMatrix,

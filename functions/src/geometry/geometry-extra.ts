@@ -5,6 +5,9 @@
  *
  * @packageDocumentation
  */
+import { mathTyped } from '@danielsimonjr/mathts-core';
+import { matrixVector, vectorResult, type OutputMatrix } from '../typed/vector-transform.js';
+import { vectorMatrixEntries, type VectorMatrix } from '../typed/number-matrix.js';
 import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 import { matMul, svd } from '@danielsimonjr/mathts-matrix';
 import { setIsSubset, setMultiplicity } from '../typed/set.js';
@@ -142,6 +145,28 @@ function euclideanDist(a: number[], b: number[]): number {
   return Math.sqrt(sum);
 }
 
+function neighborQuery(
+  name: string,
+  search: (points: number[][], query: number[], extent: number) => number[]
+) {
+  const run = (
+    points: NativeMatrixInput<number[][]>,
+    query: number[] | VectorMatrix,
+    extent: number
+  ) => {
+    const coordinates = matrixVector(query)
+      ? (vectorMatrixEntries(name, query) as number[])
+      : query;
+    const indices = search(nativeMatrixRows(points), coordinates, extent);
+    if (matrixVector(query)) return vectorResult(query, indices);
+    return matrixVector(points) ? vectorResult(points, indices) : indices;
+  };
+  return mathTyped(name, { 'any, any, number': run }) as typeof search &
+    ((points: NativeMatrixInput<number[][]>, query: VectorMatrix, extent: number) => OutputMatrix) &
+    ((points: VectorMatrix, query: number[], extent: number) => OutputMatrix) &
+    typeof run;
+}
+
 /**
  * Indices of the `k` nearest points to `query` (Euclidean distance,
  * nearest-first). Brute-force — see `../ml/dbscan-knn.ts` for the same
@@ -150,12 +175,9 @@ function euclideanDist(a: number[], b: number[]): number {
  * @example
  * kdTreeKNN([[0,0],[1,0],[5,5]], [0,0], 2)  // [0, 1]
  */
-export function kdTreeKNN(
-  pointsInput: NativeMatrixInput<number[][]>,
-  query: number[],
-  k: number
-): number[] {
-  const points: number[][] = nativeMatrixRows(pointsInput);
+export const kdTreeKNN = /* @__PURE__ */ neighborQuery('kdTreeKNN', kdTreeKNNValue);
+
+function kdTreeKNNValue(points: number[][], query: number[], k: number): number[] {
   return rankNearest(points, query, Math.max(0, k), euclideanDist);
 }
 
@@ -165,12 +187,9 @@ export function kdTreeKNN(
  * @example
  * kdTreeRadius([[0,0],[1,0],[5,5]], [0,0], 2)  // [0, 1]
  */
-export function kdTreeRadius(
-  pointsInput: NativeMatrixInput<number[][]>,
-  query: number[],
-  r: number
-): number[] {
-  const points: number[][] = nativeMatrixRows(pointsInput);
+export const kdTreeRadius = /* @__PURE__ */ neighborQuery('kdTreeRadius', kdTreeRadiusValue);
+
+function kdTreeRadiusValue(points: number[][], query: number[], r: number): number[] {
   const result: number[] = [];
   for (let i = 0; i < points.length; i++) {
     if (euclideanDist(points[i], query) <= r) result.push(i);
