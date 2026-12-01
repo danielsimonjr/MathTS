@@ -6,6 +6,7 @@
  *
  * Keys: `<function>|<label>`. Classes are those of the first harness.
  */
+import { expect, it } from 'vitest';
 import {
   attempt,
   classifyPair,
@@ -895,3 +896,17 @@ defineGate(
   ['ok'],
   { exact: OPTION_VERDICTS, patterns: OPTION_PATTERNS }
 );
+
+it('formats the factors and permutations returned by native decomposition expressions', () => {
+  const display = (expr: string) => NT.f('format', NT.f('evaluate', expr));
+  expect(display('lup([[2,1],[1,4]])')).toBe(
+    '{"L": [[1, 0], [0.5, 1]], "U": [[2, 1], [0, 3.5]], "p": [0, 1]}'
+  );
+  const qr = display('qr([[2,1],[1,4]])');
+  expect(qr).toContain('"Q": [[');
+  expect(qr).toContain('"R": [[');
+  const sparse = display('slu(sparse([[4,1],[1,3]]),1,0.001)');
+  for (const label of ['"L": Sparse Matrix', '"U": Sparse Matrix', '"p": [0, 1]', '"q": [0, 1]']) {
+    expect(sparse).toContain(label);
+  }
+});
