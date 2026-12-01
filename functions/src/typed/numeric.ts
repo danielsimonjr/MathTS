@@ -11,6 +11,7 @@
  * @packageDocumentation
  */
 
+import { mathTyped } from '@danielsimonjr/mathts-core';
 import { NumericError, complexDivideParts } from '@danielsimonjr/mathts-core/internal';
 import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 import {
@@ -30,12 +31,14 @@ import {
 } from '@danielsimonjr/mathts-core/internal';
 import { pivotTolerance } from '../algebra/solver/pivot-tolerance.js';
 import type { Matrix as FactoryMatrix } from '../utils/is.js';
+import { matrixVector, vectorResult, type OutputMatrix } from './vector-transform.js';
 import {
   collectionSize,
   matrixRows,
   squareOrder,
   vectorCoordinates,
   type ScientificVector,
+  type VectorMatrix,
   type MatrixArgument,
 } from './number-matrix.js';
 import { factoryScope } from '../factories/scope.js';
@@ -2119,22 +2122,38 @@ export function padeApproximant(
   return { num: c.slice(0, m + 1), den: [1] };
 }
 
+type ProgramSolution<V extends ScientificVector> = V extends VectorMatrix ? OutputMatrix : number[];
+
+/** A positional solution has one coordinate per entry in the objective vector. */
+function programSolution<V extends ScientificVector>(
+  objective: V,
+  x: number[]
+): ProgramSolution<V> {
+  return (matrixVector(objective) ? vectorResult(objective, x) : x) as ProgramSolution<V>;
+}
+
 /**
  * Quadratic programming: minimize 0.5 * x^T H x + f^T x subject to A x <= b.
  * Uses projected gradient descent.
  *
  * @param HInput - Hessian matrix (n x n, positive definite)
- * @param f - Linear term (length n)
+ * @param objective - Linear term (length n)
  * @param AInput - Inequality constraint matrix (m x n)
- * @param b - Inequality constraint bounds (length m)
- * @returns Solution vector x
+ * @param rhs - Inequality constraint bounds (length m)
+ * @returns Solution vector x, preserving the objective vector representation
  */
-export function quadprog(
+export const quadprog = /* @__PURE__ */ mathTyped('quadprog', {
+  'any, any, any, any': quadprogValue,
+}) as typeof quadprogValue;
+
+function quadprogValue<V extends ScientificVector>(
   HInput: NativeMatrixInput<number[][]>,
-  f: number[],
+  objective: V,
   AInput: NativeMatrixInput<number[][]>,
-  b: number[]
-): number[] {
+  rhs: ScientificVector
+): ProgramSolution<V> {
+  const f = vectorCoordinates('quadprog', objective);
+  const b = vectorCoordinates('quadprog', rhs);
   const A: number[][] = nativeMatrixRows(AInput);
   const H: number[][] = nativeMatrixRows(HInput);
   const n = f.length;
@@ -2174,7 +2193,7 @@ export function quadprog(
     if (maxDiff < 1e-10) break;
   }
 
-  return x;
+  return programSolution(objective, x);
 }
 
 /**
@@ -2182,12 +2201,12 @@ export function quadprog(
  * A_eq x = b_eq, and per-variable bounds.
  */
 export interface LinprogOptions {
-  A_ub?: number[][];
-  b_ub?: number[];
-  A_eq?: number[][];
-  b_eq?: number[];
+  A_ub?: NativeMatrixInput<number[][]>;
+  b_ub?: ScientificVector;
+  A_eq?: NativeMatrixInput<number[][]>;
+  b_eq?: ScientificVector;
   /** Per-variable [lower, upper] bounds; null = unbounded. Default: [0, null] for every variable. */
-  bounds?: readonly (readonly [number | null, number | null])[];
+  bounds?: NativeMatrixInput<readonly (readonly [number | null, number | null])[]>;
 }
 
 /** Result of the options form of {@link linprog}. */
@@ -2500,9 +2519,13 @@ function linprogSolveTwoPhase(
 function linprogTwoPhase(c: number[], opts: LinprogOptions): LinprogResult {
   const n = c.length;
   const boundsResolved: [number | null, number | null][] = [];
+  const bounds = matrixVector(opts.bounds) ? matrixRows('linprog', opts.bounds) : opts.bounds;
   for (let j = 0; j < n; j++) {
-    const b = opts.bounds?.[j];
-    boundsResolved.push(b ? [b[0], b[1]] : [0, null]);
+    const [low, high] = bounds?.[j] ?? [0, null];
+    if ((low !== null && typeof low !== 'number') || (high !== null && typeof high !== 'number')) {
+      throw new TypeError('linprog: bounds must be pairs of numbers or null');
+    }
+    boundsResolved.push([low, high]);
   }
 
   // Pass 1: assign working columns for each original variable (shift for a
@@ -2561,8 +2584,8 @@ function linprogTwoPhase(c: number[], opts: LinprogOptions): LinprogResult {
   // `<=` rows: caller-provided A_ub/b_ub, plus one extra row per finite upper bound.
   const ubRows: number[][] = [];
   const ubRhs: number[] = [];
-  const A_ub = opts.A_ub ?? [];
-  const b_ub = opts.b_ub ?? [];
+  const A_ub = nativeMatrixRows(opts.A_ub ?? []);
+  const b_ub = vectorCoordinates('linprog', opts.b_ub ?? []);
   for (let i = 0; i < A_ub.length; i++) {
     ubRows.push(expandRow(A_ub[i]));
     ubRhs.push(shiftedRhs(A_ub[i], b_ub[i]));
@@ -2585,8 +2608,8 @@ function linprogTwoPhase(c: number[], opts: LinprogOptions): LinprogResult {
     ubRhs.push(rhsVal);
   }
 
-  const A_eq = opts.A_eq ?? [];
-  const b_eq = opts.b_eq ?? [];
+  const A_eq = nativeMatrixRows(opts.A_eq ?? []);
+  const b_eq = vectorCoordinates('linprog', opts.b_eq ?? []);
   const eqRows: number[][] = [];
   const eqRhs: number[] = [];
   for (let i = 0; i < A_eq.length; i++) {
@@ -2650,23 +2673,26 @@ function linprogTwoPhase(c: number[], opts: LinprogOptions): LinprogResult {
  *   simplex supporting equality constraints, variable bounds, and negative-RHS
  *   rows; returns `{ x, fun, success, status }`.
  */
-export function linprog(c: number[], A_ub: number[][], b_ub: number[]): number[] | null;
-export function linprog(c: number[], opts: LinprogOptions): LinprogResult;
-/**
- * Implementation of the `linprog` overloads.
- *
- * An array as the second argument selects the legacy one-phase form. An options object
- * selects the two-phase simplex.
- */
-export function linprog(
-  c: number[],
-  arg2: number[][] | LinprogOptions,
-  arg3?: number[]
-): number[] | null | LinprogResult {
-  if (Array.isArray(arg2)) {
-    return linprogOnePhaseLegacy(c, arg2, arg3 as number[]);
-  }
-  return linprogTwoPhase(c, arg2);
+export const linprog = /* @__PURE__ */ mathTyped('linprog', {
+  'any, any, any': linprogPositional,
+  'any, Object': linprogOptions,
+}) as typeof linprogPositional & typeof linprogOptions;
+
+function linprogPositional<V extends ScientificVector>(
+  objective: V,
+  constraints: NativeMatrixInput<number[][]>,
+  rhs: ScientificVector
+): ProgramSolution<V> | null {
+  const x = linprogOnePhaseLegacy(
+    vectorCoordinates('linprog', objective),
+    nativeMatrixRows(constraints),
+    vectorCoordinates('linprog', rhs)
+  );
+  return x === null ? null : programSolution(objective, x);
+}
+
+function linprogOptions(objective: ScientificVector, opts: LinprogOptions): LinprogResult {
+  return linprogTwoPhase(vectorCoordinates('linprog', objective), opts);
 }
 
 /**
