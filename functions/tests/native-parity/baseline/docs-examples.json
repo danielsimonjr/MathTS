@@ -12,48 +12,18 @@
     "needs-unsafe": 119,
     "not-run": 10,
     "ok": 1786,
-    "ok->both-throw": 144,
-    "ok->kind-differs": 86,
-    "ok->mathjs-throws-native-returns": 262,
-    "ok->native-missing": 32,
+    "ok->both-throw": 136,
+    "ok->kind-differs": 94,
+    "ok->mathjs-throws-native-returns": 270,
+    "ok->native-missing": 16,
     "ok->value-differs": 33,
-    "same-as-default": 3066,
+    "same-as-default": 3074,
     "value-differs": 16,
     "value-differs->both-throw": 8,
     "value-differs->mathjs-throws-native-returns": 2,
     "value-differs->native-missing": 4
   },
   "entries": [
-    {
-      "key": "eval|BigNumber|atan2#2: x = cos(angle)",
-      "cls": "ok->native-missing",
-      "verdict": "gap",
-      "note": "sin/cos/tan/sec/csc/cot of an angle Unit whose value is a BigNumber (number: \"BigNumber\") or bigint throw \"Unexpected type of angle unit value\" (functions/src/typed/trigonometry.ts angle-unit path)",
-      "sample": {
-        "mathjs": "{\"k\":\"BigNumber\",\"v\":0.5}",
-        "native": "TypeError: Unexpected type of angle unit value in function cos (expected: number or Complex)"
-      }
-    },
-    {
-      "key": "eval|BigNumber|atan2#3: y = sin(angle)",
-      "cls": "ok->native-missing",
-      "verdict": "gap",
-      "note": "sin/cos/tan/sec/csc/cot of an angle Unit whose value is a BigNumber (number: \"BigNumber\") or bigint throw \"Unexpected type of angle unit value\" (functions/src/typed/trigonometry.ts angle-unit path)",
-      "sample": {
-        "mathjs": "{\"k\":\"BigNumber\",\"v\":0.8660254038}",
-        "native": "TypeError: Unexpected type of angle unit value in function sin (expected: number or Complex)"
-      }
-    },
-    {
-      "key": "eval|BigNumber|atan2#4: atan2(y, x)",
-      "cls": "ok->native-missing",
-      "verdict": "gap",
-      "note": "sin/cos/tan/sec/csc/cot of an angle Unit whose value is a BigNumber (number: \"BigNumber\") or bigint throw \"Unexpected type of angle unit value\" (functions/src/typed/trigonometry.ts angle-unit path)",
-      "sample": {
-        "mathjs": "{\"k\":\"BigNumber\",\"v\":1.047197551}",
-        "native": "Error: Undefined symbol \"y\""
-      }
-    },
     {
       "key": "eval|BigNumber|column#1: column(A, 1)",
       "cls": "ok->mathjs-throws-native-returns",
@@ -68,26 +38,6 @@
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function column (expected: number or bigint or string or boolean, actual: BigNumber, index: 1)",
         "native": "IndexError: Index out of range (3 > 2)"
-      }
-    },
-    {
-      "key": "eval|BigNumber|cos#2: cos(180 deg)",
-      "cls": "ok->native-missing",
-      "verdict": "gap",
-      "note": "sin/cos/tan/sec/csc/cot of an angle Unit whose value is a BigNumber (number: \"BigNumber\") or bigint throw \"Unexpected type of angle unit value\" (functions/src/typed/trigonometry.ts angle-unit path)",
-      "sample": {
-        "mathjs": "{\"k\":\"BigNumber\",\"v\":-1}",
-        "native": "TypeError: Unexpected type of angle unit value in function cos (expected: number or Complex)"
-      }
-    },
-    {
-      "key": "eval|BigNumber|cos#3: cos(60 deg)",
-      "cls": "ok->native-missing",
-      "verdict": "gap",
-      "note": "sin/cos/tan/sec/csc/cot of an angle Unit whose value is a BigNumber (number: \"BigNumber\") or bigint throw \"Unexpected type of angle unit value\" (functions/src/typed/trigonometry.ts angle-unit path)",
-      "sample": {
-        "mathjs": "{\"k\":\"BigNumber\",\"v\":0.5}",
-        "native": "TypeError: Unexpected type of angle unit value in function cos (expected: number or Complex)"
       }
     },
     {
@@ -485,26 +435,6 @@
       }
     },
     {
-      "key": "eval|BigNumber|sin#2: sin(90 deg)",
-      "cls": "ok->native-missing",
-      "verdict": "gap",
-      "note": "sin/cos/tan/sec/csc/cot of an angle Unit whose value is a BigNumber (number: \"BigNumber\") or bigint throw \"Unexpected type of angle unit value\" (functions/src/typed/trigonometry.ts angle-unit path)",
-      "sample": {
-        "mathjs": "{\"k\":\"BigNumber\",\"v\":1}",
-        "native": "TypeError: Unexpected type of angle unit value in function sin (expected: number or Complex)"
-      }
-    },
-    {
-      "key": "eval|BigNumber|sin#3: sin(30 deg)",
-      "cls": "ok->native-missing",
-      "verdict": "gap",
-      "note": "sin/cos/tan/sec/csc/cot of an angle Unit whose value is a BigNumber (number: \"BigNumber\") or bigint throw \"Unexpected type of angle unit value\" (functions/src/typed/trigonometry.ts angle-unit path)",
-      "sample": {
-        "mathjs": "{\"k\":\"BigNumber\",\"v\":0.5}",
-        "native": "TypeError: Unexpected type of angle unit value in function sin (expected: number or Complex)"
-      }
-    },
-    {
       "key": "eval|BigNumber|slu#0: slu(sparse([4.5, 0, 3.2, 0; 3.1, 2.9, 0, 0.9; 0, 1.7, 3, 0; 3.5, 0.4, 0, 1]), 1, 0.001)",
       "cls": "kind-differs->mathjs-throws-native-returns",
       "sample": {
@@ -550,16 +480,6 @@
       "sample": {
         "mathjs": "{\"k\":\"boolean\",\"v\":false}",
         "native": "{\"k\":\"boolean\",\"v\":true}"
-      }
-    },
-    {
-      "key": "eval|BigNumber|tan#3: tan(45 deg)",
-      "cls": "ok->native-missing",
-      "verdict": "gap",
-      "note": "sin/cos/tan/sec/csc/cot of an angle Unit whose value is a BigNumber (number: \"BigNumber\") or bigint throw \"Unexpected type of angle unit value\" (functions/src/typed/trigonometry.ts angle-unit path)",
-      "sample": {
-        "mathjs": "{\"k\":\"BigNumber\",\"v\":1}",
-        "native": "TypeError: Unexpected type of angle unit value in function tan (expected: number or Complex)"
       }
     },
     {
@@ -922,26 +842,26 @@
     },
     {
       "key": "eval|Fraction|atan2#2: x = cos(angle)",
-      "cls": "ok->both-throw",
+      "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "TypeError: Unexpected type of angle unit value in function cos (expected: number or Complex)"
+        "native": "{\"k\":\"BigNumber\",\"v\":0.5}"
       }
     },
     {
       "key": "eval|Fraction|atan2#3: y = sin(angle)",
-      "cls": "ok->both-throw",
+      "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "TypeError: Unexpected type of angle unit value in function sin (expected: number or Complex)"
+        "native": "{\"k\":\"BigNumber\",\"v\":0.8660254038}"
       }
     },
     {
       "key": "eval|Fraction|atan2#4: atan2(y, x)",
-      "cls": "ok->both-throw",
+      "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "Error: Undefined symbol y",
-        "native": "Error: Undefined symbol \"y\""
+        "native": "{\"k\":\"BigNumber\",\"v\":1.047197551}"
       }
     },
     {
@@ -1244,18 +1164,18 @@
     },
     {
       "key": "eval|Fraction|cos#2: cos(180 deg)",
-      "cls": "ok->both-throw",
+      "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "TypeError: Unexpected type of angle unit value in function cos (expected: number or Complex)"
+        "native": "{\"k\":\"BigNumber\",\"v\":-1}"
       }
     },
     {
       "key": "eval|Fraction|cos#3: cos(60 deg)",
-      "cls": "ok->both-throw",
+      "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "TypeError: Unexpected type of angle unit value in function cos (expected: number or Complex)"
+        "native": "{\"k\":\"BigNumber\",\"v\":0.5}"
       }
     },
     {
@@ -2842,18 +2762,18 @@
     },
     {
       "key": "eval|Fraction|sin#2: sin(90 deg)",
-      "cls": "ok->both-throw",
+      "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "TypeError: Unexpected type of angle unit value in function sin (expected: number or Complex)"
+        "native": "{\"k\":\"BigNumber\",\"v\":1}"
       }
     },
     {
       "key": "eval|Fraction|sin#3: sin(30 deg)",
-      "cls": "ok->both-throw",
+      "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "TypeError: Unexpected type of angle unit value in function sin (expected: number or Complex)"
+        "native": "{\"k\":\"BigNumber\",\"v\":0.5}"
       }
     },
     {
@@ -3130,10 +3050,10 @@
     },
     {
       "key": "eval|Fraction|tan#3: tan(45 deg)",
-      "cls": "ok->both-throw",
+      "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "TypeError: Unexpected type of angle unit value in function tan (expected: number or Complex)"
+        "native": "{\"k\":\"BigNumber\",\"v\":1}"
       }
     },
     {
@@ -3394,7 +3314,7 @@
       "key": "eval|bigint|atan2#0: atan2(2, 2) / pi",
       "cls": "ok->native-missing",
       "verdict": "gap",
-      "note": "sin/cos/tan/sec/csc/cot of an angle Unit whose value is a BigNumber (number: \"BigNumber\") or bigint throw \"Unexpected type of angle unit value\" (functions/src/typed/trigonometry.ts angle-unit path)",
+      "note": "number: \"bigint\": a non-integer number (pi, e) mixed with a bigint is converted to Fraction/BigNumber and throws \"Cannot implicitly convert\"; mathjs converts to number (numberFallback \"number\")",
       "sample": {
         "mathjs": "{\"k\":\"number\",\"v\":0.25}",
         "native": "TypeError: Cannot implicitly convert a number with >15 significant digits to BigNumber (value: 3.141592653589793). Use function bignumber..."
@@ -3404,7 +3324,7 @@
       "key": "eval|bigint|atan2#1: angle = 60 deg in rad",
       "cls": "ok->kind-differs",
       "verdict": "gap",
-      "note": "sin/cos/tan/sec/csc/cot of an angle Unit whose value is a BigNumber (number: \"BigNumber\") or bigint throw \"Unexpected type of angle unit value\" (functions/src/typed/trigonometry.ts angle-unit path)",
+      "note": "The radian magnitude contains pi; its finite Fraction is only an approximation.",
       "sample": {
         "mathjs": "{\"k\":\"Unit\",\"v\":[{\"k\":\"number\",\"v\":1.047197551},\"rad\"]}",
         "native": "{\"k\":\"Unit\",\"v\":[{\"k\":\"Fraction\",\"v\":1.047197551},\"rad\"]}"
@@ -3412,32 +3332,32 @@
     },
     {
       "key": "eval|bigint|atan2#2: x = cos(angle)",
-      "cls": "ok->native-missing",
-      "verdict": "gap",
-      "note": "sin/cos/tan/sec/csc/cot of an angle Unit whose value is a BigNumber (number: \"BigNumber\") or bigint throw \"Unexpected type of angle unit value\" (functions/src/typed/trigonometry.ts angle-unit path)",
+      "cls": "ok->kind-differs",
+      "verdict": "by-design",
+      "note": "Trigonometry of an exact real input uses the decimal kernel and returns a BigNumber.",
       "sample": {
         "mathjs": "{\"k\":\"number\",\"v\":0.5}",
-        "native": "TypeError: Unexpected type of angle unit value in function cos (expected: number or Complex)"
+        "native": "{\"k\":\"BigNumber\",\"v\":0.5}"
       }
     },
     {
       "key": "eval|bigint|atan2#3: y = sin(angle)",
-      "cls": "ok->native-missing",
-      "verdict": "gap",
-      "note": "sin/cos/tan/sec/csc/cot of an angle Unit whose value is a BigNumber (number: \"BigNumber\") or bigint throw \"Unexpected type of angle unit value\" (functions/src/typed/trigonometry.ts angle-unit path)",
+      "cls": "ok->kind-differs",
+      "verdict": "by-design",
+      "note": "Trigonometry of an exact real input uses the decimal kernel and returns a BigNumber.",
       "sample": {
         "mathjs": "{\"k\":\"number\",\"v\":0.8660254038}",
-        "native": "TypeError: Unexpected type of angle unit value in function sin (expected: number or Complex)"
+        "native": "{\"k\":\"BigNumber\",\"v\":0.8660254038}"
       }
     },
     {
       "key": "eval|bigint|atan2#4: atan2(y, x)",
-      "cls": "ok->native-missing",
-      "verdict": "gap",
-      "note": "sin/cos/tan/sec/csc/cot of an angle Unit whose value is a BigNumber (number: \"BigNumber\") or bigint throw \"Unexpected type of angle unit value\" (functions/src/typed/trigonometry.ts angle-unit path)",
+      "cls": "ok->kind-differs",
+      "verdict": "by-design",
+      "note": "Trigonometry of an exact real input uses the decimal kernel and returns a BigNumber.",
       "sample": {
         "mathjs": "{\"k\":\"number\",\"v\":1.047197551}",
-        "native": "Error: Undefined symbol \"y\""
+        "native": "{\"k\":\"BigNumber\",\"v\":1.047197551}"
       }
     },
     {
@@ -3616,22 +3536,22 @@
     },
     {
       "key": "eval|bigint|cos#2: cos(180 deg)",
-      "cls": "ok->native-missing",
-      "verdict": "gap",
-      "note": "sin/cos/tan/sec/csc/cot of an angle Unit whose value is a BigNumber (number: \"BigNumber\") or bigint throw \"Unexpected type of angle unit value\" (functions/src/typed/trigonometry.ts angle-unit path)",
+      "cls": "ok->kind-differs",
+      "verdict": "by-design",
+      "note": "Trigonometry of an exact real input uses the decimal kernel and returns a BigNumber.",
       "sample": {
         "mathjs": "{\"k\":\"number\",\"v\":-1}",
-        "native": "TypeError: Unexpected type of angle unit value in function cos (expected: number or Complex)"
+        "native": "{\"k\":\"BigNumber\",\"v\":-1}"
       }
     },
     {
       "key": "eval|bigint|cos#3: cos(60 deg)",
-      "cls": "ok->native-missing",
-      "verdict": "gap",
-      "note": "sin/cos/tan/sec/csc/cot of an angle Unit whose value is a BigNumber (number: \"BigNumber\") or bigint throw \"Unexpected type of angle unit value\" (functions/src/typed/trigonometry.ts angle-unit path)",
+      "cls": "ok->kind-differs",
+      "verdict": "by-design",
+      "note": "Trigonometry of an exact real input uses the decimal kernel and returns a BigNumber.",
       "sample": {
         "mathjs": "{\"k\":\"number\",\"v\":0.5}",
-        "native": "TypeError: Unexpected type of angle unit value in function cos (expected: number or Complex)"
+        "native": "{\"k\":\"BigNumber\",\"v\":0.5}"
       }
     },
     {
@@ -4720,22 +4640,22 @@
     },
     {
       "key": "eval|bigint|sin#2: sin(90 deg)",
-      "cls": "ok->native-missing",
-      "verdict": "gap",
-      "note": "sin/cos/tan/sec/csc/cot of an angle Unit whose value is a BigNumber (number: \"BigNumber\") or bigint throw \"Unexpected type of angle unit value\" (functions/src/typed/trigonometry.ts angle-unit path)",
+      "cls": "ok->kind-differs",
+      "verdict": "by-design",
+      "note": "Trigonometry of an exact real input uses the decimal kernel and returns a BigNumber.",
       "sample": {
         "mathjs": "{\"k\":\"number\",\"v\":1}",
-        "native": "TypeError: Unexpected type of angle unit value in function sin (expected: number or Complex)"
+        "native": "{\"k\":\"BigNumber\",\"v\":1}"
       }
     },
     {
       "key": "eval|bigint|sin#3: sin(30 deg)",
-      "cls": "ok->native-missing",
-      "verdict": "gap",
-      "note": "sin/cos/tan/sec/csc/cot of an angle Unit whose value is a BigNumber (number: \"BigNumber\") or bigint throw \"Unexpected type of angle unit value\" (functions/src/typed/trigonometry.ts angle-unit path)",
+      "cls": "ok->kind-differs",
+      "verdict": "by-design",
+      "note": "Trigonometry of an exact real input uses the decimal kernel and returns a BigNumber.",
       "sample": {
         "mathjs": "{\"k\":\"number\",\"v\":0.5}",
-        "native": "TypeError: Unexpected type of angle unit value in function sin (expected: number or Complex)"
+        "native": "{\"k\":\"BigNumber\",\"v\":0.5}"
       }
     },
     {
@@ -4916,12 +4836,12 @@
     },
     {
       "key": "eval|bigint|tan#3: tan(45 deg)",
-      "cls": "ok->native-missing",
-      "verdict": "gap",
-      "note": "sin/cos/tan/sec/csc/cot of an angle Unit whose value is a BigNumber (number: \"BigNumber\") or bigint throw \"Unexpected type of angle unit value\" (functions/src/typed/trigonometry.ts angle-unit path)",
+      "cls": "ok->kind-differs",
+      "verdict": "by-design",
+      "note": "Trigonometry of an exact real input uses the decimal kernel and returns a BigNumber.",
       "sample": {
         "mathjs": "{\"k\":\"number\",\"v\":1}",
-        "native": "TypeError: Unexpected type of angle unit value in function tan (expected: number or Complex)"
+        "native": "{\"k\":\"BigNumber\",\"v\":1}"
       }
     },
     {
