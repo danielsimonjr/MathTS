@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import * as mathjsModule from 'mathjs';
+import { isBigNumber } from '@danielsimonjr/mathts-core';
 import {
   native,
   normalize,
@@ -554,16 +555,25 @@ const CHECKS: readonly Check[] = [
     id: 'syntax.big-literal',
     description: 'a number literal beyond IEEE-754 range (1e999999)',
     run: () => {
-      const r = compare(
-        () => mathjsEval('1e999999'),
-        () => nativeEval('1e999999')
+      const literal = '1e999999';
+      return compare(
+        () => mathjsEval(literal),
+        () => {
+          expect(() => nativeEval(literal)).toThrow(
+            expect.objectContaining({
+              code: 'PARSE_ERROR',
+              message: expect.stringMatching(/Numeric overflow/),
+            })
+          );
+          const exact = runWithConfig({ number: 'BigNumber' }, () => nativeEval(literal));
+          expect.assert(isBigNumber(exact));
+          expect(exact.toExponential()).toBe('1e+999999');
+          expect(nativeEval('1e308')).toBe(1e308);
+          return nativeEval('Infinity');
+        },
+        'by-design',
+        'Default number parsing rejects finite literals outside binary64 range (#1786). BigNumber preserves the literal exactly, and explicit Infinity gives the mathjs overflow result.'
       );
-      return r.status === 'gap'
-        ? {
-            status: 'native-stricter',
-            note: 'native parse throws ParseError "Numeric overflow" (expression/src/parse.ts); mathjs gives Infinity',
-          }
-        : r;
     },
   },
 
