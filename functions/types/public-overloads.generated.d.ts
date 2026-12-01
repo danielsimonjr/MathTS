@@ -252,7 +252,7 @@ export interface SinCallable {
   (a: Complex): Complex;
   (a: BigNumber): BigNumber;
   (a: Dual): Dual;
-  (a: UnitInstance): number | Complex;
+  (a: UnitInstance): number | Complex | BigNumber;
   (a: NumberTypedArray): Float64Array;
   (a: number[]): number[];
   (a: number[][]): number[][];
@@ -270,7 +270,7 @@ export interface CosCallable {
   (a: Complex): Complex;
   (a: BigNumber): BigNumber;
   (a: Dual): Dual;
-  (a: UnitInstance): number | Complex;
+  (a: UnitInstance): number | Complex | BigNumber;
   (a: NumberTypedArray): Float64Array;
   (a: number[]): number[];
   (a: number[][]): number[][];
@@ -288,7 +288,7 @@ export interface TanCallable {
   (a: Complex): Complex;
   (a: BigNumber): BigNumber;
   (a: Dual): Dual;
-  (a: UnitInstance): number | Complex;
+  (a: UnitInstance): number | Complex | BigNumber;
   (a: NumberTypedArray): Float64Array;
   (a: number[]): number[];
   (a: number[][]): number[][];
@@ -366,7 +366,7 @@ export interface CscCallable {
   (a: number): number;
   (a: Complex): Complex;
   (a: BigNumber): BigNumber;
-  (a: UnitInstance): number | Complex;
+  (a: UnitInstance): number | Complex | BigNumber;
   (a: NumberTypedArray): Float64Array;
   (a: number[]): number[];
   (a: number[][]): number[][];
@@ -384,7 +384,7 @@ export interface SecCallable {
   (a: number): number;
   (a: Complex): Complex;
   (a: BigNumber): BigNumber;
-  (a: UnitInstance): number | Complex;
+  (a: UnitInstance): number | Complex | BigNumber;
   (a: NumberTypedArray): Float64Array;
   (a: number[]): number[];
   (a: number[][]): number[][];
@@ -402,7 +402,7 @@ export interface CotCallable {
   (a: number): number;
   (a: Complex): Complex;
   (a: BigNumber): BigNumber;
-  (a: UnitInstance): number | Complex;
+  (a: UnitInstance): number | Complex | BigNumber;
   (a: NumberTypedArray): Float64Array;
   (a: number[]): number[];
   (a: number[][]): number[][];
