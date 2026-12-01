@@ -153,3 +153,28 @@ describe('#1118 explicit ties, carries and powers', () => {
     }
   });
 });
+
+it('rounds to an exact decimal multiple without losing the tie (#1876)', () => {
+  const x = new BigNumber('9007199254740993000000.125');
+  expect(x.toNearest('0.25', 'halfEven').toString()).toBe('9007199254740993000000');
+  expect(x.toNearest('0.25', 'halfUp').toString()).toBe('9007199254740993000000.25');
+  expect(new BigNumber(3).toNearest(-2, 'ceil').toString()).toBe('2');
+  expect(new BigNumber('-1e-100000').toNearest(1, 'floor').toString()).toBe('-1');
+  expect(new BigNumber('-1e-100000').toNearest(1, 'halfEven').toString()).toBe('0');
+  expect(new BigNumber(3).toNearest(0).toString()).toBe('0');
+  expect(new BigNumber(3).toNearest('NaN').isNaN()).toBe(true);
+});
+
+it('formats radix precision and finds bounded rational approximations (#1876)', () => {
+  const x = new BigNumber('-12.3456789');
+  expect(x.toBinary(8)).toBe('-0b1.100011p+3');
+  expect(x.toHexadecimal(4)).toBe('-0x1.8b1p+3');
+  expect(x.toOctal(3)).toBe('-0o1.43p+3');
+  expect(new BigNumber('0.25').toBinary(3)).toBe('0b1p-2');
+  expect(new BigNumber('3.99').toBinary(3)).toBe('0b1p+2');
+  expect(new BigNumber(0).toOctal(5)).toBe('0o0p+0');
+  expect(String(x.toFraction(100))).toBe('-1000,81');
+  expect(String(new BigNumber('0.75').toFraction())).toBe('3,4');
+  expect(String(new BigNumber('0.4').toFraction(3))).toBe('1,3');
+  expect(() => x.toFraction(0)).toThrow();
+});
