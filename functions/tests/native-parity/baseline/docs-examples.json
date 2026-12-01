@@ -12,11 +12,11 @@
     "not-run": 10,
     "ok": 1787,
     "ok->both-throw": 125,
-    "ok->kind-differs": 121,
+    "ok->kind-differs": 119,
     "ok->mathjs-throws-native-returns": 281,
     "ok->native-missing": 4,
     "ok->value-differs": 33,
-    "same-as-default": 3064,
+    "same-as-default": 3066,
     "value-differs": 16,
     "value-differs->both-throw": 6,
     "value-differs->mathjs-throws-native-returns": 4
@@ -1599,16 +1599,6 @@
       }
     },
     {
-      "key": "eval|Fraction|im#3: im(2.4)",
-      "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "the result type does not follow config.number: compare(...), re/im and unary plus of a boolean/string give a number where mathjs gives the configured type (BigNumber, Fraction, bigint)",
-      "sample": {
-        "mathjs": "{\"k\":\"Fraction\",\"v\":0}",
-        "native": "{\"k\":\"number\",\"v\":0}"
-      }
-    },
-    {
       "key": "eval|Fraction|index#1: A[1, :]",
       "cls": "ok->both-throw",
       "sample": {
@@ -2362,16 +2352,6 @@
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function randomInt (expected: number or bigint or string or boolean, actual: Fraction, index: 1)",
         "native": "<random draw: value not recorded>"
-      }
-    },
-    {
-      "key": "eval|Fraction|re#3: re(2.4)",
-      "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "the result type does not follow config.number: compare(...), re/im and unary plus of a boolean/string give a number where mathjs gives the configured type (BigNumber, Fraction, bigint)",
-      "sample": {
-        "mathjs": "{\"k\":\"Fraction\",\"v\":2.4}",
-        "native": "{\"k\":\"number\",\"v\":2.4}"
       }
     },
     {
