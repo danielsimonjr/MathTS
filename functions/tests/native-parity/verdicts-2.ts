@@ -43,10 +43,6 @@ const BIGINT_QUOTIENT = v(
   'native-better',
   'number: "bigint": the quotient of two bigint literals is the exact Fraction natively (#1872: 2/3, 7/2, 1/4), the truncated bigint in mathjs (0n, 3n, 0n); every value computed from it (a * 3, 4/2 + 3 as a Fraction, sqrt(1/2), gamma(1/2) = sqrt(pi), lgamma(1/2)) follows'
 );
-const SIZE_ARG = v(
-  'gap',
-  'size / dimension arguments given as BigNumber, Fraction or bigint (what a literal is under the config) are refused: reshape([...], [2, 3]) "Invalid size for dimension", random([2, 3]) under bigint'
-);
 const CONFIG_TYPE = v(
   'gap',
   'the result type does not follow config.number: compare(...), re/im and unary plus of a boolean/string give a number where mathjs gives the configured type (BigNumber, Fraction, bigint)'
@@ -133,6 +129,24 @@ export const EXAMPLE_PATTERNS: ReadonlyArray<VerdictPattern> = [
     ),
   ],
   [
+    /^eval\|[^|]+\|reshape#/,
+    v(
+      'by-design',
+      'An exact integer dimension, including the reshape wildcard, is accepted natively.'
+    ),
+    /->mathjs-throws-native-returns$/,
+  ],
+  [
+    /^eval\|(BigNumber|Fraction)\|random(Int)?#/,
+    v('by-design', 'The native random functions accept exact-valued arguments for these draws.'),
+    /->mathjs-throws-native-returns$/,
+  ],
+  [
+    /^eval\|bigint\|randomInt#0:/,
+    v('gap', 'randomInt returns a number for bigint bounds; the result should preserve bigint.'),
+    /->kind-differs$/,
+  ],
+  [
     /^eval\|bigint\|(sin|cos|tan|atan2)#/,
     v(
       'by-design',
@@ -140,7 +154,6 @@ export const EXAMPLE_PATTERNS: ReadonlyArray<VerdictPattern> = [
     ),
     /->kind-differs$/,
   ],
-  [/^eval\|[^|]+\|(reshape|random|randomInt)#/, SIZE_ARG],
   [
     /^eval\|Fraction\|pow#[34]:/,
     v('native-better', 'Square and inverse powers preserve exact Fraction entries (#1875).'),
