@@ -75,6 +75,7 @@ export * from './interpolation.js';
 
 // Numerical methods (root finding, optimization, ODE, curve fitting, etc.)
 export * from './numeric.js';
+export { cg, minres, gmres, bicgstab } from '../numeric/krylov.js';
 
 // Extended combinatorics functions (mathTyped dispatch)
 export * from './combinatorics.js';
