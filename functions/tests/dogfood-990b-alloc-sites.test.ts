@@ -113,7 +113,10 @@ describe('dogfood #990 allocation sites', () => {
     expect(() => quantileSeq([1, 2, 3], 1e9)).toThrow(/quantileSeq: N = 1000000000 exceeds/);
     expect(() => nthRoots(1, 1e9)).toThrow(/nthRoots: result too large/);
     expect(() => diag([1, 2], 1e9)).toThrow(/diag: result too large/);
-    expect(() => stirlingS2(1e9, 2)).toThrow(/stirlingS2: result too large/);
+    // #1872: S(n, k) ≥ 2^(n − k + 1) − 1 for k ≥ 2, so S(1e9, 2) is above the largest double and
+    // the number is Infinity without a table (before: the allocation cap threw).
+    expect(stirlingS2(1e9, 2)).toBe(Infinity);
+    expect(() => stirlingS2(1_000_000n, 2n)).toThrow(RangeError);
   });
 
   it('parallelStatHistogram rejects before it allocates', async () => {

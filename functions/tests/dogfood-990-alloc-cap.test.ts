@@ -67,13 +67,16 @@ describe('dogfood #990 allocation cap', () => {
   it('bellNumbers saturates', () => {
     expect(bellNumbers(Number.MAX_VALUE)).toBe(Infinity);
     expect(bellNumbers(219)).toBe(Infinity);
-    expect(bellNumbers(218)).toBe(6.101309833875321e306);
+    expect(bellNumbers(218)).toBe(6.101309833875322e306); // #1872: the correctly rounded value of the exact integer (Number of the BigInt recurrence); before: 6.101309833875321e306
     expect(bellNumbers(10)).toBe(115975);
   });
 
   it('stirling numbers throw before they allocate', () => {
     expect(() => stirlingS1(1e6, 1e6)).toThrow(RangeError);
-    expect(() => stirlingS2(1e6, 1e6)).toThrow(RangeError);
+    // #1872: S(n, n) = 1 needs no table, and the bounded exact kernel answers it (before: a
+    // RangeError from the allocation cap). A table that does need the cells still throws.
+    expect(stirlingS2(1e6, 1e6)).toBe(1);
+    expect(() => stirlingS2(5000n, 2500n)).toThrow(RangeError);
     expect(stirlingS1(5, 2)).toBe(-50);
     expect(stirlingS2(10, 5)).toBe(42525);
   });

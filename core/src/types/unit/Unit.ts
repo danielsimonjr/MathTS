@@ -107,6 +107,29 @@ function liveExactSI(unit: UnitInstance): ExactScale | undefined {
   return unit.value === roundExactScale(exact) ? exact : undefined;
 }
 
+/**
+ * The exact value of a valued `unit` in the valueless `target` unit (`2.567 m` in `cm` is
+ * 2567/10), or undefined when it has no exact rational value: `unit` holds no live exact SI
+ * quantity (a computed value, a non-number value, the compat class), the dimensions differ,
+ * either side has an affine offset or a logarithmic unit, or the ratio carries π. The
+ * rounding functions use it to round a unit to digits in a target unit exactly, with no
+ * comparison tolerance involved (#1877).
+ */
+export function exactUnitValueIn(unit: UnitInstance, target: UnitInstance): ExactScale | undefined {
+  const exact = liveExactSI(unit);
+  if (exact === undefined || target.value !== null || !unit.equalBase(target)) return undefined;
+  for (const component of [...unit.units, ...target.units]) {
+    if (component.unit.offset !== 0 || component.unit.logarithmic !== undefined) return undefined;
+  }
+  const scale = target.exactScale();
+  if (scale === null || scale.num === 0n) return undefined;
+  const value = divideExactScales(exact, scale);
+  return isRationalScale(value) ? value : undefined;
+}
+
+/** The largest numerator or denominator an exact product of units keeps (2^1024). */
+const EXACT_PRODUCT_CAP = 1n << 1024n;
+
 /** Exact prefix factors, read once from each prefix's decimal value. */
 const prefixScales = new WeakMap<PrefixDef, ExactScale | null>();
 function prefixExactScale(prefix: PrefixDef): ExactScale | null {
@@ -537,23 +560,40 @@ const buildUnitClass =
       // A number reading keeps its exact SI quantity so A→B conversions can round the exact
       // ratio once instead of rounding through an SI double. The normalized value is that
       // quantity rounded once (what _normalize gives), so the scale and product are built once.
-      this._exactSI = undefined;
-      const hasLogarithmicUnit = this.units.some((u) => u.unit.logarithmic !== undefined);
+      setReading(this, value);
+    } as unknown as UnitConstructor;
+
+    /**
+     * Store a reading `value` in `unit` (whose unit list is set): the normalized value, and
+     * for a finite nonzero number with an exact scale the exact SI quantity it denotes, so a
+     * conversion rounds the exact ratio once instead of rounding through an SI double. The
+     * constructor and `Unit.parse` share it: before #1877 a parsed unit dropped the exact
+     * quantity, so `unit('2.567 m').toNumeric('cm')` was 256.70000000000005, not 256.7.
+     * A bigint reading is held as the equal Fraction: the scalar operations a unit uses take
+     * no bigint, and every member threw `Unsupported type "bigint"`.
+     */
+    function setReading(unit: UnitInstance, reading: Numeric | null | undefined): void {
+      const value =
+        useExactScales && typeof reading === 'bigint'
+          ? (new Fraction(reading, 1n) as unknown as Numeric)
+          : reading;
+      unit._exactSI = undefined;
+      const hasLogarithmicUnit = unit.units.some((u) => u.unit.logarithmic !== undefined);
       const scale =
         !hasLogarithmicUnit &&
         typeof value === 'number' &&
         Number.isFinite(value) &&
         value !== 0 &&
-        this.units.length > 0
-          ? this.exactScale()
+        unit.units.length > 0
+          ? unit.exactScale()
           : null;
       if (scale !== null) {
-        this._exactSI = multiplyExactScales(exactScaleOf(value as number), scale);
-        this.value = roundExactScale(this._exactSI);
+        unit._exactSI = multiplyExactScales(exactScaleOf(value as number), scale);
+        unit.value = roundExactScale(unit._exactSI);
       } else {
-        this.value = this._normalize(value);
+        unit.value = unit._normalize(value);
       }
-    } as unknown as UnitConstructor;
+    }
 
     /**
      * Attach type information
@@ -1052,6 +1092,8 @@ const buildUnitClass =
           if (ambiguous !== undefined) {
             throw new AmbiguousUnitError(uStr, ambiguous.readings, ambiguous.hint);
           }
+          const prefixedTon = prefixedTonError(uStr);
+          if (prefixedTon !== undefined) throw prefixedTon;
           // A refused spelling carries its own reason. `Object.hasOwn` keeps a
           // spelling like `__proto__` or `toString` from reading
           // `Object.prototype` as a refused reason.
@@ -1166,16 +1208,21 @@ const buildUnitClass =
           powerMultiplierCurrent = inDenominator ? -1 : 1;
         }
 
-        // Replace the unit into the auto unit system (each factor of a split token)
-        const parsedUnits: { unit: UnitDef; prefix: PrefixDef }[] =
-          res !== null ? [res] : splitReading!.map((f) => findUnitPair(f.name)!);
-        for (const parsed of parsedUnits) {
-          if (parsed.unit.base) {
-            const baseDim = parsed.unit.base.key!;
-            UNIT_SYSTEMS.auto[baseDim] = {
-              unit: parsed.unit,
-              prefix: parsed.prefix,
-            };
+        // mathjs replaces the unit into the auto unit system (each factor of a split token),
+        // so a later result prints in the units parsed last ANYWHERE in the process. The
+        // native class does not: it reads the operands' own units when it simplifies
+        // (`effectiveUnitSystem`), so a result does not depend on unrelated parses (#1877).
+        if (!useExactScales) {
+          const parsedUnits: { unit: UnitDef; prefix: PrefixDef }[] =
+            res !== null ? [res] : splitReading!.map((f) => findUnitPair(f.name)!);
+          for (const parsed of parsedUnits) {
+            if (parsed.unit.base) {
+              const baseDim = parsed.unit.base.key!;
+              UNIT_SYSTEMS.auto[baseDim] = {
+                unit: parsed.unit,
+                prefix: parsed.prefix,
+              };
+            }
           }
         }
       }
@@ -1215,7 +1262,7 @@ const buildUnitClass =
         );
       }
 
-      unit.value = value !== undefined ? unit._normalize(value) : null;
+      setReading(unit, value);
       return unit;
     };
 
@@ -1321,6 +1368,31 @@ const buildUnitClass =
     Unit.exactScale = function (valuelessUnit: string): ExactScale | null {
       return Unit.parse(valuelessUnit).exactScale();
     };
+
+    /**
+     * The error for a prefixed `ton` / `tons` (`kton`, `Mtons`, ...), or undefined for any
+     * other token. The bare spelling is refused as ambiguous (`AMBIGUOUS_UNIT_SPELLINGS`), and
+     * a prefix does not resolve it: a kiloton is 1000 metric tonnes (`kt`, 10^6 kg) in
+     * shipping, 1000 short or long tons in US / UK customary use (mathjs reads `kton` as
+     * 1000 short tons, 907 184.74 kg), and most often a kiloton of TNT, an energy of
+     * 4.184e12 J. The error names the mass readings and the energy (#1877).
+     */
+    function prefixedTonError(token: string): AmbiguousUnitError | undefined {
+      for (const spelling of ['tons', 'ton']) {
+        if (token.length <= spelling.length || !token.endsWith(spelling)) continue;
+        const symbol = token.slice(0, token.length - spelling.length);
+        if (!Object.hasOwn(PREFIXES.SHORT, symbol)) return undefined;
+        const factor = String(PREFIXES.SHORT[symbol].value);
+        return new AmbiguousUnitError(
+          token,
+          [`${symbol}t`, `${factor} shortton`, `${factor} longton`],
+          `A prefixed ton has no single meaning: ${symbol}t is ${factor} metric tonnes, ` +
+            `${factor} shortton (US, 2000 lb) or longton (UK, 2240 lb) the customary mass, ` +
+            `and a ${token} of TNT an energy (4.184e9 J per ton of TNT). Write the one you mean.`
+        );
+      }
+      return undefined;
+    }
 
     /**
      * Gives all product readings of one glued unit token, for example `'mAs'` or `'m2K'`.
@@ -1764,6 +1836,36 @@ const buildUnitClass =
     };
 
     /**
+     * The exact SI quantity of `unit × other` (or `unit / other` when `divide`), when both
+     * are exact: `unit` holds its live exact SI quantity, and the other operand is a valued
+     * unit holding its own or a finite nonzero number (read as the decimal it prints as, as
+     * a reading is). Undefined otherwise; the caller then multiplies the doubles. With it
+     * `2 N * 3 m` is exactly 6 J and `2 eV * 3` exactly 6 eV, where the doubles gave
+     * 5.999999999999999 eV (#1877).
+     */
+    function exactOperandProduct(
+      unit: UnitInstance,
+      raw: UnitInstance | Numeric,
+      other: UnitInstance,
+      divide: boolean
+    ): ExactScale | undefined {
+      const left = liveExactSI(unit);
+      if (left === undefined) return undefined;
+      let right: ExactScale | undefined;
+      if (isUnit(raw)) {
+        right = other.value === null ? undefined : liveExactSI(other);
+      } else if (typeof raw === 'number' && Number.isFinite(raw) && raw !== 0) {
+        right = exactScaleOf(raw);
+      }
+      if (right === undefined || right.num === 0n) return undefined;
+      const product = divide ? divideExactScales(left, right) : multiplyExactScales(left, right);
+      // A chain of products (a unit times 1.1, a thousand times) would grow the exact numerator
+      // and denominator without bound; past the cap the doubles take over, as before.
+      const num = product.num < 0n ? -product.num : product.num;
+      return num > EXACT_PRODUCT_CAP || product.den > EXACT_PRODUCT_CAP ? undefined : product;
+    }
+
+    /**
      * Multiply this unit with another one or with a scalar
      * @memberof Unit
      * @param other
@@ -1809,9 +1911,14 @@ const buildUnitClass =
           !res.units.some((u) => u.unit.logarithmic !== undefined)
             ? res.exactScale()
             : null;
+        const exactProduct =
+          readingScale === null ? exactOperandProduct(this, _other, other, false) : undefined;
         if (readingScale !== null && typeof _other === 'number') {
           res._exactSI = multiplyExactScales(exactScaleOf(_other), readingScale);
           res.value = roundExactScale(res._exactSI);
+        } else if (exactProduct !== undefined) {
+          res._exactSI = exactProduct;
+          res.value = roundExactScale(exactProduct);
         } else {
           res.value = multiplyScalar(valThis!, valOther!);
           res._exactSI = undefined;
@@ -1886,9 +1993,14 @@ const buildUnitClass =
         const exactThis = liveExactSI(this);
         const otherScale =
           other.value === null && typeof valThis === 'number' ? other.exactScale() : null;
+        const exactQuotient =
+          otherScale === null ? exactOperandProduct(this, _other, other, true) : undefined;
         if (exactThis !== undefined && otherScale !== null) {
           res._exactSI = divideExactScales(exactThis, otherScale);
           res.value = roundExactScale(res._exactSI);
+        } else if (exactQuotient !== undefined) {
+          res._exactSI = exactQuotient;
+          res.value = roundExactScale(exactQuotient);
         } else {
           res.value = divideScalar(valThis!, valOther!);
           res._exactSI = undefined;
@@ -2310,7 +2422,19 @@ const buildUnitClass =
       valuelessUnit?: string | UnitInstance
     ): number {
       warnOnce('Unit.toNumber is deprecated. Use Unit.toNumeric instead.');
-      return toNumber(this.toNumeric(valuelessUnit));
+      const numeric = this.toNumeric(valuelessUnit);
+      // A Complex value is a number only when it is real. The `number` dependency of the
+      // functions layer reads a Complex through `valueOf` (its modulus), so (10 + 20i) mm
+      // gave 22.36 (#1877). The compat class keeps the conversion of its dependency set.
+      if (useExactScales && isComplex(numeric)) {
+        if (numeric.im !== 0) {
+          throw new TypeError(
+            'Cannot convert ' + String(numeric) + ' to a number: imaginary part is nonzero'
+          );
+        }
+        return numeric.re;
+      }
+      return toNumber(numeric);
     };
 
     /**
@@ -2395,6 +2519,7 @@ const buildUnitClass =
      */
     Unit.prototype.simplify = function (this: UnitInstance): UnitInstance {
       const ret = this.clone();
+      const currentUnitSystem = effectiveUnitSystem(this);
 
       const proposedUnitList: UnitComponent[] = [];
 
@@ -2457,6 +2582,27 @@ const buildUnitClass =
 
       return ret;
     };
+
+    /**
+     * The unit system `simplify` picks from. A system chosen with `setUnitSystem` (`si`,
+     * `cgs`, `us`) is used as it is. The default `auto` system of the native class is the SI
+     * system with each base the unit's own components name replaced by that component's unit
+     * and prefix (the last one wins): `2 inch * 3 inch` stays in inches, `2 kN * 3 m` (no
+     * energy component) becomes joules, `2 eV * 3` stays in eV. mathjs instead replaces a
+     * base of `auto` whenever any unit is parsed anywhere, so `2 N * 3 m` printed as
+     * `37.449 EeV` after an unrelated `unit('1 GeV')`; the compat class keeps that (#1877).
+     */
+    function effectiveUnitSystem(unit: UnitInstance): UnitSystem {
+      if (!useExactScales || currentUnitSystem !== UNIT_SYSTEMS.auto) return currentUnitSystem;
+      const system: UnitSystem = { ...UNIT_SYSTEMS.auto };
+      for (const component of unit.units) {
+        const key = component.unit.base?.key;
+        if (key !== undefined && key !== 'NONE') {
+          system[key] = { unit: component.unit, prefix: component.prefix };
+        }
+      }
+      return system;
+    }
 
     /**
      * Returns a new Unit in the SI system with the same value as this one
@@ -2624,10 +2770,16 @@ const buildUnitClass =
      * @return
      */
     Unit.prototype.format = function (this: UnitInstance, options?: UnitFormatOptions): string {
-      const { simp, valueStr, unitStr } = formatBest(this, options);
+      const { simp, value, valueStr, unitStr } = formatBest(this, options);
       let str = valueStr;
-      if (simp.value && isComplex(simp.value)) {
-        str = '(' + str + ')'; // Surround complex values with ( ) to enable better parsing
+      // Surround complex values with ( ) to enable better parsing. The native class looks at
+      // the value as displayed: 1.5 VAR is 1.5i VA normalized but the real 1.5 in VAR, so it
+      // prints `1.5 VAR`; mathjs (and the compat class) print `(1.5) VAR`.
+      const shownComplex = useExactScales
+        ? isComplex(value) && value.im !== 0
+        : Boolean(simp.value) && isComplex(simp.value);
+      if (shownComplex) {
+        str = '(' + str + ')';
       }
       if (unitStr.length > 0 && str.length > 0) {
         str += ' ';
@@ -2646,7 +2798,7 @@ const buildUnitClass =
     function formatBest(
       unit: UnitInstance,
       options: UnitFormatOptions = {}
-    ): { simp: UnitInstance; valueStr: string; unitStr: string } {
+    ): { simp: UnitInstance; value: Numeric | null; valueStr: string; unitStr: string } {
       // Simplfy the unit list, unless it is valueless or was created directly in the
       // constructor or as the result of to or toSI
       const simp =
@@ -2663,6 +2815,7 @@ const buildUnitClass =
       const unitStr = simp.formatUnits();
       return {
         simp,
+        value,
         valueStr,
         unitStr,
       };
@@ -3032,12 +3185,15 @@ const buildUnitClass =
 
     /**
      * The imaginary unit times `scale`, for a reactive-power row (VAR). The
-     * dependency set's `Complex.I` is used as is when the scale is 1 (it may be
-     * absent in a dependency set without one, as before).
+     * dependency set's `Complex.I` is used when it has one; a `Complex` class
+     * without that static (the native class of the `functions` layer) builds
+     * `0 + 1i` itself. Without the fallback `VAR` had an undefined value and
+     * `unit('1.5 VAR')` threw in `multiplyScalar` (#1877).
      */
     function imaginaryValue(scale: number): Numeric {
-      const i = Complex.I as unknown as Numeric;
-      return scale === 1 || i === undefined ? i : multiplyScalar(i, scale);
+      const i = (Complex.I ??
+        new (Complex as unknown as new (re: number, im: number) => unknown)(0, 1)) as Numeric;
+      return scale === 1 ? i : multiplyScalar(i, scale);
     }
 
     /**

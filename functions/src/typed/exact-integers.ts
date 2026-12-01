@@ -14,7 +14,8 @@
  *
  * Not exported from the package barrel.
  */
-import { Fraction } from '@danielsimonjr/mathts-core';
+import { Fraction, mathTyped } from '@danielsimonjr/mathts-core';
+import type { ReferToSelf } from '@danielsimonjr/mathts-core';
 import { assertLoopOrder } from '../utils/limits.js';
 import { rangeProductBigInt } from '../probability/bigint-binomial.js';
 import { isPrimeBigInt } from '../utils/isPrime.js';
@@ -64,6 +65,22 @@ export function integerOfFraction(value: Fraction): bigint | undefined {
   return value.denominator === 1n ? value.numerator : undefined;
 }
 
+/**
+ * The row that sends a Fraction argument of a real transcendental function to its number row
+ * (#1872): exp, log, sin, … of a rational are irrational in general, so the number is the honest
+ * result. Before, a Fraction took the Fraction→Complex conversion and `exp(fraction(0))` was the
+ * Complex 1. The number row keeps its own rules (a negative argument of `log`, `predictable`).
+ */
+export function fractionAsNumberRow(): { Fraction: ReferToSelf } {
+  return {
+    Fraction: mathTyped.referToSelf(
+      (self) =>
+        (x: Fraction): unknown =>
+          (self as unknown as (v: number) => unknown)(x.valueOf())
+    ),
+  };
+}
+
 /** A bigint as an exact Fraction. */
 export function fractionOf(value: bigint): Fraction {
   return new Fraction(value, 1n);
@@ -77,6 +94,48 @@ export function fractionsOf(values: readonly bigint[]): Fraction[] {
 /** The bit length of |n| (0 for 0). */
 function bitLength(n: bigint): number {
   return (n < 0n ? -n : n).toString(2).length - (n === 0n ? 1 : 0);
+}
+
+// =============================================================================
+// Correctly rounded numbers of exact integers (#1872)
+// =============================================================================
+
+/**
+ * The values of an exact integer sequence a(0), a(1), … as numbers, each the correctly rounded
+ * double of the exact bigint (`Number(bigint)` rounds to nearest, ties to even, and gives Infinity
+ * beyond the range), up to the last finite one. `first` holds the start values and `next(i, a)`
+ * computes a(i) from the earlier ones. A number row then returns the correctly rounded value of
+ * the exact integer at every argument, where the double arithmetic of the old rows rounded at
+ * every step (#1872: `catalan(35)`, `fibonacci(83)`, `subfactorial(20)`, … were off).
+ */
+export function exactNumberTable(
+  first: readonly bigint[],
+  next: (i: number, a: bigint[]) => bigint
+): number[] {
+  const exact = [...first];
+  const out = first.map((v) => Number(v));
+  for (let i = first.length; ; i++) {
+    const v = next(i, exact);
+    const x = Number(v);
+    if (x === Infinity) return out;
+    exact.push(v);
+    out.push(x);
+  }
+}
+
+/**
+ * A lazily built {@link exactNumberTable}: the returned function gives a(n), or Infinity past the
+ * last finite value.
+ */
+export function lazyExactNumbers(
+  first: readonly bigint[],
+  next: (i: number, a: bigint[]) => bigint
+): (n: number) => number {
+  let table: number[] | undefined;
+  return (n: number): number => {
+    table ??= exactNumberTable(first, next);
+    return n < table.length ? table[n] : Infinity;
+  };
 }
 
 // =============================================================================
@@ -193,6 +252,43 @@ export function partitionsBigInt(n: bigint): bigint {
     p.push(sum);
   }
   return p[count];
+}
+
+/**
+ * Largest number of table cells of an exact Stirling number of the second kind (#1872): the band
+ * of the recurrence holds n · min(k, n − k + 1) cells of values up to S(n, k) ≤ k^n. 10^6 cells
+ * of about 10^4 bits take about a second; before, `stirlingS2(3000n, 1500n)` ran 2.3 s unbounded.
+ */
+export const STIRLING_EXACT_MAX_CELLS = 1_000_000;
+
+/**
+ * S(n, k), the Stirling number of the second kind, for 0 ≤ k ≤ n, by the recurrence
+ * S(m, j) = j·S(m − 1, j) + S(m − 1, j − 1) on the band of the table that S(n, k) depends on
+ * (j from k − (n − m) to k), n · min(k, n − k + 1) cells.
+ * @throws RangeError above {@link STIRLING_EXACT_MAX_CELLS} cells
+ */
+export function stirlingS2BigInt(n: bigint, k: bigint): bigint {
+  if (k === 0n) return n === 0n ? 1n : 0n;
+  if (k === n || k === 1n) return 1n;
+  const nn = Number(n);
+  const kk = Number(k);
+  assertLoopOrder(
+    'stirlingS2',
+    'n * min(k, n - k + 1)',
+    nn * Math.min(kk, nn - kk + 1),
+    STIRLING_EXACT_MAX_CELLS
+  );
+  // s[j] = S(m, j), updated in place row by row with j descending (so s[j − 1] still holds
+  // S(m − 1, j − 1)); only the band is written. S(m, 0) = 0 for m ≥ 1.
+  const s: bigint[] = new Array<bigint>(kk + 1).fill(0n);
+  s[0] = 1n;
+  for (let m = 1; m <= nn; m++) {
+    const lo = Math.max(1, kk - (nn - m));
+    const hi = Math.min(m, kk);
+    for (let j = hi; j >= lo; j--) s[j] = BigInt(j) * s[j] + s[j - 1];
+    s[0] = 0n;
+  }
+  return s[kk];
 }
 
 /**
