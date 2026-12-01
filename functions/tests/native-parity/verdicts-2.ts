@@ -138,7 +138,20 @@ export const EXAMPLE_PATTERNS: ReadonlyArray<VerdictPattern> = [
     /->kind-differs$/,
   ],
   [/^eval\|[^|]+\|(reshape|random|randomInt)#/, SIZE_ARG],
-  [/^eval\|[^|]+\|(pow#[34]|schur|lyap|sylvester)/, NONNUMBER_MATRIX],
+  [
+    /^eval\|Fraction\|(lyap#[03]|sylvester#[02]):/,
+    v('native-better', 'Solve the matrix equation in exact rational arithmetic (#1875).'),
+    /->mathjs-throws-native-returns$/,
+  ],
+  [
+    /^eval\|bigint\|(lyap#[03]|sylvester#[02]):/,
+    v(
+      'by-design',
+      'An integer-coefficient Sylvester or Lyapunov equation has a rational solution (#1875).'
+    ),
+    /->kind-differs$/,
+  ],
+  [/^eval\|[^|]+\|(pow#[34]|schur)/, NONNUMBER_MATRIX],
   [
     /^eval\|bigint\|setMultiplicity#/,
     v(
