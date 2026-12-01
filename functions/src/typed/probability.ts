@@ -819,24 +819,29 @@ export function seedProbabilityRng(seed: string | number | null): void {
  * random(100);    // uniform in [0, 100)
  * random(30, 40); // uniform in [30, 40)
  */
-type Draw = (...args: number[]) => unknown;
+type Draw = (...args: (number | bigint)[]) => unknown;
 
 /**
  * A signature that takes a size (an Array or a Matrix of dimension lengths). The signature fills
  * an array of that size with draws of the typed function itself. A Matrix size gives a matrix.
  */
-function sized(fn: string, draw: (self: Draw, ...args: number[]) => unknown) {
-  return mathTyped.referToSelf((self) => (size: unknown[] | Matrix, ...args: number[]) => {
-    const dims = ((Array.isArray(size) ? size : size.toArray()) as number[]).map(dimensionNumber);
-    assertAllocSize(fn, dims);
-    const fill = (d: number): unknown =>
-      d === dims.length
-        ? draw(self as Draw, ...args)
-        : Array.from({ length: dims[d] }, () => fill(d + 1));
-    const out = fill(0);
-    // The size is the requested size: the nested form `[]` of a 0 x 3 result does not show it.
-    return Array.isArray(size) ? out : denseOfSize(out as number[][], dims);
-  });
+function sized(fn: string, draw: (self: Draw, ...args: (number | bigint)[]) => unknown) {
+  return mathTyped.referToSelf(
+    (self) =>
+      (size: unknown[] | Matrix, ...args: (number | bigint)[]) => {
+        const dims = ((Array.isArray(size) ? size : size.toArray()) as number[]).map(
+          dimensionNumber
+        );
+        assertAllocSize(fn, dims);
+        const fill = (d: number): unknown =>
+          d === dims.length
+            ? draw(self as Draw, ...args)
+            : Array.from({ length: dims[d] }, () => fill(d + 1));
+        const out = fill(0);
+        // The size is the requested size: the nested form `[]` of a 0 x 3 result does not show it.
+        return Array.isArray(size) ? out : denseOfSize(out as number[][], dims);
+      }
+  );
 }
 
 export const random = mathTyped('random', {
@@ -854,6 +859,23 @@ export const random = mathTyped('random', {
   'Array | Matrix, number': sized('random', (self, max) => self(max)),
   'Array | Matrix, number, number': sized('random', (self, min, max) => self(min, max)),
 });
+
+/** Draw uniformly from a bigint interval using whole words of the native seeded generator. */
+function drawBigint(min: bigint, max: bigint): bigint {
+  const width = max - min;
+  if (width <= 0n) throw new RangeError('max must be greater than min');
+  if (width === 1n) return min;
+  const bits = (width - 1n).toString(2).length;
+  const firstBits = ((bits - 1) % 32) + 1;
+  let value: bigint;
+  do {
+    value = BigInt(Math.floor(_rng() * 2 ** firstBits));
+    for (let used = firstBits; used < bits; used += 32) {
+      value = (value << 32n) | BigInt(Math.floor(_rng() * 2 ** 32));
+    }
+  } while (value >= width);
+  return min + value;
+}
 
 /**
  * Return a uniform random integer in [min, max).
@@ -884,6 +906,10 @@ export const randomInt = mathTyped('randomInt', {
     if (max <= min) throw new RangeError('max must be greater than min');
     return Math.floor(min + _rng() * (max - min));
   },
+  bigint: (max: bigint) => drawBigint(0n, max),
+  'bigint, bigint': drawBigint,
+  'Array | Matrix, bigint': sized('randomInt', (self, max) => self(max)),
+  'Array | Matrix, bigint, bigint': sized('randomInt', (self, min, max) => self(min, max)),
   'Array | Matrix': sized('randomInt', (self) => self()),
   'Array | Matrix, number': sized('randomInt', (self, max) => self(max)),
   'Array | Matrix, number, number': sized('randomInt', (self, min, max) => self(min, max)),
