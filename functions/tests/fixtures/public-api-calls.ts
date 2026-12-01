@@ -204,8 +204,11 @@ export const CALLS: Record<string, unknown[][]> = {
   cov: [[xs, xs]],
   corrcoef: [
     [
-      [1, 2, 3],
-      [2, 4, 6],
+      [
+        [1, 2],
+        [2, 5],
+        [3, 6],
+      ],
     ],
   ],
   rankdata: [[xs]],
@@ -290,8 +293,10 @@ export const CALLS: Record<string, unknown[][]> = {
   wilcoxon: [[xs, [2, 3, 4, 5]]],
   fisherExact: [
     [
-      [1, 2],
-      [3, 4],
+      [
+        [1, 2],
+        [3, 4],
+      ],
     ],
   ],
   studentizedRangeCDF: [[1, 3, 10]],
@@ -304,12 +309,7 @@ export const CALLS: Record<string, unknown[][]> = {
       ],
     ],
   ],
-  haversine: [
-    [
-      [0, 0],
-      [0, 1],
-    ],
-  ],
+  haversine: [[0, 0, 0, 1]],
   bfs: [[graph, 'A']],
   dfs: [[graph, 'A']],
   floydWarshall: [
@@ -414,6 +414,7 @@ export const CALLS: Record<string, unknown[][]> = {
         [0, 1],
         [1, 0],
       ],
+      0.1,
     ],
   ],
   isIsomorphic: [
@@ -430,64 +431,30 @@ export const CALLS: Record<string, unknown[][]> = {
   ],
   interpn: [
     [
-      [0, 1],
-      [0, 1],
+      [
+        [0, 1],
+        [0, 1],
+      ],
       [
         [0, 1],
         [2, 3],
       ],
-      [0.5, 0.5],
+      [[0.5, 0.5]],
     ],
   ],
   ols: [
     [
-      [1, 2, 3],
-      [
-        [1, 1],
-        [1, 2],
-        [1, 3],
-      ],
+      [[0], [1], [2], [3]],
+      [1, 3, 4, 7],
     ],
   ],
-  ridge: [
-    [
-      [1, 2, 3],
-      [
-        [1, 1],
-        [1, 2],
-        [1, 3],
-      ],
-    ],
-  ],
-  lasso: [
-    [
-      [1, 2, 3],
-      [
-        [1, 1],
-        [1, 2],
-        [1, 3],
-      ],
-    ],
-  ],
-  elasticNet: [
-    [
-      [1, 2, 3],
-      [
-        [1, 1],
-        [1, 2],
-        [1, 3],
-      ],
-    ],
-  ],
+  ridge: [[[[0], [1], [2], [3]], [1, 3, 4, 7], 0.5]],
+  lasso: [[[[0], [1], [2], [3]], [1, 3, 4, 7], 0.5]],
+  elasticNet: [[[[0], [1], [2], [3]], [1, 3, 4, 7], 0.5, 0.5]],
   logisticRegression: [
     [
-      [0, 1, 0, 1],
-      [
-        [1, 0],
-        [1, 1],
-        [1, 0.2],
-        [1, 0.8],
-      ],
+      [[0], [1], [2], [3], [4], [5]],
+      [0, 1, 0, 1, 0, 1],
     ],
   ],
   fitDistribution: [['normal', [0, 0.1, -0.1, 0.2]]],
@@ -522,11 +489,12 @@ export const CALLS: Record<string, unknown[][]> = {
       [1, 2, 1],
     ],
   ],
-  solveBanded: [[A2, [1, 1]]],
+  solveBanded: [[1, 1, A2, [1, 1]]],
   toeplitzSolve: [
     [
-      [2, 1],
-      [1, 0],
+      [2, -1],
+      [2, -1],
+      [1, 1],
     ],
   ],
   ldl: [[A2]],
@@ -535,9 +503,9 @@ export const CALLS: Record<string, unknown[][]> = {
   sinm: [[I2]],
   complexCos: [[0, 0]],
   complexSin: [[0, 0]],
-  dlyap: [[I2, I2]],
-  care: [[I2, I2, I2]],
-  dare: [[I2, I2, I2]],
+  dlyap: [[[[0.5]], [[1]]]],
+  care: [[[[-1]], [[1]], [[1]], [[1]]]],
+  dare: [[[[0.5]], [[1]], [[1]], [[1]]]],
   svd: [[A2]],
   orth: [[A2]],
   tril: [[A2]],
@@ -551,7 +519,7 @@ export const CALLS: Record<string, unknown[][]> = {
   generalizedEig: [[A2, I2]],
   qz: [[A2, I2]],
   nnls: [[A2, [1, 1]]],
-  lsqBounded: [[A2, [1, 1]]],
+  lsqBounded: [[I2, [-1, 3], [0, 0], [2, 2]]],
   bfgs: [[(x: number[]) => (x[0] - 1) ** 2, [0]]],
   nelderMead: [[(x: number[]) => (x[0] - 1) ** 2, [0]]],
   gradientDescent: [[(x: number[]) => (x[0] - 1) ** 2, [0]]],
@@ -570,10 +538,10 @@ export const CALLS: Record<string, unknown[][]> = {
   spectralClustering: [
     [
       [
-        [0, 0],
-        [1, 1],
-        [0.1, 0],
-        [0.9, 1],
+        [0, 1, 0, 0],
+        [1, 0, 0, 0],
+        [0, 0, 0, 1],
+        [0, 0, 1, 0],
       ],
       2,
     ],
@@ -610,29 +578,29 @@ export const CALLS: Record<string, unknown[][]> = {
     ],
   ],
   multipleTest: [[[0.01, 0.04, 0.2]]],
-  glm: [
+  glm: [[[[1], [2], [3], [4], [5]], [1, 2, 3, 5, 8], { family: 'poisson' }]],
+  mvnPdf: [[[0, 0], [0, 0], I2]],
+  mvnSample: [[[0, 0], I2, 2, { seed: 1 }]],
+  gaussianProcessRegression: [
     [
-      [1, 2, 3],
-      [
-        [1, 1],
-        [1, 2],
-        [1, 3],
-      ],
-      { family: 'poisson' },
+      [[0], [1], [2]],
+      [0, 1, 0],
     ],
   ],
-  mvnPdf: [[[0, 0], [0, 0], I2]],
-  mvnSample: [[[0, 0], I2, { n: 2, seed: 1 }]],
-  gaussianProcessRegression: [[[0, 1], [0, 1], [0.5]]],
-  gpRegression: [[[0, 1], [0, 1], [0.5]]],
-  dirichletSample: [[[1, 1], { n: 2, seed: 1 }]],
+  gpRegression: [
+    [
+      [[0], [1], [2]],
+      [0, 1, 0],
+    ],
+  ],
+  dirichletSample: [[[1, 1], 2, { seed: 1 }]],
   dirichletPdf: [
     [
       [0.5, 0.5],
       [1, 1],
     ],
   ],
-  wishartSample: [[I2, 4, { n: 1, seed: 1 }]],
+  wishartSample: [[4, I2, 1, { seed: 1 }]],
   firwin: [[5, 0.2]],
   butter: [[2, 0.2]],
   lfilter: [[[1], [1], xs]],
@@ -647,7 +615,7 @@ export const CALLS: Record<string, unknown[][]> = {
   buttord: [[0.1, 0.3, 1, 20]],
   firwinBandpass: [[5, 0.1, 0.4]],
   firls: [[5, [0, 0.2, 0.3, 1], [1, 1, 0, 0]]],
-  remez: [[5, [0, 0.2, 0.4, 1], [1, 0]]],
+  remez: [[25, [0, 0.2, 0.3, 0.5], [1, 0]]],
   savgol: [[xs, 3, 2]],
   wiener: [[xs]],
   deconvolve: [
@@ -666,7 +634,7 @@ export const CALLS: Record<string, unknown[][]> = {
   coherence: [[xs, xs]],
   stft: [[f64]],
   istft: [[{ f: [[1]], t: [0], Zxx: [[1]] }]],
-  decimate: [[xs, 2]],
+  decimate: [[Array.from({ length: 128 }, (_, i) => Math.sin(i / 8)), 2]],
   slerp: [[[1, 0, 0, 0], [0, 1, 0, 0], 0.5]],
   quaternionMultiply: [
     [
@@ -748,9 +716,9 @@ export const CALLS: Record<string, unknown[][]> = {
     [
       [0, 0, 0],
       [0, 0, 1],
-      [0, 0, 2],
-      [1, 0, 2],
-      [-1, 0, 2],
+      [-1, -1, 2],
+      [1, -1, 2],
+      [0, 1, 2],
     ],
   ],
   rayPlaneIntersect: [[[0, 0, 0], [0, 0, 1], [0, 0, 1], 1]],
@@ -813,12 +781,12 @@ export const CALLS: Record<string, unknown[][]> = {
   halfspaceIntersection: [
     [
       [
-        [1, 0],
-        [0, 1],
-        [-1, 0],
-        [0, -1],
+        [1, 0, -1],
+        [-1, 0, -1],
+        [0, 1, -1],
+        [0, -1, -1],
       ],
-      [1, 1, 1, 1],
+      [0, 0],
     ],
   ],
   noncentralChi2CDF: [[1, 2, 0.5]],
@@ -848,8 +816,8 @@ export const CALLS: Record<string, unknown[][]> = {
   rootsLegendre: [[4]],
   bsplineFit: [
     [
-      [0, 1, 2],
-      [0, 1, 0],
+      [0, 1, 2, 3, 4],
+      [0, 1, 0, -1, 0],
     ],
   ],
   bsplineEval: [[{ t: [0, 0, 1, 1], c: [0, 1], k: 1 }, [0.5]]],

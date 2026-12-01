@@ -237,10 +237,10 @@ export function kurtosis(x: Vec, opts: { fisher?: boolean; bias?: boolean } = {}
 }
 
 /** Interquartile range: `Q3 − Q1` via `quantileSeq`. */
-export function iqr(x: Vec, opts?: NaNPolicyOptions): number {
+export function iqr(x: Vec | VectorMatrix, opts?: NaNPolicyOptions): number {
   const skipNaN = skipOf(opts);
   // quantileSeq has an exact path and reads a nested array, so iqr keeps its input as is.
-  const a = (Array.isArray(x) ? x : Array.from(x)) as number[];
+  const a = ('toArray' in x ? x.toArray() : Array.isArray(x) ? x : Array.from(x)) as number[];
   return (
     (_quantileSeq(a, 0.75, { skipNaN }) as number) - (_quantileSeq(a, 0.25, { skipNaN }) as number)
   );
