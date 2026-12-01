@@ -13,7 +13,10 @@
  *    process with `--maxWorkers` equal to machine parallelism (CI Test 24.x: 234 s). On Node 22
  *    it is four `--shard=k/4` runs mixed with the other packages at the same concurrency (do
  *    not fill every slot with shards first: that serializes the rest of the suite). Every test
- *    file still runs exactly once.
+ *    file still runs exactly once. `compat`, the longest item (CI Test 24.x: 1320 s as one
+ *    process on one worker), is cut into `--shard=k/4` runs in the pool on every Node, so no
+ *    slot of the pool is empty while it runs. `RUN_VITEST_NODE_POOL_SHARDS` (`name=N`, comma
+ *    separated) sets the count of a package; `name=1` runs it unsharded.
  * 2. `vitest run` with the root `vitest.config.ts` (`tests/integration`, `tests/wasm`).
  * 3. The standalone Node test scripts of packages without a vitest config (`assembly`): every
  *    `node <file>` command in its `test` and `test:diff` scripts.
@@ -48,6 +51,27 @@ const machineCpus = availableParallelism();
 const vitestWorkersPerItem = Math.max(1, Math.floor(machineCpus / concurrency));
 const nodeMajor = Number.parseInt(process.versions.node, 10);
 const shardFunctions = nodeMajor < 24;
+/** Packages cut into shards in the concurrent pool on every Node: workspace dir -> count. */
+const DEFAULT_POOL_SHARDS = { compat: 4 };
+
+/**
+ * The pool shard counts: the defaults, with the entries of `RUN_VITEST_NODE_POOL_SHARDS`.
+ * @param {string | undefined} spec `name=N` entries, comma separated
+ * @returns {Record<string, number>}
+ * @throws {Error} when an entry is not `name=<positive integer>`
+ */
+function poolShards(spec) {
+  const shards = { ...DEFAULT_POOL_SHARDS };
+  for (const entry of (spec ?? '').split(',').map((part) => part.trim())) {
+    if (entry === '') continue;
+    const match = /^([^=\s]+)=([1-9]\d*)$/.exec(entry);
+    if (!match) {
+      throw new Error(`RUN_VITEST_NODE_POOL_SHARDS: "${entry}" is not name=<positive integer>`);
+    }
+    shards[match[1]] = Number(match[2]);
+  }
+  return shards;
+}
 
 /**
  * Vitest worker flags so total worker slots stay within machine parallelism.
@@ -82,6 +106,7 @@ function writeStdout(text) {
  */
 function collectItems() {
   const workerFlags = vitestWorkerArgs();
+  const shardsByDir = poolShards(process.env.RUN_VITEST_NODE_POOL_SHARDS);
   /** @type {Item[]} */
   const items = [];
   for (const dir of workspaceDirs()) {
@@ -103,6 +128,16 @@ function collectItems() {
           args: [vitestBin, 'run', `--maxWorkers=${machineCpus}`],
           isVitest: true,
         });
+      } else if ((shardsByDir[dir] ?? 1) > 1) {
+        const count = shardsByDir[dir];
+        for (let shard = 1; shard <= count; shard++) {
+          items.push({
+            label: `vitest ${dir} (shard ${shard}/${count})`,
+            cwd,
+            args: [vitestBin, 'run', `--shard=${shard}/${count}`, ...workerFlags],
+            isVitest: true,
+          });
+        }
       } else {
         items.push({
           label: `vitest ${dir}`,
