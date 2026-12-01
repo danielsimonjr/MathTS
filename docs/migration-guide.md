@@ -699,7 +699,7 @@ compat-only in earlier releases:
 - **Units** — `unit`, `to`, `toBest`, `createUnit`, `splitUnit` are typed exports
   (`import { unit, to } from '@danielsimonjr/mathts-functions'`); the `Unit` class
   lives in `@danielsimonjr/mathts-core` (also re-exported by `@danielsimonjr/mathts-units`).
-- **Chaining API** — `chain(3).add(4).done()` is a typed export (`chain`).
+- **Chaining API** — `chain(3).add(4).done()` is a typed export (`chain`). For a function exported only by the native functions package, pass the import to `pipe`. For example, importing `chain` and `ptp` gives `chain([2, 4, 8]).pipe(ptp).done() === 6`. Extra arguments follow the function and each call returns a new chain.
 
 The compat shim still covers both through `math.unit` / `math.chain`.
 
