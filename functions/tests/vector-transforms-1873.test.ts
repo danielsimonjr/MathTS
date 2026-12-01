@@ -50,3 +50,32 @@ for (const name of ['polyFit', 'chebyshevFit', 'legendreFit'] as const) {
     expect(m.evaluate(name + '([-1,0,1,2], [1,0,1,4], 2)')).toEqual(m.matrix(expected));
   });
 }
+
+for (const [name, args] of [
+  ['rotateVector2D', [[2, 1], Math.PI / 2]],
+  ['rotateVector3D', [[1, 0, 0], [0, 0, 1], Math.PI / 2]],
+  [
+    'projectVector',
+    [
+      [4, 3],
+      [1, 0],
+    ],
+  ],
+  [
+    'reflectVector',
+    [
+      [4, 3],
+      [1, 0],
+    ],
+  ],
+  ['coordinateTransform', [[3, 4], 'cartesian', 'polar']],
+] as const) {
+  it(name + ' preserves the storage of transformed coordinates', () => {
+    const expected = Reflect.apply(m[name], undefined, args) as number[];
+    const boxed = args.map((x) => (Array.isArray(x) ? m.sparse(x.map((y) => [y])) : x));
+    const result = Reflect.apply(m[name], undefined, boxed) as { toArray(): unknown };
+    expect(result.toArray()).toEqual(m.sparse(expected.map((y) => [y])).toArray());
+    const expr = name + '(' + args.map((x) => JSON.stringify(x)).join(',') + ')';
+    expect(m.evaluate(expr)).toEqual(m.matrix(expected));
+  });
+}
