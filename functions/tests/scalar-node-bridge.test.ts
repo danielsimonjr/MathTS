@@ -579,9 +579,9 @@ describe('scalar-node-bridge simplifyScalar', () => {
   });
 
   it('scalarToTex matches simplify(parse).toTex for sample formulas', () => {
-    expect(scalarToTex(simplifyScalar(divBc))).toBe('\\frac{ a\\cdot c}{ b}');
+    expect(scalarToTex(simplifyScalar(divBc))).toBe('\\frac{ a\\cdot\\mathrm{c}}{\\mathrm{b}}');
     expect((simplify(parse('a/(b/c)')) as { toTex(): string }).toTex()).toBe(
-      '\\frac{ a\\cdot c}{ b}'
+      '\\frac{ a\\cdot\\mathrm{c}}{\\mathrm{b}}'
     );
 
     const aa = scalar.op('*', [a, a]);
@@ -596,20 +596,20 @@ describe('scalar-node-bridge simplifyScalar', () => {
 
 describe('scalar-node-bridge scalarToTex pins', () => {
   const a = scalar.symbol('a');
-  const b = scalar.symbol('b');
-  const c = scalar.symbol('c');
+  const y = scalar.symbol('y');
+  const z = scalar.symbol('z');
   const x = scalar.symbol('x');
 
   const table: Array<[ScalarNode, string]> = [
     [scalar.number(2), '2'],
     [x, ' x'],
-    [scalar.op('+', [a, b]), ' a+ b'],
-    [scalar.op('*', [a, b]), ' a\\cdot b'],
-    [scalar.op('-', [a, b]), ' a- b'],
-    [scalar.op('/', [a, b]), '\\frac{ a}{ b}'],
-    [scalar.op('^', [a, b]), '{ a}^{ b}'],
-    [scalar.op('^', [scalar.op('^', [a, b]), c]), '{\\left({ a}^{ b}\\right)}^{ c}'],
-    [scalar.op('^', [a, scalar.op('^', [b, c])]), '{ a}^{{ b}^{ c}}'],
+    [scalar.op('+', [a, y]), ' a+ y'],
+    [scalar.op('*', [a, y]), ' a\\cdot y'],
+    [scalar.op('-', [a, y]), ' a- y'],
+    [scalar.op('/', [a, y]), '\\frac{ a}{ y}'],
+    [scalar.op('^', [a, y]), '{ a}^{ y}'],
+    [scalar.op('^', [scalar.op('^', [a, y]), z]), '{\\left({ a}^{ y}\\right)}^{ z}'],
+    [scalar.op('^', [a, scalar.op('^', [y, z])]), '{ a}^{{ y}^{ z}}'],
     [scalar.number(-5), '-5'],
     [scalar.call('sin', x), '\\sin\\left( x\\right)'],
     [scalar.call('abs', x), '\\left| x\\right|'],
@@ -630,7 +630,7 @@ describe('scalar-node-bridge scalarToTex pins', () => {
   }
 
   it('passes StringOptions through', () => {
-    const t = scalar.op('+', [a, b]);
+    const t = scalar.op('+', [a, y]);
     const opts = { parenthesis: 'all' as const };
     expect(scalarToTex(t, opts)).toBe(scalarToNode(t).toTex(opts));
   });
