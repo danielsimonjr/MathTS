@@ -210,6 +210,14 @@ export const EXAMPLE_PATTERNS: ReadonlyArray<VerdictPattern> = [
     ),
   ],
   [
+    /^eval\|bigint\|((E|e)#[013]|(LN10|LN2|SQRT1_2|SQRT2|phi)#0|(LOG10E|LOG2E|PI|pi|tau)#[01]|exp#1|expm1#1|gamma#3|(rotate|rotationMatrix)#0):/,
+    v(
+      'by-design',
+      'Irrational constants and real-valued expressions using them retain the configured decimal precision under bigint. (#1875)'
+    ),
+    /^ok->kind-differs$/,
+  ],
+  [
     /^eval\|bigint\|(PI|pi|cos|sin|tan|rotate|rotationMatrix|expm1|LOG10E|LOG2E|atan2|qr)#/,
     BIGINT_MIX,
     /->native-/,
