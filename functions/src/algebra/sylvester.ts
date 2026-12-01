@@ -1,3 +1,5 @@
+import { BigNumber, Fraction, isBigNumber, isFraction } from '@danielsimonjr/mathts-core';
+import { assertAllocSize } from '../utils/limits.js';
 import { factory } from '../utils/factory.js';
 import type { TypedFunction } from '../core/function/typed.js';
 import { notSquareError } from '@danielsimonjr/mathts-core/internal';
@@ -78,7 +80,9 @@ export const createSylvester = /* #__PURE__ */ factory(
      * matrices of appropriate dimensions, being A and B squared. Notice that other
      * equivalent definitions for the Sylvester equation exist and this function
      * assumes the one presented in the original publication of the the Bartels-
-     * Stewart algorithm, which is implemented by this function.
+     * Stewart algorithm, used for number matrices. For BigNumber, Fraction or bigint
+     * entries, solve the equivalent linear system in decimal or rational arithmetic.
+     * With A of order m and B of order n, that system requires (mn)² coefficient slots.
      * https://en.wikipedia.org/wiki/Sylvester_equation
      *
      * Syntax:
@@ -136,6 +140,55 @@ export const createSylvester = /* #__PURE__ */ factory(
       return s.length === 1 && s[0] === 0 ? [0, 0] : s;
     }
 
+    /**
+     * Solve AX + XB = C in the entry type when the data contains decimal or exact
+     * scalars. Row (i,j) of the linear system contains the coefficients A[i,k]
+     * for X[k,j] and B[k,j] for X[i,k]. Only X[i,j] receives both contributions.
+     * Return undefined for ordinary number matrices, which use Bartels–Stewart.
+     */
+    function solveTypedEntries(
+      A: MatrixType,
+      B: MatrixType,
+      C: MatrixType,
+      m: number,
+      n: number
+    ): MatrixType | undefined {
+      const data = [A.toArray(), B.toArray(), C.toArray()];
+      const has = (test: (value: unknown) => boolean) =>
+        data.some((rows) => rows.some((row) => row.some(test)));
+      const decimal = has(isBigNumber);
+      if (!decimal && !has((x) => typeof x === 'bigint' || isFraction(x))) return undefined;
+
+      const order = m * n;
+      assertAllocSize('sylvester', [order, order]);
+      const convert = (x: unknown): BigNumber | Fraction => {
+        if (decimal) {
+          if (isBigNumber(x)) return x;
+          if (typeof x === 'number') return BigNumber.fromNumber(x);
+          if (typeof x === 'bigint') return BigNumber.fromBigInt(x);
+        } else {
+          if (isFraction(x)) return x;
+          if (typeof x === 'number' || typeof x === 'bigint') return new Fraction(x);
+        }
+        throw new TypeError('sylvester: expected compatible real scalar entries');
+      };
+      const [left, right, rhs] = data.map((rows) => rows.map((row) => row.map(convert)));
+      const zero = convert(0);
+      const operator = Array.from({ length: order }, (_, index) => {
+        const i = Math.floor(index / n);
+        const j = index % n;
+        const row: unknown[] = new Array(order).fill(zero);
+        for (let k = 0; k < m; k++) row[k * n + j] = left[i][k];
+        for (let k = 0; k < n; k++) row[i * n + k] = right[k][j];
+        row[index] = add(left[i][i], right[j][j]);
+        return row;
+      });
+      const column = lusolve(operator, rhs.flat()) as unknown[][];
+      return matrix(
+        Array.from({ length: m }, (_, i) => column.slice(i * n, (i + 1) * n).map(([v]) => v))
+      );
+    }
+
     function _sylvester(A: MatrixType, B: MatrixType, C: MatrixType): MatrixType {
       // A is m x m, B is n x n and C is m x n. Every shape is checked before any product runs,
       // so a wrong shape gives a RangeError and not an error of schur or multiply (#1265).
@@ -163,6 +216,9 @@ export const createSylvester = /* #__PURE__ */ factory(
       }
       // When m or n is 0, X is the empty m x n matrix (#1233).
       if (m === 0 || n === 0) return matrix([]).resize([m, n]);
+
+      const typedResult = solveTypedEntries(A, B, C, m, n);
+      if (typedResult !== undefined) return typedResult;
 
       const sA = schur(A);
       const F = sA.T;

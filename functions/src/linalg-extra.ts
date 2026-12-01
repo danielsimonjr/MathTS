@@ -63,17 +63,7 @@ export function generalizedEig(
   return _eigs(M);
 }
 
-/** Lower-triangular part of `A`, zeroing entries above the `k`-th diagonal. */
-export function tril(AInput: NativeMatrixInput<readonly number[][]>, k = 0): number[][] {
-  const A: readonly number[][] = nativeMatrixRows(AInput);
-  return A.map((row, i) => row.map((v, j) => (j - i <= k ? v : 0)));
-}
-
-/** Upper-triangular part of `A`, zeroing entries below the `k`-th diagonal. */
-export function triu(AInput: NativeMatrixInput<readonly number[][]>, k = 0): number[][] {
-  const A: readonly number[][] = nativeMatrixRows(AInput);
-  return A.map((row, i) => row.map((v, j) => (j - i >= k ? v : 0)));
-}
+export { tril, triu } from './matrix/triangular-part.js';
 
 /**
  * Vandermonde matrix of `x`: column `j` is `xᵢ` to a power. With `increasing`
