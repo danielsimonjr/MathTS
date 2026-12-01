@@ -1,3 +1,4 @@
+import { dimensionNumber } from '../utils/limits.js';
 import { reshape as arrayReshape } from '../utils/array.js';
 import { factory } from '../utils/factory.js';
 import type { TypedFunction } from '../core/function/typed.js';
@@ -59,16 +60,17 @@ export const createReshape = /* #__PURE__ */ factory(
         x: { reshape(sizes: number[], copy?: boolean): unknown },
         sizes: number[]
       ): unknown {
-        return x.reshape(sizes, true);
+        return x.reshape(sizes.map(dimensionNumber), true);
       },
 
       'Array, Array': function (x: unknown[], sizes: number[]): unknown[] {
-        sizes.forEach(function (size) {
+        const dimensions = sizes.map(dimensionNumber);
+        dimensions.forEach(function (size) {
           if (!isInteger(size)) {
             throw new TypeError('Invalid size for dimension: ' + size);
           }
         });
-        return arrayReshape(x, sizes) as unknown[];
+        return arrayReshape(x, dimensions) as unknown[];
       },
     });
   }

@@ -43,10 +43,6 @@ const BIGINT_QUOTIENT = v(
   'native-better',
   'number: "bigint": the quotient of two bigint literals is the exact Fraction natively (#1872: 2/3, 7/2, 1/4), the truncated bigint in mathjs (0n, 3n, 0n); every value computed from it (a * 3, 4/2 + 3 as a Fraction, sqrt(1/2), gamma(1/2) = sqrt(pi), lgamma(1/2)) follows'
 );
-const SIZE_ARG = v(
-  'gap',
-  'size / dimension arguments given as BigNumber, Fraction or bigint (what a literal is under the config) are refused: reshape([...], [2, 3]) "Invalid size for dimension", random([2, 3]) under bigint'
-);
 const NONNUMBER_MATRIX = v(
   'gap',
   'matrix algorithms that accept only number elements: pow(matrix, n), schur, lyap, sylvester with BigNumber or bigint entries ("DenseMatrix nested array must contain numbers", "schur: only real (number) matrices")'
@@ -63,16 +59,12 @@ const DATATYPE = v(
   'other-package',
   'matrix(data, format, datatype) / sparse(data, datatype) ignore the datatype argument (pass-2 package "expression features")'
 );
-const STRING_ADD = v(
-  'gap',
-  'add and multiply refuse string operands (their variadic fast paths check the type first); subtract, divide, pow and the others convert strings like mathjs'
-);
+
 export const EXAMPLE_VERDICTS: Readonly<Record<string, Verdict>> = {
   'eval|bigint|atan2#1: angle = 60 deg in rad': v(
     'gap',
     'The radian magnitude contains pi; its finite Fraction is only an approximation.'
   ),
-  'eval|default|add#4: "2.3" + "4"': STRING_ADD,
   'eval|default|eigs#1: eigs([[1, 2, 3], [4, 5, 6], [7, 8, 9]], { precision: 1e-6, eigenvectors: false })':
     v(
       'native-better',
@@ -109,6 +101,13 @@ export const EXAMPLE_VERDICTS: Readonly<Record<string, Verdict>> = {
 
 export const EXAMPLE_PATTERNS: ReadonlyArray<VerdictPattern> = [
   [
+    /^eval\|(BigNumber|Fraction)\|add#4:/,
+    v(
+      'by-design',
+      'Arithmetic converts numeric text directly to the configured BigNumber or Fraction (#1876).'
+    ),
+  ],
+  [
     /^eval\|bigint\|LOG(2|10)E#1:/,
     v(
       'by-design',
@@ -134,6 +133,24 @@ export const EXAMPLE_PATTERNS: ReadonlyArray<VerdictPattern> = [
     ),
   ],
   [
+    /^eval\|[^|]+\|reshape#/,
+    v(
+      'by-design',
+      'An exact integer dimension, including the reshape wildcard, is accepted natively.'
+    ),
+    /->mathjs-throws-native-returns$/,
+  ],
+  [
+    /^eval\|(BigNumber|Fraction)\|random(Int)?#/,
+    v('by-design', 'The native random functions accept exact-valued arguments for these draws.'),
+    /->mathjs-throws-native-returns$/,
+  ],
+  [
+    /^eval\|bigint\|randomInt#0:/,
+    v('gap', 'randomInt returns a number for bigint bounds; the result should preserve bigint.'),
+    /->kind-differs$/,
+  ],
+  [
     /^eval\|bigint\|(sin|cos|tan|atan2)#/,
     v(
       'by-design',
@@ -141,7 +158,6 @@ export const EXAMPLE_PATTERNS: ReadonlyArray<VerdictPattern> = [
     ),
     /->kind-differs$/,
   ],
-  [/^eval\|[^|]+\|(reshape|random|randomInt)#/, SIZE_ARG],
   [
     /^eval\|Fraction\|(lyap#[03]|sylvester#[02]):/,
     v('native-better', 'Solve the matrix equation in exact rational arithmetic (#1875).'),
@@ -155,7 +171,15 @@ export const EXAMPLE_PATTERNS: ReadonlyArray<VerdictPattern> = [
     ),
     /->kind-differs$/,
   ],
-  [/^eval\|[^|]+\|(pow#[34]|schur)/, NONNUMBER_MATRIX],
+  [
+    /^eval\|Fraction\|schur#[02]:/,
+    v(
+      'native-better',
+      'Native decimal Schur factors reconstruct the rational input and preserve orthogonality (#1875).'
+    ),
+    /->mathjs-throws-native-returns$/,
+  ],
+  [/^eval\|[^|]+\|pow#[34]/, NONNUMBER_MATRIX],
   [
     /^eval\|bigint\|setMultiplicity#/,
     v(
@@ -210,6 +234,14 @@ export const EXAMPLE_PATTERNS: ReadonlyArray<VerdictPattern> = [
     ),
   ],
   [
+    /^eval\|bigint\|((E|e)#[013]|(LN10|LN2|SQRT1_2|SQRT2|phi)#0|(LOG10E|LOG2E|PI|pi|tau)#[01]|exp#1|expm1#1|gamma#3|(rotate|rotationMatrix)#0):/,
+    v(
+      'by-design',
+      'Irrational constants and real-valued expressions using them retain the configured decimal precision under bigint. (#1875)'
+    ),
+    /^ok->kind-differs$/,
+  ],
+  [
     /^eval\|bigint\|(PI|pi|cos|sin|tan|rotate|rotationMatrix|expm1|LOG10E|LOG2E|atan2|qr)#/,
     BIGINT_MIX,
     /->native-/,
@@ -258,20 +290,6 @@ export const EXAMPLE_PATTERNS: ReadonlyArray<VerdictPattern> = [
     /^ok->kind-differs$/,
   ],
   [
-    /^eval\|BigNumber\|diag#/,
-    v(
-      'needs-review',
-      'diag(1:3) under BigNumber: native fills the off-diagonal with number 0 next to BigNumber entries (a mixed-type matrix); mathjs uses BigNumber zeros'
-    ),
-  ],
-  [
-    /^eval\|bigint\|format#3/,
-    v(
-      'gap',
-      'format(x, precision) with a bigint precision (what 3 is under number: "bigint") is refused'
-    ),
-  ],
-  [
     /^unsafe\|/,
     v('by-design', 'assignment and function definition need { unsafe: true } (#1824, plan S3)'),
   ],
@@ -279,16 +297,12 @@ export const EXAMPLE_PATTERNS: ReadonlyArray<VerdictPattern> = [
 
 export const CLASS_VERDICTS: Readonly<Record<string, Verdict>> = {
   'Complex.prototype.valueOf()': v(
-    'needs-review',
-    'native valueOf() is |z| (so z1 < z2 compares magnitudes); mathjs returns the string form'
+    'by-design',
+    'Native numeric coercion returns the magnitude, as documented in docs/datatypes/complex_numbers.md and tested in core/tests/types/complex.test.ts.'
   ),
   'BigNumber.prototype.valueOf()': v(
     'by-design',
     'core decimal (#1824): valueOf is the number; decimal.js returns the string'
-  ),
-  'DenseMatrix.prototype.rows()': v(
-    'gap',
-    'mathjs rows() returns the rows as matrices; native rows() is the row count (row(M, i) gives one row)'
   ),
   'DenseMatrix.prototype.toJSON()': v('equivalent', 'native omits an undefined datatype field'),
   'SparseMatrix.prototype.toJSON()': v('equivalent', 'native omits an undefined datatype field'),
@@ -313,11 +327,6 @@ export const CLASS_VERDICTS: Readonly<Record<string, Verdict>> = {
 
 export const CLASS_PATTERNS: ReadonlyArray<VerdictPattern> = [
   [
-    /^Complex\.static\./,
-    v('gap', 'Complex constants ZERO ONE I PI E EPSILON INFINITY NAN (pass 1 work package 9)'),
-  ],
-
-  [
     /^BigNumber\.prototype\.(divToInt|dividedToIntegerBy)\(/,
     v('equivalent-route', 'fix(divide(a, b)); no single member'),
   ],
@@ -332,15 +341,8 @@ export const CLASS_PATTERNS: ReadonlyArray<VerdictPattern> = [
 ];
 
 export const OPTION_VERDICTS: Readonly<Record<string, Verdict>> = {
-  'add|strings': STRING_ADD,
-  'add|string+number': STRING_ADD,
-  'multiply|strings': STRING_ADD,
-  'multiply|string*number': STRING_ADD,
   'eigs|complex': v('equivalent', 'the same eigenvalues +-i in another order'),
-  'format|bn(1234.5678),3': v(
-    'native-wrong',
-    'notation "auto" with precision 3 uses fixed notation for exponents in [lowerExp, upperExp) = [-3, 5) (mathjs documented rule, and native for numbers): 1230; native prints 1.23e+3 for a BigNumber'
-  ),
+
   'isNumeric|every kind': v('equivalent', 'isNumeric(chain) is false natively; mathjs throws'),
   'pickRandom|matrix': v(
     'needs-review',
@@ -355,22 +357,20 @@ export const OPTION_VERDICTS: Readonly<Record<string, Verdict>> = {
     "y(1) of y' = -y: native RK23 is within 1e-4 of exp(-1); mathjs RK23 with its default tolerances is not"
   ),
   'decomposition|lup toString': v(
-    'gap',
-    'decomposition results (lup, qr, slu) of a mathjs expression carry a toString() that prints L, U, p; native results print as [object Object]'
+    'equivalent-route',
+    'format(evaluate(expr)) displays L, U and p; default JavaScript string conversion of the returned record gives [object Object].'
   ),
-  'decomposition|qr toString': v('gap', 'as lup'),
-  'decomposition|slu toString': v('gap', 'as lup'),
+  'decomposition|qr toString': v(
+    'equivalent-route',
+    'format(evaluate(expr)) displays the Q and R factors.'
+  ),
+  'decomposition|slu toString': v(
+    'equivalent-route',
+    'format(evaluate(expr)) displays sparse L and U plus p and q.'
+  ),
 };
 
-export const OPTION_PATTERNS: ReadonlyArray<VerdictPattern> = [
-  [
-    /^format\|cx\(/,
-    v(
-      'gap',
-      'format(Complex, options) ignores precision and notation (exponential, engineering, bin/oct/hex): native prints the full digits'
-    ),
-  ],
-];
+export const OPTION_PATTERNS: ReadonlyArray<VerdictPattern> = [];
 
 export const SYNTAX_VERDICTS: Readonly<Record<string, Verdict>> = {
   'doc|bigint-config#2: "7 / 2"': BIGINT_QUOTIENT,

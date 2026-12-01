@@ -15,10 +15,19 @@
  */
 
 import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
-import { norm2 } from '@danielsimonjr/mathts-core';
+import { notSquareError } from '@danielsimonjr/mathts-core/internal';
+import { sparseOperator } from './sparse-operator.js';
+import {
+  collectionSize,
+  vectorCoordinates,
+  type ScientificVector,
+} from '../typed/number-matrix.js';
+import { mathTyped, norm2 } from '@danielsimonjr/mathts-core';
 
 /** A linear operator: either a dense matrix or a matvec callback `x -> A x`. */
-export type LinearOperatorInput = number[][] | ((x: number[]) => number[]);
+type ArrayOperator = number[][] | ((x: number[]) => number[]);
+/** A coefficient matrix or a matrix-vector product callback. */
+export type LinearOperatorInput = NativeMatrixInput<number[][]> | ((x: number[]) => number[]);
 
 /**
  * Preconditioner. The three built-ins require a dense matrix (they read `A`'s
@@ -60,11 +69,11 @@ export interface KrylovResult {
   residual: number;
 }
 
-function isDenseMatrix(a: LinearOperatorInput): a is number[][] {
+function isDenseMatrix(a: ArrayOperator): a is number[][] {
   return Array.isArray(a);
 }
 
-function toMatvec(a: LinearOperatorInput): (x: number[]) => number[] {
+function toMatvec(a: ArrayOperator): (x: number[]) => number[] {
   if (!isDenseMatrix(a)) return a;
   const rows = a;
   return (x: number[]): number[] => {
@@ -111,7 +120,7 @@ function zeros(n: number): number[] {
 
 /** Build the `M⁻¹` apply function from a `preconditioner` option. */
 function resolvePreconditioner(
-  a: LinearOperatorInput,
+  a: ArrayOperator,
   preconditioner: Preconditioner | undefined
 ): (r: number[]) => number[] {
   if (preconditioner === undefined) return (r: number[]) => r.slice();
@@ -128,10 +137,14 @@ function resolvePreconditioner(
 
 /** Jacobi (diagonal) preconditioner `M⁻¹ = diag(1/Aᵢᵢ)`. */
 function makeJacobi(a: number[][]): (r: number[]) => number[] {
-  const n = a.length;
+  return jacobiFromDiagonal(a.map((row, i) => row[i]));
+}
+
+function jacobiFromDiagonal(diagonal: number[]): (r: number[]) => number[] {
+  const n = diagonal.length;
   const invDiag = new Array<number>(n);
   for (let i = 0; i < n; i++) {
-    const d = a[i][i];
+    const d = diagonal[i];
     if (d === 0) {
       throw new Error(
         `krylov: Jacobi preconditioner requires a nonzero diagonal (A[${i}][${i}] = 0)`
@@ -286,13 +299,44 @@ function relativeResidual(
   return relativeResidualNorm(norm2(subtract(b, matvec(x))), bNorm);
 }
 
+/** Preserve matrix-free operators and read sparse coefficients once, without a dense copy. */
+function matrixSolver<Options extends KrylovOptions>(
+  name: string,
+  solve: (a: ArrayOperator, b: number[], opts?: Options) => KrylovResult
+) {
+  const run = (input: LinearOperatorInput, rhs: ScientificVector, opts?: Options) => {
+    const b = vectorCoordinates(name, rhs);
+    if (typeof input === 'function' || Array.isArray(input)) return solve(input, b, opts);
+    const dims = collectionSize(input);
+    const n = b.length;
+    if (dims.length !== 2 || dims[0] !== dims[1])
+      throw notSquareError(name + ': coefficient matrix must be square');
+    if (dims[0] !== n)
+      throw new RangeError(name + ': coefficient matrix must match the right-hand side');
+    const sparse =
+      opts?.preconditioner === 'ilu' || opts?.preconditioner === 'ic'
+        ? undefined
+        : sparseOperator(name, input, n, opts?.preconditioner === 'jacobi');
+    if (sparse) {
+      const { multiply, diagonal } = sparse;
+      if (!diagonal) return solve(multiply, b, opts);
+      const preconditioner = jacobiFromDiagonal(diagonal);
+      return solve(multiply, b, { ...opts, preconditioner } as Options);
+    }
+    return solve(nativeMatrixRows(input) as number[][], b, opts);
+  };
+  return mathTyped(name, { 'any, any': run, 'any, any, Object | undefined': run }) as typeof run;
+}
+
 /**
  * Conjugate Gradient (CG) — for symmetric positive-definite `A`.
  *
  * @example
  * cg([[4, 1], [1, 3]], [1, 2]) // => { x: [1/11, 7/11], converged: true, ... }
  */
-export function cg(a: LinearOperatorInput, b: number[], opts?: KrylovOptions): KrylovResult {
+export const cg = /* @__PURE__ */ matrixSolver('cg', cgValue);
+
+function cgValue(a: ArrayOperator, b: number[], opts?: KrylovOptions): KrylovResult {
   const n = b.length;
   const matvec = toMatvec(a);
   const applyM = resolvePreconditioner(a, opts?.preconditioner);
@@ -354,7 +398,9 @@ export function cg(a: LinearOperatorInput, b: number[], opts?: KrylovOptions): K
  * @example
  * minres([[0, 1], [1, 0]], [1, 2]) // => { x: [2, 1], converged: true, ... }
  */
-export function minres(a: LinearOperatorInput, b: number[], opts?: KrylovOptions): KrylovResult {
+export const minres = /* @__PURE__ */ matrixSolver('minres', minresValue);
+
+function minresValue(a: ArrayOperator, b: number[], opts?: KrylovOptions): KrylovResult {
   const n = b.length;
   const matvec = toMatvec(a);
   const applyM = resolvePreconditioner(a, opts?.preconditioner);
@@ -436,7 +482,9 @@ export function minres(a: LinearOperatorInput, b: number[], opts?: KrylovOptions
  * @example
  * gmres([[3, 1], [0, 2]], [4, 2]) // => { x: [1, 1], converged: true, ... }
  */
-export function gmres(a: LinearOperatorInput, b: number[], opts?: GmresOptions): KrylovResult {
+export const gmres = /* @__PURE__ */ matrixSolver('gmres', gmresValue);
+
+function gmresValue(a: ArrayOperator, b: number[], opts?: GmresOptions): KrylovResult {
   const n = b.length;
   const matvec = toMatvec(a);
   const applyM = resolvePreconditioner(a, opts?.preconditioner);
@@ -535,7 +583,9 @@ export function gmres(a: LinearOperatorInput, b: number[], opts?: GmresOptions):
  * @example
  * bicgstab([[3, 1], [0, 2]], [4, 2]) // => { x: [1, 1], converged: true, ... }
  */
-export function bicgstab(a: LinearOperatorInput, b: number[], opts?: KrylovOptions): KrylovResult {
+export const bicgstab = /* @__PURE__ */ matrixSolver('bicgstab', bicgstabValue);
+
+function bicgstabValue(a: ArrayOperator, b: number[], opts?: KrylovOptions): KrylovResult {
   const n = b.length;
   const matvec = toMatvec(a);
   const applyM = resolvePreconditioner(a, opts?.preconditioner);
