@@ -50,3 +50,22 @@ The December 1 comparison used identical fixtures on both builds, including one-
 Both remaining differences are output shapes. For `quaternionFromRotationMatrix` and `waverec`, the Matrix result is a column and the Array result is a flat vector. The four numerical entries agreed in each fixture. The expression audit still found 72 unresolved names. The 23 unusable Array references provide no evidence of matrix support.
 
 The combined development build includes native changes from #1905, #1906, #1913, #1915–#1922, #1924–#1926 and the native filter-design branch. It passed 130 integration tests in 27 files and all 47 workspace typecheck tasks. Rebuild the target revision and run the inventory with `--include-typed` to repeat the comparison after the PRs merge.
+
+## Corrected reference calls
+
+A second pass checked each of the 23 unusable references against its native signature. For example, regression fits take the design matrix before the response vector, Fisher's exact test takes one two-by-two table, and a discrete Lyapunov example needs a stable transition matrix. The haversine function takes four scalar coordinates and drops out of the collection inventory. The other 22 now have usable Array references. The classifier compares Gaussian-process predictions and log marginal likelihood and compares logistic coefficients, intercept, probabilities and labels.
+
+The expanded inventory has 187 usable calls. Both runs used `--include-typed --timeout-ms=20000` under concurrent build load. Every call completed within that bound. The reference build used the source from #1914. The development build used the combined matrix changes described above with the expression adapter removed experimentally.
+
+| Result                                     | Reference build | Development build |
+| ------------------------------------------ | --------------: | ----------------: |
+| Direct call agreed after matrix conversion |              49 |               140 |
+| Direct call returned an equivalent Array   |              21 |                33 |
+| Direct call threw                          |             103 |                12 |
+| Direct result differed in shape or value   |              14 |                 2 |
+| Expression name missing                    |             159 |                89 |
+| Expression agreed after matrix conversion  |              22 |                92 |
+| Expression returned an equivalent Array    |               6 |                 4 |
+| Expression differed in shape or value      |               0 |                 2 |
+
+The twelve direct exceptions came from `bsplineFit`, `elasticNet`, `fisherExact`, `gaussianProcessRegression`, `gpRegression`, `halfspaceIntersection`, `interpn`, `lasso`, `logisticRegression`, `ols`, `remez` and `ridge`. The two shape differences are the column vectors already identified for quaternion conversion and wavelet reconstruction.

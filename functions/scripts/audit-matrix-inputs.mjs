@@ -28,6 +28,15 @@ function arrayForm(x) {
 function observed(name, value) {
   if (name === 'gaussianKDE')
     return { bandwidth: value.bandwidth, densities: value.evaluate([-1, 0, 1]) };
+  if (name === 'gpRegression' || name === 'gaussianProcessRegression')
+    return { likelihood: value.logMarginalLikelihood, prediction: value.predict([[0.5], [1.5]]) };
+  if (name === 'logisticRegression')
+    return {
+      coefficients: value.coefficients,
+      intercept: value.intercept,
+      probabilities: value.predictProba([[0.5], [1.5]]),
+      labels: value.predict([[0.5], [1.5]]),
+    };
   return arrayForm(value);
 }
 
@@ -72,7 +81,7 @@ async function startWorker() {
   return worker;
 }
 
-async function run(includeTyped) {
+async function run(includeTyped, timeoutMs) {
   let worker = await startWorker();
   try {
     console.log('function\tdirect\texpression');
@@ -94,7 +103,7 @@ async function run(includeTyped) {
         const timer = setTimeout(() => {
           worker.off('message', receive);
           resolve(null);
-        }, 5000);
+        }, timeoutMs);
         worker.on('message', receive);
         worker.postMessage({ name, args });
       });
@@ -110,7 +119,11 @@ async function run(includeTyped) {
 }
 
 if (isMainThread) {
-  await run(process.argv.includes('--include-typed'));
+  const option = process.argv.slice(2).find((arg) => arg.startsWith('--timeout-ms='));
+  const timeoutMs = option === undefined ? 5000 : Number(option.slice('--timeout-ms='.length));
+  if (!Number.isSafeInteger(timeoutMs) || timeoutMs < 1 || timeoutMs > 2 ** 31 - 1)
+    throw new RangeError('--timeout-ms must be an integer between 1 and 2147483647');
+  await run(process.argv.includes('--include-typed'), timeoutMs);
 } else {
   parentPort.on('message', async (task) => {
     try {
