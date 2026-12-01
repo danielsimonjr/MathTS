@@ -1,3 +1,4 @@
+import { Fraction } from '@danielsimonjr/mathts-core';
 import { partitionSelectInPlace } from '../matrix/partitionSelect.js';
 import { containsCollections } from '../utils/collection.js';
 import { factory } from '../utils/factory.js';
@@ -200,6 +201,7 @@ export const createMedian = /* #__PURE__ */ factory(
 
     // helper function to type check the middle value of the array
     const middle = typed({
+      bigint: (value: bigint) => value,
       'number | BigNumber | Fraction | Complex | Unit': function (value: unknown): unknown {
         return value;
       },
@@ -207,6 +209,10 @@ export const createMedian = /* #__PURE__ */ factory(
 
     // helper function to type check the two middle value of the array
     const middle2 = typed({
+      'bigint, bigint': (left: bigint, right: bigint) => {
+        const sum = left + right;
+        return sum % 2n === 0n ? sum / 2n : new Fraction(sum, 2n);
+      },
       'number | BigNumber | Fraction | Complex | Unit, number | BigNumber | Fraction | Complex | Unit':
         function (left: unknown, right: unknown): unknown {
           return divide(add(left, right), 2);

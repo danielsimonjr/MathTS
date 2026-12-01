@@ -12,10 +12,10 @@
     "not-run": 10,
     "ok": 1787,
     "ok->both-throw": 123,
-    "ok->kind-differs": 122,
+    "ok->kind-differs": 118,
     "ok->mathjs-throws-native-returns": 283,
     "ok->value-differs": 34,
-    "same-as-default": 3066,
+    "same-as-default": 3070,
     "value-differs": 16,
     "value-differs->both-throw": 6,
     "value-differs->mathjs-throws-native-returns": 4
@@ -4084,26 +4084,6 @@
       }
     },
     {
-      "key": "eval|bigint|mad#0: mad(10, 20, 30)",
-      "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "Order statistics should preserve bigint selections and exact rational interpolation. (#1875)",
-      "sample": {
-        "mathjs": "{\"k\":\"bigint\",\"v\":\"10\"}",
-        "native": "{\"k\":\"Fraction\",\"v\":10}"
-      }
-    },
-    {
-      "key": "eval|bigint|mad#1: mad([1, 2, 3])",
-      "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "Order statistics should preserve bigint selections and exact rational interpolation. (#1875)",
-      "sample": {
-        "mathjs": "{\"k\":\"bigint\",\"v\":\"1\"}",
-        "native": "{\"k\":\"Fraction\",\"v\":1}"
-      }
-    },
-    {
       "key": "eval|bigint|mapSlices#2: mapSlices(A, 2, prod)",
       "cls": "ok->both-throw",
       "sample": {
@@ -4149,26 +4129,6 @@
       "sample": {
         "mathjs": "IndexError: Index out of range (3 > 2)",
         "native": "IndexError: Index out of range (3 > 2)"
-      }
-    },
-    {
-      "key": "eval|bigint|median#0: median(5, 2, 7)",
-      "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "Order statistics should preserve bigint selections and exact rational interpolation. (#1875)",
-      "sample": {
-        "mathjs": "{\"k\":\"bigint\",\"v\":\"5\"}",
-        "native": "{\"k\":\"Fraction\",\"v\":5}"
-      }
-    },
-    {
-      "key": "eval|bigint|median#1: median([3, -1, 5, 7])",
-      "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "Order statistics should preserve bigint selections and exact rational interpolation. (#1875)",
-      "sample": {
-        "mathjs": "{\"k\":\"bigint\",\"v\":\"4\"}",
-        "native": "{\"k\":\"Fraction\",\"v\":4}"
       }
     },
     {

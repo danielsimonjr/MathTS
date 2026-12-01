@@ -1,3 +1,4 @@
+import { isFraction } from '@danielsimonjr/mathts-core';
 import { factory } from '../utils/factory.js';
 import { improveErrorMessage } from './utils/improveErrorMessage.js';
 import type { TypedFunction } from '../core/function/typed.js';
@@ -82,11 +83,16 @@ export const createMad = /* #__PURE__ */ factory(
 
       try {
         const med = median(flat);
-        return median(
+        const result = median(
           map(flat, function (value: unknown): unknown {
             return abs(subtract(value, med));
           })
         );
+        return isFraction(result) &&
+          result.denominator === 1n &&
+          flat.every((v) => typeof v === 'bigint')
+          ? result.numerator
+          : result;
       } catch (err) {
         if (err instanceof TypeError && err.message.includes('median')) {
           throw new TypeError(err.message.replace('median', 'mad'), { cause: err });
