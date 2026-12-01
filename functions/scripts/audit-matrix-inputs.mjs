@@ -30,13 +30,30 @@ function numericTable(x) {
   );
 }
 
-function usable(args, includeOptions, tableStorage) {
+// The reference for a typed sample fixture is the equivalent ordinary Array call.
+function arrayFixture(args) {
+  return args.map((value) => (value instanceof Float64Array ? Array.from(value) : value));
+}
+
+function spectrum(value) {
   return (
-    args.some(tableStorage ? numericTable : numericArray) &&
+    value !== null && typeof value === 'object' && numericArray(value.re) && numericArray(value.im)
+  );
+}
+
+function usable(fixture, includeOptions, tableStorage) {
+  const args = arrayFixture(fixture);
+  return (
+    args.some((value) => {
+      const eligible = tableStorage ? numericTable : numericArray;
+      return eligible(value) || (spectrum(value) && eligible(value.re) && eligible(value.im));
+    }) &&
     args.every(
       (x) =>
         numericArray(x) ||
+        spectrum(x) ||
         Number.isFinite(x) ||
+        typeof x === 'function' ||
         typeof x === 'boolean' ||
         typeof x === 'string' ||
         (includeOptions && scalarOptions(x))
@@ -97,30 +114,40 @@ async function classify(name, expected, invoke, storage) {
         return 'column vector';
       return 'different value';
     }
-    if (Array.isArray(expected) && Array.isArray(value)) return 'array';
+    if (Array.isArray(expected) && Array.isArray(value)) {
+      // Inverse transforms turn a spectrum record into a time-domain signal.
+      if (name === 'irfft' || name === 'istft') return 'signal';
+      return 'array';
+    }
     return 'match';
   } catch (error) {
     return String(error?.message).includes('Undefined function') ? 'missing name' : 'throws';
   }
 }
 
-async function check({ name, args, tableStorage }) {
-  const expected = await math[name](...structuredClone(args));
+async function check({ name, fixtureIndex, tableStorage }) {
+  const args = arrayFixture(CALLS[name][fixtureIndex]);
+  // Each worker loads its own fixtures. Clone mutable arguments for each call and
+  // retain callable arguments, which cannot cross a worker's structured-clone boundary.
+  const freshArgs = () =>
+    args.map((arg) => (typeof arg === 'function' ? arg : structuredClone(arg)));
+  const expected = await math[name](...freshArgs());
   if (
     expected == null ||
     typeof expected === 'function' ||
     (typeof expected === 'number' && !Number.isFinite(expected))
   )
     return ['invalid reference'];
-  const boxed = () =>
-    structuredClone(args).map((x) => {
-      if (tableStorage && numericTable(x)) {
-        if (tableStorage === 'boxed-sparse') return math.sparse(x);
-        const dense = DenseMatrix.fromArray(x);
-        return tableStorage === 'native-dense' ? dense : SparseMatrix.fromDense(dense);
-      }
-      return numericArray(x) ? math.matrix(x) : x;
-    });
+  function box(x) {
+    if (spectrum(x)) return { ...x, re: box(x.re), im: box(x.im) };
+    if (tableStorage && numericTable(x)) {
+      if (tableStorage === 'boxed-sparse') return math.sparse(x);
+      const dense = DenseMatrix.fromArray(x);
+      return tableStorage === 'native-dense' ? dense : SparseMatrix.fromDense(dense);
+    }
+    return numericArray(x) ? math.matrix(x) : x;
+  }
+  const boxed = () => freshArgs().map(box);
   const directArgs = boxed();
   // Mixed storage can follow the role of an operand. With homogeneous tables a
   // matrix-valued result can be checked against the operand representation directly.
@@ -158,6 +185,7 @@ const listResults = new Set([
   'louvainCommunities',
   'maxClique',
   'mode',
+  'sturmSequence',
   'tukeyHSD',
   'wavedec',
   'wishartSample',
@@ -168,7 +196,10 @@ function matchesContract(name, result) {
     result?.length === 2 &&
     result.every(
       (kind) =>
-        kind === 'match' || kind === 'column vector' || (kind === 'array' && listResults.has(name))
+        kind === 'match' ||
+        kind === 'column vector' ||
+        kind === 'signal' ||
+        (kind === 'array' && listResults.has(name))
     )
   );
 }
@@ -181,31 +212,33 @@ async function run(includeTyped, includeOptions, timeoutMs, verify, tableStorage
     for (const [name, fn] of Object.entries(math).sort(([a], [b]) => a.localeCompare(b))) {
       if (typeof fn !== 'function' || (!includeTyped && fn.signatures) || /^[A-Z]/.test(name))
         continue;
-      const args = CALLS[name]?.find((args) => usable(args, includeOptions, tableStorage));
-      if (!args) continue;
-      const result = await new Promise((resolve) => {
-        const receive = (value) => {
-          if (value === 'direct' || value === 'expression') {
-            timer.refresh();
-            return;
-          }
-          clearTimeout(timer);
-          worker.off('message', receive);
-          resolve(value);
-        };
-        const timer = setTimeout(() => {
-          worker.off('message', receive);
-          resolve(null);
-        }, timeoutMs);
-        worker.on('message', receive);
-        worker.postMessage({ name, args, tableStorage });
-      });
-      console.log([name, ...(result ?? ['timeout'])].join('\t'));
-      if (verify && !matchesContract(name, result)) process.exitCode = 1;
-      verified.add(name);
-      if (result === null) {
-        await worker.terminate();
-        worker = await startWorker();
+      for (const [fixtureIndex, args] of (CALLS[name] ?? []).entries()) {
+        if (!usable(args, includeOptions, tableStorage)) continue;
+        const result = await new Promise((resolve) => {
+          const receive = (value) => {
+            if (value === 'direct' || value === 'expression') {
+              timer.refresh();
+              return;
+            }
+            clearTimeout(timer);
+            worker.off('message', receive);
+            resolve(value);
+          };
+          const timer = setTimeout(() => {
+            worker.off('message', receive);
+            resolve(null);
+          }, timeoutMs);
+          worker.on('message', receive);
+          worker.postMessage({ name, fixtureIndex, tableStorage });
+        });
+        const label = fixtureIndex === 0 ? name : name + '[' + fixtureIndex + ']';
+        console.log([label, ...(result ?? ['timeout'])].join('\t'));
+        if (verify && !matchesContract(name, result)) process.exitCode = 1;
+        verified.add(name);
+        if (result === null) {
+          await worker.terminate();
+          worker = await startWorker();
+        }
       }
     }
     if (verify) {
