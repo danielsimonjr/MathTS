@@ -1,0 +1,1 @@
+- Read matrix samples in native peak detection, spectral estimation, short-time Fourier analysis and decimation, preserving vector result storage. (#1873) Discrete and continuous wavelet transforms preserve matrix coefficients, including per-level orientation in multilevel reconstruction.

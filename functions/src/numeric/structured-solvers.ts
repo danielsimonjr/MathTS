@@ -1,3 +1,10 @@
+import { mathTyped } from '@danielsimonjr/mathts-core';
+import {
+  vectorCoordinates,
+  type ScientificVector,
+  type VectorMatrix,
+} from '../typed/number-matrix.js';
+import { matrixVector, vectorResult, type OutputMatrix } from '../typed/vector-transform.js';
 import { NumericError } from '@danielsimonjr/mathts-core/internal';
 import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 import { notSquareError } from '@danielsimonjr/mathts-core/internal';
@@ -21,6 +28,12 @@ import { notSquareError } from '@danielsimonjr/mathts-core/internal';
  * @packageDocumentation
  */
 
+/** A matrix right-hand side sets the solution orientation; otherwise use the first matrix operand. */
+function solutionVector(solution: number[], right: ScientificVector, ...coefficients: unknown[]) {
+  const target = matrixVector(right) ? right : coefficients.find(matrixVector);
+  return target ? vectorResult(target, solution) : solution;
+}
+
 /**
  * Thomas algorithm — O(n) solve of a tridiagonal system `Ax = d`.
  *
@@ -32,7 +45,51 @@ import { notSquareError } from '@danielsimonjr/mathts-core/internal';
  * @example
  * thomasSolve([-1, -1], [2, 2, 2], [-1, -1], [1, 0, 1]) // => [1, 1, 1]
  */
-export function thomasSolve(sub: number[], diag: number[], sup: number[], d: number[]): number[] {
+export const thomasSolve = /* @__PURE__ */ mathTyped('thomasSolve', {
+  'any, any, any, any': thomasSolveValue,
+}) as typeof thomasSolveArray &
+  ((
+    sub: VectorMatrix,
+    diag: ScientificVector,
+    sup: ScientificVector,
+    d: ScientificVector
+  ) => OutputMatrix) &
+  ((
+    sub: ScientificVector,
+    diag: VectorMatrix,
+    sup: ScientificVector,
+    d: ScientificVector
+  ) => OutputMatrix) &
+  ((
+    sub: ScientificVector,
+    diag: ScientificVector,
+    sup: VectorMatrix,
+    d: ScientificVector
+  ) => OutputMatrix) &
+  ((
+    sub: ScientificVector,
+    diag: ScientificVector,
+    sup: ScientificVector,
+    d: VectorMatrix
+  ) => OutputMatrix) &
+  typeof thomasSolveValue;
+
+function thomasSolveValue(
+  sub: ScientificVector,
+  diag: ScientificVector,
+  sup: ScientificVector,
+  d: ScientificVector
+) {
+  const solution = thomasSolveArray(
+    vectorCoordinates('thomasSolve', sub),
+    vectorCoordinates('thomasSolve', diag),
+    vectorCoordinates('thomasSolve', sup),
+    vectorCoordinates('thomasSolve', d)
+  );
+  return solutionVector(solution, d, sub, diag, sup);
+}
+
+function thomasSolveArray(sub: number[], diag: number[], sup: number[], d: number[]): number[] {
   const n = diag.length;
   if (n === 0) return [];
   if (sub.length !== n - 1 || sup.length !== n - 1 || d.length !== n) {
@@ -76,7 +133,23 @@ export function thomasSolve(sub: number[], diag: number[], sup: number[], d: num
  * @example
  * solveBanded(1, 1, [[2, -1, 0], [-1, 2, -1], [0, -1, 2]], [1, 0, 1]) // => [1, 1, 1]
  */
-export function solveBanded(
+export const solveBanded = /* @__PURE__ */ mathTyped('solveBanded', {
+  'number, number, any, any': solveBandedValue,
+}) as ((l: number, u: number, a: number[][], b: number[]) => number[]) &
+  ((l: number, u: number, a: NativeMatrixInput<number[][]>, b: VectorMatrix) => OutputMatrix) &
+  ((l: number, u: number, a: VectorMatrix, b: number[]) => OutputMatrix) &
+  typeof solveBandedValue;
+
+function solveBandedValue(
+  l: number,
+  u: number,
+  a: NativeMatrixInput<number[][]>,
+  b: ScientificVector
+) {
+  return solutionVector(solveBandedArray(l, u, a, vectorCoordinates('solveBanded', b)), b, a);
+}
+
+function solveBandedArray(
   l: number,
   u: number,
   AInput: NativeMatrixInput<number[][]>,
@@ -139,7 +212,24 @@ export function solveBanded(
  * @example
  * toeplitzSolve([2, 1], [2, 1], [1, 2]) // => [0, 1]
  */
-export function toeplitzSolve(c: number[], r: number[], b: number[]): number[] {
+export const toeplitzSolve = /* @__PURE__ */ mathTyped('toeplitzSolve', {
+  'any, any, any': toeplitzSolveValue,
+}) as typeof toeplitzSolveArray &
+  ((c: VectorMatrix, r: ScientificVector, b: ScientificVector) => OutputMatrix) &
+  ((c: ScientificVector, r: VectorMatrix, b: ScientificVector) => OutputMatrix) &
+  ((c: ScientificVector, r: ScientificVector, b: VectorMatrix) => OutputMatrix) &
+  typeof toeplitzSolveValue;
+
+function toeplitzSolveValue(c: ScientificVector, r: ScientificVector, b: ScientificVector) {
+  const solution = toeplitzSolveArray(
+    vectorCoordinates('toeplitzSolve', c),
+    vectorCoordinates('toeplitzSolve', r),
+    vectorCoordinates('toeplitzSolve', b)
+  );
+  return solutionVector(solution, b, c, r);
+}
+
+function toeplitzSolveArray(c: number[], r: number[], b: number[]): number[] {
   const n = b.length;
   if (c.length !== n || r.length !== n) {
     throw new Error(
