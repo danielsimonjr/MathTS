@@ -16,7 +16,7 @@
     "tensor/package.json": 2304,
     "autograd/dist/index.js": 75776,
     "autograd/package.json": 2304,
-    "functions/dist/index.js": 2490368,
+    "functions/dist/index.js": 2555904,
     "functions/dist/subpath-evaluate.js": 1835008,
     "functions/package.json": 3840,
     "functions/dist/wasm/mathts-as.wasm": 73728,
