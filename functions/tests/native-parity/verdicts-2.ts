@@ -212,13 +212,7 @@ export const EXAMPLE_PATTERNS: ReadonlyArray<VerdictPattern> = [
       'diag(1:3) under BigNumber: native fills the off-diagonal with number 0 next to BigNumber entries (a mixed-type matrix); mathjs uses BigNumber zeros'
     ),
   ],
-  [
-    /^eval\|bigint\|format#3/,
-    v(
-      'gap',
-      'format(x, precision) with a bigint precision (what 3 is under number: "bigint") is refused'
-    ),
-  ],
+
   [
     /^eval\|bigint\|hypot#3/,
     v('gap', 'hypot of a bigint collection is refused ("expects number or BigNumber values")'),
@@ -351,10 +345,7 @@ export const OPTION_VERDICTS: Readonly<Record<string, Verdict>> = {
   'compareText|array': COMPARE_TEXT,
   'equalText|array': COMPARE_TEXT,
   'eigs|complex': v('equivalent', 'the same eigenvalues +-i in another order'),
-  'format|bn(1234.5678),3': v(
-    'native-wrong',
-    'notation "auto" with precision 3 uses fixed notation for exponents in [lowerExp, upperExp) = [-3, 5) (mathjs documented rule, and native for numbers): 1230; native prints 1.23e+3 for a BigNumber'
-  ),
+
   'isNumeric|every kind': v('equivalent', 'isNumeric(chain) is false natively; mathjs throws'),
   'pickRandom|matrix': v(
     'needs-review',
@@ -376,15 +367,7 @@ export const OPTION_VERDICTS: Readonly<Record<string, Verdict>> = {
   'decomposition|slu toString': v('gap', 'as lup'),
 };
 
-export const OPTION_PATTERNS: ReadonlyArray<VerdictPattern> = [
-  [
-    /^format\|cx\(/,
-    v(
-      'gap',
-      'format(Complex, options) ignores precision and notation (exponential, engineering, bin/oct/hex): native prints the full digits'
-    ),
-  ],
-];
+export const OPTION_PATTERNS: ReadonlyArray<VerdictPattern> = [];
 
 export const SYNTAX_VERDICTS: Readonly<Record<string, Verdict>> = {
   'doc|numbers#7: "1e309"': v(
