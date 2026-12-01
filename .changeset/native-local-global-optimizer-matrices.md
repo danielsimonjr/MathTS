@@ -2,4 +2,4 @@
 '@danielsimonjr/mathts-functions': patch
 ---
 
-Accept matrix bounds in globalMinimize and preserve coordinate order for matrix starting points in minimize and maximize through both direct calls and expressions.
+Preserve matrix storage for optimization results. minimize and maximize retain the orientation of the starting vector, and globalMinimize returns a column of coordinates for a matrix of bounds.
