@@ -258,13 +258,6 @@ export const EXAMPLE_PATTERNS: ReadonlyArray<VerdictPattern> = [
     /^ok->kind-differs$/,
   ],
   [
-    /^eval\|BigNumber\|diag#/,
-    v(
-      'needs-review',
-      'diag(1:3) under BigNumber: native fills the off-diagonal with number 0 next to BigNumber entries (a mixed-type matrix); mathjs uses BigNumber zeros'
-    ),
-  ],
-  [
     /^eval\|bigint\|format#3/,
     v(
       'gap',
