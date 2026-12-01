@@ -12,16 +12,15 @@
     "needs-unsafe": 119,
     "not-run": 10,
     "ok": 1787,
-    "ok->both-throw": 132,
+    "ok->both-throw": 126,
     "ok->kind-differs": 120,
-    "ok->mathjs-throws-native-returns": 274,
-    "ok->native-missing": 6,
+    "ok->mathjs-throws-native-returns": 280,
+    "ok->native-missing": 4,
     "ok->value-differs": 33,
-    "same-as-default": 3058,
+    "same-as-default": 3060,
     "value-differs": 16,
-    "value-differs->both-throw": 8,
-    "value-differs->mathjs-throws-native-returns": 2,
-    "value-differs->native-missing": 4
+    "value-differs->both-throw": 6,
+    "value-differs->mathjs-throws-native-returns": 4
   },
   "entries": [
     {
@@ -305,31 +304,31 @@
     {
       "key": "eval|BigNumber|random#1: random(10, 20)",
       "cls": "ok->mathjs-throws-native-returns",
-      "verdict": "gap",
-      "note": "size / dimension arguments given as BigNumber, Fraction or bigint (what a literal is under the config) are refused: reshape([...], [2, 3]) \"Invalid size for dimension\", random([2, 3]) under bigint",
+      "verdict": "by-design",
+      "note": "The native random functions accept exact-valued arguments for these draws.",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function random (expected: number or Array or Matrix or bigint or string or boolean, actual: Bi...",
-        "native": "{\"k\":\"number\",\"v\":17.47773482}"
+        "native": "{\"k\":\"number\",\"v\":19.76703751}"
       }
     },
     {
       "key": "eval|BigNumber|randomInt#0: randomInt(10, 20)",
       "cls": "ok->mathjs-throws-native-returns",
-      "verdict": "gap",
-      "note": "size / dimension arguments given as BigNumber, Fraction or bigint (what a literal is under the config) are refused: reshape([...], [2, 3]) \"Invalid size for dimension\", random([2, 3]) under bigint",
+      "verdict": "by-design",
+      "note": "The native random functions accept exact-valued arguments for these draws.",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function randomInt (expected: number or bigint or Array or Matrix or string or boolean, actual:...",
-        "native": "{\"k\":\"number\",\"v\":10}"
+        "native": "{\"k\":\"number\",\"v\":19}"
       }
     },
     {
       "key": "eval|BigNumber|randomInt#1: randomInt([2, 3], 10)",
       "cls": "ok->mathjs-throws-native-returns",
-      "verdict": "gap",
-      "note": "size / dimension arguments given as BigNumber, Fraction or bigint (what a literal is under the config) are refused: reshape([...], [2, 3]) \"Invalid size for dimension\", random([2, 3]) under bigint",
+      "verdict": "by-design",
+      "note": "The native random functions accept exact-valued arguments for these draws.",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function randomInt (expected: number or bigint or string or boolean, actual: BigNumber, index: 1)",
-        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":8},{\"k\":\"number\",\"v\":9},{\"k\":\"number\",\"v\":9}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":5},{\"k\":\"numbe..."
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":4},{\"k\":\"number\",\"v\":4},{\"k\":\"number\",\"v\":3}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":5},{\"k\":\"numbe..."
       }
     },
     {
@@ -344,12 +343,12 @@
     },
     {
       "key": "eval|BigNumber|reshape#3: reshape([1, 2, 3, 4], [-1, 2])",
-      "cls": "ok->both-throw",
-      "verdict": "gap",
-      "note": "size / dimension arguments given as BigNumber, Fraction or bigint (what a literal is under the config) are refused: reshape([...], [2, 3]) \"Invalid size for dimension\", random([2, 3]) under bigint",
+      "cls": "ok->mathjs-throws-native-returns",
+      "verdict": "by-design",
+      "note": "An exact integer dimension, including the reshape wildcard, is accepted natively.",
       "sample": {
         "mathjs": "DimensionError: Dimension mismatch (-2 != 4)",
-        "native": "DimensionError: Dimension mismatch (-2 != 4)"
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":1},{\"k\":\"BigNumber\",\"v\":2}]},{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":3},{\"k\":\"BigNumber\",\"v\":4}..."
       }
     },
     {
@@ -382,26 +381,6 @@
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function row (expected: number or bigint or string or boolean, actual: BigNumber, index: 1)",
         "native": "IndexError: Index out of range (3 > 2)"
-      }
-    },
-    {
-      "key": "eval|BigNumber|schur#0: schur([[1, 0], [-4, 3]])",
-      "cls": "value-differs->native-missing",
-      "verdict": "gap",
-      "note": "matrix algorithms that accept only number elements: pow(matrix, n), schur, lyap, sylvester with BigNumber or bigint entries (\"DenseMatrix nested array must contain numbers\", \"schur: only real (number) matrices\")",
-      "sample": {
-        "mathjs": "{\"k\":\"Object\",\"v\":[[\"T\",{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":3.000033871},{\"k\":\"BigNumber\",\"v\":3.999983064}]},{\"k\":\"Array\",\"v\":[{\"k...",
-        "native": "TypeError: schur: only real (number) matrices are supported"
-      }
-    },
-    {
-      "key": "eval|BigNumber|schur#2: schur(A)",
-      "cls": "value-differs->native-missing",
-      "verdict": "gap",
-      "note": "matrix algorithms that accept only number elements: pow(matrix, n), schur, lyap, sylvester with BigNumber or bigint entries (\"DenseMatrix nested array must contain numbers\", \"schur: only real (number) matrices\")",
-      "sample": {
-        "mathjs": "{\"k\":\"Object\",\"v\":[[\"T\",{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":3.000033871},{\"k\":\"BigNumber\",\"v\":3.999983064}]},{\"k\":\"Array\",\"v\":[{\"k...",
-        "native": "TypeError: schur: only real (number) matrices are supported"
       }
     },
     {
@@ -2359,31 +2338,31 @@
     {
       "key": "eval|Fraction|random#1: random(10, 20)",
       "cls": "ok->mathjs-throws-native-returns",
-      "verdict": "gap",
-      "note": "size / dimension arguments given as BigNumber, Fraction or bigint (what a literal is under the config) are refused: reshape([...], [2, 3]) \"Invalid size for dimension\", random([2, 3]) under bigint",
+      "verdict": "by-design",
+      "note": "The native random functions accept exact-valued arguments for these draws.",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function random (expected: number or Array or Matrix or bigint or string or boolean, actual: Fr...",
-        "native": "{\"k\":\"number\",\"v\":10.10803075}"
+        "native": "{\"k\":\"number\",\"v\":19.25802015}"
       }
     },
     {
       "key": "eval|Fraction|randomInt#0: randomInt(10, 20)",
       "cls": "ok->mathjs-throws-native-returns",
-      "verdict": "gap",
-      "note": "size / dimension arguments given as BigNumber, Fraction or bigint (what a literal is under the config) are refused: reshape([...], [2, 3]) \"Invalid size for dimension\", random([2, 3]) under bigint",
+      "verdict": "by-design",
+      "note": "The native random functions accept exact-valued arguments for these draws.",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function randomInt (expected: number or bigint or Array or Matrix or string or boolean, actual:...",
-        "native": "{\"k\":\"number\",\"v\":19}"
+        "native": "{\"k\":\"number\",\"v\":15}"
       }
     },
     {
       "key": "eval|Fraction|randomInt#1: randomInt([2, 3], 10)",
       "cls": "ok->mathjs-throws-native-returns",
-      "verdict": "gap",
-      "note": "size / dimension arguments given as BigNumber, Fraction or bigint (what a literal is under the config) are refused: reshape([...], [2, 3]) \"Invalid size for dimension\", random([2, 3]) under bigint",
+      "verdict": "by-design",
+      "note": "The native random functions accept exact-valued arguments for these draws.",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function randomInt (expected: number or bigint or string or boolean, actual: Fraction, index: 1)",
-        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":5},{\"k\":\"number\",\"v\":3}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":7},{\"k\":\"numbe..."
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":3}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":6},{\"k\":\"numbe..."
       }
     },
     {
@@ -2398,12 +2377,12 @@
     },
     {
       "key": "eval|Fraction|reshape#3: reshape([1, 2, 3, 4], [-1, 2])",
-      "cls": "ok->both-throw",
-      "verdict": "gap",
-      "note": "size / dimension arguments given as BigNumber, Fraction or bigint (what a literal is under the config) are refused: reshape([...], [2, 3]) \"Invalid size for dimension\", random([2, 3]) under bigint",
+      "cls": "ok->mathjs-throws-native-returns",
+      "verdict": "by-design",
+      "note": "An exact integer dimension, including the reshape wildcard, is accepted natively.",
       "sample": {
         "mathjs": "DimensionError: Dimension mismatch (-2 != 4)",
-        "native": "DimensionError: Dimension mismatch (-2 != 4)"
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Fraction\",\"v\":1},{\"k\":\"Fraction\",\"v\":2}]},{\"k\":\"Array\",\"v\":[{\"k\":\"Fraction\",\"v\":3},{\"k\":\"Fraction\",\"v\":4}]}]}"
       }
     },
     {
@@ -2614,22 +2593,22 @@
     },
     {
       "key": "eval|Fraction|schur#0: schur([[1, 0], [-4, 3]])",
-      "cls": "value-differs->both-throw",
-      "verdict": "gap",
-      "note": "matrix algorithms that accept only number elements: pow(matrix, n), schur, lyap, sylvester with BigNumber or bigint entries (\"DenseMatrix nested array must contain numbers\", \"schur: only real (number) matrices\")",
+      "cls": "value-differs->mathjs-throws-native-returns",
+      "verdict": "native-better",
+      "note": "Native decimal Schur factors reconstruct the rational input and preserve orthogonality (#1875).",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "TypeError: schur: only real (number) matrices are supported"
+        "native": "{\"k\":\"Object\",\"v\":[[\"T\",{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":3},{\"k\":\"BigNumber\",\"v\":-4}]},{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":0..."
       }
     },
     {
       "key": "eval|Fraction|schur#2: schur(A)",
-      "cls": "value-differs->both-throw",
-      "verdict": "gap",
-      "note": "matrix algorithms that accept only number elements: pow(matrix, n), schur, lyap, sylvester with BigNumber or bigint entries (\"DenseMatrix nested array must contain numbers\", \"schur: only real (number) matrices\")",
+      "cls": "value-differs->mathjs-throws-native-returns",
+      "verdict": "native-better",
+      "note": "Native decimal Schur factors reconstruct the rational input and preserve orthogonality (#1875).",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "TypeError: schur: only real (number) matrices are supported"
+        "native": "{\"k\":\"Object\",\"v\":[[\"T\",{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":3},{\"k\":\"BigNumber\",\"v\":-4}]},{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":0..."
       }
     },
     {
@@ -4485,33 +4464,13 @@
       }
     },
     {
-      "key": "eval|bigint|random#2: random([2, 3])",
-      "cls": "ok->native-missing",
-      "verdict": "gap",
-      "note": "size / dimension arguments given as BigNumber, Fraction or bigint (what a literal is under the config) are refused: reshape([...], [2, 3]) \"Invalid size for dimension\", random([2, 3]) under bigint",
-      "sample": {
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0.7046661542},{\"k\":\"number\",\"v\":0.897909205},{\"k\":\"number\",\"v\":0.05526643759}]},{\"k\":\"Array\",\"v\":...",
-        "native": "TypeError: Cannot mix BigInt and other types, use explicit conversions"
-      }
-    },
-    {
       "key": "eval|bigint|randomInt#0: randomInt(10, 20)",
       "cls": "ok->kind-differs",
       "verdict": "gap",
-      "note": "size / dimension arguments given as BigNumber, Fraction or bigint (what a literal is under the config) are refused: reshape([...], [2, 3]) \"Invalid size for dimension\", random([2, 3]) under bigint",
+      "note": "randomInt returns a number for bigint bounds; the result should preserve bigint.",
       "sample": {
-        "mathjs": "{\"k\":\"bigint\",\"v\":\"19\"}",
-        "native": "{\"k\":\"number\",\"v\":18}"
-      }
-    },
-    {
-      "key": "eval|bigint|randomInt#1: randomInt([2, 3], 10)",
-      "cls": "ok->native-missing",
-      "verdict": "gap",
-      "note": "size / dimension arguments given as BigNumber, Fraction or bigint (what a literal is under the config) are refused: reshape([...], [2, 3]) \"Invalid size for dimension\", random([2, 3]) under bigint",
-      "sample": {
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":7},{\"k\":\"number\",\"v\":4},{\"k\":\"number\",\"v\":1}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":3},{\"k\":\"numbe...",
-        "native": "TypeError: Cannot mix BigInt and other types, use explicit conversions"
+        "mathjs": "{\"k\":\"bigint\",\"v\":\"13\"}",
+        "native": "{\"k\":\"number\",\"v\":15}"
       }
     },
     {
@@ -4550,42 +4509,42 @@
     },
     {
       "key": "eval|bigint|reshape#0: reshape([1, 2, 3, 4, 5, 6], [2, 3])",
-      "cls": "ok->both-throw",
-      "verdict": "gap",
-      "note": "size / dimension arguments given as BigNumber, Fraction or bigint (what a literal is under the config) are refused: reshape([...], [2, 3]) \"Invalid size for dimension\", random([2, 3]) under bigint",
+      "cls": "ok->mathjs-throws-native-returns",
+      "verdict": "by-design",
+      "note": "An exact integer dimension, including the reshape wildcard, is accepted natively.",
       "sample": {
         "mathjs": "TypeError: Cannot mix BigInt and other types, use explicit conversions",
-        "native": "TypeError: Cannot mix BigInt and other types, use explicit conversions"
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"bigint\",\"v\":\"1\"},{\"k\":\"bigint\",\"v\":\"2\"},{\"k\":\"bigint\",\"v\":\"3\"}]},{\"k\":\"Array\",\"v\":[{\"k\":\"bigint\",\"v\":\"4\"},{\"k..."
       }
     },
     {
       "key": "eval|bigint|reshape#1: reshape([[1, 2], [3, 4]], [1, 4])",
-      "cls": "ok->both-throw",
-      "verdict": "gap",
-      "note": "size / dimension arguments given as BigNumber, Fraction or bigint (what a literal is under the config) are refused: reshape([...], [2, 3]) \"Invalid size for dimension\", random([2, 3]) under bigint",
+      "cls": "ok->mathjs-throws-native-returns",
+      "verdict": "by-design",
+      "note": "An exact integer dimension, including the reshape wildcard, is accepted natively.",
       "sample": {
         "mathjs": "TypeError: Cannot mix BigInt and other types, use explicit conversions",
-        "native": "TypeError: Cannot mix BigInt and other types, use explicit conversions"
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"bigint\",\"v\":\"1\"},{\"k\":\"bigint\",\"v\":\"2\"},{\"k\":\"bigint\",\"v\":\"3\"},{\"k\":\"bigint\",\"v\":\"4\"}]}]}"
       }
     },
     {
       "key": "eval|bigint|reshape#2: reshape([[1, 2], [3, 4]], [4])",
-      "cls": "ok->both-throw",
-      "verdict": "gap",
-      "note": "size / dimension arguments given as BigNumber, Fraction or bigint (what a literal is under the config) are refused: reshape([...], [2, 3]) \"Invalid size for dimension\", random([2, 3]) under bigint",
+      "cls": "ok->mathjs-throws-native-returns",
+      "verdict": "by-design",
+      "note": "An exact integer dimension, including the reshape wildcard, is accepted natively.",
       "sample": {
         "mathjs": "TypeError: Cannot mix BigInt and other types, use explicit conversions",
-        "native": "TypeError: Cannot mix BigInt and other types, use explicit conversions"
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"bigint\",\"v\":\"1\"},{\"k\":\"bigint\",\"v\":\"2\"},{\"k\":\"bigint\",\"v\":\"3\"},{\"k\":\"bigint\",\"v\":\"4\"}]}"
       }
     },
     {
       "key": "eval|bigint|reshape#3: reshape([1, 2, 3, 4], [-1, 2])",
-      "cls": "ok->both-throw",
-      "verdict": "gap",
-      "note": "size / dimension arguments given as BigNumber, Fraction or bigint (what a literal is under the config) are refused: reshape([...], [2, 3]) \"Invalid size for dimension\", random([2, 3]) under bigint",
+      "cls": "ok->mathjs-throws-native-returns",
+      "verdict": "by-design",
+      "note": "An exact integer dimension, including the reshape wildcard, is accepted natively.",
       "sample": {
         "mathjs": "TypeError: Cannot mix BigInt and other types, use explicit conversions",
-        "native": "TypeError: Cannot mix BigInt and other types, use explicit conversions"
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"bigint\",\"v\":\"1\"},{\"k\":\"bigint\",\"v\":\"2\"}]},{\"k\":\"Array\",\"v\":[{\"k\":\"bigint\",\"v\":\"3\"},{\"k\":\"bigint\",\"v\":\"4\"}]}]}"
       }
     },
     {
@@ -4726,26 +4685,6 @@
       "sample": {
         "mathjs": "IndexError: Index out of range (3 > 2)",
         "native": "IndexError: Index out of range (3 > 2)"
-      }
-    },
-    {
-      "key": "eval|bigint|schur#0: schur([[1, 0], [-4, 3]])",
-      "cls": "value-differs->native-missing",
-      "verdict": "gap",
-      "note": "matrix algorithms that accept only number elements: pow(matrix, n), schur, lyap, sylvester with BigNumber or bigint entries (\"DenseMatrix nested array must contain numbers\", \"schur: only real (number) matrices\")",
-      "sample": {
-        "mathjs": "{\"k\":\"Object\",\"v\":[[\"T\",{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":3.000033871},{\"k\":\"number\",\"v\":3.999983064}]},{\"k\":\"Array\",\"v\":[{\"k\":\"num...",
-        "native": "TypeError: schur: only real (number) matrices are supported"
-      }
-    },
-    {
-      "key": "eval|bigint|schur#2: schur(A)",
-      "cls": "value-differs->native-missing",
-      "verdict": "gap",
-      "note": "matrix algorithms that accept only number elements: pow(matrix, n), schur, lyap, sylvester with BigNumber or bigint entries (\"DenseMatrix nested array must contain numbers\", \"schur: only real (number) matrices\")",
-      "sample": {
-        "mathjs": "{\"k\":\"Object\",\"v\":[[\"T\",{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":3.000033871},{\"k\":\"number\",\"v\":3.999983064}]},{\"k\":\"Array\",\"v\":[{\"k\":\"num...",
-        "native": "TypeError: schur: only real (number) matrices are supported"
       }
     },
     {
