@@ -13,11 +13,11 @@
     "not-run": 10,
     "ok": 1786,
     "ok->both-throw": 132,
-    "ok->kind-differs": 110,
+    "ok->kind-differs": 140,
     "ok->mathjs-throws-native-returns": 274,
-    "ok->native-missing": 10,
+    "ok->native-missing": 7,
     "ok->value-differs": 33,
-    "same-as-default": 3064,
+    "same-as-default": 3037,
     "value-differs": 16,
     "value-differs->both-throw": 8,
     "value-differs->mathjs-throws-native-returns": 2,
@@ -3271,6 +3271,36 @@
       }
     },
     {
+      "key": "eval|bigint|E#0: e",
+      "cls": "ok->kind-differs",
+      "verdict": "by-design",
+      "note": "Irrational constants and real-valued expressions using them retain the configured decimal precision under bigint. (#1875)",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":2.718281828}",
+        "native": "{\"k\":\"BigNumber\",\"v\":2.718281828}"
+      }
+    },
+    {
+      "key": "eval|bigint|E#1: e ^ 2",
+      "cls": "ok->kind-differs",
+      "verdict": "by-design",
+      "note": "Irrational constants and real-valued expressions using them retain the configured decimal precision under bigint. (#1875)",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":7.389056099}",
+        "native": "{\"k\":\"BigNumber\",\"v\":7.389056099}"
+      }
+    },
+    {
+      "key": "eval|bigint|E#3: log(e)",
+      "cls": "ok->kind-differs",
+      "verdict": "by-design",
+      "note": "Irrational constants and real-valued expressions using them retain the configured decimal precision under bigint. (#1875)",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":1}",
+        "native": "{\"k\":\"BigNumber\",\"v\":1}"
+      }
+    },
+    {
       "key": "eval|bigint|Infinity#1: 1 / 0",
       "cls": "ok->both-throw",
       "sample": {
@@ -3279,23 +3309,63 @@
       }
     },
     {
-      "key": "eval|bigint|LOG10E#1: log(e, 10)",
-      "cls": "ok->native-missing",
-      "verdict": "gap",
-      "note": "number: \"bigint\": a non-integer number (pi, e) mixed with a bigint is converted to Fraction/BigNumber and throws \"Cannot implicitly convert\"; mathjs converts to number (numberFallback \"number\")",
+      "key": "eval|bigint|LN10#0: LN10",
+      "cls": "ok->kind-differs",
+      "verdict": "by-design",
+      "note": "Irrational constants and real-valued expressions using them retain the configured decimal precision under bigint. (#1875)",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":2.302585093}",
+        "native": "{\"k\":\"BigNumber\",\"v\":2.302585093}"
+      }
+    },
+    {
+      "key": "eval|bigint|LN2#0: LN2",
+      "cls": "ok->kind-differs",
+      "verdict": "by-design",
+      "note": "Irrational constants and real-valued expressions using them retain the configured decimal precision under bigint. (#1875)",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":0.6931471806}",
+        "native": "{\"k\":\"BigNumber\",\"v\":0.6931471806}"
+      }
+    },
+    {
+      "key": "eval|bigint|LOG10E#0: LOG10E",
+      "cls": "ok->kind-differs",
+      "verdict": "by-design",
+      "note": "Irrational constants and real-valued expressions using them retain the configured decimal precision under bigint. (#1875)",
       "sample": {
         "mathjs": "{\"k\":\"number\",\"v\":0.4342944819}",
-        "native": "TypeError: Cannot implicitly convert a number with >15 significant digits to BigNumber (value: 2.718281828459045). Use function bignumber..."
+        "native": "{\"k\":\"BigNumber\",\"v\":0.4342944819}"
+      }
+    },
+    {
+      "key": "eval|bigint|LOG10E#1: log(e, 10)",
+      "cls": "ok->kind-differs",
+      "verdict": "by-design",
+      "note": "Irrational constants and real-valued expressions using them retain the configured decimal precision under bigint. (#1875)",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":0.4342944819}",
+        "native": "{\"k\":\"BigNumber\",\"v\":0.4342944819}"
+      }
+    },
+    {
+      "key": "eval|bigint|LOG2E#0: LOG2E",
+      "cls": "ok->kind-differs",
+      "verdict": "by-design",
+      "note": "Irrational constants and real-valued expressions using them retain the configured decimal precision under bigint. (#1875)",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":1.442695041}",
+        "native": "{\"k\":\"BigNumber\",\"v\":1.442695041}"
       }
     },
     {
       "key": "eval|bigint|LOG2E#1: log(e, 2)",
-      "cls": "ok->native-missing",
-      "verdict": "gap",
-      "note": "number: \"bigint\": a non-integer number (pi, e) mixed with a bigint is converted to Fraction/BigNumber and throws \"Cannot implicitly convert\"; mathjs converts to number (numberFallback \"number\")",
+      "cls": "ok->kind-differs",
+      "verdict": "by-design",
+      "note": "Irrational constants and real-valued expressions using them retain the configured decimal precision under bigint. (#1875)",
       "sample": {
         "mathjs": "{\"k\":\"number\",\"v\":1.442695041}",
-        "native": "TypeError: Cannot implicitly convert a number with >15 significant digits to BigNumber (value: 2.718281828459045). Use function bignumber..."
+        "native": "{\"k\":\"BigNumber\",\"v\":1.442695041}"
       }
     },
     {
@@ -3307,6 +3377,36 @@
       }
     },
     {
+      "key": "eval|bigint|PI#0: pi",
+      "cls": "ok->kind-differs",
+      "verdict": "by-design",
+      "note": "Irrational constants and real-valued expressions using them retain the configured decimal precision under bigint. (#1875)",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":3.141592654}",
+        "native": "{\"k\":\"BigNumber\",\"v\":3.141592654}"
+      }
+    },
+    {
+      "key": "eval|bigint|PI#1: sin(pi/2)",
+      "cls": "ok->kind-differs",
+      "verdict": "by-design",
+      "note": "Irrational constants and real-valued expressions using them retain the configured decimal precision under bigint. (#1875)",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":1}",
+        "native": "{\"k\":\"BigNumber\",\"v\":1}"
+      }
+    },
+    {
+      "key": "eval|bigint|SQRT1_2#0: SQRT1_2",
+      "cls": "ok->kind-differs",
+      "verdict": "by-design",
+      "note": "Irrational constants and real-valued expressions using them retain the configured decimal precision under bigint. (#1875)",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":0.7071067812}",
+        "native": "{\"k\":\"BigNumber\",\"v\":0.7071067812}"
+      }
+    },
+    {
       "key": "eval|bigint|SQRT1_2#1: sqrt(1/2)",
       "cls": "ok->value-differs",
       "verdict": "native-better",
@@ -3314,6 +3414,16 @@
       "sample": {
         "mathjs": "{\"k\":\"number\",\"v\":0}",
         "native": "{\"k\":\"number\",\"v\":0.7071067812}"
+      }
+    },
+    {
+      "key": "eval|bigint|SQRT2#0: SQRT2",
+      "cls": "ok->kind-differs",
+      "verdict": "by-design",
+      "note": "Irrational constants and real-valued expressions using them retain the configured decimal precision under bigint. (#1875)",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":1.414213562}",
+        "native": "{\"k\":\"BigNumber\",\"v\":1.414213562}"
       }
     },
     {
@@ -3372,12 +3482,12 @@
     },
     {
       "key": "eval|bigint|atan2#0: atan2(2, 2) / pi",
-      "cls": "ok->native-missing",
-      "verdict": "gap",
-      "note": "number: \"bigint\": a non-integer number (pi, e) mixed with a bigint is converted to Fraction/BigNumber and throws \"Cannot implicitly convert\"; mathjs converts to number (numberFallback \"number\")",
+      "cls": "ok->kind-differs",
+      "verdict": "by-design",
+      "note": "Trigonometry of an exact real input uses the decimal kernel and returns a BigNumber.",
       "sample": {
         "mathjs": "{\"k\":\"number\",\"v\":0.25}",
-        "native": "TypeError: Cannot implicitly convert a number with >15 significant digits to BigNumber (value: 3.141592653589793). Use function bignumber..."
+        "native": "{\"k\":\"BigNumber\",\"v\":0.25}"
       }
     },
     {
@@ -3635,6 +3745,16 @@
       }
     },
     {
+      "key": "eval|bigint|cos#1: cos(pi / 4) ^ 2",
+      "cls": "ok->kind-differs",
+      "verdict": "by-design",
+      "note": "Trigonometry of an exact real input uses the decimal kernel and returns a BigNumber.",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":0.5}",
+        "native": "{\"k\":\"BigNumber\",\"v\":0.5}"
+      }
+    },
+    {
       "key": "eval|bigint|cos#2: cos(180 deg)",
       "cls": "ok->kind-differs",
       "verdict": "by-design",
@@ -3809,11 +3929,61 @@
       }
     },
     {
+      "key": "eval|bigint|e#0: e",
+      "cls": "ok->kind-differs",
+      "verdict": "by-design",
+      "note": "Irrational constants and real-valued expressions using them retain the configured decimal precision under bigint. (#1875)",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":2.718281828}",
+        "native": "{\"k\":\"BigNumber\",\"v\":2.718281828}"
+      }
+    },
+    {
+      "key": "eval|bigint|e#1: e ^ 2",
+      "cls": "ok->kind-differs",
+      "verdict": "by-design",
+      "note": "Irrational constants and real-valued expressions using them retain the configured decimal precision under bigint. (#1875)",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":7.389056099}",
+        "native": "{\"k\":\"BigNumber\",\"v\":7.389056099}"
+      }
+    },
+    {
+      "key": "eval|bigint|e#3: log(e)",
+      "cls": "ok->kind-differs",
+      "verdict": "by-design",
+      "note": "Irrational constants and real-valued expressions using them retain the configured decimal precision under bigint. (#1875)",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":1}",
+        "native": "{\"k\":\"BigNumber\",\"v\":1}"
+      }
+    },
+    {
+      "key": "eval|bigint|exp#1: e ^ 1.3",
+      "cls": "ok->kind-differs",
+      "verdict": "by-design",
+      "note": "Irrational constants and real-valued expressions using them retain the configured decimal precision under bigint. (#1875)",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":3.669296668}",
+        "native": "{\"k\":\"BigNumber\",\"v\":3.669296668}"
+      }
+    },
+    {
       "key": "eval|bigint|expm#0: expm([[0,2],[0,0]])",
       "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Cannot mix BigInt and other types, use explicit conversions",
         "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":2}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":1}]}]}"
+      }
+    },
+    {
+      "key": "eval|bigint|expm1#1: pow(e, 2) - 1",
+      "cls": "ok->kind-differs",
+      "verdict": "by-design",
+      "note": "Irrational constants and real-valued expressions using them retain the configured decimal precision under bigint. (#1875)",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":6.389056099}",
+        "native": "{\"k\":\"BigNumber\",\"v\":6.389056099}"
       }
     },
     {
@@ -3882,6 +4052,16 @@
       "sample": {
         "mathjs": "{\"k\":\"number\",\"v\":\"Infinity\"}",
         "native": "{\"k\":\"number\",\"v\":1.772453851}"
+      }
+    },
+    {
+      "key": "eval|bigint|gamma#3: sqrt(pi)",
+      "cls": "ok->kind-differs",
+      "verdict": "by-design",
+      "note": "Irrational constants and real-valued expressions using them retain the configured decimal precision under bigint. (#1875)",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":1.772453851}",
+        "native": "{\"k\":\"BigNumber\",\"v\":1.772453851}"
       }
     },
     {
@@ -4359,6 +4539,36 @@
       }
     },
     {
+      "key": "eval|bigint|phi#0: phi",
+      "cls": "ok->kind-differs",
+      "verdict": "by-design",
+      "note": "Irrational constants and real-valued expressions using them retain the configured decimal precision under bigint. (#1875)",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":1.618033989}",
+        "native": "{\"k\":\"BigNumber\",\"v\":1.618033989}"
+      }
+    },
+    {
+      "key": "eval|bigint|pi#0: pi",
+      "cls": "ok->kind-differs",
+      "verdict": "by-design",
+      "note": "Irrational constants and real-valued expressions using them retain the configured decimal precision under bigint. (#1875)",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":3.141592654}",
+        "native": "{\"k\":\"BigNumber\",\"v\":3.141592654}"
+      }
+    },
+    {
+      "key": "eval|bigint|pi#1: sin(pi/2)",
+      "cls": "ok->kind-differs",
+      "verdict": "by-design",
+      "note": "Irrational constants and real-valued expressions using them retain the configured decimal precision under bigint. (#1875)",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":1}",
+        "native": "{\"k\":\"BigNumber\",\"v\":1}"
+      }
+    },
+    {
       "key": "eval|bigint|pickRandom#3: pickRandom([1, 3, 1, 6], [2, 3, 2, 1])",
       "cls": "ok->both-throw",
       "sample": {
@@ -4629,6 +4839,16 @@
       }
     },
     {
+      "key": "eval|bigint|rotate#0: rotate([1, 0], pi / 2)",
+      "cls": "ok->kind-differs",
+      "verdict": "by-design",
+      "note": "Irrational constants and real-valued expressions using them retain the configured decimal precision under bigint. (#1875)",
+      "sample": {
+        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":6.123233996e-17},{\"k\":\"number\",\"v\":1}]}",
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"BigNumber\",\"v\":1.539082031e-64},{\"k\":\"BigNumber\",\"v\":1}]}"
+      }
+    },
+    {
       "key": "eval|bigint|rotate#2: rotate([1, 0, 0], unit(\"90deg\"), [0, 0, 1])",
       "cls": "ok->both-throw",
       "sample": {
@@ -4642,6 +4862,16 @@
       "sample": {
         "mathjs": "TypeError: Cannot mix BigInt and other types, use explicit conversions",
         "native": "TypeError: Cannot mix BigInt and other types, use explicit conversions"
+      }
+    },
+    {
+      "key": "eval|bigint|rotationMatrix#0: rotationMatrix(pi / 2)",
+      "cls": "ok->kind-differs",
+      "verdict": "by-design",
+      "note": "Irrational constants and real-valued expressions using them retain the configured decimal precision under bigint. (#1875)",
+      "sample": {
+        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":6.123233996e-17},{\"k\":\"number\",\"v\":-1}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\"...",
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":1.539082031e-64},{\"k\":\"BigNumber\",\"v\":-1}]},{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":1},{\"k\":\"Bi..."
       }
     },
     {
@@ -4736,6 +4966,16 @@
       "sample": {
         "mathjs": "{\"k\":\"number\",\"v\":0}",
         "native": "{\"k\":\"number\",\"v\":2}"
+      }
+    },
+    {
+      "key": "eval|bigint|sin#1: sin(pi / 4) ^ 2",
+      "cls": "ok->kind-differs",
+      "verdict": "by-design",
+      "note": "Trigonometry of an exact real input uses the decimal kernel and returns a BigNumber.",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":0.5}",
+        "native": "{\"k\":\"BigNumber\",\"v\":0.5}"
       }
     },
     {
@@ -4935,6 +5175,16 @@
       }
     },
     {
+      "key": "eval|bigint|tan#2: tan(pi / 4)",
+      "cls": "ok->kind-differs",
+      "verdict": "by-design",
+      "note": "Trigonometry of an exact real input uses the decimal kernel and returns a BigNumber.",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":1}",
+        "native": "{\"k\":\"BigNumber\",\"v\":1}"
+      }
+    },
+    {
       "key": "eval|bigint|tan#3: tan(45 deg)",
       "cls": "ok->kind-differs",
       "verdict": "by-design",
@@ -4942,6 +5192,26 @@
       "sample": {
         "mathjs": "{\"k\":\"number\",\"v\":1}",
         "native": "{\"k\":\"BigNumber\",\"v\":1}"
+      }
+    },
+    {
+      "key": "eval|bigint|tau#0: tau",
+      "cls": "ok->kind-differs",
+      "verdict": "by-design",
+      "note": "Irrational constants and real-valued expressions using them retain the configured decimal precision under bigint. (#1875)",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":6.283185307}",
+        "native": "{\"k\":\"BigNumber\",\"v\":6.283185307}"
+      }
+    },
+    {
+      "key": "eval|bigint|tau#1: 2 * pi",
+      "cls": "ok->kind-differs",
+      "verdict": "by-design",
+      "note": "Irrational constants and real-valued expressions using them retain the configured decimal precision under bigint. (#1875)",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":6.283185307}",
+        "native": "{\"k\":\"BigNumber\",\"v\":6.283185307}"
       }
     },
     {
