@@ -1,0 +1,33 @@
+export	array reference	direct	expression
+andersonDarlingTest	{"statistic":0.14110924785979506,"pValue":0.9566579384676879}	throws data.slice is not a function	throws data.slice is not a function
+shapiroWilkTest	{"statistic":0.9701646113026628,"pValue":0.8923673081877757}	different {"statistic":1,"pValue":1}	throws Security: evaluate cannot return a host object. Scope values are not exfiltrated by identity.
+chiSquareTest	{"statistic":0.8,"pValue":0.3710933695226971,"degreesOfFreedom":1}	different {"statistic":0,"pValue":1,"degreesOfFreedom":"NaN"}	throws Security: evaluate cannot return a host object. Scope values are not exfiltrated by identity.
+mahalanobis	2.8284271247461903	throws mahalanobis: u, v, and cov dimensions must match	throws mahalanobis: u, v, and cov dimensions must match
+moodMedianTest	{"statistic":2,"pValue":0.36787944117144167,"grandMedian":5.5}	throws moodMedianTest: expects an array of numbers, got a number	throws Undefined function "moodMedianTest"
+hotellingT2	{"statistic":38.86666666666667,"fStatistic":12.955555555555556,"pValue":0.07165605095541416,"degreesOfFreedom":[2,2]}	throws hotellingT2: every row must have length p	throws hotellingT2: every row must have length p
+multipleComparison	[0.03,0.07500000000000001,0.2]	match (matrix result)	match (matrix result)
+proportionZTest	{"statistic":-0.547722557505166,"pValue":0.5838824207703652}	throws proportionZTest: count and nobs must both be numbers or both be [a, b] pairs	throws proportionZTest: count and nobs must both be numbers or both be [a, b] pairs
+gTest	{"statistic":0.8054205420275551,"pValue":0.3694776419580409}	match	throws Undefined function "gTest"
+powerDivergence	{"statistic":0.7999999999999998,"pValue":0.3710933695226971}	match	throws Undefined function "powerDivergence"
+runsTest	{"runs":2,"z":-2.6832815729997477,"pValue":0.007290358091535554}	match	throws Undefined function "runsTest"
+gstd	2.0813648693733	match	throws Undefined function "gstd"
+gzscore	[-2.0605621835160153,-1.1149624384332113,-0.16936269335040732,-0.5618220468682866,0.13505243111007523,0.9369180897794428,0.7762370517323965,0.38377769821451757,0.5940719151386102,1.0806521761928798]	match	throws Undefined function "gzscore"
+pmean	6.2048368229954285	match	throws Undefined function "pmean"
+theilSen	{"slope":1,"intercept":0}	match	throws Undefined function "theilSen"
+siegelSlopes	{"slope":1,"intercept":0}	match	throws Undefined function "siegelSlopes"
+partialCorrelation	0.8380035799446205	match	throws Undefined function "partialCorrelation"
+energyDistance	1.1547005383792517	match	throws Undefined function "energyDistance"
+wassersteinDistance	2	match	throws Undefined function "wassersteinDistance"
+cohensD	-0.7650920556760061	match	match
+hedgesG	-0.6120736445408049	match	match
+rankBiserial	-0.4444444444444444	match	match
+weightedMean	3.5714285714285716	match	match
+weightedQuantile	5	match	match
+signTest	{"statistic":10,"pValue":0.001953125,"nPos":10,"nNeg":0}	match	throws Undefined function "signTest"
+ecdf	{"x":[1,2,3,4,5,6,7,8,9,10],"y":[0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1],"cdf":[0,0.3,1,1]}	match	throws Undefined function "ecdf"
+orient2D	1	different 0	throws Undefined function "orient2D"
+orient3D	1	different 0	throws Undefined function "orient3D"
+inCircle	1	different 0	throws Undefined function "inCircle"
+barycentricCoordinates	[0.5,0.25,0.25]	different ["NaN","NaN","NaN"]	throws Undefined function "barycentricCoordinates"
+pointInTriangle	true	different false	throws Undefined function "pointInTriangle"
+polygonIsConvex	false	different true	throws Undefined function "polygonIsConvex"
