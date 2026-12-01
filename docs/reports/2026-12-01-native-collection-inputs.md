@@ -71,3 +71,15 @@ The expanded inventory has 187 usable calls. Both runs used `--include-typed --t
 The twelve direct exceptions came from `bsplineFit`, `elasticNet`, `fisherExact`, `gaussianProcessRegression`, `gpRegression`, `halfspaceIntersection`, `interpn`, `lasso`, `logisticRegression`, `ols`, `remez` and `ridge`. The two shape differences are the column vectors already identified for quaternion conversion and wavelet reconstruction.
 
 With the twelve direct exceptions addressed in the development branches, the same 187 fixtures all completed through the native API. Direct calls had 157 matching results, 27 equivalent Arrays and three column-vector results. Expression evaluation had 118 matching results, four equivalent Arrays, three column vectors and 62 missing names. The third column-vector result was `interpn`, which returns one interpolated value per row in a matrix of query points. Its dedicated 3-D affine example checks both interior and boundary queries. All 47 workspace typecheck tasks passed on this combined build. These counts include unmerged changes and apply only to the enumerated fixtures.
+
+## Direct and expression results across all 187 fixtures
+
+The combined development build resolved all 187 public names through both entry points with the expression adapter removed. The Array, matrix and expression calls each completed within the 20-second per-call limit. The audit now supplies Katz centrality's required attenuation parameter and checks column-vector coordinates individually.
+
+| Result on both entry points                                              | Functions |
+| ------------------------------------------------------------------------ | --------: |
+| Values matched after converting matrix output to an Array for comparison |       172 |
+| Flat Array coordinates matched a matrix column in order                  |         9 |
+| Both calls returned equivalent Arrays                                    |         6 |
+
+The nine columns came from closeness, harmonic and Katz centrality, graph coloring, DBSCAN, spectral clustering, grid interpolation, quaternion conversion and wavelet reconstruction. The six Array results came from `connectedComponents`, `louvainCommunities`, `maxClique`, `mode`, `tukeyHSD` and `wavedec`. A value comparison alone cannot decide the storage contract for those six. The inventory covers public fixtures with numeric Arrays and scalar arguments. It does not establish parity for signatures with callbacks or options objects. The combined build includes pending pull requests.

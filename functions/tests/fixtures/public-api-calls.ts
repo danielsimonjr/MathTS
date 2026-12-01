@@ -414,6 +414,7 @@ export const CALLS: Record<string, unknown[][]> = {
         [0, 1],
         [1, 0],
       ],
+      0.1,
     ],
   ],
   isIsomorphic: [

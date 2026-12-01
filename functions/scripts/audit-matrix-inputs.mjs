@@ -43,8 +43,22 @@ function observed(name, value) {
 async function classify(name, expected, invoke) {
   try {
     const value = await invoke();
-    if (!isDeepStrictEqual(observed(name, value), observed(name, expected)))
+    const actual = observed(name, value);
+    const reference = observed(name, expected);
+    if (!isDeepStrictEqual(actual, reference)) {
+      if (
+        typeof value?.toArray === 'function' &&
+        Array.isArray(reference) &&
+        reference.length > 0 &&
+        reference.every((x) => typeof x === 'number') &&
+        isDeepStrictEqual(
+          actual,
+          reference.map((x) => [x])
+        )
+      )
+        return 'column vector';
       return 'different value';
+    }
     if (Array.isArray(expected) && Array.isArray(value)) return 'array';
     return 'match';
   } catch (error) {
