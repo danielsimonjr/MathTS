@@ -114,6 +114,8 @@ COMPLEX_ONE; // Complex 1 + 0i
 COMPLEX_NEG_ONE; // Complex -1 + 0i
 ```
 
+The native `Complex` class exposes `ZERO`, `ONE`, `I`, `PI`, and `E` as complex values. `INFINITY` has two positive infinite components and `NAN` has two NaN components. `EPSILON` is the number `1e-15`.
+
 ## Type Guard
 
 ```ts
