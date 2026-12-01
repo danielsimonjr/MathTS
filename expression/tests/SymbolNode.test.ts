@@ -147,6 +147,17 @@ describe('SymbolNode - toString / toHTML / toTex', () => {
     expect(html).toContain('math-undefined-symbol');
   });
 
+  it('renders a unit registered after node construction and respects a namespace binding', () => {
+    const math: Record<string, unknown> = {};
+    const LocalSymbol = createSymbolNode({ math, Node });
+    const symbol = new LocalSymbol('widget');
+    expect(symbol.toTex()).toBe(' widget');
+    math.Unit = { isValuelessUnit: (name: string) => name === 'widget' };
+    expect(symbol.toTex()).toBe('\\mathrm{widget}');
+    math.widget = 4;
+    expect(symbol.toTex()).toBe(' widget');
+  });
+
   it('toTex returns a LaTeX symbol', () => {
     const tex = new SymbolNode('x').toTex();
     expect(typeof tex).toBe('string');
