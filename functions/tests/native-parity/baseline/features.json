@@ -1,10 +1,9 @@
 {
   "description": "Native parity, feature level (functions/tests/native-parity/features.test.ts). Statuses: ok, native-equivalent, by-design, native-better, differs (form only), gap.",
   "counts": {
-    "by-design": 5,
+    "by-design": 6,
     "native-better": 5,
     "native-equivalent": 18,
-    "native-stricter": 1,
     "ok": 74
   },
   "checks": [
@@ -445,8 +444,8 @@
     },
     {
       "id": "syntax.big-literal",
-      "status": "native-stricter",
-      "note": "native parse throws ParseError \"Numeric overflow\" (expression/src/parse.ts); mathjs gives Infinity"
+      "status": "by-design",
+      "note": "Default number parsing rejects finite literals outside binary64 range (#1786). BigNumber preserves the literal exactly, and explicit Infinity gives the mathjs overflow result."
     },
     {
       "id": "transform.max-dim",
