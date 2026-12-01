@@ -6,8 +6,12 @@
  * equivalent (only `cumsum` existed) and are written as plain O(n) scans.
  * See `docs/roadmap/DOMAIN_FUNCTION_GAP_ANALYSIS_2026-06-30.md` (C1, Wave A).
  */
+import { mathTyped } from '@danielsimonjr/mathts-core';
+import { isNativeMatrix, type DenseMatrix, type SparseMatrix } from '@danielsimonjr/mathts-matrix';
+import type { BridgeDenseMatrix, BridgeSparseMatrix } from './factories/matrix-bridge.js';
+import { isMatrix } from './utils/is.js';
 import { sum as _sum } from './typed/arithmetic.js';
-import { assertNumberScalar, numberVector } from './typed/number-matrix.js';
+import { assertNumberScalar, numberVector, type VectorMatrix } from './typed/number-matrix.js';
 
 type Vec = readonly number[] | Float64Array;
 
@@ -23,37 +27,58 @@ const maxOf = (a: number[]): number => {
   return m;
 };
 
-/** Clamp a number — or each element of an array — to `[lo, hi]`. */
-export function clamp(x: number, lo: number, hi: number): number;
-export function clamp(x: readonly number[], lo: number, hi: number): number[];
-/**
- * Implementation of the `clamp` overloads. An array input gives a new array. The
- * function does not change the input.
- */
-export function clamp(x: number | readonly number[], lo: number, hi: number): number | number[] {
-  // Both v < NaN and v > NaN are false. When the bound is NaN, v passes through unchanged.
-  if (Array.isArray(x)) numberVector('clamp', x);
-  else assertNumberScalar('clamp', x);
-  assertNumberScalar('clamp', lo);
-  assertNumberScalar('clamp', hi);
-  if (Number.isNaN(lo) || Number.isNaN(hi)) return Array.isArray(x) ? x.map(() => NaN) : NaN;
-  const c = (v: number) => (v < lo ? lo : v > hi ? hi : v);
-  return Array.isArray(x) ? x.map(c) : c(x as number);
+type NumericMatrix = DenseMatrix | SparseMatrix | BridgeDenseMatrix | BridgeSparseMatrix;
+type NumericTree = number | readonly NumericTree[];
+
+function mapNumbers(
+  name: string,
+  input: NumericTree | VectorMatrix,
+  fn: (value: number) => number
+): unknown {
+  const scalar = (value: unknown) => {
+    assertNumberScalar(name, value);
+    return fn(value);
+  };
+  if (isNativeMatrix(input)) return input.map(scalar);
+  if (isMatrix(input)) return (input as BridgeDenseMatrix | BridgeSparseMatrix).map(scalar);
+  const visit = (value: NumericTree): unknown =>
+    Array.isArray(value) ? value.map(visit) : scalar(value);
+  return visit(input as NumericTree);
 }
 
-/** Logistic sigmoid `1/(1+e^-x)`, computed in the numerically stable branch. */
-export function sigmoid(x: number): number;
-export function sigmoid(x: readonly number[]): number[];
-/**
- * Implementation of the `sigmoid` overloads. An array input gives a new array. The
- * function does not change the input.
- */
-export function sigmoid(x: number | readonly number[]): number | number[] {
-  if (Array.isArray(x)) numberVector('sigmoid', x);
-  else assertNumberScalar('sigmoid', x);
-  const s = (v: number) => (v >= 0 ? 1 / (1 + Math.exp(-v)) : Math.exp(v) / (1 + Math.exp(v)));
-  return Array.isArray(x) ? x.map(s) : s(x as number);
+function clampValues(x: number, lo: number, hi: number): number;
+function clampValues(x: readonly number[], lo: number, hi: number): number[];
+function clampValues(x: readonly (readonly number[])[], lo: number, hi: number): number[][];
+function clampValues(x: VectorMatrix, lo: number, hi: number): NumericMatrix;
+function clampValues(x: NumericTree | VectorMatrix, lo: number, hi: number): unknown {
+  assertNumberScalar('clamp', lo);
+  assertNumberScalar('clamp', hi);
+  const limit =
+    Number.isNaN(lo) || Number.isNaN(hi)
+      ? () => NaN
+      : (v: number) => (v < lo ? lo : v > hi ? hi : v);
+  return mapNumbers('clamp', x, limit);
 }
+
+/** Clamp each entry to the given interval and preserve the collection's shape and storage. */
+export const clamp = mathTyped('clamp', {
+  'any, any, any': clampValues,
+}) as unknown as typeof clampValues;
+
+function sigmoidValues(x: number): number;
+function sigmoidValues(x: readonly number[]): number[];
+function sigmoidValues(x: readonly (readonly number[])[]): number[][];
+function sigmoidValues(x: VectorMatrix): NumericMatrix;
+function sigmoidValues(x: NumericTree | VectorMatrix): unknown {
+  return mapNumbers('sigmoid', x, (v) =>
+    v >= 0 ? 1 / (1 + Math.exp(-v)) : Math.exp(v) / (1 + Math.exp(v))
+  );
+}
+
+/** Apply the stable logistic sigmoid to a scalar or collection. */
+export const sigmoid = mathTyped('sigmoid', {
+  any: sigmoidValues,
+}) as unknown as typeof sigmoidValues;
 
 /**
  * Log-sum-exp: `log(Σ exp(xᵢ))`, shifted by the max for numerical stability.

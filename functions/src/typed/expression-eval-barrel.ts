@@ -72,6 +72,8 @@ export { typedAlgebra } from './algebra.js';
 
 export { logsumexp, softmax, cumprod, cummax, cummin, cumtrapz } from './sample-reductions.js';
 
+export { clamp, sigmoid } from '../numeric-extra.js';
+
 // Numerical integration functions (plain exports - callback arguments)
 export * from './integration.js';
 
