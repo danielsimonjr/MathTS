@@ -52,6 +52,6 @@ Use the operation’s mathematical contract to select the result type. Integer c
 
 ### Order statistics
 
-**gap** (5 cases). Preserve selected bigint operands and integral exact medians. For an interpolated value with a nontrivial denominator, return a Fraction. MAD uses the same exact median rule.
+**Matches mathjs** (4 median and MAD cases). Native median and MAD return bigint for a whole result and Fraction for a non-integral midpoint. **gap** (1 quantile case). Quantile interpolation still needs the exact selection and rational interpolation rules.
 
 `mad#0: mad(10, 20, 30)`, `mad#1: mad([1, 2, 3])`, `median#0: median(5, 2, 7)`, `median#1: median([3, -1, 5, 7])`, `quantileSeq#2: quantileSeq([3, -1, 5, 7], 2)`.
