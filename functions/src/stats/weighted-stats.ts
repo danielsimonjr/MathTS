@@ -4,8 +4,9 @@
  * Weights are non-negative frequency-style weights. Zero-weight points never
  * contribute to a quantile.
  */
-import { numberVector } from '../typed/number-matrix.js';
-type Vec = readonly number[] | Float64Array;
+import { mathTyped } from '@danielsimonjr/mathts-core';
+import { numberVector, type VectorMatrix } from '../typed/number-matrix.js';
+type Vec = readonly number[] | Float64Array | VectorMatrix;
 
 /** Validates matching lengths and weights; returns true when some weight is NaN. */
 function checkWeights(x: number[], w: number[]): boolean {
@@ -25,7 +26,11 @@ function checkWeights(x: number[], w: number[]): boolean {
 }
 
 /** Weighted arithmetic mean: Σwᵢxᵢ / Σwᵢ. */
-export function weightedMean(x: Vec, w: Vec): number {
+export const weightedMean = /* @__PURE__ */ mathTyped('weightedMean', {
+  'any, any': weightedMeanValue,
+}) as typeof weightedMeanValue;
+
+function weightedMeanValue(x: Vec, w: Vec): number {
   const xs = numberVector('weightedMean', x);
   const ws = numberVector('weightedMean', w);
   if (checkWeights(xs, ws)) return NaN;
@@ -43,7 +48,12 @@ export function weightedMean(x: Vec, w: Vec): number {
  * by (Σw − Σw²/Σw), the reliability-weights unbiased form (equal weights give
  * n/(n−1) scaling, and it stays finite for normalised weights).
  */
-export function weightedVariance(x: Vec, w: Vec, opts?: { ddof?: 0 | 1 }): number {
+export const weightedVariance = /* @__PURE__ */ mathTyped('weightedVariance', {
+  'any, any': weightedVarianceValue,
+  'any, any, Object | undefined': weightedVarianceValue,
+}) as typeof weightedVarianceValue;
+
+function weightedVarianceValue(x: Vec, w: Vec, opts?: { ddof?: 0 | 1 }): number {
   const xs = numberVector('weightedVariance', x);
   const ws = numberVector('weightedVariance', w);
   if (checkWeights(xs, ws)) return NaN;
@@ -66,7 +76,11 @@ export function weightedVariance(x: Vec, w: Vec, opts?: { ddof?: 0 | 1 }): numbe
  * cumulative weight reaches p·Σw. Points with zero weight are never returned
  * unless every weight is zero (which is rejected).
  */
-export function weightedQuantile(x: Vec, w: Vec, p: number): number {
+export const weightedQuantile = /* @__PURE__ */ mathTyped('weightedQuantile', {
+  'any, any, number': weightedQuantileValue,
+}) as typeof weightedQuantileValue;
+
+function weightedQuantileValue(x: Vec, w: Vec, p: number): number {
   const xs = numberVector('weightedQuantile', x);
   const ws = numberVector('weightedQuantile', w);
   if (!(p >= 0 && p <= 1)) throw new RangeError('p must be in [0, 1]');
@@ -85,6 +99,10 @@ export function weightedQuantile(x: Vec, w: Vec, p: number): number {
 }
 
 /** Weighted median (lower rule): `weightedQuantile(x, w, 0.5)`. */
-export function weightedMedian(x: Vec, w: Vec): number {
+export const weightedMedian = /* @__PURE__ */ mathTyped('weightedMedian', {
+  'any, any': weightedMedianValue,
+}) as typeof weightedMedianValue;
+
+function weightedMedianValue(x: Vec, w: Vec): number {
   return weightedQuantile(x, w, 0.5);
 }
