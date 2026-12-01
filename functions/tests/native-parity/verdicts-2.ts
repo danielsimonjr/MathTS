@@ -313,11 +313,6 @@ export const CLASS_VERDICTS: Readonly<Record<string, Verdict>> = {
 
 export const CLASS_PATTERNS: ReadonlyArray<VerdictPattern> = [
   [
-    /^Complex\.static\./,
-    v('gap', 'Complex constants ZERO ONE I PI E EPSILON INFINITY NAN (pass 1 work package 9)'),
-  ],
-
-  [
     /^BigNumber\.prototype\.(divToInt|dividedToIntegerBy)\(/,
     v('equivalent-route', 'fix(divide(a, b)); no single member'),
   ],
