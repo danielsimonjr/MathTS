@@ -71,9 +71,16 @@ function observed(name, value) {
   return arrayForm(value);
 }
 
-async function classify(name, expected, invoke) {
+async function classify(name, expected, invoke, storage) {
   try {
     const value = await invoke();
+    if (
+      storage &&
+      Array.isArray(expected) &&
+      typeof value?.toArray === 'function' &&
+      (value.constructor !== storage.constructor || value.type !== storage.type)
+    )
+      return 'different matrix storage';
     const actual = observed(name, value);
     const reference = observed(name, expected);
     if (!isDeepStrictEqual(actual, reference)) {
@@ -114,14 +121,25 @@ async function check({ name, args, tableStorage }) {
       }
       return numericArray(x) ? math.matrix(x) : x;
     });
+  const directArgs = boxed();
+  // Mixed storage can follow the role of an operand. With homogeneous tables a
+  // matrix-valued result can be checked against the operand representation directly.
+  const storage = args.filter(Array.isArray).every(numericTable)
+    ? directArgs[args.findIndex(numericTable)]
+    : undefined;
   parentPort.postMessage('direct');
-  const direct = await classify(name, expected, () => math[name](...boxed()));
+  const direct = await classify(name, expected, () => math[name](...directArgs), storage);
   const names = args.map((_, i) => 'arg' + i);
   parentPort.postMessage('expression');
-  const expression = await classify(name, expected, () => {
-    const scope = Object.fromEntries(boxed().map((v, i) => [names[i], v]));
-    return math.evaluate(name + '(' + names.join(',') + ')', scope);
-  });
+  const expression = await classify(
+    name,
+    expected,
+    () => {
+      const scope = Object.fromEntries(boxed().map((v, i) => [names[i], v]));
+      return math.evaluate(name + '(' + names.join(',') + ')', scope);
+    },
+    storage
+  );
   return [direct, expression];
 }
 
