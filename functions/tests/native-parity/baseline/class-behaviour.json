@@ -3,8 +3,8 @@
   "mathjsVersion": "15.3.0",
   "counts": {
     "both-throw": 1,
-    "native-missing": 60,
-    "ok": 3555,
+    "native-missing": 52,
+    "ok": 3563,
     "value-differs": 7
   },
   "entries": [
@@ -41,91 +41,11 @@
     {
       "key": "Complex.prototype.valueOf()",
       "cls": "value-differs",
-      "verdict": "needs-review",
-      "note": "native valueOf() is |z| (so z1 < z2 compares magnitudes); mathjs returns the string form",
+      "verdict": "by-design",
+      "note": "Native numeric coercion returns the magnitude, as documented in docs/datatypes/complex_numbers.md and tested in core/tests/types/complex.test.ts.",
       "sample": {
         "mathjs": "{\"k\":\"string\",\"v\":\"0.5 + 0.25i\"}",
         "native": "{\"k\":\"number\",\"v\":0.5590169944}"
-      }
-    },
-    {
-      "key": "Complex.static.E",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "note": "Complex constants ZERO ONE I PI E EPSILON INFINITY NAN (pass 1 work package 9)",
-      "sample": {
-        "mathjs": "{\"k\":\"Complex\",\"v\":[2.718281828,0]}",
-        "native": "TypeError: Complex.E is not defined"
-      }
-    },
-    {
-      "key": "Complex.static.EPSILON",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "note": "Complex constants ZERO ONE I PI E EPSILON INFINITY NAN (pass 1 work package 9)",
-      "sample": {
-        "mathjs": "{\"k\":\"number\",\"v\":1e-15}",
-        "native": "TypeError: Complex.EPSILON is not defined"
-      }
-    },
-    {
-      "key": "Complex.static.I",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "note": "Complex constants ZERO ONE I PI E EPSILON INFINITY NAN (pass 1 work package 9)",
-      "sample": {
-        "mathjs": "{\"k\":\"Complex\",\"v\":[0,1]}",
-        "native": "TypeError: Complex.I is not defined"
-      }
-    },
-    {
-      "key": "Complex.static.INFINITY",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "note": "Complex constants ZERO ONE I PI E EPSILON INFINITY NAN (pass 1 work package 9)",
-      "sample": {
-        "mathjs": "{\"k\":\"Complex\",\"v\":[\"Infinity\",\"Infinity\"]}",
-        "native": "TypeError: Complex.INFINITY is not defined"
-      }
-    },
-    {
-      "key": "Complex.static.NAN",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "note": "Complex constants ZERO ONE I PI E EPSILON INFINITY NAN (pass 1 work package 9)",
-      "sample": {
-        "mathjs": "{\"k\":\"Complex\",\"v\":[\"NaN\",\"NaN\"]}",
-        "native": "TypeError: Complex.NAN is not defined"
-      }
-    },
-    {
-      "key": "Complex.static.ONE",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "note": "Complex constants ZERO ONE I PI E EPSILON INFINITY NAN (pass 1 work package 9)",
-      "sample": {
-        "mathjs": "{\"k\":\"Complex\",\"v\":[1,0]}",
-        "native": "TypeError: Complex.ONE is not defined"
-      }
-    },
-    {
-      "key": "Complex.static.PI",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "note": "Complex constants ZERO ONE I PI E EPSILON INFINITY NAN (pass 1 work package 9)",
-      "sample": {
-        "mathjs": "{\"k\":\"Complex\",\"v\":[3.141592654,0]}",
-        "native": "TypeError: Complex.PI is not defined"
-      }
-    },
-    {
-      "key": "Complex.static.ZERO",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "note": "Complex constants ZERO ONE I PI E EPSILON INFINITY NAN (pass 1 work package 9)",
-      "sample": {
-        "mathjs": "{\"k\":\"Complex\",\"v\":[0,0]}",
-        "native": "TypeError: Complex.ZERO is not defined"
       }
     },
     {

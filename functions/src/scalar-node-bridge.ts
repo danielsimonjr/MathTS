@@ -347,8 +347,8 @@ export function createScalarNodeBridge(deps: ScalarNodeBridgeDeps) {
    * @example
    * ```ts
    * import { scalar, scalarToTex } from '@danielsimonjr/mathts-functions';
-   * scalarToTex(scalar.op('/', [scalar.symbol('a'), scalar.symbol('b')]));
-   * // '\\frac{ a}{ b}'
+   * scalarToTex(scalar.op('/', [scalar.symbol('x'), scalar.symbol('y')]));
+   * // '\\frac{ x}{ y}'
    * ```
    */
   function scalarToTex(node: ScalarNode, options?: StringOptions): string {
