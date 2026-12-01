@@ -1,3 +1,4 @@
+import { mathTyped } from '@danielsimonjr/mathts-core';
 import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 /**
  * Graph Traversal, All-Pairs Shortest Paths, and Distance-Based Centrality
@@ -192,7 +193,11 @@ export interface BellmanFordResult {
  * const adj = [[0,1,Infinity],[1,0,1],[Infinity,1,0]];
  * bellmanFord(adj, 0) // => { dist: [0, 1, 2], hasNegativeCycle: false }
  */
-export function bellmanFord(
+export const bellmanFord = /* @__PURE__ */ mathTyped('bellmanFord', {
+  'any, number': bellmanFordValue,
+}) as typeof bellmanFordValue;
+
+function bellmanFordValue(
   adjInput: NativeMatrixInput<number[][]>,
   source: number
 ): BellmanFordResult {
