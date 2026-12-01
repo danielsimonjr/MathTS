@@ -7,8 +7,6 @@
  */
 import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 import { matMul, svd } from '@danielsimonjr/mathts-matrix';
-import { setIsSubset, setMultiplicity } from '../typed/set.js';
-import { flatten } from '../utils/array.js';
 import { rankNearest } from '../ml/dbscan-knn.js';
 
 // =============================================================================
@@ -178,45 +176,4 @@ export function kdTreeRadius(
   return result;
 }
 
-// =============================================================================
-// Multiset comparisons (complement `setIsSubset`/`setMultiplicity`)
-// =============================================================================
-
-/**
- * True when every element of `b` (with multiplicity) appears in `a` — i.e.
- * `a` is a (multiset) superset of `b`. Complement of `setIsSubset`.
- *
- * @example
- * setIsSuperset([1, 2, 3], [1, 2])  // true
- * setIsSuperset([1, 2], [1, 2, 3])  // false
- */
-export function setIsSuperset(a: unknown[], b: unknown[]): boolean {
-  return setIsSubset(b, a) as boolean;
-}
-
-/**
- * True when `a` and `b` are equal as multisets (same elements, same
- * multiplicities, order-independent).
- *
- * @example
- * setEqual([1, 2, 2], [2, 1, 2])  // true
- * setEqual([1, 2], [1, 2, 2])     // false
- */
-export function setEqual(a: unknown[], b: unknown[]): boolean {
-  return (setIsSubset(a, b) as boolean) && (setIsSubset(b, a) as boolean);
-}
-
-/**
- * True when `a` and `b` share no elements (multiset intersection is empty).
- *
- * @example
- * setDisjoint([1, 2], [3, 4])  // true
- * setDisjoint([1, 2], [2, 3])  // false
- */
-export function setDisjoint(a: unknown[], b: unknown[]): boolean {
-  const flatA = flatten(a);
-  for (const elem of flatA) {
-    if ((setMultiplicity(elem, b) as number) > 0) return false;
-  }
-  return true;
-}
+export { setIsSuperset, setEqual, setDisjoint } from '../typed/set.js';

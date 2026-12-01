@@ -8,6 +8,8 @@
  * `noncentralChi2PDF` (`typed/distributions.ts`). No distribution math is
  * duplicated: only the mixture weighting is new.
  */
+import { mathTyped } from '@danielsimonjr/mathts-core';
+import { numberVector, type VectorMatrix } from '../typed/number-matrix.js';
 import { prefixedDomainError } from '../utils/domain-error.js';
 import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 import { chiSquaredCDF, chiSquaredSF, fCDF } from '../distribution-functions.js';
@@ -66,6 +68,14 @@ export function noncentralChi2CDF(x: number, df: number, nc: number): number {
  * noncentralFCDF(2, 3, 10, 4); // ~0.46636 (scipy ncf.cdf)
  */
 export function noncentralFCDF(x: number, dfn: number, dfd: number, nc: number): number {
+  if (
+    typeof x !== 'number' ||
+    typeof dfn !== 'number' ||
+    typeof dfd !== 'number' ||
+    typeof nc !== 'number'
+  ) {
+    throw new TypeError('noncentralFCDF: expected numeric scalars');
+  }
   if (dfn <= 0 || dfd <= 0)
     throw prefixedDomainError('noncentralFCDF', 'dfn and dfd must be positive');
   if (nc < 0) throw prefixedDomainError('noncentralFCDF', 'nc must be non-negative');
@@ -123,6 +133,17 @@ export interface CircularOptions {
   low?: number;
 }
 
+type CircularSample = readonly number[] | VectorMatrix;
+
+function circularStatistic(
+  name: string,
+  calculate: (angles: readonly number[], opts: CircularOptions) => number
+) {
+  const compute = (angles: CircularSample, opts: CircularOptions = {}) =>
+    calculate('toArray' in angles ? numberVector(name, angles) : angles, opts);
+  return mathTyped(name, { any: compute, 'any, Object | undefined': compute }) as typeof compute;
+}
+
 function circularSums(
   angles: readonly number[],
   opts: CircularOptions
@@ -153,37 +174,37 @@ function circularSums(
  * @example
  * circmean([0.1, 0.2, 6.2]); // ~0.07236 (scipy circmean; wraps near 0)
  */
-export function circmean(angles: readonly number[], opts: CircularOptions = {}): number {
+export const circmean = /* @__PURE__ */ circularStatistic('circmean', (angles, opts) => {
   const { low = 0 } = opts;
   const { sinSum, cosSum, scale } = circularSums(angles, opts);
   let mean = Math.atan2(sinSum, cosSum);
   if (mean < 0) mean += TWO_PI;
   return mean / scale + low;
-}
+});
 
 /**
  * Circular variance `1 − R`, where `R = |Σcosθ + iΣsinθ| / n` is the mean
  * resultant length. `R ∈ [0, 1]`, so `circvar ∈ [0, 1]`.
  */
-export function circvar(angles: readonly number[], opts: CircularOptions = {}): number {
+export const circvar = /* @__PURE__ */ circularStatistic('circvar', (angles, opts) => {
   const n = angles.length;
   if (n === 0) throw new Error('circvar: angles must be non-empty');
   const { sinSum, cosSum } = circularSums(angles, opts);
   const R = Math.hypot(cosSum, sinSum) / n;
   return 1 - R;
-}
+});
 
 /**
  * Circular standard deviation `sqrt(−2·ln(R))` (matches `scipy.stats.circstd`
  * with the default `normalize=False` low/high dispersion measure).
  */
-export function circstd(angles: readonly number[], opts: CircularOptions = {}): number {
+export const circstd = /* @__PURE__ */ circularStatistic('circstd', (angles, opts) => {
   const n = angles.length;
   if (n === 0) throw new Error('circstd: angles must be non-empty');
   const { sinSum, cosSum } = circularSums(angles, opts);
   const R = Math.hypot(cosSum, sinSum) / n;
   return Math.sqrt(-2 * Math.log(R));
-}
+});
 
 /**
  * Von Mises probability density function (the circular analogue of the

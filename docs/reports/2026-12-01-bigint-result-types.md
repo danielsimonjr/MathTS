@@ -4,7 +4,7 @@ The November report counted 95 review entries. At revision `66700aa`, the checke
 
 ## Decision
 
-Use the operation’s mathematical contract to select the result type. Integer counts and selections on bigint inputs preserve bigint. Exact rational arithmetic can return Fraction. Real approximations on promoted bigint inputs use BigNumber. Keep the existing literal parser’s `numberFallback` option for non-integral input text. These rules also apply to collection elements. The open mixed-operand failures in #1875 still require implementation.
+Use the operation’s mathematical contract to select the result type. Integer counts and selections on bigint inputs preserve bigint. Exact rational arithmetic can return Fraction. Real approximations on promoted bigint inputs use BigNumber. Named irrational constants such as pi and e also use BigNumber at the active precision, including when combined with bigint operands. Keep the existing literal parser’s `numberFallback` option for non-integral input text. These rules also apply to collection elements. The open mixed-operand failures in #1875 still require implementation.
 
 ## Reviewed cases
 
@@ -52,6 +52,6 @@ Use the operation’s mathematical contract to select the result type. Integer c
 
 ### Order statistics
 
-**gap** (5 cases). Preserve selected bigint operands and integral exact medians. For an interpolated value with a nontrivial denominator, return a Fraction. MAD uses the same exact median rule.
+**gap** (4 median and MAD cases). Preserve selected bigint operands and integral exact medians. Quantile selection now preserves bigint, and interpolation uses exact rational weights.
 
 `mad#0: mad(10, 20, 30)`, `mad#1: mad([1, 2, 3])`, `median#0: median(5, 2, 7)`, `median#1: median([3, -1, 5, 7])`, `quantileSeq#2: quantileSeq([3, -1, 5, 7], 2)`.

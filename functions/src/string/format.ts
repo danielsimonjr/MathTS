@@ -1,4 +1,5 @@
 import { format as formatString } from '../utils/string.js';
+import { formatWithOptions } from '../utils/print.js';
 import { factory } from '../utils/factory.js';
 import type { TypedFunction } from '../core/function/typed.js';
 
@@ -134,7 +135,7 @@ export const createFormat = /* #__PURE__ */ factory(
      */
     return typed(name, {
       any: formatString,
-      'any, Object | function | number | BigNumber': formatString,
+      'any, Object | function | number | BigNumber | bigint': formatWithOptions,
     });
   }
 );

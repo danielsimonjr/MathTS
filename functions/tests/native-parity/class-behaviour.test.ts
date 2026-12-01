@@ -85,6 +85,7 @@ const ALIAS: Readonly<Record<string, { member?: string; fn?: string }>> = {
   'Complex.acoth': { fn: 'acoth' },
   'Complex.acsch': { fn: 'acsch' },
   'Complex.asech': { fn: 'asech' },
+  'DenseMatrix.rows': { member: 'rowList' },
   'DenseMatrix.columns': { fn: 'matrixColumns' },
 };
 

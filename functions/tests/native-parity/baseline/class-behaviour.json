@@ -3,9 +3,9 @@
   "mathjsVersion": "15.3.0",
   "counts": {
     "both-throw": 1,
-    "native-missing": 61,
-    "ok": 3548,
-    "value-differs": 13
+    "native-missing": 52,
+    "ok": 3563,
+    "value-differs": 7
   },
   "entries": [
     {
@@ -29,66 +29,6 @@
       }
     },
     {
-      "key": "BigNumber.prototype.toBinary(8)",
-      "cls": "value-differs",
-      "verdict": "gap",
-      "note": "toBinary/toHex/toOctal(significantDigits): decimal.js rounds to sd digits in binary exponent notation (-0b1.100011p+3); native ignores the argument",
-      "sample": {
-        "mathjs": "{\"k\":\"string\",\"v\":\"-0b1.100011p+3\"}",
-        "native": "{\"k\":\"string\",\"v\":\"-0b1100.010110000111111001101001100100100110101011010001001011110011\"}"
-      }
-    },
-    {
-      "key": "BigNumber.prototype.toFraction()",
-      "cls": "value-differs",
-      "verdict": "equivalent",
-      "note": "fraction(x) gives the exact Fraction 3/4; decimal.js returns [3, 4] as BigNumbers",
-      "sample": {
-        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":3},{\"k\":\"BigNumber\",\"v\":4}]}",
-        "native": "{\"k\":\"Fraction\",\"v\":0.75}"
-      }
-    },
-    {
-      "key": "BigNumber.prototype.toFraction(100)",
-      "cls": "value-differs",
-      "verdict": "gap",
-      "note": "best rational approximation with a maximum denominator (decimal.js toFraction(maxD): -1000/81); native fraction(x) is exact only",
-      "sample": {
-        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":-1000},{\"k\":\"BigNumber\",\"v\":81}]}",
-        "native": "{\"k\":\"Fraction\",\"v\":-0.123456789}"
-      }
-    },
-    {
-      "key": "BigNumber.prototype.toHex(4)",
-      "cls": "value-differs",
-      "verdict": "gap",
-      "note": "as toBinary(8)",
-      "sample": {
-        "mathjs": "{\"k\":\"string\",\"v\":\"-0x1.8b1p+3\"}",
-        "native": "{\"k\":\"string\",\"v\":\"-0xc.587e69926ad12f321cb2be2dcd98a4a713d59fda257ae3cbecd2fc91b676493\"}"
-      }
-    },
-    {
-      "key": "BigNumber.prototype.toNearest(bn(0.3))",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "note": "round to the nearest multiple of a step: no native member or function",
-      "sample": {
-        "mathjs": "{\"k\":\"BigNumber\",\"v\":0.9}",
-        "native": "TypeError: BigNumber has no method toNearest"
-      }
-    },
-    {
-      "key": "BigNumber.prototype.toOctal(3)",
-      "cls": "value-differs",
-      "verdict": "gap",
-      "note": "as toBinary(8)",
-      "sample": {
-        "mathjs": "{\"k\":\"string\",\"v\":\"-0o1.43p+3\"}",
-        "native": "{\"k\":\"string\",\"v\":\"-0o14.26077151444653211363103454537055633142445161172547755045365617\"}"
-      }
-    },
-    {
       "key": "BigNumber.prototype.valueOf()",
       "cls": "value-differs",
       "verdict": "by-design",
@@ -101,101 +41,11 @@
     {
       "key": "Complex.prototype.valueOf()",
       "cls": "value-differs",
-      "verdict": "needs-review",
-      "note": "native valueOf() is |z| (so z1 < z2 compares magnitudes); mathjs returns the string form",
+      "verdict": "by-design",
+      "note": "Native numeric coercion returns the magnitude, as documented in docs/datatypes/complex_numbers.md and tested in core/tests/types/complex.test.ts.",
       "sample": {
         "mathjs": "{\"k\":\"string\",\"v\":\"0.5 + 0.25i\"}",
         "native": "{\"k\":\"number\",\"v\":0.5590169944}"
-      }
-    },
-    {
-      "key": "Complex.static.E",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "note": "Complex constants ZERO ONE I PI E EPSILON INFINITY NAN (pass 1 work package 9)",
-      "sample": {
-        "mathjs": "{\"k\":\"Complex\",\"v\":[2.718281828,0]}",
-        "native": "TypeError: Complex.E is not defined"
-      }
-    },
-    {
-      "key": "Complex.static.EPSILON",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "note": "Complex constants ZERO ONE I PI E EPSILON INFINITY NAN (pass 1 work package 9)",
-      "sample": {
-        "mathjs": "{\"k\":\"number\",\"v\":1e-15}",
-        "native": "TypeError: Complex.EPSILON is not defined"
-      }
-    },
-    {
-      "key": "Complex.static.I",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "note": "Complex constants ZERO ONE I PI E EPSILON INFINITY NAN (pass 1 work package 9)",
-      "sample": {
-        "mathjs": "{\"k\":\"Complex\",\"v\":[0,1]}",
-        "native": "TypeError: Complex.I is not defined"
-      }
-    },
-    {
-      "key": "Complex.static.INFINITY",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "note": "Complex constants ZERO ONE I PI E EPSILON INFINITY NAN (pass 1 work package 9)",
-      "sample": {
-        "mathjs": "{\"k\":\"Complex\",\"v\":[\"Infinity\",\"Infinity\"]}",
-        "native": "TypeError: Complex.INFINITY is not defined"
-      }
-    },
-    {
-      "key": "Complex.static.NAN",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "note": "Complex constants ZERO ONE I PI E EPSILON INFINITY NAN (pass 1 work package 9)",
-      "sample": {
-        "mathjs": "{\"k\":\"Complex\",\"v\":[\"NaN\",\"NaN\"]}",
-        "native": "TypeError: Complex.NAN is not defined"
-      }
-    },
-    {
-      "key": "Complex.static.ONE",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "note": "Complex constants ZERO ONE I PI E EPSILON INFINITY NAN (pass 1 work package 9)",
-      "sample": {
-        "mathjs": "{\"k\":\"Complex\",\"v\":[1,0]}",
-        "native": "TypeError: Complex.ONE is not defined"
-      }
-    },
-    {
-      "key": "Complex.static.PI",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "note": "Complex constants ZERO ONE I PI E EPSILON INFINITY NAN (pass 1 work package 9)",
-      "sample": {
-        "mathjs": "{\"k\":\"Complex\",\"v\":[3.141592654,0]}",
-        "native": "TypeError: Complex.PI is not defined"
-      }
-    },
-    {
-      "key": "Complex.static.ZERO",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "note": "Complex constants ZERO ONE I PI E EPSILON INFINITY NAN (pass 1 work package 9)",
-      "sample": {
-        "mathjs": "{\"k\":\"Complex\",\"v\":[0,0]}",
-        "native": "TypeError: Complex.ZERO is not defined"
-      }
-    },
-    {
-      "key": "DenseMatrix.prototype.rows()",
-      "cls": "value-differs",
-      "verdict": "gap",
-      "note": "mathjs rows() returns the rows as matrices; native rows() is the row count (row(M, i) gives one row)",
-      "sample": {
-        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":2}]}]},{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"num...",
-        "native": "{\"k\":\"number\",\"v\":2}"
       }
     },
     {

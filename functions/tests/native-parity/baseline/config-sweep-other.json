@@ -4,14 +4,13 @@
   "counts": {
     "both-throw": 1,
     "kind-differs": 1,
-    "kind-differs->ok": 6,
+    "kind-differs->ok": 7,
     "mathjs-throws-native-returns": 2,
     "ok": 68,
     "ok->both-throw": 9,
-    "ok->kind-differs": 3,
     "ok->mathjs-throws-native-returns": 12,
     "ok->value-differs": 14,
-    "same-as-default": 8111,
+    "same-as-default": 8113,
     "value-differs": 1,
     "value-differs->ok": 1
   },
@@ -107,14 +106,12 @@
       }
     },
     {
-      "key": "precision:20|compare(Unit,Unit)",
-      "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "the result type does not follow config.number: compare(...), re/im and unary plus of a boolean/string give a number where mathjs gives the configured type (BigNumber, Fraction, bigint)",
+      "key": "precision:20|compare(BigNumber,BigNumber)",
+      "cls": "kind-differs->ok",
       "sample": {
-        "args": "unit(2 m), unit(2 m)",
+        "args": "bn(2), bn(2)",
         "mathjs": "{\"k\":\"BigNumber\",\"v\":0}",
-        "native": "{\"k\":\"number\",\"v\":0}"
+        "native": "{\"k\":\"BigNumber\",\"v\":0}"
       }
     },
     {
@@ -279,28 +276,6 @@
         "args": "x=>add(x,1), dense([1,2]), unit(2 m), {a:2}",
         "mathjs": "TypeError: Unexpected type of argument in function addScalar (expected: Unit, actual: number, index: 1)",
         "native": "TypeError: Too few arguments in function add (expected: any, index: 2)"
-      }
-    },
-    {
-      "key": "precision:20|unaryPlus(boolean)",
-      "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "the result type does not follow config.number: compare(...), re/im and unary plus of a boolean/string give a number where mathjs gives the configured type (BigNumber, Fraction, bigint)",
-      "sample": {
-        "args": "true",
-        "mathjs": "{\"k\":\"BigNumber\",\"v\":1}",
-        "native": "{\"k\":\"number\",\"v\":1}"
-      }
-    },
-    {
-      "key": "precision:20|unaryPlus(string)",
-      "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "the result type does not follow config.number: compare(...), re/im and unary plus of a boolean/string give a number where mathjs gives the configured type (BigNumber, Fraction, bigint)",
-      "sample": {
-        "args": "\"2\"",
-        "mathjs": "{\"k\":\"BigNumber\",\"v\":2}",
-        "native": "{\"k\":\"number\",\"v\":2}"
       }
     },
     {

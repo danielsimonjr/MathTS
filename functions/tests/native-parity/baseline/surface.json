@@ -23,9 +23,8 @@
       "value-differs": 5
     },
     "classes": {
-      "BigNumber:by-design": 97,
+      "BigNumber:by-design": 95,
       "Chain:by-design": 80,
-      "Complex:missing": 8,
       "DenseMatrix:alias": 1,
       "Fraction:alias": 7
     }
@@ -504,21 +503,7 @@
     {
       "surface": "BigNumber",
       "side": "prototype",
-      "name": "toFraction",
-      "status": "by-design",
-      "ref": "core decimal, not decimal.js (#1824)"
-    },
-    {
-      "surface": "BigNumber",
-      "side": "prototype",
       "name": "toHex",
-      "status": "by-design",
-      "ref": "core decimal, not decimal.js (#1824)"
-    },
-    {
-      "surface": "BigNumber",
-      "side": "prototype",
-      "name": "toNearest",
       "status": "by-design",
       "ref": "core decimal, not decimal.js (#1824)"
     },
@@ -1510,54 +1495,6 @@
       "ref": "a constant, not a function of the chain value (#1860)"
     },
     {
-      "surface": "Complex",
-      "side": "static",
-      "name": "E",
-      "status": "missing"
-    },
-    {
-      "surface": "Complex",
-      "side": "static",
-      "name": "EPSILON",
-      "status": "missing"
-    },
-    {
-      "surface": "Complex",
-      "side": "static",
-      "name": "I",
-      "status": "missing"
-    },
-    {
-      "surface": "Complex",
-      "side": "static",
-      "name": "INFINITY",
-      "status": "missing"
-    },
-    {
-      "surface": "Complex",
-      "side": "static",
-      "name": "NAN",
-      "status": "missing"
-    },
-    {
-      "surface": "Complex",
-      "side": "static",
-      "name": "ONE",
-      "status": "missing"
-    },
-    {
-      "surface": "Complex",
-      "side": "static",
-      "name": "PI",
-      "status": "missing"
-    },
-    {
-      "surface": "Complex",
-      "side": "static",
-      "name": "ZERO",
-      "status": "missing"
-    },
-    {
       "surface": "DenseMatrix",
       "side": "prototype",
       "name": "rows",
@@ -1617,14 +1554,14 @@
   "nativeExtraPrototypeNames": {
     "Complex": 13,
     "Fraction": 26,
-    "BigNumber": 28,
+    "BigNumber": 29,
     "Unit": 3,
     "DenseMatrix": 6,
     "SparseMatrix": 6,
     "Range": 0,
     "Index": 1,
     "ResultSet": 0,
-    "Chain": 373,
+    "Chain": 463,
     "Parser": 0,
     "Help": 0,
     "AccessorNode": 3,
