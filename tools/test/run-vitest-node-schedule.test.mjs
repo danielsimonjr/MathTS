@@ -162,3 +162,60 @@ test('a malformed RUN_VITEST_NODE_POOL_SHARDS fails the run', async () => {
     cleanup();
   }
 });
+
+/** Runs the fixture runner with arguments and returns its exit code. */
+function runRunnerWith(root, args) {
+  return new Promise((resolve, reject) => {
+    const child = spawn(
+      process.execPath,
+      [join(root, 'tools', 'test', 'run-vitest-node.mjs'), ...args],
+      {
+        cwd: root,
+        stdio: ['ignore', 'ignore', 'ignore'],
+        env: { ...process.env, RUN_VITEST_NODE_CONCURRENCY: '4' },
+      }
+    );
+    child.on('error', reject);
+    child.on('close', (code) => resolve(code));
+  });
+}
+
+test('--changed limits every vitest item to the tests of the changed files', async () => {
+  const { root, argvLog, cleanup } = makeFixture(['core', 'functions', 'compat']);
+  try {
+    assert.equal(await runRunnerWith(root, ['--changed', 'abc1234']), 0);
+    const argvs = readArgvs(argvLog);
+    assert.ok(argvs.length >= 4, `expected every item to run, got ${argvs.length}`);
+    for (const argv of argvs) {
+      assert.ok(argv.includes('--changed=abc1234'), JSON.stringify(argv));
+      assert.ok(argv.includes('--passWithNoTests'), JSON.stringify(argv));
+    }
+  } finally {
+    cleanup();
+  }
+});
+
+test('a run without --changed passes no changed-files flag', async () => {
+  const { root, argvLog, cleanup } = makeFixture(['core', 'compat']);
+  try {
+    assert.equal(await runRunnerWith(root, []), 0);
+    for (const argv of readArgvs(argvLog)) {
+      assert.ok(!argv.some((a) => String(a).startsWith('--changed')), JSON.stringify(argv));
+      assert.ok(!argv.includes('--passWithNoTests'), JSON.stringify(argv));
+    }
+  } finally {
+    cleanup();
+  }
+});
+
+test('--changed without a base, or an unknown argument, fails the run', async () => {
+  for (const args of [['--changed'], ['--changed', '--other'], ['--chnaged=abc']]) {
+    const { root, argvLog, cleanup } = makeFixture(['core', 'compat']);
+    try {
+      assert.equal(await runRunnerWith(root, args), 1, JSON.stringify(args));
+      assert.deepEqual(readArgvs(argvLog), [], 'no test process starts');
+    } finally {
+      cleanup();
+    }
+  }
+});

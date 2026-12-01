@@ -27,6 +27,10 @@
  * temp file and printed inside its `::group::` when the batch completes, in item order, with
  * stdout drain so CI pipes never truncate the summary.
  *
+ * `--changed <base>` limits every vitest item to the test files that the changes since the
+ * commit `<base>` affect (vitest `--changed`), and an item with no such file passes. A pull
+ * request uses it. Without the argument, every test file runs.
+ *
  * Prerequisite: `bun run build:wasm && bun run build`.
  */
 import { spawn } from 'node:child_process';
@@ -42,6 +46,31 @@ if (typeof globalThis.Bun !== 'undefined') {
 }
 
 const vitestBin = join(repoRoot, 'node_modules', 'vitest', 'vitest.mjs');
+
+/**
+ * Reads the base commit of `--changed <base>` or `--changed=<base>` from the arguments.
+ * @param {string[]} argv the arguments after the script path
+ * @returns {string | undefined} the base, or undefined when every test file must run
+ * @throws {Error} on an unknown argument or a missing base
+ */
+function changedBase(argv) {
+  let base;
+  for (let i = 0; i < argv.length; i++) {
+    const arg = argv[i];
+    if (arg === '--changed') base = argv[++i] ?? '';
+    else if (arg.startsWith('--changed=')) base = arg.slice('--changed='.length);
+    else throw new Error(`run-vitest-node: unknown argument "${arg}"`);
+    if (base === '' || base.startsWith('-')) {
+      throw new Error('run-vitest-node: --changed needs a base commit');
+    }
+  }
+  return base;
+}
+
+const changedSince = changedBase(process.argv.slice(2));
+/** The vitest flags of the changed-files mode; empty when every test file runs. */
+const changedFlags =
+  changedSince === undefined ? [] : [`--changed=${changedSince}`, '--passWithNoTests'];
 const FUNCTION_SHARDS = 4;
 const concurrency = Math.max(
   1,
@@ -78,7 +107,7 @@ function poolShards(spec) {
  * @returns {string[]}
  */
 function vitestWorkerArgs() {
-  return [`--maxWorkers=${vitestWorkersPerItem}`];
+  return [`--maxWorkers=${vitestWorkersPerItem}`, ...changedFlags];
 }
 
 /**
@@ -125,7 +154,7 @@ function collectItems() {
         items.push({
           label: `vitest ${dir}`,
           cwd,
-          args: [vitestBin, 'run', `--maxWorkers=${machineCpus}`],
+          args: [vitestBin, 'run', `--maxWorkers=${machineCpus}`, ...changedFlags],
           isVitest: true,
         });
       } else if ((shardsByDir[dir] ?? 1) > 1) {
@@ -220,7 +249,7 @@ function formatDuration(ms) {
 console.log(
   `[runtime-probe] runner process.version=${process.version} typeof Bun=${typeof globalThis.Bun} ` +
     `cpus=${machineCpus} concurrency=${concurrency} vitestWorkersPerItem=${vitestWorkersPerItem} ` +
-    `shardFunctions=${shardFunctions}`
+    `shardFunctions=${shardFunctions} changedSince=${changedSince ?? 'none (every test file)'}`
 );
 
 const items = collectItems();

@@ -249,6 +249,14 @@ separate future project. Key source files in `workbook/src/`:
 
 **Gotcha**: Always `import { describe, it, expect } from 'vitest'` explicitly in test files. The `globals` setting is inconsistent across package configs.
 
+**CI test tiers.** The `Detect changes` step (`.github/actions/detect-changes`) gives each job a `full_suite` value.
+
+- **Full tier**: every test file on Node 22 and Node 24 (`node tools/test/run-vitest-node.mjs`), and the Coverage run with the skip budget and the coverage floors. It runs on a push to `main`, on the nightly run, on a manual run, on the release pull request (`changeset-release/main`), and on a pull request that changes a path of the `full-suite-paths` input (lockfile, a `package.json`, a tsconfig, a vitest or tsdown config, `turbo.json`, `.github/`, `tools/`, `assembly/`).
+- **Fast tier**: every other pull request. Test (22.x) runs `node tools/test/run-vitest-node.mjs --changed <base>`: the test files that the changes affect. Test (24.x) builds and runs the dist smoke test. Coverage ends after the `Detect changes` step. Compile & Lint, Browser and Benchmark baseline do not change.
+- The fast tier does not select a test that reads another package through its built `dist`. A change in `functions` does not select the `compat` suite. The full tier on `main` runs it after the merge, so read the CI result of `main` after a merge.
+- A bot pushes the release branch, and such a push starts no workflow. Start the full tier on it by hand: `gh workflow run ci.yml --ref changeset-release/main`.
+- To run the full tier on another branch, use the same command with that branch.
+
 **CI gates beyond pass/fail** (each runs locally with `node`, never `bun run`):
 
 - **Skip budget** (`node tools/test/check-skip-budget.mjs test-output.log`, after `bun run test:coverage 2>&1 | tee test-output.log` — the Coverage job's single run; the parser also still reads a plain `bun run test` log): fails when any suite skips more tests than `tools/test/skip-baseline.json` allows, skips fewer (lower the baseline in the same change), or prints no summary. Nine WASM-tier suites once skipped on every machine for months, 57 tests, while every gate stayed green. Turbo labels task output differently on GitHub Actions (no `pkg:test:` line prefixes; each task wrapped in `::group::@scope/pkg:test` … `::endgroup::`, and a live `bun test` nests a group per test file inside it), so the parser reads both, tracking groups as a stack; `node --test tools/test/check-skip-budget.test.mjs` pins them. To reproduce CI's log locally run `TURBO_FORCE=true GITHUB_ACTIONS=true bun run test:coverage`: without `TURBO_FORCE`, cache hits replay output recorded outside GitHub Actions, which has no nested groups.

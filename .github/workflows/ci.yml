@@ -612,12 +612,22 @@ jobs:
 
       # Every package's tests under vitest on the matrix Node, plus the root suites
       # and the assembly Node test scripts. Prints a `[runtime-probe]` line.
-      # A pull request runs the suite on Node 22, the lowest supported Node. The Node 24
-      # leg of a pull request builds and runs the dist smoke test only. A push to `main`,
-      # the nightly run and a manual run execute the suite on both Node versions.
+      # The full tier (`full_suite` of the Detect changes step): every test file, on both
+      # Node versions. It runs on a push to `main`, on the nightly run, on a manual run, on
+      # the release pull request and on a pull request that changes a build, test or CI file.
       - name: Test on Node ${{ matrix.node-version }} (vitest)
-        if: steps.changes.outputs.docs_only != 'true' && (matrix.node-version == '22.x' || github.event_name != 'pull_request')
+        if: steps.changes.outputs.docs_only != 'true' && steps.changes.outputs.full_suite == 'true'
         run: node tools/test/run-vitest-node.mjs
+
+      # The fast tier, for every other pull request: the test files that the changes
+      # affect (vitest `--changed`), on Node 22, the lowest supported Node. The Node 24 leg
+      # builds and runs the dist smoke test only. A test that reads another package through
+      # its built `dist` is not selected: the full tier on `main` runs it after the merge.
+      - name: Test the changed files on Node ${{ matrix.node-version }} (vitest)
+        if: steps.changes.outputs.docs_only != 'true' && steps.changes.outputs.full_suite != 'true' && matrix.node-version == '22.x'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: node tools/test/run-vitest-node.mjs --changed "$BASE_SHA"
 
       # Import each published package by name (Node resolves its `exports`) and call
       # one representative function from the built dist.
@@ -647,17 +657,17 @@ jobs:
         uses: ./.github/actions/detect-changes
 
       - name: Setup Bun
-        if: steps.changes.outputs.docs_only != 'true'
+        if: steps.changes.outputs.docs_only != 'true' && steps.changes.outputs.full_suite == 'true'
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
           bun-version-file: package.json
 
       - name: Check Bun matches the packageManager pin
-        if: steps.changes.outputs.docs_only != 'true'
+        if: steps.changes.outputs.docs_only != 'true' && steps.changes.outputs.full_suite == 'true'
         run: node tools/test/check-bun-version.mjs
 
       - name: Install dependencies
-        if: steps.changes.outputs.docs_only != 'true'
+        if: steps.changes.outputs.docs_only != 'true' && steps.changes.outputs.full_suite == 'true'
         run: bun install --frozen-lockfile
 
       # `bun run build` compiles the AssemblyScript wasm itself: turbo.json orders
@@ -665,7 +675,7 @@ jobs:
       # copy-wasm.mjs steps fail when the binary is missing. (A separate `build:wasm` step
       # used to paper over a race between that copy and `asc`.)
       - name: Build
-        if: steps.changes.outputs.docs_only != 'true'
+        if: steps.changes.outputs.docs_only != 'true' && steps.changes.outputs.full_suite == 'true'
         run: bun run build
 
       # The Bun-runtime suite, ONCE: `bun run test:coverage` runs every package's suite
@@ -676,7 +686,7 @@ jobs:
       # on a Node version. Node 22 is set up so that a tool that starts real Node sees the
       # runtime that the former Test (22.x) run of this step saw.
       - name: Setup Node.js 22
-        if: steps.changes.outputs.docs_only != 'true'
+        if: steps.changes.outputs.docs_only != 'true' && steps.changes.outputs.full_suite == 'true'
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: 22.x
@@ -684,8 +694,11 @@ jobs:
       # `shell: bash` makes GitHub run this with `-eo pipefail`, so `tee` cannot mask a failure.
       # TURBO_CONCURRENCY=2: ubuntu-latest (26.04) once aborted this job with SIGABRT /
       # "Out of memory" (exit 137) when Turbo ran every package's coverage task at once.
+      # The coverage run executes every test file on the Bun runtime, so it belongs to the
+      # full tier. On the fast tier this job ends after the Detect changes step: its check
+      # still reports.
       - name: Test with coverage (Bun runtime, single run)
-        if: steps.changes.outputs.docs_only != 'true'
+        if: steps.changes.outputs.docs_only != 'true' && steps.changes.outputs.full_suite == 'true'
         shell: bash
         run: bun run test:coverage 2>&1 | tee test-output.log
         env:
@@ -697,19 +710,19 @@ jobs:
       # reads the `test:coverage` tasks of the single run above (and still accepts a plain
       # `bun run test` log): its own tests run first.
       - name: Skip budget
-        if: steps.changes.outputs.docs_only != 'true'
+        if: steps.changes.outputs.docs_only != 'true' && steps.changes.outputs.full_suite == 'true'
         run: |
           node --test tools/test/check-skip-budget.test.mjs
           node tools/test/check-skip-budget.mjs test-output.log
 
       - name: Per-package coverage floors
-        if: steps.changes.outputs.docs_only != 'true'
+        if: steps.changes.outputs.docs_only != 'true' && steps.changes.outputs.full_suite == 'true'
         run: |
           node --test tools/test/check-coverage-floors.test.mjs
           node tools/test/check-coverage-floors.mjs
 
       - name: Upload coverage to Codecov
-        if: steps.changes.outputs.docs_only != 'true'
+        if: steps.changes.outputs.docs_only != 'true' && steps.changes.outputs.full_suite == 'true'
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
