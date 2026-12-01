@@ -282,14 +282,6 @@ export const EXAMPLE_PATTERNS: ReadonlyArray<VerdictPattern> = [
     /^ok->kind-differs$/,
   ],
   [
-    /^eval\|bigint\|quantileSeq#2:/,
-    v(
-      'gap',
-      'Order statistics should preserve bigint selections and exact rational interpolation. (#1875)'
-    ),
-    /^ok->kind-differs$/,
-  ],
-  [
     /^unsafe\|/,
     v('by-design', 'assignment and function definition need { unsafe: true } (#1824, plan S3)'),
   ],
