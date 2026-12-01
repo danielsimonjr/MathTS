@@ -1,3 +1,6 @@
+import { mathTyped } from '@danielsimonjr/mathts-core';
+import { type VectorMatrix } from '../typed/number-matrix.js';
+import { matrixVector, matrixResult, type OutputMatrix } from '../typed/vector-transform.js';
 import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 /**
  * Regular-grid N-D multilinear interpolation — `scipy.interpolate.interpn`
@@ -99,11 +102,26 @@ function locateOnAxis(grid: readonly number[], x: number): AxisLocation {
  * const vals = xs.map((x) => ys.map((y) => x + y)); // f(x,y) = x + y
  * interpn([xs, ys], vals, [[0.5, 0.5]]); // [1] (exact — f is affine)
  */
-export function interpn(
+export const interpn = /* @__PURE__ */ mathTyped('interpn', {
+  'any, any, any': interpolateGrid,
+}) as {
+  (
+    grids: NativeMatrixInput<readonly (readonly number[])[]>,
+    values: NDArrayInput | VectorMatrix,
+    query: readonly (readonly number[])[]
+  ): number[];
+  (
+    grids: NativeMatrixInput<readonly (readonly number[])[]>,
+    values: NDArrayInput | VectorMatrix,
+    query: VectorMatrix
+  ): OutputMatrix;
+};
+
+function interpolateGrid(
   gridsInput: NativeMatrixInput<readonly (readonly number[])[]>,
-  values: NDArrayInput,
+  values: NDArrayInput | VectorMatrix,
   queryInput: NativeMatrixInput<readonly (readonly number[])[]>
-): number[] {
+): number[] | OutputMatrix {
   const query: readonly (readonly number[])[] = nativeMatrixRows(queryInput);
   const grids: readonly (readonly number[])[] = nativeMatrixRows(gridsInput);
   if (grids.length === 0) throw new Error('interpn: at least one grid axis is required');
@@ -119,7 +137,7 @@ export function interpn(
 
   const dims = grids.length;
   const shape = grids.map((g) => g.length);
-  const flat = flattenND(values, shape);
+  const flat = flattenND(matrixVector(values) ? (values.toArray() as NDArrayInput) : values, shape);
 
   const strides = new Array<number>(dims);
   strides[dims - 1] = 1;
@@ -127,7 +145,7 @@ export function interpn(
 
   const numCorners = 1 << dims;
 
-  return query.map((q) => {
+  const result = query.map((q) => {
     if (q.length !== dims) {
       throw new Error(`interpn: query point has ${q.length} coordinates, expected ${dims}`);
     }
@@ -147,4 +165,11 @@ export function interpn(
     }
     return result;
   });
+  return matrixVector(queryInput)
+    ? matrixResult(
+        queryInput,
+        result.map((v) => [v]),
+        [result.length, 1]
+      )
+    : result;
 }
