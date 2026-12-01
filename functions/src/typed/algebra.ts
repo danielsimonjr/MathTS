@@ -211,7 +211,7 @@ function determinant(matrix: number[][]): f64 {
  * Coefficients are ordered by ascending power: coeffs[i] is the
  * coefficient of x^i. E.g., [1, 2, 3] represents 1 + 2x + 3x^2.
  *
- * @param coeffs - Coefficient array (index = power)
+ * @param input - Coefficient vector (index = power)
  * @param x - Point at which to evaluate
  * @returns The polynomial value at x
  *
