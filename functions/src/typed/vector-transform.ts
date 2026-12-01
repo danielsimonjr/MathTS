@@ -1,0 +1,77 @@
+import { mathTyped } from '@danielsimonjr/mathts-core';
+import {
+  DenseMatrix,
+  SparseMatrix,
+  isNativeMatrix,
+  isSparseMatrix as isNativeSparse,
+} from '@danielsimonjr/mathts-matrix';
+import { denseOfSize, sparseOfSize } from '../factories/matrix-bridge.js';
+import { isMatrix, isSparseMatrix } from '../utils/is.js';
+import { collectionSize, vectorMatrixEntries, type VectorMatrix } from './number-matrix.js';
+
+type OutputMatrix =
+  DenseMatrix | SparseMatrix | ReturnType<typeof denseOfSize> | ReturnType<typeof sparseOfSize>;
+
+function matrixVector(x: unknown): x is VectorMatrix {
+  return isMatrix(x) || isNativeMatrix(x);
+}
+
+/** Put transformed samples back in the input vector's orientation and storage. */
+function vectorResult(input: VectorMatrix, samples: number[]): OutputMatrix {
+  const shape = collectionSize(input);
+  if (shape.length === 1) return denseOfSize(samples, [samples.length]);
+  const row = shape[0] === 1;
+  const dims = row ? [1, samples.length] : [samples.length, 1];
+  const data = row ? [samples] : samples.map((x) => [x]);
+  if (isNativeMatrix(input)) {
+    const dense = samples.length
+      ? DenseMatrix.fromArray(data)
+      : DenseMatrix.zeros(dims[0], dims[1]);
+    return isNativeSparse(input) ? SparseMatrix.fromDense(dense) : dense;
+  }
+  return isSparseMatrix(input) ? sparseOfSize(data, dims) : denseOfSize(data, dims);
+}
+
+type Unary<Extra extends (number | string)[]> = (a: number[], ...extra: Extra) => number[];
+type Binary<Extra extends number[]> = (a: number[], b: number[], ...extra: Extra) => number[];
+
+/** A typed public transform uses the existing array kernel for each vector representation. */
+export function unaryVectorTransform<Extra extends (number | string)[]>(
+  name: string,
+  kernel: Unary<Extra>,
+  ...parameters: { [K in keyof Extra]: Extra[K] extends number ? 'number' : 'string' }
+) {
+  return mathTyped(name, {
+    [['any', ...parameters].join(', ')]: (a: number[] | VectorMatrix, ...extra: Extra) =>
+      matrixVector(a)
+        ? vectorResult(a, kernel(vectorMatrixEntries(name, a) as number[], ...extra))
+        : kernel(a, ...extra),
+  }) as Unary<Extra> & ((a: VectorMatrix, ...extra: Extra) => OutputMatrix);
+}
+
+/** A binary vector transform takes its result kind from the first matrix operand. */
+export function binaryVectorTransform<Extra extends number[]>(
+  name: string,
+  kernel: Binary<Extra>,
+  ...parameters: { [K in keyof Extra]: 'number' }
+) {
+  return mathTyped(name, {
+    [['any', 'any', ...parameters].join(', ')]: (
+      a: number[] | VectorMatrix,
+      b: number[] | VectorMatrix,
+      ...extra: Extra
+    ) => {
+      const left = matrixVector(a);
+      const right = matrixVector(b);
+      const samples = kernel(
+        left ? (vectorMatrixEntries(name, a) as number[]) : a,
+        right ? (vectorMatrixEntries(name, b) as number[]) : b,
+        ...extra
+      );
+      if (left) return vectorResult(a, samples);
+      return right ? vectorResult(b, samples) : samples;
+    },
+  }) as Binary<Extra> &
+    ((a: VectorMatrix, b: number[] | VectorMatrix, ...extra: Extra) => OutputMatrix) &
+    ((a: number[], b: VectorMatrix, ...extra: Extra) => OutputMatrix);
+}
