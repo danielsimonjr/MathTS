@@ -13,11 +13,11 @@
     "not-run": 10,
     "ok": 1786,
     "ok->both-throw": 136,
-    "ok->kind-differs": 106,
+    "ok->kind-differs": 109,
     "ok->mathjs-throws-native-returns": 270,
     "ok->native-missing": 18,
     "ok->value-differs": 33,
-    "same-as-default": 3060,
+    "same-as-default": 3057,
     "value-differs": 16,
     "value-differs->both-throw": 8,
     "value-differs->mathjs-throws-native-returns": 2,
@@ -891,6 +891,14 @@
       }
     },
     {
+      "key": "eval|Fraction|atan2#1: angle = 60 deg in rad",
+      "cls": "ok->kind-differs",
+      "sample": {
+        "mathjs": "{\"k\":\"Unit\",\"v\":[{\"k\":\"Fraction\",\"v\":1.047197551},\"rad\"]}",
+        "native": "{\"k\":\"Unit\",\"v\":[{\"k\":\"BigNumber\",\"v\":1.047197551},\"rad\"]}"
+      }
+    },
+    {
       "key": "eval|Fraction|atan2#2: x = cos(angle)",
       "cls": "ok->mathjs-throws-native-returns",
       "sample": {
@@ -1104,6 +1112,14 @@
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
         "native": "{\"k\":\"Unit\",\"v\":[{\"k\":\"Fraction\",\"v\":0.0325},\"cm\"]}"
+      }
+    },
+    {
+      "key": "eval|Fraction|clone#2: clone(45 deg)",
+      "cls": "ok->kind-differs",
+      "sample": {
+        "mathjs": "{\"k\":\"Unit\",\"v\":[{\"k\":\"Fraction\",\"v\":0.7853981634},\"deg\"]}",
+        "native": "{\"k\":\"Unit\",\"v\":[{\"k\":\"BigNumber\",\"v\":0.7853981634},\"deg\"]}"
       }
     },
     {
@@ -3217,6 +3233,14 @@
       }
     },
     {
+      "key": "eval|Fraction|unit#3: unit(\"23 deg\")",
+      "cls": "ok->kind-differs",
+      "sample": {
+        "mathjs": "{\"k\":\"Unit\",\"v\":[{\"k\":\"Fraction\",\"v\":0.401425728},\"deg\"]}",
+        "native": "{\"k\":\"Unit\",\"v\":[{\"k\":\"BigNumber\",\"v\":0.401425728},\"deg\"]}"
+      }
+    },
+    {
       "key": "eval|Fraction|xgcd#0: xgcd(8, 12)",
       "cls": "kind-differs->mathjs-throws-native-returns",
       "sample": {
@@ -3423,11 +3447,11 @@
     {
       "key": "eval|bigint|atan2#1: angle = 60 deg in rad",
       "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "The radian magnitude contains pi; its finite Fraction is only an approximation.",
+      "verdict": "by-design",
+      "note": "An exact input scaled by pi has a decimal BigNumber magnitude in the native Unit. (#1875)",
       "sample": {
         "mathjs": "{\"k\":\"Unit\",\"v\":[{\"k\":\"number\",\"v\":1.047197551},\"rad\"]}",
-        "native": "{\"k\":\"Unit\",\"v\":[{\"k\":\"Fraction\",\"v\":1.047197551},\"rad\"]}"
+        "native": "{\"k\":\"Unit\",\"v\":[{\"k\":\"BigNumber\",\"v\":1.047197551},\"rad\"]}"
       }
     },
     {
@@ -3557,11 +3581,11 @@
     {
       "key": "eval|bigint|clone#2: clone(45 deg)",
       "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
+      "verdict": "by-design",
+      "note": "An exact input scaled by pi has a decimal BigNumber magnitude in the native Unit. (#1875)",
       "sample": {
         "mathjs": "{\"k\":\"Unit\",\"v\":[{\"k\":\"number\",\"v\":0.7853981634},\"deg\"]}",
-        "native": "{\"k\":\"Unit\",\"v\":[{\"k\":\"Fraction\",\"v\":0.7853981634},\"deg\"]}"
+        "native": "{\"k\":\"Unit\",\"v\":[{\"k\":\"BigNumber\",\"v\":0.7853981634},\"deg\"]}"
       }
     },
     {

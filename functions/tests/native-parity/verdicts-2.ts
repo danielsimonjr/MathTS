@@ -71,11 +71,14 @@ const STRING_ADD = v(
   'gap',
   'add and multiply refuse string operands (their variadic fast paths check the type first); subtract, divide, pow and the others convert strings like mathjs'
 );
+const IRRATIONAL_UNIT = v(
+  'by-design',
+  'An exact input scaled by pi has a decimal BigNumber magnitude in the native Unit. (#1875)'
+);
+
 export const EXAMPLE_VERDICTS: Readonly<Record<string, Verdict>> = {
-  'eval|bigint|atan2#1: angle = 60 deg in rad': v(
-    'gap',
-    'The radian magnitude contains pi; its finite Fraction is only an approximation.'
-  ),
+  'eval|bigint|atan2#1: angle = 60 deg in rad': IRRATIONAL_UNIT,
+  'eval|bigint|clone#2: clone(45 deg)': IRRATIONAL_UNIT,
   'eval|default|add#4: "2.3" + "4"': STRING_ADD,
   'eval|default|eigs#1: eigs([[1, 2, 3], [4, 5, 6], [7, 8, 9]], { precision: 1e-6, eigenvectors: false })':
     v(
