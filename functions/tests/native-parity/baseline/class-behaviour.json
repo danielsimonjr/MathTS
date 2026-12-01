@@ -4,8 +4,8 @@
   "counts": {
     "both-throw": 1,
     "native-missing": 60,
-    "ok": 3554,
-    "value-differs": 8
+    "ok": 3555,
+    "value-differs": 7
   },
   "entries": [
     {
@@ -126,16 +126,6 @@
       "sample": {
         "mathjs": "{\"k\":\"Complex\",\"v\":[0,0]}",
         "native": "TypeError: Complex.ZERO is not defined"
-      }
-    },
-    {
-      "key": "DenseMatrix.prototype.rows()",
-      "cls": "value-differs",
-      "verdict": "gap",
-      "note": "mathjs rows() returns the rows as matrices; native rows() is the row count (row(M, i) gives one row)",
-      "sample": {
-        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":2}]}]},{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"num...",
-        "native": "{\"k\":\"number\",\"v\":2}"
       }
     },
     {

@@ -286,10 +286,6 @@ export const CLASS_VERDICTS: Readonly<Record<string, Verdict>> = {
     'by-design',
     'core decimal (#1824): valueOf is the number; decimal.js returns the string'
   ),
-  'DenseMatrix.prototype.rows()': v(
-    'gap',
-    'mathjs rows() returns the rows as matrices; native rows() is the row count (row(M, i) gives one row)'
-  ),
   'DenseMatrix.prototype.toJSON()': v('equivalent', 'native omits an undefined datatype field'),
   'SparseMatrix.prototype.toJSON()': v('equivalent', 'native omits an undefined datatype field'),
   'Fraction.prototype.toJSON()': v(
