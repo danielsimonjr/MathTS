@@ -31,6 +31,16 @@ export { cohensD, hedgesG, glassDelta, rankBiserial, etaSquared } from '../stats
 
 // Signal processing functions (parallel-first)
 export * from './signal.js';
+export { cwt, idwt, wavedec, waverec } from '../signal/wavelets.js';
+export {
+  findPeaks,
+  peakWidths,
+  csd,
+  coherence,
+  stft,
+  istft,
+  decimate,
+} from '../signal/spectral-peaks.js';
 export { typedSignal } from './signal.js';
 
 // Bitwise functions (Int32Array elementwise via ComputePool)
