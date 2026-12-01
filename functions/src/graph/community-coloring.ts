@@ -1,3 +1,4 @@
+import { vertexStatistic } from './vertex-results.js';
 import { NumericError } from '@danielsimonjr/mathts-core/internal';
 import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 /**
@@ -69,8 +70,13 @@ function _undirectedEdgeExists(adj: number[][], i: number, j: number): boolean {
  * const adj = [[0,1,1],[1,0,1],[1,1,0]]; // triangle K3
  * graphColoring(adj) // => [0, 1, 2] (needs 3 colors)
  */
-export function graphColoring(adjInput: NativeMatrixInput<number[][]>): number[] {
-  const adj: number[][] = nativeMatrixRows(adjInput);
+export const graphColoring = /* @__PURE__ */ vertexStatistic(
+  'graphColoring',
+  ['any'],
+  graphColoringValue
+);
+
+function graphColoringValue(adj: number[][]): number[] {
   const n = adj.length;
   const colors = new Array<number>(n).fill(-1);
   if (n === 0) return colors;
@@ -393,12 +399,13 @@ function _solveLinearSystem(A: number[][], b: number[]): number[] {
  * const adj = [[0,1,1],[1,0,1],[1,1,0]]; // triangle K3
  * katzCentrality(adj, 0.1) // all three equal (symmetric graph)
  */
-export function katzCentrality(
-  adjInput: NativeMatrixInput<number[][]>,
-  alpha: number,
-  beta: number = 1
-): number[] {
-  const adj: number[][] = nativeMatrixRows(adjInput);
+export const katzCentrality = /* @__PURE__ */ vertexStatistic(
+  'katzCentrality',
+  ['any, number', 'any, number, number'],
+  katzCentralityValue
+);
+
+function katzCentralityValue(adj: number[][], alpha: number, beta: number = 1): number[] {
   const n = adj.length;
   if (n === 0) return [];
 

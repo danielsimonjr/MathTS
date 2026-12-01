@@ -1,3 +1,4 @@
+import { vertexStatistic } from '../graph/vertex-results.js';
 import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 /**
  * Density-based clustering (DBSCAN) + k-nearest-neighbour classifier/regressor
@@ -45,12 +46,13 @@ function regionQuery(points: number[][], i: number, eps: number): number[] {
  * dbscan([[0, 0], [0.1, 0.1], [10, 10], [50, 50]], 1.0, 2)
  * // => [0, 0, -1, -1]  (one 2-point cluster, two noise points)
  */
-export function dbscan(
-  pointsInput: NativeMatrixInput<number[][]>,
-  eps: number,
-  minPts: number
-): number[] {
-  const points: number[][] = nativeMatrixRows(pointsInput);
+export const dbscan = /* @__PURE__ */ vertexStatistic(
+  'dbscan',
+  ['any, number, number'],
+  dbscanValue
+);
+
+function dbscanValue(points: number[][], eps: number, minPts: number): number[] {
   const n = points.length;
   const labels = new Array<number>(n).fill(-2); // -2 = unvisited, -1 = noise, >= 0 = cluster id
   let clusterId = -1;

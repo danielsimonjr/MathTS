@@ -125,3 +125,19 @@ export { typedProbability } from './probability.js';
 // Unit dimensional-analysis functions (to, toBest)
 export * from './unit.js';
 export { typedUnit } from './unit.js';
+
+export {
+  floydWarshall,
+  harmonicCentrality,
+  closenessCentrality,
+} from '../graph/traversal-centrality.js';
+export {
+  katzCentrality,
+  graphColoring,
+  louvainCommunities,
+  maxClique,
+} from '../graph/community-coloring.js';
+
+export { spectralClustering, kmeans } from '../clustering-extra.js';
+export { dbscan } from '../ml/dbscan-knn.js';
+export { voronoi } from '../geometry/voronoi.js';
