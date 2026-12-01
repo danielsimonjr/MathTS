@@ -1189,16 +1189,16 @@ export async function mannWhitneyTest(
  * shapiroWilkTest([1, 2, 3, 4, 5])
  * shapiroWilkTest(data, { bootstrap: 100, bootstrapSeed: 42 })
  */
-async function shapiroWilkTestImpl(
+export async function shapiroWilkTest(
   sampleInput: ScientificVector,
   opts?: NoBootstrap
 ): Promise<ShapiroWilkResult>;
-async function shapiroWilkTestImpl(
+export async function shapiroWilkTest(
   sampleInput: ScientificVector,
   opts?: BootstrapOptions
 ): Promise<ShapiroWilkResult | SWBootstrapResult>;
 /** Implementation signature of the overloads above; the documented contract is on the first overload. */
-async function shapiroWilkTestImpl(
+export async function shapiroWilkTest(
   sampleInput: ScientificVector,
   opts?: BootstrapOptions
 ): Promise<ShapiroWilkResult | SWBootstrapResult> {
@@ -1370,11 +1370,6 @@ async function shapiroWilkTestImpl(
     bootstrapStd,
   } satisfies SWBootstrapResult;
 }
-
-export const shapiroWilkTest = /* @__PURE__ */ mathTyped('shapiroWilkTest', {
-  any: shapiroWilkTestImpl,
-  'any, any': shapiroWilkTestImpl,
-}) as typeof shapiroWilkTestImpl;
 
 /**
  * Approximate inverse normal CDF (probit function).
