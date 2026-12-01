@@ -121,3 +121,6 @@ export { typedUnit } from './unit.js';
 export { fisherExact } from '../hypothesis-extra.js';
 export { chi2Contingency } from '../stats/inference-extra.js';
 export { cochranQ, mcnemar } from '../stats/inference-extra2.js';
+export { ols } from '../ml/ols.js';
+export { logisticRegression } from '../ml/logistic-regression.js';
+export { ridge, lasso, elasticNet } from '../ml/regularized-regression.js';
