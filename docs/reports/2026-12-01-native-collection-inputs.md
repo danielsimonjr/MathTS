@@ -29,3 +29,22 @@ Of 168 candidate exports, 23 lacked a usable reference result for their chosen f
 - `missing name` means the expression evaluator could not resolve the export. Many of these functions are MathTS extensions. This measures agreement between native entry points separately from comparison with mathjs.
 
 The baseline exercises boxed dense matrices. Individual function tests cover sparse matrices, matrix-package classes, mixed Array and Matrix operands, and configuration-dependent results.
+
+## Combined native implementation check
+
+On December 1, the same 188 fixtures ran against a local build combining the native matrix changes. Both builds had the same 23 invalid reference calls. The table compares the 165 usable calls. The combined column records a development build while its PRs were under review.
+
+| Result                                     | Baseline | Combined |
+| ------------------------------------------ | -------: | -------: |
+| Direct call agreed after matrix conversion |       49 |      111 |
+| Direct call returned an equivalent Array   |       16 |       29 |
+| Direct call threw                          |       91 |       20 |
+| Direct result differed in value or shape   |        9 |        5 |
+| Expression name missing                    |      137 |      100 |
+| Expression agreed after matrix conversion  |       22 |       62 |
+| Expression returned an equivalent Array    |        6 |        2 |
+| Expression differed in value or shape      |        0 |        1 |
+
+All eight examples named in #1873 agreed with their Array reference through both entry points. The five direct differences were `kdTreeRadius`, `nnls`, `peakWidths`, `quaternionFromRotationMatrix`, and `segmentSegmentClosest`. The quaternion conversion accounts for the expression difference. Its documented matrix result is a four-entry column, and its Array result is a flat vector. A dedicated test checks the column's values and storage. The other four need investigation.
+
+The build combined `e8cb640` with the native source changes from #1905 (`27b94ee`), #1906 (`b9fad5c`), #1913 (`232c9a2`), #1915 (`c782577`), #1916 (`b331dde`), #1917 (`4af8417`), #1918 (`9cd9731`), #1919 (`6a7ba55`) and #1920 (`335c26b`). All 110 tests in the issue-specific and native parity suites passed, as did all 47 workspace typecheck tasks. To repeat the comparison after integration, build the new revision and run the inventory with `--include-typed`.
