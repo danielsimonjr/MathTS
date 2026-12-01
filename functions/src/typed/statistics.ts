@@ -12,6 +12,7 @@
  * @packageDocumentation
  */
 
+import { vectorCoordinates, type ScientificVector } from './number-matrix.js';
 import { mathTyped, neumaierCumsum, norm2, SQUARES_SAFE_MIN } from '@danielsimonjr/mathts-core';
 import { computePool } from '@danielsimonjr/mathts-parallel';
 import { sortF64Dispatch } from '../wasm/sort/wasm-bridge.js';
@@ -784,12 +785,13 @@ export const parallelStatHistogram = mathTyped('parallelStatHistogram', {
  * most O(n log n) on any input: the selection is `quickSelectInPlace`, the one that `median`
  * and `quantileSeq` use.
  *
- * @param arr - Input array (not modified)
+ * @param arrInput - Input array (not modified)
  * @param k - Zero-based index of the desired order statistic
  * @returns The k-th smallest element
  * @throws RangeError If the input contains a NaN or k is out of range
  */
-export function quickSelect(arr: number[], k: i32): f64 {
+export function quickSelect(arrInput: ScientificVector, k: i32): f64 {
+  const arr = vectorCoordinates('quickSelect', arrInput);
   if (k < 0 || k >= arr.length) {
     throw new RangeError(`k=${k} is out of range for array of length ${arr.length}`);
   }
@@ -801,11 +803,12 @@ export function quickSelect(arr: number[], k: i32): f64 {
 /**
  * Find the median of an array in O(n) average time using quickselect.
  *
- * @param arr - Input array (not modified)
+ * @param arrInput - Input array (not modified)
  * @returns The median value, or NaN for an empty array or an array that holds a NaN
  *   (quickselect has no order for NaN; `median` and `numpy.median` also give NaN)
  */
-export function medianSelect(arr: number[]): f64 {
+export function medianSelect(arrInput: ScientificVector): f64 {
+  const arr = vectorCoordinates('medianSelect', arrInput);
   const n: i32 = arr.length;
   if (n === 0) return NaN;
   const a = new Float64Array(n);

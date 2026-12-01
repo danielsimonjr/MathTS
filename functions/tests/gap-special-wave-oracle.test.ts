@@ -267,3 +267,16 @@ describe('gap: advanced special functions oracle (siegelZ, lerchPhi, pcfd, coulo
     });
   });
 });
+
+describe('iterative wave functions reject array arguments before coercion', () => {
+  for (const fn of [coulombFG, coulombG, lerchPhi]) {
+    it(fn.name, () => {
+      const array = Array.from({ length: 2000 }, (_, i) => i);
+      for (let position = 0; position < 3; position++) {
+        const args: unknown[] = [0.5, 1, 2];
+        args[position] = array;
+        expect(() => Reflect.apply(fn, undefined, args)).toThrow(TypeError);
+      }
+    });
+  }
+});

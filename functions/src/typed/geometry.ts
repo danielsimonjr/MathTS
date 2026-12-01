@@ -9,6 +9,7 @@
  * @packageDocumentation
  */
 
+import { vectorCoordinates, type ScientificVector } from './number-matrix.js';
 import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 import {
   divideByScale,
@@ -56,22 +57,26 @@ function angleBetween(v1: number[], v2: number[], n: number): f64 {
 /**
  * Compute the angle (in radians) between two 2D vectors.
  *
- * @param v1 - First 2D vector
- * @param v2 - Second 2D vector
+ * @param v1Input - First 2D vector
+ * @param v2Input - Second 2D vector
  * @returns Angle in radians [0, pi]
  */
-export function angle2D(v1: number[], v2: number[]): f64 {
+export function angle2D(v1Input: ScientificVector, v2Input: ScientificVector): f64 {
+  const v1 = vectorCoordinates('angle2D', v1Input);
+  const v2 = vectorCoordinates('angle2D', v2Input);
   return angleBetween(v1, v2, 2);
 }
 
 /**
  * Compute the angle (in radians) between two 3D vectors.
  *
- * @param v1 - First 3D vector
- * @param v2 - Second 3D vector
+ * @param v1Input - First 3D vector
+ * @param v2Input - Second 3D vector
  * @returns Angle in radians [0, pi]
  */
-export function angle3D(v1: number[], v2: number[]): f64 {
+export function angle3D(v1Input: ScientificVector, v2Input: ScientificVector): f64 {
+  const v1 = vectorCoordinates('angle3D', v1Input);
+  const v2 = vectorCoordinates('angle3D', v2Input);
   return angleBetween(v1, v2, 3);
 }
 
@@ -93,11 +98,13 @@ export function cross3D(a: number[], b: number[]): number[] {
 /**
  * Compute the dot product of two 3D vectors.
  *
- * @param a - First 3D vector
- * @param b - Second 3D vector
+ * @param aInput - First 3D vector
+ * @param bInput - Second 3D vector
  * @returns Dot product scalar
  */
-export function dot3D(a: number[], b: number[]): f64 {
+export function dot3D(aInput: ScientificVector, bInput: ScientificVector): f64 {
+  const a = vectorCoordinates('dot3D', aInput);
+  const b = vectorCoordinates('dot3D', bInput);
   return a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 }
 
@@ -108,12 +115,19 @@ export function dot3D(a: number[], b: number[]): f64 {
 /**
  * Compute the area of a triangle given three 2D vertices using the shoelace formula.
  *
- * @param a - First vertex [x, y]
- * @param b - Second vertex [x, y]
- * @param c - Third vertex [x, y]
+ * @param aInput - First vertex [x, y]
+ * @param bInput - Second vertex [x, y]
+ * @param cInput - Third vertex [x, y]
  * @returns Unsigned area of the triangle
  */
-export function triangleArea(a: number[], b: number[], c: number[]): f64 {
+export function triangleArea(
+  aInput: ScientificVector,
+  bInput: ScientificVector,
+  cInput: ScientificVector
+): f64 {
+  const a = vectorCoordinates('triangleArea', aInput);
+  const b = vectorCoordinates('triangleArea', bInput);
+  const c = vectorCoordinates('triangleArea', cInput);
   return Math.abs((a[0] * (b[1] - c[1]) + b[0] * (c[1] - a[1]) + c[0] * (a[1] - b[1])) / 2);
 }
 
@@ -336,7 +350,9 @@ export function projectVector(v: number[], onto: number[]): number[] {
 /**
  * Euclidean distance between two 2D points.
  */
-export function distance2D(a: number[], b: number[]): f64 {
+export function distance2D(aInput: ScientificVector, bInput: ScientificVector): f64 {
+  const a = vectorCoordinates('distance2D', aInput);
+  const b = vectorCoordinates('distance2D', bInput);
   const dx = b[0] - a[0];
   const dy = b[1] - a[1];
   const s = dx ** 2 + dy ** 2;
@@ -351,7 +367,9 @@ export function distance2D(a: number[], b: number[]): f64 {
 /**
  * Euclidean distance between two 3D points.
  */
-export function distance3D(a: number[], b: number[]): f64 {
+export function distance3D(aInput: ScientificVector, bInput: ScientificVector): f64 {
+  const a = vectorCoordinates('distance3D', aInput);
+  const b = vectorCoordinates('distance3D', bInput);
   const dx = b[0] - a[0];
   const dy = b[1] - a[1];
   const dz = b[2] - a[2];
@@ -364,7 +382,9 @@ export function distance3D(a: number[], b: number[]): f64 {
 /**
  * Euclidean distance between two N-dimensional points.
  */
-export function distanceND(a: number[], b: number[]): f64 {
+export function distanceND(aInput: ScientificVector, bInput: ScientificVector): f64 {
+  const a = vectorCoordinates('distanceND', aInput);
+  const b = vectorCoordinates('distanceND', bInput);
   let sum: f64 = 0;
   const n: i32 = Math.min(a.length, b.length);
   for (let i: i32 = 0; i < n; i++) {
@@ -389,16 +409,19 @@ function coincide(a: number[], b: number[], n: i32): boolean {
 /**
  * Shortest distance from a point to a line segment in 2D.
  *
- * @param point - The point [x, y]
- * @param lineStart - Start of the line segment [x, y]
- * @param lineEnd - End of the line segment [x, y]
+ * @param pointInput - The point [x, y]
+ * @param lineStartInput - Start of the line segment [x, y]
+ * @param lineEndInput - End of the line segment [x, y]
  * @returns Distance from point to the line segment
  */
 export function distancePointToLine2D(
-  point: number[],
-  lineStart: number[],
-  lineEnd: number[]
+  pointInput: ScientificVector,
+  lineStartInput: ScientificVector,
+  lineEndInput: ScientificVector
 ): f64 {
+  const point = vectorCoordinates('distancePointToLine2D', pointInput);
+  const lineStart = vectorCoordinates('distancePointToLine2D', lineStartInput);
+  const lineEnd = vectorCoordinates('distancePointToLine2D', lineEndInput);
   const dx: f64 = lineEnd[0] - lineStart[0];
   const dy: f64 = lineEnd[1] - lineStart[1];
   const lenSq: f64 = dx * dx + dy * dy;
@@ -639,11 +662,13 @@ export function polygonPerimeter(verticesInput: NativeMatrixInput<number[][]>): 
 /**
  * Manhattan (L1) distance between two points.
  *
- * @param a - First point
- * @param b - Second point
+ * @param aInput - First point
+ * @param bInput - Second point
  * @returns L1 distance
  */
-export function manhattanDistance(a: number[], b: number[]): f64 {
+export function manhattanDistance(aInput: ScientificVector, bInput: ScientificVector): f64 {
+  const a = vectorCoordinates('manhattanDistance', aInput);
+  const b = vectorCoordinates('manhattanDistance', bInput);
   let sum: f64 = 0;
   const n: i32 = Math.min(a.length, b.length);
   for (let i: i32 = 0; i < n; i++) sum += Math.abs(a[i] - b[i]);
@@ -653,11 +678,13 @@ export function manhattanDistance(a: number[], b: number[]): f64 {
 /**
  * Chebyshev (L-infinity) distance between two points.
  *
- * @param a - First point
- * @param b - Second point
+ * @param aInput - First point
+ * @param bInput - Second point
  * @returns L-infinity distance
  */
-export function chebyshevDistance(a: number[], b: number[]): f64 {
+export function chebyshevDistance(aInput: ScientificVector, bInput: ScientificVector): f64 {
+  const a = vectorCoordinates('chebyshevDistance', aInput);
+  const b = vectorCoordinates('chebyshevDistance', bInput);
   let maxD: f64 = 0;
   const n: i32 = Math.min(a.length, b.length);
   for (let i: i32 = 0; i < n; i++) maxD = Math.max(maxD, Math.abs(a[i] - b[i]));
@@ -667,12 +694,14 @@ export function chebyshevDistance(a: number[], b: number[]): f64 {
 /**
  * Minkowski (Lp) distance between two points.
  *
- * @param a - First point
- * @param b - Second point
+ * @param aInput - First point
+ * @param bInput - Second point
  * @param p - Distance order (p >= 1)
  * @returns Lp distance
  */
-export function minkowskiDistance(a: number[], b: number[], p: f64): f64 {
+export function minkowskiDistance(aInput: ScientificVector, bInput: ScientificVector, p: f64): f64 {
+  const a = vectorCoordinates('minkowskiDistance', aInput);
+  const b = vectorCoordinates('minkowskiDistance', bInput);
   if (p < 1) throw new Error('minkowskiDistance: p must be >= 1');
   if (p === Infinity) return chebyshevDistance(a, b);
 
