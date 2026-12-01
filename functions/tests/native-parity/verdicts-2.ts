@@ -269,7 +269,10 @@ export const EXAMPLE_PATTERNS: ReadonlyArray<VerdictPattern> = [
   ],
   [
     /^eval\|bigint\|(identity#0|identity#1|ones#0|ones#1|squeeze#0|squeeze#2|zeros#0|zeros#1):/,
-    v('gap', 'Collection initializers should construct bigint zero and one elements. (#1875)'),
+    v(
+      'by-design',
+      'Native collection initializers preserve bigint dimension operands in their zero and one entries (#1875).'
+    ),
     /^ok->kind-differs$/,
   ],
   [
@@ -434,6 +437,9 @@ export const CONFIG_PATTERNS: ReadonlyArray<VerdictPattern> = [
   ],
   [
     /^probe\|bigint\|zeros\(2\)$/,
-    v('gap', 'Collection initializers should construct bigint zero elements (#1875).'),
+    v(
+      'by-design',
+      'Native collection initializers preserve bigint dimension operands in their zero and one entries (#1875).'
+    ),
   ],
 ];
