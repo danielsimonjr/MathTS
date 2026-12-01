@@ -9,6 +9,8 @@ import { pairwiseDot } from '@danielsimonjr/mathts-core';
 import { inv as _invRaw } from './factories/index.js';
 import { centralDifferenceGradient, numericJacobian } from './numeric/numeric-jacobian.js';
 
+import { vectorCoordinates, type VectorMatrix } from './typed/number-matrix.js';
+
 const _inv = _invRaw as unknown as (m: number[][]) => number[][];
 
 /**
@@ -46,9 +48,10 @@ export interface NelderMeadOptions {
  */
 export function nelderMead(
   f: (x: number[]) => number,
-  x0: readonly number[],
+  initial: readonly number[] | VectorMatrix,
   opts: NelderMeadOptions = {}
 ): OptimizeResult {
+  const x0 = 'toArray' in initial ? vectorCoordinates('nelderMead', initial) : initial;
   const {
     maxIter = 2000,
     tol = 1e-8,
@@ -136,9 +139,10 @@ export function nelderMead(
  */
 export function gradientDescent(
   f: (x: number[]) => number,
-  x0: readonly number[],
+  initial: readonly number[] | VectorMatrix,
   opts: { grad?: (x: number[]) => number[]; rate?: number; maxIter?: number; tol?: number } = {}
 ): OptimizeResult {
+  const x0 = 'toArray' in initial ? vectorCoordinates('gradientDescent', initial) : initial;
   const { rate = 0.1, maxIter = 10000, tol = 1e-8 } = opts;
   const grad =
     opts.grad ?? ((x: number[]): number[] => centralDifferenceGradient(f, x, () => 1e-6));
@@ -187,9 +191,10 @@ export interface LMOptions {
  */
 export function levenbergMarquardt(
   residual: (x: number[]) => number[],
-  x0: readonly number[],
+  initial: readonly number[] | VectorMatrix,
   opts: LMOptions = {}
 ): LMResult {
+  const x0 = 'toArray' in initial ? vectorCoordinates('levenbergMarquardt', initial) : initial;
   const { maxIter = 200, tol = 1e-10, jacobian } = opts;
   const n = x0.length;
   let x = Array.from(x0);
