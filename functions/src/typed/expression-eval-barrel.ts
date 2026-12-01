@@ -79,6 +79,14 @@ export { workerKernel } from './worker-kernels.js';
 // Geometry functions (pure math)
 export * from './geometry.js';
 export {
+  orient2D,
+  orient3D,
+  inCircle,
+  barycentricCoordinates,
+  pointInTriangle,
+  polygonIsConvex,
+} from '../geometry/predicates.js';
+export {
   quaternionToAxisAngle,
   quaternionFromRotationMatrix,
   quaternionToRotationMatrix,

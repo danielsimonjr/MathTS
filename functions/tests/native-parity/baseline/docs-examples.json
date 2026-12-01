@@ -17,7 +17,7 @@
     "ok->mathjs-throws-native-returns": 280,
     "ok->native-missing": 4,
     "ok->value-differs": 33,
-    "same-as-default": 3060,
+    "same-as-default": 3064,
     "value-differs": 16,
     "value-differs->both-throw": 6,
     "value-differs->mathjs-throws-native-returns": 4
