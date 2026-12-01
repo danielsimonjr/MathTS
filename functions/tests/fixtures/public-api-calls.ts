@@ -652,6 +652,12 @@ export const CALLS: Record<string, unknown[][]> = {
   ],
   knnRegress: [[[[0], [1]], [0, 1], [[0.5]], 1]],
   gaussianKDE: [[xs]],
+  mutualInformation: [
+    [
+      [0, 0, 1, 1],
+      [0, 0, 1, 1],
+    ],
+  ],
   chi2Contingency: [
     [
       [
