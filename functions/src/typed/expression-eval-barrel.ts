@@ -158,6 +158,7 @@ export { typedUnit } from './unit.js';
 export { fisherExact } from '../hypothesis-extra.js';
 export { chi2Contingency } from '../stats/inference-extra.js';
 export { cochranQ, mcnemar } from '../stats/inference-extra2.js';
+export { rankdata, zscore } from '../descriptive-stats.js';
 export { gaussianProcessRegression, gpRegression } from '../stats/gaussian-process.js';
 export { ols } from '../ml/ols.js';
 export { logisticRegression } from '../ml/logistic-regression.js';
