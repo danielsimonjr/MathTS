@@ -24,7 +24,7 @@ import { unaryCollectionCallback } from '@danielsimonjr/mathts-core/internal';
 import { mathTyped, BigNumber, isBigNumber } from '@danielsimonjr/mathts-core';
 import { formatBigNumber } from '@danielsimonjr/mathts-core/internal';
 import { format as formatValue } from '../utils/string.js';
-import { assertFormatPrecision, fillPrintTemplate } from '../utils/print.js';
+import { formatWithOptions, fillPrintTemplate } from '../utils/print.js';
 
 // =============================================================================
 // Internal helpers
@@ -217,29 +217,7 @@ export const format = /* #__PURE__ */ unaryCollectionCallback(
       return formatValue(x, undefined);
     },
 
-    // Two-arg: format with options/precision. For BigNumber+number we use toPrecision
-    // directly; for everything else we delegate to formatValue.
-    'any, any': (x: unknown, options: unknown): string => {
-      assertFormatPrecision(options);
-      if (isBigNumber(x)) {
-        const bn = x as unknown as {
-          isNaN: () => boolean;
-          isFinite: () => boolean;
-          isNegative: () => boolean;
-          toPrecision: (p: number) => string;
-          toString: () => string;
-        };
-        if (bn.isNaN()) return 'NaN';
-        if (!bn.isFinite()) return bn.isNegative() ? '-Infinity' : 'Infinity';
-        if (typeof options === 'number') {
-          return bn.toPrecision(options);
-        }
-        // For options-object, fall through to formatValue which handles the BigNumber methods
-        // that DO exist (toFixed, toExponential, toPrecision, toSignificantDigits).
-        return formatValue(x, options);
-      }
-      return formatValue(x, options);
-    },
+    'any, any': formatWithOptions,
   })
 );
 
