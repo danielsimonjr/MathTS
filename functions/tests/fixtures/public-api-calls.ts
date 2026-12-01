@@ -469,6 +469,42 @@ export const CALLS: Record<string, unknown[][]> = {
   ewma: [[xs, 0.5]],
   detrend: [[xs]],
   acf: [[xs, 1]],
+  chiSquareTest: [
+    [
+      [12, 8],
+      [10, 10],
+    ],
+    [
+      [
+        [6, 2],
+        [2, 6],
+      ],
+    ],
+  ],
+  gTest: [
+    [
+      [12, 8],
+      [10, 10],
+    ],
+  ],
+  moodMedianTest: [
+    [
+      [
+        [1, 3, 5, 7],
+        [2, 4, 6, 9],
+        [3, 6, 7, 8],
+      ],
+    ],
+  ],
+  powerDivergence: [[[12, 8], [10, 10], 1]],
+  proportionZTest: [
+    [
+      [6, 14],
+      [10, 20],
+    ],
+  ],
+  runsTest: [[[1, 2, 4, 3, 5, 9, 8, 6, 7, 10]]],
+  signTest: [[[-2, -1, 0, 1, 2, 3]]],
   pacf: [[xs, 1]],
   ljungBox: [[xs, 1]],
   durbinWatson: [[xs]],

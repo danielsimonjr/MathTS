@@ -2,10 +2,18 @@
  * Nonparametric and categorical tests plus the jackknife (gap-analysis
  * 2026-11-04, Batch A).
  */
+import { mathTyped } from '@danielsimonjr/mathts-core';
 import { chiSquaredSF } from '../distribution-functions.js';
 import { normalCDF as _normalCDF } from '../typed/distributions.js';
 import { binomialTest } from '../typed/hypothesis.js';
-import { hasNaN, numberVector } from '../typed/number-matrix.js';
+import {
+  hasNaN,
+  numberVector,
+  vectorMatrixEntries,
+  type VectorMatrix,
+} from '../typed/number-matrix.js';
+import { matrixVector } from '../typed/vector-transform.js';
+import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 import { medianOf as median } from './robust-stats.js';
 
 type Vec = readonly number[] | Float64Array;
@@ -20,8 +28,13 @@ const SIGN_TEST_EXACT_MAX_N = 1000;
  * A NaN in `x`, or a NaN `medianValue`, gives a NaN statistic and p-value (`nPos` and `nNeg`
  * count the other values), as `kruskalWallis` and `wilcoxon` propagate a NaN.
  */
-export function signTest(
-  x: Vec,
+export const signTest = /* @__PURE__ */ mathTyped('signTest', {
+  any: signTestValue,
+  'any, any': signTestValue,
+}) as typeof signTestValue;
+
+function signTestValue(
+  x: Vec | VectorMatrix,
   medianValue = 0
 ): { statistic: number; pValue: number; nPos: number; nNeg: number } {
   const xs = numberVector('signTest', x);
@@ -55,10 +68,16 @@ export function signTest(
  * cutoff dropped. Normal approximation, two-sided p. With n₁ = 0 or n₂ = 0,
  * z is NaN and p is 1.
  */
-export function runsTest(
-  x: Vec | readonly boolean[],
+export const runsTest = /* @__PURE__ */ mathTyped('runsTest', {
+  any: runsTestValue,
+  'any, any': runsTestValue,
+}) as typeof runsTestValue;
+
+function runsTestValue(
+  input: Vec | readonly boolean[] | VectorMatrix,
   opts?: { cutoff?: number }
 ): { runs: number; z: number; pValue: number } {
+  const x = matrixVector(input) ? vectorMatrixEntries('runsTest', input) : input;
   let seq: boolean[];
   if (x.length > 0 && typeof x[0] === 'boolean') {
     seq = (x as readonly boolean[]).slice();
@@ -83,12 +102,16 @@ export function runsTest(
  * Mood's median test: chi-square test of the above/at-or-below-grand-median table.
  * A NaN in a group gives a NaN statistic, p-value and grand median (`scipy.stats.median_test`).
  */
-export function moodMedianTest(groups: readonly Vec[]): {
+export const moodMedianTest = /* @__PURE__ */ mathTyped('moodMedianTest', {
+  any: moodMedianTestValue,
+}) as typeof moodMedianTestValue;
+
+function moodMedianTestValue(groups: NativeMatrixInput<readonly (Vec | VectorMatrix)[]>): {
   statistic: number;
   pValue: number;
   grandMedian: number;
 } {
-  const gs = groups.map((g) => numberVector('moodMedianTest', g));
+  const gs = nativeMatrixRows(groups).map((g) => numberVector('moodMedianTest', g));
   if (gs.some((g) => hasNaN(g))) return { statistic: NaN, pValue: NaN, grandMedian: NaN };
   const grandMedian = median(gs.flat());
   const above = gs.map((g) => g.filter((v) => v > grandMedian).length);
@@ -113,9 +136,15 @@ export function moodMedianTest(groups: readonly Vec[]): {
  * counts (default: uniform). λ = 1 gives Pearson χ², λ = 0 gives G, λ = −1 is
  * rejected as singular. Zero observed counts contribute 0 when λ = 0.
  */
-export function powerDivergence(
-  observed: Vec,
-  expected?: Vec,
+export const powerDivergence = /* @__PURE__ */ mathTyped('powerDivergence', {
+  any: powerDivergenceValue,
+  'any, any': powerDivergenceValue,
+  'any, any, any': powerDivergenceValue,
+}) as typeof powerDivergenceValue;
+
+function powerDivergenceValue(
+  observed: Vec | VectorMatrix,
+  expected?: Vec | VectorMatrix,
   lambda = 1
 ): { statistic: number; pValue: number } {
   const o = numberVector('powerDivergence', observed);
@@ -137,8 +166,16 @@ export function powerDivergence(
 }
 
 /** Log-likelihood ratio G-test: `powerDivergence(observed, expected, 0)`. */
-export function gTest(observed: Vec, expected?: Vec): { statistic: number; pValue: number } {
-  return powerDivergence(observed, expected, 0);
+export const gTest = /* @__PURE__ */ mathTyped('gTest', {
+  any: gTestValue,
+  'any, any': gTestValue,
+}) as typeof gTestValue;
+
+function gTestValue(
+  observed: Vec | VectorMatrix,
+  expected?: Vec | VectorMatrix
+): { statistic: number; pValue: number } {
+  return powerDivergenceValue(observed, expected, 0);
 }
 
 /**

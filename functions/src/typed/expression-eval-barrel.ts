@@ -27,6 +27,13 @@ export {
   weightedMedian,
   weightedQuantile,
 } from '../stats/weighted-stats.js';
+export {
+  gTest,
+  moodMedianTest,
+  powerDivergence,
+  runsTest,
+  signTest,
+} from '../stats/nonparametric-extra.js';
 export { cohensD, hedgesG, glassDelta, rankBiserial, etaSquared } from '../stats/effect-sizes.js';
 
 // Signal processing functions (parallel-first)

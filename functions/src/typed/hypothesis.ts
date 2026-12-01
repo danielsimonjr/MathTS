@@ -53,10 +53,13 @@ import { assertAllocSize, assertLoopOrder, MAX_LOOP_ORDER } from '../utils/limit
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import {
   assertNumberScalar,
+  collectionSize,
   hasNaN,
   numberVector,
   type ScientificVector,
+  type VectorMatrix,
 } from './number-matrix.js';
+import { matrixVector } from './vector-transform.js';
 import { scaledDeviationSums } from '../utils/deviation-sums.js';
 
 /** Largest `n` that `binomialTest` accepts (`binomialTest(5e10 + 1e5, 1e11)` takes 7.1 s). */
@@ -506,22 +509,38 @@ function _oneSampleTTest(sample: f64[], mu: f64): TTestResult {
  * chiSquareTest([[10, 20], [30, 40]])           // 2D independence test
  * chiSquareTest([10, 20, 30], [20, 20, 20], { bootstrap: 500 }) // bootstrap
  */
-export async function chiSquareTest(
-  observed: f64[] | f64[][],
-  expected?: f64[],
+export const chiSquareTest = /* @__PURE__ */ mathTyped('chiSquareTest', {
+  any: chiSquareTestValue,
+  'any, any': chiSquareTestValue,
+  'any, any, any': chiSquareTestValue,
+}) as typeof chiSquareTestValue;
+
+async function chiSquareTestValue(
+  observed: NativeMatrixInput<f64[] | f64[][]>,
+  expected?: f64[] | VectorMatrix,
   opts?: NoBootstrap
 ): Promise<ChiSquareResult>;
-export async function chiSquareTest(
-  observed: f64[] | f64[][],
-  expected?: f64[],
+async function chiSquareTestValue(
+  observed: NativeMatrixInput<f64[] | f64[][]>,
+  expected?: f64[] | VectorMatrix,
   opts?: BootstrapOptions
 ): Promise<ChiSquareResult | ChiSquareBootstrapResult>;
 /** Implementation signature of the overloads above; the documented contract is on the first overload. */
-export async function chiSquareTest(
-  observed: f64[] | f64[][],
-  expected?: f64[],
+async function chiSquareTestValue(
+  input: NativeMatrixInput<f64[] | f64[][]>,
+  expectedInput?: f64[] | VectorMatrix,
   opts?: BootstrapOptions
 ): Promise<ChiSquareResult | ChiSquareBootstrapResult> {
+  // A single two-dimensional operand is the contingency table. With expected
+  // counts, a matrix row or column is the observed frequency vector.
+  const observed = matrixVector(input)
+    ? expectedInput !== undefined || collectionSize(input).length === 1
+      ? numberVector('chiSquareTest', input)
+      : nativeMatrixRows<f64[][]>(input)
+    : input;
+  const expected = matrixVector(expectedInput)
+    ? numberVector('chiSquareTest', expectedInput)
+    : expectedInput;
   const B = _bootstrapCount('chiSquareTest', opts);
   // 2D contingency table form — stays on main thread
   if (Array.isArray(observed[0])) {
@@ -1849,11 +1868,18 @@ export interface ProportionZResult {
  * @example proportionZTest(40, 100, 0.5)        // one-sample: z=-2, p≈0.0455
  * @example proportionZTest([40, 30], [100, 100]) // two-sample: z≈1.482, p≈0.138
  */
-export function proportionZTest(
-  count: number | [number, number],
-  nobs: number | [number, number],
+export const proportionZTest = /* @__PURE__ */ mathTyped('proportionZTest', {
+  'any, any': proportionZTestValue,
+  'any, any, any': proportionZTestValue,
+}) as typeof proportionZTestValue;
+
+function proportionZTestValue(
+  countInput: number | [number, number] | VectorMatrix,
+  nobsInput: number | [number, number] | VectorMatrix,
   value?: number
 ): ProportionZResult {
+  const count = matrixVector(countInput) ? numberVector('proportionZTest', countInput) : countInput;
+  const nobs = matrixVector(nobsInput) ? numberVector('proportionZTest', nobsInput) : nobsInput;
   let z: f64;
   if (Array.isArray(count) && Array.isArray(nobs)) {
     const [c1, c2] = count;
