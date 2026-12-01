@@ -1,3 +1,4 @@
+import { mathTyped } from '@danielsimonjr/mathts-core';
 import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 import { notSquareError } from '@danielsimonjr/mathts-core/internal';
 /**
@@ -76,7 +77,11 @@ function _bfsResidual(residual: number[][], source: number, sink: number): numbe
  * const cap = [[0,3,2,0],[0,0,1,2],[0,0,0,3],[0,0,0,0]];
  * maxFlow(cap, 0, 3).maxFlow // => 5
  */
-export function maxFlow(
+export const maxFlow = /* @__PURE__ */ mathTyped('maxFlow', {
+  'any, number, number': maxFlowValue,
+}) as typeof maxFlowValue;
+
+function maxFlowValue(
   capacityInput: NativeMatrixInput<number[][]>,
   source: number,
   sink: number
@@ -145,7 +150,11 @@ export interface MinCutResult {
  * const cap = [[0,3,2,0],[0,0,1,2],[0,0,0,3],[0,0,0,0]];
  * minCut(cap, 0, 3) // => { value: 5, partition: [[0, ...], [...]] }
  */
-export function minCut(
+export const minCut = /* @__PURE__ */ mathTyped('minCut', {
+  'any, number, number': minCutValue,
+}) as typeof minCutValue;
+
+function minCutValue(
   capacityInput: NativeMatrixInput<number[][]>,
   source: number,
   sink: number
@@ -313,7 +322,11 @@ export interface HungarianResult {
  * hungarian([[4,1,3],[2,0,5],[3,2,2]])
  * // => { assignment: [1, 0, 2], cost: 5 } (scipy linear_sum_assignment)
  */
-export function hungarian(costInput: NativeMatrixInput<number[][]>): HungarianResult {
+export const hungarian = /* @__PURE__ */ mathTyped('hungarian', {
+  any: hungarianValue,
+}) as typeof hungarianValue;
+
+function hungarianValue(costInput: NativeMatrixInput<number[][]>): HungarianResult {
   const cost: number[][] = nativeMatrixRows(costInput);
   const n = cost.length;
   if (n === 0) {

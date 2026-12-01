@@ -1,0 +1,123 @@
+/** Compare public numeric Array fixtures with boxed Matrix calls and expressions (#1873).
+ * Run after building from the repository root: bun functions/scripts/audit-matrix-inputs.mjs
+ */
+import { isMainThread, parentPort, Worker } from 'node:worker_threads';
+import { isDeepStrictEqual } from 'node:util';
+import * as math from '../dist/index.js';
+import { CALLS } from '../tests/fixtures/public-api-calls.ts';
+
+function numericArray(x) {
+  return Array.isArray(x) && x.every((v) => Number.isFinite(v) || numericArray(v));
+}
+
+function usable(args) {
+  return (
+    args.some(numericArray) &&
+    args.every(
+      (x) =>
+        numericArray(x) || Number.isFinite(x) || typeof x === 'boolean' || typeof x === 'string'
+    )
+  );
+}
+
+function arrayForm(x) {
+  if (typeof x?.toArray === 'function') return x.toArray();
+  return Array.isArray(x) ? x.map(arrayForm) : x;
+}
+
+function observed(name, value) {
+  if (name === 'gaussianKDE')
+    return { bandwidth: value.bandwidth, densities: value.evaluate([-1, 0, 1]) };
+  return arrayForm(value);
+}
+
+async function classify(name, expected, invoke) {
+  try {
+    const value = await invoke();
+    if (!isDeepStrictEqual(observed(name, value), observed(name, expected)))
+      return 'different value';
+    if (Array.isArray(expected) && Array.isArray(value)) return 'array';
+    return 'match';
+  } catch (error) {
+    return String(error?.message).includes('Undefined function') ? 'missing name' : 'throws';
+  }
+}
+
+async function check({ name, args }) {
+  const expected = await math[name](...structuredClone(args));
+  if (
+    expected == null ||
+    typeof expected === 'function' ||
+    (typeof expected === 'number' && !Number.isFinite(expected))
+  )
+    return ['invalid reference'];
+  const boxed = () => structuredClone(args).map((x) => (numericArray(x) ? math.matrix(x) : x));
+  parentPort.postMessage('direct');
+  const direct = await classify(name, expected, () => math[name](...boxed()));
+  const names = args.map((_, i) => 'arg' + i);
+  parentPort.postMessage('expression');
+  const expression = await classify(name, expected, () => {
+    const scope = Object.fromEntries(boxed().map((v, i) => [names[i], v]));
+    return math.evaluate(name + '(' + names.join(',') + ')', scope);
+  });
+  return [direct, expression];
+}
+
+async function startWorker() {
+  const worker = new Worker(new URL(import.meta.url));
+  await new Promise((resolve, reject) => {
+    worker.once('message', resolve);
+    worker.once('error', reject);
+  });
+  return worker;
+}
+
+async function run(includeTyped) {
+  let worker = await startWorker();
+  try {
+    console.log('function\tdirect\texpression');
+    for (const [name, fn] of Object.entries(math).sort(([a], [b]) => a.localeCompare(b))) {
+      if (typeof fn !== 'function' || (!includeTyped && fn.signatures) || /^[A-Z]/.test(name))
+        continue;
+      const args = CALLS[name]?.find(usable);
+      if (!args) continue;
+      const result = await new Promise((resolve) => {
+        const receive = (value) => {
+          if (value === 'direct' || value === 'expression') {
+            timer.refresh();
+            return;
+          }
+          clearTimeout(timer);
+          worker.off('message', receive);
+          resolve(value);
+        };
+        const timer = setTimeout(() => {
+          worker.off('message', receive);
+          resolve(null);
+        }, 5000);
+        worker.on('message', receive);
+        worker.postMessage({ name, args });
+      });
+      console.log([name, ...(result ?? ['timeout'])].join('\t'));
+      if (result === null) {
+        await worker.terminate();
+        worker = await startWorker();
+      }
+    }
+  } finally {
+    await worker.terminate();
+  }
+}
+
+if (isMainThread) {
+  await run(process.argv.includes('--include-typed'));
+} else {
+  parentPort.on('message', async (task) => {
+    try {
+      parentPort.postMessage(await check(task));
+    } catch {
+      parentPort.postMessage(['invalid reference']);
+    }
+  });
+  parentPort.postMessage('ready');
+}
