@@ -38,3 +38,13 @@ it('clamps a sparse row with widely separated coordinates without visiting impli
   expect(result.get(0, 7)).toBe(-1);
   expect(result.get(0, 99_999_999)).toBe(2);
 });
+
+it('preserves higher-dimensional numeric arrays through both public entry points', () => {
+  const cube = [[[-2, 0, 2]]] as const;
+  const clipped: number[][][] = clamp(cube, -1, 1);
+  const probabilities: number[][][] = sigmoid(cube);
+  expect(clipped).toEqual([[[-1, 0, 1]]]);
+  expect(probabilities).toEqual([[[sigmoid(-2), 0.5, sigmoid(2)]]]);
+  expect(evaluate('clamp(cube, -1, 1)', { cube })).toEqual(clipped);
+  expect(evaluate('sigmoid(cube)', { cube })).toEqual(probabilities);
+});

@@ -34,6 +34,7 @@ const maxOf = (a: number[]): number => {
 
 type NumericMatrix = DenseMatrix | SparseMatrix | BridgeDenseMatrix | BridgeSparseMatrix;
 type NumericTree = number | readonly NumericTree[];
+type MappedNumbers<T> = T extends readonly (infer Entry)[] ? MappedNumbers<Entry>[] : number;
 
 function mapNumbers(
   name: string,
@@ -54,8 +55,11 @@ function mapNumbers(
 }
 
 function clampValues(x: number, lo: number, hi: number): number;
-function clampValues(x: readonly number[], lo: number, hi: number): number[];
-function clampValues(x: readonly (readonly number[])[], lo: number, hi: number): number[][];
+function clampValues<T extends readonly NumericTree[]>(
+  x: T,
+  lo: number,
+  hi: number
+): MappedNumbers<T>;
 function clampValues(x: VectorMatrix, lo: number, hi: number): NumericMatrix;
 function clampValues(x: NumericTree | VectorMatrix, lo: number, hi: number): unknown {
   assertNumberScalar('clamp', lo);
@@ -73,8 +77,7 @@ export const clamp = mathTyped('clamp', {
 }) as unknown as typeof clampValues;
 
 function sigmoidValues(x: number): number;
-function sigmoidValues(x: readonly number[]): number[];
-function sigmoidValues(x: readonly (readonly number[])[]): number[][];
+function sigmoidValues<T extends readonly NumericTree[]>(x: T): MappedNumbers<T>;
 function sigmoidValues(x: VectorMatrix): NumericMatrix;
 function sigmoidValues(x: NumericTree | VectorMatrix): unknown {
   return mapNumbers('sigmoid', x, (v) =>
