@@ -201,6 +201,9 @@ export {
 export * from './unit.js';
 export { typedUnit } from './unit.js';
 
+export { fisherExact } from '../hypothesis-extra.js';
+export { chi2Contingency } from '../stats/inference-extra.js';
+export { cochranQ, mcnemar } from '../stats/inference-extra2.js';
 export { acf, detrend, ewma, movingAverage } from '../timeseries-extra.js';
 export { interpn } from '../numeric/interpn.js';
 export { rankdata, zscore } from '../descriptive-stats.js';
