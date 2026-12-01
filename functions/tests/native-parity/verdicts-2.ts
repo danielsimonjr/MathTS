@@ -47,10 +47,6 @@ const UNIT_TRIG = v(
   'gap',
   'sin/cos/tan/sec/csc/cot of an angle Unit whose value is a BigNumber (number: "BigNumber") or bigint throw "Unexpected type of angle unit value" (functions/src/typed/trigonometry.ts angle-unit path)'
 );
-const SIZE_ARG = v(
-  'gap',
-  'size / dimension arguments given as BigNumber, Fraction or bigint (what a literal is under the config) are refused: reshape([...], [2, 3]) "Invalid size for dimension", random([2, 3]) under bigint'
-);
 const NONNUMBER_MATRIX = v(
   'gap',
   'matrix algorithms that accept only number elements: pow(matrix, n), schur, lyap, sylvester with BigNumber or bigint entries ("DenseMatrix nested array must contain numbers", "schur: only real (number) matrices")'
@@ -136,7 +132,24 @@ export const EXAMPLE_PATTERNS: ReadonlyArray<VerdictPattern> = [
     ),
   ],
   [/^eval\|(BigNumber|bigint)\|(sin|cos|tan|atan2)#/, UNIT_TRIG],
-  [/^eval\|[^|]+\|(reshape|random|randomInt)#/, SIZE_ARG],
+  [
+    /^eval\|[^|]+\|reshape#/,
+    v(
+      'by-design',
+      'An exact integer dimension, including the reshape wildcard, is accepted natively.'
+    ),
+    /->mathjs-throws-native-returns$/,
+  ],
+  [
+    /^eval\|(BigNumber|Fraction)\|random(Int)?#/,
+    v('by-design', 'The native random functions accept exact-valued arguments for these draws.'),
+    /->mathjs-throws-native-returns$/,
+  ],
+  [
+    /^eval\|bigint\|randomInt#0:/,
+    v('gap', 'randomInt returns a number for bigint bounds; the result should preserve bigint.'),
+    /->kind-differs$/,
+  ],
   [/^eval\|[^|]+\|(pow#[34]|schur|lyap|sylvester)/, NONNUMBER_MATRIX],
   [/^eval\|bigint\|set(Difference|Intersect|IsSubset|SymDifference|Union)#/, SET_BIGINT],
   [
