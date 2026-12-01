@@ -246,7 +246,7 @@
       "cls": "kind-differs->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function pickRandom (expected: number or Array or Matrix or Object or bigint or string or boole...",
-        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":1},{\"k\":\"BigNumber\",\"v\":1}]}"
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":6},{\"k\":\"BigNumber\",\"v\":3}]}"
       }
     },
     {
@@ -308,7 +308,7 @@
       "note": "The native random functions accept exact-valued arguments for these draws.",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function random (expected: number or Array or Matrix or bigint or string or boolean, actual: Bi...",
-        "native": "{\"k\":\"number\",\"v\":19.97308802}"
+        "native": "{\"k\":\"number\",\"v\":19.62326448}"
       }
     },
     {
@@ -328,7 +328,7 @@
       "note": "The native random functions accept exact-valued arguments for these draws.",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function randomInt (expected: number or bigint or string or boolean, actual: BigNumber, index: 1)",
-        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":2},{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":2}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":6},{\"k\":\"numbe..."
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":6},{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":1}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":2},{\"k\":\"numbe..."
       }
     },
     {
@@ -2218,7 +2218,7 @@
       "cls": "kind-differs->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function pickRandom (expected: number or Array or Matrix or Object or bigint or string or boole...",
-        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"Fraction\",\"v\":6},{\"k\":\"Fraction\",\"v\":6}]}"
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"Fraction\",\"v\":6},{\"k\":\"Fraction\",\"v\":1}]}"
       }
     },
     {
@@ -2342,7 +2342,7 @@
       "note": "The native random functions accept exact-valued arguments for these draws.",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function random (expected: number or Array or Matrix or bigint or string or boolean, actual: Fr...",
-        "native": "{\"k\":\"number\",\"v\":13.56228976}"
+        "native": "{\"k\":\"number\",\"v\":16.25272291}"
       }
     },
     {
@@ -2352,7 +2352,7 @@
       "note": "The native random functions accept exact-valued arguments for these draws.",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function randomInt (expected: number or bigint or Array or Matrix or string or boolean, actual:...",
-        "native": "{\"k\":\"number\",\"v\":18}"
+        "native": "{\"k\":\"number\",\"v\":15}"
       }
     },
     {
@@ -2362,7 +2362,7 @@
       "note": "The native random functions accept exact-valued arguments for these draws.",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function randomInt (expected: number or bigint or string or boolean, actual: Fraction, index: 1)",
-        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":6},{\"k\":\"number\",\"v\":8},{\"k\":\"number\",\"v\":8}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":9},{\"k\":\"numbe..."
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":6},{\"k\":\"number\",\"v\":4}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":9},{\"k\":\"numbe..."
       }
     },
     {
@@ -4475,7 +4475,7 @@
       "verdict": "gap",
       "note": "randomInt returns a number for bigint bounds; the result should preserve bigint.",
       "sample": {
-        "mathjs": "{\"k\":\"bigint\",\"v\":\"12\"}",
+        "mathjs": "{\"k\":\"bigint\",\"v\":\"13\"}",
         "native": "{\"k\":\"number\",\"v\":17}"
       }
     },
@@ -5423,8 +5423,8 @@
       "verdict": "other-package",
       "note": "expression matrix literals are Arrays natively under the default matrix: \"Matrix\" (pass-2 package \"expression features\")",
       "sample": {
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":3}]}",
-        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":6},{\"k\":\"number\",\"v\":1}]}"
+        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":6}]}",
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":6}]}"
       }
     },
     {
@@ -5433,8 +5433,8 @@
       "verdict": "other-package",
       "note": "expression matrix literals are Arrays natively under the default matrix: \"Matrix\" (pass-2 package \"expression features\")",
       "sample": {
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":6}]}",
-        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":1}]}"
+        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":3}]}",
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":6}]}"
       }
     },
     {
@@ -5443,7 +5443,7 @@
       "verdict": "other-package",
       "note": "expression matrix literals are Arrays natively under the default matrix: \"Matrix\" (pass-2 package \"expression features\")",
       "sample": {
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":1}]}",
+        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":3}]}",
         "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":6},{\"k\":\"number\",\"v\":1}]}"
       }
     },
@@ -5653,8 +5653,8 @@
       "verdict": "equivalent",
       "note": "under matrix: \"Array\" the containers agree (the default-config kind difference disappears)",
       "sample": {
-        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":1}]}",
-        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":3}]}"
+        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":6}]}",
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":1}]}"
       }
     },
     {
@@ -5663,8 +5663,8 @@
       "verdict": "equivalent",
       "note": "under matrix: \"Array\" the containers agree (the default-config kind difference disappears)",
       "sample": {
-        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":6}]}",
-        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":1}]}"
+        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":1}]}",
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":6}]}"
       }
     },
     {
@@ -5674,7 +5674,7 @@
       "note": "under matrix: \"Array\" the containers agree (the default-config kind difference disappears)",
       "sample": {
         "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":1}]}",
-        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":3}]}"
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":1}]}"
       }
     },
     {
