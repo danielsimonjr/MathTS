@@ -648,7 +648,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 
 > **Generated** — do not edit by hand. Run `npm run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (1503 exports).
+> `@danielsimonjr/mathts-functions` (1504 exports).
 
 ### Functions by category
 
@@ -1886,7 +1886,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `terminateSignal`
 `terminateStatistics`
 
-**Other exports (uncategorized)** (160):
+**Other exports (uncategorized)** (161):
 `codataUncertainty`
 `compile`
 `createAbs`
@@ -1955,6 +1955,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `createXgcd`
 `den`
 `eigSym3`
+`floorDivide`
 `frustumContainsPoint`
 `frustumFromMatrix`
 `frustumIntersectsAabb`

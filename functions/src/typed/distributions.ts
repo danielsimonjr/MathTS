@@ -393,7 +393,7 @@ function betaPDFScalar(x: f64, alpha: f64, beta_: f64): f64 {
  * f(x; α, β) = x^(α-1) · (1-x)^(β-1) / B(α, β),  x ∈ (0, 1).
  *
  * Float64Array PDF evaluation uses scalar `_lgamma` for normalisation constants; array
- * `lgamma_f64` AS runs only when `wasmPolicyAllows('lgamma_f64', n)` (n ≥ 1_048_576;
+ * `lgamma_f64` AS runs only when `wasmPolicyAllows('lgamma_f64', n)` (n ≥ 131_072;
  * see `functions/src/wasm/policy.ts`).
  *
  * @param x      - Sample value(s) in (0, 1)
@@ -564,7 +564,7 @@ function noncentralChi2PDFScalar(x: f64, df: f64, ncp: f64): f64 {
  * f(x; k, λ) via Poisson-mixture of central chi-squared densities.
  *
  * For large x, `lgammaDispatch` builds Γ(m/2) for mixture terms; AS `lgamma_f64` runs
- * only when `wasmPolicyAllows('lgamma_f64', n)` (n ≥ 1_048_576; `functions/src/wasm/policy.ts`).
+ * only when `wasmPolicyAllows('lgamma_f64', n)` (n ≥ 131_072; `functions/src/wasm/policy.ts`).
  *
  * @param x   - Sample value(s)
  * @param df  - Degrees of freedom k > 0

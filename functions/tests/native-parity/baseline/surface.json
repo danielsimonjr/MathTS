@@ -27,7 +27,7 @@
       "Chain:by-design": 80,
       "Complex:missing": 8,
       "DenseMatrix:alias": 1,
-      "Fraction:alias": 8
+      "Fraction:alias": 7
     }
   },
   "instanceNames": [
@@ -1588,13 +1588,6 @@
     {
       "surface": "Fraction",
       "side": "prototype",
-      "name": "lcm",
-      "status": "alias",
-      "ref": "lcm(a, b) of functions takes Fractions: lcm(a, c) / gcd(b, d) (#1860)"
-    },
-    {
-      "surface": "Fraction",
-      "side": "prototype",
       "name": "lt",
       "status": "alias",
       "ref": "lessThan (#1860)"
@@ -1631,7 +1624,7 @@
     "Range": 0,
     "Index": 1,
     "ResultSet": 0,
-    "Chain": 372,
+    "Chain": 373,
     "Parser": 0,
     "Help": 0,
     "AccessorNode": 3,
