@@ -39,6 +39,7 @@ import {
   powerOfTwoScaleOf,
   sumSquaredDeviations,
 } from '@danielsimonjr/mathts-core';
+import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 import { createRng } from '../probability/util/seededRNG.js';
 
 type f64 = number;
@@ -189,14 +190,18 @@ function sobolSequence(n: i32, dims: i32): f64[][] {
  */
 export function monteCarloIntegrate(
   f: (x: f64[]) => f64,
-  bounds: readonly Bound[],
+  boundsInput: NativeMatrixInput<readonly Bound[]>,
   opts: MonteCarloOptions = {}
 ): MonteCarloResult {
+  const bounds = nativeMatrixRows(boundsInput);
   const dims = bounds.length;
   if (dims === 0) {
     throw new Error('monteCarloIntegrate: bounds must have at least one dimension');
   }
-  for (const [lo, hi] of bounds) {
+  for (const bound of bounds) {
+    if (bound.length !== 2)
+      throw new RangeError('monteCarloIntegrate: expected two endpoints per bound');
+    const [lo, hi] = bound;
     if (!(hi > lo)) throw new Error('monteCarloIntegrate: each bound must have hi > lo');
   }
   const n = Math.floor(opts.n ?? 1e5);
