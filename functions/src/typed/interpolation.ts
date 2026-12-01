@@ -9,8 +9,6 @@
  * - pchipInterp: Piecewise Cubic Hermite Interpolating Polynomial (shape-preserving)
  * - polyFit: Least-squares polynomial fitting
  *
- * These use plain exports since some return functions.
- *
  * The hot-loop tridiagonal solver used by `cubicSpline` is dispatched
  * through `functions/src/wasm/interpolation/wasm-bridge.ts` when the
  * knot count reaches the WASM_TRIDIAG_THRESHOLD (1024).
@@ -18,6 +16,7 @@
  * @packageDocumentation
  */
 
+import { mathTyped } from '@danielsimonjr/mathts-core';
 import { tridiagSolveDispatch } from '../wasm/interpolation/wasm-bridge.js';
 import {
   dividedDifferenceDispatch,
@@ -33,6 +32,7 @@ import {
   legendreBasisRow,
 } from '../wasm/poly/wasm-bridge.js';
 import { solveAugmentedNormalEquations } from './normal-equations-solve.js';
+import { vectorCoordinates, type ScientificVector } from './number-matrix.js';
 import { binaryVectorTransform } from './vector-transform.js';
 import { toSamples } from '../utils/samples.js';
 
@@ -46,8 +46,8 @@ import { toSamples } from '../utils/samples.js';
  * Finds the interval containing x and linearly interpolates.
  * Extrapolates linearly outside the data range.
  *
- * @param xs - Sorted x-coordinates (ascending)
- * @param ys - Corresponding y-values
+ * @param coordinates - Sorted x-coordinates (ascending)
+ * @param values - Corresponding y-values
  * @param x - Point to interpolate at
  * @returns Interpolated value
  *
@@ -55,7 +55,17 @@ import { toSamples } from '../utils/samples.js';
  * linearInterp([0, 1], [0, 1], 0.5) // => 0.5
  * linearInterp([0, 1, 2], [0, 1, 4], 1.5) // => 2.5
  */
-export function linearInterp(xs: number[], ys: number[], x: number): number {
+export const linearInterp = /* @__PURE__ */ mathTyped('linearInterp', {
+  'any, any, number': linearInterpValue,
+}) as typeof linearInterpValue;
+
+function linearInterpValue(
+  coordinates: ScientificVector,
+  values: ScientificVector,
+  x: number
+): number {
+  const xs = vectorCoordinates('linearInterp', coordinates);
+  const ys = vectorCoordinates('linearInterp', values);
   if (xs.length !== ys.length || xs.length < 2) {
     throw new Error('linearInterp requires at least 2 data points with matching lengths');
   }
@@ -114,15 +124,25 @@ function evalNewton(xs: Float64Array, coeffs: Float64Array, x: number): number {
  * dispatch bridge; Newton/Lagrange kernels stay on JS per `wasmPolicyAllows`
  * (`functions/src/wasm/policy.ts`). Below the threshold the direct Lagrange formula runs.
  *
- * @param xs - Distinct x-coordinates
- * @param ys - Corresponding y-values
+ * @param coordinates - Distinct x-coordinates
+ * @param values - Corresponding y-values
  * @param x - Point to evaluate at
  * @returns Interpolated value
  *
  * @example
  * lagrangeInterp([0, 1, 2], [0, 1, 4], 1.5) // => 2.25
  */
-export function lagrangeInterp(xs: number[], ys: number[], x: number): number {
+export const lagrangeInterp = /* @__PURE__ */ mathTyped('lagrangeInterp', {
+  'any, any, number': lagrangeInterpValue,
+}) as typeof lagrangeInterpValue;
+
+function lagrangeInterpValue(
+  coordinates: ScientificVector,
+  values: ScientificVector,
+  x: number
+): number {
+  const xs = vectorCoordinates('lagrangeInterp', coordinates);
+  const ys = vectorCoordinates('lagrangeInterp', values);
   if (xs.length !== ys.length || xs.length < 1) {
     throw new Error('lagrangeInterp requires at least 1 data point with matching lengths');
   }
@@ -171,8 +191,8 @@ export function lagrangeInterp(xs: number[], ys: number[], x: number): number {
  * dispatch bridge; Newton/Lagrange kernels stay on JS per `wasmPolicyAllows`
  * (`functions/src/wasm/policy.ts`). Otherwise the pure-JS path runs.
  *
- * @param xs - Distinct x-coordinates
- * @param ys - Corresponding y-values
+ * @param coordinates - Distinct x-coordinates
+ * @param values - Corresponding y-values
  * @param x  - Point to evaluate at
  * @returns Interpolated value
  * @throws RangeError when any two xs are equal (degenerate / duplicate nodes)
@@ -180,7 +200,17 @@ export function lagrangeInterp(xs: number[], ys: number[], x: number): number {
  * @example
  * newtonInterp([0, 1, 2], [0, 1, 4], 1.5) // => 2.25
  */
-export function newtonInterp(xs: number[], ys: number[], x: number): number {
+export const newtonInterp = /* @__PURE__ */ mathTyped('newtonInterp', {
+  'any, any, number': newtonInterpValue,
+}) as typeof newtonInterpValue;
+
+function newtonInterpValue(
+  coordinates: ScientificVector,
+  values: ScientificVector,
+  x: number
+): number {
+  const xs = vectorCoordinates('newtonInterp', coordinates);
+  const ys = vectorCoordinates('newtonInterp', values);
   if (xs.length !== ys.length || xs.length < 1) {
     throw new Error('newtonInterp requires at least 1 data point with matching lengths');
   }
@@ -216,15 +246,24 @@ export { WASM_INTERP_THRESHOLD };
  * the spline at any point. Uses natural boundary conditions (second
  * derivative = 0 at endpoints).
  *
- * @param xs - Sorted x-coordinates (ascending, at least 3 points)
- * @param ys - Corresponding y-values
+ * @param coordinates - Sorted x-coordinates (ascending, at least 3 points)
+ * @param values - Corresponding y-values
  * @returns Evaluation function
  *
  * @example
  * const spline = cubicSpline([0, 1, 2, 3], [0, 1, 4, 9]);
  * spline(1.5) // => ~2.25
  */
-export function cubicSpline(xs: number[], ys: number[]): (x: number) => number {
+export const cubicSpline = /* @__PURE__ */ mathTyped('cubicSpline', {
+  'any, any': cubicSplineValue,
+}) as typeof cubicSplineValue;
+
+function cubicSplineValue(
+  coordinates: ScientificVector,
+  values: ScientificVector
+): (x: number) => number {
+  const xs = vectorCoordinates('cubicSpline', coordinates);
+  const ys = vectorCoordinates('cubicSpline', values);
   if (xs.length !== ys.length || xs.length < 3) {
     throw new Error('cubicSpline requires at least 3 data points with matching lengths');
   }
@@ -322,16 +361,28 @@ export function cubicSpline(xs: number[], ys: number[]): (x: number) => number {
  * Constructs the unique polynomial that matches both function values
  * and first derivatives at each data point.
  *
- * @param xs - Distinct x-coordinates
- * @param ys - Function values at xs
- * @param dys - Derivative values at xs
+ * @param coordinates - Distinct x-coordinates
+ * @param values - Function values at xs
+ * @param derivatives - Derivative values at xs
  * @param x - Point to evaluate at
  * @returns Interpolated value
  *
  * @example
  * hermiteInterp([0, 1], [0, 1], [1, 1], 0.5) // => 0.5 (linear)
  */
-export function hermiteInterp(xs: number[], ys: number[], dys: number[], x: number): number {
+export const hermiteInterp = /* @__PURE__ */ mathTyped('hermiteInterp', {
+  'any, any, any, number': hermiteInterpValue,
+}) as typeof hermiteInterpValue;
+
+function hermiteInterpValue(
+  coordinates: ScientificVector,
+  values: ScientificVector,
+  derivatives: ScientificVector,
+  x: number
+): number {
+  const xs = vectorCoordinates('hermiteInterp', coordinates);
+  const ys = vectorCoordinates('hermiteInterp', values);
+  const dys = vectorCoordinates('hermiteInterp', derivatives);
   if (xs.length !== ys.length || xs.length !== dys.length || xs.length < 1) {
     throw new Error('hermiteInterp requires matching non-empty arrays');
   }
@@ -378,15 +429,25 @@ export function hermiteInterp(xs: number[], ys: number[], dys: number[], x: numb
  * Unlike cubic splines, PCHIP preserves monotonicity and avoids overshoot.
  * Uses Fritsch-Carlson method to compute slopes.
  *
- * @param xs - Sorted x-coordinates (ascending, at least 2 points)
- * @param ys - Corresponding y-values
+ * @param coordinates - Sorted x-coordinates (ascending, at least 2 points)
+ * @param values - Corresponding y-values
  * @param x - Point to interpolate at
  * @returns Interpolated value
  *
  * @example
  * pchipInterp([0, 1, 2, 3], [0, 1, 4, 9], 1.5)
  */
-export function pchipInterp(xs: number[], ys: number[], x: number): number {
+export const pchipInterp = /* @__PURE__ */ mathTyped('pchipInterp', {
+  'any, any, number': pchipInterpValue,
+}) as typeof pchipInterpValue;
+
+function pchipInterpValue(
+  coordinates: ScientificVector,
+  values: ScientificVector,
+  x: number
+): number {
+  const xs = vectorCoordinates('pchipInterp', coordinates);
+  const ys = vectorCoordinates('pchipInterp', values);
   if (xs.length !== ys.length || xs.length < 2) {
     throw new Error('pchipInterp requires at least 2 data points with matching lengths');
   }
