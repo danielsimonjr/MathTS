@@ -61,7 +61,7 @@ const SET_BIGINT = v(
 );
 const CONFIG_TYPE = v(
   'gap',
-  'the result type does not follow config.number: compare(...), re/im and unary plus of a boolean/string give a number where mathjs gives the configured type (BigNumber, Fraction, bigint)'
+  'the result type does not follow config.number: compare(...) and unary plus of a boolean/string give a number where mathjs gives the configured type (BigNumber, Fraction, bigint)'
 );
 const FRACTION_PRINT = v(
   'equivalent',
@@ -168,7 +168,7 @@ export const EXAMPLE_PATTERNS: ReadonlyArray<VerdictPattern> = [
     /^eval\|BigNumber\|symbolicEqual#0/,
     v('native-better', 'G18: x*y and y*x are symbolically equal'),
   ],
-  [/^eval\|[^|]+\|(compare#|compareText#5|unaryPlus#|re#3|im#3)/, CONFIG_TYPE],
+  [/^eval\|[^|]+\|(compare#|compareText#5|unaryPlus#)/, CONFIG_TYPE],
   [/^eval\|[^|]+\|(matrix#6|sparse#2)/, DATATYPE],
   [/^eval\|Fraction\|(resolve|derivative|simplifyCore|parse|simplify|print)#/, FRACTION_PRINT],
   [

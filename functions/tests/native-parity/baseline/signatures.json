@@ -592,7 +592,7 @@
     },
     "im": {
       "signatures": 6,
-      "ok": 5,
+      "ok": 6,
       "native": "typed",
       "owner": "functions"
     },
@@ -1030,7 +1030,7 @@
     },
     "re": {
       "signatures": 6,
-      "ok": 5,
+      "ok": 6,
       "native": "typed",
       "owner": "functions"
     },
@@ -2107,18 +2107,6 @@
       }
     },
     {
-      "fn": "im",
-      "sig": "Fraction",
-      "cls": "kind-differs",
-      "verdict": "equivalent",
-      "note": "im(fraction(2)) is the number 0 natively, Fraction 0 in mathjs",
-      "sample": {
-        "args": "frac(2)",
-        "mathjs": "{\"k\":\"Fraction\",\"v\":0}",
-        "native": "{\"k\":\"number\",\"v\":0}"
-      }
-    },
-    {
       "fn": "larger",
       "sig": "Complex,Complex",
       "cls": "both-throw",
@@ -3012,18 +3000,6 @@
         "args": "2",
         "mathjs": "TypeError: Too few arguments to function range(): 2",
         "native": "TypeError: Too few arguments to function range(): 2"
-      }
-    },
-    {
-      "fn": "re",
-      "sig": "Fraction",
-      "cls": "kind-differs",
-      "verdict": "equivalent",
-      "note": "re(fraction(2)) is the number 2 natively, Fraction 2 in mathjs",
-      "sample": {
-        "args": "frac(2)",
-        "mathjs": "{\"k\":\"Fraction\",\"v\":2}",
-        "native": "{\"k\":\"number\",\"v\":2}"
       }
     },
     {

@@ -257,8 +257,6 @@ export const VERDICTS: Readonly<Record<string, VerdictNote>> = {
     'equivalent',
     'conj(fraction(2)) is Complex 2+0i natively, the Fraction 2 in mathjs; same value'
   ),
-  'im(Fraction)': v('equivalent', 'im(fraction(2)) is the number 0 natively, Fraction 0 in mathjs'),
-  're(Fraction)': v('equivalent', 're(fraction(2)) is the number 2 natively, Fraction 2 in mathjs'),
   'log(bigint)': v(
     'equivalent',
     'log(2n) is a BigNumber natively, a number in mathjs; same value to 1e-9'
