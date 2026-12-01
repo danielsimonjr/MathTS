@@ -49,7 +49,10 @@ function arrayForm(x) {
   return Array.isArray(x) ? x.map(arrayForm) : x;
 }
 
+const interpolants = new Set(['interpolate', 'cspline']);
+
 function observed(name, value) {
+  if (interpolants.has(name)) return [value(0.5), value(1.5)];
   if (name === 'glm')
     return {
       coefficients: value.coefficients,
@@ -108,7 +111,7 @@ async function check({ name, args, tableStorage }) {
   const expected = await math[name](...structuredClone(args));
   if (
     expected == null ||
-    typeof expected === 'function' ||
+    (typeof expected === 'function' && !interpolants.has(name)) ||
     (typeof expected === 'number' && !Number.isFinite(expected))
   )
     return ['invalid reference'];

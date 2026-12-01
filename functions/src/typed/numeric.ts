@@ -11,6 +11,14 @@
  * @packageDocumentation
  */
 
+import { mathTyped } from '@danielsimonjr/mathts-core';
+import {
+  binaryVectorTransform,
+  matrixResult,
+  matrixVector,
+  vectorResult,
+  type OutputMatrix,
+} from './vector-transform.js';
 import { NumericError, complexDivideParts } from '@danielsimonjr/mathts-core/internal';
 import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 import {
@@ -30,7 +38,15 @@ import {
 } from '@danielsimonjr/mathts-core/internal';
 import { pivotTolerance } from '../algebra/solver/pivot-tolerance.js';
 import type { Matrix as FactoryMatrix } from '../utils/is.js';
-import { collectionSize, matrixRows, squareOrder, type MatrixArgument } from './number-matrix.js';
+import {
+  collectionSize,
+  matrixRows,
+  squareOrder,
+  vectorCoordinates,
+  type MatrixArgument,
+  type ScientificVector,
+  type VectorMatrix,
+} from './number-matrix.js';
 import { factoryScope } from '../factories/scope.js';
 import { numericJacobian } from '../numeric/numeric-jacobian.js';
 import { rosenbrockSolve } from '../numeric/solveODE.js';
@@ -468,7 +484,21 @@ const LEAST_SQUARES_PIVOT_TOL = 1e-13;
  * @param b - Right-hand side (length m)
  * @returns Least squares solution x (length n)
  */
-export function leastSquares(AInput: NativeMatrixInput<number[][]>, b: number[]): number[] {
+export const leastSquares = /* @__PURE__ */ mathTyped('leastSquares', {
+  'any, any': leastSquaresValue,
+}) as typeof leastSquaresValue;
+
+function leastSquaresValue(AInput: NativeMatrixInput<number[][]>, rhs: number[]): number[];
+function leastSquaresValue(AInput: NativeMatrixInput<number[][]>, rhs: VectorMatrix): OutputMatrix;
+function leastSquaresValue(
+  AInput: NativeMatrixInput<number[][]>,
+  rhs: ScientificVector
+): number[] | OutputMatrix;
+function leastSquaresValue(
+  AInput: NativeMatrixInput<number[][]>,
+  rhs: ScientificVector
+): number[] | OutputMatrix {
+  const b = vectorCoordinates('leastSquares', rhs);
   const A: number[][] = nativeMatrixRows(AInput);
   const m = A.length;
   const n = A[0].length;
@@ -508,7 +538,8 @@ export function leastSquares(AInput: NativeMatrixInput<number[][]>, b: number[])
   }
 
   const y = solvePivoted(AtA, Atb, LEAST_SQUARES_PIVOT_TOL);
-  return y.map((v, i) => v / norms[i]);
+  const solution = y.map((v, i) => v / norms[i]);
+  return matrixVector(rhs) ? vectorResult(rhs, solution) : solution;
 }
 
 // =============================================================================
@@ -573,11 +604,18 @@ export function simpsons(f: (x: f64) => f64, a: f64, b: f64, n: i32 = 100): f64 
  * @param method - 'linear' | 'lagrange' | 'spline' (default 'linear')
  * @returns Interpolation function
  */
-export function interpolate(
-  xs: number[],
-  ys: number[],
+export const interpolate = /* @__PURE__ */ mathTyped('interpolate', {
+  'any, any': interpolateValue,
+  'any, any, string': interpolateValue,
+}) as typeof interpolateValue;
+
+function interpolateValue(
+  xData: ScientificVector,
+  yData: ScientificVector,
   method: 'linear' | 'lagrange' | 'spline' = 'linear'
 ): (x: f64) => f64 {
+  const xs = vectorCoordinates('interpolate', xData);
+  const ys = vectorCoordinates('interpolate', yData);
   if (xs.length !== ys.length || xs.length < 2) {
     throw new Error('interpolate: need at least 2 matching data points');
   }
@@ -658,14 +696,20 @@ export function interpolate(
 /**
  * Cubic spline interpolation (alias).
  */
-export function cspline(xs: number[], ys: number[]): (x: f64) => f64 {
-  return interpolate(xs, ys, 'spline');
-}
+export const cspline = /* @__PURE__ */ mathTyped('cspline', {
+  'any, any': (xs: ScientificVector, ys: ScientificVector) => interpolateValue(xs, ys, 'spline'),
+}) as (xs: ScientificVector, ys: ScientificVector) => (x: f64) => f64;
 
 /**
  * PCHIP interpolation (alias wrapping the value-returning function).
  */
-export function pchip(xs: number[], ys: number[], x: f64): f64 {
+export const pchip = /* @__PURE__ */ mathTyped('pchip', {
+  'any, any, number': pchipValue,
+}) as typeof pchipValue;
+
+function pchipValue(xData: ScientificVector, yData: ScientificVector, x: f64): f64 {
+  const xs = vectorCoordinates('pchip', xData);
+  const ys = vectorCoordinates('pchip', yData);
   // Re-implement inline to avoid circular import
   const n = xs.length;
   if (n < 2) throw new Error('pchip: need at least 2 points');
@@ -858,13 +902,32 @@ export function loess(xs: number[], ys: number[], x: f64, bandwidth: f64 = 0.3):
  * @param yi - y-coordinates of grid
  * @returns 2D array of interpolated values [yi.length][xi.length]
  */
-export function griddata(
-  pointsInput: NativeMatrixInput<number[][]>,
+export const griddata = /* @__PURE__ */ mathTyped('griddata', {
+  'any, any, any, any': griddataValue,
+}) as typeof griddataValue;
+
+function griddataValue(
+  points: number[][],
   values: number[],
   xi: number[],
   yi: number[]
-): number[][] {
+): number[][];
+function griddataValue(
+  points: NativeMatrixInput<number[][]>,
+  values: ScientificVector,
+  xi: ScientificVector,
+  yi: ScientificVector
+): number[][] | OutputMatrix;
+function griddataValue(
+  pointsInput: NativeMatrixInput<number[][]>,
+  valuesInput: ScientificVector,
+  xGrid: ScientificVector,
+  yGrid: ScientificVector
+): number[][] | OutputMatrix {
   const points: number[][] = nativeMatrixRows(pointsInput);
+  const values = vectorCoordinates('griddata', valuesInput);
+  const xi = vectorCoordinates('griddata', xGrid);
+  const yi = vectorCoordinates('griddata', yGrid);
   const result: number[][] = [];
   const p = 2; // IDW power
 
@@ -895,7 +958,8 @@ export function griddata(
     result.push(row);
   }
 
-  return result;
+  const matrix = [pointsInput, valuesInput, xGrid, yGrid].find(matrixVector);
+  return matrix ? matrixResult(matrix, result, [yi.length, xi.length]) : result;
 }
 
 /**
@@ -991,17 +1055,44 @@ export function rbfInterpolate(
  * @param p0 - Initial parameter guess
  * @returns Fitted parameters
  */
-export function curvefit(
-  f: (x: f64, params: number[]) => f64,
-  xs: number[],
-  ys: number[],
+export const curvefit = /* @__PURE__ */ mathTyped('curvefit', {
+  'function, any, any, any': curvefitValue,
+}) as typeof curvefitValue;
+
+type CurveModel = (x: f64, params: number[]) => f64;
+
+function curvefitValue(
+  f: CurveModel,
+  xs: ScientificVector,
+  ys: ScientificVector,
   p0: number[]
-): number[] {
-  const { x } = levenbergMarquardt((p) => xs.map((xi, i) => ys[i] - f(xi, p)), p0, {
+): number[];
+function curvefitValue(
+  f: CurveModel,
+  xs: ScientificVector,
+  ys: ScientificVector,
+  p0: VectorMatrix
+): OutputMatrix;
+function curvefitValue(
+  f: CurveModel,
+  xs: ScientificVector,
+  ys: ScientificVector,
+  p0: ScientificVector
+): number[] | OutputMatrix;
+function curvefitValue(
+  f: CurveModel,
+  xData: ScientificVector,
+  yData: ScientificVector,
+  p0: ScientificVector
+): number[] | OutputMatrix {
+  const xs = vectorCoordinates('curvefit', xData);
+  const ys = vectorCoordinates('curvefit', yData);
+  const initial = vectorCoordinates('curvefit', p0);
+  const { x } = levenbergMarquardt((p) => xs.map((xi, i) => ys[i] - f(xi, p)), initial, {
     maxIter: 200,
     tol: 1e-12,
   });
-  return x;
+  return matrixVector(p0) ? vectorResult(p0, x) : x;
 }
 
 /** OLS slope + intercept on transformed coordinates (internal; not barrel-exported). */
@@ -1037,15 +1128,17 @@ function linearFit(
  * @param ys - y data (must be positive)
  * @returns [a, b] coefficients
  */
-export function expfit(xs: number[], ys: number[]): [f64, f64] {
-  return linearFit(
-    xs,
-    ys,
-    (x) => x,
-    (y) => Math.log(Math.abs(y) || 1e-15),
-    (b, lna) => [Math.exp(lna), b]
-  );
-}
+export const expfit = /* @__PURE__ */ binaryVectorTransform(
+  'expfit',
+  (xs: number[], ys: number[]): [f64, f64] =>
+    linearFit(
+      xs,
+      ys,
+      (x) => x,
+      (y) => Math.log(Math.abs(y) || 1e-15),
+      (b, lna) => [Math.exp(lna), b]
+    )
+);
 
 /**
  * Logarithmic fit: y = a * ln(x) + b.
@@ -1054,15 +1147,17 @@ export function expfit(xs: number[], ys: number[]): [f64, f64] {
  * @param ys - y data
  * @returns [a, b] coefficients
  */
-export function logfit(xs: number[], ys: number[]): [f64, f64] {
-  return linearFit(
-    xs,
-    ys,
-    (x) => Math.log(x),
-    (y) => y,
-    (a, b) => [a, b]
-  );
-}
+export const logfit = /* @__PURE__ */ binaryVectorTransform(
+  'logfit',
+  (xs: number[], ys: number[]): [f64, f64] =>
+    linearFit(
+      xs,
+      ys,
+      (x) => Math.log(x),
+      (y) => y,
+      (a, b) => [a, b]
+    )
+);
 
 /**
  * Power fit: y = a * x^b.
@@ -1071,15 +1166,17 @@ export function logfit(xs: number[], ys: number[]): [f64, f64] {
  * @param ys - y data (must be positive)
  * @returns [a, b] coefficients
  */
-export function powerfit(xs: number[], ys: number[]): [f64, f64] {
-  return linearFit(
-    xs,
-    ys,
-    (x) => Math.log(x),
-    (y) => Math.log(y),
-    (b, lna) => [Math.exp(lna), b]
-  );
-}
+export const powerfit = /* @__PURE__ */ binaryVectorTransform(
+  'powerfit',
+  (xs: number[], ys: number[]): [f64, f64] =>
+    linearFit(
+      xs,
+      ys,
+      (x) => Math.log(x),
+      (y) => Math.log(y),
+      (b, lna) => [Math.exp(lna), b]
+    )
+);
 
 // =============================================================================
 // ODE Solvers
