@@ -35,10 +35,6 @@ const CODATA = v(
   'native-better',
   'CODATA 2022 values natively, CODATA 2018 in mathjs (pass 1 verdict)'
 );
-const BIGINT_MIX = v(
-  'gap',
-  'number: "bigint": a non-integer number (pi, e) mixed with a bigint is converted to Fraction/BigNumber and throws "Cannot implicitly convert"; mathjs converts to number (numberFallback "number")'
-);
 const BIGINT_QUOTIENT = v(
   'native-better',
   'number: "bigint": the quotient of two bigint literals is the exact Fraction natively (#1872: 2/3, 7/2, 1/4), the truncated bigint in mathjs (0n, 3n, 0n); every value computed from it (a * 3, 4/2 + 3 as a Fraction, sqrt(1/2), gamma(1/2) = sqrt(pi), lgamma(1/2)) follows'
@@ -241,11 +237,6 @@ export const EXAMPLE_PATTERNS: ReadonlyArray<VerdictPattern> = [
     /^ok->kind-differs$/,
   ],
   [
-    /^eval\|bigint\|(PI|pi|cos|sin|tan|rotate|rotationMatrix|expm1|LOG10E|LOG2E|atan2|qr)#/,
-    BIGINT_MIX,
-    /->native-/,
-  ],
-  [
     /^eval\|bigint\|(combinations#0|combinationsWithRep#0|gcd#0|gcd#1|gcd#2|lcm#0|lcm#1|lcm#2|multinomial#0|multinomial#1|permutations#0|permutations#1|rightLogShift#0|rightLogShift#2|xgcd#1):/,
     v('by-design', 'Integer arithmetic and combinatorial selections preserve bigint. (#1875)'),
     /^ok->kind-differs$/,
@@ -277,7 +268,10 @@ export const EXAMPLE_PATTERNS: ReadonlyArray<VerdictPattern> = [
   ],
   [
     /^eval\|bigint\|(identity#0|identity#1|ones#0|ones#1|squeeze#0|squeeze#2|zeros#0|zeros#1):/,
-    v('gap', 'Collection initializers should construct bigint zero and one elements. (#1875)'),
+    v(
+      'by-design',
+      'Native collection initializers preserve bigint dimension operands in their zero and one entries (#1875).'
+    ),
     /^ok->kind-differs$/,
   ],
   [
@@ -442,6 +436,9 @@ export const CONFIG_PATTERNS: ReadonlyArray<VerdictPattern> = [
   ],
   [
     /^probe\|bigint\|zeros\(2\)$/,
-    v('gap', 'Collection initializers should construct bigint zero elements (#1875).'),
+    v(
+      'by-design',
+      'Native collection initializers preserve bigint dimension operands in their zero and one entries (#1875).'
+    ),
   ],
 ];
