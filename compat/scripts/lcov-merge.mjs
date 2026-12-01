@@ -24,7 +24,10 @@
  * }} FileRecord
  */
 
-/** @returns {FileRecord} */
+/**
+ * Makes a record with no lines, functions or branches.
+ * @returns {FileRecord} the empty record
+ */
 function emptyRecord() {
   return {
     lines: new Map(),
@@ -87,8 +90,11 @@ function addReport(files, text) {
 }
 
 /**
- * @param {string} s
- * @param {string} line
+ * Reads a count of an lcov record.
+ * @param {string} s the count as text
+ * @param {string} line the lcov line that holds the count, for the error message
+ * @returns {number} the count
+ * @throws {Error} when the text is not a finite number of 0 or more
  */
 function toCount(s, line) {
   const n = Number(s);
