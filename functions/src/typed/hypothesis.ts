@@ -509,24 +509,18 @@ function _oneSampleTTest(sample: f64[], mu: f64): TTestResult {
  * chiSquareTest([[10, 20], [30, 40]])           // 2D independence test
  * chiSquareTest([10, 20, 30], [20, 20, 20], { bootstrap: 500 }) // bootstrap
  */
-export const chiSquareTest = /* @__PURE__ */ mathTyped('chiSquareTest', {
-  any: chiSquareTestValue,
-  'any, any': chiSquareTestValue,
-  'any, any, any': chiSquareTestValue,
-}) as typeof chiSquareTestValue;
-
-async function chiSquareTestValue(
+export async function chiSquareTest(
   observed: NativeMatrixInput<f64[] | f64[][]>,
   expected?: f64[] | VectorMatrix,
   opts?: NoBootstrap
 ): Promise<ChiSquareResult>;
-async function chiSquareTestValue(
+export async function chiSquareTest(
   observed: NativeMatrixInput<f64[] | f64[][]>,
   expected?: f64[] | VectorMatrix,
   opts?: BootstrapOptions
 ): Promise<ChiSquareResult | ChiSquareBootstrapResult>;
 /** Implementation signature of the overloads above; the documented contract is on the first overload. */
-async function chiSquareTestValue(
+export async function chiSquareTest(
   input: NativeMatrixInput<f64[] | f64[][]>,
   expectedInput?: f64[] | VectorMatrix,
   opts?: BootstrapOptions

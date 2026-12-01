@@ -6,6 +6,9 @@
  * @packageDocumentation
  */
 
+import { mathTyped } from '@danielsimonjr/mathts-core';
+import { chiSquareTest as chiSquareTestAsync } from './hypothesis.js';
+
 // Arithmetic functions (includes parallel Float64Array support)
 export * from './arithmetic.js';
 export { num, den } from './fraction-parts.js';
@@ -141,6 +144,14 @@ export * from './dist-objects.js';
 
 // Statistical hypothesis tests
 export * from './hypothesis.js';
+
+/** Preserve matrix operands when an expression calls the asynchronous chi-square test. */
+const expressionChiSquareTest = /* @__PURE__ */ mathTyped('chiSquareTest', {
+  any: chiSquareTestAsync,
+  'any, any': chiSquareTestAsync,
+  'any, any, any': chiSquareTestAsync,
+}) as typeof chiSquareTestAsync;
+export { expressionChiSquareTest as chiSquareTest };
 
 // Matrix operations (characteristic polynomial, RREF, Cholesky, etc.)
 export * from './matrix-ops.js';
