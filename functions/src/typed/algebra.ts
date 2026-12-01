@@ -10,6 +10,7 @@
  * @packageDocumentation
  */
 
+import { binaryVectorTransform } from './vector-transform.js';
 import {
   polyMulDispatch,
   polyDivModDispatch,
@@ -261,14 +262,17 @@ export function polyadd(a: number[], b: number[]): number[] {
  * polymul([1, 1], [1, 1]); // [1, 2, 1] => (1+x)^2
  * ```
  */
-export function polymul(a: number[], b: number[]): number[] {
-  const af = toSamples('polymul', a, 'a');
-  const bf = toSamples('polymul', b, 'b');
-  if (af.length === 0 || bf.length === 0) return [0];
-  // One path: polyMulDispatch applies the size threshold and the WASM policy itself
-  // (JS `polyMulJS` below the threshold or when the policy has no band).
-  return trimPoly(Array.from(polyMulDispatch(af, bf)));
-}
+export const polymul = /* @__PURE__ */ binaryVectorTransform(
+  'polymul',
+  (a: number[], b: number[]): number[] => {
+    const af = toSamples('polymul', a, 'a');
+    const bf = toSamples('polymul', b, 'b');
+    if (af.length === 0 || bf.length === 0) return [0];
+    // One path: polyMulDispatch applies the size threshold and the WASM policy itself
+    // (JS `polyMulJS` below the threshold or when the policy has no band).
+    return trimPoly(Array.from(polyMulDispatch(af, bf)));
+  }
+);
 
 /**
  * Compute the n-th derivative of a polynomial.
