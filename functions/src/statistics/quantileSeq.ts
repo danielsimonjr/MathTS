@@ -201,62 +201,66 @@ export const createQuantileSeq = /* #__PURE__ */ factory(
      * @return {Number, BigNumber, Unit, Array}   Quantile(s)
      */
     return typed(name, {
-      'Array | Matrix, number | BigNumber': (data: unknown[] | MatrixType, p: Prob): unknown =>
-        _quantileSeqProbNumber(data, p, parseQuantileThirdArg()),
-      'Float64Array | Float32Array, number | BigNumber': (data: FloatTyped, p: Prob): unknown =>
-        _quantileSeqProbNumber(data, p, parseQuantileThirdArg()),
-      'Array | Matrix, number | BigNumber, number': (
+      'Array | Matrix, number | BigNumber | bigint': (
         data: unknown[] | MatrixType,
-        prob: Prob,
+        p: Prob | bigint
+      ): unknown => _quantileSeqProbNumber(data, p, parseQuantileThirdArg()),
+      'Float64Array | Float32Array, number | BigNumber | bigint': (
+        data: FloatTyped,
+        p: Prob | bigint
+      ): unknown => _quantileSeqProbNumber(data, p, parseQuantileThirdArg()),
+      'Array | Matrix, number | BigNumber | bigint, number': (
+        data: unknown[] | MatrixType,
+        prob: Prob | bigint,
         dim: number
       ): unknown =>
         _quantileSeqDim(data, prob, parseQuantileThirdArg(), dim, _quantileSeqProbNumber),
       // Third arg as a string selects the interpolation mode (linear default).
-      'Array | Matrix, number | BigNumber, string': (
+      'Array | Matrix, number | BigNumber | bigint, string': (
         data: unknown[] | MatrixType,
-        prob: Prob,
+        prob: Prob | bigint,
         mode: string
       ): unknown => _quantileSeqProbNumber(data, prob, parseQuantileThirdArg(mode)),
-      'Array | Matrix, number | BigNumber, Object': (
+      'Array | Matrix, number | BigNumber | bigint, Object': (
         data: unknown[] | MatrixType,
-        prob: Prob,
+        prob: Prob | bigint,
         options: QuantileSeqOptions
       ): unknown => _quantileSeqProbNumber(data, prob, parseQuantileThirdArg(options)),
-      'Array | Matrix, number | BigNumber, boolean': (
+      'Array | Matrix, number | BigNumber | bigint, boolean': (
         data: unknown[] | MatrixType,
-        prob: Prob,
+        prob: Prob | bigint,
         sorted: boolean
       ): unknown => _quantileSeqProbNumber(data, prob, parseQuantileThirdArg(sorted)),
-      'Array | Matrix, number | BigNumber, string, number': (
+      'Array | Matrix, number | BigNumber | bigint, string, number': (
         data: unknown[] | MatrixType,
-        prob: Prob,
+        prob: Prob | bigint,
         mode: string,
         dim: number
       ): unknown =>
         _quantileSeqDim(data, prob, parseQuantileThirdArg(mode), dim, _quantileSeqProbNumber),
-      'Array | Matrix, number | BigNumber, Object, number': (
+      'Array | Matrix, number | BigNumber | bigint, Object, number': (
         data: unknown[] | MatrixType,
-        prob: Prob,
+        prob: Prob | bigint,
         options: QuantileSeqOptions,
         dim: number
       ): unknown =>
         _quantileSeqDim(data, prob, parseQuantileThirdArg(options), dim, _quantileSeqProbNumber),
-      'Array | Matrix, number | BigNumber, boolean, number': (
+      'Array | Matrix, number | BigNumber | bigint, boolean, number': (
         data: unknown[] | MatrixType,
-        prob: Prob,
+        prob: Prob | bigint,
         sorted: boolean,
         dim: number
       ): unknown =>
         _quantileSeqDim(data, prob, parseQuantileThirdArg(sorted), dim, _quantileSeqProbNumber),
-      'Array | Matrix, number | BigNumber, boolean, string': (
+      'Array | Matrix, number | BigNumber | bigint, boolean, string': (
         data: unknown[] | MatrixType,
-        prob: Prob,
+        prob: Prob | bigint,
         sorted: boolean,
         mode: string
       ): unknown => _quantileSeqProbNumber(data, prob, parseQuantileThirdArg(sorted, mode)),
-      'Array | Matrix, number | BigNumber, boolean, string, number': (
+      'Array | Matrix, number | BigNumber | bigint, boolean, string, number': (
         data: unknown[] | MatrixType,
-        prob: Prob,
+        prob: Prob | bigint,
         sorted: boolean,
         mode: string,
         dim: number
@@ -355,9 +359,16 @@ export const createQuantileSeq = /* #__PURE__ */ factory(
 
     function _quantileSeqProbNumber(
       data: unknown[] | MatrixType | FloatTyped,
-      probOrN: Prob,
+      input: Prob | bigint,
       options: Options
     ): unknown {
+      // The supported count fits exactly in a number. Keep an explicitly decimal
+      // count or probability as a BigNumber so it can request a decimal result.
+      if (typeof input === 'bigint' && input > 4294967295n)
+        throw new RangeError(
+          'N must be less than or equal to 2^32-1, as that is the maximum length of an Array'
+        );
+      const probOrN = typeof input === 'bigint' ? Number(input) : input;
       const source = isFloatTyped(data) ? data : ((data as MatrixType).valueOf() as unknown[]);
       if (smaller(probOrN, 0)) {
         throw new Error('N/prob must be non-negative');
@@ -366,9 +377,7 @@ export const createQuantileSeq = /* #__PURE__ */ factory(
       if (isNaNProb(probOrN) || smallerEq(probOrN, 1)) {
         // quantileSeq([a, b, c, d, ...], prob[,sorted])
         const result = _quantileSeq(source, [probOrN], options)[0];
-        return isNumber(probOrN) || typeof result === 'bigint' || isFraction(result)
-          ? result
-          : bignumber!(result);
+        return isNumber(probOrN) ? result : bignumber!(result);
       }
       // larger(probOrN, 1)
       // quantileSeq([a, b, c, d, ...], N[,sorted])
@@ -391,9 +400,7 @@ export const createQuantileSeq = /* #__PURE__ */ factory(
         probs.push(divide(i + 1, nPlusOne));
       }
       const result = _quantileSeq(source, probs, options, true);
-      return isNumber(probOrN) || result.every((x) => typeof x === 'bigint' || isFraction(x))
-        ? result
-        : bignumber!(result);
+      return isNumber(probOrN) ? result : bignumber!(result);
     }
 
     /**
