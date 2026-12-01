@@ -157,4 +157,5 @@ export { typedUnit } from './unit.js';
 export { gaussianProcessRegression, gpRegression } from '../stats/gaussian-process.js';
 export { ols } from '../ml/ols.js';
 export { logisticRegression } from '../ml/logistic-regression.js';
+export { mutualInformation } from '../stats/distances.js';
 export { ridge, lasso, elasticNet } from '../ml/regularized-regression.js';
