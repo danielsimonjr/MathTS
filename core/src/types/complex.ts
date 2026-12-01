@@ -21,7 +21,7 @@ import {
   complexSqrtParts,
   logAbs,
 } from './complex-kernels.js';
-import { format as formatNumber, type FormatOptions } from '../number.js';
+import { format as formatNumber, normalizeFormatOptions, type FormatOptions } from '../number.js';
 import type { Scalar, IComplex } from './interfaces.js';
 import { COMPLEX_BRAND, defineTypeMarkers } from './type-marker.js';
 import { jsonTagged, type JsonTagged } from '../json-tag.js';
@@ -388,16 +388,14 @@ export class Complex implements IComplex {
    */
   format(options?: FormatOptions | number | ((value: number) => string)): string {
     let { re, im } = this;
+    const precision =
+      typeof options === 'function' ? undefined : normalizeFormatOptions(options).precision;
+    // Negative positional precision was historically ignored for Complex.
+    if (precision !== undefined && precision < 0) return this.format();
     const formatPart = (value: number): string =>
       options === undefined ? String(value) : formatNumber(value, options);
     const real = formatPart(re);
     const imaginary = formatPart(im);
-    const precision =
-      typeof options === 'number'
-        ? options
-        : typeof options === 'object'
-          ? options.precision
-          : undefined;
     if (precision !== undefined) {
       const epsilon = Math.pow(10, -precision);
       if (Math.abs(re) < epsilon * Math.abs(im)) re = 0;
