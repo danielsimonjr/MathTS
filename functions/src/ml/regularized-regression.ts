@@ -12,6 +12,8 @@
  * coordinate-descent lasso algorithm (Friedman, Hastie & Tibshirani 2010,
  * "Regularization Paths for Generalized Linear Models via Coordinate Descent").
  */
+import { mathTyped } from '@danielsimonjr/mathts-core';
+import { vectorCoordinates, type ScientificVector } from '../typed/number-matrix.js';
 import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 import { divideByScale, norm2, powerOfTwoScaleOf } from '@danielsimonjr/mathts-core';
 import { linsolve } from '../typed/numeric.js';
@@ -97,7 +99,7 @@ function softThreshold(a: number, lambda: number): number {
  * centered data: `β = (XᵀX + αI)⁻¹Xᵀy`. The intercept is never penalized.
  *
  * @param XInput - Design matrix (rows = observations, cols = predictors)
- * @param y - Response vector (length = number of observations)
+ * @param response - Response vector (length = number of observations)
  * @param alpha - L2 penalty strength (`alpha >= 0`; `alpha = 0` is OLS)
  * @param opts - `intercept` (default true)
  *
@@ -105,12 +107,18 @@ function softThreshold(a: number, lambda: number): number {
  * ridge([[1], [2], [3], [4]], [2, 4, 6, 8], 0)
  * // => { coefficients: [2], intercept: 0 } (recovers the exact OLS fit)
  */
-export function ridge(
+export const ridge = /* @__PURE__ */ mathTyped('ridge', {
+  'any, any, number': ridgeValue,
+  'any, any, number, any': ridgeValue,
+}) as typeof ridgeValue;
+
+function ridgeValue(
   XInput: NativeMatrixInput<number[][]>,
-  y: number[],
+  response: ScientificVector,
   alpha: number,
   opts?: RidgeOptions
 ): RegularizedRegressionResult {
+  const y = vectorCoordinates('ridge', response);
   const X: number[][] = nativeMatrixRows(XInput);
   const { n, p } = validate(X, y, 'ridge');
   if (alpha < 0) throw new Error('ridge: alpha must be non-negative');
@@ -226,7 +234,7 @@ function finishPenalized(
  * is never penalized.
  *
  * @param XInput - Design matrix (rows = observations, cols = predictors)
- * @param y - Response vector (length = number of observations)
+ * @param response - Response vector (length = number of observations)
  * @param alpha - L1 penalty strength (`alpha >= 0`; `alpha = 0` ~ OLS)
  * @param opts - `intercept` (default true), `maxIter` (default 1000), `tol` (default 1e-7)
  *
@@ -234,12 +242,18 @@ function finishPenalized(
  * lasso([[1], [2], [3], [4]], [2, 4, 6, 8], 100)
  * // => coefficients[0] === 0 (penalty overwhelms the signal)
  */
-export function lasso(
+export const lasso = /* @__PURE__ */ mathTyped('lasso', {
+  'any, any, number': lassoValue,
+  'any, any, number, any': lassoValue,
+}) as typeof lassoValue;
+
+function lassoValue(
   XInput: NativeMatrixInput<number[][]>,
-  y: number[],
+  response: ScientificVector,
   alpha: number,
   opts?: CoordinateDescentOptions
 ): RegularizedRegressionResult {
+  const y = vectorCoordinates('lasso', response);
   const X: number[][] = nativeMatrixRows(XInput);
   const { n, p } = validate(X, y, 'lasso');
   if (alpha < 0) throw new Error('lasso: alpha must be non-negative');
@@ -254,7 +268,7 @@ export function lasso(
  * ridge. The intercept is never penalized.
  *
  * @param XInput - Design matrix (rows = observations, cols = predictors)
- * @param y - Response vector (length = number of observations)
+ * @param response - Response vector (length = number of observations)
  * @param alpha - Overall penalty strength (`alpha >= 0`)
  * @param l1Ratio - Mixing parameter in `[0, 1]` between L1 and L2
  * @param opts - `intercept` (default true), `maxIter` (default 1000), `tol` (default 1e-7)
@@ -263,13 +277,19 @@ export function lasso(
  * elasticNet([[1], [2], [3], [4]], [2, 4, 6, 8], 0.1, 0.5)
  * // => finite coefficients blending ridge shrinkage and lasso sparsity
  */
-export function elasticNet(
+export const elasticNet = /* @__PURE__ */ mathTyped('elasticNet', {
+  'any, any, number, number': elasticNetValue,
+  'any, any, number, number, any': elasticNetValue,
+}) as typeof elasticNetValue;
+
+function elasticNetValue(
   XInput: NativeMatrixInput<number[][]>,
-  y: number[],
+  response: ScientificVector,
   alpha: number,
   l1Ratio: number,
   opts?: CoordinateDescentOptions
 ): RegularizedRegressionResult {
+  const y = vectorCoordinates('elasticNet', response);
   const X: number[][] = nativeMatrixRows(XInput);
   const { n, p } = validate(X, y, 'elasticNet');
   if (alpha < 0) throw new Error('elasticNet: alpha must be non-negative');
