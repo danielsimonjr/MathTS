@@ -5,6 +5,8 @@
  * on the Bernoulli log-likelihood, i.e. iteratively reweighted least squares (IRLS):
  * each step solves `(XᵀWX) Δ = Xᵀ(y - p)` for the Newton update, `W = diag(p(1-p))`.
  */
+import { mathTyped } from '@danielsimonjr/mathts-core';
+import { vectorCoordinates, type ScientificVector } from '../typed/number-matrix.js';
 import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 import { linsolve } from '../typed/numeric.js';
 
@@ -25,9 +27,9 @@ export interface LogisticRegressionResult {
   /** Fitted intercept (0 if `opts.intercept === false`). */
   intercept: number;
   /** Predict class probabilities (P(y=1|x)) for new rows. */
-  predictProba: (x: number[][]) => number[];
+  predictProba: (x: NativeMatrixInput<number[][]>) => number[];
   /** Predict class labels (threshold 0.5) for new rows. */
-  predict: (x: number[][]) => number[];
+  predict: (x: NativeMatrixInput<number[][]>) => number[];
 }
 
 function sigmoid(z: number): number {
@@ -51,7 +53,7 @@ const MAX_STEP_NORM = 25;
  * on the Bernoulli log-likelihood).
  *
  * @param XInput - Design matrix (rows = observations, cols = predictors)
- * @param y - Binary labels, each in {0, 1}
+ * @param response - Binary labels, each in {0, 1}
  * @param opts - `intercept` (default true) prepends a column of ones to X;
  *   `tol` (default 1e-8) convergence tolerance; `maxIter` (default 100)
  * @returns Fitted coefficients/intercept plus `predict`/`predictProba`
@@ -60,11 +62,17 @@ const MAX_STEP_NORM = 25;
  * const m = logisticRegression([[-2], [-1], [1], [2]], [0, 0, 1, 1]);
  * m.predict([[3]]) // => [1]
  */
-export function logisticRegression(
+export const logisticRegression = /* @__PURE__ */ mathTyped('logisticRegression', {
+  'any, any': logisticRegressionValue,
+  'any, any, any': logisticRegressionValue,
+}) as typeof logisticRegressionValue;
+
+function logisticRegressionValue(
   XInput: NativeMatrixInput<number[][]>,
-  y: number[],
+  response: ScientificVector,
   opts?: LogisticRegressionOptions
 ): LogisticRegressionResult {
+  const y = vectorCoordinates('logisticRegression', response);
   const X: number[][] = nativeMatrixRows(XInput);
   const n = X.length;
   if (n === 0) throw new Error('logisticRegression: empty design matrix');
@@ -154,12 +162,13 @@ export function logisticRegression(
   const intercept = useIntercept ? beta[0] : 0;
   const coefficients = useIntercept ? beta.slice(1) : beta.slice();
 
-  const predictProba = (x: number[][]): number[] => {
-    const Dx = design(x);
+  const predictProba = (x: NativeMatrixInput<number[][]>): number[] => {
+    const Dx = design(nativeMatrixRows(x));
     return Dx.map((row) => sigmoid(row.reduce((s, v, j) => s + v * beta[j], 0)));
   };
 
-  const predict = (x: number[][]): number[] => predictProba(x).map((pi) => (pi >= 0.5 ? 1 : 0));
+  const predict = (x: NativeMatrixInput<number[][]>): number[] =>
+    predictProba(x).map((pi) => (pi >= 0.5 ? 1 : 0));
 
   return { coefficients, intercept, predictProba, predict };
 }
