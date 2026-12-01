@@ -790,7 +790,11 @@ export const parallelStatHistogram = mathTyped('parallelStatHistogram', {
  * @returns The k-th smallest element
  * @throws RangeError If the input contains a NaN or k is out of range
  */
-export function quickSelect(arrInput: ScientificVector, k: i32): f64 {
+export const quickSelect = /* @__PURE__ */ mathTyped('quickSelect', {
+  'any, number': quickSelectValue,
+}) as typeof quickSelectValue;
+
+function quickSelectValue(arrInput: ScientificVector, k: i32): f64 {
   const arr = vectorCoordinates('quickSelect', arrInput);
   if (k < 0 || k >= arr.length) {
     throw new RangeError(`k=${k} is out of range for array of length ${arr.length}`);
@@ -807,7 +811,11 @@ export function quickSelect(arrInput: ScientificVector, k: i32): f64 {
  * @returns The median value, or NaN for an empty array or an array that holds a NaN
  *   (quickselect has no order for NaN; `median` and `numpy.median` also give NaN)
  */
-export function medianSelect(arrInput: ScientificVector): f64 {
+export const medianSelect = /* @__PURE__ */ mathTyped('medianSelect', {
+  any: medianSelectValue,
+}) as typeof medianSelectValue;
+
+function medianSelectValue(arrInput: ScientificVector): f64 {
   const arr = vectorCoordinates('medianSelect', arrInput);
   const n: i32 = arr.length;
   if (n === 0) return NaN;

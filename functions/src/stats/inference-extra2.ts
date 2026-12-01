@@ -68,6 +68,14 @@ export function noncentralChi2CDF(x: number, df: number, nc: number): number {
  * noncentralFCDF(2, 3, 10, 4); // ~0.46636 (scipy ncf.cdf)
  */
 export function noncentralFCDF(x: number, dfn: number, dfd: number, nc: number): number {
+  if (
+    typeof x !== 'number' ||
+    typeof dfn !== 'number' ||
+    typeof dfd !== 'number' ||
+    typeof nc !== 'number'
+  ) {
+    throw new TypeError('noncentralFCDF: expected numeric scalars');
+  }
   if (dfn <= 0 || dfd <= 0)
     throw prefixedDomainError('noncentralFCDF', 'dfn and dfd must be positive');
   if (nc < 0) throw prefixedDomainError('noncentralFCDF', 'nc must be non-negative');
