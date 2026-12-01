@@ -165,6 +165,7 @@ export {
   kendallTauTest,
 } from '../descriptive-stats.js';
 export { linearRegression } from '../regression-extra.js';
+export { rankdata, zscore } from '../descriptive-stats.js';
 export { gaussianProcessRegression, gpRegression } from '../stats/gaussian-process.js';
 export { ols } from '../ml/ols.js';
 export { logisticRegression } from '../ml/logistic-regression.js';
