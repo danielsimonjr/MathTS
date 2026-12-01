@@ -776,15 +776,8 @@ function toNested(m: unknown): unknown {
 // Leaf operations for the element-wise walks above — deferred closures so they
 // resolve the binary `add` / `subtract` / `multiply` at call time (after all are defined).
 const addOp: ScalarOp = (x, y) => (add as unknown as ScalarOp)(x, y);
-const addCollectionOp: ScalarOp = (x, y) =>
-  typeof x === 'string' || typeof y === 'string'
-    ? (factoryScope.addScalar as ScalarOp)(x, y)
-    : addOp(x, y);
 const subOp: ScalarOp = (x, y) => (subtract as unknown as ScalarOp)(x, y);
-const mulOp: ScalarOp = (x, y) =>
-  typeof x === 'string' || typeof y === 'string'
-    ? (factoryScope.multiplyScalar as ScalarOp)(x, y)
-    : (multiply as unknown as ScalarOp)(x, y);
+const mulOp: ScalarOp = (x, y) => (multiply as unknown as ScalarOp)(x, y);
 
 const addForNumberPath: { fn?: object } = {};
 const subtractForNumberPath: { fn?: object } = {};
@@ -859,7 +852,7 @@ function scalarCollectionSignatures(
   return rows;
 }
 
-const addKernels = elementwiseKernels(addForNumberPath, addCollectionOp);
+const addKernels = elementwiseKernels(addForNumberPath, addOp);
 const subtractKernels = elementwiseKernels(subtractForNumberPath, subOp);
 const multiplyKernels = elementwiseKernels(multiplyForNumberPath, mulOp, true);
 const divideKernels = elementwiseKernels(divideForNumberPath, divOp, true);
@@ -1022,26 +1015,26 @@ export const add = withBinaryScalarGuards(
     // broadcast. Leaves fold through the binary `add`, so number / Complex /
     // Fraction / BigNumber elements all work.
     'Array, Array': (a: unknown[], b: unknown[]): unknown =>
-      elementwiseNumber(addForNumberPath.fn!, addCollectionOp, a, b),
+      elementwiseNumber(addForNumberPath.fn!, addOp, a, b),
     'Array, number': (a: unknown[], b: f64): unknown =>
-      elementwiseNumber(addForNumberPath.fn!, addCollectionOp, a, b),
+      elementwiseNumber(addForNumberPath.fn!, addOp, a, b),
     'number, Array': (a: f64, b: unknown[]): unknown =>
-      elementwiseNumber(addForNumberPath.fn!, addCollectionOp, a, b),
+      elementwiseNumber(addForNumberPath.fn!, addOp, a, b),
 
     // Element-wise matrix addition (mathjs parity). Sparse⊕sparse stays sparse so
     // the CSparse algebra factories (csAmd's C = A + A', etc.) get CSC output.
     'DenseMatrix, DenseMatrix': (a: unknown, b: unknown): unknown =>
-      elementwiseMatrixNumber(addForNumberPath.fn!, addCollectionOp, a, b, false, 'add'),
+      elementwiseMatrixNumber(addForNumberPath.fn!, addOp, a, b, false, 'add'),
     'SparseMatrix, SparseMatrix': (a: unknown, b: unknown): unknown =>
-      elementwiseMatrixNumber(addForNumberPath.fn!, addCollectionOp, a, b, false, 'add'),
+      elementwiseMatrixNumber(addForNumberPath.fn!, addOp, a, b, false, 'add'),
     'DenseMatrix, number': (a: unknown, b: f64): unknown =>
-      elementwiseMatrixNumber(addForNumberPath.fn!, addCollectionOp, a, b),
+      elementwiseMatrixNumber(addForNumberPath.fn!, addOp, a, b),
     'number, DenseMatrix': (a: f64, b: unknown): unknown =>
-      elementwiseMatrixNumber(addForNumberPath.fn!, addCollectionOp, a, b),
+      elementwiseMatrixNumber(addForNumberPath.fn!, addOp, a, b),
     'SparseMatrix, number': (a: unknown, b: f64): unknown =>
-      elementwiseMatrixNumber(addForNumberPath.fn!, addCollectionOp, a, b),
+      elementwiseMatrixNumber(addForNumberPath.fn!, addOp, a, b),
     'number, SparseMatrix': (a: f64, b: unknown): unknown =>
-      elementwiseMatrixNumber(addForNumberPath.fn!, addCollectionOp, a, b),
+      elementwiseMatrixNumber(addForNumberPath.fn!, addOp, a, b),
 
     // An Array with a matrix, and a dense with a sparse matrix (mathjs parity): a dense matrix.
     // Without these rows typed-function converts the matrix to an Array, and the sum loses its
@@ -1077,7 +1070,7 @@ export const add = withBinaryScalarGuards(
       return result;
     },
   }),
-  (a, b) => denseBinaryArithmetic(addForNumberPath.fn!, addCollectionOp, a, b, true)
+  (a, b) => denseBinaryArithmetic(addForNumberPath.fn!, addOp, a, b, true)
 ) as PublicAdd;
 addForNumberPath.fn = add;
 

@@ -75,3 +75,19 @@ it('uses configured scalar types for unary plus of text and booleans', () => {
   expect(runWithConfig({ number: 'Fraction' }, () => unaryPlus(true))).toEqual(fraction(1));
   expect(() => unaryPlus('bad')).toThrow();
 });
+
+it('uses the same configured text conversion inside vectors and matrix products', () => {
+  const s = '1.00000000000000000001';
+  for (const number of ['BigNumber', 'Fraction'] as const) {
+    runWithConfig({ number }, () => {
+      const sum = add([s], ['2']) as unknown[];
+      expect(String(sum[0])).toBe('3.00000000000000000001');
+      expect(String(multiply([s], ['2']))).toBe('2.00000000000000000002');
+      const product = multiply(matrix([[s]]), matrix([['2']])) as { toArray(): unknown[][] };
+      expect(String(product.toArray()[0][0])).toBe('2.00000000000000000002');
+    });
+  }
+  expect(runWithConfig({ number: 'bigint' }, () => add(['9007199254740993'], ['1']))).toEqual([
+    9007199254740994n,
+  ]);
+});
