@@ -169,6 +169,7 @@ export { typedUnit } from './unit.js';
 
 export { lfilter, lfilterZi, filtfilt } from '../signal-filter-extra.js';
 export { fftn } from '../signal/fft-helpers.js';
+export { rankdata, zscore } from '../descriptive-stats.js';
 export { gaussianProcessRegression, gpRegression } from '../stats/gaussian-process.js';
 export { ols } from '../ml/ols.js';
 export { logisticRegression } from '../ml/logistic-regression.js';
