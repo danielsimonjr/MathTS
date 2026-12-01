@@ -7,23 +7,33 @@
     "kind-differs->mathjs-throws-native-returns": 8,
     "kind-differs->native-missing": 1,
     "kind-differs->ok": 8,
-    "native-missing": 19,
+    "native-missing": 18,
     "native-missing->both-throw": 4,
     "needs-unsafe": 119,
     "not-run": 10,
-    "ok": 1786,
+    "ok": 1787,
     "ok->both-throw": 132,
-    "ok->kind-differs": 125,
+    "ok->kind-differs": 121,
     "ok->mathjs-throws-native-returns": 274,
     "ok->native-missing": 6,
     "ok->value-differs": 33,
-    "same-as-default": 3053,
+    "same-as-default": 3057,
     "value-differs": 16,
     "value-differs->both-throw": 8,
     "value-differs->mathjs-throws-native-returns": 2,
     "value-differs->native-missing": 4
   },
   "entries": [
+    {
+      "key": "eval|BigNumber|add#4: \"2.3\" + \"4\"",
+      "cls": "ok->kind-differs",
+      "verdict": "by-design",
+      "note": "Arithmetic converts numeric text directly to the configured BigNumber or Fraction (#1876).",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":6.3}",
+        "native": "{\"k\":\"BigNumber\",\"v\":6.3}"
+      }
+    },
     {
       "key": "eval|BigNumber|column#1: column(A, 1)",
       "cls": "ok->mathjs-throws-native-returns",
@@ -431,26 +441,6 @@
       }
     },
     {
-      "key": "eval|BigNumber|unaryPlus#0: +true",
-      "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "the result type does not follow config.number: compare(...), re/im and unary plus of a boolean/string give a number where mathjs gives the configured type (BigNumber, Fraction, bigint)",
-      "sample": {
-        "mathjs": "{\"k\":\"BigNumber\",\"v\":1}",
-        "native": "{\"k\":\"number\",\"v\":1}"
-      }
-    },
-    {
-      "key": "eval|BigNumber|unaryPlus#1: +\"2\"",
-      "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "the result type does not follow config.number: compare(...), re/im and unary plus of a boolean/string give a number where mathjs gives the configured type (BigNumber, Fraction, bigint)",
-      "sample": {
-        "mathjs": "{\"k\":\"BigNumber\",\"v\":2}",
-        "native": "{\"k\":\"number\",\"v\":2}"
-      }
-    },
-    {
       "key": "eval|BigNumber|zeta#0: zeta(0.2)",
       "cls": "ok->value-differs",
       "verdict": "native-better",
@@ -682,6 +672,16 @@
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
         "native": "{\"k\":\"Complex\",\"v\":[1.443635475,0]}"
+      }
+    },
+    {
+      "key": "eval|Fraction|add#4: \"2.3\" + \"4\"",
+      "cls": "ok->kind-differs",
+      "verdict": "by-design",
+      "note": "Arithmetic converts numeric text directly to the configured BigNumber or Fraction (#1876).",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":6.3}",
+        "native": "{\"k\":\"Fraction\",\"v\":6.3}"
       }
     },
     {
@@ -3037,26 +3037,6 @@
       }
     },
     {
-      "key": "eval|Fraction|unaryPlus#0: +true",
-      "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "the result type does not follow config.number: compare(...), re/im and unary plus of a boolean/string give a number where mathjs gives the configured type (BigNumber, Fraction, bigint)",
-      "sample": {
-        "mathjs": "{\"k\":\"Fraction\",\"v\":1}",
-        "native": "{\"k\":\"number\",\"v\":1}"
-      }
-    },
-    {
-      "key": "eval|Fraction|unaryPlus#1: +\"2\"",
-      "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "the result type does not follow config.number: compare(...), re/im and unary plus of a boolean/string give a number where mathjs gives the configured type (BigNumber, Fraction, bigint)",
-      "sample": {
-        "mathjs": "{\"k\":\"Fraction\",\"v\":2}",
-        "native": "{\"k\":\"number\",\"v\":2}"
-      }
-    },
-    {
       "key": "eval|Fraction|xgcd#0: xgcd(8, 12)",
       "cls": "kind-differs->mathjs-throws-native-returns",
       "sample": {
@@ -5129,26 +5109,6 @@
       }
     },
     {
-      "key": "eval|bigint|unaryPlus#0: +true",
-      "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "the result type does not follow config.number: compare(...), re/im and unary plus of a boolean/string give a number where mathjs gives the configured type (BigNumber, Fraction, bigint)",
-      "sample": {
-        "mathjs": "{\"k\":\"bigint\",\"v\":\"1\"}",
-        "native": "{\"k\":\"number\",\"v\":1}"
-      }
-    },
-    {
-      "key": "eval|bigint|unaryPlus#1: +\"2\"",
-      "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "the result type does not follow config.number: compare(...), re/im and unary plus of a boolean/string give a number where mathjs gives the configured type (BigNumber, Fraction, bigint)",
-      "sample": {
-        "mathjs": "{\"k\":\"bigint\",\"v\":\"2\"}",
-        "native": "{\"k\":\"number\",\"v\":2}"
-      }
-    },
-    {
       "key": "eval|bigint|unit#1: 3 inch",
       "cls": "ok->kind-differs",
       "verdict": "by-design",
@@ -5216,16 +5176,6 @@
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function multiplyScalar (expected: bigint or string or boolean or number or Unit or BigNumber o...",
         "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[1,0]},{\"k\":\"Complex\",\"v\":[-3,1]},{\"k\":\"Complex\",\"v\":[8,-4]}]},{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[1..."
-      }
-    },
-    {
-      "key": "eval|default|add#4: \"2.3\" + \"4\"",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "note": "add and multiply refuse string operands (their variadic fast paths check the type first); subtract, divide, pow and the others convert strings like mathjs",
-      "sample": {
-        "mathjs": "{\"k\":\"number\",\"v\":6.3}",
-        "native": "TypeError: add: unexpected type string at index 0"
       }
     },
     {
