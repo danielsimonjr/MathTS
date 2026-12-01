@@ -5,7 +5,6 @@
     "kind-differs": 11,
     "kind-differs->both-throw": 6,
     "kind-differs->mathjs-throws-native-returns": 8,
-    "kind-differs->native-missing": 1,
     "kind-differs->ok": 8,
     "native-missing": 19,
     "native-missing->both-throw": 4,
@@ -17,7 +16,7 @@
     "ok->mathjs-throws-native-returns": 274,
     "ok->native-missing": 10,
     "ok->value-differs": 33,
-    "same-as-default": 3064,
+    "same-as-default": 3065,
     "value-differs": 16,
     "value-differs->both-throw": 8,
     "value-differs->mathjs-throws-native-returns": 2,
@@ -4434,16 +4433,6 @@
       "sample": {
         "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":0}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":0}]}]}",
         "native": "TypeError: DenseMatrix nested array must contain numbers; row 0 column 0 is bigint"
-      }
-    },
-    {
-      "key": "eval|bigint|qr#0: qr([[1, -1,  4], [1,  4, -2], [1,  4,  2], [1,  -1, 0]])",
-      "cls": "kind-differs->native-missing",
-      "verdict": "gap",
-      "note": "number: \"bigint\": a non-integer number (pi, e) mixed with a bigint is converted to Fraction/BigNumber and throws \"Cannot implicitly convert\"; mathjs converts to number (numberFallback \"number\")",
-      "sample": {
-        "mathjs": "{\"k\":\"Object\",\"v\":[[\"Q\",{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0.5},{\"k\":\"number\",\"v\":-0.5},{\"k\":\"number\",\"v\":0.5},{\"k\":\"number\",\"v\":0.5...",
-        "native": "TypeError: Cannot implicitly convert a number to a Fraction when there will be a loss of precision (value: -1.9999999999999996). Use func..."
       }
     },
     {
