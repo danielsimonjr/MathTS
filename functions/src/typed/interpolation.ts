@@ -9,8 +9,6 @@
  * - pchipInterp: Piecewise Cubic Hermite Interpolating Polynomial (shape-preserving)
  * - polyFit: Least-squares polynomial fitting
  *
- * These use plain exports since some return functions.
- *
  * The hot-loop tridiagonal solver used by `cubicSpline` is dispatched
  * through `functions/src/wasm/interpolation/wasm-bridge.ts` when the
  * knot count reaches the WASM_TRIDIAG_THRESHOLD (1024).
@@ -18,6 +16,7 @@
  * @packageDocumentation
  */
 
+import { mathTyped } from '@danielsimonjr/mathts-core';
 import { tridiagSolveDispatch } from '../wasm/interpolation/wasm-bridge.js';
 import {
   dividedDifferenceDispatch,
@@ -55,7 +54,11 @@ import { toSamples } from '../utils/samples.js';
  * linearInterp([0, 1], [0, 1], 0.5) // => 0.5
  * linearInterp([0, 1, 2], [0, 1, 4], 1.5) // => 2.5
  */
-export function linearInterp(
+export const linearInterp = /* @__PURE__ */ mathTyped('linearInterp', {
+  'any, any, number': linearInterpValue,
+}) as typeof linearInterpValue;
+
+function linearInterpValue(
   coordinates: ScientificVector,
   values: ScientificVector,
   x: number
@@ -128,7 +131,11 @@ function evalNewton(xs: Float64Array, coeffs: Float64Array, x: number): number {
  * @example
  * lagrangeInterp([0, 1, 2], [0, 1, 4], 1.5) // => 2.25
  */
-export function lagrangeInterp(
+export const lagrangeInterp = /* @__PURE__ */ mathTyped('lagrangeInterp', {
+  'any, any, number': lagrangeInterpValue,
+}) as typeof lagrangeInterpValue;
+
+function lagrangeInterpValue(
   coordinates: ScientificVector,
   values: ScientificVector,
   x: number
@@ -192,7 +199,11 @@ export function lagrangeInterp(
  * @example
  * newtonInterp([0, 1, 2], [0, 1, 4], 1.5) // => 2.25
  */
-export function newtonInterp(
+export const newtonInterp = /* @__PURE__ */ mathTyped('newtonInterp', {
+  'any, any, number': newtonInterpValue,
+}) as typeof newtonInterpValue;
+
+function newtonInterpValue(
   coordinates: ScientificVector,
   values: ScientificVector,
   x: number
@@ -242,7 +253,11 @@ export { WASM_INTERP_THRESHOLD };
  * const spline = cubicSpline([0, 1, 2, 3], [0, 1, 4, 9]);
  * spline(1.5) // => ~2.25
  */
-export function cubicSpline(
+export const cubicSpline = /* @__PURE__ */ mathTyped('cubicSpline', {
+  'any, any': cubicSplineValue,
+}) as typeof cubicSplineValue;
+
+function cubicSplineValue(
   coordinates: ScientificVector,
   values: ScientificVector
 ): (x: number) => number {
@@ -354,7 +369,11 @@ export function cubicSpline(
  * @example
  * hermiteInterp([0, 1], [0, 1], [1, 1], 0.5) // => 0.5 (linear)
  */
-export function hermiteInterp(
+export const hermiteInterp = /* @__PURE__ */ mathTyped('hermiteInterp', {
+  'any, any, any, number': hermiteInterpValue,
+}) as typeof hermiteInterpValue;
+
+function hermiteInterpValue(
   coordinates: ScientificVector,
   values: ScientificVector,
   derivatives: ScientificVector,
@@ -417,7 +436,11 @@ export function hermiteInterp(
  * @example
  * pchipInterp([0, 1, 2, 3], [0, 1, 4, 9], 1.5)
  */
-export function pchipInterp(
+export const pchipInterp = /* @__PURE__ */ mathTyped('pchipInterp', {
+  'any, any, number': pchipInterpValue,
+}) as typeof pchipInterpValue;
+
+function pchipInterpValue(
   coordinates: ScientificVector,
   values: ScientificVector,
   x: number
