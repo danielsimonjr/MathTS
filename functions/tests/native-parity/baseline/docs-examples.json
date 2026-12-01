@@ -15,9 +15,9 @@
     "ok->both-throw": 126,
     "ok->kind-differs": 126,
     "ok->mathjs-throws-native-returns": 280,
-    "ok->native-missing": 5,
+    "ok->native-missing": 4,
     "ok->value-differs": 33,
-    "same-as-default": 3053,
+    "same-as-default": 3054,
     "value-differs": 16,
     "value-differs->both-throw": 8,
     "value-differs->mathjs-throws-native-returns": 2,
@@ -319,7 +319,7 @@
       "note": "The native random functions accept exact-valued arguments for these draws.",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function random (expected: number or Array or Matrix or bigint or string or boolean, actual: Bi...",
-        "native": "{\"k\":\"number\",\"v\":18.5665887}"
+        "native": "{\"k\":\"number\",\"v\":11.28818475}"
       }
     },
     {
@@ -329,7 +329,7 @@
       "note": "The native random functions accept exact-valued arguments for these draws.",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function randomInt (expected: number or bigint or Array or Matrix or string or boolean, actual:...",
-        "native": "{\"k\":\"number\",\"v\":10}"
+        "native": "{\"k\":\"number\",\"v\":11}"
       }
     },
     {
@@ -339,7 +339,7 @@
       "note": "The native random functions accept exact-valued arguments for these draws.",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function randomInt (expected: number or bigint or string or boolean, actual: BigNumber, index: 1)",
-        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":9},{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":6}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":8},{\"k\":\"numbe..."
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":8},{\"k\":\"number\",\"v\":2},{\"k\":\"number\",\"v\":0}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"numbe..."
       }
     },
     {
@@ -2383,7 +2383,7 @@
       "note": "The native random functions accept exact-valued arguments for these draws.",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function random (expected: number or Array or Matrix or bigint or string or boolean, actual: Fr...",
-        "native": "{\"k\":\"number\",\"v\":16.72754516}"
+        "native": "{\"k\":\"number\",\"v\":17.16326892}"
       }
     },
     {
@@ -2393,7 +2393,7 @@
       "note": "The native random functions accept exact-valued arguments for these draws.",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function randomInt (expected: number or bigint or Array or Matrix or string or boolean, actual:...",
-        "native": "{\"k\":\"number\",\"v\":14}"
+        "native": "{\"k\":\"number\",\"v\":15}"
       }
     },
     {
@@ -2403,7 +2403,7 @@
       "note": "The native random functions accept exact-valued arguments for these draws.",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function randomInt (expected: number or bigint or string or boolean, actual: Fraction, index: 1)",
-        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":8},{\"k\":\"number\",\"v\":8},{\"k\":\"number\",\"v\":7}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":7},{\"k\":\"numbe..."
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":5},{\"k\":\"number\",\"v\":5},{\"k\":\"number\",\"v\":3}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0},{\"k\":\"numbe..."
       }
     },
     {
@@ -3871,16 +3871,6 @@
       }
     },
     {
-      "key": "eval|bigint|format#3: format(pi, 3)",
-      "cls": "ok->native-missing",
-      "verdict": "gap",
-      "note": "format(x, precision) with a bigint precision (what 3 is under number: \"bigint\") is refused",
-      "sample": {
-        "mathjs": "{\"k\":\"string\",\"v\":\"3.14\"}",
-        "native": "Error: Unsupported type of options, number, BigNumber, or object expected"
-      }
-    },
-    {
       "key": "eval|bigint|freqz#0: freqz([1, 2], [1, 2, 3])",
       "cls": "ok->mathjs-throws-native-returns",
       "sample": {
@@ -4540,8 +4530,8 @@
       "verdict": "gap",
       "note": "randomInt returns a number for bigint bounds; the result should preserve bigint.",
       "sample": {
-        "mathjs": "{\"k\":\"bigint\",\"v\":\"18\"}",
-        "native": "{\"k\":\"number\",\"v\":10}"
+        "mathjs": "{\"k\":\"bigint\",\"v\":\"16\"}",
+        "native": "{\"k\":\"number\",\"v\":16}"
       }
     },
     {

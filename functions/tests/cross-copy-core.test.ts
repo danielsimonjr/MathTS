@@ -243,7 +243,7 @@ describe('relational, string and scope functions with values of a second copy', 
     const { format } = await import('../src/typed/string.js');
     expect(format(new core2.BigNumber(A))).toBe(A);
     expect(format(new core2.BigNumber('Infinity'))).toBe('Infinity');
-    expect(format(new core2.BigNumber(A), 3)).toBe('1.00');
+    expect(format(new core2.BigNumber(A), 3)).toBe('1');
   });
 
   it('the bignumber of the factory scope keeps every digit', () => {

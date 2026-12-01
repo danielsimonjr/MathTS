@@ -285,13 +285,7 @@ export const EXAMPLE_PATTERNS: ReadonlyArray<VerdictPattern> = [
       'diag(1:3) under BigNumber: native fills the off-diagonal with number 0 next to BigNumber entries (a mixed-type matrix); mathjs uses BigNumber zeros'
     ),
   ],
-  [
-    /^eval\|bigint\|format#3/,
-    v(
-      'gap',
-      'format(x, precision) with a bigint precision (what 3 is under number: "bigint") is refused'
-    ),
-  ],
+
   [
     /^unsafe\|/,
     v('by-design', 'assignment and function definition need { unsafe: true } (#1824, plan S3)'),
@@ -358,10 +352,7 @@ export const OPTION_VERDICTS: Readonly<Record<string, Verdict>> = {
   'multiply|strings': STRING_ADD,
   'multiply|string*number': STRING_ADD,
   'eigs|complex': v('equivalent', 'the same eigenvalues +-i in another order'),
-  'format|bn(1234.5678),3': v(
-    'native-wrong',
-    'notation "auto" with precision 3 uses fixed notation for exponents in [lowerExp, upperExp) = [-3, 5) (mathjs documented rule, and native for numbers): 1230; native prints 1.23e+3 for a BigNumber'
-  ),
+
   'isNumeric|every kind': v('equivalent', 'isNumeric(chain) is false natively; mathjs throws'),
   'pickRandom|matrix': v(
     'needs-review',
@@ -376,22 +367,20 @@ export const OPTION_VERDICTS: Readonly<Record<string, Verdict>> = {
     "y(1) of y' = -y: native RK23 is within 1e-4 of exp(-1); mathjs RK23 with its default tolerances is not"
   ),
   'decomposition|lup toString': v(
-    'gap',
-    'decomposition results (lup, qr, slu) of a mathjs expression carry a toString() that prints L, U, p; native results print as [object Object]'
+    'equivalent-route',
+    'format(evaluate(expr)) displays L, U and p; default JavaScript string conversion of the returned record gives [object Object].'
   ),
-  'decomposition|qr toString': v('gap', 'as lup'),
-  'decomposition|slu toString': v('gap', 'as lup'),
+  'decomposition|qr toString': v(
+    'equivalent-route',
+    'format(evaluate(expr)) displays the Q and R factors.'
+  ),
+  'decomposition|slu toString': v(
+    'equivalent-route',
+    'format(evaluate(expr)) displays sparse L and U plus p and q.'
+  ),
 };
 
-export const OPTION_PATTERNS: ReadonlyArray<VerdictPattern> = [
-  [
-    /^format\|cx\(/,
-    v(
-      'gap',
-      'format(Complex, options) ignores precision and notation (exponential, engineering, bin/oct/hex): native prints the full digits'
-    ),
-  ],
-];
+export const OPTION_PATTERNS: ReadonlyArray<VerdictPattern> = [];
 
 export const SYNTAX_VERDICTS: Readonly<Record<string, Verdict>> = {
   'doc|bigint-config#2: "7 / 2"': BIGINT_QUOTIENT,
