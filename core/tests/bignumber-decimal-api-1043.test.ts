@@ -430,3 +430,33 @@ describe('#1043 review findings', () => {
     expect(new BigNumber(-2).pow(new BigNumber(0.5)).isNaN()).toBe(true);
   });
 });
+
+describe('BigNumber digit counts and bounds (#1876)', () => {
+  it('counts decimal places and significant digits on exact values', () => {
+    for (const [text, places, digits, integerDigits] of [
+      ['-0.000000000000000000123400', 22, 4, 4],
+      ['1200000000000000000000', 0, 2, 22],
+      ['0', 0, 1, 1],
+    ] as const) {
+      const value = bn(text);
+      expect(value.decimalPlaces()).toBe(places);
+      expect(value.significantDigits()).toBe(digits);
+      expect(value.significantDigits(true)).toBe(integerDigits);
+    }
+    for (const text of ['NaN', 'Infinity', '-Infinity']) {
+      expect(bn(text).decimalPlaces()).toBeNaN();
+      expect(bn(text).significantDigits()).toBeNaN();
+    }
+  });
+
+  it('clamps exactly at decimal boundaries', () => {
+    const lo = bn('1.0000000000000000001');
+    const hi = bn('1.0000000000000000003');
+    const mid = bn('1.0000000000000000002');
+    expect(mid.clamp(lo, hi).toString()).toBe(mid.toString());
+    expect(bn('-Infinity').clamp(lo, hi).toString()).toBe(lo.toString());
+    expect(bn('Infinity').clamp(lo, hi).toString()).toBe(hi.toString());
+    expect(mid.clamp('NaN', hi).isNaN()).toBe(true);
+    expect(() => mid.clamp(hi, lo)).toThrow();
+  });
+});

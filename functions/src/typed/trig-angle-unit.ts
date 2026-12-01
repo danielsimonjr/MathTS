@@ -4,7 +4,7 @@
  * The unit's SI-normalized {@link UnitInstance.value} is already in radians;
  * apply the numeric kernel to that value.
  */
-import { Complex, isComplex } from '@danielsimonjr/mathts-core';
+import { BigNumber, Complex, isBigNumber, isComplex, isFraction } from '@danielsimonjr/mathts-core';
 import type { UnitInstance } from '@danielsimonjr/mathts-core';
 import { DimensionError } from '../error/DimensionError.js';
 
@@ -21,14 +21,16 @@ type ComplexTrigKernel = (x: Complex) => Complex;
  * @param fnName - Public function name, used in the dimension error
  * @param numberKernel - Real kernel, given the angle in radians
  * @param complexKernel - Complex kernel, given the angle in radians
+ * @param decimalKernel - Decimal kernel for BigNumber, bigint and rational radians
  * @returns The kernel result
  */
 export function trigFromAngleUnit(
   u: UnitInstance,
   fnName: string,
   numberKernel: TrigKernel,
-  complexKernel: ComplexTrigKernel
-): number | Complex {
+  complexKernel: ComplexTrigKernel,
+  decimalKernel: (x: BigNumber) => BigNumber
+): number | Complex | BigNumber {
   if (!u.hasBase('ANGLE')) {
     throw new DimensionError(`Unit in function ${fnName} is no angle`);
   }
@@ -38,7 +40,8 @@ export function trigFromAngleUnit(
   const v = u.value;
   if (typeof v === 'number') return numberKernel(v);
   if (isComplex(v)) return complexKernel(v as Complex);
-  throw new TypeError(
-    `Unexpected type of angle unit value in function ${fnName} (expected: number or Complex)`
-  );
+  if (isBigNumber(v)) return decimalKernel(v);
+  if (isFraction(v)) return decimalKernel(BigNumber.fromFraction(v));
+  if (typeof v === 'bigint') return decimalKernel(BigNumber.from(v));
+  throw new TypeError(`Unexpected type of angle unit value in function ${fnName}`);
 }
