@@ -2,11 +2,10 @@
   "description": "Native parity, feature level (functions/tests/native-parity/features.test.ts). Statuses: ok, native-equivalent, by-design, native-better, differs (form only), gap.",
   "counts": {
     "by-design": 5,
-    "differs": 1,
     "native-better": 5,
     "native-equivalent": 18,
     "native-stricter": 1,
-    "ok": 73
+    "ok": 74
   },
   "checks": [
     {
@@ -271,8 +270,8 @@
     },
     {
       "id": "node.toTex.unit",
-      "status": "differs",
-      "note": "mathjs 5~\\mathrm{cm}+2~\\mathrm{inch}; native 5~ cm+2~ inch"
+      "status": "ok",
+      "note": ""
     },
     {
       "id": "node.toHTML",
