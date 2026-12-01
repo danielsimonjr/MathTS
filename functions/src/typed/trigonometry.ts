@@ -66,7 +66,14 @@ export const sin = mathTyped('sin', {
   Complex: (a: Complex): Complex => a.sin(),
   BigNumber: (a: BigNumber): BigNumber => a.sin(),
   Dual: (a: Dual): Dual => a.sin(),
-  Unit: (a: UnitInstance) => trigFromAngleUnit(a, 'sin', Math.sin, (z) => z.sin()),
+  Unit: (a: UnitInstance) =>
+    trigFromAngleUnit(
+      a,
+      'sin',
+      Math.sin,
+      (z) => z.sin(),
+      (x) => x.sin()
+    ),
 
   Float64Array: (a: Float64Array): Float64Array => f64UnaryDispatched(a, 'sin', Math.sin),
   'Array | Matrix': unaryCollection({ real: Math.sin, wasmKernel: 'sin' }),
@@ -82,7 +89,14 @@ export const cos = mathTyped('cos', {
   Complex: (a: Complex): Complex => a.cos(),
   BigNumber: (a: BigNumber): BigNumber => a.cos(),
   Dual: (a: Dual): Dual => a.cos(),
-  Unit: (a: UnitInstance) => trigFromAngleUnit(a, 'cos', Math.cos, (z) => z.cos()),
+  Unit: (a: UnitInstance) =>
+    trigFromAngleUnit(
+      a,
+      'cos',
+      Math.cos,
+      (z) => z.cos(),
+      (x) => x.cos()
+    ),
 
   Float64Array: (a: Float64Array): Float64Array => f64UnaryDispatched(a, 'cos', Math.cos),
   'Array | Matrix': unaryCollection({ real: Math.cos, wasmKernel: 'cos' }),
@@ -98,7 +112,14 @@ export const tan = mathTyped('tan', {
   Complex: (a: Complex): Complex => a.tan(),
   BigNumber: (a: BigNumber): BigNumber => a.tan(),
   Dual: (a: Dual): Dual => a.tan(),
-  Unit: (a: UnitInstance) => trigFromAngleUnit(a, 'tan', Math.tan, (z) => z.tan()),
+  Unit: (a: UnitInstance) =>
+    trigFromAngleUnit(
+      a,
+      'tan',
+      Math.tan,
+      (z) => z.tan(),
+      (x) => x.tan()
+    ),
 
   Float64Array: (a: Float64Array): Float64Array => f64UnaryDispatched(a, 'tan', Math.tan),
   'Array | Matrix': unaryCollection({ real: Math.tan, wasmKernel: 'tan' }),
@@ -113,12 +134,13 @@ export const csc = mathTyped('csc', {
   number: (a: number): number => 1 / Math.sin(a),
   Complex: (a: Complex): Complex => a.sin().inverse(),
   BigNumber: (a: BigNumber): BigNumber => BigNumber.fromNumber(1).divide(a.sin()),
-  Unit: (a: UnitInstance): number | Complex =>
+  Unit: (a: UnitInstance): number | Complex | BigNumber =>
     trigFromAngleUnit(
       a,
       'csc',
       (x) => 1 / Math.sin(x),
-      (z) => z.sin().inverse()
+      (z) => z.sin().inverse(),
+      (x) => BigNumber.fromNumber(1).divide(x.sin())
     ),
 
   Float64Array: (a: Float64Array): Float64Array =>
@@ -135,12 +157,13 @@ export const sec = mathTyped('sec', {
   number: (a: number): number => 1 / Math.cos(a),
   Complex: (a: Complex): Complex => a.cos().inverse(),
   BigNumber: (a: BigNumber): BigNumber => BigNumber.fromNumber(1).divide(a.cos()),
-  Unit: (a: UnitInstance): number | Complex =>
+  Unit: (a: UnitInstance): number | Complex | BigNumber =>
     trigFromAngleUnit(
       a,
       'sec',
       (x) => 1 / Math.cos(x),
-      (z) => z.cos().inverse()
+      (z) => z.cos().inverse(),
+      (x) => BigNumber.fromNumber(1).divide(x.cos())
     ),
 
   Float64Array: (a: Float64Array): Float64Array =>
@@ -157,12 +180,13 @@ export const cot = mathTyped('cot', {
   number: (a: number): number => 1 / Math.tan(a),
   Complex: (a: Complex): Complex => a.tan().inverse(),
   BigNumber: (a: BigNumber): BigNumber => BigNumber.fromNumber(1).divide(a.tan()),
-  Unit: (a: UnitInstance): number | Complex =>
+  Unit: (a: UnitInstance): number | Complex | BigNumber =>
     trigFromAngleUnit(
       a,
       'cot',
       (x) => 1 / Math.tan(x),
-      (z) => z.tan().inverse()
+      (z) => z.tan().inverse(),
+      (x) => BigNumber.fromNumber(1).divide(x.tan())
     ),
 
   Float64Array: (a: Float64Array): Float64Array =>
