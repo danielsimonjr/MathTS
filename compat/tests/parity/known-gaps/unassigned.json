@@ -177,8 +177,6 @@
   "complex: mathjs rejects 2 argument(s) on the pool",
   "composition: (BigNumber 2, number 1)",
   "composition: (BigNumber 2, number 2)",
-  "composition: (bigint 2, number 1)",
-  "composition: (bigint 2, number 2)",
   "concat: (BigNumber 0.5, number -0.5)",
   "concat: (BigNumber 0.5, number -3)",
   "concat: (BigNumber 0.5, number 0)",

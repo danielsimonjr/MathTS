@@ -30,10 +30,30 @@ function mod(a: bigint, m: bigint): bigint {
 }
 
 /**
- * Modular exponentiation `base^exp mod mod` by right-to-left binary squaring.
- * The result lies in `[0, mod)`.
+ * Modular exponentiation `base^exp mod mod` by right-to-left binary squaring, exact on bigints.
+ * The result lies in `[0, mod)`. The rule of the plain number-theory helpers (#1872): three numbers
+ * give a number (the arguments must be safe integers, and so is the result, below `mod`); a bigint
+ * argument gives a bigint. Before, every call returned a bigint.
  */
-export function modPow(base: bigint | number, exp: bigint | number, mod_: bigint | number): bigint {
+export function modPow(base: number, exp: number, mod_: number): number;
+export function modPow(base: bigint | number, exp: bigint | number, mod_: bigint | number): bigint;
+export function modPow(
+  base: bigint | number,
+  exp: bigint | number,
+  mod_: bigint | number
+): bigint | number {
+  const r = modPowBigInt(base, exp, mod_);
+  return typeof base === 'number' && typeof exp === 'number' && typeof mod_ === 'number'
+    ? Number(r)
+    : r;
+}
+
+/** `modPow` on bigints: the exact bigint result for any argument types. */
+export function modPowBigInt(
+  base: bigint | number,
+  exp: bigint | number,
+  mod_: bigint | number
+): bigint {
   let b = toBig(base, 'base');
   let e = toBig(exp, 'exp');
   const m = toBig(mod_, 'mod');

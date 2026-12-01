@@ -5,10 +5,11 @@
  * `inverse` is `(c − di)/(c² + d²)` with an exact denominator and a correction; its parts are
  * within 1 ulp of the exact 1/z (measured 0.995; Smith's method and the plain formula reach 1.9).
  * Each
- * composite is then `g(1/z)` for the kernel `g`, and is measured against `g` evaluated in high
- * precision at the same rounded 1/z: within 3 ulps (the bound of the kernels). Near the branch
- * points (z = ±1, and ±i for `acot`) `g` is ill-conditioned, so the rounding of 1/z itself can move
- * a small part of `g(1/z)` far from the exact composite there; that is not measured here.
+ * composite is `g(1/z)` for the kernel `g`. Since #1867 each composite takes the distance to the
+ * branch points of `g` from z instead of from the rounded 1/z, so it is measured here against the
+ * exact composite (`g` in high precision at the exact 1/z), within 3 ulps; before #1867 this test
+ * measured `g` at the same rounded 1/z, the only claim that held then. The dense grid near the
+ * branch points is in `complex-reciprocal-branch-points-1867.test.ts`.
  *
  * Where 1/z overflows (|z| < 2^-1000) the composites take an asymptotic form; those points are
  * measured against the exact composite `g(1/z)` (1/z exact in the reference).
@@ -40,6 +41,16 @@ const COMPOSITES: [string, (z: Complex) => Complex, Ref][] = [
   ['asech', (z) => z.asech(), refAcosh],
   ['acoth', (z) => z.acoth(), refAtanh],
 ];
+
+/** The largest error measured by the sweep below, per composite, in ulps (#1867). */
+const MEASURED: Record<string, number> = {
+  asec: 2.28,
+  asech: 2.28,
+  acsc: 2.17,
+  acsch: 2.17,
+  acoth: 1.26,
+  acot: 1.26,
+};
 
 /** Magnitudes for which 1/z is finite. */
 const FINITE_RECIPROCAL = MAGNITUDES.filter((m) => m === 0 || m >= 1e-300);
@@ -82,35 +93,51 @@ describe('Complex.inverse', () => {
   });
 });
 
-describe('composites g(1/z) against g at the same 1/z, in high precision', () => {
-  it.each(COMPOSITES)('%s is within 3 ulps of g(1/z)', (name, method, g) => {
-    let worst = 0;
-    let worstAt = '';
-    for (const mx of FINITE_RECIPROCAL) {
-      for (const my of FINITE_RECIPROCAL) {
-        for (const sx of [1, -1]) {
-          for (const sy of [1, -1]) {
-            const x = sx * mx;
-            const y = sy * my;
-            if (x === 0 && y === 0) continue;
-            if (name === 'acot' && (y === 0 || (x === 0 && Math.abs(y) === 1))) continue;
-            const w = new Complex(x, y).inverse();
-            if (!Number.isFinite(w.re) || !Number.isFinite(w.im)) continue;
-            if (name === 'acoth' && w.im === 0 && Math.abs(w.re) === 1) continue;
-            const wz = fromParts(w.re, w.im);
-            const ref = g(wz, precisionFor(wz));
-            const got = method(new Complex(x, y));
-            const e = Math.max(ulpError(got.re, ref.re), ulpError(got.im, ref.im));
-            if (e > worst) {
-              worst = e;
-              worstAt = `${name}(${x}, ${y}) -> (${got.re}, ${got.im})`;
+/** g(1/z) with 1/z exact (see `complex-reciprocal-branch-points-1867.test.ts`). */
+function exactCompositeOf(g: Ref, x: number, y: number): RefComplex {
+  const z = fromParts(x, y);
+  const pw = precisionFor(z) + 64;
+  const w = refInverse(z, pw);
+  // On an axis a part of g is exactly zero, and only enough bits to keep the squares and
+  // roots of the reference exact show that; elsewhere 64 guard bits suffice (and cost less).
+  return g(w, precisionFor(w) + (x === 0 || y === 0 ? pw : 64));
+}
+
+describe('composites g(1/z) against the exact composite, in high precision', () => {
+  it.each(COMPOSITES)(
+    '%s is within 3 ulps of g(1/z) at the exact 1/z',
+    (name, method, g) => {
+      let worst = 0;
+      let worstAt = '';
+      for (const mx of FINITE_RECIPROCAL) {
+        for (const my of FINITE_RECIPROCAL) {
+          for (const sx of [1, -1]) {
+            for (const sy of [1, -1]) {
+              const x = sx * mx;
+              const y = sy * my;
+              if (x === 0 && y === 0) continue;
+              if (name === 'acot' && (y === 0 || (x === 0 && Math.abs(y) === 1))) continue;
+              const w = new Complex(x, y).inverse();
+              if (!Number.isFinite(w.re) || !Number.isFinite(w.im)) continue;
+              if (name === 'acoth' && w.im === 0 && Math.abs(w.re) === 1) continue;
+              const ref = exactCompositeOf(g, x, y);
+              const got = method(new Complex(x, y));
+              const e = Math.max(ulpError(got.re, ref.re), ulpError(got.im, ref.im));
+              if (e > worst) {
+                worst = e;
+                worstAt = `${name}(${x}, ${y}) -> (${got.re}, ${got.im})`;
+              }
             }
           }
         }
       }
-    }
-    expect(worst, worstAt).toBeLessThanOrEqual(3);
-  });
+      expect(worst, worstAt).toBeLessThanOrEqual(3);
+      // Measured maxima (#1867): asec, asech 2.28 at (0.9999999999999999, ±1e-20); acsc, acsch 2.17;
+      // acoth, acot 1.26.
+      expect(worst, worstAt).toBeLessThanOrEqual(MEASURED[name]);
+    },
+    120_000
+  );
 });
 
 describe('composites where 1/z overflows (|z| < 2^-1000)', () => {
@@ -121,27 +148,31 @@ describe('composites where 1/z overflows (|z| < 2^-1000)', () => {
     return g(w, precisionFor(w));
   }
 
-  it.each(COMPOSITES)('%s is finite and within 3 ulps of the exact g(1/z)', (name, method, g) => {
-    for (const [x, y] of [
-      [5e-324, 0],
-      [-1e-320, 0],
-      [1e-310, 1e-310],
-      [-1e-315, 3e-320],
-      [0, 1e-320],
-      [-0, -5e-324],
-    ]) {
-      // acot keeps real arguments in [0, π] (atan2(1, x)), not atan(1/x).
-      if (name === 'acot' && y === 0) continue;
-      const got = method(new Complex(x, y));
-      const ref = exactComposite(g, x, y);
-      const label = `(${x}, ${y}) -> (${got.re}, ${got.im}) want (${toNumber(ref.re)}, ${toNumber(ref.im)})`;
-      expect(Number.isFinite(got.re) && Number.isFinite(got.im), label).toBe(true);
-      expect(
-        Math.max(ulpError(got.re, ref.re), ulpError(got.im, ref.im)),
-        label
-      ).toBeLessThanOrEqual(3);
-    }
-  });
+  it.each(COMPOSITES)(
+    '%s is finite and within 3 ulps of the exact g(1/z)',
+    (name, method, g) => {
+      for (const [x, y] of [
+        [5e-324, 0],
+        [-1e-320, 0],
+        [1e-310, 1e-310],
+        [-1e-315, 3e-320],
+        [0, 1e-320],
+        [-0, -5e-324],
+      ]) {
+        // acot keeps real arguments in [0, π] (atan2(1, x)), not atan(1/x).
+        if (name === 'acot' && y === 0) continue;
+        const got = method(new Complex(x, y));
+        const ref = exactComposite(g, x, y);
+        const label = `(${x}, ${y}) -> (${got.re}, ${got.im}) want (${toNumber(ref.re)}, ${toNumber(ref.im)})`;
+        expect(Number.isFinite(got.re) && Number.isFinite(got.im), label).toBe(true);
+        expect(
+          Math.max(ulpError(got.re, ref.re), ulpError(got.im, ref.im)),
+          label
+        ).toBeLessThanOrEqual(3);
+      }
+    },
+    120_000
+  );
 
   it('asech(−3 + 0i) is the limit from the upper half-plane, −1.9106…i (C99 sign of zero)', () => {
     // On the cut (−∞, 0]: 1/(−3 + 0i) = −1/3 − 0i, and acosh(−1/3 − 0i) = −i·acos(−1/3).
