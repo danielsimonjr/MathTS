@@ -112,6 +112,7 @@ export * from './interpolation.js';
 
 // Numerical methods (root finding, optimization, ODE, curve fitting, etc.)
 export * from './numeric.js';
+export { gradientAtExpression as gradientAt } from '../grad-forward.js';
 export { hessian, numericJacobian } from './numeric-derivatives.js';
 export { bfgs } from '../numeric/bfgs.js';
 export { gradientDescent, levenbergMarquardt, nelderMead } from '../optimization-extra.js';

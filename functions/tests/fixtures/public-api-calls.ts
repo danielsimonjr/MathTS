@@ -1,3 +1,5 @@
+import type { Dual } from '@danielsimonjr/mathts-core';
+
 const xs = [1, 2, 3, 4];
 const f64 = new Float64Array(xs);
 const f = (x: number) => x * x - 2;
@@ -828,7 +830,7 @@ export const CALLS: Record<string, unknown[][]> = {
   toBest: [[1]],
   derivativeAt: [[(x: unknown) => x, 2]],
   valueAndDerivativeAt: [[(x: unknown) => x, 2]],
-  gradientAt: [[(x: unknown) => x, 2]],
+  gradientAt: [[([x, y]: Dual[]) => x.mul(x).add(y), [3, 2]]],
   and: [[true, true]],
   or: [[true, false]],
   xor: [[true, true]],
