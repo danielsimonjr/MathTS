@@ -69,6 +69,54 @@ export const CALLS: Record<string, unknown[][]> = {
   pow: [[2, 10]],
   sqrt: [[9]],
   cbrt: [[8]],
+  polyval: [[[1, 2, 3], 2]],
+  degree: [[[1, 2, 0]]],
+  discriminant: [[[-4, 0, 1]]],
+  coefficientList: [[[1, 2, 0]]],
+  polyder: [[[1, 2, 3]], [[1, 2, 3], 2]],
+  polyadd: [
+    [
+      [-1, 0, 1],
+      [-1, 1],
+    ],
+  ],
+  polynomialGCD: [
+    [
+      [-1, 0, 1],
+      [-1, 1],
+    ],
+  ],
+  polynomialLCM: [
+    [
+      [-1, 0, 1],
+      [-1, 1],
+    ],
+  ],
+  polynomialQuotient: [
+    [
+      [-1, 0, 1],
+      [-1, 1],
+    ],
+  ],
+  polynomialRemainder: [
+    [
+      [-1, 0, 1],
+      [-1, 1],
+    ],
+  ],
+  resultant: [
+    [
+      [-1, 0, 1],
+      [-1, 1],
+    ],
+  ],
+  residue: [[[2], [-1, 1]]],
+  padeApproximant: [[[1, 1, 0.5], 1, 1]],
+  sturmSequence: [[[-4, 0, 1]]],
+  sturmRootCount: [[[-4, 0, 1], -3, 3]],
+  descartesSignChanges: [[[-4, 0, 1]]],
+  isolateRealRoots: [[[-4, 0, 1]]],
+  realRoots: [[[-4, 0, 1]]],
   abs: [[-3]],
   sign: [[-2]],
   exp: [[0]],

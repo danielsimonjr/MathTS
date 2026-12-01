@@ -164,6 +164,7 @@ const listResults = new Set([
   'louvainCommunities',
   'maxClique',
   'mode',
+  'sturmSequence',
   'tukeyHSD',
   'wavedec',
   'wishartSample',
