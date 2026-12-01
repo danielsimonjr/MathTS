@@ -13,6 +13,7 @@
  */
 
 import { vectorCoordinates, type ScientificVector } from './number-matrix.js';
+import { unaryVectorTransform } from './vector-transform.js';
 import { mathTyped, neumaierCumsum, norm2, SQUARES_SAFE_MIN } from '@danielsimonjr/mathts-core';
 import { computePool } from '@danielsimonjr/mathts-parallel';
 import { sortF64Dispatch } from '../wasm/sort/wasm-bridge.js';
@@ -790,7 +791,11 @@ export const parallelStatHistogram = mathTyped('parallelStatHistogram', {
  * @returns The k-th smallest element
  * @throws RangeError If the input contains a NaN or k is out of range
  */
-export function quickSelect(arrInput: ScientificVector, k: i32): f64 {
+export const quickSelect = /* @__PURE__ */ mathTyped('quickSelect', {
+  'any, number': quickSelectValue,
+}) as typeof quickSelectValue;
+
+function quickSelectValue(arrInput: ScientificVector, k: i32): f64 {
   const arr = vectorCoordinates('quickSelect', arrInput);
   if (k < 0 || k >= arr.length) {
     throw new RangeError(`k=${k} is out of range for array of length ${arr.length}`);
@@ -807,7 +812,11 @@ export function quickSelect(arrInput: ScientificVector, k: i32): f64 {
  * @returns The median value, or NaN for an empty array or an array that holds a NaN
  *   (quickselect has no order for NaN; `median` and `numpy.median` also give NaN)
  */
-export function medianSelect(arrInput: ScientificVector): f64 {
+export const medianSelect = /* @__PURE__ */ mathTyped('medianSelect', {
+  any: medianSelectValue,
+}) as typeof medianSelectValue;
+
+function medianSelectValue(arrInput: ScientificVector): f64 {
   const arr = vectorCoordinates('medianSelect', arrInput);
   const n: i32 = arr.length;
   if (n === 0) return NaN;
@@ -841,17 +850,21 @@ export function medianSelect(arrInput: ScientificVector): f64 {
  * @returns Array of k smallest elements, sorted ascending
  * @throws RangeError If k is positive and the input contains a NaN
  */
-export function minSelect(arr: number[], k: i32): number[] {
-  if (k <= 0) return [];
-  if (hasNaN(arr)) throw new RangeError('minSelect: input contains NaN');
-  if (k >= arr.length) return arr.slice().sort((a, b) => a - b);
+export const minSelect = /* @__PURE__ */ unaryVectorTransform(
+  'minSelect',
+  (arr: number[], k: i32): number[] => {
+    if (k <= 0) return [];
+    if (hasNaN(arr)) throw new RangeError('minSelect: input contains NaN');
+    if (k >= arr.length) return arr.slice().sort((a, b) => a - b);
 
-  const a = new Float64Array(arr);
-  // Partition around the k-th smallest
-  quickSelectInPlace(a, 0, a.length - 1, k - 1);
-  // Everything in a[0..k-1] is <= a[k-1], just sort that portion
-  return Array.from(a.subarray(0, k).sort());
-}
+    const a = new Float64Array(arr);
+    // Partition around the k-th smallest
+    quickSelectInPlace(a, 0, a.length - 1, k - 1);
+    // Everything in a[0..k-1] is <= a[k-1], just sort that portion
+    return Array.from(a.subarray(0, k).sort());
+  },
+  'number'
+);
 
 /**
  * Find the k largest elements from an array.
@@ -861,17 +874,21 @@ export function minSelect(arr: number[], k: i32): number[] {
  * @returns Array of k largest elements, sorted descending
  * @throws RangeError If k is positive and the input contains a NaN
  */
-export function maxSelect(arr: number[], k: i32): number[] {
-  if (k <= 0) return [];
-  if (hasNaN(arr)) throw new RangeError('maxSelect: input contains NaN');
-  if (k >= arr.length) return arr.slice().sort((a, b) => b - a);
+export const maxSelect = /* @__PURE__ */ unaryVectorTransform(
+  'maxSelect',
+  (arr: number[], k: i32): number[] => {
+    if (k <= 0) return [];
+    if (hasNaN(arr)) throw new RangeError('maxSelect: input contains NaN');
+    if (k >= arr.length) return arr.slice().sort((a, b) => b - a);
 
-  const a = new Float64Array(arr);
-  // Partition around (n-k)-th smallest to get k largest at the end
-  const pivot: i32 = a.length - k;
-  quickSelectInPlace(a, 0, a.length - 1, pivot);
-  return Array.from(a.subarray(pivot).sort()).reverse();
-}
+    const a = new Float64Array(arr);
+    // Partition around (n-k)-th smallest to get k largest at the end
+    const pivot: i32 = a.length - k;
+    quickSelectInPlace(a, 0, a.length - 1, pivot);
+    return Array.from(a.subarray(pivot).sort()).reverse();
+  },
+  'number'
+);
 
 // =============================================================================
 // Export All Parallel Statistics Functions

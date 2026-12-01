@@ -30,13 +30,11 @@ for (const [name, args] of cases) {
       (v: number[]) => DenseMatrix.fromArray([v]),
       (v: number[]) => math.sparse(v.map((x) => [x])),
     ]) {
-      expect(
-        Reflect.apply(
-          math[name],
-          undefined,
-          args.map((x) => (Array.isArray(x) ? box(x) : x))
-        )
-      ).toBe(expected);
+      const values = args.map((x) => (Array.isArray(x) ? box(x) : x));
+      expect(Reflect.apply(math[name], undefined, values)).toBe(expected);
+      const names = values.map((_, i) => 'arg' + i);
+      const scope = Object.fromEntries(names.map((key, i) => [key, values[i]]));
+      expect(math.evaluate(name + '(' + names.join(',') + ')', scope)).toBe(expected);
     }
   });
 }
