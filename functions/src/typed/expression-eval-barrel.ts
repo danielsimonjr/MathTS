@@ -70,6 +70,9 @@ export { typedSpecial } from './special.js';
 
 // Probability distribution functions
 export * from './distributions.js';
+export { mvnPdf } from '../stats/mvn.js';
+export { dirichletPdf } from '../stats/multivariate-sampling.js';
+export { pFq } from '../special/hypergeometric.js';
 export { typedDistributions } from './distributions.js';
 export { workerKernel } from './worker-kernels.js';
 
@@ -93,6 +96,8 @@ export {
   quaternionFromEuler,
 } from '../geometry/quaternion.js';
 
+export { fftshift, ifftshift, rfft, irfft } from '../signal/fft-helpers.js';
+
 // Algebra functions (polynomial, expression manipulation)
 export * from './algebra.js';
 export { typedAlgebra } from './algebra.js';
@@ -100,11 +105,15 @@ export { typedAlgebra } from './algebra.js';
 // Numerical integration functions (plain exports - callback arguments)
 export * from './integration.js';
 
+export { monteCarloIntegrate } from '../numeric/monte-carlo.js';
+
 // Interpolation functions (plain exports - return functions)
 export * from './interpolation.js';
 
 // Numerical methods (root finding, optimization, ODE, curve fitting, etc.)
 export * from './numeric.js';
+export { bfgs } from '../numeric/bfgs.js';
+export { gradientDescent, levenbergMarquardt, nelderMead } from '../optimization-extra.js';
 export { eigsh } from '../numeric/eigsh.js';
 export { nnls, lsqBounded } from '../numeric/nnls.js';
 export { cg, minres, gmres, bicgstab } from '../numeric/krylov.js';
@@ -114,7 +123,7 @@ export * from './combinatorics.js';
 
 // Graph theory functions (pure exports)
 export * from './graph.js';
-export { maxFlow, minCut, hungarian } from '../graph/optimization.js';
+export { astar, maxFlow, minCut, hungarian } from '../graph/optimization.js';
 export { bellmanFord } from '../graph/traversal-centrality.js';
 export { isIsomorphic } from '../graph/community-coloring.js';
 export { tril, triu } from '../matrix/triangular-part.js';
@@ -145,6 +154,7 @@ export { typedProbability } from './probability.js';
 export * from './unit.js';
 export { typedUnit } from './unit.js';
 
+export { gaussianProcessRegression, gpRegression } from '../stats/gaussian-process.js';
 export { ols } from '../ml/ols.js';
 export { logisticRegression } from '../ml/logistic-regression.js';
 export { ridge, lasso, elasticNet } from '../ml/regularized-regression.js';
