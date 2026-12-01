@@ -26,6 +26,7 @@
  * @packageDocumentation
  */
 
+import { vectorCoordinates, type ScientificVector } from '../typed/number-matrix.js';
 import { centralDifferenceGradient } from './numeric-jacobian.js';
 
 type f64 = number;
@@ -110,7 +111,12 @@ function matVec(H: number[][], v: readonly number[]): number[] {
  * bfgs((v) => (1 - v[0]) ** 2 + 100 * (v[1] - v[0] ** 2) ** 2, [-1.2, 1])
  * // => { x: ~[1, 1], fval: ~0, ... }
  */
-export function bfgs(f: (x: number[]) => number, x0: number[], opts: BfgsOptions = {}): BfgsResult {
+export function bfgs(
+  f: (x: number[]) => number,
+  initial: ScientificVector,
+  opts: BfgsOptions = {}
+): BfgsResult {
+  const x0 = vectorCoordinates('bfgs', initial);
   const { grad, bounds, tol = 1e-8, maxIter = 500 } = opts;
   const gradOf = grad ?? ((x: number[]): number[] => numericGradient(f, x));
   const n = x0.length;
