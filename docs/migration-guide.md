@@ -263,6 +263,10 @@ The rule the native functions follow, per family:
 versa` in the counting functions; the arithmetic and number-theory functions convert the
   Fraction to a BigNumber (`gcd(fraction(12), bignumber(8))` is the BigNumber 4).
 
+### Numeric text in addition and multiplication
+
+Native `add` and `multiply` convert numeric strings through the registered scalar conversions. For example, `add("2.3", "4")` yields `6.3` with the default configuration. Under `number: "BigNumber"` or `"Fraction"`, conversion starts from the text to retain its digits. An explicit BigNumber or Fraction operand also selects that type. Under `"bigint"`, integer strings use bigint and other numeric strings use the configured `numberFallback`. Empty strings and nonnumeric text raise an error.
+
 ### Float64Array overloads (synchronous)
 
 ```ts

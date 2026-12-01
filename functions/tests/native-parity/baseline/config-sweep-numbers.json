@@ -8,10 +8,9 @@
     "mathjs-throws-native-returns": 4,
     "ok": 66,
     "ok->both-throw": 10,
-    "ok->kind-differs": 6,
     "ok->mathjs-throws-native-returns": 47,
     "ok->value-differs": 28,
-    "same-as-default": 6023,
+    "same-as-default": 6029,
     "value-differs": 2
   },
   "entries": [
@@ -186,28 +185,6 @@
         "args": "x=>add(x,1), dense([1,2]), unit(2 m), {a:2}",
         "mathjs": "TypeError: Unexpected type of argument in function addScalar (expected: Unit, actual: number, index: 1)",
         "native": "TypeError: Too few arguments in function add (expected: any, index: 2)"
-      }
-    },
-    {
-      "key": "BigNumber|unaryPlus(boolean)",
-      "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "the result type does not follow config.number: compare(...), re/im and unary plus of a boolean/string give a number where mathjs gives the configured type (BigNumber, Fraction, bigint)",
-      "sample": {
-        "args": "true",
-        "mathjs": "{\"k\":\"BigNumber\",\"v\":1}",
-        "native": "{\"k\":\"number\",\"v\":1}"
-      }
-    },
-    {
-      "key": "BigNumber|unaryPlus(string)",
-      "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "the result type does not follow config.number: compare(...), re/im and unary plus of a boolean/string give a number where mathjs gives the configured type (BigNumber, Fraction, bigint)",
-      "sample": {
-        "args": "\"2\"",
-        "mathjs": "{\"k\":\"BigNumber\",\"v\":2}",
-        "native": "{\"k\":\"number\",\"v\":2}"
       }
     },
     {
@@ -868,28 +845,6 @@
       }
     },
     {
-      "key": "Fraction|unaryPlus(boolean)",
-      "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "the result type does not follow config.number: compare(...), re/im and unary plus of a boolean/string give a number where mathjs gives the configured type (BigNumber, Fraction, bigint)",
-      "sample": {
-        "args": "true",
-        "mathjs": "{\"k\":\"Fraction\",\"v\":1}",
-        "native": "{\"k\":\"number\",\"v\":1}"
-      }
-    },
-    {
-      "key": "Fraction|unaryPlus(string)",
-      "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "the result type does not follow config.number: compare(...), re/im and unary plus of a boolean/string give a number where mathjs gives the configured type (BigNumber, Fraction, bigint)",
-      "sample": {
-        "args": "\"2\"",
-        "mathjs": "{\"k\":\"Fraction\",\"v\":2}",
-        "native": "{\"k\":\"number\",\"v\":2}"
-      }
-    },
-    {
       "key": "Fraction|xor(Unit,Unit)",
       "cls": "ok->mathjs-throws-native-returns",
       "sample": {
@@ -905,28 +860,6 @@
         "args": "2n, 2n",
         "mathjs": "{\"k\":\"bigint\",\"v\":\"0\"}",
         "native": "{\"k\":\"bigint\",\"v\":\"0\"}"
-      }
-    },
-    {
-      "key": "bigint|unaryPlus(boolean)",
-      "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "the result type does not follow config.number: compare(...), re/im and unary plus of a boolean/string give a number where mathjs gives the configured type (BigNumber, Fraction, bigint)",
-      "sample": {
-        "args": "true",
-        "mathjs": "{\"k\":\"bigint\",\"v\":\"1\"}",
-        "native": "{\"k\":\"number\",\"v\":1}"
-      }
-    },
-    {
-      "key": "bigint|unaryPlus(string)",
-      "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "the result type does not follow config.number: compare(...), re/im and unary plus of a boolean/string give a number where mathjs gives the configured type (BigNumber, Fraction, bigint)",
-      "sample": {
-        "args": "\"2\"",
-        "mathjs": "{\"k\":\"bigint\",\"v\":\"2\"}",
-        "native": "{\"k\":\"number\",\"v\":2}"
       }
     },
     {
