@@ -196,6 +196,23 @@ function cubeRootAt(r: number, theta: number): Complex {
  */
 // eslint-disable-next-line typescript/no-unsafe-declaration-merging -- tan/cot/tanh/coth are declared by the `Complex` interface below the class and installed by the static block
 export class Complex implements IComplex {
+  /** Additive identity. */
+  static readonly ZERO = new Complex(0);
+  /** Multiplicative identity. */
+  static readonly ONE = new Complex(1);
+  /** Imaginary unit. */
+  static readonly I = new Complex(0, 1);
+  /** Circle constant on the real axis. */
+  static readonly PI = new Complex(Math.PI);
+  /** Natural exponential base on the real axis. */
+  static readonly E = new Complex(Math.E);
+  /** Positive infinity in both components. */
+  static readonly INFINITY = new Complex(Infinity, Infinity);
+  /** An indeterminate value in both components. */
+  static readonly NAN = new Complex(NaN, NaN);
+  /** Conventional decimal tolerance for complex values. */
+  static readonly EPSILON = 1e-15;
+
   readonly type = 'Complex';
   readonly re: number;
   readonly im: number;
@@ -1082,11 +1099,11 @@ export interface Complex {
 /**
  * Imaginary unit constant: i = √(-1)
  */
-export const I = new Complex(0, 1);
+export const I = Complex.I;
 
 /**
  * Common constants
  */
-export const COMPLEX_ZERO = new Complex(0, 0);
-export const COMPLEX_ONE = new Complex(1, 0);
+export const COMPLEX_ZERO = Complex.ZERO;
+export const COMPLEX_ONE = Complex.ONE;
 export const COMPLEX_NEG_ONE = new Complex(-1, 0);

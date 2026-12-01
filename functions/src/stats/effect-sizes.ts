@@ -1,9 +1,11 @@
 /**
  * Standardized effect sizes (gap-analysis 2026-11-04, Batch A).
  */
+import { decompositionInputToNestedArray } from '@danielsimonjr/mathts-matrix';
+import { mathTyped } from '@danielsimonjr/mathts-core';
 import { divideByScale, scaleForVariance } from '@danielsimonjr/mathts-core';
-import { hasNaN, numberVector } from '../typed/number-matrix.js';
-type Vec = readonly number[] | Float64Array;
+import { hasNaN, numberVector, type VectorMatrix } from '../typed/number-matrix.js';
+type Vec = readonly number[] | Float64Array | VectorMatrix;
 
 const meanOf = (a: number[]): number => a.reduce((s, v) => s + v, 0) / a.length;
 const varOf = (a: number[]): number => {
@@ -32,7 +34,11 @@ const largerVariance = (a: number[], b: number[]): number =>
   Math.max(a.length > 1 ? varOf(a) : 0, b.length > 1 ? varOf(b) : 0);
 
 /** Cohen's d with the pooled (ddof 1) standard deviation. */
-export function cohensD(a: Vec, b: Vec): number {
+export const cohensD = /* @__PURE__ */ mathTyped('cohensD', {
+  'any, any': cohensDValue,
+}) as typeof cohensDValue;
+
+function cohensDValue(a: Vec, b: Vec): number {
   const ra = numberVector('cohensD', a);
   const rb = numberVector('cohensD', b);
   const [xa, xb] = unitScaled(largerVariance(ra, rb), [ra, rb]);
@@ -44,13 +50,21 @@ export function cohensD(a: Vec, b: Vec): number {
 }
 
 /** Hedges' g: Cohen's d with the small-sample correction 1 − 3/(4(n₁+n₂) − 9). */
-export function hedgesG(a: Vec, b: Vec): number {
+export const hedgesG = /* @__PURE__ */ mathTyped('hedgesG', {
+  'any, any': hedgesGValue,
+}) as typeof hedgesGValue;
+
+function hedgesGValue(a: Vec, b: Vec): number {
   const n = numberVector('hedgesG', a).length + numberVector('hedgesG', b).length;
   return cohensD(a, b) * (1 - 3 / (4 * n - 9));
 }
 
 /** Glass's Δ: (mean a − mean b) / sd(b). */
-export function glassDelta(a: Vec, b: Vec): number {
+export const glassDelta = /* @__PURE__ */ mathTyped('glassDelta', {
+  'any, any': glassDeltaValue,
+}) as typeof glassDeltaValue;
+
+function glassDeltaValue(a: Vec, b: Vec): number {
   const ra = numberVector('glassDelta', a);
   const rb = numberVector('glassDelta', b);
   if (ra.length < 1 || rb.length < 2)
@@ -64,8 +78,15 @@ export function glassDelta(a: Vec, b: Vec): number {
 }
 
 /** η² = SS_between / SS_total across groups. */
-export function etaSquared(groups: readonly Vec[]): number {
-  const raw = groups.map((g) => numberVector('etaSquared', g));
+export const etaSquared = /* @__PURE__ */ mathTyped('etaSquared', {
+  any: etaSquaredValue,
+}) as typeof etaSquaredValue;
+
+function etaSquaredValue(groups: readonly Vec[] | VectorMatrix): number {
+  const samples = Array.isArray(groups)
+    ? (groups as readonly Vec[])
+    : decompositionInputToNestedArray(groups as VectorMatrix);
+  const raw = samples.map((g) => numberVector('etaSquared', g));
   const rawAll = raw.flat();
   const gs = unitScaled(rawAll.length > 1 ? varOf(rawAll) : 0, raw);
   const all = gs.flat();
@@ -82,7 +103,11 @@ export function etaSquared(groups: readonly Vec[]): number {
  * is opposite to `cohensD(a, b)`'s convention only in magnitude form; it equals
  * 1 − 2U_b/(n₁n₂) with U_b = n₁n₂ − U_a.
  */
-export function rankBiserial(a: Vec, b: Vec): number {
+export const rankBiserial = /* @__PURE__ */ mathTyped('rankBiserial', {
+  'any, any': rankBiserialValue,
+}) as typeof rankBiserialValue;
+
+function rankBiserialValue(a: Vec, b: Vec): number {
   const xa = numberVector('rankBiserial', a);
   const xb = numberVector('rankBiserial', b);
   if (xa.length === 0 || xb.length === 0) throw new RangeError('rankBiserial: empty sample');
