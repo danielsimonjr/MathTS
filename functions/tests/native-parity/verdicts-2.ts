@@ -108,6 +108,14 @@ export const EXAMPLE_VERDICTS: Readonly<Record<string, Verdict>> = {
 };
 
 export const EXAMPLE_PATTERNS: ReadonlyArray<VerdictPattern> = [
+  [
+    /^eval\|bigint\|LOG(2|10)E#1:/,
+    v(
+      'by-design',
+      'A logarithm with a bigint operand retains its BigNumber approximation (#1875).'
+    ),
+    /->kind-differs$/,
+  ],
   [/^eval\|bigint\|(divide#[0134]|inv#2|subtract#2|SQRT1_2#1|gamma#2|lgamma#1):/, BIGINT_QUOTIENT],
   [/^eval\|[^|]+\|(compile|evaluate|help|parser)#/, SANDBOX],
   [
@@ -281,20 +289,6 @@ export const CLASS_VERDICTS: Readonly<Record<string, Verdict>> = {
     'by-design',
     'core decimal (#1824): valueOf is the number; decimal.js returns the string'
   ),
-  'BigNumber.prototype.toFraction()': v(
-    'equivalent',
-    'fraction(x) gives the exact Fraction 3/4; decimal.js returns [3, 4] as BigNumbers'
-  ),
-  'BigNumber.prototype.toFraction(100)': v(
-    'gap',
-    'best rational approximation with a maximum denominator (decimal.js toFraction(maxD): -1000/81); native fraction(x) is exact only'
-  ),
-  'BigNumber.prototype.toBinary(8)': v(
-    'gap',
-    'toBinary/toHex/toOctal(significantDigits): decimal.js rounds to sd digits in binary exponent notation (-0b1.100011p+3); native ignores the argument'
-  ),
-  'BigNumber.prototype.toHex(4)': v('gap', 'as toBinary(8)'),
-  'BigNumber.prototype.toOctal(3)': v('gap', 'as toBinary(8)'),
   'DenseMatrix.prototype.rows()': v(
     'gap',
     'mathjs rows() returns the rows as matrices; native rows() is the row count (row(M, i) gives one row)'
@@ -330,10 +324,7 @@ export const CLASS_PATTERNS: ReadonlyArray<VerdictPattern> = [
     /^BigNumber\.prototype\.(divToInt|dividedToIntegerBy)\(/,
     v('equivalent-route', 'fix(divide(a, b)); no single member'),
   ],
-  [
-    /^BigNumber\.prototype\.toNearest\(/,
-    v('gap', 'round to the nearest multiple of a step: no native member or function'),
-  ],
+
   [
     /^unit\.prefix\|.*tons?$/,
     v(
