@@ -108,3 +108,7 @@ export { typedProbability } from './probability.js';
 // Unit dimensional-analysis functions (to, toBest)
 export * from './unit.js';
 export { typedUnit } from './unit.js';
+
+export { ols } from '../ml/ols.js';
+export { logisticRegression } from '../ml/logistic-regression.js';
+export { ridge, lasso, elasticNet } from '../ml/regularized-regression.js';
