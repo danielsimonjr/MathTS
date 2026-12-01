@@ -1,0 +1,35 @@
+name: Detect changes
+description: >-
+  Classify the changed paths of a pull request. The calling job must check out the
+  repository with the full history (`fetch-depth: 0`) before this step.
+
+outputs:
+  docs_only:
+    description: The string 'true' when every changed path is documentation; otherwise 'false'.
+    value: ${{ steps.classify.outputs.docs_only }}
+
+runs:
+  using: composite
+  steps:
+    # Every failure to read the change list gives docs_only=false, so the full gates run.
+    - name: Classify changed paths
+      id: classify
+      shell: bash
+      env:
+        EVENT_NAME: ${{ github.event_name }}
+        BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+      run: |
+        if [ "$EVENT_NAME" != "pull_request" ]; then
+          echo "docs_only=false" >> "$GITHUB_OUTPUT"
+          exit 0
+        fi
+        if ! changed_output=$(git diff --name-only "$BASE_SHA...$HEAD_SHA"); then
+          echo "docs_only=false" >> "$GITHUB_OUTPUT"
+          exit 0
+        fi
+        if [ -z "$changed_output" ]; then
+          echo "docs_only=false" >> "$GITHUB_OUTPUT"
+          exit 0
+        fi
+        printf '%s\n' "$changed_output" | GITHUB_EVENT_NAME=pull_request node tools/ci/classify-pr-changes.mjs >> "$GITHUB_OUTPUT"
