@@ -9,11 +9,11 @@
     "mathjs-throws-native-returns": 2,
     "ok": 68,
     "ok->both-throw": 9,
-    "ok->kind-differs": 3,
+    "ok->kind-differs": 1,
     "ok->mathjs-throws-native-returns": 12,
     "ok->native-missing": 6,
     "ok->value-differs": 9,
-    "same-as-default": 8107,
+    "same-as-default": 8109,
     "value-differs": 1,
     "value-differs->ok": 1
   },
@@ -347,28 +347,6 @@
         "args": "unit(30 deg)",
         "mathjs": "{\"k\":\"BigNumber\",\"v\":0.5773502692}",
         "native": "TypeError: Unexpected type of angle unit value in function tan (expected: number or Complex)"
-      }
-    },
-    {
-      "key": "precision:20|unaryPlus(boolean)",
-      "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "the result type does not follow config.number: compare(...), re/im and unary plus of a boolean/string give a number where mathjs gives the configured type (BigNumber, Fraction, bigint)",
-      "sample": {
-        "args": "true",
-        "mathjs": "{\"k\":\"BigNumber\",\"v\":1}",
-        "native": "{\"k\":\"number\",\"v\":1}"
-      }
-    },
-    {
-      "key": "precision:20|unaryPlus(string)",
-      "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "the result type does not follow config.number: compare(...), re/im and unary plus of a boolean/string give a number where mathjs gives the configured type (BigNumber, Fraction, bigint)",
-      "sample": {
-        "args": "\"2\"",
-        "mathjs": "{\"k\":\"BigNumber\",\"v\":2}",
-        "native": "{\"k\":\"number\",\"v\":2}"
       }
     },
     {

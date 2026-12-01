@@ -104,7 +104,7 @@ import { isUnit } from '../utils/is.js';
 import { arraySize, broadcastTo } from '../utils/array.js';
 
 import { computePool, ComputePool, matmulSequential } from '@danielsimonjr/mathts-parallel';
-import { withBinaryScalarGuards } from './invalid-scalar-guards.js';
+import { numericOperand, withBinaryScalarGuards } from './invalid-scalar-guards.js';
 import { atWorkPrecision } from '../utils/bignumber/work-precision.js';
 import { flooredModSnappedBigNumber } from '../utils/bignumber/floored-mod.js';
 import { nearlyEqual as bigNearlyEqual } from '../utils/bignumber/nearlyEqual.js';
@@ -1414,7 +1414,8 @@ export const unaryPlus = mathTyped('unaryPlus', {
   Float64Array: (a: Float64Array): Float64Array => a, // Identity, no copy needed
   'Array | Matrix': unaryCollection({ real: (x) => +x }),
   // A unit: a copy of the unit (#1860).
-  ...factorySignatures('unaryPlus', ['Unit']),
+  ...factorySignatures('unaryPlus', ['Unit', 'boolean']),
+  string: (text: string): unknown => numericOperand(text),
 });
 
 /**

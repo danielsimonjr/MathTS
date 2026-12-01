@@ -1,6 +1,14 @@
 import { describe, it, expect } from 'vitest';
 import * as mathjs from 'mathjs';
-import { add, multiply, matrix, bignumber, runWithConfig } from '../src/index.js';
+import {
+  add,
+  multiply,
+  matrix,
+  bignumber,
+  fraction,
+  unaryPlus,
+  runWithConfig,
+} from '../src/index.js';
 
 type BinaryFn = (left: unknown, right: unknown) => unknown;
 const operations: Record<'add' | 'multiply', BinaryFn> = { add, multiply };
@@ -57,4 +65,13 @@ it('converts decimal arithmetic strings under the active number configuration', 
   }
   expect(() => add('', 1)).toThrow();
   expect(() => multiply('i', 2)).toThrow();
+});
+
+it('uses configured scalar types for unary plus of text and booleans', () => {
+  const exact = '9007199254740993';
+  expect(runWithConfig({ number: 'bigint' }, () => unaryPlus(exact))).toBe(9007199254740993n);
+  expect(runWithConfig({ number: 'bigint' }, () => unaryPlus('2.25'))).toBe(2.25);
+  expect(runWithConfig({ number: 'BigNumber' }, () => unaryPlus(exact))).toEqual(bignumber(exact));
+  expect(runWithConfig({ number: 'Fraction' }, () => unaryPlus(true))).toEqual(fraction(1));
+  expect(() => unaryPlus('bad')).toThrow();
 });

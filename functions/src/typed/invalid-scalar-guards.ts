@@ -63,7 +63,7 @@ export function rejectInvalidBinaryScalars(fn: string, args: unknown[]): void {
 }
 
 /** Convert numeric text through the registered scalar conversions before arithmetic dispatch. */
-function numericOperand(text: string, other: unknown): unknown {
+export function numericOperand(text: string, other?: unknown): unknown {
   if (text.trim() === '' || Number.isNaN(Number(text))) {
     throw new TypeError(`Cannot convert "${text}" to a number`);
   }

@@ -7,11 +7,11 @@
     "mathjs-throws-native-returns": 4,
     "ok": 67,
     "ok->both-throw": 15,
-    "ok->kind-differs": 8,
+    "ok->kind-differs": 2,
     "ok->mathjs-throws-native-returns": 42,
     "ok->native-missing": 6,
     "ok->value-differs": 28,
-    "same-as-default": 6018,
+    "same-as-default": 6024,
     "value-differs": 1
   },
   "entries": [
@@ -254,28 +254,6 @@
         "args": "unit(30 deg)",
         "mathjs": "{\"k\":\"BigNumber\",\"v\":0.5773502692}",
         "native": "TypeError: Unexpected type of angle unit value in function tan (expected: number or Complex)"
-      }
-    },
-    {
-      "key": "BigNumber|unaryPlus(boolean)",
-      "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "the result type does not follow config.number: compare(...), re/im and unary plus of a boolean/string give a number where mathjs gives the configured type (BigNumber, Fraction, bigint)",
-      "sample": {
-        "args": "true",
-        "mathjs": "{\"k\":\"BigNumber\",\"v\":1}",
-        "native": "{\"k\":\"number\",\"v\":1}"
-      }
-    },
-    {
-      "key": "BigNumber|unaryPlus(string)",
-      "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "the result type does not follow config.number: compare(...), re/im and unary plus of a boolean/string give a number where mathjs gives the configured type (BigNumber, Fraction, bigint)",
-      "sample": {
-        "args": "\"2\"",
-        "mathjs": "{\"k\":\"BigNumber\",\"v\":2}",
-        "native": "{\"k\":\"number\",\"v\":2}"
       }
     },
     {
@@ -938,56 +916,12 @@
       }
     },
     {
-      "key": "Fraction|unaryPlus(boolean)",
-      "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "the result type does not follow config.number: compare(...), re/im and unary plus of a boolean/string give a number where mathjs gives the configured type (BigNumber, Fraction, bigint)",
-      "sample": {
-        "args": "true",
-        "mathjs": "{\"k\":\"Fraction\",\"v\":1}",
-        "native": "{\"k\":\"number\",\"v\":1}"
-      }
-    },
-    {
-      "key": "Fraction|unaryPlus(string)",
-      "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "the result type does not follow config.number: compare(...), re/im and unary plus of a boolean/string give a number where mathjs gives the configured type (BigNumber, Fraction, bigint)",
-      "sample": {
-        "args": "\"2\"",
-        "mathjs": "{\"k\":\"Fraction\",\"v\":2}",
-        "native": "{\"k\":\"number\",\"v\":2}"
-      }
-    },
-    {
       "key": "Fraction|xor(Unit,Unit)",
       "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "args": "unit(2 m), unit(2 m)",
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
         "native": "{\"k\":\"boolean\",\"v\":false}"
-      }
-    },
-    {
-      "key": "bigint|unaryPlus(boolean)",
-      "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "the result type does not follow config.number: compare(...), re/im and unary plus of a boolean/string give a number where mathjs gives the configured type (BigNumber, Fraction, bigint)",
-      "sample": {
-        "args": "true",
-        "mathjs": "{\"k\":\"bigint\",\"v\":\"1\"}",
-        "native": "{\"k\":\"number\",\"v\":1}"
-      }
-    },
-    {
-      "key": "bigint|unaryPlus(string)",
-      "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "the result type does not follow config.number: compare(...), re/im and unary plus of a boolean/string give a number where mathjs gives the configured type (BigNumber, Fraction, bigint)",
-      "sample": {
-        "args": "\"2\"",
-        "mathjs": "{\"k\":\"bigint\",\"v\":\"2\"}",
-        "native": "{\"k\":\"number\",\"v\":2}"
       }
     },
     {
