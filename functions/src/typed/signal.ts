@@ -939,38 +939,41 @@ export function invFourier(F: (omega: f64) => { re: f64; im: f64 }, omega: numbe
  * @returns Imaginary part of the analytic signal
  * @throws TypeError if `x` has an unsupported shape or contains an invalid sample
  */
-export function hilbertTransform(x: number[]): number[] {
-  const samples = toSamples('hilbertTransform', x);
-  const n: i32 = samples.length;
-  const N: i32 = nextPowerOf2(n);
+export const hilbertTransform = /* @__PURE__ */ unaryVectorTransform(
+  'hilbertTransform',
+  (x: number[]): number[] => {
+    const samples = toSamples('hilbertTransform', x);
+    const n: i32 = samples.length;
+    const N: i32 = nextPowerOf2(n);
 
-  const real = new Float64Array(N);
-  const imag = new Float64Array(N);
-  for (let i: i32 = 0; i < n; i++) real[i] = samples[i];
+    const real = new Float64Array(N);
+    const imag = new Float64Array(N);
+    for (let i: i32 = 0; i < n; i++) real[i] = samples[i];
 
-  const spectrum = fftCoreFloat64(real, imag, false);
+    const spectrum = fftCoreFloat64(real, imag, false);
 
-  // Create analytic signal: multiply positive frequencies by 2, zero negative
-  const hReal = new Float64Array(N);
-  const hImag = new Float64Array(N);
-  hReal[0] = spectrum.real[0];
-  hImag[0] = spectrum.imag[0];
-  if (N > 1) {
-    const half: i32 = N / 2;
-    for (let i: i32 = 1; i < half; i++) {
-      hReal[i] = 2 * spectrum.real[i];
-      hImag[i] = 2 * spectrum.imag[i];
+    // Create analytic signal: multiply positive frequencies by 2, zero negative
+    const hReal = new Float64Array(N);
+    const hImag = new Float64Array(N);
+    hReal[0] = spectrum.real[0];
+    hImag[0] = spectrum.imag[0];
+    if (N > 1) {
+      const half: i32 = N / 2;
+      for (let i: i32 = 1; i < half; i++) {
+        hReal[i] = 2 * spectrum.real[i];
+        hImag[i] = 2 * spectrum.imag[i];
+      }
+      hReal[half] = spectrum.real[half];
+      hImag[half] = spectrum.imag[half];
+      // Negative frequencies are zero
     }
-    hReal[half] = spectrum.real[half];
-    hImag[half] = spectrum.imag[half];
-    // Negative frequencies are zero
+
+    const analytic = fftCoreFloat64(hReal, hImag, true);
+
+    // Return imaginary part (the Hilbert transform)
+    return Array.from(analytic.imag.slice(0, n));
   }
-
-  const analytic = fftCoreFloat64(hReal, hImag, true);
-
-  // Return imaginary part (the Hilbert transform)
-  return Array.from(analytic.imag.slice(0, n));
-}
+);
 
 // =============================================================================
 // Spectrogram (STFT)
