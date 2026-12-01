@@ -30,6 +30,25 @@ interface Dependencies {
   compare: CompareFunction;
 }
 
+/** The key of the in-place selection that the `partitionSelect` of this factory carries. */
+const PARTITION_SELECT_IN_PLACE: unique symbol = Symbol('mathts.partitionSelect.inPlace');
+
+/**
+ * The selection for a caller that owns `list` and reads the partition it leaves: the in-place
+ * selection of a `partitionSelect` built by {@link createPartitionSelect}, else the function
+ * itself (a `partitionSelect` supplied by another host, which may select in place or not).
+ */
+export function partitionSelectInPlace(
+  partitionSelect: unknown
+): (list: unknown[], k: number, compare: (a: unknown, b: unknown) => number) => unknown {
+  const own = (partitionSelect as Record<symbol, unknown>)[PARTITION_SELECT_IN_PLACE];
+  return (typeof own === 'function' ? own : partitionSelect) as (
+    list: unknown[],
+    k: number,
+    compare: (a: unknown, b: unknown) => number
+  ) => unknown;
+}
+
 const name = 'partitionSelect';
 const dependencies = ['typed', 'isNumeric', 'isNaN', 'compare'];
 
@@ -114,8 +133,8 @@ export const createPartitionSelect = /* #__PURE__ */ factory(
 
     /**
      * Partition-based selection of an array or 1D matrix.
-     * Will find the kth smallest value, and mutates the input array.
-     * Uses Quickselect.
+     * Will find the kth smallest value. Uses Quickselect on a copy: the input is not changed
+     * (mathjs reorders the input array in place).
      *
      * Syntax:
      *
@@ -132,10 +151,10 @@ export const createPartitionSelect = /* #__PURE__ */ factory(
      *    }
      *    math.partitionSelect(['Langdon', 'Tom', 'Sara'], 2, sortByLength) // returns 'Langdon'
      *
-     *    // the input array is mutated
+     *    // the input array is not changed
      *    arr = [5, 2, 1]
-     *    math.partitionSelect(arr, 0) // returns 1, arr is now: [1, 2, 5]
-     *    math.partitionSelect(arr, 1, 'desc') // returns 2, arr is now: [5, 2, 1]
+     *    math.partitionSelect(arr, 0) // returns 1, arr is still [5, 2, 1]
+     *    math.partitionSelect(arr, 1, 'desc') // returns 2
      *
      * See also:
      *
@@ -149,7 +168,7 @@ export const createPartitionSelect = /* #__PURE__ */ factory(
      *        and 0 when a == b.
      * @return {*} Returns the kth lowest value.
      */
-    return typed(name, {
+    const partitionSelect = typed(name, {
       'Array | Matrix, number': function (x: unknown[] | Matrix, k: number): unknown {
         return _partitionSelect(x, k, asc);
       },
@@ -168,10 +187,26 @@ export const createPartitionSelect = /* #__PURE__ */ factory(
         }
       },
 
-      'Array | Matrix, number, function': _partitionSelect,
+      'Array | Matrix, number, function': (
+        x: unknown[] | Matrix,
+        k: number,
+        compare: CompareFunction
+      ) => _partitionSelect(x, k, compare),
     });
 
-    function _partitionSelect(x: unknown[] | Matrix, k: number, compare: CompareFunction): unknown {
+    // `median` and `quantileSeq` select twice in one list they own, and read the partition the
+    // first selection leaves (`partitionSelectInPlace`). Every public call works in a copy.
+    return Object.defineProperty(partitionSelect, PARTITION_SELECT_IN_PLACE, {
+      value: (x: unknown[], k: number, compare: CompareFunction): unknown =>
+        _partitionSelect(x, k, compare, true),
+    });
+
+    function _partitionSelect(
+      x: unknown[] | Matrix,
+      k: number,
+      compare: CompareFunction,
+      inPlace = false
+    ): unknown {
       if (!isInteger(k) || k < 0) {
         throw new Error('k must be a non-negative integer');
       }
@@ -181,10 +216,14 @@ export const createPartitionSelect = /* #__PURE__ */ factory(
         if (size.length > 1) {
           throw new Error('Only one dimensional matrices supported');
         }
-        return quickSelect((x as Matrix).valueOf(), k, compare);
+        // `valueOf` is the storage of the matrix: select in a copy, as for an Array.
+        return quickSelect((x as Matrix).valueOf().slice(), k, compare);
       }
 
-      return quickSelect(x as unknown[], k, compare);
+      // Quickselect reorders the list it works in. It works in a copy, so the argument keeps its
+      // order (mathjs reorders the Array in place, and an expression reordered the caller's
+      // scope variable).
+      return quickSelect(inPlace ? (x as unknown[]) : (x as unknown[]).slice(), k, compare);
     }
 
     /**

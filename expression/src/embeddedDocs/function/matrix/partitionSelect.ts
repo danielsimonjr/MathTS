@@ -3,7 +3,7 @@ export const partitionSelectDocs = {
   category: 'Matrix',
   syntax: ['partitionSelect(x, k)', 'partitionSelect(x, k, compare)'],
   description:
-    'Partition-based selection of an array or 1D matrix. Will find the kth smallest value, and mutates the input array. Uses Quickselect.',
+    'Partition-based selection of an array or 1D matrix. Will find the kth smallest value. Uses Quickselect on a copy: the input is not changed.',
   examples: [
     'partitionSelect([5, 10, 1], 2)',
     'partitionSelect(["C", "B", "A", "D"], 1, compareText)',

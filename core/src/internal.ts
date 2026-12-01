@@ -12,6 +12,7 @@
 export type { WasmMemoryHandle, CompiledWasmModule, AbortSignalLike } from './platform-types.js';
 export * from './is.js';
 export * from './number.js';
+export * from './radix-literal.js';
 export * from './object.js';
 export { hasOwnProperty, endsWith, warnOnce, memoize } from './shared.js';
 export type { MemoizedFunction } from './shared.js';

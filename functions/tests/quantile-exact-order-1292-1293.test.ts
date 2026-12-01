@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { quantileSeq, median, bignumber, partitionSelect } from '../src/factories/index.js';
+import { partitionSelectInPlace } from '../src/matrix/partitionSelect.js';
 
 const q = quantileSeq as (...a: unknown[]) => unknown;
 const med = median as (...a: unknown[]) => unknown;
@@ -115,10 +116,17 @@ describe('#1293 partitionSelect is not quadratic on equal values', () => {
     expect(passes).toBeLessThanOrEqual(4);
   });
 
+  // #1879: the public call works in a copy and leaves its argument unchanged; the partition
+  // contract this case pinned is now that of the in-place selection median and quantileSeq use.
   it('keeps the partition contract: values before k are <= arr[k], after are >=', () => {
     const arr = Array.from({ length: 500 }, (_, i) => (i * 37) % 11);
     const k = 200;
-    const v = ps(arr, k) as number;
+    const original = arr.slice();
+    const w = ps(arr, k) as number;
+    expect(arr).toEqual(original);
+    const inPlace = partitionSelectInPlace(partitionSelect);
+    const v = inPlace(arr, k, (a, b) => (a as number) - (b as number)) as number;
+    expect(v).toBe(w);
     for (let i = 0; i < k; i++) expect(arr[i]).toBeLessThanOrEqual(v);
     for (let i = k + 1; i < arr.length; i++) expect(arr[i]).toBeGreaterThanOrEqual(v);
     expect(arr[k]).toBe(v);

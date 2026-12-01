@@ -273,3 +273,49 @@ describe('security: optional-chained method calls (obj?.m())', () => {
     expect(() => run('constructor', {})).toThrow(/No access to method/);
   });
 });
+
+// #1874 / #1879: the default policy, tightened.
+describe('sandbox: underscore methods, mutators and parameter calls (#1874, #1879)', () => {
+  const realEvaluate = createEvaluate();
+  const U = { unsafe: true } as const;
+
+  it('refuses a method whose name starts with "_" on every receiver', () => {
+    class Box {
+      _secret(): string {
+        return 'internal';
+      }
+    }
+    const scope = {
+      o: { _f: () => 'own' },
+      a: Object.assign([1, 2], { _g: () => 'own' }),
+      b: new Box(),
+    };
+    expect(() => realEvaluate('o._f()', scope)).toThrow(/No access to method "_f"/);
+    expect(() => realEvaluate('a._g()', scope)).toThrow(/No access to method "_g"/);
+    expect(() => realEvaluate('b._secret()', scope)).toThrow(/No access to method "_secret"/);
+    expect(() => realEvaluate('o._f()', scope, U)).toThrow(/No access to method "_f"/);
+  });
+
+  it('refuses an Array mutator call by default and allows it with the opt-out', () => {
+    const scope = { a: [3, 1, 2] };
+    expect(() => realEvaluate('a.push(9)', scope)).toThrow(/Security: the method "push"/);
+    expect(() => realEvaluate('a["sort"]()', scope)).toThrow(/Security: the method "sort"/);
+    expect(scope.a).toEqual([3, 1, 2]);
+    realEvaluate('a.push(9)', scope, U);
+    expect(scope.a).toEqual([3, 1, 2, 9]);
+  });
+
+  it('refuses a host function, a class or a denylisted function held by a parameter', () => {
+    const scope = new Map<string, unknown>();
+    const call = realEvaluate('call(g, x) = g(x)', scope, U) as (g: unknown, x: unknown) => unknown;
+    expect(() => call(Function, 'return process')).toThrow(/Security: parameter "g"/);
+    expect(() => call(class {}, 1)).toThrow(/Security: parameter "g"/);
+    expect(() =>
+      call(
+        Object.defineProperty(() => 1, 'name', { value: 'evaluate' }),
+        1
+      )
+    ).toThrow(/Security: parameter "g"/);
+    expect(call((x: number) => x + 1, 1)).toBe(2);
+  });
+});

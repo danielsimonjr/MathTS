@@ -1,3 +1,4 @@
+import { partitionSelectInPlace } from '../matrix/partitionSelect.js';
 import { containsCollections } from '../utils/collection.js';
 import { factory } from '../utils/factory.js';
 import { improveErrorMessage } from './utils/improveErrorMessage.js';
@@ -51,6 +52,8 @@ export const createMedian = /* #__PURE__ */ factory(
   name,
   dependencies,
   ({ typed, add, divide, compare, partitionSelect, mapSlices }: MedianDependencies) => {
+    // The selection reorders `flat`, a copy this function owns, and the even case reads it.
+    const selectInPlace = partitionSelectInPlace(partitionSelect);
     let cachedNumberCompare: NumberCompare | null | undefined;
 
     function getNumberCompare(): NumberCompare | null {
@@ -173,7 +176,7 @@ export const createMedian = /* #__PURE__ */ factory(
         if (num % 2 === 0) {
           // even: return the average of the two middle values
           const mid = num / 2 - 1;
-          const right = partitionSelect(flat, mid + 1, order);
+          const right = selectInPlace(flat, mid + 1, order);
 
           // array now partitioned at mid + 1, take max of left part
           let left = flat[mid];
@@ -186,7 +189,7 @@ export const createMedian = /* #__PURE__ */ factory(
           return middle2(left, right);
         } else {
           // odd: return the middle value
-          const m = partitionSelect(flat, (num - 1) / 2, order);
+          const m = selectInPlace(flat, (num - 1) / 2, order);
 
           return middle(m);
         }

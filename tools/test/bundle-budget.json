@@ -20,7 +20,7 @@
     "functions/dist/subpath-evaluate.js": 1671168,
     "functions/package.json": 3840,
     "functions/dist/wasm/mathts-as.wasm": 70656,
-    "expression/dist/index.js": 393216,
+    "expression/dist/index.js": 401408,
     "expression/package.json": 2304,
     "parser/dist/index.js": 768,
     "parser/package.json": 2560,
@@ -198,7 +198,7 @@
       "label": "expression evaluate",
       "import": "import { evaluate } from '@danielsimonjr/mathts-expression';",
       "platform": "node",
-      "maxBytes": 303104
+      "maxBytes": 311296
     },
     {
       "label": "compat create(all)",

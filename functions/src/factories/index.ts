@@ -1263,6 +1263,8 @@ import {
   createCompatUnitClass,
   createUnitClass,
   notSquareError,
+  radixLiteralDecimalText,
+  readRadixLiteral,
 } from '@danielsimonjr/mathts-core/internal';
 import { createFibonacciHeapClass } from '../type/matrix/FibonacciHeap.js';
 import { createImmutableDenseMatrixClass } from '../type/matrix/ImmutableDenseMatrix.js';
@@ -2128,9 +2130,25 @@ interface NumberFunction {
   (x: unknown, valuelessUnit?: string): unknown;
 }
 
-/** Read the text of a number: `'NaN'` gives NaN, and a text that is not a number throws. */
+/**
+ * Read the text of a number: `'NaN'` gives NaN, and a text that is not a number throws. A binary,
+ * octal or hexadecimal text reads as the same literal does in an expression: a fraction part
+ * (`'0b1.1'` is 1.5) and a word-size suffix (`'0xffi8'` is -1, two's complement) are read, and a
+ * malformed one (`'0x1p3'`, `'0xffn'`, `'0x1ffi8'`) throws.
+ */
 function numberOfText(x: string): number {
   if (x === 'NaN') return NaN;
+  const radix = readRadixLiteral(x);
+  if (radix !== undefined) {
+    if (!radix.ok) {
+      throw new SyntaxError(
+        radix.reason === 'range'
+          ? `String "${x}" is out of range`
+          : `String "${x}" is not a valid number`
+      );
+    }
+    return Number(radixLiteralDecimalText(radix.literal));
+  }
   const n = Number(x);
   if (Number.isNaN(n)) throw new SyntaxError(`String "${x}" is not a valid number`);
   return n;
