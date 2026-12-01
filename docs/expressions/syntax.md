@@ -65,6 +65,17 @@ binds tighter than unary minus: `-2^2` evaluates as `-(2^2) = -4` (not `(-2)^2`)
 
 ## Numbers
 
+Binary, octal and hexadecimal literals start with `0b`, `0o` and `0x`. A radix point gives a
+fraction part (`0b1.1`, `0o1.4` and `0x1.8` are all 1.5), and an `i` suffix gives a word size
+in bits, read as two's complement (`0xffi8` is -1, `0x7fi8` is 127, `0xffffffffi32` is -1).
+The value follows `config.number` exactly: a BigNumber or a Fraction (`0b1.1` is 3/2) of the
+same value, and under `'bigint'` an integer literal is a bigint (`0xffi8` is `-1n`; a literal
+with a radix point gives the fallback type, as `1.5` does). A malformed literal is a
+`ParseError` at its position, never NaN: `0x1p3` (no binary exponent), `0xffn` (no bigint
+suffix), `0x1.8i8` (a word size needs an integer), `0x1ffi8` (out of range for 8 bits).
+`number`, `fraction` and `bignumber` read the same text (`number("0b11111111i8")` is -1), and
+`format(-1, { notation: 'hex', wordSize: 8 })` prints `0xffi8`, which reads back as -1.
+
 ## Strings
 
 ## Booleans and null
@@ -95,6 +106,10 @@ without a namespace prefix:
 ### Function definitions
 
 User-defined functions use `f(x) = expr` syntax:
+
+A parameter may hold a function and be called; it shadows a scope or math function of the
+same name (`twice(func, x) = func(func(x))`, then `twice(square, 2)` is 16). See
+[security](security.md#function-valued-parameters) for what such a call refuses.
 
 ## Constants
 

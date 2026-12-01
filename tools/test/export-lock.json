@@ -1197,6 +1197,18 @@
       "ROUND_DECIMALS_NOT_INTEGER": {
         "kind": "string"
       },
+      "RadixLiteral": {
+        "kind": "type"
+      },
+      "RadixLiteralFailure": {
+        "kind": "type"
+      },
+      "RadixLiteralOptions": {
+        "kind": "type"
+      },
+      "RadixLiteralResult": {
+        "kind": "type"
+      },
       "Range": {
         "kind": "type"
       },
@@ -1557,6 +1569,9 @@
       "isPowZeroAtInfinity": {
         "kind": "function"
       },
+      "isRadixLiteralText": {
+        "kind": "function"
+      },
       "isRange": {
         "kind": "function"
       },
@@ -1644,7 +1659,13 @@
       "processSizesWildcard": {
         "kind": "function"
       },
+      "radixLiteralDecimalText": {
+        "kind": "function"
+      },
       "readJsonTypeTag": {
+        "kind": "function"
+      },
+      "readRadixLiteral": {
         "kind": "function"
       },
       "reduce": {

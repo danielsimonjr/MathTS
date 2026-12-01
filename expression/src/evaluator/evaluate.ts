@@ -12,6 +12,7 @@ import { MAX_COMPILE_DEPTH } from '../limits.js';
 import { sanitizeEvaluateResult, trustedMathFunctions } from '../utils/safe-result.js';
 import { createParse } from '../parse.js';
 import { getDefaultMathScope } from '../default-math-scope.js';
+import { MUTATING_LIST_METHODS } from '../utils/customs.js';
 import type { CompiledExpression, Scope } from '../compiler/compile.js';
 import type { MathNode } from '../node/Node.js';
 
@@ -99,6 +100,7 @@ const FORBIDDEN_FUNCTIONS: ReadonlySet<string> = new Set([
  *   - AssignmentNode  → reject (mutating scope from an untrusted expression)
  *   - FunctionAssignmentNode → reject (`f(x) = …` lets payloads define captures)
  *   - FunctionNode whose name is in {@link FORBIDDEN_FUNCTIONS} → reject
+ *   - method call of an Array mutator ({@link MUTATING_LIST_METHODS}: `a.push(x)`) → reject
  *
  * Caller can opt out with `{ unsafe: true }`.
  */
@@ -136,6 +138,14 @@ function validateAst(node: unknown, depth = 0): void {
       throw new Error(
         `Security: call to forbidden function "${fnName}" is disabled. ` +
           'Pass `{ unsafe: true }` to opt out.'
+      );
+    }
+    // `a.push(x)` writes into the caller's Array, as `a[1] = x` does: refused with assignment.
+    const isMethodCall = fn !== undefined && fn !== null && fn.isSymbolNode !== true;
+    if (isMethodCall && fnName && MUTATING_LIST_METHODS.has(fnName)) {
+      throw new Error(
+        `Security: the method "${fnName}" changes its receiver, like an assignment, and is ` +
+          'disabled. Pass `{ unsafe: true }` to opt out.'
       );
     }
   }
