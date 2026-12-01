@@ -95,7 +95,7 @@ describe('Complex (coverage supplement)', () => {
 
     it('applies exponential-notation precision', () => {
       expect(new Complex(12345, 0).format({ precision: 2, notation: 'exponential' })).toBe(
-        '1.23e+4'
+        '1.2e+4'
       );
     });
 

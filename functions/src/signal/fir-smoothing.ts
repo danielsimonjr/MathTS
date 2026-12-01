@@ -383,12 +383,61 @@ function firlsArray(
  * `'differentiator'`, or `'hilbert'` (antisymmetric). Coefficients match
  * `scipy.signal.remez` to machine precision.
  */
-export function remez(
+export const remez = /* @__PURE__ */ mathTyped('remez', {
+  'number, any, any': remezValue,
+  'number, any, any, any': remezValue,
+  'number, any, any, any, string': remezValue,
+}) as {
+  (
+    numtaps: number,
+    bands: readonly number[],
+    desired: readonly number[],
+    weight?: readonly number[],
+    type?: RemezType
+  ): number[];
+  (
+    numtaps: number,
+    bands: VectorMatrix,
+    desired: FilterVector,
+    weight?: FilterVector,
+    type?: RemezType
+  ): OutputMatrix;
+  (
+    numtaps: number,
+    bands: FilterVector,
+    desired: VectorMatrix,
+    weight?: FilterVector,
+    type?: RemezType
+  ): OutputMatrix;
+  (
+    numtaps: number,
+    bands: FilterVector,
+    desired: FilterVector,
+    weight: VectorMatrix,
+    type?: RemezType
+  ): OutputMatrix;
+};
+
+type FilterVector = readonly number[] | VectorMatrix;
+
+function remezValue(
   numtaps: number,
-  bands: readonly number[],
-  desired: readonly number[],
-  weight?: readonly number[],
+  bands: FilterVector,
+  desired: FilterVector,
+  weight?: FilterVector,
   type: RemezType = 'bandpass'
-): number[] {
-  return remezExchange(numtaps, bands, desired, weight, type);
+): number[] | OutputMatrix {
+  const entries = (v: FilterVector) =>
+    matrixVector(v) ? numberVector('remez', vectorMatrixEntries('remez', v)) : v;
+  const taps = remezExchange(
+    numtaps,
+    entries(bands),
+    entries(desired),
+    weight === undefined ? undefined : entries(weight),
+    type
+  );
+  for (const input of [bands, desired, weight]) {
+    if (matrixVector(input)) return vectorResult(input, taps);
+  }
+  return taps;
 }
