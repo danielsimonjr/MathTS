@@ -41,8 +41,8 @@
     {
       "key": "Complex.prototype.valueOf()",
       "cls": "value-differs",
-      "verdict": "needs-review",
-      "note": "native valueOf() is |z| (so z1 < z2 compares magnitudes); mathjs returns the string form",
+      "verdict": "by-design",
+      "note": "Native numeric coercion returns the magnitude, as documented in docs/datatypes/complex_numbers.md and tested in core/tests/types/complex.test.ts.",
       "sample": {
         "mathjs": "{\"k\":\"string\",\"v\":\"0.5 + 0.25i\"}",
         "native": "{\"k\":\"number\",\"v\":0.5590169944}"
