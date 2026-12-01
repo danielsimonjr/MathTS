@@ -92,6 +92,16 @@ export const CALLS: Record<string, unknown[][]> = {
   round: [[1.5]],
   fix: [[1.7]],
   hypot: [[3, 4]],
+  differences: [[[1, 4, 9, 16], 2]],
+  trapz: [
+    [[1, 2, 3, 4]],
+    [
+      [1, 2, 3],
+      [0, 1, 3],
+    ],
+  ],
+  finiteDifferenceCoefficients: [[2, [-1, 0, 1]]],
+  frobeniusNumber: [[[3, 5]]],
   gcd: [[12, 18]],
   lcm: [[4, 6]],
   factorial: [[5]],
