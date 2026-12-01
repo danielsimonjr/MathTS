@@ -5,6 +5,9 @@
  * `firwinBandpass`, `firls`, and `remez` (the last is now the exact
  * Parks-McClellan / Remez exchange — see `./remez-exchange.ts`).
  */
+import { mathTyped } from '@danielsimonjr/mathts-core';
+import { matrixVector, vectorResult, type OutputMatrix } from '../typed/vector-transform.js';
+import { vectorMatrixEntries, type VectorMatrix } from '../typed/number-matrix.js';
 import { NumericError } from '@danielsimonjr/mathts-core/internal';
 import { sinc } from '../signal-filter-extra.js';
 import { convDirect } from './conv.js';
@@ -330,7 +333,28 @@ function solveWeightedBasis(
  * linear-phase filter against a dense trapezoid-quadrature sampling of the
  * specified bands, then maps the fitted basis coefficients back to taps.
  */
-export function firls(
+export const firls = /* @__PURE__ */ mathTyped('firls', {
+  'number, any, any': firlsValue,
+}) as typeof firlsArray &
+  ((n: number, bands: VectorMatrix, desired: readonly number[] | VectorMatrix) => OutputMatrix) &
+  ((n: number, bands: readonly number[], desired: VectorMatrix) => OutputMatrix) &
+  typeof firlsValue;
+
+function firlsValue(
+  n: number,
+  bands: readonly number[] | VectorMatrix,
+  desired: readonly number[] | VectorMatrix
+) {
+  const edges = matrixVector(bands) ? (vectorMatrixEntries('firls', bands) as number[]) : bands;
+  const response = matrixVector(desired)
+    ? (vectorMatrixEntries('firls', desired) as number[])
+    : desired;
+  const taps = firlsArray(n, edges, response);
+  if (matrixVector(bands)) return vectorResult(bands, taps);
+  return matrixVector(desired) ? vectorResult(desired, taps) : taps;
+}
+
+function firlsArray(
   numtaps: number,
   bands: readonly number[],
   desired: readonly number[]

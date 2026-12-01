@@ -21,6 +21,8 @@ export { typedStatistics } from './statistics.js';
 
 // Signal processing functions (parallel-first)
 export * from './signal.js';
+export { firls } from '../signal/fir-smoothing.js';
+export { zpk2sos, sosfilt } from '../signal/iir-design.js';
 export { cwt, idwt, wavedec, waverec } from '../signal/wavelets.js';
 export {
   findPeaks,
