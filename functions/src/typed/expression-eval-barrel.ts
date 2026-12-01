@@ -90,6 +90,8 @@ export { typedAlgebra } from './algebra.js';
 // Numerical integration functions (plain exports - callback arguments)
 export * from './integration.js';
 
+export { monteCarloIntegrate } from '../numeric/monte-carlo.js';
+
 // Interpolation functions (plain exports - return functions)
 export * from './interpolation.js';
 
@@ -106,7 +108,7 @@ export * from './combinatorics.js';
 
 // Graph theory functions (pure exports)
 export * from './graph.js';
-export { maxFlow, minCut, hungarian } from '../graph/optimization.js';
+export { astar, maxFlow, minCut, hungarian } from '../graph/optimization.js';
 export { bellmanFord } from '../graph/traversal-centrality.js';
 export { isIsomorphic } from '../graph/community-coloring.js';
 export { tril, triu } from '../matrix/triangular-part.js';
