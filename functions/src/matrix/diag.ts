@@ -1,3 +1,4 @@
+import { BigNumber as NativeBigNumber, isBigNumber } from '@danielsimonjr/mathts-core';
 import { isMatrix } from '../utils/is.js';
 import { arraySize } from '../utils/array.js';
 import { isInteger } from '../utils/number.js';
@@ -21,7 +22,12 @@ interface MatrixConstructor {
 }
 
 interface DenseMatrixConstructor {
-  diagonal(size: number[], values: unknown[] | MatrixType, k?: number): MatrixType;
+  diagonal(
+    size: number[],
+    values: unknown[] | MatrixType,
+    k?: number,
+    defaultValue?: unknown
+  ): MatrixType;
 }
 
 interface SparseMatrixConstructor {
@@ -190,12 +196,15 @@ export const createDiag = /* #__PURE__ */ factory(
         throw new TypeError(`Unknown matrix type ${format}"`);
       }
 
-      // a dense result holds every entry
-      if (format !== 'sparse') assertAllocSize('diag', ms);
-
-      // create diagonal matrix
-      const m =
-        format === 'sparse' ? SparseMatrix.diagonal(ms, x, k) : DenseMatrix.diagonal(ms, x, k);
+      if (format === 'sparse') return SparseMatrix.diagonal(ms, x, k);
+      assertAllocSize('diag', ms);
+      const entries = Array.isArray(x) ? x : x.valueOf();
+      // A homogeneous decimal vector keeps its scalar type in the newly introduced cells.
+      const fill =
+        entries.length > 0 && isBigNumber(entries[0]) && entries.every(isBigNumber)
+          ? new NativeBigNumber(0)
+          : 0;
+      const m = DenseMatrix.diagonal(ms, x, k, fill);
       // check we need to return a matrix
       return format !== null ? m : (m.valueOf() as unknown[][]);
     }
