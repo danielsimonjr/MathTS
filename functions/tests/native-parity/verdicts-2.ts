@@ -273,8 +273,8 @@ export const EXAMPLE_PATTERNS: ReadonlyArray<VerdictPattern> = [
 
 export const CLASS_VERDICTS: Readonly<Record<string, Verdict>> = {
   'Complex.prototype.valueOf()': v(
-    'needs-review',
-    'native valueOf() is |z| (so z1 < z2 compares magnitudes); mathjs returns the string form'
+    'by-design',
+    'Native numeric coercion returns the magnitude, as documented in docs/datatypes/complex_numbers.md and tested in core/tests/types/complex.test.ts.'
   ),
   'BigNumber.prototype.valueOf()': v(
     'by-design',
@@ -306,11 +306,6 @@ export const CLASS_VERDICTS: Readonly<Record<string, Verdict>> = {
 };
 
 export const CLASS_PATTERNS: ReadonlyArray<VerdictPattern> = [
-  [
-    /^Complex\.static\./,
-    v('gap', 'Complex constants ZERO ONE I PI E EPSILON INFINITY NAN (pass 1 work package 9)'),
-  ],
-
   [
     /^BigNumber\.prototype\.(divToInt|dividedToIntegerBy)\(/,
     v('equivalent-route', 'fix(divide(a, b)); no single member'),
