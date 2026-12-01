@@ -41,17 +41,17 @@ describe('#1145 signal functions reject a Matrix by name', () => {
 });
 
 describe('#1145 fftshift and ifftshift accept a Matrix', () => {
-  it('fftshift(matrix) rolls by floor(n/2) and returns a plain array', () => {
-    expect(F.fftshift(matrix([1, 2, 3, 4]))).toEqual([3, 4, 1, 2]);
-    expect(F.fftshift(matrix([1, 2, 3, 4, 5]))).toEqual([4, 5, 1, 2, 3]);
+  it('fftshift(matrix) rolls by floor(n/2) and preserves the matrix', () => {
+    expect(F.fftshift(matrix([1, 2, 3, 4]))).toEqual(matrix([3, 4, 1, 2]));
+    expect(F.fftshift(matrix([1, 2, 3, 4, 5]))).toEqual(matrix([4, 5, 1, 2, 3]));
   });
-  it('ifftshift(matrix) rolls by ceil(n/2) and returns a plain array', () => {
-    expect(F.ifftshift(matrix([1, 2, 3, 4]))).toEqual([3, 4, 1, 2]);
-    expect(F.ifftshift(matrix([1, 2, 3, 4, 5]))).toEqual([3, 4, 5, 1, 2]);
+  it('ifftshift(matrix) rolls by ceil(n/2) and preserves the matrix', () => {
+    expect(F.ifftshift(matrix([1, 2, 3, 4]))).toEqual(matrix([3, 4, 1, 2]));
+    expect(F.ifftshift(matrix([1, 2, 3, 4, 5]))).toEqual(matrix([3, 4, 5, 1, 2]));
   });
   it('the Matrix result equals the array result', () => {
-    expect(F.fftshift(matrix([1, 2, 3, 4, 5]))).toEqual(F.fftshift([1, 2, 3, 4, 5]));
-    expect(F.ifftshift(matrix([1, 2, 3, 4, 5]))).toEqual(F.ifftshift([1, 2, 3, 4, 5]));
+    expect(F.fftshift(matrix([1, 2, 3, 4, 5]))).toEqual(matrix(F.fftshift([1, 2, 3, 4, 5])));
+    expect(F.ifftshift(matrix([1, 2, 3, 4, 5]))).toEqual(matrix(F.ifftshift([1, 2, 3, 4, 5])));
   });
   it('a typed array is accepted', () => {
     expect(F.fftshift(new Float64Array([1, 2, 3, 4, 5]) as never)).toEqual([4, 5, 1, 2, 3]);
@@ -111,8 +111,8 @@ describe('#1145 fftshift and ifftshift of a 2-D input shift every axis (numpy 2.
   it.each(rows)('%s array and Matrix', (_name, x, shifted, unshifted) => {
     expect(F.fftshift(x as never)).toEqual(shifted);
     expect(F.ifftshift(x as never)).toEqual(unshifted);
-    expect(F.fftshift(F.matrix(x) as never)).toEqual(shifted);
-    expect(F.ifftshift(F.matrix(x) as never)).toEqual(unshifted);
+    expect(F.fftshift(F.matrix(x) as never)).toEqual(F.matrix(shifted));
+    expect(F.ifftshift(F.matrix(x) as never)).toEqual(F.matrix(unshifted));
     expect(F.ifftshift(F.fftshift(x as never) as never)).toEqual(x);
   });
 });
