@@ -33,6 +33,7 @@ import {
 } from '../wasm/poly/wasm-bridge.js';
 import { solveAugmentedNormalEquations } from './normal-equations-solve.js';
 import { vectorCoordinates, type ScientificVector } from './number-matrix.js';
+import { binaryVectorTransform } from './vector-transform.js';
 import { toSamples } from '../utils/samples.js';
 
 // =============================================================================
@@ -564,79 +565,83 @@ function pchipEndSlope(
  * @example
  * polyFit([0, 1, 2, 3], [0, 1, 4, 9], 2) // => ~[0, 0, 1] (x^2)
  */
-export function polyFit(xs: number[], ys: number[], degree: number): number[] {
-  if (xs.length !== ys.length || xs.length < degree + 1) {
-    throw new Error('polyFit requires more data points than polynomial degree');
-  }
-  const xsF = toSamples('polyFit', xs, 'xs');
-  const ysF = toSamples('polyFit', ys, 'ys');
-
-  if (xs.length >= WASM_POLY_FIT_THRESHOLD) {
-    try {
-      const result = polyFitDispatch(xsF, ysF, degree);
-      return Array.from(result);
-    } catch {
-      // fall through to JS path
+export const polyFit = /* @__PURE__ */ binaryVectorTransform(
+  'polyFit',
+  function (xs: number[], ys: number[], degree: number): number[] {
+    if (xs.length !== ys.length || xs.length < degree + 1) {
+      throw new Error('polyFit requires more data points than polynomial degree');
     }
-  }
+    const xsF = toSamples('polyFit', xs, 'xs');
+    const ysF = toSamples('polyFit', ys, 'ys');
 
-  // --- JS path (normal equations + Gaussian elimination) ---
-  const n = xs.length;
-  const m = degree + 1;
-
-  const VtV: number[][] = Array.from({ length: m }, () => new Array(m).fill(0));
-  const Vty: number[] = new Array(m).fill(0);
-
-  for (let i = 0; i < n; i++) {
-    const powers: number[] = new Array(2 * m);
-    powers[0] = 1;
-    for (let p = 1; p < 2 * m; p++) {
-      powers[p] = powers[p - 1] * xs[i];
-    }
-    for (let j = 0; j < m; j++) {
-      for (let k = 0; k < m; k++) {
-        VtV[j][k] += powers[j + k];
-      }
-      Vty[j] += powers[j] * ys[i];
-    }
-  }
-
-  const A = VtV.map((row, i) => [...row, Vty[i]]);
-
-  for (let col = 0; col < m; col++) {
-    let maxRow = col;
-    let maxVal = Math.abs(A[col][col]);
-    for (let row = col + 1; row < m; row++) {
-      if (Math.abs(A[row][col]) > maxVal) {
-        maxVal = Math.abs(A[row][col]);
-        maxRow = row;
+    if (xs.length >= WASM_POLY_FIT_THRESHOLD) {
+      try {
+        const result = polyFitDispatch(xsF, ysF, degree);
+        return Array.from(result);
+      } catch {
+        // fall through to JS path
       }
     }
-    if (maxRow !== col) {
-      [A[col], A[maxRow]] = [A[maxRow], A[col]];
-    }
-    if (Math.abs(A[col][col]) < 1e-14) {
-      throw new Error('polyFit: rank-deficient system (all xs equal or collinear)');
-    }
-    for (let row = col + 1; row < m; row++) {
-      const factor = A[row][col] / A[col][col];
-      for (let j = col; j <= m; j++) {
-        A[row][j] -= factor * A[col][j];
+
+    // --- JS path (normal equations + Gaussian elimination) ---
+    const n = xs.length;
+    const m = degree + 1;
+
+    const VtV: number[][] = Array.from({ length: m }, () => new Array(m).fill(0));
+    const Vty: number[] = new Array(m).fill(0);
+
+    for (let i = 0; i < n; i++) {
+      const powers: number[] = new Array(2 * m);
+      powers[0] = 1;
+      for (let p = 1; p < 2 * m; p++) {
+        powers[p] = powers[p - 1] * xs[i];
+      }
+      for (let j = 0; j < m; j++) {
+        for (let k = 0; k < m; k++) {
+          VtV[j][k] += powers[j + k];
+        }
+        Vty[j] += powers[j] * ys[i];
       }
     }
-  }
 
-  const coeffs = new Array(m);
-  for (let i = m - 1; i >= 0; i--) {
-    coeffs[i] = A[i][m];
-    for (let j = i + 1; j < m; j++) {
-      coeffs[i] -= A[i][j] * coeffs[j];
+    const A = VtV.map((row, i) => [...row, Vty[i]]);
+
+    for (let col = 0; col < m; col++) {
+      let maxRow = col;
+      let maxVal = Math.abs(A[col][col]);
+      for (let row = col + 1; row < m; row++) {
+        if (Math.abs(A[row][col]) > maxVal) {
+          maxVal = Math.abs(A[row][col]);
+          maxRow = row;
+        }
+      }
+      if (maxRow !== col) {
+        [A[col], A[maxRow]] = [A[maxRow], A[col]];
+      }
+      if (Math.abs(A[col][col]) < 1e-14) {
+        throw new Error('polyFit: rank-deficient system (all xs equal or collinear)');
+      }
+      for (let row = col + 1; row < m; row++) {
+        const factor = A[row][col] / A[col][col];
+        for (let j = col; j <= m; j++) {
+          A[row][j] -= factor * A[col][j];
+        }
+      }
     }
-    coeffs[i] /= A[i][i];
-  }
 
-  return coeffs;
-}
+    const coeffs = new Array(m);
+    for (let i = m - 1; i >= 0; i--) {
+      coeffs[i] = A[i][m];
+      for (let j = i + 1; j < m; j++) {
+        coeffs[i] -= A[i][j] * coeffs[j];
+      }
+      coeffs[i] /= A[i][i];
+    }
+
+    return coeffs;
+  },
+  'number'
+);
 
 type OrthogonalSeriesFitDeps = {
   name: 'chebyshevFit' | 'legendreFit';
@@ -707,13 +712,17 @@ function fitOrthogonalSeries(
  * // T_0 = 1, T_1 = x, T_2 = 2x²-1 → recovery coefficients [0, 0, 1] for T_2 alone
  * chebyshevFit(xs, ys, 2) // ys = T_2(xs): => ~[0, 0, 1]
  */
-export function chebyshevFit(xs: number[], ys: number[], degree: number): number[] {
-  return fitOrthogonalSeries(xs, ys, degree, {
-    name: 'chebyshevFit',
-    basisRow: chebBasisRow,
-    dispatch: chebFitDispatch,
-  });
-}
+export const chebyshevFit = /* @__PURE__ */ binaryVectorTransform(
+  'chebyshevFit',
+  function (xs: number[], ys: number[], degree: number): number[] {
+    return fitOrthogonalSeries(xs, ys, degree, {
+      name: 'chebyshevFit',
+      basisRow: chebBasisRow,
+      dispatch: chebFitDispatch,
+    });
+  },
+  'number'
+);
 
 // =============================================================================
 // legendreFit — Legendre-basis least-squares fit (Slice 5.4)
@@ -737,10 +746,14 @@ export function chebyshevFit(xs: number[], ys: number[], degree: number): number
  * // P_2(x) = (3x² - 1)/2: recovery coefficients [0, 0, 1] for P_2 alone
  * legendreFit(xs, ys, 2) // ys = P_2(xs): => ~[0, 0, 1]
  */
-export function legendreFit(xs: number[], ys: number[], degree: number): number[] {
-  return fitOrthogonalSeries(xs, ys, degree, {
-    name: 'legendreFit',
-    basisRow: legendreBasisRow,
-    dispatch: legendreFitDispatch,
-  });
-}
+export const legendreFit = /* @__PURE__ */ binaryVectorTransform(
+  'legendreFit',
+  function (xs: number[], ys: number[], degree: number): number[] {
+    return fitOrthogonalSeries(xs, ys, degree, {
+      name: 'legendreFit',
+      basisRow: legendreBasisRow,
+      dispatch: legendreFitDispatch,
+    });
+  },
+  'number'
+);

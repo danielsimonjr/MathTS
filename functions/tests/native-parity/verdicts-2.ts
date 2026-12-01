@@ -43,14 +43,6 @@ const BIGINT_QUOTIENT = v(
   'native-better',
   'number: "bigint": the quotient of two bigint literals is the exact Fraction natively (#1872: 2/3, 7/2, 1/4), the truncated bigint in mathjs (0n, 3n, 0n); every value computed from it (a * 3, 4/2 + 3 as a Fraction, sqrt(1/2), gamma(1/2) = sqrt(pi), lgamma(1/2)) follows'
 );
-const BIGINT_PROMOTE = v(
-  'needs-review',
-  'number: "bigint": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback "number")'
-);
-const UNIT_TRIG = v(
-  'gap',
-  'sin/cos/tan/sec/csc/cot of an angle Unit whose value is a BigNumber (number: "BigNumber") or bigint throw "Unexpected type of angle unit value" (functions/src/typed/trigonometry.ts angle-unit path)'
-);
 const SIZE_ARG = v(
   'gap',
   'size / dimension arguments given as BigNumber, Fraction or bigint (what a literal is under the config) are refused: reshape([...], [2, 3]) "Invalid size for dimension", random([2, 3]) under bigint'
@@ -76,6 +68,10 @@ const STRING_ADD = v(
   'add and multiply refuse string operands (their variadic fast paths check the type first); subtract, divide, pow and the others convert strings like mathjs'
 );
 export const EXAMPLE_VERDICTS: Readonly<Record<string, Verdict>> = {
+  'eval|bigint|atan2#1: angle = 60 deg in rad': v(
+    'gap',
+    'The radian magnitude contains pi; its finite Fraction is only an approximation.'
+  ),
   'eval|default|add#4: "2.3" + "4"': STRING_ADD,
   'eval|default|eigs#1: eigs([[1, 2, 3], [4, 5, 6], [7, 8, 9]], { precision: 1e-6, eigenvectors: false })':
     v(
@@ -129,9 +125,29 @@ export const EXAMPLE_PATTERNS: ReadonlyArray<VerdictPattern> = [
       'under matrix: "Array" the containers agree (the default-config kind difference disappears)'
     ),
   ],
-  [/^eval\|(BigNumber|bigint)\|(sin|cos|tan|atan2)#/, UNIT_TRIG],
+  [
+    /^eval\|bigint\|(sin|cos|tan|atan2)#/,
+    v(
+      'by-design',
+      'Trigonometry of an exact real input uses the decimal kernel and returns a BigNumber.'
+    ),
+    /->kind-differs$/,
+  ],
   [/^eval\|[^|]+\|(reshape|random|randomInt)#/, SIZE_ARG],
-  [/^eval\|[^|]+\|(pow#[34]|schur|lyap|sylvester)/, NONNUMBER_MATRIX],
+  [
+    /^eval\|Fraction\|(lyap#[03]|sylvester#[02]):/,
+    v('native-better', 'Solve the matrix equation in exact rational arithmetic (#1875).'),
+    /->mathjs-throws-native-returns$/,
+  ],
+  [
+    /^eval\|bigint\|(lyap#[03]|sylvester#[02]):/,
+    v(
+      'by-design',
+      'An integer-coefficient Sylvester or Lyapunov equation has a rational solution (#1875).'
+    ),
+    /->kind-differs$/,
+  ],
+  [/^eval\|[^|]+\|(pow#[34]|schur)/, NONNUMBER_MATRIX],
   [
     /^eval\|bigint\|setMultiplicity#/,
     v(
@@ -190,7 +206,49 @@ export const EXAMPLE_PATTERNS: ReadonlyArray<VerdictPattern> = [
     BIGINT_MIX,
     /->native-/,
   ],
-  [/^eval\|bigint\|/, BIGINT_PROMOTE, /->(kind|value)-differs$/],
+  [
+    /^eval\|bigint\|(combinations#0|combinationsWithRep#0|gcd#0|gcd#1|gcd#2|lcm#0|lcm#1|lcm#2|multinomial#0|multinomial#1|permutations#0|permutations#1|rightLogShift#0|rightLogShift#2|xgcd#1):/,
+    v('by-design', 'Integer arithmetic and combinatorial selections preserve bigint. (#1875)'),
+    /^ok->kind-differs$/,
+  ],
+  [
+    /^eval\|bigint\|(bellNumbers#0|bellNumbers#1|composition#0):/,
+    v('gap', 'Bell numbers and compositions should count with bigint. (#1875)'),
+    /^ok->kind-differs$/,
+  ],
+  [
+    /^eval\|bigint\|(E#2|LN10#1|LN2#1|acot#2|acoth#0|acsc#0|arg#1|asec#2|cbrt#0|cbrt#2|cot#0|cot#1|coth#0|coth#1|csc#0|csc#1|csch#0|csch#1|e#2|expm1#0|expm1#2|hypot#0|hypot#2|log#4|log#5|log#6|log#7|log10#1|log10#3|log10#4|log1p#3|log1p#4|log2#1|log2#2|nthRoot#1|nthRoot#2|round#4|round#5|sec#0|sec#1|sech#0|sech#1):/,
+    v('by-design', 'Real approximations on promoted bigint inputs use BigNumber. (#1875)'),
+    /^ok->kind-differs$/,
+  ],
+  [
+    /^eval\|bigint\|(ctranspose#1|ctranspose#2|divide#2|divide#5|equal#3|intersect#0|larger#3|largerEq#3|pinv#2|smaller#3|smallerEq#3|subtract#0|subtract#1|subtract#4|transpose#1|unequal#3):/,
+    v('by-design', 'Exact rational arithmetic and collection elements preserve Fraction. (#1875)'),
+    /^ok->kind-differs$/,
+  ],
+  [
+    /^eval\|bigint\|(add#3|cbrt#6|multiply#4|range#5|splitUnit#0|to#0|to#2|toBest#0|toBest#1|toBest#3|toBest#4|unit#1):/,
+    v('by-design', 'Unit arithmetic preserves exact rational magnitudes. (#1875)'),
+    /^ok->kind-differs$/,
+  ],
+  [
+    /^eval\|bigint\|(clone#2):/,
+    v('gap', 'Degree conversion requires an approximate irrational scale. (#1875)'),
+    /^ok->kind-differs$/,
+  ],
+  [
+    /^eval\|bigint\|(identity#0|identity#1|ones#0|ones#1|squeeze#0|squeeze#2|zeros#0|zeros#1):/,
+    v('gap', 'Collection initializers should construct bigint zero and one elements. (#1875)'),
+    /^ok->kind-differs$/,
+  ],
+  [
+    /^eval\|bigint\|(mad#0|mad#1|median#0|median#1|quantileSeq#2):/,
+    v(
+      'gap',
+      'Order statistics should preserve bigint selections and exact rational interpolation. (#1875)'
+    ),
+    /^ok->kind-differs$/,
+  ],
   [
     /^eval\|BigNumber\|diag#/,
     v(
@@ -264,17 +322,7 @@ export const CLASS_PATTERNS: ReadonlyArray<VerdictPattern> = [
     /^Complex\.static\./,
     v('gap', 'Complex constants ZERO ONE I PI E EPSILON INFINITY NAN (pass 1 work package 9)'),
   ],
-  [
-    /^BigNumber\.prototype\.(clamp|clampedTo)\(/,
-    v('gap', 'clamp of BigNumbers: the function clamp takes numbers only'),
-  ],
-  [
-    /^BigNumber\.prototype\.(dp|decimalPlaces|sd|precision)\(/,
-    v(
-      'gap',
-      'number of decimal places / significant digits of a BigNumber: no native member or function'
-    ),
-  ],
+
   [
     /^BigNumber\.prototype\.(divToInt|dividedToIntegerBy)\(/,
     v('equivalent-route', 'fix(divide(a, b)); no single member'),
@@ -374,7 +422,6 @@ export const CONFIG_PATTERNS: ReadonlyArray<VerdictPattern> = [
       'ceil of [2.567 m, 3.123 m] to whole centimetres is [257 cm, 313 cm] (ceil(312.3) = 313). Native rounds the exact value of a unit in the target unit, so the comparison tolerance does not enter (#1877); mathjs under relTol 1e-3 takes 312.3 as "nearly equal" to 312 and gives 312 cm, a ceiling below the value'
     ),
   ],
-  [/\|(sin|cos|tan|sec|csc|cot)\(Unit\)$/, UNIT_TRIG, /->native-missing$/],
   [/\|(compare\(Unit,Unit\)|unaryPlus\((boolean|string)\))$/, CONFIG_TYPE],
   [/^Fraction\|(parse|resolve|simplify|simplifyCore|derivative)\(/, FRACTION_PRINT],
   [
@@ -403,5 +450,8 @@ export const CONFIG_PATTERNS: ReadonlyArray<VerdictPattern> = [
     /^probe\|bigint\|(gcd|combinations)\(/,
     v('other-package', 'bigint results of number theory (pass-2 package "exact result types")'),
   ],
-  [/^probe\|bigint\|zeros\(/, BIGINT_PROMOTE],
+  [
+    /^probe\|bigint\|zeros\(2\)$/,
+    v('gap', 'Collection initializers should construct bigint zero elements (#1875).'),
+  ],
 ];
