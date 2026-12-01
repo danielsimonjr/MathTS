@@ -27,6 +27,7 @@ import {
   complexSqrtParts,
   logAbs,
 } from './complex-kernels.js';
+import { format as formatNumber, normalizeFormatOptions, type FormatOptions } from '../number.js';
 import type { Scalar, IComplex } from './interfaces.js';
 import { COMPLEX_BRAND, defineTypeMarkers } from './type-marker.js';
 import { jsonTagged, type JsonTagged } from '../json-tag.js';
@@ -390,44 +391,33 @@ export class Complex implements IComplex {
   /**
    * Format with options (precision, notation, etc.)
    */
-  format(options?: { precision?: number; notation?: 'fixed' | 'exponential' | 'auto' }): string {
-    const formatNum = (n: number): string => {
-      if (!options) return String(n);
-      if (options.precision !== undefined) {
-        if (options.notation === 'exponential') {
-          return n.toExponential(options.precision);
-        }
-        if (options.notation === 'fixed') {
-          return n.toFixed(options.precision);
-        }
-        return Number(n.toPrecision(options.precision)).toString();
-      }
-      return String(n);
-    };
-
-    let re = this.re;
-    let im = this.im;
-
-    // Round small values to zero based on precision
-    if (options?.precision !== undefined) {
-      const epsilon = Math.pow(10, -options.precision);
+  format(options?: FormatOptions | number | ((value: number) => string)): string {
+    let { re, im } = this;
+    const precision =
+      typeof options === 'function' ? undefined : normalizeFormatOptions(options).precision;
+    // Negative positional precision was historically ignored for Complex.
+    if (precision !== undefined && precision < 0) return this.format();
+    const formatPart = (value: number): string =>
+      options === undefined ? String(value) : formatNumber(value, options);
+    const real = formatPart(re);
+    const imaginary = formatPart(im);
+    if (precision !== undefined) {
+      const epsilon = Math.pow(10, -precision);
       if (Math.abs(re) < epsilon * Math.abs(im)) re = 0;
       if (Math.abs(im) < epsilon * Math.abs(re)) im = 0;
     }
 
-    if (im === 0) return formatNum(re);
+    if (im === 0) return real;
     if (re === 0) {
       if (im === 1) return 'i';
       if (im === -1) return '-i';
-      return `${formatNum(im)}i`;
+      return imaginary + 'i';
     }
-
-    const sign = im < 0 ? ' - ' : ' + ';
-    const absIm = Math.abs(im);
-    if (absIm === 1) {
-      return `${formatNum(re)}${sign}i`;
-    }
-    return `${formatNum(re)}${sign}${formatNum(absIm)}i`;
+    if (im === 1) return real + ' + i';
+    if (im === -1) return real + ' - i';
+    return imaginary.startsWith('-')
+      ? real + ' - ' + imaginary.slice(1) + 'i'
+      : real + ' + ' + imaginary + 'i';
   }
 
   // ============================================================
