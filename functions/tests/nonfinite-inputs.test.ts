@@ -255,7 +255,6 @@ const PLAIN_NOT_SCALAR: Record<string, string> = {
   identityMutation: 'genetic operator; takes a genome',
   inCircle: 'takes point arrays',
   integerNthRoot: 'takes a bigint',
-  invFourier: 'takes a coefficient array',
   mutualInformation: 'takes two sample arrays',
   orient2D: 'takes point arrays',
   orient3D: 'takes point arrays',

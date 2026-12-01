@@ -50,6 +50,7 @@ function arrayForm(x) {
 }
 
 function observed(name, value) {
+  if (name === 'chirpZTransform') return { re: Array.from(value.re), im: Array.from(value.im) };
   if (name === 'glm')
     return {
       coefficients: value.coefficients,

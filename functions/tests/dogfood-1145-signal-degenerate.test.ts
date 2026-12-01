@@ -16,12 +16,18 @@ function closeTo(got: readonly number[], want: readonly number[], digits = 12): 
   for (let i = 0; i < want.length; i++) expect(got[i], `bin ${i}`).toBeCloseTo(want[i], digits);
 }
 
-describe('#1145 signal functions reject a Matrix by name', () => {
+describe('#1145 signal functions accept matrix vectors', () => {
   const m = matrix([1, 2, 3, 4]);
-  const fns: [string, (x: never) => unknown][] = [['spectrogram', F.spectrogram as never]];
-  it.each(fns)('%s throws a TypeError that names the function', (name, fn) => {
-    expect(() => fn(m)).toThrow(TypeError);
-    expect(() => fn(m)).toThrow(new RegExp(`^${name}: signal must be an array or a typed array`));
+  it('computes a spectrogram on a vector and rejects a two-dimensional table', () => {
+    expect(F.spectrogram(m)).toEqual(F.spectrogram([1, 2, 3, 4]));
+    expect(() =>
+      F.spectrogram(
+        F.matrix([
+          [1, 2],
+          [3, 4],
+        ])
+      )
+    ).toThrow(/spectrogram: expected a vector/);
   });
 
   it('dct(matrix([5])) no longer returns [null]', () => {
