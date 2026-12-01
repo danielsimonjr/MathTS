@@ -27,7 +27,7 @@
       "Chain:by-design": 80,
       "Complex:missing": 8,
       "DenseMatrix:alias": 1,
-      "Fraction:alias": 8
+      "Fraction:alias": 7
     }
   },
   "instanceNames": [
@@ -1598,13 +1598,6 @@
       "name": "gte",
       "status": "alias",
       "ref": "greaterThanOrEqual (#1860)"
-    },
-    {
-      "surface": "Fraction",
-      "side": "prototype",
-      "name": "lcm",
-      "status": "alias",
-      "ref": "lcm(a, b) of functions takes Fractions: lcm(a, c) / gcd(b, d) (#1860)"
     },
     {
       "surface": "Fraction",

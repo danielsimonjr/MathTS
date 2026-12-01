@@ -1695,7 +1695,7 @@
       "sample": {
         "args": "[1,2], [1,2]",
         "mathjs": "TypeError: Unexpected type of argument in function compareText (expected: string or Array or Matrix, actual: number, index: 0)",
-        "native": "{\"k\":\"number\",\"v\":0}"
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":0}]}"
       }
     },
     {
@@ -1705,7 +1705,7 @@
       "sample": {
         "args": "[1,2], dense([1,2])",
         "mathjs": "TypeError: Unexpected type of argument in function compareText (expected: string or Array or Matrix, actual: number, index: 0)",
-        "native": "{\"k\":\"number\",\"v\":-1}"
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":0}]}"
       }
     },
     {
@@ -1715,7 +1715,7 @@
       "sample": {
         "args": "[1,2], 2",
         "mathjs": "TypeError: Unexpected type of argument in function compareText (expected: string or Array or Matrix, actual: number, index: 0)",
-        "native": "{\"k\":\"number\",\"v\":-1}"
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":-1},{\"k\":\"number\",\"v\":0}]}"
       }
     },
     {
@@ -1725,7 +1725,7 @@
       "sample": {
         "args": "dense([1,2]), [1,2]",
         "mathjs": "TypeError: Unexpected type of argument in function compareText (expected: string or Array or Matrix, actual: number, index: 0)",
-        "native": "{\"k\":\"number\",\"v\":1}"
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":0}]}"
       }
     },
     {
@@ -1735,7 +1735,7 @@
       "sample": {
         "args": "dense([1,2]), dense([1,2])",
         "mathjs": "TypeError: Unexpected type of argument in function compareText (expected: string or Array or Matrix, actual: number, index: 0)",
-        "native": "{\"k\":\"number\",\"v\":0}"
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":0}]}"
       }
     },
     {
@@ -1745,7 +1745,7 @@
       "sample": {
         "args": "dense([1,2]), 2",
         "mathjs": "TypeError: Unexpected type of argument in function compareText (expected: string or Array or Matrix, actual: number, index: 0)",
-        "native": "{\"k\":\"number\",\"v\":1}"
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":-1},{\"k\":\"number\",\"v\":0}]}"
       }
     },
     {
@@ -1755,7 +1755,7 @@
       "sample": {
         "args": "2, [1,2]",
         "mathjs": "TypeError: Unexpected type of argument in function compareText (expected: string or Array or Matrix, actual: number, index: 0)",
-        "native": "{\"k\":\"number\",\"v\":1}"
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":0}]}"
       }
     },
     {
@@ -1765,7 +1765,7 @@
       "sample": {
         "args": "2, dense([1,2])",
         "mathjs": "TypeError: Unexpected type of argument in function compareText (expected: string or Array or Matrix, actual: number, index: 0)",
-        "native": "{\"k\":\"number\",\"v\":-1}"
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":0}]}"
       }
     },
     {
@@ -2894,7 +2894,7 @@
       "note": "random(max) is uniform on [0, max); max = -3 gives an empty interval, and mathjs draws from (-3, 0] instead. NumPy documents Generator.uniform(low, high) with high < low as officially undefined",
       "sample": {
         "args": "-3",
-        "mathjs": "{\"k\":\"number\",\"v\":-1.650305047}",
+        "mathjs": "{\"k\":\"number\",\"v\":-1.399539019}",
         "native": "RangeError: max must be non-negative"
       }
     },
@@ -2954,7 +2954,7 @@
       "note": "randomInt(max) draws from [0, max); max = -3 leaves no integer to draw, and mathjs returns a value outside that set. NumPy Generator.integers(-3) (one bound, read as [0, -3)) raises ValueError",
       "sample": {
         "args": "-3n",
-        "mathjs": "{\"k\":\"bigint\",\"v\":\"-1\"}",
+        "mathjs": "{\"k\":\"bigint\",\"v\":\"-2\"}",
         "native": "RangeError: max must be a positive integer"
       }
     },
@@ -2978,7 +2978,7 @@
       "note": "randomInt(max) draws from [0, max); max = -3 leaves no integer to draw, and mathjs returns a value outside that set. NumPy Generator.integers(-3) (one bound, read as [0, -3)) raises ValueError",
       "sample": {
         "args": "-3",
-        "mathjs": "{\"k\":\"number\",\"v\":-3}",
+        "mathjs": "{\"k\":\"number\",\"v\":-1}",
         "native": "RangeError: max must be a positive integer"
       }
     },

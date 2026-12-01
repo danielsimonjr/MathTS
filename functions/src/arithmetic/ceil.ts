@@ -1,5 +1,6 @@
 import { BigNumber } from '@danielsimonjr/mathts-core';
 import { factory } from '../utils/factory.js';
+import { exactRoundedValueIn } from './round-unit-exact.js';
 import { deepMap } from '../utils/collection.js';
 import { isInteger } from '../utils/number.js';
 import { nearlyEqual as bigNearlyEqual } from '../utils/bignumber/nearlyEqual.js';
@@ -187,6 +188,10 @@ export const createCeil = /* #__PURE__ */ factory(
       'Unit, number, Unit': typed.referToSelf(
         (self: TypedFunction) =>
           function (x: UnitType, n: number, unit: UnitType): UnitType {
+            // A unit read from a number rounds its exact value in the target unit: no
+            // comparison tolerance is involved (#1877).
+            const exact = exactRoundedValueIn(x, unit, n, 'ceil');
+            if (exact !== undefined) return unit.multiply(exact);
             const valueless = x.toNumeric(unit);
             return unit.multiply(self(valueless, n) as number | BigNumberType);
           }
