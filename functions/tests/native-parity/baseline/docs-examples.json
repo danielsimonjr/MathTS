@@ -12,12 +12,12 @@
     "needs-unsafe": 119,
     "not-run": 10,
     "ok": 1786,
-    "ok->both-throw": 136,
-    "ok->kind-differs": 106,
-    "ok->mathjs-throws-native-returns": 270,
-    "ok->native-missing": 18,
+    "ok->both-throw": 132,
+    "ok->kind-differs": 110,
+    "ok->mathjs-throws-native-returns": 274,
+    "ok->native-missing": 10,
     "ok->value-differs": 33,
-    "same-as-default": 3060,
+    "same-as-default": 3064,
     "value-differs": 16,
     "value-differs->both-throw": 8,
     "value-differs->mathjs-throws-native-returns": 2,
@@ -196,26 +196,6 @@
       "sample": {
         "mathjs": "Error: mathjs doesn't yet provide an implementation of the algorithm lgamma for BigNumber",
         "native": "{\"k\":\"BigNumber\",\"v\":0.5723649429}"
-      }
-    },
-    {
-      "key": "eval|BigNumber|lyap#0: lyap([[-2, 0], [1, -4]], [[3, 1], [1, 3]])",
-      "cls": "ok->native-missing",
-      "verdict": "gap",
-      "note": "matrix algorithms that accept only number elements: pow(matrix, n), schur, lyap, sylvester with BigNumber or bigint entries (\"DenseMatrix nested array must contain numbers\", \"schur: only real (number) matrices\")",
-      "sample": {
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":0.75},{\"k\":\"BigNumber\",\"v\":0.2916666667}]},{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":0.2916666667...",
-        "native": "TypeError: schur: only real (number) matrices are supported"
-      }
-    },
-    {
-      "key": "eval|BigNumber|lyap#3: lyap(A,Q)",
-      "cls": "ok->native-missing",
-      "verdict": "gap",
-      "note": "matrix algorithms that accept only number elements: pow(matrix, n), schur, lyap, sylvester with BigNumber or bigint entries (\"DenseMatrix nested array must contain numbers\", \"schur: only real (number) matrices\")",
-      "sample": {
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":0.75},{\"k\":\"BigNumber\",\"v\":0.2916666667}]},{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":0.2916666667...",
-        "native": "TypeError: schur: only real (number) matrices are supported"
       }
     },
     {
@@ -500,26 +480,6 @@
       "sample": {
         "mathjs": "{\"k\":\"SparseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":0}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":5},{\"k\":\"number\",\"v\":0}]}]}",
         "native": "{\"k\":\"SparseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":3},{\"k\":\"number\",\"v\":0}]},{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":5},{\"k\":\"number\",\"v\":0}]}]}"
-      }
-    },
-    {
-      "key": "eval|BigNumber|sylvester#0: sylvester([[-1, -2], [1, 1]], [[-2, 1], [-1, 2]], [[-3, 2], [3, 0]])",
-      "cls": "ok->native-missing",
-      "verdict": "gap",
-      "note": "matrix algorithms that accept only number elements: pow(matrix, n), schur, lyap, sylvester with BigNumber or bigint entries (\"DenseMatrix nested array must contain numbers\", \"schur: only real (number) matrices\")",
-      "sample": {
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":1.75},{\"k\":\"BigNumber\",\"v\":0.75}]},{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":-1.5},{\"k\":\"BigNumbe...",
-        "native": "TypeError: schur: only real (number) matrices are supported"
-      }
-    },
-    {
-      "key": "eval|BigNumber|sylvester#2: sylvester(A, B, C)",
-      "cls": "ok->native-missing",
-      "verdict": "gap",
-      "note": "matrix algorithms that accept only number elements: pow(matrix, n), schur, lyap, sylvester with BigNumber or bigint entries (\"DenseMatrix nested array must contain numbers\", \"schur: only real (number) matrices\")",
-      "sample": {
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":-0.25},{\"k\":\"BigNumber\",\"v\":0.25}]},{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":1.5},{\"k\":\"BigNumbe...",
-        "native": "TypeError: schur: only real (number) matrices are supported"
       }
     },
     {
@@ -2024,22 +1984,22 @@
     },
     {
       "key": "eval|Fraction|lyap#0: lyap([[-2, 0], [1, -4]], [[3, 1], [1, 3]])",
-      "cls": "ok->both-throw",
-      "verdict": "gap",
-      "note": "matrix algorithms that accept only number elements: pow(matrix, n), schur, lyap, sylvester with BigNumber or bigint entries (\"DenseMatrix nested array must contain numbers\", \"schur: only real (number) matrices\")",
+      "cls": "ok->mathjs-throws-native-returns",
+      "verdict": "native-better",
+      "note": "Solve the matrix equation in exact rational arithmetic (#1875).",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "TypeError: schur: only real (number) matrices are supported"
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Fraction\",\"v\":0.75},{\"k\":\"Fraction\",\"v\":0.2916666667}]},{\"k\":\"Array\",\"v\":[{\"k\":\"Fraction\",\"v\":0.2916666667},{..."
       }
     },
     {
       "key": "eval|Fraction|lyap#3: lyap(A,Q)",
-      "cls": "ok->both-throw",
-      "verdict": "gap",
-      "note": "matrix algorithms that accept only number elements: pow(matrix, n), schur, lyap, sylvester with BigNumber or bigint entries (\"DenseMatrix nested array must contain numbers\", \"schur: only real (number) matrices\")",
+      "cls": "ok->mathjs-throws-native-returns",
+      "verdict": "native-better",
+      "note": "Solve the matrix equation in exact rational arithmetic (#1875).",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "TypeError: schur: only real (number) matrices are supported"
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Fraction\",\"v\":0.75},{\"k\":\"Fraction\",\"v\":0.2916666667}]},{\"k\":\"Array\",\"v\":[{\"k\":\"Fraction\",\"v\":0.2916666667},{..."
       }
     },
     {
@@ -3106,22 +3066,22 @@
     },
     {
       "key": "eval|Fraction|sylvester#0: sylvester([[-1, -2], [1, 1]], [[-2, 1], [-1, 2]], [[-3, 2], [3, 0]])",
-      "cls": "ok->both-throw",
-      "verdict": "gap",
-      "note": "matrix algorithms that accept only number elements: pow(matrix, n), schur, lyap, sylvester with BigNumber or bigint entries (\"DenseMatrix nested array must contain numbers\", \"schur: only real (number) matrices\")",
+      "cls": "ok->mathjs-throws-native-returns",
+      "verdict": "native-better",
+      "note": "Solve the matrix equation in exact rational arithmetic (#1875).",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "TypeError: schur: only real (number) matrices are supported"
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Fraction\",\"v\":1.75},{\"k\":\"Fraction\",\"v\":0.75}]},{\"k\":\"Array\",\"v\":[{\"k\":\"Fraction\",\"v\":-1.5},{\"k\":\"Fraction\",\"..."
       }
     },
     {
       "key": "eval|Fraction|sylvester#2: sylvester(A, B, C)",
-      "cls": "ok->both-throw",
-      "verdict": "gap",
-      "note": "matrix algorithms that accept only number elements: pow(matrix, n), schur, lyap, sylvester with BigNumber or bigint entries (\"DenseMatrix nested array must contain numbers\", \"schur: only real (number) matrices\")",
+      "cls": "ok->mathjs-throws-native-returns",
+      "verdict": "native-better",
+      "note": "Solve the matrix equation in exact rational arithmetic (#1875).",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "TypeError: schur: only real (number) matrices are supported"
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Fraction\",\"v\":-0.25},{\"k\":\"Fraction\",\"v\":0.25}]},{\"k\":\"Array\",\"v\":[{\"k\":\"Fraction\",\"v\":1.5},{\"k\":\"Fraction\",\"..."
       }
     },
     {
@@ -3359,8 +3319,8 @@
     {
       "key": "eval|bigint|acoth#0: acoth(2)",
       "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
+      "verdict": "by-design",
+      "note": "Real approximations on promoted bigint inputs use BigNumber. (#1875)",
       "sample": {
         "mathjs": "{\"k\":\"number\",\"v\":0.5493061443}",
         "native": "{\"k\":\"BigNumber\",\"v\":0.5493061443}"
@@ -3377,8 +3337,8 @@
     {
       "key": "eval|bigint|add#3: 3 cm + 2 inch",
       "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
+      "verdict": "by-design",
+      "note": "Unit arithmetic preserves exact rational magnitudes. (#1875)",
       "sample": {
         "mathjs": "{\"k\":\"Unit\",\"v\":[{\"k\":\"number\",\"v\":0.0808},\"cm\"]}",
         "native": "{\"k\":\"Unit\",\"v\":[{\"k\":\"Fraction\",\"v\":0.0808},\"cm\"]}"
@@ -3395,8 +3355,8 @@
     {
       "key": "eval|bigint|arg#1: atan2(3, 2)",
       "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
+      "verdict": "by-design",
+      "note": "Real approximations on promoted bigint inputs use BigNumber. (#1875)",
       "sample": {
         "mathjs": "{\"k\":\"number\",\"v\":0.9827937232}",
         "native": "{\"k\":\"BigNumber\",\"v\":0.9827937232}"
@@ -3463,8 +3423,8 @@
     {
       "key": "eval|bigint|bellNumbers#0: bellNumbers(3)",
       "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
+      "verdict": "gap",
+      "note": "Bell numbers and compositions should count with bigint. (#1875)",
       "sample": {
         "mathjs": "{\"k\":\"number\",\"v\":5}",
         "native": "{\"k\":\"BigNumber\",\"v\":5}"
@@ -3473,8 +3433,8 @@
     {
       "key": "eval|bigint|bellNumbers#1: bellNumbers(8)",
       "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
+      "verdict": "gap",
+      "note": "Bell numbers and compositions should count with bigint. (#1875)",
       "sample": {
         "mathjs": "{\"k\":\"number\",\"v\":4140}",
         "native": "{\"k\":\"BigNumber\",\"v\":4140}"
@@ -3539,8 +3499,8 @@
     {
       "key": "eval|bigint|cbrt#6: cbrt(27 m^3)",
       "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
+      "verdict": "by-design",
+      "note": "Unit arithmetic preserves exact rational magnitudes. (#1875)",
       "sample": {
         "mathjs": "{\"k\":\"Unit\",\"v\":[{\"k\":\"number\",\"v\":3},\"m\"]}",
         "native": "{\"k\":\"Unit\",\"v\":[{\"k\":\"Fraction\",\"v\":3},\"m\"]}"
@@ -3557,8 +3517,8 @@
     {
       "key": "eval|bigint|clone#2: clone(45 deg)",
       "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
+      "verdict": "gap",
+      "note": "Degree conversion requires an approximate irrational scale. (#1875)",
       "sample": {
         "mathjs": "{\"k\":\"Unit\",\"v\":[{\"k\":\"number\",\"v\":0.7853981634},\"deg\"]}",
         "native": "{\"k\":\"Unit\",\"v\":[{\"k\":\"Fraction\",\"v\":0.7853981634},\"deg\"]}"
@@ -3575,8 +3535,8 @@
     {
       "key": "eval|bigint|combinations#0: combinations(7, 5)",
       "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
+      "verdict": "by-design",
+      "note": "Integer arithmetic and combinatorial selections preserve bigint. (#1875)",
       "sample": {
         "mathjs": "{\"k\":\"number\",\"v\":21}",
         "native": "{\"k\":\"bigint\",\"v\":\"21\"}"
@@ -3585,8 +3545,8 @@
     {
       "key": "eval|bigint|combinationsWithRep#0: combinationsWithRep(7, 5)",
       "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
+      "verdict": "by-design",
+      "note": "Integer arithmetic and combinatorial selections preserve bigint. (#1875)",
       "sample": {
         "mathjs": "{\"k\":\"number\",\"v\":462}",
         "native": "{\"k\":\"bigint\",\"v\":\"462\"}"
@@ -3643,8 +3603,8 @@
     {
       "key": "eval|bigint|composition#0: composition(5, 3)",
       "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
+      "verdict": "gap",
+      "note": "Bell numbers and compositions should count with bigint. (#1875)",
       "sample": {
         "mathjs": "{\"k\":\"number\",\"v\":6}",
         "native": "{\"k\":\"BigNumber\",\"v\":6}"
@@ -3697,8 +3657,8 @@
     {
       "key": "eval|bigint|coth#0: coth(2)",
       "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
+      "verdict": "by-design",
+      "note": "Real approximations on promoted bigint inputs use BigNumber. (#1875)",
       "sample": {
         "mathjs": "{\"k\":\"number\",\"v\":1.037314721}",
         "native": "{\"k\":\"BigNumber\",\"v\":1.037314721}"
@@ -3707,8 +3667,8 @@
     {
       "key": "eval|bigint|csch#0: csch(2)",
       "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
+      "verdict": "by-design",
+      "note": "Real approximations on promoted bigint inputs use BigNumber. (#1875)",
       "sample": {
         "mathjs": "{\"k\":\"number\",\"v\":0.2757205648}",
         "native": "{\"k\":\"BigNumber\",\"v\":0.2757205648}"
@@ -3717,8 +3677,8 @@
     {
       "key": "eval|bigint|ctranspose#1: a'",
       "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
+      "verdict": "by-design",
+      "note": "Exact rational arithmetic and collection elements preserve Fraction. (#1875)",
       "sample": {
         "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":4}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":2},{\"k\":\"number\",\"v\":5}]},{\"k\":\"Arr...",
         "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Fraction\",\"v\":1},{\"k\":\"Fraction\",\"v\":4}]},{\"k\":\"Array\",\"v\":[{\"k\":\"Fraction\",\"v\":2},{\"k\":\"Fraction\",\"v\":5}]},{..."
@@ -3727,8 +3687,8 @@
     {
       "key": "eval|bigint|ctranspose#2: ctranspose(a)",
       "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
+      "verdict": "by-design",
+      "note": "Exact rational arithmetic and collection elements preserve Fraction. (#1875)",
       "sample": {
         "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":4}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":2},{\"k\":\"number\",\"v\":5}]},{\"k\":\"Arr...",
         "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Fraction\",\"v\":1},{\"k\":\"Fraction\",\"v\":4}]},{\"k\":\"Array\",\"v\":[{\"k\":\"Fraction\",\"v\":2},{\"k\":\"Fraction\",\"v\":5}]},{..."
@@ -3825,8 +3785,8 @@
     {
       "key": "eval|bigint|divide#5: 18 km / 4.5",
       "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
+      "verdict": "by-design",
+      "note": "Exact rational arithmetic and collection elements preserve Fraction. (#1875)",
       "sample": {
         "mathjs": "{\"k\":\"Unit\",\"v\":[{\"k\":\"number\",\"v\":4000},\"km\"]}",
         "native": "{\"k\":\"Unit\",\"v\":[{\"k\":\"Fraction\",\"v\":4000},\"km\"]}"
@@ -3927,8 +3887,8 @@
     {
       "key": "eval|bigint|gcd#0: gcd(8, 12)",
       "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
+      "verdict": "by-design",
+      "note": "Integer arithmetic and combinatorial selections preserve bigint. (#1875)",
       "sample": {
         "mathjs": "{\"k\":\"number\",\"v\":4}",
         "native": "{\"k\":\"bigint\",\"v\":\"4\"}"
@@ -3937,8 +3897,8 @@
     {
       "key": "eval|bigint|gcd#1: gcd(-4, 6)",
       "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
+      "verdict": "by-design",
+      "note": "Integer arithmetic and combinatorial selections preserve bigint. (#1875)",
       "sample": {
         "mathjs": "{\"k\":\"number\",\"v\":2}",
         "native": "{\"k\":\"bigint\",\"v\":\"2\"}"
@@ -3947,8 +3907,8 @@
     {
       "key": "eval|bigint|gcd#2: gcd(25, 15, -10)",
       "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
+      "verdict": "by-design",
+      "note": "Integer arithmetic and combinatorial selections preserve bigint. (#1875)",
       "sample": {
         "mathjs": "{\"k\":\"number\",\"v\":5}",
         "native": "{\"k\":\"bigint\",\"v\":\"5\"}"
@@ -3965,8 +3925,8 @@
     {
       "key": "eval|bigint|hypot#0: hypot(3, 4)",
       "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
+      "verdict": "by-design",
+      "note": "Real approximations on promoted bigint inputs use BigNumber. (#1875)",
       "sample": {
         "mathjs": "{\"k\":\"number\",\"v\":5}",
         "native": "{\"k\":\"BigNumber\",\"v\":5}"
@@ -3975,8 +3935,8 @@
     {
       "key": "eval|bigint|hypot#2: hypot(-2)",
       "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
+      "verdict": "by-design",
+      "note": "Real approximations on promoted bigint inputs use BigNumber. (#1875)",
       "sample": {
         "mathjs": "{\"k\":\"number\",\"v\":2}",
         "native": "{\"k\":\"BigNumber\",\"v\":2}"
@@ -3995,8 +3955,8 @@
     {
       "key": "eval|bigint|identity#0: identity(3)",
       "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
+      "verdict": "gap",
+      "note": "Collection initializers should construct bigint zero and one elements. (#1875)",
       "sample": {
         "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":0}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0},{\"k\":\"numbe...",
         "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":1},{\"k\":\"BigNumber\",\"v\":0},{\"k\":\"BigNumber\",\"v\":0}]},{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":0}..."
@@ -4005,8 +3965,8 @@
     {
       "key": "eval|bigint|identity#1: identity(3, 5)",
       "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
+      "verdict": "gap",
+      "note": "Collection initializers should construct bigint zero and one elements. (#1875)",
       "sample": {
         "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":0}]},{\"k\":\"Ar...",
         "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":1},{\"k\":\"BigNumber\",\"v\":0},{\"k\":\"BigNumber\",\"v\":0},{\"k\":\"BigNumber\",\"v\":0},{\"k\":\"BigNumber\",\"v..."
@@ -4039,8 +3999,8 @@
     {
       "key": "eval|bigint|intersect#0: intersect([0, 0], [10, 10], [10, 0], [0, 10])",
       "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
+      "verdict": "by-design",
+      "note": "Exact rational arithmetic and collection elements preserve Fraction. (#1875)",
       "sample": {
         "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"bigint\",\"v\":\"0\"},{\"k\":\"bigint\",\"v\":\"0\"}]}",
         "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Fraction\",\"v\":0},{\"k\":\"Fraction\",\"v\":0}]}"
@@ -4075,8 +4035,8 @@
     {
       "key": "eval|bigint|lcm#0: lcm(4, 6)",
       "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
+      "verdict": "by-design",
+      "note": "Integer arithmetic and combinatorial selections preserve bigint. (#1875)",
       "sample": {
         "mathjs": "{\"k\":\"number\",\"v\":12}",
         "native": "{\"k\":\"bigint\",\"v\":\"12\"}"
@@ -4085,8 +4045,8 @@
     {
       "key": "eval|bigint|lcm#1: lcm(6, 21)",
       "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
+      "verdict": "by-design",
+      "note": "Integer arithmetic and combinatorial selections preserve bigint. (#1875)",
       "sample": {
         "mathjs": "{\"k\":\"number\",\"v\":42}",
         "native": "{\"k\":\"bigint\",\"v\":\"42\"}"
@@ -4095,8 +4055,8 @@
     {
       "key": "eval|bigint|lcm#2: lcm(6, 21, 5)",
       "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
+      "verdict": "by-design",
+      "note": "Integer arithmetic and combinatorial selections preserve bigint. (#1875)",
       "sample": {
         "mathjs": "{\"k\":\"number\",\"v\":210}",
         "native": "{\"k\":\"bigint\",\"v\":\"210\"}"
@@ -4115,8 +4075,8 @@
     {
       "key": "eval|bigint|log#4: log(10000, 10)",
       "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
+      "verdict": "by-design",
+      "note": "Real approximations on promoted bigint inputs use BigNumber. (#1875)",
       "sample": {
         "mathjs": "{\"k\":\"number\",\"v\":4}",
         "native": "{\"k\":\"BigNumber\",\"v\":4}"
@@ -4125,8 +4085,8 @@
     {
       "key": "eval|bigint|log#6: b = log(1024, 2)",
       "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
+      "verdict": "by-design",
+      "note": "Real approximations on promoted bigint inputs use BigNumber. (#1875)",
       "sample": {
         "mathjs": "{\"k\":\"number\",\"v\":10}",
         "native": "{\"k\":\"BigNumber\",\"v\":10}"
@@ -4135,8 +4095,8 @@
     {
       "key": "eval|bigint|log#7: 2 ^ b",
       "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
+      "verdict": "by-design",
+      "note": "Real approximations on promoted bigint inputs use BigNumber. (#1875)",
       "sample": {
         "mathjs": "{\"k\":\"number\",\"v\":1024}",
         "native": "{\"k\":\"BigNumber\",\"v\":1024}"
@@ -4145,8 +4105,8 @@
     {
       "key": "eval|bigint|log10#4: log(10000, 10)",
       "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
+      "verdict": "by-design",
+      "note": "Real approximations on promoted bigint inputs use BigNumber. (#1875)",
       "sample": {
         "mathjs": "{\"k\":\"number\",\"v\":4}",
         "native": "{\"k\":\"BigNumber\",\"v\":4}"
@@ -4154,29 +4114,29 @@
     },
     {
       "key": "eval|bigint|lyap#0: lyap([[-2, 0], [1, -4]], [[3, 1], [1, 3]])",
-      "cls": "ok->native-missing",
-      "verdict": "gap",
-      "note": "matrix algorithms that accept only number elements: pow(matrix, n), schur, lyap, sylvester with BigNumber or bigint entries (\"DenseMatrix nested array must contain numbers\", \"schur: only real (number) matrices\")",
+      "cls": "ok->kind-differs",
+      "verdict": "by-design",
+      "note": "An integer-coefficient Sylvester or Lyapunov equation has a rational solution (#1875).",
       "sample": {
         "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0.75},{\"k\":\"number\",\"v\":0.2916666667}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0.2916666667},{\"k\":\"n...",
-        "native": "TypeError: schur: only real (number) matrices are supported"
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Fraction\",\"v\":0.75},{\"k\":\"Fraction\",\"v\":0.2916666667}]},{\"k\":\"Array\",\"v\":[{\"k\":\"Fraction\",\"v\":0.2916666667},{..."
       }
     },
     {
       "key": "eval|bigint|lyap#3: lyap(A,Q)",
-      "cls": "ok->native-missing",
-      "verdict": "gap",
-      "note": "matrix algorithms that accept only number elements: pow(matrix, n), schur, lyap, sylvester with BigNumber or bigint entries (\"DenseMatrix nested array must contain numbers\", \"schur: only real (number) matrices\")",
+      "cls": "ok->kind-differs",
+      "verdict": "by-design",
+      "note": "An integer-coefficient Sylvester or Lyapunov equation has a rational solution (#1875).",
       "sample": {
         "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0.75},{\"k\":\"number\",\"v\":0.2916666667}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0.2916666667},{\"k\":\"n...",
-        "native": "TypeError: schur: only real (number) matrices are supported"
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Fraction\",\"v\":0.75},{\"k\":\"Fraction\",\"v\":0.2916666667}]},{\"k\":\"Array\",\"v\":[{\"k\":\"Fraction\",\"v\":0.2916666667},{..."
       }
     },
     {
       "key": "eval|bigint|mad#0: mad(10, 20, 30)",
       "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
+      "verdict": "gap",
+      "note": "Order statistics should preserve bigint selections and exact rational interpolation. (#1875)",
       "sample": {
         "mathjs": "{\"k\":\"bigint\",\"v\":\"10\"}",
         "native": "{\"k\":\"Fraction\",\"v\":10}"
@@ -4185,8 +4145,8 @@
     {
       "key": "eval|bigint|mad#1: mad([1, 2, 3])",
       "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
+      "verdict": "gap",
+      "note": "Order statistics should preserve bigint selections and exact rational interpolation. (#1875)",
       "sample": {
         "mathjs": "{\"k\":\"bigint\",\"v\":\"1\"}",
         "native": "{\"k\":\"Fraction\",\"v\":1}"
@@ -4243,8 +4203,8 @@
     {
       "key": "eval|bigint|median#0: median(5, 2, 7)",
       "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
+      "verdict": "gap",
+      "note": "Order statistics should preserve bigint selections and exact rational interpolation. (#1875)",
       "sample": {
         "mathjs": "{\"k\":\"bigint\",\"v\":\"5\"}",
         "native": "{\"k\":\"Fraction\",\"v\":5}"
@@ -4253,8 +4213,8 @@
     {
       "key": "eval|bigint|median#1: median([3, -1, 5, 7])",
       "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
+      "verdict": "gap",
+      "note": "Order statistics should preserve bigint selections and exact rational interpolation. (#1875)",
       "sample": {
         "mathjs": "{\"k\":\"bigint\",\"v\":\"4\"}",
         "native": "{\"k\":\"Fraction\",\"v\":4}"
@@ -4271,8 +4231,8 @@
     {
       "key": "eval|bigint|multinomial#0: multinomial([1, 2, 1])",
       "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
+      "verdict": "by-design",
+      "note": "Integer arithmetic and combinatorial selections preserve bigint. (#1875)",
       "sample": {
         "mathjs": "{\"k\":\"number\",\"v\":12}",
         "native": "{\"k\":\"bigint\",\"v\":\"12\"}"
@@ -4281,8 +4241,8 @@
     {
       "key": "eval|bigint|multinomial#1: multinomial([2, 0, 1])",
       "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
+      "verdict": "by-design",
+      "note": "Integer arithmetic and combinatorial selections preserve bigint. (#1875)",
       "sample": {
         "mathjs": "{\"k\":\"number\",\"v\":3}",
         "native": "{\"k\":\"bigint\",\"v\":\"3\"}"
@@ -4291,8 +4251,8 @@
     {
       "key": "eval|bigint|multiply#4: 3 * 2.1 km",
       "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
+      "verdict": "by-design",
+      "note": "Unit arithmetic preserves exact rational magnitudes. (#1875)",
       "sample": {
         "mathjs": "{\"k\":\"Unit\",\"v\":[{\"k\":\"number\",\"v\":6300},\"km\"]}",
         "native": "{\"k\":\"Unit\",\"v\":[{\"k\":\"Fraction\",\"v\":6300},\"km\"]}"
@@ -4309,8 +4269,8 @@
     {
       "key": "eval|bigint|nthRoot#1: nthRoot(64, 3)",
       "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
+      "verdict": "by-design",
+      "note": "Real approximations on promoted bigint inputs use BigNumber. (#1875)",
       "sample": {
         "mathjs": "{\"k\":\"number\",\"v\":4}",
         "native": "{\"k\":\"BigNumber\",\"v\":4}"
@@ -4319,8 +4279,8 @@
     {
       "key": "eval|bigint|nthRoot#2: nthRoot(9, 2)",
       "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
+      "verdict": "by-design",
+      "note": "Real approximations on promoted bigint inputs use BigNumber. (#1875)",
       "sample": {
         "mathjs": "{\"k\":\"number\",\"v\":3}",
         "native": "{\"k\":\"BigNumber\",\"v\":3}"
@@ -4353,8 +4313,8 @@
     {
       "key": "eval|bigint|ones#0: ones(3)",
       "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
+      "verdict": "gap",
+      "note": "Collection initializers should construct bigint zero and one elements. (#1875)",
       "sample": {
         "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":1}]}",
         "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"BigNumber\",\"v\":1},{\"k\":\"BigNumber\",\"v\":1},{\"k\":\"BigNumber\",\"v\":1}]}"
@@ -4363,8 +4323,8 @@
     {
       "key": "eval|bigint|ones#1: ones(3, 5)",
       "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
+      "verdict": "gap",
+      "note": "Collection initializers should construct bigint zero and one elements. (#1875)",
       "sample": {
         "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":1}]},{\"k\":\"Ar...",
         "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":1},{\"k\":\"BigNumber\",\"v\":1},{\"k\":\"BigNumber\",\"v\":1},{\"k\":\"BigNumber\",\"v\":1},{\"k\":\"BigNumber\",\"v..."
@@ -4381,8 +4341,8 @@
     {
       "key": "eval|bigint|permutations#0: permutations(5)",
       "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
+      "verdict": "by-design",
+      "note": "Integer arithmetic and combinatorial selections preserve bigint. (#1875)",
       "sample": {
         "mathjs": "{\"k\":\"number\",\"v\":120}",
         "native": "{\"k\":\"bigint\",\"v\":\"120\"}"
@@ -4391,8 +4351,8 @@
     {
       "key": "eval|bigint|permutations#1: permutations(5, 3)",
       "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
+      "verdict": "by-design",
+      "note": "Integer arithmetic and combinatorial selections preserve bigint. (#1875)",
       "sample": {
         "mathjs": "{\"k\":\"number\",\"v\":60}",
         "native": "{\"k\":\"bigint\",\"v\":\"60\"}"
@@ -4441,8 +4401,8 @@
     {
       "key": "eval|bigint|pinv#2: pinv(4)",
       "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
+      "verdict": "by-design",
+      "note": "Exact rational arithmetic and collection elements preserve Fraction. (#1875)",
       "sample": {
         "mathjs": "{\"k\":\"number\",\"v\":0.25}",
         "native": "{\"k\":\"Fraction\",\"v\":0.25}"
@@ -4497,8 +4457,8 @@
     {
       "key": "eval|bigint|quantileSeq#2: quantileSeq([3, -1, 5, 7], 2)",
       "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
+      "verdict": "gap",
+      "note": "Order statistics should preserve bigint selections and exact rational interpolation. (#1875)",
       "sample": {
         "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"bigint\",\"v\":\"3\"},{\"k\":\"bigint\",\"v\":\"5\"}]}",
         "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":3},{\"k\":\"BigNumber\",\"v\":5}]}"
@@ -4537,8 +4497,8 @@
     {
       "key": "eval|bigint|range#5: range(1m, 1m, 3m)",
       "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
+      "verdict": "by-design",
+      "note": "Unit arithmetic preserves exact rational magnitudes. (#1875)",
       "sample": {
         "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Unit\",\"v\":[{\"k\":\"number\",\"v\":1},\"m\"]}]}",
         "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Unit\",\"v\":[{\"k\":\"Fraction\",\"v\":1},\"m\"]}]}"
@@ -4651,8 +4611,8 @@
     {
       "key": "eval|bigint|rightLogShift#0: 8 >>> 1",
       "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
+      "verdict": "by-design",
+      "note": "Integer arithmetic and combinatorial selections preserve bigint. (#1875)",
       "sample": {
         "mathjs": "{\"k\":\"number\",\"v\":4}",
         "native": "{\"k\":\"bigint\",\"v\":\"4\"}"
@@ -4661,8 +4621,8 @@
     {
       "key": "eval|bigint|rightLogShift#2: -12 >>> 2",
       "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
+      "verdict": "by-design",
+      "note": "Integer arithmetic and combinatorial selections preserve bigint. (#1875)",
       "sample": {
         "mathjs": "{\"k\":\"number\",\"v\":1073741821}",
         "native": "{\"k\":\"bigint\",\"v\":\"1073741821\"}"
@@ -4703,8 +4663,8 @@
     {
       "key": "eval|bigint|round#4: round(pi, 3)",
       "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
+      "verdict": "by-design",
+      "note": "Real approximations on promoted bigint inputs use BigNumber. (#1875)",
       "sample": {
         "mathjs": "{\"k\":\"number\",\"v\":3.142}",
         "native": "{\"k\":\"BigNumber\",\"v\":3.142}"
@@ -4713,8 +4673,8 @@
     {
       "key": "eval|bigint|round#5: round(123.45678, 2)",
       "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
+      "verdict": "by-design",
+      "note": "Real approximations on promoted bigint inputs use BigNumber. (#1875)",
       "sample": {
         "mathjs": "{\"k\":\"number\",\"v\":123.46}",
         "native": "{\"k\":\"BigNumber\",\"v\":123.46}"
@@ -4751,8 +4711,8 @@
     {
       "key": "eval|bigint|sech#0: sech(2)",
       "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
+      "verdict": "by-design",
+      "note": "Real approximations on promoted bigint inputs use BigNumber. (#1875)",
       "sample": {
         "mathjs": "{\"k\":\"number\",\"v\":0.2658022288}",
         "native": "{\"k\":\"BigNumber\",\"v\":0.2658022288}"
@@ -4843,8 +4803,8 @@
     {
       "key": "eval|bigint|splitUnit#0: splitUnit(1 m, [\"feet\", \"inch\"])",
       "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
+      "verdict": "by-design",
+      "note": "Unit arithmetic preserves exact rational magnitudes. (#1875)",
       "sample": {
         "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"Unit\",\"v\":[{\"k\":\"number\",\"v\":0.9144},\"feet\"]},{\"k\":\"Unit\",\"v\":[{\"k\":\"number\",\"v\":0.0856},\"inch\"]}]}",
         "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"Unit\",\"v\":[{\"k\":\"Fraction\",\"v\":0.9144},\"feet\"]},{\"k\":\"Unit\",\"v\":[{\"k\":\"Fraction\",\"v\":0.0856},\"inch\"]}]}"
@@ -4853,8 +4813,8 @@
     {
       "key": "eval|bigint|squeeze#0: a = zeros(3,2,1)",
       "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
+      "verdict": "gap",
+      "note": "Collection initializers should construct bigint zero and one elements. (#1875)",
       "sample": {
         "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0}]}]},{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",...",
         "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":0}]},{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":0}]}]},{\"k\":\"Array\",\"v\":[{\"k\":\"A..."
@@ -4863,8 +4823,8 @@
     {
       "key": "eval|bigint|squeeze#2: b = zeros(1,1,3)",
       "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
+      "verdict": "gap",
+      "note": "Collection initializers should construct bigint zero and one elements. (#1875)",
       "sample": {
         "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":0}]}]}]}",
         "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":0},{\"k\":\"BigNumber\",\"v\":0},{\"k\":\"BigNumber\",\"v\":0}]}]}]}"
@@ -4947,8 +4907,8 @@
     {
       "key": "eval|bigint|subtract#4: 2.1 km - 500m",
       "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
+      "verdict": "by-design",
+      "note": "Exact rational arithmetic and collection elements preserve Fraction. (#1875)",
       "sample": {
         "mathjs": "{\"k\":\"Unit\",\"v\":[{\"k\":\"number\",\"v\":1600},\"km\"]}",
         "native": "{\"k\":\"Unit\",\"v\":[{\"k\":\"Fraction\",\"v\":1600},\"km\"]}"
@@ -4956,22 +4916,22 @@
     },
     {
       "key": "eval|bigint|sylvester#0: sylvester([[-1, -2], [1, 1]], [[-2, 1], [-1, 2]], [[-3, 2], [3, 0]])",
-      "cls": "ok->native-missing",
-      "verdict": "gap",
-      "note": "matrix algorithms that accept only number elements: pow(matrix, n), schur, lyap, sylvester with BigNumber or bigint entries (\"DenseMatrix nested array must contain numbers\", \"schur: only real (number) matrices\")",
+      "cls": "ok->kind-differs",
+      "verdict": "by-design",
+      "note": "An integer-coefficient Sylvester or Lyapunov equation has a rational solution (#1875).",
       "sample": {
         "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1.75},{\"k\":\"number\",\"v\":0.75}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":-1.5},{\"k\":\"number\",\"v\":0.25}...",
-        "native": "TypeError: schur: only real (number) matrices are supported"
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Fraction\",\"v\":1.75},{\"k\":\"Fraction\",\"v\":0.75}]},{\"k\":\"Array\",\"v\":[{\"k\":\"Fraction\",\"v\":-1.5},{\"k\":\"Fraction\",\"..."
       }
     },
     {
       "key": "eval|bigint|sylvester#2: sylvester(A, B, C)",
-      "cls": "ok->native-missing",
-      "verdict": "gap",
-      "note": "matrix algorithms that accept only number elements: pow(matrix, n), schur, lyap, sylvester with BigNumber or bigint entries (\"DenseMatrix nested array must contain numbers\", \"schur: only real (number) matrices\")",
+      "cls": "ok->kind-differs",
+      "verdict": "by-design",
+      "note": "An integer-coefficient Sylvester or Lyapunov equation has a rational solution (#1875).",
       "sample": {
         "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":-0.25},{\"k\":\"number\",\"v\":0.25}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1.5},{\"k\":\"number\",\"v\":-1.25...",
-        "native": "TypeError: schur: only real (number) matrices are supported"
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Fraction\",\"v\":-0.25},{\"k\":\"Fraction\",\"v\":0.25}]},{\"k\":\"Array\",\"v\":[{\"k\":\"Fraction\",\"v\":1.5},{\"k\":\"Fraction\",\"..."
       }
     },
     {
@@ -4987,8 +4947,8 @@
     {
       "key": "eval|bigint|to#0: 5 inch to cm",
       "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
+      "verdict": "by-design",
+      "note": "Unit arithmetic preserves exact rational magnitudes. (#1875)",
       "sample": {
         "mathjs": "{\"k\":\"Unit\",\"v\":[{\"k\":\"number\",\"v\":0.127},\"cm\"]}",
         "native": "{\"k\":\"Unit\",\"v\":[{\"k\":\"Fraction\",\"v\":0.127},\"cm\"]}"
@@ -4997,8 +4957,8 @@
     {
       "key": "eval|bigint|to#2: 16 bytes in bits",
       "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
+      "verdict": "by-design",
+      "note": "Unit arithmetic preserves exact rational magnitudes. (#1875)",
       "sample": {
         "mathjs": "{\"k\":\"Unit\",\"v\":[{\"k\":\"number\",\"v\":128},\"bits\"]}",
         "native": "{\"k\":\"Unit\",\"v\":[{\"k\":\"Fraction\",\"v\":128},\"bits\"]}"
@@ -5007,8 +4967,8 @@
     {
       "key": "eval|bigint|toBest#0: toBest(unit(5000, \"m\"))",
       "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
+      "verdict": "by-design",
+      "note": "Unit arithmetic preserves exact rational magnitudes. (#1875)",
       "sample": {
         "mathjs": "{\"k\":\"Unit\",\"v\":[{\"k\":\"number\",\"v\":5000},\"km\"]}",
         "native": "{\"k\":\"Unit\",\"v\":[{\"k\":\"Fraction\",\"v\":5000},\"km\"]}"
@@ -5017,8 +4977,8 @@
     {
       "key": "eval|bigint|toBest#1: toBest(unit(3500000, \"W\"))",
       "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
+      "verdict": "by-design",
+      "note": "Unit arithmetic preserves exact rational magnitudes. (#1875)",
       "sample": {
         "mathjs": "{\"k\":\"Unit\",\"v\":[{\"k\":\"number\",\"v\":3500000},\"MW\"]}",
         "native": "{\"k\":\"Unit\",\"v\":[{\"k\":\"Fraction\",\"v\":3500000},\"MW\"]}"
@@ -5027,8 +4987,8 @@
     {
       "key": "eval|bigint|toBest#3: toBest(unit(10, \"m\"), \"cm\")",
       "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
+      "verdict": "by-design",
+      "note": "Unit arithmetic preserves exact rational magnitudes. (#1875)",
       "sample": {
         "mathjs": "{\"k\":\"Unit\",\"v\":[{\"k\":\"number\",\"v\":10},\"cm\"]}",
         "native": "{\"k\":\"Unit\",\"v\":[{\"k\":\"Fraction\",\"v\":10},\"cm\"]}"
@@ -5037,8 +4997,8 @@
     {
       "key": "eval|bigint|toBest#4: toBest(unit(10, \"m\"), \"mm,km\", {offset: 1.5})",
       "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
+      "verdict": "by-design",
+      "note": "Unit arithmetic preserves exact rational magnitudes. (#1875)",
       "sample": {
         "mathjs": "{\"k\":\"Unit\",\"v\":[{\"k\":\"number\",\"v\":10},\"mm\"]}",
         "native": "{\"k\":\"Unit\",\"v\":[{\"k\":\"Fraction\",\"v\":10},\"mm\"]}"
@@ -5047,8 +5007,8 @@
     {
       "key": "eval|bigint|transpose#1: a'",
       "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
+      "verdict": "by-design",
+      "note": "Exact rational arithmetic and collection elements preserve Fraction. (#1875)",
       "sample": {
         "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":4}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":2},{\"k\":\"number\",\"v\":5}]},{\"k\":\"Arr...",
         "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Fraction\",\"v\":1},{\"k\":\"Fraction\",\"v\":4}]},{\"k\":\"Array\",\"v\":[{\"k\":\"Fraction\",\"v\":2},{\"k\":\"Fraction\",\"v\":5}]},{..."
@@ -5085,8 +5045,8 @@
     {
       "key": "eval|bigint|unit#1: 3 inch",
       "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
+      "verdict": "by-design",
+      "note": "Unit arithmetic preserves exact rational magnitudes. (#1875)",
       "sample": {
         "mathjs": "{\"k\":\"Unit\",\"v\":[{\"k\":\"number\",\"v\":0.0762},\"inch\"]}",
         "native": "{\"k\":\"Unit\",\"v\":[{\"k\":\"Fraction\",\"v\":0.0762},\"inch\"]}"
@@ -5095,8 +5055,8 @@
     {
       "key": "eval|bigint|xgcd#1: gcd(8, 12)",
       "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
+      "verdict": "by-design",
+      "note": "Integer arithmetic and combinatorial selections preserve bigint. (#1875)",
       "sample": {
         "mathjs": "{\"k\":\"number\",\"v\":4}",
         "native": "{\"k\":\"bigint\",\"v\":\"4\"}"
@@ -5105,8 +5065,8 @@
     {
       "key": "eval|bigint|zeros#0: zeros(3)",
       "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
+      "verdict": "gap",
+      "note": "Collection initializers should construct bigint zero and one elements. (#1875)",
       "sample": {
         "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":0}]}",
         "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"BigNumber\",\"v\":0},{\"k\":\"BigNumber\",\"v\":0},{\"k\":\"BigNumber\",\"v\":0}]}"
@@ -5115,8 +5075,8 @@
     {
       "key": "eval|bigint|zeros#1: zeros(3, 5)",
       "cls": "ok->kind-differs",
-      "verdict": "needs-review",
-      "note": "number: \"bigint\": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback \"number\")",
+      "verdict": "gap",
+      "note": "Collection initializers should construct bigint zero and one elements. (#1875)",
       "sample": {
         "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":0}]},{\"k\":\"Ar...",
         "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":0},{\"k\":\"BigNumber\",\"v\":0},{\"k\":\"BigNumber\",\"v\":0},{\"k\":\"BigNumber\",\"v\":0},{\"k\":\"BigNumber\",\"v..."
