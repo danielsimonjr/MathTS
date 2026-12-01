@@ -825,6 +825,23 @@ If you used `math.parse` / `math.compile` / `math.evaluate` directly, these
 packages are the MathTS equivalents. Their own READMEs (when written) will
 document the full API.
 
+### Displaying decomposition results
+
+Use the native `format` function to display the factors and permutations returned
+by an expression. For example:
+
+```ts
+import { evaluate, format } from '@danielsimonjr/mathts-functions';
+
+const factors = evaluate('lup([[2, 1], [1, 4]])');
+format(factors);
+// {"L": [[1, 0], [0.5, 1]], "U": [[2, 1], [0, 3.5]], "p": [0, 1]}
+```
+
+The same call displays the `Q` and `R` of a QR decomposition and the sparse
+factors and permutations of `slu`. Safe evaluation returns a record of the
+fields. JavaScript's default string conversion of that record is `[object Object]`.
+
 ### Breaking: exact bigint quotients and type-stable bigint powers (#1872)
 
 - `divide(bigint, bigint)` returns the exact Fraction for every pair: `divide(3n, 2n)` is 3/2

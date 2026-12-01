@@ -245,7 +245,7 @@ describe('dogfood #990 allocation sites', () => {
     expect(bellNumbers(10)).toBe(115975);
   });
 
-  it('typed arrays stay accepted; a Matrix and a BigInt64Array throw', () => {
+  it('typed arrays and polynomial matrix vectors work; unsupported sample types throw', () => {
     expect(polymul(new Float32Array([1, 2]) as never, new Float32Array([1, 3]) as never)).toEqual([
       1, 5, 6,
     ]);
@@ -272,15 +272,13 @@ describe('dogfood #990 allocation sites', () => {
         2
       )[2]
     ).toBeCloseTo(1, 12);
-    expect(() => polymul(matrix([1, 2]) as never, matrix([1, 3]) as never)).toThrow(
-      new TypeError('polymul: a must be an array or a typed array')
-    );
+    expect(polymul(matrix([1, 2]), matrix([1, 3]))).toEqual(matrix([1, 5, 6]));
     expect(() => welchPSD(new BigInt64Array(4) as never)).toThrow(
       new TypeError('welchPSD: signal must be an array or a typed array')
     );
     expect(() => welchPSD(new Set([1, 2]) as never)).toThrow(TypeError);
     expect(() => welchPSD({ length: 2, 0: 1, 1: 2 } as never)).toThrow(TypeError);
-    expect(evaluate('polymul([1, 1], [1, 1])')).toEqual([1, 2, 1]);
+    expect(evaluate('polymul([1, 1], [1, 1])')).toEqual(matrix([1, 2, 1]));
   });
 
   it('sizes at the limit throw, and sizes below it work', () => {
