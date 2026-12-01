@@ -43,10 +43,6 @@ const BIGINT_QUOTIENT = v(
   'native-better',
   'number: "bigint": the quotient of two bigint literals is the exact Fraction natively (#1872: 2/3, 7/2, 1/4), the truncated bigint in mathjs (0n, 3n, 0n); every value computed from it (a * 3, 4/2 + 3 as a Fraction, sqrt(1/2), gamma(1/2) = sqrt(pi), lgamma(1/2)) follows'
 );
-const BIGINT_PROMOTE = v(
-  'needs-review',
-  'number: "bigint": native gives BigNumber/Fraction for non-integer results of bigint inputs (sin(2) is a BigNumber, 4.5/2 a Fraction, 3 inch has a Fraction value); mathjs gives number (numberFallback "number")'
-);
 const SIZE_ARG = v(
   'gap',
   'size / dimension arguments given as BigNumber, Fraction or bigint (what a literal is under the config) are refused: reshape([...], [2, 3]) "Invalid size for dimension", random([2, 3]) under bigint'
@@ -112,6 +108,14 @@ export const EXAMPLE_VERDICTS: Readonly<Record<string, Verdict>> = {
 };
 
 export const EXAMPLE_PATTERNS: ReadonlyArray<VerdictPattern> = [
+  [
+    /^eval\|bigint\|LOG(2|10)E#1:/,
+    v(
+      'by-design',
+      'A logarithm with a bigint operand retains its BigNumber approximation (#1875).'
+    ),
+    /->kind-differs$/,
+  ],
   [/^eval\|bigint\|(divide#[0134]|inv#2|subtract#2|SQRT1_2#1|gamma#2|lgamma#1):/, BIGINT_QUOTIENT],
   [/^eval\|[^|]+\|(compile|evaluate|help|parser)#/, SANDBOX],
   [
@@ -228,7 +232,49 @@ export const EXAMPLE_PATTERNS: ReadonlyArray<VerdictPattern> = [
     BIGINT_MIX,
     /->native-/,
   ],
-  [/^eval\|bigint\|/, BIGINT_PROMOTE, /->(kind|value)-differs$/],
+  [
+    /^eval\|bigint\|(combinations#0|combinationsWithRep#0|gcd#0|gcd#1|gcd#2|lcm#0|lcm#1|lcm#2|multinomial#0|multinomial#1|permutations#0|permutations#1|rightLogShift#0|rightLogShift#2|xgcd#1):/,
+    v('by-design', 'Integer arithmetic and combinatorial selections preserve bigint. (#1875)'),
+    /^ok->kind-differs$/,
+  ],
+  [
+    /^eval\|bigint\|(bellNumbers#0|bellNumbers#1|composition#0):/,
+    v('gap', 'Bell numbers and compositions should count with bigint. (#1875)'),
+    /^ok->kind-differs$/,
+  ],
+  [
+    /^eval\|bigint\|(E#2|LN10#1|LN2#1|acot#2|acoth#0|acsc#0|arg#1|asec#2|cbrt#0|cbrt#2|cot#0|cot#1|coth#0|coth#1|csc#0|csc#1|csch#0|csch#1|e#2|expm1#0|expm1#2|hypot#0|hypot#2|log#4|log#5|log#6|log#7|log10#1|log10#3|log10#4|log1p#3|log1p#4|log2#1|log2#2|nthRoot#1|nthRoot#2|round#4|round#5|sec#0|sec#1|sech#0|sech#1):/,
+    v('by-design', 'Real approximations on promoted bigint inputs use BigNumber. (#1875)'),
+    /^ok->kind-differs$/,
+  ],
+  [
+    /^eval\|bigint\|(ctranspose#1|ctranspose#2|divide#2|divide#5|equal#3|intersect#0|larger#3|largerEq#3|pinv#2|smaller#3|smallerEq#3|subtract#0|subtract#1|subtract#4|transpose#1|unequal#3):/,
+    v('by-design', 'Exact rational arithmetic and collection elements preserve Fraction. (#1875)'),
+    /^ok->kind-differs$/,
+  ],
+  [
+    /^eval\|bigint\|(add#3|cbrt#6|multiply#4|range#5|splitUnit#0|to#0|to#2|toBest#0|toBest#1|toBest#3|toBest#4|unit#1):/,
+    v('by-design', 'Unit arithmetic preserves exact rational magnitudes. (#1875)'),
+    /^ok->kind-differs$/,
+  ],
+  [
+    /^eval\|bigint\|(clone#2):/,
+    v('gap', 'Degree conversion requires an approximate irrational scale. (#1875)'),
+    /^ok->kind-differs$/,
+  ],
+  [
+    /^eval\|bigint\|(identity#0|identity#1|ones#0|ones#1|squeeze#0|squeeze#2|zeros#0|zeros#1):/,
+    v('gap', 'Collection initializers should construct bigint zero and one elements. (#1875)'),
+    /^ok->kind-differs$/,
+  ],
+  [
+    /^eval\|bigint\|(mad#0|mad#1|median#0|median#1|quantileSeq#2):/,
+    v(
+      'gap',
+      'Order statistics should preserve bigint selections and exact rational interpolation. (#1875)'
+    ),
+    /^ok->kind-differs$/,
+  ],
   [
     /^eval\|BigNumber\|diag#/,
     v(
@@ -258,20 +304,6 @@ export const CLASS_VERDICTS: Readonly<Record<string, Verdict>> = {
     'by-design',
     'core decimal (#1824): valueOf is the number; decimal.js returns the string'
   ),
-  'BigNumber.prototype.toFraction()': v(
-    'equivalent',
-    'fraction(x) gives the exact Fraction 3/4; decimal.js returns [3, 4] as BigNumbers'
-  ),
-  'BigNumber.prototype.toFraction(100)': v(
-    'gap',
-    'best rational approximation with a maximum denominator (decimal.js toFraction(maxD): -1000/81); native fraction(x) is exact only'
-  ),
-  'BigNumber.prototype.toBinary(8)': v(
-    'gap',
-    'toBinary/toHex/toOctal(significantDigits): decimal.js rounds to sd digits in binary exponent notation (-0b1.100011p+3); native ignores the argument'
-  ),
-  'BigNumber.prototype.toHex(4)': v('gap', 'as toBinary(8)'),
-  'BigNumber.prototype.toOctal(3)': v('gap', 'as toBinary(8)'),
   'DenseMatrix.prototype.rows()': v(
     'gap',
     'mathjs rows() returns the rows as matrices; native rows() is the row count (row(M, i) gives one row)'
@@ -307,10 +339,7 @@ export const CLASS_PATTERNS: ReadonlyArray<VerdictPattern> = [
     /^BigNumber\.prototype\.(divToInt|dividedToIntegerBy)\(/,
     v('equivalent-route', 'fix(divide(a, b)); no single member'),
   ],
-  [
-    /^BigNumber\.prototype\.toNearest\(/,
-    v('gap', 'round to the nearest multiple of a step: no native member or function'),
-  ],
+
   [
     /^unit\.prefix\|.*tons?$/,
     v(
@@ -430,5 +459,8 @@ export const CONFIG_PATTERNS: ReadonlyArray<VerdictPattern> = [
     /^probe\|bigint\|(gcd|combinations)\(/,
     v('other-package', 'bigint results of number theory (pass-2 package "exact result types")'),
   ],
-  [/^probe\|bigint\|zeros\(/, BIGINT_PROMOTE],
+  [
+    /^probe\|bigint\|zeros\(2\)$/,
+    v('gap', 'Collection initializers should construct bigint zero elements (#1875).'),
+  ],
 ];

@@ -2133,9 +2133,12 @@ const mixedFractionLogGuards = {
   'Fraction, Fraction': logFractionBase,
 };
 
-/** The public `log` of a BigNumber or number with a BigNumber or number base. */
+/** Promote the real operands of a bigint logarithm, retaining the supplied binary64 value. */
 function logOfReals(x: number | BigNumber, base: number | BigNumber): BigNumber | Complex {
-  return (log as (a: number | BigNumber, b: number | BigNumber) => BigNumber | Complex)(x, base);
+  return logBigNumberBase(
+    typeof x === 'number' ? BigNumber.fromNumber(x) : x,
+    typeof base === 'number' ? BigNumber.fromNumber(base) : base
+  );
 }
 
 /** The factory's `any, any` row of `log`, resolved against the public `log` on first use. */
@@ -3078,11 +3081,29 @@ export const compare = mathTyped('compare', {
   // same as mathjs compare.
   'number, number': (a: f64, b: f64): i32 =>
     a === b ? 0 : tolEqualNumber(a, b) ? 0 : a > b ? 1 : -1,
-  'bigint, bigint': (a: i64, b: i64): i32 => (a > b ? 1 : a < b ? -1 : 0),
-  'Fraction, Fraction': (a: Fraction, b: Fraction): i32 => a.compare(b),
-  'BigNumber, BigNumber': (a: BigNumber, b: BigNumber): i32 =>
-    tolEqualBigNumber(a, b) ? 0 : a.compare(b),
-  'Unit, Unit': (a: Unit, b: Unit): i32 => unitCmp(a, b),
+  'bigint, bigint': (a: i64, b: i64): i32 | bigint => {
+    const sign = a > b ? 1 : a < b ? -1 : 0;
+    return liveConfig().number === 'bigint' ? BigInt(sign) : sign;
+  },
+  'Fraction, Fraction': (a: Fraction, b: Fraction): i32 | Fraction => {
+    const sign = a.compare(b);
+    return liveConfig().number === 'Fraction' ? new Fraction(sign) : sign;
+  },
+  'BigNumber, BigNumber': (a: BigNumber, b: BigNumber): i32 | BigNumber => {
+    const sign = tolEqualBigNumber(a, b) ? 0 : a.compare(b);
+    return liveConfig().number === 'BigNumber' ? BigNumber.fromNumber(sign) : sign;
+  },
+  'Unit, Unit': (a: Unit, b: Unit): i32 | BigNumber | Fraction => {
+    const sign = unitCmp(a, b);
+    switch (liveConfig().number) {
+      case 'BigNumber':
+        return BigNumber.fromNumber(sign);
+      case 'Fraction':
+        return new Fraction(sign);
+      default:
+        return sign;
+    }
+  },
   ...collectionBinaryRows('compare'),
 });
 
