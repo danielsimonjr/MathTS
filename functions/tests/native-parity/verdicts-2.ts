@@ -285,7 +285,7 @@ export const EXAMPLE_PATTERNS: ReadonlyArray<VerdictPattern> = [
     /^ok->kind-differs$/,
   ],
   [
-    /^eval\|bigint\|(mad#0|mad#1|median#0|median#1|quantileSeq#2):/,
+    /^eval\|bigint\|(mad#0|mad#1|median#0|median#1):/,
     v(
       'gap',
       'Order statistics should preserve bigint selections and exact rational interpolation. (#1875)'
