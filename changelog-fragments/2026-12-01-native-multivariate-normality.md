@@ -1,0 +1,1 @@
+- Normality tests, Mahalanobis distances and one-sample Hotelling tests accept boxed, dense and sparse matrix vectors.
