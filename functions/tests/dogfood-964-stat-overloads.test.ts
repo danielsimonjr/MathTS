@@ -174,7 +174,7 @@ describe('#964 the same defect in the other callers of toSamples', () => {
         ]),
     ],
     ['polymul', () => loose(polymul)([[1, 2]], [1, 1])],
-    ['newtonInterp', () => loose(newtonInterp)([[0], 1, 2], [0, 1, 4])],
+    ['newtonInterp', () => loose(newtonInterp)([[0], 1, 2], [0, 1, 4], 1.5)],
     ['polyFit', () => loose(polyFit)([[0], 1, 2], [0, 1, 4], 1)],
   ])('%s throws a TypeError for a nested Array entry', (name, call) => {
     expect(call).toThrow(TypeError);
