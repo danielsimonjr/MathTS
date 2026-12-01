@@ -7,6 +7,8 @@
  * `studentTTwoSidedP`-based significance testing (the tail computed directly).
  */
 import { NumericError } from '@danielsimonjr/mathts-core/internal';
+import { mathTyped } from '@danielsimonjr/mathts-core';
+import { vectorCoordinates, type ScientificVector } from '../typed/number-matrix.js';
 import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 import { pairwiseDot, sumSquaredDeviations } from '@danielsimonjr/mathts-core';
 import { matMul as matmul } from '@danielsimonjr/mathts-matrix';
@@ -120,18 +122,24 @@ function invertUnscaled(a: number[][]): number[][] {
  * the overall model F-statistic, and residuals.
  *
  * @param XInput - Design matrix (rows = observations, cols = predictors)
- * @param y - Response vector (length = number of observations)
+ * @param response - Response vector (length = number of observations)
  * @param opts - `intercept` (default true) prepends a column of ones to X
  *
  * @example
  * ols([[1, 1], [2, 0], [3, 1], [4, 0]], [6, 5, 10, 9])
  * // => coefficients ~= [1, 2, 3] (y = 1 + 2*x1 + 3*x2), r2 = 1
  */
-export function ols(
+export const ols = /* @__PURE__ */ mathTyped('ols', {
+  'any, any': olsValue,
+  'any, any, any': olsValue,
+}) as typeof olsValue;
+
+function olsValue(
   XInput: NativeMatrixInput<number[][]>,
-  y: number[],
+  response: ScientificVector,
   opts?: OlsOptions
 ): OlsResult {
+  const y = vectorCoordinates('ols', response);
   const X: number[][] = nativeMatrixRows(XInput);
   const n = X.length;
   if (n === 0) throw new Error('ols: empty design matrix');
