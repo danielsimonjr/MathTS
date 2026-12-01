@@ -1,0 +1,47 @@
+import { expect, it } from 'vitest';
+import * as m from '../dist/index.js';
+import { DenseMatrix, SparseMatrix } from '@danielsimonjr/mathts-matrix';
+
+const a = [1, 2, 6],
+  b = [2, 3, 1];
+for (const name of [
+  'weightedMean',
+  'weightedVariance',
+  'weightedMedian',
+  'weightedQuantile',
+  'cohensD',
+  'hedgesG',
+  'glassDelta',
+  'rankBiserial',
+] as const) {
+  it(name + ' reads samples and weights across dense and sparse orientations', () => {
+    const extra =
+      name === 'weightedQuantile' ? [0.5] : name === 'weightedVariance' ? [{ ddof: 1 }] : [];
+    const args = [a, b, ...extra];
+    const expected = Reflect.apply(m[name], undefined, args);
+    const scope = { a: m.matrix([a]), b: m.sparse(b.map((x) => [x])), opt: extra[0] };
+    const expr = name + '(a,b' + (extra.length ? ',opt' : '') + ')';
+    expect(m.evaluate(expr, scope)).toBe(expected);
+    expect(
+      Reflect.apply(m[name], undefined, [
+        DenseMatrix.fromArray([a]),
+        SparseMatrix.fromDense(DenseMatrix.fromArray(b.map((x) => [x]))),
+        ...extra,
+      ])
+    ).toBe(expected);
+  });
+}
+it('treats rows of a matrix as groups for eta squared', () => {
+  const expected = m.etaSquared([a, b]);
+  expect(m.etaSquared(m.sparse([a, b]))).toBe(expected);
+  expect(m.evaluate('etaSquared([[1,2,6],[2,3,1]])')).toBe(expected);
+  expect(() =>
+    m.weightedMean(
+      m.matrix([
+        [1, 2],
+        [3, 4],
+      ]),
+      b
+    )
+  ).toThrow(/vector/);
+});

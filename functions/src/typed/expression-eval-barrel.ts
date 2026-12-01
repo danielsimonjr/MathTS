@@ -18,6 +18,13 @@ export { typedTrigonometry } from './trigonometry.js';
 // Statistics functions (parallel-first)
 export * from './statistics.js';
 export { typedStatistics } from './statistics.js';
+export {
+  weightedMean,
+  weightedVariance,
+  weightedMedian,
+  weightedQuantile,
+} from '../stats/weighted-stats.js';
+export { cohensD, hedgesG, glassDelta, rankBiserial, etaSquared } from '../stats/effect-sizes.js';
 
 // Signal processing functions (parallel-first)
 export * from './signal.js';
