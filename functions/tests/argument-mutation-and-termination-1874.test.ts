@@ -66,9 +66,23 @@ describe('kolmogorovSmirnov2Test terminates (#1874)', () => {
     expect(same.pValue).toBe(1);
   });
 
+  it('uses a row and sparse column as two independent samples', () => {
+    const a = [1, 2, 3],
+      b = [2, 3, 4];
+    expect(
+      evaluate('kolmogorovSmirnov2Test(a,b)', {
+        a: matrix([a]),
+        b: matrix(
+          b.map((x) => [x]),
+          'sparse'
+        ),
+      })
+    ).toEqual(kolmogorovSmirnov2Test(a, b));
+  });
+
   it('from an expression, a nested literal is an argument error', { timeout: 2000 }, () => {
     expect(() => evaluate('kolmogorovSmirnov2Test([[4, 1], [1, 3]], [1, 2])')).toThrow(
-      /expects number data/
+      /expected a vector/
     );
   });
 });
