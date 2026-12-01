@@ -165,6 +165,7 @@ export {
   logdet,
 } from '../linalg-extra.js';
 export { ldl } from '../numeric/structured-solvers.js';
+export { rankdata, zscore } from '../descriptive-stats.js';
 export { gaussianProcessRegression, gpRegression } from '../stats/gaussian-process.js';
 export { ols } from '../ml/ols.js';
 export { logisticRegression } from '../ml/logistic-regression.js';
