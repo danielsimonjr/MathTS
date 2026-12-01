@@ -117,3 +117,21 @@ export { typedProbability } from './probability.js';
 // Unit dimensional-analysis functions (to, toBest)
 export * from './unit.js';
 export { typedUnit } from './unit.js';
+
+export {
+  gmeanExpression as gmean,
+  hmeanExpression as hmean,
+  semExpression as sem,
+  variationExpression as variation,
+  trimmedMeanExpression as trimmedMean,
+  momentExpression as moment,
+  skewnessExpression as skewness,
+  kurtosisExpression as kurtosis,
+  ptpExpression as ptp,
+  describeExpression as describe,
+  histogramExpression as histogram,
+  fTestExpression as fTest,
+  jarqueBeraExpression as jarqueBera,
+  kruskalWallisExpression as kruskalWallis,
+  wilcoxonExpression as wilcoxon,
+} from './descriptive-expressions.js';
