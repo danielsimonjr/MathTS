@@ -1,0 +1,31 @@
+# Native collection inputs in #1873
+
+At revision `aaf063e`, 145 public functions had a usable numeric-array reference call in this audit. Replacing those arrays with boxed dense matrices caused 91 direct calls to throw and nine to return a different value. Another 15 returned the same value in a JavaScript array. The other 30 matched. Expression evaluation could resolve eight of the 145 names. The original estimate of 119 functions came from a different inventory.
+
+| Function named in #1873 | Direct matrix call | Expression with matrix operands |
+| ----------------------- | ------------------ | ------------------------------- |
+| connectedComponents     | Array              | Array                           |
+| convolve                | Throws             | Array                           |
+| cross3D                 | Different value    | Array                           |
+| dct                     | Throws             | Array                           |
+| distance2D              | Different value    | Match                           |
+| lagrangeInterp          | Different value    | Match                           |
+| polyFit                 | Throws             | Array                           |
+| quickSelect             | Different value    | Match                           |
+
+`connectedComponents` illustrates why return shape needs a function-specific check. A graph can have components of unequal sizes, so the natural result is a list of vertex lists. By comparison, the coefficients of `polyFit` form one vector, and a test can check its storage and orientation.
+
+## Reproduce the inventory
+
+Run `bun run build`, then `bun functions/scripts/audit-matrix-inputs.mjs` from the repository root. The second command prints a tab-separated line for each probed export. It enumerates the native namespace, selects plain functions with a numeric-array fixture, and reuses the fixture for direct calls and expressions. The reference is a direct Array call. Each matrix call receives fresh arguments. The expression receives its matrices through scope variables. A five-second timeout isolates an unresponsive call in a replaceable worker.
+
+Of 168 candidate exports, 23 lacked a usable reference result for their chosen fixture. They are recorded as `invalid reference` and excluded from the 145 comparisons. For a function with multiple representative calls, the audit takes the first qualifying fixture. Functions with typed dispatch, callback arguments, or no qualifying fixture fall outside this inventory. A previously plain export that acquires typed dispatch needs a dedicated regression test for its supported call forms.
+
+## Reading the results
+
+- `match` means the result agrees after converting a top-level matrix to its Array representation. Dedicated tests verify concrete matrix storage, orientation and empty dimensions.
+- `array` means the Array input and boxed Matrix input both returned equivalent JavaScript arrays. A vector transform, a list of graph components and a list of decomposition records can have different return contracts.
+- `different value` and `throws` identify reproducible direct-call candidates for investigation. A numeric array may represent dimensions, a coordinate vector, or a matrix, so its role must be confirmed before changing dispatch.
+- `missing name` means the expression evaluator could not resolve the export. Many of these functions are MathTS extensions. This measures agreement between native entry points separately from comparison with mathjs.
+
+The baseline exercises boxed dense matrices. Individual function tests cover sparse matrices, matrix-package classes, mixed Array and Matrix operands, and configuration-dependent results.
