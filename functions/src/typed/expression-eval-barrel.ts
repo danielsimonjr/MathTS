@@ -108,3 +108,5 @@ export { typedProbability } from './probability.js';
 // Unit dimensional-analysis functions (to, toBest)
 export * from './unit.js';
 export { typedUnit } from './unit.js';
+
+export { gaussianProcessRegression, gpRegression } from '../stats/gaussian-process.js';
