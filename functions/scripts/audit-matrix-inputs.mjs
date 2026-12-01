@@ -152,11 +152,14 @@ async function startWorker() {
   return worker;
 }
 
-// Public results that are lists of groups, vertex IDs, modes, comparisons or matrices.
+// Public results that are lists of groups, vertex IDs, modes, comparisons, optimizer coordinates or matrices.
 const listResults = new Set([
   'connectedComponents',
+  'globalMinimize',
   'louvainCommunities',
   'maxClique',
+  'maximize',
+  'minimize',
   'mode',
   'tukeyHSD',
   'wavedec',

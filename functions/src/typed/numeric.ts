@@ -32,6 +32,12 @@ import { pivotTolerance } from '../algebra/solver/pivot-tolerance.js';
 import type { Matrix as FactoryMatrix } from '../utils/is.js';
 import { collectionSize, matrixRows, squareOrder, type MatrixArgument } from './number-matrix.js';
 import { factoryScope } from '../factories/scope.js';
+import {
+  optimizerBounds,
+  optimizerPoint,
+  type OptimizerBounds,
+  type OptimizerPoint,
+} from '../numeric/optimizer-inputs.js';
 import { numericJacobian } from '../numeric/numeric-jacobian.js';
 import { rosenbrockSolve } from '../numeric/solveODE.js';
 import { odeRmsNorm } from '../numeric/ode-norm.js';
@@ -386,18 +392,22 @@ export interface MinimizeOptions {
  * and a full result object, use `nelderMead` directly.
  *
  * @param f - Objective function (n-dimensional input)
- * @param x0 - Initial guess
+ * @param x0 - Initial coordinates as an array or matrix vector
  * @param opts - Options
  * @returns Approximate minimizer
  *
  * @example
  * minimize(x => (x[0]-1)**2 + (x[1]-2)**2, [0, 0]) // => ~[1, 2]
  */
-export function minimize(f: (x: number[]) => f64, x0: number[], opts?: MinimizeOptions): number[] {
+export function minimize(
+  f: (x: number[]) => f64,
+  x0: OptimizerPoint,
+  opts?: MinimizeOptions
+): number[] {
   const tol = opts?.tol ?? 1e-8;
   const maxIter = opts?.maxIter ?? 1000;
   const step = opts?.step ?? 0.1;
-  return nelderMead(f, x0, {
+  return nelderMead(f, optimizerPoint('minimize', x0), {
     tol,
     maxIter,
     step,
@@ -410,11 +420,15 @@ export function minimize(f: (x: number[]) => f64, x0: number[], opts?: MinimizeO
  * Maximize a function using Nelder-Mead (negates objective).
  *
  * @param f - Objective function
- * @param x0 - Initial guess
+ * @param x0 - Initial coordinates as an array or matrix vector
  * @param opts - Options
  * @returns Approximate maximizer
  */
-export function maximize(f: (x: number[]) => f64, x0: number[], opts?: MinimizeOptions): number[] {
+export function maximize(
+  f: (x: number[]) => f64,
+  x0: OptimizerPoint,
+  opts?: MinimizeOptions
+): number[] {
   return minimize((x) => -f(x), x0, opts);
 }
 
@@ -422,15 +436,16 @@ export function maximize(f: (x: number[]) => f64, x0: number[], opts?: MinimizeO
  * Global minimization using basin-hopping (random perturbation + local min).
  *
  * @param f - Objective function
- * @param bounds - Array of [min, max] for each dimension
- * @param opts - Options (maxIter controls number of hops)
+ * @param boundsInput - One row of lower and upper bounds per dimension
+ * @param opts - Number of hops and local minimizer options
  * @returns Approximate global minimizer
  */
 export function globalMinimize(
   f: (x: number[]) => f64,
-  bounds: [number, number][],
+  boundsInput: OptimizerBounds,
   opts?: MinimizeOptions & { nHops?: i32 }
 ): number[] {
+  const bounds = optimizerBounds(boundsInput);
   const nHops = opts?.nHops ?? 20;
 
   // Random initial point within bounds

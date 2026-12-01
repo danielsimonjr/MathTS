@@ -822,6 +822,18 @@ export const CALLS: Record<string, unknown[][]> = {
   ],
   bsplineEval: [[{ t: [0, 0, 1, 1], c: [0, 1], k: 1 }, [0.5]]],
   monteCarloIntegrate: [[() => 1, [[0, 1]], { n: 16, seed: 1 }]],
+  minimize: [[([x, y]: number[]) => (x - 1) ** 2 + (y + 2) ** 2, [3, 4]]],
+  maximize: [[([x, y]: number[]) => -((x - 1) ** 2 + (y + 2) ** 2), [3, 4]]],
+  globalMinimize: [
+    [
+      ([x, y]: number[]) => (x - 1) ** 2 + (y + 2) ** 2,
+      [
+        [1, 1],
+        [-2, -2],
+      ],
+      { nHops: 2 },
+    ],
+  ],
   interval: [[1, 2]],
   Interval: [],
   to: [[1, 'm']],
