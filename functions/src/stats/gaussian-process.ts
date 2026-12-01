@@ -19,6 +19,8 @@
  * with a matching `ConstantKernel(σ_f²)·RBF(ℓ)` (or `Matern`) kernel and
  * `alpha=α`.
  */
+import { mathTyped } from '@danielsimonjr/mathts-core';
+import { vectorCoordinates, type VectorMatrix } from '../typed/number-matrix.js';
 import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 import { cholesky } from '../typed/matrix-ops.js';
 
@@ -50,7 +52,7 @@ export interface GPPrediction {
 /** A fitted Gaussian-process regressor. */
 export interface GPModel {
   /** Predict the posterior mean/variance/std at the given test points. */
-  predict(Xstar: readonly (readonly number[])[]): GPPrediction;
+  predict(Xstar: NativeMatrixInput<readonly (readonly number[])[]>): GPPrediction;
   /** Log marginal likelihood log p(y | X) of the training data under the prior. */
   logMarginalLikelihood: number;
   /** The resolved kernel name. */
@@ -161,12 +163,19 @@ function normalizeTrainingInputs(
  * );
  * gp.predict([[-0.5], [10]]); // mean ≈ [1.5872, ~0], std ≈ [0.1453, 1.2247]
  */
-export function gaussianProcessRegression(
+export const gaussianProcessRegression = /* @__PURE__ */ mathTyped('gaussianProcessRegression', {
+  'any, any': fitGaussianProcess,
+  'any, any, any': fitGaussianProcess,
+}) as typeof fitGaussianProcess;
+
+function fitGaussianProcess(
   XInput: NativeMatrixInput<readonly (readonly number[])[]>,
-  y: readonly number[],
+  targets: readonly number[] | VectorMatrix,
   options: GPOptions = {}
 ): GPModel {
   const X: readonly (readonly number[])[] = nativeMatrixRows(XInput);
+  const y =
+    'toArray' in targets ? vectorCoordinates('gaussianProcessRegression', targets) : targets;
   const kernel = options.kernel ?? 'rbf';
   const ell = options.lengthScale ?? 1;
   const sf2 = options.signalVariance ?? 1;
@@ -205,7 +214,8 @@ export function gaussianProcessRegression(
   return {
     kernel,
     logMarginalLikelihood,
-    predict(Xstar: readonly (readonly number[])[]): GPPrediction {
+    predict(query: NativeMatrixInput<readonly (readonly number[])[]>): GPPrediction {
+      const Xstar = nativeMatrixRows(query);
       const m = Xstar.length;
       const mean = new Array<number>(m);
       const variance = new Array<number>(m);

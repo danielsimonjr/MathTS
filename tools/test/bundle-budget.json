@@ -17,7 +17,7 @@
     "autograd/dist/index.js": 75776,
     "autograd/package.json": 2304,
     "functions/dist/index.js": 2490368,
-    "functions/dist/subpath-evaluate.js": 1769472,
+    "functions/dist/subpath-evaluate.js": 1802240,
     "functions/package.json": 3840,
     "functions/dist/wasm/mathts-as.wasm": 73728,
     "expression/dist/index.js": 401408,
@@ -180,19 +180,19 @@
       "label": "functions/evaluate",
       "import": "import { evaluate } from '@danielsimonjr/mathts-functions/evaluate';",
       "platform": "node",
-      "maxBytes": 1540096
+      "maxBytes": 1572864
     },
     {
       "label": "functions/evaluate three names",
       "import": "import { evaluate, parse, compileExpr } from '@danielsimonjr/mathts-functions/evaluate';",
       "platform": "node",
-      "maxBytes": 1540096
+      "maxBytes": 1572864
     },
     {
       "label": "functions barrel evaluate",
       "import": "import { evaluate } from '@danielsimonjr/mathts-functions';",
       "platform": "node",
-      "maxBytes": 1540096
+      "maxBytes": 1572864
     },
     {
       "label": "expression evaluate",
