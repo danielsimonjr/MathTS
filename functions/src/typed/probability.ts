@@ -42,7 +42,7 @@ import {
 } from './exact-integers.js';
 import type { IMatrix as Matrix } from '@danielsimonjr/mathts-core';
 import { deepMap } from '../utils/collection.js';
-import { assertAllocSize, assertLoopOrder } from '../utils/limits.js';
+import { assertAllocSize, assertLoopOrder, dimensionNumber } from '../utils/limits.js';
 import { binomialBigInt, rangeProductBigInt } from '../probability/bigint-binomial.js';
 import { binomialLoop, roundedLoop } from '../probability/rounded-loop.js';
 import { activeRng, seedProcessRng } from '../probability/util/live-rng.js';
@@ -827,7 +827,7 @@ type Draw = (...args: number[]) => unknown;
  */
 function sized(fn: string, draw: (self: Draw, ...args: number[]) => unknown) {
   return mathTyped.referToSelf((self) => (size: unknown[] | Matrix, ...args: number[]) => {
-    const dims = (Array.isArray(size) ? size : (size.toArray() as unknown[])) as number[];
+    const dims = ((Array.isArray(size) ? size : size.toArray()) as number[]).map(dimensionNumber);
     assertAllocSize(fn, dims);
     const fill = (d: number): unknown =>
       d === dims.length
