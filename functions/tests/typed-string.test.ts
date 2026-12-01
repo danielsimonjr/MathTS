@@ -11,7 +11,7 @@
  * ≥ 20 tests total.
  */
 import { describe, it, expect } from 'vitest';
-import { BigNumber } from '@danielsimonjr/mathts-core';
+import { BigNumber, Complex } from '@danielsimonjr/mathts-core';
 import { bin, hex, oct, format, print, typedString } from '../src/typed/string.js';
 
 // =============================================================================
@@ -236,4 +236,23 @@ describe('typedString barrel', () => {
     expect(typeof typedString.format).toBe('function');
     expect(typeof typedString.print).toBe('function');
   });
+});
+
+it('uses the auto exponent bounds for decimal precision (#1876)', () => {
+  expect(format(BigNumber.parse('1234.5678'), 3)).toBe('1230');
+  expect(format(BigNumber.parse('1234.5678'), 3n)).toBe('1230');
+  expect(format(BigNumber.parse('1234.5678'), { precision: 3, upperExp: 3 })).toBe('1.23e+3');
+});
+
+it('passes both signed Complex components to a formatter (#1876)', () => {
+  const seen: number[] = [];
+  const z = new Complex(2, -3);
+  expect(
+    format(z, (x: number) => {
+      seen.push(x);
+      return x.toFixed(2);
+    })
+  ).toBe('2.00 - 3.00i');
+  expect(seen).toEqual([2, -3]);
+  expect(format(z, { notation: 'hex', wordSize: 8 })).toBe('0x2i8 + 0xfdi8i');
 });
