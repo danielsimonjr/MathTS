@@ -30,7 +30,14 @@ import { betaincScalar } from './wasm/special/scalars.js';
 import { fitLineScaled, linregressFromFit, unscaleLinregress } from './regression-extra.js';
 import { normalCDF as _normalCDF } from './typed/distributions.js';
 import { kendallPExact, kendallShouldUseExact } from './kendall-exact.js';
-import { hasNaN, numberVector } from './typed/number-matrix.js';
+import { matrixVector, matrixResult, type OutputMatrix } from './typed/vector-transform.js';
+import {
+  collectionSize,
+  vectorMatrixEntries,
+  type VectorMatrix,
+  hasNaN,
+  numberVector,
+} from './typed/number-matrix.js';
 import { assertAllocSize } from './utils/limits.js';
 import { readSkip } from './statistics/numeric-data.js';
 
@@ -330,6 +337,44 @@ function stableCovariance(a: number[], b: number[], ma: number, mb: number, scal
 export function cov(
   x: Vec | number[][],
   y?: Vec,
+  ddof?: number,
+  opts?: CovLayoutOptions
+): number | number[][];
+export function cov(
+  x: Vec | VectorMatrix,
+  y: Vec | VectorMatrix,
+  ddof?: number,
+  opts?: CovLayoutOptions
+): number;
+export function cov(
+  x: VectorMatrix,
+  y?: undefined,
+  ddof?: number,
+  opts?: CovLayoutOptions
+): number | OutputMatrix;
+export function cov(
+  x: Vec | number[][] | VectorMatrix,
+  y?: Vec | VectorMatrix,
+  ddof = 1,
+  opts: CovLayoutOptions = {}
+): number | number[][] | OutputMatrix {
+  if (matrixVector(x) && y === undefined && collectionSize(x).length === 2) {
+    const rows = covarianceArray(
+      nativeMatrixRows<number[][]>(x),
+      undefined,
+      ddof,
+      opts
+    ) as number[][];
+    return matrixResult(x, rows, [rows.length, rows.length]);
+  }
+  const a = matrixVector(x) ? (vectorMatrixEntries('cov', x) as number[]) : x;
+  const b = matrixVector(y) ? (vectorMatrixEntries('cov', y) as number[]) : y;
+  return covarianceArray(a, b, ddof, opts);
+}
+
+function covarianceArray(
+  x: Vec | number[][],
+  y?: Vec,
   ddof = 1,
   opts: CovLayoutOptions = {}
 ): number | number[][] {
@@ -349,7 +394,7 @@ export function cov(
   // sample variance. Only the first element decides the form, so a flat array of
   // non-numbers reaches numberVector and throws instead of taking the matrix branch.
   const isMatrixInput = x.length > 0 && (Array.isArray(x[0]) || ArrayBuffer.isView(x[0]));
-  if (!isMatrixInput) return cov(x as Vec, x as Vec, ddof) as number;
+  if (!isMatrixInput) return covarianceArray(x as Vec, x as Vec, ddof) as number;
   // matrix form: rows = observations, columns = variables (rowvar=false)
   const input = (x as number[][]).map((r, i) => numberVector(`cov row ${i}`, r));
   assertRectangular(input, 'cov');
@@ -380,18 +425,21 @@ export function cov(
  *     `np.corrcoef` layout. `corrcoef([[1,2,3],[4,5,6]], { rowvar: true })`
  *     returns the 2×2 matrix `[[1,1],[1,1]]`.
  */
+export function corrcoef(matrixInput: number[][], opts?: CovLayoutOptions): number[][];
+export function corrcoef(matrixInput: VectorMatrix, opts?: CovLayoutOptions): OutputMatrix;
 export function corrcoef(
   matrixInput: NativeMatrixInput<number[][]>,
   opts: CovLayoutOptions = {}
-): number[][] {
+): number[][] | OutputMatrix {
   const matrix: number[][] = nativeMatrixRows(matrixInput);
   matrix.forEach((r, i) => numberVector(`corrcoef row ${i}`, r));
   const c = cov(matrix, undefined, 1, opts) as number[][];
   const n = c.length;
   const d = c.map((row, i) => Math.sqrt(row[i]));
-  return Array.from({ length: n }, (_, i) =>
+  const rows = Array.from({ length: n }, (_, i) =>
     Array.from({ length: n }, (_, j) => c[i][j] / (d[i] * d[j]))
   );
+  return matrixVector(matrixInput) ? matrixResult(matrixInput, rows, [n, n]) : rows;
 }
 
 /**

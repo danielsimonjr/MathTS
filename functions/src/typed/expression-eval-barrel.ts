@@ -125,3 +125,7 @@ export { typedProbability } from './probability.js';
 // Unit dimensional-analysis functions (to, toBest)
 export * from './unit.js';
 export { typedUnit } from './unit.js';
+export {
+  covarianceExpression as cov,
+  correlationMatrixExpression as corrcoef,
+} from './covariance-expressions.js';
