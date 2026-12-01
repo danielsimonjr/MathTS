@@ -1,3 +1,4 @@
+import { mathTyped } from '@danielsimonjr/mathts-core';
 import { NumericError } from '@danielsimonjr/mathts-core/internal';
 import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 /**
@@ -447,7 +448,11 @@ export function katzCentrality(
  * const c3 = [[0,1,1],[1,0,1],[1,1,0]]; // C3 === K3 for n=3
  * isIsomorphic(k3, c3) // => true
  */
-export function isIsomorphic(
+export const isIsomorphic = /* @__PURE__ */ mathTyped('isIsomorphic', {
+  'any, any': isIsomorphicValue,
+}) as typeof isIsomorphicValue;
+
+function isIsomorphicValue(
   graphAInput: NativeMatrixInput<number[][]>,
   graphBInput: NativeMatrixInput<number[][]>
 ): boolean {
