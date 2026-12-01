@@ -3,9 +3,9 @@
   "mathjsVersion": "15.3.0",
   "counts": {
     "both-throw": 23,
-    "kind-differs": 2,
+    "kind-differs": 1,
     "mathjs-throws-native-returns": 2,
-    "ok": 487,
+    "ok": 488,
     "value-differs": 6
   },
   "entries": [
@@ -251,16 +251,6 @@
       "sample": {
         "mathjs": "Error: prod(A, dim) is not yet supported",
         "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":4},{\"k\":\"number\",\"v\":12},{\"k\":\"number\",\"v\":24}]}"
-      }
-    },
-    {
-      "key": "randomInt|bigint",
-      "cls": "kind-differs",
-      "verdict": "gap",
-      "note": "randomInt(1n, 6n) returns a number natively; mathjs returns a bigint",
-      "sample": {
-        "mathjs": "{\"k\":\"bigint\",\"v\":\"2\"}",
-        "native": "{\"k\":\"number\",\"v\":3}"
       }
     },
     {

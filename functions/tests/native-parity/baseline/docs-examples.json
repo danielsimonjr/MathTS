@@ -12,10 +12,10 @@
     "not-run": 10,
     "ok": 1787,
     "ok->both-throw": 123,
-    "ok->kind-differs": 123,
+    "ok->kind-differs": 122,
     "ok->mathjs-throws-native-returns": 283,
     "ok->value-differs": 34,
-    "same-as-default": 3065,
+    "same-as-default": 3066,
     "value-differs": 16,
     "value-differs->both-throw": 6,
     "value-differs->mathjs-throws-native-returns": 4
@@ -4439,16 +4439,6 @@
       "sample": {
         "mathjs": "{\"k\":\"number\",\"v\":4}",
         "native": "{\"k\":\"bigint\",\"v\":\"4\"}"
-      }
-    },
-    {
-      "key": "eval|bigint|randomInt#0: randomInt(10, 20)",
-      "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "randomInt returns a number for bigint bounds; the result should preserve bigint.",
-      "sample": {
-        "mathjs": "<random draw: value not recorded>",
-        "native": "<random draw: value not recorded>"
       }
     },
     {

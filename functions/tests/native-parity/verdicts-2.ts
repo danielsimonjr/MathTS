@@ -138,11 +138,6 @@ export const EXAMPLE_PATTERNS: ReadonlyArray<VerdictPattern> = [
     /->mathjs-throws-native-returns$/,
   ],
   [
-    /^eval\|bigint\|randomInt#0:/,
-    v('gap', 'randomInt returns a number for bigint bounds; the result should preserve bigint.'),
-    /->kind-differs$/,
-  ],
-  [
     /^eval\|bigint\|(sin|cos|tan|atan2)#/,
     v(
       'by-design',
@@ -356,10 +351,6 @@ export const OPTION_VERDICTS: Readonly<Record<string, Verdict>> = {
   'pickRandom|matrix': v(
     'needs-review',
     'pickRandom(Matrix, { number }) returns an Array natively, a Matrix in mathjs'
-  ),
-  'randomInt|bigint': v(
-    'gap',
-    'randomInt(1n, 6n) returns a number natively; mathjs returns a bigint'
   ),
   'solveODE|method RK23': v(
     'native-better',
