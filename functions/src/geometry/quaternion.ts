@@ -1,5 +1,13 @@
+import {
+  matrixResult,
+  matrixVector,
+  type OutputMatrix,
+  unaryVectorTransform,
+  binaryVectorTransform,
+} from '../typed/vector-transform.js';
 import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
-import { SQUARES_SAFE_MIN } from '@danielsimonjr/mathts-core';
+import { vectorMatrixEntries, type VectorMatrix } from '../typed/number-matrix.js';
+import { mathTyped, SQUARES_SAFE_MIN } from '@danielsimonjr/mathts-core';
 /**
  * Quaternion algebra and rotation conversions. This module is the one
  * definition of the quaternion conventions of the package:
@@ -69,7 +77,12 @@ function unitForm(q: Quat, name: string): [number, number, number, number] {
 }
 
 /** Hamilton product of two quaternions `[w, x, y, z]`. */
-export function quaternionMultiply(q1: Quat, q2: Quat): number[] {
+export const quaternionMultiply = /* @__PURE__ */ binaryVectorTransform(
+  'quaternionMultiply',
+  quaternionMultiplyValue
+);
+
+function quaternionMultiplyValue(q1: Quat, q2: Quat): number[] {
   const [w1, x1, y1, z1] = q1;
   const [w2, x2, y2, z2] = q2;
   return [
@@ -81,12 +94,22 @@ export function quaternionMultiply(q1: Quat, q2: Quat): number[] {
 }
 
 /** Quaternion conjugate `[w, −x, −y, −z]`. */
-export function quaternionConjugate(q: Quat): number[] {
+export const quaternionConjugate = /* @__PURE__ */ unaryVectorTransform(
+  'quaternionConjugate',
+  quaternionConjugateValue
+);
+
+function quaternionConjugateValue(q: Quat): number[] {
   return [q[0], -q[1], -q[2], -q[3]];
 }
 
 /** Unit-normalize a quaternion. Throws on the zero quaternion. */
-export function quaternionNormalize(q: Quat): number[] {
+export const quaternionNormalize = /* @__PURE__ */ unaryVectorTransform(
+  'quaternionNormalize',
+  quaternionNormalizeValue
+);
+
+function quaternionNormalizeValue(q: Quat): number[] {
   return unitForm(q, 'quaternionNormalize');
 }
 
@@ -97,7 +120,12 @@ export function quaternionNormalize(q: Quat): number[] {
  * @example
  * quaternionInverse([0, 1, 0, 0])  // [0, -1, 0, 0]
  */
-export function quaternionInverse(q: Quat): number[] {
+export const quaternionInverse = /* @__PURE__ */ unaryVectorTransform(
+  'quaternionInverse',
+  quaternionInverseValue
+);
+
+function quaternionInverseValue(q: Quat): number[] {
   // Two divisions by |q|: the square of |q| can overflow or underflow.
   const m = magnitude(q, 'quaternionInverse');
   return [q[0] / m / m, -q[1] / m / m, -q[2] / m / m, -q[3] / m / m];
@@ -108,7 +136,13 @@ export function quaternionInverse(q: Quat): number[] {
  * does not need unit length. Throws when the axis is zero or not finite,
  * because such an axis defines no rotation.
  */
-export function quaternionFromAxisAngle(axis: Vec3, angle: number): number[] {
+export const quaternionFromAxisAngle = /* @__PURE__ */ unaryVectorTransform(
+  'quaternionFromAxisAngle',
+  quaternionFromAxisAngleValue,
+  'number'
+);
+
+function quaternionFromAxisAngleValue(axis: Vec3, angle: number): number[] {
   const n = length([axis[0], axis[1], axis[2]]);
   if (!(n > 0) || !Number.isFinite(n)) {
     throw new Error('quaternionFromAxisAngle: axis must be finite and non-zero');
@@ -118,17 +152,30 @@ export function quaternionFromAxisAngle(axis: Vec3, angle: number): number[] {
 }
 
 /** Rotate a 3-vector by a quaternion: `q · [0, v] · q⁻¹`. */
-export function quaternionRotate(q: Quat, v: Vec3): number[] {
+export const quaternionRotate = /* @__PURE__ */ binaryVectorTransform(
+  'quaternionRotate',
+  quaternionRotateValue
+);
+
+function quaternionRotateValue(q: Quat, v: Vec3): number[] {
   const u = unitForm(q, 'quaternionRotate');
-  const r = quaternionMultiply(
-    quaternionMultiply(u, [0, v[0], v[1], v[2]]),
-    quaternionConjugate(u)
+  const r = quaternionMultiplyValue(
+    quaternionMultiplyValue(u, [0, v[0], v[1], v[2]]),
+    quaternionConjugateValue(u)
   );
   return [r[1], r[2], r[3]];
 }
 
 /** 3×3 rotation matrix for a quaternion `[w, x, y, z]`. The matrix acts on column vectors. */
-export function quaternionToRotationMatrix(q: Quat): number[][] {
+export const quaternionToRotationMatrix = /* @__PURE__ */ mathTyped('quaternionToRotationMatrix', {
+  any: (input: Quat | VectorMatrix) => {
+    if (!matrixVector(input)) return rotationRows(input);
+    const rows = rotationRows(vectorMatrixEntries('quaternionToRotationMatrix', input) as number[]);
+    return matrixResult(input, rows, [3, 3]);
+  },
+}) as ((q: Quat) => number[][]) & ((q: VectorMatrix) => OutputMatrix);
+
+function rotationRows(q: Quat): number[][] {
   const [w, x, y, z] = unitForm(q, 'quaternionToRotationMatrix');
   return [
     [1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)],
@@ -151,7 +198,13 @@ const SLERP_DOT_THRESHOLD = 0.9995;
  * quaternionSlerp([1,0,0,0], [0,1,0,0], 0)    // [1,0,0,0]
  * quaternionSlerp([1,0,0,0], [0,1,0,0], 1)    // [0,1,0,0]
  */
-export function quaternionSlerp(q1: Quat, q2: Quat, t: number): number[] {
+export const quaternionSlerp = /* @__PURE__ */ binaryVectorTransform(
+  'quaternionSlerp',
+  quaternionSlerpValue,
+  'number'
+);
+
+function quaternionSlerpValue(q1: Quat, q2: Quat, t: number): number[] {
   const a = unitForm(q1, 'quaternionSlerp');
   let b: number[] = unitForm(q2, 'quaternionSlerp');
   let d = dot4(a, b);
@@ -161,7 +214,7 @@ export function quaternionSlerp(q1: Quat, q2: Quat, t: number): number[] {
   }
   if (d > SLERP_DOT_THRESHOLD) {
     // The two unit inputs are less than 2 degrees apart, so the sum is not zero.
-    return quaternionNormalize(a.map((v, i) => v + t * (b[i] - v)));
+    return quaternionNormalizeValue(a.map((v, i) => v + t * (b[i] - v)));
   }
   const theta0 = Math.acos(d);
   const theta = theta0 * t;
@@ -190,7 +243,12 @@ const GIMBAL_LOCK_EPS = 1e-12;
  * @example
  * quaternionToEuler([1, 0, 0, 0])  // [0, 0, 0]
  */
-export function quaternionToEuler(q: Quat): [number, number, number] {
+export const quaternionToEuler = /* @__PURE__ */ unaryVectorTransform(
+  'quaternionToEuler',
+  quaternionToEulerValue
+);
+
+function quaternionToEulerValue(q: Quat): [number, number, number] {
   const [w, x, y, z] = unitForm(q, 'quaternionToEuler');
   const sinp = 2 * (w * y - z * x);
   if (sinp > 1 - GIMBAL_LOCK_EPS) return [0, Math.PI / 2, -2 * Math.atan2(x, w)];
@@ -215,7 +273,12 @@ export function quaternionToEuler(q: Quat): [number, number, number] {
  * @example
  * quaternionLog([1, 0, 0, 0])  // [0, 0, 0, 0]
  */
-export function quaternionLog(q: Quat): number[] {
+export const quaternionLog = /* @__PURE__ */ unaryVectorTransform(
+  'quaternionLog',
+  quaternionLogValue
+);
+
+function quaternionLogValue(q: Quat): number[] {
   const [w, x, y, z] = q;
   const lnMag = Math.log(magnitude(q, 'quaternionLog'));
   const vNorm = length([x, y, z]);
@@ -233,7 +296,12 @@ export function quaternionLog(q: Quat): number[] {
  * @example
  * quaternionExp([0, 0, 0, 0])  // [1, 0, 0, 0]
  */
-export function quaternionExp(q: Quat): number[] {
+export const quaternionExp = /* @__PURE__ */ unaryVectorTransform(
+  'quaternionExp',
+  quaternionExpValue
+);
+
+function quaternionExpValue(q: Quat): number[] {
   const [w, x, y, z] = q;
   const vNorm = length([x, y, z]);
   const ew = Math.exp(w);
@@ -251,8 +319,14 @@ export function quaternionExp(q: Quat): number[] {
  * @example
  * quaternionPow([0.70710678, 0, 0, 0.70710678], 0.5)  // [0.92387953, 0, 0, 0.38268343]
  */
-export function quaternionPow(q: Quat, t: number): number[] {
-  return quaternionExp(quaternionLog(q).map((v) => v * t));
+export const quaternionPow = /* @__PURE__ */ unaryVectorTransform(
+  'quaternionPow',
+  quaternionPowValue,
+  'number'
+);
+
+function quaternionPowValue(q: Quat, t: number): number[] {
+  return quaternionExpValue(quaternionLogValue(q).map((v) => v * t));
 }
 
 /**
@@ -267,7 +341,16 @@ export function quaternionPow(q: Quat, t: number): number[] {
  * @example
  * quaternionToAxisAngle([0, 0, 0, 1])  // { axis: [0, 0, 1], angle: π }
  */
-export function quaternionToAxisAngle(q: Quat): {
+export const quaternionToAxisAngle = /* @__PURE__ */ mathTyped('quaternionToAxisAngle', {
+  any: (input: Quat | VectorMatrix) =>
+    axisAngleValue(
+      matrixVector(input)
+        ? (vectorMatrixEntries('quaternionToAxisAngle', input) as number[])
+        : input
+    ),
+}) as (q: Quat | VectorMatrix) => ReturnType<typeof axisAngleValue>;
+
+function axisAngleValue(q: Quat): {
   axis: [number, number, number];
   angle: number;
 } {
@@ -294,14 +377,30 @@ export function quaternionToAxisAngle(q: Quat): {
  * small number.
  *
  * The function does not examine the matrix for orthogonality. Throws when the
- * matrix is not 3×3 or not finite.
+ * matrix is not 3×3 or not finite. A matrix input produces a four-entry column in the same storage.
  *
  * @example
  * quaternionFromRotationMatrix([[1, 0, 0], [0, 1, 0], [0, 0, 1]])  // [1, 0, 0, 0]
  */
-export function quaternionFromRotationMatrix(
-  mInput: NativeMatrixInput<readonly (readonly number[])[]>
-): number[] {
+export const quaternionFromRotationMatrix = /* @__PURE__ */ mathTyped(
+  'quaternionFromRotationMatrix',
+  {
+    any: (input: NativeMatrixInput<readonly (readonly number[])[]>) => {
+      const q = quaternionFromRows(input);
+      return matrixVector(input)
+        ? matrixResult(
+            input,
+            q.map((x) => [x]),
+            [4, 1]
+          )
+        : q;
+    },
+  }
+) as ((m: readonly (readonly number[])[]) => number[]) &
+  ((m: VectorMatrix) => OutputMatrix) &
+  ((m: NativeMatrixInput<readonly (readonly number[])[]>) => number[] | OutputMatrix);
+
+function quaternionFromRows(mInput: NativeMatrixInput<readonly (readonly number[])[]>): number[] {
   const m: readonly (readonly number[])[] = nativeMatrixRows(mInput);
   if (m.length !== 3 || m.some((row) => !row || row.length !== 3)) {
     throw new Error('quaternionFromRotationMatrix: matrix must be 3 by 3');
@@ -336,7 +435,12 @@ export function quaternionFromRotationMatrix(
  * @example
  * quaternionFromEuler([0, 0, Math.PI / 2])  // [0.70710678, 0, 0, 0.70710678]
  */
-export function quaternionFromEuler(euler: readonly number[]): number[] {
+export const quaternionFromEuler = /* @__PURE__ */ unaryVectorTransform(
+  'quaternionFromEuler',
+  quaternionFromEulerValue
+);
+
+function quaternionFromEulerValue(euler: readonly number[]): number[] {
   const [roll, pitch, yaw] = euler;
   if (!Number.isFinite(roll) || !Number.isFinite(pitch) || !Number.isFinite(yaw)) {
     throw new Error('quaternionFromEuler: angles must be finite');
