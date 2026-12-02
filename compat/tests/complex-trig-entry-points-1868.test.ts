@@ -18,6 +18,8 @@ it('keeps complex.js values on named, instance, selected-factory and prototype c
     });
   }
   expect(compat.complex(Infinity, 0).sinh().im).toBeNaN();
+  const large = compat.sinh(compat.complex(400, 0)) as ReturnType<typeof compat.complex>;
+  expect(large.sinh().im).toBeNaN();
 });
 
 it('keeps the mathjs real-promotion formula in named and instance calls', () => {

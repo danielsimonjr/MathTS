@@ -23,7 +23,7 @@ type TypedTrig = { signatures: Signatures; (...args: unknown[]): unknown };
 export function compatTrigSignatures(
   name: TrigName,
   base: TypedTrig,
-  ComplexClass: typeof Complex = Complex
+  ComplexClass: new (re: number, im: number) => Complex
 ): Signatures {
   if (name === 'acosh' || name === 'asech') {
     const real = base.signatures.number as (x: number) => unknown;
@@ -40,5 +40,12 @@ export function compatTrigSignatures(
       },
     };
   }
-  return { ...base.signatures, Complex: complexFormulas[name] };
+  const formula = complexFormulas[name];
+  return {
+    ...base.signatures,
+    Complex: (z: Complex) => {
+      const value = formula(z);
+      return new ComplexClass(value.re, value.im);
+    },
+  };
 }

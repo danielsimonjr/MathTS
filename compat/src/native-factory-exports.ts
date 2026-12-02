@@ -1,3 +1,4 @@
+import { CompatComplexBase } from './mathjs-complex-prototype.js';
 import type { Complex } from '@danielsimonjr/mathts-core';
 import { compatTrigSignatures } from './complex-trig-signatures.js';
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
@@ -22,7 +23,11 @@ function compatTrigFactory<T extends CompatFactoryExports['createAcosh']>(
     const typed = scope.typed as ReturnType<typeof factory_compatBridge.createCompatTyped>;
     return typed(
       name,
-      compatTrigSignatures(name, native(scope), scope.Complex as typeof Complex | undefined)
+      compatTrigSignatures(
+        name,
+        native(scope),
+        (scope.Complex as typeof Complex | undefined) ?? CompatComplexBase
+      )
     );
   }) as unknown as T;
 }
