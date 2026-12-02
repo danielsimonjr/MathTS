@@ -43,6 +43,9 @@ const internalsUrl = new URL('./mathjs-unit-oracle-internals.mjs', import.meta.u
 export const COMPAT_REDIRECTS = [
   '/src/defaultInstance.js',
   '/src/core/create.js',
+  // The pickRandom and format suites import these public names through utility modules.
+  '/src/utils/array.js',
+  '/src/utils/number.js',
   '/src/utils/factory.js',
   '/src/utils/is.js',
   '/src/error/ArgumentsError.js',
