@@ -10,6 +10,7 @@
  *
  * @packageDocumentation
  */
+import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import {
   matrixVector,
@@ -488,11 +489,18 @@ function stftValue(inputX: SampleInput, opts?: StftOptions): StftResult {
  *   call, and `nperseg` defaults to the frame width of `S`
  * @returns Reconstructed signal
  */
-export function istft(S: StftResult, opts?: StftOptions): number[] {
+export function istft(
+  S: { re: NativeMatrixInput<number[][]>; im: NativeMatrixInput<number[][]> },
+  opts?: StftOptions
+): number[] {
+  const re = nativeMatrixRows(S.re);
+  const im = nativeMatrixRows(S.im);
+  if (re.length !== im.length)
+    throw new RangeError('istft: real and imaginary frame counts must match');
   // A frame of stft holds nperseg bins, so the default frame length is the frame width.
-  const width = S.re.length > 0 ? S.re[0].length : 0;
+  const width = re.length > 0 ? re[0].length : 0;
   const nperseg = opts?.nperseg ?? (width > 0 ? width : 256);
-  if (S.re.length > 0 && width !== nperseg) {
+  if (re.length > 0 && width !== nperseg) {
     throw new RangeError(
       `istft: a frame of the input has ${width} bins but nperseg is ${nperseg}; the frame length must equal the bin count`
     );
@@ -503,18 +511,16 @@ export function istft(S: StftResult, opts?: StftOptions): number[] {
   if (step <= 0) throw new Error('istft: noverlap must be less than nperseg');
 
   const win = windowFunction(nperseg, winType);
-  const nFrames = S.re.length;
+  const nFrames = re.length;
   const outLength = nFrames > 0 ? (nFrames - 1) * step + nperseg : 0;
 
   const output = new Array<number>(outLength).fill(0);
   const normalizer = new Array<number>(outLength).fill(0);
 
   for (let f = 0; f < nFrames; f++) {
-    const frame = fftExactFloat64(
-      Float64Array.from(S.re[f]),
-      Float64Array.from(S.im[f]),
-      true
-    ).real;
+    if (re[f].length !== width || im[f].length !== width)
+      throw new RangeError('istft: all real and imaginary frames must have the same width');
+    const frame = fftExactFloat64(Float64Array.from(re[f]), Float64Array.from(im[f]), true).real;
     const start = f * step;
     for (let i = 0; i < nperseg; i++) {
       output[start + i] += frame[i] * win[i];

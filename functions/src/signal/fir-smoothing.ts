@@ -5,6 +5,9 @@
  * `firwinBandpass`, `firls`, and `remez` (the last is now the exact
  * Parks-McClellan / Remez exchange — see `./remez-exchange.ts`).
  */
+import { mathTyped } from '@danielsimonjr/mathts-core';
+import { matrixVector, vectorResult, type OutputMatrix } from '../typed/vector-transform.js';
+import { vectorMatrixEntries, type VectorMatrix } from '../typed/number-matrix.js';
 import { NumericError } from '@danielsimonjr/mathts-core/internal';
 import { sinc } from '../signal-filter-extra.js';
 import { convDirect } from './conv.js';
@@ -330,7 +333,28 @@ function solveWeightedBasis(
  * linear-phase filter against a dense trapezoid-quadrature sampling of the
  * specified bands, then maps the fitted basis coefficients back to taps.
  */
-export function firls(
+export const firls = /* @__PURE__ */ mathTyped('firls', {
+  'number, any, any': firlsValue,
+}) as typeof firlsArray &
+  ((n: number, bands: VectorMatrix, desired: readonly number[] | VectorMatrix) => OutputMatrix) &
+  ((n: number, bands: readonly number[], desired: VectorMatrix) => OutputMatrix) &
+  typeof firlsValue;
+
+function firlsValue(
+  n: number,
+  bands: readonly number[] | VectorMatrix,
+  desired: readonly number[] | VectorMatrix
+) {
+  const edges = matrixVector(bands) ? (vectorMatrixEntries('firls', bands) as number[]) : bands;
+  const response = matrixVector(desired)
+    ? (vectorMatrixEntries('firls', desired) as number[])
+    : desired;
+  const taps = firlsArray(n, edges, response);
+  if (matrixVector(bands)) return vectorResult(bands, taps);
+  return matrixVector(desired) ? vectorResult(desired, taps) : taps;
+}
+
+function firlsArray(
   numtaps: number,
   bands: readonly number[],
   desired: readonly number[]
@@ -359,12 +383,61 @@ export function firls(
  * `'differentiator'`, or `'hilbert'` (antisymmetric). Coefficients match
  * `scipy.signal.remez` to machine precision.
  */
-export function remez(
+export const remez = /* @__PURE__ */ mathTyped('remez', {
+  'number, any, any': remezValue,
+  'number, any, any, any': remezValue,
+  'number, any, any, any, string': remezValue,
+}) as {
+  (
+    numtaps: number,
+    bands: readonly number[],
+    desired: readonly number[],
+    weight?: readonly number[],
+    type?: RemezType
+  ): number[];
+  (
+    numtaps: number,
+    bands: VectorMatrix,
+    desired: FilterVector,
+    weight?: FilterVector,
+    type?: RemezType
+  ): OutputMatrix;
+  (
+    numtaps: number,
+    bands: FilterVector,
+    desired: VectorMatrix,
+    weight?: FilterVector,
+    type?: RemezType
+  ): OutputMatrix;
+  (
+    numtaps: number,
+    bands: FilterVector,
+    desired: FilterVector,
+    weight: VectorMatrix,
+    type?: RemezType
+  ): OutputMatrix;
+};
+
+type FilterVector = readonly number[] | VectorMatrix;
+
+function remezValue(
   numtaps: number,
-  bands: readonly number[],
-  desired: readonly number[],
-  weight?: readonly number[],
+  bands: FilterVector,
+  desired: FilterVector,
+  weight?: FilterVector,
   type: RemezType = 'bandpass'
-): number[] {
-  return remezExchange(numtaps, bands, desired, weight, type);
+): number[] | OutputMatrix {
+  const entries = (v: FilterVector) =>
+    matrixVector(v) ? numberVector('remez', vectorMatrixEntries('remez', v)) : v;
+  const taps = remezExchange(
+    numtaps,
+    entries(bands),
+    entries(desired),
+    weight === undefined ? undefined : entries(weight),
+    type
+  );
+  for (const input of [bands, desired, weight]) {
+    if (matrixVector(input)) return vectorResult(input, taps);
+  }
+  return taps;
 }

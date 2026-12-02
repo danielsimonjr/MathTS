@@ -1,3 +1,4 @@
+import { coreCollectionCalls } from './core-collection-calls.js';
 import type { Dual } from '@danielsimonjr/mathts-core';
 
 const xs = [1, 2, 3, 4];
@@ -283,7 +284,12 @@ export const CALLS: Record<string, unknown[][]> = {
   quad: [[(x: number) => x * x, 0, 1]],
   numericJacobian: [[(x: number[]) => [x[0] * x[0]], [1]]],
   hessian: [[(x: number[]) => x[0] * x[0] + x[1] * x[1], [1, 1]]],
-  gradient: [[(x: number[]) => x[0] * x[0], [1]]],
+  gradient: [
+    [
+      [0, 1, 9],
+      [0, 1, 3],
+    ],
+  ],
   fft: [[[1, 0, 0, 0]]],
   rfft: [[f64]],
   irfft: [[{ re: [10, -2, -2], im: [0, 2, 0] }, 4]],
@@ -377,6 +383,58 @@ export const CALLS: Record<string, unknown[][]> = {
   cummin: [[f64]],
   cumtrapz: [[f64]],
   normalQuantile: [[0.975]],
+  studentTTest: [
+    [[1, 2, 3, 4]],
+    [[1, 2, 3, 4], 2],
+    [
+      [1, 2, 3, 4],
+      [0, 1, 2, 3],
+    ],
+  ],
+  intersectLines2D: [
+    [
+      [0, 0],
+      [1, 1],
+      [0, 2],
+      [1, -1],
+    ],
+  ],
+  intersectSegments2D: [
+    [
+      [0, 0],
+      [2, 2],
+      [0, 2],
+      [2, 0],
+    ],
+  ],
+  nearestNeighbor: [
+    [
+      [
+        [0, 0],
+        [3, 4],
+      ],
+      [2, 4],
+    ],
+  ],
+  meanCI: [[[1, 2, 3, 4, 5], 0.95]],
+  studentTTestPaired: [
+    [
+      [1, 3, 5, 7],
+      [1, 2, 3, 4],
+    ],
+  ],
+  dagostinoTest: [[[0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89]]],
+  pointInPolygon: [
+    [
+      [1, 1],
+      [
+        [0, 0],
+        [2, 0],
+        [2, 2],
+        [0, 2],
+      ],
+    ],
+  ],
   studentTCDF: [[0, 10]],
   studentTQuantile: [[0.975, 10]],
   chiSquaredCDF: [[1, 2]],
@@ -548,6 +606,61 @@ export const CALLS: Record<string, unknown[][]> = {
       ],
     ],
   ],
+  pchip: [[[0, 1, 2], [1, 3, 5], 1.5]],
+  expfit: [
+    [
+      [0, 1, 2],
+      [2, 4, 8],
+    ],
+  ],
+  logfit: [
+    [
+      [1, Math.E, Math.E ** 2],
+      [1, 3, 5],
+    ],
+  ],
+  powerfit: [
+    [
+      [1, 2, 3],
+      [3, 12, 27],
+    ],
+  ],
+  leastSquares: [
+    [
+      [
+        [1, 0],
+        [0, 1],
+        [1, 1],
+      ],
+      [2, 3, 5],
+    ],
+  ],
+  griddata: [
+    [
+      [
+        [0, 0],
+        [1, 0],
+        [0, 1],
+        [1, 1],
+      ],
+      [0, 1, 2, 3],
+      [0, 1],
+      [0, 1],
+    ],
+  ],
+  interpolate: [
+    [
+      [0, 1, 2],
+      [1, 3, 5],
+    ],
+  ],
+  cspline: [
+    [
+      [0, 1, 2],
+      [1, 3, 5],
+    ],
+  ],
+  curvefit: [[(x: number, p: number[]) => p[0] * x + p[1], [0, 1, 2], [1, 3, 5], [0, 0]]],
   interpn: [
     [
       [
@@ -617,7 +730,7 @@ export const CALLS: Record<string, unknown[][]> = {
     ],
   ],
   ldl: [[A2]],
-  funm: [[I2, Math.exp]],
+  funm: [[A2, ({ re, im }: { re: number; im: number }) => ({ re, im })]],
   cosm: [[I2]],
   sinm: [[I2]],
   complexCos: [[0, 0]],
@@ -871,6 +984,56 @@ export const CALLS: Record<string, unknown[][]> = {
       [0, 1, 1],
     ],
   ],
+  orient2D: [
+    [
+      [0, 0],
+      [2, 0],
+      [0, 2],
+    ],
+  ],
+  orient3D: [
+    [
+      [0, 0, 0],
+      [1, 0, 0],
+      [0, 1, 0],
+      [0, 0, 1],
+    ],
+  ],
+  inCircle: [
+    [
+      [0, 0],
+      [2, 0],
+      [0, 2],
+      [0.5, 0.5],
+    ],
+  ],
+  barycentricCoordinates: [
+    [
+      [0.5, 0.5],
+      [0, 0],
+      [2, 0],
+      [0, 2],
+    ],
+  ],
+  pointInTriangle: [
+    [
+      [0.5, 0.5],
+      [0, 0],
+      [2, 0],
+      [0, 2],
+    ],
+  ],
+  polygonIsConvex: [
+    [
+      [
+        [0, 0],
+        [2, 0],
+        [1, 0.5],
+        [2, 2],
+        [0, 2],
+      ],
+    ],
+  ],
   convexHull: [
     [
       [
@@ -1008,3 +1171,7 @@ export const CALLS: Record<string, unknown[][]> = {
   setSize: [[[1, 2]]],
   setDistinct: [[[1, 1, 2]]],
 };
+
+for (const [name, operands] of Object.entries(coreCollectionCalls)) {
+  (CALLS[name] ??= []).push(operands);
+}
