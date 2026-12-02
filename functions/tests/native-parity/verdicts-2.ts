@@ -47,10 +47,6 @@ const FRACTION_PRINT = v(
   'equivalent',
   'mathjs prints a Fraction constant node as "2/1"; native keeps the literal text (form only)'
 );
-const DATATYPE = v(
-  'other-package',
-  'matrix(data, format, datatype) / sparse(data, datatype) ignore the datatype argument (pass-2 package "expression features")'
-);
 const IRRATIONAL_UNIT = v(
   'by-design',
   'An exact input scaled by pi has a decimal BigNumber magnitude in the native Unit. (#1875)'
@@ -215,7 +211,6 @@ export const EXAMPLE_PATTERNS: ReadonlyArray<VerdictPattern> = [
     /^eval\|BigNumber\|symbolicEqual#0/,
     v('native-better', 'G18: x*y and y*x are symbolically equal'),
   ],
-  [/^eval\|[^|]+\|(matrix#6|sparse#2)/, DATATYPE],
   [/^eval\|Fraction\|(resolve|derivative|simplifyCore|parse|simplify|print)#/, FRACTION_PRINT],
   [
     /^eval\|Fraction\|forEach#/,
