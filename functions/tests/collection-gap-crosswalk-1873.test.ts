@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { DenseMatrix, SparseMatrix } from '@danielsimonjr/mathts-matrix';
 import * as native from '../src/index.js';
 
-const sparse = (data: number[][]): unknown => SparseMatrix.fromDense(DenseMatrix.fromArray(data));
+const sparse = (data: number[][]) => SparseMatrix.fromDense(DenseMatrix.fromArray(data));
 const plain = (value: unknown): unknown => {
   if (Array.isArray(value)) return value.map(plain);
   if (value && typeof value === 'object' && 'toArray' in value) {
@@ -46,7 +46,8 @@ describe('collection gap crosswalk operand positions (#1873)', () => {
       [3, 6],
       [4, 8],
     ];
-    expect(plain(native.kron([[1, 2]], right))).toEqual(expected);
+    // The runtime accepts this overload, which the factory declaration omits.
+    expect(plain(Reflect.apply(native.kron, undefined, [[[1, 2]], right]))).toEqual(expected);
     expect(plain(evaluate('kron', [[[1, 2]], right]))).toEqual(expected);
   });
 });

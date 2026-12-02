@@ -7,24 +7,31 @@ covers a position.
 
 ## Reproduction
 
-From this checkout (`e3c8bbc06`, including #2055), the documented inventory command,
-using the current contract manifest and the pinned MathJS oracle, emits 50 fixture-gap
-rows. Forty-seven have dedicated evidence below; three remain genuine uncovered
-numeric collection positions. The distinction explains the often-quoted “47”
-filtered positions without changing the generator output.
+From base `e3c8bbc061a099f2150151975076c3c68a94d0af` (including #2055), the
+documented inventory command, using the current contract manifest and the pinned
+MathJS oracle, emits 52 fixture-gap rows. The crosswalk below links evidence for
+49 of those positions. Three positions remain within this filtered inventory and
+these fixtures.
 
 ```text
+audit_dir="$(mktemp -d)"
+cd functions
+NATIVE_COLLECTION_MANIFEST="$audit_dir/collection-manifest.jsonl" \
+  bunx vitest run tests/collection-contract-1873.test.ts --maxWorkers=1
+cd ..
+npm install --prefix "$audit_dir" --no-save typescript@5.7.3
+compiler="$audit_dir/node_modules/typescript"
 bun docs/reports/2026-12-01-native-collection-coverage/inventory.mjs \
-  /tmp/mathts-1873-ledger-only \
-  docs/reports/2026-12-01-native-collection-coverage/fixture-results.tsv \
-  /tmp/mathts-1873-ledger-only/ts-api.cjs \
-  --manifest=/tmp/mathts-1873-ledger-only/collection-manifest.jsonl --mathjs
+  "$PWD" docs/reports/2026-12-01-native-collection-coverage/fixture-results.tsv \
+  "$compiler" \
+  --manifest="$audit_dir/collection-manifest.jsonl" --mathjs
 ```
 
-The manifest itself was produced by `functions/tests/collection-contract-1873.test.ts`;
-the contract run passed 397 tests. The historical fixture-results input remains the
-generator's input, so this report does not claim that dedicated tests increased its
-observed count.
+The checker package follows the report's documented TypeScript checker setup;
+the manifest itself was produced by `functions/tests/collection-contract-1873.test.ts`.
+The contract run passed 397 tests. The historical `fixture-results.tsv` input remains
+the generator's input, so this report does not claim that dedicated tests increased
+its observed count.
 
 ## Per-position crosswalk
 
@@ -40,23 +47,28 @@ dedicated test file in this revision.
 | [#2053](https://github.com/danielsimonjr/MathTS/pull/2053) — `functions/tests/collection-sparse-values-1873.test.ts`   | `concat[1]`, `corr[1]`, `diff[1]`, `gcd[1]`, `kron[1]`, `lyap[1]`, `lyap[2]`, `pow[1]`, `sqrtm[1]`, `sylvester[1]`, `sylvester[2]`, `sylvester[3]`                                                                                            | Numeric values and shapes are checked through direct and expression routes with matrix-package `SparseMatrix`. `corr[2]` and `kron[2]` are covered there with Arrays (mixed operands), not sparse matrices.                 |
 | This branch — `functions/tests/collection-gap-crosswalk-1873.test.ts`                                                  | `corr[2]`, `gcd[2]`, `gcd[3]`, `kron[2]`                                                                                                                                                                                                      | Focused direct and expression checks close the missing operand-position evidence with matrix-package sparse values. Result-class ownership remains tracked by [#2005](https://github.com/danielsimonjr/MathTS/issues/2005). |
 
-These four rows contain 47 positions as written above. The two matrix statistical
-controls `std[2]` and `variance[2]` are also covered by
-the scalar-operand test's direct/expression cases. They are scalar normalization/axis
-controls, not numeric collection operands.
+The four table rows account for 45 positions. #2048 also tests `std[2]` and
+`variance[2]` as scalar axes and `std[3]` and `variance[3]` as normalization
+controls. Those four positions bring the evidence-backed total to 49.
 
-## Genuine remaining positions
+## Remaining positions in this crosswalk
 
-The inventory still reports these three positions as fixture gaps, and no merged test
-claims collection coverage for them:
+The shared inventory still reports three rounding positions. Existing tests
+exercise Array rounding and direct boxed-matrix cases, including
+[`factory-signatures-1860.test.ts`](../../functions/tests/factory-signatures-1860.test.ts)
+and [`issue-968-items.test.ts`](../../functions/tests/issue-968-items.test.ts).
+The remaining work is to verify the matrix-package overload with a precision
+argument through both direct calls and expressions.
 
-| Position   | Why it remains                                                                                                  |
-| ---------- | --------------------------------------------------------------------------------------------------------------- |
-| `ceil[1]`  | The current dedicated case checks scalar precision (`ceil(1.234, 2)`), not a collection in the first position.  |
-| `fix[1]`   | The current dedicated case checks scalar precision (`fix(-1.234, 2)`), not a collection in the first position.  |
-| `floor[1]` | The current dedicated case checks scalar precision (`floor(1.234, 2)`), not a collection in the first position. |
+| Position   | #2048 fixture                                          |
+| ---------- | ------------------------------------------------------ |
+| `ceil[1]`  | `ceil(1.234, 2)` tests the scalar precision argument.  |
+| `fix[1]`   | `fix(-1.234, 2)` tests the scalar precision argument.  |
+| `floor[1]` | `floor(1.234, 2)` tests the scalar precision argument. |
 
-`std[2]` and `variance[2]` are intentionally classified as scalar controls rather than
-remaining native collection gaps. Likewise, `gcd(18, 12, input)` has direct and
-expression numerical evidence across Array, boxed sparse, native dense, and native
-sparse families; its boxed result-family distinction is #2005, not an untested value.
+`gcd(18, 12, input)` has committed direct and expression numerical evidence with a
+matrix-package sparse input. The observed boxed result family is tracked in #2005.
+
+The mixed `kron` case also exposes a declaration gap. Its runtime accepts a
+matrix-package sparse right operand, while the factory overload currently lists
+Arrays and boxed matrices. The fixture verifies runtime dispatch.
