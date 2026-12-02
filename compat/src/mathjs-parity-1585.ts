@@ -5,6 +5,9 @@
  */
 
 import { isConstantNode, parse as nativeParse } from '@danielsimonjr/mathts-functions';
+import { adoptCompatMatrix } from './compat-matrix-model.js';
+import { compatMatrixConstructors } from './instance-symbols.js';
+
 interface ParityConfig {
   relTol?: number;
   number?: string;
@@ -211,9 +214,9 @@ export function createMathjsRange(deps: RangeDeps): (...args: unknown[]) => unkn
         typeof argArray[0] === 'string' &&
         (argArray.length === 1 || typeof argArray[1] === 'boolean')
       ) {
-        return target.call(thisArg, argArray[0]);
+        argArray = [argArray[0]];
       }
-      return target.apply(thisArg, argArray);
+      return adoptCompatMatrix(target.apply(thisArg, argArray), compatMatrixConstructors);
     },
     getOwnPropertyDescriptor(target, prop) {
       return Reflect.getOwnPropertyDescriptor(target, prop);

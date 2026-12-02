@@ -798,7 +798,9 @@ export function wrapCompatDenseMatrixClass(
       ) {
         inst._datatype = (rawData as { datatype: string }).datatype;
       }
-      decorateDenseInstance(inst, wrapperProto);
+      // A selected ImmutableDenseMatrix extends this constructor. Its super() call
+      // must keep the derived prototype installed by Reflect.construct.
+      if (newTarget.prototype === Wrapped.prototype) decorateDenseInstance(inst, wrapperProto);
       return inst;
     },
     apply() {
