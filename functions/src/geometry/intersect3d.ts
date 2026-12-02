@@ -7,6 +7,15 @@
  *
  * @packageDocumentation
  */
+import { mathTyped } from '@danielsimonjr/mathts-core';
+import { matrixVector } from '../typed/vector-transform.js';
+import { vectorMatrixEntries, type VectorMatrix } from '../typed/number-matrix.js';
+
+type PointInput = readonly number[] | VectorMatrix;
+
+function pointCoordinates(name: string, point: PointInput): readonly number[] {
+  return matrixVector(point) ? (vectorMatrixEntries(name, point) as number[]) : point;
+}
 
 const EPS = 1e-12;
 
@@ -47,13 +56,22 @@ export interface RayHit {
  * rayTriangleIntersect([0.25, 0.25, -1], [0, 0, 1], [0, 0, 0], [1, 0, 0], [0, 1, 0])
  * // { point: [0.25, 0.25, 0], t: 1 }
  */
-export function rayTriangleIntersect(
-  origin: readonly number[],
-  dir: readonly number[],
-  v0: readonly number[],
-  v1: readonly number[],
-  v2: readonly number[]
+export const rayTriangleIntersect = /* @__PURE__ */ mathTyped('rayTriangleIntersect', {
+  'any, any, any, any, any': rayTriangleIntersectValue,
+}) as typeof rayTriangleIntersectValue;
+
+function rayTriangleIntersectValue(
+  originInput: PointInput,
+  dirInput: PointInput,
+  v0Input: PointInput,
+  v1Input: PointInput,
+  v2Input: PointInput
 ): RayHit | null {
+  const origin = pointCoordinates('rayTriangleIntersect', originInput);
+  const dir = pointCoordinates('rayTriangleIntersect', dirInput);
+  const v0 = pointCoordinates('rayTriangleIntersect', v0Input);
+  const v1 = pointCoordinates('rayTriangleIntersect', v1Input);
+  const v2 = pointCoordinates('rayTriangleIntersect', v2Input);
   const e1 = sub(v1, v0);
   const e2 = sub(v2, v0);
   const pvec = cross(dir, e2);
@@ -84,12 +102,20 @@ export function rayTriangleIntersect(
  * rayPlaneIntersect([0, 0, -1], [0, 0, 1], [0, 0, 0], [0, 0, 1])
  * // { point: [0, 0, 0], t: 1 }
  */
-export function rayPlaneIntersect(
-  origin: readonly number[],
-  dir: readonly number[],
-  planePoint: readonly number[],
-  planeNormal: readonly number[]
+export const rayPlaneIntersect = /* @__PURE__ */ mathTyped('rayPlaneIntersect', {
+  'any, any, any, any': rayPlaneIntersectValue,
+}) as typeof rayPlaneIntersectValue;
+
+function rayPlaneIntersectValue(
+  originInput: PointInput,
+  dirInput: PointInput,
+  planePointInput: PointInput,
+  planeNormalInput: PointInput
 ): RayHit | null {
+  const origin = pointCoordinates('rayPlaneIntersect', originInput);
+  const dir = pointCoordinates('rayPlaneIntersect', dirInput);
+  const planePoint = pointCoordinates('rayPlaneIntersect', planePointInput);
+  const planeNormal = pointCoordinates('rayPlaneIntersect', planeNormalInput);
   const denom = dot(dir, planeNormal);
   if (Math.abs(denom) < EPS) return null; // ray parallel to the plane
   const t = dot(sub(planePoint, origin), planeNormal) / denom;
@@ -120,12 +146,20 @@ function clamp01(x: number): number {
  * segmentSegmentClosest([0,0,0], [1,1,0], [0,1,0], [1,0,0])
  * // { point1: [0.5, 0.5, 0], point2: [0.5, 0.5, 0], distance: 0 }
  */
-export function segmentSegmentClosest(
-  p1: readonly number[],
-  p2: readonly number[],
-  q1: readonly number[],
-  q2: readonly number[]
+export const segmentSegmentClosest = /* @__PURE__ */ mathTyped('segmentSegmentClosest', {
+  'any, any, any, any': segmentSegmentClosestValue,
+}) as typeof segmentSegmentClosestValue;
+
+function segmentSegmentClosestValue(
+  p1Input: PointInput,
+  p2Input: PointInput,
+  q1Input: PointInput,
+  q2Input: PointInput
 ): SegmentClosestResult {
+  const p1 = pointCoordinates('segmentSegmentClosest', p1Input);
+  const p2 = pointCoordinates('segmentSegmentClosest', p2Input);
+  const q1 = pointCoordinates('segmentSegmentClosest', q1Input);
+  const q2 = pointCoordinates('segmentSegmentClosest', q2Input);
   const d1 = sub(p2, p1); // direction of segment 1
   const d2 = sub(q2, q1); // direction of segment 2
   const r = sub(p1, q1);
