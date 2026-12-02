@@ -10,6 +10,11 @@ const b = [
 ];
 const v = [1, 2, 3];
 const w = [2, 3, 1];
+// One nonzero weight makes every sample deterministic in all storage formats.
+const weights = [
+  [0, 0],
+  [1, 0],
+];
 const scalarIncrement = (value: number) => value + 1;
 const fixtures: Record<string, unknown[][]> = {};
 for (const name of [
@@ -74,6 +79,11 @@ Object.assign(fixtures, {
   expm: [[a]],
   ifft: [[v]],
   partitionSelect: [[v, 1]],
+  pickRandom: [
+    [a, weights],
+    [a, weights, 2],
+    [a, 2, weights],
+  ],
   unit: [[a]],
   isBounded: [[a]],
   zpk2tf: [[[1], [-1, 2], 2]],

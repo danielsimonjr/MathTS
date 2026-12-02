@@ -1,6 +1,5 @@
 {
   "matrix": "constructor of the boxed matrix class: the result kind is the purpose of the call",
-  "pickRandom": "random result: two calls do not compare",
   "random": "random result: two calls do not compare",
   "randomInt": "random result: two calls do not compare"
 }
