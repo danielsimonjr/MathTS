@@ -3,9 +3,8 @@
   "mathjsVersion": "15.3.0",
   "counts": {
     "both-throw": 23,
-    "kind-differs": 1,
     "mathjs-throws-native-returns": 2,
-    "ok": 488,
+    "ok": 489,
     "value-differs": 6
   },
   "entries": [
@@ -233,16 +232,6 @@
       "sample": {
         "mathjs": "TypeError: Cannot convert 12 of type \"bigint\"; valid input types are string, number, BigNumber, Fraction",
         "native": "TypeError: Cannot convert 12 of type \"bigint\"; valid input types are string, number, BigNumber, Fraction"
-      }
-    },
-    {
-      "key": "pickRandom|matrix",
-      "cls": "kind-differs",
-      "verdict": "needs-review",
-      "note": "pickRandom(Matrix, { number }) returns an Array natively, a Matrix in mathjs",
-      "sample": {
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":2}]}",
-        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":4}]}"
       }
     },
     {

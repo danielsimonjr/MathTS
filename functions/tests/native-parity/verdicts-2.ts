@@ -342,10 +342,6 @@ export const OPTION_VERDICTS: Readonly<Record<string, Verdict>> = {
   'eigs|complex': v('equivalent', 'the same eigenvalues +-i in another order'),
 
   'isNumeric|every kind': v('equivalent', 'isNumeric(chain) is false natively; mathjs throws'),
-  'pickRandom|matrix': v(
-    'needs-review',
-    'pickRandom(Matrix, { number }) returns an Array natively, a Matrix in mathjs'
-  ),
   'solveODE|method RK23': v(
     'native-better',
     "y(1) of y' = -y: native RK23 is within 1e-4 of exp(-1); mathjs RK23 with its default tolerances is not"

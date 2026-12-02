@@ -2,20 +2,19 @@
   "description": "Native parity pass 2: the mathjs 15.3.0 embedded documentation examples, evaluated on both sides under the default config and (as changes of class) under BigNumber, Fraction, bigint, matrix:Array; plus parse/print capability. functions/tests/native-parity/docs-examples.test.ts.",
   "mathjsVersion": "15.3.0",
   "counts": {
-    "kind-differs": 11,
-    "kind-differs->both-throw": 6,
-    "kind-differs->mathjs-throws-native-returns": 8,
-    "kind-differs->ok": 8,
+    "kind-differs": 8,
+    "kind-differs->mathjs-throws-native-returns": 6,
+    "kind-differs->ok": 5,
     "native-missing": 18,
     "native-missing->both-throw": 4,
     "needs-unsafe": 119,
     "not-run": 10,
-    "ok": 1787,
-    "ok->both-throw": 123,
+    "ok": 1790,
+    "ok->both-throw": 129,
     "ok->kind-differs": 121,
-    "ok->mathjs-throws-native-returns": 283,
+    "ok->mathjs-throws-native-returns": 285,
     "ok->value-differs": 34,
-    "same-as-default": 3067,
+    "same-as-default": 3070,
     "value-differs": 16,
     "value-differs->both-throw": 6,
     "value-differs->mathjs-throws-native-returns": 4
@@ -241,7 +240,7 @@
     },
     {
       "key": "eval|BigNumber|pickRandom#2: pickRandom([1, 3, 1, 6], 2)",
-      "cls": "kind-differs->mathjs-throws-native-returns",
+      "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function pickRandom (expected: number or Array or Matrix or Object or bigint or string or boole...",
         "native": "<random draw: value not recorded>"
@@ -257,7 +256,7 @@
     },
     {
       "key": "eval|BigNumber|pickRandom#4: pickRandom([1, 3, 1, 6], 2, [2, 3, 2, 1])",
-      "cls": "kind-differs->both-throw",
+      "cls": "ok->both-throw",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function pickRandom (expected: number or Array or Matrix or Object or bigint or string or boole...",
         "native": "TypeError: weights must be an array of non-negative numbers"
@@ -265,7 +264,7 @@
     },
     {
       "key": "eval|BigNumber|pickRandom#5: pickRandom([1, 3, 1, 6], [2, 3, 2, 1], 2)",
-      "cls": "kind-differs->both-throw",
+      "cls": "ok->both-throw",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function pickRandom (expected: number or bigint or string or boolean, actual: BigNumber, index: 2)",
         "native": "TypeError: weights must be an array of non-negative numbers"
@@ -2199,7 +2198,7 @@
     },
     {
       "key": "eval|Fraction|pickRandom#2: pickRandom([1, 3, 1, 6], 2)",
-      "cls": "kind-differs->mathjs-throws-native-returns",
+      "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function pickRandom (expected: number or Array or Matrix or Object or bigint or string or boole...",
         "native": "<random draw: value not recorded>"
@@ -2215,7 +2214,7 @@
     },
     {
       "key": "eval|Fraction|pickRandom#4: pickRandom([1, 3, 1, 6], 2, [2, 3, 2, 1])",
-      "cls": "kind-differs->both-throw",
+      "cls": "ok->both-throw",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function pickRandom (expected: number or Array or Matrix or Object or bigint or string or boole...",
         "native": "TypeError: weights must be an array of non-negative numbers"
@@ -2223,7 +2222,7 @@
     },
     {
       "key": "eval|Fraction|pickRandom#5: pickRandom([1, 3, 1, 6], [2, 3, 2, 1], 2)",
-      "cls": "kind-differs->both-throw",
+      "cls": "ok->both-throw",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function pickRandom (expected: number or bigint or string or boolean, actual: Fraction, index: 2)",
         "native": "TypeError: weights must be an array of non-negative numbers"
@@ -4333,7 +4332,7 @@
     },
     {
       "key": "eval|bigint|pickRandom#4: pickRandom([1, 3, 1, 6], 2, [2, 3, 2, 1])",
-      "cls": "kind-differs->both-throw",
+      "cls": "ok->both-throw",
       "sample": {
         "mathjs": "Error: Weights must be an array of positive numbers",
         "native": "TypeError: weights must be an array of non-negative numbers"
@@ -4341,7 +4340,7 @@
     },
     {
       "key": "eval|bigint|pickRandom#5: pickRandom([1, 3, 1, 6], [2, 3, 2, 1], 2)",
-      "cls": "kind-differs->both-throw",
+      "cls": "ok->both-throw",
       "sample": {
         "mathjs": "Error: Weights must be an array of positive numbers",
         "native": "TypeError: weights must be an array of non-negative numbers"
@@ -5364,36 +5363,6 @@
       }
     },
     {
-      "key": "eval|default|pickRandom#2: pickRandom([1, 3, 1, 6], 2)",
-      "cls": "kind-differs",
-      "verdict": "other-package",
-      "note": "expression matrix literals are Arrays natively under the default matrix: \"Matrix\" (pass-2 package \"expression features\")",
-      "sample": {
-        "mathjs": "<random draw: value not recorded>",
-        "native": "<random draw: value not recorded>"
-      }
-    },
-    {
-      "key": "eval|default|pickRandom#4: pickRandom([1, 3, 1, 6], 2, [2, 3, 2, 1])",
-      "cls": "kind-differs",
-      "verdict": "other-package",
-      "note": "expression matrix literals are Arrays natively under the default matrix: \"Matrix\" (pass-2 package \"expression features\")",
-      "sample": {
-        "mathjs": "<random draw: value not recorded>",
-        "native": "<random draw: value not recorded>"
-      }
-    },
-    {
-      "key": "eval|default|pickRandom#5: pickRandom([1, 3, 1, 6], [2, 3, 2, 1], 2)",
-      "cls": "kind-differs",
-      "verdict": "other-package",
-      "note": "expression matrix literals are Arrays natively under the default matrix: \"Matrix\" (pass-2 package \"expression features\")",
-      "sample": {
-        "mathjs": "<random draw: value not recorded>",
-        "native": "<random draw: value not recorded>"
-      }
-    },
-    {
       "key": "eval|default|planckTemperature#0: planckTemperature",
       "cls": "value-differs",
       "verdict": "native-better",
@@ -5591,36 +5560,6 @@
       "sample": {
         "mathjs": "{\"k\":\"Object\",\"v\":[[\"L\",{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":0}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0.5},{\"k\":\"number...",
         "native": "{\"k\":\"Object\",\"v\":[[\"L\",{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":0}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0.5},{\"k\":\"number..."
-      }
-    },
-    {
-      "key": "eval|matrix:Array|pickRandom#2: pickRandom([1, 3, 1, 6], 2)",
-      "cls": "kind-differs->ok",
-      "verdict": "equivalent",
-      "note": "under matrix: \"Array\" the containers agree (the default-config kind difference disappears)",
-      "sample": {
-        "mathjs": "<random draw: value not recorded>",
-        "native": "<random draw: value not recorded>"
-      }
-    },
-    {
-      "key": "eval|matrix:Array|pickRandom#4: pickRandom([1, 3, 1, 6], 2, [2, 3, 2, 1])",
-      "cls": "kind-differs->ok",
-      "verdict": "equivalent",
-      "note": "under matrix: \"Array\" the containers agree (the default-config kind difference disappears)",
-      "sample": {
-        "mathjs": "<random draw: value not recorded>",
-        "native": "<random draw: value not recorded>"
-      }
-    },
-    {
-      "key": "eval|matrix:Array|pickRandom#5: pickRandom([1, 3, 1, 6], [2, 3, 2, 1], 2)",
-      "cls": "kind-differs->ok",
-      "verdict": "equivalent",
-      "note": "under matrix: \"Array\" the containers agree (the default-config kind difference disappears)",
-      "sample": {
-        "mathjs": "<random draw: value not recorded>",
-        "native": "<random draw: value not recorded>"
       }
     },
     {
