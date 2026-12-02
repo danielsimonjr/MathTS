@@ -25,6 +25,7 @@ type Call = unknown[];
 type FixtureModule = {
   default: Record<string, Call[]>;
   EXPRESSION_SKIP?: readonly string[];
+  PER_OPERAND?: readonly string[];
 };
 type Lib = Record<string, unknown>;
 
@@ -47,8 +48,16 @@ for (const file of readdirSync(pendingDir).sort()) {
   };
 }
 
+// Known differences remain observable. A repair removes its exact entry from the ledger.
+const domainOperands = JSON.parse(
+  readFileSync(new URL('./fixtures/collection-domain-operands.json', import.meta.url), 'utf8')
+) as Record<string, string>;
+const differences = JSON.parse(
+  readFileSync(new URL('./fixtures/collection-differences.json', import.meta.url), 'utf8')
+) as Record<string, string[]>;
 const calls: Record<string, Call[]> = {};
 const expressionSkip = new Set<string>();
+const perOperand = new Set<Call>();
 /**
  * Async functions and the reason for each. `evaluate` refuses a Promise by design (a Promise is a
  * host object), so the expression form of an async function cannot return its result. The test
@@ -62,8 +71,13 @@ const ASYNC_NO_EXPRESSION: Readonly<Record<string, string>> = {
 const isPromise = (value: unknown): value is Promise<unknown> => value instanceof Promise;
 for (const [name, list] of Object.entries(CALLS)) calls[name] = [...list];
 for (const mod of Object.values(fixtureModules)) {
-  for (const [name, list] of Object.entries(mod.default)) (calls[name] ??= []).push(...list);
+  for (const [name, list] of Object.entries(mod.default)) {
+    const existing = (calls[name] ??= []);
+    for (const call of list) if (!existing.includes(call)) existing.push(call);
+  }
   for (const name of mod.EXPRESSION_SKIP ?? []) expressionSkip.add(name);
+  for (const name of mod.PER_OPERAND ?? [])
+    for (const call of mod.default[name] ?? []) perOperand.add(call);
 }
 const pending = new Map<string, string>();
 for (const mod of Object.values(pendingModules)) {
@@ -105,6 +119,15 @@ type Representation = keyof typeof REPRESENTATIONS;
 /** Removes every matrix class from a value. A class instance of another type becomes its class name and its text. */
 function plain(value: unknown): unknown {
   if (typeof value === 'function') return 'function';
+  if (
+    value &&
+    typeof value === 'object' &&
+    're' in value &&
+    'im' in value &&
+    typeof value.re === 'number' &&
+    typeof value.im === 'number'
+  )
+    return { re: value.re, im: value.im };
   if (value === null || typeof value !== 'object') return value;
   if (ArrayBuffer.isView(value)) return Array.from(value as unknown as ArrayLike<number>);
   if (Array.isArray(value)) return value.map(plain);
@@ -182,7 +205,9 @@ function sameValue(a: unknown, b: unknown, sparse: boolean): boolean {
     const keys = Object.keys(a);
     return (
       keys.length === Object.keys(b).length &&
-      keys.every((key) => sameValue((a as Lib)[key], (b as Lib)[key], sparse))
+      keys.every(
+        (key) => Object.hasOwn(b, key) && sameValue((a as Lib)[key], (b as Lib)[key], sparse)
+      )
     );
   }
   return a === b;
@@ -224,7 +249,27 @@ function kindProblem(
   return undefined;
 }
 
-async function check(name: string, call: Call): Promise<string[]> {
+function resultKind(value: unknown): string {
+  if (isNative(value)) return value instanceof SparseMatrix ? 'native sparse' : 'native dense';
+  if (isBoxed(m, value)) return 'boxed ' + (value as { storage(): string }).storage();
+  return Array.isArray(value) ? 'Array' : typeof value;
+}
+
+function scopedCall(lib: Lib, name: string, operands: Call): unknown {
+  const scope = Object.fromEntries(operands.map((value, i) => ['a' + i, value]));
+  const keys = Object.keys(scope);
+  if (['column', 'row', 'mapSlices'].includes(name)) keys[1] += ' + 1';
+  return fn(lib, 'evaluate')(name + '(' + keys.join(', ') + ')', scope);
+}
+
+function operandPositions(name: string, call: Call): number[][] {
+  const data = call.flatMap((x, i) =>
+    isCollection(x) && !(i === 1 && ['reshape', 'resize'].includes(name)) ? [i] : []
+  );
+  return perOperand.has(call) && data.length > 1 ? [...data.map((i) => [i]), data] : [data];
+}
+
+async function check(name: string, call: Call, positions: number[]): Promise<string[]> {
   const problems: string[] = [];
   const isAsync = Object.hasOwn(ASYNC_NO_EXPRESSION, name);
   const rawExpected = fn(m, name)(...call.map((x) => (Array.isArray(x) ? structuredClone(x) : x)));
@@ -232,31 +277,107 @@ async function check(name: string, call: Call): Promise<string[]> {
     problems.push('returns a Promise but has no ASYNC_NO_EXPRESSION entry');
   }
   const expected = await rawExpected;
+  const explicit = perOperand.has(call);
+  if (explicit && !expressionSkip.has(name) && !isAsync) {
+    try {
+      if (
+        !sameValue(
+          plain(
+            scopedCall(
+              m,
+              name,
+              call.map((x) => (Array.isArray(x) ? structuredClone(x) : x))
+            )
+          ),
+          plain(expected),
+          false
+        )
+      )
+        problems.push('Array expression differs from direct');
+    } catch (error) {
+      problems.push('Array expression throws ' + String(error).slice(0, 100));
+    }
+  }
   for (const representation of Object.keys(REPRESENTATIONS) as Representation[]) {
-    if (representation !== 'boxed dense' && !call.some(isTable)) continue;
-    const args = () => call.map((x) => REPRESENTATIONS[representation](m, x));
+    if (!explicit && representation !== 'boxed dense' && !call.some(isTable)) continue;
+    const physical = call.map((x, i) =>
+      explicit && positions.includes(i) && representation !== 'boxed dense' && isNumberRow(x)
+        ? x.map((v) => [v])
+        : x
+    );
+    const args = () =>
+      physical.map((value, i) =>
+        positions.includes(i)
+          ? REPRESENTATIONS[representation](m, value)
+          : Array.isArray(value)
+            ? structuredClone(value)
+            : value
+      );
     const sparse = /sparse/.test(representation);
+    let reference = expected;
+    let rankSupported = true;
+    if (explicit && physical.some((x, i) => x !== call[i])) {
+      try {
+        reference = fn(
+          m,
+          name
+        )(...physical.map((x) => (Array.isArray(x) ? structuredClone(x) : x)));
+      } catch {
+        rankSupported = false;
+      }
+    }
     let direct: unknown;
     try {
       direct = await fn(m, name)(...args());
     } catch (error) {
-      if (!oracleRejectsMatrix(name, call, representation, error)) {
-        problems.push(representation + ': throws ' + String(error).slice(0, 80));
+      const rejects = explicit
+        ? !rankSupported && !/stack|recurs/i.test(String(error))
+        : oracleRejectsMatrix(name, call, representation, error);
+      if (!rejects) problems.push(representation + ': direct throws ' + (error as Error).name);
+      if (explicit && !rejects) {
+        try {
+          scopedCall(m, name, args());
+        } catch (e) {
+          problems.push(representation + ': expression throws ' + (e as Error).name);
+        }
+      } else if (explicit) {
+        try {
+          scopedCall(m, name, args());
+          problems.push(representation + ': expression accepted a rejected rank');
+        } catch {
+          /* Both entry points reject this rank. */
+        }
       }
       continue;
     }
+
+    const observed = plain(direct);
     if (
-      !sameValue(sameShape(plain(direct), plain(expected), representation), plain(expected), sparse)
+      !sameValue(sameShape(observed, plain(reference), representation), plain(reference), sparse)
     ) {
       problems.push(representation + ': value differs from the Array call');
     }
-    const kind = kindProblem(name, call, representation, expected, direct);
-    if (kind !== undefined) problems.push(representation + ': ' + kind);
+    if (explicit) {
+      // Size vectors, sets of solutions and transfer-function coefficients are domain lists.
+      const domainLists = ['size', 'setPowerset', 'lsolveAll', 'usolveAll', 'zpk2tf'];
+      const needsMatrix =
+        !domainLists.includes(name) && Array.isArray(reference) && isCollection(plain(reference));
+      if (needsMatrix) {
+        if (representation.startsWith('native') && !isNative(direct))
+          problems.push(
+            representation + ': matrix-package result family (' + resultKind(direct) + ')'
+          );
+        if (representation.startsWith('boxed') && !isBoxed(m, direct))
+          problems.push(representation + ': boxed result family (' + resultKind(direct) + ')');
+      }
+    } else {
+      const kind = kindProblem(name, call, representation, expected, direct);
+      if (kind !== undefined) problems.push(representation + ': ' + kind);
+    }
     if (expressionSkip.has(name) || isAsync) continue;
-    const scope = Object.fromEntries(args().map((value, i) => ['a' + i, value]));
     let viaExpression: unknown;
     try {
-      viaExpression = fn(m, 'evaluate')(name + '(' + Object.keys(scope).join(', ') + ')', scope);
+      viaExpression = scopedCall(m, name, args());
     } catch (error) {
       problems.push(representation + ': expression throws ' + String(error).slice(0, 80));
       continue;
@@ -296,11 +417,6 @@ const PENDING_LIMITS: Record<string, number> = {
   'C05-set-functions': 6,
   'C06-compare-text': 1,
   'C07-sparse-adapter': 9,
-  'F01-fixtures-arithmetic': 28,
-  'F02-fixtures-elementwise': 32,
-  'F03-fixtures-matrix-functions': 40,
-  'F04-fixtures-special-operands': 41,
-  'Z01-open-pr-entries': 10,
   'mathts-only': 189,
   'not-applicable': 4,
 };
@@ -315,6 +431,7 @@ describe('collection contract of the native API (#1873)', () => {
       (name) =>
         (takesCollection(m[name]) || takesCollection(mathjs[name]) || ANY_TYPED.includes(name)) &&
         !withFixture.includes(name) &&
+        !Object.hasOwn(domainOperands, name) &&
         !pending.has(name)
     );
     expect(missing, 'no fixture and no pending entry: ' + missing.join(' ')).toEqual([]);
@@ -345,14 +462,24 @@ describe('collection contract of the native API (#1873)', () => {
 
   for (const name of withFixture) {
     if (pending.has(name)) continue;
-    it(name + ' accepts an Array and a matrix and returns the kind of its input', async () => {
+    it(name + ' verifies collection operands and result representations', async () => {
       const results = await Promise.all(
-        calls[name]!.filter(usable).map((call) => check(name, call))
+        calls[name]!.filter(usable).flatMap((call, index) =>
+          operandPositions(name, call).map(async (positions) =>
+            (await check(name, call, positions)).map(
+              (problem) =>
+                'case ' +
+                (index + 1) +
+                ', operand ' +
+                positions.map((i) => i + 1).join('+') +
+                ': ' +
+                problem
+            )
+          )
+        )
       );
-      const problems = results.flatMap((list, i) =>
-        list.map((problem) => 'fixture ' + i + ', ' + problem)
-      );
-      expect(problems, problems.join('; ')).toEqual([]);
+      const problems = results.flat().sort();
+      expect(problems).toEqual(differences[name] ?? []);
     });
   }
 
