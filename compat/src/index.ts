@@ -18,6 +18,7 @@
  */
 
 import { compatMatrixConstructors, instanceSymbols } from './instance-symbols.js';
+import { compatFlatten } from './compat-flatten.js';
 import { setCompatSparseBignumberFactory } from './compat-sparse-matrix.js';
 import * as allFactories from './all-factories.js';
 import { toMathjsTypedError, type TypedErrorBoundaryOptions } from './mathjs-typed-errors.js';
@@ -1120,6 +1121,7 @@ export function create(
     },
   });
   const compatDefaultOverrides = {
+    flatten: compatFlatten,
     // #1789: the 24 unary trig functions, with the mathjs BigNumber and Complex
     // conventions and the #1587 Fraction rejection.
     ...compatTrigOverrides,
@@ -1915,6 +1917,7 @@ export * from './named-physical-constants.generated.js';
 
 // Mathematical functions shared with the functions package: one name per line, in
 // sorted order, in function-reexports.ts so parallel additions don't conflict.
+export { compatFlatten as flatten } from './compat-flatten.js';
 export * from './function-reexports.js';
 
 // #1799: the named functions that can reach a native ParseError, NumericError

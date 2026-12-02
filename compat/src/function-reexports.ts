@@ -58,7 +58,6 @@ export {
   fft,
   filter,
   fix,
-  flatten,
   forEach,
   freqz,
   getMatrixDataType,
