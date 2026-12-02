@@ -7,9 +7,10 @@
  * `bellNumbers(5n)` and `composition(5n, 2n)` were BigNumbers, and a Fraction argument of every
  * one of them went through the Fraction to BigNumber conversion.
  *
- * Every signature key of the factory keeps the factory implementation ({@link factorySignatures}:
+ * The factory signatures retain their scalar kernels ({@link factorySignatures}:
  * the number fast paths, the BigNumber rounding and the collection forms, whose elements come
- * back through these public functions). Only the bigint and Fraction rows are added here, or
+ * back through these public functions). Native sparse primality produces a dense boolean mask.
+ * The bigint and Fraction rows are added here, or
  * replace the factory row where that row lost the exact type (`factorial(bigint)`, which gave a
  * number). The factories themselves are unchanged, so `factoryScope` and the compat instance,
  * which build on them, keep their results.
@@ -18,6 +19,8 @@ import { mathTyped } from '@danielsimonjr/mathts-core';
 import { BigNumber } from '@danielsimonjr/mathts-core';
 import type { Fraction, TypedFunction } from '@danielsimonjr/mathts-core';
 import { mapEachLeaf } from './f64-kernels.js';
+import { isSparseMatrix as isNativeSparseMatrix } from '@danielsimonjr/mathts-matrix';
+import { boxedOfNative, denseOfSize } from '../factories/matrix-bridge.js';
 import { DomainError } from '@danielsimonjr/mathts-core/internal';
 import { factoryImplementation, factorySignatures } from './factory-signatures.js';
 import {
@@ -31,7 +34,7 @@ import {
 } from './exact-integers.js';
 import { binomialBigInt } from '../probability/bigint-binomial.js';
 import { bellLoop } from '../probability/rounded-loop.js';
-import { assertLoopOrder } from '../utils/limits.js';
+import { assertAllocSize, assertLoopOrder } from '../utils/limits.js';
 
 /** Largest n of an exact Bell number: the triangle has n^2 / 2 additions (as the BigNumber path). */
 const BELL_EXACT_MAX = 2000;
@@ -437,7 +440,28 @@ function invmodOfFraction(
  * `isPrime(fraction(7, 2))` was true.
  */
 export const isPrime = mathTyped('isPrime', {
-  ...factorySignatures('isPrime', ['number', 'bigint', 'BigNumber', 'Array', 'Matrix']),
+  ...factorySignatures('isPrime', ['number', 'bigint', 'BigNumber', 'Array']),
+  Matrix: mathTyped.referToSelf((self) => {
+    let applyFactory: ReturnType<typeof factoryImplementation> | undefined;
+    return (value: unknown): unknown => {
+      if (!isNativeSparseMatrix(value)) {
+        return (applyFactory ??= factoryImplementation('isPrime', 'Matrix', self))(
+          boxedOfNative(value)
+        );
+      }
+      // Numeric sparse storage represents omitted entries as 0. A primality mask
+      // needs a container that represents every entry as a boolean.
+      const shape = [value.rows, value.cols];
+      assertAllocSize('isPrime', shape);
+      const mask = Array.from({ length: value.rows }, () =>
+        new Array<boolean>(value.cols).fill(false)
+      );
+      for (const entry of value.entries()) {
+        mask[entry.row]![entry.col] = self(entry.value) as boolean;
+      }
+      return denseOfSize(mask, shape);
+    };
+  }),
   Fraction: (n: Fraction): boolean => {
     const integer = integerOfFraction(n);
     return integer !== undefined && isPrimeExact(integer);
