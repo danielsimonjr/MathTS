@@ -1,0 +1,11 @@
+{
+  "concat": "returns a boxed matrix for a matrix-package sparse matrix",
+  "corr": "returns a boxed matrix for a matrix-package sparse matrix",
+  "diff": "returns a boxed matrix for a matrix-package sparse matrix",
+  "gcd": "returns a boxed matrix for a matrix-package sparse matrix",
+  "kron": "returns a boxed matrix for a matrix-package sparse matrix",
+  "lyap": "returns a boxed matrix for a matrix-package sparse matrix",
+  "pow": "returns a boxed matrix for a matrix-package sparse matrix",
+  "sqrtm": "returns a boxed matrix for a matrix-package sparse matrix",
+  "sylvester": "returns a boxed matrix for a matrix-package sparse matrix"
+}

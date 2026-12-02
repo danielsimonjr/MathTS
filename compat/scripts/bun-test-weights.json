@@ -1,0 +1,6 @@
+{
+  "description": "Relative run time of slow compat test files for the batch plan of bun-test.mjs. A file that is not named here has weight 1, the mean time of one file. Value = the time of the file alone under `bun test --isolate --coverage` divided by that mean (full-surface: 144 s; whole set: 1741 s across 193 files, so 9 s per file).",
+  "weights": {
+    "tests/parity/full-surface.test.ts": 16
+  }
+}
