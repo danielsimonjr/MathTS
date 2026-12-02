@@ -119,6 +119,7 @@ import {
 import { snapBig, snapNumber } from '../arithmetic/snap-to-round.js';
 import { modWithFloor } from '../arithmetic/mod-with-floor.js';
 import { pNormSumInRange } from '../utils/bignumber-hypot.js';
+import { assertAllocSize } from '../utils/limits.js';
 import { divideInverse } from './divide-inverse.js';
 import { assertInnerDimensions, sparseProduct } from './sparse-product.js';
 import {
@@ -443,8 +444,18 @@ function denseBinaryArithmetic(
   return undefined;
 }
 
+/** Apply a scalar operation in the matrix operand's storage, including implicit sparse zeros. */
+function mapNativeNumbers(matrix: DenseMatrix | SparseMatrix, apply: (x: number) => number) {
+  if (isSparseMatrix(matrix)) {
+    if (apply(0) === 0) return matrix.mapNonZeros(apply);
+    assertAllocSize('matrix scalar arithmetic', [matrix.rows, matrix.cols]);
+  }
+  return matrix.map(apply);
+}
+
 /**
- * Element-wise operation on matrix operands. The result storage follows mathjs: two sparse
+ * Element-wise operation on matrix operands. A matrix-package matrix with a number keeps its
+ * class. For boxed operands the result storage follows mathjs: two sparse
  * operands give a sparse result; a sparse operand with a number gives a sparse result when
  * `scalarKeepsSparse` is true (multiply, divide: a zero stays zero; `mod` takes 'left': mathjs gives a sparse result when the first operand is sparse) and a dense result
  * otherwise (add, subtract: a zero becomes the number); a sparse operand with a dense one
@@ -459,6 +470,14 @@ function elementwiseMatrixNumber(
   scalarKeepsSparse: boolean | 'left' = false,
   factoryCscOp?: 'add' | 'subtract'
 ): BridgeDenseMatrix | BridgeSparseMatrix | DenseMatrix | SparseMatrix {
+  if (typeof b === 'number' && (isDenseMatrix(a) || isSparseMatrix(a))) {
+    const op = getNumberBin(tf, fallback);
+    return mapNativeNumbers(a, (x) => op(x, b));
+  }
+  if (typeof a === 'number' && (isDenseMatrix(b) || isSparseMatrix(b))) {
+    const op = getNumberBin(tf, fallback);
+    return mapNativeNumbers(b, (x) => op(a, x));
+  }
   if (factoryCscOp && factoryCscHasUnitPair(a, b)) {
     const routed =
       factoryCscOp === 'add' ? getFactoryCscAdd()(a, b) : getFactoryCscSubtract()(a, b);
@@ -883,6 +902,13 @@ function divideScalarByCollection(scalar: unknown, collection: unknown): unknown
     throw notSquareError(`Matrix must be square (size: [${size.join(', ')}])`);
   }
   const inverse = divideInverse()(collection);
+  if (
+    typeof scalar === 'number' &&
+    isDenseMatrix(collection) &&
+    inverse instanceof BridgeDenseMatrix
+  ) {
+    return (multiply as unknown as ScalarOp)(scalar, inverse.toNative());
+  }
   return (multiply as unknown as ScalarOp)(scalar, inverse);
 }
 

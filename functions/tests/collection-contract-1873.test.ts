@@ -552,3 +552,89 @@ describe('collection contract of the native API (#1873)', () => {
     expect(problems).toEqual([]);
   });
 });
+
+describe('matrix-package arithmetic with a number (#2005)', () => {
+  // For A = diag(2, 4), the two division orders are A/2 and 2 A⁻¹.
+  // MathTS defines x mod 0 = x, including the two off-diagonal entries of 2 mod A.
+  const expectedRows = {
+    add: [
+      [
+        [4, 2],
+        [2, 6],
+      ],
+      [
+        [4, 2],
+        [2, 6],
+      ],
+    ],
+    subtract: [
+      [
+        [0, -2],
+        [-2, 2],
+      ],
+      [
+        [0, 2],
+        [2, -2],
+      ],
+    ],
+    multiply: [
+      [
+        [4, 0],
+        [0, 8],
+      ],
+      [
+        [4, 0],
+        [0, 8],
+      ],
+    ],
+    divide: [
+      [
+        [1, 0],
+        [0, 2],
+      ],
+      [
+        [1, 0],
+        [0, 0.5],
+      ],
+    ],
+    mod: [
+      [
+        [0, 0],
+        [0, 0],
+      ],
+      [
+        [0, 2],
+        [2, 2],
+      ],
+    ],
+  };
+  for (const [name, [matrixFirst, numberFirst]] of Object.entries(expectedRows)) {
+    it(name + ' preserves the matrix class and operand order', () => {
+      const data = [
+        [2, 0],
+        [0, 4],
+      ];
+      const dense = DenseMatrix.fromArray(data);
+      for (const matrix of [dense, SparseMatrix.fromDense(dense)]) {
+        for (const scalarFirst of [false, true]) {
+          const args = (operand: unknown) => (scalarFirst ? [2, operand] : [operand, 2]);
+          const expected = scalarFirst ? numberFirst : matrixFirst;
+          for (const result of [fn(m, name)(...args(matrix)), scopedCall(m, name, args(matrix))]) {
+            expect(result).toBeInstanceOf(matrix.constructor);
+            expect(sameValue(plain(result), expected, false)).toBe(true);
+          }
+        }
+        expect(matrix.toArray()).toEqual(data);
+      }
+    });
+  }
+
+  it('retains rank-one and empty dense shapes, and maps implicit sparse zeros to NaN', () => {
+    const vector = DenseMatrix.fromArray([2, 3]);
+    expect((fn(m, 'add')(vector, 1) as DenseMatrix).shape).toEqual([2]);
+    expect((fn(m, 'subtract')(DenseMatrix.zeros(0, 3), 1) as DenseMatrix).shape).toEqual([0, 3]);
+    const result = fn(m, 'multiply')(SparseMatrix.zeros(1, 2), Infinity) as SparseMatrix;
+    expect(result).toBeInstanceOf(SparseMatrix);
+    expect(result.toArray()).toEqual([[NaN, NaN]]);
+  });
+});

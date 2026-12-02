@@ -96,8 +96,8 @@ export function factorySignatures<const Keys extends readonly string[]>(
       let implementation: Implementation | undefined;
       // A factory implementation reads the boxed matrix layout. The public dispatch type
       // `Matrix` also matches a `@danielsimonjr/mathts-matrix` matrix, so such an argument is
-      // boxed first (#1878: `fix(DenseMatrix, 2)` overflowed the stack), and the result is in
-      // the class of `matrix()`, as `add(DenseMatrix, 1)` is.
+      // boxed first (#1878: `fix(DenseMatrix, 2)` overflowed the stack), and this factory path currently
+      // returns boxed results. See functions/README.md for native result-class contracts.
       return (...args: never[]): unknown =>
         (implementation ??= factoryImplementation(name, key, self))(...args.map(boxedOfNative));
     });
