@@ -1981,9 +1981,18 @@ export const matrix = factoryScope.matrix as (
  * A sparse matrix. The four call forms are `sparse()`, `sparse(datatype)` (an empty matrix of
  * that datatype), `sparse(data)` and `sparse(data, datatype)`. A datatype sets the datatype of
  * the result and converts the stored entries to it, as `matrix(data, 'sparse', datatype)` does.
+ * A string first argument together with a datatype throws a TypeError, as in mathjs, which has
+ * no `string, string` form.
  */
 export function sparse(data?: unknown, datatype?: string): BridgeMatrix {
-  if (typeof data === 'string') return matrix('sparse', data);
+  if (typeof data === 'string') {
+    if (datatype !== undefined) {
+      throw new TypeError(
+        'Too many arguments in function sparse (expected: 1, actual: 2): a datatype string takes no second argument'
+      );
+    }
+    return matrix('sparse', data);
+  }
   if (datatype === undefined) {
     return (factoryScope.createSparseMatrix as (d?: unknown) => BridgeMatrix)(data);
   }

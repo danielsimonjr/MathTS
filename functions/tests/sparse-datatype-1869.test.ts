@@ -67,6 +67,10 @@ describe('sparse(data, datatype) sets the datatype (mathjs 15.3.0)', () => {
     expect(() => make([[1, 2]], 5)).toThrow(TypeError);
   });
 
+  it('a string first argument with a datatype is a TypeError (edge: mathjs has no string, string form)', () => {
+    expect(() => make('number', 'number')).toThrow(TypeError);
+  });
+
   it.each(['BigNumber', 'Fraction', 'bigint'] as const)(
     'the expression form gives numbers under number: %s',
     (number) => {

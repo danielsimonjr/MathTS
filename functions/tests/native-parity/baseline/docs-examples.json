@@ -11,10 +11,10 @@
     "not-run": 10,
     "ok": 1790,
     "ok->both-throw": 129,
-    "ok->kind-differs": 121,
+    "ok->kind-differs": 118,
     "ok->mathjs-throws-native-returns": 285,
     "ok->value-differs": 34,
-    "same-as-default": 3070,
+    "same-as-default": 3073,
     "value-differs": 16,
     "value-differs->both-throw": 6,
     "value-differs->mathjs-throws-native-returns": 4
@@ -366,16 +366,6 @@
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function slu (expected: number or bigint or string or boolean, actual: BigNumber, index: 1)",
         "native": "{\"k\":\"Object\",\"v\":[[\"L\",{\"k\":\"SparseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":0}]},{\"k\"..."
-      }
-    },
-    {
-      "key": "eval|BigNumber|sparse#2: sparse([3, 0; 5, 0], \"number\")",
-      "cls": "ok->kind-differs",
-      "verdict": "other-package",
-      "note": "matrix(data, format, datatype) / sparse(data, datatype) ignore the datatype argument (pass-2 package \"expression features\")",
-      "sample": {
-        "mathjs": "{\"k\":\"SparseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":0}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":5},{\"k\":\"number\",\"v\":0}]}]}",
-        "native": "{\"k\":\"SparseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":3},{\"k\":\"number\",\"v\":0}]},{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":5},{\"k\":\"number\",\"v\":0}]}]}"
       }
     },
     {
@@ -2725,16 +2715,6 @@
       }
     },
     {
-      "key": "eval|Fraction|sparse#2: sparse([3, 0; 5, 0], \"number\")",
-      "cls": "ok->kind-differs",
-      "verdict": "other-package",
-      "note": "matrix(data, format, datatype) / sparse(data, datatype) ignore the datatype argument (pass-2 package \"expression features\")",
-      "sample": {
-        "mathjs": "{\"k\":\"SparseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":0}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":5},{\"k\":\"number\",\"v\":0}]}]}",
-        "native": "{\"k\":\"SparseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Fraction\",\"v\":3},{\"k\":\"number\",\"v\":0}]},{\"k\":\"Array\",\"v\":[{\"k\":\"Fraction\",\"v\":5},{\"k\":\"number\",\"v\":0}]}]}"
-      }
-    },
-    {
       "key": "eval|Fraction|sqrt#0: sqrt(25)",
       "cls": "ok->mathjs-throws-native-returns",
       "sample": {
@@ -4728,16 +4708,6 @@
       "sample": {
         "mathjs": "TypeError: Cannot convert a BigInt value to a number",
         "native": "TypeError: Cannot convert a BigInt value to a number"
-      }
-    },
-    {
-      "key": "eval|bigint|sparse#2: sparse([3, 0; 5, 0], \"number\")",
-      "cls": "ok->kind-differs",
-      "verdict": "other-package",
-      "note": "matrix(data, format, datatype) / sparse(data, datatype) ignore the datatype argument (pass-2 package \"expression features\")",
-      "sample": {
-        "mathjs": "{\"k\":\"SparseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":0}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":5},{\"k\":\"number\",\"v\":0}]}]}",
-        "native": "{\"k\":\"SparseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"bigint\",\"v\":\"3\"},{\"k\":\"number\",\"v\":0}]},{\"k\":\"Array\",\"v\":[{\"k\":\"bigint\",\"v\":\"5\"},{\"k\":\"number\",\"v\":0}]}]}"
       }
     },
     {
