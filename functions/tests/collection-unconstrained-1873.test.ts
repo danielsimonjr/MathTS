@@ -65,4 +65,25 @@ describe.each(representations)('%s unconstrained collection operands (#1873)', (
       expect(collectionValues(result)).toEqual(expected);
     }
   });
+
+  it('accepts collection replacement data for an indexed assignment', () => {
+    const x = make([
+      [1, 2],
+      [3, 4],
+    ]);
+    const replacement = make([[8, 0]]);
+    const direct = math.subset(x, math.index([0], [0, 1]), replacement);
+    const expression = math.evaluate('subset(x,index([1],[1,2]),replacement)', { x, replacement });
+    for (const result of [direct, expression]) {
+      expect(result).toBeInstanceOf(x.constructor);
+      expect(collectionValues(result)).toEqual([
+        [8, 0],
+        [3, 4],
+      ]);
+    }
+    expect(collectionValues(x)).toEqual([
+      [1, 2],
+      [3, 4],
+    ]);
+  });
 });

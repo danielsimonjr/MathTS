@@ -28,11 +28,11 @@ unconstrained. The source signatures distinguish the following contracts.
 | `replacer[2]`, `reviver[2]`                    | Values passed to native JSON hooks.                                                                                                                                                           |
 | `eigs[2]`, `format[2]`, `partitionSelect[3]`   | Options, formatting control or comparator.                                                                                                                                                    |
 | `resize[3]`, `subset[4]`, `setMultiplicity[1]` | Element fill, default fill or set member, respectively.                                                                                                                                       |
-| `subset[3]`                                    | Replacement data for indexed assignment. Can be a collection whose shape matches the selection.                                                                                               |
+| `subset[3]`                                    | Replacement data for indexed assignment. The fixture checks a collection matching the selection shape and preserves the target storage.                                                       |
 | `log[2]`, `log1p[2]`                           | Scalar logarithm base.                                                                                                                                                                        |
 | `help[1]`, `numeric[1]`, `simplifyConstant[1]` | Help search, scalar numeric conversion or symbolic expression, respectively.                                                                                                                  |
 
-The direct and expression fixtures for comparison and multiplication are in
+The direct and expression fixtures for comparison, multiplication and assignment are in
 [`collection-unconstrained-1873.test.ts`](../../functions/tests/collection-unconstrained-1873.test.ts).
 This table classifies declaration roles. It does not count roles without
 executable evidence as passing collection tests.
