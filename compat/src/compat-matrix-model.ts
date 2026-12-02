@@ -32,6 +32,26 @@ import {
 import { compatJsonTag } from './json-type-key.js';
 import { wrapCompatSparseMatrixClass } from './compat-sparse-matrix.js';
 
+const denseResultPrototype = Symbol('denseResultPrototype');
+const immutableDenseResultMethods = [
+  'create',
+  'createDenseMatrix',
+  'map',
+  'diagonal',
+  'rowList',
+  'columnList',
+  'multiply',
+  'transpose',
+];
+
+/** Apply the default dense constructor's result behavior to an immutable subclass. */
+export function ownSelectedImmutableDenseResults(prototype: object, DenseMatrix: unknown): void {
+  if (typeof DenseMatrix !== 'function') return;
+  const descriptor = Object.getOwnPropertyDescriptor(DenseMatrix, denseResultPrototype);
+  if (descriptor)
+    ownMatrixResults(prototype, prototype, descriptor.value, immutableDenseResultMethods);
+}
+
 type SparseBignumberFn = (value: unknown) => unknown;
 
 type MatrixChecks = {
@@ -808,6 +828,7 @@ export function wrapCompatDenseMatrixClass(
     },
   }) as MatrixCtor;
 
+  Object.defineProperty(Wrapped, denseResultPrototype, { value: wrapperProto });
   ownMatrixResults(Wrapped, NativeDense, wrapperProto, ['diagonal', 'fromNative']);
   const nativeCreate = (NativeDense.prototype as { create: unknown }).create as (
     this: MatrixLike,
@@ -916,16 +937,7 @@ function patchCompatImmutableDensePrototype(
   };
   ownMatrixResults(immutableProto, nativeProto, immutableProto, ['clone']);
   // These inherited methods return mutable dense matrices even on an immutable receiver.
-  ownMatrixResults(immutableProto, nativeProto, denseWrapperProto, [
-    'create',
-    'createDenseMatrix',
-    'map',
-    'diagonal',
-    'rowList',
-    'columnList',
-    'multiply',
-    'transpose',
-  ]);
+  ownMatrixResults(immutableProto, nativeProto, denseWrapperProto, immutableDenseResultMethods);
   const denseSubset = denseProto.subset as (
     index: unknown,
     replacement?: unknown,
