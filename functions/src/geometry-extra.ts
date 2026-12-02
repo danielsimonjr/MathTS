@@ -2,6 +2,8 @@
  * Geodesy / spherical-geometry connectors (Wave C / bridge C7).
  * Bridges geometry ↔ trigonometry — distances on a sphere, not a plane.
  */
+import { binaryVectorTransform } from './typed/vector-transform.js';
+
 import { toRadians as _toRadians } from './typed/trigonometry.js';
 
 const toRad = (deg: number): number => _toRadians(deg) as number;
@@ -38,7 +40,9 @@ const norm = (a: readonly number[]): number => Math.sqrt(dot(a, a));
  * sphere). `t ∈ [0,1]`; result has interpolated direction and magnitude. Falls back
  * to linear interpolation when the vectors are nearly parallel.
  */
-export function slerp(v0: readonly number[], v1: readonly number[], t: number): number[] {
+export const slerp = /* @__PURE__ */ binaryVectorTransform('slerp', slerpValue, 'number');
+
+function slerpValue(v0: readonly number[], v1: readonly number[], t: number): number[] {
   const n0 = norm(v0);
   const n1 = norm(v1);
   if (n0 === 0 || n1 === 0) throw new Error('slerp: input vectors must be non-zero');

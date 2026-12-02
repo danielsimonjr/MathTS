@@ -257,8 +257,6 @@ export const VERDICTS: Readonly<Record<string, VerdictNote>> = {
     'equivalent',
     'conj(fraction(2)) is Complex 2+0i natively, the Fraction 2 in mathjs; same value'
   ),
-  'im(Fraction)': v('equivalent', 'im(fraction(2)) is the number 0 natively, Fraction 0 in mathjs'),
-  're(Fraction)': v('equivalent', 're(fraction(2)) is the number 2 natively, Fraction 2 in mathjs'),
   'divide(bigint,bigint)': v(
     'native-better',
     'divide(3n, 2n) is the exact Fraction 3/2 natively (#1872), the truncated 1n in mathjs: 3/2 is not 1. Integer division is floorDivide'
