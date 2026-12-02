@@ -374,8 +374,11 @@ export const CALLS: Record<string, unknown[][]> = {
   trimmedMean: [[xs, 0]],
   describe: [[xs]],
   histogram: [[xs, 2]],
-  clamp: [[5, 0, 3]],
-  sigmoid: [[0]],
+  clamp: [
+    [5, 0, 3],
+    [A2, 0, 1],
+  ],
+  sigmoid: [[0], [A2]],
   softmax: [[f64]],
   logsumexp: [[f64]],
   cumprod: [[f64]],

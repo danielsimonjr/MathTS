@@ -138,6 +138,9 @@ export { fftshift, ifftshift, rfft, irfft } from '../signal/fft-helpers.js';
 export * from './algebra.js';
 export { typedAlgebra } from './algebra.js';
 
+export { logsumexp, softmax, cumprod, cummax, cummin, cumtrapz } from './sample-reductions.js';
+
+export { clamp, sigmoid } from '../numeric-extra.js';
 export { gradient } from './sample-gradient.js';
 export { funm } from '../numeric/matrix-functions.js';
 

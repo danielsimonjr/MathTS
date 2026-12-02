@@ -264,16 +264,15 @@ export type {
 } from './descriptive-stats.js';
 
 // Gap-analysis Wave A — elementwise / cumulative / log-domain primitives.
+export { clamp, sigmoid } from './numeric-extra.js';
 export {
-  clamp,
-  sigmoid,
   logsumexp,
   softmax,
   cumprod,
   cummax,
   cummin,
   cumtrapz,
-} from './numeric-extra.js';
+} from './typed/sample-reductions.js';
 
 // Gap-analysis Wave B — standalone distribution CDF/quantile surface (bridge C4).
 export {
