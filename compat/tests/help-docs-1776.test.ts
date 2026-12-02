@@ -54,7 +54,7 @@ describe('#1776 help() embedded documentation', () => {
     local.createUnit({ auditBar: '3 m' }, { override: true });
     expect(String(local.evaluate('1 auditBar to m'))).toBe('3 m');
 
-    local.createUnit('auditBar', '4 m');
+    expect(() => local.createUnit('auditBar', '4 m')).toThrow(/already exists/);
     expect(String(local.evaluate('1 auditBar to m'))).toBe('3 m');
   });
 
