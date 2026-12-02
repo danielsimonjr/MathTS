@@ -201,6 +201,12 @@ export {
 export * from './unit.js';
 export { typedUnit } from './unit.js';
 
+export { halfspaceIntersection } from '../geometry/halfspace-intersection.js';
+export { convexHull } from '../geometry/hull.js';
+export { delaunay } from '../geometry/delaunay.js';
+export { alphaShape } from '../geometry/alpha-shape.js';
+export { sphericalVoronoi } from '../geometry/spherical-voronoi.js';
+export { boundingBox, procrustes } from '../geometry/geometry-extra.js';
 export { fisherExact } from '../hypothesis-extra.js';
 export { chi2Contingency } from '../stats/inference-extra.js';
 export { cochranQ, mcnemar } from '../stats/inference-extra2.js';
