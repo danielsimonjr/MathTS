@@ -17,6 +17,9 @@
  *
  * @packageDocumentation
  */
+import { mathTyped } from '@danielsimonjr/mathts-core';
+import { matrixVector } from '../typed/vector-transform.js';
+import { vectorCoordinates, type VectorMatrix } from '../typed/number-matrix.js';
 
 import { mean as _mean, std as _std } from '../typed/arithmetic.js';
 import { digamma as _digamma, lgamma as _lgamma } from '../typed/special.js';
@@ -139,10 +142,15 @@ function fitGamma(data: readonly number[]): FitDistributionResult {
  * fitDistribution('exponential', [1, 2, 3, 2]);
  * // { params: { lambda: 0.5 }, logLikelihood: ... }
  */
-export function fitDistribution(
+export const fitDistribution = /* @__PURE__ */ mathTyped('fitDistribution', {
+  'string, any': fitDistributionValue,
+}) as typeof fitDistributionValue;
+
+function fitDistributionValue(
   name: DistributionName,
-  data: readonly number[]
+  input: readonly number[] | VectorMatrix
 ): FitDistributionResult {
+  const data = matrixVector(input) ? vectorCoordinates('fitDistribution', input) : input;
   if (data.length === 0) {
     throw new Error('fitDistribution: data must be non-empty');
   }

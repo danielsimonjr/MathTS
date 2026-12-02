@@ -6,7 +6,12 @@
  * Parks-McClellan / Remez exchange — see `./remez-exchange.ts`).
  */
 import { mathTyped } from '@danielsimonjr/mathts-core';
-import { matrixVector, vectorResult, type OutputMatrix } from '../typed/vector-transform.js';
+import {
+  unaryVectorTransform,
+  matrixVector,
+  vectorResult,
+  type OutputMatrix,
+} from '../typed/vector-transform.js';
 import { vectorMatrixEntries, type VectorMatrix } from '../typed/number-matrix.js';
 import { NumericError } from '@danielsimonjr/mathts-core/internal';
 import { sinc } from '../signal-filter-extra.js';
@@ -124,7 +129,14 @@ function evalPoly(c: readonly number[], t: number): number {
  * point's actual offset from that window's center (scipy's boundary handling).
  * Exact on polynomials of degree <= `polyorder`.
  */
-export function savgol(x: Vec, windowLength: number, polyorder: number): number[] {
+export const savgol = /* @__PURE__ */ unaryVectorTransform(
+  'savgol',
+  savgolValue,
+  'number',
+  'number'
+);
+
+function savgolValue(x: Vec, windowLength: number, polyorder: number): number[] {
   const xx = numberVector('savgol', x);
   const n = xx.length;
   if (!Number.isInteger(windowLength) || windowLength < 1 || windowLength % 2 === 0)
@@ -162,9 +174,22 @@ export function savgol(x: Vec, windowLength: number, polyorder: number): number[
  * with `quotient` of length `signal.length - divisor.length + 1` and
  * `remainder` the same length as `signal` (zero when `divisor` exactly divides).
  */
-export function deconvolve(signal: Vec, divisor: Vec): DeconvolveResult {
-  const s = numberVector('deconvolve', signal);
-  const d = numberVector('deconvolve', divisor);
+export const deconvolve = /* @__PURE__ */ mathTyped('deconvolve', {
+  'any, any': deconvolveValue,
+}) as typeof deconvolveValue;
+
+function deconvolveValue(
+  signal: Vec | VectorMatrix,
+  divisor: Vec | VectorMatrix
+): DeconvolveResult {
+  const s = numberVector(
+    'deconvolve',
+    matrixVector(signal) ? vectorMatrixEntries('deconvolve', signal) : signal
+  );
+  const d = numberVector(
+    'deconvolve',
+    matrixVector(divisor) ? vectorMatrixEntries('deconvolve', divisor) : divisor
+  );
   const N = s.length;
   const D = d.length;
   if (D === 0) throw new Error('deconvolve: divisor must be non-empty');
@@ -190,7 +215,18 @@ export function deconvolve(signal: Vec, divisor: Vec): DeconvolveResult {
  * `'same'` convention), noise power `= mean(v)`; output
  * `m + max(0, v−noise)/max(v, noise)·(x−m)` (0 where both `v` and `noise` are 0).
  */
-export function wiener(x: Vec, mysize = 3): number[] {
+export const wiener = /* @__PURE__ */ mathTyped('wiener', {
+  any: wienerValue,
+  'any, number': wienerValue,
+}) as { (x: Vec, mysize?: number): number[]; (x: VectorMatrix, mysize?: number): OutputMatrix };
+
+function wienerValue(x: Vec | VectorMatrix, mysize = 3): number[] | OutputMatrix {
+  const samples = matrixVector(x) ? (vectorMatrixEntries('wiener', x) as number[]) : x;
+  const result = wienerArray(samples, mysize);
+  return matrixVector(x) ? vectorResult(x, result) : result;
+}
+
+function wienerArray(x: Vec, mysize: number): number[] {
   const xx = numberVector('wiener', x);
   const n = xx.length;
   if (!Number.isInteger(mysize) || mysize < 1)

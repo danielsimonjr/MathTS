@@ -17,6 +17,10 @@ export { typedTrigonometry } from './trigonometry.js';
 
 // Statistics functions (parallel-first)
 export * from './statistics.js';
+export { multipleTest } from '../stats/inference-extra.js';
+export { fitDistribution } from '../stats/fit-distribution.js';
+export { gaussianKDE } from '../ml/kde.js';
+export { tukeyHSD } from '../hypothesis-extra.js';
 export * from './robust-distance-expressions.js';
 export { iqr } from '../descriptive-stats.js';
 export { pacf, ljungBox, durbinWatson, adfuller } from '../stats/timeseries.js';
@@ -32,8 +36,9 @@ export { cohensD, hedgesG, glassDelta, rankBiserial, etaSquared } from '../stats
 
 // Signal processing functions (parallel-first)
 export * from './signal.js';
-export { firls, remez } from '../signal/fir-smoothing.js';
-export { zpk2sos, sosfilt } from '../signal/iir-design.js';
+export { firls, remez, savgol, wiener, deconvolve } from '../signal/fir-smoothing.js';
+export { zpk2sos, sosfilt, bilinear } from '../signal/iir-design.js';
+export { chirpZExpression as chirpZTransform } from './chirp-z-expression.js';
 export { cwt, idwt, wavedec, waverec } from '../signal/wavelets.js';
 export {
   findPeaks,
@@ -45,6 +50,8 @@ export {
   decimate,
 } from '../signal/spectral-peaks.js';
 export { typedSignal } from './signal.js';
+
+export { chirp, squareWave, sawtooth, gaussPulse, sweepPoly } from '../signal/waveforms.js';
 
 // Bitwise functions (Int32Array elementwise via ComputePool)
 export * from './bitwise.js';
@@ -132,6 +139,8 @@ export * from './algebra.js';
 export { typedAlgebra } from './algebra.js';
 
 export { logsumexp, softmax, cumprod, cummax, cummin, cumtrapz } from './sample-reductions.js';
+
+export { clamp, sigmoid } from '../numeric-extra.js';
 export { gradient } from './sample-gradient.js';
 export { funm } from '../numeric/matrix-functions.js';
 
@@ -236,6 +245,8 @@ export {
   correlationMatrixExpression as corrcoef,
 } from './covariance-expressions.js';
 
+export { lfilter, lfilterZi, filtfilt } from '../signal-filter-extra.js';
+export { fftn } from '../signal/fft-helpers.js';
 export { bsplineFit, bsplineEval } from '../numeric/bspline.js';
 export { dlyap, care, dare } from '../numeric/control-equations.js';
 export { orth } from '../linalg-svd-extra.js';

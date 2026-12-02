@@ -1,3 +1,11 @@
+import { mathTyped } from '@danielsimonjr/mathts-core';
+import {
+  matrixVector,
+  vectorResult,
+  binaryVectorTransform,
+  type OutputMatrix,
+} from './typed/vector-transform.js';
+import { vectorMatrixEntries, type VectorMatrix } from './typed/number-matrix.js';
 /**
  * Digital filter design + application (Wave D / remaining). FIR window design
  * (`firwin`), IIR Butterworth design (`butter`), the direct-form filter (`lfilter`),
@@ -14,6 +22,22 @@ import { assertAllocSize, assertLoopOrder } from './utils/limits.js';
 const _inv = _invRaw as unknown as (m: number[][]) => number[][];
 
 type Vec = readonly number[] | Float64Array;
+
+type FilterInput = Vec | VectorMatrix;
+
+function filterTransform(name: string, kernel: (b: Vec, a: Vec, x: Vec) => number[]) {
+  const values = (input: FilterInput) =>
+    matrixVector(input) ? (vectorMatrixEntries(name, input) as number[]) : input;
+  return mathTyped(name, {
+    'any, any, any': (b: FilterInput, a: FilterInput, x: FilterInput) => {
+      const filtered = kernel(values(b), values(a), values(x));
+      return matrixVector(x) ? vectorResult(x, filtered) : filtered;
+    },
+  }) as {
+    (b: FilterInput, a: FilterInput, x: Vec): number[];
+    (b: FilterInput, a: FilterInput, x: VectorMatrix): OutputMatrix;
+  };
+}
 
 export const sinc = (x: number): number => (x === 0 ? 1 : Math.sin(Math.PI * x) / (Math.PI * x));
 
@@ -74,7 +98,9 @@ function lfilterState(
  * Apply an IIR/FIR filter with coefficients `b` (numerator), `a` (denominator) to
  * `x` (direct form II transposed). `a[0]` normalizes. Matches `scipy.signal.lfilter`.
  */
-export function lfilter(b: Vec, a: Vec, x: Vec): number[] {
+export const lfilter = /* @__PURE__ */ filterTransform('lfilter', lfilterValue);
+
+function lfilterValue(b: Vec, a: Vec, x: Vec): number[] {
   return lfilterState(
     numberVector('lfilter', b),
     numberVector('lfilter', a),
@@ -87,7 +113,9 @@ export function lfilter(b: Vec, a: Vec, x: Vec): number[] {
  * the boundary — `scipy.signal.lfilter_zi`. Solves `(I − Aᵀ) zi = B` where `A` is the
  * companion matrix of `a` and `B = b[1:] − a[1:]·b[0]`. Reuses `companion` + `inv`.
  */
-export function lfilterZi(b: Vec, a: Vec): number[] {
+export const lfilterZi = /* @__PURE__ */ binaryVectorTransform('lfilterZi', lfilterZiValue);
+
+function lfilterZiValue(b: Vec, a: Vec): number[] {
   const { b: bb, a: aa, n } = padCoeffs(numberVector('lfilterZi', b), numberVector('lfilterZi', a));
   if (n < 2) return [];
   const C = companion(aa); // (n−1)×(n−1) companion of the (monic) denominator
@@ -120,7 +148,9 @@ export function lfilterZi(b: Vec, a: Vec): number[] {
  * reflection padding (default pad length `3·max(len a, len b)`). The squared
  * magnitude response is applied with no phase distortion.
  */
-export function filtfilt(b: Vec, a: Vec, x: Vec): number[] {
+export const filtfilt = /* @__PURE__ */ filterTransform('filtfilt', filtfiltValue);
+
+function filtfiltValue(b: Vec, a: Vec, x: Vec): number[] {
   const bb = numberVector('filtfilt', b);
   const aa = numberVector('filtfilt', a);
   const xx = numberVector('filtfilt', x);
