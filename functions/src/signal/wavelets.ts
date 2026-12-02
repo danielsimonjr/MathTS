@@ -13,10 +13,26 @@
  * @packageDocumentation
  */
 
+import { mathTyped } from '@danielsimonjr/mathts-core';
+import {
+  matrixVector,
+  vectorResult,
+  matrixResult,
+  type OutputMatrix,
+} from '../typed/vector-transform.js';
+import {
+  vectorCoordinates,
+  type ScientificVector,
+  type VectorMatrix,
+} from '../typed/number-matrix.js';
 import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 import { dwt } from '../typed/signal.js';
 import { idwtPeriodization } from './wavelet-filters.js';
 import { convDirect } from './conv.js';
+
+type TwoVectorTransform<Result> = ((a: number[], b: number[], wavelet?: string) => Result) &
+  ((a: VectorMatrix, b: ScientificVector, wavelet?: string) => OutputMatrix) &
+  ((a: number[], b: VectorMatrix, wavelet?: string) => OutputMatrix);
 
 /**
  * Inverse single-level discrete wavelet transform (periodization boundary).
@@ -28,7 +44,22 @@ import { convDirect } from './conv.js';
  * @param wavelet - Wavelet name (default 'haar'); see `SUPPORTED_WAVELETS`
  * @returns Reconstructed signal, length `2 * approx.length`
  */
-export function idwt(approx: number[], detail: number[], wavelet: string = 'haar'): number[] {
+export const idwt = /* @__PURE__ */ mathTyped('idwt', {
+  'any, any': idwtValue,
+  'any, any, string | undefined': idwtValue,
+}) as TwoVectorTransform<number[]>;
+
+function idwtValue(approx: ScientificVector, detail: ScientificVector, wavelet?: string) {
+  const data = idwtArray(
+    vectorCoordinates('idwt', approx),
+    vectorCoordinates('idwt', detail),
+    wavelet
+  );
+  if (matrixVector(approx)) return vectorResult(approx, data);
+  return matrixVector(detail) ? vectorResult(detail, data) : data;
+}
+
+function idwtArray(approx: number[], detail: number[], wavelet: string = 'haar'): number[] {
   try {
     return idwtPeriodization(approx, detail, wavelet);
   } catch (err) {
@@ -46,7 +77,18 @@ export function idwt(approx: number[], detail: number[], wavelet: string = 'haar
  * @param level - Number of decomposition levels (>= 1)
  * @returns `[cA_level, cD_level, cD_{level-1}, ..., cD_1]` (pywt order)
  */
-export function wavedec(x: number[], wavelet: string = 'haar', level: number = 1): number[][] {
+export const wavedec = /* @__PURE__ */ mathTyped('wavedec', {
+  any: wavedecValue,
+  'any, string | undefined': wavedecValue,
+  'any, string | undefined, number | undefined': wavedecValue,
+}) as typeof wavedecArray & ((x: VectorMatrix, wavelet?: string, level?: number) => OutputMatrix[]);
+
+function wavedecValue(x: ScientificVector, wavelet?: string, level?: number) {
+  const bands = wavedecArray(vectorCoordinates('wavedec', x), wavelet, level);
+  return matrixVector(x) ? bands.map((band) => vectorResult(x, band)) : bands;
+}
+
+function wavedecArray(x: number[], wavelet: string = 'haar', level: number = 1): number[][] {
   if (!Number.isInteger(level) || level < 1) {
     throw new Error('wavedec: level must be an integer >= 1');
   }
@@ -71,18 +113,32 @@ export function wavedec(x: number[], wavelet: string = 'haar', level: number = 1
  * @param wavelet - Wavelet name (passed through to `idwt`)
  * @returns Reconstructed signal
  */
-export function waverec(
-  coeffsInput: NativeMatrixInput<number[][]>,
-  wavelet: string = 'haar'
-): number[] {
-  const coeffs: number[][] = nativeMatrixRows(coeffsInput);
+export const waverec = /* @__PURE__ */ mathTyped('waverec', {
+  any: waverecValue,
+  'any, string | undefined': waverecValue,
+}) as ((bands: number[][], wavelet?: string) => number[]) &
+  ((bands: VectorMatrix[] | VectorMatrix, wavelet?: string) => OutputMatrix) &
+  typeof waverecValue;
+
+function waverecValue(bands: NativeMatrixInput<number[][]> | VectorMatrix[], wavelet?: string) {
+  if (matrixVector(bands)) {
+    const result = waverecArray(nativeMatrixRows(bands) as number[][], wavelet);
+    return vectorResult(bands, result);
+  }
+  const container = bands.find(matrixVector);
+  if (!container) return waverecArray(bands as number[][], wavelet);
+  const rows = bands.map((band) => vectorCoordinates('waverec', band));
+  return vectorResult(container, waverecArray(rows, wavelet));
+}
+
+function waverecArray(coeffs: number[][], wavelet: string = 'haar'): number[] {
   if (coeffs.length < 2) {
     throw new Error('waverec: coeffs must contain at least [cA, cD]');
   }
 
   let approx = coeffs[0].slice();
   for (let i = 1; i < coeffs.length; i++) {
-    approx = idwt(approx, coeffs[i], wavelet);
+    approx = idwtArray(approx, coeffs[i], wavelet);
   }
   return approx;
 }
@@ -121,7 +177,20 @@ function morletWavelet(points: number, scale: number): number[] {
  * @param wavelet - 'ricker' (Mexican-hat, default) or 'morlet'
  * @returns `scales.length` x `x.length` matrix, row `i` = CWT at `scales[i]`
  */
-export function cwt(x: number[], scales: number[], wavelet: string = 'ricker'): number[][] {
+export const cwt = /* @__PURE__ */ mathTyped('cwt', {
+  'any, any': cwtValue,
+  'any, any, string | undefined': cwtValue,
+}) as TwoVectorTransform<number[][]>;
+
+function cwtValue(x: ScientificVector, scales: ScientificVector, wavelet?: string) {
+  const samples = vectorCoordinates('cwt', x),
+    scaleValues = vectorCoordinates('cwt', scales);
+  const rows = cwtArray(samples, scaleValues, wavelet);
+  const container = matrixVector(x) ? x : matrixVector(scales) ? scales : undefined;
+  return container ? matrixResult(container, rows, [scaleValues.length, samples.length]) : rows;
+}
+
+function cwtArray(x: number[], scales: number[], wavelet: string = 'ricker'): number[][] {
   if (wavelet !== 'ricker' && wavelet !== 'morlet') {
     throw new Error(`cwt: unsupported wavelet "${wavelet}"`);
   }
