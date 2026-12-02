@@ -11,6 +11,12 @@ import { expectSame } from './differential.js';
  * complex.js semantics the oracle uses; the 1-D result must stay unchanged.
  */
 describe('zpk2tf parity (#1589)', () => {
+  it('freqz rejects a BigNumber point count like mathjs', () => {
+    expectSame('freqz([1, 2], [1, 2, 3], 512)', { number: 'BigNumber' }, (L) =>
+      (L.evaluate as (s: string) => unknown)('freqz([1, 2], [1, 2, 3], 512)')
+    );
+  });
+
   it('2-D Matrix arguments match the oracle on both rows', () => {
     expectSame('zpk2tf(matrix([[1,2],[3,4]]), matrix([[5,6],[7,8]]))', {}, (L) =>
       (L.zpk2tf as (z: unknown, p: unknown) => unknown)(
