@@ -298,6 +298,15 @@ export const CALLS: Record<string, unknown[][]> = {
   iqr: [[xs]],
   sem: [[xs]],
   zscore: [[xs]],
+  gstd: [[xs], [xs, { ddof: 0 }]],
+  gzscore: [[xs], [xs, { ddof: 0 }]],
+  pmean: [[xs, 2]],
+  theilSen: [[xs, [2, 4, 5, 8]]],
+  siegelSlopes: [[xs, [2, 4, 5, 8]]],
+  partialCorrelation: [[xs, [2, 4, 5, 8], [0, 1, 1, 0]]],
+  energyDistance: [[xs, [2, 4, 5, 8]]],
+  wassersteinDistance: [[xs, [2, 4, 5, 8]]],
+  ecdf: [[[4, 2, 2, 1]]],
   cov: [[xs, xs]],
   corrcoef: [
     [
