@@ -1000,9 +1000,7 @@ export function wireMathjsInstanceApi(
       compileTree: (expr: string, options?: PhysicsEvaluateOptions) =>
         evaluator.compile(expr, options),
     };
-    const ResultSetCtor = factory_compatBridge.constructors.ResultSet as new (
-      entries?: unknown[]
-    ) => unknown;
+    const ResultSetCtor = instance.ResultSet as new (entries?: unknown[]) => unknown;
     const factoryCtx = (): CompatFactoryCompileContext => ({
       mathWithTransform: factoryCompileMath,
       unitCtor: instance.Unit,
