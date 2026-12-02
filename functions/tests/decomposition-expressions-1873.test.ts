@@ -1,0 +1,18 @@
+import { expect, it } from 'vitest';
+import * as m from '../dist/index.js';
+import { DenseMatrix } from '@danielsimonjr/mathts-matrix';
+const a = [
+  [3, 0],
+  [0, 1],
+];
+for (const name of ['svd', 'svds', 'incompleteLU', 'incompleteCholesky', 'cosm', 'sinm'] as const) {
+  it(name + ' returns the public decomposition for a scoped matrix', () => {
+    expect(m.evaluate(name + '(a)', { a: m.sparse(a) })).toEqual(m[name](a));
+  });
+}
+it('computes orthonormal basis columns and preserves zero-rank dimensions', () => {
+  expect(m.evaluate('orth(a)', { a: m.sparse(a) })).toEqual(m.sparse(m.orth(a)));
+  const result = m.orth(DenseMatrix.zeros(3, 2));
+  expect(result.toArray()).toEqual([[], [], []]);
+  expect(result).toBeInstanceOf(DenseMatrix);
+});
