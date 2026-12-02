@@ -46,8 +46,20 @@ describe('collection gap crosswalk operand positions (#1873)', () => {
       [3, 6],
       [4, 8],
     ];
-    // The runtime accepts this overload, which the factory declaration omits.
-    expect(plain(Reflect.apply(native.kron, undefined, [[[1, 2]], right]))).toEqual(expected);
+    expect(plain(native.kron([[1, 2]], right))).toEqual(expected);
     expect(plain(evaluate('kron', [[[1, 2]], right]))).toEqual(expected);
+  });
+
+  it('evaluates Float64Array lgamma values against SciPy gammaln', () => {
+    const input = Float64Array.of(0.5, 2.5, -0.5);
+    const expected = [0.5723649429247, 0.2846828704729192, 1.2655121234846454];
+    const output = native.lgamma(input);
+    expect(output).toBeInstanceOf(Float64Array);
+    expect(output).toHaveLength(expected.length);
+    expected.forEach((reference, i) => {
+      expect((output as Float64Array)[i]).toBeCloseTo(reference, 14);
+      expect(native.evaluate(`lgamma(x)[${i + 1}]`, { x: input })).toBeCloseTo(reference, 14);
+    });
+    expect(native.evaluate('size(lgamma(x))', { x: input })).toEqual([3]);
   });
 });
