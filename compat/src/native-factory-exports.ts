@@ -1,7 +1,7 @@
-import { createCompatFlatten as mathjsCreateFlatten } from './compat-flatten.js';
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
 import { compatHelpDocForSearch } from './compat-help.js';
 import { instanceSymbols } from './instance-symbols.js';
+import { createCompatFlatten as mathjsCreateFlatten } from './compat-flatten.js';
 
 import { compatReplacer as replacer, reviveWithClasses } from './serialization.js';
 
