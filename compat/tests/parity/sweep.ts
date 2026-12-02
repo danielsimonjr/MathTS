@@ -233,14 +233,13 @@ export function sweepPool(options?: { only?: string[] }): {
             ? outcome(lib, () => withFixedRandom(run))
             : outcome(lib, run);
         const o = measure(mathjs, () => fnO.apply(mathjs, poolArgs));
-        // An arity rejection of the oracle is one divergence per function (#1587), not one
-        // per argument combination.
-        if ('error' in o && o.arity) {
-          labels.add(`${name}: mathjs rejects ${poolArgs.length} argument(s) on the pool`);
-          return;
-        }
         const c = measure(compat, () => fnC.apply(compat, compatArgs));
         if (JSON.stringify(o) !== JSON.stringify(c)) {
+          // Group mismatched oracle arity rejections by function and argument count (#1587).
+          if ('error' in o && o.arity) {
+            labels.add(`${name}: mathjs rejects ${poolArgs.length} argument(s) on the pool`);
+            return;
+          }
           labels.add(`${name}: (${poolArgs.map((x) => show(mathjs, x)).join(', ')})`);
         }
       };
