@@ -1,3 +1,4 @@
+import { nativeMatrixRows, type NativeMatrixInput } from './matrix/native-matrix-rows.js';
 /**
  * Additional hypothesis tests (Wave B / bridge C9).
  *
@@ -363,8 +364,11 @@ function fisherWalk(
  *   about 1e14 in each cell).
  */
 export function fisherExact(
-  table: readonly [readonly number[], readonly number[]]
+  tableInput: NativeMatrixInput<readonly (readonly number[])[]>
 ): FisherExactResult {
+  const table = nativeMatrixRows(tableInput);
+  if (table.length !== 2 || table.some((row) => row.length !== 2))
+    throw new RangeError('fisherExact: table must be 2x2');
   const [[a, b], [c, d]] = table;
   // SciPy raises for a negative entry. A NaN or an infinite entry made the old loop run forever.
   for (const v of [a, b, c, d]) {

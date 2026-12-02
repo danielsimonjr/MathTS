@@ -17,7 +17,7 @@ import { fileURLToPath } from 'node:url';
 /**
  * Workspace order lists short packages before `functions`. The runner must still *start*
  * `functions` first. Node 22 shards it 4 ways; Node 24+ runs one unsharded process with
- * `--maxWorkers` equal to machine CPUs.
+ * `--maxWorkers` equal to machine CPUs. `compat` is four shards in the pool on every Node.
  */
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -25,7 +25,7 @@ const REAL_RUNNER = join(HERE, 'run-vitest-node.mjs');
 const REAL_WORKSPACES = join(HERE, 'workspaces.mjs');
 const nodeMajor = Number.parseInt(process.versions.node, 10);
 
-function makeFixture() {
+function makeFixture(packages = ['core', 'functions']) {
   const root = mkdtempSync(join(tmpdir(), 'run-vitest-node-schedule-'));
   mkdirSync(join(root, 'tools', 'test'), { recursive: true });
   copyFileSync(REAL_RUNNER, join(root, 'tools', 'test', 'run-vitest-node.mjs'));
@@ -33,9 +33,9 @@ function makeFixture() {
 
   writeFileSync(
     join(root, 'package.json'),
-    `${JSON.stringify({ name: 'fixture', private: true, workspaces: ['core', 'functions'] }, null, 2)}\n`
+    `${JSON.stringify({ name: 'fixture', private: true, workspaces: packages }, null, 2)}\n`
   );
-  for (const name of ['core', 'functions']) {
+  for (const name of packages) {
     mkdirSync(join(root, name), { recursive: true });
     writeFileSync(
       join(root, name, 'package.json'),
@@ -60,12 +60,12 @@ function makeFixture() {
   return { root, argvLog, cleanup: () => rmSync(root, { recursive: true, force: true }) };
 }
 
-function runRunner(root) {
+function runRunner(root, env = {}) {
   return new Promise((resolve, reject) => {
     const child = spawn(process.execPath, [join(root, 'tools', 'test', 'run-vitest-node.mjs')], {
       cwd: root,
       stdio: ['ignore', 'ignore', 'ignore'],
-      env: { ...process.env, RUN_VITEST_NODE_CONCURRENCY: '4' },
+      env: { ...process.env, RUN_VITEST_NODE_CONCURRENCY: '4', ...env },
     });
     child.on('error', reject);
     child.on('close', (code) => resolve(code));
@@ -108,5 +108,114 @@ test('functions starts first with the Node-major worker layout', async () => {
     }
   } finally {
     cleanup();
+  }
+});
+
+/**
+ * `compat` is the longest item of the suite. One process with the per-item worker cap runs
+ * its files on one worker while the other slots of the pool are empty. The runner cuts it
+ * into shards on every Node, so the pool keeps every slot in use.
+ */
+function readArgvs(argvLog) {
+  return readFileSync(argvLog, 'utf8')
+    .split('\n')
+    .filter(Boolean)
+    .map((line) => JSON.parse(line));
+}
+
+const shardOf = (argv) => argv.find((a) => String(a).startsWith('--shard='));
+
+test('compat runs as four shards in the pool on every Node', async () => {
+  const { root, argvLog, cleanup } = makeFixture(['core', 'compat']);
+  try {
+    assert.equal(await runRunner(root), 0);
+    const argvs = readArgvs(argvLog);
+    assert.equal(argvs.length, 6, `expected core + 4 compat shards + root, got ${argvs.length}`);
+    const shards = argvs.map(shardOf).filter(Boolean).sort();
+    assert.deepEqual(shards, ['--shard=1/4', '--shard=2/4', '--shard=3/4', '--shard=4/4']);
+    assert.ok(
+      argvs.filter(shardOf).every((argv) => workerCapFrom(argv) !== undefined),
+      'each compat shard carries a worker cap'
+    );
+  } finally {
+    cleanup();
+  }
+});
+
+test('RUN_VITEST_NODE_POOL_SHARDS overrides the shard count of a package', async () => {
+  const { root, argvLog, cleanup } = makeFixture(['core', 'compat']);
+  try {
+    assert.equal(await runRunner(root, { RUN_VITEST_NODE_POOL_SHARDS: 'compat=1,core=2' }), 0);
+    const shards = readArgvs(argvLog).map(shardOf).filter(Boolean).sort();
+    assert.deepEqual(shards, ['--shard=1/2', '--shard=2/2'], 'compat unsharded, core in two');
+  } finally {
+    cleanup();
+  }
+});
+
+test('a malformed RUN_VITEST_NODE_POOL_SHARDS fails the run', async () => {
+  const { root, argvLog, cleanup } = makeFixture(['core', 'compat']);
+  try {
+    assert.equal(await runRunner(root, { RUN_VITEST_NODE_POOL_SHARDS: 'compat=many' }), 1);
+    assert.deepEqual(readArgvs(argvLog), [], 'no test process starts');
+  } finally {
+    cleanup();
+  }
+});
+
+/** Runs the fixture runner with arguments and returns its exit code. */
+function runRunnerWith(root, args) {
+  return new Promise((resolve, reject) => {
+    const child = spawn(
+      process.execPath,
+      [join(root, 'tools', 'test', 'run-vitest-node.mjs'), ...args],
+      {
+        cwd: root,
+        stdio: ['ignore', 'ignore', 'ignore'],
+        env: { ...process.env, RUN_VITEST_NODE_CONCURRENCY: '4' },
+      }
+    );
+    child.on('error', reject);
+    child.on('close', (code) => resolve(code));
+  });
+}
+
+test('--changed limits every vitest item to the tests of the changed files', async () => {
+  const { root, argvLog, cleanup } = makeFixture(['core', 'functions', 'compat']);
+  try {
+    assert.equal(await runRunnerWith(root, ['--changed', 'abc1234']), 0);
+    const argvs = readArgvs(argvLog);
+    assert.ok(argvs.length >= 4, `expected every item to run, got ${argvs.length}`);
+    for (const argv of argvs) {
+      assert.ok(argv.includes('--changed=abc1234'), JSON.stringify(argv));
+      assert.ok(argv.includes('--passWithNoTests'), JSON.stringify(argv));
+    }
+  } finally {
+    cleanup();
+  }
+});
+
+test('a run without --changed passes no changed-files flag', async () => {
+  const { root, argvLog, cleanup } = makeFixture(['core', 'compat']);
+  try {
+    assert.equal(await runRunnerWith(root, []), 0);
+    for (const argv of readArgvs(argvLog)) {
+      assert.ok(!argv.some((a) => String(a).startsWith('--changed')), JSON.stringify(argv));
+      assert.ok(!argv.includes('--passWithNoTests'), JSON.stringify(argv));
+    }
+  } finally {
+    cleanup();
+  }
+});
+
+test('--changed without a base, or an unknown argument, fails the run', async () => {
+  for (const args of [['--changed'], ['--changed', '--other'], ['--chnaged=abc']]) {
+    const { root, argvLog, cleanup } = makeFixture(['core', 'compat']);
+    try {
+      assert.equal(await runRunnerWith(root, args), 1, JSON.stringify(args));
+      assert.deepEqual(readArgvs(argvLog), [], 'no test process starts');
+    } finally {
+      cleanup();
+    }
   }
 });
