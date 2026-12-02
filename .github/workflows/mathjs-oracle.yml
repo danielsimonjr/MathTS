@@ -87,3 +87,41 @@ jobs:
         run: |
           echo "mathjs ${{ steps.check.outputs.latest }} is newer than the pinned oracle ${{ steps.check.outputs.pinned }}; see the opened issue." >&2
           exit 1
+
+  unit-suite:
+    name: Pinned MathJS unit suite against compat
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version-file: package.json
+
+      - name: Build MathTS
+        run: |
+          bun install --frozen-lockfile
+          bun run build
+
+      - name: Check out MathJS v15.3.0
+        uses: actions/checkout@v7
+        with:
+          repository: josdejong/mathjs
+          ref: 0f5c9095c38db71180a175990c73407db4a0db70
+          path: .oracle/mathjs
+          persist-credentials: false
+
+      - name: Install pinned MathJS test dependencies
+        working-directory: .oracle/mathjs
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Run the compatibility oracle manifests
+        env:
+          MATHJS_SOURCE_ROOT: ${{ github.workspace }}/.oracle/mathjs
+        run: node compat/scripts/run-mathjs-unit-oracle.mjs all

@@ -4,7 +4,9 @@
  *
  * Usage:
  *   MATHJS_SOURCE_ROOT=/path/to/mathjs-15.3.0 \
- *     node compat/scripts/run-mathjs-unit-oracle.mjs <suite>
+ *     node compat/scripts/run-mathjs-unit-oracle.mjs <suite|all>
+ *
+ * Use `all` to check every manifest in a separate process, preserving suite isolation.
  *
  * `MATHJS_SOURCE_ROOT` is a checkout of the mathjs sources at tag `v15.3.0` (`src/`, `test/`,
  * `tools/`) with its dependencies and mocha installed. The npm package of mathjs does not
@@ -35,8 +37,24 @@ const MANIFESTS = {
 };
 
 const suite = process.argv[2];
+if (suite === 'all') {
+  const failed = [];
+  for (const name of Object.keys(MANIFESTS)) {
+    console.log(`[oracle all] Running ${name}`);
+    const result = spawnSync(process.execPath, [fileURLToPath(import.meta.url), name], {
+      stdio: 'inherit',
+    });
+    if (result.status !== 0) failed.push(name);
+  }
+  if (failed.length > 0) {
+    console.error(`[oracle all] Failed suites: ${failed.join(', ')}`);
+    process.exit(1);
+  }
+  console.log(`[oracle all] All ${Object.keys(MANIFESTS).length} manifests passed`);
+  process.exit(0);
+}
 if (!Object.hasOwn(MANIFESTS, suite)) {
-  console.error(`Usage: node run-mathjs-unit-oracle.mjs <${Object.keys(MANIFESTS).join('|')}>`);
+  console.error(`Usage: node run-mathjs-unit-oracle.mjs <${Object.keys(MANIFESTS).join('|')}|all>`);
   process.exit(2);
 }
 
