@@ -15,9 +15,11 @@ export interface FrequencyResponse {
   w: number[] | Matrix;
 }
 
+type FrequencyVector = number[] | Matrix | { toArray(): unknown[] };
+
 /** Call signatures of `freqz` (numerator `b`, denominator `a`, optional frequencies or point count `w`). */
 interface FreqzOverloads {
-  (b: number[] | Matrix, a: number[] | Matrix, w?: number[] | Matrix | number): FrequencyResponse;
+  (b: FrequencyVector, a: FrequencyVector, w?: FrequencyVector | number): FrequencyResponse;
 }
 
 /** `freqz` with its precise call signatures; still a `TypedFunction`. */
@@ -56,14 +58,16 @@ export const createFreqz = /* #__PURE__ */ factory(
     const vector = 'Array | Matrix';
     const freqz = typed(name, {
       [`${vector}, ${vector}`]: response,
-      [`${vector}, ${vector}, number | Array | Matrix`]: response,
+      [`${vector}, ${vector}, number`]: (b: FrequencyVector, a: FrequencyVector, count: number) =>
+        response(b, a, Number(count)),
+      [`${vector}, ${vector}, ${vector}`]: response,
     }) as unknown as FreqzFunction;
     return freqz;
 
     function response(
-      b: number[] | Matrix,
-      a: number[] | Matrix,
-      frequencies?: number | number[] | Matrix
+      b: FrequencyVector,
+      a: FrequencyVector,
+      frequencies?: number | FrequencyVector
     ): FrequencyResponse {
       let bins: number[];
       if (frequencies === undefined) {
@@ -109,9 +113,9 @@ export const createFreqz = /* #__PURE__ */ factory(
      * @param x - The coefficient matrix.
      * @returns The entries of the vector.
      */
-    function vectorEntries(label: string, x: number[] | Matrix): number[] {
+    function vectorEntries(label: string, x: FrequencyVector): number[] {
       assertVector(label, x);
-      return Array.isArray(x) ? x : (x.valueOf() as number[]);
+      return Array.isArray(x) ? x : (x.toArray() as number[]);
     }
 
     /**

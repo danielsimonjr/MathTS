@@ -17,6 +17,7 @@ npm install @danielsimonjr/mathts-functions
   `Complex` object for each bin. It returns `{ real, imag, originalLength }`, zero-padded to n rounded up
   to a power of two. Use `fft` for a spectrum of exactly n bins when n is not a power of two. The measured table
   is in [the performance guide](https://github.com/danielsimonjr/mathts/blob/main/docs/performance.md#fft-pick-the-entry-point).
+- For `DenseMatrix` and `SparseMatrix` inputs, numeric combinations and permutations retain the concrete matrix class. Conversions to bigint, BigNumber, Fraction, Complex, boolean or string use a boxed matrix of the same storage format so each entry can hold the converted scalar. The same rule applies to `num`, `den` and counts with a BigNumber operand. An implicit sparse zero reads back as numeric zero.
 - A wired `parse` / `evaluate` against the full activated math scope. Both functions entry
   points include the complete function table because expressions can resolve names at runtime.
   Use `@danielsimonjr/mathts-expression` for a smaller bundle with basic expression evaluation.

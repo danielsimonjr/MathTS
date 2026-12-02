@@ -1,0 +1,21 @@
+{
+  "compile": "expression source strings",
+  "equalText": "text operands",
+  "evaluate": "expression source strings",
+  "identity": "shape dimensions",
+  "index": "index selectors",
+  "lgamma": "scalar-only numeric signature",
+  "matrixFromFunction": "shape dimensions and an index callback",
+  "ones": "shape dimensions",
+  "parse": "expression source strings",
+  "print": "formatting scope",
+  "resolve": "symbolic node and substitutions",
+  "simplify": "symbolic rules",
+  "slu": "sparse-only factorization",
+  "solveODE": "time interval and initial state",
+  "splitUnit": "target unit labels",
+  "subset": "index selectors, replacement and fill",
+  "to": "unit quantities and conversion target",
+  "toBest": "candidate units",
+  "zeros": "shape dimensions"
+}

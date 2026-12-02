@@ -29,6 +29,7 @@
  * @packageDocumentation
  */
 
+import { boxForScalarConversion } from '../factories/sparse-adapter.js';
 import { unaryCollectionCallback } from '@danielsimonjr/mathts-core/internal';
 import { mathTyped, BigNumber, isBigNumber } from '@danielsimonjr/mathts-core';
 import { bigintToNumber } from '@danielsimonjr/mathts-core/internal';
@@ -52,6 +53,7 @@ import { denseOfSize, sparseOfSize } from '../factories/matrix-bridge.js';
 import {
   DenseMatrix,
   SparseMatrix,
+  isDenseMatrix,
   isNativeMatrix,
   isSparseMatrix as isNativeSparse,
 } from '@danielsimonjr/mathts-matrix';
@@ -60,6 +62,20 @@ import { collectionSize, type VectorMatrix } from './number-matrix.js';
 import { arraySize } from '../utils/array.js';
 import { DimensionError } from '../error/DimensionError.js';
 import { multinomialExact } from '../probability/multinomial-exact.js';
+
+type CountCollection = unknown[] | Matrix | DenseMatrix | SparseMatrix;
+
+/** Concrete matrices store numeric counts directly. Decimal counts require boxed entries. */
+function mapCounts(
+  values: CountCollection,
+  other: unknown,
+  count: (value: unknown) => unknown
+): CountCollection {
+  if ((isDenseMatrix(values) || isNativeSparse(values)) && !isBigNumber(other)) {
+    return values.map((value) => count(value) as number);
+  }
+  return deepMap(boxForScalarConversion(values) as unknown[], count) as CountCollection;
+}
 
 // =============================================================================
 // Bernoulli numbers (number-theoretic, NOT the Bernoulli PMF)
@@ -423,17 +439,13 @@ export const combinations = mathTyped('combinations', {
   // (as `permutations` does); two collections are not zipped.
   'Array | Matrix, number | BigNumber': mathTyped.referToSelf(
     (self) =>
-      (n: unknown[] | Matrix, k: number | BigNumber): unknown[] | Matrix =>
-        deepMap(n as unknown[], (nVal) =>
-          (self as (a: unknown, b: unknown) => unknown)(nVal, k)
-        ) as unknown[] | Matrix
+      (n: CountCollection, k: number | BigNumber): CountCollection =>
+        mapCounts(n, k, (nVal) => (self as (a: unknown, b: unknown) => unknown)(nVal, k))
   ),
   'number | BigNumber, Array | Matrix': mathTyped.referToSelf(
     (self) =>
-      (n: number | BigNumber, k: unknown[] | Matrix): unknown[] | Matrix =>
-        deepMap(k as unknown[], (kVal) =>
-          (self as (a: unknown, b: unknown) => unknown)(n, kVal)
-        ) as unknown[] | Matrix
+      (n: number | BigNumber, k: CountCollection): CountCollection =>
+        mapCounts(k, n, (kVal) => (self as (a: unknown, b: unknown) => unknown)(n, kVal))
   ),
 });
 
@@ -762,22 +774,18 @@ export const permutations = /* #__PURE__ */ unaryCollectionCallback(
       permutationsBigNumber(BigNumber.fromNumber(n), k),
     'Array | Matrix': mathTyped.referToSelf(
       (self) =>
-        (n: unknown[] | Matrix): unknown[] | Matrix =>
-          deepMap(n as unknown[], (v) => (self as (a: unknown) => unknown)(v)) as unknown[] | Matrix
+        (n: CountCollection): CountCollection =>
+          mapCounts(n, undefined, (v) => (self as (a: unknown) => unknown)(v))
     ),
     'Array | Matrix, number | BigNumber': mathTyped.referToSelf(
       (self) =>
-        (n: unknown[] | Matrix, k: number | BigNumber): unknown[] | Matrix =>
-          deepMap(n as unknown[], (nVal) =>
-            (self as (a: unknown, b: unknown) => unknown)(nVal, k)
-          ) as unknown[] | Matrix
+        (n: CountCollection, k: number | BigNumber): CountCollection =>
+          mapCounts(n, k, (nVal) => (self as (a: unknown, b: unknown) => unknown)(nVal, k))
     ),
     'number | BigNumber, Array | Matrix': mathTyped.referToSelf(
       (self) =>
-        (n: number | BigNumber, k: unknown[] | Matrix): unknown[] | Matrix =>
-          deepMap(k as unknown[], (kVal) =>
-            (self as (a: unknown, b: unknown) => unknown)(n, kVal)
-          ) as unknown[] | Matrix
+        (n: number | BigNumber, k: CountCollection): CountCollection =>
+          mapCounts(k, n, (kVal) => (self as (a: unknown, b: unknown) => unknown)(n, kVal))
     ),
   })
 );

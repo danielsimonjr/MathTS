@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { evaluate, freqz, matrix, zpk2tf } from '../src/index.js';
+import { bignumber, evaluate, freqz, matrix, zpk2tf } from '../src/index.js';
 
 type BoxedVector<T> = { size(): number[]; toArray(): T[] };
 type Response = { h: BoxedVector<{ re: number; im: number }>; w: BoxedVector<number> };
@@ -71,7 +71,18 @@ it('keeps exact coefficients for mixed root vectors with a default gain', () => 
 
 it('preserves serialized field order for the default and explicit frequency grids', () => {
   const coefficients = matrix(b);
-  expect(Object.keys(freqz(coefficients, a))).toEqual(['w', 'h']);
-  expect(Object.keys(freqz(coefficients, a, 4))).toEqual(['h', 'w']);
+  expect(Object.keys(freqz(coefficients, a) as Response)).toEqual(['w', 'h']);
+  expect(Object.keys(freqz(coefficients, a, 4) as Response)).toEqual(['h', 'w']);
   expect(Object.keys(freqz(b, a))).toEqual(['h', 'w']);
+});
+
+it('uses a converted numeric count to generate the frequency grid', () => {
+  const coefficients = matrix(b);
+  const grid = bignumber(4);
+  for (const result of [
+    freqz(coefficients, a, grid),
+    evaluate('freqz(b,a,n)', { b: coefficients, a, n: grid }),
+  ] as Response[]) {
+    expect(result.w.toArray()).toEqual(bins);
+  }
 });

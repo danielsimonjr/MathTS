@@ -168,7 +168,7 @@ export class SparseMatrix extends Matrix<number> {
     for (let i = 0; i < dense.rows; i++) {
       for (let j = 0; j < dense.cols; j++) {
         const val = dense.get(i, j);
-        if (Math.abs(val) > dropTolerance) {
+        if (Number.isNaN(val) || Math.abs(val) > dropTolerance) {
           values.push(val);
           colIndices.push(j);
         }
