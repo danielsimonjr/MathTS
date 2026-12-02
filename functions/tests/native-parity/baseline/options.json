@@ -3,33 +3,11 @@
   "mathjsVersion": "15.3.0",
   "counts": {
     "both-throw": 23,
-    "kind-differs": 2,
     "mathjs-throws-native-returns": 2,
-    "native-missing": 4,
-    "ok": 483,
+    "ok": 489,
     "value-differs": 6
   },
   "entries": [
-    {
-      "key": "add|string+number",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "note": "add and multiply refuse string operands (their variadic fast paths check the type first); subtract, divide, pow and the others convert strings like mathjs",
-      "sample": {
-        "mathjs": "{\"k\":\"number\",\"v\":5}",
-        "native": "TypeError: add: unexpected type string at index 0"
-      }
-    },
-    {
-      "key": "add|strings",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "note": "add and multiply refuse string operands (their variadic fast paths check the type first); subtract, divide, pow and the others convert strings like mathjs",
-      "sample": {
-        "mathjs": "{\"k\":\"number\",\"v\":6.3}",
-        "native": "TypeError: add: unexpected type string at index 0"
-      }
-    },
     {
       "key": "ceil|negative digits",
       "cls": "both-throw",
@@ -209,26 +187,6 @@
       }
     },
     {
-      "key": "multiply|string*number",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "note": "add and multiply refuse string operands (their variadic fast paths check the type first); subtract, divide, pow and the others convert strings like mathjs",
-      "sample": {
-        "mathjs": "{\"k\":\"number\",\"v\":6}",
-        "native": "TypeError: multiply: unexpected type string at index 1"
-      }
-    },
-    {
-      "key": "multiply|strings",
-      "cls": "native-missing",
-      "verdict": "gap",
-      "note": "add and multiply refuse string operands (their variadic fast paths check the type first); subtract, divide, pow and the others convert strings like mathjs",
-      "sample": {
-        "mathjs": "{\"k\":\"number\",\"v\":6}",
-        "native": "TypeError: multiply: unexpected type string at index 0"
-      }
-    },
-    {
       "key": "norm|matrix,-Infinity",
       "cls": "both-throw",
       "sample": {
@@ -277,31 +235,11 @@
       }
     },
     {
-      "key": "pickRandom|matrix",
-      "cls": "kind-differs",
-      "verdict": "needs-review",
-      "note": "pickRandom(Matrix, { number }) returns an Array natively, a Matrix in mathjs",
-      "sample": {
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":2}]}",
-        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":4}]}"
-      }
-    },
-    {
       "key": "prod|dim 0",
       "cls": "mathjs-throws-native-returns",
       "sample": {
         "mathjs": "Error: prod(A, dim) is not yet supported",
         "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":4},{\"k\":\"number\",\"v\":12},{\"k\":\"number\",\"v\":24}]}"
-      }
-    },
-    {
-      "key": "randomInt|bigint",
-      "cls": "kind-differs",
-      "verdict": "gap",
-      "note": "randomInt(1n, 6n) returns a number natively; mathjs returns a bigint",
-      "sample": {
-        "mathjs": "{\"k\":\"bigint\",\"v\":\"2\"}",
-        "native": "{\"k\":\"number\",\"v\":3}"
       }
     },
     {
