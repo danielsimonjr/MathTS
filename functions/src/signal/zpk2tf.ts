@@ -36,7 +36,7 @@ interface Zpk2tfOverloads {
     k?: bigint | number | BigNumber
   ): ExactTransferFunction<BigNumber>;
   (z: ZPKValue[], p: ZPKValue[], k?: number): TransferFunction;
-  (z: Matrix, p: Matrix, k?: number): TransferFunction;
+  (z: ZPKValue[] | Matrix, p: ZPKValue[] | Matrix, k?: number): TransferFunction;
 }
 
 /** `zpk2tf` with its precise call signatures; still a `TypedFunction`. */
@@ -69,32 +69,22 @@ export const createZpk2tf = /* #__PURE__ */ factory(
     // `Complex` is injected as the core class (not complex.js' callable factory), so it needs `new`.
     const mkComplex = (re: number, im: number): Complex => new Complex(re, im) as Complex;
 
+    const vector = 'Array | Matrix';
     const zpk2tf = typed(name, {
-      'Array,Array,number': function (z: ZPKValue[], p: ZPKValue[], k: number): ZpkResult {
-        return _zpk2tfOf(z, p, k);
-      },
-      'Array,Array,bigint | Fraction | BigNumber': function (
-        z: ZPKValue[],
-        p: ZPKValue[],
-        k: ZPKExactValue
-      ): ZpkResult {
-        return _zpk2tfOf(z, p, k);
-      },
-      'Array,Array': function (z: ZPKValue[], p: ZPKValue[]): ZpkResult {
-        return _zpk2tfOf(z, p, undefined);
-      },
-      'Matrix,Matrix,number | bigint | Fraction | BigNumber': function (
-        z: Matrix,
-        p: Matrix,
-        k: number | ZPKExactValue
-      ): ZpkResult {
-        return _zpk2tfOf(z.valueOf() as ZPKValue[], p.valueOf() as ZPKValue[], k);
-      },
-      'Matrix,Matrix': function (z: Matrix, p: Matrix): ZpkResult {
-        return _zpk2tfOf(z.valueOf() as ZPKValue[], p.valueOf() as ZPKValue[], undefined);
-      },
+      [`${vector}, ${vector}`]: fromRoots,
+      [`${vector}, ${vector}, number | bigint | Fraction | BigNumber`]: fromRoots,
     }) as unknown as Zpk2tfFunction;
     return zpk2tf;
+
+    function fromRoots(
+      z: ZPKValue[] | Matrix,
+      p: ZPKValue[] | Matrix,
+      k?: number | ZPKExactValue
+    ): ZpkResult {
+      const zeros = Array.isArray(z) ? z : (z.valueOf() as ZPKValue[]);
+      const poles = Array.isArray(p) ? p : (p.valueOf() as ZPKValue[]);
+      return _zpk2tfOf(zeros, poles, k);
+    }
 
     /**
      * The exact route when every root is a real of an exact type (bigint, Fraction, BigNumber)

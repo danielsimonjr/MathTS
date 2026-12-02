@@ -66,12 +66,6 @@
     "case 1, operand 1: native dense: matrix-package result family (Array)",
     "case 1, operand 1: native sparse: matrix-package result family (boxed dense)"
   ],
-  "freqz": [
-    "case 1, operand 1: boxed dense: direct throws RangeError",
-    "case 1, operand 1: boxed dense: expression throws RangeError",
-    "case 1, operand 2: boxed dense: direct throws RangeError",
-    "case 1, operand 2: boxed dense: expression throws RangeError"
-  ],
   "intersect": [
     "case 1, operand 1+2+3+4: native dense: matrix-package result family (Array)",
     "case 1, operand 1: boxed dense: boxed result family (Array)",
@@ -208,23 +202,5 @@
     "case 1, operand 2: boxed sparse: boxed result family (Array)",
     "case 1, operand 2: native dense: matrix-package result family (Array)",
     "case 1, operand 2: native sparse: matrix-package result family (Array)"
-  ],
-  "zpk2tf": [
-    "case 1, operand 1: boxed dense: direct throws TypeError",
-    "case 1, operand 1: boxed dense: expression throws TypeError",
-    "case 1, operand 1: boxed sparse: direct throws TypeError",
-    "case 1, operand 1: boxed sparse: expression throws TypeError",
-    "case 1, operand 1: native dense: direct throws TypeError",
-    "case 1, operand 1: native dense: expression throws TypeError",
-    "case 1, operand 1: native sparse: direct throws TypeError",
-    "case 1, operand 1: native sparse: expression throws TypeError",
-    "case 1, operand 2: boxed dense: direct throws TypeError",
-    "case 1, operand 2: boxed dense: expression throws TypeError",
-    "case 1, operand 2: boxed sparse: direct throws TypeError",
-    "case 1, operand 2: boxed sparse: expression throws TypeError",
-    "case 1, operand 2: native dense: direct throws TypeError",
-    "case 1, operand 2: native dense: expression throws TypeError",
-    "case 1, operand 2: native sparse: direct throws TypeError",
-    "case 1, operand 2: native sparse: expression throws TypeError"
   ]
 }
