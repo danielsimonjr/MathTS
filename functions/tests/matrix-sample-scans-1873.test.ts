@@ -39,3 +39,8 @@ it('uses matrix abscissae and returns a scalar log-sum-exp', () => {
   expect(cumtrapz(y, x).toArray()).toEqual([[0], [2], [10]]);
   expect(evaluate('logsumexp(y)', { y })).toBe(logsumexp([1, 3, 5]));
 });
+
+it('logsumexp rejects a scalar NaN and propagates a NaN sample', () => {
+  expect(() => logsumexp(NaN as unknown as number[])).toThrow(TypeError);
+  expect(logsumexp([1, NaN, 2])).toBeNaN();
+});
