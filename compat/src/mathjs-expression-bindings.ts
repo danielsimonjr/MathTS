@@ -2,11 +2,10 @@
  * mathjs-policy expression names for compat `create(all)` only (#1549, #1562).
  * Lives in compat so `functions` does not import `help` from a cycle with `evaluate`.
  */
-import { createHelpClass } from '@danielsimonjr/mathts-expression';
 import type { PhysicsEvaluateOptions } from '@danielsimonjr/mathts-functions';
-import { compatHelpDocForSearch } from './compat-help.js';
+import { compatHelpDocForSearch, createCompatHelpClass } from './compat-help.js';
 
-type HelpResult = ReturnType<ReturnType<typeof createHelpClass>['fromJSON']>;
+type HelpResult = ReturnType<ReturnType<typeof createCompatHelpClass>['fromJSON']>;
 type HelpCtor = new (doc: unknown) => HelpResult;
 
 /** Compat instance evaluate / compile / parser surface used by mathjs-policy bindings. */
@@ -59,7 +58,7 @@ export function createMathjsExpressionBindings(
     return getApi().evaluate(text, scope);
   };
 
-  const Help = (createHelpClass as unknown as (deps: { evaluate: unknown }) => HelpCtor)({
+  const Help = (createCompatHelpClass as unknown as (deps: { evaluate: unknown }) => HelpCtor)({
     evaluate: helpEvaluate,
   });
 

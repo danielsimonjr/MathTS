@@ -2,7 +2,7 @@ import { CompatComplexBase } from './mathjs-complex-prototype.js';
 import type { Complex } from '@danielsimonjr/mathts-core';
 import { compatTrigSignatures } from './complex-trig-signatures.js';
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
-import { compatHelpDocForSearch } from './compat-help.js';
+import { compatHelpDocForSearch, createCompatHelpClass } from './compat-help.js';
 import { instanceSymbols } from './instance-symbols.js';
 import { createCompatFlatten as mathjsCreateFlatten } from './compat-flatten.js';
 
@@ -3362,7 +3362,12 @@ const parserDependencies: UnaryBundle<'createParser'> & {
   createParser: mathjsCreateParser,
 };
 
-const mathjsCreateHelpClass: CompatFactoryExports['createHelpClass'] = factories.createHelpClass;
+const mathjsCreateHelpClass = /* #__PURE__ */ factory(
+  factories.createHelpClass.fn,
+  factories.createHelpClass.dependencies,
+  createCompatHelpClass,
+  factories.createHelpClass.meta
+) as unknown as CompatFactoryExports['createHelpClass'];
 const HelpDependencies: Pick<CompatFactoryExports, 'createHelpClass'> & {
   evaluateDependencies: typeof evaluateDependencies;
 } = {

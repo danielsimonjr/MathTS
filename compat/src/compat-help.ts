@@ -4,7 +4,21 @@
  */
 import mathjsDocs1530 from './mathjs-docs-15.3.0.generated.json' with { type: 'json' };
 import { hasOwnProperty } from '@danielsimonjr/mathts-core/internal';
+import { createHelpClass } from '@danielsimonjr/mathts-expression';
 import { unwrapMathjsExpressionScopeValue } from './mathjs-factory-expression.js';
+
+/** Create a shim-owned Help class using the native serializer and MathJS's last-field tag. */
+export function createCompatHelpClass(
+  deps: Parameters<typeof createHelpClass>[0]
+): ReturnType<typeof createHelpClass> {
+  const Help = createHelpClass(deps);
+  const serialize = Help.prototype.toJSON;
+  Help.prototype.toJSON = function toJSON() {
+    const { mathts, mathjs, ...doc } = serialize.call(this);
+    return { ...doc, mathjs: mathjs ?? mathts };
+  };
+  return Help;
+}
 
 /** Shape of one mathjs 15.3.0 embedded documentation entry used by compat `help()`. */
 export interface CompatHelpDoc {
