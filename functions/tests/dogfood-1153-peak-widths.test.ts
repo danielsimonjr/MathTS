@@ -75,15 +75,13 @@ describe('#1153 peakWidths with a typed array of peaks', () => {
   });
 });
 
-describe('findPeaks and medfilt reject a Matrix by name', () => {
-  const m = F.matrix([0, 1, 5, 1, 0]) as never;
-  it('findPeaks(matrix) throws a TypeError that names the function', () => {
-    expect(() => F.findPeaks(m)).toThrow(TypeError);
-    expect(() => F.findPeaks(m)).toThrow(/findPeaks/);
+describe('findPeaks and medfilt matrix inputs', () => {
+  const m = F.matrix([0, 1, 5, 1, 0]);
+  it('findPeaks returns the peak index in boxed vector storage', () => {
+    expect(F.findPeaks(m).toArray()).toEqual([2]);
   });
-  it('medfilt(matrix) throws a TypeError that names the function', () => {
-    expect(() => F.medfilt(m)).toThrow(TypeError);
-    expect(() => F.medfilt(m)).toThrow(/medfilt/);
+  it('medfilt applies its default window in boxed vector storage', () => {
+    expect(F.medfilt(m).toArray()).toEqual([0, 1, 1, 1, 0]);
   });
   it('the array forms are unchanged', () => {
     expect(F.findPeaks([0, 1, 5, 1, 0])).toEqual([2]);

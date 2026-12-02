@@ -32,6 +32,7 @@
 import { NumericError } from '@danielsimonjr/mathts-core/internal';
 import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 import {
+  mathTyped,
   mulberry32 as _makeMulberry32,
   divideByScale,
   scaleForVariance,
@@ -50,11 +51,11 @@ import { kernelSource } from './parallel-map.js';
 import { studentTQuantile, normalQuantile } from '../distribution-functions.js';
 import { multipleTest } from '../stats/inference-extra.js';
 import { assertAllocSize, assertLoopOrder, MAX_LOOP_ORDER } from '../utils/limits.js';
-import { mathTyped } from '@danielsimonjr/mathts-core';
 import {
   assertNumberScalar,
   hasNaN,
   numberVector,
+  vectorCoordinates,
   type ScientificVector,
 } from './number-matrix.js';
 import { scaledDeviationSums } from '../utils/deviation-sums.js';
@@ -1180,7 +1181,7 @@ export async function mannWhitneyTest(
  * on the main thread but the W-statistic numerator dot-product
  * `dot(coefficients, sorted_values)` is computed via the pool.
  *
- * @param sample - Array of observations (3 to 5000 elements)
+ * @param sampleInput - Array of observations (3 to 5000 elements)
  * @param opts   - Optional bootstrap settings
  * @returns Shapiro-Wilk test result
  *
@@ -1189,18 +1190,19 @@ export async function mannWhitneyTest(
  * shapiroWilkTest(data, { bootstrap: 100, bootstrapSeed: 42 })
  */
 export async function shapiroWilkTest(
-  sample: f64[],
+  sampleInput: ScientificVector,
   opts?: NoBootstrap
 ): Promise<ShapiroWilkResult>;
 export async function shapiroWilkTest(
-  sample: f64[],
+  sampleInput: ScientificVector,
   opts?: BootstrapOptions
 ): Promise<ShapiroWilkResult | SWBootstrapResult>;
 /** Implementation signature of the overloads above; the documented contract is on the first overload. */
 export async function shapiroWilkTest(
-  sample: f64[],
+  sampleInput: ScientificVector,
   opts?: BootstrapOptions
 ): Promise<ShapiroWilkResult | SWBootstrapResult> {
+  const sample = vectorCoordinates('shapiroWilkTest', sampleInput);
   const B = _bootstrapCount('shapiroWilkTest', opts);
   const n = sample.length;
   if (n < 3) throw new Error('shapiroWilkTest: need at least 3 observations');
@@ -1950,7 +1952,8 @@ export interface NormalityTestResult {
  * scipy.stats.anderson, standardized with the ddof=1 sample std) and a p-value
  * from the D'Agostino-Stephens approximation on the small-sample-corrected A^2*.
  */
-export function andersonDarlingTest(data: f64[]): NormalityTestResult {
+function andersonDarlingTestImpl(dataInput: ScientificVector): NormalityTestResult {
+  const data = vectorCoordinates('andersonDarlingTest', dataInput);
   const n = data.length;
   if (n < 8) throw new Error('andersonDarlingTest: need at least 8 observations');
   const sorted = data.slice().sort((p, q) => p - q);
@@ -1975,6 +1978,10 @@ export function andersonDarlingTest(data: f64[]): NormalityTestResult {
   else p = 0;
   return { statistic: a2, pValue: Math.max(0, Math.min(1, p)) };
 }
+
+export const andersonDarlingTest = /* @__PURE__ */ mathTyped('andersonDarlingTest', {
+  any: andersonDarlingTestImpl,
+}) as typeof andersonDarlingTestImpl;
 
 /**
  * D'Agostino-Pearson omnibus normality test (scipy.stats.normaltest):
@@ -2178,11 +2185,17 @@ export interface BootstrapCIOptions {
  * single sample (`scipy.stats.bootstrap`, percentile method). Resampling is
  * deterministic when `seed` is given. Returns the CI plus the observed estimate.
  */
-export function bootstrapCI(
-  data: f64[],
+export const bootstrapCI = /* @__PURE__ */ mathTyped('bootstrapCI', {
+  'any, function': bootstrapCIValue,
+  'any, function, any': bootstrapCIValue,
+}) as typeof bootstrapCIValue;
+
+function bootstrapCIValue(
+  sample: ScientificVector,
   statistic: (sample: f64[]) => f64,
   opts: BootstrapCIOptions = {}
 ): ConfidenceInterval {
+  const data = vectorCoordinates('bootstrapCI', sample);
   const n = data.length;
   if (n < 2) throw new Error('bootstrapCI: need at least 2 observations');
   const confidence = opts.confidence ?? 0.95;
@@ -2212,12 +2225,19 @@ export interface PermutationOptions {
  * is the fraction of permuted statistics at least as extreme (in absolute value)
  * as the observed one (`scipy.stats.permutation_test`). Deterministic with `seed`.
  */
-export function permutationTest(
-  a: f64[],
-  b: f64[],
+export const permutationTest = /* @__PURE__ */ mathTyped('permutationTest', {
+  'any, any, function': permutationTestValue,
+  'any, any, function, any': permutationTestValue,
+}) as typeof permutationTestValue;
+
+function permutationTestValue(
+  sampleA: ScientificVector,
+  sampleB: ScientificVector,
   statistic: (x: f64[], y: f64[]) => f64,
   opts: PermutationOptions = {}
 ): { statistic: f64; pValue: f64 } {
+  const a = vectorCoordinates('permutationTest', sampleA);
+  const b = vectorCoordinates('permutationTest', sampleB);
   const na = a.length;
   const nb = b.length;
   const B = opts.resamples ?? 2000;
@@ -2280,11 +2300,13 @@ function _quadForm(d: number[], M: number[][]): f64 {
  *
  * @example mahalanobis([1,2], [2.5,1], [[2,0.5],[0.5,1]]) // 1.8126539343
  */
-export function mahalanobis(
-  u: number[],
-  v: number[],
+function mahalanobisImpl(
+  uInput: ScientificVector,
+  vInput: ScientificVector,
   covInput: NativeMatrixInput<number[][]>
 ): f64 {
+  const u = vectorCoordinates('mahalanobis', uInput);
+  const v = vectorCoordinates('mahalanobis', vInput);
   const cov: number[][] = nativeMatrixRows(covInput);
   if (u.length !== v.length || cov.length !== u.length) {
     throw new Error('mahalanobis: u, v, and cov dimensions must match');
@@ -2293,6 +2315,10 @@ export function mahalanobis(
   const d = u.map((ui, i) => ui - v[i]);
   return Math.sqrt(_quadForm(d, inv));
 }
+
+export const mahalanobis = /* @__PURE__ */ mathTyped('mahalanobis', {
+  'any, any, any': mahalanobisImpl,
+}) as typeof mahalanobisImpl;
 
 /** One-sample Hotelling's T² result. */
 export interface HotellingResult {
@@ -2310,7 +2336,11 @@ export interface HotellingResult {
  *
  * @example hotellingT2(data, [5, 7]) // { statistic, fStatistic, pValue, degreesOfFreedom }
  */
-export function hotellingT2(dataInput: NativeMatrixInput<f64[][]>, mu0: f64[]): HotellingResult {
+function hotellingT2Impl(
+  dataInput: NativeMatrixInput<f64[][]>,
+  mu0Input: ScientificVector
+): HotellingResult {
+  const mu0 = vectorCoordinates('hotellingT2', mu0Input);
   const data: f64[][] = nativeMatrixRows(dataInput);
   const n = data.length;
   const p = mu0.length;
@@ -2336,3 +2366,7 @@ export function hotellingT2(dataInput: NativeMatrixInput<f64[][]>, mu0: f64[]): 
     degreesOfFreedom: [p, n - p],
   };
 }
+
+export const hotellingT2 = /* @__PURE__ */ mathTyped('hotellingT2', {
+  'any, any': hotellingT2Impl,
+}) as typeof hotellingT2Impl;

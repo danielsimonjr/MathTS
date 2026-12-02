@@ -10,6 +10,15 @@
  *
  * @packageDocumentation
  */
+import { mathTyped } from '@danielsimonjr/mathts-core';
+import {
+  matrixVector,
+  vectorResult,
+  unaryVectorTransform,
+  optionalVectorTransform,
+  type OutputMatrix,
+} from '../typed/vector-transform.js';
+import { vectorMatrixEntries, type VectorMatrix } from '../typed/number-matrix.js';
 import { fftExactFloat64 } from './fft-core-f64.js';
 import { windowFunction } from '../typed/signal.js';
 import {
@@ -19,6 +28,12 @@ import {
 } from './spectral-segments.js';
 import { toSamples } from '../utils/samples.js';
 import { butter, filtfilt } from '../signal-filter-extra.js';
+
+type SampleInput = readonly number[] | VectorMatrix;
+
+function samples(name: string, x: SampleInput): readonly number[] {
+  return matrixVector(x) ? (vectorMatrixEntries(name, x) as number[]) : x;
+}
 
 // =============================================================================
 // Peak detection
@@ -116,8 +131,14 @@ function filterByDistance(x: readonly number[], peaks: number[], distance: numbe
  * @returns Ascending indices of the surviving peaks
  * @throws TypeError if `x` is not an array or a typed array (a Matrix is rejected by name)
  */
-export function findPeaks(x: readonly number[], opts?: FindPeaksOptions): number[] {
-  // An array is read in place; any other value goes through toSamples, which rejects a Matrix.
+export const findPeaks = /* @__PURE__ */ optionalVectorTransform(
+  'findPeaks',
+  'Object',
+  findPeaksArray
+);
+
+function findPeaksArray(x: readonly number[], opts?: FindPeaksOptions): number[] {
+  // Typed sample arrays use the shared sample conversion.
   if (!Array.isArray(x)) x = toSamples('findPeaks', x, 'x') as unknown as readonly number[];
   let peaks: number[] = [];
   for (let i = 1; i < x.length - 1; i++) {
@@ -158,7 +179,20 @@ export function findPeaks(x: readonly number[], opts?: FindPeaksOptions): number
  *   returns 0 for NaN; a NaN has no meaning as a fraction, so this function rejects it), or
  *   if a peak is not an integer index of `x`
  */
-export function peakWidths(
+export const peakWidths = /* @__PURE__ */ mathTyped('peakWidths', {
+  'any, any': peakWidthsValue,
+  'any, any, number | undefined': peakWidthsValue,
+}) as typeof peakWidthsArray &
+  ((x: VectorMatrix, peaks: SampleInput, relHeight?: number) => OutputMatrix) &
+  ((x: readonly number[], peaks: VectorMatrix, relHeight?: number) => OutputMatrix);
+
+function peakWidthsValue(x: SampleInput, peaks: SampleInput, relHeight?: number) {
+  const widths = peakWidthsArray(samples('peakWidths', x), samples('peakWidths', peaks), relHeight);
+  if (matrixVector(x)) return vectorResult(x, widths);
+  return matrixVector(peaks) ? vectorResult(peaks, widths) : widths;
+}
+
+function peakWidthsArray(
   x: readonly number[],
   peaks: readonly number[],
   relHeight = 0.5
@@ -311,11 +345,18 @@ function crossPower(
  *   The bins between DC and the Nyquist frequency are doubled (the Nyquist bin is not doubled
  *   for an even `nperseg`), as `scipy.signal.csd` does for a one-sided density.
  */
-export function csd(
-  x: readonly number[],
-  y: readonly number[],
+export const csd = /* @__PURE__ */ mathTyped('csd', {
+  'any, any': csdValue,
+  'any, any, Object | undefined': csdValue,
+}) as typeof csdValue;
+
+function csdValue(
+  inputX: SampleInput,
+  inputY: SampleInput,
   opts?: CsdOptions
 ): { frequencies: number[]; power: number[] } {
+  const x = samples('csd', inputX);
+  const y = samples('csd', inputY);
   const { frequencies, re, im, nfft } = crossPower(x, y, opts);
   // One-sided density: the bins 1 to the last bin before Nyquist take the energy of their
   // mirror bins. For an even nfft the last bin is Nyquist and stays; for an odd nfft it doubles.
@@ -336,11 +377,18 @@ export function csd(
  * @param opts - `{ nperseg?, noverlap?, window?, fs?, periodic?, detrend? }`
  * @returns `{ frequencies, coherence }`
  */
-export function coherence(
-  x: readonly number[],
-  y: readonly number[],
+export const coherence = /* @__PURE__ */ mathTyped('coherence', {
+  'any, any': coherenceValue,
+  'any, any, Object | undefined': coherenceValue,
+}) as typeof coherenceValue;
+
+function coherenceValue(
+  inputX: SampleInput,
+  inputY: SampleInput,
   opts?: CsdOptions
 ): { frequencies: number[]; coherence: number[] } {
+  const x = samples('coherence', inputX);
+  const y = samples('coherence', inputY);
   const pxy = crossPower(x, y, opts);
   const pxx = crossPower(x, x, opts);
   const pyy = crossPower(y, y, opts);
@@ -394,7 +442,13 @@ export interface StftResult {
  * @param opts - `{ nperseg?, noverlap?, window? }`
  * @returns `{ re, im }`, each `number[frame][bin]` with `nperseg` bins per frame
  */
-export function stft(x: readonly number[], opts?: StftOptions): StftResult {
+export const stft = /* @__PURE__ */ mathTyped('stft', {
+  any: stftValue,
+  'any, Object | undefined': stftValue,
+}) as typeof stftValue;
+
+function stftValue(inputX: SampleInput, opts?: StftOptions): StftResult {
+  const x = samples('stft', inputX);
   if (x.length === 0) return { re: [], im: [] };
   const nperseg = opts?.nperseg ?? Math.min(256, x.length);
   if (opts?.nperseg !== undefined && nperseg > x.length) {
@@ -488,7 +542,9 @@ export function istft(S: StftResult, opts?: StftOptions): number[] {
  * @param q - Downsampling factor (positive integer)
  * @returns Downsampled signal, length `ceil(x.length / q)`
  */
-export function decimate(x: readonly number[], q: number): number[] {
+export const decimate = /* @__PURE__ */ unaryVectorTransform('decimate', decimateValue, 'number');
+
+function decimateValue(x: readonly number[], q: number): number[] {
   if (!Number.isInteger(q) || q < 1) {
     throw new Error('decimate: q must be a positive integer');
   }

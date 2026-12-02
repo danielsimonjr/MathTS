@@ -1,7 +1,7 @@
 import { isBigNumber } from '../../utils/is.js';
 import { isInteger } from '../../utils/number.js';
 import { resize } from '../../utils/array.js';
-import { assertAllocSize } from '../../utils/limits.js';
+import { assertAllocSize, dimensionNumber } from '../../utils/limits.js';
 import type { TypedFunction } from '../../core/function/typed.js';
 
 // Type definitions
@@ -63,18 +63,18 @@ export function createZerosAndOnes(
     },
 
     // math.zeros/ones(m, n, p, ..., format)
-    // TODO: more accurate signature '...number | BigNumber, string' as soon as typed-function supports this
-    '...number | BigNumber | string': function (
-      size: (number | BigNumber | string)[]
+    // TODO: more accurate signature '...number | bigint | BigNumber, string' as soon as typed-function supports this
+    '...number | bigint | BigNumber | string': function (
+      size: (number | bigint | BigNumber | string)[]
     ): unknown[] | Matrix {
       const last = size[size.length - 1];
       if (typeof last === 'string') {
         const format = size.pop() as string;
-        return _zerosAndOnes(size as (number | BigNumber)[], format);
+        return _zerosAndOnes(size as (number | bigint | BigNumber)[], format);
       } else if (config.matrix === 'Array') {
-        return _zerosAndOnes(size as (number | BigNumber)[]);
+        return _zerosAndOnes(size as (number | bigint | BigNumber)[]);
       } else {
-        return _zerosAndOnes(size as (number | BigNumber)[], 'default');
+        return _zerosAndOnes(size as (number | bigint | BigNumber)[], 'default');
       }
     },
 
@@ -99,41 +99,41 @@ export function createZerosAndOnes(
    * @private
    */
   function _zerosAndOnes(
-    size: unknown[] | (number | BigNumber)[],
+    size: unknown[] | (number | bigint | BigNumber)[],
     format?: string
   ): unknown[] | Matrix {
-    const hasBigNumbers = _normalize(size as number[]);
-    const dflt = hasBigNumbers ? new BigNumber(defaultValue) : defaultValue;
-    _validate(size as number[]);
-    if (format !== 'sparse') assertAllocSize(name, size as number[]);
+    const hasBigNumbers = size.some(isBigNumber);
+    const usesBigint = !hasBigNumbers && size.some((value) => typeof value === 'bigint');
+    const dims = size.map((value) =>
+      typeof value === 'bigint'
+        ? dimensionNumber(value)
+        : isBigNumber(value)
+          ? (value as BigNumber).toNumber()
+          : (value as number)
+    );
+    const dflt = usesBigint
+      ? BigInt(defaultValue)
+      : hasBigNumbers
+        ? new BigNumber(defaultValue)
+        : defaultValue;
+    _validate(dims);
+    if (format !== 'sparse') assertAllocSize(name, dims);
 
     if (format) {
       // return a matrix
-      const m = matrix(format);
-      if ((size as number[]).length > 0) {
-        return m.resize(size as number[], dflt);
+      const m = usesBigint && format === 'sparse' ? matrix(format, 'bigint') : matrix(format);
+      if (dims.length > 0) {
+        return m.resize(dims, dflt);
       }
       return m;
     } else {
       // return an Array
       const arr: unknown[] = [];
-      if ((size as number[]).length > 0) {
-        return resize(arr, size as number[], dflt) as unknown[];
+      if (dims.length > 0) {
+        return resize(arr, dims, dflt) as unknown[];
       }
       return arr;
     }
-  }
-
-  // replace BigNumbers with numbers, returns true if size contained BigNumbers
-  function _normalize(size: number[]): boolean {
-    let hasBigNumbers = false;
-    size.forEach(function (value: unknown, index: number, arr: unknown[]) {
-      if (isBigNumber(value)) {
-        hasBigNumbers = true;
-        arr[index] = (value as BigNumber).toNumber();
-      }
-    });
-    return hasBigNumbers;
   }
 
   // validate arguments

@@ -5,12 +5,13 @@
  * ODE solvers, and linear algebra utilities. All implementations are
  * pure TypeScript.
  *
- * These use plain exports (not mathTyped) because most accept function
- * arguments, which typed-function does not handle well.
+ * Most numerical kernels use plain exports. Matrix-aware callback optimizers
+ * dispatch on the objective and coordinate input to preserve result storage.
  *
  * @packageDocumentation
  */
 
+import { mathTyped } from '@danielsimonjr/mathts-core';
 import { NumericError, complexDivideParts } from '@danielsimonjr/mathts-core/internal';
 import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 import {
@@ -30,8 +31,23 @@ import {
 } from '@danielsimonjr/mathts-core/internal';
 import { pivotTolerance } from '../algebra/solver/pivot-tolerance.js';
 import type { Matrix as FactoryMatrix } from '../utils/is.js';
-import { collectionSize, matrixRows, squareOrder, type MatrixArgument } from './number-matrix.js';
+import {
+  collectionSize,
+  matrixRows,
+  squareOrder,
+  vectorCoordinates,
+  type ScientificVector,
+  type VectorMatrix,
+  type MatrixArgument,
+} from './number-matrix.js';
+import { matrixResult, matrixVector, vectorResult, type OutputMatrix } from './vector-transform.js';
 import { factoryScope } from '../factories/scope.js';
+import {
+  optimizerBounds,
+  optimizerPoint,
+  type OptimizerBounds,
+  type OptimizerPoint,
+} from '../numeric/optimizer-inputs.js';
 import { numericJacobian } from '../numeric/numeric-jacobian.js';
 import { rosenbrockSolve } from '../numeric/solveODE.js';
 import { odeRmsNorm } from '../numeric/ode-norm.js';
@@ -378,26 +394,37 @@ export interface MinimizeOptions {
   step?: f64;
 }
 
-/**
- * Minimize a function using the Nelder-Mead simplex method.
- *
- * Delegates to {@link nelderMead} with an absolute simplex step and absolute vertex
- * spread tolerance (defaults `step` 0.1, `maxIter` 1000). For relative step/tolerance
- * and a full result object, use `nelderMead` directly.
- *
- * @param f - Objective function (n-dimensional input)
- * @param x0 - Initial guess
- * @param opts - Options
- * @returns Approximate minimizer
- *
- * @example
- * minimize(x => (x[0]-1)**2 + (x[1]-2)**2, [0, 0]) // => ~[1, 2]
- */
-export function minimize(f: (x: number[]) => f64, x0: number[], opts?: MinimizeOptions): number[] {
+type Objective = (x: number[]) => number;
+
+/** Dispatch a callback optimizer and restore its coordinate result to matrix storage. */
+function optimizerWithMatrixResult<Input, Options>(
+  name: string,
+  kernel: (objective: Objective, input: Input, opts?: Options) => number[],
+  pack: (input: VectorMatrix, values: number[]) => OutputMatrix
+) {
+  const run = (objective: Objective, input: Input, opts?: Options) => {
+    const values = kernel(objective, input, opts);
+    return matrixVector(input) ? pack(input, values) : values;
+  };
+  return mathTyped(name, {
+    'function, any': run,
+    'function, any, any': run,
+  }) as unknown as <T extends Input>(
+    objective: Objective,
+    input: T,
+    opts?: Options
+  ) => T extends VectorMatrix ? OutputMatrix : number[];
+}
+
+function minimizeArray(
+  f: (x: number[]) => f64,
+  x0: OptimizerPoint,
+  opts?: MinimizeOptions
+): number[] {
   const tol = opts?.tol ?? 1e-8;
   const maxIter = opts?.maxIter ?? 1000;
   const step = opts?.step ?? 0.1;
-  return nelderMead(f, x0, {
+  return nelderMead(f, optimizerPoint('minimize', x0), {
     tol,
     maxIter,
     step,
@@ -407,30 +434,47 @@ export function minimize(f: (x: number[]) => f64, x0: number[], opts?: MinimizeO
 }
 
 /**
+ * Minimize a function using the Nelder-Mead simplex method.
+ *
+ * Delegates to {@link nelderMead} with an absolute simplex step and absolute vertex
+ * spread tolerance (defaults `step` 0.1, `maxIter` 1000). For relative step/tolerance
+ * and a full result object, use `nelderMead` directly.
+ *
+ * @param f - Objective function (n-dimensional input)
+ * @param x0 - Initial coordinates as an array or matrix vector
+ * @param opts - Options
+ * @returns The minimizer, preserving the starting vector’s storage and orientation
+ *
+ * @example
+ * minimize(x => (x[0]-1)**2 + (x[1]-2)**2, [0, 0]) // => ~[1, 2]
+ */
+export const minimize = /* @__PURE__ */ optimizerWithMatrixResult(
+  'minimize',
+  minimizeArray,
+  vectorResult
+);
+
+/**
  * Maximize a function using Nelder-Mead (negates objective).
  *
  * @param f - Objective function
- * @param x0 - Initial guess
+ * @param x0 - Initial coordinates as an array or matrix vector
  * @param opts - Options
  * @returns Approximate maximizer
  */
-export function maximize(f: (x: number[]) => f64, x0: number[], opts?: MinimizeOptions): number[] {
-  return minimize((x) => -f(x), x0, opts);
-}
+export const maximize = /* @__PURE__ */ optimizerWithMatrixResult(
+  'maximize',
+  (f: Objective, x0: OptimizerPoint, opts?: MinimizeOptions) =>
+    minimizeArray((x) => -f(x), x0, opts),
+  vectorResult
+);
 
-/**
- * Global minimization using basin-hopping (random perturbation + local min).
- *
- * @param f - Objective function
- * @param bounds - Array of [min, max] for each dimension
- * @param opts - Options (maxIter controls number of hops)
- * @returns Approximate global minimizer
- */
-export function globalMinimize(
+function globalMinimizeArray(
   f: (x: number[]) => f64,
-  bounds: [number, number][],
+  boundsInput: OptimizerBounds,
   opts?: MinimizeOptions & { nHops?: i32 }
 ): number[] {
+  const bounds = optimizerBounds(boundsInput);
   const nHops = opts?.nHops ?? 20;
 
   // Random initial point within bounds
@@ -443,7 +487,7 @@ export function globalMinimize(
 
   for (let hop = 0; hop < nHops; hop++) {
     const x0 = hop === 0 ? bestX : randomPoint();
-    const localMin = minimize(f, x0, { ...opts, maxIter: opts?.maxIter ?? 200 });
+    const localMin = minimizeArray(f, x0, { ...opts, maxIter: opts?.maxIter ?? 200 });
     const fv = f(localMin);
     if (fv < bestF) {
       bestF = fv;
@@ -453,6 +497,25 @@ export function globalMinimize(
 
   return bestX;
 }
+
+/**
+ * Global minimization using basin-hopping (random perturbation + local min).
+ *
+ * @param f - Objective function
+ * @param boundsInput - One row of lower and upper bounds per dimension
+ * @param opts - Number of hops and local minimizer options
+ * @returns The minimizing coordinates as an array, or as a column in the bounds matrix’s storage
+ */
+export const globalMinimize = /* @__PURE__ */ optimizerWithMatrixResult(
+  'globalMinimize',
+  globalMinimizeArray,
+  (input, values) =>
+    matrixResult(
+      input,
+      values.map((value) => [value]),
+      [values.length, 1]
+    )
+);
 
 /**
  * Pivot limit for the column-equilibrated normal equations of {@link leastSquares}.
@@ -1920,11 +1983,16 @@ export function nullspace(AInput: NativeMatrixInput<number[][]>): number[][] {
  * Partial fraction decomposition residues for P(x)/Q(x).
  * Assumes Q has distinct real roots. Returns residues at roots.
  *
- * @param p - Numerator polynomial coefficients [a0, a1, ..., an] for a0 + a1*x + ...
- * @param q - Denominator polynomial coefficients
+ * @param numerator - Numerator polynomial coefficients [a0, a1, ..., an] for a0 + a1*x + ...
+ * @param denominator - Denominator polynomial coefficients
  * @returns `{ residues: number[], poles: number[] }`
  */
-export function residue(p: number[], q: number[]): { residues: number[]; poles: number[] } {
+export function residue(
+  numerator: ScientificVector,
+  denominator: ScientificVector
+): { residues: number[]; poles: number[] } {
+  const p = vectorCoordinates('residue', numerator);
+  const q = vectorCoordinates('residue', denominator);
   // Find roots of q using companion matrix eigenvalues (simple for small degree)
   // For simplicity, use Durand-Kerner for roots
   const poles = polyRoots(q);
@@ -2059,12 +2127,12 @@ export function chebyshevApprox(f: (x: f64) => f64, a: f64, b: f64, n: i32 = 10)
  * @returns `{ num: number[], den: number[] }` polynomial coefficients
  */
 export function padeApproximant(
-  coeffs: number[],
+  coeffs: ScientificVector,
   m: i32,
   n: i32
 ): { num: number[]; den: number[] } {
   // Need at least m + n + 1 coefficients
-  const c = [...coeffs];
+  const c = [...vectorCoordinates('padeApproximant', coeffs)];
   while (c.length < m + n + 1) c.push(0);
 
   // Solve for denominator coefficients b[1..n]
@@ -2107,22 +2175,38 @@ export function padeApproximant(
   return { num: c.slice(0, m + 1), den: [1] };
 }
 
+type ProgramSolution<V extends ScientificVector> = V extends VectorMatrix ? OutputMatrix : number[];
+
+/** A positional solution has one coordinate per entry in the objective vector. */
+function programSolution<V extends ScientificVector>(
+  objective: V,
+  x: number[]
+): ProgramSolution<V> {
+  return (matrixVector(objective) ? vectorResult(objective, x) : x) as ProgramSolution<V>;
+}
+
 /**
  * Quadratic programming: minimize 0.5 * x^T H x + f^T x subject to A x <= b.
  * Uses projected gradient descent.
  *
  * @param HInput - Hessian matrix (n x n, positive definite)
- * @param f - Linear term (length n)
+ * @param objective - Linear term (length n)
  * @param AInput - Inequality constraint matrix (m x n)
- * @param b - Inequality constraint bounds (length m)
- * @returns Solution vector x
+ * @param rhs - Inequality constraint bounds (length m)
+ * @returns Solution vector x, preserving the objective vector representation
  */
-export function quadprog(
+export const quadprog = /* @__PURE__ */ mathTyped('quadprog', {
+  'any, any, any, any': quadprogValue,
+}) as typeof quadprogValue;
+
+function quadprogValue<V extends ScientificVector>(
   HInput: NativeMatrixInput<number[][]>,
-  f: number[],
+  objective: V,
   AInput: NativeMatrixInput<number[][]>,
-  b: number[]
-): number[] {
+  rhs: ScientificVector
+): ProgramSolution<V> {
+  const f = vectorCoordinates('quadprog', objective);
+  const b = vectorCoordinates('quadprog', rhs);
   const A: number[][] = nativeMatrixRows(AInput);
   const H: number[][] = nativeMatrixRows(HInput);
   const n = f.length;
@@ -2162,7 +2246,7 @@ export function quadprog(
     if (maxDiff < 1e-10) break;
   }
 
-  return x;
+  return programSolution(objective, x);
 }
 
 /**
@@ -2170,12 +2254,12 @@ export function quadprog(
  * A_eq x = b_eq, and per-variable bounds.
  */
 export interface LinprogOptions {
-  A_ub?: number[][];
-  b_ub?: number[];
-  A_eq?: number[][];
-  b_eq?: number[];
+  A_ub?: NativeMatrixInput<number[][]>;
+  b_ub?: ScientificVector;
+  A_eq?: NativeMatrixInput<number[][]>;
+  b_eq?: ScientificVector;
   /** Per-variable [lower, upper] bounds; null = unbounded. Default: [0, null] for every variable. */
-  bounds?: readonly (readonly [number | null, number | null])[];
+  bounds?: NativeMatrixInput<readonly (readonly [number | null, number | null])[]>;
 }
 
 /** Result of the options form of {@link linprog}. */
@@ -2488,9 +2572,13 @@ function linprogSolveTwoPhase(
 function linprogTwoPhase(c: number[], opts: LinprogOptions): LinprogResult {
   const n = c.length;
   const boundsResolved: [number | null, number | null][] = [];
+  const bounds = matrixVector(opts.bounds) ? matrixRows('linprog', opts.bounds) : opts.bounds;
   for (let j = 0; j < n; j++) {
-    const b = opts.bounds?.[j];
-    boundsResolved.push(b ? [b[0], b[1]] : [0, null]);
+    const [low, high] = bounds?.[j] ?? [0, null];
+    if ((low !== null && typeof low !== 'number') || (high !== null && typeof high !== 'number')) {
+      throw new TypeError('linprog: bounds must be pairs of numbers or null');
+    }
+    boundsResolved.push([low, high]);
   }
 
   // Pass 1: assign working columns for each original variable (shift for a
@@ -2549,8 +2637,8 @@ function linprogTwoPhase(c: number[], opts: LinprogOptions): LinprogResult {
   // `<=` rows: caller-provided A_ub/b_ub, plus one extra row per finite upper bound.
   const ubRows: number[][] = [];
   const ubRhs: number[] = [];
-  const A_ub = opts.A_ub ?? [];
-  const b_ub = opts.b_ub ?? [];
+  const A_ub = nativeMatrixRows(opts.A_ub ?? []);
+  const b_ub = vectorCoordinates('linprog', opts.b_ub ?? []);
   for (let i = 0; i < A_ub.length; i++) {
     ubRows.push(expandRow(A_ub[i]));
     ubRhs.push(shiftedRhs(A_ub[i], b_ub[i]));
@@ -2573,8 +2661,8 @@ function linprogTwoPhase(c: number[], opts: LinprogOptions): LinprogResult {
     ubRhs.push(rhsVal);
   }
 
-  const A_eq = opts.A_eq ?? [];
-  const b_eq = opts.b_eq ?? [];
+  const A_eq = nativeMatrixRows(opts.A_eq ?? []);
+  const b_eq = vectorCoordinates('linprog', opts.b_eq ?? []);
   const eqRows: number[][] = [];
   const eqRhs: number[] = [];
   for (let i = 0; i < A_eq.length; i++) {
@@ -2638,23 +2726,26 @@ function linprogTwoPhase(c: number[], opts: LinprogOptions): LinprogResult {
  *   simplex supporting equality constraints, variable bounds, and negative-RHS
  *   rows; returns `{ x, fun, success, status }`.
  */
-export function linprog(c: number[], A_ub: number[][], b_ub: number[]): number[] | null;
-export function linprog(c: number[], opts: LinprogOptions): LinprogResult;
-/**
- * Implementation of the `linprog` overloads.
- *
- * An array as the second argument selects the legacy one-phase form. An options object
- * selects the two-phase simplex.
- */
-export function linprog(
-  c: number[],
-  arg2: number[][] | LinprogOptions,
-  arg3?: number[]
-): number[] | null | LinprogResult {
-  if (Array.isArray(arg2)) {
-    return linprogOnePhaseLegacy(c, arg2, arg3 as number[]);
-  }
-  return linprogTwoPhase(c, arg2);
+export const linprog = /* @__PURE__ */ mathTyped('linprog', {
+  'any, any, any': linprogPositional,
+  'any, Object': linprogOptions,
+}) as typeof linprogPositional & typeof linprogOptions;
+
+function linprogPositional<V extends ScientificVector>(
+  objective: V,
+  constraints: NativeMatrixInput<number[][]>,
+  rhs: ScientificVector
+): ProgramSolution<V> | null {
+  const x = linprogOnePhaseLegacy(
+    vectorCoordinates('linprog', objective),
+    nativeMatrixRows(constraints),
+    vectorCoordinates('linprog', rhs)
+  );
+  return x === null ? null : programSolution(objective, x);
+}
+
+function linprogOptions(objective: ScientificVector, opts: LinprogOptions): LinprogResult {
+  return linprogTwoPhase(vectorCoordinates('linprog', objective), opts);
 }
 
 /**
