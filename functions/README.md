@@ -131,7 +131,8 @@ A native function returns the class of its matrix operand.
 - An Array operand gives an Array.
 - A call with a boxed operand and a matrix-package operand gives a boxed matrix. The boxed class can hold every result.
 - A matrix-package matrix has two dimensions and stores numbers. A result that the class cannot store is a nested Array: a list (one dimension), and a result with a boolean, Complex, BigNumber or Fraction entry.
-- A sparse operand gives a matrix-package `SparseMatrix` when mathjs gives a sparse result for the same call. It gives a matrix-package `DenseMatrix` when mathjs gives a dense result.
+- With a JavaScript number, `add`, `subtract`, `multiply`, `divide` and `mod` return the native matrix operand’s class in either order. A sparse matrix stays sparse even when implicit zeros acquire nonzero values. Scalar division by a square matrix multiplies the scalar by its inverse. Read the dimensions from dense `shape` or sparse `rows` and `cols`, and the entries with `toArray()`.
+- For other operations, a sparse operand gives a matrix-package `SparseMatrix` when mathjs gives a sparse result for the same call. It gives a matrix-package `DenseMatrix` when mathjs gives a dense result.
 
 ### Exceptions
 
@@ -140,7 +141,7 @@ Each function in this list does not obey the rule yet (#2005).
 - `ceil`, `floor`, `fix` with a digits operand, `isPrime`, `nthRoot` with two matrices (#2005)
 - `compareText`, `equalText` (#2005)
 - a factory function with a sparse operand and a dense result: `concat`, `diff`, `kron`, `lyap`, `sqrtm`, `sylvester`, `pow`, `gcd` with scalars, `lsolve`, `lusolve`, `usolve` (#2005)
-- `add`, `subtract`, `multiply`, `divide`, `mod` with a matrix and a scalar or an Array (#2005)
+- `add`, `subtract`, `multiply`, `divide`, `mod` with a matrix and an Array, or with a scalar whose result entries cannot be stored as numbers (#2005)
 - `matrixFromRows`, `matrixFromColumns`, `apply`, `mapSlices`, `diag`, `intersect`, `map` (#2005). They are recorded in `functions/tests/fixtures/collection-differences.json`; #2005 does not repair them.
 
 ## Evaluator bundle sizes

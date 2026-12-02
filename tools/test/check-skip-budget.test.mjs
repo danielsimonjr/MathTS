@@ -149,3 +149,20 @@ test('a build task named like coverage output is still ignored', () => {
   ].join('\n');
   assert.deepEqual(summarized(log), { [ROOT_SUITE]: 0 });
 });
+
+test('a Turbo summary ends package grouping after task output was truncated', () => {
+  const log = [
+    '::group::@x/a:test:coverage',
+    '$ bun test --coverage',
+    '  1 skip',
+    'Ran 2 tests across 2 files.',
+    '::group::tests/truncated.test.ts:',
+    '(pas',
+    '::endgroup::',
+    ' Tasks:    2 successful, 2 total',
+    'Cached:    1 cached, 2 total',
+    ...ROOT_RUN,
+  ].join('\n');
+
+  assert.deepEqual(summarized(log), { '@x/a': 1, [ROOT_SUITE]: 0 });
+});

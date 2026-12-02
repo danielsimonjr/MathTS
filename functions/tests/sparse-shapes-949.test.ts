@@ -155,16 +155,14 @@ describe('issue #949: one SparseMatrix contract for the factory functions', () =
     expect(problems).toEqual([]);
   });
 
-  // The return class of a call with a public sparse operand follows mathjs: two sparse
-  // operands, or a sparse operand and a number for a function that keeps a zero, give a
-  // sparse result; a number added to a sparse operand, and a comparison with a number, give a
-  // dense result. Expected classes below come from the same calls in mathjs 15.
+  // factory_* exports use factory storage rules. Native add has no factory_* export and
+  // keeps its matrix-package operand's sparse class even when implicit zeros become nonzero.
   const SP = 'sparse' as const;
   const DN = 'dense' as const;
   const classTable: [string, unknown[], 'sparse' | 'dense'][] = [
     ['add', [toSparse(A), toSparse(B)], SP],
-    ['add', [toSparse(A), 2], DN],
-    ['add', [2, toSparse(A)], DN],
+    ['add', [toSparse(A), 2], SP],
+    ['add', [2, toSparse(A)], SP],
     ['subtract', [toSparse(A), toSparse(B)], SP],
     ['subtract', [toSparse(A), 2], DN],
     ['subtract', [2, toSparse(A)], DN],
@@ -206,6 +204,22 @@ describe('issue #949: one SparseMatrix contract for the factory functions', () =
       expect(result).not.toBeInstanceOf(BridgeSparseMatrix);
     });
   }
+
+  it('adding a number to a boxed sparse operand returns boxed dense entries', () => {
+    const input = F.sparse(A);
+    const boxedDense = F.matrix(A);
+    for (const args of [
+      [input, 2],
+      [2, input],
+    ]) {
+      const result = fn('add')(...args);
+      expect(result).toBeInstanceOf(boxedDense.constructor);
+      expect(nested(result)).toEqual([
+        [3, 2, 5],
+        [2, 4, 2],
+      ]);
+    }
+  });
 
   it('a sum, a difference and a product of two sparse operands hold the right values', () => {
     expect((fn('add')(toSparse(A), toSparse(B)) as SparseMatrix).toArray()).toEqual([

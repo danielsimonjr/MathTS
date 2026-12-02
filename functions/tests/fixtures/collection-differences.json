@@ -9,11 +9,7 @@
     "case 3, operand 2: native dense: matrix-package result family (boxed dense)",
     "case 3, operand 2: native sparse: matrix-package result family (boxed dense)",
     "case 3, operand 3: native dense: matrix-package result family (boxed dense)",
-    "case 3, operand 3: native sparse: matrix-package result family (boxed dense)",
-    "case 4, operand 1: native dense: matrix-package result family (boxed dense)",
-    "case 4, operand 1: native sparse: matrix-package result family (boxed dense)",
-    "case 5, operand 2: native dense: matrix-package result family (boxed dense)",
-    "case 5, operand 2: native sparse: matrix-package result family (boxed dense)"
+    "case 3, operand 3: native sparse: matrix-package result family (boxed dense)"
   ],
   "and": [
     "case 2, operand 1+2+3: Array expression differs from direct",
@@ -59,8 +55,7 @@
   "diag": ["case 1, operand 1: native dense: matrix-package result family (Array)"],
   "divide": [
     "case 1, operand 1: native dense: matrix-package result family (boxed dense)",
-    "case 1, operand 2: native dense: matrix-package result family (boxed dense)",
-    "case 2, operand 1: native dense: matrix-package result family (boxed dense)"
+    "case 1, operand 2: native dense: matrix-package result family (boxed dense)"
   ],
   "dotDivide": ["case 1, operand 2: native sparse: matrix-package result family (boxed dense)"],
   "dotPow": [
@@ -157,12 +152,7 @@
   "mod": [
     "case 1, operand 1: native dense: matrix-package result family (boxed dense)",
     "case 1, operand 2: native dense: matrix-package result family (boxed dense)",
-    "case 1, operand 2: native sparse: matrix-package result family (boxed dense)",
-    "case 2, operand 1: native dense: matrix-package result family (boxed dense)"
-  ],
-  "multiply": [
-    "case 2, operand 1: native dense: matrix-package result family (boxed dense)",
-    "case 3, operand 2: native dense: matrix-package result family (boxed dense)"
+    "case 1, operand 2: native sparse: matrix-package result family (boxed dense)"
   ],
   "nullish": ["case 1, operand 2: native sparse: matrix-package result family (boxed dense)"],
   "or": [
@@ -203,9 +193,7 @@
     "case 1, operand 1: native dense: matrix-package result family (boxed dense)",
     "case 1, operand 1: native sparse: matrix-package result family (boxed dense)",
     "case 1, operand 2: native dense: matrix-package result family (boxed dense)",
-    "case 1, operand 2: native sparse: matrix-package result family (boxed dense)",
-    "case 2, operand 1: native dense: matrix-package result family (boxed dense)",
-    "case 2, operand 1: native sparse: matrix-package result family (boxed dense)"
+    "case 1, operand 2: native sparse: matrix-package result family (boxed dense)"
   ],
   "usolve": [
     "case 1, operand 1+2: native sparse: matrix-package result family (boxed dense)",
