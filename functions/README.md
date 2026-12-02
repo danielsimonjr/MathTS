@@ -124,25 +124,24 @@ quadResult.stopReason; // 'max-evaluations' — runScalarSearch consumes the gen
 
 ## Return class of a matrix result
 
-A native function returns the class of its matrix operand.
+A native function returns the class of its matrix operand when the operation supports that result class and the class can store the entries.
 
-- A matrix-package `DenseMatrix` or `SparseMatrix` operand gives a matrix-package result.
-- A boxed matrix operand gives a boxed matrix.
-- An Array operand gives an Array.
-- A call with a boxed operand and a matrix-package operand gives a boxed matrix. The boxed class can hold every result.
-- A matrix-package matrix has two dimensions and stores numbers. A result that the class cannot store is a nested Array: a list (one dimension), and a result with a boolean, Complex, BigNumber or Fraction entry.
-- With a JavaScript number, `add`, `subtract`, `multiply`, `divide` and `mod` return the native matrix operand’s class in either order. A sparse matrix stays sparse even when implicit zeros acquire nonzero values. Scalar division by a square matrix multiplies the scalar by its inverse. Read the dimensions from dense `shape` or sparse `rows` and `cols`, and the entries with `toArray()`.
-- For other operations, a sparse operand gives a matrix-package `SparseMatrix` when mathjs gives a sparse result for the same call. It gives a matrix-package `DenseMatrix` when mathjs gives a dense result.
+- An Array operand gives an Array when the function returns a collection and every collection operand is an Array. A boxed matrix operand gives a boxed matrix when it is the only matrix operand and the function returns a matrix.
+- Matrix-package `DenseMatrix` and `SparseMatrix` store numbers. Results with booleans, strings, Complex, BigNumber or Fraction entries use storage that can represent those entries.
+- `add`, `subtract`, `multiply`, `divide` and `mod` preserve a matrix-package operand's class when the other argument is a JavaScript number, in either order. A sparse result may gain stored entries when implicit zeros become nonzero. Scalar division by a square matrix multiplies the scalar by its inverse.
+- For numeric `setCartesian`, `setDifference`, `setDistinct`, `setIntersect`, `setSymDifference` and `setUnion` results, the first matrix operand determines the result family. A matrix-package result uses one column for flat sets and two for Cartesian pairs. Results with non-number entries use boxed storage.
+
+Read dimensions from dense `shape` or sparse `rows` and `cols`. Use `toArray()` to read entries from either class. Scalar and structured results retain their documented form.
 
 ### Exceptions
 
-Each function in this list does not obey the rule yet (#2005).
+Some factory paths still box matrix-package operands. The remaining cases are tracked in [#2005](https://github.com/danielsimonjr/MathTS/issues/2005).
 
-- `ceil`, `floor`, `fix` with a digits operand, `isPrime`, `nthRoot` with two matrices (#2005)
-- `compareText`, `equalText` (#2005)
-- a factory function with a sparse operand and a dense result: `concat`, `diff`, `kron`, `lyap`, `sqrtm`, `sylvester`, `pow`, `gcd` with scalars, `lsolve`, `lusolve`, `usolve` (#2005)
-- `add`, `subtract`, `multiply`, `divide`, `mod` with a matrix and an Array, or with a scalar whose result entries cannot be stored as numbers (#2005)
-- `matrixFromRows`, `matrixFromColumns`, `apply`, `mapSlices`, `diag`, `intersect`, `map` (#2005). They are recorded in `functions/tests/fixtures/collection-differences.json`; #2005 does not repair them.
+- `ceil`, `floor` and `fix` with a digits operand, `isPrime`, and `nthRoot` with two matrices.
+- `compareText` and `equalText`.
+- `concat`, `corr`, `diff`, `kron`, `lyap`, `sqrtm`, `sylvester`, `pow`, `gcd` with scalars, `lsolve`, `lusolve` and `usolve` for affected matrix-package operands.
+- Arithmetic on mixed matrix and Array operands where dispatch still produces a boxed result.
+- `matrixFromRows`, `matrixFromColumns`, `apply`, `mapSlices`, `diag`, `intersect` and `map`, as recorded in the collection difference fixtures.
 
 ## Evaluator bundle sizes
 
