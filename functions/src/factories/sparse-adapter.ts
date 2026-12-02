@@ -23,6 +23,7 @@ import {
   isDenseMatrix,
   isSparseMatrix,
 } from '@danielsimonjr/mathts-matrix';
+import { isMatrix as isBoxedMatrix } from '../utils/is.js';
 import { BridgeDenseMatrix, BridgeSparseMatrix, denseOfSize } from './matrix-bridge.js';
 
 /** Convert the public CSR `SparseMatrix` to the CSC form. Exact zeros are dropped. */
@@ -185,6 +186,7 @@ function rejectsConvertedArgument(e: unknown, name: string, converted: number[])
 export function adaptSparse<F extends (...args: never[]) => unknown>(fn: F, name: string): F {
   const target = fn as unknown as (this: unknown, ...args: unknown[]) => unknown;
   const arrays = typedArrayMode(fn);
+  const columnSolve = name === 'lsolve' || name === 'usolve' || name === 'lusolve';
   const wrapped = function (this: unknown, ...args: unknown[]): unknown {
     let adapted: unknown[] | undefined;
     let converted: number[] | undefined;
@@ -231,6 +233,16 @@ export function adaptSparse<F extends (...args: never[]) => unknown>(fn: F, name
         );
       }
       throw e;
+    }
+    if (
+      columnSolve &&
+      converted[0] === 0 &&
+      !isBoxedMatrix(args[1]) &&
+      result instanceof BridgeDenseMatrix
+    ) {
+      // A sparse coefficient matrix gives a dense solution column. Preserve exact scalars.
+      const column = denseToPublic(result);
+      return Array.isArray(column) ? result : column;
     }
     return toPublicDeep(result, denseIn);
   };
