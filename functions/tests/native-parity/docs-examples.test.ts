@@ -187,7 +187,7 @@ function produce(): AuditEntry[] {
         out.push({
           key,
           cls,
-          verdict: reviewed?.verdict,
+          verdict: reviewed?.verdict ?? defaultVerdict(cls),
           note: reviewed?.note,
           sample: cls === 'same-as-default' ? undefined : { mathjs: r.mathjs, native: r.native },
         });

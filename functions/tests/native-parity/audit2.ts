@@ -275,6 +275,16 @@ export function countClasses(entries: readonly AuditEntry[]): Record<string, num
 const byKey = (a: AuditEntry, b: AuditEntry): number =>
   a.key < b.key ? -1 : a.key > b.key ? 1 : 0;
 
+/** Verdicts that mean an audit entry has not been settled. */
+export const OPEN_VERDICTS: ReadonlySet<string> = new Set([
+  'gap',
+  'probable-gap',
+  'unreviewed',
+  'needs-review',
+  'other-package',
+  'native-wrong',
+]);
+
 /**
  * Define the gate of one baseline file: write it under `NATIVE_PARITY_WRITE=1`, otherwise
  * require every entry to carry its baseline class (non-`ok` entries are stored; an `ok`
@@ -326,6 +336,13 @@ export function defineGate(
       if (verdicts === undefined) return;
       expect(staleVerdicts(stored, verdicts.exact, verdicts.patterns)).toEqual([]);
     });
+
+    it('has no open verdict', () => {
+      const open = stored
+        .filter((e) => e.verdict !== undefined && OPEN_VERDICTS.has(e.verdict))
+        .map((e) => `${e.key}: ${e.verdict}`);
+      expect(open, `${name}: settle these entries in verdicts-2.ts`).toEqual([]);
+    });
   });
 }
 
@@ -373,8 +390,9 @@ export function staleVerdicts(
 
 /** The default verdict of a class without a reviewed one. */
 export function defaultVerdict(cls: string): string | undefined {
-  if (cls === 'native-missing') return 'gap';
-  if (cls === 'native-throws-other') return 'probable-gap';
-  if (cls === 'value-differs' || cls === 'kind-differs') return 'unreviewed';
+  const last = cls.includes('->') ? cls.slice(cls.indexOf('->') + 2) : cls;
+  if (last === 'native-missing') return 'gap';
+  if (last === 'native-throws-other') return 'probable-gap';
+  if (last === 'value-differs' || last === 'kind-differs') return 'unreviewed';
   return undefined;
 }

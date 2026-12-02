@@ -356,8 +356,8 @@
     {
       "key": "probe|matrix:Array|expm([[0, 0], [0, 0]])",
       "cls": "kind-differs",
-      "verdict": "other-package",
-      "note": "expression matrix literals are Arrays natively under the default matrix: \"Matrix\" (pass-2 package \"expression features\")",
+      "verdict": "equivalent",
+      "note": "Same values; native follows matrix: \"Array\", while mathjs expm returns a DenseMatrix.",
       "sample": {
         "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":0}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":1}]}]}",
         "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":0}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":1}]}]}"

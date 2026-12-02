@@ -282,7 +282,7 @@ function produce(configIds: readonly string[]): AuditEntry[] {
         out.push({
           key,
           cls,
-          verdict: reviewed?.verdict,
+          verdict: reviewed?.verdict ?? defaultVerdict(cls),
           note: reviewed?.note,
           sample: changed ? { args: now.args, mathjs: now.mathjs, native: now.native } : undefined,
         });
