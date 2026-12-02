@@ -68,3 +68,10 @@ it('keeps exact coefficients for mixed root vectors with a default gain', () => 
     ]);
   }
 });
+
+it('preserves serialized field order for the default and explicit frequency grids', () => {
+  const coefficients = matrix(b);
+  expect(Object.keys(freqz(coefficients, a))).toEqual(['w', 'h']);
+  expect(Object.keys(freqz(coefficients, a, 4))).toEqual(['h', 'w']);
+  expect(Object.keys(freqz(b, a))).toEqual(['h', 'w']);
+});

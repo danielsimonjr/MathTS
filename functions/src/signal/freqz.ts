@@ -63,10 +63,12 @@ export const createFreqz = /* #__PURE__ */ factory(
     function response(
       b: number[] | Matrix,
       a: number[] | Matrix,
-      frequencies: number | number[] | Matrix = 512
+      frequencies?: number | number[] | Matrix
     ): FrequencyResponse {
       let bins: number[];
-      if (typeof frequencies === 'number') {
+      if (frequencies === undefined) {
+        bins = createBins(512);
+      } else if (typeof frequencies === 'number') {
         if (frequencies < 0) throw new Error('w must be a positive number');
         assertAllocSize('freqz', [frequencies, 8]);
         bins = createBins(frequencies);
@@ -77,8 +79,14 @@ export const createFreqz = /* #__PURE__ */ factory(
       const hasMatrix =
         !Array.isArray(b) ||
         !Array.isArray(a) ||
-        (typeof frequencies !== 'number' && !Array.isArray(frequencies));
-      return hasMatrix ? { h: matrix(h), w: matrix(w) } : { h, w };
+        (frequencies !== undefined &&
+          typeof frequencies !== 'number' &&
+          !Array.isArray(frequencies));
+      if (!hasMatrix) return { h, w };
+      // Preserve field order for consumers that format or serialize the default-grid response.
+      return frequencies === undefined
+        ? { w: matrix(w), h: matrix(h) }
+        : { h: matrix(h), w: matrix(w) };
     }
 
     /**
