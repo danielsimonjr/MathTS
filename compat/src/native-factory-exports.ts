@@ -157,7 +157,7 @@ const createDenseMatrixClass: ConstructorFactory<
 > = /* #__PURE__ */ factory(
   'DenseMatrix',
   ['Matrix', 'config'],
-  () => factory_compatBridge.constructors.DenseMatrix,
+  () => instanceSymbols.DenseMatrix,
   { isClass: true }
 );
 
