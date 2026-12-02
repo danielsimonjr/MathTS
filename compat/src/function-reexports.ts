@@ -135,8 +135,9 @@ export {
   unaryMinus,
   unaryPlus,
   xor,
-  zpk2tf,
 } from '@danielsimonjr/mathts-functions';
+
+export { compatZpk2tf as zpk2tf } from './compat-signal-factories.js';
 
 export {
   namedCompatAcoth as acoth,
