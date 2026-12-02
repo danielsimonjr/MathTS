@@ -23,7 +23,7 @@ import {
   isDenseMatrix,
   isSparseMatrix,
 } from '@danielsimonjr/mathts-matrix';
-import { BridgeDenseMatrix, BridgeSparseMatrix } from './matrix-bridge.js';
+import { BridgeDenseMatrix, BridgeSparseMatrix, denseOfSize } from './matrix-bridge.js';
 
 /** Convert the public CSR `SparseMatrix` to the CSC form. Exact zeros are dropped. */
 export function csrToCsc(m: SparseMatrix): BridgeSparseMatrix {
@@ -48,6 +48,15 @@ export function csrToCsc(m: SparseMatrix): BridgeSparseMatrix {
     }
   }
   return new BridgeSparseMatrix({ values: outValues, index: outIndex, ptr, size: [rows, cols] });
+}
+
+/** A type-changing map needs ordinary scalar storage and the source's logical dimensions. */
+export function boxForScalarConversion(value: unknown): unknown {
+  if (isDenseMatrix(value)) {
+    const size = value.shape;
+    return denseOfSize(size.length === 1 ? value.toFlatArray() : value.toArray(), size);
+  }
+  return isSparseMatrix(value) ? csrToCsc(value) : value;
 }
 
 /**

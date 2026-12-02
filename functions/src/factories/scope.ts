@@ -18,7 +18,7 @@ import { readRadixLiteral, radixLiteralDecimalText } from '@danielsimonjr/mathts
 import { initTypeBridge } from '../typed/typed-bridge.js';
 import { DEFAULT_CONFIG, type ConfigOptions } from '../core/config.js';
 import { BridgeDenseMatrix, BridgeSparseMatrix, createMatrixBridge } from './matrix-bridge.js';
-import { acceptsMatrix, adaptSparse } from './sparse-adapter.js';
+import { acceptsMatrix, adaptSparse, boxForScalarConversion } from './sparse-adapter.js';
 
 // Initialize type bridge so typed-function recognizes native types
 initTypeBridge();
@@ -303,6 +303,7 @@ function toBigNumber(x: unknown): unknown {
   if (typeof x === 'string') return parseBigNumberString(x);
   if (typeof x === 'number') return BigNumber.fromNumber(x);
   if (typeof x === 'bigint') return BigNumber.fromBigInt(x);
+  x = boxForScalarConversion(x);
   if (Array.isArray(x)) return x.map(toBigNumber);
   if (isFraction(x)) {
     return BigNumber.fromFraction(x);
@@ -471,6 +472,7 @@ const fractionFn = (mathTyped as unknown as TypedBuilder)('fraction', {
   Object: (o: { n: number | bigint | string; d: number | bigint | string }) =>
     new Fraction(o.n as never, o.d as never),
   'Array | Matrix': (mathTyped as unknown as TypedBuilder).referToSelf((self) => (x: unknown) => {
+    x = boxForScalarConversion(x);
     if (Array.isArray(x)) return x.map((v) => self(v));
     return (x as { map(callback: (v: unknown) => unknown): unknown }).map((v) => self(v));
   }),
@@ -542,9 +544,13 @@ function complexFn(...args: unknown[]): unknown {
   if (isComplex(x)) return new Complex(x.re, x.im);
   if (typeof x === 'string') return Complex.parse(x);
   if (isComplexPart(x)) return new Complex(complexPartToNumber(x, 0), 0);
-  if (Array.isArray(x)) return x.map((e) => complexFn(e));
+  const collection = boxForScalarConversion(x);
+  if (Array.isArray(collection)) return collection.map((e) => complexFn(e));
   if (typeof x === 'object') {
-    const o = x as Record<string, unknown> & { isMatrix?: boolean; map?: (f: unknown) => unknown };
+    const o = collection as Record<string, unknown> & {
+      isMatrix?: boolean;
+      map?: (f: unknown) => unknown;
+    };
     if (o.isMatrix === true && typeof o.map === 'function')
       return o.map((e: unknown) => complexFn(e));
     if ('re' in o && 'im' in o)

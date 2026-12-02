@@ -1,4 +1,5 @@
 import type { TypedFunction } from '../core/function/typed.js';
+import { boxForScalarConversion } from './sparse-adapter.js';
 import { factory } from '../utils/factory.js';
 import {
   createMatrixBridge,
@@ -49,7 +50,7 @@ export const createSelectedSparse = /* #__PURE__ */ factory(
       data: ConstructorParameters<typeof BridgeSparseMatrix>[0],
       datatype?: string
     ) {
-      const matrix = new SparseMatrix(data);
+      const matrix = new SparseMatrix(boxForScalarConversion(data) as typeof data);
       if (datatype !== undefined) matrix._datatype = datatype;
       return matrix;
     }
