@@ -130,6 +130,7 @@ export * from './interpolation.js';
 
 // Numerical methods (root finding, optimization, ODE, curve fitting, etc.)
 export * from './numeric.js';
+export { fsolve, root } from '../numeric/fsolve.js';
 export { thomasSolve, toeplitzSolve, solveBanded } from '../numeric/structured-solvers.js';
 export { gradientAtExpression as gradientAt } from '../grad-forward.js';
 export { hessian, numericJacobian } from './numeric-derivatives.js';
