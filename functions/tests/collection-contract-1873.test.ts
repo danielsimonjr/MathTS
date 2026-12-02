@@ -49,6 +49,17 @@ for (const file of readdirSync(pendingDir).sort()) {
 
 const calls: Record<string, Call[]> = {};
 const expressionSkip = new Set<string>();
+/**
+ * Async functions and the reason for each. `evaluate` refuses a Promise by design (a Promise is a
+ * host object), so the expression form of an async function cannot return its result. The test
+ * awaits the direct call and checks the settled value on every operand kind; it skips only the
+ * expression check. Each entry must return a Promise, and a function that returns a Promise must
+ * have an entry.
+ */
+const ASYNC_NO_EXPRESSION: Readonly<Record<string, string>> = {
+  chiSquareTest: 'async (runs the bootstrap on workers); evaluate refuses a Promise',
+};
+const isPromise = (value: unknown): value is Promise<unknown> => value instanceof Promise;
 for (const [name, list] of Object.entries(CALLS)) calls[name] = [...list];
 for (const mod of Object.values(fixtureModules)) {
   for (const [name, list] of Object.entries(mod.default)) (calls[name] ??= []).push(...list);
@@ -213,16 +224,21 @@ function kindProblem(
   return undefined;
 }
 
-function check(name: string, call: Call): string[] {
+async function check(name: string, call: Call): Promise<string[]> {
   const problems: string[] = [];
-  const expected = fn(m, name)(...call.map((x) => (Array.isArray(x) ? structuredClone(x) : x)));
+  const isAsync = Object.hasOwn(ASYNC_NO_EXPRESSION, name);
+  const rawExpected = fn(m, name)(...call.map((x) => (Array.isArray(x) ? structuredClone(x) : x)));
+  if (isPromise(rawExpected) && !isAsync) {
+    problems.push('returns a Promise but has no ASYNC_NO_EXPRESSION entry');
+  }
+  const expected = await rawExpected;
   for (const representation of Object.keys(REPRESENTATIONS) as Representation[]) {
     if (representation !== 'boxed dense' && !call.some(isTable)) continue;
     const args = () => call.map((x) => REPRESENTATIONS[representation](m, x));
     const sparse = /sparse/.test(representation);
     let direct: unknown;
     try {
-      direct = fn(m, name)(...args());
+      direct = await fn(m, name)(...args());
     } catch (error) {
       if (!oracleRejectsMatrix(name, call, representation, error)) {
         problems.push(representation + ': throws ' + String(error).slice(0, 80));
@@ -236,7 +252,7 @@ function check(name: string, call: Call): string[] {
     }
     const kind = kindProblem(name, call, representation, expected, direct);
     if (kind !== undefined) problems.push(representation + ': ' + kind);
-    if (expressionSkip.has(name)) continue;
+    if (expressionSkip.has(name) || isAsync) continue;
     const scope = Object.fromEntries(args().map((value, i) => ['a' + i, value]));
     let viaExpression: unknown;
     try {
@@ -329,11 +345,30 @@ describe('collection contract of the native API (#1873)', () => {
 
   for (const name of withFixture) {
     if (pending.has(name)) continue;
-    it(name + ' accepts an Array and a matrix and returns the kind of its input', () => {
-      const problems = calls[name]!.filter(usable).flatMap((call, i) =>
-        check(name, call).map((problem) => 'fixture ' + i + ', ' + problem)
+    it(name + ' accepts an Array and a matrix and returns the kind of its input', async () => {
+      const results = await Promise.all(
+        calls[name]!.filter(usable).map((call) => check(name, call))
+      );
+      const problems = results.flatMap((list, i) =>
+        list.map((problem) => 'fixture ' + i + ', ' + problem)
       );
       expect(problems, problems.join('; ')).toEqual([]);
     });
   }
+
+  it('has a reason for every ASYNC_NO_EXPRESSION entry, and each entry returns a Promise', async () => {
+    const problems: string[] = [];
+    for (const [name, reason] of Object.entries(ASYNC_NO_EXPRESSION)) {
+      if (reason.trim() === '') problems.push(name + ': no reason');
+      const call = (calls[name] ?? []).find(usable);
+      if (call === undefined) {
+        problems.push(name + ': no usable fixture');
+        continue;
+      }
+      const result = fn(m, name)(...call);
+      if (!isPromise(result)) problems.push(name + ': does not return a Promise');
+      await result;
+    }
+    expect(problems).toEqual([]);
+  });
 });

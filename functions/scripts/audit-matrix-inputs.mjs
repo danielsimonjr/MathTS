@@ -169,7 +169,24 @@ async function check({ name, fixtureIndex, tableStorage }) {
     expected,
     () => {
       const scope = Object.fromEntries(boxed().map((v, i) => [names[i], v]));
-      return math.evaluate(name + '(' + names.join(',') + ')', scope);
+      const source = name + '(' + names.join(',') + ')';
+      if (name === 'chiSquareTest' || name === 'shapiroWilkTest') {
+        // The default evaluator rejects Promise results for arrays and matrices.
+        // Trusted expressions return the Promise, whose numerical value is compared below.
+        for (const operands of [args, directArgs]) {
+          const input = Object.fromEntries(operands.map((v, i) => [names[i], v]));
+          let refused = false;
+          try {
+            math.evaluate(source, input);
+          } catch (error) {
+            if (!String(error?.message).includes('cannot return a host object')) throw error;
+            refused = true;
+          }
+          if (!refused) throw new Error('Expected the sandbox to reject the Promise result');
+        }
+        return math.evaluate(source, scope, { unsafe: true });
+      }
+      return math.evaluate(source, scope);
     },
     storage
   );
