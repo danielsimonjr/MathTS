@@ -1,9 +1,0 @@
-{
-  "bigint": "the conversion rejects or copies a matrix-package matrix",
-  "bignumber": "the conversion rejects or copies a matrix-package matrix",
-  "boolean": "the conversion returns the numbers 1 and 0 for a matrix-package matrix",
-  "complex": "the conversion rejects or copies a matrix-package matrix",
-  "fraction": "the conversion rejects or copies a matrix-package matrix",
-  "sparse": "the conversion rejects or copies a matrix-package matrix",
-  "string": "the conversion rejects or copies a matrix-package matrix"
-}
