@@ -10,6 +10,21 @@
  * @packageDocumentation
  */
 
+import { mathTyped } from '@danielsimonjr/mathts-core';
+import {
+  numberVector,
+  vectorCoordinates,
+  type VectorMatrix,
+  type ScientificVector,
+} from './number-matrix.js';
+import {
+  binaryVectorTransform,
+  matrixVector,
+  vectorResult,
+  optionalVectorTransform,
+  unaryVectorTransform,
+  type OutputMatrix,
+} from './vector-transform.js';
 import {
   polyMulDispatch,
   polyDivModDispatch,
@@ -205,7 +220,7 @@ function determinant(matrix: number[][]): f64 {
  * Coefficients are ordered by ascending power: coeffs[i] is the
  * coefficient of x^i. E.g., [1, 2, 3] represents 1 + 2x + 3x^2.
  *
- * @param coeffs - Coefficient array (index = power)
+ * @param input - Coefficient vector (index = power)
  * @param x - Point at which to evaluate
  * @returns The polynomial value at x
  *
@@ -215,7 +230,8 @@ function determinant(matrix: number[][]): f64 {
  * polyval([1, 0, -1], 3); // 1 + 0 - 9 = -8
  * ```
  */
-export function polyval(coeffs: number[], x: f64): f64 {
+export function polyval(input: ScientificVector, x: f64): f64 {
+  const coeffs = vectorCoordinates('polyval', input);
   if (coeffs.length === 0) return 0;
   let result: f64 = 0;
   for (let i = coeffs.length - 1; i >= 0; i--) {
@@ -236,7 +252,9 @@ export function polyval(coeffs: number[], x: f64): f64 {
  * polyadd([1, 2], [3, 4, 5]); // [4, 6, 5]
  * ```
  */
-export function polyadd(a: number[], b: number[]): number[] {
+export const polyadd = /* @__PURE__ */ binaryVectorTransform('polyadd', addCoefficients);
+
+function addCoefficients(a: number[], b: number[]): number[] {
   const len = Math.max(a.length, b.length);
   const result: number[] = new Array(len);
   for (let i = 0; i < len; i++) {
@@ -261,14 +279,17 @@ export function polyadd(a: number[], b: number[]): number[] {
  * polymul([1, 1], [1, 1]); // [1, 2, 1] => (1+x)^2
  * ```
  */
-export function polymul(a: number[], b: number[]): number[] {
-  const af = toSamples('polymul', a, 'a');
-  const bf = toSamples('polymul', b, 'b');
-  if (af.length === 0 || bf.length === 0) return [0];
-  // One path: polyMulDispatch applies the size threshold and the WASM policy itself
-  // (JS `polyMulJS` below the threshold or when the policy has no band).
-  return trimPoly(Array.from(polyMulDispatch(af, bf)));
-}
+export const polymul = /* @__PURE__ */ binaryVectorTransform(
+  'polymul',
+  (a: number[], b: number[]): number[] => {
+    const af = toSamples('polymul', a, 'a');
+    const bf = toSamples('polymul', b, 'b');
+    if (af.length === 0 || bf.length === 0) return [0];
+    // One path: polyMulDispatch applies the size threshold and the WASM policy itself
+    // (JS `polyMulJS` below the threshold or when the policy has no band).
+    return trimPoly(Array.from(polyMulDispatch(af, bf)));
+  }
+);
 
 /**
  * Compute the n-th derivative of a polynomial.
@@ -283,7 +304,13 @@ export function polymul(a: number[], b: number[]): number[] {
  * polyder([1, 2, 3, 4], 2); // [6, 24] => second derivative
  * ```
  */
-export function polyder(coeffs: number[], n: number = 1): number[] {
+export const polyder = /* @__PURE__ */ optionalVectorTransform(
+  'polyder',
+  'number',
+  differentiateCoefficients
+);
+
+function differentiateCoefficients(coeffs: readonly number[], n: number = 1): number[] {
   if (n < 0 || !Number.isInteger(n)) {
     throw new Error('Derivative order must be a non-negative integer');
   }
@@ -322,7 +349,12 @@ export function polyder(coeffs: number[], n: number = 1): number[] {
  * polynomialGCD([-1, 0, 1], [-1, 1]); // [-1, 1]
  * ```
  */
-export function polynomialGCD(a: number[], b: number[]): number[] {
+export const polynomialGCD = /* @__PURE__ */ binaryVectorTransform(
+  'polynomialGCD',
+  gcdCoefficients
+);
+
+function gcdCoefficients(a: number[], b: number[]): number[] {
   if (a.every(Number.isSafeInteger) && b.every(Number.isSafeInteger)) {
     return integerPolynomialGCD(a, b);
   }
@@ -445,7 +477,12 @@ function integerPolynomialGCD(a: number[], b: number[]): number[] {
  * @param b - Second polynomial coefficients
  * @returns LCM polynomial coefficients
  */
-export function polynomialLCM(a: number[], b: number[]): number[] {
+export const polynomialLCM = /* @__PURE__ */ binaryVectorTransform(
+  'polynomialLCM',
+  lcmCoefficients
+);
+
+function lcmCoefficients(a: number[], b: number[]): number[] {
   const gcd = polynomialGCD(a, b);
   const [quotient] = polyDivMod(polymul(a, b), gcd);
   // Make monic
@@ -469,7 +506,12 @@ export function polynomialLCM(a: number[], b: number[]): number[] {
  * polynomialQuotient([-1, 0, 1], [-1, 1]); // [1, 1]
  * ```
  */
-export function polynomialQuotient(a: number[], b: number[]): number[] {
+export const polynomialQuotient = /* @__PURE__ */ binaryVectorTransform(
+  'polynomialQuotient',
+  quotientCoefficients
+);
+
+function quotientCoefficients(a: number[], b: number[]): number[] {
   const [quotient] = polyDivMod(a, b);
   return quotient.length === 0 ? [0] : quotient;
 }
@@ -481,7 +523,12 @@ export function polynomialQuotient(a: number[], b: number[]): number[] {
  * @param b - Divisor polynomial coefficients
  * @returns Remainder polynomial coefficients
  */
-export function polynomialRemainder(a: number[], b: number[]): number[] {
+export const polynomialRemainder = /* @__PURE__ */ binaryVectorTransform(
+  'polynomialRemainder',
+  remainderCoefficients
+);
+
+function remainderCoefficients(a: number[], b: number[]): number[] {
   const [, remainder] = polyDivMod(a, b);
   return remainder.length === 0 ? [0] : remainder;
 }
@@ -499,8 +546,8 @@ export function polynomialRemainder(a: number[], b: number[]): number[] {
  * degree([0]); // 0
  * ```
  */
-export function degree(coeffs: number[]): number {
-  const trimmed = trimPoly(coeffs);
+export function degree(coeffs: ScientificVector): number {
+  const trimmed = trimPoly(vectorCoordinates('degree', coeffs));
   if (trimmed.length === 1 && trimmed[0] === 0) return 0;
   return trimmed.length - 1;
 }
@@ -511,9 +558,7 @@ export function degree(coeffs: number[]): number {
  * @param coeffs - Polynomial coefficients (index = power)
  * @returns Trimmed coefficient array
  */
-export function coefficientList(coeffs: number[]): number[] {
-  return trimPoly([...coeffs]);
-}
+export const coefficientList = /* @__PURE__ */ unaryVectorTransform('coefficientList', trimPoly);
 
 /**
  * Compute the discriminant of a polynomial.
@@ -524,8 +569,8 @@ export function coefficientList(coeffs: number[]): number[] {
  * @param coeffs - Polynomial coefficients (index = power)
  * @returns Discriminant value
  */
-export function discriminant(coeffs: number[]): f64 {
-  const t = trimPoly(coeffs);
+export function discriminant(coeffs: ScientificVector): f64 {
+  const t = trimPoly(vectorCoordinates('discriminant', coeffs));
   const deg = t.length - 1;
 
   if (deg < 1) {
@@ -563,24 +608,7 @@ export function discriminant(coeffs: number[]): f64 {
   return (sign * res) / an;
 }
 
-/**
- * Compute finite differences of a sequence.
- *
- * The k-th finite difference of arr is computed by applying the forward
- * difference operator k times. Without a second argument, computes
- * first differences.
- *
- * @param arr - Input array
- * @param n - Number of difference iterations (default 1)
- * @returns Array of finite differences
- *
- * @example
- * ```typescript
- * differences([1, 4, 9, 16]); // [3, 5, 7]
- * differences([1, 4, 9, 16], 2); // [2, 2]
- * ```
- */
-export function differences(arr: number[], n: number = 1): number[] {
+function arrayDifferences(arr: number[], n: number = 1): number[] {
   if (n < 0 || !Number.isInteger(n)) {
     throw new Error('Difference order must be a non-negative integer');
   }
@@ -595,6 +623,40 @@ export function differences(arr: number[], n: number = 1): number[] {
   }
   return result;
 }
+
+function forwardDifferences(input: number[], order?: number): number[];
+function forwardDifferences(input: VectorMatrix, order?: number): OutputMatrix;
+function forwardDifferences(
+  input: number[] | VectorMatrix,
+  order?: number
+): number[] | OutputMatrix;
+function forwardDifferences(input: number[] | VectorMatrix, order?: number) {
+  return matrixVector(input)
+    ? vectorResult(input, arrayDifferences(numberVector('differences', input), order))
+    : arrayDifferences(input, order);
+}
+
+/**
+ * Compute finite differences of a sequence.
+ *
+ * The k-th finite difference of arr is computed by applying the forward
+ * difference operator k times. Without a second argument, computes
+ * first differences.
+ *
+ * @param arr - Input array
+ * @param n - Number of difference iterations (default 1)
+ * @returns Finite differences in the input vector representation
+ *
+ * @example
+ * ```typescript
+ * differences([1, 4, 9, 16]); // [3, 5, 7]
+ * differences([1, 4, 9, 16], 2); // [2, 2]
+ * ```
+ */
+export const differences = mathTyped('differences', {
+  any: forwardDifferences,
+  'any, any': forwardDifferences,
+}) as unknown as typeof forwardDifferences;
 
 // =============================================================================
 // Expression Manipulation (12)
@@ -1940,9 +2002,9 @@ export function functionExpand(expr: string): string {
  * @param q - Second polynomial coefficients (index = power)
  * @returns Resultant value
  */
-export function resultant(p: number[], q: number[]): f64 {
-  const pt = trimPoly(p);
-  const qt = trimPoly(q);
+export function resultant(p: ScientificVector, q: ScientificVector): f64 {
+  const pt = trimPoly(vectorCoordinates('resultant', p));
+  const qt = trimPoly(vectorCoordinates('resultant', q));
   const m = pt.length - 1;
   const n = qt.length - 1;
 

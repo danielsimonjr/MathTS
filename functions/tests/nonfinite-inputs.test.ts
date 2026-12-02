@@ -250,21 +250,10 @@ function allNumberJobs(values: string[]): Job[] {
  * argument is not checked.
  */
 const PLAIN_NOT_SCALAR: Record<string, string> = {
-  chebyshevDistance: 'takes two point arrays',
-  distanceND: 'takes two point arrays',
   divergence: 'takes a vector field callback and a point',
   graphDistance: 'takes an adjacency matrix',
-  hermiteInterp: 'takes node, value and derivative arrays',
   identityMutation: 'genetic operator; takes a genome',
-  inCircle: 'takes point arrays',
   integerNthRoot: 'takes a bigint',
-  invFourier: 'takes a coefficient array',
-  lagrangeInterp: 'takes node and value arrays',
-  manhattanDistance: 'takes two point arrays',
-  minkowskiDistance: 'takes two point arrays',
-  mutualInformation: 'takes two sample arrays',
-  orient2D: 'takes point arrays',
-  orient3D: 'takes point arrays',
   polygonArea: 'takes a vertex array',
   polygonPerimeter: 'takes a vertex array',
   polyval: 'takes a coefficient array',
@@ -277,9 +266,6 @@ const PLAIN_NOT_SCALAR: Record<string, string> = {
 const PLAIN_THROWS_ON_NAN: Record<string, string[]> = {
   clebschGordan: ['RangeError'],
   integerSqrt: ['RangeError'],
-  logsumexp: ['TypeError'],
-  mvnPdf: ['Error'],
-  trapz: ['TypeError'],
   truncatedNormalMean: ['RangeError'],
   wigner3j: ['RangeError'],
   wigner6j: ['RangeError'],

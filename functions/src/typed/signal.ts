@@ -15,7 +15,14 @@
  * @packageDocumentation
  */
 
-import { unaryVectorTransform, binaryVectorTransform } from './vector-transform.js';
+import {
+  signalVectorFunction,
+  unaryVectorTransform,
+  binaryVectorTransform,
+  optionalVectorTransform,
+} from './vector-transform.js';
+import { matrixVector, vectorResult, type OutputMatrix } from './vector-transform.js';
+import { vectorCoordinates, type ScientificVector, type VectorMatrix } from './number-matrix.js';
 import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 import { windowFunctionCore, type SpectralSegmentOptions } from '../signal/spectral-segments.js';
 import { mathTyped } from '@danielsimonjr/mathts-core';
@@ -445,7 +452,12 @@ export const parallelAutoCorr = mathTyped('parallelAutoCorr', {
  * @param b - Second signal
  * @returns Cross-correlation array
  */
-export function crossCorrelation(a: number[], b: number[]): number[] {
+export const crossCorrelation = /* @__PURE__ */ binaryVectorTransform(
+  'crossCorrelation',
+  crossCorrelationValues
+);
+
+function crossCorrelationValues(a: number[], b: number[]): number[] {
   const na: i32 = a.length;
   const nb: i32 = b.length;
   if (na === 0 || nb === 0) return [];
@@ -473,9 +485,10 @@ export function crossCorrelation(a: number[], b: number[]): number[] {
  * @param a - Input signal
  * @returns Auto-correlation array
  */
-export function autoCorrelation(a: number[]): number[] {
-  return crossCorrelation(a, a);
-}
+export const autoCorrelation = /* @__PURE__ */ unaryVectorTransform(
+  'autoCorrelation',
+  (a: number[]) => crossCorrelationValues(a, a)
+);
 
 // =============================================================================
 // Group Delay
@@ -493,11 +506,19 @@ export function autoCorrelation(a: number[]): number[] {
  * @param w - Optional array of angular frequencies; defaults to 512 points in [0, pi]
  * @returns Object with { w: number[], delay: number[] }
  */
-export function groupDelay(
-  b: number[],
-  a: number[],
-  w?: number[]
+export const groupDelay = /* @__PURE__ */ mathTyped('groupDelay', {
+  'any, any': groupDelayValue,
+  'any, any, any': groupDelayValue,
+}) as typeof groupDelayValue;
+
+function groupDelayValue(
+  numerator: ScientificVector,
+  denominator: ScientificVector,
+  frequencies?: ScientificVector
 ): { w: number[]; delay: number[] } {
+  const b = vectorCoordinates('groupDelay', numerator);
+  const a = vectorCoordinates('groupDelay', denominator);
+  const w = frequencies === undefined ? undefined : vectorCoordinates('groupDelay', frequencies);
   const nFreqs: i32 = w ? w.length : 512;
   const freqs: number[] = w
     ? w
@@ -585,12 +606,13 @@ function floatMod(a: f64, b: f64): f64 {
  * Values equal `numpy.unwrap` to the last bit. A step that is NaN, infinite or overflows has
  * no wrapped value: that entry and every later entry are NaN, as in NumPy.
  *
- * @param phase - Array of phase values in radians
- * @returns Unwrapped phase array
- * @throws TypeError if `phase` is not a 1-D array or a typed array (a Matrix or a nested array is
- *   rejected by name)
+ * @param phase - Vector of phase values in radians
+ * @returns Unwrapped values with the input matrix shape and storage for matrix vectors
+ * @throws TypeError for a nested Array; a matrix must be a vector
  */
-export function unwrapPhase(phase: number[]): number[] {
+export const unwrapPhase = /* @__PURE__ */ unaryVectorTransform('unwrapPhase', unwrapPhaseArray);
+
+function unwrapPhaseArray(phase: number[] | Float64Array): number[] {
   // A nested array is not a phase signal: its rows would be read as strings and NaN.
   if (Array.isArray(phase) && Array.isArray(phase[0])) {
     throw new TypeError('unwrapPhase: phase must be a 1-D array or a typed array');
@@ -745,7 +767,20 @@ export const idst = /* @__PURE__ */ unaryVectorTransform('idst', (X: number[]): 
  *   `../signal/wavelet-filters.ts` for the full list
  * @returns `{ approx: number[], detail: number[] }`
  */
-export function dwt(x: number[], wavelet: string = 'haar'): { approx: number[]; detail: number[] } {
+export const dwt = /* @__PURE__ */ mathTyped('dwt', {
+  any: dwtValue,
+  'any, string | undefined': dwtValue,
+}) as typeof dwtArray &
+  ((x: VectorMatrix, wavelet?: string) => { approx: OutputMatrix; detail: OutputMatrix });
+
+function dwtValue(x: ScientificVector, wavelet?: string) {
+  const bands = dwtArray(vectorCoordinates('dwt', x), wavelet);
+  return matrixVector(x)
+    ? { approx: vectorResult(x, bands.approx), detail: vectorResult(x, bands.detail) }
+    : bands;
+}
+
+function dwtArray(x: number[], wavelet: string = 'haar'): { approx: number[]; detail: number[] } {
   const n: i32 = x.length;
   if (n < 2) throw new Error('dwt: signal must have at least 2 samples');
 
@@ -894,7 +929,12 @@ export function fft2d(xInput: NativeMatrixInput<number[][]>): {
  * @param omega - Frequency to evaluate at
  * @returns `{ re: number, im: number }`
  */
-export function fourier(f: (t: f64) => f64, t: number[], omega: f64): { re: f64; im: f64 } {
+export const fourier = /* @__PURE__ */ mathTyped('fourier', {
+  'Function, any, number': fourierGrid,
+}) as typeof fourierGrid;
+
+function fourierGrid(f: (t: f64) => f64, time: ScientificVector, omega: f64): { re: f64; im: f64 } {
+  const t = vectorCoordinates('fourier', time);
   let re: f64 = 0;
   let im: f64 = 0;
   for (let i: i32 = 1; i < t.length; i++) {
@@ -916,7 +956,16 @@ export function fourier(f: (t: f64) => f64, t: number[], omega: f64): { re: f64;
  * @param t - Time point to evaluate at
  * @returns Reconstructed value at t
  */
-export function invFourier(F: (omega: f64) => { re: f64; im: f64 }, omega: number[], t: f64): f64 {
+export const invFourier = /* @__PURE__ */ mathTyped('invFourier', {
+  'Function, any, number': invFourierGrid,
+}) as typeof invFourierGrid;
+
+function invFourierGrid(
+  F: (omega: f64) => { re: f64; im: f64 },
+  frequencies: ScientificVector,
+  t: f64
+): f64 {
+  const omega = vectorCoordinates('invFourier', frequencies);
   let result: f64 = 0;
   for (let i: i32 = 1; i < omega.length; i++) {
     const dw: f64 = omega[i] - omega[i - 1];
@@ -939,38 +988,41 @@ export function invFourier(F: (omega: f64) => { re: f64; im: f64 }, omega: numbe
  * @returns Imaginary part of the analytic signal
  * @throws TypeError if `x` has an unsupported shape or contains an invalid sample
  */
-export function hilbertTransform(x: number[]): number[] {
-  const samples = toSamples('hilbertTransform', x);
-  const n: i32 = samples.length;
-  const N: i32 = nextPowerOf2(n);
+export const hilbertTransform = /* @__PURE__ */ unaryVectorTransform(
+  'hilbertTransform',
+  (x: number[]): number[] => {
+    const samples = toSamples('hilbertTransform', x);
+    const n: i32 = samples.length;
+    const N: i32 = nextPowerOf2(n);
 
-  const real = new Float64Array(N);
-  const imag = new Float64Array(N);
-  for (let i: i32 = 0; i < n; i++) real[i] = samples[i];
+    const real = new Float64Array(N);
+    const imag = new Float64Array(N);
+    for (let i: i32 = 0; i < n; i++) real[i] = samples[i];
 
-  const spectrum = fftCoreFloat64(real, imag, false);
+    const spectrum = fftCoreFloat64(real, imag, false);
 
-  // Create analytic signal: multiply positive frequencies by 2, zero negative
-  const hReal = new Float64Array(N);
-  const hImag = new Float64Array(N);
-  hReal[0] = spectrum.real[0];
-  hImag[0] = spectrum.imag[0];
-  if (N > 1) {
-    const half: i32 = N / 2;
-    for (let i: i32 = 1; i < half; i++) {
-      hReal[i] = 2 * spectrum.real[i];
-      hImag[i] = 2 * spectrum.imag[i];
+    // Create analytic signal: multiply positive frequencies by 2, zero negative
+    const hReal = new Float64Array(N);
+    const hImag = new Float64Array(N);
+    hReal[0] = spectrum.real[0];
+    hImag[0] = spectrum.imag[0];
+    if (N > 1) {
+      const half: i32 = N / 2;
+      for (let i: i32 = 1; i < half; i++) {
+        hReal[i] = 2 * spectrum.real[i];
+        hImag[i] = 2 * spectrum.imag[i];
+      }
+      hReal[half] = spectrum.real[half];
+      hImag[half] = spectrum.imag[half];
+      // Negative frequencies are zero
     }
-    hReal[half] = spectrum.real[half];
-    hImag[half] = spectrum.imag[half];
-    // Negative frequencies are zero
+
+    const analytic = fftCoreFloat64(hReal, hImag, true);
+
+    // Return imaginary part (the Hilbert transform)
+    return Array.from(analytic.imag.slice(0, n));
   }
-
-  const analytic = fftCoreFloat64(hReal, hImag, true);
-
-  // Return imaginary part (the Hilbert transform)
-  return Array.from(analytic.imag.slice(0, n));
-}
+);
 
 // =============================================================================
 // Spectrogram (STFT)
@@ -994,7 +1046,13 @@ export function hilbertTransform(x: number[]): number[] {
  * @throws TypeError if `x` has an unsupported shape or contains an invalid sample
  * @throws RangeError if the window has no power (a Hann window of length 2 is all zeros)
  */
-export function spectrogram(
+export const spectrogram = /* @__PURE__ */ signalVectorFunction(
+  'spectrogram',
+  ['any', 'any, Object | undefined'],
+  spectrogramArray
+);
+
+function spectrogramArray(
   x: number[],
   opts?: { windowSize?: i32; hopSize?: i32; window?: string }
 ): { magnitude: number[][]; frequencies: number[]; times: number[] } {
@@ -1080,7 +1138,13 @@ export function spectrogram(
  * @throws TypeError if x is not an array or a typed array
  * @throws RangeError if nfft is not a positive integer
  */
-export function periodogram(
+export const periodogram = /* @__PURE__ */ signalVectorFunction(
+  'periodogram',
+  ['any', 'any, Object | undefined'],
+  periodogramArray
+);
+
+function periodogramArray(
   x: number[] | Float64Array,
   opts?: { nfft?: i32; window?: string }
 ): { psd: number[]; frequencies: number[] } {
@@ -1146,7 +1210,13 @@ export function periodogram(
  * @param order - Filter order (default 31)
  * @returns Filtered signal
  */
-export function lowpassFilter(x: number[], cutoff: f64, order: i32 = 31): number[] {
+export const lowpassFilter = /* @__PURE__ */ signalVectorFunction(
+  'lowpassFilter',
+  ['any, number', 'any, number, number | undefined'],
+  lowpassFilterArray
+);
+
+function lowpassFilterArray(x: number[], cutoff: f64, order: i32 = 31): number[] {
   const h = _sincFilter('lowpassFilter', order, cutoff, 'lowpass');
   return _convolve(x, h);
 }
@@ -1159,7 +1229,13 @@ export function lowpassFilter(x: number[], cutoff: f64, order: i32 = 31): number
  * @param order - Filter order (default 31)
  * @returns Filtered signal
  */
-export function highpassFilter(x: number[], cutoff: f64, order: i32 = 31): number[] {
+export const highpassFilter = /* @__PURE__ */ signalVectorFunction(
+  'highpassFilter',
+  ['any, number', 'any, number, number | undefined'],
+  highpassFilterArray
+);
+
+function highpassFilterArray(x: number[], cutoff: f64, order: i32 = 31): number[] {
   const h = _sincFilter('highpassFilter', order, cutoff, 'highpass');
   return _convolve(x, h);
 }
@@ -1173,7 +1249,13 @@ export function highpassFilter(x: number[], cutoff: f64, order: i32 = 31): numbe
  * @param order - Filter order (default 31)
  * @returns Filtered signal
  */
-export function bandpassFilter(x: number[], low: f64, high: f64, order: i32 = 31): number[] {
+export const bandpassFilter = /* @__PURE__ */ signalVectorFunction(
+  'bandpassFilter',
+  ['any, number, number', 'any, number, number, number | undefined'],
+  bandpassFilterArray
+);
+
+function bandpassFilterArray(x: number[], low: f64, high: f64, order: i32 = 31): number[] {
   const hLow = _sincFilter('bandpassFilter', order, low, 'highpass');
   const hHigh = _sincFilter('bandpassFilter', order, high, 'lowpass');
   // Combine: bandpass = lowpass(high) * highpass(low) via convolution
@@ -1318,7 +1400,13 @@ function resampleLinear(x: number[], newRate: f64, oldRate: f64): number[] {
  * @param oldRate - Original sample rate (linear mode only)
  * @returns Resampled signal
  */
-export function resample(x: number[], newRate: f64, oldRate?: f64): number[] {
+export const resample = /* @__PURE__ */ signalVectorFunction(
+  'resample',
+  ['any, number', 'any, number, number | undefined'],
+  resampleArray
+);
+
+function resampleArray(x: number[], newRate: f64, oldRate?: f64): number[] {
   toSamples('resample', x, 'x');
   if (oldRate === undefined) {
     if (!Number.isFinite(newRate) || !Number.isInteger(newRate) || newRate < 1) {
@@ -1353,7 +1441,9 @@ export function resample(x: number[], newRate: f64, oldRate?: f64): number[] {
  * @throws TypeError if `x` has an unsupported shape or contains an invalid sample
  * @throws RangeError if `n` is not a positive integer
  */
-export function medfilt(x: number[], n: i32 = 3): number[] {
+export const medfilt = /* @__PURE__ */ optionalVectorTransform('medfilt', 'number', medfiltArray);
+
+function medfiltArray(x: readonly number[], n: i32 = 3): number[] {
   if (!Array.isArray(x)) x = Array.from(toSamples('medfilt', x, 'x'));
   if (!(Number.isInteger(n) && n >= 1)) {
     throw new RangeError(`medfilt: n must be a positive integer (got ${n})`);
@@ -1455,12 +1545,7 @@ export const convolve = /* @__PURE__ */ binaryVectorTransform(
  * @param b - Second signal
  * @returns Cross-correlation result
  */
-export const correlate = /* @__PURE__ */ binaryVectorTransform(
-  'correlate',
-  (a: number[], b: number[]): number[] => {
-    return crossCorrelation(a, b);
-  }
-);
+export const correlate = /* @__PURE__ */ binaryVectorTransform('correlate', crossCorrelationValues);
 
 // =============================================================================
 // Export All Signal Functions
@@ -1531,7 +1616,13 @@ function packPsd(
  * @returns `{ psd: number[], frequencies: number[], frameLength: number }`
  * @throws RangeError if the frame is shorter than 2, longer than the signal, or the window has zero power
  */
-export function welchPSD(
+export const welchPSD = /* @__PURE__ */ signalVectorFunction(
+  'welchPSD',
+  ['any', 'any, Object | undefined'],
+  welchPSDArray
+);
+
+function welchPSDArray(
   signal: number[] | Float64Array,
   opts?: { frameLength?: i32; overlap?: i32; window?: string } & SpectralSegmentOptions
 ): { psd: number[]; frequencies: number[]; frameLength: number } {
@@ -1571,7 +1662,13 @@ export function welchPSD(
  * @param opts - { frameLength }
  * @returns `{ psd: number[], frequencies: number[], frameLength: number }`
  */
-export function bartlettPSD(
+export const bartlettPSD = /* @__PURE__ */ signalVectorFunction(
+  'bartlettPSD',
+  ['any', 'any, Object | undefined'],
+  bartlettPSDArray
+);
+
+function bartlettPSDArray(
   signal: number[] | Float64Array,
   opts?: { frameLength?: i32 }
 ): { psd: number[]; frequencies: number[]; frameLength: number } {
@@ -1605,7 +1702,13 @@ export function bartlettPSD(
  * @returns `{ psd: number[], frequencies: number[] }`; empty for an empty signal
  * @throws RangeError if the signal has exactly one sample, or if `nfft` or `K` is not a positive integer
  */
-export function multiTaperPSD(
+export const multiTaperPSD = /* @__PURE__ */ signalVectorFunction(
+  'multiTaperPSD',
+  ['any', 'any, Object | undefined'],
+  multiTaperPSDArray
+);
+
+function multiTaperPSDArray(
   signal: number[] | Float64Array,
   opts?: { nfft?: i32; K?: i32 }
 ): { psd: number[]; frequencies: number[] } {
@@ -1673,7 +1776,13 @@ export function multiTaperPSD(
  * @param sampleRate - Sample rate in Hz
  * @returns |X[k]|² (unnormalized power at the target frequency)
  */
-export function goertzel(signal: number[] | Float64Array, targetFreq: f64, sampleRate: f64): f64 {
+export const goertzel = /* @__PURE__ */ signalVectorFunction(
+  'goertzel',
+  ['any, number, number'],
+  goertzelArray
+);
+
+function goertzelArray(signal: number[] | Float64Array, targetFreq: f64, sampleRate: f64): f64 {
   const samples = toSamples('goertzel', signal);
   return goertzelDispatch(samples, targetFreq, sampleRate);
 }
@@ -1694,7 +1803,17 @@ export function goertzel(signal: number[] | Float64Array, targetFreq: f64, sampl
  * @param phiStep - Step angle in turns (negative for standard DFT)
  * @returns `{ re: Float64Array, im: Float64Array }` — M complex output values
  */
-export function chirpZTransform(
+export const chirpZTransform = /* @__PURE__ */ signalVectorFunction(
+  'chirpZTransform',
+  [
+    'any, number',
+    'any, number, number | undefined',
+    'any, number, number | undefined, number | undefined',
+  ],
+  chirpZTransformArray
+);
+
+function chirpZTransformArray(
   signal: number[] | Float64Array,
   m: i32,
   phiStart: f64 = 0,

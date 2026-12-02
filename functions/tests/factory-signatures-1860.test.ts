@@ -78,10 +78,6 @@ const SERVED_BY_CONVERSION: Record<string, Record<string, string>> = {
       'native principal root of Complex,number; one argument is a square root by Complex,number',
   },
   unaryMinus: { boolean: 'boolean converts to number, the native config-independent result' },
-  unaryPlus: {
-    boolean: 'boolean converts to number',
-    string: 'string converts to number',
-  },
   pow: {
     'Array,BigNumber': 'the exponent converts to a number: the matrix power takes an integer',
     'Matrix,number': 'public DenseMatrix,number and SparseMatrix,number rows',
@@ -148,8 +144,6 @@ describe('#1860 the existing signatures keep their implementation', () => {
     ['unaryMinus', unaryMinus, [true], 'number +conv'],
     ['unaryMinus', unaryMinus, ['2'], 'number +conv'],
     ['unaryPlus', unaryPlus, [2], 'number'],
-    ['unaryPlus', unaryPlus, [true], 'number +conv'],
-    ['unaryPlus', unaryPlus, ['2'], 'number +conv'],
     ['pow', pow, [2, 3], 'number,number'],
     ['pow', pow, [2n, 3n], 'bigint,bigint'],
     ['pow', pow, [new Complex(1, 1), 2], 'Complex,number'],
@@ -179,6 +173,9 @@ describe('#1860 the existing signatures keep their implementation', () => {
   it('the calls that change implementation on purpose take the new rows', () => {
     // Before: ceil(2n) went to 'Fraction +conv' (a Fraction result), nthRoot(array, BigNumber) and
     // pow(Unit, BigNumber) converted the BigNumber to a number.
+    // Unary plus reads the active number configuration before converting a string or boolean.
+    expect(servingKey(unaryPlus, ['2'])).toBe('string');
+    expect(servingKey(unaryPlus, [true])).toBe('boolean');
     expect(servingKey(ceil, [2n])).toBe('bigint');
     expect(servingKey(floor, [2n])).toBe('bigint');
     expect(servingKey(fix, [2n])).toBe('bigint');

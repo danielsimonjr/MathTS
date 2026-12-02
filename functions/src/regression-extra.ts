@@ -1,3 +1,5 @@
+import type { VectorMatrix } from './typed/number-matrix.js';
+import { mathTyped } from '@danielsimonjr/mathts-core';
 /**
  * Ordinary least-squares regression (Wave D / regression primitives).
  * Bridges statistics ↔ linear algebra; reuses core's pairwise sums + the `studentTTwoSidedP` tail
@@ -125,7 +127,11 @@ export interface LinregressResult {
  * n−2 df); `stdErr` is the standard error of the slope,
  * √(Σ(y − ŷ)² / ((n − 2)·Σ(x − x̄)²)), from the residuals. Mirrors `scipy.stats.linregress`.
  */
-export function linearRegression(x: Vec, y: Vec): LinregressResult {
+export const linearRegression = /* @__PURE__ */ mathTyped('linearRegression', {
+  'any, any': linearRegressionValue,
+}) as typeof linearRegressionValue;
+
+function linearRegressionValue(x: Vec | VectorMatrix, y: Vec | VectorMatrix): LinregressResult {
   const a = numberVector('linearRegression', x);
   const b = numberVector('linearRegression', y);
   const n = a.length;

@@ -34,6 +34,8 @@ import {
   Dual,
   DimensionMismatchError,
   extrema,
+  isBigNumber,
+  isFraction,
   isComplex,
 } from '@danielsimonjr/mathts-core';
 import { gcdBigInt } from '@danielsimonjr/mathts-core/internal';
@@ -104,7 +106,7 @@ import { isUnit } from '../utils/is.js';
 import { arraySize, broadcastTo } from '../utils/array.js';
 
 import { computePool, ComputePool, matmulSequential } from '@danielsimonjr/mathts-parallel';
-import { withBinaryScalarGuards } from './invalid-scalar-guards.js';
+import { numericOperand, withBinaryScalarGuards } from './invalid-scalar-guards.js';
 import { fractionAsNumberRow } from './exact-integers.js';
 import { atWorkPrecision } from '../utils/bignumber/work-precision.js';
 import { flooredModSnappedBigNumber } from '../utils/bignumber/floored-mod.js';
@@ -456,7 +458,7 @@ function elementwiseMatrixNumber(
   b: unknown,
   scalarKeepsSparse: boolean | 'left' = false,
   factoryCscOp?: 'add' | 'subtract'
-): BridgeDenseMatrix | BridgeSparseMatrix | SparseMatrix {
+): BridgeDenseMatrix | BridgeSparseMatrix | DenseMatrix | SparseMatrix {
   if (factoryCscOp && factoryCscHasUnitPair(a, b)) {
     const routed =
       factoryCscOp === 'add' ? getFactoryCscAdd()(a, b) : getFactoryCscSubtract()(a, b);
@@ -471,7 +473,14 @@ function elementwiseMatrixNumber(
     (scalarKeepsSparse === 'left' && sparseA) ||
     (scalarKeepsSparse === true &&
       ((sparseA && !isCollection(b)) || (sparseB && !isCollection(a))));
-  if (!sparseOut) return denseOfSize(data, size);
+  if (!sparseOut) {
+    if (isDenseMatrix(a) && isDenseMatrix(b) && isNumberMatrix(data)) {
+      return isEmpty2DSize(size)
+        ? DenseMatrix.zeros(size[0], size[1])
+        : DenseMatrix.fromArray(data);
+    }
+    return denseOfSize(data, size);
+  }
   if (isSparseMatrix(a) || isSparseMatrix(b)) return publicSparseOrDense(data, size);
   return sparseOfSize(data, size);
 }
@@ -776,15 +785,8 @@ function toNested(m: unknown): unknown {
 // Leaf operations for the element-wise walks above — deferred closures so they
 // resolve the binary `add` / `subtract` / `multiply` at call time (after all are defined).
 const addOp: ScalarOp = (x, y) => (add as unknown as ScalarOp)(x, y);
-const addCollectionOp: ScalarOp = (x, y) =>
-  typeof x === 'string' || typeof y === 'string'
-    ? (factoryScope.addScalar as ScalarOp)(x, y)
-    : addOp(x, y);
 const subOp: ScalarOp = (x, y) => (subtract as unknown as ScalarOp)(x, y);
-const mulOp: ScalarOp = (x, y) =>
-  typeof x === 'string' || typeof y === 'string'
-    ? (factoryScope.multiplyScalar as ScalarOp)(x, y)
-    : (multiply as unknown as ScalarOp)(x, y);
+const mulOp: ScalarOp = (x, y) => (multiply as unknown as ScalarOp)(x, y);
 
 const addForNumberPath: { fn?: object } = {};
 const subtractForNumberPath: { fn?: object } = {};
@@ -859,7 +861,7 @@ function scalarCollectionSignatures(
   return rows;
 }
 
-const addKernels = elementwiseKernels(addForNumberPath, addCollectionOp);
+const addKernels = elementwiseKernels(addForNumberPath, addOp);
 const subtractKernels = elementwiseKernels(subtractForNumberPath, subOp);
 const multiplyKernels = elementwiseKernels(multiplyForNumberPath, mulOp, true);
 const divideKernels = elementwiseKernels(divideForNumberPath, divOp, true);
@@ -969,10 +971,10 @@ const unitDiv = (a: unknown, b: unknown): unknown => asUnit(a).divide(b);
  * add(true, 1);                                // 2 (boolean coerces to 0/1)
  * ```
  *
- * `null`, `undefined`, strings, symbols, functions, and objects that are not a
+ * `null`, `undefined`, nonnumeric strings, symbols, functions, and objects that are not a
  * numeric type, Unit, matrix, array, or typed array throw
  * `TypeError: add: unexpected type …` when passed as scalar arguments.
- * Numeric strings inside collections use the scalar factory conversions.
+ * Numeric text uses the active number configuration. An explicit BigNumber or Fraction operand selects its own conversion.
  * `bigint` mixed with `number` returns a `number`, not a Fraction.
  */
 export const add = withBinaryScalarGuards(
@@ -1022,26 +1024,26 @@ export const add = withBinaryScalarGuards(
     // broadcast. Leaves fold through the binary `add`, so number / Complex /
     // Fraction / BigNumber elements all work.
     'Array, Array': (a: unknown[], b: unknown[]): unknown =>
-      elementwiseNumber(addForNumberPath.fn!, addCollectionOp, a, b),
+      elementwiseNumber(addForNumberPath.fn!, addOp, a, b),
     'Array, number': (a: unknown[], b: f64): unknown =>
-      elementwiseNumber(addForNumberPath.fn!, addCollectionOp, a, b),
+      elementwiseNumber(addForNumberPath.fn!, addOp, a, b),
     'number, Array': (a: f64, b: unknown[]): unknown =>
-      elementwiseNumber(addForNumberPath.fn!, addCollectionOp, a, b),
+      elementwiseNumber(addForNumberPath.fn!, addOp, a, b),
 
     // Element-wise matrix addition (mathjs parity). Sparse⊕sparse stays sparse so
     // the CSparse algebra factories (csAmd's C = A + A', etc.) get CSC output.
     'DenseMatrix, DenseMatrix': (a: unknown, b: unknown): unknown =>
-      elementwiseMatrixNumber(addForNumberPath.fn!, addCollectionOp, a, b, false, 'add'),
+      elementwiseMatrixNumber(addForNumberPath.fn!, addOp, a, b, false, 'add'),
     'SparseMatrix, SparseMatrix': (a: unknown, b: unknown): unknown =>
-      elementwiseMatrixNumber(addForNumberPath.fn!, addCollectionOp, a, b, false, 'add'),
+      elementwiseMatrixNumber(addForNumberPath.fn!, addOp, a, b, false, 'add'),
     'DenseMatrix, number': (a: unknown, b: f64): unknown =>
-      elementwiseMatrixNumber(addForNumberPath.fn!, addCollectionOp, a, b),
+      elementwiseMatrixNumber(addForNumberPath.fn!, addOp, a, b),
     'number, DenseMatrix': (a: f64, b: unknown): unknown =>
-      elementwiseMatrixNumber(addForNumberPath.fn!, addCollectionOp, a, b),
+      elementwiseMatrixNumber(addForNumberPath.fn!, addOp, a, b),
     'SparseMatrix, number': (a: unknown, b: f64): unknown =>
-      elementwiseMatrixNumber(addForNumberPath.fn!, addCollectionOp, a, b),
+      elementwiseMatrixNumber(addForNumberPath.fn!, addOp, a, b),
     'number, SparseMatrix': (a: f64, b: unknown): unknown =>
-      elementwiseMatrixNumber(addForNumberPath.fn!, addCollectionOp, a, b),
+      elementwiseMatrixNumber(addForNumberPath.fn!, addOp, a, b),
 
     // An Array with a matrix, and a dense with a sparse matrix (mathjs parity): a dense matrix.
     // Without these rows typed-function converts the matrix to an Array, and the sum loses its
@@ -1077,7 +1079,7 @@ export const add = withBinaryScalarGuards(
       return result;
     },
   }),
-  (a, b) => denseBinaryArithmetic(addForNumberPath.fn!, addCollectionOp, a, b, true)
+  (a, b) => denseBinaryArithmetic(addForNumberPath.fn!, addOp, a, b, true)
 ) as PublicAdd;
 addForNumberPath.fn = add;
 
@@ -1191,8 +1193,9 @@ function arrayAsSparseOrDense(a: unknown[]): BridgeDenseMatrix | BridgeSparseMat
   return size.length === 2 ? sparseOfSize(a as unknown[][], size) : denseOfSize(a, size);
 }
 
-/** The product of two operands, one of them a matrix, as a boxed dense matrix (a vector gives a vector). */
+/** Multiply native dense operands in their storage, or use the boxed matrix and vector paths. */
 function denseProduct(a: unknown, b: unknown): unknown {
+  if (isDenseMatrix(a) && isDenseMatrix(b)) return backendManager.multiply(a, b);
   if (isNotTwoDimensional(a) || isNotTwoDimensional(b)) return denseVectorProduct(a, b);
   return denseMatrixProduct(a, b);
 }
@@ -1461,7 +1464,8 @@ export const unaryPlus = mathTyped('unaryPlus', {
   Float64Array: (a: Float64Array): Float64Array => a, // Identity, no copy needed
   'Array | Matrix': unaryCollection({ real: (x) => +x }),
   // A unit: a copy of the unit (#1860).
-  ...factorySignatures('unaryPlus', ['Unit']),
+  ...factorySignatures('unaryPlus', ['Unit', 'boolean']),
+  string: (text: string): unknown => numericOperand(text),
 });
 
 /**
@@ -1545,15 +1549,56 @@ function matrixPowNumber(m: number[][], b: f64): number[][] {
   }
   assertMatrixExponent(b);
   if (n === 0) return [];
-  let result = DenseMatrix.identity(n);
-  let base = DenseMatrix.fromArray(b < 0 ? (divideInverse()(m) as number[][]) : m);
-  let e = Math.abs(b);
-  while (e > 0) {
-    if (e % 2 === 1) result = backendManager.multiply(result, base);
-    e = Math.floor(e / 2);
-    if (e > 0) base = backendManager.multiply(base, base);
+  const base = DenseMatrix.fromArray(b < 0 ? (divideInverse()(m) as number[][]) : m);
+  return integerPower(base, Math.abs(b), DenseMatrix.identity(n), (x, y) =>
+    backendManager.multiply(x, y)
+  ).toArray();
+}
+
+function integerPower<T>(base: T, exponent: number, identity: T, product: (a: T, b: T) => T): T {
+  let result = identity;
+  while (exponent > 0) {
+    if (exponent % 2 === 1) result = product(result, base);
+    exponent = Math.floor(exponent / 2);
+    if (exponent > 0) base = product(base, base);
   }
-  return result.toArray();
+  return result;
+}
+
+/** Keep exact scalar entries out of the binary64 matrix backend. */
+function matrixPowRows(rows: unknown[][], exponent: number): unknown[][] {
+  if (isNumberMatrix(rows)) return matrixPowNumber(rows, exponent);
+  const n = rows.length;
+  if (!rows.every((row) => Array.isArray(row) && row.length === n)) {
+    throw notSquareError('pow: matrix must be square');
+  }
+  assertMatrixExponent(exponent);
+  const isExact = (x: unknown) => typeof x === 'bigint' || isBigNumber(x) || isFraction(x);
+  if (!rows.every((row) => row.every((x) => typeof x === 'number' || isExact(x)))) {
+    return matrixPowNumber(rows as number[][], exponent);
+  }
+  const decimal = rows.some((row) => row.some(isBigNumber));
+  const rational = !decimal && (exponent < 0 || rows.some((row) => row.some(isFraction)));
+  const scalar = decimal
+    ? (v: number) => BigNumber.fromNumber(v)
+    : rational
+      ? (v: number) => new Fraction(v)
+      : BigInt;
+  const identity = Array.from({ length: n }, (_, i) =>
+    Array.from({ length: n }, (_, j) => scalar(Number(i === j)))
+  );
+  // Lift integer entries before inversion, where exact quotients can be fractional.
+  const promoted =
+    decimal || rational
+      ? rows.map((row) =>
+          row.map((value) => {
+            if (typeof value !== 'bigint') return value;
+            return decimal ? BigNumber.fromBigInt(value) : new Fraction(value);
+          })
+        )
+      : rows;
+  const base = exponent < 0 ? (divideInverse()(promoted) as unknown[][]) : promoted;
+  return integerPower(base, Math.abs(exponent), identity, matrixProduct);
 }
 
 /**
@@ -1569,7 +1614,7 @@ function powBoxedDense(a: { toArray(): unknown }, b: f64): BridgeDenseMatrix {
   const size = collectionSize(a);
   if (size.length === 1 && size[0] > 0) throw new TypeError(POW_NOT_2D);
   const n = squareOrder('pow', size);
-  const data = matrixPowNumber(n === 0 ? [] : (a.toArray() as number[][]), b);
+  const data = matrixPowRows(n === 0 ? [] : (a.toArray() as unknown[][]), b);
   return denseOfSize(data, [n, n]);
 }
 
@@ -1644,12 +1689,12 @@ export const pow = mathTyped('pow', {
         ? SparseMatrix.fromDense(DenseMatrix.zeros(0, 0))
         : sparseOfSize([], [0, 0]);
     }
-    return denseOfSize(matrixPowNumber(sparseToArray(a), b), [n, n]);
+    return denseOfSize(matrixPowRows(sparseToArray(a), b), [n, n]);
   },
-  'Array, number': (a: unknown[], b: f64): number[][] => {
+  'Array, number': (a: unknown[], b: f64): unknown[][] => {
     // [] is the 0 x 0 matrix, the only Array form of an empty matrix
     if (a.length > 0 && !Array.isArray(a[0])) throw new TypeError(POW_NOT_2D);
-    return matrixPowNumber(a as number[][], b);
+    return matrixPowRows(a as unknown[][], b);
   },
 });
 

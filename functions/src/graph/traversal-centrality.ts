@@ -1,3 +1,7 @@
+import { mathTyped } from '@danielsimonjr/mathts-core';
+import { matrixVector, matrixResult, type OutputMatrix } from '../typed/vector-transform.js';
+import type { VectorMatrix } from '../typed/number-matrix.js';
+import { vertexStatistic } from './vertex-results.js';
 import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 /**
  * Graph Traversal, All-Pairs Shortest Paths, and Distance-Based Centrality
@@ -133,8 +137,14 @@ function _hasWeightedEdge(w: number): boolean {
  * const adj = [[0,1,Infinity],[1,0,1],[Infinity,1,0]];
  * floydWarshall(adj)[0][2] // => 2
  */
-export function floydWarshall(adjInput: NativeMatrixInput<number[][]>): number[][] {
-  const adj: number[][] = nativeMatrixRows(adjInput);
+export const floydWarshall = /* @__PURE__ */ mathTyped('floydWarshall', {
+  any: (input: NativeMatrixInput<number[][]>) => {
+    const dist = allPairDistances(nativeMatrixRows(input));
+    return matrixVector(input) ? matrixResult(input, dist, [dist.length, dist.length]) : dist;
+  },
+}) as { (input: number[][]): number[][]; (input: VectorMatrix): OutputMatrix };
+
+function allPairDistances(adj: number[][]): number[][] {
   const n = adj.length;
   const dist: number[][] = Array.from({ length: n }, () => new Array(n).fill(Infinity));
 
@@ -192,7 +202,11 @@ export interface BellmanFordResult {
  * const adj = [[0,1,Infinity],[1,0,1],[Infinity,1,0]];
  * bellmanFord(adj, 0) // => { dist: [0, 1, 2], hasNegativeCycle: false }
  */
-export function bellmanFord(
+export const bellmanFord = /* @__PURE__ */ mathTyped('bellmanFord', {
+  'any, number': bellmanFordValue,
+}) as typeof bellmanFordValue;
+
+function bellmanFordValue(
   adjInput: NativeMatrixInput<number[][]>,
   source: number
 ): BellmanFordResult {
@@ -265,10 +279,15 @@ export function bellmanFord(
  * const adj = [[0,1,Infinity],[1,0,1],[Infinity,1,0]];
  * closenessCentrality(adj) // middle node scores highest
  */
-export function closenessCentrality(adjInput: NativeMatrixInput<number[][]>): number[] {
-  const adj: number[][] = nativeMatrixRows(adjInput);
+export const closenessCentrality = /* @__PURE__ */ vertexStatistic(
+  'closenessCentrality',
+  ['any'],
+  closenessCentralityValue
+);
+
+function closenessCentralityValue(adj: number[][]): number[] {
   const n = adj.length;
-  const dist = floydWarshall(adj);
+  const dist = allPairDistances(adj);
   const result = new Array(n).fill(0);
 
   for (let u = 0; u < n; u++) {
@@ -311,10 +330,15 @@ export function closenessCentrality(adjInput: NativeMatrixInput<number[][]>): nu
  * const adj = [[0,1,Infinity],[1,0,1],[Infinity,1,0]];
  * harmonicCentrality(adj) // => [1.5, 2, 1.5] (middle node reaches both neighbors at distance 1)
  */
-export function harmonicCentrality(adjInput: NativeMatrixInput<number[][]>): number[] {
-  const adj: number[][] = nativeMatrixRows(adjInput);
+export const harmonicCentrality = /* @__PURE__ */ vertexStatistic(
+  'harmonicCentrality',
+  ['any'],
+  harmonicCentralityValue
+);
+
+function harmonicCentralityValue(adj: number[][]): number[] {
   const n = adj.length;
-  const dist = floydWarshall(adj);
+  const dist = allPairDistances(adj);
   const result = new Array(n).fill(0);
 
   for (let u = 0; u < n; u++) {

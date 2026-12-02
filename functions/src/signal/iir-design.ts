@@ -18,7 +18,7 @@
  */
 import { NumericError } from '@danielsimonjr/mathts-core/internal';
 import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
-import { Complex, isComplex } from '@danielsimonjr/mathts-core';
+import { mathTyped, Complex, isComplex } from '@danielsimonjr/mathts-core';
 import {
   analogToDigital,
   cDiv,
@@ -32,7 +32,13 @@ import {
 import { lfilter } from '../signal-filter-extra.js';
 import { ellipticKScalar } from '../wasm/special/scalars.js';
 import { jacobiCN, jacobiDN, jacobiSN } from '../special/jacobi-elliptic.js';
-import { numberVector } from '../typed/number-matrix.js';
+import {
+  matrixVector,
+  vectorResult,
+  matrixResult,
+  type OutputMatrix,
+} from '../typed/vector-transform.js';
+import { vectorMatrixEntries, type VectorMatrix, numberVector } from '../typed/number-matrix.js';
 import { assertLoopOrder } from '../utils/limits.js';
 
 type Vec = readonly number[] | Float64Array;
@@ -321,9 +327,21 @@ function trimLeadingZeros(coeffs: number[]): number[] {
  * done — the caller pre-warps `fs`/critical frequencies if needed). Matches
  * `scipy.signal.bilinear(b, a, fs)`.
  */
-export function bilinear(bIn: Vec, aIn: Vec, fs: number): { b: number[]; a: number[] } {
-  const bTrim = trimLeadingZeros(numberVector('bilinear', bIn));
-  const aTrim = trimLeadingZeros(numberVector('bilinear', aIn));
+export const bilinear = /* @__PURE__ */ mathTyped('bilinear', {
+  'any, any, number': bilinearValue,
+}) as typeof bilinearValue;
+
+function bilinearValue(
+  bIn: Vec | VectorMatrix,
+  aIn: Vec | VectorMatrix,
+  fs: number
+): { b: number[]; a: number[] } {
+  const bTrim = trimLeadingZeros(
+    numberVector('bilinear', matrixVector(bIn) ? vectorMatrixEntries('bilinear', bIn) : bIn)
+  );
+  const aTrim = trimLeadingZeros(
+    numberVector('bilinear', matrixVector(aIn) ? vectorMatrixEntries('bilinear', aIn) : aIn)
+  );
   const Q = bTrim.length - 1;
   const P = aTrim.length - 1;
   const N = Math.max(P, Q);
@@ -644,7 +662,26 @@ function quadraticFromRoots(roots: Complex[]): [number, number, number] {
  * `scipy.signal.zpk2sos` in effect (the two decompositions can differ in
  * pairing order, but the resulting cascaded transfer function is identical).
  */
-export function zpk2sos(z: readonly ZpkRoot[], p: readonly ZpkRoot[], k: number): number[][] {
+export const zpk2sos = /* @__PURE__ */ mathTyped('zpk2sos', {
+  'any, any, number': zpk2sosValue,
+}) as typeof zpk2sosArray &
+  ((z: VectorMatrix, p: readonly ZpkRoot[] | VectorMatrix, k: number) => OutputMatrix) &
+  ((z: readonly ZpkRoot[], p: VectorMatrix, k: number) => OutputMatrix) &
+  typeof zpk2sosValue;
+
+function zpk2sosValue(
+  z: readonly ZpkRoot[] | VectorMatrix,
+  p: readonly ZpkRoot[] | VectorMatrix,
+  k: number
+) {
+  const zeros = matrixVector(z) ? (vectorMatrixEntries('zpk2sos', z) as ZpkRoot[]) : z;
+  const poles = matrixVector(p) ? (vectorMatrixEntries('zpk2sos', p) as ZpkRoot[]) : p;
+  const sections = zpk2sosArray(zeros, poles, k);
+  const container = matrixVector(z) ? z : matrixVector(p) ? p : undefined;
+  return container ? matrixResult(container, sections, [sections.length, 6]) : sections;
+}
+
+function zpk2sosArray(z: readonly ZpkRoot[], p: readonly ZpkRoot[], k: number): number[][] {
   if (z.length > p.length)
     throw new Error('zpk2sos: more zeros than poles (improper transfer function)');
   const zPadded: ZpkRoot[] = z.slice();
@@ -670,7 +707,25 @@ export function zpk2sos(z: readonly ZpkRoot[], p: readonly ZpkRoot[], k: number)
  * produced by `zpk2sos`) to `x`, each biquad in direct-form-II transposed.
  * Matches `scipy.signal.sosfilt(sos, x)`.
  */
-export function sosfilt(
+export const sosfilt = /* @__PURE__ */ mathTyped('sosfilt', { 'any, any': sosfiltValue }) as ((
+  sos: readonly (readonly number[])[],
+  x: Vec
+) => number[]) &
+  ((sos: NativeMatrixInput<readonly (readonly number[])[]>, x: VectorMatrix) => OutputMatrix) &
+  ((sos: VectorMatrix, x: Vec) => OutputMatrix) &
+  typeof sosfiltValue;
+
+function sosfiltValue(
+  sos: NativeMatrixInput<readonly (readonly number[])[]>,
+  x: Vec | VectorMatrix
+) {
+  const samples = matrixVector(x) ? (vectorMatrixEntries('sosfilt', x) as number[]) : x;
+  const filtered = sosfiltArray(sos, samples);
+  if (matrixVector(x)) return vectorResult(x, filtered);
+  return matrixVector(sos) ? vectorResult(sos, filtered) : filtered;
+}
+
+function sosfiltArray(
   sosInput: NativeMatrixInput<readonly (readonly number[])[]>,
   x: Vec
 ): number[] {

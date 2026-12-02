@@ -45,7 +45,8 @@
 
 import { computePool } from '@danielsimonjr/mathts-parallel';
 import { isDeterministic, pairwiseSum } from '@danielsimonjr/mathts-core';
-import { numberVector } from './number-matrix.js';
+import { mathTyped } from '@danielsimonjr/mathts-core';
+import { numberVector, type VectorMatrix } from './number-matrix.js';
 import { assertLoopOrder } from '../utils/limits.js';
 import { parameterName, readParameterList } from '../utils/function-source.js';
 
@@ -269,20 +270,12 @@ const GL_WEIGHTS: Record<number, number[]> = {
 // trapz - Trapezoidal Rule
 // =============================================================================
 
-/**
- * Numerical integration using the trapezoidal rule over a number array.
- *
- * @param y - Array of function values
- * @param x - Optional array of x-coordinates (defaults to uniform spacing h=1)
- * @returns Approximate integral
- *
- * @example
- * trapz([1, 2, 3], [0, 1, 2]) // => 4
- * trapz([0, 1, 0])             // => 1 (uniform spacing)
- */
-export function trapz(y: number[], x?: number[]): number {
-  numberVector('trapz', y);
-  if (x) numberVector('trapz', x);
+function trapezoidalIntegral(
+  samples: number[] | VectorMatrix,
+  coordinates?: number[] | VectorMatrix
+): number {
+  const y = numberVector('trapz', samples);
+  const x = coordinates && numberVector('trapz', coordinates);
   if (y.length < 2) {
     throw new Error('trapz requires at least 2 data points');
   }
@@ -304,6 +297,22 @@ export function trapz(y: number[], x?: number[]): number {
   }
   return sum;
 }
+
+/**
+ * Numerical integration using the trapezoidal rule over a vector of samples.
+ *
+ * @param y - Array of function values
+ * @param x - Optional array of x-coordinates (defaults to uniform spacing h=1)
+ * @returns Approximate integral
+ *
+ * @example
+ * trapz([1, 2, 3], [0, 1, 2]) // => 4
+ * trapz([0, 1, 0])             // => 1 (uniform spacing)
+ */
+export const trapz = mathTyped('trapz', {
+  any: trapezoidalIntegral,
+  'any, any': trapezoidalIntegral,
+}) as unknown as typeof trapezoidalIntegral;
 
 /**
  * Numerical integration using the trapezoidal rule over a Float64Array.

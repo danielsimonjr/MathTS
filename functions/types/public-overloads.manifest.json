@@ -94,7 +94,8 @@
       },
       "fallback": [
         "<T extends Fraction | BigNumber>(a: ExactData<T>): T;",
-        "(a: ExactData<bigint>): Fraction;",
+        "(a: ExactData<bigint>): bigint | Fraction;",
+        "(first: bigint, ...rest: bigint[]): bigint | Fraction;",
         "(first: number, ...rest: number[]): number;",
         "<T extends Fraction | BigNumber>(first: T, ...rest: T[]): T;",
         "(a: readonly unknown[] | NumberTypedArray | Matrix | MatrixValue, b?: number | BigNumber | StatReduceOptions, c?: StatReduceOptions): unknown;"
@@ -124,7 +125,8 @@
       },
       "fallback": [
         "<T extends Fraction | BigNumber>(a: ExactData<T>): T;",
-        "(a: ExactData<bigint>): Fraction;",
+        "(a: ExactData<bigint>): bigint | Fraction;",
+        "(first: bigint, ...rest: bigint[]): bigint | Fraction;",
         "(first: number, ...rest: number[]): number;",
         "<T extends Fraction | BigNumber>(first: T, ...rest: T[]): T;",
         "(a: readonly unknown[] | Matrix | MatrixValue): unknown;"

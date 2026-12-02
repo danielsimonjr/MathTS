@@ -16,15 +16,18 @@ function closeTo(got: readonly number[], want: readonly number[], digits = 12): 
   for (let i = 0; i < want.length; i++) expect(got[i], `bin ${i}`).toBeCloseTo(want[i], digits);
 }
 
-describe('#1145 signal functions reject a Matrix by name', () => {
+describe('#1145 signal functions accept matrix vectors', () => {
   const m = matrix([1, 2, 3, 4]);
-  const fns: [string, (x: never) => unknown][] = [
-    ['hilbertTransform', F.hilbertTransform as never],
-    ['spectrogram', F.spectrogram as never],
-  ];
-  it.each(fns)('%s throws a TypeError that names the function', (name, fn) => {
-    expect(() => fn(m)).toThrow(TypeError);
-    expect(() => fn(m)).toThrow(new RegExp(`^${name}: signal must be an array or a typed array`));
+  it('computes a spectrogram on a vector and rejects a two-dimensional table', () => {
+    expect(F.spectrogram(m)).toEqual(F.spectrogram([1, 2, 3, 4]));
+    expect(() =>
+      F.spectrogram(
+        F.matrix([
+          [1, 2],
+          [3, 4],
+        ])
+      )
+    ).toThrow(/spectrogram: expected a vector/);
   });
 
   it('dct(matrix([5])) no longer returns [null]', () => {
@@ -37,22 +40,24 @@ describe('#1145 signal functions reject a Matrix by name', () => {
     expect(want.every((v) => Number.isFinite(v))).toBe(true);
     expect(F.dct(new Float64Array([1, 2, 3, 4]) as never)).toEqual(want);
     expect(F.evaluate('dct([1,2,3,4])')).toEqual(matrix(want));
-    expect(F.evaluate('hilbertTransform([1,2,3,4])')).toEqual(F.hilbertTransform([1, 2, 3, 4]));
+    const hilbert = F.hilbertTransform([1, 2, 3, 4]);
+    expect(F.hilbertTransform(m)).toEqual(matrix(hilbert));
+    expect(F.evaluate('hilbertTransform([1,2,3,4])')).toEqual(matrix(hilbert));
   });
 });
 
 describe('#1145 fftshift and ifftshift accept a Matrix', () => {
-  it('fftshift(matrix) rolls by floor(n/2) and returns a plain array', () => {
-    expect(F.fftshift(matrix([1, 2, 3, 4]))).toEqual([3, 4, 1, 2]);
-    expect(F.fftshift(matrix([1, 2, 3, 4, 5]))).toEqual([4, 5, 1, 2, 3]);
+  it('fftshift(matrix) rolls by floor(n/2) and preserves the matrix', () => {
+    expect(F.fftshift(matrix([1, 2, 3, 4]))).toEqual(matrix([3, 4, 1, 2]));
+    expect(F.fftshift(matrix([1, 2, 3, 4, 5]))).toEqual(matrix([4, 5, 1, 2, 3]));
   });
-  it('ifftshift(matrix) rolls by ceil(n/2) and returns a plain array', () => {
-    expect(F.ifftshift(matrix([1, 2, 3, 4]))).toEqual([3, 4, 1, 2]);
-    expect(F.ifftshift(matrix([1, 2, 3, 4, 5]))).toEqual([3, 4, 5, 1, 2]);
+  it('ifftshift(matrix) rolls by ceil(n/2) and preserves the matrix', () => {
+    expect(F.ifftshift(matrix([1, 2, 3, 4]))).toEqual(matrix([3, 4, 1, 2]));
+    expect(F.ifftshift(matrix([1, 2, 3, 4, 5]))).toEqual(matrix([3, 4, 5, 1, 2]));
   });
   it('the Matrix result equals the array result', () => {
-    expect(F.fftshift(matrix([1, 2, 3, 4, 5]))).toEqual(F.fftshift([1, 2, 3, 4, 5]));
-    expect(F.ifftshift(matrix([1, 2, 3, 4, 5]))).toEqual(F.ifftshift([1, 2, 3, 4, 5]));
+    expect(F.fftshift(matrix([1, 2, 3, 4, 5]))).toEqual(matrix(F.fftshift([1, 2, 3, 4, 5])));
+    expect(F.ifftshift(matrix([1, 2, 3, 4, 5]))).toEqual(matrix(F.ifftshift([1, 2, 3, 4, 5])));
   });
   it('a typed array is accepted', () => {
     expect(F.fftshift(new Float64Array([1, 2, 3, 4, 5]) as never)).toEqual([4, 5, 1, 2, 3]);
@@ -112,8 +117,8 @@ describe('#1145 fftshift and ifftshift of a 2-D input shift every axis (numpy 2.
   it.each(rows)('%s array and Matrix', (_name, x, shifted, unshifted) => {
     expect(F.fftshift(x as never)).toEqual(shifted);
     expect(F.ifftshift(x as never)).toEqual(unshifted);
-    expect(F.fftshift(F.matrix(x) as never)).toEqual(shifted);
-    expect(F.ifftshift(F.matrix(x) as never)).toEqual(unshifted);
+    expect(F.fftshift(F.matrix(x) as never)).toEqual(F.matrix(shifted));
+    expect(F.ifftshift(F.matrix(x) as never)).toEqual(F.matrix(unshifted));
     expect(F.ifftshift(F.fftshift(x as never) as never)).toEqual(x);
   });
 });

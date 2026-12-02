@@ -9,10 +9,17 @@
  * @packageDocumentation
  */
 
-import { unaryVectorTransform, binaryVectorTransform } from './vector-transform.js';
+import {
+  unaryVectorTransform,
+  binaryVectorTransform,
+  matrixVector,
+  vectorResult,
+  type OutputMatrix,
+} from './vector-transform.js';
 import { vectorCoordinates, type ScientificVector } from './number-matrix.js';
 import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 import {
+  mathTyped,
   divideByScale,
   norm2,
   pairwiseDot,
@@ -62,7 +69,11 @@ function angleBetween(v1: number[], v2: number[], n: number): f64 {
  * @param v2Input - Second 2D vector
  * @returns Angle in radians [0, pi]
  */
-export function angle2D(v1Input: ScientificVector, v2Input: ScientificVector): f64 {
+export const angle2D = /* @__PURE__ */ mathTyped('angle2D', {
+  'any, any': angle2DValue,
+}) as typeof angle2DValue;
+
+function angle2DValue(v1Input: ScientificVector, v2Input: ScientificVector): f64 {
   const v1 = vectorCoordinates('angle2D', v1Input);
   const v2 = vectorCoordinates('angle2D', v2Input);
   return angleBetween(v1, v2, 2);
@@ -75,7 +86,11 @@ export function angle2D(v1Input: ScientificVector, v2Input: ScientificVector): f
  * @param v2Input - Second 3D vector
  * @returns Angle in radians [0, pi]
  */
-export function angle3D(v1Input: ScientificVector, v2Input: ScientificVector): f64 {
+export const angle3D = /* @__PURE__ */ mathTyped('angle3D', {
+  'any, any': angle3DValue,
+}) as typeof angle3DValue;
+
+function angle3DValue(v1Input: ScientificVector, v2Input: ScientificVector): f64 {
   const v1 = vectorCoordinates('angle3D', v1Input);
   const v2 = vectorCoordinates('angle3D', v2Input);
   return angleBetween(v1, v2, 3);
@@ -106,7 +121,11 @@ export const cross3D = /* @__PURE__ */ binaryVectorTransform(
  * @param bInput - Second 3D vector
  * @returns Dot product scalar
  */
-export function dot3D(aInput: ScientificVector, bInput: ScientificVector): f64 {
+export const dot3D = /* @__PURE__ */ mathTyped('dot3D', {
+  'any, any': dot3DValue,
+}) as typeof dot3DValue;
+
+function dot3DValue(aInput: ScientificVector, bInput: ScientificVector): f64 {
   const a = vectorCoordinates('dot3D', aInput);
   const b = vectorCoordinates('dot3D', bInput);
   return a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
@@ -124,7 +143,11 @@ export function dot3D(aInput: ScientificVector, bInput: ScientificVector): f64 {
  * @param cInput - Third vertex [x, y]
  * @returns Unsigned area of the triangle
  */
-export function triangleArea(
+export const triangleArea = /* @__PURE__ */ mathTyped('triangleArea', {
+  'any, any, any': triangleAreaValue,
+}) as typeof triangleAreaValue;
+
+function triangleAreaValue(
   aInput: ScientificVector,
   bInput: ScientificVector,
   cInput: ScientificVector
@@ -238,10 +261,15 @@ export function convexHull2D(pointsInput: NativeMatrixInput<number[][]>): number
  * @param polygonInput - Array of polygon vertices [x, y]
  * @returns true if point is inside the polygon
  */
-export function pointInPolygon(
-  point: number[],
+export const pointInPolygon = /* @__PURE__ */ mathTyped('pointInPolygon', {
+  'any, any': pointInPolygonValue,
+}) as typeof pointInPolygonValue;
+
+function pointInPolygonValue(
+  pointInput: ScientificVector,
   polygonInput: NativeMatrixInput<number[][]>
 ): boolean {
+  const point = vectorCoordinates('pointInPolygon', pointInput);
   const polygon: number[][] = nativeMatrixRows(polygonInput);
   const x: f64 = point[0];
   const y: f64 = point[1];
@@ -372,7 +400,11 @@ export const projectVector = /* @__PURE__ */ binaryVectorTransform(
 /**
  * Euclidean distance between two 2D points.
  */
-export function distance2D(aInput: ScientificVector, bInput: ScientificVector): f64 {
+export const distance2D = /* @__PURE__ */ mathTyped('distance2D', {
+  'any, any': distance2DValue,
+}) as typeof distance2DValue;
+
+function distance2DValue(aInput: ScientificVector, bInput: ScientificVector): f64 {
   const a = vectorCoordinates('distance2D', aInput);
   const b = vectorCoordinates('distance2D', bInput);
   const dx = b[0] - a[0];
@@ -389,7 +421,11 @@ export function distance2D(aInput: ScientificVector, bInput: ScientificVector): 
 /**
  * Euclidean distance between two 3D points.
  */
-export function distance3D(aInput: ScientificVector, bInput: ScientificVector): f64 {
+export const distance3D = /* @__PURE__ */ mathTyped('distance3D', {
+  'any, any': distance3DValue,
+}) as typeof distance3DValue;
+
+function distance3DValue(aInput: ScientificVector, bInput: ScientificVector): f64 {
   const a = vectorCoordinates('distance3D', aInput);
   const b = vectorCoordinates('distance3D', bInput);
   const dx = b[0] - a[0];
@@ -404,7 +440,11 @@ export function distance3D(aInput: ScientificVector, bInput: ScientificVector): 
 /**
  * Euclidean distance between two N-dimensional points.
  */
-export function distanceND(aInput: ScientificVector, bInput: ScientificVector): f64 {
+export const distanceND = /* @__PURE__ */ mathTyped('distanceND', {
+  'any, any': distanceNDValue,
+}) as typeof distanceNDValue;
+
+function distanceNDValue(aInput: ScientificVector, bInput: ScientificVector): f64 {
   const a = vectorCoordinates('distanceND', aInput);
   const b = vectorCoordinates('distanceND', bInput);
   let sum: f64 = 0;
@@ -436,7 +476,11 @@ function coincide(a: number[], b: number[], n: i32): boolean {
  * @param lineEndInput - End of the line segment [x, y]
  * @returns Distance from point to the line segment
  */
-export function distancePointToLine2D(
+export const distancePointToLine2D = /* @__PURE__ */ mathTyped('distancePointToLine2D', {
+  'any, any, any': distancePointToLine2DValue,
+}) as typeof distancePointToLine2DValue;
+
+function distancePointToLine2DValue(
   pointInput: ScientificVector,
   lineStartInput: ScientificVector,
   lineEndInput: ScientificVector
@@ -465,6 +509,33 @@ export function distancePointToLine2D(
 // Intersection Functions
 // =============================================================================
 
+type Coordinates4<T> = [T, T, T, T];
+
+/** Run a planar intersection on coordinates and preserve a matrix result's storage and orientation. */
+function intersectionTransform(
+  name: string,
+  intersect: (...coordinates: Coordinates4<number[]>) => number[] | null
+) {
+  function apply(...inputs: Coordinates4<number[]>): number[] | null;
+  function apply(...inputs: Coordinates4<ScientificVector>): number[] | OutputMatrix | null;
+  function apply(
+    a: ScientificVector,
+    b: ScientificVector,
+    c: ScientificVector,
+    d: ScientificVector
+  ) {
+    const crossing = intersect(
+      vectorCoordinates(name, a),
+      vectorCoordinates(name, b),
+      vectorCoordinates(name, c),
+      vectorCoordinates(name, d)
+    );
+    const reference = [a, b, c, d].find(matrixVector);
+    return crossing && reference ? vectorResult(reference, crossing) : crossing;
+  }
+  return mathTyped(name, { 'any, any, any, any': apply }) as typeof apply;
+}
+
 /**
  * Find the intersection point of two infinite 2D lines.
  * Each line is defined by a point and a direction vector.
@@ -475,19 +546,17 @@ export function distancePointToLine2D(
  * @param d2 - Direction of line 2
  * @returns Intersection point [x, y] or null if parallel
  */
-export function intersectLines2D(
-  p1: number[],
-  d1: number[],
-  p2: number[],
-  d2: number[]
-): number[] | null {
-  const denom: f64 = d1[0] * d2[1] - d1[1] * d2[0];
-  if (Math.abs(denom) < 1e-12) return null; // parallel or coincident
+export const intersectLines2D = /* @__PURE__ */ intersectionTransform(
+  'intersectLines2D',
+  function (p1: number[], d1: number[], p2: number[], d2: number[]): number[] | null {
+    const denom: f64 = d1[0] * d2[1] - d1[1] * d2[0];
+    if (Math.abs(denom) < 1e-12) return null; // parallel or coincident
 
-  const t: f64 = ((p2[0] - p1[0]) * d2[1] - (p2[1] - p1[1]) * d2[0]) / denom;
+    const t: f64 = ((p2[0] - p1[0]) * d2[1] - (p2[1] - p1[1]) * d2[0]) / denom;
 
-  return [p1[0] + t * d1[0], p1[1] + t * d1[1]];
-}
+    return [p1[0] + t * d1[0], p1[1] + t * d1[1]];
+  }
+);
 
 /**
  * Find the intersection point of two 2D line segments.
@@ -498,29 +567,27 @@ export function intersectLines2D(
  * @param b2 - End of segment B
  * @returns Intersection point [x, y] or null if segments do not intersect
  */
-export function intersectSegments2D(
-  a1: number[],
-  a2: number[],
-  b1: number[],
-  b2: number[]
-): number[] | null {
-  const dAx: f64 = a2[0] - a1[0];
-  const dAy: f64 = a2[1] - a1[1];
-  const dBx: f64 = b2[0] - b1[0];
-  const dBy: f64 = b2[1] - b1[1];
+export const intersectSegments2D = /* @__PURE__ */ intersectionTransform(
+  'intersectSegments2D',
+  function (a1: number[], a2: number[], b1: number[], b2: number[]): number[] | null {
+    const dAx: f64 = a2[0] - a1[0];
+    const dAy: f64 = a2[1] - a1[1];
+    const dBx: f64 = b2[0] - b1[0];
+    const dBy: f64 = b2[1] - b1[1];
 
-  const denom: f64 = dAx * dBy - dAy * dBx;
-  if (Math.abs(denom) < 1e-12) return null; // parallel
+    const denom: f64 = dAx * dBy - dAy * dBx;
+    if (Math.abs(denom) < 1e-12) return null; // parallel
 
-  const t: f64 = ((b1[0] - a1[0]) * dBy - (b1[1] - a1[1]) * dBx) / denom;
-  const u: f64 = ((b1[0] - a1[0]) * dAy - (b1[1] - a1[1]) * dAx) / denom;
+    const t: f64 = ((b1[0] - a1[0]) * dBy - (b1[1] - a1[1]) * dBx) / denom;
+    const u: f64 = ((b1[0] - a1[0]) * dAy - (b1[1] - a1[1]) * dAx) / denom;
 
-  if (t >= 0 && t <= 1 && u >= 0 && u <= 1) {
-    return [a1[0] + t * dAx, a1[1] + t * dAy];
+    if (t >= 0 && t <= 1 && u >= 0 && u <= 1) {
+      return [a1[0] + t * dAx, a1[1] + t * dAy];
+    }
+
+    return null; // no intersection within segments
   }
-
-  return null; // no intersection within segments
-}
+);
 
 // =============================================================================
 // Extended Geometry Functions
@@ -693,7 +760,11 @@ export function polygonPerimeter(verticesInput: NativeMatrixInput<number[][]>): 
  * @param bInput - Second point
  * @returns L1 distance
  */
-export function manhattanDistance(aInput: ScientificVector, bInput: ScientificVector): f64 {
+export const manhattanDistance = /* @__PURE__ */ mathTyped('manhattanDistance', {
+  'any, any': manhattanDistanceValue,
+}) as typeof manhattanDistanceValue;
+
+function manhattanDistanceValue(aInput: ScientificVector, bInput: ScientificVector): f64 {
   const a = vectorCoordinates('manhattanDistance', aInput);
   const b = vectorCoordinates('manhattanDistance', bInput);
   let sum: f64 = 0;
@@ -709,7 +780,11 @@ export function manhattanDistance(aInput: ScientificVector, bInput: ScientificVe
  * @param bInput - Second point
  * @returns L-infinity distance
  */
-export function chebyshevDistance(aInput: ScientificVector, bInput: ScientificVector): f64 {
+export const chebyshevDistance = /* @__PURE__ */ mathTyped('chebyshevDistance', {
+  'any, any': chebyshevDistanceValue,
+}) as typeof chebyshevDistanceValue;
+
+function chebyshevDistanceValue(aInput: ScientificVector, bInput: ScientificVector): f64 {
   const a = vectorCoordinates('chebyshevDistance', aInput);
   const b = vectorCoordinates('chebyshevDistance', bInput);
   let maxD: f64 = 0;
@@ -726,7 +801,11 @@ export function chebyshevDistance(aInput: ScientificVector, bInput: ScientificVe
  * @param p - Distance order (p >= 1)
  * @returns Lp distance
  */
-export function minkowskiDistance(aInput: ScientificVector, bInput: ScientificVector, p: f64): f64 {
+export const minkowskiDistance = /* @__PURE__ */ mathTyped('minkowskiDistance', {
+  'any, any, number': minkowskiDistanceValue,
+}) as typeof minkowskiDistanceValue;
+
+function minkowskiDistanceValue(aInput: ScientificVector, bInput: ScientificVector, p: f64): f64 {
   const a = vectorCoordinates('minkowskiDistance', aInput);
   const b = vectorCoordinates('minkowskiDistance', bInput);
   if (p < 1) throw new Error('minkowskiDistance: p must be >= 1');
@@ -996,16 +1075,20 @@ function distanceNDSq(a: number[], b: number[]): f64 {
  * @param query - Query point
  * @returns `{ point, index, distance }` of the nearest neighbor, or null
  */
-export function nearestNeighbor(
+export const nearestNeighbor = /* @__PURE__ */ mathTyped('nearestNeighbor', {
+  'any, any': nearestNeighborValue,
+}) as typeof nearestNeighborValue;
+
+function nearestNeighborValue(
   pointsInput: NativeMatrixInput<number[][]>,
-  query: number[]
+  query: ScientificVector
 ): { point: number[]; index: i32; distance: f64 } | null {
   const points: number[][] = nativeMatrixRows(pointsInput);
   const n = points.length;
   if (n === 0) return null;
 
   const root = kdTree(points);
-  return kdTreeNearest(root, query);
+  return kdTreeNearest(root, vectorCoordinates('nearestNeighbor', query));
 }
 
 // =============================================================================

@@ -5,6 +5,19 @@
  * `[1, 0, -4]` is `1 - 4x^2` (roots +-1/2); `[-4, 0, 1]` is `x^2 - 4` (roots +-2).
  */
 import { polyval } from '../typed/algebra.js';
+import { numberVector, type VectorMatrix } from '../typed/number-matrix.js';
+import {
+  matrixResult,
+  matrixVector,
+  vectorResult,
+  type OutputMatrix,
+} from '../typed/vector-transform.js';
+
+type Coefficients = readonly number[] | VectorMatrix;
+
+function coefficientVector(input: Coefficients): readonly number[] {
+  return matrixVector(input) ? numberVector('polynomial coefficients', input) : input;
+}
 
 /** Drop trailing (highest-degree) zero coefficients. */
 function trim(p: readonly number[]): number[] {
@@ -13,7 +26,8 @@ function trim(p: readonly number[]): number[] {
   return out;
 }
 
-function assertNonZero(coeffs: readonly number[]): number[] {
+function assertNonZero(input: Coefficients): number[] {
+  const coeffs = coefficientVector(input);
   if (!Array.isArray(coeffs) || coeffs.length === 0) {
     throw new TypeError('expected a non-empty array of polynomial coefficients');
   }
@@ -51,9 +65,10 @@ function remainder(a: readonly number[], b: readonly number[]): number[] {
 
 /**
  * Sturm sequence of p: p0 = p, p1 = p', p_{i+1} = -rem(p_{i-1}, p_i). Its sign
- * changes at x count the distinct real roots of p below x.
+ * changes at x count the distinct real roots of p below x. The polynomials in the returned
+ * list have decreasing degree, including when the coefficients are supplied as a matrix.
  */
-export function sturmSequence(coeffs: readonly number[]): number[][] {
+export function sturmSequence(coeffs: Coefficients): number[][] {
   const p0 = assertNonZero(coeffs);
   const seq: number[][] = [p0];
   if (p0.length === 1) return seq;
@@ -82,7 +97,7 @@ function signChanges(values: readonly number[]): number {
  * Number of distinct real roots in the half-open interval (a, b], by Sturm's
  * theorem. Exact when neither endpoint is a root of the sequence.
  */
-export function sturmRootCount(coeffs: readonly number[], a: number, b: number): number {
+export function sturmRootCount(coeffs: Coefficients, a: number, b: number): number {
   if (!(a <= b)) throw new RangeError('sturmRootCount requires a <= b');
   const seq = sturmSequence(coeffs);
   const va = signChanges(seq.map((p) => polyval(p, a)));
@@ -91,20 +106,35 @@ export function sturmRootCount(coeffs: readonly number[], a: number, b: number):
 }
 
 /** Number of sign changes in the coefficient list: an upper bound on the positive real roots. */
-export function descartesSignChanges(coeffs: readonly number[]): number {
-  return signChanges(coeffs);
+export function descartesSignChanges(coeffs: Coefficients): number {
+  return signChanges(coefficientVector(coeffs));
 }
 
 /**
  * Disjoint intervals (a, b] each containing exactly one real root of the
  * polynomial, found by bisection on Sturm counts inside the Cauchy bound.
- * `bound` overrides the Cauchy bound; `minWidth` stops bisection early.
+ * `bound` overrides the Cauchy bound; `minWidth` stops bisection early. Matrix coefficients
+ * produce a two-column interval matrix in the same storage, with one row per interval.
  */
 export function isolateRealRoots(
   coeffs: readonly number[],
-  opts?: { bound?: number; minWidth?: number }
-): Array<[number, number]> {
-  const p = assertNonZero(coeffs);
+  opts?: IsolationOptions
+): Array<[number, number]>;
+export function isolateRealRoots(coeffs: VectorMatrix, opts?: IsolationOptions): OutputMatrix;
+export function isolateRealRoots(
+  coeffs: Coefficients,
+  opts?: IsolationOptions
+): Array<[number, number]> | OutputMatrix {
+  const intervals = isolateIntervals(assertNonZero(coeffs), opts);
+  return matrixVector(coeffs) ? matrixResult(coeffs, intervals, [intervals.length, 2]) : intervals;
+}
+
+interface IsolationOptions {
+  bound?: number;
+  minWidth?: number;
+}
+
+function isolateIntervals(p: number[], opts?: IsolationOptions): Array<[number, number]> {
   if (p.length === 1) return [];
   const lead = Math.abs(p[p.length - 1]);
   let cauchy = 0;
@@ -160,7 +190,8 @@ function newtonPolish(
 }
 
 /**
- * Real roots of the polynomial, sorted ascending, each distinct root once.
+ * Real roots of the polynomial, sorted ascending, each distinct root once. A matrix
+ * coefficient vector returns roots in the same orientation and storage.
  *
  * `coeffs` are ascending: `coeffs[i]` multiplies x^i, so `[1, -3, 2]` is `2x^2 - 3x + 1`
  * (roots 1/2 and 1). The zero polynomial throws a `RangeError`.
@@ -174,13 +205,15 @@ function newtonPolish(
  * A multiple root is flat, so it keeps the accuracy of the bisection (about sqrt of the machine
  * epsilon).
  */
-export function realRoots(coeffs: readonly number[], tol = 1e-10): number[] {
+export function realRoots(coeffs: readonly number[], tol?: number): number[];
+export function realRoots(coeffs: VectorMatrix, tol?: number): OutputMatrix;
+export function realRoots(coeffs: Coefficients, tol = 1e-10): number[] | OutputMatrix {
   const p = assertNonZero(coeffs);
   const dp = derivative(p);
   const seq = sturmSequence(p);
   const count = (a: number, b: number): number =>
     signChanges(seq.map((q) => polyval(q, a))) - signChanges(seq.map((q) => polyval(q, b)));
-  return isolateRealRoots(p).map(([a0, b0]) => {
+  const roots = isolateIntervals(p).map(([a0, b0]) => {
     let lo = a0;
     let hi = b0;
     // Relative-or-absolute tolerance plus an iteration cap: at |x| ~ 1e6 the
@@ -193,4 +226,5 @@ export function realRoots(coeffs: readonly number[], tol = 1e-10): number[] {
     }
     return newtonPolish(p, dp, (lo + hi) / 2, lo, hi);
   });
+  return matrixVector(coeffs) ? vectorResult(coeffs, roots) : roots;
 }

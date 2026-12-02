@@ -5,6 +5,14 @@
  * `firwinBandpass`, `firls`, and `remez` (the last is now the exact
  * Parks-McClellan / Remez exchange — see `./remez-exchange.ts`).
  */
+import { mathTyped } from '@danielsimonjr/mathts-core';
+import {
+  unaryVectorTransform,
+  matrixVector,
+  vectorResult,
+  type OutputMatrix,
+} from '../typed/vector-transform.js';
+import { vectorMatrixEntries, type VectorMatrix } from '../typed/number-matrix.js';
 import { NumericError } from '@danielsimonjr/mathts-core/internal';
 import { sinc } from '../signal-filter-extra.js';
 import { convDirect } from './conv.js';
@@ -121,7 +129,14 @@ function evalPoly(c: readonly number[], t: number): number {
  * point's actual offset from that window's center (scipy's boundary handling).
  * Exact on polynomials of degree <= `polyorder`.
  */
-export function savgol(x: Vec, windowLength: number, polyorder: number): number[] {
+export const savgol = /* @__PURE__ */ unaryVectorTransform(
+  'savgol',
+  savgolValue,
+  'number',
+  'number'
+);
+
+function savgolValue(x: Vec, windowLength: number, polyorder: number): number[] {
   const xx = numberVector('savgol', x);
   const n = xx.length;
   if (!Number.isInteger(windowLength) || windowLength < 1 || windowLength % 2 === 0)
@@ -159,9 +174,22 @@ export function savgol(x: Vec, windowLength: number, polyorder: number): number[
  * with `quotient` of length `signal.length - divisor.length + 1` and
  * `remainder` the same length as `signal` (zero when `divisor` exactly divides).
  */
-export function deconvolve(signal: Vec, divisor: Vec): DeconvolveResult {
-  const s = numberVector('deconvolve', signal);
-  const d = numberVector('deconvolve', divisor);
+export const deconvolve = /* @__PURE__ */ mathTyped('deconvolve', {
+  'any, any': deconvolveValue,
+}) as typeof deconvolveValue;
+
+function deconvolveValue(
+  signal: Vec | VectorMatrix,
+  divisor: Vec | VectorMatrix
+): DeconvolveResult {
+  const s = numberVector(
+    'deconvolve',
+    matrixVector(signal) ? vectorMatrixEntries('deconvolve', signal) : signal
+  );
+  const d = numberVector(
+    'deconvolve',
+    matrixVector(divisor) ? vectorMatrixEntries('deconvolve', divisor) : divisor
+  );
   const N = s.length;
   const D = d.length;
   if (D === 0) throw new Error('deconvolve: divisor must be non-empty');
@@ -187,7 +215,18 @@ export function deconvolve(signal: Vec, divisor: Vec): DeconvolveResult {
  * `'same'` convention), noise power `= mean(v)`; output
  * `m + max(0, v−noise)/max(v, noise)·(x−m)` (0 where both `v` and `noise` are 0).
  */
-export function wiener(x: Vec, mysize = 3): number[] {
+export const wiener = /* @__PURE__ */ mathTyped('wiener', {
+  any: wienerValue,
+  'any, number': wienerValue,
+}) as { (x: Vec, mysize?: number): number[]; (x: VectorMatrix, mysize?: number): OutputMatrix };
+
+function wienerValue(x: Vec | VectorMatrix, mysize = 3): number[] | OutputMatrix {
+  const samples = matrixVector(x) ? (vectorMatrixEntries('wiener', x) as number[]) : x;
+  const result = wienerArray(samples, mysize);
+  return matrixVector(x) ? vectorResult(x, result) : result;
+}
+
+function wienerArray(x: Vec, mysize: number): number[] {
   const xx = numberVector('wiener', x);
   const n = xx.length;
   if (!Number.isInteger(mysize) || mysize < 1)
@@ -330,7 +369,28 @@ function solveWeightedBasis(
  * linear-phase filter against a dense trapezoid-quadrature sampling of the
  * specified bands, then maps the fitted basis coefficients back to taps.
  */
-export function firls(
+export const firls = /* @__PURE__ */ mathTyped('firls', {
+  'number, any, any': firlsValue,
+}) as typeof firlsArray &
+  ((n: number, bands: VectorMatrix, desired: readonly number[] | VectorMatrix) => OutputMatrix) &
+  ((n: number, bands: readonly number[], desired: VectorMatrix) => OutputMatrix) &
+  typeof firlsValue;
+
+function firlsValue(
+  n: number,
+  bands: readonly number[] | VectorMatrix,
+  desired: readonly number[] | VectorMatrix
+) {
+  const edges = matrixVector(bands) ? (vectorMatrixEntries('firls', bands) as number[]) : bands;
+  const response = matrixVector(desired)
+    ? (vectorMatrixEntries('firls', desired) as number[])
+    : desired;
+  const taps = firlsArray(n, edges, response);
+  if (matrixVector(bands)) return vectorResult(bands, taps);
+  return matrixVector(desired) ? vectorResult(desired, taps) : taps;
+}
+
+function firlsArray(
   numtaps: number,
   bands: readonly number[],
   desired: readonly number[]
@@ -359,12 +419,61 @@ export function firls(
  * `'differentiator'`, or `'hilbert'` (antisymmetric). Coefficients match
  * `scipy.signal.remez` to machine precision.
  */
-export function remez(
+export const remez = /* @__PURE__ */ mathTyped('remez', {
+  'number, any, any': remezValue,
+  'number, any, any, any': remezValue,
+  'number, any, any, any, string': remezValue,
+}) as {
+  (
+    numtaps: number,
+    bands: readonly number[],
+    desired: readonly number[],
+    weight?: readonly number[],
+    type?: RemezType
+  ): number[];
+  (
+    numtaps: number,
+    bands: VectorMatrix,
+    desired: FilterVector,
+    weight?: FilterVector,
+    type?: RemezType
+  ): OutputMatrix;
+  (
+    numtaps: number,
+    bands: FilterVector,
+    desired: VectorMatrix,
+    weight?: FilterVector,
+    type?: RemezType
+  ): OutputMatrix;
+  (
+    numtaps: number,
+    bands: FilterVector,
+    desired: FilterVector,
+    weight: VectorMatrix,
+    type?: RemezType
+  ): OutputMatrix;
+};
+
+type FilterVector = readonly number[] | VectorMatrix;
+
+function remezValue(
   numtaps: number,
-  bands: readonly number[],
-  desired: readonly number[],
-  weight?: readonly number[],
+  bands: FilterVector,
+  desired: FilterVector,
+  weight?: FilterVector,
   type: RemezType = 'bandpass'
-): number[] {
-  return remezExchange(numtaps, bands, desired, weight, type);
+): number[] | OutputMatrix {
+  const entries = (v: FilterVector) =>
+    matrixVector(v) ? numberVector('remez', vectorMatrixEntries('remez', v)) : v;
+  const taps = remezExchange(
+    numtaps,
+    entries(bands),
+    entries(desired),
+    weight === undefined ? undefined : entries(weight),
+    type
+  );
+  for (const input of [bands, desired, weight]) {
+    if (matrixVector(input)) return vectorResult(input, taps);
+  }
+  return taps;
 }

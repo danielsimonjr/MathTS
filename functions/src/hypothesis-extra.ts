@@ -1,3 +1,4 @@
+import { nativeMatrixRows, type NativeMatrixInput } from './matrix/native-matrix-rows.js';
 /**
  * Additional hypothesis tests (Wave B / bridge C9).
  *
@@ -6,13 +7,18 @@
  * re-deriving statistics or tail probabilities. Results follow the existing
  * `{ statistic, pValue, … }` shape used in `typed/hypothesis.ts`.
  */
-import { divideByScale, scaleForVariance } from '@danielsimonjr/mathts-core';
+import { mathTyped, divideByScale, scaleForVariance } from '@danielsimonjr/mathts-core';
 import { variance as _variance, mean as _mean } from './typed/arithmetic.js';
 import { skewness, kurtosis, rankdata } from './descriptive-stats.js';
 import { chiSquaredSF, fCDF, fSF } from './distribution-functions.js';
 import { normalCDF as _normalCDF, normalPDF as _normalPDF } from './typed/distributions.js';
 import { lgamma as _lgamma } from './typed/special.js';
-import { assertNumberScalar, hasNaN, numberVector } from './typed/number-matrix.js';
+import {
+  assertNumberScalar,
+  hasNaN,
+  numberVector,
+  type VectorMatrix,
+} from './typed/number-matrix.js';
 import { assertLoopOrder } from './utils/limits.js';
 
 type Vec = readonly number[] | Float64Array;
@@ -60,7 +66,7 @@ export interface FTestResult {
  * Two-sample F-test for equality of variances. `F = s²₁ / s²₂` on sample
  * variances; two-sided p-value `2·min(F_cdf, 1−F_cdf)`.
  */
-export function fTest(x: Vec, y: Vec): FTestResult {
+export function fTest(x: Vec | VectorMatrix, y: Vec | VectorMatrix): FTestResult {
   const a = numberVector('fTest', x);
   const b = numberVector('fTest', y);
   if (a.length < 2 || b.length < 2)
@@ -100,7 +106,7 @@ export interface JarqueBeraResult {
  * Jarque–Bera test of normality from sample skewness `S` and excess kurtosis `K`:
  * `JB = n/6·(S² + K²/4)`, asymptotically χ²(2). Bridges descriptive stats ↔ tests.
  */
-export function jarqueBera(x: Vec): JarqueBeraResult {
+export function jarqueBera(x: Vec | VectorMatrix): JarqueBeraResult {
   const a = numberVector('jarqueBera', x);
   const n = a.length;
   if (n < 2) throw new Error('jarqueBera: need at least 2 observations');
@@ -125,7 +131,7 @@ export interface KruskalResult {
  * Kruskal–Wallis H-test (nonparametric one-way ANOVA on ranks). Pools all groups,
  * ranks via {@link rankdata}, and corrects for ties; H is asymptotically χ²(k−1).
  */
-export function kruskalWallis(...groups: Vec[]): KruskalResult {
+export function kruskalWallis(...groups: (Vec | VectorMatrix)[]): KruskalResult {
   const arrs = groups.map((g) => numberVector('kruskalWallis', g)).filter((g) => g.length > 0);
   if (arrs.length < 2) throw new Error('kruskalWallis: need at least 2 non-empty groups');
   const pooled = arrs.flat();
@@ -211,7 +217,7 @@ function signedRankPermutationP(ranks: readonly number[], observed: number): num
  *
  * The normal approximation has no continuity correction. Statistic is `min(W⁺, W⁻)`.
  */
-export function wilcoxon(x: Vec, y?: Vec): WilcoxonResult {
+export function wilcoxon(x: Vec | VectorMatrix, y?: Vec | VectorMatrix): WilcoxonResult {
   const a = numberVector('wilcoxon', x);
   const yy = y !== undefined ? numberVector('wilcoxon', y) : undefined;
   if (yy !== undefined && yy.length !== a.length)
@@ -358,8 +364,11 @@ function fisherWalk(
  *   about 1e14 in each cell).
  */
 export function fisherExact(
-  table: readonly [readonly number[], readonly number[]]
+  tableInput: NativeMatrixInput<readonly (readonly number[])[]>
 ): FisherExactResult {
+  const table = nativeMatrixRows(tableInput);
+  if (table.length !== 2 || table.some((row) => row.length !== 2))
+    throw new RangeError('fisherExact: table must be 2x2');
   const [[a, b], [c, d]] = table;
   // SciPy raises for a negative entry. A NaN or an infinite entry made the old loop run forever.
   for (const v of [a, b, c, d]) {
@@ -456,6 +465,12 @@ export function studentizedRangeCDF(q: number, k: number, df: number): number {
   if (k === Infinity) return q === Infinity ? 1 : 0;
   if (!Number.isFinite(df)) return rangeProb(q, k);
   if (!(df > 0)) throw new Error('studentizedRangeCDF: df must be > 0');
+  // For two groups the standardized difference is sqrt(2) times |Student-t|,
+  // so its squared value divided by two has the F distribution with (1, df).
+  if (k === 2) {
+    const f = (q / 2) * q;
+    return f <= df ? fCDF(f, 1, df) : 1 - fSF(f, 1, df);
+  }
   const nu = df;
   const logc = (nu / 2) * Math.log(nu) - (nu / 2 - 1) * Math.log(2) - lgamma(nu / 2);
   const fU = (u: number): number => Math.exp(logc + (nu - 1) * Math.log(u) - (nu * u * u) / 2);
@@ -526,7 +541,14 @@ export interface TukeyComparison {
  * Pooled within-group variance, Tukey–Kramer standard errors for unbalanced groups;
  * p-values from the studentized range distribution. Mirrors `scipy.stats.tukey_hsd`.
  */
-export function tukeyHSD(groups: Vec[], alpha = 0.05): TukeyComparison[] {
+export const tukeyHSD = /* @__PURE__ */ mathTyped('tukeyHSD', {
+  any: tukeyHSDValue,
+  'any, number | undefined': tukeyHSDValue,
+}) as typeof tukeyHSDValue;
+
+function tukeyHSDValue(input: NativeMatrixInput<Vec[]>, alpha = 0.05): TukeyComparison[] {
+  const groups = nativeMatrixRows(input);
+
   const gs = groups.map((g) => numberVector('tukeyHSD', g));
   const k = gs.length;
   if (k < 2) throw new Error('tukeyHSD: need at least 2 groups');

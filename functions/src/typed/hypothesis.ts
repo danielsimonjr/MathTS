@@ -32,6 +32,7 @@
 import { NumericError } from '@danielsimonjr/mathts-core/internal';
 import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 import {
+  mathTyped,
   mulberry32 as _makeMulberry32,
   divideByScale,
   scaleForVariance,
@@ -50,7 +51,16 @@ import { kernelSource } from './parallel-map.js';
 import { studentTQuantile, normalQuantile } from '../distribution-functions.js';
 import { multipleTest } from '../stats/inference-extra.js';
 import { assertAllocSize, assertLoopOrder, MAX_LOOP_ORDER } from '../utils/limits.js';
-import { assertNumberScalar, hasNaN, numberVector } from './number-matrix.js';
+import {
+  assertNumberScalar,
+  collectionSize,
+  hasNaN,
+  numberVector,
+  vectorCoordinates,
+  type ScientificVector,
+  type VectorMatrix,
+} from './number-matrix.js';
+import { matrixVector } from './vector-transform.js';
 import { scaledDeviationSums } from '../utils/deviation-sums.js';
 
 /** Largest `n` that `binomialTest` accepts (`binomialTest(5e10 + 1e5, 1e11)` takes 7.1 s). */
@@ -374,7 +384,7 @@ function _fPValue(f: f64, d1: f64, d2: f64): f64 {
  * SciPy `ttest_1samp(x, popmean)`.
  * Two-sample: Welch's t-test (unequal variances) when the second argument is a sample array.
  *
- * @param sample1 - First sample (plain array or `Float64Array`)
+ * @param sample1 - First sample as an array, typed array or matrix vector
  * @param sample2 - Second sample array (two-sample Welch), or hypothesized mean `popmean` (one-sample)
  * @returns Test result with statistic, pValue, degreesOfFreedom
  *
@@ -383,7 +393,16 @@ function _fPValue(f: f64, d1: f64, d2: f64): f64 {
  * studentTTest([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 5.5) // one-sample vs 5.5
  * studentTTest([1, 2, 3], [4, 5, 6]) // two-sample Welch
  */
-export function studentTTest(sample1: f64[], sample2?: f64[] | number | null): TTestResult {
+export const studentTTest = /* @__PURE__ */ mathTyped('studentTTest', {
+  any: studentTTestValue,
+  'any, any': studentTTestValue,
+}) as typeof studentTTestValue;
+
+function studentTTestValue(
+  first: ScientificVector | Float64Array,
+  sample2?: ScientificVector | Float64Array | number | null
+): TTestResult {
+  const sample1 = numberVector('studentTTest', first);
   if (sample1.length < 2) throw new Error('studentTTest: sample1 must have at least 2 elements');
 
   if (sample2 === undefined || sample2 === null) {
@@ -399,19 +418,19 @@ export function studentTTest(sample1: f64[], sample2?: f64[] | number | null): T
     return _oneSampleTTest(sample1, sample2);
   }
 
-  if (!Array.isArray(sample2) && !ArrayBuffer.isView(sample2)) {
+  if (!Array.isArray(sample2) && !ArrayBuffer.isView(sample2) && !matrixVector(sample2)) {
     throw new TypeError(
-      'studentTTest: second argument must be a sample array (two-sample) or a finite number (popmean)'
+      'studentTTest: second argument must be a sample vector (two-sample) or a finite number (popmean)'
     );
   }
-
-  if (sample2.length < 2) throw new Error('studentTTest: sample2 must have at least 2 elements');
+  const second = numberVector('studentTTest', sample2);
+  if (second.length < 2) throw new Error('studentTTest: sample2 must have at least 2 elements');
 
   // Welch's two-sample t-test
   const n1 = sample1.length;
-  const n2 = sample2.length;
+  const n2 = second.length;
   let a = sample1;
-  let b = sample2 as f64[];
+  let b = second;
   let v1 = _variance(a);
   let v2 = _variance(b);
   // The statistic squares the variances. For a variance outside [2^-400, 2^400] both samples are
@@ -501,21 +520,31 @@ function _oneSampleTTest(sample: f64[], mu: f64): TTestResult {
  * chiSquareTest([10, 20, 30], [20, 20, 20], { bootstrap: 500 }) // bootstrap
  */
 export async function chiSquareTest(
-  observed: f64[] | f64[][],
-  expected?: f64[],
+  observed: NativeMatrixInput<f64[] | f64[][]>,
+  expected?: f64[] | VectorMatrix,
   opts?: NoBootstrap
 ): Promise<ChiSquareResult>;
 export async function chiSquareTest(
-  observed: f64[] | f64[][],
-  expected?: f64[],
+  observed: NativeMatrixInput<f64[] | f64[][]>,
+  expected?: f64[] | VectorMatrix,
   opts?: BootstrapOptions
 ): Promise<ChiSquareResult | ChiSquareBootstrapResult>;
 /** Implementation signature of the overloads above; the documented contract is on the first overload. */
 export async function chiSquareTest(
-  observed: f64[] | f64[][],
-  expected?: f64[],
+  input: NativeMatrixInput<f64[] | f64[][]>,
+  expectedInput?: f64[] | VectorMatrix,
   opts?: BootstrapOptions
 ): Promise<ChiSquareResult | ChiSquareBootstrapResult> {
+  // A single two-dimensional operand is the contingency table. With expected
+  // counts, a matrix row or column is the observed frequency vector.
+  const observed = matrixVector(input)
+    ? expectedInput !== undefined || collectionSize(input).length === 1
+      ? numberVector('chiSquareTest', input)
+      : nativeMatrixRows<f64[][]>(input)
+    : input;
+  const expected = matrixVector(expectedInput)
+    ? numberVector('chiSquareTest', expectedInput)
+    : expectedInput;
   const B = _bootstrapCount('chiSquareTest', opts);
   // 2D contingency table form — stays on main thread
   if (Array.isArray(observed[0])) {
@@ -1174,7 +1203,7 @@ export async function mannWhitneyTest(
  * on the main thread but the W-statistic numerator dot-product
  * `dot(coefficients, sorted_values)` is computed via the pool.
  *
- * @param sample - Array of observations (3 to 5000 elements)
+ * @param sampleInput - Array of observations (3 to 5000 elements)
  * @param opts   - Optional bootstrap settings
  * @returns Shapiro-Wilk test result
  *
@@ -1183,18 +1212,19 @@ export async function mannWhitneyTest(
  * shapiroWilkTest(data, { bootstrap: 100, bootstrapSeed: 42 })
  */
 export async function shapiroWilkTest(
-  sample: f64[],
+  sampleInput: ScientificVector,
   opts?: NoBootstrap
 ): Promise<ShapiroWilkResult>;
 export async function shapiroWilkTest(
-  sample: f64[],
+  sampleInput: ScientificVector,
   opts?: BootstrapOptions
 ): Promise<ShapiroWilkResult | SWBootstrapResult>;
 /** Implementation signature of the overloads above; the documented contract is on the first overload. */
 export async function shapiroWilkTest(
-  sample: f64[],
+  sampleInput: ScientificVector,
   opts?: BootstrapOptions
 ): Promise<ShapiroWilkResult | SWBootstrapResult> {
+  const sample = vectorCoordinates('shapiroWilkTest', sampleInput);
   const B = _bootstrapCount('shapiroWilkTest', opts);
   const n = sample.length;
   if (n < 3) throw new Error('shapiroWilkTest: need at least 3 observations');
@@ -1614,15 +1644,20 @@ export interface KS2Options {
  * kolmogorovSmirnov2Test([0.1, 0.4, 0.6], [0.3, 0.5, 0.9]) // { statistic, pValue } (auto)
  * kolmogorovSmirnov2Test(a, b, { method: 'asymp' }) // kstwobign only
  */
-export function kolmogorovSmirnov2Test(
-  sample1: f64[],
-  sample2: f64[],
+export const kolmogorovSmirnov2Test = /* @__PURE__ */ mathTyped('kolmogorovSmirnov2Test', {
+  'any, any': ksTwoSamples,
+  'any, any, any': ksTwoSamples,
+}) as typeof ksTwoSamples;
+
+function ksTwoSamples(
+  first: ScientificVector,
+  second: ScientificVector,
   opts?: KS2Options
 ): KSTestResult {
   // The merge walk needs two flat lists of numbers: an element that is not a number (a nested
   // row of `[[4, 1], [1, 3]]`) compares false with everything, and the walk never advanced.
-  sample1 = numberVector('kolmogorovSmirnov2Test', sample1);
-  sample2 = numberVector('kolmogorovSmirnov2Test', sample2);
+  const sample1 = numberVector('kolmogorovSmirnov2Test', first);
+  const sample2 = numberVector('kolmogorovSmirnov2Test', second);
   const n1 = sample1.length;
   const n2 = sample2.length;
   if (n1 < 1 || n2 < 1) {
@@ -1801,7 +1836,13 @@ export function bartlettTest(groupsInput: NativeMatrixInput<f64[][]>): VarianceT
  *
  * @example studentTTestPaired([1.2,2.3,3.1], [1.0,2.0,3.5]) // { statistic, pValue, degreesOfFreedom }
  */
-export function studentTTestPaired(sample1: f64[], sample2: f64[]): TTestResult {
+export const studentTTestPaired = /* @__PURE__ */ mathTyped('studentTTestPaired', {
+  'any, any': pairedTTestValue,
+}) as typeof pairedTTestValue;
+
+function pairedTTestValue(first: ScientificVector, second: ScientificVector): TTestResult {
+  const sample1 = matrixVector(first) ? numberVector('studentTTestPaired', first) : first;
+  const sample2 = matrixVector(second) ? numberVector('studentTTestPaired', second) : second;
   const n = sample1.length;
   if (n < 2 || sample2.length !== n) {
     throw new Error('studentTTestPaired: samples must be the same length ≥ 2');
@@ -1838,11 +1879,18 @@ export interface ProportionZResult {
  * @example proportionZTest(40, 100, 0.5)        // one-sample: z=-2, p≈0.0455
  * @example proportionZTest([40, 30], [100, 100]) // two-sample: z≈1.482, p≈0.138
  */
-export function proportionZTest(
-  count: number | [number, number],
-  nobs: number | [number, number],
+export const proportionZTest = /* @__PURE__ */ mathTyped('proportionZTest', {
+  'any, any': proportionZTestValue,
+  'any, any, any': proportionZTestValue,
+}) as typeof proportionZTestValue;
+
+function proportionZTestValue(
+  countInput: number | [number, number] | VectorMatrix,
+  nobsInput: number | [number, number] | VectorMatrix,
   value?: number
 ): ProportionZResult {
+  const count = matrixVector(countInput) ? numberVector('proportionZTest', countInput) : countInput;
+  const nobs = matrixVector(nobsInput) ? numberVector('proportionZTest', nobsInput) : nobsInput;
   let z: f64;
   if (Array.isArray(count) && Array.isArray(nobs)) {
     const [c1, c2] = count;
@@ -1939,7 +1987,8 @@ export interface NormalityTestResult {
  * scipy.stats.anderson, standardized with the ddof=1 sample std) and a p-value
  * from the D'Agostino-Stephens approximation on the small-sample-corrected A^2*.
  */
-export function andersonDarlingTest(data: f64[]): NormalityTestResult {
+function andersonDarlingTestImpl(dataInput: ScientificVector): NormalityTestResult {
+  const data = vectorCoordinates('andersonDarlingTest', dataInput);
   const n = data.length;
   if (n < 8) throw new Error('andersonDarlingTest: need at least 8 observations');
   const sorted = data.slice().sort((p, q) => p - q);
@@ -1965,11 +2014,20 @@ export function andersonDarlingTest(data: f64[]): NormalityTestResult {
   return { statistic: a2, pValue: Math.max(0, Math.min(1, p)) };
 }
 
+export const andersonDarlingTest = /* @__PURE__ */ mathTyped('andersonDarlingTest', {
+  any: andersonDarlingTestImpl,
+}) as typeof andersonDarlingTestImpl;
+
 /**
  * D'Agostino-Pearson omnibus normality test (scipy.stats.normaltest):
  * K2 = Z1^2 + Z2^2 (skew + kurtosis Z-tests), chi-square with 2 df, p = e^(-K2/2).
  */
-export function dagostinoTest(data: f64[]): NormalityTestResult {
+export const dagostinoTest = /* @__PURE__ */ mathTyped('dagostinoTest', {
+  any: dagostinoTestValue,
+}) as typeof dagostinoTestValue;
+
+function dagostinoTestValue(sample: ScientificVector): NormalityTestResult {
+  const data = numberVector('dagostinoTest', sample);
   const n = data.length;
   if (n < 8) throw new Error('dagostinoTest: need at least 8 observations');
   const { skew, kurtPearson } = _skewKurt(data);
@@ -2132,7 +2190,14 @@ export interface ConfidenceInterval {
  * Confidence interval for the population mean via the Student-t distribution
  * (`scipy.stats.t.interval`). `confidence` defaults to 0.95.
  */
-export function meanCI(data: f64[], confidence = 0.95): ConfidenceInterval {
+export const meanCI = /* @__PURE__ */ mathTyped('meanCI', {
+  any: meanCIValue,
+  'any, number': meanCIValue,
+  'any, undefined': meanCIValue,
+}) as typeof meanCIValue;
+
+function meanCIValue(sample: ScientificVector, confidence = 0.95): ConfidenceInterval {
+  const data = numberVector('meanCI', sample);
   const n = data.length;
   if (n < 2) throw new Error('meanCI: need at least 2 observations');
   const m = _mean(data);
@@ -2167,11 +2232,17 @@ export interface BootstrapCIOptions {
  * single sample (`scipy.stats.bootstrap`, percentile method). Resampling is
  * deterministic when `seed` is given. Returns the CI plus the observed estimate.
  */
-export function bootstrapCI(
-  data: f64[],
+export const bootstrapCI = /* @__PURE__ */ mathTyped('bootstrapCI', {
+  'any, function': bootstrapCIValue,
+  'any, function, any': bootstrapCIValue,
+}) as typeof bootstrapCIValue;
+
+function bootstrapCIValue(
+  sample: ScientificVector,
   statistic: (sample: f64[]) => f64,
   opts: BootstrapCIOptions = {}
 ): ConfidenceInterval {
+  const data = vectorCoordinates('bootstrapCI', sample);
   const n = data.length;
   if (n < 2) throw new Error('bootstrapCI: need at least 2 observations');
   const confidence = opts.confidence ?? 0.95;
@@ -2201,12 +2272,19 @@ export interface PermutationOptions {
  * is the fraction of permuted statistics at least as extreme (in absolute value)
  * as the observed one (`scipy.stats.permutation_test`). Deterministic with `seed`.
  */
-export function permutationTest(
-  a: f64[],
-  b: f64[],
+export const permutationTest = /* @__PURE__ */ mathTyped('permutationTest', {
+  'any, any, function': permutationTestValue,
+  'any, any, function, any': permutationTestValue,
+}) as typeof permutationTestValue;
+
+function permutationTestValue(
+  sampleA: ScientificVector,
+  sampleB: ScientificVector,
   statistic: (x: f64[], y: f64[]) => f64,
   opts: PermutationOptions = {}
 ): { statistic: f64; pValue: f64 } {
+  const a = vectorCoordinates('permutationTest', sampleA);
+  const b = vectorCoordinates('permutationTest', sampleB);
   const na = a.length;
   const nb = b.length;
   const B = opts.resamples ?? 2000;
@@ -2269,11 +2347,13 @@ function _quadForm(d: number[], M: number[][]): f64 {
  *
  * @example mahalanobis([1,2], [2.5,1], [[2,0.5],[0.5,1]]) // 1.8126539343
  */
-export function mahalanobis(
-  u: number[],
-  v: number[],
+function mahalanobisImpl(
+  uInput: ScientificVector,
+  vInput: ScientificVector,
   covInput: NativeMatrixInput<number[][]>
 ): f64 {
+  const u = vectorCoordinates('mahalanobis', uInput);
+  const v = vectorCoordinates('mahalanobis', vInput);
   const cov: number[][] = nativeMatrixRows(covInput);
   if (u.length !== v.length || cov.length !== u.length) {
     throw new Error('mahalanobis: u, v, and cov dimensions must match');
@@ -2282,6 +2362,10 @@ export function mahalanobis(
   const d = u.map((ui, i) => ui - v[i]);
   return Math.sqrt(_quadForm(d, inv));
 }
+
+export const mahalanobis = /* @__PURE__ */ mathTyped('mahalanobis', {
+  'any, any, any': mahalanobisImpl,
+}) as typeof mahalanobisImpl;
 
 /** One-sample Hotelling's T² result. */
 export interface HotellingResult {
@@ -2299,7 +2383,11 @@ export interface HotellingResult {
  *
  * @example hotellingT2(data, [5, 7]) // { statistic, fStatistic, pValue, degreesOfFreedom }
  */
-export function hotellingT2(dataInput: NativeMatrixInput<f64[][]>, mu0: f64[]): HotellingResult {
+function hotellingT2Impl(
+  dataInput: NativeMatrixInput<f64[][]>,
+  mu0Input: ScientificVector
+): HotellingResult {
+  const mu0 = vectorCoordinates('hotellingT2', mu0Input);
   const data: f64[][] = nativeMatrixRows(dataInput);
   const n = data.length;
   const p = mu0.length;
@@ -2325,3 +2413,7 @@ export function hotellingT2(dataInput: NativeMatrixInput<f64[][]>, mu0: f64[]): 
     degreesOfFreedom: [p, n - p],
   };
 }
+
+export const hotellingT2 = /* @__PURE__ */ mathTyped('hotellingT2', {
+  'any, any': hotellingT2Impl,
+}) as typeof hotellingT2Impl;

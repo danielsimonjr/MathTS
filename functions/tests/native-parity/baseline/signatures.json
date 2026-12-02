@@ -592,7 +592,7 @@
     },
     "im": {
       "signatures": 6,
-      "ok": 5,
+      "ok": 6,
       "native": "typed",
       "owner": "functions"
     },
@@ -1030,7 +1030,7 @@
     },
     "re": {
       "signatures": 6,
-      "ok": 5,
+      "ok": 6,
       "native": "typed",
       "owner": "functions"
     },
@@ -2119,18 +2119,6 @@
       }
     },
     {
-      "fn": "im",
-      "sig": "Fraction",
-      "cls": "kind-differs",
-      "verdict": "equivalent",
-      "note": "im(fraction(2)) is the number 0 natively, Fraction 0 in mathjs",
-      "sample": {
-        "args": "frac(2)",
-        "mathjs": "{\"k\":\"Fraction\",\"v\":0}",
-        "native": "{\"k\":\"number\",\"v\":0}"
-      }
-    },
-    {
       "fn": "larger",
       "sig": "Complex,Complex",
       "cls": "both-throw",
@@ -2870,7 +2858,7 @@
       "note": "random(max) is uniform on [0, max); max = -3 gives an empty interval, and mathjs draws from (-3, 0] instead. NumPy documents Generator.uniform(low, high) with high < low as officially undefined",
       "sample": {
         "args": "-3",
-        "mathjs": "{\"k\":\"number\",\"v\":-0.8305263615}",
+        "mathjs": "{\"k\":\"number\",\"v\":-0.1899583593}",
         "native": "RangeError: max must be non-negative"
       }
     },
@@ -2930,7 +2918,7 @@
       "note": "randomInt(max) draws from [0, max); max = -3 leaves no integer to draw, and mathjs returns a value outside that set. NumPy Generator.integers(-3) (one bound, read as [0, -3)) raises ValueError",
       "sample": {
         "args": "-3n",
-        "mathjs": "{\"k\":\"bigint\",\"v\":\"-3\"}",
+        "mathjs": "{\"k\":\"bigint\",\"v\":\"-2\"}",
         "native": "RangeError: max must be a positive integer"
       }
     },
@@ -2954,7 +2942,7 @@
       "note": "randomInt(max) draws from [0, max); max = -3 leaves no integer to draw, and mathjs returns a value outside that set. NumPy Generator.integers(-3) (one bound, read as [0, -3)) raises ValueError",
       "sample": {
         "args": "-3",
-        "mathjs": "{\"k\":\"number\",\"v\":-2}",
+        "mathjs": "{\"k\":\"number\",\"v\":-3}",
         "native": "RangeError: max must be a positive integer"
       }
     },
@@ -2988,18 +2976,6 @@
         "args": "2",
         "mathjs": "TypeError: Too few arguments to function range(): 2",
         "native": "TypeError: Too few arguments to function range(): 2"
-      }
-    },
-    {
-      "fn": "re",
-      "sig": "Fraction",
-      "cls": "kind-differs",
-      "verdict": "equivalent",
-      "note": "re(fraction(2)) is the number 2 natively, Fraction 2 in mathjs",
-      "sample": {
-        "args": "frac(2)",
-        "mathjs": "{\"k\":\"Fraction\",\"v\":2}",
-        "native": "{\"k\":\"number\",\"v\":2}"
       }
     },
     {

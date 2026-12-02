@@ -10,6 +10,14 @@
  * seeded-RNG infrastructure (`probability/util/seededRNG.ts`) for
  * reproducibility.
  */
+import { mathTyped } from '@danielsimonjr/mathts-core';
+import {
+  vectorCoordinates,
+  type ScientificVector,
+  type VectorMatrix,
+} from '../typed/number-matrix.js';
+import { matrixVector, matrixResult, type OutputMatrix } from '../typed/vector-transform.js';
+import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 import { multivariateNormal } from '../typed/dist-objects.js';
 import { cholesky } from '../typed/matrix-ops.js';
 import { createRng } from '../probability/util/seededRNG.js';
@@ -63,9 +71,20 @@ function normalizeMvnInputs(
  * mvnPdf([0, 0], [0, 0], [[1, 0], [0, 1]]); // ~0.15915494 (scipy multivariate_normal.pdf)
  * mvnPdf(0, 0, 1); // ~0.3989422804 (standard normal density at 0)
  */
-export function mvnPdf(x: MvnVector, mean: MvnVector, cov: MvnCov): number {
-  const { meanArr, covArr } = normalizeMvnInputs(mean, cov);
-  const xArr = typeof x === 'number' ? [x] : [...x];
+export const mvnPdf = /* @__PURE__ */ mathTyped('mvnPdf', {
+  'any, any, any': mvnPdfValue,
+}) as typeof mvnPdfValue;
+
+function mvnPdfValue(
+  x: MvnVector | ScientificVector,
+  mean: MvnVector | ScientificVector,
+  cov: NativeMatrixInput<MvnCov>
+): number {
+  const location =
+    typeof mean === 'number' || !('toArray' in mean) ? mean : vectorCoordinates('mvnPdf', mean);
+  const { meanArr, covArr } = normalizeMvnInputs(location, nativeMatrixRows(cov));
+  const xArr =
+    typeof x === 'number' ? [x] : 'toArray' in x ? vectorCoordinates('mvnPdf', x) : [...x];
   if (xArr.length !== meanArr.length) {
     throw new Error(`mvnPdf: x must have length ${meanArr.length} (matching mean)`);
   }
@@ -94,9 +113,30 @@ export function mvnSample(
   cov: MvnCov,
   n: number,
   opts?: MvnSampleOptions
-): number[][] {
+): number[][];
+export function mvnSample(
+  mean: VectorMatrix,
+  cov: MvnCov | VectorMatrix,
+  n: number,
+  opts?: MvnSampleOptions
+): OutputMatrix;
+export function mvnSample(
+  mean: MvnVector,
+  cov: VectorMatrix,
+  n: number,
+  opts?: MvnSampleOptions
+): OutputMatrix;
+export function mvnSample(
+  mean: MvnVector | VectorMatrix,
+  cov: MvnCov | VectorMatrix,
+  n: number,
+  opts?: MvnSampleOptions
+): number[][] | OutputMatrix {
   if (!Number.isInteger(n) || n < 1) throw new Error('mvnSample: n must be a positive integer');
-  const { meanArr, covArr } = normalizeMvnInputs(mean, cov);
+  const { meanArr, covArr } = normalizeMvnInputs(
+    matrixVector(mean) ? vectorCoordinates('mvnSample', mean) : mean,
+    matrixVector(cov) ? nativeMatrixRows<number[][]>(cov) : cov
+  );
   const k = meanArr.length;
   assertAllocSize('mvnSample', [n, k + 8]);
   const { L } = cholesky(covArr);
@@ -118,5 +158,6 @@ export function mvnSample(
     }
     samples[s] = row;
   }
-  return samples;
+  const storage = matrixVector(mean) ? mean : cov;
+  return matrixVector(storage) ? matrixResult(storage, samples, [n, k]) : samples;
 }
