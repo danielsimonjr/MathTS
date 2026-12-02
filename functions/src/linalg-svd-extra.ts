@@ -8,6 +8,9 @@
  * result is the leading `r` columns of `U`.
  */
 import { nativeMatrixRows, type NativeMatrixInput } from './matrix/native-matrix-rows.js';
+import { mathTyped } from '@danielsimonjr/mathts-core';
+import { matrixResult, matrixVector, type OutputMatrix } from './typed/vector-transform.js';
+import type { VectorMatrix } from './typed/number-matrix.js';
 import { svd } from '@danielsimonjr/mathts-matrix';
 
 /** Options for {@link orth}. */
@@ -30,7 +33,18 @@ export interface OrthOptions {
  * @example
  * orth([[1,0,1],[0,1,1],[1,1,2]])  // rank 2 -> 3x2 matrix, U^T U = I
  */
-export function orth(AInput: NativeMatrixInput<number[][]>, opts: OrthOptions = {}): number[][] {
+export const orth = /* @__PURE__ */ mathTyped('orth', {
+  any: orthValue,
+  'any, any': orthValue,
+}) as {
+  (a: number[][], opts?: OrthOptions): number[][];
+  (a: VectorMatrix, opts?: OrthOptions): OutputMatrix;
+};
+
+function orthValue(
+  AInput: NativeMatrixInput<number[][]>,
+  opts: OrthOptions = {}
+): number[][] | OutputMatrix {
   const A: number[][] = nativeMatrixRows(AInput);
   const { U, S } = svd(A);
   const m = A.length;
@@ -38,5 +52,6 @@ export function orth(AInput: NativeMatrixInput<number[][]>, opts: OrthOptions = 
   const s0 = S[0] ?? 0;
   const tol = opts.tol ?? Math.max(m, n) * s0 * 2.22e-16;
   const rank = S.filter((s) => s > tol).length;
-  return U.map((row) => row.slice(0, rank));
+  const columns = U.map((row) => row.slice(0, rank));
+  return matrixVector(AInput) ? matrixResult(AInput, columns, [m, rank]) : columns;
 }
