@@ -52,6 +52,7 @@ import type { BridgeMatrix } from '../typed/public-type-exports.js';
 import { factoryScope } from './scope.js';
 import * as activatedFactories from './index.js';
 import * as typedFns from '../typed/expression-eval-barrel.js';
+import { matrixWithNumber, nativeRoundingResult } from '../typed/rounding-matrix-result.js';
 import { bindLivePhysicalConstants } from '../type/unit/physicalConstants.js';
 
 /**
@@ -76,12 +77,21 @@ function omitEvaluateInternals(scope: Record<string, unknown>): Record<string, u
 // Step 1: Build the full math scope
 // ---------------------------------------------------------------------------
 
+/** Preserve the rounding factory's expression semantics and restore native matrix results. */
+function withNativeMatrixRounding(factory: unknown) {
+  return new Proxy(factory as (...args: unknown[]) => unknown, {
+    apply(target, receiver, args) {
+      const result = Reflect.apply(target, receiver, args);
+      const operand = args.length === 2 ? matrixWithNumber(args[0], args[1]) : undefined;
+      return operand ? nativeRoundingResult(result, operand) : result;
+    },
+  });
+}
+
 const evaluateConstantsAndOverrides: Record<string, unknown> = {
-  // Use the rounding factories that also back parsed callbacks and support
-  // decimal counts. The numeric typed versions only accept one argument.
-  ceil: factoryScope.ceil,
-  floor: factoryScope.floor,
-  fix: factoryScope.fix,
+  ceil: withNativeMatrixRounding(factoryScope.ceil),
+  floor: withNativeMatrixRounding(factoryScope.floor),
+  fix: withNativeMatrixRounding(factoryScope.fix),
 
   // Math constants (Unicode aliases for notebook input)
   pi: Math.PI,
