@@ -9,6 +9,7 @@ import {
 import { toCompatComplex } from './mathjs-complex-prototype.js';
 import { isMathjsFraction, mathjsFractionClass } from './mathjs-fraction-class.js';
 import { isBigNumberLike } from './foreign-decimal.js';
+import { compatJsonTag } from './json-type-key.js';
 
 /** decimal.js (and mathjs) use exponent `0`, never `-0`, in deep equality tests. */
 function fixNegativeZeroExponent(bn: CompatBigNumber): CompatBigNumber {
@@ -29,6 +30,10 @@ class CompatBigNumber extends NativeBigNumber {
   /** Keep every decimal digit when JavaScript coerces the value to text. */
   [Symbol.toPrimitive](hint: string): number | string {
     return hint === 'number' ? this.toNumber() : this.toString();
+  }
+
+  override toJSON(): ReturnType<NativeBigNumber['toJSON']> {
+    return compatJsonTag(super.toJSON());
   }
 
   static override fromJSON(json: { value: string }): CompatBigNumber {
