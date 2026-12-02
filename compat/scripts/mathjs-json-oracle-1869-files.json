@@ -1,0 +1,11 @@
+{
+  "mathjsVersion": "15.3.0",
+  "issue": 1869,
+  "description": "MathJS replacer and reviver tests against the compatibility shim.",
+  "expected": {
+    "passing": 44,
+    "pending": 0,
+    "failing": 0
+  },
+  "files": ["test/unit-tests/json/replacer.test.js", "test/unit-tests/json/reviver.test.js"]
+}
