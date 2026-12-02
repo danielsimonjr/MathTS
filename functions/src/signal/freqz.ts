@@ -17,8 +17,7 @@ export interface FrequencyResponse {
 
 /** Call signatures of `freqz` (numerator `b`, denominator `a`, optional frequencies or point count `w`). */
 interface FreqzOverloads {
-  (b: number[], a: number[], w?: number[] | number): FrequencyResponse;
-  (b: Matrix, a: Matrix, w?: Matrix | number): FrequencyResponse;
+  (b: number[] | Matrix, a: number[] | Matrix, w?: number[] | Matrix | number): FrequencyResponse;
 }
 
 /** `freqz` with its precise call signatures; still a `TypedFunction`. */
@@ -54,51 +53,33 @@ export const createFreqz = /* #__PURE__ */ factory(
     // `Complex` is injected as the core class (not complex.js' callable factory), so it needs `new`.
     const mkComplex = (re: number, im: number): Complex => new Complex(re, im) as Complex;
 
+    const vector = 'Array | Matrix';
     const freqz = typed(name, {
-      'Array, Array': function (b: number[], a: number[]): FrequencyResponse {
-        const w = createBins(512);
-        return _freqz(b, a, w);
-      },
-      'Array, Array, Array': function (b: number[], a: number[], w: number[]): FrequencyResponse {
-        return _freqz(b, a, w);
-      },
-      'Array, Array, number': function (b: number[], a: number[], w: number): FrequencyResponse {
-        if (w < 0) {
-          throw new Error('w must be a positive number');
-        }
-        assertAllocSize('freqz', [w, 8]);
-        const w2 = createBins(w);
-        return _freqz(b, a, w2);
-      },
-      'Matrix, Matrix': function (b: Matrix, a: Matrix): FrequencyResponse {
-        const _w = createBins(512);
-        const { w, h } = _freqz(vectorEntries('b', b), vectorEntries('a', a), _w);
-        return {
-          w: matrix(w),
-          h: matrix(h),
-        };
-      },
-      'Matrix, Matrix, Matrix': function (b: Matrix, a: Matrix, w: Matrix): FrequencyResponse {
-        const { h } = _freqz(vectorEntries('b', b), vectorEntries('a', a), w.valueOf() as number[]);
-        return {
-          h: matrix(h),
-          w: matrix(w),
-        };
-      },
-      'Matrix, Matrix, number': function (b: Matrix, a: Matrix, w: number): FrequencyResponse {
-        if (w < 0) {
-          throw new Error('w must be a positive number');
-        }
-        assertAllocSize('freqz', [w, 8]);
-        const _w = createBins(w);
-        const { h } = _freqz(vectorEntries('b', b), vectorEntries('a', a), _w);
-        return {
-          h: matrix(h),
-          w: matrix(_w),
-        };
-      },
+      [`${vector}, ${vector}`]: response,
+      [`${vector}, ${vector}, number | Array | Matrix`]: response,
     }) as unknown as FreqzFunction;
     return freqz;
+
+    function response(
+      b: number[] | Matrix,
+      a: number[] | Matrix,
+      frequencies: number | number[] | Matrix = 512
+    ): FrequencyResponse {
+      let bins: number[];
+      if (typeof frequencies === 'number') {
+        if (frequencies < 0) throw new Error('w must be a positive number');
+        assertAllocSize('freqz', [frequencies, 8]);
+        bins = createBins(frequencies);
+      } else {
+        bins = vectorEntries('w', frequencies);
+      }
+      const { h, w } = _freqz(vectorEntries('b', b), vectorEntries('a', a), bins);
+      const hasMatrix =
+        !Array.isArray(b) ||
+        !Array.isArray(a) ||
+        (typeof frequencies !== 'number' && !Array.isArray(frequencies));
+      return hasMatrix ? { h: matrix(h), w: matrix(w) } : { h, w };
+    }
 
     /**
      * Checks that a coefficient argument has one axis, as `freqz` reads it as a vector.
@@ -120,9 +101,9 @@ export const createFreqz = /* #__PURE__ */ factory(
      * @param x - The coefficient matrix.
      * @returns The entries of the vector.
      */
-    function vectorEntries(label: string, x: Matrix): number[] {
+    function vectorEntries(label: string, x: number[] | Matrix): number[] {
       assertVector(label, x);
-      return x.valueOf() as number[];
+      return Array.isArray(x) ? x : (x.valueOf() as number[]);
     }
 
     /**
@@ -133,8 +114,6 @@ export const createFreqz = /* #__PURE__ */ factory(
      * @returns Frequency response with h (complex) and w (frequencies)
      */
     function _freqz(b: number[], a: number[], w: number[]): { h: Complex[]; w: number[] } {
-      assertVector('b', b);
-      assertVector('a', a);
       const num: Complex[] = [];
       const den: Complex[] = [];
 
