@@ -98,6 +98,14 @@ export {
 } from '../geometry/intersect3d.js';
 export { kdTreeKNN, kdTreeRadius } from '../geometry/geometry-extra.js';
 export {
+  orient2D,
+  orient3D,
+  inCircle,
+  barycentricCoordinates,
+  pointInTriangle,
+  polygonIsConvex,
+} from '../geometry/predicates.js';
+export {
   quaternionToAxisAngle,
   quaternionFromRotationMatrix,
   quaternionToRotationMatrix,
