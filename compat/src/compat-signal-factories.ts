@@ -2,9 +2,11 @@
  * Signal factories built with mathjs complex.js multiply/add/divide (#1589, compat-only).
  */
 import * as mathFunctions from '@danielsimonjr/mathts-functions';
-import { Complex, isBigNumber, mathTyped } from '@danielsimonjr/mathts-core';
+import { Complex, isBigNumber, mathTyped, type BigNumber } from '@danielsimonjr/mathts-core';
 import { createFreqz, createZpk2tf } from './all-factories.js';
 import { withMathjsComplexBinary, wrapZpk2tfGainTypes } from './mathjs-complex.js';
+import { withCompatComplexResults } from './complex-results.js';
+import { keepSurface } from './mathjs-parity-g02.js';
 
 const compatAdd = withMathjsComplexBinary(
   mathFunctions.add as (a: unknown, b: unknown) => unknown,
@@ -53,9 +55,53 @@ export const compatFreqz = ((...args: unknown[]) => {
   return nativeCompatFreqz(...(args as Parameters<typeof nativeCompatFreqz>));
 }) as typeof mathFunctions.freqz;
 
-/** `zpk2tf` factory wired with complex.js add/multiply; gain types match mathjs. */
-export const compatZpk2tf = wrapZpk2tfGainTypes(
-  createZpk2tf(
-    signalScope as Parameters<typeof createZpk2tf>[0]
-  ) as unknown as typeof mathFunctions.zpk2tf
-) as unknown as typeof mathFunctions.zpk2tf;
+type CompatZpk2tf = ((
+  zeros: (number | BigNumber)[],
+  poles: (number | BigNumber)[],
+  gain?: number
+) => [Complex[], Complex[]]) &
+  typeof mathFunctions.zpk2tf;
+
+/** `zpk2tf` delegates the polynomial expansion to MathTS with MathJS gain and root handling. */
+export const compatZpk2tf: CompatZpk2tf = withCompatComplexResults(
+  wrapZpk2tfGainTypes(
+    wrapZpk2tfBigNumberRoots(
+      createZpk2tf(
+        signalScope as Parameters<typeof createZpk2tf>[0]
+      ) as unknown as typeof mathFunctions.zpk2tf
+    )
+  )
+) as unknown as CompatZpk2tf;
+
+/**
+ * mathjs expands BigNumber roots through its Complex polynomial path. Native
+ * zpk2tf deliberately keeps that type exact, so adapt only the compat route
+ * (and leave the native function's exact-result contract untouched).
+ */
+function wrapZpk2tfBigNumberRoots<T>(zpk2tf: T): T {
+  const impl = zpk2tf as (...a: unknown[]) => unknown;
+  const wrapped = keepSurface(impl, function (this: unknown, ...args: unknown[]): unknown {
+    if (args.length < 2) return impl.apply(this, args);
+    return impl.apply(this, [compatZpkRoots(args[0]), compatZpkRoots(args[1]), ...args.slice(2)]);
+  });
+  return wrapped as unknown as T;
+}
+
+function compatZpkRoots(value: unknown): unknown {
+  if (isBigNumber(value)) return mathFunctions.number(value);
+  if (Array.isArray(value)) {
+    const roots = value.map(compatZpkRoots);
+    return roots.some((root, index) => !Object.is(root, value[index])) ? roots : value;
+  }
+  if (
+    typeof value === 'object' &&
+    value !== null &&
+    Reflect.get(value, 'isMatrix') === true &&
+    typeof Reflect.get(value, 'valueOf') === 'function'
+  ) {
+    const entries = Reflect.apply(Reflect.get(value, 'valueOf') as () => unknown, value, []);
+    const roots = compatZpkRoots(entries);
+    return roots === entries ? value : roots;
+  }
+  return value;
+}
