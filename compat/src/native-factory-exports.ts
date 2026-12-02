@@ -1224,7 +1224,19 @@ const chainDependencies: UnaryBundle<'createChain'> & {
   typedDependencies,
   createChain: mathjsCreateChain,
 };
-const mathjsCreateResultSet: CompatFactoryExports['createResultSet'] = factories.createResultSet;
+const mathjsCreateResultSet = /* #__PURE__ */ factory(
+  factories.createResultSet.fn,
+  factories.createResultSet.dependencies,
+  (scope: Parameters<CompatFactoryExports['createResultSet']>[0]) => {
+    const ResultSet = factories.createResultSet(scope);
+    const serialize = ResultSet.prototype.toJSON;
+    ResultSet.prototype.toJSON = function toJSON() {
+      return compatJsonTag(serialize.call(this));
+    };
+    return ResultSet;
+  },
+  factories.createResultSet.meta
+) as unknown as CompatFactoryExports['createResultSet'];
 const ResultSetDependencies: Pick<CompatFactoryExports, 'createResultSet'> = {
   createResultSet: mathjsCreateResultSet,
 };

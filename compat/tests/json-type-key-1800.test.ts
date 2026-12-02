@@ -6,6 +6,7 @@
 import { describe, it, expect } from 'vitest';
 import { create as createOracle, all as oracleAll } from 'mathjs';
 import { getJsonTypeKey, setJsonTypeKey } from '@danielsimonjr/mathts-core/internal';
+import { Complex, Range } from '@danielsimonjr/mathts-core';
 import { replacer as nativeReplacer } from '@danielsimonjr/mathts-functions';
 import { create, all, replacer, reviver } from '../src/index.js';
 
@@ -28,8 +29,15 @@ describe('#1800 compat keeps the mathjs serialization key', () => {
   const math = create(all);
   const oracle = createOracle(oracleAll);
 
-  it('loading compat selects the mathjs key', () => {
-    expect(getJsonTypeKey()).toBe('mathjs');
+  it('loading compat leaves the native key active', () => {
+    expect(getJsonTypeKey()).toBe('mathts');
+    const values = [new Complex(1, 2), math.complex(1, 2), new Range(1, 3), new math.Range(1, 3)];
+    expect(JSON.parse(JSON.stringify(values))).toEqual([
+      { mathts: 'Complex', re: 1, im: 2 },
+      { mathjs: 'Complex', re: 1, im: 2 },
+      { mathts: 'Range', start: 1, end: 3, step: 1 },
+      { mathjs: 'Range', start: 1, end: 3, step: 1 },
+    ]);
   });
 
   const builders: [string, (m: SerializableSurface) => unknown][] = [

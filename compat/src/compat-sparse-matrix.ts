@@ -349,6 +349,22 @@ function patchCompatSparseMatrixPrototype(
     return c;
   };
 
+  const nativeResize = nativeProto.resize as (
+    size: unknown,
+    defaultValue?: unknown,
+    copy?: boolean
+  ) => SparseInstance;
+  wrapperProto.resize = function resizeWrapped(
+    this: SparseInstance,
+    size: unknown,
+    defaultValue?: unknown,
+    copy?: boolean
+  ): SparseInstance {
+    const result = nativeResize.call(this, size, defaultValue, copy);
+    if (result !== this) decorateSparseInstance(result, wrapperProto);
+    return result;
+  };
+
   const nativeSubset = nativeProto.subset as (
     index: unknown,
     replacement?: unknown,
