@@ -10,6 +10,11 @@ const b = [
 ];
 const v = [1, 2, 3];
 const w = [2, 3, 1];
+// One nonzero weight makes every sample deterministic in all storage formats.
+const weights = [
+  [0, 0],
+  [1, 0],
+];
 const scalarIncrement = (value: number) => value + 1;
 const fixtures: Record<string, unknown[][]> = {};
 for (const name of [
@@ -74,6 +79,11 @@ Object.assign(fixtures, {
   expm: [[a]],
   ifft: [[v]],
   partitionSelect: [[v, 1]],
+  pickRandom: [
+    [a, weights],
+    [a, weights, 2],
+    [a, 2, weights],
+  ],
   unit: [[a]],
   isBounded: [[a]],
   zpk2tf: [[[1], [-1, 2], 2]],
@@ -173,6 +183,10 @@ Object.assign(fixtures, {
     ],
   ],
 });
+// A matrix with a scalar operand (#2005). The calls are last, so the earlier case numbers stay.
+for (const name of ['add', 'subtract', 'multiply', 'divide', 'mod'])
+  (fixtures[name] ??= []).push([a, 2]);
+for (const name of ['add', 'multiply']) fixtures[name]!.push([2, a]);
 export default fixtures;
 
 export const PER_OPERAND = Object.keys(fixtures);

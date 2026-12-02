@@ -335,9 +335,6 @@ export function wrapCompatUnitSources<T extends LocalUnitSources>(
       throw toMathjsError(error);
     }
   };
-  const isProtectedUnitName = (name: string): boolean =>
-    MATHJS_UNIT_NAME_SET.has(name) || builtinUnitKeys.has(name);
-
   /** Core ships these; mathjs 15.3.0 embedded `createUnit` examples define them (#1776). */
   const coreUnitsDefinedByMathjsDocs = new Set(['knot', 'mph']);
 
@@ -360,6 +357,7 @@ export function wrapCompatUnitSources<T extends LocalUnitSources>(
       !overrideRequested &&
       typeof head === 'string' &&
       coreUnitsDefinedByMathjsDocs.has(head) &&
+      !registeredNames.has(head) &&
       (builtinUnitKeys.has(head) || Object.hasOwn(Unit.UNITS, head))
     ) {
       rememberCreateUnitNames(args, registeredNames);
@@ -367,29 +365,11 @@ export function wrapCompatUnitSources<T extends LocalUnitSources>(
       for (const alias of readCreateUnitAliasList(args[1])) units[alias] = head;
       return undefined;
     }
-    if (!overrideRequested && typeof head === 'string' && registeredNames.has(head)) {
-      return undefined;
-    }
-    if (!overrideRequested && head && typeof head === 'object' && !Array.isArray(head)) {
-      const names = Object.keys(head as Record<string, unknown>);
-      if (names.length > 0 && names.every((name) => registeredNames.has(name))) {
-        return undefined;
-      }
-    }
     try {
       insideCreateUnit = true;
       const result = createUnit(...args);
       rememberCreateUnitNames(args, registeredNames);
       return result;
-    } catch (error) {
-      if (!overrideRequested && error instanceof Error && /already exists/.test(error.message)) {
-        if (typeof head === 'string' && isProtectedUnitName(head)) {
-          throw error;
-        }
-        rememberCreateUnitNames(args, registeredNames);
-        return undefined;
-      }
-      throw error;
     } finally {
       insideCreateUnit = false;
     }
