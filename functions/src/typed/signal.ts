@@ -15,7 +15,13 @@
  * @packageDocumentation
  */
 
-import { unaryVectorTransform, binaryVectorTransform } from './vector-transform.js';
+import {
+  unaryVectorTransform,
+  binaryVectorTransform,
+  optionalVectorTransform,
+} from './vector-transform.js';
+import { matrixVector, vectorResult, type OutputMatrix } from './vector-transform.js';
+import { vectorCoordinates, type ScientificVector, type VectorMatrix } from './number-matrix.js';
 import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 import { windowFunctionCore, type SpectralSegmentOptions } from '../signal/spectral-segments.js';
 import { mathTyped } from '@danielsimonjr/mathts-core';
@@ -751,7 +757,20 @@ export const idst = /* @__PURE__ */ unaryVectorTransform('idst', (X: number[]): 
  *   `../signal/wavelet-filters.ts` for the full list
  * @returns `{ approx: number[], detail: number[] }`
  */
-export function dwt(x: number[], wavelet: string = 'haar'): { approx: number[]; detail: number[] } {
+export const dwt = /* @__PURE__ */ mathTyped('dwt', {
+  any: dwtValue,
+  'any, string | undefined': dwtValue,
+}) as typeof dwtArray &
+  ((x: VectorMatrix, wavelet?: string) => { approx: OutputMatrix; detail: OutputMatrix });
+
+function dwtValue(x: ScientificVector, wavelet?: string) {
+  const bands = dwtArray(vectorCoordinates('dwt', x), wavelet);
+  return matrixVector(x)
+    ? { approx: vectorResult(x, bands.approx), detail: vectorResult(x, bands.detail) }
+    : bands;
+}
+
+function dwtArray(x: number[], wavelet: string = 'haar'): { approx: number[]; detail: number[] } {
   const n: i32 = x.length;
   if (n < 2) throw new Error('dwt: signal must have at least 2 samples');
 
@@ -1362,7 +1381,9 @@ export function resample(x: number[], newRate: f64, oldRate?: f64): number[] {
  * @throws TypeError if `x` has an unsupported shape or contains an invalid sample
  * @throws RangeError if `n` is not a positive integer
  */
-export function medfilt(x: number[], n: i32 = 3): number[] {
+export const medfilt = /* @__PURE__ */ optionalVectorTransform('medfilt', 'number', medfiltArray);
+
+function medfiltArray(x: readonly number[], n: i32 = 3): number[] {
   if (!Array.isArray(x)) x = Array.from(toSamples('medfilt', x, 'x'));
   if (!(Number.isInteger(n) && n >= 1)) {
     throw new RangeError(`medfilt: n must be a positive integer (got ${n})`);

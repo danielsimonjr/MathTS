@@ -5,19 +5,17 @@
     "kind-differs": 11,
     "kind-differs->both-throw": 6,
     "kind-differs->mathjs-throws-native-returns": 8,
-    "kind-differs->native-missing": 1,
     "kind-differs->ok": 8,
     "native-missing": 18,
     "native-missing->both-throw": 4,
     "needs-unsafe": 119,
     "not-run": 10,
     "ok": 1787,
-    "ok->both-throw": 126,
+    "ok->both-throw": 123,
     "ok->kind-differs": 121,
-    "ok->mathjs-throws-native-returns": 280,
-    "ok->native-missing": 4,
-    "ok->value-differs": 33,
-    "same-as-default": 3063,
+    "ok->mathjs-throws-native-returns": 283,
+    "ok->value-differs": 34,
+    "same-as-default": 3067,
     "value-differs": 16,
     "value-differs->both-throw": 6,
     "value-differs->mathjs-throws-native-returns": 4
@@ -246,7 +244,7 @@
       "cls": "kind-differs->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function pickRandom (expected: number or Array or Matrix or Object or bigint or string or boole...",
-        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":3},{\"k\":\"BigNumber\",\"v\":3}]}"
+        "native": "<random draw: value not recorded>"
       }
     },
     {
@@ -274,26 +272,6 @@
       }
     },
     {
-      "key": "eval|BigNumber|pow#3: pow([[1, 2], [4, 3]], 2)",
-      "cls": "ok->native-missing",
-      "verdict": "gap",
-      "note": "matrix algorithms that accept only number elements: pow(matrix, n), schur, lyap, sylvester with BigNumber or bigint entries (\"DenseMatrix nested array must contain numbers\", \"schur: only real (number) matrices\")",
-      "sample": {
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":9},{\"k\":\"BigNumber\",\"v\":8}]},{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":16},{\"k\":\"BigNumber\",\"v\":1...",
-        "native": "TypeError: DenseMatrix nested array must contain numbers; row 0 column 0 is BigNumber"
-      }
-    },
-    {
-      "key": "eval|BigNumber|pow#4: pow([[1, 2], [4, 3]], -1)",
-      "cls": "ok->native-missing",
-      "verdict": "gap",
-      "note": "matrix algorithms that accept only number elements: pow(matrix, n), schur, lyap, sylvester with BigNumber or bigint entries (\"DenseMatrix nested array must contain numbers\", \"schur: only real (number) matrices\")",
-      "sample": {
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":-0.6},{\"k\":\"BigNumber\",\"v\":0.4}]},{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":0.8},{\"k\":\"BigNumber\"...",
-        "native": "TypeError: DenseMatrix nested array must contain numbers; row 0 column 0 is BigNumber"
-      }
-    },
-    {
       "key": "eval|BigNumber|print#1: print(\"The value of pi is $pi\", {pi: pi}, 3)",
       "cls": "ok->mathjs-throws-native-returns",
       "sample": {
@@ -308,7 +286,7 @@
       "note": "The native random functions accept exact-valued arguments for these draws.",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function random (expected: number or Array or Matrix or bigint or string or boolean, actual: Bi...",
-        "native": "{\"k\":\"number\",\"v\":19.16988408}"
+        "native": "<random draw: value not recorded>"
       }
     },
     {
@@ -318,7 +296,7 @@
       "note": "The native random functions accept exact-valued arguments for these draws.",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function randomInt (expected: number or bigint or Array or Matrix or string or boolean, actual:...",
-        "native": "{\"k\":\"number\",\"v\":10}"
+        "native": "<random draw: value not recorded>"
       }
     },
     {
@@ -328,7 +306,7 @@
       "note": "The native random functions accept exact-valued arguments for these draws.",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function randomInt (expected: number or bigint or string or boolean, actual: BigNumber, index: 1)",
-        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":2},{\"k\":\"number\",\"v\":6}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":2},{\"k\":\"numbe..."
+        "native": "<random draw: value not recorded>"
       }
     },
     {
@@ -760,6 +738,14 @@
       }
     },
     {
+      "key": "eval|Fraction|atan2#1: angle = 60 deg in rad",
+      "cls": "ok->kind-differs",
+      "sample": {
+        "mathjs": "{\"k\":\"Unit\",\"v\":[{\"k\":\"Fraction\",\"v\":1.047197551},\"rad\"]}",
+        "native": "{\"k\":\"Unit\",\"v\":[{\"k\":\"BigNumber\",\"v\":1.047197551},\"rad\"]}"
+      }
+    },
+    {
       "key": "eval|Fraction|atan2#2: x = cos(angle)",
       "cls": "ok->mathjs-throws-native-returns",
       "sample": {
@@ -796,7 +782,7 @@
       "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"BigNumber\",\"v\":5}"
+        "native": "{\"k\":\"Fraction\",\"v\":5}"
       }
     },
     {
@@ -804,7 +790,7 @@
       "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"BigNumber\",\"v\":4140}"
+        "native": "{\"k\":\"Fraction\",\"v\":4140}"
       }
     },
     {
@@ -932,7 +918,7 @@
       "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"BigNumber\",\"v\":5}"
+        "native": "{\"k\":\"Fraction\",\"v\":5}"
       }
     },
     {
@@ -940,7 +926,7 @@
       "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"BigNumber\",\"v\":1430}"
+        "native": "{\"k\":\"Fraction\",\"v\":1430}"
       }
     },
     {
@@ -973,6 +959,14 @@
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
         "native": "{\"k\":\"Unit\",\"v\":[{\"k\":\"Fraction\",\"v\":0.0325},\"cm\"]}"
+      }
+    },
+    {
+      "key": "eval|Fraction|clone#2: clone(45 deg)",
+      "cls": "ok->kind-differs",
+      "sample": {
+        "mathjs": "{\"k\":\"Unit\",\"v\":[{\"k\":\"Fraction\",\"v\":0.7853981634},\"deg\"]}",
+        "native": "{\"k\":\"Unit\",\"v\":[{\"k\":\"BigNumber\",\"v\":0.7853981634},\"deg\"]}"
       }
     },
     {
@@ -1030,7 +1024,7 @@
       "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"BigNumber\",\"v\":6}"
+        "native": "{\"k\":\"Fraction\",\"v\":6}"
       }
     },
     {
@@ -1422,7 +1416,7 @@
       "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"BigNumber\",\"v\":120}"
+        "native": "{\"k\":\"Fraction\",\"v\":120}"
       }
     },
     {
@@ -1430,7 +1424,7 @@
       "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"BigNumber\",\"v\":6}"
+        "native": "{\"k\":\"Fraction\",\"v\":6}"
       }
     },
     {
@@ -1524,7 +1518,7 @@
       "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"BigNumber\",\"v\":6}"
+        "native": "{\"k\":\"Fraction\",\"v\":6}"
       }
     },
     {
@@ -1600,16 +1594,6 @@
       }
     },
     {
-      "key": "eval|Fraction|im#3: im(2.4)",
-      "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "the result type does not follow config.number: compare(...), re/im and unary plus of a boolean/string give a number where mathjs gives the configured type (BigNumber, Fraction, bigint)",
-      "sample": {
-        "mathjs": "{\"k\":\"Fraction\",\"v\":0}",
-        "native": "{\"k\":\"number\",\"v\":0}"
-      }
-    },
-    {
       "key": "eval|Fraction|index#1: A[1, :]",
       "cls": "ok->both-throw",
       "sample": {
@@ -1638,7 +1622,7 @@
       "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"BigNumber\",\"v\":2}"
+        "native": "{\"k\":\"Fraction\",\"v\":2}"
       }
     },
     {
@@ -1646,7 +1630,7 @@
       "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"BigNumber\",\"v\":10429}"
+        "native": "{\"k\":\"Fraction\",\"v\":10429}"
       }
     },
     {
@@ -2218,7 +2202,7 @@
       "cls": "kind-differs->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function pickRandom (expected: number or Array or Matrix or Object or bigint or string or boole...",
-        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"Fraction\",\"v\":1},{\"k\":\"Fraction\",\"v\":1}]}"
+        "native": "<random draw: value not recorded>"
       }
     },
     {
@@ -2247,22 +2231,22 @@
     },
     {
       "key": "eval|Fraction|pow#3: pow([[1, 2], [4, 3]], 2)",
-      "cls": "ok->both-throw",
-      "verdict": "gap",
-      "note": "matrix algorithms that accept only number elements: pow(matrix, n), schur, lyap, sylvester with BigNumber or bigint entries (\"DenseMatrix nested array must contain numbers\", \"schur: only real (number) matrices\")",
+      "cls": "ok->mathjs-throws-native-returns",
+      "verdict": "native-better",
+      "note": "Square and inverse powers preserve exact Fraction entries (#1875).",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "TypeError: DenseMatrix nested array must contain numbers; row 0 column 0 is Fraction"
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Fraction\",\"v\":9},{\"k\":\"Fraction\",\"v\":8}]},{\"k\":\"Array\",\"v\":[{\"k\":\"Fraction\",\"v\":16},{\"k\":\"Fraction\",\"v\":17}]}]}"
       }
     },
     {
       "key": "eval|Fraction|pow#4: pow([[1, 2], [4, 3]], -1)",
-      "cls": "ok->both-throw",
-      "verdict": "gap",
-      "note": "matrix algorithms that accept only number elements: pow(matrix, n), schur, lyap, sylvester with BigNumber or bigint entries (\"DenseMatrix nested array must contain numbers\", \"schur: only real (number) matrices\")",
+      "cls": "ok->mathjs-throws-native-returns",
+      "verdict": "native-better",
+      "note": "Square and inverse powers preserve exact Fraction entries (#1875).",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "TypeError: DenseMatrix nested array must contain numbers; row 0 column 0 is Fraction"
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Fraction\",\"v\":-0.6},{\"k\":\"Fraction\",\"v\":0.4}]},{\"k\":\"Array\",\"v\":[{\"k\":\"Fraction\",\"v\":0.8},{\"k\":\"Fraction\",\"v\"..."
       }
     },
     {
@@ -2342,7 +2326,7 @@
       "note": "The native random functions accept exact-valued arguments for these draws.",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function random (expected: number or Array or Matrix or bigint or string or boolean, actual: Fr...",
-        "native": "{\"k\":\"number\",\"v\":11.58324217}"
+        "native": "<random draw: value not recorded>"
       }
     },
     {
@@ -2352,7 +2336,7 @@
       "note": "The native random functions accept exact-valued arguments for these draws.",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function randomInt (expected: number or bigint or Array or Matrix or string or boolean, actual:...",
-        "native": "{\"k\":\"number\",\"v\":19}"
+        "native": "<random draw: value not recorded>"
       }
     },
     {
@@ -2362,17 +2346,7 @@
       "note": "The native random functions accept exact-valued arguments for these draws.",
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function randomInt (expected: number or bigint or string or boolean, actual: Fraction, index: 1)",
-        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":6},{\"k\":\"number\",\"v\":6},{\"k\":\"number\",\"v\":5}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":2},{\"k\":\"numbe..."
-      }
-    },
-    {
-      "key": "eval|Fraction|re#3: re(2.4)",
-      "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "the result type does not follow config.number: compare(...), re/im and unary plus of a boolean/string give a number where mathjs gives the configured type (BigNumber, Fraction, bigint)",
-      "sample": {
-        "mathjs": "{\"k\":\"Fraction\",\"v\":2.4}",
-        "native": "{\"k\":\"number\",\"v\":2.4}"
+        "native": "<random draw: value not recorded>"
       }
     },
     {
@@ -2516,7 +2490,7 @@
       "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Complex\",\"v\":[0.8191520443,0]},{\"k\":\"Complex\",\"v\":[0.5735764364,0]}]}"
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"BigNumber\",\"v\":0.8191520443},{\"k\":\"BigNumber\",\"v\":0.5735764364}]}"
       }
     },
     {
@@ -2524,7 +2498,7 @@
       "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Complex\",\"v\":[-2.062788257e-11,0]},{\"k\":\"Complex\",\"v\":[1,0]},{\"k\":\"Complex\",\"v\":[0,0]}]}"
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"BigNumber\",\"v\":1.539082031e-64},{\"k\":\"BigNumber\",\"v\":1},{\"k\":\"BigNumber\",\"v\":0}]}"
       }
     },
     {
@@ -2532,7 +2506,7 @@
       "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Complex\",\"v\":[-2.062788257e-11,0]},{\"k\":\"Complex\",\"v\":[1,0]},{\"k\":\"Complex\",\"v\":[0,0]}]}"
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"BigNumber\",\"v\":1.539082031e-64},{\"k\":\"BigNumber\",\"v\":1},{\"k\":\"BigNumber\",\"v\":0}]}"
       }
     },
     {
@@ -2548,7 +2522,7 @@
       "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[0.7071067812,0]},{\"k\":\"Complex\",\"v\":[-0.7071067812,0]},{\"k\":\"Complex\",\"v\":[0,0]}]},{\"k\":\"Array\"..."
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":0.7071067812},{\"k\":\"BigNumber\",\"v\":-0.7071067812},{\"k\":\"BigNumber\",\"v\":0}]},{\"k\":\"Array\",\"v\":[..."
       }
     },
     {
@@ -2864,7 +2838,7 @@
       "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"BigNumber\",\"v\":25}"
+        "native": "{\"k\":\"Fraction\",\"v\":25}"
       }
     },
     {
@@ -3013,6 +2987,14 @@
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function f (expected: number or string or bigint or boolean, actual: Fraction, index: 0)",
         "native": "{\"k\":\"number\",\"v\":4}"
+      }
+    },
+    {
+      "key": "eval|Fraction|unit#3: unit(\"23 deg\")",
+      "cls": "ok->kind-differs",
+      "sample": {
+        "mathjs": "{\"k\":\"Unit\",\"v\":[{\"k\":\"Fraction\",\"v\":0.401425728},\"deg\"]}",
+        "native": "{\"k\":\"Unit\",\"v\":[{\"k\":\"BigNumber\",\"v\":0.401425728},\"deg\"]}"
       }
     },
     {
@@ -3332,11 +3314,11 @@
     {
       "key": "eval|bigint|atan2#1: angle = 60 deg in rad",
       "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "The radian magnitude contains pi; its finite Fraction is only an approximation.",
+      "verdict": "by-design",
+      "note": "An exact input scaled by pi has a decimal BigNumber magnitude in the native Unit. (#1875)",
       "sample": {
         "mathjs": "{\"k\":\"Unit\",\"v\":[{\"k\":\"number\",\"v\":1.047197551},\"rad\"]}",
-        "native": "{\"k\":\"Unit\",\"v\":[{\"k\":\"Fraction\",\"v\":1.047197551},\"rad\"]}"
+        "native": "{\"k\":\"Unit\",\"v\":[{\"k\":\"BigNumber\",\"v\":1.047197551},\"rad\"]}"
       }
     },
     {
@@ -3372,21 +3354,21 @@
     {
       "key": "eval|bigint|bellNumbers#0: bellNumbers(3)",
       "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "Bell numbers and compositions should count with bigint. (#1875)",
+      "verdict": "by-design",
+      "note": "Bell numbers and compositions return exact bigint counts for bigint operands. (#1875)",
       "sample": {
         "mathjs": "{\"k\":\"number\",\"v\":5}",
-        "native": "{\"k\":\"BigNumber\",\"v\":5}"
+        "native": "{\"k\":\"bigint\",\"v\":\"5\"}"
       }
     },
     {
       "key": "eval|bigint|bellNumbers#1: bellNumbers(8)",
       "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "Bell numbers and compositions should count with bigint. (#1875)",
+      "verdict": "by-design",
+      "note": "Bell numbers and compositions return exact bigint counts for bigint operands. (#1875)",
       "sample": {
         "mathjs": "{\"k\":\"number\",\"v\":4140}",
-        "native": "{\"k\":\"BigNumber\",\"v\":4140}"
+        "native": "{\"k\":\"bigint\",\"v\":\"4140\"}"
       }
     },
     {
@@ -3466,11 +3448,11 @@
     {
       "key": "eval|bigint|clone#2: clone(45 deg)",
       "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "Degree conversion requires an approximate irrational scale. (#1875)",
+      "verdict": "by-design",
+      "note": "An exact input scaled by pi has a decimal BigNumber magnitude in the native Unit. (#1875)",
       "sample": {
         "mathjs": "{\"k\":\"Unit\",\"v\":[{\"k\":\"number\",\"v\":0.7853981634},\"deg\"]}",
-        "native": "{\"k\":\"Unit\",\"v\":[{\"k\":\"Fraction\",\"v\":0.7853981634},\"deg\"]}"
+        "native": "{\"k\":\"Unit\",\"v\":[{\"k\":\"BigNumber\",\"v\":0.7853981634},\"deg\"]}"
       }
     },
     {
@@ -3512,11 +3494,11 @@
     {
       "key": "eval|bigint|composition#0: composition(5, 3)",
       "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "Bell numbers and compositions should count with bigint. (#1875)",
+      "verdict": "by-design",
+      "note": "Bell numbers and compositions return exact bigint counts for bigint operands. (#1875)",
       "sample": {
         "mathjs": "{\"k\":\"number\",\"v\":6}",
-        "native": "{\"k\":\"BigNumber\",\"v\":6}"
+        "native": "{\"k\":\"bigint\",\"v\":\"6\"}"
       }
     },
     {
@@ -3786,6 +3768,22 @@
       }
     },
     {
+      "key": "eval|bigint|factorial#0: 5!",
+      "cls": "ok->kind-differs",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":120}",
+        "native": "{\"k\":\"bigint\",\"v\":\"120\"}"
+      }
+    },
+    {
+      "key": "eval|bigint|factorial#2: 3!",
+      "cls": "ok->kind-differs",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":6}",
+        "native": "{\"k\":\"bigint\",\"v\":\"6\"}"
+      }
+    },
+    {
       "key": "eval|bigint|fft#0: fft([[1, 0], [1, 0]])",
       "cls": "ok->both-throw",
       "sample": {
@@ -3831,6 +3829,14 @@
       "sample": {
         "mathjs": "TypeError: Unexpected type of argument in function multiplyScalar (expected: bigint or string or boolean or number or Unit or BigNumber o...",
         "native": "{\"k\":\"Object\",\"v\":[[\"h\",{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Complex\",\"v\":[0.5,0]},{\"k\":\"Complex\",\"v\":[0.4999989542,0.002045318412]},{\"k\":\"Complex\",\"v\":[0.499995816..."
+      }
+    },
+    {
+      "key": "eval|bigint|gamma#1: 3!",
+      "cls": "ok->kind-differs",
+      "sample": {
+        "mathjs": "{\"k\":\"number\",\"v\":6}",
+        "native": "{\"k\":\"bigint\",\"v\":\"6\"}"
       }
     },
     {
@@ -3924,21 +3930,21 @@
     {
       "key": "eval|bigint|identity#0: identity(3)",
       "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "Collection initializers should construct bigint zero and one elements. (#1875)",
+      "verdict": "by-design",
+      "note": "Native collection initializers preserve bigint dimension operands in their zero and one entries (#1875).",
       "sample": {
         "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":0}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0},{\"k\":\"numbe...",
-        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":1},{\"k\":\"BigNumber\",\"v\":0},{\"k\":\"BigNumber\",\"v\":0}]},{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":0}..."
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"bigint\",\"v\":\"1\"},{\"k\":\"bigint\",\"v\":\"0\"},{\"k\":\"bigint\",\"v\":\"0\"}]},{\"k\":\"Array\",\"v\":[{\"k\":\"bigint\",\"v\":\"0\"},{\"k..."
       }
     },
     {
       "key": "eval|bigint|identity#1: identity(3, 5)",
       "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "Collection initializers should construct bigint zero and one elements. (#1875)",
+      "verdict": "by-design",
+      "note": "Native collection initializers preserve bigint dimension operands in their zero and one entries (#1875).",
       "sample": {
         "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":0}]},{\"k\":\"Ar...",
-        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":1},{\"k\":\"BigNumber\",\"v\":0},{\"k\":\"BigNumber\",\"v\":0},{\"k\":\"BigNumber\",\"v\":0},{\"k\":\"BigNumber\",\"v..."
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"bigint\",\"v\":\"1\"},{\"k\":\"bigint\",\"v\":\"0\"},{\"k\":\"bigint\",\"v\":\"0\"},{\"k\":\"bigint\",\"v\":\"0\"},{\"k\":\"bigint\",\"v\":\"0\"}]..."
       }
     },
     {
@@ -4102,26 +4108,6 @@
       }
     },
     {
-      "key": "eval|bigint|mad#0: mad(10, 20, 30)",
-      "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "Order statistics should preserve bigint selections and exact rational interpolation. (#1875)",
-      "sample": {
-        "mathjs": "{\"k\":\"bigint\",\"v\":\"10\"}",
-        "native": "{\"k\":\"Fraction\",\"v\":10}"
-      }
-    },
-    {
-      "key": "eval|bigint|mad#1: mad([1, 2, 3])",
-      "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "Order statistics should preserve bigint selections and exact rational interpolation. (#1875)",
-      "sample": {
-        "mathjs": "{\"k\":\"bigint\",\"v\":\"1\"}",
-        "native": "{\"k\":\"Fraction\",\"v\":1}"
-      }
-    },
-    {
       "key": "eval|bigint|mapSlices#2: mapSlices(A, 2, prod)",
       "cls": "ok->both-throw",
       "sample": {
@@ -4167,26 +4153,6 @@
       "sample": {
         "mathjs": "IndexError: Index out of range (3 > 2)",
         "native": "IndexError: Index out of range (3 > 2)"
-      }
-    },
-    {
-      "key": "eval|bigint|median#0: median(5, 2, 7)",
-      "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "Order statistics should preserve bigint selections and exact rational interpolation. (#1875)",
-      "sample": {
-        "mathjs": "{\"k\":\"bigint\",\"v\":\"5\"}",
-        "native": "{\"k\":\"Fraction\",\"v\":5}"
-      }
-    },
-    {
-      "key": "eval|bigint|median#1: median([3, -1, 5, 7])",
-      "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "Order statistics should preserve bigint selections and exact rational interpolation. (#1875)",
-      "sample": {
-        "mathjs": "{\"k\":\"bigint\",\"v\":\"4\"}",
-        "native": "{\"k\":\"Fraction\",\"v\":4}"
       }
     },
     {
@@ -4282,29 +4248,29 @@
     {
       "key": "eval|bigint|ones#0: ones(3)",
       "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "Collection initializers should construct bigint zero and one elements. (#1875)",
+      "verdict": "by-design",
+      "note": "Native collection initializers preserve bigint dimension operands in their zero and one entries (#1875).",
       "sample": {
         "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":1}]}",
-        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"BigNumber\",\"v\":1},{\"k\":\"BigNumber\",\"v\":1},{\"k\":\"BigNumber\",\"v\":1}]}"
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"bigint\",\"v\":\"1\"},{\"k\":\"bigint\",\"v\":\"1\"},{\"k\":\"bigint\",\"v\":\"1\"}]}"
       }
     },
     {
       "key": "eval|bigint|ones#1: ones(3, 5)",
       "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "Collection initializers should construct bigint zero and one elements. (#1875)",
+      "verdict": "by-design",
+      "note": "Native collection initializers preserve bigint dimension operands in their zero and one entries (#1875).",
       "sample": {
         "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":1}]},{\"k\":\"Ar...",
-        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":1},{\"k\":\"BigNumber\",\"v\":1},{\"k\":\"BigNumber\",\"v\":1},{\"k\":\"BigNumber\",\"v\":1},{\"k\":\"BigNumber\",\"v..."
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"bigint\",\"v\":\"1\"},{\"k\":\"bigint\",\"v\":\"1\"},{\"k\":\"bigint\",\"v\":\"1\"},{\"k\":\"bigint\",\"v\":\"1\"},{\"k\":\"bigint\",\"v\":\"1\"}]..."
       }
     },
     {
       "key": "eval|bigint|ones#2: ones([2,3]) * 4.5",
-      "cls": "ok->both-throw",
+      "cls": "ok->mathjs-throws-native-returns",
       "sample": {
         "mathjs": "Error: Parameters in function ones must be positive integers",
-        "native": "Error: Parameters in function ones must be positive integers"
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":4.5},{\"k\":\"number\",\"v\":4.5},{\"k\":\"number\",\"v\":4.5}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":4.5},{\"k..."
       }
     },
     {
@@ -4417,32 +4383,22 @@
     },
     {
       "key": "eval|bigint|pow#3: pow([[1, 2], [4, 3]], 2)",
-      "cls": "ok->native-missing",
-      "verdict": "gap",
-      "note": "matrix algorithms that accept only number elements: pow(matrix, n), schur, lyap, sylvester with BigNumber or bigint entries (\"DenseMatrix nested array must contain numbers\", \"schur: only real (number) matrices\")",
+      "cls": "ok->kind-differs",
+      "verdict": "by-design",
+      "note": "Products of integer matrices keep bigint entries (#1875).",
       "sample": {
         "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":9},{\"k\":\"number\",\"v\":8}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":16},{\"k\":\"number\",\"v\":17}]}]}",
-        "native": "TypeError: DenseMatrix nested array must contain numbers; row 0 column 0 is bigint"
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"bigint\",\"v\":\"9\"},{\"k\":\"bigint\",\"v\":\"8\"}]},{\"k\":\"Array\",\"v\":[{\"k\":\"bigint\",\"v\":\"16\"},{\"k\":\"bigint\",\"v\":\"17\"}]}]}"
       }
     },
     {
       "key": "eval|bigint|pow#4: pow([[1, 2], [4, 3]], -1)",
-      "cls": "ok->native-missing",
-      "verdict": "gap",
-      "note": "matrix algorithms that accept only number elements: pow(matrix, n), schur, lyap, sylvester with BigNumber or bigint entries (\"DenseMatrix nested array must contain numbers\", \"schur: only real (number) matrices\")",
+      "cls": "ok->value-differs",
+      "verdict": "native-better",
+      "note": "The exact inverse contains fifths; integer division loses every entry (#1875).",
       "sample": {
         "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":0}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":0}]}]}",
-        "native": "TypeError: DenseMatrix nested array must contain numbers; row 0 column 0 is bigint"
-      }
-    },
-    {
-      "key": "eval|bigint|qr#0: qr([[1, -1,  4], [1,  4, -2], [1,  4,  2], [1,  -1, 0]])",
-      "cls": "kind-differs->native-missing",
-      "verdict": "gap",
-      "note": "number: \"bigint\": a non-integer number (pi, e) mixed with a bigint is converted to Fraction/BigNumber and throws \"Cannot implicitly convert\"; mathjs converts to number (numberFallback \"number\")",
-      "sample": {
-        "mathjs": "{\"k\":\"Object\",\"v\":[[\"Q\",{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0.5},{\"k\":\"number\",\"v\":-0.5},{\"k\":\"number\",\"v\":0.5},{\"k\":\"number\",\"v\":0.5...",
-        "native": "TypeError: Cannot implicitly convert a number to a Fraction when there will be a loss of precision (value: -1.9999999999999996). Use func..."
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Fraction\",\"v\":-0.6},{\"k\":\"Fraction\",\"v\":0.4}]},{\"k\":\"Array\",\"v\":[{\"k\":\"Fraction\",\"v\":0.8},{\"k\":\"Fraction\",\"v\"..."
       }
     },
     {
@@ -4467,16 +4423,6 @@
       "sample": {
         "mathjs": "{\"k\":\"number\",\"v\":4}",
         "native": "{\"k\":\"bigint\",\"v\":\"4\"}"
-      }
-    },
-    {
-      "key": "eval|bigint|randomInt#0: randomInt(10, 20)",
-      "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "randomInt returns a number for bigint bounds; the result should preserve bigint.",
-      "sample": {
-        "mathjs": "{\"k\":\"bigint\",\"v\":\"14\"}",
-        "native": "{\"k\":\"number\",\"v\":15}"
       }
     },
     {
@@ -4808,21 +4754,21 @@
     {
       "key": "eval|bigint|squeeze#0: a = zeros(3,2,1)",
       "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "Collection initializers should construct bigint zero and one elements. (#1875)",
+      "verdict": "by-design",
+      "note": "Native collection initializers preserve bigint dimension operands in their zero and one entries (#1875).",
       "sample": {
         "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0}]}]},{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",...",
-        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":0}]},{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":0}]}]},{\"k\":\"Array\",\"v\":[{\"k\":\"A..."
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"bigint\",\"v\":\"0\"}]},{\"k\":\"Array\",\"v\":[{\"k\":\"bigint\",\"v\":\"0\"}]}]},{\"k\":\"Array\",\"v\":[{\"k\":\"Arr..."
       }
     },
     {
       "key": "eval|bigint|squeeze#2: b = zeros(1,1,3)",
       "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "Collection initializers should construct bigint zero and one elements. (#1875)",
+      "verdict": "by-design",
+      "note": "Native collection initializers preserve bigint dimension operands in their zero and one entries (#1875).",
       "sample": {
         "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":0}]}]}]}",
-        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":0},{\"k\":\"BigNumber\",\"v\":0},{\"k\":\"BigNumber\",\"v\":0}]}]}]}"
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"bigint\",\"v\":\"0\"},{\"k\":\"bigint\",\"v\":\"0\"},{\"k\":\"bigint\",\"v\":\"0\"}]}]}]}"
       }
     },
     {
@@ -5070,21 +5016,21 @@
     {
       "key": "eval|bigint|zeros#0: zeros(3)",
       "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "Collection initializers should construct bigint zero and one elements. (#1875)",
+      "verdict": "by-design",
+      "note": "Native collection initializers preserve bigint dimension operands in their zero and one entries (#1875).",
       "sample": {
         "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":0}]}",
-        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"BigNumber\",\"v\":0},{\"k\":\"BigNumber\",\"v\":0},{\"k\":\"BigNumber\",\"v\":0}]}"
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"bigint\",\"v\":\"0\"},{\"k\":\"bigint\",\"v\":\"0\"},{\"k\":\"bigint\",\"v\":\"0\"}]}"
       }
     },
     {
       "key": "eval|bigint|zeros#1: zeros(3, 5)",
       "cls": "ok->kind-differs",
-      "verdict": "gap",
-      "note": "Collection initializers should construct bigint zero and one elements. (#1875)",
+      "verdict": "by-design",
+      "note": "Native collection initializers preserve bigint dimension operands in their zero and one entries (#1875).",
       "sample": {
         "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":0}]},{\"k\":\"Ar...",
-        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":0},{\"k\":\"BigNumber\",\"v\":0},{\"k\":\"BigNumber\",\"v\":0},{\"k\":\"BigNumber\",\"v\":0},{\"k\":\"BigNumber\",\"v..."
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"bigint\",\"v\":\"0\"},{\"k\":\"bigint\",\"v\":\"0\"},{\"k\":\"bigint\",\"v\":\"0\"},{\"k\":\"bigint\",\"v\":\"0\"},{\"k\":\"bigint\",\"v\":\"0\"}]..."
       }
     },
     {
@@ -5423,8 +5369,8 @@
       "verdict": "other-package",
       "note": "expression matrix literals are Arrays natively under the default matrix: \"Matrix\" (pass-2 package \"expression features\")",
       "sample": {
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":6},{\"k\":\"number\",\"v\":1}]}",
-        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":3}]}"
+        "mathjs": "<random draw: value not recorded>",
+        "native": "<random draw: value not recorded>"
       }
     },
     {
@@ -5433,8 +5379,8 @@
       "verdict": "other-package",
       "note": "expression matrix literals are Arrays natively under the default matrix: \"Matrix\" (pass-2 package \"expression features\")",
       "sample": {
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":3}]}",
-        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":1}]}"
+        "mathjs": "<random draw: value not recorded>",
+        "native": "<random draw: value not recorded>"
       }
     },
     {
@@ -5443,8 +5389,8 @@
       "verdict": "other-package",
       "note": "expression matrix literals are Arrays natively under the default matrix: \"Matrix\" (pass-2 package \"expression features\")",
       "sample": {
-        "mathjs": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":6},{\"k\":\"number\",\"v\":1}]}",
-        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":1}]}"
+        "mathjs": "<random draw: value not recorded>",
+        "native": "<random draw: value not recorded>"
       }
     },
     {
@@ -5653,8 +5599,8 @@
       "verdict": "equivalent",
       "note": "under matrix: \"Array\" the containers agree (the default-config kind difference disappears)",
       "sample": {
-        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":3}]}",
-        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":6}]}"
+        "mathjs": "<random draw: value not recorded>",
+        "native": "<random draw: value not recorded>"
       }
     },
     {
@@ -5663,8 +5609,8 @@
       "verdict": "equivalent",
       "note": "under matrix: \"Array\" the containers agree (the default-config kind difference disappears)",
       "sample": {
-        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":3}]}",
-        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":3}]}"
+        "mathjs": "<random draw: value not recorded>",
+        "native": "<random draw: value not recorded>"
       }
     },
     {
@@ -5673,8 +5619,8 @@
       "verdict": "equivalent",
       "note": "under matrix: \"Array\" the containers agree (the default-config kind difference disappears)",
       "sample": {
-        "mathjs": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":3}]}",
-        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":3},{\"k\":\"number\",\"v\":6}]}"
+        "mathjs": "<random draw: value not recorded>",
+        "native": "<random draw: value not recorded>"
       }
     },
     {
