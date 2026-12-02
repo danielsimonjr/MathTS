@@ -1,0 +1,8 @@
+{
+  "setCartesian": "returns a boxed matrix for a matrix-package matrix",
+  "setDifference": "returns a boxed matrix for a matrix-package matrix",
+  "setDistinct": "returns a boxed matrix for a matrix-package matrix",
+  "setIntersect": "returns a boxed matrix for a matrix-package matrix",
+  "setSymDifference": "returns a boxed matrix for a matrix-package matrix",
+  "setUnion": "returns a boxed matrix for a matrix-package matrix"
+}

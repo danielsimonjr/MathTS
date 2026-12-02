@@ -88,6 +88,14 @@ export { workerKernel } from './worker-kernels.js';
 
 // Geometry functions (pure math)
 export * from './geometry.js';
+export { knnClassify, knnRegress } from '../ml/dbscan-knn.js';
+export { slerp } from '../geometry-extra.js';
+export {
+  rayTriangleIntersect,
+  rayPlaneIntersect,
+  segmentSegmentClosest,
+} from '../geometry/intersect3d.js';
+export { kdTreeKNN, kdTreeRadius } from '../geometry/geometry-extra.js';
 export {
   quaternionToAxisAngle,
   quaternionFromRotationMatrix,
@@ -122,13 +130,20 @@ export * from './interpolation.js';
 
 // Numerical methods (root finding, optimization, ODE, curve fitting, etc.)
 export * from './numeric.js';
+export { fsolve, root } from '../numeric/fsolve.js';
+export { thomasSolve, toeplitzSolve, solveBanded } from '../numeric/structured-solvers.js';
+export { gradientAtExpression as gradientAt } from '../grad-forward.js';
 export { hessian, numericJacobian } from './numeric-derivatives.js';
 export { bfgs } from '../numeric/bfgs.js';
 export { gradientDescent, levenbergMarquardt, nelderMead } from '../optimization-extra.js';
+export { differentialEvolution, simulatedAnnealing } from '../numeric/global-optimizers.js';
+export { minimizeConstrained } from '../numeric/constrained.js';
 export { eigsh } from '../numeric/eigsh.js';
 export { nnls, lsqBounded } from '../numeric/nnls.js';
 export { cg, minres, gmres, bicgstab } from '../numeric/krylov.js';
 
+export { finiteDifferenceCoefficients } from '../numeric/finite-differences.js';
+export { frobeniusNumber } from '../numbertheory/diophantine.js';
 export {
   sturmSequenceExpression as sturmSequence,
   sturmRootCountExpression as sturmRootCount,
@@ -153,11 +168,23 @@ export { bellmanFord } from '../graph/traversal-centrality.js';
 export { isIsomorphic } from '../graph/community-coloring.js';
 export { tril, triu } from '../matrix/triangular-part.js';
 
+// Filter responses and transfer-function / state-space conversions.
+export {
+  impulseResponse,
+  stepResponse,
+  tf2ss,
+  tf2zpk,
+  ss2tf,
+  sos2tf,
+  cont2discrete,
+} from '../signal/system-response.js';
+
 // Distribution objects (factory functions returning Distribution objects)
 export * from './dist-objects.js';
 
 // Statistical hypothesis tests
 export * from './hypothesis.js';
+export { jackknife } from '../stats/nonparametric-extra.js';
 
 // Matrix operations (characteristic polynomial, RREF, Cholesky, etc.)
 export * from './matrix-ops.js';
@@ -175,12 +202,101 @@ export { typedString } from './string.js';
 export * from './probability.js';
 export { typedProbability } from './probability.js';
 
+// Expressions use the same exact integer operations as the native functions entry.
+export {
+  factorial,
+  stirlingS2,
+  bellNumbers,
+  catalan,
+  composition,
+  invmod,
+  isPrime,
+} from './exact-counting.js';
+
 // Unit dimensional-analysis functions (to, toBest)
 export * from './unit.js';
 export { typedUnit } from './unit.js';
+export {
+  covarianceExpression as cov,
+  correlationMatrixExpression as corrcoef,
+} from './covariance-expressions.js';
 
+export { orth } from '../linalg-svd-extra.js';
+export { svd } from '@danielsimonjr/mathts-matrix';
+export { svds } from '../numeric/svds.js';
+export { incompleteLU, incompleteCholesky } from '../numeric/krylov.js';
+export { cosm, sinm } from '../numeric/matrix-functions.js';
+export {
+  normalSampleExpression as mvnSample,
+  dirichletSampleExpression as dirichletSample,
+  wishartSampleExpression as wishartSample,
+  glmExpression as glm,
+} from './multivariate-expressions.js';
+export {
+  gmeanExpression as gmean,
+  hmeanExpression as hmean,
+  semExpression as sem,
+  variationExpression as variation,
+  trimmedMeanExpression as trimmedMean,
+  momentExpression as moment,
+  skewnessExpression as skewness,
+  kurtosisExpression as kurtosis,
+  ptpExpression as ptp,
+  describeExpression as describe,
+  histogramExpression as histogram,
+  fTestExpression as fTest,
+  jarqueBeraExpression as jarqueBera,
+  kruskalWallisExpression as kruskalWallis,
+  wilcoxonExpression as wilcoxon,
+} from './descriptive-expressions.js';
+export {
+  circulant,
+  companion,
+  toeplitz,
+  vander,
+  generalizedEig,
+  qz,
+  logdet,
+} from '../linalg-extra.js';
+export { ldl } from '../numeric/structured-solvers.js';
+export {
+  floydWarshall,
+  harmonicCentrality,
+  closenessCentrality,
+} from '../graph/traversal-centrality.js';
+export {
+  katzCentrality,
+  graphColoring,
+  louvainCommunities,
+  maxClique,
+} from '../graph/community-coloring.js';
+export { spectralClustering, kmeans } from '../clustering-extra.js';
+export { dbscan } from '../ml/dbscan-knn.js';
+export { voronoi } from '../geometry/voronoi.js';
+export {
+  spearman,
+  kendallTau,
+  linregress,
+  pearsonr,
+  spearmanr,
+  kendalltau,
+  kendallTauTest,
+} from '../descriptive-stats.js';
+export { linearRegression } from '../regression-extra.js';
+export { halfspaceIntersection } from '../geometry/halfspace-intersection.js';
+export { convexHull } from '../geometry/hull.js';
+export { delaunay } from '../geometry/delaunay.js';
+export { alphaShape } from '../geometry/alpha-shape.js';
+export { sphericalVoronoi } from '../geometry/spherical-voronoi.js';
+export { boundingBox, procrustes } from '../geometry/geometry-extra.js';
+export { fisherExact } from '../hypothesis-extra.js';
+export { chi2Contingency } from '../stats/inference-extra.js';
+export { cochranQ, mcnemar } from '../stats/inference-extra2.js';
+export { acf, detrend, ewma, movingAverage } from '../timeseries-extra.js';
+export { interpn } from '../numeric/interpn.js';
 export { rankdata, zscore } from '../descriptive-stats.js';
 export { gaussianProcessRegression, gpRegression } from '../stats/gaussian-process.js';
 export { ols } from '../ml/ols.js';
 export { logisticRegression } from '../ml/logistic-regression.js';
+export { mutualInformation } from '../stats/distances.js';
 export { ridge, lasso, elasticNet } from '../ml/regularized-regression.js';

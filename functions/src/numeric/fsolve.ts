@@ -9,8 +9,10 @@
  */
 
 import { NumericError } from '@danielsimonjr/mathts-core/internal';
-import { norm2 } from '@danielsimonjr/mathts-core';
+import { mathTyped, norm2 } from '@danielsimonjr/mathts-core';
 import { numericJacobian, type VectorField } from './numeric-jacobian.js';
+import { vectorResult } from '../typed/vector-transform.js';
+import { vectorCoordinates, type VectorMatrix } from '../typed/number-matrix.js';
 import { linsolve } from '../typed/numeric.js';
 
 /** Residual map for `fsolve` — vector form, or scalar in 1-D when `x0` is a number. */
@@ -114,11 +116,25 @@ function maxNorm(v: readonly number[]): number {
  * fsolve((v) => [v[0] ** 2 - v[1], v[0] + v[1] - 2], [0.5, 0.5]) // => ~[1, 1]
  * fsolve((x) => x * x - 2, 1) // => ~[√2] (scalar 1-D)
  */
-export function fsolve(
+function solveSystem(
   F: FsolveField,
   x0: number | readonly number[],
+  opts?: FsolveOptions
+): number[];
+function solveSystem(
+  F: FsolveField,
+  x0: VectorMatrix,
+  opts?: FsolveOptions
+): ReturnType<typeof vectorResult>;
+function solveSystem(
+  F: FsolveField,
+  x0: number | readonly number[] | VectorMatrix,
   opts: FsolveOptions = {}
-): number[] {
+): number[] | ReturnType<typeof vectorResult> {
+  if (typeof x0 === 'object' && x0 !== null && 'toArray' in x0) {
+    const guess = vectorCoordinates('fsolve', x0);
+    return vectorResult(x0, solveSystem(F, guess, opts));
+  }
   const tol = opts.tol ?? 1e-10;
   const maxIter = opts.maxIter ?? 100;
 
@@ -194,6 +210,12 @@ export function fsolve(
     message: `fsolve: failed to converge within ${iters} (max |F| = ${resid})`,
   });
 }
+
+/** Solve a nonlinear system while preserving a matrix starting point's storage. */
+export const fsolve = mathTyped('fsolve', {
+  'function, any': solveSystem,
+  'function, any, any': solveSystem,
+}) as unknown as typeof solveSystem;
 
 /** Alias for `fsolve` — `root(F, x0)` solves `F(x) = 0`. */
 export const root = fsolve;

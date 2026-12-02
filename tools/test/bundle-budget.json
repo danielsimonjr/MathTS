@@ -7,7 +7,7 @@
     "packages/workerpool/dist/worker.js": 26624,
     "packages/workerpool/package.json": 2816,
     "core/dist/index.js": 327680,
-    "core/dist/internal.js": 319488,
+    "core/dist/internal.js": 327680,
     "core/package.json": 2048,
     "matrix/dist/index.js": 249856,
     "matrix/package.json": 2816,
@@ -17,7 +17,7 @@
     "autograd/dist/index.js": 75776,
     "autograd/package.json": 2304,
     "functions/dist/index.js": 2555904,
-    "functions/dist/subpath-evaluate.js": 1867776,
+    "functions/dist/subpath-evaluate.js": 1998848,
     "functions/package.json": 3840,
     "functions/dist/wasm/mathts-as.wasm": 73728,
     "expression/dist/index.js": 401408,
@@ -180,19 +180,19 @@
       "label": "functions/evaluate",
       "import": "import { evaluate } from '@danielsimonjr/mathts-functions/evaluate';",
       "platform": "node",
-      "maxBytes": 1572864
+      "maxBytes": 1671168
     },
     {
       "label": "functions/evaluate three names",
       "import": "import { evaluate, parse, compileExpr } from '@danielsimonjr/mathts-functions/evaluate';",
       "platform": "node",
-      "maxBytes": 1572864
+      "maxBytes": 1671168
     },
     {
       "label": "functions barrel evaluate",
       "import": "import { evaluate } from '@danielsimonjr/mathts-functions';",
       "platform": "node",
-      "maxBytes": 1605632
+      "maxBytes": 1671168
     },
     {
       "label": "expression evaluate",
@@ -210,7 +210,7 @@
       "label": "compat create(all) browser",
       "import": "import { create, all } from '@danielsimonjr/mathts-compat';",
       "platform": "browser",
-      "maxBytes": 2555904
+      "maxBytes": 2621440
     }
   ]
 }

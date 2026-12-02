@@ -1,0 +1,7 @@
+{
+  "ceil": "returns a boxed matrix for a matrix-package matrix",
+  "fix": "returns a boxed matrix for a matrix-package matrix",
+  "floor": "returns a boxed matrix for a matrix-package matrix",
+  "isPrime": "returns a boxed matrix for a matrix-package matrix",
+  "nthRoot": "returns a boxed matrix for a matrix-package matrix"
+}
