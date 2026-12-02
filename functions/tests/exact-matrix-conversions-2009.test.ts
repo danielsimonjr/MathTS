@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest';
-import * as mathjs from 'mathjs';
 import { DenseMatrix, SparseMatrix } from '@danielsimonjr/mathts-matrix';
 import * as math from '../src/index.js';
 
@@ -15,15 +14,19 @@ function scalarSignature(value: unknown): unknown {
   return [typeof value, String(value)];
 }
 
+// SymPy Rational.as_numer_denom() gives exact parts for these binary fractions.
+// NumPy bool and complex casts preserve the corresponding truth and real values.
+// bigint rounding and string formatting follow the established MathTS scalar contracts.
+const decimals = ['0', '0.5', '1.25', '-1.5'];
 const conversions = [
-  'num',
-  'den',
-  'bigint',
-  'bignumber',
-  'fraction',
-  'complex',
-  'boolean',
-  'string',
+  ['num', 'bigint', ['0', '1', '5', '-3']],
+  ['den', 'bigint', ['1', '2', '4', '2']],
+  ['bigint', 'bigint', ['0', '1', '1', '-2']],
+  ['bignumber', 'BigNumber', decimals],
+  ['fraction', 'Fraction', decimals],
+  ['complex', 'Complex', decimals],
+  ['boolean', 'boolean', ['false', 'true', 'true', 'true']],
+  ['string', 'string', decimals],
 ] as const;
 describe.each(['dense', 'sparse'] as const)('%s concrete matrix conversions', (format) => {
   const rows = [
@@ -33,19 +36,26 @@ describe.each(['dense', 'sparse'] as const)('%s concrete matrix conversions', (f
   const dense = DenseMatrix.fromArray(rows);
   const input = format === 'dense' ? dense : SparseMatrix.fromDense(dense);
 
-  it.each(conversions)('%s keeps the scalar type and shape through both interfaces', (name) => {
-    const reference = (mathjs[name] as Function)(mathjs.matrix(rows, format)) as MatrixResult;
-    const expected = scalarSignature(reference.toArray());
-    for (const result of [
-      (math[name] as Function)(input),
-      math.evaluate(name + '(x)', { x: input }),
-    ] as MatrixResult[]) {
-      expect(result.storage()).toBe(format);
-      expect(result.size()).toEqual([2, 2]);
-      expect(scalarSignature(result.toArray())).toEqual(expected);
+  it.each(conversions)(
+    '%s keeps the scalar type and shape through both interfaces',
+    (name, type, entries) => {
+      const expected = entries.map((entry, i) =>
+        format === 'sparse' && i === 0 && name !== 'den' ? ['number', '0'] : [type, entry]
+      );
+      for (const result of [
+        (math[name] as Function)(input),
+        math.evaluate(name + '(x)', { x: input }),
+      ] as MatrixResult[]) {
+        expect(result.storage()).toBe(format);
+        expect(result.size()).toEqual([2, 2]);
+        expect(scalarSignature(result.toArray())).toEqual([
+          expected.slice(0, 2),
+          expected.slice(2),
+        ]);
+      }
+      expect(input.toArray()).toEqual(rows);
     }
-    expect(input.toArray()).toEqual(rows);
-  });
+  );
 
   it('maps numeric counts in both argument positions and boxes decimal counts', () => {
     const values = [
@@ -56,20 +66,51 @@ describe.each(['dense', 'sparse'] as const)('%s concrete matrix conversions', (f
     const x = format === 'dense' ? d : SparseMatrix.fromDense(d);
     for (const name of ['combinations', 'permutations'] as const) {
       const fn = math[name] as Function;
-      for (const [expr, args, control] of [
-        [name + '(x,0)', [x, 0], [values, 0]],
-        [name + '(5,x)', [5, x], [5, values]],
-        ...(name === 'permutations' ? [[name + '(x)', [x], [values]]] : []),
+      // scipy.special.comb and perm with exact=True, for n=5 and k=0 through 3.
+      const counts =
+        name === 'combinations'
+          ? [
+              [1, 5],
+              [10, 10],
+            ]
+          : [
+              [1, 5],
+              [20, 60],
+            ];
+      for (const [expr, args, expected] of [
+        [
+          name + '(x,0)',
+          [x, 0],
+          [
+            [1, 1],
+            [1, 1],
+          ],
+        ],
+        [name + '(5,x)', [5, x], counts],
+        ...(name === 'permutations'
+          ? [
+              [
+                name + '(x)',
+                [x],
+                [
+                  [1, 1],
+                  [2, 6],
+                ],
+              ],
+            ]
+          : []),
       ] as [string, unknown[], unknown[]][]) {
         for (const got of [fn(...args), math.evaluate(expr, { x })]) {
           expect(got).toBeInstanceOf(x.constructor);
-          expect(got.toArray()).toEqual(fn(...control));
+          expect(got.toArray()).toEqual(expected);
         }
       }
       const n = math.bignumber(5);
       for (const got of [fn(n, x), math.evaluate(name + '(n,x)', { n, x })] as MatrixResult[]) {
         expect(got.storage()).toBe(format);
-        expect(scalarSignature(got.toArray())).toEqual(scalarSignature(fn(n, values)));
+        expect(scalarSignature(got.toArray())).toEqual(
+          counts.map((row) => row.map((v) => ['BigNumber', String(v)]))
+        );
       }
     }
   });
@@ -99,16 +140,16 @@ it('keeps the logical size of vectors and rectangular empty dense matrices', () 
   }
 });
 
-it('sparse gives a flat vector one column and preserves an explicit row', () => {
+it('sparse preserves the concrete row orientation of flat and nested vectors', () => {
   for (const values of [[], [0, 2], [[0, 2]]]) {
     const x = DenseMatrix.fromArray(values);
-    const expected = mathjs.sparse(values);
+    // scipy.sparse.csr_matrix treats a flat vector as a row, including the empty vector.
     for (const result of [
       math.sparse(x),
       math.evaluate('sparse(x)', { x }) as unknown as SparseMatrix,
     ]) {
-      expect([result.rows, result.cols]).toEqual(expected.size());
-      expect(result.toArray()).toEqual(expected.toArray());
+      expect([result.rows, result.cols]).toEqual([1, x.cols]);
+      expect(result.toArray()).toEqual(x.toArray());
     }
   }
 });

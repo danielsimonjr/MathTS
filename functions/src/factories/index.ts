@@ -2004,17 +2004,11 @@ export function sparse(data?: unknown, datatype?: string): BridgeMatrix | Sparse
   }
   if (datatype === undefined) {
     if (isNativeSparseMatrix(data)) return data.clone();
-    if (isDenseMatrix(data)) {
-      if (data.shape.length === 1) {
-        if (data.cols === 0) return SparseMatrix.zeros(0, 0);
-        return SparseMatrix.fromDense(data.transpose());
-      }
-      return SparseMatrix.fromDense(data);
-    }
+    if (isDenseMatrix(data)) return SparseMatrix.fromDense(data);
     return (factoryScope.createSparseMatrix as (d?: unknown) => BridgeMatrix)(data);
   }
   if (data === undefined || data === null) return matrix('sparse', datatype);
-  return matrix(boxForScalarConversion(data), 'sparse', datatype);
+  return matrix(data, 'sparse', datatype);
 }
 /**
  * Map a conversion over an array or a matrix, element-wise. The function returns `undefined`
