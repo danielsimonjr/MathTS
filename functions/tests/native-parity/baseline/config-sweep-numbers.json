@@ -7,8 +7,8 @@
     "kind-differs->ok": 3,
     "mathjs-throws-native-returns": 4,
     "ok": 65,
-    "ok->both-throw": 9,
-    "ok->mathjs-throws-native-returns": 48,
+    "ok->both-throw": 10,
+    "ok->mathjs-throws-native-returns": 47,
     "ok->value-differs": 28,
     "same-as-default": 6029,
     "value-differs": 2
@@ -624,7 +624,7 @@
       "sample": {
         "args": "[1,2], unit(90 deg)",
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[-2,0]},{\"k\":\"Complex\",\"v\":[1,0]}]}"
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":-2},{\"k\":\"BigNumber\",\"v\":1}]}"
       }
     },
     {
@@ -633,7 +633,7 @@
       "sample": {
         "args": "[1,0,0], unit(90 deg), [0,0,1]",
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[-2.062788257e-11,0]},{\"k\":\"Complex\",\"v\":[1,0]},{\"k\":\"Complex\",\"v\":[0,0]}]}"
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":1.539082031e-64},{\"k\":\"BigNumber\",\"v\":1},{\"k\":\"BigNumber\",\"v\":0}]}"
       }
     },
     {
@@ -642,7 +642,7 @@
       "sample": {
         "args": "[1,0,0], unit(90 deg), dense([0,0,1])",
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Complex\",\"v\":[-2.062788257e-11,0]},{\"k\":\"Complex\",\"v\":[1,0]},{\"k\":\"Complex\",\"v\":[0,0]}]}"
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"BigNumber\",\"v\":1.539082031e-64},{\"k\":\"BigNumber\",\"v\":1},{\"k\":\"BigNumber\",\"v\":0}]}"
       }
     },
     {
@@ -651,7 +651,7 @@
       "sample": {
         "args": "dense([1,2]), unit(90 deg)",
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Complex\",\"v\":[-2,0]},{\"k\":\"Complex\",\"v\":[1,0]}]}"
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"BigNumber\",\"v\":-2},{\"k\":\"BigNumber\",\"v\":1}]}"
       }
     },
     {
@@ -660,16 +660,16 @@
       "sample": {
         "args": "dense([1,0,0]), unit(90 deg), [0,0,1]",
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Complex\",\"v\":[-2.062788257e-11,0]},{\"k\":\"Complex\",\"v\":[1,0]},{\"k\":\"Complex\",\"v\":[0,0]}]}"
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"BigNumber\",\"v\":1.539082031e-64},{\"k\":\"BigNumber\",\"v\":1},{\"k\":\"BigNumber\",\"v\":0}]}"
       }
     },
     {
       "key": "Fraction|rotate(Matrix,Unit,Matrix)",
-      "cls": "ok->mathjs-throws-native-returns",
+      "cls": "ok->both-throw",
       "sample": {
-        "args": "dense([-1,0.5,3]), unit(90 deg), dense([-1,0.5,3])",
-        "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Complex\",\"v\":[-1,0]},{\"k\":\"Complex\",\"v\":[0.5,0]},{\"k\":\"Complex\",\"v\":[3,0]}]}"
+        "args": "dense([1,2]), unit(2 m), dense([1,2])",
+        "mathjs": "RangeError: Vector must be of dimensions 1x3",
+        "native": "RangeError: Vector must be of dimensions 1x3"
       }
     },
     {
@@ -678,7 +678,7 @@
       "sample": {
         "args": "unit(90 deg)",
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[-2.062788257e-11,0]},{\"k\":\"Complex\",\"v\":[-1,0]}]},{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[1,0]},{..."
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":1.539082031e-64},{\"k\":\"BigNumber\",\"v\":-1}]},{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":1},{\"k\":\"Bi..."
       }
     },
     {
@@ -687,7 +687,7 @@
       "sample": {
         "args": "unit(90 deg), [0,0,1]",
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[-2.062788257e-11,0]},{\"k\":\"Complex\",\"v\":[-1,0]},{\"k\":\"Complex\",\"v\":[0,0]}]},{\"k\":\"Array\",\"v\":[{\"k\":\"C..."
+        "native": "{\"k\":\"Array\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":1.539082031e-64},{\"k\":\"BigNumber\",\"v\":-1},{\"k\":\"BigNumber\",\"v\":0}]},{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumbe..."
       }
     },
     {
@@ -696,7 +696,7 @@
       "sample": {
         "args": "unit(90 deg), [0,0,1], \"dense\"",
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[-2.062788257e-11,0]},{\"k\":\"Complex\",\"v\":[-1,0]},{\"k\":\"Complex\",\"v\":[0,0]}]},{\"k\":\"Array\",\"v\":[{..."
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":1.539082031e-64},{\"k\":\"BigNumber\",\"v\":-1},{\"k\":\"BigNumber\",\"v\":0}]},{\"k\":\"Array\",\"v\":[{\"k\":\"Bi..."
       }
     },
     {
@@ -705,7 +705,7 @@
       "sample": {
         "args": "unit(90 deg), dense([0,0,1])",
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[-2.062788257e-11,0]},{\"k\":\"Complex\",\"v\":[-1,0]},{\"k\":\"Complex\",\"v\":[0,0]}]},{\"k\":\"Array\",\"v\":[{..."
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":1.539082031e-64},{\"k\":\"BigNumber\",\"v\":-1},{\"k\":\"BigNumber\",\"v\":0}]},{\"k\":\"Array\",\"v\":[{\"k\":\"Bi..."
       }
     },
     {
@@ -714,7 +714,7 @@
       "sample": {
         "args": "unit(90 deg), dense([0,0,1]), \"dense\"",
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[-2.062788257e-11,0]},{\"k\":\"Complex\",\"v\":[-1,0]},{\"k\":\"Complex\",\"v\":[0,0]}]},{\"k\":\"Array\",\"v\":[{..."
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":1.539082031e-64},{\"k\":\"BigNumber\",\"v\":-1},{\"k\":\"BigNumber\",\"v\":0}]},{\"k\":\"Array\",\"v\":[{\"k\":\"Bi..."
       }
     },
     {
@@ -723,7 +723,7 @@
       "sample": {
         "args": "unit(90 deg), \"dense\"",
         "mathjs": "TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction...",
-        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[-2.062788257e-11,0]},{\"k\":\"Complex\",\"v\":[-1,0]}]},{\"k\":\"Array\",\"v\":[{\"k\":\"Complex\",\"v\":[1,0]},{..."
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":1.539082031e-64},{\"k\":\"BigNumber\",\"v\":-1}]},{\"k\":\"Array\",\"v\":[{\"k\":\"BigNumber\",\"v\":1},{\"k\":\"Bi..."
       }
     },
     {

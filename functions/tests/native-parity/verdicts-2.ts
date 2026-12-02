@@ -51,12 +51,14 @@ const DATATYPE = v(
   'other-package',
   'matrix(data, format, datatype) / sparse(data, datatype) ignore the datatype argument (pass-2 package "expression features")'
 );
+const IRRATIONAL_UNIT = v(
+  'by-design',
+  'An exact input scaled by pi has a decimal BigNumber magnitude in the native Unit. (#1875)'
+);
 
 export const EXAMPLE_VERDICTS: Readonly<Record<string, Verdict>> = {
-  'eval|bigint|atan2#1: angle = 60 deg in rad': v(
-    'gap',
-    'The radian magnitude contains pi; its finite Fraction is only an approximation.'
-  ),
+  'eval|bigint|atan2#1: angle = 60 deg in rad': IRRATIONAL_UNIT,
+  'eval|bigint|clone#2: clone(45 deg)': IRRATIONAL_UNIT,
   'eval|default|eigs#1: eigs([[1, 2, 3], [4, 5, 6], [7, 8, 9]], { precision: 1e-6, eigenvectors: false })':
     v(
       'native-better',

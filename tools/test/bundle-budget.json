@@ -7,7 +7,7 @@
     "packages/workerpool/dist/worker.js": 26624,
     "packages/workerpool/package.json": 2816,
     "core/dist/index.js": 327680,
-    "core/dist/internal.js": 319488,
+    "core/dist/internal.js": 327680,
     "core/package.json": 2048,
     "matrix/dist/index.js": 249856,
     "matrix/package.json": 2816,

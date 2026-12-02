@@ -1,4 +1,4 @@
-import { isComplex, isUnit, typeOf } from '../../is.js';
+import { isComplex, isFraction, isUnit, typeOf } from '../../is.js';
 import { factory } from '../../factory.js';
 import { jsonTagged } from '../../json-tag.js';
 import { clone } from '../../object.js';
@@ -382,18 +382,22 @@ const buildUnitClass =
         : (new BigNumber(text) as unknown as BigNumberValue);
     }
 
-    /**
-     * An exact scale as a BigNumber at the configured precision (π from `piAt()`), or
-     * undefined for a factor of any other irrational, which has no BigNumber constant here.
-     */
-    function exactToBigNumber(scale: ExactScale): Numeric | undefined {
-      const powerOfPi = irrationalPower(scale, 'pi');
-      if (Object.keys(scale.irrationals).length !== (powerOfPi === 0 ? 0 : 1)) return undefined;
-      let v = bigNumberFromText(scale.num.toString()).div(bigNumberFromText(scale.den.toString()));
-      if (powerOfPi === 0) return v as unknown as Numeric;
-      const pi = bigNumberFromText(CoreBigNumber.piAt().toString());
-      for (let k = 0; k < Math.abs(powerOfPi); k++) v = powerOfPi > 0 ? v.times(pi) : v.div(pi);
-      return v as unknown as Numeric;
+    /** Evaluate the rational coefficient and named irrational powers in decimal arithmetic. */
+    function exactToBigNumber(scale: ExactScale): Numeric {
+      let value = bigNumberFromText(scale.num.toString()).div(
+        bigNumberFromText(scale.den.toString())
+      );
+      for (const name of ['pi', 'ln2'] as const) {
+        const exponent = irrationalPower(scale, name);
+        if (exponent === 0) continue;
+        const constant = bigNumberFromText(
+          (name === 'pi' ? CoreBigNumber.piAt() : CoreBigNumber.ln2At()).toString()
+        );
+        for (let k = 0; k < Math.abs(exponent); k++) {
+          value = exponent > 0 ? value.times(constant) : value.div(constant);
+        }
+      }
+      return value as unknown as Numeric;
     }
 
     /**
@@ -452,8 +456,7 @@ const buildUnitClass =
     }
 
     /**
-     * An exact scale as a Fraction or a BigNumber, or undefined for another type, a Fraction
-     * times π, or a factor of ln 2.
+     * Rational scales can stay Fraction. BigNumber scales include the named irrational powers.
      */
     function exactAs(scale: ExactScale, type: string): Numeric | undefined {
       if (type === 'Fraction') {
@@ -468,7 +471,7 @@ const buildUnitClass =
     /**
      * `value × scale` (normalize a reading) or `value / scale` (denormalize a
      * normalized value) with one rounding, or undefined when the value's type has
-     * no exact route (Complex, a Fraction times π, ±0, a non-finite number); the
+     * no exact route (Complex, ±0, or a non-finite number); the
      * caller then takes the float route. A reading is the decimal it prints as, so
      * `72` in `mN/m` is 0.072 and `1` in `g/cm^3` is 1000. A normalized value is a
      * computed double, so it is taken at its exact binary value: 0 degC in degF
@@ -484,6 +487,14 @@ const buildUnitClass =
         const x = divide ? binaryExactScale(value) : exactScaleOf(value);
         return roundExactScale(
           divide ? divideExactScales(x, scale) : multiplyExactScales(x, scale)
+        );
+      }
+      if (isFraction(value) && !isRationalScale(scale)) {
+        const { numerator, denominator } = value as FractionValue;
+        if (numerator === 0n) return value;
+        const magnitude = ratioExactScale(numerator, denominator);
+        return exactToBigNumber(
+          divide ? divideExactScales(magnitude, scale) : multiplyExactScales(magnitude, scale)
         );
       }
       const factor = exactAs(scale, typeOf(value));
