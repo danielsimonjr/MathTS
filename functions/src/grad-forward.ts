@@ -14,7 +14,9 @@
  * scalar derivative of an ordinary numeric function at a point, with no finite
  * differences and no manual tape.
  */
-import { Dual, isDual } from '@danielsimonjr/mathts-core';
+import { Dual, isDual, mathTyped } from '@danielsimonjr/mathts-core';
+import { numberVector, type VectorMatrix } from './typed/number-matrix.js';
+import { matrixVector, vectorResult, type OutputMatrix } from './typed/vector-transform.js';
 
 /** Function of one dual number, as the forward-mode derivative helpers take it. */
 export type DualFn = (x: Dual) => Dual;
@@ -43,13 +45,25 @@ export function valueAndDerivativeAt(fn: DualFn, x0: number): { value: number; d
 
 /**
  * Gradient of `fn: ℝⁿ → ℝ` at `x` by n forward passes (seed one coordinate at a
- * time). `fn` receives an array of `Dual`s and must return a scalar `Dual`.
+ * time). `fn` receives an array of `Dual`s and must return a scalar `Dual`. A matrix
+ * point returns the gradient in that same orientation and storage.
  */
-export function gradientAt(fn: (x: Dual[]) => Dual, x: readonly number[]): number[] {
+export function gradientAt(fn: (x: Dual[]) => Dual, point: readonly number[]): number[];
+export function gradientAt(fn: (x: Dual[]) => Dual, point: VectorMatrix): OutputMatrix;
+export function gradientAt(
+  fn: (x: Dual[]) => Dual,
+  point: readonly number[] | VectorMatrix
+): number[] | OutputMatrix {
+  const x = matrixVector(point) ? numberVector('gradientAt', point) : point;
   const grad = new Array<number>(x.length);
   for (let k = 0; k < x.length; k++) {
     const duals = x.map((xi, i) => (i === k ? Dual.variable(xi) : Dual.constant(xi)));
     grad[k] = evaluateDual('gradientAt', fn, duals).deriv;
   }
-  return grad;
+  return matrixVector(point) ? vectorResult(point, grad) : grad;
 }
+
+/** Keep the point's matrix storage when evaluating a gradient expression. */
+export const gradientAtExpression = /* @__PURE__ */ mathTyped('gradientAt', {
+  'function, any': gradientAt,
+});

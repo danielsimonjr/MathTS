@@ -253,8 +253,8 @@ describe('pickRandom with an options object', () => {
     const picks = call(pickRandom, matrix([1, 2, 3]), {
       number: 50,
       weights: matrix([0, 0, 1]),
-    }) as number[];
-    expect(picks).toEqual(new Array(50).fill(3));
+    }) as { toArray(): unknown[] };
+    expect(picks.toArray()).toEqual(new Array(50).fill(3));
   });
 
   it('ignores an unknown key, as mathjs does', () => {

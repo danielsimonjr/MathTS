@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { EXPRESSION_SCOPE_OMIT } from '@danielsimonjr/mathts-expression';
+import { chainableNamespace } from '../../src/factories/evaluate.js';
 import {
   byKey,
   countBy,
@@ -386,9 +387,54 @@ function surfaceGaps(): { entries: SurfaceEntry[]; extra: Record<string, number>
           })
         );
     }
-    extra[s.surface] = [...mine].filter((n) => !theirs.has(n)).length;
+    // The Chain extras grow with each native function, so a count conflicts between parallel
+    // changes. The test of `chainExtras` pins those names instead.
+    if (s.surface !== 'Chain') extra[s.surface] = [...mine].filter((n) => !theirs.has(n)).length;
   }
   return { entries, extra };
+}
+
+// ---------------------------------------------------------------------------
+// Chain extras
+// ---------------------------------------------------------------------------
+
+/**
+ * Native `Chain` members that mathjs lacks and that are no chainable native function, with
+ * the reason. Each other extra must be a chainable native function.
+ */
+const CHAIN_OTHER_EXTRAS: ReadonlySet<string> = new Set([
+  // An own method of the native Chain class.
+  'pipe',
+  // Members of the factory scope that the Chain class proxies when it is built.
+  'createDenseMatrix',
+  'createSparseMatrix',
+  'math',
+  'mathWithTransform',
+  'nodeOperations',
+  'simplifyUtil',
+]);
+
+/**
+ * True for a name that the native `chain` proxies as a method: the rule of
+ * `src/type/chain/native-chain.ts` (a function, not a class, not a factory constructor and
+ * not `isChain`).
+ */
+function isChainableFunction(name: string, value: unknown): boolean {
+  return (
+    typeof value === 'function' &&
+    !/^[A-Z]/.test(name) &&
+    !name.startsWith('create') &&
+    !name.startsWith('factory_') &&
+    name !== 'isChain'
+  );
+}
+
+/** The native `Chain` members, and the sorted members that the mathjs `Chain` lacks. */
+function chainExtras(): { extras: string[]; members: Set<string> } {
+  const chainOf = (ns: Rec): Set<string> => protoNames(call(ns, 'chain', 2));
+  const members = chainOf(native);
+  const theirs = chainOf(oracle);
+  return { extras: [...members].filter((n) => !theirs.has(n)).sort(), members };
 }
 
 // ---------------------------------------------------------------------------
@@ -453,5 +499,23 @@ describe('native parity: names and class surfaces', () => {
     expect(current.expression).toEqual(base.expression);
     expect(current.classes).toEqual(base.classes);
     expect(current.counts).toEqual(base.counts);
+  });
+
+  it('the baseline holds no Chain extra count (chainExtras pins the names)', () => {
+    expect(Object.keys(current.nativeExtraPrototypeNames)).not.toContain('Chain');
+    expect(
+      Object.keys(readBaseline<SurfaceBaseline>(NAME).nativeExtraPrototypeNames)
+    ).not.toContain('Chain');
+  });
+
+  it('the native Chain extras are the chainable native functions, and each such function is a method', () => {
+    const { extras, members } = chainExtras();
+    expect(extras.filter((n) => !isChainableFunction(n, native[n]))).toEqual(
+      [...CHAIN_OTHER_EXTRAS].sort()
+    );
+    const ns = chainableNamespace();
+    expect(Object.keys(ns).filter((n) => isChainableFunction(n, ns[n]) && !members.has(n))).toEqual(
+      []
+    );
   });
 });

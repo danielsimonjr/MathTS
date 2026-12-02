@@ -1,3 +1,10 @@
+import { vertexStatistic } from '../graph/vertex-results.js';
+import { mathTyped } from '@danielsimonjr/mathts-core';
+import { isSparseMatrix as isNativeSparse } from '@danielsimonjr/mathts-matrix';
+import { isSparseMatrix as isBoxedSparse } from '../utils/is.js';
+import { denseOfSize, sparseOfSize } from '../factories/matrix-bridge.js';
+import { matrixVector, vectorResult, type OutputMatrix } from '../typed/vector-transform.js';
+import { collectionSize, vectorMatrixEntries, type VectorMatrix } from '../typed/number-matrix.js';
 import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 /**
  * Density-based clustering (DBSCAN) + k-nearest-neighbour classifier/regressor
@@ -45,12 +52,13 @@ function regionQuery(points: number[][], i: number, eps: number): number[] {
  * dbscan([[0, 0], [0.1, 0.1], [10, 10], [50, 50]], 1.0, 2)
  * // => [0, 0, -1, -1]  (one 2-point cluster, two noise points)
  */
-export function dbscan(
-  pointsInput: NativeMatrixInput<number[][]>,
-  eps: number,
-  minPts: number
-): number[] {
-  const points: number[][] = nativeMatrixRows(pointsInput);
+export const dbscan = /* @__PURE__ */ vertexStatistic(
+  'dbscan',
+  ['any, number, number'],
+  dbscanValue
+);
+
+function dbscanValue(points: number[][], eps: number, minPts: number): number[] {
   const n = points.length;
   const labels = new Array<number>(n).fill(-2); // -2 = unvisited, -1 = noise, >= 0 = cluster id
   let clusterId = -1;
@@ -109,6 +117,54 @@ function kNearestIndices(train: number[][], q: number[], k: number): number[] {
   return rankNearest(train, q, k, euclidean);
 }
 
+function nearestPredictor<T extends string | number>(
+  name: string,
+  predict: (train: number[][], labels: T[], query: number[][], k: number) => T[]
+) {
+  const run = (
+    train: NativeMatrixInput<number[][]>,
+    labels: T[] | VectorMatrix,
+    query: NativeMatrixInput<number[][]>,
+    k: number
+  ) => {
+    const flatLabels = matrixVector(labels) ? (vectorMatrixEntries(name, labels) as T[]) : labels;
+    const result = predict(nativeMatrixRows(train), flatLabels, nativeMatrixRows(query), k);
+    const container = [labels, query, train].find(matrixVector);
+    if (!container) return result;
+    if (result.every((label): label is T & number => typeof label === 'number'))
+      return vectorResult(container, result);
+    // Matrix-package classes store doubles; categorical predictions use the corresponding boxed storage.
+    const shape = collectionSize(container);
+    if (shape.length === 1) return denseOfSize(result, [result.length]);
+    const row = shape[0] === 1;
+    const data = row ? [result] : result.map((label) => [label]);
+    const dims = row ? [1, result.length] : [result.length, 1];
+    return isNativeSparse(container) || isBoxedSparse(container)
+      ? sparseOfSize(data, dims)
+      : denseOfSize(data, dims);
+  };
+  return mathTyped(name, { 'any, any, any, number': run }) as typeof predict &
+    ((
+      train: NativeMatrixInput<number[][]>,
+      labels: VectorMatrix,
+      query: NativeMatrixInput<number[][]>,
+      k: number
+    ) => OutputMatrix) &
+    ((
+      train: VectorMatrix,
+      labels: T[],
+      query: NativeMatrixInput<number[][]>,
+      k: number
+    ) => OutputMatrix) &
+    ((
+      train: NativeMatrixInput<number[][]>,
+      labels: T[],
+      query: VectorMatrix,
+      k: number
+    ) => OutputMatrix) &
+    typeof run;
+}
+
 /**
  * k-nearest-neighbour classifier: majority vote of the `k` closest training
  * points (Euclidean distance). Ties are broken by the label of the single
@@ -120,14 +176,14 @@ function kNearestIndices(train: number[][], q: number[], k: number): number[] {
  * @param k - Number of neighbors
  * @returns Predicted label per query row
  */
-export function knnClassify(
-  trainInput: NativeMatrixInput<number[][]>,
+export const knnClassify = /* @__PURE__ */ nearestPredictor('knnClassify', knnClassifyValue);
+
+function knnClassifyValue(
+  train: number[][],
   labels: (number | string)[],
-  queryInput: NativeMatrixInput<number[][]>,
+  query: number[][],
   k: number
 ): (number | string)[] {
-  const query: number[][] = nativeMatrixRows(queryInput);
-  const train: number[][] = nativeMatrixRows(trainInput);
   return query.map((q) => {
     const idx = kNearestIndices(train, q, k);
     const counts = new Map<number | string, number>();
@@ -163,14 +219,14 @@ export function knnClassify(
  * @param k - Number of neighbors
  * @returns Predicted (mean) target per query row
  */
-export function knnRegress(
-  trainInput: NativeMatrixInput<number[][]>,
+export const knnRegress = /* @__PURE__ */ nearestPredictor('knnRegress', knnRegressValue);
+
+function knnRegressValue(
+  train: number[][],
   targets: number[],
-  queryInput: NativeMatrixInput<number[][]>,
+  query: number[][],
   k: number
 ): number[] {
-  const query: number[][] = nativeMatrixRows(queryInput);
-  const train: number[][] = nativeMatrixRows(trainInput);
   return query.map((q) => {
     const idx = kNearestIndices(train, q, k);
     const sum = idx.reduce((acc, i) => acc + targets[i], 0);
