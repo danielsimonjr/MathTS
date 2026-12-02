@@ -130,6 +130,9 @@ A native function returns the class of its matrix operand when the operation sup
 - Matrix-package `DenseMatrix` and `SparseMatrix` store numbers. Results with booleans, strings, Complex, BigNumber or Fraction entries use storage that can represent those entries.
 - `add`, `subtract`, `multiply`, `divide` and `mod` preserve a matrix-package operand's class when the other argument is a JavaScript number, in either order. A sparse result may gain stored entries when implicit zeros become nonzero. Scalar division by a square matrix multiplies the scalar by its inverse.
 - For numeric `setCartesian`, `setDifference`, `setDistinct`, `setIntersect`, `setSymDifference` and `setUnion` results, the first matrix operand determines the result family. A matrix-package result uses one column for flat sets and two for Cartesian pairs. Results with non-number entries use boxed storage.
+- With a native matrix and a JavaScript number, `ceil`, `floor` and `fix` preserve the matrix class where the result can use it. A sparse operand can yield a dense result when signed zeros must be retained.
+- `lsolve`, `lusolve` and `usolve` return a native dense column for numeric solutions from native sparse coefficients. Boxed right-hand sides and exact or complex solutions retain their existing result classes.
+- `isPrime` returns a boxed boolean mask for a native sparse operand.
 
 Read dimensions from dense `shape` or sparse `rows` and `cols`. Use `toArray()` to read entries from either class. Scalar and structured results retain their documented form.
 
@@ -137,9 +140,9 @@ Read dimensions from dense `shape` or sparse `rows` and `cols`. Use `toArray()` 
 
 Some factory paths still box matrix-package operands. The remaining cases are tracked in [#2005](https://github.com/danielsimonjr/MathTS/issues/2005).
 
-- `ceil`, `floor` and `fix` with a digits operand, `isPrime`, and `nthRoot` with two matrices.
+- Directed rounding with collection precision arguments, and `nthRoot` with two matrices.
 - `compareText` and `equalText`.
-- `concat`, `corr`, `diff`, `kron`, `lyap`, `sqrtm`, `sylvester`, `pow`, `gcd` with scalars, `lsolve`, `lusolve` and `usolve` for affected matrix-package operands.
+- `concat`, `corr`, `diff`, `kron`, `lyap`, `sqrtm`, `sylvester`, `pow`, `gcd` with scalars for affected matrix-package operands.
 - Arithmetic on mixed matrix and Array operands where dispatch still produces a boxed result.
 - `matrixFromRows`, `matrixFromColumns`, `apply`, `mapSlices`, `diag`, `intersect` and `map`, as recorded in the collection difference fixtures.
 
