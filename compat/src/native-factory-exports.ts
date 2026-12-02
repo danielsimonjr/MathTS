@@ -1,3 +1,6 @@
+import { CompatComplexBase } from './mathjs-complex-prototype.js';
+import type { Complex } from '@danielsimonjr/mathts-core';
+import { compatTrigSignatures } from './complex-trig-signatures.js';
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
 import { compatHelpDocForSearch } from './compat-help.js';
 import { instanceSymbols } from './instance-symbols.js';
@@ -11,28 +14,71 @@ const factories = /* #__PURE__ */ factory_compatBridge.compatFactoryExports();
 type ConstructorFactory<T> = ReturnType<typeof factory<Record<string, unknown>, T>>;
 type CompatFactoryExports = ReturnType<typeof factory_compatBridge.compatFactoryExports>;
 
+type CompatTrigName = Parameters<typeof compatTrigSignatures>[0];
+
+function compatTrigFactory<T extends CompatFactoryExports['createAcosh']>(
+  native: T,
+  name: CompatTrigName
+): T {
+  return factory(native.fn, native.dependencies, (scope: Record<string, unknown>) => {
+    const typed = scope.typed as ReturnType<typeof factory_compatBridge.createCompatTyped>;
+    return typed(
+      name,
+      compatTrigSignatures(
+        name,
+        native(scope),
+        (scope.Complex as typeof Complex | undefined) ?? CompatComplexBase
+      )
+    );
+  }) as unknown as T;
+}
+
 const mathjsCreateAcos: CompatFactoryExports['createAcos'] = factories.createAcos;
-const mathjsCreateAcosh: CompatFactoryExports['createAcosh'] = factories.createAcosh;
+const mathjsCreateAcosh: CompatFactoryExports['createAcosh'] = /* #__PURE__ */ compatTrigFactory(
+  factories.createAcosh,
+  'acosh'
+);
 const mathjsCreateAcot: CompatFactoryExports['createAcot'] = factories.createAcot;
 const mathjsCreateAcoth: CompatFactoryExports['createAcoth'] = factories.createAcoth;
 const mathjsCreateAcsc: CompatFactoryExports['createAcsc'] = factories.createAcsc;
-const mathjsCreateAcsch: CompatFactoryExports['createAcsch'] = factories.createAcsch;
+const mathjsCreateAcsch: CompatFactoryExports['createAcsch'] = /* #__PURE__ */ compatTrigFactory(
+  factories.createAcsch,
+  'acsch'
+);
 const mathjsCreateAsec: CompatFactoryExports['createAsec'] = factories.createAsec;
-const mathjsCreateAsech: CompatFactoryExports['createAsech'] = factories.createAsech;
+const mathjsCreateAsech: CompatFactoryExports['createAsech'] = /* #__PURE__ */ compatTrigFactory(
+  factories.createAsech,
+  'asech'
+);
 const mathjsCreateAsin: CompatFactoryExports['createAsin'] = factories.createAsin;
-const mathjsCreateAsinh: CompatFactoryExports['createAsinh'] = factories.createAsinh;
+const mathjsCreateAsinh: CompatFactoryExports['createAsinh'] = /* #__PURE__ */ compatTrigFactory(
+  factories.createAsinh,
+  'asinh'
+);
 const mathjsCreateAtan: CompatFactoryExports['createAtan'] = factories.createAtan;
 const mathjsCreateAtanh: CompatFactoryExports['createAtanh'] = factories.createAtanh;
-const mathjsCreateCos: CompatFactoryExports['createCos'] = factories.createCos;
-const mathjsCreateCosh: CompatFactoryExports['createCosh'] = factories.createCosh;
+const mathjsCreateCos: CompatFactoryExports['createCos'] = /* #__PURE__ */ compatTrigFactory(
+  factories.createCos,
+  'cos'
+);
+const mathjsCreateCosh: CompatFactoryExports['createCosh'] = /* #__PURE__ */ compatTrigFactory(
+  factories.createCosh,
+  'cosh'
+);
 const mathjsCreateCot: CompatFactoryExports['createCot'] = factories.createCot;
 const mathjsCreateCoth: CompatFactoryExports['createCoth'] = factories.createCoth;
 const mathjsCreateCsc: CompatFactoryExports['createCsc'] = factories.createCsc;
 const mathjsCreateCsch: CompatFactoryExports['createCsch'] = factories.createCsch;
 const mathjsCreateSec: CompatFactoryExports['createSec'] = factories.createSec;
 const mathjsCreateSech: CompatFactoryExports['createSech'] = factories.createSech;
-const mathjsCreateSin: CompatFactoryExports['createSin'] = factories.createSin;
-const mathjsCreateSinh: CompatFactoryExports['createSinh'] = factories.createSinh;
+const mathjsCreateSin: CompatFactoryExports['createSin'] = /* #__PURE__ */ compatTrigFactory(
+  factories.createSin,
+  'sin'
+);
+const mathjsCreateSinh: CompatFactoryExports['createSinh'] = /* #__PURE__ */ compatTrigFactory(
+  factories.createSinh,
+  'sinh'
+);
 const mathjsCreateTan: CompatFactoryExports['createTan'] = factories.createTan;
 const mathjsCreateTanh: CompatFactoryExports['createTanh'] = factories.createTanh;
 

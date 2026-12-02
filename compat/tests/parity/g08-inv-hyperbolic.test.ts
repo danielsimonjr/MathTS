@@ -1,6 +1,4 @@
-import { describe, expect, it } from 'vitest';
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { describe, it } from 'vitest';
 import { expectSame } from './differential.js';
 
 // Issue rows: #1558 (acoth/acsc/asec at 0), #1559 (asech branch cut), #1560 (Complex acsch).
@@ -89,17 +87,5 @@ describe('G08 differential grid', () => {
     expectSame('asech(complex(1, 2))', undefined, (L) =>
       (L.asech as (v: unknown) => unknown)((L.complex as (re: number, im: number) => unknown)(1, 2))
     );
-  });
-});
-
-// Native #1560 fix: `acsch` Complex uses `inverse().asinh()`, not a missing `x.acsch()`.
-describe('G08 native acsch wiring', () => {
-  it('functions acsch Complex path does not call x.acsch()', () => {
-    const src = readFileSync(
-      join(import.meta.dirname, '..', '..', '..', 'functions', 'src', 'trigonometry', 'acsch.ts'),
-      'utf8'
-    );
-    expect(src.includes('x.acsch()')).toBe(false);
-    expect(src.includes('inverse().asinh()')).toBe(true);
   });
 });

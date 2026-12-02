@@ -110,6 +110,7 @@ import {
   mapLinalgResult,
   promoteMatrixResult,
 } from './mathjs-linalg/index.js';
+import { namedCompatAcosh, namedCompatAsech } from './named-complex-trig.js';
 import * as mathFunctions from '@danielsimonjr/mathts-functions';
 import {
   createCompatArg,
@@ -1009,11 +1010,11 @@ export function create(
   const g08Overrides = applyG08CompatOverrides(
     {
       factory_asinh: mathFunctions.factory_asinh,
-      factory_acosh: mathFunctions.factory_acosh,
+      factory_acosh: namedCompatAcosh,
       factory_atanh: mathFunctions.factory_atanh,
       acoth: mathFunctions.acoth,
       acsch: mathFunctions.acsch,
-      asech: mathFunctions.asech,
+      asech: namedCompatAsech,
       factory_acsc: mathFunctions.factory_acsc,
       factory_asec: mathFunctions.factory_asec,
     },

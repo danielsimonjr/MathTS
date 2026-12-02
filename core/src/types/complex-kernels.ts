@@ -1267,21 +1267,32 @@ export function complexSinhParts(x: number, y: number, out: ComplexOut): void {
   out.im = Math.cosh(x) * s;
 }
 
-/**
- * sinh of an argument with an infinite or NaN part: the plain product formula, so `∞·0` gives
- * NaN where C99 G.6.2.5 gives a signed zero or an infinity. The compat package reproduces mathjs
- * (complex.js) through these methods, and its #1789 oracle sweep pins exactly these values for
- * `sin`, `cos`, `sinh` and `cosh`; the C99 values would need compat to carry its own copy.
- */
+/** C99 Annex G.6.2.5 limits for complex sinh. */
 function nonFiniteSinh(x: number, y: number, out: ComplexOut): void {
-  out.re = Math.sinh(x) * Math.cos(y);
-  out.im = Math.cosh(x) * Math.sin(y);
+  if (y === 0) {
+    out.re = x;
+    out.im = y;
+  } else if (!Number.isFinite(y)) {
+    out.re = x === 0 || Math.abs(x) === Infinity ? x : NaN;
+    out.im = NaN;
+  } else {
+    out.re = x * Math.cos(y);
+    out.im = Math.abs(x) * Math.sin(y);
+  }
 }
 
-/** cosh of an argument with an infinite or NaN part (see `nonFiniteSinh`). */
+/** C99 Annex G.6.2.4 limits for complex cosh. */
 function nonFiniteCosh(x: number, y: number, out: ComplexOut): void {
-  out.re = Math.cosh(x) * Math.cos(y);
-  out.im = Math.sinh(x) * Math.sin(y);
+  if (y === 0) {
+    out.re = Math.abs(x);
+    out.im = signbit(x) ? -y : y;
+  } else if (!Number.isFinite(y)) {
+    out.re = Math.abs(x) === Infinity ? Infinity : NaN;
+    out.im = x === 0 ? 0 : NaN;
+  } else {
+    out.re = Math.abs(x) * Math.cos(y);
+    out.im = x * Math.sin(y);
+  }
 }
 
 /** cosh(x + iy) = cosh x·cos y + i·sinh x·sin y into `out` (see `complexSinhParts`). */

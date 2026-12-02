@@ -1,3 +1,4 @@
+import { namedCompatSin as _sin, namedCompatCos as _cos } from './named-complex-trig.js';
 import { BigNumber as CompatBigNumber, compatDecimalResult } from './bignumber.js';
 import { tooFewArgumentsError, tooManyArgumentsError } from './mathjs-parity-g02.js';
 /**
@@ -58,8 +59,6 @@ import {
   abs as _abs,
   factory_exp as _exp,
   factory_log as _log,
-  factory_sin as _sin,
-  factory_cos as _cos,
   factory_tan as _tan,
   factory_asin as _asin,
   factory_acos as _acos,

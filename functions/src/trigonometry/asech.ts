@@ -59,13 +59,11 @@ export const createAsech = /* #__PURE__ */ factory(
             return asechNumber(x);
           }
 
-          // Not `new Complex(xInv, 0).acosh()`: compat reproduces mathjs through this factory, and
-          // its #1789 oracle sweep pins these values (see acosh.ts).
-          const ret = Math.sqrt(xInv * xInv - 1);
-          return new Complex(Math.log(ret - xInv), Math.PI);
+          // A negative real approaches the upper side of the real acosh cut.
+          if (x === 0) return new Complex(Infinity, Math.PI);
+          return new Complex(x, -0).asech();
         }
 
-        // asech(x) = acosh(1/x). The core Complex type has no asech method.
         return new Complex(1 / x, 0).acosh();
       },
 

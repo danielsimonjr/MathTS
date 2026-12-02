@@ -49,12 +49,6 @@ export const createAcosh = /* #__PURE__ */ factory(
         if (x >= 1 || config.predictable) {
           return acoshNumber(x);
         }
-        if (x <= -1) {
-          // Not `new Complex(x, 0).acosh()`, which is exact to an ulp: compat reproduces mathjs
-          // through this factory, and its #1789 oracle sweep pins these values (this formula loses
-          // half the digits near −1 and overflows below −1.3e154).
-          return new Complex(Math.log(Math.sqrt(x * x - 1) - x), Math.PI);
-        }
         return new Complex(x, 0).acosh();
       },
 

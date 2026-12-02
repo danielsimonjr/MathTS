@@ -12,17 +12,13 @@
  * and the packed-consumer checks, so a name dropped here fails CI.
  */
 export {
-  factory_acosh as acosh,
   factory_acot as acot,
   acoth,
   factory_acsc as acsc,
-  acsch,
   addScalar,
   and,
   apply,
   factory_asec as asec,
-  asech,
-  factory_asinh as asinh,
   factory_atanh as atanh,
   bellNumbers,
   bernoulli,
@@ -40,7 +36,6 @@ export {
   composition,
   concat,
   corr,
-  factory_cosh as cosh,
   factory_cot as cot,
   coth,
   count,
@@ -130,7 +125,6 @@ export {
   setSize,
   setSymDifference,
   sign,
-  factory_sinh as sinh,
   solveODE,
   sort,
   splitUnit,
@@ -149,3 +143,12 @@ export {
   xor,
   zpk2tf,
 } from '@danielsimonjr/mathts-functions';
+
+export {
+  namedCompatSinh as sinh,
+  namedCompatCosh as cosh,
+  namedCompatAsinh as asinh,
+  namedCompatAcosh as acosh,
+  namedCompatAsech as asech,
+  namedCompatAcsch as acsch,
+} from './named-complex-trig.js';

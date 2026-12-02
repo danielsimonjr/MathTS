@@ -50,7 +50,7 @@ describe('G08 native zero and Complex inverse hyperbolic fixes', () => {
     expect(c.im).toBe(-Infinity);
   });
 
-  it('acsch(complex) uses asinh(1/z) without calling a missing Complex.acsch', () => {
+  it('acsch(complex) agrees with asinh(1/z) for an ordinary argument', () => {
     const z = new Complex(1, 2);
     const r = acsch(z);
     expect(isComplex(r)).toBe(true);
