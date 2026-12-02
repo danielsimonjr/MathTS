@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BigNumber } from '@danielsimonjr/mathts-core';
+import { BigNumber, type Complex } from '@danielsimonjr/mathts-core';
 import { zpk2tf as nativeZpk2tf } from '@danielsimonjr/mathts-functions';
 import { bignumber, typeOf, zpk2tf } from '../../src/index.js';
 import { expectSame } from './differential.js';
@@ -52,11 +52,8 @@ describe('zpk2tf parity (#1589)', () => {
 
     const zeros = [bignumber(1), bignumber(2)];
     const poles = [bignumber(-1), bignumber(-2)];
-    expect(
-      zpk2tf(zeros, poles)
-        .flat()
-        .map((value) => typeOf(value))
-    ).toEqual(Array(6).fill('Complex'));
+    const shimCoefficients: [Complex[], Complex[]] = zpk2tf(zeros, poles);
+    expect(shimCoefficients.flat().map((value) => typeOf(value))).toEqual(Array(6).fill('Complex'));
     expect(
       nativeZpk2tf(zeros, poles)
         .flat()

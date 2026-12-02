@@ -2,7 +2,7 @@
  * Signal factories built with mathjs complex.js multiply/add/divide (#1589, compat-only).
  */
 import * as mathFunctions from '@danielsimonjr/mathts-functions';
-import { Complex, isBigNumber, mathTyped } from '@danielsimonjr/mathts-core';
+import { Complex, isBigNumber, mathTyped, type BigNumber } from '@danielsimonjr/mathts-core';
 import { createFreqz, createZpk2tf } from './all-factories.js';
 import { withMathjsComplexBinary, wrapZpk2tfGainTypes } from './mathjs-complex.js';
 import { withCompatComplexResults } from './complex-results.js';
@@ -55,8 +55,15 @@ export const compatFreqz = ((...args: unknown[]) => {
   return nativeCompatFreqz(...(args as Parameters<typeof nativeCompatFreqz>));
 }) as typeof mathFunctions.freqz;
 
-/** `zpk2tf` factory wired with complex.js add/multiply; gain types match mathjs. */
-export const compatZpk2tf = withCompatComplexResults(
+type CompatZpk2tf = ((
+  zeros: (number | BigNumber)[],
+  poles: (number | BigNumber)[],
+  gain?: number
+) => [Complex[], Complex[]]) &
+  typeof mathFunctions.zpk2tf;
+
+/** `zpk2tf` delegates the polynomial expansion to MathTS with MathJS gain and root handling. */
+export const compatZpk2tf: CompatZpk2tf = withCompatComplexResults(
   wrapZpk2tfGainTypes(
     wrapZpk2tfBigNumberRoots(
       createZpk2tf(
@@ -64,7 +71,7 @@ export const compatZpk2tf = withCompatComplexResults(
       ) as unknown as typeof mathFunctions.zpk2tf
     )
   )
-) as unknown as typeof mathFunctions.zpk2tf;
+) as unknown as CompatZpk2tf;
 
 /**
  * mathjs expands BigNumber roots through its Complex polynomial path. Native
