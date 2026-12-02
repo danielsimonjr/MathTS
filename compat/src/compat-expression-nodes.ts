@@ -21,7 +21,9 @@ import {
   ResultSet,
 } from '@danielsimonjr/mathts-expression';
 import type { MathNode } from '@danielsimonjr/mathts-expression';
+import type { JsonTypeTag } from '@danielsimonjr/mathts-core/internal';
 import { compatExpressionView } from './compat-expression-view.js';
+import { compatJsonTag } from './json-type-key.js';
 
 /** AST node constructors wired to one compat instance parse/compile scope (#1786). */
 export type CompatExpressionNodeConstructors = Record<string, new (...args: unknown[]) => MathNode>;
@@ -145,6 +147,15 @@ export function buildCompatExpressionNodeConstructors(
   for (const NodeClass of Object.values(nodes)) {
     const prototype = NodeClass.prototype as Record<string, unknown>;
     for (const member of NATIVE_ONLY_NODE_MEMBERS) delete prototype[member];
+    const serializer = Object.getOwnPropertyDescriptor(prototype, 'toJSON');
+    if (NodeClass === nodes.Node || typeof serializer?.value !== 'function') continue;
+    const toJSON = serializer.value as (this: MathNode) => JsonTypeTag;
+    Object.defineProperty(prototype, 'toJSON', {
+      ...serializer,
+      value(this: MathNode) {
+        return compatJsonTag(toJSON.call(this));
+      },
+    });
   }
   return nodes;
 }

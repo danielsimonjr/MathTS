@@ -18,7 +18,6 @@ import { isFraction as isCoreFraction } from '@danielsimonjr/mathts-core';
 import type { mathTyped } from '@danielsimonjr/mathts-core';
 import { deepMap, isIndex, isMatrix } from '@danielsimonjr/mathts-core/internal';
 import { newOperatorGuard } from './constructors-without-new.js';
-import { createHelpClass } from '@danielsimonjr/mathts-expression';
 import {
   createInstanceEvaluator,
   factory_compatBridge,
@@ -29,7 +28,7 @@ import {
   type PhysicsEvaluateOptions,
 } from '@danielsimonjr/mathts-functions';
 import { createCompatHelpEvaluate } from './help-evaluate.js';
-import { createCompatTypedHelp } from './compat-help.js';
+import { createCompatHelpClass, createCompatTypedHelp } from './compat-help.js';
 import { importFactory, type ImportOptions } from '@danielsimonjr/mathts-functions';
 import type { MathJSConfig } from './config-types.js';
 import { parserToJSON } from './compat-parser-json.js';
@@ -794,7 +793,7 @@ export function wireMathjsInstanceApi(
       }
     );
     type HelpCtor = new (doc: unknown) => unknown;
-    const Help = createHelpClass({ evaluate: helpEvaluate }) as unknown as HelpCtor;
+    const Help = createCompatHelpClass({ evaluate: helpEvaluate }) as unknown as HelpCtor;
     instance.Help = Help;
     instance.help = createCompatTypedHelp(
       instanceTyped as Parameters<typeof createCompatTypedHelp>[0],
@@ -1000,9 +999,7 @@ export function wireMathjsInstanceApi(
       compileTree: (expr: string, options?: PhysicsEvaluateOptions) =>
         evaluator.compile(expr, options),
     };
-    const ResultSetCtor = factory_compatBridge.constructors.ResultSet as new (
-      entries?: unknown[]
-    ) => unknown;
+    const ResultSetCtor = instance.ResultSet as new (entries?: unknown[]) => unknown;
     const factoryCtx = (): CompatFactoryCompileContext => ({
       mathWithTransform: factoryCompileMath,
       unitCtor: instance.Unit,

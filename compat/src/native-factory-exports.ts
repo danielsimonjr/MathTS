@@ -2,7 +2,10 @@ import { CompatComplexBase } from './mathjs-complex-prototype.js';
 import type { Complex } from '@danielsimonjr/mathts-core';
 import { compatTrigSignatures } from './complex-trig-signatures.js';
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
-import { compatHelpDocForSearch } from './compat-help.js';
+import { compatHelpDocForSearch, createCompatHelpClass } from './compat-help.js';
+import type { JsonTypeTag } from '@danielsimonjr/mathts-core/internal';
+import { ownSelectedImmutableDenseResults } from './compat-matrix-model.js';
+import { compatJsonTag } from './json-type-key.js';
 import { instanceSymbols } from './instance-symbols.js';
 import { createCompatFlatten as mathjsCreateFlatten } from './compat-flatten.js';
 
@@ -157,7 +160,7 @@ const createDenseMatrixClass: ConstructorFactory<
 > = /* #__PURE__ */ factory(
   'DenseMatrix',
   ['Matrix', 'config'],
-  () => factory_compatBridge.constructors.DenseMatrix,
+  () => instanceSymbols.DenseMatrix,
   { isClass: true }
 );
 
@@ -463,7 +466,7 @@ const createSparseMatrixClass: ConstructorFactory<
 > = /* #__PURE__ */ factory(
   'SparseMatrix',
   ['Matrix', 'isZero', 'numeric', 'typed'],
-  () => factory_compatBridge.constructors.SparseMatrix,
+  () => instanceSymbols.SparseMatrix,
   { isClass: true }
 );
 
@@ -1664,8 +1667,31 @@ const RelationalNodeDependencies: Pick<CompatFactoryExports, 'createRelationalNo
   createRelationalNode: mathjsCreateRelationalNode,
 };
 
+/** Keep each freshly generated class and its injected dependencies, including its clone and static factories. */
+function withCompatClassJson<C extends { prototype: { toJSON(): JsonTypeTag } }>(
+  native: ConstructorFactory<C>,
+  decorate?: (prototype: object, scope: Record<string, unknown>) => void
+): ConstructorFactory<C> {
+  return factory(
+    native.fn,
+    native.dependencies,
+    (scope: Record<string, unknown>) => {
+      const Constructor = native(scope);
+      const nativeToJSON = Constructor.prototype.toJSON;
+      Constructor.prototype.toJSON = function toJSON() {
+        return compatJsonTag(nativeToJSON.call(this));
+      };
+      decorate?.(Constructor.prototype, scope);
+      return Constructor;
+    },
+    native.meta
+  );
+}
+
 const mathjsCreateImmutableDenseMatrixClass: CompatFactoryExports['createImmutableDenseMatrixClass'] =
-  factories.createImmutableDenseMatrixClass;
+  withCompatClassJson(factories.createImmutableDenseMatrixClass, (prototype, scope) =>
+    ownSelectedImmutableDenseResults(prototype, scope.DenseMatrix)
+  );
 const ImmutableDenseMatrixDependencies: Pick<
   CompatFactoryExports,
   'createImmutableDenseMatrixClass'
@@ -1678,7 +1704,9 @@ const ImmutableDenseMatrixDependencies: Pick<
   createImmutableDenseMatrixClass: mathjsCreateImmutableDenseMatrixClass,
 };
 
-const mathjsCreateIndexClass: CompatFactoryExports['createIndexClass'] = factories.createIndexClass;
+const mathjsCreateIndexClass: CompatFactoryExports['createIndexClass'] = withCompatClassJson(
+  factories.createIndexClass
+);
 const IndexDependencies: Pick<CompatFactoryExports, 'createIndexClass'> & {
   ImmutableDenseMatrixDependencies: typeof ImmutableDenseMatrixDependencies;
   getMatrixDataTypeDependencies: typeof getMatrixDataTypeDependencies;
@@ -3362,7 +3390,12 @@ const parserDependencies: UnaryBundle<'createParser'> & {
   createParser: mathjsCreateParser,
 };
 
-const mathjsCreateHelpClass: CompatFactoryExports['createHelpClass'] = factories.createHelpClass;
+const mathjsCreateHelpClass = /* #__PURE__ */ factory(
+  factories.createHelpClass.fn,
+  factories.createHelpClass.dependencies,
+  createCompatHelpClass,
+  factories.createHelpClass.meta
+) as unknown as CompatFactoryExports['createHelpClass'];
 const HelpDependencies: Pick<CompatFactoryExports, 'createHelpClass'> & {
   evaluateDependencies: typeof evaluateDependencies;
 } = {

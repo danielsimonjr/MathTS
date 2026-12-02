@@ -276,7 +276,7 @@ const makeUnaryFastPath = (scalarFn: (...args: unknown[]) => unknown, fp: UnaryN
     if (arguments.length === 1 && typeof x === 'number' && fp.inReal(x)) {
       return fp.fastNumber(x);
     }
-    return scalarFn.apply(undefined, arguments as unknown as unknown[]);
+    return toCompatComplex(scalarFn.apply(undefined, arguments as unknown as unknown[]));
   };
   return withTypedSurface(fast, scalarFn);
 };

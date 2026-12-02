@@ -13,13 +13,14 @@
  * adapter is defined.
  */
 import * as mathFunctions from '@danielsimonjr/mathts-functions';
+import { withCompatComplexResults } from './complex-results.js';
 import { withMathjsErrors } from './error-mapping.js';
 
 const factorialBoundary: typeof mathFunctions.factorial = /* #__PURE__ */ withMathjsErrors(
   mathFunctions.factorial
 );
 const gammaBoundary: typeof mathFunctions.gamma = /* #__PURE__ */ withMathjsErrors(
-  mathFunctions.gamma
+  /* #__PURE__ */ withCompatComplexResults(mathFunctions.gamma)
 );
 const invBoundary: typeof mathFunctions.inv = /* #__PURE__ */ withMathjsErrors(mathFunctions.inv);
 const lsolveBoundary: typeof mathFunctions.lsolve = /* #__PURE__ */ withMathjsErrors(

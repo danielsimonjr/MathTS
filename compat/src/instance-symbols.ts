@@ -30,6 +30,16 @@ export const compatVersion: string = packageMetadata.version;
 
 const { checks, constructors, factory } = factory_compatBridge;
 
+const CompatResultSet = class ResultSet extends constructors.ResultSet {
+  override toJSON() {
+    return compatJsonTag(super.toJSON());
+  }
+
+  static override fromJSON(json: Parameters<typeof constructors.ResultSet.fromJSON>[0]) {
+    return new ResultSet(json.entries);
+  }
+};
+
 export const compatMatrixConstructors = buildCompatMatrixWrappers(
   {
     isMatrix: (value: unknown) => checks.isMatrix(value) || isMatrix(value),
@@ -184,6 +194,7 @@ export const instanceSymbols: typeof factory_compatBridge.constructors &
   Complex: CompatComplex,
   Fraction: mathjsFractionClass,
   Range: CompatRange,
+  ResultSet: CompatResultSet,
   DimensionError: CompatDimensionError,
   IndexError: CompatIndexError,
   factory,

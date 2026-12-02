@@ -1,6 +1,10 @@
 import {
   factory_compatBridge,
   factory_acosh,
+  factory_asec,
+  factory_acsc,
+  factory_atanh,
+  acoth as baseAcoth,
   asech as baseAsech,
   acsch as baseAcsch,
   factory_asinh,
@@ -10,6 +14,7 @@ import {
   factory_cosh,
 } from '@danielsimonjr/mathts-functions';
 import { CompatComplexBase } from './mathjs-complex-prototype.js';
+import { withCompatComplexResults } from './complex-results.js';
 import { compatTrigSignatures } from './complex-trig-signatures.js';
 
 const typed = /* #__PURE__ */ factory_compatBridge.createCompatTyped();
@@ -27,9 +32,18 @@ export const namedCompatAsinh: typeof factory_asinh = /* #__PURE__ */ namedTrig(
   'asinh',
   factory_asinh
 );
-export const namedCompatAcosh: typeof factory_acosh = /* #__PURE__ */ namedTrig(
-  'acosh',
-  factory_acosh
+export const namedCompatAcosh: typeof factory_acosh = /* #__PURE__ */ withCompatComplexResults(
+  /* #__PURE__ */ namedTrig('acosh', factory_acosh)
 );
-export const namedCompatAsech: typeof baseAsech = /* #__PURE__ */ namedTrig('asech', baseAsech);
+export const namedCompatAsech: typeof baseAsech = /* #__PURE__ */ withCompatComplexResults(
+  /* #__PURE__ */ namedTrig('asech', baseAsech)
+);
 export const namedCompatAcsch: typeof baseAcsch = /* #__PURE__ */ namedTrig('acsch', baseAcsch);
+export const namedCompatAsec: typeof factory_asec =
+  /* #__PURE__ */ withCompatComplexResults(factory_asec);
+export const namedCompatAcsc: typeof factory_acsc =
+  /* #__PURE__ */ withCompatComplexResults(factory_acsc);
+export const namedCompatAtanh: typeof factory_atanh =
+  /* #__PURE__ */ withCompatComplexResults(factory_atanh);
+export const namedCompatAcoth: typeof baseAcoth =
+  /* #__PURE__ */ withCompatComplexResults(baseAcoth);
