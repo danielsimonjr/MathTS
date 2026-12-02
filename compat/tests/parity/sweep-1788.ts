@@ -108,9 +108,9 @@ export function normalizeMessage(message: string): string {
  * which pair fails first. With the same sequence on both sides the two libraries must
  * agree on that too, which holds only when compat draws the pivots as mathjs does.
  */
-export function withFixedRandom<T>(run: () => T): T {
+export function withFixedRandom<T>(run: () => T, seed = 0x9e3779b9): T {
   const original = Math.random;
-  let state = 0x9e3779b9;
+  let state = seed;
   Math.random = () => {
     state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
     return state / 4294967296;

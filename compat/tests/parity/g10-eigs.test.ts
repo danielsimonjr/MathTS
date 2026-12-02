@@ -1,4 +1,5 @@
 import { describe, it } from 'vitest';
+import { withFixedRandom } from './sweep-1788.js';
 import { expectSame } from './differential.js';
 
 /**
@@ -38,6 +39,24 @@ const vectorAt = (L: Record<string, unknown>, m: number[][], i: number): unknown
 };
 
 describe('G10 eigs precision and vector scale (#1561)', () => {
+  it('matches the complete eigensystem at precision 0.5 for several inverse-iteration starts', () => {
+    for (const seed of [17, 42, 818]) {
+      expectSame('eigs at precision 0.5, seed ' + seed, {}, (L) =>
+        withFixedRandom(
+          () =>
+            (L.eigs as Eigs)(
+              [
+                [1, 2],
+                [3, 4],
+              ],
+              0.5
+            ),
+          seed
+        )
+      );
+    }
+  });
+
   it('eigs([[1,2],[3,4]], 2) has the oracle values [0, 5]', () => {
     expectSame('eigs values at precision 2', {}, (L) =>
       valuesOf(
