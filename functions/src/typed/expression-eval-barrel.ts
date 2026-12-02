@@ -202,6 +202,12 @@ export * from './unit.js';
 export { typedUnit } from './unit.js';
 
 export {
+  normalSampleExpression as mvnSample,
+  dirichletSampleExpression as dirichletSample,
+  wishartSampleExpression as wishartSample,
+  glmExpression as glm,
+} from './multivariate-expressions.js';
+export {
   circulant,
   companion,
   toeplitz,
