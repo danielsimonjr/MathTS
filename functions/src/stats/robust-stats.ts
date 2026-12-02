@@ -3,8 +3,11 @@
  * and partial correlation (gap-analysis 2026-11-04, Batch A).
  */
 import { divideByScale, powerOfTwoScaleOf, squareSumsKeepDigits } from '@danielsimonjr/mathts-core';
-import { hasNaN, numberVector } from '../typed/number-matrix.js';
-type Vec = readonly number[] | Float64Array;
+import { hasNaN, numberVector, type VectorMatrix } from '../typed/number-matrix.js';
+import { matrixVector, vectorResult, type OutputMatrix } from '../typed/vector-transform.js';
+
+type SampleArray = readonly number[] | Float64Array;
+type Vec = SampleArray | VectorMatrix;
 
 const meanOf = (a: number[]): number => a.reduce((s, v) => s + v, 0) / a.length;
 
@@ -64,14 +67,17 @@ export function gstd(x: Vec, opts?: { ddof?: number }): number {
 }
 
 /** Geometric z-score: (ln xᵢ − mean(ln x)) / std(ln x). */
-export function gzscore(x: Vec, opts?: { ddof?: number }): number[] {
+export function gzscore(x: SampleArray, opts?: { ddof?: number }): number[];
+export function gzscore(x: VectorMatrix, opts?: { ddof?: number }): OutputMatrix;
+export function gzscore(x: Vec, opts?: { ddof?: number }): number[] | OutputMatrix {
   const a = numberVector('gzscore', x);
   if (a.some((v) => v <= 0)) throw new RangeError('gzscore: all entries must be > 0');
   if (a.length <= (opts?.ddof ?? 1)) throw new RangeError('gzscore: needs more values than ddof');
   const logs = a.map(Math.log);
   const m = meanOf(logs);
   const s = stdOf(logs, opts?.ddof ?? 1);
-  return logs.map((v) => (v - m) / s);
+  const scores = logs.map((v) => (v - m) / s);
+  return matrixVector(x) ? vectorResult(x, scores) : scores;
 }
 
 /** Pairwise slopes over all pairs with distinct x; duplicate-x pairs are skipped. */

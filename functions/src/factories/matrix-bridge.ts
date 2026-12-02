@@ -1248,6 +1248,11 @@ export class BridgeSparseMatrix {
     return [...this._size];
   }
 
+  /** The implicit entry for native bigint arithmetic and the default sparse representation. */
+  get #implicitZero(): number | bigint {
+    return this._datatype === 'bigint' ? 0n : 0;
+  }
+
   /**
    * Get element at [row, col]. Returns 0 for structural zeros.
    */
@@ -1263,7 +1268,7 @@ export class BridgeSparseMatrix {
         return this._values ? this._values[k] : 1; // pattern matrix returns 1
       }
     }
-    return 0;
+    return this.#implicitZero;
   }
 
   /**
@@ -1458,7 +1463,9 @@ export class BridgeSparseMatrix {
    */
   valueOf(): unknown[][] {
     const [rows, cols] = this._size;
-    const result: unknown[][] = Array.from({ length: rows }, () => new Array(cols).fill(0));
+    const result: unknown[][] = Array.from({ length: rows }, () =>
+      new Array(cols).fill(this.#implicitZero)
+    );
     for (let j = 0; j < cols; j++) {
       for (let k = this._ptr[j]; k < this._ptr[j + 1]; k++) {
         result[this._index[k]][j] = this._values ? this._values[k] : 1;
@@ -1548,7 +1555,7 @@ export class BridgeSparseMatrix {
           stored.set(this._index[k], this._values ? this._values[k] : 1);
         }
         for (let i = 0; i < rows; i++) {
-          store(cb(stored.has(i) ? stored.get(i) : 0, [i, j], this), i);
+          store(cb(stored.has(i) ? stored.get(i) : this.#implicitZero, [i, j], this), i);
         }
       }
       newPtr.push(newValues.length);
@@ -1591,7 +1598,7 @@ export class BridgeSparseMatrix {
         stored.set(this._index[k], this._values ? this._values[k] : 1);
       }
       for (let i = 0; i < rows; i++) {
-        cb(stored.has(i) ? stored.get(i) : 0, [i, j], this);
+        cb(stored.has(i) ? stored.get(i) : this.#implicitZero, [i, j], this);
       }
     }
   }
@@ -1770,7 +1777,7 @@ export class BridgeSparseMatrix {
     value: unknown | unknown[],
     k: number = 0,
     defaultValue: number = 0,
-    _datatype?: string
+    datatype?: string
   ): BridgeSparseMatrix {
     const [rows, cols] = size;
     // A matrix of diagonal values gives its entries, as in mathjs.
@@ -1799,6 +1806,7 @@ export class BridgeSparseMatrix {
       index,
       ptr,
       size: [rows, cols],
+      datatype,
     });
   }
 
