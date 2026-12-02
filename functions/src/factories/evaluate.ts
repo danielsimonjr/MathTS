@@ -774,6 +774,8 @@ const REVIVABLE_CLASSES: Readonly<Record<string, { fromJSON(json: unknown): unkn
     const classes: Record<string, { fromJSON(json: unknown): unknown }> = Object.create(null);
     const scope = factoryScope as Record<string, unknown>;
     for (const name of [
+      'Index',
+      'ImmutableDenseMatrix',
       'AccessorNode',
       'ArrayNode',
       'AssignmentNode',

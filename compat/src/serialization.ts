@@ -144,6 +144,11 @@ const NODE_CLASS_NAMES = [
 
 /** Tags the instance revives with its own class before the native reviver (node classes too). */
 const INSTANCE_CLASS_TAGS: ReadonlySet<string> = new Set<string>([
+  'DenseMatrix',
+  'SparseMatrix',
+  'ImmutableDenseMatrix',
+  'Range',
+  'Index',
   'Chain',
   'Help',
   'Parser',

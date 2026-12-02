@@ -10,11 +10,17 @@ import {
   isIndex,
   validateIndex,
   type NestedArray,
+  type JsonTypeTag,
 } from '@danielsimonjr/mathts-core/internal';
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
 import { compatDecimalResult } from './bignumber.js';
-import { COMPAT_MATRIX_WRAPPER } from './compat-matrix-model.js';
-import { NEW_OPERATOR_MESSAGE, newOperatorGuard } from './constructors-without-new.js';
+import { compatJsonTag } from './json-type-key.js';
+import {
+  COMPAT_MATRIX_WRAPPER,
+  ownMatrixStatics,
+  ownMatrixResults,
+} from './compat-matrix-model.js';
+import { NEW_OPERATOR_MESSAGE } from './constructors-without-new.js';
 import { mathjsFractionClass } from './mathjs-fraction-class.js';
 import { assertSparseDataStorable, sanitizeDenseSparseInput } from './sparse-structural-zero.js';
 
@@ -284,18 +290,22 @@ function patchCompatSparseMatrixPrototype(
     return nativeSet.call(this, index, value, defaultValue);
   };
 
-  const nativeToJSON = nativeProto.toJSON as () => Record<string, unknown>;
+  ownMatrixResults(wrapperProto, nativeProto, wrapperProto, [
+    'diagonal',
+    'rowList',
+    'columnList',
+    'createSparseMatrix',
+  ]);
+  const nativeToJSON = nativeProto.toJSON as () => JsonTypeTag;
   wrapperProto.toJSON = function toJSONWrapped(this: SparseInstance): Record<string, unknown> {
-    const json = nativeToJSON.call(this) as Record<string, unknown>;
-    json.datatype = this._datatype;
-    return json;
+    return { ...compatJsonTag(nativeToJSON.call(this)), datatype: this._datatype };
   };
 
   wrapperProto.datatype = function datatypeSparse(this: SparseInstance): string | undefined {
     return this._datatype;
   };
 
-  const nativeMap = nativeProto.map as (callback: unknown, skipZeros?: unknown) => unknown;
+  const nativeMap = nativeProto.map as (callback: unknown, skipZeros?: unknown) => SparseInstance;
   wrapperProto.map = function mapWrapped(
     this: SparseInstance,
     callback: unknown,
@@ -304,7 +314,9 @@ function patchCompatSparseMatrixPrototype(
     if (!this._values) {
       throw new Error('Cannot invoke map on a Pattern only matrix');
     }
-    return nativeMap.call(this, callback, skipZeros);
+    const mapped = nativeMap.call(this, callback, skipZeros);
+    decorateSparseInstance(mapped, wrapperProto);
+    return mapped;
   };
 
   const nativeForEach = nativeProto.forEach as (callback: unknown, skipZeros?: unknown) => void;
@@ -386,8 +398,11 @@ function patchCompatSparseMatrixPrototype(
       }
     }
     switch (arguments.length) {
-      case 1:
-        return nativeSubset.call(this, index);
+      case 1: {
+        const result = nativeSubset.call(this, index);
+        if (result instanceof NativeSparse) Object.setPrototypeOf(result, wrapperProto);
+        return result;
+      }
       case 2:
         return nativeSubset.call(this, index, replacement);
       default:
@@ -439,7 +454,7 @@ export function wrapCompatSparseMatrixClass(
     bignumber,
     fraction: (value) => new mathjsFractionClass(value as number),
   };
-  const Guarded = newOperatorGuard(NativeSparse) as SparseConstructable;
+  const Guarded = ownMatrixStatics(NativeSparse);
   let wrapperProto!: object;
   const Wrapped = new Proxy(Guarded, {
     construct(target, argArray: unknown[], newTarget) {
