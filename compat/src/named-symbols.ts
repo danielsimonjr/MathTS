@@ -1,5 +1,6 @@
 import type { Complex as CoreComplex } from '@danielsimonjr/mathts-core';
 import { compatVersion, instanceSymbols } from './instance-symbols.js';
+import { defaultInstanceClass } from './default-instance-class.js';
 
 // Direct imports share the constructors and predicates used by configured instances.
 const compatAccessorNode: (typeof instanceSymbols)['AccessorNode'] = instanceSymbols.AccessorNode;
@@ -39,7 +40,7 @@ const compatRelationalNode: (typeof instanceSymbols)['RelationalNode'] =
 const compatResultSet: (typeof instanceSymbols)['ResultSet'] = instanceSymbols.ResultSet;
 const compatSpa: (typeof instanceSymbols)['Spa'] = instanceSymbols.Spa;
 const compatSymbolNode: (typeof instanceSymbols)['SymbolNode'] = instanceSymbols.SymbolNode;
-const compatUnit: (typeof instanceSymbols)['Unit'] = instanceSymbols.Unit;
+const compatUnit: (typeof instanceSymbols)['Unit'] = /* #__PURE__ */ defaultInstanceClass('Unit');
 const compatDen: (typeof instanceSymbols)['den'] = instanceSymbols.den;
 const compatFactory: (typeof instanceSymbols)['factory'] = instanceSymbols.factory;
 const compatIsAccessorNode: (typeof instanceSymbols)['isAccessorNode'] =
