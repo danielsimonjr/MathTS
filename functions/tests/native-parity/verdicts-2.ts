@@ -10,19 +10,12 @@
  * - `equivalent-route`: no member of that name, the capability is a short composition.
  * - `by-design`: a documented decision (#1571, #1800, #1823, #1824, plan S3, G16).
  * - `native-stricter`: a deliberate native refusal (pass 1's verdict).
- * - `other-package`: belongs to a pass-2 package that runs in parallel (expression features:
- *   matrix literals and `config.matrix`, parser class, ResultSet, chain methods, `matrix()`
- *   datatype; exact result types of combinatorics / number theory).
- * - `needs-review`: a native choice that needs a decision.
+ * - `other-package` and `needs-review`: unsettled verdicts rejected by the gate.
  */
 import type { Verdict, VerdictPattern } from './audit2.js';
 
 const v = (verdict: string, note: string): Verdict => ({ verdict, note });
 
-const MATRIX_LITERAL = v(
-  'other-package',
-  'expression matrix literals are Arrays natively under the default matrix: "Matrix" (pass-2 package "expression features")'
-);
 const RESULT_SET = v(
   'by-design',
   'a block evaluated by the typed evaluate returns its visible results: one as itself, several as an Array, none as undefined (#1880, docs/expressions/syntax.md "Multi-statement blocks"); the mathjs ResultSet is parse(text).compile().evaluate(scope), and compat evaluate returns it'
@@ -114,7 +107,22 @@ export const EXAMPLE_PATTERNS: ReadonlyArray<VerdictPattern> = [
       "adaptive step sequences differ; y(1) of y' = -y agrees with exp(-1) to 7e-6 on both sides (the t/y container is the matrix-literal family)"
     ),
   ],
-  [/^eval\|default\|/, MATRIX_LITERAL, /^kind-differs$/],
+  [
+    /^eval\|default\|(xgcd#[02]|cbrt#5):/,
+    v(
+      'equivalent',
+      'Same values; mathjs wraps the result in a matrix under config.matrix "Matrix", while native returns an Array.'
+    ),
+    /^kind-differs$/,
+  ],
+  [
+    /^eval\|default\|(lup#[012]|qr#0|slu#0):/,
+    v(
+      'equivalent-route',
+      'Same factors; mathjs adds an own toString member, while native format(result) prints the factors.'
+    ),
+    /^kind-differs$/,
+  ],
   [
     /^eval\|matrix:Array\|/,
     v(
@@ -247,6 +255,17 @@ export const EXAMPLE_PATTERNS: ReadonlyArray<VerdictPattern> = [
     /^ok->kind-differs$/,
   ],
   [
+    /^eval\|bigint\|(factorial#[02]|gamma#1):/,
+    v('by-design', 'The factorial of a bigint is an exact bigint count. (#1875)'),
+    /^ok->kind-differs$/,
+  ],
+  [
+    /^eval\|bigint\|quantileSeq#[03]:/,
+    v('by-design', 'A quantile of bigint samples that is a whole number stays a bigint. (#1875)'),
+    /^ok->kind-differs$/,
+  ],
+  [/^eval\|Fraction\|(atan2#1|clone#2|unit#3):/, IRRATIONAL_UNIT, /^ok->kind-differs$/],
+  [
     /^eval\|bigint\|(bellNumbers#0|bellNumbers#1|composition#0):/,
     v(
       'by-design',
@@ -374,7 +393,6 @@ export const SYNTAX_PATTERNS: ReadonlyArray<VerdictPattern> = [
     /^doc\|blocks#[0167]|^doc\|operator-table#(2|3|5|33)|^doc\|precedence-special#(22|25|26|27)/,
     RESULT_SET,
   ],
-  [/^doc\|/, MATRIX_LITERAL, /^kind-differs$/],
 ];
 
 export const CONFIG_VERDICTS: Readonly<Record<string, Verdict>> = {
@@ -421,10 +439,20 @@ export const CONFIG_PATTERNS: ReadonlyArray<VerdictPattern> = [
       'log(0n) = -Infinity is real, so predictable has no reason to give NaN; native gives -Infinity (as a BigNumber, pass-1 kind verdict)'
     ),
   ],
-  [/^probe\|[^|]+\|(cross|inv|lusolve|expm)\(/, MATRIX_LITERAL, /^kind-differs$/],
   [
-    /^probe\|bigint\|(gcd|combinations)\(/,
-    v('other-package', 'bigint results of number theory (pass-2 package "exact result types")'),
+    /^probe\|matrix:Array\|expm\(/,
+    v(
+      'equivalent',
+      'Same values; native follows matrix: "Array", while mathjs expm returns a DenseMatrix.'
+    ),
+    /^kind-differs$/,
+  ],
+  [
+    /^probe\|bigint\|(gcd|combinations|factorial)\(/,
+    v(
+      'by-design',
+      'Integer arithmetic and combinatorial selections preserve bigint (25! = 15511210043330985984000000 exactly). (#1875)'
+    ),
   ],
   [
     /^probe\|bigint\|zeros\(2\)$/,

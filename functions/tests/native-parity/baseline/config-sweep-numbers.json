@@ -925,8 +925,8 @@
     {
       "key": "probe|bigint|combinations(30, 15)",
       "cls": "kind-differs",
-      "verdict": "other-package",
-      "note": "bigint results of number theory (pass-2 package \"exact result types\")",
+      "verdict": "by-design",
+      "note": "Integer arithmetic and combinatorial selections preserve bigint (25! = 15511210043330985984000000 exactly). (#1875)",
       "sample": {
         "mathjs": "{\"k\":\"number\",\"v\":155117520}",
         "native": "{\"k\":\"bigint\",\"v\":\"155117520\"}"
@@ -935,7 +935,8 @@
     {
       "key": "probe|bigint|factorial(25)",
       "cls": "kind-differs",
-      "verdict": "unreviewed",
+      "verdict": "by-design",
+      "note": "Integer arithmetic and combinatorial selections preserve bigint (25! = 15511210043330985984000000 exactly). (#1875)",
       "sample": {
         "mathjs": "{\"k\":\"number\",\"v\":1.551121004e+25}",
         "native": "{\"k\":\"bigint\",\"v\":\"15511210043330985984000000\"}"
@@ -944,8 +945,8 @@
     {
       "key": "probe|bigint|gcd(12, 18)",
       "cls": "kind-differs",
-      "verdict": "other-package",
-      "note": "bigint results of number theory (pass-2 package \"exact result types\")",
+      "verdict": "by-design",
+      "note": "Integer arithmetic and combinatorial selections preserve bigint (25! = 15511210043330985984000000 exactly). (#1875)",
       "sample": {
         "mathjs": "{\"k\":\"number\",\"v\":6}",
         "native": "{\"k\":\"bigint\",\"v\":\"6\"}"
