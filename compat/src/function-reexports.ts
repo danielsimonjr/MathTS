@@ -150,5 +150,3 @@ export {
   xor,
   zpk2tf,
 } from '@danielsimonjr/mathts-functions';
-
-export { compatIndex as index } from './instance-symbols.js';
