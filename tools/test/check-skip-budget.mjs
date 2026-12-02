@@ -56,6 +56,12 @@ export function parseSuites(log) {
    */
   let groups = [];
   for (const raw of stripAnsi(log).split(/\r?\n/)) {
+    // Turbo's final summary ends package output, even if a truncated task log
+    // left a nested GitHub group open. The next Vitest summary belongs to root.
+    if (/^\s*Tasks:\s+\d+ successful, \d+ total\s*$/.test(raw)) {
+      groups = [];
+      continue;
+    }
     const open = raw.match(/^(?:::group::|##\[group\])(.*)$/);
     if (open) {
       const turboTask = open[1].match(/^(@[^:\s]+):(\S+)\s*$/);
