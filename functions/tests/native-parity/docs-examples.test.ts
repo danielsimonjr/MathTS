@@ -13,7 +13,12 @@
  * - `print|...`: where mathjs parses the example, can native parse it, and print the tree
  *   with `toString()` and `toTex()` (a capability check; cosmetic differences are not gaps).
  * - `unsafe|...`: the example works natively only through `{ unsafe: true }` (#1824, S3).
+ *
+ * A random example (`random`, `pickRandom`, ...) is compared by kind and size only. Its
+ * baseline entry keeps the class and the verdict, but not the drawn value, so two writes of
+ * the baseline are byte-identical.
  */
+import { describe, expect, it } from 'vitest';
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -66,6 +71,13 @@ const NOT_RUN: Readonly<Record<string, string>> = {
 
 const RANDOM = /random|pickRandom/;
 
+/**
+ * The sample text of a random example that returns a value. The value changes from run to
+ * run, so the baseline records this text instead. An error text does not change, so the
+ * baseline keeps it.
+ */
+const RANDOM_SAMPLE = '<random draw: value not recorded>';
+
 /** The configs the examples run under (the task's list; the others are config-sweep's). */
 const DOC_CONFIGS = ['default', 'BigNumber', 'Fraction', 'bigint', 'matrix:Array'] as const;
 
@@ -106,7 +118,15 @@ function evalClass(
   right: Run,
   example: string
 ): { cls: string; mathjs: string; native: string } {
-  const r = classifyPair(left, right.outcome, { shapeOnly: RANDOM.test(example) });
+  const random = RANDOM.test(example);
+  const pair = classifyPair(left, right.outcome, { shapeOnly: random });
+  const r = random
+    ? {
+        ...pair,
+        mathjs: left.ok ? RANDOM_SAMPLE : pair.mathjs,
+        native: right.outcome.ok ? RANDOM_SAMPLE : pair.native,
+      }
+    : pair;
   if (!right.outcome.ok && isSandboxRefusal(right.outcome.error) && left.ok) {
     return { ...r, cls: 'native-refused' };
   }
@@ -181,13 +201,27 @@ function produce(): AuditEntry[] {
   return out;
 }
 
+/** The audit entries: one run feeds the gate and the stability test. */
+const ENTRIES = produce();
+
+describe('native parity (pass 2): docs-examples baseline stability', () => {
+  it('records no sampled value of a random example', () => {
+    const sampled = ENTRIES.filter((e) => RANDOM.test(e.key)).flatMap((e) =>
+      Object.entries(e.sample ?? {})
+        .filter(([, text]) => !/Error/.test(text) && text !== RANDOM_SAMPLE)
+        .map(([side, text]) => `${e.key} [${side}] ${text}`)
+    );
+    expect(sampled).toEqual([]);
+  });
+});
+
 defineGate(
   'docs-examples',
   'Native parity pass 2: the mathjs 15.3.0 embedded documentation examples, evaluated on ' +
     'both sides under the default config and (as changes of class) under ' +
     DOC_CONFIGS.filter((c) => c !== 'default').join(', ') +
     '; plus parse/print capability. functions/tests/native-parity/docs-examples.test.ts.',
-  produce,
+  () => ENTRIES,
   ['ok', 'same-as-default'],
   { exact: EXAMPLE_VERDICTS, patterns: EXAMPLE_PATTERNS }
 );
