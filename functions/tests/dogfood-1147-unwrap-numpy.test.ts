@@ -76,10 +76,16 @@ describe('#1147 unwrapPhase equals numpy.unwrap', () => {
     expect(F.unwrapPhase([])).toEqual([]);
   });
 
-  it('rejects a Matrix by name, as dct and hilbertTransform do (#1145), and does not return [undefined]', () => {
-    const m = F.matrix([0, 4, 8]) as never;
-    expect(() => F.unwrapPhase(m)).toThrow(TypeError);
-    expect(() => F.unwrapPhase(m)).toThrow(/^unwrapPhase: phase must be an array or a typed array/);
+  it('preserves a matrix vector and rejects a two-dimensional table', () => {
+    expect(F.unwrapPhase(F.matrix([0, 4, 8])).toArray()).toEqual(F.unwrapPhase([0, 4, 8]));
+    expect(() =>
+      F.unwrapPhase(
+        F.matrix([
+          [0, 4],
+          [5, 8],
+        ])
+      )
+    ).toThrow(/expected a vector/);
   });
 
   it('accepts a typed array and gives the values of the array', () => {

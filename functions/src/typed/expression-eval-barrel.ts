@@ -36,6 +36,7 @@ export { cohensD, hedgesG, glassDelta, rankBiserial, etaSquared } from '../stats
 
 // Signal processing functions (parallel-first)
 export * from './signal.js';
+export { chirpZExpression as chirpZTransform } from './chirp-z-expression.js';
 export { firls, remez } from '../signal/fir-smoothing.js';
 export { zpk2sos, sosfilt } from '../signal/iir-design.js';
 export { cwt, idwt, wavedec, waverec } from '../signal/wavelets.js';
@@ -49,6 +50,8 @@ export {
   decimate,
 } from '../signal/spectral-peaks.js';
 export { typedSignal } from './signal.js';
+
+export { chirp, squareWave, sawtooth, gaussPulse, sweepPoly } from '../signal/waveforms.js';
 
 // Bitwise functions (Int32Array elementwise via ComputePool)
 export * from './bitwise.js';
