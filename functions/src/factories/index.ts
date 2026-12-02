@@ -499,13 +499,15 @@ factoryScope.ones = ones;
 export const diag = createDiag(factoryScope as Parameters<typeof createDiag>[0]);
 factoryScope.diag = diag;
 
+type KronMatrixOperand = BridgeMatrix | DenseMatrix | SparseMatrix;
+
 export const kron = createKron(factoryScope as Parameters<typeof createKron>[0]) as FactoryCallable<
   typeof createKron,
   {
     (left: readonly unknown[], right: readonly unknown[]): unknown[];
     (
-      left: readonly unknown[] | BridgeMatrix,
-      right: readonly unknown[] | BridgeMatrix
+      left: readonly unknown[] | KronMatrixOperand,
+      right: readonly unknown[] | KronMatrixOperand
     ): unknown[] | BridgeMatrix;
   }
 >;

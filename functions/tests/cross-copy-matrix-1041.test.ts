@@ -57,12 +57,16 @@ describe('#1041 public functions accept a matrix of the second copy', () => {
 
   it('a factory function adapts a sparse matrix of the second copy', () => {
     expect(trace(sparse2() as never)).toBe(5);
-    const k = kron(sparse2() as never, dense2() as never);
+    const k = kron(sparse2(), dense2());
     expect(rows(k)).toEqual([
       [2, 2, 0, 0],
       [2, 2, 0, 0],
       [0, 0, 3, 3],
       [0, 0, 3, 3],
+    ]);
+    expect(rows(kron([[1, 2]], sparse2()))).toEqual([
+      [2, 0, 4, 0],
+      [0, 3, 0, 6],
     ]);
     const d = dotMultiply(sparse2() as never, dense2() as never);
     expect(m1.isSparseMatrix(d)).toBe(true);
