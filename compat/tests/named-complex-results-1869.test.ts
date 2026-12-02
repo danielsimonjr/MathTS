@@ -1,6 +1,7 @@
 import { expect, it } from 'vitest';
 import * as mathjs from 'mathjs';
 import { Complex as NativeComplex } from '@danielsimonjr/mathts-core';
+import { getJsonTypeKey, setJsonTypeKey } from '@danielsimonjr/mathts-core/internal';
 import * as native from '@danielsimonjr/mathts-functions';
 import * as compat from '../src/index.js';
 
@@ -57,4 +58,22 @@ it('returns compatibility-owned roots for scalar and Complex inputs through name
     }
   }
   expect(compat.nthRoots.signatures).toBe(native.nthRoots.signatures);
+});
+
+it('serializes named results with their owning class alongside native results', () => {
+  const saved = getJsonTypeKey();
+  setJsonTypeKey('mathts');
+  try {
+    const named = [
+      compat.acos(2),
+      compat.gamma(compat.complex(1, 2)),
+      ...(compat.nthRoots(1, 2) as NativeComplex[]),
+    ];
+    for (const z of named as NativeComplex[]) {
+      expect(JSON.parse(JSON.stringify(z))).toEqual({ mathjs: 'Complex', re: z.re, im: z.im });
+    }
+    expect((native.factory_acos(2) as NativeComplex).toJSON()).toHaveProperty('mathts', 'Complex');
+  } finally {
+    setJsonTypeKey(saved);
+  }
 });
