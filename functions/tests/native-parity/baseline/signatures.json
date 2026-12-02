@@ -1971,11 +1971,11 @@
     {
       "fn": "flatten",
       "sig": "SparseMatrix",
-      "cls": "both-throw",
+      "cls": "mathjs-throws-native-returns",
       "sample": {
         "args": "sparse([[1,0],[0,2]])",
         "mathjs": "TypeError: SparseMatrix is not supported by function flatten because it does not support 1D vectors. Convert to a DenseMatrix or Array fi...",
-        "native": "TypeError: SparseMatrix is not supported by function flatten because it does not support 1D vectors. Convert it with toDense() or toArray..."
+        "native": "{\"k\":\"DenseMatrix\",\"v\":[{\"k\":\"number\",\"v\":1},{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":2}]}"
       }
     },
     {

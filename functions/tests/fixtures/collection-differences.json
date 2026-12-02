@@ -63,11 +63,8 @@
     "case 1, operand 2: native sparse: matrix-package result family (boxed dense)"
   ],
   "flatten": [
-    "case 1, operand 1: boxed sparse: direct throws TypeError",
-    "case 1, operand 1: boxed sparse: expression throws TypeError",
     "case 1, operand 1: native dense: matrix-package result family (Array)",
-    "case 1, operand 1: native sparse: direct throws TypeError",
-    "case 1, operand 1: native sparse: expression throws TypeError"
+    "case 1, operand 1: native sparse: matrix-package result family (boxed dense)"
   ],
   "freqz": [
     "case 1, operand 1: boxed dense: direct throws RangeError",
