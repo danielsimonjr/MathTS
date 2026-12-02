@@ -3,7 +3,7 @@
   "issue": 1855,
   "description": "Additional MathJS unit tests verified against the shim, outside the existing pinned suites.",
   "expected": {
-    "passing": 1961,
+    "passing": 1981,
     "pending": 3,
     "failing": 0
   },
@@ -74,6 +74,7 @@
     "test/unit-tests/function/probability/combinations.test.js",
     "test/unit-tests/function/probability/combinationsWithRep.test.js",
     "test/unit-tests/function/probability/factorial.test.js",
+    "test/unit-tests/function/probability/gamma.test.js",
     "test/unit-tests/function/probability/kldivergence.test.js",
     "test/unit-tests/function/probability/lgamma.test.js",
     "test/unit-tests/function/probability/multinomial.test.js",
@@ -104,6 +105,7 @@
     "test/unit-tests/function/set/setSymDifference.test.js",
     "test/unit-tests/function/set/setUnion.test.js",
     "test/unit-tests/function/signal/freqz.test.js",
+    "test/unit-tests/function/signal/zpk2tf.test.js",
     "test/unit-tests/function/special/erf.test.js",
     "test/unit-tests/function/statistics/corr.test.js",
     "test/unit-tests/function/statistics/cumsum.test.js",
