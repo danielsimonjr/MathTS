@@ -383,7 +383,14 @@ async function check(name: string, call: Call, positions: number[]): Promise<str
       const domainLists = ['size', 'setPowerset', 'lsolveAll', 'usolveAll', 'zpk2tf'];
       const needsMatrix =
         !domainLists.includes(name) && Array.isArray(reference) && isCollection(plain(reference));
-      if (needsMatrix) {
+      if (name === 'pickRandom' && Array.isArray(reference)) {
+        // Counted draws take their storage from the values even when the weights are a matrix.
+        const expectedKind = positions.includes(0) ? representation : 'Array';
+        if (resultKind(direct) !== expectedKind)
+          problems.push(
+            representation + ': counted sample result family (' + resultKind(direct) + ')'
+          );
+      } else if (needsMatrix) {
         if (representation.startsWith('native') && !isNative(direct))
           problems.push(
             representation + ': matrix-package result family (' + resultKind(direct) + ')'
@@ -453,7 +460,7 @@ const PENDING_LIMITS: Record<string, number> = {
   'C06-compare-text': 1,
   'C07-sparse-adapter': 9,
   'mathts-only': 189,
-  'not-applicable': 4,
+  'not-applicable': 3,
 };
 const PENDING_FILES = Object.keys(PENDING_LIMITS);
 
