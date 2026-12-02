@@ -378,6 +378,58 @@ export const CALLS: Record<string, unknown[][]> = {
   cummin: [[f64]],
   cumtrapz: [[f64]],
   normalQuantile: [[0.975]],
+  studentTTest: [
+    [[1, 2, 3, 4]],
+    [[1, 2, 3, 4], 2],
+    [
+      [1, 2, 3, 4],
+      [0, 1, 2, 3],
+    ],
+  ],
+  intersectLines2D: [
+    [
+      [0, 0],
+      [1, 1],
+      [0, 2],
+      [1, -1],
+    ],
+  ],
+  intersectSegments2D: [
+    [
+      [0, 0],
+      [2, 2],
+      [0, 2],
+      [2, 0],
+    ],
+  ],
+  nearestNeighbor: [
+    [
+      [
+        [0, 0],
+        [3, 4],
+      ],
+      [2, 4],
+    ],
+  ],
+  meanCI: [[[1, 2, 3, 4, 5], 0.95]],
+  studentTTestPaired: [
+    [
+      [1, 3, 5, 7],
+      [1, 2, 3, 4],
+    ],
+  ],
+  dagostinoTest: [[[0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89]]],
+  pointInPolygon: [
+    [
+      [1, 1],
+      [
+        [0, 0],
+        [2, 0],
+        [2, 2],
+        [0, 2],
+      ],
+    ],
+  ],
   studentTCDF: [[0, 10]],
   studentTQuantile: [[0.975, 10]],
   chiSquaredCDF: [[1, 2]],
