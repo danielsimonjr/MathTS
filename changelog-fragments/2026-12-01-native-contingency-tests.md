@@ -1,0 +1,1 @@
+- Evaluate Fisher, chi-squared, McNemar and Cochran tests on native matrix tables. (#1873)
