@@ -4,9 +4,17 @@
  * Bridges signal ↔ statistics (the statistical ACF, distinct from the signal-domain
  * `autoCorrelation`).
  */
-import { divideByScale, powerOfTwoScaleOf, SQUARES_SAFE_MIN } from '@danielsimonjr/mathts-core';
+import {
+  mathTyped,
+  divideByScale,
+  powerOfTwoScaleOf,
+  SQUARES_SAFE_MIN,
+} from '@danielsimonjr/mathts-core';
 import { mean as _mean } from './typed/arithmetic.js';
 import { numberVector } from './typed/number-matrix.js';
+
+import { unaryVectorTransform, type OutputMatrix } from './typed/vector-transform.js';
+import type { VectorMatrix } from './typed/number-matrix.js';
 
 type Vec = readonly number[] | Float64Array;
 const mean = (x: number[]): number => _mean(x) as number;
@@ -15,7 +23,13 @@ const mean = (x: number[]): number => _mean(x) as number;
  * Simple moving average over a trailing window of size `w`. Returns an array of
  * length `n − w + 1` (the "valid" convolution, like `numpy.convolve(..., 'valid')`).
  */
-export function movingAverage(x: Vec, w: number): number[] {
+export const movingAverage = /* @__PURE__ */ unaryVectorTransform(
+  'movingAverage',
+  movingAverageValue,
+  'number'
+);
+
+function movingAverageValue(x: Vec, w: number): number[] {
   const a = numberVector('movingAverage', x);
   if (w <= 0 || w > a.length) throw new Error(`movingAverage: window ${w} out of range`);
   const out: number[] = [];
@@ -33,7 +47,9 @@ export function movingAverage(x: Vec, w: number): number[] {
  * (`yₜ = α·xₜ + (1−α)·yₜ₋₁`, seeded with `x₀`). Matches `pandas.ewm(alpha=…,
  * adjust=False).mean()`. Output has the same length as the input.
  */
-export function ewma(x: Vec, alpha: number): number[] {
+export const ewma = /* @__PURE__ */ unaryVectorTransform('ewma', ewmaValue, 'number');
+
+function ewmaValue(x: Vec, alpha: number): number[] {
   const a = numberVector('ewma', x);
   if (alpha <= 0 || alpha > 1) throw new Error('ewma: alpha must be in (0, 1]');
   if (a.length === 0) throw new Error('ewma: input series is empty');
@@ -51,7 +67,21 @@ export function ewma(x: Vec, alpha: number): number[] {
  * Remove a trend from `x`. `'linear'` (default) subtracts the least-squares line;
  * `'constant'` subtracts the mean. Matches `scipy.signal.detrend`.
  */
-export function detrend(x: Vec, type: 'linear' | 'constant' = 'linear'): number[] {
+export const detrend = /* @__PURE__ */ mathTyped('detrend', {
+  any: (x: Vec | VectorMatrix) => Reflect.apply(detrendWithType, undefined, [x, 'linear']),
+  'any, string': (x: Vec | VectorMatrix, type: 'linear' | 'constant') =>
+    Reflect.apply(detrendWithType, undefined, [x, type]),
+}) as {
+  (x: Vec, type?: 'linear' | 'constant'): number[];
+  (x: VectorMatrix, type?: 'linear' | 'constant'): OutputMatrix;
+};
+
+const detrendWithType = /* @__PURE__ */ unaryVectorTransform<
+  ['linear' | 'constant'],
+  typeof detrendValue
+>('detrend', detrendValue, 'string');
+
+function detrendValue(x: Vec, type: 'linear' | 'constant' = 'linear'): number[] {
   const a = numberVector('detrend', x);
   const n = a.length;
   if (type === 'constant') {
@@ -86,7 +116,9 @@ function deviations(a: number[]): number[] {
  * Autocorrelation function up to `nlags` (inclusive), biased estimator
  * (÷n, like `statsmodels.tsa.stattools.acf`). `acf[0] = 1`.
  */
-export function acf(x: Vec, nlags: number): number[] {
+export const acf = /* @__PURE__ */ unaryVectorTransform('acf', acfValue, 'number');
+
+function acfValue(x: Vec, nlags: number): number[] {
   const a = numberVector('acf', x);
   const n = a.length;
   if (nlags < 0 || nlags >= n)

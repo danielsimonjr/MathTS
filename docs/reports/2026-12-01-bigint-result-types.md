@@ -16,7 +16,7 @@ Use the operation’s mathematical contract to select the result type. Integer c
 
 ### Integer counting functions
 
-**gap** (3 cases). Bell numbers and compositions count discrete objects. Return bigint for bigint inputs.
+**by-design** (3 cases). Expressions and direct calls share the exact bigint implementation for Bell numbers and compositions.
 
 `bellNumbers#0: bellNumbers(3)`, `bellNumbers#1: bellNumbers(8)`, `composition#0: composition(5, 3)`.
 
@@ -52,6 +52,6 @@ Use the operation’s mathematical contract to select the result type. Integer c
 
 ### Order statistics
 
-**gap** (4 median and MAD cases). Preserve selected bigint operands and integral exact medians. Quantile selection now preserves bigint, and interpolation uses exact rational weights.
+The four median and MAD examples return the same result type as mathjs. Native median and MAD preserve bigint for whole results and return Fraction for a non-integral midpoint. Quantile selection preserves bigint, and interpolation uses exact rational weights.
 
 `mad#0: mad(10, 20, 30)`, `mad#1: mad([1, 2, 3])`, `median#0: median(5, 2, 7)`, `median#1: median([3, -1, 5, 7])`, `quantileSeq#2: quantileSeq([3, -1, 5, 7], 2)`.
