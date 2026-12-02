@@ -1,6 +1,7 @@
 import { create as createCompat, all as compatAll } from '@danielsimonjr/mathts-compat';
 import { SWEEP_FUNCTIONS } from './arithmetic-bitwise-sweep.js';
 import { pair, show, type HarnessInstance } from './oracle.js';
+import { withFixedRandom } from './sweep-1788.js';
 
 export type Lib = HarnessInstance;
 export type Outcome = { value: string } | { error: string; arity?: boolean };
@@ -18,6 +19,11 @@ export function outcome(L: Lib, run: () => unknown): Outcome {
     return { error: err.name, arity: ARITY_ERROR.test(err.message) };
   }
 }
+
+const squarePoolMatrix = [
+  [1, 2],
+  [3, 4],
+];
 
 // Pool of 33 argument values mixing the mathjs types (tracker #1590 method).
 const POOL: unknown[] = [
@@ -44,10 +50,7 @@ const POOL: unknown[] = [
   -3n,
   [1, 2],
   [0, 0],
-  [
-    [1, 2],
-    [3, 4],
-  ],
+  squarePoolMatrix,
   [],
   '5 cm',
 ];
@@ -223,14 +226,20 @@ export function sweepPool(options?: { only?: string[] }): {
           return;
         }
         seen.add(poolArgs.length);
-        const o = outcome(mathjs, () => fnO.apply(mathjs, poolArgs));
+        // At precision 0.5 inverse iteration starts from a random vector. Replay its
+        // starting point on each side so the full result, including vector scale, is comparable.
+        const measure = (lib: Lib, run: () => unknown) =>
+          name === 'eigs' && poolArgs[0] === squarePoolMatrix && poolArgs[1] === 0.5
+            ? outcome(lib, () => withFixedRandom(run))
+            : outcome(lib, run);
+        const o = measure(mathjs, () => fnO.apply(mathjs, poolArgs));
         // An arity rejection of the oracle is one divergence per function (#1587), not one
         // per argument combination.
         if ('error' in o && o.arity) {
           labels.add(`${name}: mathjs rejects ${poolArgs.length} argument(s) on the pool`);
           return;
         }
-        const c = outcome(compat, () => fnC.apply(compat, compatArgs));
+        const c = measure(compat, () => fnC.apply(compat, compatArgs));
         if (JSON.stringify(o) !== JSON.stringify(c)) {
           labels.add(`${name}: (${poolArgs.map((x) => show(mathjs, x)).join(', ')})`);
         }
