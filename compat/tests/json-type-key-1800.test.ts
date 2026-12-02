@@ -5,7 +5,8 @@
  */
 import { describe, it, expect } from 'vitest';
 import { create as createOracle, all as oracleAll } from 'mathjs';
-import { getJsonTypeKey } from '@danielsimonjr/mathts-core/internal';
+import { getJsonTypeKey, setJsonTypeKey } from '@danielsimonjr/mathts-core/internal';
+import { replacer as nativeReplacer } from '@danielsimonjr/mathts-functions';
 import { create, all, replacer, reviver } from '../src/index.js';
 
 /** The calls these tests make on both instances: compat's and the mathjs oracle's. */
@@ -61,6 +62,21 @@ describe('#1800 compat keeps the mathjs serialization key', () => {
     expect(text).toBe(JSON.stringify(values, oracle.replacer));
     expect(JSON.stringify(values, math.replacer)).toBe(text);
     expect(text).not.toContain('"mathts"');
+  });
+
+  it('uses the shim key for exceptional primitives under a native write key', () => {
+    const previousKey = getJsonTypeKey();
+    setJsonTypeKey('mathts');
+    try {
+      const values = [Infinity, -Infinity, NaN, 5n];
+      const expected = JSON.stringify(values, oracle.replacer);
+      expect(JSON.stringify(values, replacer)).toBe(expected);
+      expect(JSON.stringify(values, math.replacer)).toBe(expected);
+      expect(JSON.stringify(values, nativeReplacer)).toContain('"mathts":"bigint"');
+      expect(getJsonTypeKey()).toBe('mathts');
+    } finally {
+      setJsonTypeKey(previousKey);
+    }
   });
 
   for (const key of ['mathjs', 'mathts']) {

@@ -53,14 +53,15 @@ export function setJsonTypeKey(key: JsonTypeKey): void {
 }
 
 /**
- * Build a serialized value: the type tag under the current write key, then `fields`
- * in their own order.
+ * Build a serialized value with the requested type key, followed by `fields`.
+ * Omit the key to use the process default.
  */
 export function jsonTagged<T extends string, F extends object>(
   type: T,
-  fields: F
+  fields: F,
+  key: JsonTypeKey = writeKey
 ): JsonTagged<T, F> {
-  return { [writeKey]: type, ...fields } as JsonTagged<T, F>;
+  return { [key]: type, ...fields } as JsonTagged<T, F>;
 }
 
 /** Whether `key` is one of the two type-tag keys. */
