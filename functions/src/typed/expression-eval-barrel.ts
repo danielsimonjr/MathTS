@@ -17,6 +17,7 @@ export { typedTrigonometry } from './trigonometry.js';
 
 // Statistics functions (parallel-first)
 export * from './statistics.js';
+export * from './robust-distance-expressions.js';
 export { iqr } from '../descriptive-stats.js';
 export { pacf, ljungBox, durbinWatson, adfuller } from '../stats/timeseries.js';
 export { circmean, circstd, circvar } from '../stats/inference-extra2.js';
@@ -96,6 +97,14 @@ export {
   segmentSegmentClosest,
 } from '../geometry/intersect3d.js';
 export { kdTreeKNN, kdTreeRadius } from '../geometry/geometry-extra.js';
+export {
+  orient2D,
+  orient3D,
+  inCircle,
+  barycentricCoordinates,
+  pointInTriangle,
+  polygonIsConvex,
+} from '../geometry/predicates.js';
 export {
   quaternionToAxisAngle,
   quaternionFromRotationMatrix,
@@ -221,6 +230,7 @@ export {
   correlationMatrixExpression as corrcoef,
 } from './covariance-expressions.js';
 
+export { dlyap, care, dare } from '../numeric/control-equations.js';
 export { orth } from '../linalg-svd-extra.js';
 export { svd } from '@danielsimonjr/mathts-matrix';
 export { svds } from '../numeric/svds.js';

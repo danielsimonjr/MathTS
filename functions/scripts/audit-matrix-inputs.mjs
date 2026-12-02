@@ -70,6 +70,8 @@ const interpolants = new Set(['interpolate', 'cspline']);
 
 function observed(name, value) {
   if (interpolants.has(name)) return [value(0.5), value(1.5)];
+  if (name === 'ecdf')
+    return { x: value.x, y: value.y, probabilities: [-1, 2, 2.5, 10].map(value.evaluate) };
   if (name === 'glm')
     return {
       coefficients: value.coefficients,
