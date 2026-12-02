@@ -110,6 +110,7 @@ import {
   mapLinalgResult,
   promoteMatrixResult,
 } from './mathjs-linalg/index.js';
+import { namedCompatNthRoots } from './complex-results.js';
 import { namedCompatAcosh, namedCompatAsech } from './named-complex-trig.js';
 import * as mathFunctions from '@danielsimonjr/mathts-functions';
 import {
@@ -1128,9 +1129,7 @@ export function create(
     bernoulli: compatBernoulli,
     erf: compatErf,
     gamma: withMatrixMapHintOnUnary('gamma', withFractionRejection(compatGamma)),
-    nthRoots: keepSurface(mathFunctions.nthRoots, (...args: unknown[]) =>
-      toCompatComplex((mathFunctions.nthRoots as (...a: unknown[]) => unknown)(...args))
-    ),
+    nthRoots: namedCompatNthRoots,
     // #1587: count of a boolean is the string length; size/inv take one argument.
     count: withCountBoolean(mathFunctions.count),
     size: withFixedArity('size', 1, mathFunctions.size),

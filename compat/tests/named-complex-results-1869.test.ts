@@ -1,0 +1,60 @@
+import { expect, it } from 'vitest';
+import * as mathjs from 'mathjs';
+import { Complex as NativeComplex } from '@danielsimonjr/mathts-core';
+import * as native from '@danielsimonjr/mathts-functions';
+import * as compat from '../src/index.js';
+
+const prototype = Object.getPrototypeOf(compat.complex(0));
+const promotions = [
+  ['asin', 2, native.factory_asin],
+  ['acos', 2, native.factory_acos],
+  ['asec', 0.5, native.factory_asec],
+  ['acsc', 0.5, native.factory_acsc],
+  ['acosh', 0.5, native.factory_acosh],
+  ['atanh', 2, native.factory_atanh],
+  ['asech', 2, native.asech],
+  ['acoth', 0.5, native.acoth],
+] as const;
+
+it.each(promotions)(
+  'returns a compatibility Complex from the named %s promotion',
+  (name, x, base) => {
+    const fn = compat[name];
+    const actual = fn(x) as NativeComplex;
+    const previous = base(x) as NativeComplex;
+    const expected = mathjs[name](x) as mathjs.Complex;
+    expect(Object.getPrototypeOf(actual)).toBe(prototype);
+    expect([actual.re, actual.im]).toEqual([previous.re, previous.im]);
+    expect(actual.re).toBeCloseTo(expected.re, 14);
+    expect(actual.im).toBeCloseTo(expected.im, 14);
+    expect(fn.name).toBe(base.name);
+    expect(fn.length).toBe(base.length);
+    expect(Object.keys(fn.signatures)).toEqual(Object.keys(base.signatures));
+  }
+);
+
+it('preserves the gamma components on native and compatibility Complex arguments', () => {
+  for (const input of [compat.complex(1, 2), new NativeComplex(1, 2)]) {
+    const actual = compat.gamma(input) as NativeComplex;
+    const previous = native.gamma(input) as NativeComplex;
+    const expected = mathjs.gamma(mathjs.complex(1, 2));
+    expect(Object.getPrototypeOf(actual)).toBe(prototype);
+    expect([actual.re, actual.im]).toEqual([previous.re, previous.im]);
+    expect(actual.re).toBeCloseTo(expected.re, 14);
+    expect(actual.im).toBeCloseTo(expected.im, 14);
+  }
+  expect(compat.gamma(5)).toBe(24);
+});
+
+it('returns compatibility-owned roots for scalar and Complex inputs through named and instance calls', () => {
+  const math = compat.create(compat.all);
+  for (const input of [1, compat.complex(1, 2)]) {
+    const oracleInput = typeof input === 'number' ? input : mathjs.complex(input.re, input.im);
+    const expected = mathjs.nthRoots(oracleInput, 2) as mathjs.Complex[];
+    for (const roots of [compat.nthRoots(input, 2), math.nthRoots(input, 2)] as NativeComplex[][]) {
+      expect(roots.map((z) => Object.getPrototypeOf(z))).toEqual(expected.map(() => prototype));
+      expect(roots.map((z) => [z.re, z.im])).toEqual(expected.map((z) => [z.re, z.im]));
+    }
+  }
+  expect(compat.nthRoots.signatures).toBe(native.nthRoots.signatures);
+});

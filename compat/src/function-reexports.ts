@@ -13,13 +13,9 @@
  */
 export {
   factory_acot as acot,
-  acoth,
-  factory_acsc as acsc,
   addScalar,
   and,
   apply,
-  factory_asec as asec,
-  factory_atanh as atanh,
   bellNumbers,
   bernoulli,
   bigint,
@@ -95,7 +91,6 @@ export {
   norm,
   not,
   nthRoot,
-  nthRoots,
   nullish,
   number,
   numeric,
@@ -145,6 +140,10 @@ export {
 } from '@danielsimonjr/mathts-functions';
 
 export {
+  namedCompatAcoth as acoth,
+  namedCompatAcsc as acsc,
+  namedCompatAsec as asec,
+  namedCompatAtanh as atanh,
   namedCompatSinh as sinh,
   namedCompatCosh as cosh,
   namedCompatAsinh as asinh,
@@ -152,3 +151,5 @@ export {
   namedCompatAsech as asech,
   namedCompatAcsch as acsch,
 } from './named-complex-trig.js';
+
+export { namedCompatNthRoots as nthRoots } from './complex-results.js';
