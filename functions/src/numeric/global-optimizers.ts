@@ -13,6 +13,12 @@
  *
  * @packageDocumentation
  */
+import {
+  optimizerBounds,
+  optimizerPoint,
+  type OptimizerBounds,
+  type OptimizerPoint,
+} from './optimizer-inputs.js';
 import { createRng } from '../probability/util/seededRNG.js';
 
 /** Options shared by the global optimizers. */
@@ -52,7 +58,7 @@ export interface SimulatedAnnealingOptions extends GlobalOptimizeOptions {
   /** Geometric cooling factor applied per iteration, in (0, 1) (default 0.995). */
   cooling?: number;
   /** Optional box `[lo, hi]` per coordinate; proposals are clipped into it. */
-  bounds?: ReadonlyArray<readonly [number, number]>;
+  bounds?: OptimizerBounds;
   /** Finish with a Nelder-Mead local polish from the best point (default `true`). */
   polish?: boolean;
 }
@@ -84,9 +90,10 @@ function safeEval(f: (x: number[]) => number, x: number[]): number {
  */
 export function differentialEvolution(
   f: (x: number[]) => number,
-  bounds: ReadonlyArray<readonly [number, number]>,
+  box: OptimizerBounds,
   opts: GlobalOptimizeOptions = {}
 ): GlobalOptimizeResult {
+  const bounds = optimizerBounds(box);
   validateBounds(bounds);
   const dim = bounds.length;
   const maxIter = opts.maxIter ?? 1000;
@@ -173,15 +180,17 @@ export function differentialEvolution(
  */
 export function simulatedAnnealing(
   f: (x: number[]) => number,
-  x0: readonly number[],
+  initial: OptimizerPoint,
   opts: SimulatedAnnealingOptions = {}
 ): GlobalOptimizeResult {
+  const x0 = optimizerPoint('simulatedAnnealing', initial);
   if (x0.length === 0) {
     throw new RangeError('x0 must contain at least one coordinate');
   }
-  if (opts.bounds !== undefined) {
-    validateBounds(opts.bounds);
-    if (opts.bounds.length !== x0.length) {
+  const bounds = opts.bounds === undefined ? undefined : optimizerBounds(opts.bounds);
+  if (bounds !== undefined) {
+    validateBounds(bounds);
+    if (bounds.length !== x0.length) {
       throw new RangeError('bounds length must match x0 length');
     }
   }
@@ -192,7 +201,6 @@ export function simulatedAnnealing(
   if (!(cooling > 0 && cooling < 1)) {
     throw new RangeError('cooling must lie in (0, 1)');
   }
-  const bounds = opts.bounds;
   const rng = createRng(opts.seed ?? 0);
   const gaussian = (): number => {
     const u1 = Math.max(rng(), Number.MIN_VALUE);
@@ -206,7 +214,7 @@ export function simulatedAnnealing(
     return safeEval(f, x);
   };
 
-  let x = x0.slice();
+  let x = x0;
   if (bounds) {
     x = x.map((v, i) => Math.min(bounds[i][1], Math.max(bounds[i][0], v)));
   }

@@ -15,6 +15,7 @@
  * statsmodels' `GLM.fit` initialization (`mustart = y + 0.1` for Poisson,
  * `mustart = y` for Gamma) and unit-deviance formulas.
  */
+import { vectorCoordinates, type ScientificVector } from '../typed/number-matrix.js';
 import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 import { linsolve } from '../typed/numeric.js';
 
@@ -122,7 +123,7 @@ function getFamily(family: GlmFamily): FamilyFns {
  * 'gamma'` (log or inverse link).
  *
  * @param XInput - Design matrix (rows = observations, cols = predictors)
- * @param y - Response vector (non-negative for Poisson, strictly positive for Gamma)
+ * @param response - Response vector (non-negative for Poisson, strictly positive for Gamma)
  * @param opts - `family` (required), `link` (default `'log'`), `intercept`
  *   (default true), `tol` (default 1e-10), `maxIter` (default 100)
  *
@@ -132,9 +133,10 @@ function getFamily(family: GlmFamily): FamilyFns {
  */
 export function glm(
   XInput: NativeMatrixInput<number[][]>,
-  y: number[],
+  response: ScientificVector,
   opts: GlmOptions
 ): GlmResult {
+  const y = vectorCoordinates('glm', response);
   const X: number[][] = nativeMatrixRows(XInput);
   const n = X.length;
   if (n === 0) throw new Error('glm: empty design matrix');

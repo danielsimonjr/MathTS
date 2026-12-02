@@ -1,0 +1,6 @@
+{
+  "mean": "a reduction along a dimension returns an Array for a boxed matrix",
+  "median": "a reduction along a dimension returns an Array for a boxed matrix",
+  "std": "a reduction along a dimension returns an Array for a boxed matrix",
+  "variance": "a reduction along a dimension returns an Array for a boxed matrix"
+}

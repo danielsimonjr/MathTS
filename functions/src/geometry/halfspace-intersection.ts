@@ -55,6 +55,8 @@
  * @packageDocumentation
  */
 
+import { mathTyped } from '@danielsimonjr/mathts-core';
+import { type ScientificVector, vectorCoordinates } from '../typed/number-matrix.js';
 import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 import { convexHull } from './hull.js';
 
@@ -221,10 +223,15 @@ function originStrictlyInside(
  *   [0.5, 0.5]
  * ).vertices; // the four corners (CCW)
  */
-export function halfspaceIntersection(
+export const halfspaceIntersection = /* @__PURE__ */ mathTyped('halfspaceIntersection', {
+  'any, any': intersectHalfspaces,
+}) as typeof intersectHalfspaces;
+
+function intersectHalfspaces(
   halfspacesInput: NativeMatrixInput<number[][]>,
-  interiorPoint: number[]
+  point: ScientificVector
 ): HalfspaceIntersectionResult {
+  const interiorPoint = vectorCoordinates('halfspaceIntersection', point);
   const halfspaces: number[][] = nativeMatrixRows(halfspacesInput);
   if (!Array.isArray(halfspaces) || halfspaces.length === 0) {
     throw new Error('halfspaceIntersection: requires a non-empty array of halfspaces');

@@ -4,7 +4,7 @@
  * Covers each function on each supported type signature and edge cases.
  */
 import { describe, it, expect } from 'vitest';
-import { Complex, BigNumber } from '@danielsimonjr/mathts-core';
+import { Complex, BigNumber, Fraction } from '@danielsimonjr/mathts-core';
 import { arg, conj, im, re, typedComplex } from '../src/typed/complex.js';
 
 // =============================================================================
@@ -148,6 +148,10 @@ describe('conj', () => {
 // =============================================================================
 
 describe('im', () => {
+  it('returns an exact zero for Fraction inputs', () => {
+    expect(im(new Fraction(1, 3))).toEqual(new Fraction(0));
+  });
+
   it('im(number) = 0', () => {
     expect(im(7)).toBe(0);
     expect(im(-2.5)).toBe(0);
@@ -193,6 +197,12 @@ describe('im', () => {
 // =============================================================================
 
 describe('re', () => {
+  it('preserves the exact Fraction inside arrays', () => {
+    const value = new Fraction(9007199254740993n, 7n);
+    expect(re(value)).toBe(value);
+    expect(re([value])).toEqual([value]);
+  });
+
   it('re(number) is identity', () => {
     expect(re(7)).toBe(7);
     expect(re(-2.5)).toBe(-2.5);
