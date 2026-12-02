@@ -40,6 +40,7 @@ it('keeps the shim tag for constructed, evaluated and revived result sets', () =
   try {
     const expression = '1\n2';
     const expected = JSON.stringify(oracle.evaluate(expression));
+    expect(math.ResultSet.name).toBe('ResultSet');
     expect(JSON.stringify(new ResultSet([1, 2]))).toBe(expected);
     expect(JSON.stringify(math.evaluate(expression))).toBe(expected);
     const evaluateSafe = math.evaluate as (
