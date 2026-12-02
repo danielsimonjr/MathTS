@@ -11,6 +11,7 @@ import {
   resize as resizeArray,
   validate,
   type NestedArray,
+  type JsonTypeTag,
 } from '@danielsimonjr/mathts-core/internal';
 import { config as mathtsConfig, typeOf } from '@danielsimonjr/mathts-functions';
 import { isDenseMatrix, isSparseMatrix } from '@danielsimonjr/mathts-matrix';
@@ -53,6 +54,43 @@ type MatrixLike = {
 /** Constructor shape for a native matrix class wired through compat (#1785). */
 export type MatrixCtorForCompat = new (...args: unknown[]) => unknown;
 type MatrixCtor = MatrixCtorForCompat;
+
+/** A constructor target that inherits native statics and owns its compatibility factories. */
+export function ownMatrixStatics<T extends MatrixCtor>(Native: T): T {
+  const target = Native.bind(undefined);
+  Object.setPrototypeOf(target, Native);
+  Object.defineProperties(target, {
+    name: { value: Native.name, configurable: true },
+    prototype: { value: Native.prototype },
+  });
+  return target as T;
+}
+
+/** Decorate the fresh matrices (or lists of them) returned by these native matrix methods. */
+export function ownMatrixResults(
+  target: object,
+  source: object,
+  resultPrototype: object,
+  methods: readonly string[]
+): void {
+  for (const name of methods) {
+    const method: unknown = Reflect.get(source, name);
+    if (typeof method !== 'function') continue;
+    Object.defineProperty(target, name, {
+      value(this: unknown, ...args: unknown[]) {
+        const result = Reflect.apply(method, this, args);
+        if (Array.isArray(result)) {
+          for (const matrix of result) Object.setPrototypeOf(matrix, resultPrototype);
+        } else {
+          Object.setPrototypeOf(result, resultPrototype);
+        }
+        return result;
+      },
+      configurable: true,
+      writable: true,
+    });
+  }
+}
 
 type DenseInstance = MatrixLike &
   Record<string, unknown> & {
@@ -502,6 +540,12 @@ export function patchCompatDenseMatrixPrototype(Native: MatrixCtor): object {
   defineEnumerableMatrixFlags(wrapperProto);
   const nativeProto = Native.prototype as Record<string, unknown>;
 
+  ownMatrixResults(wrapperProto, nativeProto, wrapperProto, [
+    'diagonal',
+    'rowList',
+    'columnList',
+    'multiply',
+  ]);
   const originalSubset = nativeProto.subset as (
     index: unknown,
     replacement?: unknown,
@@ -540,12 +584,19 @@ export function patchCompatDenseMatrixPrototype(Native: MatrixCtor): object {
       const result = forwardSubsetArgs(invoke, index);
       const legacyOn = legacy();
       const adjusted = applyCompatLegacySubsetGet(result, index, legacyOn, matrixFromScalar);
-      return applySubsetGetMatrixShape(
+      const shaped = applySubsetGetMatrixShape(
         adjusted,
         index,
         legacyOn,
         (data) => Reflect.construct(Native, [data]) as MatrixLike
       );
+      if (
+        shaped instanceof Native &&
+        (shaped !== result || !(index as { isScalar(): boolean }).isScalar())
+      ) {
+        Object.setPrototypeOf(shaped, wrapperProto);
+      }
+      return shaped;
     }
     if (arguments.length === 2) {
       return forwardSubsetArgs(invoke, index, replacement);
@@ -580,6 +631,7 @@ export function patchCompatDenseMatrixPrototype(Native: MatrixCtor): object {
     if (datatype !== undefined && result !== this) {
       (result as { _datatype?: unknown })._datatype = datatype;
     }
+    Object.setPrototypeOf(result, wrapperProto);
     return result;
   });
 
@@ -644,11 +696,9 @@ export function patchCompatDenseMatrixPrototype(Native: MatrixCtor): object {
     return this._datatype;
   };
 
-  const originalToJSON = nativeProto.toJSON as () => Record<string, unknown>;
+  const originalToJSON = nativeProto.toJSON as () => JsonTypeTag;
   wrapperProto.toJSON = function toJSONWrapped(this: MatrixLike): Record<string, unknown> {
-    const json = originalToJSON.call(this) as Record<string, unknown>;
-    json.datatype = this._datatype;
-    return json;
+    return { ...compatJsonTag(originalToJSON.call(this)), datatype: this._datatype };
   };
 
   const originalClone = nativeProto.clone as () => DenseInstance;
@@ -725,7 +775,7 @@ export function wrapCompatDenseMatrixClass(
   helpers: DenseHelpers,
   wrapperProto = patchCompatDenseMatrixPrototype(NativeDense)
 ): MatrixCtor {
-  const Guarded = newOperatorGuard(NativeDense as unknown as CompatClass) as MatrixCtor;
+  const Guarded = ownMatrixStatics(NativeDense);
   let Wrapped!: MatrixCtor;
 
   Wrapped = new Proxy(Guarded, {
@@ -756,6 +806,7 @@ export function wrapCompatDenseMatrixClass(
     },
   }) as MatrixCtor;
 
+  ownMatrixResults(Wrapped, NativeDense, wrapperProto, ['diagonal', 'fromNative']);
   const nativeCreate = (NativeDense.prototype as { create: unknown }).create as (
     this: MatrixLike,
     data: unknown,
@@ -831,7 +882,6 @@ export function wrapCompatFibonacciHeapClass(NativeFibonacci: MatrixCtor): Matri
 
 const IMMUTABLE_METHODS_ON_DENSE = [
   'subset',
-  'toJSON',
   'resize',
   'reshape',
   'set',
@@ -858,6 +908,22 @@ function patchCompatImmutableDensePrototype(
       immutableProto[key] = method;
     }
   }
+  const nativeToJSON = nativeProto.toJSON as () => JsonTypeTag;
+  immutableProto.toJSON = function (this: MatrixLike) {
+    return compatJsonTag(nativeToJSON.call(this));
+  };
+  ownMatrixResults(immutableProto, nativeProto, immutableProto, ['clone']);
+  // These inherited methods return mutable dense matrices even on an immutable receiver.
+  ownMatrixResults(immutableProto, nativeProto, denseWrapperProto, [
+    'create',
+    'createDenseMatrix',
+    'map',
+    'diagonal',
+    'rowList',
+    'columnList',
+    'multiply',
+    'transpose',
+  ]);
   const denseSubset = denseProto.subset as (
     index: unknown,
     replacement?: unknown,
@@ -929,7 +995,7 @@ export function wrapCompatImmutableDenseMatrixClass(
   NativeImmutable: MatrixCtor,
   denseWrapperProto: object
 ): MatrixCtor {
-  const Guarded = newOperatorGuard(NativeImmutable as unknown as CompatClass) as MatrixCtor;
+  const Guarded = ownMatrixStatics(NativeImmutable);
   const immutableProto = patchCompatImmutableDensePrototype(
     NativeImmutable,
     denseWrapperProto,
@@ -940,7 +1006,7 @@ export function wrapCompatImmutableDenseMatrixClass(
     enumerable: false,
     configurable: true,
   });
-  return new Proxy(Guarded, {
+  const Wrapped = new Proxy(Guarded, {
     construct(target, argArray: unknown[], newTarget) {
       const inst = Reflect.construct(
         target,
@@ -958,6 +1024,12 @@ export function wrapCompatImmutableDenseMatrixClass(
       throw new SyntaxError(NEW_OPERATOR_MESSAGE);
     },
   }) as MatrixCtor;
+  Object.defineProperty(Wrapped, 'fromJSON', {
+    value: (json: unknown) => new Wrapped(json),
+    writable: true,
+    configurable: true,
+  });
+  return Wrapped;
 }
 
 type IndexConstructor =
