@@ -319,7 +319,8 @@ export interface MedianCallable {
   (a: readonly number[] | readonly (readonly number[])[] | Matrix, b: number | BigNumber): number | number[];
   (a: readonly number[] | readonly (readonly number[])[] | Matrix, b: number | BigNumber, c: StatReduceOptions): number | number[];
   <T extends Fraction | BigNumber>(a: ExactData<T>): T;
-  (a: ExactData<bigint>): Fraction;
+  (a: ExactData<bigint>): bigint | Fraction;
+  (first: bigint, ...rest: bigint[]): bigint | Fraction;
   (first: number, ...rest: number[]): number;
   <T extends Fraction | BigNumber>(first: T, ...rest: T[]): T;
   (a: readonly unknown[] | NumberTypedArray | Matrix | MatrixValue, b?: number | BigNumber | StatReduceOptions, c?: StatReduceOptions): unknown;
@@ -345,7 +346,8 @@ export interface MadCallable {
   (a: readonly number[] | readonly (readonly number[])[] | Matrix): number;
   (a: NumberTypedArray | Float32Array): number;
   <T extends Fraction | BigNumber>(a: ExactData<T>): T;
-  (a: ExactData<bigint>): Fraction;
+  (a: ExactData<bigint>): bigint | Fraction;
+  (first: bigint, ...rest: bigint[]): bigint | Fraction;
   (first: number, ...rest: number[]): number;
   <T extends Fraction | BigNumber>(first: T, ...rest: T[]): T;
   (a: readonly unknown[] | Matrix | MatrixValue): unknown;

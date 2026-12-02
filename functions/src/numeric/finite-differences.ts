@@ -1,3 +1,6 @@
+import { mathTyped } from '@danielsimonjr/mathts-core';
+import { numberVector, type VectorMatrix } from '../typed/number-matrix.js';
+import { matrixVector, vectorResult, type OutputMatrix } from '../typed/vector-transform.js';
 import { NumericError } from '@danielsimonjr/mathts-core/internal';
 /**
  * Finite-difference weights and two scalar fixed-point / bracketing solvers.
@@ -12,19 +15,7 @@ import { NumericError } from '@danielsimonjr/mathts-core/internal';
  * @packageDocumentation
  */
 
-/**
- * Weights `c_j` such that `f^{(m)}(0) ≈ Σ_j c_j f(x_j)` for the given offsets
- * `x_j` (Fornberg 1988). The offsets must be distinct and there must be more
- * than `derivOrder` of them.
- *
- * @example
- * finiteDifferenceCoefficients(2, [-1, 0, 1]) // [1, -2, 1]
- * finiteDifferenceCoefficients(1, [-1, 0, 1]) // [-0.5, 0, 0.5]
- */
-export function finiteDifferenceCoefficients(
-  derivOrder: number,
-  offsets: readonly number[]
-): number[] {
+function finiteDifferenceWeights(derivOrder: number, offsets: readonly number[]): number[] {
   if (!Number.isInteger(derivOrder) || derivOrder < 0) {
     throw new RangeError('derivOrder must be a nonnegative integer');
   }
@@ -66,6 +57,31 @@ export function finiteDifferenceCoefficients(
   }
   return c.map((row) => row[m]);
 }
+
+interface FiniteDifferenceCoefficients {
+  (derivOrder: number, offsets: readonly number[]): number[];
+  (derivOrder: number, offsets: VectorMatrix): OutputMatrix;
+  (derivOrder: number, offsets: readonly number[] | VectorMatrix): number[] | OutputMatrix;
+}
+
+/**
+ * Weights `c_j` such that `f^{(m)}(0) ≈ Σ_j c_j f(x_j)` for the given offsets
+ * `x_j` (Fornberg 1988). The offsets must be distinct and there must be more
+ * than `derivOrder` of them. Matrix offsets return weights in the same orientation and storage.
+ *
+ * @example
+ * finiteDifferenceCoefficients(2, [-1, 0, 1]) // [1, -2, 1]
+ * finiteDifferenceCoefficients(1, [-1, 0, 1]) // [-0.5, 0, 0.5]
+ */
+export const finiteDifferenceCoefficients = mathTyped('finiteDifferenceCoefficients', {
+  'any, any': (order: number, offsets: readonly number[] | VectorMatrix) =>
+    matrixVector(offsets)
+      ? vectorResult(
+          offsets,
+          finiteDifferenceWeights(order, numberVector('finiteDifferenceCoefficients', offsets))
+        )
+      : finiteDifferenceWeights(order, offsets),
+}) as unknown as FiniteDifferenceCoefficients;
 
 /** Options for {@link ridders} and {@link fixedPoint}. */
 export interface ScalarSolveOptions {

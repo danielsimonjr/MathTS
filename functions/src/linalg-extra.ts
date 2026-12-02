@@ -11,7 +11,9 @@ import { nativeMatrixRows, type NativeMatrixInput } from './matrix/native-matrix
 import { DenseMatrix, lu, matrixSchur } from '@danielsimonjr/mathts-matrix';
 import { inv as _invRaw, eigs as _eigsRaw, qr as _qrRaw } from './factories/index.js';
 import { multiply as _multiplyRaw } from './typed/arithmetic.js';
-import { numberVector } from './typed/number-matrix.js';
+import { mathTyped } from '@danielsimonjr/mathts-core';
+import { matrixResult, matrixVector, type OutputMatrix } from './typed/vector-transform.js';
+import { vectorMatrixEntries, type VectorMatrix, numberVector } from './typed/number-matrix.js';
 import { assertAllocSize } from './utils/limits.js';
 
 const _inv = _invRaw as unknown as (m: number[][]) => number[][];
@@ -41,6 +43,11 @@ function realSchur(M: number[][]): { U: number[][]; S: number[][] } {
 }
 
 type Vec = readonly number[] | Float64Array;
+type InputVector = Vec | VectorMatrix;
+
+function entries(name: string, input: InputVector): number[] {
+  return numberVector(name, matrixVector(input) ? vectorMatrixEntries(name, input) : input);
+}
 
 /**
  * Generalized eigenvalues of the pencil `A x = λ B x` (B nonsingular), via the
@@ -70,36 +77,66 @@ export { tril, triu } from './matrix/triangular-part.js';
  * false (default, NumPy convention) column `j` is `xᵢ^(N-1-j)`; `N` defaults to
  * `x.length`.
  */
-export function vander(x: Vec, n?: number, increasing = false): number[][] {
-  const v = numberVector('vander', x);
+export const vander = /* @__PURE__ */ mathTyped('vander', {
+  any: vanderValue,
+  'any, any': vanderValue,
+  'any, any, boolean': vanderValue,
+}) as {
+  (x: Vec, n?: number, increasing?: boolean): number[][];
+  (x: VectorMatrix, n?: number, increasing?: boolean): OutputMatrix;
+};
+
+function vanderValue(x: InputVector, n?: number, increasing = false): number[][] | OutputMatrix {
+  const v = entries('vander', x);
   const N = n ?? v.length;
   assertAllocSize('vander', [v.length, N]);
-  return v.map((xi) =>
+  const result = v.map((xi) =>
     Array.from({ length: N }, (_, j) => Math.pow(xi, increasing ? j : N - 1 - j))
   );
+  return matrixVector(x) ? matrixResult(x, result, [v.length, N]) : result;
 }
 
 /**
  * Toeplitz matrix: first column `c`, first row `r` (defaults to `c`). Constant
  * along each diagonal. `T[i][j] = c[i-j]` for `i ≥ j`, else `r[j-i]`.
  */
-export function toeplitz(c: Vec, r?: Vec): number[][] {
-  const col = numberVector('toeplitz', c);
-  const row = r === undefined ? col : numberVector('toeplitz', r);
+export const toeplitz = /* @__PURE__ */ mathTyped('toeplitz', {
+  any: toeplitzValue,
+  'any, any': toeplitzValue,
+}) as {
+  (c: Vec, r?: Vec): number[][];
+  (c: VectorMatrix, r?: InputVector): OutputMatrix;
+  (c: Vec, r: VectorMatrix): OutputMatrix;
+};
+
+function toeplitzValue(c: InputVector, r?: InputVector): number[][] | OutputMatrix {
+  const col = entries('toeplitz', c);
+  const row = r === undefined ? col : entries('toeplitz', r);
   const m = col.length;
   const n = row.length;
-  return Array.from({ length: m }, (_, i) =>
+  const result = Array.from({ length: m }, (_, i) =>
     Array.from({ length: n }, (_, j) => (i >= j ? col[i - j] : row[j - i]))
   );
+  return matrixVector(c)
+    ? matrixResult(c, result, [m, n])
+    : matrixVector(r)
+      ? matrixResult(r, result, [m, n])
+      : result;
 }
 
 /** Circulant matrix: each row is the previous one rotated right by one. */
-export function circulant(c: Vec): number[][] {
-  const col = numberVector('circulant', c);
+export const circulant = /* @__PURE__ */ mathTyped('circulant', { any: circulantValue }) as {
+  (c: Vec): number[][];
+  (c: VectorMatrix): OutputMatrix;
+};
+
+function circulantValue(c: InputVector): number[][] | OutputMatrix {
+  const col = entries('circulant', c);
   const n = col.length;
-  return Array.from({ length: n }, (_, i) =>
+  const result = Array.from({ length: n }, (_, i) =>
     Array.from({ length: n }, (_, j) => col[(i - j + n) % n])
   );
+  return matrixVector(c) ? matrixResult(c, result, [n, n]) : result;
 }
 
 /**
@@ -107,15 +144,20 @@ export function circulant(c: Vec): number[][] {
  * `[a₀, a₁, …, a_n]` (highest degree first, NumPy `np.companion` convention).
  * Its eigenvalues are the polynomial's roots.
  */
-export function companion(coeffs: Vec): number[][] {
-  const a = numberVector('companion', coeffs);
+export const companion = /* @__PURE__ */ mathTyped('companion', { any: companionValue }) as {
+  (coeffs: Vec): number[][];
+  (coeffs: VectorMatrix): OutputMatrix;
+};
+
+function companionValue(coeffs: InputVector): number[][] | OutputMatrix {
+  const a = entries('companion', coeffs);
   const n = a.length - 1;
   if (n < 1) throw new Error('companion: need at least 2 coefficients');
   if (a[0] === 0) throw new Error('companion: leading coefficient must be nonzero');
   const C: number[][] = Array.from({ length: n }, () => new Array<number>(n).fill(0));
   for (let j = 0; j < n; j++) C[0][j] = -a[j + 1] / a[0];
   for (let i = 1; i < n; i++) C[i][i - 1] = 1;
-  return C;
+  return matrixVector(coeffs) ? matrixResult(coeffs, C, [n, n]) : C;
 }
 
 /**
