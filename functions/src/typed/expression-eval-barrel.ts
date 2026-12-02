@@ -142,6 +142,8 @@ export { eigsh } from '../numeric/eigsh.js';
 export { nnls, lsqBounded } from '../numeric/nnls.js';
 export { cg, minres, gmres, bicgstab } from '../numeric/krylov.js';
 
+export { finiteDifferenceCoefficients } from '../numeric/finite-differences.js';
+export { frobeniusNumber } from '../numbertheory/diophantine.js';
 export {
   sturmSequenceExpression as sturmSequence,
   sturmRootCountExpression as sturmRootCount,
