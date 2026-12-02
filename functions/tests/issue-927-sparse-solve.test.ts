@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 // Issue #927: linsolve, lsolve and luSolve must accept a SparseMatrix. Imported by
 // package name (built dist). The sparse input is the issue's SPD tridiagonal matrix.
 import { linsolve, lsolve, usolve, lsolveAll, usolveAll } from '@danielsimonjr/mathts-functions';
-import { SparseMatrix, densifyForSolver } from '@danielsimonjr/mathts-matrix';
+import { DenseMatrix, SparseMatrix, densifyForSolver } from '@danielsimonjr/mathts-matrix';
 
 const entries = [
   { row: 0, col: 0, value: 4 },
@@ -47,7 +47,7 @@ describe('issue #927: solvers accept SparseMatrix', () => {
 
   it('lsolve on a sparse input matches lsolve on the dense input (forward substitution)', () => {
     const S = SparseMatrix.fromCOO(3, 3, entries);
-    const sparseX = (lsolve(S, [1, 0, 1]) as unknown as number[][]).map((r) => r[0]);
+    const sparseX = (lsolve(S, [1, 0, 1]) as DenseMatrix).toArray().map((r) => r[0]);
     const denseX = (lsolve(DENSE, [1, 0, 1]) as unknown as number[][]).map((r) => r[0]);
     expect(maxAbsDiff(sparseX, denseX)).toBeLessThan(1e-14);
   });
@@ -61,7 +61,7 @@ describe('issue #927: solvers accept SparseMatrix', () => {
       { row: 2, col: 2, value: 2 },
     ]);
     // L * [1, 1, 1] = [2, 5, 3]
-    const x = (lsolve(L, [2, 5, 3]) as unknown as number[][]).map((r) => r[0]);
+    const x = (lsolve(L, [2, 5, 3]) as DenseMatrix).toArray().map((r) => r[0]);
     expect(maxAbsDiff(x, [1, 1, 1])).toBeLessThan(1e-12);
   });
 });

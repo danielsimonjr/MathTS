@@ -87,16 +87,12 @@
   ],
   "leftShift": ["case 1, operand 2: native sparse: matrix-package result family (boxed dense)"],
   "lsolve": [
-    "case 1, operand 1+2: native sparse: matrix-package result family (boxed dense)",
-    "case 1, operand 1: native sparse: matrix-package result family (boxed dense)",
     "case 1, operand 2: boxed dense: boxed result family (Array)",
     "case 1, operand 2: boxed sparse: boxed result family (Array)",
     "case 1, operand 2: native dense: matrix-package result family (Array)",
     "case 1, operand 2: native sparse: matrix-package result family (Array)"
   ],
   "lusolve": [
-    "case 1, operand 1+2: native sparse: matrix-package result family (boxed dense)",
-    "case 1, operand 1: native sparse: matrix-package result family (boxed dense)",
     "case 1, operand 2: boxed dense: boxed result family (Array)",
     "case 1, operand 2: boxed sparse: boxed result family (Array)",
     "case 1, operand 2: native dense: matrix-package result family (Array)",
@@ -196,8 +192,6 @@
     "case 1, operand 2: native sparse: matrix-package result family (boxed dense)"
   ],
   "usolve": [
-    "case 1, operand 1+2: native sparse: matrix-package result family (boxed dense)",
-    "case 1, operand 1: native sparse: matrix-package result family (boxed dense)",
     "case 1, operand 2: boxed dense: boxed result family (Array)",
     "case 1, operand 2: boxed sparse: boxed result family (Array)",
     "case 1, operand 2: native dense: matrix-package result family (Array)",
