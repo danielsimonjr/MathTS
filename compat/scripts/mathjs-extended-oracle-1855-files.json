@@ -3,7 +3,7 @@
   "issue": 1855,
   "description": "Additional MathJS unit tests verified against the shim, outside the existing pinned suites.",
   "expected": {
-    "passing": 1874,
+    "passing": 1961,
     "pending": 3,
     "failing": 0
   },
@@ -59,6 +59,7 @@
     "test/unit-tests/function/matrix/inv.test.js",
     "test/unit-tests/function/matrix/kron.test.js",
     "test/unit-tests/function/matrix/ones.test.js",
+    "test/unit-tests/function/matrix/partitionSelect.test.js",
     "test/unit-tests/function/matrix/pinv.test.js",
     "test/unit-tests/function/matrix/rotate.test.js",
     "test/unit-tests/function/matrix/row.test.js",
@@ -77,6 +78,7 @@
     "test/unit-tests/function/probability/lgamma.test.js",
     "test/unit-tests/function/probability/multinomial.test.js",
     "test/unit-tests/function/probability/permutations.test.js",
+    "test/unit-tests/function/probability/pickRandom.test.js",
     "test/unit-tests/function/probability/random.test.js",
     "test/unit-tests/function/probability/randomInt.test.js",
     "test/unit-tests/function/probability/seededrandom.test.js",
@@ -113,6 +115,7 @@
     "test/unit-tests/function/statistics/quantileSeq.test.js",
     "test/unit-tests/function/statistics/std.test.js",
     "test/unit-tests/function/statistics/variance.test.js",
+    "test/unit-tests/function/string/format.test.js",
     "test/unit-tests/function/string/print.test.js",
     "test/unit-tests/function/trigonometry/acos.test.js",
     "test/unit-tests/function/trigonometry/acosh.test.js",
