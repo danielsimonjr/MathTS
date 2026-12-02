@@ -1,3 +1,4 @@
+import { coreCollectionCalls } from './core-collection-calls.js';
 import type { Dual } from '@danielsimonjr/mathts-core';
 
 const xs = [1, 2, 3, 4];
@@ -1058,3 +1059,7 @@ export const CALLS: Record<string, unknown[][]> = {
   setSize: [[[1, 2]]],
   setDistinct: [[[1, 1, 2]]],
 };
+
+for (const [name, operands] of Object.entries(coreCollectionCalls)) {
+  (CALLS[name] ??= []).push(operands);
+}
