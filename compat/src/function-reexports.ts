@@ -71,7 +71,6 @@ export {
   Help,
   hypot,
   ifft,
-  index,
   isBounded,
   isFinite,
   isInteger,
@@ -151,3 +150,5 @@ export {
   xor,
   zpk2tf,
 } from '@danielsimonjr/mathts-functions';
+
+export { compatIndex as index } from './instance-symbols.js';
