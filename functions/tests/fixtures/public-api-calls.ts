@@ -284,7 +284,12 @@ export const CALLS: Record<string, unknown[][]> = {
   quad: [[(x: number) => x * x, 0, 1]],
   numericJacobian: [[(x: number[]) => [x[0] * x[0]], [1]]],
   hessian: [[(x: number[]) => x[0] * x[0] + x[1] * x[1], [1, 1]]],
-  gradient: [[(x: number[]) => x[0] * x[0], [1]]],
+  gradient: [
+    [
+      [0, 1, 9],
+      [0, 1, 3],
+    ],
+  ],
   fft: [[[1, 0, 0, 0]]],
   rfft: [[f64]],
   irfft: [[{ re: [10, -2, -2], im: [0, 2, 0] }, 4]],
@@ -725,7 +730,7 @@ export const CALLS: Record<string, unknown[][]> = {
     ],
   ],
   ldl: [[A2]],
-  funm: [[I2, Math.exp]],
+  funm: [[A2, ({ re, im }: { re: number; im: number }) => ({ re, im })]],
   cosm: [[I2]],
   sinm: [[I2]],
   complexCos: [[0, 0]],
