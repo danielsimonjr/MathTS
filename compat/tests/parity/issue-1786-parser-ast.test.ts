@@ -414,7 +414,6 @@ function sweep(
  * the structure sweep still covers the expression.
  */
 const FUNCTION_LEVEL: ReadonlyMap<string, string> = new Map([
-  ['createUnit("foo1786")', 'createUnit: compat accepts a second definition of a unit name'],
   ['config()', 'config: compat lists two more options (deterministic, epsilon)'],
 ]);
 
