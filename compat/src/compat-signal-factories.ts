@@ -5,6 +5,8 @@ import * as mathFunctions from '@danielsimonjr/mathts-functions';
 import { Complex, isBigNumber, mathTyped } from '@danielsimonjr/mathts-core';
 import { createFreqz, createZpk2tf } from './all-factories.js';
 import { withMathjsComplexBinary, wrapZpk2tfGainTypes } from './mathjs-complex.js';
+import { withCompatComplexResults } from './complex-results.js';
+import { keepSurface } from './mathjs-parity-g02.js';
 
 const compatAdd = withMathjsComplexBinary(
   mathFunctions.add as (a: unknown, b: unknown) => unknown,
@@ -54,11 +56,13 @@ export const compatFreqz = ((...args: unknown[]) => {
 }) as typeof mathFunctions.freqz;
 
 /** `zpk2tf` factory wired with complex.js add/multiply; gain types match mathjs. */
-export const compatZpk2tf = wrapZpk2tfGainTypes(
-  wrapZpk2tfBigNumberRoots(
-    createZpk2tf(
-      signalScope as Parameters<typeof createZpk2tf>[0]
-    ) as unknown as typeof mathFunctions.zpk2tf
+export const compatZpk2tf = withCompatComplexResults(
+  wrapZpk2tfGainTypes(
+    wrapZpk2tfBigNumberRoots(
+      createZpk2tf(
+        signalScope as Parameters<typeof createZpk2tf>[0]
+      ) as unknown as typeof mathFunctions.zpk2tf
+    )
   )
 ) as unknown as typeof mathFunctions.zpk2tf;
 
@@ -69,16 +73,19 @@ export const compatZpk2tf = wrapZpk2tfGainTypes(
  */
 function wrapZpk2tfBigNumberRoots<T>(zpk2tf: T): T {
   const impl = zpk2tf as (...a: unknown[]) => unknown;
-  const wrapped = function (this: unknown, ...args: unknown[]): unknown {
+  const wrapped = keepSurface(impl, function (this: unknown, ...args: unknown[]): unknown {
     if (args.length < 2) return impl.apply(this, args);
     return impl.apply(this, [compatZpkRoots(args[0]), compatZpkRoots(args[1]), ...args.slice(2)]);
-  };
-  return wrapped as T;
+  });
+  return wrapped as unknown as T;
 }
 
 function compatZpkRoots(value: unknown): unknown {
   if (isBigNumber(value)) return mathFunctions.number(value);
-  if (Array.isArray(value)) return value.map(compatZpkRoots);
+  if (Array.isArray(value)) {
+    const roots = value.map(compatZpkRoots);
+    return roots.some((root, index) => !Object.is(root, value[index])) ? roots : value;
+  }
   if (
     typeof value === 'object' &&
     value !== null &&
@@ -86,7 +93,8 @@ function compatZpkRoots(value: unknown): unknown {
     typeof Reflect.get(value, 'valueOf') === 'function'
   ) {
     const entries = Reflect.apply(Reflect.get(value, 'valueOf') as () => unknown, value, []);
-    return compatZpkRoots(entries);
+    const roots = compatZpkRoots(entries);
+    return roots === entries ? value : roots;
   }
   return value;
 }

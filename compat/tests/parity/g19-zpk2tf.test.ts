@@ -1,4 +1,7 @@
-import { describe, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
+import { BigNumber } from '@danielsimonjr/mathts-core';
+import { zpk2tf as nativeZpk2tf } from '@danielsimonjr/mathts-functions';
+import { bignumber, typeOf, zpk2tf } from '../../src/index.js';
 import { expectSame } from './differential.js';
 
 /**
@@ -36,6 +39,29 @@ describe('zpk2tf parity (#1589)', () => {
     expectSame('zpk2tf([1,2],[-1,-2],1)', {}, (L) =>
       (L.zpk2tf as (z: unknown, p: unknown, k?: unknown) => unknown)([1, 2], [-1, -2], 1)
     );
+  });
+
+  it('uses Complex coefficients for BigNumber roots in the shim', () => {
+    expectSame('zpk2tf(bignumber([1,2]), bignumber([-1,-2]))', {}, (L) => {
+      const decimal = L.bignumber as (value: number[]) => unknown;
+      return (L.zpk2tf as (zeros: unknown, poles: unknown) => unknown)(
+        decimal([1, 2]),
+        decimal([-1, -2])
+      );
+    });
+
+    const zeros = [bignumber(1), bignumber(2)];
+    const poles = [bignumber(-1), bignumber(-2)];
+    expect(
+      zpk2tf(zeros, poles)
+        .flat()
+        .map((value) => typeOf(value))
+    ).toEqual(Array(6).fill('Complex'));
+    expect(
+      nativeZpk2tf(zeros, poles)
+        .flat()
+        .every((value) => value instanceof BigNumber)
+    ).toBe(true);
   });
 
   for (const config of [{}, { number: 'BigNumber' }, { number: 'Fraction' }] as const) {
