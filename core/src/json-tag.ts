@@ -4,7 +4,7 @@
  * A value's `toJSON()` returns a plain object whose first property names the type:
  * `{ mathts: 'Complex', re: 1, im: 2 }`. mathjs, and MathTS before this key was
  * renamed, write the same shape under the key `mathjs`. Every reader accepts both
- * keys; the writer uses one key for the whole process.
+ * keys. Writers can select their own key or use the process default.
  *
  * This module is the single place that knows the key names. A `toJSON()` builds its
  * result with {@link jsonTagged}, and a reviver reads the type with
@@ -39,9 +39,8 @@ export function getJsonTypeKey(): JsonTypeKey {
 
 /**
  * Choose the key that every `toJSON()` and the JSON replacer write, for the whole
- * process. The mathjs compatibility package selects `'mathjs'` when it loads, so its
- * output equals that of mathjs; the classes are shared with the native packages, so
- * the choice cannot be made for one instance.
+ * process when the serializer uses the default key. Compatibility serializers
+ * select their own key independently.
  *
  * @throws A `TypeError` when `key` is neither `'mathts'` nor `'mathjs'`.
  */

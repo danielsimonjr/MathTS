@@ -3,16 +3,10 @@ import {
   LEGACY_JSON_TYPE_KEY,
   findJsonTypeKey,
   readJsonTypeTag,
-  setJsonTypeKey,
 } from '@danielsimonjr/mathts-core/internal';
 import { isMathjsFraction } from './mathjs-fraction-class.js';
 import { factory_compatBridge, reviver as nativeReviver } from '@danielsimonjr/mathts-functions';
 import { instanceSymbols } from './instance-symbols.js';
-
-// compat output must equal that of mathjs, whose type tag is the key `mathjs`. The native
-// packages write `mathts` by default and share their classes with compat, so the key is a
-// process-wide setting: loading compat selects the mathjs key for every `toJSON()`.
-setJsonTypeKey(LEGACY_JSON_TYPE_KEY);
 
 /** Serialize MathTS numeric values in MathJS's JSON representation. */
 export function compatReplacer(this: unknown, key: string, value: unknown): unknown {
