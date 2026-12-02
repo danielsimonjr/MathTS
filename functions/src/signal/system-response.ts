@@ -10,7 +10,9 @@
 import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 import { lfilter, realPolyMul } from '../signal-filter-extra.js';
 import type { ComplexNumber } from './fft.js';
-import { numberVector } from '../typed/number-matrix.js';
+import { numberVector, type VectorMatrix } from '../typed/number-matrix.js';
+import { binaryVectorTransform } from '../typed/vector-transform.js';
+import { mathTyped } from '@danielsimonjr/mathts-core';
 import { assertAllocSize } from '../utils/limits.js';
 import { complexDivideParts } from '@danielsimonjr/mathts-core/internal';
 
@@ -118,8 +120,14 @@ function expm(M: number[][]): number[][] {
 // Responses
 // ---------------------------------------------------------------------------
 
-/** Impulse response h[0..n-1] of the filter b / a. */
-export function impulseResponse(b: Vec, a: Vec, n: number): number[] {
+/** Impulse response h[0..n-1] of the filter b / a, using the first matrix coefficient vector's storage and orientation. */
+export const impulseResponse = /* @__PURE__ */ binaryVectorTransform(
+  'impulseResponse',
+  impulseResponseValues,
+  'number'
+);
+
+function impulseResponseValues(b: Vec, a: Vec, n: number): number[] {
   if (!(a.length > 0 && a[0] !== 0)) throw new RangeError('impulseResponse: a[0] must be nonzero');
   assertAllocSize('impulseResponse', [n]);
   const x = new Array<number>(n).fill(0);
@@ -127,8 +135,14 @@ export function impulseResponse(b: Vec, a: Vec, n: number): number[] {
   return lfilter(b, a, x);
 }
 
-/** Step response y[0..n-1] of the filter b / a. */
-export function stepResponse(b: Vec, a: Vec, n: number): number[] {
+/** Step response y[0..n-1] of the filter b / a, using the first matrix coefficient vector's storage and orientation. */
+export const stepResponse = /* @__PURE__ */ binaryVectorTransform(
+  'stepResponse',
+  stepResponseValues,
+  'number'
+);
+
+function stepResponseValues(b: Vec, a: Vec, n: number): number[] {
   assertAllocSize('stepResponse', [n]);
   return lfilter(b, a, new Array<number>(n).fill(1));
 }
@@ -143,7 +157,11 @@ export function stepResponse(b: Vec, a: Vec, n: number): number[] {
  * @example
  * tf2ss([1], [1, 3, 2]); // A = [[-3, -2], [1, 0]], B = [[1], [0]], C = [[0, 1]], D = [[0]]
  */
-export function tf2ss(b: Vec, a: Vec): StateSpace {
+export const tf2ss = /* @__PURE__ */ mathTyped('tf2ss', {
+  'any, any': transferFunctionToStateSpace,
+}) as typeof transferFunctionToStateSpace;
+
+function transferFunctionToStateSpace(b: Vec | VectorMatrix, a: Vec | VectorMatrix): StateSpace {
   const av = numberVector('tf2ss', a);
   const a0 = av[0];
   if (a0 === undefined || a0 === 0)
@@ -217,6 +235,7 @@ export function ss2tf(
 
 /**
  * Convert a continuous state-space system to discrete time with sample period dt.
+ * Its A, B, C and D fields accept nested arrays or matrices. The result holds numeric rows.
  *
  * - `zoh`: exact zero-order hold, via the exponential of [[A, B], [0, 0]] dt
  * - `bilinear`: Tustin (scipy, alpha = 1/2), with M = (I - A dt/2)^-1:
@@ -224,12 +243,15 @@ export function ss2tf(
  * - `euler`: forward Euler, Ad = I + A dt, Bd = B dt
  */
 export function cont2discrete(
-  sys: StateSpace,
+  sys: { [Key in keyof StateSpace]: NativeMatrixInput<StateSpace[Key]> },
   dt: number,
   method: DiscretizeMethod = 'zoh'
 ): StateSpace {
   if (!(dt > 0)) throw new RangeError(`cont2discrete: dt must be > 0, got ${dt}`);
-  const { A, B, C, D } = sys;
+  const A = nativeMatrixRows(sys.A);
+  const B = nativeMatrixRows(sys.B);
+  const C = nativeMatrixRows(sys.C);
+  const D = nativeMatrixRows(sys.D);
   const n = A.length;
   const m = n > 0 ? B[0].length : 0;
   let Ad: number[][];
@@ -366,7 +388,14 @@ function polyRoots(coeffs: number[]): ComplexNumber[] {
  * Transfer function to zeros, poles and gain (scipy.signal.tf2zpk). Zeros and
  * poles are sorted by real then imaginary part.
  */
-export function tf2zpk(b: Vec, a: Vec): { z: ComplexNumber[]; p: ComplexNumber[]; k: number } {
+export const tf2zpk = /* @__PURE__ */ mathTyped('tf2zpk', {
+  'any, any': transferFunctionToZerosPolesGain,
+}) as typeof transferFunctionToZerosPolesGain;
+
+function transferFunctionToZerosPolesGain(
+  b: Vec | VectorMatrix,
+  a: Vec | VectorMatrix
+): { z: ComplexNumber[]; p: ComplexNumber[]; k: number } {
   const bn = trimLeading(numberVector('tf2zpk', b));
   const an = trimLeading(numberVector('tf2zpk', a));
   if (an.length === 0 || an[0] === 0)
@@ -378,10 +407,13 @@ export function tf2zpk(b: Vec, a: Vec): { z: ComplexNumber[]; p: ComplexNumber[]
  * Cascade of second-order sections to a single transfer function. Each section
  * is [b0, b1, b2, a0, a1, a2]; the result is not normalised by a0.
  */
-export function sos2tf(sos: ReadonlyArray<readonly number[]>): { b: number[]; a: number[] } {
+export function sos2tf(sos: NativeMatrixInput<ReadonlyArray<readonly number[]>>): {
+  b: number[];
+  a: number[];
+} {
   let b: number[] = [1];
   let a: number[] = [1];
-  for (const section of sos) {
+  for (const section of nativeMatrixRows(sos)) {
     if (section.length !== 6) throw new RangeError('sos2tf: each section needs 6 coefficients');
     b = realPolyMul(b, section.slice(0, 3));
     a = realPolyMul(a, section.slice(3, 6));

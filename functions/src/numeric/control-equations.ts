@@ -1,3 +1,6 @@
+import { mathTyped } from '@danielsimonjr/mathts-core';
+import { matrixResult, matrixVector, type OutputMatrix } from '../typed/vector-transform.js';
+import type { VectorMatrix } from '../typed/number-matrix.js';
 import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 import { matMul as matmul } from '@danielsimonjr/mathts-matrix';
 
@@ -98,6 +101,27 @@ function matScale(A: number[][], s: number): number[][] {
   return A.map((row) => row.map((v) => v * s));
 }
 
+type EquationInput = NativeMatrixInput<number[][]>;
+
+/** Store a matrix equation solution in the representation of its first matrix operand. */
+function matrixEquation<Args extends EquationInput[]>(
+  name: string,
+  signature: string,
+  solve: (...args: Args) => number[][]
+) {
+  return mathTyped(name, {
+    [signature]: (...args: Args) => {
+      const solution = solve(...args);
+      const input = args.find(matrixVector);
+      return input
+        ? matrixResult(input, solution, [solution.length, solution[0]?.length ?? 0])
+        : solution;
+    },
+  }) as <Values extends Args>(
+    ...args: Values
+  ) => Extract<Values[number], VectorMatrix> extends never ? number[][] : OutputMatrix;
+}
+
 /** Dense inverse via `linsolve`, one identity column at a time. */
 function inv(A: number[][]): number[][] {
   const n = A.length;
@@ -195,7 +219,9 @@ function unvecRowMajor(v: number[], n: number): number[][] {
  * @example
  * dlyap([[0.5, 0], [0, 0.5]], [[1, 0], [0, 1]]) // => (4/3) * I  (since 0.25x - x + 1 = 0)
  */
-export function dlyap(
+export const dlyap = /* @__PURE__ */ matrixEquation('dlyap', 'any, any', dlyapValue);
+
+function dlyapValue(
   AInput: NativeMatrixInput<number[][]>,
   QInput: NativeMatrixInput<number[][]>
 ): number[][] {
@@ -245,7 +271,9 @@ const RICCATI_TOL = 1e-13;
  * care([[0, 1], [0, 0]], [[0], [1]], [[1, 0], [0, 1]], [[1]])
  * // => [[sqrt(3), 1], [1, sqrt(3)]]  (pinned vs scipy.linalg.solve_continuous_are)
  */
-export function care(
+export const care = /* @__PURE__ */ matrixEquation('care', 'any, any, any, any', careValue);
+
+function careValue(
   AInput: NativeMatrixInput<number[][]>,
   BInput: NativeMatrixInput<number[][]>,
   QInput: NativeMatrixInput<number[][]>,
@@ -329,7 +357,9 @@ export function care(
  * // => [[2.94712297, 2.36920541], [2.36920541, 4.61313426]]
  * //    (pinned vs scipy.linalg.solve_discrete_are)
  */
-export function dare(
+export const dare = /* @__PURE__ */ matrixEquation('dare', 'any, any, any, any', dareValue);
+
+function dareValue(
   AInput: NativeMatrixInput<number[][]>,
   BInput: NativeMatrixInput<number[][]>,
   QInput: NativeMatrixInput<number[][]>,

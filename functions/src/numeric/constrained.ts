@@ -16,6 +16,12 @@
  *
  * @packageDocumentation
  */
+import {
+  optimizerBounds,
+  optimizerPoint,
+  type OptimizerBounds,
+  type OptimizerPoint,
+} from './optimizer-inputs.js';
 import { bfgs } from './bfgs.js';
 
 /** Options for {@link minimizeConstrained}. */
@@ -25,7 +31,7 @@ export interface ConstrainedOptions {
   /** Inequality constraints `g(x) ≤ 0`. */
   ineq?: ReadonlyArray<(x: number[]) => number>;
   /** Box constraints `[lo, hi]` per coordinate. */
-  bounds?: ReadonlyArray<readonly [number, number]>;
+  bounds?: OptimizerBounds;
   /** Feasibility tolerance on the maximum constraint violation (default 1e-8). */
   tol?: number;
   /** Maximum number of outer (multiplier) iterations (default 50). */
@@ -65,15 +71,16 @@ const INNER_MAX_ITER = 500;
  */
 export function minimizeConstrained(
   f: (x: number[]) => number,
-  x0: readonly number[],
+  initial: OptimizerPoint,
   opts: ConstrainedOptions = {}
 ): ConstrainedResult {
+  const x0 = optimizerPoint('minimizeConstrained', initial);
   const eq = opts.eq ?? [];
   const ineq = opts.ineq ?? [];
   const tol = opts.tol ?? 1e-8;
   const maxOuter = opts.maxOuter ?? 50;
   const mu0 = opts.mu0 ?? 10;
-  const bounds = opts.bounds?.map(([lo, hi]): [number, number] => [lo, hi]);
+  const bounds = opts.bounds === undefined ? undefined : optimizerBounds(opts.bounds);
   const innerOpts = { tol: INNER_TOL, maxIter: INNER_MAX_ITER, ...(bounds ? { bounds } : {}) };
 
   const violationAt = (x: number[]): number => {
@@ -84,7 +91,7 @@ export function minimizeConstrained(
   };
 
   if (eq.length === 0 && ineq.length === 0) {
-    const r = bfgs(f, x0.slice(), innerOpts);
+    const r = bfgs(f, x0, innerOpts);
     return {
       x: r.x,
       fx: r.fval,
@@ -97,7 +104,7 @@ export function minimizeConstrained(
   const lambdaEq = eq.map(() => 0);
   const lambdaIneq = ineq.map(() => 0);
   let mu = mu0;
-  let x = x0.slice();
+  let x = x0;
   let prevViolation = Number.POSITIVE_INFINITY;
   let outer = 0;
   let violation = violationAt(x);

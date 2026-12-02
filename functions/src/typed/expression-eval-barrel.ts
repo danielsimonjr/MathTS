@@ -17,6 +17,7 @@ export { typedTrigonometry } from './trigonometry.js';
 
 // Statistics functions (parallel-first)
 export * from './statistics.js';
+export * from './robust-distance-expressions.js';
 export { iqr } from '../descriptive-stats.js';
 export { pacf, ljungBox, durbinWatson, adfuller } from '../stats/timeseries.js';
 export { circmean, circstd, circvar } from '../stats/inference-extra2.js';
@@ -100,6 +101,14 @@ export {
 } from '../geometry/intersect3d.js';
 export { kdTreeKNN, kdTreeRadius } from '../geometry/geometry-extra.js';
 export {
+  orient2D,
+  orient3D,
+  inCircle,
+  barycentricCoordinates,
+  pointInTriangle,
+  polygonIsConvex,
+} from '../geometry/predicates.js';
+export {
   quaternionToAxisAngle,
   quaternionFromRotationMatrix,
   quaternionToRotationMatrix,
@@ -139,10 +148,14 @@ export { gradientAtExpression as gradientAt } from '../grad-forward.js';
 export { hessian, numericJacobian } from './numeric-derivatives.js';
 export { bfgs } from '../numeric/bfgs.js';
 export { gradientDescent, levenbergMarquardt, nelderMead } from '../optimization-extra.js';
+export { differentialEvolution, simulatedAnnealing } from '../numeric/global-optimizers.js';
+export { minimizeConstrained } from '../numeric/constrained.js';
 export { eigsh } from '../numeric/eigsh.js';
 export { nnls, lsqBounded } from '../numeric/nnls.js';
 export { cg, minres, gmres, bicgstab } from '../numeric/krylov.js';
 
+export { finiteDifferenceCoefficients } from '../numeric/finite-differences.js';
+export { frobeniusNumber } from '../numbertheory/diophantine.js';
 export {
   sturmSequenceExpression as sturmSequence,
   sturmRootCountExpression as sturmRootCount,
@@ -166,6 +179,17 @@ export { astar, maxFlow, minCut, hungarian } from '../graph/optimization.js';
 export { bellmanFord } from '../graph/traversal-centrality.js';
 export { isIsomorphic } from '../graph/community-coloring.js';
 export { tril, triu } from '../matrix/triangular-part.js';
+
+// Filter responses and transfer-function / state-space conversions.
+export {
+  impulseResponse,
+  stepResponse,
+  tf2ss,
+  tf2zpk,
+  ss2tf,
+  sos2tf,
+  cont2discrete,
+} from '../signal/system-response.js';
 
 // Distribution objects (factory functions returning Distribution objects)
 export * from './dist-objects.js';
@@ -209,6 +233,7 @@ export {
   correlationMatrixExpression as corrcoef,
 } from './covariance-expressions.js';
 
+export { dlyap, care, dare } from '../numeric/control-equations.js';
 export { orth } from '../linalg-svd-extra.js';
 export { svd } from '@danielsimonjr/mathts-matrix';
 export { svds } from '../numeric/svds.js';
@@ -220,6 +245,23 @@ export {
   wishartSampleExpression as wishartSample,
   glmExpression as glm,
 } from './multivariate-expressions.js';
+export {
+  gmeanExpression as gmean,
+  hmeanExpression as hmean,
+  semExpression as sem,
+  variationExpression as variation,
+  trimmedMeanExpression as trimmedMean,
+  momentExpression as moment,
+  skewnessExpression as skewness,
+  kurtosisExpression as kurtosis,
+  ptpExpression as ptp,
+  describeExpression as describe,
+  histogramExpression as histogram,
+  fTestExpression as fTest,
+  jarqueBeraExpression as jarqueBera,
+  kruskalWallisExpression as kruskalWallis,
+  wilcoxonExpression as wilcoxon,
+} from './descriptive-expressions.js';
 export {
   circulant,
   companion,
