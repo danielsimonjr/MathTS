@@ -1,6 +1,7 @@
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
 import { compatHelpDocForSearch } from './compat-help.js';
 import { instanceSymbols } from './instance-symbols.js';
+import { createCompatFlatten as mathjsCreateFlatten } from './compat-flatten.js';
 
 import { compatReplacer as replacer, reviveWithClasses } from './serialization.js';
 
@@ -75,7 +76,6 @@ const mathjsCreateRandom: CompatFactoryExports['createRandom'] = factories.creat
 const mathjsCreateMap: CompatFactoryExports['createMap'] = factories.createMap;
 const mathjsCreateFilter: CompatFactoryExports['createFilter'] = factories.createFilter;
 const mathjsCreateForEach: CompatFactoryExports['createForEach'] = factories.createForEach;
-const mathjsCreateFlatten: CompatFactoryExports['createFlatten'] = factories.createFlatten;
 const mathjsCreateSize: CompatFactoryExports['createSize'] = factories.createSize;
 const mathjsCreateSqueeze: CompatFactoryExports['createSqueeze'] = factories.createSqueeze;
 const mathjsCreateGetMatrixDataType: CompatFactoryExports['createGetMatrixDataType'] =

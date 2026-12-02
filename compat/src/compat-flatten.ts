@@ -1,0 +1,24 @@
+import { mathTyped } from '@danielsimonjr/mathts-core';
+import { factory_compatBridge, flatten as nativeFlatten } from '@danielsimonjr/mathts-functions';
+
+type FlattenFactory = ReturnType<typeof factory_compatBridge.compatFactoryExports>['createFlatten'];
+
+/** Build MathJS flatten with the selected dispatcher and native Array and dense implementations. */
+export const createCompatFlatten: FlattenFactory = factory_compatBridge.factory(
+  'flatten',
+  ['typed'],
+  ({ typed }: { typed: typeof nativeFlatten }) =>
+    typed('flatten', {
+      Array: nativeFlatten.signatures.Array,
+      DenseMatrix: (value: unknown) => nativeFlatten(value),
+      SparseMatrix: () => {
+        throw new TypeError(
+          'SparseMatrix is not supported by function flatten because it does not support 1D vectors. ' +
+            'Convert to a DenseMatrix or Array first. Example: flatten(x.toArray())'
+        );
+      },
+    })
+);
+
+/** Flatten arrays and dense matrices through the default compatibility dispatcher. */
+export const compatFlatten: typeof nativeFlatten = createCompatFlatten({ typed: mathTyped });
