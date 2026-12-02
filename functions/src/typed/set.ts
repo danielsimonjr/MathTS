@@ -2,7 +2,9 @@
  * Typed Set Functions
  *
  * Polymorphic set (multiset) operations using typed-function for runtime dispatch.
- * Array and Matrix values are flattened. A matrix operand produces a dense Matrix.
+ * Array and Matrix values are flattened. Numeric matrix-package results use the first
+ * matrix operand's storage, with a column for a flat result and two columns for pairs.
+ * Boxed operands and results containing non-number entries use boxed dense storage.
  *
  * All operations follow the mathjs convention:
  *   - Multi-dimension arrays are flattened before the operation.
@@ -15,6 +17,9 @@
  */
 
 import { mathTyped } from '@danielsimonjr/mathts-core';
+import { isDenseMatrix, isSparseMatrix } from '@danielsimonjr/mathts-matrix';
+import { isNumberMatrix } from './number-matrix.js';
+import { matrixResult } from './vector-transform.js';
 import { flatten as flattenArray } from '../utils/array.js';
 import { denseOfSize } from '../factories/matrix-bridge.js';
 import { compareNatural } from './relational.js';
@@ -40,18 +45,27 @@ function toFlatArray(a: unknown): unknown[] {
   return [a];
 }
 
+/** Build a flat set or a table of Cartesian pairs using the first matrix operand. */
+function setMatrixResult(result: unknown[], operand: unknown, tupleWidth?: number) {
+  if (isDenseMatrix(operand) || isSparseMatrix(operand)) {
+    const rows = tupleWidth === undefined ? result.map((value) => [value]) : result;
+    // Box heterogeneous sets: Float64 storage would coerce strings, bigint and other scalars.
+    if (isNumberMatrix(rows)) return matrixResult(operand, rows, [rows.length, tupleWidth ?? 1]);
+  }
+  const size =
+    tupleWidth !== undefined && result.length ? [result.length, tupleWidth] : [result.length];
+  return denseOfSize(result, size);
+}
+
 /** Use the same multiset operation for all Array and Matrix combinations. */
 function binaryMatrixSet(
   name: string,
   calculate: (a: unknown, b: unknown) => unknown[],
-  tupleWidth?: number
+  tupleWidth?: number,
+  boxedOnly = false
 ) {
-  const matrixResult = (a: unknown, b: unknown) => {
-    const result = calculate(a, b);
-    const size = [result.length];
-    if (tupleWidth !== undefined && result.length > 0) size.push(tupleWidth);
-    return denseOfSize(result, size);
-  };
+  const matrixResult = (a: unknown, b: unknown) =>
+    setMatrixResult(calculate(a, b), boxedOnly ? undefined : Array.isArray(a) ? b : a, tupleWidth);
   return mathTyped(name, {
     'Array, Array': calculate,
     'Array, Matrix': matrixResult,
@@ -126,19 +140,24 @@ export const setUnion = setUnionWithOrder(false);
 /** Build the compatibility variant, which places the intersection last. */
 export const compatSetUnion = setUnionWithOrder(true);
 
-function setUnionWithOrder(intersectionLast: boolean) {
-  return binaryMatrixSet('setUnion', (a1, a2): unknown[] => {
-    const b1 = toFlatArray(a1);
-    const b2 = toFlatArray(a2);
-    if (b1.length === 0) return b2;
-    if (b2.length === 0) return b1;
-    const left = _difference(b1, b2);
-    const right = _difference(b2, b1);
-    const intersection = _intersect(b1, b2);
-    return intersectionLast
-      ? [...left, ...right, ...intersection]
-      : [...left, ...intersection, ...right];
-  });
+function setUnionWithOrder(compatibility: boolean) {
+  return binaryMatrixSet(
+    'setUnion',
+    (a1, a2): unknown[] => {
+      const b1 = toFlatArray(a1);
+      const b2 = toFlatArray(a2);
+      if (b1.length === 0) return b2;
+      if (b2.length === 0) return b1;
+      const left = _difference(b1, b2);
+      const right = _difference(b2, b1);
+      const intersection = _intersect(b1, b2);
+      return compatibility
+        ? [...left, ...right, ...intersection]
+        : [...left, ...intersection, ...right];
+    },
+    undefined,
+    compatibility
+  );
 }
 
 // =============================================================================
@@ -315,11 +334,7 @@ export const setPowerset = mathTyped('setPowerset', {
  */
 export const setDistinct = mathTyped('setDistinct', {
   Array: (a: unknown[]): unknown[] => distinctOf(a),
-  // A Matrix gives a 1-D dense matrix, as mathjs does.
-  Matrix: (a: unknown) => {
-    const result = distinctOf(a);
-    return denseOfSize(result, [result.length]);
-  },
+  Matrix: (a: unknown) => setMatrixResult(distinctOf(a), a),
 });
 
 /**
