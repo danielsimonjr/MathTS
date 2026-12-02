@@ -14,6 +14,7 @@ import {
   complexJsMultiply,
   complexJsSubtract,
 } from './mathjs-complex.js';
+import { compatJsonTag } from './json-type-key.js';
 import { compatComplexPow } from './mathjs-compat-pow.js';
 
 import { complexJsDirectTrig } from './complex-trig-signatures.js';
@@ -91,6 +92,26 @@ function mathjsComplexFormat(this: CoreComplex, options?: ComplexFormatOptions):
  * without mutating `@danielsimonjr/mathts-core`'s `Complex.prototype`.
  */
 export class CompatComplexBase extends CoreComplex {
+  static override readonly ZERO = new CompatComplexBase(0);
+  static override readonly ONE = new CompatComplexBase(1);
+  static override readonly I = new CompatComplexBase(0, 1);
+  static override readonly PI = new CompatComplexBase(Math.PI);
+  static override readonly E = new CompatComplexBase(Math.E);
+  static override readonly INFINITY = new CompatComplexBase(Infinity, Infinity);
+  static override readonly NAN = new CompatComplexBase(NaN, NaN);
+
+  static override fromNumber(n: number): CompatComplexBase {
+    return new CompatComplexBase(n, 0);
+  }
+
+  static override parse(text: string): CompatComplexBase {
+    return CompatComplexBase.fromJSON(super.parse(text));
+  }
+
+  override toJSON() {
+    return compatJsonTag(super.toJSON());
+  }
+
   static [Symbol.hasInstance](value: unknown): boolean {
     return value instanceof CoreComplex;
   }
