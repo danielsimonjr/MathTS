@@ -32,6 +32,8 @@ export { cohensD, hedgesG, glassDelta, rankBiserial, etaSquared } from '../stats
 
 // Signal processing functions (parallel-first)
 export * from './signal.js';
+export { firls, remez } from '../signal/fir-smoothing.js';
+export { zpk2sos, sosfilt } from '../signal/iir-design.js';
 export { cwt, idwt, wavedec, waverec } from '../signal/wavelets.js';
 export {
   findPeaks,
@@ -132,6 +134,8 @@ export { typedAlgebra } from './algebra.js';
 export { logsumexp, softmax, cumprod, cummax, cummin, cumtrapz } from './sample-reductions.js';
 
 export { clamp, sigmoid } from '../numeric-extra.js';
+export { gradient } from './sample-gradient.js';
+export { funm } from '../numeric/matrix-functions.js';
 
 // Numerical integration functions (plain exports - callback arguments)
 export * from './integration.js';
@@ -234,6 +238,7 @@ export {
   correlationMatrixExpression as corrcoef,
 } from './covariance-expressions.js';
 
+export { bsplineFit, bsplineEval } from '../numeric/bspline.js';
 export { dlyap, care, dare } from '../numeric/control-equations.js';
 export { orth } from '../linalg-svd-extra.js';
 export { svd } from '@danielsimonjr/mathts-matrix';

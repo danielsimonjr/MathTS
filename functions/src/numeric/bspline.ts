@@ -28,6 +28,9 @@
  *
  * @packageDocumentation
  */
+import { mathTyped } from '@danielsimonjr/mathts-core';
+import { matrixVector, vectorResult, type OutputMatrix } from '../typed/vector-transform.js';
+import { vectorMatrixEntries, numberVector, type VectorMatrix } from '../typed/number-matrix.js';
 import { linsolve, leastSquares } from '../typed/numeric.js';
 
 type f64 = number;
@@ -132,11 +135,24 @@ function buildDesignMatrix(x: readonly f64[], t: readonly f64[], k: i32, numCoef
  * const tck = bsplineFit(xs, ys); // cubic interpolating spline (s=0)
  * bsplineEval(tck, xs[3]); // === ys[3] exactly (interpolation)
  */
-export function bsplineFit(
-  x: readonly f64[],
-  y: readonly f64[],
+export const bsplineFit = /* @__PURE__ */ mathTyped('bsplineFit', {
+  'any, any': fitSpline,
+  'any, any, any': fitSpline,
+}) as typeof fitSpline;
+
+type SplineVector = readonly number[] | VectorMatrix;
+
+function splineEntries(name: string, v: SplineVector): readonly number[] {
+  return matrixVector(v) ? numberVector(name, vectorMatrixEntries(name, v)) : v;
+}
+
+function fitSpline(
+  coordinates: SplineVector,
+  samples: SplineVector,
   opts: BSplineFitOptions = {}
 ): BSplineTuple {
+  const x = splineEntries('bsplineFit', coordinates);
+  const y = splineEntries('bsplineFit', samples);
   validateXY(x, y);
   const k = opts.k ?? 3;
   const n = x.length;
@@ -194,14 +210,23 @@ export function bsplineFit(
  * bsplineEval(bsplineFit(xs, ys), 1.0); // spline value at x=1
  * bsplineEval(bsplineFit(xs, ys), [1, 2, 3]); // vectorized
  */
-export function bsplineEval(spline: BSplineTuple, xnew: f64): f64;
-export function bsplineEval(spline: BSplineTuple, xnew: readonly f64[]): f64[];
-/**
- * Implementation of the `bsplineEval` overloads. An array input gives a new array. The
- * function does not change the input.
- */
-export function bsplineEval(spline: BSplineTuple, xnew: f64 | readonly f64[]): f64 | f64[] {
-  const { t, c, k } = spline;
+export const bsplineEval = /* @__PURE__ */ mathTyped('bsplineEval', {
+  'any, any': evaluateSpline,
+}) as {
+  (spline: SplineInput, xnew: number): number;
+  (spline: SplineInput, xnew: readonly number[]): number[];
+  (spline: SplineInput, xnew: VectorMatrix): OutputMatrix;
+};
+
+type SplineInput = { t: SplineVector; c: SplineVector; k: number };
+
+function evaluateSpline(
+  spline: SplineInput,
+  xnew: number | SplineVector
+): number | number[] | OutputMatrix {
+  const t = splineEntries('bsplineEval', spline.t);
+  const c = splineEntries('bsplineEval', spline.c);
+  const k = spline.k;
   const nLast = c.length - 1;
   const evalOne = (x: f64): f64 => {
     const span = findSpan(nLast, k, x, t);
@@ -210,5 +235,7 @@ export function bsplineEval(spline: BSplineTuple, xnew: f64 | readonly f64[]): f
     for (let j = 0; j <= k; j++) val += N[j] * c[span - k + j];
     return val;
   };
-  return Array.isArray(xnew) ? xnew.map(evalOne) : evalOne(xnew as f64);
+  if (typeof xnew === 'number') return evalOne(xnew);
+  const values = splineEntries('bsplineEval', xnew).map(evalOne);
+  return matrixVector(xnew) ? vectorResult(xnew, values) : values;
 }

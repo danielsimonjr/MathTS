@@ -458,7 +458,7 @@ function elementwiseMatrixNumber(
   b: unknown,
   scalarKeepsSparse: boolean | 'left' = false,
   factoryCscOp?: 'add' | 'subtract'
-): BridgeDenseMatrix | BridgeSparseMatrix | SparseMatrix {
+): BridgeDenseMatrix | BridgeSparseMatrix | DenseMatrix | SparseMatrix {
   if (factoryCscOp && factoryCscHasUnitPair(a, b)) {
     const routed =
       factoryCscOp === 'add' ? getFactoryCscAdd()(a, b) : getFactoryCscSubtract()(a, b);
@@ -473,7 +473,14 @@ function elementwiseMatrixNumber(
     (scalarKeepsSparse === 'left' && sparseA) ||
     (scalarKeepsSparse === true &&
       ((sparseA && !isCollection(b)) || (sparseB && !isCollection(a))));
-  if (!sparseOut) return denseOfSize(data, size);
+  if (!sparseOut) {
+    if (isDenseMatrix(a) && isDenseMatrix(b) && isNumberMatrix(data)) {
+      return isEmpty2DSize(size)
+        ? DenseMatrix.zeros(size[0], size[1])
+        : DenseMatrix.fromArray(data);
+    }
+    return denseOfSize(data, size);
+  }
   if (isSparseMatrix(a) || isSparseMatrix(b)) return publicSparseOrDense(data, size);
   return sparseOfSize(data, size);
 }
