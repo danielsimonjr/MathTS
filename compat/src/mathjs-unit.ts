@@ -13,6 +13,7 @@
 
 import { toMathjsError } from './error-mapping.js';
 import { Complex } from '@danielsimonjr/mathts-core';
+import { compatJsonTag } from './json-type-key.js';
 import {
   MATHJS_PREFIX_GROUPS,
   MATHJS_UNIT_NAMES,
@@ -102,6 +103,21 @@ export function wrapCompatUnitClass<T extends CompatUnitConstructorLike>(
   Base: T,
   registeredNames: Set<string>
 ): T {
+  // Unit is built by a per-instance native factory. Keep its native field
+  // serialization, but make the class-owned envelope match MathJS (#1869).
+  const unitPrototype = (Base as unknown as { prototype: Record<string, unknown> }).prototype;
+  const nativeToJSON = unitPrototype.toJSON;
+  if (typeof nativeToJSON === 'function') {
+    Object.defineProperty(unitPrototype, 'toJSON', {
+      configurable: true,
+      writable: true,
+      value: function toJSON(this: unknown) {
+        return compatJsonTag(
+          (nativeToJSON as (this: unknown) => Parameters<typeof compatJsonTag>[0]).call(this)
+        );
+      },
+    });
+  }
   const units = Base.UNITS;
   const originalKeys = new Set(Object.keys(units));
   mathjsMissingStubs(units);
