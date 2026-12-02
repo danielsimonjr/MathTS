@@ -19,6 +19,7 @@ import {
   isBigNumberLike,
   isMatrixLikeValue,
   isOwnBigNumber,
+  keepSurface,
   tooManyArgumentsError,
 } from './mathjs-parity-g02.js';
 import { isBigNumber } from '@danielsimonjr/mathts-core';
@@ -55,7 +56,7 @@ export function withMatrixMapHintOnUnary(
   name: string,
   fn: (...args: unknown[]) => unknown
 ): (...args: unknown[]) => unknown {
-  return (...args: unknown[]): unknown => {
+  return keepSurface(fn, (...args: unknown[]): unknown => {
     const callArgs = isMapCallbackInvocation(args) ? [args[0]] : args;
     if (callArgs.length === 1) {
       const x = callArgs[0];
@@ -76,7 +77,7 @@ export function withMatrixMapHintOnUnary(
       }
       throw err;
     }
-  };
+  });
 }
 
 /** Reject invalid numeric strings that would become NaN under mathjs `numeric()`. */
