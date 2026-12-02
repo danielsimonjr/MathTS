@@ -301,7 +301,15 @@ describe('review fixes (#1010, #1090)', () => {
     );
   });
   it('F9: fft2d accepts a boxed matrix and periodogram identifies unsupported inputs', () => {
-    expect(() => A.periodogram(A.matrix([1, 2, 3, 4]))).toThrow(/periodogram/);
+    expect(A.periodogram(A.matrix([1, 2, 3, 4]))).toEqual(A.periodogram([1, 2, 3, 4]));
+    expect(() =>
+      A.periodogram(
+        A.matrix([
+          [1, 2],
+          [3, 4],
+        ])
+      )
+    ).toThrow(/periodogram: expected a vector/);
     const rows = [
       [1, 2],
       [3, 4],

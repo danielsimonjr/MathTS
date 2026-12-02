@@ -7,7 +7,7 @@ import { nativeMatrixRows, type NativeMatrixInput } from './matrix/native-matrix
  * re-deriving statistics or tail probabilities. Results follow the existing
  * `{ statistic, pValue, … }` shape used in `typed/hypothesis.ts`.
  */
-import { divideByScale, scaleForVariance } from '@danielsimonjr/mathts-core';
+import { mathTyped, divideByScale, scaleForVariance } from '@danielsimonjr/mathts-core';
 import { variance as _variance, mean as _mean } from './typed/arithmetic.js';
 import { skewness, kurtosis, rankdata } from './descriptive-stats.js';
 import { chiSquaredSF, fCDF, fSF } from './distribution-functions.js';
@@ -541,7 +541,14 @@ export interface TukeyComparison {
  * Pooled within-group variance, Tukey–Kramer standard errors for unbalanced groups;
  * p-values from the studentized range distribution. Mirrors `scipy.stats.tukey_hsd`.
  */
-export function tukeyHSD(groups: Vec[], alpha = 0.05): TukeyComparison[] {
+export const tukeyHSD = /* @__PURE__ */ mathTyped('tukeyHSD', {
+  any: tukeyHSDValue,
+  'any, number | undefined': tukeyHSDValue,
+}) as typeof tukeyHSDValue;
+
+function tukeyHSDValue(input: NativeMatrixInput<Vec[]>, alpha = 0.05): TukeyComparison[] {
+  const groups = nativeMatrixRows(input);
+
   const gs = groups.map((g) => numberVector('tukeyHSD', g));
   const k = gs.length;
   if (k < 2) throw new Error('tukeyHSD: need at least 2 groups');

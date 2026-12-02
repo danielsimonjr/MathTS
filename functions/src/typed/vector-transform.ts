@@ -42,6 +42,31 @@ export function matrixResult(
   return isSparseMatrix(input) ? sparseOfSize(data, dims) : denseOfSize(data, dims);
 }
 
+/** Dispatch sample vectors to the Array kernel and preserve storage for a sequence of output samples.
+ * Structured spectra and scalar measurements retain their kernel result type.
+ */
+export function signalVectorFunction<
+  Input extends readonly number[] | Float64Array,
+  Args extends unknown[],
+  Result,
+>(
+  name: string,
+  signatures: string[],
+  kernel: ((samples: Input, ...args: Args) => Result) &
+    ((samples: number[], ...args: Args) => Result)
+) {
+  const run = (input: Input | VectorMatrix, ...args: Args) => {
+    if (!matrixVector(input)) return kernel(input, ...args);
+    const value = kernel(vectorMatrixEntries(name, input) as number[], ...args);
+    return Array.isArray(value) ? vectorResult(input, value) : value;
+  };
+  return mathTyped(
+    name,
+    Object.fromEntries(signatures.map((signature) => [signature, run]))
+  ) as unknown as ((samples: Input, ...args: Args) => Result) &
+    ((samples: VectorMatrix, ...args: Args) => Result extends number[] ? OutputMatrix : Result);
+}
+
 type Unary<Extra extends (number | string)[]> = (a: number[], ...extra: Extra) => number[];
 type Binary<Extra extends number[]> = (a: number[], b: number[], ...extra: Extra) => number[];
 

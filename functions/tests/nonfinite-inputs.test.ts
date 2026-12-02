@@ -254,7 +254,6 @@ const PLAIN_NOT_SCALAR: Record<string, string> = {
   graphDistance: 'takes an adjacency matrix',
   identityMutation: 'genetic operator; takes a genome',
   integerNthRoot: 'takes a bigint',
-  invFourier: 'takes a coefficient array',
   polygonArea: 'takes a vertex array',
   polygonPerimeter: 'takes a vertex array',
   polyval: 'takes a coefficient array',
