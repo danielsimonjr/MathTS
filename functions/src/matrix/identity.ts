@@ -2,7 +2,7 @@ import { isBigNumber } from '../utils/is.js';
 import { resize } from '../utils/array.js';
 import { isInteger } from '../utils/number.js';
 import { factory } from '../utils/factory.js';
-import { assertAllocSize } from '../utils/limits.js';
+import { assertAllocSize, dimensionNumber } from '../utils/limits.js';
 import type { TypedFunction } from '../core/function/typed.js';
 
 // Type definitions
@@ -32,7 +32,13 @@ interface DenseMatrixConstructor {
 }
 
 interface SparseMatrixConstructor {
-  diagonal(size: number[], value: unknown, k: number, defaultValue: unknown): Matrix;
+  diagonal(
+    size: number[],
+    value: unknown,
+    k: number,
+    defaultValue: unknown,
+    datatype?: string
+  ): Matrix;
 }
 
 interface Config {
@@ -94,24 +100,29 @@ export const createIdentity = /* #__PURE__ */ factory(
         return matrix(format);
       },
 
-      'number | BigNumber': function (rows: number | BigNumber): unknown[][] | Matrix {
+      'number | bigint | BigNumber': function (
+        rows: number | bigint | BigNumber
+      ): unknown[][] | Matrix {
         return _identity(rows, rows, config.matrix === 'Matrix' ? 'dense' : undefined);
       },
 
-      'number | BigNumber, string': function (rows: number | BigNumber, format: string): Matrix {
+      'number | bigint | BigNumber, string': function (
+        rows: number | bigint | BigNumber,
+        format: string
+      ): Matrix {
         return _identity(rows, rows, format) as Matrix;
       },
 
-      'number | BigNumber, number | BigNumber': function (
-        rows: number | BigNumber,
-        cols: number | BigNumber
+      'number | bigint | BigNumber, number | bigint | BigNumber': function (
+        rows: number | bigint | BigNumber,
+        cols: number | bigint | BigNumber
       ): unknown[][] | Matrix {
         return _identity(rows, cols, config.matrix === 'Matrix' ? 'dense' : undefined);
       },
 
-      'number | BigNumber, number | BigNumber, string': function (
-        rows: number | BigNumber,
-        cols: number | BigNumber,
+      'number | bigint | BigNumber, number | bigint | BigNumber, string': function (
+        rows: number | bigint | BigNumber,
+        cols: number | bigint | BigNumber,
         format: string
       ): Matrix {
         return _identity(rows, cols, format) as Matrix;
@@ -149,20 +160,23 @@ export const createIdentity = /* #__PURE__ */ factory(
 
     /**
      * Create an identity matrix
-     * @param {number | BigNumber} rows
-     * @param {number | BigNumber} cols
+     * @param {number | bigint | BigNumber} rows
+     * @param {number | bigint | BigNumber} cols
      * @param {string} [format]
      * @returns {Matrix | Array}
      * @private
      */
     function _identity(
-      rows: number | BigNumber,
-      cols: number | BigNumber,
+      rows: number | bigint | BigNumber,
+      cols: number | bigint | BigNumber,
       format?: string
     ): unknown[][] | Matrix {
       // BigNumber constructor with the right precision
       const Big = isBigNumber(rows) || isBigNumber(cols) ? BigNumber : null;
 
+      const usesBigint = !Big && (typeof rows === 'bigint' || typeof cols === 'bigint');
+      if (typeof rows === 'bigint') rows = dimensionNumber(rows);
+      if (typeof cols === 'bigint') cols = dimensionNumber(cols);
       if (isBigNumber(rows)) rows = (rows as BigNumber).toNumber();
       if (isBigNumber(cols)) cols = (cols as BigNumber).toNumber();
 
@@ -173,8 +187,8 @@ export const createIdentity = /* #__PURE__ */ factory(
         throw new Error('Parameters in function identity must be non-negative integers');
       }
 
-      const one = Big ? new BigNumber(1) : 1;
-      const defaultValue = Big ? new Big(0) : 0;
+      const one = usesBigint ? 1n : Big ? new BigNumber(1) : 1;
+      const defaultValue = usesBigint ? 0n : Big ? new Big(0) : 0;
       const size = [rows as number, cols as number];
       if (format !== 'sparse') assertAllocSize('identity', size);
 
@@ -182,7 +196,13 @@ export const createIdentity = /* #__PURE__ */ factory(
       if (format) {
         // create diagonal matrix (use optimized implementation for storage format)
         if (format === 'sparse') {
-          return SparseMatrix.diagonal(size, one, 0, defaultValue);
+          return SparseMatrix.diagonal(
+            size,
+            one,
+            0,
+            defaultValue,
+            usesBigint ? 'bigint' : undefined
+          );
         }
         if (format === 'dense') {
           return DenseMatrix.diagonal(size, one, 0, defaultValue);

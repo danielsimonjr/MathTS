@@ -44,7 +44,9 @@ describe('#1389 native matrix arguments', () => {
       const matrix = toNative(coordinates);
       expect(polygonArea(matrix)).toBe(2);
       expect(convexHull2D(matrix)).toEqual(convexHull2D(coordinates));
-      expect(corrcoef(matrix)).toEqual(corrcoef(coordinates));
+      const correlations = corrcoef(matrix);
+      expect(correlations.constructor).toBe(matrix.constructor);
+      expect(correlations.toArray()).toEqual(corrcoef(coordinates));
       expect(matrix.toArray()).toEqual(coordinates);
       const graph = [
         [0, 1, 4],

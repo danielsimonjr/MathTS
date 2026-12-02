@@ -1,3 +1,5 @@
+import type { Dual } from '@danielsimonjr/mathts-core';
+
 const xs = [1, 2, 3, 4];
 const f64 = new Float64Array(xs);
 const f = (x: number) => x * x - 2;
@@ -282,6 +284,8 @@ export const CALLS: Record<string, unknown[][]> = {
   kroneckerSymbol: [[5, 3]],
   stirlingS1: [[5, 2]],
   discreteLog: [[3, 2, 5]],
+  linprog: [[[-2, -1], I2, [3, 2]]],
+  quadprog: [[I2, [-4, -3], I2, [3, 2]]],
   primitiveRoot: [[7]],
   multiplicativeOrder: [[3, 7]],
   permutationsGen: [[3]],
@@ -662,6 +666,12 @@ export const CALLS: Record<string, unknown[][]> = {
   ],
   knnRegress: [[[[0], [1]], [0, 1], [[0.5]], 1]],
   gaussianKDE: [[xs]],
+  mutualInformation: [
+    [
+      [0, 0, 1, 1],
+      [0, 0, 1, 1],
+    ],
+  ],
   chi2Contingency: [
     [
       [
@@ -915,13 +925,25 @@ export const CALLS: Record<string, unknown[][]> = {
   ],
   bsplineEval: [[{ t: [0, 0, 1, 1], c: [0, 1], k: 1 }, [0.5]]],
   monteCarloIntegrate: [[() => 1, [[0, 1]], { n: 16, seed: 1 }]],
+  minimize: [[([x, y]: number[]) => (x - 1) ** 2 + (y + 2) ** 2, [3, 4]]],
+  maximize: [[([x, y]: number[]) => -((x - 1) ** 2 + (y + 2) ** 2), [3, 4]]],
+  globalMinimize: [
+    [
+      ([x, y]: number[]) => (x - 1) ** 2 + (y + 2) ** 2,
+      [
+        [1, 1],
+        [-2, -2],
+      ],
+      { nHops: 2 },
+    ],
+  ],
   interval: [[1, 2]],
   Interval: [],
   to: [[1, 'm']],
   toBest: [[1]],
   derivativeAt: [[(x: unknown) => x, 2]],
   valueAndDerivativeAt: [[(x: unknown) => x, 2]],
-  gradientAt: [[(x: unknown) => x, 2]],
+  gradientAt: [[([x, y]: Dual[]) => x.mul(x).add(y), [3, 2]]],
   and: [[true, true]],
   or: [[true, false]],
   xor: [[true, true]],

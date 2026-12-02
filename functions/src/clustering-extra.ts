@@ -1,3 +1,4 @@
+import { vertexStatistic } from './graph/vertex-results.js';
 /**
  * Clustering (Wave D / remaining). `kmeans` (Lloyd) + `spectralClustering`, the
  * latter reusing the `laplacianMatrix` connector and the corrected `eigs`. k-means
@@ -107,12 +108,17 @@ export function kmeans(
  * normalized Laplacian (reusing `laplacianMatrix` + `eigs`), then k-means on the
  * embedding. Returns a label per node.
  */
-export function spectralClustering(
-  adjacencyInput: NativeMatrixInput<readonly number[][]>,
+export const spectralClustering = /* @__PURE__ */ vertexStatistic(
+  'spectralClustering',
+  ['any, number', 'any, number, any'],
+  spectralClusteringValue
+);
+
+function spectralClusteringValue(
+  adjacency: readonly number[][],
   k: number,
   opts: { maxIter?: number } = {}
 ): number[] {
-  const adjacency: readonly number[][] = nativeMatrixRows(adjacencyInput);
   // `adjacency` is a square n×n affinity/adjacency matrix (NOT a point cloud). A
   // non-square input otherwise reaches the eigensolver and loops forever, so fail fast.
   const n0 = adjacency.length;
