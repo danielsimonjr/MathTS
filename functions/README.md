@@ -140,7 +140,7 @@ Read dimensions from dense `shape` or sparse `rows` and `cols`. Use `toArray()` 
 
 Some factory paths still box matrix-package operands. The remaining cases are tracked in [#2005](https://github.com/danielsimonjr/MathTS/issues/2005).
 
-- Directed rounding with collection precision arguments, and `nthRoot` with two matrices.
+- Directed rounding with a matrix and a BigNumber precision argument, and `nthRoot` with two matrices.
 - `compareText` and `equalText`.
 - `concat`, `corr`, `diff`, `kron`, `lyap`, `sqrtm`, `sylvester`, `pow`, `gcd` with scalars for affected matrix-package operands.
 - Arithmetic on mixed matrix and Array operands where dispatch still produces a boxed result.
