@@ -1,0 +1,1 @@
+- Accept paired native matrix samples for rank correlations, Pearson correlation and linear regression. (#1873)
