@@ -201,6 +201,16 @@ export {
 export * from './unit.js';
 export { typedUnit } from './unit.js';
 
+export {
+  spearman,
+  kendallTau,
+  linregress,
+  pearsonr,
+  spearmanr,
+  kendalltau,
+  kendallTauTest,
+} from '../descriptive-stats.js';
+export { linearRegression } from '../regression-extra.js';
 export { halfspaceIntersection } from '../geometry/halfspace-intersection.js';
 export { convexHull } from '../geometry/hull.js';
 export { delaunay } from '../geometry/delaunay.js';
