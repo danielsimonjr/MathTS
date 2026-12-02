@@ -2,8 +2,9 @@
  * Distances between samples and discrete information measures (gap-analysis
  * 2026-11-04, Batch A).
  */
-import { hasNaN, numberVector } from '../typed/number-matrix.js';
-type Vec = readonly number[] | Float64Array;
+import { mathTyped } from '@danielsimonjr/mathts-core';
+import { hasNaN, numberVector, type VectorMatrix } from '../typed/number-matrix.js';
+type Vec = readonly number[] | Float64Array | VectorMatrix;
 
 /**
  * 1-D Wasserstein (earth mover's) distance: ∫|F_u(t) − F_v(t)| dt, computed
@@ -94,7 +95,13 @@ export function energyDistance(u: Vec, v: Vec): number {
 }
 
 /** Mutual information (nats) of two discrete label sequences. */
-export function mutualInformation(x: readonly number[], y: readonly number[]): number {
+export const mutualInformation = /* @__PURE__ */ mathTyped('mutualInformation', {
+  'any, any': mutualInformationValue,
+}) as typeof mutualInformationValue;
+
+function mutualInformationValue(xLabels: Vec | VectorMatrix, yLabels: Vec | VectorMatrix): number {
+  const x = numberVector('mutualInformation', xLabels);
+  const y = numberVector('mutualInformation', yLabels);
   if (x.length !== y.length) throw new RangeError('x and y must have the same length');
   const n = x.length;
   if (n === 0) throw new RangeError('mutualInformation: empty input');
