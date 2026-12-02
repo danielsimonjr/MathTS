@@ -35,12 +35,18 @@ import {
   collectionSize,
   matrixRows,
   squareOrder,
-  vectorCoordinates,
+  type MatrixArgument,
   type ScientificVector,
   type VectorMatrix,
-  type MatrixArgument,
+  vectorCoordinates,
 } from './number-matrix.js';
-import { matrixResult, matrixVector, vectorResult, type OutputMatrix } from './vector-transform.js';
+import {
+  binaryVectorTransform,
+  matrixResult,
+  matrixVector,
+  vectorResult,
+  type OutputMatrix,
+} from './vector-transform.js';
 import { factoryScope } from '../factories/scope.js';
 import {
   optimizerBounds,
@@ -531,7 +537,21 @@ const LEAST_SQUARES_PIVOT_TOL = 1e-13;
  * @param b - Right-hand side (length m)
  * @returns Least squares solution x (length n)
  */
-export function leastSquares(AInput: NativeMatrixInput<number[][]>, b: number[]): number[] {
+export const leastSquares = /* @__PURE__ */ mathTyped('leastSquares', {
+  'any, any': leastSquaresValue,
+}) as typeof leastSquaresValue;
+
+function leastSquaresValue(AInput: NativeMatrixInput<number[][]>, rhs: number[]): number[];
+function leastSquaresValue(AInput: NativeMatrixInput<number[][]>, rhs: VectorMatrix): OutputMatrix;
+function leastSquaresValue(
+  AInput: NativeMatrixInput<number[][]>,
+  rhs: ScientificVector
+): number[] | OutputMatrix;
+function leastSquaresValue(
+  AInput: NativeMatrixInput<number[][]>,
+  rhs: ScientificVector
+): number[] | OutputMatrix {
+  const b = vectorCoordinates('leastSquares', rhs);
   const A: number[][] = nativeMatrixRows(AInput);
   const m = A.length;
   const n = A[0].length;
@@ -571,7 +591,8 @@ export function leastSquares(AInput: NativeMatrixInput<number[][]>, b: number[])
   }
 
   const y = solvePivoted(AtA, Atb, LEAST_SQUARES_PIVOT_TOL);
-  return y.map((v, i) => v / norms[i]);
+  const solution = y.map((v, i) => v / norms[i]);
+  return matrixVector(rhs) ? vectorResult(rhs, solution) : solution;
 }
 
 // =============================================================================
@@ -636,11 +657,18 @@ export function simpsons(f: (x: f64) => f64, a: f64, b: f64, n: i32 = 100): f64 
  * @param method - 'linear' | 'lagrange' | 'spline' (default 'linear')
  * @returns Interpolation function
  */
-export function interpolate(
-  xs: number[],
-  ys: number[],
+export const interpolate = /* @__PURE__ */ mathTyped('interpolate', {
+  'any, any': interpolateValue,
+  'any, any, string': interpolateValue,
+}) as typeof interpolateValue;
+
+function interpolateValue(
+  xData: ScientificVector,
+  yData: ScientificVector,
   method: 'linear' | 'lagrange' | 'spline' = 'linear'
 ): (x: f64) => f64 {
+  const xs = vectorCoordinates('interpolate', xData);
+  const ys = vectorCoordinates('interpolate', yData);
   if (xs.length !== ys.length || xs.length < 2) {
     throw new Error('interpolate: need at least 2 matching data points');
   }
@@ -721,14 +749,20 @@ export function interpolate(
 /**
  * Cubic spline interpolation (alias).
  */
-export function cspline(xs: number[], ys: number[]): (x: f64) => f64 {
-  return interpolate(xs, ys, 'spline');
-}
+export const cspline = /* @__PURE__ */ mathTyped('cspline', {
+  'any, any': (xs: ScientificVector, ys: ScientificVector) => interpolateValue(xs, ys, 'spline'),
+}) as (xs: ScientificVector, ys: ScientificVector) => (x: f64) => f64;
 
 /**
  * PCHIP interpolation (alias wrapping the value-returning function).
  */
-export function pchip(xs: number[], ys: number[], x: f64): f64 {
+export const pchip = /* @__PURE__ */ mathTyped('pchip', {
+  'any, any, number': pchipValue,
+}) as typeof pchipValue;
+
+function pchipValue(xData: ScientificVector, yData: ScientificVector, x: f64): f64 {
+  const xs = vectorCoordinates('pchip', xData);
+  const ys = vectorCoordinates('pchip', yData);
   // Re-implement inline to avoid circular import
   const n = xs.length;
   if (n < 2) throw new Error('pchip: need at least 2 points');
@@ -921,13 +955,32 @@ export function loess(xs: number[], ys: number[], x: f64, bandwidth: f64 = 0.3):
  * @param yi - y-coordinates of grid
  * @returns 2D array of interpolated values [yi.length][xi.length]
  */
-export function griddata(
-  pointsInput: NativeMatrixInput<number[][]>,
+export const griddata = /* @__PURE__ */ mathTyped('griddata', {
+  'any, any, any, any': griddataValue,
+}) as typeof griddataValue;
+
+function griddataValue(
+  points: number[][],
   values: number[],
   xi: number[],
   yi: number[]
-): number[][] {
+): number[][];
+function griddataValue(
+  points: NativeMatrixInput<number[][]>,
+  values: ScientificVector,
+  xi: ScientificVector,
+  yi: ScientificVector
+): number[][] | OutputMatrix;
+function griddataValue(
+  pointsInput: NativeMatrixInput<number[][]>,
+  valuesInput: ScientificVector,
+  xGrid: ScientificVector,
+  yGrid: ScientificVector
+): number[][] | OutputMatrix {
   const points: number[][] = nativeMatrixRows(pointsInput);
+  const values = vectorCoordinates('griddata', valuesInput);
+  const xi = vectorCoordinates('griddata', xGrid);
+  const yi = vectorCoordinates('griddata', yGrid);
   const result: number[][] = [];
   const p = 2; // IDW power
 
@@ -958,7 +1011,8 @@ export function griddata(
     result.push(row);
   }
 
-  return result;
+  const matrix = [pointsInput, valuesInput, xGrid, yGrid].find(matrixVector);
+  return matrix ? matrixResult(matrix, result, [yi.length, xi.length]) : result;
 }
 
 /**
@@ -1054,17 +1108,44 @@ export function rbfInterpolate(
  * @param p0 - Initial parameter guess
  * @returns Fitted parameters
  */
-export function curvefit(
-  f: (x: f64, params: number[]) => f64,
-  xs: number[],
-  ys: number[],
+export const curvefit = /* @__PURE__ */ mathTyped('curvefit', {
+  'function, any, any, any': curvefitValue,
+}) as typeof curvefitValue;
+
+type CurveModel = (x: f64, params: number[]) => f64;
+
+function curvefitValue(
+  f: CurveModel,
+  xs: ScientificVector,
+  ys: ScientificVector,
   p0: number[]
-): number[] {
-  const { x } = levenbergMarquardt((p) => xs.map((xi, i) => ys[i] - f(xi, p)), p0, {
+): number[];
+function curvefitValue(
+  f: CurveModel,
+  xs: ScientificVector,
+  ys: ScientificVector,
+  p0: VectorMatrix
+): OutputMatrix;
+function curvefitValue(
+  f: CurveModel,
+  xs: ScientificVector,
+  ys: ScientificVector,
+  p0: ScientificVector
+): number[] | OutputMatrix;
+function curvefitValue(
+  f: CurveModel,
+  xData: ScientificVector,
+  yData: ScientificVector,
+  p0: ScientificVector
+): number[] | OutputMatrix {
+  const xs = vectorCoordinates('curvefit', xData);
+  const ys = vectorCoordinates('curvefit', yData);
+  const initial = vectorCoordinates('curvefit', p0);
+  const { x } = levenbergMarquardt((p) => xs.map((xi, i) => ys[i] - f(xi, p)), initial, {
     maxIter: 200,
     tol: 1e-12,
   });
-  return x;
+  return matrixVector(p0) ? vectorResult(p0, x) : x;
 }
 
 /** OLS slope + intercept on transformed coordinates (internal; not barrel-exported). */
@@ -1100,15 +1181,17 @@ function linearFit(
  * @param ys - y data (must be positive)
  * @returns [a, b] coefficients
  */
-export function expfit(xs: number[], ys: number[]): [f64, f64] {
-  return linearFit(
-    xs,
-    ys,
-    (x) => x,
-    (y) => Math.log(Math.abs(y) || 1e-15),
-    (b, lna) => [Math.exp(lna), b]
-  );
-}
+export const expfit = /* @__PURE__ */ binaryVectorTransform(
+  'expfit',
+  (xs: number[], ys: number[]): [f64, f64] =>
+    linearFit(
+      xs,
+      ys,
+      (x) => x,
+      (y) => Math.log(Math.abs(y) || 1e-15),
+      (b, lna) => [Math.exp(lna), b]
+    )
+);
 
 /**
  * Logarithmic fit: y = a * ln(x) + b.
@@ -1117,15 +1200,17 @@ export function expfit(xs: number[], ys: number[]): [f64, f64] {
  * @param ys - y data
  * @returns [a, b] coefficients
  */
-export function logfit(xs: number[], ys: number[]): [f64, f64] {
-  return linearFit(
-    xs,
-    ys,
-    (x) => Math.log(x),
-    (y) => y,
-    (a, b) => [a, b]
-  );
-}
+export const logfit = /* @__PURE__ */ binaryVectorTransform(
+  'logfit',
+  (xs: number[], ys: number[]): [f64, f64] =>
+    linearFit(
+      xs,
+      ys,
+      (x) => Math.log(x),
+      (y) => y,
+      (a, b) => [a, b]
+    )
+);
 
 /**
  * Power fit: y = a * x^b.
@@ -1134,15 +1219,17 @@ export function logfit(xs: number[], ys: number[]): [f64, f64] {
  * @param ys - y data (must be positive)
  * @returns [a, b] coefficients
  */
-export function powerfit(xs: number[], ys: number[]): [f64, f64] {
-  return linearFit(
-    xs,
-    ys,
-    (x) => Math.log(x),
-    (y) => Math.log(y),
-    (b, lna) => [Math.exp(lna), b]
-  );
-}
+export const powerfit = /* @__PURE__ */ binaryVectorTransform(
+  'powerfit',
+  (xs: number[], ys: number[]): [f64, f64] =>
+    linearFit(
+      xs,
+      ys,
+      (x) => Math.log(x),
+      (y) => Math.log(y),
+      (b, lna) => [Math.exp(lna), b]
+    )
+);
 
 // =============================================================================
 // ODE Solvers
@@ -1302,19 +1389,21 @@ function _adaptiveRK45System(
  * that want a prescribed step, e.g. the BVP shooting driver).
  *
  * @param f - System function (t, y) => dy/dt
- * @param y0 - Initial state vector
- * @param tspan - [t0, tf] time span
+ * @param y0Input - Initial state vector
+ * @param tspanInput - [t0, tf] time span
  * @param opts - Options: `tol` (adaptive local-error tolerance, default 1e-6), `maxSteps` (budget
  *   of accepted steps of the adaptive path, default 100000, counted as `maxIter` is in `solveODE`;
  *   ignored by the fixed-step path), `dt` (fixed step — selects the legacy fixed-step RK4 path)
  * @returns Solution { t, y }
  */
-export function solveODESystem(
+function solveODESystemImpl(
   f: (t: f64, y: number[]) => number[],
-  y0: number[],
-  tspan: [f64, f64],
+  y0Input: ScientificVector,
+  tspanInput: [f64, f64] | VectorMatrix,
   opts?: { tol?: f64; maxSteps?: i32; dt?: f64 }
 ): ODESolution {
+  const y0 = vectorCoordinates('solveODESystem', y0Input);
+  const tspan = vectorCoordinates('solveODESystem', tspanInput);
   if (!_isNumericTspan(tspan)) {
     throw new TypeError('solveODESystem: tspan must be a finite numeric pair [tStart, tEnd]');
   }
@@ -1364,6 +1453,11 @@ export function solveODESystem(
   return { t: ts, y: ys };
 }
 
+export const solveODESystem = /* @__PURE__ */ mathTyped('solveODESystem', {
+  'any, any, any': solveODESystemImpl,
+  'any, any, any, any': solveODESystemImpl,
+}) as typeof solveODESystemImpl;
+
 /**
  * The step count n when `span/dt` is a positive integer n up to rounding, else `null` (the caller
  * then takes `ceil(span/dt)`). "Up to rounding" is within `4·ε·n` (relative 4ε, ε = 2⁻⁵²).
@@ -1390,7 +1484,7 @@ export interface StiffODESolverOptions {
   legacyArgumentOrder?: boolean;
 }
 
-function _isNumericTspan(v: number[]): boolean {
+function _isNumericTspan(v: number[]): v is [f64, f64] {
   return v.length === 2 && v.every((x) => typeof x === 'number' && Number.isFinite(x));
 }
 
@@ -1432,9 +1526,9 @@ function _resolveStiffODEArgs(
  * function targets (71% error on `y'=-15y`; `null`/NaN on the stiff mode of `diag(-1,-1000)`).
  *
  * @param f - System function
- * @param arg1 - With default layout, time span `[t0, t1]` (same as `solveODE`); with
+ * @param arg1Input - With default layout, time span `[t0, t1]` (same as `solveODE`); with
  *   `{ legacyArgumentOrder: true }`, initial state `y0`
- * @param arg2 - With default layout, initial state `y0`; with `{ legacyArgumentOrder: true }`,
+ * @param arg2Input - With default layout, initial state `y0`; with `{ legacyArgumentOrder: true }`,
  *   time span `[t0, t1]`
  * @param options - When omitted, `(f, tspan, y0)`. A state that is not a length-2
  *   numeric pair is still read as the old `(f, y0, tspan)` call. When both
@@ -1442,12 +1536,14 @@ function _resolveStiffODEArgs(
  *   order is not guessed. Set `legacyArgumentOrder: true` for `(f, y0, tspan)`.
  * @returns Solution
  */
-export function stiffODESolver(
+function stiffODESolverImpl(
   f: (t: f64, y: number[]) => number[],
-  arg1: number[],
-  arg2: number[],
+  arg1Input: ScientificVector,
+  arg2Input: ScientificVector,
   options?: StiffODESolverOptions
 ): ODESolution {
+  const arg1 = vectorCoordinates('stiffODESolver', arg1Input);
+  const arg2 = vectorCoordinates('stiffODESolver', arg2Input);
   const { tspan, y0 } = _resolveStiffODEArgs(arg1, arg2, options);
   if (!_isNumericTspan(tspan)) {
     throw new TypeError('stiffODESolver: tspan must be a finite numeric pair [tStart, tEnd]');
@@ -1462,6 +1558,11 @@ export function stiffODESolver(
   }
   return rosenbrockSolve((t, y) => f(t as number, y as number[]), tspan, y0, { tol: 1e-7 });
 }
+
+export const stiffODESolver = /* @__PURE__ */ mathTyped('stiffODESolver', {
+  'any, any, any': stiffODESolverImpl,
+  'any, any, any, any': stiffODESolverImpl,
+}) as typeof stiffODESolverImpl;
 
 /**
  * Solve a boundary value problem for a general first-order system
@@ -1481,17 +1582,19 @@ export function stiffODESolver(
  *
  * @param f - System function (t, y) => dy/dt
  * @param bc - Boundary condition function (y0, yf) => residuals (length n)
- * @param mesh - Initial mesh points (only the endpoints are used — [mesh[0], mesh[last]])
- * @param y0Guess - Initial guess for the shooting unknowns y(t0); its length sets
+ * @param meshInput - Initial mesh points (only the endpoints are used — [mesh[0], mesh[last]])
+ * @param y0GuessInput - Initial guess for the shooting unknowns y(t0); its length sets
  *   the state dimension n. Defaults to `[0, 0]` (back-compat 2-state case).
  * @returns Solution
  */
-export function solveBVP(
+function solveBVPImpl(
   f: (t: f64, y: number[]) => number[],
   bc: (y0: number[], yf: number[]) => number[],
-  mesh: number[],
-  y0Guess: number[] = [0, 0]
+  meshInput: ScientificVector,
+  y0GuessInput: ScientificVector = [0, 0]
 ): ODESolution {
+  const mesh = vectorCoordinates('solveBVP', meshInput);
+  const y0Guess = vectorCoordinates('solveBVP', y0GuessInput);
   const n = y0Guess.length;
   const tspan: [f64, f64] = [mesh[0], mesh[mesh.length - 1]];
 
@@ -1528,23 +1631,29 @@ export function solveBVP(
   return solveODESystem(f, s, tspan, { dt: (tspan[1] - tspan[0]) / 50 });
 }
 
+export const solveBVP = /* @__PURE__ */ mathTyped('solveBVP', {
+  'any, any, any': solveBVPImpl,
+  'any, any, any, any': solveBVPImpl,
+}) as typeof solveBVPImpl;
+
 /**
  * Single adaptive RK step returning (y_new, error_estimate).
  *
  * @param f - System function
- * @param y0 - Current state
+ * @param y0Input - Current state
  * @param t0 - Current time
  * @param h - Step size
  * @param tol - Error tolerance
  * @returns `{ y: number[], t: number, h: number }` with updated step size
  */
-export function odeAdaptiveStep(
+function odeAdaptiveStepImpl(
   f: (t: f64, y: number[]) => number[],
-  y0: number[],
+  y0Input: ScientificVector,
   t0: f64,
   h: f64,
   tol: f64 = 1e-6
 ): { y: number[]; t: f64; h: f64 } {
+  const y0 = vectorCoordinates('odeAdaptiveStep', y0Input);
   const n = y0.length;
 
   function vadd(a: number[], b: number[], s: f64): number[] {
@@ -1594,22 +1703,29 @@ export function odeAdaptiveStep(
   return { y: yNew, t: t0 + h, h: Math.min(hNew, h * 5) };
 }
 
+export const odeAdaptiveStep = /* @__PURE__ */ mathTyped('odeAdaptiveStep', {
+  'any, any, any, any': odeAdaptiveStepImpl,
+  'any, any, any, any, any': odeAdaptiveStepImpl,
+}) as typeof odeAdaptiveStepImpl;
+
 /**
  * ODE integration with event detection.
  * Stops when event(t, y) crosses zero.
  *
  * @param f - System function
- * @param y0 - Initial state
- * @param tspan - Time span
+ * @param y0Input - Initial state
+ * @param tspanInput - Time span
  * @param event - Event function; integration stops when this crosses zero
  * @returns Solution up to event
  */
-export function eventDetection(
+function eventDetectionImpl(
   f: (t: f64, y: number[]) => number[],
-  y0: number[],
-  tspan: [f64, f64],
+  y0Input: ScientificVector,
+  tspanInput: [f64, f64] | VectorMatrix,
   event: (t: f64, y: number[]) => f64
 ): ODESolution & { eventTime?: f64 } {
+  const y0 = vectorCoordinates('eventDetection', y0Input);
+  const tspan = vectorCoordinates('eventDetection', tspanInput);
   const nSteps = 1000;
   const h = (tspan[1] - tspan[0]) / nSteps;
   const n = y0.length;
@@ -1687,6 +1803,10 @@ export function eventDetection(
 
   return { t: ts, y: ys };
 }
+
+export const eventDetection = /* @__PURE__ */ mathTyped('eventDetection', {
+  'any, any, any, any': eventDetectionImpl,
+}) as typeof eventDetectionImpl;
 
 // =============================================================================
 // Other Numerical Methods

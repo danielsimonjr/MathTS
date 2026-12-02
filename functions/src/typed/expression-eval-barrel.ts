@@ -17,6 +17,7 @@ export { typedTrigonometry } from './trigonometry.js';
 
 // Statistics functions (parallel-first)
 export * from './statistics.js';
+export * from './robust-distance-expressions.js';
 export { iqr } from '../descriptive-stats.js';
 export { pacf, ljungBox, durbinWatson, adfuller } from '../stats/timeseries.js';
 export { circmean, circstd, circvar } from '../stats/inference-extra2.js';
@@ -99,6 +100,14 @@ export {
 } from '../geometry/intersect3d.js';
 export { kdTreeKNN, kdTreeRadius } from '../geometry/geometry-extra.js';
 export {
+  orient2D,
+  orient3D,
+  inCircle,
+  barycentricCoordinates,
+  pointInTriangle,
+  polygonIsConvex,
+} from '../geometry/predicates.js';
+export {
   quaternionToAxisAngle,
   quaternionFromRotationMatrix,
   quaternionToRotationMatrix,
@@ -121,6 +130,9 @@ export { fftshift, ifftshift, rfft, irfft } from '../signal/fft-helpers.js';
 // Algebra functions (polynomial, expression manipulation)
 export * from './algebra.js';
 export { typedAlgebra } from './algebra.js';
+
+export { gradient } from './sample-gradient.js';
+export { funm } from '../numeric/matrix-functions.js';
 
 // Numerical integration functions (plain exports - callback arguments)
 export * from './integration.js';
@@ -223,6 +235,8 @@ export {
   correlationMatrixExpression as corrcoef,
 } from './covariance-expressions.js';
 
+export { bsplineFit, bsplineEval } from '../numeric/bspline.js';
+export { dlyap, care, dare } from '../numeric/control-equations.js';
 export { orth } from '../linalg-svd-extra.js';
 export { svd } from '@danielsimonjr/mathts-matrix';
 export { svds } from '../numeric/svds.js';

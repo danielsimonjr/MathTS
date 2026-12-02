@@ -66,7 +66,12 @@ function arrayForm(x) {
   return Array.isArray(x) ? x.map(arrayForm) : x;
 }
 
+const interpolants = new Set(['interpolate', 'cspline']);
+
 function observed(name, value) {
+  if (interpolants.has(name)) return [value(0.5), value(1.5)];
+  if (name === 'ecdf')
+    return { x: value.x, y: value.y, probabilities: [-1, 2, 2.5, 10].map(value.evaluate) };
   if (name === 'glm')
     return {
       coefficients: value.coefficients,
@@ -134,7 +139,7 @@ async function check({ name, fixtureIndex, tableStorage }) {
   const expected = await math[name](...freshArgs());
   if (
     expected == null ||
-    typeof expected === 'function' ||
+    (typeof expected === 'function' && !interpolants.has(name)) ||
     (typeof expected === 'number' && !Number.isFinite(expected))
   )
     return ['invalid reference'];

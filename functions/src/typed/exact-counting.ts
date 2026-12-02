@@ -17,6 +17,7 @@
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import { BigNumber } from '@danielsimonjr/mathts-core';
 import type { Fraction, TypedFunction } from '@danielsimonjr/mathts-core';
+import { mapEachLeaf } from './f64-kernels.js';
 import { DomainError } from '@danielsimonjr/mathts-core/internal';
 import { factoryImplementation, factorySignatures } from './factory-signatures.js';
 import {
@@ -86,7 +87,8 @@ function factorialOfBigInt(n: bigint): bigint {
  * factorial(30n)  // 265252859812191058636308480000000n
  */
 export const factorial = mathTyped('factorial', {
-  ...factorySignatures('factorial', ['number', 'BigNumber', 'Array', 'Matrix']),
+  ...factorySignatures('factorial', ['number', 'BigNumber', 'Array']),
+  Matrix: mapEachLeaf((self, x) => self(x)),
   bigint: factorialOfBigInt,
   Fraction: mathTyped.referToSelf((self) => (n: Fraction): Fraction | number => {
     const integer = integerOfFraction(n);
