@@ -10,6 +10,9 @@
 
 import {
   createEvaluate,
+  createMeanTransform,
+  createStdTransform,
+  createVarianceTransform,
   type createParse,
   compileExpressionWithDeps as _compileExpression,
   createParserClass,
@@ -33,7 +36,9 @@ import {
   Range,
   Unit,
   type UnitInstance,
+  isMatrix,
 } from '@danielsimonjr/mathts-core';
+import { isDenseMatrix, isSparseMatrix } from '@danielsimonjr/mathts-matrix';
 
 /** Map-like scope accepted by the expression compiler. */
 interface Scope {
@@ -141,6 +146,57 @@ const transforms: Record<string, unknown> = {};
     if (typeof mwt[key] === 'function' && !EVALUATE_SCOPE_OMIT.has(key)) {
       transforms[key] = mwt[key];
     }
+  }
+  // Native statistics support options such as { ddof } and { skipNaN }. Preserve the
+  // factory transform for its existing signatures and use the native transform only when
+  // the final argument is an options object.
+  for (const [name, native] of [
+    [
+      'mean',
+      createMeanTransform({
+        typed: factoryScope.typed,
+        mean: typedFns.mean,
+      } as Parameters<typeof createMeanTransform>[0]),
+    ],
+    [
+      'std',
+      createStdTransform({ typed: factoryScope.typed, std: typedFns.std } as Parameters<
+        typeof createStdTransform
+      >[0]),
+    ],
+    [
+      'variance',
+      createVarianceTransform({
+        typed: factoryScope.typed,
+        variance: typedFns.variance,
+      } as Parameters<typeof createVarianceTransform>[0]),
+    ],
+  ] as const) {
+    const original = transforms[name] as (...args: unknown[]) => unknown;
+    transforms[name] = new Proxy(original, {
+      apply(target, receiver, args: unknown[]): unknown {
+        if (args.length >= 2 && args.length <= 3) {
+          const last = args[args.length - 1];
+          const prototype =
+            last !== null && typeof last === 'object' ? Object.getPrototypeOf(last) : undefined;
+          if (prototype === Object.prototype || prototype === null) {
+            const first = args[0];
+            const collection =
+              Array.isArray(first) ||
+              ArrayBuffer.isView(first) ||
+              isMatrix(first) ||
+              isDenseMatrix(first) ||
+              isSparseMatrix(first);
+            if (collection) {
+              return Reflect.apply(native as (...values: unknown[]) => unknown, receiver, args);
+            }
+          }
+        }
+        return Reflect.apply(target, receiver, args);
+      },
+    });
+    // Native parse nodes and inline map/filter callbacks close over this scope.
+    mwt[name] = transforms[name];
   }
   // Same object Node.compile and inline map/filter callbacks close over.
   for (const key of EVALUATE_SCOPE_OMIT) delete mwt[key];
