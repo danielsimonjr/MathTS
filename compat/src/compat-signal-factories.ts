@@ -55,7 +55,38 @@ export const compatFreqz = ((...args: unknown[]) => {
 
 /** `zpk2tf` factory wired with complex.js add/multiply; gain types match mathjs. */
 export const compatZpk2tf = wrapZpk2tfGainTypes(
-  createZpk2tf(
-    signalScope as Parameters<typeof createZpk2tf>[0]
-  ) as unknown as typeof mathFunctions.zpk2tf
+  wrapZpk2tfBigNumberRoots(
+    createZpk2tf(
+      signalScope as Parameters<typeof createZpk2tf>[0]
+    ) as unknown as typeof mathFunctions.zpk2tf
+  )
 ) as unknown as typeof mathFunctions.zpk2tf;
+
+/**
+ * mathjs expands BigNumber roots through its Complex polynomial path. Native
+ * zpk2tf deliberately keeps that type exact, so adapt only the compat route
+ * (and leave the native function's exact-result contract untouched).
+ */
+function wrapZpk2tfBigNumberRoots<T>(zpk2tf: T): T {
+  const impl = zpk2tf as (...a: unknown[]) => unknown;
+  const wrapped = function (this: unknown, ...args: unknown[]): unknown {
+    if (args.length < 2) return impl.apply(this, args);
+    return impl.apply(this, [compatZpkRoots(args[0]), compatZpkRoots(args[1]), ...args.slice(2)]);
+  };
+  return wrapped as T;
+}
+
+function compatZpkRoots(value: unknown): unknown {
+  if (isBigNumber(value)) return mathFunctions.number(value);
+  if (Array.isArray(value)) return value.map(compatZpkRoots);
+  if (
+    typeof value === 'object' &&
+    value !== null &&
+    Reflect.get(value, 'isMatrix') === true &&
+    typeof Reflect.get(value, 'valueOf') === 'function'
+  ) {
+    const entries = Reflect.apply(Reflect.get(value, 'valueOf') as () => unknown, value, []);
+    return compatZpkRoots(entries);
+  }
+  return value;
+}
