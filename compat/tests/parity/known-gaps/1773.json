@@ -1,5 +1,4 @@
 [
-  "bitNot: mathjs rejects 2 argument(s) on the pool",
   "number: (Complex 1 + 2i, number -0.5)",
   "number: (Complex 1 + 2i, number -3)",
   "number: (Complex 1 + 2i, number 0)",
@@ -7,6 +6,5 @@
   "number: (Complex 1 + 2i, number 1)",
   "number: (Complex 1 + 2i, number 2)",
   "number: (Complex 1 + 2i, number 2.5)",
-  "number: (Complex 1 + 2i, number 3)",
-  "number: mathjs rejects 2 argument(s) on the pool"
+  "number: (Complex 1 + 2i, number 3)"
 ]
