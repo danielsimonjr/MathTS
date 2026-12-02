@@ -24,6 +24,8 @@ import { CALLS } from './fixtures/public-api-calls.js';
 type Call = unknown[];
 type FixtureModule = {
   default: Record<string, Call[]>;
+  DIMENSION_REDUCTIONS?: readonly string[];
+  BOXED_SCALAR_RESULTS?: readonly string[];
   EXPRESSION_SKIP?: readonly string[];
   PER_OPERAND?: readonly string[];
 };
@@ -56,6 +58,8 @@ const differences = JSON.parse(
   readFileSync(new URL('./fixtures/collection-differences.json', import.meta.url), 'utf8')
 ) as Record<string, string[]>;
 const calls: Record<string, Call[]> = {};
+const dimensionReductions = new Set<string>();
+const boxedScalarResults = new Set<string>();
 const expressionSkip = new Set<string>();
 const perOperand = new Set<Call>();
 /**
@@ -75,6 +79,8 @@ for (const mod of Object.values(fixtureModules)) {
     const existing = (calls[name] ??= []);
     for (const call of list) if (!existing.includes(call)) existing.push(call);
   }
+  for (const name of mod.DIMENSION_REDUCTIONS ?? []) dimensionReductions.add(name);
+  for (const name of mod.BOXED_SCALAR_RESULTS ?? []) boxedScalarResults.add(name);
   for (const name of mod.EXPRESSION_SKIP ?? []) expressionSkip.add(name);
   for (const name of mod.PER_OPERAND ?? [])
     for (const call of mod.default[name] ?? []) perOperand.add(call);
@@ -221,6 +227,14 @@ function kindProblem(
   expected: unknown,
   result: unknown
 ): string | undefined {
+  if (dimensionReductions.has(name) && typeof call[1] === 'number')
+    return Array.isArray(result) ? undefined : 'direct dimension reduction must return an Array';
+  if (boxedScalarResults.has(name)) {
+    const expectedStorage = representation.endsWith('sparse') ? 'sparse' : 'dense';
+    return isBoxed(m, result) && (result as { storage(): string }).storage() === expectedStorage
+      ? undefined
+      : 'typed scalar leaves require a boxed ' + expectedStorage + ' matrix';
+  }
   if (representation.startsWith('native')) {
     if (!call.some(isTable)) return undefined;
     if (isBoxed(m, result)) return 'returns a boxed matrix for a matrix-package class';
@@ -258,7 +272,11 @@ function resultKind(value: unknown): string {
 function scopedCall(lib: Lib, name: string, operands: Call): unknown {
   const scope = Object.fromEntries(operands.map((value, i) => ['a' + i, value]));
   const keys = Object.keys(scope);
-  if (['column', 'row', 'mapSlices'].includes(name)) keys[1] += ' + 1';
+  if (
+    ['column', 'row', 'mapSlices'].includes(name) ||
+    (dimensionReductions.has(name) && name !== 'median' && typeof operands[1] === 'number')
+  )
+    keys[1] += ' + 1';
   return fn(lib, 'evaluate')(name + '(' + keys.join(', ') + ')', scope);
 }
 
@@ -382,6 +400,23 @@ async function check(name: string, call: Call, positions: number[]): Promise<str
       problems.push(representation + ': expression throws ' + String(error).slice(0, 80));
       continue;
     }
+    if (dimensionReductions.has(name) && typeof call[1] === 'number') {
+      // The direct result is a rank-one Array. The corresponding expression uses
+      // the existing container mapping documented in the scientific reduction audit.
+      const returnsArray = name === 'median' || representation === 'native dense';
+      const result = plain(viaExpression);
+      const expectedShape =
+        !returnsArray && sparse ? (direct as unknown[]).map((value) => [value]) : direct;
+      const rightKind = returnsArray
+        ? Array.isArray(viaExpression)
+        : representation === 'native sparse'
+          ? viaExpression instanceof SparseMatrix
+          : isBoxed(m, viaExpression) &&
+            (viaExpression as { storage(): string }).storage() === (sparse ? 'sparse' : 'dense');
+      if (!rightKind || !sameValue(result, expectedShape, false))
+        problems.push(representation + ': dimension expression result');
+      continue;
+    }
     if (
       !sameValue(plain(viaExpression), plain(direct), sparse) ||
       isNative(viaExpression) !== isNative(direct) ||
@@ -410,9 +445,6 @@ const ANY_TYPED = ['clone', 'ctranspose', 'deepEqual', 'hasNumericValue'];
  * longer file needs a change of this list. A slice that deletes its file does not change it.
  */
 const PENDING_LIMITS: Record<string, number> = {
-  'C01-exact-parts': 4,
-  'C02-reduction-dimension': 4,
-  'C03-type-conversion': 7,
   'C04-factory-signatures': 5,
   'C05-set-functions': 6,
   'C06-compare-text': 1,
