@@ -18,6 +18,7 @@
  */
 
 import { compatMatrixConstructors, instanceSymbols } from './instance-symbols.js';
+import { compatPartitionSelect } from './compat-partition-select.js';
 import { compatFlatten } from './compat-flatten.js';
 import { setCompatSparseBignumberFactory } from './compat-sparse-matrix.js';
 import * as allFactories from './all-factories.js';
@@ -1124,6 +1125,7 @@ export function create(
   });
   const compatDefaultOverrides = {
     flatten: compatFlatten,
+    partitionSelect: compatPartitionSelect,
     // #1789: the 24 unary trig functions, with the mathjs BigNumber and Complex
     // conventions and the #1587 Fraction rejection.
     ...compatTrigOverrides,

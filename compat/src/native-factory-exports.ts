@@ -7,6 +7,7 @@ import type { JsonTypeTag } from '@danielsimonjr/mathts-core/internal';
 import { ownSelectedImmutableDenseResults } from './compat-matrix-model.js';
 import { compatJsonTag } from './json-type-key.js';
 import { instanceSymbols } from './instance-symbols.js';
+import { createCompatPartitionSelect as mathjsCreatePartitionSelect } from './compat-partition-select.js';
 import { createCompatFlatten as mathjsCreateFlatten } from './compat-flatten.js';
 
 import { compatReplacer as replacer, reviveWithClasses } from './serialization.js';
@@ -998,8 +999,6 @@ const nullishDependencies: UnaryBundle<'createNullish'> & {
   createNullish: mathjsCreateNullish,
 };
 
-const mathjsCreatePartitionSelect: CompatFactoryExports['createPartitionSelect'] =
-  factories.createPartitionSelect;
 const partitionSelectDependencies: UnaryBundle<'createPartitionSelect'> & {
   compareDependencies: typeof compareDependencies;
   isNaNDependencies: typeof isNaNDependencies;
