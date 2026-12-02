@@ -94,10 +94,10 @@ export function factorySignatures<const Keys extends readonly string[]>(
   for (const key of keys as readonly Keys[number][]) {
     signatures[key] = mathTyped.referToSelf((self) => {
       let implementation: Implementation | undefined;
-      // A factory implementation reads the boxed matrix layout. The public dispatch type
-      // `Matrix` also matches a `@danielsimonjr/mathts-matrix` matrix, so such an argument is
-      // boxed first (#1878: `fix(DenseMatrix, 2)` overflowed the stack), and this factory path currently
-      // returns boxed results. See functions/README.md for native result-class contracts.
+      // A factory implementation reads the boxed matrix layout, so a matrix-package argument is
+      // boxed first (#1878: `fix(DenseMatrix, 2)` overflowed the stack). The class of the result
+      // follows the section 'Return class of a matrix result' of the package README; this helper
+      // is in its exception list until #2005 repairs it.
       return (...args: never[]): unknown =>
         (implementation ??= factoryImplementation(name, key, self))(...args.map(boxedOfNative));
     });

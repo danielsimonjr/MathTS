@@ -17,7 +17,6 @@ npm install @danielsimonjr/mathts-functions
   `Complex` object for each bin. It returns `{ real, imag, originalLength }`, zero-padded to n rounded up
   to a power of two. Use `fft` for a spectrum of exactly n bins when n is not a power of two. The measured table
   is in [the performance guide](https://github.com/danielsimonjr/mathts/blob/main/docs/performance.md#fft-pick-the-entry-point).
-- Native arithmetic on a matrix-package operand and a JavaScript number returns the operand's matrix class for `add`, `subtract`, `multiply`, `divide` and `mod`. This includes a scalar divided by an invertible square matrix. Use `shape` on a dense matrix, `rows` and `cols` on a sparse matrix, and `toArray()` on either class.
 - For `DenseMatrix` and `SparseMatrix` inputs, numeric combinations and permutations retain the concrete matrix class. Conversions to bigint, BigNumber, Fraction, Complex, boolean or string use a boxed matrix of the same storage format so each entry can hold the converted scalar. The same rule applies to `num`, `den` and counts with a BigNumber operand. An implicit sparse zero reads back as numeric zero.
 - A wired `parse` / `evaluate` against the full activated math scope. Both functions entry
   points include the complete function table because expressions can resolve names at runtime.
@@ -122,6 +121,28 @@ quadResult.stopReason; // 'max-evaluations' — runScalarSearch consumes the gen
 ```
 
 - Per-domain focused entry points are also published: `@danielsimonjr/mathts-{arithmetic,trigonometry,statistics,signal}`.
+
+## Return class of a matrix result
+
+A native function returns the class of its matrix operand.
+
+- A matrix-package `DenseMatrix` or `SparseMatrix` operand gives a matrix-package result.
+- A boxed matrix operand gives a boxed matrix.
+- An Array operand gives an Array.
+- A call with a boxed operand and a matrix-package operand gives a boxed matrix. The boxed class can hold every result.
+- A matrix-package matrix has two dimensions and stores numbers. A result that the class cannot store is a nested Array: a list (one dimension), and a result with a boolean, Complex, BigNumber or Fraction entry.
+- With a JavaScript number, `add`, `subtract`, `multiply`, `divide` and `mod` return the native matrix operand’s class in either order. A sparse matrix stays sparse even when implicit zeros acquire nonzero values. Scalar division by a square matrix multiplies the scalar by its inverse. Read the dimensions from dense `shape` or sparse `rows` and `cols`, and the entries with `toArray()`.
+- For other operations, a sparse operand gives a matrix-package `SparseMatrix` when mathjs gives a sparse result for the same call. It gives a matrix-package `DenseMatrix` when mathjs gives a dense result.
+
+### Exceptions
+
+Each function in this list does not obey the rule yet (#2005).
+
+- `ceil`, `floor`, `fix` with a digits operand, `isPrime`, `nthRoot` with two matrices (#2005)
+- `compareText`, `equalText` (#2005)
+- a factory function with a sparse operand and a dense result: `concat`, `diff`, `kron`, `lyap`, `sqrtm`, `sylvester`, `pow`, `gcd` with scalars, `lsolve`, `lusolve`, `usolve` (#2005)
+- `add`, `subtract`, `multiply`, `divide`, `mod` with a matrix and an Array, or with a scalar whose result entries cannot be stored as numbers (#2005)
+- `matrixFromRows`, `matrixFromColumns`, `apply`, `mapSlices`, `diag`, `intersect`, `map` (#2005). They are recorded in `functions/tests/fixtures/collection-differences.json`; #2005 does not repair them.
 
 ## Evaluator bundle sizes
 
