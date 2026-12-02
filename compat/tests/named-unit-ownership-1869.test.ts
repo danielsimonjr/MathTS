@@ -1,0 +1,32 @@
+/** #1869 — named Unit, unit and createUnit use the default compat instance. */
+import { afterEach, describe, expect, it } from 'vitest';
+import { getJsonTypeKey, setJsonTypeKey } from '@danielsimonjr/mathts-core/internal';
+import { Unit, createUnit, unit } from '../src/index.js';
+
+describe('#1869 named Unit ownership', () => {
+  const previousKey = getJsonTypeKey();
+
+  afterEach(() => setJsonTypeKey(previousKey));
+
+  it('constructs and revives through the named default-instance class', () => {
+    setJsonTypeKey('mathts');
+    const value = new Unit(2, 'cm');
+    const restored = Unit.fromJSON(value.toJSON());
+
+    expect(value).toBeInstanceOf(Unit);
+    expect(restored).toBeInstanceOf(Unit);
+    expect(value.toJSON()).toHaveProperty('mathjs', 'Unit');
+    expect(restored.toString()).toBe('2 cm');
+  });
+
+  it('forwards named unit and createUnit while retaining typed metadata', () => {
+    expect(unit.name).toBe('unit');
+    expect(unit.length).toBe(3);
+    expect((unit as unknown as { signatures: unknown }).signatures).toBeDefined();
+
+    const name = `namedUnit${Date.now()}`;
+    createUnit(name, '201.168 m');
+    expect(unit(`1 ${name}`).toString()).toBe(`1 ${name}`);
+    expect(() => unit('1 definitelyNotAUnit1869')).toThrow(SyntaxError);
+  });
+});

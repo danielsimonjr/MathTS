@@ -33,6 +33,7 @@ import {
 } from './fraction-format-parity.js';
 import { withMathjsErrors } from './error-mapping.js';
 import { instanceSymbols } from './instance-symbols.js';
+import { bindDefaultInstanceResolver, defaultInstanceClass } from './default-instance-class.js';
 import {
   createMathjsRange,
   createMathjsRangeEvaluate,
@@ -87,6 +88,8 @@ function getDefaultInstance(): Record<string, unknown> {
   }
   return (defaultInstance ??= createInstance(allBundle, moduleDefaults));
 }
+
+bindDefaultInstanceResolver(getDefaultInstance);
 
 /**
  * The default compatibility instance, which is created on first use.
@@ -395,7 +398,7 @@ export const help = ((...args: unknown[]) => {
   }
 }) as typeof mathFunctions.help;
 
-type AnyClass = new (...args: unknown[]) => object;
+type Symbols = typeof instanceSymbols;
 
 /**
  * A class of the default compatibility instance as a named export. The instance is
@@ -406,34 +409,6 @@ type AnyClass = new (...args: unknown[]) => object;
  * @param name - The class name on the instance, such as `ConstantNode`.
  * @returns The stand-in, typed as the class.
  */
-function defaultInstanceClass<T>(name: string): T {
-  const resolve = (): AnyClass => getDefaultInstance()[name] as AnyClass;
-  // A plain function: its `prototype` is writable, so the proxy may answer with another.
-  const standIn = function (): void {} as unknown as AnyClass;
-  const proxy: AnyClass = new Proxy(standIn, {
-    construct: (_target, args: unknown[], newTarget) => {
-      const Target = resolve();
-      return Reflect.construct(Target, args, newTarget === proxy ? Target : newTarget);
-    },
-    apply: (_target, thisArg, args: unknown[]) =>
-      Reflect.apply(resolve() as unknown as (...a: unknown[]) => unknown, thisArg, args),
-    get: (_target, key) => Reflect.get(resolve(), key),
-    has: (_target, key) => Reflect.has(resolve(), key),
-    getPrototypeOf: () => Reflect.getPrototypeOf(resolve()),
-    ownKeys: () => Reflect.ownKeys(resolve()),
-    getOwnPropertyDescriptor: (_target, key) => {
-      const descriptor = Reflect.getOwnPropertyDescriptor(resolve(), key);
-      // `prototype` of the stand-in is writable and not configurable; report it so.
-      return descriptor !== undefined && key === 'prototype'
-        ? { ...descriptor, writable: true }
-        : descriptor && { ...descriptor, configurable: true };
-    },
-  });
-  return proxy as unknown as T;
-}
-
-type Symbols = typeof instanceSymbols;
-
 // The expression node classes. Those of an instance evaluate in the scope of that
 // instance, under the mathjs policy; the named ones are those of the default instance.
 export const Node: Symbols['Node'] = /* #__PURE__ */ defaultInstanceClass('Node');

@@ -186,6 +186,7 @@ import {
   g18InstanceOverrides,
   zeta as namedZeta,
   range as namedRange,
+  defaultInstanceMember,
 } from './named-instance-exports.js';
 import type { NamedXgcd } from './named-instance-exports.js';
 import {
@@ -2001,13 +2002,38 @@ type UnitMagnitude = number | ConfiguredBigNumber | MathjsFraction;
 /** Construct or clone a unit using the MathJS scalar signatures. */
 // Both parse a unit string: a native `UnitParseError` leaves as the mathjs
 // plain `SyntaxError`, as on a `create(all)` instance (#1843).
-const namedCreateUnit: typeof mathFunctions.createUnit = withMathjsErrors(
-  mathFunctions.factory_compatBridge.createUnit
-);
-const namedUnit = withMathjsErrors(mathFunctions.factory_compatBridge.unit) as {
+function forwardDefaultUnit(name: 'unit' | 'createUnit', args: unknown[]): unknown {
+  return Reflect.apply(
+    defaultInstanceMember(name) as (...values: unknown[]) => unknown,
+    undefined,
+    args
+  );
+}
+
+function copyFunctionMetadata(
+  target: (...args: never[]) => unknown,
+  source: (...args: never[]) => unknown
+): void {
+  for (const key of Reflect.ownKeys(source)) {
+    if (key === 'length' || key === 'name' || key === 'prototype') continue;
+    const descriptor = Object.getOwnPropertyDescriptor(source, key);
+    if (descriptor) Object.defineProperty(target, key, descriptor);
+  }
+  Object.defineProperty(target, 'length', { value: source.length });
+  Object.defineProperty(target, 'name', { value: source.name });
+}
+
+const namedUnit = withMathjsErrors(function namedUnit(...args: unknown[]) {
+  return forwardDefaultUnit('unit', args);
+}) as {
   (value: string | UnitMagnitude | UnitInstance): UnitInstance;
   (value: UnitMagnitude | Complex, unit: string | UnitInstance): UnitInstance;
 } & typeof mathFunctions.unit;
+copyFunctionMetadata(namedUnit, mathFunctions.factory_compatBridge.unit);
+const namedCreateUnit = withMathjsErrors(function namedCreateUnit(...args: unknown[]) {
+  return forwardDefaultUnit('createUnit', args);
+}) as typeof mathFunctions.createUnit;
+copyFunctionMetadata(namedCreateUnit, mathFunctions.factory_compatBridge.createUnit);
 export { namedUnit as unit, namedCreateUnit as createUnit };
 
 // Re-export all shims for direct import
