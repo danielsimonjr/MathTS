@@ -1,6 +1,9 @@
+import type { Dual } from '@danielsimonjr/mathts-core';
+
 const xs = [1, 2, 3, 4];
 const f64 = new Float64Array(xs);
 const f = (x: number) => x * x - 2;
+const unitSlope = (_t: number, _state: number[]) => [1];
 const sampleMean = (values: number[]) =>
   values.reduce((sum, value) => sum + value, 0) / values.length;
 const graph = { A: ['B'], B: [] };
@@ -15,6 +18,18 @@ const A2 = [
 
 /** Representative calls — one or more argument lists per export name. */
 export const CALLS: Record<string, unknown[][]> = {
+  solveODESystem: [[unitSlope, [2], [0, 1], { dt: 0.1 }]],
+  stiffODESolver: [[unitSlope, [0, 1], [2]]],
+  solveBVP: [
+    [
+      (_t: number, y: number[]) => [y[1], 0],
+      (a: number[], b: number[]) => [a[0], b[0] - 1],
+      [0, 1],
+      [0, 1],
+    ],
+  ],
+  odeAdaptiveStep: [[unitSlope, [2], 0, 0.25]],
+  eventDetection: [[unitSlope, [0], [0, 1], (_t: number, y: number[]) => y[0] - 0.5]],
   dct: [[xs]],
   jackknife: [[xs, sampleMean]],
   bootstrapCI: [[xs, sampleMean, { seed: 1, resamples: 100 }]],
@@ -36,6 +51,20 @@ export const CALLS: Record<string, unknown[][]> = {
     [
       [1, 0, 0],
       [0, 1, 0],
+    ],
+  ],
+  andersonDarlingTest: [[[1, 2, 4, 3, 5, 9, 8, 6, 7, 10]]],
+  shapiroWilkTest: [[[1, 2, 4, 3, 5, 9, 8, 6, 7, 10]]],
+  mahalanobis: [[[1, 2], [3, 4], I2]],
+  hotellingT2: [
+    [
+      [
+        [1, 2],
+        [3, 4],
+        [5, 3],
+        [4, 2],
+      ],
+      [0, 0],
     ],
   ],
   polyFit: [[[0, 1, 2], [0, 1, 4], 2]],
@@ -161,6 +190,16 @@ export const CALLS: Record<string, unknown[][]> = {
   round: [[1.5]],
   fix: [[1.7]],
   hypot: [[3, 4]],
+  differences: [[[1, 4, 9, 16], 2]],
+  trapz: [
+    [[1, 2, 3, 4]],
+    [
+      [1, 2, 3],
+      [0, 1, 3],
+    ],
+  ],
+  finiteDifferenceCoefficients: [[2, [-1, 0, 1]]],
+  frobeniusNumber: [[[3, 5]]],
   gcd: [[12, 18]],
   lcm: [[4, 6]],
   factorial: [[5]],
@@ -258,6 +297,8 @@ export const CALLS: Record<string, unknown[][]> = {
   kroneckerSymbol: [[5, 3]],
   stirlingS1: [[5, 2]],
   discreteLog: [[3, 2, 5]],
+  linprog: [[[-2, -1], I2, [3, 2]]],
+  quadprog: [[I2, [-4, -3], I2, [3, 2]]],
   primitiveRoot: [[7]],
   multiplicativeOrder: [[3, 7]],
   permutationsGen: [[3]],
@@ -270,6 +311,15 @@ export const CALLS: Record<string, unknown[][]> = {
   iqr: [[xs]],
   sem: [[xs]],
   zscore: [[xs]],
+  gstd: [[xs], [xs, { ddof: 0 }]],
+  gzscore: [[xs], [xs, { ddof: 0 }]],
+  pmean: [[xs, 2]],
+  theilSen: [[xs, [2, 4, 5, 8]]],
+  siegelSlopes: [[xs, [2, 4, 5, 8]]],
+  partialCorrelation: [[xs, [2, 4, 5, 8], [0, 1, 1, 0]]],
+  energyDistance: [[xs, [2, 4, 5, 8]]],
+  wassersteinDistance: [[xs, [2, 4, 5, 8]]],
+  ecdf: [[[4, 2, 2, 1]]],
   cov: [[xs, xs]],
   corrcoef: [
     [
@@ -594,6 +644,15 @@ export const CALLS: Record<string, unknown[][]> = {
   lsqBounded: [[I2, [-1, 3], [0, 0], [2, 2]]],
   bfgs: [[(x: number[]) => (x[0] - 1) ** 2, [0]]],
   nelderMead: [[(x: number[]) => (x[0] - 1) ** 2, [0]]],
+  differentialEvolution: [[(x: number[]) => x[0] ** 2, [[-2, 2]], { maxIter: 3, seed: 2 }]],
+  simulatedAnnealing: [
+    [(x: number[]) => x[0] ** 2, [1], { maxIter: 3, seed: 2, polish: false }],
+    [(x: number[]) => x[0] ** 2 + x[1] ** 2, [[1, 2]], { maxIter: 3, seed: 2, polish: false }],
+  ],
+  minimizeConstrained: [
+    [(x: number[]) => x[0] ** 2, [1]],
+    [(x: number[]) => x[0] ** 2 + x[1] ** 2, [[1], [2]]],
+  ],
   gradientDescent: [[(x: number[]) => (x[0] - 1) ** 2, [0]]],
   levenbergMarquardt: [[(x: number[]) => [x[0] - 1], [0]]],
   kmeans: [
@@ -641,6 +700,12 @@ export const CALLS: Record<string, unknown[][]> = {
   ],
   knnRegress: [[[[0], [1]], [0, 1], [[0.5]], 1]],
   gaussianKDE: [[xs]],
+  mutualInformation: [
+    [
+      [0, 0, 1, 1],
+      [0, 0, 1, 1],
+    ],
+  ],
   chi2Contingency: [
     [
       [
@@ -673,6 +738,13 @@ export const CALLS: Record<string, unknown[][]> = {
     ],
   ],
   wishartSample: [[4, I2, 1, { seed: 1 }]],
+  impulseResponse: [[[1], [1, -0.5], 4]],
+  stepResponse: [[[1], [1, -0.5], 4]],
+  tf2ss: [[[1], [1, -0.5]]],
+  tf2zpk: [[[1], [1, -0.5]]],
+  ss2tf: [[[[-1]], [[1]], [[1]], [[0]]]],
+  sos2tf: [[[[1, 2, 1, 1, 0, 0]]]],
+  cont2discrete: [[{ A: [[-1]], B: [[1]], C: [[1]], D: [[0]] }, 0.5, 'euler']],
   firwin: [[5, 0.2]],
   butter: [[2, 0.2]],
   lfilter: [[[1], [1], xs]],
@@ -802,6 +874,56 @@ export const CALLS: Record<string, unknown[][]> = {
       [0, 1, 1],
     ],
   ],
+  orient2D: [
+    [
+      [0, 0],
+      [2, 0],
+      [0, 2],
+    ],
+  ],
+  orient3D: [
+    [
+      [0, 0, 0],
+      [1, 0, 0],
+      [0, 1, 0],
+      [0, 0, 1],
+    ],
+  ],
+  inCircle: [
+    [
+      [0, 0],
+      [2, 0],
+      [0, 2],
+      [0.5, 0.5],
+    ],
+  ],
+  barycentricCoordinates: [
+    [
+      [0.5, 0.5],
+      [0, 0],
+      [2, 0],
+      [0, 2],
+    ],
+  ],
+  pointInTriangle: [
+    [
+      [0.5, 0.5],
+      [0, 0],
+      [2, 0],
+      [0, 2],
+    ],
+  ],
+  polygonIsConvex: [
+    [
+      [
+        [0, 0],
+        [2, 0],
+        [1, 0.5],
+        [2, 2],
+        [0, 2],
+      ],
+    ],
+  ],
   convexHull: [
     [
       [
@@ -894,13 +1016,25 @@ export const CALLS: Record<string, unknown[][]> = {
   ],
   bsplineEval: [[{ t: [0, 0, 1, 1], c: [0, 1], k: 1 }, [0.5]]],
   monteCarloIntegrate: [[() => 1, [[0, 1]], { n: 16, seed: 1 }]],
+  minimize: [[([x, y]: number[]) => (x - 1) ** 2 + (y + 2) ** 2, [3, 4]]],
+  maximize: [[([x, y]: number[]) => -((x - 1) ** 2 + (y + 2) ** 2), [3, 4]]],
+  globalMinimize: [
+    [
+      ([x, y]: number[]) => (x - 1) ** 2 + (y + 2) ** 2,
+      [
+        [1, 1],
+        [-2, -2],
+      ],
+      { nHops: 2 },
+    ],
+  ],
   interval: [[1, 2]],
   Interval: [],
   to: [[1, 'm']],
   toBest: [[1]],
   derivativeAt: [[(x: unknown) => x, 2]],
   valueAndDerivativeAt: [[(x: unknown) => x, 2]],
-  gradientAt: [[(x: unknown) => x, 2]],
+  gradientAt: [[([x, y]: Dual[]) => x.mul(x).add(y), [3, 2]]],
   and: [[true, true]],
   or: [[true, false]],
   xor: [[true, true]],

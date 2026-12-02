@@ -4,6 +4,9 @@
  * sums of two squares, Egyptian fractions and Farey sequences.
  */
 
+import { mathTyped } from '@danielsimonjr/mathts-core';
+import { numberVector, type VectorMatrix } from '../typed/number-matrix.js';
+import { matrixVector } from '../typed/vector-transform.js';
 import { assertAllocSize, assertLoopOrder } from '../utils/limits.js';
 import { gcdBigInt } from '@danielsimonjr/mathts-core/internal';
 
@@ -109,12 +112,8 @@ export function pellSolve(d: number): { x: bigint; y: bigint } | null {
   }
 }
 
-/**
- * Frobenius number: the largest integer not representable as a non-negative
- * combination of the coins. Requires positive integer coins with gcd 1
- * (otherwise RangeError). Returns -1 when a coin equals 1.
- */
-export function frobeniusNumber(coins: readonly number[]): number {
+function coinNumber(input: readonly number[] | VectorMatrix): number {
+  const coins = matrixVector(input) ? numberVector('frobeniusNumber', input) : input;
   if (coins.length === 0) throw new RangeError('coins must be non-empty');
   for (const c of coins) {
     if (!Number.isSafeInteger(c) || c < 1) throw new RangeError('coins must be positive integers');
@@ -144,6 +143,15 @@ export function frobeniusNumber(coins: readonly number[]): number {
   }
   return Math.max(...dist) - m;
 }
+
+/**
+ * Frobenius number: the largest integer not representable as a non-negative
+ * combination of the coins. Requires positive integer coins with gcd 1
+ * (otherwise RangeError). Returns -1 when a coin equals 1.
+ */
+export const frobeniusNumber = mathTyped('frobeniusNumber', {
+  any: coinNumber,
+}) as unknown as typeof coinNumber;
 
 /** Zeckendorf representation of n >= 0 as distinct, non-consecutive Fibonacci parts (descending). */
 export function zeckendorf(n: number): number[] {
