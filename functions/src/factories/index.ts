@@ -1977,7 +1977,19 @@ export const matrix = factoryScope.matrix as (
   format?: string,
   datatype?: string
 ) => BridgeMatrix;
-export const sparse = factoryScope.createSparseMatrix as (data?: unknown) => BridgeMatrix;
+/**
+ * A sparse matrix. The four call forms are `sparse()`, `sparse(datatype)` (an empty matrix of
+ * that datatype), `sparse(data)` and `sparse(data, datatype)`. A datatype sets the datatype of
+ * the result and converts the stored entries to it, as `matrix(data, 'sparse', datatype)` does.
+ */
+export function sparse(data?: unknown, datatype?: string): BridgeMatrix {
+  if (typeof data === 'string') return matrix('sparse', data);
+  if (datatype === undefined) {
+    return (factoryScope.createSparseMatrix as (d?: unknown) => BridgeMatrix)(data);
+  }
+  if (data === undefined || data === null) return matrix('sparse', datatype);
+  return matrix(data, 'sparse', datatype);
+}
 /**
  * Map a conversion over an array or a matrix, element-wise. The function returns `undefined`
  * when `x` is not an array and not a matrix. The caller then converts the scalar itself.
