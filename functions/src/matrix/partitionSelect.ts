@@ -40,10 +40,10 @@ const PARTITION_SELECT_IN_PLACE: unique symbol = Symbol('mathts.partitionSelect.
  */
 export function partitionSelectInPlace(
   partitionSelect: unknown
-): (list: unknown[], k: number, compare: (a: unknown, b: unknown) => number) => unknown {
+): (list: unknown[] | Matrix, k: number, compare: (a: unknown, b: unknown) => number) => unknown {
   const own = (partitionSelect as Record<symbol, unknown>)[PARTITION_SELECT_IN_PLACE];
   return (typeof own === 'function' ? own : partitionSelect) as (
-    list: unknown[],
+    list: unknown[] | Matrix,
     k: number,
     compare: (a: unknown, b: unknown) => number
   ) => unknown;
@@ -197,7 +197,7 @@ export const createPartitionSelect = /* #__PURE__ */ factory(
     // `median` and `quantileSeq` select twice in one list they own, and read the partition the
     // first selection leaves (`partitionSelectInPlace`). Every public call works in a copy.
     return Object.defineProperty(partitionSelect, PARTITION_SELECT_IN_PLACE, {
-      value: (x: unknown[], k: number, compare: CompareFunction): unknown =>
+      value: (x: unknown[] | Matrix, k: number, compare: CompareFunction): unknown =>
         _partitionSelect(x, k, compare, true),
     });
 
@@ -216,8 +216,7 @@ export const createPartitionSelect = /* #__PURE__ */ factory(
         if (size.length > 1) {
           throw new Error('Only one dimensional matrices supported');
         }
-        // `valueOf` is the storage of the matrix: select in a copy, as for an Array.
-        return quickSelect((x as Matrix).valueOf().slice(), k, compare);
+        x = (x as Matrix).valueOf();
       }
 
       // Quickselect reorders the list it works in. It works in a copy, so the argument keeps its

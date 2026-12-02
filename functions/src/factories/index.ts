@@ -889,7 +889,7 @@ import { createAnd } from '../logical/and.js';
 import { createComposition } from '../combinatorics/composition.js';
 
 // matrix
-import { createPartitionSelect } from '../matrix/partitionSelect.js';
+import { createPartitionSelect, partitionSelectInPlace } from '../matrix/partitionSelect.js';
 import { createPinv } from '../matrix/pinv.js';
 import { createQr } from '../algebra/decomposition/qr.js';
 import { createRange } from '../matrix/range.js';
@@ -4261,6 +4261,7 @@ export const factory_compatBridge = {
     config?: NonNullable<Parameters<typeof createFactoryInstance>[1]>
   ): unknown => createFactoryInstance(factories as FactoriesInput, config),
   compatFactoryExports,
+  partitionSelectInPlace,
   string: createSelectedString({ typed: createTyped(factoryScope) }),
   setUnion: compatSetUnion,
   compareText,

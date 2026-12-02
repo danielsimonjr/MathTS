@@ -95,7 +95,6 @@ export {
   number,
   numeric,
   or,
-  partitionSelect,
   polynomialRoot,
   prod,
   qr,
@@ -153,3 +152,5 @@ export {
 } from './named-complex-trig.js';
 
 export { namedCompatNthRoots as nthRoots } from './complex-results.js';
+
+export { compatPartitionSelect as partitionSelect } from './compat-partition-select.js';
