@@ -4,7 +4,7 @@
  */
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import { hasNaN, numberVector, type VectorMatrix } from '../typed/number-matrix.js';
-type Vec = readonly number[] | Float64Array;
+type Vec = readonly number[] | Float64Array | VectorMatrix;
 
 /**
  * 1-D Wasserstein (earth mover's) distance: ∫|F_u(t) − F_v(t)| dt, computed
