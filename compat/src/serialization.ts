@@ -6,11 +6,7 @@ import {
   setJsonTypeKey,
 } from '@danielsimonjr/mathts-core/internal';
 import { isMathjsFraction } from './mathjs-fraction-class.js';
-import {
-  factory_compatBridge,
-  replacer as nativeReplacer,
-  reviver as nativeReviver,
-} from '@danielsimonjr/mathts-functions';
+import { factory_compatBridge, reviver as nativeReviver } from '@danielsimonjr/mathts-functions';
 import { instanceSymbols } from './instance-symbols.js';
 
 // compat output must equal that of mathjs, whose type tag is the key `mathjs`. The native
@@ -37,7 +33,7 @@ export function compatReplacer(this: unknown, key: string, value: unknown): unkn
   if (isBigNumber(original)) {
     return { mathjs: 'BigNumber', value: factory_compatBridge.string(original) };
   }
-  return nativeReplacer(key, value);
+  return factory_compatBridge.replaceJsonPrimitive(value, LEGACY_JSON_TYPE_KEY);
 }
 
 function assertReviverTagShape(value: object): void {

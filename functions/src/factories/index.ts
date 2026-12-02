@@ -31,7 +31,7 @@ import {
   registerCompatFactoryTypes,
   type TypedBuilder,
 } from './scope.js';
-import { replacer } from '../utils/json-replacer.js';
+import { replacer, replaceJsonPrimitive } from '../utils/json-replacer.js';
 import type { ConfigOptions } from '../core/config.js';
 import { DimensionError } from '../error/DimensionError.js';
 import { format as formatNumber } from '../utils/number.js';
@@ -4188,6 +4188,7 @@ const mathjsDispatchXgcd = /* #__PURE__ */ createSelectedXgcd({
 /** Internal host bindings for the mathjs compatibility package. */
 export const factory_compatBridge = {
   fractionPart,
+  replaceJsonPrimitive,
   /** Create a parser whose nodes compile with the expression bindings of one instance. */
   createScopedParse(
     mathWithTransform: Record<string, unknown>,
