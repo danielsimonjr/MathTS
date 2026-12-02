@@ -222,6 +222,23 @@ export {
   glmExpression as glm,
 } from './multivariate-expressions.js';
 export {
+  gmeanExpression as gmean,
+  hmeanExpression as hmean,
+  semExpression as sem,
+  variationExpression as variation,
+  trimmedMeanExpression as trimmedMean,
+  momentExpression as moment,
+  skewnessExpression as skewness,
+  kurtosisExpression as kurtosis,
+  ptpExpression as ptp,
+  describeExpression as describe,
+  histogramExpression as histogram,
+  fTestExpression as fTest,
+  jarqueBeraExpression as jarqueBera,
+  kruskalWallisExpression as kruskalWallis,
+  wilcoxonExpression as wilcoxon,
+} from './descriptive-expressions.js';
+export {
   circulant,
   companion,
   toeplitz,

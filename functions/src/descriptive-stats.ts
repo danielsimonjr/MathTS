@@ -178,7 +178,7 @@ function spearmanValue(x: Vec | VectorMatrix, y: Vec | VectorMatrix): number {
 }
 
 /** Geometric mean: `exp(mean(ln x))` (stable form). All entries must be > 0. */
-export function gmean(x: Vec): number {
+export function gmean(x: Vec | VectorMatrix): number {
   const a = numberVector('gmean', x);
   if (a.length === 0) return NaN; // empty is undefined (graceful NaN, numpy parity)
   if (a.some((v) => v <= 0)) throw new Error('gmean: all entries must be > 0');
@@ -186,7 +186,7 @@ export function gmean(x: Vec): number {
 }
 
 /** Harmonic mean: `n / Σ(1/xᵢ)`. All entries must be > 0. */
-export function hmean(x: Vec): number {
+export function hmean(x: Vec | VectorMatrix): number {
   const a = numberVector('hmean', x);
   if (a.length === 0) return NaN; // empty is undefined (graceful NaN, numpy parity)
   if (a.some((v) => v <= 0)) throw new Error('hmean: all entries must be > 0');
@@ -194,7 +194,7 @@ export function hmean(x: Vec): number {
 }
 
 /** Raw or central k-th moment. `central` (default true) subtracts the mean first. */
-export function moment(x: Vec, k: number, central = true): number {
+export function moment(x: Vec | VectorMatrix, k: number, central = true): number {
   const a = numberVector('moment', x);
   if (!central) {
     if (a.length === 0) return NaN;
@@ -207,7 +207,7 @@ export function moment(x: Vec, k: number, central = true): number {
  * Skewness (third standardized moment). Population estimator by default
  * (SciPy `bias=true`); pass `{ bias: false }` for the sample-corrected G₁.
  */
-export function skewness(x: Vec, opts: { bias?: boolean } = {}): number {
+export function skewness(x: Vec | VectorMatrix, opts: { bias?: boolean } = {}): number {
   const raw = numberVector('skewness', x);
   const n = raw.length;
   // NaN for empty (graceful) — the m2===0 guard skips it
@@ -228,7 +228,10 @@ export function skewness(x: Vec, opts: { bias?: boolean } = {}): number {
  * pass `{ fisher: false }` for Pearson's kurtosis. Population estimator by
  * default; `{ bias: false }` applies the sample correction.
  */
-export function kurtosis(x: Vec, opts: { fisher?: boolean; bias?: boolean } = {}): number {
+export function kurtosis(
+  x: Vec | VectorMatrix,
+  opts: { fisher?: boolean; bias?: boolean } = {}
+): number {
   const raw = numberVector('kurtosis', x);
   const n = raw.length;
   // NaN for empty (graceful) — the m2===0 guard skips it
@@ -255,7 +258,7 @@ export function iqr(x: Vec | VectorMatrix, opts?: NaNPolicyOptions): number {
 }
 
 /** Standard error of the mean: `sampleStd / √n`. */
-export function sem(x: Vec): number {
+export function sem(x: Vec | VectorMatrix): number {
   const a = numberVector('sem', x);
   if (a.length === 0) return NaN;
   return stdSample(a) / Math.sqrt(a.length);
@@ -726,7 +729,7 @@ function kendallTauTestValue(x: Vec | VectorMatrix, y: Vec | VectorMatrix): Kend
 // ===========================================================================
 
 /** Peak-to-peak / statistical range: max − min. (`np.ptp`; `range` is taken.) */
-export function ptp(x: Vec, opts?: NaNPolicyOptions): number {
+export function ptp(x: Vec | VectorMatrix, opts?: NaNPolicyOptions): number {
   const skipNaN = skipOf(opts);
   const a = numberVector('ptp', x);
   if (a.length === 0) return NaN;
@@ -750,13 +753,13 @@ export function ptp(x: Vec, opts?: NaNPolicyOptions): number {
 }
 
 /** Coefficient of variation: population-std / mean (`scipy.stats.variation`, ddof=0). */
-export function variation(x: Vec): number {
+export function variation(x: Vec | VectorMatrix): number {
   const a = numberVector('variation', x);
   return stdPop(a) / mean(a);
 }
 
 /** Trimmed mean — drop `proportion` of the sorted data from each tail. `scipy.stats.trim_mean`. */
-export function trimmedMean(x: Vec, proportion: number): number {
+export function trimmedMean(x: Vec | VectorMatrix, proportion: number): number {
   if (proportion < 0 || proportion >= 0.5) {
     throw new Error('trimmedMean: proportion must be in [0, 0.5)');
   }
@@ -799,7 +802,10 @@ export interface DescribeResult {
  * @throws TypeError if `opts` is not a plain object, holds an unknown option, or holds a
  *   non-boolean or conflicting `skipNaN` / `skipna`.
  */
-export function describe(x: Vec, opts?: { skipNaN?: boolean; skipna?: boolean }): DescribeResult {
+export function describe(
+  x: Vec | VectorMatrix,
+  opts?: { skipNaN?: boolean; skipna?: boolean }
+): DescribeResult {
   let skip = false;
   if (opts !== undefined) {
     if (opts === null || typeof opts !== 'object' || (opts as object).constructor !== Object) {
@@ -894,7 +900,11 @@ export interface HistogramResult {
  *
  * @throws Error if `x` is empty (after the NaN skip), has NaN, or has an infinite value; if `bins` is not a positive integer.
  */
-export function histogram(x: Vec, bins = 10, opts?: NaNPolicyOptions): HistogramResult {
+export function histogram(
+  x: Vec | VectorMatrix,
+  bins = 10,
+  opts?: NaNPolicyOptions
+): HistogramResult {
   const skipNaN = skipOf(opts);
   let a = numberVector('histogram', x);
   if (a.some((v) => v !== v)) {
