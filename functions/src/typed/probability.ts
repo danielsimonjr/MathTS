@@ -48,7 +48,15 @@ import { binomialLoop, roundedLoop } from '../probability/rounded-loop.js';
 import { activeRng, seedProcessRng } from '../probability/util/live-rng.js';
 import { gammaNumber } from '../plain/number/probability.js';
 import { product } from '../utils/product.js';
-import { denseOfSize } from '../factories/matrix-bridge.js';
+import { denseOfSize, sparseOfSize } from '../factories/matrix-bridge.js';
+import {
+  DenseMatrix,
+  SparseMatrix,
+  isNativeMatrix,
+  isSparseMatrix as isNativeSparse,
+} from '@danielsimonjr/mathts-matrix';
+import { isSparseMatrix as isBoxedSparse } from '../utils/is.js';
+import { collectionSize, type VectorMatrix } from './number-matrix.js';
 import { arraySize } from '../utils/array.js';
 import { DimensionError } from '../error/DimensionError.js';
 import { multinomialExact } from '../probability/multinomial-exact.js';
@@ -819,24 +827,29 @@ export function seedProbabilityRng(seed: string | number | null): void {
  * random(100);    // uniform in [0, 100)
  * random(30, 40); // uniform in [30, 40)
  */
-type Draw = (...args: number[]) => unknown;
+type Draw = (...args: (number | bigint)[]) => unknown;
 
 /**
  * A signature that takes a size (an Array or a Matrix of dimension lengths). The signature fills
  * an array of that size with draws of the typed function itself. A Matrix size gives a matrix.
  */
-function sized(fn: string, draw: (self: Draw, ...args: number[]) => unknown) {
-  return mathTyped.referToSelf((self) => (size: unknown[] | Matrix, ...args: number[]) => {
-    const dims = ((Array.isArray(size) ? size : size.toArray()) as number[]).map(dimensionNumber);
-    assertAllocSize(fn, dims);
-    const fill = (d: number): unknown =>
-      d === dims.length
-        ? draw(self as Draw, ...args)
-        : Array.from({ length: dims[d] }, () => fill(d + 1));
-    const out = fill(0);
-    // The size is the requested size: the nested form `[]` of a 0 x 3 result does not show it.
-    return Array.isArray(size) ? out : denseOfSize(out as number[][], dims);
-  });
+function sized(fn: string, draw: (self: Draw, ...args: (number | bigint)[]) => unknown) {
+  return mathTyped.referToSelf(
+    (self) =>
+      (size: unknown[] | Matrix, ...args: (number | bigint)[]) => {
+        const dims = ((Array.isArray(size) ? size : size.toArray()) as number[]).map(
+          dimensionNumber
+        );
+        assertAllocSize(fn, dims);
+        const fill = (d: number): unknown =>
+          d === dims.length
+            ? draw(self as Draw, ...args)
+            : Array.from({ length: dims[d] }, () => fill(d + 1));
+        const out = fill(0);
+        // The size is the requested size: the nested form `[]` of a 0 x 3 result does not show it.
+        return Array.isArray(size) ? out : denseOfSize(out as number[][], dims);
+      }
+  );
 }
 
 export const random = mathTyped('random', {
@@ -854,6 +867,23 @@ export const random = mathTyped('random', {
   'Array | Matrix, number': sized('random', (self, max) => self(max)),
   'Array | Matrix, number, number': sized('random', (self, min, max) => self(min, max)),
 });
+
+/** Draw uniformly from a bigint interval using whole words of the native seeded generator. */
+function drawBigint(min: bigint, max: bigint): bigint {
+  const width = max - min;
+  if (width <= 0n) throw new RangeError('max must be greater than min');
+  if (width === 1n) return min;
+  const bits = (width - 1n).toString(2).length;
+  const firstBits = ((bits - 1) % 32) + 1;
+  let value: bigint;
+  do {
+    value = BigInt(Math.floor(_rng() * 2 ** firstBits));
+    for (let used = firstBits; used < bits; used += 32) {
+      value = (value << 32n) | BigInt(Math.floor(_rng() * 2 ** 32));
+    }
+  } while (value >= width);
+  return min + value;
+}
 
 /**
  * Return a uniform random integer in [min, max).
@@ -884,6 +914,10 @@ export const randomInt = mathTyped('randomInt', {
     if (max <= min) throw new RangeError('max must be greater than min');
     return Math.floor(min + _rng() * (max - min));
   },
+  bigint: (max: bigint) => drawBigint(0n, max),
+  'bigint, bigint': drawBigint,
+  'Array | Matrix, bigint': sized('randomInt', (self, max) => self(max)),
+  'Array | Matrix, bigint, bigint': sized('randomInt', (self, min, max) => self(min, max)),
   'Array | Matrix': sized('randomInt', (self) => self()),
   'Array | Matrix, number': sized('randomInt', (self, max) => self(max)),
   'Array | Matrix, number, number': sized('randomInt', (self, min, max) => self(min, max)),
@@ -909,19 +943,20 @@ export const randomInt = mathTyped('randomInt', {
  */
 export const pickRandom = mathTyped('pickRandom', {
   // mathjs picks from all entries, and flattens a nested array or a matrix first.
-  'Array | Matrix': (arr: unknown[] | Matrix): unknown => _pick(entries(arr), 1, undefined)[0],
-  'Array | Matrix, number': (arr: unknown[] | Matrix, n: number): unknown[] =>
-    _pick(entries(arr), n, undefined),
+  'Array | Matrix': (arr: unknown[] | VectorMatrix): unknown =>
+    _pick(entries(arr), 1, undefined)[0],
+  'Array | Matrix, number': (arr: unknown[] | VectorMatrix, n: number) =>
+    pickWithOptions(arr, { number: n }),
   // The weights are flattened as the values are, so nested weights of the shape of the values
   // give one weight per entry (mathjs does the same).
-  'Array | Matrix, Array': (arr: unknown[] | Matrix, weights: number[]): unknown =>
+  'Array | Matrix, Array': (arr: unknown[] | VectorMatrix, weights: number[]): unknown =>
     _pick(entries(arr), 1, entries(weights) as number[])[0],
-  'Array | Matrix, number, Array': (arr: unknown[] | Matrix, n: number, weights: number[]) =>
-    _pick(entries(arr), n, entries(weights) as number[]),
-  'Array | Matrix, Array, number': (arr: unknown[] | Matrix, weights: number[], n: number) =>
-    _pick(entries(arr), n, entries(weights) as number[]),
+  'Array | Matrix, number, Array': (arr: unknown[] | VectorMatrix, n: number, weights: number[]) =>
+    pickWithOptions(arr, { number: n, weights }),
+  'Array | Matrix, Array, number': (arr: unknown[] | VectorMatrix, weights: number[], n: number) =>
+    pickWithOptions(arr, { number: n, weights }),
   // The options object of mathjs: `{ number, weights, elementWise }`.
-  'Array | Matrix, Object': (arr: unknown[] | Matrix, options: PickRandomOptions): unknown =>
+  'Array | Matrix, Object': (arr: unknown[] | VectorMatrix, options: PickRandomOptions): unknown =>
     pickWithOptions(arr, options),
 }) as {
   <T>(
@@ -932,69 +967,71 @@ export const pickRandom = mathTyped('pickRandom', {
     values: readonly T[],
     options: PickRandomOptions & { number?: undefined; elementWise?: true }
   ): PickRandomLeaf<T>;
-  (values: readonly unknown[] | Matrix, options: PickRandomOptions): unknown;
-  <T>(
-    values: readonly T[],
-    weights?: readonly number[] | readonly (readonly number[])[]
-  ): PickRandomLeaf<T>;
-  <T>(
-    values: readonly T[],
-    count: number,
-    weights?: readonly number[] | readonly (readonly number[])[]
-  ): PickRandomLeaf<T>[];
-  <T>(
-    values: readonly T[],
-    weights: readonly number[] | readonly (readonly number[])[],
-    count: number
-  ): PickRandomLeaf<T>[];
-  (values: Matrix, weights?: readonly number[] | readonly (readonly number[])[]): unknown;
-  (
-    values: Matrix,
-    count: number,
-    weights?: readonly number[] | readonly (readonly number[])[]
-  ): unknown[];
-  (
-    values: Matrix,
-    weights: readonly number[] | readonly (readonly number[])[],
-    count: number
-  ): unknown[];
+  (values: VectorMatrix, options: PickRandomOptions & { number: number }): SampleMatrix;
+  (values: readonly unknown[] | VectorMatrix, options: PickRandomOptions): unknown;
+  <T>(values: readonly T[], weights?: PickWeights): PickRandomLeaf<T>;
+  <T>(values: readonly T[], count: number, weights?: PickWeights): PickRandomLeaf<T>[];
+  <T>(values: readonly T[], weights: PickWeights, count: number): PickRandomLeaf<T>[];
+  (values: VectorMatrix, weights?: PickWeights): unknown;
+  (values: VectorMatrix, count: number, weights?: PickWeights): SampleMatrix;
+  (values: VectorMatrix, weights: PickWeights, count: number): SampleMatrix;
 };
+
+type PickWeights = readonly number[] | readonly (readonly number[])[] | VectorMatrix;
+
+type SampleMatrix =
+  DenseMatrix | SparseMatrix | ReturnType<typeof denseOfSize> | ReturnType<typeof sparseOfSize>;
 
 type PickRandomLeaf<T> = T extends readonly (infer Entry)[] ? PickRandomLeaf<Entry> : T;
 
 /**
  * The options of `pickRandom(values, options)`, as in mathjs.
  *
- * - `number`: how many values to pick (with replacement). When it is given, the result is an
- *   array of that many picks, also for 1; without it the result is one pick.
+ * - `number`: how many values to pick (with replacement). When it is given, the result is a
+ *   collection of that many picks in the input storage, also for 1; without it the result is one pick.
  * - `weights`: a non-negative weight per candidate (an Array or a Matrix).
  * - `elementWise`: `true` (the default) picks from all entries of a nested array or a matrix;
  *   `false` picks whole rows (the entries of the first axis), with one weight per row.
  */
 export interface PickRandomOptions {
   number?: number;
-  weights?: readonly number[] | Matrix;
+  weights?: PickWeights;
   elementWise?: boolean;
 }
 
 /** The entries of the first axis of an array or a matrix. */
-function rows(x: unknown[] | Matrix): unknown[] {
+function rows(x: unknown[] | VectorMatrix): unknown[] {
   return Array.isArray(x) ? x : (x.toArray() as unknown[]);
 }
 
 /** All entries of an array or a matrix, in row order. */
-function entries(x: unknown[] | Matrix): unknown[] {
+function entries(x: unknown[] | VectorMatrix): unknown[] {
   return rows(x).flat(Infinity);
 }
 
 /** `pickRandom` with an options object. Unknown keys are ignored, as in mathjs. */
-function pickWithOptions(values: unknown[] | Matrix, options: PickRandomOptions): unknown {
+function pickWithOptions(values: unknown[] | VectorMatrix, options: PickRandomOptions): unknown {
   const elementWise = options.elementWise ?? true;
   const candidates = elementWise ? entries(values) : rows(values);
-  const w = options.weights as unknown[] | Matrix | undefined;
+  const w = options.weights as unknown[] | VectorMatrix | undefined;
   const weights = w === undefined ? undefined : ((elementWise ? entries(w) : rows(w)) as number[]);
   if (options.number === undefined) return _pick(candidates, 1, weights)[0];
-  return _pick(candidates, options.number, weights);
+  const picks = _pick(candidates, options.number, weights);
+  if (Array.isArray(values)) return picks;
+  const tail = elementWise ? [] : collectionSize(values).slice(1);
+  if (!isNativeMatrix(values) && !isBoxedSparse(values))
+    return denseOfSize(picks, [picks.length, ...tail]);
+
+  // Native and sparse containers have two axes. Individual picks make a column,
+  // while row picks retain the number of columns even when zero rows are drawn.
+  const cols = tail[0] ?? 1;
+  const data = tail.length ? (picks as unknown[][]) : picks.map((v) => [v]);
+  if (!isNativeMatrix(values)) return sparseOfSize(data, [picks.length, cols]);
+  const dense =
+    picks.length && cols
+      ? DenseMatrix.fromArray(data as number[][])
+      : DenseMatrix.zeros(picks.length, cols);
+  return isNativeSparse(values) ? SparseMatrix.fromDense(dense) : dense;
 }
 
 /**

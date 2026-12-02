@@ -179,6 +179,7 @@ const MATRIX_ARGUMENT_FUNCTIONS: ReadonlySet<string> = new Set([
   'isSparseMatrix',
   'matrix',
   'matrixPinv',
+  'shapiroWilkTest',
   'sparse',
   'string',
 ]);
