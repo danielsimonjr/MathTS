@@ -5,7 +5,9 @@ import { createRequire } from 'node:module';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-const [candidate, auditFile, compiler] = process.argv.slice(2);
+const [candidate, auditFile, compiler, ...flags] = process.argv.slice(2);
+const manifestFlag = flags.find((flag) => flag.startsWith('--manifest='));
+const mathjsOnly = flags.includes('--mathjs');
 const root = path.resolve(candidate);
 const require = createRequire(import.meta.url);
 const ts = require(compiler);
@@ -26,6 +28,18 @@ for (const line of readFileSync(auditFile, 'utf8').trim().split('\n').slice(1)) 
   if (!runs.has(name)) runs.set(name, []);
   runs.get(name).push({ index: Number(index ?? 0), direct, expression });
 }
+const manifest = new Map();
+if (manifestFlag) {
+  for (const line of readFileSync(manifestFlag.slice('--manifest='.length), 'utf8').split('\n')) {
+    if (!line.trim()) continue;
+    const entry = JSON.parse(line);
+    if (!manifest.has(entry.name)) manifest.set(entry.name, []);
+    manifest.get(entry.name).push(entry);
+  }
+}
+const mathjs = mathjsOnly
+  ? createRequire(path.join(root, 'functions/package.json'))('mathjs')
+  : null;
 const typedArray = /^(?:(?:Uint|Int|Float)\d+(?:Clamped)?|Big(?:Int|Uint)64)Array$/;
 const matrixClass = /^(?:Matrix|DenseMatrix|SparseMatrix|MatrixData)$/;
 const numericArray = (x) =>
@@ -95,6 +109,7 @@ const rows = [];
 for (const exp of checker.getExportsOfModule(checker.getSymbolAtLocation(entry))) {
   const name = exp.getName();
   if (typeof math[name] !== 'function') continue;
+  if (mathjs && typeof mathjs[name] !== 'function') continue;
   const sym = exp.flags & ts.SymbolFlags.Alias ? checker.getAliasedSymbol(exp) : exp;
   const decl = sym.valueDeclaration ?? sym.declarations?.[0];
   if (!decl) continue;
@@ -178,7 +193,11 @@ for (const exp of checker.getExportsOfModule(checker.getSymbolAtLocation(entry))
     const role = storageKernel
       ? 'offset-addressed kernel buffer'
       : domainRoles.get(name + ':' + (i + 1));
-    if (results.length)
+    const collected = (manifest.get(name) ?? []).filter((entry) =>
+      entry.positions.some((position) => (op.rest ? position >= i + 1 : position === i + 1))
+    );
+    if (collected.length) status = 'collection contract observed';
+    else if (results.length)
       status = results.every((r) => r.expression !== undefined) ? 'exercised' : 'incomplete run';
     else if (role) status = 'domain operand';
     else if (
@@ -191,6 +210,12 @@ for (const exp of checker.getExportsOfModule(checker.getSymbolAtLocation(entry))
     const evidence = results
       .map((r) => r.index + ':' + r.direct + '/' + (r.expression ?? 'unobserved'))
       .join('; ');
+    const collectionEvidence = collected
+      .map(
+        (r) =>
+          `collection case ${r.case} operands ${r.positions.join('+')}: ${r.representations.join(', ')}; expression ${r.expressionEligible ? 'eligible' : 'skipped'}; ${r.differences.length ? r.differences.join(', ') : 'no observed differences'}`
+      )
+      .join('; ');
 
     rows.push([
       name,
@@ -200,7 +225,7 @@ for (const exp of checker.getExportsOfModule(checker.getSymbolAtLocation(entry))
       role ?? '',
       kinds.join(', '),
       [...op.labels].sort().join('; '),
-      evidence,
+      [evidence, collectionEvidence].filter(Boolean).join('; '),
       source,
     ]);
   }
