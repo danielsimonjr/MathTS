@@ -25,6 +25,7 @@ import { fileURLToPath } from 'node:url';
 const here = dirname(fileURLToPath(import.meta.url));
 
 const MANIFESTS = {
+  extended1855: 'mathjs-extended-oracle-1855-files.json',
   matrix: 'mathjs-matrix-oracle-files.json',
   unit1784: 'mathjs-unit-oracle-1784-files.json',
   arithmetic1787: 'mathjs-arithmetic-oracle-1787-files.json',
