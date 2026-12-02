@@ -29,9 +29,9 @@ export async function registerUnaryFastPathSuite(
       it(`${key} still reaches the typed function for a non-number argument`, () => {
         const mt = create(all);
         const f = (mt as unknown as Record<string, (x: unknown) => unknown>)[key];
-        // #1789: one Complex argument of tan/asin/acos/atan runs the complex.js
+        // #1789, #1868: one Complex argument of these functions runs the complex.js
         // formula in compat and does not call typed; a boolean still does.
-        const complexInCompat = ['tan', 'asin', 'acos', 'atan'].includes(key);
+        const complexInCompat = ['sin', 'cos', 'tan', 'asin', 'acos', 'atan'].includes(key);
         const arg = complexInCompat ? true : mt.complex(0.5, 0.25);
         f(arg);
         expect(counts.typed[key]).toBeGreaterThan(0);
