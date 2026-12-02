@@ -183,6 +183,10 @@ Object.assign(fixtures, {
     ],
   ],
 });
+// A matrix with a scalar operand (#2005). The calls are last, so the earlier case numbers stay.
+for (const name of ['add', 'subtract', 'multiply', 'divide', 'mod'])
+  (fixtures[name] ??= []).push([a, 2]);
+for (const name of ['add', 'multiply']) fixtures[name]!.push([2, a]);
 export default fixtures;
 
 export const PER_OPERAND = Object.keys(fixtures);
