@@ -28,7 +28,10 @@ type Vec = readonly number[] | Float64Array;
  */
 const maxOf = (a: number[]): number => {
   let m = -Infinity;
-  for (let i = 0; i < a.length; i++) if (a[i] > m) m = a[i];
+  for (let i = 0; i < a.length; i++) {
+    if (Number.isNaN(a[i])) return NaN;
+    if (a[i] > m) m = a[i];
+  }
   return m;
 };
 
