@@ -90,6 +90,13 @@ function buildCorr(
       return _corr(A, B);
     },
     ...(!selectedCorrelation && {
+      'Array, Matrix': function (A: unknown[], B: MatrixType): unknown {
+        return _corr(A, B.toArray());
+      },
+      'Matrix, Array': function (A: MatrixType, B: unknown[]): unknown {
+        const res = _corr(A.toArray(), B);
+        return Array.isArray(res) ? matrix(res) : res;
+      },
       'Float64Array, Float64Array': function (A: Float64Array, B: Float64Array): unknown {
         const [a, b] = typedArrayPairToNumbers(A, B);
         return correlation(a, b);
