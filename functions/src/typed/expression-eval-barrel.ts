@@ -221,6 +221,7 @@ export {
   correlationMatrixExpression as corrcoef,
 } from './covariance-expressions.js';
 
+export { dlyap, care, dare } from '../numeric/control-equations.js';
 export { orth } from '../linalg-svd-extra.js';
 export { svd } from '@danielsimonjr/mathts-matrix';
 export { svds } from '../numeric/svds.js';
