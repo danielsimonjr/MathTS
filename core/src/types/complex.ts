@@ -897,12 +897,6 @@ export class Complex implements IComplex {
    * the sign of the zero picks the side).
    */
   asinh(): Complex {
-    if (this.re === 0 && this.im === 0) {
-      // C99 gives asinh(±0 ± 0i) = ±0 ± 0i. The real part stays +0 here, as in mathjs and the
-      // earlier native code: the compat package reproduces mathjs through this method, and its
-      // G08 F7 test pins `complex(-0, -0).asinh().re` = +0.
-      return new Complex(0, this.im);
-    }
     complexAsinhParts(this.re, this.im, scratch);
     return fromScratch();
   }

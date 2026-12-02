@@ -16,6 +16,9 @@ import {
 } from './mathjs-complex.js';
 import { compatComplexPow } from './mathjs-compat-pow.js';
 
+import { complexJsDirectTrig } from './complex-trig-signatures.js';
+import { complexJsAsinh } from './complex-js-inverse-hyperbolic.js';
+
 type ComplexFormatOptions =
   number | { precision?: number | { toNumber(): number } } | null | undefined;
 
@@ -94,6 +97,26 @@ export class CompatComplexBase extends CoreComplex {
 
   static override fromJSON(json: { re: number; im: number }): CompatComplexBase {
     return new CompatComplexBase(json.re, json.im);
+  }
+
+  override asinh(): CoreComplex {
+    return compatResult(complexJsAsinh(this));
+  }
+
+  override sin(): CoreComplex {
+    return compatResult(complexJsDirectTrig.sin(this));
+  }
+
+  override cos(): CoreComplex {
+    return compatResult(complexJsDirectTrig.cos(this));
+  }
+
+  override sinh(): CoreComplex {
+    return compatResult(complexJsDirectTrig.sinh(this));
+  }
+
+  override cosh(): CoreComplex {
+    return compatResult(complexJsDirectTrig.cosh(this));
   }
 
   // complex.js arithmetic of two Complex values (#1589, #1787): a non-finite operand is
