@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { DenseMatrix } from '@danielsimonjr/mathts-matrix';
 import * as native from '../src/index.js';
 
 const evaluate = native.evaluate as (expression: string) => unknown;
@@ -96,16 +97,52 @@ describe('native integer, text, rounding and statistics operands (#1873)', () =>
     directAndExpression(
       'std',
       [values, 1, 'uncorrected'],
-      'std([[1, 2], [3, 4]], 1, "uncorrected")',
+      'std([[1, 2], [3, 4]], 2, "uncorrected")',
       [0.5, 0.5],
-      [1, 1]
+      [0.5, 0.5]
     );
     directAndExpression(
       'variance',
       [values, 1, 'uncorrected'],
-      'variance([[1, 2], [3, 4]], 1, "uncorrected")',
+      'variance([[1, 2], [3, 4]], 2, "uncorrected")',
       [0.25, 0.25],
-      [1, 1]
+      [0.25, 0.25]
     );
+  });
+
+  it('preserves boxed and matrix-package storage for numeric collection positions', () => {
+    const boxedValues = native.matrix([2, 3, 4]);
+    const boxedPrimes = native.isPrime(boxedValues) as {
+      constructor: { name: string };
+      size(): number[];
+      toArray(): unknown;
+    };
+    expect(boxedPrimes.constructor.name).toBe('BridgeDenseMatrix');
+    expect(boxedPrimes.size()).toEqual([3]);
+    expect(boxedPrimes.toArray()).toEqual([true, true, false]);
+
+    const nativeValues = DenseMatrix.fromArray([2, 3, 4]);
+    const nativePrimes = native.isPrime(nativeValues) as {
+      constructor: { name: string };
+      size(): number[];
+      toArray(): unknown;
+    };
+    expect(nativePrimes.constructor.name).toBe('BridgeDenseMatrix');
+    expect(nativePrimes.size()).toEqual([1, 3]);
+    expect(nativePrimes.toArray()).toEqual([[true, true, false]]);
+
+    const boxedCartesian = native.setCartesian(native.matrix([1, 2]), native.matrix([3, 4])) as {
+      constructor: { name: string };
+      size(): number[];
+      toArray(): unknown;
+    };
+    expect(boxedCartesian.constructor.name).toBe('BridgeDenseMatrix');
+    expect(boxedCartesian.size()).toEqual([4, 2]);
+    expect(boxedCartesian.toArray()).toEqual([
+      [1, 3],
+      [1, 4],
+      [2, 3],
+      [2, 4],
+    ]);
   });
 });
