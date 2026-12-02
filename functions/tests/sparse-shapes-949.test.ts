@@ -109,7 +109,6 @@ const ALLOWED_ERRORS: RegExp[] = [
   /Root must be non-zero/, // nthRoot of the diagonal matrix
   /Dimension mismatch\. Matrix columns must match vector length/, // solver, 2x2 right-hand side
   /Partial pivoting threshold must be a number from 0 to 1/, // lusolve, slu: threshold 2
-  /^SparseMatrix is not supported by function flatten.*toDense\(\)/s, // flatten refuses 2-D sparse
 ];
 
 describe('issue #949: one SparseMatrix contract for the factory functions', () => {
@@ -384,9 +383,10 @@ describe('issue #949: public comparison functions take a collection of every cla
   }
 });
 
-describe('issue #949: an unsupported signature names the shape and toDense()', () => {
+describe('issue #949: sparse signatures and unsupported arguments', () => {
   it('flatten', () => {
-    expect(() => fn('flatten')(toSparse(A))).toThrow(/SparseMatrix.*toDense\(\)/s);
+    const result = fn('flatten')(toSparse(A)) as { toArray(): unknown };
+    expect(result.toArray()).toEqual([1, 0, 3, 0, 2, 0]);
   });
 
   it('a function without the argument type rethrows with the hint', () => {

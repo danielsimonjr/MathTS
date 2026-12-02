@@ -6,15 +6,16 @@ import type { TypedFunction } from '../core/function/typed.js';
 
 interface FlattenDependencies {
   typed: TypedFunction;
+  matrix: (data: unknown[], format: string, datatype?: string) => unknown;
 }
 
 const name = 'flatten';
-const dependencies = ['typed'];
+const dependencies = ['typed', 'matrix'];
 
 export const createFlatten = /* #__PURE__ */ factory(
   name,
   dependencies,
-  ({ typed }: FlattenDependencies) => {
+  ({ typed, matrix }: FlattenDependencies) => {
     /**
      * Flatten a multidimensional matrix into a single dimensional matrix.
      * A new matrix is returned, the original matrix is left untouched.
@@ -31,7 +32,9 @@ export const createFlatten = /* #__PURE__ */ factory(
      *
      *    concat, resize, size, squeeze
      *
-     * @param {DenseMatrix | Array} x   Matrix to be flattened
+     * Sparse matrices are returned as dense matrices because sparse storage is two-dimensional.
+     *
+     * @param {DenseMatrix | SparseMatrix | Array} x   Matrix to be flattened
      * @return {DenseMatrix | Array} Returns the flattened matrix
      */
     return typed(name, {
@@ -49,12 +52,12 @@ export const createFlatten = /* #__PURE__ */ factory(
         return x.create(flattenArray(x.valueOf(), true), x.datatype());
       },
 
-      SparseMatrix: function (_x: unknown): never {
-        throw new TypeError(
-          'SparseMatrix is not supported by function flatten ' +
-            'because it does not support 1D vectors. ' +
-            'Convert it with toDense() or toArray() first. Example: flatten(x.toDense())'
-        );
+      SparseMatrix: function (x: {
+        toArray(): unknown[];
+        datatype?: () => string | undefined;
+      }): unknown {
+        // Sparse storage is two-dimensional, so a rank-one result must be dense.
+        return matrix(flattenArray(x.toArray(), true), 'dense', x.datatype?.());
       },
     });
   }
