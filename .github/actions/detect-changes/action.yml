@@ -1,0 +1,74 @@
+name: Detect changes
+description: >-
+  Classify the changed paths of a pull request and choose the test tier. The calling job
+  must check out the repository with the full history (`fetch-depth: 0`) before this step.
+
+inputs:
+  release-branch:
+    description: The head branch of the release pull request. That pull request runs the full suite.
+    default: changeset-release/main
+  full-suite-paths:
+    description: >-
+      Extended regular expression. A pull request that changes a matching path runs the full
+      suite, because the changed-files selection of vitest cannot see what such a path affects.
+    default: '^(bun[.]lock|turbo[.]json|[.]github/|tools/|assembly/|(.*/)?(package[.]json|bunfig[.]toml|tsconfig[^/]*[.]json|vitest[.]config[^/]*[.]ts|tsdown[^/]*[.]config[.]ts)$)'
+
+outputs:
+  docs_only:
+    description: The string 'true' when every changed path is documentation; otherwise 'false'.
+    value: ${{ steps.classify.outputs.docs_only }}
+  full_suite:
+    description: >-
+      The string 'true' when the run must execute every test file: an event that is not a
+      pull request, the release pull request, or a pull request that changes a path of
+      `full-suite-paths`. Otherwise 'false': the run executes the tests that the changes affect.
+    value: ${{ steps.tier.outputs.full_suite }}
+
+runs:
+  using: composite
+  steps:
+    # Every failure to read the change list gives docs_only=false, so the full gates run.
+    - name: Classify changed paths
+      id: classify
+      shell: bash
+      env:
+        EVENT_NAME: ${{ github.event_name }}
+        BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+      run: |
+        if [ "$EVENT_NAME" != "pull_request" ]; then
+          echo "docs_only=false" >> "$GITHUB_OUTPUT"
+          exit 0
+        fi
+        if ! changed_output=$(git diff --name-only "$BASE_SHA...$HEAD_SHA"); then
+          echo "docs_only=false" >> "$GITHUB_OUTPUT"
+          exit 0
+        fi
+        if [ -z "$changed_output" ]; then
+          echo "docs_only=false" >> "$GITHUB_OUTPUT"
+          exit 0
+        fi
+        printf '%s\n' "$changed_output" | GITHUB_EVENT_NAME=pull_request node tools/ci/classify-pr-changes.mjs >> "$GITHUB_OUTPUT"
+
+    # Every failure to read the change list gives full_suite=true.
+    - name: Choose the test tier
+      id: tier
+      shell: bash
+      env:
+        EVENT_NAME: ${{ github.event_name }}
+        HEAD_REF: ${{ github.head_ref }}
+        BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        RELEASE_BRANCH: ${{ inputs.release-branch }}
+        FULL_SUITE_PATHS: ${{ inputs.full-suite-paths }}
+      run: |
+        full=true
+        if [ "$EVENT_NAME" = "pull_request" ] && [ "$HEAD_REF" != "$RELEASE_BRANCH" ]; then
+          if changed_output=$(git diff --name-only "$BASE_SHA...$HEAD_SHA") && [ -n "$changed_output" ]; then
+            if ! printf '%s\n' "$changed_output" | grep -E -q -- "$FULL_SUITE_PATHS"; then
+              full=false
+            fi
+          fi
+        fi
+        echo "full_suite=$full" >> "$GITHUB_OUTPUT"
+        echo "Test tier: full_suite=$full"
