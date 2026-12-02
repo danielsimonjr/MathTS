@@ -130,11 +130,14 @@ export * from './interpolation.js';
 
 // Numerical methods (root finding, optimization, ODE, curve fitting, etc.)
 export * from './numeric.js';
+export { fsolve, root } from '../numeric/fsolve.js';
 export { thomasSolve, toeplitzSolve, solveBanded } from '../numeric/structured-solvers.js';
 export { gradientAtExpression as gradientAt } from '../grad-forward.js';
 export { hessian, numericJacobian } from './numeric-derivatives.js';
 export { bfgs } from '../numeric/bfgs.js';
 export { gradientDescent, levenbergMarquardt, nelderMead } from '../optimization-extra.js';
+export { differentialEvolution, simulatedAnnealing } from '../numeric/global-optimizers.js';
+export { minimizeConstrained } from '../numeric/constrained.js';
 export { eigsh } from '../numeric/eigsh.js';
 export { nnls, lsqBounded } from '../numeric/nnls.js';
 export { cg, minres, gmres, bicgstab } from '../numeric/krylov.js';
@@ -200,8 +203,23 @@ export {
 // Unit dimensional-analysis functions (to, toBest)
 export * from './unit.js';
 export { typedUnit } from './unit.js';
+export {
+  covarianceExpression as cov,
+  correlationMatrixExpression as corrcoef,
+} from './covariance-expressions.js';
 
 export { dlyap, care, dare } from '../numeric/control-equations.js';
+export { orth } from '../linalg-svd-extra.js';
+export { svd } from '@danielsimonjr/mathts-matrix';
+export { svds } from '../numeric/svds.js';
+export { incompleteLU, incompleteCholesky } from '../numeric/krylov.js';
+export { cosm, sinm } from '../numeric/matrix-functions.js';
+export {
+  normalSampleExpression as mvnSample,
+  dirichletSampleExpression as dirichletSample,
+  wishartSampleExpression as wishartSample,
+  glmExpression as glm,
+} from './multivariate-expressions.js';
 export {
   circulant,
   companion,
