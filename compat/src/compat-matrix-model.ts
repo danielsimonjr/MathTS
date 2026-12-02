@@ -28,6 +28,7 @@ import {
   forwardSubsetArgs,
   applySubsetGetMatrixShape,
 } from './mathjs-parity-1785-surfaces.js';
+import { compatJsonTag } from './json-type-key.js';
 import { wrapCompatSparseMatrixClass } from './compat-sparse-matrix.js';
 
 type SparseBignumberFn = (value: unknown) => unknown;
@@ -959,11 +960,8 @@ export function wrapCompatImmutableDenseMatrixClass(
   }) as MatrixCtor;
 }
 
-/** Index object accepted by compat matrix subset/resize helpers (#1785). */
-export type CompatMatrixIndexLike = {
-  _dimensions: unknown[];
-  clone(): CompatMatrixIndexLike;
-};
+type IndexConstructor =
+  typeof import('@danielsimonjr/mathts-functions').factory_compatBridge.constructors.Index;
 
 function isBareImmutableIndexDimension(d: unknown): boolean {
   if (typeof d !== 'object' || d === null) return false;
@@ -979,7 +977,7 @@ function isBareImmutableIndexDimension(d: unknown): boolean {
   return Array.isArray(m._size) && m._size.length === 1;
 }
 
-function rewrapIndexDimensions(index: CompatMatrixIndexLike, ImmutableCtor: MatrixCtor): void {
+function rewrapIndexDimensions(index: { _dimensions: unknown[] }, ImmutableCtor: MatrixCtor): void {
   index._dimensions = index._dimensions.map((dim) => {
     if (!isBareImmutableIndexDimension(dim)) return dim;
     const src = dim as { toArray(): unknown[]; _datatype?: string };
@@ -990,73 +988,37 @@ function rewrapIndexDimensions(index: CompatMatrixIndexLike, ImmutableCtor: Matr
 /**
  * Index stores {@link ImmutableDenseMatrix} dimensions from the factory closure;
  * re-wrap them with the compat instance constructors (#1785).
- *
- * `clone` is an own property of each instance. The native `Index.prototype` is
- * left unchanged.
  */
 export function wrapCompatIndexClass(
-  NativeIndex: CompatClass & (new (...args: unknown[]) => CompatMatrixIndexLike),
+  NativeIndex: IndexConstructor,
   ImmutableDenseMatrix: MatrixCtor
-): typeof NativeIndex {
-  const attachClone = (inst: CompatMatrixIndexLike): void => {
-    const nativeClone = inst.clone;
-    if ((nativeClone as { compatWrapped?: boolean }).compatWrapped === true) return;
-    const wrapped = function cloneIndexWrapped(this: CompatMatrixIndexLike): CompatMatrixIndexLike {
-      const copy = nativeClone.call(this);
+): IndexConstructor {
+  class Index extends NativeIndex {
+    constructor(...args: unknown[]) {
+      super(...args);
+      rewrapIndexDimensions(this, ImmutableDenseMatrix);
+    }
+
+    override clone() {
+      const copy = super.clone();
+      Object.setPrototypeOf(copy, Index.prototype);
       rewrapIndexDimensions(copy, ImmutableDenseMatrix);
-      attachClone(copy);
       return copy;
-    };
-    (wrapped as { compatWrapped?: boolean }).compatWrapped = true;
-    Object.defineProperty(inst, 'clone', {
-      value: wrapped,
-      writable: true,
-      configurable: true,
-    });
-  };
+    }
 
-  const Guarded = newOperatorGuard(NativeIndex) as typeof NativeIndex;
-  const Wrapped = new Proxy(Guarded, {
-    construct(_target, argArray: unknown[], newTarget) {
-      const inst = Reflect.construct(NativeIndex, argArray, newTarget) as CompatMatrixIndexLike;
-      rewrapIndexDimensions(inst, ImmutableDenseMatrix);
-      attachClone(inst);
-      return inst;
-    },
-    apply() {
-      throw new SyntaxError(NEW_OPERATOR_MESSAGE);
-    },
-  }) as typeof NativeIndex;
+    override toJSON() {
+      return compatJsonTag(super.toJSON());
+    }
 
-  const nativeCreate = (
-    NativeIndex as unknown as { create?: (dims: unknown[]) => CompatMatrixIndexLike }
-  ).create;
-  if (typeof nativeCreate === 'function') {
-    (Wrapped as unknown as { create: (dims: unknown[]) => CompatMatrixIndexLike }).create = (
-      dims: unknown[]
-    ) => {
-      const inst = nativeCreate(dims);
-      rewrapIndexDimensions(inst, ImmutableDenseMatrix);
-      attachClone(inst);
-      return inst;
-    };
+    static override create(dimensions: unknown[]) {
+      return new Index(...dimensions);
+    }
+
+    static override fromJSON(json: Parameters<typeof NativeIndex.fromJSON>[0]) {
+      return Index.create(json.dimensions);
+    }
   }
-
-  const nativeFromJSON = (
-    NativeIndex as unknown as { fromJSON?: (json: unknown) => CompatMatrixIndexLike }
-  ).fromJSON;
-  if (typeof nativeFromJSON === 'function') {
-    (Wrapped as unknown as { fromJSON: (json: unknown) => CompatMatrixIndexLike }).fromJSON = (
-      json: unknown
-    ) => {
-      const inst = nativeFromJSON(json);
-      rewrapIndexDimensions(inst, ImmutableDenseMatrix);
-      attachClone(inst);
-      return inst;
-    };
-  }
-
-  return Wrapped;
+  return newOperatorGuard(Index);
 }
 
 /** Builds wrapped matrix constructors for `create(all)` export wiring (#1785). */

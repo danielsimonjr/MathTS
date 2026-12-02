@@ -70,7 +70,6 @@ export {
   Help,
   hypot,
   ifft,
-  index,
   isBounded,
   isFinite,
   isInteger,

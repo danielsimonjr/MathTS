@@ -169,3 +169,5 @@ export {
   mathjsVersionExport as version,
   compatVersion,
 };
+
+export { compatIndex as index } from './instance-symbols.js';

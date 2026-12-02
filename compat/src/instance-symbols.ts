@@ -1,5 +1,6 @@
+import { compatJsonTag } from './json-type-key.js';
 import { BigNumber } from './bignumber.js';
-import { Range, isNumber, isUnit } from '@danielsimonjr/mathts-core';
+import { Range, isNumber, isUnit, mathTyped } from '@danielsimonjr/mathts-core';
 import { mathjsFractionClass, type MathjsFractionConstructor } from './mathjs-fraction-class.js';
 import {
   DimensionError,
@@ -8,16 +9,11 @@ import {
 } from '@danielsimonjr/mathts-core/internal';
 import { factory_compatBridge, Help, num, den } from '@danielsimonjr/mathts-functions';
 import { isDenseMatrix, isSparseMatrix, isMatrix } from '@danielsimonjr/mathts-matrix';
-import {
-  callableWithoutNew,
-  newOperatorGuard,
-  type CompatClass,
-} from './constructors-without-new.js';
+import { callableWithoutNew, newOperatorGuard } from './constructors-without-new.js';
 import {
   buildCompatMatrixWrappers,
   wrapCompatIndexClass,
   type MatrixCtorForCompat,
-  type CompatMatrixIndexLike,
 } from './compat-matrix-model.js';
 import { mathjsComplexProxy, type MathjsComplexConstructor } from './mathjs-complex-class.js';
 import { CompatComplexBase } from './mathjs-complex-prototype.js';
@@ -50,8 +46,7 @@ export const compatMatrixConstructors = buildCompatMatrixWrappers(
 );
 
 const CompatIndex = wrapCompatIndexClass(
-  constructors.Index as unknown as CompatClass &
-    (new (...args: unknown[]) => CompatMatrixIndexLike),
+  constructors.Index,
   compatMatrixConstructors.ImmutableDenseMatrix
 ) as typeof constructors.Index;
 
@@ -69,13 +64,39 @@ const CompatComplex = mathjsComplexProxy(CompatComplexBase, { isNumber, isUnit }
  * `new X(...)` constructs normally (#1774). Index, Range, Spa and the error
  * classes follow mathjs 15.3.0's `if (!(this instanceof X)) throw` convention.
  */
-const CompatRange = newOperatorGuard(Range);
+class MathjsRange extends Range {
+  override toJSON() {
+    return compatJsonTag(super.toJSON());
+  }
+
+  override clone() {
+    return MathjsRange.fromJSON(this.toJSON());
+  }
+
+  static override parse(text: string) {
+    const range = super.parse(text);
+    return range === null ? null : new MathjsRange(range.start, range.end, range.step);
+  }
+
+  static override fromJSON(json: Parameters<typeof Range.fromJSON>[0]) {
+    return new MathjsRange(json.start, json.end, json.step);
+  }
+}
+Object.defineProperty(MathjsRange, 'name', { value: Range.name });
+const CompatRange = newOperatorGuard(MathjsRange);
 const CompatSpa = newOperatorGuard(constructors.Spa);
 const CompatArgumentsError = newOperatorGuard(constructors.ArgumentsError);
 const CompatDimensionError = newOperatorGuard(DimensionError);
 const CompatIndexError = newOperatorGuard(IndexError);
 
+export const compatIndex: typeof import('@danielsimonjr/mathts-functions').index =
+  factory_compatBridge.compatFactoryExports().createIndex({
+    typed: mathTyped,
+    Index: CompatIndex,
+  }) as typeof import('@danielsimonjr/mathts-functions').index;
+
 type NativeCompatSymbols = {
+  index: typeof compatIndex;
   Help: typeof Help;
   BigNumber: BigNumberConstructor;
   Complex: MathjsComplexConstructor;
@@ -155,6 +176,7 @@ export const instanceSymbols: typeof factory_compatBridge.constructors &
   FibonacciHeap: compatMatrixConstructors.FibonacciHeap as typeof constructors.FibonacciHeap,
   Help,
   Index: CompatIndex,
+  index: compatIndex,
   Spa: CompatSpa,
   ArgumentsError: CompatArgumentsError,
   // Use the same constructors whose values are returned by the compatibility functions.
