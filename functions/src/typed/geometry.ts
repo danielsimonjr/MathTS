@@ -9,7 +9,13 @@
  * @packageDocumentation
  */
 
-import { unaryVectorTransform, binaryVectorTransform } from './vector-transform.js';
+import {
+  unaryVectorTransform,
+  binaryVectorTransform,
+  matrixVector,
+  vectorResult,
+  type OutputMatrix,
+} from './vector-transform.js';
 import { vectorCoordinates, type ScientificVector } from './number-matrix.js';
 import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 import {
@@ -255,10 +261,15 @@ export function convexHull2D(pointsInput: NativeMatrixInput<number[][]>): number
  * @param polygonInput - Array of polygon vertices [x, y]
  * @returns true if point is inside the polygon
  */
-export function pointInPolygon(
-  point: number[],
+export const pointInPolygon = /* @__PURE__ */ mathTyped('pointInPolygon', {
+  'any, any': pointInPolygonValue,
+}) as typeof pointInPolygonValue;
+
+function pointInPolygonValue(
+  pointInput: ScientificVector,
   polygonInput: NativeMatrixInput<number[][]>
 ): boolean {
+  const point = vectorCoordinates('pointInPolygon', pointInput);
   const polygon: number[][] = nativeMatrixRows(polygonInput);
   const x: f64 = point[0];
   const y: f64 = point[1];
@@ -498,6 +509,33 @@ function distancePointToLine2DValue(
 // Intersection Functions
 // =============================================================================
 
+type Coordinates4<T> = [T, T, T, T];
+
+/** Run a planar intersection on coordinates and preserve a matrix result's storage and orientation. */
+function intersectionTransform(
+  name: string,
+  intersect: (...coordinates: Coordinates4<number[]>) => number[] | null
+) {
+  function apply(...inputs: Coordinates4<number[]>): number[] | null;
+  function apply(...inputs: Coordinates4<ScientificVector>): number[] | OutputMatrix | null;
+  function apply(
+    a: ScientificVector,
+    b: ScientificVector,
+    c: ScientificVector,
+    d: ScientificVector
+  ) {
+    const crossing = intersect(
+      vectorCoordinates(name, a),
+      vectorCoordinates(name, b),
+      vectorCoordinates(name, c),
+      vectorCoordinates(name, d)
+    );
+    const reference = [a, b, c, d].find(matrixVector);
+    return crossing && reference ? vectorResult(reference, crossing) : crossing;
+  }
+  return mathTyped(name, { 'any, any, any, any': apply }) as typeof apply;
+}
+
 /**
  * Find the intersection point of two infinite 2D lines.
  * Each line is defined by a point and a direction vector.
@@ -508,19 +546,17 @@ function distancePointToLine2DValue(
  * @param d2 - Direction of line 2
  * @returns Intersection point [x, y] or null if parallel
  */
-export function intersectLines2D(
-  p1: number[],
-  d1: number[],
-  p2: number[],
-  d2: number[]
-): number[] | null {
-  const denom: f64 = d1[0] * d2[1] - d1[1] * d2[0];
-  if (Math.abs(denom) < 1e-12) return null; // parallel or coincident
+export const intersectLines2D = /* @__PURE__ */ intersectionTransform(
+  'intersectLines2D',
+  function (p1: number[], d1: number[], p2: number[], d2: number[]): number[] | null {
+    const denom: f64 = d1[0] * d2[1] - d1[1] * d2[0];
+    if (Math.abs(denom) < 1e-12) return null; // parallel or coincident
 
-  const t: f64 = ((p2[0] - p1[0]) * d2[1] - (p2[1] - p1[1]) * d2[0]) / denom;
+    const t: f64 = ((p2[0] - p1[0]) * d2[1] - (p2[1] - p1[1]) * d2[0]) / denom;
 
-  return [p1[0] + t * d1[0], p1[1] + t * d1[1]];
-}
+    return [p1[0] + t * d1[0], p1[1] + t * d1[1]];
+  }
+);
 
 /**
  * Find the intersection point of two 2D line segments.
@@ -531,29 +567,27 @@ export function intersectLines2D(
  * @param b2 - End of segment B
  * @returns Intersection point [x, y] or null if segments do not intersect
  */
-export function intersectSegments2D(
-  a1: number[],
-  a2: number[],
-  b1: number[],
-  b2: number[]
-): number[] | null {
-  const dAx: f64 = a2[0] - a1[0];
-  const dAy: f64 = a2[1] - a1[1];
-  const dBx: f64 = b2[0] - b1[0];
-  const dBy: f64 = b2[1] - b1[1];
+export const intersectSegments2D = /* @__PURE__ */ intersectionTransform(
+  'intersectSegments2D',
+  function (a1: number[], a2: number[], b1: number[], b2: number[]): number[] | null {
+    const dAx: f64 = a2[0] - a1[0];
+    const dAy: f64 = a2[1] - a1[1];
+    const dBx: f64 = b2[0] - b1[0];
+    const dBy: f64 = b2[1] - b1[1];
 
-  const denom: f64 = dAx * dBy - dAy * dBx;
-  if (Math.abs(denom) < 1e-12) return null; // parallel
+    const denom: f64 = dAx * dBy - dAy * dBx;
+    if (Math.abs(denom) < 1e-12) return null; // parallel
 
-  const t: f64 = ((b1[0] - a1[0]) * dBy - (b1[1] - a1[1]) * dBx) / denom;
-  const u: f64 = ((b1[0] - a1[0]) * dAy - (b1[1] - a1[1]) * dAx) / denom;
+    const t: f64 = ((b1[0] - a1[0]) * dBy - (b1[1] - a1[1]) * dBx) / denom;
+    const u: f64 = ((b1[0] - a1[0]) * dAy - (b1[1] - a1[1]) * dAx) / denom;
 
-  if (t >= 0 && t <= 1 && u >= 0 && u <= 1) {
-    return [a1[0] + t * dAx, a1[1] + t * dAy];
+    if (t >= 0 && t <= 1 && u >= 0 && u <= 1) {
+      return [a1[0] + t * dAx, a1[1] + t * dAy];
+    }
+
+    return null; // no intersection within segments
   }
-
-  return null; // no intersection within segments
-}
+);
 
 // =============================================================================
 // Extended Geometry Functions
@@ -1041,16 +1075,20 @@ function distanceNDSq(a: number[], b: number[]): f64 {
  * @param query - Query point
  * @returns `{ point, index, distance }` of the nearest neighbor, or null
  */
-export function nearestNeighbor(
+export const nearestNeighbor = /* @__PURE__ */ mathTyped('nearestNeighbor', {
+  'any, any': nearestNeighborValue,
+}) as typeof nearestNeighborValue;
+
+function nearestNeighborValue(
   pointsInput: NativeMatrixInput<number[][]>,
-  query: number[]
+  query: ScientificVector
 ): { point: number[]; index: i32; distance: f64 } | null {
   const points: number[][] = nativeMatrixRows(pointsInput);
   const n = points.length;
   if (n === 0) return null;
 
   const root = kdTree(points);
-  return kdTreeNearest(root, query);
+  return kdTreeNearest(root, vectorCoordinates('nearestNeighbor', query));
 }
 
 // =============================================================================

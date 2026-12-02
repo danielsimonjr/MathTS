@@ -1,3 +1,4 @@
+import { NATIVE_MATRIX_BRAND } from '@danielsimonjr/mathts-core/internal';
 import { isCollection } from '../../utils/is.js';
 
 interface EvalNode {
@@ -20,7 +21,11 @@ export function evalShortCircuitBinary(
   absorb: (left: unknown) => Absorb
 ): unknown {
   const left = args[0].compile().evaluate(scope);
-  if (!isCollection(left)) {
+  const nativeMatrix =
+    typeof left === 'object' &&
+    left !== null &&
+    (left as Record<symbol, unknown>)[NATIVE_MATRIX_BRAND] === true;
+  if (!isCollection(left) && !nativeMatrix) {
     const early = absorb(left);
     if (early.take) {
       return early.value;

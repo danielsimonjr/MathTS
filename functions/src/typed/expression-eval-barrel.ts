@@ -100,6 +100,14 @@ export {
 } from '../geometry/intersect3d.js';
 export { kdTreeKNN, kdTreeRadius } from '../geometry/geometry-extra.js';
 export {
+  orient2D,
+  orient3D,
+  inCircle,
+  barycentricCoordinates,
+  pointInTriangle,
+  polygonIsConvex,
+} from '../geometry/predicates.js';
+export {
   quaternionToAxisAngle,
   quaternionFromRotationMatrix,
   quaternionToRotationMatrix,
@@ -122,6 +130,9 @@ export { fftshift, ifftshift, rfft, irfft } from '../signal/fft-helpers.js';
 // Algebra functions (polynomial, expression manipulation)
 export * from './algebra.js';
 export { typedAlgebra } from './algebra.js';
+
+export { gradient } from './sample-gradient.js';
+export { funm } from '../numeric/matrix-functions.js';
 
 // Numerical integration functions (plain exports - callback arguments)
 export * from './integration.js';
@@ -226,6 +237,7 @@ export {
 
 export { lfilter, lfilterZi, filtfilt } from '../signal-filter-extra.js';
 export { fftn } from '../signal/fft-helpers.js';
+export { bsplineFit, bsplineEval } from '../numeric/bspline.js';
 export { dlyap, care, dare } from '../numeric/control-equations.js';
 export { orth } from '../linalg-svd-extra.js';
 export { svd } from '@danielsimonjr/mathts-matrix';

@@ -17,7 +17,7 @@
     "autograd/dist/index.js": 75776,
     "autograd/package.json": 2304,
     "functions/dist/index.js": 2555904,
-    "functions/dist/subpath-evaluate.js": 2031616,
+    "functions/dist/subpath-evaluate.js": 2064384,
     "functions/package.json": 3840,
     "functions/dist/wasm/mathts-as.wasm": 73728,
     "expression/dist/index.js": 401408,
@@ -180,13 +180,13 @@
       "label": "functions/evaluate",
       "import": "import { evaluate } from '@danielsimonjr/mathts-functions/evaluate';",
       "platform": "node",
-      "maxBytes": 1671168
+      "maxBytes": 1703936
     },
     {
       "label": "functions/evaluate three names",
       "import": "import { evaluate, parse, compileExpr } from '@danielsimonjr/mathts-functions/evaluate';",
       "platform": "node",
-      "maxBytes": 1671168
+      "maxBytes": 1703936
     },
     {
       "label": "functions barrel evaluate",
@@ -204,7 +204,7 @@
       "label": "compat create(all)",
       "import": "import { create, all } from '@danielsimonjr/mathts-compat';",
       "platform": "node",
-      "maxBytes": 2555904
+      "maxBytes": 2621440
     },
     {
       "label": "compat create(all) browser",
