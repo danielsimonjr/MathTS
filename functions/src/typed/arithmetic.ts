@@ -96,6 +96,7 @@ import {
 import {
   BridgeDenseMatrix,
   BridgeSparseMatrix,
+  boxedOfNative,
   denseOfSize,
   sparseOfSize,
 } from '../factories/matrix-bridge.js';
@@ -131,6 +132,7 @@ import {
 import { exactReductions } from './exact-reductions.js';
 import { deepMap } from '../utils/collection.js';
 import { factoryImplementation, factorySignatures } from './factory-signatures.js';
+import { matrixWithNumber, nativeRoundingResult } from './rounding-matrix-result.js';
 import {
   ROUND_DECIMALS_NOT_INTEGER,
   roundBigNumberDecimals,
@@ -2116,6 +2118,21 @@ const DIRECTED_FACTORY_KEYS = [
   'BigNumber,Matrix',
 ] as const;
 
+/** Apply the existing factory rounding rules, then restore native matrix storage. */
+function nativeDirectedCollection(kind: DirectedKind, key: string) {
+  return mathTyped.referToSelf((self) => {
+    let applyFactory: ReturnType<typeof factoryImplementation> | undefined;
+    return (a: unknown, b: unknown): unknown => {
+      const result = (applyFactory ??= factoryImplementation(kind, key, self))(
+        boxedOfNative(a),
+        boxedOfNative(b)
+      );
+      const operand = matrixWithNumber(a, b);
+      return operand ? nativeRoundingResult(result, operand) : result;
+    };
+  });
+}
+
 /** Throws the mathjs TypeError for a decimal count that is not an integer. */
 function assertIntegerDecimals(decimals: f64): void {
   if (!Number.isInteger(decimals)) throw new TypeError(ROUND_DECIMALS_NOT_INTEGER);
@@ -2396,6 +2413,9 @@ export const floor = mathTyped('floor', {
   }),
   ...directedDecimalRows('floor'),
   ...factorySignatures('floor', DIRECTED_FACTORY_KEYS),
+  'DenseMatrix,number': nativeDirectedCollection('floor', 'DenseMatrix,number'),
+  'SparseMatrix,number': nativeDirectedCollection('floor', 'SparseMatrix,number'),
+  'number,Matrix': nativeDirectedCollection('floor', 'number,Matrix'),
 });
 
 /**
@@ -2415,6 +2435,9 @@ export const ceil = mathTyped('ceil', {
   }),
   ...directedDecimalRows('ceil'),
   ...factorySignatures('ceil', DIRECTED_FACTORY_KEYS),
+  'DenseMatrix,number': nativeDirectedCollection('ceil', 'DenseMatrix,number'),
+  'SparseMatrix,number': nativeDirectedCollection('ceil', 'SparseMatrix,number'),
+  'number,Matrix': nativeDirectedCollection('ceil', 'number,Matrix'),
 });
 
 /**
@@ -2467,6 +2490,8 @@ export const fix = mathTyped('fix', {
     'Fraction,Matrix',
     'BigNumber,Matrix',
   ]),
+  'Matrix,number': nativeDirectedCollection('fix', 'Matrix,number'),
+  'number,Matrix': nativeDirectedCollection('fix', 'number,Matrix'),
 });
 
 // =============================================================================
