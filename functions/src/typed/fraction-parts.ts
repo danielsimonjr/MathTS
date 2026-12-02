@@ -1,3 +1,4 @@
+import { boxForScalarConversion } from '../factories/sparse-adapter.js';
 import { type BigNumber, Fraction, mathTyped } from '@danielsimonjr/mathts-core';
 import { deepMap } from '@danielsimonjr/mathts-core/internal';
 
@@ -16,7 +17,8 @@ export function fractionPart(
     BigNumber: (value: BigNumber) => read(fraction(value)),
     boolean: (value: boolean) => read(fraction(Number(value))),
     'Array | Matrix': typed.referToSelf(
-      (self) => (values: Parameters<typeof deepMap>[0]) => deepMap(values, (value) => self(value))
+      (self) => (values: Parameters<typeof deepMap>[0]) =>
+        deepMap(boxForScalarConversion(values) as typeof values, (value) => self(value))
     ),
   });
 }

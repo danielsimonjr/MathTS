@@ -1,3 +1,4 @@
+import { boxForScalarConversion } from './sparse-adapter.js';
 import { MAX_LOOP_ORDER } from '../utils/limits.js';
 import { product } from '../utils/product.js';
 import { fractionPart } from '../typed/fraction-parts.js';
@@ -8,7 +9,12 @@ import { createSelectedMatrix, createSelectedSparse } from './selected-matrix.js
 import { createTyped, fractionToNumberConversion } from '../core/function/typed.js';
 import { configFactory } from '../core/function/config.js';
 import type { MathNode } from '@danielsimonjr/mathts-expression';
-import type { DenseMatrix, SparseMatrix } from '@danielsimonjr/mathts-matrix';
+import {
+  type DenseMatrix,
+  SparseMatrix,
+  isDenseMatrix,
+  isSparseMatrix as isNativeSparseMatrix,
+} from '@danielsimonjr/mathts-matrix';
 /**
  * Activated mathjs leaf factory functions.
  *
@@ -634,7 +640,7 @@ export const inv = ((m: unknown) =>
     (value: number): number;
     (value: readonly (readonly number[])[]): number[][];
     (value: DenseMatrix): DenseMatrix;
-    (value: BridgeMatrix): BridgeMatrix;
+    (value: DenseMatrix | SparseMatrix | BridgeMatrix): BridgeMatrix;
     (value: unknown): ScalarValue | ScalarValue[] | ScalarValue[][] | BridgeMatrix;
   }
 >;
@@ -1946,7 +1952,7 @@ export const fermiCoupling = createFermiCoupling(
 export const complex = factoryScope.complex as {
   (re?: number | string | bigint | boolean | null | ScalarValue, im?: number): CoreComplex;
   (value: readonly unknown[]): unknown[];
-  (value: BridgeMatrix): BridgeMatrix;
+  (value: DenseMatrix | SparseMatrix | BridgeMatrix): BridgeMatrix;
   (value: unknown): CoreComplex | unknown[] | BridgeMatrix;
 };
 export const fraction = factoryScope.fraction as {
@@ -1964,6 +1970,7 @@ export const fraction = factoryScope.fraction as {
  */
 export const bignumber = factoryScope.bignumber as {
   (x?: number | string | bigint | boolean | null | CoreBigNumber | CoreFraction): CoreBigNumber;
+  (value: DenseMatrix | SparseMatrix | BridgeMatrix): BridgeMatrix;
   /** A collection (an array, a matrix, a unit) converts element by element. */
   (x: object): unknown;
 };
@@ -1984,7 +1991,9 @@ export const matrix = factoryScope.matrix as (
  * A string first argument together with a datatype throws a TypeError, as in mathjs, which has
  * no `string, string` form.
  */
-export function sparse(data?: unknown, datatype?: string): BridgeMatrix {
+export function sparse(data: DenseMatrix | SparseMatrix, datatype?: undefined): SparseMatrix;
+export function sparse(data?: unknown, datatype?: string): BridgeMatrix;
+export function sparse(data?: unknown, datatype?: string): BridgeMatrix | SparseMatrix {
   if (typeof data === 'string') {
     if (datatype !== undefined) {
       throw new TypeError(
@@ -1994,6 +2003,8 @@ export function sparse(data?: unknown, datatype?: string): BridgeMatrix {
     return matrix('sparse', data);
   }
   if (datatype === undefined) {
+    if (isNativeSparseMatrix(data)) return data.clone();
+    if (isDenseMatrix(data)) return SparseMatrix.fromDense(data);
     return (factoryScope.createSparseMatrix as (d?: unknown) => BridgeMatrix)(data);
   }
   if (data === undefined || data === null) return matrix('sparse', datatype);
@@ -2272,7 +2283,8 @@ const createSelectedBignumber = /* #__PURE__ */ factory(
         new BigNumber(String(value.numerator)).dividedBy(new BigNumber(String(value.denominator))),
       null: () => new BigNumber(0),
       'Array | Matrix': typed.referToSelf(
-        (self) => (value: unknown) => mapCollection(value, (entry) => self(entry))
+        (self) => (value: unknown) =>
+          mapCollection(boxForScalarConversion(value), (entry) => self(entry))
       ),
     })
 );
@@ -2327,7 +2339,8 @@ const createSelectedFraction = /* #__PURE__ */ factory(
         throw new TypeError('Invalid argument');
       },
       'Array | Matrix': typed.referToSelf(
-        (self) => (value: unknown) => mapCollection(value, (entry) => self(entry))
+        (self) => (value: unknown) =>
+          mapCollection(boxForScalarConversion(value), (entry) => self(entry))
       ),
     });
   }
@@ -2365,7 +2378,8 @@ const createSelectedComplex = /* #__PURE__ */ factory(
         return new Complex(result.re, result.im);
       },
       'Array | Matrix': typed.referToSelf(
-        (self) => (value: unknown) => mapCollection(value, (entry) => self(entry))
+        (self) => (value: unknown) =>
+          mapCollection(boxForScalarConversion(value), (entry) => self(entry))
       ),
     });
   }
@@ -2419,11 +2433,12 @@ function numberSignatures(): Record<string, unknown> {
 export const number = coreTyped('number', numberSignatures() as never) as unknown as NumberFunction;
 
 /** Convert a value to a string, as mathjs `string` does. An array or a matrix converts element-wise. */
+export function string(x: DenseMatrix | SparseMatrix | BridgeMatrix): BridgeMatrix;
 export function string(x?: unknown): string;
 export function string(x: readonly unknown[]): string[];
 export function string(x?: unknown): unknown {
   if (x === undefined) return '';
-  const mapped = mapCollection(x, (v) => string(v));
+  const mapped = mapCollection(boxForScalarConversion(x), (v) => string(v));
   if (mapped !== undefined) return mapped;
   return String(x);
 }
@@ -2433,11 +2448,12 @@ export function string(x?: unknown): unknown {
  * (any case) give the matching value. Another string must be a number. Otherwise, the call throws. A zero
  * BigNumber, Fraction or bigint is false. An array or a matrix converts element-wise.
  */
+export function boolean(x: DenseMatrix | SparseMatrix | BridgeMatrix): BridgeMatrix;
 export function boolean(x?: unknown): boolean;
 export function boolean(x: readonly unknown[]): boolean[];
 export function boolean(x?: unknown): unknown {
   if (x === undefined || x === null) return false;
-  const mapped = mapCollection(x, (v) => boolean(v));
+  const mapped = mapCollection(boxForScalarConversion(x), (v) => boolean(v));
   if (mapped !== undefined) return mapped;
   if (typeof x === 'string') {
     const lower = x.toLowerCase();
@@ -2466,6 +2482,7 @@ const roundRatio = (n: bigint, d: bigint): bigint => {
  * zero, as mathjs does. A BigNumber and a Fraction convert exactly, with no float step.
  * An array or a matrix converts element-wise.
  */
+export function bigint(x: DenseMatrix | SparseMatrix | BridgeMatrix): BridgeMatrix;
 export function bigint(
   x?: number | string | boolean | bigint | null | CoreBigNumber | CoreFraction
 ): bigint;
@@ -2473,7 +2490,7 @@ export function bigint(x: readonly unknown[]): unknown[];
 export function bigint(x: unknown): unknown;
 export function bigint(x?: unknown): unknown {
   if (x === undefined || x === null) return 0n;
-  const mapped = mapCollection(x, (v) => bigint(v));
+  const mapped = mapCollection(boxForScalarConversion(x), (v) => bigint(v));
   if (mapped !== undefined) return mapped;
   if (coreIsFraction(x)) return roundRatio(x.numerator, x.denominator);
   if (coreIsBigNumber(x)) {
@@ -2496,7 +2513,7 @@ const createSelectedBigint = /* #__PURE__ */ factory(
         '': () => 0n,
         'bigint | number | BigNumber | Fraction | string | boolean | null': bigint,
         'Array | Matrix': typed.referToSelf(
-          (self) => (value) => mapCollection(value, (v) => self(v))
+          (self) => (value) => mapCollection(boxForScalarConversion(value), (v) => self(v))
         ),
       }),
       { fromJSON: ({ value }: { value: string }) => BigInt(value) }
@@ -2511,7 +2528,7 @@ const createSelectedBoolean = /* #__PURE__ */ factory(
       '': () => false,
       'boolean | number | null | BigNumber | string': boolean,
       'Array | Matrix': typed.referToSelf(
-        (self) => (value) => mapCollection(value, (v) => self(v))
+        (self) => (value) => mapCollection(boxForScalarConversion(value), (v) => self(v))
       ),
     })
 );
@@ -2525,7 +2542,7 @@ const createSelectedString = /* #__PURE__ */ factory(
       number: formatNumber,
       'null | boolean | string': String,
       'Array | Matrix': typed.referToSelf(
-        (self) => (value) => mapCollection(value, (v) => self(v))
+        (self) => (value) => mapCollection(boxForScalarConversion(value), (v) => self(v))
       ),
       any: (value: unknown) => {
         if (!coreIsBigNumber(value)) return String(value);
