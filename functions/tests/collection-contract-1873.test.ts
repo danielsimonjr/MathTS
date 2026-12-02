@@ -14,7 +14,7 @@
  * transform builds (`import.meta.glob`) stays in the module cache of vitest
  * after a file is added or deleted.
  */
-import { readdirSync, readFileSync } from 'node:fs';
+import { appendFileSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { all, create } from 'mathjs';
 import { DenseMatrix, SparseMatrix } from '@danielsimonjr/mathts-matrix';
@@ -33,6 +33,9 @@ type Lib = Record<string, unknown>;
 
 const m = native as unknown as Lib;
 const mathjs = create(all) as unknown as Lib;
+// Optional evidence for the declaration inventory; ordinary test runs write no artifact.
+const manifestPath = process.env.NATIVE_COLLECTION_MANIFEST;
+if (manifestPath) writeFileSync(manifestPath, '');
 const fixtureDir = new URL('./fixtures/collection-calls/', import.meta.url);
 const pendingDir = new URL('./fixtures/collection-pending/', import.meta.url);
 const fixtureModules: Record<string, FixtureModule> = {};
@@ -497,8 +500,26 @@ describe('collection contract of the native API (#1873)', () => {
     it(name + ' verifies collection operands and result representations', async () => {
       const results = await Promise.all(
         calls[name]!.filter(usable).flatMap((call, index) =>
-          operandPositions(name, call).map(async (positions) =>
-            (await check(name, call, positions)).map(
+          operandPositions(name, call).map(async (positions) => {
+            const observed = await check(name, call, positions);
+            if (manifestPath) {
+              appendFileSync(
+                manifestPath,
+                JSON.stringify({
+                  name,
+                  case: index + 1,
+                  positions: positions.map((i) => i + 1),
+                  representations:
+                    perOperand.has(call) || call.some(isTable)
+                      ? Object.keys(REPRESENTATIONS)
+                      : ['boxed dense'],
+                  expressionEligible:
+                    !expressionSkip.has(name) && !Object.hasOwn(ASYNC_NO_EXPRESSION, name),
+                  differences: observed,
+                }) + '\n'
+              );
+            }
+            return observed.map(
               (problem) =>
                 'case ' +
                 (index + 1) +
@@ -506,8 +527,8 @@ describe('collection contract of the native API (#1873)', () => {
                 positions.map((i) => i + 1).join('+') +
                 ': ' +
                 problem
-            )
-          )
+            );
+          })
         )
       );
       const problems = results.flat().sort();

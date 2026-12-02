@@ -50,3 +50,20 @@ node "$report/probe-candidates.mjs" "$statistics_candidate" > candidate-probes.t
 ```
 
 The fixture inventory used local integration tree `9af20be43c0b0b62d3bc8e4d1346b572d805b9d8`. Its fixture source SHA-256 was `220613ff76bd013ff4adc74da8f9ce73b3a7f90475a86294466925739796c41b` and its matrix audit SHA-256 was `8f1254d902aa568b9e93adb1d415acfd219bd8f0ac1a14384df79a043bb35075`. The separate statistics probes used the later wave-two build whose functions entry point SHA-256 was `e7455c6d2e1a5726382687c106b54baf9f322b0a42bc0efb09ea2eb86fa7965a`. These snapshots combine in-flight changes for [issue #1873](https://github.com/danielsimonjr/MathTS/issues/1873). Repeating the commands on a later revision will reflect its fixtures and implementations.
+
+## Current operand-contract evidence
+
+The declaration inventory can incorporate cases executed by the collection contract test. Set `NATIVE_COLLECTION_MANIFEST` to an explicit output path when running the test, then pass `--manifest=<path>` to the inventory. A manifest record is emitted after each case completes and records the substituted positions, attempted representations, expression eligibility, and observed differences. An observed case is evidence that the position was exercised, not a claim that every representation passed. Inspect the test result and its differences ledger for the outcome. Default test runs write no manifest.
+
+Use `--mathjs` to restrict rows to names that are callable exports of the installed MathJS oracle. This filter does not imply identical signatures or that a fixture gap is a defect. The original three-argument inventory invocation continues to report all native names.
+
+```bash
+cd functions
+NATIVE_COLLECTION_MANIFEST=/tmp/collection-manifest.jsonl bunx vitest run tests/collection-contract-1873.test.ts --maxWorkers=1
+cd ..
+bun docs/reports/2026-12-01-native-collection-coverage/inventory.mjs "$candidate" fixture-results.tsv "$compiler" --manifest=/tmp/collection-manifest.jsonl --mathjs
+```
+
+On clean main `c1160472`, the legacy fixture audit contained 399 calls. The contract test emitted 537 case/operand observations. With the MathJS filter the declaration inventory contained 351 positions across 254 names: 212 had contract observations, 14 were exercised only by the legacy audit, 50 had a fixture gap, 66 had an unknown contract, eight were domain operands, and one was a typed-buffer gap. These counts are a snapshot, not a measure of missing functionality.
+
+A focused direct and expression check found a genuine gap in `corr`: mixed Array/boxed-matrix vectors throw regardless of which operand is boxed, although Array/Array and matrix/matrix return `1` for `[1,2,3]` and `[2,4,6]`. MathJS 15.3.0 returns `1` in all four combinations and SciPy 1.17.0 `pearsonr` gives `0.9999999999999998`. This mixed-operand case is a candidate for a focused repair. The observed MathJS cases for matrix-valued `quantileSeq` probabilities, the second `kron` operand, `sylvester`'s third operand, `lyap`'s second operand, `sqrtm`, and `diff` matched the native values in the sampled calls; an inventory gap by itself warrants a fixture review, not a defect claim.
