@@ -1,0 +1,1 @@
+- Used exact native BigNumber rounding for fixed binary, octal, and hexadecimal output and applied constructor rounding in the compatibility shim.
