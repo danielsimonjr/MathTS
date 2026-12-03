@@ -875,6 +875,7 @@ export function create(
     ])
   );
 
+  const compatResize = allFactories.createResize({ config: currentConfig, matrix: shims.matrix });
   const flat: Record<string, unknown> = {
     // Full @danielsimonjr/mathts-functions namespace — det, integrate, eigs,
     // simplify, and the rest. The compat-specific shims below overlay it.
@@ -1362,6 +1363,9 @@ export function create(
     resize: (...args: unknown[]) => {
       if (args.length < 2 || args.length > 3) {
         throw new instanceSymbols.ArgumentsError('resize', args.length, 2, 3);
+      }
+      if (typeof args[0] === 'string') {
+        return Reflect.apply(compatResize, undefined, args);
       }
       const result = (mathFunctions.resize as (...a: unknown[]) => unknown)(...args);
       const promoted = promoteToCompatMatrix(inheritMatrixDatatype(result, [args[0]]), {
