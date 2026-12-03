@@ -46,7 +46,7 @@ export function keepSurface<T extends (...args: unknown[]) => unknown>(from: Una
     // exotic functions may refuse a name/length redefine
   }
   for (const key of Reflect.ownKeys(from)) {
-    if (key === 'prototype' || Object.prototype.hasOwnProperty.call(to, key)) continue;
+    if (key === 'prototype' || Object.hasOwn(to, key)) continue;
     const desc = Object.getOwnPropertyDescriptor(from, key);
     if (!desc) continue;
     try {

@@ -445,9 +445,10 @@ function withNumberFront(
  */
 function copyFunctionSurface(
   from: (...args: unknown[]) => unknown,
-  to: (...args: unknown[]) => unknown
+  to: (...args: unknown[]) => unknown,
+  name = from.name
 ): void {
-  Object.defineProperty(to, 'name', { value: from.name, configurable: true });
+  Object.defineProperty(to, 'name', { value: name, configurable: true });
   Object.defineProperty(to, 'length', { value: from.length, configurable: true });
   try {
     Object.setPrototypeOf(to, Object.getPrototypeOf(from));
@@ -469,7 +470,7 @@ function copyFunctionSurface(
   }
   for (const key of Reflect.ownKeys(from)) {
     if (key === 'length' || key === 'name' || key === 'prototype') continue;
-    if (Object.prototype.hasOwnProperty.call(to, key)) continue;
+    if (Object.hasOwn(to, key)) continue;
     const desc = Object.getOwnPropertyDescriptor(from, key);
     if (!desc) continue;
     try {
@@ -582,7 +583,7 @@ function wrapWithInstanceConfig<T extends (...args: unknown[]) => unknown>(
       );
     }
   };
-  copyFunctionSurface(fn, wrapped);
+  copyFunctionSurface(fn, wrapped, fn.name || (projectErrors ? boundary.name : undefined));
   return wrapped as T;
 }
 
@@ -1599,7 +1600,7 @@ export function createCompatInstance(
       instanceBigNumberClass,
       { name: key, mathjsTable }
     );
-    return Object.prototype.hasOwnProperty.call(UNARY_NUMBER_FAST_PATH, key)
+    return Object.hasOwn(UNARY_NUMBER_FAST_PATH, key)
       ? withNumberFront(
           raw,
           UNARY_NUMBER_FAST_PATH[key as keyof typeof UNARY_NUMBER_FAST_PATH],
