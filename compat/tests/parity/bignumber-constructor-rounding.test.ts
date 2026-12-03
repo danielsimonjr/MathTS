@@ -39,3 +39,27 @@ it('uses each MathJS Decimal constructor rounding mode for native instance opera
   expect(() => a.bignumber(1).toFixed(-1)).toThrow();
   expect(NativeBigNumber.config()).toEqual(baseline);
 });
+
+it('uses the left Decimal constructor rounding mode for typed multiply and divide', () => {
+  const a = compat.create(compat.all, { precision: 3 });
+  const b = oracle.create(oracle.all, { precision: 3 });
+  const independent = compat.create(compat.all, { precision: 3 });
+  const independentOracle = oracle.create(oracle.all, { precision: 3 });
+  const baseline = NativeBigNumber.config();
+
+  for (let mode = 0; mode <= 8; mode++) {
+    Reflect.set(Reflect.get(a, 'BigNumber'), 'rounding', mode);
+    Reflect.set(Reflect.get(b, 'BigNumber'), 'rounding', mode);
+    for (const left of ['1.23', '-1.23']) {
+      expect(independent.multiply(a.bignumber(left), independent.bignumber('1.5')).valueOf()).toBe(
+        independentOracle.multiply(b.bignumber(left), independentOracle.bignumber('1.5')).valueOf()
+      );
+      const quotient = independent.divide(a.bignumber(left), independent.bignumber('7'));
+      expect(quotient).toBeInstanceOf(NativeBigNumber);
+      expect((quotient as NativeBigNumber).valueOf()).toBe(
+        independentOracle.divide(b.bignumber(left), independentOracle.bignumber('7')).valueOf()
+      );
+    }
+    expect(NativeBigNumber.config()).toEqual(baseline);
+  }
+});
