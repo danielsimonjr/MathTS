@@ -479,7 +479,7 @@ function mathjsExpected(
   args: ArrayLike<unknown>,
   index: number
 ): string[] {
-  let matching = mathjsOrder(signatures);
+  let matching = signatures;
   for (let i = 0; i < index && i < args.length; i++) {
     const next: DispatchSignature[] = [];
     for (const signature of matching) {
@@ -490,6 +490,17 @@ function mathjsExpected(
   }
   return mergeExpected(matching, index);
 }
+
+const SCALAR_OR_COLLECTION_ORDER = [
+  'number',
+  'BigNumber',
+  'Array',
+  'Matrix',
+  'bigint',
+  'Fraction',
+  'string',
+  'boolean',
+];
 
 // Native scalar signatures can register conversions ahead of collection signatures.
 const FIRST_PARAMETER_ORDERS: ReadonlyMap<string, string[]> = new Map([
@@ -507,10 +518,7 @@ const FIRST_PARAMETER_ORDERS: ReadonlyMap<string, string[]> = new Map([
       'boolean',
     ],
   ],
-  [
-    'factorial',
-    ['number', 'BigNumber', 'Array', 'Matrix', 'bigint', 'Fraction', 'string', 'boolean'],
-  ],
+  ['factorial', SCALAR_OR_COLLECTION_ORDER],
   [
     'isPrime',
     ['number', 'BigNumber', 'bigint', 'Array', 'Matrix', 'Fraction', 'string', 'boolean'],
@@ -652,15 +660,27 @@ export function toMathjsTypedError(
   }
   const own =
     typeof fn === 'function' && (fn.name === name || options.name === name) && index <= args.length;
-  const signatures = signaturesOfTable(mathjsTable, name) ?? signaturesOf(own ? fn : resolve(name));
+  const referenceSignatures = signaturesOfTable(mathjsTable, name);
+  const signatures = referenceSignatures ?? signaturesOf(own ? fn : resolve(name));
 
   let expected = data.expected;
   if (signatures && (own || index === 0)) {
-    const rebuilt = mathjsExpected(signatures, own ? args : [], index);
-    if (sameMembers(rebuilt, expected)) expected = rebuilt;
+    // The G18 quantile kernel supplies its already-sorted compatibility signatures.
+    const useKernelOrder = name === 'quantileSeq' && referenceSignatures !== undefined;
+    const rebuilt = mathjsExpected(
+      useKernelOrder ? signatures : mathjsOrder(signatures),
+      own ? args : [],
+      index
+    );
+    if (useKernelOrder || sameMembers(rebuilt, expected)) {
+      expected = rebuilt;
+    }
   }
 
   const firstParameterOrder = index === 0 ? FIRST_PARAMETER_ORDERS.get(name) : undefined;
+  if (name === 'quantileSeq' && index === 1 && sameMembers(expected, SCALAR_OR_COLLECTION_ORDER)) {
+    expected = SCALAR_OR_COLLECTION_ORDER.slice();
+  }
   if (firstParameterOrder && sameMembers(expected, firstParameterOrder)) {
     expected = firstParameterOrder.slice();
   }
