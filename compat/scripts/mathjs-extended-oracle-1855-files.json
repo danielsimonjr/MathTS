@@ -3,12 +3,13 @@
   "issue": 1855,
   "description": "Additional MathJS unit tests verified against the shim, outside the existing pinned suites.",
   "expected": {
-    "passing": 1981,
+    "passing": 2010,
     "pending": 3,
     "failing": 0
   },
   "files": [
     "test/unit-tests/approx.test.js",
+    "test/unit-tests/constants.test.js",
     "test/unit-tests/core/config.test.js",
     "test/unit-tests/core/index.test.js",
     "test/unit-tests/error/ArgumentsError.test.js",
