@@ -54,12 +54,6 @@ export const OUTSIDE: {
       label.includes(' cm'),
   },
   {
-    // The Fraction-mode standard deviation formats as a number-valued Unit.
-    reason: "std of compatible units with number: 'Fraction'",
-    matches: (label, configName) =>
-      configName === 'number: Fraction' && label === 'std of quantities with compatible units',
-  },
-  {
     // With a BigNumber or Fraction number type the parser reads the dimension `2` as a
     // BigNumber or a Fraction. The `quantileSeq` transform of mathjs has no signature for
     // that and throws; the transform of the native expression package accepts a BigNumber
@@ -113,7 +107,6 @@ export function mismatches(
 export const EXPECTED_OUTSIDE_COUNTS: Record<string, number> = {
   'corr of a matrix with an empty row: pow([], 2)': 24,
   'corr of a non-finite list with units: a Unit with a non-finite value': 36,
-  "std of compatible units with number: 'Fraction'": 1,
   'quantileSeq in the parser with a BigNumber or Fraction dimension': 2,
 };
 
