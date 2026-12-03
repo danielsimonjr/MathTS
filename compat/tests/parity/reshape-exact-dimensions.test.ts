@@ -37,3 +37,42 @@ it('keeps primitive reshape wildcards distinct from exact BigNumber dimensions',
   const example = 'reshape([1, 2, 3, 4], [-1, 2])';
   expect(snapshot(() => shim.evaluate(example))).toEqual(snapshot(() => oracle.evaluate(example)));
 });
+
+it('distinguishes argument errors from an abstract Matrix reshape', () => {
+  const compatMath = compat.create(compat.all);
+  const reference = mathjs.create(mathjs.all);
+  const cases = [[], [null], [undefined], [{}], [Symbol('invalid')], [[1], null], [[1], [1], 0]];
+
+  function capture(operation: () => unknown) {
+    try {
+      operation();
+    } catch (error) {
+      expect(error).toBeInstanceOf(Error);
+      const diagnostic = error as Error & { data?: unknown };
+      return {
+        constructor: diagnostic.constructor,
+        message: diagnostic.message,
+        data: diagnostic.data,
+      };
+    }
+    throw new Error('Expected reshape to reject these arguments');
+  }
+
+  for (const args of cases) {
+    const expected = capture(() => Reflect.apply(reference.reshape, undefined, args));
+    expect(capture(() => Reflect.apply(compat.reshape, undefined, args))).toEqual(expected);
+    expect(capture(() => Reflect.apply(compatMath.reshape, undefined, args))).toEqual(expected);
+  }
+  for (const sizes of [[1], null]) {
+    expect(
+      capture(() => Reflect.apply(compatMath.reshape, undefined, [new compatMath.Matrix(), sizes]))
+    ).toEqual(
+      capture(() =>
+        Reflect.apply(reference.reshape, undefined, [
+          Reflect.construct(Reflect.get(reference, 'Matrix'), []),
+          sizes,
+        ])
+      )
+    );
+  }
+});

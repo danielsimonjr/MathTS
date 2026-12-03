@@ -114,23 +114,19 @@ export function normalizeCompatRotationMatrix(
   return promote(matrixFn(data, 'sparse'));
 }
 
-const ABSTRACT_MATRIX_RESHAPE =
-  'Cannot invoke reshape on a Matrix interface. Reshape a specific matrix implementation like DenseMatrix instead.';
-
 /** mathjs reshape errors and BigNumber array promotion (#1785). */
 export function createCompatReshape(
   native: (...args: unknown[]) => unknown,
   BigNumberClass: new (value: string | number) => unknown
 ): (...args: unknown[]) => unknown {
   return (...args: unknown[]): unknown => {
-    if (
-      args.length >= 1 &&
-      typeof args[0] === 'object' &&
-      args[0] !== null &&
-      (args[0] as { isMatrix?: boolean; constructor?: { name?: string } }).isMatrix === true &&
-      (args[0] as { constructor?: { name?: string } }).constructor?.name === 'Matrix'
-    ) {
-      throw new TypeError(ABSTRACT_MATRIX_RESHAPE);
+    if (isMatrixValue(args[0]) && args[0].constructor?.name === 'Matrix') {
+      if (args.length === 2 && (Array.isArray(args[1]) || isMatrixValue(args[1]))) {
+        throw new Error('Cannot invoke reshape on a Matrix interface');
+      }
+      // The native dispatcher excludes abstract matrices. Its Array signature validates
+      // the dimensions and arity under the same rules as the MathJS Matrix signature.
+      return native([], ...args.slice(1));
     }
     const normalizeInput = (x: unknown): unknown => {
       if (!Array.isArray(x)) return x;
@@ -212,9 +208,6 @@ export function createCompatReshape(
           if (msg.includes('no number') || callArgs.some((a) => a === null || a === undefined)) {
             throw new TypeError('Cannot convert "undefined" to a number');
           }
-        }
-        if (msg.startsWith('Unexpected type of argument in function reshape')) {
-          throw new TypeError(ABSTRACT_MATRIX_RESHAPE);
         }
       }
       throw err;
