@@ -1895,6 +1895,27 @@ export class BigNumber implements MathTSValue {
     return d - 1 + this._exponent;
   }
 
+  /**
+   * Return unsigned base-10^wordSize coefficient words, most significant first.
+   * Word boundaries are aligned with the decimal point. Zero returns [0];
+   * non-finite values have no coefficient and return null.
+   */
+  coefficientWords(wordSize: number): number[] | null {
+    if (!Number.isInteger(wordSize) || wordSize < 1 || wordSize > 15) {
+      throw new RangeError('wordSize must be an integer from 1 to 15');
+    }
+    if (this._isNaN || this._isInfinite) return null;
+    if (this._sign === 0) return [0];
+    const digits = this._coefficient.toString();
+    const exponent = digits.length - 1 + this._exponent;
+    const firstWidth = (((exponent % wordSize) + wordSize) % wordSize) + 1;
+    const words = [Number(digits.slice(0, firstWidth).padEnd(firstWidth, '0'))];
+    for (let start = firstWidth; start < digits.length; start += wordSize) {
+      words.push(Number(digits.slice(start, start + wordSize).padEnd(wordSize, '0')));
+    }
+    return words;
+  }
+
   // ============================================================
   // Modular Arithmetic
   // ============================================================
