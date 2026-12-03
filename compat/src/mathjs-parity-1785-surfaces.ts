@@ -3,7 +3,7 @@
  */
 
 import { BigNumber as NativeBigNumber, isBigNumber, isFraction } from '@danielsimonjr/mathts-core';
-import { deepMap, isIndex } from '@danielsimonjr/mathts-core/internal';
+import { deepMap, DimensionError, flatten, isIndex } from '@danielsimonjr/mathts-core/internal';
 import { isMathjsFraction, mathjsFractionClass } from './mathjs-fraction-class.js';
 import {
   inheritMatrixDatatype,
@@ -149,12 +149,14 @@ export function createCompatReshape(
             : entry;
       return mapBn(x);
     };
+    let exactMinusOne = 0;
     const normalizeSizes = (sizes: unknown): unknown => {
       if (Array.isArray(sizes)) {
         return sizes.map((dim) => {
-          if (isBigNumber(dim)) return Number((dim as { toString(): string }).toString());
-          if (dim && typeof dim === 'object' && 'isBigNumber' in (dim as object)) {
-            return Number((dim as { toString(): string }).toString());
+          if (isBigNumber(dim) || (dim && typeof dim === 'object' && 'isBigNumber' in dim)) {
+            const text = (dim as { toString(): string }).toString();
+            if (text === '-1') exactMinusOne++;
+            return Number(text);
           }
           return dim;
         });
@@ -175,6 +177,32 @@ export function createCompatReshape(
       if (i === 1) return normalizeSizes(a);
       return a;
     });
+    const [input, dimensions] = callArgs;
+    if (
+      args.length === 2 &&
+      exactMinusOne === 1 &&
+      Array.isArray(dimensions) &&
+      dimensions.filter((dim) => dim === -1).length === 1 &&
+      dimensions.every((dim) => dim === -1 || (Number.isInteger(dim) && dim > 0))
+    ) {
+      // MathJS only infers a dimension for the primitive number -1.
+      const matrix = isMatrixValue(input) ? input : undefined;
+      if (matrix?.storage?.() === 'sparse') {
+        throw new TypeError(
+          `Invalid size, must contain positive integers or -1 (size: [${dimensions.join(', ')}])`
+        );
+      }
+      const elementCount = Array.isArray(input)
+        ? flatten(input).length
+        : matrix?.size?.().reduce((size, dim) => size * dim, 1);
+      if (elementCount !== undefined) {
+        throw new DimensionError(
+          dimensions.reduce((size, dim) => size * dim, 1),
+          elementCount,
+          '!='
+        );
+      }
+    }
     try {
       return native(...callArgs);
     } catch (err) {

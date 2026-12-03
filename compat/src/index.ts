@@ -1949,7 +1949,10 @@ export * from './named-physical-constants.generated.js';
 // sorted order, in function-reexports.ts so parallel additions don't conflict.
 export { compatFlatten as flatten } from './compat-flatten.js';
 export * from './function-reexports.js';
-export { namedPolynomialRoot as polynomialRoot } from './named-dispatch-exports.js';
+export {
+  namedPolynomialRoot as polynomialRoot,
+  namedReshape as reshape,
+} from './named-dispatch-exports.js';
 export {
   namedCompatMatrixFromColumns as matrixFromColumns,
   namedCompatMatrixFromRows as matrixFromRows,
