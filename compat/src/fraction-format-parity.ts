@@ -14,6 +14,7 @@ import {
 import type { StringOptions } from '@danielsimonjr/mathts-expression';
 import Frac from 'fraction.js';
 import { isMathjsFraction } from './mathjs-fraction-class.js';
+import { FRACTION_TO_BIGNUMBER_ERROR } from './mathjs-parity-g02.js';
 
 function isCompatFraction(value: unknown): value is Fraction {
   return isMathjsFraction(value) || isCoreFraction(value);
@@ -285,16 +286,43 @@ export function normalizeInstanceFormatOptions(
 
 type BaseFormatFn = (...args: unknown[]) => string;
 
-/**
- * Wrap `bin` / `oct` / `hex` so a `BigNumber` `wordSize` argument is unwrapped
- * to a plain number matching mathjs 15.3.0 (#1778).
- */
+function withoutNonFiniteRadixPrefix(text: string): string {
+  return /^-?0[bxo](?:NaN|Infinity)$/.test(text) ? text.replace(/0[bxo]/, '') : text;
+}
+
+/** Normalize MathJS word sizes and non-finite values at the radix format boundary. */
 export function createCompatBaseFormat<T extends BaseFormatFn>(nativeFn: T): T {
   const wrapped = (...args: unknown[]): string => {
-    if (args.length === 2 && isBigNumber(args[1])) {
-      return nativeFn(args[0], args[1].toNumber());
+    const [value, size] = args;
+    if (args.length === 1 && isCompatFraction(value)) {
+      throw new TypeError(FRACTION_TO_BIGNUMBER_ERROR);
     }
-    return nativeFn(...args);
+    if (args.length === 2) {
+      const wordSize = isBigNumber(size) ? size.toNumber() : size;
+      const numericSize =
+        typeof wordSize === 'number' || typeof wordSize === 'boolean'
+          ? Number(wordSize)
+          : typeof wordSize === 'string' && !Number.isNaN(Number(wordSize))
+            ? Number(wordSize)
+            : undefined;
+      if (numericSize !== undefined) {
+        if (isCompatFraction(value)) {
+          throw new TypeError(FRACTION_TO_BIGNUMBER_ERROR);
+        }
+        const nonFinite =
+          (typeof value === 'number' && !Number.isFinite(value)) ||
+          (isBigNumber(value) && !value.isFinite()) ||
+          (typeof value === 'string' && Math.abs(Number(value)) === Infinity);
+        if (!numericSize || nonFinite) return withoutNonFiniteRadixPrefix(nativeFn(value));
+        if (Number.isInteger(numericSize) && numericSize > 0) return nativeFn(value, numericSize);
+
+        // Validate the value first, including strings that cannot convert to a number.
+        nativeFn(value);
+        if (!Number.isInteger(numericSize)) throw new Error('size must be an integer');
+        throw new Error('size must be in greater than 0');
+      }
+    }
+    return withoutNonFiniteRadixPrefix(nativeFn(...args));
   };
   return Object.assign(wrapped, nativeFn) as T;
 }
