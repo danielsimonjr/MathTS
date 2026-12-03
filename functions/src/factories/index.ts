@@ -2710,14 +2710,16 @@ const compatConstructors: {
 /** Construct the mathjs RNG functions with instance-local configuration and events. */
 function createCompatRandomSources(
   config: Parameters<typeof createRandom>[0]['config'],
-  on: Parameters<typeof createRandom>[0]['on']
+  on: Parameters<typeof createRandom>[0]['on'],
+  typedForIntegerAndPick?: Parameters<typeof createRandom>[0]['typed']
 ) {
   const typed = factoryScope.typed as Parameters<typeof createRandom>[0]['typed'];
   const dependencies = { typed, config, on };
+  const integerAndPick = { ...dependencies, typed: typedForIntegerAndPick ?? typed };
   return {
     random: () => createRandom(dependencies),
-    randomInt: () => createRandomInt({ ...dependencies, log2: factory_log2 }),
-    pickRandom: () => createPickRandom(dependencies),
+    randomInt: () => createRandomInt({ ...integerAndPick, log2: factory_log2 }),
+    pickRandom: () => createPickRandom(integerAndPick),
   };
 }
 

@@ -283,6 +283,8 @@ export function sweepPool(options?: { only?: string[] }): {
   return { labels, arities };
 }
 
+const RANDOM_DOC_FUNCTIONS = new Set(['pickRandom', 'random', 'randomInt']);
+
 export const DOC_CONFIGS: Record<string, unknown>[] = [
   {},
   { number: 'BigNumber' },
@@ -321,10 +323,13 @@ export function sweepDocs(perName: Map<string, string[]>): {
     const configTag = JSON.stringify(config);
     for (const [fnName, examples] of perName) {
       // Stateful doc examples (e.g. `config({number: "Fraction"})`) mutate the instance.
-      if (SKIP_FUNCTIONS.has(fnName)) continue;
+      if (SKIP_FUNCTIONS.has(fnName) && !RANDOM_DOC_FUNCTIONS.has(fnName)) continue;
       for (const example of examples) {
         total++;
-        const { mathjs, compat } = pair(config);
+        const evaluationConfig = RANDOM_DOC_FUNCTIONS.has(fnName)
+          ? { ...config, randomSeed: 'compat-docs-oracle' }
+          : config;
+        const { mathjs, compat } = pair(evaluationConfig);
         const o = outcome(mathjs, () => mathjs.evaluate(example));
         const c = outcome(compat, () => compat.evaluate(example));
         if (JSON.stringify(o) !== JSON.stringify(c)) {

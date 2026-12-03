@@ -1,3 +1,4 @@
+import { createCompatRandomSources } from './compat-random-sources.js';
 import type { CompatArgumentsError } from './compat-arguments-error.js';
 import {
   BigNumber as CompatBigNumber,
@@ -424,7 +425,7 @@ export function wireMathjsInstanceApi(
   instance.once = emitter.once;
 
   if (defaultRandom.size > 0) {
-    const factories = factory_compatBridge.createCompatRandomSources(
+    const factories = createCompatRandomSources(
       currentConfig as Parameters<typeof factory_compatBridge.createCompatRandomSources>[0],
       (event: string, callback: (current: MathJSConfig, previous: MathJSConfig) => void) =>
         emitter.on(event, (...args) => {

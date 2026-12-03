@@ -1,3 +1,4 @@
+import { createCompatRandomSources } from './compat-random-sources.js';
 /**
  * The compat default-instance wrappers and the named parity wrappers, with
  * their re-export surface.
@@ -209,11 +210,7 @@ const defaultConfigReader = /* #__PURE__ */ Object.assign(
   }
 );
 
-const namedRandomSources =
-  /* #__PURE__ */ mathFunctions.factory_compatBridge.createCompatRandomSources(
-    moduleDefaults,
-    undefined
-  );
+const namedRandomSources = /* #__PURE__ */ createCompatRandomSources(moduleDefaults, undefined);
 type NamedRandomSources = ReturnType<
   typeof mathFunctions.factory_compatBridge.createCompatRandomSources
 >;
