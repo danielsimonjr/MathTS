@@ -3,7 +3,7 @@ import { CompatDimensionError } from './compat-dimension-error.js';
 import { CompatArgumentsError } from './compat-arguments-error.js';
 import { CompatIndexError } from './compat-index-error.js';
 import { BigNumber } from './bignumber.js';
-import { Range, isNumber, isUnit, mathTyped } from '@danielsimonjr/mathts-core';
+import { Range, isNumber, isUnit } from '@danielsimonjr/mathts-core';
 import { mathjsFractionClass, type MathjsFractionConstructor } from './mathjs-fraction-class.js';
 import {
   DimensionError,
@@ -20,6 +20,7 @@ import {
 } from './compat-matrix-model.js';
 import { mathjsComplexProxy, type MathjsComplexConstructor } from './mathjs-complex-class.js';
 import { CompatComplexBase } from './mathjs-complex-prototype.js';
+import { createTyped } from './mathjs-linalg/typed.js';
 import packageMetadata from '../package.json' with { type: 'json' };
 
 /**
@@ -101,7 +102,14 @@ const CompatSpa = newOperatorGuard(constructors.Spa);
 
 export const compatIndex: typeof import('@danielsimonjr/mathts-functions').index =
   factory_compatBridge.compatFactoryExports().createIndex({
-    typed: mathTyped,
+    typed: createTyped({
+      BigNumber: CompatBigNumber,
+      Complex: CompatComplex,
+      DenseMatrix: compatMatrixConstructors.DenseMatrix,
+      Fraction: mathjsFractionClass,
+    }) as Parameters<
+      ReturnType<typeof factory_compatBridge.compatFactoryExports>['createIndex']
+    >[0]['typed'],
     Index: CompatIndex,
   }) as typeof import('@danielsimonjr/mathts-functions').index;
 
