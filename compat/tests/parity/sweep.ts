@@ -196,6 +196,7 @@ const FACTORY_TYPED_POOL_OPS = new Set([
   'bigint',
   'bin',
   'hex',
+  'concat',
   'oct',
   ...SWEEP_FUNCTIONS,
 ]);

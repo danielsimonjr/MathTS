@@ -12,6 +12,7 @@ import { createCompatPartitionSelect as mathjsCreatePartitionSelect } from './co
 import { createCompatFlatten as mathjsCreateFlatten } from './compat-flatten.js';
 
 import { compatReplacer as replacer, reviveWithClasses } from './serialization.js';
+import { createConcatForShim } from './compat-concat-typed.js';
 
 const factory: typeof factory_compatBridge.factory = factory_compatBridge.factory;
 const fractionPart: typeof factory_compatBridge.fractionPart = factory_compatBridge.fractionPart;
@@ -136,7 +137,11 @@ const mathjsCreateTypeOf: CompatFactoryExports['createTypeOf'] = factories.creat
 const mathjsCreateMatrix: CompatFactoryExports['createMatrix'] = factories.createMatrix;
 const mathjsCreateEqual: CompatFactoryExports['createEqual'] = factories.createEqual;
 const mathjsCreateIsInteger: CompatFactoryExports['createIsInteger'] = factories.createIsInteger;
-const mathjsCreateConcat: CompatFactoryExports['createConcat'] = factories.createConcat;
+const mathjsCreateConcat: CompatFactoryExports['createConcat'] = /* #__PURE__ */ factory(
+  factories.createConcat.fn,
+  factories.createConcat.dependencies,
+  createConcatForShim
+);
 const mathjsCreateAtan2: CompatFactoryExports['createAtan2'] = factories.createAtan2;
 
 /** Factory for the MathJS-compatible typed dispatcher. */

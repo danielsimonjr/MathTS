@@ -6,8 +6,11 @@
  * error boundary of `error-mapping.ts`. A matrix of `@danielsimonjr/mathts-matrix` becomes the
  * compat matrix of the same data and storage first (#1853).
  */
-import { isDenseMatrix, isSparseMatrix } from '@danielsimonjr/mathts-matrix';
-import { isCompatWrappedMatrix, promoteToCompatMatrix } from '../compat-matrix-model.js';
+import {
+  isCompatWrappedMatrix,
+  isNativeMatrix,
+  promoteToCompatMatrix,
+} from '../compat-matrix-model.js';
 import { toMathjsError } from '../error-mapping.js';
 import { compatMatrixConstructors } from '../instance-symbols.js';
 import { lazyScopeFunction } from './scope.js';
@@ -59,16 +62,7 @@ export const LINALG_NAMES = [
 /** One of {@link LINALG_NAMES}. */
 export type LinalgName = (typeof LINALG_NAMES)[number];
 
-/**
- * True for a matrix of `@danielsimonjr/mathts-matrix`: the native class, not a mathjs Matrix.
- * mathjs has no such class; the compat package converts it to the compat matrix of the same
- * data and storage, and the call then takes the mathjs path (#1853).
- */
-export function isNativeMatrix(value: unknown): boolean {
-  if (value === null || typeof value !== 'object' || Array.isArray(value)) return false;
-  if (Reflect.get(value, 'isMatrix') === true) return false;
-  return isDenseMatrix(value) || isSparseMatrix(value);
-}
+export { isNativeMatrix };
 
 function isPlainRecord(value: unknown): value is Record<string, unknown> {
   return (
