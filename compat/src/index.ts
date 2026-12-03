@@ -1611,7 +1611,12 @@ export function create(
       : wrapped;
   };
   const buildWrapper = (key: string, raw: (...args: unknown[]) => unknown): unknown =>
-    dispatchNames.has(key) ? dispatchFunction(key) : buildConfigWrapper(key, raw);
+    dispatchNames.has(key)
+      ? dispatchFunction(key)
+      : buildConfigWrapper(
+          key,
+          key === 'polynomialRoot' ? allFactories.createPolynomialRoot(instance) : raw
+        );
   const isLazy = (key: string, value: unknown): value is (...args: unknown[]) => unknown =>
     typeof value === 'function' &&
     key !== 'config' &&
@@ -1909,6 +1914,7 @@ export * from './named-physical-constants.generated.js';
 // sorted order, in function-reexports.ts so parallel additions don't conflict.
 export { compatFlatten as flatten } from './compat-flatten.js';
 export * from './function-reexports.js';
+export { namedPolynomialRoot as polynomialRoot } from './named-dispatch-exports.js';
 export {
   namedCompatMatrixFromColumns as matrixFromColumns,
   namedCompatMatrixFromRows as matrixFromRows,

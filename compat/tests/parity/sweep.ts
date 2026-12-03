@@ -192,6 +192,7 @@ const FACTORY_TYPED_POOL_OPS = new Set([
   'xor',
   'atan2',
   'index',
+  'polynomialRoot',
   'bigint',
   'bin',
   'hex',

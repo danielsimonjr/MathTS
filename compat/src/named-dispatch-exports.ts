@@ -209,3 +209,6 @@ export const namedVariance: typeof import('./shims.js').variance =
 export const namedMedian: Reexports['median'] = /* #__PURE__ */ forward('median');
 export const namedProd: Reexports['prod'] = /* #__PURE__ */ forward('prod');
 export const namedCumsum: Reexports['cumsum'] = /* #__PURE__ */ forward('cumsum');
+
+export const namedPolynomialRoot: typeof import('@danielsimonjr/mathts-functions').polynomialRoot =
+  /* #__PURE__ */ forward('polynomialRoot');
