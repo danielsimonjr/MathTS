@@ -91,6 +91,15 @@
       "needs": ["compat/dist/index.js"]
     },
     {
+      "name": "compat-cold-import",
+      "script": "compat/tests/helpers/compat-cold-import-perf-gate.mjs",
+      "limit": 1.35,
+      "initialRounds": 8,
+      "blockRounds": 4,
+      "maxRounds": 12,
+      "needs": ["compat/dist/index.js", "functions/dist/index.js"]
+    },
+    {
       "name": "bignumber-sum",
       "script": "functions/tests/helpers/bignumber-sum-perf-gate.mjs",
       "limit": 1.5,
