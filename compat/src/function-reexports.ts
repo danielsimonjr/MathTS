@@ -33,7 +33,6 @@ export {
   corr,
   factory_cot as cot,
   coth,
-  count,
   cross,
   factory_csc as csc,
   csch,
@@ -130,6 +129,8 @@ const namedComposition: typeof native.composition = /* #__PURE__ */ withMathjsAr
   /* #__PURE__ */ withNamedTypedErrors(native.composition)
 );
 
+const namedCount: typeof native.count = /* #__PURE__ */ withNamedTypedErrors(native.count);
+
 /** MathJS arity over the native `freqz` function. */
 const namedFreqz: typeof native.freqz = /* #__PURE__ */ withMathjsArity(
   /* #__PURE__ */ withNamedTypedErrors(native.freqz)
@@ -186,6 +187,7 @@ export {
   namedBernoulli as bernoulli,
   namedClone as clone,
   namedComposition as composition,
+  namedCount as count,
   namedFreqz as freqz,
   namedGetMatrixDataType as getMatrixDataType,
   namedHasNumericValue as hasNumericValue,

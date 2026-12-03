@@ -665,6 +665,11 @@ export function toMathjsTypedError(
     expected = firstParameterOrder.slice();
   }
 
+  // Count accepts boolean via string conversion even when the native error omits it.
+  if (name === 'count' && index === 0 && sameMembers(expected, ['string', 'Array', 'Matrix'])) {
+    expected = ['string', 'Array', 'Matrix', 'boolean'];
+  }
+
   let message: string;
   let next: MathjsTypedErrorData;
   if (data.category === 'wrongType') {
