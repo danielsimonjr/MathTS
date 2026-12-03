@@ -5,6 +5,7 @@ import { MAX_LOOP_ORDER } from '../utils/limits.js';
 import { product } from '../utils/product.js';
 import { fractionPart } from '../typed/fraction-parts.js';
 import { randomBigNumber } from '../utils/bignumber/secure-random.js';
+import { installDecimalConstructorSettings } from '../utils/bignumber/constructor-settings.js';
 import FractionJS from 'fraction.js';
 import { createSelectedAdd } from '../arithmetic/selectedAdd.js';
 import { createSelectedMultiply } from '../arithmetic/selectedMultiply.js';
@@ -4210,6 +4211,7 @@ export const factory_compatBridge = {
   fractionPart,
   replaceJsonPrimitive,
   randomBigNumber,
+  installDecimalConstructorSettings,
   /** Create a parser whose nodes compile with the expression bindings of one instance. */
   createScopedParse(
     mathWithTransform: Record<string, unknown>,
