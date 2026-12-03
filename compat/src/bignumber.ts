@@ -103,6 +103,24 @@ const decimalMethodAliases = {
   squareRoot: 'sqrt',
   toPower: 'pow',
   truncated: 'trunc',
+  cosine: 'cos',
+  cubeRoot: 'cbrt',
+  hyperbolicCosine: 'cosh',
+  hyperbolicSine: 'sinh',
+  hyperbolicTangent: 'tanh',
+  inverseCosine: 'acos',
+  inverseHyperbolicCosine: 'acosh',
+  inverseHyperbolicSine: 'asinh',
+  inverseHyperbolicTangent: 'atanh',
+  inverseSine: 'asin',
+  inverseTangent: 'atan',
+  logarithm: 'log',
+  naturalExponential: 'exp',
+  naturalLogarithm: 'ln',
+  sine: 'sin',
+  tangent: 'tan',
+  toDP: 'toDecimalPlaces',
+  toSD: 'toSignificantDigits',
 } as const satisfies Record<string, keyof NativeBigNumber>;
 
 /** Install aliases after the canonical methods have their per-instance precision wrappers. */
@@ -127,6 +145,24 @@ class CompatBigNumber extends NativeBigNumber {
   declare squareRoot: NativeBigNumber['sqrt'];
   declare toPower: NativeBigNumber['pow'];
   declare truncated: NativeBigNumber['trunc'];
+  declare cosine: NativeBigNumber['cos'];
+  declare cubeRoot: NativeBigNumber['cbrt'];
+  declare hyperbolicCosine: NativeBigNumber['cosh'];
+  declare hyperbolicSine: NativeBigNumber['sinh'];
+  declare hyperbolicTangent: NativeBigNumber['tanh'];
+  declare inverseCosine: NativeBigNumber['acos'];
+  declare inverseHyperbolicCosine: NativeBigNumber['acosh'];
+  declare inverseHyperbolicSine: NativeBigNumber['asinh'];
+  declare inverseHyperbolicTangent: NativeBigNumber['atanh'];
+  declare inverseSine: NativeBigNumber['asin'];
+  declare inverseTangent: NativeBigNumber['atan'];
+  declare logarithm: NativeBigNumber['log'];
+  declare naturalExponential: NativeBigNumber['exp'];
+  declare naturalLogarithm: NativeBigNumber['ln'];
+  declare sine: NativeBigNumber['sin'];
+  declare tangent: NativeBigNumber['tan'];
+  declare toDP: NativeBigNumber['toDecimalPlaces'];
+  declare toSD: NativeBigNumber['toSignificantDigits'];
 
   constructor(value?: ConstructorParameters<typeof NativeBigNumber>[0]) {
     if (
