@@ -186,6 +186,7 @@ const SKIP_FUNCTIONS = new Set([
  */
 const FACTORY_TYPED_POOL_OPS = new Set([
   'nullish',
+  'boolean',
   'not',
   'and',
   'or',
