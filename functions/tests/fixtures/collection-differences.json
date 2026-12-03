@@ -99,18 +99,10 @@
     "case 1, operand 2: native sparse: matrix-package result family (Array)"
   ],
   "map": [
-    "case 2, operand 1+2: boxed sparse: value differs from the Array call",
-    "case 2, operand 1+2: native sparse: value differs from the Array call",
-    "case 2, operand 1: boxed sparse: value differs from the Array call",
-    "case 2, operand 1: native sparse: value differs from the Array call",
     "case 2, operand 2: boxed dense: boxed result family (Array)",
     "case 2, operand 2: boxed sparse: boxed result family (Array)",
     "case 2, operand 2: native dense: matrix-package result family (Array)",
     "case 2, operand 2: native sparse: matrix-package result family (Array)",
-    "case 3, operand 1+2+3: boxed sparse: value differs from the Array call",
-    "case 3, operand 1+2+3: native sparse: value differs from the Array call",
-    "case 3, operand 1: boxed sparse: value differs from the Array call",
-    "case 3, operand 1: native sparse: value differs from the Array call",
     "case 3, operand 2: boxed dense: boxed result family (Array)",
     "case 3, operand 2: boxed sparse: boxed result family (Array)",
     "case 3, operand 2: native dense: matrix-package result family (Array)",
