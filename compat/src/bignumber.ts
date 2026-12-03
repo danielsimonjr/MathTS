@@ -318,15 +318,7 @@ class CompatBigNumber extends NativeBigNumber {
 
   /** Decimal.js reads the coefficient as base-10^7 words aligned to the exponent. */
   get d(): number[] | null {
-    if (!this.isFinite()) return null;
-    const mantissa = super.toExponential().split('e', 1)[0].replace(/[-.]/g, '');
-    const wordSize = 7;
-    const firstWordSize = (((this.e % wordSize) + wordSize) % wordSize) + 1;
-    const words = [Number(mantissa.slice(0, firstWordSize).padEnd(firstWordSize, '0'))];
-    for (let start = firstWordSize; start < mantissa.length; start += wordSize) {
-      words.push(Number(mantissa.slice(start, start + wordSize).padEnd(wordSize, '0')));
-    }
-    return words;
+    return super.coefficientWords(7);
   }
 
   override get e(): number {
