@@ -44,6 +44,15 @@ export const instanceConfigScope: InstanceConfigScope = {
   },
 };
 
+function validatePrecisionSetting(precision: number | undefined): void {
+  if (
+    precision !== undefined &&
+    (!Number.isInteger(precision) || precision < 1 || precision > 1e9)
+  ) {
+    throw new Error(`[DecimalError] Invalid argument: precision: ${String(precision)}`);
+  }
+}
+
 /**
  * Create a BigNumber class bound to one compat instance config.
  *
@@ -62,21 +71,37 @@ export function createInstanceBigNumberClass(
   bindPrecisionSync?: (apply: () => void) => void
 ): InstanceBigNumberCtor {
   let classPrecision = getConfig().precision ?? 64;
+  let initialized = false;
+  const readPrecision = (): number => {
+    if (!initialized) {
+      validatePrecisionSetting(getConfig().precision);
+      initialized = true;
+    }
+    return classPrecision;
+  };
   bindPrecisionSync?.(() => {
-    classPrecision = getConfig().precision ?? 64;
+    const precision = getConfig().precision;
+    validatePrecisionSetting(precision);
+    if (precision !== undefined) classPrecision = precision;
+    else if (!initialized) classPrecision = 64;
+    initialized = true;
   });
-  // MathJS exposes Decimal as the instance-specific constructor name.
-  class Decimal extends CompatBigNumber {}
+  // MathJS leaves the initial configuration readable and validates it when the
+  // Decimal factory is used. The constructor name is part of the shim surface.
+  class Decimal extends CompatBigNumber {
+    constructor(...args: ConstructorParameters<typeof CompatBigNumber>) {
+      readPrecision();
+      super(...args);
+    }
+  }
   Object.defineProperty(Decimal, INSTANCE_PRECISION_GETTER, {
-    value: () => classPrecision,
+    value: readPrecision,
     enumerable: false,
     configurable: true,
   });
   /** mathjs `BigNumber.precision` on the per-instance class (#1789). */
   Object.defineProperty(Decimal, 'precision', {
-    get(): number {
-      return classPrecision;
-    },
+    get: readPrecision,
     set(value: number) {
       classPrecision = value;
     },

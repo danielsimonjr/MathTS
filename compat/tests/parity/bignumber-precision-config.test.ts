@@ -1,0 +1,51 @@
+import { describe, expect, it } from 'vitest';
+import { all as mathjsAll, create as createMathjs } from 'mathjs';
+import { all, create, type MathJSConfig } from '../../src/index.js';
+
+// The MathJS declarations omit the BigNumber constructor and zero-argument config overload.
+type PrecisionOracle = Omit<ReturnType<typeof createMathjs>, 'config'> & {
+  BigNumber: { precision: number };
+  config(): { precision: number };
+  config(options: Partial<MathJSConfig>): unknown;
+};
+const createOracle = (options: Partial<MathJSConfig>): PrecisionOracle =>
+  createMathjs(mathjsAll, options) as unknown as PrecisionOracle;
+
+function outcome(run: () => unknown): unknown {
+  try {
+    return run();
+  } catch (error) {
+    if (!(error instanceof Error)) throw error;
+    return { className: error.constructor.name, message: error.message };
+  }
+}
+
+describe('compatibility BigNumber precision validation (#1852)', () => {
+  it.each(['x', '32', 0, -1, 2.5, 1e9 + 1, NaN, Infinity, null])(
+    'matches deferred BigNumber use and failed precision updates for %s',
+    (value) => {
+      const options = { precision: value } as unknown as Partial<MathJSConfig>;
+      const actual = create(all, options);
+      const reference = createOracle(options);
+      expect(actual.config().precision).toBe(reference.config().precision);
+      expect(outcome(() => actual.bignumber(2).toString())).toEqual(
+        outcome(() => reference.bignumber(2).toString())
+      );
+      expect(outcome(() => actual.BigNumber.precision)).toEqual(
+        outcome(() => reference.BigNumber.precision)
+      );
+
+      const live = create(all, { precision: 32 });
+      const oracle = createOracle({ precision: 32 });
+      expect(live.BigNumber.precision).toBe(oracle.BigNumber.precision);
+      expect(outcome(() => live.config(options))).toEqual(outcome(() => oracle.config(options)));
+      expect(live.config().precision).toBe(oracle.config().precision);
+      expect(live.BigNumber.precision).toBe(oracle.BigNumber.precision);
+      live.config({ precision: 17 });
+      oracle.config({ precision: 17 });
+      expect(live.bignumber(1).dividedBy(3).toString()).toBe(
+        oracle.bignumber(1).dividedBy(3).toString()
+      );
+    }
+  );
+});
