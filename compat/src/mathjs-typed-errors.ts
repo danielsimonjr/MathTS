@@ -361,7 +361,7 @@ export function createMathjsTypedError(
       }
     }
     if (next.length === 0) {
-      const expected = mergeExpected(matching, index);
+      const expected = expectedTypeOrder(fn, index, mergeExpected(matching, index));
       if (expected.length > 0) {
         const actual = mathjsTypeNames(args[index], tests);
         return withData(
@@ -378,7 +378,7 @@ export function createMathjsTypedError(
     hasRestParam(signature.params) ? Infinity : signature.params.length
   );
   if (args.length < Math.min(...lengths)) {
-    const expected = mergeExpected(matching, index);
+    const expected = expectedTypeOrder(fn, index, mergeExpected(matching, index));
     return withData(
       `Too few arguments in function ${fn} (expected: ${expected.join(' or ')}, index: ${args.length})`,
       { category: 'tooFewArgs', fn, index: args.length, expected }
@@ -444,6 +444,25 @@ export function installMathjsTypedErrors(typed: TypedRegistryLike): void {
     }
     throw error;
   };
+}
+
+interface FactoryTypedRegistry extends TypedRegistryLike {
+  _findType(name: string): {
+    test: (value: unknown) => boolean;
+    conversionsTo?: { from: string }[];
+  };
+  removeConversion(conversion: { from: string }): void;
+}
+
+/** Configure the native factory dispatcher for MathJS conversions and diagnostics. */
+export function installMathjsFactoryTypedErrors(typed: unknown): void {
+  const registry = typed as FactoryTypedRegistry;
+  // The native Fraction-to-number conversion is absent from MathJS's factory registry.
+  const conversion = registry
+    ._findType('number')
+    .conversionsTo?.find(({ from }) => from === 'Fraction');
+  if (conversion) registry.removeConversion(conversion);
+  installMathjsTypedErrors(registry);
 }
 
 /** The dispatch data that a typed function of the native dispatcher carries. */
@@ -563,6 +582,22 @@ const FIRST_PARAMETER_ORDERS: ReadonlyMap<string, string[]> = new Map([
     ],
   ],
   ['factorial', SCALAR_OR_COLLECTION_ORDER],
+  ['sqrt', ['number', 'Complex', 'BigNumber', 'Unit', 'bigint', 'Fraction', 'string', 'boolean']],
+  [
+    'unaryMinus',
+    [
+      'number',
+      'Complex',
+      'BigNumber',
+      'bigint',
+      'Fraction',
+      'Unit',
+      'Array',
+      'Matrix',
+      'string',
+      'boolean',
+    ],
+  ],
   [
     'isPrime',
     ['number', 'BigNumber', 'bigint', 'Array', 'Matrix', 'Fraction', 'string', 'boolean'],
@@ -652,6 +687,40 @@ function dataFromMessage(message: string): MathjsTypedErrorData | undefined {
   return undefined;
 }
 
+function expectedTypeOrder(name: string, index: number, expected: string[]): string[] {
+  const firstParameterOrder = index === 0 ? FIRST_PARAMETER_ORDERS.get(name) : undefined;
+  if (firstParameterOrder && sameMembers(expected, firstParameterOrder)) {
+    return firstParameterOrder.slice();
+  }
+  if (name === 'format' && index === 1) {
+    const order = [
+      'number',
+      'BigNumber',
+      'function',
+      'Object',
+      'bigint',
+      'Fraction',
+      'string',
+      'boolean',
+    ];
+    if (sameMembers(expected, order)) return order;
+  }
+  if (name === 'identity' || name === 'ones' || name === 'zeros') {
+    if (index === 1 && expected.length === 1 && expected[0] === 'string') {
+      return ['string', 'boolean'];
+    }
+    const order = (
+      name === 'identity'
+        ? 'number BigNumber string Array Matrix bigint Fraction boolean'
+        : 'Array Matrix number BigNumber string bigint boolean Fraction'
+    )
+      .split(' ')
+      .filter((type) => expected.includes(type));
+    if (sameMembers(expected, order)) return order;
+  }
+  return expected;
+}
+
 /**
  * Give a dispatch error of the native typed registry the type lists of mathjs
  * 15.3.0 (#1787). This is the boundary for the compat functions that wrap a native
@@ -736,12 +805,9 @@ export function toMathjsTypedError(
     }
   }
 
-  const firstParameterOrder = index === 0 ? FIRST_PARAMETER_ORDERS.get(name) : undefined;
+  expected = expectedTypeOrder(name, index, expected);
   if (name === 'quantileSeq' && index === 1 && sameMembers(expected, SCALAR_OR_COLLECTION_ORDER)) {
     expected = SCALAR_OR_COLLECTION_ORDER.slice();
-  }
-  if (firstParameterOrder && sameMembers(expected, firstParameterOrder)) {
-    expected = firstParameterOrder.slice();
   }
 
   // Count accepts boolean via string conversion even when the native error omits it.
@@ -768,21 +834,6 @@ export function toMathjsTypedError(
 
   if (index === 0 && options.name === 'erf' && name === 'name') {
     expected = expected.filter((type) => type !== 'BigNumber' && type !== 'Fraction');
-  }
-
-  if (name === 'identity' || name === 'ones' || name === 'zeros') {
-    if (index === 1 && expected.length === 1 && expected[0] === 'string') {
-      expected = ['string', 'boolean'];
-    } else {
-      const order = (
-        name === 'identity'
-          ? 'number BigNumber string Array Matrix bigint Fraction boolean'
-          : 'Array Matrix number BigNumber string bigint boolean Fraction'
-      )
-        .split(' ')
-        .filter((type) => expected.includes(type));
-      if (sameMembers(expected, order)) expected = order;
-    }
   }
 
   let message: string;

@@ -3,15 +3,12 @@ import { BigNumber } from './bignumber.js';
 import { mathjsFractionClass } from './mathjs-fraction-class.js';
 import { compatFractionFnExport } from './mathjs-compat-fraction.js';
 import { createTyped as createMathjsRegistry } from './mathjs-linalg/typed.js';
-import {
-  installMathjsTypedErrors,
-  toMathjsTypedError,
-  type TypedRegistryLike,
-} from './mathjs-typed-errors.js';
+import { installMathjsFactoryTypedErrors, toMathjsTypedError } from './mathjs-typed-errors.js';
 import { CompatComplexBase } from './mathjs-complex-prototype.js';
 import type { Complex } from '@danielsimonjr/mathts-core';
 import { compatTrigSignatures } from './complex-trig-signatures.js';
 import { editSignatureTable, type SignatureContext } from './mathjs-dispatch-signatures.js';
+import { createMathjsSymbolicEqual } from './mathjs-parity-1585.js';
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
 import { compatHelpDocForSearch, createCompatHelpClass } from './compat-help.js';
 import { assertDependencies, type JsonTypeTag } from '@danielsimonjr/mathts-core/internal';
@@ -172,7 +169,24 @@ const mathjsCreateRandom: CompatFactoryExports['createRandom'] = factories.creat
 const mathjsCreateMap: CompatFactoryExports['createMap'] = factories.createMap;
 const mathjsCreateFilter: CompatFactoryExports['createFilter'] = factories.createFilter;
 const mathjsCreateForEach: CompatFactoryExports['createForEach'] = factories.createForEach;
-const mathjsCreateSize: CompatFactoryExports['createSize'] = factories.createSize;
+const mathjsCreateSize: CompatFactoryExports['createSize'] = /* #__PURE__ */ new Proxy(
+  factories.createSize,
+  {
+    apply(target, receiver, [scope]) {
+      const sizeOf = Reflect.apply(target, receiver, [scope]);
+      const typed = scope.typed as (
+        name: string,
+        signatures: unknown
+      ) => (...args: unknown[]) => unknown;
+      const sizeDispatch = typed('size', sizeOf.signatures);
+      return new Proxy(sizeOf, {
+        apply(size, context, args) {
+          return Reflect.apply(args.length === 1 ? size : sizeDispatch, context, args);
+        },
+      });
+    },
+  }
+);
 const mathjsCreateSqueeze: CompatFactoryExports['createSqueeze'] = factories.createSqueeze;
 const mathjsCreateGetMatrixDataType: CompatFactoryExports['createGetMatrixDataType'] =
   factories.createGetMatrixDataType;
@@ -194,7 +208,7 @@ const mathjsCreateTyped = /* #__PURE__ */ factory(
   factories.createTyped.dependencies,
   (scope: Record<string, unknown>) => {
     const typed = factories.createTyped(scope);
-    installMathjsTypedErrors(typed as unknown as TypedRegistryLike);
+    installMathjsFactoryTypedErrors(typed);
     return typed;
   }
 ) as CompatFactoryExports['createTyped'];
@@ -2886,7 +2900,23 @@ const wienDisplacementDependencies: PhysicalConstantBundle<'createWienDisplaceme
   createWienDisplacement: selectedCreateWienDisplacement,
 };
 
-const mathjsCreateLeafCount: CompatFactoryExports['createLeafCount'] = factories.createLeafCount;
+const mathjsCreateLeafCount: CompatFactoryExports['createLeafCount'] = /* #__PURE__ */ new Proxy(
+  factories.createLeafCount,
+  {
+    apply(target, receiver, [scope]) {
+      if (typeof scope?.typed !== 'function') return Reflect.apply(target, receiver, [scope]);
+      const typed = new Proxy(scope.typed as (...args: unknown[]) => unknown, {
+        apply(dispatch, context, args) {
+          // The selected parser registers string-to-Node conversion on this registry.
+          // A separate string signature would also accept booleans through string conversion.
+          const { Node } = args[1] as { Node: unknown };
+          return Reflect.apply(dispatch, context, [args[0], { Node }]);
+        },
+      });
+      return Reflect.apply(target, receiver, [{ ...scope, typed }]);
+    },
+  }
+);
 const leafCountDependencies: UnaryBundle<'createLeafCount'> & {
   parseDependencies: typeof parseDependencies;
 } = {
@@ -3763,8 +3793,12 @@ const simplifyDependencies: UnaryBundle<'createSimplify'> & {
   createSimplify: mathjsCreateSimplify,
 };
 
-const mathjsCreateSymbolicEqual: CompatFactoryExports['createSymbolicEqual'] =
-  factories.createSymbolicEqual;
+const mathjsCreateSymbolicEqual = /* #__PURE__ */ factory(
+  factories.createSymbolicEqual.fn,
+  factories.createSymbolicEqual.dependencies,
+  (scope: Record<string, unknown>) =>
+    createMathjsSymbolicEqual(scope as unknown as Parameters<typeof createMathjsSymbolicEqual>[0])
+) as CompatFactoryExports['createSymbolicEqual'];
 const symbolicEqualDependencies: UnaryBundle<'createSymbolicEqual'> & {
   OperatorNodeDependencies: typeof OperatorNodeDependencies;
   parseDependencies: typeof parseDependencies;
