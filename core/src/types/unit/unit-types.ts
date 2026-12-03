@@ -166,6 +166,7 @@ export interface CreateUnitDefObject {
 /** Config object the Unit factory reads (`config` dep + `on('config')`). */
 export interface UnitConfig {
   number: string;
+  precision?: number;
   predictable?: boolean;
 }
 

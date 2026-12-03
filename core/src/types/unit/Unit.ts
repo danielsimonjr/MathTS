@@ -3244,13 +3244,28 @@ const buildUnitClass =
      * @param config
      */
     function calculateAngleValues(config: UnitConfig): void {
-      for (const key in UNITS) {
-        if (!hasOwnProperty(UNITS, key)) continue;
-        const exact = UNITS[key].exact;
-        if (exact === undefined || irrationalPower(exact, 'pi') === 0) continue;
-        UNITS[key].value =
-          (config.number === 'BigNumber' ? exactToBigNumber(exact) : undefined) ??
-          roundExactScale(exact);
+      const previousPrecision = CoreBigNumber.precision;
+      const precision = config.precision ?? previousPrecision;
+      // Round the configured factor once, before it is used to normalize a reading.
+      const guardDigits = !useExactScales && config.number === 'BigNumber' ? 16 : 0;
+      if (guardDigits) CoreBigNumber.config({ precision: precision + guardDigits });
+      try {
+        for (const key in UNITS) {
+          if (!hasOwnProperty(UNITS, key)) continue;
+          const exact = UNITS[key].exact;
+          if (exact === undefined || irrationalPower(exact, 'pi') === 0) continue;
+          const value = config.number === 'BigNumber' ? exactToBigNumber(exact) : undefined;
+          UNITS[key].value =
+            value === undefined
+              ? roundExactScale(exact)
+              : guardDigits
+                ? (bigNumberFromText(
+                    CoreBigNumber.parse(value.toString()).toSignificantDigits(precision).toString()
+                  ) as unknown as Numeric)
+                : value;
+        }
+      } finally {
+        if (guardDigits) CoreBigNumber.config({ precision: previousPrecision });
       }
     }
 
