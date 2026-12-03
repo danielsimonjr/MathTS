@@ -1,0 +1,1 @@
+- Reused native BigNumber radix formatting for compatible binary, octal, and hexadecimal output.
