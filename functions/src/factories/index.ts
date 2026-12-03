@@ -460,7 +460,7 @@ import { createCtranspose } from '../matrix/ctranspose.js';
 import { createIdentity } from '../matrix/identity.js';
 import { createZeros } from '../matrix/zeros.js';
 import { createOnes } from '../matrix/ones.js';
-import { createDiag } from '../matrix/diag.js';
+import { createDiag, createDiagForCompat } from '../matrix/diag.js';
 import { createKron } from '../matrix/kron.js';
 import { createMatrixFromFunction } from '../matrix/matrixFromFunction.js';
 import { createMatrixFromColumns } from '../matrix/matrixFromColumns.js';
@@ -3866,7 +3866,7 @@ function compatFactoryExports(): {
     createXor,
     createAdd: createSelectedAdd,
     createSubtract: createCompatSubtract,
-    createDiag,
+    createDiag: createDiagForCompat,
     createIdentity,
     createMatrixFromColumns: createSelectedMatrixFromColumns,
     createMatrixFromRows: createSelectedMatrixFromRows,
