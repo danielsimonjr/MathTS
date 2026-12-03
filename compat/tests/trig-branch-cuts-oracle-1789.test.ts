@@ -13,6 +13,7 @@
  */
 import * as reference from 'mathjs';
 import { describe, it, expect } from 'vitest';
+import * as namedCompat from '../src/index.js';
 import { create, all } from '../src/index.js';
 
 /** The part of a math instance these tests call; one commented cast per library. */
@@ -728,9 +729,19 @@ const SWEEP_CONFIGS: Record<string, unknown>[] = [
 ];
 
 describe('#1789 adversarial trig sweep, compared with mathjs', () => {
-  for (const config of SWEEP_CONFIGS) {
-    describe(`config ${JSON.stringify(config)}`, () => {
-      const pair = instances(config);
+  const configurations = SWEEP_CONFIGS.map((config) => ({
+    label: JSON.stringify(config),
+    pair: instances(config),
+  }));
+  configurations.push({
+    label: 'named exports',
+    pair: {
+      oracle: reference as unknown as MathLike,
+      compat: namedCompat as unknown as MathLike,
+    },
+  });
+  for (const { label, pair } of configurations) {
+    describe(label, () => {
       for (const name of FUNCTIONS) {
         it(`${name}: numbers, booleans, Complex and BigNumber`, () => {
           const diffs: string[] = [];
@@ -753,7 +764,7 @@ describe('#1789 adversarial trig sweep, compared with mathjs', () => {
   }
 
   it('ran the oracle comparisons', () => {
-    // 5 configs x 24 functions x (34 reals + 2 booleans + 225 Complex + 20 BigNumber).
-    expect(oracleComparisons).toBeGreaterThanOrEqual(5 * 24 * 281);
+    // 6 configurations x 24 functions x (34 reals + 2 booleans + 225 Complex + 20 BigNumber).
+    expect(oracleComparisons).toBeGreaterThanOrEqual(6 * 24 * 281);
   });
 });
