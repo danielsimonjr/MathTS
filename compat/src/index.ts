@@ -1215,14 +1215,8 @@ export function create(
       }
       return mathFunctions.boolean(...args);
     }),
-    bigint: withMaxArity('bigint', 1, (...args: unknown[]) => {
-      if (args.length === 0) return 0n;
-      if (args.length === 1 && isComplex(args[0])) {
-        throw new TypeError(
-          'Unexpected type of argument in function bigint (expected: number or BigNumber or bigint or Fraction or string or Array or Matrix or boolean or null, actual: Complex, index: 0)'
-        );
-      }
-      return (mathFunctions.bigint as (...a: unknown[]) => unknown)(...args);
+    bigint: mathFunctions.factory_compatBridge.compatFactoryExports().createBigint({
+      typed: mathFunctions.factory_compatBridge.createCompatTyped(),
     }),
     ...g18Surface,
     range: g18Range,
@@ -1937,7 +1931,7 @@ export * from './symbolic-algebra-exports.js';
 // G02 (#1550, #1583, #1588): the named mathjs-shaped adapters shadow the native
 // re-exports above (an explicit export wins over a star export).
 export { compatArgDefault as arg };
-export { namedAtan2 as atan2 } from './named-dispatch-exports.js';
+export { namedAtan2 as atan2, namedBigint as bigint } from './named-dispatch-exports.js';
 
 // These four names are also star-exported by ./shims.js (the G03 sign-predicate
 // wrappers). The explicit re-export keeps the functions implementation winning,
