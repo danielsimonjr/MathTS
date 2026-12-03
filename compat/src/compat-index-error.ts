@@ -25,6 +25,7 @@ export const CompatIndexError = /* #__PURE__ */ (() => {
     return projectIndexError(new NativeIndexError(...args));
   };
   Object.defineProperty(target, 'name', { value: 'IndexError', configurable: true });
+  Object.defineProperty(target, 'length', { value: 3 });
   target.prototype = indexPrototype;
   return target as unknown as typeof NativeIndexError;
 })();
