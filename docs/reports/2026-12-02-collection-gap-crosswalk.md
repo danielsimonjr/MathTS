@@ -51,24 +51,24 @@ The four table rows account for 45 positions. #2048 also tests `std[2]` and
 `variance[2]` as scalar axes and `std[3]` and `variance[3]` as normalization
 controls. Those four positions bring the evidence-backed total to 49.
 
-## Remaining positions in this crosswalk
+## Verified rounding and typed buffers
 
-The shared inventory still reports three rounding positions. Existing tests
-exercise Array rounding and direct boxed-matrix cases, including
-[`factory-signatures-1860.test.ts`](../../functions/tests/factory-signatures-1860.test.ts)
-and [`issue-968-items.test.ts`](../../functions/tests/issue-968-items.test.ts).
-The remaining work is to verify the matrix-package overload with a precision
-argument through both direct calls and expressions.
+[#2060](https://github.com/danielsimonjr/MathTS/pull/2060) covers the remaining
+three fixture-gap entries, `ceil[1]`, `fix[1]` and `floor[1]`. Its fixtures check
+values, shape and native matrix storage through direct calls and expressions.
+All 52 original fixture gaps now have dedicated evidence.
 
-| Position   | #2048 fixture                                          |
-| ---------- | ------------------------------------------------------ |
-| `ceil[1]`  | `ceil(1.234, 2)` tests the scalar precision argument.  |
-| `fix[1]`   | `fix(-1.234, 2)` tests the scalar precision argument.  |
-| `floor[1]` | `floor(1.234, 2)` tests the scalar precision argument. |
+The inventory also identifies a typed-buffer position at `lgamma[1]`.
+The crosswalk test compares the public `Float64Array` overload against SciPy
+`special.gammaln`. Expressions consume the typed result by indexing its
+elements and reading its shape.
 
-`gcd(18, 12, input)` has committed direct and expression numerical evidence with a
-matrix-package sparse input. The observed boxed result family is tracked in #2005.
+`gcd(18, 12, input)` has direct and expression numerical evidence with a
+matrix-package sparse input. The observed boxed result family is tracked in
+#2005. The mixed `kron` test exercises the native sparse right operand using the
+overload declared in #2057.
 
-The mixed `kron` case also exposes a declaration gap. Its runtime accepts a
-matrix-package sparse right operand, while the factory overload currently lists
-Arrays and boxed matrices. The fixture verifies runtime dispatch.
+The broader audit in #1873 still covers positions declared only with unconstrained
+types. That group includes type predicates, metadata and callbacks, as well as
+collection operations such as `compareNatural`. The inventory identifies those
+positions for review of their individual contracts.
