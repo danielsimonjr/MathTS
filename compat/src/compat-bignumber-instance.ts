@@ -86,12 +86,10 @@ function validatePrecisionSetting(precision: number | undefined): void {
  * does not write the module-level `NativeBigNumber` config.
  *
  * @param getConfig - Active compat instance configuration slice.
- * @param usesOverlay - Whether method calls must run inside `runWithConfig`.
  * @param bindPrecisionSync - Receives the function `config()` calls when precision changes.
  */
 export function createInstanceBigNumberClass(
   getConfig: () => RunWithConfigOverlay,
-  usesOverlay: () => boolean,
   bindPrecisionSync?: (apply: () => void) => void
 ): InstanceBigNumberCtor {
   let classPrecision = getConfig().precision ?? 64;
@@ -150,10 +148,12 @@ export function createInstanceBigNumberClass(
         // the instance config: a nested one would reset the precision to the
         // instance's and round the intermediate values (#1789: `tanh`, `atanh`
         // and `acos` lost their last digits on every instance with an overlay).
-        if (scopedMethodDepth > 0 || !usesOverlay()) return run();
+        if (scopedMethodDepth > 0) return run();
         scopedMethodDepth += 1;
         try {
-          return runWithConfig(getConfig(), run);
+          return classPrecision === NativeBigNumber.precision
+            ? run()
+            : runWithConfig({ ...getConfig(), precision: classPrecision }, run);
         } finally {
           scopedMethodDepth -= 1;
         }
