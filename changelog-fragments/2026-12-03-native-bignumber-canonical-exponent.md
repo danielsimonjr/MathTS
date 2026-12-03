@@ -1,0 +1,1 @@
+- Canonicalized zero exponents in native BigNumber construction and removed the corresponding repair from the MathJS shim.

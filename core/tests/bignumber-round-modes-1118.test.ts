@@ -178,3 +178,9 @@ it('formats radix precision and finds bounded rational approximations (#1876)', 
   expect(String(new BigNumber('0.4').toFraction(3))).toBe('1,3');
   expect(() => x.toFraction(0)).toThrow();
 });
+
+it('stores one canonical zero exponent when rounding to an integer', () => {
+  const rounded = new BigNumber('2.25').round(0);
+  expect(rounded).toEqual(new BigNumber(2));
+  expect(new BigNumber('-2.25').round(-0)).toEqual(new BigNumber(-2));
+});
