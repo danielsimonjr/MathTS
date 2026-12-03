@@ -54,14 +54,10 @@ export const OUTSIDE: {
       label.includes(' cm'),
   },
   {
-    // With `number: 'Fraction'` a Unit holds a Fraction, and compat `multiply(unit, 3)`
-    // and `divide(unit, 3)` throw `Invalid argument` (on main too): the Unit class, not a
-    // statistic. Every statistic of units divides or multiplies by a number.
-    reason: "statistics of units with number: 'Fraction'",
+    // The Fraction-mode standard deviation formats as a number-valued Unit.
+    reason: "std of compatible units with number: 'Fraction'",
     matches: (label, configName) =>
-      configName === 'number: Fraction' &&
-      (/ (cm|inch|kg|m)[\],)]/.test(label) ||
-        label.endsWith('of quantities with compatible units')),
+      configName === 'number: Fraction' && label === 'std of quantities with compatible units',
   },
   {
     // With a BigNumber or Fraction number type the parser reads the dimension `2` as a
@@ -72,15 +68,6 @@ export const OUTSIDE: {
     matches: (label, configName) =>
       (configName === 'number: BigNumber' || configName === 'number: Fraction') &&
       label.endsWith('in the specified dimension in the parser'),
-  },
-  {
-    // The same Unit arithmetic for a BigNumber-valued Unit next to a Fraction.
-    reason: "corr of Fractions with units with number: 'BigNumber'",
-    matches: (label, configName) =>
-      configName === 'number: BigNumber' &&
-      label.startsWith('corr(') &&
-      label.includes('frac ') &&
-      label.includes(' cm'),
   },
 ];
 
@@ -126,8 +113,7 @@ export function mismatches(
 export const EXPECTED_OUTSIDE_COUNTS: Record<string, number> = {
   'corr of a matrix with an empty row: pow([], 2)': 24,
   'corr of a non-finite list with units: a Unit with a non-finite value': 36,
-  "statistics of units with number: 'Fraction'": 1300,
-  "corr of Fractions with units with number: 'BigNumber'": 18,
+  "std of compatible units with number: 'Fraction'": 1,
   'quantileSeq in the parser with a BigNumber or Fraction dimension': 2,
 };
 
