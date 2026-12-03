@@ -61,8 +61,41 @@ function forward<T>(name: string): T {
 export const namedAtan2: typeof import('./shims.js').atan2 = /* #__PURE__ */ forward('atan2');
 
 type Reexports = typeof import('./function-reexports.js');
+
+/** The named bigint uses the typed conversion of the default instance. */
+export const namedBigint: Reexports['bigint'] = /* #__PURE__ */ forward('bigint');
+
+/** The named boolean uses the typed conversion of the default instance. */
+export const namedBoolean: Reexports['boolean'] = /* #__PURE__ */ forward('boolean');
+
 /** The declared type of the nine named relational exports. */
 type Relational = (...args: unknown[]) => unknown;
+
+// These entry points share the default instance’s branch cuts and typed dispatch.
+export const namedSin: (typeof import('./shims.js'))['sin'] = /* #__PURE__ */ forward('sin');
+export const namedCos: (typeof import('./shims.js'))['cos'] = /* #__PURE__ */ forward('cos');
+export const namedTan: (typeof import('./shims.js'))['tan'] = /* #__PURE__ */ forward('tan');
+export const namedCot: Reexports['cot'] = /* #__PURE__ */ forward('cot');
+export const namedSec: Reexports['sec'] = /* #__PURE__ */ forward('sec');
+export const namedCsc: Reexports['csc'] = /* #__PURE__ */ forward('csc');
+export const namedAsin: (typeof import('./shims.js'))['asin'] = /* #__PURE__ */ forward('asin');
+export const namedAcos: (typeof import('./shims.js'))['acos'] = /* #__PURE__ */ forward('acos');
+export const namedAtan: (typeof import('./shims.js'))['atan'] = /* #__PURE__ */ forward('atan');
+export const namedAcot: Reexports['acot'] = /* #__PURE__ */ forward('acot');
+export const namedAsec: Reexports['asec'] = /* #__PURE__ */ forward('asec');
+export const namedAcsc: Reexports['acsc'] = /* #__PURE__ */ forward('acsc');
+export const namedSinh: Reexports['sinh'] = /* #__PURE__ */ forward('sinh');
+export const namedCosh: Reexports['cosh'] = /* #__PURE__ */ forward('cosh');
+export const namedTanh: Reexports['tanh'] = /* #__PURE__ */ forward('tanh');
+export const namedCoth: Reexports['coth'] = /* #__PURE__ */ forward('coth');
+export const namedSech: Reexports['sech'] = /* #__PURE__ */ forward('sech');
+export const namedCsch: Reexports['csch'] = /* #__PURE__ */ forward('csch');
+export const namedAsinh: Reexports['asinh'] = /* #__PURE__ */ forward('asinh');
+export const namedAcosh: Reexports['acosh'] = /* #__PURE__ */ forward('acosh');
+export const namedAtanh: Reexports['atanh'] = /* #__PURE__ */ forward('atanh');
+export const namedAcoth: Reexports['acoth'] = /* #__PURE__ */ forward('acoth');
+export const namedAsech: Reexports['asech'] = /* #__PURE__ */ forward('asech');
+export const namedAcsch: Reexports['acsch'] = /* #__PURE__ */ forward('acsch');
 
 const forwardedAdd: Arithmetic.CompatAdd = /* #__PURE__ */ forward('add');
 const forwardedSubtract: Arithmetic.CompatSubtract = /* #__PURE__ */ forward('subtract');
@@ -218,35 +251,3 @@ export const namedCumsum: Reexports['cumsum'] = /* #__PURE__ */ forward('cumsum'
 export const namedPolynomialRoot: typeof import('@danielsimonjr/mathts-functions').polynomialRoot =
   /* #__PURE__ */ forward('polynomialRoot');
 export const namedDiag: Reexports['diag'] = /* #__PURE__ */ forward('diag');
-
-// These entry points share the default instance’s branch cuts and typed dispatch.
-export const namedSin: (typeof import('./shims.js'))['sin'] = /* #__PURE__ */ forward('sin');
-export const namedCos: (typeof import('./shims.js'))['cos'] = /* #__PURE__ */ forward('cos');
-export const namedTan: (typeof import('./shims.js'))['tan'] = /* #__PURE__ */ forward('tan');
-export const namedCot: Reexports['cot'] = /* #__PURE__ */ forward('cot');
-export const namedSec: Reexports['sec'] = /* #__PURE__ */ forward('sec');
-export const namedCsc: Reexports['csc'] = /* #__PURE__ */ forward('csc');
-export const namedAsin: (typeof import('./shims.js'))['asin'] = /* #__PURE__ */ forward('asin');
-export const namedAcos: (typeof import('./shims.js'))['acos'] = /* #__PURE__ */ forward('acos');
-export const namedAtan: (typeof import('./shims.js'))['atan'] = /* #__PURE__ */ forward('atan');
-export const namedAcot: Reexports['acot'] = /* #__PURE__ */ forward('acot');
-export const namedAsec: Reexports['asec'] = /* #__PURE__ */ forward('asec');
-export const namedAcsc: Reexports['acsc'] = /* #__PURE__ */ forward('acsc');
-export const namedSinh: Reexports['sinh'] = /* #__PURE__ */ forward('sinh');
-export const namedCosh: Reexports['cosh'] = /* #__PURE__ */ forward('cosh');
-export const namedTanh: Reexports['tanh'] = /* #__PURE__ */ forward('tanh');
-export const namedCoth: Reexports['coth'] = /* #__PURE__ */ forward('coth');
-export const namedSech: Reexports['sech'] = /* #__PURE__ */ forward('sech');
-export const namedCsch: Reexports['csch'] = /* #__PURE__ */ forward('csch');
-export const namedAsinh: Reexports['asinh'] = /* #__PURE__ */ forward('asinh');
-export const namedAcosh: Reexports['acosh'] = /* #__PURE__ */ forward('acosh');
-export const namedAtanh: Reexports['atanh'] = /* #__PURE__ */ forward('atanh');
-export const namedAcoth: Reexports['acoth'] = /* #__PURE__ */ forward('acoth');
-export const namedAsech: Reexports['asech'] = /* #__PURE__ */ forward('asech');
-export const namedAcsch: Reexports['acsch'] = /* #__PURE__ */ forward('acsch');
-
-/** The named bigint uses the typed conversion of the default instance. */
-export const namedBigint: Reexports['bigint'] = /* #__PURE__ */ forward('bigint');
-
-/** The named boolean uses the typed conversion of the default instance. */
-export const namedBoolean: Reexports['boolean'] = /* #__PURE__ */ forward('boolean');
