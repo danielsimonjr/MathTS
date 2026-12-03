@@ -57,13 +57,13 @@ export function defaultInstanceMember(name: string): unknown {
 }
 
 /** Evaluate an expression or a collection in the default compatibility instance. */
-const defaultEvaluate = ((...args: unknown[]) =>
+const evaluate = ((...args: unknown[]) =>
   (getDefaultInstance().evaluate as (...args: unknown[]) => unknown)(
     ...args
   )) as typeof mathFunctions.evaluate;
 
 /** Compile an expression or a collection in the default compatibility instance. */
-const defaultCompile = ((...args: unknown[]) =>
+const compile = ((...args: unknown[]) =>
   (getDefaultInstance().compile as (...args: unknown[]) => unknown)(
     ...args
   )) as typeof mathFunctions.compile;
@@ -109,7 +109,7 @@ export const Parser = /* #__PURE__ */ new Proxy(
 );
 
 /** Create a compatibility parser with its own retained scope. */
-const defaultParser = ((...args: unknown[]) =>
+const parser = ((...args: unknown[]) =>
   (getDefaultInstance().parser as (...a: unknown[]) => unknown)(...args)) as (
   options?: PhysicsEvaluateOptions
 ) => CompatParser;
@@ -134,10 +134,10 @@ const defaultChainConstructor = /* #__PURE__ */ (() => defaultChainApi.Chain)();
 export {
   defaultChainConstructor as Chain,
   defaultChain as chain,
-  defaultCompile as compile,
-  defaultEvaluate as evaluate,
+  compile,
+  evaluate,
   defaultParse as parse,
-  defaultParser as parser,
+  parser,
 };
 
 /** Read the configuration for MathJS-compatible named imports. */
