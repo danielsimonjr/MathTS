@@ -153,6 +153,7 @@ import { compatMathjsSolveODE } from './mathjs-parity-g05.js';
 import { createCompatGeometry } from './mathjs-geometry-parity.js';
 import {
   bindDefaultInstanceSource,
+  moduleDefaults,
   Chain,
   chain,
   compile,
@@ -206,6 +207,10 @@ import {
 import { mathjsStatisticsOverrides } from './mathjs-statistics.js';
 import { sharedKernelFunction } from './mathjs-shared-kernel.js';
 import { bindSparseCellZeroTest } from './sparse-structural-zero.js';
+import {
+  withSparseConstructorTolerance,
+  withSparseFactoryTolerance,
+} from './compat-sparse-construction.js';
 
 // =============================================================================
 // Configuration
@@ -692,6 +697,7 @@ export function create(
   };
   const createdWithCustomConfig = instanceConfigUsesOverlay(configBaseline, defaultsAtCreate);
   const currentConfig: MathJSConfig = { ...configBaseline };
+  const readSparseTolerances = () => currentConfig;
 
   const booleanTyped = mathFunctions.factory_compatBridge.createCompatTyped();
   for (const to of ['number', 'BigNumber']) {
@@ -895,8 +901,8 @@ export function create(
     complex: shims.complex,
     fraction: shims.fraction,
     bignumber: scopedBignumber,
-    matrix: shims.matrix,
-    sparse: shims.sparse,
+    matrix: withSparseFactoryTolerance(shims.matrix, readSparseTolerances, true),
+    sparse: withSparseFactoryTolerance(shims.sparse, readSparseTolerances),
     // mathjs rejects a BigNumber symbolic order before the numeric kernel.
     // A real SparseMatrix (sparse() clones) reaches that check; a BigNumber
     // order must stay a typed-function TypeError, matching mathjs 15.3.0.
@@ -1744,7 +1750,10 @@ export function create(
   instance.BigNumber = instanceBigNumberClass;
   instance.Matrix = compatMatrixConstructors.Matrix;
   instance.DenseMatrix = compatMatrixConstructors.DenseMatrix;
-  instance.SparseMatrix = compatMatrixConstructors.SparseMatrix;
+  instance.SparseMatrix = withSparseConstructorTolerance(
+    compatMatrixConstructors.SparseMatrix,
+    readSparseTolerances
+  );
   instance.ImmutableDenseMatrix = compatMatrixConstructors.ImmutableDenseMatrix;
   instance.FibonacciHeap = compatMatrixConstructors.FibonacciHeap;
   const canonicalI = new CompatComplexBase(0, 1);
@@ -2152,8 +2161,16 @@ export function isFraction(value: unknown): value is MathjsFraction {
   return isMathjsFraction(value) || isCoreFraction(value);
 }
 
-// Re-export matrix types
 export { DenseMatrix, SparseMatrix } from '@danielsimonjr/mathts-matrix';
+
+const namedSparseTolerance = () => moduleDefaults;
+const namedSparse = /* #__PURE__ */ withSparseFactoryTolerance(shims.sparse, namedSparseTolerance);
+const namedMatrix = /* #__PURE__ */ withSparseFactoryTolerance(
+  shims.matrix,
+  namedSparseTolerance,
+  true
+);
+export { namedSparse as sparse, namedMatrix as matrix };
 
 // Re-export parallel utilities
 export { computePool } from '@danielsimonjr/mathts-parallel';

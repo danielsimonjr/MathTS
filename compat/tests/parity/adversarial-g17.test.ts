@@ -420,8 +420,7 @@ describe('G17 arithmetic whose result is a typed zero (#1582)', () => {
 });
 
 describe('G17 controls: a number sparse matrix is unchanged', () => {
-  // These must pass on both trees. A number uses the exact `=== 0`, so the dogfood-1169
-  // pins hold and tiny values such as 1e-100 stay stored.
+  // A zero absolute tolerance keeps tiny nonzero values in the compatibility surface.
   it('sparse([[3, 0], [5, 0]]).density() is 0.5', () => {
     expect(
       compat()
@@ -433,9 +432,9 @@ describe('G17 controls: a number sparse matrix is unchanged', () => {
     ).toBe(0.5);
   });
 
-  it('a tiny number 1e-100 stays stored (exact === 0, not absTol)', () => {
+  it('a tiny number stays stored when the absolute tolerance is zero', () => {
     expect(
-      compat()
+      compat({ absTol: 0 })
         .sparse([
           [1e-100, 0],
           [1, 1],
