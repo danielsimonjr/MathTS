@@ -585,7 +585,7 @@ import { createLog } from '../arithmetic/log.js';
 import { createCatalan } from '../combinatorics/catalan.js';
 
 // matrix
-import { createConcat } from '../matrix/concat.js';
+import { createConcatForCompat, createConcat } from '../matrix/concat.js';
 import { createInv } from '../matrix/inv.js';
 import { createMapSlices, createCompatMapSlices } from '../matrix/mapSlices.js';
 import { createCompatResize, createResize } from '../matrix/resize.js';
@@ -3845,7 +3845,7 @@ function compatFactoryExports(): {
     createMatrix: createSelectedMatrix,
     createEqual,
     createIsInteger,
-    createConcat,
+    createConcat: createConcatForCompat,
     createAtan2,
     createBitAnd,
     createBitOr,

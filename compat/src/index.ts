@@ -1,3 +1,4 @@
+import { createConcatForShim } from './compat-concat-typed.js';
 /**
  * @danielsimonjr/mathts-compat - mathjs Compatibility Layer
  *
@@ -50,7 +51,6 @@ import {
 import {
   createCompatMap,
   createCompatMatrixFromFunction,
-  createCompatConcat,
   createCompatRangeDispatch,
   createCompatReshape,
   guardCompatRangeZeroStep,
@@ -1359,7 +1359,7 @@ export function create(
         ImmutableDenseMatrix: compatMatrixConstructors.ImmutableDenseMatrix,
       });
     }),
-    concat: createCompatConcat(mathFunctions.concat as (...args: unknown[]) => unknown),
+    concat: createConcatForShim({ matrix: shims.matrix, isInteger: mathFunctions.isInteger }),
     resize: (...args: unknown[]) => {
       if (args.length < 2 || args.length > 3) {
         throw new instanceSymbols.ArgumentsError('resize', args.length, 2, 3);
@@ -1910,6 +1910,7 @@ export {
   namedIntersect as intersect,
 } from './mathjs-geometry-parity.js';
 
+export { namedConcat as concat } from './named-dispatch-exports.js';
 export * from './named-symbols.js';
 export * from './native-factory-exports.js';
 export * from './constant-factory-exports.js';

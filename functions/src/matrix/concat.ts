@@ -16,10 +16,11 @@ interface ConcatDependencies {
 const name = 'concat';
 const dependencies = ['typed', 'matrix', 'isInteger'];
 
-export const createConcat = /* #__PURE__ */ factory(
-  name,
-  dependencies,
-  ({ typed, matrix, isInteger }: ConcatDependencies) => {
+export const createConcat = /* #__PURE__ */ createConcatFactory(false);
+export const createConcatForCompat = /* #__PURE__ */ createConcatFactory(true);
+
+function createConcatFactory(validateAfterOperands: boolean) {
+  return factory(name, dependencies, ({ typed, matrix, isInteger }: ConcatDependencies) => {
     /**
      * Concatenate two or more matrices.
      *
@@ -62,8 +63,10 @@ export const createConcat = /* #__PURE__ */ factory(
 
         let dim = -1; // zero-based dimension
         if (hasDim) {
-          dim = (lastArg as { valueOf(): number }).valueOf(); // change BigNumber to number
-          if (!isInteger(dim)) {
+          dim = validateAfterOperands
+            ? Number(lastArg)
+            : (lastArg as { valueOf(): number }).valueOf();
+          if (!validateAfterOperands && !isInteger(dim)) {
             throw new TypeError('Integer number expected for dimension');
           }
         }
@@ -99,6 +102,13 @@ export const createConcat = /* #__PURE__ */ factory(
           }
         }
 
+        if (validateAfterOperands && hasDim) {
+          if (!isInteger(dim)) {
+            throw new TypeError('Integer number expected for dimension');
+          }
+          if (dim < 0) validateDimension(dim, prevDim + 1);
+        }
+
         if (matrices.length === 0) {
           throw new SyntaxError('At least one matrix expected');
         }
@@ -121,5 +131,5 @@ export const createConcat = /* #__PURE__ */ factory(
         return args.join('');
       },
     });
-  }
-);
+  });
+}

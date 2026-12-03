@@ -108,6 +108,7 @@ const forwardedNum: typeof import('./instance-symbols.js').instanceSymbols.num =
 const forwardedDen: typeof import('./instance-symbols.js').instanceSymbols.den =
   /* #__PURE__ */ forward('den');
 const forwardedNorm: Reexports['norm'] = /* #__PURE__ */ forward('norm');
+export const namedConcat: Reexports['concat'] = /* #__PURE__ */ forward('concat');
 const forwardedResize: Reexports['resize'] = /* #__PURE__ */ forward('resize');
 const forwardedDotMultiply: Reexports['dotMultiply'] = /* #__PURE__ */ forward('dotMultiply');
 const forwardedDotDivide: Reexports['dotDivide'] = /* #__PURE__ */ forward('dotDivide');
