@@ -26,7 +26,12 @@ import {
 import { compatMatrixConstructors, instanceSymbols } from './instance-symbols.js';
 import { compatPartitionSelect } from './compat-partition-select.js';
 import { compatFlatten } from './compat-flatten.js';
-import { setCompatSparseBignumberFactory } from './compat-sparse-matrix.js';
+import { readCompatibilityDefaults } from './compat-default-config.js';
+import {
+  bindDefaultBigNumberConfig,
+  createInstanceBigNumberSource,
+  defaultInstanceConfig,
+} from './compat-instance-bignumber-source.js';
 import { lazyDefaultObject } from './lazy-default-object.js';
 import * as allFactories from './all-factories.js';
 import { isBigNumberLike } from './foreign-decimal.js';
@@ -40,14 +45,12 @@ import { shims } from './shims-namespace.js';
 import {
   BigNumber as CompatBigNumberCtor,
   compatDecimalResult,
-  createCompatBignumberShim,
   promoteBooleanScalarsForBigNumber,
   type CompatDecimalBigNumberCtor,
 } from './bignumber.js';
 import {
   instanceConfigScope,
   createCompatDiag,
-  createInstanceBigNumberClass,
   normalizeCompatRangeResult,
 } from './compat-bignumber-instance.js';
 import {
@@ -220,28 +223,6 @@ import {
 import type { MathJSConfig, FunctionsRuntimeConfig as RuntimeConfig } from './config-types.js';
 
 export type { MathJSConfig } from './config-types.js';
-
-/**
- * Default configuration
- */
-const defaultConfig: MathJSConfig = {
-  precision: 64,
-  matrix: 'Matrix',
-  number: 'number',
-  // No `epsilon` key (#1788): mathjs 15.3.0 has none in its config, and `config()` reads a
-  // given `epsilon` as the deprecated way to set `relTol` and `absTol`. With a default
-  // `epsilon` here, `math.config(math.config())` (save and restore) reset both tolerances
-  // to the default and printed the deprecation warning.
-  randomSeed: null,
-};
-
-/** Read the native settings that provide defaults for a compatibility instance. */
-function readCompatibilityDefaults(): MathJSConfig {
-  const defaults: MathJSConfig = { ...mathFunctions.config(), ...defaultConfig };
-  // Include native-only settings only when the caller explicitly supplies them.
-  delete defaults.deterministic;
-  return defaults;
-}
 
 /** BigNumber ctor used for promotion in instance-scoped wrappers (#1780). */
 /** When false, wrapped calls skip `runWithConfig` (instance config unchanged since create). */
@@ -446,7 +427,7 @@ const withBigNumberPrecision = (precision: number, build: () => unknown): unknow
 const compatArgDefault = createCompatArg(
   mathFunctions.arg as (...args: unknown[]) => unknown,
   CompatBigNumberCtor,
-  () => defaultConfig.precision ?? 64,
+  () => 64,
   withBigNumberPrecision,
   () => Math.PI
 );
@@ -691,6 +672,14 @@ export function create(
   factories?: CompatFactoryInput,
   config: Partial<MathJSConfig> = {}
 ): MathInstance {
+  return createInstance(factories, config);
+}
+
+function createInstance(
+  factories: CompatFactoryInput | undefined,
+  config: Partial<MathJSConfig>,
+  isDefault = false
+): MathInstance {
   bindCompatMatrixPromotion({
     DenseMatrix: compatMatrixConstructors.DenseMatrix,
     SparseMatrix: compatMatrixConstructors.SparseMatrix,
@@ -810,24 +799,11 @@ export function create(
     return overlayNeeded;
   };
 
-  const instanceBigNumberClass = createInstanceBigNumberClass(
-    () => currentConfig,
-    usesOverlay,
-    (apply) => {
-      applyInstanceBigNumberPrecision = apply;
-    }
-  );
-  const compatBignumberBackend = (...args: unknown[]): unknown =>
-    (
-      mathFunctions.factory_compatBridge.compatFactoryExports().createBignumber({
-        typed: mathFunctions.factory_compatBridge.createCompatTyped(),
-        BigNumber: instanceBigNumberClass,
-      }) as (...values: unknown[]) => unknown
-    )(...args);
-  const scopedBignumber = createCompatBignumberShim(instanceBigNumberClass, (...args) => {
-    const run = () => compatDecimalResult(compatBignumberBackend(...args), instanceBigNumberClass);
-    return usesOverlay() ? mathFunctions.runWithConfig(currentConfig, run) : run();
-  });
+  const bigNumberSource = isDefault
+    ? bindDefaultBigNumberConfig(currentConfig, usesOverlay)
+    : createInstanceBigNumberSource(() => currentConfig, usesOverlay);
+  applyInstanceBigNumberPrecision = bigNumberSource.applyPrecision;
+  const { BigNumber: instanceBigNumberClass, bignumber: scopedBignumber } = bigNumberSource;
   const readInstancePi = (): unknown => {
     const build = (): unknown => {
       const pi = configuredMathjsConstant('pi', Math.PI, {
@@ -2195,18 +2171,9 @@ export { namedSparse as sparse, namedMatrix as matrix };
 export { computePool } from '@danielsimonjr/mathts-parallel';
 
 /** Default mathjs instance (`defaultInstance.js` redirect in the unit-test harness). */
-// Capture defaults at import time, as with the previous eager default instance.
-const defaultInstanceConfig = readCompatibilityDefaults();
-let sparseBignumber: ((value: unknown) => unknown) | undefined;
-const defaultMathInstance = /* #__PURE__ */ lazyDefaultObject(() => {
-  const instance = create(all, defaultInstanceConfig);
-  sparseBignumber = instance.bignumber as (value: unknown) => unknown;
-  return instance;
-});
-setCompatSparseBignumberFactory((value) => {
-  const convert = sparseBignumber ?? defaultMathInstance.bignumber;
-  return (convert as (operand: unknown) => unknown)(value);
-});
+const defaultMathInstance = /* #__PURE__ */ lazyDefaultObject(() =>
+  createInstance(all, defaultInstanceConfig, true)
+);
 export default defaultMathInstance;
 
 export { compatTo as to };

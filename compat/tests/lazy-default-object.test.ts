@@ -62,11 +62,30 @@ describe('lazy default compatibility object', () => {
 
 it('captures default instance settings when the entry is loaded', async () => {
   const before = nativeConfig();
-  const { default: math } = await import('../src/index.js');
+  const { default: math, all, create } = await import('../src/index.js');
   try {
     nativeConfig({ relTol: before.relTol * 10 });
+    const instance = create(all);
+    const Sparse = instance.SparseMatrix as new (
+      data: unknown,
+      datatype: string
+    ) => { valueOf(): unknown[][]; zero: unknown };
+    const sparse = new Sparse(instance.matrix([[1, 0]]), 'BigNumber');
+    const value = sparse.valueOf()[0][0];
+    const zero = sparse.zero;
     expect(math.config().relTol).toBe(before.relTol);
     expect(math.add(2, 3)).toBe(5);
+    expect(value).toBeInstanceOf(math.BigNumber);
+    expect(zero).toBeInstanceOf(math.BigNumber);
+    expect(Reflect.get(Object(value), 'constructor')).toBe(math.BigNumber);
+    const ZeroConstructor = Reflect.get(Object(zero), 'constructor') as typeof math.BigNumber;
+    const precision = math.config().precision;
+    try {
+      math.config({ precision: 37 });
+      expect(ZeroConstructor.precision).toBe(37);
+    } finally {
+      math.config({ precision });
+    }
   } finally {
     nativeConfig({ relTol: before.relTol });
   }

@@ -1,3 +1,4 @@
+import { defaultSparseBignumber } from './compat-instance-bignumber-source.js';
 import { compatJsonTag } from './json-type-key.js';
 import { CompatDimensionError } from './compat-dimension-error.js';
 import { CompatArgumentsError } from './compat-arguments-error.js';
@@ -56,7 +57,7 @@ export const compatMatrixConstructors = buildCompatMatrixWrappers(
     ImmutableDenseMatrix: constructors.ImmutableDenseMatrix as unknown as MatrixCtorForCompat,
     FibonacciHeap: constructors.FibonacciHeap as unknown as MatrixCtorForCompat,
   },
-  (value) => new BigNumber(value as number | string)
+  defaultSparseBignumber
 );
 
 const CompatIndex = wrapCompatIndexClass(
