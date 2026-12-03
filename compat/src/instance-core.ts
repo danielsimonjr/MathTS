@@ -593,8 +593,8 @@ function wrapWithInstanceConfig<T extends (...args: unknown[]) => unknown>(
     projectErrors && name && /^[a-z]/.test(name) && name !== 'apply' && name !== 'erf'
       ? name
       : undefined,
-    // The native typed dispatcher has a third fast-path parameter.
-    projectErrors && fn.length === 3 && 'signatures' in fn ? 2 : fn.length
+    // MathJS typed functions expose two parameters, including variadic adapters.
+    projectErrors && 'signatures' in fn ? 2 : fn.length
   );
   return wrapped as T;
 }
