@@ -419,6 +419,7 @@ export function wrapCompatUnitConstructor<T extends CompatUnitConstructable>(Bas
   Object.setPrototypeOf(CompatUnit, Base);
   CompatUnit.prototype = Base.prototype;
   Object.defineProperty(CompatUnit, 'name', { value: Base.name });
+  Object.defineProperty(CompatUnit, 'length', { value: 2 });
   CompatUnit.isValuelessUnit = (name: string): boolean => {
     if (name === 'd') return false;
     return baseIsValuelessUnit(name);
