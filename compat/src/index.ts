@@ -1980,6 +1980,8 @@ export {
   multiplyScalar,
   norm,
   resize,
+  fft,
+  ifft,
   nthRoot,
   pow,
   rightArithShift,

@@ -1,3 +1,3 @@
 ### Fixed
 
-- The shim’s dependency-selected Fourier transforms match MathJS singleton result types.
+- The shim’s Fourier transforms match MathJS argument signatures and singleton result types, and named transforms serialize Complex results with the MathJS tag.
