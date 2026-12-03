@@ -1,3 +1,3 @@
 ### Fixed
 
-- Match the MathJS error when named matrix constructors are called without new (#1855).
+- Match MathJS matrix constructor function names and errors when called without new (#1855).

@@ -34,6 +34,7 @@ it('matches MathJS matrix constructor errors when called without new', () => {
   ] as unknown as [MatrixConstructors, MatrixConstructors][];
   for (const [actual, reference] of surfaces) {
     for (const name of names) {
+      expect(actual[name].name).toBe(reference[name].name);
       expect(callWithoutNew(actual[name])).toEqual(callWithoutNew(reference[name]));
     }
   }

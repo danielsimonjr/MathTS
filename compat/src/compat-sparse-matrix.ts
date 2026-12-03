@@ -577,6 +577,7 @@ export function wrapCompatSparseMatrixClass(
     },
   }) as SparseConstructable;
 
+  Object.defineProperty(Wrapped, 'name', { value: 'SparseMatrix', configurable: true });
   wrapperProto = patchCompatSparseMatrixPrototype(NativeSparse, Wrapped);
 
   const nativeFromJSON = (
