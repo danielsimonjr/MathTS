@@ -90,10 +90,6 @@ export const compatFractionFn = typed('fraction', {
   'Array | Matrix': typed.referToSelf(
     (self: (x: unknown) => unknown) => (value: unknown) => mapCollection(value, self)
   ),
-
-  '': () => new Fraction(0) as MathjsFraction,
-
-  undefined: () => new Fraction(0) as MathjsFraction,
 });
 
 const fractionTyped = compatFractionFn;
@@ -116,13 +112,13 @@ const fractionDispatch = function fraction(
   }
 };
 
-/** mathjs `fraction` export with immutability passthrough and empty signatures. */
+/** mathjs `fraction` export with immutability passthrough. */
 export const compatFractionFnExport = Object.assign(
   fractionDispatch,
   fractionTyped
 ) as CompatFractionFn;
 
-/** mathjs `fraction` export with the extra compat empty signatures preserved on the object. */
+/** mathjs `fraction` export with the typed factory signatures. */
 export type CompatFractionFn = typeof fractionTyped & {
-  (numerator?: number | string | MathjsFraction, denominator?: number): MathjsFraction;
+  (numerator: number | string | MathjsFraction, denominator?: number): MathjsFraction;
 };
