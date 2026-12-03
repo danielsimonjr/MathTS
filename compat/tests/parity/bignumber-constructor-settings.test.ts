@@ -88,3 +88,35 @@ it('validates Decimal settings in the MathJS order and resets defaults', () => {
     expect(Reflect.get(Decimal, key), key).toBe(Reflect.get(expected, key));
   }
 });
+
+it('uses the named Decimal settings for direct values and the named arithmetic functions', () => {
+  const Decimal = compat.BigNumber;
+  const expected = Reflect.get(oracle, 'BigNumber');
+  const previous = Object.fromEntries(
+    ['precision', 'rounding', 'modulo'].map((key) => [key, Reflect.get(Decimal, key)])
+  );
+  const expectedPrevious = Object.fromEntries(
+    ['precision', 'rounding', 'modulo'].map((key) => [key, Reflect.get(expected, key)])
+  );
+  const nativeConfig = NativeBigNumber.config();
+  const isolated = compat.create(compat.all);
+  const value = compat.bignumber(2);
+  const expectedValue = oracle.bignumber(2);
+  const settings = { precision: 3, rounding: 1, modulo: 1 };
+
+  try {
+    expect(Decimal.set(settings)).toBe(Decimal);
+    expect(expected.set(settings)).toBe(expected);
+    expect(value.constructor).toBe(Decimal);
+    expect(value.div(3).valueOf()).toBe(expectedValue.div(3).valueOf());
+    expect(String(compat.divide(value, compat.bignumber(3)))).toBe(
+      String(oracle.divide(expectedValue, oracle.bignumber(3)))
+    );
+    expect(compat.bignumber(-5).mod(3).valueOf()).toBe(oracle.bignumber(-5).mod(3).valueOf());
+    expect(isolated.BigNumber.precision).toBe(64);
+    expect(NativeBigNumber.config()).toEqual(nativeConfig);
+  } finally {
+    Decimal.config(previous);
+    expected.config(expectedPrevious);
+  }
+});

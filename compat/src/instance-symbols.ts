@@ -5,7 +5,7 @@ import { CompatArgumentsError } from './compat-arguments-error.js';
 import { CompatIndexError } from './compat-index-error.js';
 import { BigNumber } from './bignumber.js';
 import {
-  decimalRoundingConstants,
+  createInstanceBigNumberClass,
   type InstanceBigNumberCtor,
 } from './compat-bignumber-instance.js';
 import { Range, isNumber, isUnit } from '@danielsimonjr/mathts-core';
@@ -17,7 +17,7 @@ import {
 } from '@danielsimonjr/mathts-core/internal';
 import { factory_compatBridge, Help, num, den } from '@danielsimonjr/mathts-functions';
 import { isDenseMatrix, isSparseMatrix, isMatrix } from '@danielsimonjr/mathts-matrix';
-import { callableWithoutNew, newOperatorGuard } from './constructors-without-new.js';
+import { newOperatorGuard } from './constructors-without-new.js';
 import {
   bindCompatMatrixPromotion,
   buildCompatMatrixWrappers,
@@ -78,17 +78,11 @@ const CompatIndex = wrapCompatIndexClass(
 ) as typeof constructors.Index;
 
 /** mathjs callable classes: `Complex(...)` and `BigNumber(...)` build an instance (#1774). */
-const CompatBigNumber = /* #__PURE__ */ (() => {
-  const callable = callableWithoutNew(
-    Object.assign(BigNumber, decimalRoundingConstants)
-  ) as InstanceBigNumberCtor;
-  Object.defineProperty(BigNumber.prototype, 'constructor', {
-    value: callable,
-    configurable: true,
-    writable: true,
-  });
-  return callable;
-})();
+const CompatBigNumber = /* #__PURE__ */ createInstanceBigNumberClass(
+  () => ({ precision: 64 }),
+  undefined,
+  BigNumber
+);
 
 const CompatComplex = mathjsComplexProxy(CompatComplexBase, { isNumber, isUnit });
 
