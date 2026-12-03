@@ -1298,8 +1298,11 @@ export class BigNumber implements MathTSValue {
    * Multiplication
    */
   multiply(other: Scalar | BigNumber | number | string): BigNumber {
-    const b = this.ensureBigNumber(other);
+    return this.multiplyAtPrecision(this.ensureBigNumber(other), globalConfig.precision);
+  }
 
+  /** Multiply at an explicit significant-digit precision, using the configured rounding mode. */
+  multiplyAtPrecision(b: BigNumber, precision: number): BigNumber {
     if (this._isNaN || b._isNaN) return BigNumber.#allocate(0, 0n, 0, true);
     if (this._isInfinite || b._isInfinite) {
       if (this._sign === 0 || b._sign === 0) return BigNumber.#allocate(0, 0n, 0, true); // 0 * Infinity = NaN
@@ -1312,7 +1315,7 @@ export class BigNumber implements MathTSValue {
     const coefficient = this._coefficient * b._coefficient;
     const exponent = this._exponent + b._exponent;
 
-    return this.rounded(sign, coefficient, exponent);
+    return this.rounded(sign, coefficient, exponent, precision);
   }
 
   /**
@@ -2923,8 +2926,12 @@ export class BigNumber implements MathTSValue {
    * The result of an add or a multiply from its exact coefficient: rounded to the configured
    * precision, with no trailing zeros. A zero coefficient gives zero.
    */
-  private rounded(sign: 1 | -1 | 0, coefficient: bigint, exponent: number): BigNumber {
-    const precision = globalConfig.precision;
+  private rounded(
+    sign: 1 | -1 | 0,
+    coefficient: bigint,
+    exponent: number,
+    precision = globalConfig.precision
+  ): BigNumber {
     if (coefficient === 0n || fitsPrecision(coefficient, precision)) {
       return this.normalize(sign, coefficient, exponent);
     }

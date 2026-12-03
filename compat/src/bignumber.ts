@@ -74,9 +74,9 @@ function parseRadixExponent(
   const small = Math.abs(exponent) < 54;
   const factor = small
     ? NativeBigNumber.parse(String(2 ** exponent))
-    : runWithConfig({ precision: 20 }, () => nativeBignumber(`0b1p${exponent}`));
+    : NativeBigNumber.fromBinaryFraction(1n, -exponent).roundToPrecision(20);
   const precision = small ? value.significantDigits() + factor.significantDigits() : ctor.precision;
-  return runWithConfig({ precision }, () => value.multiply(factor));
+  return value.multiplyAtPrecision(factor, precision);
 }
 
 function parseDecimalArgument(
