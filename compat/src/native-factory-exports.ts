@@ -3,7 +3,11 @@ import { BigNumber } from './bignumber.js';
 import { mathjsFractionClass } from './mathjs-fraction-class.js';
 import { compatFractionFnExport } from './mathjs-compat-fraction.js';
 import { createTyped as createMathjsRegistry } from './mathjs-linalg/typed.js';
-import { toMathjsTypedError } from './mathjs-typed-errors.js';
+import {
+  installMathjsTypedErrors,
+  toMathjsTypedError,
+  type TypedRegistryLike,
+} from './mathjs-typed-errors.js';
 import { CompatComplexBase } from './mathjs-complex-prototype.js';
 import type { Complex } from '@danielsimonjr/mathts-core';
 import { compatTrigSignatures } from './complex-trig-signatures.js';
@@ -185,7 +189,15 @@ const mathjsCreateConcat: CompatFactoryExports['createConcat'] = /* #__PURE__ */
 const mathjsCreateAtan2: CompatFactoryExports['createAtan2'] = factories.createAtan2;
 
 /** Factory for the MathJS-compatible typed dispatcher. */
-const mathjsCreateTyped: CompatFactoryExports['createTyped'] = factories.createTyped;
+const mathjsCreateTyped = /* #__PURE__ */ factory(
+  factories.createTyped.fn,
+  factories.createTyped.dependencies,
+  (scope: Record<string, unknown>) => {
+    const typed = factories.createTyped(scope);
+    installMathjsTypedErrors(typed as unknown as TypedRegistryLike);
+    return typed;
+  }
+) as CompatFactoryExports['createTyped'];
 
 /** Factory for the BigNumber constructor in a selected dependency bundle. */
 const createBigNumberClass: ConstructorFactory<(typeof instanceSymbols)['BigNumber']> =
