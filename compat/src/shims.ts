@@ -1,3 +1,4 @@
+import { withMathjsArity } from './constructors-without-new.js';
 import { setFunctionMetadata, setFunctionShape, withTypedSurface } from './function-metadata.js';
 import { namedCompatSin as _sin, namedCompatCos as _cos } from './named-complex-trig.js';
 import { BigNumber as CompatBigNumber, compatDecimalResult } from './bignumber.js';
@@ -401,7 +402,7 @@ type ComplexProjection = {
 };
 
 /** Complex conjugate applied elementwise to collections. */
-export const conj = factory_compatBridge.conj as {
+export const conj = /* #__PURE__ */ withMathjsArity(factory_compatBridge.conj) as {
   (value: Complex): Complex;
   (value: number): number;
   (value: readonly unknown[]): unknown[];
@@ -409,10 +410,10 @@ export const conj = factory_compatBridge.conj as {
 };
 
 /** Real part applied elementwise to collections. */
-export const re = factory_compatBridge.re as ComplexProjection;
+export const re = /* #__PURE__ */ withMathjsArity(factory_compatBridge.re) as ComplexProjection;
 
 /** Imaginary part applied elementwise to collections. */
-export const im = factory_compatBridge.im as ComplexProjection;
+export const im = /* #__PURE__ */ withMathjsArity(factory_compatBridge.im) as ComplexProjection;
 
 /** Complex phase applied elementwise to collections. */
 export const arg = factory_compatBridge.arg as ComplexProjection;

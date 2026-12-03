@@ -2,7 +2,7 @@ import * as mathFunctions from '@danielsimonjr/mathts-functions';
 import * as oracle from 'mathjs';
 import { describe, it, expect } from 'vitest';
 import { create, all } from '../src/index.js';
-import { MATHJS_PARITY_NAMES } from '../src/parity-names.generated.js';
+import { mathjsNames } from '../src/parity-names.generated.js';
 import { COMPAT_INTERNAL_NAMES } from '../src/internal-names.generated.js';
 
 describe('compat create(all)', () => {
@@ -107,7 +107,7 @@ describe('compat create(all) lazy wrapping', () => {
 
   it('Object.keys lists exactly the mathjs-parity names, unchanged by access (#1200)', () => {
     const math = create(all) as unknown as Record<string, unknown>;
-    const parity = new Set(MATHJS_PARITY_NAMES);
+    const parity = mathjsNames;
     const own = Object.keys(math);
     for (const key of own) expect(parity.has(key)).toBe(true);
     const surfaced: string[] = [];
@@ -134,7 +134,7 @@ describe('compat create(all) lazy wrapping', () => {
   it('spread of an instance copies the own keys only: the mathjs-parity names', () => {
     const math = create(all) as unknown as Record<string, unknown>;
     const spread = Object.keys({ ...math });
-    const parity = new Set(MATHJS_PARITY_NAMES);
+    const parity = mathjsNames;
     expect(spread.length).toBeGreaterThan(300);
     for (const key of spread) expect(parity.has(key)).toBe(true);
     expect(spread).not.toContain('integrate');

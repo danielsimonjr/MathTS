@@ -2,14 +2,19 @@ import * as compat from '@danielsimonjr/mathts-compat';
 import * as mathjs from 'mathjs';
 import { expect, it } from 'vitest';
 
-it('matches MathJS names on the built named function exports', () => {
+it('matches MathJS name and arity descriptors on the built named function exports', () => {
   const functions = Object.entries(mathjs).filter(
     ([name, value]) =>
       /^[a-z]/.test(name) && !name.startsWith('create') && typeof value === 'function'
   );
   expect(functions).toHaveLength(289);
   for (const [name, reference] of functions) {
-    expect(Reflect.get(compat, name).name, name).toBe(reference.name);
+    const actual = Reflect.get(compat, name);
+    for (const property of ['name', 'length']) {
+      expect(Object.getOwnPropertyDescriptor(actual, property), name).toEqual(
+        Object.getOwnPropertyDescriptor(reference, property)
+      );
+    }
   }
 });
 
@@ -205,4 +210,12 @@ it('matches named matrix and geometry function arity', () => {
       .toArray()
   );
   expect(compat.distance([0, 0], [3, 4])).toBe(mathjs.distance([0, 0], [3, 4]));
+});
+
+it('matches named unit conversion and zero-pole-gain function arity', () => {
+  for (const name of ['to', 'zpk2tf'] as const) {
+    expect(Object.getOwnPropertyDescriptor(compat[name], 'length'), name).toEqual(
+      Object.getOwnPropertyDescriptor(Reflect.get(mathjs, name), 'length')
+    );
+  }
 });

@@ -55,6 +55,19 @@ export function arityDescriptor(target: object, key: PropertyKey): PropertyDescr
   return key === 'length' && descriptor?.configurable ? { ...descriptor, value: 2 } : descriptor;
 }
 
+function getArityProperty(target: object, key: PropertyKey, receiver: unknown): unknown {
+  if (key === 'length' && Reflect.getOwnPropertyDescriptor(target, key)?.configurable) return 2;
+  return Reflect.get(target, key, receiver);
+}
+
+/** Expose MathJS arity without changing the native function or its dispatch. */
+export function withMathjsArity<T extends CompatClass>(target: T): T {
+  return new Proxy<T>(target, {
+    get: getArityProperty,
+    getOwnPropertyDescriptor: arityDescriptor,
+  });
+}
+
 /** Match the public matrix arity and recognize compatible matrix instances. */
 export function getMatrixProperty(
   target: object,
@@ -63,7 +76,6 @@ export function getMatrixProperty(
   named: object,
   compat: { [Symbol.hasInstance](value: unknown): boolean }
 ): unknown {
-  if (key === 'length' && Reflect.getOwnPropertyDescriptor(target, key)?.configurable) return 2;
   if (key === Symbol.hasInstance) {
     return function (this: unknown, value: unknown): boolean {
       return (
@@ -72,5 +84,5 @@ export function getMatrixProperty(
       );
     };
   }
-  return Reflect.get(target, key, receiver);
+  return getArityProperty(target, key, receiver);
 }

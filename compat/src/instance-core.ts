@@ -56,7 +56,7 @@ import { createCompatAtan2 } from './compat-atan2-sparse.js';
 import { compatDecimalAtan2Boundary } from './compat-bignumber-trig.js';
 import { createCompatTrigOverrides } from './compat-trig-overrides.js';
 import { compatFreqz, compatZpk2tf } from './compat-signal-factories.js';
-import { MATHJS_PARITY_NAMES } from './parity-names.generated.js';
+import { mathjsNames } from './parity-names.generated.js';
 import { COMPAT_INTERNAL_NAMES, type CompatInternalName } from './internal-names.generated.js';
 import { createPrototypeLevels, definePrototypeAccessor } from './instance-layout.js';
 import { UNARY_NUMBER_FAST_PATH, type UnaryNumberFastPath } from './unary-fast-path.js';
@@ -510,8 +510,6 @@ function nativeFunctionByName(name: string): unknown {
   return Reflect.get(mathFunctions, name);
 }
 
-const mathjsSurfaceNames = new Set<string>(MATHJS_PARITY_NAMES);
-
 function wrapWithInstanceConfig<T extends (...args: unknown[]) => unknown>(
   fn: T,
   currentConfig: MathJSConfig,
@@ -519,7 +517,7 @@ function wrapWithInstanceConfig<T extends (...args: unknown[]) => unknown>(
   BigNumberCtor: CompatDecimalBigNumberCtor = CompatBigNumberCtor,
   boundary: TypedErrorBoundaryOptions = {}
 ): T {
-  const projectErrors = boundary.name !== undefined && mathjsSurfaceNames.has(boundary.name);
+  const projectErrors = boundary.name !== undefined && mathjsNames.has(boundary.name);
   const wrapped = function (this: unknown, a: unknown, b: unknown) {
     const construct = new.target;
     // The typed-error boundary of the wrapped native functions (#1787) covers the number
@@ -977,7 +975,7 @@ export function createCompatInstance(
   // Layout (#1200): the mathjs-parity names are own keys of the instance; every other
   // name is on a prototype level below it (see instance-layout.ts). Both stay in V8
   // fast mode, so `math.x` is not a dictionary lookup.
-  const parityNames = mathjsSurfaceNames;
+  const parityNames = mathjsNames;
   // Internal names of the functions namespace (#1216) are not surfaced: not own, not
   // inherited. A value that the caller supplies under such a name stays (#1250).
   const functionsNamespace = mathFunctions as unknown as Record<string, unknown>;

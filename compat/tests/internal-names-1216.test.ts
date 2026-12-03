@@ -3,7 +3,7 @@ import * as oracle from 'mathjs';
 import * as mathFunctions from '@danielsimonjr/mathts-functions';
 import { all, create, type MathInstance } from '../src/index.js';
 import { COMPAT_INTERNAL_NAMES } from '../src/internal-names.generated.js';
-import { MATHJS_PARITY_NAMES } from '../src/parity-names.generated.js';
+import { mathjsNames } from '../src/parity-names.generated.js';
 
 const INTERNAL = new Set<string>(COMPAT_INTERNAL_NAMES);
 
@@ -89,13 +89,13 @@ describe('compat instance hides the internal names of the functions namespace (#
     for (const key of Object.keys(mathFunctions)) {
       if (!INTERNAL.has(key) && key !== 'default') expect(key in math).toBe(true);
     }
-    const missing = MATHJS_PARITY_NAMES.filter((k) => !(k in math));
+    const missing = [...mathjsNames].filter((k) => !(k in math));
     expect(missing).toEqual([]);
   });
 
   it('keeps only mathjs parity names on the instance itself', () => {
     const math = create(all) as unknown as Record<string, unknown>;
-    expect(Object.keys(math).sort()).toEqual([...MATHJS_PARITY_NAMES].sort());
+    expect(Object.keys(math).sort()).toEqual([...mathjsNames].sort());
   });
 });
 

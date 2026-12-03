@@ -74,11 +74,6 @@ export function generate() {
     ' * @packageDocumentation',
     ' */',
     '',
-    `/** Sorted \`Unit.UNITS\` keys from mathjs ${version} \`create(all)\`. */`,
-    'export const MATHJS_UNIT_NAMES: readonly string[] = [',
-    ...unitNames.map((name) => `  ${JSON.stringify(name)},`),
-    '];',
-    '',
     `/** Prefix names per mathjs ${version} \`Unit.PREFIXES\` group (non-empty keys). */`,
     'export const MATHJS_PREFIX_GROUPS: Readonly<Record<string, readonly string[]>> = {',
     ...groupLines,
@@ -88,6 +83,9 @@ export function generate() {
     'export const MATHJS_UNIT_PREFIX_GROUP: Readonly<Record<string, string>> = {',
     ...unitGroupLines,
     '};',
+    '',
+    `/** Sorted \`Unit.UNITS\` keys from mathjs ${version} \`create(all)\`. */`,
+    'export const MATHJS_UNIT_NAMES: readonly string[] = /* #__PURE__ */ Object.keys(MATHJS_UNIT_PREFIX_GROUP).sort();',
     '',
   ];
   return lines.join('\n');

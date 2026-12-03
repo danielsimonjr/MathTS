@@ -12,6 +12,7 @@
  *
  * One name per line, in sorted order.
  */
+import { arityDescriptor } from './constructors-without-new.js';
 import * as mathFunctions from '@danielsimonjr/mathts-functions';
 import { defaultInstanceMember, defaultInstanceObject } from './named-instance-exports.js';
 import { nodesOnlySimplifyConstant } from './symbolic-algebra.js';
@@ -56,14 +57,17 @@ const namedSimplify: typeof mathFunctions.simplify = /* #__PURE__ */ defaultMemb
 // mathjs creates its named `simplifyConstant` before its parser, so that function has no
 // conversion from a string: a string argument is a type error. The member of an instance
 // accepts a string once the instance has loaded its parser.
-const namedSimplifyConstant: typeof mathFunctions.simplifyConstant = /* #__PURE__ */ new Proxy(
-  mathFunctions.simplifyConstant,
-  {
-    get: (_target, key) => Reflect.get(defaultNodesOnlySimplifyConstant(), key),
-    apply: (_target, receiver, args) =>
-      Reflect.apply(defaultNodesOnlySimplifyConstant(), receiver, args),
-  }
-);
+const namedSimplifyConstant: typeof mathFunctions.simplifyConstant = /* #__PURE__ */ new Proxy<
+  typeof mathFunctions.simplifyConstant
+>(mathFunctions.simplifyConstant, {
+  get: (target, key) =>
+    key === 'length'
+      ? arityDescriptor(target, key)?.value
+      : Reflect.get(defaultNodesOnlySimplifyConstant(), key),
+  getOwnPropertyDescriptor: arityDescriptor,
+  apply: (_target, receiver, args) =>
+    Reflect.apply(defaultNodesOnlySimplifyConstant(), receiver, args),
+});
 const namedSimplifyCore: typeof mathFunctions.simplifyCore = /* #__PURE__ */ defaultMember(
   'simplifyCore',
   mathFunctions.simplifyCore
