@@ -328,7 +328,12 @@ function patchCompatSparseMatrixPrototype(
     return this._datatype;
   };
 
-  const nativeMap = nativeProto.map as (callback: unknown, skipZeros?: unknown) => SparseInstance;
+  const nativeMap = nativeProto.map as (
+    callback: unknown,
+    skipZeros?: unknown,
+    isUnary?: boolean,
+    valueAdapter?: { zero: unknown; convert: (value: unknown) => unknown }
+  ) => SparseInstance;
   wrapperProto.map = function mapWrapped(
     this: SparseInstance,
     callback: unknown,
@@ -341,7 +346,17 @@ function patchCompatSparseMatrixPrototype(
       typeof callback === 'function' && callbackTyped.isTypedFunction(callback)
         ? typedElementCallback(callback as (...args: unknown[]) => unknown, false)
         : callback;
-    const mapped = nativeMap.call(this, adapted, skipZeros);
+    const datatype = this._datatype;
+    const valueAdapter =
+      datatype === undefined
+        ? undefined
+        : {
+            zero: this.zero ?? typed.convert(0, datatype),
+            convert: (value: unknown) => typed.convert(value, datatype),
+          };
+    const mapped = nativeMap.call(this, adapted, skipZeros, undefined, valueAdapter);
+    // MathJS converts callback results to the source datatype but omits the result's declaration.
+    mapped._datatype = undefined;
     decorateSparseInstance(mapped, wrapperProto);
     return mapped;
   };

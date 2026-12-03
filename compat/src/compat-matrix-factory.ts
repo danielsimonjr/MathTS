@@ -193,7 +193,7 @@ export function createCompatSparseFactory(
       const dt = datatype ?? readMatrixDatatype(data);
       return promoteMatrix(new SparseMatrix(data, dt), ctors, dt);
     }
-    if (datatype === 'number' && Array.isArray(data)) {
+    if (datatype !== undefined && Array.isArray(data)) {
       return promoteMatrix(new SparseMatrix(data, datatype), ctors, datatype);
     }
     if (datatype !== undefined) {
