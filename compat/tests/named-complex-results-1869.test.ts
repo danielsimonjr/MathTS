@@ -81,3 +81,27 @@ it('serializes named results with their owning class alongside native results', 
     setJsonTypeKey(saved);
   }
 });
+
+it.each([
+  ['erf', 'bignumber', '0.5'],
+  ['erf', 'fraction', '1/3'],
+  ['gamma', 'bignumber', '0.5'],
+  ['gamma', 'fraction', '1/3'],
+] as const)('matches the named and instance %s oracle error for %s(%s)', (name, kind, input) => {
+  const instance = compat.create(compat.all);
+  const outcome = (op: () => unknown): [string, string] => {
+    try {
+      op();
+    } catch (error) {
+      if (error instanceof Error) return [error.name, error.message];
+      throw error;
+    }
+    throw new Error('Expected an exact-number input rejection');
+  };
+  const oracleCall = mathjs[name] as (value: unknown) => unknown;
+  const oracleInput = kind === 'bignumber' ? mathjs.bignumber(input) : mathjs.fraction(1, 3);
+  const expected = outcome(() => oracleCall(oracleInput));
+  expect(outcome(() => compat[name](compat[kind](input) as never))).toEqual(expected);
+  const call = instance[name] as (...args: unknown[]) => unknown;
+  expect(outcome(() => call(instance[kind](input)))).toEqual(expected);
+});

@@ -1925,6 +1925,7 @@ export * from './named-symbols.js';
 export * from './native-factory-exports.js';
 export * from './constant-factory-exports.js';
 export { namedDiag as diag } from './named-dispatch-exports.js';
+export { namedErf as erf, namedGamma as gamma } from './named-dispatch-exports.js';
 export * from './named-physical-constants.generated.js';
 
 // Mathematical functions shared with the functions package: one name per line, in

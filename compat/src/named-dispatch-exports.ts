@@ -95,6 +95,10 @@ const forwardedCeil: Arithmetic.CompatTypedArithmetic = /* #__PURE__ */ forward(
 const forwardedFloor: Arithmetic.CompatTypedArithmetic = /* #__PURE__ */ forward('floor');
 const forwardedFix: Arithmetic.CompatTypedArithmetic = /* #__PURE__ */ forward('fix');
 const forwardedRound: Arithmetic.CompatTypedArithmetic = /* #__PURE__ */ forward('round');
+export const namedErf: Reexports['erf'] = /* #__PURE__ */ forward('erf');
+export const namedGamma: typeof import('./error-boundary-exports.js').gamma =
+  /* #__PURE__ */ forward('gamma');
+
 const forwardedGcd: Arithmetic.CompatTypedArithmetic = /* #__PURE__ */ forward('gcd');
 const forwardedLcm: Arithmetic.CompatTypedArithmetic = /* #__PURE__ */ forward('lcm');
 const forwardedXgcd: import('./named-instance-exports.js').NamedXgcd =
