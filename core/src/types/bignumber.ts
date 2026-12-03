@@ -892,6 +892,16 @@ export class BigNumber implements MathTSValue {
       // always uses decimal notation rather than scientific notation).
       return this.toFixedInternal(undefined);
     }
+    const rounded = this.roundDecimalPlaces(decimalPlaces, roundingMode, maxPlaces);
+    const fixed = rounded.toFixedInternal(decimalPlaces);
+    return rounded._sign === 0 && this._sign < 0 ? '-' + fixed : fixed;
+  }
+
+  protected roundDecimalPlaces(
+    decimalPlaces: number,
+    roundingMode?: number,
+    maxPlaces?: number
+  ): BigNumber {
     if (
       maxPlaces !== undefined &&
       (!Number.isInteger(decimalPlaces) || decimalPlaces < 0 || decimalPlaces > maxPlaces)
@@ -900,9 +910,7 @@ export class BigNumber implements MathTSValue {
     }
     const mode =
       roundingMode === undefined ? globalConfig.rounding : decimalRoundingFromCode(roundingMode);
-    const rounded = this.round(decimalPlaces, mode);
-    const fixed = rounded.toFixedInternal(decimalPlaces);
-    return rounded._sign === 0 && this._sign < 0 ? '-' + fixed : fixed;
+    return this.round(decimalPlaces, mode);
   }
 
   private toFixedInternal(decimalPlaces: number | undefined): string {
@@ -1159,11 +1167,7 @@ export class BigNumber implements MathTSValue {
       const shift = bits - exponent;
       const numerator = shift >= 0 ? num << BigInt(shift) : num;
       const denominator = shift >= 0 ? den : den << BigInt(-shift);
-      let scaled = numerator / denominator;
-      if (
-        this.shouldRound(numerator % denominator, denominator / 2n, denominator, scaled, rounding)
-      )
-        scaled++;
+      let scaled = this.roundedQuotient(numerator, denominator, rounding);
       if (scaled === 2n << BigInt(bits)) {
         scaled >>= 1n;
         exponent++;
@@ -1244,7 +1248,7 @@ export class BigNumber implements MathTSValue {
 
   /** The rounded sum of two finite nonzero values: align the exponents, then add or subtract. */
   static #addAligned(x: BigNumber, y: BigNumber): BigNumber {
-    const [xCoef, yCoef, exp] = x.alignExponents(x, y);
+    const [xCoef, yCoef, exp] = x.alignExponents(y);
 
     if (x._sign === y._sign) {
       // Same sign: add coefficients
@@ -1835,19 +1839,8 @@ export class BigNumber implements MathTSValue {
           : unit.abs()
         : BigNumber.fromNumber(0);
     }
-    const [numerator, denominator] = this.alignExponents(this, unit);
-    let multiple = numerator / denominator;
-    if (
-      signedQuotient.shouldRound(
-        numerator % denominator,
-        denominator / 2n,
-        denominator,
-        multiple,
-        rounding
-      )
-    ) {
-      multiple++;
-    }
+    const [numerator, denominator] = this.alignExponents(unit);
+    const multiple = signedQuotient.roundedQuotient(numerator, denominator, rounding);
     return this.normalize(this._sign, multiple * unit._coefficient, unit._exponent);
   }
 
@@ -1862,18 +1855,20 @@ export class BigNumber implements MathTSValue {
 
     const shift = targetExp - this._exponent;
     const divisor = BigInt(10) ** BigInt(shift);
-    const quotient = this._coefficient / divisor;
-    const remainder = this._coefficient % divisor;
+    const rounded = this.roundedQuotient(this._coefficient, divisor, mode);
+    return this.normalize(this._sign, rounded, targetExp);
+  }
 
-    let rounded = quotient;
-    const halfDivisor = divisor / 2n;
-    const shouldRoundUp = this.shouldRound(remainder, halfDivisor, divisor, quotient, mode);
-
-    if (shouldRoundUp) {
-      rounded += 1n;
-    }
-
-    return this.normalize(rounded === 0n ? 0 : this._sign, rounded, targetExp);
+  private roundedQuotient(numerator: bigint, denominator: bigint, mode: RoundingMode): bigint {
+    const quotient = numerator / denominator;
+    const roundUp = this.shouldRound(
+      numerator % denominator,
+      denominator / 2n,
+      denominator,
+      quotient,
+      mode
+    );
+    return roundUp ? quotient + 1n : quotient;
   }
 
   private shouldRound(
@@ -1955,7 +1950,7 @@ export class BigNumber implements MathTSValue {
 
     // Adjust exponent to account for removed digits
     const newExponent = this._exponent + digitsToRemove;
-    return this.normalize(rounded === 0n ? 0 : this._sign, rounded, newExponent);
+    return this.normalize(this._sign, rounded, newExponent);
   }
 
   floor(): BigNumber {
@@ -2921,12 +2916,12 @@ export class BigNumber implements MathTSValue {
     return BigNumber.fromNumber(Number(value.valueOf()));
   }
 
-  private alignExponents(a: BigNumber, b: BigNumber): [bigint, bigint, number] {
-    const minExp = Math.min(a._exponent, b._exponent);
-    const aShift = a._exponent - minExp;
+  private alignExponents(b: BigNumber): [bigint, bigint, number] {
+    const minExp = Math.min(this._exponent, b._exponent);
+    const aShift = this._exponent - minExp;
     const bShift = b._exponent - minExp;
 
-    const aCoef = aShift > 0 ? a._coefficient * pow10(aShift) : a._coefficient;
+    const aCoef = aShift > 0 ? this._coefficient * pow10(aShift) : this._coefficient;
     const bCoef = bShift > 0 ? b._coefficient * pow10(bShift) : b._coefficient;
 
     return [aCoef, bCoef, minExp];
