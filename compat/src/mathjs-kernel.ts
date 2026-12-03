@@ -14,6 +14,7 @@
  * classes of this instance and the live config of this instance. A dependency is
  * resolved by name and built once, on first use.
  */
+import { isMathjsFactory } from './create-factory-validation.js';
 import type { MathJSConfig } from './config-types.js';
 import * as factoryExports from './all-factories.js';
 import { isCompatWrappedMatrix, promoteToCompatMatrix } from './compat-matrix-model.js';
@@ -25,14 +26,6 @@ export type KernelFactory = ((deps: Record<string, unknown>) => unknown) & {
   dependencies: readonly string[];
 };
 
-function isKernelFactory(value: unknown): value is KernelFactory {
-  return (
-    typeof value === 'function' &&
-    typeof (value as { fn?: unknown }).fn === 'string' &&
-    Array.isArray((value as { dependencies?: unknown }).dependencies)
-  );
-}
-
 /**
  * The factory of each function name. The export `create<Name>` wins over a second
  * factory of the same function (a `createCompat...` or `createSelected...` variant).
@@ -41,7 +34,7 @@ const FACTORY_BY_FUNCTION: ReadonlyMap<string, KernelFactory> = (() => {
   const byFunction = new Map<string, KernelFactory>();
   const canonical = new Set<string>();
   for (const [exportName, value] of Object.entries(factoryExports)) {
-    if (!isKernelFactory(value)) continue;
+    if (!isMathjsFactory(value)) continue;
     const name = value.fn;
     const isCanonical = exportName.toLowerCase() === 'create' + name.toLowerCase();
     if (!byFunction.has(name) || (isCanonical && !canonical.has(name))) {
