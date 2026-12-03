@@ -3,6 +3,20 @@ import * as oracle from 'mathjs';
 import * as compat from '../src/index.js';
 
 describe('named MathJS symbols', () => {
+  it.each(['Complex', 'Range', 'ResultSet', 'Unit'] as const)(
+    'exposes the MathJS constructor length descriptor for %s',
+    (name) => {
+      const actual = compat.create(compat.all);
+      const reference = oracle.create(oracle.all);
+      expect(Object.getOwnPropertyDescriptor(compat[name], 'length')).toEqual(
+        Object.getOwnPropertyDescriptor(Reflect.get(oracle, name), 'length')
+      );
+      expect(Object.getOwnPropertyDescriptor(actual[name], 'length')).toEqual(
+        Object.getOwnPropertyDescriptor(Reflect.get(reference, name), 'length')
+      );
+    }
+  );
+
   it.each(['atan2', 'diag', 'erf', 'identity', 'numeric', 'reshape'] as const)(
     'exposes the MathJS name and descriptor on %s',
     (name) => {

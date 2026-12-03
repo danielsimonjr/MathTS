@@ -36,15 +36,19 @@ export const compatVersion: string = packageMetadata.version;
 
 const { checks, constructors, factory } = factory_compatBridge;
 
-const CompatResultSet = class ResultSet extends constructors.ResultSet {
-  override toJSON() {
-    return compatJsonTag(super.toJSON());
-  }
+const CompatResultSet = /* #__PURE__ */ Object.defineProperty(
+  class ResultSet extends constructors.ResultSet {
+    override toJSON() {
+      return compatJsonTag(super.toJSON());
+    }
 
-  static override fromJSON(json: Parameters<typeof constructors.ResultSet.fromJSON>[0]) {
-    return new ResultSet(json.entries);
-  }
-};
+    static override fromJSON(json: Parameters<typeof constructors.ResultSet.fromJSON>[0]) {
+      return new ResultSet(json.entries);
+    }
+  },
+  'length',
+  { value: 1 }
+);
 
 export const compatMatrixConstructors = buildCompatMatrixWrappers(
   {
@@ -100,6 +104,7 @@ class MathjsRange extends Range {
   }
 }
 Object.defineProperty(MathjsRange, 'name', { value: Range.name });
+Object.defineProperty(MathjsRange, 'length', { value: 3 });
 const CompatRange = newOperatorGuard(MathjsRange);
 const CompatSpa = newOperatorGuard(constructors.Spa);
 

@@ -194,6 +194,7 @@ function compatResult(value: CoreComplex): CoreComplex {
     : new CompatComplexBase(value.re, value.im);
 }
 
+Object.defineProperty(CompatComplexBase, 'length', { value: 2 });
 Object.defineProperty(CompatComplexBase, 'name', {
   value: 'Complex',
   configurable: true,
