@@ -55,6 +55,16 @@ function formatCases(api: FormatFixtures): FormatCase[] {
   ];
 }
 
+it.each(['bin', 'hex', 'oct', 'format', 'print', 'string'] as const)(
+  'exposes the MathJS function name for %s',
+  (name) => {
+    const math = compat.create(compat.all);
+    const upstream = oracle.create(oracle.all);
+    expect(compat[name].name).toBe(Reflect.get(oracle, name).name);
+    expect(math[name].name).toBe(Reflect.get(upstream, name).name);
+  }
+);
+
 describe('public equivalents of the upstream string utility formatting cases (#1855)', () => {
   it.each(['named', 'instance'] as const)('matches MathJS through the %s API', (surface) => {
     const expected = surface === 'named' ? oracle : oracle.create(oracle.all, { precision: 20 });
