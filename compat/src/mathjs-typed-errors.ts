@@ -303,6 +303,13 @@ function mathjsOrder(signatures: DispatchSignature[]): DispatchSignature[] {
 /** The test of every type of a registry, by name. */
 export type TypeTests = ReadonlyMap<string, (value: unknown) => boolean>;
 
+// MathJS uses RegExp.test to classify symbols in its mismatch diagnostics.
+function checkIdentifierDiagnostic(value: unknown): void {
+  if (typeof value === 'symbol') {
+    Reflect.apply(MATHJS_IDENTIFIER.test, MATHJS_IDENTIFIER, [value]);
+  }
+}
+
 /**
  * The names of the mathjs types that match a value, in registration order
  * (`findTypeNames` of typed-function 4.2.1).
@@ -316,7 +323,9 @@ export function mathjsTypeNames(value: unknown, tests: TypeTests): string[] {
   for (const name of MATHJS_TYPE_ORDER) {
     if (name === 'any') continue;
     const test = tests.get(name);
-    if (test && testType(name, test, value)) names.push(name);
+    if (!test) continue;
+    if (name === 'identifier') checkIdentifierDiagnostic(value);
+    if (testType(name, test, value)) names.push(name);
   }
   return names.length > 0 ? names : ['any'];
 }
@@ -702,10 +711,7 @@ export function toMathjsTypedError(
   let next: MathjsTypedErrorData;
   if (data.category === 'wrongType') {
     if (!Array.isArray(data.actual)) return error;
-    // MathJS tests the identifier pattern while listing actual types.
-    if (own && typeof args[index] === 'symbol') {
-      Reflect.apply(MATHJS_IDENTIFIER.test, MATHJS_IDENTIFIER, [args[index]]);
-    }
+    if (own) checkIdentifierDiagnostic(args[index]);
     const onlyNullish = data.actual.every((type) => type === 'null' || type === 'undefined');
     // A list that already names the identifier type came through this boundary before.
     const identifier =
