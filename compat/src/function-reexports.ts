@@ -12,6 +12,11 @@
  * and the packed-consumer checks, so a name dropped here fails CI.
  */
 import * as native from '@danielsimonjr/mathts-functions';
+import {
+  namedHasNumericValue,
+  namedIsBounded,
+  namedIsNumeric,
+} from './compat-numeric-predicates.js';
 import { compatZpk2tf } from './compat-signal-factories.js';
 import { withMathjsArity } from './constructors-without-new.js';
 import { withNamedTypedErrors } from './error-mapping.js';
@@ -145,14 +150,6 @@ const namedGetMatrixDataType: typeof native.getMatrixDataType = /* #__PURE__ */ 
   /* #__PURE__ */ withNamedTypedErrors(native.getMatrixDataType)
 );
 
-/** MathJS arity over the native `hasNumericValue` function. */
-const namedHasNumericValue: typeof native.hasNumericValue = /* #__PURE__ */ withMathjsArity(
-  native.hasNumericValue
-);
-
-/** MathJS arity over the native `isBounded` function. */
-const namedIsBounded: typeof native.isBounded = /* #__PURE__ */ withMathjsArity(native.isBounded);
-
 /** MathJS arity over the native `isFinite` function. */
 const namedIsFinite: typeof native.isFinite = /* #__PURE__ */ withMathjsArity(native.isFinite);
 
@@ -160,9 +157,6 @@ const namedIsFinite: typeof native.isFinite = /* #__PURE__ */ withMathjsArity(na
 const namedIsNaN: typeof native.isNaN = /* #__PURE__ */ withMathjsArity(
   /* #__PURE__ */ withNamedTypedErrors(native.isNaN)
 );
-
-/** MathJS arity over the native `isNumeric` function. */
-const namedIsNumeric: typeof native.isNumeric = /* #__PURE__ */ withMathjsArity(native.isNumeric);
 
 /** MathJS arity over the native `kldivergence` function. */
 const namedKldivergence: typeof native.kldivergence = /* #__PURE__ */ withMathjsArity(

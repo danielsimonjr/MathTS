@@ -514,6 +514,41 @@ const SCALAR_OR_COLLECTION_ORDER = [
 // Native scalar signatures can register conversions ahead of collection signatures.
 const FIRST_PARAMETER_ORDERS: ReadonlyMap<string, string[]> = new Map([
   [
+    'isBounded',
+    [
+      'number',
+      'Complex',
+      'BigNumber',
+      'bigint',
+      'Fraction',
+      'Unit',
+      'Array',
+      'Matrix',
+      'null',
+      'undefined',
+      'string',
+      'boolean',
+    ],
+  ],
+  [
+    'isNumeric',
+    [
+      'number',
+      'Complex',
+      'BigNumber',
+      'bigint',
+      'Fraction',
+      'Unit',
+      'string',
+      'Array',
+      'Matrix',
+      'boolean',
+      'null',
+      'undefined',
+      'Node',
+    ],
+  ],
+  [
     'arg',
     [
       'number',
