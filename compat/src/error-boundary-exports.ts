@@ -29,6 +29,7 @@ const lsolveBoundary: typeof mathFunctions.lsolve = /* #__PURE__ */ withMathjsEr
 const lsolveAllBoundary: typeof mathFunctions.lsolveAll = /* #__PURE__ */ withMathjsErrors(
   mathFunctions.lsolveAll
 );
+const lupBoundary: typeof mathFunctions.lup = /* #__PURE__ */ withMathjsErrors(mathFunctions.lup);
 const lusolveBoundary: typeof mathFunctions.lusolve = /* #__PURE__ */ withMathjsErrors(
   mathFunctions.lusolve
 );
@@ -63,3 +64,5 @@ export {
   usolveBoundary as usolve,
   usolveAllBoundary as usolveAll,
 };
+
+export { lupBoundary as lup };

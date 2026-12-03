@@ -24,6 +24,7 @@ import {
   UnitParseError,
 } from '@danielsimonjr/mathts-core';
 import {
+  DimensionError,
   DomainError,
   MathError,
   NumericError,
@@ -31,6 +32,8 @@ import {
   isMathError,
   type ErrorCode,
 } from '@danielsimonjr/mathts-core/internal';
+
+import { projectDimensionError } from './compat-dimension-error.js';
 
 /** What mathjs 15.3.0 throws for an error of a given code. */
 type MathjsShape =
@@ -120,12 +123,18 @@ const captureStackTrace = (
  * 15.3.0 throws: the same message in a plain `SyntaxError` or `Error`, with the
  * `char` of a syntax error and without the framework fields. Any other value,
  * and an error whose native class already is the mathjs class
- * (`ArgumentsError`, `DimensionError`, `IndexError`), is returned unchanged.
+ * (`ArgumentsError` and `IndexError`), is returned unchanged.
  *
  * @param error - The value that was thrown.
  * @returns The value to throw from compat.
  */
 export function toMathjsError(error: unknown): unknown {
+  if (
+    error instanceof DimensionError &&
+    Object.getPrototypeOf(error) === DimensionError.prototype
+  ) {
+    return projectDimensionError(error);
+  }
   if (!isMathError(error)) return error;
   if (!TRANSLATED_PROTOTYPES.has(Object.getPrototypeOf(error) as object)) return error;
   const shape = MATHJS_SHAPE_BY_CODE[error.code];
@@ -217,6 +226,7 @@ export const MATHJS_ERROR_BOUNDARY_NAMES: readonly string[] = [
   'lsolve',
   'lsolveAll',
   'lusolve',
+  'lup',
   'lyap',
   'pinv',
   'pow',

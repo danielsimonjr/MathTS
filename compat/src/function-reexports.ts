@@ -76,7 +76,6 @@ export {
   log10,
   log1p,
   log2,
-  lup,
   lyap,
   mad,
   map,

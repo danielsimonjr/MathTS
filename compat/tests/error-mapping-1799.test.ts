@@ -430,8 +430,8 @@ describe('#1799 an instance built from selected factories', () => {
   });
 });
 
-describe('#1799 compat error classes are the core classes', () => {
-  it.each(['ArgumentsError', 'DimensionError', 'IndexError'] as const)('%s', (name) => {
+describe('#1799 compat error class boundaries', () => {
+  it.each(['ArgumentsError', 'IndexError'] as const)('%s', (name) => {
     const coreClass = coreInternal[name] as unknown as { prototype: object };
     const compatClass = compat[name] as unknown as { prototype: object };
     const instanceClass = instance[name] as unknown as { prototype: object };
@@ -451,7 +451,6 @@ describe('#1799 compat error classes are the core classes', () => {
     }
     expect(error).toBeInstanceOf(coreInternal.IndexError);
     expect((error as Error).constructor).toBe(coreInternal.IndexError);
-    expect(new compat.DimensionError(1, 2)).toBeInstanceOf(coreInternal.DimensionError);
     expect(new compat.ArgumentsError('f', 1, 2).constructor).toBe(coreInternal.ArgumentsError);
     expect(functions.ArgumentsError).toBe(coreInternal.ArgumentsError);
   });
