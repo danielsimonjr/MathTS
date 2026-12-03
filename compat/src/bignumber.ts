@@ -103,6 +103,7 @@ const decimalMethodAliases = {
   toHex: 'toHexadecimal',
   absoluteValue: 'abs',
   comparedTo: 'cmp',
+  clampedTo: 'clamp',
   dp: 'decimalPlaces',
   divToInt: 'dividedToIntegerBy',
   greaterThanOrEqualTo: 'gte',
@@ -880,16 +881,7 @@ Object.defineProperty(decimalPrototype, 'toNumber', {
   configurable: true,
 });
 
-Object.defineProperty(decimalPrototype, 'clampedTo', {
-  value: decimalPrototype.clamp,
-  writable: true,
-  configurable: true,
-});
-
-Object.defineProperties(CompatBigNumber, {
-  name: { value: 'Decimal', configurable: true },
-  config: { value: NativeBigNumber.config, writable: true, configurable: true },
-});
+Object.defineProperty(CompatBigNumber, 'name', { value: 'Decimal', configurable: true });
 
 installDecimalMethodAliases(decimalPrototype);
 
