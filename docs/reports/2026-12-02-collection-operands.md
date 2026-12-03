@@ -13,3 +13,26 @@ The F01–F04 and Z01 name-level exclusions have been retired. The operand fixtu
 - **Confirmed differences.** The ledger records individual operand positions, storage representations and observed differences, allowing passing positions of the same function to stay under test. Result-family differences for mixed Arrays and concrete matrices are tracked in [#2005](https://github.com/danielsimonjr/MathTS/issues/2005). Mixed rank-one `zpk2tf` and `freqz` operands now pass the direct and expression checks, with reference values from SciPy. [#2013](https://github.com/danielsimonjr/MathTS/issues/2013)
 
 NumPy and SciPy govern numerical reference values, and SymPy governs exact and symbolic values. The pinned MathJS instance identifies availability of historical signatures and rejected matrix forms. A difference from MathJS alone does not establish a mathematical defect.
+
+## Unconstrained argument types
+
+The MathJS-name-filtered inventory records 66 positions where the declaration is
+unconstrained. The source signatures distinguish the following contracts.
+
+| Positions                                      | Contract                                                                                                                                                                                      |
+| ---------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 43 `is*` predicates, and `typeOf[1]`           | Inspect the supplied value or its type and return a scalar classification.                                                                                                                    |
+| `compareNatural[1–2]`, `equalScalar[1–2]`      | Compare whole collection values and return scalar results. The audit exercises both positions in Arrays and each matrix representation. The equality fixture checks matching representations. |
+| `multiply[3]`                                  | Accepts a collection in the variadic multiplication chain. The audit checks scalar factors followed by a collection, including native storage, shape and values.                              |
+| `chain[1]`, `format[1]`, `matrix[1]`           | Collection input to a host wrapper, a formatter or a constructor, respectively.                                                                                                               |
+| `replacer[2]`, `reviver[2]`                    | Values passed to native JSON hooks.                                                                                                                                                           |
+| `eigs[2]`, `format[2]`, `partitionSelect[3]`   | Options, formatting control or comparator.                                                                                                                                                    |
+| `resize[3]`, `subset[4]`, `setMultiplicity[1]` | Element fill, default fill or set member, respectively.                                                                                                                                       |
+| `subset[3]`                                    | Replacement data for indexed assignment. The fixture checks a collection matching the selection shape and preserves the target storage.                                                       |
+| `log[2]`, `log1p[2]`                           | Scalar logarithm base.                                                                                                                                                                        |
+| `help[1]`, `numeric[1]`, `simplifyConstant[1]` | Help search, scalar numeric conversion or symbolic expression, respectively.                                                                                                                  |
+
+The direct and expression fixtures for comparison, multiplication and assignment are in
+[`collection-unconstrained-1873.test.ts`](../../functions/tests/collection-unconstrained-1873.test.ts).
+This table classifies declaration roles. It does not count roles without
+executable evidence as passing collection tests.
