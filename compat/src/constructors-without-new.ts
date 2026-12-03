@@ -48,3 +48,32 @@ export function newOperatorGuard<T extends CompatClass>(target: T): T {
     },
   });
 }
+
+/** Expose compatibility metadata on a named matrix proxy without changing its native target. */
+export function matrixOwnDescriptor(
+  target: object,
+  key: PropertyKey
+): PropertyDescriptor | undefined {
+  const descriptor = Reflect.getOwnPropertyDescriptor(target, key);
+  return key === 'length' && descriptor?.configurable ? { ...descriptor, value: 2 } : descriptor;
+}
+
+/** Match the public matrix arity and recognize compatible matrix instances. */
+export function getMatrixProperty(
+  target: object,
+  key: PropertyKey,
+  receiver: unknown,
+  named: object,
+  compat: { [Symbol.hasInstance](value: unknown): boolean }
+): unknown {
+  if (key === 'length' && Reflect.getOwnPropertyDescriptor(target, key)?.configurable) return 2;
+  if (key === Symbol.hasInstance) {
+    return function (this: unknown, value: unknown): boolean {
+      return (
+        Reflect.apply(Function.prototype[Symbol.hasInstance], this, [value]) ||
+        (this === named && value instanceof compat)
+      );
+    };
+  }
+  return Reflect.get(target, key, receiver);
+}
