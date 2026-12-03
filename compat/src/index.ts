@@ -126,7 +126,6 @@ import {
   keepSurface,
   createForeignScalarConverter,
   FRACTION_TO_BIGNUMBER_ERROR,
-  tooManyArgumentsError,
   withConvertedScalars,
   withCountBoolean,
   withFixedArity,
@@ -793,21 +792,17 @@ export function create(
       applyInstanceBigNumberPrecision = apply;
     }
   );
-  const compatBignumberBackend = (value: unknown): unknown =>
+  const compatBignumberBackend = (...args: unknown[]): unknown =>
     (
       mathFunctions.factory_compatBridge.compatFactoryExports().createBignumber({
         typed: mathFunctions.factory_compatBridge.createCompatTyped(),
         BigNumber: instanceBigNumberClass,
-      }) as (v: unknown) => unknown
-    )(value);
-  const scopedBignumber = createCompatBignumberShim(
-    instanceBigNumberClass,
-    (value) => {
-      const run = () => compatDecimalResult(compatBignumberBackend(value), instanceBigNumberClass);
-      return usesOverlay() ? mathFunctions.runWithConfig(currentConfig, run) : run();
-    },
-    tooManyArgumentsError
-  );
+      }) as (...values: unknown[]) => unknown
+    )(...args);
+  const scopedBignumber = createCompatBignumberShim(instanceBigNumberClass, (...args) => {
+    const run = () => compatDecimalResult(compatBignumberBackend(...args), instanceBigNumberClass);
+    return usesOverlay() ? mathFunctions.runWithConfig(currentConfig, run) : run();
+  });
   const readInstancePi = (): unknown => {
     const build = (): unknown => {
       const pi = configuredMathjsConstant('pi', Math.PI, {
