@@ -1992,6 +1992,8 @@ export {
   resize,
   fft,
   ifft,
+  num,
+  den,
   nthRoot,
   pow,
   rightArithShift,

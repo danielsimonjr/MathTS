@@ -97,6 +97,10 @@ const forwardedInvmod: Arithmetic.CompatTypedArithmetic = /* #__PURE__ */ forwar
 const forwardedHypot: Reexports['hypot'] = /* #__PURE__ */ forward('hypot');
 const forwardedFft: Reexports['fft'] = /* #__PURE__ */ forward('fft');
 const forwardedIfft: Reexports['ifft'] = /* #__PURE__ */ forward('ifft');
+const forwardedNum: typeof import('./instance-symbols.js').instanceSymbols.num =
+  /* #__PURE__ */ forward('num');
+const forwardedDen: typeof import('./instance-symbols.js').instanceSymbols.den =
+  /* #__PURE__ */ forward('den');
 const forwardedNorm: Reexports['norm'] = /* #__PURE__ */ forward('norm');
 const forwardedResize: Reexports['resize'] = /* #__PURE__ */ forward('resize');
 const forwardedDotMultiply: Reexports['dotMultiply'] = /* #__PURE__ */ forward('dotMultiply');
@@ -176,6 +180,8 @@ export {
   forwardedResize as resize,
   forwardedFft as fft,
   forwardedIfft as ifft,
+  forwardedNum as num,
+  forwardedDen as den,
   forwardedDotMultiply as dotMultiply,
   forwardedDotDivide as dotDivide,
   forwardedDotPow as dotPow,

@@ -7,7 +7,8 @@ export function fractionPart(
   name: 'num' | 'den',
   key: 'numerator' | 'denominator',
   typed: typeof mathTyped = mathTyped,
-  fraction: (value: BigNumber | number) => Fraction = (value) => new Fraction(value)
+  fraction: (value: BigNumber | number) => Fraction = (value) => new Fraction(value),
+  directBoolean = true
 ) {
   const read = (value: Fraction) =>
     typeof value[key] === 'bigint' ? value[key] : new Fraction(String(value))[key];
@@ -15,7 +16,7 @@ export function fractionPart(
   return typed(name, {
     Fraction: read,
     BigNumber: (value: BigNumber) => read(fraction(value)),
-    boolean: (value: boolean) => read(fraction(Number(value))),
+    ...(directBoolean && { boolean: (value: boolean) => read(fraction(Number(value))) }),
     'Array | Matrix': typed.referToSelf(
       (self) => (values: Parameters<typeof deepMap>[0]) =>
         deepMap(boxForScalarConversion(values) as typeof values, (value) => self(value))
