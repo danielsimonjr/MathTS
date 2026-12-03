@@ -431,7 +431,7 @@ describe('#1799 an instance built from selected factories', () => {
 });
 
 describe('#1799 compat error class boundaries', () => {
-  it.each(['ArgumentsError', 'IndexError'] as const)('%s', (name) => {
+  it.each(['ArgumentsError'] as const)('%s', (name) => {
     const coreClass = coreInternal[name] as unknown as { prototype: object };
     const compatClass = compat[name] as unknown as { prototype: object };
     const instanceClass = instance[name] as unknown as { prototype: object };
@@ -442,15 +442,7 @@ describe('#1799 compat error class boundaries', () => {
     expect(instanceClass).toBe(compatClass);
   });
 
-  it('an error thrown by compat is an instance of the core class', () => {
-    let error: unknown;
-    try {
-      instance.subset([1, 2, 3], instance.index(7));
-    } catch (thrown) {
-      error = thrown;
-    }
-    expect(error).toBeInstanceOf(coreInternal.IndexError);
-    expect((error as Error).constructor).toBe(coreInternal.IndexError);
+  it('keeps the native arguments error contract', () => {
     expect(new compat.ArgumentsError('f', 1, 2).constructor).toBe(coreInternal.ArgumentsError);
     expect(functions.ArgumentsError).toBe(coreInternal.ArgumentsError);
   });
