@@ -46,3 +46,12 @@ it('matches MathJS log10 on exceptional, complex and predictable inputs', () => 
     );
   }
 });
+
+it('uses the same complex log10 dispatch in a selected dependency bundle', () => {
+  const candidate = shim.create(shim.log10Dependencies);
+  const reference = oracle.create(oracle.log10Dependencies);
+  expect(resultShape(candidate.log10(NaN))).toEqual(resultShape(reference.log10(NaN)));
+  expect(resultShape(candidate.log10(new candidate.Complex(0, 0)))).toEqual(
+    resultShape(reference.log10(oracle.complex(0, 0)))
+  );
+});
