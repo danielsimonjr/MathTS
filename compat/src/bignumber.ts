@@ -248,6 +248,33 @@ class CompatBigNumber extends NativeBigNumber {
     return this.e <= -7 || this.e >= 21 ? this.toExponential() : this.toFixed();
   }
 
+  /** Return the largest Decimal value, with positive zero above negative zero. */
+  static max(...values: ConstructorParameters<typeof NativeBigNumber>[0][]): CompatBigNumber {
+    return this.extremum(values, 1);
+  }
+
+  /** Return the smallest Decimal value, with negative zero below positive zero. */
+  static min(...values: ConstructorParameters<typeof NativeBigNumber>[0][]): CompatBigNumber {
+    return this.extremum(values, -1);
+  }
+
+  private static extremum(
+    values: ConstructorParameters<typeof NativeBigNumber>[0][],
+    direction: 1 | -1
+  ): CompatBigNumber {
+    let result = new this(values[0]);
+    for (let index = 1; index < values.length; index += 1) {
+      const candidate = new this(values[index]);
+      if (candidate.isNaN()) result = candidate;
+      if (result.isNaN()) continue;
+
+      const order =
+        candidate.compareTo(result) || Number(result.isNegative()) - Number(candidate.isNegative());
+      if (order * direction > 0) result = candidate;
+    }
+    return result;
+  }
+
   /** Keep every decimal digit when JavaScript coerces the value to text. */
   [Symbol.toPrimitive](hint: string): number | string {
     return hint === 'number' ? this.toNumber() : this.toString();
