@@ -341,7 +341,10 @@ function projectSelectedEntry(value: unknown, expression: boolean): unknown {
 }
 
 /** Project selected-factory errors without materializing the lazy entries. */
-export function applySelectedBundleErrorBoundaries(surface: Record<string, unknown>): void {
+export function applySelectedBundleErrorBoundaries(
+  surface: Record<string, unknown>,
+  projectReadError: (error: unknown) => unknown = (error) => error
+): void {
   for (const key of Object.keys(surface)) {
     const descriptor = Object.getOwnPropertyDescriptor(surface, key);
     if (!descriptor?.configurable) continue;
@@ -354,7 +357,7 @@ export function applySelectedBundleErrorBoundaries(surface: Record<string, unkno
       Object.defineProperty(surface, key, {
         ...descriptor,
         get(this: unknown): unknown {
-          return runWithMathjsErrors(() => {
+          try {
             const value: unknown = read.call(this);
             if (!boundary) return value;
             if (value !== previous) {
@@ -362,7 +365,9 @@ export function applySelectedBundleErrorBoundaries(surface: Record<string, unkno
               previous = value;
             }
             return projected;
-          });
+          } catch (error) {
+            throw projectReadError(toMathjsError(error));
+          }
         },
       });
     } else if (boundary) {

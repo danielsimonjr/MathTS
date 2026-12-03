@@ -1,6 +1,7 @@
 import * as mathjs from 'mathjs';
 import { expect, it } from 'vitest';
-import { all, create } from '../src/index.js';
+import { all, create, factory } from '../src/index.js';
+import { FACTORY_DIAGNOSTIC_ORDER } from '../src/factory-diagnostic-order.generated.js';
 
 const complete = mathjs.all as NonNullable<typeof mathjs.all>;
 
@@ -27,9 +28,11 @@ it('defers selected boundary and expression factory errors until the public prop
   });
   for (const key of ['reshape', 'parse', 'sqrtm'] as const) {
     expect(Object.getOwnPropertyDescriptor(actual, key)?.get).toBeTypeOf('function');
-    expect(readError(actual, key).constructor).toBe(readError(expected, key).constructor);
+    const actualError = readError(actual, key);
+    const expectedError = readError(expected, key);
+    expect(actualError.constructor).toBe(expectedError.constructor);
+    expect(actualError.message).toBe(expectedError.message);
   }
-  expect(readError(actual, 'reshape').message).toBe(readError(expected, 'reshape').message);
   expect(Object.keys(actual).sort()).toEqual(Object.keys(expected).sort());
 });
 
@@ -44,4 +47,23 @@ it('keeps the selected wrapper stable and honors assignment to the factory prope
   Reflect.set(actual, 'reshape', second);
   expect(actual.reshape).not.toBe(read);
   expect(Reflect.apply(actual.reshape, undefined, [])).toBe(2);
+});
+
+it('preserves the dependency order declared by a user factory with the same name', () => {
+  const dependencies: ['abs', 'typed'] = ['abs', 'typed'];
+  const actual = create({ custom: factory('sqrtm', dependencies, () => 1) });
+  const expected = mathjs.create({ custom: mathjs.factory('sqrtm', dependencies, () => 1) });
+  expect(readError(actual, 'sqrtm').message).toBe(readError(expected, 'sqrtm').message);
+});
+
+it('matches the missing-dependency diagnostics for the generated built-in factory orders', () => {
+  for (const key of Object.keys(FACTORY_DIAGNOSTIC_ORDER)) {
+    const builtin = all[key as keyof typeof all];
+    const reference = complete[key as keyof typeof complete];
+    const actual = create({ [key]: builtin });
+    const expected = mathjs.create({ [key]: reference });
+    expect(readError(actual, builtin.fn).message, key).toBe(
+      readError(expected, builtin.fn).message
+    );
+  }
 });
