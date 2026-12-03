@@ -30,3 +30,14 @@ it('matches MathJS factorial diagnostics on the named and instance APIs', () => 
     }
   }
 });
+
+it('converts bigint inputs like MathJS on named and instance APIs', () => {
+  const actual = [factorial, create(all).factorial] as Factorial[];
+  const reference = oracle.factorial as Factorial;
+  for (const args of [[0n], [5n], [171n], [9007199254740992n], [-9007199254740992n], [[1n, 2n]]]) {
+    const expected = errorShape(reference, args);
+    for (const fn of actual) {
+      expect(errorShape(fn, args)).toEqual(expected);
+    }
+  }
+});
