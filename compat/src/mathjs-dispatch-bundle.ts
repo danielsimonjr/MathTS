@@ -185,15 +185,6 @@ const DECIMAL_JS_OPERAND_NAMES: ReadonlySet<string> = new Set([
   'divideScalar',
 ]);
 
-/**
- * A matrix of the public MathTS matrix package, which mathjs does not have. The package
- * tests read a prototype brand, so a matrix of a second copy of the package counts too
- * (#1041).
- */
-function isNativeMatrix(value: unknown): boolean {
-  return isDenseMatrix(value) || isSparseMatrix(value);
-}
-
 /** The own properties of a typed function that a caller can read before the first call. */
 const LAZY_SURFACE_KEYS: readonly string[] = ['signatures', '_typedFunctionData'];
 
@@ -257,7 +248,8 @@ export function createMathjsDispatchFunction(
       const arg = source[i];
       args[i] = arg;
       if (typeof arg !== 'object' || arg === null) continue;
-      if (isNativeMatrix(arg)) args[i] = adopt.matrix(arg);
+      // Bring native matrices, including those from a second package copy, into the instance.
+      if (isDenseMatrix(arg) || isSparseMatrix(arg)) args[i] = adopt.matrix(arg);
       else if (adoptDecimals && isBigNumberLike(arg)) args[i] = adopt.decimal(arg);
     }
     const target = typed ?? materialize();
