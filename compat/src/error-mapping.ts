@@ -325,42 +325,52 @@ function wrapExpressionResult<T>(value: T): T {
   return value;
 }
 
-/**
- * Apply the error boundaries to an instance that the native factory loader
- * built from a selection of factories (`create({ parseDependencies })`). Its
- * functions do not pass through `create`, so the boundary functions and the
- * expression entry points are wrapped here, with what the entry points return.
- *
- * @param surface - The instance to change in place.
- */
+function projectSelectedEntry(value: unknown, expression: boolean): unknown {
+  if (typeof value !== 'function' || wrappedFunctions.has(value)) return value;
+  const inner = value as (this: unknown, ...args: unknown[]) => unknown;
+  if (!expression) return withMathjsErrors(inner);
+  const wrapped = withMathjsErrors(function (this: unknown, ...args: unknown[]): unknown {
+    return wrapExpressionResult(inner.apply(this, args));
+  });
+  for (const key of Reflect.ownKeys(inner)) {
+    if (key === 'prototype') continue;
+    const descriptor = Object.getOwnPropertyDescriptor(inner, key);
+    if (descriptor) Object.defineProperty(wrapped, key, descriptor);
+  }
+  return wrapped;
+}
+
+/** Project selected-factory errors without materializing the lazy entries. */
 export function applySelectedBundleErrorBoundaries(surface: Record<string, unknown>): void {
-  // A function of the selection is built on its first read; a missing dependency
-  // throws then, the plain mathjs Error (#1853).
   for (const key of Object.keys(surface)) {
     const descriptor = Object.getOwnPropertyDescriptor(surface, key);
-    const read = descriptor?.get;
-    if (read === undefined || descriptor?.configurable !== true) continue;
-    Object.defineProperty(surface, key, {
-      ...descriptor,
-      get(this: unknown): unknown {
-        return runWithMathjsErrors(() => read.call(this) as unknown);
-      },
-    });
-  }
-  applyMathjsErrorBoundaries(surface);
-  for (const name of EXPRESSION_ENTRY_NAMES) {
-    const entry = surface[name];
-    if (typeof entry !== 'function' || wrappedFunctions.has(entry)) continue;
-    const inner = entry as (this: unknown, ...args: unknown[]) => unknown;
-    const wrapped = withMathjsErrors(function (this: unknown, ...args: unknown[]): unknown {
-      return wrapExpressionResult(inner.apply(this, args));
-    });
-    for (const key of Reflect.ownKeys(inner)) {
-      if (key === 'prototype') continue;
-      const descriptor = Object.getOwnPropertyDescriptor(inner, key);
-      if (descriptor) Object.defineProperty(wrapped, key, descriptor);
+    if (!descriptor?.configurable) continue;
+    const expression = EXPRESSION_ENTRY_NAMES.includes(key);
+    const boundary = expression || MATHJS_ERROR_BOUNDARY_NAMES.includes(key);
+    const { get: read } = descriptor;
+    if (read) {
+      let previous: unknown;
+      let projected: unknown;
+      Object.defineProperty(surface, key, {
+        ...descriptor,
+        get(this: unknown): unknown {
+          return runWithMathjsErrors(() => {
+            const value: unknown = read.call(this);
+            if (!boundary) return value;
+            if (value !== previous) {
+              projected = projectSelectedEntry(value, expression);
+              previous = value;
+            }
+            return projected;
+          });
+        },
+      });
+    } else if (boundary) {
+      Object.defineProperty(surface, key, {
+        ...descriptor,
+        value: projectSelectedEntry(descriptor.value, expression),
+      });
     }
-    surface[name] = wrapped;
   }
 }
 
