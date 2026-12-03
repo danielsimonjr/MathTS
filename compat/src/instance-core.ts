@@ -1,3 +1,8 @@
+import {
+  namedHasNumericValue,
+  namedIsBounded,
+  namedIsNumeric,
+} from './compat-numeric-predicates.js';
 import { setFunctionMetadata, setFunctionShape } from './function-metadata.js';
 import { deferSetFunction, isLazySetOperation } from './mathjs-parity-set.js';
 import type { CompatUnitFunction } from './compat-unit-function-type.js';
@@ -923,6 +928,10 @@ export function createCompatInstance(
         })
       );
     })(),
+
+    hasNumericValue: namedHasNumericValue,
+    isBounded: namedIsBounded,
+    isNumeric: namedIsNumeric,
 
     // Complex-specific
     conj: baseShims.conj,
