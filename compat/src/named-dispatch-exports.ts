@@ -108,6 +108,7 @@ const forwardedNum: typeof import('./instance-symbols.js').instanceSymbols.num =
 const forwardedDen: typeof import('./instance-symbols.js').instanceSymbols.den =
   /* #__PURE__ */ forward('den');
 const forwardedNorm: Reexports['norm'] = /* #__PURE__ */ forward('norm');
+export const namedConcat: Reexports['concat'] = /* #__PURE__ */ forward('concat');
 const forwardedResize: Reexports['resize'] = /* #__PURE__ */ forward('resize');
 const forwardedDotMultiply: Reexports['dotMultiply'] = /* #__PURE__ */ forward('dotMultiply');
 const forwardedDotDivide: Reexports['dotDivide'] = /* #__PURE__ */ forward('dotDivide');
@@ -207,10 +208,19 @@ export {
 };
 
 /** Statistics on the default instance use the public MathJS signatures. */
+export const namedMax: typeof import('./shims.js').max = /* #__PURE__ */ forward('max');
+export const namedMin: typeof import('./shims.js').min = /* #__PURE__ */ forward('min');
+export const namedMode: Reexports['mode'] = /* #__PURE__ */ forward('mode');
+export const namedSum: typeof import('./shims.js').sum = /* #__PURE__ */ forward('sum');
 export const namedMean: typeof import('./shims.js').mean = /* #__PURE__ */ forward('mean');
 export const namedStd: typeof import('./shims.js').std = /* #__PURE__ */ forward('std');
 export const namedVariance: typeof import('./shims.js').variance =
   /* #__PURE__ */ forward('variance');
+export const namedRange: (...args: unknown[]) => unknown = /* #__PURE__ */ forward('range');
 export const namedMedian: Reexports['median'] = /* #__PURE__ */ forward('median');
 export const namedProd: Reexports['prod'] = /* #__PURE__ */ forward('prod');
 export const namedCumsum: Reexports['cumsum'] = /* #__PURE__ */ forward('cumsum');
+
+export const namedPolynomialRoot: typeof import('@danielsimonjr/mathts-functions').polynomialRoot =
+  /* #__PURE__ */ forward('polynomialRoot');
+export const namedDiag: Reexports['diag'] = /* #__PURE__ */ forward('diag');

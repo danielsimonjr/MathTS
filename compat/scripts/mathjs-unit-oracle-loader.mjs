@@ -42,11 +42,13 @@ const internalsUrl = new URL('./mathjs-unit-oracle-internals.mjs', import.meta.u
 /** mathjs `src/` modules whose named exports are public compat exports. */
 export const COMPAT_REDIRECTS = [
   '/src/defaultInstance.js',
+  '/src/constants.js',
+  '/src/type/bignumber/BigNumber.js',
+  '/src/type/complex/Complex.js',
   '/src/core/create.js',
   // The pickRandom and format suites import these public names through utility modules.
   '/src/utils/array.js',
   '/src/utils/number.js',
-  '/src/utils/factory.js',
   '/src/utils/is.js',
   '/src/error/ArgumentsError.js',
   '/src/error/DimensionError.js',
@@ -59,10 +61,11 @@ export const COMPAT_REDIRECTS = [
  * every other export of the module is the compat export of the same name.
  */
 export const INTERNAL_REDIRECTS = {
+  '/src/utils/factory.js': ['isFactory', 'sortFactories'],
   '/src/utils/object.js': ['hasOwnProperty'],
   '/src/type/unit/physicalConstants.js': ['createJosephson'],
   // #1786: the scope helpers of the expression tests and the embedded docs of `help`.
-  '/src/utils/map.js': ['createMap', 'toObject', 'ObjectWrappingMap', 'PartitionedMap'],
+  '/src/utils/map.js': ['createMap', 'toObject', 'ObjectWrappingMap', 'PartitionedMap', 'assign'],
   '/src/expression/embeddedDocs/embeddedDocs.js': ['embeddedDocs'],
 };
 

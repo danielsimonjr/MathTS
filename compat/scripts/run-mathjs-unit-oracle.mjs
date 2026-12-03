@@ -23,6 +23,7 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { verifyMathjsUnitInventory } from './verify-mathjs-unit-inventory.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 
@@ -35,10 +36,25 @@ const MANIFESTS = {
   expression1786: 'mathjs-expression-oracle-1786-files.json',
   eigs1855: 'mathjs-eigs-oracle-1855-files.json',
   json1869: 'mathjs-json-oracle-1869-files.json',
+  publicUtils1855: 'mathjs-public-utils-oracle-1855-files.json',
 };
 
 const suite = process.argv[2];
 if (suite === 'all') {
+  const mathjsRoot = process.env.MATHJS_SOURCE_ROOT;
+  if (!mathjsRoot) {
+    console.error('[oracle all] MATHJS_SOURCE_ROOT must point at a MathJS source checkout');
+    process.exit(2);
+  }
+  const readManifest = (file) => JSON.parse(readFileSync(join(here, file), 'utf8'));
+  const inventory = verifyMathjsUnitInventory(
+    mathjsRoot,
+    Object.values(MANIFESTS).map(readManifest),
+    readManifest('mathjs-unit-oracle-inapplicable-1855.json')
+  );
+  console.log(
+    `[oracle all] ${inventory.files} upstream files classified: ${inventory.covered} covered, ${inventory.inapplicable} inapplicable`
+  );
   const failed = [];
   for (const name of Object.keys(MANIFESTS)) {
     console.log(`[oracle all] Running ${name}`);
@@ -93,10 +109,23 @@ if (mathjsVersion !== manifest.mathjsVersion) {
 }
 
 const mochaArgs = ['--import', join(here, 'mathjs-unit-oracle-register.mjs'), mocha];
-if (manifest.excludedTest) {
+const escapeTitle = (title) => title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+if (manifest.includedTests) {
+  if (
+    !Array.isArray(manifest.includedTests) ||
+    manifest.includedTests.length === 0 ||
+    manifest.excludedTest
+  ) {
+    throw new Error(
+      'An upstream manifest must select a nonempty set of tests or exclude one test.'
+    );
+  }
+  const pattern = manifest.includedTests.map(escapeTitle).join('|');
+  mochaArgs.push('--grep', `^(?:${pattern})$`);
+} else if (manifest.excludedTest) {
   const { title, reason } = manifest.excludedTest;
   console.log(`[oracle ${suite}] Excluding "${title}". ${reason}`);
-  mochaArgs.push('--grep', `^${title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`, '--invert');
+  mochaArgs.push('--grep', `^${escapeTitle(title)}$`, '--invert');
 }
 const result = spawnSync(process.execPath, [...mochaArgs, ...manifest.files], {
   cwd: mathjsRoot,

@@ -1,3 +1,7 @@
+import { DenseMatrix } from '@danielsimonjr/mathts-matrix';
+import { BigNumber } from './bignumber.js';
+import { mathjsFractionClass } from './mathjs-fraction-class.js';
+import { createTyped as createMathjsRegistry } from './mathjs-linalg/typed.js';
 import { toMathjsTypedError } from './mathjs-typed-errors.js';
 import { CompatComplexBase } from './mathjs-complex-prototype.js';
 import type { Complex } from '@danielsimonjr/mathts-core';
@@ -12,6 +16,7 @@ import { createCompatPartitionSelect as mathjsCreatePartitionSelect } from './co
 import { createCompatFlatten as mathjsCreateFlatten } from './compat-flatten.js';
 
 import { compatReplacer as replacer, reviveWithClasses } from './serialization.js';
+import { createConcatForShim } from './compat-concat-typed.js';
 
 const factory: typeof factory_compatBridge.factory = factory_compatBridge.factory;
 const fractionPart: typeof factory_compatBridge.fractionPart = factory_compatBridge.fractionPart;
@@ -136,7 +141,11 @@ const mathjsCreateTypeOf: CompatFactoryExports['createTypeOf'] = factories.creat
 const mathjsCreateMatrix: CompatFactoryExports['createMatrix'] = factories.createMatrix;
 const mathjsCreateEqual: CompatFactoryExports['createEqual'] = factories.createEqual;
 const mathjsCreateIsInteger: CompatFactoryExports['createIsInteger'] = factories.createIsInteger;
-const mathjsCreateConcat: CompatFactoryExports['createConcat'] = factories.createConcat;
+const mathjsCreateConcat: CompatFactoryExports['createConcat'] = /* #__PURE__ */ factory(
+  factories.createConcat.fn,
+  factories.createConcat.dependencies,
+  createConcatForShim
+);
 const mathjsCreateAtan2: CompatFactoryExports['createAtan2'] = factories.createAtan2;
 
 /** Factory for the MathJS-compatible typed dispatcher. */
@@ -2919,8 +2928,24 @@ const meanDependencies: UnaryBundle<'createMean'> & {
   createMean: mathjsCreateMean,
 };
 
+const nativePolynomialRootFactory = factories.createPolynomialRoot;
 const mathjsCreatePolynomialRoot: CompatFactoryExports['createPolynomialRoot'] =
-  factories.createPolynomialRoot;
+  /* #__PURE__ */ factory(
+    nativePolynomialRootFactory.fn,
+    nativePolynomialRootFactory.dependencies,
+    (scope: Record<string, unknown>) => {
+      function Complex(re: number | string, im?: number): CompatComplexBase {
+        return typeof re === 'string' ? CompatComplexBase.parse(re) : new CompatComplexBase(re, im);
+      }
+      const typed = createMathjsRegistry({
+        BigNumber,
+        Complex,
+        DenseMatrix,
+        Fraction: mathjsFractionClass,
+      });
+      return nativePolynomialRootFactory({ ...scope, typed });
+    }
+  );
 const polynomialRootDependencies: UnaryBundle<'createPolynomialRoot'> & {
   addDependencies: typeof addDependencies;
   cbrtDependencies: typeof cbrtDependencies;

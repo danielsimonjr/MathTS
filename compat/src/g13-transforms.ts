@@ -39,6 +39,7 @@ import {
   createSumTransform,
   createVarianceTransform,
 } from '@danielsimonjr/mathts-expression';
+import { createTyped } from './mathjs-linalg/typed.js';
 
 /** The 26 transform keys of mathjs 15.3.0 `math.expression.transform` (#1572). */
 export const TRANSFORM_KEYS = [
@@ -104,6 +105,30 @@ const TRANSFORM_FACTORIES: readonly TransformFactory[] = [
   createVarianceTransform,
 ] as unknown as readonly TransformFactory[];
 
+type TransformSignatures = Record<string, (...args: never[]) => unknown>;
+
+function buildQuantileTransform(
+  create: TransformFactory,
+  instance: Record<string, unknown>
+): unknown {
+  const typed = createTyped(instance) as (name: string, signatures: TransformSignatures) => unknown;
+  return create({
+    quantileSeq: instance.quantileSeq,
+    typed: (name: string, signatures: TransformSignatures) =>
+      typed(
+        name,
+        Object.fromEntries(
+          Object.entries(signatures)
+            .filter(([signature]) => !/\b(?:string|Object)\b/.test(signature))
+            .map(([signature, implementation]) => [
+              signature.replace(' | bigint', ''),
+              implementation,
+            ])
+        )
+      ),
+  });
+}
+
 /**
  * Build the transform functions against the instance. The instance supplies
  * every dependency (`typed`, the base functions, `Index`,
@@ -121,7 +146,8 @@ export function buildExpressionTransforms(
       (dependency) => typeof instance[dependency] === 'undefined'
     );
     if (missing.length > 0) continue;
-    transforms[create.fn] = create(instance);
+    transforms[create.fn] =
+      create.fn === 'quantileSeq' ? buildQuantileTransform(create, instance) : create(instance);
   }
   return transforms;
 }
