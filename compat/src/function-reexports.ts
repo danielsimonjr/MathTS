@@ -13,6 +13,19 @@
  */
 import * as native from '@danielsimonjr/mathts-functions';
 import { withMathjsArity } from './constructors-without-new.js';
+import { toMathjsTypedError } from './mathjs-typed-errors.js';
+
+function withNamedTypedErrors<T extends (...args: never[]) => unknown>(fn: T): T {
+  return new Proxy(fn, {
+    apply(target, receiver, args) {
+      try {
+        return Reflect.apply(target, receiver, args);
+      } catch (error) {
+        throw toMathjsTypedError(error, target, args, () => undefined);
+      }
+    },
+  });
+}
 
 export {
   factory_acot as acot,
@@ -118,15 +131,15 @@ export {
 /** MathJS arity over the native `apply` function. */
 const namedApply: typeof native.apply = /* #__PURE__ */ withMathjsArity(native.apply);
 
-/** MathJS arity over the native `bernoulli` function. */
-const namedBernoulli: typeof native.bernoulli = /* #__PURE__ */ withMathjsArity(native.bernoulli);
+const namedBernoulli: typeof native.bernoulli = /* #__PURE__ */ withMathjsArity(
+  /* #__PURE__ */ withNamedTypedErrors(native.bernoulli)
+);
 
 /** MathJS arity over the native `clone` function. */
 const namedClone: typeof native.clone = /* #__PURE__ */ withMathjsArity(native.clone);
 
-/** MathJS arity over the native `composition` function. */
 const namedComposition: typeof native.composition = /* #__PURE__ */ withMathjsArity(
-  native.composition
+  /* #__PURE__ */ withNamedTypedErrors(native.composition)
 );
 
 /** MathJS arity over the native `freqz` function. */
