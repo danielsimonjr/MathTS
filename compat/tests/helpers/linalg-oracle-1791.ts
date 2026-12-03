@@ -13,11 +13,6 @@
  * `Math.random` is replaced by one seeded generator for both libraries, reset before every
  * call, so that the two runs draw the same numbers.
  *
- * One class of difference is not compared: the shape of `DimensionError` and `IndexError`.
- * mathjs builds them as function-style classes whose `constructor` is `RangeError` and whose
- * `message` is an own property; the compat package exports the error classes of the MathTS
- * error framework. That is the same for every compat function and belongs to the error
- * boundary of #1843; here the two are compared by `name`, message and data.
  */
 import { afterAll, beforeAll, expect } from 'vitest';
 import * as mathjsNamed from 'mathjs';
@@ -82,21 +77,14 @@ export function render(value: unknown, depth = 0): string {
     .join(';')}}`;
 }
 
-/** The two range errors whose class shape is the shared error class (see the file header). */
-const SHARED_ERROR_DATA: Record<string, readonly string[]> = {
-  DimensionError: ['actual', 'expected', 'relation'],
-  IndexError: ['index', 'min', 'max'],
-};
-
 function renderError(error: Error): string {
-  const shared = SHARED_ERROR_DATA[error.name];
-  if (shared) {
-    const data = shared.map((key) => `${key}=${render(Reflect.get(error, key))}`).join(';');
-    return `throw ${error.name}|${error.message}|${data}|range:${String(error instanceof RangeError)}`;
-  }
   const own = Object.keys(error)
     .sort()
-    .map((key) => `${key}=${render(Reflect.get(error, key))}`)
+    .map((key) => {
+      const value = Reflect.get(error, key);
+      // Bun can expose the stack as enumerable. Compare its heading across implementations.
+      return `${key}=${render(key === 'stack' && typeof value === 'string' ? value.split('\n')[0] : value)}`;
+    })
     .join(';');
   return `throw ${error.constructor.name}|${error.name}|${error.message}|own:${own}`;
 }
