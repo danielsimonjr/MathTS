@@ -1913,6 +1913,7 @@ export {
 };
 
 export {
+  corr,
   namedCumsum as cumsum,
   namedMean as mean,
   namedMedian as median,

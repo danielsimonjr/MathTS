@@ -137,6 +137,7 @@ const forwardedLargerEq: Relational = /* #__PURE__ */ forward('largerEq');
 const forwardedSmallerEq: Relational = /* #__PURE__ */ forward('smallerEq');
 // #1853: `mad` is the function of the default instance too (the mathjs kernel, #1788).
 const forwardedMad: Relational = /* #__PURE__ */ forward('mad');
+const forwardedCorr: Reexports['corr'] = /* #__PURE__ */ forward('corr');
 
 export {
   forwardedEqual as equal,
@@ -149,6 +150,7 @@ export {
   forwardedLargerEq as largerEq,
   forwardedSmallerEq as smallerEq,
   forwardedMad as mad,
+  forwardedCorr as corr,
   forwardedAdd as add,
   forwardedSubtract as subtract,
   forwardedMultiply as multiply,
