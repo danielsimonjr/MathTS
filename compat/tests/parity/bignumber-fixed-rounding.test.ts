@@ -20,3 +20,20 @@ it('matches MathJS fixed-point rounding modes and signed zero', () => {
     );
   }
 });
+
+it('matches MathJS validation of fixed-point places', () => {
+  const a = compat.create(compat.all);
+  const b = oracle.create(oracle.all);
+  for (const text of ['-1.25', 'NaN', 'Infinity']) {
+    const x = a.bignumber(text);
+    const y = b.bignumber(text);
+    for (const invalid of [-1, 0.5, null, '2', Infinity, NaN, 1e9 + 1]) {
+      const message = `[DecimalError] Invalid argument: ${invalid}`;
+      expect(() => Reflect.apply(Reflect.get(x, 'toFixed'), x, [invalid, 9])).toThrow(message);
+      expect(() => Reflect.apply(y.toFixed, y, [invalid, 9])).toThrow(message);
+    }
+    expect(Reflect.apply(Reflect.get(x, 'toFixed'), x, [undefined, 9])).toBe(
+      Reflect.apply(y.toFixed, y, [undefined, 9])
+    );
+  }
+});
