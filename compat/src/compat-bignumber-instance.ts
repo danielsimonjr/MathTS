@@ -5,7 +5,11 @@
 
 import { BigNumber as NativeBigNumber, isBigNumber } from '@danielsimonjr/mathts-core';
 import { runWithConfig } from '@danielsimonjr/mathts-functions';
-import { BigNumber as CompatBigNumber, compatDecimalResult } from './bignumber.js';
+import {
+  BigNumber as CompatBigNumber,
+  compatDecimalResult,
+  installDecimalMethodAliases,
+} from './bignumber.js';
 
 type CompatBigNumberClass = InstanceType<typeof CompatBigNumber>;
 import { callableWithoutNew } from './constructors-without-new.js';
@@ -144,6 +148,8 @@ export function createInstanceBigNumberClass(
     if (typeof original !== 'function') continue;
     installScopedMethod(name, original as (...args: unknown[]) => unknown);
   }
+
+  installDecimalMethodAliases(Decimal.prototype);
 
   const Callable = callableWithoutNew(Decimal) as unknown as InstanceBigNumberCtor;
   Object.defineProperty(Decimal.prototype, 'constructor', {
