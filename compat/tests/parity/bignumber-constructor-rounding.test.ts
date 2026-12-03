@@ -63,3 +63,34 @@ it('uses the left Decimal constructor rounding mode for typed multiply and divid
     expect(NativeBigNumber.config()).toEqual(baseline);
   }
 });
+
+it('uses each left Decimal constructor for element-wise multiplication and division', () => {
+  const a = compat.create(compat.all, { precision: 3 });
+  const b = oracle.create(oracle.all, { precision: 3 });
+  const independent = compat.create(compat.all, { precision: 5 });
+  const independentOracle = oracle.create(oracle.all, { precision: 5 });
+  const baseline = NativeBigNumber.config();
+
+  for (let mode = 0; mode <= 8; mode++) {
+    Reflect.set(Reflect.get(a, 'BigNumber'), 'rounding', mode);
+    Reflect.set(Reflect.get(b, 'BigNumber'), 'rounding', mode);
+    for (const [operation, divisor] of [
+      ['dotMultiply', '1.5'],
+      ['dotDivide', '7'],
+    ] as const) {
+      const args = [a.bignumber('-1.23'), independent.bignumber(divisor)] as const;
+      const reference = [b.bignumber('-1.23'), independentOracle.bignumber(divisor)] as const;
+      const expected = String(independentOracle[operation](...reference));
+
+      expect(String(independent[operation](...args))).toBe(expected);
+      const array = independent[operation]([args[0]], [args[1]]);
+      expect(array).toEqual([expect.any(NativeBigNumber)]);
+      expect(String(array)).toBe(expected);
+      const matrix = independent[operation](independent.matrix([args[0]]), args[1]);
+      expect(independent.isMatrix(matrix)).toBe(true);
+      expect(String((matrix as { get(index: number[]): unknown }).get([0]))).toBe(expected);
+      expect(String(independent[operation](...reference))).toBe(expected);
+    }
+    expect(NativeBigNumber.config()).toEqual(baseline);
+  }
+});
