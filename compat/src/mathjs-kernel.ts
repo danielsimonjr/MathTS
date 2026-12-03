@@ -14,6 +14,7 @@
  * classes of this instance and the live config of this instance. A dependency is
  * resolved by name and built once, on first use.
  */
+import { setFunctionMetadata } from './function-metadata.js';
 import { isMathjsFactory } from './create-factory-validation.js';
 import type { MathJSConfig } from './config-types.js';
 import * as factoryExports from './all-factories.js';
@@ -191,8 +192,8 @@ export function bindKernelFunction(
     const value = binding.scope(() => fn(...converted));
     return typeof value === 'object' && value !== null ? binding.result(value) : value;
   };
-  Object.defineProperty(call, 'name', { value: name, configurable: true });
-  Object.defineProperty(call, 'length', { value: 2, configurable: true });
+  setFunctionMetadata(call, 'name', name);
+  setFunctionMetadata(call, 'length', 2);
   if (name === 'fft' || name === 'ifft' || name === 'num' || name === 'den') {
     for (const key of ['signatures', '_typedFunctionData']) {
       Object.defineProperty(call, key, {

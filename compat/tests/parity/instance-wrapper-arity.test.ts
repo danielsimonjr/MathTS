@@ -58,3 +58,14 @@ it('reports MathJS arity for variadic typed wrappers and conversion helpers', ()
   expect(actual.bignumber().toString()).toBe(expected.bignumber().toString());
   expect(actual.numeric('2', 'number')).toBe(expected.numeric('2', 'number'));
 });
+
+it('keeps expression entry points and compiled evaluators at MathJS arity', () => {
+  const actual = compat.create(compat.all);
+  const expected = mathjs.create(mathjs.all);
+  for (const name of ['compile', 'evaluate', 'parse', 'parser'] as const) {
+    expect(actual[name].length, name).toBe(expected[name].length);
+  }
+  const compiled = actual.compile('x + 2');
+  expect(compiled.evaluate.length).toBe(expected.compile('x + 2').evaluate.length);
+  expect(compiled.evaluate({ x: 3 })).toBe(5);
+});

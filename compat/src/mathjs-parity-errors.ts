@@ -2,6 +2,7 @@
  * Remap MathTS typed / factory errors to mathjs 15.3.0 message and class shapes (#1773).
  */
 
+import { setFunctionMetadata } from './function-metadata.js';
 import { BigNumber as CompatBigNumber, compatDecimalResult } from './bignumber.js';
 
 function ctorOf(a: unknown, b?: unknown): typeof CompatBigNumber {
@@ -125,9 +126,9 @@ export function createCompatRandomInstance(
     return typedRandom.apply(this, args);
   }
   try {
-    Object.defineProperty(random, 'name', { value: 'random', configurable: true });
+    setFunctionMetadata(random, 'name', 'random');
   } catch {
     // ignore
   }
-  return random;
+  return setFunctionMetadata(random, 'length', 2);
 }

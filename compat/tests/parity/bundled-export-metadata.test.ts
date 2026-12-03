@@ -50,7 +50,7 @@ it('names the compatibility instance wrappers that forward anonymous functions',
   }
 });
 
-it('matches all function names on a complete MathJS instance', () => {
+it('matches all name and arity descriptors on a complete MathJS instance', () => {
   const compatInstance = compat.create(compat.all);
   const mathjsInstance = mathjs.create(mathjs.all);
   const functions = Object.entries(mathjsInstance).filter(
@@ -58,6 +58,11 @@ it('matches all function names on a complete MathJS instance', () => {
   );
   expect(functions).toHaveLength(331);
   for (const [name, reference] of functions) {
-    expect(Reflect.get(compatInstance, name).name, name).toBe(reference.name);
+    const candidate = Reflect.get(compatInstance, name);
+    for (const property of ['name', 'length']) {
+      expect(Object.getOwnPropertyDescriptor(candidate, property), name).toEqual(
+        Object.getOwnPropertyDescriptor(reference, property)
+      );
+    }
   }
 });
