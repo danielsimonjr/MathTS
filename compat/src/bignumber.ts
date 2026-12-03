@@ -103,6 +103,7 @@ const decimalMethodAliases = {
   absoluteValue: 'abs',
   comparedTo: 'cmp',
   dp: 'decimalPlaces',
+  divToInt: 'dividedToIntegerBy',
   greaterThanOrEqualTo: 'gte',
   lessThanOrEqualTo: 'lte',
   negated: 'neg',
@@ -127,10 +128,10 @@ const decimalMethodAliases = {
   tangent: 'tan',
   toDP: 'toDecimalPlaces',
   toSD: 'toSignificantDigits',
-} as const satisfies Record<string, keyof NativeBigNumber>;
+} as const satisfies Record<string, keyof CompatBigNumber>;
 
 /** Install aliases after the canonical methods have their per-instance precision wrappers. */
-export function installDecimalMethodAliases(prototype: NativeBigNumber): void {
+export function installDecimalMethodAliases(prototype: CompatBigNumber): void {
   for (const [alias, method] of Object.entries(decimalMethodAliases)) {
     Object.defineProperty(prototype, alias, {
       value: prototype[method],
@@ -852,12 +853,6 @@ Object.defineProperty(decimalPrototype, 'valueOf', {
   value(this: CompatBigNumber): string {
     return negativeZeros.has(this) ? `-${this.toString()}` : this.toString();
   },
-  writable: true,
-  configurable: true,
-});
-
-Object.defineProperty(decimalPrototype, 'divToInt', {
-  value: decimalPrototype.dividedToIntegerBy,
   writable: true,
   configurable: true,
 });

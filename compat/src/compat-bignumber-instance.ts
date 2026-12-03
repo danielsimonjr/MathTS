@@ -170,6 +170,10 @@ export function createInstanceBigNumberClass(
     installScopedMethod(name, original as (...args: unknown[]) => unknown);
   }
 
+  installScopedMethod(
+    'dividedToIntegerBy',
+    CompatBigNumber.prototype.dividedToIntegerBy as (...args: unknown[]) => unknown
+  );
   installDecimalMethodAliases(Decimal.prototype);
 
   const Callable = callableWithoutNew(Decimal) as unknown as InstanceBigNumberCtor;
