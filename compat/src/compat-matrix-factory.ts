@@ -4,6 +4,7 @@
 
 import { isUnit } from '@danielsimonjr/mathts-core';
 import { clone } from '@danielsimonjr/mathts-core/internal';
+import { factory_compatBridge, numeric } from '@danielsimonjr/mathts-functions';
 import {
   SparseMatrix as NativeSparseMatrix,
   isDenseMatrix,
@@ -12,6 +13,11 @@ import {
   type SparseMatrix as NativeSparseInstance,
 } from '@danielsimonjr/mathts-matrix';
 import { tooManyArgumentsError } from './mathjs-parity-g02.js';
+import {
+  installMathjsTypedErrors,
+  isMathjsIdentifierValue,
+  type TypedRegistryLike,
+} from './mathjs-typed-errors.js';
 import {
   isCompatWrappedMatrix,
   promoteToCompatMatrix,
@@ -176,31 +182,27 @@ export function createCompatSparseFactory(
   ctors: CompatMatrixCtors
 ): SparseFn {
   const { SparseMatrix } = ctors;
-  const wrapped: SparseFn = function compatSparse(...args: unknown[]): unknown {
-    const data = args[0];
-    const datatype = typeof args[1] === 'string' ? args[1] : undefined;
-    if (args.length > 2) {
-      throw tooManyArgumentsError('sparse', 2, args.length);
-    }
-    if (args.length === 0) {
-      return promoteMatrix(new SparseMatrix([]), ctors);
-    }
-    if (args.length === 1 && typeof data === 'string') {
-      return promoteMatrix(new SparseMatrix([], data), ctors, data);
-    }
-    if (args.length === 1) {
-      rejectInvalidMatrixArg('sparse', data);
-    }
+  const typed = /* #__PURE__ */ factory_compatBridge.createCompatTyped();
+  typed.addTypes([{ name: 'identifier', test: isMathjsIdentifierValue }], 'string');
+  installMathjsTypedErrors(typed as unknown as TypedRegistryLike);
+  typed.addConversion({ from: 'boolean', to: 'string', convert: String }, { override: true });
+
+  function fromData(data: unknown, datatype?: string): unknown {
+    if (datatype !== undefined && datatype !== 'Complex') numeric(0, datatype);
     if (isCompatMatrixValue(data)) {
-      const srcDatatype = (data as { _datatype?: string })._datatype;
-      const dt = datatype ?? srcDatatype;
-      const copied = new SparseMatrix(data, dt);
-      return promoteMatrix(copied, ctors, dt);
+      const dt = datatype ?? readMatrixDatatype(data);
+      return promoteMatrix(new SparseMatrix(data, dt), ctors, dt);
     }
     if (datatype !== undefined) {
       return promoteMatrix(factorySparse(data, datatype), ctors, datatype);
     }
     return promoteMatrix(factorySparse(data), ctors);
-  };
-  return wrapped;
+  }
+
+  return typed('sparse', {
+    '': () => fromData([]),
+    string: (datatype: string) => fromData([], datatype),
+    'Array | Matrix': fromData,
+    'Array | Matrix, string': fromData,
+  });
 }

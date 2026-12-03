@@ -263,7 +263,7 @@ function sparseImpl(...args: unknown[]): BridgeMatrix {
 }
 export const sparse: typeof _factorySparse = withTypedSurface(
   sparseImpl as unknown as typeof _factorySparse,
-  _factorySparse as object
+  _compatSparseImpl
 ) as typeof _factorySparse;
 
 /**
