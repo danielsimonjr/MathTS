@@ -184,21 +184,6 @@ function errorClassShape(row: { mathjs: string; compat: string }): string | unde
   return undefined;
 }
 
-/**
- * The calls that differ for a compat matrix of the same data as well, so not because of
- * the native operand; they are listed so that a fix shows here.
- * - `rightLogShift` of a BigNumber and a 0 x 3 matrix: mathjs keeps the size 0 x 3, the
- *   factory gives size `[0]` (`leftShift` and `rightArithShift` keep it).
- *
- * (`pow` of a matrix that is not square used to be listed here: the factory of the
- * functions package threw a `RangeError` and kept a 0 x 3 size. `pow` is now the mathjs
- * linear-algebra port of `mathjs-linalg/`, #1791, and matches.)
- */
-const PRE_EXISTING: readonly string[] = [
-  'rightLogShift(bignumber(2), native dense 0x3 zeros)',
-  'rightLogShift(bignumber(2), native sparse 0x3 zeros)',
-].sort();
-
 interface Comparison {
   /** Calls that differ in the class shape of the error only, as `class: call`. */
   shape: string[];
@@ -239,14 +224,14 @@ describe('#1853 native matrix operands of the 45 arithmetic and bitwise function
     const compat = asLib(compatNamed.create(compatNamed.all));
     const mathjs = asLib(mathjsNamed.create(mathjsNamed.all));
     const { shape, other } = compare(compat, mathjs, compat);
-    expect(other).toEqual(PRE_EXISTING);
+    expect(other).toEqual([]);
     expect(shape.every((row) => row.startsWith('DimensionError: '))).toBe(true);
   }, 240_000);
 
   it('the named exports: every call matches the named exports of mathjs 15.3.0', () => {
     const instance = asLib(compatNamed.default);
     const { shape, other } = compare(instance, asLib(mathjsNamed), asLib(compatNamed));
-    expect(other).toEqual(PRE_EXISTING);
+    expect(other).toEqual([]);
     expect(shape.every((row) => row.startsWith('DimensionError: '))).toBe(true);
   }, 240_000);
 

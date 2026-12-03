@@ -188,12 +188,16 @@ const logShiftMatrixByDecimal =
   (x: MatrixLike, y: DecimalLike) =>
     y.isZero() ? x.clone() : x.map((value) => context.call('rightLogShift', value, y), skipZeros);
 
-const logShiftDecimalByMatrix: Replacement = (context) => (x: DecimalLike, y: MatrixLike) =>
-  x.isZero()
-    ? context.call('zeros', y.size(), y.storage())
-    : (context.call('matrix', y.toArray()) as MatrixLike).map((value) =>
-        context.call('rightLogShift', x, value)
-      );
+const logShiftDecimalByMatrix: Replacement = (context) => (x: DecimalLike, y: MatrixLike) => {
+  const size = y.size();
+  const storage = y.storage();
+  if (x.isZero()) return context.call('zeros', size, storage);
+  // A zero-row array loses its column count when converted back to a matrix.
+  if (size[0] === 0) return context.call('zeros', size, 'dense');
+  return (context.call('matrix', y.toArray()) as MatrixLike).map((value) =>
+    context.call('rightLogShift', x, value)
+  );
+};
 
 function isOneDimensional(array: unknown[]): boolean {
   return !array.some((entry) => Array.isArray(entry));
