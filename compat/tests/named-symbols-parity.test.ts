@@ -32,6 +32,35 @@ describe('named MathJS symbols', () => {
     );
   });
 
+  it('projects dependencies and preserves optional dependencies and factory metadata', () => {
+    const math = compat.create(compat.all);
+    const metadata = { isClass: true };
+    // The oracle declarations omit runtime metadata and restrict dependency names.
+    const oracleFactory = oracle.factory as unknown as typeof compat.factory;
+    const reference = oracleFactory(
+      'example',
+      ['required', '?optional'],
+      (values) => values,
+      metadata
+    );
+    const referenceWithoutMetadata = oracleFactory('plain', [], () => 42);
+
+    for (const factory of [compat.factory, math.factory]) {
+      const actual = factory('example', ['required', '?optional'], (values) => values, metadata);
+      const actualWithoutMetadata = factory('plain', [], () => 42);
+      expect(actual.meta).toEqual(reference.meta);
+      expect(actualWithoutMetadata.meta).toBe(referenceWithoutMetadata.meta);
+      expect(actual.fn).toBe(reference.fn);
+      expect(actual.dependencies).toEqual(reference.dependencies);
+      for (const scope of [
+        { required: 1, optional: 2, ignored: 3 },
+        { required: 1, ignored: 3 },
+      ]) {
+        expect(actual(scope)).toStrictEqual(reference(scope));
+      }
+    }
+  });
+
   it('can construct a dependency factory from a named import', () => {
     const fixture = compat.factory('answer', [], () => 42);
     const math = compat.create({ fixture }) as unknown as { answer: number };

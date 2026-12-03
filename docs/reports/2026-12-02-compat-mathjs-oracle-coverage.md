@@ -12,10 +12,10 @@ are relative to MathJS's `test/unit-tests/` directory.
 
 ## Mixed public and private assertions
 
-| File                    | Disposition                                                                                                                                                               |
-| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `utils/factory.test.js` | Covers public `factory` dependency projection, optional dependencies and metadata alongside private `isFactory` and `sortFactories`. Compare the public cases separately. |
-| `utils/string.test.js`  | Covers formatting values also accepted by public `format`, alongside private string suffix and escape helpers. Compare the public cases separately.                       |
+| File                    | Disposition                                                                                                                                                                                                                                    |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `utils/factory.test.js` | Covers public `factory` dependency projection, optional dependencies and metadata alongside private `isFactory` and `sortFactories`. The public cases run in [the named symbol parity suite](../../compat/tests/named-symbols-parity.test.ts). |
+| `utils/string.test.js`  | Covers formatting values also accepted by public `format`, alongside private string suffix and escape helpers. Compare the public cases separately.                                                                                            |
 
 ## Private implementation tests with public setup
 
