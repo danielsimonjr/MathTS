@@ -14,10 +14,24 @@ import {
 
 type CompatBigNumberClass = InstanceType<typeof CompatBigNumber>;
 import { callableWithoutNew } from './constructors-without-new.js';
-/** Callable per-instance BigNumber class (#1780). */
-export type InstanceBigNumberCtor = typeof CompatBigNumber & {
-  (value?: number | string | bigint | boolean | null): CompatBigNumberClass;
+export const decimalRoundingConstants = {
+  ROUND_UP: 0,
+  ROUND_DOWN: 1,
+  ROUND_CEIL: 2,
+  ROUND_FLOOR: 3,
+  ROUND_HALF_UP: 4,
+  ROUND_HALF_DOWN: 5,
+  ROUND_HALF_EVEN: 6,
+  ROUND_HALF_CEIL: 7,
+  ROUND_HALF_FLOOR: 8,
+  EUCLID: 9,
 };
+
+/** Callable per-instance BigNumber class (#1780). */
+export type InstanceBigNumberCtor = typeof CompatBigNumber &
+  typeof decimalRoundingConstants & {
+    (value?: number | string | bigint | boolean | null): CompatBigNumberClass;
+  };
 
 /** Build a BigNumber class scoped to one compat instance config overlay. */
 type RunWithConfigOverlay = Parameters<typeof runWithConfig>[0];
@@ -106,6 +120,7 @@ export function createInstanceBigNumberClass(
       super(...args);
     }
   }
+  Object.assign(Decimal, decimalRoundingConstants);
   Object.defineProperty(Decimal, 'length', { value: 1 });
   Object.defineProperty(Decimal, INSTANCE_PRECISION_GETTER, {
     value: readPrecision,
