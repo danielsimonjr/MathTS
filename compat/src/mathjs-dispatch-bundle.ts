@@ -210,7 +210,7 @@ function isNativeMatrix(value: unknown): boolean {
 }
 
 /** The own properties of a typed function that a caller can read before the first call. */
-const LAZY_SURFACE_KEYS: readonly string[] = ['signatures', '_typedFunctionData', 'length'];
+const LAZY_SURFACE_KEYS: readonly string[] = ['signatures', '_typedFunctionData'];
 
 /**
  * The function that the instance exposes for one name of {@link MATHJS_DISPATCH_NAMES}.
@@ -292,7 +292,7 @@ export function createMathjsDispatchFunction(
     const resolved = resolveTyped() as AnyFunction;
     typed = resolved;
     for (const key of Reflect.ownKeys(resolved)) {
-      if (key === 'prototype') continue;
+      if (key === 'prototype' || key === 'length') continue;
       const descriptor = Object.getOwnPropertyDescriptor(resolved, key);
       if (descriptor) Object.defineProperty(entry, key, { ...descriptor, configurable: true });
     }
@@ -303,7 +303,7 @@ export function createMathjsDispatchFunction(
   for (const key of LAZY_SURFACE_KEYS) {
     Object.defineProperty(entry, key, {
       configurable: true,
-      enumerable: key !== 'length' && key !== '_typedFunctionData',
+      enumerable: key !== '_typedFunctionData',
       get: () => Reflect.get(materialize(), key) as unknown,
     });
   }
