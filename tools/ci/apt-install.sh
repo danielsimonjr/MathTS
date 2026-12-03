@@ -5,6 +5,7 @@
 # ubuntu.sources so later attempts use archive.ubuntu.com and
 # security.ubuntu.com. A non-retriable apt failure is returned as apt's own
 # exit code. Nothing here is optional: a failed install fails the caller.
+# If every requested package is already configured, no mirror access is needed.
 set -euo pipefail
 
 APT_ETC="${MATHTS_APT_ETC:-/etc/apt}"
@@ -258,11 +259,25 @@ do_update() {
   apt_get_with_fallback update -y
 }
 
+all_packages_installed() {
+  local package status
+  for package in "$@"; do
+    # Let apt handle version constraints and any arguments other than literal package names.
+    [[ $package =~ ^[a-z0-9][a-z0-9+.-]*(:[a-z0-9-]+)?$ ]] || return 1
+    status=$(dpkg-query -W -f='${db:Status-Status}\n' -- "$package" 2>/dev/null) || return 1
+    [[ $status == installed ]] || return 1
+  done
+}
+
 do_install() {
   local packages=("$@")
   if [[ ${#packages[@]} -eq 0 ]]; then
     log "install: no packages specified"
     return 2
+  fi
+  if all_packages_installed "${packages[@]}"; then
+    log "all requested packages are already installed"
+    return 0
   fi
   do_update
   apt_get_with_fallback install -y --no-install-recommends "${packages[@]}"
