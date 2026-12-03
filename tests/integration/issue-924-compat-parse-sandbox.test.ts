@@ -11,7 +11,7 @@ import { EXPRESSION_SCOPE_OMIT } from '@danielsimonjr/mathts-expression';
 describe('#924 createParse(create(all)) keeps the expression sandbox', () => {
   it('import({zz: 1}) throws and does not change the instance', () => {
     const math = create(all) as unknown as Record<string, unknown>;
-    const evaluate = math.evaluate as (expr: string) => unknown;
+    const evaluate = math.evaluateWithOptions as (expr: string) => unknown;
     expect(() => evaluate('import({zz: 1})')).toThrow(/import/);
     const node = createParse(math)('import({zz: 1})');
     expect(() => node.compile().evaluate({})).toThrow(/Undefined function import/);
@@ -24,7 +24,7 @@ describe('#924 createParse(create(all)) keeps the expression sandbox', () => {
 
   it.each([...(EXPRESSION_SCOPE_OMIT ?? [])])('%s("x") cannot be called', (fn) => {
     const math = create(all) as unknown as Record<string, unknown>;
-    const evaluate = math.evaluate as (
+    const evaluate = math.evaluateWithOptions as (
       expr: string,
       scope?: unknown,
       options?: { safe: boolean }
