@@ -408,6 +408,24 @@ class CompatBigNumber extends NativeBigNumber {
     }
   }
 
+  /** Identify a compatibility Decimal or a value carrying the Decimal.js brand. */
+  static isDecimal = function isDecimalInstance(value: unknown): boolean {
+    return (
+      value instanceof CompatBigNumber ||
+      (value !== null &&
+        value !== undefined &&
+        Reflect.get(Object(value), 'toStringTag') === '[object Decimal]')
+    );
+  };
+
+  get toStringTag(): string {
+    return '[object Decimal]';
+  }
+
+  get [Symbol.toStringTag](): string {
+    return 'Decimal';
+  }
+
   static override fromJSON(json: { value: string }): CompatBigNumber {
     return new CompatBigNumber(json.value);
   }
