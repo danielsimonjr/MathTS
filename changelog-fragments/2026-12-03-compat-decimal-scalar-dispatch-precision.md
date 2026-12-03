@@ -1,0 +1,1 @@
+- Preserved BigNumber constructor precision and result ownership in MathJS-compatible scalar arithmetic dispatch.
