@@ -78,7 +78,15 @@ it('matches named expression, unit, and BigNumber function arity', () => {
     'bignumber',
   ] as const) {
     expect(Object.getOwnPropertyDescriptor(compat[name], 'length'), name).toEqual(
-      Object.getOwnPropertyDescriptor(mathjs[name], 'length')
+      Object.getOwnPropertyDescriptor(Reflect.get(mathjs, name), 'length')
+    );
+  }
+});
+
+it('matches the arity of named formatters', () => {
+  for (const name of ['bin', 'oct', 'hex', 'format', 'string', 'print'] as const) {
+    expect(Object.getOwnPropertyDescriptor(compat[name], 'length'), name).toEqual(
+      Object.getOwnPropertyDescriptor(Reflect.get(mathjs, name), 'length')
     );
   }
 });
