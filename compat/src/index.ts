@@ -190,10 +190,10 @@ import {
   string as namedCompatString,
   g18InstanceOverrides,
   zeta as namedZeta,
-  range as namedRange,
   defaultInstanceMember,
 } from './named-instance-exports.js';
 import type { NamedXgcd } from './named-instance-exports.js';
+import { namedRange } from './named-dispatch-exports.js';
 import {
   MATHJS_KERNEL_FUNCTION_NAMES,
   bindKernelFunction,

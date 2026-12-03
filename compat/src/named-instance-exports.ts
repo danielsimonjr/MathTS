@@ -324,11 +324,6 @@ export function g18InstanceOverrides(config: () => G18ParityConfig): {
 }
 
 const namedZeta = createMathjsZeta(mathjsZetaDeps(() => mathFunctions.config() as G18ParityConfig));
-const namedRange = createMathjsRange({
-  nativeRange: mathFunctions.range as RangeFn,
-  config: () => mathFunctions.config() as G18ParityConfig,
-  typed: g18Typed,
-});
 
 export {
   namedBin as bin,
@@ -354,7 +349,6 @@ export {
   namedCombinations as combinations,
   namedCombinationsWithRep as combinationsWithRep,
   namedLgamma as lgamma,
-  namedRange as range,
   namedZeta as zeta,
 };
 
