@@ -26,7 +26,7 @@ it.each(promotions)(
     expect(Object.getPrototypeOf(actual)).toBe(prototype);
     expect([actual.re, actual.im]).toEqual([expected.re, expected.im]);
     expect(fn.name).toBe(base.name);
-    expect(fn.length).toBe(base.length);
+    expect(fn.length).toBe(mathjs[name].length);
     expect(Object.keys(fn.signatures)).toEqual(Object.keys(base.signatures));
   }
 );
