@@ -272,6 +272,18 @@ const SHIFT_ORDER: readonly string[] = [
 ];
 
 const SIGNATURE_EDITS: Readonly<Record<string, SignatureEdit>> = {
+  sum: { drop: ['string'] },
+  prod: {
+    drop: ['string'],
+    replace: Object.fromEntries(
+      ['Array,number', 'Array,BigNumber', 'Matrix,number', 'Matrix,BigNumber'].map((signature) => [
+        signature,
+        () => () => {
+          throw new Error('prod(A, dim) is not yet supported');
+        },
+      ])
+    ),
+  },
   sqrt: { drop: ['bigint', 'Fraction'] },
   cbrt: { drop: ['number,boolean'] },
   unaryMinus: { drop: ['boolean'] },
