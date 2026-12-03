@@ -199,7 +199,14 @@ export function bindKernelFunction(
     return typeof value === 'object' && value !== null ? binding.result(value) : value;
   };
   Object.defineProperty(call, 'name', { value: name, configurable: true });
-  if (typeof surface === 'function') {
+  if (name === 'fft' || name === 'ifft') {
+    for (const key of ['signatures', '_typedFunctionData']) {
+      Object.defineProperty(call, key, {
+        configurable: true,
+        get: () => Reflect.get((target ??= binding.kernel()(name) as AnyFunction), key),
+      });
+    }
+  } else if (typeof surface === 'function') {
     for (const key of Reflect.ownKeys(surface)) {
       if (key === 'prototype' || key === 'name' || Object.hasOwn(call, key)) continue;
       const descriptor = Object.getOwnPropertyDescriptor(surface, key);
@@ -289,4 +296,6 @@ export const MATHJS_KERNEL_FUNCTION_NAMES = [
   'cumsum',
   'quantileSeq',
   'corr',
+  'fft',
+  'ifft',
 ] as const;

@@ -167,6 +167,8 @@ function buildFft(
    * @param size   The size of `input`, one entry per axis
    */
   function finish(input: unknown, result: unknown, size: number[]): unknown {
+    // The selected compatibility factory exposes the scalar identity transform.
+    if (!extended && size.every((n) => n === 1)) return result;
     if (hasNaN(input)) return mapLeaves(result, () => complex(NaN, NaN));
     if (size.some((n) => n !== 1)) return result;
     return mapLeaves(result, (v) =>
@@ -221,12 +223,18 @@ function buildFft(
       const size = arraySize(arr);
       validate(arr as unknown[], size);
       // A zero-length dimension has no elements to transform, so the result keeps the shape.
-      if (size.includes(0)) return copyNested(arr);
+      if (size.includes(0)) {
+        if (!extended) throw new RangeError('Maximum call stack size exceeded');
+        return copyNested(arr);
+      }
       return finish(arr, _ndFft(arr), size);
     },
     Matrix: function (matrix: Matrix): Matrix {
       const size = matrix.size();
-      if (size.includes(0)) return matrix.clone();
+      if (size.includes(0)) {
+        if (!extended) throw new RangeError('Maximum call stack size exceeded');
+        return matrix.clone();
+      }
       const data = matrix.valueOf();
       return matrix.create(finish(data, _ndFft(data), size) as unknown[], matrix._datatype);
     },
