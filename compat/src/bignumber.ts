@@ -283,6 +283,31 @@ class CompatBigNumber extends NativeBigNumber {
     return hint === 'number' ? this.toNumber() : this.toString();
   }
 
+  declare divToInt: CompatBigNumber['dividedToIntegerBy'];
+
+  /** Truncate the quotient before rounding the integer to the instance precision. */
+  dividedToIntegerBy(value: NativeBigNumber | number | string | bigint): CompatBigNumber {
+    const Ctor = this.constructor as typeof CompatBigNumber;
+    const divisor = new Ctor(value);
+    const negative = this.isNegative() !== divisor.isNegative();
+    const precision = Ctor.precision;
+    const previous = NativeBigNumber.config();
+    let quotient: NativeBigNumber;
+    try {
+      // Keep the first discarded digit for the final half-up rounding, while
+      // discarding fractional quotient digits before that final rounding.
+      NativeBigNumber.config({ precision: precision + 1, rounding: 'down' });
+      quotient = super.divide(divisor).trunc().roundToPrecision(precision, 'halfUp');
+    } finally {
+      NativeBigNumber.config(previous);
+    }
+    if (quotient.isZero()) return new Ctor(negative ? '-0' : '0');
+    if (!quotient.isFinite() && !quotient.isNaN()) {
+      return new Ctor(negative ? '-Infinity' : 'Infinity');
+    }
+    return new Ctor(quotient);
+  }
+
   override toJSON(): ReturnType<NativeBigNumber['toJSON']> {
     return compatJsonTag(super.toJSON());
   }
@@ -534,6 +559,12 @@ Object.defineProperty(CompatBigNumber.prototype, 'valueOf', {
   value(this: CompatBigNumber): string {
     return compatDecimalText(this);
   },
+  writable: true,
+  configurable: true,
+});
+
+Object.defineProperty(CompatBigNumber.prototype, 'divToInt', {
+  value: CompatBigNumber.prototype.dividedToIntegerBy,
   writable: true,
   configurable: true,
 });
