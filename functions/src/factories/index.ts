@@ -911,7 +911,7 @@ import { createMin } from '../statistics/min.js';
 import { createNullish } from '../logical/nullish.js';
 
 // special
-import { createHypot } from '../arithmetic/hypot.js';
+import { createHypot, createSelectedHypot } from '../arithmetic/hypot.js';
 import { createDistance } from '../geometry/distance.js';
 
 // --- Activate tier 6 ---
@@ -3919,7 +3919,7 @@ function compatFactoryExports(): {
     createSmaller,
     createUnaryPlus,
     createDotDivide,
-    createHypot,
+    createHypot: createSelectedHypot,
     createLog,
     createNthRoots,
     createDistance,

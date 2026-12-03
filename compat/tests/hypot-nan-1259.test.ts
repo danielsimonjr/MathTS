@@ -1,19 +1,8 @@
-/**
- * #1259 through the compat instance: `hypot`, `abs` of a Complex and `norm` follow the IEEE 754
- * rule. An infinite argument gives +Infinity, also with a NaN; else a NaN gives NaN.
- * The oracle is `Math.hypot`. mathjs 15.2.0 gives NaN for these rows; MathTS deviates on purpose.
- * `norm` left this list with #1791: the compat `norm` is the mathjs 15.3.0 function, and its
- * expected value is the oracle's.
- *
- * `distance` left this list with #1792: the compat `distance` is the mathjs 15.3.0 algorithm
- * (square, sum, square root), so an infinite coordinate next to a NaN gives NaN, as in mathjs.
- * The IEEE rule stays in the native `distance`, asserted below and in
- * `functions/tests/hypot-nan-1259.test.ts`.
- */
+/** Compare the shim’s Euclidean magnitudes with the public MathJS oracle. */
 import { describe, it, expect } from 'vitest';
-import { distance as nativeDistance } from '@danielsimonjr/mathts-functions';
+import { distance as nativeDistance, hypot as nativeHypot } from '@danielsimonjr/mathts-functions';
 import * as mathjs from 'mathjs';
-import { create, all } from '../src/index.js';
+import { create, all, hypot, hypotDependencies } from '../src/index.js';
 
 type Fn = (...a: unknown[]) => unknown;
 const m = create(all) as unknown as Record<
@@ -31,7 +20,8 @@ const rows: number[][] = [
 ];
 
 const num = (v: unknown): number => Number(v);
-const oracle = mathjs as unknown as Record<'norm', Fn>;
+const oracle = mathjs as unknown as Record<'norm' | 'hypot' | 'bignumber', Fn>;
+const selected = create({ hypotDependencies }).hypot as Fn;
 /** A number, or a Complex as its two parts, so that NaN and Infinity compare exactly. */
 const render = (v: unknown): string => {
   if (typeof v === 'number') return String(v);
@@ -39,12 +29,19 @@ const render = (v: unknown): string => {
   return `complex(${String(z.re)}, ${String(z.im)})`;
 };
 
-describe('compat Euclidean magnitudes follow the IEEE rule (#1259)', () => {
+describe('shim Euclidean magnitudes (#1259, #1852)', () => {
   it.each(rows)('hypot, norm and evaluate of (%s, ...)', (...args) => {
-    const want = Math.hypot(...args);
+    const want = oracle.hypot(...args);
     expect(m.hypot(...args)).toBe(want);
-    expect(m.hypot(args)).toBe(want);
-    expect(num(m.hypot(...args.map((x) => m.bignumber(x))))).toBe(want);
+    expect(Reflect.apply(hypot, undefined, args)).toBe(want);
+    expect(m.hypot(args)).toBe(oracle.hypot(args));
+    expect(selected(...args)).toBe(want);
+    expect(selected(args)).toBe(oracle.hypot(args));
+    const decimalArgs = args.map((x) => m.bignumber(x));
+    const decimalResult = num(oracle.hypot(...args.map((x) => oracle.bignumber(x))));
+    expect(num(m.hypot(...decimalArgs))).toBe(decimalResult);
+    expect(num(selected(...decimalArgs))).toBe(decimalResult);
+    expect(Reflect.apply(nativeHypot, undefined, args)).toBe(Math.hypot(...args));
     // #1791: `norm` is the mathjs 15.3.0 function of the compat linear algebra, so it gives
     // what mathjs gives (`norm([Infinity, NaN])` is `Complex(NaN, NaN)` there).
     expect(render(m.norm(args))).toBe(render(oracle.norm(args)));
