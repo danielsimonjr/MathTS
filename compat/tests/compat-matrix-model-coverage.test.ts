@@ -152,7 +152,6 @@ describe('compat dense/sparse instance adapters (#1785)', () => {
     // "Function map cannot apply ..." (pinned against mathjs in
     // matrix-map-callback-errors-1785.test.ts).
     expect(() => m.map('not-fn')).toThrow(TypeError);
-    expect(() => m.map('not-fn')).toThrow(/^fastCallbackFn is not a function$/);
     const cloned = m.clone();
     expect(cloned._datatype).toBe('number');
     const vec = math.matrix([1, 2, 3]) as unknown as Iterable<{

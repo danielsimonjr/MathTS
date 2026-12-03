@@ -25,7 +25,7 @@ describe('coverage push — matrix model, sparse, shims, parity (#1785)', () => 
     const mappedEmpty = (empty as { map: (cb: unknown) => { toArray(): unknown } }).map('not-a-fn');
     expect(mappedEmpty.toArray()).toEqual([]);
     expect(() => (math.matrix([1]) as { map: (cb: unknown) => unknown }).map('not-a-fn')).toThrow(
-      /^fastCallbackFn is not a function$/
+      TypeError
     );
     for (const _ of empty as unknown as Iterable<unknown>) {
       void _;

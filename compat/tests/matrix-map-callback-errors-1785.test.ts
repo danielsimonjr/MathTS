@@ -130,6 +130,8 @@ const CASES: Record<string, (math: MathLike) => unknown> = {
  */
 const NON_FUNCTION_CASES: Record<string, (math: MathLike) => unknown> = {
   'map("not-fn")': (m) => m.matrix([[1, 2]]).map('not-fn'),
+  'vector map("not-a-fn")': (m) => m.matrix([1]).map('not-a-fn'),
+  'matrix forEach("not-fn")': (m) => m.matrix([[1]]).forEach('not-fn'),
   'map("not-fn") on an empty matrix': (m) => m.matrix([]).map('not-fn'),
   'map(5)': (m) => m.matrix([1]).map(5),
   'map({})': (m) => m.matrix([1]).map({}),
@@ -140,14 +142,6 @@ const NON_FUNCTION_CASES: Record<string, (math: MathLike) => unknown> = {
   'math.map(matrix, "not-fn")': (m) => m.map(m.matrix([1]), 'not-fn'),
 };
 
-/** The outcome without the engine's wording: the value, or the class of the error. */
-function outcomeClass(math: MathLike, run: (math: MathLike) => unknown): string {
-  const full = outcome(math, run);
-  if (!full.startsWith('THROW ')) return full;
-  const [name, , ...classes] = full.split('|');
-  return [name, ...classes].join('|');
-}
-
 describe('DenseMatrix map/forEach callback errors match mathjs 15.3.0 (#1785)', () => {
   it('the oracle is the mathjs package at 15.3.0', () => {
     expect(oracle.version).toBe('15.3.0');
@@ -155,15 +149,10 @@ describe('DenseMatrix map/forEach callback errors match mathjs 15.3.0 (#1785)', 
 
   it.each(Object.keys(NON_FUNCTION_CASES))('not a function: %s', (label) => {
     const run = NON_FUNCTION_CASES[label];
-    expect(`${label} => ${outcomeClass(compatMath, run)}`).toBe(
-      `${label} => ${outcomeClass(oracleMath, run)}`
+    expect(outcome(compatMath, run), label).toBe(outcome(oracleMath, run));
+    expect(outcome(compat as unknown as MathLike, run), label).toBe(
+      outcome(oracle as unknown as MathLike, run)
     );
-    // On V8 (Node) the text is the same too.
-    if (!process.versions.bun) {
-      expect(`${label} => ${outcome(compatMath, run)}`).toBe(
-        `${label} => ${outcome(oracleMath, run)}`
-      );
-    }
   });
 
   it.each(Object.keys(CASES))('%s', (label) => {
