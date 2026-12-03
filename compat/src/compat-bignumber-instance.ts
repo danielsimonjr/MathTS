@@ -111,9 +111,6 @@ export function createInstanceBigNumberClass(
   // MathJS leaves the initial configuration readable and validates it when the
   // Decimal factory is used. The constructor name is part of the shim surface.
   class Decimal extends CompatBigNumber {
-    static override toExpNeg = decimalNotationDefaults.toExpNeg;
-    static override toExpPos = decimalNotationDefaults.toExpPos;
-
     constructor(...args: ConstructorParameters<typeof CompatBigNumber>) {
       readPrecision();
       super(...args);
@@ -122,7 +119,10 @@ export function createInstanceBigNumberClass(
     static override minE = -decimalExponentBound;
     static override maxE = decimalExponentBound;
   }
-  Object.assign(Decimal, decimalRoundingConstants);
+  Object.assign(Decimal, decimalRoundingConstants, decimalNotationDefaults, {
+    rounding: 4,
+    crypto: false,
+  });
   Object.defineProperty(Decimal, 'length', { value: 1 });
   Object.defineProperty(Decimal, INSTANCE_PRECISION_GETTER, {
     value: readPrecision,
