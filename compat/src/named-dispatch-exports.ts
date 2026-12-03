@@ -271,3 +271,7 @@ export const namedCumsum: Reexports['cumsum'] = /* #__PURE__ */ forward('cumsum'
 export const namedPolynomialRoot: typeof import('@danielsimonjr/mathts-functions').polynomialRoot =
   /* #__PURE__ */ forward('polynomialRoot');
 export const namedDiag: Reexports['diag'] = /* #__PURE__ */ forward('diag');
+
+/** The named reshape uses the same dimension handling as the default instance. */
+export const namedReshape: (typeof import('@danielsimonjr/mathts-functions'))['reshape'] =
+  /* #__PURE__ */ forward('reshape');
