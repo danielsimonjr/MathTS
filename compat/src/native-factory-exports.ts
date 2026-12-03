@@ -1186,7 +1186,42 @@ const gcdDependencies: UnaryBundle<'createGcd'> & {
   createGcd: mathjsCreateGcd,
 };
 
-const mathjsCreateMod: CompatFactoryExports['createMod'] = factories.createMod;
+const mathjsCreateMod = /* #__PURE__ */ factory(
+  factories.createMod.fn,
+  factories.createMod.dependencies,
+  (scope: Record<string, unknown>) => {
+    const floor = factories.createFloor(scope) as (value: number) => number;
+    const numberMod = (dividend: number, divisor: number): number => {
+      if (divisor === 0) return dividend;
+      // The shim preserves the rounded quotient-and-product result of the public MathJS API.
+      const quotient = floor(dividend / divisor);
+      return dividend - divisor * quotient;
+    };
+    const typed = new Proxy(scope.typed as (...args: unknown[]) => unknown, {
+      apply(target, receiver, args) {
+        if (args[0] === 'mod') {
+          const signatures = args[1] as Record<string, (...operands: never[]) => unknown>;
+          const numberBigint = signatures['number, bigint'];
+          const bigintNumber = signatures['bigint, number'];
+          args[1] = {
+            ...signatures,
+            'number, number': numberMod,
+            'number, bigint': (x: number, y: bigint) =>
+              Number.isInteger(x)
+                ? Reflect.apply(numberBigint, undefined, [x, y])
+                : numberMod(x, Number(y)),
+            'bigint, number': (x: bigint, y: number) =>
+              Number.isInteger(y)
+                ? Reflect.apply(bigintNumber, undefined, [x, y])
+                : numberMod(Number(x), y),
+          };
+        }
+        return Reflect.apply(target, receiver, args);
+      },
+    });
+    return factories.createMod({ ...scope, typed });
+  }
+) as CompatFactoryExports['createMod'];
 const modDependencies: UnaryBundle<'createMod'> & {
   DenseMatrixDependencies: typeof DenseMatrixDependencies;
   isZeroDependencies: typeof isZeroDependencies;
