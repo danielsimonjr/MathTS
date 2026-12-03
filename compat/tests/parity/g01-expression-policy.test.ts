@@ -174,14 +174,39 @@ describe('G01 opt-in hardening', () => {
   const compat = createCompat(compatAll, {});
 
   it('{ safe: true } still rejects assignment with the Security error', () => {
-    expect(() => asEvaluate(compat.evaluate)('a = 2', {}, { safe: true })).toThrow(
+    expect(() => compat.evaluateWithOptions('a = 2', {}, { safe: true })).toThrow(
       /Security: assignment expressions are disabled/
     );
   });
 
   it('safe and unsafe together throw TypeError before parse', () => {
-    expect(() => asEvaluate(compat.evaluate)('2 + 3', {}, { safe: true, unsafe: true })).toThrow(
+    expect(() => compat.evaluateWithOptions('2 + 3', {}, { safe: true, unsafe: true })).toThrow(
       TypeError
     );
   });
+});
+
+it('matches MathJS evaluate arity while exposing the explicit policy API', async () => {
+  const shim = await import('@danielsimonjr/mathts-compat');
+  const oracle = await import('mathjs');
+  function errorShape(fn: unknown, options: object): unknown {
+    try {
+      Reflect.apply(fn as (...args: unknown[]) => unknown, undefined, ['2 + 3', {}, options]);
+    } catch (error) {
+      if (!(error instanceof Error)) throw error;
+      return [error.constructor, error.name, error.message, { ...error }];
+    }
+    throw new Error('Expected evaluate to reject a third argument');
+  }
+  for (const [candidate, reference] of [
+    [shim, oracle],
+    [shim.create(shim.all), oracle.create(oracle.all)],
+  ] as const) {
+    for (const options of [{ safe: true }, { unsafe: true }]) {
+      expect(errorShape(candidate.evaluate, options)).toEqual(
+        errorShape(reference.evaluate, options)
+      );
+      expect(candidate.evaluateWithOptions('2 + 3', {}, options)).toBe(5);
+    }
+  }
 });
