@@ -11,13 +11,14 @@
  * the `factory_` prefix. The surface is pinned by `tools/test/export-lock.json`
  * and the packed-consumer checks, so a name dropped here fails CI.
  */
+import * as native from '@danielsimonjr/mathts-functions';
+import { withMathjsArity } from './constructors-without-new.js';
+
 export {
   factory_acot as acot,
   addScalar,
   and,
-  apply,
   bellNumbers,
-  bernoulli,
   bigint,
   bitAnd,
   bitNot,
@@ -26,9 +27,7 @@ export {
   boolean,
   catalan,
   factory_cbrt as cbrt,
-  clone,
   compareNatural,
-  composition,
   concat,
   corr,
   factory_cot as cot,
@@ -54,22 +53,14 @@ export {
   filter,
   fix,
   forEach,
-  freqz,
-  getMatrixDataType,
-  hasNumericValue,
   Help,
   hypot,
   ifft,
-  isBounded,
-  isFinite,
   isInteger,
-  isNaN,
   isNegative,
-  isNumeric,
   isPositive,
   isPrime,
   isZero,
-  kldivergence,
   kron,
   leftShift,
   log10,
@@ -85,16 +76,13 @@ export {
   mode,
   multiplyScalar,
   norm,
-  not,
   nthRoot,
-  nullish,
   number,
   numeric,
   or,
   polynomialRoot,
   prod,
   qr,
-  quantileSeq,
   resize,
   rightArithShift,
   rightLogShift,
@@ -115,7 +103,6 @@ export {
   sign,
   solveODE,
   sort,
-  splitUnit,
   factory_square as square,
   squeeze,
   stirlingS2,
@@ -123,11 +110,91 @@ export {
   sylvester,
   factory_tanh as tanh,
   trace,
-  typeOf,
   unaryMinus,
   unaryPlus,
   xor,
 } from '@danielsimonjr/mathts-functions';
+
+/** MathJS arity over the native `apply` function. */
+const namedApply: typeof native.apply = /* #__PURE__ */ withMathjsArity(native.apply);
+
+/** MathJS arity over the native `bernoulli` function. */
+const namedBernoulli: typeof native.bernoulli = /* #__PURE__ */ withMathjsArity(native.bernoulli);
+
+/** MathJS arity over the native `clone` function. */
+const namedClone: typeof native.clone = /* #__PURE__ */ withMathjsArity(native.clone);
+
+/** MathJS arity over the native `composition` function. */
+const namedComposition: typeof native.composition = /* #__PURE__ */ withMathjsArity(
+  native.composition
+);
+
+/** MathJS arity over the native `freqz` function. */
+const namedFreqz: typeof native.freqz = /* #__PURE__ */ withMathjsArity(native.freqz);
+
+/** MathJS arity over the native `getMatrixDataType` function. */
+const namedGetMatrixDataType: typeof native.getMatrixDataType = /* #__PURE__ */ withMathjsArity(
+  native.getMatrixDataType
+);
+
+/** MathJS arity over the native `hasNumericValue` function. */
+const namedHasNumericValue: typeof native.hasNumericValue = /* #__PURE__ */ withMathjsArity(
+  native.hasNumericValue
+);
+
+/** MathJS arity over the native `isBounded` function. */
+const namedIsBounded: typeof native.isBounded = /* #__PURE__ */ withMathjsArity(native.isBounded);
+
+/** MathJS arity over the native `isFinite` function. */
+const namedIsFinite: typeof native.isFinite = /* #__PURE__ */ withMathjsArity(native.isFinite);
+
+/** MathJS arity over the native `isNaN` function. */
+const namedIsNaN: typeof native.isNaN = /* #__PURE__ */ withMathjsArity(native.isNaN);
+
+/** MathJS arity over the native `isNumeric` function. */
+const namedIsNumeric: typeof native.isNumeric = /* #__PURE__ */ withMathjsArity(native.isNumeric);
+
+/** MathJS arity over the native `kldivergence` function. */
+const namedKldivergence: typeof native.kldivergence = /* #__PURE__ */ withMathjsArity(
+  native.kldivergence
+);
+
+/** MathJS arity over the native `not` function. */
+const namedNot: typeof native.not = /* #__PURE__ */ withMathjsArity(native.not);
+
+/** MathJS arity over the native `nullish` function. */
+const namedNullish: typeof native.nullish = /* #__PURE__ */ withMathjsArity(native.nullish);
+
+/** MathJS arity over the native `quantileSeq` function. */
+const namedQuantileSeq: typeof native.quantileSeq = /* #__PURE__ */ withMathjsArity(
+  native.quantileSeq
+);
+
+/** MathJS arity over the native `splitUnit` function. */
+const namedSplitUnit: typeof native.splitUnit = /* #__PURE__ */ withMathjsArity(native.splitUnit);
+
+/** MathJS arity over the native `typeOf` function. */
+const namedTypeOf: typeof native.typeOf = /* #__PURE__ */ withMathjsArity(native.typeOf);
+
+export {
+  namedApply as apply,
+  namedBernoulli as bernoulli,
+  namedClone as clone,
+  namedComposition as composition,
+  namedFreqz as freqz,
+  namedGetMatrixDataType as getMatrixDataType,
+  namedHasNumericValue as hasNumericValue,
+  namedIsBounded as isBounded,
+  namedIsFinite as isFinite,
+  namedIsNaN as isNaN,
+  namedIsNumeric as isNumeric,
+  namedKldivergence as kldivergence,
+  namedNot as not,
+  namedNullish as nullish,
+  namedQuantileSeq as quantileSeq,
+  namedSplitUnit as splitUnit,
+  namedTypeOf as typeOf,
+};
 
 export { compatZpk2tf as zpk2tf } from './compat-signal-factories.js';
 

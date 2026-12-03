@@ -3,7 +3,7 @@
  *
  * V8 keeps an object in fast mode only up to 1020 own properties. Above that,
  * every property read is a dictionary lookup. So the instance holds as own keys
- * only the names of the mathjs instance (`MATHJS_PARITY_NAMES`). Every other
+ * only the names of the mathjs instance (`mathjsNames`). Every other
  * name goes on a chain of prototype levels below the instance. No level holds
  * more than {@link PROTOTYPE_LEVEL_CAP} names.
  *
