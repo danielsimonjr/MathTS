@@ -211,7 +211,7 @@ class CompatBigNumber extends NativeBigNumber {
     if (!y.isFinite()) {
       const order = x.abs().compareTo(1);
       if (order === 0) return new this(NaN);
-      return new this((order > 0) !== y.isNegative() ? Infinity : 0);
+      return new this(order > 0 !== y.isNegative() ? Infinity : 0);
     }
 
     if (x.isZero() || !x.isFinite()) {
