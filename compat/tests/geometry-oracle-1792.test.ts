@@ -1658,43 +1658,18 @@ describe('#1792 scalar dispatch that #1787 aligned with mathjs', () => {
   }
 });
 
-/**
- * Cases where `intersect` still differs from mathjs because a compat SCALAR function that it
- * calls differs from mathjs. Each entry must keep failing in both places: when the scalar
- * function is fixed, the entry fails this test and is removed.
- *
- * Since #1787 the one entry left throws the mathjs `DimensionError`, with the mathjs name
- * and message, in both places; it differs only in the class: the MathTS error framework's
- * `DimensionError` is its own constructor, where mathjs reports `RangeError` (the shape of
- * the error classes, #1773).
- */
-const INHERITED: { label: string; args: Args; cause: [string, Args] }[] = [
-  {
-    label: 'a matrix as a coordinate',
-    args: (m) => [
+describe('#1792 nested matrix coordinates', () => {
+  it('projects the same dimension error through subtraction and intersection', () => {
+    const points: Args = (m) => [
       [m.matrix([1]), 0],
       [10, 7],
-      [10, 0],
-      [0, 10],
-    ],
-    cause: [
-      'subtract',
-      (m) => [
-        [m.matrix([1]), 0],
-        [10, 7],
-      ],
-    ],
-  },
-];
-
-describe('#1792 divergences inherited from compat scalar functions', () => {
-  for (const { label, args, cause } of INHERITED) {
-    it(`${label}: the scalar function differs, and so does intersect`, () => {
-      const [causeFn, causeArgs] = cause;
-      expect(outcome(compat, causeFn, causeArgs)).not.toBe(outcome(oracle, causeFn, causeArgs));
-      expect(outcome(compat, 'intersect', args)).not.toBe(outcome(oracle, 'intersect', args));
-    });
-  }
+    ];
+    const intersectArgs: Args = (m) => [...points(m), [10, 0], [0, 10]];
+    expect(outcome(compat, 'subtract', points)).toBe(outcome(oracle, 'subtract', points));
+    expect(outcome(compat, 'intersect', intersectArgs)).toBe(
+      outcome(oracle, 'intersect', intersectArgs)
+    );
+  });
 });
 
 /**

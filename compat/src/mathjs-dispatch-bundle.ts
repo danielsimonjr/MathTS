@@ -8,6 +8,7 @@
  * classes of that instance, and puts the result on the instance, so every operand
  * combination takes the path it takes in mathjs.
  */
+import { toMathjsError } from './error-mapping.js';
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
 import { isDenseMatrix, isSparseMatrix } from '@danielsimonjr/mathts-matrix';
 import type { InstanceConfigScope } from './compat-bignumber-instance.js';
@@ -271,6 +272,8 @@ export function createMathjsDispatchFunction(
       scope.enter();
       try {
         result = target.apply(this, args);
+      } catch (error) {
+        throw name === 'subtract' ? toMathjsError(error) : error;
       } finally {
         scope.exit();
       }
