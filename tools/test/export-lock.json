@@ -7387,9 +7387,6 @@
       "runScalarSearch": {
         "kind": "function"
       },
-      "runWithBigNumberConfig": {
-        "kind": "function"
-      },
       "runWithConfig": {
         "kind": "function"
       },

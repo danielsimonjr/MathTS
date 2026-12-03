@@ -4,7 +4,7 @@
  */
 
 import { BigNumber as NativeBigNumber, isBigNumber } from '@danielsimonjr/mathts-core';
-import { runWithBigNumberConfig, type runWithConfig } from '@danielsimonjr/mathts-functions';
+import { factory_compatBridge, type runWithConfig } from '@danielsimonjr/mathts-functions';
 import {
   BigNumber as CompatBigNumber,
   compatDecimalResult,
@@ -151,7 +151,7 @@ export function createInstanceBigNumberClass(
         if (scopedMethodDepth > 0) return run();
         scopedMethodDepth += 1;
         try {
-          return runWithBigNumberConfig(classPrecision, Decimal.rounding, run);
+          return factory_compatBridge.runWithBigNumberConfig(classPrecision, Decimal.rounding, run);
         } finally {
           scopedMethodDepth -= 1;
         }

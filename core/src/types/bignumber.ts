@@ -113,6 +113,7 @@ const DECIMAL_JS_ROUNDING: readonly RoundingMode[] = [
   'halfFloor',
 ];
 
+/** Resolve a numeric Decimal rounding code to its native rounding mode. */
 export function decimalRoundingFromCode(code: number | undefined): RoundingMode {
   if (code === undefined) return globalConfig.rounding;
   const rounding = DECIMAL_JS_ROUNDING[code];
