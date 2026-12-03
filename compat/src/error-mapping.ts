@@ -24,6 +24,7 @@ import {
   UnitParseError,
 } from '@danielsimonjr/mathts-core';
 import {
+  ArgumentsError,
   DimensionError,
   IndexError,
   DomainError,
@@ -34,6 +35,7 @@ import {
   type ErrorCode,
 } from '@danielsimonjr/mathts-core/internal';
 
+import { projectArgumentsError } from './compat-arguments-error.js';
 import { projectDimensionError } from './compat-dimension-error.js';
 import { projectIndexError } from './compat-index-error.js';
 
@@ -123,14 +125,19 @@ const captureStackTrace = (
 /**
  * Translate an error of the MathTS error framework into the error that mathjs
  * 15.3.0 throws: the same message in a plain `SyntaxError` or `Error`, with the
- * `char` of a syntax error and without the framework fields. Any other value,
- * and an error whose native class already is the mathjs class
- * (`ArgumentsError`), is returned unchanged.
+ * `char` of a syntax error and without the framework fields. Other values pass
+ * through unchanged.
  *
  * @param error - The value that was thrown.
  * @returns The value to throw from compat.
  */
 export function toMathjsError(error: unknown): unknown {
+  if (
+    error instanceof ArgumentsError &&
+    Object.getPrototypeOf(error) === ArgumentsError.prototype
+  ) {
+    return projectArgumentsError(error);
+  }
   if (
     error instanceof DimensionError &&
     Object.getPrototypeOf(error) === DimensionError.prototype

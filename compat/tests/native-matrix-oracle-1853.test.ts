@@ -226,18 +226,6 @@ function compare(compatLib: Lib, mathjsLib: Lib, compatFns: Lib): Comparison {
   return { shape: shape.sort(), other: other.sort() };
 }
 
-/** The gcd calls with a two-dimensional, non-empty native matrix and nothing else. */
-const GCD_SHAPE = NATIVE.filter(
-  (o) => !o.label.includes('[[6,10,15]]') && !o.label.includes('0x3')
-).map((o) => `ArgumentsError: gcd(${o.label})`);
-
-/** Every ArgumentsError of the shape difference is one of the gcd calls. */
-function expectShape(shape: string[]): void {
-  const argumentsErrors = shape.filter((row) => row.startsWith('ArgumentsError: '));
-  expect(argumentsErrors).toEqual([...GCD_SHAPE].sort());
-  expect(shape.every((row) => /^(ArgumentsError|DimensionError): /.test(row))).toBe(true);
-}
-
 describe('#1853 native matrix operands of the 45 arithmetic and bitwise functions', () => {
   it('the case list covers 45 functions', () => {
     expect(MATHJS_DISPATCH_NAMES).toHaveLength(45);
@@ -252,14 +240,14 @@ describe('#1853 native matrix operands of the 45 arithmetic and bitwise function
     const mathjs = asLib(mathjsNamed.create(mathjsNamed.all));
     const { shape, other } = compare(compat, mathjs, compat);
     expect(other).toEqual(PRE_EXISTING);
-    expectShape(shape);
+    expect(shape.every((row) => row.startsWith('DimensionError: '))).toBe(true);
   }, 240_000);
 
   it('the named exports: every call matches the named exports of mathjs 15.3.0', () => {
     const instance = asLib(compatNamed.default);
     const { shape, other } = compare(instance, asLib(mathjsNamed), asLib(compatNamed));
     expect(other).toEqual(PRE_EXISTING);
-    expectShape(shape);
+    expect(shape.every((row) => row.startsWith('DimensionError: '))).toBe(true);
   }, 240_000);
 
   it('a native matrix operand gives a compat matrix result, not a native one', () => {

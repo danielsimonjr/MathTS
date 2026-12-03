@@ -1,0 +1,32 @@
+import { ArgumentsError as NativeArgumentsError } from '@danielsimonjr/mathts-core/internal';
+import { NEW_OPERATOR_MESSAGE } from './constructors-without-new.js';
+
+const argumentsPrototype = /* #__PURE__ */ Object.assign(new Error(), {
+  constructor: Error,
+  name: 'ArgumentsError',
+  isArgumentsError: true,
+});
+
+/** Project a native arguments error onto the MathJS error shape. */
+export function projectArgumentsError(error: NativeArgumentsError): Error {
+  return Object.assign(Object.create(argumentsPrototype), {
+    fn: error.fn,
+    count: error.count,
+    min: error.min,
+    max: error.max,
+    message: error.message,
+    stack: new Error().stack,
+  }) as Error;
+}
+
+/** Construct a shim arguments error using the native message and arity bounds. */
+export const CompatArgumentsError = /* #__PURE__ */ (() => {
+  const target = function ArgumentsError(
+    ...args: ConstructorParameters<typeof NativeArgumentsError>
+  ) {
+    if (!new.target) throw new SyntaxError(NEW_OPERATOR_MESSAGE);
+    return projectArgumentsError(new NativeArgumentsError(...args));
+  };
+  target.prototype = argumentsPrototype;
+  return target as unknown as typeof NativeArgumentsError;
+})();

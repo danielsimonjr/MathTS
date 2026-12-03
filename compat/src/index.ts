@@ -1363,6 +1363,9 @@ export function create(
     }),
     concat: createCompatConcat(mathFunctions.concat as (...args: unknown[]) => unknown),
     resize: (...args: unknown[]) => {
+      if (args.length < 2 || args.length > 3) {
+        throw new instanceSymbols.ArgumentsError('resize', args.length, 2, 3);
+      }
       const result = (mathFunctions.resize as (...a: unknown[]) => unknown)(...args);
       const promoted = promoteToCompatMatrix(inheritMatrixDatatype(result, [args[0]]), {
         DenseMatrix: compatMatrixConstructors.DenseMatrix,
@@ -1976,6 +1979,7 @@ export {
   multiply,
   multiplyScalar,
   norm,
+  resize,
   nthRoot,
   pow,
   rightArithShift,

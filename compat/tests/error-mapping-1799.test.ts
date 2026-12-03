@@ -431,19 +431,7 @@ describe('#1799 an instance built from selected factories', () => {
 });
 
 describe('#1799 compat error class boundaries', () => {
-  it.each(['ArgumentsError'] as const)('%s', (name) => {
-    const coreClass = coreInternal[name] as unknown as { prototype: object };
-    const compatClass = compat[name] as unknown as { prototype: object };
-    const instanceClass = instance[name] as unknown as { prototype: object };
-    // compat exports the core class behind a guard that makes a call without
-    // `new` throw, as mathjs does (#1774): the prototype, and so `instanceof`
-    // and the `constructor` of every instance, is the one of core.
-    expect(compatClass.prototype).toBe(coreClass.prototype);
-    expect(instanceClass).toBe(compatClass);
-  });
-
   it('keeps the native arguments error contract', () => {
-    expect(new compat.ArgumentsError('f', 1, 2).constructor).toBe(coreInternal.ArgumentsError);
     expect(functions.ArgumentsError).toBe(coreInternal.ArgumentsError);
   });
 });
