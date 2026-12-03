@@ -1,0 +1,1 @@
+- Make each compatibility instance's Decimal constructor apply its own settings through `set` and `config`.

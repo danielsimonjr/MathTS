@@ -8,9 +8,7 @@ import { factory_compatBridge, type runWithConfig } from '@danielsimonjr/mathts-
 import {
   BigNumber as CompatBigNumber,
   compatDecimalResult,
-  decimalNotationDefaults,
   installDecimalMethodAliases,
-  decimalExponentBound,
 } from './bignumber.js';
 
 type CompatBigNumberClass = InstanceType<typeof CompatBigNumber>;
@@ -28,8 +26,15 @@ export const decimalRoundingConstants = {
   EUCLID: 9,
 };
 
-/** Callable per-instance BigNumber class (#1780). */
-export type InstanceBigNumberCtor = typeof CompatBigNumber &
+type DecimalSettings = Parameters<
+  ReturnType<typeof factory_compatBridge.installDecimalConstructorSettings>['set']
+>[0];
+
+/** Callable per-instance BigNumber class with isolated Decimal settings. */
+export type InstanceBigNumberCtor = {
+  config(settings: DecimalSettings): InstanceBigNumberCtor;
+  set(settings: DecimalSettings): InstanceBigNumberCtor;
+} & typeof CompatBigNumber &
   typeof decimalRoundingConstants & {
     (value?: number | string | bigint | boolean | null): CompatBigNumberClass;
   };
@@ -115,14 +120,10 @@ export function createInstanceBigNumberClass(
       readPrecision();
       super(...args);
     }
-
-    static override minE = -decimalExponentBound;
-    static override maxE = decimalExponentBound;
   }
-  Object.assign(Decimal, decimalRoundingConstants, decimalNotationDefaults, {
-    rounding: 4,
-    crypto: false,
-  });
+  factory_compatBridge.installDecimalConstructorSettings(
+    Object.assign(Decimal, decimalRoundingConstants)
+  );
   Object.defineProperty(Decimal, 'length', { value: 1 });
   Object.defineProperty(Decimal, INSTANCE_PRECISION_GETTER, {
     value: readPrecision,
