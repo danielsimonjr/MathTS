@@ -587,9 +587,14 @@ class CompatBigNumber extends NativeBigNumber {
     const Ctor = this.constructor as typeof CompatBigNumber;
     const divisor = new Ctor(value);
     const negative = this.isNegative() !== divisor.isNegative();
-    const quotient = super.divideToInteger(divisor, Ctor.precision);
+    const quotient = factory_compatBridge.roundedIntegerQuotient(
+      this,
+      divisor,
+      Ctor.precision,
+      Ctor.rounding
+    );
     if (quotient.isZero()) return new Ctor(negative ? -0 : 0);
-    if (!quotient.isFinite() && !quotient.isNaN()) {
+    if (quotient.isInfinite()) {
       return new Ctor(negative ? -Infinity : Infinity);
     }
     return new Ctor(quotient);

@@ -1,0 +1,1 @@
+- Round compatibility BigNumber integer quotients in the owning Decimal constructor's mode using native MathTS decimal arithmetic.
