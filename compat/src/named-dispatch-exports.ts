@@ -118,6 +118,10 @@ const forwardedLog2: Reexports['log2'] = /* #__PURE__ */ forward('log2');
 const forwardedLog10: Reexports['log10'] = /* #__PURE__ */ forward('log10');
 const forwardedLog1p: Reexports['log1p'] = /* #__PURE__ */ forward('log1p');
 const forwardedAbs: Arithmetic.CompatAbs = /* #__PURE__ */ forward('abs');
+export const namedCount: Reexports['count'] = /* #__PURE__ */ forward('count');
+export const namedNumber: Reexports['number'] = /* #__PURE__ */ forward('number');
+export const namedNumeric: Reexports['numeric'] = /* #__PURE__ */ forward('numeric');
+
 const forwardedSign: Reexports['sign'] = /* #__PURE__ */ forward('sign');
 const forwardedSquare: Reexports['square'] = /* #__PURE__ */ forward('square');
 const forwardedCube: Reexports['cube'] = /* #__PURE__ */ forward('cube');
@@ -127,6 +131,13 @@ const forwardedCeil: Arithmetic.CompatTypedArithmetic = /* #__PURE__ */ forward(
 const forwardedFloor: Arithmetic.CompatTypedArithmetic = /* #__PURE__ */ forward('floor');
 const forwardedFix: Arithmetic.CompatTypedArithmetic = /* #__PURE__ */ forward('fix');
 const forwardedRound: Arithmetic.CompatTypedArithmetic = /* #__PURE__ */ forward('round');
+export const namedErf: Reexports['erf'] = /* #__PURE__ */ forward('erf');
+export const namedGamma: typeof import('./error-boundary-exports.js').gamma =
+  /* #__PURE__ */ forward('gamma');
+
+export const namedCompareNatural: Reexports['compareNatural'] =
+  /* #__PURE__ */ forward('compareNatural');
+
 const forwardedGcd: Arithmetic.CompatTypedArithmetic = /* #__PURE__ */ forward('gcd');
 const forwardedLcm: Arithmetic.CompatTypedArithmetic = /* #__PURE__ */ forward('lcm');
 const forwardedXgcd: import('./named-instance-exports.js').NamedXgcd =
