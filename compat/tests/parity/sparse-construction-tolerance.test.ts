@@ -52,3 +52,42 @@ it('retains native CSR construction and static factories on the named export', (
   for (const matrix of [native, factory, bridge])
     expect(matrix).toBeInstanceOf(compat.SparseMatrix);
 });
+
+it('accepts named SparseMatrix inputs for empty, dense, sparse and CSC construction', () => {
+  const data = [
+    [0, 2],
+    [3, 0],
+  ];
+  const csc = { values: [3, 2], index: [1, 0], ptr: [0, 1, 2], size: [2, 2], datatype: 'number' };
+  const oracle = mathjs as unknown as {
+    SparseMatrix: new (
+      value?: unknown,
+      datatype?: string
+    ) => {
+      size(): number[];
+      datatype(): string | undefined;
+      toArray(): unknown[];
+    };
+    DenseMatrix: new (data: number[][]) => unknown;
+  };
+  const pairs = [
+    [new compat.SparseMatrix(), new oracle.SparseMatrix()],
+    [new compat.SparseMatrix(null, 'number'), new oracle.SparseMatrix(null, 'number')],
+    [new compat.SparseMatrix(false), new oracle.SparseMatrix(false)],
+    [
+      new compat.SparseMatrix(new compat.DenseMatrix(data)),
+      new oracle.SparseMatrix(new oracle.DenseMatrix(data)),
+    ],
+    [
+      new compat.SparseMatrix(new compat.SparseMatrix(data)),
+      new oracle.SparseMatrix(new oracle.SparseMatrix(data)),
+    ],
+    [new compat.SparseMatrix(csc), new oracle.SparseMatrix(csc)],
+  ] as const;
+  for (const [actual, expected] of pairs) {
+    expect(actual).toBeInstanceOf(compat.SparseMatrix);
+    expect(actual.size()).toEqual(expected.size());
+    expect(actual.datatype()).toBe(expected.datatype());
+    expect(actual.toArray()).toEqual(expected.toArray());
+  }
+});

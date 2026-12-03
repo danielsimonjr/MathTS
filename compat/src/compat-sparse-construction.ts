@@ -1,6 +1,9 @@
 import { nearlyEqual } from '@danielsimonjr/mathts-core/internal';
 import type { MathJSConfig } from './config-types.js';
-import { SparseMatrix as NativeSparseMatrix } from '@danielsimonjr/mathts-matrix';
+import {
+  DenseMatrix as NativeDenseMatrix,
+  SparseMatrix as NativeSparseMatrix,
+} from '@danielsimonjr/mathts-matrix';
 import type { factory_compatBridge } from '@danielsimonjr/mathts-functions';
 import { instanceSymbols } from './instance-symbols.js';
 
@@ -53,19 +56,67 @@ export function withSparseConstructorTolerance<T extends new (...args: never[]) 
 }
 
 type BridgeSparseConstructor = typeof factory_compatBridge.constructors.SparseMatrix;
+type BridgeDenseMatrix = InstanceType<typeof factory_compatBridge.constructors.DenseMatrix>;
+
+type SparseColumnStorage = {
+  values?: unknown[] | null;
+  index: number[];
+  ptr: number[];
+  size: number[];
+  datatype?: string;
+};
+
+function isSparseColumnStorage(data: unknown): data is SparseColumnStorage {
+  if (data === null || typeof data !== 'object') return false;
+  const { index, ptr, size } = data as Partial<SparseColumnStorage>;
+  return Array.isArray(index) && Array.isArray(ptr) && Array.isArray(size);
+}
 
 /** Constructor overloads of the package-level SparseMatrix export. */
 export type NamedSparseMatrix = typeof NativeSparseMatrix &
-  (new (data: unknown[], datatype?: string) => InstanceType<BridgeSparseConstructor>);
+  (new (
+    data?:
+      | unknown[]
+      | BridgeDenseMatrix
+      | NativeDenseMatrix
+      | InstanceType<BridgeSparseConstructor>
+      | SparseColumnStorage
+      | null
+      | false,
+    datatype?: string
+  ) => InstanceType<BridgeSparseConstructor>);
 
 /** Build the named SparseMatrix with MathJS inputs and the native CSR overload and statics. */
 export function createNamedSparseMatrix(readTolerances: ReadTolerances): NamedSparseMatrix {
   const CompatSparse = withSparseConstructorTolerance(instanceSymbols.SparseMatrix, readTolerances);
   const named: typeof NativeSparseMatrix = new Proxy(NativeSparseMatrix, {
     construct(target, args: unknown[], newTarget) {
-      return newTarget !== named || !Array.isArray(args[0])
-        ? Reflect.construct(target, args, newTarget)
-        : Reflect.construct(CompatSparse, args);
+      if (newTarget === named) {
+        const [data, datatype] = args;
+        if (data === undefined || data === null || data === false) {
+          return Reflect.construct(CompatSparse, [undefined, datatype]);
+        }
+        if (data instanceof NativeDenseMatrix) {
+          const values = data.shape.length === 1 ? data.toFlatArray() : data.toArray();
+          const filtered =
+            datatype === undefined || datatype === 'number'
+              ? filterSparseNumberZeros(values, readTolerances)
+              : values;
+          return Reflect.construct(CompatSparse, [
+            { data: filtered, size: [...data.shape] },
+            datatype,
+          ]);
+        }
+        if (
+          Array.isArray(data) ||
+          data instanceof CompatSparse ||
+          data instanceof instanceSymbols.DenseMatrix ||
+          isSparseColumnStorage(data)
+        ) {
+          return Reflect.construct(CompatSparse, args);
+        }
+      }
+      return Reflect.construct(target, args, newTarget);
     },
     get(target, key, receiver) {
       if (key === Symbol.hasInstance) {
