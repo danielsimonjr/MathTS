@@ -29,6 +29,11 @@ function equalFraction(a: FractionFields, b: FractionFields): void {
   expect(a.d).toBe(b.d);
 }
 
+it('exposes the MathJS names on the fraction factory and JSON replacer', () => {
+  expect(fraction.name).toBe(mathjsOracle.fraction.name);
+  expect(replacer.name).toBe(mathjsOracle.replacer.name);
+});
+
 describe('#1779 Fraction type', () => {
   it('valueOf on fraction(1, 2)', () => {
     expect(math.fraction(1, 2).valueOf()).toBe(0.5);

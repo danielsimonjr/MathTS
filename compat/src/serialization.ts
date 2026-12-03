@@ -9,7 +9,7 @@ import { factory_compatBridge, reviver as nativeReviver } from '@danielsimonjr/m
 import { instanceSymbols } from './instance-symbols.js';
 
 /** Serialize MathTS numeric values in MathJS's JSON representation. */
-export function compatReplacer(this: unknown, key: string, value: unknown): unknown {
+function replacer(this: unknown, key: string, value: unknown): unknown {
   const original =
     this !== null && typeof this === 'object'
       ? Object.getOwnPropertyDescriptor(this, key)?.value
@@ -29,6 +29,8 @@ export function compatReplacer(this: unknown, key: string, value: unknown): unkn
   }
   return factory_compatBridge.replaceJsonPrimitive(value, LEGACY_JSON_TYPE_KEY);
 }
+
+export { replacer as compatReplacer };
 
 function assertReviverTagShape(value: object): void {
   const tag = readJsonTypeTag(value);
@@ -157,7 +159,7 @@ function instanceNodeClasses(instance: SerializationHost): Record<string, unknow
 
 /** Bind `replacer` / `reviver` once Chain, Help, and Parser exist on the instance (#1782). */
 export function bindInstanceSerialization(instance: SerializationHost): void {
-  instance.replacer = compatReplacer;
+  instance.replacer = replacer;
   instance.reviver = function reviver(key: string, value: unknown): unknown {
     if (value && typeof value === 'object' && findJsonTypeKey(value) !== undefined) {
       return reviveInstanceValue(key, value, instance.Unit, buildInstanceReviveClasses(instance));

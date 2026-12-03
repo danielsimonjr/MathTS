@@ -98,7 +98,7 @@ export const compatFractionFn = typed('fraction', {
 
 const fractionTyped = compatFractionFn;
 
-function fractionDispatch(this: unknown, ...args: unknown[]): unknown {
+const fractionDispatch = function fraction(this: unknown, ...args: unknown[]): unknown {
   if (args.length === 1 && isMathjsFraction(args[0])) {
     return args[0];
   }
@@ -110,7 +110,7 @@ function fractionDispatch(this: unknown, ...args: unknown[]): unknown {
   } catch (error) {
     throw toMathjsTypedError(error, fractionTyped, args, () => undefined);
   }
-}
+};
 
 /** mathjs `fraction` export with immutability passthrough and empty signatures. */
 export const compatFractionFnExport = Object.assign(
