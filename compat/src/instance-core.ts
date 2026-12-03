@@ -18,6 +18,7 @@ import {
 } from './compat-instance-bignumber-source.js';
 import * as allFactories from './all-factories.js';
 import { isBigNumberLike } from './foreign-decimal.js';
+import { createTyped as createRelationalTyped } from './mathjs-linalg/typed.js';
 import { toMathjsTypedError, type TypedErrorBoundaryOptions } from './mathjs-typed-errors.js';
 import {
   MATHJS_DISPATCH_NAMES,
@@ -408,11 +409,14 @@ function bindShim<T extends (...args: unknown[]) => unknown>(
   return bound;
 }
 
+// The native relational factories use the compatibility registry for signature ordering.
+const RELATIONAL_TYPED_FACTORIES = new Set(['compare', 'equal', 'equalScalar']);
+
 /** Already applies `runWithConfig` / parity logic — skip the generic wrapper (#1780). */
 const SELF_SCOPED_FUNCTION_KEYS = new Set<string>([
   'bignumber',
   // #1788: the kernel functions run in the instance scope themselves.
-  ...MATHJS_KERNEL_FUNCTION_NAMES,
+  ...MATHJS_KERNEL_FUNCTION_NAMES.filter((name) => !RELATIONAL_TYPED_FACTORIES.has(name)),
 ]);
 
 /**
@@ -1518,9 +1522,42 @@ export function createCompatInstance(
   // #1787: the arithmetic and bitwise functions come from the mathjs factories, built for
   // this instance on the first read of one of them.
   // `multiply`, `divide`, `pow` and `norm` are functions of the linear-algebra scope (#1791).
-  const dispatchNames: ReadonlySet<string> = new Set(
-    MATHJS_DISPATCH_NAMES.filter((name) => !(LINALG_NAMES as readonly string[]).includes(name))
-  );
+  let relational: Record<string, unknown> | undefined;
+  const relationalTable = (name: string): unknown => {
+    if (!relational) {
+      const typed = createRelationalTyped(instance);
+      const factories = mathFunctions.factory_compatBridge.compatFactoryExports();
+      const scope = {
+        typed,
+        config: currentConfig,
+        matrix: instance.matrix,
+        BigNumber: instanceBigNumberClass,
+        Fraction: instance.Fraction,
+        DenseMatrix: compatMatrixConstructors.DenseMatrix,
+        SparseMatrix: compatMatrixConstructors.SparseMatrix,
+      };
+      const equalScalar = factories.createEqualScalar(
+        scope as Parameters<typeof factories.createEqualScalar>[0]
+      );
+      relational = {
+        compare: withMathjsErrors(
+          factories.createCompare(scope as Parameters<typeof factories.createCompare>[0])
+        ),
+        equal: withMathjsErrors(
+          factories.createEqual({
+            ...scope,
+            equalScalar,
+          } as Parameters<typeof factories.createEqual>[0])
+        ),
+        equalScalar,
+      };
+    }
+    return relational[name];
+  };
+  const dispatchNames: ReadonlySet<string> = new Set([
+    ...MATHJS_DISPATCH_NAMES.filter((name) => !(LINALG_NAMES as readonly string[]).includes(name)),
+    ...RELATIONAL_TYPED_FACTORIES,
+  ]);
   let dispatchBundle: Record<string, unknown> | undefined;
   // #1787: the mathjs signature table of a function orders the `expected:` list of its
   // dispatch errors; the bundle is built on the first error that needs it.
@@ -1536,7 +1573,7 @@ export function createCompatInstance(
   const dispatchFunction = (key: string): unknown =>
     createMathjsDispatchFunction(
       key,
-      () => mathjsTable(key),
+      () => (RELATIONAL_TYPED_FACTORIES.has(key) ? relationalTable(key) : mathjsTable(key)),
       {
         decimal: (value) => new instanceBigNumberClass(String(value)),
         result: (result) =>
