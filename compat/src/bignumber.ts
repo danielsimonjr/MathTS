@@ -139,35 +139,6 @@ export function installDecimalMethodAliases(prototype: NativeBigNumber): void {
   }
 }
 
-/** Convert the native binary-exponent hex text to rounded fixed-point hex. */
-function fixedHexFromScientific(text: string, precision: number): string {
-  const [mantissa, exponent] = text.split('p');
-  const negative = mantissa.startsWith('-');
-  const digits = mantissa.slice(negative ? 3 : 2).replace('.', '');
-  const binaryExponent = Number(exponent);
-  let scale = Math.floor(binaryExponent / 4) - (digits.length - 1);
-  let coefficient =
-    BigInt('0x' + digits) << BigInt(binaryExponent - 4 * Math.floor(binaryExponent / 4));
-  const excess = coefficient.toString(16).length - precision;
-  if (excess > 0) {
-    const divisor = 16n ** BigInt(excess);
-    coefficient = (coefficient + divisor / 2n) / divisor;
-    scale += excess;
-  }
-  const rounded = coefficient.toString(16);
-  const point = rounded.length + scale;
-  let fixed: string;
-  if (point <= 0) {
-    fixed = '0.' + '0'.repeat(-point) + rounded;
-  } else if (point >= rounded.length) {
-    fixed = rounded + '0'.repeat(point - rounded.length);
-  } else {
-    fixed = rounded.slice(0, point) + '.' + rounded.slice(point);
-  }
-  if (fixed.includes('.')) fixed = fixed.replace(/\.?0+$/, '');
-  return (negative ? '-0x' : '0x') + fixed;
-}
-
 /** A MathTS decimal with the default string notation used by mathjs. */
 class CompatBigNumber extends NativeBigNumber {
   declare absoluteValue: NativeBigNumber['abs'];
@@ -257,6 +228,29 @@ class CompatBigNumber extends NativeBigNumber {
     }
   }
 
+  static clamp(
+    value: ConstructorParameters<typeof NativeBigNumber>[0],
+    min: ConstructorParameters<typeof NativeBigNumber>[0],
+    max: ConstructorParameters<typeof NativeBigNumber>[0]
+  ): CompatBigNumber {
+    return new this(value).clamp(new this(min), new this(max));
+  }
+
+  static mod(
+    value: ConstructorParameters<typeof NativeBigNumber>[0],
+    divisor: ConstructorParameters<typeof NativeBigNumber>[0]
+  ): CompatBigNumber {
+    return new this(value).modulo(new this(divisor));
+  }
+
+  static hypot(...values: ConstructorParameters<typeof NativeBigNumber>[0][]): CompatBigNumber {
+    const operands = values.map((value) => new this(value));
+    return runWithConfig(
+      { precision: this.precision },
+      () => new this(NativeBigNumber.hypotN(operands))
+    );
+  }
+
   declare clampedTo: CompatBigNumber['clamp'];
 
   override clamp(
@@ -270,6 +264,31 @@ class CompatBigNumber extends NativeBigNumber {
       throw new Error(`[DecimalError] Invalid argument: ${compatDecimalText(upper)}`);
     }
     return new Ctor(super.clamp(lower, upper));
+  }
+
+  /** Raise a Decimal value to a power using the native real power operation. */
+  static pow(
+    base: ConstructorParameters<typeof NativeBigNumber>[0],
+    exponent: ConstructorParameters<typeof NativeBigNumber>[0]
+  ): CompatBigNumber {
+    const x = new this(base);
+    const y = new this(exponent);
+    if (y.isZero()) return new this(1);
+    if (x.isNaN() || y.isNaN()) return new this(NaN);
+
+    if (!y.isFinite()) {
+      const order = x.abs().compareTo(1);
+      if (order === 0) return new this(NaN);
+      return new this(order > 0 !== y.isNegative() ? Infinity : 0);
+    }
+
+    if (x.isZero() || !x.isFinite()) {
+      const negative = x.isNegative() && y.isInteger() && !y.mod(2).isZero();
+      const magnitude = x.isZero() === y.isNegative() ? 'Infinity' : '0';
+      return new this(negative ? '-' + magnitude : magnitude);
+    }
+
+    return new this(x.pow(y));
   }
 
   override isNegative(): boolean {
@@ -435,15 +454,7 @@ class CompatBigNumber extends NativeBigNumber {
 
   /** Decimal.js reads the coefficient as base-10^7 words aligned to the exponent. */
   get d(): number[] | null {
-    if (!this.isFinite()) return null;
-    const mantissa = super.toExponential().split('e', 1)[0].replace(/[-.]/g, '');
-    const wordSize = 7;
-    const firstWordSize = (((this.e % wordSize) + wordSize) % wordSize) + 1;
-    const words = [Number(mantissa.slice(0, firstWordSize).padEnd(firstWordSize, '0'))];
-    for (let start = firstWordSize; start < mantissa.length; start += wordSize) {
-      words.push(Number(mantissa.slice(start, start + wordSize).padEnd(wordSize, '0')));
-    }
-    return words;
+    return super.coefficientWords(7);
   }
 
   override get e(): number {
@@ -552,19 +563,10 @@ class CompatBigNumber extends NativeBigNumber {
       return negativeZeros.has(this) ? '-' + text : text;
     }
 
-    const previous = NativeBigNumber.config();
-    try {
-      if (significantDigits !== undefined) {
-        NativeBigNumber.config({ rounding: modes[roundingMode ?? 4] });
-        return super.toHexadecimal(significantDigits);
-      }
-      const precision = (this.constructor as typeof CompatBigNumber).precision;
-      NativeBigNumber.config({ rounding: 'down' });
-      const scientific = super.toHexadecimal(Math.min(precision + 1, 1e9));
-      return fixedHexFromScientific(scientific, precision);
-    } finally {
-      NativeBigNumber.config(previous);
+    if (significantDigits !== undefined) {
+      return super.formatHexadecimal(significantDigits, modes[roundingMode ?? 4]);
     }
+    return super.toFixedHexadecimal((this.constructor as typeof CompatBigNumber).precision);
   }
 
   static random(places = this.precision): CompatBigNumber {

@@ -272,6 +272,26 @@ const SHIFT_ORDER: readonly string[] = [
 ];
 
 const SIGNATURE_EDITS: Readonly<Record<string, SignatureEdit>> = {
+  dot: {
+    drop: [
+      'SparseMatrix,Array',
+      'SparseMatrix,DenseMatrix',
+      'Array,SparseMatrix',
+      'DenseMatrix,SparseMatrix',
+    ],
+  },
+  quantileSeq: {
+    drop: [
+      'Array,bigint',
+      'Matrix,bigint',
+      'Array,bigint,number',
+      'Matrix,bigint,number',
+      'Array,bigint,boolean',
+      'Matrix,bigint,boolean',
+      'Array,bigint,boolean,number',
+      'Matrix,bigint,boolean,number',
+    ],
+  },
   sum: { drop: ['string'] },
   prod: {
     drop: ['string'],

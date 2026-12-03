@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  isCompatBundleBudgetFollowup,
   isCompatTestOnlyChange,
   isDocsOnlyChange,
   isDocsOnlyPath,
@@ -83,4 +84,42 @@ test('only compat test files and accompanying changelog fragments skip benchmark
   ]) {
     assert.equal(isCompatTestOnlyChange([compatTest, file]), false, file);
   }
+});
+
+test('only compatibility code and its own byte ceiling qualify for focused CI', () => {
+  const compatEntry = 'compat/dist/index.js';
+  const budget = 'tools/test/bundle-budget.json';
+  const paths = [
+    'compat/src/example.ts',
+    'compat/tests/example.test.ts',
+    budget,
+    'changelog-fragments/example.md',
+  ];
+  const before = { files: { [compatEntry]: 800, 'core/dist/index.js': 400 }, bundles: {} };
+  const after = { ...before, files: { ...before.files, [compatEntry]: 900 } };
+
+  assert.equal(isCompatBundleBudgetFollowup(paths, before, after), true);
+  assert.equal(isCompatBundleBudgetFollowup(paths, before, before), false);
+  assert.equal(isCompatBundleBudgetFollowup([budget], before, after), false);
+  assert.equal(isCompatBundleBudgetFollowup(paths.slice(0, 2), before, after), false);
+  for (const extra of [
+    'core/src/example.ts',
+    'tools/test/example.mjs',
+    '.github/workflows/example.yml',
+  ]) {
+    assert.equal(isCompatBundleBudgetFollowup([...paths, extra], before, after), false, extra);
+  }
+  assert.equal(
+    isCompatBundleBudgetFollowup(paths, before, {
+      ...after,
+      files: { ...after.files, 'core/dist/index.js': 500 },
+    }),
+    false
+  );
+  assert.equal(
+    isCompatBundleBudgetFollowup(paths, before, { ...after, bundles: { entry: 100 } }),
+    false
+  );
+  assert.equal(isCompatBundleBudgetFollowup(paths, before, { ...after, files: {} }), false);
+  assert.equal(isCompatBundleBudgetFollowup(paths, null, after), false);
 });

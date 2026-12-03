@@ -5,6 +5,8 @@
  * (src, tests, tools, .github, lockfiles, tsconfig, bundle locks, assembly, etc.) is code.
  */
 import { readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { isDeepStrictEqual } from 'node:util';
 
 /** Return whether a changed path counts as documentation-only for CI skipping. */
 export function isDocsOnlyPath(filePath) {
@@ -42,6 +44,62 @@ export function isCompatTestOnlyChange(paths) {
   );
 }
 
+const bundleBudgetPath = 'tools/test/bundle-budget.json';
+const compatBundleEntry = 'compat/dist/index.js';
+
+/** Verify that the only budget change is the published compat bundle's byte ceiling. */
+export function changesOnlyCompatBundleBudget(before, after) {
+  const previous = before?.files?.[compatBundleEntry];
+  const current = after?.files?.[compatBundleEntry];
+  return (
+    Number.isSafeInteger(previous) &&
+    Number.isSafeInteger(current) &&
+    previous > 0 &&
+    current > 0 &&
+    previous !== current &&
+    isDeepStrictEqual(
+      { ...before, files: { ...before.files, [compatBundleEntry]: current } },
+      after
+    )
+  );
+}
+
+/**
+ * Check whether a pull request qualifies for the full compat package tests.
+ * @param {string[]} paths Changed paths, including both sides of renames.
+ * @param {object | null} before Bundle budget at the merge base.
+ * @param {object | null} after Bundle budget at the pull request head.
+ * @returns {boolean} Whether the only changes are compat code, documentation, and its ceiling.
+ */
+export function isCompatBundleBudgetFollowup(paths, before, after) {
+  const compatCode = /^compat\/(?:src|tests)\//;
+  return (
+    paths.includes(bundleBudgetPath) &&
+    paths.some((path) => compatCode.test(path)) &&
+    paths.every(
+      (path) => path === bundleBudgetPath || compatCode.test(path) || isDocsOnlyPath(path)
+    ) &&
+    changesOnlyCompatBundleBudget(before, after)
+  );
+}
+
+function compareBudgetAtCommits(paths, left, right) {
+  if (!/^[a-f0-9]{40}$/.test(left) || !/^[a-f0-9]{40}$/.test(right)) return false;
+  try {
+    const base = execFileSync('git', ['merge-base', left, right], { encoding: 'utf8' }).trim();
+    const read = (revision) =>
+      JSON.parse(
+        execFileSync('git', ['show', `${revision}:${bundleBudgetPath}`], {
+          encoding: 'utf8',
+          stdio: ['ignore', 'pipe', 'ignore'],
+        })
+      );
+    return isCompatBundleBudgetFollowup(paths, read(base), read(right));
+  } catch {
+    return false;
+  }
+}
+
 function readChangedPaths() {
   const fromEnv = process.env.CHANGED_FILES?.trim();
   if (fromEnv) {
@@ -55,6 +113,12 @@ function readChangedPaths() {
 }
 
 function main() {
+  const [option, left, right] = process.argv.slice(2);
+  if (option === '--compat-bundle-budget') {
+    process.stdout.write(String(compareBudgetAtCommits(readChangedPaths(), left, right)) + '\n');
+    return;
+  }
+
   const event = process.env.GITHUB_EVENT_NAME ?? '';
   if (event && event !== 'pull_request') {
     process.stdout.write('docs_only=false\ncompat_test_only=false\n');

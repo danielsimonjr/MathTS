@@ -629,10 +629,17 @@ jobs:
       # builds and runs the dist smoke test only. A test that reads another package through
       # its built `dist` is not selected: the full tier on `main` runs it after the merge.
       - name: Test the changed files on Node ${{ matrix.node-version }} (vitest)
-        if: steps.changes.outputs.docs_only != 'true' && steps.changes.outputs.full_suite != 'true' && matrix.node-version == '22.x'
+        if: steps.changes.outputs.docs_only != 'true' && steps.changes.outputs.full_suite != 'true' && steps.changes.outputs.compat_bundle_budget_only != 'true' && matrix.node-version == '22.x'
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: node tools/test/run-vitest-node.mjs --changed "$BASE_SHA"
+
+      # The compat bundle is consumed through dist, so changed-file selection
+      # cannot find all its consumers within the compat test suite.
+      - name: Test the compat bundle on Node ${{ matrix.node-version }}
+        if: steps.changes.outputs.full_suite != 'true' && steps.changes.outputs.compat_bundle_budget_only == 'true'
+        working-directory: compat
+        run: node ../node_modules/vitest/vitest.mjs run --maxWorkers=2
 
       # Import each published package by name (Node resolves its `exports`) and call
       # one representative function from the built dist.

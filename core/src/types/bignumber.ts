@@ -25,6 +25,35 @@ export function isBigNumber(value: unknown): value is BigNumber {
   );
 }
 
+/** Convert the native binary-exponent hex text to rounded fixed-point hex. */
+function fixedHexFromScientific(text: string, precision: number): string {
+  const [mantissa, exponent] = text.split('p');
+  const negative = mantissa.startsWith('-');
+  const digits = mantissa.slice(negative ? 3 : 2).replace('.', '');
+  const binaryExponent = Number(exponent);
+  let scale = Math.floor(binaryExponent / 4) - (digits.length - 1);
+  let coefficient =
+    BigInt('0x' + digits) << BigInt(binaryExponent - 4 * Math.floor(binaryExponent / 4));
+  const excess = coefficient.toString(16).length - precision;
+  if (excess > 0) {
+    const divisor = 16n ** BigInt(excess);
+    coefficient = (coefficient + divisor / 2n) / divisor;
+    scale += excess;
+  }
+  const rounded = coefficient.toString(16);
+  const point = rounded.length + scale;
+  let fixed: string;
+  if (point <= 0) {
+    fixed = '0.' + '0'.repeat(-point) + rounded;
+  } else if (point >= rounded.length) {
+    fixed = rounded + '0'.repeat(point - rounded.length);
+  } else {
+    fixed = rounded.slice(0, point) + '.' + rounded.slice(point);
+  }
+  if (fixed.includes('.')) fixed = fixed.replace(/\.?0+$/, '');
+  return (negative ? '-0x' : '0x') + fixed;
+}
+
 /**
  * Configuration for BigNumber operations
  */
@@ -967,7 +996,25 @@ export class BigNumber implements MathTSValue {
    * Mirrors Decimal.js `toHexadecimal()`.
    */
   toHexadecimal(significantDigits?: number): string {
-    return this.toRadixString(16, '0x', significantDigits);
+    return this.formatHexadecimal(significantDigits, globalConfig.rounding);
+  }
+
+  /** Format fixed-point hexadecimal, rounding half up to the requested number of hex digits. */
+  toFixedHexadecimal(precision: number): string {
+    if (!Number.isInteger(precision) || precision < 1 || precision > 1e9) {
+      throw new RangeError('Invalid radix precision');
+    }
+    if (this._sign === 0 || !this.isFinite()) return this.formatHexadecimal(undefined);
+    // One extra radix digit preserves the half-up boundary after alignment to the radix point.
+    const scientific = this.formatHexadecimal(Math.min(precision + 1, 1e9), 'down');
+    return fixedHexFromScientific(scientific, precision);
+  }
+
+  protected formatHexadecimal(
+    significantDigits: number | undefined,
+    rounding = globalConfig.rounding
+  ): string {
+    return this.toRadixString(16, '0x', significantDigits, rounding);
   }
 
   /** Magnitude of this finite decimal as a reduced ratio. */
@@ -1033,7 +1080,12 @@ export class BigNumber implements MathTSValue {
    * radix digits from the first nonzero digit. The rounding is one exact bigint step, so a
    * carry crosses the point (0.999... -> 1).
    */
-  private toRadixString(radix: number, prefix: string, significantDigits?: number): string {
+  private toRadixString(
+    radix: number,
+    prefix: string,
+    significantDigits?: number,
+    rounding = globalConfig.rounding
+  ): string {
     if (
       significantDigits !== undefined &&
       (!Number.isInteger(significantDigits) || significantDigits < 1 || significantDigits > 1e9)
@@ -1063,13 +1115,7 @@ export class BigNumber implements MathTSValue {
       const denominator = shift >= 0 ? den : den << BigInt(-shift);
       let scaled = numerator / denominator;
       if (
-        this.shouldRound(
-          numerator % denominator,
-          denominator / 2n,
-          denominator,
-          scaled,
-          globalConfig.rounding
-        )
+        this.shouldRound(numerator % denominator, denominator / 2n, denominator, scaled, rounding)
       )
         scaled++;
       if (scaled === 2n << BigInt(bits)) {
@@ -1913,6 +1959,27 @@ export class BigNumber implements MathTSValue {
     //      coefficient=123,   exponent=-5 → value=0.00123 → e = -3
     const d = this._coefficient.toString().length;
     return d - 1 + this._exponent;
+  }
+
+  /**
+   * Return unsigned base-10^wordSize coefficient words, most significant first.
+   * Word boundaries are aligned with the decimal point. Zero returns [0];
+   * non-finite values have no coefficient and return null.
+   */
+  coefficientWords(wordSize: number): number[] | null {
+    if (!Number.isInteger(wordSize) || wordSize < 1 || wordSize > 15) {
+      throw new RangeError('wordSize must be an integer from 1 to 15');
+    }
+    if (this._isNaN || this._isInfinite) return null;
+    if (this._sign === 0) return [0];
+    const digits = this._coefficient.toString();
+    const exponent = digits.length - 1 + this._exponent;
+    const firstWidth = (((exponent % wordSize) + wordSize) % wordSize) + 1;
+    const words = [Number(digits.slice(0, firstWidth).padEnd(firstWidth, '0'))];
+    for (let start = firstWidth; start < digits.length; start += wordSize) {
+      words.push(Number(digits.slice(start, start + wordSize).padEnd(wordSize, '0')));
+    }
+    return words;
   }
 
   // ============================================================

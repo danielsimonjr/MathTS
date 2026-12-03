@@ -16,6 +16,7 @@ export const FACTORY_DIAGNOSTIC_ORDER: Readonly<Record<string, readonly string[]
     'pow',
     'divide',
   ],
+  createDot: ['typed', 'addScalar', 'multiplyScalar', 'conj', 'size'],
   createEigs: [
     'config',
     'typed',
