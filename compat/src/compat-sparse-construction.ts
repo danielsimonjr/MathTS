@@ -57,6 +57,7 @@ export function withSparseConstructorTolerance<T extends new (...args: never[]) 
 
 type BridgeSparseConstructor = typeof factory_compatBridge.constructors.SparseMatrix;
 type BridgeDenseMatrix = InstanceType<typeof factory_compatBridge.constructors.DenseMatrix>;
+type DenseInput = NativeDenseMatrix | BridgeDenseMatrix;
 
 type SparseColumnStorage = {
   values?: unknown[] | null;
@@ -84,11 +85,32 @@ export type NamedSparseMatrix = typeof NativeSparseMatrix &
       | null
       | false,
     datatype?: string
-  ) => InstanceType<BridgeSparseConstructor>);
+  ) => InstanceType<BridgeSparseConstructor>) & {
+    fromJSON(
+      json: SparseColumnStorage & { mathjs?: 'SparseMatrix' }
+    ): InstanceType<BridgeSparseConstructor>;
+    fromDense(dense: DenseInput, dropTolerance?: number): NativeSparseMatrix;
+  };
 
 /** Build the named SparseMatrix with MathJS inputs and the native CSR overload and statics. */
 export function createNamedSparseMatrix(readTolerances: ReadTolerances): NamedSparseMatrix {
   const CompatSparse = withSparseConstructorTolerance(instanceSymbols.SparseMatrix, readTolerances);
+  function fromDense(dense: DenseInput, dropTolerance?: number): NativeSparseMatrix {
+    if (dense instanceof NativeDenseMatrix)
+      return NativeSparseMatrix.fromDense(dense, dropTolerance);
+    const shape = dense.size();
+    const native = shape.includes(0)
+      ? new NativeDenseMatrix(shape.length === 1 ? 1 : shape[0], shape.at(-1) ?? 0)
+      : new NativeDenseMatrix(dense.toArray() as number[] | number[][]);
+    return NativeSparseMatrix.fromDense(native, dropTolerance);
+  }
+
+  const fromJSON = (
+    json: SparseColumnStorage | Parameters<typeof NativeSparseMatrix.fromJSON>[0]
+  ) =>
+    'mathts' in json && json.mathts === 'SparseMatrix'
+      ? NativeSparseMatrix.fromJSON(json)
+      : Reflect.construct(CompatSparse, [json]);
   const named: typeof NativeSparseMatrix = new Proxy(NativeSparseMatrix, {
     construct(target, args: unknown[], newTarget) {
       if (newTarget === named) {
@@ -119,6 +141,8 @@ export function createNamedSparseMatrix(readTolerances: ReadTolerances): NamedSp
       return Reflect.construct(target, args, newTarget);
     },
     get(target, key, receiver) {
+      if (key === 'fromJSON') return fromJSON;
+      if (key === 'fromDense') return fromDense;
       if (key === Symbol.hasInstance) {
         return function (this: unknown, value: unknown): boolean {
           return (

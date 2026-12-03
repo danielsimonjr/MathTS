@@ -16,6 +16,7 @@
  *
  * @packageDocumentation
  */
+import { createNamedDenseMatrix, type NamedDenseMatrix } from './compat-dense-construction.js';
 import { compatTo } from './compat-unit-conversion.js';
 import {
   namedCompatMatrixFromColumns,
@@ -427,7 +428,9 @@ export function isFraction(value: unknown): value is MathjsFraction {
   return isMathjsFraction(value) || isCoreFraction(value);
 }
 
-export { DenseMatrix } from '@danielsimonjr/mathts-matrix';
+type CompatDenseMatrix = import('@danielsimonjr/mathts-matrix').DenseMatrix;
+const CompatDenseMatrix: NamedDenseMatrix = /* #__PURE__ */ createNamedDenseMatrix();
+export { CompatDenseMatrix as DenseMatrix };
 type CompatSparseMatrix = import('@danielsimonjr/mathts-matrix').SparseMatrix;
 
 const namedSparseTolerance = () => moduleDefaults;
