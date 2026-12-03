@@ -239,6 +239,7 @@ export {
   namedForEach as forEach,
   namedMap as map,
   namedMapSlices as mapSlices,
+  namedMatrixFromFunction as matrixFromFunction,
   namedSort as sort,
   namedSqueeze as squeeze,
 } from './named-dispatch-exports.js';

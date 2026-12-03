@@ -15,11 +15,16 @@
 import * as mathFunctions from '@danielsimonjr/mathts-functions';
 import { deepMap } from '@danielsimonjr/mathts-core/internal';
 import { withCompatComplexResults } from './complex-results.js';
+import { setFunctionMetadata } from './function-metadata.js';
 import { withMathjsErrors } from './error-mapping.js';
 import { toMathjsTypedError } from './mathjs-typed-errors.js';
 import { isMatrixLikeValue, keepSurface, withFractionRejection } from './mathjs-parity-g02.js';
 
-const columnBoundary: typeof mathFunctions.column = /* #__PURE__ */ withMathjsErrors(
+function typedBoundary<F extends (...args: never[]) => unknown>(fn: F): F {
+  return setFunctionMetadata(withMathjsErrors(fn), 'length', 2);
+}
+
+const columnBoundary: typeof mathFunctions.column = /* #__PURE__ */ typedBoundary(
   mathFunctions.column
 );
 const factorialBoundary: typeof mathFunctions.factorial = /* #__PURE__ */ (() => {
@@ -35,43 +40,41 @@ const factorialBoundary: typeof mathFunctions.factorial = /* #__PURE__ */ (() =>
       throw toMathjsTypedError(error, mathFunctions.factorial, args, () => undefined);
     }
   };
-  return withMathjsErrors(
+  return typedBoundary(
     keepSurface(mathFunctions.factorial, applyFactorial) as typeof mathFunctions.factorial
   );
 })();
-const gammaBoundary: typeof mathFunctions.gamma = /* #__PURE__ */ withMathjsErrors(
+const gammaBoundary: typeof mathFunctions.gamma = /* #__PURE__ */ typedBoundary(
   /* #__PURE__ */ withCompatComplexResults(mathFunctions.gamma)
 );
-const invBoundary: typeof mathFunctions.inv = /* #__PURE__ */ withMathjsErrors(mathFunctions.inv);
-const lsolveBoundary: typeof mathFunctions.lsolve = /* #__PURE__ */ withMathjsErrors(
+const invBoundary: typeof mathFunctions.inv = /* #__PURE__ */ typedBoundary(mathFunctions.inv);
+const lsolveBoundary: typeof mathFunctions.lsolve = /* #__PURE__ */ typedBoundary(
   mathFunctions.lsolve
 );
-const lsolveAllBoundary: typeof mathFunctions.lsolveAll = /* #__PURE__ */ withMathjsErrors(
+const lsolveAllBoundary: typeof mathFunctions.lsolveAll = /* #__PURE__ */ typedBoundary(
   mathFunctions.lsolveAll
 );
-const lupBoundary: typeof mathFunctions.lup = /* #__PURE__ */ withMathjsErrors(mathFunctions.lup);
-const lusolveBoundary: typeof mathFunctions.lusolve = /* #__PURE__ */ withMathjsErrors(
+const lupBoundary: typeof mathFunctions.lup = /* #__PURE__ */ typedBoundary(mathFunctions.lup);
+const lusolveBoundary: typeof mathFunctions.lusolve = /* #__PURE__ */ typedBoundary(
   mathFunctions.lusolve
 );
-const multinomialBoundary: typeof mathFunctions.multinomial = /* #__PURE__ */ withMathjsErrors(
+const multinomialBoundary: typeof mathFunctions.multinomial = /* #__PURE__ */ typedBoundary(
   mathFunctions.multinomial
 );
-const pinvBoundary: typeof mathFunctions.pinv = /* #__PURE__ */ withMathjsErrors(
-  mathFunctions.pinv
-);
-const rowBoundary: typeof mathFunctions.row = /* #__PURE__ */ withMathjsErrors(mathFunctions.row);
-const sluBoundary: typeof mathFunctions.slu = /* #__PURE__ */ withMathjsErrors(mathFunctions.slu);
-const sqrtmBoundary: typeof mathFunctions.sqrtm = /* #__PURE__ */ withMathjsErrors(
+const pinvBoundary: typeof mathFunctions.pinv = /* #__PURE__ */ typedBoundary(mathFunctions.pinv);
+const rowBoundary: typeof mathFunctions.row = /* #__PURE__ */ typedBoundary(mathFunctions.row);
+const sluBoundary: typeof mathFunctions.slu = /* #__PURE__ */ typedBoundary(mathFunctions.slu);
+const sqrtmBoundary: typeof mathFunctions.sqrtm = /* #__PURE__ */ typedBoundary(
   mathFunctions.sqrtm
 );
-const usolveBoundary: typeof mathFunctions.usolve = /* #__PURE__ */ withMathjsErrors(
+const usolveBoundary: typeof mathFunctions.usolve = /* #__PURE__ */ typedBoundary(
   mathFunctions.usolve
 );
-const usolveAllBoundary: typeof mathFunctions.usolveAll = /* #__PURE__ */ withMathjsErrors(
+const usolveAllBoundary: typeof mathFunctions.usolveAll = /* #__PURE__ */ typedBoundary(
   mathFunctions.usolveAll
 );
 
-const subsetBoundary: typeof mathFunctions.subset = /* #__PURE__ */ withMathjsErrors(
+const subsetBoundary: typeof mathFunctions.subset = /* #__PURE__ */ typedBoundary(
   mathFunctions.subset
 );
 

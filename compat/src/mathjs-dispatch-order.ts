@@ -1,4 +1,4 @@
-import { setFunctionShape } from './function-metadata.js';
+import { copyDispatchProperties, setFunctionShape } from './function-metadata.js';
 /**
  * The conversion dispatch of typed-function 4.2.1, the version that mathjs 15.3.0 ships
  * (#1788).
@@ -306,13 +306,7 @@ export function withMathjsDispatchOrder(
     return base(...converted);
   };
   // the surface of the typed function (`signatures`, ...) stays readable on the wrapper
-  for (const key of Reflect.ownKeys(base)) {
-    if (key === 'prototype' || key === 'length' || key === 'name') continue;
-    const descriptor = Object.getOwnPropertyDescriptor(base, key);
-    if (descriptor !== undefined) {
-      Object.defineProperty(call, key, { ...descriptor, configurable: true });
-    }
-  }
+  copyDispatchProperties(call, base);
   setFunctionShape(call, name, base.length);
   return call;
 }

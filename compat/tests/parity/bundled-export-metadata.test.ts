@@ -132,3 +132,20 @@ it('matches named collection arity and forwards collection callbacks', () => {
   mathjs.forEach([1, 2], (value: unknown, index: unknown) => expected.push([value, index]));
   expect(visited).toEqual(expected);
 });
+
+it('matches named matrix and factorial adapter arity', () => {
+  for (const name of [
+    'column',
+    'factorial',
+    'matrixFromColumns',
+    'matrixFromFunction',
+    'matrixFromRows',
+    'multinomial',
+    'row',
+    'subset',
+  ] as const) {
+    expect(Object.getOwnPropertyDescriptor(compat[name], 'length'), name).toEqual(
+      Object.getOwnPropertyDescriptor(Reflect.get(mathjs, name), 'length')
+    );
+  }
+});
