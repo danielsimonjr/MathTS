@@ -657,7 +657,7 @@ export function toMathjsTypedError(
     if (!Array.isArray(data.actual)) return error;
     // MathJS tests the identifier pattern while listing actual types.
     if (own && typeof args[index] === 'symbol') {
-      return new TypeError('Cannot convert a Symbol value to a string');
+      Reflect.apply(MATHJS_IDENTIFIER.test, MATHJS_IDENTIFIER, [args[index]]);
     }
     const onlyNullish = data.actual.every((type) => type === 'null' || type === 'undefined');
     // A list that already names the identifier type came through this boundary before.
