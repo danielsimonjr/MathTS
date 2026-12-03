@@ -50,6 +50,16 @@ exit 0
   const stubPath = join(bin, 'apt-get');
   writeFileSync(stubPath, stub);
   chmodSync(stubPath, 0o755);
+  const statusPath = join(bin, 'dpkg-query');
+  writeFileSync(
+    statusPath,
+    `#!/usr/bin/env bash
+status_file=${JSON.stringify(join(root, 'dpkg-status'))}
+[[ -f $status_file ]] || exit 1
+grep -Fxq -- "\${!#}" "$status_file" && printf 'installed\\n'
+`
+  );
+  chmodSync(statusPath, 0o755);
   return { root, etc: join(root, 'etc', 'apt'), bin, calls };
 }
 
@@ -211,4 +221,33 @@ test('install with no packages is a hard error', () => {
   const result = run(root, ['install']);
   assert.equal(result.status, 2, result.stderr);
   assert.equal(calls(root).length, 0);
+});
+
+test('already-installed packages skip both apt update and install', () => {
+  const root = makeRoot('installed');
+  writeFileSync(join(root.root, 'mode'), 'hard');
+  writeFileSync(join(root.root, 'dpkg-status'), 'libegl1\nmesa-vulkan-drivers\n');
+  const result = run(root, ['install', 'libegl1', 'mesa-vulkan-drivers']);
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stderr, /already installed/);
+  assert.deepEqual(calls(root), []);
+});
+
+test('a missing or version-pinned package still uses apt', () => {
+  const root = makeRoot('partial');
+  writeFileSync(join(root.root, 'mode'), 'ok');
+  writeFileSync(join(root.root, 'dpkg-status'), 'libegl1\nlibegl1=1.7.0\n');
+  const partial = run(root, ['install', 'libegl1', 'mesa-vulkan-drivers']);
+  assert.equal(partial.status, 0, partial.stderr);
+  const pinned = run(root, ['install', 'libegl1=1.7.0']);
+  assert.equal(pinned.status, 0, pinned.stderr);
+  assert.deepEqual(
+    calls(root).map((call) => call.replace(/^.*? (update|install) /, '$1 ')),
+    [
+      'update -y',
+      'install -y --no-install-recommends libegl1 mesa-vulkan-drivers',
+      'update -y',
+      'install -y --no-install-recommends libegl1=1.7.0',
+    ]
+  );
 });
