@@ -1882,6 +1882,12 @@ export {
   reviver,
 } from './named-instance-exports.js';
 
+export {
+  namedIdentity as identity,
+  namedOnes as ones,
+  namedZeros as zeros,
+} from './named-dispatch-exports.js';
+
 export { compatReplacer as replacer } from './serialization.js';
 export { compatMathjsSolveODE as solveODE };
 
