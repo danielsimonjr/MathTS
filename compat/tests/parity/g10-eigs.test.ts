@@ -1,6 +1,7 @@
-import { describe, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { withFixedRandom } from './sweep-1788.js';
 import { expectSame } from './differential.js';
+import { pair } from './oracle.js';
 
 /**
  * G10 — `eigs` precision and vector scale (#1561).
@@ -120,5 +121,46 @@ describe('G10 eigs precision and vector scale (#1561)', () => {
         { precision: 1e-6, eigenvectors: false }
       )
     );
+  });
+});
+
+describe('BigNumber eigs public values (#1855)', () => {
+  it('matches the full-precision spectrum and diagonalization for the pinned oracle fixture', () => {
+    const input = [
+      [-4.78, -1, -2.59, -3.26, 4.24, 4.14],
+      [-1, -2.45, -0.92, -2.33, -4.68, 4.27],
+      [-2.59, -0.92, -2.45, 4.17, -3.33, 3.05],
+      [-3.26, -2.33, 4.17, 2.51, 1.67, 2.24],
+      [4.24, -4.68, -3.33, 1.67, 2.8, 2.73],
+      [4.14, 4.27, 3.05, 2.24, 2.73, -4.47],
+    ];
+    const run = (library: ReturnType<typeof pair>['compat']) => {
+      const bignumber = library.bignumber as (value: number[][]) => unknown;
+      const eigs = library.eigs as (
+        matrix: unknown,
+        options?: { eigenvectors: boolean }
+      ) => { values: unknown[]; eigenvectors?: { vector: unknown[] }[] };
+      const matrixFromColumns = library.matrixFromColumns as (
+        ...columns: unknown[][]
+      ) => unknown[][];
+      const transpose = library.transpose as (matrix: unknown[][]) => unknown[][];
+      const multiply = library.multiply as (...matrices: unknown[]) => unknown[][];
+      const matrix = bignumber(input);
+      const eigen = eigs(matrix);
+      const valuesOnly = eigs(matrix, { eigenvectors: false });
+      expect(valuesOnly).not.toHaveProperty('eigenvectors');
+      const vectors = eigen.eigenvectors?.map(({ vector }) => vector) ?? [];
+      expect(vectors).toHaveLength(input.length);
+      const basis = matrixFromColumns(...vectors);
+      const values = eigen.values.map(String);
+      expect(valuesOnly.values.map(String)).toEqual(values);
+      return {
+        values,
+        vectors: vectors.map((vector) => vector.map(String)),
+        diagonalized: multiply(transpose(basis), matrix, basis).map((row) => row.map(String)),
+      };
+    };
+    const { compat, mathjs } = pair({ precision: 64 });
+    expect(run(compat)).toEqual(run(mathjs));
   });
 });
