@@ -12,6 +12,7 @@
  */
 import type * as mathFunctions from '@danielsimonjr/mathts-functions';
 import { arityDescriptor } from './constructors-without-new.js';
+import { withNamedTypedErrors } from './error-mapping.js';
 import { createSelectedCompatInstance } from './selected-compat-instance.js';
 import {
   setCartesianDependencies,
@@ -95,7 +96,7 @@ export function deferSetFunction<T extends (...args: never[]) => unknown>(build:
 }
 
 function lazySetOperation<K extends keyof MathjsFactorySetOps>(name: K): MathjsFactorySetOps[K] {
-  const proxy = deferSetFunction(() => getFactorySetOps()[name]);
+  const proxy = deferSetFunction(() => withNamedTypedErrors(getFactorySetOps()[name]));
   lazySetOperations.add(proxy);
   return proxy;
 }
