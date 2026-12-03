@@ -1,3 +1,4 @@
+import { toMathjsTypedError } from './mathjs-typed-errors.js';
 import { FRACTION_TO_BIGNUMBER_ERROR } from './fraction-conversion-diagnostic.js';
 /**
  * G02 — mathjs-parity adapters over the mathjs-shaped factories (#1550, #1583,
@@ -416,33 +417,28 @@ export function withIdentityValidation(fn: UnaryLike): (...args: unknown[]) => u
 // #1587 — erf under the BigNumber config
 // =============================================================================
 
-/**
- * mathjs `evaluate('erf(0.2)')` under the `number: 'BigNumber'` config throws:
- * the expression scope's erf has no BigNumber signature. The direct instance
- * call keeps its native extension, so the guard binds only in the expression
- * scope, with the mathjs message (the oracle's typed function is literally
- * named `name`).
- */
-const ERF_BIGNUMBER_ERROR =
-  'Unexpected type of argument in function name ' +
-  '(expected: number or Array or Matrix or bigint or string or boolean, ' +
-  'actual: BigNumber, index: 0)';
-
-const ERF_FRACTION_ERROR =
-  'Unexpected type of argument in function name ' +
-  '(expected: number or Array or Matrix or bigint or string or boolean, ' +
-  'actual: Fraction, index: 0)';
-
 /** mathjs scope and instance `erf` reject BigNumber and Fraction (#1587). */
 export function createCompatErfExpression(native: UnaryLike): (...args: unknown[]) => unknown {
   return keepSurface(native, (...args: unknown[]): unknown => {
-    if (args.length >= 1 && isFractionLike(args[0])) {
-      throw new TypeError(ERF_FRACTION_ERROR);
+    try {
+      const value = args[0];
+      const rejectedType = isFractionLike(value)
+        ? 'Fraction'
+        : isBigNumberLike(value) || isOwnBigNumber(value)
+          ? 'BigNumber'
+          : undefined;
+      if (rejectedType) {
+        // MathJS exposes erf with the dispatcher name 'name'.
+        throw new TypeError(
+          'Unexpected type of argument in function name ' +
+            '(expected: number or Array or Matrix or bigint or string or boolean, ' +
+            `actual: ${rejectedType}, index: 0)`
+        );
+      }
+      return apply(native, args);
+    } catch (error) {
+      throw toMathjsTypedError(error, native, args, () => undefined, { name: 'erf' });
     }
-    if (args.length >= 1 && (isBigNumberLike(args[0]) || isOwnBigNumber(args[0]))) {
-      throw new TypeError(ERF_BIGNUMBER_ERROR);
-    }
-    return apply(native, args);
   });
 }
 
