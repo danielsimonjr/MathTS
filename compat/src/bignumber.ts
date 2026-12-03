@@ -539,6 +539,23 @@ class CompatBigNumber extends NativeBigNumber {
   declare toHex: CompatBigNumber['toHexadecimal'];
 
   override toHexadecimal(significantDigits?: number, roundingMode?: number): string {
+    return this.formatCompatRadix(16, '0x', significantDigits, roundingMode);
+  }
+
+  override toBinary(significantDigits?: number, roundingMode?: number): string {
+    return this.formatCompatRadix(2, '0b', significantDigits, roundingMode);
+  }
+
+  override toOctal(significantDigits?: number, roundingMode?: number): string {
+    return this.formatCompatRadix(8, '0o', significantDigits, roundingMode);
+  }
+
+  private formatCompatRadix(
+    radix: 2 | 8 | 16,
+    prefix: string,
+    significantDigits?: number,
+    roundingMode?: number
+  ): string {
     if (
       significantDigits !== undefined &&
       (!Number.isInteger(significantDigits) || significantDigits < 1 || significantDigits > 1e9)
@@ -565,14 +582,18 @@ class CompatBigNumber extends NativeBigNumber {
     }
 
     if (this.isZero() || !this.isFinite()) {
-      const text = super.toHexadecimal(significantDigits);
+      const text = super.toRadixString(radix, prefix, significantDigits);
       return negativeZeros.has(this) ? '-' + text : text;
     }
 
     if (significantDigits !== undefined) {
-      return super.formatHexadecimal(significantDigits, modes[roundingMode ?? 4]);
+      return super.toRadixString(radix, prefix, significantDigits, modes[roundingMode ?? 4]);
     }
-    return super.toFixedHexadecimal((this.constructor as typeof CompatBigNumber).precision);
+    return super.toFixedRadix(
+      radix,
+      prefix,
+      (this.constructor as typeof CompatBigNumber).precision
+    );
   }
 
   static random(places = this.precision): CompatBigNumber {

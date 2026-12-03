@@ -25,22 +25,25 @@ export function isBigNumber(value: unknown): value is BigNumber {
   );
 }
 
-/** Convert the native binary-exponent hex text to rounded fixed-point hex. */
-function fixedHexFromScientific(text: string, precision: number): string {
+/** Convert native binary-exponent text to a rounded fixed-point radix string. */
+function fixedRadixFromScientific(text: string, radix: number, precision: number): string {
   const [mantissa, exponent] = text.split('p');
   const negative = mantissa.startsWith('-');
-  const digits = mantissa.slice(negative ? 3 : 2).replace('.', '');
+  const unsigned = mantissa.slice(negative ? 1 : 0);
+  const digits = unsigned.slice(2).replace('.', '');
+  const radixBits = Math.log2(radix);
   const binaryExponent = Number(exponent);
-  let scale = Math.floor(binaryExponent / 4) - (digits.length - 1);
+  const radixExponent = Math.floor(binaryExponent / radixBits);
+  let scale = radixExponent - (digits.length - 1);
   let coefficient =
-    BigInt('0x' + digits) << BigInt(binaryExponent - 4 * Math.floor(binaryExponent / 4));
-  const excess = coefficient.toString(16).length - precision;
+    BigInt(unsigned.replace('.', '')) << BigInt(binaryExponent - radixBits * radixExponent);
+  const excess = coefficient.toString(radix).length - precision;
   if (excess > 0) {
-    const divisor = 16n ** BigInt(excess);
+    const divisor = BigInt(radix) ** BigInt(excess);
     coefficient = (coefficient + divisor / 2n) / divisor;
     scale += excess;
   }
-  const rounded = coefficient.toString(16);
+  const rounded = coefficient.toString(radix);
   const point = rounded.length + scale;
   let fixed: string;
   if (point <= 0) {
@@ -51,7 +54,7 @@ function fixedHexFromScientific(text: string, precision: number): string {
     fixed = rounded.slice(0, point) + '.' + rounded.slice(point);
   }
   if (fixed.includes('.')) fixed = fixed.replace(/\.?0+$/, '');
-  return (negative ? '-0x' : '0x') + fixed;
+  return mantissa.slice(0, negative ? 3 : 2) + fixed;
 }
 
 /**
@@ -1001,25 +1004,22 @@ export class BigNumber implements MathTSValue {
    * Mirrors Decimal.js `toHexadecimal()`.
    */
   toHexadecimal(significantDigits?: number): string {
-    return this.formatHexadecimal(significantDigits, globalConfig.rounding);
+    return this.toRadixString(16, '0x', significantDigits);
   }
 
   /** Format fixed-point hexadecimal, rounding half up to the requested number of hex digits. */
   toFixedHexadecimal(precision: number): string {
+    return this.toFixedRadix(16, '0x', precision);
+  }
+
+  protected toFixedRadix(radix: 2 | 8 | 16, prefix: string, precision: number): string {
     if (!Number.isInteger(precision) || precision < 1 || precision > 1e9) {
       throw new RangeError('Invalid radix precision');
     }
-    if (this._sign === 0 || !this.isFinite()) return this.formatHexadecimal(undefined);
+    if (this._sign === 0 || !this.isFinite()) return this.toRadixString(radix, prefix);
     // One extra radix digit preserves the half-up boundary after alignment to the radix point.
-    const scientific = this.formatHexadecimal(Math.min(precision + 1, 1e9), 'down');
-    return fixedHexFromScientific(scientific, precision);
-  }
-
-  protected formatHexadecimal(
-    significantDigits: number | undefined,
-    rounding = globalConfig.rounding
-  ): string {
-    return this.toRadixString(16, '0x', significantDigits, rounding);
+    const scientific = this.toRadixString(radix, prefix, Math.min(precision + 1, 1e9), 'down');
+    return fixedRadixFromScientific(scientific, radix, precision);
   }
 
   /** Magnitude of this finite decimal as a reduced ratio. */
@@ -1085,7 +1085,7 @@ export class BigNumber implements MathTSValue {
    * radix digits from the first nonzero digit. The rounding is one exact bigint step, so a
    * carry crosses the point (0.999... -> 1).
    */
-  private toRadixString(
+  protected toRadixString(
     radix: number,
     prefix: string,
     significantDigits?: number,
