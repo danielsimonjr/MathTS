@@ -267,7 +267,7 @@ export function normalizeInstanceFormatOptions(
   configPrecision?: number
 ): unknown {
   if (options !== undefined) {
-    if (typeof options === 'function') {
+    if (typeof options === 'function' || typeof options === 'number') {
       return options;
     }
     const normalized = normalizeCompatFormatOptions(options);
@@ -309,7 +309,8 @@ export function createCompatFormat(nativeFormat: NativeFormat): NativeFormat {
       return (nativeFormat as (...a: unknown[]) => string)(...args);
     }
     const [value, options] = args;
-    if (typeof options === 'function') {
+    if (typeof options === 'function' || typeof options === 'number') {
+      // Public value formatters receive the original positional precision.
       return formatCompatValue(value, options, nativeFormat);
     }
     const normalized = normalizeCompatFormatOptions(options);
