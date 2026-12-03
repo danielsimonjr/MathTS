@@ -1,3 +1,4 @@
+import { NEW_OPERATOR_MESSAGE } from './constructors-without-new.js';
 import { setFunctionMetadata } from './function-metadata.js';
 import { isValidInstancePrecision } from './compat-bignumber-instance.js';
 import { createCompatRandomSources } from './compat-random-sources.js';
@@ -1125,7 +1126,7 @@ export function wireMathjsInstanceApi(
   const parserOptions = new WeakMap<object, CompatEvaluateOptions>();
   const Parser = function Parser(this: ParserThis, options?: CompatEvaluateOptions): void {
     if (!(this instanceof Parser)) {
-      throw new SyntaxError('Constructor must be called with the new operator');
+      throw new SyntaxError(NEW_OPERATOR_MESSAGE);
     }
     Object.defineProperty(this, 'scope', { value: new Map<string, unknown>(), writable: false });
     if (options !== undefined && options !== null && typeof options === 'object') {

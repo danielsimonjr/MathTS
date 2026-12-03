@@ -1,3 +1,4 @@
+import { FRACTION_TO_BIGNUMBER_ERROR } from '../fraction-conversion-diagnostic.js';
 /**
  * The typed-function registry of the mathjs linear-algebra scope: mathjs 15.3.0
  * `core/function/typed.js`, ported statement for statement, on typed-function 4.2.1.
@@ -199,10 +200,7 @@ export const createTyped: LinalgFactory = /* #__PURE__ */ factory(
         from: 'Fraction',
         to: 'BigNumber',
         convert: function (_x: unknown) {
-          throw new TypeError(
-            'Cannot implicitly convert a Fraction to BigNumber or vice versa. ' +
-              'Use function bignumber(x) to convert to BigNumber or fraction(x) to convert to Fraction.'
-          );
+          throw new TypeError(FRACTION_TO_BIGNUMBER_ERROR);
         },
       },
       {

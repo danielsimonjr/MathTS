@@ -1,3 +1,4 @@
+import { NEW_OPERATOR_MESSAGE } from './constructors-without-new.js';
 /**
  * `createChain` — the GC12 fluent `chain` API factory (mathjs 15.3.0 Chain
  * parity, #1575 G20), split beside the method helpers in
@@ -138,7 +139,7 @@ export function createChain(
 
   function chainNew(this: ChainClass, value?: unknown): Chain {
     if (new.target === undefined) {
-      throw new SyntaxError('Constructor must be called with the new operator');
+      throw new SyntaxError(NEW_OPERATOR_MESSAGE);
     }
     return chain(value);
   }

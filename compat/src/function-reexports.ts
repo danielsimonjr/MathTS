@@ -13,19 +13,7 @@
  */
 import * as native from '@danielsimonjr/mathts-functions';
 import { withMathjsArity } from './constructors-without-new.js';
-import { toMathjsTypedError } from './mathjs-typed-errors.js';
-
-function withNamedTypedErrors<T extends (...args: never[]) => unknown>(fn: T): T {
-  return new Proxy(fn, {
-    apply(target, receiver, args) {
-      try {
-        return Reflect.apply(target, receiver, args);
-      } catch (error) {
-        throw toMathjsTypedError(error, target, args, () => undefined);
-      }
-    },
-  });
-}
+import { withNamedTypedErrors } from './error-mapping.js';
 
 export {
   factory_acot as acot,
@@ -45,7 +33,6 @@ export {
   corr,
   factory_cot as cot,
   coth,
-  count,
   cross,
   factory_csc as csc,
   csch,
@@ -142,8 +129,12 @@ const namedComposition: typeof native.composition = /* #__PURE__ */ withMathjsAr
   /* #__PURE__ */ withNamedTypedErrors(native.composition)
 );
 
+const namedCount: typeof native.count = /* #__PURE__ */ withNamedTypedErrors(native.count);
+
 /** MathJS arity over the native `freqz` function. */
-const namedFreqz: typeof native.freqz = /* #__PURE__ */ withMathjsArity(native.freqz);
+const namedFreqz: typeof native.freqz = /* #__PURE__ */ withMathjsArity(
+  /* #__PURE__ */ withNamedTypedErrors(native.freqz)
+);
 
 /** MathJS arity over the native `getMatrixDataType` function. */
 const namedGetMatrixDataType: typeof native.getMatrixDataType = /* #__PURE__ */ withMathjsArity(
@@ -162,7 +153,9 @@ const namedIsBounded: typeof native.isBounded = /* #__PURE__ */ withMathjsArity(
 const namedIsFinite: typeof native.isFinite = /* #__PURE__ */ withMathjsArity(native.isFinite);
 
 /** MathJS arity over the native `isNaN` function. */
-const namedIsNaN: typeof native.isNaN = /* #__PURE__ */ withMathjsArity(native.isNaN);
+const namedIsNaN: typeof native.isNaN = /* #__PURE__ */ withMathjsArity(
+  /* #__PURE__ */ withNamedTypedErrors(native.isNaN)
+);
 
 /** MathJS arity over the native `isNumeric` function. */
 const namedIsNumeric: typeof native.isNumeric = /* #__PURE__ */ withMathjsArity(native.isNumeric);
@@ -194,6 +187,7 @@ export {
   namedBernoulli as bernoulli,
   namedClone as clone,
   namedComposition as composition,
+  namedCount as count,
   namedFreqz as freqz,
   namedGetMatrixDataType as getMatrixDataType,
   namedHasNumericValue as hasNumericValue,

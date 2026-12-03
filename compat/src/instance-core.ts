@@ -79,7 +79,12 @@ import {
   type CompatExpressionLayers,
   type WiredCompatInstance,
 } from './instance-api.js';
-import { applyMathjsErrorBoundaries, toMathjsError, withMathjsErrors } from './error-mapping.js';
+import {
+  applyMathjsErrorBoundaries,
+  toMathjsError,
+  withMathjsErrors,
+  withNamedTypedErrors,
+} from './error-mapping.js';
 import { factorial as compatFactorial } from './error-boundary-exports.js';
 import { bindInstanceSerialization } from './serialization.js';
 import { parseMathjsNumberLiteral } from './mathjs-number-literal.js';
@@ -376,7 +381,7 @@ bindSparseCellZeroTest((value) => sharedKernelFunction('isZero')(value));
 const withBigNumberPrecision = (precision: number, build: () => unknown): unknown =>
   mathFunctions.runWithConfig({ precision }, build);
 export const compatArgDefault = createCompatArg(
-  mathFunctions.arg as (...args: unknown[]) => unknown,
+  withNamedTypedErrors(mathFunctions.arg as (...args: unknown[]) => unknown),
   CompatBigNumberCtor,
   () => 64,
   withBigNumberPrecision,

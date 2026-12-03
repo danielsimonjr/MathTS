@@ -31,3 +31,47 @@ it.each(['bernoulli', 'composition'] as const)('matches %s typed errors', (name)
     expect(errorShape(compat.default[name], args)).toEqual(expected);
   }
 });
+
+it.each([
+  'arg',
+  'conj',
+  're',
+  'im',
+  'freqz',
+  'isPrime',
+  'isNaN',
+  'isInteger',
+  'isNegative',
+  'isPositive',
+  'isZero',
+] as const)('matches %s public diagnostics', (name) => {
+  const cases = [[], [undefined], [null], [{}], [Symbol('invalid')], ['bad'], [null, null]];
+  for (const args of cases) {
+    const expected = errorShape(mathjs[name], args);
+    expect(errorShape(compat[name], args)).toEqual(expected);
+    expect(errorShape(compat.default[name], args)).toEqual(expected);
+  }
+});
+
+it('matches count type diagnostics and boolean conversion', () => {
+  for (const args of [[], [3], [null], [undefined], [{}], [Symbol('invalid')]]) {
+    const expected = errorShape(mathjs.count, args);
+    expect(errorShape(compat.count, args)).toEqual(expected);
+    expect(errorShape(compat.default.count, args)).toEqual(expected);
+  }
+  for (const value of [true, false]) {
+    const expected = Reflect.apply(mathjs.count, undefined, [value]);
+    expect(Reflect.apply(compat.count, undefined, [value])).toBe(expected);
+    expect(Reflect.apply(compat.default.count, undefined, [value])).toBe(expected);
+  }
+});
+
+it.each(['bin', 'oct', 'hex'] as const)('matches %s radix diagnostics', (name) => {
+  const oracle = mathjs as unknown as Pick<typeof compat, 'bin' | 'oct' | 'hex'>;
+  const cases = [[], [null], [undefined], [{}], [Symbol('invalid')], ['bad'], [1, {}]];
+  for (const args of cases) {
+    const expected = errorShape(oracle[name], args);
+    expect(errorShape(compat[name], args)).toEqual(expected);
+    expect(errorShape(compat.default[name], args)).toEqual(expected);
+  }
+});

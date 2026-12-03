@@ -1,3 +1,4 @@
+import { FRACTION_TO_BIGNUMBER_ERROR } from './fraction-conversion-diagnostic.js';
 /**
  * mathjs 15.3.0 reads fraction.js fields (`s`, `n`, `d`) in predicate kernels;
  * MathTS factories call core Fraction APIs (`isPositive()`, …). Shim the compat
@@ -34,9 +35,6 @@ function mathjsFractionIsInteger(x: MathjsFraction): boolean {
 function mathjsFractionIsZero(x: MathjsFraction): boolean {
   return bigintField(x.n) === 0n;
 }
-
-const FRACTION_TO_BIGNUMBER_ERROR =
-  'Cannot implicitly convert a Fraction to BigNumber or vice versa. Use function bignumber(x) to convert to BigNumber or fraction(x) to convert to Fraction.';
 
 function mathjsFractionIsPrime(_x: MathjsFraction): never {
   throw new TypeError(FRACTION_TO_BIGNUMBER_ERROR);

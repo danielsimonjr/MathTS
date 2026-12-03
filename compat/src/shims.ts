@@ -1,3 +1,4 @@
+import { withNamedTypedErrors } from './error-mapping.js';
 import { withMathjsArity } from './constructors-without-new.js';
 import { setFunctionMetadata, setFunctionShape, withTypedSurface } from './function-metadata.js';
 import { namedCompatSin as _sin, namedCompatCos as _cos } from './named-complex-trig.js';
@@ -303,24 +304,31 @@ export function coreFractionToMathjs(v: Fraction): MathjsFraction {
   return new mathjsFractionClass(v.numerator, v.denominator) as MathjsFraction;
 }
 
-/** mathjs 15.3.0 fraction.js predicate parity (s/n/d fields, #1779 / G03). */
-export const isPositive = wrapUnaryForMathjsFraction(
+function namedFractionPredicate(
+  fn: TypedFunction,
+  predicate: Parameters<typeof wrapUnaryForMathjsFraction>[1]
+): TypedFunction {
+  return withNamedTypedErrors(wrapUnaryForMathjsFraction(fn, predicate));
+}
+
+/** MathJS fraction.js predicate parity (#1779). */
+export const isPositive = /* #__PURE__ */ namedFractionPredicate(
   _isPositive as unknown as TypedFunction,
   compatFractionIsPositive
 );
-export const isNegative = wrapUnaryForMathjsFraction(
+export const isNegative = /* #__PURE__ */ namedFractionPredicate(
   _isNegative as unknown as TypedFunction,
   compatFractionIsNegative
 );
-export const isInteger = wrapUnaryForMathjsFraction(
+export const isInteger = /* #__PURE__ */ namedFractionPredicate(
   _isInteger as unknown as TypedFunction,
   compatFractionIsInteger
 );
-export const isPrime = wrapUnaryForMathjsFraction(
+export const isPrime = /* #__PURE__ */ namedFractionPredicate(
   _isPrime as unknown as TypedFunction,
   compatFractionIsPrime
 );
-export const isZero = wrapUnaryForMathjsFraction(
+export const isZero = /* #__PURE__ */ namedFractionPredicate(
   _isZero as unknown as TypedFunction,
   compatFractionIsZero
 );
@@ -402,7 +410,9 @@ type ComplexProjection = {
 };
 
 /** Complex conjugate applied elementwise to collections. */
-export const conj = /* #__PURE__ */ withMathjsArity(factory_compatBridge.conj) as {
+export const conj = /* #__PURE__ */ withMathjsArity(
+  /* #__PURE__ */ withNamedTypedErrors(factory_compatBridge.conj)
+) as {
   (value: Complex): Complex;
   (value: number): number;
   (value: readonly unknown[]): unknown[];
@@ -410,10 +420,14 @@ export const conj = /* #__PURE__ */ withMathjsArity(factory_compatBridge.conj) a
 };
 
 /** Real part applied elementwise to collections. */
-export const re = /* #__PURE__ */ withMathjsArity(factory_compatBridge.re) as ComplexProjection;
+export const re = /* #__PURE__ */ withMathjsArity(
+  /* #__PURE__ */ withNamedTypedErrors(factory_compatBridge.re)
+) as ComplexProjection;
 
 /** Imaginary part applied elementwise to collections. */
-export const im = /* #__PURE__ */ withMathjsArity(factory_compatBridge.im) as ComplexProjection;
+export const im = /* #__PURE__ */ withMathjsArity(
+  /* #__PURE__ */ withNamedTypedErrors(factory_compatBridge.im)
+) as ComplexProjection;
 
 /** Complex phase applied elementwise to collections. */
 export const arg = factory_compatBridge.arg as ComplexProjection;

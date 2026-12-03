@@ -8,7 +8,7 @@ import {
   createCompatPrint,
   createCompatString,
 } from './fraction-format-parity.js';
-import { withMathjsErrors } from './error-mapping.js';
+import { withMathjsErrors, withNamedTypedErrors } from './error-mapping.js';
 import {
   createMathjsRange,
   createMathjsRangeEvaluate,
@@ -29,15 +29,15 @@ import {
 
 const namedString = mathFunctions.factory_compatBridge.string as typeof mathFunctions.string;
 const namedCompatString = /* #__PURE__ */ createCompatString(namedString);
-const namedBin = /* #__PURE__ */ createCompatBaseFormat(
-  mathFunctions.bin as (...args: unknown[]) => string
-) as typeof mathFunctions.bin;
-const namedOct = /* #__PURE__ */ createCompatBaseFormat(
-  mathFunctions.oct as (...args: unknown[]) => string
-) as typeof mathFunctions.oct;
-const namedHex = /* #__PURE__ */ createCompatBaseFormat(
-  mathFunctions.hex as (...args: unknown[]) => string
-) as typeof mathFunctions.hex;
+function namedBaseFormat(fn: typeof mathFunctions.bin): typeof mathFunctions.bin {
+  return createCompatBaseFormat(
+    withNamedTypedErrors(fn) as (...args: unknown[]) => string
+  ) as typeof mathFunctions.bin;
+}
+
+const namedBin: typeof mathFunctions.bin = /* #__PURE__ */ namedBaseFormat(mathFunctions.bin);
+const namedOct: typeof mathFunctions.oct = /* #__PURE__ */ namedBaseFormat(mathFunctions.oct);
+const namedHex: typeof mathFunctions.hex = /* #__PURE__ */ namedBaseFormat(mathFunctions.hex);
 const namedFormat = /* #__PURE__ */ createCompatFormat(mathFunctions.format);
 const namedPrint = /* #__PURE__ */ createCompatPrint(
   mathFunctions.print as (template: string, values: unknown, options?: unknown) => string,

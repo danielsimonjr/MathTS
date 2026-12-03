@@ -18,6 +18,7 @@
  * `mathjs-parity-g02.ts` are a different thing: they depend on the arguments of
  * one function and rewrite a message.
  */
+import { toMathjsTypedError } from './mathjs-typed-errors.js';
 import { withTypedSurface } from './function-metadata.js';
 import {
   AmbiguousUnitError,
@@ -400,4 +401,17 @@ export function wrapFactoryCreator(
       return wrapFactoryMathjsErrors(create(...arguments));
     },
   }.factory;
+}
+
+/** Project the dispatch diagnostics of a native function at the named export. */
+export function withNamedTypedErrors<T extends (...args: never[]) => unknown>(fn: T): T {
+  return new Proxy(fn, {
+    apply(target, receiver, args) {
+      try {
+        return Reflect.apply(target, receiver, args);
+      } catch (error) {
+        throw toMathjsTypedError(error, target, args, () => undefined);
+      }
+    },
+  });
 }

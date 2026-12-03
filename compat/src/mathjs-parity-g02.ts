@@ -1,3 +1,4 @@
+import { FRACTION_TO_BIGNUMBER_ERROR } from './fraction-conversion-diagnostic.js';
 /**
  * G02 — mathjs-parity adapters over the mathjs-shaped factories (#1550, #1583,
  * #1587, #1588).
@@ -62,10 +63,7 @@ export function keepSurface<T extends (...args: unknown[]) => unknown>(from: Una
 // mathjs error messages
 // =============================================================================
 
-/** mathjs's deliberate Fraction→BigNumber conversion guard (typed-function conversion). */
-export const FRACTION_TO_BIGNUMBER_ERROR =
-  'Cannot implicitly convert a Fraction to BigNumber or vice versa. ' +
-  'Use function bignumber(x) to convert to BigNumber or fraction(x) to convert to Fraction.';
+export { FRACTION_TO_BIGNUMBER_ERROR };
 
 /** mathjs typed-function "too few arguments" error (`mad()` uses index 0). */
 export function tooFewArgumentsError(name: string, index = 1): TypeError {
