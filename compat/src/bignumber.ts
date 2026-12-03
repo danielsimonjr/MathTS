@@ -257,6 +257,29 @@ class CompatBigNumber extends NativeBigNumber {
     }
   }
 
+  static clamp(
+    value: ConstructorParameters<typeof NativeBigNumber>[0],
+    min: ConstructorParameters<typeof NativeBigNumber>[0],
+    max: ConstructorParameters<typeof NativeBigNumber>[0]
+  ): CompatBigNumber {
+    return new this(value).clamp(new this(min), new this(max));
+  }
+
+  static mod(
+    value: ConstructorParameters<typeof NativeBigNumber>[0],
+    divisor: ConstructorParameters<typeof NativeBigNumber>[0]
+  ): CompatBigNumber {
+    return new this(value).modulo(new this(divisor));
+  }
+
+  static hypot(...values: ConstructorParameters<typeof NativeBigNumber>[0][]): CompatBigNumber {
+    const operands = values.map((value) => new this(value));
+    return runWithConfig(
+      { precision: this.precision },
+      () => new this(NativeBigNumber.hypotN(operands))
+    );
+  }
+
   declare clampedTo: CompatBigNumber['clamp'];
 
   override clamp(
