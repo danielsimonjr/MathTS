@@ -25,35 +25,28 @@ export function isBigNumber(value: unknown): value is BigNumber {
   );
 }
 
-/** Convert native binary-exponent text to a rounded fixed-point radix string. */
-function fixedRadixFromScientific(text: string, radix: number, precision: number): string {
-  const [mantissa, exponent] = text.split('p');
-  const prefixLength = mantissa.startsWith('-') ? 3 : 2;
-  const prefix = mantissa.slice(0, prefixLength);
-  const digits = mantissa.slice(prefixLength).replace('.', '');
-  const bits = Math.log2(radix);
-  const order = Number(exponent);
-  const radixOrder = Math.floor(order / bits);
-  let scale = radixOrder + 1 - digits.length;
-  let coefficient = BigInt(prefix.slice(-2) + digits) << BigInt(order - bits * radixOrder);
-  const excess = coefficient.toString(radix).length - precision;
-  if (excess > 0) {
-    const divisor = BigInt(radix) ** BigInt(excess);
-    coefficient = (coefficient + divisor / 2n) / divisor;
-    scale += excess;
-  }
-  const rounded = coefficient.toString(radix);
-  const point = rounded.length + scale;
-  let fixed: string;
-  if (point <= 0) {
-    fixed = '0.' + '0'.repeat(-point) + rounded;
-  } else if (point >= rounded.length) {
-    fixed = rounded + '0'.repeat(point - rounded.length);
-  } else {
-    fixed = rounded.slice(0, point) + '.' + rounded.slice(point);
-  }
-  if (fixed.includes('.')) fixed = fixed.replace(/\.?0+$/, '');
-  return prefix + fixed;
+/** Place the radix point in coefficient digits without changing the digits' radix. */
+function fixedPointDigits(
+  digits: string,
+  point: number,
+  places = -1,
+  trimFraction = false
+): string {
+  const integer = point <= 0 ? '0' : digits.slice(0, point).padEnd(point, '0');
+  let fraction = point < 0 ? '0'.repeat(-point) + digits : digits.slice(point);
+  if (places >= 0) fraction = fraction.padEnd(places, '0').slice(0, places);
+  else if (trimFraction) fraction = fraction.replace(/0+$/, '');
+  return fraction ? integer + '.' + fraction : integer;
+}
+
+/** The binary order of a positive ratio with the numerator's bit length already known. */
+function binaryOrder(numerator: bigint, denominator: bigint, numeratorBits: number): number {
+  const order = numeratorBits - denominator.toString(2).length;
+  const below =
+    order >= 0
+      ? numerator < denominator << BigInt(order)
+      : numerator << BigInt(-order) < denominator;
+  return below ? order - 1 : order;
 }
 
 /**
@@ -913,20 +906,7 @@ export class BigNumber implements MathTSValue {
     const sign = this._sign === -1 ? '-' : '';
     const digits = coefficientDigits ?? this._coefficient.toString();
 
-    const point = digits.length + this._exponent;
-    let integer: string;
-    let fraction = '';
-    if (point <= 0) {
-      integer = '0';
-      fraction = '0'.repeat(-point) + digits;
-    } else if (point >= digits.length) {
-      integer = digits + '0'.repeat(this._exponent);
-    } else {
-      integer = digits.slice(0, point);
-      fraction = digits.slice(point);
-    }
-    if (!allDigits) fraction = dp > 0 ? fraction.padEnd(dp, '0').slice(0, dp) : '';
-    return sign + integer + (fraction ? '.' + fraction : '');
+    return sign + fixedPointDigits(digits, digits.length + this._exponent, dp);
   }
 
   /**
@@ -1038,7 +1018,7 @@ export class BigNumber implements MathTSValue {
 
   /** Format fixed-point hexadecimal, rounding half up to the requested number of hex digits. */
   toFixedHexadecimal(precision: number): string {
-    return this.toFixedRadix(16, '0x', precision);
+    return this.toFixedRadix(16, '0x', precision, 'halfUp');
   }
 
   /** Format a radix with a decimal rounding code. */
@@ -1051,14 +1031,33 @@ export class BigNumber implements MathTSValue {
     return this.toRadixString(radix, prefix, precision, decimalRoundingFromCode(code));
   }
 
-  protected toFixedRadix(radix: 2 | 8 | 16, prefix: string, precision: number): string {
+  protected toFixedRadix(
+    radix: 2 | 8 | 16,
+    prefix: string,
+    precision: number,
+    rounding = globalConfig.rounding
+  ): string {
     if (!Number.isInteger(precision) || precision < 1 || precision > 1e9) {
       throw new RangeError('Invalid radix precision');
     }
     if (this._sign === 0 || !this.isFinite()) return this.toRadixString(radix, prefix);
-    // One extra radix digit preserves the half-up boundary after alignment to the radix point.
-    const scientific = this.toRadixString(radix, prefix, Math.min(precision + 1, 1e9), 'down');
-    return fixedRadixFromScientific(scientific, radix, precision);
+    const [num, den] = this.absoluteRatio();
+    const radixBits = Math.log2(radix);
+    const order = Math.floor(binaryOrder(num, den, num.toString(2).length) / radixBits);
+    let places = precision - 1 - order;
+    if ((den & (den - 1n)) === 0n) {
+      // Exact binary ratios terminate. Avoid padding a short value to a huge precision.
+      places = Math.min(places, Math.ceil((den.toString(2).length - 1) / radixBits));
+    }
+    const scale = 1n << BigInt(Math.abs(places) * radixBits);
+    const numerator = places >= 0 ? num * scale : num;
+    const denominator = places >= 0 ? den : den * scale;
+    const digits = this.#roundedQuotient(numerator, denominator, rounding).toString(radix);
+    return (
+      (this._sign < 0 ? '-' : '') +
+      prefix +
+      fixedPointDigits(digits, digits.length - places, undefined, true)
+    );
   }
 
   /** Magnitude of this finite decimal as a reduced ratio. */
@@ -1145,9 +1144,7 @@ export class BigNumber implements MathTSValue {
     if (significantDigits !== undefined) {
       // Normalize to [1, 2) and retain the requested radix digits after the leading 1.
       const numeratorBits = num.toString(2).length;
-      let exponent = numeratorBits - den.toString(2).length;
-      if (exponent >= 0 ? num < den << BigInt(exponent) : num << BigInt(-exponent) < den)
-        exponent--;
+      let exponent = binaryOrder(num, den, numeratorBits);
       const radixBits = Math.log2(radix);
       const places =
         (den & (den - 1n)) === 0n
@@ -1194,13 +1191,12 @@ export class BigNumber implements MathTSValue {
 
     const scale = r ** BigInt(digits);
     const scaled = (2n * num * scale + den) / (2n * den); // round half-up
-    let text = scaled.toString(radix).padStart(digits + 1, '0');
-    if (digits > 0) {
-      const head = text.slice(0, text.length - digits);
-      const tail = text.slice(text.length - digits).replace(/0+$/, '');
-      text = tail ? `${head}.${tail}` : head;
-    }
-    return (this._sign < 0 ? '-' : '') + prefix + text;
+    const text = scaled.toString(radix);
+    return (
+      (this._sign < 0 ? '-' : '') +
+      prefix +
+      fixedPointDigits(text, text.length - digits, undefined, true)
+    );
   }
 
   // ============================================================
@@ -1318,6 +1314,17 @@ export class BigNumber implements MathTSValue {
     const exponent = this._exponent + b._exponent;
 
     return this.rounded(sign, coefficient, exponent, precision);
+  }
+
+  /** Project a native product or quotient's special result onto a signed scalar. */
+  protected withProductSign(
+    result: BigNumber,
+    operand: BigNumber,
+    negativeZero: boolean
+  ): BigNumber | number {
+    const magnitude = result._isInfinite ? Infinity : result.isZero() ? 0 : undefined;
+    if (magnitude === undefined) return result;
+    return this.isNegative() !== (operand.isNegative() || negativeZero) ? -magnitude : magnitude;
   }
 
   /**
@@ -2904,7 +2911,7 @@ export class BigNumber implements MathTSValue {
   // Private Helper Methods
   // ============================================================
 
-  private ensureBigNumber(value: Scalar | BigNumber | number | string): BigNumber {
+  protected ensureBigNumber(value: Scalar | BigNumber | number | string): BigNumber {
     if (isBigNumber(value)) return value;
     if (typeof value === 'number') return BigNumber.fromNumber(value);
     if (typeof value === 'string') return BigNumber.parse(value);

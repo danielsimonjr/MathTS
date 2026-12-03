@@ -172,8 +172,8 @@ export interface InstanceAdoption {
 
 /**
  * The functions that pass a decimal of the decimal.js package on as it is: their
- * scalar signature calls its `plus` or `minus` method, as mathjs does, and the result
- * is a decimal of that package. Every other function converts such an operand to a
+ * scalar signature calls its own arithmetic method, preserving constructor precision and
+ * result ownership. Every other function converts such an operand to a
  * BigNumber of the instance first.
  */
 const DECIMAL_JS_OPERAND_NAMES: ReadonlySet<string> = new Set([
@@ -181,16 +181,9 @@ const DECIMAL_JS_OPERAND_NAMES: ReadonlySet<string> = new Set([
   'subtract',
   'addScalar',
   'subtractScalar',
+  'multiplyScalar',
+  'divideScalar',
 ]);
-
-/**
- * A matrix of the public MathTS matrix package, which mathjs does not have. The package
- * tests read a prototype brand, so a matrix of a second copy of the package counts too
- * (#1041).
- */
-function isNativeMatrix(value: unknown): boolean {
-  return isDenseMatrix(value) || isSparseMatrix(value);
-}
 
 /** The own properties of a typed function that a caller can read before the first call. */
 const LAZY_SURFACE_KEYS: readonly string[] = ['signatures', '_typedFunctionData'];
@@ -218,13 +211,14 @@ export function createMathjsDispatchFunction(
   name: string,
   resolveTyped: () => unknown,
   adopt: InstanceAdoption,
-  scope: InstanceConfigScope
+  scope?: InstanceConfigScope
 ): unknown {
   const isSubtract = name === 'subtract';
   const unary: UnaryNumberFastPath | undefined = Object.hasOwn(UNARY_NUMBER_FAST_PATH, name)
     ? UNARY_NUMBER_FAST_PATH[name as keyof typeof UNARY_NUMBER_FAST_PATH]
     : undefined;
   const adoptDecimals = !DECIMAL_JS_OPERAND_NAMES.has(name);
+  if (!adoptDecimals) scope = undefined;
   let typed: AnyFunction | undefined;
   const { front, add } = {
     front(this: unknown, a: unknown, b: unknown): unknown {
@@ -254,18 +248,19 @@ export function createMathjsDispatchFunction(
       const arg = source[i];
       args[i] = arg;
       if (typeof arg !== 'object' || arg === null) continue;
-      if (isNativeMatrix(arg)) args[i] = adopt.matrix(arg);
+      // Bring native matrices, including those from a second package copy, into the instance.
+      if (isDenseMatrix(arg) || isSparseMatrix(arg)) args[i] = adopt.matrix(arg);
       else if (adoptDecimals && isBigNumberLike(arg)) args[i] = adopt.decimal(arg);
     }
     const target = typed ?? materialize();
     let result: unknown;
-    scope.enter();
+    scope?.enter();
     try {
       result = target.apply(receiver, args);
     } catch (error) {
       throw isSubtract ? toMathjsError(error) : error;
     } finally {
-      scope.exit();
+      scope?.exit();
     }
     return typeof result === 'object' && result !== null ? adopt.result(result) : result;
   }
