@@ -28,10 +28,21 @@ describe('compatibility BigNumber precision validation (#1852)', () => {
       const actual = create(all, options);
       const reference = createOracle(options);
       expect(actual.config().precision).toBe(reference.config().precision);
-      for (const key of ['BigNumber', 'bignumber', 'pi', 'Infinity', 'speedOfLight'] as const) {
-        expect(() => reference[key]).toThrow('[DecimalError]');
-        expect(outcome(() => actual[key])).toEqual(outcome(() => reference[key]));
-      }
+      const precisionErrors = (api: Record<string, unknown>) =>
+        Object.keys(api)
+          .flatMap((key) => {
+            try {
+              void api[key];
+              return [];
+            } catch (error) {
+              if (!(error instanceof Error)) throw error;
+              return [[key, error.constructor.name, error.message]];
+            }
+          })
+          .sort(([a], [b]) => a.localeCompare(b));
+      const expected = precisionErrors(reference as unknown as Record<string, unknown>);
+      expect(expected).toHaveLength(325);
+      expect(precisionErrors(actual as unknown as Record<string, unknown>)).toEqual(expected);
 
       actual.config({ precision: 17 });
       reference.config({ precision: 17 });
