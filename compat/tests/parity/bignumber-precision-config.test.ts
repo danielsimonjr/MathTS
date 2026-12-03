@@ -80,3 +80,23 @@ describe('compatibility BigNumber precision validation (#1852)', () => {
     }
   );
 });
+
+it('uses the Decimal constructor precision for direct instance arithmetic', () => {
+  const a = create(all, { precision: 8 });
+  const b = createOracle({ precision: 8 });
+  const independent = create(all, { precision: 15 });
+  const x = a.bignumber(1);
+  const y = b.bignumber(1);
+
+  for (const precision of [3, 11]) {
+    Reflect.set(a.BigNumber, 'precision', precision);
+    b.BigNumber.precision = precision;
+    expect(x.dividedBy(3).toString()).toBe(y.dividedBy(3).toString());
+    expect(a.config().precision).toBe(b.config().precision);
+    expect(independent.bignumber(1).dividedBy(3).toString()).toBe('0.333333333333333');
+  }
+
+  a.config({ precision: 17 });
+  b.config({ precision: 17 });
+  expect(x.dividedBy(3).toString()).toBe(y.dividedBy(3).toString());
+});

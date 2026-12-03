@@ -442,7 +442,8 @@ export class BigNumber implements MathTSValue {
     if ((arguments[0] as unknown) === INTERNAL) {
       this._sign = arguments[1] as 1 | -1 | 0;
       this._coefficient = arguments[2] as bigint;
-      this._exponent = (arguments[3] as number | undefined) ?? 0;
+      // Decimal exponents are integers, so both JavaScript zero signs have one representation.
+      this._exponent = ((arguments[3] as number | undefined) ?? 0) + 0;
       this._isNaN = (arguments[4] as boolean | undefined) ?? false;
       this._isInfinite = (arguments[5] as boolean | undefined) ?? false;
       return;
@@ -465,7 +466,7 @@ export class BigNumber implements MathTSValue {
     const created = BigNumber.from(input as number | string | bigint | BigNumber);
     this._sign = created._sign;
     this._coefficient = created._coefficient;
-    this._exponent = created._exponent;
+    this._exponent = created._exponent + 0;
     this._isNaN = created._isNaN;
     this._isInfinite = created._isInfinite;
   }

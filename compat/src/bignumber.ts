@@ -34,15 +34,6 @@ function hasNegativeZeroInput(value: unknown): boolean {
 }
 
 /** decimal.js (and mathjs) use exponent `0`, never `-0`, in deep equality tests. */
-function fixNegativeZeroExponent(bn: CompatBigNumber): CompatBigNumber {
-  const exponent = (bn as unknown as { _exponent: number })._exponent;
-  if (Object.is(exponent, -0)) {
-    const Ctor = bn.constructor as typeof CompatBigNumber;
-    return new Ctor(compatDecimalText(bn));
-  }
-  return bn;
-}
-
 function invalidDecimalArgument(value: string): Error {
   return new Error(`[DecimalError] Invalid argument: ${value.replace(/^[+-]/, '')}`);
 }
@@ -712,15 +703,15 @@ export function compatDecimalResult(
       value.constructor === CompatBigNumber.prototype.constructor &&
       instanceCtor.prototype !== CompatBigNumber.prototype
     ) {
-      return fixNegativeZeroExponent(new instanceCtor(compatDecimalText(value)));
+      return new instanceCtor(compatDecimalText(value));
     }
-    return fixNegativeZeroExponent(value);
+    return value;
   }
   if (value instanceof NativeBigNumber) {
     if (value instanceof instanceCtor) {
-      return fixNegativeZeroExponent(value as CompatBigNumber);
+      return value;
     }
-    return fixNegativeZeroExponent(new instanceCtor(value.toString()));
+    return new instanceCtor(value.toString());
   }
   if (Array.isArray(value)) {
     let changed = false;
