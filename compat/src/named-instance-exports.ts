@@ -26,6 +26,7 @@ import type { BoundInstanceConfig } from './compat-types.js';
 export { moduleDefaults } from './named-compat-defaults.js';
 import { moduleDefaults } from './named-compat-defaults.js';
 import { instanceSymbols } from './instance-symbols.js';
+import { arityDescriptor } from './constructors-without-new.js';
 import { defaultInstanceClass } from './default-instance-class.js';
 
 let defaultInstance: Record<string, unknown> | undefined;
@@ -56,24 +57,29 @@ export function defaultInstanceMember(name: string): unknown {
   return Reflect.get(getDefaultInstance(), name);
 }
 
+function forwardExpression(name: 'evaluate' | 'compile' | 'parser') {
+  return {
+    [name](_input: unknown, _options: unknown) {
+      return (getDefaultInstance()[name] as (...args: unknown[]) => unknown)(...arguments);
+    },
+  }[name];
+}
+
 /** Evaluate an expression or a collection in the default compatibility instance. */
-const evaluate = ((...args: unknown[]) =>
-  (getDefaultInstance().evaluate as (...args: unknown[]) => unknown)(
-    ...args
-  )) as typeof mathFunctions.evaluate;
+const evaluate = /* #__PURE__ */ forwardExpression('evaluate') as typeof mathFunctions.evaluate;
 
 /** Compile an expression or a collection in the default compatibility instance. */
-const compile = ((...args: unknown[]) =>
-  (getDefaultInstance().compile as (...args: unknown[]) => unknown)(
-    ...args
-  )) as typeof mathFunctions.compile;
+const compile = /* #__PURE__ */ forwardExpression('compile') as typeof mathFunctions.compile;
 
 /** Parse an expression into a mathjs-compatible syntax tree. */
 const defaultParse = /* #__PURE__ */ new Proxy(mathFunctions.parse, {
-  get: (target, key, receiver) =>
-    typeof key === 'string' && key.startsWith('is')
+  get(target, key, receiver) {
+    if (key === 'length') return arityDescriptor(target, key)?.value;
+    return typeof key === 'string' && key.startsWith('is')
       ? Reflect.get(getDefaultInstance().parse as object, key)
-      : Reflect.get(target, key, receiver),
+      : Reflect.get(target, key, receiver);
+  },
+  getOwnPropertyDescriptor: arityDescriptor,
   apply: (_target, receiver, args) =>
     Reflect.apply(getDefaultInstance().parse as (...args: unknown[]) => unknown, receiver, args),
 }) as typeof mathFunctions.parse;
@@ -109,8 +115,7 @@ export const Parser = /* #__PURE__ */ new Proxy(
 );
 
 /** Create a compatibility parser with its own retained scope. */
-const parser = ((...args: unknown[]) =>
-  (getDefaultInstance().parser as (...a: unknown[]) => unknown)(...args)) as (
+const parser = /* #__PURE__ */ forwardExpression('parser') as (
   options?: PhysicsEvaluateOptions
 ) => CompatParser;
 

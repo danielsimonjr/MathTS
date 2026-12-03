@@ -3,6 +3,7 @@
  * `BridgeSparseMatrix` without mutating the functions implementation.
  */
 
+import { setFunctionMetadata } from './function-metadata.js';
 import { toMathjsError } from './error-mapping.js';
 import { callbackTyped, typedElementCallback } from './matrix-callback-errors.js';
 import { DimensionError, isBigNumber } from '@danielsimonjr/mathts-core';
@@ -577,7 +578,7 @@ export function wrapCompatSparseMatrixClass(
     },
   }) as SparseConstructable;
 
-  Object.defineProperty(Wrapped, 'name', { value: 'SparseMatrix', configurable: true });
+  setFunctionMetadata(Wrapped, 'name', 'SparseMatrix');
   Object.defineProperty(Wrapped, 'length', { value: 2 });
   wrapperProto = patchCompatSparseMatrixPrototype(NativeSparse, Wrapped);
 

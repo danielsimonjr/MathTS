@@ -3,6 +3,7 @@
  * `factory_compatBridge` matrix constructors (no native package prototype mutation).
  */
 
+import { setFunctionMetadata } from './function-metadata.js';
 import { toMathjsError } from './error-mapping.js';
 import { callbackTyped, typedElementCallback } from './matrix-callback-errors.js';
 import { isMatrix as coreIsMatrix } from '@danielsimonjr/mathts-core';
@@ -801,7 +802,7 @@ export function wrapCompatDenseMatrixClass(
     },
   }) as MatrixCtor;
 
-  Object.defineProperty(Wrapped, 'name', { value: 'DenseMatrix', configurable: true });
+  setFunctionMetadata(Wrapped, 'name', 'DenseMatrix');
   Object.defineProperty(Wrapped, 'length', { value: 2 });
   Object.defineProperty(Wrapped, denseResultPrototype, { value: wrapperProto });
   ownMatrixResults(Wrapped, NativeDense, wrapperProto, ['diagonal', 'fromNative']);

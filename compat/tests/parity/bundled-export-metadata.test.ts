@@ -66,3 +66,19 @@ it('matches all name and arity descriptors on a complete MathJS instance', () =>
     }
   }
 });
+
+it('matches named expression, unit, and BigNumber function arity', () => {
+  for (const name of [
+    'compile',
+    'evaluate',
+    'parse',
+    'parser',
+    'unit',
+    'createUnit',
+    'bignumber',
+  ] as const) {
+    expect(Object.getOwnPropertyDescriptor(compat[name], 'length'), name).toEqual(
+      Object.getOwnPropertyDescriptor(mathjs[name], 'length')
+    );
+  }
+});

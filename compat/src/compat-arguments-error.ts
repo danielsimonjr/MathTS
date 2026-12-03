@@ -1,3 +1,4 @@
+import { setFunctionMetadata } from './function-metadata.js';
 import { ArgumentsError as NativeArgumentsError } from '@danielsimonjr/mathts-core/internal';
 import { NEW_OPERATOR_MESSAGE } from './constructors-without-new.js';
 
@@ -27,7 +28,7 @@ export const CompatArgumentsError = /* #__PURE__ */ (() => {
     if (!new.target) throw new SyntaxError(NEW_OPERATOR_MESSAGE);
     return projectArgumentsError(new NativeArgumentsError(...args));
   };
-  Object.defineProperty(target, 'name', { value: 'ArgumentsError', configurable: true });
+  setFunctionMetadata(target, 'name', 'ArgumentsError');
   Object.defineProperty(target, 'length', { value: 4 });
   target.prototype = argumentsPrototype;
   return target as unknown as typeof NativeArgumentsError;

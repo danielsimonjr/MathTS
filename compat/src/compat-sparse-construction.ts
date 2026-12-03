@@ -6,7 +6,7 @@ import {
 } from '@danielsimonjr/mathts-matrix';
 import type { factory_compatBridge } from '@danielsimonjr/mathts-functions';
 import {
-  matrixOwnDescriptor,
+  arityDescriptor,
   getMatrixProperty,
   NEW_OPERATOR_MESSAGE,
 } from './constructors-without-new.js';
@@ -150,7 +150,7 @@ export function createNamedSparseMatrix(readTolerances: ReadTolerances): NamedSp
       apply() {
         throw new SyntaxError(NEW_OPERATOR_MESSAGE);
       },
-      getOwnPropertyDescriptor: matrixOwnDescriptor,
+      getOwnPropertyDescriptor: arityDescriptor,
       get(target, key, receiver) {
         if (key === 'fromJSON') return fromJSON;
         if (key === 'fromDense') return fromDense;
