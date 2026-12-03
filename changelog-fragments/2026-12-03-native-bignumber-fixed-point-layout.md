@@ -1,0 +1,1 @@
+- Shared native fixed-point layout across integer and fractional BigNumbers to reduce formatter code size.
