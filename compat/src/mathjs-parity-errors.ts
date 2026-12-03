@@ -5,12 +5,9 @@
 import { setFunctionMetadata } from './function-metadata.js';
 import { BigNumber as CompatBigNumber, compatDecimalResult } from './bignumber.js';
 
-function ctorOf(a: unknown, b?: unknown): typeof CompatBigNumber {
+function ctorOf(a: unknown): typeof CompatBigNumber {
   if (a instanceof CompatBigNumber && typeof a.constructor === 'function') {
     return a.constructor as typeof CompatBigNumber;
-  }
-  if (b instanceof CompatBigNumber && typeof b.constructor === 'function') {
-    return b.constructor as typeof CompatBigNumber;
   }
   return CompatBigNumber;
 }
