@@ -232,6 +232,12 @@ const FACTORY_TYPED_POOL_OPS = new Set([
   'combinations',
   'composition',
   'permutations',
+  'isBounded',
+  'isInteger',
+  'isNaN',
+  'isNumeric',
+  'isPrime',
+  'isZero',
   ...SWEEP_FUNCTIONS,
 ]);
 
