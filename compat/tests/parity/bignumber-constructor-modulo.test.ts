@@ -28,7 +28,7 @@ it('matches all MathJS constructor modulo modes and leaves typed mod floored', (
       const y = b.bignumber(left);
       expect(x.mod(right).valueOf()).toBe(y.mod(right).valueOf());
       const alias = Reflect.apply(Reflect.get(x, 'modulo'), x, [right]) as typeof x;
-      expect(alias).toHaveProperty('constructor', Decimal);
+      expect(alias.constructor).toBe(Decimal);
       expect(alias.valueOf()).toBe(y.modulo(right).valueOf());
       expect(Decimal.mod(left, right).valueOf()).toBe(OracleDecimal.mod(left, right).valueOf());
     }
