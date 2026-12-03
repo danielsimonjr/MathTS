@@ -113,7 +113,8 @@ const DECIMAL_JS_ROUNDING: readonly RoundingMode[] = [
   'halfFloor',
 ];
 
-function decimalRoundingFromCode(code: number): RoundingMode {
+function decimalRoundingFromCode(code: number | undefined): RoundingMode {
+  if (code === undefined) return globalConfig.rounding;
   const rounding = DECIMAL_JS_ROUNDING[code];
   if (!Number.isInteger(code) || !rounding) {
     throw new Error(`[DecimalError] Invalid argument: ${String(code)}`);
@@ -909,9 +910,7 @@ export class BigNumber implements MathTSValue {
     ) {
       throw new Error(`[DecimalError] Invalid argument: ${String(decimalPlaces)}`);
     }
-    const mode =
-      roundingMode === undefined ? globalConfig.rounding : decimalRoundingFromCode(roundingMode);
-    return this.round(decimalPlaces, mode);
+    return this.round(decimalPlaces, decimalRoundingFromCode(roundingMode));
   }
 
   private toFixedInternal(decimalPlaces: number | undefined): string {
@@ -944,16 +943,19 @@ export class BigNumber implements MathTSValue {
   }
 
   /**
-   * Convert to exponential notation
+   * Convert to exponential notation with an optional numeric decimal rounding code.
    */
-  toExponential(decimalPlaces?: number): string {
+  toExponential(decimalPlaces?: number, roundingMode?: number): string {
     if (
       decimalPlaces !== undefined &&
       (!Number.isInteger(decimalPlaces) || decimalPlaces < 0 || decimalPlaces > 1e9)
     ) {
       throw new Error('[DecimalError] Invalid argument: ' + decimalPlaces);
     }
-    const rounded = decimalPlaces === undefined ? this : this.roundToPrecision(decimalPlaces + 1);
+    const rounded =
+      decimalPlaces === undefined
+        ? this
+        : this.roundToPrecision(decimalPlaces + 1, decimalRoundingFromCode(roundingMode));
     if (!rounded.isFinite()) return rounded.toString();
     const sign = rounded._sign === -1 ? '-' : '';
     const digits = rounded._coefficient.toString();
@@ -2012,13 +2014,10 @@ export class BigNumber implements MathTSValue {
     if (maxDigits !== undefined && (!Number.isInteger(n) || n < 1 || n > maxDigits)) {
       throw new Error(`[DecimalError] Invalid argument: ${String(n)}`);
     }
-    let rounding = globalConfig.rounding;
-    if (roundingMode !== undefined) {
-      rounding =
-        typeof roundingMode === 'number' || maxDigits !== undefined
-          ? decimalRoundingFromCode(roundingMode as number)
-          : roundingMode;
-    }
+    const rounding =
+      maxDigits === undefined && typeof roundingMode === 'string'
+        ? roundingMode
+        : decimalRoundingFromCode(roundingMode as number | undefined);
     return this.roundToPrecision(n, rounding);
   }
 
