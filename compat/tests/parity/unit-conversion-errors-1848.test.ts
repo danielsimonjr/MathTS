@@ -24,10 +24,10 @@ describe('matrix error classes (#1848)', () => {
     const input = math.matrix([[1, 2]]);
     const expected = oracle.matrix([[1, 2]]);
     expect(errorDetails(() => add(input, 'a'))).toEqual(
-      errorDetails(() => oracleAdd(expected, 'a'))
+      errorDetails(() => Reflect.apply(oracleAdd, undefined, [expected, 'a']))
     );
     expect(errorDetails(() => math.add(input, 'a'))).toEqual(
-      errorDetails(() => oracle.add(expected, 'a'))
+      errorDetails(() => Reflect.apply(oracle.add, oracle, [expected, 'a']))
     );
   });
 
