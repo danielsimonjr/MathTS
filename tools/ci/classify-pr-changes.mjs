@@ -64,6 +64,13 @@ export function changesOnlyCompatBundleBudget(before, after) {
   );
 }
 
+/**
+ * Check whether a pull request qualifies for the full compat package tests.
+ * @param {string[]} paths Changed paths, including both sides of renames.
+ * @param {object | null} before Bundle budget at the merge base.
+ * @param {object | null} after Bundle budget at the pull request head.
+ * @returns {boolean} Whether the only changes are compat code, documentation, and its ceiling.
+ */
 export function isCompatBundleBudgetFollowup(paths, before, after) {
   const compatCode = /^compat\/(?:src|tests)\//;
   return (
