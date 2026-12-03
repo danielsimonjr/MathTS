@@ -47,10 +47,12 @@ interface DiagDependencies {
 const name = 'diag';
 const dependencies = ['typed', 'matrix', 'DenseMatrix', 'SparseMatrix'];
 
-export const createDiag = /* #__PURE__ */ factory(
-  name,
-  dependencies,
-  ({ typed, matrix, DenseMatrix, SparseMatrix }: DiagDependencies) => {
+export const createDiag = /* #__PURE__ */ createDiagFactory(false);
+export const createDiagForCompat = /* #__PURE__ */ createDiagFactory(true);
+
+function createDiagFactory(rejectEmptyVectors: boolean) {
+  return factory(name, dependencies, (deps: DiagDependencies) => {
+    const { typed, matrix, DenseMatrix, SparseMatrix } = deps;
     /**
      * Create a diagonal matrix or retrieve the diagonal of a matrix
      *
@@ -196,6 +198,10 @@ export const createDiag = /* #__PURE__ */ factory(
         throw new TypeError(`Unknown matrix type ${format}"`);
       }
 
+      if (rejectEmptyVectors && l === 0) {
+        throw new Error('Size values must be positive integers');
+      }
+
       if (format === 'sparse') return SparseMatrix.diagonal(ms, x, k);
       assertAllocSize('diag', ms);
       const entries = Array.isArray(x) ? x : x.valueOf();
@@ -242,5 +248,5 @@ export const createDiag = /* #__PURE__ */ factory(
       // check we need to return a matrix
       return format !== null ? matrix(vector) : vector;
     }
-  }
-);
+  });
+}

@@ -227,3 +227,4 @@ export const namedCumsum: Reexports['cumsum'] = /* #__PURE__ */ forward('cumsum'
 
 export const namedPolynomialRoot: typeof import('@danielsimonjr/mathts-functions').polynomialRoot =
   /* #__PURE__ */ forward('polynomialRoot');
+export const namedDiag: Reexports['diag'] = /* #__PURE__ */ forward('diag');

@@ -876,6 +876,12 @@ export function create(
   );
 
   const compatResize = allFactories.createResize({ config: currentConfig, matrix: shims.matrix });
+  const compatDiag = allFactories.createDiag({
+    typed: mathFunctions.factory_compatBridge.createCompatTyped(),
+    matrix: mathFunctions.matrix,
+    DenseMatrix: mathFunctions.factory_compatBridge.constructors.DenseMatrix,
+    SparseMatrix: mathFunctions.factory_compatBridge.constructors.SparseMatrix,
+  });
   const flat: Record<string, unknown> = {
     // Full @danielsimonjr/mathts-functions namespace — det, integrate, eigs,
     // simplify, and the rest. The compat-specific shims below overlay it.
@@ -1229,10 +1235,6 @@ export function create(
     and: g07Logical.and,
     or: g07Logical.or,
     xor: g07Logical.xor,
-    diag: createCompatDiag(
-      mathFunctions.diag as (...args: unknown[]) => unknown,
-      instanceBigNumberClass
-    ),
     rotate: (...args: unknown[]) => {
       const fn = mathFunctions.rotate as (...a: unknown[]) => unknown;
       if (
@@ -1436,7 +1438,15 @@ export function create(
     flat[key] = surfaced;
   }
   flat.diag = withCompatInstanceSurface(
-    createCompatDiag(mathFunctions.diag as (...args: unknown[]) => unknown, instanceBigNumberClass),
+    createCompatDiag((...args) => {
+      const value = args[0];
+      const matrix = value as { size?: () => number[] };
+      const size = shims.isMatrix(value) && typeof matrix.size === 'function' ? matrix.size() : [];
+      const emptyVector =
+        (Array.isArray(value) && value.length === 0) || (size.length === 1 && size[0] === 0);
+      const diag = emptyVector ? compatDiag : mathFunctions.diag;
+      return Reflect.apply(diag, undefined, args);
+    }, instanceBigNumberClass),
     currentConfig,
     usesOverlay
   );
@@ -1914,6 +1924,7 @@ export { namedConcat as concat } from './named-dispatch-exports.js';
 export * from './named-symbols.js';
 export * from './native-factory-exports.js';
 export * from './constant-factory-exports.js';
+export { namedDiag as diag } from './named-dispatch-exports.js';
 export * from './named-physical-constants.generated.js';
 
 // Mathematical functions shared with the functions package: one name per line, in
