@@ -86,6 +86,7 @@ import {
   size as _size,
   factory_compatBridge,
   complex as _complex,
+  isComplex as _isComplex,
   isPositive as _isPositive,
   isNegative as _isNegative,
   isInteger as _isInteger,
@@ -512,13 +513,13 @@ export function size(value: unknown): number[] {
 // =============================================================================
 
 /**
- * Return `true` if `x` is a Complex. This shim calls the core `isComplex` check.
+ * Return `true` when the value’s prototype carries the Complex marker.
  *
  * @param x - The value to check.
  * @returns `true` if `x` is a Complex.
  */
 export function isComplex_(x: unknown): x is Complex {
-  return isComplex(x);
+  return _isComplex(x);
 }
 
 /**

@@ -17,7 +17,6 @@
   "getMatrixDataType: mathjs rejects 2 argument(s) on the pool",
   "im: mathjs rejects 2 argument(s) on the pool",
   "isBounded: mathjs rejects 2 argument(s) on the pool",
-  "isComplex: (Complex 1 + 2i)",
   "isInteger: mathjs rejects 2 argument(s) on the pool",
   "isNaN: mathjs rejects 2 argument(s) on the pool",
   "isNumeric: mathjs rejects 2 argument(s) on the pool",
