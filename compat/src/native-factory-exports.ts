@@ -1,5 +1,7 @@
 import { DenseMatrix } from '@danielsimonjr/mathts-matrix';
 import { BigNumber } from './bignumber.js';
+import { createInstanceBigNumberClass } from './compat-bignumber-instance.js';
+import type { MathJSConfig } from './config-types.js';
 import { mathjsFractionClass } from './mathjs-fraction-class.js';
 import { compatFractionFnExport } from './mathjs-compat-fraction.js';
 import { createTyped as createMathjsRegistry } from './mathjs-linalg/typed.js';
@@ -233,9 +235,28 @@ const mathjsCreateTyped = /* #__PURE__ */ factory(
 
 /** Factory for the BigNumber constructor in a selected dependency bundle. */
 const createBigNumberClass: ConstructorFactory<(typeof instanceSymbols)['BigNumber']> =
-  /* #__PURE__ */ factory('BigNumber', ['?on', 'config'], () => instanceSymbols.BigNumber, {
-    isClass: true,
-  });
+  /* #__PURE__ */ factory(
+    'BigNumber',
+    ['?on', 'config'],
+    ({
+      config,
+      on,
+    }: {
+      config: MathJSConfig | (() => MathJSConfig);
+      on?: (
+        event: string,
+        listener: (current: MathJSConfig, previous: MathJSConfig) => void
+      ) => void;
+    }) =>
+      createInstanceBigNumberClass(
+        () => (typeof config === 'function' ? config() : config),
+        (sync) =>
+          on?.('config', (current, previous) => {
+            if (current.precision !== previous.precision) sync();
+          })
+      ),
+    { isClass: true }
+  );
 
 /** Factory for the Complex constructor in a selected dependency bundle. */
 const createComplexClass: ConstructorFactory<(typeof instanceSymbols)['Complex']> =
