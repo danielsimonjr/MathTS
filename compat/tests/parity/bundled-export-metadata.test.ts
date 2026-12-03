@@ -98,3 +98,54 @@ it('matches the arity of named argument, fraction, help, size, and zeta adapters
     );
   }
 });
+
+it('matches named combinatorics function arity and results', () => {
+  for (const name of ['bellNumbers', 'catalan', 'stirlingS2'] as const) {
+    expect(Object.getOwnPropertyDescriptor(compat[name], 'length'), name).toEqual(
+      Object.getOwnPropertyDescriptor(mathjs[name], 'length')
+    );
+  }
+  expect(compat.bellNumbers(5)).toBe(mathjs.bellNumbers(5));
+  expect(compat.catalan(6)).toBe(mathjs.catalan(6));
+  expect(compat.stirlingS2(5, 2)).toBe(mathjs.stirlingS2(5, 2));
+});
+
+it('matches named collection arity and forwards collection callbacks', () => {
+  for (const name of [
+    'diff',
+    'filter',
+    'forEach',
+    'map',
+    'mapSlices',
+    'sort',
+    'squeeze',
+  ] as const) {
+    expect(Object.getOwnPropertyDescriptor(compat[name], 'length'), name).toEqual(
+      Object.getOwnPropertyDescriptor(Reflect.get(mathjs, name), 'length')
+    );
+  }
+  const twice = (value: number) => value * 2;
+  expect(compat.map([[1, 2]], twice)).toEqual(mathjs.map([[1, 2]], twice));
+  const visited: unknown[] = [];
+  const expected: unknown[] = [];
+  compat.forEach([1, 2], (value: unknown, index: unknown) => visited.push([value, index]));
+  mathjs.forEach([1, 2], (value: unknown, index: unknown) => expected.push([value, index]));
+  expect(visited).toEqual(expected);
+});
+
+it('matches named matrix and factorial adapter arity', () => {
+  for (const name of [
+    'column',
+    'factorial',
+    'matrixFromColumns',
+    'matrixFromFunction',
+    'matrixFromRows',
+    'multinomial',
+    'row',
+    'subset',
+  ] as const) {
+    expect(Object.getOwnPropertyDescriptor(compat[name], 'length'), name).toEqual(
+      Object.getOwnPropertyDescriptor(Reflect.get(mathjs, name), 'length')
+    );
+  }
+});

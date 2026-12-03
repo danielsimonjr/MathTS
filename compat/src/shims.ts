@@ -1,4 +1,4 @@
-import { setFunctionShape } from './function-metadata.js';
+import { setFunctionShape, withTypedSurface } from './function-metadata.js';
 import { namedCompatSin as _sin, namedCompatCos as _cos } from './named-complex-trig.js';
 import { BigNumber as CompatBigNumber, compatDecimalResult } from './bignumber.js';
 import {
@@ -103,7 +103,6 @@ import { inheritMatrixDatatype, promoteToCompatMatrix } from './compat-matrix-mo
 import { createCompatMatrixFactory, createCompatSparseFactory } from './compat-matrix-factory.js';
 import { compatMatrixConstructors } from './instance-symbols.js';
 import {
-  withTypedSurface,
   wrapUnaryForMathjsFraction,
   compatFractionIsInteger,
   compatFractionIsNegative,

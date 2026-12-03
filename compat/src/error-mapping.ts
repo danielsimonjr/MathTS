@@ -18,6 +18,7 @@
  * `mathjs-parity-g02.ts` are a different thing: they depend on the arguments of
  * one function and rewrite a message.
  */
+import { withTypedSurface } from './function-metadata.js';
 import {
   AmbiguousUnitError,
   DimensionMismatchError,
@@ -203,11 +204,7 @@ export function withMathjsErrors<F extends (...args: never[]) => unknown>(fn: F)
       }
     },
   };
-  for (const key of Reflect.ownKeys(fn)) {
-    if (key === 'prototype') continue;
-    const descriptor = Object.getOwnPropertyDescriptor(fn, key);
-    if (descriptor) Object.defineProperty(wrapped, key, descriptor);
-  }
+  withTypedSurface(wrapped, fn);
   wrappedFunctions.add(wrapped);
   return wrapped as unknown as F;
 }
