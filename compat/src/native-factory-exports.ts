@@ -2,11 +2,7 @@ import { DenseMatrix } from '@danielsimonjr/mathts-matrix';
 import { BigNumber } from './bignumber.js';
 import { mathjsFractionClass } from './mathjs-fraction-class.js';
 import { createTyped as createMathjsRegistry } from './mathjs-linalg/typed.js';
-import {
-  installMathjsTypedErrors,
-  toMathjsTypedError,
-  type TypedRegistryLike,
-} from './mathjs-typed-errors.js';
+import { installMathjsFactoryTypedErrors, toMathjsTypedError } from './mathjs-typed-errors.js';
 import { CompatComplexBase } from './mathjs-complex-prototype.js';
 import type { Complex } from '@danielsimonjr/mathts-core';
 import { compatTrigSignatures } from './complex-trig-signatures.js';
@@ -175,7 +171,7 @@ const mathjsCreateTyped = /* #__PURE__ */ factory(
   factories.createTyped.dependencies,
   (scope: Record<string, unknown>) => {
     const typed = factories.createTyped(scope);
-    installMathjsTypedErrors(typed as unknown as TypedRegistryLike);
+    installMathjsFactoryTypedErrors(typed);
     return typed;
   }
 ) as CompatFactoryExports['createTyped'];
