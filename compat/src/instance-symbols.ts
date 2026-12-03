@@ -1,4 +1,5 @@
 import { compatJsonTag } from './json-type-key.js';
+import { CompatDimensionError } from './compat-dimension-error.js';
 import { BigNumber } from './bignumber.js';
 import { Range, isNumber, isUnit, mathTyped } from '@danielsimonjr/mathts-core';
 import { mathjsFractionClass, type MathjsFractionConstructor } from './mathjs-fraction-class.js';
@@ -96,7 +97,6 @@ Object.defineProperty(MathjsRange, 'name', { value: Range.name });
 const CompatRange = newOperatorGuard(MathjsRange);
 const CompatSpa = newOperatorGuard(constructors.Spa);
 const CompatArgumentsError = newOperatorGuard(constructors.ArgumentsError);
-const CompatDimensionError = newOperatorGuard(DimensionError);
 const CompatIndexError = newOperatorGuard(IndexError);
 
 export const compatIndex: typeof import('@danielsimonjr/mathts-functions').index =
