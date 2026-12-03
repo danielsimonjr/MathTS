@@ -38,13 +38,6 @@ export const OUTSIDE: {
   matches: (label: string, configName: string) => boolean;
 }[] = [
   {
-    // `pow([], 2)` is `[]` in the native package by decision (#1233); mathjs throws
-    // `For A^b, A must be 2 dimensional`. `corr` squares each row with `pow`.
-    reason: 'corr of a matrix with an empty row: pow([], 2)',
-    matches: (label) =>
-      /^corr\((\[3\]|\[NaN\]), \[\[\]\]\)$|^corr\(\[\[\]\], (\[3\]|\[NaN\])\)$/.test(label),
-  },
-  {
     // With a BigNumber or Fraction number type the parser reads the dimension `2` as a
     // BigNumber or a Fraction. The `quantileSeq` transform of mathjs has no signature for
     // that and throws; the transform of the native expression package accepts a BigNumber
@@ -96,7 +89,6 @@ export function mismatches(
 
 /** How many cases each entry of `OUTSIDE` leaves out, over the six configs. */
 export const EXPECTED_OUTSIDE_COUNTS: Record<string, number> = {
-  'corr of a matrix with an empty row: pow([], 2)': 24,
   'quantileSeq in the parser with a BigNumber or Fraction dimension': 2,
 };
 

@@ -1253,9 +1253,14 @@ export function mathjsStatisticsOverrides(
       const pow = dep(resolve, 'pow');
       const divide = dep(resolve, 'divide');
 
+      const isEmptyRow = (value: unknown) => Array.isArray(value) && value.length === 0;
+
       // The textbook sum formula of mathjs, term by term: another (more stable) formula
       // rounds differently in the last digits.
       function correlation(A: unknown[], B: unknown[]): unknown {
+        if (A.some(isEmptyRow) || B.some(isEmptyRow)) {
+          throw new Error('For A^b, A must be 2 dimensional (A has 1 dimensions)');
+        }
         const n = A.length;
         const sumX = sum(A);
         const sumY = sum(B);
