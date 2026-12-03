@@ -56,7 +56,6 @@ import {
   bin as namedBin,
   oct as namedOct,
   hex as namedHex,
-  format as namedFormat,
   lgamma as namedLgamma,
   permutations as namedPermutations,
   print as namedPrint,
@@ -116,7 +115,6 @@ export {
   namedBin as bin,
   namedOct as oct,
   namedHex as hex,
-  namedFormat as format,
   namedPrint as print,
   namedCompatString as string,
   namedSetUnion as setUnion,
@@ -215,6 +213,7 @@ export {
   namedIntersect as intersect,
 } from './named-geometry-exports.js';
 
+export { namedFormat as format } from './named-dispatch-exports.js';
 export { namedConcat as concat } from './named-dispatch-exports.js';
 export * from './named-symbols.js';
 export * from './native-factory-exports.js';

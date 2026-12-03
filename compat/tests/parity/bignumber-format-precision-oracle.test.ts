@@ -29,3 +29,20 @@ it('matches MathJS BigNumber formatting precision validation', () => {
     }
   }
 });
+
+it('matches named format argument errors before and after the arity limit', () => {
+  function diagnostic(fn: (...args: never[]) => unknown, args: unknown[]) {
+    try {
+      Reflect.apply(fn, undefined, args);
+    } catch (error) {
+      expect(error).toBeInstanceOf(TypeError);
+      const typed = error as TypeError & { data?: unknown };
+      return { message: typed.message, data: typed.data };
+    }
+    throw new Error('Expected format to reject the arguments');
+  }
+
+  for (const args of [[], [null, null], [null, null, null], [null, null, null, null], [1, {}, 0]]) {
+    expect(diagnostic(compat.format, args)).toEqual(diagnostic(mathjs.format, args));
+  }
+});

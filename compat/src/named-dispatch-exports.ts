@@ -62,6 +62,9 @@ function forward<T>(name: string, functionName = name): T {
 /** The named atan2 uses the same dispatch and sparse results as the default instance. */
 export const namedAtan2: typeof import('./shims.js').atan2 = /* #__PURE__ */ forward('atan2');
 
+export const namedFormat: typeof import('./instance-shared-overrides.js').format =
+  /* #__PURE__ */ forward('format');
+
 type Reexports = typeof import('./function-reexports.js');
 
 /** Named `diff` with compatibility instance dispatch. */
