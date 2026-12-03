@@ -371,11 +371,19 @@ function defineEnumerableMatrixFlags(proto: Record<string, unknown>): void {
 }
 
 /**
- * Stands in for a callback that is not a function. mathjs calls the value as
- * `fastCallbackFn(...)`, so the engine reports that name.
+ * Let the current engine describe the non-callable value, then use the call expression
+ * MathJS exposes in JavaScriptCore's error message.
  */
-function callNonFunctionCallback(): never {
-  throw new TypeError('fastCallbackFn is not a function');
+function callNonFunctionCallback(callback: unknown, expression: string): never {
+  const fastCallbackFn = callback as () => never;
+  try {
+    return fastCallbackFn();
+  } catch (error) {
+    if (error instanceof TypeError) {
+      error.message = error.message.replace("In 'fastCallbackFn()'", `In '${expression}'`);
+    }
+    throw error;
+  }
 }
 
 /**
@@ -385,7 +393,8 @@ function callNonFunctionCallback(): never {
  * `mod(matrix, complex)`, ...) map a plain callback, so their own error reaches the caller.
  */
 function wrapDenseCallbackMethod<R>(
-  nativeMethod: (this: MatrixLike, callback: unknown, skipZeros?: unknown, isUnary?: unknown) => R
+  nativeMethod: (this: MatrixLike, callback: unknown, skipZeros?: unknown, isUnary?: unknown) => R,
+  method: 'map' | 'forEach'
 ): (this: MatrixLike, callback: unknown, skipZeros?: unknown, isUnary?: unknown) => R {
   return function withMathjsCallback(
     this: MatrixLike,
@@ -397,7 +406,21 @@ function wrapDenseCallbackMethod<R>(
       // mathjs reads `callback.length` first, so `null` and `undefined` fail there; any
       // other value fails when the first element calls it, and never on an empty matrix.
       void (callback as { length: unknown }).length;
-      return nativeMethod.call(this, callNonFunctionCallback, skipZeros, isUnary);
+      const rankOne = this.size().length === 1;
+      const expression =
+        method === 'map'
+          ? rankOne
+            ? 'fastCallbackFn(inputData[i], [i], me)'
+            : 'fastCallbackFn(data[_i2], index.slice(), me)'
+          : rankOne
+            ? 'fastCallbackFn(me._data[i], [i], me)'
+            : 'fastCallbackFn(data[_i6], index.slice(), me)';
+      return nativeMethod.call(
+        this,
+        () => callNonFunctionCallback(callback, expression),
+        skipZeros,
+        isUnary
+      );
     }
     if (!callbackTyped.isTypedFunction(callback)) {
       return nativeMethod.call(this, callback, skipZeros, isUnary);
@@ -587,7 +610,7 @@ export function patchCompatDenseMatrixPrototype(Native: MatrixCtor): object {
     }
     Object.setPrototypeOf(result, wrapperProto);
     return result;
-  });
+  }, 'map');
 
   const boundForEach = nativeProto.forEach as (
     callback: unknown,
@@ -601,7 +624,7 @@ export function patchCompatDenseMatrixPrototype(Native: MatrixCtor): object {
     isUnary?: unknown
   ) {
     boundForEach.call(this, callback, skipZeros, isUnary);
-  });
+  }, 'forEach');
 
   Object.defineProperty(wrapperProto, Symbol.iterator, {
     value: denseIterator,
