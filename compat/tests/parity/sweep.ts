@@ -233,6 +233,8 @@ const FACTORY_TYPED_POOL_OPS = new Set([
   'combinations',
   'composition',
   'permutations',
+  'multinomial',
+  'stirlingS2',
   'isBounded',
   'isInteger',
   'isNaN',
