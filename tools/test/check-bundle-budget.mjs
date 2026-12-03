@@ -7,7 +7,7 @@
  *     through static relative imports. `core` ships a 36 KB `index.js` that imports a 164 KB
  *     hash-named chunk; the entry alone would miss that chunk. A `.wasm` entry is its own size.
  *   - `entries`: whether a one-name import tree-shakes. esbuild bundles the entry file once whole
- *     and once through `import { <first runtime function> } from '<entry>'`; the second is
+ *     and once through a named import. By default it uses the first runtime function. The second is
  *     `treeShake: true` when it is at most 80% of the first. Other packages stay external, so a
  *     package is measured by its own code, not by the packages it depends on. `sentinel` is a
  *     string from a different export (`kilogram` for `core`); `sentinelPresent` says whether the
@@ -40,6 +40,8 @@ import { staticImports } from './dist-node-imports.mjs';
 import { repoRoot, workspaceDirs } from './workspaces.mjs';
 
 const TREE_SHAKE_RATIO = 0.8;
+// AccessorNode needs the compatibility expression instance. isComplex is a standalone check.
+const ENTRY_PROBES = { '@danielsimonjr/mathts-compat': 'isComplex' };
 const SENTINELS = { '@danielsimonjr/mathts-core': 'kilogram' };
 
 /**
@@ -147,8 +149,9 @@ function firstRuntimeFunction(entries) {
  * @param {string} root
  * @param {string} entry
  * @param {string | null} exportName
+ * @param {boolean} retainExport - Keep the selected export live in an explicit probe.
  */
-function bundleText(root, entry, exportName) {
+function bundleText(root, entry, exportName, retainExport = false) {
   const common = {
     bundle: true,
     platform: 'node',
@@ -162,7 +165,9 @@ function bundleText(root, entry, exportName) {
     ? buildSync({
         ...common,
         stdin: {
-          contents: `import { ${exportName} } from ${JSON.stringify(entry)};\nvoid ${exportName};\n`,
+          contents: retainExport
+            ? `export { ${exportName} } from ${JSON.stringify(entry)};\n`
+            : `import { ${exportName} } from ${JSON.stringify(entry)};\nvoid ${exportName};\n`,
           loader: 'js',
           resolveDir: dirname(entry),
         },
@@ -313,10 +318,11 @@ export function measureBudget(root, lock, bundleCases = []) {
       const rel = relative(root, entry).split('\\').join('/');
       files[rel] = staticClosure(entry).reduce((sum, file) => sum + statSync(file).size, 0);
 
-      const exportName = firstRuntimeFunction(lock[pkg.name]?.[sub] ?? {});
+      const probe = sub === '.' ? ENTRY_PROBES[pkg.name] : undefined;
+      const exportName = probe ?? firstRuntimeFunction(lock[pkg.name]?.[sub] ?? {});
       if (!exportName || !entry.endsWith('.js')) continue;
       const whole = bundleText(root, entry, null);
-      const one = bundleText(root, entry, exportName);
+      const one = bundleText(root, entry, exportName, probe !== undefined);
       const sentinel = sub === '.' ? SENTINELS[pkg.name] : undefined;
       entries[rel] = {
         export: exportName,
@@ -381,8 +387,7 @@ export function compareBudget(live, budget) {
   for (const expected of budget.bundles ?? []) {
     budgetBundleLabels.add(expected.label);
     const liveBundle = liveBundles.get(expected.label);
-    if (!liveBundle)
-      failures.push(`bundle ${expected.label}: in the budget but not measured`);
+    if (!liveBundle) failures.push(`bundle ${expected.label}: in the budget but not measured`);
     else if (expected.maxBytes === undefined) {
       failures.push(`bundle ${expected.label}: missing maxBytes ceiling`);
     } else {

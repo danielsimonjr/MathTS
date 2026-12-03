@@ -1,20 +1,11 @@
 type AnyClass = new (...args: unknown[]) => object;
 
-let resolveDefaultInstance: (() => Record<string, unknown>) | undefined;
-
-/** Bind the lazy default-instance resolver used by named class stand-ins. */
-export function bindDefaultInstanceResolver(resolve: () => Record<string, unknown>): void {
-  resolveDefaultInstance = resolve;
-}
-
 /** Forward construction, calls, statics and prototype access to a named default class. */
-export function defaultInstanceClass<T>(name: string): T {
-  const resolve = (): AnyClass => {
-    if (resolveDefaultInstance === undefined) {
-      throw new Error('compat default instance source is not bound by src/index.ts');
-    }
-    return resolveDefaultInstance()[name] as AnyClass;
-  };
+export function defaultInstanceClass<T>(
+  name: string,
+  getInstance: () => Record<string, unknown>
+): T {
+  const resolve = (): AnyClass => getInstance()[name] as AnyClass;
   const standIn = function (): void {} as unknown as AnyClass;
   const proxy: AnyClass = new Proxy(standIn, {
     construct: (_target, args: unknown[], newTarget) => {

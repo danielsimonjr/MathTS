@@ -159,8 +159,8 @@
       "treeShake": false
     },
     "compat/dist/index.js": {
-      "export": "AccessorNode",
-      "treeShake": false
+      "export": "isComplex",
+      "treeShake": true
     },
     "gpu/dist/index.js": {
       "export": "BufferPool",
