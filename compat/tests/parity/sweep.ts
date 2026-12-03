@@ -185,6 +185,7 @@ const SKIP_FUNCTIONS = new Set([
  * mathjs Complex or Matrix is no operand that mathjs code passes to another library.
  */
 const FACTORY_TYPED_POOL_OPS = new Set([
+  'complex',
   'nullish',
   'boolean',
   'not',
