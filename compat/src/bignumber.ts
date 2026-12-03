@@ -73,9 +73,9 @@ function parseRadixExponent(
   const small = Math.abs(exponent) < 54;
   const factor = small
     ? NativeBigNumber.parse(String(2 ** exponent))
-    : runWithConfig({ precision: 20 }, () => nativeBignumber(`0b1p${exponent}`));
+    : NativeBigNumber.fromBinaryFraction(1n, -exponent).roundToPrecision(20);
   const precision = small ? value.significantDigits() + factor.significantDigits() : ctor.precision;
-  return runWithConfig({ precision }, () => value.multiply(factor));
+  return value.multiplyAtPrecision(factor, precision);
 }
 
 function parseDecimalArgument(
@@ -510,6 +510,14 @@ class CompatBigNumber extends NativeBigNumber {
 
   override toFixed(places?: number, mode?: number): string {
     return super.formatFixed(places, mode, 1e9);
+  }
+
+  override toPrecision(digits?: number, mode?: number): string {
+    return super.formatPrecision(
+      digits,
+      mode,
+      (this.constructor as typeof CompatBigNumber).toExpNeg
+    );
   }
 
   override toString(): string {

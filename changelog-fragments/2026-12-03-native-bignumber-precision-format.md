@@ -1,0 +1,1 @@
+- Matched MathJS BigNumber precision formatting and reused native fixed-point rendering across notation methods.
