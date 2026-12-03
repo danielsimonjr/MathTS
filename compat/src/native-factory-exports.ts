@@ -5,7 +5,7 @@ import { compatFractionFnExport } from './mathjs-compat-fraction.js';
 import { createTyped as createMathjsRegistry } from './mathjs-linalg/typed.js';
 import { installMathjsFactoryTypedErrors, toMathjsTypedError } from './mathjs-typed-errors.js';
 import { CompatComplexBase } from './mathjs-complex-prototype.js';
-import type { Complex } from '@danielsimonjr/mathts-core';
+import { isMatrix, type Complex } from '@danielsimonjr/mathts-core';
 import { compatTrigSignatures } from './complex-trig-signatures.js';
 import { editSignatureTable, type SignatureContext } from './mathjs-dispatch-signatures.js';
 import { createMathjsSymbolicEqual } from './mathjs-parity-1585.js';
@@ -927,14 +927,19 @@ const reshapeDependencies: UnaryBundle<'createReshape'> & {
 /** Project a lazy selected factory's call errors while retaining its metadata and dependencies. */
 function withSelectedCallErrors<
   Factory extends (...args: never[]) => (...args: never[]) => unknown,
->(native: Factory, project: (error: unknown) => unknown): Factory {
+>(
+  native: Factory,
+  project: (error: unknown) => unknown,
+  projectResult?: (result: unknown, args: unknown[]) => unknown
+): Factory {
   return new Proxy(native, {
     apply(target, receiver, dependencies) {
       const callable = Reflect.apply(target, receiver, dependencies);
       return new Proxy(callable, {
         apply(fn, context, args) {
           try {
-            return Reflect.apply(fn, context, args);
+            const result: unknown = Reflect.apply(fn, context, args);
+            return projectResult ? projectResult(result, args) : result;
           } catch (error) {
             throw project(error);
           }
@@ -4153,7 +4158,43 @@ const sqrtmDependencies: UnaryBundle<'createSqrtm'> & {
   createSqrtm: mathjsCreateSqrtm,
 };
 
-const mathjsCreateMedian: CompatFactoryExports['createMedian'] = factories.createMedian;
+function isEmptyStatisticsArray(value: unknown): boolean {
+  if (!Array.isArray(value)) return false;
+  for (const item of value) {
+    if (!isEmptyStatisticsArray(item)) return false;
+  }
+  return true;
+}
+
+function withSelectedMedianErrors<
+  Factory extends (...args: never[]) => (...args: never[]) => unknown,
+>(native: Factory, displayName: string): Factory {
+  return withSelectedCallErrors(
+    native,
+    (error) => {
+      if (error instanceof Error) {
+        const match = /^Cannot convert "([\s\S]*)" to a number$/.exec(error.message);
+        if (match) return new SyntaxError(`String "${match[1]}" is not a valid number`);
+      }
+      return error;
+    },
+    (result, args) => {
+      const [input] = args;
+      if (
+        Number.isNaN(result) &&
+        args.length === 1 &&
+        (isEmptyStatisticsArray(input) ||
+          (isMatrix(input) && (input as { size(): number[] }).size().includes(0)))
+      ) {
+        throw new Error(`Cannot calculate ${displayName} of an empty array`);
+      }
+      return result;
+    }
+  );
+}
+
+const mathjsCreateMedian: CompatFactoryExports['createMedian'] =
+  /* #__PURE__ */ withSelectedMedianErrors(factories.createMedian, 'median');
 const medianDependencies: UnaryBundle<'createMedian'> & {
   addDependencies: typeof addDependencies;
   compareDependencies: typeof compareDependencies;
@@ -4170,7 +4211,10 @@ const medianDependencies: UnaryBundle<'createMedian'> & {
   createMedian: mathjsCreateMedian,
 };
 
-const mathjsCreateMad: CompatFactoryExports['createMad'] = factories.createMad;
+const mathjsCreateMad: CompatFactoryExports['createMad'] = /* #__PURE__ */ withSelectedMedianErrors(
+  factories.createMad,
+  'median absolute deviation (mad)'
+);
 const madDependencies: UnaryBundle<'createMad'> & {
   absDependencies: typeof absDependencies;
   mapDependencies: typeof mapDependencies;
