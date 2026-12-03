@@ -1,0 +1,1 @@
+- Routed compatible BigNumber powers with safe integer exponents through native MathTS arithmetic.

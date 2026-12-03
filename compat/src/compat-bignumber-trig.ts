@@ -25,7 +25,7 @@ import {
   compatDecimalText,
   type CompatDecimalBigNumberCtor,
 } from './bignumber.js';
-import { INSTANCE_PRECISION_GETTER } from './compat-bignumber-instance.js';
+import { INSTANCE_PRECISION_GETTER, instanceConfigScope } from './compat-bignumber-instance.js';
 import { copyTrigFunctionSurface } from './compat-trig-complex.js';
 
 type ConfigSlice = Parameters<typeof runWithConfig>[0];
@@ -175,11 +175,10 @@ function ctorOfOperand(
   instanceCtor: CompatDecimalBigNumberCtor
 ): CompatDecimalBigNumberCtor {
   if (!(operand instanceof CompatBigNumber)) return instanceCtor;
-  if (operand instanceof instanceCtor) return instanceCtor;
   const operandCtor = (
     Object.getPrototypeOf(operand) as { constructor: CompatDecimalBigNumberCtor }
   ).constructor;
-  return operandCtor !== CompatBigNumber ? operandCtor : instanceCtor;
+  return operandCtor.prototype === CompatBigNumber.prototype ? instanceCtor : operandCtor;
 }
 
 /**
@@ -233,9 +232,9 @@ export function createCompatBigNumberTrigWrap(
 }
 
 /**
- * `x.pow(y)` of decimal.js for two BigNumbers, as mathjs 15.3.0 `pow` computes it: at the
- * precision of the class of `x`, with a result of that class. The native BigNumber differs
- * at the special values (`NaN^0` is `1`, `(-Infinity)^0.5` is `Infinity` in decimal.js).
+ * Evaluate BigNumber powers at the base constructor's precision. Use the native
+ * integer power path for safe integer exponents and retain Decimal rounding for
+ * the other exponent cases.
  *
  * @param x - The base.
  * @param y - The exponent.
@@ -244,15 +243,25 @@ export function createCompatBigNumberTrigWrap(
  */
 export function compatDecimalPow(
   x: { toString(): string },
-  y: { toString(): string },
+  y: { isInteger(): boolean; toString(): string },
   config: ConfigSlice
 ): unknown {
-  const fallback = config.precision ?? 64;
-  const precision = precisionOfOperand(x, fallback);
-  const Operand = decimalClassAt(precision);
-  const result = new Operand(compatDecimalText(x)).pow(new Operand(compatDecimalText(y)));
+  const precision = precisionOfOperand(x, config.precision ?? 64);
   const resultCtor = ctorOfOperand(x, CompatBigNumber);
-  return runWithConfig({ ...config, precision }, () => new resultCtor(result.valueOf()));
+  const base = compatDecimalText(x);
+  const exponent = compatDecimalText(y);
+  return runWithConfig({ ...config, precision }, () => {
+    if (y.isInteger() && Number.isSafeInteger(Number(exponent))) {
+      instanceConfigScope.enter();
+      try {
+        return CompatBigNumber.pow.call(resultCtor as typeof CompatBigNumber, base, exponent);
+      } finally {
+        instanceConfigScope.exit();
+      }
+    }
+    const Operand = decimalClassAt(precision);
+    return new resultCtor(new Operand(base).pow(new Operand(exponent)).valueOf());
+  });
 }
 
 /** Resolve atan2 quadrants at signed zero and infinity before native decimals normalize zero. */

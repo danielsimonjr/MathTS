@@ -344,7 +344,6 @@ export const createPow: LinalgFactory = /* #__PURE__ */ factory(
       'BigNumber, BigNumber': function (x: DecimalLike, y: DecimalLike) {
         // `x >= 0` of the mathjs source, a JavaScript comparison of a BigNumber and a number.
         if (y.isInteger() || jsGreaterOrEqual(x, 0) || config.predictable) {
-          // `x.pow(y)` of decimal.js (the BigNumber class of the scope is the compat class).
           return compatDecimalPow(x, y, config);
         } else {
           return complexPow(new Complex(x.toNumber(), 0), new Complex(y.toNumber(), 0));
