@@ -582,6 +582,22 @@ const FIRST_PARAMETER_ORDERS: ReadonlyMap<string, string[]> = new Map([
     ],
   ],
   ['factorial', SCALAR_OR_COLLECTION_ORDER],
+  ['sqrt', ['number', 'Complex', 'BigNumber', 'Unit', 'bigint', 'Fraction', 'string', 'boolean']],
+  [
+    'unaryMinus',
+    [
+      'number',
+      'Complex',
+      'BigNumber',
+      'bigint',
+      'Fraction',
+      'Unit',
+      'Array',
+      'Matrix',
+      'string',
+      'boolean',
+    ],
+  ],
   [
     'isPrime',
     ['number', 'BigNumber', 'bigint', 'Array', 'Matrix', 'Fraction', 'string', 'boolean'],
