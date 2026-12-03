@@ -58,6 +58,7 @@ export function matrixOwnDescriptor(
   return key === 'length' && descriptor?.configurable ? { ...descriptor, value: 2 } : descriptor;
 }
 
+/** Match the public matrix arity and recognize compatible matrix instances. */
 export function getMatrixProperty(
   target: object,
   key: PropertyKey,
