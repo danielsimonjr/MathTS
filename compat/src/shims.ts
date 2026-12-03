@@ -3,11 +3,7 @@ import { withMathjsArity } from './constructors-without-new.js';
 import { setFunctionMetadata, setFunctionShape, withTypedSurface } from './function-metadata.js';
 import { namedCompatSin as _sin, namedCompatCos as _cos } from './named-complex-trig.js';
 import { BigNumber as CompatBigNumber, compatDecimalResult } from './bignumber.js';
-import {
-  tooFewArgumentsError,
-  tooManyArgumentsError,
-  withFixedArity,
-} from './mathjs-parity-g02.js';
+import { tooFewArgumentsError, tooManyArgumentsError } from './mathjs-parity-g02.js';
 /**
  * mathjs Compatibility Shims
  *
@@ -90,7 +86,6 @@ import {
   ones as _factoryOnes,
   factory_transpose as _transpose,
   det as _det,
-  size as _size,
   factory_compatBridge,
   complex as _complex,
   isComplex as _isComplex,
@@ -498,12 +493,25 @@ export const zeros: TypedFunction = _factoryZeros as unknown as TypedFunction;
  */
 export const ones: TypedFunction = _factoryOnes as unknown as TypedFunction;
 
+function createCompatSize(): (value: unknown) => number[] {
+  const typed = createTyped({
+    BigNumber: CompatBigNumber,
+    Complex: CompatComplexBase,
+    DenseMatrix,
+    Fraction: mathjsFractionClass,
+  }) as ReturnType<typeof factory_compatBridge.createCompatTyped>;
+  const sizeOf = factory_compatBridge.compatFactoryExports().createSize({ typed });
+  const dispatch = typed('size', sizeOf.signatures);
+  return setFunctionShape(
+    (...args: unknown[]): number[] =>
+      args.length === 1 ? sizeOf(args[0]) : (dispatch(...args) as number[]),
+    'size',
+    2
+  );
+}
+
 /** Return the dimensions of a scalar, string, array, or matrix. */
-export const size = /* #__PURE__ */ setFunctionShape(
-  /* #__PURE__ */ withFixedArity('size', 1, _size),
-  'size',
-  2
-) as (value: unknown) => number[];
+export const size = /* #__PURE__ */ createCompatSize();
 
 // =============================================================================
 // Type Checking Shims
