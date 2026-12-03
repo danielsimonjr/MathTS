@@ -126,3 +126,40 @@ it('uses the left decimal constructor precision in typed scalar division and mul
     }
   }
 });
+
+it.each(['add', 'subtract', 'addScalar', 'subtractScalar', 'multiplyScalar', 'divideScalar'])(
+  'uses the receiver constructor precision in %s',
+  (name) => {
+    const a = create(all, { precision: 8 });
+    const b = createOracle({ precision: 8 });
+    const other = create(all, { precision: 15 });
+    const otherOracle = createOracle({ precision: 15 });
+    Reflect.set(a.BigNumber, 'precision', 3);
+    b.BigNumber.precision = 3;
+
+    const expectedOther = Reflect.get(otherOracle, 'BigNumber');
+    const expectedOwn = Reflect.get(b, 'BigNumber');
+    for (const [left, leftOracle, expectedCtor, oracleCtor] of [
+      [a.bignumber('1234.56'), b.bignumber('1234.56'), a.BigNumber, expectedOwn],
+      [
+        other.bignumber('1234.56'),
+        otherOracle.bignumber('1234.56'),
+        other.BigNumber,
+        expectedOther,
+      ],
+      [1, 1, a.BigNumber, expectedOwn],
+    ]) {
+      const actual = Reflect.apply(Reflect.get(a, name), a, [left, other.bignumber('0.12345')]) as {
+        valueOf(): string;
+        constructor: unknown;
+      };
+      const expected = Reflect.apply(Reflect.get(b, name), b, [
+        leftOracle,
+        otherOracle.bignumber('0.12345'),
+      ]) as typeof actual;
+      expect(actual.valueOf()).toBe(expected.valueOf());
+      expect(actual.constructor).toBe(expectedCtor);
+      expect(expected.constructor).toBe(oracleCtor);
+    }
+  }
+);
