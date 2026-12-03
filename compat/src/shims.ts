@@ -500,9 +500,11 @@ export const zeros: TypedFunction = _factoryZeros as unknown as TypedFunction;
 export const ones: TypedFunction = _factoryOnes as unknown as TypedFunction;
 
 /** Return the dimensions of a scalar, string, array, or matrix. */
-export const size = /* #__PURE__ */ withFixedArity('size', 1, _size) as (
-  value: unknown
-) => number[];
+export const size = /* #__PURE__ */ Object.defineProperty(
+  /* #__PURE__ */ withFixedArity('size', 1, _size),
+  'name',
+  { value: 'size' }
+) as (value: unknown) => number[];
 
 // =============================================================================
 // Type Checking Shims
@@ -514,9 +516,13 @@ export const size = /* #__PURE__ */ withFixedArity('size', 1, _size) as (
  * @param x - The value to check.
  * @returns `true` if `x` is a Complex.
  */
-export function isComplex_(x: unknown): x is Complex {
-  return _isComplex(x);
-}
+export const isComplex_ = /* #__PURE__ */ Object.defineProperty(
+  function isComplex_(x: unknown): x is Complex {
+    return _isComplex(x);
+  },
+  'name',
+  { value: 'isComplex' }
+);
 
 /**
  * Return `true` if `x` is a Fraction. This shim calls the core `isFraction` check.

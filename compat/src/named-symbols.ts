@@ -96,7 +96,9 @@ const compatIsSparseMatrix: (typeof instanceSymbols)['isSparseMatrix'] =
 const compatIsString: (typeof instanceSymbols)['isString'] = instanceSymbols.isString;
 const compatIsSymbolNode: (typeof instanceSymbols)['isSymbolNode'] = instanceSymbols.isSymbolNode;
 const compatIsUndefined: (typeof instanceSymbols)['isUndefined'] = instanceSymbols.isUndefined;
-const compatIsUnit: (typeof instanceSymbols)['isUnit'] = instanceSymbols.isUnit;
+const compatIsUnit: (typeof instanceSymbols)['isUnit'] = function isUnit(value: unknown) {
+  return instanceSymbols.isUnit(value);
+};
 const mathjsVersionExport: (typeof instanceSymbols)['version'] = instanceSymbols.version;
 
 export {

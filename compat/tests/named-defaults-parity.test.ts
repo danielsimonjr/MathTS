@@ -1,8 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import * as oracle from 'mathjs';
+import * as compat from '../src/index.js';
 import { all, config, create, evaluate, pickRandom, random, randomInt } from '../src/index.js';
 
 describe('named compatibility defaults', () => {
+  it.each(['arg', 'chain', 'config', 'isComplex', 'isUnit', 'size', 'zeta'] as const)(
+    'exposes the MathJS name on %s',
+    (name) => {
+      expect(compat[name].name).toBe(Reflect.get(oracle, name).name);
+    }
+  );
+
   it('exposes the standard defaults and rejects updates to the global config', () => {
     const upstreamConfig = Reflect.get(oracle, 'config') as typeof config;
     expect(config()).toEqual(upstreamConfig());
