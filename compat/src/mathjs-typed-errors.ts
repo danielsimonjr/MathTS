@@ -491,6 +491,19 @@ function mathjsExpected(
   return mergeExpected(matching, index);
 }
 
+// The compat factorial delegates to a native dispatcher with a dedicated bigint
+// signature. MathJS reaches bigint through conversion after its collection signatures.
+const FACTORIAL_INPUT_TYPES = [
+  'number',
+  'BigNumber',
+  'Array',
+  'Matrix',
+  'bigint',
+  'Fraction',
+  'string',
+  'boolean',
+];
+
 function sameMembers(a: readonly string[], b: readonly string[]): boolean {
   if (a.length !== b.length) return false;
   const members = new Set(a);
@@ -632,6 +645,10 @@ export function toMathjsTypedError(
   if (signatures && (own || index === 0)) {
     const rebuilt = mathjsExpected(signatures, own ? args : [], index);
     if (sameMembers(rebuilt, expected)) expected = rebuilt;
+  }
+
+  if (name === 'factorial' && index === 0 && sameMembers(expected, FACTORIAL_INPUT_TYPES)) {
+    expected = FACTORIAL_INPUT_TYPES.slice();
   }
 
   let message: string;

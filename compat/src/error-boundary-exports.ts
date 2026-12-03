@@ -16,6 +16,7 @@ import * as mathFunctions from '@danielsimonjr/mathts-functions';
 import { deepMap } from '@danielsimonjr/mathts-core/internal';
 import { withCompatComplexResults } from './complex-results.js';
 import { withMathjsErrors } from './error-mapping.js';
+import { toMathjsTypedError } from './mathjs-typed-errors.js';
 import { isMatrixLikeValue, keepSurface, withFractionRejection } from './mathjs-parity-g02.js';
 
 const columnBoundary: typeof mathFunctions.column = /* #__PURE__ */ withMathjsErrors(
@@ -26,9 +27,13 @@ const factorialBoundary: typeof mathFunctions.factorial = /* #__PURE__ */ (() =>
   const applyFactorial = (...args: unknown[]): unknown => {
     const input = args[0];
     if (args.length === 1 && (Array.isArray(input) || isMatrixLikeValue(input))) {
-      return deepMap(input, (entry: unknown) => scalar(entry));
+      return deepMap(input, (entry: unknown) => applyFactorial(entry));
     }
-    return scalar(...args);
+    try {
+      return scalar(...args);
+    } catch (error) {
+      throw toMathjsTypedError(error, mathFunctions.factorial, args, () => undefined);
+    }
   };
   return withMathjsErrors(
     keepSurface(mathFunctions.factorial, applyFactorial) as typeof mathFunctions.factorial
