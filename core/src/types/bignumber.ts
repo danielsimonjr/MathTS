@@ -25,6 +25,20 @@ export function isBigNumber(value: unknown): value is BigNumber {
   );
 }
 
+/** Place the radix point in coefficient digits without changing the digits' radix. */
+function fixedPointDigits(
+  digits: string,
+  point: number,
+  places = -1,
+  trimFraction = false
+): string {
+  const integer = point <= 0 ? '0' : digits.slice(0, point).padEnd(point, '0');
+  let fraction = point < 0 ? '0'.repeat(-point) + digits : digits.slice(point);
+  if (places >= 0) fraction = fraction.padEnd(places, '0').slice(0, places);
+  else if (trimFraction) fraction = fraction.replace(/0+$/, '');
+  return fraction ? integer + '.' + fraction : integer;
+}
+
 /** Convert native binary-exponent text to a rounded fixed-point radix string. */
 function fixedRadixFromScientific(text: string, radix: number, precision: number): string {
   const [mantissa, exponent] = text.split('p');
@@ -43,17 +57,7 @@ function fixedRadixFromScientific(text: string, radix: number, precision: number
     scale += excess;
   }
   const rounded = coefficient.toString(radix);
-  const point = rounded.length + scale;
-  let fixed: string;
-  if (point <= 0) {
-    fixed = '0.' + '0'.repeat(-point) + rounded;
-  } else if (point >= rounded.length) {
-    fixed = rounded + '0'.repeat(point - rounded.length);
-  } else {
-    fixed = rounded.slice(0, point) + '.' + rounded.slice(point);
-  }
-  if (fixed.includes('.')) fixed = fixed.replace(/\.?0+$/, '');
-  return prefix + fixed;
+  return prefix + fixedPointDigits(rounded, rounded.length + scale, undefined, true);
 }
 
 /**
@@ -912,20 +916,7 @@ export class BigNumber implements MathTSValue {
     const sign = this._sign === -1 ? '-' : '';
     const digits = coefficientDigits ?? this._coefficient.toString();
 
-    const point = digits.length + this._exponent;
-    let integer: string;
-    let fraction = '';
-    if (point <= 0) {
-      integer = '0';
-      fraction = '0'.repeat(-point) + digits;
-    } else if (point >= digits.length) {
-      integer = digits + '0'.repeat(this._exponent);
-    } else {
-      integer = digits.slice(0, point);
-      fraction = digits.slice(point);
-    }
-    if (!allDigits) fraction = dp > 0 ? fraction.padEnd(dp, '0').slice(0, dp) : '';
-    return sign + integer + (fraction ? '.' + fraction : '');
+    return sign + fixedPointDigits(digits, digits.length + this._exponent, dp);
   }
 
   /**
@@ -1193,13 +1184,12 @@ export class BigNumber implements MathTSValue {
 
     const scale = r ** BigInt(digits);
     const scaled = (2n * num * scale + den) / (2n * den); // round half-up
-    let text = scaled.toString(radix).padStart(digits + 1, '0');
-    if (digits > 0) {
-      const head = text.slice(0, text.length - digits);
-      const tail = text.slice(text.length - digits).replace(/0+$/, '');
-      text = tail ? `${head}.${tail}` : head;
-    }
-    return (this._sign < 0 ? '-' : '') + prefix + text;
+    const text = scaled.toString(radix);
+    return (
+      (this._sign < 0 ? '-' : '') +
+      prefix +
+      fixedPointDigits(text, text.length - digits, undefined, true)
+    );
   }
 
   // ============================================================
