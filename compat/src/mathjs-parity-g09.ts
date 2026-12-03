@@ -4,6 +4,7 @@
  * native behavior; these adapters match mathjs 15.3.0 at the public compat surface.
  */
 
+import { keepSurface } from './mathjs-parity-g02.js';
 import { DimensionError } from '@danielsimonjr/mathts-core';
 import { COMPAT_MATRIX_WRAPPER, isCompatWrappedMatrix } from './compat-matrix-model.js';
 import {
@@ -61,26 +62,6 @@ const MATHJS_DENSE_MATRIX_NAME = 'BridgeDenseMatrix';
 
 function apply(fn: UnaryLike, args: unknown[]): unknown {
   return (fn as (...args: unknown[]) => unknown)(...args);
-}
-
-function keepSurface<T extends (...args: unknown[]) => unknown>(from: UnaryLike, to: T): T {
-  try {
-    Object.defineProperty(to, 'name', { value: from.name, configurable: true });
-    Object.defineProperty(to, 'length', { value: from.length, configurable: true });
-  } catch {
-    // exotic functions may refuse a name/length redefine
-  }
-  for (const key of Reflect.ownKeys(from)) {
-    if (key === 'prototype' || Object.prototype.hasOwnProperty.call(to, key)) continue;
-    const desc = Object.getOwnPropertyDescriptor(from, key);
-    if (!desc) continue;
-    try {
-      Object.defineProperty(to, key, desc);
-    } catch {
-      // skip non-configurable exotic keys
-    }
-  }
-  return to;
 }
 
 function isBridgeDenseMatrix(value: unknown): value is BridgeMatrixMutable {
