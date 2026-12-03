@@ -892,6 +892,16 @@ export class BigNumber implements MathTSValue {
       // always uses decimal notation rather than scientific notation).
       return this.toFixedInternal(undefined);
     }
+    const rounded = this.roundDecimalPlaces(decimalPlaces, roundingMode, maxPlaces);
+    const fixed = rounded.toFixedInternal(decimalPlaces);
+    return rounded._sign === 0 && this._sign < 0 ? '-' + fixed : fixed;
+  }
+
+  protected roundDecimalPlaces(
+    decimalPlaces: number,
+    roundingMode?: number,
+    maxPlaces?: number
+  ): BigNumber {
     if (
       maxPlaces !== undefined &&
       (!Number.isInteger(decimalPlaces) || decimalPlaces < 0 || decimalPlaces > maxPlaces)
@@ -900,9 +910,7 @@ export class BigNumber implements MathTSValue {
     }
     const mode =
       roundingMode === undefined ? globalConfig.rounding : decimalRoundingFromCode(roundingMode);
-    const rounded = this.round(decimalPlaces, mode);
-    const fixed = rounded.toFixedInternal(decimalPlaces);
-    return rounded._sign === 0 && this._sign < 0 ? '-' + fixed : fixed;
+    return this.round(decimalPlaces, mode);
   }
 
   private toFixedInternal(decimalPlaces: number | undefined): string {

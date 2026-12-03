@@ -171,7 +171,7 @@ class CompatBigNumber extends NativeBigNumber {
   declare naturalLogarithm: NativeBigNumber['ln'];
   declare sine: NativeBigNumber['sin'];
   declare tangent: NativeBigNumber['tan'];
-  declare toDP: NativeBigNumber['toDecimalPlaces'];
+  declare toDP: CompatBigNumber['toDecimalPlaces'];
   declare toSD: CompatBigNumber['toSignificantDigits'];
 
   /** Add two operands with Decimal's signed-zero convention. */
@@ -313,12 +313,9 @@ class CompatBigNumber extends NativeBigNumber {
     return new Ctor('-0');
   }
 
-  override toDecimalPlaces(
-    ...args: Parameters<NativeBigNumber['toDecimalPlaces']>
-  ): NativeBigNumber {
-    return args[0] === undefined && negativeZeros.has(this)
-      ? this.round()
-      : super.toDecimalPlaces(...args);
+  override toDecimalPlaces(places?: number, mode?: number): NativeBigNumber {
+    const Ctor = this.constructor as typeof CompatBigNumber;
+    return new Ctor(places === undefined ? this : super.roundDecimalPlaces(places, mode, 1e9));
   }
 
   static sqrt(value: DecimalTranscendentalInput): CompatBigNumber {

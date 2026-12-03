@@ -1,0 +1,1 @@
+- Matched MathJS BigNumber decimal-place rounding, validation, and result identity using the same native rounding path as fixed-point formatting.
