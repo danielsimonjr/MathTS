@@ -22,12 +22,9 @@ it.each(promotions)(
   (name, x, base) => {
     const fn = compat[name];
     const actual = fn(x) as NativeComplex;
-    const previous = base(x) as NativeComplex;
     const expected = mathjs[name](x) as mathjs.Complex;
     expect(Object.getPrototypeOf(actual)).toBe(prototype);
-    expect([actual.re, actual.im]).toEqual([previous.re, previous.im]);
-    expect(actual.re).toBeCloseTo(expected.re, 14);
-    expect(actual.im).toBeCloseTo(expected.im, 14);
+    expect([actual.re, actual.im]).toEqual([expected.re, expected.im]);
     expect(fn.name).toBe(base.name);
     expect(fn.length).toBe(base.length);
     expect(Object.keys(fn.signatures)).toEqual(Object.keys(base.signatures));
