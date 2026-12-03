@@ -28,15 +28,9 @@
   "re: mathjs rejects 2 argument(s) on the pool",
   "unit: mathjs rejects 2 argument(s) on the pool",
   "zeta: mathjs rejects 2 argument(s) on the pool",
-  "{\"matrix\":\"Array\"} createUnit(\"knot\", {definition: \"0.514444444 m/s\", aliases: [\"knots\", \"kt\", \"kts\"]})",
-  "{\"matrix\":\"Array\"} createUnit(\"mph\", \"1 mile/hour\")",
-  "{\"number\":\"BigNumber\"} createUnit(\"knot\", {definition: \"0.514444444 m/s\", aliases: [\"knots\", \"kt\", \"kts\"]})",
-  "{\"number\":\"BigNumber\"} createUnit(\"mph\", \"1 mile/hour\")",
   "{\"number\":\"BigNumber\"} partitionSelect([\"C\", \"B\", \"A\", \"D\"], 1, compareText)",
   "{\"number\":\"BigNumber\"} partitionSelect([5, 10, 1], 2)",
   "{\"number\":\"BigNumber\"} reshape([1, 2, 3, 4], [-1, 2])",
   "{\"number\":\"BigNumber\"} rotate([1, 0, 0], unit(\"90deg\"), [0, 0, 1])",
-  "{\"number\":\"BigNumber\"} rotate(matrix([1, 0, 0]), unit(\"90deg\"), matrix([0, 0, 1]))",
-  "{} createUnit(\"knot\", {definition: \"0.514444444 m/s\", aliases: [\"knots\", \"kt\", \"kts\"]})",
-  "{} createUnit(\"mph\", \"1 mile/hour\")"
+  "{\"number\":\"BigNumber\"} rotate(matrix([1, 0, 0]), unit(\"90deg\"), matrix([0, 0, 1]))"
 ]

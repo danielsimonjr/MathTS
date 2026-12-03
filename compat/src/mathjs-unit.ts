@@ -297,6 +297,10 @@ export function wrapCompatUnitSources<T extends LocalUnitSources>(
       delete sources.Unit.UNITS[name];
     }
   }
+  // MathJS leaves these velocity aliases available for user-defined units.
+  for (const name of ['knot', 'knots', 'mph']) {
+    delete sources.Unit.UNITS[name];
+  }
   const builtinUnitKeys = new Set(Object.keys(sources.Unit.UNITS));
   const Unit = wrapCompatUnitClass(sources.Unit, registeredNames);
   // `createUnit` keeps protecting every native name (#739); only a direct
@@ -355,35 +359,9 @@ export function wrapCompatUnitSources<T extends LocalUnitSources>(
       throw toMathjsError(error);
     }
   };
-  /** Core ships these; mathjs 15.3.0 embedded `createUnit` examples define them (#1776). */
-  const coreUnitsDefinedByMathjsDocs = new Set(['knot', 'mph']);
-
   const wrappedCreateUnit = (...args: unknown[]) => {
     if (typeof args[0] === 'string' && args.length >= 2) {
       args[1] = normalizeCreateUnitDefinitionArg(args[1]);
-    }
-    const head = args[0];
-    const optionsArg =
-      head && typeof head === 'object' && !Array.isArray(head)
-        ? args[1]
-        : args.length >= 3
-          ? args[2]
-          : args[1];
-    const overrideRequested =
-      typeof optionsArg === 'object' &&
-      optionsArg !== null &&
-      (optionsArg as { override?: boolean }).override === true;
-    if (
-      !overrideRequested &&
-      typeof head === 'string' &&
-      coreUnitsDefinedByMathjsDocs.has(head) &&
-      !registeredNames.has(head) &&
-      (builtinUnitKeys.has(head) || Object.hasOwn(Unit.UNITS, head))
-    ) {
-      rememberCreateUnitNames(args, registeredNames);
-      const units = Unit.UNITS as Record<string, unknown>;
-      for (const alias of readCreateUnitAliasList(args[1])) units[alias] = head;
-      return undefined;
     }
     try {
       insideCreateUnit = true;
