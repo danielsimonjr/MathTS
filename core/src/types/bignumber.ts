@@ -1159,7 +1159,7 @@ export class BigNumber implements MathTSValue {
       const shift = bits - exponent;
       const numerator = shift >= 0 ? num << BigInt(shift) : num;
       const denominator = shift >= 0 ? den : den << BigInt(-shift);
-      let scaled = this.roundedQuotient(numerator, denominator, rounding);
+      let scaled = this.#roundedQuotient(numerator, denominator, rounding);
       if (scaled === 2n << BigInt(bits)) {
         scaled >>= 1n;
         exponent++;
@@ -1298,11 +1298,15 @@ export class BigNumber implements MathTSValue {
    * Multiplication
    */
   multiply(other: Scalar | BigNumber | number | string): BigNumber {
-    return this.multiplyAtPrecision(this.ensureBigNumber(other), globalConfig.precision);
+    return this.#multiply(this.ensureBigNumber(other), globalConfig.precision);
   }
 
   /** Multiply at an explicit significant-digit precision, using the configured rounding mode. */
-  multiplyAtPrecision(b: BigNumber, precision: number): BigNumber {
+  multiplyAtPrecision(other: BigNumber, precision: number): BigNumber {
+    return this.#multiply(other, precision);
+  }
+
+  #multiply(b: BigNumber, precision: number): BigNumber {
     if (this._isNaN || b._isNaN) return BigNumber.#allocate(0, 0n, 0, true);
     if (this._isInfinite || b._isInfinite) {
       if (this._sign === 0 || b._sign === 0) return BigNumber.#allocate(0, 0n, 0, true); // 0 * Infinity = NaN
@@ -1835,7 +1839,7 @@ export class BigNumber implements MathTSValue {
         : BigNumber.fromNumber(0);
     }
     const [numerator, denominator] = this.alignExponents(unit);
-    const multiple = signedQuotient.roundedQuotient(numerator, denominator, rounding);
+    const multiple = signedQuotient.#roundedQuotient(numerator, denominator, rounding);
     return this.normalize(this._sign, multiple * unit._coefficient, unit._exponent);
   }
 
@@ -1850,11 +1854,11 @@ export class BigNumber implements MathTSValue {
 
     const shift = targetExp - this._exponent;
     const divisor = BigInt(10) ** BigInt(shift);
-    const rounded = this.roundedQuotient(this._coefficient, divisor, mode);
+    const rounded = this.#roundedQuotient(this._coefficient, divisor, mode);
     return this.normalize(this._sign, rounded, targetExp);
   }
 
-  private roundedQuotient(numerator: bigint, denominator: bigint, mode: RoundingMode): bigint {
+  #roundedQuotient(numerator: bigint, denominator: bigint, mode: RoundingMode): bigint {
     const quotient = numerator / denominator;
     const roundUp = this.shouldRound(
       numerator % denominator,
