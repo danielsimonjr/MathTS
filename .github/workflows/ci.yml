@@ -348,11 +348,12 @@ jobs:
       # compat create() keeps its instance and prototype levels in V8 fast mode (#1200). The
       # parity-name check needs no build, the internal-name check reads functions/dist (#1216); the fast-mode test imports compat/dist and reads
       # %HasFastProperties, so it is a direct `node` call, not a vitest file.
-      - name: compat parity-names generator check
+      - name: compat generated metadata checks
         if: steps.changes.outputs.docs_only != 'true'
         run: |
           node compat/scripts/gen-parity-names.mjs --check
           node compat/scripts/gen-internal-names.mjs --check
+          node compat/scripts/gen-mathjs-help-docs.mjs --check
 
       - name: compat fast-instance test
         if: steps.changes.outputs.docs_only != 'true'
