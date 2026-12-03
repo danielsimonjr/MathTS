@@ -188,6 +188,7 @@ const FACTORY_TYPED_POOL_OPS = new Set([
   'nullish',
   'boolean',
   'not',
+  'range',
   'and',
   'or',
   'xor',
