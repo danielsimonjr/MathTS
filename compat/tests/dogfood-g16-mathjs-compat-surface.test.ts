@@ -34,7 +34,7 @@ describe('G16 dogfood — mathjs compat surface', () => {
     expect(fMt('ab')).toBe('abab');
   });
 
-  it('#732 math.compile aliases compileExpr', () => {
+  it('#732 math.compile evaluates scoped expressions like MathJS', () => {
     const mt = create(all);
     const mj = mjCreate(mjAll);
     expect(mj.compile('2+3').evaluate()).toBe(5);
@@ -233,9 +233,18 @@ describe('G16 dogfood — mathjs compat surface', () => {
     expect(mjIs.isTypedFunction(fMj)).toBe(true);
   });
 
-  it('#732 compile is the same function as compileExpr', () => {
+  it('#732 compileExpr still accepts explicit evaluation policy options', () => {
     const mt = create(all);
-    expect(mt.compile).toBe((mt as unknown as { compileExpr: unknown }).compileExpr);
+    const expression = 'x^2';
+    const scope = { x: 3 };
+    const options = { safe: true };
+
+    expect(mt.compileExpr(expression, options).evaluate(scope)).toBe(
+      mt.compile(expression).evaluate(scope)
+    );
+    expect(() => Reflect.apply(mt.compile, undefined, [expression, options])).toThrow(
+      'Too many arguments in function compile'
+    );
   });
 
   it('#733 subset assignment matches mathjs and leaves the original', () => {
