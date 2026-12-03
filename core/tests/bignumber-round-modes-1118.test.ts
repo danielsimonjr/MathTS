@@ -179,6 +179,17 @@ it('formats radix precision and finds bounded rational approximations (#1876)', 
   expect(() => x.toFraction(0)).toThrow();
 });
 
+it('multiplies at an explicit precision without changing the configured precision', () => {
+  BigNumber.config({ precision: 5, rounding: 'halfEven' });
+  const x = new BigNumber('1.25');
+  const y = new BigNumber('17');
+  expect(x.multiplyAtPrecision(y, 3).toString()).toBe('21.2');
+  expect(x.multiply(y).toString()).toBe('21.25');
+  expect(BigNumber.precision).toBe(5);
+  expect(new BigNumber(Infinity).multiplyAtPrecision(y, 3).toString()).toBe('Infinity');
+  expect(new BigNumber(Infinity).multiplyAtPrecision(new BigNumber(0), 3).isNaN()).toBe(true);
+});
+
 it('stores one canonical zero exponent when rounding to an integer', () => {
   const rounded = new BigNumber('2.25').round(0);
   expect(rounded).toEqual(new BigNumber(2));
