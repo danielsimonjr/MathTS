@@ -21,6 +21,18 @@ import {
   subset,
 } from '../../src/index.js';
 
+it.each([
+  ['ArgumentsError', ArgumentsError],
+  ['DimensionError', DimensionError],
+  ['IndexError', IndexError],
+] as const)('matches the MathJS constructor length descriptor for %s', (name, named) => {
+  const instance = Reflect.get(create(all), name);
+  const reference = Reflect.get(mathjs, name);
+  const expected = Object.getOwnPropertyDescriptor(reference, 'length');
+  expect(Object.getOwnPropertyDescriptor(named, 'length')).toEqual(expected);
+  expect(Object.getOwnPropertyDescriptor(instance, 'length')).toEqual(expected);
+});
+
 function shape(error: Error) {
   const properties = Object.getOwnPropertyDescriptors(error);
   // Stack frame paths necessarily differ between the implementations.
