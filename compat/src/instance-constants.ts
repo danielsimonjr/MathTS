@@ -1,4 +1,4 @@
-import { isBigNumber } from '@danielsimonjr/mathts-core';
+import { BigNumber as NativeBigNumber, isBigNumber } from '@danielsimonjr/mathts-core';
 import { BigNumber, compatDecimalResult } from './bignumber.js';
 import { evaluate, factory_compatBridge, runWithConfig } from '@danielsimonjr/mathts-functions';
 import { MATHJS_UNIT_CONSTANTS } from './parity-names.generated.js';
@@ -45,14 +45,13 @@ export function configuredMathjsConstant(
   return compatDecimalResult(
     runWithConfig(config, () => {
       // MathJS rounds each operation in (sqrt(5) + 1) / 2 at the configured precision.
-      if (canonical === 'phi') return new BigNumberCtor(5).sqrt().add(1).divide(2);
+      if (canonical === 'phi') return new NativeBigNumber(5).sqrt().add(1).divide(2);
       const result: unknown = evaluate(canonical === 'tau' ? 'pi' : canonical);
       if (!isBigNumber(result)) {
         throw new TypeError(`Expected a BigNumber constant for ${canonical}`);
       }
       // MathJS derives tau by doubling the already rounded pi.
-      const decimal = new BigNumberCtor(result);
-      return canonical === 'tau' ? decimal.multiply(2) : decimal;
+      return canonical === 'tau' ? result.multiply(2) : result;
     }),
     BigNumberCtor
   ) as BigNumber;
