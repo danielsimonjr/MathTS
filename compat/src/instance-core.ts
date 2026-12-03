@@ -75,6 +75,7 @@ import {
   type WiredCompatInstance,
 } from './instance-api.js';
 import { applyMathjsErrorBoundaries, toMathjsError, withMathjsErrors } from './error-mapping.js';
+import { factorial as compatFactorial } from './error-boundary-exports.js';
 import { bindInstanceSerialization } from './serialization.js';
 import { parseMathjsNumberLiteral } from './mathjs-number-literal.js';
 import { wrapCompatUnitSources } from './mathjs-unit.js';
@@ -1075,6 +1076,7 @@ export function createCompatInstance(
     ...compatTrigOverrides,
     bernoulli: compatBernoulli,
     erf: compatErf,
+    factorial: compatFactorial,
     gamma: withMatrixMapHintOnUnary('gamma', withFractionRejection(compatGamma, 1)),
     nthRoots: namedCompatNthRoots,
     // #1587: count of a boolean is the string length; size/inv take one argument.
