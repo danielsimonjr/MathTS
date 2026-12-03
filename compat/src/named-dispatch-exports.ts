@@ -86,6 +86,10 @@ const forwardedLog2: Reexports['log2'] = /* #__PURE__ */ forward('log2');
 const forwardedLog10: Reexports['log10'] = /* #__PURE__ */ forward('log10');
 const forwardedLog1p: Reexports['log1p'] = /* #__PURE__ */ forward('log1p');
 const forwardedAbs: Arithmetic.CompatAbs = /* #__PURE__ */ forward('abs');
+export const namedCount: Reexports['count'] = /* #__PURE__ */ forward('count');
+export const namedNumber: Reexports['number'] = /* #__PURE__ */ forward('number');
+export const namedNumeric: Reexports['numeric'] = /* #__PURE__ */ forward('numeric');
+
 const forwardedSign: Reexports['sign'] = /* #__PURE__ */ forward('sign');
 const forwardedSquare: Reexports['square'] = /* #__PURE__ */ forward('square');
 const forwardedCube: Reexports['cube'] = /* #__PURE__ */ forward('cube');

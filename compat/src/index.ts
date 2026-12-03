@@ -1927,8 +1927,11 @@ export * from './constant-factory-exports.js';
 export { namedDiag as diag } from './named-dispatch-exports.js';
 export {
   namedCompareNatural as compareNatural,
+  namedCount as count,
   namedErf as erf,
   namedGamma as gamma,
+  namedNumber as number,
+  namedNumeric as numeric,
 } from './named-dispatch-exports.js';
 export * from './named-physical-constants.generated.js';
 
