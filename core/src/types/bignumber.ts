@@ -784,15 +784,20 @@ export class BigNumber implements MathTSValue {
   }
 
   toString(): string {
+    if (this._sign === 0 && !this._isNaN) return '0';
+    return this.formatNotation(globalConfig.toExpNeg, globalConfig.toExpPos);
+  }
+
+  protected formatNotation(toExpNeg: number, toExpPos: number): string {
     if (this._isNaN) return 'NaN';
     if (this._isInfinite) return this._sign === 1 ? 'Infinity' : '-Infinity';
-    if (this._sign === 0) return '0';
+    if (this._sign === 0) return toExpNeg >= 0 || toExpPos <= 0 ? '0e+0' : '0';
 
     const sign = this._sign === -1 ? '-' : '';
     const digits = this._coefficient.toString();
 
     const order = digits.length - 1 + this._exponent;
-    if (order >= globalConfig.toExpPos || order <= globalConfig.toExpNeg) {
+    if (order >= toExpPos || order <= toExpNeg) {
       return this.toExponential();
     }
 
