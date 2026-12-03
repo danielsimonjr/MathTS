@@ -784,7 +784,7 @@
     },
     "map": {
       "signatures": 6,
-      "ok": 5,
+      "ok": 3,
       "native": "typed",
       "owner": "functions"
     },
@@ -2226,6 +2226,30 @@
         "args": "cx(0,0)",
         "mathjs": "{\"k\":\"Complex\",\"v\":[\"Infinity\",\"Infinity\"]}",
         "native": "{\"k\":\"Complex\",\"v\":[\"-Infinity\",0]}"
+      }
+    },
+    {
+      "fn": "map",
+      "sig": "Matrix,Array,...Array|Matrix|function",
+      "cls": "value-differs",
+      "verdict": "native-better",
+      "note": "Elementwise addition includes implicit zeros, as in NumPy. With a sparse first operand, MathJS 15.3.0 loses the computed entries and returns zeros; native retains the values.",
+      "sample": {
+        "args": "sparse([[1,2],[3,4]]), [[1,2],[3,4]], dense([1,2]), x=>add(x,1)",
+        "mathjs": "{\"k\":\"SparseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":0}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":0}]}]}",
+        "native": "{\"k\":\"SparseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":2},{\"k\":\"number\",\"v\":3}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":4},{\"k\":\"number\",\"v\":5}]}]}"
+      }
+    },
+    {
+      "fn": "map",
+      "sig": "Matrix,Matrix,...Array|Matrix|function",
+      "cls": "value-differs",
+      "verdict": "native-better",
+      "note": "Elementwise addition includes implicit zeros, as in NumPy. With a sparse first operand, MathJS 15.3.0 loses the computed entries and returns zeros; native retains the values.",
+      "sample": {
+        "args": "sparse([[1,2],[3,4]]), sparse([[1,2],[3,4]]), dense([1,2]), x=>add(x,1)",
+        "mathjs": "{\"k\":\"SparseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":0}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":0},{\"k\":\"number\",\"v\":0}]}]}",
+        "native": "{\"k\":\"SparseMatrix\",\"v\":[{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":2},{\"k\":\"number\",\"v\":3}]},{\"k\":\"Array\",\"v\":[{\"k\":\"number\",\"v\":4},{\"k\":\"number\",\"v\":5}]}]}"
       }
     },
     {

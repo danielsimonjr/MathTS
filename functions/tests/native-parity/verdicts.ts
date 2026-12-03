@@ -175,6 +175,16 @@ export const VERDICTS: Readonly<Record<string, VerdictNote>> = {
     'a negative precision (-3); mathjs prints "i" for 2+i, which drops the real part; see ' +
       'format(any,BigNumber)'
   ),
+  'map(Matrix,Array,...Array|Matrix|function)': v(
+    'native-better',
+    'Elementwise addition includes implicit zeros, as in NumPy. With a sparse first operand, ' +
+      'MathJS 15.3.0 loses the computed entries and returns zeros; native retains the values.'
+  ),
+  'map(Matrix,Matrix,...Array|Matrix|function)': v(
+    'native-better',
+    'Elementwise addition includes implicit zeros, as in NumPy. With a sparse first operand, ' +
+      'MathJS 15.3.0 loses the computed entries and returns zeros; native retains the values.'
+  ),
   'map(Matrix,function)': v(
     'native-better',
     'map(A, f)[i,j] is f(A[i,j], [i,j], A) by definition. The sample callback returns an array ' +

@@ -13,6 +13,7 @@ interface MatrixType {
   get(index: number[]): unknown;
   create(data?: unknown[], datatype?: string): MatrixType;
   datatype(): string;
+  storage?(): string;
   valueOf(): unknown[];
   _data?: unknown[];
   _size?: number[];
@@ -194,6 +195,10 @@ export const createMap = /* #__PURE__ */ factory(
       const index: number[] | null = callbackUsesIndex ? [] : null;
       const resultsArray = iterate(arrays, 0);
       if (isMat(firstCollection)) {
+        if (firstCollection.storage?.() === 'sparse') {
+          // The constructor encodes the dense callback results as sparse values and indices.
+          return firstCollection.create(resultsArray);
+        }
         const resultsMatrix = firstCollection.create();
         resultsMatrix._data = resultsArray;
         resultsMatrix._size = finalSize;
