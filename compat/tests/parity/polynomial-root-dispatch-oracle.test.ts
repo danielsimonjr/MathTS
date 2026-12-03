@@ -31,3 +31,12 @@ it('matches the types, values and errors for mixed polynomial coefficients', () 
   expect(results(compat as unknown as typeof mathjs)).toEqual(expected);
   expect(results(compat.create(compat.all) as unknown as typeof mathjs)).toEqual(expected);
 });
+
+it('matches the documented cubic expression under BigNumber configuration', () => {
+  const instance = compat.create(compat.all, { number: 'BigNumber' });
+  const oracle = mathjs.create(mathjs.all, { number: 'BigNumber' });
+  const expression = 'a = polynomialRoot(-6, 11, -6, 1)';
+  expect(instance.format(instance.evaluate(expression), { precision: 14 })).toBe(
+    oracle.format(oracle.evaluate(expression), { precision: 14 })
+  );
+});

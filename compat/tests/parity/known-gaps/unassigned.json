@@ -362,7 +362,6 @@
   "{\"matrix\":\"Array\"} random([2, 3])",
   "{\"matrix\":\"Array\"} randomInt(10, 20)",
   "{\"matrix\":\"Array\"} randomInt([2, 3], 10)",
-  "{\"number\":\"BigNumber\"} a = polynomialRoot(-6, 11, -6, 1)",
   "{\"number\":\"BigNumber\"} createUnit(\"knot\", {definition: \"0.514444444 m/s\", aliases: [\"knots\", \"kt\", \"kts\"]})",
   "{\"number\":\"BigNumber\"} createUnit(\"mph\", \"1 mile/hour\")",
   "{\"number\":\"BigNumber\"} nthRoots(1, 3)",
