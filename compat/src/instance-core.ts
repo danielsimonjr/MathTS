@@ -35,6 +35,7 @@ import {
 } from './bignumber.js';
 import {
   instanceConfigScope,
+  isValidInstancePrecision,
   createCompatDiag,
   normalizeCompatRangeResult,
 } from './compat-bignumber-instance.js';
@@ -1451,6 +1452,7 @@ export function createCompatInstance(
     (name) => originalSurface[name] === functionsNamespace[name],
     instanceBigNumberClass
   );
+  const deferInvalidPrecision = !isValidInstancePrecision(currentConfig.precision);
   const expressionConstants: Record<string, () => unknown> = {};
   for (const name of overriddenNames) {
     if (name === 'range') {
@@ -1605,7 +1607,7 @@ export function createCompatInstance(
     const readConstant = Object.hasOwn(constantReaders, key) ? constantReaders[key] : undefined;
     if (readConstant) {
       Object.defineProperty(instance, key, {
-        value: readConstant(),
+        value: deferInvalidPrecision ? flat[key] : readConstant(),
         writable: true,
         enumerable: true,
         configurable: true,
@@ -1745,6 +1747,40 @@ export function createCompatInstance(
     instance.random = guardedRandom;
     flat.random = guardedRandom;
     expressionConstants.random = () => instance.random;
+  }
+
+  // Keep setup independent of Decimal when the initial config cannot initialize it.
+  // These public properties resolve again after a successful precision update.
+  if (deferInvalidPrecision) {
+    const deferDecimalProperty = (key: string, read: () => unknown): void => {
+      const set = (value: unknown): void => {
+        if (Object.isFrozen(instance)) {
+          throw new TypeError(`Cannot assign to read only property '${key}' of object`);
+        }
+        Object.defineProperty(instance, key, {
+          value,
+          writable: true,
+          enumerable: true,
+          configurable: true,
+        });
+      };
+      Object.defineProperty(instance, key, {
+        enumerable: true,
+        configurable: true,
+        get() {
+          void instanceBigNumberClass.precision;
+          return read();
+        },
+        set,
+      });
+    };
+    for (const [key, read] of Object.entries(constantReaders)) {
+      if (Object.hasOwn(instance, key)) deferDecimalProperty(key, read);
+    }
+    for (const key of ['BigNumber', 'bignumber']) {
+      const value = instance[key];
+      if (Object.hasOwn(instance, key)) deferDecimalProperty(key, () => value);
+    }
   }
 
   return instance as unknown as MathInstance;
