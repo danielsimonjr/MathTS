@@ -74,6 +74,11 @@ const forwardedAdd: Arithmetic.CompatAdd = /* #__PURE__ */ forward('add');
 const forwardedSubtract: Arithmetic.CompatSubtract = /* #__PURE__ */ forward('subtract');
 const forwardedMultiply: Arithmetic.CompatMultiply = /* #__PURE__ */ forward('multiply');
 const forwardedDivide: Arithmetic.CompatTypedArithmetic = /* #__PURE__ */ forward('divide');
+export const namedIdentity: typeof import('./shims.js').identity =
+  /* #__PURE__ */ forward('identity');
+export const namedOnes: typeof import('./shims.js').ones = /* #__PURE__ */ forward('ones');
+export const namedZeros: typeof import('./shims.js').zeros = /* #__PURE__ */ forward('zeros');
+
 const forwardedMod: Reexports['mod'] = /* #__PURE__ */ forward('mod');
 const forwardedPow: Arithmetic.CompatTypedArithmetic = /* #__PURE__ */ forward('pow');
 const forwardedSqrt: Arithmetic.CompatSqrt = /* #__PURE__ */ forward('sqrt');
