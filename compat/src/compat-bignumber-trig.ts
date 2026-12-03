@@ -20,7 +20,11 @@
 import { Decimal } from 'decimal.js';
 import { isBigNumber } from '@danielsimonjr/mathts-core';
 import { runWithConfig } from '@danielsimonjr/mathts-functions';
-import { BigNumber as CompatBigNumber, type CompatDecimalBigNumberCtor } from './bignumber.js';
+import {
+  BigNumber as CompatBigNumber,
+  compatDecimalText,
+  type CompatDecimalBigNumberCtor,
+} from './bignumber.js';
 import { INSTANCE_PRECISION_GETTER } from './compat-bignumber-instance.js';
 import { copyTrigFunctionSurface } from './compat-trig-complex.js';
 
@@ -196,7 +200,10 @@ export function createCompatBigNumberTrigWrap(
     const instancePrec = precisionOfClass(instanceCtor, configSlice.precision ?? 64);
     const operandPrec = precisionOfOperand(operand, instancePrec);
     const Operand = decimalClassAt(operandPrec);
-    const result = compute.run(new Operand(operand.toString()), decimalClassAt(instancePrec));
+    const result = compute.run(
+      new Operand(compatDecimalText(operand)),
+      decimalClassAt(instancePrec)
+    );
     const ownedByOperand = compute.owner === 'operand';
     const resultCtor = ownedByOperand ? ctorOfOperand(operand, instanceCtor) : instanceCtor;
     // The text of a decimal.js value is exact, and the result already has the
@@ -204,7 +211,7 @@ export function createCompatBigNumberTrigWrap(
     // another instance's precision.
     return runWithConfig(
       { ...configSlice, precision: ownedByOperand ? operandPrec : instancePrec },
-      () => new resultCtor(result.toString())
+      () => new resultCtor(result.valueOf())
     );
   };
 
@@ -243,7 +250,18 @@ export function compatDecimalPow(
   const fallback = config.precision ?? 64;
   const precision = precisionOfOperand(x, fallback);
   const Operand = decimalClassAt(precision);
-  const result = new Operand(x.toString()).pow(new Operand(y.toString()));
+  const result = new Operand(compatDecimalText(x)).pow(new Operand(compatDecimalText(y)));
   const resultCtor = ctorOfOperand(x, CompatBigNumber);
-  return runWithConfig({ ...config, precision }, () => new resultCtor(result.toString()));
+  return runWithConfig({ ...config, precision }, () => new resultCtor(result.valueOf()));
+}
+
+/** Resolve atan2 quadrants at signed zero and infinity before native decimals normalize zero. */
+export function compatDecimalAtan2Boundary(
+  y: string | number,
+  x: string | number,
+  instanceCtor: CompatDecimalBigNumberCtor,
+  fallbackPrecision: number
+): string {
+  const Instance = decimalClassAt(precisionOfClass(instanceCtor, fallbackPrecision));
+  return Instance.atan2(y, x).valueOf();
 }

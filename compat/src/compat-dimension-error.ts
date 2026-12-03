@@ -26,6 +26,7 @@ export const CompatDimensionError = /* #__PURE__ */ (() => {
     if (!new.target) throw new SyntaxError(NEW_OPERATOR_MESSAGE);
     return projectDimensionError(new NativeDimensionError(...args));
   };
+  Object.defineProperty(target, 'name', { value: 'DimensionError', configurable: true });
   target.prototype = dimensionPrototype;
   return target as unknown as typeof NativeDimensionError;
 })();

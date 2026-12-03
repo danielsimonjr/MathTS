@@ -44,3 +44,61 @@ it('exposes every named MathJS factory with its dependency metadata', () => {
     ]);
   }
 });
+
+it('matches the keys and factory metadata throughout exported dependency bundles', () => {
+  const compatExports = compat as unknown as Record<string, unknown>;
+  const comparedBundles = new WeakMap<object, WeakSet<object>>();
+
+  function compare(candidate: unknown, reference: unknown, path: string): void {
+    if (isFactory(reference)) {
+      if (!isFactory(candidate)) throw new Error(`Missing factory at ${path}`);
+      expect([candidate.fn, candidate.dependencies, candidate.meta], path).toEqual([
+        reference.fn,
+        reference.dependencies,
+        reference.meta,
+      ]);
+      return;
+    }
+    if (typeof reference === 'object' && reference !== null) {
+      if (typeof candidate !== 'object' || candidate === null) {
+        throw new Error(`Missing dependency bundle at ${path}`);
+      }
+      let candidates = comparedBundles.get(reference);
+      if (candidates?.has(candidate)) return;
+      if (!candidates) {
+        candidates = new WeakSet();
+        comparedBundles.set(reference, candidates);
+      }
+      candidates.add(candidate);
+      expect(Object.keys(candidate).sort(), path).toEqual(Object.keys(reference).sort());
+      for (const [name, dependency] of Object.entries(reference)) {
+        compare(Reflect.get(candidate, name), dependency, `${path}.${name}`);
+      }
+      return;
+    }
+    expect(candidate, path).toBe(reference);
+  }
+
+  const bundles = Object.entries(mathjs).filter(([name]) => name.endsWith('Dependencies'));
+  expect(bundles).toHaveLength(371);
+  for (const [name, bundle] of bundles) compare(compatExports[name], bundle, name);
+});
+
+it('matches every primitive named MathJS export', () => {
+  const compatExports = compat as unknown as Record<string, unknown>;
+  const primitives = Object.entries(mathjs).filter(
+    ([, value]) => value === null || (typeof value !== 'object' && typeof value !== 'function')
+  );
+  expect(primitives).toHaveLength(20);
+  for (const [name, value] of primitives) expect(compatExports[name], name).toBe(value);
+});
+
+it('preserves named error constructor names in the bundled entry point', () => {
+  const instance = compat.create(compat.all);
+  for (const name of ['ArgumentsError', 'DimensionError', 'IndexError'] as const) {
+    const reference = Object.getOwnPropertyDescriptor(Reflect.get(mathjs, name), 'name');
+    for (const constructor of [compat[name], instance[name]]) {
+      expect(Object.getOwnPropertyDescriptor(constructor, 'name'), name).toEqual(reference);
+    }
+  }
+});

@@ -29,6 +29,7 @@ import type { PublicSin } from '@danielsimonjr/mathts-functions';
 import {
   BigNumber as CompatBigNumberCtor,
   compatDecimalResult,
+  compatDecimalText,
   promoteBooleanScalarsForBigNumber,
   type CompatDecimalBigNumberCtor,
 } from './bignumber.js';
@@ -49,6 +50,7 @@ import { TRANSFORM_KEYS } from './g13-transforms.js';
 import { configuredMathjsConstant } from './instance-constants.js';
 import { applyG08CompatOverrides } from './g08-inverse-hyperbolic-compat.js';
 import { createCompatAtan2 } from './compat-atan2-sparse.js';
+import { compatDecimalAtan2Boundary } from './compat-bignumber-trig.js';
 import { createCompatTrigOverrides } from './compat-trig-overrides.js';
 import { compatFreqz, compatZpk2tf } from './compat-signal-factories.js';
 import { MATHJS_PARITY_NAMES } from './parity-names.generated.js';
@@ -869,12 +871,15 @@ export function createCompatInstance(
             const prev = NativeBigNumber.config();
             try {
               NativeBigNumber.config({ precision: outPrec + 8 });
-              const yVal = new NativeBigNumber(
-                aBn ? (a as { toString(): string }).toString() : Number(a)
-              );
-              const xVal = new NativeBigNumber(
-                bBn ? (b as { toString(): string }).toString() : Number(b)
-              );
+              const y = aBn ? compatDecimalText(a) : Number(a);
+              const x = bBn ? compatDecimalText(b) : Number(b);
+              const yVal = new NativeBigNumber(y);
+              const xVal = new NativeBigNumber(x);
+              if (yVal.isZero() || xVal.isZero() || !yVal.isFinite() || !xVal.isFinite()) {
+                return new instanceBigNumberClass(
+                  compatDecimalAtan2Boundary(y, x, instanceBigNumberClass, outPrec)
+                );
+              }
               const raw = NativeBigNumber.atan2(yVal, xVal);
               NativeBigNumber.config({ precision: outPrec });
               const rounded = raw.toSignificantDigits(outPrec);

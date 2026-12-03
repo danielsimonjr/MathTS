@@ -45,13 +45,7 @@ function instances(config: Record<string, unknown>): { oracle: MathLike; compat:
 const isDecimal = (v: unknown): v is Decimalish =>
   typeof v === 'object' && v !== null && (v as { isBigNumber?: unknown }).isBigNumber === true;
 
-/**
- * Text form of a result. A BigNumber zero prints without its sign: the native
- * BigNumber of MathTS has one zero, so compat cannot hold decimal.js `-0`
- * (`bignumber('-0').isNegative()` is false in compat for every function, not
- * only trig). That is a BigNumber model gap outside #1789; number and Complex
- * zeros keep their sign here.
- */
+/** Compare BigNumber magnitude here. The signed-zero cases below compare the sign separately. */
 function describeValue(v: unknown): string {
   if (v === null || v === undefined) return String(v);
   if (typeof v === 'number') return `number ${Object.is(v, -0) ? '-0' : String(v)}`;
@@ -104,6 +98,51 @@ const precisionOf = (v: unknown): unknown => (v as Decimalish).constructor.preci
 /** A child instance, as `bigmath.create({...})` in the mathjs tests. */
 const child = (math: MathLike, config: Record<string, unknown>): MathLike =>
   call(math, 'create', config) as MathLike;
+
+describe('signed BigNumber zero', () => {
+  it('preserves the scalar sign through coercion and unary trig', () => {
+    const pair = instances({ precision: 32 });
+    for (const input of [-0, '-0', '-0.0e5']) {
+      const cases: Case[] = [
+        ['valueOf', (m) => method(big(m, input), 'valueOf')],
+        ['toNumber', (m) => method(big(m, input), 'toNumber')],
+        ['isNegative', (m) => method(big(m, input), 'isNegative')],
+        ['JSON', (m) => JSON.stringify(big(m, input))],
+        ...['acot', 'cot', 'coth', 'acsch', 'asech', 'sin'].map((name): Case => [
+          name,
+          (m) => method(call(m, name, big(m, input)), 'valueOf'),
+        ]),
+      ];
+      expect(cases.map(([label, run]) => compare(label, pair, run)).filter(Boolean)).toEqual([]);
+    }
+  });
+
+  it('preserves signed quadrants in BigNumber atan2', () => {
+    const pair = instances({ precision: 32 });
+    const values = [-0, '-0', '0', '-1', '1', '-Infinity', 'Infinity', 'NaN'];
+    const differences = [];
+    for (const y of values) {
+      for (const x of values) {
+        differences.push(
+          compare(`atan2(${String(y)}, ${String(x)})`, pair, (m) =>
+            method(call(m, 'atan2', typeof y === 'string' ? big(m, y) : y, big(m, x)), 'valueOf')
+          )
+        );
+      }
+    }
+    expect(differences.filter(Boolean)).toEqual([]);
+  });
+
+  it('preserves numeric negative zero when constructing a BigNumber directly', () => {
+    const pair = instances({});
+    expect(
+      compare('new BigNumber(-0)', pair, (m) => {
+        const Ctor = constant(m, 'BigNumber') as new (value: number) => unknown;
+        return method(new Ctor(-0), 'toNumber');
+      })
+    ).toBeNull();
+  });
+});
 
 describe('#1789 mathjs 15.3.0 unit-test statements, compared with mathjs', () => {
   it('acsc: boolean, number and complex zero', () => {
@@ -353,21 +392,23 @@ describe('#1789 mathjs 15.3.0 unit-test statements, compared with mathjs', () =>
         },
       ],
     ]);
-    // A missing or wrong second argument: the error class, the sentence and the
-    // index are those of mathjs. The list of expected types after them follows
-    // the signature order of each typed-function instance, which differs for
-    // every matrix-suite function and is not specific to atan2. So does the name
-    // of a null argument: the mathjs type table also lists it as `identifier`.
-    const sentence = (m: MathLike, ...args: unknown[]): string =>
-      outcome(() => call(m, 'atan2', ...args))
-        .replace(/\(expected: [^,]*, /, '(')
-        .replace('actual: identifier | null', 'actual: null');
     expectAllEqual({}, [
-      ['atan2()', (m) => sentence(m)],
-      ['atan2(1)', (m) => sentence(m, 1)],
-      ['atan2(1, null)', (m) => sentence(m, 1, null)],
-      ['atan2(1, complex)', (m) => sentence(m, 1, cx(m, 1, 2))],
-      ['atan2(sparse, null)', (m) => sentence(m, call(m, 'sparse', [[1]]), null)],
+      ['atan2()', (m) => call(m, 'atan2')],
+      ['atan2(1)', (m) => call(m, 'atan2', 1)],
+      ['atan2(1, null)', (m) => call(m, 'atan2', 1, null)],
+      ['atan2(1, complex)', (m) => call(m, 'atan2', 1, cx(m, 1, 2))],
+      ['atan2(sparse, null)', (m) => call(m, 'atan2', call(m, 'sparse', [[1]]), null)],
+      [
+        'atan2() error data',
+        (m) => {
+          try {
+            call(m, 'atan2');
+          } catch (error) {
+            return JSON.stringify((error as { data?: unknown }).data);
+          }
+          return 'no error';
+        },
+      ],
     ]);
   });
 
@@ -756,7 +797,7 @@ describe('#1789 adversarial trig sweep, compared with mathjs', () => {
             for (const im of PARTS)
               check(`complex(${show(re)}, ${show(im)})`, (m) => cx(m, re, im));
           }
-          for (const text of BIGS) check(`bignumber('${text}')`, (m) => big(m, text));
+          for (const text of [...BIGS, '-0']) check(`bignumber('${text}')`, (m) => big(m, text));
           expect(diffs).toEqual([]);
         });
       }
