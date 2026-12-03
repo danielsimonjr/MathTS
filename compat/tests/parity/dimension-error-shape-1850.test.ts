@@ -11,6 +11,7 @@ import {
   IndexError,
   lup,
   matrix,
+  resize,
   sparse,
   subset,
 } from '../../src/index.js';
@@ -113,5 +114,18 @@ describe('compat arguments error shape (#1850)', () => {
     const actual = capture(() => Reflect.apply(shim.import, shim, args));
     expect(actual).toBeInstanceOf(ArgumentsError);
     expect(shape(actual)).toEqual(shape(capture(() => Reflect.apply(oracle.import, oracle, args))));
+  });
+
+  it.each([[[]], [[[1]]], [[[1], [2], 0, 0]]])('matches invalid resize arity', (args) => {
+    for (const [run, reference] of [
+      [resize, mathjs.resize],
+      [shim.resize, oracle.resize],
+    ]) {
+      const actual = capture(() => Reflect.apply(run, undefined, args));
+      expect(actual).toBeInstanceOf(ArgumentsError);
+      expect(shape(actual)).toEqual(
+        shape(capture(() => Reflect.apply(reference, undefined, args)))
+      );
+    }
   });
 });

@@ -93,6 +93,7 @@ const forwardedXgcd: import('./named-instance-exports.js').NamedXgcd =
 const forwardedInvmod: Arithmetic.CompatTypedArithmetic = /* #__PURE__ */ forward('invmod');
 const forwardedHypot: Reexports['hypot'] = /* #__PURE__ */ forward('hypot');
 const forwardedNorm: Reexports['norm'] = /* #__PURE__ */ forward('norm');
+const forwardedResize: Reexports['resize'] = /* #__PURE__ */ forward('resize');
 const forwardedDotMultiply: Reexports['dotMultiply'] = /* #__PURE__ */ forward('dotMultiply');
 const forwardedDotDivide: Reexports['dotDivide'] = /* #__PURE__ */ forward('dotDivide');
 const forwardedDotPow: Reexports['dotPow'] = /* #__PURE__ */ forward('dotPow');
@@ -167,6 +168,7 @@ export {
   forwardedInvmod as invmod,
   forwardedHypot as hypot,
   forwardedNorm as norm,
+  forwardedResize as resize,
   forwardedDotMultiply as dotMultiply,
   forwardedDotDivide as dotDivide,
   forwardedDotPow as dotPow,
