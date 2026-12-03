@@ -1,0 +1,15 @@
+{
+  "mathjsVersion": "15.3.0",
+  "issue": 1855,
+  "description": "Public eigs behavior from the upstream unit file.",
+  "expected": {
+    "passing": 15,
+    "pending": 0,
+    "failing": 0
+  },
+  "files": ["test/unit-tests/function/matrix/eigs.test.js"],
+  "excludedTest": {
+    "title": "eigs diagonalizes matrix with bigNumber",
+    "reason": "The upstream approximate comparator recurses into private BigNumber representation fields. The public-precision equivalent runs in compat/tests/parity/g10-eigs.test.ts."
+  }
+}
