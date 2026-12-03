@@ -171,12 +171,6 @@ function mathjsTyped(typed: unknown, context: SignatureContext): unknown {
   });
 }
 
-/** The number kernels of mathjs for the hot scalar calls (`add(1, 2)`). */
-const NUMBER_KERNELS: Readonly<Record<string, (a: number, b: number) => number>> = {
-  add: (a, b) => a + b,
-  subtract: (a, b) => a - b,
-};
-
 type AnyFunction = (this: unknown, ...args: unknown[]) => unknown;
 
 /** How a dispatch function brings values into the classes of its instance. */
@@ -243,43 +237,55 @@ export function createMathjsDispatchFunction(
   adopt: InstanceAdoption,
   scope: InstanceConfigScope
 ): unknown {
-  const kernel = Object.hasOwn(NUMBER_KERNELS, name) ? NUMBER_KERNELS[name] : undefined;
+  const isSubtract = name === 'subtract';
   const unary: UnaryNumberFastPath | undefined = Object.hasOwn(UNARY_NUMBER_FAST_PATH, name)
     ? UNARY_NUMBER_FAST_PATH[name as keyof typeof UNARY_NUMBER_FAST_PATH]
     : undefined;
   const adoptDecimals = !DECIMAL_JS_OPERAND_NAMES.has(name);
   let typed: AnyFunction | undefined;
-  const { front } = {
+  const { front, add } = {
     front(this: unknown, a: unknown, b: unknown): unknown {
       const count = arguments.length;
-      if (kernel && count === 2 && typeof a === 'number' && typeof b === 'number') {
-        return kernel(a, b);
+      if (isSubtract && count === 2 && typeof a === 'number' && typeof b === 'number') {
+        return a - b;
       }
       // #889: a lone number in the real domain is the Math function, as in mathjs.
       if (unary && count === 1 && typeof a === 'number' && unary.inReal(a)) {
         return unary.fastNumber(a);
       }
-      const args: unknown[] = new Array(count);
-      for (let i = 0; i < count; i++) {
-        const arg: unknown = arguments[i];
-        args[i] = arg;
-        if (typeof arg !== 'object' || arg === null) continue;
-        if (isNativeMatrix(arg)) args[i] = adopt.matrix(arg);
-        else if (adoptDecimals && isBigNumberLike(arg)) args[i] = adopt.decimal(arg);
+      return callTyped(this, arguments);
+    },
+    add(this: unknown, a: unknown, b: unknown): unknown {
+      if (arguments.length === 2 && typeof a === 'number' && typeof b === 'number') {
+        return a + b;
       }
-      const target = typed ?? materialize();
-      let result: unknown;
-      scope.enter();
-      try {
-        result = target.apply(this, args);
-      } catch (error) {
-        throw name === 'subtract' ? toMathjsError(error) : error;
-      } finally {
-        scope.exit();
-      }
-      return typeof result === 'object' && result !== null ? adopt.result(result) : result;
+      return callTyped(this, arguments);
     },
   };
+  const entry = name === 'add' ? add : front;
+
+  function callTyped(receiver: unknown, source: IArguments): unknown {
+    const count = source.length;
+    const args: unknown[] = new Array(count);
+    for (let i = 0; i < count; i++) {
+      const arg = source[i];
+      args[i] = arg;
+      if (typeof arg !== 'object' || arg === null) continue;
+      if (isNativeMatrix(arg)) args[i] = adopt.matrix(arg);
+      else if (adoptDecimals && isBigNumberLike(arg)) args[i] = adopt.decimal(arg);
+    }
+    const target = typed ?? materialize();
+    let result: unknown;
+    scope.enter();
+    try {
+      result = target.apply(receiver, args);
+    } catch (error) {
+      throw isSubtract ? toMathjsError(error) : error;
+    } finally {
+      scope.exit();
+    }
+    return typeof result === 'object' && result !== null ? adopt.result(result) : result;
+  }
 
   /** Build the typed function and give the front its own properties. */
   function materialize(): AnyFunction {
@@ -288,18 +294,18 @@ export function createMathjsDispatchFunction(
     for (const key of Reflect.ownKeys(resolved)) {
       if (key === 'prototype') continue;
       const descriptor = Object.getOwnPropertyDescriptor(resolved, key);
-      if (descriptor) Object.defineProperty(front, key, { ...descriptor, configurable: true });
+      if (descriptor) Object.defineProperty(entry, key, { ...descriptor, configurable: true });
     }
     return resolved;
   }
 
-  Object.defineProperty(front, 'name', { value: name, configurable: true });
+  Object.defineProperty(entry, 'name', { value: name, configurable: true });
   for (const key of LAZY_SURFACE_KEYS) {
-    Object.defineProperty(front, key, {
+    Object.defineProperty(entry, key, {
       configurable: true,
       enumerable: key !== 'length' && key !== '_typedFunctionData',
       get: () => Reflect.get(materialize(), key) as unknown,
     });
   }
-  return front;
+  return entry;
 }
