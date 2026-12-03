@@ -1,0 +1,33 @@
+import * as compat from '@danielsimonjr/mathts-compat';
+import * as mathjs from 'mathjs';
+import { expect, it } from 'vitest';
+
+function errorShape(fn: (...args: never[]) => unknown, args: unknown[]) {
+  try {
+    Reflect.apply(fn, undefined, args);
+  } catch (error) {
+    expect(error).toBeInstanceOf(Error);
+    const { message, data } = error as Error & { data?: unknown };
+    return { constructor: (error as Error).constructor, message, data };
+  }
+  throw new Error('Expected the function to throw');
+}
+
+it.each(['bernoulli', 'composition'] as const)('matches %s typed errors', (name) => {
+  const cases = [
+    [],
+    [undefined],
+    [null],
+    [{}],
+    [Symbol('invalid')],
+    ['bad'],
+    [1, undefined],
+    [1, null],
+    [1, 2, 3],
+  ];
+  for (const args of cases) {
+    const expected = errorShape(mathjs[name], args);
+    expect(errorShape(compat[name], args)).toEqual(expected);
+    expect(errorShape(compat.default[name], args)).toEqual(expected);
+  }
+});
