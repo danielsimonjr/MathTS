@@ -3,6 +3,16 @@ import * as oracle from 'mathjs';
 import * as compat from '../src/index.js';
 
 describe('named MathJS symbols', () => {
+  it.each(['atan2', 'diag', 'erf', 'identity', 'numeric', 'reshape'] as const)(
+    'exposes the MathJS name and descriptor on %s',
+    (name) => {
+      expect(compat[name].name).toBe(oracle[name].name);
+      expect(Object.getOwnPropertyDescriptor(compat[name], 'name')).toEqual(
+        Object.getOwnPropertyDescriptor(oracle[name], 'name')
+      );
+    }
+  );
+
   it('exposes the expected type predicates and constructors for units and syntax trees', () => {
     const math = compat.create(compat.all);
     const unit = new compat.Unit(2, 'm');
