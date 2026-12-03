@@ -1,0 +1,1 @@
+- Preserved the MathJS sign when BigNumber rounding or truncation reaches zero.
