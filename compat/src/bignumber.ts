@@ -463,6 +463,13 @@ class CompatBigNumber extends NativeBigNumber {
     return this.significantDigits(Boolean(includeIntegerZeros));
   }
 
+  override toSignificantDigits(n?: number, mode?: number): NativeBigNumber {
+    const result = super.roundSignificant(n, mode, 1e9);
+    return negativeZeros.has(this)
+      ? new (this.constructor as typeof CompatBigNumber)(this)
+      : result;
+  }
+
   /** Decimal.js reads the coefficient as base-10^7 words aligned to the exponent. */
   get d(): number[] | null {
     return super.coefficientWords(7);
@@ -474,13 +481,6 @@ class CompatBigNumber extends NativeBigNumber {
 
   get s(): number {
     return this.isNaN() ? NaN : this.isNegative() ? -1 : 1;
-  }
-
-  override toSignificantDigits(n?: number, mode?: number): NativeBigNumber {
-    const result = super.roundSignificant(n, mode, 1e9);
-    return negativeZeros.has(this)
-      ? new (this.constructor as typeof CompatBigNumber)(this)
-      : result;
   }
 
   override toString(): string {
