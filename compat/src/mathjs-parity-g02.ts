@@ -14,7 +14,7 @@ import {
   compatDecimalResult,
   promoteBooleanScalarsForBigNumber,
 } from './bignumber.js';
-import { isComplex, isFraction } from '@danielsimonjr/mathts-core';
+import { isBigNumber, isComplex, isFraction } from '@danielsimonjr/mathts-core';
 import { isBigNumberLike } from './foreign-decimal.js';
 import type { Fraction as CompatFractionType } from '@danielsimonjr/mathts-core';
 import type { CompatBigNumberInstance as CompatBigNumberType } from './bignumber.js';
@@ -103,15 +103,15 @@ export function isFractionLike(x: unknown): boolean {
 
 export { isBigNumberLike };
 
-/**
- * The compat's own BigNumber. Both the compat and the foreign mathjs decimal
- * carry an `isBigNumber` prototype flag; the constructor name tells them apart
- * (the foreign one is a `Decimal` clone).
- */
+/** Recognize a shim-owned BigNumber even when its public constructor name is Decimal. */
 export function isOwnBigNumber(x: unknown): boolean {
+  if (isBigNumber(x)) return true;
   if (typeof x !== 'object' || x === null) return false;
-  const b = x as { isBigNumber?: boolean; constructor?: { name?: string } };
-  return b.isBigNumber === true && b.constructor?.name !== 'Decimal';
+  const b = x as { isBigNumber?: boolean; constructor?: { name?: string; prototype?: unknown } };
+  return (
+    b.isBigNumber === true &&
+    (isBigNumber(b.constructor?.prototype) || b.constructor?.name !== 'Decimal')
+  );
 }
 
 /** A complex-like value: numeric `re`/`im` fields (compat Complex or foreign). */

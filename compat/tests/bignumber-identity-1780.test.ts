@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { create, all } from '../src/index.js';
+import { BigNumber, create, all } from '../src/index.js';
 import assert from 'node:assert/strict';
 
 const math = create(all);
@@ -7,9 +7,7 @@ const math = create(all);
 describe('BigNumber class identity and valueOf (#1780)', () => {
   const B = math.BigNumber;
   const bn = (x: number | string) => math.bignumber(x);
-  const isInstanceDecimal = (x: unknown): boolean =>
-    math.isBigNumber(x) &&
-    ((x as { constructor?: { name?: string } }).constructor?.name ?? '').includes('BigNumber');
+  const isInstanceDecimal = (x: unknown): boolean => x instanceof B || x instanceof BigNumber;
 
   it('bignumber(), new BigNumber(), and floor share one constructor', () => {
     const a = bn('2.13');

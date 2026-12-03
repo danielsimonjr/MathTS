@@ -65,14 +65,15 @@ export function createInstanceBigNumberClass(
   bindPrecisionSync?.(() => {
     classPrecision = getConfig().precision ?? 64;
   });
-  class InstanceBigNumber extends CompatBigNumber {}
-  Object.defineProperty(InstanceBigNumber, INSTANCE_PRECISION_GETTER, {
+  // MathJS exposes Decimal as the instance-specific constructor name.
+  class Decimal extends CompatBigNumber {}
+  Object.defineProperty(Decimal, INSTANCE_PRECISION_GETTER, {
     value: () => classPrecision,
     enumerable: false,
     configurable: true,
   });
   /** mathjs `BigNumber.precision` on the per-instance class (#1789). */
-  Object.defineProperty(InstanceBigNumber, 'precision', {
+  Object.defineProperty(Decimal, 'precision', {
     get(): number {
       return classPrecision;
     },
@@ -84,8 +85,8 @@ export function createInstanceBigNumberClass(
   });
 
   const installScopedMethod = (name: string, method: (...args: unknown[]) => unknown) => {
-    Object.defineProperty(InstanceBigNumber.prototype, name, {
-      value(this: InstanceBigNumber, ...args: unknown[]) {
+    Object.defineProperty(Decimal.prototype, name, {
+      value(this: Decimal, ...args: unknown[]) {
         const run = () => Reflect.apply(method, this, args);
         // A native method calls other methods of `this` while it holds a raised
         // working precision (its guard digits). Only the outermost call installs
@@ -114,8 +115,8 @@ export function createInstanceBigNumberClass(
     installScopedMethod(name, original as (...args: unknown[]) => unknown);
   }
 
-  const Callable = callableWithoutNew(InstanceBigNumber) as unknown as InstanceBigNumberCtor;
-  Object.defineProperty(InstanceBigNumber.prototype, 'constructor', {
+  const Callable = callableWithoutNew(Decimal) as unknown as InstanceBigNumberCtor;
+  Object.defineProperty(Decimal.prototype, 'constructor', {
     value: Callable,
     writable: true,
     configurable: true,
