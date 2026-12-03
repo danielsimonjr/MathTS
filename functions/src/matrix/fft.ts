@@ -223,12 +223,18 @@ function buildFft(
       const size = arraySize(arr);
       validate(arr as unknown[], size);
       // A zero-length dimension has no elements to transform, so the result keeps the shape.
-      if (size.includes(0)) return copyNested(arr);
+      if (size.includes(0)) {
+        if (!extended) throw new RangeError('Maximum call stack size exceeded');
+        return copyNested(arr);
+      }
       return finish(arr, _ndFft(arr), size);
     },
     Matrix: function (matrix: Matrix): Matrix {
       const size = matrix.size();
-      if (size.includes(0)) return matrix.clone();
+      if (size.includes(0)) {
+        if (!extended) throw new RangeError('Maximum call stack size exceeded');
+        return matrix.clone();
+      }
       const data = matrix.valueOf();
       return matrix.create(finish(data, _ndFft(data), size) as unknown[], matrix._datatype);
     },

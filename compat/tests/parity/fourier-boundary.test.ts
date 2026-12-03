@@ -27,6 +27,8 @@ describe('Fourier compatibility boundaries', () => {
         [undefined],
         [null],
         [[1], 1],
+        [[]],
+        [[[]]],
         [new Float64Array([1])],
         [[1]],
         [[1, 2]],
