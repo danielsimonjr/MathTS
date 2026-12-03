@@ -111,3 +111,22 @@ it.each(['flatten', 'solveODE', 'lgamma', 'toBest', 'zeta', 'zpk2tf'] as const)(
     }
   }
 );
+
+it('matches named quantileSeq diagnostics with the compatibility signatures', () => {
+  const cases = [
+    [],
+    [null],
+    [undefined],
+    [{}],
+    [Symbol('invalid')],
+    [[]],
+    [[], null],
+    [[1, 2], 0.5, null],
+  ];
+  for (const args of cases) {
+    const expected = errorShape(mathjs.quantileSeq, args);
+    expect(errorShape(compat.quantileSeq, args)).toEqual(expected);
+    expect(errorShape(compat.default.quantileSeq, args)).toEqual(expected);
+  }
+  expect(Reflect.apply(compat.quantileSeq, undefined, [new Float64Array([1, 2]), 0.5])).toBe(1.5);
+});

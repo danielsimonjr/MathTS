@@ -15,6 +15,7 @@ import * as native from '@danielsimonjr/mathts-functions';
 import { compatZpk2tf } from './compat-signal-factories.js';
 import { withMathjsArity } from './constructors-without-new.js';
 import { withNamedTypedErrors } from './error-mapping.js';
+import { sharedKernelFunction } from './mathjs-shared-kernel.js';
 
 export {
   factory_acot as acot,
@@ -176,7 +177,7 @@ const namedNullish: typeof native.nullish = /* #__PURE__ */ withMathjsArity(nati
 
 /** MathJS arity over the native `quantileSeq` function. */
 const namedQuantileSeq: typeof native.quantileSeq = /* #__PURE__ */ withMathjsArity(
-  native.quantileSeq
+  /* #__PURE__ */ withNamedTypedErrors(native.quantileSeq, sharedKernelFunction)
 );
 
 /** MathJS arity over the native `splitUnit` function. */
