@@ -187,6 +187,9 @@ type UnitMultiplyProto = {
   multiply: (other: unknown) => unknown;
   value: unknown;
   toString: () => string;
+  clone: () => UnitMultiplyProto;
+  _normalize: (value: number) => unknown;
+  _exactSI?: unknown;
 };
 
 function installValuelessUnitMultiply(Unit: { prototype: object }, scalars: ScalarOps): void {
@@ -226,12 +229,14 @@ function installValuelessUnitMultiply(Unit: { prototype: object }, scalars: Scal
       }
       return res;
     }
-    if (!unitOther && self.value !== null && shouldRecomputeUnitProduct(self.value, other)) {
-      const res = (self as unknown as { clone(): UnitMultiplyProto }).clone() as {
-        value: unknown;
-        _exactSI?: unknown;
-      };
-      res.value = scalars.multiplyScalar(self.value, other);
+    const nonFiniteScalar = typeof other === 'number' && !Number.isFinite(other);
+    if (
+      nonFiniteScalar ||
+      (!unitOther && self.value !== null && shouldRecomputeUnitProduct(self.value, other))
+    ) {
+      const res = self.clone();
+      const selfValue = self.value ?? self._normalize(1);
+      res.value = scalars.multiplyScalar(selfValue, other);
       res._exactSI = undefined;
       return res;
     }

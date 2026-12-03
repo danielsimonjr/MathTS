@@ -45,15 +45,6 @@ export const OUTSIDE: {
       /^corr\((\[3\]|\[NaN\]), \[\[\]\]\)$|^corr\(\[\[\]\], (\[3\]|\[NaN\])\)$/.test(label),
   },
   {
-    // The native Unit rejects a non-finite value (`Unit value must be finite`); mathjs
-    // builds `Infinity cm`. `corr` multiplies the two lists element by element.
-    reason: 'corr of a non-finite list with units: a Unit with a non-finite value',
-    matches: (label) =>
-      label.startsWith('corr(') &&
-      label.includes('[Infinity, 1, -Infinity]') &&
-      label.includes(' cm'),
-  },
-  {
     // With a BigNumber or Fraction number type the parser reads the dimension `2` as a
     // BigNumber or a Fraction. The `quantileSeq` transform of mathjs has no signature for
     // that and throws; the transform of the native expression package accepts a BigNumber
@@ -106,7 +97,6 @@ export function mismatches(
 /** How many cases each entry of `OUTSIDE` leaves out, over the six configs. */
 export const EXPECTED_OUTSIDE_COUNTS: Record<string, number> = {
   'corr of a matrix with an empty row: pow([], 2)': 24,
-  'corr of a non-finite list with units: a Unit with a non-finite value': 36,
   'quantileSeq in the parser with a BigNumber or Fraction dimension': 2,
 };
 
