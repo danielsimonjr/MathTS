@@ -17,7 +17,7 @@
  *   `parser().evaluate`, each with the scope that the call leaves behind.
  *
  * What the evaluation sweep leaves to other issues is stated where it is applied
- * ({@link evaluationError}, {@link FUNCTION_LEVEL}): the signature text of a
+ * ({@link evaluationError}): the signature text of a
  * typed-function dispatch error, and operators applied to a Unit, a Complex or a Matrix
  * of another shape, where the called function (not the expression machinery) differs.
  */
@@ -408,15 +408,6 @@ function sweep(
   return { comparisons, mismatches };
 }
 
-/**
- * Seeds that the evaluation sweep leaves out, with the function that differs. Each is a
- * difference of a compat function or class from mathjs that the expression only reaches;
- * the structure sweep still covers the expression.
- */
-const FUNCTION_LEVEL: ReadonlyMap<string, string> = new Map([
-  ['config()', 'config: compat lists two more options (deterministic, epsilon)'],
-]);
-
 const everyExpression: readonly string[] = [
   ...new Set([...SEEDS, ...generate(ALL_OPERANDS), ...numberLiterals()]),
 ];
@@ -424,7 +415,7 @@ const everyExpression: readonly string[] = [
 const OVERFLOW_TIMES_VALUE = /e(?:309|999999)(?:i| m)$/;
 const evaluationCorpus: readonly string[] = [
   ...new Set([
-    ...SEEDS.filter((expr) => !FUNCTION_LEVEL.has(expr)),
+    ...SEEDS,
     ...generate(SCALAR_OPERANDS),
     ...numberLiterals().filter((expr) => !OVERFLOW_TIMES_VALUE.test(expr)),
   ]),
