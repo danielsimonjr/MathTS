@@ -735,6 +735,16 @@ export class BigNumber implements MathTSValue {
     setGlobalConfig({ ...defaultConfig });
   }
 
+  /** Apply inclusive decimal exponent bounds to an existing value. */
+  withExponentBounds(min: number, max: number): BigNumber {
+    if (!this.isFinite() || this.isZero()) return this;
+    if (this._exponent >= min && this._exponent <= max - MAX_COEFFICIENT_DIGITS) return this;
+    const order = this.e;
+    if (order > max) return BigNumber.fromNumber(this._sign * Infinity);
+    if (order < min) return BigNumber.fromNumber(0);
+    return this;
+  }
+
   /**
    * Compare two BigNumbers
    * @returns -1, 0, or 1

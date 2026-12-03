@@ -16,6 +16,8 @@ import { compatJsonTag } from './json-type-key.js';
 type DecimalInput = ConstructorParameters<typeof NativeBigNumber>[0];
 
 // Native decimals canonicalize zero. Keep its sign on compatibility values only.
+export const decimalExponentBound = 9e15;
+
 const negativeZeros = new WeakSet<NativeBigNumber>();
 
 export const decimalNotationDefaults = { toExpNeg: -7, toExpPos: 21 };
@@ -223,15 +225,21 @@ class CompatBigNumber extends NativeBigNumber {
     ) {
       throw invalidDecimalArgument(String(value));
     }
-    super(
+    const parsed =
       typeof value === 'string'
         ? parseDecimalArgument(value, parseConstructorString, new.target)
-        : value
-    );
-    if (hasNegativeZeroInput(value) && NativeBigNumber.prototype.isZero.call(this)) {
+        : NativeBigNumber.from(value);
+    super(parsed.withExponentBounds(new.target.minE, new.target.maxE));
+    if (
+      NativeBigNumber.prototype.isZero.call(this) &&
+      (hasNegativeZeroInput(value) || parsed.isNegative())
+    ) {
       negativeZeros.add(this);
     }
   }
+
+  static minE = -decimalExponentBound;
+  static maxE = decimalExponentBound;
 
   static clamp(
     value: ConstructorParameters<typeof NativeBigNumber>[0],

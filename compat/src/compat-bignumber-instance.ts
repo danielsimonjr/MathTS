@@ -10,6 +10,7 @@ import {
   compatDecimalResult,
   decimalNotationDefaults,
   installDecimalMethodAliases,
+  decimalExponentBound,
 } from './bignumber.js';
 
 type CompatBigNumberClass = InstanceType<typeof CompatBigNumber>;
@@ -119,6 +120,9 @@ export function createInstanceBigNumberClass(
       readPrecision();
       super(...args);
     }
+
+    static override minE = -decimalExponentBound;
+    static override maxE = decimalExponentBound;
   }
   Object.assign(Decimal, decimalRoundingConstants);
   Object.defineProperty(Decimal, 'length', { value: 1 });
