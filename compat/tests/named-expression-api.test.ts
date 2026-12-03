@@ -1,12 +1,21 @@
 import { describe, expect, it } from 'vitest';
 import * as oracle from 'mathjs';
-import { chain, compile, evaluate, parse, Parser, parser } from '../src/index.js';
+import { all, chain, compile, create, evaluate, parse, Parser, parser } from '../src/index.js';
 
 describe('named compatibility expression imports', () => {
   it('exposes MathJS names on expression functions', () => {
     expect(evaluate.name).toBe(oracle.evaluate.name);
     expect(compile.name).toBe(oracle.compile.name);
     expect(parser.name).toBe(oracle.parser.name);
+  });
+
+  it('exposes MathJS names on instance expression functions and compiled evaluators', () => {
+    const math = create(all);
+    const upstream = oracle.create(oracle.all);
+    for (const name of ['evaluate', 'compile', 'parser'] as const) {
+      expect(math[name].name).toBe(upstream[name].name);
+    }
+    expect(math.compile('1').evaluate.name).toBe(upstream.compile('1').evaluate.name);
   });
 
   it('uses the default matrix, constant, and compilation behavior', () => {

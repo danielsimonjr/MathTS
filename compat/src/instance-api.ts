@@ -534,9 +534,12 @@ export function wireMathjsInstanceApi(
   );
   // Every expression entry point of the instance runs through here, so this is
   // also where a native error becomes the mathjs error (#1799).
-  const runBound = <T extends (...args: never[]) => unknown>(fn: T): T =>
-    ((...args: never[]) =>
-      runWithMathjsErrors(() => runWithConfig(currentConfig, () => fn(...args)))) as T;
+  const runBound = <T extends (...args: never[]) => unknown>(name: string, fn: T): T =>
+    ({
+      [name](...args: never[]) {
+        return runWithMathjsErrors(() => runWithConfig(currentConfig, () => fn(...args)));
+      },
+    })[name] as T;
 
   /** Compat shims that must win over the functions singleton in `evaluate` (#1589). */
   const EVALUATE_SCOPE_OVERRIDES = [
@@ -1030,7 +1033,7 @@ export function wireMathjsInstanceApi(
       }
       return entry;
     };
-    instance.evaluate = runBound((...args: unknown[]): unknown => {
+    instance.evaluate = runBound('evaluate', (...args: unknown[]): unknown => {
       const options = expressionOptionsArgument(args, 2);
       checkEvaluateArguments(options === undefined ? args : args.slice(0, 2));
       const expression = args[0];
@@ -1048,7 +1051,7 @@ export function wireMathjsInstanceApi(
         mapExpressions(expression, (entry) => evaluateText(entryText(entry), shared, options))
       );
     });
-    instance.compile = runBound((...args: unknown[]): unknown => {
+    instance.compile = runBound('compile', (...args: unknown[]): unknown => {
       const options = expressionOptionsArgument(args, 1);
       compileArguments(...(options === undefined ? args : args.slice(0, 1)));
       return mapExpressions(args[0], (entry) => {
@@ -1060,7 +1063,7 @@ export function wireMathjsInstanceApi(
           factoryCtx()
         );
         return {
-          evaluate: runBound((...ea: unknown[]) =>
+          evaluate: runBound('evaluate', (...ea: unknown[]) =>
             normalizeDecimal((compiled.evaluate as (...a: unknown[]) => unknown)(...ea))
           ),
         };
@@ -1188,11 +1191,13 @@ export function wireMathjsInstanceApi(
   const ParserClass = Parser as unknown as WiredCompatInstance['Parser'];
   instance.Parser = ParserClass;
   if (bindParser) {
-    const instanceParser = ((...args: unknown[]) => {
-      const options = expressionOptionsArgument(args, 0);
-      if (options === undefined) parserArguments(...args);
-      return new ParserClass(options);
-    }) as typeof functionsParser;
+    const instanceParser = {
+      parser(...args: unknown[]) {
+        const options = expressionOptionsArgument(args, 0);
+        if (options === undefined) parserArguments(...args);
+        return new ParserClass(options);
+      },
+    }.parser as typeof functionsParser;
     instance.parser = instanceParser;
   }
 
