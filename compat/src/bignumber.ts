@@ -103,6 +103,7 @@ const decimalMethodAliases = {
   absoluteValue: 'abs',
   comparedTo: 'cmp',
   dp: 'decimalPlaces',
+  divToInt: 'dividedToIntegerBy',
   greaterThanOrEqualTo: 'gte',
   lessThanOrEqualTo: 'lte',
   negated: 'neg',
@@ -127,10 +128,10 @@ const decimalMethodAliases = {
   tangent: 'tan',
   toDP: 'toDecimalPlaces',
   toSD: 'toSignificantDigits',
-} as const satisfies Record<string, keyof NativeBigNumber>;
+} as const satisfies Record<string, keyof CompatBigNumber>;
 
 /** Install aliases after the canonical methods have their per-instance precision wrappers. */
-export function installDecimalMethodAliases(prototype: NativeBigNumber): void {
+export function installDecimalMethodAliases(prototype: CompatBigNumber): void {
   for (const [alias, method] of Object.entries(decimalMethodAliases)) {
     Object.defineProperty(prototype, alias, {
       value: prototype[method],
@@ -142,6 +143,7 @@ export function installDecimalMethodAliases(prototype: NativeBigNumber): void {
 
 /** A MathTS decimal with the default string notation used by mathjs. */
 class CompatBigNumber extends NativeBigNumber {
+  static rounding = 4;
   static toExpNeg = decimalNotationDefaults.toExpNeg;
   static toExpPos = decimalNotationDefaults.toExpPos;
 
@@ -350,7 +352,7 @@ class CompatBigNumber extends NativeBigNumber {
     const unit = new Ctor(step ?? 1);
     if (step == null) mode = undefined;
     if (mode !== undefined) validateDecimalInteger(mode, 0, 8);
-    const result = super.toNearest(unit, mode ?? 4);
+    const result = super.toNearest(unit, mode ?? Ctor.rounding);
     return new Ctor(
       result.isZero() && this.isNegative() ? -0 : negativeZeros.has(this) ? result.negate() : result
     );
@@ -502,7 +504,11 @@ class CompatBigNumber extends NativeBigNumber {
 
   override toSignificantDigits(n?: number, mode?: number): NativeBigNumber {
     const Ctor = this.constructor as typeof CompatBigNumber;
-    return new Ctor(n === undefined ? this : super.roundSignificant(n, mode, 1e9));
+    return new Ctor(
+      n === undefined
+        ? super.roundToPrecision(Ctor.precision)
+        : super.roundSignificant(n, mode, 1e9)
+    );
   }
 
   /** Decimal.js reads the coefficient as base-10^7 words aligned to the exponent. */
@@ -851,12 +857,6 @@ Object.defineProperty(decimalPrototype, 'valueOf', {
   value(this: CompatBigNumber): string {
     return negativeZeros.has(this) ? `-${this.toString()}` : this.toString();
   },
-  writable: true,
-  configurable: true,
-});
-
-Object.defineProperty(decimalPrototype, 'divToInt', {
-  value: decimalPrototype.dividedToIntegerBy,
   writable: true,
   configurable: true,
 });

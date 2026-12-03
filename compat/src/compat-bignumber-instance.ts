@@ -1,10 +1,10 @@
 /**
  * Per-instance CompatBigNumber (#1780): honors `create({ precision })` via
- * `runWithConfig` without mutating the module-level class.
+ * a scoped native config without changing its process-wide settings.
  */
 
 import { BigNumber as NativeBigNumber, isBigNumber } from '@danielsimonjr/mathts-core';
-import { runWithConfig } from '@danielsimonjr/mathts-functions';
+import { factory_compatBridge, type runWithConfig } from '@danielsimonjr/mathts-functions';
 import {
   BigNumber as CompatBigNumber,
   compatDecimalResult,
@@ -151,9 +151,7 @@ export function createInstanceBigNumberClass(
         if (scopedMethodDepth > 0) return run();
         scopedMethodDepth += 1;
         try {
-          return classPrecision === NativeBigNumber.precision
-            ? run()
-            : runWithConfig({ ...getConfig(), precision: classPrecision }, run);
+          return factory_compatBridge.runWithBigNumberConfig(classPrecision, Decimal.rounding, run);
         } finally {
           scopedMethodDepth -= 1;
         }
@@ -172,6 +170,10 @@ export function createInstanceBigNumberClass(
     installScopedMethod(name, original as (...args: unknown[]) => unknown);
   }
 
+  installScopedMethod(
+    'dividedToIntegerBy',
+    CompatBigNumber.prototype.dividedToIntegerBy as (...args: unknown[]) => unknown
+  );
   installDecimalMethodAliases(Decimal.prototype);
 
   const Callable = callableWithoutNew(Decimal) as unknown as InstanceBigNumberCtor;

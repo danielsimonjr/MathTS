@@ -1,0 +1,1 @@
+- Applied MathJS-compatible BigNumber constructor rounding to native instance arithmetic and formatting.

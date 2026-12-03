@@ -1,3 +1,4 @@
+import { runWithBigNumberConfig } from '../config-api.js';
 import { boxForScalarConversion } from './sparse-adapter.js';
 import { MAX_LOOP_ORDER } from '../utils/limits.js';
 import { product } from '../utils/product.js';
@@ -4202,6 +4203,7 @@ const mathjsDispatchXgcd = /* #__PURE__ */ createSelectedXgcd({
 
 /** Internal host bindings for the mathjs compatibility package. */
 export const factory_compatBridge = {
+  runWithBigNumberConfig,
   fractionPart,
   replaceJsonPrimitive,
   /** Create a parser whose nodes compile with the expression bindings of one instance. */
