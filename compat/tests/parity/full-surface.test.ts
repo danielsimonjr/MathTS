@@ -46,14 +46,18 @@ describe('full-surface differential harness (#1574)', () => {
     const { labels } = sweepDocs(perName);
     const unrecorded = [...labels].filter((l) => !ALL_GAPS.has(l));
     expect(unrecorded, 'doc example divergences not recorded in known-gaps/').toEqual([]);
-    // pickRandom/random/randomInt docs are stochastic: the same label can match
-    // or diverge across runs. Keep the labels in known-gaps/ so a mismatch stays
-    // recorded; do not treat an accidental match as a stale gap.
-    const stale = [...ALL_GAPS].filter(
-      (l) => l.startsWith('{') && !labels.has(l) && !/pickRandom|\brandomInt\b|\brandom\(/.test(l)
-    );
+    const stale = [...ALL_GAPS].filter((label) => label.startsWith('{') && !labels.has(label));
     expect(stale, 'known-gaps/ lists doc labels that now match the oracle').toEqual([]);
   }, 600_000);
+
+  it('compares all seeded random examples, including BigNumber configuration', async () => {
+    const { perName } = await docsExamples();
+    const randomFunctions = new Set(['pickRandom', 'random', 'randomInt']);
+    const selected = new Map([...perName].filter(([name]) => randomFunctions.has(name)));
+    const { total, labels } = sweepDocs(selected);
+    expect(total).toBe(33);
+    expect([...labels]).toEqual([]);
+  }, 60_000);
 
   it('every instance function matches the oracle over the argument pool or a recorded gap', () => {
     const { labels } = sweepPool();
