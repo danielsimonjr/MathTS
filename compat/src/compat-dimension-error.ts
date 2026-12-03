@@ -1,3 +1,4 @@
+import { setFunctionMetadata } from './function-metadata.js';
 import { DimensionError as NativeDimensionError } from '@danielsimonjr/mathts-core/internal';
 import { NEW_OPERATOR_MESSAGE } from './constructors-without-new.js';
 
@@ -26,7 +27,7 @@ export const CompatDimensionError = /* #__PURE__ */ (() => {
     if (!new.target) throw new SyntaxError(NEW_OPERATOR_MESSAGE);
     return projectDimensionError(new NativeDimensionError(...args));
   };
-  Object.defineProperty(target, 'name', { value: 'DimensionError', configurable: true });
+  setFunctionMetadata(target, 'name', 'DimensionError');
   Object.defineProperty(target, 'length', { value: 3 });
   target.prototype = dimensionPrototype;
   return target as unknown as typeof NativeDimensionError;

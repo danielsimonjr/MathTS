@@ -203,8 +203,8 @@ export function bignumber(
 export function bignumber(
   value?: number | string | bigint | boolean | null | BigNumber | Fraction
 ): BigNumber;
-export function bignumber(value?: unknown, ...rest: unknown[]): unknown {
-  if (rest.length > 0) return compatBignumber(value, ...rest);
+export function bignumber(value?: unknown, _second?: unknown): unknown {
+  if (arguments.length > 1) return compatBignumber(...arguments);
   if (arguments.length === 0) return new CompatBigNumber(0);
   if (value instanceof CompatBigNumber) {
     return value;

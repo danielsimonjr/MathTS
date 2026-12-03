@@ -49,11 +49,8 @@ export function newOperatorGuard<T extends CompatClass>(target: T): T {
   });
 }
 
-/** Expose compatibility metadata on a named matrix proxy without changing its native target. */
-export function matrixOwnDescriptor(
-  target: object,
-  key: PropertyKey
-): PropertyDescriptor | undefined {
+/** Project arity two onto a proxy descriptor when the native descriptor allows it. */
+export function arityDescriptor(target: object, key: PropertyKey): PropertyDescriptor | undefined {
   const descriptor = Reflect.getOwnPropertyDescriptor(target, key);
   return key === 'length' && descriptor?.configurable ? { ...descriptor, value: 2 } : descriptor;
 }

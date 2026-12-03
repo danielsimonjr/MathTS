@@ -1,6 +1,6 @@
 import { DenseMatrix as NativeDenseMatrix } from '@danielsimonjr/mathts-matrix';
 import {
-  matrixOwnDescriptor,
+  arityDescriptor,
   getMatrixProperty,
   NEW_OPERATOR_MESSAGE,
 } from './constructors-without-new.js';
@@ -44,7 +44,7 @@ export function createNamedDenseMatrix(): NamedDenseMatrix {
     apply() {
       throw new SyntaxError(NEW_OPERATOR_MESSAGE);
     },
-    getOwnPropertyDescriptor: matrixOwnDescriptor,
+    getOwnPropertyDescriptor: arityDescriptor,
     get(target, key, receiver) {
       if (key === 'fromJSON') return fromJSON;
       return getMatrixProperty(target, key, receiver, named, CompatDense);
