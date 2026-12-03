@@ -1127,6 +1127,7 @@ export function wireMathjsInstanceApi(
     prototype: Record<string, unknown>;
     fromJSON?: (json: { variables: object; functions: object }) => ParserThis;
   };
+  Object.defineProperty(Parser, 'length', { value: 0 });
   const isValidParserVariableName = (name: string): boolean => {
     if (name.length === 0) return false;
     const parseFn = instance.parse as {

@@ -98,6 +98,7 @@ export function createInstanceBigNumberClass(
       super(...args);
     }
   }
+  Object.defineProperty(Decimal, 'length', { value: 1 });
   Object.defineProperty(Decimal, INSTANCE_PRECISION_GETTER, {
     value: readPrecision,
     enumerable: false,

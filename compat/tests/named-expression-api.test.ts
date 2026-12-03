@@ -18,6 +18,17 @@ describe('named compatibility expression imports', () => {
     expect(math.compile('1').evaluate.name).toBe(upstream.compile('1').evaluate.name);
   });
 
+  it.each(['BigNumber', 'Parser'] as const)(
+    'exposes the MathJS constructor length descriptor on instance %s',
+    (name) => {
+      const math = create(all);
+      const upstream = oracle.create(oracle.all);
+      expect(Object.getOwnPropertyDescriptor(math[name], 'length')).toEqual(
+        Object.getOwnPropertyDescriptor(Reflect.get(upstream, name), 'length')
+      );
+    }
+  );
+
   it('uses the default matrix, constant, and compilation behavior', () => {
     const asMatrix = (value: unknown) => (value as { valueOf(): unknown }).valueOf();
     expect(asMatrix(evaluate('[1, PI]'))).toEqual(asMatrix(oracle.evaluate('[1, PI]')));
