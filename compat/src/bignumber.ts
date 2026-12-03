@@ -306,6 +306,21 @@ class CompatBigNumber extends NativeBigNumber {
     return negativeZeros.has(this) || super.isNegative();
   }
 
+  override round(places?: number, mode?: Parameters<NativeBigNumber['round']>[1]): NativeBigNumber {
+    const result = super.round(places, mode);
+    if (!result.isZero() || !this.isNegative()) return result;
+    const Ctor = this.constructor as typeof CompatBigNumber;
+    return new Ctor('-0');
+  }
+
+  override toDecimalPlaces(
+    ...args: Parameters<NativeBigNumber['toDecimalPlaces']>
+  ): NativeBigNumber {
+    return args[0] === undefined && negativeZeros.has(this)
+      ? this.round()
+      : super.toDecimalPlaces(...args);
+  }
+
   static sqrt(value: DecimalTranscendentalInput): CompatBigNumber {
     return this.transcendental(value, 'sqrt');
   }
@@ -425,21 +440,8 @@ class CompatBigNumber extends NativeBigNumber {
   modulo(value: NativeBigNumber | number | string | bigint): CompatBigNumber {
     const Ctor = this.constructor as typeof CompatBigNumber;
     const divisor = new Ctor(value);
-    const remainder = super.mod(divisor);
-    if (divisor.isZero() || remainder.isNaN()) return new Ctor(NaN);
-    if (this.isZero()) return new Ctor(this);
-
-    const precision = Ctor.precision;
-    if (remainder.isNegative() && divisor.isFinite()) {
-      const previous = NativeBigNumber.config();
-      try {
-        NativeBigNumber.config({ precision, rounding: 'halfUp' });
-        return new Ctor(remainder.add(divisor.abs()));
-      } finally {
-        NativeBigNumber.config(previous);
-      }
-    }
-    return new Ctor(remainder.roundToPrecision(precision, 'halfUp'));
+    const remainder = super.euclideanMod(divisor, Ctor.precision, 'halfUp');
+    return new Ctor(this.isZero() && !remainder.isNaN() ? this : remainder);
   }
 
   /** Apply the shim's string syntax at the native factory's parsing boundary. */
@@ -474,6 +476,10 @@ class CompatBigNumber extends NativeBigNumber {
 
   get s(): number {
     return this.isNaN() ? NaN : this.isNegative() ? -1 : 1;
+  }
+
+  override toFixed(places?: number, mode?: number): string {
+    return super.formatFixed(places, mode, 1e9);
   }
 
   override toString(): string {
@@ -520,17 +526,7 @@ class CompatBigNumber extends NativeBigNumber {
     const Ctor = this.constructor as typeof CompatBigNumber;
     const divisor = new Ctor(value);
     const negative = this.isNegative() !== divisor.isNegative();
-    const precision = Ctor.precision;
-    const previous = NativeBigNumber.config();
-    let quotient: NativeBigNumber;
-    try {
-      // Keep the first discarded digit for the final half-up rounding, while
-      // discarding fractional quotient digits before that final rounding.
-      NativeBigNumber.config({ precision: precision + 1, rounding: 'down' });
-      quotient = super.divide(divisor).trunc().roundToPrecision(precision, 'halfUp');
-    } finally {
-      NativeBigNumber.config(previous);
-    }
+    const quotient = super.divideToInteger(divisor, Ctor.precision);
     if (quotient.isZero()) return new Ctor(negative ? '-0' : '0');
     if (!quotient.isFinite() && !quotient.isNaN()) {
       return new Ctor(negative ? '-Infinity' : 'Infinity');
@@ -644,9 +640,7 @@ class CompatBigNumber extends NativeBigNumber {
     value: ConstructorParameters<typeof NativeBigNumber>[0],
     method: 'ceil' | 'floor' | 'round' | 'trunc'
   ): CompatBigNumber {
-    const operand = new this(value);
-    const result = operand[method]();
-    return new this(result.isZero() && operand.isNegative() ? '-0' : result);
+    return new this(new this(value)[method]());
   }
 }
 
