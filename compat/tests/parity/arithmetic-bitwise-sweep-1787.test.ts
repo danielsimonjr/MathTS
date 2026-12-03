@@ -20,7 +20,6 @@ import {
   describeOutcome,
   runSweep,
   sweepCases,
-  type Mismatch,
   type SweepCase,
   type SweepConfig,
   type SweepLib,
@@ -34,25 +33,6 @@ function pair(config: Partial<SweepConfig> = {}): { mathjs: SweepLib; compat: Sw
 }
 
 const CASES_PER_CONFIG = SWEEP_FUNCTIONS.length * (OPERANDS.length + OPERANDS.length ** 2);
-
-/**
- * The one difference that the sweep still finds. `gcd` of a matrix with two
- * dimensions throws the mathjs `ArgumentsError` with the mathjs message and the
- * mathjs `fn`, `count`, `min` and `max`. The class is the ArgumentsError of the
- * MathTS error framework, which also has the own properties `name` and
- * `isArgumentsError` and is its own `constructor`; in mathjs those two are on the
- * prototype and `constructor` is `Error`. The shape of the error classes is the
- * subject of the error-class issues (#1773, #1799), not of the dispatch.
- */
-const ARGUMENTS_ERROR_SHAPE = new Set([
-  'gcd([[6,4],[1,3]])',
-  'gcd(dense([[6,4],[1,3]]))',
-  'gcd(sparse([[6,0],[1,3]]))',
-]);
-
-function call(mismatch: Mismatch): string {
-  return mismatch.label.replace(/^\[[^\]]*\] /, '');
-}
 
 describe('#1787 arithmetic and bitwise dispatch sweep against mathjs 15.3.0', () => {
   it('covers 45 functions, 18 operands of 12 types and 8 configs: 123,120 cases', () => {
@@ -69,17 +49,7 @@ describe('#1787 arithmetic and bitwise dispatch sweep against mathjs 15.3.0', ()
       const { mathjs, compat } = pair(config);
       const { total, mismatches } = runSweep(config, mathjs, compat);
       expect(total).toBe(CASES_PER_CONFIG);
-      const shape = mismatches.filter((mismatch) => ARGUMENTS_ERROR_SHAPE.has(call(mismatch)));
-      const other = mismatches.filter((mismatch) => !ARGUMENTS_ERROR_SHAPE.has(call(mismatch)));
-      expect(other).toEqual([]);
-      // The three known cases differ in the class shape only: when the class gets the
-      // mathjs shape they match, and this count must then go to zero.
-      expect(shape.map(call).sort()).toEqual([...ARGUMENTS_ERROR_SHAPE].sort());
-      for (const mismatch of shape) {
-        const sameMessage = (text: string): string =>
-          text.slice(text.indexOf('message='), text.indexOf(' data='));
-        expect(sameMessage(mismatch.compat)).toBe(sameMessage(mismatch.mathjs));
-      }
+      expect(mismatches).toEqual([]);
     },
     240_000
   );
@@ -102,7 +72,7 @@ describe('#1787 named exports against the named exports of mathjs 15.3.0', () =>
     const config: SweepConfig = { number: 'number', predictable: false };
     const { total, mismatches } = runSweep(config, mathjsNamed as unknown as SweepLib, compat);
     expect(total).toBe(CASES_PER_CONFIG);
-    expect(mismatches.map(call).sort()).toEqual([...ARGUMENTS_ERROR_SHAPE].sort());
+    expect(mismatches).toEqual([]);
   }, 120_000);
 
   it('the named functions keep their name and typed surface', () => {
