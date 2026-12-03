@@ -1221,9 +1221,8 @@ export function wireMathjsInstanceApi(
   if (bindParser) {
     const instanceParser = {
       parser(...args: unknown[]) {
-        const options = expressionOptionsArgument(args, 0);
-        if (options === undefined) parserArguments(...args);
-        return new ParserClass(options);
+        parserArguments(...args);
+        return new ParserClass();
       },
     }.parser as typeof functionsParser;
     instance.parser = setFunctionMetadata(instanceParser, 'length', 2);
