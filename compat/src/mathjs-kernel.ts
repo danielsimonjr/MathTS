@@ -177,7 +177,7 @@ export interface KernelBinding {
  *
  * @param name - The mathjs function name.
  * @param binding - The kernel, the argument conversion and the call scope.
- * @param surface - A function whose length and own properties the result takes.
+ * @param surface - A function whose typed metadata the result takes.
  */
 export function bindKernelFunction(
   name: string,
@@ -192,6 +192,7 @@ export function bindKernelFunction(
     return typeof value === 'object' && value !== null ? binding.result(value) : value;
   };
   Object.defineProperty(call, 'name', { value: name, configurable: true });
+  Object.defineProperty(call, 'length', { value: 2, configurable: true });
   if (name === 'fft' || name === 'ifft' || name === 'num' || name === 'den') {
     for (const key of ['signatures', '_typedFunctionData']) {
       Object.defineProperty(call, key, {
@@ -205,7 +206,6 @@ export function bindKernelFunction(
       const descriptor = Object.getOwnPropertyDescriptor(surface, key);
       if (descriptor?.configurable) Object.defineProperty(call, key, descriptor);
     }
-    Object.defineProperty(call, 'length', { value: surface.length, configurable: true });
   }
   return call;
 }
