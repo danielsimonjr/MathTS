@@ -16,3 +16,11 @@ export const namedHasNumericValue: typeof native.hasNumericValue = /* #__PURE__ 
     isNumeric: namedIsNumeric,
   })
 );
+
+export const namedIsFinite: typeof native.isFinite = /* #__PURE__ */ withMathjsArity(
+  /* #__PURE__ */ native.factory_compatBridge.compatFactoryExports().createIsFinite({
+    typed: /* #__PURE__ */ native.factory_compatBridge.createCompatTyped(),
+    isBounded: namedIsBounded,
+    map: native.map,
+  })
+);

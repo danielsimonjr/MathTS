@@ -12,7 +12,7 @@ function result(fn: (...args: never[]) => unknown, args: unknown[]) {
   }
 }
 
-it.each(['isBounded', 'isNumeric', 'hasNumericValue'] as const)(
+it.each(['isBounded', 'isNumeric', 'hasNumericValue', 'isFinite'] as const)(
   'matches MathJS %s results and error data',
   (name) => {
     for (const args of [[], [{}], [Symbol('x')], [{}, {}], [true], ['2'], [Infinity], [null]]) {
@@ -22,3 +22,11 @@ it.each(['isBounded', 'isNumeric', 'hasNumericValue'] as const)(
     }
   }
 );
+
+it('uses the same isBounded callback for isFinite arrays', () => {
+  for (const input of [[1, Infinity, null], [1, {}], [Symbol('x')]]) {
+    const expected = result(mathjs.isFinite, [input]);
+    expect(result(compat.isFinite, [input])).toEqual(expected);
+    expect(result(compat.default.isFinite, [input])).toEqual(expected);
+  }
+});

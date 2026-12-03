@@ -1,6 +1,7 @@
 import {
   namedHasNumericValue,
   namedIsBounded,
+  namedIsFinite,
   namedIsNumeric,
 } from './compat-numeric-predicates.js';
 import { setFunctionMetadata, setFunctionShape } from './function-metadata.js';
@@ -931,6 +932,7 @@ export function createCompatInstance(
 
     hasNumericValue: namedHasNumericValue,
     isBounded: namedIsBounded,
+    isFinite: namedIsFinite,
     isNumeric: namedIsNumeric,
 
     // Complex-specific
