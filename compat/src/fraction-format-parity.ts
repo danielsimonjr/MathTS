@@ -3,7 +3,7 @@
  * `parse().toString()` parity (#1579, #1586) — compat wrappers only; native
  * {@link @danielsimonjr/mathts-core} Fraction formatting is unchanged.
  */
-import { setFunctionMetadata } from './function-metadata.js';
+import { setFunctionShape } from './function-metadata.js';
 import {
   isBigNumber,
   isFraction as isCoreFraction,
@@ -323,8 +323,7 @@ function withoutNonFiniteRadixPrefix(text: string): string {
 }
 
 function setFormatMetadata<T extends object>(wrapped: T, native: { name: string }): T {
-  setFunctionMetadata(wrapped, 'name', native.name);
-  return Object.assign(setFunctionMetadata(wrapped, 'length', 2), native);
+  return Object.assign(setFunctionShape(wrapped, native.name, 2), native);
 }
 
 /** Normalize MathJS word sizes and non-finite values at the radix format boundary. */

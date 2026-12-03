@@ -16,7 +16,7 @@
  *
  * @packageDocumentation
  */
-import { setFunctionMetadata } from './function-metadata.js';
+import { setFunctionShape } from './function-metadata.js';
 import { createNamedDenseMatrix, type NamedDenseMatrix } from './compat-dense-construction.js';
 import { compatTo } from './compat-unit-conversion.js';
 import {
@@ -383,8 +383,7 @@ function copyFunctionMetadata(
     const descriptor = Object.getOwnPropertyDescriptor(source, key);
     if (descriptor) Object.defineProperty(target, key, descriptor);
   }
-  setFunctionMetadata(target, 'length', 2);
-  setFunctionMetadata(target, 'name', source.name);
+  setFunctionShape(target, source.name, 2);
 }
 
 function createNamedUnitFunction(name: 'unit' | 'createUnit') {

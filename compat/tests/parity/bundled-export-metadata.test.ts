@@ -90,3 +90,11 @@ it('matches the arity of named formatters', () => {
     );
   }
 });
+
+it('matches the arity of named argument, fraction, help, size, and zeta adapters', () => {
+  for (const name of ['arg', 'fraction', 'help', 'size', 'zeta'] as const) {
+    expect(Object.getOwnPropertyDescriptor(compat[name], 'length'), name).toEqual(
+      Object.getOwnPropertyDescriptor(mathjs[name], 'length')
+    );
+  }
+});

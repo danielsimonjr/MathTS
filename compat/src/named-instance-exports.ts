@@ -202,15 +202,14 @@ export function reviver(key: string, value: unknown): unknown {
  * Documentation of a function or constant, from the default compatibility instance: its
  * examples run through the `evaluate` of that instance, as in mathjs.
  */
-export const help = ((...args: unknown[]) => {
+export const help = function help(search: unknown, _options: unknown) {
   const instanceHelp = getDefaultInstance().help as (...a: unknown[]) => unknown;
   try {
-    return instanceHelp(...args);
+    return instanceHelp(...arguments);
   } catch (error) {
     // A named function is not the function object of the default instance: mathjs finds
     // a function by identity in its namespace, so look the named one up by its name.
-    const search = args[0];
-    if (args.length === 1 && typeof search === 'function' && search.name !== '') {
+    if (arguments.length === 1 && typeof search === 'function' && search.name !== '') {
       try {
         return instanceHelp(search.name);
       } catch {
@@ -219,7 +218,7 @@ export const help = ((...args: unknown[]) => {
     }
     throw error;
   }
-}) as typeof mathFunctions.help;
+} as typeof mathFunctions.help;
 
 type Symbols = typeof instanceSymbols;
 

@@ -155,11 +155,11 @@ export function createMathjsZeta(deps: ZetaDeps): CompatTyped {
       ),
     Complex: zetaComplex,
   }) as CompatTyped;
-  return function zeta(...args: unknown[]) {
-    if (args.length > 0 && typeof args[0] === 'bigint') {
-      args[0] = Number(args[0]);
+  return function zeta(value: unknown, _options: unknown) {
+    if (typeof value === 'bigint') {
+      arguments[0] = Number(value);
     }
-    return zetaFn(...args);
+    return zetaFn(...arguments);
   };
 }
 

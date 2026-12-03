@@ -1,4 +1,4 @@
-import { setFunctionMetadata } from './function-metadata.js';
+import { setFunctionMetadata, setFunctionShape } from './function-metadata.js';
 import { deferSetFunction, isLazySetOperation } from './mathjs-parity-set.js';
 import type { CompatUnitFunction } from './compat-unit-function-type.js';
 import { createSelectedCompatInstance } from './selected-compat-instance.js';
@@ -450,8 +450,7 @@ function copyFunctionSurface(
   name = from.name,
   length = from.length
 ): void {
-  setFunctionMetadata(to, 'name', name);
-  setFunctionMetadata(to, 'length', length);
+  setFunctionShape(to, name, length);
   try {
     Object.setPrototypeOf(to, Object.getPrototypeOf(from));
   } catch {
