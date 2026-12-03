@@ -308,6 +308,21 @@ class CompatBigNumber extends NativeBigNumber {
     return negativeZeros.has(this) || super.isNegative();
   }
 
+  override round(places?: number, mode?: Parameters<NativeBigNumber['round']>[1]): NativeBigNumber {
+    const result = super.round(places, mode);
+    if (!result.isZero() || !this.isNegative()) return result;
+    const Ctor = this.constructor as typeof CompatBigNumber;
+    return new Ctor('-0');
+  }
+
+  override toDecimalPlaces(
+    ...args: Parameters<NativeBigNumber['toDecimalPlaces']>
+  ): NativeBigNumber {
+    return args[0] === undefined && negativeZeros.has(this)
+      ? this.round()
+      : super.toDecimalPlaces(...args);
+  }
+
   static sqrt(value: DecimalTranscendentalInput): CompatBigNumber {
     return this.transcendental(value, 'sqrt');
   }
@@ -644,9 +659,7 @@ class CompatBigNumber extends NativeBigNumber {
     value: ConstructorParameters<typeof NativeBigNumber>[0],
     method: 'ceil' | 'floor' | 'round' | 'trunc'
   ): CompatBigNumber {
-    const operand = new this(value);
-    const result = operand[method]();
-    return new this(result.isZero() && operand.isNegative() ? '-0' : result);
+    return new this(new this(value)[method]());
   }
 }
 
