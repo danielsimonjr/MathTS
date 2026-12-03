@@ -202,6 +202,27 @@ class CompatBigNumber extends NativeBigNumber {
     return negativeZeros.has(this) || super.isNegative();
   }
 
+  /** Return the Euclidean remainder at the compatibility instance's precision. */
+  modulo(value: NativeBigNumber | number | string | bigint): CompatBigNumber {
+    const Ctor = this.constructor as typeof CompatBigNumber;
+    const divisor = new Ctor(value);
+    const remainder = super.mod(divisor);
+    if (divisor.isZero() || remainder.isNaN()) return new Ctor(NaN);
+    if (this.isZero()) return new Ctor(this);
+
+    const precision = Ctor.precision;
+    if (remainder.isNegative() && divisor.isFinite()) {
+      const previous = NativeBigNumber.config();
+      try {
+        NativeBigNumber.config({ precision, rounding: 'halfUp' });
+        return new Ctor(remainder.add(divisor.abs()));
+      } finally {
+        NativeBigNumber.config(previous);
+      }
+    }
+    return new Ctor(remainder.roundToPrecision(precision, 'halfUp'));
+  }
+
   /** Apply the shim's string syntax at the native factory's parsing boundary. */
   static parseCompatString(value: string, parse: (text: string) => NativeBigNumber) {
     const parsed = parseDecimalArgument(value, parse, this);
