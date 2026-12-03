@@ -233,6 +233,15 @@ export {
   namedCatalan as catalan,
   namedStirlingS2 as stirlingS2,
 } from './named-dispatch-exports.js';
+export {
+  namedDiff as diff,
+  namedFilter as filter,
+  namedForEach as forEach,
+  namedMap as map,
+  namedMapSlices as mapSlices,
+  namedSort as sort,
+  namedSqueeze as squeeze,
+} from './named-dispatch-exports.js';
 export * from './function-reexports.js';
 export {
   namedPolynomialRoot as polynomialRoot,

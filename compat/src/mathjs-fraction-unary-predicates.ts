@@ -3,6 +3,7 @@
  * MathTS factories call core Fraction APIs (`isPositive()`, …). Shim the compat
  * surface so mathjs-tagged fraction.js instances follow mathjs rules (#1779 / G03).
  */
+import { withTypedSurface } from './function-metadata.js';
 import type { TypedFunction } from '@danielsimonjr/mathts-core';
 import { isMatrix } from '@danielsimonjr/mathts-core';
 import { deepMap } from '@danielsimonjr/mathts-core/internal';
@@ -39,16 +40,6 @@ const FRACTION_TO_BIGNUMBER_ERROR =
 
 function mathjsFractionIsPrime(_x: MathjsFraction): never {
   throw new TypeError(FRACTION_TO_BIGNUMBER_ERROR);
-}
-
-/** Copy own typed-function descriptors onto a compatibility wrapper. */
-export function withTypedSurface<T extends object>(shim: T, typedFn: object): T {
-  for (const key of Reflect.ownKeys(typedFn)) {
-    if (key === 'prototype') continue;
-    const desc = Object.getOwnPropertyDescriptor(typedFn, key);
-    if (desc) Object.defineProperty(shim, key, desc);
-  }
-  return shim;
 }
 
 /** Unary typed shim: mathjs `Fraction` args use mathjs fraction.js predicates. */

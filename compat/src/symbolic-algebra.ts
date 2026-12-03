@@ -23,6 +23,7 @@
  * typed-function error, a throw on input that the native function accepts) is
  * translated here as well.
  */
+import { withTypedSurface } from './function-metadata.js';
 import * as mathFunctions from '@danielsimonjr/mathts-functions';
 import { factory_compatBridge, isNode } from '@danielsimonjr/mathts-functions';
 import { createMathjsSymbolicEqual } from './mathjs-parity-1585.js';
@@ -122,15 +123,6 @@ function countLeaves(node: LeafNode): number {
 }
 
 /** Copy the own properties of a function (`rules`, the contexts, `signatures`) to its wrapper. */
-function copyStatics(from: SymbolicFn, to: SymbolicFn): SymbolicFn {
-  for (const key of Reflect.ownKeys(from)) {
-    if (key === 'prototype') continue;
-    const descriptor = Object.getOwnPropertyDescriptor(from, key);
-    if (descriptor) Object.defineProperty(to, key, descriptor);
-  }
-  return to;
-}
-
 /**
  * Build the symbolic algebra of one compat instance.
  *
@@ -232,10 +224,10 @@ export function createSymbolicAlgebra(source: SymbolicAlgebraSource): SymbolicAl
   )('leafCount', { Node: countLeaves }) as SymbolicFn;
 
   const surfaced = (fn: SymbolicFn): SymbolicFn =>
-    copyStatics(fn, (...args: unknown[]) => {
+    withTypedSurface((...args: unknown[]) => {
       const result = fn(...args);
       return finishResult(result, source.finishNode);
-    });
+    }, fn);
 
   return {
     simplify: surfaced(simplify),
