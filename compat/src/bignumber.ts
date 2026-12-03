@@ -1,3 +1,4 @@
+import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
 import {
   BigNumber as NativeBigNumber,
   Complex,
@@ -144,6 +145,7 @@ export function installDecimalMethodAliases(prototype: CompatBigNumber): void {
 /** A MathTS decimal with the default string notation used by mathjs. */
 class CompatBigNumber extends NativeBigNumber {
   static rounding = 4;
+  static crypto = false;
   static toExpNeg = decimalNotationDefaults.toExpNeg;
   static toExpPos = decimalNotationDefaults.toExpPos;
 
@@ -628,7 +630,7 @@ class CompatBigNumber extends NativeBigNumber {
 
   static random(places = this.precision): CompatBigNumber {
     validateDecimalInteger(places, 1, 1e9);
-    return new this(NativeBigNumber.randomDecimal(places));
+    return new this(factory_compatBridge.randomBigNumber(places, this.crypto));
   }
 
   /** Identify a compatibility Decimal or a value carrying the Decimal.js brand. */
@@ -875,17 +877,9 @@ Object.defineProperty(decimalPrototype, 'clampedTo', {
   configurable: true,
 });
 
-Object.defineProperty(CompatBigNumber, 'config', {
-  value(config?: Parameters<typeof NativeBigNumber.config>[0]) {
-    return NativeBigNumber.config(config);
-  },
-  writable: true,
-  configurable: true,
-});
-
-Object.defineProperty(CompatBigNumber, 'name', {
-  value: 'Decimal',
-  configurable: true,
+Object.defineProperties(CompatBigNumber, {
+  name: { value: 'Decimal', configurable: true },
+  config: { value: NativeBigNumber.config, writable: true, configurable: true },
 });
 
 installDecimalMethodAliases(decimalPrototype);
