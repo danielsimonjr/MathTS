@@ -206,3 +206,11 @@ it('matches named matrix and geometry function arity', () => {
   );
   expect(compat.distance([0, 0], [3, 4])).toBe(mathjs.distance([0, 0], [3, 4]));
 });
+
+it('matches named unit conversion and zero-pole-gain function arity', () => {
+  for (const name of ['to', 'zpk2tf'] as const) {
+    expect(Object.getOwnPropertyDescriptor(compat[name], 'length'), name).toEqual(
+      Object.getOwnPropertyDescriptor(Reflect.get(mathjs, name), 'length')
+    );
+  }
+});
