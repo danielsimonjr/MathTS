@@ -10,8 +10,9 @@
  * built: it drops the signatures that mathjs does not have, restores the mathjs
  * order, and replaces the implementations whose result differs from mathjs.
  */
-import { BigNumber as NativeBigNumber } from '@danielsimonjr/mathts-core';
+import { BigNumber as NativeBigNumber, Complex } from '@danielsimonjr/mathts-core';
 import { tryDecimalJsBinary } from './mathjs-parity-1787-arithmetic.js';
+import { compatComplexPow } from './mathjs-compat-pow.js';
 import { isBigNumberLike } from './mathjs-parity-g02.js';
 
 /** What an implementation of {@link SignatureEdit.replace} can reach. */
@@ -354,6 +355,18 @@ const SIGNATURE_EDITS: Readonly<Record<string, SignatureEdit>> = {
   },
   pow: {
     replace: {
+      'number,number': (context, original) => (base: number, exponent: number) => {
+        if (
+          base === -Infinity &&
+          Number.isFinite(exponent) &&
+          !Number.isInteger(exponent) &&
+          context.config('predictable') !== true
+        ) {
+          const result = compatComplexPow(new Complex(base, 0), new Complex(exponent, 0));
+          return context.construct('Complex', result.re, result.im);
+        }
+        return (original as (base: number, exponent: number) => unknown)(base, exponent);
+      },
       // fraction.js `pow` gives null for an irrational result.
       'Fraction,Fraction': (context) => (x: MathjsFractionLike, y: MathjsFractionLike) => {
         const result = x.pow(y);
