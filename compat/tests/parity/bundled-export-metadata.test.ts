@@ -49,3 +49,15 @@ it('names the compatibility instance wrappers that forward anonymous functions',
     );
   }
 });
+
+it('matches all function names on a complete MathJS instance', () => {
+  const compatInstance = compat.create(compat.all);
+  const mathjsInstance = mathjs.create(mathjs.all);
+  const functions = Object.entries(mathjsInstance).filter(
+    ([, value]) => typeof value === 'function'
+  );
+  expect(functions).toHaveLength(331);
+  for (const [name, reference] of functions) {
+    expect(Reflect.get(compatInstance, name).name, name).toBe(reference.name);
+  }
+});
