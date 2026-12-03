@@ -95,7 +95,7 @@ export type { MathJSConfig } from './config-types.js';
 /** Create a compatibility instance from a selection of factories or from all factories. */
 export function create(
   factories?: CompatFactoryInput,
-  config: Partial<MathJSConfig> = {}
+  config?: Partial<MathJSConfig>
 ): MathInstance {
   return createCompatInstance(factories, config);
 }
