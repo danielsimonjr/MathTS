@@ -183,6 +183,8 @@ const DECIMAL_JS_OPERAND_NAMES: ReadonlySet<string> = new Set([
   'subtractScalar',
   'multiplyScalar',
   'divideScalar',
+  'dotMultiply',
+  'dotDivide',
 ]);
 
 /** The own properties of a typed function that a caller can read before the first call. */
