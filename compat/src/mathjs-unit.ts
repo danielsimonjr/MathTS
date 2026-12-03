@@ -12,7 +12,8 @@
  */
 
 import { toMathjsError } from './error-mapping.js';
-import { Complex } from '@danielsimonjr/mathts-core';
+import { Complex, isUnit } from '@danielsimonjr/mathts-core';
+import { bigintToNumber } from '@danielsimonjr/mathts-core/internal';
 import { compatJsonTag } from './json-type-key.js';
 import {
   MATHJS_PREFIX_GROUPS,
@@ -324,8 +325,15 @@ export function wrapCompatUnitSources<T extends LocalUnitSources>(
         rejectMathjsIncompatibleUnitToken(args[1]);
         args = [args[0], rewriteMathjsUnitString(args[1]), ...args.slice(2)];
       }
-      const value = args[0];
       const unitArg = args[1];
+      if (
+        typeof args[0] === 'bigint' &&
+        (args.length === 1 ||
+          (args.length === 2 && (typeof unitArg === 'string' || isUnit(unitArg))))
+      ) {
+        args[0] = bigintToNumber(args[0]);
+      }
+      const value = args[0];
       if (
         args.length <= 2 &&
         typeof value === 'number' &&
