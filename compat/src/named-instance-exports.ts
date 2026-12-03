@@ -149,10 +149,17 @@ export {
 /** Read the configuration for MathJS-compatible named imports. */
 const defaultConfigReader = /* #__PURE__ */ Object.assign(
   function config(settings?: Partial<BoundInstanceConfig>) {
-    if (settings !== undefined) {
-      throw new Error('The global config is readonly. Create an instance to change its settings.');
+    if (settings) {
+      throw new Error(
+        'The global config is readonly. \n' +
+          'Please create a mathjs instance if you want to change the default configuration. \n' +
+          'Example:\n\n' +
+          "  import { create, all } from 'mathjs';\n" +
+          '  const mathjs = create(all);\n' +
+          "  mathjs.config({ number: 'BigNumber' });\n"
+      );
     }
-    return { ...moduleDefaults };
+    return moduleDefaults;
   },
   moduleDefaults,
   {
