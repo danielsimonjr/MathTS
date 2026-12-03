@@ -13859,6 +13859,9 @@
       "compileDependencies": {
         "kind": "object"
       },
+      "compileExpr": {
+        "kind": "function"
+      },
       "complex": {
         "kind": "function"
       },
