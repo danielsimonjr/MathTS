@@ -116,11 +116,22 @@ import {
   multiply as _matMultiply,
 } from '@danielsimonjr/mathts-matrix';
 import { notSquareError } from '@danielsimonjr/mathts-core/internal';
-import { toCompatComplex } from './mathjs-complex-prototype.js';
+import { CompatComplexBase, toCompatComplex } from './mathjs-complex-prototype.js';
+import { createTyped } from './mathjs-linalg/typed.js';
 
 // =============================================================================
 // Type Creation Shims (mathjs-style factory functions)
 // =============================================================================
+
+const compatComplex = /* #__PURE__ */ factory_compatBridge.compatFactoryExports().createComplex({
+  typed: createTyped({
+    BigNumber: CompatBigNumber,
+    Complex: CompatComplexBase,
+    DenseMatrix,
+    Fraction: mathjsFractionClass,
+  }),
+  Complex: CompatComplexBase,
+});
 
 /**
  * Create a complex number (mathjs-compatible)
@@ -129,22 +140,22 @@ import { toCompatComplex } from './mathjs-complex-prototype.js';
  * complex(5)     // Complex(5, 0)
  * complex('3+4i') // Complex(3, 4)
  *
- * No argument gives COMPLEX_ZERO and a Complex is returned unchanged. Every other input goes to
- * the functions `complex`: a BigNumber, Fraction, bigint, boolean, {re, im}, {r, phi}, Array or
+ * No argument gives COMPLEX_ZERO and a Complex is returned unchanged. The compatibility registry dispatches the other inputs: a BigNumber, Fraction, bigint, boolean, {re, im}, {r, phi}, Array or
  * Matrix converts, and an invalid part or a third argument throws a TypeError, as in mathjs.
  * The call shape `(value, index, collection)` converts the value, so `[1, 2].map(complex)` works.
  */
 export function complex(re?: number | string | Complex, im?: number, ...rest: unknown[]): Complex {
-  if (re === undefined && im === undefined && rest.length === 0) {
+  if (arguments.length === 0) {
     return toCompatComplex(COMPLEX_ZERO);
   }
   // The brand tests also return a value of a second copy of core unchanged (#1033).
-  if (isComplex(re) && im === undefined && rest.length === 0) {
+  if (arguments.length === 1 && isComplex(re)) {
     return re instanceof Complex ? toCompatComplex(re) : (re as Complex);
   }
-  // Every other input uses the functions `complex`, which follows mathjs (#1220).
-  const args = im === undefined && rest.length === 0 ? [re] : [re, im, ...rest];
-  return toCompatComplex((_complex as (...a: unknown[]) => Complex)(...args));
+  if (rest.length === 1 && typeof im === 'number' && Array.isArray(rest[0])) {
+    return toCompatComplex((_complex as (...a: unknown[]) => Complex)(re, im, rest[0]));
+  }
+  return Reflect.apply(compatComplex, undefined, arguments) as Complex;
 }
 
 /** The call forms of the compat {@link fraction}. */
