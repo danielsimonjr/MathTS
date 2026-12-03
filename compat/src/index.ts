@@ -1918,6 +1918,15 @@ export {
   namedCompatMatrixFromRows as matrixFromRows,
 };
 
+export {
+  namedCumsum as cumsum,
+  namedMean as mean,
+  namedMedian as median,
+  namedProd as prod,
+  namedStd as std,
+  namedVariance as variance,
+} from './named-dispatch-exports.js';
+
 // #1799: the named functions that can reach a native ParseError, NumericError
 // or DomainError, wrapped so that they throw the mathjs error.
 export * from './error-boundary-exports.js';

@@ -187,3 +187,12 @@ export {
   forwardedRightArithShift as rightArithShift,
   forwardedRightLogShift as rightLogShift,
 };
+
+/** Statistics on the default instance use the public MathJS signatures. */
+export const namedMean: typeof import('./shims.js').mean = /* #__PURE__ */ forward('mean');
+export const namedStd: typeof import('./shims.js').std = /* #__PURE__ */ forward('std');
+export const namedVariance: typeof import('./shims.js').variance =
+  /* #__PURE__ */ forward('variance');
+export const namedMedian: Reexports['median'] = /* #__PURE__ */ forward('median');
+export const namedProd: Reexports['prod'] = /* #__PURE__ */ forward('prod');
+export const namedCumsum: Reexports['cumsum'] = /* #__PURE__ */ forward('cumsum');
