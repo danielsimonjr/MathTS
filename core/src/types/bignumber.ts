@@ -875,15 +875,37 @@ export class BigNumber implements MathTSValue {
    * string representation without rounding — matching Decimal.js semantics where
    * `toFixed()` is equivalent to a lossless fixed-point stringify.
    * When called with a non-negative integer `decimalPlaces`, rounds and formats
-   * to exactly that many digits after the decimal point.
+   * to exactly that many digits after the decimal point. The optional rounding code
+   * uses the same 0–8 convention as toDecimalPlaces.
    */
-  toFixed(decimalPlaces?: number): string {
+  toFixed(decimalPlaces?: number, roundingMode?: number): string {
+    return this.formatFixed(decimalPlaces, roundingMode);
+  }
+
+  protected formatFixed(
+    decimalPlaces: number | undefined,
+    roundingMode?: number,
+    maxPlaces?: number
+  ): string {
     if (decimalPlaces === undefined) {
       // No rounding: return full fixed-point string (same as toString() but
       // always uses decimal notation rather than scientific notation).
       return this.toFixedInternal(undefined);
     }
-    return this.round(decimalPlaces).toFixedInternal(decimalPlaces);
+    if (
+      maxPlaces !== undefined &&
+      (!Number.isInteger(decimalPlaces) || decimalPlaces < 0 || decimalPlaces > maxPlaces)
+    ) {
+      throw new Error(`[DecimalError] Invalid argument: ${String(decimalPlaces)}`);
+    }
+    const mode =
+      roundingMode === undefined ? globalConfig.rounding : DECIMAL_JS_ROUNDING[roundingMode];
+    if (!mode || (roundingMode !== undefined && !Number.isInteger(roundingMode))) {
+      throw new Error(`[DecimalError] Invalid argument: ${String(roundingMode)}`);
+    }
+    const rounded = this.round(decimalPlaces, mode);
+    const fixed = rounded.toFixedInternal(decimalPlaces);
+    return rounded._sign === 0 && this._sign < 0 ? '-' + fixed : fixed;
   }
 
   private toFixedInternal(decimalPlaces: number | undefined): string {
@@ -899,35 +921,20 @@ export class BigNumber implements MathTSValue {
     const sign = this._sign === -1 ? '-' : '';
     const digits = this._coefficient.toString();
 
-    if (this._exponent >= 0) {
-      // Integer or large number — no fractional part in the internal rep
-      const intPart = digits + '0'.repeat(this._exponent);
-      if (allDigits) return sign + intPart;
-      return sign + intPart + (dp > 0 ? '.' + '0'.repeat(dp) : '');
-    } else if (-this._exponent <= digits.length) {
-      const insertPos = digits.length + this._exponent;
-      const intPart = digits.slice(0, insertPos) || '0';
-      const decPart = digits.slice(insertPos);
-      if (allDigits) {
-        return sign + intPart + (decPart.length > 0 ? '.' + decPart : '');
-      }
-      let paddedDec = decPart;
-      if (paddedDec.length < dp) {
-        paddedDec += '0'.repeat(dp - paddedDec.length);
-      }
-      return sign + intPart + (dp > 0 ? '.' + paddedDec.slice(0, dp) : '');
+    const point = digits.length + this._exponent;
+    let integer: string;
+    let fraction = '';
+    if (point <= 0) {
+      integer = '0';
+      fraction = '0'.repeat(-point) + digits;
+    } else if (point >= digits.length) {
+      integer = digits + '0'.repeat(this._exponent);
     } else {
-      const leadingZeros = -this._exponent - digits.length;
-      const decPart = '0'.repeat(leadingZeros) + digits;
-      if (allDigits) {
-        return sign + '0.' + decPart;
-      }
-      let paddedDec = decPart;
-      if (paddedDec.length < dp) {
-        paddedDec += '0'.repeat(dp - paddedDec.length);
-      }
-      return sign + '0' + (dp > 0 ? '.' + paddedDec.slice(0, dp) : '');
+      integer = digits.slice(0, point);
+      fraction = digits.slice(point);
     }
+    if (!allDigits) fraction = dp > 0 ? fraction.padEnd(dp, '0').slice(0, dp) : '';
+    return sign + integer + (fraction ? '.' + fraction : '');
   }
 
   /**
@@ -1371,6 +1378,19 @@ export class BigNumber implements MathTSValue {
     const exponent = this._exponent - b._exponent - scaleDigits;
 
     return this.normalize(sign, quotient, exponent).roundToPrecision(precision);
+  }
+
+  /** Divide, truncate toward zero, then round the integer half up to the requested precision. */
+  divideToInteger(other: BigNumber, precision = globalConfig.precision): BigNumber {
+    const saved = globalConfig;
+    try {
+      // Keep one guard digit for half-up rounding of the truncated result.
+      setGlobalConfig({ ...saved, precision: precision + 1, rounding: 'down' });
+      const quotient = BigNumber.prototype.divide.call(this, other);
+      return quotient.trunc().roundToPrecision(precision, 'halfUp');
+    } finally {
+      setGlobalConfig(saved);
+    }
   }
 
   /**
@@ -2085,6 +2105,26 @@ export class BigNumber implements MathTSValue {
     // b = bCoef * 10^-shift at the exponent of a. |a| >= |b| bounds this power by the size of a.
     const remainder = this._coefficient % (b._coefficient * pow10(-shift));
     return this.normalize(this._sign, remainder, this._exponent);
+  }
+
+  /** Return the Euclidean remainder, rounded at the requested decimal precision. */
+  euclideanMod(
+    other: BigNumber,
+    precision = globalConfig.precision,
+    rounding = globalConfig.rounding
+  ): BigNumber {
+    const remainder = BigNumber.prototype.mod.call(this, other);
+    if (remainder._sign >= 0 || !other.isFinite()) {
+      return remainder.roundToPrecision(precision, rounding);
+    }
+
+    const saved = globalConfig;
+    try {
+      setGlobalConfig({ ...saved, precision, rounding });
+      return BigNumber.prototype.add.call(remainder, other.abs());
+    } finally {
+      setGlobalConfig(saved);
+    }
   }
 
   // ============================================================

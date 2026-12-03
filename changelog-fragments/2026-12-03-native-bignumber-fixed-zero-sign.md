@@ -1,0 +1,1 @@
+- Preserved the sign of negative BigNumbers rounded to fixed-point zero and added explicit rounding codes to native fixed formatting.
