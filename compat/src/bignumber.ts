@@ -567,6 +567,13 @@ class CompatBigNumber extends NativeBigNumber {
     }
   }
 
+  static random(places = this.precision): CompatBigNumber {
+    if (!Number.isInteger(places) || places < 1 || places > 1e9) {
+      throw new Error(`[DecimalError] Invalid argument: ${String(places)}`);
+    }
+    return new this(NativeBigNumber.randomDecimal(places));
+  }
+
   /** Identify a compatibility Decimal or a value carrying the Decimal.js brand. */
   static isDecimal = function isDecimalInstance(value: unknown): boolean {
     return (

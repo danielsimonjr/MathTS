@@ -655,6 +655,26 @@ export class BigNumber implements MathTSValue {
   }
 
   /**
+   * Sample from [0, 1) on the decimal grid with the given number of places.
+   * The optional source must supply uniform numbers in [0, 1).
+   */
+  static randomDecimal(
+    places = globalConfig.precision,
+    random: () => number = Math.random
+  ): BigNumber {
+    if (!Number.isInteger(places) || places < 1 || places > 1e9) {
+      throw new RangeError('Decimal places must be an integer from 1 to 1000000000');
+    }
+    // Sample bounded chunks to keep each draw well within Number's integer precision.
+    let digits = '';
+    for (let remaining = places; remaining > 0; remaining -= 7) {
+      const width = Math.min(remaining, 7);
+      digits += String(Math.floor(random() * 10 ** width)).padStart(width, '0');
+    }
+    return BigNumber.parse('0.' + digits);
+  }
+
+  /**
    * Create a BigNumber from a JSON object
    */
   static fromJSON(json: { value: string }): BigNumber {
