@@ -144,7 +144,14 @@ export function createNamedSparseMatrix(readTolerances: ReadTolerances): NamedSp
     apply() {
       throw new SyntaxError(NEW_OPERATOR_MESSAGE);
     },
+    getOwnPropertyDescriptor(target, key) {
+      const descriptor = Reflect.getOwnPropertyDescriptor(target, key);
+      return key === 'length' && descriptor?.configurable
+        ? { ...descriptor, value: 2 }
+        : descriptor;
+    },
     get(target, key, receiver) {
+      if (key === 'length' && Reflect.getOwnPropertyDescriptor(target, key)?.configurable) return 2;
       if (key === 'fromJSON') return fromJSON;
       if (key === 'fromDense') return fromDense;
       if (key === Symbol.hasInstance) {

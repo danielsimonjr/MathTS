@@ -42,3 +42,19 @@ it('matches MathJS matrix constructor errors when called without new', () => {
   expect(new NativeDenseMatrix([[1]]).constructor).toBe(NativeDenseMatrix);
   expect(NativeSparseMatrix.zeros(1, 1).constructor).toBe(NativeSparseMatrix);
 });
+
+it.each(['DenseMatrix', 'SparseMatrix'] as const)(
+  'matches the MathJS length descriptor for %s without altering the native class',
+  (name) => {
+    const native = name === 'DenseMatrix' ? NativeDenseMatrix : NativeSparseMatrix;
+    const nativeLength = Object.getOwnPropertyDescriptor(native, 'length');
+    const instance = compat.create(compat.all);
+    const reference = oracle.create(oracle.all);
+    const expected = Object.getOwnPropertyDescriptor(Reflect.get(reference, name), 'length');
+    for (const ctor of [compat[name], instance[name]]) {
+      expect(ctor.length).toBe(expected?.value);
+      expect(Object.getOwnPropertyDescriptor(ctor, 'length')).toEqual(expected);
+    }
+    expect(Object.getOwnPropertyDescriptor(native, 'length')).toEqual(nativeLength);
+  }
+);
