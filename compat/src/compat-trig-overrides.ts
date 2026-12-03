@@ -86,7 +86,7 @@ export function createCompatTrigOverrides(
     if (name === 'acos') fn = wrapCompatArcNumberBranch(fn, complexJsAcos, predictable);
     const complexFormula = COMPAT_COMPLEX_TRIG[name];
     if (complexFormula) fn = wrapCompatTrigComplexBranch(fn, complexFormula);
-    out[name] = withFractionRejection(wrapBigNumber(fn, COMPAT_BIGNUMBER_TRIG[name]));
+    out[name] = withFractionRejection(wrapBigNumber(fn, COMPAT_BIGNUMBER_TRIG[name]), 1);
   }
   return out;
 }

@@ -924,12 +924,12 @@ export function create(
     isZero: bindShim(shims.isZero, instanceBigNumberClass),
 
     // Trigonometry — #1587: a Fraction argument throws the mathjs conversion error.
-    sin: withFractionRejection(shims.sin),
-    cos: withFractionRejection(shims.cos),
-    tan: withFractionRejection(shims.tan),
-    asin: withFractionRejection(shims.asin),
-    acos: withFractionRejection(shims.acos),
-    atan: withFractionRejection(shims.atan),
+    sin: withFractionRejection(shims.sin, 1),
+    cos: withFractionRejection(shims.cos, 1),
+    tan: withFractionRejection(shims.tan, 1),
+    asin: withFractionRejection(shims.asin, 1),
+    acos: withFractionRejection(shims.acos, 1),
+    atan: withFractionRejection(shims.atan, 1),
     atan2: (() => {
       const atan2BigNumberAndTyped = (...args: unknown[]) => {
         if (args.length === 2) {
@@ -1151,7 +1151,7 @@ export function create(
     ...compatTrigOverrides,
     bernoulli: compatBernoulli,
     erf: compatErf,
-    gamma: withMatrixMapHintOnUnary('gamma', withFractionRejection(compatGamma)),
+    gamma: withMatrixMapHintOnUnary('gamma', withFractionRejection(compatGamma, 1)),
     nthRoots: namedCompatNthRoots,
     // #1587: count of a boolean is the string length; size/inv take one argument.
     count: withCountBoolean(mathFunctions.count),

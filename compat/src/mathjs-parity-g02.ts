@@ -187,10 +187,13 @@ export function withMaxArity(
  * converts the Fraction silently. Reject the Fraction up front with the
  * mathjs error and delegate everything else.
  */
-export function withFractionRejection(fn: UnaryLike): (...args: unknown[]) => unknown {
+export function withFractionRejection(
+  fn: UnaryLike,
+  arity?: number
+): (...args: unknown[]) => unknown {
   return keepSurface(fn, (...args: unknown[]): unknown => {
-    for (const arg of args) {
-      if (isFractionLike(arg)) throw new TypeError(FRACTION_TO_BIGNUMBER_ERROR);
+    if ((arity === undefined || args.length === arity) && args.some(isFractionLike)) {
+      throw new TypeError(FRACTION_TO_BIGNUMBER_ERROR);
     }
     return apply(fn, args);
   });
@@ -451,7 +454,7 @@ export function createCompatGammaBigNumberGuard(
   convert: (v: unknown) => unknown
 ): (...args: unknown[]) => unknown {
   return keepSurface(native, (...args: unknown[]): unknown => {
-    if (args.length >= 1 && (isOwnBigNumber(args[0]) || isBigNumberLike(args[0]))) {
+    if (args.length === 1 && (isOwnBigNumber(args[0]) || isBigNumberLike(args[0]))) {
       // mathjs `gamma` of a BigNumber requires an integer ("Integer BigNumber
       // expected", its decimal configuration); a foreign decimal converts to
       // the compat class first, so the native call accepts it.
