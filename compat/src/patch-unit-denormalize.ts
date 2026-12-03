@@ -68,6 +68,10 @@ function shouldRecomputeUnitMagnitude(a: unknown, b: unknown): boolean {
   );
 }
 
+function shouldRecomputeUnitProduct(a: unknown, b: unknown): boolean {
+  return shouldRecomputeUnitMagnitude(a, b) || (isComplex(a) && isBigNumber(b));
+}
+
 /** Magnitude as a finite number for the native unit kernel (not SI `valueOf`). */
 function magnitudeForNativeKernel(magnitude: unknown): number {
   if (typeof magnitude === 'number') return magnitude;
@@ -221,7 +225,7 @@ function installValuelessUnitMultiply(Unit: { prototype: object }, scalars: Scal
       }
       return res;
     }
-    if (!unitOther && self.value !== null && shouldRecomputeUnitMagnitude(self.value, other)) {
+    if (!unitOther && self.value !== null && shouldRecomputeUnitProduct(self.value, other)) {
       const res = (self as unknown as { clone(): UnitMultiplyProto }).clone() as {
         value: unknown;
         _exactSI?: unknown;
@@ -236,7 +240,7 @@ function installValuelessUnitMultiply(Unit: { prototype: object }, scalars: Scal
       if (
         rightMag !== null &&
         rightMag !== undefined &&
-        shouldRecomputeUnitMagnitude(self.value, rightMag)
+        shouldRecomputeUnitProduct(self.value, rightMag)
       ) {
         res.value = scalars.multiplyScalar(self.value, rightMag);
       }
