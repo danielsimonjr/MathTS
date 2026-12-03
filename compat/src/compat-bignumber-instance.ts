@@ -95,9 +95,10 @@ function installScopedDecimalMethods(): void {
         };
         const readPrecision = owner?.[INSTANCE_PRECISION_GETTER];
         if (!readPrecision) return Reflect.apply(method, this, args);
+        const precision = readPrecision();
         scopedMethodDepth += 1;
         try {
-          return factory_compatBridge.runWithBigNumberConfig(readPrecision(), owner.rounding, () =>
+          return factory_compatBridge.runWithBigNumberConfig(precision, owner.rounding, () =>
             Reflect.apply(method, this, args)
           );
         } finally {
@@ -116,11 +117,6 @@ function installScopedDecimalMethods(): void {
   }
   install('dividedToIntegerBy');
   installDecimalMethodAliases(prototype);
-  Object.defineProperty(
-    prototype,
-    'clampedTo',
-    Object.getOwnPropertyDescriptor(prototype, 'clamp')!
-  );
 }
 
 function validatePrecisionSetting(precision: number | undefined): void {
@@ -177,7 +173,10 @@ export function createInstanceBigNumberClass(
   );
   Object.defineProperty(Decimal, 'length', { value: 1 });
   Object.defineProperty(Decimal, INSTANCE_PRECISION_GETTER, {
-    value: readPrecision,
+    // Shared native scopes keep their working precision for the named constructor.
+    value: namedClass
+      ? () => (scopedMethodDepth > 0 ? NativeBigNumber.precision : readPrecision())
+      : readPrecision,
     enumerable: false,
     configurable: true,
   });

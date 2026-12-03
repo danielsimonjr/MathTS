@@ -248,13 +248,15 @@ const createBigNumberClass: ConstructorFactory<(typeof instanceSymbols)['BigNumb
         listener: (current: MathJSConfig, previous: MathJSConfig) => void
       ) => void;
     }) =>
-      createInstanceBigNumberClass(
-        () => (typeof config === 'function' ? config() : config),
-        (sync) =>
-          on?.('config', (current, previous) => {
-            if (current.precision !== previous.precision) sync();
-          })
-      ),
+      config === factory_compatBridge.liveConfig
+        ? instanceSymbols.BigNumber
+        : createInstanceBigNumberClass(
+            () => (typeof config === 'function' ? config() : config),
+            (sync) =>
+              on?.('config', (current, previous) => {
+                if (current.precision !== previous.precision) sync();
+              })
+          ),
     { isClass: true }
   );
 
