@@ -227,6 +227,9 @@ const FACTORY_TYPED_POOL_OPS = new Set([
   'hex',
   'concat',
   'oct',
+  'combinations',
+  'composition',
+  'permutations',
   ...SWEEP_FUNCTIONS,
 ]);
 
