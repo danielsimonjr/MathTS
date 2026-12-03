@@ -2178,6 +2178,18 @@ export class BigNumber implements MathTSValue {
   #atan2Impl(x: BigNumber): BigNumber {
     if (this._isNaN || x._isNaN) return BigNumber.#allocate(0, 0n, 0, true);
 
+    if (this._isInfinite) {
+      const pi = BigNumber.piAt();
+      if (!x._isInfinite) return pi.divide(this._sign * 2);
+      const quarterTurn = pi.divide(this._sign * 4);
+      return x._sign < 0 ? quarterTurn.multiply(3) : quarterTurn;
+    }
+    if (x._isInfinite) {
+      if (x._sign > 0) return BigNumber.fromNumber(0);
+      const pi = BigNumber.piAt();
+      return this._sign < 0 ? pi.negate() : pi;
+    }
+
     // atan2(0, 0) = 0
     if (this._sign === 0 && x._sign === 0) return BigNumber.fromNumber(0);
 

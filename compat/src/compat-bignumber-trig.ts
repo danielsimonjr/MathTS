@@ -18,7 +18,7 @@
  */
 
 import { Decimal } from 'decimal.js';
-import { isBigNumber } from '@danielsimonjr/mathts-core';
+import { BigNumber as NativeBigNumber, isBigNumber } from '@danielsimonjr/mathts-core';
 import { runWithConfig } from '@danielsimonjr/mathts-functions';
 import {
   BigNumber as CompatBigNumber,
@@ -262,6 +262,20 @@ export function compatDecimalAtan2Boundary(
   instanceCtor: CompatDecimalBigNumberCtor,
   fallbackPrecision: number
 ): string {
-  const Instance = decimalClassAt(precisionOfClass(instanceCtor, fallbackPrecision));
-  return Instance.atan2(y, x).valueOf();
+  const precision = precisionOfClass(instanceCtor, fallbackPrecision);
+  // Preserve Decimal's precision-limit errors for its fixed π table.
+  if (precision > 1021) return decimalClassAt(precision).atan2(y, x).valueOf();
+  const ordinate = NativeBigNumber.from(y);
+  let abscissa = NativeBigNumber.from(x);
+  if (ordinate.isZero() && abscissa.isZero() && hasNegativeSign(x)) {
+    abscissa = NativeBigNumber.from(-1);
+  }
+  const angle = runWithConfig({ precision }, () => NativeBigNumber.atan2(ordinate, abscissa));
+  const text = angle.toString();
+  if (angle.isNaN()) return text;
+  return hasNegativeSign(y) && (ordinate.isZero() || angle.isZero()) ? '-' + text : text;
+}
+
+function hasNegativeSign(value: string | number): boolean {
+  return typeof value === 'string' ? value.startsWith('-') : value < 0 || Object.is(value, -0);
 }
