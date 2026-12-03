@@ -4,6 +4,10 @@ import { CompatDimensionError } from './compat-dimension-error.js';
 import { CompatArgumentsError } from './compat-arguments-error.js';
 import { CompatIndexError } from './compat-index-error.js';
 import { BigNumber } from './bignumber.js';
+import {
+  decimalRoundingConstants,
+  type InstanceBigNumberCtor,
+} from './compat-bignumber-instance.js';
 import { Range, isNumber, isUnit } from '@danielsimonjr/mathts-core';
 import { mathjsFractionClass, type MathjsFractionConstructor } from './mathjs-fraction-class.js';
 import {
@@ -75,7 +79,9 @@ const CompatIndex = wrapCompatIndexClass(
 
 /** mathjs callable classes: `Complex(...)` and `BigNumber(...)` build an instance (#1774). */
 const CompatBigNumber = /* #__PURE__ */ (() => {
-  const callable = callableWithoutNew(BigNumber) as BigNumberConstructor;
+  const callable = callableWithoutNew(
+    Object.assign(BigNumber, decimalRoundingConstants)
+  ) as InstanceBigNumberCtor;
   Object.defineProperty(BigNumber.prototype, 'constructor', {
     value: callable,
     configurable: true,
@@ -83,10 +89,6 @@ const CompatBigNumber = /* #__PURE__ */ (() => {
   });
   return callable;
 })();
-
-type BigNumberConstructor = typeof BigNumber & {
-  (value?: number | string | bigint | boolean | null): BigNumber;
-};
 
 const CompatComplex = mathjsComplexProxy(CompatComplexBase, { isNumber, isUnit });
 
@@ -134,7 +136,7 @@ export const compatIndex: typeof import('@danielsimonjr/mathts-functions').index
 type NativeCompatSymbols = {
   index: typeof compatIndex;
   Help: typeof Help;
-  BigNumber: BigNumberConstructor;
+  BigNumber: InstanceBigNumberCtor;
   Complex: MathjsComplexConstructor;
   Fraction: MathjsFractionConstructor;
   Range: typeof Range;
