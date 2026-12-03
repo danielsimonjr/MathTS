@@ -26,6 +26,7 @@ import type { BoundInstanceConfig } from './compat-types.js';
 export { moduleDefaults } from './named-compat-defaults.js';
 import { moduleDefaults } from './named-compat-defaults.js';
 import { instanceSymbols } from './instance-symbols.js';
+import { setFunctionMetadata } from './function-metadata.js';
 import { arityDescriptor } from './constructors-without-new.js';
 import { defaultInstanceClass } from './default-instance-class.js';
 
@@ -165,8 +166,11 @@ type NamedRandomSources = ReturnType<
   typeof mathFunctions.factory_compatBridge.createCompatRandomSources
 >;
 
-const defaultRandom: ReturnType<NamedRandomSources['random']> =
-  /* #__PURE__ */ namedRandomSources.random();
+const defaultRandom: ReturnType<NamedRandomSources['random']> = /* #__PURE__ */ setFunctionMetadata(
+  /* #__PURE__ */ namedRandomSources.random(),
+  'length',
+  2
+);
 const defaultRandomInt: ReturnType<NamedRandomSources['randomInt']> =
   /* #__PURE__ */ namedRandomSources.randomInt();
 const defaultPickRandom: ReturnType<NamedRandomSources['pickRandom']> =

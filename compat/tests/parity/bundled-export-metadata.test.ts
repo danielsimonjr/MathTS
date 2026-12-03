@@ -2,14 +2,19 @@ import * as compat from '@danielsimonjr/mathts-compat';
 import * as mathjs from 'mathjs';
 import { expect, it } from 'vitest';
 
-it('matches MathJS names on the built named function exports', () => {
+it('matches MathJS name and arity descriptors on the built named function exports', () => {
   const functions = Object.entries(mathjs).filter(
     ([name, value]) =>
       /^[a-z]/.test(name) && !name.startsWith('create') && typeof value === 'function'
   );
   expect(functions).toHaveLength(289);
   for (const [name, reference] of functions) {
-    expect(Reflect.get(compat, name).name, name).toBe(reference.name);
+    const actual = Reflect.get(compat, name);
+    for (const property of ['name', 'length']) {
+      expect(Object.getOwnPropertyDescriptor(actual, property), name).toEqual(
+        Object.getOwnPropertyDescriptor(reference, property)
+      );
+    }
   }
 });
 

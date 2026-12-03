@@ -1,3 +1,4 @@
+import { setFunctionMetadata } from './function-metadata.js';
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import { factory_compatBridge, flatten as nativeFlatten } from '@danielsimonjr/mathts-functions';
 
@@ -21,4 +22,8 @@ export const createCompatFlatten: FlattenFactory = factory_compatBridge.factory(
 );
 
 /** Flatten arrays and dense matrices through the default compatibility dispatcher. */
-export const compatFlatten: typeof nativeFlatten = createCompatFlatten({ typed: mathTyped });
+export const compatFlatten: typeof nativeFlatten = /* #__PURE__ */ setFunctionMetadata(
+  /* #__PURE__ */ createCompatFlatten({ typed: mathTyped }),
+  'length',
+  2
+);

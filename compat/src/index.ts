@@ -16,7 +16,7 @@
  *
  * @packageDocumentation
  */
-import { setFunctionShape } from './function-metadata.js';
+import { setFunctionMetadata, setFunctionShape } from './function-metadata.js';
 import { createNamedDenseMatrix, type NamedDenseMatrix } from './compat-dense-construction.js';
 import { compatTo } from './compat-unit-conversion.js';
 import {
@@ -173,7 +173,8 @@ export {
 } from './named-dispatch-exports.js';
 
 export { compatReplacer as replacer } from './serialization.js';
-export { compatMathjsSolveODE as solveODE };
+const namedSolveODE = /* #__PURE__ */ setFunctionMetadata(compatMathjsSolveODE, 'length', 2);
+export { namedSolveODE as solveODE };
 
 // #1791 / #1843: the mathjs 15.3.0 linear algebra (see mathjs-linalg/scope.ts). The explicit
 // export shadows the star exports of the same names below.
