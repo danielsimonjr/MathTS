@@ -12,6 +12,7 @@ function errorDetails(run: () => unknown) {
       name: error.name,
       message: error.message,
       fields: Object.keys(error),
+      data: Reflect.get(error, 'data'),
     };
   }
   throw new Error('Expected unit conversion to throw');
@@ -43,5 +44,28 @@ describe('matrix error classes (#1848)', () => {
     );
     expect(math.format(to(input, 'cm'))).toBe(oracle.format(oracleTo(expected, 'cm')));
     expect(math.format(math.to(input, 'cm'))).toBe(oracle.format(oracle.to(expected, 'cm')));
+  });
+
+  it('matches typed errors and boolean target conversion', () => {
+    const math = create(all);
+    const oracle = createOracle(oracleAll);
+    for (const target of [null, undefined, Symbol('x')]) {
+      const expected = errorDetails(() => Reflect.apply(oracle.to, undefined, [null, target]));
+      for (const convert of [to, math.to]) {
+        expect(errorDetails(() => Reflect.apply(convert, undefined, [null, target]))).toEqual(
+          expected
+        );
+      }
+    }
+    for (const target of [null, undefined, true, false]) {
+      const expected = errorDetails(() =>
+        Reflect.apply(oracle.to, undefined, [oracle.unit('1 m'), target])
+      );
+      for (const convert of [to, math.to]) {
+        expect(
+          errorDetails(() => Reflect.apply(convert, undefined, [math.unit('1 m'), target]))
+        ).toEqual(expected);
+      }
+    }
   });
 });
