@@ -124,7 +124,6 @@ import {
   createCompatGammaBigNumberGuard,
   createForeignScalarConverter,
   FRACTION_TO_BIGNUMBER_ERROR,
-  keepSurface,
   tooManyArgumentsError,
   withConvertedScalars,
   withCountBoolean,
@@ -144,7 +143,7 @@ import {
   createCompatRandomInstance,
   withMatrixMapHintOnUnary,
 } from './mathjs-parity-errors.js';
-import { isComplex, isUnit } from '@danielsimonjr/mathts-core';
+import { isComplex } from '@danielsimonjr/mathts-core';
 import { createCompatSubsetG09, installG09BridgeMatrixSubsetPatch } from './mathjs-parity-g09.js';
 import { bindMathjsFactorySetSource } from './mathjs-parity-set.js';
 import { createSymbolicAlgebra, registerNodesOnlySimplifyConstant } from './symbolic-algebra.js';
@@ -1205,22 +1204,21 @@ export function create(
     permutations: namedPermutations,
     lgamma: namedLgamma,
     typeOf: withFixedArity('typeOf', 1, mathFunctions.typeOf),
-    number: keepSurface(mathFunctions.number, (...args: unknown[]) => {
-      if (args.length === 0) return 0;
-      if (args.length === 1 && typeof args[0] === 'string') {
-        return parseMathjsNumberLiteral(args[0]);
-      }
-      if (args.length === 1) return mathFunctions.number(args[0]);
-      if (isUnit(args[0])) {
-        if (args.length > 2) throw tooManyArgumentsError('number', 2, args.length);
-        const unitArg = args[0] as { toNumeric(u?: unknown): unknown };
-        if (typeof args[1] === 'string' || isUnit(args[1])) {
-          return Number(unitArg.toNumeric(args[1]));
-        }
-        return (mathFunctions.number as (...a: unknown[]) => unknown)(...args);
-      }
-      throw tooManyArgumentsError('number', 1, args.length);
-    }),
+    number: Object.assign(
+      mathFunctions.factory_compatBridge.createCompatTyped()('number', {
+        '': () => 0,
+        'number | BigNumber | bigint | Fraction | Unit | string | Array | Matrix | null | boolean':
+          (value: unknown) =>
+            typeof value === 'string'
+              ? parseMathjsNumberLiteral(value)
+              : mathFunctions.number(value),
+        'Unit, Unit | string | boolean': (
+          value: { toNumeric(unit: unknown): unknown },
+          unit: unknown
+        ) => Number(value.toNumeric(typeof unit === 'boolean' ? String(unit) : unit)),
+      }),
+      { fromJSON: (mathFunctions.number as { fromJSON?: unknown }).fromJSON }
+    ),
     numeric: createCompatNumeric(mathFunctions.numeric as (...args: unknown[]) => unknown),
     boolean: mathFunctions.factory_compatBridge.compatFactoryExports().createBoolean({
       typed: booleanTyped,

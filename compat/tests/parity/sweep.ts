@@ -203,6 +203,7 @@ const FACTORY_TYPED_POOL_OPS = new Set([
   'index',
   'polynomialRoot',
   'bigint',
+  'number',
   'bin',
   'hex',
   'concat',
