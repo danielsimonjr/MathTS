@@ -1315,6 +1315,17 @@ export class BigNumber implements MathTSValue {
     return this.rounded(sign, coefficient, exponent, precision);
   }
 
+  /** Project a native product or quotient's special result onto a signed scalar. */
+  protected withProductSign(
+    result: BigNumber,
+    operand: BigNumber,
+    negativeZero: boolean
+  ): BigNumber | number {
+    const magnitude = result._isInfinite ? Infinity : result.isZero() ? 0 : undefined;
+    if (magnitude === undefined) return result;
+    return this.isNegative() !== (operand.isNegative() || negativeZero) ? -magnitude : magnitude;
+  }
+
   /**
    * Alias for multiply — mathjs / Decimal.js compatibility.
    */
@@ -2894,7 +2905,7 @@ export class BigNumber implements MathTSValue {
   // Private Helper Methods
   // ============================================================
 
-  private ensureBigNumber(value: Scalar | BigNumber | number | string): BigNumber {
+  protected ensureBigNumber(value: Scalar | BigNumber | number | string): BigNumber {
     if (isBigNumber(value)) return value;
     if (typeof value === 'number') return BigNumber.fromNumber(value);
     if (typeof value === 'string') return BigNumber.parse(value);

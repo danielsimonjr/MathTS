@@ -1,0 +1,1 @@
+- Preserved MathJS signed zeros and infinities in BigNumber instance multiplication and division.
