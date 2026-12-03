@@ -23,6 +23,7 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { verifyMathjsUnitInventory } from './verify-mathjs-unit-inventory.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 
@@ -40,6 +41,20 @@ const MANIFESTS = {
 
 const suite = process.argv[2];
 if (suite === 'all') {
+  const mathjsRoot = process.env.MATHJS_SOURCE_ROOT;
+  if (!mathjsRoot) {
+    console.error('[oracle all] MATHJS_SOURCE_ROOT must point at a MathJS source checkout');
+    process.exit(2);
+  }
+  const readManifest = (file) => JSON.parse(readFileSync(join(here, file), 'utf8'));
+  const inventory = verifyMathjsUnitInventory(
+    mathjsRoot,
+    Object.values(MANIFESTS).map(readManifest),
+    readManifest('mathjs-unit-oracle-inapplicable-1855.json')
+  );
+  console.log(
+    `[oracle all] ${inventory.files} upstream files classified: ${inventory.covered} covered, ${inventory.inapplicable} inapplicable`
+  );
   const failed = [];
   for (const name of Object.keys(MANIFESTS)) {
     console.log(`[oracle all] Running ${name}`);
