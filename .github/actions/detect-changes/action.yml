@@ -20,6 +20,9 @@ outputs:
   changelog_ok:
     description: The string 'true' when the requested changelog check passed.
     value: ${{ steps.classify.outputs.changelog_ok }}
+  compat_test_only:
+    description: The string 'true' for changes limited to compatibility test cases and changelog fragments.
+    value: ${{ steps.classify.outputs.compat_test_only }}
   docs_only:
     description: The string 'true' when every changed path is documentation; otherwise 'false'.
     value: ${{ steps.classify.outputs.docs_only }}
@@ -47,7 +50,7 @@ runs:
           echo "docs_only=false" >> "$GITHUB_OUTPUT"
           exit 0
         fi
-        if ! changed_output=$(git diff --name-only "$BASE_SHA...$HEAD_SHA"); then
+        if ! changed_output=$(git diff --no-renames --name-only "$BASE_SHA...$HEAD_SHA"); then
           echo "docs_only=false" >> "$GITHUB_OUTPUT"
           exit 0
         fi

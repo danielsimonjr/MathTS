@@ -1,6 +1,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { isDocsOnlyChange, isDocsOnlyPath } from '../ci/classify-pr-changes.mjs';
+import {
+  isCompatTestOnlyChange,
+  isDocsOnlyChange,
+  isDocsOnlyPath,
+} from '../ci/classify-pr-changes.mjs';
 
 test('markdown anywhere is documentation', () => {
   assert.equal(isDocsOnlyPath('README.md'), true);
@@ -57,4 +61,26 @@ test('markdown-only diffs are docs-only', () => {
 
 test('empty diff is not docs-only', () => {
   assert.equal(isDocsOnlyChange([]), false);
+});
+
+test('only compat test files and accompanying changelog fragments skip benchmarks', () => {
+  const compatTest = 'compat/tests/parity/bundled-export-metadata.test.ts';
+  const fragment = 'changelog-fragments/compat-oracle.md';
+  assert.equal(isCompatTestOnlyChange([compatTest]), true);
+  assert.equal(isCompatTestOnlyChange([compatTest, fragment]), true);
+  assert.equal(isCompatTestOnlyChange([fragment]), false);
+  assert.equal(isCompatTestOnlyChange([]), false);
+  for (const file of [
+    'compat/tests/parity/sweep.ts',
+    'compat/tests/parity/snapshot.json',
+    'compat/src/index.ts',
+    'compat/package.json',
+    'compat/vitest.config.ts',
+    'functions/tests/math.test.ts',
+    'tools/test/run-wall-clock-gates.mjs',
+    '.github/workflows/ci.yml',
+    'bun.lock',
+  ]) {
+    assert.equal(isCompatTestOnlyChange([compatTest, file]), false, file);
+  }
 });

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Classify a pull request diff as docs-only or not. Used by .github/workflows/ci.yml.
+ * Classify documentation and compatibility-test-only pull requests. Used by .github/workflows/ci.yml.
  * Docs-only means every changed path is an allowlisted documentation path; anything else
  * (src, tests, tools, .github, lockfiles, tsconfig, bundle locks, assembly, etc.) is code.
  */
@@ -29,6 +29,19 @@ export function isDocsOnlyChange(paths) {
   return files.every(isDocsOnlyPath);
 }
 
+/**
+ * Recognize compatibility test cases and their changelog fragments. Helper, source,
+ * package, tooling, and workflow changes retain the benchmark job.
+ */
+export function isCompatTestOnlyChange(paths) {
+  const test = /^compat\/tests\/.+\.test\.ts$/;
+  const fragment = /^changelog-fragments\/[^/]+\.md$/;
+  return (
+    paths.some((path) => test.test(path)) &&
+    paths.every((path) => test.test(path) || fragment.test(path))
+  );
+}
+
 function readChangedPaths() {
   const fromEnv = process.env.CHANGED_FILES?.trim();
   if (fromEnv) {
@@ -44,13 +57,15 @@ function readChangedPaths() {
 function main() {
   const event = process.env.GITHUB_EVENT_NAME ?? '';
   if (event && event !== 'pull_request') {
-    process.stdout.write('docs_only=false\n');
+    process.stdout.write('docs_only=false\ncompat_test_only=false\n');
     return;
   }
 
   const paths = readChangedPaths();
   const docsOnly = isDocsOnlyChange(paths);
-  process.stdout.write(`docs_only=${docsOnly}\n`);
+  process.stdout.write(
+    `docs_only=${docsOnly}\ncompat_test_only=${isCompatTestOnlyChange(paths)}\n`
+  );
 }
 
 if (process.argv[1]?.replaceAll('\\', '/').endsWith('tools/ci/classify-pr-changes.mjs')) {
