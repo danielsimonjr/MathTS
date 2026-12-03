@@ -274,6 +274,7 @@ export function sweepPool(options?: {
   only?: string[];
   named?: 'instance' | 'mathjs';
   onCompatError?: (name: string, error: unknown) => void;
+  onReferenceError?: (name: string, error: unknown) => void;
 }): {
   labels: Set<string>;
   arities: Map<string, Set<number>>;
@@ -315,6 +316,10 @@ export function sweepPool(options?: {
     arities.set(name, seen);
     const useCompatPool = !!options?.named || FACTORY_TYPED_POOL_OPS.has(name);
     const onCompatError = options?.onCompatError;
+    const onReferenceError = options?.onReferenceError;
+    const observeReferenceError = onReferenceError
+      ? (error: unknown) => onReferenceError(name, error)
+      : undefined;
     const observeCompatError = onCompatError
       ? (error: unknown) => onCompatError(name, error)
       : undefined;
@@ -333,7 +338,7 @@ export function sweepPool(options?: {
           name === 'eigs' && poolArgs[0] === squarePoolMatrix && poolArgs[1] === 0.5
             ? outcome(lib, () => withFixedRandom(run), onError)
             : outcome(lib, run, onError);
-        const o = measure(reference, () => fnO.apply(reference, poolArgs));
+        const o = measure(reference, () => fnO.apply(reference, poolArgs), observeReferenceError);
         const c = measure(compat, () => fnC.apply(compat, compatArgs), observeCompatError);
         if (JSON.stringify(o) !== JSON.stringify(c)) {
           // Group mismatched oracle arity rejections by function and argument count (#1587).
