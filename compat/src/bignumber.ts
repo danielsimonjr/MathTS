@@ -411,6 +411,43 @@ class CompatBigNumber extends NativeBigNumber {
   static override fromJSON(json: { value: string }): CompatBigNumber {
     return new CompatBigNumber(json.value);
   }
+
+  static abs(value: ConstructorParameters<typeof NativeBigNumber>[0]): CompatBigNumber {
+    const operand = new this(value);
+    return new this(operand.isZero() ? 0 : operand.abs());
+  }
+
+  static ceil(value: ConstructorParameters<typeof NativeBigNumber>[0]): CompatBigNumber {
+    return this.roundInteger(value, 'ceil');
+  }
+
+  static floor(value: ConstructorParameters<typeof NativeBigNumber>[0]): CompatBigNumber {
+    return this.roundInteger(value, 'floor');
+  }
+
+  static round(value: ConstructorParameters<typeof NativeBigNumber>[0]): CompatBigNumber {
+    return this.roundInteger(value, 'round');
+  }
+
+  static trunc(value: ConstructorParameters<typeof NativeBigNumber>[0]): CompatBigNumber {
+    return this.roundInteger(value, 'trunc');
+  }
+
+  static sign(value: ConstructorParameters<typeof NativeBigNumber>[0]): number {
+    const operand = new this(value);
+    if (operand.isNaN()) return NaN;
+    if (operand.isZero()) return operand.isNegative() ? -0 : 0;
+    return operand.isNegative() ? -1 : 1;
+  }
+
+  private static roundInteger(
+    value: ConstructorParameters<typeof NativeBigNumber>[0],
+    method: 'ceil' | 'floor' | 'round' | 'trunc'
+  ): CompatBigNumber {
+    const operand = new this(value);
+    const result = operand[method]();
+    return new this(result.isZero() && operand.isNegative() ? '-0' : result);
+  }
 }
 
 const precisionMethod = Object.getOwnPropertyDescriptor(CompatBigNumber.prototype, 'precision');
