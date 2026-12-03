@@ -1,3 +1,4 @@
+import * as compatNamed from '@danielsimonjr/mathts-compat';
 import { create as createCompat, all as compatAll } from '@danielsimonjr/mathts-compat';
 import { SWEEP_FUNCTIONS } from './arithmetic-bitwise-sweep.js';
 import { pair, show, type HarnessInstance } from './oracle.js';
@@ -233,17 +234,21 @@ const FACTORY_TYPED_POOL_OPS = new Set([
   ...SWEEP_FUNCTIONS,
 ]);
 
-export function sweepPool(options?: { only?: string[] }): {
+export function sweepPool(options?: { only?: string[]; named?: boolean }): {
   labels: Set<string>;
   arities: Map<string, Set<number>>;
 } {
   const labels = new Set<string>();
   const arities = new Map<string, Set<number>>();
-  const { mathjs, compat } = pair({});
-  const oraclePool = buildPool(mathjs);
+  // In named mode the default instance is the reference. Each surface still builds its
+  // own argument pool so class ownership follows the way callers construct values.
+  const { mathjs: reference, compat } = options?.named
+    ? { mathjs: compatNamed.default as unknown as Lib, compat: compatNamed as unknown as Lib }
+    : pair({});
+  const oraclePool = buildPool(reference);
   const compatPool = buildPool(compat);
   const compatRecord = compat as unknown as Record<string, unknown>;
-  const oracleRecord = mathjs as unknown as Record<string, unknown>;
+  const oracleRecord = reference as unknown as Record<string, unknown>;
   const names = Object.keys(compatRecord).filter(
     (k) =>
       typeof compatRecord[k] === 'function' &&
@@ -263,7 +268,7 @@ export function sweepPool(options?: { only?: string[] }): {
     if (declared > 1 && options?.only) widths.add(1);
     const seen = new Set<number>();
     arities.set(name, seen);
-    const useCompatPool = FACTORY_TYPED_POOL_OPS.has(name);
+    const useCompatPool = !!options?.named || FACTORY_TYPED_POOL_OPS.has(name);
     for (let a = 0; a < oraclePool.length; a++) {
       const tryCall = (poolArgs: unknown[], compatArgs: unknown[]): void => {
         if (
@@ -279,7 +284,7 @@ export function sweepPool(options?: { only?: string[] }): {
           name === 'eigs' && poolArgs[0] === squarePoolMatrix && poolArgs[1] === 0.5
             ? outcome(lib, () => withFixedRandom(run))
             : outcome(lib, run);
-        const o = measure(mathjs, () => fnO.apply(mathjs, poolArgs));
+        const o = measure(reference, () => fnO.apply(reference, poolArgs));
         const c = measure(compat, () => fnC.apply(compat, compatArgs));
         if (JSON.stringify(o) !== JSON.stringify(c)) {
           // Group mismatched oracle arity rejections by function and argument count (#1587).
@@ -287,7 +292,7 @@ export function sweepPool(options?: { only?: string[] }): {
             labels.add(`${name}: mathjs rejects ${poolArgs.length} argument(s) on the pool`);
             return;
           }
-          labels.add(`${name}: (${poolArgs.map((x) => show(mathjs, x)).join(', ')})`);
+          labels.add(`${name}: (${poolArgs.map((x) => show(reference, x)).join(', ')})`);
         }
       };
       for (const width of widths) {
