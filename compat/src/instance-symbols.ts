@@ -36,7 +36,7 @@ export const compatVersion: string = packageMetadata.version;
 
 const { checks, constructors, factory } = factory_compatBridge;
 
-const CompatResultSet = /* #__PURE__ */ Object.defineProperty(
+const ResultSetWithLength = /* #__PURE__ */ Object.defineProperty(
   class ResultSet extends constructors.ResultSet {
     override toJSON() {
       return compatJsonTag(super.toJSON());
@@ -49,6 +49,8 @@ const CompatResultSet = /* #__PURE__ */ Object.defineProperty(
   'length',
   { value: 1 }
 );
+
+const CompatResultSet = /* #__PURE__ */ newOperatorGuard(ResultSetWithLength);
 
 export const compatMatrixConstructors = buildCompatMatrixWrappers(
   {
@@ -72,7 +74,15 @@ const CompatIndex = wrapCompatIndexClass(
 ) as typeof constructors.Index;
 
 /** mathjs callable classes: `Complex(...)` and `BigNumber(...)` build an instance (#1774). */
-const CompatBigNumber = callableWithoutNew(BigNumber) as unknown as BigNumberConstructor;
+const CompatBigNumber = /* #__PURE__ */ (() => {
+  const callable = callableWithoutNew(BigNumber) as BigNumberConstructor;
+  Object.defineProperty(BigNumber.prototype, 'constructor', {
+    value: callable,
+    configurable: true,
+    writable: true,
+  });
+  return callable;
+})();
 
 type BigNumberConstructor = typeof BigNumber & {
   (value?: number | string | bigint | boolean | null): BigNumber;
