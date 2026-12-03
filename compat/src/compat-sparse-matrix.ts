@@ -402,7 +402,17 @@ function patchCompatSparseMatrixPrototype(
     defaultValue?: unknown,
     copy?: boolean
   ): SparseInstance {
-    const result = nativeResize.call(this, size, defaultValue, copy);
+    const numberFill = this._datatype === 'number' && isBigNumber(defaultValue);
+    const fill = numberFill ? convertSparseValue(defaultValue, this._datatype) : defaultValue;
+    // The native resize treats a falsy default as zero. A BigNumber NaN is truthy
+    // before conversion, so retain it during insertion and convert just those entries.
+    const fillIsNaN = numberFill && Number.isNaN(fill);
+    const result = nativeResize.call(this, size, fillIsNaN ? defaultValue : fill, copy);
+    if (fillIsNaN && result._values) {
+      for (let i = 0; i < result._values.length; i++) {
+        if (result._values[i] === defaultValue) result._values[i] = fill;
+      }
+    }
     if (result !== this) decorateSparseInstance(result, wrapperProto);
     return result;
   };

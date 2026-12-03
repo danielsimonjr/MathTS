@@ -1,6 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import { create, all } from 'mathjs';
+import * as namedOracle from 'mathjs';
 import { create as createCompat, all as compatAll } from '../../src/index.js';
+import * as namedCompat from '../../src/index.js';
 
 /**
  * Adversarial G17 probes (#1582): does the *compat* surface drop BigNumber, Fraction,
@@ -463,4 +465,22 @@ describe('G17 controls: a number sparse matrix is unchanged', () => {
       ]).density()
     ).toBe(0.5);
   });
+});
+
+describe('number-typed sparse resize converts BigNumber defaults (#1852)', () => {
+  it.each(['7', '1.234567890123456789', '1e400', '0', 'NaN'])(
+    'matches the public and in-place resize of %s',
+    (input) => {
+      function results(lib: unknown) {
+        const original = call<AnyMatrix>(lib, 'sparse', [[1]], 'number');
+        const fill = call(lib, 'bignumber', input);
+        const copied = call<AnyMatrix>(lib, 'resize', original, [2, 2], fill);
+        const results = [reading(original), reading(copied)];
+        call(original, 'resize', [2, 2], fill);
+        return [...results, reading(original)];
+      }
+      expect(results(namedCompat)).toEqual(results(namedOracle));
+      expect(results(compat())).toEqual(results(oracle()));
+    }
+  );
 });
