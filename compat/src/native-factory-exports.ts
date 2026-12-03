@@ -5,7 +5,11 @@ import { compatFractionFnExport } from './mathjs-compat-fraction.js';
 import { createTyped as createMathjsRegistry } from './mathjs-linalg/typed.js';
 import { installMathjsFactoryTypedErrors, toMathjsTypedError } from './mathjs-typed-errors.js';
 import { CompatComplexBase } from './mathjs-complex-prototype.js';
-import { isMatrix, type Complex } from '@danielsimonjr/mathts-core';
+import {
+  isMatrix,
+  type BigNumber as NativeBigNumber,
+  type Complex,
+} from '@danielsimonjr/mathts-core';
 import { compatTrigSignatures } from './complex-trig-signatures.js';
 import { editSignatureTable, type SignatureContext } from './mathjs-dispatch-signatures.js';
 import { createMathjsSymbolicEqual } from './mathjs-parity-1585.js';
@@ -1304,7 +1308,10 @@ function withMathjsMod(
   scope: Record<string, unknown>,
   requireProgress: boolean
 ): Record<string, unknown> {
-  const floor = factories.createFloor(scope) as (value: number) => number;
+  const floor = factories.createFloor(scope) as {
+    (value: number): number;
+    (value: NativeBigNumber): NativeBigNumber;
+  };
   const numberMod = (dividend: number, divisor: number): number => {
     if (divisor === 0) return dividend;
     // The shim preserves the rounded quotient-and-product result of the public MathJS API.
@@ -1328,6 +1335,13 @@ function withMathjsMod(
         args[1] = {
           ...signatures,
           'number, number': numberMod,
+          'BigNumber, BigNumber': requireProgress
+            ? signatures['BigNumber, BigNumber']
+            : (dividend: NativeBigNumber, divisor: NativeBigNumber) => {
+                if (divisor.isZero()) return dividend;
+                const quotient = floor(dividend.divide(divisor));
+                return dividend.subtract(divisor.multiply(quotient));
+              },
           'number, bigint': (x: number, y: bigint) =>
             Number.isInteger(x)
               ? Reflect.apply(numberBigint, undefined, [x, y])
