@@ -20,3 +20,22 @@ it.each(['subset', 'permutations', 'multinomial'] as const)('matches %s diagnost
     expect(diagnostic(compat.default[name], args)).toEqual(expected);
   }
 });
+
+it('converts boolean subset inputs to strings like MathJS', () => {
+  const cases = [
+    (index: (n: number) => unknown) => [true, index(0)],
+    (index: (n: number) => unknown) => [false, index(1)],
+    (index: (n: number) => unknown) => [true, index(0), 'T'],
+    (index: (n: number) => unknown) => [false, index(7), 'X', '_'],
+  ];
+  for (const args of cases) {
+    const expected = Reflect.apply(mathjs.subset, undefined, args(mathjs.index));
+    expect(Reflect.apply(compat.subset, undefined, args(compat.index))).toEqual(expected);
+    expect(Reflect.apply(compat.default.subset, undefined, args(compat.default.index))).toEqual(
+      expected
+    );
+  }
+  const invalid = diagnostic(mathjs.subset, [true, {}]);
+  expect(diagnostic(compat.subset, [true, {}])).toEqual(invalid);
+  expect(diagnostic(compat.default.subset, [true, {}])).toEqual(invalid);
+});
