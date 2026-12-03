@@ -1,6 +1,7 @@
+import * as oracleNamed from 'mathjs';
 import { all as oracleAll, create as createOracle, bignumber as oracleBignumber } from 'mathjs';
 import { describe, expect, it } from 'vitest';
-import { all, bignumber, create } from '../../src/index.js';
+import { all, BigNumber, bignumber, create } from '../../src/index.js';
 
 function outcome(convert: (value: string) => { toString(): string }, value: string) {
   try {
@@ -43,4 +44,35 @@ describe('compatibility BigNumber string syntax (#1850)', () => {
     expect(outcome(bignumber, text)).toEqual(outcome(oracleBignumber, text));
     expect(outcome(math.bignumber, text)).toEqual(outcome(oracle.bignumber, text));
   });
+});
+
+it('uses the same Decimal syntax and errors in named and instance constructors', () => {
+  type DecimalCtor = new (...args: unknown[]) => { toString(): string };
+  const actual = [BigNumber, create(all).BigNumber] as unknown as DecimalCtor[];
+  const expected = [
+    (oracleNamed as unknown as { BigNumber: DecimalCtor }).BigNumber,
+    (createOracle(oracleAll) as unknown as { BigNumber: DecimalCtor }).BigNumber,
+  ];
+  const inputs = [
+    [],
+    [undefined],
+    [null],
+    [true],
+    [false],
+    [{}],
+    [' -1 '],
+    ['-bad'],
+    ['+NaN'],
+    ['1_2'],
+    ['0x1.2p-3'],
+    [-0],
+    [1n],
+  ];
+  for (const [index, Ctor] of actual.entries()) {
+    for (const args of inputs) {
+      expect(outcome(() => new Ctor(...args), '')).toEqual(
+        outcome(() => new expected[index](...args), '')
+      );
+    }
+  }
 });

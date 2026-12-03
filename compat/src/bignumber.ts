@@ -6,6 +6,7 @@ import {
   isFraction,
   isUnit,
 } from '@danielsimonjr/mathts-core';
+import { bignumber as nativeBignumber } from '@danielsimonjr/mathts-functions';
 import { toCompatComplex } from './mathjs-complex-prototype.js';
 import { isMathjsFraction, mathjsFractionClass } from './mathjs-fraction-class.js';
 import { isBigNumberLike } from './foreign-decimal.js';
@@ -39,10 +40,46 @@ function invalidDecimalArgument(value: string): Error {
   return new Error(`[DecimalError] Invalid argument: ${value.replace(/^[+-]/, '')}`);
 }
 
+function normalizeDecimalArgument(value: string): string {
+  const normalized = value.includes('_') ? value.replace(/(?<=\d)_(?=\d)/g, '') : value;
+  if (
+    normalized !== normalized.trim() ||
+    (/^[+-]?(?:nan|infinity)$/i.test(normalized) && !/^[+-]?(?:NaN|Infinity)$/.test(normalized))
+  ) {
+    throw invalidDecimalArgument(normalized);
+  }
+  return /^[+-]?NaN$/.test(normalized) ? 'NaN' : normalized;
+}
+
+function parseDecimalArgument(
+  value: string,
+  parse: (text: string) => NativeBigNumber
+): NativeBigNumber {
+  const normalized = normalizeDecimalArgument(value);
+  try {
+    return parse(normalized);
+  } catch (error) {
+    if (error instanceof SyntaxError) throw invalidDecimalArgument(normalized);
+    throw error;
+  }
+}
+
+function parseConstructorString(text: string): NativeBigNumber {
+  return /^[+-]?0[box]/i.test(text) ? nativeBignumber(text) : NativeBigNumber.parse(text);
+}
+
 /** A MathTS decimal with the default string notation used by mathjs. */
 class CompatBigNumber extends NativeBigNumber {
   constructor(value?: ConstructorParameters<typeof NativeBigNumber>[0]) {
-    super(value);
+    if (
+      typeof value !== 'string' &&
+      typeof value !== 'number' &&
+      typeof value !== 'bigint' &&
+      !isBigNumber(value)
+    ) {
+      throw invalidDecimalArgument(String(value));
+    }
+    super(typeof value === 'string' ? parseDecimalArgument(value, parseConstructorString) : value);
     if (hasNegativeZeroInput(value) && NativeBigNumber.prototype.isZero.call(this)) {
       negativeZeros.add(this);
     }
@@ -54,22 +91,8 @@ class CompatBigNumber extends NativeBigNumber {
 
   /** Apply the shim's string syntax at the native factory's parsing boundary. */
   static parseCompatString(value: string, parse: (text: string) => NativeBigNumber) {
-    const normalized = value.replace(/(?<=\d)_(?=\d)/g, '');
-    if (
-      normalized !== normalized.trim() ||
-      (/^[+-]?(?:nan|infinity)$/i.test(normalized) && !/^[+-]?(?:NaN|Infinity)$/.test(normalized))
-    ) {
-      throw invalidDecimalArgument(normalized);
-    }
-    try {
-      const parsed = parse(/^[+-]?NaN$/.test(normalized) ? 'NaN' : normalized);
-      return new this(
-        parsed.isZero() && hasNegativeZeroInput(normalized) ? '-0' : parsed.toString()
-      );
-    } catch (error) {
-      if (error instanceof SyntaxError) throw invalidDecimalArgument(normalized);
-      throw error;
-    }
+    const parsed = parseDecimalArgument(value, parse);
+    return new this(parsed.isZero() && hasNegativeZeroInput(value) ? '-0' : parsed);
   }
 
   override toString(): string {
