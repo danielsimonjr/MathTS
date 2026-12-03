@@ -21,6 +21,37 @@ function outcome(run: () => unknown): unknown {
 }
 
 describe('compatibility BigNumber precision validation (#1852)', () => {
+  it.each(['number', 'BigNumber', 'Fraction'] as const)(
+    'defers Decimal-dependent constants and constructors in %s mode',
+    (number) => {
+      const options = { number, precision: 0 };
+      const actual = create(all, options);
+      const reference = createOracle(options);
+      expect(actual.config().precision).toBe(reference.config().precision);
+      const precisionErrors = (api: Record<string, unknown>) =>
+        Object.keys(api)
+          .flatMap((key) => {
+            try {
+              void api[key];
+              return [];
+            } catch (error) {
+              if (!(error instanceof Error)) throw error;
+              return [[key, error.constructor.name, error.message]];
+            }
+          })
+          .sort(([a], [b]) => a.localeCompare(b));
+      const expected = precisionErrors(reference as unknown as Record<string, unknown>);
+      expect(expected).toHaveLength(325);
+      expect(precisionErrors(actual as unknown as Record<string, unknown>)).toEqual(expected);
+
+      actual.config({ precision: 17 });
+      reference.config({ precision: 17 });
+      expect(actual.BigNumber.precision).toBe(reference.BigNumber.precision);
+      expect(String(actual.pi)).toBe(String(reference.pi));
+      expect(actual.bignumber(3).toString()).toBe(reference.bignumber(3).toString());
+    }
+  );
+
   it.each(['x', '32', 0, -1, 2.5, 1e9 + 1, NaN, Infinity, null])(
     'matches deferred BigNumber use and failed precision updates for %s',
     (value) => {

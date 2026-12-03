@@ -35,6 +35,7 @@ import {
 } from './bignumber.js';
 import {
   instanceConfigScope,
+  isValidInstancePrecision,
   createCompatDiag,
   normalizeCompatRangeResult,
 } from './compat-bignumber-instance.js';
@@ -1451,6 +1452,7 @@ export function createCompatInstance(
     (name) => originalSurface[name] === functionsNamespace[name],
     instanceBigNumberClass
   );
+  const deferInvalidPrecision = !isValidInstancePrecision(currentConfig.precision);
   const expressionConstants: Record<string, () => unknown> = {};
   for (const name of overriddenNames) {
     if (name === 'range') {
@@ -1605,7 +1607,7 @@ export function createCompatInstance(
     const readConstant = Object.hasOwn(constantReaders, key) ? constantReaders[key] : undefined;
     if (readConstant) {
       Object.defineProperty(instance, key, {
-        value: readConstant(),
+        value: deferInvalidPrecision ? flat[key] : readConstant(),
         writable: true,
         enumerable: true,
         configurable: true,
@@ -1745,6 +1747,50 @@ export function createCompatInstance(
     instance.random = guardedRandom;
     flat.random = guardedRandom;
     expressionConstants.random = () => instance.random;
+  }
+
+  // Keep setup independent of Decimal when the initial config cannot initialize it.
+  // These public properties resolve again after a successful precision update.
+  if (deferInvalidPrecision) {
+    const affected = new Set(['BigNumber']);
+    for (let previousSize = 0; affected.size !== previousSize;) {
+      previousSize = affected.size;
+      for (const factory of Object.values(allFactories)) {
+        if (
+          factory.dependencies.some((dependency) =>
+            affected.has(dependency.replace(/^\?/, '').split('.')[0])
+          )
+        ) {
+          affected.add(factory.fn);
+        }
+      }
+    }
+    if (affected.has('mapSlices')) affected.add('apply');
+
+    for (const key of affected) {
+      const descriptor = Object.getOwnPropertyDescriptor(instance, key);
+      if (!descriptor) continue;
+      const readConstant = Object.hasOwn(constantReaders, key) ? constantReaders[key] : undefined;
+      Object.defineProperty(instance, key, {
+        enumerable: descriptor.enumerable,
+        configurable: descriptor.configurable,
+        get() {
+          void instanceBigNumberClass.precision;
+          if (readConstant) return readConstant();
+          return descriptor.get ? descriptor.get.call(this) : descriptor.value;
+        },
+        set(value: unknown) {
+          if (descriptor.set) {
+            descriptor.set.call(this, value);
+            return;
+          }
+          if (Object.isFrozen(instance)) {
+            throw new TypeError(`Cannot assign to read only property '${key}' of object`);
+          }
+          Object.defineProperty(instance, key, { ...descriptor, value });
+        },
+      });
+    }
   }
 
   return instance as unknown as MathInstance;

@@ -1,3 +1,4 @@
+import { isValidInstancePrecision } from './compat-bignumber-instance.js';
 import { createCompatRandomSources } from './compat-random-sources.js';
 import type { CompatArgumentsError } from './compat-arguments-error.js';
 import {
@@ -1210,6 +1211,7 @@ export function wireMathjsInstanceApi(
       const configArgs = args.length > 0 ? sanitizeMathjsConfigOptions(args[0]) : args;
       const result = innerConfig(...configArgs);
       scrubConfigCloneFunction(result);
+      if (args.length === 0 && !isValidInstancePrecision(currentConfig.precision)) return result;
       syncEvaluateScopeOverrides();
       rebuildFactoryCompileMath();
       return result;

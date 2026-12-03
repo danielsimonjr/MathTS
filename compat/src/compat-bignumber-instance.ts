@@ -44,11 +44,15 @@ export const instanceConfigScope: InstanceConfigScope = {
   },
 };
 
+/** Whether the Decimal factory can be initialized with this precision. */
+export function isValidInstancePrecision(precision: number | undefined): boolean {
+  return (
+    precision === undefined || (Number.isInteger(precision) && precision >= 1 && precision <= 1e9)
+  );
+}
+
 function validatePrecisionSetting(precision: number | undefined): void {
-  if (
-    precision !== undefined &&
-    (!Number.isInteger(precision) || precision < 1 || precision > 1e9)
-  ) {
+  if (!isValidInstancePrecision(precision)) {
     throw new Error(`[DecimalError] Invalid argument: precision: ${String(precision)}`);
   }
 }
