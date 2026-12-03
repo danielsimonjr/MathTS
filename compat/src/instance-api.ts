@@ -177,7 +177,7 @@ function expressionOptionsArgument(
 
 /** mathjs instance API attached by {@link wireMathjsInstanceApi}. */
 export interface WiredCompatInstance {
-  Parser: new (options?: PhysicsEvaluateOptions) => ReturnType<typeof functionsParser>;
+  Parser: new () => ReturnType<typeof functionsParser>;
   on: Emitter['on'];
   off: Emitter['off'];
   once: Emitter['once'];
@@ -1102,7 +1102,7 @@ export function wireMathjsInstanceApi(
       (instance.compile as (...a: unknown[]) => unknown)(...withoutTrailingUndefined(args)) as {
         evaluate(scope?: Record<string, unknown>): unknown;
       };
-    expressionApi.parser = (options) => new ParserClass(options);
+    expressionApi.parser = () => new ParserClass();
     rebindInstanceHelp();
     rebuildFactoryCompileMath();
     wiredEvaluate = instance.evaluate as CompatEvaluate;
@@ -1139,16 +1139,13 @@ export function wireMathjsInstanceApi(
   }
   /** The `{ safe }` options of a parser, a compat extension; kept off the object. */
   const parserOptions = new WeakMap<object, CompatEvaluateOptions>();
-  const Parser = function Parser(this: ParserThis, options?: CompatEvaluateOptions): void {
+  const Parser = function Parser(this: ParserThis): void {
     if (!(this instanceof Parser)) {
       throw new SyntaxError(NEW_OPERATOR_MESSAGE);
     }
     Object.defineProperty(this, 'scope', { value: new Map<string, unknown>(), writable: false });
-    if (options !== undefined && options !== null && typeof options === 'object') {
-      parserOptions.set(this, options);
-    }
   } as unknown as {
-    new (options?: CompatEvaluateOptions): ParserThis;
+    new (): ParserThis;
     prototype: Record<string, unknown>;
     fromJSON?: (json: { variables: object; functions: object }) => ParserThis;
   };
@@ -1218,6 +1215,13 @@ export function wireMathjsInstanceApi(
   };
   const ParserClass = Parser as unknown as WiredCompatInstance['Parser'];
   instance.Parser = ParserClass;
+  instance.parserWithOptions = (options: CompatEvaluateOptions) => {
+    const parser = new ParserClass();
+    if (options?.safe !== undefined || options?.unsafe !== undefined) {
+      parserOptions.set(parser, options);
+    }
+    return parser;
+  };
   if (bindParser) {
     const instanceParser = {
       parser(...args: unknown[]) {

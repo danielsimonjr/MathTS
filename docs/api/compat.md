@@ -503,14 +503,14 @@ honours `includeEnd` on those paths.
 
 > **Generated** — do not edit by hand. Run `npm run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-compat` (1162 exports).
+> `@danielsimonjr/mathts-compat` (1163 exports).
 
 ### Functions by category
 
 **Dependencies** (1):
 `createTyped`
 
-**Factory / uncategorized** (670):
+**Factory / uncategorized** (671):
 `abs`
 `acos`
 `acosh`
@@ -1095,6 +1095,7 @@ honours `includeEnd` on those paths.
 `or`
 `parse`
 `parser`
+`parserWithOptions`
 `partitionSelect`
 `permutations`
 `pickRandom`

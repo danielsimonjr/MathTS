@@ -12,7 +12,7 @@ function errorShape(parser: unknown, options: object): unknown {
   throw new Error('Expected parser to reject an options argument');
 }
 
-it('matches the MathJS parser factory arity and retains the constructor opt-in', () => {
+it('matches the MathJS parser factory arity and preserves policy on a separate API', () => {
   for (const [candidate, reference] of [
     [shim, oracle],
     [shim.create(shim.all), oracle.create(oracle.all)],
@@ -21,6 +21,12 @@ it('matches the MathJS parser factory arity and retains the constructor opt-in',
       expect(errorShape(candidate.parser, options)).toEqual(errorShape(reference.parser, options));
     }
     expect(candidate.parser().evaluate('2 + 3')).toBe(reference.parser().evaluate('2 + 3'));
-    expect(new candidate.Parser({ unsafe: true }).evaluate('2 + 3')).toBe(5);
+    const safeParser = candidate.parserWithOptions({ safe: true });
+    expect(safeParser.evaluate('2 + 3')).toBe(5);
+    expect(() => safeParser.evaluate('x = 2')).toThrow(/assignment expressions are disabled/);
+    const shimParser = Reflect.construct(candidate.Parser, [{ safe: true }]);
+    const OracleParser = Reflect.get(reference, 'Parser') as typeof candidate.Parser;
+    const oracleParser = Reflect.construct(OracleParser, [{ safe: true }]);
+    expect(shimParser.evaluate('x = 2')).toBe(oracleParser.evaluate('x = 2'));
   }
 });

@@ -152,7 +152,7 @@ describe('the expression scope of a compat instance hides the internal names (#1
     const math = create(all);
     const parser = math.parser();
     for (const key of resolving) expect(() => parser.evaluate(key)).toThrow();
-    expect(() => new math.Parser({ unsafe: true }).evaluate('GL4_A')).toThrow();
+    expect(() => math.parserWithOptions({ unsafe: true }).evaluate('GL4_A')).toThrow();
     parser.set('x', 3);
     expect(parser.evaluate('x^2 + LN2')).toBe(9 + Math.LN2);
     math.import({ triple1216: (value: number) => 3 * value });
