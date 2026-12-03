@@ -31,3 +31,21 @@ it('matches MathJS constructor names and lengths on named exports and instances'
     ]);
   }
 });
+
+it('names the compatibility instance wrappers that forward anonymous functions', () => {
+  const compatInstance = compat.create(compat.all);
+  const mathjsInstance = mathjs.create(mathjs.all);
+  for (const name of [
+    'atan2',
+    'clone',
+    'diag',
+    'identity',
+    'matrixFromFunction',
+    'numeric',
+    'reshape',
+  ] as const) {
+    expect(Object.getOwnPropertyDescriptor(compatInstance[name], 'name'), name).toEqual(
+      Object.getOwnPropertyDescriptor(mathjsInstance[name], 'name')
+    );
+  }
+});
