@@ -56,6 +56,15 @@ export {
   PartitionedMap,
 } from '@danielsimonjr/mathts-core/internal';
 
+/** Internal imports that must link in mixed suites. The selected public tests never call them. */
+function unusedInternal() {
+  throw new Error('An upstream public API test called an unmapped internal helper.');
+}
+
+export const isFactory = unusedInternal;
+export const sortFactories = unusedInternal;
+export const assign = unusedInternal;
+
 /**
  * `embeddedDocs` of `src/expression/embeddedDocs/embeddedDocs.js` (#1786): the docs of the
  * compat build under test (`docs`, which mathjs also exposes as `math.docs`). The help tests

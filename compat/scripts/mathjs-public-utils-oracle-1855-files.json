@@ -1,0 +1,17 @@
+{
+  "description": "Public factory and isMap cases from upstream files that also test private dependency sorting and scope-map helpers.",
+  "mathjsVersion": "15.3.0",
+  "issue": "#1855",
+  "files": ["test/unit-tests/utils/factory.test.js", "test/unit-tests/utils/map.test.js"],
+  "includedTests": [
+    "factory should only pass the dependencies, not the whole scope",
+    "factory should allow optional dependencies",
+    "factory should attach meta information to a factory function",
+    "maps should provide isMap, a function to tell maps from non-maps"
+  ],
+  "expected": {
+    "passing": 4,
+    "pending": 0,
+    "failing": 0
+  }
+}

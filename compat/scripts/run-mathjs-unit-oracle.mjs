@@ -35,6 +35,7 @@ const MANIFESTS = {
   expression1786: 'mathjs-expression-oracle-1786-files.json',
   eigs1855: 'mathjs-eigs-oracle-1855-files.json',
   json1869: 'mathjs-json-oracle-1869-files.json',
+  publicUtils1855: 'mathjs-public-utils-oracle-1855-files.json',
 };
 
 const suite = process.argv[2];
@@ -93,10 +94,23 @@ if (mathjsVersion !== manifest.mathjsVersion) {
 }
 
 const mochaArgs = ['--import', join(here, 'mathjs-unit-oracle-register.mjs'), mocha];
-if (manifest.excludedTest) {
+const escapeTitle = (title) => title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+if (manifest.includedTests) {
+  if (
+    !Array.isArray(manifest.includedTests) ||
+    manifest.includedTests.length === 0 ||
+    manifest.excludedTest
+  ) {
+    throw new Error(
+      'An upstream manifest must select a nonempty set of tests or exclude one test.'
+    );
+  }
+  const pattern = manifest.includedTests.map(escapeTitle).join('|');
+  mochaArgs.push('--grep', `^(?:${pattern})$`);
+} else if (manifest.excludedTest) {
   const { title, reason } = manifest.excludedTest;
   console.log(`[oracle ${suite}] Excluding "${title}". ${reason}`);
-  mochaArgs.push('--grep', `^${title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`, '--invert');
+  mochaArgs.push('--grep', `^${escapeTitle(title)}$`, '--invert');
 }
 const result = spawnSync(process.execPath, [...mochaArgs, ...manifest.files], {
   cwd: mathjsRoot,
