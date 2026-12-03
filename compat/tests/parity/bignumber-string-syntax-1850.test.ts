@@ -76,3 +76,22 @@ it('uses the same Decimal syntax and errors in named and instance constructors',
     }
   }
 });
+
+it.each([8, 20, 24, 64, 100])(
+  'matches binary exponents in instance BigNumbers at precision %d',
+  (precision) => {
+    const actual = create(all, { precision });
+    const reference = createOracle(oracleAll!, { precision });
+    const ReferenceBigNumber = Reflect.get(reference, 'BigNumber');
+    const mantissas = ['0b1.01101', '-0o177', '0x1.123456789abcdef123456', '-0x0', '0x1'];
+    for (const mantissa of mantissas) {
+      for (const exponent of [-1000, -54, -53, -1, 0, 3, 53, 54, 67, 100, 1000]) {
+        const text = `${mantissa}p${exponent}`;
+        expect(actual.bignumber(text).valueOf(), text).toBe(reference.bignumber(text).valueOf());
+        expect(new actual.BigNumber(text).valueOf(), text).toBe(
+          new ReferenceBigNumber(text).valueOf()
+        );
+      }
+    }
+  }
+);

@@ -5,7 +5,11 @@ import {
   SparseMatrix as NativeSparseMatrix,
 } from '@danielsimonjr/mathts-matrix';
 import type { factory_compatBridge } from '@danielsimonjr/mathts-functions';
-import { NEW_OPERATOR_MESSAGE } from './constructors-without-new.js';
+import {
+  matrixOwnDescriptor,
+  getMatrixProperty,
+  NEW_OPERATOR_MESSAGE,
+} from './constructors-without-new.js';
 import { instanceSymbols } from './instance-symbols.js';
 
 type ReadTolerances = () => Pick<MathJSConfig, 'relTol' | 'absTol'>;
@@ -112,58 +116,47 @@ export function createNamedSparseMatrix(readTolerances: ReadTolerances): NamedSp
     'mathts' in json && json.mathts === 'SparseMatrix'
       ? NativeSparseMatrix.fromJSON(json)
       : Reflect.construct(CompatSparse, [json]);
-  const named: typeof NativeSparseMatrix = new Proxy(NativeSparseMatrix, {
-    construct(target, args: unknown[], newTarget) {
-      if (newTarget === named) {
-        const [data, datatype] = args;
-        if (data === undefined || data === null || data === false) {
-          return Reflect.construct(CompatSparse, [undefined, datatype]);
+  const named: typeof NativeSparseMatrix = new Proxy<typeof NativeSparseMatrix>(
+    NativeSparseMatrix,
+    {
+      construct(target, args: unknown[], newTarget) {
+        if (newTarget === named) {
+          const [data, datatype] = args;
+          if (data === undefined || data === null || data === false) {
+            return Reflect.construct(CompatSparse, [undefined, datatype]);
+          }
+          if (data instanceof NativeDenseMatrix) {
+            const values = data.shape.length === 1 ? data.toFlatArray() : data.toArray();
+            const filtered =
+              datatype === undefined || datatype === 'number'
+                ? filterSparseNumberZeros(values, readTolerances)
+                : values;
+            return Reflect.construct(CompatSparse, [
+              { data: filtered, size: [...data.shape] },
+              datatype,
+            ]);
+          }
+          if (
+            Array.isArray(data) ||
+            data instanceof CompatSparse ||
+            data instanceof instanceSymbols.DenseMatrix ||
+            isSparseColumnStorage(data)
+          ) {
+            return Reflect.construct(CompatSparse, args);
+          }
         }
-        if (data instanceof NativeDenseMatrix) {
-          const values = data.shape.length === 1 ? data.toFlatArray() : data.toArray();
-          const filtered =
-            datatype === undefined || datatype === 'number'
-              ? filterSparseNumberZeros(values, readTolerances)
-              : values;
-          return Reflect.construct(CompatSparse, [
-            { data: filtered, size: [...data.shape] },
-            datatype,
-          ]);
-        }
-        if (
-          Array.isArray(data) ||
-          data instanceof CompatSparse ||
-          data instanceof instanceSymbols.DenseMatrix ||
-          isSparseColumnStorage(data)
-        ) {
-          return Reflect.construct(CompatSparse, args);
-        }
-      }
-      return Reflect.construct(target, args, newTarget);
-    },
-    apply() {
-      throw new SyntaxError(NEW_OPERATOR_MESSAGE);
-    },
-    getOwnPropertyDescriptor(target, key) {
-      const descriptor = Reflect.getOwnPropertyDescriptor(target, key);
-      return key === 'length' && descriptor?.configurable
-        ? { ...descriptor, value: 2 }
-        : descriptor;
-    },
-    get(target, key, receiver) {
-      if (key === 'length' && Reflect.getOwnPropertyDescriptor(target, key)?.configurable) return 2;
-      if (key === 'fromJSON') return fromJSON;
-      if (key === 'fromDense') return fromDense;
-      if (key === Symbol.hasInstance) {
-        return function (this: unknown, value: unknown): boolean {
-          return (
-            Reflect.apply(Function.prototype[Symbol.hasInstance], this, [value]) ||
-            (this === named && value instanceof CompatSparse)
-          );
-        };
-      }
-      return Reflect.get(target, key, receiver);
-    },
-  });
+        return Reflect.construct(target, args, newTarget);
+      },
+      apply() {
+        throw new SyntaxError(NEW_OPERATOR_MESSAGE);
+      },
+      getOwnPropertyDescriptor: matrixOwnDescriptor,
+      get(target, key, receiver) {
+        if (key === 'fromJSON') return fromJSON;
+        if (key === 'fromDense') return fromDense;
+        return getMatrixProperty(target, key, receiver, named, CompatSparse);
+      },
+    }
+  );
   return named as NamedSparseMatrix;
 }

@@ -1,5 +1,9 @@
 import { DenseMatrix as NativeDenseMatrix } from '@danielsimonjr/mathts-matrix';
-import { NEW_OPERATOR_MESSAGE } from './constructors-without-new.js';
+import {
+  matrixOwnDescriptor,
+  getMatrixProperty,
+  NEW_OPERATOR_MESSAGE,
+} from './constructors-without-new.js';
 import { instanceSymbols } from './instance-symbols.js';
 
 type CompatDenseResult = InstanceType<typeof instanceSymbols.DenseMatrix>;
@@ -29,7 +33,7 @@ export function createNamedDenseMatrix(): NamedDenseMatrix {
     'mathts' in json && json.mathts === 'DenseMatrix'
       ? NativeDenseMatrix.fromJSON(json)
       : Reflect.construct(CompatDense, [json]);
-  const named: typeof NativeDenseMatrix = new Proxy(NativeDenseMatrix, {
+  const named: typeof NativeDenseMatrix = new Proxy<typeof NativeDenseMatrix>(NativeDenseMatrix, {
     construct(target, args: unknown[], newTarget) {
       if (newTarget !== named || typeof args[1] === 'number') {
         return Reflect.construct(target, args, newTarget);
@@ -40,24 +44,10 @@ export function createNamedDenseMatrix(): NamedDenseMatrix {
     apply() {
       throw new SyntaxError(NEW_OPERATOR_MESSAGE);
     },
-    getOwnPropertyDescriptor(target, key) {
-      const descriptor = Reflect.getOwnPropertyDescriptor(target, key);
-      return key === 'length' && descriptor?.configurable
-        ? { ...descriptor, value: 2 }
-        : descriptor;
-    },
+    getOwnPropertyDescriptor: matrixOwnDescriptor,
     get(target, key, receiver) {
-      if (key === 'length' && Reflect.getOwnPropertyDescriptor(target, key)?.configurable) return 2;
       if (key === 'fromJSON') return fromJSON;
-      if (key === Symbol.hasInstance) {
-        return function (this: unknown, value: unknown): boolean {
-          return (
-            Reflect.apply(Function.prototype[Symbol.hasInstance], this, [value]) ||
-            (this === named && value instanceof CompatDense)
-          );
-        };
-      }
-      return Reflect.get(target, key, receiver);
+      return getMatrixProperty(target, key, receiver, named, CompatDense);
     },
   });
   return named as NamedDenseMatrix;

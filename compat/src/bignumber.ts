@@ -6,7 +6,8 @@ import {
   isFraction,
   isUnit,
 } from '@danielsimonjr/mathts-core';
-import { bignumber as nativeBignumber } from '@danielsimonjr/mathts-functions';
+import { bignumber as nativeBignumber, runWithConfig } from '@danielsimonjr/mathts-functions';
+import { radixLiteralDecimalText, readRadixLiteral } from '@danielsimonjr/mathts-core/internal';
 import { toCompatComplex } from './mathjs-complex-prototype.js';
 import { isMathjsFraction, mathjsFractionClass } from './mathjs-fraction-class.js';
 import { isBigNumberLike } from './foreign-decimal.js';
@@ -51,13 +52,37 @@ function normalizeDecimalArgument(value: string): string {
   return /^[+-]?NaN$/.test(normalized) ? 'NaN' : normalized;
 }
 
+function parseRadixExponent(
+  text: string,
+  ctor: typeof NativeBigNumber
+): NativeBigNumber | undefined {
+  const match = /p([+-]?\d+)$/i.exec(text);
+  if (!match) return;
+  const literal = readRadixLiteral(text, { sign: true, maxBinaryExponent: 100_000 });
+  if (!literal?.ok) return;
+  const exponent = Number(match[1]);
+  const { mantissa, scale } = literal.literal;
+  const value = NativeBigNumber.parse(
+    radixLiteralDecimalText({ mantissa, scale: scale + exponent, integer: false })
+  );
+
+  // MathJS keeps the full product for small exponents and uses a 20-digit factor for large ones.
+  const small = Math.abs(exponent) < 54;
+  const factor = small
+    ? NativeBigNumber.parse(String(2 ** exponent))
+    : runWithConfig({ precision: 20 }, () => nativeBignumber(`0b1p${exponent}`));
+  const precision = small ? value.significantDigits() + factor.significantDigits() : ctor.precision;
+  return runWithConfig({ precision }, () => value.multiply(factor));
+}
+
 function parseDecimalArgument(
   value: string,
-  parse: (text: string) => NativeBigNumber
+  parse: (text: string) => NativeBigNumber,
+  ctor: typeof NativeBigNumber
 ): NativeBigNumber {
   const normalized = normalizeDecimalArgument(value);
   try {
-    return parse(normalized);
+    return parseRadixExponent(normalized, ctor) ?? parse(normalized);
   } catch (error) {
     if (error instanceof SyntaxError) throw invalidDecimalArgument(normalized);
     throw error;
@@ -79,7 +104,11 @@ class CompatBigNumber extends NativeBigNumber {
     ) {
       throw invalidDecimalArgument(String(value));
     }
-    super(typeof value === 'string' ? parseDecimalArgument(value, parseConstructorString) : value);
+    super(
+      typeof value === 'string'
+        ? parseDecimalArgument(value, parseConstructorString, new.target)
+        : value
+    );
     if (hasNegativeZeroInput(value) && NativeBigNumber.prototype.isZero.call(this)) {
       negativeZeros.add(this);
     }
@@ -91,7 +120,7 @@ class CompatBigNumber extends NativeBigNumber {
 
   /** Apply the shim's string syntax at the native factory's parsing boundary. */
   static parseCompatString(value: string, parse: (text: string) => NativeBigNumber) {
-    const parsed = parseDecimalArgument(value, parse);
+    const parsed = parseDecimalArgument(value, parse, this);
     return new this(parsed.isZero() && hasNegativeZeroInput(value) ? '-0' : parsed);
   }
 
