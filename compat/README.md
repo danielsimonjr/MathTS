@@ -37,9 +37,10 @@ math.complex(2, 3); // 2 + 3i
   the installed MathTS compatibility package.
   Each instance's `config` is isolated: `create(all, { number: 'BigNumber' })` does not
   change bare `evaluate` from `@danielsimonjr/mathts-functions`.
-- `math.import`, `math.typed`, and `math.compile` (alias of `compileExpr`) match
+- `math.import`, `math.typed`, and `math.compile` match
   mathjs semantics on each `create(all)` instance, including `{ override, silent, wrap }`
-  on `import`. Safe `evaluate` keeps G22 denylisted symbols out of expressions even when
+  on `import`. Use `math.compileExpr(expression, options)` to pass explicit evaluation
+  policy options. Safe `evaluate` keeps G22 denylisted symbols out of expressions even when
   `import` overrides them on the instance.
 - `math.matrix([[1, 2]])` returns a dense mathjs-style Matrix with `.size()` and `.toArray()`.
   Passing an existing native MathTS matrix through `math.matrix` preserves its class when

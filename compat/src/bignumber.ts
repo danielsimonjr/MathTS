@@ -93,8 +93,41 @@ function parseConstructorString(text: string): NativeBigNumber {
   return /^[+-]?0[box]/i.test(text) ? nativeBignumber(text) : NativeBigNumber.parse(text);
 }
 
+const decimalMethodAliases = {
+  absoluteValue: 'abs',
+  comparedTo: 'cmp',
+  dp: 'decimalPlaces',
+  greaterThanOrEqualTo: 'gte',
+  lessThanOrEqualTo: 'lte',
+  negated: 'neg',
+  squareRoot: 'sqrt',
+  toPower: 'pow',
+  truncated: 'trunc',
+} as const satisfies Record<string, keyof NativeBigNumber>;
+
+/** Install aliases after the canonical methods have their per-instance precision wrappers. */
+export function installDecimalMethodAliases(prototype: NativeBigNumber): void {
+  for (const [alias, method] of Object.entries(decimalMethodAliases)) {
+    Object.defineProperty(prototype, alias, {
+      value: prototype[method],
+      writable: true,
+      configurable: true,
+    });
+  }
+}
+
 /** A MathTS decimal with the default string notation used by mathjs. */
 class CompatBigNumber extends NativeBigNumber {
+  declare absoluteValue: NativeBigNumber['abs'];
+  declare comparedTo: NativeBigNumber['cmp'];
+  declare dp: NativeBigNumber['decimalPlaces'];
+  declare greaterThanOrEqualTo: NativeBigNumber['gte'];
+  declare lessThanOrEqualTo: NativeBigNumber['lte'];
+  declare negated: NativeBigNumber['neg'];
+  declare squareRoot: NativeBigNumber['sqrt'];
+  declare toPower: NativeBigNumber['pow'];
+  declare truncated: NativeBigNumber['trunc'];
+
   constructor(value?: ConstructorParameters<typeof NativeBigNumber>[0]) {
     if (
       typeof value !== 'string' &&
@@ -354,6 +387,8 @@ Object.defineProperty(CompatBigNumber, 'name', {
   value: 'Decimal',
   configurable: true,
 });
+
+installDecimalMethodAliases(CompatBigNumber.prototype);
 
 export { CompatBigNumber as BigNumber };
 

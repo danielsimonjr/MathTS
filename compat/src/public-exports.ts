@@ -94,6 +94,7 @@ export type { MathJSConfig } from './config-types.js';
 // extend the matching group file.
 
 export { Chain, chain, compile, config, evaluate, evaluateWithOptions, parse, parser };
+export { namedCompileExpr as compileExpr, parserWithOptions } from './named-instance-exports.js';
 
 export { pickRandom, random, randomInt };
 

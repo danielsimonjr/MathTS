@@ -125,6 +125,7 @@ export const FACTORY_DIAGNOSTIC_ORDER: Readonly<Record<string, readonly string[]
     'im',
     're',
   ],
+  createProd: ['typed', 'config', 'multiplyScalar', 'numeric'],
   createQuantileSeq: [
     'typed',
     '?bignumber',
@@ -175,6 +176,7 @@ export const FACTORY_DIAGNOSTIC_ORDER: Readonly<Record<string, readonly string[]
     'identity',
   ],
   createStd: ['typed', 'map', 'sqrt', 'variance'],
+  createSum: ['typed', 'config', 'add', 'numeric'],
   createSymbolicEqual: ['parse', 'simplify', 'typed', 'OperatorNode'],
   createVariance: ['typed', 'add', 'subtract', 'multiply', 'divide', 'mapSlices', 'isNaN'],
   createZeta: [

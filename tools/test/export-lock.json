@@ -13859,6 +13859,9 @@
       "compileDependencies": {
         "kind": "object"
       },
+      "compileExpr": {
+        "kind": "function"
+      },
       "complex": {
         "kind": "function"
       },
@@ -16069,6 +16072,9 @@
       },
       "parserDependencies": {
         "kind": "object"
+      },
+      "parserWithOptions": {
+        "kind": "function"
       },
       "partitionSelect": {
         "kind": "function"

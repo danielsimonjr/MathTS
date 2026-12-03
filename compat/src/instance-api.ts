@@ -88,10 +88,18 @@ type ExpressionArray = readonly (string | ExpressionArray)[];
 type CompiledArray = (CompiledExpression | CompiledArray)[];
 
 interface CompatCompile {
-  (expression: string, options?: PhysicsEvaluateOptions): CompiledExpression;
-  (expression: readonly string[], options?: PhysicsEvaluateOptions): CompiledExpression[];
-  (expression: ExpressionArray, options?: PhysicsEvaluateOptions): CompiledArray;
-  (expression: BridgeMatrix, options?: PhysicsEvaluateOptions): BridgeMatrix;
+  (expression: string): CompiledExpression;
+  (expression: readonly string[]): CompiledExpression[];
+  (expression: ExpressionArray): CompiledArray;
+  (expression: BridgeMatrix): BridgeMatrix;
+}
+
+/** Compile expressions with compatibility policy options. */
+export interface CompatCompileWithOptions {
+  (expression: string, options?: CompatEvaluateOptions): CompiledExpression;
+  (expression: readonly string[], options?: CompatEvaluateOptions): CompiledExpression[];
+  (expression: ExpressionArray, options?: CompatEvaluateOptions): CompiledArray;
+  (expression: BridgeMatrix, options?: CompatEvaluateOptions): BridgeMatrix;
 }
 
 interface CompatEvaluate {
@@ -169,7 +177,7 @@ function expressionOptionsArgument(
 
 /** mathjs instance API attached by {@link wireMathjsInstanceApi}. */
 export interface WiredCompatInstance {
-  Parser: new (options?: PhysicsEvaluateOptions) => ReturnType<typeof functionsParser>;
+  Parser: new () => ReturnType<typeof functionsParser>;
   on: Emitter['on'];
   off: Emitter['off'];
   once: Emitter['once'];
@@ -474,9 +482,6 @@ export function wireMathjsInstanceApi(
               const desc = Object.getOwnPropertyDescriptor(instance, key);
               if (desc && desc.writable && desc.configurable && 'value' in desc) {
                 instance[key] = wrapped;
-                if (key === 'compile' && instance.compileExpr === current) {
-                  instance.compileExpr = wrapped;
-                }
               }
             }
             return wrapped;
@@ -1065,9 +1070,8 @@ export function wireMathjsInstanceApi(
       },
       3
     );
-    instance.compile = runBound('compile', (...args: unknown[]): unknown => {
-      const options = expressionOptionsArgument(args, 1);
-      compileArguments(...(options === undefined ? args : args.slice(0, 1)));
+    const compileWithPolicy = (args: unknown[], options?: CompatEvaluateOptions): unknown => {
+      compileArguments(...args);
       return mapExpressions(args[0], (entry) => {
         const compiled = compileWithMathjsFactory(
           expressionCompileApi,
@@ -1085,8 +1089,12 @@ export function wireMathjsInstanceApi(
           ),
         };
       });
+    };
+    instance.compile = runBound('compile', (...args: unknown[]) => compileWithPolicy(args));
+    instance.compileExpr = runBound('compileExpr', (...args: unknown[]) => {
+      const options = expressionOptionsArgument(args, 1);
+      return compileWithPolicy(options === undefined ? args : args.slice(0, 1), options);
     });
-    instance.compileExpr = instance.compile;
     // The instance functions count their arguments as mathjs does: pass none that is absent.
     expressionApi.evaluate = (...args: unknown[]) =>
       (instance.evaluate as (...a: unknown[]) => unknown)(...withoutTrailingUndefined(args));
@@ -1094,7 +1102,7 @@ export function wireMathjsInstanceApi(
       (instance.compile as (...a: unknown[]) => unknown)(...withoutTrailingUndefined(args)) as {
         evaluate(scope?: Record<string, unknown>): unknown;
       };
-    expressionApi.parser = (options) => new ParserClass(options);
+    expressionApi.parser = () => new ParserClass();
     rebindInstanceHelp();
     rebuildFactoryCompileMath();
     wiredEvaluate = instance.evaluate as CompatEvaluate;
@@ -1131,16 +1139,13 @@ export function wireMathjsInstanceApi(
   }
   /** The `{ safe }` options of a parser, a compat extension; kept off the object. */
   const parserOptions = new WeakMap<object, CompatEvaluateOptions>();
-  const Parser = function Parser(this: ParserThis, options?: CompatEvaluateOptions): void {
+  const Parser = function Parser(this: ParserThis): void {
     if (!(this instanceof Parser)) {
       throw new SyntaxError(NEW_OPERATOR_MESSAGE);
     }
     Object.defineProperty(this, 'scope', { value: new Map<string, unknown>(), writable: false });
-    if (options !== undefined && options !== null && typeof options === 'object') {
-      parserOptions.set(this, options);
-    }
   } as unknown as {
-    new (options?: CompatEvaluateOptions): ParserThis;
+    new (): ParserThis;
     prototype: Record<string, unknown>;
     fromJSON?: (json: { variables: object; functions: object }) => ParserThis;
   };
@@ -1210,12 +1215,18 @@ export function wireMathjsInstanceApi(
   };
   const ParserClass = Parser as unknown as WiredCompatInstance['Parser'];
   instance.Parser = ParserClass;
+  instance.parserWithOptions = (options: CompatEvaluateOptions) => {
+    const parser = new ParserClass();
+    if (options?.safe !== undefined || options?.unsafe !== undefined) {
+      parserOptions.set(parser, options);
+    }
+    return parser;
+  };
   if (bindParser) {
     const instanceParser = {
       parser(...args: unknown[]) {
-        const options = expressionOptionsArgument(args, 0);
-        if (options === undefined) parserArguments(...args);
-        return new ParserClass(options);
+        parserArguments(...args);
+        return new ParserClass();
       },
     }.parser as typeof functionsParser;
     instance.parser = setFunctionMetadata(instanceParser, 'length', 2);

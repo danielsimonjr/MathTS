@@ -5,7 +5,7 @@ import { compatFractionFnExport } from './mathjs-compat-fraction.js';
 import { createTyped as createMathjsRegistry } from './mathjs-linalg/typed.js';
 import { installMathjsFactoryTypedErrors, toMathjsTypedError } from './mathjs-typed-errors.js';
 import { CompatComplexBase } from './mathjs-complex-prototype.js';
-import type { Complex } from '@danielsimonjr/mathts-core';
+import { isMatrix, type Complex } from '@danielsimonjr/mathts-core';
 import { compatTrigSignatures } from './complex-trig-signatures.js';
 import { editSignatureTable, type SignatureContext } from './mathjs-dispatch-signatures.js';
 import { createMathjsSymbolicEqual } from './mathjs-parity-1585.js';
@@ -132,24 +132,38 @@ const mathjsCreateIsNumeric: CompatFactoryExports['createIsNumeric'] = factories
 const mathjsCreateIsPositive: CompatFactoryExports['createIsPositive'] = factories.createIsPositive;
 const mathjsCreateIsPrime: CompatFactoryExports['createIsPrime'] = factories.createIsPrime;
 const mathjsCreateLgamma: CompatFactoryExports['createLgamma'] = factories.createLgamma;
-const mathjsCreateLog10 = /* #__PURE__ */ factory(
-  factories.createLog10.fn,
-  factories.createLog10.dependencies,
-  (scope: Record<string, unknown>) => {
-    const context: SignatureContext = {
-      call: (name, ...args) =>
-        Reflect.apply(scope[name] as (...a: unknown[]) => unknown, scope, args),
-      construct: (name, ...args) =>
-        Reflect.construct(scope[name] as new (...a: unknown[]) => object, args),
-      config: (key) => (scope.config as Record<string, unknown>)[key],
-    };
-    const typed = new Proxy(scope.typed as (...args: unknown[]) => unknown, {
-      apply: (target, receiver, args) =>
-        Reflect.apply(target, receiver, editSignatureTable(args, context)),
-    });
-    return factories.createLog10({ ...scope, typed });
-  }
-) as CompatFactoryExports['createLog10'];
+function withSelectedSignatureEdits<
+  Factory extends {
+    (scope: Record<string, unknown>): unknown;
+    fn: string;
+    dependencies: string[];
+    meta?: Record<string, unknown>;
+  },
+>(native: Factory): Factory {
+  return factory(
+    native.fn,
+    native.dependencies,
+    (scope: Record<string, unknown>) => {
+      const context: SignatureContext = {
+        call: (name, ...args) =>
+          Reflect.apply(scope[name] as (...a: unknown[]) => unknown, scope, args),
+        construct: (name, ...args) =>
+          Reflect.construct(scope[name] as new (...a: unknown[]) => object, args),
+        config: (key) => (scope.config as Record<string, unknown>)[key],
+      };
+      if (typeof scope.typed !== 'function') return native(scope);
+      const typed = new Proxy(scope.typed as (...args: unknown[]) => unknown, {
+        apply: (target, receiver, args) =>
+          Reflect.apply(target, receiver, editSignatureTable(args, context)),
+      });
+      return native({ ...scope, typed });
+    },
+    native.meta
+  ) as unknown as Factory;
+}
+
+const mathjsCreateLog10: CompatFactoryExports['createLog10'] =
+  /* #__PURE__ */ withSelectedSignatureEdits(factories.createLog10);
 const mathjsCreateLog2: CompatFactoryExports['createLog2'] = factories.createLog2;
 const mathjsCreateMultiplyScalar: CompatFactoryExports['createMultiplyScalar'] =
   factories.createMultiplyScalar;
@@ -924,7 +938,41 @@ const reshapeDependencies: UnaryBundle<'createReshape'> & {
   typedDependencies,
   createReshape: mathjsCreateReshape,
 };
-const mathjsCreateResize: CompatFactoryExports['createResize'] = factories.createResize;
+/** Project a lazy selected factory's call errors while retaining its metadata and dependencies. */
+function withSelectedCallErrors<
+  Factory extends (...args: never[]) => (...args: never[]) => unknown,
+>(
+  native: Factory,
+  project: (error: unknown) => unknown,
+  projectResult?: (result: unknown, args: unknown[]) => unknown
+): Factory {
+  return new Proxy(native, {
+    apply(target, receiver, dependencies) {
+      const callable = Reflect.apply(target, receiver, dependencies);
+      return new Proxy(callable, {
+        apply(fn, context, args) {
+          try {
+            const result: unknown = Reflect.apply(fn, context, args);
+            return projectResult ? projectResult(result, args) : result;
+          } catch (error) {
+            throw project(error);
+          }
+        },
+      });
+    },
+  });
+}
+
+const mathjsCreateResize: CompatFactoryExports['createResize'] =
+  /* #__PURE__ */ withSelectedCallErrors(factories.createResize, (error) => {
+    if (!(error instanceof TypeError)) return error;
+    if (error.message.endsWith(' is not iterable')) return new TypeError('Array expected');
+    // JavaScriptCore includes the source expression in nullish property-read errors.
+    if (error.message.endsWith("(evaluating 'sz[0]')")) {
+      return new TypeError(error.message.replace("'sz[0]'", "'size[0]'"));
+    }
+    return error;
+  });
 const resizeDependencies: {
   matrixDependencies: typeof matrixDependencies;
   createResize: typeof mathjsCreateResize;
@@ -2128,7 +2176,24 @@ const lupDependencies: UnaryBundle<'createLup'> & {
   createLup: mathjsCreateLup,
 };
 
-const mathjsCreateMax: CompatFactoryExports['createMax'] = factories.createMax;
+function withUndefinedExtremumError<
+  Factory extends (...args: never[]) => (...args: never[]) => unknown,
+>(native: Factory, name: 'max' | 'min'): Factory {
+  const prefix = `Cannot calculate ${name}, unexpected type of argument (type: `;
+  return withSelectedCallErrors(native, (error) => {
+    if (
+      error instanceof TypeError &&
+      (error.message === prefix + 'undefined)' ||
+        error.message === prefix + 'identifier,undefined)')
+    ) {
+      return new TypeError(prefix + 'undefined, value: undefined)');
+    }
+    return error;
+  });
+}
+
+const mathjsCreateMax: CompatFactoryExports['createMax'] =
+  /* #__PURE__ */ withUndefinedExtremumError(factories.createMax, 'max');
 const maxDependencies: Pick<CompatFactoryExports, 'createMax'> & {
   isNaNDependencies: typeof isNaNDependencies;
   largerDependencies: typeof largerDependencies;
@@ -2142,7 +2207,8 @@ const maxDependencies: Pick<CompatFactoryExports, 'createMax'> & {
   createMax: mathjsCreateMax,
 };
 
-const mathjsCreateMin: CompatFactoryExports['createMin'] = factories.createMin;
+const mathjsCreateMin: CompatFactoryExports['createMin'] =
+  /* #__PURE__ */ withUndefinedExtremumError(factories.createMin, 'min');
 const minDependencies: Pick<CompatFactoryExports, 'createMin'> & {
   isNaNDependencies: typeof isNaNDependencies;
   numericDependencies: typeof numericDependencies;
@@ -2187,13 +2253,15 @@ const setSymDifferenceDependencies: Pick<CompatFactoryExports, 'createSetSymDiff
   createSetSymDifference: mathjsCreateSetSymDifference,
 };
 
-const mathjsCreateSum: CompatFactoryExports['createSum'] = factories.createSum;
+const mathjsCreateSum: CompatFactoryExports['createSum'] =
+  /* #__PURE__ */ withSelectedSignatureEdits(factories.createSum);
 const sumDependencies: UnaryBundle<'createSum'> & {
   addDependencies: typeof addDependencies;
   numericDependencies: typeof numericDependencies;
 } = { addDependencies, numericDependencies, typedDependencies, createSum: mathjsCreateSum };
 
-const mathjsCreateProd: CompatFactoryExports['createProd'] = factories.createProd;
+const mathjsCreateProd: CompatFactoryExports['createProd'] =
+  /* #__PURE__ */ withSelectedSignatureEdits(factories.createProd);
 const prodDependencies: UnaryBundle<'createProd'> & {
   multiplyScalarDependencies: typeof multiplyScalarDependencies;
   numericDependencies: typeof numericDependencies;
@@ -4106,7 +4174,43 @@ const sqrtmDependencies: UnaryBundle<'createSqrtm'> & {
   createSqrtm: mathjsCreateSqrtm,
 };
 
-const mathjsCreateMedian: CompatFactoryExports['createMedian'] = factories.createMedian;
+function isEmptyStatisticsArray(value: unknown): boolean {
+  if (!Array.isArray(value)) return false;
+  for (const item of value) {
+    if (!isEmptyStatisticsArray(item)) return false;
+  }
+  return true;
+}
+
+function withSelectedMedianErrors<
+  Factory extends (...args: never[]) => (...args: never[]) => unknown,
+>(native: Factory, displayName: string): Factory {
+  return withSelectedCallErrors(
+    native,
+    (error) => {
+      if (error instanceof Error) {
+        const match = /^Cannot convert "([\s\S]*)" to a number$/.exec(error.message);
+        if (match) return new SyntaxError(`String "${match[1]}" is not a valid number`);
+      }
+      return error;
+    },
+    (result, args) => {
+      const [input] = args;
+      if (
+        Number.isNaN(result) &&
+        args.length === 1 &&
+        (isEmptyStatisticsArray(input) ||
+          (isMatrix(input) && (input as { size(): number[] }).size().includes(0)))
+      ) {
+        throw new Error(`Cannot calculate ${displayName} of an empty array`);
+      }
+      return result;
+    }
+  );
+}
+
+const mathjsCreateMedian: CompatFactoryExports['createMedian'] =
+  /* #__PURE__ */ withSelectedMedianErrors(factories.createMedian, 'median');
 const medianDependencies: UnaryBundle<'createMedian'> & {
   addDependencies: typeof addDependencies;
   compareDependencies: typeof compareDependencies;
@@ -4123,7 +4227,10 @@ const medianDependencies: UnaryBundle<'createMedian'> & {
   createMedian: mathjsCreateMedian,
 };
 
-const mathjsCreateMad: CompatFactoryExports['createMad'] = factories.createMad;
+const mathjsCreateMad: CompatFactoryExports['createMad'] = /* #__PURE__ */ withSelectedMedianErrors(
+  factories.createMad,
+  'median absolute deviation (mad)'
+);
 const madDependencies: UnaryBundle<'createMad'> & {
   absDependencies: typeof absDependencies;
   mapDependencies: typeof mapDependencies;
