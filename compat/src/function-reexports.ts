@@ -15,6 +15,7 @@ import * as native from '@danielsimonjr/mathts-functions';
 import {
   namedHasNumericValue,
   namedIsBounded,
+  namedIsFinite,
   namedIsNumeric,
 } from './compat-numeric-predicates.js';
 import { compatZpk2tf } from './compat-signal-factories.js';
@@ -149,9 +150,6 @@ const namedFreqz: typeof native.freqz = /* #__PURE__ */ withMathjsArity(
 const namedGetMatrixDataType: typeof native.getMatrixDataType = /* #__PURE__ */ withMathjsArity(
   /* #__PURE__ */ withNamedTypedErrors(native.getMatrixDataType)
 );
-
-/** MathJS arity over the native `isFinite` function. */
-const namedIsFinite: typeof native.isFinite = /* #__PURE__ */ withMathjsArity(native.isFinite);
 
 /** MathJS arity over the native `isNaN` function. */
 const namedIsNaN: typeof native.isNaN = /* #__PURE__ */ withMathjsArity(
