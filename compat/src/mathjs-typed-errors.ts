@@ -674,6 +674,10 @@ export function toMathjsTypedError(
     expected = mathjsActual(expected, false);
   }
 
+  if (index === 0 && options.name === 'erf' && name === 'name') {
+    expected = expected.filter((type) => type !== 'BigNumber' && type !== 'Fraction');
+  }
+
   let message: string;
   let next: MathjsTypedErrorData;
   if (data.category === 'wrongType') {
