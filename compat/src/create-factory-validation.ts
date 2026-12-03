@@ -10,7 +10,11 @@ export function isCompatFactory(value: unknown): value is FactoryFn {
 }
 
 /** The `isFactory` test of mathjs 15.3.0. */
-function isMathjsFactory(value: unknown): boolean {
+export function isMathjsFactory(value: unknown): value is {
+  (deps: Record<string, unknown>): unknown;
+  fn: string;
+  dependencies: readonly string[];
+} {
   return (
     typeof value === 'function' &&
     typeof (value as { fn?: unknown }).fn === 'string' &&

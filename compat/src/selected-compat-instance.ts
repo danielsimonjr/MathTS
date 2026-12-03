@@ -6,6 +6,23 @@ import { applySelectedBundleErrorBoundaries, runWithMathjsErrors } from './error
 
 import { orderSelectedFactoryDiagnostic } from './selected-factory-diagnostic-order.js';
 
+// These predicates are shared with the native factory loader. Forward them
+// without changing its functions or replacing predicates supplied by a factory.
+const selectedPredicates = Object.entries(factory_compatBridge.checks)
+  .filter(([name, native]) => native.name !== name)
+  .map(
+    ([name, native]) =>
+      [
+        name,
+        native,
+        {
+          [name](this: unknown, _value: unknown): unknown {
+            return Reflect.apply(native, this, arguments);
+          },
+        }[name],
+      ] as const
+  );
+
 /** Activate a selection of compatibility factories. */
 export function createSelectedCompatInstance(
   factories: CompatFactoryInput | undefined,
@@ -14,9 +31,21 @@ export function createSelectedCompatInstance(
   assertNoNullImport(factories);
   const selected = runWithMathjsErrors(() =>
     factory_compatBridge.createFactoryInstance(factories, config)
-  );
-  applySelectedBundleErrorBoundaries(selected as Record<string, unknown>, (error) =>
+  ) as Record<string, unknown>;
+  for (const [name, native, named] of selectedPredicates) {
+    const property = Object.getOwnPropertyDescriptor(selected, name);
+    if (property?.value === native && property.writable) {
+      selected[name] = named;
+    }
+  }
+  applySelectedBundleErrorBoundaries(selected, (error) =>
     orderSelectedFactoryDiagnostic(error, factories)
   );
+  const createSibling = Object.getOwnPropertyDescriptor(selected, 'create')?.value;
+  if (typeof createSibling === 'function' && createSibling.name === 'bound create') {
+    const create = (options?: Partial<MathJSConfig>): unknown =>
+      createSelectedCompatInstance(factories, options);
+    selected.create = create.bind(null);
+  }
   return selected;
 }

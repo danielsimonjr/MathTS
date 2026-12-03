@@ -41,12 +41,14 @@ function mathjsFractionIsPrime(_x: MathjsFraction): never {
   throw new TypeError(FRACTION_TO_BIGNUMBER_ERROR);
 }
 
-function copyTypedSurface(shim: object, typedFn: object): void {
+/** Copy own typed-function descriptors onto a compatibility wrapper. */
+export function withTypedSurface<T extends object>(shim: T, typedFn: object): T {
   for (const key of Reflect.ownKeys(typedFn)) {
     if (key === 'prototype') continue;
     const desc = Object.getOwnPropertyDescriptor(typedFn, key);
     if (desc) Object.defineProperty(shim, key, desc);
   }
+  return shim;
 }
 
 /** Unary typed shim: mathjs `Fraction` args use mathjs fraction.js predicates. */
@@ -63,8 +65,7 @@ export function wrapUnaryForMathjsFraction(
     }
     return fn.apply(this, args);
   };
-  copyTypedSurface(shim, fn);
-  return shim as TypedFunction;
+  return withTypedSurface(shim, fn) as TypedFunction;
 }
 
 export const compatFractionIsPositive = mathjsFractionIsPositive;
