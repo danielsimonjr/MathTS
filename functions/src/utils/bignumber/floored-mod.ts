@@ -1,3 +1,5 @@
+import { BigNumber, isBigNumber } from '@danielsimonjr/mathts-core';
+
 /**
  * The members of a BigNumber that the floored remainder uses. The BigNumber of
  * `@danielsimonjr/mathts-core` and the BigNumber type of the factory layer both have them.
@@ -15,6 +17,13 @@ interface ModValue<T> {
   };
 }
 
+/** Use native truncating remainder for MathTS values, independent of a receiver override. */
+export function truncatedModBigNumber<T extends { mod(y: T): T }>(x: T, y: T): T {
+  return isBigNumber(x) && isBigNumber(y)
+    ? (BigNumber.prototype.mod.call(x, y) as unknown as T)
+    : x.mod(y);
+}
+
 /**
  * The remainder of `x / y` with the sign of `y` (the `mod` of mathjs), exact at any precision.
  * A divisor of zero returns `x`. A NaN or an infinite operand gives NaN, as the mathjs formula
@@ -28,7 +37,7 @@ export function flooredModBigNumber<T extends ModValue<T>>(x: T, y: T): T {
   // `BigNumber.mod` returns `x` for an infinite `y`, and the sum below would then add the
   // infinite `y` to a negative `x`.
   if (!x.isFinite() || !y.isFinite()) return new x.constructor(NaN);
-  const remainder = x.mod(y);
+  const remainder = truncatedModBigNumber(x, y);
   if (remainder.isZero() || remainder.isNegative() === y.isNegative()) return remainder;
   // |remainder + y| < |y|, but the sum can have more digits than the precision, so the add runs
   // with no precision limit.
