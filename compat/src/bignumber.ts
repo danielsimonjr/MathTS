@@ -185,6 +185,11 @@ class CompatBigNumber extends NativeBigNumber {
     return new this(left).add(new this(right));
   }
 
+  /** Sum Decimal values and round the final result at the constructor precision. */
+  static sum(...values: DecimalInput[]): CompatBigNumber {
+    return new this(factory_compatBridge.sumDecimal(this, values));
+  }
+
   /** Subtract two operands with Decimal's signed-zero convention. */
   static sub(left: DecimalInput, right: DecimalInput): CompatBigNumber {
     return new this(left).subtract(new this(right));

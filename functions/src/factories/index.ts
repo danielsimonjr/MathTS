@@ -1,4 +1,5 @@
 import { runWithBigNumberConfig } from '../config-api.js';
+import { sumDecimal } from '../utils/bignumber/decimal-sum.js';
 import { roundedIntegerQuotient } from '../utils/bignumber/integer-quotient.js';
 import { boxForScalarConversion } from './sparse-adapter.js';
 import { MAX_LOOP_ORDER } from '../utils/limits.js';
@@ -4208,6 +4209,7 @@ const mathjsDispatchXgcd = /* #__PURE__ */ createSelectedXgcd({
 export const factory_compatBridge = {
   runWithBigNumberConfig,
   roundedIntegerQuotient,
+  sumDecimal,
   fractionPart,
   replaceJsonPrimitive,
   randomBigNumber,
