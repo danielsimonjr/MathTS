@@ -4,6 +4,9 @@ description: >-
   must check out the repository with the full history (`fetch-depth: 0`) before this step.
 
 inputs:
+  check-changelog:
+    description: Check the same changed paths for a changelog fragment.
+    default: 'false'
   release-branch:
     description: The head branch of the release pull request. That pull request runs the full suite.
     default: changeset-release/main
@@ -14,6 +17,9 @@ inputs:
     default: '^(bun[.]lock|turbo[.]json|[.]github/|tools/|assembly/|(.*/)?(package[.]json|bunfig[.]toml|tsconfig[^/]*[.]json|vitest[.]config[^/]*[.]ts|tsdown[^/]*[.]config[.]ts)$)'
 
 outputs:
+  changelog_ok:
+    description: The string 'true' when the requested changelog check passed.
+    value: ${{ steps.classify.outputs.changelog_ok }}
   docs_only:
     description: The string 'true' when every changed path is documentation; otherwise 'false'.
     value: ${{ steps.classify.outputs.docs_only }}
@@ -32,6 +38,7 @@ runs:
       id: classify
       shell: bash
       env:
+        CHECK_CHANGELOG: ${{ inputs.check-changelog }}
         EVENT_NAME: ${{ github.event_name }}
         BASE_SHA: ${{ github.event.pull_request.base.sha }}
         HEAD_SHA: ${{ github.event.pull_request.head.sha }}
@@ -49,6 +56,13 @@ runs:
           exit 0
         fi
         printf '%s\n' "$changed_output" | GITHUB_EVENT_NAME=pull_request node tools/ci/classify-pr-changes.mjs >> "$GITHUB_OUTPUT"
+        if [ "$CHECK_CHANGELOG" = "true" ]; then
+          if printf '%s\n' "$changed_output" | node tools/test/check-changelog-fragment.mjs --stdin; then
+            echo "changelog_ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changelog_ok=false" >> "$GITHUB_OUTPUT"
+          fi
+        fi
 
     # Every failure to read the change list gives full_suite=true.
     - name: Choose the test tier

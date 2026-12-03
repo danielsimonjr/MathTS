@@ -13,14 +13,16 @@
  * `changelog-fragments/` (its own README included), `.github/` or a repo
  * metadata dotfile.
  *
- *   node tools/test/check-changelog-fragment.mjs --pr 1721     CI (gh CLI)
+ *   node tools/test/check-changelog-fragment.mjs --stdin       CI (local diff)
+ *   node tools/test/check-changelog-fragment.mjs --pr 1721     gh CLI
  *   node tools/test/check-changelog-fragment.mjs --files a,b   explicit list
  *   node tools/test/check-changelog-fragment.mjs --base origin/main
  *
- * In CI `--pr` needs `GH_TOKEN` and `GH_REPO` (the gh CLI reads both); it runs
+ * `--pr` needs `GH_TOKEN` and `GH_REPO` (the gh CLI reads both); it runs
  * `gh pr diff --name-only`. The exit code is 0 when the PR satisfies the rule.
  */
 import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
 
@@ -136,9 +138,14 @@ export function main(args) {
       ? prFiles(flagValue(args, '--pr'))
       : args.includes('--base')
         ? baseFiles(String(flagValue(args, '--base')))
-        : null;
+        : args.includes('--stdin')
+          ? readFileSync(0, 'utf8')
+              .split('\n')
+              .map((line) => line.trim())
+              .filter(Boolean)
+          : null;
   if (files === null) {
-    console.error('Give one of --pr <number>, --files <list> or --base <ref>.');
+    console.error('Give one of --stdin, --pr <number>, --files <list> or --base <ref>.');
     return 2;
   }
   if (files.length === 0) {
