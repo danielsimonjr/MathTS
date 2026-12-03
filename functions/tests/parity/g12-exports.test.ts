@@ -149,6 +149,7 @@ const DEPENDENCY_DIFFS: ReadonlySet<string> = new Set([
  */
 const COMPAT_VARIANTS: ReadonlySet<string> = new Set([
   'createDivide',
+  'createHypot',
   'createMean',
   'createSqrt',
   'createStd',

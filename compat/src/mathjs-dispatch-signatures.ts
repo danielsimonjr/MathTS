@@ -153,15 +153,7 @@ function isNonFiniteNumber(value: unknown): boolean {
   return value instanceof NativeBigNumber && !value.isFinite();
 }
 
-/**
- * `hypot` of a list. A non-finite number keeps the implementation of the functions
- * factory: compat follows the IEEE 754 rule there on purpose (#1259), where mathjs
- * gives NaN.
- */
-const hypotOf: Replacement = (context, original) => (args: unknown[]) =>
-  args.some(isNonFiniteNumber)
-    ? (original as (list: unknown[]) => unknown)(args)
-    : mathjsHypot(context, args);
+const hypotOf: Replacement = (context) => (args: unknown[]) => mathjsHypot(context, args);
 
 /**
  * `x + y` and `x - y` of two BigNumbers. A decimal of the decimal.js package that the
@@ -221,7 +213,7 @@ function vectorNormOr(fromArray: boolean): Replacement {
         typeof p === 'number' &&
         !Number.isNaN(p) &&
         Number.isFinite(p) &&
-        // A non-finite entry keeps the IEEE 754 rule of compat (#1259), as in hypot.
+        // A non-finite entry keeps the IEEE 754 rule of compat (#1259), for norm.
         !matrix.toArray().some(isNonFiniteNumber)
       ) {
         if (p === 0) return Number.POSITIVE_INFINITY;
