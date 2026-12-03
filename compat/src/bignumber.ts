@@ -282,13 +282,12 @@ export type CompatDecimalBigNumberCtor = new (
 /** Instance type for compat decimals (mathjs `BigNumber` / `math.bignumber()`). */
 export type CompatBigNumberInstance = CompatBigNumber;
 
-type CompatBignumberInvoke = (value: unknown) => unknown;
+type CompatBignumberInvoke = (...args: unknown[]) => unknown;
 
 /** Per-instance `bignumber()` using the instance BigNumber class (#1780). */
 export function createCompatBignumberShim(
   BigNumberCtor: typeof CompatBigNumber,
-  invokeNative: CompatBignumberInvoke,
-  tooMany: (name: string, max: number, actual: number) => Error
+  invokeNative: CompatBignumberInvoke
 ): (...args: unknown[]) => unknown {
   const promote = (value: unknown): unknown => {
     if (value instanceof BigNumberCtor) return value;
@@ -298,12 +297,9 @@ export function createCompatBignumberShim(
     return compatDecimalResult(value, BigNumberCtor);
   };
   return (...callArgs: unknown[]): unknown => {
-    if (callArgs.length > 1) {
-      invokeNative(callArgs[0]);
-      throw tooMany('bignumber', 1, callArgs.length);
-    }
+    if (callArgs.length > 1) return invokeNative(...callArgs);
     const value = callArgs[0];
-    if (value === undefined) {
+    if (callArgs.length === 0) {
       return new BigNumberCtor(0);
     }
     if (value instanceof BigNumberCtor) {

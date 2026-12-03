@@ -5,7 +5,6 @@
   "asinh: mathjs rejects 2 argument(s) on the pool",
   "atanh: mathjs rejects 2 argument(s) on the pool",
   "bellNumbers: mathjs rejects 2 argument(s) on the pool",
-  "bignumber: mathjs rejects 2 argument(s) on the pool",
   "conj: mathjs rejects 2 argument(s) on the pool",
   "count: mathjs rejects 2 argument(s) on the pool",
   "erf: mathjs rejects 2 argument(s) on the pool",

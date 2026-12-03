@@ -198,17 +198,9 @@ export function bignumber(
 export function bignumber(
   value?: number | string | bigint | boolean | null | BigNumber | Fraction
 ): BigNumber;
-export function bignumber(value?: unknown): unknown {
-  // #1587: mathjs bignumber takes at most one argument. Its typed dispatch
-  // reports the argument-type error of the one-argument signature before the
-  // arity error, so evaluate the value first and only then reject the arity.
-  if (arguments.length > 1) {
-    compatBignumber(value);
-    throw tooManyArgumentsError('bignumber', 1, arguments.length);
-  }
-  if (value === undefined) {
-    return new CompatBigNumber(0);
-  }
+export function bignumber(value?: unknown, ...rest: unknown[]): unknown {
+  if (rest.length > 0) return compatBignumber(value, ...rest);
+  if (arguments.length === 0) return new CompatBigNumber(0);
   if (value instanceof CompatBigNumber) {
     return value;
   }
