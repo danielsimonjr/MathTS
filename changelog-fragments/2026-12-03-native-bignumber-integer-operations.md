@@ -1,0 +1,1 @@
+- Moved integer quotient and Euclidean remainder arithmetic to native BigNumber and delegated MathJS-compatible calls to those operations.

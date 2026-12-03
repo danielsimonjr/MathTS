@@ -1357,6 +1357,19 @@ export class BigNumber implements MathTSValue {
     return this.normalize(sign, quotient, exponent).roundToPrecision(precision);
   }
 
+  /** Divide, truncate toward zero, then round the integer half up to the requested precision. */
+  divideToInteger(other: BigNumber, precision = globalConfig.precision): BigNumber {
+    const saved = globalConfig;
+    try {
+      // Keep one guard digit for half-up rounding of the truncated result.
+      setGlobalConfig({ ...saved, precision: precision + 1, rounding: 'down' });
+      const quotient = BigNumber.prototype.divide.call(this, other);
+      return quotient.trunc().roundToPrecision(precision, 'halfUp');
+    } finally {
+      setGlobalConfig(saved);
+    }
+  }
+
   /**
    * Alias for divide — Decimal.js calling convention (used by the Unit).
    */
@@ -2051,6 +2064,26 @@ export class BigNumber implements MathTSValue {
     // b = bCoef * 10^-shift at the exponent of a. |a| >= |b| bounds this power by the size of a.
     const remainder = this._coefficient % (b._coefficient * pow10(-shift));
     return this.normalize(this._sign, remainder, this._exponent);
+  }
+
+  /** Return the Euclidean remainder, rounded at the requested decimal precision. */
+  euclideanMod(
+    other: BigNumber,
+    precision = globalConfig.precision,
+    rounding = globalConfig.rounding
+  ): BigNumber {
+    const remainder = BigNumber.prototype.mod.call(this, other);
+    if (remainder._sign >= 0 || !other.isFinite()) {
+      return remainder.roundToPrecision(precision, rounding);
+    }
+
+    const saved = globalConfig;
+    try {
+      setGlobalConfig({ ...saved, precision, rounding });
+      return BigNumber.prototype.add.call(remainder, other.abs());
+    } finally {
+      setGlobalConfig(saved);
+    }
   }
 
   // ============================================================
