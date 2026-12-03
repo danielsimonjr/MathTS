@@ -123,13 +123,13 @@ import {
   createCompatErfExpression,
   createCompatGammaBigNumberGuard,
   createForeignScalarConverter,
+  FRACTION_TO_BIGNUMBER_ERROR,
   keepSurface,
   tooManyArgumentsError,
   withConvertedScalars,
   withCountBoolean,
   withFixedArity,
   withIdentityValidation,
-  withMaxArity,
   withFractionRejection,
 } from './mathjs-parity-g02.js';
 import {
@@ -691,6 +691,20 @@ export function create(
   const createdWithCustomConfig = instanceConfigUsesOverlay(configBaseline, defaultsAtCreate);
   const currentConfig: MathJSConfig = { ...configBaseline };
 
+  const booleanTyped = mathFunctions.factory_compatBridge.createCompatTyped();
+  for (const to of ['number', 'BigNumber']) {
+    booleanTyped.addConversion(
+      {
+        from: 'Fraction',
+        to,
+        convert: () => {
+          throw new TypeError(FRACTION_TO_BIGNUMBER_ERROR);
+        },
+      },
+      { override: true }
+    );
+  }
+
   const compatErf = createCompatErfExpression(mathFunctions.erf as (...args: unknown[]) => unknown);
   const compatGamma = createCompatGammaBigNumberGuard(
     mathFunctions.gamma as (...args: unknown[]) => unknown,
@@ -1199,21 +1213,8 @@ export function create(
       throw tooManyArgumentsError('number', 1, args.length);
     }),
     numeric: createCompatNumeric(mathFunctions.numeric as (...args: unknown[]) => unknown),
-    boolean: withMaxArity('boolean', 1, (...args: unknown[]) => {
-      if (args.length === 0) return false;
-      if (args.length === 1 && isComplex(args[0])) {
-        throw new TypeError(
-          'Unexpected type of argument in function boolean ' +
-            '(expected: number or BigNumber or string or Array or Matrix or boolean or null or bigint or Fraction, ' +
-            'actual: Complex, index: 0)'
-        );
-      }
-      if (args.length === 1 && isUnit(args[0])) {
-        throw new TypeError(
-          'Unexpected type of argument in function boolean (expected: number or BigNumber or string or Array or Matrix or boolean or null or bigint or Fraction, actual: Unit, index: 0)'
-        );
-      }
-      return mathFunctions.boolean(...args);
+    boolean: mathFunctions.factory_compatBridge.compatFactoryExports().createBoolean({
+      typed: booleanTyped,
     }),
     bigint: mathFunctions.factory_compatBridge.compatFactoryExports().createBigint({
       typed: mathFunctions.factory_compatBridge.createCompatTyped(),
@@ -1931,7 +1932,11 @@ export * from './symbolic-algebra-exports.js';
 // G02 (#1550, #1583, #1588): the named mathjs-shaped adapters shadow the native
 // re-exports above (an explicit export wins over a star export).
 export { compatArgDefault as arg };
-export { namedAtan2 as atan2, namedBigint as bigint } from './named-dispatch-exports.js';
+export {
+  namedAtan2 as atan2,
+  namedBigint as bigint,
+  namedBoolean as boolean,
+} from './named-dispatch-exports.js';
 
 // These four names are also star-exported by ./shims.js (the G03 sign-predicate
 // wrappers). The explicit re-export keeps the functions implementation winning,

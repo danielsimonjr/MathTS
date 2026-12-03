@@ -64,6 +64,9 @@ type Reexports = typeof import('./function-reexports.js');
 
 /** The named bigint uses the typed conversion of the default instance. */
 export const namedBigint: Reexports['bigint'] = /* #__PURE__ */ forward('bigint');
+
+/** The named boolean uses the typed conversion of the default instance. */
+export const namedBoolean: Reexports['boolean'] = /* #__PURE__ */ forward('boolean');
 /** The declared type of the nine named relational exports. */
 type Relational = (...args: unknown[]) => unknown;
 
