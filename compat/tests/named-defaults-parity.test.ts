@@ -16,7 +16,23 @@ describe('named compatibility defaults', () => {
     expect(config()).toEqual(upstreamConfig());
     expect(config.MATRIX_OPTIONS).toEqual(upstreamConfig.MATRIX_OPTIONS);
     expect(config.NUMBER_OPTIONS).toEqual(upstreamConfig.NUMBER_OPTIONS);
-    expect(() => config({ matrix: 'Array' })).toThrow(/global config is readonly/i);
+    expect(Object.isFrozen(config())).toBe(Object.isFrozen(upstreamConfig()));
+    expect(config()).toBe(config());
+    for (const settings of [null, false, 0, '']) {
+      expect(Reflect.apply(config, undefined, [settings])).toEqual(
+        Reflect.apply(upstreamConfig, undefined, [settings])
+      );
+    }
+    const errorMessage = (reader: typeof config) => {
+      try {
+        reader({ matrix: 'Array' });
+      } catch (error) {
+        expect(error).toBeInstanceOf(Error);
+        return (error as Error).message;
+      }
+      throw new Error('Expected the named configuration to reject updates');
+    };
+    expect(errorMessage(config)).toBe(errorMessage(upstreamConfig));
     create(all).config({ matrix: 'Array' });
     expect(Array.isArray(evaluate('[1, 2]'))).toBe(false);
   });
