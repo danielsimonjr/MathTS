@@ -129,7 +129,6 @@ export {
   subtractScalar,
   sylvester,
   factory_tanh as tanh,
-  to,
   trace,
   typeOf,
   unaryMinus,

@@ -17,6 +17,7 @@
  * @packageDocumentation
  */
 
+import { compatTo } from './compat-unit-conversion.js';
 import { compatMatrixConstructors, instanceSymbols } from './instance-symbols.js';
 import { compatPartitionSelect } from './compat-partition-select.js';
 import { compatFlatten } from './compat-flatten.js';
@@ -706,13 +707,6 @@ export function create(
 
   // G06 (#1554): bernoulli keeps BigNumber / Fraction inputs; compare rejects a Complex
   // operand the mathjs way. All compat-only adapters.
-  // mathjs 15.3.0 `to` broadcasts over Array and Matrix; the functions `to` is scalar-only.
-  const compatTo = mathFunctions.factory_compatBridge.compatFactoryExports().createTo({
-    typed: mathFunctions.factory_compatBridge.createCompatTyped(),
-    matrix: shims.matrix as Parameters<
-      ReturnType<typeof mathFunctions.factory_compatBridge.compatFactoryExports>['createTo']
-    >[0]['matrix'],
-  }) as (...args: unknown[]) => unknown;
   const compatBernoulli = createCompatBernoulli(
     mathFunctions.bernoulli as (...args: unknown[]) => unknown,
     {
@@ -2077,3 +2071,5 @@ export { computePool } from '@danielsimonjr/mathts-parallel';
 const defaultMathInstance = create(all);
 setCompatSparseBignumberFactory(defaultMathInstance.bignumber as (value: unknown) => unknown);
 export default defaultMathInstance;
+
+export { compatTo as to };
