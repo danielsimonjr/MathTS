@@ -478,6 +478,10 @@ class CompatBigNumber extends NativeBigNumber {
     return this.isNaN() ? NaN : this.isNegative() ? -1 : 1;
   }
 
+  override toFixed(places?: number, mode?: number): string {
+    return super.formatFixed(places, mode, 1e9);
+  }
+
   override toString(): string {
     const { toExpNeg, toExpPos } = this.constructor as typeof CompatBigNumber;
     return super.formatNotation(toExpNeg, toExpPos);
