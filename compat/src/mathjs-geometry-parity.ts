@@ -11,6 +11,7 @@
  * @packageDocumentation
  */
 
+import { toMathjsError } from './error-mapping.js';
 import { isBigNumber } from '@danielsimonjr/mathts-core';
 import { isMathjsIdentifierValue, toMathjsTypedError } from './mathjs-typed-errors.js';
 import * as mathFunctions from '@danielsimonjr/mathts-functions';
@@ -51,7 +52,7 @@ function withMathjsDispatchErrors(
     try {
       return call.apply(this, args);
     } catch (err) {
-      throw toMathjsTypedError(err, fn, args, resolve);
+      throw toMathjsTypedError(toMathjsError(err), fn, args, resolve);
     }
   };
   for (const key of Reflect.ownKeys(fn)) {
