@@ -244,13 +244,13 @@ export function createCompatDistance(deps: CompatDistanceDeps): GeometryTypedFun
     'Array, Array, Array': function (x: Scalar[], y: Scalar[], z: Scalar[]) {
       if (x.length === 2 && y.length === 2 && z.length === 2) {
         if (!distanceIs2d(x)) {
-          throw new TypeError('Array with 2 numbers or BigNumbers expected for first argument');
+          throw pointDimensionError(2, 'first');
         }
         if (!distanceIs2d(y)) {
-          throw new TypeError('Array with 2 numbers or BigNumbers expected for second argument');
+          throw pointDimensionError(2, 'second');
         }
         if (!distanceIs2d(z)) {
-          throw new TypeError('Array with 2 numbers or BigNumbers expected for third argument');
+          throw pointDimensionError(2, 'third');
         }
         if (deepEqual(y, z)) {
           throw new TypeError('LinePoint1 should not be same with LinePoint2');
@@ -307,16 +307,16 @@ export function createCompatDistance(deps: CompatDistanceDeps): GeometryTypedFun
     'Array, Array': function (x: Scalar[], y: Scalar[]) {
       if (x.length === 2 && y.length === 3) {
         if (!distanceIs2d(x)) {
-          throw new TypeError('Array with 2 numbers or BigNumbers expected for first argument');
+          throw pointDimensionError(2, 'first');
         }
         if (!distanceIs3d(y)) {
-          throw new TypeError('Array with 3 numbers or BigNumbers expected for second argument');
+          throw pointDimensionError(3, 'second');
         }
         return distancePointLine2D(x[0], x[1], y[0], y[1], y[2]);
       }
       if (x.length === 3 && y.length === 6) {
         if (!distanceIs3d(x)) {
-          throw new TypeError('Array with 3 numbers or BigNumbers expected for first argument');
+          throw pointDimensionError(3, 'first');
         }
         if (!parametricLine(y)) {
           throw new TypeError('Array with 6 numbers or BigNumbers expected for second argument');
@@ -631,10 +631,10 @@ export function createCompatIntersect(deps: CompatIntersectDeps): GeometryTypedF
     const yArr = coerceArr(y);
     const planeArr = coerceArr(plane);
     if (!is3d(xArr)) {
-      throw new TypeError('Array with 3 numbers or BigNumbers expected for first argument');
+      throw pointDimensionError(3, 'first');
     }
     if (!is3d(yArr)) {
-      throw new TypeError('Array with 3 numbers or BigNumbers expected for second argument');
+      throw pointDimensionError(3, 'second');
     }
     if (!is4d(planeArr)) {
       throw new TypeError('Array with 4 numbers expected as third argument');
@@ -661,31 +661,31 @@ export function createCompatIntersect(deps: CompatIntersectDeps): GeometryTypedF
 
     if (wArr.length === 2) {
       if (!is2d(wArr)) {
-        throw new TypeError('Array with 2 numbers or BigNumbers expected for first argument');
+        throw pointDimensionError(2, 'first');
       }
       if (!is2d(xArr)) {
-        throw new TypeError('Array with 2 numbers or BigNumbers expected for second argument');
+        throw pointDimensionError(2, 'second');
       }
       if (!is2d(yArr)) {
-        throw new TypeError('Array with 2 numbers or BigNumbers expected for third argument');
+        throw pointDimensionError(2, 'third');
       }
       if (!is2d(zArr)) {
-        throw new TypeError('Array with 2 numbers or BigNumbers expected for fourth argument');
+        throw pointDimensionError(2, 'fourth');
       }
       return intersect2d(wArr, xArr, yArr, zArr);
     }
     if (wArr.length === 3) {
       if (!is3d(wArr)) {
-        throw new TypeError('Array with 3 numbers or BigNumbers expected for first argument');
+        throw pointDimensionError(3, 'first');
       }
       if (!is3d(xArr)) {
-        throw new TypeError('Array with 3 numbers or BigNumbers expected for second argument');
+        throw pointDimensionError(3, 'second');
       }
       if (!is3d(yArr)) {
-        throw new TypeError('Array with 3 numbers or BigNumbers expected for third argument');
+        throw pointDimensionError(3, 'third');
       }
       if (!is3d(zArr)) {
-        throw new TypeError('Array with 3 numbers or BigNumbers expected for fourth argument');
+        throw pointDimensionError(3, 'fourth');
       }
       return intersect3d(
         wArr[0],
@@ -773,6 +773,15 @@ export interface CompatGeometry {
 
 function isNumberOrBigNumber(x: unknown): boolean {
   return typeof x === 'number' || isBigNumber(x);
+}
+
+function pointDimensionError(
+  dimension: 2 | 3,
+  argument: 'first' | 'second' | 'third' | 'fourth'
+): TypeError {
+  return new TypeError(
+    `Array with ${dimension} numbers or BigNumbers expected for ${argument} argument`
+  );
 }
 
 /**

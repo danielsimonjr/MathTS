@@ -28,6 +28,10 @@ import {
   type Typed,
 } from './types.js';
 
+const VECTOR_LENGTH_MISMATCH = 'Dimension mismatch. Matrix columns must match vector length.';
+const RIGHT_SIDE_DIMENSION_MISMATCH =
+  'Dimension mismatch. The right side has to be either 1- or 2-dimensional vector.';
+
 /** Returns the right-hand side as a column DenseMatrix, as mathjs `solveValidation` does. */
 function createSolveValidation(DenseMatrix: DenseCtor) {
   return function solveValidation(m: Dense | Sparse, b: unknown, copy: boolean): Dense {
@@ -46,7 +50,7 @@ function createSolveValidation(DenseMatrix: DenseCtor) {
       const bdata = (b as Dense)._data as Scalar[];
       if (bSize.length === 1) {
         if (bSize[0] !== rows) {
-          throw new RangeError('Dimension mismatch. Matrix columns must match vector length.');
+          throw new RangeError(VECTOR_LENGTH_MISMATCH);
         }
         for (let i = 0; i < rows; i++) {
           data[i] = [bdata[i]];
@@ -55,7 +59,7 @@ function createSolveValidation(DenseMatrix: DenseCtor) {
       }
       if (bSize.length === 2) {
         if (bSize[0] !== rows || bSize[1] !== 1) {
-          throw new RangeError('Dimension mismatch. Matrix columns must match vector length.');
+          throw new RangeError(VECTOR_LENGTH_MISMATCH);
         }
         if (isDense(b)) {
           if (copy) {
@@ -81,15 +85,13 @@ function createSolveValidation(DenseMatrix: DenseCtor) {
           return newDense(DenseMatrix, { data, size: [rows, 1], datatype: b._datatype });
         }
       }
-      throw new RangeError(
-        'Dimension mismatch. The right side has to be either 1- or 2-dimensional vector.'
-      );
+      throw new RangeError(RIGHT_SIDE_DIMENSION_MISMATCH);
     }
     if (Array.isArray(b)) {
       const bsize = arraySize(b);
       if (bsize.length === 1) {
         if (bsize[0] !== rows) {
-          throw new RangeError('Dimension mismatch. Matrix columns must match vector length.');
+          throw new RangeError(VECTOR_LENGTH_MISMATCH);
         }
         for (let i = 0; i < rows; i++) {
           data[i] = [b[i]];
@@ -98,16 +100,14 @@ function createSolveValidation(DenseMatrix: DenseCtor) {
       }
       if (bsize.length === 2) {
         if (bsize[0] !== rows || bsize[1] !== 1) {
-          throw new RangeError('Dimension mismatch. Matrix columns must match vector length.');
+          throw new RangeError(VECTOR_LENGTH_MISMATCH);
         }
         for (let i = 0; i < rows; i++) {
           data[i] = [(b[i] as Scalar[])[0]];
         }
         return newDense(DenseMatrix, { data, size: [rows, 1] });
       }
-      throw new RangeError(
-        'Dimension mismatch. The right side has to be either 1- or 2-dimensional vector.'
-      );
+      throw new RangeError(RIGHT_SIDE_DIMENSION_MISMATCH);
     }
     // mathjs falls off the end here; the typed signatures admit no other right-hand side.
     return undefined as unknown as Dense;
