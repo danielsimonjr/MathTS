@@ -8,7 +8,7 @@
  * classes of that instance, and puts the result on the instance, so every operand
  * combination takes the path it takes in mathjs.
  */
-import { setFunctionMetadata } from './function-metadata.js';
+import { copyDispatchProperties, setFunctionMetadata } from './function-metadata.js';
 import { toMathjsError } from './error-mapping.js';
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
 import { isDenseMatrix, isSparseMatrix } from '@danielsimonjr/mathts-matrix';
@@ -292,11 +292,7 @@ export function createMathjsDispatchFunction(
   function materialize(): AnyFunction {
     const resolved = resolveTyped() as AnyFunction;
     typed = resolved;
-    for (const key of Reflect.ownKeys(resolved)) {
-      if (key === 'prototype' || key === 'length') continue;
-      const descriptor = Object.getOwnPropertyDescriptor(resolved, key);
-      if (descriptor) Object.defineProperty(entry, key, { ...descriptor, configurable: true });
-    }
+    copyDispatchProperties(entry, resolved);
     return resolved;
   }
 

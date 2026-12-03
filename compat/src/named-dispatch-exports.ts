@@ -79,6 +79,10 @@ export const namedForEach: Reexports['forEach'] = /* #__PURE__ */ forward('forEa
 /** Named `map` with compatibility instance dispatch. */
 export const namedMap: Reexports['map'] = /* #__PURE__ */ forward('map');
 
+/** Named matrix construction with compatibility callback dispatch. */
+export const namedMatrixFromFunction: Reexports['matrixFromFunction'] =
+  /* #__PURE__ */ forward('matrixFromFunction');
+
 /** Named `mapSlices` with compatibility instance dispatch. */
 export const namedMapSlices: Reexports['mapSlices'] = /* #__PURE__ */ forward('mapSlices');
 

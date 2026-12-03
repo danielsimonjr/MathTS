@@ -22,3 +22,12 @@ export function withTypedSurface<T extends object>(shim: T, typedFn: object): T 
   }
   return shim;
 }
+
+/** Copy configurable dispatch properties while preserving wrapper arity. */
+export function copyDispatchProperties(target: object, source: object): void {
+  for (const key of Reflect.ownKeys(source)) {
+    if (key === 'prototype' || key === 'length') continue;
+    const descriptor = Object.getOwnPropertyDescriptor(source, key);
+    if (descriptor) Object.defineProperty(target, key, { ...descriptor, configurable: true });
+  }
+}

@@ -1,3 +1,4 @@
+import { setFunctionMetadata } from './function-metadata.js';
 import {
   factory_compatBridge,
   matrixFromColumns as nativeMatrixFromColumns,
@@ -21,9 +22,10 @@ function createVectorBuilder<T>(name: string, native: T): T {
     matrix,
     compatMatrixConstructors
   );
-  return typed(name, {
+  const build = typed(name, {
     '...Array | Matrix': (vectors: unknown[]) => assemble(...vectors),
-  }) as T;
+  });
+  return setFunctionMetadata(build, 'length', 2) as T;
 }
 
 /** Assemble rows using the native implementation and the MathJS result storage policy. */
