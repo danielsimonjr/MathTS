@@ -1540,11 +1540,15 @@ export function createCompatInstance(
         scope as Parameters<typeof factories.createEqualScalar>[0]
       );
       relational = {
-        compare: factories.createCompare(scope as Parameters<typeof factories.createCompare>[0]),
-        equal: factories.createEqual({
-          ...scope,
-          equalScalar,
-        } as Parameters<typeof factories.createEqual>[0]),
+        compare: withMathjsErrors(
+          factories.createCompare(scope as Parameters<typeof factories.createCompare>[0])
+        ),
+        equal: withMathjsErrors(
+          factories.createEqual({
+            ...scope,
+            equalScalar,
+          } as Parameters<typeof factories.createEqual>[0])
+        ),
         equalScalar,
       };
     }
