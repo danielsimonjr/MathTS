@@ -11,6 +11,7 @@
  * @packageDocumentation
  */
 import type * as mathFunctions from '@danielsimonjr/mathts-functions';
+import { arityDescriptor } from './constructors-without-new.js';
 import { createSelectedCompatInstance } from './selected-compat-instance.js';
 import {
   setCartesianDependencies,
@@ -68,19 +69,22 @@ export function isLazySetOperation(value: Function): boolean {
 export function deferSetFunction<T extends (...args: never[]) => unknown>(build: () => T): T {
   let value: T | undefined;
   const resolve = () => (value ??= build());
-  const target = function (...args: unknown[]) {
-    return Reflect.apply(resolve(), undefined, args);
+  const target = function () {
+    // The proxy traps calls and construction. This target supplies the prototype.
   } as unknown as T;
   const proxy = new Proxy(target, {
     apply: (_target, receiver, args) => Reflect.apply(resolve(), receiver, args),
     construct: (_target, args, newTarget) => Reflect.construct(resolve(), args, newTarget),
-    get: (_target, key) =>
-      key === 'prototype' ? Reflect.get(target, key) : Reflect.get(resolve(), key),
+    get(_target, key) {
+      if (key === 'prototype') return Reflect.get(target, key);
+      if (key === 'length') return 2;
+      return Reflect.get(resolve(), key);
+    },
     has: (_target, key) => key === 'prototype' || Reflect.has(resolve(), key),
     ownKeys: () => [...new Set([...Reflect.ownKeys(resolve()), 'prototype'])],
     getOwnPropertyDescriptor: (_target, key) => {
       if (key === 'prototype') return Reflect.getOwnPropertyDescriptor(target, key);
-      const descriptor = Reflect.getOwnPropertyDescriptor(resolve(), key);
+      const descriptor = arityDescriptor(resolve(), key);
       return descriptor && { ...descriptor, configurable: true };
     },
   });
