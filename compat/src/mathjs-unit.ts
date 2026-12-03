@@ -94,16 +94,8 @@ function restoreReactivePowerScale(units: Record<string, unknown>): void {
   }
 }
 
-/**
- * Pin `UNITS` enumeration and `isValuelessUnit` on a per-instance unit class to
- * mathjs 15.3.0. The proxy target is the table the class closed over, so
- * `createUnit` / `_findUnit` keep working. `Base` is from `createCompatUnitSources`
- * for this instance; `create(all)` must not rewrite `core` `Unit.UNITS`.
- */
-export function wrapCompatUnitClass<T extends CompatUnitConstructorLike>(
-  Base: T,
-  registeredNames: Set<string>
-): T {
+/** Keep native Unit fields under the MathJS tag on a compatibility-owned class. */
+export function ownCompatUnitJson(Base: CompatUnitConstructorLike): void {
   // Unit is built by a per-instance native factory. Keep its native field
   // serialization, but make the class-owned envelope match MathJS (#1869).
   const unitPrototype = (Base as unknown as { prototype: Record<string, unknown> }).prototype;
@@ -119,6 +111,19 @@ export function wrapCompatUnitClass<T extends CompatUnitConstructorLike>(
       },
     });
   }
+}
+
+/**
+ * Pin `UNITS` enumeration and `isValuelessUnit` on a per-instance unit class to
+ * mathjs 15.3.0. The proxy target is the table the class closed over, so
+ * `createUnit` / `_findUnit` keep working. `Base` is from `createCompatUnitSources`
+ * for this instance; `create(all)` must not rewrite `core` `Unit.UNITS`.
+ */
+export function wrapCompatUnitClass<T extends CompatUnitConstructorLike>(
+  Base: T,
+  registeredNames: Set<string>
+): T {
+  ownCompatUnitJson(Base);
   const units = Base.UNITS;
   const originalKeys = new Set(Object.keys(units));
   mathjsMissingStubs(units);
