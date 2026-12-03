@@ -494,6 +494,14 @@ class CompatBigNumber extends NativeBigNumber {
     return super.formatFixed(places, mode, 1e9);
   }
 
+  override toPrecision(digits?: number, mode?: number): string {
+    return super.formatPrecision(
+      digits,
+      mode,
+      (this.constructor as typeof CompatBigNumber).toExpNeg
+    );
+  }
+
   override toString(): string {
     const { toExpNeg, toExpPos } = this.constructor as typeof CompatBigNumber;
     return super.formatNotation(toExpNeg, toExpPos);
