@@ -1,14 +1,15 @@
 # MathJS 15.3.0 unit oracle coverage
 
-The seven compatibility oracle manifests list 287 distinct files from the pinned
-311-file MathJS unit suite. This inventory records the remaining 24. Paths below
+The eight compatibility oracle manifests list 288 distinct files from the pinned
+311-file MathJS unit suite. This inventory records the remaining 23 files and the
+single test replaced with a public-precision regression. Paths below
 are relative to MathJS's `test/unit-tests/` directory.
 
-## Public behavior covered separately
+## Public behavior with a separate precision assertion
 
-| File                           | Disposition                                                                                                                                                                                                                                                                   |
-| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `function/matrix/eigs.test.js` | The upstream recursive comparator reads private BigNumber fields. The compatibility regression in #2063 compares the six-by-six eigensystem and reconstructed matrix through public decimal values at 64-digit precision. The upstream file still sits outside the manifests. |
+| File                           | Disposition                                                                                                                                                                                                                                                                                                                         |
+| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `function/matrix/eigs.test.js` | The upstream recursive comparator reads private BigNumber fields. The compatibility regression in #2063 compares the six-by-six eigensystem and reconstructed matrix through public decimal values at 64-digit precision. The eigs1855 manifest runs the 15 other upstream tests and names the excluded comparator case explicitly. |
 
 ## Mixed public and private assertions
 

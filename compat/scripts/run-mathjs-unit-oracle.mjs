@@ -33,6 +33,7 @@ const MANIFESTS = {
   arithmetic1787: 'mathjs-arithmetic-oracle-1787-files.json',
   algebra1790: 'mathjs-algebra-oracle-1790-files.json',
   expression1786: 'mathjs-expression-oracle-1786-files.json',
+  eigs1855: 'mathjs-eigs-oracle-1855-files.json',
   json1869: 'mathjs-json-oracle-1869-files.json',
 };
 
@@ -91,16 +92,18 @@ if (mathjsVersion !== manifest.mathjsVersion) {
   process.exit(2);
 }
 
-const result = spawnSync(
-  process.execPath,
-  ['--import', join(here, 'mathjs-unit-oracle-register.mjs'), mocha, ...manifest.files],
-  {
-    cwd: mathjsRoot,
-    env: { ...process.env, MATHTS_COMPAT_DIST: compatDist, MATHJS_SOURCE_ROOT: mathjsRoot },
-    encoding: 'utf8',
-    maxBuffer: 20 * 1024 * 1024,
-  }
-);
+const mochaArgs = ['--import', join(here, 'mathjs-unit-oracle-register.mjs'), mocha];
+if (manifest.excludedTest) {
+  const { title, reason } = manifest.excludedTest;
+  console.log(`[oracle ${suite}] Excluding "${title}". ${reason}`);
+  mochaArgs.push('--grep', `^${title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`, '--invert');
+}
+const result = spawnSync(process.execPath, [...mochaArgs, ...manifest.files], {
+  cwd: mathjsRoot,
+  env: { ...process.env, MATHTS_COMPAT_DIST: compatDist, MATHJS_SOURCE_ROOT: mathjsRoot },
+  encoding: 'utf8',
+  maxBuffer: 20 * 1024 * 1024,
+});
 
 process.stdout.write(result.stdout ?? '');
 process.stderr.write(result.stderr ?? '');
