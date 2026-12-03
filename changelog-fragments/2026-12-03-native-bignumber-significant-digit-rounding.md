@@ -1,0 +1,1 @@
+- Added numeric decimal rounding codes to native BigNumber significant-digit rounding and the compatibility aliases.

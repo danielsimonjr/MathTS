@@ -113,6 +113,14 @@ const DECIMAL_JS_ROUNDING: readonly RoundingMode[] = [
   'halfFloor',
 ];
 
+function decimalRoundingFromCode(code: number): RoundingMode {
+  const rounding = DECIMAL_JS_ROUNDING[code];
+  if (!Number.isInteger(code) || !rounding) {
+    throw new Error(`[DecimalError] Invalid argument: ${String(code)}`);
+  }
+  return rounding;
+}
+
 /**
  * Largest bigint bit length that V8 builds (`1n << (2n ** 30n - 1n)` works, one bit more throws).
  * `toBigInt` throws at once only when the result certainly has more bits than this.
@@ -1038,11 +1046,7 @@ export class BigNumber implements MathTSValue {
     precision: number,
     code = 4
   ): string {
-    const rounding = DECIMAL_JS_ROUNDING[code];
-    if (!Number.isInteger(code) || !rounding) {
-      throw new Error(`[DecimalError] Invalid argument: ${String(code)}`);
-    }
-    return this.toRadixString(radix, prefix, precision, rounding);
+    return this.toRadixString(radix, prefix, precision, decimalRoundingFromCode(code));
   }
 
   protected toFixedRadix(radix: 2 | 8 | 16, prefix: string, precision: number): string {
@@ -1982,9 +1986,13 @@ export class BigNumber implements MathTSValue {
    * Named `toSignificantDigits` for Decimal.js / mathjs formatter compatibility.
    * When `n` is undefined the value is returned unchanged (no rounding).
    */
-  toSignificantDigits(n?: number, roundingMode?: RoundingMode): BigNumber {
+  toSignificantDigits(n?: number, roundingMode?: number | RoundingMode): BigNumber {
     if (n === undefined) return this.clone();
-    return this.roundToPrecision(n, roundingMode ?? globalConfig.rounding);
+    const rounding =
+      typeof roundingMode === 'number'
+        ? decimalRoundingFromCode(roundingMode)
+        : (roundingMode ?? globalConfig.rounding);
+    return this.roundToPrecision(n, rounding);
   }
 
   /**
