@@ -2,6 +2,7 @@ import { isMatrixLikeValue, keepSurface } from './mathjs-parity-g02.js';
 
 type ShapeFn = (...args: unknown[]) => unknown;
 
+/** Builds the typed dispatcher used to validate bigint shape dimensions. */
 export type ShapeRegistry = (
   name: string,
   signatures: Record<string, (...args: never[]) => unknown>
