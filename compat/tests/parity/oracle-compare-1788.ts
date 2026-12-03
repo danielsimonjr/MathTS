@@ -36,18 +36,7 @@ export const OVERFLOW_VARIADIC = 'std([1e308, 1e308], [1, 2])';
 export const OUTSIDE: {
   reason: string;
   matches: (label: string, configName: string) => boolean;
-}[] = [
-  {
-    // With a BigNumber or Fraction number type the parser reads the dimension `2` as a
-    // BigNumber or a Fraction. The `quantileSeq` transform of mathjs has no signature for
-    // that and throws; the transform of the native expression package accepts a BigNumber
-    // dimension and reduces along it.
-    reason: 'quantileSeq in the parser with a BigNumber or Fraction dimension',
-    matches: (label, configName) =>
-      (configName === 'number: BigNumber' || configName === 'number: Fraction') &&
-      label.endsWith('in the specified dimension in the parser'),
-  },
-];
+}[] = [];
 
 export const outsideReason = (label: string, configName: string): string | undefined =>
   OUTSIDE.find((entry) => entry.matches(label, configName))?.reason;
@@ -88,9 +77,7 @@ export function mismatches(
 }
 
 /** How many cases each entry of `OUTSIDE` leaves out, over the six configs. */
-export const EXPECTED_OUTSIDE_COUNTS: Record<string, number> = {
-  'quantileSeq in the parser with a BigNumber or Fraction dimension': 2,
-};
+export const EXPECTED_OUTSIDE_COUNTS: Record<string, number> = {};
 
 export const functionOf = (label: string): string => label.slice(0, label.indexOf('('));
 
