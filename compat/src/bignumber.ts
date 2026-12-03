@@ -267,6 +267,11 @@ Object.defineProperty(CompatBigNumber, 'config', {
   configurable: true,
 });
 
+Object.defineProperty(CompatBigNumber, 'name', {
+  value: 'Decimal',
+  configurable: true,
+});
+
 export { CompatBigNumber as BigNumber };
 
 /** Constructor type for compat decimal normalization (#1780). */

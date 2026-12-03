@@ -1,6 +1,6 @@
-import { all as oracleAll, create as createOracle } from 'mathjs';
+import { all as oracleAll, create as createOracle, bignumber as oracleBignumber } from 'mathjs';
 import { describe, expect, it } from 'vitest';
-import { all, create } from '../../src/index.js';
+import { all, BigNumber, bignumber, create } from '../../src/index.js';
 
 describe('instance BigNumber constructor names (#1850)', () => {
   it('exposes the MathJS constructor name while keeping instance precision separate', () => {
@@ -15,5 +15,16 @@ describe('instance BigNumber constructor names (#1850)', () => {
     expect(first.evaluate('bignumber(2)/3')?.toString()).toBe(
       oracle.evaluate('bignumber(2)/3').toString()
     );
+  });
+});
+
+describe('named BigNumber constructor name (#1850)', () => {
+  it('exposes the same constructor name on the public class and its results', () => {
+    const expected = oracleBignumber('1.25');
+    const actual = bignumber('1.25');
+    expect(BigNumber.name).toBe(expected.constructor.name);
+    expect(actual.constructor).toBe(BigNumber);
+    expect(actual.plus(1).constructor).toBe(BigNumber);
+    expect(actual.toString()).toBe(expected.toString());
   });
 });
