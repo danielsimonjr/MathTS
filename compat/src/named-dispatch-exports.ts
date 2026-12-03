@@ -32,22 +32,24 @@ type AnyFunction = (this: unknown, ...args: unknown[]) => unknown;
  * before the module graph has finished loading must not cache a missing member.
  *
  * @param name - The function name.
+ * @param functionName - The name exposed on the forwarding function.
  * @returns The forwarding function, a proxy whose properties are those of the member.
  */
-function forward<T>(name: string): T {
+function forward<T>(name: string, functionName = name): T {
   const member = (): AnyFunction => defaultInstanceMember(name) as AnyFunction;
   const target = {
-    [name](this: unknown, ...args: unknown[]): unknown {
+    [functionName](this: unknown, ...args: unknown[]): unknown {
       return Reflect.apply(member(), this, args);
     },
-  }[name];
-  // The own properties are those of the member too: the mathjs named export is the typed
-  // function itself (`_typedFunctionData`, `name`, `signatures`).
+  }[functionName];
+  // Expose the public name without creating the default instance. Forward typed metadata.
   const proxy: unknown = new Proxy(target, {
-    get: (fn, key) => (key === 'prototype' ? Reflect.get(fn, key) : Reflect.get(member(), key)),
-    has: (_fn, key) => Reflect.has(member(), key),
+    get: (fn, key) =>
+      key === 'name' || key === 'prototype' ? Reflect.get(fn, key) : Reflect.get(member(), key),
+    has: (_fn, key) => key === 'name' || Reflect.has(member(), key),
     ownKeys: () => Reflect.ownKeys(member()).filter((key) => key !== 'prototype'),
-    getOwnPropertyDescriptor: (_fn, key) => {
+    getOwnPropertyDescriptor: (fn, key) => {
+      if (key === 'name') return Reflect.getOwnPropertyDescriptor(fn, key);
       if (key === 'prototype') return undefined;
       const descriptor = Reflect.getOwnPropertyDescriptor(member(), key);
       // A proxy may only report a key of its target as non-configurable.
@@ -131,7 +133,7 @@ const forwardedCeil: Arithmetic.CompatTypedArithmetic = /* #__PURE__ */ forward(
 const forwardedFloor: Arithmetic.CompatTypedArithmetic = /* #__PURE__ */ forward('floor');
 const forwardedFix: Arithmetic.CompatTypedArithmetic = /* #__PURE__ */ forward('fix');
 const forwardedRound: Arithmetic.CompatTypedArithmetic = /* #__PURE__ */ forward('round');
-export const namedErf: Reexports['erf'] = /* #__PURE__ */ forward('erf');
+export const namedErf: Reexports['erf'] = /* #__PURE__ */ forward('erf', 'name');
 export const namedGamma: typeof import('./error-boundary-exports.js').gamma =
   /* #__PURE__ */ forward('gamma');
 
