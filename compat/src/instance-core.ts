@@ -1473,6 +1473,7 @@ export function createCompatInstance(
   };
   for (const name of LINALG_NAMES) {
     const fn = compatLinalg[name];
+    const scalarDecimalMethods = name === 'divide' || name === 'multiply';
     const bound = function (this: unknown, ...args: unknown[]): unknown {
       for (let i = 0; i < args.length; i++) {
         const arg = args[i];
@@ -1494,7 +1495,21 @@ export function createCompatInstance(
           instanceConfigScope.exit();
         }
       };
-      const raw = usesOverlay() ? mathFunctions.runWithConfig(currentConfig, run) : run();
+      let overlay = usesOverlay() ? currentConfig : undefined;
+      if (
+        scalarDecimalMethods &&
+        args.length === 2 &&
+        args.some(isBigNumber) &&
+        args.every((arg) => typeof arg === 'number' || isBigNumber(arg))
+      ) {
+        const [left] = args;
+        const Ctor =
+          left instanceof CompatBigNumberCtor
+            ? (left.constructor as typeof CompatBigNumberCtor)
+            : instanceBigNumberClass;
+        overlay = { ...currentConfig, precision: Ctor.precision };
+      }
+      const raw = overlay ? mathFunctions.runWithConfig(overlay, run) : run();
       return typeof raw === 'object' && raw !== null ? mapLinalgResult(raw, finishLinalgPart) : raw;
     };
     copyFunctionSurface(fn, bound);
