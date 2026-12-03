@@ -9,7 +9,7 @@
  * dispatch, the `mad` result behavior, and the `expm` Matrix return).
  */
 
-import { setFunctionMetadata } from './function-metadata.js';
+import { setFunctionShape } from './function-metadata.js';
 import {
   BigNumber as CompatBigNumber,
   compatDecimalResult,
@@ -41,8 +41,7 @@ function apply(fn: UnaryLike, args: unknown[]): unknown {
  */
 export function keepSurface<T extends (...args: unknown[]) => unknown>(from: UnaryLike, to: T): T {
   try {
-    setFunctionMetadata(to, 'name', from.name);
-    setFunctionMetadata(to, 'length', from.length);
+    setFunctionShape(to, from.name, from.length);
   } catch {
     // exotic functions may refuse a name/length redefine
   }
@@ -249,9 +248,9 @@ export function createCompatArg(
   withPrecision: ArgPrecisionScope = (_p, build) => build(),
   getPi: () => unknown = () => Math.PI
 ): (...args: unknown[]) => unknown {
-  return function arg(...args: unknown[]): unknown {
-    if (args.length === 1 && (isBigNumberLike(args[0]) || isOwnBigNumber(args[0]))) {
-      const bn = new BigNumberClass(args[0] as string);
+  return function arg(value: unknown, _options: unknown): unknown {
+    if (arguments.length === 1 && (isBigNumberLike(value) || isOwnBigNumber(value))) {
+      const bn = new BigNumberClass(value as string);
       const negative = (bn as unknown as { isNegative(): boolean }).isNegative();
       const precision = getPrecision();
       return withPrecision(precision, () => {
@@ -271,7 +270,7 @@ export function createCompatArg(
         return new BigNumberClass(rounded);
       });
     }
-    return apply(native, args);
+    return (native as (...args: unknown[]) => unknown)(...arguments);
   };
 }
 

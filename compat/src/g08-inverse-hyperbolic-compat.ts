@@ -1,6 +1,6 @@
 /** G08 compat instance overrides — re-export bundle for `create(all)`. */
 
-import { setFunctionMetadata } from './function-metadata.js';
+import { setFunctionShape } from './function-metadata.js';
 import { Complex, isComplex } from '@danielsimonjr/mathts-core';
 import { compatDecimalResult } from './bignumber.js';
 import {
@@ -84,8 +84,7 @@ function copyFunctionSurface(
   from: (...args: unknown[]) => unknown,
   to: (...args: unknown[]) => unknown
 ): void {
-  setFunctionMetadata(to, 'name', from.name);
-  setFunctionMetadata(to, 'length', from.length);
+  setFunctionShape(to, from.name, from.length);
   try {
     Object.setPrototypeOf(to, Object.getPrototypeOf(from));
   } catch {

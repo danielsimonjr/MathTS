@@ -1,3 +1,4 @@
+import { setFunctionShape } from './function-metadata.js';
 import { namedCompatSin as _sin, namedCompatCos as _cos } from './named-complex-trig.js';
 import { BigNumber as CompatBigNumber, compatDecimalResult } from './bignumber.js';
 import {
@@ -485,10 +486,10 @@ export const zeros: TypedFunction = _factoryZeros as unknown as TypedFunction;
 export const ones: TypedFunction = _factoryOnes as unknown as TypedFunction;
 
 /** Return the dimensions of a scalar, string, array, or matrix. */
-export const size = /* #__PURE__ */ Object.defineProperty(
+export const size = /* #__PURE__ */ setFunctionShape(
   /* #__PURE__ */ withFixedArity('size', 1, _size),
-  'name',
-  { value: 'size' }
+  'size',
+  2
 ) as (value: unknown) => number[];
 
 // =============================================================================
