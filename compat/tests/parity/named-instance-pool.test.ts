@@ -1,11 +1,27 @@
 import * as compat from '@danielsimonjr/mathts-compat';
 import * as mathjs from 'mathjs';
+import { DomainError, NumericError, ParseError } from '@danielsimonjr/mathts-core/internal';
 import { expect, it } from 'vitest';
 import { sweepPool } from './sweep.js';
 import { ALL_GAPS } from './known-gaps/index.js';
 
 it('matches the default instance across the shared named function surface', () => {
-  const { arities, labels } = sweepPool({ named: 'instance' });
+  const escaped = new Set<string>();
+  const recordError = (surface: string, name: string, error: unknown) => {
+    if (
+      error instanceof DomainError ||
+      error instanceof NumericError ||
+      error instanceof ParseError
+    ) {
+      escaped.add(`${surface}.${name}: ${error.name}`);
+    }
+  };
+  const { arities, labels } = sweepPool({
+    named: 'instance',
+    onCompatError: (name, error) => recordError('named', name, error),
+    onReferenceError: (name, error) => recordError('instance', name, error),
+  });
+  expect([...escaped].sort()).toEqual([]);
   expect(arities.size).toBeGreaterThanOrEqual(338);
   expect([...labels].sort()).toEqual([]);
 }, 600_000);
