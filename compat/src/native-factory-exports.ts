@@ -169,7 +169,24 @@ const mathjsCreateRandom: CompatFactoryExports['createRandom'] = factories.creat
 const mathjsCreateMap: CompatFactoryExports['createMap'] = factories.createMap;
 const mathjsCreateFilter: CompatFactoryExports['createFilter'] = factories.createFilter;
 const mathjsCreateForEach: CompatFactoryExports['createForEach'] = factories.createForEach;
-const mathjsCreateSize: CompatFactoryExports['createSize'] = factories.createSize;
+const mathjsCreateSize: CompatFactoryExports['createSize'] = /* #__PURE__ */ new Proxy(
+  factories.createSize,
+  {
+    apply(target, receiver, [scope]) {
+      const sizeOf = Reflect.apply(target, receiver, [scope]);
+      const typed = scope.typed as (
+        name: string,
+        signatures: unknown
+      ) => (...args: unknown[]) => unknown;
+      const sizeDispatch = typed('size', sizeOf.signatures);
+      return new Proxy(sizeOf, {
+        apply(size, context, args) {
+          return Reflect.apply(args.length === 1 ? size : sizeDispatch, context, args);
+        },
+      });
+    },
+  }
+);
 const mathjsCreateSqueeze: CompatFactoryExports['createSqueeze'] = factories.createSqueeze;
 const mathjsCreateGetMatrixDataType: CompatFactoryExports['createGetMatrixDataType'] =
   factories.createGetMatrixDataType;
