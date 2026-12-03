@@ -59,7 +59,7 @@ const lusolveBoundary: typeof mathFunctions.lusolve = /* #__PURE__ */ typedBound
   mathFunctions.lusolve
 );
 const multinomialBoundary: typeof mathFunctions.multinomial = /* #__PURE__ */ typedBoundary(
-  mathFunctions.multinomial
+  /* #__PURE__ */ withNamedTypedErrors(mathFunctions.multinomial)
 );
 const pinvBoundary: typeof mathFunctions.pinv = /* #__PURE__ */ typedBoundary(mathFunctions.pinv);
 const rowBoundary: typeof mathFunctions.row = /* #__PURE__ */ typedBoundary(
@@ -77,7 +77,7 @@ const usolveAllBoundary: typeof mathFunctions.usolveAll = /* #__PURE__ */ typedB
 );
 
 const subsetBoundary: typeof mathFunctions.subset = /* #__PURE__ */ typedBoundary(
-  mathFunctions.subset
+  /* #__PURE__ */ withNamedTypedErrors(mathFunctions.subset)
 );
 
 export {

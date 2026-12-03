@@ -72,7 +72,9 @@ const namedCombinations = /* #__PURE__ */ withMathjsArity(
 export type NamedXgcd = (a: unknown, b: unknown) => unknown[] | mathFunctions.BridgeMatrix;
 const namedPermutations = /* #__PURE__ */ withMathjsArity(
   /* #__PURE__ */ withMathjsErrors(
-    mathFunctions.factory_compatBridge.permutations as typeof mathFunctions.permutations
+    /* #__PURE__ */ withNamedTypedErrors(
+      mathFunctions.factory_compatBridge.permutations as typeof mathFunctions.permutations
+    )
   )
 );
 const namedLgamma = /* #__PURE__ */ withMathjsArity(
