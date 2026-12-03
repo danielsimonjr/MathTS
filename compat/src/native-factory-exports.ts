@@ -132,24 +132,38 @@ const mathjsCreateIsNumeric: CompatFactoryExports['createIsNumeric'] = factories
 const mathjsCreateIsPositive: CompatFactoryExports['createIsPositive'] = factories.createIsPositive;
 const mathjsCreateIsPrime: CompatFactoryExports['createIsPrime'] = factories.createIsPrime;
 const mathjsCreateLgamma: CompatFactoryExports['createLgamma'] = factories.createLgamma;
-const mathjsCreateLog10 = /* #__PURE__ */ factory(
-  factories.createLog10.fn,
-  factories.createLog10.dependencies,
-  (scope: Record<string, unknown>) => {
-    const context: SignatureContext = {
-      call: (name, ...args) =>
-        Reflect.apply(scope[name] as (...a: unknown[]) => unknown, scope, args),
-      construct: (name, ...args) =>
-        Reflect.construct(scope[name] as new (...a: unknown[]) => object, args),
-      config: (key) => (scope.config as Record<string, unknown>)[key],
-    };
-    const typed = new Proxy(scope.typed as (...args: unknown[]) => unknown, {
-      apply: (target, receiver, args) =>
-        Reflect.apply(target, receiver, editSignatureTable(args, context)),
-    });
-    return factories.createLog10({ ...scope, typed });
-  }
-) as CompatFactoryExports['createLog10'];
+function withSelectedSignatureEdits<
+  Factory extends {
+    (scope: Record<string, unknown>): unknown;
+    fn: string;
+    dependencies: string[];
+    meta?: Record<string, unknown>;
+  },
+>(native: Factory): Factory {
+  return factory(
+    native.fn,
+    native.dependencies,
+    (scope: Record<string, unknown>) => {
+      const context: SignatureContext = {
+        call: (name, ...args) =>
+          Reflect.apply(scope[name] as (...a: unknown[]) => unknown, scope, args),
+        construct: (name, ...args) =>
+          Reflect.construct(scope[name] as new (...a: unknown[]) => object, args),
+        config: (key) => (scope.config as Record<string, unknown>)[key],
+      };
+      if (typeof scope.typed !== 'function') return native(scope);
+      const typed = new Proxy(scope.typed as (...args: unknown[]) => unknown, {
+        apply: (target, receiver, args) =>
+          Reflect.apply(target, receiver, editSignatureTable(args, context)),
+      });
+      return native({ ...scope, typed });
+    },
+    native.meta
+  ) as unknown as Factory;
+}
+
+const mathjsCreateLog10: CompatFactoryExports['createLog10'] =
+  /* #__PURE__ */ withSelectedSignatureEdits(factories.createLog10);
 const mathjsCreateLog2: CompatFactoryExports['createLog2'] = factories.createLog2;
 const mathjsCreateMultiplyScalar: CompatFactoryExports['createMultiplyScalar'] =
   factories.createMultiplyScalar;
@@ -2234,13 +2248,15 @@ const setSymDifferenceDependencies: Pick<CompatFactoryExports, 'createSetSymDiff
   createSetSymDifference: mathjsCreateSetSymDifference,
 };
 
-const mathjsCreateSum: CompatFactoryExports['createSum'] = factories.createSum;
+const mathjsCreateSum: CompatFactoryExports['createSum'] =
+  /* #__PURE__ */ withSelectedSignatureEdits(factories.createSum);
 const sumDependencies: UnaryBundle<'createSum'> & {
   addDependencies: typeof addDependencies;
   numericDependencies: typeof numericDependencies;
 } = { addDependencies, numericDependencies, typedDependencies, createSum: mathjsCreateSum };
 
-const mathjsCreateProd: CompatFactoryExports['createProd'] = factories.createProd;
+const mathjsCreateProd: CompatFactoryExports['createProd'] =
+  /* #__PURE__ */ withSelectedSignatureEdits(factories.createProd);
 const prodDependencies: UnaryBundle<'createProd'> & {
   multiplyScalarDependencies: typeof multiplyScalarDependencies;
   numericDependencies: typeof numericDependencies;
