@@ -3,6 +3,7 @@
  * `BridgeSparseMatrix` without mutating the functions implementation.
  */
 
+import { toMathjsError } from './error-mapping.js';
 import { callbackTyped, typedElementCallback } from './matrix-callback-errors.js';
 import { DimensionError } from '@danielsimonjr/mathts-core';
 import {
@@ -234,27 +235,31 @@ function patchCompatSparseMatrixPrototype(
 
   const nativeGet = nativeProto.get as (index: unknown) => unknown;
   wrapperProto.get = function getWrapped(this: SparseInstance, index: unknown): unknown {
-    if (arguments.length === 2 && typeof index === 'number') {
-      const col = arguments[1];
-      if (typeof col === 'number') {
-        validateIndex(index, this._size[0]);
-        validateIndex(col, this._size[1]);
-        return nativeGet.call(this, [index, col]);
+    try {
+      if (arguments.length === 2 && typeof index === 'number') {
+        const col = arguments[1];
+        if (typeof col === 'number') {
+          validateIndex(index, this._size[0]);
+          validateIndex(col, this._size[1]);
+          return nativeGet.call(this, [index, col]);
+        }
       }
+      if (!isArray(index)) {
+        throw new TypeError('Array expected');
+      }
+      if (index.length !== this._size.length) {
+        throw new DimensionError(index.length, this._size.length);
+      }
+      if (!this._values) {
+        throw new Error('Cannot invoke get on a Pattern only matrix');
+      }
+      const [i, j] = index as [number, number];
+      validateIndex(i, this._size[0]);
+      validateIndex(j, this._size[1]);
+      return nativeGet.call(this, index);
+    } catch (error) {
+      throw toMathjsError(error);
     }
-    if (!isArray(index)) {
-      throw new TypeError('Array expected');
-    }
-    if (index.length !== this._size.length) {
-      throw new DimensionError(index.length, this._size.length);
-    }
-    if (!this._values) {
-      throw new Error('Cannot invoke get on a Pattern only matrix');
-    }
-    const [i, j] = index as [number, number];
-    validateIndex(i, this._size[0]);
-    validateIndex(j, this._size[1]);
-    return nativeGet.call(this, index);
   };
 
   const nativeSet = nativeProto.set as (

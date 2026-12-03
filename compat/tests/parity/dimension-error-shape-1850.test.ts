@@ -2,7 +2,17 @@ import { DimensionError as NativeError } from '@danielsimonjr/mathts-core/intern
 import { all as oracleAll, create as createOracle, lup as oracleLup } from 'mathjs';
 import * as mathjs from 'mathjs';
 import { describe, expect, it } from 'vitest';
-import { all, create, DimensionError, lup } from '../../src/index.js';
+import {
+  all,
+  create,
+  DimensionError,
+  index,
+  IndexError,
+  lup,
+  matrix,
+  sparse,
+  subset,
+} from '../../src/index.js';
 
 function shape(error: Error) {
   const properties = Object.getOwnPropertyDescriptors(error);
@@ -51,6 +61,34 @@ describe('compat dimension error shape (#1850)', () => {
     ]) {
       const error = capture(run);
       expect(error).toBeInstanceOf(DimensionError);
+      expect(shape(error)).toEqual(shape(capture(reference)));
+    }
+  });
+});
+
+describe('compat index error shape (#1850)', () => {
+  const oracle = createOracle(oracleAll);
+  const shim = create(all);
+
+  it('matches the public constructor and projected native errors', () => {
+    const OracleError = Reflect.get(mathjs, 'IndexError') as typeof IndexError;
+    const expected = new OracleError(3, 0, 0);
+    for (const constructor of [IndexError, shim.IndexError]) {
+      const actual = new constructor(3, 0, 0);
+      expect(actual).toBeInstanceOf(constructor);
+      expect(shape(actual)).toEqual(shape(expected));
+    }
+
+    for (const [run, reference] of [
+      [() => subset([1], index(3)), () => mathjs.subset([1], mathjs.index(3))],
+      [() => shim.subset([1], shim.index(3)), () => oracle.subset([1], oracle.index(3))],
+      [() => matrix([[1]]).get([3, 0]), () => mathjs.matrix([[1]]).get([3, 0])],
+      [() => sparse([[1]]).get([3, 0]), () => mathjs.sparse([[1]]).get([3, 0])],
+      [() => shim.matrix([[1]]).get([3, 0]), () => oracle.matrix([[1]]).get([3, 0])],
+      [() => shim.sparse([[1]]).get([3, 0]), () => oracle.sparse([[1]]).get([3, 0])],
+    ]) {
+      const error = capture(run);
+      expect(error).toBeInstanceOf(IndexError);
       expect(shape(error)).toEqual(shape(capture(reference)));
     }
   });

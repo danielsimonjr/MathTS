@@ -3,6 +3,7 @@
  * `factory_compatBridge` matrix constructors (no native package prototype mutation).
  */
 
+import { toMathjsError } from './error-mapping.js';
 import { callbackTyped, typedElementCallback } from './matrix-callback-errors.js';
 import { isMatrix as coreIsMatrix } from '@danielsimonjr/mathts-core';
 import {
@@ -583,11 +584,15 @@ export function patchCompatDenseMatrixPrototype(Native: MatrixCtor): object {
 
   const originalGet = nativeProto.get as (index: unknown) => unknown;
   wrapperProto.get = function getWrapped(this: MatrixLike, index: unknown): unknown {
-    // mathjs DenseMatrix#get takes one array index (`utils/array.get`).
-    if (!isArray(index)) {
-      throw new Error('Array expected for index');
+    try {
+      // mathjs DenseMatrix#get takes one array index (`utils/array.get`).
+      if (!isArray(index)) {
+        throw new Error('Array expected for index');
+      }
+      return originalGet.call(this, index);
+    } catch (error) {
+      throw toMathjsError(error);
     }
-    return originalGet.call(this, index);
   };
 
   const boundMap = nativeProto.map as (
