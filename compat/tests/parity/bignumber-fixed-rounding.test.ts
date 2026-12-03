@@ -37,3 +37,36 @@ it('matches MathJS validation of fixed-point places', () => {
     );
   }
 });
+
+it('matches MathJS decimal-place rounding, validation and result identity', () => {
+  const a = compat.create(compat.all);
+  const b = oracle.create(oracle.all);
+  for (const text of ['-0', '-0.001', '-0.125', '0.125', '1', 'NaN', '-Infinity']) {
+    const x = a.bignumber(text);
+    const y = b.bignumber(text);
+    for (const method of ['toDecimalPlaces', 'toDP'] as const) {
+      const actual = (...args: unknown[]) =>
+        Reflect.apply(Reflect.get(x, method), x, args) as typeof x;
+      const expected = (...args: unknown[]) => Reflect.apply(y[method], y, args);
+      for (const places of [0, 2, 1e9]) {
+        for (const mode of [undefined, 0, 1, 2, 3, 4, 5, 6, 7, 8]) {
+          const result = actual(places, mode);
+          expect(result.valueOf()).toBe(expected(places, mode).valueOf());
+          expect(result).not.toBe(x);
+        }
+      }
+      expect(actual(undefined, 9).valueOf()).toBe(expected(undefined, 9).valueOf());
+      expect(actual()).not.toBe(x);
+      for (const places of [-1, 0.5, null, '2', Infinity, NaN, 1e9 + 1]) {
+        const message = `[DecimalError] Invalid argument: ${places}`;
+        expect(() => actual(places, 9)).toThrow(message);
+        expect(() => expected(places, 9)).toThrow(message);
+      }
+      for (const mode of [-1, 0.5, null, 'halfUp', NaN, 9]) {
+        const message = `[DecimalError] Invalid argument: ${mode}`;
+        expect(() => actual(2, mode)).toThrow(message);
+        expect(() => expected(2, mode)).toThrow(message);
+      }
+    }
+  }
+});
