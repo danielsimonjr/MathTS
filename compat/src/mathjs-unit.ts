@@ -284,6 +284,18 @@ export function wrapCompatUnitSources<T extends LocalUnitSources>(
   numberMode: () => string | undefined = () => undefined
 ): T {
   const registeredNames = new Set<string>();
+  // The native class includes logarithmic units outside the MathJS 15.3.0 registry.
+  // Remove their defaults from the instance table so callers can define those names.
+  for (const [name, definition] of Object.entries(sources.Unit.UNITS)) {
+    if (
+      !MATHJS_UNIT_NAME_SET.has(name) &&
+      typeof definition === 'object' &&
+      definition !== null &&
+      'logarithmic' in definition
+    ) {
+      delete sources.Unit.UNITS[name];
+    }
+  }
   const builtinUnitKeys = new Set(Object.keys(sources.Unit.UNITS));
   const Unit = wrapCompatUnitClass(sources.Unit, registeredNames);
   // `createUnit` keeps protecting every native name (#739); only a direct
