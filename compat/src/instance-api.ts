@@ -1057,18 +1057,14 @@ export function wireMathjsInstanceApi(
       );
     };
     instance.evaluate = runBound('evaluate', (...args: unknown[]) => evaluateWithPolicy(args));
-    Object.defineProperty(instance, 'evaluateWithOptions', {
-      configurable: true,
-      writable: true,
-      value: runBound(
-        'evaluateWithOptions',
-        (...args: unknown[]) => {
-          const options = expressionOptionsArgument(args, 2);
-          return evaluateWithPolicy(options === undefined ? args : args.slice(0, 2), options);
-        },
-        3
-      ),
-    });
+    instance.evaluateWithOptions = runBound(
+      'evaluateWithOptions',
+      (...args: unknown[]) => {
+        const options = expressionOptionsArgument(args, 2);
+        return evaluateWithPolicy(options === undefined ? args : args.slice(0, 2), options);
+      },
+      3
+    );
     instance.compile = runBound('compile', (...args: unknown[]): unknown => {
       const options = expressionOptionsArgument(args, 1);
       compileArguments(...(options === undefined ? args : args.slice(0, 1)));

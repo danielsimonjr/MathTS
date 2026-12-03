@@ -1496,6 +1496,8 @@ export function createCompatInstance(
   // #1799: the functions that can reach a native ParseError, NumericError or
   // DomainError throw the mathjs error instead.
   const errorBoundaryNames = applyMathjsErrorBoundaries(flat);
+  // Reserve an inherited slot so wiring the policy extension keeps the instance shape fast.
+  flat.evaluateWithOptions = undefined;
   const flatKeys = Object.keys(flat).filter(
     (key) => !(INTERNAL_NAMES.has(key) && Object.is(flat[key], functionsNamespace[key]))
   );
