@@ -56,6 +56,29 @@ describe('named compatibility function imports', () => {
     }
   });
 
+  it.each([
+    ['matrixFromRows', matrixFromRows],
+    ['matrixFromColumns', matrixFromColumns],
+  ] as const)('matches MathJS argument validation and mixed inputs for %s', (name, named) => {
+    const math = create(all);
+    const failure = (fn: (...args: never[]) => unknown, args: unknown[]) => {
+      try {
+        Reflect.apply(fn, undefined, args);
+      } catch (error) {
+        if (!(error instanceof TypeError)) throw error;
+        return { message: error.message, data: Reflect.get(error, 'data') };
+      }
+      throw new Error('Expected a typed argument error');
+    };
+    for (const fn of [named, math[name]]) {
+      for (const args of [[], [undefined], [null], ['x'], [{}], [[1], {}]]) {
+        expect(failure(fn, args)).toEqual(failure(oracle[name], args));
+      }
+      expect(fn(math.matrix([1]), [2])).toEqual(oracle[name](oracle.matrix([1]), [2]));
+      expect(fn([1], math.matrix([2]))).toEqual(oracle[name]([1], oracle.matrix([2])));
+    }
+  });
+
   it('reports the MathJS matrix type names across compatibility entry points', () => {
     const math = create(all);
     const selected = create({ typeOfDependencies });
