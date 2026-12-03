@@ -1,6 +1,10 @@
 import { namedCompatSin as _sin, namedCompatCos as _cos } from './named-complex-trig.js';
 import { BigNumber as CompatBigNumber, compatDecimalResult } from './bignumber.js';
-import { tooFewArgumentsError, tooManyArgumentsError } from './mathjs-parity-g02.js';
+import {
+  tooFewArgumentsError,
+  tooManyArgumentsError,
+  withFixedArity,
+} from './mathjs-parity-g02.js';
 /**
  * mathjs Compatibility Shims
  *
@@ -496,9 +500,9 @@ export const zeros: TypedFunction = _factoryZeros as unknown as TypedFunction;
 export const ones: TypedFunction = _factoryOnes as unknown as TypedFunction;
 
 /** Return the dimensions of a scalar, string, array, or matrix. */
-export function size(value: unknown): number[] {
-  return _size(value);
-}
+export const size = /* #__PURE__ */ withFixedArity('size', 1, _size) as (
+  value: unknown
+) => number[];
 
 // =============================================================================
 // Type Checking Shims
