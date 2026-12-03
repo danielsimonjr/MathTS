@@ -1,0 +1,1 @@
+- Shared native BigNumber radix-point layout across decimal and radix formatting to reduce the core bundle.
