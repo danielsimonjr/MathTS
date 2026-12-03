@@ -12,6 +12,7 @@
  * and the packed-consumer checks, so a name dropped here fails CI.
  */
 import * as native from '@danielsimonjr/mathts-functions';
+import { compatZpk2tf } from './compat-signal-factories.js';
 import { withMathjsArity } from './constructors-without-new.js';
 import { withNamedTypedErrors } from './error-mapping.js';
 
@@ -207,7 +208,8 @@ export {
   namedTypeOf as typeOf,
 };
 
-export { compatZpk2tf as zpk2tf } from './compat-signal-factories.js';
+const namedZpk2tf: typeof compatZpk2tf = /* #__PURE__ */ withNamedTypedErrors(compatZpk2tf);
+export { namedZpk2tf as zpk2tf };
 
 export {
   namedCompatAcoth as acoth,
