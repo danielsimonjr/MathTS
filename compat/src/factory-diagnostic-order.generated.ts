@@ -76,6 +76,7 @@ export const FACTORY_DIAGNOSTIC_ORDER: Readonly<Record<string, readonly string[]
   createMatrixFromColumns: ['typed', 'matrix', 'flatten', 'size'],
   createMatrixFromRows: ['typed', 'matrix', 'flatten', 'size'],
   createMedian: ['typed', 'add', 'unaryPlus', 'divide', 'compare', 'partitionSelect'],
+  createMod: ['typed', 'config', 'round', 'matrix', 'isZero', 'zeros', 'DenseMatrix'],
   createParse: [
     'typed',
     'numeric',
