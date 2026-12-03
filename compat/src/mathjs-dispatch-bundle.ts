@@ -16,7 +16,7 @@ import type { InstanceConfigScope } from './compat-bignumber-instance.js';
 import { isBigNumberLike } from './mathjs-parity-g02.js';
 import { UNARY_NUMBER_FAST_PATH, type UnaryNumberFastPath } from './unary-fast-path.js';
 import { editSignatureTable, type SignatureContext } from './mathjs-dispatch-signatures.js';
-import { installMathjsTypedErrors, type TypedRegistryLike } from './mathjs-typed-errors.js';
+import { installMathjsFactoryTypedErrors } from './mathjs-typed-errors.js';
 
 /**
  * The 45 arithmetic and bitwise functions of mathjs that the instance builds from the mathjs
@@ -146,26 +146,8 @@ export function createMathjsDispatchBundle(
   return bundle;
 }
 
-/** The part of the typed registry that this module changes. */
-interface BundleTyped extends TypedRegistryLike {
-  _findType(name: string): {
-    test: (value: unknown) => boolean;
-    conversionsTo?: { from: string }[];
-  };
-  removeConversion(conversion: { from: string }): void;
-}
-
-/**
- * Give the typed registry of the bundle the conversions and the errors of mathjs.
- * The native registry converts a Fraction to a number; mathjs 15.3.0 has no such
- * conversion, so a function without a Fraction signature rejects a Fraction.
- */
 function mathjsTyped(typed: unknown, context: SignatureContext): unknown {
-  const registry = typed as BundleTyped;
-  const toNumber = registry._findType('number').conversionsTo ?? [];
-  const fractionToNumber = toNumber.find((conversion) => conversion.from === 'Fraction');
-  if (fractionToNumber) registry.removeConversion(fractionToNumber);
-  installMathjsTypedErrors(registry);
+  installMathjsFactoryTypedErrors(typed);
   return new Proxy(typed as (...args: unknown[]) => unknown, {
     apply: (target, thisArg, args: unknown[]) =>
       Reflect.apply(target, thisArg, editSignatureTable(args, context)),

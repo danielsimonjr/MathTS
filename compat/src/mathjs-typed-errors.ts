@@ -446,6 +446,25 @@ export function installMathjsTypedErrors(typed: TypedRegistryLike): void {
   };
 }
 
+interface FactoryTypedRegistry extends TypedRegistryLike {
+  _findType(name: string): {
+    test: (value: unknown) => boolean;
+    conversionsTo?: { from: string }[];
+  };
+  removeConversion(conversion: { from: string }): void;
+}
+
+/** Configure the native factory dispatcher for MathJS conversions and diagnostics. */
+export function installMathjsFactoryTypedErrors(typed: unknown): void {
+  const registry = typed as FactoryTypedRegistry;
+  // The native Fraction-to-number conversion is absent from MathJS's factory registry.
+  const conversion = registry
+    ._findType('number')
+    .conversionsTo?.find(({ from }) => from === 'Fraction');
+  if (conversion) registry.removeConversion(conversion);
+  installMathjsTypedErrors(registry);
+}
+
 /** The dispatch data that a typed function of the native dispatcher carries. */
 interface TypedFunctionLike {
   _typedFunctionData?: { signatures?: DispatchSignature[] };
