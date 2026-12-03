@@ -99,3 +99,15 @@ it.each(['column', 'row', 'combinations', 'combinationsWithRep'] as const)(
     }
   }
 );
+
+it.each(['flatten', 'solveODE', 'lgamma', 'toBest', 'zeta', 'zpk2tf'] as const)(
+  'matches %s solver and utility diagnostics',
+  (name) => {
+    const cases = [[], [null], [undefined], [{}], [Symbol('invalid')], [null, null]];
+    for (const args of cases) {
+      const expected = errorShape(Reflect.get(mathjs, name), args);
+      expect(errorShape(compat[name], args)).toEqual(expected);
+      expect(errorShape(compat.default[name], args)).toEqual(expected);
+    }
+  }
+);

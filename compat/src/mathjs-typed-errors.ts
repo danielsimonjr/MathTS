@@ -670,7 +670,7 @@ export function toMathjsTypedError(
     expected = ['string', 'Array', 'Matrix', 'boolean'];
   }
 
-  if (index === 1 && ['bin', 'oct', 'hex'].includes(name)) {
+  if ((index === 0 && name === 'zeta') || (index === 1 && ['bin', 'oct', 'hex'].includes(name))) {
     expected = mathjsActual(expected, false);
   }
 
