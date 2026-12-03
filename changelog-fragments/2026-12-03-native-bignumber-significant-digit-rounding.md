@@ -1,1 +1,1 @@
-- Added numeric decimal rounding codes to native BigNumber significant-digit rounding and the compatibility aliases.
+- Added numeric decimal rounding codes to native BigNumber significant-digit rounding and matched MathJS significant-digit validation and signed zero in the compatibility shim.

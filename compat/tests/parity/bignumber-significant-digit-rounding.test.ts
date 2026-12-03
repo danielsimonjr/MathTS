@@ -27,3 +27,27 @@ it('matches MathJS numeric rounding codes for significant digits', () => {
     }
   }
 });
+
+it('matches MathJS digit-count validation and signed zero', () => {
+  const a = compat.create(compat.all);
+  const b = oracle.create(oracle.all);
+  for (const value of ['-0', '0', '-2.55', 'NaN', 'Infinity']) {
+    const actual = a.bignumber(value);
+    const expected = b.bignumber(value);
+    for (const method of ['toSignificantDigits', 'toSD']) {
+      const invoke = (x: unknown, args: unknown[]) =>
+        Reflect.apply(Reflect.get(x as object, method), x, args) as { valueOf(): string };
+      for (const args of [[], [undefined, 9], [2], [2, 6], [1e9]]) {
+        expect(invoke(actual, args).valueOf()).toBe(invoke(expected, args).valueOf());
+      }
+      for (const invalid of [0, -1, 0.5, null, '2', Infinity, NaN, 1e9 + 1]) {
+        const message = `[DecimalError] Invalid argument: ${invalid}`;
+        expect(() => invoke(actual, [invalid, 9])).toThrow(message);
+        expect(() => invoke(expected, [invalid, 9])).toThrow(message);
+      }
+      for (const mode of [null, '4', 'halfUp']) {
+        expect(() => invoke(actual, [2, mode])).toThrow(`[DecimalError] Invalid argument: ${mode}`);
+      }
+    }
+  }
+});

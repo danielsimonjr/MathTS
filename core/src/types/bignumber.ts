@@ -1987,11 +1987,25 @@ export class BigNumber implements MathTSValue {
    * When `n` is undefined the value is returned unchanged (no rounding).
    */
   toSignificantDigits(n?: number, roundingMode?: number | RoundingMode): BigNumber {
+    return this.roundSignificant(n, roundingMode);
+  }
+
+  protected roundSignificant(
+    n: number | undefined,
+    roundingMode?: number | RoundingMode,
+    maxDigits?: number
+  ): BigNumber {
     if (n === undefined) return this.clone();
-    const rounding =
-      typeof roundingMode === 'number'
-        ? decimalRoundingFromCode(roundingMode)
-        : (roundingMode ?? globalConfig.rounding);
+    if (maxDigits !== undefined && (!Number.isInteger(n) || n < 1 || n > maxDigits)) {
+      throw new Error(`[DecimalError] Invalid argument: ${String(n)}`);
+    }
+    let rounding = globalConfig.rounding;
+    if (roundingMode !== undefined) {
+      rounding =
+        typeof roundingMode === 'number' || maxDigits !== undefined
+          ? decimalRoundingFromCode(roundingMode as number)
+          : roundingMode;
+    }
     return this.roundToPrecision(n, rounding);
   }
 

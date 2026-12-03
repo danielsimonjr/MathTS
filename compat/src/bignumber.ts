@@ -172,7 +172,7 @@ class CompatBigNumber extends NativeBigNumber {
   declare sine: NativeBigNumber['sin'];
   declare tangent: NativeBigNumber['tan'];
   declare toDP: NativeBigNumber['toDecimalPlaces'];
-  declare toSD: NativeBigNumber['toSignificantDigits'];
+  declare toSD: CompatBigNumber['toSignificantDigits'];
 
   /** Add two operands with Decimal's signed-zero convention. */
   static add(left: DecimalInput, right: DecimalInput): CompatBigNumber {
@@ -476,6 +476,13 @@ class CompatBigNumber extends NativeBigNumber {
     return this.isNaN() ? NaN : this.isNegative() ? -1 : 1;
   }
 
+  override toSignificantDigits(n?: number, mode?: number): NativeBigNumber {
+    const result = super.roundSignificant(n, mode, 1e9);
+    return negativeZeros.has(this)
+      ? new (this.constructor as typeof CompatBigNumber)(this)
+      : result;
+  }
+
   override toString(): string {
     const { toExpNeg, toExpPos } = this.constructor as typeof CompatBigNumber;
     return super.formatNotation(toExpNeg, toExpPos);
@@ -568,18 +575,16 @@ class CompatBigNumber extends NativeBigNumber {
     ) {
       throw new Error(`[DecimalError] Invalid argument: ${String(significantDigits)}`);
     }
-    let text: string;
-    if (significantDigits !== undefined) {
-      text = super.toRadixWithRounding(radix, prefix, significantDigits, roundingMode);
-    } else if (this.isZero() || !this.isFinite()) {
-      text = super.toRadixString(radix, prefix);
-    } else {
-      text = super.toFixedRadix(
-        radix,
-        prefix,
-        (this.constructor as typeof CompatBigNumber).precision
-      );
-    }
+    const text =
+      significantDigits === undefined
+        ? super.toFixedRadix(
+            radix,
+            prefix,
+            this.isZero() || !this.isFinite()
+              ? 1
+              : (this.constructor as typeof CompatBigNumber).precision
+          )
+        : super.toRadixWithRounding(radix, prefix, significantDigits, roundingMode);
     return negativeZeros.has(this) ? '-' + text : text;
   }
 
