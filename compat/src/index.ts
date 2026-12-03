@@ -1151,7 +1151,7 @@ export function create(
     nthRoots: namedCompatNthRoots,
     // #1587: count of a boolean is the string length; size/inv take one argument.
     count: withCountBoolean(mathFunctions.count),
-    size: withFixedArity('size', 1, mathFunctions.size),
+    size: shims.size,
     inv: withFixedArity('inv', 1, mathFunctions.inv),
     // #1583 / #1588: the mathjs-shaped mad and the Matrix-returning expm.
     format: (() => {

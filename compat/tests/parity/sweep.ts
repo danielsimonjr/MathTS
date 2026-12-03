@@ -1,3 +1,4 @@
+import * as mathjsNamed from 'mathjs';
 import * as compatNamed from '@danielsimonjr/mathts-compat';
 import { create as createCompat, all as compatAll } from '@danielsimonjr/mathts-compat';
 import { SWEEP_FUNCTIONS } from './arithmetic-bitwise-sweep.js';
@@ -242,17 +243,21 @@ const FACTORY_TYPED_POOL_OPS = new Set([
   ...SWEEP_FUNCTIONS,
 ]);
 
-export function sweepPool(options?: { only?: string[]; named?: boolean }): {
+export function sweepPool(options?: { only?: string[]; named?: 'instance' | 'mathjs' }): {
   labels: Set<string>;
   arities: Map<string, Set<number>>;
 } {
   const labels = new Set<string>();
   const arities = new Map<string, Set<number>>();
-  // In named mode the default instance is the reference. Each surface still builds its
-  // own argument pool so class ownership follows the way callers construct values.
+  // Named exports are checked with values constructed by the corresponding surface.
+  const namedReference = options?.named === 'mathjs' ? mathjsNamed : compatNamed.default;
   const { mathjs: reference, compat } = options?.named
-    ? { mathjs: compatNamed.default as unknown as Lib, compat: compatNamed as unknown as Lib }
+    ? { mathjs: namedReference as unknown as Lib, compat: compatNamed as unknown as Lib }
     : pair({});
+  // MathJS also exports factories that take dependency objects. The direct operand
+  // sweep covers names that MathJS installs as functions on a complete instance.
+  const mathjsInstance =
+    options?.named === 'mathjs' ? mathjsNamed.create(mathjsNamed.all) : undefined;
   const oraclePool = buildPool(reference);
   const compatPool = buildPool(compat);
   const compatRecord = compat as unknown as Record<string, unknown>;
@@ -262,6 +267,7 @@ export function sweepPool(options?: { only?: string[]; named?: boolean }): {
       typeof compatRecord[k] === 'function' &&
       !SKIP_FUNCTIONS.has(k) &&
       !CLASS_NAMES.has(k) &&
+      (mathjsInstance === undefined || Object.hasOwn(mathjsInstance, k)) &&
       (!options?.only || options.only.includes(k))
   );
   for (const name of names) {
