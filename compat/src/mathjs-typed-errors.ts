@@ -698,6 +698,21 @@ export function toMathjsTypedError(
     expected = expected.filter((type) => type !== 'BigNumber' && type !== 'Fraction');
   }
 
+  if (name === 'identity' || name === 'ones' || name === 'zeros') {
+    if (index === 1 && expected.length === 1 && expected[0] === 'string') {
+      expected = ['string', 'boolean'];
+    } else {
+      const order = (
+        name === 'identity'
+          ? 'number BigNumber string Array Matrix bigint Fraction boolean'
+          : 'Array Matrix number BigNumber string bigint boolean Fraction'
+      )
+        .split(' ')
+        .filter((type) => expected.includes(type));
+      if (sameMembers(expected, order)) expected = order;
+    }
+  }
+
   let message: string;
   let next: MathjsTypedErrorData;
   if (data.category === 'wrongType') {

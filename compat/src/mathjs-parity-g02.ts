@@ -394,7 +394,7 @@ export function withIdentityValidation(fn: UnaryLike): (...args: unknown[]) => u
       // union before the arity problem surfaces.
       throw new TypeError(
         `Unexpected type of argument in function identity (expected: string or boolean, ` +
-          `actual: ${typeof args[2] === 'number' ? 'number' : typeof args[2]}, index: 2)`
+          `actual: ${args[2] === null ? 'null' : typeof args[2]}, index: 2)`
       );
     }
     if (matchesShape) {
