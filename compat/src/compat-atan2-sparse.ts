@@ -19,6 +19,8 @@
  */
 
 import { isBigNumber } from '@danielsimonjr/mathts-core';
+import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
+import type { MathjsTypedErrorData } from './mathjs-typed-errors.js';
 
 type MatrixLike = {
   isMatrix: true;
@@ -61,20 +63,23 @@ const FIRST_ARGUMENT_TYPES = [
   'Matrix',
 ] as const;
 
-/**
- * The typed-function type names of a first argument that no mathjs `atan2`
- * signature accepts, or null. mathjs reports the first argument before the
- * argument count (`atan2(null)` is a type error, not "too few arguments"); the
- * matrix signatures of the base function accept any value there and report the
- * second argument instead.
- */
-function rejectedFirstArgument(value: unknown): string[] | null {
-  if (value === null) return ['identifier', 'null'];
-  if (value === undefined) return ['identifier', 'undefined'];
-  if (typeof value === 'object' && (value as { isComplex?: unknown }).isComplex === true) {
-    return ['Complex'];
+let validateFirstArgument: ((value: unknown) => unknown) | undefined;
+
+/** The native matrix signatures accept arbitrary scalars in one operand. */
+function checkFirstArgument(value: unknown): void {
+  if (typeof value === 'number') return;
+  validateFirstArgument ??= factory_compatBridge.createCompatTyped()('atan2', {
+    [FIRST_ARGUMENT_TYPES.join('|')]: () => undefined,
+  });
+  try {
+    validateFirstArgument(value);
+  } catch (error) {
+    const data = (error as { data?: MathjsTypedErrorData }).data;
+    if (data?.category === 'wrongType' && data.actual) {
+      throw unexpectedFirstArgument(data.actual);
+    }
+    throw error;
   }
-  return null;
 }
 
 /** The typed-function `wrongType` error of mathjs for the first `atan2` argument. */
@@ -130,10 +135,7 @@ export function createCompatAtan2(
 
   return (...args: unknown[]): unknown => {
     if (args.length === 0) throw missingFirstArgument();
-    if (args.length <= 2) {
-      const actual = rejectedFirstArgument(args[0]);
-      if (actual) throw unexpectedFirstArgument(actual);
-    }
+    checkFirstArgument(args[0]);
     if (args.length !== 2) return base(...args);
     const [y, x] = args;
     const ySparse = isSparse(y);
