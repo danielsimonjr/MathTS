@@ -4,6 +4,7 @@
 import type { BigNumber } from '@danielsimonjr/mathts-core';
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
 import { isDenseMatrix, isSparseMatrix } from '@danielsimonjr/mathts-matrix';
+import { toMathjsTypedError } from './mathjs-typed-errors.js';
 import { isBigNumberLike, isOwnBigNumber } from './mathjs-parity-g02.js';
 import {
   isMathjsFraction,
@@ -38,6 +39,18 @@ function mapCollection(value: unknown, convert: (entry: unknown) => unknown): un
 }
 
 const typed = factory_compatBridge.createCompatTyped();
+type FractionConversion = Parameters<typeof typed.removeConversion>[0];
+const numericTypes = typed as unknown as {
+  _findType(name: string): { conversionsTo?: FractionConversion[] };
+};
+// MathJS has no implicit BigNumber or Fraction conversion into either numeric pair.
+for (const to of ['number', 'bigint']) {
+  for (const conversion of [...(numericTypes._findType(to).conversionsTo ?? [])]) {
+    if (conversion.from === 'BigNumber' || conversion.from === 'Fraction') {
+      typed.removeConversion({ ...conversion, to });
+    }
+  }
+}
 
 /**
  * Typed `fraction` matching mathjs 15.3.0: fraction.js in/out, integer two-arg
@@ -92,7 +105,11 @@ function fractionDispatch(this: unknown, ...args: unknown[]): unknown {
   if (args.length === 1 && isBigNumberLike(args[0]) && !isOwnBigNumber(args[0])) {
     return new Fraction((args[0] as { toString(): string }).toString()) as MathjsFraction;
   }
-  return Reflect.apply(fractionTyped, this, args);
+  try {
+    return Reflect.apply(fractionTyped, this, args);
+  } catch (error) {
+    throw toMathjsTypedError(error, fractionTyped, args, () => undefined);
+  }
 }
 
 /** mathjs `fraction` export with immutability passthrough and empty signatures. */

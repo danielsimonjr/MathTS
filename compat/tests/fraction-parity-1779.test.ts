@@ -3,7 +3,15 @@
  */
 import { describe, expect, it } from 'vitest';
 import { Fraction as CoreFraction } from '@danielsimonjr/mathts-core';
-import { create, all, replacer, reviver, type MathjsFraction } from '../src/index.js';
+import {
+  create,
+  all,
+  fraction,
+  bignumber,
+  replacer,
+  reviver,
+  type MathjsFraction,
+} from '../src/index.js';
 import { isMathjsFraction } from '../src/mathjs-fraction-class.js';
 import { isSparseStructuralZero } from '../src/sparse-structural-zero.js';
 import FractionJS from 'fraction.js';
@@ -63,6 +71,37 @@ describe('#1779 fraction()', () => {
     expect(() => math.fraction(4, 5.1)).toThrow(/Parameters must be integer/);
     expect(() => math.fraction(62.8, 10)).toThrow(/Parameters must be integer/);
     expect(() => math.fraction(Infinity, 3)).toThrow(/Parameters must be integer/);
+  });
+
+  it('matches MathJS rejections of BigNumber and Fraction quotient operands', () => {
+    const outcome = (fn: (...args: never[]) => unknown, args: unknown[]) => {
+      try {
+        Reflect.apply(fn, undefined, args);
+      } catch (error) {
+        if (!(error instanceof TypeError)) throw error;
+        return { message: error.message, data: Reflect.get(error, 'data') };
+      }
+      throw new Error('Expected an invalid fraction quotient');
+    };
+    const expected = mathjsOracle.fraction;
+    for (const [actual, decimal] of [
+      [fraction, bignumber],
+      [math.fraction, math.bignumber],
+    ] as const) {
+      const candidate = decimal(2);
+      const reference = mathjsOracle.bignumber(2);
+      expect(outcome(actual, [candidate, 3])).toEqual(outcome(expected, [reference, 3]));
+      expect(outcome(actual, [2, candidate])).toEqual(outcome(expected, [2, reference]));
+      expect(outcome(actual, [candidate, candidate])).toEqual(
+        outcome(expected, [reference, reference])
+      );
+      expect(outcome(actual, [actual(2), 3])).toEqual(outcome(expected, [expected(2), 3]));
+    }
+    const configured = create(all, { number: 'BigNumber' });
+    const configuredOracle = createMathjs(mathjsAll, { number: 'BigNumber' });
+    expect(outcome(configured.evaluate, ['num(fraction(2, 3))'])).toEqual(
+      outcome(configuredOracle.evaluate, ['num(fraction(2, 3))'])
+    );
   });
 
   it('converts BigNumber and bigint', () => {
