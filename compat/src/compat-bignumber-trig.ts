@@ -175,11 +175,10 @@ function ctorOfOperand(
   instanceCtor: CompatDecimalBigNumberCtor
 ): CompatDecimalBigNumberCtor {
   if (!(operand instanceof CompatBigNumber)) return instanceCtor;
-  if (operand instanceof instanceCtor) return instanceCtor;
   const operandCtor = (
     Object.getPrototypeOf(operand) as { constructor: CompatDecimalBigNumberCtor }
   ).constructor;
-  return operandCtor !== CompatBigNumber ? operandCtor : instanceCtor;
+  return operandCtor.prototype === CompatBigNumber.prototype ? instanceCtor : operandCtor;
 }
 
 /**
