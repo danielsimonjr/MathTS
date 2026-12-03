@@ -44,7 +44,13 @@ function fixNegativeZeroExponent(bn: CompatBigNumber): CompatBigNumber {
 }
 
 function invalidDecimalArgument(value: string): Error {
-  return new Error(`[DecimalError] Invalid argument: ${value.replace(/^[+-]/, '')}`);
+  return new Error(`[DecimalError] Invalid argument: ${value}`);
+}
+
+function validateDecimalInteger(value: number, min: number, max: number): void {
+  if (!Number.isInteger(value) || value < min || value > max) {
+    throw invalidDecimalArgument(String(value));
+  }
 }
 
 function normalizeDecimalArgument(value: string): string {
@@ -53,7 +59,7 @@ function normalizeDecimalArgument(value: string): string {
     normalized !== normalized.trim() ||
     (/^[+-]?(?:nan|infinity)$/i.test(normalized) && !/^[+-]?(?:NaN|Infinity)$/.test(normalized))
   ) {
-    throw invalidDecimalArgument(normalized);
+    throw invalidDecimalArgument(normalized.replace(/^[+-]/, ''));
   }
   return /^[+-]?NaN$/.test(normalized) ? 'NaN' : normalized;
 }
@@ -88,7 +94,7 @@ function parseDecimalArgument(
   try {
     return parseRadixExponent(normalized, ctor) ?? parse(normalized);
   } catch (error) {
-    if (error instanceof SyntaxError) throw invalidDecimalArgument(normalized);
+    if (error instanceof SyntaxError) throw invalidDecimalArgument(normalized.replace(/^[+-]/, ''));
     throw error;
   }
 }
@@ -221,7 +227,7 @@ class CompatBigNumber extends NativeBigNumber {
       typeof value !== 'bigint' &&
       !isBigNumber(value)
     ) {
-      throw invalidDecimalArgument(String(value));
+      throw invalidDecimalArgument(String(value).replace(/^[+-]/, ''));
     }
     const parsed =
       typeof value === 'string'
@@ -272,7 +278,7 @@ class CompatBigNumber extends NativeBigNumber {
     const lower = new Ctor(min);
     const upper = new Ctor(max);
     if (!lower.isNaN() && !upper.isNaN() && lower.compareTo(upper) > 0) {
-      throw new Error(`[DecimalError] Invalid argument: ${compatDecimalText(upper)}`);
+      throw invalidDecimalArgument(compatDecimalText(upper));
     }
     return new Ctor(super.clamp(lower, upper));
   }
@@ -316,6 +322,19 @@ class CompatBigNumber extends NativeBigNumber {
   override toDecimalPlaces(places?: number, mode?: number): NativeBigNumber {
     const Ctor = this.constructor as typeof CompatBigNumber;
     return new Ctor(places === undefined ? this : super.roundDecimalPlaces(places, mode, 1e9));
+  }
+
+  override toNearest(
+    step?: NativeBigNumber | string | number | bigint | null,
+    mode?: number
+  ): NativeBigNumber {
+    const Ctor = this.constructor as typeof CompatBigNumber;
+    const unit = new Ctor(step ?? 1);
+    if (step == null) mode = undefined;
+    if (mode !== undefined) validateDecimalInteger(mode, 0, 8);
+    const result = super.toNearest(unit, mode ?? 4);
+    if (result.isZero() && this.isNegative()) return new Ctor('-0');
+    return new Ctor(negativeZeros.has(this) ? result.negate() : result);
   }
 
   static sqrt(value: DecimalTranscendentalInput): CompatBigNumber {
@@ -457,7 +476,7 @@ class CompatBigNumber extends NativeBigNumber {
       includeIntegerZeros !== 0 &&
       includeIntegerZeros !== 1
     ) {
-      throw new Error(`[DecimalError] Invalid argument: ${String(includeIntegerZeros)}`);
+      throw invalidDecimalArgument(String(includeIntegerZeros));
     }
     return this.significantDigits(Boolean(includeIntegerZeros));
   }
@@ -560,12 +579,7 @@ class CompatBigNumber extends NativeBigNumber {
     significantDigits?: number,
     roundingMode?: number
   ): string {
-    if (
-      significantDigits !== undefined &&
-      (!Number.isInteger(significantDigits) || significantDigits < 1 || significantDigits > 1e9)
-    ) {
-      throw new Error(`[DecimalError] Invalid argument: ${String(significantDigits)}`);
-    }
+    if (significantDigits !== undefined) validateDecimalInteger(significantDigits, 1, 1e9);
     const text =
       significantDigits === undefined
         ? super.toFixedRadix(
@@ -580,9 +594,7 @@ class CompatBigNumber extends NativeBigNumber {
   }
 
   static random(places = this.precision): CompatBigNumber {
-    if (!Number.isInteger(places) || places < 1 || places > 1e9) {
-      throw new Error(`[DecimalError] Invalid argument: ${String(places)}`);
-    }
+    validateDecimalInteger(places, 1, 1e9);
     return new this(NativeBigNumber.randomDecimal(places));
   }
 
