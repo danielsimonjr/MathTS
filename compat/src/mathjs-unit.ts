@@ -11,6 +11,7 @@
  * Never assign onto `factory_compatBridge.constructors.Unit`.
  */
 
+import { NEW_OPERATOR_MESSAGE } from './constructors-without-new.js';
 import { toMathjsError } from './error-mapping.js';
 import { Complex, isUnit } from '@danielsimonjr/mathts-core';
 import { bigintToNumber } from '@danielsimonjr/mathts-core/internal';
@@ -401,7 +402,8 @@ export function wrapCompatUnitConstructor<T extends CompatUnitConstructable>(Bas
   const baseIsValuelessUnit = Base.isValuelessUnit.bind(Base);
 
   function CompatUnit(this: unknown, ...args: unknown[]): unknown {
-    const newTarget = new.target ?? CompatUnit;
+    const newTarget = new.target;
+    if (!newTarget) throw new Error(NEW_OPERATOR_MESSAGE);
     const value = args[0];
     if (args.length <= 2 && typeof value === 'number' && !Number.isFinite(value)) {
       return constructNonFiniteUnit(

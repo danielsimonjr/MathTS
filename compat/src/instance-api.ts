@@ -20,7 +20,6 @@ import { isFraction as isCoreFraction } from '@danielsimonjr/mathts-core';
 
 import type { mathTyped } from '@danielsimonjr/mathts-core';
 import { deepMap, isIndex, isMatrix } from '@danielsimonjr/mathts-core/internal';
-import { newOperatorGuard } from './constructors-without-new.js';
 import {
   createInstanceEvaluator,
   factory_compatBridge,
@@ -443,10 +442,7 @@ export function wireMathjsInstanceApi(
   const UnitCtor = instance.Unit as Parameters<typeof wrapCompatUnitConstructor>[0] | undefined;
   let wrappedUnit: unknown;
   if (typeof UnitCtor === 'function' && typeof UnitCtor.isValuelessUnit === 'function') {
-    // mathjs 15.3.0: `Unit(2, 'inch')` without `new` throws a SyntaxError (#1784).
-    const mathjsUnit = newOperatorGuard(
-      wrapCompatUnitConstructor(UnitCtor) as unknown as abstract new (...args: never[]) => object
-    ) as unknown as typeof UnitCtor;
+    const mathjsUnit = wrapCompatUnitConstructor(UnitCtor);
     mathNs.Unit = mathjsUnit;
     wrappedUnit = mathjsUnit;
   }
