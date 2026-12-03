@@ -913,35 +913,20 @@ export class BigNumber implements MathTSValue {
     const sign = this._sign === -1 ? '-' : '';
     const digits = this._coefficient.toString();
 
-    if (this._exponent >= 0) {
-      // Integer or large number — no fractional part in the internal rep
-      const intPart = digits + '0'.repeat(this._exponent);
-      if (allDigits) return sign + intPart;
-      return sign + intPart + (dp > 0 ? '.' + '0'.repeat(dp) : '');
-    } else if (-this._exponent <= digits.length) {
-      const insertPos = digits.length + this._exponent;
-      const intPart = digits.slice(0, insertPos) || '0';
-      const decPart = digits.slice(insertPos);
-      if (allDigits) {
-        return sign + intPart + (decPart.length > 0 ? '.' + decPart : '');
-      }
-      let paddedDec = decPart;
-      if (paddedDec.length < dp) {
-        paddedDec += '0'.repeat(dp - paddedDec.length);
-      }
-      return sign + intPart + (dp > 0 ? '.' + paddedDec.slice(0, dp) : '');
+    const point = digits.length + this._exponent;
+    let integer: string;
+    let fraction = '';
+    if (point <= 0) {
+      integer = '0';
+      fraction = '0'.repeat(-point) + digits;
+    } else if (point >= digits.length) {
+      integer = digits + '0'.repeat(this._exponent);
     } else {
-      const leadingZeros = -this._exponent - digits.length;
-      const decPart = '0'.repeat(leadingZeros) + digits;
-      if (allDigits) {
-        return sign + '0.' + decPart;
-      }
-      let paddedDec = decPart;
-      if (paddedDec.length < dp) {
-        paddedDec += '0'.repeat(dp - paddedDec.length);
-      }
-      return sign + '0' + (dp > 0 ? '.' + paddedDec.slice(0, dp) : '');
+      integer = digits.slice(0, point);
+      fraction = digits.slice(point);
     }
+    if (!allDigits) fraction = dp > 0 ? fraction.padEnd(dp, '0').slice(0, dp) : '';
+    return sign + integer + (fraction ? '.' + fraction : '');
   }
 
   /**
