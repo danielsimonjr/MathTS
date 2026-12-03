@@ -228,6 +228,11 @@ export * from './named-physical-constants.generated.js';
 // Mathematical functions shared with the functions package: one name per line, in
 // sorted order, in function-reexports.ts so parallel additions don't conflict.
 export { compatFlatten as flatten } from './compat-flatten.js';
+export {
+  namedBellNumbers as bellNumbers,
+  namedCatalan as catalan,
+  namedStirlingS2 as stirlingS2,
+} from './named-dispatch-exports.js';
 export * from './function-reexports.js';
 export {
   namedPolynomialRoot as polynomialRoot,
