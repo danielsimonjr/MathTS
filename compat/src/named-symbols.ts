@@ -41,7 +41,6 @@ const compatResultSet: (typeof instanceSymbols)['ResultSet'] = instanceSymbols.R
 const compatSpa: (typeof instanceSymbols)['Spa'] = instanceSymbols.Spa;
 const compatSymbolNode: (typeof instanceSymbols)['SymbolNode'] = instanceSymbols.SymbolNode;
 const compatUnit: (typeof instanceSymbols)['Unit'] = /* #__PURE__ */ defaultInstanceClass('Unit');
-const compatDen: (typeof instanceSymbols)['den'] = instanceSymbols.den;
 const compatFactory: (typeof instanceSymbols)['factory'] = instanceSymbols.factory;
 const compatIsAccessorNode: (typeof instanceSymbols)['isAccessorNode'] =
   instanceSymbols.isAccessorNode;
@@ -94,7 +93,6 @@ const compatIsString: (typeof instanceSymbols)['isString'] = instanceSymbols.isS
 const compatIsSymbolNode: (typeof instanceSymbols)['isSymbolNode'] = instanceSymbols.isSymbolNode;
 const compatIsUndefined: (typeof instanceSymbols)['isUndefined'] = instanceSymbols.isUndefined;
 const compatIsUnit: (typeof instanceSymbols)['isUnit'] = instanceSymbols.isUnit;
-const compatNum: (typeof instanceSymbols)['num'] = instanceSymbols.num;
 const mathjsVersionExport: (typeof instanceSymbols)['version'] = instanceSymbols.version;
 
 export {
@@ -126,7 +124,6 @@ export {
   compatSpa as Spa,
   compatSymbolNode as SymbolNode,
   compatUnit as Unit,
-  compatDen as den,
   compatFactory as factory,
   compatIsAccessorNode as isAccessorNode,
   compatIsArray as isArray,
@@ -166,7 +163,6 @@ export {
   compatIsSymbolNode as isSymbolNode,
   compatIsUndefined as isUndefined,
   compatIsUnit as isUnit,
-  compatNum as num,
   mathjsVersionExport as version,
   compatVersion,
 };

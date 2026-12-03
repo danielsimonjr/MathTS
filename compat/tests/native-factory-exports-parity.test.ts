@@ -526,6 +526,25 @@ describe('native compatibility dependency bundles', () => {
     const run = (instance: object, name: 'num' | 'den', value: unknown) =>
       Reflect.apply(Reflect.get(instance, name), instance, [value]);
     for (const name of ['num', 'den'] as const) {
+      const actualFn = Reflect.get(actual, name);
+      const expectedFn = Reflect.get(expected, name);
+      expect(Object.keys(Reflect.get(actualFn, 'signatures'))).toEqual(
+        Object.keys(Reflect.get(expectedFn, 'signatures'))
+      );
+      expect(run(actual, name, true)).toBe(run(expected, name, true));
+      const reject = (fn: (...args: never[]) => unknown, args: unknown[]) => {
+        try {
+          Reflect.apply(fn, undefined, args);
+        } catch (error) {
+          if (!(error instanceof Error)) throw error;
+          return [error.name, error.message, Reflect.get(error, 'data')];
+        }
+        throw new Error('Expected an invalid fraction-part argument');
+      };
+      for (const args of [[], [null], [undefined], ['1/3']]) {
+        expect(reject(actualFn, args)).toEqual(reject(expectedFn, args));
+      }
+
       expect(run(actual, name, [[compat.fraction('-8/6'), compat.bignumber('0.125')]])).toEqual(
         run(expected, name, [[oracle.fraction('-8/6'), oracle.bignumber('0.125')]])
       );

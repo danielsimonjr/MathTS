@@ -1,3 +1,4 @@
+import { toMathjsTypedError } from './mathjs-typed-errors.js';
 import { CompatComplexBase } from './mathjs-complex-prototype.js';
 import type { Complex } from '@danielsimonjr/mathts-core';
 import { compatTrigSignatures } from './complex-trig-signatures.js';
@@ -2969,18 +2970,33 @@ type FractionPartFactoryDependencies = {
   fraction: NonNullable<Parameters<typeof fractionPart>[3]>;
 };
 
+function compatFractionPart(
+  name: Parameters<typeof fractionPart>[0],
+  key: Parameters<typeof fractionPart>[1],
+  { typed, fraction }: FractionPartFactoryDependencies
+): ReturnType<typeof fractionPart> {
+  const part = fractionPart(name, key, typed, fraction, false);
+  return new Proxy(part, {
+    apply(target, receiver, args) {
+      try {
+        return Reflect.apply(target, receiver, args);
+      } catch (error) {
+        throw toMathjsTypedError(error, target, args, () => undefined);
+      }
+    },
+  });
+}
+
 const createNum: ConstructorFactory<ReturnType<typeof fractionPart>> = /* #__PURE__ */ factory(
   'num',
   ['typed', 'fraction'],
-  ({ typed, fraction }: FractionPartFactoryDependencies) =>
-    fractionPart('num', 'numerator', typed, fraction)
+  (deps: FractionPartFactoryDependencies) => compatFractionPart('num', 'numerator', deps)
 );
 
 const createDen: ConstructorFactory<ReturnType<typeof fractionPart>> = /* #__PURE__ */ factory(
   'den',
   ['typed', 'fraction'],
-  ({ typed, fraction }: FractionPartFactoryDependencies) =>
-    fractionPart('den', 'denominator', typed, fraction)
+  (deps: FractionPartFactoryDependencies) => compatFractionPart('den', 'denominator', deps)
 );
 
 type FractionPartBundle = {

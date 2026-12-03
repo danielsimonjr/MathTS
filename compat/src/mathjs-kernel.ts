@@ -199,7 +199,7 @@ export function bindKernelFunction(
     return typeof value === 'object' && value !== null ? binding.result(value) : value;
   };
   Object.defineProperty(call, 'name', { value: name, configurable: true });
-  if (name === 'fft' || name === 'ifft') {
+  if (name === 'fft' || name === 'ifft' || name === 'num' || name === 'den') {
     for (const key of ['signatures', '_typedFunctionData']) {
       Object.defineProperty(call, key, {
         configurable: true,
@@ -298,4 +298,6 @@ export const MATHJS_KERNEL_FUNCTION_NAMES = [
   'corr',
   'fft',
   'ifft',
+  'num',
+  'den',
 ] as const;
