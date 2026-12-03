@@ -567,6 +567,21 @@ const FIRST_PARAMETER_ORDERS: ReadonlyMap<string, string[]> = new Map([
     'isPrime',
     ['number', 'BigNumber', 'bigint', 'Array', 'Matrix', 'Fraction', 'string', 'boolean'],
   ],
+  [
+    'bignumber',
+    [
+      'number',
+      'BigNumber',
+      'bigint',
+      'Fraction',
+      'Unit',
+      'string',
+      'Array',
+      'Matrix',
+      'null',
+      'boolean',
+    ],
+  ],
 ]);
 
 function sameMembers(a: readonly string[], b: readonly string[]): boolean {

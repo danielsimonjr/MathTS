@@ -2,6 +2,7 @@ import { factory_compatBridge, runWithConfig } from '@danielsimonjr/mathts-funct
 import { compatDecimalResult, createCompatBignumberShim } from './bignumber.js';
 import { createInstanceBigNumberClass } from './compat-bignumber-instance.js';
 import { readCompatibilityDefaults } from './compat-default-config.js';
+import { withNamedTypedErrors } from './error-mapping.js';
 import type { MathJSConfig } from './config-types.js';
 
 /** Build a constructor and converter that share the same BigNumber configuration. */
@@ -15,10 +16,12 @@ export function createInstanceBigNumberSource(
   });
   const bignumber = createCompatBignumberShim(BigNumber, (...args) => {
     const run = () => {
-      const convert = factory_compatBridge.compatFactoryExports().createBignumber({
-        typed: factory_compatBridge.createCompatTyped(),
-        BigNumber,
-      }) as (...values: unknown[]) => unknown;
+      const convert = withNamedTypedErrors(
+        factory_compatBridge.compatFactoryExports().createBignumber({
+          typed: factory_compatBridge.createCompatTyped(),
+          BigNumber,
+        })
+      ) as (...values: unknown[]) => unknown;
       return compatDecimalResult(convert(...args), BigNumber);
     };
     return usesOverlay() ? runWithConfig(readConfig(), run) : run();

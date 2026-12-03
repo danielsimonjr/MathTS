@@ -181,10 +181,12 @@ type CompatFraction = CompatFractionFn;
  */
 export const fraction = compatFractionFnExport as CompatFraction;
 
-const compatBignumber = factory_compatBridge.compatFactoryExports().createBignumber({
-  typed: factory_compatBridge.createCompatTyped(),
-  BigNumber: CompatBigNumber,
-});
+const compatBignumber = /* #__PURE__ */ withNamedTypedErrors(
+  /* #__PURE__ */ factory_compatBridge.compatFactoryExports().createBignumber({
+    typed: /* #__PURE__ */ factory_compatBridge.createCompatTyped(),
+    BigNumber: CompatBigNumber,
+  })
+);
 
 /**
  * Create a BigNumber (mathjs-compatible). An Array or a Matrix converts element by element,

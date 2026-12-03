@@ -10,10 +10,12 @@ it('validates bignumber argument count before converting an accepted input', () 
     try {
       run();
     } catch (error) {
-      if (error instanceof Error) return [error.name, error.message];
+      if (error instanceof Error) {
+        return { name: error.name, message: error.message, data: Reflect.get(error, 'data') };
+      }
       throw error;
     }
-    throw new Error('Expected bignumber to reject the extra argument');
+    throw new Error('Expected bignumber to reject the arguments');
   }
 
   for (const input of ['bad decimal', '5 cm', [{}], 1, true]) {
@@ -22,6 +24,8 @@ it('validates bignumber argument count before converting an accepted input', () 
   }
   for (const call of calls) {
     expect(String(call())).toBe(String(oracle()));
-    expect(rejection(() => call(undefined))[0]).toBe(rejection(() => oracle(undefined))[0]);
+    for (const args of [[undefined], [{}], [Symbol('x')], [{}, {}]]) {
+      expect(rejection(() => call(...args))).toEqual(rejection(() => oracle(...args)));
+    }
   }
 });
