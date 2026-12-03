@@ -1404,6 +1404,17 @@ export class BigNumber implements MathTSValue {
     if (this._sign === 0) {
       return y._sign === -1 ? BigNumber.#allocate(1, 0n, 0, false, true) : this;
     }
+    // An exact square root lets a half-integer power round without a logarithm approximation.
+    if (!this._isInfinite && y._exponent === -1 && y._coefficient % 5n === 0n) {
+      const twice = Number(y._coefficient / 5n) * y._sign;
+      if (Number.isSafeInteger(twice)) {
+        const exponent = Math.floor(this._exponent / 2);
+        const squared =
+          this._exponent === 2 * exponent ? this._coefficient : this._coefficient * 10n;
+        const root = integerRoot(squared, 2);
+        if (root * root === squared) return BigNumber.#allocate(1, root, exponent).pow(twice);
+      }
+    }
     return this.#guarded(() => {
       // exp turns the absolute error of its argument into the relative error of its result. The
       // guard digits cover an argument below 1 only, so the argument gets one more digit for each
