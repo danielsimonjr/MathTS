@@ -16,7 +16,7 @@ import * as mathFunctions from '@danielsimonjr/mathts-functions';
 import { deepMap } from '@danielsimonjr/mathts-core/internal';
 import { withCompatComplexResults } from './complex-results.js';
 import { setFunctionMetadata } from './function-metadata.js';
-import { withMathjsErrors } from './error-mapping.js';
+import { withMathjsErrors, withNamedTypedErrors } from './error-mapping.js';
 import { toMathjsTypedError } from './mathjs-typed-errors.js';
 import { isMatrixLikeValue, keepSurface, withFractionRejection } from './mathjs-parity-g02.js';
 
@@ -25,7 +25,7 @@ function typedBoundary<F extends (...args: never[]) => unknown>(fn: F): F {
 }
 
 const columnBoundary: typeof mathFunctions.column = /* #__PURE__ */ typedBoundary(
-  mathFunctions.column
+  /* #__PURE__ */ withNamedTypedErrors(mathFunctions.column)
 );
 const factorialBoundary: typeof mathFunctions.factorial = /* #__PURE__ */ (() => {
   const scalar = withFractionRejection(mathFunctions.factorial, 1);
@@ -62,7 +62,9 @@ const multinomialBoundary: typeof mathFunctions.multinomial = /* #__PURE__ */ ty
   mathFunctions.multinomial
 );
 const pinvBoundary: typeof mathFunctions.pinv = /* #__PURE__ */ typedBoundary(mathFunctions.pinv);
-const rowBoundary: typeof mathFunctions.row = /* #__PURE__ */ typedBoundary(mathFunctions.row);
+const rowBoundary: typeof mathFunctions.row = /* #__PURE__ */ typedBoundary(
+  /* #__PURE__ */ withNamedTypedErrors(mathFunctions.row)
+);
 const sluBoundary: typeof mathFunctions.slu = /* #__PURE__ */ typedBoundary(mathFunctions.slu);
 const sqrtmBoundary: typeof mathFunctions.sqrtm = /* #__PURE__ */ typedBoundary(
   mathFunctions.sqrtm

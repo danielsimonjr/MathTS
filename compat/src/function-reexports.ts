@@ -116,7 +116,9 @@ export {
 } from '@danielsimonjr/mathts-functions';
 
 /** MathJS arity over the native `apply` function. */
-const namedApply: typeof native.apply = /* #__PURE__ */ withMathjsArity(native.apply);
+const namedApply: typeof native.apply = /* #__PURE__ */ withMathjsArity(
+  /* #__PURE__ */ withNamedTypedErrors(native.apply)
+);
 
 const namedBernoulli: typeof native.bernoulli = /* #__PURE__ */ withMathjsArity(
   /* #__PURE__ */ withNamedTypedErrors(native.bernoulli)
@@ -138,7 +140,7 @@ const namedFreqz: typeof native.freqz = /* #__PURE__ */ withMathjsArity(
 
 /** MathJS arity over the native `getMatrixDataType` function. */
 const namedGetMatrixDataType: typeof native.getMatrixDataType = /* #__PURE__ */ withMathjsArity(
-  native.getMatrixDataType
+  /* #__PURE__ */ withNamedTypedErrors(native.getMatrixDataType)
 );
 
 /** MathJS arity over the native `hasNumericValue` function. */
@@ -162,7 +164,7 @@ const namedIsNumeric: typeof native.isNumeric = /* #__PURE__ */ withMathjsArity(
 
 /** MathJS arity over the native `kldivergence` function. */
 const namedKldivergence: typeof native.kldivergence = /* #__PURE__ */ withMathjsArity(
-  native.kldivergence
+  /* #__PURE__ */ withNamedTypedErrors(native.kldivergence)
 );
 
 /** MathJS arity over the native `not` function. */
@@ -177,7 +179,9 @@ const namedQuantileSeq: typeof native.quantileSeq = /* #__PURE__ */ withMathjsAr
 );
 
 /** MathJS arity over the native `splitUnit` function. */
-const namedSplitUnit: typeof native.splitUnit = /* #__PURE__ */ withMathjsArity(native.splitUnit);
+const namedSplitUnit: typeof native.splitUnit = /* #__PURE__ */ withMathjsArity(
+  /* #__PURE__ */ withNamedTypedErrors(native.splitUnit)
+);
 
 /** MathJS arity over the native `typeOf` function. */
 const namedTypeOf: typeof native.typeOf = /* #__PURE__ */ withMathjsArity(native.typeOf);

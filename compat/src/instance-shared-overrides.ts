@@ -56,11 +56,16 @@ const namedEqualText = /* #__PURE__ */ withMathjsArity(
   }
 );
 const namedCombinationsWithRep = /* #__PURE__ */ withMathjsArity(
-  mathFunctions.factory_compatBridge.combinationsWithRep as typeof mathFunctions.combinationsWithRep
+  /* #__PURE__ */ withNamedTypedErrors(
+    mathFunctions.factory_compatBridge
+      .combinationsWithRep as typeof mathFunctions.combinationsWithRep
+  )
 );
 const namedCombinations = /* #__PURE__ */ withMathjsArity(
   /* #__PURE__ */ withMathjsErrors(
-    mathFunctions.factory_compatBridge.combinations as typeof mathFunctions.combinations
+    /* #__PURE__ */ withNamedTypedErrors(
+      mathFunctions.factory_compatBridge.combinations as typeof mathFunctions.combinations
+    )
   )
 );
 /** The declared type of `xgcd`, a function of the default instance (#1787). */
