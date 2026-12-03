@@ -50,19 +50,27 @@ const usolveAllBoundary: typeof mathFunctions.usolveAll = /* #__PURE__ */ withMa
   mathFunctions.usolveAll
 );
 
+const reshapeBoundary: typeof mathFunctions.reshape = /* #__PURE__ */ withMathjsErrors(
+  mathFunctions.reshape
+);
+const subsetBoundary: typeof mathFunctions.subset = /* #__PURE__ */ withMathjsErrors(
+  mathFunctions.subset
+);
+
 export {
   factorialBoundary as factorial,
   gammaBoundary as gamma,
   invBoundary as inv,
   lsolveBoundary as lsolve,
   lsolveAllBoundary as lsolveAll,
+  lupBoundary as lup,
   lusolveBoundary as lusolve,
   multinomialBoundary as multinomial,
   pinvBoundary as pinv,
+  reshapeBoundary as reshape,
   sluBoundary as slu,
   sqrtmBoundary as sqrtm,
+  subsetBoundary as subset,
   usolveBoundary as usolve,
   usolveAllBoundary as usolveAll,
 };
-
-export { lupBoundary as lup };
