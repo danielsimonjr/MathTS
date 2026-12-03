@@ -420,8 +420,6 @@ export * from './shims.js';
 export { isComplex_ as isComplex } from './shims.js';
 export { shims } from './shims-namespace.js';
 
-export { BigNumber } from './bignumber.js';
-
 // Re-export core types
 export {
   isBigNumber,

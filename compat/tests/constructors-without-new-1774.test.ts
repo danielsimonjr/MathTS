@@ -1,3 +1,5 @@
+import * as compat from '@danielsimonjr/mathts-compat';
+import * as mathjs from 'mathjs';
 import { describe, expect, it } from 'vitest';
 import { all as referenceAll, create as createReference } from 'mathjs';
 import { all, create } from '../src/index.js';
@@ -156,5 +158,36 @@ describe('constructors without new (#1774)', () => {
       [math.bignumber(1)],
     ]);
     expect(math.multiply([[4]], [[0.25]])).toEqual([[1]]);
+  });
+});
+
+describe('bundled value constructors', () => {
+  const oracle = mathjs as unknown as Pick<typeof compat, 'BigNumber' | 'ResultSet'>;
+  it('supports calling and constructing the named BigNumber', () => {
+    const value = '1.234567890123456789';
+    const expected = oracle.BigNumber(value);
+
+    for (const Constructor of [compat.BigNumber, compat.default.BigNumber]) {
+      const called = Constructor(value);
+      expect(called.toString()).toBe(expected.toString());
+      expect(called).toBeInstanceOf(Constructor);
+      expect(new Constructor(value).toString()).toBe(expected.toString());
+    }
+  });
+
+  it('requires new for ResultSet and preserves serialization', () => {
+    const entries = [1, 2];
+    const callOracle = () => Reflect.apply(oracle.ResultSet, undefined, [entries]);
+
+    expect(callOracle).toThrow(SyntaxError);
+    for (const Constructor of [compat.ResultSet, compat.default.ResultSet]) {
+      const call = () => Reflect.apply(Constructor, undefined, [entries]);
+      expect(call).toThrow(SyntaxError);
+      expect(call).toThrow('Constructor must be called with the new operator');
+      const result = new Constructor(entries);
+      expect(result).toBeInstanceOf(Constructor);
+      expect(JSON.stringify(result)).toBe(JSON.stringify(new oracle.ResultSet(entries)));
+      expect(Constructor.fromJSON(result.toJSON())).toBeInstanceOf(Constructor);
+    }
   });
 });

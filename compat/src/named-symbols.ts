@@ -1,4 +1,5 @@
 import { defaultInstanceObject } from './named-instance-exports.js';
+import type { BigNumber as CompatBigNumber } from './bignumber.js';
 import type { Complex as CoreComplex } from '@danielsimonjr/mathts-core';
 import { compatVersion, instanceSymbols } from './instance-symbols.js';
 import { defaultInstanceClass } from './default-instance-class.js';
@@ -10,6 +11,8 @@ const compatArgumentsError: (typeof instanceSymbols)['ArgumentsError'] =
 const compatArrayNode: (typeof instanceSymbols)['ArrayNode'] = instanceSymbols.ArrayNode;
 const compatAssignmentNode: (typeof instanceSymbols)['AssignmentNode'] =
   instanceSymbols.AssignmentNode;
+const compatBigNumber = instanceSymbols.BigNumber;
+type compatBigNumber = CompatBigNumber;
 const compatBlockNode: (typeof instanceSymbols)['BlockNode'] = instanceSymbols.BlockNode;
 const compatComplex: (typeof instanceSymbols)['Complex'] = instanceSymbols.Complex;
 type compatComplex = CoreComplex;
@@ -106,6 +109,7 @@ export {
   compatArgumentsError as ArgumentsError,
   compatArrayNode as ArrayNode,
   compatAssignmentNode as AssignmentNode,
+  compatBigNumber as BigNumber,
   compatBlockNode as BlockNode,
   compatComplex as Complex,
   compatConditionalNode as ConditionalNode,
