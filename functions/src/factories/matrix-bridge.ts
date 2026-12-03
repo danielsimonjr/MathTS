@@ -1528,10 +1528,16 @@ export class BridgeSparseMatrix {
    */
   map(
     callback: (value: unknown, index: number[], matrix: BridgeSparseMatrix) => unknown,
-    skipZeros = false
+    skipZeros = false,
+    _isUnary?: boolean,
+    valueAdapter?: { zero: unknown; convert: (value: unknown) => unknown }
   ): BridgeSparseMatrix {
     const [rows, cols] = this._size;
-    const cb = _adaptCallbackArity(callback as (...args: unknown[]) => unknown);
+    const adapted = _adaptCallbackArity(callback as (...args: unknown[]) => unknown);
+    const cb = valueAdapter
+      ? (value: unknown, index: number[], matrix: BridgeSparseMatrix) =>
+          valueAdapter.convert(adapted(value, index, matrix))
+      : adapted;
     const newValues: unknown[] = [];
     const newIndex: number[] = [];
     const newPtr: number[] = [0];
@@ -1555,7 +1561,8 @@ export class BridgeSparseMatrix {
           stored.set(this._index[k], this._values ? this._values[k] : 1);
         }
         for (let i = 0; i < rows; i++) {
-          store(cb(stored.has(i) ? stored.get(i) : this.#implicitZero, [i, j], this), i);
+          const value = stored.has(i) ? stored.get(i) : (valueAdapter?.zero ?? this.#implicitZero);
+          store(cb(value, [i, j], this), i);
         }
       }
       newPtr.push(newValues.length);
