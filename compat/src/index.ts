@@ -457,7 +457,7 @@ const CompatSparseMatrix: NamedSparseMatrix =
 export { CompatSparseMatrix as SparseMatrix };
 const namedSparse = /* #__PURE__ */ withSparseFactoryTolerance(baseSparse, namedSparseTolerance);
 const namedMatrix = /* #__PURE__ */ withSparseFactoryTolerance(
-  baseMatrix,
+  /* #__PURE__ */ withNamedTypedErrors(baseMatrix),
   namedSparseTolerance,
   true
 );
