@@ -13,6 +13,7 @@ export type { WasmMemoryHandle, CompiledWasmModule, AbortSignalLike } from './pl
 export * from './is.js';
 export * from './number.js';
 export * from './radix-literal.js';
+export { decimalRoundingFromCode } from './types/bignumber.js';
 export * from './object.js';
 export { hasOwnProperty, endsWith, warnOnce, memoize } from './shared.js';
 export type { MemoizedFunction } from './shared.js';

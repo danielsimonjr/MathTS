@@ -106,7 +106,8 @@ const DECIMAL_JS_ROUNDING: readonly RoundingMode[] = [
   'halfFloor',
 ];
 
-function decimalRoundingFromCode(code: number | undefined): RoundingMode {
+/** Resolve a numeric Decimal rounding code to its native rounding mode. */
+export function decimalRoundingFromCode(code: number | undefined): RoundingMode {
   if (code === undefined) return globalConfig.rounding;
   const rounding = DECIMAL_JS_ROUNDING[code];
   if (!Number.isInteger(code) || !rounding) {
@@ -2103,8 +2104,7 @@ export class BigNumber implements MathTSValue {
   }
 
   /** Return a decimal remainder after rounding the quotient to an integer in the given mode. */
-  remainderWithQuotientRounding(other: BigNumber, mode: RoundingMode | number): BigNumber {
-    if (typeof mode === 'number') mode = decimalRoundingFromCode(mode);
+  remainderWithQuotientRounding(other: BigNumber, mode: RoundingMode): BigNumber {
     const remainder = this.#mod(other);
     if (remainder._sign === 0 || !other.isFinite() || mode === 'down') {
       return remainder.roundToPrecision(globalConfig.precision);

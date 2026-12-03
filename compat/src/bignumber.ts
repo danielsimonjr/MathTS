@@ -7,7 +7,7 @@ import {
   isUnit,
 } from '@danielsimonjr/mathts-core';
 import { bignumber as nativeBignumber, runWithConfig } from '@danielsimonjr/mathts-functions';
-import { readRadixLiteral } from '@danielsimonjr/mathts-core/internal';
+import { decimalRoundingFromCode, readRadixLiteral } from '@danielsimonjr/mathts-core/internal';
 import { toCompatComplex } from './mathjs-complex-prototype.js';
 import { isMathjsFraction, mathjsFractionClass } from './mathjs-fraction-class.js';
 import { isBigNumberLike } from './foreign-decimal.js';
@@ -103,7 +103,6 @@ const decimalMethodAliases = {
   absoluteValue: 'abs',
   comparedTo: 'cmp',
   dp: 'decimalPlaces',
-  modulo: 'mod',
   greaterThanOrEqualTo: 'gte',
   lessThanOrEqualTo: 'lte',
   negated: 'neg',
@@ -122,6 +121,7 @@ const decimalMethodAliases = {
   inverseSine: 'asin',
   inverseTangent: 'atan',
   logarithm: 'log',
+  modulo: 'mod',
   naturalExponential: 'exp',
   naturalLogarithm: 'ln',
   sine: 'sin',
@@ -143,7 +143,6 @@ export function installDecimalMethodAliases(prototype: NativeBigNumber): void {
 
 /** A MathTS decimal with the default string notation used by mathjs. */
 class CompatBigNumber extends NativeBigNumber {
-  static modulo = 9;
   static toExpNeg = decimalNotationDefaults.toExpNeg;
   static toExpPos = decimalNotationDefaults.toExpPos;
 
@@ -251,6 +250,7 @@ class CompatBigNumber extends NativeBigNumber {
 
   static minE = -decimalExponentBound;
   static maxE = decimalExponentBound;
+  static modulo = 9;
 
   static clamp(
     value: ConstructorParameters<typeof NativeBigNumber>[0],
@@ -480,8 +480,8 @@ class CompatBigNumber extends NativeBigNumber {
     const remainder =
       Ctor.modulo === 9
         ? super.euclideanMod(divisor)
-        : super.remainderWithQuotientRounding(divisor, Ctor.modulo);
-    return new Ctor(this.isZero() && !remainder.isNaN() ? this : remainder);
+        : super.remainderWithQuotientRounding(divisor, decimalRoundingFromCode(Ctor.modulo));
+    return new Ctor(remainder);
   }
 
   /** Apply the shim's string syntax at the native factory's parsing boundary. */
