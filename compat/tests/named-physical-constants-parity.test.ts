@@ -4,7 +4,12 @@ import * as compat from '../src/index.js';
 import { MATHJS_UNIT_CONSTANTS } from '../src/parity-names.generated.js';
 
 describe('named physical constants', () => {
-  type PhysicalConstant = { toNumeric(unit: string): number; fixPrefix: boolean };
+  type PhysicalConstant = {
+    toNumeric(unit: string): number;
+    fixPrefix: boolean;
+    toJSON(): unknown;
+    clone(): PhysicalConstant;
+  };
   const actual = compat as unknown as Record<string, PhysicalConstant>;
   const expected = oracle as unknown as typeof actual;
 
@@ -17,6 +22,9 @@ describe('named physical constants', () => {
     expect(String(instance[name])).toBe(String(expected[name]));
     expect(actual[name].fixPrefix).toBe(expected[name].fixPrefix);
     expect(instance[name].fixPrefix).toBe(expected[name].fixPrefix);
+    expect(actual[name].toJSON()).toEqual(expected[name].toJSON());
+    expect(actual[name].clone().toJSON()).toEqual(expected[name].clone().toJSON());
+    expect(instance[name].toJSON()).toEqual(expected[name].toJSON());
   });
 
   it('exports the default scalar constants and numeric type helpers', () => {

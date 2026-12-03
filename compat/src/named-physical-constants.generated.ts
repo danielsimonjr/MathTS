@@ -2,13 +2,27 @@
 import type { UnitInstance } from '@danielsimonjr/mathts-core';
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
 import { MATHJS_UNIT_CONSTANTS } from './parity-names.generated.js';
+import { readCompatibilityDefaults } from './compat-default-config.js';
+import { ownCompatUnitJson } from './mathjs-unit.js';
+
+let constantUnit: typeof factory_compatBridge.constructors.Unit | undefined;
+
+function unitConstructor(): typeof factory_compatBridge.constructors.Unit {
+  if (constantUnit === undefined) {
+    const { Unit } = factory_compatBridge.createCompatUnitSources(readCompatibilityDefaults());
+    ownCompatUnitJson(Unit);
+    constantUnit = Unit;
+  }
+  return constantUnit;
+}
 
 function createUnitConstant([
   ,
   value,
   units,
 ]: (typeof MATHJS_UNIT_CONSTANTS)[number]): UnitInstance {
-  const unit = new factory_compatBridge.constructors.Unit(value, units);
+  const Unit = unitConstructor();
+  const unit = new Unit(value, units);
   unit.fixPrefix = true;
   return unit;
 }
