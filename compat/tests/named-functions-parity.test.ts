@@ -25,6 +25,8 @@ import {
   lgammaDependencies,
   log1p,
   log2,
+  matrixFromColumns,
+  matrixFromRows,
   median,
   multiply,
   norm,
@@ -38,6 +40,22 @@ import {
 } from '../src/index.js';
 
 describe('named compatibility function imports', () => {
+  it.each([
+    ['matrixFromRows', matrixFromRows, [[1, 2]], [[3, 4]]],
+    ['matrixFromColumns', matrixFromColumns, [[1], [2]], [[3], [4]]],
+  ] as const)('matches instance and MathJS sparse-input storage for %s', (name, named, a, b) => {
+    const math = create(all);
+    const left = a.map((row) => [...row]);
+    const right = b.map((row) => [...row]);
+    const args = [math.sparse(left), math.sparse(right)] as const;
+    const reference = oracle[name](oracle.sparse(left), oracle.sparse(right));
+
+    for (const result of [named(...args), math[name](...args)]) {
+      expect(math.typeOf(result)).toBe(oracle.typeOf(reference));
+      expect(Array.isArray(result) ? result : result.toArray()).toEqual(reference.toArray());
+    }
+  });
+
   it('reports the MathJS matrix type names across compatibility entry points', () => {
     const math = create(all);
     const selected = create({ typeOfDependencies });

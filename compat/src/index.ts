@@ -18,6 +18,10 @@
  */
 
 import { compatTo } from './compat-unit-conversion.js';
+import {
+  namedCompatMatrixFromColumns,
+  namedCompatMatrixFromRows,
+} from './named-matrix-builders.js';
 import { compatMatrixConstructors, instanceSymbols } from './instance-symbols.js';
 import { compatPartitionSelect } from './compat-partition-select.js';
 import { compatFlatten } from './compat-flatten.js';
@@ -46,7 +50,6 @@ import {
 import {
   createCompatMap,
   createCompatMatrixFromFunction,
-  createCompatMatrixFromRows,
   createCompatConcat,
   createCompatRangeDispatch,
   createCompatReshape,
@@ -1331,16 +1334,8 @@ export function create(
       }
     },
     map: createCompatMap(mathFunctions.map as (...args: unknown[]) => unknown),
-    matrixFromRows: createCompatMatrixFromRows(
-      mathFunctions.matrixFromRows as (...args: unknown[]) => unknown,
-      shims.matrix as (...args: unknown[]) => unknown,
-      compatMatrixConstructors
-    ),
-    matrixFromColumns: createCompatMatrixFromRows(
-      mathFunctions.matrixFromColumns as (...args: unknown[]) => unknown,
-      shims.matrix as (...args: unknown[]) => unknown,
-      compatMatrixConstructors
-    ),
+    matrixFromRows: namedCompatMatrixFromRows,
+    matrixFromColumns: namedCompatMatrixFromColumns,
     matrixFromFunction: createCompatMatrixFromFunction(
       mathFunctions.matrixFromFunction as (...args: unknown[]) => unknown,
       compatMatrixConstructors
@@ -1915,6 +1910,10 @@ export * from './named-physical-constants.generated.js';
 // sorted order, in function-reexports.ts so parallel additions don't conflict.
 export { compatFlatten as flatten } from './compat-flatten.js';
 export * from './function-reexports.js';
+export {
+  namedCompatMatrixFromColumns as matrixFromColumns,
+  namedCompatMatrixFromRows as matrixFromRows,
+};
 
 // #1799: the named functions that can reach a native ParseError, NumericError
 // or DomainError, wrapped so that they throw the mathjs error.

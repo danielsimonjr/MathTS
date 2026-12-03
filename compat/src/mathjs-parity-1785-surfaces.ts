@@ -57,7 +57,7 @@ export function createCompatMap(
 
 function densifyMatrixFromResult(
   result: unknown,
-  matrixFn: (...args: unknown[]) => unknown,
+  matrixFn: (data: unknown, storage: 'dense') => unknown,
   ctors: CompatMatrixCtors
 ): unknown {
   if (!isMatrixValue(result)) return result;
@@ -71,7 +71,7 @@ function densifyMatrixFromResult(
 /** Sparse row/column builders return dense matrices in mathjs 15.3.0 (#1785). */
 export function createCompatMatrixFromRows(
   native: (...args: unknown[]) => unknown,
-  matrixFn: (...args: unknown[]) => unknown,
+  matrixFn: (data: unknown, storage: 'dense') => unknown,
   ctors: CompatMatrixCtors
 ): (...args: unknown[]) => unknown {
   return (...args: unknown[]): unknown => {
