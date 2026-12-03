@@ -145,6 +145,7 @@ function wrapG08InverseHyperbolic(
   const recompute = options.recompute ?? (() => true);
   const predictable = options.predictable ?? (() => false);
   const wrapped = function (this: unknown, ...args: unknown[]) {
+    if (args.length !== 1) return base.apply(this, args);
     const x = scalarArgForG08(args[0]);
     if (isComplex(x)) return compatDecimalResult(mathjs(x));
     if (isG08NumericZero(x) && !predictable()) {
