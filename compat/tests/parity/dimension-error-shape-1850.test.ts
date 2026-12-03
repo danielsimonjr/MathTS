@@ -4,6 +4,7 @@ import * as mathjs from 'mathjs';
 import { describe, expect, it } from 'vitest';
 import {
   all,
+  ArgumentsError,
   create,
   DimensionError,
   index,
@@ -91,5 +92,26 @@ describe('compat index error shape (#1850)', () => {
       expect(error).toBeInstanceOf(IndexError);
       expect(shape(error)).toEqual(shape(capture(reference)));
     }
+  });
+});
+
+describe('compat arguments error shape (#1850)', () => {
+  const oracle = createOracle(oracleAll);
+  const shim = create(all);
+
+  it('matches the named and instance error constructors', () => {
+    const OracleError = Reflect.get(mathjs, 'ArgumentsError') as typeof ArgumentsError;
+    const expected = new OracleError('import', 0, 1, 2);
+    for (const constructor of [ArgumentsError, shim.ArgumentsError]) {
+      const actual = new constructor('import', 0, 1, 2);
+      expect(actual).toBeInstanceOf(constructor);
+      expect(shape(actual)).toEqual(shape(expected));
+    }
+  });
+
+  it.each([[[]], [[{}, {}, {}]]])('reports the invalid import argument count', (args) => {
+    const actual = capture(() => Reflect.apply(shim.import, shim, args));
+    expect(actual).toBeInstanceOf(ArgumentsError);
+    expect(shape(actual)).toEqual(shape(capture(() => Reflect.apply(oracle.import, oracle, args))));
   });
 });

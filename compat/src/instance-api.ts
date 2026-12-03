@@ -1,3 +1,4 @@
+import type { CompatArgumentsError } from './compat-arguments-error.js';
 import {
   BigNumber as CompatBigNumber,
   compatDecimalResult,
@@ -1084,8 +1085,8 @@ export function wireMathjsInstanceApi(
 
   function mathImport(functions: unknown, options?: ImportOptions): void {
     if (arguments.length === 0 || arguments.length > 2) {
-      const ArgsError = instance.ArgumentsError as new (name: string) => Error;
-      throw new ArgsError('import');
+      const ArgsError = instance.ArgumentsError as typeof CompatArgumentsError;
+      throw new ArgsError('import', arguments.length, 1, 2);
     }
     if (containsInstance(functions, new Set())) {
       throw new TypeError(
