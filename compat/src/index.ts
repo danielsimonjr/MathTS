@@ -1929,10 +1929,14 @@ export {
 export {
   corr,
   namedCumsum as cumsum,
+  namedMax as max,
   namedMean as mean,
   namedMedian as median,
+  namedMin as min,
+  namedMode as mode,
   namedProd as prod,
   namedStd as std,
+  namedSum as sum,
   namedVariance as variance,
 } from './named-dispatch-exports.js';
 
