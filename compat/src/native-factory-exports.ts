@@ -732,7 +732,8 @@ const mathjsCreateDeepEqual: CompatFactoryExports['createDeepEqual'] = factories
 const deepEqualDependencies: UnaryBundle<'createDeepEqual'> & {
   equalDependencies: typeof equalDependencies;
 } = { equalDependencies, typedDependencies, createDeepEqual: mathjsCreateDeepEqual };
-const mathjsCreateDot: CompatFactoryExports['createDot'] = factories.createDot;
+const mathjsCreateDot: CompatFactoryExports['createDot'] =
+  /* #__PURE__ */ withSelectedSignatureEdits(factories.createDot);
 const dotDependencies: UnaryBundle<'createDot'> & {
   addScalarDependencies: typeof addScalarDependencies;
   conjDependencies: typeof conjDependencies;
@@ -4278,7 +4279,7 @@ const stdDependencies: UnaryBundle<'createStd'> & {
 };
 
 const mathjsCreateQuantileSeq: CompatFactoryExports['createQuantileSeq'] =
-  factories.createQuantileSeq;
+  /* #__PURE__ */ withSelectedSignatureEdits(factories.createQuantileSeq);
 const quantileSeqDependencies: UnaryBundle<'createQuantileSeq'> & {
   bignumberDependencies: typeof bignumberDependencies;
   addDependencies: typeof addDependencies;
