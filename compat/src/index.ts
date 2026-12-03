@@ -74,7 +74,11 @@ import {
   defaultInstanceMember,
 } from './named-instance-exports.js';
 import { namedRange } from './named-dispatch-exports.js';
-import { withSparseFactoryTolerance } from './compat-sparse-construction.js';
+import {
+  createNamedSparseMatrix,
+  withSparseFactoryTolerance,
+  type NamedSparseMatrix,
+} from './compat-sparse-construction.js';
 import {
   compatArgDefault,
   createDefaultCompatInstance,
@@ -423,9 +427,13 @@ export function isFraction(value: unknown): value is MathjsFraction {
   return isMathjsFraction(value) || isCoreFraction(value);
 }
 
-export { DenseMatrix, SparseMatrix } from '@danielsimonjr/mathts-matrix';
+export { DenseMatrix } from '@danielsimonjr/mathts-matrix';
+type CompatSparseMatrix = import('@danielsimonjr/mathts-matrix').SparseMatrix;
 
 const namedSparseTolerance = () => moduleDefaults;
+const CompatSparseMatrix: NamedSparseMatrix =
+  /* #__PURE__ */ createNamedSparseMatrix(namedSparseTolerance);
+export { CompatSparseMatrix as SparseMatrix };
 const namedSparse = /* #__PURE__ */ withSparseFactoryTolerance(baseSparse, namedSparseTolerance);
 const namedMatrix = /* #__PURE__ */ withSparseFactoryTolerance(
   baseMatrix,

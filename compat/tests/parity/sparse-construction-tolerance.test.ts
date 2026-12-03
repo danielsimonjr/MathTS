@@ -10,11 +10,10 @@ type SparseApi = {
   matrix(data: number[][], format: string, datatype?: string): Matrix;
 };
 
-function sparseSnapshots(api: SparseApi, data: number[][], includeConstructor = true) {
+function sparseSnapshots(api: SparseApi, data: number[][]) {
   return [
-    ...(includeConstructor
-      ? [new api.SparseMatrix(data), new api.SparseMatrix(data, 'number')]
-      : []),
+    new api.SparseMatrix(data),
+    new api.SparseMatrix(data, 'number'),
     api.sparse(data),
     api.sparse(data, 'number'),
     api.matrix(data, 'sparse'),
@@ -28,8 +27,8 @@ it('uses the MathJS instance tolerance only for explicit sparse construction', (
   const loose = { absTol: 0.1 };
   const shim = compat.create(compat.all, loose);
   const oracle = mathjs.create(mathjs.all, loose);
-  expect(sparseSnapshots(compat as unknown as SparseApi, data, false)).toEqual(
-    sparseSnapshots(mathjs as unknown as SparseApi, data, false)
+  expect(sparseSnapshots(compat as unknown as SparseApi, data)).toEqual(
+    sparseSnapshots(mathjs as unknown as SparseApi, data)
   );
   expect(sparseSnapshots(shim as unknown as SparseApi, data)).toEqual(
     sparseSnapshots(oracle as unknown as SparseApi, data)
@@ -41,4 +40,15 @@ it('uses the MathJS instance tolerance only for explicit sparse construction', (
   );
   expect(shim.matrix(data, 'dense').toArray()).toEqual(data);
   expect(nativeSparse(data).toArray()).toEqual(data);
+});
+
+it('retains native CSR construction and static factories on the named export', () => {
+  const native = new compat.SparseMatrix(1, 2, [4], [1], [0, 1]);
+  const factory = compat.SparseMatrix.zeros(2, 1);
+  const bridge = new compat.SparseMatrix([[0, 4]]);
+  expect(native.toArray()).toEqual([[0, 4]]);
+  expect(factory.toArray()).toEqual([[0], [0]]);
+  expect(bridge.toArray()).toEqual([[0, 4]]);
+  for (const matrix of [native, factory, bridge])
+    expect(matrix).toBeInstanceOf(compat.SparseMatrix);
 });
