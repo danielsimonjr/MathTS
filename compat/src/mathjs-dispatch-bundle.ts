@@ -172,8 +172,8 @@ export interface InstanceAdoption {
 
 /**
  * The functions that pass a decimal of the decimal.js package on as it is: their
- * scalar signature calls its `plus` or `minus` method, as mathjs does, and the result
- * is a decimal of that package. Every other function converts such an operand to a
+ * scalar signature calls its own arithmetic method, preserving constructor precision and
+ * result ownership. Every other function converts such an operand to a
  * BigNumber of the instance first.
  */
 const DECIMAL_JS_OPERAND_NAMES: ReadonlySet<string> = new Set([
@@ -181,6 +181,8 @@ const DECIMAL_JS_OPERAND_NAMES: ReadonlySet<string> = new Set([
   'subtract',
   'addScalar',
   'subtractScalar',
+  'multiplyScalar',
+  'divideScalar',
 ]);
 
 /**
@@ -218,13 +220,14 @@ export function createMathjsDispatchFunction(
   name: string,
   resolveTyped: () => unknown,
   adopt: InstanceAdoption,
-  scope: InstanceConfigScope
+  scope?: InstanceConfigScope
 ): unknown {
   const isSubtract = name === 'subtract';
   const unary: UnaryNumberFastPath | undefined = Object.hasOwn(UNARY_NUMBER_FAST_PATH, name)
     ? UNARY_NUMBER_FAST_PATH[name as keyof typeof UNARY_NUMBER_FAST_PATH]
     : undefined;
   const adoptDecimals = !DECIMAL_JS_OPERAND_NAMES.has(name);
+  if (!adoptDecimals) scope = undefined;
   let typed: AnyFunction | undefined;
   const { front, add } = {
     front(this: unknown, a: unknown, b: unknown): unknown {
@@ -259,13 +262,13 @@ export function createMathjsDispatchFunction(
     }
     const target = typed ?? materialize();
     let result: unknown;
-    scope.enter();
+    scope?.enter();
     try {
       result = target.apply(receiver, args);
     } catch (error) {
       throw isSubtract ? toMathjsError(error) : error;
     } finally {
-      scope.exit();
+      scope?.exit();
     }
     return typeof result === 'object' && result !== null ? adopt.result(result) : result;
   }
