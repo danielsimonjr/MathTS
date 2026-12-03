@@ -194,6 +194,7 @@ const FACTORY_TYPED_POOL_OPS = new Set([
   'nthRoots',
   'atan2',
   'index',
+  'polynomialRoot',
   'bigint',
   'bin',
   'hex',

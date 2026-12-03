@@ -1,3 +1,7 @@
+import { DenseMatrix } from '@danielsimonjr/mathts-matrix';
+import { BigNumber } from './bignumber.js';
+import { mathjsFractionClass } from './mathjs-fraction-class.js';
+import { createTyped as createMathjsRegistry } from './mathjs-linalg/typed.js';
 import { toMathjsTypedError } from './mathjs-typed-errors.js';
 import { CompatComplexBase } from './mathjs-complex-prototype.js';
 import type { Complex } from '@danielsimonjr/mathts-core';
@@ -2919,8 +2923,24 @@ const meanDependencies: UnaryBundle<'createMean'> & {
   createMean: mathjsCreateMean,
 };
 
+const nativePolynomialRootFactory = factories.createPolynomialRoot;
 const mathjsCreatePolynomialRoot: CompatFactoryExports['createPolynomialRoot'] =
-  factories.createPolynomialRoot;
+  /* #__PURE__ */ factory(
+    nativePolynomialRootFactory.fn,
+    nativePolynomialRootFactory.dependencies,
+    (scope: Record<string, unknown>) => {
+      function Complex(re: number | string, im?: number): CompatComplexBase {
+        return typeof re === 'string' ? CompatComplexBase.parse(re) : new CompatComplexBase(re, im);
+      }
+      const typed = createMathjsRegistry({
+        BigNumber,
+        Complex,
+        DenseMatrix,
+        Fraction: mathjsFractionClass,
+      });
+      return nativePolynomialRootFactory({ ...scope, typed });
+    }
+  );
 const polynomialRootDependencies: UnaryBundle<'createPolynomialRoot'> & {
   addDependencies: typeof addDependencies;
   cbrtDependencies: typeof cbrtDependencies;
