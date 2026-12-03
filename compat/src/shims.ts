@@ -170,11 +170,9 @@ type CompatFraction = CompatFractionFn;
  * fraction(1, 2)   // Fraction(1, 2)
  * fraction('1/2')  // Fraction(1, 2)
  * fraction(0.5)    // Fraction(1, 2)
- * fraction()       // Fraction(0, 1)
+ * fraction(null) // Fraction(0, 1)
  *
- * The function is the compatibility fraction factory with two more signatures: no argument and
- * `undefined` give 0, as the compat `fraction` always did. The functions `fraction` is a
- * typed-function, so `map(x, fraction)`, `matrix.map(fraction)` and `evaluate` pass the value
+ * The compatibility fraction factory uses typed dispatch, so `map(x, fraction)`, `matrix.map(fraction)` and `evaluate` pass the value
  * alone and not the index as the denominator (#1160). A Fraction of a second copy of core is
  * returned unchanged (#1033), and a BigNumber, a bigint, null, an object `{ n, d }`, a Unit, an
  * Array and a Matrix convert, as in mathjs.

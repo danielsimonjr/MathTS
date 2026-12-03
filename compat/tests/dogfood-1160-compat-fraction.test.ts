@@ -3,11 +3,10 @@
  *
  * The compat shim `fraction` was a second implementation of the functions `fraction`: a plain
  * function with an optional second parameter, so `map([1, 4], fraction)` read the index as the
- * denominator. The shim is now the functions `fraction` (a typed-function) plus the no-argument
- * and `undefined` signatures that compat always had (`fraction()` and `fraction(undefined)` are 0).
+ * denominator. The shim uses a typed function so callbacks receive the expected arguments.
  * `number` has no shim: `create()` wraps the functions export and keeps its typed data.
  *
- * Values of another library come from the mathjs devDependency of this package (15.2.0).
+ * Values of another library come from the mathjs devDependency of this package (15.3.0).
  */
 
 import { describe, it, expect } from 'vitest';
@@ -75,10 +74,22 @@ describe('#1160 compat number as a callback', () => {
 });
 
 describe('#1160 compat fraction: direct calls', () => {
-  it('keeps the compat results for no argument and undefined (0)', () => {
-    expect(String(frac())).toBe('0');
-    expect(String(frac(undefined))).toBe('0');
-    expect(String(mt.fraction())).toBe('0');
+  it('matches MathJS errors for missing and explicitly undefined input', () => {
+    function diagnostic(fn: (...args: never[]) => unknown, args: unknown[]) {
+      try {
+        Reflect.apply(fn, undefined, args);
+      } catch (error) {
+        expect(error).toBeInstanceOf(TypeError);
+        const typed = error as TypeError & { data?: unknown };
+        return { message: typed.message, data: typed.data };
+      }
+      throw new Error('Expected fraction to reject the input');
+    }
+    for (const args of [[], [undefined]]) {
+      const expected = diagnostic(mj.fraction, args);
+      expect(diagnostic(frac, args)).toEqual(expected);
+      expect(diagnostic(mt.fraction, args)).toEqual(expected);
+    }
   });
 
   it('reads a string, a number and two numbers', () => {

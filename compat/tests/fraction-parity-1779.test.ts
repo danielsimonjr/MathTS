@@ -226,9 +226,8 @@ describe('#1779 unit with Fraction formatting', () => {
 });
 
 describe('#1779 fraction helpers and edge cases', () => {
-  it('covers fraction() empty, undefined, non-finite, passthrough, and sparse matrix', () => {
-    equalFraction(math.fraction() as MathjsFraction, new FractionJS(0));
-    equalFraction(math.fraction(undefined) as MathjsFraction, new FractionJS(0));
+  it('covers fraction() null, non-finite, passthrough, and sparse matrix', () => {
+    equalFraction(math.fraction(null) as MathjsFraction, new FractionJS(0));
     expect(() => math.fraction(NaN)).toThrow(/cannot be represented as a fraction/);
     expect(() => math.fraction(Infinity)).toThrow(/cannot be represented as a fraction/);
 

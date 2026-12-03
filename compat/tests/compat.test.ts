@@ -154,8 +154,8 @@ describe('@danielsimonjr/mathts-compat', () => {
       expect(f.denominator).toBe(2n);
     });
 
-    it('should return zero fraction for undefined', () => {
-      const f = fraction() as MathjsFraction;
+    it('should return zero fraction for zero', () => {
+      const f = fraction(0) as MathjsFraction;
 
       expect(f.numerator).toBe(0n);
       expect(f.denominator).toBe(1n);
