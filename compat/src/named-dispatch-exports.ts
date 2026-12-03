@@ -99,6 +99,9 @@ export const namedErf: Reexports['erf'] = /* #__PURE__ */ forward('erf');
 export const namedGamma: typeof import('./error-boundary-exports.js').gamma =
   /* #__PURE__ */ forward('gamma');
 
+export const namedCompareNatural: Reexports['compareNatural'] =
+  /* #__PURE__ */ forward('compareNatural');
+
 const forwardedGcd: Arithmetic.CompatTypedArithmetic = /* #__PURE__ */ forward('gcd');
 const forwardedLcm: Arithmetic.CompatTypedArithmetic = /* #__PURE__ */ forward('lcm');
 const forwardedXgcd: import('./named-instance-exports.js').NamedXgcd =

@@ -105,3 +105,17 @@ it.each([
   const call = instance[name] as (...args: unknown[]) => unknown;
   expect(outcome(() => call(instance[kind](input)))).toEqual(expected);
 });
+
+it('matches natural ordering of NaN on named and instance calls', () => {
+  const instance = compat.create(compat.all);
+  const compare = instance.compareNatural as (left: number, right: number) => number;
+  for (const [left, right] of [
+    [NaN, 0],
+    [0, NaN],
+    [NaN, NaN],
+  ]) {
+    const expected = mathjs.compareNatural(left, right);
+    expect(compat.compareNatural(left, right)).toBe(expected);
+    expect(compare(left, right)).toBe(expected);
+  }
+});
