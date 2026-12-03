@@ -16,6 +16,9 @@ import * as mathFunctions from '@danielsimonjr/mathts-functions';
 import { withCompatComplexResults } from './complex-results.js';
 import { withMathjsErrors } from './error-mapping.js';
 
+const columnBoundary: typeof mathFunctions.column = /* #__PURE__ */ withMathjsErrors(
+  mathFunctions.column
+);
 const factorialBoundary: typeof mathFunctions.factorial = /* #__PURE__ */ withMathjsErrors(
   mathFunctions.factorial
 );
@@ -39,6 +42,7 @@ const multinomialBoundary: typeof mathFunctions.multinomial = /* #__PURE__ */ wi
 const pinvBoundary: typeof mathFunctions.pinv = /* #__PURE__ */ withMathjsErrors(
   mathFunctions.pinv
 );
+const rowBoundary: typeof mathFunctions.row = /* #__PURE__ */ withMathjsErrors(mathFunctions.row);
 const sluBoundary: typeof mathFunctions.slu = /* #__PURE__ */ withMathjsErrors(mathFunctions.slu);
 const sqrtmBoundary: typeof mathFunctions.sqrtm = /* #__PURE__ */ withMathjsErrors(
   mathFunctions.sqrtm
@@ -55,6 +59,7 @@ const subsetBoundary: typeof mathFunctions.subset = /* #__PURE__ */ withMathjsEr
 );
 
 export {
+  columnBoundary as column,
   factorialBoundary as factorial,
   gammaBoundary as gamma,
   invBoundary as inv,
@@ -64,6 +69,7 @@ export {
   lusolveBoundary as lusolve,
   multinomialBoundary as multinomial,
   pinvBoundary as pinv,
+  rowBoundary as row,
   sluBoundary as slu,
   sqrtmBoundary as sqrtm,
   subsetBoundary as subset,

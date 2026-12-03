@@ -10,13 +10,14 @@ export type Outcome = { value: string } | { error: string; arity?: boolean };
 
 const ARITY_ERROR = /Too (few|many) arguments/;
 
-export function outcome(L: Lib, run: () => unknown): Outcome {
+export function outcome(L: Lib, run: () => unknown, onError?: (error: unknown) => void): Outcome {
   try {
     const v = run();
     if (typeof v === 'function') return { value: 'function ' + (v as { name?: string }).name };
     const formatted = show(L as never, v);
     return { value: formatted.length > 300 ? formatted.slice(0, 300) : formatted };
   } catch (e) {
+    onError?.(e);
     const err = e as Error;
     return { error: err.name, arity: ARITY_ERROR.test(err.message) };
   }
@@ -269,7 +270,11 @@ const FACTORY_TYPED_POOL_OPS = new Set([
   ...SWEEP_FUNCTIONS,
 ]);
 
-export function sweepPool(options?: { only?: string[]; named?: 'instance' | 'mathjs' }): {
+export function sweepPool(options?: {
+  only?: string[];
+  named?: 'instance' | 'mathjs';
+  onCompatError?: (name: string, error: unknown) => void;
+}): {
   labels: Set<string>;
   arities: Map<string, Set<number>>;
 } {
@@ -309,6 +314,10 @@ export function sweepPool(options?: { only?: string[]; named?: 'instance' | 'mat
     const seen = new Set<number>();
     arities.set(name, seen);
     const useCompatPool = !!options?.named || FACTORY_TYPED_POOL_OPS.has(name);
+    const onCompatError = options?.onCompatError;
+    const observeCompatError = onCompatError
+      ? (error: unknown) => onCompatError(name, error)
+      : undefined;
     for (let a = 0; a < oraclePool.length; a++) {
       const tryCall = (poolArgs: unknown[], compatArgs: unknown[]): void => {
         if (
@@ -320,12 +329,12 @@ export function sweepPool(options?: { only?: string[]; named?: 'instance' | 'mat
         seen.add(poolArgs.length);
         // At precision 0.5 inverse iteration starts from a random vector. Replay its
         // starting point on each side so the full result, including vector scale, is comparable.
-        const measure = (lib: Lib, run: () => unknown) =>
+        const measure = (lib: Lib, run: () => unknown, onError?: (error: unknown) => void) =>
           name === 'eigs' && poolArgs[0] === squarePoolMatrix && poolArgs[1] === 0.5
-            ? outcome(lib, () => withFixedRandom(run))
-            : outcome(lib, run);
+            ? outcome(lib, () => withFixedRandom(run), onError)
+            : outcome(lib, run, onError);
         const o = measure(reference, () => fnO.apply(reference, poolArgs));
-        const c = measure(compat, () => fnC.apply(compat, compatArgs));
+        const c = measure(compat, () => fnC.apply(compat, compatArgs), observeCompatError);
         if (JSON.stringify(o) !== JSON.stringify(c)) {
           // Group mismatched oracle arity rejections by function and argument count (#1587).
           if ('error' in o && o.arity) {
