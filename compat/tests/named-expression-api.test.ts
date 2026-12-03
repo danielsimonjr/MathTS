@@ -3,6 +3,12 @@ import * as oracle from 'mathjs';
 import { chain, compile, evaluate, parse, Parser, parser } from '../src/index.js';
 
 describe('named compatibility expression imports', () => {
+  it('exposes MathJS names on expression functions', () => {
+    expect(evaluate.name).toBe(oracle.evaluate.name);
+    expect(compile.name).toBe(oracle.compile.name);
+    expect(parser.name).toBe(oracle.parser.name);
+  });
+
   it('uses the default matrix, constant, and compilation behavior', () => {
     const asMatrix = (value: unknown) => (value as { valueOf(): unknown }).valueOf();
     expect(asMatrix(evaluate('[1, PI]'))).toEqual(asMatrix(oracle.evaluate('[1, PI]')));
