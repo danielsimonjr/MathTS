@@ -218,3 +218,23 @@ it('matches named unit conversion and zero-pole-gain function arity', () => {
     );
   }
 });
+
+it('exposes typed BigNumber conversion signatures in the named export and instances', () => {
+  const actual = compat.create(compat.all, { precision: 7 });
+  const reference = mathjs.create(mathjs.all, { precision: 7 });
+  for (const [converter, oracle, Constructor] of [
+    [compat.bignumber, mathjs.bignumber, compat.BigNumber],
+    [actual.bignumber, reference.bignumber, actual.BigNumber],
+  ] as const) {
+    const signatures = Reflect.get(converter, 'signatures');
+    const expected = Reflect.get(oracle, 'signatures');
+    expect(Object.keys(signatures)).toEqual(Object.keys(expected));
+    expect(compat.typed.isTypedFunction(converter)).toBe(true);
+    const value = signatures.string('1.25');
+    expect(value.valueOf()).toBe(expected.string('1.25').valueOf());
+    expect(value).toBeInstanceOf(Constructor);
+  }
+  actual.config({ precision: 11 });
+  expect(actual.bignumber('1.23456').constructor).toBe(actual.BigNumber);
+  expect(actual.BigNumber.precision).toBe(11);
+});

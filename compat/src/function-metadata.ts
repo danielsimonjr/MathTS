@@ -31,3 +31,14 @@ export function copyDispatchProperties(target: object, source: object): void {
     if (descriptor) Object.defineProperty(target, key, { ...descriptor, configurable: true });
   }
 }
+
+/** Expose typed metadata without loading the dispatch table until it is accessed. */
+export function defineLazyTypedSurface(target: object, resolve: () => object): void {
+  for (const key of ['signatures', '_typedFunctionData']) {
+    Object.defineProperty(target, key, {
+      configurable: true,
+      enumerable: key === 'signatures',
+      get: () => Reflect.get(resolve(), key) as unknown,
+    });
+  }
+}

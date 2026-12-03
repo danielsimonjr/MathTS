@@ -8,7 +8,11 @@
  * classes of that instance, and puts the result on the instance, so every operand
  * combination takes the path it takes in mathjs.
  */
-import { copyDispatchProperties, setFunctionMetadata } from './function-metadata.js';
+import {
+  copyDispatchProperties,
+  defineLazyTypedSurface,
+  setFunctionMetadata,
+} from './function-metadata.js';
 import { toMathjsError } from './error-mapping.js';
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
 import { isDenseMatrix, isSparseMatrix } from '@danielsimonjr/mathts-matrix';
@@ -179,9 +183,6 @@ export interface InstanceAdoption {
 const DECIMAL_JS_OPERAND_NAMES =
   /^(?:(?:add|subtract)(?:Scalar)?|(?:multiply|divide)Scalar|dot(?:Multiply|Divide))$/;
 
-/** The own properties of a typed function that a caller can read before the first call. */
-const LAZY_SURFACE_KEYS: readonly string[] = ['signatures', '_typedFunctionData'];
-
 /**
  * The function that the instance exposes for one name of {@link MATHJS_DISPATCH_NAMES}.
  *
@@ -268,12 +269,6 @@ export function createMathjsDispatchFunction(
   }
 
   setFunctionMetadata(entry, 'name', name);
-  for (const key of LAZY_SURFACE_KEYS) {
-    Object.defineProperty(entry, key, {
-      configurable: true,
-      enumerable: key !== '_typedFunctionData',
-      get: () => Reflect.get(materialize(), key) as unknown,
-    });
-  }
+  defineLazyTypedSurface(entry, materialize);
   return entry;
 }

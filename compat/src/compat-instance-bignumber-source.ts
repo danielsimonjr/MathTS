@@ -1,8 +1,9 @@
 import { factory_compatBridge, runWithConfig } from '@danielsimonjr/mathts-functions';
-import { compatDecimalResult, createCompatBignumberShim } from './bignumber.js';
+import { createCompatBignumberShim } from './bignumber.js';
 import { createInstanceBigNumberClass } from './compat-bignumber-instance.js';
 import { readCompatibilityDefaults } from './compat-default-config.js';
 import { withNamedTypedErrors } from './error-mapping.js';
+import { defineLazyTypedSurface } from './function-metadata.js';
 import type { MathJSConfig } from './config-types.js';
 
 /** Build a constructor and converter that share the same BigNumber configuration. */
@@ -14,18 +15,19 @@ export function createInstanceBigNumberSource(
   const BigNumber = createInstanceBigNumberClass(readConfig, (apply) => {
     applyPrecision = apply;
   });
+  let converter: ((...values: unknown[]) => unknown) | undefined;
+  const readConverter = () =>
+    (converter ??= withNamedTypedErrors(
+      factory_compatBridge.compatFactoryExports().createBignumber({
+        typed: factory_compatBridge.createCompatTyped(),
+        BigNumber,
+      })
+    ) as (...values: unknown[]) => unknown);
   const bignumber = createCompatBignumberShim(BigNumber, (...args) => {
-    const run = () => {
-      const convert = withNamedTypedErrors(
-        factory_compatBridge.compatFactoryExports().createBignumber({
-          typed: factory_compatBridge.createCompatTyped(),
-          BigNumber,
-        })
-      ) as (...values: unknown[]) => unknown;
-      return compatDecimalResult(convert(...args), BigNumber);
-    };
+    const run = () => readConverter()(...args);
     return usesOverlay() ? runWithConfig(readConfig(), run) : run();
   });
+  defineLazyTypedSurface(bignumber, readConverter);
   return { BigNumber, bignumber, applyPrecision };
 }
 
