@@ -95,6 +95,8 @@ function parseConstructorString(text: string): NativeBigNumber {
   return /^[+-]?0[box]/i.test(text) ? nativeBignumber(text) : NativeBigNumber.parse(text);
 }
 
+type DecimalTranscendentalInput = ConstructorParameters<typeof NativeBigNumber>[0];
+
 const decimalMethodAliases = {
   toHex: 'toHexadecimal',
   absoluteValue: 'abs',
@@ -272,6 +274,121 @@ class CompatBigNumber extends NativeBigNumber {
 
   override isNegative(): boolean {
     return negativeZeros.has(this) || super.isNegative();
+  }
+
+  static sqrt(value: DecimalTranscendentalInput): CompatBigNumber {
+    return this.transcendental(value, 'sqrt');
+  }
+
+  static cbrt(value: DecimalTranscendentalInput): CompatBigNumber {
+    return this.transcendental(value, 'cbrt');
+  }
+
+  static exp(value: DecimalTranscendentalInput): CompatBigNumber {
+    return this.transcendental(value, 'exp');
+  }
+
+  static ln(value: DecimalTranscendentalInput): CompatBigNumber {
+    return this.transcendental(value, 'ln');
+  }
+
+  static log10(value: DecimalTranscendentalInput): CompatBigNumber {
+    return this.transcendental(value, 'log10');
+  }
+
+  static log2(value: DecimalTranscendentalInput): CompatBigNumber {
+    return this.transcendental(value, 'log2');
+  }
+
+  static acos(value: DecimalTranscendentalInput): CompatBigNumber {
+    return this.transcendental(value, 'acos');
+  }
+
+  static acosh(value: DecimalTranscendentalInput): CompatBigNumber {
+    return this.transcendental(value, 'acosh');
+  }
+
+  static asin(value: DecimalTranscendentalInput): CompatBigNumber {
+    return this.transcendental(value, 'asin');
+  }
+
+  static asinh(value: DecimalTranscendentalInput): CompatBigNumber {
+    return this.transcendental(value, 'asinh');
+  }
+
+  static atan(value: DecimalTranscendentalInput): CompatBigNumber {
+    return this.transcendental(value, 'atan');
+  }
+
+  static atanh(value: DecimalTranscendentalInput): CompatBigNumber {
+    return this.transcendental(value, 'atanh');
+  }
+
+  static cos(value: DecimalTranscendentalInput): CompatBigNumber {
+    return this.transcendental(value, 'cos');
+  }
+
+  static cosh(value: DecimalTranscendentalInput): CompatBigNumber {
+    return this.transcendental(value, 'cosh');
+  }
+
+  static sin(value: DecimalTranscendentalInput): CompatBigNumber {
+    return this.transcendental(value, 'sin');
+  }
+
+  static sinh(value: DecimalTranscendentalInput): CompatBigNumber {
+    return this.transcendental(value, 'sinh');
+  }
+
+  static tan(value: DecimalTranscendentalInput): CompatBigNumber {
+    return this.transcendental(value, 'tan');
+  }
+
+  static tanh(value: DecimalTranscendentalInput): CompatBigNumber {
+    return this.transcendental(value, 'tanh');
+  }
+
+  static log(
+    value: DecimalTranscendentalInput,
+    base?: DecimalTranscendentalInput | null
+  ): CompatBigNumber {
+    const operand = new this(value);
+    if (base === undefined || base === null) return new this(operand.log10());
+
+    const radix = new this(base);
+    if (!radix.isFinite() || radix.isNegative() || radix.isZero() || radix.equals(1)) {
+      return new this(NaN);
+    }
+    if (operand.isZero()) return new this(-Infinity);
+    if (!operand.isFinite() && !operand.isNegative()) return new this(operand);
+    return new this(operand.log(radix));
+  }
+
+  private static transcendental(
+    value: DecimalTranscendentalInput,
+    method:
+      | 'sqrt'
+      | 'cbrt'
+      | 'exp'
+      | 'ln'
+      | 'log10'
+      | 'log2'
+      | 'acos'
+      | 'acosh'
+      | 'asin'
+      | 'asinh'
+      | 'atan'
+      | 'atanh'
+      | 'cos'
+      | 'cosh'
+      | 'sin'
+      | 'sinh'
+      | 'tan'
+      | 'tanh'
+  ): CompatBigNumber {
+    const operand = new this(value);
+    const result = operand[method]();
+    return new this(operand.isZero() && operand.isNegative() && result.isZero() ? '-0' : result);
   }
 
   /** Return the Euclidean remainder at the compatibility instance's precision. */
