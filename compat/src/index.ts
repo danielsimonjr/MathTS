@@ -28,6 +28,7 @@ import { compatPartitionSelect } from './compat-partition-select.js';
 import { compatFlatten } from './compat-flatten.js';
 import { setCompatSparseBignumberFactory } from './compat-sparse-matrix.js';
 import * as allFactories from './all-factories.js';
+import { isBigNumberLike } from './foreign-decimal.js';
 import { toMathjsTypedError, type TypedErrorBoundaryOptions } from './mathjs-typed-errors.js';
 import {
   MATHJS_DISPATCH_NAMES,
@@ -122,6 +123,7 @@ import {
   createCompatArg,
   createCompatErfExpression,
   createCompatGammaBigNumberGuard,
+  keepSurface,
   createForeignScalarConverter,
   FRACTION_TO_BIGNUMBER_ERROR,
   tooManyArgumentsError,
@@ -1204,21 +1206,30 @@ export function create(
     permutations: namedPermutations,
     lgamma: namedLgamma,
     typeOf: withFixedArity('typeOf', 1, mathFunctions.typeOf),
-    number: Object.assign(
-      mathFunctions.factory_compatBridge.createCompatTyped()('number', {
-        '': () => 0,
-        'number | BigNumber | bigint | Fraction | Unit | string | Array | Matrix | null | boolean':
-          (value: unknown) =>
-            typeof value === 'string'
-              ? parseMathjsNumberLiteral(value)
-              : mathFunctions.number(value),
-        'Unit, Unit | string | boolean': (
-          value: { toNumeric(unit: unknown): unknown },
-          unit: unknown
-        ) => Number(value.toNumeric(typeof unit === 'boolean' ? String(unit) : unit)),
-      }),
-      { fromJSON: (mathFunctions.number as { fromJSON?: unknown }).fromJSON }
-    ),
+    number: (() => {
+      const number = Object.assign(
+        mathFunctions.factory_compatBridge.createCompatTyped()('number', {
+          '': () => 0,
+          'number | BigNumber | bigint | Fraction | Unit | string | Array | Matrix | null | boolean':
+            (value: unknown) =>
+              typeof value === 'string'
+                ? parseMathjsNumberLiteral(value)
+                : mathFunctions.number(value),
+          'Unit, Unit | string | boolean': (
+            value: { toNumeric(unit: unknown): unknown },
+            unit: unknown
+          ) => Number(value.toNumeric(typeof unit === 'boolean' ? String(unit) : unit)),
+        }),
+        { fromJSON: (mathFunctions.number as { fromJSON?: unknown }).fromJSON }
+      );
+      return keepSurface(number, (...args: unknown[]) => {
+        const [value] = args;
+        if (args.length === 1 && (isBigNumberLike(value) || isMathjsFraction(value))) {
+          return mathFunctions.number(value);
+        }
+        return number(...args);
+      });
+    })(),
     numeric: createCompatNumeric(mathFunctions.numeric as (...args: unknown[]) => unknown),
     boolean: mathFunctions.factory_compatBridge.compatFactoryExports().createBoolean({
       typed: booleanTyped,
