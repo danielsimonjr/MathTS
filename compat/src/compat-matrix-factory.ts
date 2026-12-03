@@ -12,7 +12,6 @@ import {
   type DenseMatrix as NativeDenseInstance,
   type SparseMatrix as NativeSparseInstance,
 } from '@danielsimonjr/mathts-matrix';
-import { tooManyArgumentsError } from './mathjs-parity-g02.js';
 import {
   installMathjsTypedErrors,
   isMathjsIdentifierValue,
@@ -101,6 +100,23 @@ function rejectInvalidMatrixArg(value: unknown): void {
   }
 }
 
+let matrixArgumentDiagnostic: MatrixFn | undefined;
+
+function createMatrixArgumentDiagnostic(): MatrixFn {
+  const typed = factory_compatBridge.createCompatTyped();
+  typed.addTypes([{ name: 'identifier', test: isMathjsIdentifierValue }], 'string');
+  typed.addConversion({ from: 'boolean', to: 'string', convert: String }, { override: true });
+  installMathjsTypedErrors(typed as unknown as TypedRegistryLike);
+  const unused = () => undefined;
+  return typed('matrix', {
+    string: unused,
+    'string, string': unused,
+    'Array | Matrix': unused,
+    'Array | Matrix, string': unused,
+    'Array | Matrix, string, string': unused,
+  });
+}
+
 /**
  * Route `matrix()` calls like mathjs typed dispatch (empty / format-only / data / clone).
  */
@@ -114,7 +130,7 @@ export function createCompatMatrixFactory(
     const format = args[1];
     const datatype = typeof args[2] === 'string' ? args[2] : undefined;
     if (args.length > 3) {
-      throw tooManyArgumentsError('matrix', 3, args.length);
+      return (matrixArgumentDiagnostic ??= createMatrixArgumentDiagnostic())(...args);
     }
     if (args.length === 0) {
       return promoteMatrix(new DenseMatrix([]), ctors);

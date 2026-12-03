@@ -40,3 +40,19 @@ it('rejects unsupported objects before examining a matrix format', () => {
     expect(result.toArray()).toEqual(storage.data);
   }
 });
+
+it('validates the overload before reporting excess matrix arguments', () => {
+  for (const args of [
+    [null, null, null, null],
+    [{}, 'dense', 'number', 1],
+    [[1], null, 'number', 1],
+    [[1], 'dense', null, 1],
+    [[1], 'dense', 'number', 1],
+    ['sparse', 'number', null, 1],
+    [Symbol('invalid'), 'dense', 'number', 1],
+  ]) {
+    const expected = diagnostic(mathjs.matrix, args);
+    expect(diagnostic(compat.matrix, args)).toEqual(expected);
+    expect(diagnostic(compat.default.matrix, args)).toEqual(expected);
+  }
+});
