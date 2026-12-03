@@ -196,9 +196,9 @@ const INSTANCE_BRAND = Symbol.for('mathts.compat.instance');
 
 function isInstance(value: object): boolean {
   if (wiredInstances.has(value)) return true;
-  const proto: unknown = Object.getPrototypeOf(value);
+  const proto = Object.getPrototypeOf(value) as object | null;
   const holder = proto !== null && proto !== Object.prototype ? proto : value;
-  return Object.prototype.hasOwnProperty.call(holder, INSTANCE_BRAND);
+  return Object.hasOwn(holder, INSTANCE_BRAND);
 }
 
 /**

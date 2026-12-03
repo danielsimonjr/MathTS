@@ -136,7 +136,7 @@ export function copyTrigFunctionSurface(from: UnaryFn, to: UnaryFn): void {
   for (const key of Reflect.ownKeys(from)) {
     if (key === 'length' || key === 'name' || key === 'prototype') continue;
     const desc = Object.getOwnPropertyDescriptor(from, key);
-    if (desc && !Object.prototype.hasOwnProperty.call(to, key)) {
+    if (desc && !Object.hasOwn(to, key)) {
       Object.defineProperty(to, key, desc);
     }
   }

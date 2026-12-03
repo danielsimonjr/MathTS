@@ -435,7 +435,7 @@ function withNumberFront(
     }
     return configured.apply(this, arguments as unknown as unknown[]);
   };
-  copyFunctionSurface(raw, front);
+  copyFunctionSurface(raw, front, raw.name, configured.length);
   return front;
 }
 
@@ -446,10 +446,11 @@ function withNumberFront(
 function copyFunctionSurface(
   from: (...args: unknown[]) => unknown,
   to: (...args: unknown[]) => unknown,
-  name = from.name
+  name = from.name,
+  length = from.length
 ): void {
   Object.defineProperty(to, 'name', { value: name, configurable: true });
-  Object.defineProperty(to, 'length', { value: from.length, configurable: true });
+  Object.defineProperty(to, 'length', { value: length, configurable: true });
   try {
     Object.setPrototypeOf(to, Object.getPrototypeOf(from));
   } catch {
@@ -591,7 +592,9 @@ function wrapWithInstanceConfig<T extends (...args: unknown[]) => unknown>(
     wrapped,
     projectErrors && name && /^[a-z]/.test(name) && name !== 'apply' && name !== 'erf'
       ? name
-      : undefined
+      : undefined,
+    // The native typed dispatcher has a third fast-path parameter.
+    projectErrors && fn.length === 3 && 'signatures' in fn ? 2 : fn.length
   );
   return wrapped as T;
 }
