@@ -100,3 +100,29 @@ it('uses the Decimal constructor precision for direct instance arithmetic', () =
   b.config({ precision: 17 });
   expect(x.dividedBy(3).toString()).toBe(y.dividedBy(3).toString());
 });
+
+it('uses the left decimal constructor precision in typed scalar division and multiplication', () => {
+  for (const operation of ['divide', 'multiply'] as const) {
+    const a = create(all, { precision: 8 });
+    const b = createOracle({ precision: 8 });
+    const foreign = create(all, { precision: 15 });
+    const foreignOracle = createOracle({ precision: 15 });
+    Reflect.set(a.BigNumber, 'precision', 3);
+    b.BigNumber.precision = 3;
+    const compare = (left: [unknown, unknown], right: [unknown, unknown]) =>
+      expect(String(Reflect.apply(a[operation], a, [left[0], right[0]]))).toBe(
+        String(Reflect.apply(b[operation], b, [left[1], right[1]]))
+      );
+
+    const own: [unknown, unknown] = [a.bignumber('1.2345'), b.bignumber('1.2345')];
+    const other: [unknown, unknown] = [
+      foreign.bignumber('1.2345'),
+      foreignOracle.bignumber('1.2345'),
+    ];
+    for (const left of [own, other, [3, 3] as [number, number]]) {
+      for (const right of [own, other, [3, 3] as [number, number]]) {
+        compare(left, right);
+      }
+    }
+  }
+});

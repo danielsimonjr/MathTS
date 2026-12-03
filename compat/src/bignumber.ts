@@ -71,9 +71,9 @@ function parseRadixExponent(
   const small = Math.abs(exponent) < 54;
   const factor = small
     ? NativeBigNumber.parse(String(2 ** exponent))
-    : runWithConfig({ precision: 20 }, () => nativeBignumber(`0b1p${exponent}`));
+    : NativeBigNumber.fromBinaryFraction(1n, -exponent).roundToPrecision(20);
   const precision = small ? value.significantDigits() + factor.significantDigits() : ctor.precision;
-  return runWithConfig({ precision }, () => value.multiply(factor));
+  return value.multiplyAtPrecision(factor, precision);
 }
 
 function parseDecimalArgument(
@@ -676,28 +676,8 @@ export function promoteBooleanScalarsForBigNumber(
   BigNumberCtor: typeof CompatBigNumber,
   options?: { promoteTrailingBoolean?: boolean }
 ): unknown[] {
-  let hasBigNumber = false;
-  for (let i = 0; i < args.length; i++) {
-    const a = args[i];
-    if (
-      a instanceof BigNumberCtor ||
-      a instanceof CompatBigNumber ||
-      (a instanceof NativeBigNumber && isBigNumber(a)) ||
-      isBigNumberLike(a)
-    ) {
-      hasBigNumber = true;
-      break;
-    }
-  }
-  if (!hasBigNumber) return args;
-  let hasBoolean = false;
-  for (let i = 0; i < args.length; i++) {
-    if (typeof args[i] === 'boolean') {
-      hasBoolean = true;
-      break;
-    }
-  }
-  if (!hasBoolean) return args;
+  if (!args.some((arg) => arg instanceof NativeBigNumber || isBigNumberLike(arg))) return args;
+  if (!args.some((arg) => typeof arg === 'boolean')) return args;
   const trailingIncludeEnd = typeof args[args.length - 1] === 'boolean';
   return args.map((a, i) => {
     if (typeof a !== 'boolean') return a;
