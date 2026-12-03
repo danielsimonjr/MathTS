@@ -57,6 +57,9 @@ function forward<T>(name: string): T {
   return proxy as T;
 }
 
+/** The named atan2 uses the same dispatch and sparse results as the default instance. */
+export const namedAtan2: typeof import('./shims.js').atan2 = /* #__PURE__ */ forward('atan2');
+
 type Reexports = typeof import('./function-reexports.js');
 /** The declared type of the nine named relational exports. */
 type Relational = (...args: unknown[]) => unknown;

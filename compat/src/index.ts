@@ -1928,6 +1928,7 @@ export * from './symbolic-algebra-exports.js';
 // G02 (#1550, #1583, #1588): the named mathjs-shaped adapters shadow the native
 // re-exports above (an explicit export wins over a star export).
 export { compatArgDefault as arg };
+export { namedAtan2 as atan2 } from './named-dispatch-exports.js';
 
 // These four names are also star-exported by ./shims.js (the G03 sign-predicate
 // wrappers). The explicit re-export keeps the functions implementation winning,
