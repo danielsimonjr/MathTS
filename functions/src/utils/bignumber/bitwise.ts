@@ -1,3 +1,5 @@
+import { truncatedModBigNumber } from './floored-mod.js';
+
 /**
  * Structural contract for the BigNumber values manipulated here. Captures the
  * exact instance members and constructor statics used; the BigNumber of
@@ -373,7 +375,7 @@ export function rightLogShiftBigNumber(x: BigNumberValue, y: BigNumberValue): Bi
   let val = x;
   if (val.isNegative()) {
     const MASK = new BigNumber(4294967296);
-    val = val.mod(MASK);
+    val = truncatedModBigNumber(val, MASK);
     if (val.isNegative()) {
       val = val.plus(MASK);
     }

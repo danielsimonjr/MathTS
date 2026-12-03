@@ -8,7 +8,7 @@ import {
   isUnit,
 } from '@danielsimonjr/mathts-core';
 import { bignumber as nativeBignumber, runWithConfig } from '@danielsimonjr/mathts-functions';
-import { readRadixLiteral } from '@danielsimonjr/mathts-core/internal';
+import { decimalRoundingFromCode, readRadixLiteral } from '@danielsimonjr/mathts-core/internal';
 import { toCompatComplex } from './mathjs-complex-prototype.js';
 import { isMathjsFraction, mathjsFractionClass } from './mathjs-fraction-class.js';
 import { isBigNumberLike } from './foreign-decimal.js';
@@ -123,6 +123,7 @@ const decimalMethodAliases = {
   inverseSine: 'asin',
   inverseTangent: 'atan',
   logarithm: 'log',
+  modulo: 'mod',
   naturalExponential: 'exp',
   naturalLogarithm: 'ln',
   sine: 'sin',
@@ -151,6 +152,7 @@ class CompatBigNumber extends NativeBigNumber {
   declare absoluteValue: NativeBigNumber['abs'];
   declare comparedTo: NativeBigNumber['cmp'];
   declare dp: NativeBigNumber['decimalPlaces'];
+  declare modulo: CompatBigNumber['mod'];
   declare greaterThanOrEqualTo: NativeBigNumber['gte'];
   declare lessThanOrEqualTo: NativeBigNumber['lte'];
   declare negated: NativeBigNumber['neg'];
@@ -251,6 +253,7 @@ class CompatBigNumber extends NativeBigNumber {
 
   static minE = -decimalExponentBound;
   static maxE = decimalExponentBound;
+  static modulo = 9;
 
   static clamp(
     value: ConstructorParameters<typeof NativeBigNumber>[0],
@@ -264,7 +267,7 @@ class CompatBigNumber extends NativeBigNumber {
     value: ConstructorParameters<typeof NativeBigNumber>[0],
     divisor: ConstructorParameters<typeof NativeBigNumber>[0]
   ): CompatBigNumber {
-    return new this(value).modulo(new this(divisor));
+    return new this(value).mod(divisor as NonNullable<DecimalInput>);
   }
 
   static hypot(...values: ConstructorParameters<typeof NativeBigNumber>[0][]): CompatBigNumber {
@@ -336,8 +339,7 @@ class CompatBigNumber extends NativeBigNumber {
   override round(places?: number, mode?: Parameters<NativeBigNumber['round']>[1]): NativeBigNumber {
     const result = super.round(places, mode);
     if (!result.isZero() || !this.isNegative()) return result;
-    const Ctor = this.constructor as typeof CompatBigNumber;
-    return new Ctor('-0');
+    return new (this.constructor as typeof CompatBigNumber)(-0);
   }
 
   override toDecimalPlaces(places?: number, mode?: number): NativeBigNumber {
@@ -474,12 +476,15 @@ class CompatBigNumber extends NativeBigNumber {
     return new this(operand.isZero() && operand.isNegative() && result.isZero() ? '-0' : result);
   }
 
-  /** Return the Euclidean remainder at the compatibility instance's precision. */
-  modulo(value: NativeBigNumber | number | string | bigint): CompatBigNumber {
+  /** Return the remainder using the Decimal constructor's quotient mode. */
+  override mod(value: Parameters<NativeBigNumber['mod']>[0] | bigint): CompatBigNumber {
     const Ctor = this.constructor as typeof CompatBigNumber;
-    const divisor = new Ctor(value);
-    const remainder = super.euclideanMod(divisor, Ctor.precision, 'halfUp');
-    return new Ctor(this.isZero() && !remainder.isNaN() ? this : remainder);
+    const divisor = new Ctor(value as DecimalInput);
+    const remainder =
+      Ctor.modulo === 9
+        ? super.euclideanMod(divisor)
+        : super.remainderWithQuotientRounding(divisor, decimalRoundingFromCode(Ctor.modulo));
+    return new Ctor(remainder);
   }
 
   /** Apply the shim's string syntax at the native factory's parsing boundary. */
@@ -715,10 +720,9 @@ export function promoteBooleanScalarsForBigNumber(
 ): unknown[] {
   if (!args.some((arg) => arg instanceof NativeBigNumber || isBigNumberLike(arg))) return args;
   if (!args.some((arg) => typeof arg === 'boolean')) return args;
-  const trailingIncludeEnd = typeof args[args.length - 1] === 'boolean';
   return args.map((a, i) => {
     if (typeof a !== 'boolean') return a;
-    if (!options?.promoteTrailingBoolean && trailingIncludeEnd && i === args.length - 1) {
+    if (!options?.promoteTrailingBoolean && i === args.length - 1) {
       return a;
     }
     return new BigNumberCtor(a ? 1 : 0);

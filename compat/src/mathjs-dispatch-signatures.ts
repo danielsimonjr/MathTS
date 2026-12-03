@@ -117,7 +117,7 @@ const bigNthRoot: Replacement = (context) => (a: NativeBigNumber, rootArg: Nativ
   const inverse = root.isNegative();
   if (inverse) root = root.neg();
   if (root.isZero()) throw new Error('Root must be non-zero');
-  if (a.isNegative() && !root.abs().mod(2).equals(1)) {
+  if (a.isNegative() && !nativeDecimal.mod.call(root.abs(), 2).equals(1)) {
     throw new Error('Root must be odd when a is negative.');
   }
   if (a.isZero()) return inverse ? context.construct('BigNumber', Infinity) : 0;
