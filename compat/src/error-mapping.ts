@@ -20,6 +20,7 @@
  */
 import { toMathjsTypedError } from './mathjs-typed-errors.js';
 import { withTypedSurface } from './function-metadata.js';
+import { mathjsNames } from './parity-names.generated.js';
 import {
   AmbiguousUnitError,
   DimensionMismatchError,
@@ -347,8 +348,11 @@ export function applySelectedBundleErrorBoundaries(
     const descriptor = Object.getOwnPropertyDescriptor(surface, key);
     if (!descriptor?.configurable) continue;
     const expression = EXPRESSION_ENTRY_NAMES.includes(key);
-    const boundary = expression || MATHJS_ERROR_BOUNDARY_NAMES.includes(key);
     const { get: read } = descriptor;
+    // Selected factories install lazy getters. Project public MathJS functions at that
+    // boundary, while preserving data properties and the identity of class exports.
+    const factoryFunction = read !== undefined && /^[a-z]/.test(key) && mathjsNames.has(key);
+    const boundary = expression || factoryFunction || MATHJS_ERROR_BOUNDARY_NAMES.includes(key);
     if (read) {
       let previous: unknown;
       let projected: unknown;
