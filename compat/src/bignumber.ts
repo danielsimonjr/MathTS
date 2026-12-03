@@ -175,16 +175,12 @@ class CompatBigNumber extends NativeBigNumber {
 
   /** Add two operands with Decimal's signed-zero convention. */
   static add(left: DecimalInput, right: DecimalInput): CompatBigNumber {
-    const x = new this(left);
-    const y = new this(right);
-    return new this(x.isZero() && y.isZero() ? x.toNumber() + y.toNumber() : x.add(y));
+    return new this(left).add(new this(right));
   }
 
   /** Subtract two operands with Decimal's signed-zero convention. */
   static sub(left: DecimalInput, right: DecimalInput): CompatBigNumber {
-    const x = new this(left);
-    const y = new this(right);
-    return new this(x.isZero() && y.isZero() ? x.toNumber() - y.toNumber() : x.sub(y));
+    return new this(left).subtract(new this(right));
   }
 
   /** Multiply two operands and preserve the sign of a zero result. */
@@ -197,22 +193,35 @@ class CompatBigNumber extends NativeBigNumber {
     return new this(left).divide(new this(right));
   }
 
+  override add(value: Parameters<NativeBigNumber['add']>[0]): CompatBigNumber {
+    return this.signedArithmetic(value, 'add');
+  }
+
+  override subtract(value: Parameters<NativeBigNumber['subtract']>[0]): CompatBigNumber {
+    return this.signedArithmetic(value, 'subtract');
+  }
+
   override multiply(value: Parameters<NativeBigNumber['multiply']>[0]): CompatBigNumber {
-    return this.signedProduct(value, 'multiply');
+    return this.signedArithmetic(value, 'multiply');
   }
 
   override divide(value: Parameters<NativeBigNumber['divide']>[0]): CompatBigNumber {
-    return this.signedProduct(value, 'divide');
+    return this.signedArithmetic(value, 'divide');
   }
 
-  private signedProduct(
+  private signedArithmetic(
     value: Parameters<NativeBigNumber['multiply']>[0],
-    operation: 'multiply' | 'divide'
+    operation: 'add' | 'subtract' | 'multiply' | 'divide'
   ): CompatBigNumber {
     const Ctor = this.constructor as typeof CompatBigNumber;
     const operand = super.ensureBigNumber(value);
+    const negativeZero = hasNegativeZeroInput(value);
+    const additive = operation === 'add' || operation === 'subtract';
+    if (additive && this.isZero() && operand.isZero()) {
+      return new Ctor(this.isNegative() && negativeZero === (operation === 'add') ? -0 : 0);
+    }
     const result = super[operation](operand);
-    return new Ctor(super.withProductSign(result, operand, hasNegativeZeroInput(value)));
+    return new Ctor(additive ? result : super.withProductSign(result, operand, negativeZero));
   }
 
   constructor(value?: ConstructorParameters<typeof NativeBigNumber>[0]) {
@@ -342,8 +351,9 @@ class CompatBigNumber extends NativeBigNumber {
     if (step == null) mode = undefined;
     if (mode !== undefined) validateDecimalInteger(mode, 0, 8);
     const result = super.toNearest(unit, mode ?? 4);
-    if (result.isZero() && this.isNegative()) return new Ctor('-0');
-    return new Ctor(negativeZeros.has(this) ? result.negate() : result);
+    return new Ctor(
+      result.isZero() && this.isNegative() ? -0 : negativeZeros.has(this) ? result.negate() : result
+    );
   }
 
   static sqrt(value: DecimalTranscendentalInput): CompatBigNumber {
@@ -658,8 +668,7 @@ class CompatBigNumber extends NativeBigNumber {
   static sign(value: ConstructorParameters<typeof NativeBigNumber>[0]): number {
     const operand = new this(value);
     if (operand.isNaN()) return NaN;
-    if (operand.isZero()) return operand.isNegative() ? -0 : 0;
-    return operand.isNegative() ? -1 : 1;
+    return (operand.isNegative() ? -1 : 1) * (operand.isZero() ? 0 : 1);
   }
 
   private static roundInteger(
@@ -670,8 +679,9 @@ class CompatBigNumber extends NativeBigNumber {
   }
 }
 
-const precisionMethod = Object.getOwnPropertyDescriptor(CompatBigNumber.prototype, 'precision');
-Object.defineProperties(CompatBigNumber.prototype, {
+const decimalPrototype = CompatBigNumber.prototype;
+const precisionMethod = Object.getOwnPropertyDescriptor(decimalPrototype, 'precision');
+Object.defineProperties(decimalPrototype, {
   precision: { ...precisionMethod, enumerable: true },
   sd: { ...precisionMethod, enumerable: true },
 });
@@ -715,8 +725,8 @@ export function compatDecimalResult(
   // but upgrade plain module-level CompatBigNumber instances to the owning instance's BigNumber class.
   if (value instanceof CompatBigNumber) {
     if (
-      value.constructor === CompatBigNumber.prototype.constructor &&
-      instanceCtor.prototype !== CompatBigNumber.prototype
+      value.constructor === decimalPrototype.constructor &&
+      instanceCtor.prototype !== decimalPrototype
     ) {
       return new instanceCtor(compatDecimalText(value));
     }
@@ -820,11 +830,11 @@ export function compatDecimalResult(
 // Core decimal operations are immutable and can return a freshly allocated native
 // decimal. Keep their digits and the receiving decimal's display convention.
 for (const name of Object.getOwnPropertyNames(NativeBigNumber.prototype)) {
-  if (Object.hasOwn(CompatBigNumber.prototype, name)) continue;
+  if (Object.hasOwn(decimalPrototype, name)) continue;
   const descriptor = Object.getOwnPropertyDescriptor(NativeBigNumber.prototype, name);
   const method = descriptor?.value;
   if (typeof method !== 'function') continue;
-  Object.defineProperty(CompatBigNumber.prototype, name, {
+  Object.defineProperty(decimalPrototype, name, {
     ...descriptor,
     value(this: CompatBigNumber, ...args: unknown[]) {
       const ctor =
@@ -837,7 +847,7 @@ for (const name of Object.getOwnPropertyNames(NativeBigNumber.prototype)) {
 }
 
 // mathjs 15.3.0 (decimal.js): `valueOf` is the decimal string, not a JS number.
-Object.defineProperty(CompatBigNumber.prototype, 'valueOf', {
+Object.defineProperty(decimalPrototype, 'valueOf', {
   value(this: CompatBigNumber): string {
     return negativeZeros.has(this) ? `-${this.toString()}` : this.toString();
   },
@@ -845,13 +855,13 @@ Object.defineProperty(CompatBigNumber.prototype, 'valueOf', {
   configurable: true,
 });
 
-Object.defineProperty(CompatBigNumber.prototype, 'divToInt', {
-  value: CompatBigNumber.prototype.dividedToIntegerBy,
+Object.defineProperty(decimalPrototype, 'divToInt', {
+  value: decimalPrototype.dividedToIntegerBy,
   writable: true,
   configurable: true,
 });
 
-Object.defineProperty(CompatBigNumber.prototype, 'toNumber', {
+Object.defineProperty(decimalPrototype, 'toNumber', {
   value(this: CompatBigNumber): number {
     return negativeZeros.has(this) ? -0 : NativeBigNumber.prototype.valueOf.call(this);
   },
@@ -859,8 +869,8 @@ Object.defineProperty(CompatBigNumber.prototype, 'toNumber', {
   configurable: true,
 });
 
-Object.defineProperty(CompatBigNumber.prototype, 'clampedTo', {
-  value: CompatBigNumber.prototype.clamp,
+Object.defineProperty(decimalPrototype, 'clampedTo', {
+  value: decimalPrototype.clamp,
   writable: true,
   configurable: true,
 });
@@ -878,7 +888,7 @@ Object.defineProperty(CompatBigNumber, 'name', {
   configurable: true,
 });
 
-installDecimalMethodAliases(CompatBigNumber.prototype);
+installDecimalMethodAliases(decimalPrototype);
 
 export { CompatBigNumber as BigNumber };
 
