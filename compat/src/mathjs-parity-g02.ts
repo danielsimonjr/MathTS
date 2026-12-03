@@ -248,7 +248,7 @@ export function createCompatArg(
   withPrecision: ArgPrecisionScope = (_p, build) => build(),
   getPi: () => unknown = () => Math.PI
 ): (...args: unknown[]) => unknown {
-  return (...args: unknown[]): unknown => {
+  return function arg(...args: unknown[]): unknown {
     if (args.length === 1 && (isBigNumberLike(args[0]) || isOwnBigNumber(args[0]))) {
       const bn = new BigNumberClass(args[0] as string);
       const negative = (bn as unknown as { isNegative(): boolean }).isNegative();

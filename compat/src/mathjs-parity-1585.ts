@@ -155,7 +155,7 @@ export function createMathjsZeta(deps: ZetaDeps): CompatTyped {
       ),
     Complex: zetaComplex,
   }) as CompatTyped;
-  return (...args: unknown[]) => {
+  return function zeta(...args: unknown[]) {
     if (args.length > 0 && typeof args[0] === 'bigint') {
       args[0] = Number(args[0]);
     }

@@ -142,7 +142,7 @@ export {
 
 /** Read the configuration for MathJS-compatible named imports. */
 const defaultConfigReader = /* #__PURE__ */ Object.assign(
-  (settings?: Partial<BoundInstanceConfig>) => {
+  function config(settings?: Partial<BoundInstanceConfig>) {
     if (settings !== undefined) {
       throw new Error('The global config is readonly. Create an instance to change its settings.');
     }

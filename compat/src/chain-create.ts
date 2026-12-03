@@ -91,7 +91,7 @@ export function createChain(
     return inner;
   }
 
-  function wrapChainValue(value?: unknown): Chain {
+  function chain(value?: unknown): Chain {
     const inner = allocateChainValue(value);
     return new Proxy(inner, {
       get(target, prop, receiver) {
@@ -119,7 +119,7 @@ export function createChain(
         if (typeof fn === 'function') {
           return (...rest: unknown[]) =>
             chainify(
-              wrapChainValue,
+              chain,
               fn as (...args: unknown[]) => unknown & { name?: string },
               typed,
               target.value,
@@ -131,15 +131,15 @@ export function createChain(
     }) as Chain;
   }
 
-  ChainCtor.fromJSON = (json: { value: unknown }) => wrapChainValue(json.value);
+  ChainCtor.fromJSON = (json: { value: unknown }) => chain(json.value);
 
-  attachImportProxies(ChainCtor, options?.on, wrapChainValue, typed);
+  attachImportProxies(ChainCtor, options?.on, chain, typed);
 
   function chainNew(this: ChainClass, value?: unknown): Chain {
     if (new.target === undefined) {
       throw new SyntaxError('Constructor must be called with the new operator');
     }
-    return wrapChainValue(value);
+    return chain(value);
   }
   chainNew.prototype = ChainClass.prototype;
   Object.setPrototypeOf(chainNew, ChainClass);
@@ -147,7 +147,7 @@ export function createChain(
   chainNew.fromJSON = ChainCtor.fromJSON;
 
   return {
-    chain: wrapChainValue,
+    chain: chain,
     Chain: chainNew as unknown as CompatChainCtor,
   };
 }
