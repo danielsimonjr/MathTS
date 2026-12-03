@@ -5,7 +5,7 @@
 
 import { toMathjsError } from './error-mapping.js';
 import { callbackTyped, typedElementCallback } from './matrix-callback-errors.js';
-import { DimensionError } from '@danielsimonjr/mathts-core';
+import { DimensionError, isBigNumber } from '@danielsimonjr/mathts-core';
 import {
   arraySize,
   clone,
@@ -85,6 +85,7 @@ function isMatrixInput(data: unknown): data is { isMatrix?: boolean; _datatype?:
 
 function convertSparseValue(value: unknown, datatype: string | undefined): unknown {
   if (!datatype) return value;
+  if (datatype === 'number' && isBigNumber(value)) return value.toNumber();
   if (datatype === 'Fraction') return new mathjsFractionClass(value as number);
   if (datatype === 'BigNumber') return compatDecimalResult(value);
   if (datatype === 'bigint') return typeof value === 'bigint' ? value : BigInt(value as number);
