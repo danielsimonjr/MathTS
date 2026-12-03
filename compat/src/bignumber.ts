@@ -42,13 +42,17 @@ function validateDecimalInteger(value: number, min: number, max: number): void {
   }
 }
 
+function invalidConstructorArgument(value: string): Error {
+  return invalidDecimalArgument(value.replace(/^[+-]/, ''));
+}
+
 function normalizeDecimalArgument(value: string): string {
-  const normalized = value.includes('_') ? value.replace(/(?<=\d)_(?=\d)/g, '') : value;
+  const normalized = value.replace(/(?<=\d)_(?=\d)/g, '');
   if (
     normalized !== normalized.trim() ||
     (/^[+-]?(?:nan|infinity)$/i.test(normalized) && !/^[+-]?(?:NaN|Infinity)$/.test(normalized))
   ) {
-    throw invalidDecimalArgument(normalized.replace(/^[+-]/, ''));
+    throw invalidConstructorArgument(normalized);
   }
   return /^[+-]?NaN$/.test(normalized) ? 'NaN' : normalized;
 }
@@ -83,7 +87,7 @@ function parseDecimalArgument(
   try {
     return parseRadixExponent(normalized, ctor) ?? parse(normalized);
   } catch (error) {
-    if (error instanceof SyntaxError) throw invalidDecimalArgument(normalized.replace(/^[+-]/, ''));
+    if (error instanceof SyntaxError) throw invalidConstructorArgument(normalized);
     throw error;
   }
 }
@@ -185,28 +189,30 @@ class CompatBigNumber extends NativeBigNumber {
 
   /** Multiply two operands and preserve the sign of a zero result. */
   static mul(left: DecimalInput, right: DecimalInput): CompatBigNumber {
-    return this.signedProduct(left, right, 'mul');
+    return new this(left).multiply(new this(right));
   }
 
   /** Divide two operands and preserve the signs of zero and infinity. */
   static div(left: DecimalInput, right: DecimalInput): CompatBigNumber {
-    return this.signedProduct(left, right, 'div');
+    return new this(left).divide(new this(right));
   }
 
-  private static signedProduct(
-    left: DecimalInput,
-    right: DecimalInput,
-    operation: 'mul' | 'div'
+  override multiply(value: Parameters<NativeBigNumber['multiply']>[0]): CompatBigNumber {
+    return this.signedProduct(value, 'multiply');
+  }
+
+  override divide(value: Parameters<NativeBigNumber['divide']>[0]): CompatBigNumber {
+    return this.signedProduct(value, 'divide');
+  }
+
+  private signedProduct(
+    value: Parameters<NativeBigNumber['multiply']>[0],
+    operation: 'multiply' | 'divide'
   ): CompatBigNumber {
-    const x = new this(left);
-    const y = new this(right);
-    const result = x[operation](y);
-    const negative = x.isNegative() !== y.isNegative();
-    if (result.isZero()) return new this(negative ? '-0' : '0');
-    if (!result.isFinite() && !result.isNaN()) {
-      return new this(negative ? '-Infinity' : 'Infinity');
-    }
-    return new this(result);
+    const Ctor = this.constructor as typeof CompatBigNumber;
+    const operand = super.ensureBigNumber(value);
+    const result = super[operation](operand);
+    return new Ctor(super.withProductSign(result, operand, hasNegativeZeroInput(value)));
   }
 
   constructor(value?: ConstructorParameters<typeof NativeBigNumber>[0]) {
@@ -216,7 +222,7 @@ class CompatBigNumber extends NativeBigNumber {
       typeof value !== 'bigint' &&
       !isBigNumber(value)
     ) {
-      throw invalidDecimalArgument(String(value).replace(/^[+-]/, ''));
+      throw invalidConstructorArgument(String(value));
     }
     const parsed =
       typeof value === 'string'
@@ -266,7 +272,7 @@ class CompatBigNumber extends NativeBigNumber {
     const Ctor = this.constructor as CompatDecimalBigNumberCtor;
     const lower = new Ctor(min);
     const upper = new Ctor(max);
-    if (!lower.isNaN() && !upper.isNaN() && lower.compareTo(upper) > 0) {
+    if (lower.compareTo(upper) > 0) {
       throw invalidDecimalArgument(compatDecimalText(upper));
     }
     return new Ctor(super.clamp(lower, upper));
@@ -605,9 +611,7 @@ class CompatBigNumber extends NativeBigNumber {
   static isDecimal = function isDecimalInstance(value: unknown): boolean {
     return (
       value instanceof CompatBigNumber ||
-      (value !== null &&
-        value !== undefined &&
-        Reflect.get(Object(value), 'toStringTag') === '[object Decimal]')
+      (value as { toStringTag?: unknown } | null | undefined)?.toStringTag === '[object Decimal]'
     );
   };
 
@@ -711,7 +715,7 @@ export function compatDecimalResult(
     return value;
   }
   if (value instanceof NativeBigNumber) {
-    return new instanceCtor(value.toString());
+    return new instanceCtor(value);
   }
   if (Array.isArray(value)) {
     let changed = false;
