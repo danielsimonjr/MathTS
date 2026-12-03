@@ -15,7 +15,6 @@ import { toMathjsError } from './error-mapping.js';
 import { isBigNumber } from '@danielsimonjr/mathts-core';
 import { isMathjsIdentifierValue, toMathjsTypedError } from './mathjs-typed-errors.js';
 import * as mathFunctions from '@danielsimonjr/mathts-functions';
-import { defaultInstanceMember, moduleDefaults } from './named-instance-exports.js';
 
 type Scalar = unknown;
 type ScalarRecord = Record<string, Scalar>;
@@ -835,21 +834,3 @@ export function createCompatGeometry(options: CompatGeometryOptions): CompatGeom
     intersect: withMathjsDispatchErrors(intersect, scope),
   };
 }
-
-/** The functions behind the named `distance` / `intersect` exports (default config). */
-const namedGeometry = /* #__PURE__ */ createCompatGeometry({
-  config: moduleDefaults,
-  scope: defaultInstanceMember,
-});
-
-/**
- * Distance between two points, between a point and a line, or pairwise over a
- * list of points, as mathjs 15.3.0 computes it.
- */
-export const namedDistance: GeometryTypedFunction = namedGeometry.distance;
-
-/**
- * Intersection of two lines (2D or 3D) or of a line and a plane, as mathjs
- * 15.3.0 computes it. `null` when two lines do not meet.
- */
-export const namedIntersect: GeometryTypedFunction = namedGeometry.intersect;

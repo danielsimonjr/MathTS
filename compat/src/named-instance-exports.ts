@@ -9,10 +9,7 @@ import { createCompatRandomSources } from './compat-random-sources.js';
  * live here now; `src/index.ts` only re-exports them. Add a new wrapper group
  * as its own file under `src/` and re-export it from `src/index.ts`.
  *
- * `create` and `all` live in `src/index.js`; index binds them at module scope
- * with `bindDefaultInstanceSource`, so this module holds no import of
- * `./index.js` (runtime or type-only). Bind types live in `compat-types.ts`.
- * `getDefaultInstance` runs lazily, long after the bind.
+ * The named wrappers use the instance core lazily on first use.
  *
  * @packageDocumentation
  */
@@ -24,73 +21,21 @@ import {
   type PhysicsEvaluateOptions,
 } from '@danielsimonjr/mathts-functions';
 import { createChain } from './chain-create.js';
-import { createZetaFactorial, createZetaSmallerEq } from './mathjs-parity-1787-arithmetic.js';
-import type { BoundInstanceConfig, CompatCreate, CompatFactoryInput } from './compat-types.js';
-import {
-  createCompatBaseFormat,
-  createCompatFormat,
-  createCompatPrint,
-  createCompatString,
-} from './fraction-format-parity.js';
-import { withMathjsErrors } from './error-mapping.js';
+import { createCompatInstance, all } from './instance-core.js';
+import type { BoundInstanceConfig } from './compat-types.js';
+export { moduleDefaults } from './named-compat-defaults.js';
+import { moduleDefaults } from './named-compat-defaults.js';
 import { instanceSymbols } from './instance-symbols.js';
-import { bindDefaultInstanceResolver, defaultInstanceClass } from './default-instance-class.js';
-import {
-  createMathjsRange,
-  createMathjsRangeEvaluate,
-  createMathjsZeta,
-} from './mathjs-parity-1585.js';
-import {
-  namedSetCartesian,
-  namedSetDifference,
-  namedSetDistinct,
-  namedSetIntersect,
-  namedSetIsSubset,
-  namedSetMultiplicity,
-  namedSetPowerset,
-  namedSetSize,
-  namedSetSymDifference,
-  namedSetUnion,
-} from './mathjs-parity-set.js';
-
-let createInstance:
-  | ((factories: CompatFactoryInput, config: BoundInstanceConfig) => Record<string, unknown>)
-  | undefined;
-let allBundle: CompatFactoryInput | undefined;
-
-/**
- * Hand `create` and `all` over from `src/index.ts`, which calls this at module
- * scope right after their definitions. Called before any wrapper can run.
- */
-export function bindDefaultInstanceSource(create: CompatCreate, all: CompatFactoryInput): void {
-  createInstance = create as typeof createInstance;
-  allBundle = all;
-}
-
-const moduleDefaults = {
-  relTol: 1e-12,
-  absTol: 1e-15,
-  matrix: 'Matrix',
-  number: 'number',
-  numberFallback: 'number',
-  precision: 64,
-  predictable: false,
-  randomSeed: null,
-  legacySubset: false,
-} as const satisfies BoundInstanceConfig;
-
-export { moduleDefaults };
+import { defaultInstanceClass } from './default-instance-class.js';
 
 let defaultInstance: Record<string, unknown> | undefined;
 
 function getDefaultInstance(): Record<string, unknown> {
-  if (!createInstance || !allBundle) {
-    throw new Error('compat default instance source is not bound by src/index.ts');
-  }
-  return (defaultInstance ??= createInstance(allBundle, moduleDefaults));
+  return (defaultInstance ??= createCompatInstance(all, moduleDefaults) as unknown as Record<
+    string,
+    unknown
+  >);
 }
-
-bindDefaultInstanceResolver(getDefaultInstance);
 
 /**
  * The default compatibility instance, which is created on first use.
@@ -229,125 +174,7 @@ export {
   defaultRandomInt as randomInt,
 };
 
-const namedString = mathFunctions.factory_compatBridge.string as typeof mathFunctions.string;
-const namedCompatString = /* #__PURE__ */ createCompatString(namedString);
-const namedBin = /* #__PURE__ */ createCompatBaseFormat(
-  mathFunctions.bin as (...args: unknown[]) => string
-) as typeof mathFunctions.bin;
-const namedOct = /* #__PURE__ */ createCompatBaseFormat(
-  mathFunctions.oct as (...args: unknown[]) => string
-) as typeof mathFunctions.oct;
-const namedHex = /* #__PURE__ */ createCompatBaseFormat(
-  mathFunctions.hex as (...args: unknown[]) => string
-) as typeof mathFunctions.hex;
-const namedFormat = /* #__PURE__ */ createCompatFormat(mathFunctions.format);
-const namedPrint = /* #__PURE__ */ createCompatPrint(
-  mathFunctions.print as (template: string, values: unknown, options?: unknown) => string,
-  mathFunctions.format
-);
-const namedCompareText = mathFunctions.factory_compatBridge.compareText as {
-  (left: string, right: string): number;
-  (left: unknown, right: unknown): unknown;
-};
-const namedEqualText = mathFunctions.factory_compatBridge.equalText as {
-  (left: string, right: string): boolean;
-  (left: unknown, right: unknown): unknown;
-};
-const namedCombinationsWithRep = mathFunctions.factory_compatBridge
-  .combinationsWithRep as typeof mathFunctions.combinationsWithRep;
-const namedCombinations = /* #__PURE__ */ withMathjsErrors(
-  mathFunctions.factory_compatBridge.combinations as typeof mathFunctions.combinations
-);
-/** The declared type of `xgcd`, a function of the default instance (#1787). */
-export type NamedXgcd = (a: unknown, b: unknown) => unknown[] | mathFunctions.BridgeMatrix;
-const namedPermutations = /* #__PURE__ */ withMathjsErrors(
-  mathFunctions.factory_compatBridge.permutations as typeof mathFunctions.permutations
-);
-const namedLgamma = /* #__PURE__ */ withMathjsErrors(
-  mathFunctions.factory_compatBridge.lgamma as (
-    ...args: unknown[]
-  ) => ReturnType<typeof mathFunctions.lgamma>
-);
-const namedToBest = mathFunctions.factory_compatBridge.toBest as (
-  ...args: unknown[]
-) => ReturnType<typeof mathFunctions.toBest>;
-
-const g18Typed = mathFunctions.factory_compatBridge.createCompatTyped();
-const parityIsBounded = Reflect.get(mathFunctions, 'isBounded') as (x: unknown) => boolean;
-const parityIsNegative = Reflect.get(mathFunctions, 'isNegative') as (x: unknown) => boolean;
-
-type G18ParityConfig = { relTol?: number; number?: string };
-
-function mathjsZetaDeps(config: () => G18ParityConfig) {
-  return {
-    typed: g18Typed,
-    config,
-    multiply: mathFunctions.multiplyScalar,
-    pow: mathFunctions.pow,
-    divide: mathFunctions.divideScalar,
-    factorial: createZetaFactorial(mathFunctions.factorial as (...args: unknown[]) => unknown),
-    equal: mathFunctions.equal,
-    smallerEq: createZetaSmallerEq(mathFunctions.smallerEq as (a: unknown, b: unknown) => boolean),
-    isBounded: parityIsBounded,
-    isNegative: parityIsNegative,
-    gamma: mathFunctions.gamma,
-    sin: mathFunctions.sin,
-    subtract: mathFunctions.subtractScalar,
-    add: mathFunctions.addScalar,
-    Complex: instanceSymbols.Complex,
-    BigNumber: instanceSymbols.BigNumber,
-    pi: instanceSymbols.PI,
-  };
-}
-
-type RangeFn = ((...args: unknown[]) => unknown) & { signatures?: Record<string, unknown> };
-
-/** Instance overrides for #1585 (mathjs zeta / range adapters). */
-export function g18InstanceOverrides(config: () => G18ParityConfig): {
-  zeta: ReturnType<typeof createMathjsZeta>;
-  range: ReturnType<typeof createMathjsRange>;
-  rangeEvaluate: ReturnType<typeof createMathjsRangeEvaluate>;
-} {
-  const range = createMathjsRange({
-    nativeRange: mathFunctions.range as RangeFn,
-    config,
-    typed: g18Typed,
-  });
-  return {
-    zeta: createMathjsZeta(mathjsZetaDeps(config)),
-    range,
-    rangeEvaluate: createMathjsRangeEvaluate(range, g18Typed),
-  };
-}
-
-const namedZeta = createMathjsZeta(mathjsZetaDeps(() => mathFunctions.config() as G18ParityConfig));
-
-export {
-  namedBin as bin,
-  namedOct as oct,
-  namedHex as hex,
-  namedFormat as format,
-  namedPrint as print,
-  namedCompatString as string,
-  namedSetUnion as setUnion,
-  namedSetCartesian as setCartesian,
-  namedSetDifference as setDifference,
-  namedSetDistinct as setDistinct,
-  namedSetIntersect as setIntersect,
-  namedSetIsSubset as setIsSubset,
-  namedSetMultiplicity as setMultiplicity,
-  namedSetPowerset as setPowerset,
-  namedSetSize as setSize,
-  namedSetSymDifference as setSymDifference,
-  namedCompareText as compareText,
-  namedEqualText as equalText,
-  namedToBest as toBest,
-  namedPermutations as permutations,
-  namedCombinations as combinations,
-  namedCombinationsWithRep as combinationsWithRep,
-  namedLgamma as lgamma,
-  namedZeta as zeta,
-};
+export * from './instance-shared-overrides.js';
 
 /** Embedded documentation — byte-identical to mathjs 15.3.0 `create(all).docs` (#G12 F5). */
 export const docs = mathjsDocs1530 as Record<string, unknown>;
@@ -402,33 +229,69 @@ type Symbols = typeof instanceSymbols;
  */
 // The expression node classes. Those of an instance evaluate in the scope of that
 // instance, under the mathjs policy; the named ones are those of the default instance.
-export const Node: Symbols['Node'] = /* #__PURE__ */ defaultInstanceClass('Node');
-export const AccessorNode: Symbols['AccessorNode'] =
-  /* #__PURE__ */ defaultInstanceClass('AccessorNode');
-export const ArrayNode: Symbols['ArrayNode'] = /* #__PURE__ */ defaultInstanceClass('ArrayNode');
-export const AssignmentNode: Symbols['AssignmentNode'] =
-  /* #__PURE__ */ defaultInstanceClass('AssignmentNode');
-export const BlockNode: Symbols['BlockNode'] = /* #__PURE__ */ defaultInstanceClass('BlockNode');
-export const ConditionalNode: Symbols['ConditionalNode'] =
-  /* #__PURE__ */ defaultInstanceClass('ConditionalNode');
-export const ConstantNode: Symbols['ConstantNode'] =
-  /* #__PURE__ */ defaultInstanceClass('ConstantNode');
+export const Node: Symbols['Node'] = /* #__PURE__ */ defaultInstanceClass(
+  'Node',
+  getDefaultInstance
+);
+export const AccessorNode: Symbols['AccessorNode'] = /* #__PURE__ */ defaultInstanceClass(
+  'AccessorNode',
+  getDefaultInstance
+);
+export const ArrayNode: Symbols['ArrayNode'] = /* #__PURE__ */ defaultInstanceClass(
+  'ArrayNode',
+  getDefaultInstance
+);
+export const AssignmentNode: Symbols['AssignmentNode'] = /* #__PURE__ */ defaultInstanceClass(
+  'AssignmentNode',
+  getDefaultInstance
+);
+export const BlockNode: Symbols['BlockNode'] = /* #__PURE__ */ defaultInstanceClass(
+  'BlockNode',
+  getDefaultInstance
+);
+export const ConditionalNode: Symbols['ConditionalNode'] = /* #__PURE__ */ defaultInstanceClass(
+  'ConditionalNode',
+  getDefaultInstance
+);
+export const ConstantNode: Symbols['ConstantNode'] = /* #__PURE__ */ defaultInstanceClass(
+  'ConstantNode',
+  getDefaultInstance
+);
 export const FunctionAssignmentNode: Symbols['FunctionAssignmentNode'] =
-  /* #__PURE__ */ defaultInstanceClass('FunctionAssignmentNode');
-export const FunctionNode: Symbols['FunctionNode'] =
-  /* #__PURE__ */ defaultInstanceClass('FunctionNode');
-export const IndexNode: Symbols['IndexNode'] = /* #__PURE__ */ defaultInstanceClass('IndexNode');
-export const ObjectNode: Symbols['ObjectNode'] = /* #__PURE__ */ defaultInstanceClass('ObjectNode');
-export const OperatorNode: Symbols['OperatorNode'] =
-  /* #__PURE__ */ defaultInstanceClass('OperatorNode');
-export const ParenthesisNode: Symbols['ParenthesisNode'] =
-  /* #__PURE__ */ defaultInstanceClass('ParenthesisNode');
-export const RangeNode: Symbols['RangeNode'] = /* #__PURE__ */ defaultInstanceClass('RangeNode');
-export const RelationalNode: Symbols['RelationalNode'] =
-  /* #__PURE__ */ defaultInstanceClass('RelationalNode');
-export const SymbolNode: Symbols['SymbolNode'] = /* #__PURE__ */ defaultInstanceClass('SymbolNode');
+  /* #__PURE__ */ defaultInstanceClass('FunctionAssignmentNode', getDefaultInstance);
+export const FunctionNode: Symbols['FunctionNode'] = /* #__PURE__ */ defaultInstanceClass(
+  'FunctionNode',
+  getDefaultInstance
+);
+export const IndexNode: Symbols['IndexNode'] = /* #__PURE__ */ defaultInstanceClass(
+  'IndexNode',
+  getDefaultInstance
+);
+export const ObjectNode: Symbols['ObjectNode'] = /* #__PURE__ */ defaultInstanceClass(
+  'ObjectNode',
+  getDefaultInstance
+);
+export const OperatorNode: Symbols['OperatorNode'] = /* #__PURE__ */ defaultInstanceClass(
+  'OperatorNode',
+  getDefaultInstance
+);
+export const ParenthesisNode: Symbols['ParenthesisNode'] = /* #__PURE__ */ defaultInstanceClass(
+  'ParenthesisNode',
+  getDefaultInstance
+);
+export const RangeNode: Symbols['RangeNode'] = /* #__PURE__ */ defaultInstanceClass(
+  'RangeNode',
+  getDefaultInstance
+);
+export const RelationalNode: Symbols['RelationalNode'] = /* #__PURE__ */ defaultInstanceClass(
+  'RelationalNode',
+  getDefaultInstance
+);
+export const SymbolNode: Symbols['SymbolNode'] = /* #__PURE__ */ defaultInstanceClass(
+  'SymbolNode',
+  getDefaultInstance
+);
 
-export * from './named-symbols.js';
 export * from './native-factory-exports.js';
 export * from './constant-factory-exports.js';
 export * from './named-physical-constants.generated.js';

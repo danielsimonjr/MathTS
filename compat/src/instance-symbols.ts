@@ -15,6 +15,7 @@ import { factory_compatBridge, Help, num, den } from '@danielsimonjr/mathts-func
 import { isDenseMatrix, isSparseMatrix, isMatrix } from '@danielsimonjr/mathts-matrix';
 import { callableWithoutNew, newOperatorGuard } from './constructors-without-new.js';
 import {
+  bindCompatMatrixPromotion,
   buildCompatMatrixWrappers,
   wrapCompatIndexClass,
   type MatrixCtorForCompat,
@@ -59,6 +60,7 @@ export const compatMatrixConstructors = buildCompatMatrixWrappers(
   },
   defaultSparseBignumber
 );
+bindCompatMatrixPromotion(compatMatrixConstructors);
 
 const CompatIndex = wrapCompatIndexClass(
   constructors.Index,

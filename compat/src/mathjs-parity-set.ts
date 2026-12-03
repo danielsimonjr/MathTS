@@ -11,7 +11,7 @@
  * @packageDocumentation
  */
 import type * as mathFunctions from '@danielsimonjr/mathts-functions';
-import type { CompatCreate, CompatFactoryInput } from './compat-types.js';
+import { createSelectedCompatInstance } from './selected-compat-instance.js';
 import {
   setCartesianDependencies,
   setDifferenceDependencies,
@@ -40,16 +40,10 @@ export type MathjsFactorySetOps = Pick<
   | 'setUnion'
 >;
 
-let createInstance: CompatCreate | undefined;
-
 let cached: MathjsFactorySetOps | undefined;
 
 function getFactorySetOps(): MathjsFactorySetOps {
-  if (!createInstance) {
-    throw new Error('compat factory set source is not bound by src/index.ts');
-  }
-  const create = createInstance as (factories: CompatFactoryInput) => Record<string, unknown>;
-  return (cached ??= create({
+  return (cached ??= createSelectedCompatInstance({
     setCartesianDependencies,
     setDifferenceDependencies,
     setDistinctDependencies,
@@ -63,52 +57,81 @@ function getFactorySetOps(): MathjsFactorySetOps {
   }) as MathjsFactorySetOps);
 }
 
-/**
- * Receive `create` from `src/index.ts` at module bind time and materialize set factories.
- *
- * @param create - The compat `create` function.
- */
-export function bindMathjsFactorySetSource(create: CompatCreate): void {
-  createInstance = create;
-  const ops = getFactorySetOps();
-  namedSetCartesian = ops.setCartesian;
-  namedSetDifference = ops.setDifference;
-  namedSetDistinct = ops.setDistinct;
-  namedSetIntersect = ops.setIntersect;
-  namedSetIsSubset = ops.setIsSubset;
-  namedSetMultiplicity = ops.setMultiplicity;
-  namedSetPowerset = ops.setPowerset;
-  namedSetSize = ops.setSize;
-  namedSetSymDifference = ops.setSymDifference;
-  namedSetUnion = ops.setUnion;
+const lazySetOperations = new WeakSet<Function>();
+
+/** Whether a set function delegates to factories on first use. */
+export function isLazySetOperation(value: Function): boolean {
+  return lazySetOperations.has(value);
+}
+
+/** Defer callable and reflective access to a set function until its first use. */
+export function deferSetFunction<T extends (...args: never[]) => unknown>(build: () => T): T {
+  let value: T | undefined;
+  const resolve = () => (value ??= build());
+  const target = function (...args: unknown[]) {
+    return Reflect.apply(resolve(), undefined, args);
+  } as unknown as T;
+  const proxy = new Proxy(target, {
+    apply: (_target, receiver, args) => Reflect.apply(resolve(), receiver, args),
+    construct: (_target, args, newTarget) => Reflect.construct(resolve(), args, newTarget),
+    get: (_target, key) =>
+      key === 'prototype' ? Reflect.get(target, key) : Reflect.get(resolve(), key),
+    has: (_target, key) => key === 'prototype' || Reflect.has(resolve(), key),
+    ownKeys: () => [...new Set([...Reflect.ownKeys(resolve()), 'prototype'])],
+    getOwnPropertyDescriptor: (_target, key) => {
+      if (key === 'prototype') return Reflect.getOwnPropertyDescriptor(target, key);
+      const descriptor = Reflect.getOwnPropertyDescriptor(resolve(), key);
+      return descriptor && { ...descriptor, configurable: true };
+    },
+  });
+  // The expression evaluator checks this identity when it installs scope functions.
+  // Answer from the stand-in so installing the scope does not activate the set factories.
+  target.prototype.constructor = proxy;
+  return proxy;
+}
+
+function lazySetOperation<K extends keyof MathjsFactorySetOps>(name: K): MathjsFactorySetOps[K] {
+  const proxy = deferSetFunction(() => getFactorySetOps()[name]);
+  lazySetOperations.add(proxy);
+  return proxy;
 }
 
 /** Cartesian product of two (multi)sets with mathjs `compareNatural` ordering. */
-export let namedSetCartesian: MathjsFactorySetOps['setCartesian'];
+export const namedSetCartesian: MathjsFactorySetOps['setCartesian'] =
+  /* #__PURE__ */ lazySetOperation('setCartesian');
 
 /** Difference of two (multi)sets with mathjs `compareNatural` ordering. */
-export let namedSetDifference: MathjsFactorySetOps['setDifference'];
+export const namedSetDifference: MathjsFactorySetOps['setDifference'] =
+  /* #__PURE__ */ lazySetOperation('setDifference');
 
 /** Distinct multiset elements with mathjs `compareNatural` ordering. */
-export let namedSetDistinct: MathjsFactorySetOps['setDistinct'];
+export const namedSetDistinct: MathjsFactorySetOps['setDistinct'] =
+  /* #__PURE__ */ lazySetOperation('setDistinct');
 
 /** Intersection of two (multi)sets with mathjs `compareNatural` ordering. */
-export let namedSetIntersect: MathjsFactorySetOps['setIntersect'];
+export const namedSetIntersect: MathjsFactorySetOps['setIntersect'] =
+  /* #__PURE__ */ lazySetOperation('setIntersect');
 
 /** Subset test using mathjs `compareNatural` equality. */
-export let namedSetIsSubset: MathjsFactorySetOps['setIsSubset'];
+export const namedSetIsSubset: MathjsFactorySetOps['setIsSubset'] =
+  /* #__PURE__ */ lazySetOperation('setIsSubset');
 
 /** Element multiplicity using mathjs `compareNatural` equality. */
-export let namedSetMultiplicity: MathjsFactorySetOps['setMultiplicity'];
+export const namedSetMultiplicity: MathjsFactorySetOps['setMultiplicity'] =
+  /* #__PURE__ */ lazySetOperation('setMultiplicity');
 
 /** Powerset of a (multi)set with mathjs `compareNatural` ordering. */
-export let namedSetPowerset: MathjsFactorySetOps['setPowerset'];
+export const namedSetPowerset: MathjsFactorySetOps['setPowerset'] =
+  /* #__PURE__ */ lazySetOperation('setPowerset');
 
 /** Multiset size, with unique mode ordered by mathjs `compareNatural`. */
-export let namedSetSize: MathjsFactorySetOps['setSize'];
+export const namedSetSize: MathjsFactorySetOps['setSize'] =
+  /* #__PURE__ */ lazySetOperation('setSize');
 
 /** Symmetric difference of two (multi)sets with mathjs `compareNatural` ordering. */
-export let namedSetSymDifference: MathjsFactorySetOps['setSymDifference'];
+export const namedSetSymDifference: MathjsFactorySetOps['setSymDifference'] =
+  /* #__PURE__ */ lazySetOperation('setSymDifference');
 
 /** Union of two (multi)sets with mathjs `compareNatural` ordering. */
-export let namedSetUnion: MathjsFactorySetOps['setUnion'];
+export const namedSetUnion: MathjsFactorySetOps['setUnion'] =
+  /* #__PURE__ */ lazySetOperation('setUnion');
