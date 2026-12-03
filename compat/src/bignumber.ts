@@ -18,6 +18,8 @@ type DecimalInput = ConstructorParameters<typeof NativeBigNumber>[0];
 // Native decimals canonicalize zero. Keep its sign on compatibility values only.
 const negativeZeros = new WeakSet<NativeBigNumber>();
 
+export const decimalNotationDefaults = { toExpNeg: -7, toExpPos: 21 };
+
 /** Exact decimal input for adapters where arithmetic distinguishes the two zeros. */
 export function compatDecimalText(value: { toString(): string }): string {
   return value instanceof CompatBigNumber && negativeZeros.has(value) ? '-0' : value.toString();
@@ -170,6 +172,9 @@ function fixedHexFromScientific(text: string, precision: number): string {
 
 /** A MathTS decimal with the default string notation used by mathjs. */
 class CompatBigNumber extends NativeBigNumber {
+  static toExpNeg = decimalNotationDefaults.toExpNeg;
+  static toExpPos = decimalNotationDefaults.toExpPos;
+
   declare absoluteValue: NativeBigNumber['abs'];
   declare comparedTo: NativeBigNumber['cmp'];
   declare dp: NativeBigNumber['decimalPlaces'];
@@ -478,7 +483,8 @@ class CompatBigNumber extends NativeBigNumber {
   }
 
   override toString(): string {
-    return this.e <= -7 || this.e >= 21 ? this.toExponential() : this.toFixed();
+    const { toExpNeg, toExpPos } = this.constructor as typeof CompatBigNumber;
+    return super.formatNotation(toExpNeg, toExpPos);
   }
 
   /** Return the largest Decimal value, with positive zero above negative zero. */
@@ -842,7 +848,7 @@ for (const name of Object.getOwnPropertyNames(NativeBigNumber.prototype)) {
 // mathjs 15.3.0 (decimal.js): `valueOf` is the decimal string, not a JS number.
 Object.defineProperty(CompatBigNumber.prototype, 'valueOf', {
   value(this: CompatBigNumber): string {
-    return compatDecimalText(this);
+    return negativeZeros.has(this) ? `-${this.toString()}` : this.toString();
   },
   writable: true,
   configurable: true,

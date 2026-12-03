@@ -1,0 +1,1 @@
+- Added per-constructor Decimal exponent notation fields that delegate number formatting to native BigNumber.

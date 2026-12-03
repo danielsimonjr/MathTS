@@ -8,6 +8,7 @@ import { runWithConfig } from '@danielsimonjr/mathts-functions';
 import {
   BigNumber as CompatBigNumber,
   compatDecimalResult,
+  decimalNotationDefaults,
   installDecimalMethodAliases,
 } from './bignumber.js';
 
@@ -97,6 +98,9 @@ export function createInstanceBigNumberClass(
   // MathJS leaves the initial configuration readable and validates it when the
   // Decimal factory is used. The constructor name is part of the shim surface.
   class Decimal extends CompatBigNumber {
+    static override toExpNeg = decimalNotationDefaults.toExpNeg;
+    static override toExpPos = decimalNotationDefaults.toExpPos;
+
     constructor(...args: ConstructorParameters<typeof CompatBigNumber>) {
       readPrecision();
       super(...args);
