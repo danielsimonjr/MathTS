@@ -27,6 +27,7 @@ import { compatMatrixConstructors, instanceSymbols } from './instance-symbols.js
 import { compatPartitionSelect } from './compat-partition-select.js';
 import { compatFlatten } from './compat-flatten.js';
 import { setCompatSparseBignumberFactory } from './compat-sparse-matrix.js';
+import { lazyDefaultObject } from './lazy-default-object.js';
 import * as allFactories from './all-factories.js';
 import { isBigNumberLike } from './foreign-decimal.js';
 import { toMathjsTypedError, type TypedErrorBoundaryOptions } from './mathjs-typed-errors.js';
@@ -233,6 +234,14 @@ const defaultConfig: MathJSConfig = {
   // to the default and printed the deprecation warning.
   randomSeed: null,
 };
+
+/** Read the native settings that provide defaults for a compatibility instance. */
+function readCompatibilityDefaults(): MathJSConfig {
+  const defaults: MathJSConfig = { ...mathFunctions.config(), ...defaultConfig };
+  // Include native-only settings only when the caller explicitly supplies them.
+  delete defaults.deterministic;
+  return defaults;
+}
 
 /** BigNumber ctor used for promotion in instance-scoped wrappers (#1780). */
 /** When false, wrapped calls skip `runWithConfig` (instance config unchanged since create). */
@@ -700,12 +709,7 @@ export function create(
     return selected as MathInstance;
   }
 
-  const defaultsAtCreate: MathJSConfig = {
-    ...mathFunctions.config(),
-    ...defaultConfig,
-  };
-  // Native-only defaults belong to the compatibility config only when explicitly supplied.
-  delete defaultsAtCreate.deterministic;
+  const defaultsAtCreate = readCompatibilityDefaults();
   const configBaseline: MathJSConfig = {
     ...defaultsAtCreate,
     ...config,
@@ -2191,8 +2195,18 @@ export { namedSparse as sparse, namedMatrix as matrix };
 export { computePool } from '@danielsimonjr/mathts-parallel';
 
 /** Default mathjs instance (`defaultInstance.js` redirect in the unit-test harness). */
-const defaultMathInstance = create(all);
-setCompatSparseBignumberFactory(defaultMathInstance.bignumber as (value: unknown) => unknown);
+// Capture defaults at import time, as with the previous eager default instance.
+const defaultInstanceConfig = readCompatibilityDefaults();
+let sparseBignumber: ((value: unknown) => unknown) | undefined;
+const defaultMathInstance = /* #__PURE__ */ lazyDefaultObject(() => {
+  const instance = create(all, defaultInstanceConfig);
+  sparseBignumber = instance.bignumber as (value: unknown) => unknown;
+  return instance;
+});
+setCompatSparseBignumberFactory((value) => {
+  const convert = sparseBignumber ?? defaultMathInstance.bignumber;
+  return (convert as (operand: unknown) => unknown)(value);
+});
 export default defaultMathInstance;
 
 export { compatTo as to };
