@@ -86,6 +86,9 @@ export type NamedSparseMatrix = typeof NativeSparseMatrix &
       | false,
     datatype?: string
   ) => InstanceType<BridgeSparseConstructor>) & {
+    fromJSON(
+      json: SparseColumnStorage & { mathjs?: 'SparseMatrix' }
+    ): InstanceType<BridgeSparseConstructor>;
     fromDense(dense: DenseInput, dropTolerance?: number): NativeSparseMatrix;
   };
 
@@ -102,6 +105,12 @@ export function createNamedSparseMatrix(readTolerances: ReadTolerances): NamedSp
     return NativeSparseMatrix.fromDense(native, dropTolerance);
   }
 
+  const fromJSON = (
+    json: SparseColumnStorage | Parameters<typeof NativeSparseMatrix.fromJSON>[0]
+  ) =>
+    'mathts' in json && json.mathts === 'SparseMatrix'
+      ? NativeSparseMatrix.fromJSON(json)
+      : Reflect.construct(CompatSparse, [json]);
   const named: typeof NativeSparseMatrix = new Proxy(NativeSparseMatrix, {
     construct(target, args: unknown[], newTarget) {
       if (newTarget === named) {
@@ -132,6 +141,7 @@ export function createNamedSparseMatrix(readTolerances: ReadTolerances): NamedSp
       return Reflect.construct(target, args, newTarget);
     },
     get(target, key, receiver) {
+      if (key === 'fromJSON') return fromJSON;
       if (key === 'fromDense') return fromDense;
       if (key === Symbol.hasInstance) {
         return function (this: unknown, value: unknown): boolean {

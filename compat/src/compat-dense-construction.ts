@@ -8,6 +8,7 @@ type NativeDenseArgs = ConstructorParameters<typeof NativeDenseMatrix>;
 
 /** The MathJS constructor input and MathTS dimension overload. */
 export type NamedDenseMatrix = Pick<typeof NativeDenseMatrix, keyof typeof NativeDenseMatrix> & {
+  fromJSON(json: DenseStorage & { mathjs?: 'DenseMatrix' }): CompatDenseResult;
   new (
     data?: unknown[] | CompatDenseResult | NativeDenseMatrix | DenseStorage | null,
     datatype?: string
@@ -23,6 +24,10 @@ export type NamedDenseMatrix = Pick<typeof NativeDenseMatrix, keyof typeof Nativ
 /** Use the instance matrix model for the MathJS constructor signature. */
 export function createNamedDenseMatrix(): NamedDenseMatrix {
   const CompatDense = instanceSymbols.DenseMatrix;
+  const fromJSON = (json: DenseStorage | Parameters<typeof NativeDenseMatrix.fromJSON>[0]) =>
+    'mathts' in json && json.mathts === 'DenseMatrix'
+      ? NativeDenseMatrix.fromJSON(json)
+      : Reflect.construct(CompatDense, [json]);
   const named: typeof NativeDenseMatrix = new Proxy(NativeDenseMatrix, {
     construct(target, args: unknown[], newTarget) {
       if (newTarget !== named || typeof args[1] === 'number') {
@@ -32,6 +37,7 @@ export function createNamedDenseMatrix(): NamedDenseMatrix {
       return Reflect.construct(CompatDense, [data || undefined, datatype]);
     },
     get(target, key, receiver) {
+      if (key === 'fromJSON') return fromJSON;
       if (key === Symbol.hasInstance) {
         return function (this: unknown, value: unknown): boolean {
           return (

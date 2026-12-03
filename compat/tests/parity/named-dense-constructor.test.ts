@@ -50,3 +50,30 @@ it('passes a named dense value to the native sparse static converter', () => {
   const sparse = SparseMatrix.fromDense(new DenseMatrix([[0, 0.01, 3]]), 0.1);
   expect(sparse.toArray()).toEqual([[0, 0, 3]]);
 });
+
+it('reconstructs MathJS and native matrices through the named static methods', () => {
+  const dense = {
+    mathjs: 'DenseMatrix' as const,
+    data: [[1, 2]],
+    size: [1, 2],
+    datatype: 'number',
+  };
+  const sparse = {
+    mathjs: 'SparseMatrix' as const,
+    values: [2],
+    index: [0],
+    ptr: [0, 1],
+    size: [1, 1],
+    datatype: 'number',
+  };
+  const denseValue = DenseMatrix.fromJSON(dense);
+  const sparseValue = SparseMatrix.fromJSON(sparse);
+  expect(denseValue.size()).toEqual([1, 2]);
+  expect(sparseValue.size()).toEqual([1, 1]);
+  expect(denseValue.toJSON()).toEqual(dense);
+  expect(sparseValue.toJSON()).toEqual(sparse);
+  const nativeDense = DenseMatrix.fromArray([[1, 2]]).toJSON();
+  const nativeSparse = SparseMatrix.fromDense(DenseMatrix.fromArray([[0, 2]])).toJSON();
+  expect(DenseMatrix.fromJSON(nativeDense).toJSON()).toEqual(nativeDense);
+  expect(SparseMatrix.fromJSON(nativeSparse).toJSON()).toEqual(nativeSparse);
+});
