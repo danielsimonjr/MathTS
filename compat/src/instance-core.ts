@@ -83,6 +83,7 @@ import {
 import { isMathjsFraction, mathjsFractionClass } from './mathjs-fraction-class.js';
 import {
   wireMathjsInstanceApi,
+  type CompatCompileWithOptions,
   type CompatEvaluateWithOptions,
   type CompatExpressionLayers,
   type WiredCompatInstance,
@@ -250,7 +251,8 @@ interface MathInstanceOverrides {
   typed: WiredCompatInstance['typed'];
   /** Compile an expression or a collection of expressions in this instance. */
   compile: WiredCompatInstance['compile'];
-  compileExpr: WiredCompatInstance['compile'];
+  /** Compile expressions with explicit compatibility policy options. */
+  compileExpr: CompatCompileWithOptions;
   /** Evaluate an expression or a collection of expressions in this instance. */
   evaluate: WiredCompatInstance['evaluate'];
   /** Evaluate with an explicit compatibility expression policy. */

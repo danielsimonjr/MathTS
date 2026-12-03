@@ -58,7 +58,9 @@ export function defaultInstanceMember(name: string): unknown {
   return Reflect.get(getDefaultInstance(), name);
 }
 
-function forwardExpression(name: 'evaluate' | 'evaluateWithOptions' | 'compile' | 'parser') {
+function forwardExpression(
+  name: 'evaluate' | 'evaluateWithOptions' | 'compile' | 'compileExpr' | 'parser'
+) {
   return {
     [name](_input: unknown, _options: unknown) {
       return (getDefaultInstance()[name] as (...args: unknown[]) => unknown)(...arguments);
@@ -75,7 +77,12 @@ export const evaluateWithOptions = /* #__PURE__ */ forwardExpression(
 ) as MathInstance['evaluateWithOptions'];
 
 /** Compile an expression or a collection in the default compatibility instance. */
-const compile = /* #__PURE__ */ forwardExpression('compile') as typeof mathFunctions.compile;
+const compile = /* #__PURE__ */ forwardExpression('compile') as MathInstance['compile'];
+
+/** Compile with explicit policy options on the default compatibility instance. */
+export const namedCompileExpr = /* #__PURE__ */ forwardExpression(
+  'compileExpr'
+) as MathInstance['compileExpr'];
 
 /** Parse an expression into a mathjs-compatible syntax tree. */
 const defaultParse = /* #__PURE__ */ new Proxy(mathFunctions.parse, {
