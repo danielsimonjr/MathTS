@@ -6,6 +6,7 @@ import { toMathjsTypedError } from './mathjs-typed-errors.js';
 import { CompatComplexBase } from './mathjs-complex-prototype.js';
 import type { Complex } from '@danielsimonjr/mathts-core';
 import { compatTrigSignatures } from './complex-trig-signatures.js';
+import { editSignatureTable, type SignatureContext } from './mathjs-dispatch-signatures.js';
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
 import { compatHelpDocForSearch, createCompatHelpClass } from './compat-help.js';
 import { assertDependencies, type JsonTypeTag } from '@danielsimonjr/mathts-core/internal';
@@ -129,7 +130,24 @@ const mathjsCreateIsNumeric: CompatFactoryExports['createIsNumeric'] = factories
 const mathjsCreateIsPositive: CompatFactoryExports['createIsPositive'] = factories.createIsPositive;
 const mathjsCreateIsPrime: CompatFactoryExports['createIsPrime'] = factories.createIsPrime;
 const mathjsCreateLgamma: CompatFactoryExports['createLgamma'] = factories.createLgamma;
-const mathjsCreateLog10: CompatFactoryExports['createLog10'] = factories.createLog10;
+const mathjsCreateLog10 = /* #__PURE__ */ factory(
+  factories.createLog10.fn,
+  factories.createLog10.dependencies,
+  (scope: Record<string, unknown>) => {
+    const context: SignatureContext = {
+      call: (name, ...args) =>
+        Reflect.apply(scope[name] as (...a: unknown[]) => unknown, scope, args),
+      construct: (name, ...args) =>
+        Reflect.construct(scope[name] as new (...a: unknown[]) => object, args),
+      config: (key) => (scope.config as Record<string, unknown>)[key],
+    };
+    const typed = new Proxy(scope.typed as (...args: unknown[]) => unknown, {
+      apply: (target, receiver, args) =>
+        Reflect.apply(target, receiver, editSignatureTable(args, context)),
+    });
+    return factories.createLog10({ ...scope, typed });
+  }
+) as CompatFactoryExports['createLog10'];
 const mathjsCreateLog2: CompatFactoryExports['createLog2'] = factories.createLog2;
 const mathjsCreateMultiplyScalar: CompatFactoryExports['createMultiplyScalar'] =
   factories.createMultiplyScalar;

@@ -71,6 +71,7 @@ export const FACTORY_DIAGNOSTIC_ORDER: Readonly<Record<string, readonly string[]
     'isZero',
     'isNumeric',
   ],
+  createLog10: ['typed', 'config', 'Complex'],
   createMad: ['typed', 'abs', 'map', 'median', 'subtract'],
   createMatrix: ['typed', 'Matrix', 'DenseMatrix', 'SparseMatrix'],
   createMatrixFromColumns: ['typed', 'matrix', 'flatten', 'size'],

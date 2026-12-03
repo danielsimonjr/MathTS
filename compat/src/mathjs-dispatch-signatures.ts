@@ -14,6 +14,8 @@ import { BigNumber as NativeBigNumber, Complex } from '@danielsimonjr/mathts-cor
 import { tryDecimalJsBinary } from './mathjs-parity-1787-arithmetic.js';
 import { compatComplexPow } from './mathjs-compat-pow.js';
 import { isBigNumberLike } from './mathjs-parity-g02.js';
+import { complexJsLog } from './complex-js-inverse-hyperbolic.js';
+import { complexJsDivide } from './mathjs-complex.js';
 
 /** What an implementation of {@link SignatureEdit.replace} can reach. */
 export interface SignatureContext {
@@ -23,6 +25,12 @@ export interface SignatureContext {
   construct(name: string, ...args: unknown[]): unknown;
   /** A field of the live config of the instance. */
   config(key: string): unknown;
+}
+
+function complexLog10(context: SignatureContext, re: number, im: number): unknown {
+  const logarithm = complexJsLog(re, im);
+  const result = complexJsDivide(logarithm, { re: Math.LN10, im: 0 });
+  return context.construct('Complex', result.re, result.im);
 }
 
 type Implementation = (...args: never[]) => unknown;
@@ -338,6 +346,19 @@ const SIGNATURE_EDITS: Readonly<Record<string, SignatureEdit>> = {
         }
         return (original as (a: unknown, b: unknown) => unknown)(x, n);
       },
+    },
+  },
+  log10: {
+    replace: {
+      number: (context, original) => (x: number) =>
+        x >= 0 || context.config('predictable') === true
+          ? (original as (value: number) => unknown)(x)
+          : complexLog10(context, x, 0),
+      BigNumber: (context, original) => (x: DecimalLike) =>
+        !x.isNegative() || context.config('predictable') === true
+          ? (original as (value: DecimalLike) => unknown)(x)
+          : complexLog10(context, x.toNumber(), 0),
+      Complex: (context) => (x: Complex) => complexLog10(context, x.re, x.im),
     },
   },
   nthRoot: {
