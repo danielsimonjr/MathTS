@@ -3,7 +3,7 @@
  * MathTS factories call core Fraction APIs (`isPositive()`, …). Shim the compat
  * surface so mathjs-tagged fraction.js instances follow mathjs rules (#1779 / G03).
  */
-import { withTypedSurface } from './function-metadata.js';
+import { setFunctionMetadata, withTypedSurface } from './function-metadata.js';
 import type { TypedFunction } from '@danielsimonjr/mathts-core';
 import { isMatrix } from '@danielsimonjr/mathts-core';
 import { deepMap } from '@danielsimonjr/mathts-core/internal';
@@ -47,16 +47,14 @@ export function wrapUnaryForMathjsFraction(
   fn: TypedFunction,
   onFraction: (x: MathjsFraction) => unknown
 ): TypedFunction {
-  const shim = function (this: unknown, ...args: unknown[]): unknown {
-    if (args.length === 1 && isMathjsFraction(args[0])) {
-      return onFraction(args[0]);
+  const shim = function (this: unknown, value: unknown): unknown {
+    if (arguments.length === 1) {
+      if (isMathjsFraction(value)) return onFraction(value);
+      if (isCollection(value)) return deepMap(value, (element: unknown) => shim(element));
     }
-    if (args.length === 1 && isCollection(args[0])) {
-      return deepMap(args[0], (element: unknown) => shim(element));
-    }
-    return fn.apply(this, args);
+    return fn.apply(this, arguments as unknown as unknown[]);
   };
-  return withTypedSurface(shim, fn) as TypedFunction;
+  return setFunctionMetadata(withTypedSurface(shim, fn), 'length', 2) as TypedFunction;
 }
 
 export const compatFractionIsPositive = mathjsFractionIsPositive;

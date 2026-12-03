@@ -1,4 +1,4 @@
-import { setFunctionShape, withTypedSurface } from './function-metadata.js';
+import { setFunctionMetadata, setFunctionShape, withTypedSurface } from './function-metadata.js';
 import { namedCompatSin as _sin, namedCompatCos as _cos } from './named-complex-trig.js';
 import { BigNumber as CompatBigNumber, compatDecimalResult } from './bignumber.js';
 import {
@@ -256,13 +256,11 @@ const _compatSparseImpl = createCompatSparseFactory((...args: unknown[]) => {
   return (_factorySparse as (...a: unknown[]) => unknown)(...args);
 }, compatMatrixConstructors);
 
-function matrixImpl(...args: unknown[]): CompatMatrixValue {
-  return _compatMatrixImpl(...args) as CompatMatrixValue;
-}
-export const matrix: typeof _factoryMatrix = withTypedSurface(
-  matrixImpl as unknown as typeof _factoryMatrix,
-  _factoryMatrix as object
-) as typeof _factoryMatrix;
+export const matrix: typeof _factoryMatrix = setFunctionMetadata(
+  withTypedSurface(_compatMatrixImpl as unknown as typeof _factoryMatrix, _factoryMatrix),
+  'length',
+  2
+);
 
 /**
  * Create a sparse matrix (mathjs-compatible)
@@ -270,10 +268,11 @@ export const matrix: typeof _factoryMatrix = withTypedSurface(
 function sparseImpl(...args: unknown[]): BridgeMatrix {
   return _compatSparseImpl(...args) as BridgeMatrix;
 }
-export const sparse: typeof _factorySparse = withTypedSurface(
-  sparseImpl as unknown as typeof _factorySparse,
-  _compatSparseImpl
-) as typeof _factorySparse;
+export const sparse: typeof _factorySparse = setFunctionMetadata(
+  withTypedSurface(sparseImpl as unknown as typeof _factorySparse, _compatSparseImpl),
+  'length',
+  2
+);
 
 /**
  * One-argument shim with the same number fast path as `add` (#735, #889). A number

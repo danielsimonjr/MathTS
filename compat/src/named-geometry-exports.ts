@@ -1,16 +1,11 @@
+import { setFunctionMetadata } from './function-metadata.js';
 import { createCompatGeometry, type GeometryTypedFunction } from './mathjs-geometry-parity.js';
 import { defaultInstanceMember, moduleDefaults } from './named-instance-exports.js';
 
-/** The functions behind the named `distance` / `intersect` exports (default config). */
-function makeNamedGeometry() {
-  return createCompatGeometry({
-    config: moduleDefaults,
-    scope: defaultInstanceMember,
-  });
-}
-let namedGeometry: ReturnType<typeof makeNamedGeometry> | undefined;
-function namedGeometryFunction(name: keyof ReturnType<typeof makeNamedGeometry>) {
-  return (namedGeometry ??= makeNamedGeometry())[name];
+let namedGeometry: ReturnType<typeof createCompatGeometry> | undefined;
+function namedGeometryFunction(name: keyof ReturnType<typeof createCompatGeometry>) {
+  namedGeometry ??= createCompatGeometry({ config: moduleDefaults, scope: defaultInstanceMember });
+  return setFunctionMetadata(namedGeometry[name], 'length', 2);
 }
 
 /**

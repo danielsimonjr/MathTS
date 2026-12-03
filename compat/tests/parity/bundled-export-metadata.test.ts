@@ -149,3 +149,60 @@ it('matches named matrix and factorial adapter arity', () => {
     );
   }
 });
+
+it('matches named set arity before and after dispatch', () => {
+  const names = [
+    'setCartesian',
+    'setDifference',
+    'setDistinct',
+    'setIntersect',
+    'setIsSubset',
+    'setMultiplicity',
+    'setPowerset',
+    'setSize',
+    'setSymDifference',
+    'setUnion',
+  ] as const;
+  for (const name of names) {
+    expect(compat[name].length, name).toBe(mathjs[name].length);
+    expect(Object.getOwnPropertyDescriptor(compat[name], 'length'), name).toEqual(
+      Object.getOwnPropertyDescriptor(mathjs[name], 'length')
+    );
+  }
+  expect(compat.setUnion([1, 2], [2, 3])).toEqual(mathjs.setUnion([1, 2], [2, 3]));
+  expect(compat.setUnion.length).toBe(mathjs.setUnion.length);
+});
+
+it('matches the arity and fraction behavior of named numeric predicates', () => {
+  for (const name of ['isPositive', 'isNegative', 'isInteger', 'isPrime', 'isZero'] as const) {
+    expect(Object.getOwnPropertyDescriptor(compat[name], 'length'), name).toEqual(
+      Object.getOwnPropertyDescriptor(mathjs[name], 'length')
+    );
+  }
+  expect(compat.isNegative(compat.fraction(-1, 2))).toBe(mathjs.isNegative(mathjs.fraction(-1, 2)));
+  expect(compat.isZero([0, 1, 2])).toEqual(mathjs.isZero([0, 1, 2]));
+});
+
+it('matches named matrix and geometry function arity', () => {
+  for (const name of ['distance', 'intersect', 'matrix', 'sparse'] as const) {
+    expect(Object.getOwnPropertyDescriptor(compat[name], 'length'), name).toEqual(
+      Object.getOwnPropertyDescriptor(mathjs[name], 'length')
+    );
+  }
+  expect(
+    compat
+      .matrix([
+        [1, 2],
+        [3, 4],
+      ])
+      .toArray()
+  ).toEqual(
+    mathjs
+      .matrix([
+        [1, 2],
+        [3, 4],
+      ])
+      .toArray()
+  );
+  expect(compat.distance([0, 0], [3, 4])).toBe(mathjs.distance([0, 0], [3, 4]));
+});
