@@ -237,6 +237,17 @@ function readPromoteMatrixSize(m: {
   return undefined;
 }
 
+/**
+ * True for a matrix of `@danielsimonjr/mathts-matrix`: the native class, not a mathjs Matrix.
+ * mathjs has no such class; the compat package converts it to the compat matrix of the same
+ * data and storage, and the call then takes the mathjs path (#1853).
+ */
+export function isNativeMatrix(value: unknown): boolean {
+  if (value === null || typeof value !== 'object' || Array.isArray(value)) return false;
+  if (Reflect.get(value, 'isMatrix') === true) return false;
+  return isDenseMatrix(value) || isSparseMatrix(value);
+}
+
 /** Re-wrap bridge matrix instances with compat prototypes (#1785). */
 export function promoteToCompatMatrix(value: unknown, ctors?: CompatMatrixCtors): unknown {
   const resolved = ctors ?? compatMatrixCtors;

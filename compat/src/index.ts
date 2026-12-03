@@ -1,3 +1,4 @@
+import { createConcatForShim } from './compat-concat-typed.js';
 /**
  * @danielsimonjr/mathts-compat - mathjs Compatibility Layer
  *
@@ -50,7 +51,6 @@ import {
 import {
   createCompatMap,
   createCompatMatrixFromFunction,
-  createCompatConcat,
   createCompatRangeDispatch,
   createCompatReshape,
   guardCompatRangeZeroStep,
@@ -190,10 +190,10 @@ import {
   string as namedCompatString,
   g18InstanceOverrides,
   zeta as namedZeta,
-  range as namedRange,
   defaultInstanceMember,
 } from './named-instance-exports.js';
 import type { NamedXgcd } from './named-instance-exports.js';
+import { namedRange } from './named-dispatch-exports.js';
 import {
   MATHJS_KERNEL_FUNCTION_NAMES,
   bindKernelFunction,
@@ -876,6 +876,12 @@ export function create(
   );
 
   const compatResize = allFactories.createResize({ config: currentConfig, matrix: shims.matrix });
+  const compatDiag = allFactories.createDiag({
+    typed: mathFunctions.factory_compatBridge.createCompatTyped(),
+    matrix: mathFunctions.matrix,
+    DenseMatrix: mathFunctions.factory_compatBridge.constructors.DenseMatrix,
+    SparseMatrix: mathFunctions.factory_compatBridge.constructors.SparseMatrix,
+  });
   const flat: Record<string, unknown> = {
     // Full @danielsimonjr/mathts-functions namespace — det, integrate, eigs,
     // simplify, and the rest. The compat-specific shims below overlay it.
@@ -1229,10 +1235,6 @@ export function create(
     and: g07Logical.and,
     or: g07Logical.or,
     xor: g07Logical.xor,
-    diag: createCompatDiag(
-      mathFunctions.diag as (...args: unknown[]) => unknown,
-      instanceBigNumberClass
-    ),
     rotate: (...args: unknown[]) => {
       const fn = mathFunctions.rotate as (...a: unknown[]) => unknown;
       if (
@@ -1359,7 +1361,7 @@ export function create(
         ImmutableDenseMatrix: compatMatrixConstructors.ImmutableDenseMatrix,
       });
     }),
-    concat: createCompatConcat(mathFunctions.concat as (...args: unknown[]) => unknown),
+    concat: createConcatForShim({ matrix: shims.matrix, isInteger: mathFunctions.isInteger }),
     resize: (...args: unknown[]) => {
       if (args.length < 2 || args.length > 3) {
         throw new instanceSymbols.ArgumentsError('resize', args.length, 2, 3);
@@ -1436,7 +1438,15 @@ export function create(
     flat[key] = surfaced;
   }
   flat.diag = withCompatInstanceSurface(
-    createCompatDiag(mathFunctions.diag as (...args: unknown[]) => unknown, instanceBigNumberClass),
+    createCompatDiag((...args) => {
+      const value = args[0];
+      const matrix = value as { size?: () => number[] };
+      const size = shims.isMatrix(value) && typeof matrix.size === 'function' ? matrix.size() : [];
+      const emptyVector =
+        (Array.isArray(value) && value.length === 0) || (size.length === 1 && size[0] === 0);
+      const diag = emptyVector ? compatDiag : mathFunctions.diag;
+      return Reflect.apply(diag, undefined, args);
+    }, instanceBigNumberClass),
     currentConfig,
     usesOverlay
   );
@@ -1910,9 +1920,11 @@ export {
   namedIntersect as intersect,
 } from './mathjs-geometry-parity.js';
 
+export { namedConcat as concat } from './named-dispatch-exports.js';
 export * from './named-symbols.js';
 export * from './native-factory-exports.js';
 export * from './constant-factory-exports.js';
+export { namedDiag as diag } from './named-dispatch-exports.js';
 export * from './named-physical-constants.generated.js';
 
 // Mathematical functions shared with the functions package: one name per line, in
@@ -1928,10 +1940,14 @@ export {
 export {
   corr,
   namedCumsum as cumsum,
+  namedMax as max,
   namedMean as mean,
   namedMedian as median,
+  namedMin as min,
+  namedMode as mode,
   namedProd as prod,
   namedStd as std,
+  namedSum as sum,
   namedVariance as variance,
 } from './named-dispatch-exports.js';
 

@@ -250,6 +250,19 @@ export function createCompatRangeDispatch(
   loopDeps?: RangeLoopDeps
 ): (...args: unknown[]) => unknown {
   return (...args: unknown[]): unknown => {
+    const [first] = args;
+    if (args.length === 1) {
+      if (isMathjsFraction(first) || isFraction(first)) {
+        throw new TypeError(
+          'Too few arguments in function range (expected: Fraction or bigint or number or string or boolean or BigNumber, index: 1)'
+        );
+      }
+      if (isBigNumberLike(first, BigNumberClass)) {
+        throw new TypeError(
+          'Too few arguments in function range (expected: BigNumber or number or bigint or Fraction or string or boolean, index: 1)'
+        );
+      }
+    }
     const coerced = args.map((entry) => {
       if (typeof entry === 'boolean') return entry;
       if (isInstanceBigNumber(entry, BigNumberClass)) {

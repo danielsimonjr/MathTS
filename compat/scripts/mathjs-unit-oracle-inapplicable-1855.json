@@ -1,0 +1,22 @@
+{
+  "test/unit-tests/expression/keywords.test.js": "Tests the private parser keyword table directly.",
+  "test/unit-tests/expression/operators.test.js": "Tests private precedence and associativity helpers directly. Public parser behavior runs in the expression manifest.",
+  "test/unit-tests/expression/transform/utils/lastDimToZeroBase.test.js": "Tests a private expression-transform helper directly.",
+  "test/unit-tests/function/algebra/sparse/csLu.test.js": "Tests private sparse factorization and permutation functions. The public slu and lusolve suites run in the extended manifest.",
+  "test/unit-tests/plain/number/arithmetic.test.js": "Tests the private number-only modNumber helper. The public typed mod suite runs in the arithmetic manifest.",
+  "test/unit-tests/type/matrix/utils/broadcast.test.js": "Tests the private matrix broadcast helper directly.",
+  "test/unit-tests/type/matrix/utils/deepForEach.test.js": "Tests the private deepForEach traversal helper directly.",
+  "test/unit-tests/type/matrix/utils/deepMap.test.js": "Tests the private deepMap traversal helper directly.",
+  "test/unit-tests/type/matrix/utils/reduce.test.js": "Tests the private collection reduce helper directly.",
+  "test/unit-tests/utils/array.test.js": "Tests private array helpers, including helpers that share names with separate public typed functions. The public matrix functions run in the matrix manifest.",
+  "test/unit-tests/utils/bignumber/constants.test.js": "Tests private BigNumber approximation factories. The public constant factories run in the extended manifest.",
+  "test/unit-tests/utils/bignumber/formatter.test.js": "Tests the private BigNumber formatter and its internal formatting functions. The public format suite runs in the extended manifest.",
+  "test/unit-tests/utils/bignumber/nearlyEqual.test.js": "Tests the private BigNumber tolerance helper directly.",
+  "test/unit-tests/utils/customs.test.js": "Tests internal property and method access helpers by source import. The public expression suite has separate coverage.",
+  "test/unit-tests/utils/function.test.js": "Tests private memoization helpers directly.",
+  "test/unit-tests/utils/latex.test.js": "Tests the private LaTeX symbol lookup helper. Public node rendering runs in the expression manifest.",
+  "test/unit-tests/utils/number.test.js": "Tests private number helpers, including helpers that share names with separate public typed functions.",
+  "test/unit-tests/utils/object.test.js": "Tests private object helpers, including a clone helper distinct from the public typed clone.",
+  "test/unit-tests/utils/optimizeCallback.test.js": "Tests private callback-arity and search helpers directly.",
+  "test/unit-tests/utils/string.test.js": "Tests private string helpers, including a format helper distinct from the public typed format."
+}

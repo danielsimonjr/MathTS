@@ -460,7 +460,7 @@ import { createCtranspose } from '../matrix/ctranspose.js';
 import { createIdentity } from '../matrix/identity.js';
 import { createZeros } from '../matrix/zeros.js';
 import { createOnes } from '../matrix/ones.js';
-import { createDiag } from '../matrix/diag.js';
+import { createDiag, createDiagForCompat } from '../matrix/diag.js';
 import { createKron } from '../matrix/kron.js';
 import { createMatrixFromFunction } from '../matrix/matrixFromFunction.js';
 import { createMatrixFromColumns } from '../matrix/matrixFromColumns.js';
@@ -585,7 +585,7 @@ import { createLog } from '../arithmetic/log.js';
 import { createCatalan } from '../combinatorics/catalan.js';
 
 // matrix
-import { createConcat } from '../matrix/concat.js';
+import { createConcatForCompat, createConcat } from '../matrix/concat.js';
 import { createInv } from '../matrix/inv.js';
 import { createMapSlices, createCompatMapSlices } from '../matrix/mapSlices.js';
 import { createCompatResize, createResize } from '../matrix/resize.js';
@@ -3847,7 +3847,7 @@ function compatFactoryExports(): {
     createMatrix: createSelectedMatrix,
     createEqual,
     createIsInteger,
-    createConcat,
+    createConcat: createConcatForCompat,
     createAtan2,
     createBitAnd,
     createBitOr,
@@ -3868,7 +3868,7 @@ function compatFactoryExports(): {
     createXor,
     createAdd: createSelectedAdd,
     createSubtract: createCompatSubtract,
-    createDiag,
+    createDiag: createDiagForCompat,
     createIdentity,
     createMatrixFromColumns: createSelectedMatrixFromColumns,
     createMatrixFromRows: createSelectedMatrixFromRows,

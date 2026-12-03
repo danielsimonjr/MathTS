@@ -17,6 +17,10 @@ it('matches string resizing and validation in named and instance calls', () => {
       try {
         return resize('abc', size as never, '_');
       } catch (error) {
+        if (error instanceof TypeError && size === null) {
+          // Bun includes the source expression in its null property error.
+          return [error.name, error.message.replace(/ \(evaluating '(?:size|sz)\[0\]'\)$/, '')];
+        }
         if (error instanceof Error) return [error.name, error.message];
         throw error;
       }
