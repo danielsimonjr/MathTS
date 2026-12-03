@@ -64,6 +64,15 @@ export const namedAtan2: typeof import('./shims.js').atan2 = /* #__PURE__ */ for
 
 type Reexports = typeof import('./function-reexports.js');
 
+/** Bell numbers with MathJS instance dispatch and function metadata. */
+export const namedBellNumbers: Reexports['bellNumbers'] = /* #__PURE__ */ forward('bellNumbers');
+
+/** Catalan numbers with MathJS instance dispatch and function metadata. */
+export const namedCatalan: Reexports['catalan'] = /* #__PURE__ */ forward('catalan');
+
+/** Stirling numbers of the second kind with MathJS instance dispatch and metadata. */
+export const namedStirlingS2: Reexports['stirlingS2'] = /* #__PURE__ */ forward('stirlingS2');
+
 /** The named bigint uses the typed conversion of the default instance. */
 export const namedBigint: Reexports['bigint'] = /* #__PURE__ */ forward('bigint');
 

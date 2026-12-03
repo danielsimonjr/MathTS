@@ -98,3 +98,14 @@ it('matches the arity of named argument, fraction, help, size, and zeta adapters
     );
   }
 });
+
+it('matches named combinatorics function arity and results', () => {
+  for (const name of ['bellNumbers', 'catalan', 'stirlingS2'] as const) {
+    expect(Object.getOwnPropertyDescriptor(compat[name], 'length'), name).toEqual(
+      Object.getOwnPropertyDescriptor(mathjs[name], 'length')
+    );
+  }
+  expect(compat.bellNumbers(5)).toBe(mathjs.bellNumbers(5));
+  expect(compat.catalan(6)).toBe(mathjs.catalan(6));
+  expect(compat.stirlingS2(5, 2)).toBe(mathjs.stirlingS2(5, 2));
+});
