@@ -376,29 +376,32 @@ export function createCompatBignumberShim(
     }
     return compatDecimalResult(value, BigNumberCtor);
   };
-  const bignumber = (...callArgs: unknown[]): unknown => {
-    if (callArgs.length > 1) return invokeNative(...callArgs);
-    const value = callArgs[0];
-    if (callArgs.length === 0) {
-      return new BigNumberCtor(0);
-    }
-    if (value instanceof BigNumberCtor) {
-      return value;
-    }
-    if (typeof value === 'bigint') {
-      return new BigNumberCtor(value.toString());
-    }
-    const raw = invokeNative(value);
-    if (Array.isArray(raw)) {
-      return raw.map((entry) => promote(entry));
-    }
-    if (typeof raw === 'object' && raw !== null) {
-      const matrix = raw as { isMatrix?: boolean; map?: (cb: (x: unknown) => unknown) => unknown };
-      if (matrix.isMatrix === true && typeof matrix.map === 'function') {
-        return matrix.map((entry) => promote(entry));
+  return {
+    bignumber(value: unknown, _second: unknown): unknown {
+      if (arguments.length > 1) return Reflect.apply(invokeNative, undefined, arguments);
+      if (arguments.length === 0) {
+        return new BigNumberCtor(0);
       }
-    }
-    return promote(raw);
-  };
-  return bignumber;
+      if (value instanceof BigNumberCtor) {
+        return value;
+      }
+      if (typeof value === 'bigint') {
+        return new BigNumberCtor(value.toString());
+      }
+      const raw = invokeNative(value);
+      if (Array.isArray(raw)) {
+        return raw.map((entry) => promote(entry));
+      }
+      if (typeof raw === 'object' && raw !== null) {
+        const matrix = raw as {
+          isMatrix?: boolean;
+          map?: (cb: (x: unknown) => unknown) => unknown;
+        };
+        if (matrix.isMatrix === true && typeof matrix.map === 'function') {
+          return matrix.map((entry) => promote(entry));
+        }
+      }
+      return promote(raw);
+    },
+  }.bignumber;
 }

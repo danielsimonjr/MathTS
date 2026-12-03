@@ -1,3 +1,4 @@
+import { setFunctionShape } from './function-metadata.js';
 /**
  * The conversion dispatch of typed-function 4.2.1, the version that mathjs 15.3.0 ships
  * (#1788).
@@ -312,7 +313,6 @@ export function withMathjsDispatchOrder(
       Object.defineProperty(call, key, { ...descriptor, configurable: true });
     }
   }
-  Object.defineProperty(call, 'name', { value: name, configurable: true });
-  Object.defineProperty(call, 'length', { value: base.length, configurable: true });
+  setFunctionShape(call, name, base.length);
   return call;
 }

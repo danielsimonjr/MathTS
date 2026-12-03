@@ -1,3 +1,4 @@
+import { setFunctionShape } from './function-metadata.js';
 import { namedCompatSin as _sin, namedCompatCos as _cos } from './named-complex-trig.js';
 import { BigNumber as CompatBigNumber, compatDecimalResult } from './bignumber.js';
 import {
@@ -203,8 +204,8 @@ export function bignumber(
 export function bignumber(
   value?: number | string | bigint | boolean | null | BigNumber | Fraction
 ): BigNumber;
-export function bignumber(value?: unknown, ...rest: unknown[]): unknown {
-  if (rest.length > 0) return compatBignumber(value, ...rest);
+export function bignumber(value?: unknown, _second?: unknown): unknown {
+  if (arguments.length > 1) return compatBignumber(...arguments);
   if (arguments.length === 0) return new CompatBigNumber(0);
   if (value instanceof CompatBigNumber) {
     return value;
@@ -485,10 +486,10 @@ export const zeros: TypedFunction = _factoryZeros as unknown as TypedFunction;
 export const ones: TypedFunction = _factoryOnes as unknown as TypedFunction;
 
 /** Return the dimensions of a scalar, string, array, or matrix. */
-export const size = /* #__PURE__ */ Object.defineProperty(
+export const size = /* #__PURE__ */ setFunctionShape(
   /* #__PURE__ */ withFixedArity('size', 1, _size),
-  'name',
-  { value: 'size' }
+  'size',
+  2
 ) as (value: unknown) => number[];
 
 // =============================================================================

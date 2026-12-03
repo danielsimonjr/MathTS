@@ -1,3 +1,4 @@
+import { setFunctionMetadata } from './function-metadata.js';
 import { isValidInstancePrecision } from './compat-bignumber-instance.js';
 import { createCompatRandomSources } from './compat-random-sources.js';
 import type { CompatArgumentsError } from './compat-arguments-error.js';
@@ -534,12 +535,16 @@ export function wireMathjsInstanceApi(
   );
   // Every expression entry point of the instance runs through here, so this is
   // also where a native error becomes the mathjs error (#1799).
-  const runBound = <T extends (...args: never[]) => unknown>(name: string, fn: T): T =>
-    ({
-      [name](...args: never[]) {
-        return runWithMathjsErrors(() => runWithConfig(currentConfig, () => fn(...args)));
-      },
-    })[name] as T;
+  const runBound = <T extends (...args: never[]) => unknown>(name: string, fn: T, length = 2): T =>
+    setFunctionMetadata(
+      {
+        [name](...args: never[]) {
+          return runWithMathjsErrors(() => runWithConfig(currentConfig, () => fn(...args)));
+        },
+      }[name],
+      'length',
+      length
+    ) as T;
 
   /** Compat shims that must win over the functions singleton in `evaluate` (#1589). */
   const EVALUATE_SCOPE_OVERRIDES = [
@@ -797,11 +802,12 @@ export function wireMathjsInstanceApi(
     type HelpCtor = new (doc: unknown) => unknown;
     const Help = createCompatHelpClass({ evaluate: helpEvaluate }) as unknown as HelpCtor;
     instance.Help = Help;
-    instance.help = createCompatTypedHelp(
+    const help = createCompatTypedHelp(
       instanceTyped as Parameters<typeof createCompatTypedHelp>[0],
       expressionLayers.mathWithTransform,
       Help as Parameters<typeof createCompatTypedHelp>[2]
     );
+    instance.help = setFunctionMetadata(help, 'length', 2);
   }
 
   /**
@@ -1063,8 +1069,11 @@ export function wireMathjsInstanceApi(
           factoryCtx()
         );
         return {
-          evaluate: runBound('evaluate', (...ea: unknown[]) =>
-            normalizeDecimal((compiled.evaluate as (...a: unknown[]) => unknown)(...ea))
+          evaluate: runBound(
+            'evaluate',
+            (...ea: unknown[]) =>
+              normalizeDecimal((compiled.evaluate as (...a: unknown[]) => unknown)(...ea)),
+            1
           ),
         };
       });
@@ -1199,7 +1208,7 @@ export function wireMathjsInstanceApi(
         return new ParserClass(options);
       },
     }.parser as typeof functionsParser;
-    instance.parser = instanceParser;
+    instance.parser = setFunctionMetadata(instanceParser, 'length', 2);
   }
 
   instance.import = mathImport;
@@ -1222,7 +1231,7 @@ export function wireMathjsInstanceApi(
     instance.config = configWrapper;
   }
   if (bindParse) {
-    instance.parse = new Proxy(initialEvaluator.parse, {
+    instance.parse = new Proxy(setFunctionMetadata(initialEvaluator.parse, 'length', 2), {
       apply: (_target, receiver, args) => {
         parseArguments(...args);
         let parseArgs: unknown[] = args;

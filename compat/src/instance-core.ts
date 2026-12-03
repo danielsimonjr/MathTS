@@ -1,3 +1,4 @@
+import { setFunctionMetadata, setFunctionShape } from './function-metadata.js';
 import { deferSetFunction, isLazySetOperation } from './mathjs-parity-set.js';
 import type { CompatUnitFunction } from './compat-unit-function-type.js';
 import { createSelectedCompatInstance } from './selected-compat-instance.js';
@@ -449,8 +450,7 @@ function copyFunctionSurface(
   name = from.name,
   length = from.length
 ): void {
-  Object.defineProperty(to, 'name', { value: name, configurable: true });
-  Object.defineProperty(to, 'length', { value: length, configurable: true });
+  setFunctionShape(to, name, length);
   try {
     Object.setPrototypeOf(to, Object.getPrototypeOf(from));
   } catch {
@@ -587,14 +587,17 @@ function wrapWithInstanceConfig<T extends (...args: unknown[]) => unknown>(
   // These wrappers expose the public API name. Alias functions and constructors
   // retain the MathJS name already supplied by their adapter.
   const name = boundary.name;
+  const publicFunction = projectErrors && name !== undefined && /^[a-z]/.test(name);
+  let length = fn.length;
+  // MathJS typed functions expose two parameters, including variadic adapters.
+  if (publicFunction && (length === 0 || name === 'matrix' || 'signatures' in fn)) {
+    length = name === 'resize' ? 3 : 2;
+  }
   copyFunctionSurface(
     fn,
     wrapped,
-    projectErrors && name && /^[a-z]/.test(name) && name !== 'apply' && name !== 'erf'
-      ? name
-      : undefined,
-    // The native typed dispatcher has a third fast-path parameter.
-    projectErrors && fn.length === 3 && 'signatures' in fn ? 2 : fn.length
+    publicFunction && name !== 'apply' && name !== 'erf' ? name : undefined,
+    length
   );
   return wrapped as T;
 }
@@ -1124,11 +1127,12 @@ export function createCompatInstance(
       // The typed signatures of mathjs 15.3.0 (`format(value)` and
       // `format(value, Object | function | number | BigNumber)`): a callback user such as
       // `map` reads the arity from them, and other options throw the typed TypeError.
-      return mathFunctions.factory_compatBridge.createCompatTyped()('format', {
+      const typed = mathFunctions.factory_compatBridge.createCompatTyped()('format', {
         any: (value: unknown) => formatFn(value),
         'any, Object | function | number | BigNumber': (value: unknown, options: unknown) =>
           formatFn(value, options),
       });
+      return setFunctionMetadata(typed, 'length', 2);
     })() as typeof namedFormat,
     bin: namedBin,
     oct: namedOct,

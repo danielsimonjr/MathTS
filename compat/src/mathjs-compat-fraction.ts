@@ -98,17 +98,21 @@ export const compatFractionFn = typed('fraction', {
 
 const fractionTyped = compatFractionFn;
 
-const fractionDispatch = function fraction(this: unknown, ...args: unknown[]): unknown {
-  if (args.length === 1 && isMathjsFraction(args[0])) {
-    return args[0];
+const fractionDispatch = function fraction(
+  this: unknown,
+  value: unknown,
+  _denominator: unknown
+): unknown {
+  if (arguments.length === 1 && isMathjsFraction(value)) {
+    return value;
   }
-  if (args.length === 1 && isBigNumberLike(args[0]) && !isOwnBigNumber(args[0])) {
-    return new Fraction((args[0] as { toString(): string }).toString()) as MathjsFraction;
+  if (arguments.length === 1 && isBigNumberLike(value) && !isOwnBigNumber(value)) {
+    return new Fraction((value as { toString(): string }).toString()) as MathjsFraction;
   }
   try {
-    return Reflect.apply(fractionTyped, this, args);
+    return Reflect.apply(fractionTyped, this, arguments);
   } catch (error) {
-    throw toMathjsTypedError(error, fractionTyped, args, () => undefined);
+    throw toMathjsTypedError(error, fractionTyped, arguments, () => undefined);
   }
 };
 

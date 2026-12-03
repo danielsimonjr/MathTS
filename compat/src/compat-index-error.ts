@@ -1,3 +1,4 @@
+import { setFunctionMetadata } from './function-metadata.js';
 import { IndexError as NativeIndexError } from '@danielsimonjr/mathts-core/internal';
 import { NEW_OPERATOR_MESSAGE } from './constructors-without-new.js';
 
@@ -24,7 +25,7 @@ export const CompatIndexError = /* #__PURE__ */ (() => {
     if (!new.target) throw new SyntaxError(NEW_OPERATOR_MESSAGE);
     return projectIndexError(new NativeIndexError(...args));
   };
-  Object.defineProperty(target, 'name', { value: 'IndexError', configurable: true });
+  setFunctionMetadata(target, 'name', 'IndexError');
   Object.defineProperty(target, 'length', { value: 3 });
   target.prototype = indexPrototype;
   return target as unknown as typeof NativeIndexError;

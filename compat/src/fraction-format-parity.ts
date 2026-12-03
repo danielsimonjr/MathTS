@@ -3,6 +3,7 @@
  * `parse().toString()` parity (#1579, #1586) — compat wrappers only; native
  * {@link @danielsimonjr/mathts-core} Fraction formatting is unchanged.
  */
+import { setFunctionShape } from './function-metadata.js';
 import {
   isBigNumber,
   isFraction as isCoreFraction,
@@ -321,6 +322,10 @@ function withoutNonFiniteRadixPrefix(text: string): string {
   return /^-?0[bxo](?:NaN|Infinity)$/.test(text) ? text.replace(/0[bxo]/, '') : text;
 }
 
+function setFormatMetadata<T extends object>(wrapped: T, native: { name: string }): T {
+  return Object.assign(setFunctionShape(wrapped, native.name, 2), native);
+}
+
 /** Normalize MathJS word sizes and non-finite values at the radix format boundary. */
 export function createCompatBaseFormat<T extends BaseFormatFn>(nativeFn: T): T {
   const wrapped = (...args: unknown[]): string => {
@@ -355,10 +360,7 @@ export function createCompatBaseFormat<T extends BaseFormatFn>(nativeFn: T): T {
     }
     return withoutNonFiniteRadixPrefix(nativeFn(...args));
   };
-  return Object.assign(
-    Object.defineProperty(wrapped, 'name', { value: nativeFn.name }),
-    nativeFn
-  ) as T;
+  return setFormatMetadata(wrapped, nativeFn) as T;
 }
 
 /** Wrap the native `format` so Fraction ratios and units match mathjs 15.3.0 (#1579). */
@@ -380,10 +382,7 @@ export function createCompatFormat(nativeFormat: NativeFormat): NativeFormat {
       options === undefined ? undefined : Object.keys(normalized).length > 0 ? normalized : options;
     return formatCompatValue(value, formatOptions, nativeFormat);
   };
-  return Object.assign(
-    Object.defineProperty(wrapped, 'name', { value: nativeFormat.name }),
-    nativeFormat
-  ) as NativeFormat;
+  return setFormatMetadata(wrapped, nativeFormat) as NativeFormat;
 }
 
 type NativeString = (value: unknown) => unknown;
@@ -433,10 +432,7 @@ export function createCompatString(nativeString: NativeString): NativeString {
     }
     return stringCompatValue(args[0], nativeString);
   };
-  return Object.assign(
-    Object.defineProperty(wrapped, 'name', { value: nativeString.name }),
-    nativeString
-  ) as NativeString;
+  return setFormatMetadata(wrapped, nativeString) as NativeString;
 }
 
 type PrintFn = (template: string, values: unknown, options?: unknown) => string;
@@ -481,7 +477,7 @@ export function createCompatPrint(nativePrint: PrintFn, nativeFormat: NativeForm
   const format = createCompatFormat(nativeFormat);
   const invoke = (...args: unknown[]): string =>
     (nativePrint as (...a: unknown[]) => string)(...args);
-  const wrapped = Object.assign(function print(...args: unknown[]) {
+  const wrapped = function print(...args: unknown[]) {
     try {
       if (args.length < 2 || args.length > 3) {
         return invoke(...args);
@@ -506,8 +502,8 @@ export function createCompatPrint(nativePrint: PrintFn, nativeFormat: NativeForm
       }
       throw error;
     }
-  }, nativePrint);
-  return wrapped as PrintFn;
+  };
+  return setFormatMetadata(wrapped, nativePrint) as PrintFn;
 }
 
 /** {@link StringOptions} for Fraction-config ConstantNode ratio output (#1586). */

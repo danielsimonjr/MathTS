@@ -2,6 +2,7 @@
  * Remap MathTS typed / factory errors to mathjs 15.3.0 message and class shapes (#1773).
  */
 
+import { setFunctionMetadata } from './function-metadata.js';
 import { BigNumber as CompatBigNumber, compatDecimalResult } from './bignumber.js';
 
 function ctorOf(a: unknown, b?: unknown): typeof CompatBigNumber {
@@ -84,20 +85,22 @@ export function withMatrixMapHintOnUnary(
 export function createCompatNumeric(
   native: (...args: unknown[]) => unknown
 ): (...args: unknown[]) => unknown {
-  return (...args: unknown[]): unknown => {
-    const outputType = args.length < 2 ? 'number' : args[1];
-    const out = native(...args);
-    if (
-      typeof args[0] === 'string' &&
-      (outputType === 'number' || outputType === undefined) &&
-      typeof out === 'number' &&
-      Number.isNaN(out) &&
-      (args[0].trim() === '' || Number.isNaN(Number(args[0])))
-    ) {
-      throw invalidNumericStringError(args[0]);
-    }
-    return compatDecimalResult(out, ctorOf(args[0]));
-  };
+  return {
+    numeric(value: unknown): unknown {
+      const outputType = arguments.length < 2 ? 'number' : arguments[1];
+      const out = Reflect.apply(native, undefined, arguments);
+      if (
+        typeof value === 'string' &&
+        (outputType === 'number' || outputType === undefined) &&
+        typeof out === 'number' &&
+        Number.isNaN(out) &&
+        (value.trim() === '' || Number.isNaN(Number(value)))
+      ) {
+        throw invalidNumericStringError(value);
+      }
+      return compatDecimalResult(out, ctorOf(value));
+    },
+  }.numeric;
 }
 
 /**
@@ -123,9 +126,9 @@ export function createCompatRandomInstance(
     return typedRandom.apply(this, args);
   }
   try {
-    Object.defineProperty(random, 'name', { value: 'random', configurable: true });
+    setFunctionMetadata(random, 'name', 'random');
   } catch {
     // ignore
   }
-  return random;
+  return setFunctionMetadata(random, 'length', 2);
 }

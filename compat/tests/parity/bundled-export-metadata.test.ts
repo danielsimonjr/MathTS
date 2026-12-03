@@ -50,7 +50,7 @@ it('names the compatibility instance wrappers that forward anonymous functions',
   }
 });
 
-it('matches all function names on a complete MathJS instance', () => {
+it('matches all name and arity descriptors on a complete MathJS instance', () => {
   const compatInstance = compat.create(compat.all);
   const mathjsInstance = mathjs.create(mathjs.all);
   const functions = Object.entries(mathjsInstance).filter(
@@ -58,6 +58,43 @@ it('matches all function names on a complete MathJS instance', () => {
   );
   expect(functions).toHaveLength(331);
   for (const [name, reference] of functions) {
-    expect(Reflect.get(compatInstance, name).name, name).toBe(reference.name);
+    const candidate = Reflect.get(compatInstance, name);
+    for (const property of ['name', 'length']) {
+      expect(Object.getOwnPropertyDescriptor(candidate, property), name).toEqual(
+        Object.getOwnPropertyDescriptor(reference, property)
+      );
+    }
+  }
+});
+
+it('matches named expression, unit, and BigNumber function arity', () => {
+  for (const name of [
+    'compile',
+    'evaluate',
+    'parse',
+    'parser',
+    'unit',
+    'createUnit',
+    'bignumber',
+  ] as const) {
+    expect(Object.getOwnPropertyDescriptor(compat[name], 'length'), name).toEqual(
+      Object.getOwnPropertyDescriptor(Reflect.get(mathjs, name), 'length')
+    );
+  }
+});
+
+it('matches the arity of named formatters', () => {
+  for (const name of ['bin', 'oct', 'hex', 'format', 'string', 'print'] as const) {
+    expect(Object.getOwnPropertyDescriptor(compat[name], 'length'), name).toEqual(
+      Object.getOwnPropertyDescriptor(Reflect.get(mathjs, name), 'length')
+    );
+  }
+});
+
+it('matches the arity of named argument, fraction, help, size, and zeta adapters', () => {
+  for (const name of ['arg', 'fraction', 'help', 'size', 'zeta'] as const) {
+    expect(Object.getOwnPropertyDescriptor(compat[name], 'length'), name).toEqual(
+      Object.getOwnPropertyDescriptor(mathjs[name], 'length')
+    );
   }
 });
