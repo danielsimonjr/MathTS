@@ -7,8 +7,40 @@ it.each([3, 8, 64])('matches Decimal static power at precision %d', (precision) 
   const expected = Reflect.get(oracle.create(oracle.all, { precision }), 'BigNumber');
   const pow = Reflect.get(actual, 'pow') as (x: string, y: string) => object;
   const oraclePow = Reflect.get(expected, 'pow') as (x: string, y: string) => object;
-  const bases = ['-Infinity', 'Infinity', '-0', '0', 'NaN', '-1', '1', '-0.5', '0.5', '-2', '2', '8.125', '1.0001', '1e-20', '-1e-20', '1e20'];
-  const exponents = ['-Infinity', 'Infinity', '-0', '0', 'NaN', '-3', '-2', '-0.5', '0.5', '2', '3', '-0.125', '0.125', '8.125'];
+  const bases = [
+    '-Infinity',
+    'Infinity',
+    '-0',
+    '0',
+    'NaN',
+    '-1',
+    '1',
+    '-0.5',
+    '0.5',
+    '-2',
+    '2',
+    '8.125',
+    '1.0001',
+    '1e-20',
+    '-1e-20',
+    '1e20',
+  ];
+  const exponents = [
+    '-Infinity',
+    'Infinity',
+    '-0',
+    '0',
+    'NaN',
+    '-3',
+    '-2',
+    '-0.5',
+    '0.5',
+    '2',
+    '3',
+    '-0.125',
+    '0.125',
+    '8.125',
+  ];
 
   for (const base of bases) {
     for (const exponent of exponents) {
@@ -19,5 +51,7 @@ it.each([3, 8, 64])('matches Decimal static power at precision %d', (precision) 
       expect(result).toBeInstanceOf(actual);
     }
   }
-  expect(() => pow.call(actual, '1', 'invalid')).toThrow('[DecimalError] Invalid argument: invalid');
+  expect(() => pow.call(actual, '1', 'invalid')).toThrow(
+    '[DecimalError] Invalid argument: invalid'
+  );
 });
