@@ -124,6 +124,21 @@ class CompatBigNumber extends NativeBigNumber {
     return new this(parsed.isZero() && hasNegativeZeroInput(value) ? '-0' : parsed);
   }
 
+  declare sd: CompatBigNumber['precision'];
+
+  /** Count significant digits with Decimal's optional 0/1 or boolean flag. */
+  precision(includeIntegerZeros?: boolean | 0 | 1): number {
+    if (
+      includeIntegerZeros !== undefined &&
+      typeof includeIntegerZeros !== 'boolean' &&
+      includeIntegerZeros !== 0 &&
+      includeIntegerZeros !== 1
+    ) {
+      throw new Error(`[DecimalError] Invalid argument: ${String(includeIntegerZeros)}`);
+    }
+    return this.significantDigits(Boolean(includeIntegerZeros));
+  }
+
   override toString(): string {
     return this.e <= -7 || this.e >= 21 ? this.toExponential() : this.toFixed();
   }
@@ -141,6 +156,12 @@ class CompatBigNumber extends NativeBigNumber {
     return new CompatBigNumber(json.value);
   }
 }
+
+const precisionMethod = Object.getOwnPropertyDescriptor(CompatBigNumber.prototype, 'precision');
+Object.defineProperties(CompatBigNumber.prototype, {
+  precision: { ...precisionMethod, enumerable: true },
+  sd: { ...precisionMethod, enumerable: true },
+});
 
 function isBridgeMatrix(value: object): value is {
   isMatrix?: boolean;
