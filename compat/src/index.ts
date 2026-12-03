@@ -234,6 +234,7 @@ export * from './named-physical-constants.generated.js';
 export { compatFlatten as flatten } from './compat-flatten.js';
 export {
   namedBellNumbers as bellNumbers,
+  namedMultinomial as multinomial,
   namedCatalan as catalan,
   namedStirlingS2 as stirlingS2,
 } from './named-dispatch-exports.js';

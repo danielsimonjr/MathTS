@@ -62,9 +62,6 @@ const lupBoundary: typeof mathFunctions.lup = /* #__PURE__ */ typedBoundary(math
 const lusolveBoundary: typeof mathFunctions.lusolve = /* #__PURE__ */ typedBoundary(
   mathFunctions.lusolve
 );
-const multinomialBoundary: typeof mathFunctions.multinomial = /* #__PURE__ */ typedBoundary(
-  /* #__PURE__ */ withNamedTypedErrors(mathFunctions.multinomial)
-);
 const pinvBoundary: typeof mathFunctions.pinv = /* #__PURE__ */ typedBoundary(mathFunctions.pinv);
 const rowBoundary: typeof mathFunctions.row = /* #__PURE__ */ typedBoundary(
   /* #__PURE__ */ withNamedTypedErrors(mathFunctions.row)
@@ -98,7 +95,6 @@ export {
   lsolveAllBoundary as lsolveAll,
   lupBoundary as lup,
   lusolveBoundary as lusolve,
-  multinomialBoundary as multinomial,
   pinvBoundary as pinv,
   rowBoundary as row,
   sluBoundary as slu,

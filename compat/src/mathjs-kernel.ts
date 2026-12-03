@@ -21,6 +21,7 @@ import * as factoryExports from './all-factories.js';
 import { isCompatWrappedMatrix, promoteToCompatMatrix } from './compat-matrix-model.js';
 import { toCompatComplex } from './mathjs-complex-prototype.js';
 import { createTyped as createCompatibilityTyped } from './mathjs-linalg/typed.js';
+import { isMathjsFraction } from './mathjs-fraction-class.js';
 
 /** A mathjs factory: its function name, its dependency names and its constructor. */
 export type KernelFactory = ((deps: Record<string, unknown>) => unknown) & {
@@ -109,6 +110,8 @@ const COMPAT_TYPED_FUNCTIONS = new Set([
   'smaller',
   'smallerEq',
   'bellNumbers',
+  'combinations',
+  'multinomial',
 ]);
 
 /**
@@ -151,6 +154,14 @@ export function createMathjsKernel(
             dependencyName === 'typed' && COMPAT_TYPED_FUNCTIONS.has(name)
               ? (compatTyped ??= createCompatibilityTyped({ ...seed }))
               : resolve(dep);
+        }
+        if (name === 'multinomial') {
+          const isInteger = deps.isInteger as (value: unknown) => boolean;
+          const isNegative = deps.isNegative as (value: unknown) => boolean;
+          deps.isInteger = (value: unknown) =>
+            isMathjsFraction(value) ? value.denominator === 1n : isInteger(value);
+          deps.isNegative = (value: unknown) =>
+            isMathjsFraction(value) ? value.numerator < 0n : isNegative(value);
         }
         value = factory(deps);
         if (name === 'typed') {
@@ -292,6 +303,7 @@ export const MATHJS_KERNEL_FUNCTION_NAMES = [
   'smaller',
   'smallerEq',
   'bellNumbers',
+  'multinomial',
   'min',
   'max',
   'sum',

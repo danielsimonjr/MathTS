@@ -93,6 +93,8 @@ export const namedMapSlices: Reexports['mapSlices'] = /* #__PURE__ */ forward('m
 export const namedSqueeze: Reexports['squeeze'] = /* #__PURE__ */ forward('squeeze');
 
 /** Bell numbers with MathJS instance dispatch and function metadata. */
+export const namedMultinomial: typeof import('@danielsimonjr/mathts-functions').multinomial =
+  /* #__PURE__ */ forward('multinomial');
 export const namedBellNumbers: Reexports['bellNumbers'] = /* #__PURE__ */ forward('bellNumbers');
 
 /** Catalan numbers with MathJS instance dispatch and function metadata. */
