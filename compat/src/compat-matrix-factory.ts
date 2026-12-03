@@ -86,10 +86,17 @@ function matrixFormat(format: unknown): 'sparse' | 'dense' | undefined {
   throw new TypeError('Unknown matrix type ' + JSON.stringify(name) + '.');
 }
 
-function rejectInvalidMatrixArg(fn: 'matrix' | 'sparse', value: unknown): void {
-  if (value instanceof Date || isUnit(value)) {
+function rejectInvalidMatrixArg(value: unknown): void {
+  // The native bridge accepts explicit dense or CSC storage descriptors.
+  const invalidObject =
+    typeof value === 'object' &&
+    value?.constructor === Object &&
+    !isCompatMatrixValue(value) &&
+    !('data' in value || 'index' in value || '_index' in value);
+  if (invalidObject || value instanceof Date || isUnit(value)) {
+    const actual = invalidObject ? 'Object' : typeName(value);
     throw new TypeError(
-      `Unexpected type of argument in function ${fn} (expected: Array or Matrix, actual: ${value === null ? 'null' : ((value as { constructor?: { name?: string } }).constructor?.name ?? typeof value)}, index: 0)`
+      `Unexpected type of argument in function matrix (expected: string or Array or Matrix or boolean, actual: ${actual}, index: 0)`
     );
   }
 }
@@ -113,34 +120,19 @@ export function createCompatMatrixFactory(
       return promoteMatrix(new DenseMatrix([]), ctors);
     }
     if (
-      args.length === 1 &&
-      typeof data === 'string' &&
+      (args.length === 1 || (args.length === 2 && typeof format === 'string')) &&
       (data === 'dense' || data === 'sparse' || data === 'default')
     ) {
-      const fmt = data === 'sparse' ? 'sparse' : 'dense';
-      return promoteMatrix(fmt === 'sparse' ? new SparseMatrix([]) : new DenseMatrix([]), ctors);
-    }
-    if (
-      args.length === 2 &&
-      typeof data === 'string' &&
-      typeof format === 'string' &&
-      (data === 'dense' || data === 'sparse' || data === 'default')
-    ) {
-      const fmt = data === 'sparse' ? 'sparse' : 'dense';
-      return promoteMatrix(
-        fmt === 'sparse' ? new SparseMatrix([], format) : new DenseMatrix([], format),
-        ctors,
-        format
-      );
+      const Matrix = data === 'sparse' ? SparseMatrix : DenseMatrix;
+      const emptyDatatype = typeof format === 'string' ? format : undefined;
+      return promoteMatrix(new Matrix([], emptyDatatype), ctors, emptyDatatype);
     }
     if (args.length === 1 && isCompatMatrixValue(data)) {
       if (isCompatWrappedMatrix(data) || isNativeMathtsMatrix(data)) {
         return data;
       }
     }
-    if (args.length === 1) {
-      rejectInvalidMatrixArg('matrix', data);
-    }
+    rejectInvalidMatrixArg(data);
     if (isCompatMatrixValue(data) && args.length === 2) {
       if (format === undefined && (isCompatWrappedMatrix(data) || isNativeMathtsMatrix(data))) {
         return data;

@@ -20,3 +20,23 @@ it('matches the named and instance matrix typed diagnostics', () => {
     expect(diagnostic(compat.default.matrix, args)).toEqual(expected);
   }
 });
+
+it('rejects unsupported objects before examining a matrix format', () => {
+  for (const build of [() => ({}), () => new Date(0)]) {
+    for (const rest of [[], ['dense'], [{}]]) {
+      const expected = diagnostic(mathjs.matrix, [build(), ...rest]);
+      expect(diagnostic(compat.matrix, [build(), ...rest])).toEqual(expected);
+      expect(diagnostic(compat.default.matrix, [build(), ...rest])).toEqual(expected);
+    }
+  }
+  expect(diagnostic(compat.matrix, [compat.unit('1 m')])).toEqual(
+    diagnostic(mathjs.matrix, [mathjs.unit('1 m')])
+  );
+  const storage = { data: [[1, 0]], size: [1, 2] };
+  for (const format of ['dense', 'sparse']) {
+    const result = Reflect.apply(compat.matrix, undefined, [storage, format]) as {
+      toArray(): unknown;
+    };
+    expect(result.toArray()).toEqual(storage.data);
+  }
+});
