@@ -149,3 +149,26 @@ it('matches named matrix and factorial adapter arity', () => {
     );
   }
 });
+
+it('matches named set arity before and after dispatch', () => {
+  const names = [
+    'setCartesian',
+    'setDifference',
+    'setDistinct',
+    'setIntersect',
+    'setIsSubset',
+    'setMultiplicity',
+    'setPowerset',
+    'setSize',
+    'setSymDifference',
+    'setUnion',
+  ] as const;
+  for (const name of names) {
+    expect(compat[name].length, name).toBe(mathjs[name].length);
+    expect(Object.getOwnPropertyDescriptor(compat[name], 'length'), name).toEqual(
+      Object.getOwnPropertyDescriptor(mathjs[name], 'length')
+    );
+  }
+  expect(compat.setUnion([1, 2], [2, 3])).toEqual(mathjs.setUnion([1, 2], [2, 3]));
+  expect(compat.setUnion.length).toBe(mathjs.setUnion.length);
+});
