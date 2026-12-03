@@ -1330,8 +1330,16 @@ export function createCompatInstance(
       if (args.length < 2 || args.length > 3) {
         throw new instanceSymbols.ArgumentsError('resize', args.length, 2, 3);
       }
-      if (typeof args[0] === 'string') {
+      const [value, size] = args;
+      if (typeof value === 'string' || size === null || size === undefined) {
         return Reflect.apply(compatResize, undefined, args);
+      }
+      if (!Array.isArray(size) && !baseShims.isMatrix(size)) {
+        if (baseShims.isMatrix(value)) throw new TypeError('Array or Matrix expected');
+        if ((size as { length?: unknown }).length === 0) {
+          return Reflect.apply(compatResize, undefined, args);
+        }
+        throw new TypeError('Array expected');
       }
       const result = (mathFunctions.resize as (...a: unknown[]) => unknown)(...args);
       const promoted = promoteToCompatMatrix(inheritMatrixDatatype(result, [args[0]]), {
