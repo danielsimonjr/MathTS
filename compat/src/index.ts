@@ -2067,6 +2067,7 @@ copyFunctionMetadata(namedCreateUnit, mathFunctions.factory_compatBridge.createU
 export { namedUnit as unit, namedCreateUnit as createUnit };
 
 // Re-export all shims for direct import
+export { namedAnd as and, namedOr as or, namedXor as xor } from './named-dispatch-exports.js';
 export * from './shims.js';
 export { shims } from './shims-namespace.js';
 
