@@ -924,7 +924,36 @@ const reshapeDependencies: UnaryBundle<'createReshape'> & {
   typedDependencies,
   createReshape: mathjsCreateReshape,
 };
-const mathjsCreateResize: CompatFactoryExports['createResize'] = factories.createResize;
+/** Project a lazy selected factory's call errors while retaining its metadata and dependencies. */
+function withSelectedCallErrors<
+  Factory extends (...args: never[]) => (...args: never[]) => unknown,
+>(native: Factory, project: (error: unknown) => unknown): Factory {
+  return new Proxy(native, {
+    apply(target, receiver, dependencies) {
+      const callable = Reflect.apply(target, receiver, dependencies);
+      return new Proxy(callable, {
+        apply(fn, context, args) {
+          try {
+            return Reflect.apply(fn, context, args);
+          } catch (error) {
+            throw project(error);
+          }
+        },
+      });
+    },
+  });
+}
+
+const mathjsCreateResize: CompatFactoryExports['createResize'] =
+  /* #__PURE__ */ withSelectedCallErrors(factories.createResize, (error) => {
+    if (!(error instanceof TypeError)) return error;
+    if (error.message.endsWith(' is not iterable')) return new TypeError('Array expected');
+    // JavaScriptCore includes the source expression in nullish property-read errors.
+    if (error.message.endsWith("(evaluating 'sz[0]')")) {
+      return new TypeError(error.message.replace("'sz[0]'", "'size[0]'"));
+    }
+    return error;
+  });
 const resizeDependencies: {
   matrixDependencies: typeof matrixDependencies;
   createResize: typeof mathjsCreateResize;
@@ -2128,7 +2157,24 @@ const lupDependencies: UnaryBundle<'createLup'> & {
   createLup: mathjsCreateLup,
 };
 
-const mathjsCreateMax: CompatFactoryExports['createMax'] = factories.createMax;
+function withUndefinedExtremumError<
+  Factory extends (...args: never[]) => (...args: never[]) => unknown,
+>(native: Factory, name: 'max' | 'min'): Factory {
+  const prefix = `Cannot calculate ${name}, unexpected type of argument (type: `;
+  return withSelectedCallErrors(native, (error) => {
+    if (
+      error instanceof TypeError &&
+      (error.message === prefix + 'undefined)' ||
+        error.message === prefix + 'identifier,undefined)')
+    ) {
+      return new TypeError(prefix + 'undefined, value: undefined)');
+    }
+    return error;
+  });
+}
+
+const mathjsCreateMax: CompatFactoryExports['createMax'] =
+  /* #__PURE__ */ withUndefinedExtremumError(factories.createMax, 'max');
 const maxDependencies: Pick<CompatFactoryExports, 'createMax'> & {
   isNaNDependencies: typeof isNaNDependencies;
   largerDependencies: typeof largerDependencies;
@@ -2142,7 +2188,8 @@ const maxDependencies: Pick<CompatFactoryExports, 'createMax'> & {
   createMax: mathjsCreateMax,
 };
 
-const mathjsCreateMin: CompatFactoryExports['createMin'] = factories.createMin;
+const mathjsCreateMin: CompatFactoryExports['createMin'] =
+  /* #__PURE__ */ withUndefinedExtremumError(factories.createMin, 'min');
 const minDependencies: Pick<CompatFactoryExports, 'createMin'> & {
   isNaNDependencies: typeof isNaNDependencies;
   numericDependencies: typeof numericDependencies;
