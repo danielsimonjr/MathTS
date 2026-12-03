@@ -1,6 +1,11 @@
 import { withNamedTypedErrors } from './error-mapping.js';
 import { withMathjsArity } from './constructors-without-new.js';
-import { setFunctionMetadata, setFunctionShape, withTypedSurface } from './function-metadata.js';
+import {
+  copyDispatchProperties,
+  setFunctionMetadata,
+  setFunctionShape,
+  withTypedSurface,
+} from './function-metadata.js';
 import { namedCompatSin as _sin, namedCompatCos as _cos } from './named-complex-trig.js';
 import { BigNumber as CompatBigNumber, compatDecimalResult } from './bignumber.js';
 import { tooFewArgumentsError, tooManyArgumentsError } from './mathjs-parity-g02.js';
@@ -211,6 +216,8 @@ export function bignumber(value?: unknown, _second?: unknown): unknown {
   }
   return compatDecimalResult(compatBignumber(value));
 }
+
+copyDispatchProperties(bignumber, compatBignumber);
 
 /** Matrix values returned from the compat `matrix` shim (native, or the bridge matrix of `functions`). */
 export type CompatMatrixValue = DenseMatrix | SparseMatrix | BridgeMatrix;

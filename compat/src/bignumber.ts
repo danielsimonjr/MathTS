@@ -925,17 +925,16 @@ export function createCompatBignumberShim(
         return new BigNumberCtor(value.toString());
       }
       const raw = invokeNative(value);
-      if (Array.isArray(raw)) {
-        return raw.map((entry) => promote(entry));
-      }
-      if (typeof raw === 'object' && raw !== null) {
-        const matrix = raw as {
-          isMatrix?: boolean;
-          map?: (cb: (x: unknown) => unknown) => unknown;
-        };
-        if (matrix.isMatrix === true && typeof matrix.map === 'function') {
-          return matrix.map((entry) => promote(entry));
-        }
+      if (Array.isArray(raw)) return raw.map(promote);
+      const matrix = raw as
+        | {
+            isMatrix?: boolean;
+            map?: (cb: (value: unknown) => unknown) => unknown;
+          }
+        | null
+        | undefined;
+      if (matrix?.isMatrix === true && typeof matrix.map === 'function') {
+        return matrix.map(promote);
       }
       return promote(raw);
     },
