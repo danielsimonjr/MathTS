@@ -1,21 +1,35 @@
 import {
+  factory_compatBridge,
   matrixFromColumns as nativeMatrixFromColumns,
   matrixFromRows as nativeMatrixFromRows,
 } from '@danielsimonjr/mathts-functions';
 import { compatMatrixConstructors } from './instance-symbols.js';
 import { createCompatMatrixFromRows } from './mathjs-parity-1785-surfaces.js';
+import {
+  installMathjsTypedErrors,
+  isMathjsIdentifierValue,
+  type TypedRegistryLike,
+} from './mathjs-typed-errors.js';
 import { matrix } from './shims.js';
 
+function createVectorBuilder<T>(name: string, native: T): T {
+  const typed = factory_compatBridge.createCompatTyped();
+  typed.addTypes([{ name: 'identifier', test: isMathjsIdentifierValue }], 'string');
+  installMathjsTypedErrors(typed as unknown as TypedRegistryLike);
+  const assemble = createCompatMatrixFromRows(
+    native as (...args: unknown[]) => unknown,
+    matrix,
+    compatMatrixConstructors
+  );
+  return typed(name, {
+    '...Array | Matrix': (vectors: unknown[]) => assemble(...vectors),
+  }) as T;
+}
+
 /** Assemble rows using the native implementation and the MathJS result storage policy. */
-export const namedCompatMatrixFromRows = /* #__PURE__ */ createCompatMatrixFromRows(
-  nativeMatrixFromRows as (...args: unknown[]) => unknown,
-  matrix,
-  compatMatrixConstructors
-) as typeof nativeMatrixFromRows;
+export const namedCompatMatrixFromRows: typeof nativeMatrixFromRows =
+  /* #__PURE__ */ createVectorBuilder('matrixFromRows', nativeMatrixFromRows);
 
 /** Assemble columns using the native implementation and the MathJS result storage policy. */
-export const namedCompatMatrixFromColumns = /* #__PURE__ */ createCompatMatrixFromRows(
-  nativeMatrixFromColumns as (...args: unknown[]) => unknown,
-  matrix,
-  compatMatrixConstructors
-) as typeof nativeMatrixFromColumns;
+export const namedCompatMatrixFromColumns: typeof nativeMatrixFromColumns =
+  /* #__PURE__ */ createVectorBuilder('matrixFromColumns', nativeMatrixFromColumns);
