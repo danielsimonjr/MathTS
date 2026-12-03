@@ -83,6 +83,7 @@ import {
 import { isMathjsFraction, mathjsFractionClass } from './mathjs-fraction-class.js';
 import {
   wireMathjsInstanceApi,
+  type CompatEvaluateWithOptions,
   type CompatExpressionLayers,
   type WiredCompatInstance,
 } from './instance-api.js';
@@ -252,6 +253,8 @@ interface MathInstanceOverrides {
   compileExpr: WiredCompatInstance['compile'];
   /** Evaluate an expression or a collection of expressions in this instance. */
   evaluate: WiredCompatInstance['evaluate'];
+  /** Evaluate with an explicit compatibility expression policy. */
+  evaluateWithOptions: CompatEvaluateWithOptions;
   reviver: (key: string, value: unknown) => unknown;
   replacer: (key: string, value: unknown) => unknown;
   subset: (...args: unknown[]) => unknown;
@@ -1493,6 +1496,8 @@ export function createCompatInstance(
   // #1799: the functions that can reach a native ParseError, NumericError or
   // DomainError throw the mathjs error instead.
   const errorBoundaryNames = applyMathjsErrorBoundaries(flat);
+  // Reserve an inherited slot so wiring the policy extension keeps the instance shape fast.
+  flat.evaluateWithOptions = undefined;
   const flatKeys = Object.keys(flat).filter(
     (key) => !(INTERNAL_NAMES.has(key) && Object.is(flat[key], functionsNamespace[key]))
   );

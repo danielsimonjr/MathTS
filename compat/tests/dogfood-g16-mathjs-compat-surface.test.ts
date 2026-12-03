@@ -91,7 +91,7 @@ describe('G16 dogfood — mathjs compat surface', () => {
     // and the denylist stays unreachable there even when imported.
     const mt = create(all);
     const safe = (expr: string) =>
-      (mt.evaluate as (e: string, s?: unknown, o?: { safe: boolean }) => unknown)(
+      (mt.evaluateWithOptions as (e: string, s?: unknown, o?: { safe: boolean }) => unknown)(
         expr,
         {},
         {
@@ -117,7 +117,7 @@ describe('G16 dogfood — mathjs compat surface', () => {
     const parsed = (mt.evaluate as (e: string) => { toString(): string })('parse("1+1")');
     expect(parsed.toString()).toBe('1 + 1');
     const unsafeParsed = (
-      mt.evaluate as unknown as (
+      mt.evaluateWithOptions as unknown as (
         e: string,
         s?: unknown,
         o?: { unsafe: boolean }
@@ -151,7 +151,7 @@ describe('G16 dogfood — mathjs compat surface', () => {
       // mathjs default. `chain` is also the surveyor's-chain unit; the safe
       // policy keeps the unit and must not resolve the imported function.
       const safe = (expr: string) =>
-        (mt.evaluate as (e: string, s?: unknown, o?: { safe: boolean }) => unknown)(
+        (mt.evaluateWithOptions as (e: string, s?: unknown, o?: { safe: boolean }) => unknown)(
           expr,
           {},
           {

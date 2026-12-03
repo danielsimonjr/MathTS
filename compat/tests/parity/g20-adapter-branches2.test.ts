@@ -150,7 +150,11 @@ describe('G20 predictable fraction-power fallbacks', () => {
 
 describe('G20 unsafe-scope expression bindings', () => {
   it('evaluate() inside the unsafe scope reads and updates the config', () => {
-    const evaluate = compat.evaluate as unknown as (e: string, s?: unknown, o?: unknown) => unknown;
+    const evaluate = compat.evaluateWithOptions as unknown as (
+      e: string,
+      s?: unknown,
+      o?: unknown
+    ) => unknown;
     const inner = evaluate('evaluate("config()")', {}, { unsafe: true }) as Record<string, unknown>;
     expect(inner.relTol).toBe(1e-12);
     const updated = evaluate(
@@ -162,7 +166,11 @@ describe('G20 unsafe-scope expression bindings', () => {
   });
 
   it('help() inside the unsafe scope resolves a function reference', () => {
-    const evaluate = compat.evaluate as unknown as (e: string, s?: unknown, o?: unknown) => unknown;
+    const evaluate = compat.evaluateWithOptions as unknown as (
+      e: string,
+      s?: unknown,
+      o?: unknown
+    ) => unknown;
     const help = evaluate('help(sin)', {}, { unsafe: true }) as { doc?: { name?: string } };
     expect(help.doc?.name).toBe('sin');
   });

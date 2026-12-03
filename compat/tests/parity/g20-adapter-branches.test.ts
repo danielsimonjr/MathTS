@@ -142,7 +142,7 @@ describe('G20 adapter branches: numeric coercion', () => {
 describe('G20 adapter branches: evaluate policy and docs lookup', () => {
   it('evaluate rejects safe and unsafe together like the mathjs policy', () => {
     const compatError = errorOf(() =>
-      (compat.evaluate as unknown as (e: string, s: unknown, o: unknown) => unknown)(
+      (compat.evaluateWithOptions as unknown as (e: string, s: unknown, o: unknown) => unknown)(
         '1+1',
         {},
         {
@@ -156,7 +156,7 @@ describe('G20 adapter branches: evaluate policy and docs lookup', () => {
 
   it('the unsafe scope exposes help and config tracking', () => {
     const instance = createCompat(compatAll, {});
-    const evaluate = instance.evaluate as unknown as (
+    const evaluate = instance.evaluateWithOptions as unknown as (
       e: string,
       s?: unknown,
       o?: unknown

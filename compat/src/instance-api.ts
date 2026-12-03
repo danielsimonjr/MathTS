@@ -95,17 +95,16 @@ interface CompatCompile {
 }
 
 interface CompatEvaluate {
-  (expression: string, scope?: ExpressionScope, options?: PhysicsEvaluateOptions): unknown;
-  (
-    expression: ExpressionArray,
-    scope?: ExpressionScope,
-    options?: PhysicsEvaluateOptions
-  ): unknown[];
-  (
-    expression: BridgeMatrix,
-    scope?: ExpressionScope,
-    options?: PhysicsEvaluateOptions
-  ): BridgeMatrix;
+  (expression: string, scope?: ExpressionScope): unknown;
+  (expression: ExpressionArray, scope?: ExpressionScope): unknown[];
+  (expression: BridgeMatrix, scope?: ExpressionScope): BridgeMatrix;
+}
+
+/** Evaluate through the compat expression policy extension. */
+export interface CompatEvaluateWithOptions {
+  (expression: string, scope: ExpressionScope, options: CompatEvaluateOptions): unknown;
+  (expression: ExpressionArray, scope: ExpressionScope, options: CompatEvaluateOptions): unknown[];
+  (expression: BridgeMatrix, scope: ExpressionScope, options: CompatEvaluateOptions): BridgeMatrix;
 }
 
 /** mathjs batches string arrays with one shared map when scope is omitted (#1776). */
@@ -1040,9 +1039,8 @@ export function wireMathjsInstanceApi(
       }
       return entry;
     };
-    instance.evaluate = runBound('evaluate', (...args: unknown[]): unknown => {
-      const options = expressionOptionsArgument(args, 2);
-      checkEvaluateArguments(options === undefined ? args : args.slice(0, 2));
+    const evaluateWithPolicy = (args: unknown[], options?: CompatEvaluateOptions): unknown => {
+      checkEvaluateArguments(args);
       const expression = args[0];
       const scope = args[1] as ExpressionScope | undefined;
       if (typeof expression === 'boolean') {
@@ -1057,7 +1055,16 @@ export function wireMathjsInstanceApi(
       return normalizeDecimal(
         mapExpressions(expression, (entry) => evaluateText(entryText(entry), shared, options))
       );
-    });
+    };
+    instance.evaluate = runBound('evaluate', (...args: unknown[]) => evaluateWithPolicy(args));
+    instance.evaluateWithOptions = runBound(
+      'evaluateWithOptions',
+      (...args: unknown[]) => {
+        const options = expressionOptionsArgument(args, 2);
+        return evaluateWithPolicy(options === undefined ? args : args.slice(0, 2), options);
+      },
+      3
+    );
     instance.compile = runBound('compile', (...args: unknown[]): unknown => {
       const options = expressionOptionsArgument(args, 1);
       compileArguments(...(options === undefined ? args : args.slice(0, 1)));
@@ -1157,7 +1164,9 @@ export function wireMathjsInstanceApi(
   Parser.prototype.evaluate = function (this: ParserThis, expr: unknown): unknown {
     const run = instance.evaluate as (...args: unknown[]) => unknown;
     const options = parserOptions.get(this);
-    return options === undefined ? run(expr, this.scope) : run(expr, this.scope, options);
+    if (options === undefined) return run(expr, this.scope);
+    const evaluateWithOptions = instance.evaluateWithOptions as (...args: unknown[]) => unknown;
+    return evaluateWithOptions(expr, this.scope, options);
   };
   Parser.prototype.get = function (this: ParserThis, name: string): unknown {
     if (this.scope.has(name)) return this.scope.get(name);

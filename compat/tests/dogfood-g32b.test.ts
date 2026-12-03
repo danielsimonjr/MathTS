@@ -14,6 +14,7 @@ type G32bApi = {
   zeros: (...dims: number[]) => unknown;
   createUnit: (name: string, def: string, options?: { override?: boolean }) => void;
   evaluate: (expr: string) => unknown;
+  evaluateWithOptions: ReturnType<typeof create>['evaluateWithOptions'];
   unit: (v: number, u: string) => { to: (u: string) => UnitOut };
 };
 
@@ -60,7 +61,7 @@ describe('dogfood G32b formatting and units', () => {
     // #1549: the default policy follows mathjs (createUnit is callable there);
     // the `{ safe: true }` opt-in keeps it unreachable.
     expect(() =>
-      (mt.evaluate as (e: string, s?: unknown, o?: { safe: boolean }) => unknown)(
+      (mt.evaluateWithOptions as (e: string, s?: unknown, o?: { safe: boolean }) => unknown)(
         'createUnit("sneakyUnit", "1 m")',
         {},
         { safe: true }

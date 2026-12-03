@@ -9,7 +9,7 @@ describe('compat expression collections', () => {
     const actualScope = new Map<string, unknown>([['x', 5]]);
     const oracleScope = new Map<string, unknown>([['x', 5]]);
     const expressions = ['y = x + 1', ['y = y + 2', 'x + y']];
-    expect(math.evaluate(expressions, actualScope, { unsafe: true })).toEqual(
+    expect(math.evaluateWithOptions(expressions, actualScope, { unsafe: true })).toEqual(
       oracle.evaluate(expressions, oracleScope)
     );
     expect(actualScope).toEqual(oracleScope);

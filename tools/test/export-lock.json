@@ -15269,6 +15269,9 @@
       "evaluateDependencies": {
         "kind": "object"
       },
+      "evaluateWithOptions": {
+        "kind": "function"
+      },
       "exp": {
         "kind": "function"
       },

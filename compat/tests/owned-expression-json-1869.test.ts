@@ -43,7 +43,7 @@ it('keeps the shim tag for constructed, evaluated and revived result sets', () =
     expect(math.ResultSet.name).toBe('ResultSet');
     expect(JSON.stringify(new ResultSet([1, 2]))).toBe(expected);
     expect(JSON.stringify(math.evaluate(expression))).toBe(expected);
-    const evaluateSafe = math.evaluate as (
+    const evaluateSafe = math.evaluateWithOptions as (
       text: string,
       scope: Record<string, unknown>,
       options: { safe: true }

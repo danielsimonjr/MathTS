@@ -148,7 +148,7 @@ describe('#1777 compat sandbox error messages (mathjs 15.3.0 oracle)', () => {
       expr: string,
       opts?: { safe?: boolean }
     ) => { evaluate: () => unknown };
-    const evalWithOpts = math.evaluate as (
+    const evalWithOpts = math.evaluateWithOptions as (
       expr: string,
       scope?: Record<string, unknown>,
       opts?: { safe?: boolean }

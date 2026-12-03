@@ -42,6 +42,7 @@ import {
   compile,
   config,
   evaluate,
+  evaluateWithOptions,
   parse,
   parser,
   pickRandom,
@@ -107,7 +108,7 @@ export function create(
 // hotspot. Add a new wrapper group as its own file and re-export it here, or
 // extend the matching group file.
 
-export { Chain, chain, compile, config, evaluate, parse, parser };
+export { Chain, chain, compile, config, evaluate, evaluateWithOptions, parse, parser };
 
 export { pickRandom, random, randomInt };
 

@@ -21,7 +21,7 @@ import {
   type PhysicsEvaluateOptions,
 } from '@danielsimonjr/mathts-functions';
 import { createChain } from './chain-create.js';
-import { createCompatInstance, all } from './instance-core.js';
+import { createCompatInstance, all, type MathInstance } from './instance-core.js';
 import type { BoundInstanceConfig } from './compat-types.js';
 export { moduleDefaults } from './named-compat-defaults.js';
 import { moduleDefaults } from './named-compat-defaults.js';
@@ -58,7 +58,7 @@ export function defaultInstanceMember(name: string): unknown {
   return Reflect.get(getDefaultInstance(), name);
 }
 
-function forwardExpression(name: 'evaluate' | 'compile' | 'parser') {
+function forwardExpression(name: 'evaluate' | 'evaluateWithOptions' | 'compile' | 'parser') {
   return {
     [name](_input: unknown, _options: unknown) {
       return (getDefaultInstance()[name] as (...args: unknown[]) => unknown)(...arguments);
@@ -67,7 +67,12 @@ function forwardExpression(name: 'evaluate' | 'compile' | 'parser') {
 }
 
 /** Evaluate an expression or a collection in the default compatibility instance. */
-const evaluate = /* #__PURE__ */ forwardExpression('evaluate') as typeof mathFunctions.evaluate;
+const evaluate = /* #__PURE__ */ forwardExpression('evaluate') as MathInstance['evaluate'];
+
+/** Evaluate with an explicit policy on the default compatibility instance. */
+export const evaluateWithOptions = /* #__PURE__ */ forwardExpression(
+  'evaluateWithOptions'
+) as MathInstance['evaluateWithOptions'];
 
 /** Compile an expression or a collection in the default compatibility instance. */
 const compile = /* #__PURE__ */ forwardExpression('compile') as typeof mathFunctions.compile;
