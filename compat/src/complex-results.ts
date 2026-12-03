@@ -1,5 +1,9 @@
 import { nthRoots } from '@danielsimonjr/mathts-functions';
-import { toCompatComplex } from './mathjs-complex-prototype.js';
+import { BigNumber } from './bignumber.js';
+import { DenseMatrix } from '@danielsimonjr/mathts-matrix';
+import { createTyped } from './mathjs-linalg/typed.js';
+import { mathjsFractionClass } from './mathjs-fraction-class.js';
+import { CompatComplexBase, toCompatComplex } from './mathjs-complex-prototype.js';
 import { keepSurface } from './mathjs-parity-g02.js';
 
 /** Keep native dispatch and typed-function metadata while returning compatibility-owned Complex values. */
@@ -9,5 +13,32 @@ export function withCompatComplexResults<F extends (...args: never[]) => unknown
   }) as unknown as F;
 }
 
-export const namedCompatNthRoots: typeof nthRoots =
-  /* #__PURE__ */ withCompatComplexResults(nthRoots);
+function createCompatNthRoots(): typeof nthRoots {
+  // The registry uses its Complex dependency for implicit string conversion.
+  function Complex(re: number | string, im?: number): CompatComplexBase {
+    return typeof re === 'string' ? CompatComplexBase.parse(re) : new CompatComplexBase(re, im);
+  }
+  const typed = createTyped({
+    BigNumber,
+    Complex,
+    DenseMatrix,
+    Fraction: mathjsFractionClass,
+  }) as (
+    name: string,
+    signatures: Record<string, (...args: never[]) => unknown>
+  ) => typeof nthRoots;
+  const native = withCompatComplexResults(nthRoots);
+  function roots(value: CompatComplexBase, degree?: number) {
+    const result = (
+      degree === undefined ? native(value) : native(value, degree)
+    ) as CompatComplexBase[];
+    return result.map((root) =>
+      Math.abs(root.re) === Infinity && Math.abs(root.im) === Infinity
+        ? new CompatComplexBase(Infinity, Infinity)
+        : root
+    );
+  }
+  return typed('nthRoots', { Complex: roots, 'Complex,number': roots });
+}
+
+export const namedCompatNthRoots: typeof nthRoots = /* #__PURE__ */ createCompatNthRoots();
