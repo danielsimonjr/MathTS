@@ -20,6 +20,8 @@ import { withMathjsErrors, withNamedTypedErrors } from './error-mapping.js';
 import { toMathjsTypedError } from './mathjs-typed-errors.js';
 import { isMatrixLikeValue, keepSurface, withFractionRejection } from './mathjs-parity-g02.js';
 
+import { mathjsBigintToNumber } from './mathjs-linalg/typed.js';
+
 function typedBoundary<F extends (...args: never[]) => unknown>(fn: F): F {
   return setFunctionMetadata(withMathjsErrors(fn), 'length', 2);
 }
@@ -35,7 +37,9 @@ const factorialBoundary: typeof mathFunctions.factorial = /* #__PURE__ */ (() =>
       return deepMap(input, (entry: unknown) => applyFactorial(entry));
     }
     try {
-      return scalar(...args);
+      return args.length === 1 && typeof input === 'bigint'
+        ? scalar(mathjsBigintToNumber(input))
+        : scalar(...args);
     } catch (error) {
       throw toMathjsTypedError(error, mathFunctions.factorial, args, () => undefined);
     }

@@ -64,6 +64,21 @@ const checks: Record<string, Test> = factory_compatBridge.checks as unknown as R
 /** The letter test of the mathjs `identifier` type. */
 const IDENTIFIER = /^\p{L}[\p{L}\d]*$/u;
 
+/** Convert a bigint without silently rounding it at an implicit conversion boundary. */
+export function mathjsBigintToNumber(value: bigint): number {
+  if (value > Number.MAX_SAFE_INTEGER) {
+    throw new TypeError(
+      `Cannot implicitly convert bigint to number: value exceeds the max safe integer value (value: ${value})`
+    );
+  }
+  if (value < Number.MIN_SAFE_INTEGER) {
+    throw new TypeError(
+      `Cannot implicitly convert bigint to number: value is below the min safe integer value (value: ${value})`
+    );
+  }
+  return Number(value);
+}
+
 export const createTyped: LinalgFactory = /* #__PURE__ */ factory(
   'typed',
   ['BigNumber', 'Complex', 'DenseMatrix', 'Fraction'],
@@ -161,26 +176,7 @@ export const createTyped: LinalgFactory = /* #__PURE__ */ factory(
       {
         from: 'bigint',
         to: 'number',
-        convert: function (x: bigint) {
-          if (x > Number.MAX_SAFE_INTEGER) {
-            throw new TypeError(
-              'Cannot implicitly convert bigint to number: ' +
-                'value exceeds the max safe integer value (value: ' +
-                x +
-                ')'
-            );
-          }
-          if (x < Number.MIN_SAFE_INTEGER) {
-            throw new TypeError(
-              'Cannot implicitly convert bigint to number: ' +
-                'value is below the min safe integer value (value: ' +
-                x +
-                ')'
-            );
-          }
-
-          return Number(x);
-        },
+        convert: mathjsBigintToNumber,
       },
       {
         from: 'bigint',
