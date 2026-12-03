@@ -684,6 +684,8 @@ export function create(
     ...mathFunctions.config(),
     ...defaultConfig,
   };
+  // Native-only defaults belong to the compatibility config only when explicitly supplied.
+  delete defaultsAtCreate.deterministic;
   const configBaseline: MathJSConfig = {
     ...defaultsAtCreate,
     ...config,
