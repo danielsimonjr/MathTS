@@ -1,0 +1,1 @@
+- Corrected native BigNumber half-integer power rounding at exact ties when the base has an exact decimal square root.

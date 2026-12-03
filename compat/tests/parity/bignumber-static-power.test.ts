@@ -51,6 +51,9 @@ it.each([3, 8, 64])('matches Decimal static power at precision %d', (precision) 
       expect(result).toBeInstanceOf(actual);
     }
   }
+  expect(pow.call(actual, '0.25', '2.5').valueOf()).toBe(
+    oraclePow.call(expected, '0.25', '2.5').valueOf()
+  );
   expect(() => pow.call(actual, '1', 'invalid')).toThrow(
     '[DecimalError] Invalid argument: invalid'
   );
