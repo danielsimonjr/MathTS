@@ -109,3 +109,26 @@ it('matches named combinatorics function arity and results', () => {
   expect(compat.catalan(6)).toBe(mathjs.catalan(6));
   expect(compat.stirlingS2(5, 2)).toBe(mathjs.stirlingS2(5, 2));
 });
+
+it('matches named collection arity and forwards collection callbacks', () => {
+  for (const name of [
+    'diff',
+    'filter',
+    'forEach',
+    'map',
+    'mapSlices',
+    'sort',
+    'squeeze',
+  ] as const) {
+    expect(Object.getOwnPropertyDescriptor(compat[name], 'length'), name).toEqual(
+      Object.getOwnPropertyDescriptor(Reflect.get(mathjs, name), 'length')
+    );
+  }
+  const twice = (value: number) => value * 2;
+  expect(compat.map([[1, 2]], twice)).toEqual(mathjs.map([[1, 2]], twice));
+  const visited: unknown[] = [];
+  const expected: unknown[] = [];
+  compat.forEach([1, 2], (value: unknown, index: unknown) => visited.push([value, index]));
+  mathjs.forEach([1, 2], (value: unknown, index: unknown) => expected.push([value, index]));
+  expect(visited).toEqual(expected);
+});
