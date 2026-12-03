@@ -21,8 +21,29 @@ function fixNegativeZeroExponent(bn: CompatBigNumber): CompatBigNumber {
   return bn;
 }
 
+function invalidDecimalArgument(value: string): Error {
+  return new Error(`[DecimalError] Invalid argument: ${value.replace(/^[+-]/, '')}`);
+}
+
 /** A MathTS decimal with the default string notation used by mathjs. */
 class CompatBigNumber extends NativeBigNumber {
+  /** Apply the shim's string syntax at the native factory's parsing boundary. */
+  static parseCompatString(value: string, parse: (text: string) => NativeBigNumber) {
+    const normalized = value.replace(/(?<=\d)_(?=\d)/g, '');
+    if (
+      normalized !== normalized.trim() ||
+      (/^[+-]?(?:nan|infinity)$/i.test(normalized) && !/^[+-]?(?:NaN|Infinity)$/.test(normalized))
+    ) {
+      throw invalidDecimalArgument(normalized);
+    }
+    try {
+      return new this(parse(/^[+-]?NaN$/.test(normalized) ? 'NaN' : normalized).toString());
+    } catch (error) {
+      if (error instanceof SyntaxError) throw invalidDecimalArgument(normalized);
+      throw error;
+    }
+  }
+
   override toString(): string {
     return this.e <= -7 || this.e >= 21 ? this.toExponential() : this.toFixed();
   }

@@ -2270,11 +2270,22 @@ function convertUnitValue(
 const createSelectedBignumber = /* #__PURE__ */ factory(
   'bignumber',
   ['typed', 'BigNumber'],
-  ({ typed, BigNumber }: { typed: TypedBuilder; BigNumber: typeof CoreBigNumber }) =>
+  ({
+    typed,
+    BigNumber,
+  }: {
+    typed: TypedBuilder;
+    BigNumber: typeof CoreBigNumber & {
+      parseCompatString?: (value: string, parse: typeof parseBigNumberString) => CoreBigNumber;
+    };
+  }) =>
     typed('bignumber', {
       '': () => new BigNumber(0),
       number: (value: number) => new BigNumber(String(value)),
-      string: (value: string) => new BigNumber(parseBigNumberString(value).toString()),
+      string: (value: string) =>
+        BigNumber.parseCompatString
+          ? BigNumber.parseCompatString(value, parseBigNumberString)
+          : new BigNumber(parseBigNumberString(value).toString()),
       BigNumber: (value: CoreBigNumber) => value,
       bigint: (value: bigint) => new BigNumber(String(value)),
       Unit: typed.referToSelf(
