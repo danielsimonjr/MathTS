@@ -303,6 +303,22 @@ function patchCompatSparseMatrixPrototype(
     'columnList',
     'createSparseMatrix',
   ]);
+  const nativeDiagonal = nativeProto.diagonal as (offset: unknown) => SparseInstance;
+  wrapperProto.diagonal = function diagonalWrapped(
+    this: SparseInstance,
+    offset: unknown = 0
+  ): SparseInstance {
+    const result = nativeDiagonal.call(this, offset);
+    if (result._size[0] === 0) {
+      // MathJS exposes the unclamped extent for an out-of-bounds sparse diagonal.
+      const k = Number(offset);
+      const [rows, columns] = this._size;
+      result._size[0] = Math.min(rows - Math.max(0, -k), columns - Math.max(0, k));
+    }
+    decorateSparseInstance(result, wrapperProto);
+    return result;
+  };
+
   const nativeToJSON = nativeProto.toJSON as () => JsonTypeTag;
   wrapperProto.toJSON = function toJSONWrapped(this: SparseInstance): Record<string, unknown> {
     return { ...compatJsonTag(nativeToJSON.call(this)), datatype: this._datatype };
