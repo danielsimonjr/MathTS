@@ -1,6 +1,6 @@
 import { describe, it, expect, afterEach } from 'vitest';
 import { create, all, divide as compatDivide } from '../src/index.js';
-import { det as mathjsDet, divide as mathjsDivide } from 'mathjs';
+import { det as mathjsDet, divide as mathjsDivide, sin as mathjsSin } from 'mathjs';
 import {
   config as barrelConfig,
   evaluate as barrelEvaluate,
@@ -111,9 +111,9 @@ describe('create(all, config) instance isolation (#425)', () => {
     const math = create(all);
     type TypedFn = { name: string; length: number; signatures?: unknown };
 
-    // Independent oracle: the unwrapped scalar sine factory and division function.
+    // The wrapper keeps the native signature table and exposes MathJS arity.
     expect((math.sin as TypedFn).name).toBe((barrelSin as TypedFn).name);
-    expect((math.sin as TypedFn).length).toBe((barrelSin as TypedFn).length);
+    expect((math.sin as TypedFn).length).toBe(mathjsSin.length);
     expect((math.sin as TypedFn).signatures).toBe((barrelSin as TypedFn).signatures);
     // #1787 / #1791: `divide` and `det` are mathjs 15.3.0 typed functions, built per instance
     // (`divide`, from the mathjs factory) or by the compat linear algebra (`det`); their

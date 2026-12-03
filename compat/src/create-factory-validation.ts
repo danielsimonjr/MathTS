@@ -10,7 +10,11 @@ export function isCompatFactory(value: unknown): value is FactoryFn {
 }
 
 /** The `isFactory` test of mathjs 15.3.0. */
-function isMathjsFactory(value: unknown): boolean {
+export function isMathjsFactory(value: unknown): value is {
+  (deps: Record<string, unknown>): unknown;
+  fn: string;
+  dependencies: readonly string[];
+} {
   return (
     typeof value === 'function' &&
     typeof (value as { fn?: unknown }).fn === 'string' &&
@@ -21,7 +25,7 @@ function isMathjsFactory(value: unknown): boolean {
 /** The `deepFlatten` of mathjs 15.3.0: a later leaf of the same name replaces an earlier one. */
 function deepFlattenInto(nested: unknown, flat: Record<string, unknown>): void {
   for (const key in nested as Record<string, unknown>) {
-    if (!Object.prototype.hasOwnProperty.call(nested, key)) continue;
+    if (!Object.hasOwn(nested as Record<string, unknown>, key)) continue;
     const value = (nested as Record<string, unknown>)[key];
     if (typeof value === 'object' && value !== null) deepFlattenInto(value, flat);
     else flat[key] = value;

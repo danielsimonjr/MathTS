@@ -435,7 +435,7 @@ function withNumberFront(
     }
     return configured.apply(this, arguments as unknown as unknown[]);
   };
-  copyFunctionSurface(raw, front);
+  copyFunctionSurface(raw, front, raw.name, configured.length);
   return front;
 }
 
@@ -446,10 +446,11 @@ function withNumberFront(
 function copyFunctionSurface(
   from: (...args: unknown[]) => unknown,
   to: (...args: unknown[]) => unknown,
-  name = from.name
+  name = from.name,
+  length = from.length
 ): void {
   Object.defineProperty(to, 'name', { value: name, configurable: true });
-  Object.defineProperty(to, 'length', { value: from.length, configurable: true });
+  Object.defineProperty(to, 'length', { value: length, configurable: true });
   try {
     Object.setPrototypeOf(to, Object.getPrototypeOf(from));
   } catch {
@@ -583,7 +584,18 @@ function wrapWithInstanceConfig<T extends (...args: unknown[]) => unknown>(
       );
     }
   };
-  copyFunctionSurface(fn, wrapped, fn.name || (projectErrors ? boundary.name : undefined));
+  // These wrappers expose the public API name. Alias functions and constructors
+  // retain the MathJS name already supplied by their adapter.
+  const name = boundary.name;
+  copyFunctionSurface(
+    fn,
+    wrapped,
+    projectErrors && name && /^[a-z]/.test(name) && name !== 'apply' && name !== 'erf'
+      ? name
+      : undefined,
+    // The native typed dispatcher has a third fast-path parameter.
+    projectErrors && fn.length === 3 && 'signatures' in fn ? 2 : fn.length
+  );
   return wrapped as T;
 }
 
@@ -759,7 +771,7 @@ export function createCompatInstance(
 
   // mathjs binds `create` of an instance to its factories (`create.bind(null,
   // factories)`): the first argument is the config, and a second one is ignored.
-  function createSibling(input?: CompatInstanceCreateInput): MathInstance {
+  function create(input?: CompatInstanceCreateInput): MathInstance {
     return createCompatInstance(factories, input as Partial<MathJSConfig> | undefined);
   }
 
@@ -819,7 +831,7 @@ export function createCompatInstance(
     // Full @danielsimonjr/mathts-functions namespace — det, integrate, eigs,
     // simplify, and the rest. The compat-specific shims below overlay it.
     ...originalSurface,
-    create: createSibling,
+    create: create.bind(null),
 
     // #1788: relational and statistics functions of the mathjs kernel.
     ...kernelFunctions,

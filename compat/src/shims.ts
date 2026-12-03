@@ -102,6 +102,7 @@ import { inheritMatrixDatatype, promoteToCompatMatrix } from './compat-matrix-mo
 import { createCompatMatrixFactory, createCompatSparseFactory } from './compat-matrix-factory.js';
 import { compatMatrixConstructors } from './instance-symbols.js';
 import {
+  withTypedSurface,
   wrapUnaryForMathjsFraction,
   compatFractionIsInteger,
   compatFractionIsNegative,
@@ -288,22 +289,6 @@ const makeUnaryFastPath = (scalarFn: (...args: unknown[]) => unknown, fp: UnaryN
   };
   return withTypedSurface(fast, scalarFn);
 };
-
-/**
- * Gives a shim the surface of the typed function that it wraps (name, length, signatures, ...).
- *
- * @param shim - The shim function.
- * @param typedFn - The typed function.
- * @returns The shim.
- */
-function withTypedSurface<T extends object>(shim: T, typedFn: object): T {
-  for (const key of Reflect.ownKeys(typedFn)) {
-    if (key === 'prototype') continue;
-    const desc = Object.getOwnPropertyDescriptor(typedFn, key);
-    if (desc) Object.defineProperty(shim, key, desc);
-  }
-  return shim;
-}
 
 /** Bridges a mathjs fraction.js value into a MathTS core `Fraction` for matrix internals. */
 export function mathjsToCoreFraction(v: MathjsFraction): Fraction {

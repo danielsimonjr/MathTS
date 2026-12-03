@@ -376,7 +376,7 @@ export function createCompatBignumberShim(
     }
     return compatDecimalResult(value, BigNumberCtor);
   };
-  return (...callArgs: unknown[]): unknown => {
+  const bignumber = (...callArgs: unknown[]): unknown => {
     if (callArgs.length > 1) return invokeNative(...callArgs);
     const value = callArgs[0];
     if (callArgs.length === 0) {
@@ -400,4 +400,5 @@ export function createCompatBignumberShim(
     }
     return promote(raw);
   };
+  return bignumber;
 }

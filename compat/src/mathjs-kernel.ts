@@ -14,6 +14,7 @@
  * classes of this instance and the live config of this instance. A dependency is
  * resolved by name and built once, on first use.
  */
+import { isMathjsFactory } from './create-factory-validation.js';
 import type { MathJSConfig } from './config-types.js';
 import * as factoryExports from './all-factories.js';
 import { isCompatWrappedMatrix, promoteToCompatMatrix } from './compat-matrix-model.js';
@@ -25,14 +26,6 @@ export type KernelFactory = ((deps: Record<string, unknown>) => unknown) & {
   dependencies: readonly string[];
 };
 
-function isKernelFactory(value: unknown): value is KernelFactory {
-  return (
-    typeof value === 'function' &&
-    typeof (value as { fn?: unknown }).fn === 'string' &&
-    Array.isArray((value as { dependencies?: unknown }).dependencies)
-  );
-}
-
 /**
  * The factory of each function name. The export `create<Name>` wins over a second
  * factory of the same function (a `createCompat...` or `createSelected...` variant).
@@ -41,7 +34,7 @@ const FACTORY_BY_FUNCTION: ReadonlyMap<string, KernelFactory> = (() => {
   const byFunction = new Map<string, KernelFactory>();
   const canonical = new Set<string>();
   for (const [exportName, value] of Object.entries(factoryExports)) {
-    if (!isKernelFactory(value)) continue;
+    if (!isMathjsFactory(value)) continue;
     const name = value.fn;
     const isCanonical = exportName.toLowerCase() === 'create' + name.toLowerCase();
     if (!byFunction.has(name) || (isCanonical && !canonical.has(name))) {
@@ -184,7 +177,7 @@ export interface KernelBinding {
  *
  * @param name - The mathjs function name.
  * @param binding - The kernel, the argument conversion and the call scope.
- * @param surface - A function whose length and own properties the result takes.
+ * @param surface - A function whose typed metadata the result takes.
  */
 export function bindKernelFunction(
   name: string,
@@ -199,6 +192,7 @@ export function bindKernelFunction(
     return typeof value === 'object' && value !== null ? binding.result(value) : value;
   };
   Object.defineProperty(call, 'name', { value: name, configurable: true });
+  Object.defineProperty(call, 'length', { value: 2, configurable: true });
   if (name === 'fft' || name === 'ifft' || name === 'num' || name === 'den') {
     for (const key of ['signatures', '_typedFunctionData']) {
       Object.defineProperty(call, key, {
@@ -212,7 +206,6 @@ export function bindKernelFunction(
       const descriptor = Object.getOwnPropertyDescriptor(surface, key);
       if (descriptor?.configurable) Object.defineProperty(call, key, descriptor);
     }
-    Object.defineProperty(call, 'length', { value: surface.length, configurable: true });
   }
   return call;
 }
