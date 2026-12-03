@@ -404,13 +404,16 @@ export function wrapFactoryCreator(
 }
 
 /** Project the dispatch diagnostics of a native function at the named export. */
-export function withNamedTypedErrors<T extends (...args: never[]) => unknown>(fn: T): T {
+export function withNamedTypedErrors<T extends (...args: never[]) => unknown>(
+  fn: T,
+  mathjsTable?: (name: string) => unknown
+): T {
   return new Proxy(fn, {
     apply(target, receiver, args) {
       try {
         return Reflect.apply(target, receiver, args);
       } catch (error) {
-        throw toMathjsTypedError(error, target, args, () => undefined);
+        throw toMathjsTypedError(error, target, args, () => undefined, { mathjsTable });
       }
     },
   });
