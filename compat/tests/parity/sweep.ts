@@ -184,7 +184,15 @@ const SKIP_FUNCTIONS = new Set([
  * the classes of the compat instance, so each library gets the pool of its own classes: a
  * mathjs Complex or Matrix is no operand that mathjs code passes to another library.
  */
-const FACTORY_TYPED_POOL_OPS = new Set(['nullish', 'not', 'and', 'or', 'xor', ...SWEEP_FUNCTIONS]);
+const FACTORY_TYPED_POOL_OPS = new Set([
+  'nullish',
+  'not',
+  'and',
+  'or',
+  'xor',
+  'atan2',
+  ...SWEEP_FUNCTIONS,
+]);
 
 export function sweepPool(options?: { only?: string[] }): {
   labels: Set<string>;
