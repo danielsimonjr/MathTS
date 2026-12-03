@@ -12,7 +12,7 @@
  */
 
 import { toMathjsError } from './error-mapping.js';
-import { Complex } from '@danielsimonjr/mathts-core';
+import { Complex, createMathTSTyped, isUnit } from '@danielsimonjr/mathts-core';
 import { compatJsonTag } from './json-type-key.js';
 import {
   MATHJS_PREFIX_GROUPS,
@@ -22,6 +22,7 @@ import {
 import { patchCompatUnitTypeConverters } from './patch-unit-converters.js';
 import { patchCompatUnitParity, type CompatUnitParityClass } from './patch-unit-parity.js';
 
+const unitScalarTypes = /* #__PURE__ */ createMathTSTyped();
 const MATHJS_UNIT_NAME_SET = new Set(MATHJS_UNIT_NAMES);
 const MATHJS_PREFIX_GROUP_SETS = new Map(
   Object.entries(MATHJS_PREFIX_GROUPS).map(([group, prefixes]) => [group, new Set(prefixes)])
@@ -324,8 +325,15 @@ export function wrapCompatUnitSources<T extends LocalUnitSources>(
         rejectMathjsIncompatibleUnitToken(args[1]);
         args = [args[0], rewriteMathjsUnitString(args[1]), ...args.slice(2)];
       }
-      const value = args[0];
       const unitArg = args[1];
+      if (
+        typeof args[0] === 'bigint' &&
+        (args.length === 1 ||
+          (args.length === 2 && (typeof unitArg === 'string' || isUnit(unitArg))))
+      ) {
+        args[0] = unitScalarTypes.convert(args[0], 'number');
+      }
+      const value = args[0];
       if (
         args.length <= 2 &&
         typeof value === 'number' &&
