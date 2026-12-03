@@ -114,6 +114,21 @@ class CompatBigNumber extends NativeBigNumber {
     }
   }
 
+  declare clampedTo: CompatBigNumber['clamp'];
+
+  override clamp(
+    min: NativeBigNumber | number | string | bigint,
+    max: NativeBigNumber | number | string | bigint
+  ): CompatBigNumber {
+    const Ctor = this.constructor as CompatDecimalBigNumberCtor;
+    const lower = new Ctor(min);
+    const upper = new Ctor(max);
+    if (!lower.isNaN() && !upper.isNaN() && lower.compareTo(upper) > 0) {
+      throw new Error(`[DecimalError] Invalid argument: ${compatDecimalText(upper)}`);
+    }
+    return new Ctor(super.clamp(lower, upper));
+  }
+
   override isNegative(): boolean {
     return negativeZeros.has(this) || super.isNegative();
   }
@@ -338,6 +353,12 @@ Object.defineProperty(CompatBigNumber.prototype, 'toNumber', {
   value(this: CompatBigNumber): number {
     return negativeZeros.has(this) ? -0 : NativeBigNumber.prototype.valueOf.call(this);
   },
+  writable: true,
+  configurable: true,
+});
+
+Object.defineProperty(CompatBigNumber.prototype, 'clampedTo', {
+  value: CompatBigNumber.prototype.clamp,
   writable: true,
   configurable: true,
 });

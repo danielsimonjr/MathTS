@@ -154,6 +154,11 @@ export function createInstanceBigNumberClass(
   Callable.fromJSON = function fromJSON(json: { value: string }): CompatBigNumberClass {
     return new Callable(json.value);
   };
+  Object.defineProperty(
+    Decimal.prototype,
+    'clampedTo',
+    Object.getOwnPropertyDescriptor(Decimal.prototype, 'clamp')!
+  );
   return Callable;
 }
 
