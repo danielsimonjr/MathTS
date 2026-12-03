@@ -10,6 +10,7 @@ import {
   isBigNumber,
   isComplex,
   isFraction as isCoreFraction,
+  isUnit,
   type Fraction,
 } from '@danielsimonjr/mathts-core';
 import { isMathjsFraction } from './mathjs-fraction-class.js';
@@ -318,6 +319,19 @@ export function patchCompatUnitDenormalize(Unit: { prototype: object }, scalars:
   const proto = Unit.prototype as {
     _denormalize: (v: unknown, p?: unknown) => unknown;
     format: (opts?: unknown) => string;
+    pow: (this: { value: unknown }, exponent: number) => unknown;
+  };
+  const nativePow = proto.pow;
+  proto.pow = function (exponent) {
+    const result = nativePow.call(this, exponent);
+    if (exponent !== 0.5 || !isMathjsFraction(this.value)) return result;
+
+    const exact = this.value.pow(exponent);
+    if (exact === null) return result;
+    if (!isUnit(result)) return exact;
+
+    (result as { value: unknown }).value = exact;
+    return result;
   };
   const native = proto._denormalize;
   patchedDenormalize.__native = native.bind(Unit.prototype);
