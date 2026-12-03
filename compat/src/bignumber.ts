@@ -94,6 +94,7 @@ function parseConstructorString(text: string): NativeBigNumber {
 }
 
 const decimalMethodAliases = {
+  toHex: 'toHexadecimal',
   absoluteValue: 'abs',
   comparedTo: 'cmp',
   dp: 'decimalPlaces',
@@ -132,6 +133,35 @@ export function installDecimalMethodAliases(prototype: NativeBigNumber): void {
       configurable: true,
     });
   }
+}
+
+/** Convert the native binary-exponent hex text to rounded fixed-point hex. */
+function fixedHexFromScientific(text: string, precision: number): string {
+  const [mantissa, exponent] = text.split('p');
+  const negative = mantissa.startsWith('-');
+  const digits = mantissa.slice(negative ? 3 : 2).replace('.', '');
+  const binaryExponent = Number(exponent);
+  let scale = Math.floor(binaryExponent / 4) - (digits.length - 1);
+  let coefficient =
+    BigInt('0x' + digits) << BigInt(binaryExponent - 4 * Math.floor(binaryExponent / 4));
+  const excess = coefficient.toString(16).length - precision;
+  if (excess > 0) {
+    const divisor = 16n ** BigInt(excess);
+    coefficient = (coefficient + divisor / 2n) / divisor;
+    scale += excess;
+  }
+  const rounded = coefficient.toString(16);
+  const point = rounded.length + scale;
+  let fixed: string;
+  if (point <= 0) {
+    fixed = '0.' + '0'.repeat(-point) + rounded;
+  } else if (point >= rounded.length) {
+    fixed = rounded + '0'.repeat(point - rounded.length);
+  } else {
+    fixed = rounded.slice(0, point) + '.' + rounded.slice(point);
+  }
+  if (fixed.includes('.')) fixed = fixed.replace(/\.?0+$/, '');
+  return (negative ? '-0x' : '0x') + fixed;
 }
 
 /** A MathTS decimal with the default string notation used by mathjs. */
@@ -255,6 +285,54 @@ class CompatBigNumber extends NativeBigNumber {
 
   override toJSON(): ReturnType<NativeBigNumber['toJSON']> {
     return compatJsonTag(super.toJSON());
+  }
+
+  declare toHex: CompatBigNumber['toHexadecimal'];
+
+  override toHexadecimal(significantDigits?: number, roundingMode?: number): string {
+    if (
+      significantDigits !== undefined &&
+      (!Number.isInteger(significantDigits) || significantDigits < 1 || significantDigits > 1e9)
+    ) {
+      throw new Error(`[DecimalError] Invalid argument: ${String(significantDigits)}`);
+    }
+    const modes = [
+      'up',
+      'down',
+      'ceil',
+      'floor',
+      'halfUp',
+      'halfDown',
+      'halfEven',
+      'halfCeil',
+      'halfFloor',
+    ] as const;
+    if (
+      significantDigits !== undefined &&
+      roundingMode !== undefined &&
+      (!Number.isInteger(roundingMode) || roundingMode < 0 || roundingMode >= modes.length)
+    ) {
+      throw new Error(`[DecimalError] Invalid argument: ${String(roundingMode)}`);
+    }
+
+    if (this.isZero() || !this.isFinite()) {
+      const text = super.toHexadecimal(significantDigits);
+      return negativeZeros.has(this) ? '-' + text : text;
+    }
+
+    const previous = NativeBigNumber.config();
+    try {
+      if (significantDigits !== undefined) {
+        NativeBigNumber.config({ rounding: modes[roundingMode ?? 4] });
+        return super.toHexadecimal(significantDigits);
+      }
+      const precision = (this.constructor as typeof CompatBigNumber).precision;
+      NativeBigNumber.config({ rounding: 'down' });
+      const scientific = super.toHexadecimal(Math.min(precision + 1, 1e9));
+      return fixedHexFromScientific(scientific, precision);
+    } finally {
+      NativeBigNumber.config(previous);
+    }
   }
 
   static override fromJSON(json: { value: string }): CompatBigNumber {
