@@ -19,7 +19,11 @@ it('matches named config reads and configured child instance behavior', () => {
 });
 
 it('matches help output for names and function references', () => {
+  const unrelated = function sin() {};
+  expect(() => oracleHelp(unrelated)).toThrow('No documentation found on "sin"');
+
   for (const math of [compat, compat.default]) {
+    expect(() => math.help(unrelated)).toThrow('No documentation found on "sin"');
     expect(JSON.stringify(math.help('sin'))).toEqual(JSON.stringify(oracleHelp('sin')));
     expect(math.help(math.sin).toString()).toEqual(oracleHelp(mathjs.sin).toString());
   }
@@ -38,5 +42,22 @@ it('matches named and instance typed dispatch', () => {
     expect(Object.keys(twice.signatures)).toEqual(Object.keys(oracle.signatures));
     expect(twice(2)).toBe(oracle(2));
     expect(twice('a')).toBe(oracle('a'));
+  }
+});
+
+it('matches help lookup by identity for every MathJS callable export', () => {
+  const outcome = (help: (search: unknown) => { toJSON(): unknown }, fn: unknown) => {
+    try {
+      const json = help(fn).toJSON();
+      return typeof json === 'object' && json !== null ? Reflect.get(json, 'name') : json;
+    } catch (error) {
+      if (!(error instanceof Error)) throw error;
+      return { name: error.name, message: error.message };
+    }
+  };
+
+  for (const [name, fn] of Object.entries(mathjs)) {
+    if (typeof fn !== 'function') continue;
+    expect(outcome(compat.help, Reflect.get(compat, name)), name).toEqual(outcome(oracleHelp, fn));
   }
 });

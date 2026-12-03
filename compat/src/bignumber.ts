@@ -13,6 +13,8 @@ import { isMathjsFraction, mathjsFractionClass } from './mathjs-fraction-class.j
 import { isBigNumberLike } from './foreign-decimal.js';
 import { compatJsonTag } from './json-type-key.js';
 
+type DecimalInput = ConstructorParameters<typeof NativeBigNumber>[0];
+
 // Native decimals canonicalize zero. Keep its sign on compatibility values only.
 const negativeZeros = new WeakSet<NativeBigNumber>();
 
@@ -94,6 +96,7 @@ function parseConstructorString(text: string): NativeBigNumber {
 }
 
 const decimalMethodAliases = {
+  toHex: 'toHexadecimal',
   absoluteValue: 'abs',
   comparedTo: 'cmp',
   dp: 'decimalPlaces',
@@ -134,7 +137,34 @@ export function installDecimalMethodAliases(prototype: NativeBigNumber): void {
   }
 }
 
-type DecimalInput = ConstructorParameters<typeof NativeBigNumber>[0];
+/** Convert the native binary-exponent hex text to rounded fixed-point hex. */
+function fixedHexFromScientific(text: string, precision: number): string {
+  const [mantissa, exponent] = text.split('p');
+  const negative = mantissa.startsWith('-');
+  const digits = mantissa.slice(negative ? 3 : 2).replace('.', '');
+  const binaryExponent = Number(exponent);
+  let scale = Math.floor(binaryExponent / 4) - (digits.length - 1);
+  let coefficient =
+    BigInt('0x' + digits) << BigInt(binaryExponent - 4 * Math.floor(binaryExponent / 4));
+  const excess = coefficient.toString(16).length - precision;
+  if (excess > 0) {
+    const divisor = 16n ** BigInt(excess);
+    coefficient = (coefficient + divisor / 2n) / divisor;
+    scale += excess;
+  }
+  const rounded = coefficient.toString(16);
+  const point = rounded.length + scale;
+  let fixed: string;
+  if (point <= 0) {
+    fixed = '0.' + '0'.repeat(-point) + rounded;
+  } else if (point >= rounded.length) {
+    fixed = rounded + '0'.repeat(point - rounded.length);
+  } else {
+    fixed = rounded.slice(0, point) + '.' + rounded.slice(point);
+  }
+  if (fixed.includes('.')) fixed = fixed.replace(/\.?0+$/, '');
+  return (negative ? '-0x' : '0x') + fixed;
+}
 
 /** A MathTS decimal with the default string notation used by mathjs. */
 class CompatBigNumber extends NativeBigNumber {
@@ -244,6 +274,27 @@ class CompatBigNumber extends NativeBigNumber {
     return negativeZeros.has(this) || super.isNegative();
   }
 
+  /** Return the Euclidean remainder at the compatibility instance's precision. */
+  modulo(value: NativeBigNumber | number | string | bigint): CompatBigNumber {
+    const Ctor = this.constructor as typeof CompatBigNumber;
+    const divisor = new Ctor(value);
+    const remainder = super.mod(divisor);
+    if (divisor.isZero() || remainder.isNaN()) return new Ctor(NaN);
+    if (this.isZero()) return new Ctor(this);
+
+    const precision = Ctor.precision;
+    if (remainder.isNegative() && divisor.isFinite()) {
+      const previous = NativeBigNumber.config();
+      try {
+        NativeBigNumber.config({ precision, rounding: 'halfUp' });
+        return new Ctor(remainder.add(divisor.abs()));
+      } finally {
+        NativeBigNumber.config(previous);
+      }
+    }
+    return new Ctor(remainder.roundToPrecision(precision, 'halfUp'));
+  }
+
   /** Apply the shim's string syntax at the native factory's parsing boundary. */
   static parseCompatString(value: string, parse: (text: string) => NativeBigNumber) {
     const parsed = parseDecimalArgument(value, parse, this);
@@ -274,8 +325,81 @@ class CompatBigNumber extends NativeBigNumber {
     return hint === 'number' ? this.toNumber() : this.toString();
   }
 
+  declare divToInt: CompatBigNumber['dividedToIntegerBy'];
+
+  /** Truncate the quotient before rounding the integer to the instance precision. */
+  dividedToIntegerBy(value: NativeBigNumber | number | string | bigint): CompatBigNumber {
+    const Ctor = this.constructor as typeof CompatBigNumber;
+    const divisor = new Ctor(value);
+    const negative = this.isNegative() !== divisor.isNegative();
+    const precision = Ctor.precision;
+    const previous = NativeBigNumber.config();
+    let quotient: NativeBigNumber;
+    try {
+      // Keep the first discarded digit for the final half-up rounding, while
+      // discarding fractional quotient digits before that final rounding.
+      NativeBigNumber.config({ precision: precision + 1, rounding: 'down' });
+      quotient = super.divide(divisor).trunc().roundToPrecision(precision, 'halfUp');
+    } finally {
+      NativeBigNumber.config(previous);
+    }
+    if (quotient.isZero()) return new Ctor(negative ? '-0' : '0');
+    if (!quotient.isFinite() && !quotient.isNaN()) {
+      return new Ctor(negative ? '-Infinity' : 'Infinity');
+    }
+    return new Ctor(quotient);
+  }
+
   override toJSON(): ReturnType<NativeBigNumber['toJSON']> {
     return compatJsonTag(super.toJSON());
+  }
+
+  declare toHex: CompatBigNumber['toHexadecimal'];
+
+  override toHexadecimal(significantDigits?: number, roundingMode?: number): string {
+    if (
+      significantDigits !== undefined &&
+      (!Number.isInteger(significantDigits) || significantDigits < 1 || significantDigits > 1e9)
+    ) {
+      throw new Error(`[DecimalError] Invalid argument: ${String(significantDigits)}`);
+    }
+    const modes = [
+      'up',
+      'down',
+      'ceil',
+      'floor',
+      'halfUp',
+      'halfDown',
+      'halfEven',
+      'halfCeil',
+      'halfFloor',
+    ] as const;
+    if (
+      significantDigits !== undefined &&
+      roundingMode !== undefined &&
+      (!Number.isInteger(roundingMode) || roundingMode < 0 || roundingMode >= modes.length)
+    ) {
+      throw new Error(`[DecimalError] Invalid argument: ${String(roundingMode)}`);
+    }
+
+    if (this.isZero() || !this.isFinite()) {
+      const text = super.toHexadecimal(significantDigits);
+      return negativeZeros.has(this) ? '-' + text : text;
+    }
+
+    const previous = NativeBigNumber.config();
+    try {
+      if (significantDigits !== undefined) {
+        NativeBigNumber.config({ rounding: modes[roundingMode ?? 4] });
+        return super.toHexadecimal(significantDigits);
+      }
+      const precision = (this.constructor as typeof CompatBigNumber).precision;
+      NativeBigNumber.config({ rounding: 'down' });
+      const scientific = super.toHexadecimal(Math.min(precision + 1, 1e9));
+      return fixedHexFromScientific(scientific, precision);
+    } finally {
+      NativeBigNumber.config(previous);
+    }
   }
 
   static override fromJSON(json: { value: string }): CompatBigNumber {
@@ -477,6 +601,12 @@ Object.defineProperty(CompatBigNumber.prototype, 'valueOf', {
   value(this: CompatBigNumber): string {
     return compatDecimalText(this);
   },
+  writable: true,
+  configurable: true,
+});
+
+Object.defineProperty(CompatBigNumber.prototype, 'divToInt', {
+  value: CompatBigNumber.prototype.dividedToIntegerBy,
   writable: true,
   configurable: true,
 });
