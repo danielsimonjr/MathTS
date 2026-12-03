@@ -248,8 +248,12 @@ export const MATHJS_ERROR_BOUNDARY_NAMES: readonly string[] = [
   'sylvester',
   'usolve',
   'usolveAll',
-  // Collection shape checks.
+  // Collection shape and index checks.
+  'column',
+  'concat',
   'reshape',
+  'resize',
+  'row',
   'subset',
   // Restricted domains.
   'combinations',

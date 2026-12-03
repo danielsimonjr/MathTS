@@ -565,6 +565,8 @@ function nativeFunctionByName(name: string): unknown {
   return Reflect.get(mathFunctions, name);
 }
 
+const mathjsSurfaceNames = new Set<string>(MATHJS_PARITY_NAMES);
+
 function wrapWithInstanceConfig<T extends (...args: unknown[]) => unknown>(
   fn: T,
   currentConfig: MathJSConfig,
@@ -572,6 +574,7 @@ function wrapWithInstanceConfig<T extends (...args: unknown[]) => unknown>(
   BigNumberCtor: CompatDecimalBigNumberCtor = CompatBigNumberCtor,
   boundary: TypedErrorBoundaryOptions = {}
 ): T {
+  const projectErrors = boundary.name !== undefined && mathjsSurfaceNames.has(boundary.name);
   const wrapped = function (this: unknown, a: unknown, b: unknown) {
     const construct = new.target;
     // The typed-error boundary of the wrapped native functions (#1787) covers the number
@@ -596,7 +599,13 @@ function wrapWithInstanceConfig<T extends (...args: unknown[]) => unknown>(
         }
       }
     } catch (error) {
-      throw toMathjsTypedError(error, fn, arguments, nativeFunctionByName, boundary);
+      throw toMathjsTypedError(
+        projectErrors ? toMathjsError(error) : error,
+        fn,
+        arguments,
+        nativeFunctionByName,
+        boundary
+      );
     }
     const args: unknown[] = new Array(arguments.length);
     for (let i = 0; i < arguments.length; i++) args[i] = arguments[i];
@@ -621,7 +630,13 @@ function wrapWithInstanceConfig<T extends (...args: unknown[]) => unknown>(
       }
       return finish(mathFunctions.runWithConfig(currentConfig, invoke));
     } catch (error) {
-      throw toMathjsTypedError(error, fn, args, nativeFunctionByName, boundary);
+      throw toMathjsTypedError(
+        projectErrors ? toMathjsError(error) : error,
+        fn,
+        args,
+        nativeFunctionByName,
+        boundary
+      );
     }
   };
   copyFunctionSurface(fn, wrapped);
@@ -1028,7 +1043,7 @@ export function create(
   // Layout (#1200): the mathjs-parity names are own keys of the instance; every other
   // name is on a prototype level below it (see instance-layout.ts). Both stay in V8
   // fast mode, so `math.x` is not a dictionary lookup.
-  const parityNames = new Set(MATHJS_PARITY_NAMES);
+  const parityNames = mathjsSurfaceNames;
   // Internal names of the functions namespace (#1216) are not surfaced: not own, not
   // inherited. A value that the caller supplies under such a name stays (#1250).
   const functionsNamespace = mathFunctions as unknown as Record<string, unknown>;

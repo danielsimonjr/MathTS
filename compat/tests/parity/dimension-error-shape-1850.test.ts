@@ -1,10 +1,14 @@
 import { DimensionError as NativeError } from '@danielsimonjr/mathts-core/internal';
 import { all as oracleAll, create as createOracle, lup as oracleLup } from 'mathjs';
 import * as mathjs from 'mathjs';
+import { toMathjsError } from '../../src/error-mapping.js';
+import { sweepPool } from './sweep.js';
 import { describe, expect, it } from 'vitest';
 import {
   all,
   ArgumentsError,
+  column,
+  concat,
   create,
   DimensionError,
   index,
@@ -12,6 +16,7 @@ import {
   lup,
   matrix,
   resize,
+  row,
   sparse,
   subset,
 } from '../../src/index.js';
@@ -72,6 +77,35 @@ describe('compat index error shape (#1850)', () => {
   const oracle = createOracle(oracleAll);
   const shim = create(all);
 
+  it.each([
+    ['row', row, 2],
+    ['column', column, 3],
+  ] as const)('projects out-of-range %s errors across entry points', (name, named, offset) => {
+    const sample = [[1, 2]];
+    for (const [run, reference] of [
+      [() => named(sample, offset), () => mathjs[name](sample, offset)],
+      [() => shim[name](sample, offset), () => oracle[name](sample, offset)],
+      [
+        () => shim.evaluate(`${name}([[1, 2]], ${offset})`),
+        () => oracle.evaluate(`${name}([[1, 2]], ${offset})`),
+      ],
+    ]) {
+      const error = capture(run);
+      expect(error).toBeInstanceOf(IndexError);
+      expect(shape(error)).toEqual(shape(capture(reference)));
+    }
+  });
+
+  it('projects out-of-range concat axes', () => {
+    const data = [1, 2];
+    const expected = shape(capture(() => mathjs.concat(data, 1)));
+    for (const run of [() => concat(data, 1), () => shim.concat(data, 1)]) {
+      const error = capture(run);
+      expect(error).toBeInstanceOf(IndexError);
+      expect(shape(error)).toEqual(expected);
+    }
+  });
+
   it('matches the public constructor and projected native errors', () => {
     const OracleError = Reflect.get(mathjs, 'IndexError') as typeof IndexError;
     const expected = new OracleError(3, 0, 0);
@@ -129,3 +163,23 @@ describe('compat arguments error shape (#1850)', () => {
     }
   });
 });
+
+it.each(['instance', 'mathjs'] as const)(
+  'keeps native error classes behind the public %s argument boundary',
+  (surface) => {
+    const leaks = new Set<string>();
+    let errorCount = 0;
+    const { arities } = sweepPool({
+      named: surface === 'mathjs' ? 'mathjs' : undefined,
+      onCompatError(name, error) {
+        errorCount++;
+        if (error instanceof Error && toMathjsError(error) !== error) {
+          leaks.add(`${name}: ${error.constructor.name}: ${error.message}`);
+        }
+      },
+    });
+    expect(arities.size).toBeGreaterThanOrEqual(275);
+    expect(errorCount).toBeGreaterThan(0);
+    expect([...leaks]).toEqual([]);
+  }
+);
