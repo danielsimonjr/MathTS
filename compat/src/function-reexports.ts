@@ -128,10 +128,6 @@ const namedApply: typeof native.apply = /* #__PURE__ */ withMathjsArity(
   /* #__PURE__ */ withNamedTypedErrors(native.apply)
 );
 
-const namedBernoulli: typeof native.bernoulli = /* #__PURE__ */ withMathjsArity(
-  /* #__PURE__ */ withNamedTypedErrors(native.bernoulli)
-);
-
 /** MathJS arity over the native `clone` function. */
 const namedClone: typeof native.clone = /* #__PURE__ */ withMathjsArity(native.clone);
 
@@ -176,7 +172,6 @@ const namedTypeOf: typeof native.typeOf = /* #__PURE__ */ withMathjsArity(native
 
 export {
   namedApply as apply,
-  namedBernoulli as bernoulli,
   namedClone as clone,
   namedComposition as composition,
   namedCount as count,

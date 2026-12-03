@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest';
+import * as mathjs from 'mathjs';
 import { type MathJsInstance as OracleInstance } from 'mathjs';
-import { create as createCompat } from '../../src/index.js';
+import {
+  bernoulli,
+  bignumber,
+  create as createCompat,
+  fraction,
+  isBigNumber,
+} from '../../src/index.js';
 import { expectSame } from './differential.js';
 import { pair } from './oracle.js';
 
@@ -54,6 +61,23 @@ describe('G06 #1554 — pinv keeps the input numeric type', () => {
 });
 
 describe('G06 #1554 — bernoulli keeps the input type', () => {
+  it('named bernoulli returns MathJS-compatible Fraction and BigNumber objects', () => {
+    for (const [actualInput, referenceInput] of [
+      [1n, 1n],
+      [fraction(2), mathjs.fraction(2)],
+    ]) {
+      const actual = Reflect.apply(bernoulli, undefined, [actualInput]);
+      const expected = Reflect.apply(mathjs.bernoulli, undefined, [referenceInput]);
+      for (const key of ['s', 'n', 'd']) {
+        expect(Reflect.get(actual as object, key)).toBe(Reflect.get(expected as object, key));
+      }
+      expect(JSON.stringify(actual)).toBe(JSON.stringify(expected));
+    }
+    const actual = Reflect.apply(bernoulli, undefined, [bignumber(4)]);
+    expect(isBigNumber(actual)).toBe(true);
+    expect(String(actual)).toBe(String(mathjs.bernoulli(mathjs.bignumber(4))));
+  });
+
   it('bernoulli(fraction(12)) is Fraction -691/2730', () => {
     same('bernoulli(fraction(12))', {}, (L: Instance) => L.bernoulli(L.fraction(12)));
   });

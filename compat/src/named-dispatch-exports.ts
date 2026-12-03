@@ -92,9 +92,15 @@ export const namedMapSlices: Reexports['mapSlices'] = /* #__PURE__ */ forward('m
 /** Named `squeeze` with compatibility instance dispatch. */
 export const namedSqueeze: Reexports['squeeze'] = /* #__PURE__ */ forward('squeeze');
 
-/** Bell numbers with MathJS instance dispatch and function metadata. */
+/** Multinomial with MathJS instance dispatch and function metadata. */
 export const namedMultinomial: typeof import('@danielsimonjr/mathts-functions').multinomial =
   /* #__PURE__ */ forward('multinomial');
+
+/** Bernoulli numbers with MathJS instance dispatch and function metadata. */
+export const namedBernoulli: typeof import('@danielsimonjr/mathts-functions').bernoulli =
+  /* #__PURE__ */ forward('bernoulli');
+
+/** Bell numbers with MathJS instance dispatch and function metadata. */
 export const namedBellNumbers: Reexports['bellNumbers'] = /* #__PURE__ */ forward('bellNumbers');
 
 /** Catalan numbers with MathJS instance dispatch and function metadata. */
