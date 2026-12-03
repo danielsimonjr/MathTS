@@ -27,7 +27,7 @@ export { moduleDefaults } from './named-compat-defaults.js';
 import { moduleDefaults } from './named-compat-defaults.js';
 import { instanceSymbols } from './instance-symbols.js';
 import { setFunctionMetadata } from './function-metadata.js';
-import { arityDescriptor } from './constructors-without-new.js';
+import { arityDescriptor, NEW_OPERATOR_MESSAGE } from './constructors-without-new.js';
 import { defaultInstanceClass } from './default-instance-class.js';
 
 let defaultInstance: Record<string, unknown> | undefined;
@@ -98,7 +98,7 @@ export const Parser = /* #__PURE__ */ new Proxy(
   {
     /** A call without `new` throws the mathjs SyntaxError. */
     apply(): never {
-      throw new SyntaxError('Constructor must be called with the new operator');
+      throw new SyntaxError(NEW_OPERATOR_MESSAGE);
     },
     /** `new Parser(options)` constructs the Parser of the default instance. */
     construct(_target, args): object {
