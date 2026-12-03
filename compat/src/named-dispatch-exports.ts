@@ -61,6 +61,9 @@ function forward<T>(name: string): T {
 export const namedAtan2: typeof import('./shims.js').atan2 = /* #__PURE__ */ forward('atan2');
 
 type Reexports = typeof import('./function-reexports.js');
+
+/** The named bigint uses the typed conversion of the default instance. */
+export const namedBigint: Reexports['bigint'] = /* #__PURE__ */ forward('bigint');
 /** The declared type of the nine named relational exports. */
 type Relational = (...args: unknown[]) => unknown;
 
