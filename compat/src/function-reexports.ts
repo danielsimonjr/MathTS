@@ -169,12 +169,6 @@ const namedKldivergence: typeof native.kldivergence = /* #__PURE__ */ withMathjs
   /* #__PURE__ */ withNamedTypedErrors(native.kldivergence)
 );
 
-/** MathJS arity over the native `not` function. */
-const namedNot: typeof native.not = /* #__PURE__ */ withMathjsArity(native.not);
-
-/** MathJS arity over the native `nullish` function. */
-const namedNullish: typeof native.nullish = /* #__PURE__ */ withMathjsArity(native.nullish);
-
 /** MathJS arity over the native `quantileSeq` function. */
 const namedQuantileSeq: typeof native.quantileSeq = /* #__PURE__ */ withMathjsArity(
   /* #__PURE__ */ withNamedTypedErrors(native.quantileSeq, sharedKernelFunction)
@@ -202,8 +196,6 @@ export {
   namedIsNaN as isNaN,
   namedIsNumeric as isNumeric,
   namedKldivergence as kldivergence,
-  namedNot as not,
-  namedNullish as nullish,
   namedQuantileSeq as quantileSeq,
   namedSplitUnit as splitUnit,
   namedTypeOf as typeOf,

@@ -200,6 +200,10 @@ const forwardedMultiplyScalar: Reexports['multiplyScalar'] =
 const forwardedDivideScalar: Reexports['divideScalar'] = /* #__PURE__ */ forward('divideScalar');
 export const namedAnd: Reexports['and'] = /* #__PURE__ */ forward('and');
 export const namedOr: Reexports['or'] = /* #__PURE__ */ forward('or');
+export const namedNot: typeof import('@danielsimonjr/mathts-functions').not =
+  /* #__PURE__ */ forward('not');
+export const namedNullish: typeof import('@danielsimonjr/mathts-functions').nullish =
+  /* #__PURE__ */ forward('nullish');
 export const namedXor: Reexports['xor'] = /* #__PURE__ */ forward('xor');
 
 const forwardedBitAnd: Reexports['bitAnd'] = /* #__PURE__ */ forward('bitAnd');
