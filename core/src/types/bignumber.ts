@@ -1485,7 +1485,7 @@ export class BigNumber implements MathTSValue {
       if (y._isInfinite) return this.abs().#fractionalPow(y);
       if (!y.isInteger()) return BigNumber.#allocate(0, 0n, 0, true);
       const magnitude = this.abs().#fractionalPow(y);
-      const odd = !y.abs().mod(BigNumber.fromNumber(2)).isZero();
+      const odd = !y.abs().#mod(BigNumber.fromNumber(2)).isZero();
       return odd ? magnitude.negate() : magnitude;
     }
     if (this._sign === 0) {
@@ -1836,7 +1836,7 @@ export class BigNumber implements MathTSValue {
     if (!this.isFinite()) return this;
     if (!unit.isFinite()) return this._sign < 0 ? unit.abs().negate() : unit.abs();
     if (unit.isZero() || this.isZero()) return BigNumber.fromNumber(0);
-    if (this.mod(unit).isZero()) return this;
+    if (this.#mod(unit).isZero()) return this;
 
     // Directed rounding uses the sign of x / step, including for a negative step.
     const signedQuotient = unit._sign < 0 ? this.negate() : this;
@@ -2120,7 +2120,7 @@ export class BigNumber implements MathTSValue {
       const twice = BigNumber.#construct(1, other._coefficient * 2n, other._exponent, false, false);
       if (!this.#mod(twice).equals(remainder)) mode = 'halfUp';
     }
-    return remainder.subtract(remainder.toNearest(other, mode));
+    return remainder.subtract(BigNumber.prototype.toNearest.call(remainder, other, mode));
   }
 
   /** Return the Euclidean remainder, rounded at the requested decimal precision. */
