@@ -1495,7 +1495,7 @@ export function createCompatInstance(
           instanceConfigScope.exit();
         }
       };
-      let overlay = usesOverlay() ? currentConfig : undefined;
+      let raw: unknown;
       if (
         scalarDecimalMethods &&
         args.length === 2 &&
@@ -1507,9 +1507,14 @@ export function createCompatInstance(
           left instanceof CompatBigNumberCtor
             ? (left.constructor as typeof CompatBigNumberCtor)
             : instanceBigNumberClass;
-        overlay = { ...currentConfig, precision: Ctor.precision };
+        raw = mathFunctions.factory_compatBridge.runWithBigNumberConfig(
+          Ctor.precision,
+          Ctor.rounding,
+          run
+        );
+      } else {
+        raw = usesOverlay() ? mathFunctions.runWithConfig(currentConfig, run) : run();
       }
-      const raw = overlay ? mathFunctions.runWithConfig(overlay, run) : run();
       return typeof raw === 'object' && raw !== null ? mapLinalgResult(raw, finishLinalgPart) : raw;
     };
     copyFunctionSurface(fn, bound);

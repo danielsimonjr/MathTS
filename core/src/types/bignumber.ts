@@ -1026,7 +1026,7 @@ export class BigNumber implements MathTSValue {
     radix: 2 | 8 | 16,
     prefix: string,
     precision: number,
-    code = 4
+    code?: number
   ): string {
     return this.toRadixString(radix, prefix, precision, decimalRoundingFromCode(code));
   }
@@ -1740,6 +1740,11 @@ export class BigNumber implements MathTSValue {
   /** decimal.js static `atan2`: the angle of the point (x, y). */
   static atan2(y: BigNumber, x: BigNumber): BigNumber {
     return y.atan2(x);
+  }
+
+  /** The active native decimal rounding mode. */
+  static get roundingMode(): RoundingMode {
+    return globalConfig.rounding;
   }
 
   /** decimal.js static `precision`: the configured number of significant digits. */
