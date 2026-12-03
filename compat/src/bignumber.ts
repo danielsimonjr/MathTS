@@ -134,6 +134,8 @@ export function installDecimalMethodAliases(prototype: NativeBigNumber): void {
   }
 }
 
+type DecimalInput = ConstructorParameters<typeof NativeBigNumber>[0];
+
 /** A MathTS decimal with the default string notation used by mathjs. */
 class CompatBigNumber extends NativeBigNumber {
   declare absoluteValue: NativeBigNumber['abs'];
@@ -163,6 +165,46 @@ class CompatBigNumber extends NativeBigNumber {
   declare tangent: NativeBigNumber['tan'];
   declare toDP: NativeBigNumber['toDecimalPlaces'];
   declare toSD: NativeBigNumber['toSignificantDigits'];
+
+  /** Add two operands with Decimal's signed-zero convention. */
+  static add(left: DecimalInput, right: DecimalInput): CompatBigNumber {
+    const x = new this(left);
+    const y = new this(right);
+    return new this(x.isZero() && y.isZero() ? x.toNumber() + y.toNumber() : x.add(y));
+  }
+
+  /** Subtract two operands with Decimal's signed-zero convention. */
+  static sub(left: DecimalInput, right: DecimalInput): CompatBigNumber {
+    const x = new this(left);
+    const y = new this(right);
+    return new this(x.isZero() && y.isZero() ? x.toNumber() - y.toNumber() : x.sub(y));
+  }
+
+  /** Multiply two operands and preserve the sign of a zero result. */
+  static mul(left: DecimalInput, right: DecimalInput): CompatBigNumber {
+    return this.signedProduct(left, right, 'mul');
+  }
+
+  /** Divide two operands and preserve the signs of zero and infinity. */
+  static div(left: DecimalInput, right: DecimalInput): CompatBigNumber {
+    return this.signedProduct(left, right, 'div');
+  }
+
+  private static signedProduct(
+    left: DecimalInput,
+    right: DecimalInput,
+    operation: 'mul' | 'div'
+  ): CompatBigNumber {
+    const x = new this(left);
+    const y = new this(right);
+    const result = x[operation](y);
+    const negative = x.isNegative() !== y.isNegative();
+    if (result.isZero()) return new this(negative ? '-0' : '0');
+    if (!result.isFinite() && !result.isNaN()) {
+      return new this(negative ? '-Infinity' : 'Infinity');
+    }
+    return new this(result);
+  }
 
   constructor(value?: ConstructorParameters<typeof NativeBigNumber>[0]) {
     if (
