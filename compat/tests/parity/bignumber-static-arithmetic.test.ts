@@ -5,7 +5,20 @@ import { expect, it } from 'vitest';
 it.each([3, 8, 64])('matches Decimal static arithmetic at precision %d', (precision) => {
   const actual = compat.create(compat.all, { precision }).BigNumber;
   const reference = Reflect.get(oracle.create(oracle.all, { precision }), 'BigNumber');
-  const values = ['-0', '0', '-0.5', '0.5', '-2', '2', '8.125', '1e20', '1e-20', 'Infinity', '-Infinity', 'NaN'];
+  const values = [
+    '-0',
+    '0',
+    '-0.5',
+    '0.5',
+    '-2',
+    '2',
+    '8.125',
+    '1e20',
+    '1e-20',
+    'Infinity',
+    '-Infinity',
+    'NaN',
+  ];
   for (const name of ['add', 'sub', 'mul', 'div']) {
     const method = Reflect.get(actual, name) as (x: string, y: string) => object;
     const expected = Reflect.get(reference, name) as (x: string, y: string) => object;
