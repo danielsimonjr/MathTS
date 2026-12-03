@@ -163,8 +163,11 @@ export function createMathjsZeta(deps: ZetaDeps): CompatTyped {
   };
 }
 
+type SymbolicOperatorNode = new (op: string, fn: string, args: unknown[]) => unknown;
+
 interface SymbolicEqualDeps {
   typed: CompatTyped;
+  OperatorNode?: SymbolicOperatorNode;
   /** The `simplify` of the instance: the rule list of mathjs (#1790). */
   simplify: (expr: unknown, scope: Record<string, unknown>, options: unknown) => unknown;
 }
@@ -172,11 +175,9 @@ interface SymbolicEqualDeps {
 /** mathjs 15.3.0 symbolicEqual (simplify-only; no exact polynomial shortcuts). */
 export function createMathjsSymbolicEqual(deps: SymbolicEqualDeps): CompatTyped {
   const { typed, simplify } = deps;
-  const OperatorNode = (
-    nativeParse('a-b') as unknown as {
-      constructor: new (op: string, fn: string, args: unknown[]) => unknown;
-    }
-  ).constructor;
+  const OperatorNode =
+    deps.OperatorNode ??
+    (nativeParse('a-b') as unknown as { constructor: SymbolicOperatorNode }).constructor;
 
   // A string argument arrives as a node: the typed universe of the caller converts it.
   function symbolicEqual(e1: unknown, e2: unknown, options: Record<string, unknown> = {}): boolean {

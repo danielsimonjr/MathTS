@@ -175,6 +175,7 @@ export const FACTORY_DIAGNOSTIC_ORDER: Readonly<Record<string, readonly string[]
     'identity',
   ],
   createStd: ['typed', 'map', 'sqrt', 'variance'],
+  createSymbolicEqual: ['parse', 'simplify', 'typed', 'OperatorNode'],
   createVariance: ['typed', 'add', 'subtract', 'multiply', 'divide', 'mapSlices', 'isNaN'],
   createZeta: [
     'typed',

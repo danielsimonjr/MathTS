@@ -8,6 +8,7 @@ import { CompatComplexBase } from './mathjs-complex-prototype.js';
 import type { Complex } from '@danielsimonjr/mathts-core';
 import { compatTrigSignatures } from './complex-trig-signatures.js';
 import { editSignatureTable, type SignatureContext } from './mathjs-dispatch-signatures.js';
+import { createMathjsSymbolicEqual } from './mathjs-parity-1585.js';
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
 import { compatHelpDocForSearch, createCompatHelpClass } from './compat-help.js';
 import { assertDependencies, type JsonTypeTag } from '@danielsimonjr/mathts-core/internal';
@@ -2882,7 +2883,23 @@ const wienDisplacementDependencies: PhysicalConstantBundle<'createWienDisplaceme
   createWienDisplacement: selectedCreateWienDisplacement,
 };
 
-const mathjsCreateLeafCount: CompatFactoryExports['createLeafCount'] = factories.createLeafCount;
+const mathjsCreateLeafCount: CompatFactoryExports['createLeafCount'] = /* #__PURE__ */ new Proxy(
+  factories.createLeafCount,
+  {
+    apply(target, receiver, [scope]) {
+      if (typeof scope?.typed !== 'function') return Reflect.apply(target, receiver, [scope]);
+      const typed = new Proxy(scope.typed as (...args: unknown[]) => unknown, {
+        apply(dispatch, context, args) {
+          // The selected parser registers string-to-Node conversion on this registry.
+          // A separate string signature would also accept booleans through string conversion.
+          const { Node } = args[1] as { Node: unknown };
+          return Reflect.apply(dispatch, context, [args[0], { Node }]);
+        },
+      });
+      return Reflect.apply(target, receiver, [{ ...scope, typed }]);
+    },
+  }
+);
 const leafCountDependencies: UnaryBundle<'createLeafCount'> & {
   parseDependencies: typeof parseDependencies;
 } = {
@@ -3759,8 +3776,12 @@ const simplifyDependencies: UnaryBundle<'createSimplify'> & {
   createSimplify: mathjsCreateSimplify,
 };
 
-const mathjsCreateSymbolicEqual: CompatFactoryExports['createSymbolicEqual'] =
-  factories.createSymbolicEqual;
+const mathjsCreateSymbolicEqual = /* #__PURE__ */ factory(
+  factories.createSymbolicEqual.fn,
+  factories.createSymbolicEqual.dependencies,
+  (scope: Record<string, unknown>) =>
+    createMathjsSymbolicEqual(scope as unknown as Parameters<typeof createMathjsSymbolicEqual>[0])
+) as CompatFactoryExports['createSymbolicEqual'];
 const symbolicEqualDependencies: UnaryBundle<'createSymbolicEqual'> & {
   OperatorNodeDependencies: typeof OperatorNodeDependencies;
   parseDependencies: typeof parseDependencies;
