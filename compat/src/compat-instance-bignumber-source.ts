@@ -11,7 +11,7 @@ export function createInstanceBigNumberSource(
   usesOverlay: () => boolean
 ) {
   let applyPrecision = () => {};
-  const BigNumber = createInstanceBigNumberClass(readConfig, usesOverlay, (apply) => {
+  const BigNumber = createInstanceBigNumberClass(readConfig, (apply) => {
     applyPrecision = apply;
   });
   const bignumber = createCompatBignumberShim(BigNumber, (...args) => {
