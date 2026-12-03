@@ -232,6 +232,8 @@ interface MathInstanceOverrides {
   Chain: ReturnType<typeof createChain>['Chain'];
   create: (input?: CompatInstanceCreateInput, options?: Partial<MathJSConfig>) => MathInstance;
   Parser: WiredCompatInstance['Parser'];
+  /** Create a stateful parser for this instance. */
+  parser: () => ReturnType<typeof mathFunctions.parser>;
   on: WiredCompatInstance['on'];
   off: WiredCompatInstance['off'];
   once: WiredCompatInstance['once'];

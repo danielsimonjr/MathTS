@@ -128,9 +128,7 @@ export const Parser = /* #__PURE__ */ new Proxy(
 );
 
 /** Create a compatibility parser with its own retained scope. */
-const parser = /* #__PURE__ */ forwardExpression('parser') as (
-  options?: PhysicsEvaluateOptions
-) => CompatParser;
+const parser = /* #__PURE__ */ forwardExpression('parser') as () => CompatParser;
 
 const defaultChainApi = /* #__PURE__ */ createChain(
   /* #__PURE__ */ new Proxy<Record<string, unknown>>(
