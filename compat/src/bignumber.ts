@@ -671,8 +671,9 @@ class CompatBigNumber extends NativeBigNumber {
   }
 }
 
-const precisionMethod = Object.getOwnPropertyDescriptor(CompatBigNumber.prototype, 'precision');
-Object.defineProperties(CompatBigNumber.prototype, {
+const decimalPrototype = CompatBigNumber.prototype;
+const precisionMethod = Object.getOwnPropertyDescriptor(decimalPrototype, 'precision');
+Object.defineProperties(decimalPrototype, {
   precision: { ...precisionMethod, enumerable: true },
   sd: { ...precisionMethod, enumerable: true },
 });
@@ -715,7 +716,10 @@ export function compatDecimalResult(
   // Keep each compat instance's BigNumber class (#1780 — do not re-wrap with another instance's ctor),
   // but upgrade plain module-level CompatBigNumber instances to the owning instance's BigNumber class.
   if (value instanceof CompatBigNumber) {
-    if (value.constructor === CompatBigNumber && instanceCtor !== CompatBigNumber) {
+    if (
+      value.constructor === decimalPrototype.constructor &&
+      instanceCtor.prototype !== decimalPrototype
+    ) {
       return new instanceCtor(compatDecimalText(value));
     }
     return value;
@@ -818,11 +822,11 @@ export function compatDecimalResult(
 // Core decimal operations are immutable and can return a freshly allocated native
 // decimal. Keep their digits and the receiving decimal's display convention.
 for (const name of Object.getOwnPropertyNames(NativeBigNumber.prototype)) {
-  if (Object.hasOwn(CompatBigNumber.prototype, name)) continue;
+  if (Object.hasOwn(decimalPrototype, name)) continue;
   const descriptor = Object.getOwnPropertyDescriptor(NativeBigNumber.prototype, name);
   const method = descriptor?.value;
   if (typeof method !== 'function') continue;
-  Object.defineProperty(CompatBigNumber.prototype, name, {
+  Object.defineProperty(decimalPrototype, name, {
     ...descriptor,
     value(this: CompatBigNumber, ...args: unknown[]) {
       const ctor =
@@ -835,7 +839,7 @@ for (const name of Object.getOwnPropertyNames(NativeBigNumber.prototype)) {
 }
 
 // mathjs 15.3.0 (decimal.js): `valueOf` is the decimal string, not a JS number.
-Object.defineProperty(CompatBigNumber.prototype, 'valueOf', {
+Object.defineProperty(decimalPrototype, 'valueOf', {
   value(this: CompatBigNumber): string {
     return negativeZeros.has(this) ? `-${this.toString()}` : this.toString();
   },
@@ -843,13 +847,13 @@ Object.defineProperty(CompatBigNumber.prototype, 'valueOf', {
   configurable: true,
 });
 
-Object.defineProperty(CompatBigNumber.prototype, 'divToInt', {
-  value: CompatBigNumber.prototype.dividedToIntegerBy,
+Object.defineProperty(decimalPrototype, 'divToInt', {
+  value: decimalPrototype.dividedToIntegerBy,
   writable: true,
   configurable: true,
 });
 
-Object.defineProperty(CompatBigNumber.prototype, 'toNumber', {
+Object.defineProperty(decimalPrototype, 'toNumber', {
   value(this: CompatBigNumber): number {
     return negativeZeros.has(this) ? -0 : NativeBigNumber.prototype.valueOf.call(this);
   },
@@ -857,8 +861,8 @@ Object.defineProperty(CompatBigNumber.prototype, 'toNumber', {
   configurable: true,
 });
 
-Object.defineProperty(CompatBigNumber.prototype, 'clampedTo', {
-  value: CompatBigNumber.prototype.clamp,
+Object.defineProperty(decimalPrototype, 'clampedTo', {
+  value: decimalPrototype.clamp,
   writable: true,
   configurable: true,
 });
@@ -876,7 +880,7 @@ Object.defineProperty(CompatBigNumber, 'name', {
   configurable: true,
 });
 
-installDecimalMethodAliases(CompatBigNumber.prototype);
+installDecimalMethodAliases(decimalPrototype);
 
 export { CompatBigNumber as BigNumber };
 
