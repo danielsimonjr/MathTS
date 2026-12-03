@@ -57,7 +57,11 @@ it('returns compatibility-owned roots for scalar and Complex inputs through name
       expect(roots.map((z) => [z.re, z.im])).toEqual(expected.map((z) => [z.re, z.im]));
     }
   }
-  expect(compat.nthRoots.signatures).toBe(native.nthRoots.signatures);
+  expect(compat.nthRoots.name).toBe(mathjs.nthRoots.name);
+  expect(compat.nthRoots.length).toBe(mathjs.nthRoots.length);
+  expect(Object.keys(compat.nthRoots.signatures)).toEqual(
+    Object.keys((mathjs.nthRoots as unknown as typeof compat.nthRoots).signatures)
+  );
 });
 
 it('serializes named results with their owning class alongside native results', () => {
