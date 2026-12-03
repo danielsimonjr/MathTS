@@ -1,6 +1,7 @@
 import { DenseMatrix } from '@danielsimonjr/mathts-matrix';
 import { BigNumber } from './bignumber.js';
 import { mathjsFractionClass } from './mathjs-fraction-class.js';
+import { compatFractionFnExport } from './mathjs-compat-fraction.js';
 import { createTyped as createMathjsRegistry } from './mathjs-linalg/typed.js';
 import { toMathjsTypedError } from './mathjs-typed-errors.js';
 import { CompatComplexBase } from './mathjs-complex-prototype.js';
@@ -529,7 +530,23 @@ const bignumberDependencies: UnaryBundle<'createBignumber'> & {
   typedDependencies,
   createBignumber: mathjsCreateBignumber,
 };
-const mathjsCreateFraction: CompatFactoryExports['createFraction'] = factories.createFraction;
+const mathjsCreateFraction: CompatFactoryExports['createFraction'] = /* #__PURE__ */ new Proxy(
+  factories.createFraction,
+  {
+    apply(target, receiver, dependencies) {
+      const fraction = Reflect.apply(target, receiver, dependencies);
+      return new Proxy(fraction, {
+        apply(convert, context, args) {
+          // The native factory otherwise routes an omitted value into Fraction construction.
+          if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
+            return Reflect.apply(compatFractionFnExport, context, args);
+          }
+          return Reflect.apply(convert, context, args);
+        },
+      });
+    },
+  }
+);
 const fractionDependencies: UnaryBundle<'createFraction'> & {
   FractionDependencies: typeof FractionDependencies;
 } = {
