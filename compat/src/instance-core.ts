@@ -1,3 +1,4 @@
+import { withShapeBigintDimensions, type ShapeRegistry } from './compat-shape-bigint.js';
 import {
   namedHasNumericValue,
   namedIsBounded,
@@ -839,6 +840,8 @@ export function createCompatInstance(
     DenseMatrix: mathFunctions.factory_compatBridge.constructors.DenseMatrix,
     SparseMatrix: mathFunctions.factory_compatBridge.constructors.SparseMatrix,
   });
+  let shapeTyped: ShapeRegistry | undefined;
+  const getShapeTyped = () => (shapeTyped ??= createRelationalTyped(instance) as ShapeRegistry);
   const flat: Record<string, unknown> = {
     // Full @danielsimonjr/mathts-functions namespace — det, integrate, eigs,
     // simplify, and the rest. The compat-specific shims below overlay it.
@@ -945,11 +948,23 @@ export function createCompatInstance(
     // Matrix-specific
     transpose: baseShims.transpose,
     det: baseShims.det,
-    identity: withFractionRejection(
-      withConvertedScalars(convertForeignScalar, withIdentityValidation(baseShims.identity))
+    identity: withShapeBigintDimensions(
+      'identity',
+      withFractionRejection(
+        withConvertedScalars(convertForeignScalar, withIdentityValidation(baseShims.identity))
+      ),
+      getShapeTyped
     ),
-    zeros: withFractionRejection(withConvertedScalars(convertForeignScalar, mathFunctions.zeros)),
-    ones: withFractionRejection(withConvertedScalars(convertForeignScalar, baseShims.ones)),
+    zeros: withShapeBigintDimensions(
+      'zeros',
+      withFractionRejection(withConvertedScalars(convertForeignScalar, mathFunctions.zeros)),
+      getShapeTyped
+    ),
+    ones: withShapeBigintDimensions(
+      'ones',
+      withFractionRejection(withConvertedScalars(convertForeignScalar, baseShims.ones)),
+      getShapeTyped
+    ),
     size: mathFunctions.size,
 
     // Type checking
