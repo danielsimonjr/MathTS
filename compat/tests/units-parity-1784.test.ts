@@ -3,8 +3,9 @@
  * the `Ah` unit, `Unit.parse` grammar, valueless multiply/divide, `createUnitSingle` aliases,
  * `Unit.isValidAlpha` overrides, SyntaxError from `unit()`, VA/VAR, and complex magnitudes.
  */
+import * as mathjs from 'mathjs';
 import { describe, it, expect } from 'vitest';
-import { create, all } from '../src/index.js';
+import { create, all, Unit as namedUnit } from '../src/index.js';
 
 type UnitValue = {
   value: unknown;
@@ -59,8 +60,21 @@ describe('#1784 compat unit parity', () => {
     );
   });
 
-  it('Unit without new throws a SyntaxError', () => {
-    expect(() => Unit(2, 'inch')).toThrow(SyntaxError);
+  it('matches MathJS Unit errors without new', () => {
+    const oracleUnit = (mathjs as unknown as { Unit: UnitClass }).Unit;
+    const diagnostic = (Ctor: UnitClass) => {
+      try {
+        Ctor(2, 'inch');
+      } catch (error) {
+        if (!(error instanceof Error)) throw error;
+        return [error.constructor, error.message];
+      }
+      throw new Error('Calling Unit without new unexpectedly succeeded');
+    };
+    const expected = diagnostic(oracleUnit);
+    expect(expected).toEqual([Error, 'Constructor must be called with the new operator']);
+    expect(diagnostic(Unit)).toEqual(expected);
+    expect(diagnostic(namedUnit as unknown as UnitClass)).toEqual(expected);
     expect(new Unit(2, 'inch').toString()).toBe('2 inch');
   });
 
