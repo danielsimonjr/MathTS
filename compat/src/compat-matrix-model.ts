@@ -801,6 +801,7 @@ export function wrapCompatDenseMatrixClass(
     },
   }) as MatrixCtor;
 
+  Object.defineProperty(Wrapped, 'name', { value: 'DenseMatrix', configurable: true });
   Object.defineProperty(Wrapped, denseResultPrototype, { value: wrapperProto });
   ownMatrixResults(Wrapped, NativeDense, wrapperProto, ['diagonal', 'fromNative']);
   const nativeCreate = (NativeDense.prototype as { create: unknown }).create as (
