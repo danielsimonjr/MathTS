@@ -8,7 +8,8 @@ import type { Complex } from '@danielsimonjr/mathts-core';
 import { compatTrigSignatures } from './complex-trig-signatures.js';
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
 import { compatHelpDocForSearch, createCompatHelpClass } from './compat-help.js';
-import type { JsonTypeTag } from '@danielsimonjr/mathts-core/internal';
+import { assertDependencies, type JsonTypeTag } from '@danielsimonjr/mathts-core/internal';
+import { runWithMathjsErrors } from './error-mapping.js';
 import { ownSelectedImmutableDenseResults } from './compat-matrix-model.js';
 import { compatJsonTag } from './json-type-key.js';
 import { instanceSymbols } from './instance-symbols.js';
@@ -23,6 +24,22 @@ const fractionPart: typeof factory_compatBridge.fractionPart = factory_compatBri
 const factories = /* #__PURE__ */ factory_compatBridge.compatFactoryExports();
 type ConstructorFactory<T> = ReturnType<typeof factory<Record<string, unknown>, T>>;
 type CompatFactoryExports = ReturnType<typeof factory_compatBridge.compatFactoryExports>;
+
+/** Require the declared dependencies before a native expression factory supplies its defaults. */
+function strictExpressionFactory<
+  T extends {
+    (scope?: Record<string, unknown>): unknown;
+    fn: string;
+  },
+>(native: T, dependencies: string[]): T {
+  function assertAndCreate(scope?: Record<string, unknown>): unknown {
+    return runWithMathjsErrors(() => {
+      assertDependencies(native.fn, dependencies, scope ?? {});
+      return native(scope);
+    });
+  }
+  return Object.assign(assertAndCreate, native);
+}
 
 type CompatTrigName = Parameters<typeof compatTrigSignatures>[0];
 
@@ -1573,7 +1590,7 @@ const NodeDependencies: Pick<CompatFactoryExports, 'createNode'> = {
 };
 
 const mathjsCreateConstantNode: CompatFactoryExports['createConstantNode'] =
-  factories.createConstantNode;
+  /* #__PURE__ */ strictExpressionFactory(factories.createConstantNode, ['Node', 'isBounded']);
 const ConstantNodeDependencies: Pick<CompatFactoryExports, 'createConstantNode'> & {
   NodeDependencies: typeof NodeDependencies;
   isBoundedDependencies: typeof isBoundedDependencies;
@@ -1584,7 +1601,7 @@ const ConstantNodeDependencies: Pick<CompatFactoryExports, 'createConstantNode'>
 };
 
 const mathjsCreateParenthesisNode: CompatFactoryExports['createParenthesisNode'] =
-  factories.createParenthesisNode;
+  /* #__PURE__ */ strictExpressionFactory(factories.createParenthesisNode, ['Node']);
 const ParenthesisNodeDependencies: Pick<CompatFactoryExports, 'createParenthesisNode'> & {
   NodeDependencies: typeof NodeDependencies;
 } = {
@@ -1592,7 +1609,8 @@ const ParenthesisNodeDependencies: Pick<CompatFactoryExports, 'createParenthesis
   createParenthesisNode: mathjsCreateParenthesisNode,
 };
 
-const mathjsCreateArrayNode: CompatFactoryExports['createArrayNode'] = factories.createArrayNode;
+const mathjsCreateArrayNode: CompatFactoryExports['createArrayNode'] =
+  /* #__PURE__ */ strictExpressionFactory(factories.createArrayNode, ['Node']);
 const ArrayNodeDependencies: Pick<CompatFactoryExports, 'createArrayNode'> & {
   NodeDependencies: typeof NodeDependencies;
 } = {
@@ -1600,7 +1618,8 @@ const ArrayNodeDependencies: Pick<CompatFactoryExports, 'createArrayNode'> & {
   createArrayNode: mathjsCreateArrayNode,
 };
 
-const mathjsCreateBlockNode: CompatFactoryExports['createBlockNode'] = factories.createBlockNode;
+const mathjsCreateBlockNode: CompatFactoryExports['createBlockNode'] =
+  /* #__PURE__ */ strictExpressionFactory(factories.createBlockNode, ['ResultSet', 'Node']);
 const BlockNodeDependencies: Pick<CompatFactoryExports, 'createBlockNode'> & {
   NodeDependencies: typeof NodeDependencies;
   ResultSetDependencies: typeof ResultSetDependencies;
@@ -1611,7 +1630,7 @@ const BlockNodeDependencies: Pick<CompatFactoryExports, 'createBlockNode'> & {
 };
 
 const mathjsCreateOperatorNode: CompatFactoryExports['createOperatorNode'] =
-  factories.createOperatorNode;
+  /* #__PURE__ */ strictExpressionFactory(factories.createOperatorNode, ['Node']);
 const OperatorNodeDependencies: Pick<CompatFactoryExports, 'createOperatorNode'> & {
   NodeDependencies: typeof NodeDependencies;
 } = {
@@ -1619,7 +1638,8 @@ const OperatorNodeDependencies: Pick<CompatFactoryExports, 'createOperatorNode'>
   createOperatorNode: mathjsCreateOperatorNode,
 };
 
-const mathjsCreateRangeNode: CompatFactoryExports['createRangeNode'] = factories.createRangeNode;
+const mathjsCreateRangeNode: CompatFactoryExports['createRangeNode'] =
+  /* #__PURE__ */ strictExpressionFactory(factories.createRangeNode, ['Node']);
 const RangeNodeDependencies: Pick<CompatFactoryExports, 'createRangeNode'> & {
   NodeDependencies: typeof NodeDependencies;
 } = {
@@ -1628,7 +1648,7 @@ const RangeNodeDependencies: Pick<CompatFactoryExports, 'createRangeNode'> & {
 };
 
 const mathjsCreateAccessorNode: CompatFactoryExports['createAccessorNode'] =
-  factories.createAccessorNode;
+  /* #__PURE__ */ strictExpressionFactory(factories.createAccessorNode, ['subset', 'Node']);
 const AccessorNodeDependencies: Pick<CompatFactoryExports, 'createAccessorNode'> & {
   NodeDependencies: typeof NodeDependencies;
   subsetDependencies: typeof subsetDependencies;
@@ -1639,7 +1659,7 @@ const AccessorNodeDependencies: Pick<CompatFactoryExports, 'createAccessorNode'>
 };
 
 const mathjsCreateConditionalNode: CompatFactoryExports['createConditionalNode'] =
-  factories.createConditionalNode;
+  /* #__PURE__ */ strictExpressionFactory(factories.createConditionalNode, ['Node']);
 const ConditionalNodeDependencies: Pick<CompatFactoryExports, 'createConditionalNode'> & {
   NodeDependencies: typeof NodeDependencies;
 } = {
@@ -1648,7 +1668,10 @@ const ConditionalNodeDependencies: Pick<CompatFactoryExports, 'createConditional
 };
 
 const mathjsCreateFunctionAssignmentNode: CompatFactoryExports['createFunctionAssignmentNode'] =
-  factories.createFunctionAssignmentNode;
+  /* #__PURE__ */ strictExpressionFactory(factories.createFunctionAssignmentNode, [
+    'typed',
+    'Node',
+  ]);
 const FunctionAssignmentNodeDependencies: Pick<
   CompatFactoryExports,
   'createFunctionAssignmentNode'
@@ -1661,7 +1684,8 @@ const FunctionAssignmentNodeDependencies: Pick<
   createFunctionAssignmentNode: mathjsCreateFunctionAssignmentNode,
 };
 
-const mathjsCreateObjectNode: CompatFactoryExports['createObjectNode'] = factories.createObjectNode;
+const mathjsCreateObjectNode: CompatFactoryExports['createObjectNode'] =
+  /* #__PURE__ */ strictExpressionFactory(factories.createObjectNode, ['Node']);
 const ObjectNodeDependencies: Pick<CompatFactoryExports, 'createObjectNode'> & {
   NodeDependencies: typeof NodeDependencies;
 } = {
@@ -1669,7 +1693,8 @@ const ObjectNodeDependencies: Pick<CompatFactoryExports, 'createObjectNode'> & {
   createObjectNode: mathjsCreateObjectNode,
 };
 
-const mathjsCreateIndexNode: CompatFactoryExports['createIndexNode'] = factories.createIndexNode;
+const mathjsCreateIndexNode: CompatFactoryExports['createIndexNode'] =
+  /* #__PURE__ */ strictExpressionFactory(factories.createIndexNode, ['Node', 'size']);
 const IndexNodeDependencies: Pick<CompatFactoryExports, 'createIndexNode'> & {
   NodeDependencies: typeof NodeDependencies;
   sizeDependencies: typeof sizeDependencies;
@@ -1680,7 +1705,7 @@ const IndexNodeDependencies: Pick<CompatFactoryExports, 'createIndexNode'> & {
 };
 
 const mathjsCreateRelationalNode: CompatFactoryExports['createRelationalNode'] =
-  factories.createRelationalNode;
+  /* #__PURE__ */ strictExpressionFactory(factories.createRelationalNode, ['Node']);
 const RelationalNodeDependencies: Pick<CompatFactoryExports, 'createRelationalNode'> & {
   NodeDependencies: typeof NodeDependencies;
 } = {
@@ -2261,7 +2286,8 @@ const createUnitDependencies: Pick<CompatFactoryExports, 'createCreateUnit'> & {
   createCreateUnit: mathjsCreateCreateUnit,
 };
 
-const mathjsCreateSymbolNode: CompatFactoryExports['createSymbolNode'] = factories.createSymbolNode;
+const mathjsCreateSymbolNode: CompatFactoryExports['createSymbolNode'] =
+  /* #__PURE__ */ strictExpressionFactory(factories.createSymbolNode, ['math', '?Unit', 'Node']);
 const SymbolNodeDependencies: Pick<CompatFactoryExports, 'createSymbolNode'> & {
   UnitDependencies: typeof UnitDependencies;
   NodeDependencies: typeof NodeDependencies;
@@ -2272,7 +2298,11 @@ const SymbolNodeDependencies: Pick<CompatFactoryExports, 'createSymbolNode'> & {
 };
 
 const mathjsCreateFunctionNode: CompatFactoryExports['createFunctionNode'] =
-  factories.createFunctionNode;
+  /* #__PURE__ */ strictExpressionFactory(factories.createFunctionNode, [
+    'math',
+    'Node',
+    'SymbolNode',
+  ]);
 const FunctionNodeDependencies: Pick<CompatFactoryExports, 'createFunctionNode'> & {
   NodeDependencies: typeof NodeDependencies;
   SymbolNodeDependencies: typeof SymbolNodeDependencies;
@@ -2283,7 +2313,11 @@ const FunctionNodeDependencies: Pick<CompatFactoryExports, 'createFunctionNode'>
 };
 
 const mathjsCreateAssignmentNode: CompatFactoryExports['createAssignmentNode'] =
-  factories.createAssignmentNode;
+  /* #__PURE__ */ strictExpressionFactory(factories.createAssignmentNode, [
+    'subset',
+    '?matrix',
+    'Node',
+  ]);
 const AssignmentNodeDependencies: Pick<CompatFactoryExports, 'createAssignmentNode'> & {
   matrixDependencies: typeof matrixDependencies;
   NodeDependencies: typeof NodeDependencies;
@@ -3423,7 +3457,7 @@ const compositionDependencies: UnaryBundle<'createComposition'> & {
 };
 
 const mathjsCreateParserClass: CompatFactoryExports['createParserClass'] =
-  factories.createParserClass;
+  /* #__PURE__ */ strictExpressionFactory(factories.createParserClass, ['evaluate', 'parse']);
 const ParserDependencies: Pick<CompatFactoryExports, 'createParserClass'> & {
   evaluateDependencies: typeof evaluateDependencies;
   parseDependencies: typeof parseDependencies;
@@ -3433,7 +3467,8 @@ const ParserDependencies: Pick<CompatFactoryExports, 'createParserClass'> & {
   createParserClass: mathjsCreateParserClass,
 };
 
-const mathjsCreateParser: CompatFactoryExports['createParser'] = factories.createParser;
+const mathjsCreateParser: CompatFactoryExports['createParser'] =
+  /* #__PURE__ */ strictExpressionFactory(factories.createParser, ['typed', 'Parser']);
 const parserDependencies: UnaryBundle<'createParser'> & {
   ParserDependencies: typeof ParserDependencies;
 } = {
