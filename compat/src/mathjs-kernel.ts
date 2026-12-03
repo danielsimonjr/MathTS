@@ -20,6 +20,7 @@ import type { MathJSConfig } from './config-types.js';
 import * as factoryExports from './all-factories.js';
 import { isCompatWrappedMatrix, promoteToCompatMatrix } from './compat-matrix-model.js';
 import { toCompatComplex } from './mathjs-complex-prototype.js';
+import { createTyped as createCompatibilityTyped } from './mathjs-linalg/typed.js';
 
 /** A mathjs factory: its function name, its dependency names and its constructor. */
 export type KernelFactory = ((deps: Record<string, unknown>) => unknown) & {
@@ -102,6 +103,8 @@ export interface KernelSeed {
 /** Resolves a function of the kernel by its mathjs name. */
 export type KernelResolver = (name: string) => unknown;
 
+const ORDERED_COMPARISONS = new Set(['larger', 'largerEq', 'smaller', 'smallerEq']);
+
 /**
  * Create the kernel of one instance.
  *
@@ -118,6 +121,7 @@ export function createMathjsKernel(
 ): KernelResolver {
   const made = new Map<string, unknown>(Object.entries(seed));
   const building = new Set<string>();
+  let comparisonTyped: unknown;
 
   const resolve: KernelResolver = (dependency) => {
     const name = dependency.startsWith('?') ? dependency.slice(1) : dependency;
@@ -135,7 +139,12 @@ export function createMathjsKernel(
       } else if (factory !== undefined) {
         const deps: Record<string, unknown> = {};
         for (const dep of factory.dependencies) {
-          deps[dep.startsWith('?') ? dep.slice(1) : dep] = resolve(dep);
+          const dependencyName = dep.startsWith('?') ? dep.slice(1) : dep;
+          // Use MathJS's typed signature ordering for mixed scalar and matrix comparisons.
+          deps[dependencyName] =
+            dependencyName === 'typed' && ORDERED_COMPARISONS.has(name)
+              ? (comparisonTyped ??= createCompatibilityTyped({ ...seed }))
+              : resolve(dep);
         }
         value = factory(deps);
         if (name === 'typed') {
