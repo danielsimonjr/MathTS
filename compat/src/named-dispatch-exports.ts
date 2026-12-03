@@ -162,6 +162,10 @@ const forwardedSubtractScalar: Reexports['subtractScalar'] =
 const forwardedMultiplyScalar: Reexports['multiplyScalar'] =
   /* #__PURE__ */ forward('multiplyScalar');
 const forwardedDivideScalar: Reexports['divideScalar'] = /* #__PURE__ */ forward('divideScalar');
+export const namedAnd: Reexports['and'] = /* #__PURE__ */ forward('and');
+export const namedOr: Reexports['or'] = /* #__PURE__ */ forward('or');
+export const namedXor: Reexports['xor'] = /* #__PURE__ */ forward('xor');
+
 const forwardedBitAnd: Reexports['bitAnd'] = /* #__PURE__ */ forward('bitAnd');
 const forwardedBitOr: Reexports['bitOr'] = /* #__PURE__ */ forward('bitOr');
 const forwardedBitXor: Reexports['bitXor'] = /* #__PURE__ */ forward('bitXor');
