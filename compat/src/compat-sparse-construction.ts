@@ -5,6 +5,7 @@ import {
   SparseMatrix as NativeSparseMatrix,
 } from '@danielsimonjr/mathts-matrix';
 import type { factory_compatBridge } from '@danielsimonjr/mathts-functions';
+import { NEW_OPERATOR_MESSAGE } from './constructors-without-new.js';
 import { instanceSymbols } from './instance-symbols.js';
 
 type ReadTolerances = () => Pick<MathJSConfig, 'relTol' | 'absTol'>;
@@ -139,6 +140,9 @@ export function createNamedSparseMatrix(readTolerances: ReadTolerances): NamedSp
         }
       }
       return Reflect.construct(target, args, newTarget);
+    },
+    apply() {
+      throw new SyntaxError(NEW_OPERATOR_MESSAGE);
     },
     get(target, key, receiver) {
       if (key === 'fromJSON') return fromJSON;

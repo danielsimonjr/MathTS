@@ -1,4 +1,5 @@
 import { DenseMatrix as NativeDenseMatrix } from '@danielsimonjr/mathts-matrix';
+import { NEW_OPERATOR_MESSAGE } from './constructors-without-new.js';
 import { instanceSymbols } from './instance-symbols.js';
 
 type CompatDenseResult = InstanceType<typeof instanceSymbols.DenseMatrix>;
@@ -35,6 +36,9 @@ export function createNamedDenseMatrix(): NamedDenseMatrix {
       }
       const [data, datatype] = args;
       return Reflect.construct(CompatDense, [data || undefined, datatype]);
+    },
+    apply() {
+      throw new SyntaxError(NEW_OPERATOR_MESSAGE);
     },
     get(target, key, receiver) {
       if (key === 'fromJSON') return fromJSON;
