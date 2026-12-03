@@ -91,6 +91,8 @@ const REFUSED: Readonly<Record<string, readonly string[]>> = {
     'toRadixWithRounding',
     'withExponentBounds',
     'withProductSign',
+    // Quotient rounding is a native arithmetic configuration detail.
+    'remainderWithQuotientRounding',
   ],
   resultSet: [],
   list: ['entries', 'keys', 'values'],
