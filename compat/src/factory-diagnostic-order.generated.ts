@@ -53,6 +53,17 @@ export const FACTORY_DIAGNOSTIC_ORDER: Readonly<Record<string, readonly string[]
     'dot',
   ],
   createGamma: ['typed', 'config', 'multiplyScalar', 'pow', 'BigNumber', 'Complex'],
+  createGcd: [
+    'typed',
+    'config',
+    'round',
+    'matrix',
+    'isZero',
+    'zeros',
+    'BigNumber',
+    'DenseMatrix',
+    'concat',
+  ],
   createImmutableDenseMatrixClass: ['smaller', 'DenseMatrix'],
   createIntersect: [
     'typed',
