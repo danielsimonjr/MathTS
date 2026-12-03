@@ -3,6 +3,7 @@
  * `BridgeSparseMatrix` without mutating the functions implementation.
  */
 
+import { callbackTyped, typedElementCallback } from './matrix-callback-errors.js';
 import { DimensionError } from '@danielsimonjr/mathts-core';
 import {
   arraySize,
@@ -314,7 +315,11 @@ function patchCompatSparseMatrixPrototype(
     if (!this._values) {
       throw new Error('Cannot invoke map on a Pattern only matrix');
     }
-    const mapped = nativeMap.call(this, callback, skipZeros);
+    const adapted =
+      typeof callback === 'function' && callbackTyped.isTypedFunction(callback)
+        ? typedElementCallback(callback as (...args: unknown[]) => unknown, false)
+        : callback;
+    const mapped = nativeMap.call(this, adapted, skipZeros);
     decorateSparseInstance(mapped, wrapperProto);
     return mapped;
   };
