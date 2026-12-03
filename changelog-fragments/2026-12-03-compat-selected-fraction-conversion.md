@@ -2,4 +2,4 @@
 '@danielsimonjr/mathts-compat': patch
 ---
 
-Align the selected factory conversion registry with MathJS, including the order of expected types in `hypot` argument errors.
+Align the selected factory conversion registry with MathJS, and reuse its expected-type ordering for selected `hypot`, `factorial`, `identity`, and `format` diagnostics.
