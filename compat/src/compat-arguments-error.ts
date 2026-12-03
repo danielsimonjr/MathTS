@@ -27,6 +27,7 @@ export const CompatArgumentsError = /* #__PURE__ */ (() => {
     if (!new.target) throw new SyntaxError(NEW_OPERATOR_MESSAGE);
     return projectArgumentsError(new NativeArgumentsError(...args));
   };
+  Object.defineProperty(target, 'name', { value: 'ArgumentsError', configurable: true });
   target.prototype = argumentsPrototype;
   return target as unknown as typeof NativeArgumentsError;
 })();

@@ -95,6 +95,16 @@ function unexpectedFirstArgument(actual: string[]): TypeError {
   return error;
 }
 
+function missingFirstArgument(): TypeError {
+  const expected = [...FIRST_ARGUMENT_TYPES];
+  return Object.assign(
+    new TypeError(
+      `Too few arguments in function atan2 (expected: ${expected.join(' or ')}, index: 0)`
+    ),
+    { data: { category: 'tooFewArgs', fn: 'atan2', index: 0, expected } }
+  );
+}
+
 /** Options for {@link createCompatAtan2}. */
 export type CompatAtan2Options = {
   DenseMatrix: MatrixCtor;
@@ -119,7 +129,8 @@ export function createCompatAtan2(
     isMatrixValue(value) ? new SparseMatrix(value.toArray()) : value;
 
   return (...args: unknown[]): unknown => {
-    if (args.length > 0 && args.length <= 2) {
+    if (args.length === 0) throw missingFirstArgument();
+    if (args.length <= 2) {
       const actual = rejectedFirstArgument(args[0]);
       if (actual) throw unexpectedFirstArgument(actual);
     }

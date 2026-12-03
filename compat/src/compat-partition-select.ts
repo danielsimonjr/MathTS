@@ -3,7 +3,7 @@ import { BigNumber } from './bignumber.js';
 import { CompatComplexBase } from './mathjs-complex-prototype.js';
 import { mathjsFractionClass } from './mathjs-fraction-class.js';
 import { createTyped } from './mathjs-linalg/typed.js';
-import { mathTyped } from '@danielsimonjr/mathts-core';
+import type { mathTyped } from '@danielsimonjr/mathts-core';
 import {
   factory_compare as compare,
   factory_compatBridge,
@@ -32,7 +32,10 @@ export const createCompatPartitionSelect: SelectorFactory = factory_compatBridge
   nativeFactory.fn,
   nativeFactory.dependencies,
   (scope: Parameters<typeof nativeFactory>[0]) => {
-    const select = factory_compatBridge.partitionSelectInPlace(nativeFactory(scope));
+    // Both signatures use the compat registry, including its lowercase function type.
+    const select = factory_compatBridge.partitionSelectInPlace(
+      nativeFactory({ ...scope, typed: compatTyped })
+    );
     const ascending = scope.compare as Comparator;
     const descending: Comparator = (a, b) => -ascending(a, b);
     function selectVector(input: Vector, k: number, order: Comparator = ascending): unknown {
@@ -52,7 +55,7 @@ export const createCompatPartitionSelect: SelectorFactory = factory_compatBridge
 
 /** Select and partition in place with the default compatibility dispatcher. */
 export const compatPartitionSelect: typeof partitionSelect = createCompatPartitionSelect({
-  typed: mathTyped,
+  typed: compatTyped,
   compare,
   isNumeric,
   isNaN,

@@ -11,12 +11,26 @@ import { isMathjsFraction, mathjsFractionClass } from './mathjs-fraction-class.j
 import { isBigNumberLike } from './foreign-decimal.js';
 import { compatJsonTag } from './json-type-key.js';
 
+// Native decimals canonicalize zero. Keep its sign on compatibility values only.
+const negativeZeros = new WeakSet<NativeBigNumber>();
+
+/** Exact decimal input for adapters where arithmetic distinguishes the two zeros. */
+export function compatDecimalText(value: { toString(): string }): string {
+  return value instanceof CompatBigNumber && negativeZeros.has(value) ? '-0' : value.toString();
+}
+
+function hasNegativeZeroInput(value: unknown): boolean {
+  if (typeof value === 'string') return value.trimStart().startsWith('-');
+  if (value instanceof CompatBigNumber) return negativeZeros.has(value);
+  return Object.is(value, -0);
+}
+
 /** decimal.js (and mathjs) use exponent `0`, never `-0`, in deep equality tests. */
 function fixNegativeZeroExponent(bn: CompatBigNumber): CompatBigNumber {
   const exponent = (bn as unknown as { _exponent: number })._exponent;
   if (Object.is(exponent, -0)) {
     const Ctor = bn.constructor as typeof CompatBigNumber;
-    return new Ctor(bn.toString());
+    return new Ctor(compatDecimalText(bn));
   }
   return bn;
 }
@@ -27,6 +41,17 @@ function invalidDecimalArgument(value: string): Error {
 
 /** A MathTS decimal with the default string notation used by mathjs. */
 class CompatBigNumber extends NativeBigNumber {
+  constructor(value?: ConstructorParameters<typeof NativeBigNumber>[0]) {
+    super(value);
+    if (hasNegativeZeroInput(value) && NativeBigNumber.prototype.isZero.call(this)) {
+      negativeZeros.add(this);
+    }
+  }
+
+  override isNegative(): boolean {
+    return negativeZeros.has(this) || super.isNegative();
+  }
+
   /** Apply the shim's string syntax at the native factory's parsing boundary. */
   static parseCompatString(value: string, parse: (text: string) => NativeBigNumber) {
     const normalized = value.replace(/(?<=\d)_(?=\d)/g, '');
@@ -37,7 +62,10 @@ class CompatBigNumber extends NativeBigNumber {
       throw invalidDecimalArgument(normalized);
     }
     try {
-      return new this(parse(/^[+-]?NaN$/.test(normalized) ? 'NaN' : normalized).toString());
+      const parsed = parse(/^[+-]?NaN$/.test(normalized) ? 'NaN' : normalized);
+      return new this(
+        parsed.isZero() && hasNegativeZeroInput(normalized) ? '-0' : parsed.toString()
+      );
     } catch (error) {
       if (error instanceof SyntaxError) throw invalidDecimalArgument(normalized);
       throw error;
@@ -121,7 +149,7 @@ export function compatDecimalResult(
   // but upgrade plain module-level CompatBigNumber instances to the owning instance's BigNumber class.
   if (value instanceof CompatBigNumber) {
     if (value.constructor === CompatBigNumber && instanceCtor !== CompatBigNumber) {
-      return fixNegativeZeroExponent(new instanceCtor(value.toString()));
+      return fixNegativeZeroExponent(new instanceCtor(compatDecimalText(value)));
     }
     return fixNegativeZeroExponent(value);
   }
@@ -245,7 +273,7 @@ for (const name of Object.getOwnPropertyNames(NativeBigNumber.prototype)) {
 // mathjs 15.3.0 (decimal.js): `valueOf` is the decimal string, not a JS number.
 Object.defineProperty(CompatBigNumber.prototype, 'valueOf', {
   value(this: CompatBigNumber): string {
-    return this.toString();
+    return compatDecimalText(this);
   },
   writable: true,
   configurable: true,
@@ -253,7 +281,7 @@ Object.defineProperty(CompatBigNumber.prototype, 'valueOf', {
 
 Object.defineProperty(CompatBigNumber.prototype, 'toNumber', {
   value(this: CompatBigNumber): number {
-    return NativeBigNumber.prototype.valueOf.call(this);
+    return negativeZeros.has(this) ? -0 : NativeBigNumber.prototype.valueOf.call(this);
   },
   writable: true,
   configurable: true,
@@ -292,7 +320,7 @@ export function createCompatBignumberShim(
   const promote = (value: unknown): unknown => {
     if (value instanceof BigNumberCtor) return value;
     if (isBigNumber(value)) {
-      return new BigNumberCtor((value as CompatBigNumber).toString());
+      return new BigNumberCtor(compatDecimalText(value as CompatBigNumber));
     }
     return compatDecimalResult(value, BigNumberCtor);
   };
