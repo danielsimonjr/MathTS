@@ -453,24 +453,28 @@ jobs:
         id: changes
         uses: ./.github/actions/detect-changes
 
+      - name: Compatibility tests only
+        if: steps.changes.outputs.compat_test_only == 'true'
+        run: echo "Compatibility test cases and changelog only. Benchmark inputs are unchanged."
+
       - name: Setup Bun
-        if: steps.changes.outputs.docs_only != 'true'
+        if: steps.changes.outputs.docs_only != 'true' && steps.changes.outputs.compat_test_only != 'true'
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
           bun-version-file: package.json
 
       - name: Setup Node.js 22
-        if: steps.changes.outputs.docs_only != 'true'
+        if: steps.changes.outputs.docs_only != 'true' && steps.changes.outputs.compat_test_only != 'true'
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: 22.x
 
       - name: Install dependencies
-        if: steps.changes.outputs.docs_only != 'true'
+        if: steps.changes.outputs.docs_only != 'true' && steps.changes.outputs.compat_test_only != 'true'
         run: bun install --frozen-lockfile
 
       - name: Build functions, matrix and compat (pulls core + wasm)
-        if: steps.changes.outputs.docs_only != 'true'
+        if: steps.changes.outputs.docs_only != 'true' && steps.changes.outputs.compat_test_only != 'true'
         run: >-
           bunx turbo build
           --filter=@danielsimonjr/mathts-functions
@@ -478,7 +482,7 @@ jobs:
           --filter=@danielsimonjr/mathts-compat
 
       - name: Sprint baseline fingerprints
-        if: steps.changes.outputs.docs_only != 'true'
+        if: steps.changes.outputs.docs_only != 'true' && steps.changes.outputs.compat_test_only != 'true'
         run: |
           node --test tools/test/sprint-baseline.test.mjs
           node tools/benchmarks/sprint-baseline.mjs --check
@@ -487,7 +491,7 @@ jobs:
       # A/A control (it must measure a ratio of about 1). It runs before the gates, so a broken
       # harness shows first.
       - name: Wall-clock perf gate tests
-        if: steps.changes.outputs.docs_only != 'true'
+        if: steps.changes.outputs.docs_only != 'true' && steps.changes.outputs.compat_test_only != 'true'
         run: node --test tools/test/wall-clock-perf-gate.test.mjs
 
       # Plain `node`: under `bun run` the name `node` resolves to Bun, and a gate would time Bun.
@@ -496,7 +500,7 @@ jobs:
       # bound reaches the limit. A gate that reaches its round cap with the limit still inside
       # the interval fails when its median is at or above the limit.
       - name: Wall-clock perf gates
-        if: steps.changes.outputs.docs_only != 'true'
+        if: steps.changes.outputs.docs_only != 'true' && steps.changes.outputs.compat_test_only != 'true'
         run: node tools/test/run-wall-clock-gates.mjs
 
       # The gates above compare the candidate with a fixed reference implementation. Each limit
@@ -510,17 +514,17 @@ jobs:
       # tools/benchmark/ab/allowed-output-changes.json lists the case with its pull request and
       # reason.
       - name: Build every package for the A/B
-        if: steps.changes.outputs.docs_only != 'true' && github.event_name == 'pull_request'
+        if: steps.changes.outputs.docs_only != 'true' && steps.changes.outputs.compat_test_only != 'true' && github.event_name == 'pull_request'
         run: bun run build
 
       - name: Build the base tree
-        if: steps.changes.outputs.docs_only != 'true' && github.event_name == 'pull_request'
+        if: steps.changes.outputs.docs_only != 'true' && steps.changes.outputs.compat_test_only != 'true' && github.event_name == 'pull_request'
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: node tools/benchmark/ab/make-base.mjs --ref "$BASE_SHA"
 
       - name: Base-against-head perf gate
-        if: steps.changes.outputs.docs_only != 'true' && github.event_name == 'pull_request'
+        if: steps.changes.outputs.docs_only != 'true' && steps.changes.outputs.compat_test_only != 'true' && github.event_name == 'pull_request'
         run: >-
           node tools/benchmark/ab/run.mjs --slow-only --slow-limit 1.25 --engine node
           --only "median n = 100,000"
