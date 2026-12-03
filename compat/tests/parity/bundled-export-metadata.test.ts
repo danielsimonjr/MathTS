@@ -1,0 +1,33 @@
+import * as compat from '@danielsimonjr/mathts-compat';
+import * as mathjs from 'mathjs';
+import { expect, it } from 'vitest';
+
+it('matches MathJS names on the built named function exports', () => {
+  const functions = Object.entries(mathjs).filter(
+    ([name, value]) =>
+      /^[a-z]/.test(name) && !name.startsWith('create') && typeof value === 'function'
+  );
+  expect(functions).toHaveLength(289);
+  for (const [name, reference] of functions) {
+    expect(Reflect.get(compat, name).name, name).toBe(reference.name);
+  }
+});
+
+it('matches MathJS constructor names and lengths on named exports and instances', () => {
+  const constructors = Object.entries(mathjs).filter(
+    ([name, value]) => /^[A-Z]/.test(name) && typeof value === 'function'
+  );
+  expect(constructors).toHaveLength(35);
+  const compatInstance = compat.create(compat.all);
+  const mathjsInstance = mathjs.create(mathjs.all);
+  for (const [name, reference] of constructors) {
+    const expectedInstance = Reflect.get(mathjsInstance, name);
+    const candidate = Reflect.get(compat, name);
+    const candidateInstance = Reflect.get(compatInstance, name);
+    expect([candidate.name, candidate.length], name).toEqual([reference.name, reference.length]);
+    expect([candidateInstance.name, candidateInstance.length], name).toEqual([
+      expectedInstance.name,
+      expectedInstance.length,
+    ]);
+  }
+});
