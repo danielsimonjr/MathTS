@@ -167,6 +167,8 @@ function buildFft(
    * @param size   The size of `input`, one entry per axis
    */
   function finish(input: unknown, result: unknown, size: number[]): unknown {
+    // The selected compatibility factory exposes the scalar identity transform.
+    if (!extended && size.every((n) => n === 1)) return result;
     if (hasNaN(input)) return mapLeaves(result, () => complex(NaN, NaN));
     if (size.some((n) => n !== 1)) return result;
     return mapLeaves(result, (v) =>

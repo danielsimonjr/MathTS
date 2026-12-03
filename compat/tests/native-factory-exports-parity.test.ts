@@ -152,6 +152,19 @@ describe('native compatibility dependency bundles', () => {
     }
   });
 
+  it('preserves scalar results in selected singleton Fourier transforms', () => {
+    const actual = create({ ifftDependencies: compat.ifftDependencies });
+    const expected = oracle.create({ ifftDependencies: Reflect.get(oracle, 'ifftDependencies') });
+    for (const name of ['fft', 'ifft']) {
+      for (const input of [[1], [[2]], [[[3]]], [NaN]]) {
+        expect(Reflect.apply(Reflect.get(actual, name), actual, [input])).toEqual(
+          Reflect.apply(Reflect.get(expected, name), expected, [input])
+        );
+      }
+    }
+    expect(actual.fft(['x'])).toEqual(['x']);
+  });
+
   it('transforms and reconstructs selected Fourier spectra', () => {
     const actual = create({ ifftDependencies: compat.ifftDependencies });
     const expected = oracle.create({ ifftDependencies: Reflect.get(oracle, 'ifftDependencies') });
