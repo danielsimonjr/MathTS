@@ -138,6 +138,7 @@ export function installDecimalMethodAliases(prototype: NativeBigNumber): void {
 
 /** A MathTS decimal with the default string notation used by mathjs. */
 class CompatBigNumber extends NativeBigNumber {
+  static rounding = 4;
   static toExpNeg = decimalNotationDefaults.toExpNeg;
   static toExpPos = decimalNotationDefaults.toExpPos;
 
@@ -335,7 +336,7 @@ class CompatBigNumber extends NativeBigNumber {
     const unit = new Ctor(step ?? 1);
     if (step == null) mode = undefined;
     if (mode !== undefined) validateDecimalInteger(mode, 0, 8);
-    const result = super.toNearest(unit, mode ?? 4);
+    const result = super.toNearest(unit, mode ?? Ctor.rounding);
     if (result.isZero() && this.isNegative()) return new Ctor('-0');
     return new Ctor(negativeZeros.has(this) ? result.negate() : result);
   }

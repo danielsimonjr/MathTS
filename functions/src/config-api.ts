@@ -13,6 +13,7 @@
  * generated declaration file.
  */
 import { BigNumber, isDeterministic, setDeterministic } from '@danielsimonjr/mathts-core';
+import { decimalRoundingFromCode } from '@danielsimonjr/mathts-core/internal';
 import { DEFAULT_CONFIG, type ConfigOptions } from './core/config.js';
 import { translateDeprecatedEpsilon } from './core/function/config.js';
 import { pushConfigOverlay, popConfigOverlay } from './factories/scope.js';
@@ -62,6 +63,20 @@ export function runWithConfig<T>(overlay: Partial<ConfigOptions>, fn: () => T): 
     if (previous !== undefined && precision !== previous) {
       BigNumber.config({ precision: previous });
     }
+  }
+}
+
+/** Run synchronous BigNumber operations with local precision and a numeric decimal rounding code. */
+export function runWithBigNumberConfig<T>(precision: number, code: number, fn: () => T): T {
+  const rounding = decimalRoundingFromCode(code);
+  if (precision === BigNumber.precision && rounding === BigNumber.roundingMode) return fn();
+
+  const previous = { precision: BigNumber.precision, rounding: BigNumber.roundingMode };
+  BigNumber.config({ precision, rounding });
+  try {
+    return fn();
+  } finally {
+    BigNumber.config(previous);
   }
 }
 

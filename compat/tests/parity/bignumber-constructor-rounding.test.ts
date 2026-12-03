@@ -1,0 +1,41 @@
+import * as compat from '@danielsimonjr/mathts-compat';
+import * as oracle from 'mathjs';
+import { BigNumber as NativeBigNumber } from '@danielsimonjr/mathts-core';
+import { expect, it } from 'vitest';
+
+it('uses each MathJS Decimal constructor rounding mode for native instance operations', () => {
+  const a = compat.create(compat.all, { precision: 5 });
+  const b = oracle.create(oracle.all, { precision: 5 });
+  const independent = compat.create(compat.all, { precision: 5 });
+  const Decimal = Reflect.get(a, 'BigNumber');
+  const OracleDecimal = Reflect.get(b, 'BigNumber');
+  const baseline = NativeBigNumber.config();
+  expect(Decimal.rounding).toBe(OracleDecimal.rounding);
+  for (let mode = 0; mode <= 8; mode++) {
+    Reflect.set(Decimal, 'rounding', mode);
+    Reflect.set(OracleDecimal, 'rounding', mode);
+    for (const text of ['-1.25', '1.25', '2']) {
+      const x = a.bignumber(text);
+      const y = b.bignumber(text);
+      for (const [method, arg] of [
+        ['toDecimalPlaces', 1],
+        ['toExponential', 1],
+        ['toFixed', 1],
+        ['toPrecision', 2],
+        ['toHexadecimal', 1],
+        ['toNearest', 0.1],
+        ['div', 3],
+      ] as const) {
+        const invoke = (value: object, args: unknown[]) =>
+          Reflect.apply(Reflect.get(value, method), value, args) as { valueOf(): unknown };
+        expect(invoke(x, [arg]).valueOf(), `${text}.${method}(${arg}), mode ${mode}`).toBe(
+          invoke(y, [arg]).valueOf()
+        );
+      }
+    }
+    expect(independent.bignumber(2).div(3).toString()).toBe('0.66667');
+    expect(NativeBigNumber.config()).toEqual(baseline);
+  }
+  expect(() => a.bignumber(1).toFixed(-1)).toThrow();
+  expect(NativeBigNumber.config()).toEqual(baseline);
+});

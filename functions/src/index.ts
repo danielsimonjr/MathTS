@@ -20,7 +20,7 @@ export * from './typed/cas.js';
 
 // Activated mathjs leaf factory functions
 export * from './factories/index.js';
-export { config, runWithConfig } from './config-api.js'; // GC12: runtime config accessor
+export { config, runWithBigNumberConfig, runWithConfig } from './config-api.js'; // GC12: runtime config accessor
 // Every public function is a chain method (audit work package 7); overrides the factory `chain`.
 export { chain } from './type/chain/native-chain.js';
 export type { PublicConfigOptions } from './config-api.js';

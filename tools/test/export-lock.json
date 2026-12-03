@@ -1380,6 +1380,9 @@
       "createUnitClass": {
         "kind": "function"
       },
+      "decimalRoundingFromCode": {
+        "kind": "function"
+      },
       "deepExtend": {
         "kind": "function"
       },
@@ -7382,6 +7385,9 @@
         "kind": "function"
       },
       "runScalarSearch": {
+        "kind": "function"
+      },
+      "runWithBigNumberConfig": {
         "kind": "function"
       },
       "runWithConfig": {
