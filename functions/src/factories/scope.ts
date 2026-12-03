@@ -284,9 +284,8 @@ export function parseBigNumberString(text: string): BigNumber {
     );
   }
   // rounded to the configured precision: 0x1p1000 has 302 digits, and 64 are significant
-  return BigNumber.parse(radixLiteralDecimalText(read.literal)).roundToPrecision(
-    BigNumber.precision
-  );
+  const { mantissa, scale } = read.literal;
+  return BigNumber.fromBinaryFraction(mantissa, scale).roundToPrecision(BigNumber.precision);
 }
 
 /**

@@ -632,6 +632,17 @@ export class BigNumber implements MathTSValue {
     return BigNumber.#allocate(sign, BigInt(coefficient), finalExponent);
   }
 
+  /** Create the exact decimal for a binary fraction, mantissa × 2^(-scale). */
+  static fromBinaryFraction(mantissa: bigint, scale: number): BigNumber {
+    if (!Number.isSafeInteger(scale)) throw new RangeError('Binary scale must be a safe integer');
+    if (mantissa === 0n || scale <= 0)
+      return BigNumber.fromBigInt(mantissa << BigInt(Math.max(0, -scale)));
+    const sign = mantissa < 0n ? -1 : 1;
+    const magnitude = sign < 0 ? -mantissa : mantissa;
+    const [coefficient, zeros] = stripTrailingZeros(magnitude * 5n ** BigInt(scale));
+    return BigNumber.#allocate(sign, coefficient, zeros - scale);
+  }
+
   /**
    * Create from a fraction as numerator / denominator, rounded to the configured precision
    * (#1117). The numerator carries the sign; the denominator is positive.

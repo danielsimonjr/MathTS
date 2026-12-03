@@ -7,7 +7,7 @@ import {
   isUnit,
 } from '@danielsimonjr/mathts-core';
 import { bignumber as nativeBignumber, runWithConfig } from '@danielsimonjr/mathts-functions';
-import { radixLiteralDecimalText, readRadixLiteral } from '@danielsimonjr/mathts-core/internal';
+import { readRadixLiteral } from '@danielsimonjr/mathts-core/internal';
 import { toCompatComplex } from './mathjs-complex-prototype.js';
 import { isMathjsFraction, mathjsFractionClass } from './mathjs-fraction-class.js';
 import { isBigNumberLike } from './foreign-decimal.js';
@@ -64,9 +64,7 @@ function parseRadixExponent(
   if (!literal?.ok) return;
   const exponent = Number(match[1]);
   const { mantissa, scale } = literal.literal;
-  const value = NativeBigNumber.parse(
-    radixLiteralDecimalText({ mantissa, scale: scale + exponent, integer: false })
-  );
+  const value = NativeBigNumber.fromBinaryFraction(mantissa, scale + exponent);
 
   // MathJS keeps the full product for small exponents and uses a 20-digit factor for large ones.
   const small = Math.abs(exponent) < 54;
