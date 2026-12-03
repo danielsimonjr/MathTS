@@ -3,6 +3,7 @@
  * parity, #1575 G20), split beside the method helpers in
  * {@link ./chain-methods.ts}.
  */
+import { setFunctionMetadata } from './function-metadata.js';
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
 import { attachImportProxies, chainify } from './chain-methods.js';
 import type {
@@ -79,7 +80,7 @@ export function createChain(
   }
 
   ChainClass.prototype.isChain = true;
-  Object.defineProperty(ChainClass, 'name', { value: 'Chain', configurable: true });
+  setFunctionMetadata(ChainClass, 'name', 'Chain');
   const ChainCtor = ChainClass as unknown as CompatChainCtor;
 
   function allocateChainValue(value?: unknown): ChainClass {
@@ -91,7 +92,7 @@ export function createChain(
     return inner;
   }
 
-  function chain(value?: unknown): Chain {
+  function chain(value?: unknown, _second?: unknown): Chain {
     const inner = allocateChainValue(value);
     return new Proxy(inner, {
       get(target, prop, receiver) {
@@ -143,7 +144,7 @@ export function createChain(
   }
   chainNew.prototype = ChainClass.prototype;
   Object.setPrototypeOf(chainNew, ChainClass);
-  Object.defineProperty(chainNew, 'name', { value: 'Chain', configurable: true });
+  setFunctionMetadata(chainNew, 'name', 'Chain');
   chainNew.fromJSON = ChainCtor.fromJSON;
 
   return {

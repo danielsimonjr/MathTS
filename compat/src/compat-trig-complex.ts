@@ -10,6 +10,7 @@
  * the complex.js formulas, operation for operation.
  */
 
+import { setFunctionMetadata } from './function-metadata.js';
 import { Complex, isComplex } from '@danielsimonjr/mathts-core';
 import { compatDecimalResult } from './bignumber.js';
 import {
@@ -131,8 +132,8 @@ type UnaryFn = (...args: unknown[]) => unknown;
 
 /** Copy the name, arity and own properties (typed-function signatures) of `from` onto `to`. */
 export function copyTrigFunctionSurface(from: UnaryFn, to: UnaryFn): void {
-  Object.defineProperty(to, 'name', { value: from.name, configurable: true });
-  Object.defineProperty(to, 'length', { value: from.length, configurable: true });
+  setFunctionMetadata(to, 'name', from.name);
+  setFunctionMetadata(to, 'length', from.length);
   for (const key of Reflect.ownKeys(from)) {
     if (key === 'length' || key === 'name' || key === 'prototype') continue;
     const desc = Object.getOwnPropertyDescriptor(from, key);

@@ -8,6 +8,7 @@
  * classes of that instance, and puts the result on the instance, so every operand
  * combination takes the path it takes in mathjs.
  */
+import { setFunctionMetadata } from './function-metadata.js';
 import { toMathjsError } from './error-mapping.js';
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
 import { isDenseMatrix, isSparseMatrix } from '@danielsimonjr/mathts-matrix';
@@ -299,7 +300,7 @@ export function createMathjsDispatchFunction(
     return resolved;
   }
 
-  Object.defineProperty(entry, 'name', { value: name, configurable: true });
+  setFunctionMetadata(entry, 'name', name);
   for (const key of LAZY_SURFACE_KEYS) {
     Object.defineProperty(entry, key, {
       configurable: true,

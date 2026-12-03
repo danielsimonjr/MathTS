@@ -9,6 +9,7 @@
  * dispatch, the `mad` result behavior, and the `expm` Matrix return).
  */
 
+import { setFunctionMetadata } from './function-metadata.js';
 import {
   BigNumber as CompatBigNumber,
   compatDecimalResult,
@@ -40,8 +41,8 @@ function apply(fn: UnaryLike, args: unknown[]): unknown {
  */
 export function keepSurface<T extends (...args: unknown[]) => unknown>(from: UnaryLike, to: T): T {
   try {
-    Object.defineProperty(to, 'name', { value: from.name, configurable: true });
-    Object.defineProperty(to, 'length', { value: from.length, configurable: true });
+    setFunctionMetadata(to, 'name', from.name);
+    setFunctionMetadata(to, 'length', from.length);
   } catch {
     // exotic functions may refuse a name/length redefine
   }
