@@ -845,25 +845,11 @@ export class BigNumber implements MathTSValue {
     if (this._isInfinite) return this._sign === 1 ? 'Infinity' : '-Infinity';
     if (this._sign === 0) return toExpNeg >= 0 || toExpPos <= 0 ? '0e+0' : '0';
 
-    const sign = this._sign === -1 ? '-' : '';
     const digits = this._coefficient.toString();
-
     const order = digits.length - 1 + this._exponent;
-    if (order >= toExpPos || order <= toExpNeg) {
-      return this.toExponential();
-    }
-
-    if (this._exponent >= 0) {
-      // Integer or large number
-      return sign + digits + '0'.repeat(this._exponent);
-    } else if (-this._exponent < digits.length) {
-      // Decimal in the middle
-      const insertPos = digits.length + this._exponent;
-      return sign + digits.slice(0, insertPos) + '.' + digits.slice(insertPos);
-    } else {
-      // Small decimal (leading zeros)
-      return sign + '0.' + '0'.repeat(-this._exponent - digits.length) + digits;
-    }
+    return order >= toExpPos || order <= toExpNeg
+      ? this.toExponential()
+      : this.toFixedInternal(undefined, digits);
   }
 
   toJSON(): JsonTagged<'BigNumber', { value: string }> {
@@ -913,7 +899,7 @@ export class BigNumber implements MathTSValue {
     return this.round(decimalPlaces, decimalRoundingFromCode(roundingMode));
   }
 
-  private toFixedInternal(decimalPlaces: number | undefined): string {
+  private toFixedInternal(decimalPlaces: number | undefined, coefficientDigits?: string): string {
     if (this._isNaN) return 'NaN';
     if (this._isInfinite) return this._sign === 1 ? 'Infinity' : '-Infinity';
 
@@ -924,7 +910,7 @@ export class BigNumber implements MathTSValue {
     if (this._sign === 0) return allDigits ? '0' : dp > 0 ? '0.' + '0'.repeat(dp) : '0';
 
     const sign = this._sign === -1 ? '-' : '';
-    const digits = this._coefficient.toString();
+    const digits = coefficientDigits ?? this._coefficient.toString();
 
     const point = digits.length + this._exponent;
     let integer: string;
@@ -966,24 +952,24 @@ export class BigNumber implements MathTSValue {
     return sign + mantissa + 'e' + (exponent >= 0 ? '+' : '') + exponent;
   }
 
-  /**
-   * Convert to precision
-   */
-  toPrecision(significantDigits?: number): string {
-    if (significantDigits === undefined) {
-      return this.toString();
-    }
+  /** Convert to the requested precision with an optional numeric decimal rounding code. */
+  toPrecision(significantDigits?: number, roundingMode?: number): string {
+    return this.formatPrecision(significantDigits, roundingMode, -7);
+  }
 
-    if (!Number.isInteger(significantDigits) || significantDigits < 1 || significantDigits > 1e9) {
-      throw new Error('[DecimalError] Invalid argument: ' + significantDigits);
-    }
-    const rounded = this.roundToPrecision(significantDigits);
+  protected formatPrecision(
+    significantDigits: number | undefined,
+    roundingMode: number | undefined,
+    toExpNeg: number
+  ): string {
+    if (significantDigits === undefined) return this.toString();
+
+    const rounded = this.roundSignificant(significantDigits, roundingMode, 1e9);
     if (!rounded.isFinite()) return rounded.toString();
     const exponent = rounded.e;
-    if (exponent >= significantDigits || exponent <= -7) {
-      return rounded.toExponential(significantDigits - 1);
-    }
-    return rounded.toFixed(significantDigits - exponent - 1);
+    return exponent >= significantDigits || exponent <= toExpNeg
+      ? rounded.toExponential(significantDigits - 1)
+      : rounded.toFixedInternal(significantDigits - exponent - 1);
   }
 
   /**
