@@ -1,5 +1,8 @@
 import { nearlyEqual } from '@danielsimonjr/mathts-core/internal';
 import type { MathJSConfig } from './config-types.js';
+import { SparseMatrix as NativeSparseMatrix } from '@danielsimonjr/mathts-matrix';
+import type { factory_compatBridge } from '@danielsimonjr/mathts-functions';
+import { instanceSymbols } from './instance-symbols.js';
 
 type ReadTolerances = () => Pick<MathJSConfig, 'relTol' | 'absTol'>;
 
@@ -47,4 +50,34 @@ export function withSparseConstructorTolerance<T extends new (...args: never[]) 
       return Reflect.construct(target, args, newTarget);
     },
   });
+}
+
+type BridgeSparseConstructor = typeof factory_compatBridge.constructors.SparseMatrix;
+
+/** Constructor overloads of the package-level SparseMatrix export. */
+export type NamedSparseMatrix = typeof NativeSparseMatrix &
+  (new (data: unknown[], datatype?: string) => InstanceType<BridgeSparseConstructor>);
+
+/** Build the named SparseMatrix with MathJS inputs and the native CSR overload and statics. */
+export function createNamedSparseMatrix(readTolerances: ReadTolerances): NamedSparseMatrix {
+  const CompatSparse = withSparseConstructorTolerance(instanceSymbols.SparseMatrix, readTolerances);
+  const named: typeof NativeSparseMatrix = new Proxy(NativeSparseMatrix, {
+    construct(target, args: unknown[], newTarget) {
+      return newTarget !== named || !Array.isArray(args[0])
+        ? Reflect.construct(target, args, newTarget)
+        : Reflect.construct(CompatSparse, args);
+    },
+    get(target, key, receiver) {
+      if (key === Symbol.hasInstance) {
+        return function (this: unknown, value: unknown): boolean {
+          return (
+            Reflect.apply(Function.prototype[Symbol.hasInstance], this, [value]) ||
+            (this === named && value instanceof CompatSparse)
+          );
+        };
+      }
+      return Reflect.get(target, key, receiver);
+    },
+  });
+  return named as NamedSparseMatrix;
 }
