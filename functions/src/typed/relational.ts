@@ -45,6 +45,11 @@ import {
   tolEqualNumber,
 } from '../relational/live-tolerance.js';
 import { collectionBinaryRows, unitSiValue, unitsEqual } from './collection-binary.js';
+import {
+  isDenseMatrix as isNativeDense,
+  isSparseMatrix as isNativeSparse,
+} from '@danielsimonjr/mathts-matrix';
+import { matrixResult } from './vector-transform.js';
 
 // =============================================================================
 // Internal helpers
@@ -231,19 +236,26 @@ function _deepEqual(x: unknown, y: unknown): boolean {
 /**
  * The collection rows of `compareText` and `equalText`: the function on each pair of elements,
  * through the public function itself (so an element follows the scalar rows above), with a
- * scalar operand paired with every element and two collections broadcast to one size. A matrix
- * operand of either family gives a `matrix()` result, Arrays give an Array.
+ * scalar operand paired with every element and two collections broadcast to one size. Boxed
+ * matrix operands give a `matrix()` result, while native matrices preserve their dense/sparse
+ * family for numeric results. Boolean results (such as `equalText`) remain boxed because native
+ * numeric storage cannot represent booleans; Arrays give an Array.
  */
-function textElementwiseRows() {
+function textElementwiseRows(preserveNative = false) {
   const each = mathTyped.referToSelf(
     (self) =>
       (x: unknown, y: unknown): unknown =>
-        textElementwise(self as (a: unknown, b: unknown) => unknown, x, y)
+        textElementwise(self as (a: unknown, b: unknown) => unknown, x, y, preserveNative)
   );
   return { 'Array | Matrix, any': each, 'any, Array | Matrix': each };
 }
 
-function textElementwise(scalar: (a: unknown, b: unknown) => unknown, x: unknown, y: unknown) {
+function textElementwise(
+  scalar: (a: unknown, b: unknown) => unknown,
+  x: unknown,
+  y: unknown,
+  preserveNative: boolean
+) {
   const a = nestedOf(x);
   const b = nestedOf(y);
   let result: unknown[];
@@ -258,6 +270,16 @@ function textElementwise(scalar: (a: unknown, b: unknown) => unknown, x: unknown
     const [left, right] = broadcastArrays(a as never, b as never) as [unknown[], unknown[]];
     result = zipLeaves(left, right, scalar);
     size = broadcastSizes(sizeOf(x), sizeOf(y));
+  }
+  if (preserveNative && size.length === 2) {
+    const nativeLeft = isNativeDense(x) || isNativeSparse(x) ? x : undefined;
+    const nativeRight = isNativeDense(y) || isNativeSparse(y) ? y : undefined;
+    const boxedLeft = isPublicMatrix(x) && !nativeLeft;
+    const boxedRight = isPublicMatrix(y) && !nativeRight;
+    const operand = nativeLeft ?? nativeRight;
+    if (operand && !boxedLeft && !boxedRight) {
+      return matrixResult(operand, result as number[][], [size[0]!, size[1]!]);
+    }
   }
   return isPublicMatrix(x) || isPublicMatrix(y) ? denseOfSize(result, size) : result;
 }
@@ -297,7 +319,7 @@ export const compareText = mathTyped('compareText', {
   // A collection operand is compared element-wise, as every relational function is:
   // compareText("B", ["A", "B", "C"]) is [1, 0, -1]. The scalar row above compared "B" with the
   // joined text "A,B,C" (#1878, #1874).
-  ...textElementwiseRows(),
+  ...textElementwiseRows(true),
 });
 
 // =============================================================================
