@@ -899,10 +899,7 @@ export class BigNumber implements MathTSValue {
       throw new Error(`[DecimalError] Invalid argument: ${String(decimalPlaces)}`);
     }
     const mode =
-      roundingMode === undefined ? globalConfig.rounding : DECIMAL_JS_ROUNDING[roundingMode];
-    if (!mode || (roundingMode !== undefined && !Number.isInteger(roundingMode))) {
-      throw new Error(`[DecimalError] Invalid argument: ${String(roundingMode)}`);
-    }
+      roundingMode === undefined ? globalConfig.rounding : decimalRoundingFromCode(roundingMode);
     const rounded = this.round(decimalPlaces, mode);
     const fixed = rounded.toFixedInternal(decimalPlaces);
     return rounded._sign === 0 && this._sign < 0 ? '-' + fixed : fixed;
