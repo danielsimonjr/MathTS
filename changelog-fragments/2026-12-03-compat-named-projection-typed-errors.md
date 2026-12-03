@@ -1,3 +1,4 @@
 ### Fixed
 
 - Match MathJS 15.3.0 dispatch diagnostics for the named arg, conj, freqz, and isPrime functions.
+- Extend named diagnostics to real and imaginary projections and the numeric predicates isNaN, isInteger, isNegative, isPositive, and isZero.

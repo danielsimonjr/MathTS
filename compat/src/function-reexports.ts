@@ -152,7 +152,9 @@ const namedIsBounded: typeof native.isBounded = /* #__PURE__ */ withMathjsArity(
 const namedIsFinite: typeof native.isFinite = /* #__PURE__ */ withMathjsArity(native.isFinite);
 
 /** MathJS arity over the native `isNaN` function. */
-const namedIsNaN: typeof native.isNaN = /* #__PURE__ */ withMathjsArity(native.isNaN);
+const namedIsNaN: typeof native.isNaN = /* #__PURE__ */ withMathjsArity(
+  /* #__PURE__ */ withNamedTypedErrors(native.isNaN)
+);
 
 /** MathJS arity over the native `isNumeric` function. */
 const namedIsNumeric: typeof native.isNumeric = /* #__PURE__ */ withMathjsArity(native.isNumeric);
