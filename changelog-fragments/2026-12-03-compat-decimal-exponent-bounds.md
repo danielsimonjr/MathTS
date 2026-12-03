@@ -1,0 +1,1 @@
+- Added per-constructor Decimal exponent bounds with native BigNumber overflow and underflow handling.
