@@ -504,7 +504,11 @@ class CompatBigNumber extends NativeBigNumber {
 
   override toSignificantDigits(n?: number, mode?: number): NativeBigNumber {
     const Ctor = this.constructor as typeof CompatBigNumber;
-    return new Ctor(n === undefined ? this : super.roundSignificant(n, mode, 1e9));
+    return new Ctor(
+      n === undefined
+        ? super.roundToPrecision(Ctor.precision)
+        : super.roundSignificant(n, mode, 1e9)
+    );
   }
 
   /** Decimal.js reads the coefficient as base-10^7 words aligned to the exponent. */
