@@ -150,10 +150,10 @@ async function main() {
     // Codecov reads every lcov file under the checkout, so no batch report may stay.
     rmSync(batchCoverageRoot, { recursive: true, force: true });
   }
-  process.exit(exitCode);
+  process.exitCode = exitCode;
 }
 
 main().catch((err) => {
   console.error(`bun-test: ${err instanceof Error ? err.message : String(err)}`);
-  process.exit(1);
+  process.exitCode = 1;
 });
