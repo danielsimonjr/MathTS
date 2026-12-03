@@ -1,0 +1,1 @@
+- Matched MathJS BigNumber nearest-multiple rounding and signed results using native MathTS arithmetic.
