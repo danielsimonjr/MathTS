@@ -55,14 +55,11 @@ export function wrapUnaryForMathjsFraction(
   onFraction: (x: MathjsFraction) => unknown
 ): TypedFunction {
   const shim = function (this: unknown, ...args: unknown[]): unknown {
-    if (args.length >= 1 && isMathjsFraction(args[0])) {
+    if (args.length === 1 && isMathjsFraction(args[0])) {
       return onFraction(args[0]);
     }
-    if (args.length >= 1 && isCollection(args[0])) {
-      const rest = args.slice(1);
-      return deepMap(args[0], (element: unknown) =>
-        (shim as (...a: unknown[]) => unknown)(element, ...rest)
-      );
+    if (args.length === 1 && isCollection(args[0])) {
+      return deepMap(args[0], (element: unknown) => shim(element));
     }
     return fn.apply(this, args);
   };
