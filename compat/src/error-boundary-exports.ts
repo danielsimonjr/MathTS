@@ -13,15 +13,27 @@
  * adapter is defined.
  */
 import * as mathFunctions from '@danielsimonjr/mathts-functions';
+import { deepMap } from '@danielsimonjr/mathts-core/internal';
 import { withCompatComplexResults } from './complex-results.js';
 import { withMathjsErrors } from './error-mapping.js';
+import { isMatrixLikeValue, keepSurface, withFractionRejection } from './mathjs-parity-g02.js';
 
 const columnBoundary: typeof mathFunctions.column = /* #__PURE__ */ withMathjsErrors(
   mathFunctions.column
 );
-const factorialBoundary: typeof mathFunctions.factorial = /* #__PURE__ */ withMathjsErrors(
-  mathFunctions.factorial
-);
+const factorialBoundary: typeof mathFunctions.factorial = /* #__PURE__ */ (() => {
+  const scalar = withFractionRejection(mathFunctions.factorial, 1);
+  const applyFactorial = (...args: unknown[]): unknown => {
+    const input = args[0];
+    if (args.length === 1 && (Array.isArray(input) || isMatrixLikeValue(input))) {
+      return deepMap(input, (entry: unknown) => scalar(entry));
+    }
+    return scalar(...args);
+  };
+  return withMathjsErrors(
+    keepSurface(mathFunctions.factorial, applyFactorial) as typeof mathFunctions.factorial
+  );
+})();
 const gammaBoundary: typeof mathFunctions.gamma = /* #__PURE__ */ withMathjsErrors(
   /* #__PURE__ */ withCompatComplexResults(mathFunctions.gamma)
 );
