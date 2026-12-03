@@ -1,6 +1,6 @@
 import { BigNumber, isBigNumber } from '@danielsimonjr/mathts-core';
 import { decimalRoundingFromCode } from '@danielsimonjr/mathts-core/internal';
-import { Decimal } from 'decimal.js';
+import type { Decimal } from 'decimal.js';
 
 type DecimalInput = ConstructorParameters<typeof BigNumber>[0];
 
@@ -15,10 +15,11 @@ interface DecimalSumConstructor {
 /** Accumulate decimal terms with native MathTS and round once at the constructor precision. */
 export function sumDecimal(
   Constructor: DecimalSumConstructor,
-  inputs: readonly DecimalInput[]
+  inputs: readonly DecimalInput[],
+  reference: typeof Decimal
 ): BigNumber | string | number {
   if (Constructor.minE !== -9e15 || Constructor.maxE !== 9e15) {
-    return sumWithBoundedAlignment(Constructor, inputs);
+    return sumWithBoundedAlignment(Constructor, inputs, reference);
   }
   const first = new Constructor(inputs[0]);
   let total = new BigNumber(first);
@@ -35,7 +36,7 @@ export function sumDecimal(
       (term.isZero() && typeof input === 'string') ||
       (!total.isZero() && !term.isZero() && Math.abs(total.e - term.e) > 7)
     ) {
-      return sumWithBoundedAlignment(Constructor, inputs);
+      return sumWithBoundedAlignment(Constructor, inputs, reference);
     }
 
     const savedPrecision = BigNumber.precision;
@@ -48,7 +49,7 @@ export function sumDecimal(
     }
     // A native exponent boundary must not erase a term that can cancel in the final sum.
     if (!next.isFinite() || (next.isZero() && !total.eq(operand.neg()))) {
-      return sumWithBoundedAlignment(Constructor, inputs);
+      return sumWithBoundedAlignment(Constructor, inputs, reference);
     }
     if (next.isZero()) {
       const bothZero = total.isZero() && term.isZero();
@@ -68,9 +69,10 @@ export function sumDecimal(
 
 function sumWithBoundedAlignment(
   Constructor: DecimalSumConstructor,
-  inputs: readonly DecimalInput[]
+  inputs: readonly DecimalInput[],
+  reference: typeof Decimal
 ): string {
-  const Reference = Decimal.clone({
+  const Reference = reference.clone({
     precision: Constructor.precision,
     rounding: Constructor.rounding as Decimal.Rounding,
     minE: Constructor.minE,
