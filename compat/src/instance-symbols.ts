@@ -74,7 +74,15 @@ const CompatIndex = wrapCompatIndexClass(
 ) as typeof constructors.Index;
 
 /** mathjs callable classes: `Complex(...)` and `BigNumber(...)` build an instance (#1774). */
-const CompatBigNumber = callableWithoutNew(BigNumber) as unknown as BigNumberConstructor;
+const CompatBigNumber = /* #__PURE__ */ (() => {
+  const callable = callableWithoutNew(BigNumber) as BigNumberConstructor;
+  Object.defineProperty(BigNumber.prototype, 'constructor', {
+    value: callable,
+    configurable: true,
+    writable: true,
+  });
+  return callable;
+})();
 
 type BigNumberConstructor = typeof BigNumber & {
   (value?: number | string | bigint | boolean | null): BigNumber;

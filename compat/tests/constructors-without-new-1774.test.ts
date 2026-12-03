@@ -171,6 +171,7 @@ describe('bundled value constructors', () => {
       const called = Constructor(value);
       expect(called.toString()).toBe(expected.toString());
       expect(called).toBeInstanceOf(Constructor);
+      expect(called.constructor).toBe(Constructor);
       expect(new Constructor(value).toString()).toBe(expected.toString());
     }
   });
