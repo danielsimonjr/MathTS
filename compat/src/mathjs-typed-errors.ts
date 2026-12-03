@@ -670,6 +670,10 @@ export function toMathjsTypedError(
     expected = ['string', 'Array', 'Matrix', 'boolean'];
   }
 
+  if (index === 1 && ['bin', 'oct', 'hex'].includes(name)) {
+    expected = mathjsActual(expected, false);
+  }
+
   let message: string;
   let next: MathjsTypedErrorData;
   if (data.category === 'wrongType') {

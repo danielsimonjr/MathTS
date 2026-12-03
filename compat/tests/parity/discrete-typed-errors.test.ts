@@ -65,3 +65,13 @@ it('matches count type diagnostics and boolean conversion', () => {
     expect(Reflect.apply(compat.default.count, undefined, [value])).toBe(expected);
   }
 });
+
+it.each(['bin', 'oct', 'hex'] as const)('matches %s radix diagnostics', (name) => {
+  const oracle = mathjs as unknown as Pick<typeof compat, 'bin' | 'oct' | 'hex'>;
+  const cases = [[], [null], [undefined], [{}], [Symbol('invalid')], ['bad'], [1, {}]];
+  for (const args of cases) {
+    const expected = errorShape(oracle[name], args);
+    expect(errorShape(compat[name], args)).toEqual(expected);
+    expect(errorShape(compat.default[name], args)).toEqual(expected);
+  }
+});
