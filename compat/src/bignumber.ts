@@ -24,16 +24,14 @@ export const decimalNotationDefaults = { toExpNeg: -7, toExpPos: 21 };
 
 /** Exact decimal input for adapters where arithmetic distinguishes the two zeros. */
 export function compatDecimalText(value: { toString(): string }): string {
-  return value instanceof CompatBigNumber && negativeZeros.has(value) ? '-0' : value.toString();
+  return negativeZeros.has(value as NativeBigNumber) ? '-0' : value.toString();
 }
 
 function hasNegativeZeroInput(value: unknown): boolean {
   if (typeof value === 'string') return value.trimStart().startsWith('-');
-  if (value instanceof CompatBigNumber) return negativeZeros.has(value);
-  return Object.is(value, -0);
+  return Object.is(value, -0) || negativeZeros.has(value as NativeBigNumber);
 }
 
-/** decimal.js (and mathjs) use exponent `0`, never `-0`, in deep equality tests. */
 function invalidDecimalArgument(value: string): Error {
   return new Error(`[DecimalError] Invalid argument: ${value}`);
 }
@@ -301,6 +299,20 @@ class CompatBigNumber extends NativeBigNumber {
 
   override isNegative(): boolean {
     return negativeZeros.has(this) || super.isNegative();
+  }
+
+  override isPositive(): boolean {
+    return !this.isNegative() && !this.isNaN();
+  }
+
+  override abs(): CompatBigNumber {
+    const Ctor = this.constructor as typeof CompatBigNumber;
+    return new Ctor(this.isZero() ? 0 : super.abs());
+  }
+
+  override negate(): CompatBigNumber {
+    const Ctor = this.constructor as typeof CompatBigNumber;
+    return new Ctor(this.isZero() ? -this.toNumber() : super.negate());
   }
 
   override round(places?: number, mode?: Parameters<NativeBigNumber['round']>[1]): NativeBigNumber {
@@ -612,8 +624,7 @@ class CompatBigNumber extends NativeBigNumber {
   }
 
   static abs(value: ConstructorParameters<typeof NativeBigNumber>[0]): CompatBigNumber {
-    const operand = new this(value);
-    return new this(operand.isZero() ? 0 : operand.abs());
+    return new this(value).abs();
   }
 
   static ceil(value: ConstructorParameters<typeof NativeBigNumber>[0]): CompatBigNumber {
@@ -700,9 +711,6 @@ export function compatDecimalResult(
     return value;
   }
   if (value instanceof NativeBigNumber) {
-    if (value instanceof instanceCtor) {
-      return value;
-    }
     return new instanceCtor(value.toString());
   }
   if (Array.isArray(value)) {
