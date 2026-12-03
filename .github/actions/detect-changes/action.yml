@@ -26,6 +26,9 @@ outputs:
   docs_only:
     description: The string 'true' when every changed path is documentation; otherwise 'false'.
     value: ${{ steps.classify.outputs.docs_only }}
+  compat_bundle_budget_only:
+    description: The string 'true' when compat code changes only the compat bundle ceiling.
+    value: ${{ steps.tier.outputs.compat_bundle_budget_only }}
   full_suite:
     description: >-
       The string 'true' when the run must execute every test file: an event that is not a
@@ -80,12 +83,20 @@ runs:
         FULL_SUITE_PATHS: ${{ inputs.full-suite-paths }}
       run: |
         full=true
+        compat_bundle_budget_only=false
         if [ "$EVENT_NAME" = "pull_request" ] && [ "$HEAD_REF" != "$RELEASE_BRANCH" ]; then
-          if changed_output=$(git diff --name-only "$BASE_SHA...$HEAD_SHA") && [ -n "$changed_output" ]; then
+          if changed_output=$(git diff --no-renames --name-only "$BASE_SHA...$HEAD_SHA") && [ -n "$changed_output" ]; then
+            if printf '%s\n' "$changed_output" | grep -Fxq 'tools/test/bundle-budget.json'; then
+              if [ "$(printf '%s\n' "$changed_output" | node tools/ci/classify-pr-changes.mjs --compat-bundle-budget "$BASE_SHA" "$HEAD_SHA")" = "true" ]; then
+                compat_bundle_budget_only=true
+                changed_output=$(printf '%s\n' "$changed_output" | grep -Fxv 'tools/test/bundle-budget.json')
+              fi
+            fi
             if ! printf '%s\n' "$changed_output" | grep -E -q -- "$FULL_SUITE_PATHS"; then
               full=false
             fi
           fi
         fi
+        echo "compat_bundle_budget_only=$compat_bundle_budget_only" >> "$GITHUB_OUTPUT"
         echo "full_suite=$full" >> "$GITHUB_OUTPUT"
         echo "Test tier: full_suite=$full"

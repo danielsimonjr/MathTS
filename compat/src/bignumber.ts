@@ -7,14 +7,20 @@ import {
   isUnit,
 } from '@danielsimonjr/mathts-core';
 import { bignumber as nativeBignumber, runWithConfig } from '@danielsimonjr/mathts-functions';
-import { radixLiteralDecimalText, readRadixLiteral } from '@danielsimonjr/mathts-core/internal';
+import { readRadixLiteral } from '@danielsimonjr/mathts-core/internal';
 import { toCompatComplex } from './mathjs-complex-prototype.js';
 import { isMathjsFraction, mathjsFractionClass } from './mathjs-fraction-class.js';
 import { isBigNumberLike } from './foreign-decimal.js';
 import { compatJsonTag } from './json-type-key.js';
 
+type DecimalInput = ConstructorParameters<typeof NativeBigNumber>[0];
+
 // Native decimals canonicalize zero. Keep its sign on compatibility values only.
+export const decimalExponentBound = 9e15;
+
 const negativeZeros = new WeakSet<NativeBigNumber>();
+
+export const decimalNotationDefaults = { toExpNeg: -7, toExpPos: 21 };
 
 /** Exact decimal input for adapters where arithmetic distinguishes the two zeros. */
 export function compatDecimalText(value: { toString(): string }): string {
@@ -62,9 +68,7 @@ function parseRadixExponent(
   if (!literal?.ok) return;
   const exponent = Number(match[1]);
   const { mantissa, scale } = literal.literal;
-  const value = NativeBigNumber.parse(
-    radixLiteralDecimalText({ mantissa, scale: scale + exponent, integer: false })
-  );
+  const value = NativeBigNumber.fromBinaryFraction(mantissa, scale + exponent);
 
   // MathJS keeps the full product for small exponents and uses a 20-digit factor for large ones.
   const small = Math.abs(exponent) < 54;
@@ -92,6 +96,8 @@ function parseDecimalArgument(
 function parseConstructorString(text: string): NativeBigNumber {
   return /^[+-]?0[box]/i.test(text) ? nativeBignumber(text) : NativeBigNumber.parse(text);
 }
+
+type DecimalTranscendentalInput = ConstructorParameters<typeof NativeBigNumber>[0];
 
 const decimalMethodAliases = {
   toHex: 'toHexadecimal',
@@ -135,37 +141,11 @@ export function installDecimalMethodAliases(prototype: NativeBigNumber): void {
   }
 }
 
-/** Convert the native binary-exponent hex text to rounded fixed-point hex. */
-function fixedHexFromScientific(text: string, precision: number): string {
-  const [mantissa, exponent] = text.split('p');
-  const negative = mantissa.startsWith('-');
-  const digits = mantissa.slice(negative ? 3 : 2).replace('.', '');
-  const binaryExponent = Number(exponent);
-  let scale = Math.floor(binaryExponent / 4) - (digits.length - 1);
-  let coefficient =
-    BigInt('0x' + digits) << BigInt(binaryExponent - 4 * Math.floor(binaryExponent / 4));
-  const excess = coefficient.toString(16).length - precision;
-  if (excess > 0) {
-    const divisor = 16n ** BigInt(excess);
-    coefficient = (coefficient + divisor / 2n) / divisor;
-    scale += excess;
-  }
-  const rounded = coefficient.toString(16);
-  const point = rounded.length + scale;
-  let fixed: string;
-  if (point <= 0) {
-    fixed = '0.' + '0'.repeat(-point) + rounded;
-  } else if (point >= rounded.length) {
-    fixed = rounded + '0'.repeat(point - rounded.length);
-  } else {
-    fixed = rounded.slice(0, point) + '.' + rounded.slice(point);
-  }
-  if (fixed.includes('.')) fixed = fixed.replace(/\.?0+$/, '');
-  return (negative ? '-0x' : '0x') + fixed;
-}
-
 /** A MathTS decimal with the default string notation used by mathjs. */
 class CompatBigNumber extends NativeBigNumber {
+  static toExpNeg = decimalNotationDefaults.toExpNeg;
+  static toExpPos = decimalNotationDefaults.toExpPos;
+
   declare absoluteValue: NativeBigNumber['abs'];
   declare comparedTo: NativeBigNumber['cmp'];
   declare dp: NativeBigNumber['decimalPlaces'];
@@ -194,6 +174,46 @@ class CompatBigNumber extends NativeBigNumber {
   declare toDP: NativeBigNumber['toDecimalPlaces'];
   declare toSD: NativeBigNumber['toSignificantDigits'];
 
+  /** Add two operands with Decimal's signed-zero convention. */
+  static add(left: DecimalInput, right: DecimalInput): CompatBigNumber {
+    const x = new this(left);
+    const y = new this(right);
+    return new this(x.isZero() && y.isZero() ? x.toNumber() + y.toNumber() : x.add(y));
+  }
+
+  /** Subtract two operands with Decimal's signed-zero convention. */
+  static sub(left: DecimalInput, right: DecimalInput): CompatBigNumber {
+    const x = new this(left);
+    const y = new this(right);
+    return new this(x.isZero() && y.isZero() ? x.toNumber() - y.toNumber() : x.sub(y));
+  }
+
+  /** Multiply two operands and preserve the sign of a zero result. */
+  static mul(left: DecimalInput, right: DecimalInput): CompatBigNumber {
+    return this.signedProduct(left, right, 'mul');
+  }
+
+  /** Divide two operands and preserve the signs of zero and infinity. */
+  static div(left: DecimalInput, right: DecimalInput): CompatBigNumber {
+    return this.signedProduct(left, right, 'div');
+  }
+
+  private static signedProduct(
+    left: DecimalInput,
+    right: DecimalInput,
+    operation: 'mul' | 'div'
+  ): CompatBigNumber {
+    const x = new this(left);
+    const y = new this(right);
+    const result = x[operation](y);
+    const negative = x.isNegative() !== y.isNegative();
+    if (result.isZero()) return new this(negative ? '-0' : '0');
+    if (!result.isFinite() && !result.isNaN()) {
+      return new this(negative ? '-Infinity' : 'Infinity');
+    }
+    return new this(result);
+  }
+
   constructor(value?: ConstructorParameters<typeof NativeBigNumber>[0]) {
     if (
       typeof value !== 'string' &&
@@ -203,14 +223,43 @@ class CompatBigNumber extends NativeBigNumber {
     ) {
       throw invalidDecimalArgument(String(value));
     }
-    super(
+    const parsed =
       typeof value === 'string'
         ? parseDecimalArgument(value, parseConstructorString, new.target)
-        : value
-    );
-    if (hasNegativeZeroInput(value) && NativeBigNumber.prototype.isZero.call(this)) {
+        : NativeBigNumber.from(value);
+    super(parsed.withExponentBounds(new.target.minE, new.target.maxE));
+    if (
+      NativeBigNumber.prototype.isZero.call(this) &&
+      (hasNegativeZeroInput(value) || parsed.isNegative())
+    ) {
       negativeZeros.add(this);
     }
+  }
+
+  static minE = -decimalExponentBound;
+  static maxE = decimalExponentBound;
+
+  static clamp(
+    value: ConstructorParameters<typeof NativeBigNumber>[0],
+    min: ConstructorParameters<typeof NativeBigNumber>[0],
+    max: ConstructorParameters<typeof NativeBigNumber>[0]
+  ): CompatBigNumber {
+    return new this(value).clamp(new this(min), new this(max));
+  }
+
+  static mod(
+    value: ConstructorParameters<typeof NativeBigNumber>[0],
+    divisor: ConstructorParameters<typeof NativeBigNumber>[0]
+  ): CompatBigNumber {
+    return new this(value).modulo(new this(divisor));
+  }
+
+  static hypot(...values: ConstructorParameters<typeof NativeBigNumber>[0][]): CompatBigNumber {
+    const operands = values.map((value) => new this(value));
+    return runWithConfig(
+      { precision: this.precision },
+      () => new this(NativeBigNumber.hypotN(operands))
+    );
   }
 
   declare clampedTo: CompatBigNumber['clamp'];
@@ -228,8 +277,148 @@ class CompatBigNumber extends NativeBigNumber {
     return new Ctor(super.clamp(lower, upper));
   }
 
+  /** Raise a Decimal value to a power using the native real power operation. */
+  static pow(
+    base: ConstructorParameters<typeof NativeBigNumber>[0],
+    exponent: ConstructorParameters<typeof NativeBigNumber>[0]
+  ): CompatBigNumber {
+    const x = new this(base);
+    const y = new this(exponent);
+    if (y.isZero()) return new this(1);
+    if (x.isNaN() || y.isNaN()) return new this(NaN);
+
+    if (!y.isFinite()) {
+      const order = x.abs().compareTo(1);
+      if (order === 0) return new this(NaN);
+      return new this(order > 0 !== y.isNegative() ? Infinity : 0);
+    }
+
+    if (x.isZero() || !x.isFinite()) {
+      const negative = x.isNegative() && y.isInteger() && !y.mod(2).isZero();
+      const magnitude = x.isZero() === y.isNegative() ? 'Infinity' : '0';
+      return new this(negative ? '-' + magnitude : magnitude);
+    }
+
+    return new this(x.pow(y));
+  }
+
   override isNegative(): boolean {
     return negativeZeros.has(this) || super.isNegative();
+  }
+
+  static sqrt(value: DecimalTranscendentalInput): CompatBigNumber {
+    return this.transcendental(value, 'sqrt');
+  }
+
+  static cbrt(value: DecimalTranscendentalInput): CompatBigNumber {
+    return this.transcendental(value, 'cbrt');
+  }
+
+  static exp(value: DecimalTranscendentalInput): CompatBigNumber {
+    return this.transcendental(value, 'exp');
+  }
+
+  static ln(value: DecimalTranscendentalInput): CompatBigNumber {
+    return this.transcendental(value, 'ln');
+  }
+
+  static log10(value: DecimalTranscendentalInput): CompatBigNumber {
+    return this.transcendental(value, 'log10');
+  }
+
+  static log2(value: DecimalTranscendentalInput): CompatBigNumber {
+    return this.transcendental(value, 'log2');
+  }
+
+  static acos(value: DecimalTranscendentalInput): CompatBigNumber {
+    return this.transcendental(value, 'acos');
+  }
+
+  static acosh(value: DecimalTranscendentalInput): CompatBigNumber {
+    return this.transcendental(value, 'acosh');
+  }
+
+  static asin(value: DecimalTranscendentalInput): CompatBigNumber {
+    return this.transcendental(value, 'asin');
+  }
+
+  static asinh(value: DecimalTranscendentalInput): CompatBigNumber {
+    return this.transcendental(value, 'asinh');
+  }
+
+  static atan(value: DecimalTranscendentalInput): CompatBigNumber {
+    return this.transcendental(value, 'atan');
+  }
+
+  static atanh(value: DecimalTranscendentalInput): CompatBigNumber {
+    return this.transcendental(value, 'atanh');
+  }
+
+  static cos(value: DecimalTranscendentalInput): CompatBigNumber {
+    return this.transcendental(value, 'cos');
+  }
+
+  static cosh(value: DecimalTranscendentalInput): CompatBigNumber {
+    return this.transcendental(value, 'cosh');
+  }
+
+  static sin(value: DecimalTranscendentalInput): CompatBigNumber {
+    return this.transcendental(value, 'sin');
+  }
+
+  static sinh(value: DecimalTranscendentalInput): CompatBigNumber {
+    return this.transcendental(value, 'sinh');
+  }
+
+  static tan(value: DecimalTranscendentalInput): CompatBigNumber {
+    return this.transcendental(value, 'tan');
+  }
+
+  static tanh(value: DecimalTranscendentalInput): CompatBigNumber {
+    return this.transcendental(value, 'tanh');
+  }
+
+  static log(
+    value: DecimalTranscendentalInput,
+    base?: DecimalTranscendentalInput | null
+  ): CompatBigNumber {
+    const operand = new this(value);
+    if (base === undefined || base === null) return new this(operand.log10());
+
+    const radix = new this(base);
+    if (!radix.isFinite() || radix.isNegative() || radix.isZero() || radix.equals(1)) {
+      return new this(NaN);
+    }
+    if (operand.isZero()) return new this(-Infinity);
+    if (!operand.isFinite() && !operand.isNegative()) return new this(operand);
+    return new this(operand.log(radix));
+  }
+
+  private static transcendental(
+    value: DecimalTranscendentalInput,
+    method:
+      | 'sqrt'
+      | 'cbrt'
+      | 'exp'
+      | 'ln'
+      | 'log10'
+      | 'log2'
+      | 'acos'
+      | 'acosh'
+      | 'asin'
+      | 'asinh'
+      | 'atan'
+      | 'atanh'
+      | 'cos'
+      | 'cosh'
+      | 'sin'
+      | 'sinh'
+      | 'tan'
+      | 'tanh'
+  ): CompatBigNumber {
+    const operand = new this(value);
+    const result = operand[method]();
+    return new this(operand.isZero() && operand.isNegative() && result.isZero() ? '-0' : result);
   }
 
   /** Return the Euclidean remainder at the compatibility instance's precision. */
@@ -263,15 +452,7 @@ class CompatBigNumber extends NativeBigNumber {
 
   /** Decimal.js reads the coefficient as base-10^7 words aligned to the exponent. */
   get d(): number[] | null {
-    if (!this.isFinite()) return null;
-    const mantissa = super.toExponential().split('e', 1)[0].replace(/[-.]/g, '');
-    const wordSize = 7;
-    const firstWordSize = (((this.e % wordSize) + wordSize) % wordSize) + 1;
-    const words = [Number(mantissa.slice(0, firstWordSize).padEnd(firstWordSize, '0'))];
-    for (let start = firstWordSize; start < mantissa.length; start += wordSize) {
-      words.push(Number(mantissa.slice(start, start + wordSize).padEnd(wordSize, '0')));
-    }
-    return words;
+    return super.coefficientWords(7);
   }
 
   override get e(): number {
@@ -283,7 +464,8 @@ class CompatBigNumber extends NativeBigNumber {
   }
 
   override toString(): string {
-    return this.e <= -7 || this.e >= 21 ? this.toExponential() : this.toFixed();
+    const { toExpNeg, toExpPos } = this.constructor as typeof CompatBigNumber;
+    return super.formatNotation(toExpNeg, toExpPos);
   }
 
   /** Return the largest Decimal value, with positive zero above negative zero. */
@@ -370,19 +552,17 @@ class CompatBigNumber extends NativeBigNumber {
       return negativeZeros.has(this) ? '-' + text : text;
     }
 
-    const previous = NativeBigNumber.config();
-    try {
-      if (significantDigits !== undefined) {
-        NativeBigNumber.config({ rounding: modes[roundingMode ?? 4] });
-        return super.toHexadecimal(significantDigits);
-      }
-      const precision = (this.constructor as typeof CompatBigNumber).precision;
-      NativeBigNumber.config({ rounding: 'down' });
-      const scientific = super.toHexadecimal(Math.min(precision + 1, 1e9));
-      return fixedHexFromScientific(scientific, precision);
-    } finally {
-      NativeBigNumber.config(previous);
+    if (significantDigits !== undefined) {
+      return super.formatHexadecimal(significantDigits, modes[roundingMode ?? 4]);
     }
+    return super.toFixedHexadecimal((this.constructor as typeof CompatBigNumber).precision);
+  }
+
+  static random(places = this.precision): CompatBigNumber {
+    if (!Number.isInteger(places) || places < 1 || places > 1e9) {
+      throw new Error(`[DecimalError] Invalid argument: ${String(places)}`);
+    }
+    return new this(NativeBigNumber.randomDecimal(places));
   }
 
   /** Identify a compatibility Decimal or a value carrying the Decimal.js brand. */
@@ -637,7 +817,7 @@ for (const name of Object.getOwnPropertyNames(NativeBigNumber.prototype)) {
 // mathjs 15.3.0 (decimal.js): `valueOf` is the decimal string, not a JS number.
 Object.defineProperty(CompatBigNumber.prototype, 'valueOf', {
   value(this: CompatBigNumber): string {
-    return compatDecimalText(this);
+    return negativeZeros.has(this) ? `-${this.toString()}` : this.toString();
   },
   writable: true,
   configurable: true,

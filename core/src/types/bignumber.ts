@@ -25,6 +25,35 @@ export function isBigNumber(value: unknown): value is BigNumber {
   );
 }
 
+/** Convert the native binary-exponent hex text to rounded fixed-point hex. */
+function fixedHexFromScientific(text: string, precision: number): string {
+  const [mantissa, exponent] = text.split('p');
+  const negative = mantissa.startsWith('-');
+  const digits = mantissa.slice(negative ? 3 : 2).replace('.', '');
+  const binaryExponent = Number(exponent);
+  let scale = Math.floor(binaryExponent / 4) - (digits.length - 1);
+  let coefficient =
+    BigInt('0x' + digits) << BigInt(binaryExponent - 4 * Math.floor(binaryExponent / 4));
+  const excess = coefficient.toString(16).length - precision;
+  if (excess > 0) {
+    const divisor = 16n ** BigInt(excess);
+    coefficient = (coefficient + divisor / 2n) / divisor;
+    scale += excess;
+  }
+  const rounded = coefficient.toString(16);
+  const point = rounded.length + scale;
+  let fixed: string;
+  if (point <= 0) {
+    fixed = '0.' + '0'.repeat(-point) + rounded;
+  } else if (point >= rounded.length) {
+    fixed = rounded + '0'.repeat(point - rounded.length);
+  } else {
+    fixed = rounded.slice(0, point) + '.' + rounded.slice(point);
+  }
+  if (fixed.includes('.')) fixed = fixed.replace(/\.?0+$/, '');
+  return (negative ? '-0x' : '0x') + fixed;
+}
+
 /**
  * Configuration for BigNumber operations
  */
@@ -632,6 +661,17 @@ export class BigNumber implements MathTSValue {
     return BigNumber.#allocate(sign, BigInt(coefficient), finalExponent);
   }
 
+  /** Create the exact decimal for a binary fraction, mantissa × 2^(-scale). */
+  static fromBinaryFraction(mantissa: bigint, scale: number): BigNumber {
+    if (!Number.isSafeInteger(scale)) throw new RangeError('Binary scale must be a safe integer');
+    if (mantissa === 0n || scale <= 0)
+      return BigNumber.fromBigInt(mantissa << BigInt(Math.max(0, -scale)));
+    const sign = mantissa < 0n ? -1 : 1;
+    const magnitude = sign < 0 ? -mantissa : mantissa;
+    const [coefficient, zeros] = stripTrailingZeros(magnitude * 5n ** BigInt(scale));
+    return BigNumber.#allocate(sign, coefficient, zeros - scale);
+  }
+
   /**
    * Create from a fraction as numerator / denominator, rounded to the configured precision
    * (#1117). The numerator carries the sign; the denominator is positive.
@@ -652,6 +692,26 @@ export class BigNumber implements MathTSValue {
     if (!endsInZero(coef)) return BigNumber.#allocate(sign, coef, 0);
     const [stripped, zeros] = stripTrailingZeros(coef);
     return BigNumber.#allocate(sign, stripped, zeros);
+  }
+
+  /**
+   * Sample from [0, 1) on the decimal grid with the given number of places.
+   * The optional source must supply uniform numbers in [0, 1).
+   */
+  static randomDecimal(
+    places = globalConfig.precision,
+    random: () => number = Math.random
+  ): BigNumber {
+    if (!Number.isInteger(places) || places < 1 || places > 1e9) {
+      throw new RangeError('Decimal places must be an integer from 1 to 1000000000');
+    }
+    // Sample bounded chunks to keep each draw well within Number's integer precision.
+    let digits = '';
+    for (let remaining = places; remaining > 0; remaining -= 7) {
+      const width = Math.min(remaining, 7);
+      digits += String(Math.floor(random() * 10 ** width)).padStart(width, '0');
+    }
+    return BigNumber.parse('0.' + digits);
   }
 
   /**
@@ -684,6 +744,16 @@ export class BigNumber implements MathTSValue {
    */
   static resetConfig(): void {
     setGlobalConfig({ ...defaultConfig });
+  }
+
+  /** Apply inclusive decimal exponent bounds to an existing value. */
+  withExponentBounds(min: number, max: number): BigNumber {
+    if (!this.isFinite() || this.isZero()) return this;
+    if (this._exponent >= min && this._exponent <= max - MAX_COEFFICIENT_DIGITS) return this;
+    const order = this.e;
+    if (order > max) return BigNumber.fromNumber(this._sign * Infinity);
+    if (order < min) return BigNumber.fromNumber(0);
+    return this;
   }
 
   /**
@@ -755,15 +825,20 @@ export class BigNumber implements MathTSValue {
   }
 
   toString(): string {
+    if (this._sign === 0 && !this._isNaN) return '0';
+    return this.formatNotation(globalConfig.toExpNeg, globalConfig.toExpPos);
+  }
+
+  protected formatNotation(toExpNeg: number, toExpPos: number): string {
     if (this._isNaN) return 'NaN';
     if (this._isInfinite) return this._sign === 1 ? 'Infinity' : '-Infinity';
-    if (this._sign === 0) return '0';
+    if (this._sign === 0) return toExpNeg >= 0 || toExpPos <= 0 ? '0e+0' : '0';
 
     const sign = this._sign === -1 ? '-' : '';
     const digits = this._coefficient.toString();
 
     const order = digits.length - 1 + this._exponent;
-    if (order >= globalConfig.toExpPos || order <= globalConfig.toExpNeg) {
+    if (order >= toExpPos || order <= toExpNeg) {
       return this.toExponential();
     }
 
@@ -947,7 +1022,25 @@ export class BigNumber implements MathTSValue {
    * Mirrors Decimal.js `toHexadecimal()`.
    */
   toHexadecimal(significantDigits?: number): string {
-    return this.toRadixString(16, '0x', significantDigits);
+    return this.formatHexadecimal(significantDigits, globalConfig.rounding);
+  }
+
+  /** Format fixed-point hexadecimal, rounding half up to the requested number of hex digits. */
+  toFixedHexadecimal(precision: number): string {
+    if (!Number.isInteger(precision) || precision < 1 || precision > 1e9) {
+      throw new RangeError('Invalid radix precision');
+    }
+    if (this._sign === 0 || !this.isFinite()) return this.formatHexadecimal(undefined);
+    // One extra radix digit preserves the half-up boundary after alignment to the radix point.
+    const scientific = this.formatHexadecimal(Math.min(precision + 1, 1e9), 'down');
+    return fixedHexFromScientific(scientific, precision);
+  }
+
+  protected formatHexadecimal(
+    significantDigits: number | undefined,
+    rounding = globalConfig.rounding
+  ): string {
+    return this.toRadixString(16, '0x', significantDigits, rounding);
   }
 
   /** Magnitude of this finite decimal as a reduced ratio. */
@@ -1013,7 +1106,12 @@ export class BigNumber implements MathTSValue {
    * radix digits from the first nonzero digit. The rounding is one exact bigint step, so a
    * carry crosses the point (0.999... -> 1).
    */
-  private toRadixString(radix: number, prefix: string, significantDigits?: number): string {
+  private toRadixString(
+    radix: number,
+    prefix: string,
+    significantDigits?: number,
+    rounding = globalConfig.rounding
+  ): string {
     if (
       significantDigits !== undefined &&
       (!Number.isInteger(significantDigits) || significantDigits < 1 || significantDigits > 1e9)
@@ -1043,13 +1141,7 @@ export class BigNumber implements MathTSValue {
       const denominator = shift >= 0 ? den : den << BigInt(-shift);
       let scaled = numerator / denominator;
       if (
-        this.shouldRound(
-          numerator % denominator,
-          denominator / 2n,
-          denominator,
-          scaled,
-          globalConfig.rounding
-        )
+        this.shouldRound(numerator % denominator, denominator / 2n, denominator, scaled, rounding)
       )
         scaled++;
       if (scaled === 2n << BigInt(bits)) {
@@ -1370,6 +1462,17 @@ export class BigNumber implements MathTSValue {
     }
     if (this._sign === 0) {
       return y._sign === -1 ? BigNumber.#allocate(1, 0n, 0, false, true) : this;
+    }
+    // An exact square root lets a half-integer power round without a logarithm approximation.
+    if (!this._isInfinite && y._exponent === -1 && y._coefficient % 5n === 0n) {
+      const twice = Number(y._coefficient / 5n) * y._sign;
+      if (Number.isSafeInteger(twice)) {
+        const exponent = Math.floor(this._exponent / 2);
+        const squared =
+          this._exponent === 2 * exponent ? this._coefficient : this._coefficient * 10n;
+        const root = integerRoot(squared, 2);
+        if (root * root === squared) return BigNumber.#allocate(1, root, exponent).pow(twice);
+      }
     }
     return this.#guarded(() => {
       // exp turns the absolute error of its argument into the relative error of its result. The
@@ -1908,6 +2011,27 @@ export class BigNumber implements MathTSValue {
     return d - 1 + this._exponent;
   }
 
+  /**
+   * Return unsigned base-10^wordSize coefficient words, most significant first.
+   * Word boundaries are aligned with the decimal point. Zero returns [0];
+   * non-finite values have no coefficient and return null.
+   */
+  coefficientWords(wordSize: number): number[] | null {
+    if (!Number.isInteger(wordSize) || wordSize < 1 || wordSize > 15) {
+      throw new RangeError('wordSize must be an integer from 1 to 15');
+    }
+    if (this._isNaN || this._isInfinite) return null;
+    if (this._sign === 0) return [0];
+    const digits = this._coefficient.toString();
+    const exponent = digits.length - 1 + this._exponent;
+    const firstWidth = (((exponent % wordSize) + wordSize) % wordSize) + 1;
+    const words = [Number(digits.slice(0, firstWidth).padEnd(firstWidth, '0'))];
+    for (let start = firstWidth; start < digits.length; start += wordSize) {
+      words.push(Number(digits.slice(start, start + wordSize).padEnd(wordSize, '0')));
+    }
+    return words;
+  }
+
   // ============================================================
   // Modular Arithmetic
   // ============================================================
@@ -2118,6 +2242,18 @@ export class BigNumber implements MathTSValue {
 
   #atan2Impl(x: BigNumber): BigNumber {
     if (this._isNaN || x._isNaN) return BigNumber.#allocate(0, 0n, 0, true);
+
+    if (this._isInfinite) {
+      const pi = BigNumber.piAt();
+      if (!x._isInfinite) return pi.divide(this._sign * 2);
+      const quarterTurn = pi.divide(this._sign * 4);
+      return x._sign < 0 ? quarterTurn.multiply(3) : quarterTurn;
+    }
+    if (x._isInfinite) {
+      if (x._sign > 0) return BigNumber.fromNumber(0);
+      const pi = BigNumber.piAt();
+      return this._sign < 0 ? pi.negate() : pi;
+    }
 
     // atan2(0, 0) = 0
     if (this._sign === 0 && x._sign === 0) return BigNumber.fromNumber(0);
