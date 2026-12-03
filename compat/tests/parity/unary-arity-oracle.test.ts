@@ -56,3 +56,29 @@ it.each(['isBounded', 'isInteger', 'isNaN', 'isNumeric', 'isPrime', 'isZero'] as
     compareArity(compat.create(compat.all)[name] as Predicate, expected);
   }
 );
+
+it.each(['acosh', 'asinh', 'atanh', 'acoth', 'acsc', 'acsch', 'asec', 'asech'] as const)(
+  'checks %s arity before selecting a complex or real branch',
+  (name) => {
+    type Unary = (...args: unknown[]) => unknown;
+    const oracle = mathjs[name] as Unary;
+    const named = compat[name] as Unary;
+    const instance = compat.create(compat.all)[name] as Unary;
+    for (const [reference, local] of [
+      [NaN, NaN],
+      [false, false],
+      [mathjs.complex(1, 2), compat.complex(1, 2)],
+    ]) {
+      let expected: string;
+      try {
+        oracle(reference, 0);
+        throw new Error('Expected MathJS to reject the extra argument');
+      } catch (error) {
+        if (!(error instanceof TypeError)) throw error;
+        expected = error.message;
+      }
+      expect(() => named(local, 0)).toThrow(expected);
+      expect(() => instance(local, 0)).toThrow(expected);
+    }
+  }
+);
