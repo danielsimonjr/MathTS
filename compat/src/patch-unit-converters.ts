@@ -5,6 +5,7 @@
  * unit magnitude is already a fraction.js instance. Patch only the compat
  * instance Unit class — never `instanceSymbols.Unit` or core.
  */
+import { isBigNumber } from '@danielsimonjr/mathts-core';
 import { BigNumber as CompatBigNumber } from './bignumber.js';
 import { isMathjsFraction, mathjsFractionClass } from './mathjs-fraction-class.js';
 
@@ -54,7 +55,7 @@ export function patchCompatUnitTypeConverters(Unit: UnitConvertersHost): void {
     if (tagged?.isFraction) {
       return fractionMagnitudeToBigNumber(tagged);
     }
-    return nativeBigNumber(x);
+    return nativeBigNumber(isBigNumber(x) ? String(x) : x);
   };
 
   // A complex magnitude meets the unit scale, which can be an exact fraction: reduce it to a number.

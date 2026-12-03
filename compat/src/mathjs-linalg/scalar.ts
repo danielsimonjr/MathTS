@@ -10,6 +10,7 @@
  * so the scope carries the complex.js formulas (`complexJs*`), and the mathjs 15.3.0
  * factories that call them.
  */
+import { isBigNumber, isUnit, type UnitInstance } from '@danielsimonjr/mathts-core';
 import { deepMap } from '@danielsimonjr/mathts-core/internal';
 import type { runWithConfig } from '@danielsimonjr/mathts-functions';
 import * as allFactories from '../all-factories.js';
@@ -21,6 +22,7 @@ import {
   complexJsMultiply,
   complexJsSubtract,
 } from '../mathjs-complex.js';
+import { copyTrigFunctionSurface } from '../compat-trig-complex.js';
 import { factory, type Fn, type LinalgFactory, type Typed } from './types.js';
 
 interface ComplexValue {
@@ -449,7 +451,18 @@ function createCompatTrig(name: 'cos' | 'sin'): LinalgFactory {
         () => deps.config,
         () => CompatBigNumber
       );
-      return wrap(native(deps) as Fn, COMPAT_BIGNUMBER_TRIG[name]);
+      const trig = wrap(native(deps) as Fn, COMPAT_BIGNUMBER_TRIG[name]);
+      const wrapped = (...args: unknown[]) => {
+        // Unit values are stored in radians. Route exact angles through the same scalar
+        // compatibility kernel as a directly supplied BigNumber angle.
+        const angle = isUnit(args[0]) ? (args[0] as UnitInstance) : undefined;
+        if (args.length === 1 && angle?.hasBase('ANGLE') && isBigNumber(angle.value)) {
+          return trig(angle.value);
+        }
+        return trig(...args);
+      };
+      copyTrigFunctionSurface(trig, wrapped);
+      return wrapped;
     }
   );
 }

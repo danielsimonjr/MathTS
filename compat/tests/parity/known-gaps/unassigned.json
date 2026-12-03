@@ -17,7 +17,5 @@
   "mapSlices: mathjs rejects 2 argument(s) on the pool",
   "re: mathjs rejects 2 argument(s) on the pool",
   "unit: mathjs rejects 2 argument(s) on the pool",
-  "zeta: mathjs rejects 2 argument(s) on the pool",
-  "{\"number\":\"BigNumber\"} rotate([1, 0, 0], unit(\"90deg\"), [0, 0, 1])",
-  "{\"number\":\"BigNumber\"} rotate(matrix([1, 0, 0]), unit(\"90deg\"), matrix([0, 0, 1]))"
+  "zeta: mathjs rejects 2 argument(s) on the pool"
 ]
