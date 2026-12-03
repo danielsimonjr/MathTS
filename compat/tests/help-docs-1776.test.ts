@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { create, all } from '../src/index.js';
+import { create, all, docs } from '../src/index.js';
 import { embeddedDocs } from '@danielsimonjr/mathts-expression';
 
 describe('#1776 help() embedded documentation', () => {
@@ -8,6 +8,18 @@ describe('#1776 help() embedded documentation', () => {
   it('resolves documentation from a constant value (math.pi)', () => {
     const help = math.help(math.pi) as { doc: { name: string } };
     expect(help.doc.name).toBe('pi');
+  });
+
+  it('shares help entries between uppercase and lowercase constant names', () => {
+    for (const [name, alias] of [
+      ['e', 'E'],
+      ['pi', 'PI'],
+    ] as const) {
+      expect(docs[alias]).toBe(docs[name]);
+      expect(math.help(alias).toString()).toBe(math.help(name).toString());
+      const keys = Object.keys(docs);
+      expect(keys[keys.indexOf(name) + 1]).toBe(alias);
+    }
   });
 
   it('rejects unsafe embedded-doc property names', () => {

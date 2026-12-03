@@ -15,7 +15,7 @@ import { createCompatRandomSources } from './compat-random-sources.js';
  */
 import type { mathTyped } from '@danielsimonjr/mathts-core';
 import * as mathFunctions from '@danielsimonjr/mathts-functions';
-import mathjsDocs1530 from './mathjs-docs-15.3.0.generated.json' with { type: 'json' };
+import mathjsDocs1530 from './compat-embedded-docs.js';
 import {
   parser as functionsParser,
   type PhysicsEvaluateOptions,
