@@ -21,7 +21,7 @@ import {
   type PhysicsEvaluateOptions,
 } from '@danielsimonjr/mathts-functions';
 import { createChain } from './chain-create.js';
-import { createCompatInstance, all } from './instance-core.js';
+import { createCompatInstance, all, type MathInstance } from './instance-core.js';
 import type { BoundInstanceConfig } from './compat-types.js';
 export { moduleDefaults } from './named-compat-defaults.js';
 import { moduleDefaults } from './named-compat-defaults.js';
@@ -58,7 +58,7 @@ export function defaultInstanceMember(name: string): unknown {
   return Reflect.get(getDefaultInstance(), name);
 }
 
-function forwardExpression(name: 'evaluate' | 'compile' | 'parser') {
+function forwardExpression(name: 'evaluate' | 'compile' | 'compileExpr' | 'parser') {
   return {
     [name](_input: unknown, _options: unknown) {
       return (getDefaultInstance()[name] as (...args: unknown[]) => unknown)(...arguments);
@@ -70,7 +70,12 @@ function forwardExpression(name: 'evaluate' | 'compile' | 'parser') {
 const evaluate = /* #__PURE__ */ forwardExpression('evaluate') as typeof mathFunctions.evaluate;
 
 /** Compile an expression or a collection in the default compatibility instance. */
-const compile = /* #__PURE__ */ forwardExpression('compile') as typeof mathFunctions.compile;
+const compile = /* #__PURE__ */ forwardExpression('compile') as MathInstance['compile'];
+
+/** Compile with explicit policy options on the default compatibility instance. */
+export const namedCompileExpr = /* #__PURE__ */ forwardExpression(
+  'compileExpr'
+) as MathInstance['compileExpr'];
 
 /** Parse an expression into a mathjs-compatible syntax tree. */
 const defaultParse = /* #__PURE__ */ new Proxy(mathFunctions.parse, {
