@@ -1033,6 +1033,20 @@ export class BigNumber implements MathTSValue {
     return this.toFixedRadix(16, '0x', precision);
   }
 
+  /** Format a radix with a decimal rounding code. */
+  protected toRadixWithRounding(
+    radix: 2 | 8 | 16,
+    prefix: string,
+    precision: number,
+    code = 4
+  ): string {
+    const rounding = DECIMAL_JS_ROUNDING[code];
+    if (!Number.isInteger(code) || !rounding) {
+      throw new Error(`[DecimalError] Invalid argument: ${String(code)}`);
+    }
+    return this.toRadixString(radix, prefix, precision, rounding);
+  }
+
   protected toFixedRadix(radix: 2 | 8 | 16, prefix: string, precision: number): string {
     if (!Number.isInteger(precision) || precision < 1 || precision > 1e9) {
       throw new RangeError('Invalid radix precision');
