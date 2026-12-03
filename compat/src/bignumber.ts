@@ -198,6 +198,31 @@ class CompatBigNumber extends NativeBigNumber {
     return new Ctor(super.clamp(lower, upper));
   }
 
+  /** Raise a Decimal value to a power using the native real power operation. */
+  static pow(
+    base: ConstructorParameters<typeof NativeBigNumber>[0],
+    exponent: ConstructorParameters<typeof NativeBigNumber>[0]
+  ): CompatBigNumber {
+    const x = new this(base);
+    const y = new this(exponent);
+    if (y.isZero()) return new this(1);
+    if (x.isNaN() || y.isNaN()) return new this(NaN);
+
+    if (!y.isFinite()) {
+      const order = x.abs().compareTo(1);
+      if (order === 0) return new this(NaN);
+      return new this((order > 0) !== y.isNegative() ? Infinity : 0);
+    }
+
+    if (x.isZero() || !x.isFinite()) {
+      const negative = x.isNegative() && y.isInteger() && !y.mod(2).isZero();
+      const magnitude = x.isZero() === y.isNegative() ? 'Infinity' : '0';
+      return new this(negative ? '-' + magnitude : magnitude);
+    }
+
+    return new this(x.pow(y));
+  }
+
   override isNegative(): boolean {
     return negativeZeros.has(this) || super.isNegative();
   }
