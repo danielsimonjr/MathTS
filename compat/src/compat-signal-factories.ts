@@ -6,6 +6,7 @@ import { Complex, isBigNumber, mathTyped, type BigNumber } from '@danielsimonjr/
 import { createFreqz, createZpk2tf } from './all-factories.js';
 import { withMathjsComplexBinary, wrapZpk2tfGainTypes } from './mathjs-complex.js';
 import { withCompatComplexResults } from './complex-results.js';
+import { setFunctionMetadata } from './function-metadata.js';
 import { keepSurface } from './mathjs-parity-g02.js';
 
 const compatAdd = withMathjsComplexBinary(
@@ -63,14 +64,18 @@ type CompatZpk2tf = ((
   typeof mathFunctions.zpk2tf;
 
 /** `zpk2tf` delegates the polynomial expansion to MathTS with MathJS gain and root handling. */
-export const compatZpk2tf: CompatZpk2tf = withCompatComplexResults(
-  wrapZpk2tfGainTypes(
-    wrapZpk2tfBigNumberRoots(
-      createZpk2tf(
-        signalScope as Parameters<typeof createZpk2tf>[0]
-      ) as unknown as typeof mathFunctions.zpk2tf
+export const compatZpk2tf: CompatZpk2tf = setFunctionMetadata(
+  withCompatComplexResults(
+    wrapZpk2tfGainTypes(
+      wrapZpk2tfBigNumberRoots(
+        createZpk2tf(
+          signalScope as Parameters<typeof createZpk2tf>[0]
+        ) as unknown as typeof mathFunctions.zpk2tf
+      )
     )
-  )
+  ),
+  'length',
+  2
 ) as unknown as CompatZpk2tf;
 
 /**
