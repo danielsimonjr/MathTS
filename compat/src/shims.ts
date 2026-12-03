@@ -1,3 +1,4 @@
+import { withNamedTypedErrors } from './error-mapping.js';
 import { withMathjsArity } from './constructors-without-new.js';
 import { setFunctionMetadata, setFunctionShape, withTypedSurface } from './function-metadata.js';
 import { namedCompatSin as _sin, namedCompatCos as _cos } from './named-complex-trig.js';
@@ -316,9 +317,11 @@ export const isInteger = wrapUnaryForMathjsFraction(
   _isInteger as unknown as TypedFunction,
   compatFractionIsInteger
 );
-export const isPrime = wrapUnaryForMathjsFraction(
-  _isPrime as unknown as TypedFunction,
-  compatFractionIsPrime
+export const isPrime = /* #__PURE__ */ withNamedTypedErrors(
+  /* #__PURE__ */ wrapUnaryForMathjsFraction(
+    _isPrime as unknown as TypedFunction,
+    compatFractionIsPrime
+  )
 );
 export const isZero = wrapUnaryForMathjsFraction(
   _isZero as unknown as TypedFunction,
@@ -402,7 +405,9 @@ type ComplexProjection = {
 };
 
 /** Complex conjugate applied elementwise to collections. */
-export const conj = /* #__PURE__ */ withMathjsArity(factory_compatBridge.conj) as {
+export const conj = /* #__PURE__ */ withMathjsArity(
+  /* #__PURE__ */ withNamedTypedErrors(factory_compatBridge.conj)
+) as {
   (value: Complex): Complex;
   (value: number): number;
   (value: readonly unknown[]): unknown[];

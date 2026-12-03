@@ -13,19 +13,7 @@
  */
 import * as native from '@danielsimonjr/mathts-functions';
 import { withMathjsArity } from './constructors-without-new.js';
-import { toMathjsTypedError } from './mathjs-typed-errors.js';
-
-function withNamedTypedErrors<T extends (...args: never[]) => unknown>(fn: T): T {
-  return new Proxy(fn, {
-    apply(target, receiver, args) {
-      try {
-        return Reflect.apply(target, receiver, args);
-      } catch (error) {
-        throw toMathjsTypedError(error, target, args, () => undefined);
-      }
-    },
-  });
-}
+import { withNamedTypedErrors } from './error-mapping.js';
 
 export {
   factory_acot as acot,
@@ -143,7 +131,9 @@ const namedComposition: typeof native.composition = /* #__PURE__ */ withMathjsAr
 );
 
 /** MathJS arity over the native `freqz` function. */
-const namedFreqz: typeof native.freqz = /* #__PURE__ */ withMathjsArity(native.freqz);
+const namedFreqz: typeof native.freqz = /* #__PURE__ */ withMathjsArity(
+  /* #__PURE__ */ withNamedTypedErrors(native.freqz)
+);
 
 /** MathJS arity over the native `getMatrixDataType` function. */
 const namedGetMatrixDataType: typeof native.getMatrixDataType = /* #__PURE__ */ withMathjsArity(

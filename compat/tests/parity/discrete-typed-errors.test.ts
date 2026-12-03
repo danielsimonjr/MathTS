@@ -31,3 +31,12 @@ it.each(['bernoulli', 'composition'] as const)('matches %s typed errors', (name)
     expect(errorShape(compat.default[name], args)).toEqual(expected);
   }
 });
+
+it.each(['arg', 'conj', 'freqz', 'isPrime'] as const)('matches %s public diagnostics', (name) => {
+  const cases = [[], [undefined], [null], [{}], [Symbol('invalid')], ['bad'], [null, null]];
+  for (const args of cases) {
+    const expected = errorShape(mathjs[name], args);
+    expect(errorShape(compat[name], args)).toEqual(expected);
+    expect(errorShape(compat.default[name], args)).toEqual(expected);
+  }
+});

@@ -491,18 +491,31 @@ function mathjsExpected(
   return mergeExpected(matching, index);
 }
 
-// The compat factorial delegates to a native dispatcher with a dedicated bigint
-// signature. MathJS reaches bigint through conversion after its collection signatures.
-const FACTORIAL_INPUT_TYPES = [
-  'number',
-  'BigNumber',
-  'Array',
-  'Matrix',
-  'bigint',
-  'Fraction',
-  'string',
-  'boolean',
-];
+// Native scalar signatures can register conversions ahead of collection signatures.
+const FIRST_PARAMETER_ORDERS: ReadonlyMap<string, string[]> = new Map([
+  [
+    'arg',
+    [
+      'number',
+      'Complex',
+      'BigNumber',
+      'Array',
+      'Matrix',
+      'bigint',
+      'Fraction',
+      'string',
+      'boolean',
+    ],
+  ],
+  [
+    'factorial',
+    ['number', 'BigNumber', 'Array', 'Matrix', 'bigint', 'Fraction', 'string', 'boolean'],
+  ],
+  [
+    'isPrime',
+    ['number', 'BigNumber', 'bigint', 'Array', 'Matrix', 'Fraction', 'string', 'boolean'],
+  ],
+]);
 
 function sameMembers(a: readonly string[], b: readonly string[]): boolean {
   if (a.length !== b.length) return false;
@@ -647,8 +660,9 @@ export function toMathjsTypedError(
     if (sameMembers(rebuilt, expected)) expected = rebuilt;
   }
 
-  if (name === 'factorial' && index === 0 && sameMembers(expected, FACTORIAL_INPUT_TYPES)) {
-    expected = FACTORIAL_INPUT_TYPES.slice();
+  const firstParameterOrder = index === 0 ? FIRST_PARAMETER_ORDERS.get(name) : undefined;
+  if (firstParameterOrder && sameMembers(expected, firstParameterOrder)) {
+    expected = firstParameterOrder.slice();
   }
 
   let message: string;
