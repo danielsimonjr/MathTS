@@ -32,7 +32,7 @@ import {
   mathjsFractionClass,
   type MathjsFraction,
 } from './mathjs-fraction-class.js';
-import { withMathjsErrors } from './error-mapping.js';
+import { withMathjsErrors, withNamedTypedErrors } from './error-mapping.js';
 import * as mathFunctions from '@danielsimonjr/mathts-functions';
 import { compatMathjsSolveODE } from './mathjs-parity-g05.js';
 import {
@@ -173,7 +173,11 @@ export {
 } from './named-dispatch-exports.js';
 
 export { compatReplacer as replacer } from './serialization.js';
-const namedSolveODE = /* #__PURE__ */ setFunctionMetadata(compatMathjsSolveODE, 'length', 2);
+const namedSolveODE = /* #__PURE__ */ setFunctionMetadata(
+  /* #__PURE__ */ withNamedTypedErrors(compatMathjsSolveODE),
+  'length',
+  2
+);
 export { namedSolveODE as solveODE };
 
 // #1791 / #1843: the mathjs 15.3.0 linear algebra (see mathjs-linalg/scope.ts). The explicit

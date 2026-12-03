@@ -77,15 +77,19 @@ const namedPermutations = /* #__PURE__ */ withMathjsArity(
 );
 const namedLgamma = /* #__PURE__ */ withMathjsArity(
   /* #__PURE__ */ withMathjsErrors(
-    mathFunctions.factory_compatBridge.lgamma as (
-      ...args: unknown[]
-    ) => ReturnType<typeof mathFunctions.lgamma>
+    /* #__PURE__ */ withNamedTypedErrors(
+      mathFunctions.factory_compatBridge.lgamma as (
+        ...args: unknown[]
+      ) => ReturnType<typeof mathFunctions.lgamma>
+    )
   )
 );
 const namedToBest = /* #__PURE__ */ withMathjsArity(
-  mathFunctions.factory_compatBridge.toBest as (
-    ...args: unknown[]
-  ) => ReturnType<typeof mathFunctions.toBest>
+  /* #__PURE__ */ withNamedTypedErrors(
+    mathFunctions.factory_compatBridge.toBest as (
+      ...args: unknown[]
+    ) => ReturnType<typeof mathFunctions.toBest>
+  )
 );
 
 const g18Typed = mathFunctions.factory_compatBridge.createCompatTyped();
@@ -136,7 +140,9 @@ export function g18InstanceOverrides(config: () => G18ParityConfig): {
   };
 }
 
-const namedZeta = createMathjsZeta(mathjsZetaDeps(() => mathFunctions.config() as G18ParityConfig));
+const namedZeta: ReturnType<typeof createMathjsZeta> = withNamedTypedErrors(
+  createMathjsZeta(mathjsZetaDeps(() => mathFunctions.config() as G18ParityConfig))
+);
 
 export {
   namedBin as bin,
