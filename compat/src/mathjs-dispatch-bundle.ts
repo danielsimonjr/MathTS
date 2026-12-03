@@ -176,14 +176,8 @@ export interface InstanceAdoption {
  * result ownership. Every other function converts such an operand to a
  * BigNumber of the instance first.
  */
-const DECIMAL_JS_OPERAND_NAMES: ReadonlySet<string> = new Set([
-  'add',
-  'subtract',
-  'addScalar',
-  'subtractScalar',
-  'multiplyScalar',
-  'divideScalar',
-]);
+const DECIMAL_JS_OPERAND_NAMES =
+  /^(?:(?:add|subtract)(?:Scalar)?|(?:multiply|divide)Scalar|dot(?:Multiply|Divide))$/;
 
 /** The own properties of a typed function that a caller can read before the first call. */
 const LAZY_SURFACE_KEYS: readonly string[] = ['signatures', '_typedFunctionData'];
@@ -217,7 +211,7 @@ export function createMathjsDispatchFunction(
   const unary: UnaryNumberFastPath | undefined = Object.hasOwn(UNARY_NUMBER_FAST_PATH, name)
     ? UNARY_NUMBER_FAST_PATH[name as keyof typeof UNARY_NUMBER_FAST_PATH]
     : undefined;
-  const adoptDecimals = !DECIMAL_JS_OPERAND_NAMES.has(name);
+  const adoptDecimals = !DECIMAL_JS_OPERAND_NAMES.test(name);
   if (!adoptDecimals) scope = undefined;
   let typed: AnyFunction | undefined;
   const { front, add } = {
