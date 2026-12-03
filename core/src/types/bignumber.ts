@@ -113,6 +113,14 @@ const DECIMAL_JS_ROUNDING: readonly RoundingMode[] = [
   'halfFloor',
 ];
 
+function decimalRoundingFromCode(code: number): RoundingMode {
+  const rounding = DECIMAL_JS_ROUNDING[code];
+  if (!Number.isInteger(code) || !rounding) {
+    throw new Error(`[DecimalError] Invalid argument: ${String(code)}`);
+  }
+  return rounding;
+}
+
 /**
  * Largest bigint bit length that V8 builds (`1n << (2n ** 30n - 1n)` works, one bit more throws).
  * `toBigInt` throws at once only when the result certainly has more bits than this.
@@ -891,10 +899,7 @@ export class BigNumber implements MathTSValue {
       throw new Error(`[DecimalError] Invalid argument: ${String(decimalPlaces)}`);
     }
     const mode =
-      roundingMode === undefined ? globalConfig.rounding : DECIMAL_JS_ROUNDING[roundingMode];
-    if (!mode || (roundingMode !== undefined && !Number.isInteger(roundingMode))) {
-      throw new Error(`[DecimalError] Invalid argument: ${String(roundingMode)}`);
-    }
+      roundingMode === undefined ? globalConfig.rounding : decimalRoundingFromCode(roundingMode);
     const rounded = this.round(decimalPlaces, mode);
     const fixed = rounded.toFixedInternal(decimalPlaces);
     return rounded._sign === 0 && this._sign < 0 ? '-' + fixed : fixed;
@@ -1045,11 +1050,7 @@ export class BigNumber implements MathTSValue {
     precision: number,
     code = 4
   ): string {
-    const rounding = DECIMAL_JS_ROUNDING[code];
-    if (!Number.isInteger(code) || !rounding) {
-      throw new Error(`[DecimalError] Invalid argument: ${String(code)}`);
-    }
-    return this.toRadixString(radix, prefix, precision, rounding);
+    return this.toRadixString(radix, prefix, precision, decimalRoundingFromCode(code));
   }
 
   protected toFixedRadix(radix: 2 | 8 | 16, prefix: string, precision: number): string {
@@ -2002,9 +2003,27 @@ export class BigNumber implements MathTSValue {
    * Named `toSignificantDigits` for Decimal.js / mathjs formatter compatibility.
    * When `n` is undefined the value is returned unchanged (no rounding).
    */
-  toSignificantDigits(n?: number, roundingMode?: RoundingMode): BigNumber {
+  toSignificantDigits(n?: number, roundingMode?: number | RoundingMode): BigNumber {
+    return this.roundSignificant(n, roundingMode);
+  }
+
+  protected roundSignificant(
+    n: number | undefined,
+    roundingMode?: number | RoundingMode,
+    maxDigits?: number
+  ): BigNumber {
     if (n === undefined) return this.clone();
-    return this.roundToPrecision(n, roundingMode ?? globalConfig.rounding);
+    if (maxDigits !== undefined && (!Number.isInteger(n) || n < 1 || n > maxDigits)) {
+      throw new Error(`[DecimalError] Invalid argument: ${String(n)}`);
+    }
+    let rounding = globalConfig.rounding;
+    if (roundingMode !== undefined) {
+      rounding =
+        typeof roundingMode === 'number' || maxDigits !== undefined
+          ? decimalRoundingFromCode(roundingMode as number)
+          : roundingMode;
+    }
+    return this.roundToPrecision(n, rounding);
   }
 
   /**
