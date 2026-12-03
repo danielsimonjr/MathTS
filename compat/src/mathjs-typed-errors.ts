@@ -694,6 +694,19 @@ export function toMathjsTypedError(
     expected = mathjsActual(expected, false);
   }
 
+  if (
+    name === 'subset' &&
+    index === 0 &&
+    sameMembers(expected, ['string', 'Array', 'Matrix', 'Object'])
+  ) {
+    expected = ['string', 'Array', 'Matrix', 'Object', 'boolean'];
+  }
+
+  if (name === 'permutations' && index === 1) {
+    const sizeTypes = ['number', 'BigNumber', 'bigint', 'string', 'boolean', 'Fraction'];
+    if (sameMembers(expected, sizeTypes)) expected = sizeTypes;
+  }
+
   if (index === 0 && options.name === 'erf' && name === 'name') {
     expected = expected.filter((type) => type !== 'BigNumber' && type !== 'Fraction');
   }
