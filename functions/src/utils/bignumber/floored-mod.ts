@@ -41,7 +41,19 @@ export function flooredModBigNumber<T extends ModValue<T>>(x: T, y: T): T {
   if (remainder.isZero() || remainder.isNegative() === y.isNegative()) return remainder;
   // |remainder + y| < |y|, but the sum can have more digits than the precision, so the add runs
   // with no precision limit.
+  if (isBigNumber(x) && isBigNumber(remainder) && isBigNumber(y)) {
+    const result = withUnlimitedPrecision(BigNumber, () =>
+      BigNumber.prototype.add.call(remainder, y)
+    );
+    return restoreNativeConstructor(x, result) as unknown as T;
+  }
   return withUnlimitedPrecision(x.constructor, () => remainder.add(y));
+}
+
+/** Reconstruct native subclass results after bypassing public Decimal methods. */
+function restoreNativeConstructor(value: BigNumber, result: BigNumber): BigNumber {
+  const Constructor = value.constructor as new (input: BigNumber) => BigNumber;
+  return Constructor === BigNumber ? result : new Constructor(result);
 }
 
 /** Runs `compute` with the BigNumber class set to no precision limit, then restores the limit. */
@@ -99,5 +111,11 @@ export function flooredModSnappedBigNumber<T>(x: T, y: T, floorOf: (quotient: T)
   const quotient = a.div(b);
   const snapped = floorOf(quotient as unknown as T) as unknown as SnappedModValue;
   if (snapped.equals(quotient.floor())) return remainder as T;
+  if (isBigNumber(a) && isBigNumber(b) && isBigNumber(snapped)) {
+    const result = withUnlimitedPrecision(BigNumber, () =>
+      BigNumber.prototype.subtract.call(a, BigNumber.prototype.multiply.call(b, snapped))
+    );
+    return restoreNativeConstructor(a, result) as unknown as T;
+  }
   return withUnlimitedPrecision(a.constructor, () => a.sub(b.mul(snapped))) as T;
 }
