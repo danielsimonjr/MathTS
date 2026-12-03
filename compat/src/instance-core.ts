@@ -91,7 +91,7 @@ import {
   withMathjsErrors,
   withNamedTypedErrors,
 } from './error-mapping.js';
-import { factorial as compatFactorial } from './error-boundary-exports.js';
+import { factorial as compatFactorial, subset as namedSubset } from './error-boundary-exports.js';
 import { bindInstanceSerialization } from './serialization.js';
 import { parseMathjsNumberLiteral } from './mathjs-number-literal.js';
 import { wrapCompatUnitSources } from './mathjs-unit.js';
@@ -1327,7 +1327,11 @@ export function createCompatInstance(
         ImmutableDenseMatrix: compatMatrixConstructors.ImmutableDenseMatrix,
       });
     },
-    subset: compatSubset,
+    subset: keepSurface(compatSubset, (...args: unknown[]) =>
+      typeof args[0] === 'boolean'
+        ? Reflect.apply(namedSubset, undefined, args)
+        : compatSubset(...args)
+    ),
     clone: withFixedArity('clone', 1, (...args: unknown[]) => {
       const result = (mathFunctions.clone as (...a: unknown[]) => unknown)(...args);
       return promoteToCompatMatrix(result, {

@@ -80,9 +80,14 @@ const usolveAllBoundary: typeof mathFunctions.usolveAll = /* #__PURE__ */ typedB
   mathFunctions.usolveAll
 );
 
-const subsetBoundary: typeof mathFunctions.subset = /* #__PURE__ */ typedBoundary(
-  /* #__PURE__ */ withNamedTypedErrors(mathFunctions.subset)
-);
+const subsetBoundary: typeof mathFunctions.subset = /* #__PURE__ */ (() => {
+  const subset = withNamedTypedErrors(mathFunctions.subset) as (...args: unknown[]) => unknown;
+  const invoke = (...args: unknown[]): unknown => {
+    if (typeof args[0] === 'boolean') args[0] = String(args[0]);
+    return subset(...args);
+  };
+  return typedBoundary(keepSurface(mathFunctions.subset, invoke) as typeof mathFunctions.subset);
+})();
 
 export {
   columnBoundary as column,
