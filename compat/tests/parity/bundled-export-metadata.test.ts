@@ -4,10 +4,9 @@ import { expect, it } from 'vitest';
 
 it('matches MathJS name and arity descriptors on the built named function exports', () => {
   const functions = Object.entries(mathjs).filter(
-    ([name, value]) =>
-      /^[a-z]/.test(name) && !name.startsWith('create') && typeof value === 'function'
+    ([name, value]) => /^[a-z]/.test(name) && typeof value === 'function'
   );
-  expect(functions).toHaveLength(289);
+  expect(functions).toHaveLength(662);
   for (const [name, reference] of functions) {
     const actual = Reflect.get(compat, name);
     for (const property of ['name', 'length']) {
