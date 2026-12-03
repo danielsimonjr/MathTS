@@ -16073,6 +16073,9 @@
       "parserDependencies": {
         "kind": "object"
       },
+      "parserWithOptions": {
+        "kind": "function"
+      },
       "partitionSelect": {
         "kind": "function"
       },

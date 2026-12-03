@@ -84,6 +84,7 @@ import { isMathjsFraction, mathjsFractionClass } from './mathjs-fraction-class.j
 import {
   wireMathjsInstanceApi,
   type CompatCompileWithOptions,
+  type CompatEvaluateOptions,
   type CompatEvaluateWithOptions,
   type CompatExpressionLayers,
   type WiredCompatInstance,
@@ -234,6 +235,8 @@ interface MathInstanceOverrides {
   Parser: WiredCompatInstance['Parser'];
   /** Create a stateful parser for this instance. */
   parser: () => ReturnType<typeof mathFunctions.parser>;
+  /** Create a stateful parser with explicit compatibility policy options. */
+  parserWithOptions: (options: CompatEvaluateOptions) => ReturnType<typeof mathFunctions.parser>;
   on: WiredCompatInstance['on'];
   off: WiredCompatInstance['off'];
   once: WiredCompatInstance['once'];
@@ -1502,6 +1505,7 @@ export function createCompatInstance(
   const errorBoundaryNames = applyMathjsErrorBoundaries(flat);
   // Reserve an inherited slot so wiring the policy extension keeps the instance shape fast.
   flat.evaluateWithOptions = undefined;
+  flat.parserWithOptions = undefined;
   const flatKeys = Object.keys(flat).filter(
     (key) => !(INTERNAL_NAMES.has(key) && Object.is(flat[key], functionsNamespace[key]))
   );
