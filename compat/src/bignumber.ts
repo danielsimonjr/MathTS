@@ -463,10 +463,8 @@ class CompatBigNumber extends NativeBigNumber {
   }
 
   override toSignificantDigits(n?: number, mode?: number): NativeBigNumber {
-    const result = super.roundSignificant(n, mode, 1e9);
-    return negativeZeros.has(this)
-      ? new (this.constructor as typeof CompatBigNumber)(this)
-      : result;
+    const Ctor = this.constructor as typeof CompatBigNumber;
+    return new Ctor(n === undefined ? this : super.roundSignificant(n, mode, 1e9));
   }
 
   /** Decimal.js reads the coefficient as base-10^7 words aligned to the exponent. */
