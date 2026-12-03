@@ -398,6 +398,9 @@ export function wrapFactoryMathjsErrors(factory: CompatFactory): CompatFactory {
 export function wrapFactoryCreator(
   create: (...args: unknown[]) => CompatFactory
 ): (...args: unknown[]) => CompatFactory {
-  const factory = (...args: unknown[]) => wrapFactoryMathjsErrors(create(...args));
-  return factory;
+  return {
+    factory(_name: unknown, _deps: unknown, _build: unknown, _meta: unknown) {
+      return wrapFactoryMathjsErrors(create(...arguments));
+    },
+  }.factory;
 }
