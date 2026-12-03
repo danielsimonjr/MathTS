@@ -137,7 +137,38 @@ function formatSparseCompat(
   return result;
 }
 
+function bigNumberFormatOptions(options: unknown): unknown {
+  const { notation = 'auto', precision, ...rest } = normalizeCompatFormatOptions(options);
+  if (precision === undefined) return options;
+  if (typeof precision !== 'number') {
+    throw new Error('Option "precision" must be a number or BigNumber');
+  }
+
+  if (notation === 'bin' || notation === 'oct' || notation === 'hex') {
+    return { notation, ...rest };
+  }
+
+  // The exponential formatter gives its decimal kernel one digit before the point.
+  const digits = notation === 'exponential' ? precision - 1 : precision;
+  const minimum = notation === 'fixed' || notation === 'exponential' ? 0 : 1;
+  if (
+    (notation === 'auto' ||
+      notation === 'fixed' ||
+      notation === 'exponential' ||
+      notation === 'engineering') &&
+    (!Number.isInteger(digits) || digits < minimum || digits > 1e9)
+  ) {
+    throw new Error(`[DecimalError] Invalid argument: ${digits}`);
+  }
+  return options;
+}
+
 function formatCompatValue(value: unknown, options: unknown, nativeFormat: NativeFormat): string {
+  if (isBigNumber(value) && typeof options !== 'function') {
+    return value.isFinite()
+      ? nativeFormat(value, bigNumberFormatOptions(options))
+      : value.toString();
+  }
   if (isCompatFraction(value) && !fractionOptionsUseDecimal(options)) {
     return formatFractionRatio(value);
   }
