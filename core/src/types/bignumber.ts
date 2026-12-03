@@ -2068,7 +2068,10 @@ export class BigNumber implements MathTSValue {
    * no more digits than the divisor, or it is the dividend itself (#1118).
    */
   mod(other: Scalar | BigNumber | number | string): BigNumber {
-    const b = this.ensureBigNumber(other);
+    return this.#mod(this.ensureBigNumber(other));
+  }
+
+  #mod(b: BigNumber): BigNumber {
     if (this._isNaN || b._isNaN || b._sign === 0) return BigNumber.#allocate(0, 0n, 0, true);
     if (this._isInfinite) return BigNumber.#allocate(0, 0n, 0, true);
     if (b._isInfinite) return this;
@@ -2088,13 +2091,28 @@ export class BigNumber implements MathTSValue {
     return this.normalize(this._sign, remainder, this._exponent);
   }
 
+  /** Return a decimal remainder after rounding the quotient to an integer in the given mode. */
+  remainderWithQuotientRounding(other: BigNumber, mode: RoundingMode): BigNumber {
+    const remainder = this.#mod(other);
+    if (remainder._sign === 0 || !other.isFinite() || mode === 'down') {
+      return remainder.roundToPrecision(globalConfig.precision);
+    }
+    if (mode === 'halfEven') {
+      // Half-up and half-even differ only on ties with an even truncated quotient.
+      // The residue modulo 2 * |other| reveals the parity without forming the quotient.
+      const twice = BigNumber.#construct(1, other._coefficient * 2n, other._exponent, false, false);
+      if (!this.#mod(twice).equals(remainder)) mode = 'halfUp';
+    }
+    return remainder.subtract(remainder.toNearest(other, mode));
+  }
+
   /** Return the Euclidean remainder, rounded at the requested decimal precision. */
   euclideanMod(
     other: BigNumber,
     precision = globalConfig.precision,
     rounding = globalConfig.rounding
   ): BigNumber {
-    const remainder = BigNumber.prototype.mod.call(this, other);
+    const remainder = this.#mod(other);
     if (remainder._sign >= 0 || !other.isFinite()) {
       return remainder.roundToPrecision(precision, rounding);
     }
