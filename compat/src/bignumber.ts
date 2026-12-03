@@ -175,16 +175,12 @@ class CompatBigNumber extends NativeBigNumber {
 
   /** Add two operands with Decimal's signed-zero convention. */
   static add(left: DecimalInput, right: DecimalInput): CompatBigNumber {
-    const x = new this(left);
-    const y = new this(right);
-    return new this(x.isZero() && y.isZero() ? x.toNumber() + y.toNumber() : x.add(y));
+    return new this(left).add(new this(right));
   }
 
   /** Subtract two operands with Decimal's signed-zero convention. */
   static sub(left: DecimalInput, right: DecimalInput): CompatBigNumber {
-    const x = new this(left);
-    const y = new this(right);
-    return new this(x.isZero() && y.isZero() ? x.toNumber() - y.toNumber() : x.sub(y));
+    return new this(left).subtract(new this(right));
   }
 
   /** Multiply two operands and preserve the sign of a zero result. */
@@ -197,22 +193,35 @@ class CompatBigNumber extends NativeBigNumber {
     return new this(left).divide(new this(right));
   }
 
+  override add(value: Parameters<NativeBigNumber['add']>[0]): CompatBigNumber {
+    return this.signedArithmetic(value, 'add');
+  }
+
+  override subtract(value: Parameters<NativeBigNumber['subtract']>[0]): CompatBigNumber {
+    return this.signedArithmetic(value, 'subtract');
+  }
+
   override multiply(value: Parameters<NativeBigNumber['multiply']>[0]): CompatBigNumber {
-    return this.signedProduct(value, 'multiply');
+    return this.signedArithmetic(value, 'multiply');
   }
 
   override divide(value: Parameters<NativeBigNumber['divide']>[0]): CompatBigNumber {
-    return this.signedProduct(value, 'divide');
+    return this.signedArithmetic(value, 'divide');
   }
 
-  private signedProduct(
+  private signedArithmetic(
     value: Parameters<NativeBigNumber['multiply']>[0],
-    operation: 'multiply' | 'divide'
+    operation: 'add' | 'subtract' | 'multiply' | 'divide'
   ): CompatBigNumber {
     const Ctor = this.constructor as typeof CompatBigNumber;
     const operand = super.ensureBigNumber(value);
+    const negativeZero = hasNegativeZeroInput(value);
+    const additive = operation === 'add' || operation === 'subtract';
+    if (additive && this.isZero() && operand.isZero()) {
+      return new Ctor(this.isNegative() && negativeZero === (operation === 'add') ? -0 : 0);
+    }
     const result = super[operation](operand);
-    return new Ctor(super.withProductSign(result, operand, hasNegativeZeroInput(value)));
+    return new Ctor(additive ? result : super.withProductSign(result, operand, negativeZero));
   }
 
   constructor(value?: ConstructorParameters<typeof NativeBigNumber>[0]) {
@@ -342,8 +351,9 @@ class CompatBigNumber extends NativeBigNumber {
     if (step == null) mode = undefined;
     if (mode !== undefined) validateDecimalInteger(mode, 0, 8);
     const result = super.toNearest(unit, mode ?? 4);
-    if (result.isZero() && this.isNegative()) return new Ctor('-0');
-    return new Ctor(negativeZeros.has(this) ? result.negate() : result);
+    return new Ctor(
+      result.isZero() && this.isNegative() ? -0 : negativeZeros.has(this) ? result.negate() : result
+    );
   }
 
   static sqrt(value: DecimalTranscendentalInput): CompatBigNumber {
@@ -650,8 +660,7 @@ class CompatBigNumber extends NativeBigNumber {
   static sign(value: ConstructorParameters<typeof NativeBigNumber>[0]): number {
     const operand = new this(value);
     if (operand.isNaN()) return NaN;
-    if (operand.isZero()) return operand.isNegative() ? -0 : 0;
-    return operand.isNegative() ? -1 : 1;
+    return (operand.isNegative() ? -1 : 1) * (operand.isZero() ? 0 : 1);
   }
 
   private static roundInteger(
@@ -706,10 +715,7 @@ export function compatDecimalResult(
   // Keep each compat instance's BigNumber class (#1780 — do not re-wrap with another instance's ctor),
   // but upgrade plain module-level CompatBigNumber instances to the owning instance's BigNumber class.
   if (value instanceof CompatBigNumber) {
-    if (
-      value.constructor === CompatBigNumber.prototype.constructor &&
-      instanceCtor.prototype !== CompatBigNumber.prototype
-    ) {
+    if (value.constructor === CompatBigNumber && instanceCtor !== CompatBigNumber) {
       return new instanceCtor(compatDecimalText(value));
     }
     return value;
