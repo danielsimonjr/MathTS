@@ -28,15 +28,14 @@ export function isBigNumber(value: unknown): value is BigNumber {
 /** Convert native binary-exponent text to a rounded fixed-point radix string. */
 function fixedRadixFromScientific(text: string, radix: number, precision: number): string {
   const [mantissa, exponent] = text.split('p');
-  const negative = mantissa.startsWith('-');
-  const unsigned = mantissa.slice(negative ? 1 : 0);
-  const digits = unsigned.slice(2).replace('.', '');
-  const radixBits = Math.log2(radix);
-  const binaryExponent = Number(exponent);
-  const radixExponent = Math.floor(binaryExponent / radixBits);
-  let scale = radixExponent - (digits.length - 1);
-  let coefficient =
-    BigInt(unsigned.replace('.', '')) << BigInt(binaryExponent - radixBits * radixExponent);
+  const prefixLength = mantissa.startsWith('-') ? 3 : 2;
+  const prefix = mantissa.slice(0, prefixLength);
+  const digits = mantissa.slice(prefixLength).replace('.', '');
+  const bits = Math.log2(radix);
+  const order = Number(exponent);
+  const radixOrder = Math.floor(order / bits);
+  let scale = radixOrder + 1 - digits.length;
+  let coefficient = BigInt(prefix.slice(-2) + digits) << BigInt(order - bits * radixOrder);
   const excess = coefficient.toString(radix).length - precision;
   if (excess > 0) {
     const divisor = BigInt(radix) ** BigInt(excess);
@@ -54,7 +53,7 @@ function fixedRadixFromScientific(text: string, radix: number, precision: number
     fixed = rounded.slice(0, point) + '.' + rounded.slice(point);
   }
   if (fixed.includes('.')) fixed = fixed.replace(/\.?0+$/, '');
-  return mantissa.slice(0, negative ? 3 : 2) + fixed;
+  return prefix + fixed;
 }
 
 /**
@@ -751,12 +750,11 @@ export class BigNumber implements MathTSValue {
 
   /** Apply inclusive decimal exponent bounds to an existing value. */
   withExponentBounds(min: number, max: number): BigNumber {
-    if (!this.isFinite() || this.isZero()) return this;
+    if (this._sign === 0 || this._isInfinite) return this;
     if (this._exponent >= min && this._exponent <= max - MAX_COEFFICIENT_DIGITS) return this;
     const order = this.e;
     if (order > max) return BigNumber.fromNumber(this._sign * Infinity);
-    if (order < min) return BigNumber.fromNumber(0);
-    return this;
+    return order < min ? BigNumber.fromNumber(0) : this;
   }
 
   /**
@@ -1053,6 +1051,20 @@ export class BigNumber implements MathTSValue {
   /** Format fixed-point hexadecimal, rounding half up to the requested number of hex digits. */
   toFixedHexadecimal(precision: number): string {
     return this.toFixedRadix(16, '0x', precision);
+  }
+
+  /** Format a radix with a decimal rounding code. */
+  protected toRadixWithRounding(
+    radix: 2 | 8 | 16,
+    prefix: string,
+    precision: number,
+    code = 4
+  ): string {
+    const rounding = DECIMAL_JS_ROUNDING[code];
+    if (!Number.isInteger(code) || !rounding) {
+      throw new Error(`[DecimalError] Invalid argument: ${String(code)}`);
+    }
+    return this.toRadixString(radix, prefix, precision, rounding);
   }
 
   protected toFixedRadix(radix: 2 | 8 | 16, prefix: string, precision: number): string {

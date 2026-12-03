@@ -1,0 +1,1 @@
+- Reused native BigNumber rounding-code handling across the compatibility radix formats.

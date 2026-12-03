@@ -564,38 +564,19 @@ class CompatBigNumber extends NativeBigNumber {
     ) {
       throw new Error(`[DecimalError] Invalid argument: ${String(significantDigits)}`);
     }
-    const modes = [
-      'up',
-      'down',
-      'ceil',
-      'floor',
-      'halfUp',
-      'halfDown',
-      'halfEven',
-      'halfCeil',
-      'halfFloor',
-    ] as const;
-    if (
-      significantDigits !== undefined &&
-      roundingMode !== undefined &&
-      (!Number.isInteger(roundingMode) || roundingMode < 0 || roundingMode >= modes.length)
-    ) {
-      throw new Error(`[DecimalError] Invalid argument: ${String(roundingMode)}`);
-    }
-
-    if (this.isZero() || !this.isFinite()) {
-      const text = super.toRadixString(radix, prefix, significantDigits);
-      return negativeZeros.has(this) ? '-' + text : text;
-    }
-
+    let text: string;
     if (significantDigits !== undefined) {
-      return super.toRadixString(radix, prefix, significantDigits, modes[roundingMode ?? 4]);
+      text = super.toRadixWithRounding(radix, prefix, significantDigits, roundingMode);
+    } else if (this.isZero() || !this.isFinite()) {
+      text = super.toRadixString(radix, prefix);
+    } else {
+      text = super.toFixedRadix(
+        radix,
+        prefix,
+        (this.constructor as typeof CompatBigNumber).precision
+      );
     }
-    return super.toFixedRadix(
-      radix,
-      prefix,
-      (this.constructor as typeof CompatBigNumber).precision
-    );
+    return negativeZeros.has(this) ? '-' + text : text;
   }
 
   static random(places = this.precision): CompatBigNumber {
