@@ -50,6 +50,15 @@ describe('full-surface differential harness (#1574)', () => {
     expect(stale, 'known-gaps/ lists doc labels that now match the oracle').toEqual([]);
   }, 600_000);
 
+  it('compares all seeded random examples, including BigNumber configuration', async () => {
+    const { perName } = await docsExamples();
+    const randomFunctions = new Set(['pickRandom', 'random', 'randomInt']);
+    const selected = new Map([...perName].filter(([name]) => randomFunctions.has(name)));
+    const { total, labels } = sweepDocs(selected);
+    expect(total).toBe(33);
+    expect([...labels]).toEqual([]);
+  }, 60_000);
+
   it('every instance function matches the oracle over the argument pool or a recorded gap', () => {
     const { labels } = sweepPool();
     const unrecorded = [...labels].filter((l) => !ALL_GAPS.has(l));
