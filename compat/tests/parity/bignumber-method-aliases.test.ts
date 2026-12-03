@@ -36,3 +36,42 @@ it('matches Decimal method aliases on named and configured BigNumbers', () => {
     }
   }
 });
+
+it.each([8, 32, 64])(
+  'matches Decimal transcendental and rounding aliases at precision %d',
+  (precision) => {
+    const actual = compat.create(compat.all, { precision });
+    const expected = oracle.create(oracle.all, { precision });
+    const aliases = [
+      ['cosine', 'cos', []],
+      ['cubeRoot', 'cbrt', []],
+      ['hyperbolicCosine', 'cosh', []],
+      ['hyperbolicSine', 'sinh', []],
+      ['hyperbolicTangent', 'tanh', []],
+      ['inverseCosine', 'acos', []],
+      ['inverseHyperbolicCosine', 'acosh', []],
+      ['inverseHyperbolicSine', 'asinh', []],
+      ['inverseHyperbolicTangent', 'atanh', []],
+      ['inverseSine', 'asin', []],
+      ['inverseTangent', 'atan', []],
+      ['logarithm', 'log', []],
+      ['naturalExponential', 'exp', []],
+      ['naturalLogarithm', 'ln', []],
+      ['sine', 'sin', []],
+      ['tangent', 'tan', []],
+      ['toDP', 'toDecimalPlaces', [2]],
+      ['toSD', 'toSignificantDigits', [2]],
+    ] as const;
+    for (const input of ['-0', '0.125', '0.5', '1', '2', '3.75', 'Infinity', 'NaN']) {
+      const candidate = actual.bignumber(input);
+      const reference = expected.bignumber(input);
+      for (const [alias, canonical, args] of aliases) {
+        const candidateMethod = Reflect.get(candidate, alias);
+        expect(candidateMethod, alias).toBe(Reflect.get(candidate, canonical));
+        expect(String(Reflect.apply(candidateMethod, candidate, args)), alias).toBe(
+          String(Reflect.apply(Reflect.get(reference, alias), reference, args))
+        );
+      }
+    }
+  }
+);
