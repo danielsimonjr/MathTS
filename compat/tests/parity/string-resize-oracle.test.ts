@@ -30,3 +30,35 @@ it('matches string resizing and validation in named and instance calls', () => {
   expect(outcomes(compat.resize, compat.matrix([5]))).toEqual(expected);
   expect(outcomes(instance.resize as typeof compat.resize, instance.matrix([5]))).toEqual(expected);
 });
+
+it('matches invalid resize dimensions for arrays, scalars, and matrices', () => {
+  function diagnostic(fn: (...args: never[]) => unknown, args: unknown[]) {
+    try {
+      Reflect.apply(fn, undefined, args);
+    } catch (error) {
+      expect(error).toBeInstanceOf(TypeError);
+      const typed = error as TypeError & { data?: unknown };
+      return {
+        message: typed.message.replace(/ \(evaluating '(?:size|sz)\[0\]'\)$/, ''),
+        data: typed.data,
+      };
+    }
+    throw new Error('Expected resize to reject the dimensions');
+  }
+
+  for (const [input, reference] of [
+    [null, null],
+    [
+      [1, 2],
+      [1, 2],
+    ],
+    [compat.matrix([1, 2]), mathjs.matrix([1, 2])],
+  ]) {
+    for (const dims of [null, undefined, {}, 3, Symbol('x')]) {
+      const expected = diagnostic(mathjs.resize, [reference, dims]);
+      expect(diagnostic(compat.resize, [input, dims])).toEqual(expected);
+      expect(diagnostic(compat.default.resize, [input, dims])).toEqual(expected);
+    }
+  }
+  expect(Reflect.apply(compat.resize, undefined, [[1, 2], { length: 0 }])).toBe(1);
+});
