@@ -144,7 +144,7 @@ describe('#1777 compat sandbox error messages (mathjs 15.3.0 oracle)', () => {
 
   it('compile supports both mathjs policy and safe policy', () => {
     expect(math.compile('2 + 3').evaluate()).toBe(5);
-    const compileWithOpts = math.compile as (
+    const compileWithOpts = math.compileExpr as (
       expr: string,
       opts?: { safe?: boolean }
     ) => { evaluate: () => unknown };

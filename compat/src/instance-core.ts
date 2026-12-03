@@ -83,6 +83,8 @@ import {
 import { isMathjsFraction, mathjsFractionClass } from './mathjs-fraction-class.js';
 import {
   wireMathjsInstanceApi,
+  type CompatCompileWithOptions,
+  type CompatEvaluateOptions,
   type CompatEvaluateWithOptions,
   type CompatExpressionLayers,
   type WiredCompatInstance,
@@ -231,6 +233,10 @@ interface MathInstanceOverrides {
   Chain: ReturnType<typeof createChain>['Chain'];
   create: (input?: CompatInstanceCreateInput, options?: Partial<MathJSConfig>) => MathInstance;
   Parser: WiredCompatInstance['Parser'];
+  /** Create a stateful parser for this instance. */
+  parser: () => ReturnType<typeof mathFunctions.parser>;
+  /** Create a stateful parser with explicit compatibility policy options. */
+  parserWithOptions: (options: CompatEvaluateOptions) => ReturnType<typeof mathFunctions.parser>;
   on: WiredCompatInstance['on'];
   off: WiredCompatInstance['off'];
   once: WiredCompatInstance['once'];
@@ -250,7 +256,8 @@ interface MathInstanceOverrides {
   typed: WiredCompatInstance['typed'];
   /** Compile an expression or a collection of expressions in this instance. */
   compile: WiredCompatInstance['compile'];
-  compileExpr: WiredCompatInstance['compile'];
+  /** Compile expressions with explicit compatibility policy options. */
+  compileExpr: CompatCompileWithOptions;
   /** Evaluate an expression or a collection of expressions in this instance. */
   evaluate: WiredCompatInstance['evaluate'];
   /** Evaluate with an explicit compatibility expression policy. */
@@ -1498,6 +1505,7 @@ export function createCompatInstance(
   const errorBoundaryNames = applyMathjsErrorBoundaries(flat);
   // Reserve an inherited slot so wiring the policy extension keeps the instance shape fast.
   flat.evaluateWithOptions = undefined;
+  flat.parserWithOptions = undefined;
   const flatKeys = Object.keys(flat).filter(
     (key) => !(INTERNAL_NAMES.has(key) && Object.is(flat[key], functionsNamespace[key]))
   );

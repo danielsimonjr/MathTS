@@ -16,10 +16,7 @@ import { createCompatRandomSources } from './compat-random-sources.js';
 import type { mathTyped } from '@danielsimonjr/mathts-core';
 import * as mathFunctions from '@danielsimonjr/mathts-functions';
 import mathjsDocs1530 from './compat-embedded-docs.js';
-import {
-  parser as functionsParser,
-  type PhysicsEvaluateOptions,
-} from '@danielsimonjr/mathts-functions';
+import { parser as functionsParser } from '@danielsimonjr/mathts-functions';
 import { createChain } from './chain-create.js';
 import { createCompatInstance, all, type MathInstance } from './instance-core.js';
 import type { BoundInstanceConfig } from './compat-types.js';
@@ -58,7 +55,10 @@ export function defaultInstanceMember(name: string): unknown {
   return Reflect.get(getDefaultInstance(), name);
 }
 
-function forwardExpression(name: 'evaluate' | 'evaluateWithOptions' | 'compile' | 'parser') {
+function forwardExpression(
+  name:
+    'evaluate' | 'evaluateWithOptions' | 'compile' | 'compileExpr' | 'parser' | 'parserWithOptions'
+) {
   return {
     [name](_input: unknown, _options: unknown) {
       return (getDefaultInstance()[name] as (...args: unknown[]) => unknown)(...arguments);
@@ -75,7 +75,12 @@ export const evaluateWithOptions = /* #__PURE__ */ forwardExpression(
 ) as MathInstance['evaluateWithOptions'];
 
 /** Compile an expression or a collection in the default compatibility instance. */
-const compile = /* #__PURE__ */ forwardExpression('compile') as typeof mathFunctions.compile;
+const compile = /* #__PURE__ */ forwardExpression('compile') as MathInstance['compile'];
+
+/** Compile with explicit policy options on the default compatibility instance. */
+export const namedCompileExpr = /* #__PURE__ */ forwardExpression(
+  'compileExpr'
+) as MathInstance['compileExpr'];
 
 /** Parse an expression into a mathjs-compatible syntax tree. */
 const defaultParse = /* #__PURE__ */ new Proxy(mathFunctions.parse, {
@@ -99,13 +104,13 @@ type CompatParser = ReturnType<typeof functionsParser>;
  * the mathjs 15.3.0 SyntaxError (#1774).
  */
 export const Parser = /* #__PURE__ */ new Proxy(
-  function Parser(): void {} as unknown as { new (options?: PhysicsEvaluateOptions): CompatParser },
+  function Parser(): void {} as unknown as { new (): CompatParser },
   {
     /** A call without `new` throws the mathjs SyntaxError. */
     apply(): never {
       throw new SyntaxError(NEW_OPERATOR_MESSAGE);
     },
-    /** `new Parser(options)` constructs the Parser of the default instance. */
+    /** `new Parser()` constructs the Parser of the default instance. */
     construct(_target, args): object {
       const Default = getDefaultInstance().Parser as new (...a: unknown[]) => object;
       return new Default(...args);
@@ -120,10 +125,13 @@ export const Parser = /* #__PURE__ */ new Proxy(
   }
 );
 
+/** Create a stateful default-instance parser with explicit policy options. */
+export const parserWithOptions = /* #__PURE__ */ forwardExpression(
+  'parserWithOptions'
+) as MathInstance['parserWithOptions'];
+
 /** Create a compatibility parser with its own retained scope. */
-const parser = /* #__PURE__ */ forwardExpression('parser') as (
-  options?: PhysicsEvaluateOptions
-) => CompatParser;
+const parser = /* #__PURE__ */ forwardExpression('parser') as () => CompatParser;
 
 const defaultChainApi = /* #__PURE__ */ createChain(
   /* #__PURE__ */ new Proxy<Record<string, unknown>>(
