@@ -5,6 +5,7 @@ import { createCompatInstance, type MathInstance } from './instance-core.js';
 export type { MathJsFunctionName } from './instance-core.js';
 
 export type {
+  CollectionMatrix,
   MathArray,
   MathCollection,
   MathGeneric,
