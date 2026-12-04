@@ -328,7 +328,7 @@ export const namedVariance: typeof import('./shims.js').variance =
   /* #__PURE__ */ forward('variance');
 export const namedRange: (...args: unknown[]) => unknown = /* #__PURE__ */ forward('range');
 export const namedMedian: CompatMedian = /* #__PURE__ */ forward('median');
-export const namedQuantileSeq: typeof import('@danielsimonjr/mathts-functions').quantileSeq =
+export const namedQuantileSeq: import('./compat-statistics-types.js').CompatQuantile =
   /* #__PURE__ */ forward('quantileSeq');
 export const namedProd: Reexports['prod'] = /* #__PURE__ */ forward('prod');
 export const namedCumsum: Reexports['cumsum'] = /* #__PURE__ */ forward('cumsum');
