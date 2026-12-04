@@ -127,7 +127,7 @@ function buildStirlingS2(
     return prev[kNum]!;
   }
 
-  function exactBig(nn: number, nk: number, compute: () => NumericValue): NumericValue {
+  function exactBig(nn: number, nk: number): NumericValue {
     const C = bignumber!(1).constructor as unknown as {
       precision: number;
       config(options: { precision: number }): unknown;
@@ -137,7 +137,7 @@ function buildStirlingS2(
     C.config({ precision: Math.max(precision, digits) });
     let value: NumericValue;
     try {
-      value = compute();
+      value = fill(nn, nk, true);
     } finally {
       C.config({ precision });
     }
@@ -170,7 +170,7 @@ function buildStirlingS2(
     const big = !(isNumber(n) && isNumber(k));
     const nn = number(n);
     const nk = number(k);
-    if (big && exactDecimalTable) return exactBig(nn, nk, () => fill(nn, nk, true));
+    if (big && exactDecimalTable) return exactBig(nn, nk);
     return fill(nn, nk, big);
   }
 
