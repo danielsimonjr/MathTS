@@ -69,3 +69,24 @@ it('uses edits to decimal coefficient words, exponent, and sign in native arithm
   expect(zero.valueOf()).toBe('-0');
   expect(Object.is(zero.toNumber(), -0)).toBe(true);
 });
+
+it('distinguishes the display exponent from the coefficient position used by arithmetic', () => {
+  for (const exponent of [3, -7, 13]) {
+    const actual = compat.bignumber('123.456');
+    const expected = oracle.bignumber('123.456');
+    Reflect.set(actual, 'e', exponent);
+    Reflect.set(expected, 'e', exponent);
+    expect(actual.toString()).toBe(expected.toString());
+    expect(actual.toNumber()).toBe(expected.toNumber());
+    expect(compat.multiply(actual, 2).toString()).toBe(oracle.multiply(expected, 2).toString());
+  }
+
+  const actual = compat.bignumber('-0');
+  const expected = oracle.bignumber('-0');
+  Reflect.set(actual, 'e', 2);
+  Reflect.set(expected, 'e', 2);
+  Reflect.set(actual, 'd', [1]);
+  Reflect.set(expected, 'd', [1]);
+  expect(actual.valueOf()).toBe(expected.valueOf());
+  expect(actual.toNumber()).toBe(expected.toNumber());
+});
