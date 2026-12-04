@@ -71,6 +71,10 @@ function convertNativeMatrixFormat(
   return data;
 }
 
+function validateSparseDatatype(datatype: string | undefined): void {
+  if (datatype !== undefined && datatype !== 'Complex') numeric(0, datatype);
+}
+
 function matrixFormat(format: unknown): 'sparse' | 'dense' | undefined {
   if (format === undefined) return undefined;
   if (typeof format !== 'string' && typeof format !== 'boolean') {
@@ -156,6 +160,7 @@ export function createCompatMatrixFactory(
     ) {
       const Matrix = data === 'sparse' ? SparseMatrix : DenseMatrix;
       const emptyDatatype = typeof format === 'string' ? format : undefined;
+      if (data === 'sparse') validateSparseDatatype(emptyDatatype);
       return promoteMatrix(new Matrix([], emptyDatatype), ctors, emptyDatatype);
     }
     if (args.length === 1 && isCompatMatrixValue(data)) {
@@ -183,6 +188,10 @@ export function createCompatMatrixFactory(
       return promoteMatrix(new Matrix({ data: arr, size }, dt), ctors, dt);
     }
     if (datatype !== undefined) {
+      if (format === 'sparse' && (Array.isArray(data) || isCompatMatrixValue(data))) {
+        validateSparseDatatype(datatype);
+        return promoteMatrix(new SparseMatrix(data, datatype), ctors, datatype);
+      }
       return promoteMatrix(factoryMatrix(data, format, datatype), ctors, datatype);
     }
     return promoteMatrix(factoryMatrix(data, format), ctors);
@@ -204,7 +213,7 @@ export function createCompatSparseFactory(
   typed.addConversion({ from: 'boolean', to: 'string', convert: String }, { override: true });
 
   function fromData(data: unknown, datatype?: string): unknown {
-    if (datatype !== undefined && datatype !== 'Complex') numeric(0, datatype);
+    validateSparseDatatype(datatype);
     if (isCompatMatrixValue(data)) {
       const dt = datatype ?? readMatrixDatatype(data);
       return promoteMatrix(new SparseMatrix(data, dt), ctors, dt);

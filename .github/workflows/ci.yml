@@ -802,22 +802,18 @@ jobs:
         if: steps.changes.outputs.docs_only != 'true'
         run: node tools/test/check-bun-version.mjs
 
-      - name: Install Mesa lavapipe (software Vulkan adapter for WebGPU)
-        if: steps.changes.outputs.docs_only != 'true'
-        run: sudo bash tools/ci/apt-install.sh install mesa-vulkan-drivers libegl1
-
-      - name: Install dependencies
-        if: steps.changes.outputs.docs_only != 'true'
-        run: bun install --frozen-lockfile
-
-      - name: Install Playwright OS dependencies
+      - name: Install browser and WebGPU OS dependencies
         if: steps.changes.outputs.docs_only != 'true'
         run: |
           pkg_file=$(mktemp)
           node tools/ci/playwright-chromium-apt-packages.mjs >"$pkg_file"
           mapfile -t pw_pkgs <"$pkg_file"
           rm -f "$pkg_file"
-          sudo bash tools/ci/apt-install.sh install "${pw_pkgs[@]}"
+          sudo bash tools/ci/apt-install.sh install mesa-vulkan-drivers libegl1 "${pw_pkgs[@]}"
+
+      - name: Install dependencies
+        if: steps.changes.outputs.docs_only != 'true'
+        run: bun install --frozen-lockfile
 
       - name: Install Playwright browsers
         if: steps.changes.outputs.docs_only != 'true'

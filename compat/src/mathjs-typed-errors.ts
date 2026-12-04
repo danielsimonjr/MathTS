@@ -781,8 +781,16 @@ export function toMathjsTypedError(
   // The collection hint of the mathjs `onMismatch` (`Function 'slu' doesn't apply to
   // matrices. ...`) is the final mathjs error; its data is the data of mathjs.
   if (MATRIX_HINT_MESSAGE.test(error.message)) return error;
-  const name = data.fn;
-  const index = data.index;
+  const { fn: name, index } = data;
+  // The signal adapters already list the exact match before its collection conversion.
+  if (
+    carried === data &&
+    index === 1 &&
+    data.category === 'tooFewArgs' &&
+    (name === 'freqz' || name === 'zpk2tf')
+  ) {
+    return error;
+  }
   if (typeof name !== 'string' || typeof index !== 'number' || !Array.isArray(data.expected)) {
     return error;
   }
@@ -794,13 +802,20 @@ export function toMathjsTypedError(
   let expected = data.expected;
   if (signatures && (own || index === 0)) {
     // The G18 quantile kernel supplies its already-sorted compatibility signatures.
-    const useKernelOrder = name === 'quantileSeq' && referenceSignatures !== undefined;
+    const useKernelOrder = name === 'quantileSeq' && Boolean(referenceSignatures);
     const rebuilt = mathjsExpected(
       useKernelOrder ? signatures : mathjsOrder(signatures),
       own ? args : [],
       index
     );
-    if (useKernelOrder || sameMembers(rebuilt, expected)) {
+    if (
+      useKernelOrder ||
+      (index === 1 &&
+        referenceSignatures &&
+        data.category === 'tooFewArgs' &&
+        /^(atan2|column|matrixFromFunction|row)$/.test(name)) ||
+      sameMembers(rebuilt, expected)
+    ) {
       expected = rebuilt;
     }
   }

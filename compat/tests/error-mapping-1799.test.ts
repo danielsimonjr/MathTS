@@ -476,4 +476,40 @@ describe('#1799 compat error class boundaries', () => {
   it('keeps the native arguments error contract', () => {
     expect(functions.ArgumentsError).toBe(coreInternal.ArgumentsError);
   });
+
+  it('projects native-only linsolve and fsolve failures on full instances', () => {
+    for (const surface of [compat.default, compat.create(compat.all)] as unknown as Surface[]) {
+      for (const [name, run] of [
+        ['linsolve', () => surface.linsolve(SINGULAR, [1, 2])],
+        ['fsolve', () => surface.fsolve(() => [1], [0])],
+        ['root', () => surface.root(() => [1], [0])],
+      ] as const) {
+        const error = shapeOf(run);
+        expect(error.constructorName, name).toBe('Error');
+        expect(error.plainPrototype, name).toBe(true);
+        expect(error.ownNames).not.toContain('code');
+        expect(error.ownNames).not.toContain('reason');
+      }
+    }
+    expect(typeof (compat as unknown as Surface).linsolve).toBe('undefined');
+    expect(typeof (compat as unknown as Surface).fsolve).toBe('undefined');
+    expect(typeof (compat as unknown as Surface).root).toBe('undefined');
+  });
+
+  it('rethrows user callback errors from native-only fsolve and root unchanged', () => {
+    const callbackError = new NumericError({ reason: 'singular', fn: 'callback' });
+    for (const surface of [compat.default, compat.create(compat.all)] as unknown as Surface[]) {
+      for (const name of ['fsolve', 'root'] as const) {
+        let thrown: unknown;
+        try {
+          surface[name](() => {
+            throw callbackError;
+          }, [0]);
+        } catch (error) {
+          thrown = error;
+        }
+        expect(thrown, name).toBe(callbackError);
+      }
+    }
+  });
 });

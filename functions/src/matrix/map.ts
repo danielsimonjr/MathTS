@@ -37,10 +37,10 @@ interface MapDependencies {
 const name = 'map';
 const dependencies = ['typed'];
 
-export const createMap = /* #__PURE__ */ factory(
-  name,
-  dependencies,
-  ({ typed }: MapDependencies) => {
+type SparseMapResult = (source: MatrixType, size: number[]) => MatrixType | undefined;
+
+function mapFactory(createSparseResult?: SparseMapResult) {
+  return factory(name, dependencies, ({ typed }: MapDependencies) => {
     /**
      * Create a new matrix or array with the results of a callback function executed on
      * each entry of a given matrix/array.
@@ -133,7 +133,7 @@ export const createMap = /* #__PURE__ */ factory(
 
       const firstValues = Arrays.map((collection, i) => {
         const firstIndex = sizes[i].map(() => 0);
-        return isMat(collection) ? collection.get(firstIndex) : get(collection, firstIndex);
+        return _get(collection, firstIndex);
       });
 
       const callbackArgCount = typed.isTypedFunction(multiCallback)
@@ -150,17 +150,17 @@ export const createMap = /* #__PURE__ */ factory(
         return mapMultiple(Arrays, callback);
       }
 
-      const broadcastedArrays: Collection[] = firstArrayIsMatrix
-        ? Arrays.map((M) =>
-            isMat(M)
-              ? M.create(broadcastTo(M.toArray(), newSize) as unknown[], M.datatype())
-              : (Arrays[0] as MatrixType).create(broadcastTo(M, newSize) as unknown[])
-          )
-        : Arrays.map((M) =>
-            isMat(M)
-              ? (broadcastTo(M.toArray(), newSize) as unknown[])
-              : (broadcastTo(M, newSize) as unknown[])
-          );
+      const broadcastedArrays = Arrays.map((collection) => {
+        const matrix = isMat(collection);
+        const broadcast = broadcastTo(
+          matrix ? collection.toArray() : collection,
+          newSize
+        ) as unknown[];
+        if (!firstArrayIsMatrix) return broadcast;
+        return matrix
+          ? collection.create(broadcast, collection.datatype())
+          : (Arrays[0] as MatrixType).create(broadcast);
+      });
 
       const callback = _getLimitedCallback(callbackArgCount, multiCallback, broadcastedArrays);
 
@@ -196,8 +196,9 @@ export const createMap = /* #__PURE__ */ factory(
       const resultsArray = iterate(arrays, 0);
       if (isMat(firstCollection)) {
         if (firstCollection.storage?.() === 'sparse') {
-          // The constructor encodes the dense callback results as sparse values and indices.
-          return firstCollection.create(resultsArray);
+          return (
+            createSparseResult?.(firstCollection, finalSize) ?? firstCollection.create(resultsArray)
+          );
         }
         const resultsMatrix = firstCollection.create();
         resultsMatrix._data = resultsArray;
@@ -211,31 +212,15 @@ export const createMap = /* #__PURE__ */ factory(
         // each array can have different sizes
         const currentDimensionSize = finalSize[depth];
         const result = Array(currentDimensionSize);
-        if (depth < maxDepth) {
-          for (let i = 0; i < currentDimensionSize; i++) {
-            if (index) index[depth] = i;
-            // if there is an offset greater than the current dimension
-            // pass the array, if the size of the array is 1 pass the first
-            // element of the array
-            result[i] = iterate(
-              arrays.map((array, arrayIndex: number) => {
-                const arr = array as unknown[];
-                return offsets[arrayIndex] > depth ? array : arr.length === 1 ? arr[0] : arr[i];
-              }),
-              depth + 1
-            );
-          }
-        } else {
-          for (let i = 0; i < currentDimensionSize; i++) {
-            if (index) index[depth] = i;
-            result[i] = callback(
-              arrays.map((a) => {
-                const arr = a as unknown[];
-                return arr.length === 1 ? arr[0] : arr[i];
-              }),
-              index ? index.slice() : undefined
-            );
-          }
+        const nested = depth < maxDepth;
+        for (let i = 0; i < currentDimensionSize; i++) {
+          if (index) index[depth] = i;
+          // A lower-rank operand is carried unchanged until its first dimension is reached.
+          const cells = arrays.map((array, operand) => {
+            const values = array as unknown[];
+            return nested && offsets[operand] > depth ? array : values[values.length === 1 ? 0 : i];
+          });
+          result[i] = nested ? iterate(cells, depth + 1) : callback(cells, index?.slice());
         }
         return result;
       }
@@ -329,5 +314,15 @@ export const createMap = /* #__PURE__ */ factory(
         fastCallback.isUnary
       ) as unknown[];
     }
-  }
-);
+  });
+}
+
+export const createMap = /* #__PURE__ */ mapFactory();
+
+/** Create an isolated map factory with a custom result for low-arity sparse callbacks. */
+export function createMapWithSparseResult(
+  typed: TypedFunction,
+  createSparseResult: SparseMapResult
+) {
+  return mapFactory(createSparseResult)({ typed });
+}

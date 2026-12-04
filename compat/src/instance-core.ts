@@ -425,6 +425,7 @@ const RELATIONAL_TYPED_FACTORIES = new Set(['compare', 'equal', 'equalScalar']);
 /** Already applies `runWithConfig` / parity logic — skip the generic wrapper (#1780). */
 const SELF_SCOPED_FUNCTION_KEYS = new Set<string>([
   'bignumber',
+  'Spa',
   // #1788: the kernel functions run in the instance scope themselves.
   ...MATHJS_KERNEL_FUNCTION_NAMES.filter((name) => !RELATIONAL_TYPED_FACTORIES.has(name)),
 ]);
@@ -517,6 +518,33 @@ function withCompatInstanceSurface<T extends (...args: unknown[]) => unknown>(
 /** A function of the functions namespace, for the nested function that a typed error names. */
 function nativeFunctionByName(name: string): unknown {
   return Reflect.get(mathFunctions, name);
+}
+
+/** Translate solver errors while preserving the exact value thrown by a residual callback. */
+function withResidualErrors(fn: (...args: unknown[]) => unknown) {
+  const { wrapped } = {
+    wrapped(this: unknown, ...args: unknown[]): unknown {
+      let callbackError: unknown = {};
+      const callback = args[0];
+      if (typeof callback === 'function') {
+        args[0] = function (this: unknown, ...values: unknown[]) {
+          try {
+            return Reflect.apply(callback, this, values);
+          } catch (error) {
+            callbackError = error;
+            throw error;
+          }
+        };
+      }
+      try {
+        return Reflect.apply(fn, this, args);
+      } catch (error) {
+        throw Object.is(error, callbackError) ? error : toMathjsError(error);
+      }
+    },
+  };
+  copyFunctionSurface(fn, wrapped);
+  return wrapped;
 }
 
 function wrapWithInstanceConfig<T extends (...args: unknown[]) => unknown>(
@@ -958,7 +986,8 @@ export function createCompatInstance(
               mathFunctions.runWithConfig(currentConfig, operation),
               instanceBigNumberClass
             ),
-        })
+        }),
+        2
       );
     })(),
 
@@ -1535,6 +1564,16 @@ export function createCompatInstance(
     copyFunctionSurface(fn, bound);
     flat[name] = bound;
   }
+  // These native extensions are instance-only and share the compat error boundary.
+  const { linsolve, fsolve, root } = flat;
+  if (typeof linsolve === 'function')
+    flat.linsolve = withMathjsErrors(linsolve as (...args: never[]) => unknown);
+  if (typeof fsolve === 'function')
+    flat.fsolve = withResidualErrors(fsolve as (...args: unknown[]) => unknown);
+  if (typeof root === 'function')
+    flat.root =
+      root === fsolve ? flat.fsolve : withResidualErrors(root as (...args: unknown[]) => unknown);
+
   // #1799: the functions that can reach a native ParseError, NumericError or
   // DomainError throw the mathjs error instead.
   const errorBoundaryNames = applyMathjsErrorBoundaries(flat);
