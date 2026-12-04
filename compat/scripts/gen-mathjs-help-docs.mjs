@@ -72,11 +72,11 @@ async function generate() {
     schema,
     ...values.map((value) => (Array.isArray(value) ? value.map(encodeText) : encodeText(value))),
   ]);
-  // A token is '@' followed by a printable character that needs no JSON or template escaping.
-  // Reserve '@@' for a literal '@'.
+  // A token starts with '@'. Use one printable character for the most frequent words and two
+  // for the rest. Reserve '@@' for a literal '@'.
   const wordCodes =
-    '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ' +
-    "!#$%&'()*+,-./:;<=>?[]^_{|}~";
+    '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ' + "!#$%&'()*+,-./:;<=>?[]_{|}";
+  const wordPrefixes = '^~';
   const wordCounts = new Map();
   for (const value of [...texts, ...entries.flatMap((row) => row.slice(2).flat())]) {
     if (typeof value !== 'string') continue;
@@ -84,15 +84,25 @@ async function generate() {
       wordCounts.set(word, (wordCounts.get(word) ?? 0) + 1);
     }
   }
-  const words = Array.from(wordCounts, ([word, count]) => ({
-    word,
-    saved: count * (word.length - 2) - word.length - 3,
-  }))
-    .filter(({ saved }) => saved > 0)
-    .sort((a, b) => b.saved - a.saved)
-    .slice(0, wordCodes.length)
-    .map(({ word }) => word);
-  const tokens = new Map(words.map((word, index) => [word, '@' + wordCodes[index]]));
+  const selectWords = (tokenBytes, count) =>
+    Array.from(wordCounts, ([word, occurrences]) => ({
+      word,
+      saved: occurrences * (word.length - tokenBytes) - word.length - 3,
+    }))
+      .filter(({ saved }) => saved > 0)
+      .sort((a, b) => b.saved - a.saved)
+      .slice(0, count)
+      .map(({ word }) => word);
+  const frequent = selectWords(2, wordCodes.length);
+  for (const word of frequent) wordCounts.delete(word);
+  const words = [...frequent, ...selectWords(3, wordCodes.length * wordPrefixes.length)];
+  const tokens = new Map(
+    words.map((word, index) => {
+      const group = Math.floor(index / wordCodes.length);
+      const prefix = group ? wordPrefixes[group - 1] : '';
+      return [word, '@' + prefix + wordCodes[index % wordCodes.length]];
+    })
+  );
   const packWords = (value) =>
     typeof value === 'string'
       ? value.replace(/@|[A-Za-z]{4,}/g, (word) =>
@@ -110,12 +120,13 @@ async function generate() {
     categories,
     texts: texts.map(packWords),
     wordCodes,
+    wordPrefixes,
     words,
     entries: packedEntries,
   })
     .replaceAll('`', '\\u0060')
     .replaceAll('${', '\\u0024{');
-  return `const data = /* #__PURE__ */ (() => JSON.parse(String.raw\`${packed}\`))() as {\n  fields: string[][];\n  categories: string[];\n  texts: string[];\n  wordCodes: string;\n  words: string[];\n  entries: [string, number | string, ...unknown[]][];\n};\n\nexport default data;\n`;
+  return `const data = /* #__PURE__ */ (() => JSON.parse(String.raw\`${packed}\`))() as {\n  fields: string[][];\n  categories: string[];\n  texts: string[];\n  wordCodes: string;\n  wordPrefixes: string;\n  words: string[];\n  entries: [string, number | string, ...unknown[]][];\n};\n\nexport default data;\n`;
 }
 
 await runGenerator(output, generate, 'gen-mathjs-help-docs.mjs');
