@@ -1817,7 +1817,8 @@ export function createCompatInstance(
   instance.DenseMatrix = compatMatrixConstructors.DenseMatrix;
   instance.SparseMatrix = withSparseConstructorTolerance(
     compatMatrixConstructors.SparseMatrix,
-    readSparseTolerances
+    readSparseTolerances,
+    scopedBignumber
   );
   instance.ImmutableDenseMatrix = compatMatrixConstructors.ImmutableDenseMatrix;
   instance.FibonacciHeap = compatMatrixConstructors.FibonacciHeap;

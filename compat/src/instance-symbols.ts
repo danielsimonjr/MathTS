@@ -3,7 +3,7 @@ import { compatJsonTag } from './json-type-key.js';
 import { CompatDimensionError } from './compat-dimension-error.js';
 import { CompatArgumentsError } from './compat-arguments-error.js';
 import { CompatIndexError } from './compat-index-error.js';
-import { BigNumber } from './bignumber.js';
+import { bindNamedBigNumber } from './bignumber.js';
 import {
   createInstanceBigNumberClass,
   type InstanceBigNumberCtor,
@@ -81,8 +81,9 @@ const CompatIndex = wrapCompatIndexClass(
 const CompatBigNumber = /* #__PURE__ */ createInstanceBigNumberClass(
   () => ({ precision: 64 }),
   undefined,
-  BigNumber
+  true
 );
+bindNamedBigNumber(CompatBigNumber);
 
 const CompatComplex = mathjsComplexProxy(CompatComplexBase, { isNumber, isUnit });
 
