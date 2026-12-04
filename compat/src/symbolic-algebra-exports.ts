@@ -18,43 +18,49 @@ import * as mathFunctions from '@danielsimonjr/mathts-functions';
 import { defaultInstanceMember, defaultInstanceObject } from './named-instance-exports.js';
 import { nodesOnlySimplifyConstant } from './symbolic-algebra.js';
 
-function defaultNodesOnlySimplifyConstant(): (...args: unknown[]) => unknown {
+function namedNodeFolder(): (...args: unknown[]) => unknown {
   return nodesOnlySimplifyConstant(defaultInstanceObject());
 }
 
-/** A function that forwards its calls and its property reads to a default-instance member. */
-function defaultMember<F extends object>(name: string, shape: F): F {
-  return new Proxy(shape, {
-    get: (_target, key) => Reflect.get(defaultInstanceMember(name) as object, key),
-    has: (_target, key) => Reflect.has(defaultInstanceMember(name) as object, key),
-    ownKeys: () => Reflect.ownKeys(defaultInstanceMember(name) as object),
-    getOwnPropertyDescriptor: (_target, key) =>
-      Reflect.getOwnPropertyDescriptor(defaultInstanceMember(name) as object, key),
-    apply: (_target, receiver, args) =>
-      Reflect.apply(defaultInstanceMember(name) as (...args: unknown[]) => unknown, receiver, args),
+type SymbolicName =
+  | 'derivative'
+  | 'leafCount'
+  | 'rationalize'
+  | 'resolve'
+  | 'simplify'
+  | 'simplifyCore'
+  | 'symbolicEqual';
+/** Forward symbolic calls and reads to the default instance, which owns the named rules. */
+function defaultMember<K extends SymbolicName>(name: K): (typeof mathFunctions)[K] {
+  type F = (typeof mathFunctions)[K];
+  const member = () => defaultInstanceMember(name) as F;
+  const forward =
+    <A extends unknown[], R>(operation: (target: F, ...args: A) => R) =>
+    (_target: F, ...args: A) =>
+      operation(member(), ...args);
+  return new Proxy(mathFunctions[name], {
+    get: (_target, key) => member()[key as keyof F],
+    has: forward(Reflect.has),
+    ownKeys: forward(Reflect.ownKeys),
+    getOwnPropertyDescriptor: forward(Reflect.getOwnPropertyDescriptor),
+    apply: forward(Reflect.apply),
+    ...(name === 'simplify' && {
+      set: (target: F, key: PropertyKey, value: unknown, receiver: unknown) =>
+        key === 'rules' && receiver === namedSimplify
+          ? Reflect.set(member(), key, value)
+          : Reflect.set(target, key, value, receiver),
+    }),
   });
 }
 
 const namedDerivative: CompatDerivative = /* #__PURE__ */ defaultMember(
-  'derivative',
-  mathFunctions.derivative
+  'derivative'
 ) as CompatDerivative;
-const namedLeafCount: typeof mathFunctions.leafCount = /* #__PURE__ */ defaultMember(
-  'leafCount',
-  mathFunctions.leafCount
-);
-const namedRationalize: typeof mathFunctions.rationalize = /* #__PURE__ */ defaultMember(
-  'rationalize',
-  mathFunctions.rationalize
-);
-const namedResolve: CompatResolve = /* #__PURE__ */ defaultMember(
-  'resolve',
-  mathFunctions.resolve
-) as CompatResolve;
-const namedSimplify: typeof mathFunctions.simplify = /* #__PURE__ */ defaultMember(
-  'simplify',
-  mathFunctions.simplify
-);
+const namedLeafCount: typeof mathFunctions.leafCount = /* #__PURE__ */ defaultMember('leafCount');
+const namedRationalize: typeof mathFunctions.rationalize =
+  /* #__PURE__ */ defaultMember('rationalize');
+const namedResolve: CompatResolve = /* #__PURE__ */ defaultMember('resolve') as CompatResolve;
+const namedSimplify: typeof mathFunctions.simplify = /* #__PURE__ */ defaultMember('simplify');
 // mathjs creates its named `simplifyConstant` before its parser, so that function has no
 // conversion from a string: a string argument is a type error. The member of an instance
 // accepts a string once the instance has loaded its parser.
@@ -62,21 +68,14 @@ const namedSimplifyConstant: typeof mathFunctions.simplifyConstant = /* #__PURE_
   typeof mathFunctions.simplifyConstant
 >(mathFunctions.simplifyConstant, {
   get: (target, key) =>
-    key === 'length'
-      ? arityDescriptor(target, key)?.value
-      : Reflect.get(defaultNodesOnlySimplifyConstant(), key),
+    key === 'length' ? arityDescriptor(target, key)?.value : Reflect.get(namedNodeFolder(), key),
   getOwnPropertyDescriptor: arityDescriptor,
-  apply: (_target, receiver, args) =>
-    Reflect.apply(defaultNodesOnlySimplifyConstant(), receiver, args),
+  apply: (_target, receiver, args) => Reflect.apply(namedNodeFolder(), receiver, args),
 });
-const namedSimplifyCore: typeof mathFunctions.simplifyCore = /* #__PURE__ */ defaultMember(
-  'simplifyCore',
-  mathFunctions.simplifyCore
-);
-const namedSymbolicEqual: typeof mathFunctions.symbolicEqual = /* #__PURE__ */ defaultMember(
-  'symbolicEqual',
-  mathFunctions.symbolicEqual
-);
+const namedSimplifyCore: typeof mathFunctions.simplifyCore =
+  /* #__PURE__ */ defaultMember('simplifyCore');
+const namedSymbolicEqual: typeof mathFunctions.symbolicEqual =
+  /* #__PURE__ */ defaultMember('symbolicEqual');
 
 export {
   namedDerivative as derivative,

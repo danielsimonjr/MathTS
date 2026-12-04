@@ -1436,7 +1436,7 @@ export function createCompatInstance(
   // #1790, #1846: the symbolic algebra of this instance. Its dependencies are members of the
   // finished instance, read at call time.
   const symbolicAlgebraHolder: { instance?: Record<string, unknown> } = {};
-  const symbolicAlgebra = createSymbolicAlgebra({
+  const { bindRules, simplifyConstantOfNodes, ...symbolicAlgebra } = createSymbolicAlgebra({
     config: currentConfig,
     member: (name) => (symbolicAlgebraHolder.instance ?? flat)[name],
     finishNode: (node) => {
@@ -1703,14 +1703,7 @@ export function createCompatInstance(
       }
       return promoted;
     },
-    simplify: symbolicAlgebra.simplify,
-    simplifyConstant: symbolicAlgebra.simplifyConstant,
-    simplifyCore: symbolicAlgebra.simplifyCore,
-    resolve: symbolicAlgebra.resolve,
-    derivative: symbolicAlgebra.derivative,
-    rationalize: symbolicAlgebra.rationalize,
-    symbolicEqual: symbolicAlgebra.symbolicEqual,
-    leafCount: symbolicAlgebra.leafCount,
+    ...symbolicAlgebra,
   };
   const overriddenNames = Object.keys(compatDefaultOverrides).filter(
     (name) => originalSurface[name] === functionsNamespace[name]
@@ -1892,9 +1885,7 @@ export function createCompatInstance(
   // #1790: the named `simplifyConstant` of mathjs is created before its parser and rejects a string.
   registerNodesOnlySimplifyConstant(
     instance,
-    withMathjsErrors(
-      withCompatInstanceSurface(symbolicAlgebra.simplifyConstantOfNodes, currentConfig, usesOverlay)
-    )
+    withMathjsErrors(withCompatInstanceSurface(simplifyConstantOfNodes, currentConfig, usesOverlay))
   );
   const constantReaders = compatConstantReaders(
     flat,
@@ -2053,6 +2044,8 @@ export function createCompatInstance(
       instanceBigNumberClass,
       { name: key, mathjsTable }
     );
+    if (key === 'simplify' && originalSurface.simplify === mathFunctions.simplify)
+      bindRules(wrapped);
     if (key === 'rotate') {
       return keepSurface(wrapped, (...args: unknown[]) => {
         const value = adoptCompatMatrix(wrapped(...args), instanceMatrixCtors);

@@ -512,6 +512,70 @@ describe('#1790 errors and argument forms', () => {
     }
   });
 
+  it('#2550 reads replacement rules on detached calls and keeps instances isolated', () => {
+    const run = (api: InstanceApi, other: InstanceApi) => {
+      const simplify = api.simplify;
+      const original = simplify.rules;
+      const replacement: unknown[] = [];
+      try {
+        simplify.rules = replacement;
+        const descriptor = Object.getOwnPropertyDescriptor(simplify, 'rules')!;
+        const empty = String(simplify('x + 0'));
+        const explicit = String(simplify('x + 0', original));
+        replacement.push('foo(n) -> bar(n)');
+        return [
+          simplify.rules === replacement,
+          descriptor.value === replacement,
+          descriptor.writable,
+          descriptor.configurable,
+          descriptor.enumerable,
+          empty,
+          explicit,
+          String(simplify('foo(x)')),
+          String(other.simplify('x + 0')),
+        ];
+      } finally {
+        simplify.rules = original;
+      }
+    };
+    const selected = (api: InstanceApi) => {
+      const factories = { ...(api.all as Scope) };
+      delete factories.createBignumber;
+      return api.create(factories);
+    };
+    for (const surface of [
+      ...SURFACES,
+      { compat: compat.default as unknown as InstanceApi, oracle: oracleNamed },
+      { compat: selected(compatNamed), oracle: selected(oracleNamed) },
+    ]) {
+      expect(run(surface.compat, compatNamed.create(compatNamed.all))).toEqual(
+        run(surface.oracle, oracleNamed.create(oracleNamed.all))
+      );
+      expect(String(surface.compat.simplify('x + 0'))).toBe(
+        String(surface.oracle.simplify('x + 0'))
+      );
+    }
+  });
+
+  it('#2550 leaves an imported simplify override independent of the previous function', () => {
+    for (const api of [compatNamed, oracleNamed]) {
+      const math = api.create(api.all);
+      const previous = math.simplify;
+      const original = previous.rules;
+      const replacement = Object.assign((text: string) => text, { rules: [] });
+      Reflect.apply(math.import, math, [{ simplify: replacement }, { override: true }]);
+
+      expect(math.simplify).toBe(replacement);
+      expect(String(math.simplify('x+0'))).toBe('x+0');
+      try {
+        previous.rules = [];
+        expect(String(previous('x+0'))).toBe('x + 0');
+      } finally {
+        previous.rules = original;
+      }
+    }
+  });
+
   it('a rule added to simplify.rules is applied', () => {
     const run = (api: InstanceApi): string => {
       const math = api.create(api.all);

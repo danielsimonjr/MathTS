@@ -324,9 +324,14 @@ function wrapExpressionResult<T>(value: T): T {
   return value;
 }
 
-function projectSelectedEntry(value: unknown, expression: boolean): unknown {
+function projectSelectedEntry(key: string, value: unknown, expression: boolean): unknown {
   if (typeof value !== 'function' || wrappedFunctions.has(value)) return value;
   const inner = value as (this: unknown, ...args: unknown[]) => unknown;
+  if (key === 'simplify') {
+    return new Proxy(inner, {
+      apply: (fn, receiver, args) => runWithMathjsErrors(() => fn.apply(receiver, args)),
+    });
+  }
   if (!expression) return withMathjsErrors(inner);
   const wrapped = withMathjsErrors(function (this: unknown, ...args: unknown[]): unknown {
     return wrapExpressionResult(inner.apply(this, args));
@@ -369,7 +374,7 @@ export function applySelectedBundleErrorBoundaries(
             const value: unknown = read.call(this);
             if (!boundary || callerFactory?.()) return value;
             if (value !== previous) {
-              projected = projectSelectedEntry(value, expression);
+              projected = projectSelectedEntry(key, value, expression);
               previous = value;
             }
             return projected;
@@ -381,7 +386,7 @@ export function applySelectedBundleErrorBoundaries(
     } else if (boundary) {
       Object.defineProperty(surface, key, {
         ...descriptor,
-        value: projectSelectedEntry(descriptor.value, expression),
+        value: projectSelectedEntry(key, descriptor.value, expression),
       });
     }
   }
