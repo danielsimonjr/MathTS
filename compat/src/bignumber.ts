@@ -10,7 +10,10 @@ import {
 } from '@danielsimonjr/mathts-core';
 import { bignumber as nativeBignumber, runWithConfig } from '@danielsimonjr/mathts-functions';
 import { decimalRoundingFromCode, readRadixLiteral } from '@danielsimonjr/mathts-core/internal';
-import { makeDecimalFieldsMutable } from '@danielsimonjr/mathts-core/internal/decimal-fields';
+import {
+  decimalFieldDisplayValue,
+  makeDecimalFieldsMutable,
+} from '@danielsimonjr/mathts-core/internal/decimal-fields';
 import { toCompatComplex } from './mathjs-complex-prototype.js';
 import { isMathjsFraction, mathjsFractionClass } from './mathjs-fraction-class.js';
 import { isBigNumberLike } from './foreign-decimal.js';
@@ -501,7 +504,8 @@ class CompatBigNumber extends NativeBigNumber {
 
   override toString(): string {
     const { toExpNeg, toExpPos } = this.constructor as typeof CompatBigNumber;
-    return super.formatNotation(toExpNeg, toExpPos);
+    const display = decimalFieldDisplayValue(NativeBigNumber, this);
+    return super.formatNotation.call(display ?? this, toExpNeg, toExpPos);
   }
 
   /** Return the largest Decimal value, with positive zero above negative zero. */
@@ -839,7 +843,8 @@ Object.defineProperty(decimalPrototype, 'valueOf', {
 
 Object.defineProperty(decimalPrototype, 'toNumber', {
   value(this: CompatBigNumber): number {
-    const number = NativeBigNumber.prototype.valueOf.call(this);
+    const display = decimalFieldDisplayValue(NativeBigNumber, this);
+    const number = NativeBigNumber.prototype.valueOf.call(display ?? this);
     return negativeZeros.has(this) ? -0 : number;
   },
   writable: true,
