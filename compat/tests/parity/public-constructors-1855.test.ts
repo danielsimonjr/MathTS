@@ -1,6 +1,7 @@
 import * as compat from '@danielsimonjr/mathts-compat';
 import * as mathjs from 'mathjs';
 import { expect, it } from 'vitest';
+import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
 
 type Surface =
   | typeof compat
@@ -9,6 +10,7 @@ type Surface =
   | ReturnType<typeof mathjs.create>;
 const surfaces: [Surface, Surface][] = [
   [compat, mathjs],
+  [compat.default, mathjs.create(mathjs.all)],
   [compat.create(compat.all), mathjs.create(mathjs.all)],
 ];
 const matrixArgs = () => [
@@ -81,4 +83,68 @@ it.each(
     };
     expect(observe(() => construct(actual))).toEqual(observe(() => construct(expected)));
   }
+});
+
+it.each(Object.entries(argumentsFor).filter(([name]) => name.endsWith('Node')))(
+  '%s keeps its owning constructor and prototype',
+  (name, args) => {
+    for (const [actual, expected] of surfaces) {
+      const reflection = (s: Surface) => {
+        const ctor = Reflect.get(s, name);
+        const node = Reflect.construct(ctor, args(s)) as object;
+        const prototype = Object.getPrototypeOf(node);
+        const { value, ...descriptor } = Object.getOwnPropertyDescriptor(prototype, 'constructor')!;
+        return {
+          owner: value === ctor && node.constructor === ctor,
+          prototype: prototype === ctor.prototype,
+          descriptor,
+        };
+      };
+      expect(reflection(actual)).toEqual(reflection(expected));
+    }
+  }
+);
+
+it('preserves constructor ownership through parsed nodes, clones, revival, and subclasses', () => {
+  for (const [actual, expected] of surfaces) {
+    const exercise = (s: Surface) => {
+      const constant = s.ConstantNode as unknown as typeof compat.ConstantNode;
+      const value = new constant(2);
+      const parsed = s.parse('x + 2');
+      const parsedSymbol = Reflect.get(parsed, 'args')[0];
+      const revived = JSON.parse(JSON.stringify(parsed), s.reviver);
+      const operator = s.OperatorNode;
+      class Derived extends constant {}
+      const derived = new Derived(3);
+      return {
+        owner: value.clone().constructor === constant,
+        fromJSON: constant.fromJSON(value.toJSON()).constructor === constant,
+        parsedOwner: parsed.constructor === operator,
+        symbolOwner: parsedSymbol.constructor === s.SymbolNode,
+        revivedOwner: revived.constructor === operator,
+        expression: revived.evaluate({ x: 4 }),
+        subclass: derived.constructor === Derived && derived instanceof constant,
+        subclassValue: derived.evaluate(),
+      };
+    };
+    expect(exercise(actual)).toEqual(exercise(expected));
+  }
+
+  for (const s of [compat, mathjs]) {
+    const factory = Reflect.get(s, 'createConstantNode');
+    const constructor = Reflect.apply(factory, undefined, [
+      { Node: s.Node, isBounded: s.isBounded },
+    ]) as typeof compat.ConstantNode;
+    const node = new constructor(2);
+    expect(constructor).not.toBe(s.ConstantNode);
+    expect(Object.getPrototypeOf(constructor)).toBe(s.Node);
+    expect(node.constructor).toBe(constructor);
+    expect(node.evaluate()).toBe(2);
+  }
+
+  const native = factory_compatBridge.constructors.ConstantNode;
+  expect(new native(2).constructor).toBe(native);
+  const isolated = compat.create(compat.all);
+  expect(isolated.ConstantNode).not.toBe(compat.ConstantNode);
+  expect(isolated.ConstantNode.prototype).not.toBe(compat.ConstantNode.prototype);
 });
