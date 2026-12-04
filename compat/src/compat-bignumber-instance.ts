@@ -30,8 +30,16 @@ type DecimalSettings = Parameters<
   ReturnType<typeof factory_compatBridge.installDecimalConstructorSettings>['set']
 >[0];
 
+type ClonedDecimal = Omit<CompatBigNumberClass, 'toJSON'> & { toJSON(): string };
+type DecimalInput = ConstructorParameters<typeof CompatBigNumber>[0];
+type CloneConstructor = Omit<InstanceBigNumberCtor, 'fromJSON'> & {
+  new (value: DecimalInput): ClonedDecimal;
+  (value: DecimalInput): ClonedDecimal;
+};
+
 /** Callable per-instance BigNumber class with isolated Decimal settings. */
 export type InstanceBigNumberCtor = {
+  clone(settings?: DecimalSettings): CloneConstructor;
   config(settings: DecimalSettings): InstanceBigNumberCtor;
   set(settings: DecimalSettings): InstanceBigNumberCtor;
 } & typeof CompatBigNumber &
@@ -168,6 +176,12 @@ export function createInstanceBigNumberClass(
   }
   factory_compatBridge.installDecimalConstructorSettings(
     Object.assign(Decimal, decimalRoundingConstants)
+  );
+  factory_compatBridge.installDecimalClone(
+    Decimal,
+    CompatBigNumber,
+    INSTANCE_PRECISION_GETTER,
+    decimalRoundingConstants
   );
   Object.defineProperty(Decimal, 'length', { value: 1 });
   Object.defineProperty(Decimal, INSTANCE_PRECISION_GETTER, {

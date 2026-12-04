@@ -363,77 +363,41 @@ class CompatBigNumber extends NativeBigNumber {
     );
   }
 
-  static sqrt(value: DecimalTranscendentalInput): CompatBigNumber {
-    return this.transcendental(value, 'sqrt');
-  }
+  declare static sqrt: (value: DecimalTranscendentalInput) => CompatBigNumber;
 
-  static cbrt(value: DecimalTranscendentalInput): CompatBigNumber {
-    return this.transcendental(value, 'cbrt');
-  }
+  declare static cbrt: (value: DecimalTranscendentalInput) => CompatBigNumber;
 
-  static exp(value: DecimalTranscendentalInput): CompatBigNumber {
-    return this.transcendental(value, 'exp');
-  }
+  declare static exp: (value: DecimalTranscendentalInput) => CompatBigNumber;
 
-  static ln(value: DecimalTranscendentalInput): CompatBigNumber {
-    return this.transcendental(value, 'ln');
-  }
+  declare static ln: (value: DecimalTranscendentalInput) => CompatBigNumber;
 
-  static log10(value: DecimalTranscendentalInput): CompatBigNumber {
-    return this.transcendental(value, 'log10');
-  }
+  declare static log10: (value: DecimalTranscendentalInput) => CompatBigNumber;
 
-  static log2(value: DecimalTranscendentalInput): CompatBigNumber {
-    return this.transcendental(value, 'log2');
-  }
+  declare static log2: (value: DecimalTranscendentalInput) => CompatBigNumber;
 
-  static acos(value: DecimalTranscendentalInput): CompatBigNumber {
-    return this.transcendental(value, 'acos');
-  }
+  declare static acos: (value: DecimalTranscendentalInput) => CompatBigNumber;
 
-  static acosh(value: DecimalTranscendentalInput): CompatBigNumber {
-    return this.transcendental(value, 'acosh');
-  }
+  declare static acosh: (value: DecimalTranscendentalInput) => CompatBigNumber;
 
-  static asin(value: DecimalTranscendentalInput): CompatBigNumber {
-    return this.transcendental(value, 'asin');
-  }
+  declare static asin: (value: DecimalTranscendentalInput) => CompatBigNumber;
 
-  static asinh(value: DecimalTranscendentalInput): CompatBigNumber {
-    return this.transcendental(value, 'asinh');
-  }
+  declare static asinh: (value: DecimalTranscendentalInput) => CompatBigNumber;
 
-  static atan(value: DecimalTranscendentalInput): CompatBigNumber {
-    return this.transcendental(value, 'atan');
-  }
+  declare static atan: (value: DecimalTranscendentalInput) => CompatBigNumber;
 
-  static atanh(value: DecimalTranscendentalInput): CompatBigNumber {
-    return this.transcendental(value, 'atanh');
-  }
+  declare static atanh: (value: DecimalTranscendentalInput) => CompatBigNumber;
 
-  static cos(value: DecimalTranscendentalInput): CompatBigNumber {
-    return this.transcendental(value, 'cos');
-  }
+  declare static cos: (value: DecimalTranscendentalInput) => CompatBigNumber;
 
-  static cosh(value: DecimalTranscendentalInput): CompatBigNumber {
-    return this.transcendental(value, 'cosh');
-  }
+  declare static cosh: (value: DecimalTranscendentalInput) => CompatBigNumber;
 
-  static sin(value: DecimalTranscendentalInput): CompatBigNumber {
-    return this.transcendental(value, 'sin');
-  }
+  declare static sin: (value: DecimalTranscendentalInput) => CompatBigNumber;
 
-  static sinh(value: DecimalTranscendentalInput): CompatBigNumber {
-    return this.transcendental(value, 'sinh');
-  }
+  declare static sinh: (value: DecimalTranscendentalInput) => CompatBigNumber;
 
-  static tan(value: DecimalTranscendentalInput): CompatBigNumber {
-    return this.transcendental(value, 'tan');
-  }
+  declare static tan: (value: DecimalTranscendentalInput) => CompatBigNumber;
 
-  static tanh(value: DecimalTranscendentalInput): CompatBigNumber {
-    return this.transcendental(value, 'tanh');
-  }
+  declare static tanh: (value: DecimalTranscendentalInput) => CompatBigNumber;
 
   static log(
     value: DecimalTranscendentalInput,
@@ -449,33 +413,6 @@ class CompatBigNumber extends NativeBigNumber {
     if (operand.isZero()) return new this(-Infinity);
     if (!operand.isFinite() && !operand.isNegative()) return new this(operand);
     return new this(operand.log(radix));
-  }
-
-  private static transcendental(
-    value: DecimalTranscendentalInput,
-    method:
-      | 'sqrt'
-      | 'cbrt'
-      | 'exp'
-      | 'ln'
-      | 'log10'
-      | 'log2'
-      | 'acos'
-      | 'acosh'
-      | 'asin'
-      | 'asinh'
-      | 'atan'
-      | 'atanh'
-      | 'cos'
-      | 'cosh'
-      | 'sin'
-      | 'sinh'
-      | 'tan'
-      | 'tanh'
-  ): CompatBigNumber {
-    const operand = new this(value);
-    const result = operand[method]();
-    return new this(operand.isZero() && operand.isNegative() && result.isZero() ? '-0' : result);
   }
 
   /** Return the remainder using the Decimal constructor's quotient mode. */
@@ -892,6 +829,7 @@ Object.defineProperty(decimalPrototype, 'toNumber', {
 Object.defineProperty(CompatBigNumber, 'name', { value: 'Decimal', configurable: true });
 
 installDecimalMethodAliases(decimalPrototype);
+factory_compatBridge.installDecimalTranscendentals(CompatBigNumber);
 
 export { CompatBigNumber as BigNumber };
 
