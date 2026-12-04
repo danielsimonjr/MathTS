@@ -10,9 +10,31 @@
  * linear-algebra scope, so the typings of the package do not change with the implementation.
  */
 import type * as mathFunctions from '@danielsimonjr/mathts-functions';
+import type { MathCollection } from '../collection-types.js';
 import type * as shims from '../shims.js';
 import { compatLinalg } from './index.js';
 import type { Fn } from './types.js';
+
+/** Lower and upper triangular factors with their row permutation. */
+export interface LUDecomposition {
+  L: MathCollection;
+  U: MathCollection;
+  p: number[];
+}
+
+/** Orthogonal and upper triangular factors. */
+export interface QRDecomposition {
+  Q: MathCollection;
+  R: MathCollection;
+}
+
+/** Schur vectors and the quasi-triangular Schur form. */
+export interface SchurDecomposition {
+  U: MathCollection;
+  T: MathCollection;
+}
+
+type Decompose<TResult> = (matrix: MathCollection) => TResult;
 
 /** The result of `eigs`: the eigenvalues and, unless switched off, the eigenvectors. */
 type EigsFn = (...args: unknown[]) => {
@@ -30,15 +52,17 @@ export const inv = compatLinalg.inv as unknown as typeof mathFunctions.inv;
 export const kron = compatLinalg.kron as unknown as typeof mathFunctions.kron;
 export const lsolve = compatLinalg.lsolve as unknown as typeof mathFunctions.lsolve;
 export const lsolveAll = compatLinalg.lsolveAll as unknown as typeof mathFunctions.lsolveAll;
-export const lup = compatLinalg.lup as unknown as typeof mathFunctions.lup;
+export const lup = compatLinalg.lup as unknown as Decompose<LUDecomposition> &
+  typeof mathFunctions.lup;
 export const lusolve = compatLinalg.lusolve as unknown as typeof mathFunctions.lusolve;
 export const lyap: Fn = compatLinalg.lyap;
 export const pinv = compatLinalg.pinv as unknown as typeof mathFunctions.pinv;
-export const qr = compatLinalg.qr as unknown as typeof mathFunctions.qr;
+export const qr = compatLinalg.qr as unknown as Decompose<QRDecomposition> &
+  typeof mathFunctions.qr;
 export const rotate = compatLinalg.rotate as unknown as typeof mathFunctions.rotate;
 export const rotationMatrix =
   compatLinalg.rotationMatrix as unknown as typeof mathFunctions.rotationMatrix;
-export const schur: Fn = compatLinalg.schur;
+export const schur = compatLinalg.schur as Decompose<SchurDecomposition> & Fn;
 export const slu = compatLinalg.slu as unknown as typeof mathFunctions.slu;
 export const sqrtm = compatLinalg.sqrtm as unknown as typeof mathFunctions.sqrtm;
 export const sylvester: Fn = compatLinalg.sylvester;

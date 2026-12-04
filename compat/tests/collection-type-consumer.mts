@@ -2,6 +2,12 @@ import {
   all,
   bignumber,
   create,
+  lup,
+  qr,
+  schur,
+  type LUDecomposition,
+  type QRDecomposition,
+  type SchurDecomposition,
   Fraction,
   fraction,
   matrix as makeMatrix,
@@ -46,3 +52,20 @@ export const rational: Fraction = fraction(2n, 3n);
 export const rationalSum: Fraction = new Fraction(2, 3).add(1).clone();
 export const rationalMatrix: Matrix<Fraction> = makeMatrix([rationalSum]);
 export const rationalFromInstance: Fraction = create(all).fraction(bignumber('0.25'));
+
+const configured = create(all);
+const lu: LUDecomposition = lup(matrixNumbers);
+const orthogonal: QRDecomposition = configured.qr(numericMatrix);
+const triangular: SchurDecomposition = schur(numericMatrix);
+export const rowOrder: number[] = lu.p;
+export const factors: MathCollection[] = [
+  lu.L,
+  lu.U,
+  orthogonal.Q,
+  orthogonal.R,
+  triangular.U,
+  triangular.T,
+  configured.lup(numericMatrix).L,
+  qr(matrixNumbers).R,
+  configured.schur(matrixNumbers).T,
+];
