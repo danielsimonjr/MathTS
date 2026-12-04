@@ -1,3 +1,4 @@
+import { quantileSeq } from '@danielsimonjr/mathts-compat';
 import {
   all,
   bignumber,
@@ -126,6 +127,19 @@ export const numerator: bigint = num(fraction(-3, 4));
 export const denominator: bigint = create(all).den(bignumber('-0.75'));
 export const numeratorArray: MathArray<bigint> = create(all).num([[fraction(1, 2)]]);
 export const denominatorMatrix: Matrix<bigint> = den(makeMatrix([fraction(3, 4)]));
+
+export const quartile: number = quantileSeq(
+  [
+    [1, 2],
+    [3, 4],
+  ],
+  0.75
+);
+export const quantileSteps: number[] = create(all).quantileSeq([1, 2, 3], 2);
+export const decimalQuartile: BigNumber = quantileSeq([bignumber(1), bignumber(2)], 0.75);
+export function variableQuantile(probability: number): number | number[] | undefined {
+  return quantileSeq([1, 2, 3], probability);
+}
 
 export const mathValues: MathType[] = [
   1,

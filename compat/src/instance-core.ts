@@ -330,6 +330,7 @@ interface MathInstanceOverrides {
   atan2: typeof baseShims.atan2;
 
   // Statistics
+  quantileSeq: import('./compat-statistics-types.js').CompatQuantile;
   median: CompatMedian;
   mode: CompatMode;
   sum: typeof baseShims.sum;

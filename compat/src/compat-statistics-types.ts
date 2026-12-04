@@ -10,6 +10,36 @@ export type CompatMedian = {
 } & typeof median &
   ((first: number | BigNumber, ...rest: (number | BigNumber)[]) => number | BigNumber);
 
+type QuantileScalar<T extends MathScalarType> = T extends number
+  ? number
+  : T extends BigNumber
+    ? BigNumber
+    : T extends UnitInstance
+      ? UnitInstance
+      : MathScalarType;
+
+type QuantileResult<P extends number, T> = number extends P
+  ? T | T[] | undefined
+  : P extends 0 | 1
+    ? T
+    : `${P}` extends `${bigint}`
+      ? T[]
+      : T;
+
+/** Numeric probabilities select one quantile; integer counts above one select an array. */
+export type CompatQuantile = {
+  <T extends MathScalarType, P extends number>(
+    data: MathCollection<T>,
+    probabilityOrCount: P,
+    sorted?: boolean
+  ): QuantileResult<P, QuantileScalar<T>>;
+  (
+    data: MathCollection,
+    probabilityOrCount: BigNumber,
+    sorted?: boolean
+  ): BigNumber | BigNumber[] | undefined;
+} & typeof import('@danielsimonjr/mathts-functions').quantileSeq;
+
 /** The modes of a scalar sample are always returned as an array, including ties. */
 export type CompatMode = {
   <T extends MathScalarType>(values: MathArray<T>): T[];
