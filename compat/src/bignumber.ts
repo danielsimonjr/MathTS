@@ -967,7 +967,7 @@ for (const op of ['add', 'subtract', 'multiply', 'divide'] as const) {
       const right = arg instanceof CompatBigNumber ? arg : undefined;
       let ctor: typeof CompatBigNumber | undefined;
       let leftHole = hasSingleCoefficientHole(this.d);
-      const words = op !== 'divide' ? right?.d : undefined;
+      const words = right?.d;
       if (
         right &&
         words &&
@@ -975,7 +975,9 @@ for (const op of ['add', 'subtract', 'multiply', 'divide'] as const) {
         hasValidLeadingCoefficientHole(this.d) &&
         (this.s === 1 || this.s === -1) &&
         (right.s === 1 || right.s === -1) &&
-        !(words as (number | undefined)[]).includes(undefined)
+        !(words as (number | undefined)[]).includes(undefined) &&
+        (op !== 'divide' ||
+          words.every((word) => Number.isInteger(word) && word >= 0 && word < 1e7))
       ) {
         ctor = this.constructor as typeof CompatBigNumber;
         if (right.e >= ctor.minE && right.e <= ctor.maxE) {
