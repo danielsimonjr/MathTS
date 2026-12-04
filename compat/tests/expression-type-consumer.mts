@@ -12,6 +12,8 @@ import {
   compile,
   create,
   evaluate,
+  derivative,
+  resolve,
   parse,
   parser,
   type Parser,
@@ -78,3 +80,8 @@ export function rangeEnd(value: unknown): MathNode | undefined {
     ? value.content.end
     : undefined;
 }
+
+export const substituted: MathNode = resolve('x + y', { x: 2 });
+export const substitutions: MathNode[] = configured.resolve([node, 'x*x'], new Map([['x', 2]]));
+export const differentiated: MathNode = derivative(node, 'x', { simplify: false });
+export const derivativeValue = configured.derivative('x^3 + x^2', 'x').evaluate({ x: 2 });

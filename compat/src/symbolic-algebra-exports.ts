@@ -13,6 +13,7 @@
  * One name per line, in sorted order.
  */
 import { arityDescriptor } from './constructors-without-new.js';
+import type { CompatDerivative, CompatResolve } from './expression-types.js';
 import * as mathFunctions from '@danielsimonjr/mathts-functions';
 import { defaultInstanceMember, defaultInstanceObject } from './named-instance-exports.js';
 import { nodesOnlySimplifyConstant } from './symbolic-algebra.js';
@@ -34,10 +35,10 @@ function defaultMember<F extends object>(name: string, shape: F): F {
   });
 }
 
-const namedDerivative: typeof mathFunctions.derivative = /* #__PURE__ */ defaultMember(
+const namedDerivative: CompatDerivative = /* #__PURE__ */ defaultMember(
   'derivative',
   mathFunctions.derivative
-);
+) as CompatDerivative;
 const namedLeafCount: typeof mathFunctions.leafCount = /* #__PURE__ */ defaultMember(
   'leafCount',
   mathFunctions.leafCount
@@ -46,10 +47,10 @@ const namedRationalize: typeof mathFunctions.rationalize = /* #__PURE__ */ defau
   'rationalize',
   mathFunctions.rationalize
 );
-const namedResolve: typeof mathFunctions.resolve = /* #__PURE__ */ defaultMember(
+const namedResolve: CompatResolve = /* #__PURE__ */ defaultMember(
   'resolve',
   mathFunctions.resolve
-);
+) as CompatResolve;
 const namedSimplify: typeof mathFunctions.simplify = /* #__PURE__ */ defaultMember(
   'simplify',
   mathFunctions.simplify
