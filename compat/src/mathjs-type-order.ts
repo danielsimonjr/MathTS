@@ -43,5 +43,3 @@ export const MATHJS_TYPE_ORDER: readonly string[] = [
   'Object',
 ];
 
-/** MathJS's typed-function registry also assigns index zero to the `any` type. */
-export const MATHJS_TYPE_ORDER_WITH_ANY: readonly string[] = ['any', ...MATHJS_TYPE_ORDER];
