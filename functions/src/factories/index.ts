@@ -3406,12 +3406,34 @@ function selectedMatrixFromVectors(
   return factory(base.fn, base.dependencies, (deps: Record<string, unknown>) => {
     const typed = deps.typed as TypedBuilder;
     const matrix = deps.matrix as (data: unknown) => unknown;
-    const construct = base(deps);
-    return typed(base.fn, {
-      '...Array': (vectors: unknown[][]) => construct(...vectors),
-      '...Matrix': (vectors: { toArray(): unknown[] }[]) =>
-        matrix(construct(...vectors.map((vector) => vector.toArray()))),
-    });
+    const construct = base(deps) as unknown as {
+      signatures: { '...any': (vectors: unknown[]) => unknown };
+    };
+    const assemble = construct.signatures['...any'];
+    return new Proxy(
+      typed(base.fn, {
+        '...Array': assemble,
+        '...Matrix': (vectors: { toArray(): unknown[] }[]) =>
+          matrix(assemble(vectors.map((vector) => vector.toArray()))),
+      }),
+      {
+        apply(target, receiver, vectors: unknown[]) {
+          // Keep implicit conversions local to this selected factory.
+          const mixed = vectors.some(Array.isArray) && vectors.every(checks.isCollection);
+          return Reflect.apply(
+            target,
+            receiver,
+            mixed
+              ? vectors.map((vector) =>
+                  checks.isMatrix(vector)
+                    ? (vector as typeof vector & { toArray(): unknown[] }).toArray()
+                    : vector
+                )
+              : vectors
+          );
+        },
+      }
+    );
   });
 }
 
