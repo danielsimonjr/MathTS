@@ -81,8 +81,7 @@ it('matches variadic throw shape for unsupported scalar operands', () => {
     compareFamily(
       name,
       (_surface, width) => {
-        const args = Array.from({ length: width }, () => 1);
-        args[1] = 'not numeric';
+        const args = Array.from({ length: width }, (_, index) => (index === 1 ? 'not numeric' : 1));
         return args;
       },
       true
