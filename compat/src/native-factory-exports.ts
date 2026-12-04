@@ -1,7 +1,10 @@
 import { createCompatArg } from './mathjs-parity-g02.js';
 import { DenseMatrix } from '@danielsimonjr/mathts-matrix';
 import { BigNumber } from './bignumber.js';
-import { createInstanceBigNumberClass } from './compat-bignumber-instance.js';
+import {
+  createInstanceBigNumberClass,
+  selectedDecimalConstructors,
+} from './compat-bignumber-instance.js';
 import type { MathJSConfig } from './config-types.js';
 import { mathjsFractionClass } from './mathjs-fraction-class.js';
 import { compatFractionFnExport } from './mathjs-compat-fraction.js';
@@ -25,6 +28,7 @@ import { compatJsonTag } from './json-type-key.js';
 import { instanceSymbols } from './instance-symbols.js';
 import { createCompatPartitionSelect as mathjsCreatePartitionSelect } from './compat-partition-select.js';
 import { createCompatFlatten as mathjsCreateFlatten } from './compat-flatten.js';
+import { createMathjsMedian, createMathjsQuantileSeq } from './mathjs-statistics.js';
 
 import { compatReplacer as replacer, reviveWithClasses } from './serialization.js';
 import { createConcatForShim } from './compat-concat-typed.js';
@@ -256,16 +260,20 @@ const createBigNumberClass: ConstructorFactory<(typeof instanceSymbols)['BigNumb
         event: string,
         listener: (current: MathJSConfig, previous: MathJSConfig) => void
       ) => void;
-    }) =>
-      config === factory_compatBridge.liveConfig
-        ? instanceSymbols.BigNumber
-        : createInstanceBigNumberClass(
-            () => (typeof config === 'function' ? config() : config),
-            (sync) =>
-              on?.('config', (current, previous) => {
-                if (current.precision !== previous.precision) sync();
-              })
-          ),
+    }) => {
+      const Decimal =
+        config === factory_compatBridge.liveConfig
+          ? instanceSymbols.BigNumber
+          : createInstanceBigNumberClass(
+              () => (typeof config === 'function' ? config() : config),
+              (sync) =>
+                on?.('config', (current, previous) => {
+                  if (current.precision !== previous.precision) sync();
+                })
+            );
+      selectedDecimalConstructors.add(Decimal);
+      return Decimal;
+    },
     { isClass: true }
   );
 
@@ -4245,7 +4253,17 @@ function withSelectedMedianErrors<
 }
 
 const mathjsCreateMedian: CompatFactoryExports['createMedian'] =
-  /* #__PURE__ */ withSelectedMedianErrors(factories.createMedian, 'median');
+  /* #__PURE__ */ withSelectedMedianErrors(
+    /* #__PURE__ */ factory(
+      factories.createMedian.fn,
+      ['typed', 'add', 'unaryPlus', 'divide', 'compare', 'partitionSelect'],
+      (scope: Record<string, unknown>) =>
+        createMathjsMedian((name) => scope[name]) as ReturnType<
+          CompatFactoryExports['createMedian']
+        >
+    ),
+    'median'
+  );
 const medianDependencies: UnaryBundle<'createMedian'> & {
   addDependencies: typeof addDependencies;
   compareDependencies: typeof compareDependencies;
@@ -4316,8 +4334,14 @@ const stdDependencies: UnaryBundle<'createStd'> & {
   createStd: mathjsCreateStd,
 };
 
-const mathjsCreateQuantileSeq: CompatFactoryExports['createQuantileSeq'] =
-  /* #__PURE__ */ withSelectedSignatureEdits(factories.createQuantileSeq);
+const mathjsCreateQuantileSeq: CompatFactoryExports['createQuantileSeq'] = /* #__PURE__ */ factory(
+  factories.createQuantileSeq.fn,
+  factories.createQuantileSeq.dependencies,
+  (scope: Record<string, unknown>) =>
+    createMathjsQuantileSeq((name) => scope[name]) as ReturnType<
+      CompatFactoryExports['createQuantileSeq']
+    >
+);
 const quantileSeqDependencies: UnaryBundle<'createQuantileSeq'> & {
   bignumberDependencies: typeof bignumberDependencies;
   addDependencies: typeof addDependencies;

@@ -230,3 +230,67 @@ it('updates, deletes, and reinserts sparse cells in MathJS column order', () => 
     expect(snapshot(revived)).toEqual(snapshot(revivedOracle));
   }
 });
+
+it('exposes MathJS matrix constructor signatures and preserves copied storage', () => {
+  const generate = ([row, col]: number[]) => row + col + 1;
+  const array = [
+    [1, 0],
+    [0, 2],
+  ];
+  const cases = [
+    ['', []],
+    ['string', ['sparse']],
+    ['string,string', ['sparse', 'number']],
+    ['Array', [array]],
+    ['Matrix', []],
+    ['Array,string', [array, 'sparse']],
+    ['Matrix,string', ['sparse']],
+    ['Matrix,string', ['dense']],
+    ['Array,string,string', [array, 'sparse', 'number']],
+    ['Matrix,string,string', ['sparse', 'number']],
+  ] as const;
+  for (const [actual, expected] of [
+    [compat, mathjs],
+    [compat.create(compat.all), mathjs.create(mathjs.all)],
+  ] as const) {
+    const signatures = Reflect.get(actual.matrix, 'signatures');
+    const reference = Reflect.get(expected.matrix, 'signatures');
+    expect(Object.keys(signatures)).toEqual(Object.keys(reference));
+    const actualInput = Reflect.apply(actual.matrixFromFunction, undefined, [
+      [2, 2],
+      generate,
+      'sparse',
+      'number',
+    ]);
+    const expectedInput = Reflect.apply(expected.matrixFromFunction, undefined, [
+      [2, 2],
+      generate,
+      'sparse',
+      'number',
+    ]);
+    for (const [key, args] of cases) {
+      const matrixInput = key.startsWith('Matrix');
+      const result = signatures[key](...(matrixInput ? [actualInput, ...args] : args));
+      const referenceResult = reference[key](...(matrixInput ? [expectedInput, ...args] : args));
+      expect(signatures[key].length).toBe(reference[key].length);
+      expect(JSON.stringify(result)).toEqual(JSON.stringify(referenceResult));
+      if (matrixInput) {
+        expect(result).not.toBe(actualInput);
+        result.set([0, 0], 88);
+        expect(JSON.stringify(actualInput)).toEqual(JSON.stringify(expectedInput));
+      }
+    }
+  }
+});
+
+it('uses the owning instance tolerance in direct sparse matrix construction', () => {
+  const lenient = compat.create(compat.all, { absTol: 0.01 });
+  const strict = compat.create(compat.all, { absTol: 0.00001 });
+  const expected = mathjs.create(mathjs.all, { absTol: 0.01 });
+  const arrays = [[0.001, 1]];
+  const fromArray = (api: typeof lenient | typeof expected) =>
+    Reflect.get(api.matrix, 'signatures')['Array,string'](arrays, 'sparse');
+  expect(JSON.stringify(fromArray(lenient))).toEqual(JSON.stringify(fromArray(expected)));
+  expect(fromArray(strict).toArray()).toEqual(arrays);
+  expect(fromArray(lenient).toArray()).toEqual([[0, 1]]);
+});

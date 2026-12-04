@@ -13,8 +13,10 @@
  * adapter is defined.
  */
 import * as mathFunctions from '@danielsimonjr/mathts-functions';
+import { sharedKernelFunction } from './mathjs-shared-kernel.js';
 import { deepMap } from '@danielsimonjr/mathts-core/internal';
-import { withCompatComplexResults } from './complex-results.js';
+import { createCompatGamma } from './gamma.js';
+import { instanceSymbols } from './instance-symbols.js';
 import { setFunctionMetadata } from './function-metadata.js';
 import { runWithMathjsErrors, withMathjsErrors, withNamedTypedErrors } from './error-mapping.js';
 import { keepSurface } from './mathjs-parity-g02.js';
@@ -25,7 +27,7 @@ function typedBoundary<F extends (...args: never[]) => unknown>(fn: F): F {
 }
 
 const columnBoundary: typeof mathFunctions.column = /* #__PURE__ */ typedBoundary(
-  /* #__PURE__ */ withNamedTypedErrors(mathFunctions.column)
+  /* #__PURE__ */ withNamedTypedErrors(mathFunctions.column, sharedKernelFunction)
 );
 const factorialBoundary: typeof mathFunctions.factorial = /* #__PURE__ */ (() => {
   const typed = createDefaultCompatRegistry() as ReturnType<
@@ -46,7 +48,7 @@ const factorialBoundary: typeof mathFunctions.factorial = /* #__PURE__ */ (() =>
   return factorial as typeof mathFunctions.factorial;
 })();
 const gammaBoundary: typeof mathFunctions.gamma = /* #__PURE__ */ typedBoundary(
-  /* #__PURE__ */ withCompatComplexResults(mathFunctions.gamma)
+  /* #__PURE__ */ createCompatGamma(instanceSymbols.BigNumber)
 );
 const invBoundary: typeof mathFunctions.inv = /* #__PURE__ */ typedBoundary(mathFunctions.inv);
 const lsolveBoundary: typeof mathFunctions.lsolve = /* #__PURE__ */ typedBoundary(
@@ -61,7 +63,7 @@ const lusolveBoundary: typeof mathFunctions.lusolve = /* #__PURE__ */ typedBound
 );
 const pinvBoundary: typeof mathFunctions.pinv = /* #__PURE__ */ typedBoundary(mathFunctions.pinv);
 const rowBoundary: typeof mathFunctions.row = /* #__PURE__ */ typedBoundary(
-  /* #__PURE__ */ withNamedTypedErrors(mathFunctions.row)
+  /* #__PURE__ */ withNamedTypedErrors(mathFunctions.row, sharedKernelFunction)
 );
 const sluBoundary: typeof mathFunctions.slu = /* #__PURE__ */ typedBoundary(mathFunctions.slu);
 const sqrtmBoundary: typeof mathFunctions.sqrtm = /* #__PURE__ */ typedBoundary(

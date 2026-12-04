@@ -1,3 +1,5 @@
+import { createCompatGamma } from './gamma.js';
+import { withMatrixConstructorSignatures } from './compat-matrix-factory.js';
 import { withShapeBigintDimensions, type ShapeRegistry } from './compat-shape-bigint.js';
 import {
   namedHasNumericValue,
@@ -113,7 +115,6 @@ import * as mathFunctions from '@danielsimonjr/mathts-functions';
 import {
   createCompatArg,
   createCompatErfExpression,
-  createCompatGammaBigNumberGuard,
   keepSurface,
   createForeignScalarConverter,
   FRACTION_TO_BIGNUMBER_ERROR,
@@ -129,11 +130,7 @@ import {
   adoptCompatMatrix,
   promoteToCompatMatrix,
 } from './compat-matrix-model.js';
-import {
-  createCompatNumeric,
-  createCompatRandomInstance,
-  withMatrixMapHintOnUnary,
-} from './mathjs-parity-errors.js';
+import { createCompatNumeric, createCompatRandomInstance } from './mathjs-parity-errors.js';
 import { isComplex } from '@danielsimonjr/mathts-core';
 import { createCompatSubsetG09, installG09BridgeMatrixSubsetPatch } from './mathjs-parity-g09.js';
 import { createSymbolicAlgebra, registerNodesOnlySimplifyConstant } from './symbolic-algebra.js';
@@ -680,10 +677,6 @@ export function createCompatInstance(
   }
 
   const compatErf = createCompatErfExpression(mathFunctions.erf as (...args: unknown[]) => unknown);
-  const compatGamma = createCompatGammaBigNumberGuard(
-    mathFunctions.gamma as (...args: unknown[]) => unknown,
-    convertForeignScalar
-  );
   installG09BridgeMatrixSubsetPatch(mathFunctions.matrix([]));
   const compatSubset = createCompatSubsetG09(
     mathFunctions.subset as (...args: never[]) => unknown,
@@ -888,7 +881,9 @@ export function createCompatInstance(
     complex: baseShims.complex,
     fraction: baseShims.fraction,
     bignumber: scopedBignumber,
-    matrix: withSparseFactoryTolerance(baseShims.matrix, readSparseTolerances, true),
+    matrix: withMatrixConstructorSignatures(
+      withSparseFactoryTolerance(baseShims.matrix, readSparseTolerances, true)
+    ),
     sparse: withSparseFactoryTolerance(baseShims.sparse, readSparseTolerances),
     // mathjs rejects a BigNumber symbolic order before the numeric kernel.
     // A real SparseMatrix (sparse() clones) reaches that check; a BigNumber
@@ -1163,7 +1158,7 @@ export function createCompatInstance(
     bernoulli: compatBernoulli,
     erf: compatErf,
     factorial: compatFactorial,
-    gamma: withMatrixMapHintOnUnary('gamma', withFractionRejection(compatGamma, 1)),
+    gamma: createCompatGamma(instanceBigNumberClass),
     nthRoots: namedCompatNthRoots,
     // #1587: count of a boolean is the string length; size/inv take one argument.
     count: withCountBoolean(mathFunctions.count),
@@ -1219,44 +1214,28 @@ export function createCompatInstance(
     lgamma: namedLgamma,
     typeOf: withFixedArity('typeOf', 1, mathFunctions.typeOf),
     number: (() => {
+      const convert = (value: unknown) =>
+        typeof value === 'string' ? parseMathjsNumberLiteral(value) : mathFunctions.number(value);
       const number = Object.assign(
         mathFunctions.factory_compatBridge.createCompatTyped()('number', {
           '': () => 0,
-          'number | BigNumber | bigint | Fraction | Unit | string | Array | Matrix | null | boolean':
-            (value: unknown) =>
-              typeof value === 'string'
-                ? parseMathjsNumberLiteral(value)
-                : mathFunctions.number(value),
-          'Unit, Unit | string | boolean': (
+          'number | string | BigNumber | bigint | Fraction | Unit | null | boolean': convert,
+          'Unit, string | Unit | boolean': (
             value: { toNumeric(unit: unknown): unknown },
             unit: unknown
           ) => Number(value.toNumeric(typeof unit === 'boolean' ? String(unit) : unit)),
+          'Array | Matrix': convert,
         }),
         { fromJSON: (mathFunctions.number as { fromJSON?: unknown }).fromJSON }
       );
-      const wrapped = keepSurface(number, (...args: unknown[]) => {
+      delete number.signatures.boolean;
+      delete number.signatures['Unit,boolean'];
+      return keepSurface(number, (...args: unknown[]) => {
         const [value] = args;
         if (args.length === 1 && (isBigNumberLike(value) || isMathjsFraction(value))) {
           return mathFunctions.number(value);
         }
         return number(...args);
-      });
-      const signatures = number.signatures;
-      return Object.assign(wrapped, {
-        signatures: {
-          '': signatures[''],
-          number: signatures.number,
-          string: signatures.string,
-          BigNumber: signatures.BigNumber,
-          bigint: signatures.bigint,
-          Fraction: signatures.Fraction,
-          Unit: signatures.Unit,
-          null: signatures.null,
-          'Unit,string': signatures['Unit,string'],
-          'Unit,Unit': signatures['Unit,Unit'],
-          Array: signatures.Array,
-          Matrix: signatures.Matrix,
-        },
       });
     })(),
     numeric: createCompatNumeric(mathFunctions.numeric as (...args: unknown[]) => unknown),
@@ -1477,7 +1456,7 @@ export function createCompatInstance(
     copyFunctionSurface(raw as (...args: unknown[]) => unknown, surfaced);
     flat[key] = surfaced;
   }
-  flat.diag = withCompatInstanceSurface(
+  const diag = withCompatInstanceSurface(
     createCompatDiag((...args) => {
       const value = args[0];
       const matrix = value as { size?: () => number[] };
@@ -1491,6 +1470,14 @@ export function createCompatInstance(
     currentConfig,
     usesOverlay
   );
+  flat.diag = Object.assign(diag, {
+    signatures: Object.fromEntries(
+      Object.entries(compatDiag.signatures).map(([key, signature]) => [
+        key,
+        setFunctionMetadata((...args: unknown[]) => diag(...args), 'length', signature.length),
+      ])
+    ),
+  });
   flat.Unit = localUnits.Unit;
   // #1791 / #1843: the mathjs 15.3.0 linear algebra (see mathjs-linalg/scope.ts).
   // The BigNumbers of a part become the BigNumbers of the instance; `map` of a matrix gives

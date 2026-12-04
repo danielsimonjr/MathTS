@@ -191,8 +191,6 @@ const forwardedFloor: Arithmetic.CompatTypedArithmetic = /* #__PURE__ */ forward
 const forwardedFix: Arithmetic.CompatTypedArithmetic = /* #__PURE__ */ forward('fix');
 const forwardedRound: Arithmetic.CompatTypedArithmetic = /* #__PURE__ */ forward('round');
 export const namedErf: Reexports['erf'] = /* #__PURE__ */ forward('erf', 'name');
-export const namedGamma: typeof import('./error-boundary-exports.js').gamma =
-  /* #__PURE__ */ forward('gamma');
 
 export const namedCompareNatural: Reexports['compareNatural'] =
   /* #__PURE__ */ forward('compareNatural');
@@ -328,6 +326,8 @@ export const namedVariance: typeof import('./shims.js').variance =
   /* #__PURE__ */ forward('variance');
 export const namedRange: (...args: unknown[]) => unknown = /* #__PURE__ */ forward('range');
 export const namedMedian: Reexports['median'] = /* #__PURE__ */ forward('median');
+export const namedQuantileSeq: typeof import('@danielsimonjr/mathts-functions').quantileSeq =
+  /* #__PURE__ */ forward('quantileSeq');
 export const namedProd: Reexports['prod'] = /* #__PURE__ */ forward('prod');
 export const namedCumsum: Reexports['cumsum'] = /* #__PURE__ */ forward('cumsum');
 

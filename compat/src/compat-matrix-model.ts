@@ -876,7 +876,16 @@ export function wrapCompatDenseMatrixClass(
 
 /** Wraps the mathjs FibonacciHeap constructor for compat type/layout parity (#1785). */
 export function wrapCompatFibonacciHeapClass(NativeFibonacci: MatrixCtor): MatrixCtor {
-  return newOperatorGuard(NativeFibonacci as unknown as CompatClass) as MatrixCtor;
+  return new Proxy(newOperatorGuard(NativeFibonacci as unknown as CompatClass), {
+    construct(target, args, newTarget) {
+      const heap = Reflect.construct(target, args, newTarget);
+      Object.defineProperties(heap, {
+        type: { enumerable: false },
+        isFibonacciHeap: { enumerable: false },
+      });
+      return heap;
+    },
+  }) as MatrixCtor;
 }
 
 const IMMUTABLE_METHODS_ON_DENSE = [

@@ -435,15 +435,15 @@ export function installMathjsTypedErrors(typed: TypedRegistryLike): void {
       (isArray?.(args[0]) === true || isMatrix?.(args[0]) === true) &&
       signatures.length > 0
     ) {
-      throw Object.assign(
-        new TypeError(
-          `Function '${name}' doesn't apply to matrices. To call it elementwise on a matrix 'M', try 'map(M, ${name})'.`
-        ),
-        { data: error.data }
-      );
+      throw Object.assign(new TypeError(matrixHintMessage(name)), { data: error.data });
     }
     throw error;
   };
+}
+
+/** The MathJS diagnostic for an unsupported unary collection call. */
+export function matrixHintMessage(name: string): string {
+  return `Function '${name}' doesn't apply to matrices. To call it elementwise on a matrix 'M', try 'map(M, ${name})'.`;
 }
 
 interface FactoryTypedRegistry extends TypedRegistryLike {
@@ -800,7 +800,11 @@ export function toMathjsTypedError(
       own ? args : [],
       index
     );
-    if (useKernelOrder || sameMembers(rebuilt, expected)) {
+    if (
+      useKernelOrder ||
+      (index === 1 && referenceSignatures && data.category === 'tooFewArgs') ||
+      sameMembers(rebuilt, expected)
+    ) {
       expected = rebuilt;
     }
   }
@@ -851,7 +855,11 @@ export function toMathjsTypedError(
       own && isChainValue(args[index]) ? ['Chain'] : data.actual,
       identifier
     );
-    message = `Unexpected type of argument in function ${name} (expected: ${expected.join(' or ')}, actual: ${actual.join(' | ')}, index: ${index})`;
+    const unaryCollection =
+      own && args.length === 1 && (actual.includes('Array') || actual.includes('Matrix'));
+    message = unaryCollection
+      ? matrixHintMessage(name)
+      : `Unexpected type of argument in function ${name} (expected: ${expected.join(' or ')}, actual: ${actual.join(' | ')}, index: ${index})`;
     next = { category: 'wrongType', fn: name, index, actual, expected };
   } else {
     message = `Too few arguments in function ${name} (expected: ${expected.join(' or ')}, index: ${index})`;

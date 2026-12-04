@@ -3,6 +3,7 @@
  */
 
 import { isUnit } from '@danielsimonjr/mathts-core';
+import { defineLazyTypedSurface, setFunctionMetadata } from './function-metadata.js';
 import { clone } from '@danielsimonjr/mathts-core/internal';
 import { factory_compatBridge, numeric } from '@danielsimonjr/mathts-functions';
 import {
@@ -102,19 +103,33 @@ function rejectInvalidMatrixArg(value: unknown): void {
 
 let matrixArgumentDiagnostic: MatrixFn | undefined;
 
-function createMatrixArgumentDiagnostic(): MatrixFn {
+function createMatrixTyped(construct: MatrixFn = () => undefined): MatrixFn {
   const typed = factory_compatBridge.createCompatTyped();
   typed.addTypes([{ name: 'identifier', test: isMathjsIdentifierValue }], 'string');
   typed.addConversion({ from: 'boolean', to: 'string', convert: String }, { override: true });
   installMathjsTypedErrors(typed as unknown as TypedRegistryLike);
-  const unused = () => undefined;
+  const fromData = (data: unknown, format: unknown, datatype: unknown) =>
+    construct(data, format, datatype);
+  const fromOne = (data: unknown) => construct(data);
   return typed('matrix', {
-    string: unused,
-    'string, string': unused,
-    'Array | Matrix': unused,
-    'Array | Matrix, string': unused,
-    'Array | Matrix, string, string': unused,
+    '': () => construct(),
+    string: fromOne,
+    'string, string': (format: string, datatype: string) => construct(format, datatype),
+    Array: fromOne,
+    Matrix: (data: { storage(): string }) => fromData(data, data.storage(), undefined),
+    'Array | Matrix, string': fromData,
+    'Array | Matrix, string, string': fromData,
   });
+}
+
+/** Expose typed calls through the same tolerance-scoped matrix constructor. */
+export function withMatrixConstructorSignatures<T extends (...args: never[]) => unknown>(
+  construct: T
+): T {
+  const matrix = setFunctionMetadata(construct.bind(undefined), 'name', 'matrix') as MatrixFn;
+  let typed: MatrixFn | undefined;
+  defineLazyTypedSurface(matrix, () => (typed ??= createMatrixTyped(matrix)));
+  return matrix as unknown as T;
 }
 
 /**
@@ -130,7 +145,7 @@ export function createCompatMatrixFactory(
     const format = args[1];
     const datatype = typeof args[2] === 'string' ? args[2] : undefined;
     if (args.length > 3) {
-      return (matrixArgumentDiagnostic ??= createMatrixArgumentDiagnostic())(...args);
+      return (matrixArgumentDiagnostic ??= createMatrixTyped())(...args);
     }
     if (args.length === 0) {
       return promoteMatrix(new DenseMatrix([]), ctors);
@@ -158,21 +173,14 @@ export function createCompatMatrixFactory(
         return convertNativeMatrixFormat(data, parsed, ctors);
       }
       const storage = (data as { storage?: () => string }).storage?.();
-      const srcDatatype = (data as { _datatype?: string; datatype?: () => string })._datatype;
-      const dt =
-        datatype ??
-        srcDatatype ??
-        (typeof (data as { datatype?: () => string }).datatype === 'function'
-          ? (data as { datatype: () => string }).datatype()
-          : undefined);
+      const dt = readMatrixDatatype(data);
       const arr = clone((data as { toArray(): unknown }).toArray());
       const size = clone((data as { size(): number[] }).size());
-      if (parsed === 'sparse' || (parsed === undefined && storage === 'sparse')) {
-        const copied = new SparseMatrix({ data: arr, size }, dt);
-        return promoteMatrix(copied, ctors, dt);
-      }
-      const copied = new DenseMatrix({ data: arr, size }, dt);
-      return promoteMatrix(copied, ctors, dt);
+      const Matrix =
+        parsed === 'sparse' || (parsed === undefined && storage === 'sparse')
+          ? SparseMatrix
+          : DenseMatrix;
+      return promoteMatrix(new Matrix({ data: arr, size }, dt), ctors, dt);
     }
     if (datatype !== undefined) {
       return promoteMatrix(factoryMatrix(data, format, datatype), ctors, datatype);

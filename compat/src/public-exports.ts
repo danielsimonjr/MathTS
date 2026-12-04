@@ -1,3 +1,4 @@
+import { withMatrixConstructorSignatures } from './compat-matrix-factory.js';
 /**
  * @danielsimonjr/mathts-compat - mathjs Compatibility Layer
  *
@@ -127,6 +128,7 @@ export { docs };
 export { typed };
 
 export {
+  namedHelpClass as Help,
   AccessorNode,
   ArrayNode,
   AssignmentNode,
@@ -206,7 +208,6 @@ export {
   namedCompareNatural as compareNatural,
   namedCount as count,
   namedErf as erf,
-  namedGamma as gamma,
   namedNumber as number,
   namedNumeric as numeric,
 } from './named-dispatch-exports.js';
@@ -252,6 +253,7 @@ export {
   namedMin as min,
   namedMode as mode,
   namedProd as prod,
+  namedQuantileSeq as quantileSeq,
   namedStd as std,
   namedSum as sum,
   namedVariance as variance,
@@ -414,10 +416,12 @@ const CompatSparseMatrix: NamedSparseMatrix =
   /* #__PURE__ */ createNamedSparseMatrix(namedSparseTolerance);
 export { CompatSparseMatrix as SparseMatrix };
 const namedSparse = /* #__PURE__ */ withSparseFactoryTolerance(baseSparse, namedSparseTolerance);
-const namedMatrix = /* #__PURE__ */ withSparseFactoryTolerance(
-  /* #__PURE__ */ withNamedTypedErrors(baseMatrix),
-  namedSparseTolerance,
-  true
+const namedMatrix = /* #__PURE__ */ withMatrixConstructorSignatures(
+  /* #__PURE__ */ withSparseFactoryTolerance(
+    /* #__PURE__ */ withNamedTypedErrors(baseMatrix),
+    namedSparseTolerance,
+    true
+  )
 );
 export { namedSparse as sparse, namedMatrix as matrix };
 

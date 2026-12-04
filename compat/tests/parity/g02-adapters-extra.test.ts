@@ -1,11 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { create, all } from '../../src/index.js';
-import {
-  createCompatGammaBigNumberGuard,
-  tooFewArgumentsError,
-  withFixedArity,
-  withMaxArity,
-} from '../../src/mathjs-parity-g02.js';
+import { tooFewArgumentsError, withFixedArity, withMaxArity } from '../../src/mathjs-parity-g02.js';
 
 const echo = (...args: unknown[]): unknown => args;
 const first = (...args: unknown[]): unknown => args[0];
@@ -17,14 +12,6 @@ describe('G02 adapter primitives (extra branch coverage)', () => {
     expect(() => maxOne(1, 2)).toThrow(/Too many arguments/);
     const exactlyTwo = withFixedArity('two', 2, echo);
     expect(() => exactlyTwo(1)).toThrow(tooFewArgumentsError('two', 1).message);
-  });
-
-  it('gamma guard wrapper', () => {
-    const instance = create(all);
-    const gamma = createCompatGammaBigNumberGuard(instance.gamma.bind(instance), (v) =>
-      instance.bignumber(v as number)
-    );
-    expect(gamma(instance.bignumber(2))).toBeDefined();
   });
 
   it('mad on fractions exercises index compare wiring indirectly', () => {
