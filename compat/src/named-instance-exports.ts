@@ -266,7 +266,7 @@ export const RelationalNode: Symbols['RelationalNode'] =
 export const SymbolNode: Symbols['SymbolNode'] = /* #__PURE__ */ namedClass('SymbolNode');
 
 /** The default compatibility instance's documentation class. */
-export const Help: typeof mathFunctions.Help = /* #__PURE__ */ namedClass('Help');
+export const namedHelpClass: typeof mathFunctions.Help = /* #__PURE__ */ namedClass('Help');
 
 export * from './native-factory-exports.js';
 export * from './constant-factory-exports.js';

@@ -128,7 +128,7 @@ export { docs };
 export { typed };
 
 export {
-  Help,
+  namedHelpClass as Help,
   AccessorNode,
   ArrayNode,
   AssignmentNode,
