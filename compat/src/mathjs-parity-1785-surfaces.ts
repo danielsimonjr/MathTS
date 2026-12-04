@@ -142,7 +142,7 @@ export function createCompatReshape(
   native: (...args: unknown[]) => unknown,
   BigNumberClass: new (value: string | number) => unknown
 ): (...args: unknown[]) => unknown {
-  return (...args: unknown[]): unknown => {
+  const reshape = (...args: unknown[]): unknown => {
     if (isMatrixValue(args[0]) && args[0].constructor?.name === 'Matrix') {
       if (args.length === 2 && (Array.isArray(args[1]) || isMatrixValue(args[1]))) {
         throw new Error('Cannot invoke reshape on a Matrix interface');
@@ -236,6 +236,10 @@ export function createCompatReshape(
       throw err;
     }
   };
+  const signature = (value: unknown, dimensions: unknown) => reshape(value, dimensions);
+  return Object.assign(reshape, {
+    signatures: { 'Matrix,Array': signature, 'Array,Array': signature },
+  });
 }
 
 type InstanceBigNumberCtor = new (value: string | number) => unknown;
