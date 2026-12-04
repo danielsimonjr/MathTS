@@ -104,3 +104,44 @@ it('keeps constructor-clamped exponent behavior and rejects a reciprocal that ne
     }
   }
 });
+
+it('underflows a foreign fractional exponent at the receiving constructor before powering', () => {
+  const a = compat.create(compat.all);
+  const b = mathjs.create(mathjs.all);
+  const spy = vi.spyOn(Decimal.prototype, 'pow');
+  try {
+    for (const precision of [1, 6, 64, 1050]) {
+      for (const minE of [0, -2, -400]) {
+        for (const rounding of [0, 3, 4, 8] as const) {
+          const settings = { precision, minE, rounding };
+          const A = a.BigNumber.clone(settings);
+          const B = Reflect.get(b, 'BigNumber').clone(settings);
+          for (const base of ['2', '14']) {
+            for (const sign of ['', '-']) {
+              const exponent = `${sign}125e${minE - 3}`;
+              const expected = b.pow(new B(base), b.bignumber(exponent));
+              spy.mockClear();
+              const result = a.pow(new A(base), a.bignumber(exponent)) as InstanceType<typeof A>;
+              expect(result.valueOf(), exponent).toBe(expected.valueOf());
+              expect(result.toFixed(), exponent).toBe('1');
+              expect(result.constructor).toBe(A);
+              expect(spy).not.toHaveBeenCalled();
+            }
+          }
+        }
+      }
+    }
+  } finally {
+    spy.mockRestore();
+  }
+});
+
+it('retains the precision error when the exponent order equals the receiving minimum', () => {
+  const a = compat.create(compat.all);
+  const b = mathjs.create(mathjs.all);
+  const settings = { precision: 1050, minE: -2 };
+  const A = a.BigNumber.clone(settings);
+  const B = Reflect.get(b, 'BigNumber').clone(settings);
+  expect(() => a.pow(new A(2), a.bignumber('0.01'))).toThrow('Precision limit exceeded');
+  expect(() => b.pow(new B(2), b.bignumber('0.01'))).toThrow('Precision limit exceeded');
+});
