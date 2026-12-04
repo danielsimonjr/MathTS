@@ -69,7 +69,7 @@ describe('named MathJS symbols', () => {
     );
     const referenceWithoutMetadata = oracleFactory('plain', [], () => 42);
 
-    for (const factory of [compat.factory, math.factory]) {
+    for (const factory of [compat.factory, compat.default.factory, math.factory]) {
       const actual = factory('example', ['required', '?optional'], (values) => values, metadata);
       const actualWithoutMetadata = factory('plain', [], () => 42);
       expect(actual.meta).toEqual(reference.meta);
