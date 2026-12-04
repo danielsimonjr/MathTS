@@ -13632,6 +13632,9 @@
       "ResultSetDependencies": {
         "kind": "object"
       },
+      "SLUDecomposition": {
+        "kind": "type"
+      },
       "SQRT1_2": {
         "kind": "number"
       },

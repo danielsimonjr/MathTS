@@ -18,9 +18,12 @@ import {
   lup,
   qr,
   schur,
+  slu,
+  sparse,
   type LUDecomposition,
   type QRDecomposition,
   type SchurDecomposition,
+  type SLUDecomposition,
   Fraction,
   fraction,
   matrix as makeMatrix,
@@ -104,6 +107,13 @@ export const rationalMatrix: Matrix<Fraction> = makeMatrix([rationalSum]);
 export const rationalFromInstance: Fraction = create(all).fraction(bignumber('0.25'));
 
 const configured = create(all);
+const sparseNumbers = sparse([
+  [2, 1],
+  [1, 4],
+]);
+export const naturalSparseLu: SLUDecomposition<null> = slu(sparseNumbers, 0, 0.5);
+export const orderedSparseLu: SLUDecomposition<number[]> = configured.slu(sparseNumbers, 2, 0.5);
+export const sparseLower = orderedSparseLu.L.toArray();
 const lu: LUDecomposition = lup(matrixNumbers);
 const orthogonal: QRDecomposition = configured.qr(numericMatrix);
 const triangular: SchurDecomposition = schur(numericMatrix);

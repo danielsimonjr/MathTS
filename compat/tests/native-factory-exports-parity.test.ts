@@ -894,12 +894,13 @@ describe('native compatibility dependency bundles', () => {
       [2, 1],
       [3, 4],
     ];
-    const lu = actual.slu(actual.matrix(input, 'sparse'), 0, 1) as ReturnType<typeof oracle.slu>;
+    const lu = actual.slu(actual.matrix(input, 'sparse'), 0, 1);
     const reference = expected.slu(expected.matrix(input, 'sparse'), 0, 1);
     expect(lu.L.valueOf()).toEqual(reference.L.valueOf());
     expect(lu.U.valueOf()).toEqual(reference.U.valueOf());
     expect(lu.p).toEqual(reference.p);
-    expect(lu.q).toEqual(reference.q);
+    expect(lu.q).toBeNull();
+    expect(reference.q).toBeNull();
   });
 
   it.each([

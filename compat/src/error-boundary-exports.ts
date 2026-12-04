@@ -14,6 +14,7 @@
  */
 import * as mathFunctions from '@danielsimonjr/mathts-functions';
 import type { CompatMatrixSlice } from './collection-types.js';
+import type { CompatSlu } from './mathjs-linalg/named.js';
 import { sharedKernelFunction } from './mathjs-shared-kernel.js';
 import { deepMap } from '@danielsimonjr/mathts-core/internal';
 import { createCompatGamma } from './gamma.js';
@@ -68,7 +69,7 @@ const pinvBoundary: typeof mathFunctions.pinv = /* #__PURE__ */ typedBoundary(ma
 const rowBoundary: CompatMatrixSlice<typeof mathFunctions.row> = /* #__PURE__ */ typedBoundary(
   /* #__PURE__ */ withNamedTypedErrors(mathFunctions.row, sharedKernelFunction)
 ) as CompatMatrixSlice<typeof mathFunctions.row>;
-const sluBoundary: typeof mathFunctions.slu = /* #__PURE__ */ typedBoundary(mathFunctions.slu);
+const sluBoundary = /* #__PURE__ */ typedBoundary(mathFunctions.slu) as CompatSlu;
 const sqrtmBoundary: typeof mathFunctions.sqrtm = /* #__PURE__ */ typedBoundary(
   mathFunctions.sqrtm
 );
