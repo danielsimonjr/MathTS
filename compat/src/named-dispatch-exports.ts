@@ -106,6 +106,10 @@ export const namedBellNumbers: Reexports['bellNumbers'] = /* #__PURE__ */ forwar
 /** Catalan numbers with MathJS instance dispatch and function metadata. */
 export const namedCatalan: Reexports['catalan'] = /* #__PURE__ */ forward('catalan');
 
+/** Composition with the default instance's typed conversions. */
+export const namedComposition: typeof import('@danielsimonjr/mathts-functions').composition =
+  /* #__PURE__ */ forward('composition');
+
 /** Stirling numbers of the second kind with MathJS instance dispatch and metadata. */
 export const namedStirlingS2: Reexports['stirlingS2'] = /* #__PURE__ */ forward('stirlingS2');
 

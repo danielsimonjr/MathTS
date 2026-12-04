@@ -131,10 +131,6 @@ const namedApply: typeof native.apply = /* #__PURE__ */ withMathjsArity(
 /** MathJS arity over the native `clone` function. */
 const namedClone: typeof native.clone = /* #__PURE__ */ withMathjsArity(native.clone);
 
-const namedComposition: typeof native.composition = /* #__PURE__ */ withMathjsArity(
-  /* #__PURE__ */ withNamedTypedErrors(native.composition)
-);
-
 const namedCount: typeof native.count = /* #__PURE__ */ withNamedTypedErrors(native.count);
 
 /** MathJS arity over the native `freqz` function. */
@@ -173,7 +169,6 @@ const namedTypeOf: typeof native.typeOf = /* #__PURE__ */ withMathjsArity(native
 export {
   namedApply as apply,
   namedClone as clone,
-  namedComposition as composition,
   namedCount as count,
   namedFreqz as freqz,
   namedGetMatrixDataType as getMatrixDataType,

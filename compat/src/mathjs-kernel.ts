@@ -113,6 +113,7 @@ const COMPAT_TYPED_FUNCTIONS = new Set([
   'catalan',
   'stirlingS2',
   'combinations',
+  'composition',
   'multinomial',
 ]);
 
@@ -227,6 +228,7 @@ export function bindKernelFunction(
       'catalan',
       'stirlingS2',
       'compareText',
+      'composition',
       'equalText',
       'fft',
       'ifft',
@@ -312,6 +314,7 @@ export const MATHJS_KERNEL_FUNCTION_NAMES = [
   'smaller',
   'smallerEq',
   'bellNumbers',
+  'composition',
   'catalan',
   'stirlingS2',
   'multinomial',
