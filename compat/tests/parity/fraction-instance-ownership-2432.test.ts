@@ -21,3 +21,24 @@ it('shares the MathJS Fraction constructor across configurations and round trips
   check(compat, compat.create(compat.all, { number: 'BigNumber' }));
   check(compat, compat.create(compat.all, { number: 'Fraction' }));
 });
+
+it('matches MathJS Fraction JSON method descriptors and signed round trips', () => {
+  function snapshot(Fraction: typeof mathjs.Fraction) {
+    const value = new Fraction(-2, 3);
+    const toJSON = Reflect.get(Fraction.prototype, 'toJSON');
+    const fromJSON = Reflect.get(Fraction, 'fromJSON');
+    const json = toJSON.call(value);
+    const revived = fromJSON.call(Fraction, json);
+    const methods = [toJSON, fromJSON].map((method) => ({
+      keys: Reflect.ownKeys(method),
+      name: Object.getOwnPropertyDescriptor(method, 'name'),
+      length: Object.getOwnPropertyDescriptor(method, 'length'),
+    }));
+    return { methods, json, text: revived.toFraction(), owned: revived.constructor === Fraction };
+  }
+
+  const expected = snapshot(mathjs.Fraction);
+  for (const api of [compat, compat.default, compat.create(compat.all)]) {
+    expect(snapshot(Reflect.get(api, 'Fraction'))).toEqual(expected);
+  }
+});

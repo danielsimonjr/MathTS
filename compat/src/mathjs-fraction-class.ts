@@ -25,14 +25,6 @@ export type MathjsFractionConstructor = typeof FractionJS & {
 
 const proto = FractionJS.prototype as MathjsFraction;
 
-function fractionToJson(this: MathjsFraction): { mathjs: 'Fraction'; n: string; d: string } {
-  return {
-    mathjs: 'Fraction',
-    n: String(this.s * this.n),
-    d: String(this.d),
-  };
-}
-
 let installed = false;
 
 /** Install mathjs 15.3.0 prototype tags on the bundled fraction.js class (idempotent). */
@@ -74,12 +66,13 @@ export function installMathjsFractionClass(): MathjsFractionConstructor {
       return typeof this.d === 'bigint' ? this.d : BigInt(this.d);
     },
   });
-  Object.defineProperty(proto, 'toJSON', {
-    configurable: true,
-    enumerable: true,
-    writable: true,
-    value: fractionToJson,
-  });
+  proto.toJSON = function (this: MathjsFraction): { mathjs: 'Fraction'; n: string; d: string } {
+    return {
+      mathjs: 'Fraction',
+      n: String(this.s * this.n),
+      d: String(this.d),
+    };
+  };
   // MathTS typed matrix kernels call `.multiply` on Fraction; fraction.js exposes `.mul`.
   Object.defineProperty(proto, 'equals', {
     configurable: true,
@@ -103,7 +96,7 @@ export function installMathjsFractionClass(): MathjsFractionConstructor {
   });
 
   const FractionClass = FractionJS as MathjsFractionConstructor;
-  FractionClass.fromJSON = function fromJSON(json: {
+  FractionClass.fromJSON = function (json: {
     n: string | number | bigint;
     d: string | number | bigint;
   }) {
