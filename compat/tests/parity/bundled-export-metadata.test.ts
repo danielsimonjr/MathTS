@@ -172,6 +172,24 @@ it('matches named matrix and factorial adapter arity', () => {
   }
 });
 
+it('shares the instance random seed across direct signatures and guarded calls', () => {
+  const config = { randomSeed: 'instance-random-signature' };
+  const actual = compat.create(compat.all, config);
+  const expected = mathjs.create(mathjs.all, config);
+  const signatures = Reflect.get(actual.random, 'signatures');
+  const oracle = Reflect.get(expected.random, 'signatures');
+  expect(Object.keys(signatures)).toEqual(Object.keys(oracle));
+  expect(signatures.number(4)).toBe(oracle.number(4));
+  expect(actual.random()).toBe(expected.random());
+  expect(signatures['Array,number,number']([2], 1, 3)).toEqual(
+    oracle['Array,number,number']([2], 1, 3)
+  );
+  expect(() => Reflect.apply(actual.random, undefined, [actual.bignumber(1)])).toThrow(
+    /actual: BigNumber/
+  );
+  expect(() => Reflect.apply(actual.random, undefined, [1, 2, 3])).toThrow(/Too many arguments/);
+});
+
 it('matches named set arity before and after dispatch', () => {
   const names = [
     'setCartesian',
