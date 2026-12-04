@@ -44,14 +44,65 @@ export function ownCompatMatrixResult(value: unknown, constructor: object): unkn
   return Object.setPrototypeOf(value, owned);
 }
 
+/** Methods implemented by the MathJS Matrix interface and both concrete storage formats. */
+export const matrixInterfaceMethods = [
+  ...'storage datatype create subset get set resize reshape clone size map forEach toArray valueOf format toString'.split(
+    ' '
+  ),
+  Symbol.iterator,
+];
+
+function factoryMatrixPrototype(base: object, Matrix: new () => object): object {
+  const target = new Matrix();
+  const dense = Reflect.get(base, COMPAT_MATRIX_WRAPPER) === 'dense';
+  const name = dense ? 'DenseMatrix' : 'SparseMatrix';
+  const keys = [
+    'create' + name,
+    'constructor',
+    'type',
+    'is' + name,
+    'getDataType',
+    ...matrixInterfaceMethods.slice(0, 3),
+    ...(dense ? [] : ['density']),
+    ...matrixInterfaceMethods.slice(3, 12),
+    ...(dense ? ['rows', 'columns'] : []),
+    ...matrixInterfaceMethods.slice(12),
+    'toJSON',
+    'diagonal',
+    'swapRows',
+  ];
+  for (const key of keys) {
+    const source = key === 'rows' ? 'rowList' : key === 'columns' ? 'columnList' : key;
+    Object.defineProperty(target, key, {
+      value: Reflect.get(base, source),
+      configurable: true,
+      writable: true,
+      enumerable: true,
+    });
+  }
+  // Existing bridge methods call private storage helpers on the receiver.
+  return new Proxy(target, {
+    get(object, key, receiver) {
+      return Reflect.has(object, key) || key === 'isMatrix'
+        ? Reflect.get(object, key, receiver)
+        : Reflect.get(base, key, receiver);
+    },
+  });
+}
+
 /** Bind constructor and static JSON results to the owning compatibility constructor. */
 export function withMatrixOwnership<T extends abstract new (...args: never[]) => unknown>(
   constructor: T,
   construct: (target: T, args: unknown[], newTarget: Function) => object = Reflect.construct,
-  useBase = false
+  useBase = false,
+  factoryParent?: new () => object
 ): T {
   const base = Reflect.get(constructor, MATRIX_RESULT_PROTOTYPE) as object;
-  const prototype = useBase ? base : (Object.create(base) as object);
+  const prototype = factoryParent
+    ? factoryMatrixPrototype(base, factoryParent)
+    : useBase
+      ? base
+      : (Object.create(base) as object);
   const descriptors = Object.getOwnPropertyDescriptors(constructor);
   descriptors.prototype.value = prototype;
   const diagonal = descriptors.diagonal;

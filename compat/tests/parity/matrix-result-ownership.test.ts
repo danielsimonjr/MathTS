@@ -293,3 +293,47 @@ it('reports the product prototype on scoped and factory DenseMatrix and SparseMa
     }
   }
 });
+
+it('uses the injected Matrix instance as the public factory prototype', () => {
+  for (const kind of ['DenseMatrix', 'SparseMatrix']) {
+    const inspect = (api: object) => {
+      let calls = 0;
+      class Matrix {
+        injected = ++calls;
+        owner() {
+          return this.injected;
+        }
+      }
+      const factory = Reflect.get(api, 'create' + kind + 'Class');
+      const Class = factory({ ...api, Matrix });
+      const prototype = Class.prototype;
+      const x = new Class(data);
+      const properties = Reflect.ownKeys(prototype).map((key) => {
+        const descriptor = Object.getOwnPropertyDescriptor(prototype, key)!;
+        return [
+          key,
+          typeof descriptor.value,
+          descriptor.writable,
+          descriptor.configurable,
+          descriptor.enumerable,
+        ];
+      });
+      return {
+        calls,
+        parent: Object.getPrototypeOf(prototype) === Matrix.prototype,
+        properties,
+        inherited: x.owner(),
+        direct: Object.getPrototypeOf(x) === prototype,
+        clone: Object.getPrototypeOf(x.clone()) === prototype,
+        revived: Object.getPrototypeOf(Class.fromJSON(x.toJSON())) === prototype,
+        entries: [...x],
+        at: x.get([1, 1]),
+        rows:
+          kind === 'DenseMatrix'
+            ? x.rows().map((row: { toArray(): unknown }) => row.toArray())
+            : undefined,
+      };
+    };
+    expect(inspect(compat)).toEqual(inspect(mathjs));
+  }
+});
