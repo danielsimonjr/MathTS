@@ -1,9 +1,5 @@
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
-import { DenseMatrix } from '@danielsimonjr/mathts-matrix';
-import { BigNumber } from './bignumber.js';
-import { CompatComplexBase } from './mathjs-complex-prototype.js';
-import { mathjsFractionClass } from './mathjs-fraction-class.js';
-import { createTyped } from './mathjs-linalg/typed.js';
+import { createDefaultCompatRegistry } from './compat-dispatch-registry.js';
 
 type RandomSources = typeof factory_compatBridge.createCompatRandomSources;
 
@@ -12,11 +8,6 @@ export function createCompatRandomSources(
   config: Parameters<RandomSources>[0],
   on: Parameters<RandomSources>[1]
 ): ReturnType<RandomSources> {
-  const typed = createTyped({
-    BigNumber,
-    Complex: CompatComplexBase,
-    DenseMatrix,
-    Fraction: mathjsFractionClass,
-  }) as Parameters<RandomSources>[2];
+  const typed = createDefaultCompatRegistry() as Parameters<RandomSources>[2];
   return factory_compatBridge.createCompatRandomSources(config, on, typed);
 }

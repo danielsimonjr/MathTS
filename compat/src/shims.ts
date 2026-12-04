@@ -123,19 +123,14 @@ import {
 } from '@danielsimonjr/mathts-matrix';
 import { notSquareError } from '@danielsimonjr/mathts-core/internal';
 import { CompatComplexBase, toCompatComplex } from './mathjs-complex-prototype.js';
-import { createTyped } from './mathjs-linalg/typed.js';
+import { createDefaultCompatRegistry } from './compat-dispatch-registry.js';
 
 // =============================================================================
 // Type Creation Shims (mathjs-style factory functions)
 // =============================================================================
 
 const compatComplex = /* #__PURE__ */ factory_compatBridge.compatFactoryExports().createComplex({
-  typed: createTyped({
-    BigNumber: instanceSymbols.BigNumber,
-    Complex: CompatComplexBase,
-    DenseMatrix,
-    Fraction: mathjsFractionClass,
-  }),
+  typed: createDefaultCompatRegistry(instanceSymbols.BigNumber),
   Complex: CompatComplexBase,
 });
 
@@ -499,12 +494,9 @@ export const zeros: TypedFunction = _factoryZeros as unknown as TypedFunction;
 export const ones: TypedFunction = _factoryOnes as unknown as TypedFunction;
 
 function createCompatSize(): (value: unknown) => number[] {
-  const typed = createTyped({
-    BigNumber: instanceSymbols.BigNumber,
-    Complex: CompatComplexBase,
-    DenseMatrix,
-    Fraction: mathjsFractionClass,
-  }) as ReturnType<typeof factory_compatBridge.createCompatTyped>;
+  const typed = createDefaultCompatRegistry(instanceSymbols.BigNumber) as ReturnType<
+    typeof factory_compatBridge.createCompatTyped
+  >;
   const sizeOf = factory_compatBridge.compatFactoryExports().createSize({ typed });
   const dispatch = typed('size', sizeOf.signatures);
   return keepSurface(dispatch, (...args: unknown[]): number[] =>

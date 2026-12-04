@@ -345,9 +345,14 @@ describe('#1799 withMathjsErrors', () => {
   });
 
   it('exposes the MathJS factorial signatures and translates direct signature errors', () => {
+    const selected = compat.create({ factorialDependencies: compat.factorialDependencies });
+    const oracleSelected = mathjs.create({
+      factorialDependencies: Reflect.get(mathjs, 'factorialDependencies'),
+    });
     for (const [actual, expected] of [
       [named, oracle],
       [instance, oracleInstance],
+      [selected as unknown as Surface, oracleSelected as unknown as Surface],
     ]) {
       const signatures = Reflect.get(actual.factorial, 'signatures');
       const reference = Reflect.get(expected.factorial, 'signatures');
@@ -366,11 +371,11 @@ describe('#1799 withMathjsErrors', () => {
         ['Array', (_m: Surface, n: number) => [n, [2, 3]]],
         ['Matrix', (m: Surface, n: number) => m.matrix([0, n])],
       ] as const) {
-        expect(actual.format(signatures[key](input(actual, 5)))).toBe(
-          expected.format(reference[key](input(expected, 5)))
+        expect(named.format(signatures[key](input(named, 5)))).toBe(
+          oracle.format(reference[key](input(oracle, 5)))
         );
-        expect(shapeOf(() => signatures[key](input(actual, -1)))).toEqual(
-          shapeOf(() => reference[key](input(expected, -1)))
+        expect(shapeOf(() => signatures[key](input(named, -1)))).toEqual(
+          shapeOf(() => reference[key](input(oracle, -1)))
         );
       }
     }
