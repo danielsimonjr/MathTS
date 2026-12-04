@@ -2,6 +2,8 @@ import {
   all,
   bignumber,
   create,
+  Fraction,
+  fraction,
   matrix as makeMatrix,
   type BigNumber,
   type MathArray,
@@ -26,3 +28,8 @@ export const decimalValues: MathArray<BigNumber> = decimalMatrix.valueOf();
 export const wrongCollection: MathCollection<string> = numericMatrix;
 // @ts-expect-error A BigNumber matrix does not return a number array.
 export const wrongValues: MathArray<number> = decimalMatrix.toArray();
+
+export const rational: Fraction = fraction(2n, 3n);
+export const rationalSum: Fraction = new Fraction(2, 3).add(1).clone();
+export const rationalMatrix: Matrix<Fraction> = makeMatrix([rationalSum]);
+export const rationalFromInstance: Fraction = create(all).fraction(bignumber('0.25'));

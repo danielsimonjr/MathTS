@@ -116,6 +116,7 @@ export function installMathjsFractionClass(): MathjsFractionConstructor {
 }
 
 /** The fraction.js constructor after mathjs metadata is installed. */
+export type mathjsFractionClass = InstanceType<typeof FractionJS>;
 export const mathjsFractionClass = installMathjsFractionClass();
 
 /** True for mathjs-tagged fraction.js instances from this bundle. */

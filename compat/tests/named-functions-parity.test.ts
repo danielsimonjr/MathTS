@@ -491,8 +491,9 @@ describe('named compatibility function imports', () => {
     const selected = create({ fractionDependencies });
     for (const text of ['2 1/3', '-2 1/3', "1.2'34'", '2:3']) {
       const expected = oracle.fraction(text);
-      const evaluated = math.evaluate(`fraction("${text}")`) as ReturnType<typeof fraction>;
-      for (const actual of [fraction(text), selected.fraction(text), evaluated]) {
+      const named = fraction(text);
+      const evaluated = math.evaluate(`fraction("${text}")`) as typeof named;
+      for (const actual of [named, selected.fraction(text), evaluated]) {
         expect(actual.numerator).toBe(expected.s * expected.n);
         expect(actual.denominator).toBe(expected.d);
       }
