@@ -48,7 +48,12 @@ type DecimalCtor = typeof Decimal;
  */
 export type TrigCompute = {
   owner: 'operand' | 'instance';
-  run: (x: Decimal, Instance: DecimalCtor, owner: CompatDecimalBigNumberCtor) => Decimal;
+  run: (
+    x: Decimal,
+    Instance: DecimalCtor,
+    owner: CompatDecimalBigNumberCtor,
+    operandOwner: CompatDecimalBigNumberCtor
+  ) => Decimal;
   nativeAbove?: number;
   propagateNaN?: true;
   terminalMethod?:
@@ -103,11 +108,44 @@ const onOperand = (
   run: (x: Decimal) => Decimal,
   terminalMethod?: TrigCompute['terminalMethod']
 ): TrigCompute => ({ owner: 'operand', run, terminalMethod, propagateNaN: true });
+function divideReciprocal(
+  denominator: Decimal,
+  Destination: DecimalCtor,
+  owner: CompatDecimalBigNumberCtor
+): Decimal {
+  const { minE, maxE } = Destination;
+  const native = NativeBigNumber.config();
+  // Limit the scaled numerator to the native small-power cache. Decimal
+  // can finish an exact reciprocal without constructing 10^precision.
+  if (
+    native.minExponent <= minE &&
+    native.maxExponent >= maxE &&
+    (!denominator.isFinite() || Destination.precision + denominator.sd() + 10 <= 2048)
+  ) {
+    const inverse = new owner(1).div(new owner(denominator.valueOf()));
+    return new Destination(inverse.valueOf());
+  }
+  return new Destination(1).div(denominator);
+}
+
 /** `new BigNumber(1).div(f(x))`: the method at the operand's precision, the division at the instance's. */
 const reciprocalOf = (run: (x: Decimal) => Decimal): TrigCompute => ({
   owner: 'instance',
   propagateNaN: true,
-  run: (x, Instance) => new Instance(1).div(run(x)),
+  run: (x, Instance, owner, operandOwner) => {
+    const trig = run(x);
+    const operand = operandOwner as typeof CompatBigNumber;
+    const destination = owner as typeof CompatBigNumber;
+    if (
+      operand.minE !== Instance.minE ||
+      operand.maxE !== Instance.maxE ||
+      destination.minE !== Instance.minE ||
+      destination.maxE !== Instance.maxE
+    ) {
+      return new Instance(1).div(trig);
+    }
+    return divideReciprocal(trig, Instance, owner);
+  },
 });
 /** `g(new BigNumber(1).div(x))`: both steps at the instance's precision. */
 const ofReciprocal = (run: (inverse: Decimal) => Decimal): TrigCompute => ({
@@ -130,18 +168,7 @@ const ofReciprocal = (run: (inverse: Decimal) => Decimal): TrigCompute => ({
       ? decimalClassAt(Instance.precision, owner, { minE, maxE })
       : Instance;
     const denominator = new Destination(x);
-    const native = NativeBigNumber.config();
-    // Limit the scaled numerator to the native small-power cache. Decimal
-    // can finish an exact reciprocal without constructing 10^precision.
-    if (
-      native.minExponent <= minE &&
-      native.maxExponent >= maxE &&
-      (!denominator.isFinite() || Destination.precision + denominator.sd() + 10 <= 2048)
-    ) {
-      const inverse = new owner(1).div(new owner(denominator.valueOf()));
-      return run(new Destination(inverse.valueOf()));
-    }
-    return run(new Destination(1).div(denominator));
+    return run(divideReciprocal(denominator, Destination, owner));
   },
 });
 
@@ -336,7 +363,8 @@ export function createCompatBigNumberTrigWrap(
     const result = compute.run(
       new Operand(text),
       decimalClassAt(instancePrec, instanceCtor),
-      instanceCtor
+      instanceCtor,
+      operandCtor
     );
     // The text of a decimal.js value is exact, and the result already has the
     // digits of its class; the overlay only keeps the constructor from reading
