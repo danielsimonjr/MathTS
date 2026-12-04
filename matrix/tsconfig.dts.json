@@ -4,5 +4,10 @@
     "outDir": "./dist",
     "rootDir": "./src"
   },
-  "include": ["src/index.ts", "types/**/*.d.ts", "src/**/*.d.ts"]
+  "include": [
+    "src/index.ts",
+    "src/sparse-elementwise-binary.ts",
+    "types/**/*.d.ts",
+    "src/**/*.d.ts"
+  ]
 }
