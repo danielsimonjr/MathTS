@@ -290,8 +290,23 @@ export function compatDecimalPow(
         instanceConfigScope.exit();
       }
     }
-    if (unitBase && y.isInteger()) {
-      return new resultCtor(NativeBigNumber.from(base).pow(new resultCtor(exponent).mod(2)));
+    if (y.isInteger()) {
+      if (unitBase) {
+        return new resultCtor(NativeBigNumber.from(base).pow(new resultCtor(exponent).mod(2)));
+      }
+      const value = new resultCtor(base);
+      // A single base-1e7 word with a leading one and only padded zeros is exactly ±10^e.
+      if (
+        value.d?.length === 1 &&
+        value.d[0] === 10 ** (((value.e % 7) + 7) % 7) &&
+        value.e !== 0
+      ) {
+        const power = new resultCtor(exponent);
+        // |e * power| exceeds every Decimal exponent bound. MathJS returns +0 on underflow.
+        if (value.e < 0 !== power.isNegative()) return new resultCtor(0);
+        const negative = value.isNegative() && power.isFinite() && !power.mod(2).isZero();
+        return new resultCtor(negative ? -Infinity : Infinity);
+      }
     }
     const Operand = decimalClassAt(precision, resultCtor);
     return new resultCtor(new Operand(base).pow(new Operand(exponent)).valueOf());
