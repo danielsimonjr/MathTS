@@ -8267,6 +8267,20 @@
       "reviver": {
         "kind": "function"
       }
+    },
+    "./internal/ordered-reductions": {
+      "countNumberLeaves": {
+        "kind": "function"
+      },
+      "foldNumberLeaves": {
+        "kind": "function"
+      },
+      "productNumberLeaves": {
+        "kind": "function"
+      },
+      "sumNumberLeaves": {
+        "kind": "function"
+      }
     }
   },
   "@danielsimonjr/mathts-expression": {
