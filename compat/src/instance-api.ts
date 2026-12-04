@@ -1,5 +1,5 @@
 import { NEW_OPERATOR_MESSAGE } from './constructors-without-new.js';
-import { setFunctionMetadata } from './function-metadata.js';
+import { defineLazyTypedSurface, setFunctionMetadata } from './function-metadata.js';
 import { isValidInstancePrecision } from './compat-bignumber-instance.js';
 import { createCompatRandomSources } from './compat-random-sources.js';
 import type { CompatArgumentsError } from './compat-arguments-error.js';
@@ -347,12 +347,15 @@ export function wireMathjsInstanceApi(
   // The argument checks of mathjs `evaluate`, `compile` and `parse`: the same typed
   // signatures, so a wrong call throws the mathjs TypeError (message and `data`).
   const accept = (): void => {};
-  const evaluateArguments = instanceTyped('evaluate', {
-    string: accept,
-    'string, Map | Object': accept,
-    'Array | Matrix': accept,
-    'Array | Matrix, Map | Object': accept,
-  }) as (...args: unknown[]) => void;
+  const evaluateSignatures = (single: (...args: never[]) => unknown, scoped = single) => ({
+    string: single,
+    'string, Map | Object': scoped,
+    'Array | Matrix': single,
+    'Array | Matrix, Map | Object': scoped,
+  });
+  const evaluateArguments = instanceTyped('evaluate', evaluateSignatures(accept)) as (
+    ...args: unknown[]
+  ) => void;
   const compileArguments = instanceTyped('compile', {
     string: accept,
     'Array | Matrix': accept,
@@ -1042,24 +1045,44 @@ export function wireMathjsInstanceApi(
       parseArguments(entry);
       throw new TypeError('String expected');
     };
-    const evaluateWithPolicy = (args: unknown[], options?: CompatEvaluateOptions): unknown => {
-      checkEvaluateArguments(args);
-      const expression = args[0];
-      const scope = args[1] as ExpressionScope | undefined;
-      if (typeof expression === 'boolean') {
-        // typed-function converts a boolean to its text; `true` and `false` are constants.
-        return expression;
-      }
+    const evaluateInput = (
+      expression: unknown,
+      scope?: ExpressionScope,
+      options?: CompatEvaluateOptions
+    ): unknown => {
       if (typeof expression === 'string') {
         return normalizeDecimal(evaluateText(expression, scope, options));
       }
-      // mathjs shares one scope between the entries of a batch.
-      const shared: ExpressionScope = scope === undefined ? new Map<string, unknown>() : scope;
+      const shared = scope === undefined ? new Map<string, unknown>() : scope;
       return normalizeDecimal(
         mapExpressions(expression, (entry) => evaluateText(entryText(entry), shared, options))
       );
     };
-    instance.evaluate = runBound('evaluate', (...args: unknown[]) => evaluateWithPolicy(args));
+    const evaluateWithPolicy = (args: unknown[], options?: CompatEvaluateOptions): unknown => {
+      checkEvaluateArguments(args);
+      const expression = args[0];
+      return typeof expression === 'boolean'
+        ? expression
+        : evaluateInput(expression, args[1] as ExpressionScope, options);
+    };
+    const evaluate = runBound('evaluate', (...args: unknown[]) => evaluateWithPolicy(args));
+    const bindSignature = (length: number) =>
+      runBound(
+        'evaluate',
+        (input: unknown, scope: ExpressionScope) =>
+          evaluateInput(input, length === 2 ? scope : undefined),
+        length
+      );
+    let evaluateDispatch: object | undefined;
+    defineLazyTypedSurface(
+      evaluate,
+      () =>
+        (evaluateDispatch ??= instanceTyped(
+          'evaluate',
+          evaluateSignatures(bindSignature(1), bindSignature(2))
+        ))
+    );
+    instance.evaluate = evaluate;
     instance.evaluateWithOptions = runBound(
       'evaluateWithOptions',
       (...args: unknown[]) => {

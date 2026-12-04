@@ -59,11 +59,15 @@ function forwardExpression(
   name:
     'evaluate' | 'evaluateWithOptions' | 'compile' | 'compileExpr' | 'parser' | 'parserWithOptions'
 ) {
-  return {
+  const forward = {
     [name](_input: unknown, _options: unknown) {
       return (getDefaultInstance()[name] as (...args: unknown[]) => unknown)(...arguments);
     },
   }[name];
+  if (name === 'evaluate' || name === 'compile') {
+    defineLazyTypedSurface(forward, () => getDefaultInstance()[name] as object);
+  }
+  return forward;
 }
 
 /** Evaluate an expression or a collection in the default compatibility instance. */
@@ -75,11 +79,7 @@ export const evaluateWithOptions = /* #__PURE__ */ forwardExpression(
 ) as MathInstance['evaluateWithOptions'];
 
 /** Compile an expression or a collection in the default compatibility instance. */
-const compile: MathInstance['compile'] = /* #__PURE__ */ (() => {
-  const forward = forwardExpression('compile') as MathInstance['compile'];
-  defineLazyTypedSurface(forward, () => getDefaultInstance().compile as object);
-  return forward;
-})();
+const compile = /* #__PURE__ */ forwardExpression('compile') as MathInstance['compile'];
 
 /** Compile with explicit policy options on the default compatibility instance. */
 export const namedCompileExpr = /* #__PURE__ */ forwardExpression(
