@@ -251,7 +251,8 @@ it('resolves previously compiled symbols through their owning constructor', () =
       class Derived extends ctor {}
       Reflect.set(Derived, key, () => 7);
       expect(Reflect.get(ctor, key)).toBe(replacement);
-      expect(new Derived(name).evaluate()).toBeNull();
+      const derived = new Derived(name);
+      expect(Reflect.get(derived, 'evaluate').call(derived)).toBeNull();
       Object.defineProperty(ctor, key, {
         configurable: true,
         get() {
