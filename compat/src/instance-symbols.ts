@@ -245,10 +245,11 @@ const checkNames = [
 
 type CompatChecks = Pick<
   typeof factory_compatBridge.checks,
-  Exclude<(typeof checkNames)[number], 'isParenthesisNode' | 'isRangeNode'>
+  Exclude<(typeof checkNames)[number], 'isParenthesisNode' | 'isRangeNode' | 'isResultSet'>
 > & {
   isParenthesisNode(value: unknown): value is CompatParenthesisNode;
   isRangeNode(value: unknown): value is CompatRangeNode;
+  isResultSet(value: unknown): value is { entries: unknown[]; valueOf(): unknown[] };
 };
 
 const compatChecks = Object.fromEntries(
