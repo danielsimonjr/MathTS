@@ -233,6 +233,18 @@ export function bindKernelFunction(
     )
   ) {
     defineLazyTypedSurface(call, resolve);
+  } else if (name === 'corr') {
+    defineLazyTypedSurface(call, () => {
+      const fn = resolve();
+      const signatures = Reflect.get(fn, 'signatures');
+      return {
+        signatures: {
+          'Array,Array': signatures['Array,Array'],
+          'Matrix,Matrix': signatures['Matrix,Matrix'],
+        },
+        _typedFunctionData: Reflect.get(fn, '_typedFunctionData'),
+      };
+    });
   } else if (typeof surface === 'function') {
     for (const key of Reflect.ownKeys(surface)) {
       if (key === 'prototype' || Object.hasOwn(call, key)) continue;
