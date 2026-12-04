@@ -45,6 +45,8 @@ export interface SymbolicAlgebraSource {
 
 /** The symbolic functions of one compat instance. */
 export interface SymbolicAlgebra {
+  /** Link the engine to the final public function, which owns the writable rules property. */
+  bindRules(owner: object): void;
   simplify: SymbolicFn;
   simplifyConstant: SymbolicFn;
   /** `simplifyConstant` as mathjs creates it before its parser: a string is a type error. */
@@ -230,6 +232,9 @@ export function createSymbolicAlgebra(source: SymbolicAlgebraSource): SymbolicAl
     }, fn);
 
   return {
+    bindRules(owner) {
+      Object.defineProperty(simplify, 'rules', { get: () => (owner as { rules: unknown }).rules });
+    },
     simplify: surfaced(simplify),
     simplifyConstant: surfaced(simplifyConstant),
     simplifyConstantOfNodes: surfaced(simplifyConstantOfNodes),
