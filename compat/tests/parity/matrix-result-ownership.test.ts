@@ -34,7 +34,10 @@ it('gives constructors, factories, clones, and addition the matrix class of thei
       ['SparseMatrix', 'sparse'],
     ] as const) {
       const constructor = Reflect.get(api, name);
-      for (const matrix of [Reflect.construct(constructor, [data]), api[factory](data)]) {
+      for (const matrix of [
+        Reflect.construct(constructor, [data]),
+        Reflect.apply(api[factory], api, [data]),
+      ]) {
         checkOwner(matrix, constructor);
         checkOwner(matrix.clone(), constructor);
         checkOwner(Reflect.apply(api.add, api, [matrix, matrix]), constructor);
