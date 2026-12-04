@@ -7,6 +7,7 @@ import {
 import { isMathjsFraction } from './mathjs-fraction-class.js';
 import { factory_compatBridge, reviver as nativeReviver } from '@danielsimonjr/mathts-functions';
 import { instanceSymbols } from './instance-symbols.js';
+import { ownCompatMatrixResult } from './compat-matrix-ownership.js';
 
 /** Serialize MathTS numeric values in MathJS's JSON representation. */
 function replacer(this: unknown, key: string, value: unknown): unknown {
@@ -68,9 +69,16 @@ export function reviveInstanceValue(
   Unit: typeof instanceSymbols.Unit,
   classes: Record<string, unknown> = instanceSymbols
 ): unknown {
-  if (value && typeof value === 'object' && findJsonTypeKey(value) !== undefined) {
+  const keyUsed = findJsonTypeKey(value);
+  if (value && typeof value === 'object' && keyUsed !== undefined) {
     assertReviverTagShape(value);
     const tag = readJsonTypeTag(value);
+    if (keyUsed !== LEGACY_JSON_TYPE_KEY && (tag === 'DenseMatrix' || tag === 'SparseMatrix')) {
+      return ownCompatMatrixResult(
+        reviveWithClasses(value, instanceSymbols),
+        classes[tag] as object
+      );
+    }
     if (tag !== undefined && INSTANCE_WRAPPED_TAGS.has(tag)) {
       return reviveWithClasses(value, {
         ...classes,
@@ -111,11 +119,13 @@ export function buildInstanceReviveClasses(instance: SerializationHost): Record<
     Help: instance.Help,
     Parser: instance.Parser,
     ResultSet: instanceSymbols.ResultSet,
-    ...instanceNodeClasses(instance),
+    ...instanceOwnedClasses(instance),
   };
 }
 
-const NODE_CLASS_NAMES = [
+const OWNED_JSON_CLASS_NAMES = [
+  'DenseMatrix',
+  'SparseMatrix',
   'Node',
   'AccessorNode',
   'ArrayNode',
@@ -136,8 +146,6 @@ const NODE_CLASS_NAMES = [
 
 /** Tags the instance revives with its own class before the native reviver (node classes too). */
 const INSTANCE_CLASS_TAGS: ReadonlySet<string> = new Set<string>([
-  'DenseMatrix',
-  'SparseMatrix',
   'ImmutableDenseMatrix',
   'Range',
   'Index',
@@ -145,13 +153,13 @@ const INSTANCE_CLASS_TAGS: ReadonlySet<string> = new Set<string>([
   'Help',
   'Parser',
   'ResultSet',
-  ...NODE_CLASS_NAMES,
+  ...OWNED_JSON_CLASS_NAMES,
 ]);
 
-/** The node classes of the instance: a revived node evaluates in the scope of the instance. */
-function instanceNodeClasses(instance: SerializationHost): Record<string, unknown> {
+/** Matrix and expression classes of the receiving instance. */
+function instanceOwnedClasses(instance: SerializationHost): Record<string, unknown> {
   const classes: Record<string, unknown> = {};
-  for (const name of NODE_CLASS_NAMES) {
+  for (const name of OWNED_JSON_CLASS_NAMES) {
     if (typeof instance[name] === 'function') classes[name] = instance[name];
   }
   return classes;

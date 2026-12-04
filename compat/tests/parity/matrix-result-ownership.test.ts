@@ -222,8 +222,28 @@ it('revives static matrix JSON through the class of the receiving instance', () 
       expect(revived.toJSON()).toEqual(source.toJSON());
       checkOwner(revived, constructor);
       checkOwner(revived.clone(), constructor);
+      const instanceRevived = JSON.parse(JSON.stringify(source), Reflect.get(q, 'reviver'));
+      expect(instanceRevived.toJSON()).toEqual(source.toJSON());
+      checkOwner(instanceRevived, constructor);
     }
   };
   check(compat.create(compat.all), compat.create(compat.all));
   check(mathjs.create(mathjs.all), mathjs.create(mathjs.all));
+});
+
+it('keeps native numeric JSON revival independent from the compatibility instances', () => {
+  const dense = NativeDenseMatrix.fromArray(data);
+  const sparse = NativeSparseMatrix.fromDense(dense);
+  for (const [matrix, owner, named] of [
+    [dense, NativeDenseMatrix, compat.DenseMatrix],
+    [sparse, NativeSparseMatrix, compat.SparseMatrix],
+  ] as const) {
+    const json = matrix.toJSON();
+    const revived = Reflect.apply(Reflect.get(named, 'fromJSON'), named, [json]) as {
+      constructor: object;
+      toJSON(): unknown;
+    };
+    expect(revived.constructor).toBe(owner);
+    expect(revived.toJSON()).toEqual(json);
+  }
 });

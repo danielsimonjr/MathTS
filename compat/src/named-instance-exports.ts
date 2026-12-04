@@ -26,19 +26,18 @@ import { instanceSymbols } from './instance-symbols.js';
 import { defineLazyTypedSurface, setFunctionMetadata } from './function-metadata.js';
 import { withMathjsTypedArity } from './compat-typed-arity.js';
 import { arityDescriptor, NEW_OPERATOR_MESSAGE } from './constructors-without-new.js';
-import { namedDenseMatrix, namedSparseMatrix } from './named-matrix-constructors.js';
+import { namedMatrixOwners } from './named-matrix-constructors.js';
 import type { CompatMatrixCtors } from './compat-matrix-model.js';
 import { defaultInstanceClass } from './default-instance-class.js';
 
 let defaultInstance: Record<string, unknown> | undefined;
 
 function getDefaultInstance(): Record<string, unknown> {
-  const owners = { DenseMatrix: namedDenseMatrix, SparseMatrix: namedSparseMatrix };
   return (defaultInstance ??= createCompatInstance(
     all,
     moduleDefaults,
     false,
-    owners as unknown as Pick<CompatMatrixCtors, 'DenseMatrix' | 'SparseMatrix'>
+    namedMatrixOwners as unknown as Pick<CompatMatrixCtors, 'DenseMatrix' | 'SparseMatrix'>
   ) as unknown as Record<string, unknown>);
 }
 

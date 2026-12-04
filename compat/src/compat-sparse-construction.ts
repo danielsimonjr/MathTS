@@ -1,7 +1,7 @@
 import {
   compatMatrixKind,
   ownCompatMatrixResult,
-  ownedMatrixJSONProperty,
+  withMatrixOwnership,
 } from './compat-matrix-ownership.js';
 import { withSparseBignumber } from './compat-sparse-matrix.js';
 import { nearlyEqual } from '@danielsimonjr/mathts-core/internal';
@@ -42,8 +42,8 @@ function prepareSparseData(
 export function withSparseFactoryTolerance<T extends (...args: never[]) => unknown>(
   factory: T,
   readTolerances: ReadTolerances,
-  matrixFormatArgument = false,
-  owners?: { DenseMatrix: object; SparseMatrix: object }
+  matrixFormatArgument: boolean,
+  owners: { DenseMatrix: object; SparseMatrix: object }
 ): T {
   return new Proxy(factory, {
     apply(target, receiver, args: unknown[]) {
@@ -51,13 +51,11 @@ export function withSparseFactoryTolerance<T extends (...args: never[]) => unkno
         prepareSparseData(args, args[matrixFormatArgument ? 2 : 1], readTolerances);
       }
       const result = Reflect.apply(target, receiver, args);
-      if (!owners || result === args[0]) return result;
+      if (result === args[0]) return result;
       const kind = compatMatrixKind(result);
-      return kind === 'dense'
-        ? ownCompatMatrixResult(result, owners.DenseMatrix)
-        : kind === 'sparse'
-          ? ownCompatMatrixResult(result, owners.SparseMatrix)
-          : result;
+      return kind === 'dense' || kind === 'sparse'
+        ? ownCompatMatrixResult(result, kind === 'dense' ? owners.DenseMatrix : owners.SparseMatrix)
+        : result;
     },
   });
 }
@@ -68,15 +66,10 @@ export function withSparseConstructorTolerance<T extends new (...args: never[]) 
   readTolerances: ReadTolerances,
   convert?: (value: unknown) => unknown
 ): T {
-  const owned: T = new Proxy(ctor, {
-    construct(target, args: unknown[], newTarget) {
-      if (args.length <= 2) prepareSparseData(args, args[1], readTolerances);
-      const value = withSparseBignumber(convert, () => Reflect.construct(target, args, newTarget));
-      return newTarget === owned ? (ownCompatMatrixResult(value, owned) as object) : value;
-    },
-    get: ownedMatrixJSONProperty(ctor, () => owned),
+  return withMatrixOwnership(ctor, (target, args, newTarget) => {
+    if (args.length <= 2) prepareSparseData(args, args[1], readTolerances);
+    return withSparseBignumber(convert, () => Reflect.construct(target, args, newTarget));
   });
-  return owned;
 }
 
 type BridgeSparseConstructor = typeof factory_compatBridge.constructors.SparseMatrix;
@@ -134,7 +127,12 @@ export function createNamedSparseMatrix(readTolerances: ReadTolerances): NamedSp
   ) =>
     'mathts' in json && json.mathts === 'SparseMatrix'
       ? NativeSparseMatrix.fromJSON(json)
-      : constructOwned([json]);
+      : ownCompatMatrixResult(
+          (
+            instanceSymbols.SparseMatrix as unknown as { fromJSON(value: unknown): unknown }
+          ).fromJSON(json),
+          named
+        );
   const constructOwned = (args: unknown[]) =>
     ownCompatMatrixResult(Reflect.construct(CompatSparse, args), named) as object;
   const named: typeof NativeSparseMatrix = new Proxy<typeof NativeSparseMatrix>(

@@ -36,9 +36,8 @@ import { compatJsonTag } from './json-type-key.js';
 import { wrapCompatSparseMatrixClass } from './compat-sparse-matrix.js';
 import {
   COMPAT_MATRIX_WRAPPER,
+  compatMatrixKind,
   matrixResultPrototype,
-  ownCompatMatrixResult,
-  ownedMatrixJSONProperty,
 } from './compat-matrix-ownership.js';
 export { COMPAT_MATRIX_WRAPPER } from './compat-matrix-ownership.js';
 
@@ -144,9 +143,7 @@ type DenseHelpers = {
 
 /** Reports whether `value` was built by a compat matrix wrapper prototype (#1785). */
 export function isCompatWrappedMatrix(value: unknown): boolean {
-  if (typeof value !== 'object' || value === null) return false;
-  const proto = Object.getPrototypeOf(value) as Record<symbol, unknown> | null;
-  return proto != null && proto[COMPAT_MATRIX_WRAPPER] != null;
+  return compatMatrixKind(value) != null;
 }
 
 /** The wrapper prototypes of one set of compat matrix classes, read from a sample instance. */
@@ -764,18 +761,6 @@ function buildDenseConstructorArgs(argArray: unknown[], helpers: DenseHelpers): 
     return [{ data: processed, size, datatype }];
   }
   throw new TypeError(`Unsupported type of data (${helpers.typeOf(data)})`);
-}
-
-/** Give new dense results the public constructor of their compatibility instance. */
-export function withDenseResultOwnership<T extends MatrixCtor>(constructor: T): T {
-  const owned: T = new Proxy(constructor, {
-    construct(target, args, newTarget) {
-      if (newTarget !== owned) return Reflect.construct(target, args, newTarget);
-      return ownCompatMatrixResult(Reflect.construct(target, args), owned) as object;
-    },
-    get: ownedMatrixJSONProperty(constructor, () => owned),
-  });
-  return owned;
 }
 
 /** Wraps the factory dense matrix constructor with compat guards and promotion (#1785). */
