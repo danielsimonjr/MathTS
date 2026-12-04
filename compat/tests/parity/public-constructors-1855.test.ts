@@ -148,3 +148,55 @@ it('preserves constructor ownership through parsed nodes, clones, revival, and s
   expect(isolated.ConstantNode).not.toBe(compat.ConstantNode);
   expect(isolated.ConstantNode.prototype).not.toBe(compat.ConstantNode.prototype);
 });
+
+it.each(Object.keys(argumentsFor).filter((name) => name.endsWith('Node')))(
+  '%s has the MathJS static superclass and own descriptors',
+  (name) => {
+    const inspect = (surface: typeof compat | typeof mathjs) => {
+      const ctor = Reflect.get(surface, name);
+      const descriptors = Object.getOwnPropertyDescriptors(ctor);
+      return {
+        superclass:
+          Object.getPrototypeOf(ctor) === (name === 'Node' ? Function.prototype : surface.Node),
+        descriptors: Reflect.ownKeys(descriptors).map((key) => {
+          const descriptor = Reflect.get(descriptors, key) as PropertyDescriptor;
+          const { value, ...flags } = descriptor;
+          const comparable = typeof value === 'function' ? value.length : value;
+          return [key, key === 'prototype' ? typeof value : comparable, flags];
+        }),
+      };
+    };
+    expect(inspect(compat)).toEqual(inspect(mathjs));
+  }
+);
+
+it('keeps named AST superclass and static reflection after preventing extensions', () => {
+  const lock = [
+    ['ConstantNode', Reflect.preventExtensions],
+    ['SymbolNode', Object.seal],
+    ['ParenthesisNode', Object.freeze],
+  ] as const;
+  for (const [name, apply] of lock) {
+    const inspect = (surface: typeof compat | typeof mathjs) => {
+      const Base = Reflect.get(surface, name) as typeof compat.ConstantNode;
+      class Derived extends Base {}
+      const args = argumentsFor[name](surface);
+      Reflect.apply(apply, undefined, [Base]);
+      const node = Reflect.construct(Base, args);
+      const derived = Reflect.construct(Derived, args);
+      const encoded = JSON.stringify(node);
+      const revived = JSON.parse(encoded, surface.reviver) as object;
+      return {
+        superclass: Object.getPrototypeOf(Base) === surface.Node,
+        extensible: Reflect.isExtensible(Base),
+        ownKeys: Reflect.ownKeys(Base),
+        staticReviver: typeof Base.fromJSON,
+        instanceofBase: derived instanceof Base && derived instanceof surface.Node,
+        instanceofDerived: derived instanceof Derived,
+        revivedOwner: revived.constructor === Base,
+        evaluation: node.evaluate({ x: 3 }),
+      };
+    };
+    expect(inspect(compat)).toEqual(inspect(mathjs));
+  }
+});

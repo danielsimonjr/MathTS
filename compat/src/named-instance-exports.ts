@@ -231,40 +231,49 @@ type Symbols = typeof instanceSymbols & { Parser: { new (): CompatParser } };
  * class of the instance.
  *
  * @param name - The class name on the instance, such as `ConstantNode`.
+ * @param astSuperclass - The public superclass to install on a named AST stand-in, or null for Node itself.
  * @returns The stand-in, typed as the class.
  */
-function namedClass<K extends keyof Symbols>(name: K): Symbols[K] {
-  const owner = defaultInstanceClass<Symbols[K]>(name, () => {
-    getDefaultInstance();
-    return defaultClassTargets;
-  });
+function namedClass<K extends keyof Symbols>(name: K, astSuperclass?: object | null): Symbols[K] {
+  const owner = defaultInstanceClass<Symbols[K]>(
+    name,
+    () => {
+      getDefaultInstance();
+      return defaultClassTargets;
+    },
+    astSuperclass
+  );
   namedClassOwners.set(name, owner);
   return owner;
 }
 
 // The expression node classes. Those of an instance evaluate in the scope of that
 // instance, under the mathjs policy; the named ones are those of the default instance.
-export const Node: Symbols['Node'] = /* #__PURE__ */ namedClass('Node');
-export const AccessorNode: Symbols['AccessorNode'] = /* #__PURE__ */ namedClass('AccessorNode');
-export const ArrayNode: Symbols['ArrayNode'] = /* #__PURE__ */ namedClass('ArrayNode');
+export const Node: Symbols['Node'] = /* #__PURE__ */ namedClass('Node', null);
+
+function namedAstClass<K extends keyof Symbols>(name: K): Symbols[K] {
+  return namedClass(name, Node);
+}
+export const AccessorNode: Symbols['AccessorNode'] = /* #__PURE__ */ namedAstClass('AccessorNode');
+export const ArrayNode: Symbols['ArrayNode'] = /* #__PURE__ */ namedAstClass('ArrayNode');
 export const AssignmentNode: Symbols['AssignmentNode'] =
-  /* #__PURE__ */ namedClass('AssignmentNode');
-export const BlockNode: Symbols['BlockNode'] = /* #__PURE__ */ namedClass('BlockNode');
+  /* #__PURE__ */ namedAstClass('AssignmentNode');
+export const BlockNode: Symbols['BlockNode'] = /* #__PURE__ */ namedAstClass('BlockNode');
 export const ConditionalNode: Symbols['ConditionalNode'] =
-  /* #__PURE__ */ namedClass('ConditionalNode');
-export const ConstantNode: Symbols['ConstantNode'] = /* #__PURE__ */ namedClass('ConstantNode');
+  /* #__PURE__ */ namedAstClass('ConditionalNode');
+export const ConstantNode: Symbols['ConstantNode'] = /* #__PURE__ */ namedAstClass('ConstantNode');
 export const FunctionAssignmentNode: Symbols['FunctionAssignmentNode'] =
-  /* #__PURE__ */ namedClass('FunctionAssignmentNode');
-export const FunctionNode: Symbols['FunctionNode'] = /* #__PURE__ */ namedClass('FunctionNode');
-export const IndexNode: Symbols['IndexNode'] = /* #__PURE__ */ namedClass('IndexNode');
-export const ObjectNode: Symbols['ObjectNode'] = /* #__PURE__ */ namedClass('ObjectNode');
-export const OperatorNode: Symbols['OperatorNode'] = /* #__PURE__ */ namedClass('OperatorNode');
+  /* #__PURE__ */ namedAstClass('FunctionAssignmentNode');
+export const FunctionNode: Symbols['FunctionNode'] = /* #__PURE__ */ namedAstClass('FunctionNode');
+export const IndexNode: Symbols['IndexNode'] = /* #__PURE__ */ namedAstClass('IndexNode');
+export const ObjectNode: Symbols['ObjectNode'] = /* #__PURE__ */ namedAstClass('ObjectNode');
+export const OperatorNode: Symbols['OperatorNode'] = /* #__PURE__ */ namedAstClass('OperatorNode');
 export const ParenthesisNode: Symbols['ParenthesisNode'] =
-  /* #__PURE__ */ namedClass('ParenthesisNode');
-export const RangeNode: Symbols['RangeNode'] = /* #__PURE__ */ namedClass('RangeNode');
+  /* #__PURE__ */ namedAstClass('ParenthesisNode');
+export const RangeNode: Symbols['RangeNode'] = /* #__PURE__ */ namedAstClass('RangeNode');
 export const RelationalNode: Symbols['RelationalNode'] =
-  /* #__PURE__ */ namedClass('RelationalNode');
-export const SymbolNode: Symbols['SymbolNode'] = /* #__PURE__ */ namedClass('SymbolNode');
+  /* #__PURE__ */ namedAstClass('RelationalNode');
+export const SymbolNode: Symbols['SymbolNode'] = /* #__PURE__ */ namedAstClass('SymbolNode');
 
 /** The default compatibility instance's documentation class. */
 export const namedHelpClass: typeof mathFunctions.Help = /* #__PURE__ */ namedClass('Help');
