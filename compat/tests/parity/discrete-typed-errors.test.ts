@@ -130,3 +130,19 @@ it('matches named quantileSeq diagnostics with the compatibility signatures', ()
   }
   expect(Reflect.apply(compat.quantileSeq, undefined, [new Float64Array([1, 2]), 0.5])).toBe(1.5);
 });
+
+it('matches chain arity and typed signatures on named and full-instance calls', () => {
+  const actual = compat.create(compat.all);
+  const expected = mathjs.create(mathjs.all);
+  for (const [candidate, reference] of [
+    [compat.chain, mathjs.chain],
+    [actual.chain, expected.chain],
+  ] as const) {
+    const signatures = Reflect.get(candidate, 'signatures');
+    const oracle = Reflect.get(reference, 'signatures');
+    expect(Object.keys(signatures)).toEqual(Object.keys(oracle));
+    expect(signatures['']().done()).toBe(oracle['']().done());
+    expect(signatures.any(5).add(2).done()).toBe(oracle.any(5).add(2).done());
+    expect(errorShape(candidate, [1, 2])).toEqual(errorShape(reference, [1, 2]));
+  }
+});

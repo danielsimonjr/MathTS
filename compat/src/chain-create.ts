@@ -93,7 +93,7 @@ export function createChain(
     return inner;
   }
 
-  function chain(value?: unknown, _second?: unknown): Chain {
+  function chainValue(value?: unknown): Chain {
     const inner = allocateChainValue(value);
     return new Proxy(inner, {
       get(target, prop, receiver) {
@@ -133,6 +133,8 @@ export function createChain(
     }) as Chain;
   }
 
+  const chain = typed('chain', { '': chainValue, any: chainValue });
+  setFunctionMetadata(chain, 'length', 2);
   ChainCtor.fromJSON = (json: { value: unknown }) => chain(json.value);
 
   attachImportProxies(ChainCtor, options?.on, chain, typed);
