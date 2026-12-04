@@ -22,8 +22,9 @@ export function sumDecimal(
   inputs: readonly DecimalInput[],
   reference: typeof Decimal
 ): BigNumber | string | number {
-  const customBounds = Constructor.minE !== -9e15 || Constructor.maxE !== 9e15;
-  const exactWordGap = Math.ceil(Constructor.precision / 7) + 1;
+  const { minE, maxE, precision, rounding } = Constructor;
+  const customBounds = minE !== -9e15 || maxE !== 9e15;
+  const exactWordGap = Math.ceil(precision / 7) + 1;
   const first = new Constructor(inputs[0]);
   let total = new BigNumber(first);
   let negativeZero = first.isNegative();
@@ -79,7 +80,7 @@ export function sumDecimal(
     if (next.isZero()) {
       const bothZero = total.isZero() && termIsZero;
       negativeZero =
-        Constructor.rounding === 3
+        rounding === 3
           ? !bothZero || negativeZero || term.isNegative()
           : bothZero && negativeZero && term.isNegative();
     }
@@ -89,14 +90,14 @@ export function sumDecimal(
     ? negativeZero
       ? -0
       : 0
-    : total.roundToPrecision(Constructor.precision, decimalRoundingFromCode(Constructor.rounding));
+    : total.roundToPrecision(precision, decimalRoundingFromCode(rounding));
 
   function sumWithBoundedAlignment(): string {
     const Reference = reference.clone({
-      precision: Constructor.precision,
-      rounding: Constructor.rounding as Decimal.Rounding,
-      minE: Constructor.minE,
-      maxE: Constructor.maxE,
+      precision,
+      rounding: rounding as Decimal.Rounding,
+      minE,
+      maxE,
     });
     return Reference.sum(
       ...inputs.map((input) => {
