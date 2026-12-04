@@ -99,6 +99,7 @@ it('projects direct factory dependency errors through the same named and bundled
     const native = compat[name];
     const reference = Reflect.get(oracle, name) as typeof native;
     expect(native).toBe(compat.all[name]);
+    if (name in compat.default) expect(Reflect.get(compat.default, name)).toBe(native);
     expect(native.fn).toBe(reference.fn);
     expect(native.dependencies).toEqual(reference.dependencies);
     expect(Reflect.get(native, 'meta')).toEqual(Reflect.get(reference, 'meta'));
