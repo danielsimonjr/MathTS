@@ -39,6 +39,12 @@ export function defineLazyTypedSurface(target: object, resolve: () => object): v
       configurable: true,
       enumerable: key === 'signatures',
       get: () => Reflect.get(resolve(), key) as unknown,
+      set:
+        key === 'signatures'
+          ? function (this: object, value: unknown) {
+              Object.defineProperty(this, key, { value, writable: true });
+            }
+          : undefined,
     });
   }
 }

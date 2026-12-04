@@ -53,6 +53,10 @@ function forward<T>(name: string, functionName = name): T {
   const proxy: unknown = new Proxy(target, {
     get: (fn, key) =>
       key === 'name' || key === 'prototype' ? Reflect.get(fn, key) : Reflect.get(member(), key),
+    set: (fn, key, value, receiver) =>
+      key === 'signatures'
+        ? Reflect.set(member(), key, value)
+        : Reflect.set(fn, key, value, receiver),
     has: (_fn, key) => key === 'name' || Reflect.has(member(), key),
     ownKeys: () => Reflect.ownKeys(member()).filter((key) => key !== 'prototype'),
     getOwnPropertyDescriptor: (fn, key) => {
