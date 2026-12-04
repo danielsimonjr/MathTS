@@ -42,6 +42,16 @@ export function ownCompatMatrixResult(value: unknown, constructor: object): unkn
   return Object.setPrototypeOf(value, owned);
 }
 
+/** Keep a static JSON factory bound to its public compatibility constructor. */
+export function ownedMatrixJSONProperty<T extends object>(source: T, owner: () => object) {
+  function fromJSON(json: unknown): unknown {
+    const revive = Reflect.get(source, 'fromJSON') as (json: unknown) => unknown;
+    return ownCompatMatrixResult(Reflect.apply(revive, source, [json]), owner());
+  }
+  return (target: T, key: string | symbol, receiver: unknown): unknown =>
+    key === 'fromJSON' ? fromJSON : Reflect.get(target, key, receiver);
+}
+
 /** A matrix method creating the same storage uses the receiver's result prototype. */
 export function matrixResultPrototype(receiver: unknown, fallback: object): object {
   if (typeof receiver !== 'object' || receiver === null) return fallback;

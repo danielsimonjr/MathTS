@@ -205,3 +205,25 @@ it('uses the calling scope for empty subsets and caller-owned linear algebra res
   check(compat.default, compat.create(compat.all));
   check(mathjs.create(mathjs.all), mathjs.create(mathjs.all));
 });
+
+it('revives static matrix JSON through the class of the receiving instance', () => {
+  const check = (p: object, q: object) => {
+    for (const [name, factory] of [
+      ['DenseMatrix', 'matrix'],
+      ['SparseMatrix', 'sparse'],
+    ] as const) {
+      const source = Reflect.apply(Reflect.get(p, factory), p, [data]) as {
+        toJSON(): unknown;
+      };
+      const constructor = Reflect.get(q, name);
+      const fromJSON = Reflect.get(constructor, 'fromJSON');
+      const revived = fromJSON(source.toJSON());
+      expect(revived).not.toBe(source);
+      expect(revived.toJSON()).toEqual(source.toJSON());
+      checkOwner(revived, constructor);
+      checkOwner(revived.clone(), constructor);
+    }
+  };
+  check(compat.create(compat.all), compat.create(compat.all));
+  check(mathjs.create(mathjs.all), mathjs.create(mathjs.all));
+});

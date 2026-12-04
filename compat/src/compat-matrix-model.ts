@@ -38,6 +38,7 @@ import {
   COMPAT_MATRIX_WRAPPER,
   matrixResultPrototype,
   ownCompatMatrixResult,
+  ownedMatrixJSONProperty,
 } from './compat-matrix-ownership.js';
 export { COMPAT_MATRIX_WRAPPER } from './compat-matrix-ownership.js';
 
@@ -772,6 +773,7 @@ export function withDenseResultOwnership<T extends MatrixCtor>(constructor: T): 
       if (newTarget !== owned) return Reflect.construct(target, args, newTarget);
       return ownCompatMatrixResult(Reflect.construct(target, args), owned) as object;
     },
+    get: ownedMatrixJSONProperty(constructor, () => owned),
   });
   return owned;
 }

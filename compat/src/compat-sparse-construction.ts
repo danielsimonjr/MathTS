@@ -1,4 +1,8 @@
-import { compatMatrixKind, ownCompatMatrixResult } from './compat-matrix-ownership.js';
+import {
+  compatMatrixKind,
+  ownCompatMatrixResult,
+  ownedMatrixJSONProperty,
+} from './compat-matrix-ownership.js';
 import { withSparseBignumber } from './compat-sparse-matrix.js';
 import { nearlyEqual } from '@danielsimonjr/mathts-core/internal';
 import type { MathJSConfig } from './config-types.js';
@@ -70,6 +74,7 @@ export function withSparseConstructorTolerance<T extends new (...args: never[]) 
       const value = withSparseBignumber(convert, () => Reflect.construct(target, args, newTarget));
       return newTarget === owned ? (ownCompatMatrixResult(value, owned) as object) : value;
     },
+    get: ownedMatrixJSONProperty(ctor, () => owned),
   });
   return owned;
 }
