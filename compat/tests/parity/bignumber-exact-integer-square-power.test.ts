@@ -104,6 +104,8 @@ it('preserves the fallback for squares outside the proven domain, close values a
     ['0.0016', '-0.5', 64],
     ['0.02', '0.5', 64],
     ['4e-16', '0.5', 64],
+    ['1e-32', '0.25', 64],
+    ['0.0017', '0.25', 64],
   ] as const) {
     const C = math.BigNumber.clone({ precision: p });
     const spy = vi.spyOn(Decimal.prototype, 'pow');
@@ -240,4 +242,32 @@ it('handles a fractional exponent that overflows at the receiving constructor', 
   } finally {
     spy.mockRestore();
   }
+});
+
+it('uses exact native fourth roots of one-word decimal fractions', () => {
+  const a = compat.create(compat.all);
+  const b = mathjs.create(mathjs.all);
+  for (const rounding of [0, 1, 2, 3, 4, 5, 6, 7, 8] as const)
+    for (const precision of [1, 2, 4, 8, 64]) {
+      const A = a.BigNumber.clone({ precision, rounding });
+      const B = Reflect.get(b, 'BigNumber').clone({ precision, rounding });
+      for (const [base, root] of [
+        ['0.0016', '0.2'],
+        ['0.0001', '0.1'],
+        ['1.6e-15', '0.0002'],
+        ['1e-28', '0.0000001'],
+      ] as const) {
+        const reference = b.pow(new B(base), new B('0.25')).valueOf();
+        const spy = vi.spyOn(Decimal.prototype, 'pow');
+        try {
+          const result = a.pow(new A(base), new A('0.25')) as InstanceType<typeof A>;
+          expect(result.valueOf()).toBe(reference);
+          expect(result.toFixed()).toBe(root);
+          expect(result.constructor).toBe(A);
+          expect(spy).not.toHaveBeenCalled();
+        } finally {
+          spy.mockRestore();
+        }
+      }
+    }
 });

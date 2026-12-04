@@ -466,24 +466,27 @@ export function compatDecimalPow(
         if (!power.d?.[0]) return new resultCtor((+base) ** +power);
       } else if (precision <= 64 && /^(?:-?(?:0\.5|5e-1)|0\.25|2\.5e-1)$/.test(exponent)) {
         const value = new resultCtor(base);
-        // The exact path covers one-word integer powers and positive square roots
+        // The exact path covers one-word integer powers and positive square and fourth roots
         // of one-word fractions through precision 64.
         const fourth = exponent === '0.25' || exponent === '2.5e-1';
         const fractionalSquare = value.e >= -14 && value.e < 0 && !fourth && exponent[0] !== '-';
-        if ((value.e >= 0 || fractionalSquare) && value.e < 7 && value.d?.length === 1) {
+        const fractionalFourth = value.e >= -28 && value.e < 0 && fourth;
+        const fractionalRoot = fractionalSquare || fractionalFourth;
+        if ((value.e >= 0 || fractionalRoot) && value.e < 7 && value.d?.length === 1) {
           const word = value.d[0];
-          const shift = fractionalSquare ? value.e + 1 - String(word).length : 0;
-          // An odd decimal exponent contributes one factor of ten to the coefficient.
-          const coefficient = shift % 2 === 0 ? word : word * 10;
           const degree = fourth ? 4 : 2;
+          const shift = fractionalRoot ? value.e + 1 - String(word).length : 0;
+          const rootShift = Math.floor(shift / degree);
+          const remainder = shift - rootShift * degree;
+          const coefficient = remainder === 0 ? word : word * 10 ** remainder;
           const root =
-            fractionalSquare || fourth
+            fractionalRoot || fourth
               ? Number(integerNthRoot(BigInt(coefficient), degree))
               : Math.sqrt(coefficient);
           if (Number.isInteger(root) && root ** degree === coefficient) {
             let exact: InstanceType<typeof resultCtor> | undefined;
             if (exponent[0] !== '-') {
-              exact = new resultCtor(shift === 0 ? root : root + 'e' + Math.floor(shift / 2));
+              exact = new resultCtor(shift === 0 ? root : root + 'e' + rootShift);
             }
             // root <= 3162 < 2^12. Every terminating reciprocal has a denominator dividing 10^11.
             else if (1e11 % root === 0) exact = new resultCtor(String(1e11 / root) + 'e-11');
