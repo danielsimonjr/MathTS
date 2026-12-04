@@ -8,6 +8,7 @@ export const FACTORY_DIAGNOSTIC_ORDER: Readonly<Record<string, string>> = {
   createCorr: '9236807451',
   createDot: '40213',
   createEigs: '7vi2cgu038qlaf4k1h5dm6t9rpnwxeosjb',
+  createFreqz: '514023',
   createGamma: '523401',
   createGcd: '736548012',
   createImmutableDenseMatrixClass: '10',
@@ -42,4 +43,5 @@ export const FACTORY_DIAGNOSTIC_ORDER: Readonly<Record<string, string>> = {
   createSymbolicEqual: '1230',
   createVariance: '6054132',
   createZeta: 'g3ac465e897df210b',
+  createZpk2tf: '41203',
 };

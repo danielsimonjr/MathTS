@@ -34,6 +34,7 @@ async function generate() {
     'createCorr',
     'createDot',
     'createEigs',
+    'createFreqz',
     'createGamma',
     'createGcd',
     'createImmutableDenseMatrixClass',
@@ -68,6 +69,7 @@ async function generate() {
     'createSymbolicEqual',
     'createVariance',
     'createZeta',
+    'createZpk2tf',
   ];
   const order = Object.fromEntries(
     names.map((name) => {
