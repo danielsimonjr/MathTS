@@ -76,6 +76,16 @@ export function decimalFieldDisplayValue(
   return decode(BigNumber, value as Fields, true);
 }
 
+function sameWords(digits: number[] | null, snapshot: number[] | null): boolean {
+  if (!digits || !snapshot) return digits === snapshot;
+  const length = digits.length;
+  if (length !== snapshot.length) return false;
+  for (let i = 0; i < length; i++) {
+    if (i in digits && digits[i] !== snapshot[i]) return false;
+  }
+  return true;
+}
+
 /** Attach mutable coefficient fields to a native-backed decimal. */
 export function makeDecimalFieldsMutable(
   BigNumber: typeof import('./bignumber.js').BigNumber,
@@ -97,11 +107,7 @@ export function makeDecimalFieldsMutable(
   let current = native;
   function read(): BigNumber {
     const digits = fields.d;
-    const sameDigits =
-      digits === null
-        ? snapshot === null
-        : snapshot?.length === digits?.length &&
-          digits?.every((digit, index) => digit === snapshot?.[index]);
+    const sameDigits = sameWords(digits, snapshot);
     if (!Object.is(fields.s, lastSign) || !Object.is(fields.e, lastExponent) || !sameDigits) {
       current = decode(BigNumber, fields);
       snapshot = digits?.slice() ?? null;
