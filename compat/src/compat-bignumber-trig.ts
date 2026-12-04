@@ -338,6 +338,26 @@ export function compatDecimalPow(
         return new resultCtor(negative ? -Infinity : Infinity);
       }
     } else {
+      const owner = resultCtor as typeof CompatBigNumber;
+      const halfPower = /^-?(?:0\.5|5e-1)$/.test(exponent);
+      // A minimum exponent of zero coerces either half exponent to signed zero.
+      if (halfPower && owner.minE === 0) return new resultCtor(1);
+      if (halfPower && precision <= 64 && owner.minE === -9e15 && owner.maxE === 9e15) {
+        const value = new resultCtor(base);
+        // All one-word integer squares and fitting results through precision 64 were
+        // checked against MathJS. The square test is exact below the 10^7 word base.
+        if (value.e >= 0 && value.e < 7 && value.d?.length === 1) {
+          const word = value.d[0];
+          const root = Math.sqrt(word);
+          if (Number.isInteger(root) && root * root === word) {
+            let exact: InstanceType<typeof resultCtor> | undefined;
+            if (exponent[0] !== '-') exact = new resultCtor(root);
+            // root <= 3162 < 2^12. Every terminating reciprocal has a denominator dividing 10^11.
+            else if (1e11 % root === 0) exact = new resultCtor(String(1e11 / root) + 'e-11');
+            if (exact && exact.significantDigits() <= precision) return exact;
+          }
+        }
+      }
       // Decimal estimates the decimal order without invoking logarithms only after
       // the binary64 power underflows or overflows. A finite estimate can still
       // enter its precision-limited logarithm, even for an out-of-range result.
@@ -346,7 +366,6 @@ export function compatDecimalPow(
         const order = new resultCtor(base).e;
         // |log10(base)| >= order for order >= 1, and >= -order-1 below 0.1.
         const decades = order < 0 ? -order - 1 : order;
-        const owner = resultCtor as typeof CompatBigNumber;
         const limit = estimate === 0 ? -owner.minE : owner.maxE;
         if (
           decades > 0 &&
