@@ -267,3 +267,15 @@ export const sparseRotation: Matrix = configured.rotationMatrix(configured.pi, [
 rotationMatrix(1, 1);
 // @ts-expect-error Unknown matrix storage formats are rejected.
 configured.rotationMatrix(1, [0, 0, 1], 'other');
+
+// Precision collections round a scalar at each precision. They cannot round another collection.
+export const roundedAtPrecisions: number[] = round(3.82, [1, 2]);
+configured.ceil([3.21, 3.82], 1);
+// @ts-expect-error Two arrays are unsupported.
+round([3.21, 3.82], [1, 2]);
+// @ts-expect-error An array cannot supply precisions for a matrix.
+configured.ceil(numericMatrix, [1, 2]);
+// @ts-expect-error A matrix cannot supply precisions for an array.
+fix([3.21, 3.82], numericMatrix);
+// @ts-expect-error A matrix cannot supply precisions for another matrix.
+configured.floor(numericMatrix, numericMatrix);
