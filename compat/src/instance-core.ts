@@ -2129,6 +2129,10 @@ export function createCompatInstance(
   instance.chain = chainApi.chain;
   if (flat.Chain === functionsNamespace.Chain) instance.Chain = chainApi.Chain;
 
+  // Unit uses a local native prototype and a config-aware public constructor.
+  const Unit = instance.Unit as typeof localUnits.Unit & { prototype: object };
+  Unit.prototype.constructor = Unit;
+
   bindInstanceSerialization(instance as Parameters<typeof bindInstanceSerialization>[0]);
 
   // mathjs shares error constructors on the module and on each instance (#G12 F4, #1773).
