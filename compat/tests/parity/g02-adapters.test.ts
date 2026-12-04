@@ -211,9 +211,9 @@ describe('G02 wrapper primitives', () => {
   });
 
   it('createCompatArg returns 0 or pi for a real BigNumber', () => {
-    const arg = createCompatArg(join, CompatBigNumber);
+    const arg = createCompatArg(CompatBigNumber);
     expect((arg(new BigNumber(2)) as BigNumber).toString()).toBe('0');
     expect((arg(new BigNumber(-2)) as BigNumber).toNumber()).toBeCloseTo(Math.PI, 9);
-    expect(arg(1, 2)).toBe('1|2');
+    expect(() => arg(1, 2)).toThrow('Too many arguments in function arg');
   });
 });
