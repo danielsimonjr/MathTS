@@ -3,4 +3,4 @@
 '@danielsimonjr/mathts-compat': patch
 ---
 
-Share native point-to-line distance arithmetic with the MathJS shim for two-dimensional lines.
+Share native point-to-line distance arithmetic with the MathJS shim for two- and three-dimensional lines.
