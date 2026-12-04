@@ -44,3 +44,28 @@ it('leaves the arity set by a caller-supplied typed registry intact', () => {
   expect(factory(dependencies)).toBe(dispatch);
   expect(dispatch.length).toBe(1);
 });
+
+it('keeps dispatcher arity and registry isolation through successive typed.create calls', () => {
+  const actual = compat.typed.create();
+  const expected = Reflect.get(mathjs.typed, 'create')();
+  const signatures = { number: (value: number) => value * 2 };
+  const dispatch = (typed: unknown) => (typed as Typed)('double', signatures);
+  for (const [candidate, reference] of [
+    [actual, expected],
+    [actual.create(), expected.create()],
+  ]) {
+    expect(candidate).not.toBe(compat.typed);
+    expect(lengthOf(dispatch(candidate))).toEqual(lengthOf(dispatch(reference)));
+    expect(dispatch(candidate)(3)).toBe(dispatch(reference)(3));
+  }
+  const type = { name: 'TestCustomNumber', test: (value: unknown) => value === 3 };
+  for (const [parent, child] of [
+    [compat.typed, actual],
+    [mathjs.typed, expected],
+  ]) {
+    Reflect.get(child, 'addType')(type);
+    const signature = { TestCustomNumber: (value: number) => value };
+    expect((child as unknown as Typed)('custom', signature)(3)).toBe(3);
+    expect(() => (parent as unknown as Typed)('custom', signature)).toThrow('TestCustomNumber');
+  }
+});
