@@ -30,3 +30,22 @@ it('matches the MathJS parser factory arity and preserves policy on a separate A
     expect(shimParser.evaluate('x = 2')).toBe(oracleParser.evaluate('x = 2'));
   }
 });
+
+it('exposes the nullary parser signature with a fresh instance scope', () => {
+  const signatures = (fn: unknown) =>
+    (fn as { signatures: Record<string, () => { evaluate(expression: string): unknown }> })
+      .signatures;
+  for (const [candidate, reference] of [
+    [shim, oracle],
+    [shim.create(shim.all), oracle.create(oracle.all)],
+  ] as const) {
+    const actual = signatures(candidate.parser);
+    const expected = signatures(reference.parser);
+    expect(Object.keys(actual)).toEqual(Object.keys(expected));
+    const parser = actual['']();
+    const oracleParser = expected['']();
+    expect(parser.evaluate('x = 7')).toBe(oracleParser.evaluate('x = 7'));
+    expect(parser.evaluate('2 * x')).toBe(oracleParser.evaluate('2 * x'));
+    expect(() => actual['']().evaluate('x')).toThrow(/Undefined symbol x/);
+  }
+});
