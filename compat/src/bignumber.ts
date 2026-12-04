@@ -588,9 +588,14 @@ class CompatBigNumber extends NativeBigNumber {
     const Ctor = this.constructor as typeof CompatBigNumber;
     const divisor = new Ctor(value);
     const negative = this.isNegative() !== divisor.isNegative();
-    const quotient = super.divideToInteger(divisor, Ctor.precision);
+    const quotient = factory_compatBridge.roundedIntegerQuotient(
+      this,
+      divisor,
+      Ctor.precision,
+      Ctor.rounding
+    );
     if (quotient.isZero()) return new Ctor(negative ? -0 : 0);
-    if (!quotient.isFinite() && !quotient.isNaN()) {
+    if (quotient.isInfinite()) {
       return new Ctor(negative ? -Infinity : Infinity);
     }
     return new Ctor(quotient);
@@ -917,17 +922,16 @@ export function createCompatBignumberShim(
         return new BigNumberCtor(value.toString());
       }
       const raw = invokeNative(value);
-      if (Array.isArray(raw)) {
-        return raw.map((entry) => promote(entry));
-      }
-      if (typeof raw === 'object' && raw !== null) {
-        const matrix = raw as {
-          isMatrix?: boolean;
-          map?: (cb: (x: unknown) => unknown) => unknown;
-        };
-        if (matrix.isMatrix === true && typeof matrix.map === 'function') {
-          return matrix.map((entry) => promote(entry));
-        }
+      if (Array.isArray(raw)) return raw.map(promote);
+      const matrix = raw as
+        | {
+            isMatrix?: boolean;
+            map?: (cb: (value: unknown) => unknown) => unknown;
+          }
+        | null
+        | undefined;
+      if (matrix?.isMatrix === true && typeof matrix.map === 'function') {
+        return matrix.map(promote);
       }
       return promote(raw);
     },

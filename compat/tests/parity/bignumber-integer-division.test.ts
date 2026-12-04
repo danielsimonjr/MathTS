@@ -37,3 +37,30 @@ it.each([1, 2, 8, 64])('matches Decimal integer division at precision %d', (prec
     );
   }
 });
+
+it('rounds the truncated integer in each Decimal constructor mode', () => {
+  const actual = compat.create(compat.all, { precision: 2 });
+  const expected = oracle.create(oracle.all, { precision: 2 });
+  for (let mode = 0; mode <= 8; mode++) {
+    Reflect.set(Reflect.get(actual, 'BigNumber'), 'rounding', mode);
+    Reflect.set(Reflect.get(expected, 'BigNumber'), 'rounding', mode);
+    for (const [numerator, divisor] of [
+      ['1200001', '1'],
+      ['-1200001', '1'],
+      ['1250000.9', '1'],
+      ['1250001', '1'],
+      ['-1350000.9', '1'],
+      ['999.99', '-0.4'],
+      ['9.999', '-0.4'],
+      ['-0.4', '1e-90'],
+      ['1e200', '3'],
+      ['-1e-90', '1'],
+    ]) {
+      const x = actual.bignumber(numerator);
+      const divide = Reflect.get(x, 'divToInt') as (divisor: string) => object;
+      expect(divide.call(x, divisor).valueOf()).toBe(
+        expected.bignumber(numerator).divToInt(divisor).valueOf()
+      );
+    }
+  }
+});
