@@ -3,12 +3,11 @@ import { withMathjsArity } from './constructors-without-new.js';
 import {
   copyDispatchProperties,
   setFunctionMetadata,
-  setFunctionShape,
   withTypedSurface,
 } from './function-metadata.js';
 import { namedCompatSin as _sin, namedCompatCos as _cos } from './named-complex-trig.js';
 import { compatDecimalResult } from './bignumber.js';
-import { tooFewArgumentsError, tooManyArgumentsError } from './mathjs-parity-g02.js';
+import { keepSurface, tooFewArgumentsError, tooManyArgumentsError } from './mathjs-parity-g02.js';
 /**
  * mathjs Compatibility Shims
  *
@@ -508,11 +507,8 @@ function createCompatSize(): (value: unknown) => number[] {
   }) as ReturnType<typeof factory_compatBridge.createCompatTyped>;
   const sizeOf = factory_compatBridge.compatFactoryExports().createSize({ typed });
   const dispatch = typed('size', sizeOf.signatures);
-  return setFunctionShape(
-    (...args: unknown[]): number[] =>
-      args.length === 1 ? sizeOf(args[0]) : (dispatch(...args) as number[]),
-    'size',
-    2
+  return keepSurface(dispatch, (...args: unknown[]): number[] =>
+    args.length === 1 ? sizeOf(args[0]) : (dispatch(...args) as number[])
   );
 }
 

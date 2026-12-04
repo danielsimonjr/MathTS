@@ -34,3 +34,31 @@ it('matches MathJS diagnostics in selected size, sqrt, and unaryMinus factories'
     }
   }
 });
+
+it('exposes the native-backed size signature table on named and full-instance calls', () => {
+  for (const [actual, expected] of [
+    [shim, oracle],
+    [shim.create(shim.all), oracle.create(oracle.all)],
+  ] as const) {
+    const signatures = Reflect.get(actual.size, 'signatures');
+    const reference = Reflect.get(expected.size, 'signatures');
+    expect(Object.keys(signatures)).toEqual(Object.keys(reference));
+    for (const [key, input] of [
+      ['Matrix', (api: typeof actual | typeof expected) => api.matrix([[1, 2]])],
+      ['Array', () => [[1, 2]]],
+      ['string', () => 'MathTS'],
+      ['number', () => 1],
+      ['Complex', (api: typeof actual | typeof expected) => api.complex(2, 3)],
+      [
+        'BigNumber',
+        (api: typeof actual | typeof expected) => Reflect.apply(api.bignumber, undefined, [2]),
+      ],
+      ['Unit', (api: typeof actual | typeof expected) => api.unit('2 m')],
+      ['boolean', () => true],
+      ['null', () => null],
+    ] as const) {
+      expect(signatures[key](input(actual))).toEqual(reference[key](input(expected)));
+    }
+    expect(errorShape(actual.size, [1, 2])).toEqual(errorShape(expected.size, [1, 2]));
+  }
+});
