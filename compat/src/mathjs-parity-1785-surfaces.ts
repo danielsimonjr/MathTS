@@ -5,7 +5,6 @@
 import { BigNumber as NativeBigNumber, isBigNumber, isFraction } from '@danielsimonjr/mathts-core';
 import { deepMap, DimensionError, flatten, isIndex } from '@danielsimonjr/mathts-core/internal';
 import { isMathjsFraction, mathjsFractionClass } from './mathjs-fraction-class.js';
-import { orderGeneratedSparseColumns } from './compat-sparse-matrix.js';
 import {
   inheritMatrixDatatype,
   promoteToCompatMatrix,
@@ -80,6 +79,26 @@ export function createCompatMatrixFromRows(
     if (Array.isArray(result)) return result;
     return densifyMatrixFromResult(result, matrixFn, ctors);
   };
+}
+
+/** The MathJS matrix generator stores newly visited rows at the head of each column. */
+function orderGeneratedSparseColumns(value: MatrixLike): void {
+  const { _ptr, _index, _values } = value as MatrixLike & {
+    _ptr: number[];
+    _index: number[];
+    _values: unknown[] | null;
+  };
+  if (!_values) return;
+  for (let column = 0; column < _ptr.length - 1; column++) {
+    let left = _ptr[column];
+    let right = _ptr[column + 1] - 1;
+    while (left < right) {
+      [_index[left], _index[right]] = [_index[right], _index[left]];
+      [_values[left], _values[right]] = [_values[right], _values[left]];
+      left++;
+      right--;
+    }
+  }
 }
 
 /** Promote `matrixFromFunction` results so iterators match mathjs DenseMatrix (#1785). */
