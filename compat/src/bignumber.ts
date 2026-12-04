@@ -912,8 +912,15 @@ for (const op of ['add', 'subtract', 'multiply', 'divide'] as const) {
       const right = arg instanceof CompatBigNumber ? arg : undefined;
       const leftHole = hasSingleCoefficientHole(this.d);
       const rightHole = hasSingleCoefficientHole(right?.d);
-      if (leftHole === rightHole) return Reflect.apply(ordinary, this, [arg]);
+      if (!leftHole && !rightHole) return Reflect.apply(ordinary, this, [arg]);
       const Ctor = this.constructor as typeof CompatBigNumber;
+      if (leftHole && rightHole) {
+        // The receiving class clamps the right operand first. In range, two missing
+        // words divide to NaN. Other operations treat the right word as signed zero.
+        const { e, s } = right!;
+        if (op === 'divide' && e >= Ctor.minE && e <= Ctor.maxE) return new Ctor(NaN);
+        return this[op](new Ctor(s * (e > Ctor.maxE ? Infinity : 0)));
+      }
       const hole = leftHole ? this : right!;
       const sign = hole.s;
       const intact = leftHole ? right : this;
