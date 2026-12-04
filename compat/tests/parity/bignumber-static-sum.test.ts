@@ -128,6 +128,13 @@ it('sums finite terms natively across custom exponent bounds and rounds once', (
         ['-0', '.01'],
         ['123.45', '-123.44', '1'],
         ['9999', '-999'],
+        ['1', '1e4', '-1e4'],
+        ['1e4', '-1e4', '1'],
+        ['0', '-1e-4'],
+        ['0', '.009', '.009'],
+        ['999', '1000', '-999'],
+        ['0', '-1000'],
+        ['0', '-1000', '1000'],
       ]) {
         const native = new actual(factory_compatBridge.sumDecimal(actual, inputs, nativeOnly));
         expect(native.valueOf()).toBe(expected.sum(...inputs).valueOf());
@@ -142,7 +149,7 @@ it('defers later zero and nonfinite terms under custom exponent bounds', () => {
   const actual = compat.create(compat.all).BigNumber;
   actual.set(settings);
   const expected = Reflect.get(mathjs, 'BigNumber').clone(settings);
-  for (const tail of [0, -0, '.009', 0.009, '-1000', -1000, Infinity, NaN]) {
+  for (const tail of [0, -0, '0e50', 0.009, -1000, '1e100000', Infinity, NaN]) {
     const inputs = [-0.01, tail];
     expect(() => factory_compatBridge.sumDecimal(actual, inputs, nativeOnly)).toThrow(
       'Unexpected fallback'
