@@ -55,7 +55,15 @@ export function parseSuites(log) {
    * a tool opened inside it (bun test: one per test file) is `null`.
    */
   let groups = [];
+  let compatNotRun;
   for (const raw of stripAnsi(log).split(/\r?\n/)) {
+    // Turbo can splice a large buffered Bun batch into another line and break its
+    // GitHub groups. The compat runner totals all batches before printing this summary.
+    const compat = raw.match(
+      /compat bun test, all batches: [1-9]\d* tests across [1-9]\d* files: \d+ pass, (\d+) skip, (\d+) todo, \d+ fail\b/
+    );
+    if (compat) compatNotRun = Number(compat[1]) + Number(compat[2]);
+
     // Turbo's final summary ends package output, even if a truncated task log
     // left a nested GitHub group open. The next Vitest summary belongs to root.
     if (/^\s*Tasks:\s+\d+ successful, \d+ total\s*$/.test(raw)) {
@@ -102,6 +110,10 @@ export function parseSuites(log) {
     }
     const bun = text.match(/^\s*(\d+) (skip|todo)\s*$/);
     if (bun) suite(name).notRun += Number(bun[1]);
+  }
+  if (compatNotRun !== undefined) {
+    // Replace partial per-batch counts, which may already include some of these skips.
+    suites.set('@danielsimonjr/mathts-compat', { summarized: true, notRun: compatNotRun });
   }
   return suites;
 }
