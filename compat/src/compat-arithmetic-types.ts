@@ -30,13 +30,17 @@ type NumericStringArithmetic = (
   ...rest: (string | number)[]
 ) => number;
 type OneArg = <T>(value: T) => T;
+type NumberMatrixBinary = (
+  left: CollectionMatrix<number>,
+  right: CollectionMatrix<number>
+) => CollectionMatrix<number>;
 
 /** `add`: variadic, text operands convert. */
-export type CompatAdd = NumericStringArithmetic & PublicAdd & OneArg;
+export type CompatAdd = CompatNamespaceAdd & OneArg;
 /** `shims.add`. */
-export type CompatNamespaceAdd = NumericStringArithmetic & PublicAdd;
+export type CompatNamespaceAdd = NumberMatrixBinary & NumericStringArithmetic & PublicAdd;
 /** `subtract`. */
-export type CompatSubtract = typeof subtract;
+export type CompatSubtract = NumberMatrixBinary & typeof subtract;
 /** `multiply`: variadic, text operands convert. */
 export type CompatMultiply = NumericStringArithmetic & typeof multiply;
 /** `dotMultiply`. */
