@@ -172,3 +172,30 @@ it('exposes the MathJS isPrime signatures for scalar and collection calls', () =
     );
   }
 });
+
+it.each(['bin', 'oct', 'hex'] as const)('exposes the %s BigNumber word-size signatures', (name) => {
+  const actual = compat.create(compat.all);
+  const expected = mathjs.create(mathjs.all);
+  for (const [candidate, reference, left, right] of [
+    [compat[name], Reflect.get(mathjs, name), compat, mathjs],
+    [actual[name], Reflect.get(expected, name), actual, expected],
+  ] as const) {
+    const signatures = Reflect.get(candidate, 'signatures');
+    const oracle = Reflect.get(reference, 'signatures');
+    expect(Object.keys(signatures)).toEqual(Object.keys(oracle));
+    for (const size of [0, 8]) {
+      expect(signatures['number,BigNumber'](-3, left.bignumber(size))).toBe(
+        oracle['number,BigNumber'](-3, right.bignumber(size))
+      );
+      expect(signatures['BigNumber,BigNumber'](left.bignumber(-3), left.bignumber(size))).toBe(
+        oracle['BigNumber,BigNumber'](right.bignumber(-3), right.bignumber(size))
+      );
+    }
+    expect(signatures['number,BigNumber'](Infinity, left.bignumber(8))).toBe(
+      oracle['number,BigNumber'](Infinity, right.bignumber(8))
+    );
+    expect(() => signatures['number,BigNumber'](3, left.bignumber(-1))).toThrow(
+      'size must be in greater than 0'
+    );
+  }
+});

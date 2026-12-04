@@ -3,7 +3,7 @@
  * `parse().toString()` parity (#1579, #1586) — compat wrappers only; native
  * {@link @danielsimonjr/mathts-core} Fraction formatting is unchanged.
  */
-import { setFunctionShape } from './function-metadata.js';
+import { defineLazyTypedSurface, setFunctionShape } from './function-metadata.js';
 import {
   isBigNumber,
   isFraction as isCoreFraction,
@@ -12,6 +12,7 @@ import {
   isUnit,
   type Fraction,
 } from '@danielsimonjr/mathts-core';
+import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
 import type { StringOptions } from '@danielsimonjr/mathts-expression';
 import Frac from 'fraction.js';
 import { isMathjsFraction } from './mathjs-fraction-class.js';
@@ -360,7 +361,16 @@ export function createCompatBaseFormat<T extends BaseFormatFn>(nativeFn: T): T {
     }
     return withoutNonFiniteRadixPrefix(nativeFn(...args));
   };
-  return setFormatMetadata(wrapped, nativeFn) as T;
+  let typed: object | undefined;
+  defineLazyTypedSurface(
+    wrapped,
+    () =>
+      (typed ??= factory_compatBridge.createCompatTyped()(nativeFn.name, {
+        'number | BigNumber': wrapped,
+        'number | BigNumber, number | BigNumber': wrapped,
+      }))
+  );
+  return setFunctionShape(wrapped, nativeFn.name, 2) as T;
 }
 
 /** Wrap the native `format` so Fraction ratios and units match mathjs 15.3.0 (#1579). */
