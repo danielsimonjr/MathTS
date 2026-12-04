@@ -112,3 +112,26 @@ it('runs caller-supplied LU dependencies and propagates their exceptions unchang
     }
   }
 });
+
+it('applies both row and column permutations for a selected LU solve', () => {
+  const decomposition = {
+    L: [
+      [1, 0, 0],
+      [2, 1, 0],
+      [-1, 3, 1],
+    ],
+    U: [
+      [2, 1, 0],
+      [0, 3, 1],
+      [0, 0, 4],
+    ],
+    p: [2, 0, 1],
+    q: [1, 2, 0],
+  };
+  const args = [decomposition, [4, 5, 6]];
+  const actual = Reflect.apply(Reflect.get(selected, 'lusolve'), undefined, args) as {
+    toArray(): unknown;
+  };
+  const expected = Reflect.apply(Reflect.get(oracleSelected, 'lusolve'), undefined, args);
+  expect(actual.toArray()).toEqual(expected.toArray());
+});
