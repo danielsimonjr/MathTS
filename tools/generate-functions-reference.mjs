@@ -403,11 +403,13 @@ function buildIndexBlock(mod, pkg, domains) {
       continue;
     }
     if (typeof val === 'function') {
-      // Compatibility BigNumber constructors share methods through an inherited prototype.
+      // Compatibility BigNumber and matrix constructors can inherit their prototype methods.
       const isClass =
         PASCAL.test(name) &&
         val.prototype &&
-        (name === 'BigNumber' || Object.getOwnPropertyNames(val.prototype).length > 1);
+        (name === 'BigNumber' ||
+          val.prototype.isMatrix === true ||
+          Object.getOwnPropertyNames(val.prototype).length > 1);
       if (isClass) {
         classes.push(name);
         continue;
