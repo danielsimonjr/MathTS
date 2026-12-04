@@ -1,0 +1,1 @@
+- Use native BigNumber addition for finite terms under custom Decimal exponent bounds, including sums that cancel after crossing a bound.
