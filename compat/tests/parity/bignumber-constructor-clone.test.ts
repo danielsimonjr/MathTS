@@ -120,3 +120,25 @@ it('copies native input storage when adopting a decimal', () => {
   expect(copy.d).toEqual([2]);
   expect(copy.times(3).toString()).toBe('6');
 });
+
+it.each(['2', '12345678', '-123456789012345'])(
+  'reads each coefficient of %s without invoking an overridden array method',
+  (input) => {
+    const actual = compat.bignumber(input);
+    const expected = mathjs.bignumber(input);
+    const actualWords = Reflect.get(actual, 'd') as number[];
+    const expectedWords = Reflect.get(expected, 'd') as number[];
+    for (const words of [actualWords, expectedWords]) {
+      Object.defineProperty(words, 'every', {
+        get() {
+          throw new Error('unexpected coefficient-array method lookup');
+        },
+      });
+    }
+    for (let i = 0; i < actualWords.length; i++) {
+      actualWords[i] = expectedWords[i] = expectedWords[i] + 1;
+      expect(actual.valueOf()).toBe(expected.valueOf());
+      expect(actual.plus(1).valueOf()).toBe(expected.plus(1).valueOf());
+    }
+  }
+);
