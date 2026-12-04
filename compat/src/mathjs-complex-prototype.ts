@@ -309,3 +309,24 @@ for (const name of Object.getOwnPropertyNames(CoreComplex.prototype)) {
     },
   });
 }
+
+// Preserve the MathJS property order while keeping the existing native-backed methods.
+const complexPrototype = CompatComplexBase.prototype;
+const publicPrototypeKeys = [
+  're im sign add sub mul div pow sqrt exp expm1 log abs arg sin cos tan cot sec csc',
+  'asin acos atan acot asec acsc sinh cosh tanh coth csch sech asinh acosh atanh acoth',
+  'acsch asech inverse conjugate neg ceil floor round equals clone toString toVector valueOf',
+  'isNaN isZero isFinite isInfinite constructor type isComplex toJSON toPolar format',
+]
+  .join(' ')
+  .split(' ');
+for (const key of publicPrototypeKeys) {
+  const value = key === 're' || key === 'im' ? 0 : Reflect.get(complexPrototype, key);
+  Reflect.deleteProperty(complexPrototype, key);
+  Object.defineProperty(complexPrototype, key, {
+    value,
+    configurable: true,
+    enumerable: true,
+    writable: true,
+  });
+}
