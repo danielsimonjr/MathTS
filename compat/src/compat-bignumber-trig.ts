@@ -27,6 +27,7 @@ import {
 } from './bignumber.js';
 import { INSTANCE_PRECISION_GETTER, instanceConfigScope } from './compat-bignumber-instance.js';
 import { copyTrigFunctionSurface } from './compat-trig-complex.js';
+import { decimalRoundingFromCode } from '@danielsimonjr/mathts-core/internal';
 
 type ConfigSlice = Parameters<typeof runWithConfig>[0];
 type UnaryFn = (...args: unknown[]) => unknown;
@@ -287,16 +288,22 @@ export function compatDecimalAtan2Boundary(
   if (ordinate.isFinite() && !negativeX && (ordinate.isZero() || abscissa.isInfinite())) {
     return negativeY ? '-0' : '0';
   }
-  // At these boundaries any remaining result needs π. Decimal's table ends at 1025 digits.
-  if (precision > 1025) throw new Error('[DecimalError] Precision limit exceeded');
-  if (precision > 1021) return decimalClassAt(precision, instanceCtor).atan2(y, x).valueOf();
+  // The reference uses four guard digits for π/2, π/4, and 3π/4.
+  const wholePi = ordinate.isFinite() && (ordinate.isZero() || abscissa.isInfinite());
+  if (precision > (wholePi ? 1025 : 1021)) {
+    throw new Error('[DecimalError] Precision limit exceeded');
+  }
+  // At the last π table digit, the reference's directed rounding can differ from exact π.
+  if (precision === 1025) return decimalClassAt(precision, instanceCtor).atan2(y, x).valueOf();
   if (ordinate.isZero() && abscissa.isZero() && negativeX) {
     abscissa = NativeBigNumber.from(-1);
   }
-  const angle = runWithConfig({ precision }, () => NativeBigNumber.atan2(ordinate, abscissa));
-  const text = angle.toString();
-  if (angle.isNaN()) return text;
-  return negativeY && (ordinate.isZero() || angle.isZero()) ? '-' + text : text;
+  const magnitude = runWithConfig({ precision: precision + 8 }, () =>
+    NativeBigNumber.atan2(ordinate.abs(), abscissa)
+  );
+  const rounding = decimalRoundingFromCode((instanceCtor as typeof CompatBigNumber).rounding);
+  const text = magnitude.roundToPrecision(precision, rounding).toString();
+  return negativeY ? '-' + text : text;
 }
 
 function hasNegativeSign(value: string | number): boolean {

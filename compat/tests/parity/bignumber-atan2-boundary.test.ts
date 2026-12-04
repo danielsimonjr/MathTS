@@ -66,3 +66,36 @@ it.each([1022, 1025, 1026])(
     }
   }
 );
+
+it.each([6, 1021, 1024, 1025])(
+  'uses instance rounding before applying atan2 signs at precision %d',
+  (precision) => {
+    const actual = compat.create(compat.all, { precision });
+    const reference = oracle.create(oracle.all, { precision });
+    const cases =
+      precision <= 1021
+        ? [
+            ['-Infinity', 'Infinity'],
+            ['Infinity', '-Infinity'],
+            ['-1', '-0'],
+          ]
+        : [];
+    cases.push(['0', '-Infinity'], ['-1', '-Infinity'], ['-0', '-0']);
+    for (let rounding = 0; rounding < 9; rounding++) {
+      Reflect.set(actual.BigNumber, 'rounding', rounding);
+      Reflect.set(Reflect.get(reference, 'BigNumber'), 'rounding', rounding);
+      for (const [y, x] of cases) {
+        const expected = Reflect.apply(reference.atan2, reference, [
+          reference.bignumber(y),
+          reference.bignumber(x),
+        ]);
+        expect(
+          (
+            actual.atan2(actual.bignumber(y), actual.bignumber(x)) as { valueOf(): string }
+          ).valueOf(),
+          `rounding ${rounding}, ${y}, ${x}`
+        ).toBe(expected.valueOf());
+      }
+    }
+  }
+);
