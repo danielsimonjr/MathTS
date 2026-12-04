@@ -84,3 +84,41 @@ it('preserves the issue reciprocal at both signs and the widest exponent setting
     }
   }
 });
+
+it('rounds into the minimum exponent at either sign before clamping true underflow', () => {
+  for (const minExponent of [-2, -(2 ** 53 - 2 ** 31)]) {
+    for (const rounding of [
+      'up',
+      'down',
+      'floor',
+      'ceil',
+      'halfUp',
+      'halfDown',
+      'halfEven',
+      'halfFloor',
+      'halfCeil',
+    ] as const) {
+      BigNumber.config({ precision: 4, rounding, minExponent });
+      for (const sign of ['', '-']) {
+        const outward = rounding === 'up' || rounding === (sign ? 'floor' : 'ceil');
+        const nearest = rounding.startsWith('half');
+        const tieCarries =
+          rounding === 'halfEven' ||
+          rounding === 'halfUp' ||
+          rounding === (sign ? 'halfFloor' : 'halfCeil');
+        // Divide by ten to place the exact midpoint at 0.99995 times the minimum magnitude.
+        for (const [coefficient, inRange] of [
+          ['9.999', false],
+          ['9.99949', outward],
+          ['9.9995', outward || tieCarries],
+          ['9.99951', outward || nearest],
+          ['10', true],
+        ] as const) {
+          const magnitude = sign + '1e' + minExponent;
+          const quotient = BigNumber.from(sign + coefficient + 'e' + minExponent).divide(10);
+          expect(quotient.equals(BigNumber.from(inRange ? magnitude : '0'))).toBe(true);
+        }
+      }
+    }
+  }
+});

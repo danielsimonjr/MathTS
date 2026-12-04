@@ -1386,7 +1386,12 @@ export class BigNumber implements MathTSValue {
     if (endsInZero(quotient) && scaledDividend % divisor) quotient += 1n;
     const exponent = this._exponent - b._exponent - scaleDigits;
 
-    return this.normalize(sign, quotient, exponent).roundToPrecision(precision);
+    // The quotient has excess guard digits. Round before clamping its order:
+    // a carry can bring a value just below minExponent back into range.
+    return BigNumber.#construct(sign, quotient, exponent, false, false).roundExcessDigits(
+      precision,
+      globalConfig.rounding
+    );
   }
 
   /** Divide, truncate toward zero, then round the integer half up to the requested precision. */
