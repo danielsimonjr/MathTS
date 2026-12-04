@@ -55,24 +55,17 @@ const dependencies = [
   'isNumeric',
 ];
 
-type LineIntersectionOperations<Scalar> = {
-  addScalar: (left: Scalar, right: Scalar) => Scalar;
-  subtract: (left: Scalar, right: Scalar) => Scalar;
-  multiplyScalar: (left: Scalar, right: Scalar) => Scalar;
-  divideScalar: (left: Scalar, right: Scalar) => Scalar;
-  equalScalar: (left: Scalar, right: Scalar) => boolean;
-  isZero: (value: Scalar) => boolean;
-};
+type ScalarOperation<Scalar> = (left: Scalar, right: Scalar) => Scalar;
 
 /** Create the native scalar kernel for the intersection of two infinite lines in 3D. */
-export function createLineIntersection3d<Scalar>({
-  addScalar,
-  subtract,
-  multiplyScalar,
-  divideScalar,
-  equalScalar,
-  isZero,
-}: LineIntersectionOperations<Scalar>) {
+export function createLineIntersection3d<Scalar>(
+  addScalar: ScalarOperation<Scalar>,
+  subtract: ScalarOperation<Scalar>,
+  multiplyScalar: ScalarOperation<Scalar>,
+  divideScalar: ScalarOperation<Scalar>,
+  equalScalar: (left: Scalar, right: Scalar) => boolean,
+  isZero: (value: Scalar) => boolean
+) {
   function coordinateProduct(
     a: readonly Scalar[],
     b: readonly Scalar[],
@@ -148,14 +141,14 @@ function createIntersectFunction({
   isNumeric,
   matrix,
 }: IntersectDependencies) {
-  const _intersect3d = createLineIntersection3d<MathNumericType>({
+  const _intersect3d = createLineIntersection3d<MathNumericType>(
     addScalar,
-    subtract: subtract as (left: MathNumericType, right: MathNumericType) => MathNumericType,
+    subtract as ScalarOperation<MathNumericType>,
     multiplyScalar,
     divideScalar,
     equalScalar,
-    isZero,
-  });
+    isZero
+  );
 
   /**
    * Calculates the point of intersection of two lines in two or three dimensions

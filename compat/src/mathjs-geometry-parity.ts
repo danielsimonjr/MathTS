@@ -510,14 +510,14 @@ export function createCompatIntersect(deps: CompatIntersectDeps): GeometryTypedF
     return [addScalar(multiplyScalar(d1[0], t), o1[0]), addScalar(multiplyScalar(d1[1], t), o1[1])];
   }
 
-  const intersect3d = mathFunctions.factory_compatBridge.createLineIntersection3d<Scalar>({
+  const intersect3d = mathFunctions.factory_compatBridge.createLineIntersection3d<Scalar>(
     addScalar,
     subtract,
     multiplyScalar,
     divideScalar,
-    equalScalar: equalScalar as (left: Scalar, right: Scalar) => boolean,
-    isZero: isZero as (value: Scalar) => boolean,
-  });
+    equalScalar as (left: Scalar, right: Scalar) => boolean,
+    isZero as (value: Scalar) => boolean
+  );
 
   /** mathjs has no parallel-plane case: a zero denominator gives Infinity / NaN. */
   function intersectLinePlane(
