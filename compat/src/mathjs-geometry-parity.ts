@@ -510,48 +510,15 @@ export function createCompatIntersect(deps: CompatIntersectDeps): GeometryTypedF
     return [addScalar(multiplyScalar(d1[0], t), o1[0]), addScalar(multiplyScalar(d1[1], t), o1[1])];
   }
 
-  const intersect3d = mathFunctions.factory_compatBridge.createLineIntersection3d<Scalar>(
-    addScalar,
-    subtract,
-    multiplyScalar,
-    divideScalar,
-    equalScalar as (left: Scalar, right: Scalar) => boolean,
-    isZero as (value: Scalar) => boolean
-  );
-
-  /** mathjs has no parallel-plane case: a zero denominator gives Infinity / NaN. */
-  function intersectLinePlane(
-    x1: Scalar,
-    y1: Scalar,
-    z1: Scalar,
-    x2: Scalar,
-    y2: Scalar,
-    z2: Scalar,
-    x: Scalar,
-    y: Scalar,
-    z: Scalar,
-    c: Scalar
-  ): Scalar[] {
-    const x1x = multiplyScalar(x1, x);
-    const x2x = multiplyScalar(x2, x);
-    const y1y = multiplyScalar(y1, y);
-    const y2y = multiplyScalar(y2, y);
-    const z1z = multiplyScalar(z1, z);
-    const z2z = multiplyScalar(z2, z);
-
-    const numerator = subtract(subtract(subtract(c, x1x), y1y), z1z);
-    const denominator = subtract(
-      subtract(subtract(addScalar(addScalar(x2x, y2y), z2z), x1x), y1y),
-      z1z
+  const { intersectLines, intersectLinePlane } =
+    mathFunctions.factory_compatBridge.createIntersection3d<Scalar>(
+      addScalar,
+      subtract,
+      multiplyScalar,
+      divideScalar,
+      equalScalar as (left: Scalar, right: Scalar) => boolean,
+      isZero as (value: Scalar) => boolean
     );
-
-    const t = divideScalar(numerator, denominator);
-
-    const px = addScalar(x1, multiplyScalar(t, subtract(x2, x1)));
-    const py = addScalar(y1, multiplyScalar(t, subtract(y2, y1)));
-    const pz = addScalar(z1, multiplyScalar(t, subtract(z2, z1)));
-    return [px, py, pz];
-  }
 
   function linePlane(x: unknown, y: unknown, plane: unknown): Scalar[] {
     const xArr = coerceArr(x);
@@ -566,18 +533,8 @@ export function createCompatIntersect(deps: CompatIntersectDeps): GeometryTypedF
     if (!is4d(planeArr)) {
       throw new TypeError('Array with 4 numbers expected as third argument');
     }
-    return intersectLinePlane(
-      xArr[0],
-      xArr[1],
-      xArr[2],
-      yArr[0],
-      yArr[1],
-      yArr[2],
-      planeArr[0],
-      planeArr[1],
-      planeArr[2],
-      planeArr[3]
-    );
+    // MathJS performs the division even for a parallel plane.
+    return intersectLinePlane(xArr, yArr, planeArr) as Scalar[];
   }
 
   function lineLine(w: unknown, x: unknown, y: unknown, z: unknown): Scalar[] | null {
@@ -614,7 +571,7 @@ export function createCompatIntersect(deps: CompatIntersectDeps): GeometryTypedF
       if (!is3d(zArr)) {
         throw pointDimensionError(3, 'fourth');
       }
-      return intersect3d(wArr, xArr, yArr, zArr);
+      return intersectLines(wArr, xArr, yArr, zArr);
     }
     throw new TypeError('Arrays with two or three dimensional points expected');
   }

@@ -1389,7 +1389,7 @@ import { createCsSpsolve } from '../algebra/sparse/csSpsolve.js';
 import { createSpaClass } from '../type/matrix/Spa.js';
 import {
   createIntersect,
-  createLineIntersection3d,
+  createIntersection3d,
   createSelectedIntersect,
 } from '../geometry/intersect.js';
 import { createMean } from '../statistics/mean.js';
@@ -4335,7 +4335,7 @@ export const factory_compatBridge = {
     scopeFactoryOutput?: (factory: unknown) => boolean
   ) => unknown,
   compatFactoryExports,
-  createLineIntersection3d,
+  createIntersection3d,
   partitionSelectInPlace,
   string: createSelectedString({ typed: createTyped(factoryScope) }),
   setUnion: compatSetUnion,
