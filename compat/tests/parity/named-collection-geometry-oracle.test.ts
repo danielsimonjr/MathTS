@@ -84,3 +84,27 @@ for (const [name, inputs] of Object.entries(cases)) {
     }
   });
 }
+
+it('applies each zero-based axis using the sum function from the same surface', () => {
+  const matrix = [
+    [1, 2],
+    [3, 4],
+  ];
+  for (const axis of [0, 1]) {
+    const sumSlices = (math: typeof mathjs | typeof compat | typeof compat.default) =>
+      Reflect.apply(math.apply, math, [matrix, axis, math.sum]);
+    const expected = sumSlices(mathjs);
+    for (const math of [compat, compat.default]) {
+      expect(sumSlices(math)).toEqual(expected);
+    }
+  }
+});
+
+it('computes KL divergence directly from two distributions', () => {
+  const p = [1, 3];
+  const q = [2, 2];
+  const expected = mathjs.kldivergence(p, q);
+  for (const math of [compat, compat.default]) {
+    expect(math.kldivergence(p, q)).toBe(expected);
+  }
+});
