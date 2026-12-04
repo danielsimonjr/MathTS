@@ -34,6 +34,7 @@ async function generate() {
     'createCorr',
     'createDot',
     'createEigs',
+    'createFraction',
     'createFreqz',
     'createGamma',
     'createGcd',

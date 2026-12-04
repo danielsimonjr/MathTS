@@ -629,7 +629,7 @@ const bignumberDependencies: UnaryBundle<'createBignumber'> & {
   createBignumber: mathjsCreateBignumber,
 };
 const mathjsCreateFraction: CompatFactoryExports['createFraction'] = /* #__PURE__ */ new Proxy(
-  factories.createFraction,
+  /* #__PURE__ */ withSelectedSignatureEdits(factories.createFraction),
   {
     apply(target, receiver, dependencies) {
       const fraction = Reflect.apply(target, receiver, dependencies);
@@ -639,7 +639,11 @@ const mathjsCreateFraction: CompatFactoryExports['createFraction'] = /* #__PURE_
           if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
             return Reflect.apply(compatFractionFnExport, context, args);
           }
-          return Reflect.apply(convert, context, args);
+          try {
+            return Reflect.apply(convert, context, args);
+          } catch (error) {
+            throw toMathjsTypedError(error, compatFractionFnExport, args, () => undefined);
+          }
         },
       });
     },

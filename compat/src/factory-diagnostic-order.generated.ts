@@ -8,6 +8,7 @@ export const FACTORY_DIAGNOSTIC_ORDER: Readonly<Record<string, string>> = {
   createCorr: '9236807451',
   createDot: '40213',
   createEigs: '7vi2cgu038qlaf4k1h5dm6t9rpnwxeosjb',
+  createFraction: '10',
   createFreqz: '514023',
   createGamma: '523401',
   createGcd: '736548012',

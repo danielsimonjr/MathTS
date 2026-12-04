@@ -364,6 +364,7 @@ const SIGNATURE_EDITS: Readonly<Record<string, SignatureEdit>> = {
   },
   sqrt: { drop: ['bigint', 'Fraction'] },
   cbrt: { drop: ['number,boolean'] },
+  fraction: { drop: ['any'] },
   unaryMinus: { drop: ['boolean'] },
   multiply: {
     order: [
