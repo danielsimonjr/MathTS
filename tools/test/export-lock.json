@@ -1811,6 +1811,9 @@
       }
     },
     "./internal/decimal-fields": {
+      "decimalFieldDisplayValue": {
+        "kind": "function"
+      },
       "makeDecimalFieldsMutable": {
         "kind": "function"
       }
