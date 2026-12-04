@@ -55,3 +55,39 @@ it('applies receiver bounds when copying a previously constructed malformed valu
     expect(() => x.toSD(64, -1)).toThrow('[DecimalError]');
   }
 });
+
+it('rounds within the intact tail of a missing leading coefficient word', () => {
+  const A = compat.BigNumber.clone({ precision: 3, rounding: 1 });
+  const B = Reflect.get(mathjs, 'BigNumber').clone({ precision: 3, rounding: 1 });
+  for (const digits of [
+    '15000000',
+    '14999999',
+    '15555555',
+    '123456789012345',
+    '100000000050000',
+    '1789012.34567890001',
+    '1.000000000000001e-50',
+  ]) {
+    for (const sign of ['', '-']) {
+      const x = new A(sign + digits);
+      const y = new B(sign + digits);
+      delete x.d![0];
+      delete y.d[0];
+      const boundary = 1 + 7 * (x.d!.length - 1);
+      for (let precision = 1; precision < boundary; precision++) {
+        for (let mode = 0; mode <= 8; mode++) {
+          const z = x.toSD(precision, mode) as unknown as typeof x;
+          const expected = y.toSD(precision, mode);
+          expect([z.valueOf(), z.constructor, z.d, z.e, z.s]).toEqual([
+            expected.valueOf(),
+            A,
+            expected.d,
+            expected.e,
+            expected.s,
+          ]);
+        }
+      }
+      expect(x.toSD(undefined, 2).valueOf()).toBe(y.toSD(undefined, 2).valueOf());
+    }
+  }
+});
