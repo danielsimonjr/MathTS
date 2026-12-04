@@ -1,4 +1,5 @@
 import { createCompatGamma } from './gamma.js';
+import { withMatrixConstructorSignatures } from './compat-matrix-factory.js';
 import { withShapeBigintDimensions, type ShapeRegistry } from './compat-shape-bigint.js';
 import {
   namedHasNumericValue,
@@ -883,7 +884,9 @@ export function createCompatInstance(
     complex: baseShims.complex,
     fraction: baseShims.fraction,
     bignumber: scopedBignumber,
-    matrix: withSparseFactoryTolerance(baseShims.matrix, readSparseTolerances, true),
+    matrix: withMatrixConstructorSignatures(
+      withSparseFactoryTolerance(baseShims.matrix, readSparseTolerances, true)
+    ),
     sparse: withSparseFactoryTolerance(baseShims.sparse, readSparseTolerances),
     // mathjs rejects a BigNumber symbolic order before the numeric kernel.
     // A real SparseMatrix (sparse() clones) reaches that check; a BigNumber
