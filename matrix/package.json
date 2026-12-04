@@ -14,6 +14,11 @@
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
+    "./sparse-elementwise-binary": {
+      "import": "./dist/sparse-elementwise-binary.js",
+      "types": "./dist/sparse-elementwise-binary.d.ts",
+      "default": "./dist/sparse-elementwise-binary.js"
+    },
     "./package.json": "./package.json"
   },
   "files": [
@@ -22,9 +27,9 @@
     "LICENSE"
   ],
   "scripts": {
-    "build": "tsdown src/index.ts --format esm && tsc -p tsconfig.dts.json && node scripts/copy-wasm.mjs && node ../tools/ensure-js-sourcemaps.mjs",
+    "build": "tsdown && tsc -p tsconfig.dts.json && node scripts/copy-wasm.mjs && node ../tools/ensure-js-sourcemaps.mjs",
     "copy:wasm": "node scripts/copy-wasm.mjs",
-    "dev": "tsdown src/index.ts --format esm --watch --on-success \"tsc -p tsconfig.dts.json && node scripts/copy-wasm.mjs && node ../tools/ensure-js-sourcemaps.mjs\"",
+    "dev": "tsdown --watch --on-success \"tsc -p tsconfig.dts.json && node scripts/copy-wasm.mjs && node ../tools/ensure-js-sourcemaps.mjs\"",
     "test": "bun test --isolate --timeout 30000 --path-ignore-patterns='**/*.browser.test.ts'",
     "test:watch": "vitest",
     "test:coverage": "bun test --isolate --timeout 30000 --coverage --path-ignore-patterns='**/*.browser.test.ts'",
@@ -32,9 +37,14 @@
     "lint": "oxlint src",
     "lint:fix": "oxlint src --fix",
     "clean": "rm -rf dist",
-    "build:prod": "tsdown src/index.ts --format esm --minify && tsc -p tsconfig.dts.json && node scripts/copy-wasm.mjs && node ../tools/ensure-js-sourcemaps.mjs"
+    "build:prod": "tsdown --minify && tsc -p tsconfig.dts.json && node scripts/copy-wasm.mjs && node ../tools/ensure-js-sourcemaps.mjs"
   },
   "tsdown": {
+    "entry": [
+      "src/index.ts",
+      "src/sparse-elementwise-binary.ts"
+    ],
+    "format": "esm",
     "fixedExtension": false,
     "dts": false,
     "outputOptions": {
