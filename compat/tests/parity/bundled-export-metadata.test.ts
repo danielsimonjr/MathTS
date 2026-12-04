@@ -17,6 +17,27 @@ it('matches MathJS name and arity descriptors on the built named function export
   }
 });
 
+it('matches the public typed signature keys and their order on every entry point', () => {
+  const configured = compat.create(compat.all);
+  const upstream = mathjs.create(mathjs.all);
+  const surfaces = [
+    ['named exports', compat, mathjs],
+    ['default instance', compat.default, upstream],
+    ['configured instance', configured, upstream],
+  ] as const;
+  for (const [surface, actual, reference] of surfaces) {
+    let compared = 0;
+    for (const [name, member] of Object.entries(reference)) {
+      if (typeof member !== 'function' || !('signatures' in member)) continue;
+      const signatureKeys = Object.keys(Reflect.get(member, 'signatures'));
+      const candidate = Reflect.get(actual, name);
+      expect(Object.keys(candidate?.signatures ?? {}), `${surface}.${name}`).toEqual(signatureKeys);
+      compared++;
+    }
+    expect(compared, surface).toBe(240);
+  }
+});
+
 it('clones matrices through the direct typed signature on full instances', () => {
   const left = compat.create(compat.all);
   const right = mathjs.create(mathjs.all);
