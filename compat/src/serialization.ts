@@ -126,6 +126,8 @@ export function buildInstanceReviveClasses(instance: SerializationHost): Record<
 const OWNED_JSON_CLASS_NAMES = [
   'DenseMatrix',
   'SparseMatrix',
+  'Index',
+  'Range',
   'Node',
   'AccessorNode',
   'ArrayNode',
@@ -147,8 +149,6 @@ const OWNED_JSON_CLASS_NAMES = [
 /** Tags the instance revives with its own class before the native reviver (node classes too). */
 const INSTANCE_CLASS_TAGS: ReadonlySet<string> = new Set<string>([
   'ImmutableDenseMatrix',
-  'Range',
-  'Index',
   'Chain',
   'Help',
   'Parser',

@@ -27,7 +27,11 @@ import {
   namedCompatMatrixFromColumns,
   namedCompatMatrixFromRows,
 } from './named-matrix-builders.js';
-import { compatMatrixConstructors, instanceSymbols } from './instance-symbols.js';
+import {
+  compatMatrixConstructors,
+  createCompatCollectionSymbols,
+  instanceSymbols,
+} from './instance-symbols.js';
 import { compatPartitionSelect } from './compat-partition-select.js';
 import { compatFlatten } from './compat-flatten.js';
 import { readCompatibilityDefaults } from './compat-default-config.js';
@@ -438,6 +442,8 @@ const RELATIONAL_TYPED_FACTORIES = new Set(['compare', 'equal', 'equalScalar']);
 const SELF_SCOPED_FUNCTION_KEYS = new Set<string>([
   'bignumber',
   'Fraction',
+  'Index',
+  'Range',
   'Spa',
   // #1788: the kernel functions run in the instance scope themselves.
   ...MATHJS_KERNEL_FUNCTION_NAMES.filter((name) => !RELATIONAL_TYPED_FACTORIES.has(name)),
@@ -899,6 +905,10 @@ export function createCompatInstance(
   }
 
   const originalSurface: Record<string, unknown> = { ...mathFunctions, ...instanceSymbols };
+  // The named surface supplies matrix owners without enabling default config behavior.
+  if (!isDefault && !matrixOwners) {
+    Object.assign(originalSurface, createCompatCollectionSymbols());
+  }
   // #1788: the relational and the statistics functions come from the mathjs kernel of
   // this instance (mathjs-kernel.ts), built on first use.
   let kernelResolver: KernelResolver | undefined;

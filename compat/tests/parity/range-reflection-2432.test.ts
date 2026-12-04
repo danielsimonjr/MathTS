@@ -3,7 +3,7 @@ import * as compat from '@danielsimonjr/mathts-compat';
 import * as mathjs from 'mathjs';
 import { expect, it } from 'vitest';
 
-it('matches the named MathJS Range prototype and result ownership', () => {
+it('matches the MathJS Range prototype and result ownership in each scope', () => {
   const inspect = (api: object) => {
     const Range = Reflect.get(api, 'Range') as typeof NativeRange;
     const reviver = Reflect.get(api, 'reviver');
@@ -27,6 +27,12 @@ it('matches the named MathJS Range prototype and result ownership', () => {
     };
   };
   expect(inspect(compat)).toEqual(inspect(mathjs));
+  expect(inspect(compat.default)).toEqual(inspect(mathjs));
+  for (const config of [{}, { number: 'BigNumber' }]) {
+    expect(inspect(Reflect.apply(compat.create, compat, [compat.all, config]) as object)).toEqual(
+      inspect(Reflect.apply(mathjs.create, mathjs, [mathjs.all, config]) as object)
+    );
+  }
 });
 
 it('keeps the native range cache and native constructor isolated', () => {
@@ -38,4 +44,27 @@ it('keeps the native range cache and native constructor isolated', () => {
   const native = new NativeRange(1, 5, 2);
   expect(native.constructor).toBe(NativeRange);
   expect(Object.keys(native)).toContain('_cache');
+});
+
+it('uses distinct Range owners while preserving cross-instance recognition', () => {
+  for (const api of [compat, mathjs]) {
+    const left = Reflect.apply(api.create, api, [api.all, { number: 'BigNumber' }]) as object;
+    const right = Reflect.apply(api.create, api, [api.all]) as object;
+    const LeftRange = Reflect.get(left, 'Range') as typeof NativeRange;
+    const RightRange = Reflect.get(right, 'Range') as typeof NativeRange;
+    const foreign = new LeftRange(1, 5, 2);
+    expect(LeftRange).not.toBe(RightRange);
+    expect(LeftRange.prototype).not.toBe(RightRange.prototype);
+    expect(foreign).not.toBeInstanceOf(RightRange);
+    expect(Reflect.get(right, 'isRange')(foreign)).toBe(true);
+    const revived = JSON.parse(JSON.stringify(foreign), Reflect.get(right, 'reviver'));
+    for (const value of [
+      revived,
+      RightRange.parse('1:2:5'),
+      RightRange.fromJSON(foreign.toJSON()),
+    ]) {
+      expect(Object.getPrototypeOf(value)).toBe(RightRange.prototype);
+      expect(value.constructor).toBe(RightRange);
+    }
+  }
 });
