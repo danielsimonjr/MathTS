@@ -466,15 +466,25 @@ export function compatDecimalPow(
         if (!power.d?.[0]) return new resultCtor((+base) ** +power);
       } else if (precision <= 64 && /^(?:-?(?:0\.5|5e-1)|0\.25|2\.5e-1)$/.test(exponent)) {
         const value = new resultCtor(base);
-        // One-word squares and fourth powers with fitting results were checked against
-        // MathJS through precision 64. Their integer coefficients are below 10^7.
-        if (value.e >= 0 && value.e < 7 && value.d?.length === 1) {
+        // The exact path covers one-word integer powers and positive square roots
+        // of one-word fractions through precision 64.
+        const fourth = exponent === '0.25' || exponent === '2.5e-1';
+        const fractionalSquare = value.e >= -14 && value.e < 0 && !fourth && exponent[0] !== '-';
+        if ((value.e >= 0 || fractionalSquare) && value.e < 7 && value.d?.length === 1) {
           const word = value.d[0];
-          const fourth = exponent === '0.25' || exponent === '2.5e-1';
-          const root = fourth ? Number(integerNthRoot(BigInt(word), 4)) : Math.sqrt(word);
-          if (fourth ? root ** 4 === word : Number.isInteger(root)) {
+          const shift = fractionalSquare ? value.e + 1 - String(word).length : 0;
+          // An odd decimal exponent contributes one factor of ten to the coefficient.
+          const coefficient = shift % 2 === 0 ? word : word * 10;
+          const degree = fourth ? 4 : 2;
+          const root =
+            fractionalSquare || fourth
+              ? Number(integerNthRoot(BigInt(coefficient), degree))
+              : Math.sqrt(coefficient);
+          if (Number.isInteger(root) && root ** degree === coefficient) {
             let exact: InstanceType<typeof resultCtor> | undefined;
-            if (exponent[0] !== '-') exact = new resultCtor(root);
+            if (exponent[0] !== '-') {
+              exact = new resultCtor(shift === 0 ? root : root + 'e' + Math.floor(shift / 2));
+            }
             // root <= 3162 < 2^12. Every terminating reciprocal has a denominator dividing 10^11.
             else if (1e11 % root === 0) exact = new resultCtor(String(1e11 / root) + 'e-11');
             if (exact && exact.significantDigits() <= precision) return exact;
