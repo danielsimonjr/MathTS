@@ -72,8 +72,11 @@ async function generate() {
     schema,
     ...values.map((value) => (Array.isArray(value) ? value.map(encodeText) : encodeText(value))),
   ]);
-  // A token is '@' followed by one alphanumeric character. Reserve '@@' for a literal '@'.
-  const wordCodes = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  // A token is '@' followed by a printable character that needs no JSON or template escaping.
+  // Reserve '@@' for a literal '@'.
+  const wordCodes =
+    '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ' +
+    "!#$%&'()*+,-./:;<=>?[]^_{|}~";
   const wordCounts = new Map();
   for (const value of [...texts, ...entries.flatMap((row) => row.slice(2).flat())]) {
     if (typeof value !== 'string') continue;
@@ -92,7 +95,9 @@ async function generate() {
   const tokens = new Map(words.map((word, index) => [word, '@' + wordCodes[index]]));
   const packWords = (value) =>
     typeof value === 'string'
-      ? value.replace(/@|[A-Za-z]{4,}/g, (word) => (word === '@' ? '@@' : (tokens.get(word) ?? word)))
+      ? value.replace(/@|[A-Za-z]{4,}/g, (word) =>
+          word === '@' ? '@@' : (tokens.get(word) ?? word)
+        )
       : value;
   const packedEntries = entries.map(([name, schema, ...values]) => [
     name,
