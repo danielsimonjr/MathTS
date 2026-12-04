@@ -68,6 +68,11 @@ function hasNaN(x: unknown): boolean {
 const mapLeaves = (x: unknown, map: (leaf: unknown) => unknown): unknown =>
   Array.isArray(x) ? x.map((v) => mapLeaves(v, map)) : map(x);
 
+// The MathJS empty transform raises the engine's stack-limit diagnostic.
+function throwEmptyTransformError(): never {
+  throw new RangeError('Maximum call stack size exceeded' + ('Bun' in globalThis ? '.' : ''));
+}
+
 /** A scalar operation resolved from a typed-function */
 type ScalarFn = (...args: unknown[]) => unknown;
 
@@ -224,7 +229,7 @@ function buildFft(
       validate(arr as unknown[], size);
       // A zero-length dimension has no elements to transform, so the result keeps the shape.
       if (size.includes(0)) {
-        if (!extended) throw new RangeError('Maximum call stack size exceeded');
+        if (!extended) throwEmptyTransformError();
         return copyNested(arr);
       }
       return finish(arr, _ndFft(arr), size);
@@ -232,7 +237,7 @@ function buildFft(
     Matrix: function (matrix: Matrix): Matrix {
       const size = matrix.size();
       if (size.includes(0)) {
-        if (!extended) throw new RangeError('Maximum call stack size exceeded');
+        if (!extended) throwEmptyTransformError();
         return matrix.clone();
       }
       const data = matrix.valueOf();

@@ -7,12 +7,7 @@ function outcome(fn: (...args: never[]) => unknown, args: unknown[]) {
     return JSON.stringify(Reflect.apply(fn, undefined, args));
   } catch (error) {
     if (!(error instanceof Error)) throw error;
-    // JavaScript engines can add a period to their stack-overflow diagnostic.
-    const message =
-      error instanceof RangeError && /^Maximum call stack size exceeded\.?$/.test(error.message)
-        ? 'Maximum call stack size exceeded'
-        : error.message;
-    return { name: error.name, message, data: Reflect.get(error, 'data') };
+    return { name: error.name, message: error.message, data: Reflect.get(error, 'data') };
   }
 }
 
