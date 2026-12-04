@@ -2454,6 +2454,11 @@
       "zeros": {
         "kind": "function"
       }
+    },
+    "./sparse-elementwise-binary": {
+      "adaptSparseElementwiseBinary": {
+        "kind": "function"
+      }
     }
   },
   "@danielsimonjr/mathts-tensor": {
@@ -8265,6 +8270,25 @@
         "kind": "function"
       },
       "reviver": {
+        "kind": "function"
+      }
+    },
+    "./internal/kron-arrays": {
+      "createKronArrayKernel": {
+        "kind": "function"
+      }
+    },
+    "./internal/ordered-reductions": {
+      "countNumberLeaves": {
+        "kind": "function"
+      },
+      "foldNumberLeaves": {
+        "kind": "function"
+      },
+      "productNumberLeaves": {
+        "kind": "function"
+      },
+      "sumNumberLeaves": {
         "kind": "function"
       }
     }

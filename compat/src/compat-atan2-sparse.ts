@@ -1,43 +1,11 @@
-/**
- * mathjs 15.3.0 `atan2` with a SparseMatrix operand (#1789).
- *
- * `atan2(0, x)` is π for `x < 0` and `atan2(y, 0)` is ±π/2 for `y ≠ 0`, so a
- * structural zero of one operand is not a zero of the result. mathjs evaluates
- * every cell and chooses the storage by operand kind (`matrixAlgorithmSuite`
- * with `SS: matAlgo05xSfSf`, `DS: matAlgo03xDSf`, `Ss: matAlgo12xSfs`):
- *
- *  - sparse, sparse: a SparseMatrix;
- *  - sparse with a DenseMatrix or an Array: a DenseMatrix;
- *  - sparse with a scalar: a SparseMatrix when `atan2` of a zero and the scalar
- *    is zero, and a DenseMatrix otherwise.
- *
- * The native sparse kernels visit stored entries only. That is right for a
- * function with `f(0, x) = 0`, and it leaves `atan2(0, -1)` at 0. Here the
- * sparse operands are evaluated as dense ones, so the values, the broadcasting
- * and the errors are those of the base function, and only the storage of the
- * result is chosen as mathjs chooses it.
- */
+/** mathjs 15.3.0 typed dispatch and scalar conversions for sparse `atan2` (#1789). */
 
 import { isBigNumber } from '@danielsimonjr/mathts-core';
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
+import { adaptSparseElementwiseBinary } from '@danielsimonjr/mathts-matrix/sparse-elementwise-binary';
 import type { MathjsTypedErrorData } from './mathjs-typed-errors.js';
 
-type MatrixLike = {
-  isMatrix: true;
-  toArray(): unknown;
-  storage(): string;
-};
-
 type MatrixCtor = new (data: unknown) => unknown;
-
-function isMatrixValue(value: unknown): value is MatrixLike {
-  if (typeof value !== 'object' || value === null) return false;
-  const m = value as Partial<MatrixLike>;
-  return m.isMatrix === true && typeof m.toArray === 'function' && typeof m.storage === 'function';
-}
-
-const isSparse = (value: unknown): value is MatrixLike =>
-  isMatrixValue(value) && value.storage() === 'sparse';
 
 /** A scalar of the mathjs `atan2` matrix signatures (`number | BigNumber`, after conversion). */
 const isScalar = (value: unknown): boolean =>
@@ -128,32 +96,18 @@ export function createCompatAtan2(
   options: CompatAtan2Options
 ): (...args: unknown[]) => unknown {
   const { DenseMatrix, SparseMatrix } = options;
-  const dense = (value: unknown): unknown =>
-    isSparse(value) ? new DenseMatrix(value.toArray()) : value;
-  const sparse = (value: unknown): unknown =>
-    isMatrixValue(value) ? new SparseMatrix(value.toArray()) : value;
+  const binary = adaptSparseElementwiseBinary(base, {
+    toDense: (data) => new DenseMatrix(data),
+    toSparse: (data) => new SparseMatrix(data),
+    isScalar,
+    isZero: isZeroValue,
+    // mathjs accepts number | BigNumber for the matrix/scalar signatures.
+    normalizeScalar: (value) => (typeof value === 'bigint' ? Number(value) : value),
+  });
 
   return (...args: unknown[]): unknown => {
     if (args.length === 0) throw missingFirstArgument();
     checkFirstArgument(args[0]);
-    if (args.length !== 2) return base(...args);
-    const [y, x] = args;
-    const ySparse = isSparse(y);
-    const xSparse = isSparse(x);
-    if (!ySparse && !xSparse) return base(y, x);
-
-    if (ySparse && xSparse) return sparse(base(dense(y), dense(x)));
-    const other = ySparse ? x : y;
-    if (Array.isArray(other) || isMatrixValue(other)) return base(dense(y), dense(x));
-    if (isScalar(other)) {
-      // The mathjs scalar of these signatures is `number | BigNumber`: a bigint converts to a number.
-      const scalar = typeof other === 'bigint' ? Number(other) : other;
-      // matAlgo12xSfs: sparse storage survives only when a structural zero maps to zero.
-      const ofZero = ySparse ? base(0, scalar) : base(scalar, 0);
-      const result = ySparse ? base(dense(y), scalar) : base(scalar, dense(x));
-      return isZeroValue(ofZero) ? sparse(result) : result;
-    }
-    // Not an operand of any signature: the base function raises the error.
-    return base(y, x);
+    return args.length === 2 ? binary(args[0], args[1]) : base(...args);
   };
 }
