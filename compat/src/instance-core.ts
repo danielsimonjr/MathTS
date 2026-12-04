@@ -1234,12 +1234,29 @@ export function createCompatInstance(
         }),
         { fromJSON: (mathFunctions.number as { fromJSON?: unknown }).fromJSON }
       );
-      return keepSurface(number, (...args: unknown[]) => {
+      const wrapped = keepSurface(number, (...args: unknown[]) => {
         const [value] = args;
         if (args.length === 1 && (isBigNumberLike(value) || isMathjsFraction(value))) {
           return mathFunctions.number(value);
         }
         return number(...args);
+      });
+      const signatures = number.signatures;
+      return Object.assign(wrapped, {
+        signatures: {
+          '': signatures[''],
+          number: signatures.number,
+          string: signatures.string,
+          BigNumber: signatures.BigNumber,
+          bigint: signatures.bigint,
+          Fraction: signatures.Fraction,
+          Unit: signatures.Unit,
+          null: signatures.null,
+          'Unit,string': signatures['Unit,string'],
+          'Unit,Unit': signatures['Unit,Unit'],
+          Array: signatures.Array,
+          Matrix: signatures.Matrix,
+        },
       });
     })(),
     numeric: createCompatNumeric(mathFunctions.numeric as (...args: unknown[]) => unknown),
