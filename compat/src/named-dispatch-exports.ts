@@ -81,7 +81,7 @@ function forward<T>(name: string, functionName = name): T {
 }
 
 /** The named atan2 uses the same dispatch and sparse results as the default instance. */
-export const namedAtan2: typeof import('./shims.js').atan2 = /* #__PURE__ */ forward('atan2');
+export const namedAtan2: Arithmetic.CompatAtan2 = /* #__PURE__ */ forward('atan2');
 
 export const namedFormat: typeof import('./instance-shared-overrides.js').format =
   /* #__PURE__ */ forward('format');
@@ -127,8 +127,7 @@ export const namedMultinomial: typeof import('@danielsimonjr/mathts-functions').
   /* #__PURE__ */ forward('multinomial');
 
 /** Bernoulli numbers with MathJS instance dispatch and function metadata. */
-export const namedBernoulli: typeof import('@danielsimonjr/mathts-functions').bernoulli =
-  /* #__PURE__ */ forward('bernoulli');
+export const namedBernoulli: Arithmetic.CompatBernoulli = /* #__PURE__ */ forward('bernoulli');
 
 /** Bell numbers with MathJS instance dispatch and function metadata. */
 export const namedBellNumbers: Reexports['bellNumbers'] = /* #__PURE__ */ forward('bellNumbers');

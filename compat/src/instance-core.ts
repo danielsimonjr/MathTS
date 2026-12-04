@@ -337,7 +337,8 @@ interface MathInstanceOverrides {
   asin: typeof baseShims.asin;
   acos: typeof baseShims.acos;
   atan: typeof baseShims.atan;
-  atan2: typeof baseShims.atan2;
+  atan2: Arithmetic.CompatAtan2;
+  bernoulli: Arithmetic.CompatBernoulli;
 
   // Statistics
   quantileSeq: import('./compat-statistics-types.js').CompatQuantile;

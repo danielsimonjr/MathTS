@@ -11,6 +11,7 @@
 import type { BigNumber, Complex, TypedFunction } from '@danielsimonjr/mathts-core';
 import type { BigNumber as CompatBigNumber } from './bignumber.js';
 import type { CollectionMatrix, MathArray, MathNumericType } from './collection-types.js';
+import type { MathjsFraction } from './mathjs-fraction-class.js';
 import type { MathjsComplexValue } from './mathjs-complex-class.js';
 import type {
   BridgeMatrix,
@@ -19,6 +20,7 @@ import type {
   PublicExp,
   PublicLog,
   PublicSqrt,
+  bernoulli,
   dotMultiply,
   multiply,
   polynomialRoot,
@@ -58,7 +60,17 @@ export type CompatSqrt = PublicSqrt;
 /** `abs`. */
 export type CompatAbs = PublicAbs;
 /** `exp`. */
-export type CompatExp = PublicExp;
+export type CompatExp = ((value: CompatBigNumber) => CompatBigNumber) & PublicExp;
+
+/** The two-argument arctangent of real numbers returns a numeric angle. */
+export type CompatAtan2 = ((y: number, x: number) => number) & TypedFunction;
+
+/** Bernoulli numbers retain decimal precision or exact rational arithmetic. */
+export type CompatBernoulli = {
+  (index: number): number;
+  (index: CompatBigNumber): CompatBigNumber;
+  (index: MathjsFraction | bigint): MathjsFraction;
+} & typeof bernoulli;
 /** `log`. */
 export type CompatLog = PublicLog;
 /** `divide`, `pow`, `fix`, `gcd`, `lcm`, `invmod`, `round`, `floor` and `ceil`. */

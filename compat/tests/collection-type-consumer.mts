@@ -287,3 +287,9 @@ const grid = [
 export const vectorProduct: number[] = configured.multiply([2, 3], grid);
 export const gridProduct: number[][] = configured.multiply(grid, grid);
 export const boxedProduct = configured.multiply(makeMatrix([2, 3]), grid).toArray();
+
+export const angle: number = configured.atan2(3, -3);
+export const decimalExponential: BigNumber = configured.exp(bignumber(1));
+export const integerBernoulli: Fraction = configured.bernoulli(12n);
+export const fractionBernoulli: Fraction = configured.bernoulli(fraction(12));
+export const decimalBernoulli: BigNumber = configured.bernoulli(bignumber(12));
