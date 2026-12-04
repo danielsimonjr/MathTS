@@ -7,7 +7,7 @@ import { runGenerator } from './generated-file.mjs';
 
 const require = createRequire(import.meta.url);
 const mathjsDirectory = dirname(require.resolve('mathjs/package.json'));
-const output = fileURLToPath(new URL('../src/mathjs-docs-15.3.0.generated.json', import.meta.url));
+const output = fileURLToPath(new URL('../src/mathjs-docs-15.3.0.generated.ts', import.meta.url));
 
 async function generate() {
   const { version } = require('mathjs/package.json');
@@ -52,7 +52,8 @@ async function generate() {
       });
     return [name, schema, ...values];
   });
-  return JSON.stringify({ fields, categories, entries }) + '\n';
+  const packed = JSON.stringify({ fields, categories, entries });
+  return `const data = JSON.parse(${JSON.stringify(packed)}) as {\n  fields: string[][];\n  categories: string[];\n  entries: [string, number | string, ...unknown[]][];\n};\n\nexport default data;\n`;
 }
 
 await runGenerator(output, generate, 'gen-mathjs-help-docs.mjs');
