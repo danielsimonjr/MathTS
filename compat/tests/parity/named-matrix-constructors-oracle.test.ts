@@ -84,3 +84,85 @@ it.each(['identity', 'ones', 'zeros'] as const)(
     }
   }
 );
+
+it('exposes MathJS matrixFromFunction signatures with compatible storage and JSON', () => {
+  for (const [actual, expected] of [
+    [compat, mathjs],
+    [compat.create(compat.all), mathjs.create(mathjs.all)],
+  ] as const) {
+    const signatures = Reflect.get(actual.matrixFromFunction, 'signatures');
+    const reference = Reflect.get(expected.matrixFromFunction, 'signatures');
+    expect(Object.keys(signatures)).toEqual(Object.keys(reference));
+    for (const key of Object.keys(reference)) {
+      expect(signatures[key].length).toBe(reference[key].length);
+      for (const storage of ['dense', 'sparse']) {
+        function run(
+          api: typeof actual | typeof expected,
+          invoke: (...args: unknown[]) => unknown
+        ) {
+          const calls: number[][] = [];
+          const generate = (index: number[]) => {
+            calls.push([...index]);
+            return index[0] - index[1];
+          };
+          const operands: Record<string, unknown> = {
+            Array: [2, 3],
+            Matrix: Reflect.apply(api.matrix, undefined, [[2, 3]]),
+            function: generate,
+          };
+          const formats = [storage, 'number'];
+          const args = key
+            .split(',')
+            .map((type) => (type === 'string' ? formats.shift() : operands[type]));
+          const result = invoke(...args);
+          const json = JSON.parse(JSON.stringify(result));
+          if (json.mathjs === 'SparseMatrix') {
+            // Compare CSC entries independently of their order within a column.
+            const columns = json.ptr.slice(1).map((end: number, column: number) => {
+              const start = json.ptr[column];
+              return json.index
+                .slice(start, end)
+                .map((row: number, index: number) => [row, json.values[start + index]])
+                .sort(([left]: number[], [right]: number[]) => left - right);
+            });
+            return [api.typeOf(result), json.mathjs, json.size, json.datatype, columns, calls];
+          }
+          return [api.typeOf(result), json, calls];
+        }
+        const expectedValue = run(expected, reference[key]);
+        expect(run(actual, signatures[key])).toEqual(expectedValue);
+        expect(run(actual, actual.matrixFromFunction as (...args: unknown[]) => unknown)).toEqual(
+          expectedValue
+        );
+      }
+    }
+  }
+});
+
+it('stores every generated sparse entry in native column order', () => {
+  const calls: number[][] = [];
+  const run = native.matrixFromFunction as (...args: unknown[]) => unknown;
+  const value = run(
+    [2, 3],
+    (index: number[]) => {
+      calls.push([...index]);
+      return index[0] - index[1];
+    },
+    'sparse'
+  );
+  expect(calls).toEqual([
+    [0, 0],
+    [1, 0],
+    [0, 1],
+    [1, 1],
+    [0, 2],
+    [1, 2],
+  ]);
+  expect(JSON.parse(JSON.stringify(value))).toEqual({
+    mathts: 'SparseMatrix',
+    values: [1, -1, -2, -1],
+    index: [1, 0, 0, 1],
+    ptr: [0, 1, 2, 4],
+    size: [2, 3],
+  });
+});

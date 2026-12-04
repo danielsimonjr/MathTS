@@ -846,6 +846,31 @@ export function createCompatInstance(
   });
   let typedClone: ReturnType<ShapeRegistry> | undefined;
   defineLazyTypedSurface(clone, () => (typedClone ??= getShapeTyped()('clone', { any: clone })));
+  const matrixFromFunction = createCompatMatrixFromFunction(
+    mathFunctions.matrixFromFunction as (...args: unknown[]) => unknown,
+    compatMatrixConstructors
+  );
+  let typedMatrixFromFunction: ReturnType<ShapeRegistry> | undefined;
+  defineLazyTypedSurface(matrixFromFunction, () => {
+    if (typedMatrixFromFunction) return typedMatrixFromFunction;
+    const nativeSignatures = mathFunctions.matrixFromFunction.signatures;
+    const signatures = Object.fromEntries(
+      Object.entries(nativeSignatures).map(([key, signature]) => [
+        key,
+        setFunctionMetadata(
+          (...args: unknown[]) =>
+            Reflect.apply(
+              instance.matrixFromFunction as (...values: unknown[]) => unknown,
+              instance,
+              args
+            ),
+          'length',
+          signature.length
+        ),
+      ])
+    );
+    return (typedMatrixFromFunction = getShapeTyped()('matrixFromFunction', signatures));
+  });
   const flat: Record<string, unknown> = {
     // Full @danielsimonjr/mathts-functions namespace — det, integrate, eigs,
     // simplify, and the rest. The compat-specific shims below overlay it.
@@ -1327,10 +1352,7 @@ export function createCompatInstance(
     map: createCompatMap(mathFunctions.map as (...args: unknown[]) => unknown),
     matrixFromRows: namedCompatMatrixFromRows,
     matrixFromColumns: namedCompatMatrixFromColumns,
-    matrixFromFunction: createCompatMatrixFromFunction(
-      mathFunctions.matrixFromFunction as (...args: unknown[]) => unknown,
-      compatMatrixConstructors
-    ),
+    matrixFromFunction,
     reshape: createCompatReshape(
       mathFunctions.reshape as (...args: unknown[]) => unknown,
       instanceBigNumberClass
