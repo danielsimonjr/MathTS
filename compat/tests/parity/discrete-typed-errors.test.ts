@@ -87,7 +87,7 @@ it('matches unary collection diagnostics on named and full-instance calls', () =
         [actual.sparse([[1]]), oracle.sparse([[1]])],
       ]) {
         expect(errorShape(actual[name], [input]), name).toEqual(
-          errorShape(oracle[name], [reference])
+          errorShape(Reflect.get(oracle, name), [reference])
         );
       }
     }
