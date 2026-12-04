@@ -65,7 +65,7 @@ function forward<T>(name: string, functionName = name): T {
       if (key === 'prototype') return undefined;
       const resolved = member();
       const descriptor = Reflect.getOwnPropertyDescriptor(resolved, key);
-      if (descriptor?.set === setLazySignatures) {
+      if (key === 'signatures' && descriptor?.set === setLazySignatures) {
         return {
           configurable: true,
           enumerable: descriptor.enumerable,
