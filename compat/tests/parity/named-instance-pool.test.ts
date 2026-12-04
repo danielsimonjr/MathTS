@@ -2,6 +2,8 @@ import * as compat from '@danielsimonjr/mathts-compat';
 import * as mathjs from 'mathjs';
 import { DomainError, NumericError, ParseError } from '@danielsimonjr/mathts-core/internal';
 import { expect, it } from 'vitest';
+import { describeValue, OPERANDS, type SweepLib } from './arithmetic-bitwise-sweep.js';
+import roundingWitnesses from './named-rounding-overload-witnesses.json' with { type: 'json' };
 import witnesses from './named-overload-witnesses.json' with { type: 'json' };
 import { show, type HarnessInstance } from './oracle.js';
 import { oracleSignature } from './oracle-signature.js';
@@ -54,6 +56,30 @@ it('returns MathJS values for pinned named overload witnesses through both compa
       });
       expect(values.slice(1), label).toEqual([values[0], values[0]]);
     }
+  }
+});
+
+it.each([
+  ['ceil', 21],
+  ['floor', 21],
+  ['fix', 22],
+  ['round', 26],
+] as const)('matches pinned %s overloads through named and default bindings', (name, count) => {
+  const cases = Object.entries(roundingWitnesses[name]);
+  expect(cases).toHaveLength(count);
+  for (const [key, indices] of cases) {
+    const label = `${name}(${key})`;
+    // Each tuple selects one successful call from the #1787 arithmetic sweep.
+    // Rebuild its operands on each surface so matrices and numeric objects have the right owner.
+    const result = (surface: typeof mathjs | typeof compat | typeof compat.default) => {
+      const lib = surface as unknown as SweepLib;
+      const args = indices.map((index) => OPERANDS[index].make(lib));
+      if (surface === mathjs) expect(oracleSignature(surface[name], args), label).toBe(key);
+      return describeValue(lib, Reflect.apply(surface[name], surface, args));
+    };
+    const expected = result(mathjs);
+    expect(result(compat), label).toBe(expected);
+    expect(result(compat.default), label).toBe(expected);
   }
 });
 
