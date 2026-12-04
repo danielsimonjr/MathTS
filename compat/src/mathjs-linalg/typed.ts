@@ -1,3 +1,4 @@
+import { matrixHintMessage } from '../mathjs-typed-errors.js';
 import { FRACTION_TO_BIGNUMBER_ERROR } from '../fraction-conversion-diagnostic.js';
 /**
  * The typed-function registry of the mathjs linear-algebra scope: mathjs 15.3.0
@@ -349,10 +350,7 @@ export const createTyped: LinalgFactory = /* #__PURE__ */ factory(
         // check if the function can be unary:
         signatures.some((sig) => !sig.params.includes(','))
       ) {
-        const err = new TypeError(
-          `Function '${name}' doesn't apply to matrices. To call it ` +
-            `elementwise on a matrix 'M', try 'map(M, ${name})'.`
-        ) as MismatchError;
+        const err = new TypeError(matrixHintMessage(name)) as MismatchError;
         err.data = usualError.data;
         throw err;
       }
