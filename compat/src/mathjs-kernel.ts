@@ -14,7 +14,7 @@
  * classes of this instance and the live config of this instance. A dependency is
  * resolved by name and built once, on first use.
  */
-import { setFunctionShape } from './function-metadata.js';
+import { defineLazyTypedSurface, setFunctionShape } from './function-metadata.js';
 import { isMathjsFactory } from './create-factory-validation.js';
 import type { MathJSConfig } from './config-types.js';
 import * as factoryExports from './all-factories.js';
@@ -219,7 +219,9 @@ export function bindKernelFunction(
     return typeof value === 'object' && value !== null ? binding.result(value) : value;
   };
   setFunctionShape(call, name, 2);
-  if (name === 'fft' || name === 'ifft' || name === 'num' || name === 'den') {
+  if (name === 'compareText' || name === 'equalText') {
+    defineLazyTypedSurface(call, () => (target ??= binding.kernel()(name) as AnyFunction));
+  } else if (name === 'fft' || name === 'ifft' || name === 'num' || name === 'den') {
     for (const key of ['signatures', '_typedFunctionData']) {
       Object.defineProperty(call, key, {
         configurable: true,
