@@ -96,3 +96,30 @@ it('keeps the sinh formula for custom bounds, excess digits and argument reducti
     }
   }
 });
+
+it('rounds tiny atanh outward or to the input at the operand precision', () => {
+  const a = compat.create(compat.all, { precision: 3 });
+  const b = mathjs.create(mathjs.all, { precision: 3 });
+  for (const rounding of [0, 1, 2, 3, 4, 5, 6, 7, 8] as const) {
+    for (const [text, precision, minE, native] of [
+      ['1.000000000000001e-20', 16, -9e15, true],
+      ['-9.999e-8', 4, -9e15, true],
+      ['-9.999e-8', 4, -8, false],
+      ['.0012345', 4, -9e15, false],
+      ['.01', 7, -9e15, false],
+    ] as const) {
+      const settings = { rounding, precision, minE };
+      const A = a.BigNumber.clone(settings);
+      const B = Reflect.get(b, 'BigNumber').clone(settings);
+      const expected = b.atanh(new B(text)).valueOf();
+      const spy = vi.spyOn(Decimal.prototype, 'atanh');
+      try {
+        const result = a.atanh(new A(text)) as InstanceType<typeof A>;
+        expect([result.valueOf(), result.constructor]).toEqual([expected, A]);
+        expect(spy.mock.calls.length > 0).toBe(!native);
+      } finally {
+        spy.mockRestore();
+      }
+    }
+  }
+});

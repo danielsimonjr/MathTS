@@ -229,8 +229,10 @@ export function createCompatBigNumberTrigWrap(
       // Native decimals canonicalize zero. Odd functions preserve its sign.
       return new resultCtor(text === '-0' && result.isZero() ? '-0' : result);
     }
+    const atanh = compute === COMPAT_BIGNUMBER_TRIG.atanh;
+    const cosh = compute === COMPAT_BIGNUMBER_TRIG.cosh;
     if (
-      (compute === COMPAT_BIGNUMBER_TRIG.cosh || compute === COMPAT_BIGNUMBER_TRIG.sinh) &&
+      (cosh || atanh || compute === COMPAT_BIGNUMBER_TRIG.sinh) &&
       operand instanceof CompatBigNumber &&
       operand.e < 0
     ) {
@@ -251,14 +253,16 @@ export function createCompatBigNumberTrigWrap(
         Number.isFinite(Number(text)) &&
         2 * (NativeBigNumber.from(text).e + 1) <= -operandPrec
       ) {
-        const sinh = compute === COMPAT_BIGNUMBER_TRIG.sinh;
-        const center = new resultCtor(sinh ? text : 1);
+        const center = new resultCtor(cosh ? 1 : text);
         // For |x| < 1, |sinh(x)-x| <= (sinh(1)-1)|x|³ < 0.18|x|³.
         // Under the shared bound this is below half an ulp of a fitting x.
         // Decimal evaluates at most two coefficient words without argument reduction.
         if (
-          !sinh ||
-          (center.d && center.d.length <= 2 && center.significantDigits() <= operandPrec)
+          cosh ||
+          // Decimal finalises tiny atanh directly with an outward sticky remainder
+          // when max(sd, precision) < -2e - 1, implied here for a fitting operand.
+          (center.significantDigits() <= operandPrec &&
+            (atanh || (center.d && center.d.length <= 2)))
         ) {
           const negative = center.isNegative();
           if (rounding !== 0 && rounding !== (negative ? 3 : 2)) return center;
