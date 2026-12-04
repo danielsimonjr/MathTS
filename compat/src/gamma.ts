@@ -28,7 +28,7 @@ export function createCompatGamma(owner: typeof BigNumber): typeof gamma {
 }
 
 /** Expose the compatibility log-gamma kernels through the MathJS scalar signatures. */
-export function createCompatLgamma(): typeof lgamma {
+export function createLgammaDispatcher(): typeof lgamma {
   const typed = createDefaultCompatRegistry() as ReturnType<
     typeof factory_compatBridge.createCompatTyped
   >;
