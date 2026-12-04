@@ -23,3 +23,19 @@ it('matches MathJS fraction argument validation in a selected bundle', () => {
   );
   expect(String(candidate.fraction(3, 4))).toBe(String(reference.fraction(3, 4)));
 });
+
+it('matches the direct fraction factory signatures and invocation diagnostics', () => {
+  type DirectFraction = ((...args: unknown[]) => unknown) & { signatures: Record<string, unknown> };
+  const mathjs = oracle as unknown as { createFraction(scope: object): DirectFraction };
+  const actual = shim.createFraction(shim.create(shim.all) as never) as unknown as DirectFraction;
+  const expected = mathjs.createFraction(oracle.create(oracle.all));
+
+  expect(shim.createFraction).toBe(shim.all.createFraction);
+  expect(Object.keys(actual.signatures)).toEqual(Object.keys(expected.signatures));
+  for (const args of [[true], [null], [3, 4]]) {
+    expect(String(actual(...args))).toBe(String(expected(...args)));
+  }
+  for (const args of [[], [undefined], [() => 0], [Symbol('x')]]) {
+    expect(errorShape(actual, args)).toEqual(errorShape(expected, args));
+  }
+});
