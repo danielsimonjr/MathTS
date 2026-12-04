@@ -9,6 +9,54 @@ const require = createRequire(import.meta.url);
 const mathjsDirectory = dirname(require.resolve('mathjs/package.json'));
 const output = fileURLToPath(new URL('../src/mathjs-docs-15.3.0.generated.ts', import.meta.url));
 
+// Eight tokens share a control byte. A set bit encodes a 12-bit backward distance
+// and a four-bit match length in two bytes. A clear bit encodes a literal byte.
+function packBytes(bytes) {
+  const output = [];
+  const latest = new Map();
+  const previous = new Int32Array(bytes.length).fill(-1);
+  const keyAt = (index) => (bytes[index] << 16) | (bytes[index + 1] << 8) | bytes[index + 2];
+  let offset = 0;
+
+  while (offset < bytes.length) {
+    const controlIndex = output.length;
+    output.push(0);
+    for (let bit = 0; bit < 8 && offset < bytes.length; bit++) {
+      const maximum = Math.min(18, bytes.length - offset);
+      let length = 2;
+      let distance = 0;
+      for (
+        let candidate = latest.get(keyAt(offset));
+        maximum >= 3 && candidate !== undefined && candidate >= Math.max(0, offset - 4096);
+        candidate = previous[candidate]
+      ) {
+        let matched = 3;
+        while (matched < maximum && bytes[candidate + matched] === bytes[offset + matched]) {
+          matched++;
+        }
+        if (matched <= length) continue;
+        length = matched;
+        distance = offset - candidate;
+        if (matched === maximum) break;
+      }
+      if (distance) {
+        output[controlIndex] |= 1 << bit;
+        const word = ((distance - 1) << 4) | (length - 3);
+        output.push(word >>> 8, word & 255);
+      } else {
+        output.push(bytes[offset]);
+        length = 1;
+      }
+      for (let end = offset + length; offset < end; offset++) {
+        const key = keyAt(offset);
+        previous[offset] = latest.get(key) ?? -1;
+        latest.set(key, offset);
+      }
+    }
+  }
+  return Buffer.from(output).toString('base64');
+}
+
 async function generate() {
   const { version } = require('mathjs/package.json');
   if (version !== '15.3.0') throw new Error(`Expected MathJS 15.3.0, found ${version}`);
@@ -72,52 +120,8 @@ async function generate() {
     schema,
     ...values.map((value) => (Array.isArray(value) ? value.map(encodeText) : encodeText(value))),
   ]);
-  // Dictionary tokens are two-byte UTF-8 characters. Escape literal characters in the
-  // same range so the decoder expands only generated tokens.
-  const firstToken = 0x100;
-  const lastToken = 0x4ff;
-  const wordCounts = new Map();
-  for (const value of [...texts, ...entries.flatMap((row) => row.slice(2).flat())]) {
-    if (typeof value !== 'string') continue;
-    for (const word of value.match(/[A-Za-z]{3,}/g) ?? []) {
-      wordCounts.set(word, (wordCounts.get(word) ?? 0) + 1);
-    }
-  }
-  const words = Array.from(wordCounts, ([word, count]) => ({
-    word,
-    saved: count * (word.length - 2) - word.length - 3,
-  }))
-    .filter(({ saved }) => saved > 0)
-    .sort((a, b) => b.saved - a.saved)
-    .slice(0, lastToken - firstToken + 1)
-    .map(({ word }) => word);
-  const tokens = new Map(
-    words.map((word, index) => [word, String.fromCharCode(firstToken + index)])
-  );
-  const packWords = (value) =>
-    typeof value === 'string'
-      ? value.replace(/[@\u0100-\u04ff]|[A-Za-z]{3,}/g, (text) =>
-          text[0] === '@' || text.charCodeAt(0) >= firstToken
-            ? '@' + text
-            : (tokens.get(text) ?? text)
-        )
-      : value;
-  const packedEntries = entries.map(([name, schema, ...values]) => [
-    name,
-    schema,
-    ...values.map((value) => (Array.isArray(value) ? value.map(packWords) : packWords(value))),
-  ]);
-  // Keep JSON quotes as-is inside a raw template. Escape its two delimiter sequences in JSON.
-  const packed = JSON.stringify({
-    fields,
-    categories,
-    texts: texts.map(packWords),
-    words,
-    entries: packedEntries,
-  })
-    .replaceAll('`', '\\u0060')
-    .replaceAll('${', '\\u0024{');
-  return `const data = /* #__PURE__ */ (() => JSON.parse(String.raw\`${packed}\`))() as {\n  fields: string[][];\n  categories: string[];\n  texts: string[];\n  words: string[];\n  entries: [string, number | string, ...unknown[]][];\n};\n\nexport default data;\n`;
+  const bytes = Buffer.from(JSON.stringify({ fields, categories, texts, entries }));
+  return `export const length = ${bytes.length};\nexport default '${packBytes(bytes)}';\n`;
 }
 
 await runGenerator(output, generate, 'gen-mathjs-help-docs.mjs');
