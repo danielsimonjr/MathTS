@@ -119,11 +119,6 @@ export function installDecimalClone(
     function Decimal(value: never) {
       const instance = Reflect.construct(base, [value], new.target ?? Decimal);
       Object.assign(instance, { constructor: Decimal });
-      Object.defineProperty(instance, 'toJSON', {
-        value: instance.valueOf,
-        writable: true,
-        configurable: true,
-      });
       return instance;
     }
     Decimal.prototype = base.prototype;

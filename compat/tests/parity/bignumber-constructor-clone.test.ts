@@ -1,4 +1,5 @@
 import * as compat from '@danielsimonjr/mathts-compat';
+import { BigNumber as NativeBigNumber } from '@danielsimonjr/mathts-core';
 import * as mathjs from 'mathjs';
 import { expect, it } from 'vitest';
 
@@ -69,4 +70,53 @@ it('keeps selected constructors independent and propagates each owner into the c
   expected.config({ precision: 13 });
   expect(first.BigNumber(1).div(7).valueOf()).toBe(expected.bignumber(1).div(7).valueOf());
   expect(second.BigNumber.precision).toBe(9);
+});
+
+it('exposes fresh writable Decimal fields before reading or formatting a value', () => {
+  const selected = { BigNumberDependencies: compat.BigNumberDependencies };
+  const selectedOracle = { BigNumberDependencies: mathjs.BigNumberDependencies };
+  for (const [actual, expected] of [
+    [compat.BigNumber, Reflect.get(mathjs, 'BigNumber')],
+    [compat.create(compat.all).BigNumber, Reflect.get(mathjs.create(mathjs.all), 'BigNumber')],
+    [compat.create(selected).BigNumber, Reflect.get(mathjs.create(selectedOracle), 'BigNumber')],
+  ] as const) {
+    for (const [C, O] of [
+      [actual, expected],
+      [actual.clone(), expected.clone()],
+    ] as const) {
+      for (const input of ['0', '-0', 'NaN', 'Infinity', '-Infinity', '123.456', '1e-222']) {
+        const value = new C(input);
+        const reference = new O(input);
+        expect(Reflect.ownKeys(value)).toEqual(Reflect.ownKeys(reference));
+        expect(Object.keys(value)).toEqual(Object.keys(reference));
+        const descriptors = Object.getOwnPropertyDescriptors(value);
+        const oracleDescriptors = Object.getOwnPropertyDescriptors(reference);
+        expect(Object.getOwnPropertyDescriptor(value, 'constructor')!.value).toBe(C);
+        expect(Object.getOwnPropertyDescriptor(reference, 'constructor')!.value).toBe(O);
+        expect({ ...descriptors, constructor: { ...descriptors.constructor, value: O } }).toEqual(
+          oracleDescriptors
+        );
+        expect(Object.is(value.toJSON, value.valueOf)).toBe(reference.toJSON === reference.valueOf);
+        expect(JSON.stringify(value)).toBe(JSON.stringify(reference));
+        if (input === '123.456') {
+          value.d![1] = reference.d![1] = 7654321;
+          Reflect.set(value, 'e', 9);
+          Reflect.set(reference, 'e', 9);
+          Reflect.set(value, 's', -1);
+          Reflect.set(reference, 's', -1);
+          expect(value.plus(1).valueOf()).toBe(reference.plus(1).valueOf());
+          expect(JSON.stringify(value)).toBe(JSON.stringify(reference));
+        }
+      }
+    }
+  }
+});
+
+it('copies native input storage when adopting a decimal', () => {
+  const input = new NativeBigNumber(2);
+  const copy = new compat.BigNumber(input);
+  Reflect.set(input, '_coefficient', 7n);
+  expect(input.toString()).toBe('7');
+  expect(copy.d).toEqual([2]);
+  expect(copy.times(3).toString()).toBe('6');
 });
