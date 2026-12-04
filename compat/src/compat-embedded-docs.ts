@@ -3,7 +3,7 @@ import data from './mathjs-docs-15.3.0.generated.js';
 function unpackText(value: unknown): unknown {
   const text = typeof value === 'number' ? data.texts[value] : value;
   return typeof text === 'string'
-    ? text.replace(/@([@\da-zA-Z])/g, (_token, code: string) =>
+    ? text.replace(/@([!-~])/g, (_token, code: string) =>
         code === '@' ? '@' : data.words[data.wordCodes.indexOf(code)]
       )
     : text;
