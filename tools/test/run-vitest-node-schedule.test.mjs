@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { spawn } from 'node:child_process';
+import { execFileSync, spawn } from 'node:child_process';
 import {
   chmodSync,
   copyFileSync,
@@ -164,7 +164,7 @@ test('a malformed RUN_VITEST_NODE_POOL_SHARDS fails the run', async () => {
 });
 
 /** Runs the fixture runner with arguments and returns its exit code. */
-function runRunnerWith(root, args) {
+function runRunnerWith(root, args, env = {}) {
   return new Promise((resolve, reject) => {
     const child = spawn(
       process.execPath,
@@ -172,7 +172,7 @@ function runRunnerWith(root, args) {
       {
         cwd: root,
         stdio: ['ignore', 'ignore', 'ignore'],
-        env: { ...process.env, RUN_VITEST_NODE_CONCURRENCY: '4' },
+        env: { ...process.env, RUN_VITEST_NODE_CONCURRENCY: '4', ...env },
       }
     );
     child.on('error', reject);
@@ -217,5 +217,96 @@ test('--changed without a base, or an unknown argument, fails the run', async ()
     } finally {
       cleanup();
     }
+  }
+});
+
+test('split changed runs execute the same commands in the same workspaces exactly once', async () => {
+  const { root, argvLog, cleanup } = makeFixture(['core', 'compat', 'functions']);
+  try {
+    const vitest = join(root, 'node_modules', 'vitest', 'vitest.mjs');
+    writeFileSync(
+      vitest,
+      `import { appendFileSync } from 'node:fs';
+appendFileSync(${JSON.stringify(argvLog)}, JSON.stringify([process.cwd(), ...process.argv.slice(2)]) + '\\n');`
+    );
+    async function commands(lane) {
+      writeFileSync(argvLog, '');
+      assert.equal(
+        await runRunnerWith(root, ['--changed', 'same-base'], {
+          RUN_VITEST_NODE_LANE: lane,
+        }),
+        0
+      );
+      return readArgvs(argvLog)
+        .map((argv) => JSON.stringify(argv))
+        .sort();
+    }
+    const expected = await commands('all');
+    const functions = await commands('functions');
+    const rest = await commands('rest');
+    assert.ok(functions.length && rest.length);
+    assert.ok(functions.every((cmd) => JSON.parse(cmd)[0] === join(root, 'functions')));
+    assert.ok(rest.every((cmd) => JSON.parse(cmd)[0] !== join(root, 'functions')));
+    assert.deepEqual([...functions, ...rest].sort(), expected);
+    assert.equal(await runRunnerWith(root, [], { RUN_VITEST_NODE_LANE: 'rest' }), 1);
+    assert.equal(
+      await runRunnerWith(root, ['--changed', 'same-base'], {
+        RUN_VITEST_NODE_LANE: 'misspelled',
+      }),
+      1
+    );
+  } finally {
+    cleanup();
+  }
+});
+
+test('only native source changes in the changed PR tier require the functions runner', () => {
+  const root = mkdtempSync(join(tmpdir(), 'node-test-lanes-'));
+  const git = (...args) =>
+    execFileSync('git', ['-c', 'user.name=Test', '-c', 'user.email=test@example.com', ...args], {
+      cwd: root,
+      encoding: 'utf8',
+    }).trim();
+  const plan = (changed, base, head) =>
+    JSON.parse(
+      execFileSync(process.execPath, [join(HERE, 'plan-node-test-lanes.mjs')], {
+        cwd: root,
+        encoding: 'utf8',
+        env: {
+          ...process.env,
+          CHANGED_PR: String(changed),
+          BASE_SHA: base,
+          HEAD_SHA: head,
+        },
+      })
+        .trim()
+        .slice('matrix='.length)
+    ).include;
+  try {
+    git('init', '-q');
+    git('commit', '--allow-empty', '-qm', 'base');
+    const base = git('rev-parse', 'HEAD');
+    for (const dir of ['compat', 'functions']) {
+      mkdirSync(join(root, dir, 'src'), { recursive: true });
+      writeFileSync(join(root, dir, 'src', 'example.ts'), 'export {};');
+      git('add', dir);
+      git('commit', '-qm', dir);
+      const matrix = plan(true, base, git('rev-parse', 'HEAD'));
+      assert.deepEqual(
+        matrix.filter((item) => item['node-version'] === '22.x').map((item) => item.lane),
+        dir === 'functions' ? ['rest', 'functions'] : ['all']
+      );
+      assert.deepEqual(
+        matrix.filter((item) => item['node-version'] === '24.x'),
+        []
+      );
+    }
+    assert.deepEqual(
+      plan(false, '', '').map((item) => item.lane),
+      ['all']
+    );
+    assert.throws(() => plan(true, 'missing-base', 'HEAD'));
+  } finally {
+    rmSync(root, { recursive: true, force: true });
   }
 });
