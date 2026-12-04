@@ -22,7 +22,6 @@ import {
   Fraction,
   BigNumber,
   I,
-  COMPLEX_ZERO,
   isComplex,
   isFraction,
   isBigNumber,
@@ -141,23 +140,27 @@ const compatComplex = /* #__PURE__ */ factory_compatBridge.compatFactoryExports(
  * complex(5)     // Complex(5, 0)
  * complex('3+4i') // Complex(3, 4)
  *
- * No argument gives COMPLEX_ZERO and a Complex is returned unchanged. The compatibility registry dispatches the other inputs: a BigNumber, Fraction, bigint, boolean, {re, im}, {r, phi}, Array or
+ * No argument gives Complex.ZERO and a local Complex is cloned. The compatibility registry dispatches the other inputs: a BigNumber, Fraction, bigint, boolean, {re, im}, {r, phi}, Array or
  * Matrix converts, and an invalid part or a third argument throws a TypeError, as in mathjs.
  * The call shape `(value, index, collection)` converts the value, so `[1, 2].map(complex)` works.
  */
-export function complex(re?: number | string | Complex, im?: number, ...rest: unknown[]): Complex {
-  if (arguments.length === 0) {
-    return toCompatComplex(COMPLEX_ZERO);
-  }
-  // The brand tests also return a value of a second copy of core unchanged (#1033).
-  if (arguments.length === 1 && isComplex(re)) {
-    return re instanceof Complex ? toCompatComplex(re) : (re as Complex);
-  }
+export const complex = withTypedSurface(function complex(
+  re?: number | string | Complex,
+  im?: number,
+  ...rest: unknown[]
+): Complex {
+  // A Complex from a second copy of core keeps its original class (#1033).
+  if (arguments.length === 1 && isComplex(re) && !(re instanceof Complex)) return re as Complex;
   if (rest.length === 1 && typeof im === 'number' && Array.isArray(rest[0])) {
     return toCompatComplex((_complex as (...a: unknown[]) => Complex)(re, im, rest[0]));
   }
   return Reflect.apply(compatComplex, undefined, arguments) as Complex;
-}
+}, compatComplex) as ((
+  re?: number | string | Complex,
+  im?: number,
+  ...rest: unknown[]
+) => Complex) &
+  Pick<TypedFunction, 'signatures'>;
 
 /** The call forms of the compat {@link fraction}. */
 type CompatFraction = CompatFractionFn;
