@@ -47,7 +47,8 @@ export type TrigCompute = {
   run: (x: Decimal, Instance: DecimalCtor) => Decimal;
   nativeAbove?: number;
   propagateNaN?: true;
-  terminalMethod?: 'sinh' | 'cosh' | 'tanh' | 'asinh';
+  terminalMethod?:
+    'sin' | 'cos' | 'tan' | 'asin' | 'sinh' | 'cosh' | 'tanh' | 'asinh' | 'acosh' | 'atanh';
 };
 
 /**
@@ -116,13 +117,13 @@ const ofReciprocal = (run: (inverse: Decimal) => Decimal): TrigCompute => ({
  * (`mathjs/src/function/trigonometry/*.js`), formula for formula.
  */
 export const COMPAT_BIGNUMBER_TRIG: Readonly<Record<CompatTrigName, TrigCompute>> = {
-  sin: onOperand((x) => x.sin()),
-  cos: onOperand((x) => x.cos()),
-  tan: onOperand((x) => x.tan()),
+  sin: onOperand((x) => x.sin(), 'sin'),
+  cos: onOperand((x) => x.cos(), 'cos'),
+  tan: onOperand((x) => x.tan(), 'tan'),
   cot: reciprocalOf((x) => x.tan()),
   sec: reciprocalOf((x) => x.cos()),
   csc: reciprocalOf((x) => x.sin()),
-  asin: onOperand((x) => x.asin()),
+  asin: onOperand((x) => x.asin(), 'asin'),
   acos: onOperand((x) => x.acos()),
   atan: onOperand((x) => x.atan()),
   acot: ofReciprocal((inverse) => inverse.atan()),
@@ -135,8 +136,8 @@ export const COMPAT_BIGNUMBER_TRIG: Readonly<Record<CompatTrigName, TrigCompute>
   sech: hyperbolic(reciprocalOf((x) => x.cosh())),
   csch: hyperbolic(reciprocalOf((x) => x.sinh())),
   asinh: onOperand((x) => x.asinh(), 'asinh'),
-  acosh: onOperand((x) => x.acosh()),
-  atanh: onOperand((x) => x.atanh()),
+  acosh: onOperand((x) => x.acosh(), 'acosh'),
+  atanh: onOperand((x) => x.atanh(), 'atanh'),
   acoth: ofReciprocal((inverse) => inverse.atanh()),
   asech: ofReciprocal((inverse) => inverse.acosh()),
   acsch: ofReciprocal((inverse) => inverse.asinh()),
@@ -215,7 +216,7 @@ export function createCompatBigNumberTrigWrap(
     if (text === 'NaN' && compute.propagateNaN) return new resultCtor(NaN);
     if (compute.terminalMethod && /^(?:-?0|-?Infinity)$/.test(text)) {
       const result = NativeBigNumber.from(text)[compute.terminalMethod]();
-      // Native decimals canonicalize zero. The odd hyperbolic functions preserve its sign.
+      // Native decimals canonicalize zero. Odd functions preserve its sign.
       return new resultCtor(text === '-0' && result.isZero() ? '-0' : result);
     }
     const Operand = decimalClassAt(operandPrec, operandCtor);
