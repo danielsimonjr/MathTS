@@ -265,6 +265,12 @@ it('preserves unit parsing and registration through the instance typed signature
   expect(unit['number,string'](Infinity, 'm').toString()).toBe(
     oracleUnit['number,string'](Infinity, 'm').toString()
   );
+  expect(signatures(compat.unit)['number,string'](Infinity, 'm').toString()).toBe(
+    signatures(mathjs.unit)['number,string'](Infinity, 'm').toString()
+  );
+  expect(Object.keys(signatures(compat.createUnit))).toEqual(
+    Object.keys(signatures(mathjs.createUnit))
+  );
   expect(compat.create(compat.all).Unit.isValuelessUnit('signatureunit')).toBe(false);
 });
 
