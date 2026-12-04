@@ -298,6 +298,7 @@ describe('variadic arithmetic (regression: silent arg-dropping)', () => {
     // mathjs add/multiply need two or more values; a lone argument used to be
     // returned as is, hiding caller bugs.
     expect(() => add(7)).toThrow('Too few arguments in function add (expected: any, index: 1)');
+    // @ts-expect-error Exercise the runtime diagnostic for an invalid call.
     expect(() => multiply(7)).toThrow(
       'Too few arguments in function multiply (expected: any, index: 1)'
     );
