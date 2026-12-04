@@ -135,12 +135,12 @@ function validatePrecisionSetting(precision: number | undefined): void {
  *
  * @param getConfig - Active compat instance configuration slice.
  * @param bindPrecisionSync - Receives the function `config()` calls when precision changes.
- * @param namedClass - The existing decimal class used for the named export.
+ * @param useAmbientPrecision - Whether native scopes can supply the working precision.
  */
 export function createInstanceBigNumberClass(
   getConfig: () => RunWithConfigOverlay,
   bindPrecisionSync?: (apply: () => void) => void,
-  namedClass?: typeof CompatBigNumber
+  useAmbientPrecision = false
 ): InstanceBigNumberCtor {
   let classPrecision = getConfig().precision ?? 64;
   let initialized = false;
@@ -160,21 +160,19 @@ export function createInstanceBigNumberClass(
   });
   // MathJS leaves the initial configuration readable and validates it when the
   // Decimal factory is used. The constructor name is part of the shim surface.
-  const Decimal =
-    namedClass ??
-    class Decimal extends CompatBigNumber {
-      constructor(...args: ConstructorParameters<typeof CompatBigNumber>) {
-        readPrecision();
-        super(...args);
-      }
-    };
+  class Decimal extends CompatBigNumber {
+    constructor(...args: ConstructorParameters<typeof CompatBigNumber>) {
+      readPrecision();
+      super(...args);
+    }
+  }
   factory_compatBridge.installDecimalConstructorSettings(
     Object.assign(Decimal, decimalRoundingConstants)
   );
   Object.defineProperty(Decimal, 'length', { value: 1 });
   Object.defineProperty(Decimal, INSTANCE_PRECISION_GETTER, {
     // Shared native scopes keep their working precision for the named constructor.
-    value: namedClass
+    value: useAmbientPrecision
       ? () => (scopedMethodDepth > 0 ? NativeBigNumber.precision : readPrecision())
       : readPrecision,
     enumerable: false,
