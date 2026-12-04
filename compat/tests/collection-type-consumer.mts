@@ -33,6 +33,7 @@ import {
   column,
   matrixFromColumns,
   matrixFromFunction,
+  multiply,
   rotationMatrix,
   type MatrixFromFunctionCallback,
   type BigNumber,
@@ -293,3 +294,14 @@ export const decimalExponential: BigNumber = configured.exp(bignumber(1));
 export const integerBernoulli: Fraction = configured.bernoulli(12n);
 export const fractionBernoulli: Fraction = configured.bernoulli(fraction(12));
 export const decimalBernoulli: BigNumber = configured.bernoulli(bignumber(12));
+
+// @ts-expect-error Multiplication needs two operands.
+multiply();
+// @ts-expect-error A single operand cannot be multiplied.
+configured.multiply(1);
+export const dynamicStringProduct = (text: string): number => multiply(2, text);
+export const overflowProduct: number = multiply(2, '1e309');
+export const whitespaceProduct: number = configured.multiply(2, '  ');
+export const decimalProduct = multiply(bignumber(2), bignumber(3)).toString();
+export const floatProduct: Float64Array = multiply(new Float64Array([1]), 2);
+export const variadicProduct: number = multiply(2, 3, 4);

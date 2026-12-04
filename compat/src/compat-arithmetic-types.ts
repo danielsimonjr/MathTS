@@ -45,6 +45,11 @@ export type CompatAdd = CompatNamespaceAdd & OneArg;
 export type CompatNamespaceAdd = NumberMatrixBinary & NumericStringArithmetic & PublicAdd;
 /** `subtract`. */
 export type CompatSubtract = NumberMatrixBinary & typeof subtract;
+// Retain the native overloads and metadata while replacing its unrestricted dispatch signature.
+type BinaryMultiply = typeof multiply extends infer Direct & ((...args: unknown[]) => unknown)
+  ? Direct & ((left: unknown, right: unknown, ...rest: unknown[]) => unknown)
+  : never;
+
 /** Multiplying a vector or matrix by a two-dimensional array preserves the output storage. */
 export type CompatMultiply = {
   (left: number[][], right: number[][]): number[][];
@@ -52,7 +57,7 @@ export type CompatMultiply = {
   (left: MathNumericType[], right: MathArray[]): MathNumericType[];
   (left: BridgeMatrix, right: MathArray[]): BridgeMatrix;
 } & NumericStringArithmetic &
-  typeof multiply;
+  BinaryMultiply;
 /** `dotMultiply`. */
 export type CompatDotMultiply = typeof dotMultiply;
 /** `sqrt`. */
