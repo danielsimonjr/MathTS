@@ -45,6 +45,7 @@ jobs:
     timeout-minutes: 25
     steps:
       - name: Checkout
+        id: checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -63,11 +64,13 @@ jobs:
       # script tests and the packaging checks on Node 22 (see below). The Test matrix installs
       # Node to run the vitest suite and a dist smoke test on real Node (see `test`).
       - name: Setup Bun
+        id: setup_bun
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
           bun-version-file: package.json
 
       - name: Check Bun matches the packageManager pin
+        id: bun_version
         run: node tools/test/check-bun-version.mjs
 
       # Every PR that changes release-relevant code records its changelog entry
@@ -76,6 +79,7 @@ jobs:
       # release version PR assembles the fragments newest first. Reuse the
       # checked-out diff from Detect changes for the fragment verdict.
       - name: Changelog fragment
+        id: changelog
         if: github.event_name == 'pull_request' && github.head_ref != 'changeset-release/main'
         env:
           CHANGELOG_OK: ${{ steps.changes.outputs.changelog_ok }}
@@ -93,6 +97,7 @@ jobs:
           node tools/test/check-release-source-versions.mjs
 
       - name: Install dependencies
+        id: install
         run: bun install --frozen-lockfile
 
       - name: Documentation-only pull request
@@ -105,6 +110,7 @@ jobs:
       # packages that its tests import or compile. A missing Turbo edge lets the `build` of such a
       # package clean `dist/` mid-run. The check reads the resolved task graph, so it needs no build.
       - name: Typecheck task graph
+        id: typecheck_graph
         if: steps.changes.outputs.docs_only != 'true'
         run: |
           node --test tools/test/check-typecheck-graph.test.mjs
@@ -115,10 +121,12 @@ jobs:
       # copy-wasm.mjs steps fail when the binary is missing. (A separate `build:wasm` step
       # used to paper over a race between that copy and `asc`.)
       - name: Build
+        id: build
         if: steps.changes.outputs.docs_only != 'true'
         run: bun run build
 
       - name: Type check
+        id: typecheck
         if: steps.changes.outputs.docs_only != 'true'
         run: bun run typecheck
 
@@ -128,12 +136,14 @@ jobs:
       # never publishes. The version PR itself is exempt: its push carries no pending
       # changesets, and the tarballs for its bumped versions may not exist yet.
       - name: Unpublished surface check tests
+        id: unpublished_surface_tests
         if: steps.changes.outputs.docs_only != 'true'
         run: |
           node --test tools/test/check-unpublished-surface.test.mjs
           node --test tools/test/check-unpublished-surface.challenger.test.mjs
 
       - name: Unpublished surface check
+        id: unpublished_surface
         if: >-
           github.event_name == 'pull_request' &&
           steps.changes.outputs.docs_only != 'true' &&
@@ -141,12 +151,14 @@ jobs:
         run: node tools/test/check-unpublished-surface.mjs
 
       - name: Lint
+        id: lint
         if: steps.changes.outputs.docs_only != 'true'
         run: bun run lint
 
       # Guard: the pre-commit hook formats only staged files, so drift
       # accumulated unseen until this check ran nowhere. Keep it in CI.
       - name: Format check
+        id: format
         run: bun run format:check
 
       - name: Docs-only classifier and manifest guard
@@ -167,6 +179,7 @@ jobs:
       # merge that takes main's side of a deleted report brings the report back), and no tracked
       # document there has a claim row for a count that moves with a file, an export or a line.
       - name: Dependency graph and file census
+        id: dependency_graph
         if: steps.changes.outputs.docs_only != 'true'
         run: |
           tracked=$(git ls-files -ci --exclude-standard -- docs/Architecture)
@@ -183,6 +196,7 @@ jobs:
           bun run check:duplicates:fast
 
       - name: Docs export-index drift check
+        id: docs_export_index
         if: steps.changes.outputs.docs_only != 'true'
         run: bun run docs:functions:check
 
@@ -193,12 +207,14 @@ jobs:
         run: bun run docs:deps:test
 
       - name: Browser-safety (no node leaks from browser entries)
+        id: browser_safety
         if: steps.changes.outputs.docs_only != 'true'
         run: bun run check:browser-safety
 
       # esbuild platform=neutral of the published entries (#708). The source scan
       # above does not bundle dependencies; this step does.
       - name: Neutral browser bundles
+        id: neutral_browser_bundles
         if: steps.changes.outputs.docs_only != 'true'
         run: node tools/test/browser-bundle-neutral.mjs
 
@@ -216,6 +232,7 @@ jobs:
         run: node --test tools/test/site-generators.test.mjs tools/test/site-workflow.test.mjs
 
       - name: Bundle size and tree-shake record
+        id: bundle_budget
         if: steps.changes.outputs.docs_only != 'true'
         run: |
           node --test tools/test/check-bundle-budget.test.mjs
@@ -234,10 +251,12 @@ jobs:
       # --minify --treeshake and nothing else built it, so a failure there was invisible until
       # someone ran it by hand. It runs last because it rewrites dist/ with minified output.
       - name: Build (production)
+        id: production_build
         if: steps.changes.outputs.docs_only != 'true'
         run: bun run build:prod
 
       - name: Audit (high+)
+        id: audit
         if: steps.changes.outputs.docs_only != 'true'
         # Bun audit covers the bun.lock tree. Same high+ floor as the old
         # `npm audit --audit-level=high` gate. Two audits run: the full tree skips each
@@ -382,10 +401,12 @@ jobs:
       # `Build (production)` above rewrote dist/ with minified output, so this step puts the
       # development build back (Turbo replays it from the local cache of the Build step).
       - name: Build (development dist for the packaging checks)
+        id: packaging_build
         if: steps.changes.outputs.docs_only != 'true'
         run: bun run build
 
       - name: Public export-name lock
+        id: export_lock
         if: steps.changes.outputs.docs_only != 'true'
         run: |
           node --test tools/test/check-export-lock.test.mjs
@@ -398,6 +419,7 @@ jobs:
       # This step uses the npm 10 that Node 22 bundles, so it also proves that npm 10 users can
       # install the packed packages (no git dependencies; see check-published-deps.mjs).
       - name: Consumer type check of packed packages
+        id: packed_consumer
         if: steps.changes.outputs.docs_only != 'true'
         run: node tools/test/consumer-typecheck.mjs --skip-build
 
@@ -407,10 +429,12 @@ jobs:
       # faults that Bundler resolution accepts. Before the tsconfig.dts.base.json nodenext emit
       # it reported 60 errors (53 TS2834 + 7 TS2709); it must stay at 0.
       - name: Consumer type check of packed packages (NodeNext)
+        id: packed_consumer_nodenext
         if: steps.changes.outputs.docs_only != 'true'
         run: node tools/test/consumer-typecheck.mjs --skip-build --module-resolution=NodeNext
 
       - name: Packaging metadata and no-node consumer typecheck (G29)
+        id: packed_consumer_no_node
         if: steps.changes.outputs.docs_only != 'true'
         run: |
           node tools/sync-package-packaging.mjs --check
@@ -420,10 +444,18 @@ jobs:
       # npm pack of every public package, the evaluate bundle sizes and the README stats check.
       # They start heavy children, so they run here and not in the vitest pool (#1185).
       - name: Packaging checks (G27, G29)
+        id: packaging_checks
         if: steps.changes.outputs.docs_only != 'true'
         run: |
           node --test tools/test/ci-step.test.mjs
           node --test tools/test/packaging-gates.test.mjs
+
+      - name: Annotate failed steps
+        if: failure()
+        env:
+          STEP_OUTCOMES: ${{ toJSON(steps) }}
+        run: |
+          jq -r 'to_entries[] | select(.value.outcome == "failure") | "::error title=CI step failed::\(.key)"' <<<"$STEP_OUTCOMES"
 
   # This job also runs the wall-clock perf gates (tools/test/wall-clock-gates.json) and the
   # self-test of the gates. A wall-clock verdict does not belong in the Test or Coverage jobs:
@@ -820,6 +852,7 @@ jobs:
 
     steps:
       - name: Checkout
+        id: checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -827,11 +860,13 @@ jobs:
       # repo-tools needs Node 22 or later. The check parses the source files and reads the
       # documents, so this job needs no Bun, no install of the workspace and no build.
       - name: Setup Node.js 22
+        id: setup_node
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: 22.x
 
       - name: Install repo-tools
+        id: install_repo_tools
         run: npm install --global "@danielsimonjr/repo-tools@${REPO_TOOLS_VERSION}"
 
       # Each architecture document ends with a Verification table of counts that the parse of the
@@ -839,12 +874,21 @@ jobs:
       # give. Without this job, a change that moves a count leaves the tables stale until a person
       # runs the command.
       - name: Architecture documents match the code
+        id: architecture_documents
         run: repo-tools check . --docs="${ARCHITECTURE_DOCS_DIR}"
 
       # repo-tools finds no MUST doc-comment issue in the tracked source files of the whole
       # repository. The script checks the repository that holds it, with the exclusions in
       # .code-docs.json. The test pins that the gate can fail.
       - name: Code doc comments
+        id: code_doc_comments
         run: |
           node --test tools/test/check-code-docs.test.mjs
           node tools/test/check-code-docs.mjs
+
+      - name: Annotate failed steps
+        if: failure()
+        env:
+          STEP_OUTCOMES: ${{ toJSON(steps) }}
+        run: |
+          jq -r 'to_entries[] | select(.value.outcome == "failure") | "::error title=CI step failed::\(.key)"' <<<"$STEP_OUTCOMES"
