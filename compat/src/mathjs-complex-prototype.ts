@@ -100,6 +100,12 @@ export class CompatComplexBase extends CoreComplex {
   static override readonly INFINITY = new CompatComplexBase(Infinity, Infinity);
   static override readonly NAN = new CompatComplexBase(NaN, NaN);
 
+  constructor(re: number, im = 0) {
+    super(re, im);
+    // MathJS exposes the type marker on its prototype. Core creates an own field.
+    Reflect.deleteProperty(this, 'type');
+  }
+
   static override fromNumber(n: number): CompatComplexBase {
     return new CompatComplexBase(n, 0);
   }
@@ -197,6 +203,13 @@ function compatResult(value: CoreComplex): CoreComplex {
 Object.defineProperty(CompatComplexBase, 'length', { value: 2 });
 Object.defineProperty(CompatComplexBase, 'name', {
   value: 'Complex',
+  configurable: true,
+});
+
+Object.defineProperty(CompatComplexBase.prototype, 'type', {
+  value: 'Complex',
+  writable: true,
+  enumerable: true,
   configurable: true,
 });
 

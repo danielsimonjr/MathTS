@@ -44,9 +44,18 @@ function compareSignatures(shim: TestInstance, upstream: TestInstance): void {
           ][index];
           return type === 'Matrix' ? math.matrix(values) : values;
         });
-      expect(normalize(shim[name].signatures[key](...args(shim))), key).toEqual(
-        normalize(signature(...args(upstream)))
-      );
+      const result = shim[name].signatures[key](...args(shim));
+      const reference = signature(...args(upstream));
+      expect(normalize(result), key).toEqual(normalize(reference));
+      if (name === 'freqz') {
+        const samples = (result as { h: { valueOf(): object[] } }).h.valueOf();
+        const sample = (reference as { h: { valueOf(): object[] } }).h.valueOf()[0];
+        expect(
+          samples.every((value) => value.constructor === compat.Complex),
+          key
+        ).toBe(true);
+        expect(Object.keys(samples[0]), key).toEqual(Object.keys(sample));
+      }
     }
   }
 }
