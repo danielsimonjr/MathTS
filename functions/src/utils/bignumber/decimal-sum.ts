@@ -29,17 +29,22 @@ export function sumDecimal(
   let negativeZero = first.isNegative();
   for (let index = 1; index < inputs.length && !total.isNaN(); index++) {
     const input = inputs[index];
-    const term = new Constructor(input);
+    let term = new Constructor(input);
     // A later operand can cross the constructor bounds and still affect cancellation.
     if (customBounds && (term.isZero() || !term.isFinite())) {
-      return sumWithBoundedAlignment(Constructor, inputs, reference);
+      // The owner validated the syntax. Reparse ordinary decimal strings without its bounds.
+      if (typeof input === 'string' && !/[^\d.e+-]/i.test(input)) term = new BigNumber(input);
+      if (!term.isFinite() || term.isZero()) {
+        return sumWithBoundedAlignment();
+      }
     }
+    const termIsZero = term.isZero();
     const operand = new BigNumber(term);
     if (!total.isFinite() || !operand.isFinite()) {
       // Decimal.sum applies exponent bounds to its first input and final result.
       // A later finite literal can look infinite after the constructor applies bounds.
       if (operand.isInfinite() && !/^[+-]?Infinity$/.test(String(input))) {
-        return sumWithBoundedAlignment(Constructor, inputs, reference);
+        return sumWithBoundedAlignment();
       }
       total = total.add(operand);
       continue;
@@ -47,13 +52,13 @@ export function sumDecimal(
     // Opposite signs subtract magnitudes, which Decimal aligns by one extra base-1e7 word.
     const wordGap = Math.abs(Math.floor(total.e / 7) - Math.floor(term.e / 7));
     if (
-      (term.isZero() && typeof input === 'string' && !exactZeroLiteral.test(input)) ||
+      (termIsZero && typeof input === 'string' && !exactZeroLiteral.test(input)) ||
       (!total.isZero() &&
-        !term.isZero() &&
+        !termIsZero &&
         wordGap > exactWordGap &&
         (wordGap > exactWordGap + 1 || total.isNegative() === operand.isNegative()))
     ) {
-      return sumWithBoundedAlignment(Constructor, inputs, reference);
+      return sumWithBoundedAlignment();
     }
 
     const savedPrecision = BigNumber.precision;
@@ -69,10 +74,10 @@ export function sumDecimal(
     }
     // A native exponent boundary must not erase a term that can cancel in the final sum.
     if (!next || !next.isFinite() || (next.isZero() && !total.eq(operand.neg()))) {
-      return sumWithBoundedAlignment(Constructor, inputs, reference);
+      return sumWithBoundedAlignment();
     }
     if (next.isZero()) {
-      const bothZero = total.isZero() && term.isZero();
+      const bothZero = total.isZero() && termIsZero;
       negativeZero =
         Constructor.rounding === 3
           ? !bothZero || negativeZero || term.isNegative()
@@ -85,23 +90,19 @@ export function sumDecimal(
       ? -0
       : 0
     : total.roundToPrecision(Constructor.precision, decimalRoundingFromCode(Constructor.rounding));
-}
 
-function sumWithBoundedAlignment(
-  Constructor: DecimalSumConstructor,
-  inputs: readonly DecimalInput[],
-  reference: typeof Decimal
-): string {
-  const Reference = reference.clone({
-    precision: Constructor.precision,
-    rounding: Constructor.rounding as Decimal.Rounding,
-    minE: Constructor.minE,
-    maxE: Constructor.maxE,
-  });
-  return Reference.sum(
-    ...inputs.map((input) => {
-      if (!isBigNumber(input)) return input as Decimal.Value;
-      return input.isZero() && input.isNegative() ? '-0' : input.toString();
-    })
-  ).valueOf();
+  function sumWithBoundedAlignment(): string {
+    const Reference = reference.clone({
+      precision: Constructor.precision,
+      rounding: Constructor.rounding as Decimal.Rounding,
+      minE: Constructor.minE,
+      maxE: Constructor.maxE,
+    });
+    return Reference.sum(
+      ...inputs.map((input) => {
+        if (!isBigNumber(input)) return input as Decimal.Value;
+        return input.isZero() && input.isNegative() ? '-0' : input.toString();
+      })
+    ).valueOf();
+  }
 }
