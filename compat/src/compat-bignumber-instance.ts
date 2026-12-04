@@ -130,6 +130,103 @@ function installScopedDecimalMethods(): void {
   installDecimalMethodAliases(prototype);
 }
 
+const MATHJS_BIG_NUMBER_STATIC_KEYS = [
+  'ROUND_UP',
+  'ROUND_DOWN',
+  'ROUND_CEIL',
+  'ROUND_FLOOR',
+  'ROUND_HALF_UP',
+  'ROUND_HALF_DOWN',
+  'ROUND_HALF_EVEN',
+  'ROUND_HALF_CEIL',
+  'ROUND_HALF_FLOOR',
+  'EUCLID',
+  'set',
+  'config',
+  'clone',
+  'isDecimal',
+  'abs',
+  'acos',
+  'acosh',
+  'add',
+  'asin',
+  'asinh',
+  'atan',
+  'atanh',
+  'atan2',
+  'cbrt',
+  'ceil',
+  'clamp',
+  'cos',
+  'cosh',
+  'div',
+  'exp',
+  'floor',
+  'hypot',
+  'ln',
+  'log',
+  'log10',
+  'log2',
+  'max',
+  'min',
+  'mod',
+  'mul',
+  'pow',
+  'random',
+  'round',
+  'sign',
+  'sin',
+  'sinh',
+  'sqrt',
+  'sub',
+  'sum',
+  'tan',
+  'tanh',
+  'trunc',
+  'precision',
+  'rounding',
+  'toExpNeg',
+  'toExpPos',
+  'maxE',
+  'minE',
+  'modulo',
+  'crypto',
+  'fromJSON',
+] as const;
+
+type MathJSBigNumberStaticKey = (typeof MATHJS_BIG_NUMBER_STATIC_KEYS)[number];
+
+/**
+ * Materialize the public Decimal statics in MathJS's reflection order. The
+ * descriptors are copied from the existing class hierarchy, so methods keep
+ * their receiver semantics and accessors (notably precision) remain live.
+ */
+function materializeMathJSBigNumberStatics(Decimal: typeof CompatBigNumber): void {
+  const descriptors = new Map<MathJSBigNumberStaticKey, PropertyDescriptor>();
+  for (const name of MATHJS_BIG_NUMBER_STATIC_KEYS) {
+    let owner: object | null = Decimal;
+    while (owner !== null && !Object.prototype.hasOwnProperty.call(owner, name)) {
+      owner = Object.getPrototypeOf(owner) as object | null;
+    }
+    const descriptor = owner === null ? undefined : Object.getOwnPropertyDescriptor(owner, name);
+    if (descriptor) descriptors.set(name, descriptor);
+    if (owner === Decimal && descriptor?.configurable) {
+      Reflect.deleteProperty(Decimal, name);
+    }
+  }
+  for (const name of MATHJS_BIG_NUMBER_STATIC_KEYS) {
+    // fromJSON is installed below, preserving its final position.
+    if (name === 'fromJSON') continue;
+    const descriptor = descriptors.get(name);
+    if (!descriptor) continue;
+    Object.defineProperty(Decimal, name, {
+      ...descriptor,
+      enumerable: true,
+      configurable: true,
+    });
+  }
+}
+
 function validatePrecisionSetting(precision: number | undefined): void {
   if (!isValidInstancePrecision(precision)) {
     throw new Error(`[DecimalError] Invalid argument: precision: ${String(precision)}`);
@@ -205,6 +302,7 @@ export function createInstanceBigNumberClass(
     configurable: true,
   });
 
+  materializeMathJSBigNumberStatics(Decimal);
   installScopedDecimalMethods();
 
   const Callable = callableWithoutNew(Decimal) as unknown as InstanceBigNumberCtor;
