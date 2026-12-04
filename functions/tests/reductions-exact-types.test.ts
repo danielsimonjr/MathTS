@@ -603,6 +603,13 @@ describe('dot follows mathjs on matrices, sparse input, errors and signed zero',
     expect(Object.is(dot(new Float64Array([-0]), new Float64Array([1])), -0)).toBe(true);
   });
 
+  it('preserves negative zero from the first overlapping sparse product', () => {
+    const left = sparse([[-1e-200]]);
+    const right = sparse([[1e-200]]);
+    expect(Object.is(dot(left, right), -0)).toBe(true);
+    expect(Object.is(dot(left, sparse([[0]])), 0)).toBe(true);
+  });
+
   it('bigints give an exact Fraction, also past 2^53 where mathjs throws', () => {
     const r = dot([9007199254740993n, 1n] as never, [1n, 1n] as never) as unknown as Fraction;
     expect(r).toBeInstanceOf(Fraction);

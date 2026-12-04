@@ -1,13 +1,16 @@
 /**
- * mathjs 15.3.0 `dot`, `kron` and `slu` (`function/matrix/{dot,kron}.js`,
- * `function/algebra/decomposition/slu.js`), ported statement for statement.
+ * MathJS 15.3.0 compatibility factories for `dot`, `kron` and `slu`.
  *
  * `slu` runs the CSparse port of the functions package (`csSqr`, `csLu`) against the scalar
  * functions of the scope, and reads the result as mathjs does: a singular matrix makes `csLu`
  * return `null`, and mathjs then throws the TypeError of reading `L` of `null`.
  */
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
-import { arraySize } from '@danielsimonjr/mathts-core/internal';
+import {
+  orderedDenseDot,
+  orderedSparseDot,
+} from '@danielsimonjr/mathts-functions/internal/dot-traversal';
+import { createKronArrayKernel } from '@danielsimonjr/mathts-functions/internal/kron-arrays';
 import {
   factory,
   type LinalgFactory,
@@ -87,75 +90,12 @@ export const createDot: LinalgFactory = /* #__PURE__ */ factory(
         add = typed.find(addScalar, [dt, dt]);
         mul = typed.find(multiplyScalar, [dt, dt]);
       }
-      const acol = adata as Scalar[][];
-      const bcol = bdata as Scalar[][];
-
-      // both vectors 1-dimensional
-      if (!aIsColumn && !bIsColumn) {
-        let c = mul(conj(adata[0]), bdata[0]);
-        for (let i = 1; i < N; i++) {
-          c = add(c, mul(conj(adata[i]), bdata[i]));
-        }
-        return c;
-      }
-
-      // a is 1-dim, b is column
-      if (!aIsColumn && bIsColumn) {
-        let c = mul(conj(adata[0]), bcol[0][0]);
-        for (let i = 1; i < N; i++) {
-          c = add(c, mul(conj(adata[i]), bcol[i][0]));
-        }
-        return c;
-      }
-
-      // a is column, b is 1-dim
-      if (aIsColumn && !bIsColumn) {
-        let c = mul(conj(acol[0][0]), bdata[0]);
-        for (let i = 1; i < N; i++) {
-          c = add(c, mul(conj(acol[i][0]), bdata[i]));
-        }
-        return c;
-      }
-
-      // both vectors are column
-      let c = mul(conj(acol[0][0]), bcol[0][0]);
-      for (let i = 1; i < N; i++) {
-        c = add(c, mul(conj(acol[i][0]), bcol[i][0]));
-      }
-      return c;
+      return orderedDenseDot(adata, bdata, N, aIsColumn, bIsColumn, add, mul, conj);
     }
 
     function sparseDot(x: Sparse, y: Sparse): Scalar {
       validateDim(x, y);
-      const xindex = x._index;
-      const xvalues = x._values as Scalar[];
-      const yindex = y._index;
-      const yvalues = y._values as Scalar[];
-
-      // TODO optimize add & mul using datatype
-      let c: Scalar = 0;
-      const add = addScalar;
-      const mul = multiplyScalar;
-      let i = 0;
-      let j = 0;
-      while (i < xindex.length && j < yindex.length) {
-        const I = xindex[i];
-        const J = yindex[j];
-        if (I < J) {
-          i++;
-          continue;
-        }
-        if (I > J) {
-          j++;
-          continue;
-        }
-        if (I === J) {
-          c = add(c, mul(xvalues[i], yvalues[j]));
-          i++;
-          j++;
-        }
-      }
-      return c;
+      return orderedSparseDot(x, y, addScalar, multiplyScalar);
     }
 
     return typed('dot', {
@@ -179,26 +119,7 @@ export const createKron: LinalgFactory = /* #__PURE__ */ factory(
   'kron',
   ['typed', 'matrix', 'multiplyScalar'],
   ({ typed, matrix, multiplyScalar }: KronDependencies) => {
-    function kron1d(a: Scalar[], b: Scalar[]): Scalar[] {
-      return a.flatMap((x) => b.map((y) => multiplyScalar(x, y)));
-    }
-
-    function kron(aArg: unknown[], bArg: unknown[], dArg = -1): unknown[] {
-      let a = aArg;
-      let b = bArg;
-      let d = dArg;
-      if (d < 0) {
-        let adim = arraySize(a).length;
-        let bdim = arraySize(b).length;
-        d = Math.max(adim, bdim);
-        while (adim++ < d) a = [a];
-        while (bdim++ < d) b = [b];
-      }
-      if (d === 1) return kron1d(a, b);
-      return a.flatMap((aSlice) =>
-        b.map((bSlice) => kron(aSlice as unknown[], bSlice as unknown[], d - 1))
-      );
-    }
+    const kron = createKronArrayKernel(multiplyScalar);
 
     return typed('kron', {
       'Matrix, Matrix': function (x: Dense, y: Dense) {
