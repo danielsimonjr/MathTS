@@ -2,7 +2,6 @@
 export const COMPAT_MATRIX_WRAPPER = Symbol.for('compat.matrix.wrapper');
 
 type MatrixKind = 'dense' | 'sparse' | 'immutable';
-type MatrixKindFilter = Extract<MatrixKind, 'dense' | 'sparse'>;
 
 const namedOwners = new WeakSet<object>();
 /** Keep the default instance on the shared compatibility result prototype. */
@@ -48,16 +47,4 @@ export function matrixResultPrototype(receiver: unknown, fallback: object): obje
   if (typeof receiver !== 'object' || receiver === null) return fallback;
   const prototype = Object.getPrototypeOf(receiver) as object;
   return basePrototypes.get(prototype) === fallback ? prototype : fallback;
-}
-
-/** Supplement the stock compatibility type test for results owned by named overloads. */
-export function withCompatMatrixKind(
-  test: (value: unknown) => boolean,
-  kind?: MatrixKindFilter
-): (value: unknown) => boolean {
-  return (value) => {
-    if (test(value)) return true;
-    const actual = compatMatrixKind(value);
-    return kind === undefined ? actual !== undefined : actual === kind;
-  };
 }

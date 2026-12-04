@@ -1,4 +1,3 @@
-import { withCompatMatrixKind } from '../compat-matrix-ownership.js';
 import { matrixHintMessage } from '../mathjs-typed-errors.js';
 import { FRACTION_TO_BIGNUMBER_ERROR } from '../fraction-conversion-diagnostic.js';
 /**
@@ -108,9 +107,9 @@ export const createTyped: LinalgFactory = /* #__PURE__ */ factory(
       { name: 'string', test: checks.isString },
       { name: 'Chain', test: checks.isChain },
       { name: 'Array', test: checks.isArray },
-      { name: 'Matrix', test: withCompatMatrixKind(checks.isMatrix) },
-      { name: 'DenseMatrix', test: withCompatMatrixKind(checks.isDenseMatrix, 'dense') },
-      { name: 'SparseMatrix', test: withCompatMatrixKind(checks.isSparseMatrix, 'sparse') },
+      { name: 'Matrix', test: checks.isMatrix },
+      { name: 'DenseMatrix', test: checks.isDenseMatrix },
+      { name: 'SparseMatrix', test: checks.isSparseMatrix },
       { name: 'Range', test: checks.isRange },
       { name: 'Index', test: checks.isIndex },
       { name: 'boolean', test: checks.isBoolean },

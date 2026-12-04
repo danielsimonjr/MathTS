@@ -20,7 +20,6 @@ import type { InstanceConfigScope } from './compat-bignumber-instance.js';
 import { isBigNumberLike } from './mathjs-parity-g02.js';
 import { UNARY_NUMBER_FAST_PATH, type UnaryNumberFastPath } from './unary-fast-path.js';
 import { editSignatureTable, type SignatureContext } from './mathjs-dispatch-signatures.js';
-import { withCompatMatrixKind } from './compat-matrix-ownership.js';
 import { installMathjsFactoryTypedErrors } from './mathjs-typed-errors.js';
 
 /**
@@ -153,17 +152,6 @@ export function createMathjsDispatchBundle(
 
 function mathjsTyped(typed: unknown, context: SignatureContext): unknown {
   installMathjsFactoryTypedErrors(typed);
-  const registry = typed as {
-    _findType(name: string): { test: (value: unknown) => boolean };
-  };
-  for (const [name, kind] of [
-    ['Matrix', undefined],
-    ['DenseMatrix', 'dense'],
-    ['SparseMatrix', 'sparse'],
-  ] as const) {
-    const type = registry._findType(name);
-    type.test = withCompatMatrixKind(type.test, kind);
-  }
   return new Proxy(typed as (...args: unknown[]) => unknown, {
     apply: (target, thisArg, args: unknown[]) =>
       Reflect.apply(target, thisArg, editSignatureTable(args, context)),

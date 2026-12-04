@@ -1,4 +1,5 @@
 import * as compat from '@danielsimonjr/mathts-compat';
+import { isMatrix as isBoxedMatrix } from '@danielsimonjr/mathts-core/internal';
 import {
   DenseMatrix as NativeDenseMatrix,
   SparseMatrix as NativeSparseMatrix,
@@ -82,14 +83,30 @@ it('preserves subclass identity through construction', () => {
 
 it('preserves native constructor identity and native JSON through named overloads', () => {
   class CustomDenseMatrix extends (compat.DenseMatrix as typeof NativeDenseMatrix) {}
+  class CustomSparseMatrix extends (compat.SparseMatrix as typeof NativeSparseMatrix) {}
   const shaped = new compat.DenseMatrix(2, 2, Float64Array.of(1, 0, 0, 2));
   const sparse = compat.SparseMatrix.fromDense(shaped);
   const custom = new CustomDenseMatrix(2, 2, Float64Array.of(1, 0, 0, 2));
   expect(shaped.constructor).toBe(NativeDenseMatrix);
   expect(sparse.constructor).toBe(NativeSparseMatrix);
   expect(custom.constructor).toBe(CustomDenseMatrix);
+  const customSparse = new CustomSparseMatrix(2, 2, [1, 2], [0, 1], [0, 1, 2]);
+  expect(customSparse.constructor).toBe(CustomSparseMatrix);
+  for (const matrix of [shaped, custom]) {
+    expect(matrix).toBeInstanceOf(NativeDenseMatrix);
+    expect(matrix).toBeInstanceOf(compat.DenseMatrix);
+    expect(isBoxedMatrix(matrix)).toBe(false);
+  }
+  for (const matrix of [sparse, customSparse]) {
+    expect(matrix).toBeInstanceOf(NativeSparseMatrix);
+    expect(matrix).toBeInstanceOf(compat.SparseMatrix);
+    expect(isBoxedMatrix(matrix)).toBe(false);
+  }
   expect(shaped.toJSON().mathts).toBe('DenseMatrix');
   expect(sparse.toJSON().mathts).toBe('SparseMatrix');
+  expect(isBoxedMatrix(shaped)).toBe(false);
+  expect(isBoxedMatrix(sparse)).toBe(false);
+  expect(isBoxedMatrix({ isMatrix: true })).toBe(false);
 });
 
 it('selects the instance or operand class for logical and matrix transformations', () => {
@@ -119,4 +136,42 @@ it('selects the instance or operand class for logical and matrix transformations
   };
   check(compat.create(compat.all), compat.create(compat.all));
   check(mathjs.create(mathjs.all), mathjs.create(mathjs.all));
+});
+
+it('maps rounding over named matrices from named and instance entry points', () => {
+  for (const [candidate, reference] of [
+    [compat, mathjs],
+    [compat.default, mathjs],
+    [compat.create(compat.all), mathjs.create(mathjs.all)],
+  ] as const) {
+    for (const kind of ['matrix', 'sparse'] as const) {
+      const input = compat[kind]([
+        [-2.75, 0],
+        [0, 1.25],
+      ]);
+      expect(isBoxedMatrix(input)).toBe(true);
+      const expectedInput = mathjs[kind]([
+        [-2.75, 0],
+        [0, 1.25],
+      ]);
+      for (const name of ['fix', 'round', 'ceil', 'floor'] as const) {
+        const result = Reflect.apply(candidate[name], candidate, [input, 0]) as {
+          storage(): string;
+          valueOf(): unknown;
+        };
+        const expected = Reflect.apply(reference[name], reference, [expectedInput, 0]);
+        expect(result.storage()).toBe(expected.storage());
+        expect(result.valueOf()).toEqual(expected.valueOf());
+      }
+    }
+  }
+});
+
+it('uses compat storage for matrix constructors reached through named factory dependencies', () => {
+  const sum = compat.add(compat.sparse([[0, 1]]), 1) as { valueOf(): unknown };
+  checkOwner(sum, compat.DenseMatrix);
+  expect(sum.valueOf()).toEqual([[1, 2]]);
+  const coefficients = compat.xgcd(65, 40);
+  checkOwner(coefficients, compat.DenseMatrix);
+  expect(coefficients.valueOf()).toEqual([5, -3, 5]);
 });

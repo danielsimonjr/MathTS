@@ -10,6 +10,7 @@ import type { factory_compatBridge } from '@danielsimonjr/mathts-functions';
 import {
   arityDescriptor,
   getMatrixProperty,
+  namedMatrixTarget,
   NEW_OPERATOR_MESSAGE,
 } from './constructors-without-new.js';
 import { instanceSymbols } from './instance-symbols.js';
@@ -132,10 +133,11 @@ export function createNamedSparseMatrix(readTolerances: ReadTolerances): NamedSp
   const constructOwned = (args: unknown[]) =>
     ownCompatMatrixResult(Reflect.construct(CompatSparse, args), named) as object;
   const named: typeof NativeSparseMatrix = new Proxy<typeof NativeSparseMatrix>(
-    NativeSparseMatrix,
+    namedMatrixTarget(NativeSparseMatrix),
     {
       construct(target, args: unknown[], newTarget) {
-        if (newTarget === named) {
+        const nativeSubclass = newTarget.prototype !== target.prototype;
+        if (!nativeSubclass) {
           const [data, datatype] = args;
           if (data === undefined || data === null || data === false) {
             return constructOwned([undefined, datatype]);
@@ -158,7 +160,11 @@ export function createNamedSparseMatrix(readTolerances: ReadTolerances): NamedSp
             return constructOwned(args);
           }
         }
-        return Reflect.construct(target, args, newTarget);
+        return Reflect.construct(
+          NativeSparseMatrix,
+          args,
+          nativeSubclass ? newTarget : NativeSparseMatrix
+        );
       },
       apply() {
         throw new SyntaxError(NEW_OPERATOR_MESSAGE);

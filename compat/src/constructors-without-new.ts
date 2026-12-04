@@ -60,6 +60,21 @@ function getArityProperty(target: object, key: PropertyKey, receiver: unknown): 
   return Reflect.get(target, key, receiver);
 }
 
+/** Give an overloaded named matrix a public brand without modifying the native prototype. */
+export function namedMatrixTarget<T extends abstract new (...args: never[]) => object>(
+  native: T
+): T {
+  const descriptors = Object.getOwnPropertyDescriptors(native);
+  const prototype = Object.create(native.prototype);
+  Object.defineProperty(prototype, 'isMatrix', {
+    get(): boolean {
+      return this === prototype;
+    },
+  });
+  descriptors.prototype.value = prototype;
+  return Object.defineProperties(native.bind(undefined), descriptors) as unknown as T;
+}
+
 /** Expose MathJS arity without changing the native function or its dispatch. */
 export function withMathjsArity<T extends CompatClass>(target: T): T {
   return new Proxy<T>(target, {
@@ -70,7 +85,7 @@ export function withMathjsArity<T extends CompatClass>(target: T): T {
 
 /** Match the public matrix arity and recognize compatible matrix instances. */
 export function getMatrixProperty(
-  target: object,
+  target: CompatClass,
   key: PropertyKey,
   receiver: unknown,
   named: object,
@@ -80,7 +95,7 @@ export function getMatrixProperty(
     return function (this: unknown, value: unknown): boolean {
       return (
         Reflect.apply(Function.prototype[Symbol.hasInstance], this, [value]) ||
-        (this === named && value instanceof compat)
+        (this === named && (value instanceof compat || value instanceof target))
       );
     };
   }
