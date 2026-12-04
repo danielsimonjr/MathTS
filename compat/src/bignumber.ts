@@ -30,7 +30,8 @@ export const decimalNotationDefaults = { toExpNeg: -7, toExpPos: 21 };
 
 /** Exact decimal input for adapters where arithmetic distinguishes the two zeros. */
 export function compatDecimalText(value: { toString(): string }): string {
-  return negativeZeros.has(value as NativeBigNumber) ? '-0' : value.toString();
+  const text = value.toString();
+  return negativeZeros.has(value as NativeBigNumber) ? '-0' : text;
 }
 
 function hasNegativeZeroInput(value: unknown): boolean {
@@ -834,8 +835,7 @@ for (const name of Object.getOwnPropertyNames(NativeBigNumber.prototype)) {
 // mathjs 15.3.0 (decimal.js): `valueOf` is the decimal string, not a JS number.
 Object.defineProperty(decimalPrototype, 'valueOf', {
   value(this: CompatBigNumber): string {
-    const text = this.toString();
-    return negativeZeros.has(this) ? `-${text}` : text;
+    return compatDecimalText(this);
   },
   writable: true,
   configurable: true,
