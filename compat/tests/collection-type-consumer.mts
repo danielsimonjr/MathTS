@@ -12,6 +12,8 @@ import {
   type MatrixStorageFormat,
 } from '@danielsimonjr/mathts-compat';
 
+import { max, min, unit as makeUnit, type Unit } from '@danielsimonjr/mathts-compat';
+
 const matrixStorage: MatrixStorageFormat = 'dense';
 const matrixNumbers: MathArray<number> = [
   [6, 8],
@@ -28,6 +30,17 @@ export const decimalValues: MathArray<BigNumber> = decimalMatrix.valueOf();
 export const wrongCollection: MathCollection<string> = numericMatrix;
 // @ts-expect-error A BigNumber matrix does not return a number array.
 export const wrongValues: MathArray<number> = decimalMatrix.toArray();
+
+export const least: number = min(4, 3, 2);
+export const greatestLength: Unit = max([makeUnit('3 cm'), makeUnit('5 cm')]);
+export const decimalMinimum: BigNumber = create(all).min(bignumber(4), bignumber(2));
+export const columnMaxima: number[] = create(all).max(
+  [
+    [1, 2],
+    [3, 4],
+  ],
+  0
+);
 
 export const rational: Fraction = fraction(2n, 3n);
 export const rationalSum: Fraction = new Fraction(2, 3).add(1).clone();
