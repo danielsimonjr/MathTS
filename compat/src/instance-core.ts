@@ -247,6 +247,11 @@ interface MathInstanceOverrides {
   qr: typeof import('./mathjs-linalg/named.js').qr;
   schur: typeof import('./mathjs-linalg/named.js').schur & typeof mathFunctions.schur;
 
+  matrixFromFunction: import('./collection-types.js').CompatMatrixFromFunction;
+  row: typeof import('./error-boundary-exports.js').row;
+  column: typeof import('./error-boundary-exports.js').column;
+  matrixFromRows: typeof namedCompatMatrixFromRows;
+  matrixFromColumns: typeof namedCompatMatrixFromColumns;
   /** Fluent chain: `math.chain(x).add(3).done()`. */
   chain: ReturnType<typeof createChain>['chain'];
   /** Chain constructor bound to this instance. */

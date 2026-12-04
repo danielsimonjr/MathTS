@@ -12,6 +12,7 @@ export type {
   MathScalarType,
   MathType,
   MatrixStorageFormat,
+  MatrixFromFunctionCallback,
 } from './collection-types.js';
 export type {
   EvalFunction,

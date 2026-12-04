@@ -18,6 +18,12 @@ import {
   Fraction,
   fraction,
   matrix as makeMatrix,
+  matrixFromRows,
+  row,
+  column,
+  matrixFromColumns,
+  matrixFromFunction,
+  type MatrixFromFunctionCallback,
   type BigNumber,
   type MathArray,
   type MathCollection,
@@ -118,3 +124,17 @@ export const mathValues: MathType[] = [
 ];
 // @ts-expect-error Strings are outside the public numeric and unit value union.
 export const textValue: MathType = '2';
+const entry: MatrixFromFunctionCallback<number> = ([i]) => i * i;
+export const generatedVector: number[] = matrixFromFunction([3], entry);
+export const generatedGrid: number[][] = create(all).matrixFromFunction([2, 3], entry);
+export const storedGrid: Matrix = matrixFromFunction([2, 3], entry, 'dense');
+export const rows: number[][] = matrixFromRows([1, 2], makeMatrix([3, 4]));
+export const columns: number[][] = matrixFromColumns(
+  makeMatrix([1, 2]),
+  makeMatrix([3, 4]),
+  [5, 6]
+);
+export const storedRows: Matrix = create(all).matrixFromRows(
+  row(numericMatrix, 0),
+  column(numericMatrix, 1)
+);
