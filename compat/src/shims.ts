@@ -522,7 +522,7 @@ export const size = /* #__PURE__ */ createCompatSize();
  */
 export const isComplex_ = /* #__PURE__ */ Object.defineProperty(
   function isComplex_(x: unknown): x is Complex {
-    return _isComplex(x);
+    return x !== CompatComplexBase.prototype && _isComplex(x);
   },
   'name',
   { value: 'isComplex' }
