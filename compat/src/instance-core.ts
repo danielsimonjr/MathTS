@@ -1860,6 +1860,8 @@ export function createCompatInstance(
     );
   });
 
+  let registerParser: (() => void) | undefined;
+  let parserRegistered = false;
   for (const key of flatKeys) {
     if (!parityNames.has(key)) continue;
     const readConstant = Object.hasOwn(constantReaders, key) ? constantReaders[key] : undefined;
@@ -1874,7 +1876,8 @@ export function createCompatInstance(
       continue;
     }
     const value = flat[key];
-    if (!isLazy(key, value)) {
+    const waitsForParser = parserDependents.has(key);
+    if (!waitsForParser && !isLazy(key, value)) {
       Object.defineProperty(instance, key, {
         value,
         writable: true,
@@ -1892,7 +1895,7 @@ export function createCompatInstance(
       cached = v;
       // A frozen or sealed instance cannot be redefined; the closure cache then
       // serves every later read (identity still holds).
-      if (!Object.isExtensible(instance)) return;
+      if ((waitsForParser && !parserRegistered) || !Object.isExtensible(instance)) return;
       try {
         Object.defineProperty(instance, key, {
           value: v,
@@ -1908,12 +1911,15 @@ export function createCompatInstance(
       enumerable: true,
       configurable: true,
       get() {
+        if (waitsForParser) registerParser?.();
         if (cached === undefined) {
           replaceWith(
-            SELF_SCOPED_FUNCTION_KEYS.has(key)
+            !isLazy(key, raw) || SELF_SCOPED_FUNCTION_KEYS.has(key)
               ? raw
               : buildWrapper(key, raw as (...args: unknown[]) => unknown)
           );
+        } else if (waitsForParser && parserRegistered) {
+          replaceWith(cached);
         }
         return cached;
       },
@@ -2044,26 +2050,12 @@ export function createCompatInstance(
   const parseTyped = instance.typed as ReturnType<
     typeof mathFunctions.factory_compatBridge.createCompatTyped
   >;
-  let registered = false;
-  for (const key of parserDependents) {
-    const descriptor = Object.getOwnPropertyDescriptor(instance, key);
-    if (!descriptor) continue;
-    Object.defineProperty(instance, key, {
-      enumerable: descriptor.enumerable,
-      configurable: true,
-      get() {
-        if (!registered) {
-          parseTyped.addConversion({ from: 'string', to: 'Node', convert: parse });
-          registered = true;
-        }
-        return descriptor.get ? descriptor.get.call(this) : descriptor.value;
-      },
-      set(value: unknown) {
-        if (descriptor.set) descriptor.set.call(this, value);
-        else Object.defineProperty(this, key, { ...descriptor, value });
-      },
-    });
-  }
+  // Enable registration after wiring has finished reading the instance's parser.
+  registerParser = () => {
+    parseTyped.addConversion({ from: 'string', to: 'Node', convert: parse });
+    parserRegistered = true;
+    registerParser = undefined;
+  };
 
   return instance as unknown as MathInstance;
 }
