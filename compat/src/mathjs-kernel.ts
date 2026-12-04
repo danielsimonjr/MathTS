@@ -167,6 +167,17 @@ export function createMathjsKernel(
             isMathjsFraction(value) ? value.numerator < 0n : isNegative(value);
         }
         value = factory(deps);
+        if (name === 'stirlingS2') {
+          const fn = value as {
+            signatures: Record<string, unknown>;
+            _typedFunctionData: { signatureMap: Map<string, unknown> };
+          };
+          // The registry's dispatch order includes conversion signatures; expose only exact handlers.
+          const keys = [...fn._typedFunctionData.signatureMap.keys()].filter((key) =>
+            Object.hasOwn(fn.signatures, key)
+          );
+          fn.signatures = Object.fromEntries(keys.map((key) => [key, fn.signatures[key]]));
+        }
         if (name === 'typed') {
           // typed-function has no call that replaces the test of a type. `_findType`
           // returns the registry's own record, and each typed function reads the test
