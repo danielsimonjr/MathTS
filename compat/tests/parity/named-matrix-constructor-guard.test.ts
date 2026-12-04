@@ -58,3 +58,26 @@ it.each(['DenseMatrix', 'SparseMatrix'] as const)(
     expect(Object.getOwnPropertyDescriptor(native, 'length')).toEqual(nativeLength);
   }
 );
+
+it('exposes the named DenseMatrix row swap as a writable static', () => {
+  const actual = Object.getOwnPropertyDescriptor(compat.DenseMatrix, '_swapRows')!;
+  const expected = Object.getOwnPropertyDescriptor(
+    Reflect.get(oracle, 'DenseMatrix'),
+    '_swapRows'
+  )!;
+  expect({ ...actual, value: undefined }).toEqual({ ...expected, value: undefined });
+  expect(actual.value.length).toBe(expected.value.length);
+  expect(actual.value.name).toBe(expected.value.name);
+
+  const rows = [[2], [4, 5], [6]];
+  const target = rows.slice();
+  const reference = rows.slice();
+  const swap = compat.DenseMatrix._swapRows;
+  expect(swap(0, 2, target)).toBe(expected.value(0, 2, reference));
+  expect(target).toEqual(reference);
+  expect(target[0]).toBe(rows[2]);
+  expect(target[2]).toBe(rows[0]);
+  swap(1, 1, target);
+  expect(target).toEqual(reference);
+  expect(new compat.DenseMatrix(2, 3)).toBeInstanceOf(NativeDenseMatrix);
+});

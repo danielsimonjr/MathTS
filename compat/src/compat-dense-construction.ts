@@ -5,6 +5,7 @@ import {
   namedMatrixTarget,
   NEW_OPERATOR_MESSAGE,
 } from './constructors-without-new.js';
+import { setFunctionMetadata } from './function-metadata.js';
 import { instanceSymbols } from './instance-symbols.js';
 import {
   MATRIX_RESULT_PROTOTYPE,
@@ -19,6 +20,7 @@ type NativeDenseArgs = ConstructorParameters<typeof NativeDenseMatrix>;
 
 /** The MathJS constructor input and MathTS dimension overload. */
 export type NamedDenseMatrix = Pick<typeof NativeDenseMatrix, keyof typeof NativeDenseMatrix> & {
+  _swapRows(i: number, j: number, data: unknown[][]): void;
   fromJSON(json: DenseStorage & { mathjs?: 'DenseMatrix' }): CompatDenseResult;
   new (
     data?: unknown[] | CompatDenseResult | NativeDenseMatrix | DenseStorage | null,
@@ -67,6 +69,12 @@ export function createNamedDenseMatrix(): NamedDenseMatrix {
       },
     }
   );
+  Object.defineProperty(named, '_swapRows', {
+    value: setFunctionMetadata(CompatDense._swapRows.bind(CompatDense), 'name', ''),
+    configurable: true,
+    enumerable: true,
+    writable: true,
+  });
   let factoryParent: typeof CompatDense | undefined;
   namedDenseFactoryParents.set(named, () => {
     if (factoryParent) return factoryParent;
