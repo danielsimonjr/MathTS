@@ -39,6 +39,41 @@ import { parserToJSON } from './compat-parser-json.js';
 import { compatReplacer, compatReviver } from './serialization.js';
 import { COMPAT_INTERNAL_NAMES } from './internal-names.generated.js';
 const INTERNAL_NAMES: ReadonlySet<string> = new Set<string>(COMPAT_INTERNAL_NAMES);
+
+// MathJS keeps these instance implementation names out of the expression scope. They are
+// still needed by the compat wiring and by parsed-node compilation, so hide them at the
+// evaluator boundary rather than deleting them from the instance or public constructors.
+const COMPAT_EXPRESSION_HIDDEN_NAMES: ReadonlySet<string> = new Set([
+  'importFactory',
+  'create',
+  'createInstanceEvaluator',
+  'compileExpr',
+  'emit',
+  'on',
+  'off',
+  'once',
+  'factory',
+  'Parser',
+  'AccessorNode',
+  'ArrayNode',
+  'AssignmentNode',
+  'BlockNode',
+  'ConditionalNode',
+  'ConstantNode',
+  'FunctionAssignmentNode',
+  'FunctionNode',
+  'IndexNode',
+  'Node',
+  'ObjectNode',
+  'OperatorNode',
+  'ParenthesisNode',
+  'RangeNode',
+  'RelationalNode',
+  'ResultSet',
+  'SymbolNode',
+  'Unit',
+  'compatBlockResultSet',
+]);
 import {
   createMathjsExpressionBindings,
   type CompatEvaluatorEvaluate,
@@ -451,11 +486,9 @@ export function wireMathjsInstanceApi(
   }
 
   const UnitCtor = instance.Unit as Parameters<typeof wrapCompatUnitConstructor>[0] | undefined;
-  let wrappedUnit: unknown;
   if (typeof UnitCtor === 'function' && typeof UnitCtor.isValuelessUnit === 'function') {
     const mathjsUnit = wrapCompatUnitConstructor(UnitCtor);
     mathNs.Unit = mathjsUnit;
-    wrappedUnit = mathjsUnit;
   }
 
   // G13 (#1572): `mathWithTransform` mirrors mathjs — every instance function and
@@ -586,9 +619,7 @@ export function wireMathjsInstanceApi(
   };
 
   function rebuildFactoryCompileMath(): void {
-    const scope: Record<string, unknown> = {
-      compatBlockResultSet: true,
-    };
+    const scope: Record<string, unknown> = {};
     const applyTransform = expressionLayers.transform.apply;
     if (typeof applyTransform === 'function') {
       scope.apply = asMathjsExpressionScopeValue(applyTransform);
@@ -629,6 +660,8 @@ export function wireMathjsInstanceApi(
       if (
         FACTORY_OMIT_NO_RESTORE.has(key) ||
         INTERNAL_NAMES.has(key) ||
+        (COMPAT_EXPRESSION_HIDDEN_NAMES.has(key) &&
+          !Object.hasOwn(expressionLayers.mathWithTransform, key)) ||
         Object.hasOwn(scope, key)
       ) {
         continue;
@@ -680,8 +713,6 @@ export function wireMathjsInstanceApi(
     }
     if (typeof instance.num === 'function') scope.num = asMathjsExpressionScopeValue(instance.num);
     if (typeof instance.den === 'function') scope.den = asMathjsExpressionScopeValue(instance.den);
-    if (wrappedUnit !== undefined) scope.Unit = wrappedUnit;
-    if (instance.ResultSet !== undefined) scope.ResultSet = instance.ResultSet;
     if (evaluator !== undefined) {
       const innerParse = evaluator.parse;
       const sandboxParse = (expr: string) => innerParse(expr);
@@ -770,11 +801,18 @@ export function wireMathjsInstanceApi(
         configurable: true,
       });
     }
+    // The factory compile namespace is also used by evaluate/parse(...).evaluate. Keep
+    // explicitly imported overrides, but do not leak compat's implementation bindings into
+    // the default expression scope.
+    for (const key of COMPAT_EXPRESSION_HIDDEN_NAMES) {
+      if (!Object.hasOwn(expressionLayers.mathWithTransform, key)) delete scope[key];
+    }
     factoryCompileMath = scope;
     factoryCompileCtx = {
       mathWithTransform: scope,
       unitCtor: instance.Unit,
       instance: instance as Record<string, unknown>,
+      hiddenNames: COMPAT_EXPRESSION_HIDDEN_NAMES,
       normalizeValue: (value) => normalizeCompiledValue(value),
     };
   }
@@ -839,10 +877,8 @@ export function wireMathjsInstanceApi(
   }
 
   function buildEvaluatorScope(): Record<string, unknown> {
-    const scope: Record<string, unknown> = {
-      // mathjs 15.3.0: every block evaluates to a ResultSet (#1556) — compat only.
-      compatBlockResultSet: true,
-    };
+    // The outer compat evaluator wraps block results without a user-visible marker.
+    const scope: Record<string, unknown> = {};
     // Expression `apply` is the one-based transform (`expression.transform.apply`),
     // not the programmatic alias `mapSlices` (`formerly: 'apply'`). The module math
     // scope only overlays the other 25 transforms; mirror mathjs by wiring apply here.
@@ -863,13 +899,14 @@ export function wireMathjsInstanceApi(
     }
     if (typeof instance.num === 'function') scope.num = instance.num;
     if (typeof instance.den === 'function') scope.den = instance.den;
-    if (wrappedUnit !== undefined) scope.Unit = wrappedUnit;
     if (typeof instance.unit === 'function') scope.unit = instance.unit;
     if (typeof instance.createUnit === 'function') scope.createUnit = instance.createUnit;
-    if (instance.ResultSet !== undefined) scope.ResultSet = instance.ResultSet;
     for (const key of Object.keys(mwt)) {
       const desc = Object.getOwnPropertyDescriptor(mwt, key);
       if (desc === undefined) continue;
+      // The default marker is an internal implementation detail. If a caller explicitly
+      // imports a replacement value, it becomes a real expression binding again.
+      if (key === 'compatBlockResultSet' && 'value' in desc && desc.value === true) continue;
       if (desc.get !== undefined) {
         // A wholesale getter is supplied by the module math scope; a getter that
         // `import` installed later (a lazy factory import) resolves here, like
@@ -965,7 +1002,7 @@ export function wireMathjsInstanceApi(
     normalizeCompiledValue = normalizeDecimal;
     evaluator = createInstanceEvaluator(
       buildEvaluatorScope(),
-      COMPAT_INTERNAL_NAMES,
+      new Set([...COMPAT_INTERNAL_NAMES, ...COMPAT_EXPRESSION_HIDDEN_NAMES]),
       true,
       constants,
       true,
@@ -1019,6 +1056,7 @@ export function wireMathjsInstanceApi(
       mathWithTransform: factoryCompileMath,
       unitCtor: instance.Unit,
       instance: instance as Record<string, unknown>,
+      hiddenNames: COMPAT_EXPRESSION_HIDDEN_NAMES,
     });
     /** One expression text, under the mathjs policy or (`{ safe: true }`) the safe one. */
     const evaluateText = (
