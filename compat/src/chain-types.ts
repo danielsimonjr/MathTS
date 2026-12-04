@@ -53,12 +53,21 @@ type ScalarSizeBuilders<T> = T extends number | BigNumber
     >
   : unknown;
 
+/** Adding numbers to a held number keeps the fluent result numeric. */
+type NumberAddition<T> = T extends number
+  ? {
+      add(first: number, ...rest: number[]): FractionPartChain<number>;
+      add(first: unknown, ...rest: unknown[]): Chain;
+    }
+  : unknown;
+
 /** Numerators and denominators have bigint elements and retain the collection storage. */
 type FractionPartChain<T, R = FractionPartValue<T>> = {
   done(): T;
   num(): FractionPartChain<R>;
   den(): FractionPartChain<R>;
-} & ScalarSizeBuilders<T> &
+} & NumberAddition<T> &
+  ScalarSizeBuilders<T> &
   (T extends MathCollection<MathScalarType> ? CollectionChain : Chain);
 
 /** Filtering keeps the vector element type but can change its length. */

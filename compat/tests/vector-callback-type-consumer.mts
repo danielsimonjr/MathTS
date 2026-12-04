@@ -1,5 +1,6 @@
 import {
   all,
+  chain,
   type MathCollection,
   type BigNumber,
   create,
@@ -56,3 +57,13 @@ export const decimalSizedZeros: MathCollection<BigNumber> = chainMath
 chainMath.chain(3).ones(2, 'dense');
 // @ts-expect-error The scalar chain already supplies the dimension.
 chainMath.chain(3).zeros(2, 'sparse');
+
+export const chainedSum: number = chain(2).add(3).add(4).done();
+export const variadicSum: number = chainMath.chain(2).add(3, 4).done();
+export const mixedSum: unknown = chain(2).add(chainMath.bignumber(3)).done();
+// @ts-expect-error A chain supplies only the first operand.
+chain(2).add();
+// @ts-expect-error A numeric sum still needs an operand for the next addition.
+chainMath.chain(2).add(3).add();
+// @ts-expect-error The sum of numbers is numeric.
+export const stringSum: string = chain(2).add(3).done();
