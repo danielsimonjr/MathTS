@@ -1,3 +1,4 @@
+import { createCompatArg } from './mathjs-parity-g02.js';
 import { DenseMatrix } from '@danielsimonjr/mathts-matrix';
 import { BigNumber } from './bignumber.js';
 import { createInstanceBigNumberClass } from './compat-bignumber-instance.js';
@@ -120,7 +121,15 @@ const mathjsCreateTanh: CompatFactoryExports['createTanh'] = factories.createTan
 
 const mathjsCreateAbs: CompatFactoryExports['createAbs'] = factories.createAbs;
 const mathjsCreateAddScalar: CompatFactoryExports['createAddScalar'] = factories.createAddScalar;
-const mathjsCreateArg: CompatFactoryExports['createArg'] = factories.createArg;
+const mathjsCreateArg = /* #__PURE__ */ factory(
+  factories.createArg.fn,
+  factories.createArg.dependencies,
+  ({ typed }: Parameters<CompatFactoryExports['createArg']>[0]) =>
+    createCompatArg(
+      instanceSymbols.BigNumber,
+      () => typed as ReturnType<typeof factory_compatBridge.createCompatTyped>
+    )
+) as CompatFactoryExports['createArg'];
 const mathjsCreateBitNot: CompatFactoryExports['createBitNot'] = factories.createBitNot;
 const mathjsCreateClone: CompatFactoryExports['createClone'] = factories.createClone;
 const mathjsCreateConj: CompatFactoryExports['createConj'] = factories.createConj;
