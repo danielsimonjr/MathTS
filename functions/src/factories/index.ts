@@ -921,7 +921,12 @@ import { createNullish } from '../logical/nullish.js';
 
 // special
 import { createHypot, createSelectedHypot } from '../arithmetic/hypot.js';
-import { createDistance, mapPairwiseDistances } from '../geometry/distance.js';
+import {
+  createDistance,
+  pointLineCrossNormSquared,
+  pointLineDistance2d,
+  mapPairwiseDistances,
+} from '../geometry/distance.js';
 
 // --- Activate tier 6 ---
 
@@ -4335,6 +4340,8 @@ export const factory_compatBridge = {
     scopeFactoryOutput?: (factory: unknown) => boolean
   ) => unknown,
   compatFactoryExports,
+  pointLineDistance2d,
+  pointLineCrossNormSquared,
   createIntersection3d,
   partitionSelectInPlace,
   string: createSelectedString({ typed: createTyped(factoryScope) }),

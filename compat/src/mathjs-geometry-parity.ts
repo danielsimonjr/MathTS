@@ -162,10 +162,20 @@ export function createCompatDistance(deps: CompatDistanceDeps): GeometryTypedFun
 
   const name = 'distance';
 
+  const { pointLineDistance2d, pointLineCrossNormSquared } = mathFunctions.factory_compatBridge;
   function distancePointLine2D(x: Scalar, y: Scalar, a: Scalar, b: Scalar, c: Scalar): Scalar {
-    const num = abs(addScalar(addScalar(multiplyScalar(a, x), multiplyScalar(b, y)), c));
-    const den = sqrt(addScalar(multiplyScalar(a, a), multiplyScalar(b, b)));
-    return divideScalar(num, den);
+    return pointLineDistance2d(
+      x,
+      y,
+      a,
+      b,
+      c,
+      addScalar,
+      multiplyScalar,
+      divideScalar,
+      sqrt,
+      abs
+    )[0];
   }
 
   function distancePointLine3D(
@@ -179,24 +189,20 @@ export function createCompatDistance(deps: CompatDistanceDeps): GeometryTypedFun
     b: Scalar,
     c: Scalar
   ): Scalar {
-    const numVec: Scalar[] = [
-      subtractScalar(
-        multiplyScalar(subtractScalar(y0, y), c),
-        multiplyScalar(subtractScalar(z0, z), b)
-      ),
-      subtractScalar(
-        multiplyScalar(subtractScalar(z0, z), a),
-        multiplyScalar(subtractScalar(x0, x), c)
-      ),
-      subtractScalar(
-        multiplyScalar(subtractScalar(x0, x), b),
-        multiplyScalar(subtractScalar(y0, y), a)
-      ),
-    ];
     const num = sqrt(
-      addScalar(
-        addScalar(multiplyScalar(numVec[0], numVec[0]), multiplyScalar(numVec[1], numVec[1])),
-        multiplyScalar(numVec[2], numVec[2])
+      pointLineCrossNormSquared(
+        x,
+        y,
+        z,
+        x0,
+        y0,
+        z0,
+        a,
+        b,
+        c,
+        addScalar,
+        subtractScalar,
+        multiplyScalar
       )
     );
     const den = sqrt(

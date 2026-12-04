@@ -253,13 +253,13 @@ function createIntersectFunction({
     y = _coerceArr(y);
     plane = _coerceArr(plane);
 
-    if (!_3d(x)) {
+    if (!isPoint(x, 3)) {
       throw new TypeError('Array with 3 numbers or BigNumbers expected for first argument');
     }
-    if (!_3d(y)) {
+    if (!isPoint(y, 3)) {
       throw new TypeError('Array with 3 numbers or BigNumbers expected for second argument');
     }
-    if (!_4d(plane)) {
+    if (!isPoint(plane, 4)) {
       throw new TypeError('Array with 4 numbers expected as third argument');
     }
 
@@ -278,31 +278,31 @@ function createIntersectFunction({
     z = _coerceArr(z);
 
     if (w.length === 2) {
-      if (!_2d(w)) {
+      if (!isPoint(w, 2)) {
         throw new TypeError('Array with 2 numbers or BigNumbers expected for first argument');
       }
-      if (!_2d(x)) {
+      if (!isPoint(x, 2)) {
         throw new TypeError('Array with 2 numbers or BigNumbers expected for second argument');
       }
-      if (!_2d(y)) {
+      if (!isPoint(y, 2)) {
         throw new TypeError('Array with 2 numbers or BigNumbers expected for third argument');
       }
-      if (!_2d(z)) {
+      if (!isPoint(z, 2)) {
         throw new TypeError('Array with 2 numbers or BigNumbers expected for fourth argument');
       }
 
       return _intersect2d(w, x, y, z);
     } else if (w.length === 3) {
-      if (!_3d(w)) {
+      if (!isPoint(w, 3)) {
         throw new TypeError('Array with 3 numbers or BigNumbers expected for first argument');
       }
-      if (!_3d(x)) {
+      if (!isPoint(x, 3)) {
         throw new TypeError('Array with 3 numbers or BigNumbers expected for second argument');
       }
-      if (!_3d(y)) {
+      if (!isPoint(y, 3)) {
         throw new TypeError('Array with 3 numbers or BigNumbers expected for third argument');
       }
-      if (!_3d(z)) {
+      if (!isPoint(z, 3)) {
         throw new TypeError('Array with 3 numbers or BigNumbers expected for fourth argument');
       }
 
@@ -326,18 +326,12 @@ function createIntersectFunction({
     return arr as MathNumericType[];
   }
 
-  function _2d(x: MathNumericType[]): boolean {
-    return x.length === 2 && isNumeric(x[0]) && isNumeric(x[1]);
-  }
-
-  function _3d(x: MathNumericType[]): boolean {
-    return x.length === 3 && isNumeric(x[0]) && isNumeric(x[1]) && isNumeric(x[2]);
-  }
-
-  function _4d(x: MathNumericType[]): boolean {
-    return (
-      x.length === 4 && isNumeric(x[0]) && isNumeric(x[1]) && isNumeric(x[2]) && isNumeric(x[3])
-    );
+  function isPoint(coords: MathNumericType[], dimension: number): boolean {
+    if (coords.length !== dimension) return false;
+    for (let axis = 0; axis < dimension; axis++) {
+      if (!isNumeric(coords[axis])) return false;
+    }
+    return true;
   }
 
   function _intersect2d(

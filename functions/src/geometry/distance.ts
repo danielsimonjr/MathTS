@@ -31,6 +31,47 @@ const dependencies = [
   'abs',
 ];
 
+type ScalarOperation<T> = (left: T, right: T) => T;
+
+/** Use the same ordered arithmetic for distance from a point to a 2D line. */
+export function pointLineDistance2d<T>(
+  x: T,
+  y: T,
+  a: T,
+  b: T,
+  c: T,
+  add: ScalarOperation<T>,
+  multiply: ScalarOperation<T>,
+  divide: ScalarOperation<T>,
+  sqrt: (value: T) => T,
+  abs: (value: T) => T
+): [distance: T, coefficientSquares: T] {
+  const numerator = abs(add(add(multiply(a, x), multiply(b, y)), c));
+  const squares = add(multiply(a, a), multiply(b, b));
+  return [divide(numerator, sqrt(squares)), squares];
+}
+
+/** Squared norm of the cross product between a line direction and point displacement. */
+export function pointLineCrossNormSquared<T>(
+  x: T,
+  y: T,
+  z: T,
+  x0: T,
+  y0: T,
+  z0: T,
+  a: T,
+  b: T,
+  c: T,
+  add: ScalarOperation<T>,
+  subtract: ScalarOperation<T>,
+  multiply: ScalarOperation<T>
+): T {
+  const crossX = subtract(multiply(subtract(y0, y), c), multiply(subtract(z0, z), b));
+  const crossY = subtract(multiply(subtract(z0, z), a), multiply(subtract(x0, x), c));
+  const crossZ = subtract(multiply(subtract(x0, x), b), multiply(subtract(y0, y), a));
+  return add(add(multiply(crossX, crossX), multiply(crossY, crossY)), multiply(crossZ, crossZ));
+}
+
 export const createDistance = /* #__PURE__ */ factory(
   name,
   dependencies,
@@ -103,13 +144,13 @@ export const createDistance = /* #__PURE__ */ factory(
       ): MathNumericType {
         // Point to Line 2D (x=Point, y=LinePoint1, z=LinePoint2)
         if (x.length === 2 && y.length === 2 && z.length === 2) {
-          if (!_2d(x)) {
+          if (!hasNumericCoordinates(x, 2)) {
             throw new TypeError('Array with 2 numbers or BigNumbers expected for first argument');
           }
-          if (!_2d(y)) {
+          if (!hasNumericCoordinates(y, 2)) {
             throw new TypeError('Array with 2 numbers or BigNumbers expected for second argument');
           }
-          if (!_2d(z)) {
+          if (!hasNumericCoordinates(z, 2)) {
             throw new TypeError('Array with 2 numbers or BigNumbers expected for third argument');
           }
           if (deepEqual(y, z)) {
@@ -134,15 +175,15 @@ export const createDistance = /* #__PURE__ */ factory(
           Object.keys(y).length === 2 &&
           Object.keys(z).length === 2
         ) {
-          if (!_2d(x)) {
+          if (!hasNumericCoordinates(x, 2)) {
             throw new TypeError('Values of pointX and pointY should be numbers or BigNumbers');
           }
-          if (!_2d(y)) {
+          if (!hasNumericCoordinates(y, 2)) {
             throw new TypeError(
               'Values of lineOnePtX and lineOnePtY should be numbers or BigNumbers'
             );
           }
-          if (!_2d(z)) {
+          if (!hasNumericCoordinates(z, 2)) {
             throw new TypeError(
               'Values of lineTwoPtX and lineTwoPtY should be numbers or BigNumbers'
             );
@@ -175,20 +216,20 @@ export const createDistance = /* #__PURE__ */ factory(
       'Array, Array': function (x: MathNumericType[], y: MathNumericType[]): MathNumericType {
         // Point to Line 2D (x=[pointX, pointY], y=[x-coeff, y-coeff, const])
         if (x.length === 2 && y.length === 3) {
-          if (!_2d(x)) {
+          if (!hasNumericCoordinates(x, 2)) {
             throw new TypeError('Array with 2 numbers or BigNumbers expected for first argument');
           }
-          if (!_3d(y)) {
+          if (!hasNumericCoordinates(y, 3)) {
             throw new TypeError('Array with 3 numbers or BigNumbers expected for second argument');
           }
 
           return _distancePointLine2D(x[0], x[1], y[0], y[1], y[2]);
         } else if (x.length === 3 && y.length === 6) {
           // Point to Line 3D
-          if (!_3d(x)) {
+          if (!hasNumericCoordinates(x, 3)) {
             throw new TypeError('Array with 3 numbers or BigNumbers expected for first argument');
           }
-          if (!_parametricLine(y)) {
+          if (!hasNumericCoordinates(y, 6)) {
             throw new TypeError('Array with 6 numbers or BigNumbers expected for second argument');
           }
 
@@ -212,10 +253,10 @@ export const createDistance = /* #__PURE__ */ factory(
         y: Record<string, MathNumericType>
       ): MathNumericType {
         if (Object.keys(x).length === 2 && Object.keys(y).length === 3) {
-          if (!_2d(x)) {
+          if (!hasNumericCoordinates(x, 2)) {
             throw new TypeError('Values of pointX and pointY should be numbers or BigNumbers');
           }
-          if (!_3d(y)) {
+          if (!hasNumericCoordinates(y, 3)) {
             throw new TypeError(
               'Values of xCoeffLine, yCoeffLine and constant should be numbers or BigNumbers'
             );
@@ -233,12 +274,12 @@ export const createDistance = /* #__PURE__ */ factory(
           }
         } else if (Object.keys(x).length === 3 && Object.keys(y).length === 6) {
           // Point to Line 3D
-          if (!_3d(x)) {
+          if (!hasNumericCoordinates(x, 3)) {
             throw new TypeError(
               'Values of pointX, pointY and pointZ should be numbers or BigNumbers'
             );
           }
-          if (!_parametricLine(y)) {
+          if (!hasNumericCoordinates(y, 6)) {
             throw new TypeError('Values of x0, y0, z0, a, b and c should be numbers or BigNumbers');
           }
           if (
@@ -267,12 +308,12 @@ export const createDistance = /* #__PURE__ */ factory(
           }
         } else if (Object.keys(x).length === 2 && Object.keys(y).length === 2) {
           // Point to Point 2D
-          if (!_2d(x)) {
+          if (!hasNumericCoordinates(x, 2)) {
             throw new TypeError(
               'Values of pointOneX and pointOneY should be numbers or BigNumbers'
             );
           }
-          if (!_2d(y)) {
+          if (!hasNumericCoordinates(y, 2)) {
             throw new TypeError(
               'Values of pointTwoX and pointTwoY should be numbers or BigNumbers'
             );
@@ -284,12 +325,12 @@ export const createDistance = /* #__PURE__ */ factory(
           }
         } else if (Object.keys(x).length === 3 && Object.keys(y).length === 3) {
           // Point to Point 3D
-          if (!_3d(x)) {
+          if (!hasNumericCoordinates(x, 3)) {
             throw new TypeError(
               'Values of pointOneX, pointOneY and pointOneZ should be numbers or BigNumbers'
             );
           }
-          if (!_3d(y)) {
+          if (!hasNumericCoordinates(y, 3)) {
             throw new TypeError(
               'Values of pointTwoX, pointTwoY and pointTwoZ should be numbers or BigNumbers'
             );
@@ -327,22 +368,15 @@ export const createDistance = /* #__PURE__ */ factory(
       return typeof a === 'number' || isBigNumber(a);
     }
 
-    function _2d(a: MathNumericType[] | Record<string, MathNumericType>): boolean {
-      // checks if the number of arguments are correct in count and are valid (should be numbers)
-      if (!Array.isArray(a)) {
-        a = _objectToArray(a as Record<string, MathNumericType>);
+    function hasNumericCoordinates(
+      value: MathNumericType[] | Record<string, MathNumericType>,
+      dimension: number
+    ): boolean {
+      const coordinates = Array.isArray(value) ? value : _objectToArray(value);
+      for (let axis = 0; axis < dimension; axis++) {
+        if (!_isNumber(coordinates[axis])) return false;
       }
-      const arr = a as MathNumericType[];
-      return _isNumber(arr[0]) && _isNumber(arr[1]);
-    }
-
-    function _3d(a: MathNumericType[] | Record<string, MathNumericType>): boolean {
-      // checks if the number of arguments are correct in count and are valid (should be numbers)
-      if (!Array.isArray(a)) {
-        a = _objectToArray(a as Record<string, MathNumericType>);
-      }
-      const arr = a as MathNumericType[];
-      return _isNumber(arr[0]) && _isNumber(arr[1]) && _isNumber(arr[2]);
+      return true;
     }
 
     function _containsOnlyNumbers(a: MathNumericType[] | Record<string, MathNumericType>): boolean {
@@ -351,21 +385,6 @@ export const createDistance = /* #__PURE__ */ factory(
         a = _objectToArray(a as Record<string, MathNumericType>);
       }
       return a.every(_isNumber);
-    }
-
-    function _parametricLine(a: MathNumericType[] | Record<string, MathNumericType>): boolean {
-      if (!Array.isArray(a)) {
-        a = _objectToArray(a as Record<string, MathNumericType>);
-      }
-      const arr = a as MathNumericType[];
-      return (
-        _isNumber(arr[0]) &&
-        _isNumber(arr[1]) &&
-        _isNumber(arr[2]) &&
-        _isNumber(arr[3]) &&
-        _isNumber(arr[4]) &&
-        _isNumber(arr[5])
-      );
     }
 
     function _objectToArray(o: Record<string, MathNumericType>): MathNumericType[] {
@@ -403,19 +422,29 @@ export const createDistance = /* #__PURE__ */ factory(
       b: MathNumericType,
       c: MathNumericType
     ): MathNumericType {
-      const num = abs(addScalar(addScalar(multiplyScalar(a, x), multiplyScalar(b, y)), c));
-      const den2 = addScalar(multiplyScalar(a, a), multiplyScalar(b, b));
-      const plain = divideScalar(num, sqrt(den2));
-      if (!_overflowed(plain, [x, y, a, b, c]) && !_lostDigits(den2)) return plain;
-      // A product or a square overflowed, or the squares are subnormal (#1255): divide the
-      // coefficients by sqrt(a^2 + b^2) first.
-      const k = _hypot([a, b]);
-      // a = b = 0 is not a line. The plain quotient (c / 0) is kept.
-      if (_isZero(k)) return plain;
+      const [plain, squares] = pointLineDistance2d(
+        x,
+        y,
+        a,
+        b,
+        c,
+        addScalar,
+        multiplyScalar,
+        divideScalar,
+        sqrt,
+        abs
+      );
+      if (!_overflowed(plain, [x, y, a, b, c]) && !_lostDigits(squares)) return plain;
+      // Scale coefficients first when a product or a square overflows or becomes subnormal.
+      const scale = _hypot([a, b]);
+      if (_isZero(scale)) return plain;
       return abs(
         addScalar(
-          addScalar(multiplyScalar(divideScalar(a, k), x), multiplyScalar(divideScalar(b, k), y)),
-          divideScalar(c, k)
+          addScalar(
+            multiplyScalar(divideScalar(a, scale), x),
+            multiplyScalar(divideScalar(b, scale), y)
+          ),
+          divideScalar(c, scale)
         )
       );
     }
@@ -459,26 +488,19 @@ export const createDistance = /* #__PURE__ */ factory(
       b: MathNumericType,
       c: MathNumericType
     ): MathNumericType {
-      const numComponents: MathNumericType[] = [
-        subtractScalar(
-          multiplyScalar(subtractScalar(y0, y), c),
-          multiplyScalar(subtractScalar(z0, z), b)
-        ),
-        subtractScalar(
-          multiplyScalar(subtractScalar(z0, z), a),
-          multiplyScalar(subtractScalar(x0, x), c)
-        ),
-        subtractScalar(
-          multiplyScalar(subtractScalar(x0, x), b),
-          multiplyScalar(subtractScalar(y0, y), a)
-        ),
-      ];
-      const num2 = addScalar(
-        addScalar(
-          multiplyScalar(numComponents[0], numComponents[0]),
-          multiplyScalar(numComponents[1], numComponents[1])
-        ),
-        multiplyScalar(numComponents[2], numComponents[2])
+      const num2 = pointLineCrossNormSquared(
+        x,
+        y,
+        z,
+        x0,
+        y0,
+        z0,
+        a,
+        b,
+        c,
+        addScalar,
+        subtractScalar,
+        multiplyScalar
       );
       const den2 = addScalar(
         addScalar(multiplyScalar(a, a), multiplyScalar(b, b)),
