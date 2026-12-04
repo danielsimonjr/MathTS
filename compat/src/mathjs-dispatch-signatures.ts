@@ -319,6 +319,7 @@ const adaptMadSignature: Replacement = (_context, implementation) => (value: nev
 };
 
 const SIGNATURE_EDITS: Readonly<Record<string, SignatureEdit>> = {
+  format: { drop: ['any,bigint'] },
   gamma: { drop: ['bigint'] },
   lgamma: { drop: ['bigint'] },
   zeta: { drop: ['bigint'] },

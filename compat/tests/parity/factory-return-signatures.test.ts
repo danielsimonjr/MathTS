@@ -55,3 +55,15 @@ it('matches the typed surface of a directly constructed size function', () => {
   expect(actual.length).toBe(expected.length);
   expect(actual([[1, 2, 3], [4, 5, 6]])).toEqual(expected([[1, 2, 3], [4, 5, 6]]));
 });
+
+it.each(['createFormat', 'createSqrt', 'createUnaryMinus'] as const)(
+  'matches the returned scalar signature table and call for %s',
+  (name) => {
+    type Dispatch = ((value: number) => unknown) & Pick<ScalarDispatch, 'signatures'>;
+    const actual = compat[name](compat.create(compat.all) as never) as unknown as Dispatch;
+    const expected = mathjsFactories[name](mathjs.create(mathjs.all)) as Dispatch;
+    expect(compat[name]).toBe(compat.all[name]);
+    expect(Object.keys(actual.signatures)).toEqual(Object.keys(expected.signatures));
+    expect(actual(9)).toEqual(expected(9));
+  }
+);

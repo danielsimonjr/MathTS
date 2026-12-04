@@ -202,10 +202,13 @@ const mathjsCreateSquare: CompatFactoryExports['createSquare'] = factories.creat
 const mathjsCreateSubtractScalar: CompatFactoryExports['createSubtractScalar'] =
   factories.createSubtractScalar;
 
-const mathjsCreateSqrt: CompatFactoryExports['createSqrt'] = factories.createSqrt;
-const mathjsCreateUnaryMinus: CompatFactoryExports['createUnaryMinus'] = factories.createUnaryMinus;
+const mathjsCreateSqrt: CompatFactoryExports['createSqrt'] =
+  /* #__PURE__ */ withSelectedSignatureEdits(factories.createSqrt);
+const mathjsCreateUnaryMinus: CompatFactoryExports['createUnaryMinus'] =
+  /* #__PURE__ */ withSelectedSignatureEdits(factories.createUnaryMinus);
 
-const mathjsCreateFormat: CompatFactoryExports['createFormat'] = factories.createFormat;
+const mathjsCreateFormat: CompatFactoryExports['createFormat'] =
+  /* #__PURE__ */ withSelectedSignatureEdits(factories.createFormat);
 const mathjsCreatePrint: CompatFactoryExports['createPrint'] = factories.createPrint;
 const mathjsCreatePickRandom: CompatFactoryExports['createPickRandom'] = factories.createPickRandom;
 const mathjsCreateRandom: CompatFactoryExports['createRandom'] = factories.createRandom;
