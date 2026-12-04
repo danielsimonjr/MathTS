@@ -6,6 +6,7 @@
  * (`addScalar`, `divideScalar`, ...), which dispatch on the runtime type as mathjs does.
  */
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
+import { validate } from '@danielsimonjr/mathts-core/internal';
 
 /** The mathjs `factory(name, dependencies, create)` helper of the functions package. */
 export const factory: typeof factory_compatBridge.factory = factory_compatBridge.factory;
@@ -182,3 +183,9 @@ export type LinalgFactory = ((scope: Record<string, unknown>) => unknown) & {
   fn: string;
   dependencies: string[];
 };
+
+/** `new DenseMatrix({ data, size, datatype })` of mathjs, which validates the dimensions. */
+export function newDense(DenseMatrix: DenseCtor, init: DenseInit): Dense {
+  (validate as (array: unknown[], size: number[]) => void)(init.data, init.size);
+  return new DenseMatrix(init);
+}

@@ -11,16 +11,14 @@
  * The matrix classes of the scope are the classes of a compat instance (`instance-symbols.ts`),
  * so a result is a matrix of the same class as `math.matrix(...)` returns.
  */
-import { resize, validate } from '@danielsimonjr/mathts-core/internal';
+import { resize } from '@danielsimonjr/mathts-core/internal';
 import * as allFactories from '../all-factories.js';
 import { compatMatrixConstructors } from '../instance-symbols.js';
 import {
   factory,
   hasFlag,
   isSparse,
-  type Dense,
   type DenseCtor,
-  type DenseInit,
   type Fn,
   type LinalgFactory,
   type MatrixFn,
@@ -30,11 +28,7 @@ import {
   type Typed,
 } from './types.js';
 
-/** `new DenseMatrix({ data, size, datatype })` of mathjs, which validates the dimensions. */
-export function newDense(DenseMatrix: DenseCtor, init: DenseInit): Dense {
-  (validate as (array: unknown[], size: number[]) => void)(init.data, init.size);
-  return new DenseMatrix(init);
-}
+export { newDense } from './types.js';
 
 /** Removes the entries of a SparseMatrix that the mathjs `isZero` of its datatype rejects. */
 function dropNearZeros(m: Sparse, typed: Typed, isZero: Test): void {
