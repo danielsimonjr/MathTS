@@ -1,5 +1,4 @@
-import { isBigNumber } from '../../utils/is.js';
-import { isInteger } from '../../utils/number.js';
+import { isBigInt, isBigNumber } from '../../utils/is.js';
 import { resize } from '../../utils/array.js';
 import { assertAllocSize, dimensionNumber } from '../../utils/limits.js';
 import type { TypedFunction } from '../../core/function/typed.js';
@@ -95,25 +94,29 @@ export function createZerosAndOnes(
    * @private
    */
   function _zerosAndOnes(size: unknown[], format?: string): unknown[] | Matrix {
-    const hasBigNumbers = normalizeDimensions?.(size) ?? size.some(isBigNumber);
-    const usesBigint =
-      !normalizeDimensions && !hasBigNumbers && size.some((value) => typeof value === 'bigint');
-    const dims = normalizeDimensions
-      ? (size as number[])
-      : size.map((value) =>
-          typeof value === 'bigint'
-            ? dimensionNumber(value)
-            : isBigNumber(value)
-              ? (value as BigNumber).toNumber()
-              : (value as number)
-        );
+    let dims = size as number[];
+    let hasBigNumbers: boolean;
+    let usesBigint = false;
+    if (normalizeDimensions) {
+      hasBigNumbers = normalizeDimensions(size);
+    } else {
+      hasBigNumbers = size.some(isBigNumber);
+      usesBigint = !hasBigNumbers && size.some(isBigInt);
+      dims = size.map((value) =>
+        typeof value === 'bigint'
+          ? dimensionNumber(value)
+          : isBigNumber(value)
+            ? (value as BigNumber).toNumber()
+            : (value as number)
+      );
+    }
     const dflt = usesBigint
       ? BigInt(defaultValue)
       : hasBigNumbers
         ? new BigNumber(defaultValue)
         : defaultValue;
-    dims.forEach(function (value: unknown) {
-      if (typeof value !== 'number' || !isInteger(value) || value < 0) {
+    dims.forEach(function (value) {
+      if (!Number.isInteger(value) || value < 0) {
         throw new Error(`Parameters in function ${name} must be positive integers`);
       }
     });
