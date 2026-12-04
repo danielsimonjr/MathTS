@@ -219,15 +219,8 @@ export function bindKernelFunction(
     return typeof value === 'object' && value !== null ? binding.result(value) : value;
   };
   setFunctionShape(call, name, 2);
-  if (name === 'compareText' || name === 'equalText') {
+  if (['compareText', 'equalText', 'fft', 'ifft', 'num', 'den'].includes(name)) {
     defineLazyTypedSurface(call, () => (target ??= binding.kernel()(name) as AnyFunction));
-  } else if (name === 'fft' || name === 'ifft' || name === 'num' || name === 'den') {
-    for (const key of ['signatures', '_typedFunctionData']) {
-      Object.defineProperty(call, key, {
-        configurable: true,
-        get: () => Reflect.get((target ??= binding.kernel()(name) as AnyFunction), key),
-      });
-    }
   } else if (typeof surface === 'function') {
     for (const key of Reflect.ownKeys(surface)) {
       if (key === 'prototype' || key === 'name' || Object.hasOwn(call, key)) continue;
