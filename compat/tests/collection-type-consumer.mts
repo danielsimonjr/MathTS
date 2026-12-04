@@ -279,3 +279,11 @@ configured.ceil(numericMatrix, [1, 2]);
 fix([3.21, 3.82], numericMatrix);
 // @ts-expect-error A matrix cannot supply precisions for another matrix.
 configured.floor(numericMatrix, numericMatrix);
+
+const grid = [
+  [1, 2],
+  [3, 4],
+];
+export const vectorProduct: number[] = configured.multiply([2, 3], grid);
+export const gridProduct: number[][] = configured.multiply(grid, grid);
+export const boxedProduct = configured.multiply(makeMatrix([2, 3]), grid).toArray();

@@ -10,7 +10,7 @@
  */
 import type { BigNumber, Complex, TypedFunction } from '@danielsimonjr/mathts-core';
 import type { BigNumber as CompatBigNumber } from './bignumber.js';
-import type { CollectionMatrix, MathArray } from './collection-types.js';
+import type { CollectionMatrix, MathArray, MathNumericType } from './collection-types.js';
 import type { MathjsComplexValue } from './mathjs-complex-class.js';
 import type {
   BridgeMatrix,
@@ -43,8 +43,14 @@ export type CompatAdd = CompatNamespaceAdd & OneArg;
 export type CompatNamespaceAdd = NumberMatrixBinary & NumericStringArithmetic & PublicAdd;
 /** `subtract`. */
 export type CompatSubtract = NumberMatrixBinary & typeof subtract;
-/** `multiply`: variadic, text operands convert. */
-export type CompatMultiply = NumericStringArithmetic & typeof multiply;
+/** Multiplying a vector or matrix by a two-dimensional array preserves the output storage. */
+export type CompatMultiply = {
+  (left: number[][], right: number[][]): number[][];
+  (left: number[], right: number[][]): number[];
+  (left: MathNumericType[], right: MathArray[]): MathNumericType[];
+  (left: BridgeMatrix, right: MathArray[]): BridgeMatrix;
+} & NumericStringArithmetic &
+  typeof multiply;
 /** `dotMultiply`. */
 export type CompatDotMultiply = typeof dotMultiply;
 /** `sqrt`. */

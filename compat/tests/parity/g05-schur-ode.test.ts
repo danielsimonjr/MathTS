@@ -71,11 +71,10 @@ describe('G05 schur ordering and subdiagonal (#1584)', () => {
       [3, 4],
     ];
     const { U, T } = compat.schur(A) as { U: number[][]; T: number[][] };
-    const product = compat.multiply(compat.multiply(U, T) as number[], compat.transpose(U));
-    const rows = (product as number[][]).valueOf?.() ?? product;
+    const rows = compat.multiply(compat.multiply(U, T), compat.transpose(U));
     for (let i = 0; i < 2; i++) {
       for (let j = 0; j < 2; j++) {
-        expect((rows as number[][])[i][j]).toBeCloseTo(A[i][j], 8);
+        expect(rows[i][j]).toBeCloseTo(A[i][j], 8);
       }
     }
   });
