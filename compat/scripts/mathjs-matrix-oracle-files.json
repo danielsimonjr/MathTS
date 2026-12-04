@@ -1,4 +1,5 @@
 {
+  "arithmeticOverloadBindings": "default",
   "mathjsVersion": "15.3.0",
   "issue": 1785,
   "description": "mathjs v15.3.0 unit-suite files tied to DenseMatrix/SparseMatrix model parity (#1785).",

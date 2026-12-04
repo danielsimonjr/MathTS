@@ -132,12 +132,22 @@ for (const file of Object.keys(namedBindings)) {
   if (!manifest.files.includes(file))
     throw new Error(`Named binding file missing from suite: ${file}`);
 }
+const overloadBindings = manifest.arithmeticOverloadBindings;
+if (overloadBindings) {
+  for (const name of ['add', 'subtract', 'gcd']) {
+    const file = `test/unit-tests/function/arithmetic/${name}.test.js`;
+    const expected = overloadBindings === 'named' ? name : undefined;
+    if (!manifest.files.includes(file) || namedBindings[file] !== expected)
+      throw new Error(`Missing ${overloadBindings} overload witness binding for ${file}`);
+  }
+}
 const result = spawnSync(process.execPath, [...mochaArgs, ...manifest.files], {
   cwd: mathjsRoot,
   env: {
     ...process.env,
     MATHTS_COMPAT_DIST: compatDist,
     MATHJS_SOURCE_ROOT: mathjsRoot,
+    MATHJS_ORACLE_ARITHMETIC_WITNESSES: overloadBindings ?? '',
     MATHJS_ORACLE_NAMED_BINDINGS: JSON.stringify(namedBindings),
   },
   encoding: 'utf8',
