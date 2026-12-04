@@ -1,9 +1,5 @@
 import { concat, factory_compatBridge } from '@danielsimonjr/mathts-functions';
-import { DenseMatrix } from '@danielsimonjr/mathts-matrix';
-import { BigNumber } from './bignumber.js';
-import { CompatComplexBase } from './mathjs-complex-prototype.js';
-import { mathjsFractionClass } from './mathjs-fraction-class.js';
-import { createTyped } from './mathjs-linalg/typed.js';
+import { createDefaultCompatRegistry } from './compat-dispatch-registry.js';
 import { isNativeMatrix } from './compat-matrix-model.js';
 import { createCompatConcat } from './mathjs-parity-1785-surfaces.js';
 
@@ -13,12 +9,7 @@ const concatFactory = /* #__PURE__ */ factory_compatBridge.compatFactoryExports(
 export function createConcatForShim(
   scope: Record<string, unknown>
 ): typeof import('@danielsimonjr/mathts-functions').concat {
-  const typed = createTyped({
-    BigNumber,
-    Complex: CompatComplexBase,
-    DenseMatrix,
-    Fraction: mathjsFractionClass,
-  });
+  const typed = createDefaultCompatRegistry();
   const shim = concatFactory({ ...scope, typed });
   const nativeMatrixConcat = createCompatConcat(concat as (...args: unknown[]) => unknown);
   return new Proxy(shim, {

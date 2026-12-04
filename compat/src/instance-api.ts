@@ -1036,13 +1036,11 @@ export function wireMathjsInstanceApi(
       // A mathjs-policy block is already a ResultSet (BlockNode); the safe compiler returns an array.
       return mathjsPolicy ? value : wrapBlockArrayAsResultSet(value, text, ResultSetCtor);
     };
-    /** A non-string entry fails as in mathjs, where `evaluate` hands every entry to `parse`. */
+    /** Normalize each entry before compilation or batch evaluation. */
     const entryText = (entry: unknown): string => {
-      if (typeof entry !== 'string') {
-        parseArguments(entry);
-        throw new TypeError('String expected');
-      }
-      return entry;
+      if (typeof entry === 'string' || typeof entry === 'boolean') return String(entry);
+      parseArguments(entry);
+      throw new TypeError('String expected');
     };
     const evaluateWithPolicy = (args: unknown[], options?: CompatEvaluateOptions): unknown => {
       checkEvaluateArguments(args);

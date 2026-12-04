@@ -6,7 +6,7 @@ import { NEW_OPERATOR_MESSAGE } from './constructors-without-new.js';
  */
 import { setFunctionMetadata } from './function-metadata.js';
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
-import { attachImportProxies, chainify } from './chain-methods.js';
+import { attachImportProxies, chainify, chainMethod } from './chain-methods.js';
 import type {
   Chain,
   CompatChainCtor,
@@ -81,34 +81,24 @@ export function createChain(
   }
 
   Object.assign(ChainClass.prototype, { type: 'Chain', isChain: true });
-  setFunctionMetadata(ChainClass, 'name', 'Chain');
-  const ChainCtor = ChainClass as unknown as CompatChainCtor;
 
   function chainValue(value?: unknown): Chain {
     const inner = new ChainClass(value);
     return new Proxy(inner, {
       get(target, prop, receiver) {
-        if (prop === 'constructor') {
-          return chainNew;
+        if (typeof prop === 'symbol' || prop in target) {
+          const member = Reflect.get(target, prop, receiver);
+          const descriptor = Object.getOwnPropertyDescriptor(ChainClass.prototype, prop);
+          return typeof member === 'function' &&
+            typeof prop === 'string' &&
+            prop !== 'constructor' &&
+            !Object.hasOwn(target, prop) &&
+            !descriptor?.get &&
+            !descriptor?.enumerable
+            ? member.bind(target)
+            : member;
         }
-        if (typeof prop === 'symbol') {
-          return Reflect.get(target, prop, receiver);
-        }
-        if (prop === 'type' || prop === 'isChain' || prop === 'value') {
-          return Reflect.get(target, prop, receiver);
-        }
-        const prototype = ChainClass.prototype as unknown as Record<string, unknown>;
-        if (prop in prototype) {
-          const descriptor = Object.getOwnPropertyDescriptor(prototype, prop);
-          if (descriptor?.get) {
-            return descriptor.get.call(target);
-          }
-          const member = prototype[prop];
-          if (typeof member === 'function') {
-            return (member as (...args: unknown[]) => unknown).bind(target);
-          }
-        }
-        const fn = math[String(prop)];
+        const fn = math[prop];
         if (typeof fn === 'function') {
           return (...rest: unknown[]) =>
             chainify(
@@ -119,16 +109,13 @@ export function createChain(
               rest
             );
         }
-        return Reflect.get(target, prop, receiver);
+        return undefined;
       },
     }) as Chain;
   }
 
   const chain = typed('chain', { '': chainValue, any: chainValue });
   setFunctionMetadata(chain, 'length', 2);
-  ChainCtor.fromJSON = (json: { value: unknown }) => chain(json.value);
-
-  attachImportProxies(ChainCtor, options?.on, chain, typed);
 
   function chainNew(this: ChainClass, value?: unknown): Chain {
     if (new.target === undefined) {
@@ -138,12 +125,23 @@ export function createChain(
   }
   chainNew.prototype = ChainClass.prototype;
   ChainClass.prototype.constructor = chainNew;
-  Object.setPrototypeOf(chainNew, ChainClass);
   setFunctionMetadata(chainNew, 'name', 'Chain');
-  chainNew.fromJSON = ChainCtor.fromJSON;
+
+  const constructor = chainNew as unknown as CompatChainCtor;
+  constructor.fromJSON = (json) => chain(json.value) as CompatChainInstance & Chain;
+  attachImportProxies(constructor, options?.on, chain, typed);
+  constructor.createProxy = function (name, operation) {
+    if (typeof name !== 'string' || typeof operation !== 'function') return;
+    Object.defineProperty(ChainClass.prototype, name, {
+      value: chainMethod(chain, operation, typed),
+      writable: true,
+      configurable: true,
+      enumerable: true,
+    });
+  };
 
   return {
     chain: chain,
-    Chain: chainNew as unknown as CompatChainCtor,
+    Chain: constructor,
   };
 }

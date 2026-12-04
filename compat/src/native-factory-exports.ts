@@ -4023,7 +4023,8 @@ const gammaDependencies: UnaryBundle<'createGamma'> & {
   createGamma: mathjsCreateGamma,
 };
 
-const mathjsCreateFactorial: CompatFactoryExports['createFactorial'] = factories.createFactorial;
+const mathjsCreateFactorial: CompatFactoryExports['createFactorial'] =
+  /* #__PURE__ */ withSelectedSignatureEdits(factories.createFactorial);
 const factorialDependencies: UnaryBundle<'createFactorial'> & {
   gammaDependencies: typeof gammaDependencies;
 } = {
