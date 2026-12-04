@@ -283,6 +283,7 @@ interface MathInstanceOverrides {
   parse: CompatParse;
   resolve: CompatResolve;
   derivative: CompatDerivative;
+  polynomialRoot: Arithmetic.CompatPolynomialRoot;
   /** Compile an expression or a collection of expressions in this instance. */
   compile: WiredCompatInstance['compile'];
   /** Compile expressions with explicit compatibility policy options. */

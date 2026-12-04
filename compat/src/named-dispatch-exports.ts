@@ -333,7 +333,7 @@ export const namedQuantileSeq: import('./compat-statistics-types.js').CompatQuan
 export const namedProd: Reexports['prod'] = /* #__PURE__ */ forward('prod');
 export const namedCumsum: Reexports['cumsum'] = /* #__PURE__ */ forward('cumsum');
 
-export const namedPolynomialRoot: typeof import('@danielsimonjr/mathts-functions').polynomialRoot =
+export const namedPolynomialRoot: Arithmetic.CompatPolynomialRoot =
   /* #__PURE__ */ forward('polynomialRoot');
 export const namedDiag: Reexports['diag'] = /* #__PURE__ */ forward('diag');
 
