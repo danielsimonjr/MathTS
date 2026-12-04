@@ -158,7 +158,8 @@ const mathjsCreateIsNegative: CompatFactoryExports['createIsNegative'] = factori
 const mathjsCreateIsNumeric: CompatFactoryExports['createIsNumeric'] = factories.createIsNumeric;
 const mathjsCreateIsPositive: CompatFactoryExports['createIsPositive'] = factories.createIsPositive;
 const mathjsCreateIsPrime: CompatFactoryExports['createIsPrime'] = factories.createIsPrime;
-const mathjsCreateLgamma: CompatFactoryExports['createLgamma'] = factories.createLgamma;
+const mathjsCreateLgamma: CompatFactoryExports['createLgamma'] =
+  /* #__PURE__ */ withSelectedSignatureEdits(factories.createLgamma);
 function withSelectedSignatureEdits<
   Factory extends {
     (scope: Record<string, unknown>): unknown;
@@ -4026,7 +4027,8 @@ const rationalizeDependencies: UnaryBundle<'createRationalize'> & {
   createRationalize: mathjsCreateRationalize,
 };
 
-const mathjsCreateGamma: CompatFactoryExports['createGamma'] = factories.createGamma;
+const mathjsCreateGamma: CompatFactoryExports['createGamma'] =
+  /* #__PURE__ */ withSelectedSignatureEdits(factories.createGamma);
 const gammaDependencies: UnaryBundle<'createGamma'> & {
   BigNumberDependencies: typeof BigNumberDependencies;
   ComplexDependencies: typeof ComplexDependencies;
@@ -4713,7 +4715,8 @@ const lyapDependencies: UnaryBundle<'createLyap'> & {
   createLyap: mathjsCreateLyap,
 };
 
-const mathjsCreateZeta: CompatFactoryExports['createZeta'] = factories.createZeta;
+const mathjsCreateZeta: CompatFactoryExports['createZeta'] =
+  /* #__PURE__ */ withSelectedSignatureEdits(factories.createZeta);
 const mathjsCreateExpm: CompatFactoryExports['createExpm'] = factories.createExpm;
 const expmDependencies: UnaryBundle<'createExpm'> & {
   absDependencies: typeof absDependencies;

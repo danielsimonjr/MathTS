@@ -4,10 +4,14 @@ import { expect, it } from 'vitest';
 
 const mathjsFactories = mathjs as unknown as Record<string, (scope: object) => unknown>;
 
-interface CbrtDispatch {
+interface ScalarDispatch {
+  (value: number): number;
+  signatures: Record<string, unknown>;
+}
+
+interface CbrtDispatch extends ScalarDispatch {
   (value: number): number;
   (value: number, allRoots: true): { valueOf(): unknown };
-  signatures: Record<string, unknown>;
 }
 
 it('matches the signatures and numeric conversion of the directly constructed cbrt', () => {
@@ -26,3 +30,14 @@ it('matches the signatures and numeric conversion of the directly constructed cb
     expect(observedRoots[index].im).toBeCloseTo(root.im, 12);
   }
 });
+
+it.each(['createGamma', 'createLgamma', 'createZeta'] as const)(
+  'matches returned signatures and numeric evaluation for %s',
+  (name) => {
+    const actual = compat[name](compat.create(compat.all) as never) as unknown as ScalarDispatch;
+    const expected = mathjsFactories[name](mathjs.create(mathjs.all)) as unknown as ScalarDispatch;
+    expect(compat[name]).toBe(compat.all[name]);
+    expect(Object.keys(actual.signatures)).toEqual(Object.keys(expected.signatures));
+    expect(actual(2.5)).toBeCloseTo(expected(2.5), 12);
+  }
+);
