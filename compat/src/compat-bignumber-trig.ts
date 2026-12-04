@@ -246,13 +246,17 @@ export function createCompatBigNumberTrigWrap(
         isValidInstancePrecision(operandPrec) &&
         isValidInstancePrecision(instancePrec) &&
         Number.isInteger(rounding) &&
-        rounding >= 1 &&
+        rounding >= 0 &&
         rounding <= 8 &&
-        rounding !== 2 &&
         Number.isFinite(Number(text)) &&
         2 * (NativeBigNumber.from(text).e + 1) <= -operandPrec
       ) {
-        return new resultCtor(1);
+        const one = new resultCtor(1);
+        if (rounding !== 0 && rounding !== 2) return one;
+        // The positive Taylor remainder lies below the next representable value.
+        // Up and ceiling select that successor at the operand precision.
+        const ulp = new resultCtor('1e' + (1 - operandPrec));
+        if (!ulp.isZero()) return one.add(ulp);
       }
     }
     const Operand = decimalClassAt(operandPrec, operandCtor);

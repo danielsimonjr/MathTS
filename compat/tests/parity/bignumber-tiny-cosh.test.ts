@@ -3,7 +3,7 @@ import * as compat from '@danielsimonjr/mathts-compat';
 import * as mathjs from 'mathjs';
 import { expect, it, vi } from 'vitest';
 
-it('rounds tiny finite cosh to one in the operand class for downward and nearest modes', () => {
+it('rounds tiny finite cosh in the operand class across all rounding modes', () => {
   const a = compat.create(compat.all, { precision: 3 });
   const b = mathjs.create(mathjs.all, { precision: 3 });
   for (const precision of [1, 7, 16, 64, 1050]) {
@@ -19,8 +19,10 @@ it('rounds tiny finite cosh to one in the operand class for downward and nearest
         try {
           const z = a.cosh(new A(t)) as InstanceType<typeof A>;
           expect([z.valueOf(), z.constructor]).toEqual([expected.valueOf(), A]);
-          if (rounding === 0 || rounding === 2) expect(spy).toHaveBeenCalled();
-          else expect(spy).not.toHaveBeenCalled();
+          const successor = precision === 1 ? '2' : '1.' + '0'.repeat(precision - 2) + '1';
+          const exact = rounding === 0 || rounding === 2 ? successor : '1';
+          expect(z.valueOf()).toBe(new A(exact).valueOf());
+          expect(spy).not.toHaveBeenCalled();
         } finally {
           spy.mockRestore();
         }
