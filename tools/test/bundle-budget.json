@@ -6,7 +6,7 @@
     "packages/workerpool/dist/index.js": 59392,
     "packages/workerpool/dist/worker.js": 26624,
     "packages/workerpool/package.json": 2816,
-    "core/dist/index.js": 327680,
+    "core/dist/index.js": 327936,
     "core/dist/internal.js": 327680,
     "core/dist/types/decimal-fields.js": 3584,
     "core/package.json": 2304,
