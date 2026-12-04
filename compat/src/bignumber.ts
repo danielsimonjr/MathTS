@@ -848,7 +848,16 @@ export function compatDecimalResult(
 
 // Core decimal operations are immutable and can return a freshly allocated native
 // decimal. Keep their digits and the receiving decimal's display convention.
-const signedZeroTrigMethods = new Set(['sin', 'tan', 'asin', 'atan', 'sinh', 'tanh', 'asinh', 'atanh']);
+const signedZeroTrigMethods = new Set([
+  'sin',
+  'tan',
+  'asin',
+  'atan',
+  'sinh',
+  'tanh',
+  'asinh',
+  'atanh',
+]);
 for (const name of Object.getOwnPropertyNames(NativeBigNumber.prototype)) {
   if (Object.hasOwn(decimalPrototype, name)) continue;
   const descriptor = Object.getOwnPropertyDescriptor(NativeBigNumber.prototype, name);
