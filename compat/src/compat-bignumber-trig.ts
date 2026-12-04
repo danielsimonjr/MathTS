@@ -26,7 +26,11 @@ import {
   compatDecimalText,
   type CompatDecimalBigNumberCtor,
 } from './bignumber.js';
-import { INSTANCE_PRECISION_GETTER, instanceConfigScope } from './compat-bignumber-instance.js';
+import {
+  INSTANCE_PRECISION_GETTER,
+  instanceConfigScope,
+  isValidInstancePrecision,
+} from './compat-bignumber-instance.js';
 import { copyTrigFunctionSurface } from './compat-trig-complex.js';
 import { decimalRoundingFromCode } from '@danielsimonjr/mathts-core/internal';
 
@@ -219,6 +223,32 @@ export function createCompatBigNumberTrigWrap(
       // Native decimals canonicalize zero. Odd functions preserve its sign.
       return new resultCtor(text === '-0' && result.isZero() ? '-0' : result);
     }
+    if (
+      compute === COMPAT_BIGNUMBER_TRIG.cosh &&
+      operand instanceof CompatBigNumber &&
+      operand.e < 0
+    ) {
+      const { rounding, minE, maxE } = operandCtor as typeof CompatBigNumber;
+      // For |x| < 1, 0 < cosh(x) - 1 < x². Here x² < 10^-precision,
+      // well below half the distance to the next representable number above one.
+      if (
+        minE === -9e15 &&
+        maxE === 9e15 &&
+        // Keep the reduced argument and its first two even powers inside Decimal's range.
+        4 * (operand.e - 10) > minE &&
+        operandPrec + operand.significantDigits() + 4 <= 1e9 &&
+        isValidInstancePrecision(operandPrec) &&
+        isValidInstancePrecision(instancePrec) &&
+        Number.isInteger(rounding) &&
+        rounding >= 1 &&
+        rounding <= 8 &&
+        rounding !== 2 &&
+        Number.isFinite(Number(text)) &&
+        2 * (NativeBigNumber.from(text).e + 1) <= -operandPrec
+      ) {
+        return new resultCtor(1);
+      }
+    }
     const Operand = decimalClassAt(operandPrec, operandCtor);
     const result = compute.run(new Operand(text), decimalClassAt(instancePrec, instanceCtor));
     // The text of a decimal.js value is exact, and the result already has the
@@ -290,8 +320,41 @@ export function compatDecimalPow(
         instanceConfigScope.exit();
       }
     }
-    if (unitBase && y.isInteger()) {
-      return new resultCtor(NativeBigNumber.from(base).pow(new resultCtor(exponent).mod(2)));
+    if (y.isInteger()) {
+      if (unitBase) {
+        return new resultCtor(NativeBigNumber.from(base).pow(new resultCtor(exponent).mod(2)));
+      }
+      const value = new resultCtor(base);
+      // A single base-1e7 word with a leading one and only padded zeros is exactly ±10^e.
+      if (
+        value.d?.length === 1 &&
+        value.d[0] === 10 ** (((value.e % 7) + 7) % 7) &&
+        value.e !== 0
+      ) {
+        const power = new resultCtor(exponent);
+        // |e * power| exceeds every Decimal exponent bound. MathJS returns +0 on underflow.
+        if (value.e < 0 !== power.isNegative()) return new resultCtor(0);
+        const negative = value.isNegative() && power.isFinite() && !power.mod(2).isZero();
+        return new resultCtor(negative ? -Infinity : Infinity);
+      }
+    } else {
+      // Decimal estimates the decimal order without invoking logarithms only after
+      // the binary64 power underflows or overflows. A finite estimate can still
+      // enter its precision-limited logarithm, even for an out-of-range result.
+      const estimate = Number(base) ** Number(exponent);
+      if (estimate === 0 || estimate === Infinity) {
+        const order = new resultCtor(base).e;
+        // |log10(base)| >= order for order >= 1, and >= -order-1 below 0.1.
+        const decades = order < 0 ? -order - 1 : order;
+        const owner = resultCtor as typeof CompatBigNumber;
+        const limit = estimate === 0 ? -owner.minE : owner.maxE;
+        if (
+          decades > 0 &&
+          decades * Math.abs(new resultCtor(exponent).toNumber()) > 2 * (limit + 1)
+        ) {
+          return new resultCtor(estimate);
+        }
+      }
     }
     const Operand = decimalClassAt(precision, resultCtor);
     return new resultCtor(new Operand(base).pow(new Operand(exponent)).valueOf());

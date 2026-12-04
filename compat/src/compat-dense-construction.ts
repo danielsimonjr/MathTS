@@ -6,7 +6,11 @@ import {
   NEW_OPERATOR_MESSAGE,
 } from './constructors-without-new.js';
 import { instanceSymbols } from './instance-symbols.js';
-import { ownCompatMatrixResult } from './compat-matrix-ownership.js';
+import {
+  MATRIX_RESULT_PROTOTYPE,
+  namedDenseFactoryParents,
+  ownCompatMatrixResult,
+} from './compat-matrix-ownership.js';
 
 type CompatDenseResult = InstanceType<typeof instanceSymbols.DenseMatrix>;
 
@@ -63,5 +67,23 @@ export function createNamedDenseMatrix(): NamedDenseMatrix {
       },
     }
   );
+  let factoryParent: typeof CompatDense | undefined;
+  namedDenseFactoryParents.set(named, () => {
+    if (factoryParent) return factoryParent;
+    const prototype = Object.getPrototypeOf(Reflect.construct(named, []));
+    const shell = Object.defineProperties(CompatDense.bind(undefined), {
+      prototype: { value: prototype },
+      [MATRIX_RESULT_PROTOTYPE]: { value: prototype },
+    }) as typeof CompatDense;
+    factoryParent = new Proxy(shell, {
+      construct(_target, args, newTarget) {
+        // Derived immutable instances need boxed storage and their own prototype.
+        return newTarget === factoryParent
+          ? Reflect.construct(named, args)
+          : Reflect.construct(CompatDense, args, newTarget);
+      },
+    });
+    return factoryParent;
+  });
   return named as NamedDenseMatrix;
 }

@@ -130,6 +130,103 @@ function installScopedDecimalMethods(): void {
   installDecimalMethodAliases(prototype);
 }
 
+const MATHJS_BIG_NUMBER_STATIC_KEYS = [
+  'ROUND_UP',
+  'ROUND_DOWN',
+  'ROUND_CEIL',
+  'ROUND_FLOOR',
+  'ROUND_HALF_UP',
+  'ROUND_HALF_DOWN',
+  'ROUND_HALF_EVEN',
+  'ROUND_HALF_CEIL',
+  'ROUND_HALF_FLOOR',
+  'EUCLID',
+  'set',
+  'config',
+  'clone',
+  'isDecimal',
+  'abs',
+  'acos',
+  'acosh',
+  'add',
+  'asin',
+  'asinh',
+  'atan',
+  'atanh',
+  'atan2',
+  'cbrt',
+  'ceil',
+  'clamp',
+  'cos',
+  'cosh',
+  'div',
+  'exp',
+  'floor',
+  'hypot',
+  'ln',
+  'log',
+  'log10',
+  'log2',
+  'max',
+  'min',
+  'mod',
+  'mul',
+  'pow',
+  'random',
+  'round',
+  'sign',
+  'sin',
+  'sinh',
+  'sqrt',
+  'sub',
+  'sum',
+  'tan',
+  'tanh',
+  'trunc',
+  'precision',
+  'rounding',
+  'toExpNeg',
+  'toExpPos',
+  'maxE',
+  'minE',
+  'modulo',
+  'crypto',
+  'fromJSON',
+] as const;
+
+type MathJSBigNumberStaticKey = (typeof MATHJS_BIG_NUMBER_STATIC_KEYS)[number];
+
+/**
+ * Materialize the public Decimal statics in MathJS's reflection order. The
+ * descriptors are copied from the existing class hierarchy, so methods keep
+ * their receiver semantics and accessors (notably precision) remain live.
+ */
+function materializeMathJSBigNumberStatics(Decimal: typeof CompatBigNumber): void {
+  const descriptors = new Map<MathJSBigNumberStaticKey, PropertyDescriptor>();
+  for (const name of MATHJS_BIG_NUMBER_STATIC_KEYS) {
+    let owner: object | null = Decimal;
+    while (owner !== null && !Object.prototype.hasOwnProperty.call(owner, name)) {
+      owner = Object.getPrototypeOf(owner) as object | null;
+    }
+    const descriptor = owner === null ? undefined : Object.getOwnPropertyDescriptor(owner, name);
+    if (descriptor) descriptors.set(name, descriptor);
+    if (owner === Decimal && descriptor?.configurable) {
+      Reflect.deleteProperty(Decimal, name);
+    }
+  }
+  for (const name of MATHJS_BIG_NUMBER_STATIC_KEYS) {
+    // fromJSON is installed below, preserving its final position.
+    if (name === 'fromJSON') continue;
+    const descriptor = descriptors.get(name);
+    if (!descriptor) continue;
+    Object.defineProperty(Decimal, name, {
+      ...descriptor,
+      enumerable: true,
+      configurable: true,
+    });
+  }
+}
+
 function validatePrecisionSetting(precision: number | undefined): void {
   if (!isValidInstancePrecision(precision)) {
     throw new Error(`[DecimalError] Invalid argument: precision: ${String(precision)}`);
@@ -153,28 +250,36 @@ export function createInstanceBigNumberClass(
   bindPrecisionSync?: (apply: () => void) => void,
   useAmbientPrecision = false
 ): InstanceBigNumberCtor {
-  let classPrecision = getConfig().precision ?? 64;
-  let initialized = false;
+  const initialPrecision = getConfig().precision;
+  let initialized = isValidInstancePrecision(initialPrecision);
   const readPrecision = (): number => {
     if (!initialized) {
-      validatePrecisionSetting(getConfig().precision);
+      const precision = getConfig().precision;
+      validatePrecisionSetting(precision);
+      installPrecision(precision ?? 64);
       initialized = true;
     }
-    return classPrecision;
+    return Decimal.precision;
   };
-  bindPrecisionSync?.(() => {
-    const precision = getConfig().precision;
-    validatePrecisionSetting(precision);
-    if (precision !== undefined) classPrecision = precision;
-    else if (!initialized) classPrecision = 64;
-    initialized = true;
-  });
+  const installPrecision = (value: number): void => {
+    Object.defineProperty(Decimal, 'precision', {
+      value,
+      writable: true,
+      enumerable: true,
+      configurable: true,
+    });
+  };
   // MathJS leaves the initial configuration readable and validates it when the
   // Decimal factory is used. The constructor name is part of the shim surface.
   class Decimal extends CompatBigNumber {
     constructor(...args: ConstructorParameters<typeof CompatBigNumber>) {
       readPrecision();
       super(...args);
+      Reflect.set(
+        this,
+        'constructor',
+        new.target.prototype === Decimal.prototype ? Callable : new.target
+      );
     }
   }
   factory_compatBridge.installDecimalConstructorSettings(
@@ -195,24 +300,29 @@ export function createInstanceBigNumberClass(
     enumerable: false,
     configurable: true,
   });
-  /** mathjs `BigNumber.precision` on the per-instance class (#1789). */
-  Object.defineProperty(Decimal, 'precision', {
-    get: readPrecision,
-    set(value: number) {
-      classPrecision = value;
-    },
-    enumerable: false,
-    configurable: true,
+  if (initialized) {
+    installPrecision(initialPrecision ?? 64);
+  } else {
+    // Reading a Decimal-backed export must still reject invalid initial configuration.
+    Object.defineProperty(Decimal, 'precision', {
+      get: readPrecision,
+      enumerable: true,
+      configurable: true,
+    });
+  }
+  bindPrecisionSync?.(() => {
+    const precision = getConfig().precision;
+    validatePrecisionSetting(precision);
+    if (!initialized) installPrecision(precision ?? 64);
+    else if (precision !== undefined) Reflect.set(Decimal, 'precision', precision);
+    initialized = true;
   });
 
+  materializeMathJSBigNumberStatics(Decimal);
   installScopedDecimalMethods();
 
   const Callable = callableWithoutNew(Decimal) as unknown as InstanceBigNumberCtor;
-  Object.defineProperty(Decimal.prototype, 'constructor', {
-    value: Callable,
-    writable: true,
-    configurable: true,
-  });
+  Reflect.deleteProperty(Decimal.prototype, 'constructor');
   for (const [name, value] of Object.entries({
     type: 'BigNumber',
     isBigNumber: true,

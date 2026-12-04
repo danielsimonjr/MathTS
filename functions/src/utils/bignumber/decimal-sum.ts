@@ -44,13 +44,14 @@ export function sumDecimal(
       total = total.add(operand);
       continue;
     }
-    // Decimal addition aligns at least ceil(precision / 7) + 1 base-1e7 words
-    // exactly, including opposite signs. A wider gap can change later cancellation.
+    // Opposite signs subtract magnitudes, which Decimal aligns by one extra base-1e7 word.
+    const wordGap = Math.abs(Math.floor(total.e / 7) - Math.floor(term.e / 7));
     if (
       (term.isZero() && typeof input === 'string' && !exactZeroLiteral.test(input)) ||
       (!total.isZero() &&
         !term.isZero() &&
-        Math.abs(Math.floor(total.e / 7) - Math.floor(term.e / 7)) > exactWordGap)
+        wordGap > exactWordGap &&
+        (wordGap > exactWordGap + 1 || total.isNegative() === operand.isNegative()))
     ) {
       return sumWithBoundedAlignment(Constructor, inputs, reference);
     }

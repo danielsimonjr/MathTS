@@ -104,6 +104,39 @@ it('keeps injected matrix dependencies and native class serializers intact', () 
   }
 });
 
+it('accepts the named DenseMatrix as an immutable factory dependency', () => {
+  const inspect = (lib: object) => {
+    const Dense = Reflect.get(lib, 'DenseMatrix');
+    const Immutable = Reflect.get(
+      lib,
+      'createImmutableDenseMatrixClass'
+    )({
+      DenseMatrix: Dense,
+      smaller: Reflect.get(lib, 'smaller'),
+    });
+    const value = new Immutable([[3, 1]]);
+    const mutable = value.map((entry: number) => entry + 1);
+    const densePrototype = Object.getPrototypeOf(new Dense());
+    class Derived extends Immutable {}
+    const derived = Reflect.construct(Derived, [[[3, 1]]]);
+    return {
+      boxedParent: Object.getPrototypeOf(Immutable.prototype) === densePrototype,
+      constructorIsDense: value.constructor === Dense,
+      instanceOfDense: value instanceof Dense,
+      cloneOwner: Object.getPrototypeOf(value.clone()) === Immutable.prototype,
+      revivedOwner:
+        Object.getPrototypeOf(Immutable.fromJSON(value.toJSON())) === Immutable.prototype,
+      derivedOwner: Object.getPrototypeOf(derived) === Derived.prototype,
+      mutableOwner: Object.getPrototypeOf(mutable) === densePrototype,
+      mutableConstructor: mutable.constructor === Dense,
+      minimum: value.min(),
+      mapped: mutable.toArray(),
+      json: JSON.parse(JSON.stringify(value)),
+    };
+  };
+  expect(inspect(compat)).toEqual(inspect(oracle));
+});
+
 it('matches MathJS immutable prototype ownership on direct and selected factories', () => {
   type ImmutableConstructor = {
     new (data: number[]): { clone(): object };
@@ -151,4 +184,43 @@ it('matches MathJS immutable prototype ownership on direct and selected factorie
     });
   };
   expect(inspect(compat)).toEqual(inspect(oracle));
+});
+
+it('uses the receiving DenseMatrix prototype for full and default immutable matrices', () => {
+  const inspect = (scope: object) => {
+    const Dense = Reflect.get(scope, 'DenseMatrix');
+    const Immutable = Reflect.get(scope, 'ImmutableDenseMatrix');
+    const value = Reflect.construct(Immutable, [
+      [
+        [1, 2],
+        [3, 4],
+      ],
+    ]) as object;
+    const json = JSON.stringify(value);
+    const revived = JSON.parse(json, Reflect.get(scope, 'reviver'));
+    const index = Reflect.get(scope, 'index')([1, 3]);
+    const clone = Reflect.get(value, 'clone').call(value);
+    const mapped = Reflect.get(value, 'map').call(value, (x: unknown) => x);
+    const parent = Object.getPrototypeOf(Immutable.prototype);
+    const constructor = Object.getOwnPropertyDescriptor(parent, 'constructor');
+    return {
+      ownsConstructor: Object.hasOwn(Immutable.prototype, 'constructor'),
+      parentIsDense: parent === Dense.prototype,
+      constructorIsDense: Reflect.get(value, 'constructor') === Dense,
+      inheritedConstructor: { ...constructor, value: constructor?.value === Dense },
+      immutableOwners: [value, clone, revived, index.dimension(0)].map(
+        (result) => Object.getPrototypeOf(result) === Immutable.prototype
+      ),
+      mapOwner: Object.getPrototypeOf(mapped) === Dense.prototype,
+      data: Reflect.get(mapped, 'toArray').call(mapped),
+      json,
+    };
+  };
+  expect(inspect(compat.default)).toEqual(inspect(oracle));
+  const configured = (lib: object) =>
+    Reflect.apply(Reflect.get(lib, 'create'), lib, [
+      Reflect.get(lib, 'all'),
+      { number: 'BigNumber' },
+    ]) as object;
+  expect(inspect(configured(compat))).toEqual(inspect(configured(oracle)));
 });

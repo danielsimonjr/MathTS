@@ -517,6 +517,28 @@ class CompatBigNumber extends NativeBigNumber {
 
   override toSignificantDigits(n?: number, mode?: number): NativeBigNumber {
     const Ctor = this.constructor as typeof CompatBigNumber;
+    const words = this.d;
+    if (words && words.length > 1 && !(0 in words)) {
+      // Decimal counts a missing leading word as one digit. When the precision
+      // covers the tail, it returns an independent copy without rounding it.
+      const digits = n ?? Ctor.precision;
+      if (
+        digits >= 1 + 7 * (words.length - 1) &&
+        words.at(-1) !== 0 &&
+        words.findIndex((w, i) => i > 0 && (!Number.isInteger(w) || w < 0 || w >= 1e7)) < 0
+      ) {
+        if (n !== undefined) {
+          validateDecimalInteger(n, 1, 1e9);
+          if (mode !== undefined) validateDecimalInteger(mode, 0, 8);
+        }
+        if (this.e > Ctor.maxE) return new Ctor(this.s * Infinity);
+        if (this.e < Ctor.minE) return new Ctor(this.s < 0 ? -0 : 0);
+        const copy = new Ctor(this.s);
+        copy.e = this.e;
+        copy.d = words.slice();
+        return copy;
+      }
+    }
     return new Ctor(
       n === undefined
         ? super.roundToPrecision(Ctor.precision)
@@ -912,8 +934,15 @@ for (const op of ['add', 'subtract', 'multiply', 'divide'] as const) {
       const right = arg instanceof CompatBigNumber ? arg : undefined;
       const leftHole = hasSingleCoefficientHole(this.d);
       const rightHole = hasSingleCoefficientHole(right?.d);
-      if (leftHole === rightHole) return Reflect.apply(ordinary, this, [arg]);
+      if (!leftHole && !rightHole) return Reflect.apply(ordinary, this, [arg]);
       const Ctor = this.constructor as typeof CompatBigNumber;
+      if (leftHole && rightHole) {
+        // The receiving class clamps the right operand first. In range, two missing
+        // words divide to NaN. Other operations treat the right word as signed zero.
+        const { e, s } = right!;
+        if (op === 'divide' && e >= Ctor.minE && e <= Ctor.maxE) return new Ctor(NaN);
+        return this[op](new Ctor(s * (e > Ctor.maxE ? Infinity : 0)));
+      }
       const hole = leftHole ? this : right!;
       const sign = hole.s;
       const intact = leftHole ? right : this;

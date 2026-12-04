@@ -4,6 +4,7 @@
 
 import { isUnit } from '@danielsimonjr/mathts-core';
 import { withMathjsErrors } from './error-mapping.js';
+import { hasSparseArrayCells } from './sparse-structural-zero.js';
 import { defineLazyTypedSurface, setFunctionMetadata } from './function-metadata.js';
 import { clone } from '@danielsimonjr/mathts-core/internal';
 import { factory_compatBridge, numeric } from '@danielsimonjr/mathts-functions';
@@ -189,13 +190,20 @@ export function createCompatMatrixFactory(
         parsed === 'sparse' || (parsed === undefined && storage === 'sparse')
           ? SparseMatrix
           : DenseMatrix;
+      if (Matrix === SparseMatrix && size.length > 2) {
+        return promoteMatrix(new SparseMatrix(data, dt), ctors, dt);
+      }
       return promoteMatrix(new Matrix({ data: arr, size }, dt), ctors, dt);
     }
+    if (
+      format === 'sparse' &&
+      (hasSparseArrayCells(data) ||
+        (datatype !== undefined && (Array.isArray(data) || isCompatMatrixValue(data))))
+    ) {
+      validateSparseDatatype(datatype);
+      return promoteMatrix(new SparseMatrix(data, datatype), ctors, datatype);
+    }
     if (datatype !== undefined) {
-      if (format === 'sparse' && (Array.isArray(data) || isCompatMatrixValue(data))) {
-        validateSparseDatatype(datatype);
-        return promoteMatrix(new SparseMatrix(data, datatype), ctors, datatype);
-      }
       return promoteMatrix(factoryMatrix(data, format, datatype), ctors, datatype);
     }
     return promoteMatrix(factoryMatrix(data, format), ctors);
@@ -222,7 +230,7 @@ export function createCompatSparseFactory(
       const dt = datatype ?? readMatrixDatatype(data);
       return promoteMatrix(new SparseMatrix(data, dt), ctors, dt);
     }
-    if (datatype !== undefined && Array.isArray(data)) {
+    if (Array.isArray(data) && (datatype !== undefined || hasSparseArrayCells(data))) {
       return promoteMatrix(new SparseMatrix(data, datatype), ctors, datatype);
     }
     if (datatype !== undefined) {
