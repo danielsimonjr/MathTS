@@ -21,7 +21,6 @@ import {
 import { compatFreqz, compatZpk2tf } from './compat-signal-factories.js';
 import { withMathjsArity } from './constructors-without-new.js';
 import { withNamedTypedErrors } from './error-mapping.js';
-import { sharedKernelFunction } from './mathjs-shared-kernel.js';
 
 export {
   factory_acot as acot,
@@ -153,11 +152,6 @@ const namedKldivergence: typeof native.kldivergence = /* #__PURE__ */ withMathjs
   /* #__PURE__ */ withNamedTypedErrors(native.kldivergence)
 );
 
-/** MathJS arity over the native `quantileSeq` function. */
-const namedQuantileSeq: typeof native.quantileSeq = /* #__PURE__ */ withMathjsArity(
-  /* #__PURE__ */ withNamedTypedErrors(native.quantileSeq, sharedKernelFunction)
-);
-
 /** MathJS arity over the native `splitUnit` function. */
 const namedSplitUnit: typeof native.splitUnit = /* #__PURE__ */ withMathjsArity(
   /* #__PURE__ */ withNamedTypedErrors(native.splitUnit)
@@ -178,7 +172,6 @@ export {
   namedIsNaN as isNaN,
   namedIsNumeric as isNumeric,
   namedKldivergence as kldivergence,
-  namedQuantileSeq as quantileSeq,
   namedSplitUnit as splitUnit,
   namedTypeOf as typeOf,
 };
