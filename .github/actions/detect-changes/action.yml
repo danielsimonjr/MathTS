@@ -23,6 +23,9 @@ outputs:
   compat_test_only:
     description: The string 'true' for changes limited to compatibility test cases and changelog fragments.
     value: ${{ steps.classify.outputs.compat_test_only }}
+  compat_source_only:
+    description: The string 'true' for compat source changes with only accompanying test and release metadata.
+    value: ${{ steps.classify.outputs.compat_source_only }}
   docs_only:
     description: The string 'true' when every changed path is documentation; otherwise 'false'.
     value: ${{ steps.classify.outputs.docs_only }}

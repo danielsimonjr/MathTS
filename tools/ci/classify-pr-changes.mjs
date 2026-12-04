@@ -44,6 +44,17 @@ export function isCompatTestOnlyChange(paths) {
   );
 }
 
+/** Compat implementation changes do not affect the native functions or matrix entries. */
+export function isCompatSourceOnlyChange(paths) {
+  const source = /^compat\/src\/.+\.ts$/;
+  const testCase = /^compat\/tests\/.+\.test\.ts$/;
+  const metadata = /^(?:\.changeset|changelog-fragments)\/[^/]+\.md$/;
+  return (
+    paths.some((path) => source.test(path)) &&
+    paths.every((path) => source.test(path) || testCase.test(path) || metadata.test(path))
+  );
+}
+
 const bundleBudgetPath = 'tools/test/bundle-budget.json';
 const compatBundleEntry = 'compat/dist/index.js';
 
@@ -121,14 +132,14 @@ function main() {
 
   const event = process.env.GITHUB_EVENT_NAME ?? '';
   if (event && event !== 'pull_request') {
-    process.stdout.write('docs_only=false\ncompat_test_only=false\n');
+    process.stdout.write('docs_only=false\ncompat_test_only=false\ncompat_source_only=false\n');
     return;
   }
 
   const paths = readChangedPaths();
   const docsOnly = isDocsOnlyChange(paths);
   process.stdout.write(
-    `docs_only=${docsOnly}\ncompat_test_only=${isCompatTestOnlyChange(paths)}\n`
+    `docs_only=${docsOnly}\ncompat_test_only=${isCompatTestOnlyChange(paths)}\ncompat_source_only=${isCompatSourceOnlyChange(paths)}\n`
   );
 }
 

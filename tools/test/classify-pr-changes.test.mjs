@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   isCompatBundleBudgetFollowup,
+  isCompatSourceOnlyChange,
   isCompatTestOnlyChange,
   isDocsOnlyChange,
   isDocsOnlyPath,
@@ -83,6 +84,29 @@ test('only compat test files and accompanying changelog fragments skip benchmark
     'bun.lock',
   ]) {
     assert.equal(isCompatTestOnlyChange([compatTest, file]), false, file);
+  }
+});
+
+test('only shim source changes bypass the native base-against-head comparison', () => {
+  const source = 'compat/src/instance-core.ts';
+  const testCase = 'compat/tests/parity/bignumber-atan2-finite-rounding.test.ts';
+  const changeset = '.changeset/compat-atan2.md';
+  const fragment = 'changelog-fragments/compat-atan2.md';
+  assert.equal(isCompatSourceOnlyChange([source, testCase, changeset, fragment]), true);
+  assert.equal(isCompatSourceOnlyChange([testCase, changeset, fragment]), false);
+  assert.equal(isCompatSourceOnlyChange([]), false);
+  for (const path of [
+    'assembly/src/exports.ts',
+    'core/src/types/bignumber.ts',
+    'functions/src/utils/bignumber/decimal-sum.ts',
+    'matrix/src/index.ts',
+    'compat/package.json',
+    'compat/tsdown.config.ts',
+    'tools/benchmark/ab/cases/decomp.mjs',
+    '.github/workflows/ci.yml',
+    'bun.lock',
+  ]) {
+    assert.equal(isCompatSourceOnlyChange([source, path]), false, path);
   }
 });
 
