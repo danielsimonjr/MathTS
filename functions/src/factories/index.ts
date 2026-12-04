@@ -3406,11 +3406,30 @@ function selectedMatrixFromVectors(
   return factory(base.fn, base.dependencies, (deps: Record<string, unknown>) => {
     const typed = deps.typed as TypedBuilder;
     const matrix = deps.matrix as (data: unknown) => unknown;
-    const construct = base(deps);
-    return typed(base.fn, {
-      '...Array': (vectors: unknown[][]) => construct(...vectors),
+    const { '...any': assemble } = Reflect.get(base(deps), 'signatures') as {
+      '...any': (vectors: unknown[]) => unknown;
+    };
+    const build = typed(base.fn, {
+      '...Array': assemble,
       '...Matrix': (vectors: { toArray(): unknown[] }[]) =>
-        matrix(construct(...vectors.map((vector) => vector.toArray()))),
+        matrix(assemble(vectors.map((vector) => vector.toArray()))),
+    });
+    return new Proxy(build, {
+      apply(target, receiver, vectors: unknown[]) {
+        // Selected factories share their registry with unrelated functions.
+        // Normalize mixed operands here, leaving the registry's conversions intact.
+        const mixed =
+          vectors.some(Array.isArray) &&
+          vectors.every((vector) => Array.isArray(vector) || checks.isMatrix(vector));
+        const inputs = mixed
+          ? vectors.map((vector) =>
+              checks.isMatrix(vector)
+                ? (vector as typeof vector & { toArray(): unknown[] }).toArray()
+                : vector
+            )
+          : vectors;
+        return Reflect.apply(target, receiver, inputs);
+      },
     });
   });
 }
