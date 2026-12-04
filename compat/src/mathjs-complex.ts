@@ -2,7 +2,7 @@
  * complex.js 2.4.3 Riemann-sphere arithmetic for the compat instance only (#1589).
  * Native `@danielsimonjr/mathts-core` `Complex` keeps IEEE semantics.
  */
-import { Complex, isComplex, isBigNumber, isFraction } from '@danielsimonjr/mathts-core';
+import { Complex, isComplex, isBigNumber } from '@danielsimonjr/mathts-core';
 
 function riemannNonFinite(re: unknown, im: unknown): boolean {
   const a = complexComponentNumber(re);
@@ -146,27 +146,4 @@ export function withMathjsComplexBinary(
     if (ca !== null && cb !== null) return combine(ca, cb);
     return native(a, b);
   };
-}
-
-/**
- * mathjs `zpk2tf` rejects BigNumber/Fraction gain (typed `number` only). Wrap so the
- * TypeError text matches the oracle without changing native `functions` signatures.
- */
-export function wrapZpk2tfGainTypes<T>(zpk2tf: T): T {
-  const impl = zpk2tf as (...a: unknown[]) => unknown;
-  const wrapped = function (this: unknown, ...args: unknown[]): unknown {
-    if (args.length >= 3 && (isBigNumber(args[2]) || isFraction(args[2]))) {
-      const actual = isBigNumber(args[2]) ? 'BigNumber' : 'Fraction';
-      throw new TypeError(
-        `Unexpected type of argument in function zpk2tf (expected: number or bigint or string or boolean, actual: ${actual}, index: 2)`
-      );
-    }
-    return impl.apply(this, args);
-  };
-  for (const key of Reflect.ownKeys(zpk2tf as object)) {
-    if (key === 'prototype') continue;
-    const desc = Object.getOwnPropertyDescriptor(zpk2tf as object, key);
-    if (desc) Object.defineProperty(wrapped, key, desc);
-  }
-  return wrapped as T;
 }
