@@ -2,7 +2,6 @@ import {
   compatMatrixKind,
   COMPAT_MATRIX_WRAPPER,
   ownCompatMatrixResult,
-  useBaseMatrixPrototype,
   withMatrixOwnership,
 } from './compat-matrix-ownership.js';
 import { createCompatGamma } from './gamma.js';
@@ -855,19 +854,17 @@ export function createCompatInstance(
   const instanceMatrixCtors = {
     ...compatMatrixConstructors,
     DenseMatrix:
-      matrixOwners?.DenseMatrix ?? withMatrixOwnership(compatMatrixConstructors.DenseMatrix),
+      matrixOwners?.DenseMatrix ??
+      withMatrixOwnership(compatMatrixConstructors.DenseMatrix, Reflect.construct, isDefault),
     SparseMatrix:
       matrixOwners?.SparseMatrix ??
       withSparseConstructorTolerance(
         compatMatrixConstructors.SparseMatrix,
         readSparseTolerances,
-        scopedBignumber
+        scopedBignumber,
+        isDefault
       ),
   };
-  if (isDefault) {
-    useBaseMatrixPrototype(instanceMatrixCtors.DenseMatrix);
-    useBaseMatrixPrototype(instanceMatrixCtors.SparseMatrix);
-  }
 
   const scopedMatrix = withMatrixConstructorSignatures(
     withSparseFactoryTolerance(baseShims.matrix, readSparseTolerances, true, instanceMatrixCtors)

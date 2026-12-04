@@ -64,12 +64,17 @@ export function withSparseFactoryTolerance<T extends (...args: never[]) => unkno
 export function withSparseConstructorTolerance<T extends new (...args: never[]) => unknown>(
   ctor: T,
   readTolerances: ReadTolerances,
-  convert?: (value: unknown) => unknown
+  convert?: (value: unknown) => unknown,
+  useBase = false
 ): T {
-  return withMatrixOwnership(ctor, (target, args, newTarget) => {
-    if (args.length <= 2) prepareSparseData(args, args[1], readTolerances);
-    return withSparseBignumber(convert, () => Reflect.construct(target, args, newTarget));
-  });
+  return withMatrixOwnership(
+    ctor,
+    (target, args, newTarget) => {
+      if (args.length <= 2) prepareSparseData(args, args[1], readTolerances);
+      return withSparseBignumber(convert, () => Reflect.construct(target, args, newTarget));
+    },
+    useBase
+  );
 }
 
 type BridgeSparseConstructor = typeof factory_compatBridge.constructors.SparseMatrix;
@@ -177,7 +182,7 @@ export function createNamedSparseMatrix(readTolerances: ReadTolerances): NamedSp
       get(target, key, receiver) {
         if (key === 'fromJSON') return fromJSON;
         if (key === 'fromDense') return fromDense;
-        return getMatrixProperty(target, key, receiver, named, CompatSparse);
+        return getMatrixProperty(target, key, receiver, named, instanceSymbols.SparseMatrix);
       },
     }
   );

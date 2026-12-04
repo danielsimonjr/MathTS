@@ -247,3 +247,38 @@ it('keeps native numeric JSON revival independent from the compatibility instanc
     expect(revived.toJSON()).toEqual(json);
   }
 });
+
+it('reports the product prototype on scoped and factory DenseMatrix and SparseMatrix classes', () => {
+  for (const api of [compat, mathjs]) {
+    const full = Reflect.apply(api.create, api, [api.all]) as object;
+    const selected = Reflect.apply(api.create, api, [
+      {
+        DenseMatrixDependencies: Reflect.get(api, 'DenseMatrixDependencies'),
+        SparseMatrixDependencies: Reflect.get(api, 'SparseMatrixDependencies'),
+      },
+    ]);
+    for (const name of ['DenseMatrix', 'SparseMatrix'] as const) {
+      const direct = Reflect.apply(Reflect.get(api, 'create' + name + 'Class'), api, [full]);
+      for (const Ctor of [Reflect.get(full, name), Reflect.get(selected, name), direct]) {
+        const matrix = Reflect.construct(Ctor, [data]) as {
+          clone(): object;
+          create(values: number[][]): object;
+          toJSON(): unknown;
+        };
+        class Derived extends Ctor {}
+        const derived = Reflect.construct(Derived, [data]);
+        expect(Object.getPrototypeOf(derived)).toBe(Derived.prototype);
+        for (const value of [
+          matrix,
+          matrix.clone(),
+          matrix.create(data),
+          Ctor.fromJSON(matrix.toJSON()),
+          Ctor.diagonal([2, 2], 1),
+        ]) {
+          expect(Object.getPrototypeOf(value)).toBe(Ctor.prototype);
+          expect(value.constructor).toBe(Ctor);
+        }
+      }
+    }
+  }
+});

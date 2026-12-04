@@ -3,11 +3,8 @@ export const COMPAT_MATRIX_WRAPPER = Symbol.for('compat.matrix.wrapper');
 
 type MatrixKind = 'dense' | 'sparse' | 'immutable';
 
-const namedOwners = new WeakSet<object>();
-/** Keep the default instance on the shared compatibility result prototype. */
-export function useBaseMatrixPrototype(constructor: object): void {
-  namedOwners.add(constructor);
-}
+/** The bridge prototype installed by a compatibility matrix constructor. */
+export const MATRIX_RESULT_PROTOTYPE = Symbol('matrixResultPrototype');
 
 const owners = new WeakMap<object, object>();
 const basePrototypes = new WeakMap<object, object>();
@@ -16,6 +13,16 @@ const basePrototypes = new WeakMap<object, object>();
 export function compatMatrixKind(value: unknown): MatrixKind | undefined {
   if (typeof value !== 'object' || value === null) return undefined;
   return Object.getPrototypeOf(value)?.[COMPAT_MATRIX_WRAPPER] as MatrixKind | undefined;
+}
+
+/** Give a compatibility-owned prototype its enumerable MathJS constructor reference. */
+function setMatrixConstructor(prototype: object, constructor: object): void {
+  Object.defineProperty(prototype, 'constructor', {
+    value: constructor,
+    enumerable: true,
+    writable: true,
+    configurable: true,
+  });
 }
 
 /** Attach the public constructor to a fresh compat result, preserving user and native prototypes. */
@@ -29,13 +36,8 @@ export function ownCompatMatrixResult(value: unknown, constructor: object): unkn
   if (kind !== 'dense' && kind !== 'sparse') return value;
   let owned = owners.get(constructor);
   if (!owned) {
-    owned = namedOwners.has(constructor) ? base : (Object.create(base) as object);
-    Object.defineProperty(owned, 'constructor', {
-      value: constructor,
-      enumerable: true,
-      writable: true,
-      configurable: true,
-    });
+    owned = Object.create(base) as object;
+    setMatrixConstructor(owned, constructor);
     owners.set(constructor, owned);
     basePrototypes.set(owned, base);
   }
@@ -45,22 +47,39 @@ export function ownCompatMatrixResult(value: unknown, constructor: object): unkn
 /** Bind constructor and static JSON results to the owning compatibility constructor. */
 export function withMatrixOwnership<T extends abstract new (...args: never[]) => unknown>(
   constructor: T,
-  construct: (target: T, args: unknown[], newTarget: Function) => object = Reflect.construct
+  construct: (target: T, args: unknown[], newTarget: Function) => object = Reflect.construct,
+  useBase = false
 ): T {
+  const base = Reflect.get(constructor, MATRIX_RESULT_PROTOTYPE) as object;
+  const prototype = useBase ? base : (Object.create(base) as object);
+  const descriptors = Object.getOwnPropertyDescriptors(constructor);
+  descriptors.prototype.value = prototype;
+  const diagonal = descriptors.diagonal;
+  if (typeof diagonal?.value === 'function') {
+    const method = diagonal.value;
+    diagonal.value = function (this: unknown, ...args: unknown[]) {
+      return ownCompatMatrixResult(Reflect.apply(method, this, args), owned);
+    };
+  }
+  const shell = Object.defineProperties(constructor.bind(undefined), descriptors) as T;
+  Object.setPrototypeOf(shell, Object.getPrototypeOf(constructor));
   function fromJSON(json: unknown): unknown {
     const reviver = constructor as unknown as { fromJSON(value: unknown): unknown };
     return ownCompatMatrixResult(reviver.fromJSON(json), owned);
   }
-  const owned: T = new Proxy(constructor, {
-    construct(target, args, newTarget) {
+  const owned: T = new Proxy(shell, {
+    construct(_target, args, newTarget) {
       const direct = newTarget === owned;
-      const result = construct(target, args, direct ? target : newTarget);
+      const result = construct(constructor, args, direct ? constructor : newTarget);
       return direct ? (ownCompatMatrixResult(result, owned) as object) : result;
     },
     get(target, key, receiver) {
       return key === 'fromJSON' ? fromJSON : Reflect.get(target, key, receiver);
     },
   });
+  setMatrixConstructor(prototype, owned);
+  owners.set(owned, prototype);
+  basePrototypes.set(prototype, base);
   return owned;
 }
 

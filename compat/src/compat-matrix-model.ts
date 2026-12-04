@@ -38,10 +38,10 @@ import {
   COMPAT_MATRIX_WRAPPER,
   compatMatrixKind,
   matrixResultPrototype,
+  MATRIX_RESULT_PROTOTYPE,
 } from './compat-matrix-ownership.js';
 export { COMPAT_MATRIX_WRAPPER } from './compat-matrix-ownership.js';
 
-const denseResultPrototype = Symbol('denseResultPrototype');
 const immutableDenseResultMethods = [
   'create',
   'createDenseMatrix',
@@ -56,7 +56,7 @@ const immutableDenseResultMethods = [
 /** Apply the default dense constructor's result behavior to an immutable subclass. */
 export function ownSelectedImmutableDenseResults(prototype: object, DenseMatrix: unknown): void {
   if (typeof DenseMatrix !== 'function') return;
-  const descriptor = Object.getOwnPropertyDescriptor(DenseMatrix, denseResultPrototype);
+  const descriptor = Object.getOwnPropertyDescriptor(DenseMatrix, MATRIX_RESULT_PROTOTYPE);
   if (descriptor)
     ownMatrixResults(prototype, prototype, descriptor.value, immutableDenseResultMethods);
 }
@@ -804,7 +804,7 @@ export function wrapCompatDenseMatrixClass(
 
   setFunctionMetadata(Wrapped, 'name', 'DenseMatrix');
   Object.defineProperty(Wrapped, 'length', { value: 2 });
-  Object.defineProperty(Wrapped, denseResultPrototype, { value: wrapperProto });
+  Object.defineProperty(Wrapped, MATRIX_RESULT_PROTOTYPE, { value: wrapperProto });
   ownMatrixResults(Wrapped, NativeDense, wrapperProto, ['diagonal', 'fromNative']);
   const nativeCreate = (NativeDense.prototype as { create: unknown }).create as (
     this: MatrixLike,
