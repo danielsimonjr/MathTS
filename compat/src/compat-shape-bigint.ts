@@ -16,7 +16,8 @@ export function withShapeBigintDimensions(
   name: 'identity' | 'ones' | 'zeros',
   construct: ShapeFn,
   getTyped: () => ShapeRegistry,
-  invoke: ShapeFn
+  invoke: ShapeFn,
+  finish: (value: unknown) => unknown
 ): ShapeFn {
   const getDimensions = (value: unknown): unknown[] => {
     if (!isMatrixLikeValue(value)) return [];
@@ -73,7 +74,7 @@ export function withShapeBigintDimensions(
   const shape = keepSurface(construct, (...args: unknown[]) =>
     hasBigint(args) || hasBigint(getDimensions(args[0]))
       ? getDispatch()(...args)
-      : construct(...args)
+      : finish(construct(...args))
   );
   defineLazyTypedSurface(shape, getDispatch);
   return shape;

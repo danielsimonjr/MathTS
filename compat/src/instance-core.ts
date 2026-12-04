@@ -828,8 +828,13 @@ export function createCompatInstance(
     name: Parameters<typeof withShapeBigintDimensions>[0],
     construct: Parameters<typeof withShapeBigintDimensions>[1]
   ) =>
-    withShapeBigintDimensions(name, construct, getShapeTyped, (...args) =>
-      Reflect.apply(instance[name] as (...values: unknown[]) => unknown, instance, args)
+    withShapeBigintDimensions(
+      name,
+      construct,
+      getShapeTyped,
+      (...args) =>
+        Reflect.apply(instance[name] as (...values: unknown[]) => unknown, instance, args),
+      (value) => adoptCompatMatrix(value, compatMatrixConstructors)
     );
   const clone = withFixedArity('clone', 1, (...args: unknown[]) => {
     const result = (mathFunctions.clone as (...a: unknown[]) => unknown)(...args);
