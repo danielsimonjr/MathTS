@@ -377,7 +377,7 @@ it('exposes named forwarded signatures as writable data properties', () => {
     'lcm',
   ] as const) {
     const actual = Object.getOwnPropertyDescriptor(compat[name], 'signatures');
-    const expected = Object.getOwnPropertyDescriptor(mathjs[name], 'signatures');
+    const expected = Object.getOwnPropertyDescriptor(Reflect.get(mathjs, name), 'signatures');
     expect(actual, name).toEqual({ ...expected, value: Reflect.get(compat[name], 'signatures') });
     expect(Object.keys(actual!.value), name).toEqual(Object.keys(expected!.value));
   }
