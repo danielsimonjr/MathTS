@@ -230,7 +230,7 @@ export function createCompatBigNumberTrigWrap(
       return new resultCtor(text === '-0' && result.isZero() ? '-0' : result);
     }
     if (
-      compute === COMPAT_BIGNUMBER_TRIG.cosh &&
+      (compute === COMPAT_BIGNUMBER_TRIG.cosh || compute === COMPAT_BIGNUMBER_TRIG.sinh) &&
       operand instanceof CompatBigNumber &&
       operand.e < 0
     ) {
@@ -251,12 +251,20 @@ export function createCompatBigNumberTrigWrap(
         Number.isFinite(Number(text)) &&
         2 * (NativeBigNumber.from(text).e + 1) <= -operandPrec
       ) {
-        const one = new resultCtor(1);
-        if (rounding !== 0 && rounding !== 2) return one;
-        // The positive Taylor remainder lies below the next representable value.
-        // Up and ceiling select that successor at the operand precision.
-        const ulp = new resultCtor('1e' + (1 - operandPrec));
-        if (!ulp.isZero()) return one.add(ulp);
+        const sinh = compute === COMPAT_BIGNUMBER_TRIG.sinh;
+        const center = new resultCtor(sinh ? text : 1);
+        // For |x| < 1, |sinh(x)-x| <= (sinh(1)-1)|x|³ < 0.18|x|³.
+        // Under the shared bound this is below half an ulp of a fitting x.
+        // Decimal evaluates at most two coefficient words without argument reduction.
+        if (
+          !sinh ||
+          (center.d && center.d.length <= 2 && center.significantDigits() <= operandPrec)
+        ) {
+          const negative = center.isNegative();
+          if (rounding !== 0 && rounding !== (negative ? 3 : 2)) return center;
+          const ulp = new resultCtor((negative ? '-1e' : '1e') + (center.e + 1 - operandPrec));
+          if (!ulp.isZero()) return center.add(ulp);
+        }
       }
     }
     const Operand = decimalClassAt(operandPrec, operandCtor);
