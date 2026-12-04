@@ -800,7 +800,11 @@ export function toMathjsTypedError(
       own ? args : [],
       index
     );
-    if (useKernelOrder || sameMembers(rebuilt, expected)) {
+    if (
+      useKernelOrder ||
+      (index === 1 && referenceSignatures && data.category === 'tooFewArgs') ||
+      sameMembers(rebuilt, expected)
+    ) {
       expected = rebuilt;
     }
   }
