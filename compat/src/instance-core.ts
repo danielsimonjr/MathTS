@@ -815,7 +815,8 @@ export function createCompatInstance(
   config: Partial<MathJSConfig> = {},
   isDefault = false,
   matrixOwners?: Pick<CompatMatrixCtors, 'DenseMatrix' | 'SparseMatrix'>,
-  resultSetOwner?: typeof instanceSymbols.ResultSet
+  resultSetOwner?: typeof instanceSymbols.ResultSet,
+  bigNumberOwner?: typeof instanceSymbols.BigNumber
 ): MathInstance {
   if (!isCompleteFactoryBundle(factories)) {
     return createSelectedCompatInstance(factories, config) as unknown as MathInstance;
@@ -920,7 +921,7 @@ export function createCompatInstance(
 
   const bigNumberSource = isDefault
     ? bindDefaultBigNumberConfig(currentConfig, usesOverlay)
-    : createInstanceBigNumberSource(() => currentConfig, usesOverlay);
+    : createInstanceBigNumberSource(() => currentConfig, usesOverlay, bigNumberOwner);
   applyInstanceBigNumberPrecision = bigNumberSource.applyPrecision;
   const { BigNumber: instanceBigNumberClass, bignumber: scopedBignumber } = bigNumberSource;
   const instanceMatrixCtors = {

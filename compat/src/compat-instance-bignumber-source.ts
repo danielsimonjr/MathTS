@@ -1,6 +1,9 @@
 import { factory_compatBridge, runWithConfig } from '@danielsimonjr/mathts-functions';
 import { createCompatBignumberShim } from './bignumber.js';
-import { createInstanceBigNumberClass } from './compat-bignumber-instance.js';
+import {
+  createInstanceBigNumberClass,
+  type InstanceBigNumberCtor,
+} from './compat-bignumber-instance.js';
 import { readCompatibilityDefaults } from './compat-default-config.js';
 import { withNamedTypedErrors } from './error-mapping.js';
 import { defineLazyTypedSurface } from './function-metadata.js';
@@ -9,12 +12,15 @@ import type { MathJSConfig } from './config-types.js';
 /** Build a constructor and converter that share the same BigNumber configuration. */
 export function createInstanceBigNumberSource(
   readConfig: () => MathJSConfig,
-  usesOverlay: () => boolean
+  usesOverlay: () => boolean,
+  owner?: InstanceBigNumberCtor
 ) {
   let applyPrecision = () => {};
-  const BigNumber = createInstanceBigNumberClass(readConfig, (apply) => {
-    applyPrecision = apply;
-  });
+  const BigNumber =
+    owner ??
+    createInstanceBigNumberClass(readConfig, (apply) => {
+      applyPrecision = apply;
+    });
   let converter: ((...values: unknown[]) => unknown) | undefined;
   const readConverter = () =>
     (converter ??= withNamedTypedErrors(
