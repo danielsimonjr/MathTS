@@ -8,7 +8,7 @@
  * another order, so the same error names the same types in another sequence.
  */
 
-import { MATHJS_TYPE_ORDER } from './mathjs-type-order.js';
+import { MATHJS_TYPE_ORDER } from './mathjs-typed-errors.js';
 
 /** The types of the mathjs 15.3.0 typed universe, in registration order. */
 
