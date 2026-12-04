@@ -213,6 +213,18 @@ export function createInstanceBigNumberClass(
     writable: true,
     configurable: true,
   });
+  for (const [name, value] of Object.entries({
+    type: 'BigNumber',
+    isBigNumber: true,
+    toJSON: CompatBigNumber.prototype.toJSON,
+  })) {
+    Object.defineProperty(Decimal.prototype, name, {
+      value,
+      configurable: true,
+      enumerable: true,
+      writable: true,
+    });
+  }
   Callable.fromJSON = function fromJSON(json: { value: string }): CompatBigNumberClass {
     return new Callable(json.value);
   };

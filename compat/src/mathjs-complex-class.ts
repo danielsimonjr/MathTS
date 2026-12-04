@@ -218,6 +218,22 @@ export function mathjsComplexProxy(
     }
   };
 
+  const fromJSON = target.fromJSON;
+  Reflect.deleteProperty(target, 'fromJSON');
+  for (const [name, value] of Object.entries({
+    EPSILON: target.EPSILON,
+    fromPolar: compatFromPolar,
+    fromJSON,
+    compare: target.compare,
+  })) {
+    Object.defineProperty(target, name, {
+      value,
+      writable: true,
+      enumerable: true,
+      configurable: true,
+    });
+  }
+
   const publicConstructor = new Proxy(target, {
     apply(_target, _thisArg, args) {
       return constructComplex(mathjsComplexParse(...(args as [unknown?, unknown?])));
@@ -227,29 +243,6 @@ export function mathjsComplexProxy(
         mathjsComplexParse(...(args as [unknown?, unknown?])),
         newTarget as ProxyNewTarget
       );
-    },
-    get(t, prop, receiver) {
-      if (prop === 'fromPolar') {
-        return compatFromPolar;
-      }
-      return Reflect.get(t, prop, receiver);
-    },
-    ownKeys(t) {
-      const keys = Reflect.ownKeys(t);
-      return keys.includes('fromPolar') ? keys : [...keys, 'fromPolar'];
-    },
-    getOwnPropertyDescriptor(t, prop) {
-      // Consumers copy own properties off the class (function-surface copies),
-      // which bypasses the `get` trap; keep `fromPolar` the compat one there too.
-      if (prop === 'fromPolar') {
-        return {
-          value: compatFromPolar,
-          writable: true,
-          enumerable: true,
-          configurable: true,
-        };
-      }
-      return Reflect.getOwnPropertyDescriptor(t, prop);
     },
   }) as unknown as MathjsComplexConstructor;
   Object.defineProperty(target.prototype, 'constructor', {

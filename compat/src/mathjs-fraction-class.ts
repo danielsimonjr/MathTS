@@ -44,8 +44,18 @@ export function installMathjsFractionClass(): MathjsFractionConstructor {
 
   Object.defineProperty(FractionJS, 'name', { value: 'Fraction' });
   proto.constructor = FractionJS;
-  Object.defineProperty(proto, 'type', { value: 'Fraction' });
-  Object.defineProperty(proto, 'isFraction', { value: true });
+  Object.defineProperty(proto, 'type', {
+    value: 'Fraction',
+    enumerable: true,
+    writable: true,
+    configurable: true,
+  });
+  Object.defineProperty(proto, 'isFraction', {
+    value: true,
+    enumerable: true,
+    writable: true,
+    configurable: true,
+  });
   Object.defineProperty(proto, Symbol.for('mathts.core.Fraction'), {
     value: true,
     configurable: true,
@@ -66,7 +76,8 @@ export function installMathjsFractionClass(): MathjsFractionConstructor {
   });
   Object.defineProperty(proto, 'toJSON', {
     configurable: true,
-    enumerable: false,
+    enumerable: true,
+    writable: true,
     value: fractionToJson,
   });
   // MathTS typed matrix kernels call `.multiply` on Fraction; fraction.js exposes `.mul`.
