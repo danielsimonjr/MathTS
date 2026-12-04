@@ -3,6 +3,7 @@ import type { BigNumber as CompatBigNumber } from './bignumber.js';
 import type { Complex as CoreComplex } from '@danielsimonjr/mathts-core';
 import { compatVersion, instanceSymbols } from './instance-symbols.js';
 import { defaultInstanceClass } from './default-instance-class.js';
+import { wrapFactoryCreator } from './error-mapping.js';
 
 // Direct imports share the constructors and predicates used by configured instances.
 const compatAccessorNode: (typeof instanceSymbols)['AccessorNode'] = instanceSymbols.AccessorNode;
@@ -48,7 +49,9 @@ const compatUnit: (typeof instanceSymbols)['Unit'] = /* #__PURE__ */ defaultInst
   'Unit',
   defaultInstanceObject
 );
-const compatFactory: (typeof instanceSymbols)['factory'] = instanceSymbols.factory;
+const compatFactory: (typeof instanceSymbols)['factory'] = /* #__PURE__ */ wrapFactoryCreator(
+  instanceSymbols.factory
+);
 const compatIsAccessorNode: (typeof instanceSymbols)['isAccessorNode'] =
   instanceSymbols.isAccessorNode;
 const compatIsArray: (typeof instanceSymbols)['isArray'] = instanceSymbols.isArray;

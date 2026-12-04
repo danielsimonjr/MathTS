@@ -394,23 +394,51 @@ export type CompatFactory = ((scope: Record<string, unknown>) => unknown) & {
   dependencies: string[];
 };
 
-/** mathjs 15.3.0 throws plain `Error` for missing factory dependencies (#1575 G20 D5). */
-export function wrapFactoryMathjsErrors(factory: CompatFactory): CompatFactory {
-  const wrapped = (scope: Record<string, unknown>): unknown =>
-    runWithMathjsErrors(() => factory(scope));
-  Object.assign(wrapped, factory);
-  return wrapped as CompatFactory;
-}
+/** Wrap the public factory helper without catching errors raised by the user's builder. */
+export function wrapFactoryCreator<T extends (...args: never[]) => CompatFactory>(create: T): T {
+  return new Proxy(create, {
+    /** Track callback exceptions independently of dependency validation. */
+    apply(target, receiver, args) {
+      const callbackError = Symbol();
+      const builder = args[2];
+      if (typeof builder === 'function') {
+        args[2] = (scope: unknown) => {
+          try {
+            return builder(scope);
+          } catch (error) {
+            throw [callbackError, error];
+          }
+        };
+      }
 
-/** Wrap `math.factory` so instantiated factories match mathjs error types. */
-export function wrapFactoryCreator(
-  create: (...args: unknown[]) => CompatFactory
-): (...args: unknown[]) => CompatFactory {
-  return {
-    factory(_name: unknown, _deps: unknown, _build: unknown, _meta: unknown) {
-      return wrapFactoryMathjsErrors(create(...arguments));
+      const factory = Reflect.apply(target, receiver, args);
+      const invoke = (run: () => unknown) => {
+        try {
+          return run();
+        } catch (error) {
+          if (Array.isArray(error) && error[0] === callbackError) throw error[1];
+          if (
+            error instanceof MathError &&
+            Object.getPrototypeOf(error) === MathError.prototype &&
+            error.code === 'FACTORY_MISSING_DEPENDENCIES'
+          ) {
+            throw new Error(error.message);
+          }
+          throw error;
+        }
+      };
+
+      const projected = new Proxy(factory, {
+        /** Preserve errors for ordinary factory calls. */
+        apply: (target, receiver, args) => invoke(() => Reflect.apply(target, receiver, args)),
+        /** Preserve errors when a callable factory is used with new. */
+        construct: (target, args, newTarget) =>
+          invoke(() => Reflect.construct(target, args, newTarget)) as object,
+      });
+      factory.prototype.constructor = projected;
+      return projected;
     },
-  }.factory;
+  });
 }
 
 /** Project the dispatch diagnostics of a native function at the named export. */
