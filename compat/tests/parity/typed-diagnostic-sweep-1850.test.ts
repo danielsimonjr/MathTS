@@ -53,6 +53,8 @@ const outsideOperandSweep = new Set([
   'call',
 ]);
 const baseErrorTypes = [Error, RangeError, TypeError, SyntaxError];
+// Coverage can add these source-map fields to an error after capturing its stack.
+const sourceMapFields = new Set(['originalColumn', 'originalLine']);
 
 function diagnostic(surface: object, name: string, args: unknown[]) {
   try {
@@ -66,7 +68,9 @@ function diagnostic(surface: object, name: string, args: unknown[]) {
       name: error.name,
       message: error.message,
       text: String(error),
-      properties: Object.getOwnPropertyNames(error).sort(),
+      properties: Object.getOwnPropertyNames(error)
+        .filter((name) => !sourceMapFields.has(name))
+        .sort(),
       data: Reflect.get(error, 'data'),
       baseTypes: baseErrorTypes.map((type) => error instanceof type),
     };

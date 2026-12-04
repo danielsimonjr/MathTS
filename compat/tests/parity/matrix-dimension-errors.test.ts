@@ -10,7 +10,9 @@ function errorShape(invoke: () => unknown) {
     invoke();
   } catch (error) {
     if (!(error instanceof Error)) throw error;
-    return [error.constructor, error.name, { ...error }];
+    // Bun can enumerate the stack when tests run under coverage.
+    const properties = Object.fromEntries(Object.entries(error).filter(([key]) => key !== 'stack'));
+    return [error.constructor, error.name, properties];
   }
   return undefined;
 }
