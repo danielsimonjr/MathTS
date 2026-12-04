@@ -10,6 +10,7 @@ export type {
   MathGeneric,
   MathNumericType,
   MathScalarType,
+  MathType,
   MatrixStorageFormat,
 } from './collection-types.js';
 export type {

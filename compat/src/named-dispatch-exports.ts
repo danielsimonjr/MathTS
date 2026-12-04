@@ -188,10 +188,10 @@ const forwardedSquare: Reexports['square'] = /* #__PURE__ */ forward('square');
 const forwardedCube: Reexports['cube'] = /* #__PURE__ */ forward('cube');
 const forwardedUnaryMinus: Reexports['unaryMinus'] = /* #__PURE__ */ forward('unaryMinus');
 const forwardedUnaryPlus: Reexports['unaryPlus'] = /* #__PURE__ */ forward('unaryPlus');
-const forwardedCeil: Arithmetic.CompatTypedArithmetic = /* #__PURE__ */ forward('ceil');
-const forwardedFloor: Arithmetic.CompatTypedArithmetic = /* #__PURE__ */ forward('floor');
-const forwardedFix: Arithmetic.CompatTypedArithmetic = /* #__PURE__ */ forward('fix');
-const forwardedRound: Arithmetic.CompatTypedArithmetic = /* #__PURE__ */ forward('round');
+const forwardedCeil: Arithmetic.CompatRounding = /* #__PURE__ */ forward('ceil');
+const forwardedFloor: Arithmetic.CompatRounding = /* #__PURE__ */ forward('floor');
+const forwardedFix: Arithmetic.CompatRounding = /* #__PURE__ */ forward('fix');
+const forwardedRound: Arithmetic.CompatRounding = /* #__PURE__ */ forward('round');
 export const namedErf: Reexports['erf'] = /* #__PURE__ */ forward('erf', 'name');
 
 export const namedCompareNatural: Reexports['compareNatural'] =

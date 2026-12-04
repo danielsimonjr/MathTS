@@ -13533,6 +13533,9 @@
       "MathScope": {
         "kind": "type"
       },
+      "MathType": {
+        "kind": "type"
+      },
       "MathjsFraction": {
         "kind": "type"
       },
@@ -13592,6 +13595,9 @@
       },
       "ParserDependencies": {
         "kind": "object"
+      },
+      "PolarCoordinates": {
+        "kind": "type"
       },
       "QRDecomposition": {
         "kind": "type"

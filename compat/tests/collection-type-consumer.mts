@@ -2,6 +2,13 @@ import {
   all,
   bignumber,
   create,
+  complex,
+  type Complex,
+  type PolarCoordinates,
+  ceil,
+  floor,
+  fix,
+  round,
   lup,
   qr,
   schur,
@@ -14,6 +21,8 @@ import {
   type BigNumber,
   type MathArray,
   type MathCollection,
+  type MathType,
+  unit,
   type Matrix,
   type MatrixStorageFormat,
 } from '@danielsimonjr/mathts-compat';
@@ -85,3 +94,27 @@ export const factors: MathCollection[] = [
   qr(matrixNumbers).R,
   configured.schur(matrixNumbers).T,
 ];
+
+for (const roundValue of [ceil, floor, fix, round, create(all).round]) {
+  const array: number[] = roundValue(6.28318, [2, 3]);
+  const decimals: Matrix<number> = makeMatrix([2, 3]);
+  const integerRounded: Matrix<number> = roundValue(6.28318, decimals);
+  const decimalRounded: Matrix = roundValue(bignumber('6.28318'), decimals);
+  void [array, integerRounded, decimalRounded];
+}
+
+const polar: PolarCoordinates = complex(3, 4).toPolar();
+export const rectangular: Complex = complex(polar);
+export const configuredPolar: PolarCoordinates = create(all).complex(polar).toPolar();
+
+export const mathValues: MathType[] = [
+  1,
+  2n,
+  rational,
+  bignumber('2'),
+  unit('m'),
+  [1, 2],
+  numericMatrix,
+];
+// @ts-expect-error Strings are outside the public numeric and unit value union.
+export const textValue: MathType = '2';

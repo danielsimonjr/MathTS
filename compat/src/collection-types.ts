@@ -24,6 +24,9 @@ export interface CollectionMatrix<T = MathGeneric> extends BridgeMatrix {
 /** An array or a matrix containing elements of the same type. */
 export type MathCollection<T = MathGeneric> = MathArray<T> | CollectionMatrix<T>;
 
+/** A numeric scalar, a unit, or a collection of numeric values. */
+export type MathType = MathScalarType | MathCollection;
+
 /** Preserve element types for matrix calls that do not request datatype conversion. */
 export type CompatMatrixFactory = {
   (format?: MatrixStorageFormat): CollectionMatrix;

@@ -8,7 +8,8 @@
  *
  * @packageDocumentation
  */
-import type { TypedFunction } from '@danielsimonjr/mathts-core';
+import type { BigNumber, TypedFunction } from '@danielsimonjr/mathts-core';
+import type { CollectionMatrix, MathArray } from './collection-types.js';
 import type {
   PublicAbs,
   PublicAdd,
@@ -48,3 +49,12 @@ export type CompatExp = PublicExp;
 export type CompatLog = PublicLog;
 /** `divide`, `pow`, `fix`, `gcd`, `lcm`, `invmod`, `round`, `floor` and `ceil`. */
 export type CompatTypedArithmetic = TypedFunction;
+
+/** Rounding a scalar at every supplied decimal count follows the precision collection's shape. */
+export type CompatRounding = {
+  (value: number, decimals: number[]): number[];
+  (value: number, decimals: MathArray<number>): MathArray<number>;
+  (value: number, decimals: CollectionMatrix<number>): CollectionMatrix<number>;
+  (value: number | BigNumber, decimals: MathArray<number>): MathArray;
+  (value: number | BigNumber, decimals: CollectionMatrix<number>): CollectionMatrix;
+} & TypedFunction;
