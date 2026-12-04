@@ -11,7 +11,7 @@
  * mathjs 15.3.0 (`lib/esm/function/statistics/`) statement by statement, on the
  * dependencies of the instance kernel (see `mathjs-kernel.ts`).
  */
-import type { KernelResolver } from './mathjs-kernel.js';
+import type { KernelResolver } from './compat-types.js';
 import { createMathjsPartitionSelect } from './partition-select-core.js';
 import { withMathjsDispatchOrder, type DispatchRegistry } from './mathjs-dispatch-order.js';
 
@@ -904,6 +904,7 @@ function improveErrorMessage(
   return err;
 }
 
+/** Bind the MathJS median to the scope’s scalar operations and in-place selector. */
 export function createMathjsMedian(resolve: KernelResolver, config?: ToleranceConfig): Fn {
   const typed = typedOf(resolve);
   const add = dep(resolve, 'add');
@@ -961,6 +962,7 @@ export function createMathjsMedian(resolve: KernelResolver, config?: ToleranceCo
   });
 }
 
+/** Bind the MathJS quantile signatures and selection rules to the caller’s scope. */
 export function createMathjsQuantileSeq(resolve: KernelResolver): Fn {
   const bignumber = dep(resolve, 'bignumber');
   const add = dep(resolve, 'add');
