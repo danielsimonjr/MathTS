@@ -81,9 +81,8 @@ const dependencies = [
   'matrix',
 ];
 
-export const createSqrtm = /* #__PURE__ */ factory(
-  name,
-  dependencies,
+const buildSqrtm =
+  (compatibility: boolean) =>
   ({
     typed,
     abs,
@@ -98,6 +97,13 @@ export const createSqrtm = /* #__PURE__ */ factory(
     identity,
     matrix,
   }: Dependencies) => {
+    function failure(): Error {
+      const message = 'computing square root of matrix: iterative method could not converge';
+      return compatibility
+        ? new Error(message)
+        : new NumericError({ reason: 'convergence', fn: name, message });
+    }
+
     const _maxIterations = 1e3;
     const _tolerance = 1e-6;
     // The largest `_residual` of a root. The worst value over 3,000 random matrices that
@@ -132,11 +138,7 @@ export const createSqrtm = /* #__PURE__ */ factory(
         error = max(abs(subtract(Y, Yk))) as number;
 
         if (error > _tolerance && ++iterations > _maxIterations) {
-          throw new NumericError({
-            reason: 'convergence',
-            fn: 'sqrtm',
-            message: 'computing square root of matrix: iterative method could not converge',
-          });
+          throw failure();
         }
       } while (error > _tolerance);
 
@@ -216,11 +218,7 @@ export const createSqrtm = /* #__PURE__ */ factory(
           const root = _denmanBeavers(map(A, (v: unknown) => ldexp(v as number, e)) as Scalar[][]);
           // The stop test passes a NaN error, so a scaled run that overflowed returns NaN.
           if (!allFinite(root)) {
-            throw new NumericError({
-              reason: 'convergence',
-              fn: 'sqrtm',
-              message: 'computing square root of matrix: iterative method could not converge',
-            });
+            throw failure();
           }
           return map(root, (v: unknown) => ldexp(v as number, -e / 2)) as Scalar[][];
         },
@@ -245,7 +243,9 @@ export const createSqrtm = /* #__PURE__ */ factory(
      * Entries that are not plain numbers (BigNumber, Complex) take `_denmanBeavers` as before.
      */
     function _sqrtmScaled(A: Scalar[][]): Scalar[][] {
-      if (!A.every((row) => row.every((v) => typeof v === 'number'))) {
+      // The compatibility factory surfaces the first inverse or convergence failure.
+      // Native numeric inputs can recover through scaling and a Schur root.
+      if (compatibility || !A.every((row) => row.every((v) => typeof v === 'number'))) {
         return _denmanBeavers(A);
       }
       const rows = A as number[][];
@@ -286,11 +286,7 @@ export const createSqrtm = /* #__PURE__ */ factory(
         // No real root by the Schur method either.
       }
 
-      throw new NumericError({
-        reason: 'convergence',
-        fn: 'sqrtm',
-        message: 'computing square root of matrix: iterative method could not converge',
-      });
+      throw failure();
     }
 
     /**
@@ -359,5 +355,8 @@ export const createSqrtm = /* #__PURE__ */ factory(
         }
       },
     });
-  }
-);
+  };
+
+export const createSqrtm = /* #__PURE__ */ factory(name, dependencies, buildSqrtm(false));
+/** Build the compatibility solver with caller-supplied dependencies and plain numerical errors. */
+export const createSqrtmForCompat = /* #__PURE__ */ factory(name, dependencies, buildSqrtm(true));

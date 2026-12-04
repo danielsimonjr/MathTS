@@ -214,7 +214,8 @@ export function create(factories?: FactoriesInput, config?: Partial<ConfigOption
 export function create(
   factories?: FactoriesInput,
   config?: Partial<ConfigOptions>,
-  selfScoped: WeakSet<object> | undefined = undefined
+  selfScoped: WeakSet<object> | undefined = undefined,
+  importedFactories: Record<string, FactoryFunction | LegacyFactory> = {}
 ): MathTSInstance {
   const configInternal: ConfigOptions = Object.assign({}, DEFAULT_CONFIG, config);
 
@@ -338,8 +339,6 @@ export function create(
 
     return instance;
   }
-
-  const importedFactories: Record<string, FactoryFunction | LegacyFactory> = {};
 
   // load the import function
   function lazyTyped(...args: unknown[]): unknown {

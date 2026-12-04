@@ -70,9 +70,8 @@ const dependencies = [
   'DenseMatrix',
 ];
 
-export const createLsolve = /* #__PURE__ */ factory(
-  name,
-  dependencies,
+const buildLsolve =
+  (plainErrors: boolean) =>
   ({
     typed,
     matrix,
@@ -82,6 +81,13 @@ export const createLsolve = /* #__PURE__ */ factory(
     DenseMatrix,
     isZero,
   }: Dependencies) => {
+    function failure(): Error {
+      const message = 'Linear system cannot be solved since matrix is singular';
+      return plainErrors
+        ? new Error(message)
+        : new NumericError({ reason: 'singular', fn: name, message });
+    }
+
     const solveValidation = createSolveValidation({
       DenseMatrix,
     } as unknown as Parameters<
@@ -193,11 +199,7 @@ export const createLsolve = /* #__PURE__ */ factory(
             // is absolute. A zero diagonal entry is a degenerate row for a right side that is zero within
             // the tolerance (a rounding residue). Any other right side has no solution.
             if (!isZero(bj)) {
-              throw new NumericError({
-                reason: 'singular',
-                fn: 'lsolve',
-                message: 'Linear system cannot be solved since matrix is singular',
-              });
+              throw failure();
             }
             x[j] = [0];
             continue;
@@ -270,11 +272,7 @@ export const createLsolve = /* #__PURE__ */ factory(
               x[j] = [0];
               continue;
             }
-            throw new NumericError({
-              reason: 'singular',
-              fn: 'lsolve',
-              message: 'Linear system cannot be solved since matrix is singular',
-            });
+            throw failure();
           }
 
           xj = divideScalar(bj, vjj);
@@ -353,11 +351,7 @@ export const createLsolve = /* #__PURE__ */ factory(
               x[j] = [0];
               continue;
             }
-            throw new NumericError({
-              reason: 'singular',
-              fn: 'lsolve',
-              message: 'Linear system cannot be solved since matrix is singular',
-            });
+            throw failure();
           }
 
           const xj = divideScalar(bj, vjj);
@@ -379,5 +373,8 @@ export const createLsolve = /* #__PURE__ */ factory(
         size: [rows, 1],
       });
     }
-  }
-);
+  };
+
+export const createLsolve = /* #__PURE__ */ factory(name, dependencies, buildLsolve(false));
+/** Build the compatibility solver with caller-supplied dependencies and plain numerical errors. */
+export const createLsolveForCompat = /* #__PURE__ */ factory(name, dependencies, buildLsolve(true));

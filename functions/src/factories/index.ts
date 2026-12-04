@@ -578,7 +578,7 @@ import { createCsSqr } from '../algebra/sparse/csSqr.js';
 import { createCsSymperm } from '../algebra/sparse/csSymperm.js';
 
 // algebra/solver
-import { createLsolve } from '../algebra/solver/lsolve.js';
+import { createLsolve, createLsolveForCompat } from '../algebra/solver/lsolve.js';
 import { createLsolveAll } from '../algebra/solver/lsolveAll.js';
 import { createUsolve } from '../algebra/solver/usolve.js';
 import { createUsolveAll } from '../algebra/solver/usolveAll.js';
@@ -595,7 +595,7 @@ import { createCatalan } from '../combinatorics/catalan.js';
 
 // matrix
 import { createConcatForCompat, createConcat } from '../matrix/concat.js';
-import { createInv } from '../matrix/inv.js';
+import { createInv, createInvForCompat } from '../matrix/inv.js';
 import { createMapSlices, createCompatMapSlices } from '../matrix/mapSlices.js';
 import { createCompatResize, createResize } from '../matrix/resize.js';
 import { createSubset } from '../matrix/subset.js';
@@ -1379,7 +1379,7 @@ import { createColumn } from '../matrix/column.js';
 import { createRow } from '../matrix/row.js';
 import { createCross } from '../matrix/cross.js';
 import { createDiff } from '../matrix/diff.js';
-import { createSqrtm } from '../matrix/sqrtm.js';
+import { createSqrtm, createSqrtmForCompat } from '../matrix/sqrtm.js';
 import { createLup } from '../algebra/decomposition/lup.js';
 import { createSlu } from '../algebra/decomposition/slu.js';
 import { createCsChol } from '../algebra/sparse/csChol.js';
@@ -3168,7 +3168,7 @@ const createSelectedMultinomial = /* #__PURE__ */ factory(
 const createSelectedSqrtm: typeof createSqrtm = /* #__PURE__ */ factory(
   'sqrtm',
   createSqrtm.dependencies.filter((dependency) => dependency !== 'matrix'),
-  (deps: Record<string, unknown>) => createSqrtm({ ...deps, matrix: factoryScope.matrix })
+  (deps: Record<string, unknown>) => createSqrtmForCompat({ ...deps, matrix: factoryScope.matrix })
 );
 
 function selectedStatisticsDispatcher(
@@ -3955,7 +3955,7 @@ function compatFactoryExports(): {
     createLog,
     createNthRoots,
     createDistance,
-    createLsolve,
+    createLsolve: createLsolveForCompat,
     createUsolve,
     createLsolveAll,
     createUsolveAll,
@@ -4000,7 +4000,7 @@ function compatFactoryExports(): {
     createCount,
     createMultiply: createSelectedMultiply,
     createDet,
-    createInv,
+    createInv: createInvForCompat,
     createPow,
     createCross,
     createDotPow,
@@ -4319,7 +4319,8 @@ export const factory_compatBridge = {
   createFactoryInstance: createFactoryInstance as (
     factories: unknown,
     config?: NonNullable<Parameters<typeof createFactoryInstance>[1]>,
-    selfScoped?: WeakSet<object>
+    selfScoped?: WeakSet<object>,
+    importedFactories?: Record<string, unknown>
   ) => unknown,
   compatFactoryExports,
   partitionSelectInPlace,

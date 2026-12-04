@@ -91,9 +91,8 @@ const dependencies = [
   'abs',
 ];
 
-export const createInv = /* #__PURE__ */ factory(
-  name,
-  dependencies,
+const buildInv =
+  (plainErrors: boolean) =>
   ({
     typed,
     matrix,
@@ -105,6 +104,13 @@ export const createInv = /* #__PURE__ */ factory(
     identity,
     abs,
   }: Dependencies) => {
+    function failure(): Error {
+      const message = 'Cannot calculate inverse, determinant is zero';
+      return plainErrors
+        ? new Error(message)
+        : new NumericError({ reason: 'singular', fn: name, message });
+    }
+
     /**
      * Calculate the inverse of a square matrix.
      *
@@ -240,22 +246,14 @@ export const createInv = /* #__PURE__ */ factory(
         // this is a 1 x 1 matrix
         value = mat[0][0];
         if (isExactZero(value)) {
-          throw new NumericError({
-            reason: 'singular',
-            fn: 'inv',
-            message: 'Cannot calculate inverse, determinant is zero',
-          });
+          throw failure();
         }
         return [[divideScalar(1, value)]];
       } else if (rows === 2) {
         // this is a 2 x 2 matrix
         const d = det(mat);
         if (isExactZero(d)) {
-          throw new NumericError({
-            reason: 'singular',
-            fn: 'inv',
-            message: 'Cannot calculate inverse, determinant is zero',
-          });
+          throw failure();
         }
         return [
           [divideScalar(mat[1][1], d), divideScalar(unaryMinus(mat[0][1]), d)],
@@ -292,11 +290,7 @@ export const createInv = /* #__PURE__ */ factory(
             r++;
           }
           if (isExactZero(ABig)) {
-            throw new NumericError({
-              reason: 'singular',
-              fn: 'inv',
-              message: 'Cannot calculate inverse, determinant is zero',
-            });
+            throw failure();
           }
           r = rBig;
           if (r !== c) {
@@ -344,5 +338,8 @@ export const createInv = /* #__PURE__ */ factory(
         return B;
       }
     }
-  }
-);
+  };
+
+export const createInv = /* #__PURE__ */ factory(name, dependencies, buildInv(false));
+/** Build the compatibility solver with caller-supplied dependencies and plain numerical errors. */
+export const createInvForCompat = /* #__PURE__ */ factory(name, dependencies, buildInv(true));
