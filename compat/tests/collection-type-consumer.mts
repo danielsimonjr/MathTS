@@ -21,6 +21,8 @@ import {
   type BigNumber,
   type MathArray,
   type MathCollection,
+  type MathType,
+  unit,
   type Matrix,
   type MatrixStorageFormat,
 } from '@danielsimonjr/mathts-compat';
@@ -88,3 +90,15 @@ for (const roundValue of [ceil, floor, fix, round, create(all).round]) {
 const polar: PolarCoordinates = complex(3, 4).toPolar();
 export const rectangular: Complex = complex(polar);
 export const configuredPolar: PolarCoordinates = create(all).complex(polar).toPolar();
+
+export const mathValues: MathType[] = [
+  1,
+  2n,
+  rational,
+  bignumber('2'),
+  unit('m'),
+  [1, 2],
+  numericMatrix,
+];
+// @ts-expect-error Strings are outside the public numeric and unit value union.
+export const textValue: MathType = '2';
