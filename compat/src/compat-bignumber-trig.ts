@@ -274,17 +274,24 @@ export function compatDecimalAtan2Boundary(
   fallbackPrecision: number
 ): string {
   const precision = precisionOfClass(instanceCtor, fallbackPrecision);
-  // Preserve Decimal's precision-limit errors for its fixed π table.
-  if (precision > 1021) return decimalClassAt(precision, instanceCtor).atan2(y, x).valueOf();
   const ordinate = NativeBigNumber.from(y);
   let abscissa = NativeBigNumber.from(x);
-  if (ordinate.isZero() && abscissa.isZero() && hasNegativeSign(x)) {
+  const negativeY = hasNegativeSign(y);
+  const negativeX = hasNegativeSign(x);
+  if (ordinate.isNaN() || abscissa.isNaN()) return 'NaN';
+  if (ordinate.isFinite() && !negativeX && (ordinate.isZero() || abscissa.isInfinite())) {
+    return negativeY ? '-0' : '0';
+  }
+  // At these boundaries any remaining result needs π. Decimal's table ends at 1025 digits.
+  if (precision > 1025) throw new Error('[DecimalError] Precision limit exceeded');
+  if (precision > 1021) return decimalClassAt(precision, instanceCtor).atan2(y, x).valueOf();
+  if (ordinate.isZero() && abscissa.isZero() && negativeX) {
     abscissa = NativeBigNumber.from(-1);
   }
   const angle = runWithConfig({ precision }, () => NativeBigNumber.atan2(ordinate, abscissa));
   const text = angle.toString();
   if (angle.isNaN()) return text;
-  return hasNegativeSign(y) && (ordinate.isZero() || angle.isZero()) ? '-' + text : text;
+  return negativeY && (ordinate.isZero() || angle.isZero()) ? '-' + text : text;
 }
 
 function hasNegativeSign(value: string | number): boolean {

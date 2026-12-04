@@ -34,3 +34,35 @@ it('keeps the MathJS precision-limit error for a fractional turn', () => {
     '[DecimalError] Precision limit exceeded'
   );
 });
+
+it.each([1022, 1025, 1026])(
+  'matches the BigNumber atan2 precision boundary at %d digits',
+  (precision) => {
+    const actual = compat.create(compat.all, { precision });
+    const reference = oracle.create(oracle.all, { precision });
+    const values = ['-Infinity', '-1', '-0', '0', '1', 'Infinity', 'NaN'];
+    const observe = (call: () => unknown) => {
+      try {
+        return String((call() as { valueOf(): string }).valueOf());
+      } catch (error) {
+        if (!(error instanceof Error)) throw error;
+        return [error.constructor, error.message];
+      }
+    };
+    for (const y of values) {
+      for (const x of values) {
+        if (Math.abs(Number(y)) === 1 && Math.abs(Number(x)) === 1) continue;
+        const expected = observe(() =>
+          Reflect.apply(reference.atan2, reference, [
+            reference.bignumber(y),
+            reference.bignumber(x),
+          ])
+        );
+        expect(
+          observe(() => actual.atan2(actual.bignumber(y), actual.bignumber(x))),
+          `${y}, ${x}`
+        ).toEqual(expected);
+      }
+    }
+  }
+);
