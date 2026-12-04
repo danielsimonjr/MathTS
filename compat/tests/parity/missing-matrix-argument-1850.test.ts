@@ -28,3 +28,31 @@ it('reports the missing second argument from the compatible matrix signatures', 
     }
   }
 });
+
+it('reports missing atan2 arguments before attempting Fraction conversion', () => {
+  for (const [actual, oracle] of [
+    [compat, mathjs],
+    [compat.create(compat.all), mathjs.create(mathjs.all)],
+  ] as const) {
+    expect(diagnostic(actual.atan2, Reflect.apply(actual.fraction, actual, [1, 3]))).toEqual(
+      diagnostic(oracle.atan2, Reflect.apply(oracle.fraction, oracle, [1, 3]))
+    );
+  }
+});
+
+it('preserves the signal adapter collection order for missing second arguments', () => {
+  for (const [actual, oracle] of [
+    [compat, mathjs],
+    [compat.create(compat.all), mathjs.create(mathjs.all)],
+  ] as const) {
+    for (const name of ['freqz', 'zpk2tf'] as const) {
+      for (const [value, reference] of [
+        [[], []],
+        [actual.matrix([[1]]), oracle.matrix([[1]])],
+        [actual.sparse([[1]]), oracle.sparse([[1]])],
+      ]) {
+        expect(diagnostic(actual[name], value)).toEqual(diagnostic(oracle[name], reference));
+      }
+    }
+  }
+});

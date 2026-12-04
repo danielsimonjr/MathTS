@@ -986,7 +986,8 @@ export function createCompatInstance(
               mathFunctions.runWithConfig(currentConfig, operation),
               instanceBigNumberClass
             ),
-        })
+        }),
+        2
       );
     })(),
 
