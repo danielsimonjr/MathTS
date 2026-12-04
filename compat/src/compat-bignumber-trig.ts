@@ -26,7 +26,11 @@ import {
   compatDecimalText,
   type CompatDecimalBigNumberCtor,
 } from './bignumber.js';
-import { INSTANCE_PRECISION_GETTER, instanceConfigScope } from './compat-bignumber-instance.js';
+import {
+  INSTANCE_PRECISION_GETTER,
+  instanceConfigScope,
+  isValidInstancePrecision,
+} from './compat-bignumber-instance.js';
 import { copyTrigFunctionSurface } from './compat-trig-complex.js';
 import { decimalRoundingFromCode } from '@danielsimonjr/mathts-core/internal';
 
@@ -218,6 +222,32 @@ export function createCompatBigNumberTrigWrap(
       const result = NativeBigNumber.from(text)[compute.terminalMethod]();
       // Native decimals canonicalize zero. Odd functions preserve its sign.
       return new resultCtor(text === '-0' && result.isZero() ? '-0' : result);
+    }
+    if (
+      compute === COMPAT_BIGNUMBER_TRIG.cosh &&
+      operand instanceof CompatBigNumber &&
+      operand.e < 0
+    ) {
+      const { rounding, minE, maxE } = operandCtor as typeof CompatBigNumber;
+      // For |x| < 1, 0 < cosh(x) - 1 < x². Here x² < 10^-precision,
+      // well below half the distance to the next representable number above one.
+      if (
+        minE === -9e15 &&
+        maxE === 9e15 &&
+        // Keep the reduced argument and its first two even powers inside Decimal's range.
+        4 * (operand.e - 10) > minE &&
+        operandPrec + operand.significantDigits() + 4 <= 1e9 &&
+        isValidInstancePrecision(operandPrec) &&
+        isValidInstancePrecision(instancePrec) &&
+        Number.isInteger(rounding) &&
+        rounding >= 1 &&
+        rounding <= 8 &&
+        rounding !== 2 &&
+        Number.isFinite(Number(text)) &&
+        2 * (NativeBigNumber.from(text).e + 1) <= -operandPrec
+      ) {
+        return new resultCtor(1);
+      }
     }
     const Operand = decimalClassAt(operandPrec, operandCtor);
     const result = compute.run(new Operand(text), decimalClassAt(instancePrec, instanceCtor));
