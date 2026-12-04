@@ -17,6 +17,20 @@ it('matches MathJS name and arity descriptors on the built named function export
   }
 });
 
+it('clones matrices through the direct typed signature on full instances', () => {
+  const left = compat.create(compat.all);
+  const right = mathjs.create(mathjs.all);
+  type Signatures = Record<string, (data: unknown) => { toJSON(): unknown }>;
+  const actual = Reflect.get(left.clone, 'signatures') as Signatures;
+  const expected = Reflect.get(right.clone, 'signatures') as Signatures;
+  expect(Object.keys(actual)).toEqual(Object.keys(expected));
+  const source = left.sparse([[0, 2]]);
+  const result = actual.any(source);
+  expect(result).not.toBe(source);
+  expect(result.toJSON()).toEqual(expected.any(right.sparse([[0, 2]])).toJSON());
+  expect(result).toBeInstanceOf(left.SparseMatrix);
+});
+
 it('matches MathJS constructor names and lengths on named exports and instances', () => {
   const constructors = Object.entries(mathjs).filter(
     ([name, value]) => /^[A-Z]/.test(name) && typeof value === 'function'
