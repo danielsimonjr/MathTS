@@ -53,12 +53,17 @@ const immutableDenseResultMethods = [
   'transpose',
 ];
 
-/** Apply the default dense constructor's result behavior to an immutable subclass. */
+/** Give a fresh immutable factory class the supplied dense constructor and result ownership. */
 export function ownSelectedImmutableDenseResults(prototype: object, DenseMatrix: unknown): void {
   if (typeof DenseMatrix !== 'function') return;
-  const descriptor = Object.getOwnPropertyDescriptor(DenseMatrix, MATRIX_RESULT_PROTOTYPE);
-  if (descriptor)
-    ownMatrixResults(prototype, prototype, descriptor.value, immutableDenseResultMethods);
+  Reflect.deleteProperty(prototype, 'constructor');
+  if (!Object.hasOwn(DenseMatrix, MATRIX_RESULT_PROTOTYPE)) return;
+  const empty = Reflect.construct(DenseMatrix, []);
+  for (const field of ['_data', '_size', '_datatype']) {
+    const descriptor = Object.getOwnPropertyDescriptor(empty, field);
+    if (descriptor) Object.defineProperty(prototype, field, descriptor);
+  }
+  ownMatrixResults(prototype, prototype, DenseMatrix.prototype, immutableDenseResultMethods);
 }
 
 type SparseBignumberFn = (value: unknown) => unknown;
