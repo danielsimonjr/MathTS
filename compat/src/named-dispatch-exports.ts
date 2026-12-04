@@ -93,7 +93,7 @@ export const namedForEach: Reexports['forEach'] = /* #__PURE__ */ forward('forEa
 export const namedMap: Reexports['map'] = /* #__PURE__ */ forward('map');
 
 /** Named matrix construction with compatibility callback dispatch. */
-export const namedMatrixFromFunction: Reexports['matrixFromFunction'] =
+export const namedMatrixFromFunction: import('./collection-types.js').CompatMatrixFromFunction =
   /* #__PURE__ */ forward('matrixFromFunction');
 
 /** Named `mapSlices` with compatibility instance dispatch. */

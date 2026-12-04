@@ -13545,6 +13545,9 @@
       "MatrixDependencies": {
         "kind": "object"
       },
+      "MatrixFromFunctionCallback": {
+        "kind": "type"
+      },
       "MatrixStorageFormat": {
         "kind": "type"
       },

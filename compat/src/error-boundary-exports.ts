@@ -13,6 +13,7 @@
  * adapter is defined.
  */
 import * as mathFunctions from '@danielsimonjr/mathts-functions';
+import type { CompatMatrixSlice } from './collection-types.js';
 import { sharedKernelFunction } from './mathjs-shared-kernel.js';
 import { deepMap } from '@danielsimonjr/mathts-core/internal';
 import { createCompatGamma } from './gamma.js';
@@ -27,9 +28,10 @@ function typedBoundary<F extends (...args: never[]) => unknown>(fn: F): F {
   return setFunctionMetadata(withMathjsErrors(fn), 'length', 2);
 }
 
-const columnBoundary: typeof mathFunctions.column = /* #__PURE__ */ typedBoundary(
-  /* #__PURE__ */ withNamedTypedErrors(mathFunctions.column, sharedKernelFunction)
-);
+const columnBoundary: CompatMatrixSlice<typeof mathFunctions.column> =
+  /* #__PURE__ */ typedBoundary(
+    /* #__PURE__ */ withNamedTypedErrors(mathFunctions.column, sharedKernelFunction)
+  ) as CompatMatrixSlice<typeof mathFunctions.column>;
 const factorialBoundary: typeof mathFunctions.factorial = /* #__PURE__ */ (() => {
   const typed = createDefaultCompatRegistry() as ReturnType<
     typeof mathFunctions.factory_compatBridge.createCompatTyped
@@ -63,9 +65,9 @@ const lusolveBoundary: typeof mathFunctions.lusolve = /* #__PURE__ */ typedBound
   mathFunctions.lusolve
 );
 const pinvBoundary: typeof mathFunctions.pinv = /* #__PURE__ */ typedBoundary(mathFunctions.pinv);
-const rowBoundary: typeof mathFunctions.row = /* #__PURE__ */ typedBoundary(
+const rowBoundary: CompatMatrixSlice<typeof mathFunctions.row> = /* #__PURE__ */ typedBoundary(
   /* #__PURE__ */ withNamedTypedErrors(mathFunctions.row, sharedKernelFunction)
-);
+) as CompatMatrixSlice<typeof mathFunctions.row>;
 const sluBoundary: typeof mathFunctions.slu = /* #__PURE__ */ typedBoundary(mathFunctions.slu);
 const sqrtmBoundary: typeof mathFunctions.sqrtm = /* #__PURE__ */ typedBoundary(
   mathFunctions.sqrtm

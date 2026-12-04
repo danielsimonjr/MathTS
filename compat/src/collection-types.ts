@@ -1,5 +1,5 @@
 import type { Complex, UnitInstance } from '@danielsimonjr/mathts-core';
-import type { BridgeMatrix, matrix } from '@danielsimonjr/mathts-functions';
+import type { BridgeMatrix, matrix, matrixFromFunction } from '@danielsimonjr/mathts-functions';
 import type { BigNumber } from './bignumber.js';
 import type { mathjsFractionClass as Fraction } from './mathjs-fraction-class.js';
 
@@ -35,3 +35,57 @@ export type CompatMatrixFactory = {
     format?: MatrixStorageFormat
   ): CollectionMatrix<T>;
 } & typeof matrix;
+
+/** The coordinate passed to the matrix generator is always a zero-based number array. */
+export type MatrixFromFunctionCallback<T extends MathScalarType> = (index: number[]) => T;
+
+/** Numeric array sizes return arrays. Matrix sizes and explicit formats return matrices. */
+export type CompatMatrixFromFunction = {
+  (size: [number], generate: MatrixFromFunctionCallback<number>): number[];
+  (size: [number, number], generate: MatrixFromFunctionCallback<number>): number[][];
+  (size: number[], generate: MatrixFromFunctionCallback<number>): MathArray<number>;
+  (
+    size: CollectionMatrix<number>,
+    generate: MatrixFromFunctionCallback<MathNumericType>
+  ): CollectionMatrix;
+  (
+    size: number[] | CollectionMatrix<number>,
+    generate: MatrixFromFunctionCallback<MathNumericType>,
+    format: MatrixStorageFormat,
+    datatype?: string
+  ): CollectionMatrix;
+  (
+    size: number[] | CollectionMatrix<number>,
+    format: MatrixStorageFormat,
+    generate: MatrixFromFunctionCallback<MathNumericType>
+  ): CollectionMatrix;
+} & typeof matrixFromFunction;
+
+/** Extracting a row or column from a matrix preserves its element type. */
+export type CompatMatrixSlice<F> = (<T>(
+  data: CollectionMatrix<T>,
+  index: number
+) => CollectionMatrix<T>) &
+  F;
+
+type BuilderVector = unknown[] | CollectionMatrix<unknown>;
+type VectorElement<V> =
+  V extends CollectionMatrix<infer T>
+    ? T
+    : V extends (infer T)[][]
+      ? T
+      : V extends (infer T)[]
+        ? T
+        : never;
+type ArrayOperands<V extends BuilderVector[]> = {
+  [I in keyof V]: V[I] extends unknown[] ? true : false;
+};
+
+/** All-matrix inputs yield a matrix. An array in any position yields a nested array. */
+export type CompatVectorBuilder = <V extends [BuilderVector, ...BuilderVector[]]>(
+  ...vectors: V
+) => V extends CollectionMatrix<unknown>[]
+  ? CollectionMatrix<VectorElement<V[number]>>
+  : true extends ArrayOperands<V>[number]
+    ? VectorElement<V[number]>[][]
+    : VectorElement<V[number]>[][] | CollectionMatrix<VectorElement<V[number]>>;
