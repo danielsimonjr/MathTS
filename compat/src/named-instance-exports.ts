@@ -1,4 +1,11 @@
 import type {
+  CompatAccessorNode,
+  CompatAssignmentNode,
+  CompatBlockNode,
+  CompatConditionalNode,
+  CompatFunctionAssignmentNode,
+  CompatIndexNode,
+  CompatObjectNode,
   CompatArrayNode,
   CompatConstantNode,
   CompatOperatorNode,
@@ -270,22 +277,41 @@ export const Node: Symbols['Node'] = /* #__PURE__ */ namedClass('Node', null);
 function namedAstClass<K extends keyof Symbols>(name: K): Symbols[K] {
   return namedClass(name, Node);
 }
+/** A property or subset access on an expression. */
+export type AccessorNode<T extends MathNode = MathNode> = CompatAccessorNode<T>;
 export const AccessorNode: Symbols['AccessorNode'] = /* #__PURE__ */ namedAstClass('AccessorNode');
 /** A MathJS-compatible array expression with ordered child nodes. */
 export type ArrayNode<TItems extends MathNode[] = MathNode[]> = CompatArrayNode<TItems>;
 export const ArrayNode: Symbols['ArrayNode'] = /* #__PURE__ */ namedAstClass('ArrayNode');
+/** An assignment with its target and assigned expression. */
+export type AssignmentNode<T extends MathNode = MathNode> = CompatAssignmentNode<T>;
 export const AssignmentNode: Symbols['AssignmentNode'] =
   /* #__PURE__ */ namedAstClass('AssignmentNode');
+/** A sequence of expressions and their visibility flags. */
+export type BlockNode<T extends MathNode = MathNode> = CompatBlockNode<T>;
 export const BlockNode: Symbols['BlockNode'] = /* #__PURE__ */ namedAstClass('BlockNode');
+/** A conditional expression with its two result branches. */
+export type ConditionalNode<
+  C extends MathNode = MathNode,
+  Y extends MathNode = MathNode,
+  N extends MathNode = MathNode,
+> = CompatConditionalNode<C, Y, N>;
 export const ConditionalNode: Symbols['ConditionalNode'] =
   /* #__PURE__ */ namedAstClass('ConditionalNode');
 /** A MathJS-compatible constant expression node. */
 export type ConstantNode<T extends ConstantValue = number> = CompatConstantNode<T>;
 export const ConstantNode: Symbols['ConstantNode'] = /* #__PURE__ */ namedAstClass('ConstantNode');
+/** A function definition with its expression body. */
+export type FunctionAssignmentNode<T extends MathNode = MathNode> = CompatFunctionAssignmentNode<T>;
 export const FunctionAssignmentNode: Symbols['FunctionAssignmentNode'] =
   /* #__PURE__ */ namedAstClass('FunctionAssignmentNode');
 export const FunctionNode: Symbols['FunctionNode'] = /* #__PURE__ */ namedAstClass('FunctionNode');
+/** The dimension expressions used for indexing. */
+export type IndexNode<T extends MathNode[] = MathNode[]> = CompatIndexNode<T>;
 export const IndexNode: Symbols['IndexNode'] = /* #__PURE__ */ namedAstClass('IndexNode');
+/** An object literal with expression-valued properties. */
+export type ObjectNode<T extends Record<string, MathNode> = Record<string, MathNode>> =
+  CompatObjectNode<T>;
 export const ObjectNode: Symbols['ObjectNode'] = /* #__PURE__ */ namedAstClass('ObjectNode');
 /** A MathJS-compatible operator expression node. */
 export type OperatorNode<

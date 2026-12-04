@@ -1,5 +1,6 @@
 import type {
   CompatArrayNode,
+  CompoundNodeConstructors,
   CompatParenthesisNode,
   CompatRangeNode,
   CompatSymbolNode,
@@ -253,6 +254,10 @@ const checkNames = [
 ] as const;
 
 type CompatNodeChecks = {
+  [K in keyof CompoundNodeConstructors as `is${K}`]: (
+    value: unknown
+  ) => value is InstanceType<CompoundNodeConstructors[K]>;
+} & {
   isNode(value: unknown): value is MathNode;
   isArrayNode(value: unknown): value is CompatArrayNode;
   isSymbolNode(value: unknown): value is CompatSymbolNode;
@@ -272,9 +277,14 @@ const compatChecks = Object.fromEntries(
   checkNames.map((name) => [name, checks[name]])
 ) as CompatChecks;
 
+type FactoryConstructors = typeof factory_compatBridge.constructors;
+type FactoryConstructorSurfaces = Omit<FactoryConstructors, keyof CompoundNodeConstructors> & {
+  [K in keyof CompoundNodeConstructors]: Pick<FactoryConstructors[K], keyof FactoryConstructors[K]>;
+};
+
 /** Mathjs host API names that are independent of a particular instance. */
 export const instanceSymbols: TypedNodeConstructors &
-  typeof factory_compatBridge.constructors &
+  FactoryConstructorSurfaces &
   NativeCompatSymbols &
   CompatChecks = {
   ...(constructors as typeof constructors & TypedNodeConstructors),
