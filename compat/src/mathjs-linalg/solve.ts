@@ -5,6 +5,7 @@
  * mathjs skips a zero right-hand entry before it looks at the pivot, so a singular system
  * whose matching right-hand entries are zero has a solution; `lusolve` inherits that.
  */
+import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
 import {
   arraySize,
   formatGeneric as format,
@@ -487,22 +488,6 @@ function createSolveAll(fnName: 'lsolveAll' | 'usolveAll', forward: boolean): Li
 export const createLsolveAll: LinalgFactory = /* #__PURE__ */ createSolveAll('lsolveAll', true);
 export const createUsolveAll: LinalgFactory = /* #__PURE__ */ createSolveAll('usolveAll', false);
 
-/** mathjs `csIpvec`: `x[p[k]] = b[k]`. */
-function csIpvec<T>(p: number[] | null | undefined, b: T[]): T[] {
-  const n = b.length;
-  const x: T[] = [];
-  if (p) {
-    for (let k = 0; k < n; k++) {
-      x[p[k]] = b[k];
-    }
-  } else {
-    for (let k = 0; k < n; k++) {
-      x[k] = b[k];
-    }
-  }
-  return x;
-}
-
 interface LusolveDependencies {
   typed: Typed;
   matrix: MatrixFn;
@@ -524,6 +509,7 @@ export const createLusolve: LinalgFactory = /* #__PURE__ */ factory(
   'lusolve',
   ['typed', 'matrix', 'lup', 'slu', 'usolve', 'lsolve', 'DenseMatrix'],
   ({ typed, matrix, lup, slu, usolve, lsolve, DenseMatrix }: LusolveDependencies) => {
+    const { csIpvec } = factory_compatBridge.sparseFactories;
     const solveValidation = createSolveValidation(DenseMatrix);
 
     function toMatrix(a: unknown): Dense | Sparse {

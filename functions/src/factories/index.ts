@@ -1384,6 +1384,7 @@ import { createLup } from '../algebra/decomposition/lup.js';
 import { createSlu } from '../algebra/decomposition/slu.js';
 import { createCsChol } from '../algebra/sparse/csChol.js';
 import { createCsLu } from '../algebra/sparse/csLu.js';
+import { csIpvec } from '../algebra/sparse/csIpvec.js';
 import { createCsSpsolve } from '../algebra/sparse/csSpsolve.js';
 import { createSpaClass } from '../type/matrix/Spa.js';
 import { createIntersect, createSelectedIntersect } from '../geometry/intersect.js';
@@ -4278,10 +4279,10 @@ export const factory_compatBridge = {
    */
   liveConfig: factoryScope.config as ConfigOptions,
   /**
-   * The CSparse symbolic analysis and numeric LU factories. `slu` of the compatibility package
-   * builds them against its own scalar functions; they are not factories of a mathjs bundle.
+   * CSparse analysis, factorization and permutation used by the compatibility solvers.
    */
   sparseFactories: {
+    csIpvec,
     createCsSqr: createCsSqr as FactoryFunction<
       Record<string, unknown>,
       (...args: unknown[]) => unknown
