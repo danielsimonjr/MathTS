@@ -39,7 +39,7 @@ import {
 } from '@danielsimonjr/mathts-compat';
 
 import { max, median, min, mode, unit as makeUnit, type Unit } from '@danielsimonjr/mathts-compat';
-import { std, variance } from '@danielsimonjr/mathts-compat';
+import { add, std, subtract, variance } from '@danielsimonjr/mathts-compat';
 
 import { concat as joinCollections } from '@danielsimonjr/mathts-compat';
 
@@ -215,3 +215,11 @@ export const instanceSubscript: Index = create(all).index('property');
 export function readIndex(candidate: unknown): Index | undefined {
   return isIndex(candidate) ? candidate : undefined;
 }
+
+export const addedNumberMatrix: Matrix<number> = add(numericMatrix, numericMatrix);
+export const subtractedNumberMatrix: Matrix<number> = subtract(numericMatrix, numericMatrix);
+export const configuredMatrixSum: Matrix<number> = create(all).add(numericMatrix, numericMatrix);
+export const configuredMatrixDifference: Matrix<number> = create(all).subtract(
+  numericMatrix,
+  numericMatrix
+);
