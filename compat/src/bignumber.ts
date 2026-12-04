@@ -28,6 +28,7 @@ type DecimalInput = ConstructorParameters<typeof NativeBigNumber>[0];
 export const decimalExponentBound = 9e15;
 
 const cloneValues = new WeakSet<NativeBigNumber>();
+
 /** Format the terminating Decimal display case after its leading coefficient word is deleted. */
 function leadingHoleText(words: number[], e: number, expNeg: number, expPos: number) {
   if (!Number.isSafeInteger(e)) return undefined;
@@ -966,13 +967,15 @@ for (const op of ['add', 'subtract', 'multiply', 'divide'] as const) {
       const right = arg instanceof CompatBigNumber ? arg : undefined;
       let ctor: typeof CompatBigNumber | undefined;
       let leftHole = hasSingleCoefficientHole(this.d);
+      const words = op !== 'divide' ? right?.d : undefined;
       if (
-        op !== 'divide' &&
-        right?.d?.[0] &&
+        right &&
+        words &&
+        (words[0] || (words.length === 1 && words[0] === 0)) &&
         hasValidLeadingCoefficientHole(this.d) &&
         (this.s === 1 || this.s === -1) &&
         (right.s === 1 || right.s === -1) &&
-        !(right.d as (number | undefined)[]).includes(undefined)
+        !(words as (number | undefined)[]).includes(undefined)
       ) {
         ctor = this.constructor as typeof CompatBigNumber;
         if (right.e >= ctor.minE && right.e <= ctor.maxE) {
@@ -1019,6 +1022,7 @@ for (const op of ['add', 'subtract', 'multiply', 'divide'] as const) {
       }
       if (otherSign !== holeSign) return new Ctor(Ctor.rounding === 3 ? -0 : 0);
       if (rightHole) return new Ctor(otherSign < 0 ? -0 : 0);
+      if (hole.d!.length > 1) return decimalPrototype.toSignificantDigits.call(hole);
       const copy = new Ctor(sign);
       copy.e = hole.e;
       delete copy.d![0];
