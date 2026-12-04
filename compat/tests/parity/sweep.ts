@@ -400,13 +400,16 @@ export async function docsExamples(): Promise<{
   return { total, perName };
 }
 
-export function sweepDocs(perName: Map<string, string[]>): {
+export function sweepDocs(
+  perName: Map<string, string[]>,
+  configs = DOC_CONFIGS
+): {
   labels: Set<string>;
   total: number;
 } {
   const labels = new Set<string>();
   let total = 0;
-  for (const config of DOC_CONFIGS) {
+  for (const config of configs) {
     const configTag = JSON.stringify(config);
     for (const [fnName, examples] of perName) {
       // Stateful doc examples (e.g. `config({number: "Fraction"})`) mutate the instance.
