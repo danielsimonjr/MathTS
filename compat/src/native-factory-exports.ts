@@ -8,10 +8,7 @@ import { compatFractionFnExport } from './mathjs-compat-fraction.js';
 import { createTyped as createMathjsRegistry } from './mathjs-linalg/typed.js';
 import { installMathjsFactoryTypedErrors, toMathjsTypedError } from './mathjs-typed-errors.js';
 import { CompatComplexBase } from './mathjs-complex-prototype.js';
-import {
-  type BigNumber as NativeBigNumber,
-  type Complex,
-} from '@danielsimonjr/mathts-core';
+import { type BigNumber as NativeBigNumber, type Complex } from '@danielsimonjr/mathts-core';
 import { compatTrigSignatures } from './complex-trig-signatures.js';
 import {
   editSignatureTable,
