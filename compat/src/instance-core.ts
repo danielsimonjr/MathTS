@@ -956,6 +956,15 @@ export function createCompatInstance(
     Object.defineProperty(ImmutableDenseMatrix.prototype, COMPAT_MATRIX_WRAPPER, {
       value: 'immutable',
     });
+    const immutableSubset = ImmutableDenseMatrix.prototype.subset;
+    Object.defineProperty(ImmutableDenseMatrix.prototype, 'subset', {
+      value: function subset(_index: unknown, _replacement?: unknown, _defaultValue?: unknown) {
+        const result = Reflect.apply(immutableSubset, this, arguments);
+        return result instanceof ImmutableDenseMatrix
+          ? removeCompatImmutableOwnMarkers(result)
+          : result;
+      },
+    });
     instanceMatrixCtors.ImmutableDenseMatrix = new Proxy(ImmutableDenseMatrix, {
       apply() {
         throw new SyntaxError(NEW_OPERATOR_MESSAGE);
