@@ -510,63 +510,14 @@ export function createCompatIntersect(deps: CompatIntersectDeps): GeometryTypedF
     return [addScalar(multiplyScalar(d1[0], t), o1[0]), addScalar(multiplyScalar(d1[1], t), o1[1])];
   }
 
-  /** `(a - b)*(c - d) + (e - f)*(g - h) + (i - j)*(k - l)` */
-  function intersect3dHelper(
-    a: Scalar,
-    b: Scalar,
-    c: Scalar,
-    d: Scalar,
-    e: Scalar,
-    f: Scalar,
-    g: Scalar,
-    h: Scalar,
-    i: Scalar,
-    j: Scalar,
-    k: Scalar,
-    l: Scalar
-  ): Scalar {
-    const add1 = multiplyScalar(subtract(a, b), subtract(c, d));
-    const add2 = multiplyScalar(subtract(e, f), subtract(g, h));
-    const add3 = multiplyScalar(subtract(i, j), subtract(k, l));
-    return addScalar(addScalar(add1, add2), add3);
-  }
-
-  function intersect3d(
-    x1: Scalar,
-    y1: Scalar,
-    z1: Scalar,
-    x2: Scalar,
-    y2: Scalar,
-    z2: Scalar,
-    x3: Scalar,
-    y3: Scalar,
-    z3: Scalar,
-    x4: Scalar,
-    y4: Scalar,
-    z4: Scalar
-  ): Scalar[] | null {
-    const d1343 = intersect3dHelper(x1, x3, x4, x3, y1, y3, y4, y3, z1, z3, z4, z3);
-    const d4321 = intersect3dHelper(x4, x3, x2, x1, y4, y3, y2, y1, z4, z3, z2, z1);
-    const d1321 = intersect3dHelper(x1, x3, x2, x1, y1, y3, y2, y1, z1, z3, z2, z1);
-    const d4343 = intersect3dHelper(x4, x3, x4, x3, y4, y3, y4, y3, z4, z3, z4, z3);
-    const d2121 = intersect3dHelper(x2, x1, x2, x1, y2, y1, y2, y1, z2, z1, z2, z1);
-    const numerator = subtract(multiplyScalar(d1343, d4321), multiplyScalar(d1321, d4343));
-    const denominator = subtract(multiplyScalar(d2121, d4343), multiplyScalar(d4321, d4321));
-    if (isZero(denominator)) return null;
-    const ta = divideScalar(numerator, denominator);
-    const tb = divideScalar(addScalar(d1343, multiplyScalar(ta, d4321)), d4343);
-
-    const pax = addScalar(x1, multiplyScalar(ta, subtract(x2, x1)));
-    const pay = addScalar(y1, multiplyScalar(ta, subtract(y2, y1)));
-    const paz = addScalar(z1, multiplyScalar(ta, subtract(z2, z1)));
-    const pbx = addScalar(x3, multiplyScalar(tb, subtract(x4, x3)));
-    const pby = addScalar(y3, multiplyScalar(tb, subtract(y4, y3)));
-    const pbz = addScalar(z3, multiplyScalar(tb, subtract(z4, z3)));
-    if (equalScalar(pax, pbx) && equalScalar(pay, pby) && equalScalar(paz, pbz)) {
-      return [pax, pay, paz];
-    }
-    return null;
-  }
+  const intersect3d = mathFunctions.factory_compatBridge.createLineIntersection3d<Scalar>(
+    addScalar,
+    subtract,
+    multiplyScalar,
+    divideScalar,
+    equalScalar as (left: Scalar, right: Scalar) => boolean,
+    isZero as (value: Scalar) => boolean
+  );
 
   /** mathjs has no parallel-plane case: a zero denominator gives Infinity / NaN. */
   function intersectLinePlane(
@@ -663,20 +614,7 @@ export function createCompatIntersect(deps: CompatIntersectDeps): GeometryTypedF
       if (!is3d(zArr)) {
         throw pointDimensionError(3, 'fourth');
       }
-      return intersect3d(
-        wArr[0],
-        wArr[1],
-        wArr[2],
-        xArr[0],
-        xArr[1],
-        xArr[2],
-        yArr[0],
-        yArr[1],
-        yArr[2],
-        zArr[0],
-        zArr[1],
-        zArr[2]
-      );
+      return intersect3d(wArr, xArr, yArr, zArr);
     }
     throw new TypeError('Arrays with two or three dimensional points expected');
   }
