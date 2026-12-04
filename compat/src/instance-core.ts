@@ -295,7 +295,6 @@ interface MathInstanceOverrides {
   reviver: (key: string, value: unknown) => unknown;
   replacer: (key: string, value: unknown) => unknown;
   subset: (...args: unknown[]) => unknown;
-  index: (...args: unknown[]) => unknown;
   unit: CompatUnitFunction;
   xgcd: NamedXgcd;
 
