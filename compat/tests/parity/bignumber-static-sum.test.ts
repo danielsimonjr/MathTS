@@ -144,12 +144,29 @@ it('sums finite terms natively across custom exponent bounds and rounds once', (
   }
 });
 
-it('defers later zero and nonfinite terms under custom exponent bounds', () => {
+it('uses native sums for later exact zeros under custom exponent bounds', () => {
+  const settings = { minE: -2, maxE: 2, precision: 3 };
+  const actual = compat.create(compat.all).BigNumber;
+  const oracle = Reflect.get(mathjs, 'BigNumber');
+  for (const rounding of [0, 1, 2, 3, 4, 5, 6, 7, 8] as const) {
+    actual.set({ ...settings, rounding });
+    const expected = oracle.clone({ ...settings, rounding });
+    for (const tail of [0, -0, 0n, '0e50', '-0e-50', '0x0', '-0b0']) {
+      for (const first of [0, -0, '0.01', '-0.01', '0.009', 1, -1]) {
+        const inputs = [first, tail];
+        const result = factory_compatBridge.sumDecimal(actual, inputs, nativeOnly);
+        expect(new actual(result).valueOf()).toBe(expected.sum(...inputs).valueOf());
+      }
+    }
+  }
+});
+
+it('defers later underflowed and nonfinite terms under custom exponent bounds', () => {
   const settings = { minE: -2, maxE: 2, precision: 3 };
   const actual = compat.create(compat.all).BigNumber;
   actual.set(settings);
   const expected = Reflect.get(mathjs, 'BigNumber').clone(settings);
-  for (const tail of [0, -0, '0e50', 0.009, -1000, '1e100000', Infinity, NaN]) {
+  for (const tail of [0.009, -1000, '1e100000', Infinity, NaN]) {
     const inputs = [-0.01, tail];
     expect(() => factory_compatBridge.sumDecimal(actual, inputs, nativeOnly)).toThrow(
       'Unexpected fallback'
