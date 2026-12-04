@@ -206,7 +206,6 @@ export {
   namedCompareNatural as compareNatural,
   namedCount as count,
   namedErf as erf,
-  namedGamma as gamma,
   namedNumber as number,
   namedNumeric as numeric,
 } from './named-dispatch-exports.js';

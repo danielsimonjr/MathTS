@@ -1,3 +1,4 @@
+import { createCompatGamma } from './gamma.js';
 import { withShapeBigintDimensions, type ShapeRegistry } from './compat-shape-bigint.js';
 import {
   namedHasNumericValue,
@@ -113,7 +114,6 @@ import * as mathFunctions from '@danielsimonjr/mathts-functions';
 import {
   createCompatArg,
   createCompatErfExpression,
-  createCompatGammaBigNumberGuard,
   keepSurface,
   createForeignScalarConverter,
   FRACTION_TO_BIGNUMBER_ERROR,
@@ -132,7 +132,6 @@ import {
 import {
   createCompatNumeric,
   createCompatRandomInstance,
-  withMatrixMapHintOnUnary,
 } from './mathjs-parity-errors.js';
 import { isComplex } from '@danielsimonjr/mathts-core';
 import { createCompatSubsetG09, installG09BridgeMatrixSubsetPatch } from './mathjs-parity-g09.js';
@@ -680,10 +679,6 @@ export function createCompatInstance(
   }
 
   const compatErf = createCompatErfExpression(mathFunctions.erf as (...args: unknown[]) => unknown);
-  const compatGamma = createCompatGammaBigNumberGuard(
-    mathFunctions.gamma as (...args: unknown[]) => unknown,
-    convertForeignScalar
-  );
   installG09BridgeMatrixSubsetPatch(mathFunctions.matrix([]));
   const compatSubset = createCompatSubsetG09(
     mathFunctions.subset as (...args: never[]) => unknown,
@@ -1163,7 +1158,7 @@ export function createCompatInstance(
     bernoulli: compatBernoulli,
     erf: compatErf,
     factorial: compatFactorial,
-    gamma: withMatrixMapHintOnUnary('gamma', withFractionRejection(compatGamma, 1)),
+    gamma: createCompatGamma(instanceBigNumberClass),
     nthRoots: namedCompatNthRoots,
     // #1587: count of a boolean is the string length; size/inv take one argument.
     count: withCountBoolean(mathFunctions.count),
