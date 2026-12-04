@@ -784,16 +784,6 @@ export function createCompatInstance(
 
   const compatErf = createCompatErfExpression(mathFunctions.erf as (...args: unknown[]) => unknown);
   installG09BridgeMatrixSubsetPatch(mathFunctions.matrix([]));
-  const compatSubset = createCompatSubsetG09(
-    mathFunctions.subset as (...args: never[]) => unknown,
-    {
-      add: mathFunctions.add as (...args: unknown[]) => unknown,
-      zeros: mathFunctions.zeros as (dims: number | number[]) => unknown,
-      matrix: baseShims.matrix as (...args: unknown[]) => unknown,
-      sparse: baseShims.sparse as (...args: unknown[]) => unknown,
-    },
-    () => currentConfig.legacySubset === true
-  );
 
   // G06 (#1554): bernoulli keeps BigNumber / Fraction inputs; compare rejects a Complex
   // operand the mathjs way. All compat-only adapters.
@@ -880,6 +870,22 @@ export function createCompatInstance(
 
   const scopedMatrix = withMatrixConstructorSignatures(
     withSparseFactoryTolerance(baseShims.matrix, readSparseTolerances, true, instanceMatrixCtors)
+  );
+  const scopedSparse = withSparseFactoryTolerance(
+    baseShims.sparse,
+    readSparseTolerances,
+    false,
+    instanceMatrixCtors
+  );
+  const compatSubset = createCompatSubsetG09(
+    mathFunctions.subset as (...args: never[]) => unknown,
+    {
+      add: mathFunctions.add as (...args: unknown[]) => unknown,
+      zeros: mathFunctions.zeros as (dims: number | number[]) => unknown,
+      matrix: scopedMatrix as (...args: unknown[]) => unknown,
+      sparse: scopedSparse as (...args: unknown[]) => unknown,
+    },
+    () => currentConfig.legacySubset === true
   );
   const compatArg = createCompatArg(instanceBigNumberClass);
 
@@ -1008,12 +1014,7 @@ export function createCompatInstance(
     fraction: baseShims.fraction,
     bignumber: scopedBignumber,
     matrix: scopedMatrix,
-    sparse: withSparseFactoryTolerance(
-      baseShims.sparse,
-      readSparseTolerances,
-      false,
-      instanceMatrixCtors
-    ),
+    sparse: scopedSparse,
     // mathjs rejects a BigNumber symbolic order before the numeric kernel.
     // A real SparseMatrix (sparse() clones) reaches that check; a BigNumber
     // order must stay a typed-function TypeError, matching mathjs 15.3.0.
