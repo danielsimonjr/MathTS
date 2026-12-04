@@ -28,6 +28,24 @@ type DecimalInput = ConstructorParameters<typeof NativeBigNumber>[0];
 export const decimalExponentBound = 9e15;
 
 const cloneValues = new WeakSet<NativeBigNumber>();
+/** Format the terminating Decimal display case after its leading coefficient word is deleted. */
+function leadingHoleText(words: number[], e: number, expNeg: number, expPos: number) {
+  if (!Number.isSafeInteger(e)) return undefined;
+  let digits = 'undefined';
+  for (let i = 1; i < words.length; i++) {
+    const word = words[i];
+    if (!Number.isInteger(word) || word < 0 || word >= 1e7) return undefined;
+    if (i === words.length - 1 && word === 0) return undefined;
+    digits += String(word).padStart(7, '0');
+  }
+  digits = digits.replace(/0+$/, '');
+  if (e <= expNeg || e >= expPos)
+    return digits[0] + '.' + digits.slice(1) + 'e' + (e >= 0 ? '+' : '') + e;
+  if (e < 0) return '0.' + '0'.repeat(-e - 1) + digits;
+  if (e + 1 >= digits.length) return digits.padEnd(e + 1, '0');
+  return digits.slice(0, e + 1) + '.' + digits.slice(e + 1);
+}
+
 const negativeZeros = new WeakSet<NativeBigNumber>();
 
 export const decimalNotationDefaults = { toExpNeg: -7, toExpPos: 21 };
@@ -537,6 +555,10 @@ class CompatBigNumber extends NativeBigNumber {
 
   override toString(): string {
     const { toExpNeg, toExpPos } = this.constructor as typeof CompatBigNumber;
+    if (this.d?.length && !(0 in this.d)) {
+      const text = leadingHoleText(this.d, this.e, toExpNeg, toExpPos);
+      if (text !== undefined) return this.s < 0 ? '-' + text : text;
+    }
     const display = decimalFieldDisplayValue(NativeBigNumber, this);
     return super.formatNotation.call(display ?? this, toExpNeg, toExpPos);
   }
@@ -881,7 +903,7 @@ for (const name of Object.getOwnPropertyNames(NativeBigNumber.prototype)) {
 Object.defineProperty(decimalPrototype, 'valueOf', {
   value(this: CompatBigNumber): string {
     const text = this.toString();
-    return negativeZeros.has(this) ? `-${text}` : text;
+    return negativeZeros.has(this) && !text.startsWith('-') ? `-${text}` : text;
   },
   writable: true,
   configurable: true,
