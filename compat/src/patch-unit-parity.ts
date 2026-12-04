@@ -15,6 +15,7 @@
  *
  * @packageDocumentation
  */
+import { isUnitValue, type UnitInstance } from '@danielsimonjr/mathts-core';
 import {
   createMathjsUnitParse,
   type MathjsUnitParse,
@@ -129,6 +130,29 @@ function installToBest(Unit: CompatUnitParityClass): void {
   };
 }
 
+/** Preserve the input components for MathJS formatting after native unit arithmetic. */
+function installProductComponents(Unit: CompatUnitParityClass): void {
+  const proto = Unit.prototype as UnitInstance;
+  for (const method of ['multiply', 'divide'] as const) {
+    const native = proto[method];
+    proto[method] = function (other) {
+      const result = native.call(this, other);
+      if (!isUnitValue(result)) return result;
+      const right = isUnitValue(other) ? other.units : [];
+      if (result.units.length !== this.units.length + right.length) {
+        result.units = [
+          ...this.units.map((part) => ({ ...part })),
+          ...right.map((part) => ({
+            ...part,
+            power: method === 'divide' ? -part.power : part.power,
+          })),
+        ];
+      }
+      return result;
+    };
+  }
+}
+
 /**
  * Apply the mathjs 15.3.0 unit parity patches to one instance `Unit` class.
  *
@@ -144,4 +168,5 @@ export function patchCompatUnitParity(
   installFindUnitStringAliases(Unit);
   installCreateUnitSingle(Unit, options);
   installToBest(Unit);
+  installProductComponents(Unit);
 }
