@@ -781,8 +781,7 @@ export function toMathjsTypedError(
   // The collection hint of the mathjs `onMismatch` (`Function 'slu' doesn't apply to
   // matrices. ...`) is the final mathjs error; its data is the data of mathjs.
   if (MATRIX_HINT_MESSAGE.test(error.message)) return error;
-  const name = data.fn;
-  const index = data.index;
+  const { fn: name, index } = data;
   if (typeof name !== 'string' || typeof index !== 'number' || !Array.isArray(data.expected)) {
     return error;
   }
@@ -794,7 +793,7 @@ export function toMathjsTypedError(
   let expected = data.expected;
   if (signatures && (own || index === 0)) {
     // The G18 quantile kernel supplies its already-sorted compatibility signatures.
-    const useKernelOrder = name === 'quantileSeq' && referenceSignatures !== undefined;
+    const useKernelOrder = name === 'quantileSeq' && Boolean(referenceSignatures);
     const rebuilt = mathjsExpected(
       useKernelOrder ? signatures : mathjsOrder(signatures),
       own ? args : [],
