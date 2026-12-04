@@ -72,9 +72,11 @@ const changedSince = changedBase(process.argv.slice(2));
 const changedFlags =
   changedSince === undefined ? [] : [`--changed=${changedSince}`, '--passWithNoTests'];
 const FUNCTION_SHARDS = 4;
+const lane = process.env.RUN_VITEST_NODE_LANE ?? 'all';
+const defaultConcurrency = lane === 'compat-first' || lane === 'compat-last' ? 2 : 4;
 const concurrency = Math.max(
   1,
-  Number.parseInt(process.env.RUN_VITEST_NODE_CONCURRENCY ?? '', 10) || 4
+  Number.parseInt(process.env.RUN_VITEST_NODE_CONCURRENCY ?? '', 10) || defaultConcurrency
 );
 const machineCpus = availableParallelism();
 const vitestWorkersPerItem = Math.max(1, Math.floor(machineCpus / concurrency));
@@ -252,13 +254,24 @@ console.log(
     `shardFunctions=${shardFunctions} changedSince=${changedSince ?? 'none (every test file)'}`
 );
 
-const lane = process.env.RUN_VITEST_NODE_LANE ?? 'all';
-if (!['all', 'functions', 'rest'].includes(lane) || (lane !== 'all' && !changedSince)) {
-  throw new Error('A split Node test lane requires --changed and a functions or rest lane');
+if (
+  !['all', 'functions', 'rest', 'without-compat', 'compat-first', 'compat-last'].includes(lane) ||
+  (lane !== 'all' && !changedSince)
+) {
+  throw new Error('A split Node test lane requires --changed and a known lane');
 }
 const items = collectItems().filter((item) => {
   if (lane === 'all') return true;
-  return (item.cwd === join(repoRoot, 'functions')) === (lane === 'functions');
+  if (lane === 'functions' || lane === 'rest')
+    return (item.cwd === join(repoRoot, 'functions')) === (lane === 'functions');
+  const compat = item.cwd === join(repoRoot, 'compat');
+  if (lane === 'without-compat') return !compat;
+  if (!compat) return false;
+  const shard = item.args.find((arg) => arg.startsWith('--shard='));
+  if (!['--shard=1/4', '--shard=2/4', '--shard=3/4', '--shard=4/4'].includes(shard))
+    throw new Error('Split compat lanes require the four compat shards');
+  const first = shard === '--shard=1/4' || shard === '--shard=2/4';
+  return first === (lane === 'compat-first');
 });
 if (items.length === 0) throw new Error(`No test work items in lane ${lane}`);
 const tempDir = mkdtempSync(join(tmpdir(), 'run-vitest-node-'));

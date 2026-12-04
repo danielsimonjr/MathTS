@@ -579,7 +579,7 @@ jobs:
           fetch-depth: 0
       - uses: ./.github/actions/detect-changes
         id: changes
-      - name: Plan changed functions tests
+      - name: Plan changed Node tests
         id: plan
         env:
           CHANGED_PR: ${{ github.event_name == 'pull_request' && steps.changes.outputs.docs_only == 'false' && steps.changes.outputs.full_suite == 'false' && steps.changes.outputs.compat_bundle_budget_only == 'false' }}
@@ -704,7 +704,7 @@ jobs:
       # Import each published package by name (Node resolves its `exports`) and call
       # one representative function from the built dist.
       - name: Smoke test dist on Node ${{ matrix.node-version }}
-        if: steps.changes.outputs.docs_only != 'true' && matrix.lane != 'functions'
+        if: steps.changes.outputs.docs_only != 'true' && matrix.lane != 'functions' && !startsWith(matrix.lane, 'compat-')
         run: node tools/test/smoke-dist-node.mjs
 
   test-24:

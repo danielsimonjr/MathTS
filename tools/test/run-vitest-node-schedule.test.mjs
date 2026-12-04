@@ -221,8 +221,18 @@ test('--changed without a base, or an unknown argument, fails the run', async ()
 });
 
 test('split changed runs execute the same commands in the same workspaces exactly once', async () => {
-  const { root, argvLog, cleanup } = makeFixture(['core', 'compat', 'functions']);
+  const { root, argvLog, cleanup } = makeFixture(['core', 'compat', 'functions', 'assembly']);
   try {
+    rmSync(join(root, 'assembly', 'vitest.config.ts'));
+    writeFileSync(
+      join(root, 'assembly', 'package.json'),
+      JSON.stringify({ scripts: { test: 'node assembly-test.mjs' } })
+    );
+    writeFileSync(
+      join(root, 'assembly', 'assembly-test.mjs'),
+      `import { appendFileSync } from 'node:fs';
+appendFileSync(${JSON.stringify(argvLog)}, JSON.stringify([process.cwd(), 'assembly-test.mjs']) + '\\n');`
+    );
     const vitest = join(root, 'node_modules', 'vitest', 'vitest.mjs');
     writeFileSync(
       vitest,
@@ -248,6 +258,13 @@ appendFileSync(${JSON.stringify(argvLog)}, JSON.stringify([process.cwd(), ...pro
     assert.ok(functions.every((cmd) => JSON.parse(cmd)[0] === join(root, 'functions')));
     assert.ok(rest.every((cmd) => JSON.parse(cmd)[0] !== join(root, 'functions')));
     assert.deepEqual([...functions, ...rest].sort(), expected);
+    const remaining = await commands('without-compat');
+    const first = await commands('compat-first');
+    const last = await commands('compat-last');
+    assert.equal(first.length, 2);
+    assert.equal(last.length, 2);
+    assert.ok([...first, ...last].every((cmd) => JSON.parse(cmd)[0] === join(root, 'compat')));
+    assert.deepEqual([...remaining, ...first, ...last].sort(), expected);
     assert.equal(await runRunnerWith(root, [], { RUN_VITEST_NODE_LANE: 'rest' }), 1);
     assert.equal(
       await runRunnerWith(root, ['--changed', 'same-base'], {
@@ -260,7 +277,7 @@ appendFileSync(${JSON.stringify(argvLog)}, JSON.stringify([process.cwd(), ...pro
   }
 });
 
-test('only native source changes in the changed PR tier require the functions runner', () => {
+test('changed PRs split compat or functions and keep the functions split for mixed changes', () => {
   const root = mkdtempSync(join(tmpdir(), 'node-test-lanes-'));
   const git = (...args) =>
     execFileSync('git', ['-c', 'user.name=Test', '-c', 'user.email=test@example.com', ...args], {
@@ -286,20 +303,28 @@ test('only native source changes in the changed PR tier require the functions ru
     git('init', '-q');
     git('commit', '--allow-empty', '-qm', 'base');
     const base = git('rev-parse', 'HEAD');
-    for (const dir of ['compat', 'functions']) {
-      mkdirSync(join(root, dir, 'src'), { recursive: true });
-      writeFileSync(join(root, dir, 'src', 'example.ts'), 'export {};');
-      git('add', dir);
-      git('commit', '-qm', dir);
-      const matrix = plan(true, base, git('rev-parse', 'HEAD'));
+    function addFile(path) {
+      mkdirSync(dirname(join(root, path)), { recursive: true });
+      writeFileSync(join(root, path), 'export {};');
+      git('add', path);
+      git('commit', '-qm', path);
+      return git('rev-parse', 'HEAD');
+    }
+    const other = addFile('compat/tests/example.test.ts');
+    const compat = addFile('compat/src/example.ts');
+    const native = addFile('functions/src/example.ts');
+    for (const [from, to, expected] of [
+      [base, other, ['all']],
+      [other, compat, ['without-compat', 'compat-first', 'compat-last']],
+      [compat, native, ['rest', 'functions']],
+      [other, native, ['rest', 'functions']],
+    ]) {
+      const matrix = plan(true, from, to);
       assert.deepEqual(
-        matrix.filter((item) => item['node-version'] === '22.x').map((item) => item.lane),
-        dir === 'functions' ? ['rest', 'functions'] : ['all']
+        matrix.map((item) => item.lane),
+        expected
       );
-      assert.deepEqual(
-        matrix.filter((item) => item['node-version'] === '24.x'),
-        []
-      );
+      assert.ok(matrix.every((item) => item['node-version'] === '22.x'));
     }
     assert.deepEqual(
       plan(false, '', '').map((item) => item.lane),
