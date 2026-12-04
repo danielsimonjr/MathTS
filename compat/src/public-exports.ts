@@ -16,7 +16,11 @@
  *
  * @packageDocumentation
  */
-import { setFunctionMetadata, setFunctionShape } from './function-metadata.js';
+import {
+  defineLazyTypedSurface,
+  setFunctionMetadata,
+  setFunctionShape,
+} from './function-metadata.js';
 import { createNamedDenseMatrix, type NamedDenseMatrix } from './compat-dense-construction.js';
 import { compatTo } from './compat-unit-conversion.js';
 import {
@@ -370,33 +374,12 @@ export {
   namedAcsch as acsch,
 } from './named-dispatch-exports.js';
 
-/** Construct or clone a unit using the MathJS scalar signatures. */
-// Both parse a unit string: a native `UnitParseError` leaves as the mathjs
-// plain `SyntaxError`, as on a `create(all)` instance (#1843).
-function forwardDefaultUnit(name: 'unit' | 'createUnit', args: unknown[]): unknown {
-  return Reflect.apply(
-    defaultInstanceMember(name) as (...values: unknown[]) => unknown,
-    undefined,
-    args
-  );
-}
-
-function copyFunctionMetadata(
-  target: (...args: never[]) => unknown,
-  source: (...args: never[]) => unknown
-): void {
-  for (const key of Reflect.ownKeys(source)) {
-    if (key === 'length' || key === 'name' || key === 'prototype') continue;
-    const descriptor = Object.getOwnPropertyDescriptor(source, key);
-    if (descriptor) Object.defineProperty(target, key, descriptor);
-  }
-  setFunctionShape(target, source.name, 2);
-}
-
+/** Forward calls and typed signatures to the default instance's unit registry. */
 function createNamedUnitFunction(name: 'unit' | 'createUnit') {
-  const fn = withMathjsErrors((...args: unknown[]) => forwardDefaultUnit(name, args));
-  copyFunctionMetadata(fn, mathFunctions.factory_compatBridge[name]);
-  return fn;
+  const resolve = () => defaultInstanceMember(name) as (...args: unknown[]) => unknown;
+  const fn = withMathjsErrors((...args: unknown[]) => resolve()(...args));
+  defineLazyTypedSurface(fn, resolve);
+  return setFunctionShape(fn, name, 2);
 }
 
 const namedUnit = /* #__PURE__ */ createNamedUnitFunction('unit') as CompatUnitFunction;

@@ -13,6 +13,8 @@
 
 import { NEW_OPERATOR_MESSAGE } from './constructors-without-new.js';
 import { toMathjsError } from './error-mapping.js';
+import { defineLazyTypedSurface } from './function-metadata.js';
+import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
 import { Complex, isUnit } from '@danielsimonjr/mathts-core';
 import { bigintToNumber } from '@danielsimonjr/mathts-core/internal';
 import { compatJsonTag } from './json-type-key.js';
@@ -282,6 +284,24 @@ function rememberCreateUnitNames(args: unknown[], registeredNames: Set<string>):
     for (const key of Object.keys(head as object)) registeredNames.add(key);
 }
 
+function exposeUnitSignatures(
+  name: 'unit' | 'createUnit',
+  source: (...args: unknown[]) => unknown,
+  wrapper: (...args: unknown[]) => unknown
+): void {
+  let typed: object | undefined;
+  defineLazyTypedSurface(
+    wrapper,
+    () =>
+      (typed ??= factory_compatBridge.createCompatTyped()(
+        name,
+        Object.fromEntries(
+          Object.keys(Reflect.get(source, 'signatures')).map((signature) => [signature, wrapper])
+        )
+      ))
+  );
+}
+
 /**
  * Wrap one compatibility instance's unit constructor, `unit()`, and `createUnit()`.
  * Pins `UNITS` keys and `isValuelessUnit` to mathjs 15.3.0 without changing native core.
@@ -379,6 +399,8 @@ export function wrapCompatUnitSources<T extends LocalUnitSources>(
     }
   };
 
+  exposeUnitSignatures('unit', unit, wrappedUnit);
+  exposeUnitSignatures('createUnit', createUnit, wrappedCreateUnit);
   return {
     Unit,
     unit: wrappedUnit,
