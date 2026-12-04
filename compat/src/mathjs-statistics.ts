@@ -11,7 +11,7 @@
  * mathjs 15.3.0 (`lib/esm/function/statistics/`) statement by statement, on the
  * dependencies of the instance kernel (see `mathjs-kernel.ts`).
  */
-import type { KernelResolver } from './mathjs-kernel.js';
+import type { KernelResolver } from './compat-types.js';
 import { createMathjsPartitionSelect } from './partition-select-core.js';
 import { withMathjsDispatchOrder, type DispatchRegistry } from './mathjs-dispatch-order.js';
 

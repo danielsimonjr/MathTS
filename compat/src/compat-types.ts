@@ -1,5 +1,5 @@
 /**
- * Leaf types for the default-instance bind. `named-instance-exports.ts` must
+ * Leaf types shared by compatibility modules. `named-instance-exports.ts` must
  * not type-import `src/index.ts`: that edge was a type-only cycle (index →
  * named-instance-exports → index). This module imports nothing from the rest
  * of compat.
@@ -31,3 +31,6 @@ export interface BoundInstanceConfig {
  * top type (same pattern as `SignatureImpl`), so the real `create` is assignable.
  */
 export type CompatCreate = (...args: never[]) => Record<string, unknown>;
+
+/** Resolves a compatibility kernel dependency by its MathJS name. */
+export type KernelResolver = (name: string) => unknown;
