@@ -82,7 +82,7 @@ export function log1pReal(x: number): number | Complex {
 
 /** Real square root: NaN, non-negative, or predictable mode. NaN stays NaN. */
 export function staysRealSqrt(x: number): boolean {
-  return Number.isNaN(x) || x >= 0 || isPredictableMode();
+  return !(x < 0) || isPredictableMode();
 }
 
 /**
@@ -95,7 +95,7 @@ export function sqrtNumberWith(
   predictable: boolean,
   ComplexClass = Complex
 ): number | Complex {
-  if (Number.isNaN(x) || x >= 0 || predictable) {
+  if (!(x < 0) || predictable) {
     return Math.sqrt(x);
   }
   return new ComplexClass(0, Math.sqrt(-x));
@@ -109,12 +109,24 @@ export function sqrtNumberWith(
 export function sqrtBigNumberWith(
   x: BigNumber,
   predictable: boolean,
-  ComplexClass = Complex
-): BigNumber | Complex {
-  if (!x.isNegative() || predictable) {
-    return x.sqrt();
-  }
-  return new ComplexClass(0, Math.sqrt(-x.toNumber()));
+  ComplexClass?: typeof Complex
+): BigNumber | Complex;
+export function sqrtBigNumberWith(
+  x: BigNumber,
+  predictable: boolean,
+  ComplexClass: typeof Complex,
+  mathjs: boolean
+): BigNumber | Complex | number;
+export function sqrtBigNumberWith(
+  x: BigNumber,
+  predictable: boolean,
+  ComplexClass = Complex,
+  mathjs = false
+): BigNumber | Complex | number {
+  if (!x.isNegative() || predictable) return x.sqrt();
+  const value = x.toNumber();
+  // A negative decimal can become binary64 -0. MathJS then takes its real number branch.
+  return mathjs && value === 0 ? value : new ComplexClass(0, Math.sqrt(-value));
 }
 
 /**
@@ -162,7 +174,7 @@ export function log1pBigNumberWith(x: BigNumber, predictable: boolean): BigNumbe
 
 /** Square root. Non-negative inputs and NaN never read config. */
 export function sqrtReal(x: number): number | Complex {
-  if (Number.isNaN(x) || x >= 0) {
+  if (!(x < 0)) {
     return Math.sqrt(x);
   }
   return sqrtNumberWith(x, isPredictableMode());
