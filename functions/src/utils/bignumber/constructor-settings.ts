@@ -1,3 +1,4 @@
+import { unaryTranscendentals } from './decimal-transcendentals.js';
 import { validateDecimalCrypto } from './secure-random.js';
 
 const exponentLimit = 9e15;
@@ -70,4 +71,77 @@ export function installDecimalConstructorSettings<T extends object>(constructor:
     config: configureDecimalConstructor<T>,
     set: configureDecimalConstructor<T>,
   });
+}
+
+const cloneSettingNames = [...Object.keys(numericSettings), 'crypto'];
+const decimalStaticNames = [
+  ...unaryTranscendentals,
+  'isDecimal',
+  'abs',
+  'add',
+  'atan2',
+  'ceil',
+  'clamp',
+  'div',
+  'floor',
+  'hypot',
+  'log',
+  'max',
+  'min',
+  'mod',
+  'mul',
+  'pow',
+  'random',
+  'round',
+  'sign',
+  'sub',
+  'sum',
+  'trunc',
+].sort();
+
+/** Install an independent Decimal constructor factory over a shared arithmetic prototype. */
+export function installDecimalClone(
+  constructor: object,
+  base: new (value: never) => { valueOf(): unknown },
+  precisionGetter: symbol,
+  constants: Readonly<Record<string, number>>
+): void {
+  function clone(this: object, settings: DecimalSettings = {}) {
+    if (settings === null) throw new Error('[DecimalError] Object expected');
+    if (settings.defaults !== true) {
+      for (const name of cloneSettingNames) {
+        if (!Object.hasOwn(settings, name)) {
+          (settings as Record<string, unknown>)[name] = (this as Record<string, unknown>)[name];
+        }
+      }
+    }
+
+    function Decimal(value: never) {
+      const instance = Reflect.construct(base, [value], new.target ?? Decimal);
+      Object.assign(instance, { constructor: Decimal });
+      Object.defineProperty(instance, 'toJSON', {
+        value: instance.valueOf,
+        writable: true,
+        configurable: true,
+      });
+      return instance;
+    }
+    Decimal.prototype = base.prototype;
+    const target = Object.assign(Decimal, constants, {
+      set: configureDecimalConstructor,
+      config: configureDecimalConstructor,
+      clone,
+    });
+    for (const name of decimalStaticNames) {
+      const method = Reflect.get(base, name);
+      if (method !== undefined) Reflect.set(target, name, method);
+    }
+    for (const name of cloneSettingNames) Reflect.set(target, name, undefined);
+    Object.defineProperty(target, precisionGetter, {
+      value: () => Reflect.get(target, 'precision'),
+    });
+    target.config(settings);
+    return target;
+  }
+  Object.assign(constructor, { clone });
 }
