@@ -57,7 +57,6 @@ import {
   normalizeCompatRotationMatrix,
 } from './mathjs-parity-1785-surfaces.js';
 import { TRANSFORM_KEYS } from './g13-transforms.js';
-import { configuredMathjsConstant } from './instance-constants.js';
 import { applyG08CompatOverrides } from './g08-inverse-hyperbolic-compat.js';
 import { createCompatAtan2 } from './compat-atan2-sparse.js';
 import { compatDecimalAtan2Boundary } from './compat-bignumber-trig.js';
@@ -89,12 +88,7 @@ import {
   type CompatExpressionLayers,
   type WiredCompatInstance,
 } from './instance-api.js';
-import {
-  applyMathjsErrorBoundaries,
-  toMathjsError,
-  withMathjsErrors,
-  withNamedTypedErrors,
-} from './error-mapping.js';
+import { applyMathjsErrorBoundaries, toMathjsError, withMathjsErrors } from './error-mapping.js';
 import { factorial as compatFactorial, subset as namedSubset } from './error-boundary-exports.js';
 import { bindInstanceSerialization } from './serialization.js';
 import { parseMathjsNumberLiteral } from './mathjs-number-literal.js';
@@ -395,15 +389,7 @@ const convertForeignScalar = createForeignScalarConverter({
 const kernelArgumentConverter = createKernelArgumentConverter(convertForeignScalar);
 // #1788: a SparseMatrix asks the mathjs `isZero` whether it can store a cell.
 bindSparseCellZeroTest((value) => sharedKernelFunction('isZero')(value));
-const withBigNumberPrecision = (precision: number, build: () => unknown): unknown =>
-  mathFunctions.runWithConfig({ precision }, build);
-export const compatArgDefault = createCompatArg(
-  withNamedTypedErrors(mathFunctions.arg as (...args: unknown[]) => unknown),
-  CompatBigNumberCtor,
-  () => 64,
-  withBigNumberPrecision,
-  () => Math.PI
-);
+export const compatArgDefault = createCompatArg(instanceSymbols.BigNumber);
 /** Per-instance forwarder (unique identity, no config wrapper overhead). */
 function bindShim<T extends (...args: unknown[]) => unknown>(
   fn: T,
@@ -772,25 +758,7 @@ export function createCompatInstance(
     : createInstanceBigNumberSource(() => currentConfig, usesOverlay);
   applyInstanceBigNumberPrecision = bigNumberSource.applyPrecision;
   const { BigNumber: instanceBigNumberClass, bignumber: scopedBignumber } = bigNumberSource;
-  const readInstancePi = (): unknown => {
-    const build = (): unknown => {
-      const pi = configuredMathjsConstant('pi', Math.PI, {
-        ...currentConfig,
-        number: 'BigNumber',
-      });
-      return new instanceBigNumberClass(
-        (pi as InstanceType<typeof CompatBigNumberCtor>).toString()
-      );
-    };
-    return usesOverlay() ? mathFunctions.runWithConfig(currentConfig, build) : build();
-  };
-  const compatArg = createCompatArg(
-    mathFunctions.arg as (...args: unknown[]) => unknown,
-    instanceBigNumberClass,
-    () => currentConfig.precision ?? 64,
-    withBigNumberPrecision,
-    readInstancePi
-  );
+  const compatArg = createCompatArg(instanceBigNumberClass);
 
   // mathjs binds `create` of an instance to its factories (`create.bind(null,
   // factories)`): the first argument is the config, and a second one is ignored.

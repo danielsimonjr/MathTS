@@ -1,19 +1,14 @@
 import { describe, it, expect } from 'vitest';
 import { createCompatArg } from '../../src/mathjs-parity-g02.js';
-import { BigNumber as CompatBigNumber } from '../../src/bignumber.js';
+import { all, create } from '../../src/index.js';
+import * as mathjs from 'mathjs';
 
 describe('additional G02 guards', () => {
-  const echo = (...args: unknown[]): unknown => args[0];
-
-  it('createCompatArg uses pi for negative BigNumber inputs', () => {
-    const arg = createCompatArg(
-      echo,
-      CompatBigNumber,
-      () => 20,
-      (_p, build) => build(),
-      () => 3.14159
-    );
-    const out = arg(new CompatBigNumber(-2)) as CompatBigNumber;
-    expect(Number(out.toString())).toBeCloseTo(3.14159, 3);
+  it('createCompatArg uses the BigNumber constructor’s precision for pi', () => {
+    const options = { precision: 20 };
+    const constructor = create(all, options).BigNumber;
+    const reference = mathjs.create(mathjs.all, options);
+    const arg = createCompatArg(constructor);
+    expect(String(arg(new constructor(-2)))).toBe(String(reference.arg(reference.bignumber(-2))));
   });
 });

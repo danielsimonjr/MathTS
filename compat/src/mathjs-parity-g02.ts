@@ -11,10 +11,14 @@ import { FRACTION_TO_BIGNUMBER_ERROR } from './fraction-conversion-diagnostic.js
  * dispatch, the `mad` result behavior, and the `expm` Matrix return).
  */
 
-import { setFunctionShape } from './function-metadata.js';
+import { defineLazyTypedSurface, setFunctionShape } from './function-metadata.js';
+import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
+import { withNamedTypedErrors } from './error-mapping.js';
+import { compatDecimalAtan2Boundary } from './compat-bignumber-trig.js';
 import {
   BigNumber as CompatBigNumber,
   compatDecimalResult,
+  compatDecimalText,
   promoteBooleanScalarsForBigNumber,
 } from './bignumber.js';
 import { isBigNumber, isComplex, isFraction } from '@danielsimonjr/mathts-core';
@@ -26,8 +30,6 @@ type UnaryLike = (...args: never[]) => unknown;
 
 /** The compat BigNumber constructor. */
 type BigNumberCtor = new (v?: number | string | bigint) => CompatBigNumberType;
-
-type ArgPrecisionScope = (precision: number, build: () => unknown) => unknown;
 
 /**
  * Call a concretely-typed function through the `never[]` top type for its
@@ -235,42 +237,37 @@ export function withCountBoolean(fn: UnaryLike): (...args: unknown[]) => unknown
 // #1550 — arg of a BigNumber
 // =============================================================================
 
-/**
- * `arg` of a real BigNumber is `0` (non-negative) or `pi` (negative), as a
- * BigNumber of the same precision. The compat `arg` factory builds a Complex
- * for the atan2 and crashes on a BigNumber.
- */
+/** Preserve the argument of a decimal using its owning constructor and the native atan2 kernel. */
 export function createCompatArg(
-  native: UnaryLike,
-  BigNumberClass: BigNumberCtor,
-  getPrecision: () => number = () => 64,
-  withPrecision: ArgPrecisionScope = (_p, build) => build(),
-  getPi: () => unknown = () => Math.PI
+  BigNumberClass: typeof CompatBigNumber
 ): (...args: unknown[]) => unknown {
-  return function arg(value: unknown, _options: unknown): unknown {
-    if (arguments.length === 1 && (isBigNumberLike(value) || isOwnBigNumber(value))) {
-      const bn = new BigNumberClass(value as string);
-      const negative = (bn as unknown as { isNegative(): boolean }).isNegative();
-      const precision = getPrecision();
-      return withPrecision(precision, () => {
-        if (!negative) return new BigNumberClass(0);
-        const piSource = getPi();
-        const piText =
-          typeof piSource === 'object' &&
-          piSource !== null &&
-          'toString' in (piSource as object) &&
-          typeof (piSource as { toString(): string }).toString === 'function'
-            ? (piSource as { toString(): string }).toString()
-            : String(piSource);
-        const pi = new BigNumberClass(piText);
-        const rounded = (pi as unknown as { toPrecision(n: number): string }).toPrecision(
-          precision
-        );
-        return new BigNumberClass(rounded);
-      });
-    }
-    return (native as (...args: unknown[]) => unknown)(...arguments);
+  function decimalArgument(value: { valueOf(): unknown; toString(): string }): CompatBigNumberType {
+    const Owner = value.constructor as typeof CompatBigNumber;
+    const Constructor = Owner?.isDecimal?.(value) ? Owner : BigNumberClass;
+    const text = isBigNumber(value) ? compatDecimalText(value) : String(value.valueOf());
+    return new Constructor(compatDecimalAtan2Boundary(0, text, Constructor, Constructor.precision));
+  }
+
+  let dispatch: ((...args: unknown[]) => unknown) | undefined;
+  const resolveDispatch = () => {
+    if (dispatch) return dispatch;
+    const typed = new Proxy(factory_compatBridge.createCompatTyped(), {
+      apply(target, receiver, [name, signatures]: [unknown, Record<string, unknown>]) {
+        return Reflect.apply(target, receiver, [
+          name,
+          { ...signatures, BigNumber: decimalArgument },
+        ]);
+      },
+    });
+    return (dispatch = withNamedTypedErrors(
+      factory_compatBridge.compatFactoryExports().createArg({ typed })
+    ) as (...args: unknown[]) => unknown);
   };
+  function arg(_value: unknown, _options: unknown): unknown {
+    return Reflect.apply(resolveDispatch(), undefined, arguments);
+  }
+  defineLazyTypedSurface(arg, resolveDispatch);
+  return arg;
 }
 
 /** Wrap a function so every argument (and Array element) is converted first. */
