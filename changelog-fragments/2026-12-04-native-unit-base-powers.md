@@ -1,0 +1,1 @@
+- Evaluate integer BigNumber powers of 1 and -1 natively, preserving the sign for large odd exponents.

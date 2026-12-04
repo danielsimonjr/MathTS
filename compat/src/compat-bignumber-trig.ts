@@ -277,6 +277,9 @@ export function compatDecimalPow(
         instanceConfigScope.exit();
       }
     }
+    if (/^-?1(?:e\+0)?$/.test(base) && y.isInteger()) {
+      return new resultCtor(NativeBigNumber.from(base).pow(new resultCtor(exponent).mod(2)));
+    }
     const Operand = decimalClassAt(precision, resultCtor);
     return new resultCtor(new Operand(base).pow(new Operand(exponent)).valueOf());
   });
