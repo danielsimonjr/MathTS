@@ -5,6 +5,7 @@ import {
   all,
   bignumber as namedBignumber,
   mad as namedMad,
+  madDependencies,
   mode as namedMode,
   matrix as namedMatrix,
 } from '../../src/index.js';
@@ -411,5 +412,39 @@ it('matches MathJS mode signatures on native-backed named and instance calls', (
     expect(signatures.Array(numbers)).toEqual(reference.Array(numbers));
     expect(signatures['...any'](numbers)).toEqual(reference['...any'](numbers));
     expect(signatures.Matrix(matrix([numbers]))).toEqual(reference.Matrix(oracleMatrix([numbers])));
+  }
+});
+
+it('matches direct native-backed MAD signatures and collection diagnostics', () => {
+  const failure = (invoke: () => unknown) => {
+    try {
+      invoke();
+    } catch (error) {
+      if (error instanceof Error) return [error.constructor, error.message, error.cause];
+      throw error;
+    }
+    throw new Error('Expected MAD to reject the input');
+  };
+  const selected = create({ madDependencies });
+  const oracleSelected = oracleNamedExports.create({
+    madDependencies: Reflect.get(oracleNamedExports, 'madDependencies'),
+  });
+  for (const [actual, expected] of [
+    [namedMad, oracleNamedExports.mad],
+    [create(all).mad, oracleNamedExports.create(oracleNamedExports.all).mad],
+    [selected.mad, oracleSelected.mad],
+  ] as const) {
+    const signatures = Reflect.get(actual, 'signatures');
+    const reference = Reflect.get(expected, 'signatures');
+    expect(Object.keys(signatures)).toEqual(Object.keys(reference));
+    const values = [1, 2, 7, 10];
+    expect(signatures.Array(values)).toBe(reference.Array(values));
+    expect(signatures['...any'](values)).toBe(reference['...any'](values));
+    expect(signatures.Matrix(namedMatrix([values]))).toBe(
+      reference.Matrix(oracleNamedExports.matrix([values]))
+    );
+    for (const input of [[], ['invalid', '5']]) {
+      expect(failure(() => signatures.Array(input))).toEqual(failure(() => reference.Array(input)));
+    }
   }
 });

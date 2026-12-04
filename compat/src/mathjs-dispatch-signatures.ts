@@ -10,7 +10,7 @@
  * built: it drops the signatures that mathjs does not have, restores the mathjs
  * order, and replaces the implementations whose result differs from mathjs.
  */
-import { BigNumber as NativeBigNumber, Complex } from '@danielsimonjr/mathts-core';
+import { BigNumber as NativeBigNumber, Complex, isMatrix } from '@danielsimonjr/mathts-core';
 import { tryDecimalJsBinary } from './mathjs-parity-1787-arithmetic.js';
 import { compatComplexPow } from './mathjs-compat-pow.js';
 import { isBigNumberLike } from './mathjs-parity-g02.js';
@@ -275,6 +275,46 @@ const SHIFT_ORDER: readonly string[] = [
 const projectSignatureErrors: Replacement = (_context, implementation) =>
   withMathjsErrors(implementation as Implementation);
 
+function isEmptyStatisticsArray(value: unknown): boolean {
+  if (!Array.isArray(value)) return false;
+  for (const item of value) {
+    if (!isEmptyStatisticsArray(item)) return false;
+  }
+  return true;
+}
+
+/** Detect an empty collection in a compatibility statistics signature. */
+export function isEmptyStatisticsInput(value: unknown): boolean {
+  return (
+    isEmptyStatisticsArray(value) ||
+    (isMatrix(value) && (value as { size(): number[] }).size().includes(0))
+  );
+}
+
+const adaptMadSignature: Replacement = (_context, implementation) => (value: never) => {
+  let result: unknown;
+  try {
+    result = (implementation as Implementation)(value);
+  } catch (error) {
+    if (error instanceof SyntaxError) {
+      const match = /^String "([\s\S]*)" is not a valid number$/.exec(error.message);
+      if (match) throw new Error(`Cannot convert "${match[1]}" to a number`);
+    }
+    if (
+      error instanceof TypeError &&
+      error.cause instanceof TypeError &&
+      error.cause.message.includes('median')
+    ) {
+      throw new TypeError(error.message);
+    }
+    throw error;
+  }
+  if (Number.isNaN(result) && isEmptyStatisticsInput(value)) {
+    throw new Error('Cannot calculate median absolute deviation (mad) of an empty array');
+  }
+  return result;
+};
+
 const SIGNATURE_EDITS: Readonly<Record<string, SignatureEdit>> = {
   dot: {
     drop: [
@@ -307,6 +347,9 @@ const SIGNATURE_EDITS: Readonly<Record<string, SignatureEdit>> = {
         },
       ])
     ),
+  },
+  mad: {
+    replace: { Array: adaptMadSignature, Matrix: adaptMadSignature, '...': adaptMadSignature },
   },
   factorial: {
     drop: ['bigint'],

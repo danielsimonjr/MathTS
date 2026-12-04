@@ -9,12 +9,15 @@ import { createTyped as createMathjsRegistry } from './mathjs-linalg/typed.js';
 import { installMathjsFactoryTypedErrors, toMathjsTypedError } from './mathjs-typed-errors.js';
 import { CompatComplexBase } from './mathjs-complex-prototype.js';
 import {
-  isMatrix,
   type BigNumber as NativeBigNumber,
   type Complex,
 } from '@danielsimonjr/mathts-core';
 import { compatTrigSignatures } from './complex-trig-signatures.js';
-import { editSignatureTable, type SignatureContext } from './mathjs-dispatch-signatures.js';
+import {
+  editSignatureTable,
+  isEmptyStatisticsInput,
+  type SignatureContext,
+} from './mathjs-dispatch-signatures.js';
 import { createMathjsSymbolicEqual } from './mathjs-parity-1585.js';
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
 import { compatHelpDocForSearch, createCompatHelpClass } from './compat-help.js';
@@ -4222,14 +4225,6 @@ const sqrtmDependencies: UnaryBundle<'createSqrtm'> & {
   createSqrtm: mathjsCreateSqrtm,
 };
 
-function isEmptyStatisticsArray(value: unknown): boolean {
-  if (!Array.isArray(value)) return false;
-  for (const item of value) {
-    if (!isEmptyStatisticsArray(item)) return false;
-  }
-  return true;
-}
-
 function withSelectedMedianErrors<
   Factory extends (...args: never[]) => (...args: never[]) => unknown,
 >(native: Factory, displayName: string): Factory {
@@ -4244,12 +4239,7 @@ function withSelectedMedianErrors<
     },
     (result, args) => {
       const [input] = args;
-      if (
-        Number.isNaN(result) &&
-        args.length === 1 &&
-        (isEmptyStatisticsArray(input) ||
-          (isMatrix(input) && (input as { size(): number[] }).size().includes(0)))
-      ) {
+      if (Number.isNaN(result) && args.length === 1 && isEmptyStatisticsInput(input)) {
         throw new Error(`Cannot calculate ${displayName} of an empty array`);
       }
       return result;
@@ -4275,10 +4265,14 @@ const medianDependencies: UnaryBundle<'createMedian'> & {
   createMedian: mathjsCreateMedian,
 };
 
-const mathjsCreateMad: CompatFactoryExports['createMad'] = /* #__PURE__ */ withSelectedMedianErrors(
-  factories.createMad,
-  'median absolute deviation (mad)'
-);
+const mathjsCreateMad: CompatFactoryExports['createMad'] =
+  /* #__PURE__ */ withSelectedSignatureEdits(factories.createMad, [
+    'typed',
+    'abs',
+    'map',
+    'median',
+    'subtract',
+  ]);
 const madDependencies: UnaryBundle<'createMad'> & {
   absDependencies: typeof absDependencies;
   mapDependencies: typeof mapDependencies;
