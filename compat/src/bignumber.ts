@@ -518,25 +518,53 @@ class CompatBigNumber extends NativeBigNumber {
   override toSignificantDigits(n?: number, mode?: number): NativeBigNumber {
     const Ctor = this.constructor as typeof CompatBigNumber;
     const words = this.d;
-    if (words && words.length > 1 && !(0 in words)) {
-      // Decimal counts a missing leading word as one digit. When the precision
-      // covers the tail, it returns an independent copy without rounding it.
+    if (
+      words &&
+      words.length > 1 &&
+      !(0 in words) &&
+      words.at(-1) !== 0 &&
+      words.findIndex(
+        (word, index) => index > 0 && (!Number.isInteger(word) || word < 0 || word >= 1e7)
+      ) < 0
+    ) {
+      if (n !== undefined) {
+        validateDecimalInteger(n, 1, 1e9);
+        if (mode !== undefined) validateDecimalInteger(mode, 0, 8);
+      }
       const digits = n ?? Ctor.precision;
-      if (
-        digits >= 1 + 7 * (words.length - 1) &&
-        words.at(-1) !== 0 &&
-        words.findIndex((w, i) => i > 0 && (!Number.isInteger(w) || w < 0 || w >= 1e7)) < 0
-      ) {
-        if (n !== undefined) {
-          validateDecimalInteger(n, 1, 1e9);
-          if (mode !== undefined) validateDecimalInteger(mode, 0, 8);
-        }
+      // Decimal counts a missing leading word as one digit.
+      if (digits >= 1 + 7 * (words.length - 1)) {
         if (this.e > Ctor.maxE) return new Ctor(this.s * Infinity);
         if (this.e < Ctor.minE) return new Ctor(this.s < 0 ? -0 : 0);
         const copy = new Ctor(this.s);
         copy.e = this.e;
         copy.d = words.slice();
         return copy;
+      }
+      const rounding = n === undefined ? Ctor.rounding : (mode ?? Ctor.rounding);
+      if (
+        Number.isInteger(digits) &&
+        digits > 0 &&
+        Number.isInteger(rounding) &&
+        rounding >= 0 &&
+        rounding <= 8
+      ) {
+        const index = Math.ceil(digits / 7);
+        const offset = (digits - 1) % 7;
+        const word = words[index];
+        const place = 10 ** (6 - offset);
+        const digit = Math.floor(word / place) % 10;
+        const sticky = word % place !== 0 || words.length > index + 1;
+        const retained = offset === 0 ? (words[index - 1] ?? 0) : Math.floor(word / (10 * place));
+        // The retained digit's parity, next digit and sticky bit determine rounding.
+        // Use native decimal rounding on that information without decoding the hole.
+        const parity = retained % 2;
+        const sign = this.s < 0 ? '-' : '';
+        const sample = NativeBigNumber.from(`${sign}${parity}.${digit}${sticky ? 1 : 0}`);
+        const rounded = sample.toDecimalPlaces(0, rounding);
+        return rounded.abs().toNumber() > parity
+          ? new Ctor(`${sign}1e${this.e + 1 - digits}`)
+          : new Ctor(sign ? -0 : 0);
       }
     }
     return new Ctor(
