@@ -1,7 +1,11 @@
 import { readFileSync } from 'node:fs';
 import { describe, it, expect } from 'vitest';
-import { create as createCompat, all as compatAll } from '@danielsimonjr/mathts-compat';
-import { create, all, type MathJsInstance as OracleInstance } from 'mathjs';
+import {
+  create as createCompat,
+  all as compatAll,
+  zeta as namedZeta,
+} from '@danielsimonjr/mathts-compat';
+import { create, all, zeta as oracleZeta, type MathJsInstance as OracleInstance } from 'mathjs';
 import { zeta as nativeZeta, bignumber as nativeBignumber } from '@danielsimonjr/mathts-functions';
 import { INTENTIONAL } from './intentional.js';
 import { GAPS } from './known-gaps/index.js';
@@ -26,6 +30,15 @@ const arr = (v: unknown): string =>
   JSON.stringify((v as { toArray(): unknown[] }).toArray().map(String));
 
 describe('g18 adversarial: zeta and symbolicEqual parity', () => {
+  it('exposes zeta typed signatures on the named export and full instance', () => {
+    type Signatures = Record<string, (value: unknown) => unknown>;
+    const signatures = (fn: object) => Reflect.get(fn, 'signatures') as Signatures;
+    for (const compatZeta of [namedZeta, createCompat(compatAll).zeta]) {
+      expect(Object.keys(signatures(compatZeta))).toEqual(Object.keys(signatures(oracleZeta)));
+      expect(signatures(compatZeta).number(-3)).toBe(signatures(oracleZeta).number(-3));
+    }
+  });
+
   it('F1: docs do not claim false "full double precision" for zeta(-3) in compat', () => {
     const doc = readFileSync(new URL('../../../docs/api/compat.md', import.meta.url), 'utf8');
     expect(doc).not.toMatch(/exact value `1\/120` to full\s+double precision/);
