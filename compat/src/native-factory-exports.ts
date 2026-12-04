@@ -1357,7 +1357,8 @@ const roundDependencies: UnaryBundle<'createRound'> & {
   createRound: mathjsCreateRound,
 };
 
-const mathjsCreateSubset: CompatFactoryExports['createSubset'] = factories.createSubset;
+const mathjsCreateSubset: CompatFactoryExports['createSubset'] =
+  /* #__PURE__ */ withSelectedSignatureEdits(factories.createSubset);
 const subsetDependencies: UnaryBundle<'createSubset'> & {
   addDependencies: typeof addDependencies;
   matrixDependencies: typeof matrixDependencies;

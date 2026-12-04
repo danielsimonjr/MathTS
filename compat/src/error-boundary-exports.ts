@@ -20,6 +20,7 @@ import { instanceSymbols } from './instance-symbols.js';
 import { setFunctionMetadata } from './function-metadata.js';
 import { runWithMathjsErrors, withMathjsErrors, withNamedTypedErrors } from './error-mapping.js';
 import { keepSurface } from './mathjs-parity-g02.js';
+import { getSubsetWithMathjsSignatures } from './compat-subset-signatures.js';
 import { createDefaultCompatRegistry } from './compat-dispatch-registry.js';
 
 function typedBoundary<F extends (...args: never[]) => unknown>(fn: F): F {
@@ -82,7 +83,9 @@ const subsetBoundary: typeof mathFunctions.subset = /* #__PURE__ */ (() => {
     if (typeof args[0] === 'boolean') args[0] = String(args[0]);
     return subset(...args);
   };
-  return typedBoundary(keepSurface(mathFunctions.subset, invoke) as typeof mathFunctions.subset);
+  return typedBoundary(
+    keepSurface(getSubsetWithMathjsSignatures(), invoke) as typeof mathFunctions.subset
+  );
 })();
 
 export {

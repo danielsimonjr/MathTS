@@ -70,6 +70,7 @@ async function generate() {
     'createSqrt',
     'createSqrtm',
     'createStd',
+    'createSubset',
     'createStirlingS2',
     'createSum',
     'createSymbolicEqual',

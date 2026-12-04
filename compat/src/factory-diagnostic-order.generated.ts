@@ -44,6 +44,7 @@ export const FACTORY_DIAGNOSTIC_ORDER: Readonly<Record<string, string>> = {
   createSqrt: '120',
   createSqrtm: 'a0164893752',
   createStd: '2013',
+  createSubset: '2130',
   createStirlingS2: 'e2c94b5376a108d',
   createSum: '3102',
   createSymbolicEqual: '1230',
