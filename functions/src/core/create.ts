@@ -210,12 +210,14 @@ interface LazyTyped {
  *          - `on`, `off`, `once`, `emit` for events
  */
 export function create(factories?: FactoriesInput, config?: Partial<ConfigOptions>): MathTSInstance;
-// The compatibility factory bridge supplies constructors that already own their precision scope.
+// The compatibility bridge supplies its owned constructors and identifies the factories
+// whose functions need the native config scope at invocation time.
 export function create(
   factories?: FactoriesInput,
   config?: Partial<ConfigOptions>,
   selfScoped: WeakSet<object> | undefined = undefined,
-  importedFactories: Record<string, FactoryFunction | LegacyFactory> = {}
+  importedFactories: Record<string, FactoryFunction | LegacyFactory> = {},
+  scopeFactoryOutput?: (factory: FactoryFunction) => boolean
 ): MathTSInstance {
   const configInternal: ConfigOptions = Object.assign({}, DEFAULT_CONFIG, config);
 
@@ -349,9 +351,14 @@ export function create(
   ).isTypedFunction;
 
   const scopedFunctions = new WeakSet<object>();
-  const instantiateFactory = (resolve: () => unknown): unknown => {
+  const instantiateFactory = (resolve: () => unknown, factory?: FactoryFunction): unknown => {
     const value = runWithConfig(configInternal, resolve);
-    if (typeof value !== 'function' || scopedFunctions.has(value) || selfScoped?.has(value))
+    if (
+      typeof value !== 'function' ||
+      scopedFunctions.has(value) ||
+      selfScoped?.has(value) ||
+      (factory && scopeFactoryOutput?.(factory) === false)
+    )
       return value;
 
     const scoped = new Proxy(value, {
@@ -368,7 +375,8 @@ export function create(
     load,
     math,
     importedFactories as Record<string, FactoryFunction>,
-    instantiateFactory
+    instantiateFactory,
+    scopeFactoryOutput !== undefined
   );
   math.import = internalImport;
 
