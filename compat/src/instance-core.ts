@@ -6,6 +6,7 @@ import {
 } from './compat-matrix-ownership.js';
 import { createCompatGamma } from './gamma.js';
 import { newOperatorGuard } from './constructors-without-new.js';
+import type { CompatParse } from './expression-types.js';
 import { withMatrixConstructorSignatures } from './compat-matrix-factory.js';
 import { withShapeBigintDimensions, type ShapeRegistry } from './compat-shape-bigint.js';
 import {
@@ -266,6 +267,8 @@ interface MathInstanceOverrides {
   ) => void;
   /** mathjs typed-function dispatcher for custom overloads, with the whole `mathTyped` registry surface. */
   typed: WiredCompatInstance['typed'];
+  /** Parse a string or a collection of expressions. */
+  parse: CompatParse;
   /** Compile an expression or a collection of expressions in this instance. */
   compile: WiredCompatInstance['compile'];
   /** Compile expressions with explicit compatibility policy options. */

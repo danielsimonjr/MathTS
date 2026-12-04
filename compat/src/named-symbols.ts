@@ -1,6 +1,7 @@
 import { namedUnitClass } from './named-instance-exports.js';
+import type { CollectionMatrix, MathGeneric } from './collection-types.js';
 import type { BigNumber as CompatBigNumber } from './bignumber.js';
-import type { Complex as CoreComplex } from '@danielsimonjr/mathts-core';
+import type { Complex as CoreComplex, UnitInstance } from '@danielsimonjr/mathts-core';
 import { compatVersion, instanceSymbols } from './instance-symbols.js';
 import { wrapFactoryCreator } from './error-mapping.js';
 
@@ -32,6 +33,7 @@ const compatIndex: (typeof instanceSymbols)['Index'] = instanceSymbols.Index;
 const compatIndexError: (typeof instanceSymbols)['IndexError'] = instanceSymbols.IndexError;
 const compatIndexNode: (typeof instanceSymbols)['IndexNode'] = instanceSymbols.IndexNode;
 const compatMatrix: (typeof instanceSymbols)['Matrix'] = instanceSymbols.Matrix;
+type compatMatrix<T = MathGeneric> = CollectionMatrix<T>;
 const compatNode: (typeof instanceSymbols)['Node'] = instanceSymbols.Node;
 const compatObjectNode: (typeof instanceSymbols)['ObjectNode'] = instanceSymbols.ObjectNode;
 const compatOperatorNode: (typeof instanceSymbols)['OperatorNode'] = instanceSymbols.OperatorNode;
@@ -45,6 +47,10 @@ const compatResultSet: (typeof instanceSymbols)['ResultSet'] = instanceSymbols.R
 const compatSpa: (typeof instanceSymbols)['Spa'] = instanceSymbols.Spa;
 const compatSymbolNode: (typeof instanceSymbols)['SymbolNode'] = instanceSymbols.SymbolNode;
 const compatUnit: (typeof instanceSymbols)['Unit'] = namedUnitClass;
+type compatUnit = UnitInstance;
+
+/** The name, scale, and scientific notation flag of an individual unit prefix. */
+export type { PrefixDef as UnitPrefix } from '@danielsimonjr/mathts-core/internal';
 const compatFactory: (typeof instanceSymbols)['factory'] = /* #__PURE__ */ wrapFactoryCreator(
   instanceSymbols.factory
 );
