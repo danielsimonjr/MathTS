@@ -8,6 +8,7 @@ type GeneratorFn = (index: number[]) => unknown;
 /** Minimal mutable matrix surface used while building the result. */
 interface MatrixLike {
   resize(size: unknown): void;
+  clone(): MatrixLike;
   forEach(cb: (value: unknown, index: number[]) => void): void;
   set(index: number[], value: unknown): unknown;
   toArray(): unknown[];
@@ -104,20 +105,20 @@ export const createMatrixFromFunction = /* #__PURE__ */ factory(
         fn: GeneratorFn,
         format: string
       ) {
-        return _create(size, fn, format, undefined);
+        return _create(size, fn, format);
       },
       'Matrix, function': function (size: Matrix, fn: GeneratorFn) {
-        return _create(size, fn, 'dense', undefined);
+        return _create(size, fn, 'dense');
       },
       'Array, function': function (size: unknown[], fn: GeneratorFn): unknown[] {
-        return _create(size, fn, 'dense', undefined).toArray();
+        return _create(size, fn, 'dense').toArray();
       },
       'Array | Matrix, string, function': function (
         size: unknown[] | Matrix,
         format: string,
         fn: GeneratorFn
       ) {
-        return _create(size, fn, format, undefined);
+        return _create(size, fn, format);
       },
       'Array | Matrix, string, string, function': function (
         size: unknown[] | Matrix,
@@ -133,20 +134,14 @@ export const createMatrixFromFunction = /* #__PURE__ */ factory(
       size: unknown[] | Matrix,
       fn: GeneratorFn,
       format: string,
-      datatype: string | undefined
+      datatype?: string
     ): MatrixLike {
-      let m: MatrixLike;
-      if (datatype !== undefined) {
-        m = matrix(format, datatype);
-      } else {
-        m = matrix(format);
-      }
-
+      const m = datatype === undefined ? matrix(format) : matrix(format, datatype);
       m.resize(size);
-      m.forEach(function (_: unknown, index: number[]) {
+      // Sparse writes move column offsets, so enumerate the original empty storage.
+      (format === 'sparse' ? m.clone() : m).forEach(function (_: unknown, index: number[]) {
         const val = fn(index);
-        if (isZero(val)) return;
-        m.set(index, val);
+        if (!isZero(val)) m.set(index, val);
       });
 
       return m;

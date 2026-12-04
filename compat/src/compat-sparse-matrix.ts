@@ -282,7 +282,8 @@ function patchCompatSparseMatrixPrototype(
   const nativeSet = nativeProto.set as (
     index: number[],
     value: unknown,
-    defaultValue?: unknown
+    defaultValue?: unknown,
+    prepend?: boolean
   ) => SparseInstance;
   wrapperProto.set = function setWrapped(
     this: SparseInstance,
@@ -310,7 +311,7 @@ function patchCompatSparseMatrixPrototype(
     }
     validateIndex(i, this._size[0]);
     validateIndex(j, this._size[1]);
-    return nativeSet.call(this, index, value, defaultValue);
+    return nativeSet.call(this, index, value, defaultValue, true);
   };
 
   ownMatrixResults(wrapperProto, nativeProto, wrapperProto, [

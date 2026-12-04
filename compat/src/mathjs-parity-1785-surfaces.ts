@@ -81,14 +81,37 @@ export function createCompatMatrixFromRows(
   };
 }
 
+/** The MathJS matrix generator stores newly visited rows at the head of each column. */
+function orderGeneratedSparseColumns(value: MatrixLike): void {
+  const { _ptr, _index, _values } = value as MatrixLike & {
+    _ptr: number[];
+    _index: number[];
+    _values: unknown[] | null;
+  };
+  if (!_values) return;
+  for (let column = 0; column < _ptr.length - 1; column++) {
+    let left = _ptr[column];
+    let right = _ptr[column + 1] - 1;
+    while (left < right) {
+      [_index[left], _index[right]] = [_index[right], _index[left]];
+      [_values[left], _values[right]] = [_values[right], _values[left]];
+      left++;
+      right--;
+    }
+  }
+}
+
 /** Promote `matrixFromFunction` results so iterators match mathjs DenseMatrix (#1785). */
 export function createCompatMatrixFromFunction(
   native: (...args: unknown[]) => unknown,
   ctors: CompatMatrixCtors
 ): (...args: unknown[]) => unknown {
   return (...args: unknown[]): unknown => {
-    const result = native(...args);
-    return promoteToCompatMatrix(inheritMatrixDatatype(result, args), ctors);
+    const result = promoteToCompatMatrix(inheritMatrixDatatype(native(...args), args), ctors);
+    if (isMatrixValue(result) && result.storage?.() === 'sparse') {
+      orderGeneratedSparseColumns(result);
+    }
+    return result;
   };
 }
 

@@ -1275,7 +1275,12 @@ export class BridgeSparseMatrix {
    * Set element at [row, col]. Inserts, updates, or removes entries as needed.
    * Returns this for chaining (mathjs convention).
    */
-  set(index: number[], value: unknown, _defaultValue?: unknown): BridgeSparseMatrix {
+  set(
+    index: number[],
+    value: unknown,
+    _defaultValue?: unknown,
+    prepend = false
+  ): BridgeSparseMatrix {
     const [i, j] = index;
 
     // Expand matrix dimensions if needed
@@ -1291,34 +1296,31 @@ export class BridgeSparseMatrix {
     const start = this._ptr[j];
     const end = this._ptr[j + 1];
 
-    // Find insertion point (keep row indices sorted within each column)
+    // Canonical columns can stop at the insertion point. A compatibility column
+    // can have any row order, so look for an existing entry throughout the column.
     let pos = start;
-    while (pos < end && this._index[pos] < i) {
+    while (pos < end && (prepend ? this._index[pos] !== i : this._index[pos] < i)) {
       pos++;
     }
-
+    const zero = isStructuralZero(value);
+    let change: number;
     if (pos < end && this._index[pos] === i) {
-      // Entry exists at this position
-      if (isStructuralZero(value)) {
-        // Remove the entry
-        this._index.splice(pos, 1);
-        if (this._values) this._values.splice(pos, 1);
-        // Decrement all subsequent column pointers
-        for (let c = j + 1; c < this._ptr.length; c++) {
-          this._ptr[c]--;
-        }
-      } else {
-        // Update value
+      if (!zero) {
         if (this._values) this._values[pos] = value;
+        return this;
       }
-    } else if (!isStructuralZero(value)) {
-      // Insert new entry
+      this._index.splice(pos, 1);
+      this._values?.splice(pos, 1);
+      change = -1;
+    } else {
+      if (zero) return this;
+      if (prepend) pos = start;
       this._index.splice(pos, 0, i);
-      if (this._values) this._values.splice(pos, 0, value);
-      // Increment all subsequent column pointers
-      for (let c = j + 1; c < this._ptr.length; c++) {
-        this._ptr[c]++;
-      }
+      this._values?.splice(pos, 0, value);
+      change = 1;
+    }
+    for (let c = j + 1; c < this._ptr.length; c++) {
+      this._ptr[c] += change;
     }
 
     return this;
