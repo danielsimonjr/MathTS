@@ -1236,22 +1236,12 @@ export function createCompatInstance(
         }
         return number(...args);
       });
-      const signatures = number.signatures;
+      const keys =
+        '|number|string|BigNumber|bigint|Fraction|Unit|null|Unit,string|Unit,Unit|Array|Matrix'.split(
+          '|'
+        );
       return Object.assign(wrapped, {
-        signatures: {
-          '': signatures[''],
-          number: signatures.number,
-          string: signatures.string,
-          BigNumber: signatures.BigNumber,
-          bigint: signatures.bigint,
-          Fraction: signatures.Fraction,
-          Unit: signatures.Unit,
-          null: signatures.null,
-          'Unit,string': signatures['Unit,string'],
-          'Unit,Unit': signatures['Unit,Unit'],
-          Array: signatures.Array,
-          Matrix: signatures.Matrix,
-        },
+        signatures: Object.fromEntries(keys.map((key) => [key, number.signatures[key]])),
       });
     })(),
     numeric: createCompatNumeric(mathFunctions.numeric as (...args: unknown[]) => unknown),
