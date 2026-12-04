@@ -13,6 +13,7 @@ import {
   formatGeneric as format,
   notSquareError,
 } from '@danielsimonjr/mathts-core/internal';
+import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
 import { jsAdd, jsGreater } from './js-operators.js';
 import {
   factory,
@@ -260,59 +261,18 @@ export const createPinv: LinalgFactory = /* #__PURE__ */ factory(
       return deepEqual(add(arr, new Complex(1, 1)), add(multiply(arr, 0), new Complex(1, 1)));
     }
 
-    function rref(mat: Scalar[][], rows: number, cols: number): Scalar[][] {
-      const M = clone(mat);
-      let lead = 0;
-      for (let r = 0; r < rows; r++) {
-        if (cols <= lead) {
-          return M;
-        }
-        let i = r;
-        while (isZero(M[i][lead])) {
-          i++;
-          if (rows === i) {
-            i = r;
-            lead++;
-            if (cols === lead) {
-              return M;
-            }
-          }
-        }
-        [M[i], M[r]] = [M[r], M[i]];
-        let val = M[r][lead];
-        for (let j = 0; j < cols; j++) {
-          M[r][j] = dotDivide(M[r][j], val);
-        }
-        for (let k = 0; k < rows; k++) {
-          if (k === r) continue;
-          val = M[k][lead];
-          for (let j = 0; j < cols; j++) {
-            M[k][j] = add(M[k][j], multiply(-1, multiply(val, M[r][j])));
-          }
-        }
-        lead++;
-      }
-      return M;
-    }
-
-    function rankFact(
-      mat: Scalar[][],
-      rows: number,
-      cols: number
-    ): { C: Scalar[][]; F: Scalar[][] } {
-      const reduced = rref(mat, rows, cols);
-      const C = mat.map((row) =>
-        row.filter((_, j) => j < rows && !isZero(dot(reduced[j], reduced[j])))
-      );
-      const F = reduced.filter((_, i) => !isZero(dot(reduced[i], reduced[i])));
-      return { C, F };
-    }
+    const rankFactorizationPinv = factory_compatBridge.createRankFactorizationPinv({
+      isZero,
+      dotDivide,
+      add,
+      multiply,
+      dot,
+      inv,
+      ctranspose,
+    });
 
     function pinv(mat: Scalar[][], rows: number, cols: number): unknown {
-      const { C, F } = rankFact(mat, rows, cols);
-      const Cpinv = multiply(inv(multiply(ctranspose(C), C)), ctranspose(C));
-      const Fpinv = multiply(ctranspose(F), inv(multiply(F, ctranspose(F))));
-      return multiply(Fpinv, Cpinv);
+      return rankFactorizationPinv(mat, clone(mat), rows, cols);
     }
 
     return typed('pinv', {
