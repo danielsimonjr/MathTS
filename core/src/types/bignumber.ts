@@ -1375,11 +1375,15 @@ export class BigNumber implements MathTSValue {
     // previously-correct division changes; it only repairs the large-divisor case.
     // Root cause of catastrophic `cbrt(bignumber(2)) -> ~0` and the ~11-digit
     // `sqrt`/`asinh` precision loss (both iterate `x / bigCoefficient`).
+    const divisor = b._coefficient;
     const aDigits = digitCount(this._coefficient);
-    const bDigits = digitCount(b._coefficient);
+    const bDigits = digitCount(divisor);
     const scaleDigits = precision + 10 + Math.max(0, bDigits - aDigits);
     const scaledDividend = this._coefficient * pow10(scaleDigits);
-    const quotient = scaledDividend / b._coefficient;
+    let quotient = scaledDividend / divisor;
+    // This last guard digit is discarded. Mark a hidden remainder when the
+    // digit is zero so exact and halfway quotients round on the correct side.
+    if (endsInZero(quotient) && scaledDividend % divisor) quotient += 1n;
     const exponent = this._exponent - b._exponent - scaleDigits;
 
     return this.normalize(sign, quotient, exponent).roundToPrecision(precision);
