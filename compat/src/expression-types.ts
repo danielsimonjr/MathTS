@@ -5,7 +5,7 @@ import type {
 } from '@danielsimonjr/mathts-expression';
 import type { BigNumber } from './bignumber.js';
 import type { mathjsFractionClass } from './mathjs-fraction-class.js';
-import type { parse } from '@danielsimonjr/mathts-functions';
+import type { derivative, parse, resolve } from '@danielsimonjr/mathts-functions';
 
 /** The four map operations MathJS recognizes on an expression scope. */
 export interface MapLike<TKey = string, TValue = unknown> {
@@ -26,6 +26,20 @@ export interface MathNode extends NativeMathNode {
   evaluate(scope?: MathScope): unknown;
   compile(): EvalFunction;
 }
+
+type Expression = MathNode | string;
+/** The symbolic derivative is another expression node. */
+export type CompatDerivative = ((
+  expression: Expression,
+  variable: Expression,
+  options?: { simplify: boolean }
+) => MathNode) &
+  typeof derivative;
+/** Resolving bindings preserves an individual expression or a list of expressions. */
+export type CompatResolve = {
+  (expression: Expression, scope?: MathScope): MathNode;
+  (expressions: Expression[], scope?: MathScope): MathNode[];
+} & typeof resolve;
 
 /** Values accepted by a compatibility constant node. */
 export type ConstantValue =
