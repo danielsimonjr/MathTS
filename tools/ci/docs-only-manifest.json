@@ -15,6 +15,7 @@
     "functions/tests/dogfood-g22-expression-sandbox.test.ts",
     "parser/tests/dogfood-715.test.ts",
     "units/tests/value-contract.test.ts",
+    "compat/tests/parity/named-docs-values.test.ts",
     {
       "file": "compat/tests/parity/full-surface.test.ts",
       "testNamePattern": "embedded-docs|intentional divergences"
