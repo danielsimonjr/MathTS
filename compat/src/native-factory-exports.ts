@@ -1153,7 +1153,8 @@ const kronDependencies: UnaryBundle<'createKron'> & {
   createKron: mathjsCreateKron,
 };
 
-const mathjsCreateLeftShift: CompatFactoryExports['createLeftShift'] = factories.createLeftShift;
+const mathjsCreateLeftShift: CompatFactoryExports['createLeftShift'] =
+  /* #__PURE__ */ withSelectedSignatureEdits(factories.createLeftShift);
 const leftShiftDependencies: UnaryBundle<'createLeftShift'> & {
   DenseMatrixDependencies: typeof DenseMatrixDependencies;
   isZeroDependencies: typeof isZeroDependencies;
@@ -1216,7 +1217,7 @@ const randomIntDependencies: UnaryBundle<'createRandomInt'> & {
 };
 
 const mathjsCreateRightArithShift: CompatFactoryExports['createRightArithShift'] =
-  factories.createRightArithShift;
+  /* #__PURE__ */ withSelectedSignatureEdits(factories.createRightArithShift);
 const rightArithShiftDependencies: UnaryBundle<'createRightArithShift'> & {
   DenseMatrixDependencies: typeof DenseMatrixDependencies;
   isZeroDependencies: typeof isZeroDependencies;

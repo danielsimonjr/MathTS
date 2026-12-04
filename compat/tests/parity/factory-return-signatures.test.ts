@@ -53,7 +53,17 @@ it('matches the typed surface of a directly constructed size function', () => {
     Object.getOwnPropertyDescriptor(expected, 'name')
   );
   expect(actual.length).toBe(expected.length);
-  expect(actual([[1, 2, 3], [4, 5, 6]])).toEqual(expected([[1, 2, 3], [4, 5, 6]]));
+  expect(
+    actual([
+      [1, 2, 3],
+      [4, 5, 6],
+    ])
+  ).toEqual(
+    expected([
+      [1, 2, 3],
+      [4, 5, 6],
+    ])
+  );
 });
 
 it.each(['createFormat', 'createSqrt', 'createUnaryMinus'] as const)(
@@ -65,5 +75,18 @@ it.each(['createFormat', 'createSqrt', 'createUnaryMinus'] as const)(
     expect(compat[name]).toBe(compat.all[name]);
     expect(Object.keys(actual.signatures)).toEqual(Object.keys(expected.signatures));
     expect(actual(9)).toEqual(expected(9));
+  }
+);
+
+it.each(['createLeftShift', 'createRightArithShift'] as const)(
+  'matches the returned signature order and array dispatch for %s',
+  (name) => {
+    type Shift = ((value: number[], amount: number) => number[]) &
+      Pick<ScalarDispatch, 'signatures'>;
+    const actual = compat[name](compat.create(compat.all) as never) as unknown as Shift;
+    const expected = mathjsFactories[name](mathjs.create(mathjs.all)) as Shift;
+    expect(compat[name]).toBe(compat.all[name]);
+    expect(Object.keys(actual.signatures)).toEqual(Object.keys(expected.signatures));
+    expect(actual([4, 8], 1)).toEqual(expected([4, 8], 1));
   }
 );
