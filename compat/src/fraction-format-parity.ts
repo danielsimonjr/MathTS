@@ -436,8 +436,11 @@ export function createCompatString(nativeString: NativeString): NativeString {
   const wrapped = (...args: unknown[]): unknown => {
     if (args.length === 0) return '';
     if (args.length > 1) {
-      throw new TypeError(
-        `Too many arguments in function string (expected: 1, actual: ${args.length})`
+      throw Object.assign(
+        new TypeError(
+          `Too many arguments in function string (expected: 1, actual: ${args.length})`
+        ),
+        { data: { category: 'tooManyArgs', fn: 'string', index: args.length, expectedLength: 1 } }
       );
     }
     return stringCompatValue(args[0], nativeString);
