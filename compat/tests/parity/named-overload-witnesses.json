@@ -1,0 +1,636 @@
+{
+  "pool": {
+    "add": {
+      "number,number": [0, 0],
+      "Array,any": [21, 0],
+      "Complex,Complex": [26, 0],
+      "BigNumber,BigNumber": [27, 0],
+      "Fraction,Fraction": [29, 0],
+      "DenseMatrix,any": [32, 0],
+      "SparseMatrix,any": [33, 0]
+    },
+    "addScalar": {
+      "number,number": [0, 0],
+      "Complex,Complex": [26, 0],
+      "BigNumber,BigNumber": [27, 0],
+      "Fraction,Fraction": [29, 0]
+    },
+    "and": {
+      "number,number": [0, 0],
+      "Array,any": [21, 0],
+      "Complex,Complex": [26, 0],
+      "BigNumber,BigNumber": [27, 0],
+      "DenseMatrix,any": [32, 0],
+      "SparseMatrix,any": [33, 0]
+    },
+    "atan2": {
+      "number,number": [0, 0],
+      "Array,number": [21, 0],
+      "BigNumber,BigNumber": [27, 0],
+      "DenseMatrix,number": [32, 0],
+      "SparseMatrix,number": [33, 0]
+    },
+    "bin": {
+      "number,number": [0, 0],
+      "BigNumber,number": [27, 0]
+    },
+    "bitAnd": {
+      "number,number": [0, 0],
+      "Array,any": [21, 0],
+      "BigNumber,BigNumber": [27, 0],
+      "DenseMatrix,any": [32, 0],
+      "SparseMatrix,any": [33, 0]
+    },
+    "bitOr": {
+      "number,number": [0, 0],
+      "Array,any": [21, 0],
+      "BigNumber,BigNumber": [27, 0],
+      "DenseMatrix,any": [32, 0],
+      "SparseMatrix,any": [33, 0]
+    },
+    "bitXor": {
+      "number,number": [0, 0],
+      "Array,any": [21, 0],
+      "BigNumber,BigNumber": [27, 0],
+      "DenseMatrix,any": [32, 0],
+      "SparseMatrix,any": [33, 0]
+    },
+    "ceil": {
+      "number,number": [0, 0],
+      "bigint,number": [19, 0],
+      "Array,number": [21, 0],
+      "Complex,number": [26, 0],
+      "BigNumber,BigNumber": [27, 0],
+      "Fraction,number": [29, 0],
+      "DenseMatrix,number": [32, 0],
+      "SparseMatrix,number": [33, 0]
+    },
+    "column": {
+      "Array,number": [23, 0],
+      "Matrix,number": [33, 0]
+    },
+    "combinations": {
+      "number,number": [0, 0],
+      "BigNumber,BigNumber": [27, 0]
+    },
+    "combinationsWithRep": {
+      "number,number": [1, 0],
+      "BigNumber,BigNumber": [27, 0]
+    },
+    "compare": {
+      "number,number": [0, 0],
+      "Array,any": [21, 0],
+      "BigNumber,BigNumber": [27, 0],
+      "Fraction,Fraction": [29, 0],
+      "DenseMatrix,any": [32, 0],
+      "SparseMatrix,any": [33, 0]
+    },
+    "compareNatural": {
+      "any,any": [0, 0]
+    },
+    "compareText": {
+      "Array,any": [24, 0]
+    },
+    "complex": {
+      "number,number": [0, 0],
+      "BigNumber,BigNumber": [27, 0]
+    },
+    "composition": {
+      "number,number": [1, 1],
+      "BigNumber,number": [27, 1]
+    },
+    "concat": {
+      "...Array|Matrix|number|BigNumber": [21, 0]
+    },
+    "cumsum": {
+      "...any": [0, 0],
+      "Array,number": [21, 0],
+      "Matrix,number": [32, 0]
+    },
+    "deepEqual": {
+      "any,any": [0, 0]
+    },
+    "diag": {
+      "Array,number": [21, 0],
+      "Matrix,number": [32, 0]
+    },
+    "diff": {
+      "Array,number": [21, 0],
+      "Matrix,number": [32, 0]
+    },
+    "divide": {
+      "number,number": [0, 0],
+      "Array,any": [21, 0],
+      "Complex,Complex": [26, 0],
+      "BigNumber,BigNumber": [27, 0],
+      "Fraction,Fraction": [29, 1],
+      "Unit,number": [30, 0],
+      "DenseMatrix,any": [32, 0],
+      "SparseMatrix,any": [33, 0]
+    },
+    "divideScalar": {
+      "number,number": [0, 0],
+      "Complex,Complex": [26, 0],
+      "BigNumber,BigNumber": [27, 0],
+      "Fraction,Fraction": [29, 1],
+      "Unit,number": [30, 0]
+    },
+    "dotDivide": {
+      "number,number": [0, 0],
+      "Array,any": [21, 0],
+      "Complex,Complex": [26, 0],
+      "BigNumber,BigNumber": [27, 0],
+      "Fraction,Fraction": [29, 1],
+      "Unit,number": [30, 0],
+      "DenseMatrix,any": [32, 0],
+      "SparseMatrix,any": [33, 0]
+    },
+    "dotMultiply": {
+      "number,number": [0, 0],
+      "Array,any": [21, 0],
+      "Complex,Complex": [26, 0],
+      "BigNumber,BigNumber": [27, 0],
+      "Fraction,Fraction": [29, 0],
+      "Unit,number": [30, 0],
+      "DenseMatrix,any": [32, 0],
+      "SparseMatrix,any": [33, 0]
+    },
+    "dotPow": {
+      "number,number": [0, 0],
+      "Array,any": [21, 0],
+      "Complex,Complex": [26, 0],
+      "BigNumber,BigNumber": [27, 0],
+      "Fraction,Fraction": [29, 0],
+      "Unit,number": [30, 0],
+      "DenseMatrix,any": [32, 0],
+      "SparseMatrix,any": [33, 0]
+    },
+    "eigs": {
+      "Array,number": [23, 0]
+    },
+    "equal": {
+      "number,number": [0, 0],
+      "Array,any": [21, 0],
+      "Complex,Complex": [26, 0],
+      "BigNumber,BigNumber": [27, 0],
+      "Fraction,Fraction": [29, 0],
+      "DenseMatrix,any": [32, 0],
+      "SparseMatrix,any": [33, 0]
+    },
+    "equalScalar": {
+      "number,number": [0, 0],
+      "Complex,Complex": [26, 0],
+      "BigNumber,BigNumber": [27, 0],
+      "Fraction,Fraction": [29, 0]
+    },
+    "equalText": {
+      "any,any": [24, 0]
+    },
+    "fix": {
+      "number,number": [0, 0],
+      "bigint,number": [19, 0],
+      "Array,number": [21, 0],
+      "Complex,number": [26, 0],
+      "BigNumber,number": [27, 0],
+      "Fraction,number": [29, 0],
+      "Matrix,number": [32, 0]
+    },
+    "floor": {
+      "number,number": [0, 0],
+      "bigint,number": [19, 0],
+      "Array,number": [21, 0],
+      "Complex,number": [26, 0],
+      "BigNumber,BigNumber": [27, 0],
+      "Fraction,number": [29, 0],
+      "DenseMatrix,number": [32, 0],
+      "SparseMatrix,number": [33, 0]
+    },
+    "format": {
+      "any,number": [0, 0]
+    },
+    "fraction": {
+      "number,number": [0, 1]
+    },
+    "gcd": {
+      "number,number": [0, 0],
+      "Array,any": [21, 0],
+      "BigNumber,BigNumber": [27, 0],
+      "Fraction,Fraction": [29, 0],
+      "DenseMatrix,any": [32, 0],
+      "SparseMatrix,any": [33, 0]
+    },
+    "hex": {
+      "number,number": [0, 0],
+      "BigNumber,number": [27, 0]
+    },
+    "hypot": {
+      "...number|BigNumber": [0, 0]
+    },
+    "identity": {
+      "number,number": [1, 1],
+      "BigNumber,number": [27, 1]
+    },
+    "index": {
+      "...number|string|BigNumber|Range|Array|Matrix": [0, 0]
+    },
+    "invmod": {
+      "number,number": [0, 0],
+      "bigint,number": [19, 0],
+      "BigNumber,number": [27, 0]
+    },
+    "larger": {
+      "number,number": [0, 0],
+      "Array,any": [21, 0],
+      "BigNumber,BigNumber": [27, 0],
+      "Fraction,BigNumber": [29, 0],
+      "DenseMatrix,any": [32, 0],
+      "SparseMatrix,any": [33, 0]
+    },
+    "largerEq": {
+      "number,number": [0, 0],
+      "Array,any": [21, 0],
+      "BigNumber,BigNumber": [27, 0],
+      "Fraction,Fraction": [29, 0],
+      "DenseMatrix,any": [32, 0],
+      "SparseMatrix,any": [33, 0]
+    },
+    "lcm": {
+      "number,number": [0, 0],
+      "Array,any": [21, 0],
+      "BigNumber,BigNumber": [27, 0],
+      "Fraction,Fraction": [29, 0],
+      "DenseMatrix,any": [32, 0],
+      "SparseMatrix,any": [33, 0]
+    },
+    "leftShift": {
+      "number,number": [0, 0],
+      "Array,number": [21, 0],
+      "BigNumber,BigNumber": [27, 0],
+      "DenseMatrix,number": [32, 0],
+      "SparseMatrix,number": [33, 0]
+    },
+    "log": {
+      "any,any": [0, 0]
+    },
+    "log1p": {
+      "any,any": [0, 0]
+    },
+    "mad": {
+      "...any": [0, 0]
+    },
+    "max": {
+      "...any": [0, 0],
+      "Array,number": [21, 0],
+      "Matrix,number": [32, 0]
+    },
+    "mean": {
+      "...any": [0, 0],
+      "Array,number": [21, 0],
+      "Matrix,number": [32, 0]
+    },
+    "median": {
+      "...any": [0, 0]
+    },
+    "min": {
+      "...any": [0, 0],
+      "Array,number": [21, 0],
+      "Matrix,number": [32, 0]
+    },
+    "mod": {
+      "number,number": [0, 0],
+      "bigint,number": [19, 0],
+      "Array,any": [21, 0],
+      "BigNumber,BigNumber": [27, 0],
+      "Fraction,Fraction": [29, 0],
+      "DenseMatrix,any": [32, 0],
+      "SparseMatrix,any": [33, 0]
+    },
+    "mode": {
+      "...any": [0, 0]
+    },
+    "multinomial": {
+      "...number|BigNumber|bigint|Fraction": [0, 0]
+    },
+    "multiply": {
+      "number,number": [0, 0],
+      "Array,any": [21, 0],
+      "Complex,Complex": [26, 0],
+      "BigNumber,BigNumber": [27, 0],
+      "Fraction,Fraction": [29, 0],
+      "Unit,number": [30, 0],
+      "DenseMatrix,any": [32, 0],
+      "SparseMatrix,any": [33, 0]
+    },
+    "multiplyScalar": {
+      "number,number": [0, 0],
+      "Complex,Complex": [26, 0],
+      "BigNumber,BigNumber": [27, 0],
+      "Fraction,Fraction": [29, 0],
+      "Unit,number": [30, 0]
+    },
+    "norm": {
+      "Array,number": [21, 0],
+      "Matrix,number": [32, 0]
+    },
+    "nthRoot": {
+      "number,number": [0, 1],
+      "Array,number": [21, 1],
+      "BigNumber,BigNumber": [27, 1],
+      "DenseMatrix,number": [32, 1],
+      "SparseMatrix,number": [33, 1]
+    },
+    "nthRoots": {
+      "Complex,number": [0, 1]
+    },
+    "nullish": {
+      "number,any": [0, 0],
+      "boolean,any": [15, 0],
+      "string,any": [17, 0],
+      "bigint,any": [19, 0],
+      "Array,any": [21, 0],
+      "Complex,any": [26, 0],
+      "BigNumber,any": [27, 0],
+      "Fraction,any": [29, 0],
+      "Unit,any": [30, 0],
+      "DenseMatrix,any": [32, 0],
+      "SparseMatrix,any": [33, 0]
+    },
+    "oct": {
+      "number,number": [0, 0],
+      "BigNumber,number": [27, 0]
+    },
+    "ones": {
+      "...number|BigNumber|string": [0, 0]
+    },
+    "or": {
+      "number,number": [0, 0],
+      "Array,any": [21, 0],
+      "Complex,Complex": [26, 0],
+      "BigNumber,BigNumber": [27, 0],
+      "DenseMatrix,any": [32, 0],
+      "SparseMatrix,any": [33, 0]
+    },
+    "partitionSelect": {
+      "Array,number": [21, 0],
+      "Matrix,number": [32, 0]
+    },
+    "permutations": {
+      "number,number": [0, 0],
+      "BigNumber,BigNumber": [27, 0]
+    },
+    "polynomialRoot": {
+      "number,...number|Complex": [0, 1],
+      "Complex,...number|Complex": [26, 1]
+    },
+    "pow": {
+      "number,number": [0, 0],
+      "Array,number": [23, 0],
+      "Complex,Complex": [26, 0],
+      "BigNumber,BigNumber": [27, 0],
+      "Fraction,Fraction": [29, 0],
+      "Unit,number": [30, 0]
+    },
+    "prod": {
+      "...any": [0, 0]
+    },
+    "quantileSeq": {
+      "Array,number": [21, 0],
+      "Matrix,number": [32, 0]
+    },
+    "range": {
+      "number,number": [0, 0],
+      "bigint,number": [19, 0],
+      "BigNumber,BigNumber": [27, 0],
+      "Fraction,Fraction": [29, 0]
+    },
+    "rightArithShift": {
+      "number,number": [0, 0],
+      "Array,number": [21, 0],
+      "BigNumber,BigNumber": [27, 0],
+      "DenseMatrix,number": [32, 0],
+      "SparseMatrix,number": [33, 0]
+    },
+    "rightLogShift": {
+      "number,number": [0, 0],
+      "Array,number": [21, 0],
+      "DenseMatrix,number": [32, 0],
+      "SparseMatrix,number": [33, 0]
+    },
+    "rotate": {
+      "Array,number": [21, 0],
+      "Matrix,number": [32, 0]
+    },
+    "round": {
+      "number,number": [0, 0],
+      "bigint,number": [19, 0],
+      "Array,number": [21, 0],
+      "Complex,number": [26, 0],
+      "BigNumber,BigNumber": [27, 0],
+      "Fraction,number": [29, 0],
+      "DenseMatrix,number": [32, 0],
+      "SparseMatrix,number": [33, 0]
+    },
+    "row": {
+      "Array,number": [23, 0],
+      "Matrix,number": [33, 0]
+    },
+    "smaller": {
+      "number,number": [0, 0],
+      "Array,any": [21, 0],
+      "BigNumber,BigNumber": [27, 0],
+      "Fraction,BigNumber": [29, 0],
+      "DenseMatrix,any": [32, 0],
+      "SparseMatrix,any": [33, 0]
+    },
+    "smallerEq": {
+      "number,number": [0, 0],
+      "Array,any": [21, 0],
+      "BigNumber,BigNumber": [27, 0],
+      "Fraction,Fraction": [29, 0],
+      "DenseMatrix,any": [32, 0],
+      "SparseMatrix,any": [33, 0]
+    },
+    "std": {
+      "...any": [0, 0],
+      "Array,number": [21, 0],
+      "Matrix,number": [32, 0]
+    },
+    "stirlingS2": {
+      "number,number": [0, 0],
+      "bigint,number": [19, 0],
+      "BigNumber,number": [27, 0]
+    },
+    "subtract": {
+      "number,number": [0, 0],
+      "Array,any": [21, 0],
+      "Complex,Complex": [26, 0],
+      "BigNumber,BigNumber": [27, 0],
+      "Fraction,Fraction": [29, 0],
+      "DenseMatrix,any": [32, 0],
+      "SparseMatrix,any": [33, 0]
+    },
+    "subtractScalar": {
+      "number,number": [0, 0],
+      "Complex,Complex": [26, 0],
+      "BigNumber,BigNumber": [27, 0],
+      "Fraction,Fraction": [29, 0]
+    },
+    "sum": {
+      "...any": [0, 0],
+      "Array,number": [21, 0],
+      "Matrix,number": [32, 0]
+    },
+    "to": {
+      "Array,any": [24, 0]
+    },
+    "unequal": {
+      "any,any": [0, 0],
+      "Array,any": [21, 0],
+      "DenseMatrix,any": [32, 0],
+      "SparseMatrix,any": [33, 0]
+    },
+    "variance": {
+      "...any": [0, 0],
+      "Array,number": [21, 0],
+      "Matrix,number": [32, 0]
+    },
+    "xgcd": {
+      "number,number": [0, 0],
+      "bigint,number": [19, 0],
+      "BigNumber,BigNumber": [27, 0]
+    },
+    "xor": {
+      "number,number": [0, 0],
+      "Array,any": [21, 0],
+      "Complex,Complex": [26, 0],
+      "BigNumber,BigNumber": [27, 0],
+      "DenseMatrix,any": [32, 0],
+      "SparseMatrix,any": [33, 0]
+    },
+    "zeros": {
+      "...number|BigNumber|string": [0, 0]
+    }
+  },
+  "docs": {
+    "abs": "number",
+    "acos": "number",
+    "acosh": "number",
+    "acot": "number",
+    "acoth": "number",
+    "acsc": "number",
+    "acsch": "number",
+    "arg": "Complex",
+    "asec": "number",
+    "asech": "number",
+    "asin": "number",
+    "asinh": "number",
+    "atan": "number",
+    "atanh": "number",
+    "bellNumbers": "number",
+    "bernoulli": "number",
+    "bigint": "string",
+    "bignumber": "string",
+    "bitNot": "Matrix",
+    "boolean": "number",
+    "catalan": "number",
+    "cbrt": "number",
+    "clone": "any",
+    "conj": "Complex",
+    "corr": "Matrix,Matrix",
+    "cos": "number",
+    "cosh": "number",
+    "cot": "number",
+    "coth": "number",
+    "count": "string",
+    "cross": "Matrix,Matrix",
+    "csc": "number",
+    "csch": "number",
+    "cube": "number",
+    "den": "Fraction",
+    "derivative": "Node,string",
+    "det": "Matrix",
+    "distance": "Array,Array",
+    "dot": "DenseMatrix,DenseMatrix",
+    "erf": "number",
+    "exp": "number",
+    "expm": "Matrix",
+    "expm1": "number",
+    "fft": "Matrix",
+    "filter": "Matrix,function",
+    "freqz": "Matrix,Matrix",
+    "gamma": "number",
+    "getMatrixDataType": "Matrix",
+    "hasNumericValue": "any",
+    "ifft": "Matrix",
+    "im": "Complex",
+    "intersect": "Matrix,Matrix,Matrix,Matrix",
+    "inv": "Matrix",
+    "isBounded": "number",
+    "isFinite": "any",
+    "isInteger": "number",
+    "isNaN": "number",
+    "isNegative": "number",
+    "isNumeric": "number",
+    "isPositive": "number",
+    "isPrime": "number",
+    "isZero": "number",
+    "kron": "Matrix,Matrix",
+    "leafCount": "Node",
+    "lgamma": "number",
+    "log10": "number",
+    "log2": "number",
+    "lup": "DenseMatrix",
+    "lyap": "Matrix,Matrix",
+    "map": "Matrix,function",
+    "matrix": "",
+    "matrixFromColumns": "...Matrix",
+    "matrixFromRows": "...Matrix",
+    "num": "Fraction",
+    "number": "number",
+    "pinv": "Matrix",
+    "qr": "DenseMatrix",
+    "rationalize": null,
+    "re": "Complex",
+    "reshape": "Matrix,Array",
+    "resize": null,
+    "resolve": "Node,Object",
+    "rotationMatrix": "number",
+    "schur": "Matrix",
+    "sec": "number",
+    "sech": "number",
+    "setCartesian": "Matrix,Matrix",
+    "setDifference": "Matrix,Matrix",
+    "setDistinct": "Matrix",
+    "setIntersect": "Matrix,Matrix",
+    "setIsSubset": "Matrix,Matrix",
+    "setMultiplicity": "number,Matrix",
+    "setPowerset": "Matrix",
+    "setSize": "Matrix",
+    "setSymDifference": "Matrix,Matrix",
+    "setUnion": "Matrix,Matrix",
+    "sign": "number",
+    "simplify": null,
+    "simplifyConstant": "Node",
+    "simplifyCore": "Node",
+    "sin": "number",
+    "sinh": "number",
+    "size": "number",
+    "slu": "SparseMatrix,number,number",
+    "sort": "Matrix",
+    "sparse": "",
+    "splitUnit": "Unit,Array",
+    "sqrt": "number",
+    "sqrtm": "Matrix",
+    "square": "number",
+    "string": "number",
+    "sylvester": "Matrix,Matrix,Matrix",
+    "symbolicEqual": null,
+    "tan": "number",
+    "tanh": "number",
+    "toBest": "Unit",
+    "typeOf": "any",
+    "unit": "number,string",
+    "zeta": "number",
+    "zpk2tf": "Matrix,Matrix,number"
+  }
+}
