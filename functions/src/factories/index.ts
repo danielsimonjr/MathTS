@@ -901,7 +901,7 @@ import { createComposition } from '../combinatorics/composition.js';
 
 // matrix
 import { createPartitionSelect, partitionSelectInPlace } from '../matrix/partitionSelect.js';
-import { createPinv } from '../matrix/pinv.js';
+import { createPinv, rankFactorizationPinv } from '../matrix/pinv.js';
 import { createQr } from '../algebra/decomposition/qr.js';
 import { createRange } from '../matrix/range.js';
 
@@ -4234,6 +4234,7 @@ const mathjsDispatchXgcd = /* #__PURE__ */ createSelectedXgcd({
 
 /** Internal host bindings for the mathjs compatibility package. */
 export const factory_compatBridge = {
+  rankFactorizationPinv,
   /** Bind an alternate sparse result constructor to the compatibility map. */
   createMapWithSparseResult: (
     createSparseResult: Parameters<typeof createMapWithSparseResult>[1]

@@ -47,12 +47,6 @@ interface ComplexConstructor {
   new (re: number, im: number): Complex;
 }
 
-/** Result of rank factorization */
-interface RankFactResult {
-  C: Scalar[][];
-  F: Scalar[][];
-}
-
 /** Dependencies for pinv factory */
 interface Dependencies {
   typed: TypedFunction;
@@ -88,20 +82,21 @@ const dependencies = [
 export const createPinv = /* #__PURE__ */ factory(
   name,
   dependencies,
-  ({
-    typed,
-    matrix,
-    inv,
-    deepEqual,
-    equal,
-    dotDivide,
-    dot,
-    ctranspose,
-    divideScalar,
-    multiply,
-    add,
-    Complex,
-  }: Dependencies) => {
+  (operations: Dependencies) => {
+    const {
+      typed,
+      matrix,
+      inv,
+      deepEqual,
+      equal,
+      dotDivide,
+      dot,
+      ctranspose,
+      divideScalar,
+      multiply,
+      add,
+      Complex,
+    } = operations;
     /**
      * Calculate the Moore–Penrose inverse of a matrix.
      *
@@ -156,16 +151,16 @@ export const createPinv = /* #__PURE__ */ factory(
                 }
               }
             }
-            if (isMatrix(x)) {
-              const matX = x as Matrix;
-              return matrix(
-                _pinv(matX.valueOf() as Scalar[][], rows, cols),
-                matX.storage() as 'dense' | 'sparse'
-              );
-            } else {
-              // return an Array
-              return _pinv(x as Scalar[][], rows, cols);
-            }
+            const source = isMatrix(x) ? (x as Matrix) : undefined;
+            const data = (source ? source.valueOf() : x) as Scalar[][];
+            const result = rankFactorizationPinv(
+              data,
+              rows,
+              cols,
+              operations,
+              _isZero
+            ) as Scalar[][];
+            return source ? matrix(result, source.storage() as 'dense' | 'sparse') : result;
           }
 
           default:
@@ -183,97 +178,70 @@ export const createPinv = /* #__PURE__ */ factory(
       },
     });
 
-    /**
-     * Calculate the Moore-Penrose inverse of a matrix
-     * @param mat     A matrix
-     * @param rows    Number of rows
-     * @param cols    Number of columns
-     * @return pinv   Pseudoinverse matrix
-     * @private
-     */
-    function _pinv(mat: Scalar[][], rows: number, cols: number): Scalar[][] {
-      const { C, F } = _rankFact(mat, rows, cols); // TODO: Use SVD instead (may improve precision)
-      const Cpinv = multiply(inv(multiply(ctranspose(C), C) as Scalar[][]), ctranspose(C));
-      const Fpinv = multiply(ctranspose(F), inv(multiply(F, ctranspose(F)) as Scalar[][]));
-      return multiply(Fpinv, Cpinv) as Scalar[][];
-    }
-
-    /**
-     * Calculate the reduced row echelon form of a matrix
-     *
-     * Modified from https://rosettacode.org/wiki/Reduced_row_echelon_form
-     *
-     * @param mat     A matrix
-     * @param rows    Number of rows
-     * @param cols    Number of columns
-     * @return        Reduced row echelon form
-     * @private
-     */
-    function _rref(mat: Scalar[][], rows: number, cols: number): Scalar[][] {
-      const M = clone(mat) as Scalar[][];
-      let lead = 0;
-      for (let r = 0; r < rows; r++) {
-        if (cols <= lead) {
-          return M;
-        }
-        let i = r;
-        while (_isZero(M[i][lead])) {
-          i++;
-          if (rows === i) {
-            i = r;
-            lead++;
-            if (cols === lead) {
-              return M;
-            }
-          }
-        }
-
-        [M[i], M[r]] = [M[r], M[i]];
-
-        let val = M[r][lead];
-        for (let j = 0; j < cols; j++) {
-          M[r][j] = dotDivide(M[r][j], val) as Scalar;
-        }
-
-        for (let i = 0; i < rows; i++) {
-          if (i === r) continue;
-          val = M[i][lead];
-          for (let j = 0; j < cols; j++) {
-            M[i][j] = add(M[i][j], multiply(-1, multiply(val, M[r][j])) as Scalar);
-          }
-        }
-        lead++;
-      }
-      return M;
-    }
-
-    /**
-     * Calculate the rank factorization of a matrix
-     *
-     * @param mat     A matrix (M)
-     * @param rows    Number of rows
-     * @param cols    Number of columns
-     * @return        rank factorization where M = C F
-     * @private
-     */
-    function _rankFact(mat: Scalar[][], rows: number, cols: number): RankFactResult {
-      const rref = _rref(mat, rows, cols);
-      const C = mat.map((row) => row.filter((_, j) => j < rows && !_isZero(dot(rref[j], rref[j]))));
-      const F = rref.filter((_, i) => !_isZero(dot(rref[i], rref[i])));
-      return { C, F };
+    function shiftComplex(value: unknown): Scalar {
+      return add(value, new Complex(1, 1));
     }
 
     /** Check if a scalar value is zero (handles complex numbers) */
     function _isZero(x: Scalar): boolean {
-      return equal(add(x, new Complex(1, 1)), add(0, new Complex(1, 1)));
+      return equal(shiftComplex(x), shiftComplex(0));
     }
 
     /** Check if an array/matrix contains only zeros */
     function _isZeros(arr: Scalar[] | Scalar[][] | Matrix): boolean {
-      return deepEqual(
-        add(arr, new Complex(1, 1)),
-        add(multiply(arr, 0) as Scalar | Scalar[][], new Complex(1, 1))
-      );
+      return deepEqual(shiftComplex(arr), shiftComplex(multiply(arr, 0)));
     }
   }
 );
+
+interface RankFactorizationOperations<T> {
+  dotDivide(a: T, b: T): unknown;
+  add(a: T, b: T): unknown;
+  multiply(...args: unknown[]): unknown;
+  dot(a: T[], b: T[]): T;
+  inv(value: unknown): unknown;
+  ctranspose(value: T[][]): unknown;
+}
+
+/** Compute a pseudoinverse from a reduced row echelon rank factorization. */
+export function rankFactorizationPinv<T>(
+  matrix: T[][],
+  rows: number,
+  cols: number,
+  { dotDivide, add, multiply, dot, inv, ctranspose }: RankFactorizationOperations<T>,
+  isZero: (value: T) => boolean
+): unknown {
+  const reduced = clone(matrix) as T[][];
+  let lead = 0;
+  reduceRows: for (let row = 0; row < rows && lead < cols; row++) {
+    let pivot = row;
+    while (isZero(reduced[pivot][lead])) {
+      if (++pivot === rows) {
+        pivot = row;
+        if (++lead === cols) break reduceRows;
+      }
+    }
+    [reduced[pivot], reduced[row]] = [reduced[row], reduced[pivot]];
+    const divisor = reduced[row][lead];
+    for (let col = 0; col < cols; col++) {
+      reduced[row][col] = dotDivide(reduced[row][col], divisor) as T;
+    }
+    for (let i = 0; i < rows; i++) {
+      if (i === row) continue;
+      const factor = reduced[i][lead];
+      for (let col = 0; col < cols; col++) {
+        reduced[i][col] = add(
+          reduced[i][col],
+          multiply(-1, multiply(factor, reduced[row][col])) as T
+        ) as T;
+      }
+    }
+    lead++;
+  }
+  const hasNonzeroNorm = (row: T[]) => !isZero(dot(row, row));
+  const C = matrix.map((row) => row.filter((_, j) => j < rows && hasNonzeroNorm(reduced[j])));
+  const F = reduced.filter(hasNonzeroNorm);
+  const Cpinv = multiply(inv(multiply(ctranspose(C), C)), ctranspose(C));
+  const Fpinv = multiply(ctranspose(F), inv(multiply(F, ctranspose(F))));
+  return multiply(Fpinv, Cpinv);
+}
