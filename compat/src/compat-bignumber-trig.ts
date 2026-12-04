@@ -325,17 +325,23 @@ export function compatDecimalPow(
         return new resultCtor(NativeBigNumber.from(base).pow(new resultCtor(exponent).mod(2)));
       }
       const value = new resultCtor(base);
-      // A single base-1e7 word with a leading one and only padded zeros is exactly ±10^e.
-      if (
-        value.d?.length === 1 &&
-        value.d[0] === 10 ** (((value.e % 7) + 7) % 7) &&
-        value.e !== 0
-      ) {
+      const magnitude = value.abs();
+      if (magnitude.isFinite() && !magnitude.isZero()) {
         const power = new resultCtor(exponent);
-        // |e * power| exceeds every Decimal exponent bound. MathJS returns +0 on underflow.
-        if (value.e < 0 !== power.isNegative()) return new resultCtor(0);
-        const negative = value.isNegative() && power.isFinite() && !power.mod(2).isZero();
-        return new resultCtor(negative ? -Infinity : Infinity);
+        const shrinking = magnitude.lt(1) !== power.isNegative();
+        const owner = resultCtor as typeof CompatBigNumber;
+        const limit = shrinking ? -owner.minE : owner.maxE;
+        // For magnitudes outside (0.1, 10), the absolute logarithm is at least one.
+        // Outside (1/2, 2) it exceeds 1/4 since 2^4 > 10.
+        if (
+          magnitude.gte(10) ||
+          magnitude.lte(0.1) ||
+          ((magnitude.gte(2) || magnitude.lte(0.5)) && Math.abs(power.toNumber()) > 4 * (limit + 1))
+        ) {
+          if (shrinking) return new resultCtor(0);
+          const negative = value.isNegative() && power.isFinite() && !power.mod(2).isZero();
+          return new resultCtor(negative ? -Infinity : Infinity);
+        }
       }
     } else {
       const owner = resultCtor as typeof CompatBigNumber;
