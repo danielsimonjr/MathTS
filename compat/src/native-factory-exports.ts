@@ -1,3 +1,4 @@
+import { setFunctionMetadata } from './function-metadata.js';
 import { createProjectedFactory as factory, projectFactory } from './compat-factory-boundary.js';
 import { createCompatArg } from './mathjs-parity-g02.js';
 import { DenseMatrix } from '@danielsimonjr/mathts-matrix';
@@ -158,7 +159,8 @@ const mathjsCreateIsNegative: CompatFactoryExports['createIsNegative'] = factori
 const mathjsCreateIsNumeric: CompatFactoryExports['createIsNumeric'] = factories.createIsNumeric;
 const mathjsCreateIsPositive: CompatFactoryExports['createIsPositive'] = factories.createIsPositive;
 const mathjsCreateIsPrime: CompatFactoryExports['createIsPrime'] = factories.createIsPrime;
-const mathjsCreateLgamma: CompatFactoryExports['createLgamma'] = factories.createLgamma;
+const mathjsCreateLgamma: CompatFactoryExports['createLgamma'] =
+  /* #__PURE__ */ withSelectedSignatureEdits(factories.createLgamma);
 function withSelectedSignatureEdits<
   Factory extends {
     (scope: Record<string, unknown>): unknown;
@@ -200,10 +202,13 @@ const mathjsCreateSquare: CompatFactoryExports['createSquare'] = factories.creat
 const mathjsCreateSubtractScalar: CompatFactoryExports['createSubtractScalar'] =
   factories.createSubtractScalar;
 
-const mathjsCreateSqrt: CompatFactoryExports['createSqrt'] = factories.createSqrt;
-const mathjsCreateUnaryMinus: CompatFactoryExports['createUnaryMinus'] = factories.createUnaryMinus;
+const mathjsCreateSqrt: CompatFactoryExports['createSqrt'] =
+  /* #__PURE__ */ withSelectedSignatureEdits(factories.createSqrt);
+const mathjsCreateUnaryMinus: CompatFactoryExports['createUnaryMinus'] =
+  /* #__PURE__ */ withSelectedSignatureEdits(factories.createUnaryMinus);
 
-const mathjsCreateFormat: CompatFactoryExports['createFormat'] = factories.createFormat;
+const mathjsCreateFormat: CompatFactoryExports['createFormat'] =
+  /* #__PURE__ */ withSelectedSignatureEdits(factories.createFormat);
 const mathjsCreatePrint: CompatFactoryExports['createPrint'] = factories.createPrint;
 const mathjsCreatePickRandom: CompatFactoryExports['createPickRandom'] = factories.createPickRandom;
 const mathjsCreateRandom: CompatFactoryExports['createRandom'] = factories.createRandom;
@@ -219,10 +224,10 @@ const mathjsCreateSize: CompatFactoryExports['createSize'] = /* #__PURE__ */ new
         name: string,
         signatures: unknown
       ) => (...args: unknown[]) => unknown;
-      const sizeDispatch = typed('size', sizeOf.signatures);
-      return new Proxy(sizeOf, {
-        apply(size, context, args) {
-          return Reflect.apply(args.length === 1 ? size : sizeDispatch, context, args);
+      const sizeDispatch = setFunctionMetadata(typed('size', sizeOf.signatures), 'length', 2);
+      return new Proxy(sizeDispatch, {
+        apply(dispatch, context, args) {
+          return Reflect.apply(args.length === 1 ? sizeOf : dispatch, context, args);
         },
       });
     },
@@ -1148,7 +1153,8 @@ const kronDependencies: UnaryBundle<'createKron'> & {
   createKron: mathjsCreateKron,
 };
 
-const mathjsCreateLeftShift: CompatFactoryExports['createLeftShift'] = factories.createLeftShift;
+const mathjsCreateLeftShift: CompatFactoryExports['createLeftShift'] =
+  /* #__PURE__ */ withSelectedSignatureEdits(factories.createLeftShift);
 const leftShiftDependencies: UnaryBundle<'createLeftShift'> & {
   DenseMatrixDependencies: typeof DenseMatrixDependencies;
   isZeroDependencies: typeof isZeroDependencies;
@@ -1211,7 +1217,7 @@ const randomIntDependencies: UnaryBundle<'createRandomInt'> & {
 };
 
 const mathjsCreateRightArithShift: CompatFactoryExports['createRightArithShift'] =
-  factories.createRightArithShift;
+  /* #__PURE__ */ withSelectedSignatureEdits(factories.createRightArithShift);
 const rightArithShiftDependencies: UnaryBundle<'createRightArithShift'> & {
   DenseMatrixDependencies: typeof DenseMatrixDependencies;
   isZeroDependencies: typeof isZeroDependencies;
@@ -2343,7 +2349,8 @@ const countDependencies: UnaryBundle<'createCount'> & {
   sizeDependencies: typeof sizeDependencies;
 } = { prodDependencies, sizeDependencies, typedDependencies, createCount: mathjsCreateCount };
 
-const mathjsCreateMultiply: CompatFactoryExports['createMultiply'] = factories.createMultiply;
+const mathjsCreateMultiply: CompatFactoryExports['createMultiply'] =
+  /* #__PURE__ */ withSelectedSignatureEdits(factories.createMultiply);
 const multiplyDependencies: UnaryBundle<'createMultiply'> & {
   addScalarDependencies: typeof addScalarDependencies;
   dotDependencies: typeof dotDependencies;
@@ -4026,7 +4033,8 @@ const rationalizeDependencies: UnaryBundle<'createRationalize'> & {
   createRationalize: mathjsCreateRationalize,
 };
 
-const mathjsCreateGamma: CompatFactoryExports['createGamma'] = factories.createGamma;
+const mathjsCreateGamma: CompatFactoryExports['createGamma'] =
+  /* #__PURE__ */ withSelectedSignatureEdits(factories.createGamma);
 const gammaDependencies: UnaryBundle<'createGamma'> & {
   BigNumberDependencies: typeof BigNumberDependencies;
   ComplexDependencies: typeof ComplexDependencies;
@@ -4139,7 +4147,7 @@ const catalanDependencies: UnaryBundle<'createCatalan'> & {
 };
 
 const mathjsCreateMultinomial: CompatFactoryExports['createMultinomial'] =
-  factories.createMultinomial;
+  /* #__PURE__ */ withSelectedSignatureEdits(factories.createMultinomial);
 const multinomialDependencies: UnaryBundle<'createMultinomial'> & {
   addDependencies: typeof addDependencies;
   combinationsDependencies: typeof combinationsDependencies;
@@ -4158,7 +4166,8 @@ const multinomialDependencies: UnaryBundle<'createMultinomial'> & {
   createMultinomial: mathjsCreateMultinomial,
 };
 
-const mathjsCreateStirlingS2: CompatFactoryExports['createStirlingS2'] = factories.createStirlingS2;
+const mathjsCreateStirlingS2: CompatFactoryExports['createStirlingS2'] =
+  /* #__PURE__ */ withSelectedSignatureEdits(factories.createStirlingS2);
 const stirlingS2Dependencies: UnaryBundle<'createStirlingS2'> & {
   bigintDependencies: typeof bigintDependencies;
   bignumberDependencies: typeof bignumberDependencies;
@@ -4713,7 +4722,8 @@ const lyapDependencies: UnaryBundle<'createLyap'> & {
   createLyap: mathjsCreateLyap,
 };
 
-const mathjsCreateZeta: CompatFactoryExports['createZeta'] = factories.createZeta;
+const mathjsCreateZeta: CompatFactoryExports['createZeta'] =
+  /* #__PURE__ */ withSelectedSignatureEdits(factories.createZeta);
 const mathjsCreateExpm: CompatFactoryExports['createExpm'] = factories.createExpm;
 const expmDependencies: UnaryBundle<'createExpm'> & {
   absDependencies: typeof absDependencies;
