@@ -1,3 +1,4 @@
+import * as ast from '@danielsimonjr/mathts-compat';
 import {
   all,
   ArrayNode,
@@ -128,4 +129,46 @@ export function arraySymbolName(value: unknown): string | undefined {
   if (!isNode(value) || !isArrayNode(value)) return;
   const child = value.items[1];
   return isSymbolNode(child) ? child.name : undefined;
+}
+const configuredAst = ast.create(ast.all);
+const identifier = new ast.SymbolNode('x');
+const literal = new configuredAst.ConstantNode(2);
+const dimensions = new ast.IndexNode([literal], false);
+const access = new configuredAst.AccessorNode(identifier, dimensions);
+const assignment = new ast.AssignmentNode(access, dimensions, literal);
+const block = new configuredAst.BlockNode([{ node: identifier }]);
+const conditional = new ast.ConditionalNode(identifier, literal, identifier);
+const definition = new configuredAst.FunctionAssignmentNode('f', ['x'], literal);
+const obj = new ast.ObjectNode({ x: identifier });
+const dimValue: number = dimensions.dimensions[0].value;
+const accessorName: string = access.object.name;
+const assignmentValue: number = assignment.value.value;
+const bodyValue: number = definition.expr.value;
+const propertyName: string = obj.properties.x.name;
+// @ts-expect-error An index requires expression nodes.
+new ast.IndexNode([1]);
+// @ts-expect-error Access requires an index.
+new ast.AccessorNode(identifier, literal);
+// @ts-expect-error A scalar cannot be assigned as a node.
+new configuredAst.AssignmentNode(identifier, 2);
+// @ts-expect-error Block visibility is boolean.
+new ast.BlockNode([{ node: identifier, visible: 'yes' }]);
+// @ts-expect-error Conditional branches must be expressions.
+new configuredAst.ConditionalNode(identifier, literal, false);
+// @ts-expect-error The function body must be an expression.
+new ast.FunctionAssignmentNode('f', ['x'], 'x');
+// @ts-expect-error Object property values must be expressions.
+new configuredAst.ObjectNode({ x: 2 });
+export const compoundChildren = [dimValue, accessorName, assignmentValue, bodyValue, propertyName];
+export const blockChildName: string = block.blocks[0].node.name;
+export const conditionalChildValue: number = conditional.trueExpr.value;
+
+export function compoundChild(value: unknown): ast.MathNode | undefined {
+  if (ast.isAccessorNode(value)) return value.object;
+  if (configuredAst.isAssignmentNode(value)) return value.value;
+  if (ast.isBlockNode(value)) return value.blocks[0]?.node;
+  if (configuredAst.isConditionalNode(value)) return value.trueExpr;
+  if (ast.isFunctionAssignmentNode(value)) return value.expr;
+  if (configuredAst.isIndexNode(value)) return value.dimensions[0];
+  if (ast.isObjectNode(value)) return value.properties.x;
 }

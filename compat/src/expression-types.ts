@@ -174,8 +174,112 @@ export interface CompatRangeNode<
   cloneDeep(): CompatRangeNode<TStart, TEnd, TStep>;
 }
 
+/** A property or subset access on an expression. */
+export interface CompatAccessorNode<T extends MathNode = MathNode> extends MathNode {
+  type: 'AccessorNode';
+  isAccessorNode: true;
+  object: T;
+  index: CompatIndexNode;
+  readonly name: string;
+  optionalChaining: boolean;
+}
+
+/** An assignment with its target and assigned expression. */
+export interface CompatAssignmentNode<T extends MathNode = MathNode> extends MathNode {
+  type: 'AssignmentNode';
+  isAssignmentNode: true;
+  object: CompatSymbolNode | CompatAccessorNode;
+  index: CompatIndexNode | null;
+  value: T;
+  readonly name: string;
+}
+
+/** A sequence of expressions and their visibility flags. */
+export interface CompatBlockNode<T extends MathNode = MathNode> extends MathNode {
+  type: 'BlockNode';
+  isBlockNode: true;
+  blocks: { node: T; visible: boolean }[];
+}
+
+/** A conditional expression with its two result branches. */
+export interface CompatConditionalNode<
+  C extends MathNode = MathNode,
+  Y extends MathNode = MathNode,
+  N extends MathNode = MathNode,
+> extends MathNode {
+  type: 'ConditionalNode';
+  isConditionalNode: boolean;
+  condition: C;
+  trueExpr: Y;
+  falseExpr: N;
+}
+
+/** A function definition with its expression body. */
+export interface CompatFunctionAssignmentNode<T extends MathNode = MathNode> extends MathNode {
+  type: 'FunctionAssignmentNode';
+  isFunctionAssignmentNode: true;
+  name: string;
+  params: string[];
+  expr: T;
+}
+
+/** The dimension expressions used for indexing. */
+export interface CompatIndexNode<T extends MathNode[] = MathNode[]> extends MathNode {
+  type: 'IndexNode';
+  isIndexNode: true;
+  dimensions: [...T];
+  dotNotation: boolean;
+}
+
+/** An object literal with expression-valued properties. */
+export interface CompatObjectNode<
+  T extends Record<string, MathNode> = Record<string, MathNode>,
+> extends MathNode {
+  type: 'ObjectNode';
+  isObjectNode: true;
+  properties: T;
+}
+
+/** Compound expressions whose constructor arguments determine their child types. */
+export type CompoundNodeConstructors = {
+  AccessorNode: new <T extends MathNode>(
+    object: T,
+    index: CompatIndexNode,
+    optionalChaining?: boolean
+  ) => CompatAccessorNode<T>;
+  AssignmentNode: {
+    new <T extends MathNode>(object: CompatSymbolNode, value: T): CompatAssignmentNode<T>;
+    new <T extends MathNode>(
+      object: CompatSymbolNode | CompatAccessorNode,
+      index: CompatIndexNode,
+      value: T
+    ): CompatAssignmentNode<T>;
+  };
+  BlockNode: new <T extends MathNode>(
+    blocks: { node: T; visible?: boolean }[]
+  ) => CompatBlockNode<T>;
+  ConditionalNode: new <C extends MathNode, Y extends MathNode, N extends MathNode>(
+    condition: C,
+    trueExpr: Y,
+    falseExpr: N
+  ) => CompatConditionalNode<C, Y, N>;
+  FunctionAssignmentNode: new <T extends MathNode>(
+    name: string,
+    params: (string | { name: string; type: string })[],
+    expr: T
+  ) => CompatFunctionAssignmentNode<T>;
+  IndexNode: new <T extends MathNode[]>(
+    dimensions: [...T],
+    dotNotation?: boolean
+  ) => CompatIndexNode<T>;
+  ObjectNode: {
+    new (): CompatObjectNode;
+    new <T extends Record<string, MathNode>>(properties: T): CompatObjectNode<T>;
+  };
+};
+
 /** Constructors that retain the types of their expression nodes. */
-export type TypedNodeConstructors = {
+export type TypedNodeConstructors = CompoundNodeConstructors & {
   ArrayNode: new <TItems extends MathNode[]>(items: [...TItems]) => CompatArrayNode<TItems>;
   ParenthesisNode: new <TContent extends MathNode>(
     content: TContent
