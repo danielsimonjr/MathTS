@@ -477,12 +477,26 @@ describe('#1799 compat error class boundaries', () => {
     expect(functions.ArgumentsError).toBe(coreInternal.ArgumentsError);
   });
 
-  it('projects native-only linsolve and fsolve failures on full instances', () => {
+  it('projects native-only solver and regression failures on full instances', () => {
     for (const surface of [compat.default, compat.create(compat.all)] as unknown as Surface[]) {
       for (const [name, run] of [
         ['linsolve', () => surface.linsolve(SINGULAR, [1, 2])],
         ['fsolve', () => surface.fsolve(() => [1], [0])],
         ['root', () => surface.root(() => [1], [0])],
+        ['fixedPoint', () => surface.fixedPoint((x: number) => x + 1, 0, { maxIter: 1 })],
+        ['ridders', () => surface.ridders((x: number) => x * x - 2, 0, 2, { maxIter: 1 })],
+        ['newton', () => surface.newton((x: number) => x * x - 2, 1, { maxIter: 1 })],
+        ['halley', () => surface.halley((x: number) => x * x - 2, 1, { maxIter: 1 })],
+        ['secant', () => surface.secant((x: number) => x * x - 2, 1, 2, { maxIter: 1 })],
+        [
+          'ldl',
+          () =>
+            surface.ldl([
+              [0, 0],
+              [0, 0],
+            ]),
+        ],
+        ['ols', () => surface.ols([[0], [0], [0], [0]], [1, 2, 3, 4])],
       ] as const) {
         const error = shapeOf(run);
         expect(error.constructorName, name).toBe('Error');
@@ -494,6 +508,116 @@ describe('#1799 compat error class boundaries', () => {
     expect(typeof (compat as unknown as Surface).linsolve).toBe('undefined');
     expect(typeof (compat as unknown as Surface).fsolve).toBe('undefined');
     expect(typeof (compat as unknown as Surface).root).toBe('undefined');
+  });
+
+  it('projects native-only instance domain and singularity errors while retaining their messages', () => {
+    const calls: [string, unknown[]][] = [
+      ['matrixPower', [SINGULAR, -1]],
+      ['lfilterZi', [[1], [1, -1]]],
+      [
+        'katzCentrality',
+        [
+          [
+            [0, 1],
+            [1, 0],
+          ],
+          1,
+        ],
+      ],
+      [
+        'mahalanobis',
+        [
+          [0, 0],
+          [0, 0],
+          [
+            [0, 0],
+            [0, 0],
+          ],
+        ],
+      ],
+      [
+        'hotellingT2',
+        [
+          [
+            [0, 0],
+            [0, 0],
+            [0, 0],
+          ],
+          [0, 0],
+        ],
+      ],
+      ['lerchPhi', [0.5, 1, -1]],
+      ['coulombF', [0, 1, -1]],
+      ['coulombG', [0, 1, 0]],
+      ['noncentralChi2CDF', [1, 0, 1]],
+      ['noncentralFCDF', [1, 0, 1, 1]],
+      ['noncentralTCDF', [1, 0, 1]],
+      ['vonMisesPDF', [0, 0, -1]],
+      ['normalDist', [0, -1]],
+      ['betaDist', [0, 1]],
+      ['binomialDist', [3, 2]],
+      ['weibullDist', [0, 1]],
+      ['chiSquaredDist', [0]],
+      ['exponentialDist', [0]],
+      ['fDist', [0, 1]],
+      ['logNormalDist', [0, -1]],
+      ['poissonDist', [-1]],
+      ['tDist', [0]],
+      ['negativeBinomialDist', [1, -1]],
+      ['paretoDist', [0, 1]],
+      ['rayleighDist', [0]],
+      ['gumbelDist', [0, 0]],
+      ['invGaussDist', [0, 1]],
+      ['jacobiSN', [1, 2]],
+      ['jacobiCN', [1, 2]],
+      ['jacobiDN', [1, 2]],
+    ];
+    const surfaces = [compat.default, compat.create(compat.all)] as unknown as Surface[];
+    for (const [name, args] of calls) {
+      const native = shapeOf(() => Reflect.apply(Reflect.get(functions, name), undefined, args));
+      expect(['NumericError', 'DomainError']).toContain(native.constructorName);
+      for (const surface of surfaces) {
+        const error = shapeOf(() => surface[name](...args));
+        expect(error.constructorName, name).toBe('Error');
+        expect(error.message, name).toBe(native.message);
+        expect(error.ownNames, name).toEqual([]);
+      }
+    }
+  });
+
+  it('projects errors from a native extension signature and its typed lookup', () => {
+    for (const surface of [compat.default, compat.create(compat.all)]) {
+      const solver = Reflect.get(surface as object, 'lfilterZi');
+      const direct = solver.signatures['any,any'];
+      const found = surface.typed.find(solver, 'any,any');
+      expect(found).toBe(direct);
+      for (const implementation of [direct, found]) {
+        const error = shapeOf(() => implementation([1], [1, -1]));
+        expect(error.constructorName).toBe('Error');
+        expect(error.ownNames).toEqual([]);
+      }
+    }
+  });
+
+  it('preserves exceptions from derivative callbacks in frozen solver options', () => {
+    const error = new NumericError({ reason: 'singular', fn: 'user derivative' });
+    const fail = () => {
+      throw error;
+    };
+    for (const surface of [compat.default, compat.create(compat.all)] as unknown as Surface[]) {
+      for (const [name, options] of [
+        ['newton', { fprime: fail }],
+        ['halley', { fprime: () => 2, fprime2: fail }],
+      ] as const) {
+        let caught;
+        try {
+          surface[name]((x: number) => x * x - 2, 1, Object.freeze(options));
+        } catch (thrown) {
+          caught = thrown;
+        }
+        expect(caught).toBe(error);
+      }
+    }
   });
 
   it('rethrows user callback errors from native-only fsolve and root unchanged', () => {

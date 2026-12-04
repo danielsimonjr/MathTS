@@ -8,50 +8,9 @@
  * another order, so the same error names the same types in another sequence.
  */
 
+import { MATHJS_TYPE_ORDER } from './mathjs-typed-errors.js';
+
 /** The types of the mathjs 15.3.0 typed universe, in registration order. */
-const MATHJS_TYPE_ORDER: readonly string[] = [
-  'number',
-  'Complex',
-  'BigNumber',
-  'bigint',
-  'Fraction',
-  'Unit',
-  'identifier',
-  'string',
-  'Chain',
-  'Array',
-  'Matrix',
-  'DenseMatrix',
-  'SparseMatrix',
-  'Range',
-  'Index',
-  'boolean',
-  'ResultSet',
-  'Help',
-  'function',
-  'Date',
-  'RegExp',
-  'null',
-  'undefined',
-  'AccessorNode',
-  'ArrayNode',
-  'AssignmentNode',
-  'BlockNode',
-  'ConditionalNode',
-  'ConstantNode',
-  'FunctionNode',
-  'FunctionAssignmentNode',
-  'IndexNode',
-  'Node',
-  'ObjectNode',
-  'OperatorNode',
-  'ParenthesisNode',
-  'RangeNode',
-  'RelationalNode',
-  'SymbolNode',
-  'Map',
-  'Object',
-];
 
 const TYPE_RANK = new Map(MATHJS_TYPE_ORDER.map((name, index) => [name, index]));
 

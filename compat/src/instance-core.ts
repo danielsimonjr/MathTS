@@ -90,6 +90,7 @@ import {
   BigNumber as NativeBigNumber,
   Complex as CompatComplex,
   isBigNumber,
+  mathTyped,
 } from '@danielsimonjr/mathts-core';
 import { isMathjsFraction, mathjsFractionClass } from './mathjs-fraction-class.js';
 import {
@@ -529,13 +530,13 @@ function nativeFunctionByName(name: string): unknown {
 }
 
 /** Translate solver errors while preserving the exact value thrown by a residual callback. */
-function withResidualErrors(fn: (...args: unknown[]) => unknown) {
+function withResidualErrors(fn: (...args: unknown[]) => unknown, derivativeOptions = false) {
   const { wrapped } = {
     wrapped(this: unknown, ...args: unknown[]): unknown {
       let callbackError: unknown = {};
-      const callback = args[0];
-      if (typeof callback === 'function') {
-        args[0] = function (this: unknown, ...values: unknown[]) {
+      const guardCallback = (callback: unknown) => {
+        if (typeof callback !== 'function') return callback;
+        return function (this: unknown, ...values: unknown[]) {
           try {
             return Reflect.apply(callback, this, values);
           } catch (error) {
@@ -543,6 +544,19 @@ function withResidualErrors(fn: (...args: unknown[]) => unknown) {
             throw error;
           }
         };
+      };
+      if (typeof args[0] === 'function') args[0] = guardCallback(args[0]);
+      const options = args[2];
+      if (derivativeOptions && options !== null && typeof options === 'object') {
+        args[2] = new Proxy(
+          {},
+          {
+            get(_target, key) {
+              const value = Reflect.get(options, key);
+              return key === 'fprime' || key === 'fprime2' ? guardCallback(value) : value;
+            },
+          }
+        );
       }
       try {
         return Reflect.apply(fn, this, args);
@@ -555,6 +569,44 @@ function withResidualErrors(fn: (...args: unknown[]) => unknown) {
   return wrapped;
 }
 
+// These native-only extensions do not take user callbacks. Their public instance
+// wrappers already catch errors on both the numeric fast path and the general path.
+const extensionErrorNames = new Set([
+  'linsolve',
+  'ldl',
+  'ols',
+  'matrixPower',
+  'lfilterZi',
+  'katzCentrality',
+  'mahalanobis',
+  'hotellingT2',
+  'lerchPhi',
+  'coulombF',
+  'coulombG',
+  'noncentralChi2CDF',
+  'noncentralFCDF',
+  'noncentralTCDF',
+  'vonMisesPDF',
+  'normalDist',
+  'betaDist',
+  'binomialDist',
+  'weibullDist',
+  'chiSquaredDist',
+  'exponentialDist',
+  'fDist',
+  'logNormalDist',
+  'poissonDist',
+  'tDist',
+  'negativeBinomialDist',
+  'paretoDist',
+  'rayleighDist',
+  'gumbelDist',
+  'invGaussDist',
+  'jacobiSN',
+  'jacobiCN',
+  'jacobiDN',
+]);
+
 function wrapWithInstanceConfig<T extends (...args: unknown[]) => unknown>(
   fn: T,
   currentConfig: MathJSConfig,
@@ -562,7 +614,10 @@ function wrapWithInstanceConfig<T extends (...args: unknown[]) => unknown>(
   BigNumberCtor: CompatDecimalBigNumberCtor = CompatBigNumberCtor,
   boundary: TypedErrorBoundaryOptions = {}
 ): T {
-  const projectErrors = boundary.name !== undefined && mathjsNames.has(boundary.name);
+  const name = boundary.name;
+  const projectExtension = name !== undefined && extensionErrorNames.has(name);
+  const publicFunction = name !== undefined && mathjsNames.has(name) && /^[a-z]/.test(name);
+  const projectErrors = projectExtension || (name !== undefined && mathjsNames.has(name));
   const wrapped = function (this: unknown, a: unknown, b: unknown) {
     const construct = new.target;
     // The typed-error boundary of the wrapped native functions (#1787) covers the number
@@ -629,8 +684,7 @@ function wrapWithInstanceConfig<T extends (...args: unknown[]) => unknown>(
   };
   // These wrappers expose the public API name. Alias functions and constructors
   // retain the MathJS name already supplied by their adapter.
-  const name = boundary.name;
-  const publicFunction = projectErrors && name !== undefined && /^[a-z]/.test(name);
+
   let length = fn.length;
   // MathJS typed functions expose two parameters, including variadic adapters.
   if (publicFunction && (length === 0 || name === 'matrix' || 'signatures' in fn)) {
@@ -642,6 +696,21 @@ function wrapWithInstanceConfig<T extends (...args: unknown[]) => unknown>(
     publicFunction && name !== 'apply' && name !== 'erf' ? name : undefined,
     length
   );
+  if (projectExtension && 'signatures' in fn) {
+    const implementations = fn.signatures as Record<string, (...args: never[]) => unknown>;
+    const typed = mathTyped(
+      name,
+      Object.fromEntries(
+        Object.entries(implementations).map(([signature, implementation]) => [
+          signature,
+          withMathjsErrors(implementation),
+        ])
+      )
+    );
+    for (const key of ['signatures', '_typedFunctionData']) {
+      Object.defineProperty(wrapped, key, Object.getOwnPropertyDescriptor(typed, key)!);
+    }
+  }
   return wrapped as T;
 }
 
@@ -1608,11 +1677,16 @@ export function createCompatInstance(
     flat[name] = bound;
   }
   // These native extensions are instance-only and share the compat error boundary.
-  const { linsolve, fsolve, root } = flat;
-  if (typeof linsolve === 'function')
-    flat.linsolve = withMathjsErrors(linsolve as (...args: never[]) => unknown);
-  if (typeof fsolve === 'function')
-    flat.fsolve = withResidualErrors(fsolve as (...args: unknown[]) => unknown);
+  const { fsolve, root } = flat;
+  for (const name of ['fsolve', 'newton', 'secant', 'halley', 'ridders', 'fixedPoint']) {
+    const solve = flat[name];
+    if (typeof solve === 'function') {
+      flat[name] = withResidualErrors(
+        solve as (...args: unknown[]) => unknown,
+        name === 'newton' || name === 'halley'
+      );
+    }
+  }
   if (typeof root === 'function')
     flat.root =
       root === fsolve ? flat.fsolve : withResidualErrors(root as (...args: unknown[]) => unknown);
