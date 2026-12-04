@@ -251,8 +251,9 @@ export function createMathjsDispatchFunction(
     }
     const target = typed ?? materialize();
     let result: unknown;
-    // Unary BigNumber log calls the operand's ln(), which supplies its own precision.
-    const callScope = name === 'log' && count === 1 && isBigNumber(args[0]) ? undefined : scope;
+    // Each BigNumber logarithm uses its operand's precision before binary division.
+    const callScope =
+      name === 'log' && count > 0 && count <= 2 && args.every(isBigNumber) ? undefined : scope;
     callScope?.enter();
     try {
       result = target.apply(receiver, args);
