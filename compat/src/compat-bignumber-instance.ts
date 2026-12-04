@@ -56,8 +56,8 @@ let scopedMethodDepth = 0;
 /** Symbol storing the owning compat instance's precision getter on its BigNumber class. */
 export const INSTANCE_PRECISION_GETTER = Symbol('compatInstancePrecisionGetter');
 
-/** Selected Decimal constructors supply their own precision scope. */
-export const selectedDecimalConstructors = new WeakSet<object>();
+/** Selected constructors that handle their own calls and keep their public identity. */
+export const selectedSelfScopedConstructors = new WeakSet<object>();
 
 /** Marks a region in which the methods of an instance BigNumber class do not apply the config. */
 export interface InstanceConfigScope {

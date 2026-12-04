@@ -9,7 +9,7 @@ import { DenseMatrix } from '@danielsimonjr/mathts-matrix';
 import { BigNumber } from './bignumber.js';
 import {
   createInstanceBigNumberClass,
-  selectedDecimalConstructors,
+  selectedSelfScopedConstructors,
 } from './compat-bignumber-instance.js';
 import type { MathJSConfig } from './config-types.js';
 import { mathjsFractionClass } from './mathjs-fraction-class.js';
@@ -37,6 +37,7 @@ import { compatHelpDocForSearch, createCompatHelpClass } from './compat-help.js'
 import { assertDependencies, type JsonTypeTag } from '@danielsimonjr/mathts-core/internal';
 import { runWithMathjsErrors } from './error-mapping.js';
 import { ownSelectedImmutableDenseResults } from './compat-matrix-model.js';
+import { withMatrixOwnership } from './compat-matrix-ownership.js';
 import { compatJsonTag } from './json-type-key.js';
 import { instanceSymbols } from './instance-symbols.js';
 import { withQuantileTransformSignatures } from './g13-transforms.js';
@@ -305,7 +306,7 @@ const createBigNumberClass: ConstructorFactory<(typeof instanceSymbols)['BigNumb
                   if (current.precision !== previous.precision) sync();
                 })
             );
-      selectedDecimalConstructors.add(Decimal);
+      selectedSelfScopedConstructors.add(Decimal);
       return Decimal;
     },
     { isClass: true }
@@ -319,13 +320,21 @@ const createComplexClass: ConstructorFactory<(typeof instanceSymbols)['Complex']
 const createMatrixClass: ConstructorFactory<(typeof instanceSymbols)['Matrix']> =
   /* #__PURE__ */ factory('Matrix', [], () => instanceSymbols.Matrix, { isClass: true });
 
+function createSelectedMatrixConstructor<T extends new (...args: never[]) => unknown>(
+  constructor: T
+): T {
+  const owned = withMatrixOwnership(constructor);
+  selectedSelfScopedConstructors.add(owned);
+  return owned;
+}
+
 /** Factory for the DenseMatrix constructor in a selected dependency bundle. */
 const createDenseMatrixClass: ConstructorFactory<
   (typeof factory_compatBridge.constructors)['DenseMatrix']
 > = /* #__PURE__ */ factory(
   'DenseMatrix',
   ['Matrix', 'config'],
-  () => instanceSymbols.DenseMatrix,
+  () => createSelectedMatrixConstructor(instanceSymbols.DenseMatrix),
   { isClass: true }
 );
 
@@ -631,7 +640,7 @@ const createSparseMatrixClass: ConstructorFactory<
 > = /* #__PURE__ */ factory(
   'SparseMatrix',
   ['Matrix', 'isZero', 'numeric', 'typed'],
-  () => instanceSymbols.SparseMatrix,
+  () => createSelectedMatrixConstructor(instanceSymbols.SparseMatrix),
   { isClass: true }
 );
 

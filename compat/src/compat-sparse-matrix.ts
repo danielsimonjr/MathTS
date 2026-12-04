@@ -18,7 +18,7 @@ import {
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
 import { compatDecimalResult } from './bignumber.js';
 import { compatJsonTag } from './json-type-key.js';
-import { matrixResultPrototype } from './compat-matrix-ownership.js';
+import { matrixResultPrototype, MATRIX_RESULT_PROTOTYPE } from './compat-matrix-ownership.js';
 import { CompatComplexBase } from './mathjs-complex-prototype.js';
 import {
   COMPAT_MATRIX_WRAPPER,
@@ -532,7 +532,8 @@ function patchCompatSparseMatrixPrototype(
     data: unknown,
     datatype?: string
   ): SparseInstance {
-    return new WrappedCtor(data, datatype) as SparseInstance;
+    const result = new WrappedCtor(data, datatype) as SparseInstance;
+    return Object.setPrototypeOf(result, matrixResultPrototype(this, wrapperProto));
   };
 
   return wrapperProto;
@@ -612,6 +613,7 @@ export function wrapCompatSparseMatrixClass(
   setFunctionMetadata(Wrapped, 'name', 'SparseMatrix');
   Object.defineProperty(Wrapped, 'length', { value: 2 });
   wrapperProto = patchCompatSparseMatrixPrototype(NativeSparse, Wrapped);
+  Object.defineProperty(Wrapped, MATRIX_RESULT_PROTOTYPE, { value: wrapperProto });
 
   const nativeFromJSON = (
     NativeSparse as unknown as { fromJSON?: (json: unknown) => SparseInstance }
