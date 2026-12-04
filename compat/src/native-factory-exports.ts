@@ -41,7 +41,7 @@ import {
   ownSelectedImmutableDenseResults,
   wrapCompatFibonacciHeapClass,
 } from './compat-matrix-model.js';
-import { withMatrixOwnership } from './compat-matrix-ownership.js';
+import { namedDenseFactoryParents, withMatrixOwnership } from './compat-matrix-ownership.js';
 import { wrapCompatSpa } from './compat-spa.js';
 import { compatJsonTag } from './json-type-key.js';
 import { instanceSymbols } from './instance-symbols.js';
@@ -2060,18 +2060,20 @@ const RelationalNodeDependencies: Pick<CompatFactoryExports, 'createRelationalNo
 /** Keep each freshly generated class and its injected dependencies, including its clone and static factories. */
 function withCompatClassJson<C extends { prototype: { toJSON(): JsonTypeTag } }>(
   native: ConstructorFactory<C>,
-  decorate?: (prototype: object, scope: Record<string, unknown>) => void
+  decorate?: (prototype: object, scope: Record<string, unknown>) => void,
+  prepareScope?: (scope: Record<string, unknown>) => Record<string, unknown>
 ): ConstructorFactory<C> {
   return factory(
     native.fn,
     native.dependencies,
     (scope: Record<string, unknown>) => {
-      const Constructor = native(scope);
+      const deps = prepareScope ? prepareScope(scope) : scope;
+      const Constructor = native(deps);
       const nativeToJSON = Constructor.prototype.toJSON;
       Constructor.prototype.toJSON = function toJSON() {
         return compatJsonTag(nativeToJSON.call(this));
       };
-      decorate?.(Constructor.prototype, scope);
+      decorate?.(Constructor.prototype, deps);
       return Constructor;
     },
     native.meta
@@ -2079,8 +2081,13 @@ function withCompatClassJson<C extends { prototype: { toJSON(): JsonTypeTag } }>
 }
 
 const mathjsCreateImmutableDenseMatrixClass: CompatFactoryExports['createImmutableDenseMatrixClass'] =
-  withCompatClassJson(factories.createImmutableDenseMatrixClass, (prototype, scope) =>
-    ownSelectedImmutableDenseResults(prototype, scope.DenseMatrix)
+  withCompatClassJson(
+    factories.createImmutableDenseMatrixClass,
+    (prototype, scope) => ownSelectedImmutableDenseResults(prototype, scope.DenseMatrix),
+    (scope) => {
+      const parent = namedDenseFactoryParents.get(scope.DenseMatrix as object);
+      return parent ? { ...scope, DenseMatrix: parent() } : scope;
+    }
   );
 const ImmutableDenseMatrixDependencies: Pick<
   CompatFactoryExports,

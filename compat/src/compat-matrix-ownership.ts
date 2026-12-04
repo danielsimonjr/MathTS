@@ -6,6 +6,9 @@ type MatrixKind = 'dense' | 'sparse' | 'immutable';
 /** The bridge prototype installed by a compatibility matrix constructor. */
 export const MATRIX_RESULT_PROTOTYPE = Symbol('matrixResultPrototype');
 
+/** Boxed Dense parents used only when a factory receives an overloaded named constructor. */
+export const namedDenseFactoryParents = new WeakMap<object, () => object>();
+
 const owners = new WeakMap<object, object>();
 const basePrototypes = new WeakMap<object, object>();
 
