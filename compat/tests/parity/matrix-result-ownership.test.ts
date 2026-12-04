@@ -91,3 +91,32 @@ it('preserves native constructor identity and native JSON through named overload
   expect(shaped.toJSON().mathts).toBe('DenseMatrix');
   expect(sparse.toJSON().mathts).toBe('SparseMatrix');
 });
+
+it('selects the instance or operand class for logical and matrix transformations', () => {
+  const check = (p: object, q: object) => {
+    const call = (api: object, name: string, ...args: unknown[]) =>
+      Reflect.apply(Reflect.get(api, name), api, args);
+    const dense = call(p, 'matrix', [1, 0, 2]);
+    const square = call(p, 'matrix', data);
+    const sparse = call(p, 'sparse', data);
+    const boolean = [true, false, true];
+    const owner = (api: object, kind = 'DenseMatrix') => Reflect.get(api, kind);
+    checkOwner(call(q, 'and', boolean, dense), owner(q));
+    checkOwner(call(q, 'and', dense, boolean), owner(p));
+    checkOwner(call(q, 'diag', dense), owner(q));
+    checkOwner(call(q, 'diag', square), owner(p));
+    checkOwner(call(q, 'diag', sparse), owner(p, 'SparseMatrix'));
+    checkOwner(call(q, 'diff', dense), owner(q));
+    checkOwner(call(q, 'diff', sparse), owner(q));
+    checkOwner(call(q, 'sort', dense), owner(q));
+    const vector = call(p, 'matrix', [call(p, 'bignumber', 1), call(p, 'bignumber', 2)]);
+    checkOwner(call(q, 'rotate', vector, call(p, 'bignumber', '1.2')), owner(q));
+    const sparseVector = call(p, 'sparse', [4, 5]);
+    checkOwner(
+      call(q, 'rotate', sparseVector, call(q, 'unit', '-90deg')),
+      owner(p, 'SparseMatrix')
+    );
+  };
+  check(compat.create(compat.all), compat.create(compat.all));
+  check(mathjs.create(mathjs.all), mathjs.create(mathjs.all));
+});

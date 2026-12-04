@@ -1314,15 +1314,10 @@ export function createCompatInstance(
     xor: g07Logical.xor,
     rotate: (...args: unknown[]) => {
       const fn = mathFunctions.rotate as (...args: unknown[]) => unknown;
-      const finishRotate = (value: unknown) =>
-        ownCompatMatrixResult(
-          adoptCompatMatrix(value, instanceMatrixCtors),
-          instanceMatrixCtors.DenseMatrix
-        );
       if (
         !args.some((a) => isBigNumber(a) || (Array.isArray(a) && a.some((e) => isBigNumber(e))))
       ) {
-        return finishRotate(fn(...args));
+        return fn(...args);
       }
       const outPrec = currentConfig.precision ?? 64;
       const prev = NativeBigNumber.config();
@@ -1357,7 +1352,7 @@ export function createCompatInstance(
           }
           return v;
         };
-        return finishRotate(roundBn(raw));
+        return roundBn(raw);
       } finally {
         NativeBigNumber.config(prev);
       }
@@ -1791,6 +1786,17 @@ export function createCompatInstance(
       instanceBigNumberClass,
       { name: key, mathjsTable }
     );
+    if (key === 'rotate') {
+      return keepSurface(wrapped, (...args: unknown[]) => {
+        const value = adoptCompatMatrix(wrapped(...args), instanceMatrixCtors);
+        if (compatMatrixKind(value) === 'sparse') {
+          return compatMatrixKind(args[0]) === 'sparse'
+            ? Object.setPrototypeOf(value as object, Object.getPrototypeOf(args[0]))
+            : value;
+        }
+        return ownCompatMatrixResult(value, instanceMatrixCtors.DenseMatrix);
+      });
+    }
     return Object.hasOwn(UNARY_NUMBER_FAST_PATH, key)
       ? withNumberFront(
           raw,
@@ -1804,7 +1810,8 @@ export function createCompatInstance(
       return allFactories.createDiff({
         typed: mathFunctions.factory_compatBridge.createCompatTyped(),
         matrix: scopedMatrix,
-        subtract: mathFunctions.subtract,
+        subtract: (...args: unknown[]) =>
+          (instance.subtract as (...values: unknown[]) => unknown)(...args),
         number: mathFunctions.number,
       });
     }
