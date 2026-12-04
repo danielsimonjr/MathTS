@@ -1,3 +1,4 @@
+import { setFunctionMetadata } from './function-metadata.js';
 import { createProjectedFactory as factory, projectFactory } from './compat-factory-boundary.js';
 import { createCompatArg } from './mathjs-parity-g02.js';
 import { DenseMatrix } from '@danielsimonjr/mathts-matrix';
@@ -220,10 +221,10 @@ const mathjsCreateSize: CompatFactoryExports['createSize'] = /* #__PURE__ */ new
         name: string,
         signatures: unknown
       ) => (...args: unknown[]) => unknown;
-      const sizeDispatch = typed('size', sizeOf.signatures);
-      return new Proxy(sizeOf, {
-        apply(size, context, args) {
-          return Reflect.apply(args.length === 1 ? size : sizeDispatch, context, args);
+      const sizeDispatch = setFunctionMetadata(typed('size', sizeOf.signatures), 'length', 2);
+      return new Proxy(sizeDispatch, {
+        apply(dispatch, context, args) {
+          return Reflect.apply(args.length === 1 ? sizeOf : dispatch, context, args);
         },
       });
     },

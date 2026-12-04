@@ -41,3 +41,17 @@ it.each(['createGamma', 'createLgamma', 'createZeta'] as const)(
     expect(actual(2.5)).toBeCloseTo(expected(2.5), 12);
   }
 );
+
+it('matches the typed surface of a directly constructed size function', () => {
+  const scope = compat.create(compat.all);
+  const oracleScope = mathjs.create(mathjs.all);
+  const actual = compat.createSize({ typed: scope.typed } as never);
+  const expected = mathjsFactories.createSize({ typed: oracleScope.typed }) as typeof actual;
+
+  expect(Reflect.ownKeys(actual)).toEqual(Reflect.ownKeys(expected));
+  expect(Object.getOwnPropertyDescriptor(actual, 'name')).toEqual(
+    Object.getOwnPropertyDescriptor(expected, 'name')
+  );
+  expect(actual.length).toBe(expected.length);
+  expect(actual([[1, 2, 3], [4, 5, 6]])).toEqual(expected([[1, 2, 3], [4, 5, 6]]));
+});
