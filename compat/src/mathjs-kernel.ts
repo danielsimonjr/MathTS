@@ -223,20 +223,9 @@ export function bindKernelFunction(
   };
   setFunctionShape(call, name, 2);
   if (
-    [
-      'bellNumbers',
-      'catalan',
-      'stirlingS2',
-      'compareText',
-      'composition',
-      'equalText',
-      'fft',
-      'ifft',
-      'mad',
-      'mode',
-      'num',
-      'den',
-    ].includes(name)
+    /^(?:bellNumbers|catalan|stirlingS2|compareText|composition|equalText|i?fft|mad|mode|num|den|(?:larger|smaller)(?:Eq)?|unequal)$/.test(
+      name
+    )
   ) {
     defineLazyTypedSurface(call, () => (target ??= binding.kernel()(name) as AnyFunction));
   } else if (typeof surface === 'function') {
