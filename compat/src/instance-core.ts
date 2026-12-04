@@ -2008,22 +2008,11 @@ export function createCompatInstance(
     expressionConstants.random = () => instance.random;
   }
 
+  const parse = instance.parse as (value: unknown) => unknown;
   // Keep setup independent of Decimal when the initial config cannot initialize it.
   // These public properties resolve again after a successful precision update.
   if (deferInvalidPrecision) {
-    const affected = new Set(['BigNumber']);
-    for (let previousSize = 0; affected.size !== previousSize;) {
-      previousSize = affected.size;
-      for (const factory of Object.values(allFactories)) {
-        if (
-          factory.dependencies.some((dependency) =>
-            affected.has(dependency.replace(/^\?/, '').split('.')[0])
-          )
-        ) {
-          affected.add(factory.fn);
-        }
-      }
-    }
+    const affected = factoryDependents('BigNumber');
     if (affected.has('mapSlices')) affected.add('apply');
 
     for (const key of affected) {
@@ -2052,8 +2041,52 @@ export function createCompatInstance(
     }
   }
 
+  const parseTyped = instance.typed as ReturnType<
+    typeof mathFunctions.factory_compatBridge.createCompatTyped
+  >;
+  let registered = false;
+  for (const key of parserDependents) {
+    const descriptor = Object.getOwnPropertyDescriptor(instance, key);
+    if (!descriptor) continue;
+    Object.defineProperty(instance, key, {
+      enumerable: descriptor.enumerable,
+      configurable: true,
+      get() {
+        if (!registered) {
+          parseTyped.addConversion({ from: 'string', to: 'Node', convert: parse });
+          registered = true;
+        }
+        return descriptor.get ? descriptor.get.call(this) : descriptor.value;
+      },
+      set(value: unknown) {
+        if (descriptor.set) descriptor.set.call(this, value);
+        else Object.defineProperty(this, key, { ...descriptor, value });
+      },
+    });
+  }
+
   return instance as unknown as MathInstance;
 }
+
+/** Resolve the public factories that transitively initialize a dependency. */
+function factoryDependents(dependency: string): Set<string> {
+  const affected = new Set([dependency]);
+  for (let previousSize = 0; affected.size !== previousSize;) {
+    previousSize = affected.size;
+    for (const factory of Object.values(allFactories)) {
+      if (
+        factory.dependencies.some((dependency) =>
+          affected.has(dependency.replace(/^\?/, '').split('.')[0])
+        )
+      ) {
+        affected.add(factory.fn);
+      }
+    }
+  }
+  return affected;
+}
+
+const parserDependents = /* #__PURE__ */ factoryDependents('parse');
 
 /**
  * All available factory functions

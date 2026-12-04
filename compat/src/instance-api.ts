@@ -356,7 +356,8 @@ export function wireMathjsInstanceApi(
     },
   };
 
-  const instanceTyped = factory_compatBridge.createCompatTyped();
+  // The public instance registers its own parser on first dependency access.
+  const instanceTyped = factory_compatBridge.createCompatTyped(false);
   try {
     instanceTyped.addTypes(
       [

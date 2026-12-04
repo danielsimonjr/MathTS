@@ -1,4 +1,7 @@
 import { setFunctionMetadata } from './function-metadata.js';
+import { withParseSignatureErrors } from './compat-parse-signatures.js';
+import { diagnosticDependencies } from './factory-diagnostic-dependencies.js';
+import { createParse as createExpressionParse } from '@danielsimonjr/mathts-expression';
 import { createProjectedFactory as factory, projectFactory } from './compat-factory-boundary.js';
 import { createCompatArg } from './mathjs-parity-g02.js';
 import { DenseMatrix } from '@danielsimonjr/mathts-matrix';
@@ -2599,7 +2602,28 @@ const AssignmentNodeDependencies: Pick<CompatFactoryExports, 'createAssignmentNo
   createAssignmentNode: mathjsCreateAssignmentNode,
 };
 
-const mathjsCreateParse: CompatFactoryExports['createParse'] = factories.createParse;
+const mathjsCreateParse: CompatFactoryExports['createParse'] = /* #__PURE__ */ factory(
+  'parse',
+  diagnosticDependencies(factories.createParse, factories.createParse.dependencies) ??
+    factories.createParse.dependencies,
+  (deps: Record<string, unknown>) => {
+    const parse = createExpressionParse(
+      Object.assign(Object.create(deps), {
+        typed: withParseSignatureErrors(
+          deps.typed as Parameters<typeof withParseSignatureErrors>[0]
+        ),
+        compatSyntax: true,
+      })
+    );
+    const typed = deps.typed as ReturnType<typeof factory_compatBridge.createCompatTyped>;
+    typed.addConversion({
+      from: 'string',
+      to: 'Node',
+      convert: parse as (value: unknown) => unknown,
+    });
+    return parse;
+  }
+);
 const parseDependencies: Pick<CompatFactoryExports, 'createParse'> & {
   AccessorNodeDependencies: typeof AccessorNodeDependencies;
   ArrayNodeDependencies: typeof ArrayNodeDependencies;

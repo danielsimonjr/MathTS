@@ -2732,17 +2732,19 @@ function createCompatRandomSources(
 }
 
 /** Create a typed registry with the factory signatures and conversions used by compat. */
-function createCompatTyped(): typeof coreTyped {
+function createCompatTyped(registerParser = true): typeof coreTyped {
   const typed = createMathTSTyped() as typeof coreTyped;
   registerCompatFactoryTypes(typed);
-  typed.addConversion(
-    {
-      from: 'string',
-      to: 'Node',
-      convert: (value) => _parse(value as string),
-    },
-    { override: true }
-  );
+  if (registerParser) {
+    typed.addConversion(
+      {
+        from: 'string',
+        to: 'Node',
+        convert: (value) => _parse(value as string),
+      },
+      { override: true }
+    );
+  }
   typed.addConversion(
     {
       from: 'Object',
