@@ -347,12 +347,7 @@ export function createMathjsTypedError(
   if (args.length > maxLength) {
     return withData(
       `Too many arguments in function ${fn} (expected: ${maxLength}, actual: ${args.length})`,
-      {
-        category: 'tooManyArgs',
-        fn,
-        index: args.length,
-        expectedLength: maxLength,
-      }
+      { category: 'tooManyArgs', fn, index: args.length, expectedLength: maxLength }
     );
   }
 
@@ -398,9 +393,7 @@ export function installMathjsTypedErrors(typed: TypedRegistryLike): void {
       (isArray?.(args[0]) === true || isMatrix?.(args[0]) === true) &&
       signatures.length > 0
     ) {
-      throw Object.assign(new TypeError(matrixHintMessage(name)), {
-        data: error.data,
-      });
+      throw Object.assign(new TypeError(matrixHintMessage(name)), { data: error.data });
     }
     throw error;
   };
