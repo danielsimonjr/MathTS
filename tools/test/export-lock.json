@@ -8268,6 +8268,14 @@
         "kind": "function"
       }
     },
+    "./internal/dot-traversal": {
+      "orderedDenseDot": {
+        "kind": "function"
+      },
+      "orderedSparseDot": {
+        "kind": "function"
+      }
+    },
     "./internal/kron-arrays": {
       "createKronArrayKernel": {
         "kind": "function"
