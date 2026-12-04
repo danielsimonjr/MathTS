@@ -18,6 +18,20 @@ it('matches named config reads and configured child instance behavior', () => {
   }
 });
 
+it('matches named and default random exports with deterministic inputs', () => {
+  const results = [compat, compat.default, mathjs].map((math) => ({
+    random: math.random(4, 4),
+    randomInt: math.randomInt(4, 5),
+    pickRandom: Reflect.apply(math.pickRandom, math, [
+      ['red', 'green', 'blue'],
+      { weights: [0, 1, 0] },
+    ]),
+  }));
+
+  expect(results[0]).toEqual(results[2]);
+  expect(results[1]).toEqual(results[2]);
+});
+
 it('matches help output for names and function references', () => {
   const unrelated = function sin() {};
   expect(() => oracleHelp(unrelated)).toThrow('No documentation found on "sin"');
