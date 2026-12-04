@@ -439,21 +439,3 @@ export function createCompatErfExpression(native: UnaryLike): (...args: unknown[
     }
   });
 }
-
-/** mathjs instance `gamma` on a non-integer BigNumber (#1587). */
-export function createCompatGammaBigNumberGuard(
-  native: UnaryLike,
-  convert: (v: unknown) => unknown
-): (...args: unknown[]) => unknown {
-  return keepSurface(native, (...args: unknown[]): unknown => {
-    if (args.length === 1 && (isOwnBigNumber(args[0]) || isBigNumberLike(args[0]))) {
-      // mathjs `gamma` of a BigNumber requires an integer ("Integer BigNumber
-      // expected", its decimal configuration); a foreign decimal converts to
-      // the compat class first, so the native call accepts it.
-      const bn = convert(args[0]) as CompatBigNumberType;
-      if (bn.isFinite() && !bn.isInteger()) throw new Error('Integer BigNumber expected');
-      return apply(native, [bn]);
-    }
-    return apply(native, args);
-  });
-}
