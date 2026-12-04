@@ -57,14 +57,15 @@ const dependencies = [
 
 type ScalarOperation<Scalar> = (left: Scalar, right: Scalar) => Scalar;
 
-/** Create the native scalar kernel for the intersection of two infinite lines in 3D. */
-export function createLineIntersection3d<Scalar>(
+/** Create the native scalar kernels for intersection of 3D lines and planes. */
+export function createIntersection3d<Scalar>(
   addScalar: ScalarOperation<Scalar>,
   subtract: ScalarOperation<Scalar>,
   multiplyScalar: ScalarOperation<Scalar>,
   divideScalar: ScalarOperation<Scalar>,
   equalScalar: (left: Scalar, right: Scalar) => boolean,
-  isZero: (value: Scalar) => boolean
+  isZero: (value: Scalar) => boolean,
+  isParallelPlane?: (value: Scalar) => boolean
 ) {
   function coordinateProduct(
     a: readonly Scalar[],
@@ -94,17 +95,21 @@ export function createLineIntersection3d<Scalar>(
     );
   }
 
-  return function intersect3d(
+  function readPoint(point: readonly Scalar[]): Scalar[] {
+    return [point[0], point[1], point[2]];
+  }
+
+  function intersectLines(
     firstStart: readonly Scalar[],
     firstEnd: readonly Scalar[],
     secondStart: readonly Scalar[],
     secondEnd: readonly Scalar[]
   ): Scalar[] | null {
     // Capture coordinates before arithmetic, preserving reads of caller-owned arrays.
-    const a = [firstStart[0], firstStart[1], firstStart[2]];
-    const b = [firstEnd[0], firstEnd[1], firstEnd[2]];
-    const c = [secondStart[0], secondStart[1], secondStart[2]];
-    const d = [secondEnd[0], secondEnd[1], secondEnd[2]];
+    const a = readPoint(firstStart);
+    const b = readPoint(firstEnd);
+    const c = readPoint(secondStart);
+    const d = readPoint(secondEnd);
     const d1343 = dotDifferences(a, c, d, c);
     const d4321 = dotDifferences(d, c, b, a);
     const d1321 = dotDifferences(a, c, b, a);
@@ -121,7 +126,36 @@ export function createLineIntersection3d<Scalar>(
     return equalScalar(pa[0], pb[0]) && equalScalar(pa[1], pb[1]) && equalScalar(pa[2], pb[2])
       ? pa
       : null;
-  };
+  }
+
+  function intersectLinePlane(
+    start: readonly Scalar[],
+    end: readonly Scalar[],
+    plane: readonly Scalar[]
+  ): Scalar[] | Scalar[][] | null {
+    const a = readPoint(start);
+    const b = readPoint(end);
+    const x = plane[0];
+    const y = plane[1];
+    const z = plane[2];
+    const c = plane[3];
+    const x1x = multiplyScalar(a[0], x);
+    const x2x = multiplyScalar(b[0], x);
+    const y1y = multiplyScalar(a[1], y);
+    const y2y = multiplyScalar(b[1], y);
+    const z1z = multiplyScalar(a[2], z);
+    const z2z = multiplyScalar(b[2], z);
+    const numerator = subtract(subtract(subtract(c, x1x), y1y), z1z);
+    const denominator = subtract(
+      subtract(subtract(addScalar(addScalar(x2x, y2y), z2z), x1x), y1y),
+      z1z
+    );
+
+    if (isParallelPlane?.(denominator)) return isParallelPlane(numerator) ? [a, b] : null;
+    return pointAt(a, b, divideScalar(numerator, denominator));
+  }
+
+  return { intersectLines, intersectLinePlane };
 }
 
 function createIntersectFunction({
@@ -141,13 +175,14 @@ function createIntersectFunction({
   isNumeric,
   matrix,
 }: IntersectDependencies) {
-  const _intersect3d = createLineIntersection3d<MathNumericType>(
+  const { intersectLines, intersectLinePlane } = createIntersection3d<MathNumericType>(
     addScalar,
     subtract as ScalarOperation<MathNumericType>,
     multiplyScalar,
     divideScalar,
     equalScalar,
-    isZero
+    isZero,
+    (value) => isZero(value) || smaller(abs(value), config.relTol)
   );
 
   /**
@@ -226,18 +261,7 @@ function createIntersectFunction({
       throw new TypeError('Array with 4 numbers expected as third argument');
     }
 
-    return _intersectLinePlane(
-      x[0],
-      x[1],
-      x[2],
-      y[0],
-      y[1],
-      y[2],
-      plane[0],
-      plane[1],
-      plane[2],
-      plane[3]
-    );
+    return intersectLinePlane(x, y, plane);
   }
 
   function _AAAA(
@@ -280,7 +304,7 @@ function createIntersectFunction({
         throw new TypeError('Array with 3 numbers or BigNumbers expected for fourth argument');
       }
 
-      return _intersect3d(w, x, y, z);
+      return intersectLines(w, x, y, z);
     } else {
       throw new TypeError('Arrays with two or thee dimensional points expected');
     }
@@ -344,55 +368,6 @@ function createIntersectFunction({
       det
     );
     return add(multiply(d1, t), o1) as MathNumericType[];
-  }
-
-  function _intersectLinePlane(
-    x1: MathNumericType,
-    y1: MathNumericType,
-    z1: MathNumericType,
-    x2: MathNumericType,
-    y2: MathNumericType,
-    z2: MathNumericType,
-    x: MathNumericType,
-    y: MathNumericType,
-    z: MathNumericType,
-    c: MathNumericType
-  ): MathNumericType[] | MathNumericType[][] | null {
-    const x1x = multiplyScalar(x1, x);
-    const x2x = multiplyScalar(x2, x);
-    const y1y = multiplyScalar(y1, y);
-    const y2y = multiplyScalar(y2, y);
-    const z1z = multiplyScalar(z1, z);
-    const z2z = multiplyScalar(z2, z);
-
-    const numerator = subtract(
-      subtract(subtract(c, x1x) as MathNumericType, y1y) as MathNumericType,
-      z1z
-    ) as MathNumericType;
-    const denominator = subtract(
-      subtract(
-        subtract(addScalar(addScalar(x2x, y2y), z2z), x1x) as MathNumericType,
-        y1y
-      ) as MathNumericType,
-      z1z
-    ) as MathNumericType;
-
-    if (isZero(denominator) || smaller(abs(denominator), config.relTol)) {
-      if (isZero(numerator) || smaller(abs(numerator), config.relTol)) {
-        return [
-          [x1, y1, z1],
-          [x2, y2, z2],
-        ];
-      }
-      return null;
-    }
-
-    const t = divideScalar(numerator, denominator);
-
-    const px = addScalar(x1, multiplyScalar(t, subtract(x2, x1) as MathNumericType));
-    const py = addScalar(y1, multiplyScalar(t, subtract(y2, y1) as MathNumericType));
-    const pz = addScalar(z1, multiplyScalar(t, subtract(z2, z1) as MathNumericType));
-    return [px, py, pz];
   }
 }
 
