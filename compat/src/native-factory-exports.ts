@@ -1,3 +1,4 @@
+import { createProjectedFactory as factory, projectFactory } from './compat-factory-boundary.js';
 import { createCompatArg } from './mathjs-parity-g02.js';
 import { DenseMatrix } from '@danielsimonjr/mathts-matrix';
 import { BigNumber } from './bignumber.js';
@@ -33,20 +34,6 @@ import { createMathjsMedian, createMathjsQuantileSeq } from './mathjs-statistics
 import { compatReplacer as replacer, reviveWithClasses } from './serialization.js';
 import { createConcatForShim } from './compat-concat-typed.js';
 
-// Project errors at the shim boundary while preserving each factory's own metadata.
-function projectFactory<T extends (...args: never[]) => unknown>(native: T): T {
-  return new Proxy(native, {
-    apply(target, receiver, args) {
-      return runWithMathjsErrors(() => Reflect.apply(target, receiver, args));
-    },
-  });
-}
-
-const factory: typeof factory_compatBridge.factory = new Proxy(factory_compatBridge.factory, {
-  apply(target, receiver, args) {
-    return projectFactory(Reflect.apply(target, receiver, args));
-  },
-});
 const fractionPart: typeof factory_compatBridge.fractionPart = factory_compatBridge.fractionPart;
 function projectedFactories() {
   const catalog = factory_compatBridge.compatFactoryExports();
@@ -1822,7 +1809,8 @@ const bernoulliDependencies: UnaryBundle<'createBernoulli'> & {
   createBernoulli: mathjsCreateBernoulli,
 };
 
-const mathjsCreateNode: CompatFactoryExports['createNode'] = factories.createNode;
+const mathjsCreateNode: CompatFactoryExports['createNode'] =
+  /* #__PURE__ */ strictExpressionFactory(factories.createNode, ['mathWithTransform']);
 const NodeDependencies: Pick<CompatFactoryExports, 'createNode'> = {
   createNode: mathjsCreateNode,
 };

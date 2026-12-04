@@ -1,3 +1,4 @@
+import { createProjectedFactory as factory } from './compat-factory-boundary.js';
 import { createDefaultCompatRegistry } from './compat-dispatch-registry.js';
 import { createMathjsPartitionSelect } from './partition-select-core.js';
 import type { mathTyped } from '@danielsimonjr/mathts-core';
@@ -21,7 +22,7 @@ interface ScalarOperations {
 const compatTyped = /* #__PURE__ */ createDefaultCompatRegistry() as typeof mathTyped;
 
 /** Build the in-place selector with the compatibility dispatcher, including its function type. */
-export const createCompatPartitionSelect: SelectorFactory = factory_compatBridge.factory(
+export const createCompatPartitionSelect: SelectorFactory = factory(
   'partitionSelect',
   ['typed', 'isNumeric', 'isNaN', 'compare'],
   ({ compare, isNumeric, isNaN }: ScalarOperations) =>
