@@ -8,6 +8,7 @@ import {
   Complex,
   type PolarCoordinates,
   ceil,
+  sum,
   floor,
   fix,
   round,
@@ -110,6 +111,24 @@ for (const roundValue of [ceil, floor, fix, round, create(all).round]) {
   const decimalRounded: Matrix = roundValue(bignumber('6.28318'), decimals);
   void [array, integerRounded, decimalRounded];
 }
+
+export const sumNumbers: number = sum(2, 3);
+export const sumAxisRow: number[] = create(all).sum(
+  [
+    [1, 2],
+    [3, 4],
+  ],
+  bignumber(0)
+);
+export const sumAxisVector: number = sum([1, 2, 3], 0);
+export const sumBigintRows: bigint[] = sum(
+  [
+    [1n, 2n],
+    [3n, 4n],
+  ],
+  1
+);
+export const sumDecimalVector: BigNumber = sum([bignumber(1), bignumber(2)]);
 
 const polar: PolarCoordinates = complex(3, 4).toPolar();
 export const rectangular: Complex = complex(polar);
