@@ -34,3 +34,21 @@ it('exposes the native compatibility signatures for Bell, Catalan and Stirling n
     }
   }
 });
+
+it('matches the rounding and cached decimal results of the Stirling recurrence', () => {
+  const actual = compat.create(compat.all, { precision: 7 });
+  const expected = oracle.create(oracle.all, { precision: 7 });
+  for (const precision of [7, 25, 7]) {
+    actual.config({ precision });
+    expected.config({ precision });
+    for (const [n, k] of [
+      [25, 10],
+      [23, 11],
+    ]) {
+      const got = actual.stirlingS2(actual.bignumber(n), actual.bignumber(k));
+      const reference = expected.stirlingS2(expected.bignumber(n), expected.bignumber(k));
+      expect(got).toBeInstanceOf(actual.BigNumber);
+      expect(String(got)).toBe(String(reference));
+    }
+  }
+});

@@ -1018,7 +1018,7 @@ factoryScope.sort = sort;
 // Tier 8: factories unlocked by tier 7
 // ---------------------------------------------------------------------------
 
-import { createStirlingS2 } from '../combinatorics/stirlingS2.js';
+import { createRoundedStirlingS2, createStirlingS2 } from '../combinatorics/stirlingS2.js';
 
 // The public `stirlingS2` adds exact rows to this factory (typed/exact-counting.ts, #1860).
 const stirlingS2Factory = createStirlingS2(factoryScope as Parameters<typeof createStirlingS2>[0]);
@@ -4083,7 +4083,7 @@ function compatFactoryExports(): {
     createIfft: createSelectedIfft,
     createFft: createSelectedFft,
     createBellNumbers,
-    createStirlingS2,
+    createStirlingS2: createRoundedStirlingS2,
     createMultinomial: createSelectedMultinomial,
     createCatalan: createSelectedCatalan,
     createPermutations: createSelectedPermutations,
