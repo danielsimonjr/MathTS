@@ -10,3 +10,6 @@ export const readings: number[] = [centimeters, constructed, configured].map((x)
 
 const lengthPrefix: UnitPrefix = Unit.UNIT_SYSTEMS.si.LENGTH.prefix;
 export const scale: number = lengthPrefix.value;
+
+export const namedRevived: Unit = Unit.fromJSON({ value: 5.2, unit: 'inch' });
+export const configuredRevived: Unit = create(all).Unit.fromJSON({ value: null, unit: 'cm' });
