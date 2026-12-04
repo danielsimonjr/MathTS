@@ -403,8 +403,11 @@ function buildIndexBlock(mod, pkg, domains) {
       continue;
     }
     if (typeof val === 'function') {
+      // Compatibility BigNumber constructors share methods through an inherited prototype.
       const isClass =
-        PASCAL.test(name) && val.prototype && Object.getOwnPropertyNames(val.prototype).length > 1;
+        PASCAL.test(name) &&
+        val.prototype &&
+        (name === 'BigNumber' || Object.getOwnPropertyNames(val.prototype).length > 1);
       if (isClass) {
         classes.push(name);
         continue;
@@ -433,7 +436,7 @@ function buildIndexBlock(mod, pkg, domains) {
       ? [...domains.order, OTHER].filter((c) => byCategory.has(c))
       : [...byCategory.keys()].sort();
     for (const cat of cats) {
-        out += `**${cat}** (${byCategory.get(cat).length}):\n${code(byCategory.get(cat))}\n\n`;
+      out += `**${cat}** (${byCategory.get(cat).length}):\n${code(byCategory.get(cat))}\n\n`;
     }
     if (uncategorizedFns.length) {
       out += `**Factory / uncategorized** (${uncategorizedFns.length}):\n${code(uncategorizedFns)}\n\n`;
