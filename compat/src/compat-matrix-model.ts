@@ -986,6 +986,13 @@ function immutableConstructorArgs(argArray: unknown[]): unknown[] {
   return argArray;
 }
 
+/** Remove native field initializers that MathJS keeps on the immutable prototype. */
+export function removeCompatImmutableOwnMarkers(value: object): object {
+  Reflect.deleteProperty(value, 'type');
+  Reflect.deleteProperty(value, 'isImmutableDenseMatrix');
+  return value;
+}
+
 /** Wraps immutable dense matrices with compat subset and iterator rules (#1785). */
 export function wrapCompatImmutableDenseMatrixClass(
   NativeImmutable: MatrixCtor,
@@ -1013,7 +1020,11 @@ export function wrapCompatImmutableDenseMatrixClass(
       if (typeof rawDatatype === 'string') {
         inst._datatype = rawDatatype;
       }
-      return inst;
+      // MathJS exposes these immutable markers on the prototype rather than as
+      // enumerable own fields. The native MathTS class declares them as fields,
+      // so remove only the duplicated own markers at the compat boundary; the
+      // prototype markers above remain available to guards and algorithms.
+      return removeCompatImmutableOwnMarkers(inst);
     },
     apply() {
       throw new SyntaxError(NEW_OPERATOR_MESSAGE);

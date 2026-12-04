@@ -5,7 +5,7 @@ import {
   withMatrixOwnership,
 } from './compat-matrix-ownership.js';
 import { createCompatGamma } from './gamma.js';
-import { newOperatorGuard } from './constructors-without-new.js';
+import { NEW_OPERATOR_MESSAGE } from './constructors-without-new.js';
 import type { CompatParse } from './expression-types.js';
 import { withMatrixConstructorSignatures } from './compat-matrix-factory.js';
 import { withShapeBigintDimensions, type ShapeRegistry } from './compat-shape-bigint.js';
@@ -145,6 +145,7 @@ import {
   inheritMatrixDatatype,
   isCompatWrappedMatrix,
   adoptCompatMatrix,
+  removeCompatImmutableOwnMarkers,
   type CompatMatrixCtors,
   promoteToCompatMatrix,
 } from './compat-matrix-model.js';
@@ -955,9 +956,14 @@ export function createCompatInstance(
     Object.defineProperty(ImmutableDenseMatrix.prototype, COMPAT_MATRIX_WRAPPER, {
       value: 'immutable',
     });
-    instanceMatrixCtors.ImmutableDenseMatrix = newOperatorGuard(
-      ImmutableDenseMatrix
-    ) as typeof instanceMatrixCtors.ImmutableDenseMatrix;
+    instanceMatrixCtors.ImmutableDenseMatrix = new Proxy(ImmutableDenseMatrix, {
+      apply() {
+        throw new SyntaxError(NEW_OPERATOR_MESSAGE);
+      },
+      construct(target, args, newTarget) {
+        return removeCompatImmutableOwnMarkers(Reflect.construct(target, args, newTarget));
+      },
+    }) as typeof instanceMatrixCtors.ImmutableDenseMatrix;
   }
 
   const scopedMatrix = withMatrixConstructorSignatures(
