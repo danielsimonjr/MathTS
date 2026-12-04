@@ -164,10 +164,7 @@ function precisionOfClass(ctor: unknown, fallback: number): number {
 /** The precision of the class of `operand`: its own instance's, or `fallback` for a classless value. */
 function precisionOfOperand(operand: unknown, fallback: number): number {
   if (!(operand instanceof CompatBigNumber)) return fallback;
-  return precisionOfClass(
-    (Object.getPrototypeOf(operand) as { constructor: unknown }).constructor,
-    fallback
-  );
+  return precisionOfClass(operand.constructor, fallback);
 }
 
 function ctorOfOperand(
@@ -175,10 +172,8 @@ function ctorOfOperand(
   instanceCtor: CompatDecimalBigNumberCtor
 ): CompatDecimalBigNumberCtor {
   if (!(operand instanceof CompatBigNumber)) return instanceCtor;
-  const operandCtor = (
-    Object.getPrototypeOf(operand) as { constructor: CompatDecimalBigNumberCtor }
-  ).constructor;
-  return operandCtor.prototype === CompatBigNumber.prototype ? instanceCtor : operandCtor;
+  const operandCtor = operand.constructor as CompatDecimalBigNumberCtor;
+  return operandCtor === CompatBigNumber ? instanceCtor : operandCtor;
 }
 
 /**
