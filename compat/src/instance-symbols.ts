@@ -146,17 +146,17 @@ const indexTyped = createTyped({
 }) as Parameters<typeof createIndex>[0]['typed'];
 
 /** Give each full instance its own Range, Index and index dispatcher. */
-export function createCompatCollectionSymbols(): {
+export function createCompatCollectionSymbols(
+  ImmutableDenseMatrix = compatMatrixConstructors.ImmutableDenseMatrix,
+  rangeOwner?: typeof Range
+): {
   Range: typeof Range;
   Index: IndexClass;
   index: IndexFunction;
 } {
-  const Index = wrapCompatIndexClass(
-    constructors.Index,
-    compatMatrixConstructors.ImmutableDenseMatrix
-  );
+  const Index = wrapCompatIndexClass(constructors.Index, ImmutableDenseMatrix);
   return {
-    Range: createCompatRangeClass(),
+    Range: rangeOwner ?? createCompatRangeClass(),
     Index,
     index: createIndex({ typed: indexTyped, Index }) as IndexFunction,
   };
