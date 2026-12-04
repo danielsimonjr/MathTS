@@ -1,10 +1,10 @@
 import type { Complex, UnitInstance } from '@danielsimonjr/mathts-core';
 import type { BridgeMatrix, matrix } from '@danielsimonjr/mathts-functions';
 import type { BigNumber } from './bignumber.js';
-import type { MathjsFraction } from './mathjs-fraction-class.js';
+import type { mathjsFractionClass as Fraction } from './mathjs-fraction-class.js';
 
 /** Numeric scalar types accepted by the MathJS collection functions. */
-export type MathNumericType = number | bigint | BigNumber | MathjsFraction | Complex;
+export type MathNumericType = number | bigint | BigNumber | Fraction | Complex;
 /** Scalar values, including quantities with units. */
 export type MathScalarType = MathNumericType | UnitInstance;
 /** A scalar at the leaf of a numeric collection. */

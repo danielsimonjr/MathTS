@@ -1,7 +1,11 @@
 /**
  * mathjs 15.3.0 `fraction()` factory: returns fraction.js instances (#1779).
  */
-import type { BigNumber } from '@danielsimonjr/mathts-core';
+import type {
+  BigNumber,
+  Fraction as NativeFraction,
+  UnitInstance,
+} from '@danielsimonjr/mathts-core';
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
 import { isDenseMatrix, isSparseMatrix } from '@danielsimonjr/mathts-matrix';
 import { toMathjsTypedError } from './mathjs-typed-errors.js';
@@ -119,6 +123,15 @@ export const compatFractionFnExport = Object.assign(
 ) as CompatFractionFn;
 
 /** mathjs `fraction` export with the typed factory signatures. */
-export type CompatFractionFn = typeof fractionTyped & {
-  (numerator: number | string | MathjsFraction, denominator?: number): MathjsFraction;
-};
+type FractionScalar = number | string | bigint | boolean | null | BigNumber;
+
+/** The public Fraction converter, including passthrough for existing fractions and units. */
+export type CompatFractionFn = {
+  (value: NativeFraction): NativeFraction;
+  (value: mathjsFractionClass): mathjsFractionClass;
+  (value: UnitInstance): UnitInstance;
+  (value: FractionScalar | { n: number | bigint; d: number | bigint }): MathjsFraction;
+  (numerator: number, denominator: number): MathjsFraction;
+  (numerator: bigint, denominator: bigint): MathjsFraction;
+  (values: FractionScalar[]): MathjsFraction[];
+} & typeof fractionTyped;
