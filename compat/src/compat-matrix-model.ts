@@ -949,7 +949,7 @@ function patchCompatImmutableDensePrototype(
       const imm = Reflect.construct(ImmutableCtor, [m.toArray(), m._datatype]) as MatrixLike &
         Record<string, unknown>;
       decorateDenseInstance(imm, immutableProto);
-      return imm;
+      return removeCompatImmutableOwnMarkers(imm);
     }
     return result;
   };
@@ -1057,6 +1057,12 @@ function isBareImmutableIndexDimension(d: unknown): boolean {
 
 function rewrapIndexDimensions(index: { _dimensions: unknown[] }, ImmutableCtor: MatrixCtor): void {
   index._dimensions = index._dimensions.map((dim) => {
+    if (isCompatWrappedMatrix(dim)) {
+      const marked = dim as { type?: string; isImmutableDenseMatrix?: boolean };
+      return marked.type === 'ImmutableDenseMatrix' || marked.isImmutableDenseMatrix === true
+        ? removeCompatImmutableOwnMarkers(dim as object)
+        : dim;
+    }
     if (!isBareImmutableIndexDimension(dim)) return dim;
     const src = dim as { toArray(): unknown[]; _datatype?: string };
     return Reflect.construct(ImmutableCtor, [src.toArray(), src._datatype]);
