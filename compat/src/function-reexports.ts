@@ -60,7 +60,6 @@ export {
   filter,
   fix,
   forEach,
-  Help,
   hypot,
   ifft,
   isInteger,

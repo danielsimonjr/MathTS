@@ -548,6 +548,10 @@ export function wrapCompatSparseMatrixClass(
         throw new Error(`Invalid datatype: ${String(datatype)}`);
       }
       let dataArg = data;
+      if (argArray.length === 1 && typeof data === 'number') {
+        if (data) throw new TypeError('Unsupported type of data (number)');
+        dataArg = undefined;
+      }
       if (
         typeof data === 'object' &&
         data !== null &&

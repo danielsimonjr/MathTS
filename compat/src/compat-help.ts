@@ -3,19 +3,19 @@
  * name resolution, safe embedded-doc lookup, and compat-only doc entries.
  */
 import mathjsDocs1530 from './compat-embedded-docs.js';
-import { hasOwnProperty } from '@danielsimonjr/mathts-core/internal';
+import { clone, hasOwnProperty } from '@danielsimonjr/mathts-core/internal';
 import { createHelpClass } from '@danielsimonjr/mathts-expression';
 import { unwrapMathjsExpressionScopeValue } from './mathjs-factory-expression.js';
 
-/** Create a shim-owned Help class using the native serializer and MathJS's last-field tag. */
+/** Create a shim-owned Help class using the native document clone and MathJS's serialization tag. */
 export function createCompatHelpClass(
   deps: Parameters<typeof createHelpClass>[0]
 ): ReturnType<typeof createHelpClass> {
   const Help = createHelpClass(deps);
-  const serialize = Help.prototype.toJSON;
   Help.prototype.toJSON = function toJSON() {
-    const { mathts, mathjs, ...doc } = serialize.call(this);
-    return { ...doc, mathjs: mathjs ?? mathts };
+    const doc = clone(this.doc);
+    doc.mathjs = 'Help';
+    return doc;
   };
   return Help;
 }

@@ -139,6 +139,7 @@ export function createNamedSparseMatrix(readTolerances: ReadTolerances): NamedSp
             ]);
           }
           if (
+            (args.length === 1 && typeof data === 'number') ||
             Array.isArray(data) ||
             data instanceof CompatSparse ||
             data instanceof instanceSymbols.DenseMatrix ||
