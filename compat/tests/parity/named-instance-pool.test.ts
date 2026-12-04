@@ -118,3 +118,12 @@ it('preserves named error constructor names in the bundled entry point', () => {
     }
   }
 });
+
+it('preserves the Index constructor name and value type in the bundled entry point', () => {
+  const reference = mathjs.index([0, 0], 1);
+  for (const source of [compat, compat.create(compat.all)]) {
+    const value = source.index([0, 0], 1);
+    expect(source.Index.name).toBe(reference.constructor.name);
+    expect(source.typeOf(value)).toBe(mathjs.typeOf(reference));
+  }
+});

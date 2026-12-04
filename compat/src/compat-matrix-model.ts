@@ -1089,6 +1089,7 @@ export function wrapCompatIndexClass(
       return Index.create(json.dimensions);
     }
   }
+  setFunctionMetadata(Index, 'name', 'Index');
   return newOperatorGuard(Index);
 }
 
