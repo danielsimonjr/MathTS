@@ -28,11 +28,18 @@ export function sumDecimal(
     const input = inputs[index];
     const term = new Constructor(input);
     const operand = new BigNumber(term);
+    if (!total.isFinite() || !operand.isFinite()) {
+      // Decimal.sum applies exponent bounds to its first input and final result.
+      // A later finite literal can look infinite after the constructor applies bounds.
+      if (operand.isInfinite() && !/^[+-]?Infinity$/.test(String(input))) {
+        return sumWithBoundedAlignment(Constructor, inputs, reference);
+      }
+      total = total.add(operand);
+      continue;
+    }
     // Adjacent decimal words can be aligned exactly in both engines. The reference
     // uses a bounded alignment window for distant exponents, which can affect cancellation.
     if (
-      !total.isFinite() ||
-      !term.isFinite() ||
       (term.isZero() && typeof input === 'string') ||
       (!total.isZero() && !term.isZero() && Math.abs(total.e - term.e) > 7)
     ) {
