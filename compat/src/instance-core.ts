@@ -437,6 +437,7 @@ const RELATIONAL_TYPED_FACTORIES = new Set(['compare', 'equal', 'equalScalar']);
 /** Already applies `runWithConfig` / parity logic — skip the generic wrapper (#1780). */
 const SELF_SCOPED_FUNCTION_KEYS = new Set<string>([
   'bignumber',
+  'Fraction',
   'Spa',
   // #1788: the kernel functions run in the instance scope themselves.
   ...MATHJS_KERNEL_FUNCTION_NAMES.filter((name) => !RELATIONAL_TYPED_FACTORIES.has(name)),
