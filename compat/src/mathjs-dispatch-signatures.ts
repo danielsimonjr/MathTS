@@ -339,6 +339,17 @@ const SIGNATURE_EDITS: Readonly<Record<string, SignatureEdit>> = {
       'Array,string,string': projectSignatureErrors,
     },
   },
+  subset: {
+    replace: {
+      'Matrix,Index': projectSignatureErrors,
+      'Matrix,Index,any,any': projectSignatureErrors,
+      'Object,Index': projectSignatureErrors,
+      'Object,Index,any': projectSignatureErrors,
+      'string,Index': projectSignatureErrors,
+      'string,Index,string': projectSignatureErrors,
+      'string,Index,string,string': projectSignatureErrors,
+    },
+  },
   lgamma: { drop: ['bigint'] },
   zeta: { drop: ['bigint'] },
   dot: {

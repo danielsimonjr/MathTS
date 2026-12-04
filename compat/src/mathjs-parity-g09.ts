@@ -4,6 +4,7 @@
  * native behavior; these adapters match mathjs 15.3.0 at the public compat surface.
  */
 
+import { getSubsetWithMathjsSignatures } from './compat-subset-signatures.js';
 import { keepSurface } from './mathjs-parity-g02.js';
 import { DimensionError } from '@danielsimonjr/mathts-core';
 import { COMPAT_MATRIX_WRAPPER, isCompatWrappedMatrix } from './compat-matrix-model.js';
@@ -292,7 +293,7 @@ export function createCompatSubsetG09(
   getLegacySubset: () => boolean = () => false
 ): (...args: unknown[]) => unknown {
   const matrixFromScalar = (value: unknown): unknown => deps.matrix([value]);
-  return keepSurface(subset, (...args: unknown[]): unknown => {
+  return keepSurface(getSubsetWithMathjsSignatures(), (...args: unknown[]): unknown => {
     const arrayNull = tryArraySubsetWithNullDefault(args);
     if (arrayNull !== undefined) {
       return arrayNull;
