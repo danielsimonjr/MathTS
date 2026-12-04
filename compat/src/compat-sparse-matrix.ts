@@ -18,6 +18,7 @@ import {
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
 import { compatDecimalResult } from './bignumber.js';
 import { compatJsonTag } from './json-type-key.js';
+import { CompatComplexBase } from './mathjs-complex-prototype.js';
 import {
   COMPAT_MATRIX_WRAPPER,
   ownMatrixStatics,
@@ -106,7 +107,11 @@ function convertSparseValue(value: unknown, datatype: string | undefined): unkno
   if (datatype === 'BigNumber') return compatDecimalResult(value);
   if (datatype === 'bigint') return typeof value === 'bigint' ? value : BigInt(value as number);
   try {
-    return (typed as { convert(value: unknown, type: string): unknown }).convert(value, datatype);
+    const converted = typed.convert(value, datatype);
+    return datatype === 'Complex' &&
+      Object.getPrototypeOf(converted) !== CompatComplexBase.prototype
+      ? CompatComplexBase.fromJSON(converted as { re: number; im: number })
+      : converted;
   } catch {
     return value;
   }
@@ -251,6 +256,10 @@ function patchCompatSparseMatrixPrototype(
   const nativeProto = NativeSparse.prototype as Record<string, unknown>;
 
   const nativeGet = nativeProto.get as (index: unknown) => unknown;
+  function getSparseCell(matrix: SparseInstance, index: unknown): unknown {
+    const value = nativeGet.call(matrix, index);
+    return value === 0 ? matrix.zero : value;
+  }
   wrapperProto.get = function getWrapped(this: SparseInstance, index: unknown): unknown {
     try {
       if (arguments.length === 2 && typeof index === 'number') {
@@ -258,7 +267,7 @@ function patchCompatSparseMatrixPrototype(
         if (typeof col === 'number') {
           validateIndex(index, this._size[0]);
           validateIndex(col, this._size[1]);
-          return nativeGet.call(this, [index, col]);
+          return getSparseCell(this, [index, col]);
         }
       }
       if (!isArray(index)) {
@@ -273,7 +282,7 @@ function patchCompatSparseMatrixPrototype(
       const [i, j] = index as [number, number];
       validateIndex(i, this._size[0]);
       validateIndex(j, this._size[1]);
-      return nativeGet.call(this, index);
+      return getSparseCell(this, index);
     } catch (error) {
       throw toMathjsError(error);
     }
@@ -605,19 +614,17 @@ export function wrapCompatSparseMatrixClass(
   const nativeFromJSON = (
     NativeSparse as unknown as { fromJSON?: (json: unknown) => SparseInstance }
   ).fromJSON;
-  if (typeof nativeFromJSON === 'function') {
-    (Wrapped as unknown as { fromJSON: (json: unknown) => SparseInstance }).fromJSON = (
-      json: unknown
-    ) => {
-      const m = nativeFromJSON(json);
-      decorateSparseInstance(m, wrapperProto);
-      return m;
-    };
-  } else {
-    (Wrapped as unknown as { fromJSON: (json: unknown) => SparseInstance }).fromJSON = (
-      json: unknown
-    ) => new Wrapped(json) as SparseInstance;
-  }
+  (Wrapped as unknown as { fromJSON: (json: unknown) => SparseInstance }).fromJSON = (
+    json: unknown
+  ) => {
+    const matrix = typeof nativeFromJSON === 'function' ? nativeFromJSON(json) : new Wrapped(json);
+    decorateSparseInstance(matrix, wrapperProto);
+    const datatype = matrix._datatype;
+    if (datatype === 'Complex' || datatype === 'Fraction') {
+      matrix.zero = convertSparseValue(0, datatype);
+    }
+    return matrix;
+  };
 
   const nativeDiagonal = (
     NativeSparse as unknown as {
