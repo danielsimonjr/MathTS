@@ -39,6 +39,21 @@ export function setCompatSparseBignumberFactory(fn: (value: unknown) => unknown)
   compatSparseBignumber = fn;
 }
 
+/** Use the owning instance's decimal converter while constructing a sparse matrix. */
+export function withSparseBignumber<T>(
+  convert: ((value: unknown) => unknown) | undefined,
+  construct: () => T
+): T {
+  if (!convert) return construct();
+  const previous = compatSparseBignumber;
+  compatSparseBignumber = convert;
+  try {
+    return construct();
+  } finally {
+    compatSparseBignumber = previous;
+  }
+}
+
 function coerceSparseBigNumber(value: unknown, helpers: SparseHelpers): unknown {
   if (compatSparseBignumber) return compatSparseBignumber(value);
   return helpers.bignumber(value);
@@ -129,11 +144,11 @@ function defineSparseTypeFlags(proto: Record<string, unknown>): void {
 
 function patchSparseValueOf(sparse: SparseInstance, helpers: SparseHelpers): void {
   const native = sparse.valueOf.bind(sparse);
+  const toBn = compatSparseBignumber ?? helpers.bignumber;
   sparse.valueOf = function () {
     const arr = native();
     const zero = sparse.zero;
     const dt = sparse._datatype;
-    const toBn = (cell: unknown): unknown => coerceSparseBigNumber(cell, helpers);
     return arr.map((row) =>
       row.map((cell) => {
         if (cell === 0 || (typeof cell === 'number' && Object.is(cell, -0))) {

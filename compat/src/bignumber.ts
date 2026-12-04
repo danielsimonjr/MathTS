@@ -737,10 +737,17 @@ export function promoteBooleanScalarsForBigNumber(
   });
 }
 
+let namedBigNumber: CompatDecimalBigNumberCtor = CompatBigNumber;
+
+/** Record the public constructor for converting results on the named surface. */
+export function bindNamedBigNumber(constructor: CompatDecimalBigNumberCtor): void {
+  namedBigNumber = constructor;
+}
+
 /** Give a native decimal result the compatibility display convention (deep). */
 export function compatDecimalResult(
   value: unknown,
-  instanceCtor: CompatDecimalBigNumberCtor = CompatBigNumber
+  instanceCtor: CompatDecimalBigNumberCtor = namedBigNumber
 ): unknown {
   if (typeof value !== 'object' || value === null) {
     return value;
@@ -749,8 +756,9 @@ export function compatDecimalResult(
   // but upgrade plain module-level CompatBigNumber instances to the owning instance's BigNumber class.
   if (value instanceof CompatBigNumber) {
     if (
-      value.constructor === decimalPrototype.constructor &&
-      instanceCtor.prototype !== decimalPrototype
+      (value.constructor === decimalPrototype.constructor ||
+        value.constructor === namedBigNumber) &&
+      value.constructor !== instanceCtor
     ) {
       return new instanceCtor(compatDecimalText(value));
     }

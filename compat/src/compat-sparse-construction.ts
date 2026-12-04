@@ -1,3 +1,4 @@
+import { withSparseBignumber } from './compat-sparse-matrix.js';
 import { nearlyEqual } from '@danielsimonjr/mathts-core/internal';
 import type { MathJSConfig } from './config-types.js';
 import {
@@ -50,12 +51,13 @@ export function withSparseFactoryTolerance<T extends (...args: never[]) => unkno
 /** Keep the supplied instance's tolerance on its public SparseMatrix constructor. */
 export function withSparseConstructorTolerance<T extends new (...args: never[]) => unknown>(
   ctor: T,
-  readTolerances: ReadTolerances
+  readTolerances: ReadTolerances,
+  convert?: (value: unknown) => unknown
 ): T {
   return new Proxy(ctor, {
     construct(target, args: unknown[], newTarget) {
       if (args.length <= 2) prepareSparseData(args, args[1], readTolerances);
-      return Reflect.construct(target, args, newTarget);
+      return withSparseBignumber(convert, () => Reflect.construct(target, args, newTarget));
     },
   });
 }
