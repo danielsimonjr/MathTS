@@ -1072,6 +1072,11 @@ function rewrapIndexDimensions(index: { _dimensions: unknown[] }, ImmutableCtor:
   });
 }
 
+function deleteIndexMarkers(index: object): void {
+  Reflect.deleteProperty(index, 'type');
+  Reflect.deleteProperty(index, 'isIndex');
+}
+
 /**
  * Index stores {@link ImmutableDenseMatrix} dimensions from the factory closure;
  * re-wrap them with the compat instance constructors (#1785).
@@ -1083,12 +1088,14 @@ export function wrapCompatIndexClass(
   class Index extends NativeIndex {
     constructor(...args: unknown[]) {
       super(...args);
+      deleteIndexMarkers(this);
       rewrapIndexDimensions(this, ImmutableDenseMatrix);
     }
 
     override clone() {
       const copy = super.clone();
       Object.setPrototypeOf(copy, Index.prototype);
+      deleteIndexMarkers(copy);
       rewrapIndexDimensions(copy, ImmutableDenseMatrix);
       return copy;
     }
@@ -1106,7 +1113,39 @@ export function wrapCompatIndexClass(
     }
   }
   setFunctionMetadata(Index, 'name', 'Index');
-  return newOperatorGuard(Index);
+  const Wrapped = newOperatorGuard(Index);
+  const prototype = Index.prototype;
+  const { clone, toJSON } = prototype;
+  Reflect.deleteProperty(prototype, 'clone');
+  Reflect.deleteProperty(prototype, 'toJSON');
+  prototype.constructor = Wrapped;
+  for (const [name, value] of [
+    ['type', 'Index'],
+    ['isIndex', true],
+    ['clone', clone],
+    ...[
+      'size',
+      'max',
+      'min',
+      'forEach',
+      'dimension',
+      'isObjectProperty',
+      'getObjectProperty',
+      'isScalar',
+      'toArray',
+      'valueOf',
+      'toString',
+    ].map((key) => [key, Reflect.get(NativeIndex.prototype, key)] as const),
+    ['toJSON', toJSON],
+  ] as const) {
+    Object.defineProperty(prototype, name, {
+      value,
+      enumerable: true,
+      writable: true,
+      configurable: true,
+    });
+  }
+  return Wrapped;
 }
 
 /** Builds wrapped matrix constructors for `create(all)` export wiring (#1785). */
