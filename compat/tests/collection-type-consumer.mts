@@ -2,6 +2,7 @@ import { quantileSeq } from '@danielsimonjr/mathts-compat';
 import {
   all,
   bignumber,
+  chain,
   create,
   num,
   den,
@@ -169,6 +170,15 @@ export const numerator: bigint = num(fraction(-3, 4));
 export const denominator: bigint = create(all).den(bignumber('-0.75'));
 export const numeratorArray: MathArray<bigint> = create(all).num([[fraction(1, 2)]]);
 export const denominatorMatrix: Matrix<bigint> = den(makeMatrix([fraction(3, 4)]));
+export const chainedNumerator: bigint = chain(fraction(-2, 3)).num().done();
+export const chainedDenominator: bigint = create(all).chain(bignumber('0.5')).den().done();
+export const chainedNumerators: MathArray<bigint> = chain([[fraction(1, 2)]])
+  .num()
+  .done();
+export const chainedDenominators: Matrix<bigint> = create(all)
+  .chain(makeMatrix([fraction(3, 4)]))
+  .den()
+  .done();
 
 export const quartile: number = quantileSeq(
   [

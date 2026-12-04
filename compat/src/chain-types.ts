@@ -3,6 +3,14 @@
  * #1575 G20). Declared beside {@link ./chain.ts} so the runtime module stays
  * executable-code only.
  */
+import type { BigNumber } from './bignumber.js';
+import type {
+  CollectionMatrix,
+  MathArray,
+  MathCollection,
+  MathScalarType,
+} from './collection-types.js';
+import type { mathjsFractionClass as Fraction } from './mathjs-fraction-class.js';
 import type { MathNode, MathScope } from './expression-types.js';
 import type { mathTyped } from '@danielsimonjr/mathts-core';
 
@@ -16,7 +24,22 @@ type NodeChain<T extends MathNode | MathNode[]> = {
   done(): T;
 } & Chain;
 
-/** Symbolic chain methods specialize their return type for expression text and parsed nodes. */
+type FractionPartInput = number | bigint | BigNumber | Fraction | MathCollection<MathScalarType>;
+type FractionPartValue<T> =
+  T extends CollectionMatrix<MathScalarType>
+    ? CollectionMatrix<bigint>
+    : T extends MathArray<MathScalarType>
+      ? MathArray<bigint>
+      : bigint;
+
+/** Numerators and denominators have bigint elements and retain the collection storage. */
+type FractionPartChain<T, R = FractionPartValue<T>> = {
+  done(): T;
+  num(): FractionPartChain<R>;
+  den(): FractionPartChain<R>;
+} & Chain;
+
+/** The chain operations with a known result for specific input types. */
 export interface CompatChainFactory {
   <T extends string | string[]>(
     value: T
@@ -26,6 +49,7 @@ export interface CompatChainFactory {
   <T extends MathNode | MathNode[]>(
     value: T
   ): NodeChain<T extends MathNode ? MathNode : MathNode[]>;
+  <T extends FractionPartInput>(value: T): FractionPartChain<T>;
   (value?: unknown): Chain;
 }
 
