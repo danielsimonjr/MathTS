@@ -263,6 +263,26 @@ function containsInstance(value: unknown, seen: Set<object>): boolean {
   return false;
 }
 
+// Keep imported factory bindings live in evaluator and compiled scopes. The native importer
+// owns resolution, caching, and replacing the value when a new factory is imported.
+const importedFactoryGetters = new WeakMap<() => unknown, () => unknown>();
+
+function copyFactoryGetter(target: Record<string, unknown>, key: string, get: () => unknown): void {
+  Object.defineProperty(target, key, {
+    get,
+    set(this: object, value: unknown) {
+      Object.defineProperty(this, key, {
+        value,
+        writable: true,
+        enumerable: true,
+        configurable: true,
+      });
+    },
+    enumerable: true,
+    configurable: true,
+  });
+}
+
 /**
  * Copy one own enumerable property of `source` onto `target` by value, as a spread does,
  * except that a getter that throws (an imported factory with a missing dependency) is
@@ -283,6 +303,11 @@ function copyOwnProperty(
   const get = desc.get;
   if (get === undefined) {
     target[key] = undefined;
+    return;
+  }
+  const current = importedFactoryGetters.get(get);
+  if (current) {
+    copyFactoryGetter(target, key, current);
     return;
   }
   try {
@@ -917,6 +942,16 @@ export function wireMathjsInstanceApi(
         // `import` installed later (a lazy factory import) resolves here, like
         // the scope spread did before the G13 split.
         if (wholesaleGetters.get(key) === desc.get) continue;
+        if (Object.hasOwn(importedFactories, key)) {
+          let current = importedFactoryGetters.get(desc.get);
+          if (!current) {
+            current = () => mwt[key];
+            importedFactoryGetters.set(desc.get, current);
+            importedFactoryGetters.set(current, current);
+          }
+          copyFactoryGetter(scope, key, current);
+          continue;
+        }
         try {
           scope[key] = desc.get();
         } catch {
