@@ -21,6 +21,11 @@
  */
 
 import type { CompatMean, CompatMedian, CompatMode } from './compat-statistics-types.js';
+import type {
+  CompatVectorMap,
+  CompatVectorFilter,
+  CompatVectorForEach,
+} from './compat-vector-callback-types.js';
 import type { CompatConcat } from './compat-concat-types.js';
 import type * as Arithmetic from './compat-arithmetic-types.js';
 import { defaultInstanceMember } from './named-instance-exports.js';
@@ -76,7 +81,7 @@ export const namedDiff: Reexports['diff'] = /* #__PURE__ */ forward('diff');
 export const namedSort: Reexports['sort'] = /* #__PURE__ */ forward('sort');
 
 /** Named `filter` with compatibility instance dispatch. */
-export const namedFilter: Reexports['filter'] = /* #__PURE__ */ forward('filter');
+export const namedFilter: CompatVectorFilter = /* #__PURE__ */ forward('filter');
 
 /** Construct a unit through the default compatibility registry. */
 export const namedUnit: import('./compat-unit-function-type.js').CompatUnitFunction =
@@ -87,10 +92,10 @@ export const namedCreateUnit: typeof import('@danielsimonjr/mathts-functions').c
   /* #__PURE__ */ forward('createUnit');
 
 /** Named `forEach` with compatibility instance dispatch. */
-export const namedForEach: Reexports['forEach'] = /* #__PURE__ */ forward('forEach');
+export const namedForEach: CompatVectorForEach = /* #__PURE__ */ forward('forEach');
 
 /** Named `map` with compatibility instance dispatch. */
-export const namedMap: Reexports['map'] = /* #__PURE__ */ forward('map');
+export const namedMap: CompatVectorMap = /* #__PURE__ */ forward('map');
 
 /** Named matrix construction with compatibility callback dispatch. */
 export const namedMatrixFromFunction: import('./collection-types.js').CompatMatrixFromFunction =
