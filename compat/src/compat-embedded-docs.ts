@@ -3,12 +3,9 @@ import data from './mathjs-docs-15.3.0.generated.js';
 function unpackText(value: unknown): unknown {
   const text = typeof value === 'number' ? data.texts[value] : value;
   return typeof text === 'string'
-    ? text.replace(/@([~^][!-~]|[!-~])/g, (_token, code: string) => {
-        if (code === '@') return '@';
-        const group = code.length === 1 ? 0 : data.wordPrefixes.indexOf(code[0]) + 1;
-        const index = data.wordCodes.indexOf(code[code.length - 1]);
-        return data.words[group * data.wordCodes.length + index];
-      })
+    ? text.replace(/@([\s\S])|[\u0100-\u04ff]/g, (token, literal: string) =>
+        token[0] === '@' ? literal : data.words[token.charCodeAt(0) - 0x100]
+      )
     : text;
 }
 
