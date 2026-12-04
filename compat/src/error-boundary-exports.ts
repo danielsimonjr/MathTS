@@ -14,7 +14,8 @@
  */
 import * as mathFunctions from '@danielsimonjr/mathts-functions';
 import { deepMap } from '@danielsimonjr/mathts-core/internal';
-import { withCompatComplexResults } from './complex-results.js';
+import { createCompatGamma } from './gamma.js';
+import { instanceSymbols } from './instance-symbols.js';
 import { setFunctionMetadata } from './function-metadata.js';
 import { runWithMathjsErrors, withMathjsErrors, withNamedTypedErrors } from './error-mapping.js';
 import { keepSurface } from './mathjs-parity-g02.js';
@@ -46,7 +47,7 @@ const factorialBoundary: typeof mathFunctions.factorial = /* #__PURE__ */ (() =>
   return factorial as typeof mathFunctions.factorial;
 })();
 const gammaBoundary: typeof mathFunctions.gamma = /* #__PURE__ */ typedBoundary(
-  /* #__PURE__ */ withCompatComplexResults(mathFunctions.gamma)
+  /* #__PURE__ */ createCompatGamma(instanceSymbols.BigNumber)
 );
 const invBoundary: typeof mathFunctions.inv = /* #__PURE__ */ typedBoundary(mathFunctions.inv);
 const lsolveBoundary: typeof mathFunctions.lsolve = /* #__PURE__ */ typedBoundary(
