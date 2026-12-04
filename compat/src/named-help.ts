@@ -1,4 +1,5 @@
-import type { help as nativeHelp } from '@danielsimonjr/mathts-functions';
+import { factory_compatBridge, type help as nativeHelp } from '@danielsimonjr/mathts-functions';
+import { defineLazyTypedSurface } from './function-metadata.js';
 import { defaultInstanceObject } from './named-instance-exports.js';
 import * as namedExports from './public-exports.js';
 
@@ -6,19 +7,28 @@ import * as namedExports from './public-exports.js';
  * Documentation of a function or constant, from the default compatibility instance: its
  * examples run through the `evaluate` of that instance, as in mathjs.
  */
-export const help = function help(search: unknown, _options: unknown) {
-  const instanceHelp = defaultInstanceObject().help as (...a: unknown[]) => unknown;
-  try {
-    return instanceHelp(...arguments);
-  } catch (error) {
-    // Named wrappers can have different identities from the default instance's functions.
-    if (arguments.length === 1 && typeof search === 'function') {
-      const name = documentedNamedFunction(search);
-      if (name !== undefined) return instanceHelp(name);
+export const help = /* #__PURE__ */ (() => {
+  function help(search: unknown, _options: unknown) {
+    const instanceHelp = defaultInstanceObject().help as (...a: unknown[]) => unknown;
+    try {
+      return instanceHelp(...arguments);
+    } catch (error) {
+      // Named wrappers can have different identities from the default instance's functions.
+      if (arguments.length === 1 && typeof search === 'function') {
+        const name = documentedNamedFunction(search);
+        if (name !== undefined) return instanceHelp(name);
+      }
+      throw error;
     }
-    throw error;
   }
-} as typeof nativeHelp;
+
+  let typedHelp: object | undefined;
+  defineLazyTypedSurface(help, () => {
+    typedHelp ??= factory_compatBridge.createCompatTyped()('help', { any: help });
+    return typedHelp;
+  });
+  return help as typeof nativeHelp;
+})();
 
 // MathJS 15.3.0's named functions that its help API recognizes by identity.
 function documentedNamedFunction(search: object): string | undefined {
