@@ -28,6 +28,7 @@ import {
 } from './bignumber.js';
 import { INSTANCE_PRECISION_GETTER, instanceConfigScope } from './compat-bignumber-instance.js';
 import { copyTrigFunctionSurface } from './compat-trig-complex.js';
+import { decimalRoundingFromCode } from '@danielsimonjr/mathts-core/internal';
 
 type ConfigSlice = Parameters<typeof runWithConfig>[0];
 type UnaryFn = (...args: unknown[]) => unknown;
@@ -244,9 +245,9 @@ export function createCompatBigNumberTrigWrap(
 }
 
 /**
- * Evaluate BigNumber powers at the base constructor's precision. Use the native
- * integer power path for safe integer exponents and retain Decimal rounding for
- * the other exponent cases.
+ * Evaluate BigNumber powers at the base constructor's precision. Use native
+ * MathTS for safe integer exponents and terminal values, and preserve Decimal
+ * rounding in the remaining exponent cases.
  *
  * @param x - The base.
  * @param y - The exponent.
@@ -262,8 +263,13 @@ export function compatDecimalPow(
   const resultCtor = ctorOfOperand(x, CompatBigNumber);
   const base = compatDecimalText(x);
   const exponent = compatDecimalText(y);
+  const terminal = /^(?:NaN|[+-]?(?:Infinity|0))$/;
   return runWithConfig({ ...config, precision }, () => {
-    if (y.isInteger() && Number.isSafeInteger(Number(exponent))) {
+    if (
+      terminal.test(base) ||
+      terminal.test(exponent) ||
+      (y.isInteger() && Number.isSafeInteger(Number(exponent)))
+    ) {
       instanceConfigScope.enter();
       try {
         return CompatBigNumber.pow.call(resultCtor as typeof CompatBigNumber, base, exponent);
@@ -284,17 +290,30 @@ export function compatDecimalAtan2Boundary(
   fallbackPrecision: number
 ): string {
   const precision = precisionOfClass(instanceCtor, fallbackPrecision);
-  // Preserve Decimal's precision-limit errors for its fixed π table.
-  if (precision > 1021) return decimalClassAt(precision, instanceCtor).atan2(y, x).valueOf();
   const ordinate = NativeBigNumber.from(y);
   let abscissa = NativeBigNumber.from(x);
-  if (ordinate.isZero() && abscissa.isZero() && hasNegativeSign(x)) {
+  const negativeY = hasNegativeSign(y);
+  const negativeX = hasNegativeSign(x);
+  if (ordinate.isNaN() || abscissa.isNaN()) return 'NaN';
+  if (ordinate.isFinite() && !negativeX && (ordinate.isZero() || abscissa.isInfinite())) {
+    return negativeY ? '-0' : '0';
+  }
+  // The reference uses four guard digits for π/2, π/4, and 3π/4.
+  const wholePi = ordinate.isFinite() && (ordinate.isZero() || abscissa.isInfinite());
+  if (precision > (wholePi ? 1025 : 1021)) {
+    throw new Error('[DecimalError] Precision limit exceeded');
+  }
+  // At the last π table digit, the reference's directed rounding can differ from exact π.
+  if (precision === 1025) return decimalClassAt(precision, instanceCtor).atan2(y, x).valueOf();
+  if (ordinate.isZero() && abscissa.isZero() && negativeX) {
     abscissa = NativeBigNumber.from(-1);
   }
-  const angle = runWithConfig({ precision }, () => NativeBigNumber.atan2(ordinate, abscissa));
-  const text = angle.toString();
-  if (angle.isNaN()) return text;
-  return hasNegativeSign(y) && (ordinate.isZero() || angle.isZero()) ? '-' + text : text;
+  const magnitude = runWithConfig({ precision: precision + 8 }, () =>
+    NativeBigNumber.atan2(ordinate.abs(), abscissa)
+  );
+  const rounding = decimalRoundingFromCode((instanceCtor as typeof CompatBigNumber).rounding);
+  const text = magnitude.roundToPrecision(precision, rounding).toString();
+  return negativeY ? '-' + text : text;
 }
 
 function hasNegativeSign(value: string | number): boolean {

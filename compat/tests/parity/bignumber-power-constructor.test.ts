@@ -55,3 +55,25 @@ it('matches operand and instance rounding for Decimal trig and non-integer power
     expect(observe(actual, rounding), `rounding mode ${rounding}`).toEqual(reference);
   }
 });
+
+it.each([false, true])('matches terminal BigNumber powers with predictable=%s', (predictable) => {
+  const actual = compat.create(compat.all, { precision: 64, predictable });
+  const expected = oracle.create(oracle.all, { precision: 64, predictable });
+  const values = ['NaN', '-Infinity', 'Infinity', '-0', '0', '-2', '0.5', '1', '2'];
+  const terminal = new Set(values.slice(0, 5));
+  for (const x of values) {
+    for (const y of values) {
+      if (!terminal.has(x) && !terminal.has(y)) continue;
+      const result = actual.bignumber(x);
+      const reference = expected.bignumber(x);
+      const exponent = actual.bignumber(y);
+      const referenceExponent = expected.bignumber(y);
+      expect(result.pow(exponent).valueOf(), `method ${x}, ${y}`).toBe(
+        reference.pow(referenceExponent).valueOf()
+      );
+      const actualPower = actual.pow(result, exponent) as { valueOf(): unknown };
+      const expectedPower = Reflect.apply(expected.pow, expected, [reference, referenceExponent]);
+      expect(actualPower.valueOf(), `function ${x}, ${y}`).toEqual(expectedPower.valueOf());
+    }
+  }
+});
