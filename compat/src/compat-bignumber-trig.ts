@@ -46,6 +46,8 @@ export type TrigCompute = {
   owner: 'operand' | 'instance';
   run: (x: Decimal, Instance: DecimalCtor) => Decimal;
   nativeAbove?: number;
+  propagateNaN?: true;
+  terminalMethod?: 'sinh' | 'cosh' | 'tanh' | 'asinh';
 };
 
 /**
@@ -92,15 +94,20 @@ export type CompatTrigName =
   | 'asech'
   | 'acsch';
 
-const onOperand = (run: (x: Decimal) => Decimal): TrigCompute => ({ owner: 'operand', run });
+const onOperand = (
+  run: (x: Decimal) => Decimal,
+  terminalMethod?: TrigCompute['terminalMethod']
+): TrigCompute => ({ owner: 'operand', run, terminalMethod, propagateNaN: true });
 /** `new BigNumber(1).div(f(x))`: the method at the operand's precision, the division at the instance's. */
 const reciprocalOf = (run: (x: Decimal) => Decimal): TrigCompute => ({
   owner: 'instance',
+  propagateNaN: true,
   run: (x, Instance) => new Instance(1).div(run(x)),
 });
 /** `g(new BigNumber(1).div(x))`: both steps at the instance's precision. */
 const ofReciprocal = (run: (inverse: Decimal) => Decimal): TrigCompute => ({
   owner: 'instance',
+  propagateNaN: true,
   run: (x, Instance) => run(new Instance(1).div(x)),
 });
 
@@ -121,13 +128,13 @@ export const COMPAT_BIGNUMBER_TRIG: Readonly<Record<CompatTrigName, TrigCompute>
   acot: ofReciprocal((inverse) => inverse.atan()),
   asec: ofReciprocal((inverse) => inverse.acos()),
   acsc: ofReciprocal((inverse) => inverse.asin()),
-  sinh: hyperbolic(onOperand((x) => x.sinh())),
-  cosh: hyperbolic(onOperand((x) => x.cosh())),
-  tanh: hyperbolic(onOperand((x) => x.tanh())),
+  sinh: hyperbolic(onOperand((x) => x.sinh(), 'sinh')),
+  cosh: hyperbolic(onOperand((x) => x.cosh(), 'cosh')),
+  tanh: hyperbolic(onOperand((x) => x.tanh(), 'tanh')),
   coth: hyperbolic(reciprocalOf((x) => x.tanh())),
   sech: hyperbolic(reciprocalOf((x) => x.cosh())),
   csch: hyperbolic(reciprocalOf((x) => x.sinh())),
-  asinh: onOperand((x) => x.asinh()),
+  asinh: onOperand((x) => x.asinh(), 'asinh'),
   acosh: onOperand((x) => x.acosh()),
   atanh: onOperand((x) => x.atanh()),
   acoth: ofReciprocal((inverse) => inverse.atanh()),
@@ -202,13 +209,17 @@ export function createCompatBigNumberTrigWrap(
     const instancePrec = precisionOfClass(instanceCtor, configSlice.precision ?? 64);
     const operandPrec = precisionOfOperand(operand, instancePrec);
     const operandCtor = ctorOfOperand(operand, instanceCtor);
-    const Operand = decimalClassAt(operandPrec, operandCtor);
-    const result = compute.run(
-      new Operand(compatDecimalText(operand)),
-      decimalClassAt(instancePrec, instanceCtor)
-    );
     const ownedByOperand = compute.owner === 'operand';
     const resultCtor = ownedByOperand ? operandCtor : instanceCtor;
+    const text = compatDecimalText(operand);
+    if (text === 'NaN' && compute.propagateNaN) return new resultCtor(NaN);
+    if (compute.terminalMethod && /^(?:-?0|-?Infinity)$/.test(text)) {
+      const result = NativeBigNumber.from(text)[compute.terminalMethod]();
+      // Native decimals canonicalize zero. The odd hyperbolic functions preserve its sign.
+      return new resultCtor(text === '-0' && result.isZero() ? '-0' : result);
+    }
+    const Operand = decimalClassAt(operandPrec, operandCtor);
+    const result = compute.run(new Operand(text), decimalClassAt(instancePrec, instanceCtor));
     // The text of a decimal.js value is exact, and the result already has the
     // digits of its class; the overlay only keeps the constructor from reading
     // another instance's precision.
