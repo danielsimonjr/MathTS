@@ -326,44 +326,6 @@ export function mathjsStatisticsOverrides(
 > {
   const { IndexError, config, nativeVariance, nativeStd } = context;
 
-  const dep = (resolve: KernelResolver, name: string): Fn => resolve(name) as Fn;
-  const typedOf = (resolve: KernelResolver): TypedBuilder => resolve('typed') as TypedBuilder;
-  const typedRegistry = (resolve: KernelResolver): TypedBuilder & DispatchRegistry =>
-    resolve('typed') as TypedBuilder & DispatchRegistry;
-
-  /** mathjs `improveErrorMessage`; `value` is passed only by the call sites that pass it. */
-  function improveErrorMessage(
-    resolve: KernelResolver,
-    err: unknown,
-    fnName: string,
-    ...value: unknown[]
-  ): unknown {
-    const typeOf = dep(resolve, 'typeOf');
-    let details: string;
-    if (String(err).includes('Unexpected type')) {
-      details =
-        value.length > 0
-          ? ' (type: ' + String(typeOf(value[0])) + ', value: ' + JSON.stringify(value[0]) + ')'
-          : ' (type: ' + String((err as { data: { actual: unknown } }).data.actual) + ')';
-      return new TypeError(
-        'Cannot calculate ' + fnName + ', unexpected type of argument' + details
-      );
-    }
-    if (String(err).includes('complex numbers')) {
-      details =
-        value.length > 0
-          ? ' (type: ' + String(typeOf(value[0])) + ', value: ' + JSON.stringify(value[0]) + ')'
-          : '';
-      return new TypeError(
-        'Cannot calculate ' +
-          fnName +
-          ', no ordering relation is defined for complex numbers' +
-          details
-      );
-    }
-    return err;
-  }
-
   /** mathjs `reduce` of `utils/collection.js`. */
   function reduce(mat: Collection, dim: number, callback: (a: unknown, b: unknown) => unknown) {
     const size = Array.isArray(mat) ? arraySize(mat) : mat.size();
@@ -616,62 +578,7 @@ export function mathjsStatisticsOverrides(
       });
     },
 
-    median: (resolve) => {
-      const typed = typedOf(resolve);
-      const add = dep(resolve, 'add');
-      const unaryPlus = dep(resolve, 'unaryPlus');
-      const divide = dep(resolve, 'divide');
-      const compare = dep(resolve, 'compare');
-      const partitionSelect = dep(resolve, 'partitionSelect');
-
-      function all(input: Collection): unknown {
-        try {
-          const array = flatten(input.valueOf());
-          const num = array.length;
-          if (num === 0) {
-            throw new Error('Cannot calculate median of an empty array');
-          }
-          if (num % 2 === 0) {
-            // even: the average of the two middle values
-            const mid = num / 2 - 1;
-            const right = partitionSelect(array, mid + 1);
-            // the array is now partitioned at mid + 1: take the max of the left part
-            let left = array[mid];
-            if (tolerancesAreValid(config) && holdsOnlyFlatNumbers(array)) {
-              for (let i = 0; i < mid; ++i) {
-                if (compareNumbers(array[i] as number, left as number, config) > 0) {
-                  left = array[i];
-                }
-              }
-            } else {
-              for (let i = 0; i < mid; ++i) {
-                if ((compare(array[i], left) as number) > 0) left = array[i];
-              }
-            }
-            // a bigint sum is divided by a bigint, so it is not converted to a number
-            const sum = add(left, right);
-            return divide(sum, typeof sum === 'bigint' ? 2n : 2);
-          }
-          // odd: the middle value; unaryPlus converts a string or a boolean to a number
-          return unaryPlus(partitionSelect(array, (num - 1) / 2));
-        } catch (err) {
-          throw improveErrorMessage(resolve, err, 'median');
-        }
-      }
-
-      return typed('median', {
-        'Array | Matrix': all,
-        'Array | Matrix, number | BigNumber': (): never => {
-          throw new Error('median(A, dim) is not yet supported');
-        },
-        '...': (args: unknown[]) => {
-          if (containsCollections(args)) {
-            throw new TypeError('Scalar values expected in function median');
-          }
-          return all(args);
-        },
-      });
-    },
+    median: (resolve) => createMathjsMedian(resolve, config),
 
     variance: (resolve) => {
       const typed = typedOf(resolve);
@@ -874,132 +781,7 @@ export function mathjsStatisticsOverrides(
       });
     },
 
-    quantileSeq: (resolve) => {
-      const bignumber = dep(resolve, 'bignumber');
-      const add = dep(resolve, 'add');
-      const subtract = dep(resolve, 'subtract');
-      const divide = dep(resolve, 'divide');
-      const multiply = dep(resolve, 'multiply');
-      const partitionSelect = dep(resolve, 'partitionSelect');
-      const compare = dep(resolve, 'compare');
-      const isInteger = dep(resolve, 'isInteger');
-      const smaller = dep(resolve, 'smaller');
-      const smallerEq = dep(resolve, 'smallerEq');
-      const larger = dep(resolve, 'larger');
-      const mapSlices = dep(resolve, 'mapSlices');
-      const isNumber = (x: unknown): x is number => typeof x === 'number';
-
-      interface BigProb {
-        times(n: number): BigProb;
-        floor(): BigProb;
-        toNumber(): number;
-        minus(n: number): BigProb;
-        valueOf(): unknown;
-      }
-
-      function quantile(array: unknown, prob: number | BigProb, sorted: unknown): unknown {
-        const flat = flatten(array);
-        const len = flat.length;
-        if (len === 0) {
-          throw new Error('Cannot calculate quantile of an empty sequence');
-        }
-        const index = isNumber(prob) ? prob * (len - 1) : prob.times(len - 1);
-        const integerPart = isNumber(index) ? Math.floor(index) : index.floor().toNumber();
-        const fracPart = isNumber(index) ? index % 1 : index.minus(integerPart);
-        if (isInteger(index)) {
-          return sorted
-            ? flat[index as number]
-            : partitionSelect(flat, isNumber(index) ? index : index.valueOf());
-        }
-        let left: unknown;
-        let right: unknown;
-        if (sorted) {
-          left = flat[integerPart];
-          right = flat[integerPart + 1];
-        } else {
-          right = partitionSelect(flat, integerPart + 1);
-          // the max of the partition is the kth largest
-          left = flat[integerPart];
-          for (let i = 0; i < integerPart; ++i) {
-            if ((compare(flat[i], left) as number) > 0) left = flat[i];
-          }
-        }
-        // Q(prob) = (1-f)*A[floor(index)] + f*A[floor(index)+1]
-        return add(multiply(left, subtract(1, fracPart)), multiply(right, fracPart));
-      }
-
-      // The three branches of mathjs do not cover a NaN: the result is then undefined.
-      function probNumber(data: Collection, probOrN: number | BigProb, sorted: unknown): unknown {
-        const dataArr = data.valueOf();
-        if (smaller(probOrN, 0)) {
-          throw new Error('N/prob must be non-negative');
-        }
-        if (smallerEq(probOrN, 1)) {
-          return isNumber(probOrN)
-            ? quantile(dataArr, probOrN, sorted)
-            : bignumber(quantile(dataArr, probOrN, sorted));
-        }
-        if (larger(probOrN, 1)) {
-          if (!isInteger(probOrN)) {
-            throw new Error('N must be a positive integer');
-          }
-          // the largest possible Array length is 2^32-1
-          if (larger(probOrN, 4294967295)) {
-            throw new Error(
-              'N must be less than or equal to 2^32-1, as that is the maximum length of an Array'
-            );
-          }
-          const nPlusOne = add(probOrN, 1);
-          const probArr: unknown[] = [];
-          for (let i = 0; smaller(i, probOrN); i++) {
-            const prob = divide(i + 1, nPlusOne) as number | BigProb;
-            probArr.push(quantile(dataArr, prob, sorted));
-          }
-          return isNumber(probOrN) ? probArr : bignumber(probArr);
-        }
-        return undefined;
-      }
-
-      function probCollection(data: Collection, probOrN: Collection, sorted: unknown): unknown[] {
-        const dataArr = data.valueOf();
-        const probOrNArr = probOrN.valueOf() as (number | BigProb)[];
-        const probArr: unknown[] = [];
-        for (let i = 0; i < probOrNArr.length; ++i) {
-          probArr.push(quantile(dataArr, probOrNArr[i], sorted));
-        }
-        return probArr;
-      }
-
-      type Kernel = (data: never, prob: never, sorted: unknown) => unknown;
-      const alongDim = (data: unknown, prob: unknown, sorted: unknown, dim: number, fn: Kernel) =>
-        mapSlices(data, dim, (x: unknown) => (fn as Fn)(x, prob, sorted));
-
-      // `'a'` in `quantileSeq(matrix, 'a', 0)` is converted as typed-function 4.2.1 converts it
-      return withMathjsDispatchOrder(typedRegistry(resolve), 'quantileSeq', {
-        'Array | Matrix, number | BigNumber': (data: Collection, p: number | BigProb) =>
-          probNumber(data, p, false),
-        'Array | Matrix, number | BigNumber, number': (data: unknown, prob: unknown, dim: number) =>
-          alongDim(data, prob, false, dim, probNumber),
-        'Array | Matrix, number | BigNumber, boolean': probNumber,
-        'Array | Matrix, number | BigNumber, boolean, number': (
-          data: unknown,
-          prob: unknown,
-          sorted: boolean,
-          dim: number
-        ) => alongDim(data, prob, sorted, dim, probNumber),
-        'Array | Matrix, Array | Matrix': (data: Collection, p: Collection) =>
-          probCollection(data, p, false),
-        'Array | Matrix, Array | Matrix, number': (data: unknown, prob: unknown, dim: number) =>
-          alongDim(data, prob, false, dim, probCollection),
-        'Array | Matrix, Array | Matrix, boolean': probCollection,
-        'Array | Matrix, Array | Matrix, boolean, number': (
-          data: unknown,
-          prob: unknown,
-          sorted: boolean,
-          dim: number
-        ) => alongDim(data, prob, sorted, dim, probCollection),
-      });
-    },
+    quantileSeq: createMathjsQuantileSeq,
 
     corr: (resolve) => {
       const typed = typedOf(resolve);
@@ -1077,4 +859,231 @@ export function mathjsStatisticsOverrides(
       });
     },
   };
+}
+
+const dep = (resolve: KernelResolver, name: string): Fn => resolve(name) as Fn;
+const typedOf = (resolve: KernelResolver): TypedBuilder => resolve('typed') as TypedBuilder;
+const typedRegistry = (resolve: KernelResolver): TypedBuilder & DispatchRegistry =>
+  resolve('typed') as TypedBuilder & DispatchRegistry;
+
+/** mathjs `improveErrorMessage`; `value` is passed only by the call sites that pass it. */
+function improveErrorMessage(
+  resolve: KernelResolver,
+  err: unknown,
+  fnName: string,
+  ...value: unknown[]
+): unknown {
+  let details: string;
+  if (String(err).includes('Unexpected type')) {
+    details =
+      value.length > 0
+        ? ' (type: ' +
+          String(dep(resolve, 'typeOf')(value[0])) +
+          ', value: ' +
+          JSON.stringify(value[0]) +
+          ')'
+        : ' (type: ' + String((err as { data: { actual: unknown } }).data.actual) + ')';
+    return new TypeError('Cannot calculate ' + fnName + ', unexpected type of argument' + details);
+  }
+  if (String(err).includes('complex numbers')) {
+    details =
+      value.length > 0
+        ? ' (type: ' +
+          String(dep(resolve, 'typeOf')(value[0])) +
+          ', value: ' +
+          JSON.stringify(value[0]) +
+          ')'
+        : '';
+    return new TypeError(
+      'Cannot calculate ' +
+        fnName +
+        ', no ordering relation is defined for complex numbers' +
+        details
+    );
+  }
+  return err;
+}
+
+export function createMathjsMedian(resolve: KernelResolver, config?: ToleranceConfig): Fn {
+  const typed = typedOf(resolve);
+  const add = dep(resolve, 'add');
+  const unaryPlus = dep(resolve, 'unaryPlus');
+  const divide = dep(resolve, 'divide');
+  const compare = dep(resolve, 'compare');
+  const partitionSelect = dep(resolve, 'partitionSelect');
+
+  function all(input: Collection): unknown {
+    try {
+      const array = flatten(input.valueOf());
+      const num = array.length;
+      if (num === 0) {
+        throw new Error('Cannot calculate median of an empty array');
+      }
+      if (num % 2 === 0) {
+        // even: the average of the two middle values
+        const mid = num / 2 - 1;
+        const right = partitionSelect(array, mid + 1);
+        // the array is now partitioned at mid + 1: take the max of the left part
+        let left = array[mid];
+        if (config && tolerancesAreValid(config) && holdsOnlyFlatNumbers(array)) {
+          for (let i = 0; i < mid; ++i) {
+            if (compareNumbers(array[i] as number, left as number, config) > 0) {
+              left = array[i];
+            }
+          }
+        } else {
+          for (let i = 0; i < mid; ++i) {
+            if ((compare(array[i], left) as number) > 0) left = array[i];
+          }
+        }
+        // a bigint sum is divided by a bigint, so it is not converted to a number
+        const sum = add(left, right);
+        return divide(sum, typeof sum === 'bigint' ? 2n : 2);
+      }
+      // odd: the middle value; unaryPlus converts a string or a boolean to a number
+      return unaryPlus(partitionSelect(array, (num - 1) / 2));
+    } catch (err) {
+      throw improveErrorMessage(resolve, err, 'median');
+    }
+  }
+
+  return typed('median', {
+    'Array | Matrix': all,
+    'Array | Matrix, number | BigNumber': (): never => {
+      throw new Error('median(A, dim) is not yet supported');
+    },
+    '...': (args: unknown[]) => {
+      if (containsCollections(args)) {
+        throw new TypeError('Scalar values expected in function median');
+      }
+      return all(args);
+    },
+  });
+}
+
+export function createMathjsQuantileSeq(resolve: KernelResolver): Fn {
+  const bignumber = dep(resolve, 'bignumber');
+  const add = dep(resolve, 'add');
+  const subtract = dep(resolve, 'subtract');
+  const divide = dep(resolve, 'divide');
+  const multiply = dep(resolve, 'multiply');
+  const partitionSelect = dep(resolve, 'partitionSelect');
+  const compare = dep(resolve, 'compare');
+  const isInteger = dep(resolve, 'isInteger');
+  const smaller = dep(resolve, 'smaller');
+  const smallerEq = dep(resolve, 'smallerEq');
+  const larger = dep(resolve, 'larger');
+  const mapSlices = dep(resolve, 'mapSlices');
+  const isNumber = (x: unknown): x is number => typeof x === 'number';
+
+  interface BigProb {
+    times(n: number): BigProb;
+    floor(): BigProb;
+    toNumber(): number;
+    minus(n: number): BigProb;
+    valueOf(): unknown;
+  }
+
+  function quantile(array: unknown, prob: number | BigProb, sorted: unknown): unknown {
+    const flat = flatten(array);
+    const len = flat.length;
+    if (len === 0) {
+      throw new Error('Cannot calculate quantile of an empty sequence');
+    }
+    const index = isNumber(prob) ? prob * (len - 1) : prob.times(len - 1);
+    const integerPart = isNumber(index) ? Math.floor(index) : index.floor().toNumber();
+    const fracPart = isNumber(index) ? index % 1 : index.minus(integerPart);
+    if (isInteger(index)) {
+      return sorted
+        ? flat[index as number]
+        : partitionSelect(flat, isNumber(index) ? index : index.valueOf());
+    }
+    let left: unknown;
+    let right: unknown;
+    if (sorted) {
+      left = flat[integerPart];
+      right = flat[integerPart + 1];
+    } else {
+      right = partitionSelect(flat, integerPart + 1);
+      // the max of the partition is the kth largest
+      left = flat[integerPart];
+      for (let i = 0; i < integerPart; ++i) {
+        if ((compare(flat[i], left) as number) > 0) left = flat[i];
+      }
+    }
+    // Q(prob) = (1-f)*A[floor(index)] + f*A[floor(index)+1]
+    return add(multiply(left, subtract(1, fracPart)), multiply(right, fracPart));
+  }
+
+  // The three branches of mathjs do not cover a NaN: the result is then undefined.
+  function probNumber(data: Collection, probOrN: number | BigProb, sorted: unknown): unknown {
+    const dataArr = data.valueOf();
+    if (smaller(probOrN, 0)) {
+      throw new Error('N/prob must be non-negative');
+    }
+    if (smallerEq(probOrN, 1)) {
+      return isNumber(probOrN)
+        ? quantile(dataArr, probOrN, sorted)
+        : bignumber(quantile(dataArr, probOrN, sorted));
+    }
+    if (larger(probOrN, 1)) {
+      if (!isInteger(probOrN)) {
+        throw new Error('N must be a positive integer');
+      }
+      // the largest possible Array length is 2^32-1
+      if (larger(probOrN, 4294967295)) {
+        throw new Error(
+          'N must be less than or equal to 2^32-1, as that is the maximum length of an Array'
+        );
+      }
+      const nPlusOne = add(probOrN, 1);
+      const probArr: unknown[] = [];
+      for (let i = 0; smaller(i, probOrN); i++) {
+        const prob = divide(i + 1, nPlusOne) as number | BigProb;
+        probArr.push(quantile(dataArr, prob, sorted));
+      }
+      return isNumber(probOrN) ? probArr : bignumber(probArr);
+    }
+    return undefined;
+  }
+
+  function probCollection(data: Collection, probOrN: Collection, sorted: unknown): unknown[] {
+    const dataArr = data.valueOf();
+    const probOrNArr = probOrN.valueOf() as (number | BigProb)[];
+    const probArr: unknown[] = [];
+    for (let i = 0; i < probOrNArr.length; ++i) {
+      probArr.push(quantile(dataArr, probOrNArr[i], sorted));
+    }
+    return probArr;
+  }
+
+  type Kernel = (data: never, prob: never, sorted: unknown) => unknown;
+  const alongDim = (data: unknown, prob: unknown, sorted: unknown, dim: number, fn: Kernel) =>
+    mapSlices(data, dim, (x: unknown) => (fn as Fn)(x, prob, sorted));
+
+  // `'a'` in `quantileSeq(matrix, 'a', 0)` is converted as typed-function 4.2.1 converts it
+  return withMathjsDispatchOrder(typedRegistry(resolve), 'quantileSeq', {
+    'Array | Matrix, number | BigNumber': (data: Collection, p: number | BigProb) =>
+      probNumber(data, p, false),
+    'Array | Matrix, number | BigNumber, number': (data: unknown, prob: unknown, dim: number) =>
+      alongDim(data, prob, false, dim, probNumber),
+    'Array | Matrix, number | BigNumber, boolean': probNumber,
+    'Array | Matrix, number | BigNumber, boolean, number': (
+      data: unknown,
+      prob: unknown,
+      sorted: boolean,
+      dim: number
+    ) => alongDim(data, prob, sorted, dim, probNumber),
+    'Array | Matrix, Array | Matrix': (data: Collection, p: Collection) =>
+      probCollection(data, p, false),
+    'Array | Matrix, Array | Matrix, number': (data: unknown, prob: unknown, dim: number) =>
+      alongDim(data, prob, false, dim, probCollection),
+    'Array | Matrix, Array | Matrix, boolean': probCollection,
+    'Array | Matrix, Array | Matrix, boolean, number': (
+      data: unknown,
+      prob: unknown,
+      sorted: boolean,
+      dim: number
+    ) => alongDim(data, prob, sorted, dim, probCollection),
+  });
 }
