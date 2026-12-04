@@ -1,6 +1,9 @@
 import type {
+  CompatArrayNode,
   CompatParenthesisNode,
   CompatRangeNode,
+  CompatSymbolNode,
+  MathNode,
   TypedNodeConstructors,
 } from './expression-types.js';
 import { createCompatResultSet } from './compat-result-set.js';
@@ -249,14 +252,21 @@ const checkNames = [
   'isSymbolNode',
 ] as const;
 
-type CompatChecks = Pick<
-  typeof factory_compatBridge.checks,
-  Exclude<(typeof checkNames)[number], 'isParenthesisNode' | 'isRangeNode' | 'isResultSet'>
-> & {
+type CompatNodeChecks = {
+  isNode(value: unknown): value is MathNode;
+  isArrayNode(value: unknown): value is CompatArrayNode;
+  isSymbolNode(value: unknown): value is CompatSymbolNode;
   isParenthesisNode(value: unknown): value is CompatParenthesisNode;
   isRangeNode(value: unknown): value is CompatRangeNode;
-  isResultSet(value: unknown): value is { entries: unknown[]; valueOf(): unknown[] };
 };
+
+type CompatChecks = Pick<
+  typeof factory_compatBridge.checks,
+  Exclude<(typeof checkNames)[number], keyof CompatNodeChecks | 'isResultSet'>
+> &
+  CompatNodeChecks & {
+    isResultSet(value: unknown): value is { entries: unknown[]; valueOf(): unknown[] };
+  };
 
 const compatChecks = Object.fromEntries(
   checkNames.map((name) => [name, checks[name]])
