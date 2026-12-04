@@ -12,6 +12,7 @@
  * dependencies of the instance kernel (see `mathjs-kernel.ts`).
  */
 import type { KernelResolver } from './mathjs-kernel.js';
+import { createMathjsPartitionSelect } from './partition-select-core.js';
 import { withMathjsDispatchOrder, type DispatchRegistry } from './mathjs-dispatch-order.js';
 
 import {
@@ -303,8 +304,8 @@ export type MathjsStatisticsName = (typeof STATISTICS_NAMES)[number];
  * Two dependencies of the statistics that the kernel also takes from here, because the
  * factory of each differs from mathjs in a way that shows in a statistic:
  * - `partitionSelect`: mathjs runs a quickselect with a `Math.random()` pivot and calls
- *   `compare` on the pairs that this pivot gives. The native selection is deterministic
- *   and faster, and compares other pairs, so `median` and `quantileSeq` of a list with a
+ *   `compare` on the pairs that this pivot gives. The native selection compares other
+ *   pairs, so `median` and `quantileSeq` of a list with a
  *   value that has no order named another value in their error, and returned the other
  *   one of two values that compare as equal (`1` and `true`, `0` and `-0`).
  * - `sqrt`: mathjs has no Fraction signature, so `std` of Fractions is the conversion
@@ -451,90 +452,16 @@ export function mathjsStatisticsOverrides(
 
   return {
     partitionSelect: (resolve) => {
-      const typed = typedOf(resolve);
-      const isNumeric = dep(resolve, 'isNumeric');
-      const mathIsNaN = dep(resolve, 'isNaN');
-      const compare = dep(resolve, 'compare');
-      type Order = (a: unknown, b: unknown) => number;
-      const asc = compare as Order;
-      const desc: Order = (a, b) => -(compare(a, b) as number);
-      // `compare` of two numbers, without the dispatch: 0 within the tolerance of the
-      // config, else the sign of the difference. A list of numbers is selected with it.
-      const ascNumbers: Order = (a, b) => compareNumbers(a as number, b as number, config);
-
-      function quickSelect(arr: unknown[], k: number, given: Order): unknown {
-        if (k >= arr.length) {
-          throw new Error('k out of bounds');
-        }
-        let order = given;
-        if (given === asc && tolerancesAreValid(config) && holdsOnlyFlatNumbers(arr)) {
-          // a NaN would make the loop below endless
-          for (let i = 0; i < arr.length; i++) {
-            if (arr[i] !== arr[i]) return arr[i];
-          }
-          order = ascNumbers;
-        } else {
-          for (let i = 0; i < arr.length; i++) {
-            if (isNumeric(arr[i]) && mathIsNaN(arr[i])) {
-              return arr[i];
-            }
-          }
-        }
-        let from = 0;
-        let to = arr.length - 1;
-        // when from == to the kth element is reached
-        while (from < to) {
-          let r = from;
-          let w = to;
-          const pivot = arr[Math.floor(Math.random() * (to - from + 1)) + from];
-          // stop when the reader and the writer meet
-          while (r < w) {
-            if (order(arr[r], pivot) >= 0) {
-              // put the large values at the end
-              const tmp = arr[w];
-              arr[w] = arr[r];
-              arr[r] = tmp;
-              --w;
-            } else {
-              ++r;
-            }
-          }
-          // after a step up (r++), step one down when arr[r] > pivot
-          if (order(arr[r], pivot) > 0) {
-            --r;
-          }
-          // the r pointer is on the end of the first k elements
-          if (k <= r) {
-            to = r;
-          } else {
-            from = r + 1;
-          }
-        }
-        return arr[k];
-      }
-
-      function select(x: Collection, k: number, order: Order): unknown {
-        if (!Number.isInteger(k) || k < 0) {
-          throw new Error('k must be a non-negative integer');
-        }
-        if (isMatrix(x)) {
-          if (x.size().length > 1) {
-            throw new Error('Only one dimensional matrices supported');
-          }
-          return quickSelect(x.valueOf(), k, order);
-        }
-        return Array.isArray(x) ? quickSelect(x, k, order) : undefined;
-      }
-
-      return typed('partitionSelect', {
-        'Array | Matrix, number': (x: Collection, k: number) => select(x, k, asc),
-        'Array | Matrix, number, string': (x: Collection, k: number, order: string) => {
-          if (order === 'asc') return select(x, k, asc);
-          if (order === 'desc') return select(x, k, desc);
-          throw new Error('Compare string must be "asc" or "desc"');
-        },
-        'Array | Matrix, number, function': select,
-      });
+      const numericOrder = (a: unknown, b: unknown): number =>
+        compareNumbers(a as number, b as number, config);
+      return createMathjsPartitionSelect(
+        typedOf(resolve),
+        dep(resolve, 'compare') as (a: unknown, b: unknown) => number,
+        dep(resolve, 'isNumeric'),
+        dep(resolve, 'isNaN'),
+        (values) =>
+          tolerancesAreValid(config) && holdsOnlyFlatNumbers(values) ? numericOrder : undefined
+      );
     },
 
     sqrt: (resolve) => {
