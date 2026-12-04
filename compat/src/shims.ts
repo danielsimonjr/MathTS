@@ -1,3 +1,4 @@
+import type { MathjsComplexValue } from './mathjs-complex-class.js';
 import { withNamedTypedErrors } from './error-mapping.js';
 import { withMathjsArity } from './constructors-without-new.js';
 import {
@@ -156,8 +157,8 @@ export const complex = withTypedSurface(function complex(
     return toCompatComplex((_complex as (...a: unknown[]) => Complex)(re, im, rest[0]));
   }
   return Reflect.apply(compatComplex, undefined, arguments) as Complex;
-}, compatComplex) as ((coordinates: CompatPolarCoordinates) => Complex) &
-  ((re?: number | string | Complex, im?: number, ...rest: unknown[]) => Complex) &
+}, compatComplex) as ((coordinates: CompatPolarCoordinates) => MathjsComplexValue) &
+  ((re?: number | string | Complex, im?: number, ...rest: unknown[]) => MathjsComplexValue) &
   Pick<TypedFunction, 'signatures'>;
 
 /** Radius and angle in radians, as returned by a native complex value. */

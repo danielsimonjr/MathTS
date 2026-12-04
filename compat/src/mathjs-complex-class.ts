@@ -24,13 +24,21 @@ export interface AngleUnitLike {
   toNumber(unit: string): number;
 }
 
+/** A compatibility complex value exposes writable Cartesian coordinates. */
+export interface MathjsComplexValue extends Complex {
+  re: number;
+  im: number;
+  clone(): MathjsComplexValue;
+}
+
 /** The constructor surface the compat instance exposes as `Complex`. */
-export type MathjsComplexConstructor = typeof Complex & {
-  new (value?: unknown, imaginary?: number): Complex;
-  (value?: unknown, imaginary?: number): Complex;
-  fromPolar(args: { r: number; phi: number | AngleUnitLike }): Complex;
-  fromPolar(r?: number, phi?: number | AngleUnitLike): Complex;
-};
+export type MathjsComplexConstructor = {
+  readonly prototype: MathjsComplexValue;
+  new (value?: unknown, imaginary?: number): MathjsComplexValue;
+  (value?: unknown, imaginary?: number): MathjsComplexValue;
+  fromPolar(args: { r: number; phi: number | AngleUnitLike }): MathjsComplexValue;
+  fromPolar(r?: number, phi?: number | AngleUnitLike): MathjsComplexValue;
+} & Omit<typeof Complex, 'fromPolar' | 'prototype'>;
 
 /** The complex.js parse result before it reaches the native constructor. */
 interface ComplexParts {

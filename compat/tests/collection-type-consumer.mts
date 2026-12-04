@@ -3,7 +3,7 @@ import {
   bignumber,
   create,
   complex,
-  type Complex,
+  Complex,
   type PolarCoordinates,
   ceil,
   floor,
@@ -105,6 +105,13 @@ for (const roundValue of [ceil, floor, fix, round, create(all).round]) {
 
 const polar: PolarCoordinates = complex(3, 4).toPolar();
 export const rectangular: Complex = complex(polar);
+rectangular.re = 2;
+const configuredComplex = create(all).complex(3, 4).clone();
+configuredComplex.im = -2;
+const constructedComplex = new Complex(1, 2);
+constructedComplex.re = 3;
+const polarComplex = Complex.fromPolar(polar);
+polarComplex.im = 4;
 export const configuredPolar: PolarCoordinates = create(all).complex(polar).toPolar();
 
 export const mathValues: MathType[] = [
