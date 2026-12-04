@@ -824,6 +824,7 @@ export function createCompatInstance(
 
   // The overlay decision diffs every config key. Each wrapped call used to repeat that
   // diff (a Set per call, #889); it now recomputes only after config() changes the config.
+  const constantOwners = { ...numericConstantFactories };
   let configGeneration = 0;
   let decidedGeneration = -1;
   let overlayNeeded = createdWithCustomConfig;
@@ -846,10 +847,19 @@ export function createCompatInstance(
       if (current.precision !== previous.precision) {
         applyInstanceBigNumberPrecision();
       }
-      if (current.number !== previous.number || current.precision !== previous.precision) {
-        for (const [key, read] of Object.entries(constantReaders)) {
-          if (!Object.isFrozen(instance)) instance[key] = read();
-        }
+      const changed =
+        current.number !== previous.number || current.precision !== previous.precision;
+      for (const [key, read] of Object.entries(constantReaders)) {
+        if (Object.isFrozen(instance)) continue;
+        if (Object.hasOwn(numericConstantFactories, key)) {
+          const name = key as keyof typeof numericConstantFactories;
+          if (constantOwners[name] !== numericConstantFactories[name]) continue;
+          const descriptor = Object.getOwnPropertyDescriptor(instance, key);
+          // Replacing an existing accessor puts the instance in V8 dictionary mode.
+          if (descriptor?.set || (descriptor && !descriptor.configurable)) instance[key] = read();
+          else if (descriptor || Object.isExtensible(instance))
+            defineNumericConstant(instance, key, read());
+        } else if (changed) instance[key] = read();
       }
       const emit = instance.emit as ((...args: unknown[]) => void) | undefined;
       emit?.(event, current, previous, changes);
@@ -2038,12 +2048,16 @@ export function createCompatInstance(
     if (!parityNames.has(key)) continue;
     const readConstant = Object.hasOwn(constantReaders, key) ? constantReaders[key] : undefined;
     if (readConstant) {
-      Object.defineProperty(instance, key, {
-        value: deferInvalidPrecision ? flat[key] : readConstant(),
-        writable: true,
-        enumerable: true,
-        configurable: true,
-      });
+      const initial = deferInvalidPrecision ? flat[key] : readConstant();
+      if (Object.hasOwn(numericConstantFactories, key))
+        defineNumericConstant(instance, key, initial);
+      else
+        Object.defineProperty(instance, key, {
+          value: initial,
+          writable: true,
+          enumerable: true,
+          configurable: true,
+        });
       if (key !== 'Infinity' && key !== 'NaN') expressionConstants[key] = () => instance[key];
       continue;
     }
@@ -2141,7 +2155,8 @@ export function createCompatInstance(
       ['random', 'randomInt', 'pickRandom'].filter(
         (name) => originalSurface[name] === functionsNamespace[name]
       )
-    )
+    ),
+    constantOwners
   );
 
   // #1787: the dispatch bundle follows the config of the instance.
@@ -2231,6 +2246,51 @@ export function createCompatInstance(
   };
 
   return instance as unknown as MathInstance;
+}
+
+/** Built-in numeric factories that MathJS reinstalls on configuration events. */
+const numericConstantFactories = {
+  e: allFactories.createE,
+  pi: allFactories.createPi,
+  phi: allFactories.createPhi,
+  tau: allFactories.createTau,
+  LN2: allFactories.createLN2,
+  LN10: allFactories.createLN10,
+  LOG2E: allFactories.createLOG2E,
+  LOG10E: allFactories.createLOG10E,
+  SQRT1_2: allFactories.createSQRT1_2,
+  SQRT2: allFactories.createSQRT2,
+  NaN: allFactories.createNaN,
+  Infinity: allFactories.createInfinity,
+};
+
+function defineNumericConstant(
+  instance: Record<string, unknown>,
+  key: string,
+  initial: unknown
+): void {
+  let value = initial;
+  Object.defineProperty(instance, key, {
+    enumerable: true,
+    configurable: true,
+    get() {
+      return value;
+    },
+    set(this: object, next: unknown) {
+      if (this !== instance) {
+        Object.defineProperty(this, key, {
+          value: next,
+          enumerable: true,
+          writable: true,
+          configurable: true,
+        });
+      } else {
+        if (Object.isFrozen(instance))
+          throw new TypeError(`Cannot assign to read only property '${key}' of object`);
+        value = next;
+      }
+    },
+  });
 }
 
 /** Resolve the public factories that transitively initialize a dependency. */
