@@ -13524,6 +13524,9 @@
       "MathNode": {
         "kind": "type"
       },
+      "MathNodeCommon": {
+        "kind": "type"
+      },
       "MathNumericType": {
         "kind": "type"
       },
@@ -13642,6 +13645,9 @@
         "kind": "object"
       },
       "SchurDecomposition": {
+        "kind": "type"
+      },
+      "SimplifyRule": {
         "kind": "type"
       },
       "Spa": {

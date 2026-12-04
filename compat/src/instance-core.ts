@@ -287,6 +287,7 @@ interface MathInstanceOverrides {
   /** Parse a string or a collection of expressions. */
   parse: CompatParse;
   resolve: CompatResolve;
+  simplify: import('./expression-types.js').CompatSimplify;
   derivative: CompatDerivative;
   polynomialRoot: Arithmetic.CompatPolynomialRoot;
   /** Compile an expression or a collection of expressions in this instance. */
