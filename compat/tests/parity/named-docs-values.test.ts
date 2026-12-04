@@ -2,6 +2,8 @@ import * as compat from '@danielsimonjr/mathts-compat';
 import * as mathjs from 'mathjs';
 import { expect, it } from 'vitest';
 import { show, type HarnessInstance } from './oracle.js';
+import witnesses from './named-overload-witnesses.json' with { type: 'json' };
+import { oracleSignature } from './oracle-signature.js';
 import { docsExamples } from './sweep.js';
 
 // Each selected MathJS 15.3.0 example is a self-contained, deterministic direct call.
@@ -138,11 +140,16 @@ function renderCall(
   // Evaluate only the operands. Calling the selected binding directly keeps constructors
   // and callbacks owned by the surface while exercising the actual public export.
   const args = argumentsAsText.map((source) => surface.evaluate(source));
+  const expectedKey = witnesses.docs[name];
+  if (surface === mathjs && expectedKey !== null) {
+    expect(oracleSignature(surface[name], args), name).toBe(expectedKey);
+  }
   const result: unknown = Reflect.apply(surface[name], surface, args);
   return show(surface as unknown as HarnessInstance, result);
 }
 
 it('returns the MathJS values for pinned examples through named and default bindings', async () => {
+  expect(Object.values(witnesses.docs).filter((key) => key !== null)).toHaveLength(116);
   const { perName } = await docsExamples();
   for (const name of Object.keys(exampleIndex) as Array<keyof typeof exampleIndex>) {
     const expression = perName.get(name)?.[exampleIndex[name]];

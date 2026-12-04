@@ -58,7 +58,7 @@ const POOL: unknown[] = [
   '5 cm',
 ];
 
-function buildPool(L: Lib): unknown[] {
+export function buildPool(L: Lib): unknown[] {
   return [
     ...POOL,
     (L.complex as (re: number, im: number) => unknown)(1, 2),

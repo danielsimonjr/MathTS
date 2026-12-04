@@ -2,7 +2,10 @@ import * as compat from '@danielsimonjr/mathts-compat';
 import * as mathjs from 'mathjs';
 import { DomainError, NumericError, ParseError } from '@danielsimonjr/mathts-core/internal';
 import { expect, it } from 'vitest';
-import { sweepPool } from './sweep.js';
+import witnesses from './named-overload-witnesses.json' with { type: 'json' };
+import { show, type HarnessInstance } from './oracle.js';
+import { oracleSignature } from './oracle-signature.js';
+import { buildPool, sweepPool } from './sweep.js';
 import { ALL_GAPS } from './known-gaps/index.js';
 
 it('matches the default instance across the shared named function surface', () => {
@@ -31,6 +34,28 @@ it('matches the MathJS named functions over the argument pool', () => {
   expect(arities.size).toBeGreaterThanOrEqual(275);
   expect([...labels].filter((label) => !ALL_GAPS.has(label)).sort()).toEqual([]);
 }, 600_000);
+
+it('returns MathJS values for pinned named overload witnesses through both compat bindings', () => {
+  const surfaces = [mathjs, compat, compat.default] as unknown as HarnessInstance[];
+  const pools = surfaces.map(buildPool);
+  expect(Object.values(witnesses.pool).flatMap(Object.keys)).toHaveLength(332);
+  // One successful operand tuple from the existing sweep per unambiguous oracle
+  // overload. Resolve the pinned key again so a reordered pool cannot silently
+  // replace an overload with a different, still-successful call.
+  for (const [name, overloads] of Object.entries(witnesses.pool)) {
+    for (const [key, indices] of Object.entries(overloads)) {
+      const label = `${name}(${key})`;
+      const values = surfaces.map((surface, i) => {
+        const args = indices.map((index) => pools[i][index]);
+        const fn = surface[name];
+        if (typeof fn !== 'function') throw new Error(`Missing function ${name}`);
+        if (i === 0) expect(oracleSignature(fn, args), label).toBe(key);
+        return show(surface, Reflect.apply(fn, surface, args));
+      });
+      expect(values.slice(1), label).toEqual([values[0], values[0]]);
+    }
+  }
+});
 
 type Factory = ((...args: never[]) => unknown) & {
   fn: string;
