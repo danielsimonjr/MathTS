@@ -3,6 +3,7 @@
  */
 
 import { BigNumber as NativeBigNumber, isBigNumber, isFraction } from '@danielsimonjr/mathts-core';
+import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
 import {
   deepMapArray,
   DimensionError,
@@ -32,6 +33,43 @@ function isMatrixValue(value: unknown): value is MatrixLike {
 
 type MapCall = (...args: unknown[]) => unknown;
 
+type SparseMapResult = Parameters<typeof factory_compatBridge.createMapWithSparseResult>[0];
+const emptySparseMapResult: SparseMapResult = (source, size) => {
+  const sparse = source as typeof source & {
+    createSparseMatrix?(data: Record<string, unknown>): typeof source & {
+      toJSON(): { size: number[]; values: unknown[]; ptr: number[] };
+    };
+  };
+  if (typeof sparse.createSparseMatrix !== 'function') return;
+  const result = sparse.createSparseMatrix({
+    values: [],
+    index: [],
+    ptr: new Array(size[1] + 1).fill(0),
+    size: size.slice(),
+  });
+  const toJSON = result.toJSON;
+  Object.defineProperty(result, 'toJSON', {
+    configurable: true,
+    writable: true,
+    value(this: typeof result) {
+      const json = toJSON.call(this);
+      // MathJS reports a compact empty pointer for the original result.
+      if (json.values.length === 0 && json.size.every((length, axis) => length === size[axis])) {
+        json.ptr = [0];
+      }
+      return json;
+    },
+  });
+  return result;
+};
+
+let sparseResultMap: MapCall | undefined;
+function compatMapImplementation(): MapCall {
+  return (sparseResultMap ??= factory_compatBridge.createMapWithSparseResult(
+    emptySparseMapResult
+  ) as MapCall);
+}
+
 /** Expose MathJS map dispatch and adapt native callback errors and jagged arrays. */
 export function createCompatMap(nativeMap: MapCall): MapCall {
   const wrapped = (...args: unknown[]): unknown => {
@@ -47,7 +85,7 @@ export function createCompatMap(nativeMap: MapCall): MapCall {
       ) {
         return deepMapArray(value, typedElementCallback(callback as MapCall, false));
       }
-      return nativeMap(...args);
+      return args.length < 3 ? nativeMap(...args) : compatMapImplementation()(...args);
     } catch (err) {
       if (err instanceof TypeError && err.message.includes('AnyFunction map')) {
         throw new TypeError(err.message.replaceAll('AnyFunction map', 'Function map'));
@@ -67,7 +105,8 @@ export function createCompatMap(nativeMap: MapCall): MapCall {
         ) => object
       )('map', {
         // Keep the native rest handlers, which accept a packed array of trailing arguments.
-        ...(nativeMap as MapCall & { signatures: Record<string, MapCall> }).signatures,
+        ...(compatMapImplementation() as MapCall & { signatures: Record<string, MapCall> })
+          .signatures,
         'Array,function': unary,
         'Matrix,function': unary,
       }))

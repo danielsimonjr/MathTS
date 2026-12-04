@@ -123,7 +123,7 @@ import { createFilter } from '../matrix/filter.js';
 import { createFlatten } from '../matrix/flatten.js';
 import { createForEach } from '../matrix/forEach.js';
 import { createGetMatrixDataType } from '../matrix/getMatrixDataType.js';
-import { createMap } from '../matrix/map.js';
+import { createMap, createMapWithSparseResult } from '../matrix/map.js';
 import { createSize } from '../matrix/size.js';
 import { createSqueeze } from '../matrix/squeeze.js';
 
@@ -4232,6 +4232,14 @@ const mathjsDispatchXgcd = /* #__PURE__ */ createSelectedXgcd({
 
 /** Internal host bindings for the mathjs compatibility package. */
 export const factory_compatBridge = {
+  /** Bind an alternate sparse result constructor to the compatibility map. */
+  createMapWithSparseResult: (
+    createSparseResult: Parameters<typeof createMapWithSparseResult>[1]
+  ) =>
+    createMapWithSparseResult(
+      factoryScope.typed as Parameters<typeof createMapWithSparseResult>[0],
+      createSparseResult
+    ),
   runWithBigNumberConfig,
   roundedIntegerQuotient,
   sumDecimal,
