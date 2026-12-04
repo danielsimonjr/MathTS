@@ -38,6 +38,56 @@ it('keeps primitive reshape wildcards distinct from exact BigNumber dimensions',
   expect(snapshot(() => shim.evaluate(example))).toEqual(snapshot(() => oracle.evaluate(example)));
 });
 
+it('preserves BigNumber dimensions in selected and direct reshape factories', () => {
+  const select = (library: object) =>
+    Object.fromEntries(
+      ['reshapeDependencies', 'bignumberDependencies', 'sparseDependencies'].map((name) => [
+        name,
+        Reflect.get(library, name),
+      ])
+    );
+  const actual = compat.create(select(compat));
+  const expected = mathjs.create(select(mathjs));
+  expect(outcomes(actual as unknown as ReshapeApi)).toEqual(
+    outcomes(expected as unknown as ReshapeApi)
+  );
+
+  const direct = (library: object, instance: object) =>
+    ({
+      ...instance,
+      reshape: Reflect.apply(Reflect.get(library, 'createReshape'), undefined, [instance]),
+    }) as ReshapeApi;
+  expect(outcomes(direct(compat, compat.create(compat.all)))).toEqual(
+    outcomes(direct(mathjs, mathjs.create(mathjs.all)))
+  );
+});
+
+it('passes exact reshape dimensions to caller-supplied validators and matrix methods', () => {
+  const run = (library: object, math: ReshapeApi) => {
+    const dims = [math.bignumber(-1), 2];
+    const calls: unknown[] = [];
+    const reshape = Reflect.apply(Reflect.get(library, 'createReshape'), undefined, [
+      {
+        ...math,
+        isInteger(this: unknown, value: unknown) {
+          calls.push([this === undefined, value === dims[0] ? 'BigNumber' : value]);
+          return true;
+        },
+      },
+    ]) as ReshapeApi['reshape'];
+    const arrayResult = snapshot(() => reshape([1, 2, 3, 4], dims));
+    const matrix = math.matrix([1, 2, 3, 4]);
+    Reflect.set(matrix as object, 'reshape', (sizes: unknown, copy: unknown) => ({
+      rawDimensions: sizes === dims,
+      copy,
+    }));
+    return { arrayResult, calls, matrixResult: reshape(matrix, dims) };
+  };
+  expect(run(compat, compat.create(compat.all) as unknown as ReshapeApi)).toEqual(
+    run(mathjs, mathjs.create(mathjs.all) as unknown as ReshapeApi)
+  );
+});
+
 it('distinguishes argument errors from an abstract Matrix reshape', () => {
   const compatMath = compat.create(compat.all);
   const reference = mathjs.create(mathjs.all);

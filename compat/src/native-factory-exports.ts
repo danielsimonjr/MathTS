@@ -203,6 +203,7 @@ function withSelectedSignatureEdits<
       const context: SignatureContext = {
         call: (name, ...args) =>
           Reflect.apply(scope[name] as (...a: unknown[]) => unknown, scope, args),
+        resolve: (name) => scope[name],
         construct: (name, ...args) =>
           Reflect.construct(scope[name] as new (...a: unknown[]) => object, args),
         config: (key) => (scope.config as Record<string, unknown>)[key],
