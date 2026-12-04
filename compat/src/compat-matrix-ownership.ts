@@ -5,6 +5,7 @@ type MatrixKind = 'dense' | 'sparse' | 'immutable';
 type MatrixKindFilter = Extract<MatrixKind, 'dense' | 'sparse'>;
 
 const namedOwners = new WeakSet<object>();
+/** Keep the default instance on the shared compatibility result prototype. */
 export function useBaseMatrixPrototype(constructor: object): void {
   namedOwners.add(constructor);
 }
@@ -12,6 +13,7 @@ export function useBaseMatrixPrototype(constructor: object): void {
 const owners = new WeakMap<object, object>();
 const basePrototypes = new WeakMap<object, object>();
 
+/** Read storage from the marker on a compatibility matrix result prototype. */
 export function compatMatrixKind(value: unknown): MatrixKind | undefined {
   if (typeof value !== 'object' || value === null) return undefined;
   return Object.getPrototypeOf(value)?.[COMPAT_MATRIX_WRAPPER] as MatrixKind | undefined;

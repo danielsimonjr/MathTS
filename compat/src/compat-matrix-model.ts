@@ -765,6 +765,7 @@ function buildDenseConstructorArgs(argArray: unknown[], helpers: DenseHelpers): 
   throw new TypeError(`Unsupported type of data (${helpers.typeOf(data)})`);
 }
 
+/** Give new dense results the public constructor of their compatibility instance. */
 export function withDenseResultOwnership<T extends MatrixCtor>(constructor: T): T {
   const owned: T = new Proxy(constructor, {
     construct(target, args, newTarget) {
