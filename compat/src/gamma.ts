@@ -4,6 +4,7 @@ import { createDefaultCompatRegistry } from './compat-dispatch-registry.js';
 import { withNamedTypedErrors } from './error-mapping.js';
 import { toCompatComplex } from './mathjs-complex-prototype.js';
 
+/** Build the MathJS gamma dispatcher using the owning decimal constructor and precision. */
 export function createCompatGamma(owner: typeof BigNumber): typeof gamma {
   const typed = createDefaultCompatRegistry(owner) as ReturnType<
     typeof factory_compatBridge.createCompatTyped
@@ -26,6 +27,7 @@ export function createCompatGamma(owner: typeof BigNumber): typeof gamma {
   ) as unknown as typeof gamma;
 }
 
+/** Expose the compatibility log-gamma kernels through the MathJS scalar signatures. */
 export function createCompatLgamma(): typeof lgamma {
   const typed = createDefaultCompatRegistry() as ReturnType<
     typeof factory_compatBridge.createCompatTyped
