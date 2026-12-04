@@ -365,3 +365,20 @@ it('resolves named function identities through the direct help signature', () =>
   expect(Object.keys(actual)).toEqual(Object.keys(expected));
   expect(actual.any(compat.add).toJSON()).toEqual(expected.any(mathjs.add).toJSON());
 });
+
+it('exposes named forwarded signatures as writable data properties', () => {
+  for (const name of [
+    'add',
+    'abs',
+    'divideScalar',
+    'unit',
+    'atan2',
+    'quantileSeq',
+    'lcm',
+  ] as const) {
+    const actual = Object.getOwnPropertyDescriptor(compat[name], 'signatures');
+    const expected = Object.getOwnPropertyDescriptor(mathjs[name], 'signatures');
+    expect(actual, name).toEqual({ ...expected, value: Reflect.get(compat[name], 'signatures') });
+    expect(Object.keys(actual!.value), name).toEqual(Object.keys(expected!.value));
+  }
+});

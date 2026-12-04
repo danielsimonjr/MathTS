@@ -62,7 +62,16 @@ function forward<T>(name: string, functionName = name): T {
     getOwnPropertyDescriptor: (fn, key) => {
       if (key === 'name') return Reflect.getOwnPropertyDescriptor(fn, key);
       if (key === 'prototype') return undefined;
-      const descriptor = Reflect.getOwnPropertyDescriptor(member(), key);
+      const resolved = member();
+      const descriptor = Reflect.getOwnPropertyDescriptor(resolved, key);
+      if (key === 'signatures' && descriptor?.get) {
+        return {
+          configurable: true,
+          enumerable: descriptor.enumerable,
+          writable: true,
+          value: Reflect.get(resolved, key),
+        };
+      }
       // A proxy may only report a key of its target as non-configurable.
       return descriptor ? { ...descriptor, configurable: true } : undefined;
     },
