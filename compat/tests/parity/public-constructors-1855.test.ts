@@ -200,3 +200,18 @@ it('keeps named AST superclass and static reflection after preventing extensions
     expect(inspect(compat)).toEqual(inspect(mathjs));
   }
 });
+
+it('keeps the abstract Matrix interface constructor on its own prototype', () => {
+  for (const api of [compat, compat.default, compat.create(compat.all), mathjs]) {
+    const Matrix = Reflect.get(api, 'Matrix') as typeof mathjs.Matrix;
+    const value = new Matrix();
+    expect(Object.getPrototypeOf(value) === Matrix.prototype).toBe(true);
+    expect(value.constructor === Matrix).toBe(true);
+    expect(Object.getOwnPropertyDescriptor(Matrix.prototype, 'constructor')).toEqual({
+      value: Matrix,
+      configurable: true,
+      enumerable: false,
+      writable: true,
+    });
+  }
+});
