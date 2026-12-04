@@ -64,7 +64,7 @@ function forwardExpression(
       return (getDefaultInstance()[name] as (...args: unknown[]) => unknown)(...arguments);
     },
   }[name];
-  if (name === 'evaluate' || name === 'compile') {
+  if (name === 'evaluate' || name === 'compile' || name === 'parser') {
     defineLazyTypedSurface(forward, () => getDefaultInstance()[name] as object);
   }
   return forward;

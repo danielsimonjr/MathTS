@@ -360,7 +360,6 @@ export function wireMathjsInstanceApi(
     string: accept,
     'Array | Matrix': accept,
   }) as (...args: unknown[]) => void;
-  const parserArguments = instanceTyped('parser', { '': accept }) as (...args: unknown[]) => void;
   /** A scope that mathjs accepts as a `Map`: a Map, or an object with the Map methods. */
   const isMapLike = (value: unknown): boolean => {
     if (value instanceof Map) return true;
@@ -1249,12 +1248,9 @@ export function wireMathjsInstanceApi(
     return parser;
   };
   if (bindParser) {
-    const instanceParser = {
-      parser(...args: unknown[]) {
-        parserArguments(...args);
-        return new ParserClass();
-      },
-    }.parser as typeof functionsParser;
+    const instanceParser = instanceTyped('parser', {
+      '': () => new ParserClass(),
+    }) as typeof functionsParser;
     instance.parser = setFunctionMetadata(instanceParser, 'length', 2);
   }
 
