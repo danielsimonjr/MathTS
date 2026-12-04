@@ -274,6 +274,8 @@ interface MathInstanceOverrides {
   typed: WiredCompatInstance['typed'];
   /** Parse a string or a collection of expressions. */
   parse: CompatParse;
+  resolve: typeof import('./symbolic-algebra-exports.js').resolve;
+  derivative: typeof import('./symbolic-algebra-exports.js').derivative;
   /** Compile an expression or a collection of expressions in this instance. */
   compile: WiredCompatInstance['compile'];
   /** Compile expressions with explicit compatibility policy options. */
