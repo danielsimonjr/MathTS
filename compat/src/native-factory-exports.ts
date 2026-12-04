@@ -58,6 +58,7 @@ import { createMathjsSolveODE } from './mathjs-solveode.js';
 import { compatReplacer as replacer, reviveWithClasses } from './serialization.js';
 import { compatSignalFactory } from './compat-signal-dispatch.js';
 import { createConcatForShim } from './compat-concat-typed.js';
+import { nameUndefinedFunction } from './compat-function-node-callback.js';
 
 const fractionPart: typeof factory_compatBridge.fractionPart = factory_compatBridge.fractionPart;
 function projectedFactories() {
@@ -78,11 +79,12 @@ function strictExpressionFactory<
     (scope?: Record<string, unknown>): unknown;
     fn: string;
   },
->(native: T, dependencies: string[]): T {
+>(native: T, dependencies: string[], project?: (product: ReturnType<T>) => ReturnType<T>): T {
   function assertAndCreate(scope?: Record<string, unknown>): unknown {
     return runWithMathjsErrors(() => {
       assertDependencies(native.fn, dependencies, scope ?? {});
-      return native(scope);
+      const product = native(scope) as ReturnType<T>;
+      return project ? project(product) : product;
     });
   }
   return Object.assign(assertAndCreate, native);
@@ -2675,11 +2677,11 @@ const SymbolNodeDependencies: Pick<CompatFactoryExports, 'createSymbolNode'> & {
 };
 
 const mathjsCreateFunctionNode: CompatFactoryExports['createFunctionNode'] =
-  /* #__PURE__ */ strictExpressionFactory(factories.createFunctionNode, [
-    'math',
-    'Node',
-    'SymbolNode',
-  ]);
+  /* #__PURE__ */ strictExpressionFactory(
+    factories.createFunctionNode,
+    ['math', 'Node', 'SymbolNode'],
+    nameUndefinedFunction
+  );
 const FunctionNodeDependencies: Pick<CompatFactoryExports, 'createFunctionNode'> & {
   NodeDependencies: typeof NodeDependencies;
   SymbolNodeDependencies: typeof SymbolNodeDependencies;

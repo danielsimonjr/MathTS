@@ -23,6 +23,7 @@ import {
 import type { MathNode } from '@danielsimonjr/mathts-expression';
 import type { JsonTypeTag } from '@danielsimonjr/mathts-core/internal';
 import { compatExpressionView } from './compat-expression-view.js';
+import { nameUndefinedFunction } from './compat-function-node-callback.js';
 import { compatJsonTag } from './json-type-key.js';
 
 /** AST node constructors wired to one compat instance parse/compile scope (#1786). */
@@ -124,9 +125,9 @@ export function buildCompatExpressionNodeConstructors(
       Node,
       ...POLICY,
     }) as new (...args: unknown[]) => MathNode,
-    FunctionNode: createFunctionNode({ math, Node, SymbolNode, ...POLICY }) as new (
-      ...args: unknown[]
-    ) => MathNode,
+    FunctionNode: nameUndefinedFunction(
+      createFunctionNode({ math, Node, SymbolNode, ...POLICY })
+    ) as new (...args: unknown[]) => MathNode,
     IndexNode: createIndexNode({
       Node,
       size: hostFn('size', () => []),
