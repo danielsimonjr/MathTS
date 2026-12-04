@@ -27,7 +27,10 @@ export interface MathNode extends NativeMathNode {
   compile(): EvalFunction;
 }
 
-/** @deprecated Use MathNode. */
+/**
+ * Legacy alias for an expression node.
+ * @deprecated Use MathNode.
+ */
 export type MathNodeCommon = MathNode;
 
 type NativeSimplify = typeof import('@danielsimonjr/mathts-functions').simplify;
