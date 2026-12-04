@@ -9,6 +9,7 @@ import {
 import { namedCompatSin as _sin, namedCompatCos as _cos } from './named-complex-trig.js';
 import { compatDecimalResult, type CompatBigNumberInstance } from './bignumber.js';
 import type { CompatMatrixFactory, MathArray, MathScalarType } from './collection-types.js';
+import type { CompatSum } from './compat-statistics-types.js';
 import { keepSurface, tooFewArgumentsError, tooManyArgumentsError } from './mathjs-parity-g02.js';
 /**
  * mathjs Compatibility Shims
@@ -370,7 +371,7 @@ export const atan2: TypedFunction = _atan2;
 // Statistical Function Shims
 // =============================================================================
 
-export const sum: TypedFunction = _sum;
+export const sum: CompatSum = _sum as CompatSum;
 export const mean = _mean as PublicMean;
 
 /**
