@@ -574,10 +574,8 @@ const buildUnitClass =
       setReading(this, value);
       if (!useExactScales) {
         // The compatibility factory keeps conversion state off the public enumeration.
-        Object.defineProperties(this, {
-          cycles: { enumerable: false },
-          _exactSI: { enumerable: false },
-        });
+        const hidden = { enumerable: false };
+        Object.defineProperties(this, { cycles: hidden, _exactSI: hidden });
       }
     } as unknown as UnitConstructor;
 
@@ -598,11 +596,7 @@ const buildUnitClass =
       unit._exactSI = undefined;
       const hasLogarithmicUnit = unit.units.some((u) => u.unit.logarithmic !== undefined);
       const scale =
-        !hasLogarithmicUnit &&
-        typeof value === 'number' &&
-        Number.isFinite(value) &&
-        value !== 0 &&
-        unit.units.length > 0
+        !hasLogarithmicUnit && Number.isFinite(value) && value !== 0 && unit.units.length > 0
           ? unit.exactScale()
           : null;
       if (scale !== null) {
