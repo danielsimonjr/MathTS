@@ -1,5 +1,14 @@
 import {
   all,
+  ConstantNode,
+  OperatorNode,
+  ParenthesisNode,
+  RangeNode,
+  isRangeNode,
+  type OperatorNodeMap,
+  type OperatorNodeFn,
+  type OperatorNodeOp,
+  SymbolNode,
   compile,
   create,
   evaluate,
@@ -38,3 +47,34 @@ fromNode.evaluate(scope);
 node.evaluate(scope);
 parse('x + 1').compile().evaluate(scope);
 configured.parse('x + 1', {}).evaluate(scope);
+
+const constant: ConstantNode<string> = new ConstantNode('a');
+export const constantValue: string = constant.cloneDeep().value;
+const numeric: ConstantNode = new configured.ConstantNode(1);
+export const numericValue: number = numeric.clone().value;
+const symbol: SymbolNode = new SymbolNode('x');
+const configuredSymbol: SymbolNode = new configured.SymbolNode('y');
+export const names = [symbol.name, configuredSymbol.name];
+
+const operator: OperatorNodeMap['add'] = '+';
+const fn: OperatorNodeFn = 'add';
+const addition = new OperatorNode(operator, fn, [numeric, symbol]);
+const negation = new configured.OperatorNode('-', 'unaryMinus', [addition]);
+export const typedOperator: OperatorNode<'+', 'add', [ConstantNode, SymbolNode]> =
+  negation.cloneDeep().args[0];
+export const operatorName: OperatorNodeOp = addition.op;
+export const operandName: string = typedOperator.args[1].name;
+
+const interval: RangeNode<ConstantNode, SymbolNode, ConstantNode> = new RangeNode(
+  numeric,
+  symbol,
+  numeric
+);
+const grouped = new configured.ParenthesisNode(interval);
+export const groupedRange: ParenthesisNode<typeof interval> = grouped.cloneDeep();
+export const nullableStep: ConstantNode | null = groupedRange.content.step;
+export function rangeEnd(value: unknown): MathNode | undefined {
+  return configured.isParenthesisNode(value) && isRangeNode(value.content)
+    ? value.content.end
+    : undefined;
+}

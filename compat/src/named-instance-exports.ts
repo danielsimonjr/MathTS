@@ -1,3 +1,14 @@
+import type {
+  CompatConstantNode,
+  CompatOperatorNode,
+  CompatParenthesisNode,
+  CompatRangeNode,
+  CompatSymbolNode,
+  ConstantValue,
+  MathNode,
+  OperatorNodeMap,
+  OperatorNodeFn,
+} from './expression-types.js';
 import { createCompatRandomSources } from './compat-random-sources.js';
 /**
  * The compat default-instance wrappers and the named parity wrappers, with
@@ -265,18 +276,36 @@ export const AssignmentNode: Symbols['AssignmentNode'] =
 export const BlockNode: Symbols['BlockNode'] = /* #__PURE__ */ namedAstClass('BlockNode');
 export const ConditionalNode: Symbols['ConditionalNode'] =
   /* #__PURE__ */ namedAstClass('ConditionalNode');
+/** A MathJS-compatible constant expression node. */
+export type ConstantNode<T extends ConstantValue = number> = CompatConstantNode<T>;
 export const ConstantNode: Symbols['ConstantNode'] = /* #__PURE__ */ namedAstClass('ConstantNode');
 export const FunctionAssignmentNode: Symbols['FunctionAssignmentNode'] =
   /* #__PURE__ */ namedAstClass('FunctionAssignmentNode');
 export const FunctionNode: Symbols['FunctionNode'] = /* #__PURE__ */ namedAstClass('FunctionNode');
 export const IndexNode: Symbols['IndexNode'] = /* #__PURE__ */ namedAstClass('IndexNode');
 export const ObjectNode: Symbols['ObjectNode'] = /* #__PURE__ */ namedAstClass('ObjectNode');
+/** A MathJS-compatible operator expression node. */
+export type OperatorNode<
+  TOp extends OperatorNodeMap[TFn] = never,
+  TFn extends OperatorNodeFn = never,
+  TArgs extends MathNode[] = MathNode[],
+> = CompatOperatorNode<TOp, TFn, TArgs>;
 export const OperatorNode: Symbols['OperatorNode'] = /* #__PURE__ */ namedAstClass('OperatorNode');
+/** A MathJS-compatible parenthesized expression. */
+export type ParenthesisNode<TContent extends MathNode = MathNode> = CompatParenthesisNode<TContent>;
 export const ParenthesisNode: Symbols['ParenthesisNode'] =
   /* #__PURE__ */ namedAstClass('ParenthesisNode');
+/** A MathJS-compatible range expression. */
+export type RangeNode<
+  TStart extends MathNode = MathNode,
+  TEnd extends MathNode = MathNode,
+  TStep extends MathNode = MathNode,
+> = CompatRangeNode<TStart, TEnd, TStep>;
 export const RangeNode: Symbols['RangeNode'] = /* #__PURE__ */ namedAstClass('RangeNode');
 export const RelationalNode: Symbols['RelationalNode'] =
   /* #__PURE__ */ namedAstClass('RelationalNode');
+/** A MathJS-compatible symbol expression node. */
+export type SymbolNode = CompatSymbolNode;
 export const SymbolNode: Symbols['SymbolNode'] = /* #__PURE__ */ namedAstClass('SymbolNode');
 
 /** The default compatibility instance's documentation class. */

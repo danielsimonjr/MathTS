@@ -1,3 +1,8 @@
+import type {
+  CompatParenthesisNode,
+  CompatRangeNode,
+  TypedNodeConstructors,
+} from './expression-types.js';
 import { createCompatResultSet } from './compat-result-set.js';
 import { defaultSparseBignumber } from './compat-instance-bignumber-source.js';
 import { compatJsonTag } from './json-type-key.js';
@@ -227,17 +232,24 @@ const checkNames = [
   'isSymbolNode',
 ] as const;
 
-type CompatChecks = Pick<typeof factory_compatBridge.checks, (typeof checkNames)[number]>;
+type CompatChecks = Pick<
+  typeof factory_compatBridge.checks,
+  Exclude<(typeof checkNames)[number], 'isParenthesisNode' | 'isRangeNode'>
+> & {
+  isParenthesisNode(value: unknown): value is CompatParenthesisNode;
+  isRangeNode(value: unknown): value is CompatRangeNode;
+};
 
 const compatChecks = Object.fromEntries(
   checkNames.map((name) => [name, checks[name]])
 ) as CompatChecks;
 
 /** Mathjs host API names that are independent of a particular instance. */
-export const instanceSymbols: typeof factory_compatBridge.constructors &
+export const instanceSymbols: TypedNodeConstructors &
+  typeof factory_compatBridge.constructors &
   NativeCompatSymbols &
   CompatChecks = {
-  ...constructors,
+  ...(constructors as typeof constructors & TypedNodeConstructors),
   Matrix: compatMatrixConstructors.Matrix,
   DenseMatrix: compatMatrixConstructors.DenseMatrix as typeof constructors.DenseMatrix,
   SparseMatrix: compatMatrixConstructors.SparseMatrix as typeof constructors.SparseMatrix,

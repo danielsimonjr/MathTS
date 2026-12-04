@@ -13563,6 +13563,15 @@
       "OperatorNodeDependencies": {
         "kind": "object"
       },
+      "OperatorNodeFn": {
+        "kind": "type"
+      },
+      "OperatorNodeMap": {
+        "kind": "type"
+      },
+      "OperatorNodeOp": {
+        "kind": "type"
+      },
       "PIDependencies": {
         "kind": "object"
       },

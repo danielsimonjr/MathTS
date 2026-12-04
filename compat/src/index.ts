@@ -10,7 +10,15 @@ export type {
   MathScalarType,
   MatrixStorageFormat,
 } from './collection-types.js';
-export type { EvalFunction, MapLike, MathNode, MathScope } from './expression-types.js';
+export type {
+  EvalFunction,
+  MapLike,
+  MathNode,
+  MathScope,
+  OperatorNodeMap,
+  OperatorNodeOp,
+  OperatorNodeFn,
+} from './expression-types.js';
 export { default } from './public-exports.js';
 export * from './public-exports.js';
 export { help } from './named-help.js';
