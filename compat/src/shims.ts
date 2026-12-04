@@ -42,9 +42,7 @@ import type {
   PublicCos,
   PublicMean,
   PublicSin,
-  PublicStd,
   PublicTan,
-  PublicVariance,
 } from '@danielsimonjr/mathts-functions';
 
 import { compatFractionFnExport, type CompatFractionFn } from './mathjs-compat-fraction.js';
@@ -379,7 +377,7 @@ export const mean = _mean as PublicMean;
  * the unbiased divisor (N - 1), as mathjs does, and it takes the dimension, the variadic form
  * and BigNumber data. Subnormal squares and squares that overflow keep every digit (#1280).
  */
-export const variance = _variance as PublicVariance;
+export const variance = _variance as import('./compat-dispersion-types.js').CompatVariance;
 
 /**
  * The standard deviation of the values in the data. This is the functions implementation, with
@@ -397,7 +395,7 @@ export const std = withTypedSurface(function (...args: unknown[]): unknown {
   const boxed = source as { storage?: () => string };
   const sparse = isSparseMatrix(source) || boxed.storage?.() === 'sparse';
   return _factoryMatrix(result, sparse ? 'sparse' : 'dense');
-}, _std) as PublicStd;
+}, _std) as import('./compat-dispersion-types.js').CompatStd;
 /** Min and max select an existing scalar; reducing a two-dimensional array removes one dimension. */
 type Extremum = {
   <T extends MathScalarType>(first: T, ...rest: T[]): T;

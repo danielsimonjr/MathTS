@@ -37,6 +37,7 @@ import {
 } from '@danielsimonjr/mathts-compat';
 
 import { max, median, min, mode, unit as makeUnit, type Unit } from '@danielsimonjr/mathts-compat';
+import { std, variance } from '@danielsimonjr/mathts-compat';
 
 import { concat as joinCollections } from '@danielsimonjr/mathts-compat';
 
@@ -73,6 +74,18 @@ export const columnMaxima: number[] = create(all).max(
   ],
   0
 );
+
+export const stdRows: number[] = std(
+  [
+    [1, 2],
+    [3, 4],
+  ],
+  1,
+  'biased'
+);
+export const varianceVector: number = create(all).variance([1, 2, 3], bignumber(0));
+export const decimalVariance: BigNumber = variance([bignumber(1), bignumber(2)]);
+export const stdBigints: number = create(all).std([1n, 2n, 3n]);
 
 export const tiedModes: number[] = mode<number>(1, 2, 2, 3, 3);
 export const nestedModes: number[] = create(all).mode<number>([
