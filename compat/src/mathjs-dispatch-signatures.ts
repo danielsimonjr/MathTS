@@ -355,6 +355,13 @@ const SIGNATURE_EDITS: Readonly<Record<string, SignatureEdit>> = {
   },
   format: { drop: ['any,bigint'] },
   gamma: { drop: ['bigint'] },
+  matrix: {
+    replace: {
+      Array: projectSignatureErrors,
+      'Array,string': projectSignatureErrors,
+      'Array,string,string': projectSignatureErrors,
+    },
+  },
   lgamma: { drop: ['bigint'] },
   zeta: { drop: ['bigint'] },
   dot: {

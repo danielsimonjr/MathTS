@@ -245,7 +245,8 @@ const mathjsCreateGetMatrixDataType: CompatFactoryExports['createGetMatrixDataTy
   factories.createGetMatrixDataType;
 const mathjsCreateTypeOf: CompatFactoryExports['createTypeOf'] = factories.createTypeOf;
 
-const mathjsCreateMatrix: CompatFactoryExports['createMatrix'] = factories.createMatrix;
+const mathjsCreateMatrix: CompatFactoryExports['createMatrix'] =
+  /* #__PURE__ */ withSelectedSignatureEdits(factories.createMatrix);
 const mathjsCreateEqual: CompatFactoryExports['createEqual'] = factories.createEqual;
 const mathjsCreateIsInteger: CompatFactoryExports['createIsInteger'] = factories.createIsInteger;
 const mathjsCreateConcat: CompatFactoryExports['createConcat'] = /* #__PURE__ */ factory(

@@ -3,6 +3,7 @@
  */
 
 import { isUnit } from '@danielsimonjr/mathts-core';
+import { withMathjsErrors } from './error-mapping.js';
 import { defineLazyTypedSurface, setFunctionMetadata } from './function-metadata.js';
 import { clone } from '@danielsimonjr/mathts-core/internal';
 import { factory_compatBridge, numeric } from '@danielsimonjr/mathts-functions';
@@ -130,7 +131,11 @@ function createMatrixTyped(construct: MatrixFn = () => undefined): MatrixFn {
 export function withMatrixConstructorSignatures<T extends (...args: never[]) => unknown>(
   construct: T
 ): T {
-  const matrix = setFunctionMetadata(construct.bind(undefined), 'name', 'matrix') as MatrixFn;
+  const matrix = setFunctionMetadata(
+    withMathjsErrors(construct.bind(undefined)),
+    'name',
+    'matrix'
+  ) as MatrixFn;
   let typed: MatrixFn | undefined;
   defineLazyTypedSurface(matrix, () => (typed ??= createMatrixTyped(matrix)));
   return matrix as unknown as T;
