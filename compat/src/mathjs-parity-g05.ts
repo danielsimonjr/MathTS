@@ -14,6 +14,8 @@
 
 import * as mathFunctions from '@danielsimonjr/mathts-functions';
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
+import { instanceSymbols } from './instance-symbols.js';
+import { createTyped } from './mathjs-linalg/typed.js';
 import { compatLinalg } from './mathjs-linalg/index.js';
 
 const factory = factory_compatBridge.factory;
@@ -25,9 +27,6 @@ type CreateG05 = (scope: Record<string, unknown>) => G05Fn;
 interface CompatTyped {
   (name: string, signatures: Record<string, (...args: never[]) => unknown>): G05Fn;
 }
-
-const compatTyped =
-  mathFunctions.factory_compatBridge.createCompatTyped() as unknown as CompatTyped;
 
 /** Numeric/comparison dependency surface, loosely typed over `unknown`. */
 interface G05Deps {
@@ -300,14 +299,6 @@ const createMathjsSolveODE = /* #__PURE__ */ factory(
       ) => solveODE(f, tspan, y0, options),
       'function, Matrix, Matrix, Object': matrixSolveODE,
       'function, Array, Array': (f: unknown, T: unknown[], y0: unknown[]) => solveODE(f, T, y0, {}),
-      'function, Array, Matrix': (f: unknown, T: unknown[], y0: MatrixLike) =>
-        solveODE(f, T, y0.toArray?.() as unknown[], {}),
-      'function, Array, Matrix, Object': (
-        f: unknown,
-        T: unknown[],
-        y0: MatrixLike,
-        options: Record<string, unknown>
-      ) => solveODE(f, T, y0.toArray?.() as unknown[], options),
       'function, Matrix, Matrix': (f: unknown, T: MatrixLike, y0: MatrixLike) =>
         matrixSolveODE(f, T, y0, {}),
       'function, Array, number | BigNumber | Unit': (f: unknown, T: unknown[], y0: unknown) => {
@@ -342,5 +333,5 @@ const createMathjsSolveODE = /* #__PURE__ */ factory(
 
 export const compatMathjsSolveODE: G05Fn = createMathjsSolveODE({
   ...mathFunctions,
-  typed: compatTyped,
+  typed: createTyped(instanceSymbols),
 } as Record<string, unknown>);
