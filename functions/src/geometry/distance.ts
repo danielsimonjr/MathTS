@@ -51,6 +51,27 @@ export function pointLineDistance2d<T>(
   return [divide(numerator, sqrt(squares)), squares];
 }
 
+/** Squared norm of the cross product between a line direction and point displacement. */
+export function pointLineCrossNormSquared<T>(
+  x: T,
+  y: T,
+  z: T,
+  x0: T,
+  y0: T,
+  z0: T,
+  a: T,
+  b: T,
+  c: T,
+  add: ScalarOperation<T>,
+  subtract: ScalarOperation<T>,
+  multiply: ScalarOperation<T>
+): T {
+  const crossX = subtract(multiply(subtract(y0, y), c), multiply(subtract(z0, z), b));
+  const crossY = subtract(multiply(subtract(z0, z), a), multiply(subtract(x0, x), c));
+  const crossZ = subtract(multiply(subtract(x0, x), b), multiply(subtract(y0, y), a));
+  return add(add(multiply(crossX, crossX), multiply(crossY, crossY)), multiply(crossZ, crossZ));
+}
+
 export const createDistance = /* #__PURE__ */ factory(
   name,
   dependencies,
@@ -467,26 +488,19 @@ export const createDistance = /* #__PURE__ */ factory(
       b: MathNumericType,
       c: MathNumericType
     ): MathNumericType {
-      const numComponents: MathNumericType[] = [
-        subtractScalar(
-          multiplyScalar(subtractScalar(y0, y), c),
-          multiplyScalar(subtractScalar(z0, z), b)
-        ),
-        subtractScalar(
-          multiplyScalar(subtractScalar(z0, z), a),
-          multiplyScalar(subtractScalar(x0, x), c)
-        ),
-        subtractScalar(
-          multiplyScalar(subtractScalar(x0, x), b),
-          multiplyScalar(subtractScalar(y0, y), a)
-        ),
-      ];
-      const num2 = addScalar(
-        addScalar(
-          multiplyScalar(numComponents[0], numComponents[0]),
-          multiplyScalar(numComponents[1], numComponents[1])
-        ),
-        multiplyScalar(numComponents[2], numComponents[2])
+      const num2 = pointLineCrossNormSquared(
+        x,
+        y,
+        z,
+        x0,
+        y0,
+        z0,
+        a,
+        b,
+        c,
+        addScalar,
+        subtractScalar,
+        multiplyScalar
       );
       const den2 = addScalar(
         addScalar(multiplyScalar(a, a), multiplyScalar(b, b)),
