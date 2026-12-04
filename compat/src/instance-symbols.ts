@@ -22,6 +22,7 @@ import {
   DimensionError,
   IndexError,
   isObjectWrappingMap,
+  type UnitJSON,
 } from '@danielsimonjr/mathts-core/internal';
 import { factory_compatBridge, Help, num, den } from '@danielsimonjr/mathts-functions';
 import { isDenseMatrix, isSparseMatrix, isMatrix } from '@danielsimonjr/mathts-matrix';
@@ -187,6 +188,11 @@ type NativeCompatSymbols = {
   BigNumber: InstanceBigNumberCtor;
   Complex: MathjsComplexConstructor;
   Fraction: MathjsFractionConstructor;
+  Unit: typeof factory_compatBridge.constructors.Unit & {
+    fromJSON(
+      json: Pick<UnitJSON, 'value' | 'unit'> & Partial<Pick<UnitJSON, 'fixPrefix' | 'skipSimp'>>
+    ): ReturnType<typeof factory_compatBridge.constructors.Unit.fromJSON>;
+  };
   Range: typeof Range;
   Matrix: typeof compatMatrixConstructors.Matrix;
   DimensionError: typeof DimensionError;
