@@ -85,8 +85,10 @@ it.each([
     const result = (surface: typeof mathjs | typeof compat | typeof compat.default) => {
       const lib = surface as unknown as SweepLib;
       const args = indices.map((index) => OPERANDS[index].make(lib));
-      if (surface === mathjs) expect(oracleSignature(surface[name], args), label).toBe(key);
-      return describeValue(lib, Reflect.apply(surface[name], surface, args));
+      const fn: unknown = name in surface ? Reflect.get(surface, name) : undefined;
+      if (typeof fn !== 'function') throw new Error(`Missing function ${name}`);
+      if (surface === mathjs) expect(oracleSignature(fn, args), label).toBe(key);
+      return describeValue(lib, Reflect.apply(fn, surface, args));
     };
     const expected = result(mathjs);
     expect(result(compat), label).toBe(expected);
