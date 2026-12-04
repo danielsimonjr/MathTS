@@ -86,3 +86,24 @@ export function productNumberLeaves(items: unknown[]): number {
   }
   return foldNumberLeaves(items, (a, b) => a * b, 1);
 }
+
+const MIN_NORMAL = 2.2250738585072014e-308;
+
+/**
+ * Sum squared deviations from the mean in input order for finite data.
+ * Returns undefined for empty input or when an intermediate value exceeds
+ * the normal double range. Callers can use a scaled algorithm in those cases.
+ */
+export function orderedSquaredDeviations(values: number[]): number | undefined {
+  const mean = sumNumberLeaves(values) / values.length;
+  if (!Number.isFinite(mean)) return undefined;
+
+  let sum = 0;
+  for (let i = 0; i < values.length; i++) {
+    const difference = values[i] - mean;
+    const square = difference * difference;
+    if (square === 0 ? difference !== 0 : square < MIN_NORMAL) return undefined;
+    sum += square;
+  }
+  return Number.isFinite(sum) ? sum : undefined;
+}
