@@ -81,7 +81,7 @@ export const qr = compatLinalg.qr as unknown as Decompose<QRDecomposition> &
   typeof mathFunctions.qr;
 export const rotate = compatLinalg.rotate as unknown as typeof mathFunctions.rotate;
 export const rotationMatrix =
-  compatLinalg.rotationMatrix as unknown as typeof mathFunctions.rotationMatrix;
+  compatLinalg.rotationMatrix as unknown as import('../collection-types.js').CompatRotationMatrix;
 export const schur = compatLinalg.schur as Decompose<SchurDecomposition> & Fn;
 export const slu = compatLinalg.slu as unknown as CompatSlu;
 export const sqrtm = compatLinalg.sqrtm as unknown as typeof mathFunctions.sqrtm;
