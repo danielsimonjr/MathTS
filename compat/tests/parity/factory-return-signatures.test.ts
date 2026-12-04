@@ -103,3 +103,32 @@ it.each([
   expect(Object.keys(actual.signatures)).toEqual(Object.keys(expected.signatures));
   expect(actual(...operands)).toEqual(expected(...operands));
 });
+
+it.each(['createIdentity', 'createOnes', 'createZeros'] as const)(
+  'matches signature keys and converted bigint sizes for direct %s',
+  (name) => {
+    type MatrixFactory = ((...args: unknown[]) => { valueOf(): unknown }) & {
+      signatures: Record<string, (sizes: Array<number | bigint>) => { valueOf(): unknown }>;
+    };
+    const actual = compat[name](compat.create(compat.all) as never) as unknown as MatrixFactory;
+    const expected = mathjsFactories[name](mathjs.create(mathjs.all)) as MatrixFactory;
+
+    expect(compat[name]).toBe(compat.all[name]);
+    expect(Object.keys(actual.signatures)).toEqual(Object.keys(expected.signatures));
+    expect(actual(2n).valueOf()).toEqual(expected(2n).valueOf());
+    expect(actual(2, 3).valueOf()).toEqual(expected(2, 3).valueOf());
+
+    if (name !== 'createIdentity') {
+      const signature = '...number|BigNumber|string';
+      expect(actual.signatures[signature]([2, 3]).valueOf()).toEqual(
+        expected.signatures[signature]([2, 3]).valueOf()
+      );
+      expect(() => actual.signatures[signature]([2n])).toThrow(
+        `Parameters in function ${name.slice(6).toLowerCase()} must be positive integers`
+      );
+      expect(() => expected.signatures[signature]([2n])).toThrow(
+        `Parameters in function ${name.slice(6).toLowerCase()} must be positive integers`
+      );
+    }
+  }
+);

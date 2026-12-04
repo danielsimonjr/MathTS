@@ -42,10 +42,22 @@ type Implementation = (...args: never[]) => unknown;
  */
 type Replacement = (context: SignatureContext, original: unknown) => Implementation;
 
+function rejectBigIntRest(name: string): Replacement {
+  return (_context, original) =>
+    (values: unknown): unknown => {
+      if (Array.isArray(values) && values.some((value) => typeof value === 'bigint')) {
+        throw new Error(`Parameters in function ${name} must be positive integers`);
+      }
+      return (original as (values: unknown) => unknown)(values);
+    };
+}
+
 /** The edit of one signature table. */
 interface SignatureEdit {
   /** Signatures that mathjs 15.3.0 does not define. */
   drop?: readonly string[];
+  /** Rename a native signature while retaining its implementation. */
+  rename?: Readonly<Record<string, string>>;
   /** The signatures in mathjs order; a signature that is not listed keeps its place after them. */
   order?: readonly string[];
   /** Implementations for the classes and the numeric conventions of a mathjs instance. */
@@ -319,6 +331,28 @@ const adaptMadSignature: Replacement = (_context, implementation) => (value: nev
 };
 
 const SIGNATURE_EDITS: Readonly<Record<string, SignatureEdit>> = {
+  identity: {
+    drop: [
+      'bigint',
+      'bigint,string',
+      'number,bigint',
+      'bigint,number',
+      'bigint,bigint',
+      'bigint,BigNumber',
+      'BigNumber,bigint',
+      'number,bigint,string',
+      'bigint,number,string',
+      'bigint,bigint,string',
+      'bigint,BigNumber,string',
+      'BigNumber,bigint,string',
+    ],
+  },
+  ones: {
+    rename: { '...number|bigint|BigNumber|string': '...number|BigNumber|string' },
+    replace: {
+      '...number|bigint|BigNumber|string': rejectBigIntRest('ones'),
+    },
+  },
   format: { drop: ['any,bigint'] },
   gamma: { drop: ['bigint'] },
   lgamma: { drop: ['bigint'] },
@@ -330,6 +364,12 @@ const SIGNATURE_EDITS: Readonly<Record<string, SignatureEdit>> = {
       'Array,SparseMatrix',
       'DenseMatrix,SparseMatrix',
     ],
+  },
+  zeros: {
+    rename: { '...number|bigint|BigNumber|string': '...number|BigNumber|string' },
+    replace: {
+      '...number|bigint|BigNumber|string': rejectBigIntRest('zeros'),
+    },
   },
   quantileSeq: {
     drop: [
@@ -621,13 +661,14 @@ export function editSignatureTable(args: unknown[], context: SignatureContext): 
     const drop = new Set(edit.drop);
     entries = entries.filter(([signature]) => !drop.has(signature));
   }
-  if (edit.replace) {
-    const replace = edit.replace;
-    entries = entries.map(([signature, implementation]) =>
-      Object.hasOwn(replace, signature)
-        ? [signature, replace[signature](context, implementation)]
-        : [signature, implementation]
-    );
+  const { rename, replace } = edit;
+  if (rename || replace) {
+    entries = entries.map(([signature, implementation]) => [
+      rename?.[signature] ?? signature,
+      replace && Object.hasOwn(replace, signature)
+        ? replace[signature](context, implementation)
+        : implementation,
+    ]);
   }
   const order = edit.order;
   if (order) {

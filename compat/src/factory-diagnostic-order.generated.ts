@@ -12,6 +12,7 @@ export const FACTORY_DIAGNOSTIC_ORDER: Readonly<Record<string, string>> = {
   createFreqz: '514023',
   createGamma: '523401',
   createGcd: '736548012',
+  createIdentity: '534012',
   createImmutableDenseMatrixClass: '10',
   createIntersect: 'e30129ab4dc5687',
   createLeftShift: '32140',
@@ -25,6 +26,7 @@ export const FACTORY_DIAGNOSTIC_ORDER: Readonly<Record<string, string>> = {
   createMod: '5143260',
   createMultinomial: '6041235',
   createMultiply: '530421',
+  createOnes: '3120',
   createParse: 'hgf0123456789abcde',
   createPartitionSelect: '3210',
   createPolynomialRoot: 'b5309628c1a47',
@@ -43,6 +45,7 @@ export const FACTORY_DIAGNOSTIC_ORDER: Readonly<Record<string, string>> = {
   createSum: '3102',
   createSymbolicEqual: '1230',
   createVariance: '6054132',
+  createZeros: '3120',
   createZeta: 'g3ac465e897df210b',
   createZpk2tf: '41203',
 };

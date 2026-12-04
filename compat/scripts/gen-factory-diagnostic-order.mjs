@@ -38,6 +38,7 @@ async function generate() {
     'createFreqz',
     'createGamma',
     'createGcd',
+    'createIdentity',
     'createImmutableDenseMatrixClass',
     'createIntersect',
     'createLeftShift',
@@ -51,6 +52,7 @@ async function generate() {
     'createMod',
     'createMultinomial',
     'createMultiply',
+    'createOnes',
     'createParse',
     'createPartitionSelect',
     'createPolynomialRoot',
@@ -69,6 +71,7 @@ async function generate() {
     'createSum',
     'createSymbolicEqual',
     'createVariance',
+    'createZeros',
     'createZeta',
     'createZpk2tf',
   ];

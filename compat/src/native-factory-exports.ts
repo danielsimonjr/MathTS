@@ -946,7 +946,8 @@ const diagDependencies: UnaryBundle<'createDiag'> & {
   typedDependencies,
   createDiag: mathjsCreateDiag,
 };
-const mathjsCreateIdentity: CompatFactoryExports['createIdentity'] = factories.createIdentity;
+const mathjsCreateIdentity: CompatFactoryExports['createIdentity'] =
+  /* #__PURE__ */ withSelectedSignatureEdits(factories.createIdentity);
 const identityDependencies: UnaryBundle<'createIdentity'> & {
   BigNumberDependencies: typeof BigNumberDependencies;
   DenseMatrixDependencies: typeof DenseMatrixDependencies;
@@ -986,7 +987,8 @@ const matrixFromRowsDependencies: UnaryBundle<'createMatrixFromRows'> & {
   typedDependencies,
   createMatrixFromRows: mathjsCreateMatrixFromRows,
 };
-const mathjsCreateOnes: CompatFactoryExports['createOnes'] = factories.createOnes;
+const mathjsCreateOnes: CompatFactoryExports['createOnes'] =
+  /* #__PURE__ */ withSelectedSignatureEdits(factories.createOnes);
 const onesDependencies: UnaryBundle<'createOnes'> & {
   BigNumberDependencies: typeof BigNumberDependencies;
   matrixDependencies: typeof matrixDependencies;
@@ -1044,7 +1046,8 @@ const mathjsCreateTranspose: CompatFactoryExports['createTranspose'] = factories
 const transposeDependencies: UnaryBundle<'createTranspose'> & {
   matrixDependencies: typeof matrixDependencies;
 } = { matrixDependencies, typedDependencies, createTranspose: mathjsCreateTranspose };
-const mathjsCreateZeros: CompatFactoryExports['createZeros'] = factories.createZeros;
+const mathjsCreateZeros: CompatFactoryExports['createZeros'] =
+  /* #__PURE__ */ withSelectedSignatureEdits(factories.createZeros);
 const zerosDependencies: UnaryBundle<'createZeros'> & {
   BigNumberDependencies: typeof BigNumberDependencies;
   matrixDependencies: typeof matrixDependencies;
