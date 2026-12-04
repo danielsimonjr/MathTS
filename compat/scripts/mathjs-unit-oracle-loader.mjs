@@ -36,7 +36,13 @@ if (!mathjsRoot) {
 }
 
 const compatUrl = pathToFileURL(compatDist).href;
-const mathjsSrcUrl = `${pathToFileURL(realpathSync(mathjsRoot)).href}/src/`;
+const mathjsRootUrl = pathToFileURL(realpathSync(mathjsRoot) + '/');
+const mathjsSrcUrl = new URL('src/', mathjsRootUrl).href;
+const namedBindings = new Map(
+  Object.entries(JSON.parse(process.env.MATHJS_ORACLE_NAMED_BINDINGS ?? '{}')).map(
+    ([file, name]) => [new URL(file, mathjsRootUrl).href, name]
+  )
+);
 const internalsUrl = new URL('./mathjs-unit-oracle-internals.mjs', import.meta.url).href;
 
 /** mathjs `src/` modules whose named exports are public compat exports. */
@@ -106,4 +112,23 @@ export async function resolve(specifier, context, nextResolve) {
       'add the module to COMPAT_REDIRECTS (public compat exports only) or INTERNAL_REDIRECTS ' +
       '(it also exports a mathjs-internal name) in compat/scripts/mathjs-unit-oracle-loader.mjs.'
   );
+}
+
+/**
+ * The matrix manifest also runs these suites with their original default-instance bindings.
+ * In the arithmetic manifest, replace only the pinned declaration of the function under test.
+ * Helpers and calls on configured instances keep their original bindings.
+ */
+export async function load(url, context, nextLoad) {
+  const result = await nextLoad(url, context);
+  if (!namedBindings.has(url)) return result;
+  const name = namedBindings.get(url);
+  const lines = Buffer.from(result.source).toString('utf8').split('\n');
+  const declaration = `const ${name} = math.${name}`;
+  const index = lines.indexOf(declaration);
+  if (index < 0 || lines.lastIndexOf(declaration) !== index) {
+    throw new Error(`Expected exactly one named oracle binding "${declaration}" in ${url}`);
+  }
+  lines[index] = `import { ${name} } from ${JSON.stringify(compatUrl)};`;
+  return { ...result, source: lines.join('\n') };
 }
