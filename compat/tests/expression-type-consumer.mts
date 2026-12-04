@@ -11,12 +11,14 @@ import {
   SymbolNode,
   chain,
   compile,
+  complex,
   create,
   evaluate,
   derivative,
   resolve,
   parse,
   parser,
+  polynomialRoot,
   type Parser,
   type EvalFunction,
   type MapLike,
@@ -86,6 +88,9 @@ export const substituted: MathNode = resolve('x + y', { x: 2 });
 export const substitutions: MathNode[] = configured.resolve([node, 'x*x'], new Map([['x', 2]]));
 export const differentiated: MathNode = derivative(node, 'x', { simplify: false });
 export const derivativeValue = configured.derivative('x^3 + x^2', 'x').evaluate({ x: 2 });
+type PolynomialRoot = number | ReturnType<typeof complex>;
+export const namedRoots: PolynomialRoot[] = polynomialRoot(2, -2, 1);
+export const instanceRoots: PolynomialRoot[] = configured.polynomialRoot(complex(6, 3), 3);
 
 export const resolvedChainNode: MathNode = configured.chain('x + y').parse().resolve(record).done();
 export const resolvedChainNodes: MathNode[] = chain(['x+y', '2*x']).parse().resolve().done();

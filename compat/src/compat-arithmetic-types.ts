@@ -8,8 +8,9 @@
  *
  * @packageDocumentation
  */
-import type { BigNumber, TypedFunction } from '@danielsimonjr/mathts-core';
+import type { BigNumber, Complex, TypedFunction } from '@danielsimonjr/mathts-core';
 import type { CollectionMatrix, MathArray } from './collection-types.js';
+import type { MathjsComplexValue } from './mathjs-complex-class.js';
 import type {
   PublicAbs,
   PublicAdd,
@@ -18,6 +19,7 @@ import type {
   PublicSqrt,
   dotMultiply,
   multiply,
+  polynomialRoot,
   subtract,
 } from '@danielsimonjr/mathts-functions';
 
@@ -49,6 +51,15 @@ export type CompatExp = PublicExp;
 export type CompatLog = PublicLog;
 /** `divide`, `pow`, `fix`, `gcd`, `lcm`, `invmod`, `round`, `floor` and `ceil`. */
 export type CompatTypedArithmetic = TypedFunction;
+
+/** Roots of a linear, quadratic, or cubic polynomial in ascending coefficient order. */
+export type CompatPolynomialRoot = ((
+  constantCoeff: number | Complex,
+  linearCoeff: number | Complex,
+  quadraticCoeff?: number | Complex,
+  cubicCoeff?: number | Complex
+) => (number | MathjsComplexValue)[]) &
+  typeof polynomialRoot;
 
 /** Rounding a scalar at every supplied decimal count follows the precision collection's shape. */
 export type CompatRounding = {
