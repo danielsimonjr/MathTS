@@ -1,5 +1,6 @@
 import { NEW_OPERATOR_MESSAGE } from './constructors-without-new.js';
 import { defineLazyTypedSurface, setFunctionMetadata } from './function-metadata.js';
+import { withMathjsTypedArity } from './compat-typed-arity.js';
 import { isValidInstancePrecision } from './compat-bignumber-instance.js';
 import { createCompatRandomSources } from './compat-random-sources.js';
 import type { CompatArgumentsError } from './compat-arguments-error.js';
@@ -452,7 +453,8 @@ export function wireMathjsInstanceApi(
   );
 
   const mathNs = instance as MathNamespace;
-  mathNs.typed = instanceTyped;
+  const publicTyped = withMathjsTypedArity(instanceTyped);
+  mathNs.typed = publicTyped;
   if (typeof instance.factory === 'function') {
     instance.factory = wrapFactoryCreator(
       instance.factory as (...args: unknown[]) => CompatFactory
@@ -1295,7 +1297,7 @@ export function wireMathjsInstanceApi(
   }
 
   instance.import = mathImport;
-  instance.typed = instanceTyped;
+  instance.typed = publicTyped;
 
   const initialEvaluator = rebindEvaluator();
   syncEvaluateScopeOverrides();
@@ -1362,7 +1364,7 @@ export function wireMathjsInstanceApi(
     off: emitter.off,
     once: emitter.once,
     import: mathImport,
-    typed: instanceTyped,
+    typed: publicTyped,
     compile: instance.compile as WiredCompatInstance['compile'],
     evaluate: instance.evaluate as WiredCompatInstance['evaluate'],
     reviver: compatReviver,
