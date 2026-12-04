@@ -278,7 +278,23 @@ const compatChecks = Object.fromEntries(
 ) as CompatChecks;
 
 type FactoryConstructors = typeof factory_compatBridge.constructors;
-type FactoryConstructorSurfaces = Omit<FactoryConstructors, keyof CompoundNodeConstructors> & {
+type FallbackClassName = 'SymbolNode' | 'FunctionNode';
+type FallbackNodeClass<C extends FallbackClassName, K extends keyof FactoryConstructors[C]> = Omit<
+  FactoryConstructors[C],
+  K
+> & {
+  new (
+    ...args: ConstructorParameters<FactoryConstructors[C]>
+  ): InstanceType<FactoryConstructors[C]>;
+} & Record<K, (name: string) => unknown>;
+
+type FactoryConstructorSurfaces = Omit<
+  FactoryConstructors,
+  keyof CompoundNodeConstructors | FallbackClassName
+> & {
+  SymbolNode: FallbackNodeClass<'SymbolNode', 'onUndefinedSymbol'>;
+  FunctionNode: FallbackNodeClass<'FunctionNode', 'onUndefinedFunction'>;
+} & {
   [K in keyof CompoundNodeConstructors]: Pick<FactoryConstructors[K], keyof FactoryConstructors[K]>;
 };
 

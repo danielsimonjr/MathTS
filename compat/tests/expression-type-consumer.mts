@@ -172,3 +172,7 @@ export function compoundChild(value: unknown): ast.MathNode | undefined {
   if (configuredAst.isIndexNode(value)) return value.dimensions[0];
   if (ast.isObjectNode(value)) return value.properties.x;
 }
+
+const fallbackMath = create(all);
+fallbackMath.SymbolNode.onUndefinedSymbol = (name) => (name === 'missing' ? null : name);
+fallbackMath.FunctionNode.onUndefinedFunction = (name) => () => name.length;
