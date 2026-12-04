@@ -1816,6 +1816,9 @@
       },
       "makeDecimalFieldsMutable": {
         "kind": "function"
+      },
+      "preserveZeroAddOrder": {
+        "kind": "function"
       }
     }
   },

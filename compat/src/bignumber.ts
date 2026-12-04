@@ -13,6 +13,7 @@ import { decimalRoundingFromCode, readRadixLiteral } from '@danielsimonjr/mathts
 import {
   decimalFieldDisplayValue,
   makeDecimalFieldsMutable,
+  preserveZeroAddOrder,
 } from '@danielsimonjr/mathts-core/internal/decimal-fields';
 import { toCompatComplex } from './mathjs-complex-prototype.js';
 import { isMathjsFraction, mathjsFractionClass } from './mathjs-fraction-class.js';
@@ -238,7 +239,11 @@ class CompatBigNumber extends NativeBigNumber {
       return new Ctor(this.isNegative() && negativeZero === (operation === 'add') ? -0 : 0);
     }
     const result = super[operation](operand);
-    return new Ctor(additive ? result : super.withProductSign(result, operand, negativeZero));
+    const output = new Ctor(
+      additive ? result : super.withProductSign(result, operand, negativeZero)
+    );
+    if (additive) preserveZeroAddOrder(output, this, operand);
+    return output;
   }
 
   constructor(value?: ConstructorParameters<typeof NativeBigNumber>[0]) {

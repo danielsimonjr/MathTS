@@ -29,20 +29,31 @@ function decode(
   return BigNumber.parse(`${s < 0 ? '-' : ''}${coefficient}e${exponent}`);
 }
 
+function decimalFieldOrderOffset(value: BigNumber): number {
+  if (!Object.hasOwn(value, 'd')) return 0;
+  const { d, e } = value as Fields;
+  if (!d?.[0] || !Number.isSafeInteger(e)) return 0;
+  return e - (wordSize * Math.floor(e / wordSize) + String(d[0]).length - 1);
+}
+
+/** Retain the edited coefficient display order when a zero leaves the magnitude unchanged. */
+export function preserveZeroAddOrder(result: BigNumber, left: BigNumber, right: BigNumber): void {
+  const leftOffset = decimalFieldOrderOffset(left);
+  const rightOffset = decimalFieldOrderOffset(right);
+  const offset =
+    leftOffset && right.isZero() ? leftOffset : rightOffset && left.isZero() ? rightOffset : 0;
+  if (offset && result.isFinite()) (result as Fields).e += offset;
+}
+
 /** Resolve a nonzero decimal's display order after an explicit edit of its coefficient fields. */
 export function decimalFieldDisplayValue(
   BigNumber: typeof import('./bignumber.js').BigNumber,
   value: BigNumber
 ): BigNumber | undefined {
-  if (!Object.hasOwn(value, 'd')) return undefined;
-  const fields = value as Fields;
-  const { d, e } = fields;
-  if (!d?.[0] || !Number.isSafeInteger(e)) return undefined;
-  const wordOrder = wordSize * Math.floor(e / wordSize) + String(d[0]).length - 1;
-  if (e === wordOrder) return undefined;
+  if (decimalFieldOrderOffset(value) === 0) return undefined;
   // Synchronize the native coefficient and signed-zero state before formatting.
   BigNumber.prototype.isZero.call(value);
-  return decode(BigNumber, fields, true);
+  return decode(BigNumber, value as Fields, true);
 }
 
 /** Attach mutable coefficient fields on demand to a native-backed decimal. */
