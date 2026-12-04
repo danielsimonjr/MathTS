@@ -91,12 +91,12 @@ export type MatrixCtorForCompat = new (...args: unknown[]) => unknown;
 type MatrixCtor = MatrixCtorForCompat;
 
 /** A constructor target that inherits native statics and owns its compatibility factories. */
-export function ownMatrixStatics<T extends MatrixCtor>(Native: T): T {
+export function ownMatrixStatics<T extends MatrixCtor>(Native: T, prototype = Native.prototype): T {
   const target = Native.bind(undefined);
   Object.setPrototypeOf(target, Native);
   Object.defineProperties(target, {
     name: { value: Native.name, configurable: true },
-    prototype: { value: Native.prototype },
+    prototype: { value: prototype },
   });
   return target as T;
 }
@@ -992,12 +992,12 @@ export function wrapCompatImmutableDenseMatrixClass(
   NativeImmutable: MatrixCtor,
   denseWrapperProto: object
 ): MatrixCtor {
-  const Guarded = ownMatrixStatics(NativeImmutable);
   const immutableProto = patchCompatImmutableDensePrototype(
     NativeImmutable,
     denseWrapperProto,
-    Guarded
+    NativeImmutable
   );
+  const Guarded = ownMatrixStatics(NativeImmutable, immutableProto);
   Object.defineProperty(immutableProto, COMPAT_MATRIX_WRAPPER, {
     value: 'immutable',
     enumerable: false,
@@ -1014,7 +1014,6 @@ export function wrapCompatImmutableDenseMatrixClass(
       if (typeof rawDatatype === 'string') {
         inst._datatype = rawDatatype;
       }
-      decorateDenseInstance(inst, immutableProto);
       return inst;
     },
     apply() {

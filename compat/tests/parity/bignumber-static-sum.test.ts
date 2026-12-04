@@ -162,7 +162,7 @@ it('aligns decimal words exactly through the precision-dependent cutoff', () => 
       for (const order of [-29, -1, 0, 6]) {
         for (const sign of ['', '-']) {
           const small = sign + '1.23456785e' + order;
-          const exponent = order + 7 * wordGap;
+          const exponent = order + 7 * (wordGap + (sign === '-' ? 1 : 0));
           const inputs = ['1e' + exponent, small, '-1e' + exponent];
           const native = factory_compatBridge.sumDecimal(actual, inputs, nativeOnly);
           expect(new actual(native).valueOf()).toBe(expected.sum(...inputs).valueOf());

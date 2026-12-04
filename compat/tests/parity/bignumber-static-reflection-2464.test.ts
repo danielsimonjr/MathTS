@@ -21,7 +21,7 @@ it('matches MathJS BigNumber static reflection on named, default, and configured
       Reflect.get(oracle, 'BigNumber'),
       'precision'
     );
-    expect(descriptor?.enumerable).toBe(oracleDescriptor?.enumerable);
+    expect(descriptor).toEqual(oracleDescriptor);
 
     const originalPrecision = BigNumber.precision;
     try {
@@ -36,7 +36,14 @@ it('matches MathJS BigNumber static reflection on named, default, and configured
     const Clone = BigNumber.clone();
     expect(new Clone(2).constructor).toBe(Clone);
     expect(Clone.precision).toBe(BigNumber.precision);
+    expect(Object.getOwnPropertyDescriptor(Clone, 'precision')).toEqual(descriptor);
   }
+
+  configured.config({ precision: 35 });
+  reference.config({ precision: 35 });
+  expect(Object.getOwnPropertyDescriptor(configured.BigNumber, 'precision')).toEqual(
+    Object.getOwnPropertyDescriptor(Reflect.get(reference, 'BigNumber'), 'precision')
+  );
 
   expect(Object.getOwnPropertyDescriptor(NativeBigNumber, 'precision')?.enumerable).toBe(false);
 });

@@ -11,6 +11,7 @@
  * order, and replaces the implementations whose result differs from mathjs.
  */
 import { BigNumber as NativeBigNumber, Complex, isMatrix } from '@danielsimonjr/mathts-core';
+import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
 import { tryDecimalJsBinary } from './mathjs-parity-1787-arithmetic.js';
 import { compatComplexPow } from './mathjs-compat-pow.js';
 import { isBigNumberLike } from './mathjs-parity-g02.js';
@@ -269,22 +270,24 @@ function isEmptyStatisticsArray(value: unknown): boolean {
   return true;
 }
 
-/** Detect an empty collection in a compatibility statistics signature. */
-export function isEmptyStatisticsInput(value: unknown): boolean {
-  return (
-    isEmptyStatisticsArray(value) ||
-    (isMatrix(value) && (value as { size(): number[] }).size().includes(0))
-  );
+function isStatisticsMatrix(value: unknown): value is MatrixLike {
+  // Selected compatibility matrices need not expose the native rows/cols fields.
+  return isMatrix(value) || factory_compatBridge.checks.isMatrix(value);
 }
 
-const adaptMadSignature: Replacement = (_context, implementation) => (value: never) => {
+/** Detect an empty collection in a compatibility statistics signature. */
+export function isEmptyStatisticsInput(value: unknown): boolean {
+  return isEmptyStatisticsArray(value) || (isStatisticsMatrix(value) && value.size().includes(0));
+}
+
+const adaptMadSignature: Replacement = (_context, implementation) => (value: unknown) => {
   let result: unknown;
   try {
-    result = (implementation as Implementation)(value);
+    result = (implementation as (input: unknown) => unknown)(value);
   } catch (error) {
     if (error instanceof SyntaxError) {
       const match = /^String "([\s\S]*)" is not a valid number$/.exec(error.message);
-      const entries = isMatrix(value) ? (value as MatrixLike).valueOf() : value;
+      const entries = isStatisticsMatrix(value) ? value.valueOf() : value;
       if (match && flattenDeep(entries).length > 1) {
         throw new Error(`Cannot convert "${match[1]}" to a number`);
       }
