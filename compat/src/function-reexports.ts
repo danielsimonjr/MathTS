@@ -18,7 +18,7 @@ import {
   namedIsFinite,
   namedIsNumeric,
 } from './compat-numeric-predicates.js';
-import { compatZpk2tf } from './compat-signal-factories.js';
+import { compatFreqz, compatZpk2tf } from './compat-signal-factories.js';
 import { withMathjsArity } from './constructors-without-new.js';
 import { withNamedTypedErrors } from './error-mapping.js';
 import { sharedKernelFunction } from './mathjs-shared-kernel.js';
@@ -135,7 +135,7 @@ const namedCount: typeof native.count = /* #__PURE__ */ withNamedTypedErrors(nat
 
 /** MathJS arity over the native `freqz` function. */
 const namedFreqz: typeof native.freqz = /* #__PURE__ */ withMathjsArity(
-  /* #__PURE__ */ withNamedTypedErrors(native.freqz)
+  /* #__PURE__ */ withNamedTypedErrors(compatFreqz)
 );
 
 /** MathJS arity over the native `getMatrixDataType` function. */
