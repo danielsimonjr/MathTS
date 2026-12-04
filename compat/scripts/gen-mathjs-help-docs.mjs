@@ -17,6 +17,7 @@ async function generate() {
   );
   const { embeddedDocs } = await import(source.href);
   const fields = [];
+  const categories = [];
   const schemas = new Map();
   const canonicalEntries = new Map();
   const entries = Object.entries(embeddedDocs).map(([name, doc]) => {
@@ -34,10 +35,17 @@ async function generate() {
     if (Object.hasOwn(doc, 'name') && doc.name !== name) {
       throw new Error(`Help entry ${name} has a different name: ${doc.name}`);
     }
-    const values = names.filter((field) => field !== 'name').map((field) => doc[field]);
+    const values = names
+      .filter((field) => field !== 'name')
+      .map((field) => {
+        const value = doc[field];
+        if (field !== 'category') return value;
+        const index = categories.indexOf(value);
+        return index === -1 ? categories.push(value) - 1 : index;
+      });
     return [name, schema, ...values];
   });
-  return JSON.stringify({ fields, entries }) + '\n';
+  return JSON.stringify({ fields, categories, entries }) + '\n';
 }
 
 await runGenerator(output, generate, 'gen-mathjs-help-docs.mjs');
