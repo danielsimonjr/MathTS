@@ -1,4 +1,4 @@
-import data from './mathjs-docs-15.3.0.generated.json' with { type: 'json' };
+import data from './mathjs-docs-15.3.0.generated.js';
 
 function unpackHelpDocs(): Record<string, unknown> {
   const docs: Record<string, unknown> = {};
