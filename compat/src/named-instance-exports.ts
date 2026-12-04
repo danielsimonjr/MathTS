@@ -237,70 +237,36 @@ type Symbols = typeof instanceSymbols;
  * @param name - The class name on the instance, such as `ConstantNode`.
  * @returns The stand-in, typed as the class.
  */
+function namedClass<K extends keyof Symbols>(name: K): Symbols[K] {
+  return defaultInstanceClass(name, getDefaultInstance);
+}
+
 // The expression node classes. Those of an instance evaluate in the scope of that
 // instance, under the mathjs policy; the named ones are those of the default instance.
-export const Node: Symbols['Node'] = /* #__PURE__ */ defaultInstanceClass(
-  'Node',
-  getDefaultInstance
-);
-export const AccessorNode: Symbols['AccessorNode'] = /* #__PURE__ */ defaultInstanceClass(
-  'AccessorNode',
-  getDefaultInstance
-);
-export const ArrayNode: Symbols['ArrayNode'] = /* #__PURE__ */ defaultInstanceClass(
-  'ArrayNode',
-  getDefaultInstance
-);
-export const AssignmentNode: Symbols['AssignmentNode'] = /* #__PURE__ */ defaultInstanceClass(
-  'AssignmentNode',
-  getDefaultInstance
-);
-export const BlockNode: Symbols['BlockNode'] = /* #__PURE__ */ defaultInstanceClass(
-  'BlockNode',
-  getDefaultInstance
-);
-export const ConditionalNode: Symbols['ConditionalNode'] = /* #__PURE__ */ defaultInstanceClass(
-  'ConditionalNode',
-  getDefaultInstance
-);
-export const ConstantNode: Symbols['ConstantNode'] = /* #__PURE__ */ defaultInstanceClass(
-  'ConstantNode',
-  getDefaultInstance
-);
+export const Node: Symbols['Node'] = /* #__PURE__ */ namedClass('Node');
+export const AccessorNode: Symbols['AccessorNode'] = /* #__PURE__ */ namedClass('AccessorNode');
+export const ArrayNode: Symbols['ArrayNode'] = /* #__PURE__ */ namedClass('ArrayNode');
+export const AssignmentNode: Symbols['AssignmentNode'] =
+  /* #__PURE__ */ namedClass('AssignmentNode');
+export const BlockNode: Symbols['BlockNode'] = /* #__PURE__ */ namedClass('BlockNode');
+export const ConditionalNode: Symbols['ConditionalNode'] =
+  /* #__PURE__ */ namedClass('ConditionalNode');
+export const ConstantNode: Symbols['ConstantNode'] = /* #__PURE__ */ namedClass('ConstantNode');
 export const FunctionAssignmentNode: Symbols['FunctionAssignmentNode'] =
-  /* #__PURE__ */ defaultInstanceClass('FunctionAssignmentNode', getDefaultInstance);
-export const FunctionNode: Symbols['FunctionNode'] = /* #__PURE__ */ defaultInstanceClass(
-  'FunctionNode',
-  getDefaultInstance
-);
-export const IndexNode: Symbols['IndexNode'] = /* #__PURE__ */ defaultInstanceClass(
-  'IndexNode',
-  getDefaultInstance
-);
-export const ObjectNode: Symbols['ObjectNode'] = /* #__PURE__ */ defaultInstanceClass(
-  'ObjectNode',
-  getDefaultInstance
-);
-export const OperatorNode: Symbols['OperatorNode'] = /* #__PURE__ */ defaultInstanceClass(
-  'OperatorNode',
-  getDefaultInstance
-);
-export const ParenthesisNode: Symbols['ParenthesisNode'] = /* #__PURE__ */ defaultInstanceClass(
-  'ParenthesisNode',
-  getDefaultInstance
-);
-export const RangeNode: Symbols['RangeNode'] = /* #__PURE__ */ defaultInstanceClass(
-  'RangeNode',
-  getDefaultInstance
-);
-export const RelationalNode: Symbols['RelationalNode'] = /* #__PURE__ */ defaultInstanceClass(
-  'RelationalNode',
-  getDefaultInstance
-);
-export const SymbolNode: Symbols['SymbolNode'] = /* #__PURE__ */ defaultInstanceClass(
-  'SymbolNode',
-  getDefaultInstance
-);
+  /* #__PURE__ */ namedClass('FunctionAssignmentNode');
+export const FunctionNode: Symbols['FunctionNode'] = /* #__PURE__ */ namedClass('FunctionNode');
+export const IndexNode: Symbols['IndexNode'] = /* #__PURE__ */ namedClass('IndexNode');
+export const ObjectNode: Symbols['ObjectNode'] = /* #__PURE__ */ namedClass('ObjectNode');
+export const OperatorNode: Symbols['OperatorNode'] = /* #__PURE__ */ namedClass('OperatorNode');
+export const ParenthesisNode: Symbols['ParenthesisNode'] =
+  /* #__PURE__ */ namedClass('ParenthesisNode');
+export const RangeNode: Symbols['RangeNode'] = /* #__PURE__ */ namedClass('RangeNode');
+export const RelationalNode: Symbols['RelationalNode'] =
+  /* #__PURE__ */ namedClass('RelationalNode');
+export const SymbolNode: Symbols['SymbolNode'] = /* #__PURE__ */ namedClass('SymbolNode');
+
+/** The default compatibility instance's documentation class. */
+export const namedHelpClass: typeof mathFunctions.Help = /* #__PURE__ */ namedClass('Help');
 
 export * from './native-factory-exports.js';
 export * from './constant-factory-exports.js';
