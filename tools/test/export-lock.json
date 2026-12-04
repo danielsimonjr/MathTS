@@ -2454,6 +2454,11 @@
       "zeros": {
         "kind": "function"
       }
+    },
+    "./sparse-elementwise-binary": {
+      "adaptSparseElementwiseBinary": {
+        "kind": "function"
+      }
     }
   },
   "@danielsimonjr/mathts-tensor": {
