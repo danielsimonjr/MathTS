@@ -1,12 +1,17 @@
 import { BigNumber } from '@danielsimonjr/mathts-core';
 
 /** Resolve the platform's cryptographic random provider or report a Decimal error. */
-export function decimalCryptoProvider(): Crypto {
+function decimalCryptoProvider(): Crypto {
   const source = globalThis.crypto;
   if (typeof source?.getRandomValues !== 'function') {
     throw new Error('[DecimalError] crypto unavailable');
   }
   return source;
+}
+
+/** Validate that cryptographic randomness is available on the current platform. */
+export function validateDecimalCrypto(): void {
+  decimalCryptoProvider();
 }
 
 /** Draw a 53-bit fraction in [0, 1) using the platform's cryptographic random source. */
