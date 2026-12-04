@@ -1,4 +1,12 @@
-import type { CompatConstantNode, CompatSymbolNode, ConstantValue } from './expression-types.js';
+import type {
+  CompatConstantNode,
+  CompatOperatorNode,
+  CompatSymbolNode,
+  ConstantValue,
+  MathNode,
+  OperatorNodeMap,
+  OperatorNodeFn,
+} from './expression-types.js';
 import { createCompatRandomSources } from './compat-random-sources.js';
 /**
  * The compat default-instance wrappers and the named parity wrappers, with
@@ -273,6 +281,11 @@ export const FunctionAssignmentNode: Symbols['FunctionAssignmentNode'] =
 export const FunctionNode: Symbols['FunctionNode'] = /* #__PURE__ */ namedAstClass('FunctionNode');
 export const IndexNode: Symbols['IndexNode'] = /* #__PURE__ */ namedAstClass('IndexNode');
 export const ObjectNode: Symbols['ObjectNode'] = /* #__PURE__ */ namedAstClass('ObjectNode');
+export type OperatorNode<
+  TOp extends OperatorNodeMap[TFn] = never,
+  TFn extends OperatorNodeFn = never,
+  TArgs extends MathNode[] = MathNode[],
+> = CompatOperatorNode<TOp, TFn, TArgs>;
 export const OperatorNode: Symbols['OperatorNode'] = /* #__PURE__ */ namedAstClass('OperatorNode');
 export const ParenthesisNode: Symbols['ParenthesisNode'] =
   /* #__PURE__ */ namedAstClass('ParenthesisNode');

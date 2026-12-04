@@ -1,4 +1,4 @@
-import type { LeafConstructors } from './expression-types.js';
+import type { TypedNodeConstructors } from './expression-types.js';
 import { createCompatResultSet } from './compat-result-set.js';
 import { defaultSparseBignumber } from './compat-instance-bignumber-source.js';
 import { compatJsonTag } from './json-type-key.js';
@@ -235,11 +235,11 @@ const compatChecks = Object.fromEntries(
 ) as CompatChecks;
 
 /** Mathjs host API names that are independent of a particular instance. */
-export const instanceSymbols: LeafConstructors &
+export const instanceSymbols: TypedNodeConstructors &
   typeof factory_compatBridge.constructors &
   NativeCompatSymbols &
   CompatChecks = {
-  ...(constructors as typeof constructors & LeafConstructors),
+  ...(constructors as typeof constructors & TypedNodeConstructors),
   Matrix: compatMatrixConstructors.Matrix,
   DenseMatrix: compatMatrixConstructors.DenseMatrix as typeof constructors.DenseMatrix,
   SparseMatrix: compatMatrixConstructors.SparseMatrix as typeof constructors.SparseMatrix,

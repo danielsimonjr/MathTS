@@ -50,7 +50,72 @@ export interface CompatSymbolNode extends MathNode {
   cloneDeep(): CompatSymbolNode;
 }
 
-export type LeafConstructors = {
+export type OperatorNodeMap = {
+  xor: 'xor';
+  and: 'and';
+  or: 'or';
+  bitOr: '|';
+  bitXor: '^|';
+  bitAnd: '&';
+  equal: '==';
+  unequal: '!=';
+  smaller: '<';
+  larger: '>';
+  smallerEq: '<=';
+  largerEq: '>=';
+  leftShift: '<<';
+  rightArithShift: '>>';
+  rightLogShift: '>>>';
+  to: 'to';
+  add: '+';
+  subtract: '-';
+  multiply: '*';
+  divide: '/';
+  dotMultiply: '.*';
+  dotDivide: './';
+  mod: 'mod';
+  unaryPlus: '+';
+  unaryMinus: '-';
+  bitNot: '~';
+  not: 'not';
+  pow: '^';
+  dotPow: '.^';
+  factorial: '!';
+};
+
+export type OperatorNodeOp = OperatorNodeMap[keyof OperatorNodeMap];
+export type OperatorNodeFn = keyof OperatorNodeMap;
+
+/** An operator preserves the ordered child types through shallow and deep cloning. */
+export interface CompatOperatorNode<
+  TOp extends OperatorNodeMap[TFn] = never,
+  TFn extends OperatorNodeFn = never,
+  TArgs extends MathNode[] = MathNode[],
+> extends MathNode {
+  type: 'OperatorNode';
+  isOperatorNode: true;
+  op: TOp;
+  fn: TFn;
+  args: [...TArgs];
+  implicit: boolean;
+  isUnary(): boolean;
+  isBinary(): boolean;
+  clone(): CompatOperatorNode<TOp, TFn, TArgs>;
+  cloneDeep(): CompatOperatorNode<TOp, TFn, TArgs>;
+}
+
+export type TypedNodeConstructors = {
+  OperatorNode: new <
+    TOp extends OperatorNodeMap[TFn],
+    TFn extends OperatorNodeFn,
+    TArgs extends MathNode[],
+  >(
+    op: TOp,
+    fn: TFn,
+    args: [...TArgs],
+    implicit?: boolean
+  ) => CompatOperatorNode<TOp, TFn, TArgs>;
+
   ConstantNode: new <T extends ConstantValue>(value: T) => CompatConstantNode<T>;
   SymbolNode: new (name: string) => CompatSymbolNode;
 };

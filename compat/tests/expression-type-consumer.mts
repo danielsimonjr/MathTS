@@ -1,6 +1,10 @@
 import {
   all,
   ConstantNode,
+  OperatorNode,
+  type OperatorNodeMap,
+  type OperatorNodeFn,
+  type OperatorNodeOp,
   SymbolNode,
   compile,
   create,
@@ -48,3 +52,12 @@ export const numericValue: number = numeric.clone().value;
 const symbol: SymbolNode = new SymbolNode('x');
 const configuredSymbol: SymbolNode = new configured.SymbolNode('y');
 export const names = [symbol.name, configuredSymbol.name];
+
+const operator: OperatorNodeMap['add'] = '+';
+const fn: OperatorNodeFn = 'add';
+const addition = new OperatorNode(operator, fn, [numeric, symbol]);
+const negation = new configured.OperatorNode('-', 'unaryMinus', [addition]);
+export const typedOperator: OperatorNode<'+', 'add', [ConstantNode, SymbolNode]> =
+  negation.cloneDeep().args[0];
+export const operatorName: OperatorNodeOp = addition.op;
+export const operandName: string = typedOperator.args[1].name;
