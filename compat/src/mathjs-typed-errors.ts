@@ -11,9 +11,50 @@
  * conversion order of mathjs, and then runs its error analysis.
  */
 
-import { MATHJS_TYPE_ORDER } from './mathjs-type-order.js';
-
 /** The types of mathjs 15.3.0, in registration order (`any` has index 0). */
+export const MATHJS_TYPE_ORDER: readonly string[] = [
+  'number',
+  'Complex',
+  'BigNumber',
+  'bigint',
+  'Fraction',
+  'Unit',
+  'identifier',
+  'string',
+  'Chain',
+  'Array',
+  'Matrix',
+  'DenseMatrix',
+  'SparseMatrix',
+  'Range',
+  'Index',
+  'boolean',
+  'ResultSet',
+  'Help',
+  'function',
+  'Date',
+  'RegExp',
+  'null',
+  'undefined',
+  'AccessorNode',
+  'ArrayNode',
+  'AssignmentNode',
+  'BlockNode',
+  'ConditionalNode',
+  'ConstantNode',
+  'FunctionNode',
+  'FunctionAssignmentNode',
+  'IndexNode',
+  'Node',
+  'ObjectNode',
+  'OperatorNode',
+  'ParenthesisNode',
+  'RangeNode',
+  'RelationalNode',
+  'SymbolNode',
+  'Map',
+  'Object',
+];
 
 /** The conversions of mathjs 15.3.0 as `from>to`, in registration order. */
 const MATHJS_CONVERSION_ORDER: readonly string[] = [
