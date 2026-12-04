@@ -27,13 +27,15 @@ export function withShapeBigintDimensions(
   const hasBigint = (values: unknown[]): boolean =>
     values.some((value) => typeof value === 'bigint');
   const fromDimensions = (value: unknown, ...format: unknown[]): unknown => {
-    const dimensions = getDimensions(value);
-    if (hasBigint(dimensions)) {
-      throw new Error(
-        name === 'identity' && dimensions.length > 2
-          ? 'Vector containing two values expected'
-          : `Parameters in function ${name} must be positive integers`
-      );
+    if (name === 'identity') {
+      const dimensions = getDimensions(value);
+      if (hasBigint(dimensions)) {
+        throw new Error(
+          dimensions.length > 2
+            ? 'Vector containing two values expected'
+            : 'Parameters in function identity must be positive integers'
+        );
+      }
     }
     return invoke(value, ...format);
   };
@@ -72,7 +74,7 @@ export function withShapeBigintDimensions(
           }
     ));
   const shape = keepSurface(construct, (...args: unknown[]) =>
-    hasBigint(args) || hasBigint(getDimensions(args[0]))
+    hasBigint(args) || (name === 'identity' && hasBigint(getDimensions(args[0])))
       ? getDispatch()(...args)
       : finish(construct(...args))
   );
