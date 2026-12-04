@@ -12,7 +12,7 @@ import {
   type MatrixStorageFormat,
 } from '@danielsimonjr/mathts-compat';
 
-import { max, min, unit as makeUnit, type Unit } from '@danielsimonjr/mathts-compat';
+import { max, median, min, mode, unit as makeUnit, type Unit } from '@danielsimonjr/mathts-compat';
 
 const matrixStorage: MatrixStorageFormat = 'dense';
 const matrixNumbers: MathArray<number> = [
@@ -41,6 +41,14 @@ export const columnMaxima: number[] = create(all).max(
   ],
   0
 );
+
+export const tiedModes: number[] = mode<number>(1, 2, 2, 3, 3);
+export const nestedModes: number[] = create(all).mode<number>([
+  [1, 2],
+  [2, 2],
+]);
+export const middleLength: Unit = median(makeUnit('5 cm'), makeUnit('10 cm'));
+export const middleLengthArray: Unit = create(all).median([makeUnit('5 cm'), makeUnit('10 cm')]);
 
 export const rational: Fraction = fraction(2n, 3n);
 export const rationalSum: Fraction = new Fraction(2, 3).add(1).clone();
