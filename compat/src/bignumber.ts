@@ -10,6 +10,7 @@ import {
 } from '@danielsimonjr/mathts-core';
 import { bignumber as nativeBignumber, runWithConfig } from '@danielsimonjr/mathts-functions';
 import { decimalRoundingFromCode, readRadixLiteral } from '@danielsimonjr/mathts-core/internal';
+import { makeDecimalFieldsMutable } from '@danielsimonjr/mathts-core/internal/decimal-fields';
 import { toCompatComplex } from './mathjs-complex-prototype.js';
 import { isMathjsFraction, mathjsFractionClass } from './mathjs-fraction-class.js';
 import { isBigNumberLike } from './foreign-decimal.js';
@@ -327,7 +328,7 @@ class CompatBigNumber extends NativeBigNumber {
   }
 
   override isNegative(): boolean {
-    return negativeZeros.has(this) || super.isNegative();
+    return super.isNegative() || negativeZeros.has(this);
   }
 
   override isPositive(): boolean {
@@ -462,17 +463,28 @@ class CompatBigNumber extends NativeBigNumber {
     );
   }
 
-  /** Decimal.js reads the coefficient as base-10^7 words aligned to the exponent. */
   get d(): number[] | null {
-    return super.coefficientWords(7);
+    return makeDecimalFieldsMutable(NativeBigNumber, this, negativeZeros).d;
+  }
+
+  set d(digits: number[] | null) {
+    makeDecimalFieldsMutable(NativeBigNumber, this, negativeZeros).d = digits;
   }
 
   override get e(): number {
     return this.isFinite() ? super.e : NaN;
   }
 
+  set e(exponent: number) {
+    makeDecimalFieldsMutable(NativeBigNumber, this, negativeZeros).e = exponent;
+  }
+
   get s(): number {
     return this.isNaN() ? NaN : this.isNegative() ? -1 : 1;
+  }
+
+  set s(sign: number) {
+    makeDecimalFieldsMutable(NativeBigNumber, this, negativeZeros).s = sign;
   }
 
   override toFixed(places?: number, mode?: number): string {
@@ -818,7 +830,8 @@ for (const name of Object.getOwnPropertyNames(NativeBigNumber.prototype)) {
 // mathjs 15.3.0 (decimal.js): `valueOf` is the decimal string, not a JS number.
 Object.defineProperty(decimalPrototype, 'valueOf', {
   value(this: CompatBigNumber): string {
-    return negativeZeros.has(this) ? `-${this.toString()}` : this.toString();
+    const text = this.toString();
+    return negativeZeros.has(this) ? `-${text}` : text;
   },
   writable: true,
   configurable: true,
@@ -826,7 +839,8 @@ Object.defineProperty(decimalPrototype, 'valueOf', {
 
 Object.defineProperty(decimalPrototype, 'toNumber', {
   value(this: CompatBigNumber): number {
-    return negativeZeros.has(this) ? -0 : NativeBigNumber.prototype.valueOf.call(this);
+    const number = NativeBigNumber.prototype.valueOf.call(this);
+    return negativeZeros.has(this) ? -0 : number;
   },
   writable: true,
   configurable: true,
