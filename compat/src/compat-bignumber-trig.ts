@@ -460,10 +460,14 @@ export function compatDecimalPow(
       }
     } else {
       const owner = resultCtor as typeof CompatBigNumber;
-      const halfPower = /^-?(?:0\.5|5e-1)$/.test(exponent);
-      // A minimum exponent of zero coerces either half exponent to signed zero.
-      if (halfPower && owner.minE === 0) return new resultCtor(1);
-      if (halfPower && precision <= 64 && owner.minE === -9e15 && owner.maxE === 9e15) {
+      // The base constructor can underflow a foreign exponent before evaluating the power.
+      if (owner.minE > -9e15 && new resultCtor(exponent).isZero()) return new resultCtor(1);
+      if (
+        /^-?(?:0\.5|5e-1)$/.test(exponent) &&
+        precision <= 64 &&
+        owner.minE === -9e15 &&
+        owner.maxE === 9e15
+      ) {
         const value = new resultCtor(base);
         // All one-word integer squares and fitting results through precision 64 were
         // checked against MathJS. The square test is exact below the 10^7 word base.
