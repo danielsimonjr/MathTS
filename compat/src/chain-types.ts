@@ -3,11 +3,31 @@
  * #1575 G20). Declared beside {@link ./chain.ts} so the runtime module stays
  * executable-code only.
  */
+import type { MathNode, MathScope } from './expression-types.js';
 import type { mathTyped } from '@danielsimonjr/mathts-core';
 
 /** The fluent chain object mathjs `chain()` returns: every instance method returns
  * another `Chain` (via `ChainMethods`), and `done()` unwraps the held value. */
 export type Chain = ChainMethods & ChainUnwrap;
+
+/** A parsed or resolved expression retains its scalar or list shape when unwrapped. */
+type NodeChain<T extends MathNode | MathNode[]> = {
+  resolve(scope?: MathScope): NodeChain<T>;
+  done(): T;
+} & Chain;
+
+/** Symbolic chain methods specialize their return type for expression text and parsed nodes. */
+export interface CompatChainFactory {
+  <T extends string | string[]>(
+    value: T
+  ): {
+    parse(options?: unknown): NodeChain<T extends string ? MathNode : MathNode[]>;
+  } & Chain;
+  <T extends MathNode | MathNode[]>(
+    value: T
+  ): NodeChain<T extends MathNode ? MathNode : MathNode[]>;
+  (value?: unknown): Chain;
+}
 
 /** Method index for {@link Chain}: any method name resolves to a chain-returning
  * function, so the type stays open like mathjs's own `Chain` declaration. */

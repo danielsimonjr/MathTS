@@ -10,6 +10,7 @@ import { attachImportProxies, chainify, chainMethod } from './chain-methods.js';
 import type {
   Chain,
   CompatChainCtor,
+  CompatChainFactory,
   CompatChainInstance,
   CreateChainOptions,
   FormatFn,
@@ -42,7 +43,7 @@ export function createChain(
   math: Record<string, unknown>,
   options?: CreateChainOptions
 ): {
-  chain: (value?: unknown) => Chain;
+  chain: CompatChainFactory;
   Chain: CompatChainCtor;
 } {
   const format: FormatFn =
@@ -141,7 +142,7 @@ export function createChain(
   };
 
   return {
-    chain: chain,
+    chain: chain as unknown as CompatChainFactory,
     Chain: constructor,
   };
 }
