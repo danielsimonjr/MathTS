@@ -318,7 +318,7 @@ export const createDistance = /* #__PURE__ */ factory(
           throw new TypeError('Incorrect array format entered for pairwise distance calculation');
         }
 
-        return _distancePairwise(arr);
+        return mapPairwiseDistances(arr, _euclideanDistance);
       },
     });
 
@@ -378,28 +378,22 @@ export const createDistance = /* #__PURE__ */ factory(
     }
 
     function _pairwise(a: MathNumericType[][]): boolean {
-      // checks for valid arguments passed to _distancePairwise(Array)
+      // Checks for valid arguments passed to mapPairwiseDistances.
       if (a[0].length === 2 && _isNumber(a[0][0]) && _isNumber(a[0][1])) {
-        if (a.some((aI) => aI.length !== 2 || !_isNumber(aI[0]) || !_isNumber(aI[1]))) {
-          return false;
-        }
-      } else if (
-        a[0].length === 3 &&
-        _isNumber(a[0][0]) &&
-        _isNumber(a[0][1]) &&
-        _isNumber(a[0][2])
-      ) {
-        if (
-          a.some(
-            (aI) => aI.length !== 3 || !_isNumber(aI[0]) || !_isNumber(aI[1]) || !_isNumber(aI[2])
-          )
-        ) {
-          return false;
-        }
-      } else {
-        return false;
+        return !a.some(
+          (point) => point.length !== 2 || !_isNumber(point[0]) || !_isNumber(point[1])
+        );
       }
-      return true;
+      if (a[0].length === 3 && _isNumber(a[0][0]) && _isNumber(a[0][1]) && _isNumber(a[0][2])) {
+        return !a.some(
+          (point) =>
+            point.length !== 3 ||
+            !_isNumber(point[0]) ||
+            !_isNumber(point[1]) ||
+            !_isNumber(point[2])
+        );
+      }
+      return false;
     }
 
     function _distancePointLine2D(
@@ -542,24 +536,28 @@ export const createDistance = /* #__PURE__ */ factory(
       }
       return sqrt(result);
     }
-
-    function _distancePairwise(a: MathNumericType[][]): MathNumericType[] {
-      const result: MathNumericType[] = [];
-      let pointA: MathNumericType[] = [];
-      let pointB: MathNumericType[] = [];
-      for (let i = 0; i < a.length - 1; i++) {
-        for (let j = i + 1; j < a.length; j++) {
-          if (a[0].length === 2) {
-            pointA = [a[i][0], a[i][1]];
-            pointB = [a[j][0], a[j][1]];
-          } else if (a[0].length === 3) {
-            pointA = [a[i][0], a[i][1], a[i][2]];
-            pointB = [a[j][0], a[j][1], a[j][2]];
-          }
-          result.push(_euclideanDistance(pointA, pointB));
-        }
-      }
-      return result;
-    }
   }
 );
+
+/**
+ * Visits the upper triangle in condensed distance-matrix order.
+ * The distance callback receives snapshots of the coordinates for that pair.
+ */
+export function mapPairwiseDistances<T, R>(points: T[][], distance: (a: T[], b: T[]) => R): R[] {
+  const result: R[] = [];
+  let pointA: T[] = [];
+  let pointB: T[] = [];
+  for (let i = 0; i < points.length - 1; i++) {
+    for (let j = i + 1; j < points.length; j++) {
+      if (points[0].length === 2) {
+        pointA = [points[i][0], points[i][1]];
+        pointB = [points[j][0], points[j][1]];
+      } else if (points[0].length === 3) {
+        pointA = [points[i][0], points[i][1], points[i][2]];
+        pointB = [points[j][0], points[j][1], points[j][2]];
+      }
+      result.push(distance(pointA, pointB));
+    }
+  }
+  return result;
+}

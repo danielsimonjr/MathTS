@@ -129,30 +129,25 @@ function parametricLine(a: Scalar[] | ScalarRecord): boolean {
 /** The parameter is named as in mathjs: JavaScriptCore quotes it in the TypeError for `[]`. */
 function pairwise(a: Scalar[][]): boolean {
   if (a[0].length === 2 && distanceIsNumber(a[0][0]) && distanceIsNumber(a[0][1])) {
-    if (a.some((aI) => aI.length !== 2 || !distanceIsNumber(aI[0]) || !distanceIsNumber(aI[1]))) {
-      return false;
-    }
-  } else if (
+    return !a.some(
+      (point) => point.length !== 2 || !distanceIsNumber(point[0]) || !distanceIsNumber(point[1])
+    );
+  }
+  if (
     a[0].length === 3 &&
     distanceIsNumber(a[0][0]) &&
     distanceIsNumber(a[0][1]) &&
     distanceIsNumber(a[0][2])
   ) {
-    if (
-      a.some(
-        (aI) =>
-          aI.length !== 3 ||
-          !distanceIsNumber(aI[0]) ||
-          !distanceIsNumber(aI[1]) ||
-          !distanceIsNumber(aI[2])
-      )
-    ) {
-      return false;
-    }
-  } else {
-    return false;
+    return !a.some(
+      (point) =>
+        point.length !== 3 ||
+        !distanceIsNumber(point[0]) ||
+        !distanceIsNumber(point[1]) ||
+        !distanceIsNumber(point[2])
+    );
   }
-  return true;
+  return false;
 }
 
 /**
@@ -219,25 +214,6 @@ export function createCompatDistance(deps: CompatDistanceDeps): GeometryTypedFun
       result = addScalar(multiplyScalar(diff, diff), result);
     }
     return sqrt(result);
-  }
-
-  function distancePairwise(points: Scalar[][]): Scalar[] {
-    const result: Scalar[] = [];
-    let pointA: Scalar[] = [];
-    let pointB: Scalar[] = [];
-    for (let i = 0; i < points.length - 1; i++) {
-      for (let j = i + 1; j < points.length; j++) {
-        if (points[0].length === 2) {
-          pointA = [points[i][0], points[i][1]];
-          pointB = [points[j][0], points[j][1]];
-        } else if (points[0].length === 3) {
-          pointA = [points[i][0], points[i][1], points[i][2]];
-          pointB = [points[j][0], points[j][1], points[j][2]];
-        }
-        result.push(euclideanDistance(pointA, pointB));
-      }
-    }
-    return result;
   }
 
   return typed(name, {
@@ -422,7 +398,7 @@ export function createCompatDistance(deps: CompatDistanceDeps): GeometryTypedFun
       if (!pairwise(arr)) {
         throw new TypeError('Incorrect array format entered for pairwise distance calculation');
       }
-      return distancePairwise(arr);
+      return mathFunctions.factory_compatBridge.mapPairwiseDistances(arr, euclideanDistance);
     },
   });
 }

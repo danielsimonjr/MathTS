@@ -921,7 +921,7 @@ import { createNullish } from '../logical/nullish.js';
 
 // special
 import { createHypot, createSelectedHypot } from '../arithmetic/hypot.js';
-import { createDistance } from '../geometry/distance.js';
+import { createDistance, mapPairwiseDistances } from '../geometry/distance.js';
 
 // --- Activate tier 6 ---
 
@@ -4234,6 +4234,7 @@ const mathjsDispatchXgcd = /* #__PURE__ */ createSelectedXgcd({
 
 /** Internal host bindings for the mathjs compatibility package. */
 export const factory_compatBridge = {
+  mapPairwiseDistances,
   rankFactorizationPinv,
   /** Bind an alternate sparse result constructor to the compatibility map. */
   createMapWithSparseResult: (
