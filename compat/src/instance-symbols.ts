@@ -75,8 +75,9 @@ export const compatMatrixConstructors = buildCompatMatrixWrappers(
   },
   defaultSparseBignumber
 );
-/** The Matrix constructor and generic value type shared by the named and configured surfaces. */
+/** The Matrix constructor shared by the named and configured surfaces. */
 export const Matrix: typeof compatMatrixConstructors.Matrix = compatMatrixConstructors.Matrix;
+/** A compatibility matrix whose entries have type T. */
 export type Matrix<T = MathGeneric> = CollectionMatrix<T>;
 bindCompatMatrixPromotion(compatMatrixConstructors);
 
