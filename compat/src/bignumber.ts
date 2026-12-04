@@ -518,15 +518,7 @@ class CompatBigNumber extends NativeBigNumber {
   override toSignificantDigits(n?: number, mode?: number): NativeBigNumber {
     const Ctor = this.constructor as typeof CompatBigNumber;
     const words = this.d;
-    if (
-      words &&
-      words.length > 1 &&
-      !(0 in words) &&
-      words.at(-1) !== 0 &&
-      words.findIndex(
-        (word, index) => index > 0 && (!Number.isInteger(word) || word < 0 || word >= 1e7)
-      ) < 0
-    ) {
+    if (hasValidLeadingCoefficientHole(words)) {
       if (n !== undefined) {
         validateDecimalInteger(n, 1, 1e9);
         if (mode !== undefined) validateDecimalInteger(mode, 0, 8);
@@ -953,6 +945,18 @@ function hasSingleCoefficientHole(words: number[] | null | undefined): boolean {
   return Array.isArray(words) && words.length === 1 && !(0 in words);
 }
 
+function hasValidLeadingCoefficientHole(words: number[] | null | undefined): words is number[] {
+  return (
+    Array.isArray(words) &&
+    words.length > 1 &&
+    !(0 in words) &&
+    words.at(-1) !== 0 &&
+    words.findIndex(
+      (word, index) => index > 0 && (!Number.isInteger(word) || word < 0 || word >= 1e7)
+    ) < 0
+  );
+}
+
 // The four native arithmetic methods also serve the Decimal aliases (plus, minus, times, div).
 for (const op of ['add', 'subtract', 'multiply', 'divide'] as const) {
   const ordinary = decimalPrototype[op];
@@ -960,6 +964,19 @@ for (const op of ['add', 'subtract', 'multiply', 'divide'] as const) {
     ...Object.getOwnPropertyDescriptor(decimalPrototype, op),
     value(this: CompatBigNumber, arg: ConstructorParameters<typeof NativeBigNumber>[0]) {
       const right = arg instanceof CompatBigNumber ? arg : undefined;
+      if (
+        op === 'multiply' &&
+        hasValidLeadingCoefficientHole(this.d) &&
+        right?.d?.[0] &&
+        (this.s === 1 || this.s === -1) &&
+        (right.s === 1 || right.s === -1) &&
+        !(right.d as (number | undefined)[]).includes(undefined)
+      ) {
+        const Ctor = this.constructor as typeof CompatBigNumber;
+        if (right.e >= Ctor.minE && right.e <= Ctor.maxE) {
+          return new Ctor(this.s === right.s ? 0 : -0);
+        }
+      }
       const leftHole = hasSingleCoefficientHole(this.d);
       const rightHole = hasSingleCoefficientHole(right?.d);
       if (!leftHole && !rightHole) return Reflect.apply(ordinary, this, [arg]);

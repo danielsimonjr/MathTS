@@ -66,3 +66,34 @@ it('applies owner bounds and preserves signs when both operands have a single mi
     }
   }
 });
+
+it('matches signed products for a leading coefficient hole followed by dense words', () => {
+  const compatMath = compat.create(compat.all);
+  const referenceMath = mathjs.create(mathjs.all);
+  for (const precision of [1, 3, 64]) {
+    for (const rounding of [0, 1, 2, 3, 4, 5, 6, 7, 8] as const) {
+      const settings = { precision, rounding, minE: -60, maxE: 60 };
+      const Actual = compatMath.BigNumber.clone(settings);
+      const Reference = Reflect.get(referenceMath, 'BigNumber').clone(settings);
+      for (const left of ['1234567890123456', '-9.123456789e-50', '8.123456789e50']) {
+        const x = new Actual(left);
+        const y = new Reference(left);
+        delete x.d![0];
+        delete y.d[0];
+        for (const right of ['2', '-2', '1.23e-58', '-7e58']) {
+          const actual = x.times(compatMath.bignumber(right)) as unknown as InstanceType<
+            typeof Actual
+          >;
+          const expected = y.times(referenceMath.bignumber(right));
+          expect([
+            actual.valueOf(),
+            actual.s,
+            actual.e,
+            actual.d,
+            actual.constructor === Actual,
+          ]).toEqual([expected.valueOf(), expected.s, expected.e, expected.d, true]);
+        }
+      }
+    }
+  }
+});
