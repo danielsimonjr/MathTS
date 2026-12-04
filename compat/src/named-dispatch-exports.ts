@@ -29,6 +29,7 @@ import type {
 import type { CompatConcat } from './compat-concat-types.js';
 import type * as Arithmetic from './compat-arithmetic-types.js';
 import { defaultInstanceMember } from './named-instance-exports.js';
+import { setLazySignatures } from './function-metadata.js';
 
 type AnyFunction = (this: unknown, ...args: unknown[]) => unknown;
 
@@ -64,7 +65,7 @@ function forward<T>(name: string, functionName = name): T {
       if (key === 'prototype') return undefined;
       const resolved = member();
       const descriptor = Reflect.getOwnPropertyDescriptor(resolved, key);
-      if (key === 'signatures' && descriptor?.get) {
+      if (descriptor?.set === setLazySignatures) {
         return {
           configurable: true,
           enumerable: descriptor.enumerable,
