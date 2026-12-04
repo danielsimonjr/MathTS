@@ -5,6 +5,7 @@
  */
 
 import { isConstantNode, parse as nativeParse } from '@danielsimonjr/mathts-functions';
+import { copyDispatchProperties } from './function-metadata.js';
 import { adoptCompatMatrix } from './compat-matrix-model.js';
 import { compatMatrixConstructors } from './instance-symbols.js';
 
@@ -155,12 +156,14 @@ export function createMathjsZeta(deps: ZetaDeps): CompatTyped {
       ),
     Complex: zetaComplex,
   }) as CompatTyped;
-  return function zeta(value: unknown, _options: unknown) {
+  function zeta(value: unknown, _options: unknown) {
     if (typeof value === 'bigint') {
       arguments[0] = Number(value);
     }
     return zetaFn(...arguments);
-  };
+  }
+  copyDispatchProperties(zeta, zetaFn);
+  return zeta;
 }
 
 type SymbolicOperatorNode = new (op: string, fn: string, args: unknown[]) => unknown;
