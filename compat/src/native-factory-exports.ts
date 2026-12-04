@@ -32,6 +32,7 @@ import { createCompatFlatten as mathjsCreateFlatten } from './compat-flatten.js'
 import { createMathjsMedian, createMathjsQuantileSeq } from './mathjs-statistics.js';
 
 import { compatReplacer as replacer, reviveWithClasses } from './serialization.js';
+import { compatSignalFactory } from './compat-signal-dispatch.js';
 import { createConcatForShim } from './compat-concat-typed.js';
 
 const fractionPart: typeof factory_compatBridge.fractionPart = factory_compatBridge.fractionPart;
@@ -3087,7 +3088,8 @@ const pinvDependencies: UnaryBundle<'createPinv'> & {
   createPinv: mathjsCreatePinv,
 };
 
-const mathjsCreateZpk2tf: CompatFactoryExports['createZpk2tf'] = factories.createZpk2tf;
+const mathjsCreateZpk2tf: CompatFactoryExports['createZpk2tf'] =
+  /* #__PURE__ */ compatSignalFactory('zpk2tf', factories.createZpk2tf);
 const zpk2tfDependencies: UnaryBundle<'createZpk2tf'> & {
   ComplexDependencies: typeof ComplexDependencies;
   addDependencies: typeof addDependencies;
@@ -3658,7 +3660,10 @@ const indexTransformDependencies: { createIndexTransform: typeof mathjsCreateInd
   createIndexTransform: mathjsCreateIndexTransform,
 };
 
-const mathjsCreateFreqz: CompatFactoryExports['createFreqz'] = factories.createFreqz;
+const mathjsCreateFreqz: CompatFactoryExports['createFreqz'] = /* #__PURE__ */ compatSignalFactory(
+  'freqz',
+  factories.createFreqz
+);
 const freqzDependencies: UnaryBundle<'createFreqz'> & {
   ComplexDependencies: typeof ComplexDependencies;
   addDependencies: typeof addDependencies;
