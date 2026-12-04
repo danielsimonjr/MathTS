@@ -11,6 +11,7 @@ import {
   isIndex,
 } from '@danielsimonjr/mathts-core/internal';
 import { createDefaultCompatRegistry } from './compat-dispatch-registry.js';
+import { withMathjsErrors } from './error-mapping.js';
 import { defineLazyTypedSurface } from './function-metadata.js';
 import { callbackTyped, typedElementCallback } from './matrix-callback-errors.js';
 import { isMathjsFraction, mathjsFractionClass } from './mathjs-fraction-class.js';
@@ -295,7 +296,9 @@ export function createCompatReshape(
       throw err;
     }
   };
-  const signature = (value: unknown, dimensions: unknown) => reshape(value, dimensions);
+  const signature = withMathjsErrors((value: unknown, dimensions: unknown) =>
+    reshape(value, dimensions)
+  );
   return Object.assign(reshape, {
     signatures: { 'Matrix,Array': signature, 'Array,Array': signature },
   });

@@ -999,7 +999,8 @@ const onesDependencies: UnaryBundle<'createOnes'> & {
   BigNumberDependencies: typeof BigNumberDependencies;
   matrixDependencies: typeof matrixDependencies;
 } = { BigNumberDependencies, matrixDependencies, typedDependencies, createOnes: mathjsCreateOnes };
-const mathjsCreateReshape: CompatFactoryExports['createReshape'] = factories.createReshape;
+const mathjsCreateReshape: CompatFactoryExports['createReshape'] =
+  /* #__PURE__ */ withSelectedSignatureEdits(factories.createReshape);
 const reshapeDependencies: UnaryBundle<'createReshape'> & {
   isIntegerDependencies: typeof isIntegerDependencies;
   matrixDependencies: typeof matrixDependencies;
