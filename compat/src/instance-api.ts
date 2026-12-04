@@ -629,6 +629,7 @@ export function wireMathjsInstanceApi(
 
   function syncEvaluateScopeOverrides(): void {
     for (const name of EVALUATE_SCOPE_OVERRIDES) {
+      if (name !== 'format' && Object.hasOwn(importedFactories, name)) continue;
       const fn = instance[name];
       if (typeof fn === 'function') {
         expressionLayers.mathWithTransform[name] = asMathjsExpressionScopeValue(fn);
@@ -727,6 +728,7 @@ export function wireMathjsInstanceApi(
       configurable: true,
     });
     for (const name of EVALUATE_SCOPE_OVERRIDES) {
+      if (name !== 'format' && Object.hasOwn(importedFactories, name)) continue;
       const fn = instance[name];
       if (typeof fn === 'function') {
         scope[name] = asMathjsExpressionScopeValue(fn);

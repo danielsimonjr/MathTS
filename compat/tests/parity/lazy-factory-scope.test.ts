@@ -75,3 +75,48 @@ it.each(instances)('retains eager factories and preserves errors from a lazy bui
   expect(() => Reflect.get(math, 'probeFailure')).toThrow(original);
   expect(attempts).toBe(1);
 });
+
+const solverNames = ['zpk2tf', 'freqz', 'schur', 'sylvester', 'lyap', 'solveODE'];
+it.each(solverNames)('defers the %s factory until its expression binding is read', (name) => {
+  for (const make of instances) {
+    const math = make();
+    let builds = 0;
+    math.import(
+      customFactory(math, name, [], () => {
+        ++builds;
+        return (value: number) => value + 5;
+      }),
+      { override: true }
+    );
+    expect(builds).toBe(0);
+    expect(math.compile('2').evaluate()).toBe(2);
+    expect(math.evaluate('2')).toBe(2);
+    expect(builds).toBe(0);
+
+    const compiled = math.compile(`${name}(2)`);
+    expect(builds).toBe(1);
+    expect(compiled.evaluate()).toBe(7);
+    expect(Reflect.get(math, name)(2)).toBe(7);
+    expect(builds).toBe(1);
+
+    math.import(
+      customFactory(
+        math,
+        name,
+        [],
+        () => {
+          ++builds;
+          return (value: number) => value + 7;
+        },
+        { lazy: false }
+      ),
+      { override: true }
+    );
+    expect(builds).toBe(2);
+    expect(compiled.evaluate()).toBe(9);
+    math.import({ [name]: (value: number) => value + 9 }, { override: true });
+    expect(compiled.evaluate()).toBe(11);
+    expect(math.evaluate(`${name}(2)`)).toBe(11);
+    expect(builds).toBe(2);
+  }
+});
