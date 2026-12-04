@@ -8,7 +8,7 @@
  * touched. The native product uses a different order, so the port keeps the mathjs loops,
  * including the datatype dispatch (`typed.find` on a declared datatype).
  */
-import { arraySize } from '@danielsimonjr/mathts-core/internal';
+import { arraySize, deepMapArray } from '@danielsimonjr/mathts-core/internal';
 import { newDense } from './structure.js';
 import {
   factory,
@@ -61,12 +61,6 @@ function bothTyped(adt: unknown, bdt: unknown): boolean {
 
 /** mathjs `matAlgo14xDs`: a DenseMatrix and a scalar, entry by entry. */
 export function createMatAlgo14xDs(typed: Typed, DenseMatrix: DenseCtor) {
-  function mapData(data: unknown[], callback: (value: Scalar) => Scalar): unknown[] {
-    return data.map((entry) =>
-      Array.isArray(entry) ? mapData(entry as unknown[], callback) : callback(entry)
-    );
-  }
-
   return function matAlgo14xDs(a: Dense, bArg: Scalar, callback: Fn, inverse: boolean): Dense {
     let b = bArg;
     // a arrays
@@ -84,7 +78,11 @@ export function createMatAlgo14xDs(typed: Typed, DenseMatrix: DenseCtor) {
 
     // `a.map(callback, false, true)` of mathjs: the unary map calls the callback on every
     // entry and lets its error through unchanged.
-    const data = inverse ? mapData(a._data, (v) => cf(b, v)) : mapData(a._data, (v) => cf(v, b));
+    const data = deepMapArray(
+      a._data,
+      inverse ? (v: Scalar) => cf(b, v) : (v: Scalar) => cf(v, b),
+      true
+    ) as unknown[];
     return newDense(DenseMatrix, { data, size: a._size.slice(), datatype: adt });
   };
 }

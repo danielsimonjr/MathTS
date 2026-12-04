@@ -15,3 +15,44 @@ it('uses mathjs scalar and array semantics for matrix operations', () => {
     expect(String(api.det([[math.fraction(1, 3)]]))).toBe('0.(3)');
   }
 });
+
+it.each(['multiply', 'divide'] as const)(
+  'reports a hole before reading later dense entries in %s',
+  (name) => {
+    function observe<M extends { valueOf(): unknown }>(
+      matrix: M,
+      operation: (value: M) => unknown
+    ) {
+      const [row] = matrix.valueOf() as number[][];
+      const reads: number[] = [];
+      delete row[1];
+      Object.defineProperties(row, {
+        0: {
+          get() {
+            reads.push(0);
+            return 2;
+          },
+        },
+        2: {
+          get() {
+            reads.push(2);
+            return 4;
+          },
+        },
+      });
+      try {
+        operation(matrix);
+      } catch (error) {
+        if (error instanceof TypeError) return { message: error.message, reads };
+        throw error;
+      }
+      throw new Error('Expected a TypeError for the missing entry');
+    }
+
+    const math = create(all);
+    const actual = observe(math.matrix([[2, 3, 4]]), (value) => math[name](value, -2));
+    const expected = observe(mathjs.matrix([[2, 3, 4]]), (value) => mathjs[name](value, -2));
+    expect(actual).toEqual(expected);
+    expect(actual.reads).toEqual([0]);
+  }
+);
