@@ -1,7 +1,10 @@
 import { createCompatArg } from './mathjs-parity-g02.js';
 import { DenseMatrix } from '@danielsimonjr/mathts-matrix';
 import { BigNumber } from './bignumber.js';
-import { createInstanceBigNumberClass } from './compat-bignumber-instance.js';
+import {
+  createInstanceBigNumberClass,
+  selectedDecimalConstructors,
+} from './compat-bignumber-instance.js';
 import type { MathJSConfig } from './config-types.js';
 import { mathjsFractionClass } from './mathjs-fraction-class.js';
 import { compatFractionFnExport } from './mathjs-compat-fraction.js';
@@ -256,16 +259,20 @@ const createBigNumberClass: ConstructorFactory<(typeof instanceSymbols)['BigNumb
         event: string,
         listener: (current: MathJSConfig, previous: MathJSConfig) => void
       ) => void;
-    }) =>
-      config === factory_compatBridge.liveConfig
-        ? instanceSymbols.BigNumber
-        : createInstanceBigNumberClass(
-            () => (typeof config === 'function' ? config() : config),
-            (sync) =>
-              on?.('config', (current, previous) => {
-                if (current.precision !== previous.precision) sync();
-              })
-          ),
+    }) => {
+      const Decimal =
+        config === factory_compatBridge.liveConfig
+          ? instanceSymbols.BigNumber
+          : createInstanceBigNumberClass(
+              () => (typeof config === 'function' ? config() : config),
+              (sync) =>
+                on?.('config', (current, previous) => {
+                  if (current.precision !== previous.precision) sync();
+                })
+            );
+      selectedDecimalConstructors.add(Decimal);
+      return Decimal;
+    },
     { isClass: true }
   );
 

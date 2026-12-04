@@ -4287,10 +4287,11 @@ export const factory_compatBridge = {
    * inputs that are not the complete bundle, including the empty ones that build a bare
    * instance (#1853).
    */
-  createFactoryInstance: (
+  createFactoryInstance: createFactoryInstance as (
     factories: unknown,
-    config?: NonNullable<Parameters<typeof createFactoryInstance>[1]>
-  ): unknown => createFactoryInstance(factories as FactoriesInput, config),
+    config?: NonNullable<Parameters<typeof createFactoryInstance>[1]>,
+    selfScoped?: WeakSet<object>
+  ) => unknown,
   compatFactoryExports,
   partitionSelectInPlace,
   string: createSelectedString({ typed: createTyped(factoryScope) }),
