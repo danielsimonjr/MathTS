@@ -19,6 +19,7 @@
 
 import { Decimal } from 'decimal.js';
 import { BigNumber as NativeBigNumber, isBigNumber } from '@danielsimonjr/mathts-core';
+import { decimalFieldDisplayValue } from '@danielsimonjr/mathts-core/internal/decimal-fields';
 import { runWithConfig } from '@danielsimonjr/mathts-functions';
 import {
   BigNumber as CompatBigNumber,
@@ -214,8 +215,17 @@ export function createCompatBigNumberTrigWrap(
       const x = args[0];
       if (args.length === 1 && isCompatBigNumberArgument(x)) {
         if (compute.nativeAbove === undefined) return applyBigNumberUnary(x, compute);
-        // A decimal.js comparison: the operand can exceed the range of a number.
-        const magnitude = new Decimal(x.toString()).abs();
+        // Compare the full coefficient at the same exponent bounds as the Decimal
+        // input. Edited compatibility fields can change the value shown by toString.
+        const magnitude =
+          x instanceof NativeBigNumber
+            ? NativeBigNumber.prototype.abs.call(
+                (decimalFieldDisplayValue(NativeBigNumber, x) ?? x).withExponentBounds(
+                  Decimal.minE,
+                  Decimal.maxE
+                )
+              )
+            : new Decimal(x.toString()).abs();
         const tooLarge = magnitude.isFinite() && magnitude.greaterThan(compute.nativeAbove);
         if (!tooLarge) return applyBigNumberUnary(x, compute);
       }
