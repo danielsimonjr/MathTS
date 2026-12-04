@@ -904,6 +904,7 @@ function improveErrorMessage(
   return err;
 }
 
+/** Bind the MathJS median to the scope’s scalar operations and in-place selector. */
 export function createMathjsMedian(resolve: KernelResolver, config?: ToleranceConfig): Fn {
   const typed = typedOf(resolve);
   const add = dep(resolve, 'add');
@@ -961,6 +962,7 @@ export function createMathjsMedian(resolve: KernelResolver, config?: ToleranceCo
   });
 }
 
+/** Bind the MathJS quantile signatures and selection rules to the caller’s scope. */
 export function createMathjsQuantileSeq(resolve: KernelResolver): Fn {
   const bignumber = dep(resolve, 'bignumber');
   const add = dep(resolve, 'add');

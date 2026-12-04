@@ -223,7 +223,7 @@ export function bindKernelFunction(
   };
   setFunctionShape(call, name, 2);
   if (
-    /^(?:bellNumbers|catalan|stirlingS2|compareText|composition|equalText|i?fft|mad|mode|num|den|(?:larger|smaller)(?:Eq)?|unequal)$/.test(
+    /^(?:bellNumbers|catalan|stirlingS2|compareText|composition|equalText|i?fft|mad|max|mean|median|min|mode|num|den|prod|quantileSeq|std|sum|variance|(?:larger|smaller)(?:Eq)?|unequal)$/.test(
       name
     )
   ) {
