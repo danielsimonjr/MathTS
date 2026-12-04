@@ -90,9 +90,11 @@ export function createIntersection3d<Scalar>(
   }
 
   function pointAt(start: readonly Scalar[], end: readonly Scalar[], t: Scalar): Scalar[] {
-    return [0, 1, 2].map((axis) =>
-      addScalar(start[axis], multiplyScalar(t, subtract(end[axis], start[axis])))
-    );
+    const point: Scalar[] = [];
+    for (let axis = 0; axis < 3; axis++) {
+      point[axis] = addScalar(start[axis], multiplyScalar(t, subtract(end[axis], start[axis])));
+    }
+    return point;
   }
 
   function readPoint(point: readonly Scalar[]): Scalar[] {
