@@ -32,7 +32,7 @@ const instanceOwned = [
 ];
 
 it.each([1, 64, 1050])(
-  'preserves exact hyperbolic values and unary NaN ownership at precision %d',
+  'preserves exact unary values and unary NaN ownership at precision %d',
   (precision) => {
     const actual = compat.create(compat.all);
     const reference = oracle.create(oracle.all);
@@ -53,6 +53,11 @@ it.each([1, 64, 1050])(
     };
     for (const name of [...operandOwned, ...instanceOwned]) compare(name, 'NaN', 'NaN');
     for (const text of ['-Infinity', '-0', '0', 'Infinity']) {
+      const infinite = text.endsWith('Infinity');
+      for (const name of ['sin', 'tan', 'asin', 'atanh'])
+        compare(name, text, infinite ? 'NaN' : text);
+      compare('cos', text, infinite ? 'NaN' : '1');
+      compare('acosh', text, text === 'Infinity' ? 'Infinity' : 'NaN');
       compare('sinh', text, text);
       compare('asinh', text, text);
       compare('cosh', text, text.endsWith('Infinity') ? 'Infinity' : '1');
