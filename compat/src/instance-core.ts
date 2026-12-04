@@ -240,6 +240,10 @@ type CompatInstanceCreateInput = CompatFactoryInput | Partial<MathJSConfig>;
  * MathTS instance with mathjs-compatible API
  */
 interface MathInstanceOverrides {
+  lup: typeof import('./mathjs-linalg/named.js').lup;
+  qr: typeof import('./mathjs-linalg/named.js').qr;
+  schur: typeof import('./mathjs-linalg/named.js').schur & typeof mathFunctions.schur;
+
   /** Fluent chain: `math.chain(x).add(3).done()`. */
   chain: ReturnType<typeof createChain>['chain'];
   /** Chain constructor bound to this instance. */

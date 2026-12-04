@@ -32,3 +32,9 @@ export function create(
 ): MathInstance {
   return createCompatInstance(factories, config);
 }
+
+export type {
+  LUDecomposition,
+  QRDecomposition,
+  SchurDecomposition,
+} from './mathjs-linalg/named.js';
