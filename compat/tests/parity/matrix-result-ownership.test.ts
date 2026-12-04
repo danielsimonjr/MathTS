@@ -195,6 +195,10 @@ it('uses the calling scope for empty subsets and caller-owned linear algebra res
     const qr = call(q, 'qr', matrix) as { Q: unknown; R: unknown };
     checkOwner(qr.Q, Reflect.get(q, 'DenseMatrix'));
     checkOwner(qr.R, Reflect.get(p, 'DenseMatrix'));
+    const schur = call(q, 'schur', matrix) as { U: unknown; T: unknown };
+    checkOwner(schur.U, Reflect.get(q, 'DenseMatrix'));
+    checkOwner(schur.T, Reflect.get(p, 'DenseMatrix'));
+    checkOwner(call(q, 'transpose', matrix), Reflect.get(p, 'DenseMatrix'));
     checkOwner(call(q, 'expm', sparse), Reflect.get(p, 'SparseMatrix'));
   };
   check(compat.create(compat.all), compat.create(compat.all));

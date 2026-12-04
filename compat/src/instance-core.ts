@@ -1608,7 +1608,7 @@ export function createCompatInstance(
   // #1791 / #1843: the mathjs 15.3.0 linear algebra (see mathjs-linalg/scope.ts).
   // The BigNumbers of a part become the BigNumbers of the instance; `map` of a matrix gives
   // the class below the compat class, so the matrix is promoted again after it.
-  const finishLinalgPart = (part: unknown, sparseOwner?: object): unknown => {
+  const finishLinalgPart = (part: unknown, receiverOwner?: object): unknown => {
     const finished = compatDecimalResult(part, instanceBigNumberClass);
     const value = finished === part ? part : promoteMatrixResult(finished);
     const kind = compatMatrixKind(value);
@@ -1616,9 +1616,8 @@ export function createCompatInstance(
       Object.hasOwn(Object.getPrototypeOf(value), COMPAT_MATRIX_WRAPPER)
       ? ownCompatMatrixResult(
           value,
-          kind === 'dense'
-            ? instanceMatrixCtors.DenseMatrix
-            : (sparseOwner ?? instanceMatrixCtors.SparseMatrix)
+          receiverOwner ??
+            (kind === 'dense' ? instanceMatrixCtors.DenseMatrix : instanceMatrixCtors.SparseMatrix)
         )
       : value;
   };
@@ -1667,9 +1666,25 @@ export function createCompatInstance(
         raw = usesOverlay() ? mathFunctions.runWithConfig(currentConfig, run) : run();
       }
       if (typeof raw !== 'object' || raw === null) return raw;
-      if (name === 'expm' && compatMatrixKind(args[0]) === 'sparse') {
-        const owner = (args[0] as object).constructor;
-        return mapLinalgResult(raw, (part) => finishLinalgPart(part, owner));
+      const receiverKind = compatMatrixKind(args[0]);
+      if (receiverKind) {
+        const decomposition = raw as { R?: unknown; T?: unknown };
+        const receiverPart =
+          name === 'qr'
+            ? decomposition.R
+            : name === 'schur'
+              ? decomposition.T
+              : name === 'transpose' ||
+                  name === 'ctranspose' ||
+                  (name === 'expm' && receiverKind === 'sparse')
+                ? raw
+                : undefined;
+        if (receiverPart !== undefined) {
+          const owner = (args[0] as object).constructor;
+          return mapLinalgResult(raw, (part) =>
+            finishLinalgPart(part, part === receiverPart ? owner : undefined)
+          );
+        }
       }
       return mapLinalgResult(raw, finishLinalgPart);
     };
