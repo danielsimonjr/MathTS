@@ -26,3 +26,37 @@ it('matches MathJS compile arity and supports explicit policy through compileExp
     }
   }
 });
+
+it('matches boolean inputs in compiled expressions and expression collections', () => {
+  for (const [actual, expected] of [
+    [shim, oracle],
+    [shim.create(shim.all), oracle.create(oracle.all)],
+  ] as const) {
+    for (const input of [true, false]) {
+      const compile = (api: typeof actual | typeof expected) =>
+        Reflect.apply(api.compile, undefined, [input]).evaluate();
+      expect(compile(actual)).toBe(compile(expected));
+    }
+    const values = [true, ['2 + 3', false]];
+    const evaluate = (api: typeof actual | typeof expected, input: unknown) =>
+      Reflect.apply(api.evaluate, undefined, [input]);
+    const compile = (api: typeof actual | typeof expected, input: unknown) =>
+      Reflect.apply(api.compile, undefined, [input]);
+    const unwrap = (value: unknown): unknown =>
+      Array.isArray(value) ? value.map(unwrap) : (value as { evaluate(): unknown }).evaluate();
+    expect(evaluate(actual, values)).toEqual(evaluate(expected, values));
+    expect(unwrap(compile(actual, values))).toEqual(unwrap(compile(expected, values)));
+    const matrixEntries = [
+      [true, '2 + 3'],
+      [false, '7'],
+    ];
+    const matrix = (api: typeof actual | typeof expected) =>
+      Reflect.apply(api.matrix, undefined, [matrixEntries]);
+    expect(evaluate(actual, matrix(actual)).valueOf()).toEqual(
+      evaluate(expected, matrix(expected)).valueOf()
+    );
+    expect(unwrap(compile(actual, matrix(actual)).valueOf())).toEqual(
+      unwrap(compile(expected, matrix(expected)).valueOf())
+    );
+  }
+});
