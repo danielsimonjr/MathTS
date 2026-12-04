@@ -8275,6 +8275,9 @@
       "foldNumberLeaves": {
         "kind": "function"
       },
+      "orderedSquaredDeviations": {
+        "kind": "function"
+      },
       "productNumberLeaves": {
         "kind": "function"
       },

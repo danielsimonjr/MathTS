@@ -17,6 +17,7 @@ import { withMathjsDispatchOrder, type DispatchRegistry } from './mathjs-dispatc
 import {
   countNumberLeaves,
   foldNumberLeaves,
+  orderedSquaredDeviations,
   productNumberLeaves,
   sumNumberLeaves,
 } from '@danielsimonjr/mathts-functions/internal/ordered-reductions';
@@ -266,30 +267,11 @@ function finiteNumberLeavesOf(collection: Collection): number[] | undefined {
   return leaves;
 }
 
-/** The smallest positive normal double: a square below it has lost digits. */
-const MIN_NORMAL = 2.2250738585072014e-308;
-
-/**
- * The variance of finite numbers by the formula of mathjs 15.3.0 (the sum, the mean, the
- * sum of the squared deviations, in the order of the values), or `undefined` when that
- * formula leaves the range of a double: a sum that overflows, or a squared deviation that
- * underflows to a subnormal or to 0. There compat keeps the native variance (#1280), which
- * rescales the data; everywhere else the result is the double that mathjs returns.
- */
+/** Apply the compatibility normalization to the ordered native sum of squared deviations. */
 function mathjsNumberVariance(leaves: number[], normalization: string): number | undefined {
+  const sq = orderedSquaredDeviations(leaves);
+  if (sq === undefined) return undefined;
   const n = leaves.length;
-  let sum = leaves[0];
-  for (let i = 1; i < n; i++) sum += leaves[i];
-  const mean = sum / n;
-  if (!Number.isFinite(mean)) return undefined;
-  let sq = 0;
-  for (let i = 0; i < n; i++) {
-    const diff = leaves[i] - mean;
-    const term = diff * diff;
-    if (term === 0 ? diff !== 0 : term < MIN_NORMAL) return undefined;
-    sq = i === 0 ? term : sq + term;
-  }
-  if (!Number.isFinite(sq)) return undefined;
   switch (normalization) {
     case 'uncorrected':
       return sq / n;

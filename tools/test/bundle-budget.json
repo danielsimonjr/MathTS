@@ -19,7 +19,7 @@
     "autograd/package.json": 2304,
     "functions/dist/index.js": 2621440,
     "functions/dist/subpath-evaluate.js": 2097152,
-    "functions/dist/statistics/ordered-reductions.js": 2048,
+    "functions/dist/statistics/ordered-reductions.js": 2560,
     "functions/package.json": 3840,
     "functions/dist/wasm/mathts-as.wasm": 73728,
     "expression/dist/index.js": 401408,
