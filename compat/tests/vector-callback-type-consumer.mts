@@ -28,3 +28,19 @@ export const filteredValues = chainMath
   .filter((value, index, source) => value !== 1000 && index[0] >= 0 && Array.isArray(source))
   .done();
 export const regexValues = chainMath.chain(vectorSamples).filter(/3/).done();
+
+// These scalar operations accept numbers.
+chainMath.chain(8).cbrt();
+chainMath.chain(2).cube();
+chainMath.chain(1).exp();
+chainMath.chain(1).expm1();
+const vectorChain = chainMath.chain(vectorSamples).filter(/3/);
+const matrixChain = chainMath.chain(chainMath.matrix([[1, 2]]));
+// @ts-expect-error Cube roots require a scalar receiver.
+vectorChain.cbrt();
+// @ts-expect-error Cubes require a scalar receiver.
+matrixChain.cube();
+// @ts-expect-error Exponentials require a scalar receiver.
+matrixChain.exp();
+// @ts-expect-error Subtracting one from an exponential requires a scalar receiver.
+vectorChain.expm1();

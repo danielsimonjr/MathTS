@@ -3,6 +3,7 @@
  * #1575 G20). Declared beside {@link ./chain.ts} so the runtime module stays
  * executable-code only.
  */
+import type { BridgeMatrix } from '@danielsimonjr/mathts-functions';
 import type { VectorCallback } from './compat-vector-callback-types.js';
 import type { BigNumber } from './bignumber.js';
 import type {
@@ -34,12 +35,19 @@ type FractionPartValue<T> =
       ? MathArray<bigint>
       : bigint;
 
+/** These scalar functions reject a chain holding an array or matrix. */
+type CollectionChain = Record<
+  'cbrt' | 'cube' | 'exp' | 'expm1',
+  (this: never, ...args: unknown[]) => Chain
+> &
+  Chain;
+
 /** Numerators and denominators have bigint elements and retain the collection storage. */
 type FractionPartChain<T, R = FractionPartValue<T>> = {
   done(): T;
   num(): FractionPartChain<R>;
   den(): FractionPartChain<R>;
-} & Chain;
+} & (T extends MathCollection<MathScalarType> ? CollectionChain : Chain);
 
 /** Filtering keeps the vector element type but can change its length. */
 type FilteredVectorChain<V extends MathNumericType[]> = {
@@ -62,6 +70,7 @@ export interface CompatChainFactory {
   ): NodeChain<T extends MathNode ? MathNode : MathNode[]>;
   <V extends MathNumericType[]>(value: V): FilteredVectorChain<V>;
   <T extends FractionPartInput>(value: T): FractionPartChain<T>;
+  (value: BridgeMatrix): CollectionChain;
   (value?: unknown): Chain;
 }
 
