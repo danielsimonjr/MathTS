@@ -1,0 +1,55 @@
+{
+  "add": {
+    "any,Array": [11, "add('2', ['3', '4'])"],
+    "Array,Array": [18, "add(a2, a3)"],
+    "Array,DenseMatrix": [51, "add(a, b)"],
+    "Array,SparseMatrix": [60, "add(a, b)"],
+    "any,DenseMatrix": [69, "add('2', math.matrix(['3', '4']))"],
+    "DenseMatrix,DenseMatrix": [76, "add(a2, a3)"],
+    "DenseMatrix,Array": [97, "add(a, b)"],
+    "DenseMatrix,SparseMatrix": [106, "add(a, b)"],
+    "SparseMatrix,SparseMatrix": [137, "add(a2, a3)"],
+    "any,SparseMatrix": [143, "add(2, math.matrix([[3, 4], [5, 6]], 'sparse'))"],
+    "SparseMatrix,Array": [150, "add(a, b)"],
+    "SparseMatrix,DenseMatrix": [159, "add(a, b)"],
+    "any,any,...any": [258, "add(2, 3, 4)"]
+  },
+  "subtract": {
+    "Unit,Unit": [89, "subtract(math.unit(5, 'km'), math.unit(100, 'mile'))"],
+    "Array,Array": [140, "subtract(a2, a3)"],
+    "any,Array": [145, "subtract(2, [3, 4])"],
+    "Array,DenseMatrix": [168, "subtract(a, b)"],
+    "Array,SparseMatrix": [177, "subtract(a, b)"],
+    "DenseMatrix,DenseMatrix": [188, "subtract(a2, a3)"],
+    "any,DenseMatrix": [195, "subtract(2, math.matrix([3, 4]))"],
+    "DenseMatrix,Array": [202, "subtract(a, b)"],
+    "DenseMatrix,SparseMatrix": [211, "subtract(a, b)"],
+    "SparseMatrix,SparseMatrix": [222, "subtract(a2, a3)"],
+    "any,SparseMatrix": [228, "subtract(2, math.matrix([[3, 4], [5, 6]], 'sparse'))"],
+    "SparseMatrix,Array": [237, "subtract(a, b)"],
+    "SparseMatrix,DenseMatrix": [246, "subtract(a, b)"]
+  },
+  "gcd": {
+    "number,number,...number|BigNumber|Fraction|Matrix|Array": [18, "gcd(25, 15, -10, 30)"],
+    "Array": [22, "gcd([12, 8])"],
+    "Matrix": [36, "gcd(matrix([12, 8]))"],
+    "any,Array": [135, "gcd(3, [5, 18, 3])"],
+    "Array,Array": [139, "gcd([5, 18, 3], [[3], [2], [1]])"],
+    "Array,DenseMatrix": [148, "gcd([5, 2, 3], matrix([25, 3, 6]))"],
+    "Array,SparseMatrix": [152, "gcd([[5, 2, 3], [3, 2, 5]], sparse([[0, 3, 6], [6, 0, 25]]))"],
+    "any,DenseMatrix": [159, "gcd(3, matrix([5, 18, 3]))"],
+    "DenseMatrix,Array": [163, "gcd(matrix([5, 2, 3]), [25, 3, 6])"],
+    "DenseMatrix,DenseMatrix": [167, "gcd(matrix([5, 2, 3]), matrix([25, 3, 6]))"],
+    "DenseMatrix,SparseMatrix": [
+      171,
+      "gcd(matrix([[5, 2, 3], [3, 2, 5]]), sparse([[0, 3, 6], [6, 0, 25]]))"
+    ],
+    "any,SparseMatrix": [178, "gcd(3, sparse([[5, 0, 3], [0, 18, 0]]))"],
+    "SparseMatrix,Array": [182, "gcd(sparse([[5, 2, 3], [3, 2, 5]]), [[0, 3, 6], [6, 0, 25]])"],
+    "SparseMatrix,DenseMatrix": [
+      186,
+      "gcd(sparse([[5, 2, 3], [3, 2, 5]]), matrix([[0, 3, 6], [6, 0, 25]]))"
+    ],
+    "SparseMatrix,SparseMatrix": [193, "gcd(sparse(a), sparse(b))"]
+  }
+}

@@ -23,6 +23,7 @@
  * checkout of the mathjs v15.3.0 sources). `run-mathjs-unit-oracle.mjs` sets both.
  */
 
+import witnesses from './mathjs-arithmetic-overload-witnesses.json' with { type: 'json' };
 import { realpathSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
@@ -42,6 +43,14 @@ const namedBindings = new Map(
   Object.entries(JSON.parse(process.env.MATHJS_ORACLE_NAMED_BINDINGS ?? '{}')).map(
     ([file, name]) => [new URL(file, mathjsRootUrl).href, name]
   )
+);
+const witnessFiles = new Map(
+  process.env.MATHJS_ORACLE_ARITHMETIC_WITNESSES
+    ? Object.keys(witnesses).map((name) => [
+        new URL(`test/unit-tests/function/arithmetic/${name}.test.js`, mathjsRootUrl).href,
+        name,
+      ])
+    : []
 );
 const internalsUrl = new URL('./mathjs-unit-oracle-internals.mjs', import.meta.url).href;
 
@@ -121,14 +130,37 @@ export async function resolve(specifier, context, nextResolve) {
  */
 export async function load(url, context, nextLoad) {
   const result = await nextLoad(url, context);
-  if (!namedBindings.has(url)) return result;
-  const name = namedBindings.get(url);
+  const witnessName = witnessFiles.get(url);
+  const name = namedBindings.get(url) ?? witnessName;
+  if (!name) return result;
   const lines = Buffer.from(result.source).toString('utf8').split('\n');
   const declaration = `const ${name} = math.${name}`;
   const index = lines.indexOf(declaration);
   if (index < 0 || lines.lastIndexOf(declaration) !== index) {
     throw new Error(`Expected exactly one named oracle binding "${declaration}" in ${url}`);
   }
-  lines[index] = `import { ${name} } from ${JSON.stringify(compatUrl)};`;
+  if (namedBindings.has(url))
+    lines[index] = `import { ${name} } from ${JSON.stringify(compatUrl)};`;
+  if (witnessName) {
+    const entries = Object.entries(witnesses[witnessName]);
+    for (const [key, [line, expression]] of entries) {
+      const original = lines[line - 1] ?? '';
+      if (!expression.startsWith(name + '(') || original.split(expression).length !== 2)
+        throw new Error(`Missing pinned ${name}(${key}) call at ${url}:${line}`);
+      // Keep the actual binding and the original argument evaluations. Only
+      // instrument the selected call site, even if its enclosing test calls other bindings.
+      const args = expression.slice(name.length + 1);
+      lines[line - 1] = original.replace(
+        expression,
+        () => `observeOverload(${JSON.stringify(key)}, ${name}, ${args}`
+      );
+    }
+    const helper = new URL('./mathjs-oracle-overload-observer.mjs', import.meta.url).href;
+    lines.push(
+      `import { overloadObserver } from ${JSON.stringify(helper)};`,
+      `const { observeOverload, verifyOverloads } = overloadObserver(math, ${JSON.stringify(name)}, ${JSON.stringify(entries.map(([key]) => key))});`,
+      'after(verifyOverloads);'
+    );
+  }
   return { ...result, source: lines.join('\n') };
 }

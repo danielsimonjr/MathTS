@@ -26,7 +26,11 @@ const mathjsRoot = process.env.MATHJS_SOURCE_ROOT ?? '/tmp/mathjs-15.3.0';
 const PASSING_1787 = 996;
 const PENDING_1787 = 4;
 
-function loadManifest(name: string): { files: string[]; expected: Record<string, number> } {
+function loadManifest(name: string): {
+  files: string[];
+  expected: Record<string, number>;
+  arithmeticOverloadBindings?: string;
+} {
   return JSON.parse(readFileSync(join(scripts, name), 'utf8')) as {
     files: string[];
     expected: Record<string, number>;
@@ -50,8 +54,24 @@ describe('mathjs matrix oracle harness (#1785)', () => {
       '/src/error/ArgumentsError.js'
     );
     const matrix = loadManifest('mathjs-matrix-oracle-files.json');
+    expect(matrix.arithmeticOverloadBindings).toBe('default');
     expect(matrix.files).toHaveLength(29);
     expect(matrix.expected).toEqual({ passing: 820, pending: 4, failing: 0 });
+  });
+
+  it('keeps the pinned successful arithmetic overload witnesses on both bindings', () => {
+    const groups = JSON.parse(
+      readFileSync(join(scripts, 'mathjs-arithmetic-overload-witnesses.json'), 'utf8')
+    ) as Record<string, Record<string, unknown>>;
+    expect(
+      Object.fromEntries(
+        Object.entries(groups).map(([name, entries]) => [name, Object.keys(entries).length])
+      )
+    ).toEqual({
+      add: 13,
+      subtract: 13,
+      gcd: 15,
+    });
   });
 
   it('pins the unit #1784 oracle manifest (8 files, 204 passing)', () => {
@@ -69,6 +89,7 @@ describe('mathjs matrix oracle harness (#1785)', () => {
 
   it('pins the arithmetic and bitwise #1787 oracle manifest (45 files, none failing)', () => {
     const arithmetic = loadManifest('mathjs-arithmetic-oracle-1787-files.json');
+    expect(arithmetic.arithmeticOverloadBindings).toBe('named');
     expect(arithmetic.files).toHaveLength(45);
     expect(arithmetic.files).toContain('test/unit-tests/function/arithmetic/mod.test.js');
     expect(arithmetic.expected).toEqual({

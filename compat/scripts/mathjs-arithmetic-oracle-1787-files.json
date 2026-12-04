@@ -1,4 +1,5 @@
 {
+  "arithmeticOverloadBindings": "named",
   "mathjsVersion": "15.3.0",
   "issue": 1787,
   "description": "mathjs v15.3.0 unit-suite files of the arithmetic and bitwise functions (#1787), with mod.test.js for #1848 and zeta.test.js, which the issue lists.",
