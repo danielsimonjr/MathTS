@@ -90,7 +90,9 @@ const dependencies = [
 export const createDet = /* #__PURE__ */ factory(
   name,
   dependencies,
-  ({ typed, matrix, subtractScalar, multiply, divideScalar, isZero, unaryMinus }: Dependencies) => {
+  // Pass the injected scalar operations through to the unscaled determinant.
+  (operations: Dependencies) => {
+    const { typed, matrix } = operations;
     /**
      * Calculate the determinant of a matrix.
      *
@@ -164,10 +166,10 @@ export const createDet = /* #__PURE__ */ factory(
               if (rows > 1 && isPlainNumberMatrix(data)) {
                 return determinantWithScaledRows(
                   data as number[][],
-                  (scaled) => _det(scaled, rows, cols) as number
+                  (scaled) => _det(scaled, rows) as number
                 );
               }
-              return _det(data, rows, cols);
+              return _det(data, rows);
             }
             throw notSquareError('Matrix must be square ' + '(size: ' + format(size, {}) + ')');
           }
@@ -185,22 +187,11 @@ export const createDet = /* #__PURE__ */ factory(
      * Calculate the determinant of a matrix
      * @param matrix  A square, two dimensional matrix
      * @param rows    Number of rows of the matrix
-     * @param _cols   Number of columns of the matrix (unused, must equal rows)
      * @returns det   The determinant
      * @private
      */
-    function _det(matrix: Scalar[][], rows: number, _cols: number): Scalar {
-      if (rows === 1) {
-        // this is a 1 x 1 matrix
-        return clone(matrix[0][0]) as Scalar;
-      } else if (rows === 2) {
-        // this is a 2 x 2 matrix
-        // the determinant of [a11,a12;a21,a22] is det = a11*a22-a21*a12
-        return subtractScalar(
-          multiply(matrix[0][0], matrix[1][1]),
-          multiply(matrix[1][0], matrix[0][1])
-        );
-      } else if (rows === 3 && isPlainNumberMatrix(matrix as number[][])) {
+    function _det(matrix: Scalar[][], rows: number): Scalar {
+      if (rows === 3 && isPlainNumberMatrix(matrix)) {
         // Explicit 3x3 determinant for plain numbers — avoids Bareiss loop overhead
         // det = a(ei-fh) - b(di-fg) + c(dh-eg)
         const a = matrix[0][0] as number,
@@ -249,47 +240,65 @@ export const createDet = /* #__PURE__ */ factory(
               a11 * (a20 * a32 - a22 * a30) +
               a12 * (a20 * a31 - a21 * a30))) as Scalar;
       } else {
-        // Bareiss algorithm
-        // this algorithm have same complexity as LUP decomposition (O(n^3))
-        // but it preserve precision of floating point more relative to the LUP decomposition
-        let negated = false;
-        const rowIndices: number[] = [];
-        for (let i = 0; i < rows; i++) {
-          rowIndices[i] = i;
-        }
-        for (let k = 0; k < rows; k++) {
-          let k_ = rowIndices[k];
-          if (isZero(matrix[k_][k])) {
-            let _k;
-            for (_k = k + 1; _k < rows; _k++) {
-              if (!isZero(matrix[rowIndices[_k]][k])) {
-                k_ = rowIndices[_k];
-                rowIndices[_k] = rowIndices[k];
-                rowIndices[k] = k_;
-                negated = !negated;
-                break;
-              }
-            }
-            if (_k === rows) return matrix[k_][k]; // some zero of the type
-          }
-          const piv = matrix[k_][k];
-          const piv_ = k === 0 ? 1 : matrix[rowIndices[k - 1]][k - 1];
-          for (let i = k + 1; i < rows; i++) {
-            const i_ = rowIndices[i];
-            for (let j = k + 1; j < rows; j++) {
-              matrix[i_][j] = divideScalar(
-                subtractScalar(
-                  multiply(matrix[i_][j], piv),
-                  multiply(matrix[i_][k], matrix[k_][j])
-                ),
-                piv_
-              );
-            }
-          }
-        }
-        const det = matrix[rowIndices[rows - 1]][rows - 1];
-        return negated ? unaryMinus(det) : det;
+        return unscaledDet<Scalar>(matrix, rows, operations);
       }
     }
   }
 );
+
+interface BareissOperations<T> {
+  subtractScalar(a: T, b: T): T;
+  multiply(a: T, b: T): T;
+  divideScalar(a: T, b: T | number): T;
+  isZero(value: T): boolean;
+  unaryMinus(value: T): T;
+}
+
+/** Determinant of a writable square matrix, using fraction-free elimination beyond 2×2. */
+export function unscaledDet<T>(
+  matrix: T[][],
+  rows: number,
+  { subtractScalar, multiply, divideScalar, isZero, unaryMinus }: BareissOperations<T>
+): T {
+  if (rows === 1) {
+    return clone(matrix[0][0]) as T;
+  }
+  if (rows === 2) {
+    return subtractScalar(
+      multiply(matrix[0][0], matrix[1][1]),
+      multiply(matrix[1][0], matrix[0][1])
+    );
+  }
+
+  let negated = false;
+  const rowIndices: number[] = [];
+  for (let i = 0; i < rows; i++) {
+    rowIndices[i] = i;
+  }
+  for (let k = 0; k < rows; k++) {
+    let pivot = k;
+    while (isZero(matrix[rowIndices[pivot]][k])) {
+      // Preserve the singular pivot’s scalar type and zero sign.
+      if (++pivot === rows) return matrix[rowIndices[k]][k];
+    }
+    const k_ = rowIndices[pivot];
+    if (pivot !== k) {
+      rowIndices[pivot] = rowIndices[k];
+      rowIndices[k] = k_;
+      negated = !negated;
+    }
+    const piv = matrix[k_][k];
+    const piv_ = k === 0 ? 1 : matrix[rowIndices[k - 1]][k - 1];
+    for (let i = k + 1; i < rows; i++) {
+      const i_ = rowIndices[i];
+      for (let j = k + 1; j < rows; j++) {
+        matrix[i_][j] = divideScalar(
+          subtractScalar(multiply(matrix[i_][j], piv), multiply(matrix[i_][k], matrix[k_][j])),
+          piv_
+        );
+      }
+    }
+  }
+  const det = matrix[rowIndices[rows - 1]][rows - 1];
+  return negated ? unaryMinus(det) : det;
+}
