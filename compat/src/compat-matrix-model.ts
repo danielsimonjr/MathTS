@@ -502,8 +502,7 @@ export function createCompatMatrixClass(checks: MatrixChecks): new () => {
     value(value: unknown): boolean {
       return (
         Function.prototype[Symbol.hasInstance].call(this, value) ||
-        coreIsMatrix(value) ||
-        checks.isMatrix(value)
+        (this === Wrapped && (coreIsMatrix(value) || checks.isMatrix(value)))
       );
     },
   });
