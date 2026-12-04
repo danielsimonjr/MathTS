@@ -207,7 +207,7 @@ export interface KernelBinding {
  *
  * @param name - The mathjs function name.
  * @param binding - The kernel, the argument conversion and the call scope.
- * @param surface - A function whose typed metadata the result takes.
+ * @param surface - The native callable for inherited metadata and float-buffer quantiles.
  */
 export function bindKernelFunction(
   name: string,
@@ -215,8 +215,13 @@ export function bindKernelFunction(
   surface: unknown
 ): AnyFunction {
   let target: AnyFunction | undefined;
+  const resolve = () => (target ??= binding.kernel()(name) as AnyFunction);
   const call: AnyFunction = (...args) => {
-    const fn = (target ??= binding.kernel()(name) as AnyFunction);
+    // Float buffers are a MathTS extension. Keep their numeric path outside the MathJS table.
+    const fn =
+      name === 'quantileSeq' && (args[0] instanceof Float32Array || args[0] instanceof Float64Array)
+        ? (surface as AnyFunction)
+        : resolve();
     const converted = args.map(binding.convert);
     const value = binding.scope(() => fn(...converted));
     return typeof value === 'object' && value !== null ? binding.result(value) : value;
@@ -227,10 +232,10 @@ export function bindKernelFunction(
       name
     )
   ) {
-    defineLazyTypedSurface(call, () => (target ??= binding.kernel()(name) as AnyFunction));
+    defineLazyTypedSurface(call, resolve);
   } else if (name === 'corr') {
     defineLazyTypedSurface(call, () => {
-      const fn = (target ??= binding.kernel()(name) as AnyFunction);
+      const fn = resolve();
       const signatures = Reflect.get(fn, 'signatures');
       return {
         signatures: {
@@ -242,7 +247,7 @@ export function bindKernelFunction(
     });
   } else if (typeof surface === 'function') {
     for (const key of Reflect.ownKeys(surface)) {
-      if (key === 'prototype' || key === 'name' || Object.hasOwn(call, key)) continue;
+      if (key === 'prototype' || Object.hasOwn(call, key)) continue;
       const descriptor = Object.getOwnPropertyDescriptor(surface, key);
       if (descriptor?.configurable) Object.defineProperty(call, key, descriptor);
     }
