@@ -107,25 +107,38 @@ const TRANSFORM_FACTORIES: readonly TransformFactory[] = [
 
 type TransformSignatures = Record<string, (...args: never[]) => unknown>;
 
+/**
+ * Project the native quantile transform's signatures onto the MathJS 15.3.0
+ * compat surface. The native implementation still owns every call; this only
+ * removes native-only string/Object and bigint alternatives and preserves the
+ * original typed-signature order.
+ */
+export function withQuantileTransformSignatures(
+  typed: (name: string, signatures: TransformSignatures) => unknown
+): (name: string, signatures: TransformSignatures) => unknown {
+  return (name, signatures) =>
+    typed(
+      name,
+      Object.fromEntries(
+        Object.entries(signatures)
+          .filter(([signature]) => !/\b(?:string|Object)\b/.test(signature))
+          .map(([signature, implementation]) => [
+            signature.replace(' | bigint', ''),
+            implementation,
+          ])
+      )
+    );
+}
+
 function buildQuantileTransform(
   create: TransformFactory,
   instance: Record<string, unknown>
 ): unknown {
   const typed = createTyped(instance) as (name: string, signatures: TransformSignatures) => unknown;
+  const compatTyped = withQuantileTransformSignatures(typed);
   return create({
     quantileSeq: instance.quantileSeq,
-    typed: (name: string, signatures: TransformSignatures) =>
-      typed(
-        name,
-        Object.fromEntries(
-          Object.entries(signatures)
-            .filter(([signature]) => !/\b(?:string|Object)\b/.test(signature))
-            .map(([signature, implementation]) => [
-              signature.replace(' | bigint', ''),
-              implementation,
-            ])
-        )
-      ),
+    typed: compatTyped,
   });
 }
 

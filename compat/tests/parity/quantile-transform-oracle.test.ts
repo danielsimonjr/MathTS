@@ -38,3 +38,44 @@ describe('MathJS expression quantile dimensions (#1852)', () => {
     }
   );
 });
+
+it('matches direct quantile transform signatures and supplied dimension mapping', () => {
+  type Transform = ((...args: unknown[]) => unknown) & { signatures: Record<string, unknown> };
+  type Factory = ((scope: object) => Transform) & { dependencies: string[] };
+  const mathjs = oracle as unknown as { createQuantileSeqTransform: Factory };
+  const actualScope = compat.create(compat.all);
+  const expectedScope = oracle.create(oracle.all);
+  const actualDimensions: unknown[] = [];
+  const expectedDimensions: unknown[] = [];
+  const make = (factory: Factory, instance: object, dimensions: unknown[]) =>
+    factory({
+      ...Object.fromEntries(factory.dependencies.map((key) => [key, Reflect.get(instance, key)])),
+      mapSlices: (...args: unknown[]) => {
+        dimensions.push(args[1]);
+        return Reflect.apply(Reflect.get(instance, 'mapSlices'), instance, args);
+      },
+    });
+  const actual = make(
+    compat.createQuantileSeqTransform as unknown as Factory,
+    actualScope,
+    actualDimensions
+  );
+  const expected = make(mathjs.createQuantileSeqTransform, expectedScope, expectedDimensions);
+  const values = [
+    [1, 2],
+    [3, 4],
+  ];
+
+  expect(compat.createQuantileSeqTransform).toBe(compat.all.createQuantileSeqTransform);
+  expect(Object.keys(actual.signatures)).toEqual(Object.keys(expected.signatures));
+  expect(Object.keys(actual.signatures)).toHaveLength(32);
+  for (const inputs of [
+    [values, 0.25],
+    [values, [0.25, 0.5], 2],
+    [values, 0.25, false, 1],
+  ]) {
+    expect(actual(...inputs)).toEqual(expected(...inputs));
+  }
+  expect(actualDimensions).toEqual(expectedDimensions);
+  expect(expectedDimensions).toEqual([1, 0]);
+});

@@ -55,6 +55,7 @@ async function generate() {
     'createPolynomialRoot',
     'createProd',
     'createQuantileSeq',
+    'createQuantileSeqTransform',
     'createRangeTransform',
     'createRightArithShift',
     'createSchur',
