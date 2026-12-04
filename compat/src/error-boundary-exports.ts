@@ -15,7 +15,7 @@
 import * as mathFunctions from '@danielsimonjr/mathts-functions';
 import { deepMap } from '@danielsimonjr/mathts-core/internal';
 import { withCompatComplexResults } from './complex-results.js';
-import { setFunctionMetadata } from './function-metadata.js';
+import { copyDispatchProperties, setFunctionMetadata } from './function-metadata.js';
 import { withMathjsErrors, withNamedTypedErrors } from './error-mapping.js';
 import { toMathjsTypedError } from './mathjs-typed-errors.js';
 import { isMatrixLikeValue, keepSurface, withFractionRejection } from './mathjs-parity-g02.js';
@@ -31,10 +31,12 @@ const columnBoundary: typeof mathFunctions.column = /* #__PURE__ */ typedBoundar
 );
 const factorialBoundary: typeof mathFunctions.factorial = /* #__PURE__ */ (() => {
   const scalar = withFractionRejection(mathFunctions.factorial, 1);
+  const collection = (input: unknown): unknown =>
+    deepMap(input, (entry: unknown) => factorial(entry));
   const applyFactorial = (...args: unknown[]): unknown => {
     const input = args[0];
     if (args.length === 1 && (Array.isArray(input) || isMatrixLikeValue(input))) {
-      return deepMap(input, (entry: unknown) => applyFactorial(entry));
+      return collection(input);
     }
     try {
       return args.length === 1 && typeof input === 'bigint'
@@ -44,9 +46,19 @@ const factorialBoundary: typeof mathFunctions.factorial = /* #__PURE__ */ (() =>
       throw toMathjsTypedError(error, mathFunctions.factorial, args, () => undefined);
     }
   };
-  return typedBoundary(
-    keepSurface(mathFunctions.factorial, applyFactorial) as typeof mathFunctions.factorial
-  );
+  const factorial = typedBoundary(applyFactorial);
+  const { signatures } = mathFunctions.factorial;
+  const wrapSignature = (key: string) => {
+    const signature = withMathjsErrors(signatures[key]);
+    return (input: unknown) => signature(input);
+  };
+  const dispatch = mathFunctions.factory_compatBridge.createCompatTyped()('factorial', {
+    number: wrapSignature('number'),
+    BigNumber: wrapSignature('BigNumber'),
+    'Array | Matrix': collection,
+  });
+  copyDispatchProperties(factorial, dispatch);
+  return factorial as typeof mathFunctions.factorial;
 })();
 const gammaBoundary: typeof mathFunctions.gamma = /* #__PURE__ */ typedBoundary(
   /* #__PURE__ */ withCompatComplexResults(mathFunctions.gamma)

@@ -344,9 +344,33 @@ describe('#1799 withMathjsErrors', () => {
     expect(withMathjsErrors(wrapped)).toBe(wrapped);
   });
 
+  it('exposes the MathJS factorial signatures and translates direct signature errors', () => {
+    for (const [actual, expected] of [
+      [named, oracle],
+      [instance, oracleInstance],
+    ]) {
+      const signatures = Reflect.get(actual.factorial, 'signatures');
+      const reference = Reflect.get(expected.factorial, 'signatures');
+      expect(Object.keys(signatures)).toEqual(Object.keys(reference));
+      for (const [key, input] of [
+        ['number', (_m: Surface, n: number) => n],
+        ['BigNumber', (m: Surface, n: number) => m.bignumber(n)],
+        ['Array', (_m: Surface, n: number) => [n, [2, 3]]],
+        ['Matrix', (m: Surface, n: number) => m.matrix([0, n])],
+      ] as const) {
+        expect(actual.format(signatures[key](input(actual, 5)))).toBe(
+          expected.format(reference[key](input(expected, 5)))
+        );
+        expect(shapeOf(() => signatures[key](input(actual, -1)))).toEqual(
+          shapeOf(() => reference[key](input(expected, -1)))
+        );
+      }
+    }
+  });
+
   it('keeps the typed-function surface of the boundary functions', () => {
     const typed = instance.typed as unknown as { isTypedFunction(value: unknown): boolean };
-    for (const name of ['factorial', 'simplify', 'lsolve', 'sqrtm', 'derivative']) {
+    for (const name of ['simplify', 'lsolve', 'sqrtm', 'derivative']) {
       expect(typed.isTypedFunction(instance[name])).toBe(true);
       // The wrapper carries the signatures of the function it wraps.
       const native = (functions as unknown as Record<string, { signatures: object }>)[name]!;
