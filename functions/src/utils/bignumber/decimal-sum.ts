@@ -2,6 +2,10 @@ import { BigNumber, isBigNumber } from '@danielsimonjr/mathts-core';
 import { decimalRoundingFromCode } from '@danielsimonjr/mathts-core/internal';
 import type { Decimal } from 'decimal.js';
 
+// The constructor has validated the literal. Only the mantissa determines whether
+// it was exactly zero before exponent bounds were applied. Hexadecimal e is a digit.
+const exactZeroLiteral = /^[+-]?(?:[0._]+(?:e[+-]?[\d_]+)?|0[box][0._]+(?:p[+-]?[\d_]+)?)$/i;
+
 type DecimalInput = ConstructorParameters<typeof BigNumber>[0];
 
 interface DecimalSumConstructor {
@@ -40,7 +44,7 @@ export function sumDecimal(
     // Adjacent decimal words can be aligned exactly in both engines. The reference
     // uses a bounded alignment window for distant exponents, which can affect cancellation.
     if (
-      (term.isZero() && typeof input === 'string') ||
+      (term.isZero() && typeof input === 'string' && !exactZeroLiteral.test(input)) ||
       (!total.isZero() && !term.isZero() && Math.abs(total.e - term.e) > 7)
     ) {
       return sumWithBoundedAlignment(Constructor, inputs, reference);
