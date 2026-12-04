@@ -924,6 +924,7 @@ import { createHypot, createSelectedHypot } from '../arithmetic/hypot.js';
 import {
   createDistance,
   pointLineCrossNormSquared,
+  orderedEuclideanDistance,
   pointLineDistance2d,
   mapPairwiseDistances,
 } from '../geometry/distance.js';
@@ -4342,6 +4343,7 @@ export const factory_compatBridge = {
   compatFactoryExports,
   pointLineDistance2d,
   pointLineCrossNormSquared,
+  orderedEuclideanDistance,
   createIntersection3d,
   partitionSelectInPlace,
   string: createSelectedString({ typed: createTyped(factoryScope) }),

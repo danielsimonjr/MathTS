@@ -72,6 +72,24 @@ export function pointLineCrossNormSquared<T>(
   return add(add(multiply(crossX, crossX), multiply(crossY, crossY)), multiply(crossZ, crossZ));
 }
 
+/** Evaluate the ordered square-and-sum distance for scalar types. */
+export function orderedEuclideanDistance<T>(
+  x: readonly T[],
+  y: readonly T[],
+  add: ScalarOperation<T | number>,
+  subtract: ScalarOperation<T>,
+  multiply: ScalarOperation<T>,
+  sqrt: (value: T | number) => T | number,
+  size = x.length
+): T | number {
+  let result: T | number = 0;
+  for (let i = 0; i < size; i++) {
+    const diff = subtract(x[i], y[i]);
+    result = add(multiply(diff, diff), result);
+  }
+  return sqrt(result);
+}
+
 export const createDistance = /* #__PURE__ */ factory(
   name,
   dependencies,
@@ -396,23 +414,15 @@ export const createDistance = /* #__PURE__ */ factory(
       return a;
     }
 
-    function _pairwise(a: MathNumericType[][]): boolean {
-      // Checks for valid arguments passed to mapPairwiseDistances.
-      if (a[0].length === 2 && _isNumber(a[0][0]) && _isNumber(a[0][1])) {
-        return !a.some(
-          (point) => point.length !== 2 || !_isNumber(point[0]) || !_isNumber(point[1])
-        );
-      }
-      if (a[0].length === 3 && _isNumber(a[0][0]) && _isNumber(a[0][1]) && _isNumber(a[0][2])) {
-        return !a.some(
-          (point) =>
-            point.length !== 3 ||
-            !_isNumber(point[0]) ||
-            !_isNumber(point[1]) ||
-            !_isNumber(point[2])
-        );
-      }
-      return false;
+    function _pairwise(points: MathNumericType[][]): boolean {
+      const dimension = points[0].length;
+      return (
+        (dimension === 2 || dimension === 3) &&
+        hasNumericCoordinates(points[0], dimension) &&
+        !points.some(
+          (point) => point.length !== dimension || !hasNumericCoordinates(point, dimension)
+        )
+      );
     }
 
     function _distancePointLine2D(
@@ -551,12 +561,15 @@ export const createDistance = /* #__PURE__ */ factory(
       ) {
         return bigHypot(diffs as (number | CoreBigNumber)[]) as unknown as MathNumericType;
       }
-      let result: MathNumericType = 0;
-      for (let i = 0; i < vectorSize; i++) {
-        const diff = subtractScalar(x[i], y[i]);
-        result = addScalar(multiplyScalar(diff, diff), result);
-      }
-      return sqrt(result);
+      return orderedEuclideanDistance(
+        x,
+        y,
+        addScalar,
+        subtractScalar,
+        multiplyScalar,
+        sqrt,
+        vectorSize
+      );
     }
   }
 );
