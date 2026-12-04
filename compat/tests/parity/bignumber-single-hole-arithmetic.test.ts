@@ -97,3 +97,33 @@ it('matches signed products for a leading coefficient hole followed by dense wor
     }
   }
 });
+
+it('matches arithmetic with a missing leading coefficient word and signed zero', () => {
+  const compatMath = compat.create(compat.all);
+  const referenceMath = mathjs.create(mathjs.all);
+  for (const precision of [1, 6, 7, 8, 12, 64]) {
+    for (const rounding of [0, 1, 2, 3, 4, 5, 6, 7, 8] as const) {
+      const settings = { precision, rounding, minE: -60, maxE: 60 };
+      const Actual = compatMath.BigNumber.clone(settings);
+      const Reference = Reflect.get(referenceMath, 'BigNumber').clone(settings);
+      for (const input of ['1234567890123456', '-9.123456789e-50', '8.123456789e50']) {
+        const actual = new Actual(input);
+        const expected = new Reference(input);
+        delete actual.d![0];
+        delete expected.d[0];
+        for (const zero of ['0', '-0']) {
+          for (const operation of ['plus', 'minus', 'times'] as const) {
+            const result = actual[operation](compatMath.bignumber(zero)) as unknown as InstanceType<
+              typeof Actual
+            >;
+            const oracle = expected[operation](referenceMath.bignumber(zero));
+            expect(
+              [result.valueOf(), result.s, result.e, result.d, result.constructor === Actual],
+              [precision, rounding, input, zero, operation].join(' ')
+            ).toEqual([oracle.valueOf(), oracle.s, oracle.e, oracle.d, true]);
+          }
+        }
+      }
+    }
+  }
+});
