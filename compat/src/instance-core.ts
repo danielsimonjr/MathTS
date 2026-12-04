@@ -891,7 +891,7 @@ export function createCompatInstance(
 
   // The overlay decision diffs every config key. Each wrapped call used to repeat that
   // diff (a Set per call, #889); it now recomputes only after config() changes the config.
-  const constantOwners = { ...numericConstantFactories };
+  const constantOwners = { ...constantFactories };
   let configGeneration = 0;
   let decidedGeneration = -1;
   let overlayNeeded = createdWithCustomConfig;
@@ -918,9 +918,9 @@ export function createCompatInstance(
         current.number !== previous.number || current.precision !== previous.precision;
       for (const [key, read] of Object.entries(constantReaders)) {
         if (Object.isFrozen(instance)) continue;
-        if (Object.hasOwn(numericConstantFactories, key)) {
-          const name = key as keyof typeof numericConstantFactories;
-          if (constantOwners[name] !== numericConstantFactories[name]) continue;
+        if (Object.hasOwn(constantFactories, key)) {
+          const name = key as keyof typeof constantFactories;
+          if (constantOwners[name] !== constantFactories[name]) continue;
           const descriptor = Object.getOwnPropertyDescriptor(instance, key);
           // Replacing an existing accessor puts the instance in V8 dictionary mode.
           if (descriptor?.set || (descriptor && !descriptor.configurable)) instance[key] = read();
@@ -2134,8 +2134,7 @@ export function createCompatInstance(
     const readConstant = Object.hasOwn(constantReaders, key) ? constantReaders[key] : undefined;
     if (readConstant) {
       const initial = deferInvalidPrecision ? flat[key] : readConstant();
-      if (Object.hasOwn(numericConstantFactories, key))
-        defineInstanceConstant(instance, key, initial);
+      if (Object.hasOwn(constantFactories, key)) defineInstanceConstant(instance, key, initial);
       else
         Object.defineProperty(instance, key, {
           value: initial,
@@ -2337,8 +2336,8 @@ export function createCompatInstance(
   return instance as unknown as MathInstance;
 }
 
-/** Built-in numeric factories that MathJS reinstalls on configuration events. */
-const numericConstantFactories = {
+/** Built-in constant factories that MathJS reinstalls on configuration events. */
+const constantFactories = {
   e: allFactories.createE,
   pi: allFactories.createPi,
   phi: allFactories.createPhi,
@@ -2351,6 +2350,7 @@ const numericConstantFactories = {
   SQRT2: allFactories.createSQRT2,
   NaN: allFactories.createNaN,
   Infinity: allFactories.createInfinity,
+  i: allFactories.createI,
 };
 
 function defineInstanceConstant(
