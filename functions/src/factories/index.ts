@@ -476,7 +476,7 @@ import { createMatrixFromColumns } from '../matrix/matrixFromColumns.js';
 import { createMatrixFromRows } from '../matrix/matrixFromRows.js';
 import { createCount } from '../matrix/count.js';
 import { createTrace } from '../matrix/trace.js';
-import { createDet } from '../matrix/det.js';
+import { unscaledDet, createDet } from '../matrix/det.js';
 import {
   acceleratedDet,
   acceleratedInv,
@@ -4234,6 +4234,7 @@ const mathjsDispatchXgcd = /* #__PURE__ */ createSelectedXgcd({
 
 /** Internal host bindings for the mathjs compatibility package. */
 export const factory_compatBridge = {
+  unscaledDet,
   rungeKuttaTableau,
   mapPairwiseDistances,
   rankFactorizationPinv,

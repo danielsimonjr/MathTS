@@ -14,6 +14,7 @@ import {
   formatGeneric as format,
   notSquareError,
 } from '@danielsimonjr/mathts-core/internal';
+import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
 import { jsGreater } from './js-operators.js';
 import {
   factory,
@@ -43,63 +44,8 @@ interface DetDependencies {
 export const createDet: LinalgFactory = /* #__PURE__ */ factory(
   'det',
   ['typed', 'matrix', 'subtractScalar', 'multiply', 'divideScalar', 'isZero', 'unaryMinus'],
-  ({
-    typed,
-    matrix,
-    subtractScalar,
-    multiply,
-    divideScalar,
-    isZero,
-    unaryMinus,
-  }: DetDependencies) => {
-    // The parameter has the name of the mathjs source: an engine that names the expression in
-    // a TypeError (JavaScriptCore) gives the text of mathjs for an empty sparse matrix.
-    function det(matrix: Scalar[][], rows: number): Scalar {
-      if (rows === 1) {
-        return clone(matrix[0][0]);
-      } else if (rows === 2) {
-        return subtractScalar(
-          multiply(matrix[0][0], matrix[1][1]),
-          multiply(matrix[1][0], matrix[0][1])
-        );
-      } else {
-        let negated = false;
-        const rowIndices = new Array<number>(rows).fill(0).map((_, i) => i);
-        for (let k = 0; k < rows; k++) {
-          let k_ = rowIndices[k];
-          if (isZero(matrix[k_][k])) {
-            let _k: number;
-            for (_k = k + 1; _k < rows; _k++) {
-              if (!isZero(matrix[rowIndices[_k]][k])) {
-                k_ = rowIndices[_k];
-                rowIndices[_k] = rowIndices[k];
-                rowIndices[k] = k_;
-                negated = !negated;
-                break;
-              }
-            }
-            if (_k === rows) return matrix[k_][k];
-          }
-          const piv = matrix[k_][k];
-          const piv_ = k === 0 ? 1 : matrix[rowIndices[k - 1]][k - 1];
-          for (let i = k + 1; i < rows; i++) {
-            const i_ = rowIndices[i];
-            for (let j = k + 1; j < rows; j++) {
-              matrix[i_][j] = divideScalar(
-                subtractScalar(
-                  multiply(matrix[i_][j], piv),
-                  multiply(matrix[i_][k], matrix[k_][j])
-                ),
-                piv_
-              );
-            }
-          }
-        }
-        const d = matrix[rowIndices[rows - 1]][rows - 1];
-        return negated ? unaryMinus(d) : d;
-      }
-    }
-
+  (operations: DetDependencies) => {
+    const { typed, matrix } = operations;
     return typed('det', {
       any: function (x: unknown) {
         return clone(x);
@@ -132,7 +78,11 @@ export const createDet: LinalgFactory = /* #__PURE__ */ factory(
             const rows = size[0];
             const cols = size[1];
             if (rows === cols) {
-              return det(m.clone().valueOf() as Scalar[][], rows);
+              return factory_compatBridge.unscaledDet(
+                m.clone().valueOf() as Scalar[][],
+                rows,
+                operations
+              );
             }
             if (cols === 0) {
               return 1;
