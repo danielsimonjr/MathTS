@@ -906,7 +906,7 @@ export function createCompatInstance(
           Complex: instanceSymbols.Complex,
           Fraction: mathjsFractionClass,
           DenseMatrix: compatMatrixConstructors.DenseMatrix,
-          SparseMatrix: compatMatrixConstructors.SparseMatrix,
+          SparseMatrix: instanceMatrixCtors.SparseMatrix,
           Unit: localUnits.Unit,
         },
         mathjsStatisticsOverrides({
@@ -1810,7 +1810,7 @@ export function createCompatInstance(
         BigNumber: instanceBigNumberClass,
         Fraction: instance.Fraction,
         DenseMatrix: compatMatrixConstructors.DenseMatrix,
-        SparseMatrix: compatMatrixConstructors.SparseMatrix,
+        SparseMatrix: instanceMatrixCtors.SparseMatrix,
       };
       const equalScalar = factories.createEqualScalar(
         scope as Parameters<typeof factories.createEqualScalar>[0]

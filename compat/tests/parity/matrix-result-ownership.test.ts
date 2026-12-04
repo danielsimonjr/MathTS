@@ -120,6 +120,17 @@ it('selects the instance or operand class for logical and matrix transformations
     const owner = (api: object, kind = 'DenseMatrix') => Reflect.get(api, kind);
     checkOwner(call(q, 'and', boolean, dense), owner(q));
     checkOwner(call(q, 'and', dense, boolean), owner(p));
+    const right = call(p, 'sparse', [
+      [0, 0],
+      [0, 0],
+    ]);
+    for (const name of ['larger', 'equal', 'compare']) {
+      const comparison = call(q, name, sparse, right);
+      const constructor = owner(name === 'compare' ? p : q, 'SparseMatrix');
+      checkOwner(comparison, constructor);
+      expect(Object.getPrototypeOf(comparison)).toBe(Reflect.get(constructor, 'prototype'));
+    }
+    checkOwner(sparse, owner(p, 'SparseMatrix'));
     checkOwner(call(q, 'diag', dense), owner(q));
     checkOwner(call(q, 'diag', square), owner(p));
     checkOwner(call(q, 'diag', sparse), owner(p, 'SparseMatrix'));
