@@ -361,6 +361,15 @@ class CompatBigNumber extends NativeBigNumber {
     return new this(x.pow(y));
   }
 
+  override pow(exponent: Parameters<NativeBigNumber['pow']>[0]): CompatBigNumber {
+    const Ctor = this.constructor as typeof CompatBigNumber;
+    const power = NativeBigNumber.from(exponent);
+    if (this.isZero() || power.isZero() || !this.isFinite() || !power.isFinite()) {
+      return CompatBigNumber.pow.call(Ctor, this, power);
+    }
+    return new Ctor(super.pow(exponent));
+  }
+
   override isNegative(): boolean {
     return super.isNegative() || negativeZeros.has(this);
   }

@@ -234,9 +234,9 @@ export function createCompatBigNumberTrigWrap(
 }
 
 /**
- * Evaluate BigNumber powers at the base constructor's precision. Use the native
- * integer power path for safe integer exponents and retain Decimal rounding for
- * the other exponent cases.
+ * Evaluate BigNumber powers at the base constructor's precision. Use native
+ * MathTS for safe integer exponents and terminal values, and preserve Decimal
+ * rounding in the remaining exponent cases.
  *
  * @param x - The base.
  * @param y - The exponent.
@@ -252,8 +252,13 @@ export function compatDecimalPow(
   const resultCtor = ctorOfOperand(x, CompatBigNumber);
   const base = compatDecimalText(x);
   const exponent = compatDecimalText(y);
+  const terminal = /^(?:NaN|[+-]?(?:Infinity|0))$/;
   return runWithConfig({ ...config, precision }, () => {
-    if (y.isInteger() && Number.isSafeInteger(Number(exponent))) {
+    if (
+      terminal.test(base) ||
+      terminal.test(exponent) ||
+      (y.isInteger() && Number.isSafeInteger(Number(exponent)))
+    ) {
       instanceConfigScope.enter();
       try {
         return CompatBigNumber.pow.call(resultCtor as typeof CompatBigNumber, base, exponent);
