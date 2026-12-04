@@ -932,7 +932,7 @@ for (const op of ['add', 'subtract', 'multiply', 'divide'] as const) {
         return new Ctor(
           productSign * ((leftHole ? !other.isFinite() : other.isZero()) ? 0 : Infinity)
         );
-      if (op === 'multiply') return new Ctor(other.isFinite() ? productSign * 0 : NaN);
+      if (op === 'multiply') return new Ctor(other.isFinite() ? (productSign < 0 ? -0 : 0) : NaN);
       const otherSign = leftHole && op === 'subtract' ? -other.s : other.s;
       const holeSign = rightHole && op === 'subtract' ? -sign : sign;
       if (!other.isZero()) {
@@ -942,7 +942,7 @@ for (const op of ['add', 'subtract', 'multiply', 'divide'] as const) {
         );
       }
       if (otherSign !== holeSign) return new Ctor(Ctor.rounding === 3 ? -0 : 0);
-      if (rightHole) return new Ctor(otherSign * 0);
+      if (rightHole) return new Ctor(otherSign < 0 ? -0 : 0);
       const copy = new Ctor(sign);
       copy.e = hole.e;
       delete copy.d![0];
