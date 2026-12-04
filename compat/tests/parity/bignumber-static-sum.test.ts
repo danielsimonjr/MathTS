@@ -5,6 +5,13 @@ import * as mathjs from 'mathjs';
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
 import Decimal from 'decimal.js';
 
+const nativeOnly = new Proxy(Decimal, {
+  get(target, key, receiver) {
+    if (key === 'clone') throw new Error('Unexpected fallback for a native special value');
+    return Reflect.get(target, key, receiver);
+  },
+});
+
 it('sums decimals at their constructor precision, including cancellation and signed zero', () => {
   const actual = compat.create(compat.all).BigNumber;
   const expected = Reflect.get(mathjs.create(mathjs.all), 'BigNumber');
@@ -42,12 +49,6 @@ it('sums decimals at their constructor precision, including cancellation and sig
 it('uses native special-value addition with the Decimal constructor’s input order', () => {
   const actual = compat.BigNumber.clone({ precision: 3 });
   const expected = Reflect.get(mathjs, 'BigNumber').clone({ precision: 3 });
-  const nativeOnly = new Proxy(Decimal, {
-    get(target, key, receiver) {
-      if (key === 'clone') throw new Error('Unexpected fallback for a native special value');
-      return Reflect.get(target, key, receiver);
-    },
-  });
   expect(
     factory_compatBridge
       .sumDecimal(compat.BigNumber, [1, Infinity, -Infinity], nativeOnly)
@@ -79,4 +80,29 @@ it('uses native special-value addition with the Decimal constructor’s input or
   } finally {
     NativeBigNumber.config(nativeConfig);
   }
+});
+
+it('keeps exact zero literals native and underflowed nonzero literals on bounded alignment', () => {
+  for (const literal of [
+    '0',
+    '+0',
+    '-0',
+    '0.000',
+    '-00_0.0_0E+3_2',
+    '-0e22222',
+    '0x0',
+    '-0b0',
+    '0o0',
+    '-0x0.0p-7',
+  ]) {
+    const sum = factory_compatBridge.sumDecimal(compat.BigNumber, [-0, literal], nativeOnly);
+    expect(new compat.BigNumber(sum).valueOf()).toBe(
+      Reflect.get(mathjs, 'BigNumber').sum(-0, literal).valueOf()
+    );
+  }
+  const input = '-1e-9000000000000001';
+  expect(() => factory_compatBridge.sumDecimal(compat.BigNumber, [0, input], nativeOnly)).toThrow(
+    'Unexpected fallback'
+  );
+  expect(compat.BigNumber.sum(0, input).valueOf()).toBe('-0');
 });
