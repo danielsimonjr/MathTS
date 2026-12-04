@@ -1,6 +1,7 @@
 import type { TypedFunction, UnitInstance } from '@danielsimonjr/mathts-core';
-import type { median, mode } from '@danielsimonjr/mathts-functions';
+import type { BridgeMatrix, median, mode } from '@danielsimonjr/mathts-functions';
 import type { BigNumber } from './bignumber.js';
+import type { Matrix } from './named-symbols.js';
 import type {
   CollectionMatrix,
   MathArray,
@@ -16,6 +17,18 @@ type MeanScalar<T extends MathScalarType> = T extends number | bigint
       ? UnitInstance
       : MathScalarType;
 
+type MeanAxis = number | BigNumber;
+type PositiveIntegerAxis<Axis extends MeanAxis> = Axis extends number
+  ? `${Axis}` extends `${bigint}`
+    ? `${Axis}` extends '0' | `-${string}`
+      ? never
+      : Axis
+    : never
+  : never;
+
+type MatrixMeanResult<T extends MathScalarType, Axis extends MeanAxis> =
+  Matrix<MeanScalar<T>> | ([Axis] extends [PositiveIntegerAxis<Axis>] ? never : MeanScalar<T>);
+
 /** Mean preserves decimal and unit values and reduces the rank along a selected axis. */
 export type CompatMean = {
   <T extends MathScalarType>(first: T, ...rest: T[]): MeanScalar<T>;
@@ -29,6 +42,13 @@ export type CompatMean = {
     values: MathArray<T>,
     axis: number | BigNumber
   ): MeanScalar<T> | MathArray<MeanScalar<T>>;
+  // A successful positive axis reduction needs rank >= 2 and keeps matrix storage.
+  // Axis zero and runtime axes, including BigNumber values, may reduce a vector to a scalar.
+  <T extends MathScalarType, Axis extends MeanAxis = MeanAxis>(
+    values: CollectionMatrix<T>,
+    axis: Axis
+  ): MatrixMeanResult<T, Axis>;
+  <Axis extends MeanAxis>(values: BridgeMatrix, axis: Axis): MatrixMeanResult<MathScalarType, Axis>;
   (values: MathCollection, axis: number | BigNumber): MathScalarType | MathCollection;
 } & typeof import('@danielsimonjr/mathts-functions').mean;
 

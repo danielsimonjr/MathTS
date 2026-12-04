@@ -29,6 +29,7 @@ import {
   fraction,
   matrix as makeMatrix,
   matrixFromRows,
+  mean,
   row,
   column,
   matrixFromColumns,
@@ -38,6 +39,7 @@ import {
   type BigNumber,
   type MathArray,
   type MathCollection,
+  type MathScalarType,
   type MathType,
   unit,
   type Matrix,
@@ -182,6 +184,45 @@ export const meanColumns: number[] = create(all).mean(
   ],
   bignumber(0)
 );
+
+// A positive literal axis can only succeed for a matrix of rank two or higher.
+export const meanMatrixRows: Matrix<number> = mean(numericMatrix, 1);
+export const meanInlineMatrix: Matrix<MathScalarType> = mean(makeMatrix([[1, 2]]), 1);
+export const meanSparseRows: Matrix<number> = configured.mean(
+  configured.matrix(matrixNumbers, 'sparse'),
+  1
+);
+export const meanUntypedSparseRows: Matrix<MathScalarType> = mean(
+  sparse([
+    [1, 2],
+    [3, 4],
+  ]),
+  1
+);
+export const meanCube: Matrix<BigNumber> = mean(makeMatrix([[[bignumber(3)]]]), 2);
+
+export function meanDynamicAxis(values: Matrix<number>, axis: number | BigNumber) {
+  const result: number | Matrix<number> = mean(values, axis);
+  // @ts-expect-error An axis supplied at runtime may produce a scalar.
+  const matrixOnly: Matrix<number> = result;
+  // @ts-expect-error Reducing a matrix does not produce a JavaScript array.
+  const arrayResult: number[] = result;
+  void [matrixOnly, arrayResult];
+  return result;
+}
+
+export function meanAxisUnion(values: Matrix<number>, axis: 0 | 1) {
+  const result: number | Matrix<number> = configured.mean(values, axis);
+  // @ts-expect-error Axis zero can reduce a vector to a scalar.
+  const matrixOnly: Matrix<number> = result;
+  void matrixOnly;
+  return result;
+}
+
+export const meanVectorOnZero: number | Matrix<number> = mean(makeMatrix([1, 2]), 0);
+export const meanBigNumberAxis: number | Matrix<number> = mean(numericMatrix, bignumber(1));
+// @ts-expect-error The BigNumber type does not encode its numeric value.
+export const meanBigNumberAxisMatrixOnly: Matrix<number> = mean(numericMatrix, bignumber(1));
 
 export const numerator: bigint = num(fraction(-3, 4));
 export const denominator: bigint = create(all).den(bignumber('-0.75'));
