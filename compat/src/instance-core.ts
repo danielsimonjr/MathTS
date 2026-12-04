@@ -1773,12 +1773,14 @@ export function createCompatInstance(
     definePrototypeAccessor(
       level,
       key,
-      isLazy(key, value)
-        ? () =>
-            SELF_SCOPED_FUNCTION_KEYS.has(key)
-              ? value
-              : buildWrapper(key, value as (...args: unknown[]) => unknown)
-        : () => value,
+      Object.hasOwn(allFactories, key)
+        ? () => allFactories[key as keyof typeof allFactories]
+        : isLazy(key, value)
+          ? () =>
+              SELF_SCOPED_FUNCTION_KEYS.has(key)
+                ? value
+                : buildWrapper(key, value as (...args: unknown[]) => unknown)
+          : () => value,
       instance
     );
   });
