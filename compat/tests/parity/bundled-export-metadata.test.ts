@@ -101,6 +101,24 @@ it('matches named expression, unit, and BigNumber function arity', () => {
   }
 });
 
+it('exposes the text comparison signatures from the instance kernel', () => {
+  const actual = compat.create(compat.all);
+  const expected = mathjs.create(mathjs.all);
+  for (const name of ['compareText', 'equalText'] as const) {
+    expect(Object.keys(Reflect.get(actual[name], 'signatures'))).toEqual(
+      Object.keys(Reflect.get(expected[name], 'signatures'))
+    );
+  }
+  const compare = Reflect.get(actual.compareText, 'signatures');
+  const oracleCompare = Reflect.get(expected.compareText, 'signatures');
+  expect(compare['any,DenseMatrix']('b', actual.matrix(['a', 'b'])).toJSON()).toEqual(
+    oracleCompare['any,DenseMatrix']('b', expected.matrix(['a', 'b'])).toJSON()
+  );
+  const equal = Reflect.get(actual.equalText, 'signatures');
+  const oracleEqual = Reflect.get(expected.equalText, 'signatures');
+  expect(equal['any,any']('b', ['a', 'b'])).toEqual(oracleEqual['any,any']('b', ['a', 'b']));
+});
+
 it('matches the arity of named formatters', () => {
   for (const name of ['bin', 'oct', 'hex', 'format', 'string', 'print'] as const) {
     expect(Object.getOwnPropertyDescriptor(compat[name], 'length'), name).toEqual(
@@ -166,6 +184,24 @@ it('matches named matrix and factorial adapter arity', () => {
       Object.getOwnPropertyDescriptor(Reflect.get(mathjs, name), 'length')
     );
   }
+});
+
+it('shares the instance random seed across direct signatures and guarded calls', () => {
+  const config = { randomSeed: 'instance-random-signature' };
+  const actual = compat.create(compat.all, config);
+  const expected = mathjs.create(mathjs.all, config);
+  const signatures = Reflect.get(actual.random, 'signatures');
+  const oracle = Reflect.get(expected.random, 'signatures');
+  expect(Object.keys(signatures)).toEqual(Object.keys(oracle));
+  expect(signatures.number(4)).toBe(oracle.number(4));
+  expect(actual.random()).toBe(expected.random());
+  expect(signatures['Array,number,number']([2], 1, 3)).toEqual(
+    oracle['Array,number,number']([2], 1, 3)
+  );
+  expect(() => Reflect.apply(actual.random, undefined, [actual.bignumber(1)])).toThrow(
+    /actual: BigNumber/
+  );
+  expect(() => Reflect.apply(actual.random, undefined, [1, 2, 3])).toThrow(/Too many arguments/);
 });
 
 it('matches named set arity before and after dispatch', () => {
