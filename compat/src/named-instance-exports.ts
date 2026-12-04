@@ -23,7 +23,7 @@ import type { BoundInstanceConfig } from './compat-types.js';
 export { moduleDefaults } from './named-compat-defaults.js';
 import { moduleDefaults } from './named-compat-defaults.js';
 import { instanceSymbols } from './instance-symbols.js';
-import { setFunctionMetadata } from './function-metadata.js';
+import { defineLazyTypedSurface, setFunctionMetadata } from './function-metadata.js';
 import { arityDescriptor, NEW_OPERATOR_MESSAGE } from './constructors-without-new.js';
 import { defaultInstanceClass } from './default-instance-class.js';
 
@@ -75,7 +75,11 @@ export const evaluateWithOptions = /* #__PURE__ */ forwardExpression(
 ) as MathInstance['evaluateWithOptions'];
 
 /** Compile an expression or a collection in the default compatibility instance. */
-const compile = /* #__PURE__ */ forwardExpression('compile') as MathInstance['compile'];
+const compile: MathInstance['compile'] = /* #__PURE__ */ (() => {
+  const forward = forwardExpression('compile') as MathInstance['compile'];
+  defineLazyTypedSurface(forward, () => getDefaultInstance().compile as object);
+  return forward;
+})();
 
 /** Compile with explicit policy options on the default compatibility instance. */
 export const namedCompileExpr = /* #__PURE__ */ forwardExpression(
