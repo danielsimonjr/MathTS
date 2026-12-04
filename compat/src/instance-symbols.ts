@@ -1,4 +1,8 @@
-import type { TypedNodeConstructors } from './expression-types.js';
+import type {
+  CompatParenthesisNode,
+  CompatRangeNode,
+  TypedNodeConstructors,
+} from './expression-types.js';
 import { createCompatResultSet } from './compat-result-set.js';
 import { defaultSparseBignumber } from './compat-instance-bignumber-source.js';
 import { compatJsonTag } from './json-type-key.js';
@@ -228,7 +232,13 @@ const checkNames = [
   'isSymbolNode',
 ] as const;
 
-type CompatChecks = Pick<typeof factory_compatBridge.checks, (typeof checkNames)[number]>;
+type CompatChecks = Pick<
+  typeof factory_compatBridge.checks,
+  Exclude<(typeof checkNames)[number], 'isParenthesisNode' | 'isRangeNode'>
+> & {
+  isParenthesisNode(value: unknown): value is CompatParenthesisNode;
+  isRangeNode(value: unknown): value is CompatRangeNode;
+};
 
 const compatChecks = Object.fromEntries(
   checkNames.map((name) => [name, checks[name]])

@@ -1,6 +1,8 @@
 import type {
   CompatConstantNode,
   CompatOperatorNode,
+  CompatParenthesisNode,
+  CompatRangeNode,
   CompatSymbolNode,
   ConstantValue,
   MathNode,
@@ -287,8 +289,14 @@ export type OperatorNode<
   TArgs extends MathNode[] = MathNode[],
 > = CompatOperatorNode<TOp, TFn, TArgs>;
 export const OperatorNode: Symbols['OperatorNode'] = /* #__PURE__ */ namedAstClass('OperatorNode');
+export type ParenthesisNode<TContent extends MathNode = MathNode> = CompatParenthesisNode<TContent>;
 export const ParenthesisNode: Symbols['ParenthesisNode'] =
   /* #__PURE__ */ namedAstClass('ParenthesisNode');
+export type RangeNode<
+  TStart extends MathNode = MathNode,
+  TEnd extends MathNode = MathNode,
+  TStep extends MathNode = MathNode,
+> = CompatRangeNode<TStart, TEnd, TStep>;
 export const RangeNode: Symbols['RangeNode'] = /* #__PURE__ */ namedAstClass('RangeNode');
 export const RelationalNode: Symbols['RelationalNode'] =
   /* #__PURE__ */ namedAstClass('RelationalNode');

@@ -2,6 +2,9 @@ import {
   all,
   ConstantNode,
   OperatorNode,
+  ParenthesisNode,
+  RangeNode,
+  isRangeNode,
   type OperatorNodeMap,
   type OperatorNodeFn,
   type OperatorNodeOp,
@@ -61,3 +64,17 @@ export const typedOperator: OperatorNode<'+', 'add', [ConstantNode, SymbolNode]>
   negation.cloneDeep().args[0];
 export const operatorName: OperatorNodeOp = addition.op;
 export const operandName: string = typedOperator.args[1].name;
+
+const interval: RangeNode<ConstantNode, SymbolNode, ConstantNode> = new RangeNode(
+  numeric,
+  symbol,
+  numeric
+);
+const grouped = new configured.ParenthesisNode(interval);
+export const groupedRange: ParenthesisNode<typeof interval> = grouped.cloneDeep();
+export const nullableStep: ConstantNode | null = groupedRange.content.step;
+export function rangeEnd(value: unknown): MathNode | undefined {
+  return configured.isParenthesisNode(value) && isRangeNode(value.content)
+    ? value.content.end
+    : undefined;
+}
