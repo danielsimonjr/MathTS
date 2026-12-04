@@ -32,7 +32,7 @@
  * `MapIterator`).
  *
  * Options:
- *   --module-resolution=<Bundler|NodeNext>  Consumer resolution mode. Default: Bundler.
+ *   --module-resolution=<Bundler|NodeNext|both>  TypeScript modes to check. Default: Bundler.
  *   --packages=<dir,dir>                    Limit to these workspace directories.
  *   --skip-build                            Use the existing dist folders.
  *   --keep                                  Keep the temporary directory.
@@ -45,7 +45,13 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 
 import { basename, dirname, join } from 'node:path';
 import { repoRoot, workspaceDirs } from './workspaces.mjs';
 import { browserBundleProblems, loadProblems } from './consumer-checks.mjs';
-import { entrySpecifiers, installInto, makeScratch, readEntryPolicy } from './consumer-env.mjs';
+import {
+  entrySpecifiers,
+  installInto,
+  makeScratch,
+  readEntryPolicy,
+  runTsc,
+} from './consumer-env.mjs';
 import { fenceProblems } from './readme-fences.mjs';
 
 /**
@@ -242,10 +248,11 @@ const option = (name) => args.find((a) => a.startsWith(`--${name}=`))?.split('='
 const flag = (name) => args.includes(`--${name}`);
 
 const resolution = option('module-resolution') ?? 'Bundler';
-if (!['Bundler', 'NodeNext'].includes(resolution)) {
+if (!['Bundler', 'NodeNext', 'both'].includes(resolution)) {
   console.error(`consumer-typecheck: unknown --module-resolution=${resolution}`);
   process.exit(2);
 }
+const resolutions = resolution === 'both' ? ['Bundler', 'NodeNext'] : [resolution];
 const onlyDirs = option('packages')?.split(',');
 
 const isWindows = process.platform === 'win32';
@@ -257,6 +264,32 @@ const isWindows = process.platform === 'win32';
  */
 function run(cmd, argv, cwd) {
   execFileSync(cmd, argv, { cwd, stdio: 'inherit', shell: isWindows });
+}
+
+function checkDeclarations(consumer, project, mode, lineNames) {
+  console.log(`consumer-typecheck: checking declarations with moduleResolution ${mode}`);
+  const diagnostics = runTsc(consumer, project).map((d) => {
+    const line = Number(d.match(/^callable\.ts\((\d+),/)?.[1]);
+    const name = lineNames.get(line);
+    return name ? `${d}\n  -> ${name} is a function at runtime but not callable in its .d.ts` : d;
+  });
+  const hits = new Map(KNOWN_ERRORS.map((k) => [k, 0]));
+  const unexpected = diagnostics.filter((d) => {
+    const known = KNOWN_ERRORS.find(
+      (k) => d.startsWith(`node_modules/${k.pkg}/`) && d.includes(`error ${k.code}:`)
+    );
+    if (known) hits.set(known, hits.get(known) + 1);
+    return !known;
+  });
+  for (const [k, n] of hits) {
+    if (n > 0)
+      console.log(`consumer-typecheck [${mode}]: known ${k.code} x${n} in ${k.pkg} (${k.reason})`);
+    else
+      console.warn(
+        `consumer-typecheck [${mode}]: WARNING known entry ${k.pkg} ${k.code} no longer matches; remove it`
+      );
+  }
+  return unexpected.map((diagnostic) => `[${mode}] ${diagnostic}`);
 }
 
 const packages = workspaceDirs()
@@ -306,27 +339,9 @@ try {
       .map(([sub]) => (sub === '.' ? pkg.name : `${pkg.name}/${sub.slice(2)}`));
   });
 
-  const nodeNext = resolution === 'NodeNext';
   const files = {
     'package.json': JSON.stringify(
       { name: 'mathts-consumer', private: true, type: 'module' },
-      null,
-      2
-    ),
-    'tsconfig.json': JSON.stringify(
-      {
-        compilerOptions: {
-          strict: true,
-          skipLibCheck: false,
-          noEmit: true,
-          target: 'ES2022',
-          lib: ['ESNext', 'DOM'],
-          module: nodeNext ? 'NodeNext' : 'ESNext',
-          moduleResolution: resolution,
-          types: ['node'],
-        },
-        files: ['index.ts', 'callable.ts', 'returns.ts'],
-      },
       null,
       2
     ),
@@ -358,6 +373,27 @@ try {
       files['index.ts'] += `\nimport './${name}.mjs';\n`;
     }
   }
+  const projects = resolutions.map((mode, index) => {
+    const project = index === 0 ? 'tsconfig.json' : 'tsconfig.nodenext.json';
+    files[project] = JSON.stringify(
+      {
+        compilerOptions: {
+          strict: true,
+          skipLibCheck: false,
+          noEmit: true,
+          target: 'ES2022',
+          lib: ['ESNext', 'DOM'],
+          module: mode === 'NodeNext' ? 'NodeNext' : 'ESNext',
+          moduleResolution: mode,
+          types: ['node'],
+        },
+        files: ['index.ts', 'callable.ts', 'returns.ts'],
+      },
+      null,
+      2
+    );
+    return { mode, project };
+  });
   mkdirSync(consumer);
   for (const [name, text] of Object.entries(files)) writeFileSync(join(consumer, name), text);
 
@@ -387,41 +423,9 @@ try {
   console.log(
     `consumer-typecheck: asserting ${callable.lineNames.size} runtime-function exports are callable`
   );
-  let output = '';
-  try {
-    output = execFileSync('npx', ['--no-install', 'tsc', '-p', '.'], {
-      cwd: consumer,
-      encoding: 'utf8',
-      shell: isWindows,
-    });
-  } catch (err) {
-    output = `${err.stdout ?? ''}${err.stderr ?? ''}`;
-    if (!/error TS\d+/.test(output)) throw err; // tsc itself failed to run
-  }
-  // One diagnostic = a line with "error TSnnnn" plus its indented continuation lines.
-  const diagnostics = output
-    .split(/\r?\n(?=\S)/)
-    .filter((d) => /error TS\d+/.test(d))
-    .map((d) => {
-      const line = Number(d.match(/^callable\.ts\((\d+),/)?.[1]);
-      const name = callable.lineNames.get(line);
-      return name ? `${d}\n  -> ${name} is a function at runtime but not callable in its .d.ts` : d;
-    });
-  const hits = new Map(KNOWN_ERRORS.map((k) => [k, 0]));
-  const unexpected = diagnostics.filter((d) => {
-    const known = KNOWN_ERRORS.find(
-      (k) => d.startsWith(`node_modules/${k.pkg}/`) && d.includes(`error ${k.code}:`)
-    );
-    if (known) hits.set(known, hits.get(known) + 1);
-    return !known;
-  });
-  for (const [k, n] of hits) {
-    if (n > 0) console.log(`consumer-typecheck: known ${k.code} x${n} in ${k.pkg} (${k.reason})`);
-    else
-      console.warn(
-        `consumer-typecheck: WARNING known entry ${k.pkg} ${k.code} no longer matches; remove it`
-      );
-  }
+  const unexpected = projects.flatMap(({ mode, project }) =>
+    checkDeclarations(consumer, project, mode, callable.lineNames)
+  );
   // Load, browser-bundle and README-fence checks.
   const policy = readEntryPolicy();
   const jsEntries = entrySpecifiers(packages);
