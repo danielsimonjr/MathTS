@@ -10,7 +10,13 @@
  * built: it drops the signatures that mathjs does not have, restores the mathjs
  * order, and replaces the implementations whose result differs from mathjs.
  */
-import { BigNumber as NativeBigNumber, Complex, isMatrix } from '@danielsimonjr/mathts-core';
+import {
+  BigNumber as NativeBigNumber,
+  Complex,
+  isBigNumber,
+  isMatrix,
+} from '@danielsimonjr/mathts-core';
+import { reshape as reshapeArray } from '@danielsimonjr/mathts-core/internal';
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
 import { tryDecimalJsBinary } from './mathjs-parity-1787-arithmetic.js';
 import { compatComplexPow } from './mathjs-compat-pow.js';
@@ -23,6 +29,8 @@ import { withMathjsErrors } from './error-mapping.js';
 export interface SignatureContext {
   /** A function of the bundle, resolved at call time. */
   call(name: string, ...args: unknown[]): unknown;
+  /** Read a dependency for an implementation that calls it without a receiver. */
+  resolve(name: string): unknown;
   /** A class of the instance (`Fraction`, `BigNumber`, ...). */
   construct(name: string, ...args: unknown[]): unknown;
   /** A field of the live config of the instance. */
@@ -262,6 +270,29 @@ const SHIFT_ORDER: readonly string[] = [
 const projectSignatureErrors: Replacement = (_context, implementation) =>
   withMathjsErrors(implementation as Implementation);
 
+type ExactReshape = (context: SignatureContext, value: unknown, sizes: unknown[]) => unknown;
+
+function withExactReshapeDimensions(exact: ExactReshape): Replacement {
+  return (context, original) =>
+    withMathjsErrors((value: unknown, sizes: unknown[]) =>
+      sizes.some((dim) => (isBigNumber(dim) || isBigNumberLike(dim)) && String(dim) === '-1')
+        ? exact(context, value, sizes)
+        : (original as (value: unknown, sizes: unknown[]) => unknown)(value, sizes)
+    );
+}
+
+const reshapeArrayWithExactDimensions = withExactReshapeDimensions((context, value, sizes) => {
+  const isInteger = context.resolve('isInteger') as (value: unknown) => boolean;
+  sizes.forEach((size) => {
+    if (!isInteger(size)) throw new TypeError('Invalid size for dimension: ' + (size as number));
+  });
+  return reshapeArray(value as unknown[], sizes as number[]);
+});
+
+const reshapeMatrixWithExactDimensions = withExactReshapeDimensions((_context, value, sizes) =>
+  (value as { reshape(sizes: unknown[], copy: boolean): unknown }).reshape(sizes, true)
+);
+
 function isEmptyStatisticsArray(value: unknown): boolean {
   if (!Array.isArray(value)) return false;
   for (const item of value) {
@@ -309,7 +340,10 @@ const adaptMadSignature: Replacement = (_context, implementation) => (value: unk
 
 const SIGNATURE_EDITS: Readonly<Record<string, SignatureEdit>> = {
   reshape: {
-    replace: { 'Array,Array': projectSignatureErrors, 'Matrix,Array': projectSignatureErrors },
+    replace: {
+      'Array,Array': reshapeArrayWithExactDimensions,
+      'Matrix,Array': reshapeMatrixWithExactDimensions,
+    },
   },
   identity: {
     drop: [

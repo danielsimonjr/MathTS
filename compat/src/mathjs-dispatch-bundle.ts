@@ -124,6 +124,7 @@ export function createMathjsDispatchBundle(
   let bundle: Record<string, unknown> = {};
   const context: SignatureContext = {
     call: (name, ...args) => (bundle[name] as (...callArgs: unknown[]) => unknown)(...args),
+    resolve: (name) => bundle[name],
     construct: (name, ...args) =>
       new (instance[name] as new (...constructArgs: unknown[]) => unknown)(...args),
     config: (key) => (bundle.config as () => Record<string, unknown>)()[key],
