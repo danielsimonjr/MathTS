@@ -1,4 +1,4 @@
-import { createCompatLgamma } from './gamma.js';
+import { createLgammaDispatcher } from './gamma.js';
 import { withMathjsArity } from './constructors-without-new.js';
 import * as mathFunctions from '@danielsimonjr/mathts-functions';
 import { instanceSymbols } from './instance-symbols.js';
@@ -78,7 +78,7 @@ const namedPermutations = /* #__PURE__ */ withMathjsArity(
     )
   )
 );
-const namedLgamma = /* #__PURE__ */ withMathjsArity(/* #__PURE__ */ createCompatLgamma());
+const namedLgamma = /* #__PURE__ */ withMathjsArity(/* #__PURE__ */ createLgammaDispatcher());
 const namedToBest = /* #__PURE__ */ withMathjsArity(
   /* #__PURE__ */ withNamedTypedErrors(
     mathFunctions.factory_compatBridge.toBest as (
