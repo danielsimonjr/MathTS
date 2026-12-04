@@ -1,3 +1,4 @@
+import { withMatrixConstructorSignatures } from './compat-matrix-factory.js';
 /**
  * @danielsimonjr/mathts-compat - mathjs Compatibility Layer
  *
@@ -415,10 +416,12 @@ const CompatSparseMatrix: NamedSparseMatrix =
   /* #__PURE__ */ createNamedSparseMatrix(namedSparseTolerance);
 export { CompatSparseMatrix as SparseMatrix };
 const namedSparse = /* #__PURE__ */ withSparseFactoryTolerance(baseSparse, namedSparseTolerance);
-const namedMatrix = /* #__PURE__ */ withSparseFactoryTolerance(
-  /* #__PURE__ */ withNamedTypedErrors(baseMatrix),
-  namedSparseTolerance,
-  true
+const namedMatrix = /* #__PURE__ */ withMatrixConstructorSignatures(
+  /* #__PURE__ */ withSparseFactoryTolerance(
+    /* #__PURE__ */ withNamedTypedErrors(baseMatrix),
+    namedSparseTolerance,
+    true
+  )
 );
 export { namedSparse as sparse, namedMatrix as matrix };
 
