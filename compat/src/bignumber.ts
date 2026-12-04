@@ -899,6 +899,58 @@ for (const name of Object.getOwnPropertyNames(NativeBigNumber.prototype)) {
   });
 }
 
+function hasSingleCoefficientHole(words: number[] | null | undefined): boolean {
+  return Array.isArray(words) && words.length === 1 && !(0 in words);
+}
+
+// The four native arithmetic methods also serve the Decimal aliases (plus, minus, times, div).
+for (const op of ['add', 'subtract', 'multiply', 'divide'] as const) {
+  const ordinary = decimalPrototype[op];
+  Object.defineProperty(decimalPrototype, op, {
+    ...Object.getOwnPropertyDescriptor(decimalPrototype, op),
+    value(this: CompatBigNumber, arg: ConstructorParameters<typeof NativeBigNumber>[0]) {
+      const right = arg instanceof CompatBigNumber ? arg : undefined;
+      const leftHole = hasSingleCoefficientHole(this.d);
+      const rightHole = hasSingleCoefficientHole(right?.d);
+      if (leftHole === rightHole) return Reflect.apply(ordinary, this, [arg]);
+      const Ctor = this.constructor as typeof CompatBigNumber;
+      const hole = leftHole ? this : right!;
+      const sign = hole.s;
+      const intact = leftHole ? right : this;
+      if ((intact?.d as (number | undefined)[] | null)?.includes(undefined)) {
+        return Reflect.apply(ordinary, this, [arg]);
+      }
+      if (rightHole && hole.e > Ctor.maxE) {
+        return Reflect.apply(ordinary, this, [new Ctor(sign * Infinity)]);
+      }
+      const other = leftHole ? new Ctor(arg) : this;
+      if (other.isNaN()) return new Ctor(NaN);
+      const productSign = sign * other.s;
+      if (op === 'divide' && rightHole && hole.e < Ctor.minE && other.isZero())
+        return new Ctor(NaN);
+      if (op === 'divide')
+        return new Ctor(
+          productSign * ((leftHole ? !other.isFinite() : other.isZero()) ? 0 : Infinity)
+        );
+      if (op === 'multiply') return new Ctor(other.isFinite() ? (productSign < 0 ? -0 : 0) : NaN);
+      const otherSign = leftHole && op === 'subtract' ? -other.s : other.s;
+      const holeSign = rightHole && op === 'subtract' ? -sign : sign;
+      if (!other.isZero()) {
+        const value = otherSign === other.s ? other : other.negate();
+        return new Ctor(
+          value.roundToPrecision(Ctor.precision, decimalRoundingFromCode(Ctor.rounding))
+        );
+      }
+      if (otherSign !== holeSign) return new Ctor(Ctor.rounding === 3 ? -0 : 0);
+      if (rightHole) return new Ctor(otherSign < 0 ? -0 : 0);
+      const copy = new Ctor(sign);
+      copy.e = hole.e;
+      delete copy.d![0];
+      return copy;
+    },
+  });
+}
+
 // mathjs 15.3.0 (decimal.js): `valueOf` is the decimal string, not a JS number.
 Object.defineProperty(decimalPrototype, 'valueOf', {
   value(this: CompatBigNumber): string {
