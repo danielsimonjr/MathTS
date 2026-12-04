@@ -38,6 +38,7 @@ import {
   COMPAT_MATRIX_WRAPPER,
   compatMatrixKind,
   matrixResultPrototype,
+  matrixInterfaceMethods,
   MATRIX_RESULT_PROTOTYPE,
 } from './compat-matrix-ownership.js';
 export { COMPAT_MATRIX_WRAPPER } from './compat-matrix-ownership.js';
@@ -306,26 +307,6 @@ export function promoteToCompatMatrix(value: unknown, ctors?: CompatMatrixCtors)
   return Reflect.construct(resolved.DenseMatrix, [denseArg, datatype]);
 }
 
-const MATRIX_INTERFACE_METHODS = [
-  'storage',
-  'datatype',
-  'create',
-  'subset',
-  'get',
-  'set',
-  'resize',
-  'reshape',
-  'clone',
-  'size',
-  'map',
-  'forEach',
-  Symbol.iterator,
-  'toArray',
-  'valueOf',
-  'format',
-  'toString',
-] as const;
-
 function isString(x: unknown): x is string {
   return typeof x === 'string';
 }
@@ -502,7 +483,7 @@ export function createCompatMatrixClass(checks: MatrixChecks): new () => {
   }
   Matrix.prototype.type = 'Matrix';
   Matrix.prototype.isMatrix = true;
-  for (const name of MATRIX_INTERFACE_METHODS) {
+  for (const name of matrixInterfaceMethods) {
     (Matrix.prototype as Record<string | symbol, unknown>)[name] = function matrixInterfaceStub() {
       if (name === Symbol.iterator) {
         throw new Error('Cannot iterate a Matrix interface');

@@ -328,9 +328,10 @@ const createMatrixClass: ConstructorFactory<(typeof instanceSymbols)['Matrix']> 
   /* #__PURE__ */ factory('Matrix', [], () => instanceSymbols.Matrix, { isClass: true });
 
 function createSelectedMatrixConstructor<T extends new (...args: never[]) => unknown>(
-  constructor: T
+  constructor: T,
+  Matrix: new () => object
 ): T {
-  const owned = withMatrixOwnership(constructor);
+  const owned = withMatrixOwnership(constructor, Reflect.construct, false, Matrix);
   selectedSelfScopedConstructors.add(owned);
   return owned;
 }
@@ -341,7 +342,8 @@ const createDenseMatrixClass: ConstructorFactory<
 > = /* #__PURE__ */ factory(
   'DenseMatrix',
   ['Matrix', 'config'],
-  () => createSelectedMatrixConstructor(instanceSymbols.DenseMatrix),
+  ({ Matrix }: { Matrix: new () => object }) =>
+    createSelectedMatrixConstructor(instanceSymbols.DenseMatrix, Matrix),
   { isClass: true }
 );
 
@@ -647,7 +649,8 @@ const createSparseMatrixClass: ConstructorFactory<
 > = /* #__PURE__ */ factory(
   'SparseMatrix',
   ['Matrix', 'isZero', 'numeric', 'typed'],
-  () => createSelectedMatrixConstructor(instanceSymbols.SparseMatrix),
+  ({ Matrix }: { Matrix: new () => object }) =>
+    createSelectedMatrixConstructor(instanceSymbols.SparseMatrix, Matrix),
   { isClass: true }
 );
 
