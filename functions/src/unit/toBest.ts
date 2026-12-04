@@ -51,11 +51,12 @@ function toBestFactory(defaultOffset?: number) {
      * @param {Object} [options]                Optional options object
      * @return {Unit}                           Value converted to the best matching unit
      */
-    return typed(name, {
-      Unit: convert,
-      'Unit, string | Array': convert,
-      'Unit, string | Array, Object': convert,
-    });
+    const lists = defaultOffset === undefined ? ['string | Array'] : ['string', 'Array'];
+    const signatures = [
+      'Unit',
+      ...lists.flatMap((type) => [`Unit, ${type}`, `Unit, ${type}, Object`]),
+    ];
+    return typed(name, Object.fromEntries(signatures.map((key) => [key, convert])));
   });
 }
 
