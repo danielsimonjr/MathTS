@@ -45,6 +45,7 @@ export type TrigCompute = {
   owner: 'operand' | 'instance';
   run: (x: Decimal, Instance: DecimalCtor) => Decimal;
   nativeAbove?: number;
+  propagateNaN?: true;
   terminalMethod?: 'sinh' | 'cosh' | 'tanh' | 'asinh';
 };
 
@@ -95,15 +96,17 @@ export type CompatTrigName =
 const onOperand = (
   run: (x: Decimal) => Decimal,
   terminalMethod?: TrigCompute['terminalMethod']
-): TrigCompute => ({ owner: 'operand', run, terminalMethod });
+): TrigCompute => ({ owner: 'operand', run, terminalMethod, propagateNaN: true });
 /** `new BigNumber(1).div(f(x))`: the method at the operand's precision, the division at the instance's. */
 const reciprocalOf = (run: (x: Decimal) => Decimal): TrigCompute => ({
   owner: 'instance',
+  propagateNaN: true,
   run: (x, Instance) => new Instance(1).div(run(x)),
 });
 /** `g(new BigNumber(1).div(x))`: both steps at the instance's precision. */
 const ofReciprocal = (run: (inverse: Decimal) => Decimal): TrigCompute => ({
   owner: 'instance',
+  propagateNaN: true,
   run: (x, Instance) => run(new Instance(1).div(x)),
 });
 
@@ -208,7 +211,7 @@ export function createCompatBigNumberTrigWrap(
     const ownedByOperand = compute.owner === 'operand';
     const resultCtor = ownedByOperand ? operandCtor : instanceCtor;
     const text = compatDecimalText(operand);
-    if (text === 'NaN') return new resultCtor(NaN);
+    if (text === 'NaN' && compute.propagateNaN) return new resultCtor(NaN);
     if (compute.terminalMethod && /^(?:-?0|-?Infinity)$/.test(text)) {
       const result = NativeBigNumber.from(text)[compute.terminalMethod]();
       // Native decimals canonicalize zero. The odd hyperbolic functions preserve its sign.
