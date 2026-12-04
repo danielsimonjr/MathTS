@@ -32,3 +32,37 @@ it('matches terminating arithmetic with one single-word hole and an intact opera
     }
   }
 });
+
+it('applies owner bounds and preserves signs when both operands have a single missing word', () => {
+  const actual = compat.create(compat.all);
+  const reference = mathjs.create(mathjs.all);
+  for (const rounding of [0, 1, 2, 3, 4, 5, 6, 7, 8] as const) {
+    const settings = { precision: 3, rounding, minE: -2, maxE: 2 };
+    const A = actual.BigNumber.clone(settings);
+    const B = Reflect.get(reference, 'BigNumber').clone(settings);
+    for (const left of ['2e2', '-2e-2', '0', '-0']) {
+      for (const right of ['2', '-2', '0', '-0', '2e30', '-2e30', '2e-30', '-2e-30']) {
+        const x = new A(left);
+        const rx = new B(left);
+        const y = actual.bignumber(right) as unknown as InstanceType<typeof A>;
+        const ry = reference.bignumber(right);
+        for (const v of [x, rx, y, ry]) delete v.d[0];
+        for (const op of ['plus', 'minus', 'times', 'div'] as const) {
+          const z = x[op](y) as unknown as InstanceType<typeof A>;
+          const rz = rx[op](ry);
+          expect([z.valueOf(), z.s, z.e, z.d, z.constructor === A]).toEqual([
+            rz.valueOf(),
+            rz.s,
+            rz.e,
+            rz.d,
+            true,
+          ]);
+          if (z.d && !(0 in z.d)) {
+            expect(z.d).not.toBe(x.d);
+            expect(z.d).not.toBe(y.d);
+          }
+        }
+      }
+    }
+  }
+});
