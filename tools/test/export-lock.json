@@ -13380,6 +13380,9 @@
       "ConditionalNodeDependencies": {
         "kind": "object"
       },
+      "ConfigOptions": {
+        "kind": "type"
+      },
       "ConstantNode": {
         "kind": "function"
       },
@@ -13492,6 +13495,9 @@
         "kind": "type"
       },
       "MathJSConfig": {
+        "kind": "type"
+      },
+      "MathJsInstance": {
         "kind": "type"
       },
       "MathjsFraction": {
