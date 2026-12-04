@@ -89,6 +89,8 @@ export function compileScopeForFactoryCompile(
       ? mathWithTransform
       : new Proxy(mathWithTransform, {
           get(target, prop, receiver) {
+            // The compiler uses Unit internally after checking lexical names with has().
+            if (prop === 'Unit') return unitCtor;
             if (
               typeof prop === 'string' &&
               hiddenNames?.has(prop) &&
@@ -96,7 +98,6 @@ export function compileScopeForFactoryCompile(
             ) {
               return undefined;
             }
-            if (prop === 'Unit') return unitCtor;
             return Reflect.get(target, prop, receiver);
           },
           has(target, prop) {
@@ -127,6 +128,7 @@ export function compileScopeForFactoryCompile(
       return resolveInheritedInstanceBinding(instance, prop) !== undefined;
     },
     get(target, prop, receiver) {
+      if (prop === 'Unit') return unitCtor;
       if (prop === 'chain' || prop === 'import') return undefined;
       if (
         typeof prop === 'string' &&

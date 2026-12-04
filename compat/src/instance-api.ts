@@ -486,10 +486,11 @@ export function wireMathjsInstanceApi(
   }
 
   const UnitCtor = instance.Unit as Parameters<typeof wrapCompatUnitConstructor>[0] | undefined;
-  if (typeof UnitCtor === 'function' && typeof UnitCtor.isValuelessUnit === 'function') {
-    const mathjsUnit = wrapCompatUnitConstructor(UnitCtor);
-    mathNs.Unit = mathjsUnit;
-  }
+  const wrappedUnit =
+    typeof UnitCtor === 'function' && typeof UnitCtor.isValuelessUnit === 'function'
+      ? wrapCompatUnitConstructor(UnitCtor)
+      : undefined;
+  if (wrappedUnit !== undefined) mathNs.Unit = wrappedUnit;
 
   // G13 (#1572): `mathWithTransform` mirrors mathjs — every instance function and
   // constant, with the 26 transform names holding their transform versions
@@ -877,8 +878,9 @@ export function wireMathjsInstanceApi(
   }
 
   function buildEvaluatorScope(): Record<string, unknown> {
-    // The outer compat evaluator wraps block results without a user-visible marker.
+    // The safe evaluator needs a trusted constructor for valueless unit symbols.
     const scope: Record<string, unknown> = {};
+    if (wrappedUnit !== undefined) scope.Unit = wrappedUnit;
     // Expression `apply` is the one-based transform (`expression.transform.apply`),
     // not the programmatic alias `mapSlices` (`formerly: 'apply'`). The module math
     // scope only overlays the other 25 transforms; mirror mathjs by wiring apply here.
