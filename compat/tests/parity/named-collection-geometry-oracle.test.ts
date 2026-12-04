@@ -108,3 +108,23 @@ it('computes KL divergence directly from two distributions', () => {
     expect(math.kldivergence(p, q)).toBe(expected);
   }
 });
+
+it('maps zero-based slices with the sum function from the same surface', () => {
+  const matrix = [
+    [1, 2],
+    [3, 4],
+  ];
+  const sumRows = (math: typeof mathjs | typeof compat | typeof compat.default) =>
+    Reflect.apply(math.mapSlices, math, [matrix, 1, math.sum]);
+  const expected = sumRows(mathjs);
+  for (const math of [compat, compat.default]) {
+    expect(sumRows(math)).toEqual(expected);
+  }
+});
+
+it('squeezes nested arrays through the named and default bindings', () => {
+  const input = [[[4, 5]]];
+  const expected = mathjs.squeeze(input);
+  expect(compat.squeeze(input)).toEqual(expected);
+  expect(compat.default.squeeze(input)).toEqual(expected);
+});
