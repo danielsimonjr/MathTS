@@ -28,6 +28,7 @@ import { runWithMathjsErrors } from './error-mapping.js';
 import { ownSelectedImmutableDenseResults } from './compat-matrix-model.js';
 import { compatJsonTag } from './json-type-key.js';
 import { instanceSymbols } from './instance-symbols.js';
+import { withQuantileTransformSignatures } from './g13-transforms.js';
 import { createCompatPartitionSelect as mathjsCreatePartitionSelect } from './compat-partition-select.js';
 import { createCompatFlatten as mathjsCreateFlatten } from './compat-flatten.js';
 import { createMathjsMedian, createMathjsQuantileSeq } from './mathjs-statistics.js';
@@ -4405,8 +4406,19 @@ const quantileSeqDependencies: UnaryBundle<'createQuantileSeq'> & {
   createQuantileSeq: mathjsCreateQuantileSeq,
 };
 
-const mathjsCreateQuantileSeqTransform: CompatFactoryExports['createQuantileSeqTransform'] =
-  factories.createQuantileSeqTransform;
+const nativeQuantileTransform = factories.createQuantileSeqTransform;
+const mathjsCreateQuantileSeqTransform = /* #__PURE__ */ factory(
+  nativeQuantileTransform.fn,
+  nativeQuantileTransform.dependencies,
+  (scope: Parameters<typeof nativeQuantileTransform>[0]) =>
+    nativeQuantileTransform({
+      ...scope,
+      typed: withQuantileTransformSignatures(
+        scope.typed as Parameters<typeof withQuantileTransformSignatures>[0]
+      ) as typeof scope.typed,
+    }),
+  nativeQuantileTransform.meta
+) as CompatFactoryExports['createQuantileSeqTransform'];
 const quantileSeqTransformDependencies: UnaryBundle<'createQuantileSeqTransform'> & {
   addDependencies: typeof addDependencies;
   bignumberDependencies: typeof bignumberDependencies;
