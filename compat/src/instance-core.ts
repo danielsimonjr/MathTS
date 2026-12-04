@@ -824,6 +824,13 @@ export function createCompatInstance(
   });
   let shapeTyped: ShapeRegistry | undefined;
   const getShapeTyped = () => (shapeTyped ??= createRelationalTyped(instance) as ShapeRegistry);
+  const shapeWithSignatures = (
+    name: Parameters<typeof withShapeBigintDimensions>[0],
+    construct: Parameters<typeof withShapeBigintDimensions>[1]
+  ) =>
+    withShapeBigintDimensions(name, construct, getShapeTyped, (...args) =>
+      Reflect.apply(instance[name] as (...values: unknown[]) => unknown, instance, args)
+    );
   const clone = withFixedArity('clone', 1, (...args: unknown[]) => {
     const result = (mathFunctions.clone as (...a: unknown[]) => unknown)(...args);
     return promoteToCompatMatrix(result, {
@@ -940,22 +947,19 @@ export function createCompatInstance(
     // Matrix-specific
     transpose: baseShims.transpose,
     det: baseShims.det,
-    identity: withShapeBigintDimensions(
+    identity: shapeWithSignatures(
       'identity',
       withFractionRejection(
         withConvertedScalars(convertForeignScalar, withIdentityValidation(baseShims.identity))
-      ),
-      getShapeTyped
+      )
     ),
-    zeros: withShapeBigintDimensions(
+    zeros: shapeWithSignatures(
       'zeros',
-      withFractionRejection(withConvertedScalars(convertForeignScalar, mathFunctions.zeros)),
-      getShapeTyped
+      withFractionRejection(withConvertedScalars(convertForeignScalar, mathFunctions.zeros))
     ),
-    ones: withShapeBigintDimensions(
+    ones: shapeWithSignatures(
       'ones',
-      withFractionRejection(withConvertedScalars(convertForeignScalar, baseShims.ones)),
-      getShapeTyped
+      withFractionRejection(withConvertedScalars(convertForeignScalar, baseShims.ones))
     ),
     size: mathFunctions.size,
 
