@@ -59,7 +59,7 @@ export function createNamedDenseMatrix(): NamedDenseMatrix {
       getOwnPropertyDescriptor: arityDescriptor,
       get(target, key, receiver) {
         if (key === 'fromJSON') return fromJSON;
-        return getMatrixProperty(target, key, receiver, named, CompatDense);
+        return getMatrixProperty(target, key, receiver, named);
       },
     }
   );

@@ -1,3 +1,5 @@
+import { isOwnedMatrixResult } from './compat-matrix-ownership.js';
+
 /**
  * Constructor parity with mathjs 15.3.0 (#1774): the public constructor symbols
  * must behave like the mathjs 15.3.0 classes when `new` is missing.
@@ -88,14 +90,13 @@ export function getMatrixProperty(
   target: CompatClass,
   key: PropertyKey,
   receiver: unknown,
-  named: object,
-  compat: { [Symbol.hasInstance](value: unknown): boolean }
+  named: object
 ): unknown {
   if (key === Symbol.hasInstance) {
     return function (this: unknown, value: unknown): boolean {
       return (
         Reflect.apply(Function.prototype[Symbol.hasInstance], this, [value]) ||
-        (this === named && (value instanceof compat || value instanceof target))
+        (this === named && (value instanceof target || isOwnedMatrixResult(named, value)))
       );
     };
   }
