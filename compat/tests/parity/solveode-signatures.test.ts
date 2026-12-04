@@ -53,10 +53,23 @@ function entries(value: unknown): unknown {
   return String(value);
 }
 
-for (const [label, api] of Object.entries({ named: compat, full: compat.create(compat.all) }) as [
-  string,
-  Api,
-][]) {
+type Factory = ((scope: Record<string, unknown>) => Api['solveODE']) & {
+  dependencies: string[];
+};
+
+const compatFactory = compat.createSolveODE as unknown as Factory;
+const oracleFactory = Reflect.get(mathjs, 'createSolveODE') as Factory;
+const full = compat.create(compat.all);
+const selected = compat.create({ solveODEDependencies: compat.solveODEDependencies });
+const selectedApi = { ...compat, ...selected };
+const direct = { ...compat, solveODE: compatFactory(full) };
+
+for (const [label, api] of Object.entries({
+  named: compat,
+  full,
+  selected: selectedApi,
+  direct,
+}) as [string, Api][]) {
   it(label + ' exposes and executes the MathJS solveODE signatures', () => {
     const keys = Object.keys(oracle.solveODE.signatures);
     expect(Object.keys(api.solveODE.signatures)).toEqual(keys);
@@ -86,3 +99,51 @@ for (const [label, api] of Object.entries({ named: compat, full: compat.create(c
     }
   });
 }
+
+it('uses the direct factory caller’s typed, map and matrix dependencies', () => {
+  function solveWithScope(library: Api, factory: Factory) {
+    const scope = Object.fromEntries(
+      factory.dependencies.map((name) => [name, Reflect.get(library, name)])
+    );
+    const calls = { typed: 0, map: 0, matrix: 0 };
+    for (const dependency of ['typed', 'map', 'matrix'] as const) {
+      const original = scope[dependency] as (...args: unknown[]) => unknown;
+      scope[dependency] = (...args: unknown[]) => {
+        calls[dependency]++;
+        return original(...args);
+      };
+    }
+    const solve = factory(scope);
+    const answer = solve(derivative, library.matrix([0, 0.1]), library.matrix([1]), {
+      method: 'RK23',
+    });
+    expect(calls.typed).toBe(1);
+    expect(calls.map).toBeGreaterThan(0);
+    expect(calls.matrix).toBe(2);
+    return { calls, t: entries(answer.t), y: entries(answer.y) };
+  }
+
+  expect(compatFactory.dependencies).toEqual(oracleFactory.dependencies);
+  expect(solveWithScope(full as unknown as Api, compatFactory)).toEqual(
+    solveWithScope(mathjs.create(mathjs.all) as unknown as Api, oracleFactory)
+  );
+});
+
+it('matches the direct factory diagnostics for missing map and other dependencies', () => {
+  const failure = (factory: Factory, scope: Record<string, unknown>) => {
+    try {
+      factory(scope);
+    } catch (error) {
+      if (error instanceof Error) return [error.constructor, error.message, Object.keys(error)];
+      throw error;
+    }
+    throw new Error('Expected solveODE factory construction to fail');
+  };
+  expect(failure(compatFactory, {})).toEqual(failure(oracleFactory, {}));
+  const scope = Object.fromEntries(
+    compatFactory.dependencies
+      .filter((name) => name !== 'map')
+      .map((name) => [name, Reflect.get(full, name)])
+  );
+  expect(failure(compatFactory, scope)).toEqual(failure(oracleFactory, scope));
+});

@@ -31,6 +31,7 @@ import { instanceSymbols } from './instance-symbols.js';
 import { createCompatPartitionSelect as mathjsCreatePartitionSelect } from './compat-partition-select.js';
 import { createCompatFlatten as mathjsCreateFlatten } from './compat-flatten.js';
 import { createMathjsMedian, createMathjsQuantileSeq } from './mathjs-statistics.js';
+import { createMathjsSolveODE } from './mathjs-solveode.js';
 
 import { compatReplacer as replacer, reviveWithClasses } from './serialization.js';
 import { compatSignalFactory } from './compat-signal-dispatch.js';
@@ -4083,7 +4084,8 @@ const lusolveDependencies: UnaryBundle<'createLusolve'> & {
   createLusolve: mathjsCreateLusolve,
 };
 
-const mathjsCreateSolveODE: CompatFactoryExports['createSolveODE'] = factories.createSolveODE;
+const mathjsCreateSolveODE: CompatFactoryExports['createSolveODE'] =
+  /* #__PURE__ */ projectFactory(createMathjsSolveODE);
 const solveODEDependencies: UnaryBundle<'createSolveODE'> & {
   absDependencies: typeof absDependencies;
   addDependencies: typeof addDependencies;
