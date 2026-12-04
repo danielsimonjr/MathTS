@@ -20,7 +20,7 @@
 import { Decimal } from 'decimal.js';
 import { BigNumber as NativeBigNumber, isBigNumber } from '@danielsimonjr/mathts-core';
 import { decimalFieldDisplayValue } from '@danielsimonjr/mathts-core/internal/decimal-fields';
-import { runWithConfig } from '@danielsimonjr/mathts-functions';
+import { integerNthRoot, runWithConfig } from '@danielsimonjr/mathts-functions';
 import {
   BigNumber as CompatBigNumber,
   compatDecimalText,
@@ -464,14 +464,15 @@ export function compatDecimalPow(
       if (minE !== -9e15 || maxE !== 9e15) {
         const power = new resultCtor(exponent);
         if (!power.d?.[0]) return new resultCtor((+base) ** +power);
-      } else if (precision <= 64 && /^-?(?:0\.5|5e-1)$/.test(exponent)) {
+      } else if (precision <= 64 && /^(?:-?(?:0\.5|5e-1)|0\.25|2\.5e-1)$/.test(exponent)) {
         const value = new resultCtor(base);
-        // All one-word integer squares and fitting results through precision 64 were
-        // checked against MathJS. The square test is exact below the 10^7 word base.
+        // One-word squares and fourth powers with fitting results were checked against
+        // MathJS through precision 64. Their integer coefficients are below 10^7.
         if (value.e >= 0 && value.e < 7 && value.d?.length === 1) {
           const word = value.d[0];
-          const root = Math.sqrt(word);
-          if (Number.isInteger(root)) {
+          const fourth = exponent === '0.25' || exponent === '2.5e-1';
+          const root = fourth ? Number(integerNthRoot(BigInt(word), 4)) : Math.sqrt(word);
+          if (fourth ? root ** 4 === word : Number.isInteger(root)) {
             let exact: InstanceType<typeof resultCtor> | undefined;
             if (exponent[0] !== '-') exact = new resultCtor(root);
             // root <= 3162 < 2^12. Every terminating reciprocal has a denominator dividing 10^11.
