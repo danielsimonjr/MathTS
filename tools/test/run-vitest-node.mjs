@@ -252,7 +252,15 @@ console.log(
     `shardFunctions=${shardFunctions} changedSince=${changedSince ?? 'none (every test file)'}`
 );
 
-const items = collectItems();
+const lane = process.env.RUN_VITEST_NODE_LANE ?? 'all';
+if (!['all', 'functions', 'rest'].includes(lane) || (lane !== 'all' && !changedSince)) {
+  throw new Error('A split Node test lane requires --changed and a functions or rest lane');
+}
+const items = collectItems().filter((item) => {
+  if (lane === 'all') return true;
+  return (item.cwd === join(repoRoot, 'functions')) === (lane === 'functions');
+});
+if (items.length === 0) throw new Error(`No test work items in lane ${lane}`);
 const tempDir = mkdtempSync(join(tmpdir(), 'run-vitest-node-'));
 /** @type {{ label: string, ok: boolean, status: number | string, durationMs: number }[]} */
 const results = new Array(items.length);

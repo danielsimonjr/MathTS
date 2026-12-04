@@ -567,8 +567,30 @@ jobs:
           tools/benchmark/ab/cases/stats.mjs tools/benchmark/ab/cases/matmul.mjs
           tools/benchmark/ab/cases/decomp.mjs
 
-  test:
-    name: Test
+  test-plan:
+    name: Select Node test lanes
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: ./.github/actions/detect-changes
+        id: changes
+      - name: Plan changed functions tests
+        id: plan
+        env:
+          CHANGED_PR: ${{ github.event_name == 'pull_request' && steps.changes.outputs.docs_only == 'false' && steps.changes.outputs.full_suite == 'false' && steps.changes.outputs.compat_bundle_budget_only == 'false' }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          node tools/test/plan-node-test-lanes.mjs >> "$GITHUB_OUTPUT"
+
+  test-22:
+    name: ${{ matrix.check }}
+    needs: test-plan
     runs-on: ubuntu-latest
     # Runs in parallel with Compile & Lint: this job builds everything it needs itself.
     # The Node 22 leg shards `functions` four ways beside the other packages and now needs
@@ -588,12 +610,9 @@ jobs:
       # ([run] bun = true), so the matrix Node does not change it: it runs once, in the
       # Coverage job. The packaging checks run once, in the Compile & Lint job (#1356).
       fail-fast: false
-      matrix:
-        # Every package declares engines.node ">=22.12": Node 20 reached EOL 2026-04 and
-        # 22.12 is the first 22 release where require() of an ES module works unflagged.
-        node-version: [22.x, 24.x]
+      matrix: ${{ fromJSON(needs.test-plan.outputs.matrix) }}
 
-    steps:
+    steps: &node-test-steps
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -604,6 +623,12 @@ jobs:
       - name: Detect changes
         id: changes
         uses: ./.github/actions/detect-changes
+
+      - name: Verify the split workers are running changed tests
+        if: matrix.lane != 'all'
+        env:
+          CHANGED_TIER: ${{ steps.changes.outputs.docs_only == 'false' && steps.changes.outputs.full_suite == 'false' && steps.changes.outputs.compat_bundle_budget_only == 'false' }}
+        run: '[[ "$CHANGED_TIER" == true ]]'
 
       - name: Documentation-only pull request (Test 24.x)
         if: steps.changes.outputs.docs_only == 'true' && matrix.node-version != '22.x'
@@ -666,6 +691,7 @@ jobs:
         if: steps.changes.outputs.docs_only != 'true' && steps.changes.outputs.full_suite != 'true' && steps.changes.outputs.compat_bundle_budget_only != 'true' && matrix.node-version == '22.x'
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          RUN_VITEST_NODE_LANE: ${{ matrix.lane }}
         run: node tools/test/run-vitest-node.mjs --changed "$BASE_SHA"
 
       # The compat bundle is consumed through dist, so changed-file selection
@@ -678,8 +704,31 @@ jobs:
       # Import each published package by name (Node resolves its `exports`) and call
       # one representative function from the built dist.
       - name: Smoke test dist on Node ${{ matrix.node-version }}
-        if: steps.changes.outputs.docs_only != 'true'
+        if: steps.changes.outputs.docs_only != 'true' && matrix.lane != 'functions'
         run: node tools/test/smoke-dist-node.mjs
+
+  test-24:
+    name: Test (${{ matrix.node-version }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    strategy:
+      matrix:
+        include:
+          - node-version: 24.x
+            lane: all
+    steps: *node-test-steps
+
+  test-22-result:
+    name: Test (22.x)
+    needs: [test-plan, test-22]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require the complete planned matrix
+        env:
+          PLAN: ${{ needs.test-plan.result }}
+          EXECUTION: ${{ needs.test-22.result }}
+        run: '[[ "$PLAN" == success && "$EXECUTION" == success ]]'
 
   coverage:
     name: Coverage
