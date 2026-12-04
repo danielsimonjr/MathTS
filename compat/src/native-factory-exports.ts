@@ -1072,7 +1072,8 @@ const octDependencies: UnaryBundle<'createOct'> & {
   createOct: mathjsCreateOct,
 };
 
-const mathjsCreateCbrt: CompatFactoryExports['createCbrt'] = factories.createCbrt;
+const mathjsCreateCbrt: CompatFactoryExports['createCbrt'] =
+  /* #__PURE__ */ withSelectedSignatureEdits(factories.createCbrt);
 const cbrtDependencies: UnaryBundle<'createCbrt'> & {
   BigNumberDependencies: typeof BigNumberDependencies;
   ComplexDependencies: typeof ComplexDependencies;
