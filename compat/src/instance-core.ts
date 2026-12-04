@@ -24,6 +24,7 @@ import {
 import { deferSetFunction, isLazySetOperation } from './mathjs-parity-set.js';
 import type { CompatUnitFunction } from './compat-unit-function-type.js';
 import { createSelectedCompatInstance } from './selected-compat-instance.js';
+import type { CompatConcat } from './compat-concat-types.js';
 import { createConcatForShim } from './compat-concat-typed.js';
 import { compatTo } from './compat-unit-conversion.js';
 import {
@@ -349,6 +350,7 @@ interface MathInstanceOverrides {
   arg: typeof baseShims.arg;
 
   // Matrix-specific
+  concat: CompatConcat;
   transpose: typeof baseShims.transpose;
   det: typeof baseShims.det;
   identity: typeof baseShims.identity;
