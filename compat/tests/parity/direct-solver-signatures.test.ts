@@ -129,7 +129,9 @@ it('applies both row and column permutations for a selected LU solve', () => {
     q: [1, 2, 0],
   };
   const args = [decomposition, [4, 5, 6]];
-  const actual = Reflect.apply(Reflect.get(selected, 'lusolve'), undefined, args);
+  const actual = Reflect.apply(Reflect.get(selected, 'lusolve'), undefined, args) as {
+    toArray(): unknown;
+  };
   const expected = Reflect.apply(Reflect.get(oracleSelected, 'lusolve'), undefined, args);
   expect(actual.toArray()).toEqual(expected.toArray());
 });
