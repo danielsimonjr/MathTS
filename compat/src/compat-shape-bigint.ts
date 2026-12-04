@@ -1,3 +1,4 @@
+import { defineLazyTypedSurface } from './function-metadata.js';
 import { isMatrixLikeValue, keepSurface } from './mathjs-parity-g02.js';
 
 type ShapeFn = (...args: unknown[]) => unknown;
@@ -14,7 +15,9 @@ const dimension = 'number | BigNumber';
 export function withShapeBigintDimensions(
   name: 'identity' | 'ones' | 'zeros',
   construct: ShapeFn,
-  getTyped: () => ShapeRegistry
+  getTyped: () => ShapeRegistry,
+  invoke: ShapeFn,
+  finish: (value: unknown) => unknown
 ): ShapeFn {
   const getDimensions = (value: unknown): unknown[] => {
     if (!isMatrixLikeValue(value)) return [];
@@ -23,8 +26,8 @@ export function withShapeBigintDimensions(
   };
   const hasBigint = (values: unknown[]): boolean =>
     values.some((value) => typeof value === 'bigint');
-  const fromDimensions: ShapeFn = (...args) => {
-    const dimensions = getDimensions(args[0]);
+  const fromDimensions = (value: unknown, ...format: unknown[]): unknown => {
+    const dimensions = getDimensions(value);
     if (hasBigint(dimensions)) {
       throw new Error(
         name === 'identity' && dimensions.length > 2
@@ -32,30 +35,47 @@ export function withShapeBigintDimensions(
           : `Parameters in function ${name} must be positive integers`
       );
     }
-    return construct(...args);
+    return invoke(value, ...format);
   };
+  const fromFormattedDimensions = (value: unknown, format: unknown): unknown =>
+    fromDimensions(value, format);
 
   let dispatch: ShapeFn | undefined;
-  return keepSurface(construct, (...args: unknown[]) => {
-    if (!hasBigint(args) && !hasBigint(getDimensions(args[0]))) return construct(...args);
-
-    dispatch ??= getTyped()(name, {
-      '': construct,
-      Array: fromDimensions,
-      Matrix: fromDimensions,
-      'Array | Matrix, string': fromDimensions,
-      ...(name === 'identity'
+  const getDispatch = (): ShapeFn =>
+    (dispatch ??= getTyped()(
+      name,
+      name === 'identity'
         ? {
-            string: construct,
-            [dimension]: construct,
-            [`${dimension}, string`]: construct,
-            [`${dimension}, ${dimension}`]: construct,
-            [`${dimension}, ${dimension}, string`]: construct,
+            '': () => invoke(),
+            string: (format: unknown) => invoke(format),
+            [dimension]: (size: unknown) => invoke(size),
+            [`${dimension}, string`]: (size: unknown, format: unknown) => invoke(size, format),
+            [`${dimension}, ${dimension}`]: (rows: unknown, columns: unknown) =>
+              invoke(rows, columns),
+            [`${dimension}, ${dimension}, string`]: (
+              rows: unknown,
+              columns: unknown,
+              format: unknown
+            ) => invoke(rows, columns, format),
+            Array: fromDimensions,
+            'Array,string': fromFormattedDimensions,
+            Matrix: fromDimensions,
+            'Matrix,string': fromFormattedDimensions,
           }
         : {
-            [`...${dimension} | string`]: (size: unknown[]) => construct(...size),
-          }),
-    });
-    return dispatch(...args);
-  });
+            '': () => invoke(),
+            [`...${dimension} | string`]: (size: unknown[]) => invoke(...size),
+            Array: (value: unknown, format?: unknown) =>
+              format === undefined ? fromDimensions(value) : fromDimensions(value, format),
+            Matrix: fromDimensions,
+            'Array | Matrix, string': fromFormattedDimensions,
+          }
+    ));
+  const shape = keepSurface(construct, (...args: unknown[]) =>
+    hasBigint(args) || hasBigint(getDimensions(args[0]))
+      ? getDispatch()(...args)
+      : finish(construct(...args))
+  );
+  defineLazyTypedSurface(shape, getDispatch);
+  return shape;
 }
