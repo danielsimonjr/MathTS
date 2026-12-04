@@ -2,6 +2,8 @@ import type { CompatFactoryInput } from './compat-types.js';
 import type { MathJSConfig } from './config-types.js';
 import { createCompatInstance, type MathInstance } from './instance-core.js';
 
+export type { MathJsFunctionName } from './instance-core.js';
+
 export type {
   MathArray,
   MathCollection,
