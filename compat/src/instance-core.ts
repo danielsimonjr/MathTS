@@ -1,5 +1,6 @@
 import {
   compatMatrixKind,
+  COMPAT_MATRIX_WRAPPER,
   ownCompatMatrixResult,
   useBaseMatrixPrototype,
 } from './compat-matrix-ownership.js';
@@ -1538,9 +1539,19 @@ export function createCompatInstance(
   // #1791 / #1843: the mathjs 15.3.0 linear algebra (see mathjs-linalg/scope.ts).
   // The BigNumbers of a part become the BigNumbers of the instance; `map` of a matrix gives
   // the class below the compat class, so the matrix is promoted again after it.
-  const finishLinalgPart = (part: unknown): unknown => {
+  const finishLinalgPart = (part: unknown, sparseOwner?: object): unknown => {
     const finished = compatDecimalResult(part, instanceBigNumberClass);
-    return finished === part ? part : promoteMatrixResult(finished);
+    const value = finished === part ? part : promoteMatrixResult(finished);
+    const kind = compatMatrixKind(value);
+    return (kind === 'dense' || kind === 'sparse') &&
+      Object.hasOwn(Object.getPrototypeOf(value), COMPAT_MATRIX_WRAPPER)
+      ? ownCompatMatrixResult(
+          value,
+          kind === 'dense'
+            ? instanceMatrixCtors.DenseMatrix
+            : (sparseOwner ?? instanceMatrixCtors.SparseMatrix)
+        )
+      : value;
   };
   for (const name of LINALG_NAMES) {
     const fn = compatLinalg[name];
@@ -1586,7 +1597,12 @@ export function createCompatInstance(
       } else {
         raw = usesOverlay() ? mathFunctions.runWithConfig(currentConfig, run) : run();
       }
-      return typeof raw === 'object' && raw !== null ? mapLinalgResult(raw, finishLinalgPart) : raw;
+      if (typeof raw !== 'object' || raw === null) return raw;
+      if (name === 'expm' && compatMatrixKind(args[0]) === 'sparse') {
+        const owner = (args[0] as object).constructor;
+        return mapLinalgResult(raw, (part) => finishLinalgPart(part, owner));
+      }
+      return mapLinalgResult(raw, finishLinalgPart);
     };
     copyFunctionSurface(fn, bound);
     flat[name] = bound;

@@ -175,3 +175,29 @@ it('uses compat storage for matrix constructors reached through named factory de
   checkOwner(coefficients, compat.DenseMatrix);
   expect(coefficients.valueOf()).toEqual([5, -3, 5]);
 });
+
+it('uses the calling scope for empty subsets and caller-owned linear algebra results', () => {
+  const check = (p: object, q: object) => {
+    const call = (api: object, name: string, ...args: unknown[]) =>
+      Reflect.apply(Reflect.get(api, name), api, args);
+    const matrix = call(p, 'matrix', [
+      [4, 1],
+      [1, 3],
+    ]);
+    const sparse = call(p, 'sparse', [
+      [4, 1],
+      [1, 3],
+    ]);
+    const index = call(q, 'index', call(q, 'range', 0, 0));
+    checkOwner(call(q, 'subset', matrix, index), Reflect.get(q, 'DenseMatrix'));
+    checkOwner(call(q, 'inv', matrix), Reflect.get(q, 'DenseMatrix'));
+    checkOwner(call(q, 'inv', sparse), Reflect.get(q, 'SparseMatrix'));
+    const qr = call(q, 'qr', matrix) as { Q: unknown; R: unknown };
+    checkOwner(qr.Q, Reflect.get(q, 'DenseMatrix'));
+    checkOwner(qr.R, Reflect.get(p, 'DenseMatrix'));
+    checkOwner(call(q, 'expm', sparse), Reflect.get(p, 'SparseMatrix'));
+  };
+  check(compat.create(compat.all), compat.create(compat.all));
+  check(compat.default, compat.create(compat.all));
+  check(mathjs.create(mathjs.all), mathjs.create(mathjs.all));
+});

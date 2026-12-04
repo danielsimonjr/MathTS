@@ -155,7 +155,8 @@ export function createNamedSparseMatrix(readTolerances: ReadTolerances): NamedSp
             Array.isArray(data) ||
             data instanceof CompatSparse ||
             data instanceof instanceSymbols.DenseMatrix ||
-            isSparseColumnStorage(data)
+            isSparseColumnStorage(data) ||
+            (typeof data === 'object' && data !== null && 'data' in data && 'size' in data)
           ) {
             return constructOwned(args);
           }
