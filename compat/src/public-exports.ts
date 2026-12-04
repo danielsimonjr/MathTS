@@ -223,6 +223,7 @@ export {
   namedMultinomial as multinomial,
   namedBernoulli as bernoulli,
   namedCatalan as catalan,
+  namedComposition as composition,
   namedStirlingS2 as stirlingS2,
 } from './named-dispatch-exports.js';
 export {

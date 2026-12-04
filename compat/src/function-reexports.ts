@@ -22,7 +22,6 @@ import { compatZpk2tf } from './compat-signal-factories.js';
 import { withMathjsArity } from './constructors-without-new.js';
 import { withNamedTypedErrors } from './error-mapping.js';
 import { sharedKernelFunction } from './mathjs-shared-kernel.js';
-import { namedComposition } from './named-dispatch-exports.js';
 
 export {
   factory_acot as acot,
@@ -170,7 +169,6 @@ const namedTypeOf: typeof native.typeOf = /* #__PURE__ */ withMathjsArity(native
 export {
   namedApply as apply,
   namedClone as clone,
-  namedComposition as composition,
   namedCount as count,
   namedFreqz as freqz,
   namedGetMatrixDataType as getMatrixDataType,
