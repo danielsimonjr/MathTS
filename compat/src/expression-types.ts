@@ -76,6 +76,13 @@ export interface CompatConstantNode<T extends ConstantValue = number> extends Ma
   cloneDeep(): CompatConstantNode<T>;
 }
 
+/** An array expression retains its child nodes in input order. */
+export interface CompatArrayNode<TItems extends MathNode[] = MathNode[]> extends MathNode {
+  type: 'ArrayNode';
+  isArrayNode: true;
+  items: [...TItems];
+}
+
 /** A variable name in an expression. */
 export interface CompatSymbolNode extends MathNode {
   type: 'SymbolNode';
@@ -169,6 +176,7 @@ export interface CompatRangeNode<
 
 /** Constructors that retain the types of their expression nodes. */
 export type TypedNodeConstructors = {
+  ArrayNode: new <TItems extends MathNode[]>(items: [...TItems]) => CompatArrayNode<TItems>;
   ParenthesisNode: new <TContent extends MathNode>(
     content: TContent
   ) => CompatParenthesisNode<TContent>;

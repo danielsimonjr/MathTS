@@ -1,4 +1,5 @@
 import type {
+  CompatArrayNode,
   CompatConstantNode,
   CompatOperatorNode,
   CompatParenthesisNode,
@@ -270,6 +271,8 @@ function namedAstClass<K extends keyof Symbols>(name: K): Symbols[K] {
   return namedClass(name, Node);
 }
 export const AccessorNode: Symbols['AccessorNode'] = /* #__PURE__ */ namedAstClass('AccessorNode');
+/** A MathJS-compatible array expression with ordered child nodes. */
+export type ArrayNode<TItems extends MathNode[] = MathNode[]> = CompatArrayNode<TItems>;
 export const ArrayNode: Symbols['ArrayNode'] = /* #__PURE__ */ namedAstClass('ArrayNode');
 export const AssignmentNode: Symbols['AssignmentNode'] =
   /* #__PURE__ */ namedAstClass('AssignmentNode');

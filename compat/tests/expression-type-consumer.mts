@@ -1,6 +1,10 @@
 import {
   all,
+  ArrayNode,
   ConstantNode,
+  isArrayNode,
+  isNode,
+  isSymbolNode,
   OperatorNode,
   ParenthesisNode,
   RangeNode,
@@ -116,3 +120,12 @@ export const localRule: SimplifyRule = {
   r: 'n',
   assuming: { add: { associative: true } },
 };
+
+const arrayExpression = new ArrayNode([new ConstantNode(2), new SymbolNode('x')]);
+export const firstArrayNodeChild: ConstantNode = arrayExpression.items[0];
+export const secondArrayNodeChild: SymbolNode = arrayExpression.items[1];
+export function arraySymbolName(value: unknown): string | undefined {
+  if (!isNode(value) || !isArrayNode(value)) return;
+  const child = value.items[1];
+  return isSymbolNode(child) ? child.name : undefined;
+}
