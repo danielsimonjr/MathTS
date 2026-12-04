@@ -176,3 +176,10 @@ export function compoundChild(value: unknown): ast.MathNode | undefined {
 const fallbackMath = create(all);
 fallbackMath.SymbolNode.onUndefinedSymbol = (name) => (name === 'missing' ? null : name);
 fallbackMath.FunctionNode.onUndefinedFunction = (name) => () => name.length;
+
+const taggedConstant = Object.assign(new ast.ConstantNode(1), { custom: true });
+export const clonedNumber: number = ast.clone(taggedConstant).value;
+const cloneMath = ast.create(ast.all);
+export const clonedText: string = cloneMath.clone(new cloneMath.ConstantNode('x')).value;
+// @ts-expect-error Cloning a constant reconstructs the node without extra own properties.
+export const missingCloneProperty = ast.clone(taggedConstant).custom;
