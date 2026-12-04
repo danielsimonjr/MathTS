@@ -1,0 +1,74 @@
+import * as compat from '@danielsimonjr/mathts-compat';
+import * as mathjs from 'mathjs';
+import { expect, it } from 'vitest';
+
+const data = [
+  [1, 0],
+  [0, 2],
+];
+
+function checkOwner(value: unknown, constructor: object) {
+  expect(Object.getOwnPropertyDescriptor(Object.getPrototypeOf(value), 'constructor')).toEqual({
+    value: constructor,
+    enumerable: true,
+    configurable: true,
+    writable: true,
+  });
+  expect(value).toBeInstanceOf(constructor);
+}
+
+it('gives constructors, factories, clones, and addition the matrix class of their API', () => {
+  for (const api of [
+    compat,
+    compat.default,
+    compat.create(compat.all),
+    mathjs,
+    mathjs.create(mathjs.all),
+  ]) {
+    for (const [name, factory] of [
+      ['DenseMatrix', 'matrix'],
+      ['SparseMatrix', 'sparse'],
+    ] as const) {
+      const constructor = Reflect.get(api, name);
+      for (const matrix of [Reflect.construct(constructor, [data]), api[factory](data)]) {
+        checkOwner(matrix, constructor);
+        checkOwner(matrix.clone(), constructor);
+        checkOwner(Reflect.apply(api.add, api, [matrix, matrix]), constructor);
+      }
+    }
+  }
+});
+
+it('copies into the calling scope and follows the relevant operand when adding matrices', () => {
+  const check = (p: object, q: object) => {
+    const make = (api: object, name: string) => Reflect.apply(Reflect.get(api, name), api, [data]);
+    const pDense = make(p, 'matrix');
+    const qDense = make(q, 'matrix');
+    const pSparse = make(p, 'sparse');
+    const qSparse = make(q, 'sparse');
+    const qAdd = (a: unknown, b: unknown) => Reflect.apply(Reflect.get(q, 'add'), q, [a, b]);
+    const copied = Reflect.apply(Reflect.get(q, 'matrix'), q, [pDense]);
+
+    expect(copied).not.toBe(pDense);
+    checkOwner(pDense, Reflect.get(p, 'DenseMatrix'));
+    checkOwner(copied, Reflect.get(q, 'DenseMatrix'));
+    checkOwner(qAdd(pDense, qDense), Reflect.get(p, 'DenseMatrix'));
+    checkOwner(qAdd(qDense, pDense), Reflect.get(q, 'DenseMatrix'));
+    checkOwner(qAdd(pSparse, qSparse), Reflect.get(p, 'SparseMatrix'));
+    checkOwner(qAdd(pSparse, qDense), Reflect.get(q, 'DenseMatrix'));
+    checkOwner(qAdd(qDense, pSparse), Reflect.get(q, 'DenseMatrix'));
+  };
+  check(compat.create(compat.all), compat.create(compat.all));
+  check(mathjs.create(mathjs.all), mathjs.create(mathjs.all));
+});
+
+it('preserves subclass identity through construction', () => {
+  const api = compat.create(compat.all);
+  for (const name of ['DenseMatrix', 'SparseMatrix']) {
+    class CustomMatrix extends Reflect.get(api, name) {}
+    const matrix = Reflect.construct(CustomMatrix, [data]);
+    expect(matrix.constructor).toBe(CustomMatrix);
+    expect(matrix).toBeInstanceOf(CustomMatrix);
+    expect(matrix).toBeInstanceOf(Reflect.get(api, name));
+  }
+});

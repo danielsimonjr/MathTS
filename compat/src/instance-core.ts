@@ -1,3 +1,4 @@
+import { ownCompatMatrixResult, useBaseMatrixPrototype } from './compat-matrix-ownership.js';
 import { createCompatGamma } from './gamma.js';
 import { withMatrixConstructorSignatures } from './compat-matrix-factory.js';
 import { withShapeBigintDimensions, type ShapeRegistry } from './compat-shape-bigint.js';
@@ -128,6 +129,8 @@ import {
   inheritMatrixDatatype,
   isCompatWrappedMatrix,
   adoptCompatMatrix,
+  withDenseResultOwnership,
+  type CompatMatrixCtors,
   promoteToCompatMatrix,
 } from './compat-matrix-model.js';
 import { createCompatNumeric, createCompatRandomInstance } from './mathjs-parity-errors.js';
@@ -675,7 +678,8 @@ function isCompleteFactoryBundle(factories: unknown): boolean {
 export function createCompatInstance(
   factories: CompatFactoryInput | undefined,
   config: Partial<MathJSConfig> = {},
-  isDefault = false
+  isDefault = false,
+  matrixOwners?: Pick<CompatMatrixCtors, 'DenseMatrix' | 'SparseMatrix'>
 ): MathInstance {
   if (!isCompleteFactoryBundle(factories)) {
     return createSelectedCompatInstance(factories, config) as unknown as MathInstance;
@@ -783,6 +787,26 @@ export function createCompatInstance(
     : createInstanceBigNumberSource(() => currentConfig, usesOverlay);
   applyInstanceBigNumberPrecision = bigNumberSource.applyPrecision;
   const { BigNumber: instanceBigNumberClass, bignumber: scopedBignumber } = bigNumberSource;
+  const instanceMatrixCtors = {
+    ...compatMatrixConstructors,
+    DenseMatrix:
+      matrixOwners?.DenseMatrix ?? withDenseResultOwnership(compatMatrixConstructors.DenseMatrix),
+    SparseMatrix:
+      matrixOwners?.SparseMatrix ??
+      withSparseConstructorTolerance(
+        compatMatrixConstructors.SparseMatrix,
+        readSparseTolerances,
+        scopedBignumber
+      ),
+  };
+  if (isDefault) {
+    useBaseMatrixPrototype(instanceMatrixCtors.DenseMatrix);
+    useBaseMatrixPrototype(instanceMatrixCtors.SparseMatrix);
+  }
+
+  const scopedMatrix = withMatrixConstructorSignatures(
+    withSparseFactoryTolerance(baseShims.matrix, readSparseTolerances, true, instanceMatrixCtors)
+  );
   const compatArg = createCompatArg(instanceBigNumberClass);
 
   // mathjs binds `create` of an instance to its factories (`create.bind(null,
@@ -855,7 +879,7 @@ export function createCompatInstance(
       getShapeTyped,
       (...args) =>
         Reflect.apply(instance[name] as (...values: unknown[]) => unknown, instance, args),
-      (value) => adoptCompatMatrix(value, compatMatrixConstructors)
+      (value) => adoptCompatMatrix(value, instanceMatrixCtors)
     );
   const clone = withFixedArity('clone', 1, (...args: unknown[]) => {
     const result = (mathFunctions.clone as (...a: unknown[]) => unknown)(...args);
@@ -909,10 +933,13 @@ export function createCompatInstance(
     complex: baseShims.complex,
     fraction: baseShims.fraction,
     bignumber: scopedBignumber,
-    matrix: withMatrixConstructorSignatures(
-      withSparseFactoryTolerance(baseShims.matrix, readSparseTolerances, true)
+    matrix: scopedMatrix,
+    sparse: withSparseFactoryTolerance(
+      baseShims.sparse,
+      readSparseTolerances,
+      false,
+      instanceMatrixCtors
     ),
-    sparse: withSparseFactoryTolerance(baseShims.sparse, readSparseTolerances),
     // mathjs rejects a BigNumber symbolic order before the numeric kernel.
     // A real SparseMatrix (sparse() clones) reaches that check; a BigNumber
     // order must stay a typed-function TypeError, matching mathjs 15.3.0.
@@ -1109,7 +1136,7 @@ export function createCompatInstance(
       acsch: g08Overrides.acsch,
     },
   });
-  const g07Logical = createG07LogicalParity();
+  const g07Logical = createG07LogicalParity(instanceMatrixCtors);
   const {
     rangeEvaluate: g18RangeEvaluate,
     range: g18RangeNative,
@@ -1123,7 +1150,7 @@ export function createCompatInstance(
     largerEq: mathFunctions.largerEq as (a: unknown, b: unknown) => boolean,
     isPositive: mathFunctions.isPositive as (x: unknown) => boolean,
     isZero: mathFunctions.isZero as (x: unknown) => boolean,
-    matrixOut: (values: unknown[]) => baseShims.matrix(values),
+    matrixOut: (values: unknown[]) => scopedMatrix(values),
   };
   const g18RangeCore = (...args: unknown[]) =>
     createCompatRangeDispatch(
@@ -1151,14 +1178,14 @@ export function createCompatInstance(
       const endText = (rangeEnds[1] as { toString(): string }).toString();
       const lastText = arr.length > 0 ? String(arr[arr.length - 1]) : '';
       if (lastText !== endText) {
-        return baseShims.matrix([
+        return scopedMatrix([
           ...arr.map((entry) => new instanceBigNumberClass(String(entry))),
           new instanceBigNumberClass(endText),
         ]);
       }
     }
     return normalizeCompatRangeResult(args, core, instanceBigNumberClass, (values) =>
-      baseShims.matrix(values)
+      scopedMatrix(values)
     );
   };
   copyFunctionSurface(g18RangeNative as (...args: unknown[]) => unknown, g18Range);
@@ -1329,12 +1356,11 @@ export function createCompatInstance(
     rotationMatrix: (...args: unknown[]) => {
       const fn = mathFunctions.rotationMatrix as (...a: unknown[]) => unknown;
       const promote = (value: unknown): unknown =>
-        promoteToCompatMatrix(value, {
-          DenseMatrix: compatMatrixConstructors.DenseMatrix,
-          SparseMatrix: compatMatrixConstructors.SparseMatrix,
-          ImmutableDenseMatrix: compatMatrixConstructors.ImmutableDenseMatrix,
-        });
-      const matrixFactory = baseShims.matrix as (...args: unknown[]) => unknown;
+        ownCompatMatrixResult(
+          promoteToCompatMatrix(value, instanceMatrixCtors),
+          instanceMatrixCtors.DenseMatrix
+        );
+      const matrixFactory = scopedMatrix as (...args: unknown[]) => unknown;
       if (!args.some((a) => isBigNumber(a))) {
         return normalizeCompatRotationMatrix(fn(...args), matrixFactory, (v) =>
           promote(inheritMatrixDatatype(v, args))
@@ -1398,7 +1424,7 @@ export function createCompatInstance(
     subset: keepSurface(compatSubset, (...args: unknown[]) =>
       typeof args[0] === 'boolean'
         ? Reflect.apply(namedSubset, undefined, args)
-        : compatSubset(...args)
+        : adoptCompatMatrix(compatSubset(...args), instanceMatrixCtors)
     ),
     clone,
     concat: createConcatForShim({ matrix: baseShims.matrix, isInteger: mathFunctions.isInteger }),
@@ -1710,22 +1736,27 @@ export function createCompatInstance(
     dispatchBundle ??= createMathjsDispatchBundle(instance, allFactories, { ...currentConfig });
     return dispatchBundle[name];
   };
-  const instanceMatrixCtors = {
-    DenseMatrix: compatMatrixConstructors.DenseMatrix,
-    SparseMatrix: compatMatrixConstructors.SparseMatrix,
-    ImmutableDenseMatrix: compatMatrixConstructors.ImmutableDenseMatrix,
-  };
   const dispatchFunction = (key: string): unknown =>
     createMathjsDispatchFunction(
       key,
       () => (RELATIONAL_TYPED_FACTORIES.has(key) ? relationalTable(key) : mathjsTable(key)),
       {
         decimal: (value) => new instanceBigNumberClass(String(value)),
-        result: (result) =>
-          adoptCompatMatrix(
-            compatDecimalResult(result, instanceBigNumberClass),
-            instanceMatrixCtors
-          ),
+        result:
+          key === 'xgcd'
+            ? (result) =>
+                ownCompatMatrixResult(
+                  adoptCompatMatrix(
+                    compatDecimalResult(result, instanceBigNumberClass),
+                    instanceMatrixCtors
+                  ),
+                  instanceMatrixCtors.DenseMatrix
+                )
+            : (result) =>
+                adoptCompatMatrix(
+                  compatDecimalResult(result, instanceBigNumberClass),
+                  instanceMatrixCtors
+                ),
         matrix: (value) => promoteToCompatMatrix(value, instanceMatrixCtors),
       },
       instanceConfigScope
@@ -1870,12 +1901,8 @@ export function createCompatInstance(
 
   instance.BigNumber = instanceBigNumberClass;
   instance.Matrix = compatMatrixConstructors.Matrix;
-  instance.DenseMatrix = compatMatrixConstructors.DenseMatrix;
-  instance.SparseMatrix = withSparseConstructorTolerance(
-    compatMatrixConstructors.SparseMatrix,
-    readSparseTolerances,
-    scopedBignumber
-  );
+  instance.DenseMatrix = instanceMatrixCtors.DenseMatrix;
+  instance.SparseMatrix = instanceMatrixCtors.SparseMatrix;
   instance.ImmutableDenseMatrix = compatMatrixConstructors.ImmutableDenseMatrix;
   instance.FibonacciHeap = compatMatrixConstructors.FibonacciHeap;
   const canonicalI = new CompatComplexBase(0, 1);

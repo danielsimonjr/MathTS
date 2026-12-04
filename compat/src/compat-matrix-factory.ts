@@ -164,9 +164,8 @@ export function createCompatMatrixFactory(
       return promoteMatrix(new Matrix([], emptyDatatype), ctors, emptyDatatype);
     }
     if (args.length === 1 && isCompatMatrixValue(data)) {
-      if (isCompatWrappedMatrix(data) || isNativeMathtsMatrix(data)) {
-        return data;
-      }
+      if (isNativeMathtsMatrix(data)) return data;
+      if (isCompatWrappedMatrix(data)) return (data as { clone(): unknown }).clone();
     }
     rejectInvalidMatrixArg(data);
     if (isCompatMatrixValue(data) && args.length === 2) {

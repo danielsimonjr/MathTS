@@ -18,7 +18,11 @@ import { withMatrixConstructorSignatures } from './compat-matrix-factory.js';
  * @packageDocumentation
  */
 import { setFunctionMetadata } from './function-metadata.js';
-import { createNamedDenseMatrix, type NamedDenseMatrix } from './compat-dense-construction.js';
+import {
+  namedDenseMatrix,
+  namedSparseMatrix,
+  namedSparseTolerance,
+} from './named-matrix-constructors.js';
 import { compatTo } from './compat-unit-conversion.js';
 import {
   namedCompatMatrixFromColumns,
@@ -35,7 +39,6 @@ import {
 import { withNamedTypedErrors } from './error-mapping.js';
 import { compatMathjsSolveODE } from './mathjs-parity-g05.js';
 import {
-  moduleDefaults,
   Chain,
   chain,
   compile,
@@ -74,11 +77,7 @@ import {
   zeta as namedZeta,
 } from './named-instance-exports.js';
 import { namedRange } from './named-dispatch-exports.js';
-import {
-  createNamedSparseMatrix,
-  withSparseFactoryTolerance,
-  type NamedSparseMatrix,
-} from './compat-sparse-construction.js';
+import { withSparseFactoryTolerance } from './compat-sparse-construction.js';
 import { compatArgDefault, createDefaultCompatInstance } from './instance-core.js';
 export { all, type MathInstance } from './instance-core.js';
 export type { MathJSConfig } from './config-types.js';
@@ -407,20 +406,25 @@ export function isFraction(value: unknown): value is MathjsFraction {
 }
 
 type CompatDenseMatrix = import('@danielsimonjr/mathts-matrix').DenseMatrix;
-const CompatDenseMatrix: NamedDenseMatrix = /* #__PURE__ */ createNamedDenseMatrix();
+const CompatDenseMatrix = namedDenseMatrix;
 export { CompatDenseMatrix as DenseMatrix };
 type CompatSparseMatrix = import('@danielsimonjr/mathts-matrix').SparseMatrix;
 
-const namedSparseTolerance = () => moduleDefaults;
-const CompatSparseMatrix: NamedSparseMatrix =
-  /* #__PURE__ */ createNamedSparseMatrix(namedSparseTolerance);
+const CompatSparseMatrix = namedSparseMatrix;
 export { CompatSparseMatrix as SparseMatrix };
-const namedSparse = /* #__PURE__ */ withSparseFactoryTolerance(baseSparse, namedSparseTolerance);
+const namedMatrixOwners = { DenseMatrix: namedDenseMatrix, SparseMatrix: namedSparseMatrix };
+const namedSparse = /* #__PURE__ */ withSparseFactoryTolerance(
+  baseSparse,
+  namedSparseTolerance,
+  false,
+  namedMatrixOwners
+);
 const namedMatrix = /* #__PURE__ */ withMatrixConstructorSignatures(
   /* #__PURE__ */ withSparseFactoryTolerance(
     /* #__PURE__ */ withNamedTypedErrors(baseMatrix),
     namedSparseTolerance,
-    true
+    true,
+    namedMatrixOwners
   )
 );
 export { namedSparse as sparse, namedMatrix as matrix };

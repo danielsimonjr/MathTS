@@ -1,3 +1,4 @@
+import { compatMatrixKind, ownCompatMatrixResult } from './compat-matrix-ownership.js';
 import { withSparseBignumber } from './compat-sparse-matrix.js';
 import { nearlyEqual } from '@danielsimonjr/mathts-core/internal';
 import type { MathJSConfig } from './config-types.js';
@@ -36,14 +37,22 @@ function prepareSparseData(
 export function withSparseFactoryTolerance<T extends (...args: never[]) => unknown>(
   factory: T,
   readTolerances: ReadTolerances,
-  matrixFormatArgument = false
+  matrixFormatArgument = false,
+  owners?: { DenseMatrix: object; SparseMatrix: object }
 ): T {
   return new Proxy(factory, {
     apply(target, receiver, args: unknown[]) {
       if (matrixFormatArgument ? args.length <= 3 && args[1] === 'sparse' : args.length <= 2) {
         prepareSparseData(args, args[matrixFormatArgument ? 2 : 1], readTolerances);
       }
-      return Reflect.apply(target, receiver, args);
+      const result = Reflect.apply(target, receiver, args);
+      if (!owners || result === args[0]) return result;
+      const kind = compatMatrixKind(result);
+      return kind === 'dense'
+        ? ownCompatMatrixResult(result, owners.DenseMatrix)
+        : kind === 'sparse'
+          ? ownCompatMatrixResult(result, owners.SparseMatrix)
+          : result;
     },
   });
 }
@@ -54,12 +63,14 @@ export function withSparseConstructorTolerance<T extends new (...args: never[]) 
   readTolerances: ReadTolerances,
   convert?: (value: unknown) => unknown
 ): T {
-  return new Proxy(ctor, {
+  const owned: T = new Proxy(ctor, {
     construct(target, args: unknown[], newTarget) {
       if (args.length <= 2) prepareSparseData(args, args[1], readTolerances);
-      return withSparseBignumber(convert, () => Reflect.construct(target, args, newTarget));
+      const value = withSparseBignumber(convert, () => Reflect.construct(target, args, newTarget));
+      return newTarget === owned ? (ownCompatMatrixResult(value, owned) as object) : value;
     },
   });
+  return owned;
 }
 
 type BridgeSparseConstructor = typeof factory_compatBridge.constructors.SparseMatrix;
@@ -117,7 +128,9 @@ export function createNamedSparseMatrix(readTolerances: ReadTolerances): NamedSp
   ) =>
     'mathts' in json && json.mathts === 'SparseMatrix'
       ? NativeSparseMatrix.fromJSON(json)
-      : Reflect.construct(CompatSparse, [json]);
+      : constructOwned([json]);
+  const constructOwned = (args: unknown[]) =>
+    ownCompatMatrixResult(Reflect.construct(CompatSparse, args), named) as object;
   const named: typeof NativeSparseMatrix = new Proxy<typeof NativeSparseMatrix>(
     NativeSparseMatrix,
     {
@@ -125,7 +138,7 @@ export function createNamedSparseMatrix(readTolerances: ReadTolerances): NamedSp
         if (newTarget === named) {
           const [data, datatype] = args;
           if (data === undefined || data === null || data === false) {
-            return Reflect.construct(CompatSparse, [undefined, datatype]);
+            return constructOwned([undefined, datatype]);
           }
           if (data instanceof NativeDenseMatrix) {
             const values = data.shape.length === 1 ? data.toFlatArray() : data.toArray();
@@ -133,10 +146,7 @@ export function createNamedSparseMatrix(readTolerances: ReadTolerances): NamedSp
               datatype === undefined || datatype === 'number'
                 ? filterSparseNumberZeros(values, readTolerances)
                 : values;
-            return Reflect.construct(CompatSparse, [
-              { data: filtered, size: [...data.shape] },
-              datatype,
-            ]);
+            return constructOwned([{ data: filtered, size: [...data.shape] }, datatype]);
           }
           if (
             (args.length === 1 && typeof data === 'number') ||
@@ -145,7 +155,7 @@ export function createNamedSparseMatrix(readTolerances: ReadTolerances): NamedSp
             data instanceof instanceSymbols.DenseMatrix ||
             isSparseColumnStorage(data)
           ) {
-            return Reflect.construct(CompatSparse, args);
+            return constructOwned(args);
           }
         }
         return Reflect.construct(target, args, newTarget);
