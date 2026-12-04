@@ -2,7 +2,7 @@
  * Remap MathTS typed / factory errors to mathjs 15.3.0 message and class shapes (#1773).
  */
 
-import { defineLazyTypedSurface, setFunctionMetadata } from './function-metadata.js';
+import { copyDispatchProperties, setFunctionMetadata } from './function-metadata.js';
 import { BigNumber as CompatBigNumber, compatDecimalResult } from './bignumber.js';
 
 function ctorOf(a: unknown): typeof CompatBigNumber {
@@ -127,6 +127,6 @@ export function createCompatRandomInstance(
   } catch {
     // ignore
   }
-  defineLazyTypedSurface(random, () => typedRandom);
+  copyDispatchProperties(random, typedRandom);
   return setFunctionMetadata(random, 'length', 2);
 }
