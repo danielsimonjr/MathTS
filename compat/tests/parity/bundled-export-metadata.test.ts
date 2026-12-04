@@ -87,6 +87,24 @@ it('matches named expression, unit, and BigNumber function arity', () => {
   }
 });
 
+it('exposes the text comparison signatures from the instance kernel', () => {
+  const actual = compat.create(compat.all);
+  const expected = mathjs.create(mathjs.all);
+  for (const name of ['compareText', 'equalText'] as const) {
+    expect(Object.keys(Reflect.get(actual[name], 'signatures'))).toEqual(
+      Object.keys(Reflect.get(expected[name], 'signatures'))
+    );
+  }
+  const compare = Reflect.get(actual.compareText, 'signatures');
+  const oracleCompare = Reflect.get(expected.compareText, 'signatures');
+  expect(compare['any,DenseMatrix']('b', actual.matrix(['a', 'b'])).toJSON()).toEqual(
+    oracleCompare['any,DenseMatrix']('b', expected.matrix(['a', 'b'])).toJSON()
+  );
+  const equal = Reflect.get(actual.equalText, 'signatures');
+  const oracleEqual = Reflect.get(expected.equalText, 'signatures');
+  expect(equal['any,any']('b', ['a', 'b'])).toEqual(oracleEqual['any,any']('b', ['a', 'b']));
+});
+
 it('matches the arity of named formatters', () => {
   for (const name of ['bin', 'oct', 'hex', 'format', 'string', 'print'] as const) {
     expect(Object.getOwnPropertyDescriptor(compat[name], 'length'), name).toEqual(
