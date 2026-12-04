@@ -41,6 +41,7 @@ export const MATHJS_PARITY_VERSION = '15.3.0';
 export const compatVersion: string = packageMetadata.version;
 
 const { checks, constructors, factory } = factory_compatBridge;
+type IndexClass = (typeof factory_compatBridge)['constructors']['Index'];
 
 const CompatResultSet = /* #__PURE__ */ createCompatResultSet({});
 
@@ -60,11 +61,6 @@ export const compatMatrixConstructors = buildCompatMatrixWrappers(
 );
 bindCompatMatrixPromotion(compatMatrixConstructors);
 
-const CompatIndex = wrapCompatIndexClass(
-  constructors.Index,
-  compatMatrixConstructors.ImmutableDenseMatrix
-) as typeof constructors.Index;
-
 /** mathjs callable classes: `Complex(...)` and `BigNumber(...)` build an instance (#1774). */
 const CompatBigNumber = /* #__PURE__ */ createInstanceBigNumberClass(
   () => ({ precision: 64 }),
@@ -80,73 +76,94 @@ const CompatComplex = mathjsComplexProxy(CompatComplexBase, { isNumber, isUnit }
  * `new X(...)` constructs normally (#1774). Index, Range, Spa and the error
  * classes follow mathjs 15.3.0's `if (!(this instanceof X)) throw` convention.
  */
-class MathjsRange extends Range {
-  constructor(...args: ConstructorParameters<typeof Range>) {
-    super(...args);
-    Reflect.deleteProperty(this, 'type');
-    for (const key of ['_cache', '_cacheStart', '_cacheEnd', '_cacheStep']) {
-      Object.defineProperty(this, key, { enumerable: false });
+/** Build a Range owner without changing the native cache and arithmetic. */
+function createCompatRangeClass(): typeof Range {
+  class MathjsRange extends Range {
+    constructor(...args: ConstructorParameters<typeof Range>) {
+      super(...args);
+      Reflect.deleteProperty(this, 'type');
+      for (const key of ['_cache', '_cacheStart', '_cacheEnd', '_cacheStep']) {
+        Object.defineProperty(this, key, { enumerable: false });
+      }
+    }
+
+    override toJSON() {
+      return compatJsonTag(super.toJSON());
+    }
+
+    override clone() {
+      return MathjsRange.fromJSON(this.toJSON());
+    }
+
+    static override parse(text: string) {
+      const range = super.parse(text);
+      return range === null ? null : new MathjsRange(range.start, range.end, range.step);
+    }
+
+    static override fromJSON(json: Parameters<typeof Range.fromJSON>[0]) {
+      return new MathjsRange(json.start, json.end, json.step);
     }
   }
-
-  override toJSON() {
-    return compatJsonTag(super.toJSON());
+  Object.defineProperty(MathjsRange, 'name', { value: Range.name });
+  Object.defineProperty(MathjsRange, 'length', { value: 3 });
+  const CompatRange = newOperatorGuard(MathjsRange);
+  const rangePrototype = MathjsRange.prototype;
+  const { clone: cloneRange, toJSON: rangeToJSON } = rangePrototype;
+  Reflect.deleteProperty(rangePrototype, 'clone');
+  Reflect.deleteProperty(rangePrototype, 'toJSON');
+  rangePrototype.constructor = CompatRange;
+  for (const [name, value] of [
+    ['type', 'Range'],
+    ['isRange', true],
+    ['clone', cloneRange],
+    ...['size', 'min', 'max', 'forEach', 'map', 'toArray', 'valueOf', 'format', 'toString'].map(
+      (key) => [key, Reflect.get(Range.prototype, key)] as const
+    ),
+    ['toJSON', rangeToJSON],
+  ] as const) {
+    Object.defineProperty(rangePrototype, name, {
+      value,
+      enumerable: true,
+      writable: true,
+      configurable: true,
+    });
   }
-
-  override clone() {
-    return MathjsRange.fromJSON(this.toJSON());
-  }
-
-  static override parse(text: string) {
-    const range = super.parse(text);
-    return range === null ? null : new MathjsRange(range.start, range.end, range.step);
-  }
-
-  static override fromJSON(json: Parameters<typeof Range.fromJSON>[0]) {
-    return new MathjsRange(json.start, json.end, json.step);
-  }
+  return CompatRange;
 }
-Object.defineProperty(MathjsRange, 'name', { value: Range.name });
-Object.defineProperty(MathjsRange, 'length', { value: 3 });
-const CompatRange = newOperatorGuard(MathjsRange);
-const rangePrototype = MathjsRange.prototype;
-const { clone: cloneRange, toJSON: rangeToJSON } = rangePrototype;
-Reflect.deleteProperty(rangePrototype, 'clone');
-Reflect.deleteProperty(rangePrototype, 'toJSON');
-rangePrototype.constructor = CompatRange;
-for (const [name, value] of [
-  ['type', 'Range'],
-  ['isRange', true],
-  ['clone', cloneRange],
-  ...['size', 'min', 'max', 'forEach', 'map', 'toArray', 'valueOf', 'format', 'toString'].map(
-    (key) => [key, Reflect.get(Range.prototype, key)] as const
-  ),
-  ['toJSON', rangeToJSON],
-] as const) {
-  Object.defineProperty(rangePrototype, name, {
-    value,
-    enumerable: true,
-    writable: true,
-    configurable: true,
-  });
-}
+
 const CompatSpa = wrapCompatSpa(
   constructors.Spa,
   compatMatrixConstructors.FibonacciHeap as typeof constructors.FibonacciHeap
 );
 
-export const compatIndex: typeof import('@danielsimonjr/mathts-functions').index =
-  factory_compatBridge.compatFactoryExports().createIndex({
-    typed: createTyped({
-      BigNumber: CompatBigNumber,
-      Complex: CompatComplex,
-      DenseMatrix: compatMatrixConstructors.DenseMatrix,
-      Fraction: mathjsFractionClass,
-    }) as Parameters<
-      ReturnType<typeof factory_compatBridge.compatFactoryExports>['createIndex']
-    >[0]['typed'],
-    Index: CompatIndex,
-  }) as typeof import('@danielsimonjr/mathts-functions').index;
+type IndexFunction = typeof import('@danielsimonjr/mathts-functions').index;
+const createIndex = factory_compatBridge.compatFactoryExports().createIndex;
+const indexTyped = createTyped({
+  BigNumber: CompatBigNumber,
+  Complex: CompatComplex,
+  DenseMatrix: compatMatrixConstructors.DenseMatrix,
+  Fraction: mathjsFractionClass,
+}) as Parameters<typeof createIndex>[0]['typed'];
+
+/** Give each full instance its own Range, Index and index dispatcher. */
+export function createCompatCollectionSymbols(): {
+  Range: typeof Range;
+  Index: IndexClass;
+  index: IndexFunction;
+} {
+  const Index = wrapCompatIndexClass(
+    constructors.Index,
+    compatMatrixConstructors.ImmutableDenseMatrix
+  );
+  return {
+    Range: createCompatRangeClass(),
+    Index,
+    index: createIndex({ typed: indexTyped, Index }) as IndexFunction,
+  };
+}
+
+const collections = createCompatCollectionSymbols();
+export const compatIndex: IndexFunction = collections.index;
 
 type NativeCompatSymbols = {
   index: typeof compatIndex;
@@ -228,7 +245,7 @@ export const instanceSymbols: typeof factory_compatBridge.constructors &
     compatMatrixConstructors.ImmutableDenseMatrix as typeof constructors.ImmutableDenseMatrix,
   FibonacciHeap: compatMatrixConstructors.FibonacciHeap as typeof constructors.FibonacciHeap,
   Help,
-  Index: CompatIndex,
+  Index: collections.Index,
   index: compatIndex,
   Spa: CompatSpa,
   ArgumentsError: CompatArgumentsError,
@@ -236,7 +253,7 @@ export const instanceSymbols: typeof factory_compatBridge.constructors &
   BigNumber: CompatBigNumber,
   Complex: CompatComplex,
   Fraction: mathjsFractionClass,
-  Range: CompatRange,
+  Range: collections.Range,
   ResultSet: CompatResultSet,
   DimensionError: CompatDimensionError,
   IndexError: CompatIndexError,
