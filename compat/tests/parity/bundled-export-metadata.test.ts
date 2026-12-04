@@ -247,6 +247,27 @@ it('matches named matrix and geometry function arity', () => {
   expect(compat.distance([0, 0], [3, 4])).toBe(mathjs.distance([0, 0], [3, 4]));
 });
 
+it('preserves unit parsing and registration through the instance typed signatures', () => {
+  const actual = compat.create(compat.all);
+  const expected = mathjs.create(mathjs.all);
+  const signatures = (fn: object) => Reflect.get(fn, 'signatures');
+  const unit = signatures(actual.unit);
+  const oracleUnit = signatures(expected.unit);
+  const register = signatures(actual.createUnit);
+  const oracleRegister = signatures(expected.createUnit);
+  expect(Object.keys(unit)).toEqual(Object.keys(oracleUnit));
+  expect(Object.keys(register)).toEqual(Object.keys(oracleRegister));
+  register['string,string']('signatureunit', '2 m');
+  oracleRegister['string,string']('signatureunit', '2 m');
+  expect(unit['number,string'](3, 'signatureunit').toNumeric('m')).toBe(
+    oracleUnit['number,string'](3, 'signatureunit').toNumeric('m')
+  );
+  expect(unit['number,string'](Infinity, 'm').toString()).toBe(
+    oracleUnit['number,string'](Infinity, 'm').toString()
+  );
+  expect(compat.create(compat.all).Unit.isValuelessUnit('signatureunit')).toBe(false);
+});
+
 it('matches named unit conversion and zero-pole-gain function arity', () => {
   for (const name of ['to', 'zpk2tf'] as const) {
     expect(Object.getOwnPropertyDescriptor(compat[name], 'length'), name).toEqual(
