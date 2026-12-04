@@ -60,6 +60,7 @@ async function generate() {
     'createQuantileSeq',
     'createQuantileSeqTransform',
     'createRangeTransform',
+    'createReshape',
     'createRightArithShift',
     'createSchur',
     'createSign',

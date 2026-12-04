@@ -331,6 +331,9 @@ const adaptMadSignature: Replacement = (_context, implementation) => (value: nev
 };
 
 const SIGNATURE_EDITS: Readonly<Record<string, SignatureEdit>> = {
+  reshape: {
+    replace: { 'Array,Array': projectSignatureErrors, 'Matrix,Array': projectSignatureErrors },
+  },
   identity: {
     drop: [
       'bigint',
