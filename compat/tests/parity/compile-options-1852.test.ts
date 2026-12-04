@@ -60,3 +60,27 @@ it('matches boolean inputs in compiled expressions and expression collections', 
     );
   }
 });
+
+it('exposes MathJS compile signatures and uses each compiled evaluator with its scope', () => {
+  for (const [actual, expected] of [
+    [shim, oracle],
+    [shim.create(shim.all), oracle.create(oracle.all)],
+  ] as const) {
+    const signatures = Reflect.get(actual.compile, 'signatures');
+    const reference = Reflect.get(expected.compile, 'signatures');
+    expect(Object.keys(signatures)).toEqual(Object.keys(reference));
+    const scope = new Map([['x', 4]]);
+    expect(signatures.string('x + 2').evaluate(scope)).toBe(
+      reference.string('x + 2').evaluate(scope)
+    );
+    expect(signatures.Array(['x + 2', 'x * 2'])[1].evaluate(scope)).toBe(
+      reference.Array(['x + 2', 'x * 2'])[1].evaluate(scope)
+    );
+    const matrix = (api: typeof actual | typeof expected) =>
+      Reflect.apply(api.matrix, undefined, [['x + 2', 'x * 2']]);
+    expect(signatures.Matrix(matrix(actual)).valueOf()[1].evaluate(scope)).toBe(
+      reference.Matrix(matrix(expected)).valueOf()[1].evaluate(scope)
+    );
+    expect(actual.compile.length).toBe(expected.compile.length);
+  }
+});

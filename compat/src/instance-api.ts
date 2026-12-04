@@ -1068,9 +1068,8 @@ export function wireMathjsInstanceApi(
       },
       3
     );
-    const compileWithPolicy = (args: unknown[], options?: CompatEvaluateOptions): unknown => {
-      compileArguments(...args);
-      return mapExpressions(args[0], (entry) => {
+    const compileInput = (input: unknown, options?: CompatEvaluateOptions): unknown =>
+      mapExpressions(input, (entry) => {
         const compiled = compileWithMathjsFactory(
           expressionCompileApi,
           entryText(entry),
@@ -1087,11 +1086,17 @@ export function wireMathjsInstanceApi(
           ),
         };
       });
-    };
-    instance.compile = runBound('compile', (...args: unknown[]) => compileWithPolicy(args));
+    instance.compile = setFunctionMetadata(
+      instanceTyped('compile', {
+        'string | Array | Matrix': runBound('compile', (input: unknown) => compileInput(input)),
+      }),
+      'length',
+      2
+    );
     instance.compileExpr = runBound('compileExpr', (...args: unknown[]) => {
       const options = expressionOptionsArgument(args, 1);
-      return compileWithPolicy(options === undefined ? args : args.slice(0, 1), options);
+      compileArguments(...(options === undefined ? args : args.slice(0, 1)));
+      return compileInput(args[0], options);
     });
     // The instance functions count their arguments as mathjs does: pass none that is absent.
     expressionApi.evaluate = (...args: unknown[]) =>
