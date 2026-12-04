@@ -11,6 +11,7 @@
     "core/dist/types/decimal-fields.js": 3584,
     "core/package.json": 2304,
     "matrix/dist/index.js": 249856,
+    "matrix/dist/sparse-elementwise-binary.js": 2048,
     "matrix/package.json": 2816,
     "matrix/dist/wasm/mathts-as.wasm": 73728,
     "tensor/dist/index.js": 90112,
@@ -85,6 +86,10 @@
     },
     "matrix/dist/index.js": {
       "export": "BackendManager",
+      "treeShake": true
+    },
+    "matrix/dist/sparse-elementwise-binary.js": {
+      "export": "adaptSparseElementwiseBinary",
       "treeShake": true
     },
     "tensor/dist/index.js": {
