@@ -2,6 +2,8 @@ import { expect, it } from 'vitest';
 import { BigNumber as NativeBigNumber } from '@danielsimonjr/mathts-core';
 import * as compat from '@danielsimonjr/mathts-compat';
 import * as mathjs from 'mathjs';
+import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
+import Decimal from 'decimal.js';
 
 it('sums decimals at their constructor precision, including cancellation and signed zero', () => {
   const actual = compat.create(compat.all).BigNumber;
@@ -35,4 +37,46 @@ it('sums decimals at their constructor precision, including cancellation and sig
   expect(() => actual.sum()).toThrow('[DecimalError] Invalid argument: undefined');
   expect(compat.BigNumber.sum('0.125', '0.375').valueOf()).toBe('0.5');
   expect(NativeBigNumber.config()).toEqual(nativeConfig);
+});
+
+it('uses native special-value addition with the Decimal constructor’s input order', () => {
+  const actual = compat.BigNumber.clone({ precision: 3 });
+  const expected = Reflect.get(mathjs, 'BigNumber').clone({ precision: 3 });
+  const nativeOnly = new Proxy(Decimal, {
+    get(target, key, receiver) {
+      if (key === 'clone') throw new Error('Unexpected fallback for a native special value');
+      return Reflect.get(target, key, receiver);
+    },
+  });
+  expect(
+    factory_compatBridge
+      .sumDecimal(compat.BigNumber, [1, Infinity, -Infinity], nativeOnly)
+      .toString()
+  ).toBe('NaN');
+  const specs = [
+    [1, Infinity, 4],
+    ['+Infinity', -12, 'Infinity'],
+    [-Infinity, -Infinity],
+    ['1', '-Infinity', Infinity, 'invalid'],
+    [Infinity, '-NaN', 'invalid'],
+    [1, NaN, 'invalid'],
+    [Infinity, '-1e9000000000000001'],
+  ];
+  for (const inputs of specs) {
+    expect(actual.sum(...inputs).valueOf()).toBe(expected.sum(...inputs).valueOf());
+  }
+  expect(() => actual.sum(Infinity, 'invalid')).toThrow('[DecimalError] Invalid argument: invalid');
+  expect(() => expected.sum(Infinity, 'invalid')).toThrow(
+    '[DecimalError] Invalid argument: invalid'
+  );
+
+  const nativeConfig = NativeBigNumber.config();
+  try {
+    NativeBigNumber.config({ maxExponent: 2 });
+    for (const value of [-1000, -1000n, '-1000']) {
+      expect(actual.sum(Infinity, value).valueOf()).toBe(expected.sum(Infinity, value).valueOf());
+    }
+  } finally {
+    NativeBigNumber.config(nativeConfig);
+  }
 });
