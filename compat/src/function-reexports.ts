@@ -22,6 +22,7 @@ import { compatZpk2tf } from './compat-signal-factories.js';
 import { withMathjsArity } from './constructors-without-new.js';
 import { withNamedTypedErrors } from './error-mapping.js';
 import { sharedKernelFunction } from './mathjs-shared-kernel.js';
+import { namedComposition } from './named-dispatch-exports.js';
 
 export {
   factory_acot as acot,
@@ -130,10 +131,6 @@ const namedApply: typeof native.apply = /* #__PURE__ */ withMathjsArity(
 
 /** MathJS arity over the native `clone` function. */
 const namedClone: typeof native.clone = /* #__PURE__ */ withMathjsArity(native.clone);
-
-const namedComposition: typeof native.composition = /* #__PURE__ */ withMathjsArity(
-  /* #__PURE__ */ withNamedTypedErrors(native.composition)
-);
 
 const namedCount: typeof native.count = /* #__PURE__ */ withNamedTypedErrors(native.count);
 
