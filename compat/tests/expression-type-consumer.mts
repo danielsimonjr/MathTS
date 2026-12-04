@@ -1,5 +1,7 @@
 import {
   all,
+  ConstantNode,
+  SymbolNode,
   compile,
   create,
   evaluate,
@@ -38,3 +40,11 @@ fromNode.evaluate(scope);
 node.evaluate(scope);
 parse('x + 1').compile().evaluate(scope);
 configured.parse('x + 1', {}).evaluate(scope);
+
+const constant: ConstantNode<string> = new ConstantNode('a');
+export const constantValue: string = constant.cloneDeep().value;
+const numeric: ConstantNode = new configured.ConstantNode(1);
+export const numericValue: number = numeric.clone().value;
+const symbol: SymbolNode = new SymbolNode('x');
+const configuredSymbol: SymbolNode = new configured.SymbolNode('y');
+export const names = [symbol.name, configuredSymbol.name];

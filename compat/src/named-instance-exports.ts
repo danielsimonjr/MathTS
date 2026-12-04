@@ -1,3 +1,4 @@
+import type { CompatConstantNode, CompatSymbolNode, ConstantValue } from './expression-types.js';
 import { createCompatRandomSources } from './compat-random-sources.js';
 /**
  * The compat default-instance wrappers and the named parity wrappers, with
@@ -265,6 +266,7 @@ export const AssignmentNode: Symbols['AssignmentNode'] =
 export const BlockNode: Symbols['BlockNode'] = /* #__PURE__ */ namedAstClass('BlockNode');
 export const ConditionalNode: Symbols['ConditionalNode'] =
   /* #__PURE__ */ namedAstClass('ConditionalNode');
+export type ConstantNode<T extends ConstantValue = number> = CompatConstantNode<T>;
 export const ConstantNode: Symbols['ConstantNode'] = /* #__PURE__ */ namedAstClass('ConstantNode');
 export const FunctionAssignmentNode: Symbols['FunctionAssignmentNode'] =
   /* #__PURE__ */ namedAstClass('FunctionAssignmentNode');
@@ -277,6 +279,7 @@ export const ParenthesisNode: Symbols['ParenthesisNode'] =
 export const RangeNode: Symbols['RangeNode'] = /* #__PURE__ */ namedAstClass('RangeNode');
 export const RelationalNode: Symbols['RelationalNode'] =
   /* #__PURE__ */ namedAstClass('RelationalNode');
+export type SymbolNode = CompatSymbolNode;
 export const SymbolNode: Symbols['SymbolNode'] = /* #__PURE__ */ namedAstClass('SymbolNode');
 
 /** The default compatibility instance's documentation class. */
