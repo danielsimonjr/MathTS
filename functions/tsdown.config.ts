@@ -1,15 +1,15 @@
 import { defineConfig } from 'tsdown';
 
 export default defineConfig({
-  entry: [
-    'src/index.ts',
-    'src/subpath-evaluate.ts',
-    'src/matrix/dot-traversal.ts',
-    'src/matrix/kron-arrays.ts',
-    'src/statistics/ordered-reductions.ts',
-    'src/scalar-batch-parallel.ts',
-    'src/scalar-batch.worker.ts',
-  ],
+  entry: {
+    index: 'src/index.ts',
+    'subpath-evaluate': 'src/subpath-evaluate.ts',
+    dot: 'src/matrix/dot-traversal.ts',
+    'matrix/kron-arrays': 'src/matrix/kron-arrays.ts',
+    'statistics/ordered-reductions': 'src/statistics/ordered-reductions.ts',
+    'scalar-batch-parallel': 'src/scalar-batch-parallel.ts',
+    'scalar-batch.worker': 'src/scalar-batch.worker.ts',
+  },
   format: 'esm',
   fixedExtension: false,
   dts: false,
