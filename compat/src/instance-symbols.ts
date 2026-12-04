@@ -14,7 +14,12 @@ import { wrapCompatSpa } from './compat-spa.js';
 import { CompatDimensionError } from './compat-dimension-error.js';
 import { CompatArgumentsError } from './compat-arguments-error.js';
 import { CompatIndexError } from './compat-index-error.js';
-import type { CollectionMatrix, MathArray, MathScalarType } from './collection-types.js';
+import type {
+  CollectionMatrix,
+  MathArray,
+  MathGeneric,
+  MathScalarType,
+} from './collection-types.js';
 import { bindNamedBigNumber, type BigNumber } from './bignumber.js';
 import {
   createInstanceBigNumberClass,
@@ -70,6 +75,10 @@ export const compatMatrixConstructors = buildCompatMatrixWrappers(
   },
   defaultSparseBignumber
 );
+/** The Matrix constructor shared by the named and configured surfaces. */
+export const Matrix: typeof compatMatrixConstructors.Matrix = compatMatrixConstructors.Matrix;
+/** A compatibility matrix whose entries have type T. */
+export type Matrix<T = MathGeneric> = CollectionMatrix<T>;
 bindCompatMatrixPromotion(compatMatrixConstructors);
 
 /** mathjs callable classes: `Complex(...)` and `BigNumber(...)` build an instance (#1774). */
@@ -304,7 +313,7 @@ export const instanceSymbols: TypedNodeConstructors &
   NativeCompatSymbols &
   CompatChecks = {
   ...(constructors as typeof constructors & TypedNodeConstructors),
-  Matrix: compatMatrixConstructors.Matrix,
+  Matrix,
   DenseMatrix: compatMatrixConstructors.DenseMatrix as typeof constructors.DenseMatrix,
   SparseMatrix: compatMatrixConstructors.SparseMatrix as typeof constructors.SparseMatrix,
   ImmutableDenseMatrix:
