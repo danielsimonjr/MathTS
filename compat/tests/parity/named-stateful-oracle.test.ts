@@ -1,5 +1,6 @@
 import * as compat from '@danielsimonjr/mathts-compat';
 import * as mathjs from 'mathjs';
+import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
 import { expect, it } from 'vitest';
 
 const surfaces = [compat, compat.default, mathjs] as const;
@@ -121,4 +122,101 @@ it('preserves public Help and Parser ownership, static descriptors, and subclass
     expect(compat[key]).not.toBe(compat.default[key]);
     expect(compat[key]).not.toBe(isolated[key]);
   }
+});
+
+const undefinedFunction = 'onUndefinedFunction';
+
+function exerciseUndefinedFunction(
+  ctor: typeof compat.FunctionNode,
+  ConstantNode: typeof compat.ConstantNode,
+  evaluate: () => unknown
+) {
+  const descriptor = Object.getOwnPropertyDescriptor(ctor, undefinedFunction)!;
+  const callback = descriptor.value;
+  expect(() => evaluate()).toThrow('Undefined function compatMissing');
+
+  const observed: unknown[] = [];
+  function replacement(this: unknown, name: string) {
+    observed.push([name, this === ctor]);
+    return (value: number) => value + 20;
+  }
+
+  const callable = new Proxy(replacement, {
+    get(target, key, receiver) {
+      if (key === 'name' || key === 'length') throw new Error('Callback metadata was read');
+      return Reflect.get(target, key, receiver);
+    },
+  });
+
+  try {
+    Reflect.set(ctor, undefinedFunction, callable);
+    const assigned = evaluate();
+    const property = Reflect.get(ctor, undefinedFunction) === callable;
+    class Derived extends ctor {}
+    Reflect.set(Derived, undefinedFunction, () => () => 99);
+    const inherited = Reflect.get(ctor, undefinedFunction) === callable;
+    const derivedResult = new Derived('compatMissing', [new ConstantNode(3)]).evaluate();
+
+    Object.defineProperty(ctor, undefinedFunction, {
+      configurable: true,
+      get() {
+        observed.push(['get', this === ctor]);
+        return callable;
+      },
+      set(value: unknown) {
+        observed.push(['set', this === ctor, value === callable]);
+      },
+    });
+    Reflect.set(ctor, undefinedFunction, callable);
+    const fromAccessor = evaluate();
+    Reflect.deleteProperty(ctor, undefinedFunction);
+    expect(evaluate).toThrow(TypeError);
+
+    return {
+      metadata: staticDescriptors(callback),
+      functionPrototype: Object.getPrototypeOf(callback) === Function.prototype,
+      callbackOwner: callback.prototype.constructor === callback,
+      assigned,
+      property,
+      inherited,
+      derivedResult,
+      fromAccessor,
+      observed,
+    };
+  } finally {
+    Object.defineProperty(ctor, undefinedFunction, descriptor);
+  }
+}
+
+it('routes undefined function callbacks through each owning AST constructor', () => {
+  const inspect = (surface: object) => {
+    const { FunctionNode, ConstantNode, evaluate } = surface as typeof compat;
+    return exerciseUndefinedFunction(FunctionNode, ConstantNode, () =>
+      evaluate('compatMissing(2)')
+    );
+  };
+  const expected = inspect(mathjs);
+  for (const surface of [compat, compat.default, compat.create(compat.all)]) {
+    expect(inspect(surface)).toEqual(expected);
+  }
+});
+
+it('gives direct FunctionNode factories isolated MathJS callback metadata and behavior', () => {
+  const inspect = (surface: object) => {
+    const { Node, SymbolNode, ConstantNode } = surface as typeof compat;
+    const create = Reflect.get(surface, 'createFunctionNode');
+    const scope = { math: {}, Node, SymbolNode };
+    const ctor = create(scope) as typeof compat.FunctionNode;
+    const other = create(scope) as typeof compat.FunctionNode;
+    expect(Reflect.get(ctor, undefinedFunction)).not.toBe(Reflect.get(other, undefinedFunction));
+    return exerciseUndefinedFunction(ctor, ConstantNode, () =>
+      new ctor('compatMissing', [new ConstantNode(2)]).evaluate()
+    );
+  };
+
+  const native = factory_compatBridge.constructors.FunctionNode;
+  const nativeCallback = Reflect.get(native, undefinedFunction);
+  expect(inspect(compat)).toEqual(inspect(mathjs));
+  expect(Reflect.get(native, undefinedFunction)).toBe(nativeCallback);
+  expect(nativeCallback.name).toBe('onUndefinedFunction');
 });
