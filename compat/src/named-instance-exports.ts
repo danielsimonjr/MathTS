@@ -43,7 +43,7 @@ export { moduleDefaults } from './named-compat-defaults.js';
 import { moduleDefaults } from './named-compat-defaults.js';
 import { instanceSymbols } from './instance-symbols.js';
 import { defineLazyTypedSurface, setFunctionMetadata } from './function-metadata.js';
-import { withMathjsTypedArity } from './compat-typed-arity.js';
+import { withMathjsTypedArity, installBigintConversions } from './compat-typed-arity.js';
 import { arityDescriptor } from './constructors-without-new.js';
 import { namedMatrixOwners } from './named-matrix-constructors.js';
 import type { CompatMatrixCtors } from './compat-matrix-model.js';
@@ -348,5 +348,10 @@ export * from './constant-factory-exports.js';
 export * from './named-physical-constants.generated.js';
 
 const defaultTyped: typeof mathTyped & { isTypedFunction: (value: unknown) => boolean } =
-  /* #__PURE__ */ withMathjsTypedArity(mathFunctions.factory_compatBridge.createCompatTyped());
+  /* #__PURE__ */ withMathjsTypedArity(
+    installBigintConversions(
+      mathFunctions.factory_compatBridge.createCompatTyped(),
+      instanceSymbols.BigNumber
+    )
+  );
 export { defaultTyped as typed };

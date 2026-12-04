@@ -1,6 +1,6 @@
 import { NEW_OPERATOR_MESSAGE } from './constructors-without-new.js';
 import { defineLazyTypedSurface, setFunctionMetadata } from './function-metadata.js';
-import { withMathjsTypedArity } from './compat-typed-arity.js';
+import { withMathjsTypedArity, installBigintConversions } from './compat-typed-arity.js';
 import { isValidInstancePrecision } from './compat-bignumber-instance.js';
 import { createCompatRandomSources } from './compat-random-sources.js';
 import type { CompatArgumentsError } from './compat-arguments-error.js';
@@ -10,11 +10,7 @@ import {
   type CompatDecimalBigNumberCtor,
 } from './bignumber.js';
 import { wrapParseNodeForCompatToString } from './fraction-format-parity.js';
-import {
-  isMathjsFraction,
-  mathjsFractionClass,
-  type MathjsFraction,
-} from './mathjs-fraction-class.js';
+import { isMathjsFraction, mathjsFractionClass } from './mathjs-fraction-class.js';
 import { isFraction as isCoreFraction } from '@danielsimonjr/mathts-core';
 /**
  * mathjs instance methods on `create(all)`: import, typed, compile, and
@@ -462,22 +458,7 @@ export function wireMathjsInstanceApi(
   }) as (...args: unknown[]) => void;
   const instanceBigNumber =
     (instance.BigNumber as typeof CompatBigNumber | undefined) ?? CompatBigNumber;
-  instanceTyped.addConversion(
-    {
-      from: 'bigint',
-      to: 'BigNumber',
-      convert: (x: unknown) => new instanceBigNumber((x as bigint).toString()),
-    },
-    { override: true }
-  );
-  instanceTyped.addConversion(
-    {
-      from: 'bigint',
-      to: 'Fraction',
-      convert: (x: unknown) => new mathjsFractionClass((x as bigint).toString()) as MathjsFraction,
-    },
-    { override: true }
-  );
+  installBigintConversions(instanceTyped, instanceBigNumber);
 
   const mathNs = instance as MathNamespace;
   const publicTyped = withMathjsTypedArity(instanceTyped);

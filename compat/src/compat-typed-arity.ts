@@ -1,3 +1,5 @@
+import type { mathTyped } from '@danielsimonjr/mathts-core';
+import { mathjsFractionClass } from './mathjs-fraction-class.js';
 import { setFunctionMetadata } from './function-metadata.js';
 
 type Registry = {
@@ -20,4 +22,21 @@ export function withMathjsTypedArity<T extends (...args: never[]) => unknown>(ty
         : dispatch;
     },
   });
+}
+
+/** Register exact bigint conversions after number so its safe conversion takes precedence. */
+export function installBigintConversions<T extends Pick<typeof mathTyped, 'addConversion'>>(
+  typed: T,
+  BigNumber: new (value: string) => unknown
+): T {
+  for (const [to, Constructor] of [
+    ['BigNumber', BigNumber],
+    ['Fraction', mathjsFractionClass],
+  ] as const) {
+    typed.addConversion(
+      { from: 'bigint', to, convert: (value: unknown) => new Constructor(String(value)) },
+      { override: true }
+    );
+  }
+  return typed;
 }
