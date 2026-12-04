@@ -38,3 +38,41 @@ it.each([2, 6, 16, 64])(
     }
   }
 );
+
+it('preserves the finite left-half-plane precision error and owner exponent bounds', () => {
+  const precision = 1022;
+  const actual = compat.create(compat.all, { precision });
+  const reference = oracle.create(oracle.all, { precision });
+  const referenceCtor = Reflect.get(reference, 'BigNumber');
+  for (const y of ['1e-600', '-1e-600']) {
+    const actualCall = () => actual.atan2(actual.bignumber(y), actual.bignumber(-1));
+    const referenceCall = () =>
+      Reflect.apply(reference.atan2, reference, [reference.bignumber(y), reference.bignumber(-1)]);
+    expect(referenceCall).toThrow('[DecimalError] Precision limit exceeded');
+    expect(actualCall).toThrow('[DecimalError] Precision limit exceeded');
+    expect(actual.BigNumber.precision).toBe(Reflect.get(referenceCtor, 'precision'));
+    expect(actual.BigNumber.rounding).toBe(Reflect.get(referenceCtor, 'rounding'));
+  }
+
+  Reflect.set(actual.BigNumber, 'precision', precision);
+  Reflect.set(referenceCtor, 'precision', precision);
+  Reflect.set(actual.BigNumber, 'rounding', 4);
+  Reflect.set(referenceCtor, 'rounding', 4);
+  const positive = actual.atan2(actual.bignumber('1e-600'), actual.bignumber(1));
+  const expectedPositive = Reflect.apply(reference.atan2, reference, [
+    reference.bignumber('1e-600'),
+    reference.bignumber(1),
+  ]);
+  expect(String(positive)).toBe(String(expectedPositive));
+
+  const actualX = actual.bignumber('-1e5');
+  const referenceX = reference.bignumber('-1e5');
+  Reflect.set(actual.BigNumber, 'maxE', 2);
+  Reflect.set(referenceCtor, 'maxE', 2);
+  const actualBounded = actual.atan2(actual.bignumber('1e-600'), actualX);
+  const expectedBounded = Reflect.apply(reference.atan2, reference, [
+    reference.bignumber('1e-600'),
+    referenceX,
+  ]);
+  expect(String(actualBounded)).toBe(String(expectedBounded));
+});

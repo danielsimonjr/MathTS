@@ -72,7 +72,10 @@ import {
 import { TRANSFORM_KEYS } from './g13-transforms.js';
 import { applyG08CompatOverrides } from './g08-inverse-hyperbolic-compat.js';
 import { createCompatAtan2 } from './compat-atan2-sparse.js';
-import { compatDecimalAtan2Boundary } from './compat-bignumber-trig.js';
+import {
+  ATAN2_QUADRANT_PRECISION_LIMIT,
+  compatDecimalAtan2Boundary,
+} from './compat-bignumber-trig.js';
 import { decimalRoundingFromCode } from '@danielsimonjr/mathts-core/internal';
 import { createCompatTrigOverrides } from './compat-trig-overrides.js';
 import { compatFreqz, compatZpk2tf } from './compat-signal-factories.js';
@@ -1060,14 +1063,32 @@ export function createCompatInstance(
             const prev = NativeBigNumber.config();
             try {
               NativeBigNumber.config({ precision: outPrec + 8 });
-              const y = aBn ? compatDecimalText(a) : Number(a);
-              const x = bBn ? compatDecimalText(b) : Number(b);
+              const pastQuadrantLimit = outPrec > ATAN2_QUADRANT_PRECISION_LIMIT;
+              let y = aBn ? compatDecimalText(a) : Number(a);
+              let x = bBn ? compatDecimalText(b) : Number(b);
+              if (pastQuadrantLimit) {
+                y = compatDecimalText(new instanceBigNumberClass(y));
+                x = compatDecimalText(new instanceBigNumberClass(x));
+              }
               const yVal = new NativeBigNumber(y);
               const xVal = new NativeBigNumber(x);
               if (yVal.isZero() || xVal.isZero() || !yVal.isFinite() || !xVal.isFinite()) {
                 return new instanceBigNumberClass(
                   compatDecimalAtan2Boundary(y, x, instanceBigNumberClass, outPrec)
                 );
+              }
+              // A finite quotient in the left half-plane needs the reference π table.
+              if (
+                pastQuadrantLimit &&
+                xVal.isNegative() &&
+                yVal.e - xVal.e <= instanceBigNumberClass.maxE
+              ) {
+                // The reference leaves its guard precision and truncation mode on failure.
+                if (isValidInstancePrecision(outPrec + 4)) {
+                  Reflect.set(instanceBigNumberClass, 'precision', outPrec + 4);
+                }
+                instanceBigNumberClass.rounding = 1;
+                throw new Error('[DecimalError] Precision limit exceeded');
               }
               const raw = NativeBigNumber.atan2(yVal, xVal);
               const rounding = decimalRoundingFromCode(instanceBigNumberClass.rounding);
