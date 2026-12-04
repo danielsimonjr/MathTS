@@ -19,6 +19,7 @@ import {
   namedIsNumeric,
 } from './compat-numeric-predicates.js';
 import { compatFreqz, compatZpk2tf } from './compat-signal-factories.js';
+import type { CompatNodeClone } from './expression-types.js';
 import { withMathjsArity } from './constructors-without-new.js';
 import { withNamedTypedErrors } from './error-mapping.js';
 
@@ -127,7 +128,7 @@ const namedApply: typeof native.apply = /* #__PURE__ */ withMathjsArity(
 );
 
 /** MathJS arity over the native `clone` function. */
-const namedClone: typeof native.clone = /* #__PURE__ */ withMathjsArity(native.clone);
+const namedClone: CompatNodeClone = /* #__PURE__ */ withMathjsArity(native.clone);
 
 const namedCount: typeof native.count = /* #__PURE__ */ withNamedTypedErrors(native.count);
 

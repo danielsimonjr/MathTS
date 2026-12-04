@@ -7,7 +7,12 @@ import {
 } from './compat-matrix-ownership.js';
 import { createCompatGamma } from './gamma.js';
 import { NEW_OPERATOR_MESSAGE } from './constructors-without-new.js';
-import type { CompatDerivative, CompatParse, CompatResolve } from './expression-types.js';
+import type {
+  CompatDerivative,
+  CompatNodeClone,
+  CompatParse,
+  CompatResolve,
+} from './expression-types.js';
 import { withMatrixConstructorSignatures } from './compat-matrix-factory.js';
 import { withShapeBigintDimensions, type ShapeRegistry } from './compat-shape-bigint.js';
 import {
@@ -291,6 +296,7 @@ interface MathInstanceOverrides {
   typed: WiredCompatInstance['typed'];
   /** Parse a string or a collection of expressions. */
   parse: CompatParse;
+  clone: CompatNodeClone;
   resolve: CompatResolve;
   simplify: import('./expression-types.js').CompatSimplify;
   derivative: CompatDerivative;

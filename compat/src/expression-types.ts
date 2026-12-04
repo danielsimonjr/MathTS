@@ -5,7 +5,7 @@ import type {
 } from '@danielsimonjr/mathts-expression';
 import type { BigNumber } from './bignumber.js';
 import type { mathjsFractionClass } from './mathjs-fraction-class.js';
-import type { derivative, parse, resolve } from '@danielsimonjr/mathts-functions';
+import type { clone, derivative, parse, resolve } from '@danielsimonjr/mathts-functions';
 
 /** The four map operations MathJS recognizes on an expression scope. */
 export interface MapLike<TKey = string, TValue = unknown> {
@@ -42,6 +42,10 @@ export type SimplifyRule = NonNullable<NativeSimplify['rules']>[number];
 export type CompatSimplify = NativeSimplify & { rules: SimplifyRule[] };
 
 type Expression = MathNode | string;
+/** Cloning an expression yields the node returned by its own clone method. */
+export type CompatNodeClone = (<T extends MathNode>(node: T) => ReturnType<T['clone']>) &
+  typeof clone;
+
 /** The symbolic derivative is another expression node. */
 export type CompatDerivative = ((
   expression: Expression,
