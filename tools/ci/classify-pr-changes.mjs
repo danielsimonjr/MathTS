@@ -48,10 +48,14 @@ export function isCompatTestOnlyChange(paths) {
 export function isCompatSourceOnlyChange(paths) {
   const source = /^compat\/src\/.+\.ts$/;
   const testCase = /^compat\/tests\/.+\.test\.ts$/;
+  const consumer = /^compat\/tests\/[^/]+-type-consumer\.mts$/;
   const metadata = /^(?:\.changeset|changelog-fragments)\/[^/]+\.md$/;
   return (
     paths.some((path) => source.test(path)) &&
-    paths.every((path) => source.test(path) || testCase.test(path) || metadata.test(path))
+    paths.every(
+      (path) =>
+        source.test(path) || testCase.test(path) || consumer.test(path) || metadata.test(path)
+    )
   );
 }
 

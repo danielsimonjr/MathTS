@@ -95,6 +95,15 @@ test('only shim source changes bypass the native base-against-head comparison', 
   assert.equal(isCompatSourceOnlyChange([source, testCase, changeset, fragment]), true);
   assert.equal(isCompatSourceOnlyChange([testCase, changeset, fragment]), false);
   assert.equal(isCompatSourceOnlyChange([]), false);
+  assert.equal(
+    isCompatSourceOnlyChange([
+      source,
+      'compat/tests/collection-type-consumer.mts',
+      changeset,
+      fragment,
+    ]),
+    true
+  );
   for (const path of [
     'assembly/src/exports.ts',
     'core/src/types/bignumber.ts',
@@ -102,6 +111,9 @@ test('only shim source changes bypass the native base-against-head comparison', 
     'matrix/src/index.ts',
     'compat/package.json',
     'compat/tsdown.config.ts',
+    'compat/tests/test-module.mts',
+    'functions/tests/collection-type-consumer.mts',
+    'tools/test/consumer-typecheck.mjs',
     'tools/benchmark/ab/cases/decomp.mjs',
     '.github/workflows/ci.yml',
     'bun.lock',
