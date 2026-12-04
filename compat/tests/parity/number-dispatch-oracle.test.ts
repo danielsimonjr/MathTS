@@ -43,3 +43,17 @@ it('matches number conversion and validation order against MathJS', () => {
   }
   expect(outcomes(actual as unknown as Api)).toEqual(outcomes(mathjs as unknown as Api));
 });
+
+it('exposes the MathJS number signatures on named and instance functions', () => {
+  const signatures = (fn: unknown) =>
+    (fn as { signatures: Record<string, (...args: unknown[]) => unknown> }).signatures;
+  const expected = signatures(mathjs.number);
+  for (const api of [compat, compat.create(compat.all)]) {
+    const actual = signatures(api.number);
+    expect(Object.keys(actual)).toEqual(Object.keys(expected));
+    expect(actual.string('0x10')).toBe(expected.string('0x10'));
+    expect(actual['Unit,string'](api.unit('5 cm'), 'm')).toBe(
+      expected['Unit,string'](mathjs.unit('5 cm'), 'm')
+    );
+  }
+});
