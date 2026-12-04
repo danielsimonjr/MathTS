@@ -93,6 +93,21 @@ test('a package that printed no summary is reported unsummarized, not folded int
   assert.deepEqual(summarized(log.join('\n')), { [ROOT_SUITE]: 0 });
 });
 
+test('uses all compat batches when interleaved coverage output loses its task group', () => {
+  const compat = '@danielsimonjr/mathts-compat';
+  const log = [
+    `::group::${compat}:test:coverage`,
+    ' 20 pass',
+    ' 2 skip',
+    'Ran 22 tests across 2 files.',
+    '::endgroup::',
+    '(pass) test oucompat bun test, all batches: 45 tests across 4 files: 41 pass, 3 skip, 1 todo, 0 fail',
+    'tput',
+    ...ROOT_RUN,
+  ].join('\n');
+  assert.deepEqual(summarized(log), { [compat]: 4, [ROOT_SUITE]: 0 });
+});
+
 test('ANSI colour escapes are stripped before matching', () => {
   const log =
     '::group::@x/a:test\n\x1b[2m      Tests \x1b[22m \x1b[32m7 passed\x1b[39m | \x1b[33m2 skipped\x1b[39m (9)\n::endgroup::';
