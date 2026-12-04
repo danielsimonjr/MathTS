@@ -2144,6 +2144,7 @@ export function createCompatInstance(
       continue;
     }
     const value = flat[key];
+    const stableAccessor = key === 'sort' || key === 'compareNatural';
     const waitsForParser = parserDependents.has(key);
     if (!waitsForParser && !isLazy(key, value)) {
       Object.defineProperty(instance, key, {
@@ -2159,11 +2160,14 @@ export function createCompatInstance(
     // and later reads cost nothing. Assigning `math.add = ...` replaces it as before.
     const raw = value;
     let cached: unknown;
+    let initialized = false;
     const replaceWith = (v: unknown): void => {
       cached = v;
+      initialized = true;
       // A frozen or sealed instance cannot be redefined; the closure cache then
       // serves every later read (identity still holds).
-      if ((waitsForParser && !parserRegistered) || !Object.isExtensible(instance)) return;
+      if (stableAccessor || (waitsForParser && !parserRegistered) || !Object.isExtensible(instance))
+        return;
       try {
         Object.defineProperty(instance, key, {
           value: v,
@@ -2180,7 +2184,7 @@ export function createCompatInstance(
       configurable: true,
       get() {
         if (waitsForParser) registerParser?.();
-        if (cached === undefined) {
+        if (cached === undefined && !(stableAccessor && initialized)) {
           replaceWith(
             !isLazy(key, raw) || SELF_SCOPED_FUNCTION_KEYS.has(key)
               ? raw
