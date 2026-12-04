@@ -52,8 +52,11 @@ async function generate() {
       });
     return [name, schema, ...values];
   });
-  const packed = JSON.stringify({ fields, categories, entries });
-  return `const data = /* #__PURE__ */ JSON.parse(${JSON.stringify(packed)}) as {\n  fields: string[][];\n  categories: string[];\n  entries: [string, number | string, ...unknown[]][];\n};\n\nexport default data;\n`;
+  // Keep JSON quotes as-is inside a raw template. Escape its two delimiter sequences in JSON.
+  const packed = JSON.stringify({ fields, categories, entries })
+    .replaceAll('`', '\\u0060')
+    .replaceAll('${', '\\u0024{');
+  return `const data = /* #__PURE__ */ JSON.parse(/* #__PURE__ */ String.raw\`${packed}\`) as {\n  fields: string[][];\n  categories: string[];\n  entries: [string, number | string, ...unknown[]][];\n};\n\nexport default data;\n`;
 }
 
 await runGenerator(output, generate, 'gen-mathjs-help-docs.mjs');
