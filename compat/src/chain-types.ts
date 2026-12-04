@@ -42,12 +42,24 @@ type CollectionChain = Record<
 > &
   Chain;
 
+/** Scalar dimensions use the configured matrix storage when creating ones or zeros. */
+type ScalarSizeBuilders<T> = T extends number | BigNumber
+  ? Record<
+      'ones' | 'zeros',
+      {
+        (): FractionPartChain<MathCollection<T extends number ? number : BigNumber>>;
+        (format: string): Chain;
+      }
+    >
+  : unknown;
+
 /** Numerators and denominators have bigint elements and retain the collection storage. */
 type FractionPartChain<T, R = FractionPartValue<T>> = {
   done(): T;
   num(): FractionPartChain<R>;
   den(): FractionPartChain<R>;
-} & (T extends MathCollection<MathScalarType> ? CollectionChain : Chain);
+} & ScalarSizeBuilders<T> &
+  (T extends MathCollection<MathScalarType> ? CollectionChain : Chain);
 
 /** Filtering keeps the vector element type but can change its length. */
 type FilteredVectorChain<V extends MathNumericType[]> = {
