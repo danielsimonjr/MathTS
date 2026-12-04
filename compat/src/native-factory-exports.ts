@@ -3919,8 +3919,9 @@ const createReviver: ConstructorFactory<(_key: string, value: unknown) => unknow
     'reviver',
     ['classes'],
     ({ classes }: { classes: Record<string, unknown> }) =>
-      (_key: string, value: unknown): unknown =>
-        reviveWithClasses(value, classes)
+      function reviver(_key: string, value: unknown): unknown {
+        return reviveWithClasses(value, classes);
+      }
   );
 const reviverDependencies: { createReviver: typeof createReviver } = { createReviver };
 
