@@ -1,9 +1,18 @@
+import * as mathjs from 'mathjs';
 import { describe, it, expect } from 'vitest';
 import { create, all, docs } from '../src/index.js';
 import { embeddedDocs } from '@danielsimonjr/mathts-expression';
 
 describe('#1776 help() embedded documentation', () => {
   const math = create(all);
+
+  it('matches the full MathJS help catalog and its field order', () => {
+    const reference = Reflect.get(mathjs, 'docs') as Record<string, object>;
+    expect(Object.keys(docs)).toEqual(Object.keys(reference));
+    for (const [name, entry] of Object.entries(reference)) {
+      expect(Object.entries(docs[name] as object), name).toEqual(Object.entries(entry));
+    }
+  });
 
   it('resolves documentation from a constant value (math.pi)', () => {
     const help = math.help(math.pi) as { doc: { name: string } };

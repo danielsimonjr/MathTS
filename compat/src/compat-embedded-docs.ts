@@ -7,10 +7,13 @@ function unpackHelpDocs(): Record<string, unknown> {
     number | string,
     ...unknown[],
   ][]) {
+    let index = 0;
     docs[name] =
       typeof schema === 'string'
         ? docs[schema]
-        : Object.fromEntries(data.fields[schema].map((field, index) => [field, values[index]]));
+        : Object.fromEntries(
+            data.fields[schema].map((field) => [field, field === 'name' ? name : values[index++]])
+          );
   }
   return docs;
 }
