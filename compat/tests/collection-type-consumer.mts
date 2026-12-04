@@ -2,6 +2,7 @@ import { index, isIndex, type Index } from '@danielsimonjr/mathts-compat';
 import { quantileSeq } from '@danielsimonjr/mathts-compat';
 import {
   all,
+  diff,
   bignumber,
   chain,
   create,
@@ -243,3 +244,13 @@ export const configuredMatrixDifference: Matrix<number> = create(all).subtract(
   numericMatrix,
   numericMatrix
 );
+
+export const firstDifferences: number[] = diff([1, 2, 4]);
+export const columnDifferences: number[][] = create(all).diff(
+  [
+    [1, 2],
+    [4, 8],
+  ],
+  bignumber(1)
+);
+export const matrixDifferences: Matrix<number> = diff(numericMatrix, 0);

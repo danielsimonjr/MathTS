@@ -1,5 +1,10 @@
 import type { Complex, UnitInstance } from '@danielsimonjr/mathts-core';
-import type { BridgeMatrix, matrix, matrixFromFunction } from '@danielsimonjr/mathts-functions';
+import type {
+  BridgeMatrix,
+  diff,
+  matrix,
+  matrixFromFunction,
+} from '@danielsimonjr/mathts-functions';
 import type { BigNumber } from './bignumber.js';
 import type { mathjsFractionClass as Fraction } from './mathjs-fraction-class.js';
 
@@ -26,6 +31,14 @@ export type MathCollection<T = MathGeneric> = MathArray<T> | CollectionMatrix<T>
 
 /** A numeric scalar, a unit, or a collection of numeric values. */
 export type MathType = MathScalarType | MathCollection;
+
+/** Finite differences preserve array or matrix storage for number collections. */
+export type CompatNumberDiff = {
+  (values: number[], dimension?: number | BigNumber): number[];
+  (values: number[][], dimension?: number | BigNumber): number[][];
+  (values: MathArray<number>, dimension?: number | BigNumber): MathArray<number>;
+  (values: CollectionMatrix<number>, dimension?: number | BigNumber): CollectionMatrix<number>;
+} & typeof diff;
 
 /** Preserve element types for matrix calls that do not request datatype conversion. */
 export type CompatMatrixFactory = {
