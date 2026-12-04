@@ -42,3 +42,48 @@ export function defineLazyTypedSurface(target: object, resolve: () => object): v
     });
   }
 }
+
+/**
+ * Copies the name, length, prototype and own properties of `from` onto the wrapper `to`.
+ * Keys that refuse redefinition stay as they are. Inverse hyperbolic wrappers
+ * copy only string keys, omit the prototype descriptor, and suppress exotic descriptor errors.
+ */
+export function copyFunctionSurface(
+  from: (...args: unknown[]) => unknown,
+  to: (...args: unknown[]) => unknown,
+  name = from.name,
+  length = from.length,
+  copyPrototype = true
+): void {
+  setFunctionShape(to, name, length);
+  try {
+    Object.setPrototypeOf(to, Object.getPrototypeOf(from));
+  } catch {
+    // exotic functions may refuse a prototype swap
+  }
+  const proto = copyPrototype && Object.getOwnPropertyDescriptor(from, 'prototype');
+  if (proto) {
+    try {
+      Object.defineProperty(to, 'prototype', proto);
+    } catch {
+      try {
+        (to as { prototype: unknown }).prototype = (from as { prototype: unknown }).prototype;
+      } catch {
+        // class `.prototype` can be non-writable; instanceof still works if
+        // Reflect.construct uses `from` as newTarget when the wrapper is used.
+      }
+    }
+  }
+  for (const key of copyPrototype ? Reflect.ownKeys(from) : Object.getOwnPropertyNames(from)) {
+    if (key === 'length' || key === 'name' || key === 'prototype') continue;
+    if (copyPrototype && Object.hasOwn(to, key)) continue;
+    let descriptorRead = false;
+    try {
+      const descriptor = Object.getOwnPropertyDescriptor(from, key);
+      descriptorRead = true;
+      if (descriptor) Object.defineProperty(to, key, descriptor);
+    } catch (error) {
+      if (copyPrototype && !descriptorRead) throw error;
+    }
+  }
+}

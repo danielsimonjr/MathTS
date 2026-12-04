@@ -19,7 +19,7 @@ import {
 import {
   defineLazyTypedSurface,
   setFunctionMetadata,
-  setFunctionShape,
+  copyFunctionSurface,
 } from './function-metadata.js';
 import { deferSetFunction, isLazySetOperation } from './mathjs-parity-set.js';
 import type { CompatUnitFunction } from './compat-unit-function-type.js';
@@ -555,48 +555,6 @@ function withNumberFront(
   };
   copyFunctionSurface(raw, front, raw.name, configured.length);
   return front;
-}
-
-/**
- * Copies the name, length, prototype and own properties of `from` onto the wrapper `to`.
- * Keys that refuse redefinition stay as they are.
- */
-function copyFunctionSurface(
-  from: (...args: unknown[]) => unknown,
-  to: (...args: unknown[]) => unknown,
-  name = from.name,
-  length = from.length
-): void {
-  setFunctionShape(to, name, length);
-  try {
-    Object.setPrototypeOf(to, Object.getPrototypeOf(from));
-  } catch {
-    // exotic functions may refuse a prototype swap
-  }
-  const proto = Object.getOwnPropertyDescriptor(from, 'prototype');
-  if (proto) {
-    try {
-      Object.defineProperty(to, 'prototype', proto);
-    } catch {
-      try {
-        (to as { prototype: unknown }).prototype = (from as { prototype: unknown }).prototype;
-      } catch {
-        // class `.prototype` can be non-writable; instanceof still works if
-        // Reflect.construct uses `from` as newTarget when the wrapper is used.
-      }
-    }
-  }
-  for (const key of Reflect.ownKeys(from)) {
-    if (key === 'length' || key === 'name' || key === 'prototype') continue;
-    if (Object.hasOwn(to, key)) continue;
-    const desc = Object.getOwnPropertyDescriptor(from, key);
-    if (!desc) continue;
-    try {
-      Object.defineProperty(to, key, desc);
-    } catch {
-      // skip non-configurable exotic keys (caller/arguments)
-    }
-  }
 }
 
 function coerceBigNumberResultForNumberMode(

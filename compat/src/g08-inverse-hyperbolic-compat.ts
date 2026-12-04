@@ -1,6 +1,6 @@
 /** G08 compat instance overrides — re-export bundle for `create(all)`. */
 
-import { setFunctionShape } from './function-metadata.js';
+import { copyFunctionSurface } from './function-metadata.js';
 import { Complex, isComplex } from '@danielsimonjr/mathts-core';
 import { compatDecimalResult } from './bignumber.js';
 import {
@@ -80,27 +80,6 @@ export function applyG08CompatOverrides(
   };
 }
 
-function copyFunctionSurface(
-  from: (...args: unknown[]) => unknown,
-  to: (...args: unknown[]) => unknown
-): void {
-  setFunctionShape(to, from.name, from.length);
-  try {
-    Object.setPrototypeOf(to, Object.getPrototypeOf(from));
-  } catch {
-    // exotic functions may refuse a prototype swap
-  }
-  for (const key of Object.getOwnPropertyNames(from)) {
-    if (key === 'length' || key === 'name' || key === 'prototype') continue;
-    try {
-      const desc = Object.getOwnPropertyDescriptor(from, key);
-      if (desc) Object.defineProperty(to, key, desc);
-    } catch {
-      // some typed-function props may be non-configurable
-    }
-  }
-}
-
 type CjsFn = (z: Complex) => Complex;
 
 /** Which real zero argument gets a mathjs special value before the typed factory runs. */
@@ -163,6 +142,6 @@ function wrapG08InverseHyperbolic(
     }
     return compatDecimalResult(result);
   };
-  copyFunctionSurface(base, wrapped);
+  copyFunctionSurface(base, wrapped, base.name, base.length, false);
   return wrapped;
 }
