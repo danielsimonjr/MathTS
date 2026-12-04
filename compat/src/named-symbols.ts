@@ -3,7 +3,7 @@ import type { CollectionMatrix, MathGeneric } from './collection-types.js';
 import type { BigNumber as CompatBigNumber } from './bignumber.js';
 import type { MathjsComplexValue } from './mathjs-complex-class.js';
 import type { UnitInstance } from '@danielsimonjr/mathts-core';
-import { compatVersion, instanceSymbols } from './instance-symbols.js';
+import { compatVersion, instanceSymbols, type CompatIndexToken } from './instance-symbols.js';
 import { wrapFactoryCreator } from './error-mapping.js';
 
 // Direct imports share the constructors and predicates used by configured instances.
@@ -31,6 +31,7 @@ const compatFunctionNode: (typeof instanceSymbols)['FunctionNode'] = instanceSym
 const compatImmutableDenseMatrix: (typeof instanceSymbols)['ImmutableDenseMatrix'] =
   instanceSymbols.ImmutableDenseMatrix;
 const compatIndex: (typeof instanceSymbols)['Index'] = instanceSymbols.Index;
+type compatIndex = CompatIndexToken;
 const compatIndexError: (typeof instanceSymbols)['IndexError'] = instanceSymbols.IndexError;
 const compatIndexNode: (typeof instanceSymbols)['IndexNode'] = instanceSymbols.IndexNode;
 const compatMatrix: (typeof instanceSymbols)['Matrix'] = instanceSymbols.Matrix;

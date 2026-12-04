@@ -1,3 +1,4 @@
+import { index, isIndex, type Index } from '@danielsimonjr/mathts-compat';
 import { quantileSeq } from '@danielsimonjr/mathts-compat';
 import {
   all,
@@ -208,3 +209,9 @@ export const storedRows: Matrix = create(all).matrixFromRows(
   row(numericMatrix, 0),
   column(numericMatrix, 1)
 );
+
+export const matrixSubscript: Index = index(0, [1, 2]);
+export const instanceSubscript: Index = create(all).index('property');
+export function readIndex(candidate: unknown): Index | undefined {
+  return isIndex(candidate) ? candidate : undefined;
+}

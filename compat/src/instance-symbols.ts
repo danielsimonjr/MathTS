@@ -142,7 +142,11 @@ const CompatSpa = wrapCompatSpa(
   compatMatrixConstructors.FibonacciHeap as typeof constructors.FibonacciHeap
 );
 
-type IndexFunction = typeof import('@danielsimonjr/mathts-functions').index;
+/** MathJS declares its index token without required members. */
+export interface CompatIndexToken {}
+
+type IndexFunction = ((...ranges: unknown[]) => CompatIndexToken) &
+  typeof import('@danielsimonjr/mathts-functions').index;
 const createIndex = factory_compatBridge.compatFactoryExports().createIndex;
 const indexTyped = createTyped({
   BigNumber: CompatBigNumber,
