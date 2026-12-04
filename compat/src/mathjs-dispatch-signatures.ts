@@ -298,7 +298,10 @@ const adaptMadSignature: Replacement = (_context, implementation) => (value: nev
   } catch (error) {
     if (error instanceof SyntaxError) {
       const match = /^String "([\s\S]*)" is not a valid number$/.exec(error.message);
-      if (match) throw new Error(`Cannot convert "${match[1]}" to a number`);
+      const entries = isMatrix(value) ? (value as MatrixLike).valueOf() : value;
+      if (match && flattenDeep(entries).length > 1) {
+        throw new Error(`Cannot convert "${match[1]}" to a number`);
+      }
     }
     if (
       error instanceof TypeError &&
