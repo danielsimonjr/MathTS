@@ -20,6 +20,8 @@ import {
 
 import { max, median, min, mode, unit as makeUnit, type Unit } from '@danielsimonjr/mathts-compat';
 
+import { concat as joinCollections } from '@danielsimonjr/mathts-compat';
+
 const matrixStorage: MatrixStorageFormat = 'dense';
 const matrixNumbers: MathArray<number> = [
   [6, 8],
@@ -28,6 +30,12 @@ const matrixNumbers: MathArray<number> = [
 const numericMatrix: Matrix<number> = makeMatrix(matrixNumbers, matrixStorage);
 export const numericCollection: MathCollection<number> = numericMatrix;
 export const numericValues: MathArray<number> = numericMatrix.clone().toArray();
+
+const joined = joinCollections([1, 2, 3], [1], [4, 5]);
+export const modalValues = create(all).mode(joined);
+export const stacked: MathCollection = create(all).concat([[1, 2]], [[3, 4]], bignumber(0));
+export const mixed: MathCollection = joinCollections([[1, 2]], numericMatrix, 0);
+
 const decimalMatrix = create(all).matrix([bignumber(7), bignumber(8)]);
 export const decimalCollection: MathCollection<BigNumber> = decimalMatrix;
 export const decimalValues: MathArray<BigNumber> = decimalMatrix.valueOf();

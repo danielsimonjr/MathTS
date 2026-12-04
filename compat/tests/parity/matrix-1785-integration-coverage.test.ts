@@ -12,9 +12,7 @@ describe('matrix #1785 integration wiring', () => {
     expect(math.sum([])).toBe(0);
     expect(math.max(1n, 2)).toBe(2);
     expect(math.min(1n, 3, '1')).toBe(1n);
-    const stacked = math.concat(math.matrix([1]), math.matrix([2]), math.bignumber(0)) as {
-      size(): { valueOf(): number[] };
-    };
+    const stacked = math.concat(math.matrix([1]), math.matrix([2]), math.bignumber(0));
     expect(stacked.size().valueOf()).toEqual([2]);
     const cols = math.matrixFromColumns([[1], [2]]) as unknown;
     expect(Array.isArray(cols) || math.isMatrix(cols)).toBe(true);
