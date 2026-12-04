@@ -30,5 +30,10 @@ it.each(['median', 'mad'] as const)(
     expect(outcome(actual[name], actual.matrix([]))).toEqual(
       outcome(expected[name], expected.matrix([]))
     );
+    for (const input of [[[], []], [NaN], [[2, 5, 9]]]) {
+      expect(outcome(actual[name], actual.matrix(input))).toEqual(
+        outcome(expected[name], expected.matrix(input))
+      );
+    }
   }
 );
