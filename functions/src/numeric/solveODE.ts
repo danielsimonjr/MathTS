@@ -42,12 +42,44 @@ const dependencies = [
  */
 type RungeKuttaCoefficient = number | BigNumber;
 type RungeKuttaRatio = (numerator: number, denominator?: number) => RungeKuttaCoefficient;
+type RungeKuttaMethod = 'RK23' | 'RK45';
 
-interface ButcherTableau {
-  a: RungeKuttaCoefficient[][];
-  c: (RungeKuttaCoefficient | null)[];
-  b: RungeKuttaCoefficient[];
-  bp: RungeKuttaCoefficient[];
+/** Build the Bogacki–Shampine or Dormand–Prince tableau using the receiver's scalar ratios. */
+export function rungeKuttaTableau<T>(
+  method: RungeKuttaMethod,
+  q: (numerator: number, denominator?: number) => T
+) {
+  if (method === 'RK23') {
+    return {
+      a: [[], [q(1, 2)], [q(0), q(3, 4)], [q(2, 9), q(1, 3), q(4, 9)]],
+      c: [null, q(1, 2), q(3, 4), q(1)],
+      b: [q(2, 9), q(1, 3), q(4, 9), q(0)],
+      bp: [q(7, 24), q(1, 4), q(1, 3), q(1, 8)],
+    };
+  }
+
+  return {
+    a: [
+      [],
+      [q(1, 5)],
+      [q(3, 40), q(9, 40)],
+      [q(44, 45), q(-56, 15), q(32, 9)],
+      [q(19372, 6561), q(-25360, 2187), q(64448, 6561), q(-212, 729)],
+      [q(9017, 3168), q(-355, 33), q(46732, 5247), q(49, 176), q(-5103, 18656)],
+      [q(35, 384), q(0), q(500, 1113), q(125, 192), q(-2187, 6784), q(11, 84)],
+    ],
+    c: [null, q(1, 5), q(3, 10), q(4, 5), q(8, 9), q(1), q(1)],
+    b: [q(35, 384), q(0), q(500, 1113), q(125, 192), q(-2187, 6784), q(11, 84), q(0)],
+    bp: [
+      q(5179, 57600),
+      q(0),
+      q(7571, 16695),
+      q(393, 640),
+      q(-92097, 339200),
+      q(187, 2100),
+      q(1, 40),
+    ],
+  };
 }
 
 /**
@@ -1659,7 +1691,7 @@ export const createSolveODE = /* #__PURE__ */ factory(
     // dependency, and `stiffODESolver` (functions/src/typed/numeric.ts) needs to call the same
     // engine directly without depending on this factory instance.
 
-    function _rk(tableau: (ratio: RungeKuttaRatio) => ButcherTableau, rkMethod: 'RK23' | 'RK45') {
+    function _rk(rkMethod: RungeKuttaMethod) {
       // generates an adaptive runge kutta method from it's butcher tableau
 
       return function (
@@ -1708,7 +1740,7 @@ export const createSolveODE = /* #__PURE__ */ factory(
                 ? bignumber(numerator)
                 : divide(bignumber(numerator), bignumber(denominator))) as BigNumber
           : (numerator, denominator = 1) => numerator / denominator;
-        const { a, c, b, bp } = tableau(ratio);
+        const { a, c, b, bp } = rungeKuttaTableau(rkMethod, ratio);
 
         let h;
         const firstStepGuess = firstStep ? undefined : _firstStepGuess(f, t0, tf, y0, tspan);
@@ -1920,61 +1952,8 @@ export const createSolveODE = /* #__PURE__ */ factory(
       };
     }
 
-    function _rk23(
-      f: ForcingFunction,
-      tspan: unknown[],
-      y0: unknown[],
-      options: ODEOptions
-    ): SolveODESolution {
-      // Bogacki–Shampine method
-
-      // Define the butcher table
-      return _rk(
-        (q) => ({
-          a: [[], [q(1, 2)], [q(0), q(3, 4)], [q(2, 9), q(1, 3), q(4, 9)]],
-          c: [null, q(1, 2), q(3, 4), q(1)],
-          b: [q(2, 9), q(1, 3), q(4, 9), q(0)],
-          bp: [q(7, 24), q(1, 4), q(1, 3), q(1, 8)],
-        }),
-        'RK23'
-      )(f, tspan, y0, options);
-    }
-
-    function _rk45(
-      f: ForcingFunction,
-      tspan: unknown[],
-      y0: unknown[],
-      options: ODEOptions
-    ): SolveODESolution {
-      // Dormand Prince method
-
-      // Define the butcher tableau
-      return _rk(
-        (q) => ({
-          a: [
-            [],
-            [q(1, 5)],
-            [q(3, 40), q(9, 40)],
-            [q(44, 45), q(-56, 15), q(32, 9)],
-            [q(19372, 6561), q(-25360, 2187), q(64448, 6561), q(-212, 729)],
-            [q(9017, 3168), q(-355, 33), q(46732, 5247), q(49, 176), q(-5103, 18656)],
-            [q(35, 384), q(0), q(500, 1113), q(125, 192), q(-2187, 6784), q(11, 84)],
-          ],
-          c: [null, q(1, 5), q(3, 10), q(4, 5), q(8, 9), q(1), q(1)],
-          b: [q(35, 384), q(0), q(500, 1113), q(125, 192), q(-2187, 6784), q(11, 84), q(0)],
-          bp: [
-            q(5179, 57600),
-            q(0),
-            q(7571, 16695),
-            q(393, 640),
-            q(-92097, 339200),
-            q(187, 2100),
-            q(1, 40),
-          ],
-        }),
-        'RK45'
-      )(f, tspan, y0, options);
-    }
+    const _rk23 = _rk('RK23');
+    const _rk45 = _rk('RK45');
 
     /**
      * The tspan check that every method passes through (#991). The RK path always checked the

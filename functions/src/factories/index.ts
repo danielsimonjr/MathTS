@@ -1402,7 +1402,7 @@ import { createSetMultiplicity } from '../set/setMultiplicity.js';
 import { createSetPowerset } from '../set/setPowerset.js';
 import { createSimplifyCore } from '../algebra/simplifyCore.js';
 import { createPolynomialRoot } from '../algebra/polynomialRoot.js';
-import { createSolveODE } from '../numeric/solveODE.js';
+import { createSolveODE, rungeKuttaTableau } from '../numeric/solveODE.js';
 import { createZeta } from '../special/zeta.js';
 import { createIndex as createIndexFn } from '../type/matrix/function/index.js';
 
@@ -4234,6 +4234,7 @@ const mathjsDispatchXgcd = /* #__PURE__ */ createSelectedXgcd({
 
 /** Internal host bindings for the mathjs compatibility package. */
 export const factory_compatBridge = {
+  rungeKuttaTableau,
   mapPairwiseDistances,
   rankFactorizationPinv,
   /** Bind an alternate sparse result constructor to the compatibility map. */
