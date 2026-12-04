@@ -239,7 +239,8 @@ export function withCountBoolean(fn: UnaryLike): (...args: unknown[]) => unknown
 
 /** Preserve the argument of a decimal using its owning constructor and the native atan2 kernel. */
 export function createCompatArg(
-  BigNumberClass: typeof CompatBigNumber
+  BigNumberClass: typeof CompatBigNumber,
+  readTyped = factory_compatBridge.createCompatTyped
 ): (...args: unknown[]) => unknown {
   function decimalArgument(value: { valueOf(): unknown; toString(): string }): CompatBigNumberType {
     const Owner = value.constructor as typeof CompatBigNumber;
@@ -251,7 +252,7 @@ export function createCompatArg(
   let dispatch: ((...args: unknown[]) => unknown) | undefined;
   const resolveDispatch = () => {
     if (dispatch) return dispatch;
-    const typed = new Proxy(factory_compatBridge.createCompatTyped(), {
+    const typed = new Proxy(readTyped(), {
       apply(target, receiver, [name, signatures]: [unknown, Record<string, unknown>]) {
         return Reflect.apply(target, receiver, [
           name,

@@ -2,13 +2,30 @@ import * as compat from '@danielsimonjr/mathts-compat';
 import * as mathjs from 'mathjs';
 import { expect, it } from 'vitest';
 
-it('matches MathJS BigNumber phases and signatures on the named and instance surfaces', () => {
+it('matches MathJS BigNumber phases and signatures on named, full, and selected surfaces', () => {
   const settings = { precision: 7 };
   const instance = compat.create(compat.all, settings);
-  const oracle = mathjs.create(mathjs.all, settings);
+  const referenceInstance = mathjs.create(mathjs.all, settings);
+  const selected = compat.create(
+    {
+      argDependencies: compat.argDependencies,
+      bignumberDependencies: compat.bignumberDependencies,
+      matrixDependencies: compat.matrixDependencies,
+    },
+    settings
+  );
+  const referenceSelected = mathjs.create(
+    {
+      argDependencies: mathjs.argDependencies,
+      bignumberDependencies: mathjs.bignumberDependencies,
+      matrixDependencies: mathjs.matrixDependencies,
+    },
+    settings
+  );
   for (const [actual, reference] of [
     [compat, mathjs],
-    [instance, oracle],
+    [instance, referenceInstance],
+    [selected, referenceSelected],
   ] as const) {
     const phase = Reflect.get(actual, 'arg');
     const referencePhase = Reflect.get(reference, 'arg');
@@ -36,5 +53,7 @@ it('matches MathJS BigNumber phases and signatures on the named and instance sur
     }
   }
 
-  expect(String(compat.arg(instance.bignumber(-2)))).toBe(String(mathjs.arg(oracle.bignumber(-2))));
+  expect(String(compat.arg(instance.bignumber(-2)))).toBe(
+    String(mathjs.arg(referenceInstance.bignumber(-2)))
+  );
 });
