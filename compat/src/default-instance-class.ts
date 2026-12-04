@@ -56,6 +56,7 @@ export function defaultInstanceClass<T>(
       : {
           get: (_target, key) => Reflect.get(resolve(), key),
           has: (_target, key) => Reflect.has(resolve(), key),
+          set: (_target, key, value) => Reflect.set(resolve(), key, value),
           getPrototypeOf: () => Reflect.getPrototypeOf(resolve()),
           ownKeys: () => Reflect.ownKeys(resolve()),
           getOwnPropertyDescriptor: (_target, key) => {

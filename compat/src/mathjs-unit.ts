@@ -27,6 +27,25 @@ import { patchCompatUnitTypeConverters } from './patch-unit-converters.js';
 import { patchCompatUnitParity, type CompatUnitParityClass } from './patch-unit-parity.js';
 
 const MATHJS_UNIT_NAME_SET = new Set(MATHJS_UNIT_NAMES);
+
+const MATHJS_UNIT_STATIC_KEYS = [
+  'parse',
+  'isValuelessUnit',
+  'fromJSON',
+  'setUnitSystem',
+  'getUnitSystem',
+  'typeConverters',
+  '_getNumberConverter',
+  'isValidAlpha',
+  'createUnit',
+  'createUnitSingle',
+  'deleteUnit',
+  'PREFIXES',
+  'BASE_DIMENSIONS',
+  'BASE_UNITS',
+  'UNIT_SYSTEMS',
+  'UNITS',
+] as const;
 const MATHJS_PREFIX_GROUP_SETS = new Map(
   Object.entries(MATHJS_PREFIX_GROUPS).map(([group, prefixes]) => [group, new Set(prefixes)])
 );
@@ -94,6 +113,20 @@ function restoreReactivePowerScale(units: Record<string, unknown>): void {
   const reactive = units.VAR as { value?: unknown } | undefined;
   if (reactive !== undefined && reactive.value === undefined) {
     reactive.value = new Complex(0, 1);
+  }
+}
+
+/** Materialize MathJS's public Unit statics on the compatibility-owned class. */
+function ownCompatUnitStatics(Unit: object): void {
+  for (const name of MATHJS_UNIT_STATIC_KEYS) {
+    const value = Reflect.get(Unit, name);
+    Reflect.deleteProperty(Unit, name);
+    Object.defineProperty(Unit, name, {
+      value,
+      writable: true,
+      enumerable: true,
+      configurable: true,
+    });
   }
 }
 
@@ -446,5 +479,15 @@ export function wrapCompatUnitConstructor<T extends CompatUnitConstructable>(Bas
     if (name === 'd') return false;
     return baseIsValuelessUnit(name);
   };
-  return CompatUnit as unknown as T;
+  ownCompatUnitStatics(CompatUnit);
+  return new Proxy(CompatUnit, {
+    defineProperty(target, key, descriptor) {
+      if (!Reflect.defineProperty(target, key, descriptor)) return false;
+      // The native parser closes over the scoped class rather than this public wrapper.
+      if (key === 'isValidAlpha' && Object.hasOwn(descriptor, 'value')) {
+        Reflect.set(Base, key, descriptor.value);
+      }
+      return true;
+    },
+  }) as unknown as T;
 }
