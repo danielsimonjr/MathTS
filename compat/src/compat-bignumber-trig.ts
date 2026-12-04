@@ -303,8 +303,6 @@ export function compatDecimalAtan2Boundary(
   if (precision > (wholePi ? 1025 : 1021)) {
     throw new Error('[DecimalError] Precision limit exceeded');
   }
-  // At the last π table digit, the reference's directed rounding can differ from exact π.
-  if (precision === 1025) return decimalClassAt(precision, instanceCtor).atan2(y, x).valueOf();
   if (ordinate.isZero() && abscissa.isZero() && negativeX) {
     abscissa = NativeBigNumber.from(-1);
   }
@@ -312,7 +310,13 @@ export function compatDecimalAtan2Boundary(
     NativeBigNumber.atan2(ordinate.abs(), abscissa)
   );
   const rounding = decimalRoundingFromCode((instanceCtor as typeof CompatBigNumber).rounding);
-  const text = magnitude.roundToPrecision(precision, rounding).toString();
+  // At the table limit MathJS rounds the stored last digit with a sticky remainder.
+  // Reproduce that boundary from native π, whose half-up rounding gives the stored digit.
+  const angle =
+    precision === 1025
+      ? NativeBigNumber.from(magnitude.toFixed(precision - 1, 4) + '1')
+      : magnitude;
+  const text = angle.roundToPrecision(precision, rounding).toString();
   return negativeY ? '-' + text : text;
 }
 
