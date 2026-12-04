@@ -1,0 +1,1 @@
+- Give the named BigNumber export isolated Decimal constructor settings using the same native arithmetic scope as configured instances.

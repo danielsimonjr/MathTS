@@ -8,9 +8,7 @@ import { factory_compatBridge, type runWithConfig } from '@danielsimonjr/mathts-
 import {
   BigNumber as CompatBigNumber,
   compatDecimalResult,
-  decimalNotationDefaults,
   installDecimalMethodAliases,
-  decimalExponentBound,
 } from './bignumber.js';
 
 type CompatBigNumberClass = InstanceType<typeof CompatBigNumber>;
@@ -28,8 +26,15 @@ export const decimalRoundingConstants = {
   EUCLID: 9,
 };
 
-/** Callable per-instance BigNumber class (#1780). */
-export type InstanceBigNumberCtor = typeof CompatBigNumber &
+type DecimalSettings = Parameters<
+  ReturnType<typeof factory_compatBridge.installDecimalConstructorSettings>['set']
+>[0];
+
+/** Callable per-instance BigNumber class with isolated Decimal settings. */
+export type InstanceBigNumberCtor = {
+  config(settings: DecimalSettings): InstanceBigNumberCtor;
+  set(settings: DecimalSettings): InstanceBigNumberCtor;
+} & typeof CompatBigNumber &
   typeof decimalRoundingConstants & {
     (value?: number | string | bigint | boolean | null): CompatBigNumberClass;
   };
@@ -71,6 +76,49 @@ export function isValidInstancePrecision(precision: number | undefined): boolean
   );
 }
 
+let scopedMethodsInstalled = false;
+
+/** Share wrappers across constructors while applying the receiver's Decimal settings. */
+function installScopedDecimalMethods(): void {
+  if (scopedMethodsInstalled) return;
+  scopedMethodsInstalled = true;
+  const prototype = CompatBigNumber.prototype;
+
+  function install(name: keyof CompatBigNumber): void {
+    const method = prototype[name] as (...args: unknown[]) => unknown;
+    Object.defineProperty(prototype, name, {
+      value(this: CompatBigNumber, ...args: unknown[]) {
+        // Keep the guard precision of an active operation across native calls.
+        if (scopedMethodDepth > 0) return Reflect.apply(method, this, args);
+        const owner = this.constructor as InstanceBigNumberCtor & {
+          [INSTANCE_PRECISION_GETTER]?: () => number;
+        };
+        const readPrecision = owner?.[INSTANCE_PRECISION_GETTER];
+        if (!readPrecision) return Reflect.apply(method, this, args);
+        const precision = readPrecision();
+        scopedMethodDepth += 1;
+        try {
+          return factory_compatBridge.runWithBigNumberConfig(precision, owner.rounding, () =>
+            Reflect.apply(method, this, args)
+          );
+        } finally {
+          scopedMethodDepth -= 1;
+        }
+      },
+      writable: true,
+      configurable: true,
+    });
+  }
+
+  for (const name of Object.getOwnPropertyNames(NativeBigNumber.prototype)) {
+    if (name === 'constructor') continue;
+    const descriptor = Object.getOwnPropertyDescriptor(NativeBigNumber.prototype, name);
+    if (typeof descriptor?.value === 'function') install(name as keyof CompatBigNumber);
+  }
+  install('dividedToIntegerBy');
+  installDecimalMethodAliases(prototype);
+}
+
 function validatePrecisionSetting(precision: number | undefined): void {
   if (!isValidInstancePrecision(precision)) {
     throw new Error(`[DecimalError] Invalid argument: precision: ${String(precision)}`);
@@ -87,10 +135,12 @@ function validatePrecisionSetting(precision: number | undefined): void {
  *
  * @param getConfig - Active compat instance configuration slice.
  * @param bindPrecisionSync - Receives the function `config()` calls when precision changes.
+ * @param namedClass - The existing decimal class used for the named export.
  */
 export function createInstanceBigNumberClass(
   getConfig: () => RunWithConfigOverlay,
-  bindPrecisionSync?: (apply: () => void) => void
+  bindPrecisionSync?: (apply: () => void) => void,
+  namedClass?: typeof CompatBigNumber
 ): InstanceBigNumberCtor {
   let classPrecision = getConfig().precision ?? 64;
   let initialized = false;
@@ -110,22 +160,23 @@ export function createInstanceBigNumberClass(
   });
   // MathJS leaves the initial configuration readable and validates it when the
   // Decimal factory is used. The constructor name is part of the shim surface.
-  class Decimal extends CompatBigNumber {
-    constructor(...args: ConstructorParameters<typeof CompatBigNumber>) {
-      readPrecision();
-      super(...args);
-    }
-
-    static override minE = -decimalExponentBound;
-    static override maxE = decimalExponentBound;
-  }
-  Object.assign(Decimal, decimalRoundingConstants, decimalNotationDefaults, {
-    rounding: 4,
-    crypto: false,
-  });
+  const Decimal =
+    namedClass ??
+    class Decimal extends CompatBigNumber {
+      constructor(...args: ConstructorParameters<typeof CompatBigNumber>) {
+        readPrecision();
+        super(...args);
+      }
+    };
+  factory_compatBridge.installDecimalConstructorSettings(
+    Object.assign(Decimal, decimalRoundingConstants)
+  );
   Object.defineProperty(Decimal, 'length', { value: 1 });
   Object.defineProperty(Decimal, INSTANCE_PRECISION_GETTER, {
-    value: readPrecision,
+    // Shared native scopes keep their working precision for the named constructor.
+    value: namedClass
+      ? () => (scopedMethodDepth > 0 ? NativeBigNumber.precision : readPrecision())
+      : readPrecision,
     enumerable: false,
     configurable: true,
   });
@@ -139,42 +190,7 @@ export function createInstanceBigNumberClass(
     configurable: true,
   });
 
-  const installScopedMethod = (name: string, method: (...args: unknown[]) => unknown) => {
-    Object.defineProperty(Decimal.prototype, name, {
-      value(this: Decimal, ...args: unknown[]) {
-        const run = () => Reflect.apply(method, this, args);
-        // A native method calls other methods of `this` while it holds a raised
-        // working precision (its guard digits). Only the outermost call installs
-        // the instance config: a nested one would reset the precision to the
-        // instance's and round the intermediate values (#1789: `tanh`, `atanh`
-        // and `acos` lost their last digits on every instance with an overlay).
-        if (scopedMethodDepth > 0) return run();
-        scopedMethodDepth += 1;
-        try {
-          return factory_compatBridge.runWithBigNumberConfig(classPrecision, Decimal.rounding, run);
-        } finally {
-          scopedMethodDepth -= 1;
-        }
-      },
-      writable: true,
-      configurable: true,
-    });
-  };
-
-  for (const name of Object.getOwnPropertyNames(NativeBigNumber.prototype)) {
-    if (name === 'constructor') continue;
-    const descriptor = Object.getOwnPropertyDescriptor(NativeBigNumber.prototype, name);
-    if (!descriptor || typeof descriptor.value !== 'function') continue;
-    const original = CompatBigNumber.prototype[name as keyof CompatBigNumber];
-    if (typeof original !== 'function') continue;
-    installScopedMethod(name, original as (...args: unknown[]) => unknown);
-  }
-
-  installScopedMethod(
-    'dividedToIntegerBy',
-    CompatBigNumber.prototype.dividedToIntegerBy as (...args: unknown[]) => unknown
-  );
-  installDecimalMethodAliases(Decimal.prototype);
+  installScopedDecimalMethods();
 
   const Callable = callableWithoutNew(Decimal) as unknown as InstanceBigNumberCtor;
   Object.defineProperty(Decimal.prototype, 'constructor', {
@@ -185,11 +201,6 @@ export function createInstanceBigNumberClass(
   Callable.fromJSON = function fromJSON(json: { value: string }): CompatBigNumberClass {
     return new Callable(json.value);
   };
-  Object.defineProperty(
-    Decimal.prototype,
-    'clampedTo',
-    Object.getOwnPropertyDescriptor(Decimal.prototype, 'clamp')!
-  );
   return Callable;
 }
 

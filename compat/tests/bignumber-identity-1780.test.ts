@@ -269,7 +269,7 @@ describe('BigNumber class identity and valueOf (#1780)', () => {
     expect(parsed.toString()).toBe('12.5');
     expect(Number(parsed)).toBe(12.5);
     expect(`${parsed}`).toBe('12.5');
-    expect(B.config().precision).toBeGreaterThan(0);
+    expect(() => B.config()).toThrow('[DecimalError] Object expected');
 
     // Additional SparseMatrix + BigNumber + error-parity branches
     const sp2 = new bigmath.SparseMatrix([
