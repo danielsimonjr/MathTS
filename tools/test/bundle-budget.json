@@ -22,7 +22,7 @@
     "functions/dist/subpath-evaluate.js": 2097152,
     "functions/dist/matrix/dot-traversal.js": 1536,
     "functions/dist/matrix/kron-arrays.js": 768,
-    "functions/dist/statistics/ordered-reductions.js": 2048,
+    "functions/dist/statistics/ordered-reductions.js": 2560,
     "functions/package.json": 3840,
     "functions/dist/wasm/mathts-as.wasm": 73728,
     "expression/dist/index.js": 401408,
