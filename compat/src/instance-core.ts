@@ -3,6 +3,7 @@ import {
   COMPAT_MATRIX_WRAPPER,
   ownCompatMatrixResult,
   useBaseMatrixPrototype,
+  withMatrixOwnership,
 } from './compat-matrix-ownership.js';
 import { createCompatGamma } from './gamma.js';
 import { withMatrixConstructorSignatures } from './compat-matrix-factory.js';
@@ -135,7 +136,6 @@ import {
   inheritMatrixDatatype,
   isCompatWrappedMatrix,
   adoptCompatMatrix,
-  withDenseResultOwnership,
   type CompatMatrixCtors,
   promoteToCompatMatrix,
 } from './compat-matrix-model.js';
@@ -854,7 +854,7 @@ export function createCompatInstance(
   const instanceMatrixCtors = {
     ...compatMatrixConstructors,
     DenseMatrix:
-      matrixOwners?.DenseMatrix ?? withDenseResultOwnership(compatMatrixConstructors.DenseMatrix),
+      matrixOwners?.DenseMatrix ?? withMatrixOwnership(compatMatrixConstructors.DenseMatrix),
     SparseMatrix:
       matrixOwners?.SparseMatrix ??
       withSparseConstructorTolerance(
@@ -1843,6 +1843,8 @@ export function createCompatInstance(
     dispatchBundle ??= createMathjsDispatchBundle(instance, allFactories, { ...currentConfig });
     return dispatchBundle[name];
   };
+  const dispatchResult = (value: unknown) =>
+    adoptCompatMatrix(compatDecimalResult(value, instanceBigNumberClass), instanceMatrixCtors);
   const dispatchFunction = (key: string): unknown =>
     createMathjsDispatchFunction(
       key,
@@ -1852,18 +1854,8 @@ export function createCompatInstance(
         result:
           key === 'xgcd'
             ? (result) =>
-                ownCompatMatrixResult(
-                  adoptCompatMatrix(
-                    compatDecimalResult(result, instanceBigNumberClass),
-                    instanceMatrixCtors
-                  ),
-                  instanceMatrixCtors.DenseMatrix
-                )
-            : (result) =>
-                adoptCompatMatrix(
-                  compatDecimalResult(result, instanceBigNumberClass),
-                  instanceMatrixCtors
-                ),
+                ownCompatMatrixResult(dispatchResult(result), instanceMatrixCtors.DenseMatrix)
+            : dispatchResult,
         matrix: (value) => promoteToCompatMatrix(value, instanceMatrixCtors),
       },
       instanceConfigScope

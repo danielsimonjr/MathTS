@@ -1,7 +1,8 @@
 import { expect, it } from 'vitest';
 import { getJsonTypeKey, setJsonTypeKey } from '@danielsimonjr/mathts-core/internal';
 import { factory_compatBridge, reviver as nativeReviver } from '@danielsimonjr/mathts-functions';
-import { all, create, reviver } from '../src/index.js';
+import * as oracle from 'mathjs';
+import { all, create, createReviver, reviver } from '../src/index.js';
 
 const math = create(all);
 const data = [
@@ -71,5 +72,25 @@ it('preserves the owner of fresh matrix method and static factory results', () =
     }
   } finally {
     setJsonTypeKey(previous);
+  }
+});
+
+it('matches the direct MathJS reviver factory metadata and uses its supplied class scope', () => {
+  const upstream = oracle.create(oracle.all);
+  const expected = Reflect.apply(Reflect.get(oracle, 'createReviver'), undefined, [
+    { classes: upstream },
+  ]) as (key: string, value: unknown) => unknown;
+  const actual = createReviver({ classes: math });
+  for (const property of ['name', 'length']) {
+    expect(Object.getOwnPropertyDescriptor(actual, property)).toEqual(
+      Object.getOwnPropertyDescriptor(expected, property)
+    );
+  }
+  for (const name of ['DenseMatrix', 'SparseMatrix'] as const) {
+    const value = Reflect.construct(Reflect.get(upstream, name), [data]);
+    const text = JSON.stringify(value);
+    const revived = JSON.parse(text, actual);
+    expect(revived.constructor).toBe(math[name]);
+    expect(revived.toJSON()).toEqual(JSON.parse(text, expected).toJSON());
   }
 });

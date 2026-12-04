@@ -42,6 +42,28 @@ export function ownCompatMatrixResult(value: unknown, constructor: object): unkn
   return Object.setPrototypeOf(value, owned);
 }
 
+/** Bind constructor and static JSON results to the owning compatibility constructor. */
+export function withMatrixOwnership<T extends abstract new (...args: never[]) => unknown>(
+  constructor: T,
+  construct: (target: T, args: unknown[], newTarget: Function) => object = Reflect.construct
+): T {
+  function fromJSON(json: unknown): unknown {
+    const reviver = constructor as unknown as { fromJSON(value: unknown): unknown };
+    return ownCompatMatrixResult(reviver.fromJSON(json), owned);
+  }
+  const owned: T = new Proxy(constructor, {
+    construct(target, args, newTarget) {
+      const direct = newTarget === owned;
+      const result = construct(target, args, direct ? target : newTarget);
+      return direct ? (ownCompatMatrixResult(result, owned) as object) : result;
+    },
+    get(target, key, receiver) {
+      return key === 'fromJSON' ? fromJSON : Reflect.get(target, key, receiver);
+    },
+  });
+  return owned;
+}
+
 /** A matrix method creating the same storage uses the receiver's result prototype. */
 export function matrixResultPrototype(receiver: unknown, fallback: object): object {
   if (typeof receiver !== 'object' || receiver === null) return fallback;

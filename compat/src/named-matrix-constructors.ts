@@ -7,3 +7,6 @@ export const namedSparseTolerance = () => moduleDefaults;
 export const namedDenseMatrix: NamedDenseMatrix = /* #__PURE__ */ createNamedDenseMatrix();
 export const namedSparseMatrix: NamedSparseMatrix =
   /* #__PURE__ */ createNamedSparseMatrix(namedSparseTolerance);
+
+/** Constructors used by the named compatibility functions. */
+export const namedMatrixOwners = { DenseMatrix: namedDenseMatrix, SparseMatrix: namedSparseMatrix };

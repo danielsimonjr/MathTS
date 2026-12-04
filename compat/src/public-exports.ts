@@ -20,6 +20,7 @@ import { withMatrixConstructorSignatures } from './compat-matrix-factory.js';
 import { setFunctionMetadata } from './function-metadata.js';
 import {
   namedDenseMatrix,
+  namedMatrixOwners,
   namedSparseMatrix,
   namedSparseTolerance,
 } from './named-matrix-constructors.js';
@@ -412,7 +413,6 @@ type CompatSparseMatrix = import('@danielsimonjr/mathts-matrix').SparseMatrix;
 
 const CompatSparseMatrix = namedSparseMatrix;
 export { CompatSparseMatrix as SparseMatrix };
-const namedMatrixOwners = { DenseMatrix: namedDenseMatrix, SparseMatrix: namedSparseMatrix };
 const namedSparse = /* #__PURE__ */ withSparseFactoryTolerance(
   baseSparse,
   namedSparseTolerance,
