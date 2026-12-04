@@ -5,6 +5,7 @@ import {
   ParenthesisNode,
   RangeNode,
   isRangeNode,
+  isResultSet,
   type OperatorNodeMap,
   type OperatorNodeFn,
   type OperatorNodeOp,
@@ -91,6 +92,14 @@ export const derivativeValue = configured.derivative('x^3 + x^2', 'x').evaluate(
 type PolynomialRoot = number | ReturnType<typeof complex>;
 export const namedRoots: PolynomialRoot[] = polynomialRoot(2, -2, 1);
 export const instanceRoots: PolynomialRoot[] = configured.polynomialRoot(complex(6, 3), 3);
+
+const results = evaluate('1 + 1; 2 + 2;');
+export const namedResultEntries: unknown[] = isResultSet(results)
+  ? results.valueOf().slice(-1)
+  : [];
+export const configuredResultEntries: unknown[] = configured.isResultSet(results)
+  ? results.valueOf()
+  : [];
 
 export const resolvedChainNode: MathNode = configured.chain('x + y').parse().resolve(record).done();
 export const resolvedChainNodes: MathNode[] = chain(['x+y', '2*x']).parse().resolve().done();
