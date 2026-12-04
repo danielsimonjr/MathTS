@@ -252,6 +252,7 @@ export {
   namedMin as min,
   namedMode as mode,
   namedProd as prod,
+  namedQuantileSeq as quantileSeq,
   namedStd as std,
   namedSum as sum,
   namedVariance as variance,

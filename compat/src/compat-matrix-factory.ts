@@ -3,7 +3,7 @@
  */
 
 import { isUnit } from '@danielsimonjr/mathts-core';
-import { defineLazyTypedSurface, setFunctionShape } from './function-metadata.js';
+import { defineLazyTypedSurface, setFunctionMetadata } from './function-metadata.js';
 import { clone } from '@danielsimonjr/mathts-core/internal';
 import { factory_compatBridge, numeric } from '@danielsimonjr/mathts-functions';
 import {
@@ -110,11 +110,12 @@ function createMatrixTyped(construct: MatrixFn = () => undefined): MatrixFn {
   installMathjsTypedErrors(typed as unknown as TypedRegistryLike);
   const fromData = (data: unknown, format: unknown, datatype: unknown) =>
     construct(data, format, datatype);
+  const fromOne = (data: unknown) => construct(data);
   return typed('matrix', {
     '': () => construct(),
-    string: (format: string) => construct(format),
+    string: fromOne,
     'string, string': (format: string, datatype: string) => construct(format, datatype),
-    Array: (data: unknown[]) => construct(data),
+    Array: fromOne,
     Matrix: (data: { storage(): string }) => fromData(data, data.storage(), undefined),
     'Array | Matrix, string': fromData,
     'Array | Matrix, string, string': fromData,
@@ -125,11 +126,7 @@ function createMatrixTyped(construct: MatrixFn = () => undefined): MatrixFn {
 export function withMatrixConstructorSignatures<T extends (...args: never[]) => unknown>(
   construct: T
 ): T {
-  const matrix = setFunctionShape(
-    (...args: unknown[]) => Reflect.apply(construct, undefined, args),
-    'matrix',
-    2
-  );
+  const matrix = setFunctionMetadata(construct.bind(undefined), 'name', 'matrix') as MatrixFn;
   let typed: MatrixFn | undefined;
   defineLazyTypedSurface(matrix, () => (typed ??= createMatrixTyped(matrix)));
   return matrix as unknown as T;
@@ -176,21 +173,14 @@ export function createCompatMatrixFactory(
         return convertNativeMatrixFormat(data, parsed, ctors);
       }
       const storage = (data as { storage?: () => string }).storage?.();
-      const srcDatatype = (data as { _datatype?: string; datatype?: () => string })._datatype;
-      const dt =
-        datatype ??
-        srcDatatype ??
-        (typeof (data as { datatype?: () => string }).datatype === 'function'
-          ? (data as { datatype: () => string }).datatype()
-          : undefined);
+      const dt = readMatrixDatatype(data);
       const arr = clone((data as { toArray(): unknown }).toArray());
       const size = clone((data as { size(): number[] }).size());
-      if (parsed === 'sparse' || (parsed === undefined && storage === 'sparse')) {
-        const copied = new SparseMatrix({ data: arr, size }, dt);
-        return promoteMatrix(copied, ctors, dt);
-      }
-      const copied = new DenseMatrix({ data: arr, size }, dt);
-      return promoteMatrix(copied, ctors, dt);
+      const Matrix =
+        parsed === 'sparse' || (parsed === undefined && storage === 'sparse')
+          ? SparseMatrix
+          : DenseMatrix;
+      return promoteMatrix(new Matrix({ data: arr, size }, dt), ctors, dt);
     }
     if (datatype !== undefined) {
       return promoteMatrix(factoryMatrix(data, format, datatype), ctors, datatype);

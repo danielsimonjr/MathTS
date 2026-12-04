@@ -17,6 +17,7 @@
 import { defineLazyTypedSurface, setFunctionShape } from './function-metadata.js';
 import { isMathjsFactory } from './create-factory-validation.js';
 import type { MathJSConfig } from './config-types.js';
+import type { KernelResolver } from './compat-types.js';
 import * as factoryExports from './all-factories.js';
 import { isCompatWrappedMatrix, promoteToCompatMatrix } from './compat-matrix-model.js';
 import { toCompatComplex } from './mathjs-complex-prototype.js';
@@ -101,8 +102,7 @@ export interface KernelSeed {
   Unit: unknown;
 }
 
-/** Resolves a function of the kernel by its mathjs name. */
-export type KernelResolver = (name: string) => unknown;
+export type { KernelResolver } from './compat-types.js';
 
 const COMPAT_TYPED_FUNCTIONS = new Set([
   'larger',
@@ -207,7 +207,7 @@ export interface KernelBinding {
  *
  * @param name - The mathjs function name.
  * @param binding - The kernel, the argument conversion and the call scope.
- * @param surface - A function whose typed metadata the result takes.
+ * @param surface - The native callable for inherited metadata and float-buffer quantiles.
  */
 export function bindKernelFunction(
   name: string,
@@ -215,22 +215,39 @@ export function bindKernelFunction(
   surface: unknown
 ): AnyFunction {
   let target: AnyFunction | undefined;
+  const resolve = () => (target ??= binding.kernel()(name) as AnyFunction);
   const call: AnyFunction = (...args) => {
-    const fn = (target ??= binding.kernel()(name) as AnyFunction);
+    // Float buffers are a MathTS extension. Keep their numeric path outside the MathJS table.
+    const fn =
+      name === 'quantileSeq' && (args[0] instanceof Float32Array || args[0] instanceof Float64Array)
+        ? (surface as AnyFunction)
+        : resolve();
     const converted = args.map(binding.convert);
     const value = binding.scope(() => fn(...converted));
     return typeof value === 'object' && value !== null ? binding.result(value) : value;
   };
   setFunctionShape(call, name, 2);
   if (
-    /^(?:bellNumbers|catalan|stirlingS2|compareText|composition|equalText|i?fft|mad|mode|num|den|(?:larger|smaller)(?:Eq)?|unequal)$/.test(
+    /^(?:bellNumbers|catalan|stirlingS2|compareText|composition|equalText|i?fft|mad|max|mean|median|min|mode|num|den|prod|quantileSeq|std|sum|variance|(?:larger|smaller)(?:Eq)?|unequal)$/.test(
       name
     )
   ) {
-    defineLazyTypedSurface(call, () => (target ??= binding.kernel()(name) as AnyFunction));
+    defineLazyTypedSurface(call, resolve);
+  } else if (name === 'corr') {
+    defineLazyTypedSurface(call, () => {
+      const fn = resolve();
+      const signatures = Reflect.get(fn, 'signatures');
+      return {
+        signatures: {
+          'Array,Array': signatures['Array,Array'],
+          'Matrix,Matrix': signatures['Matrix,Matrix'],
+        },
+        _typedFunctionData: Reflect.get(fn, '_typedFunctionData'),
+      };
+    });
   } else if (typeof surface === 'function') {
     for (const key of Reflect.ownKeys(surface)) {
-      if (key === 'prototype' || key === 'name' || Object.hasOwn(call, key)) continue;
+      if (key === 'prototype' || Object.hasOwn(call, key)) continue;
       const descriptor = Object.getOwnPropertyDescriptor(surface, key);
       if (descriptor?.configurable) Object.defineProperty(call, key, descriptor);
     }

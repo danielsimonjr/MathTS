@@ -76,3 +76,21 @@ it('distinguishes argument errors from an abstract Matrix reshape', () => {
     );
   }
 });
+
+it('exposes both reshape signatures and keeps array and matrix results distinct', () => {
+  const signatures = (fn: unknown) =>
+    (fn as { signatures: Record<string, (value: unknown, size: unknown[]) => unknown> }).signatures;
+  const expected = signatures(mathjs.reshape);
+  for (const api of [compat, compat.create(compat.all)]) {
+    const actual = signatures(api.reshape);
+    expect(Object.keys(actual)).toEqual(Object.keys(expected));
+    expect(actual['Array,Array']([1, 2, 3, 4], [-1, 2])).toEqual(
+      expected['Array,Array']([1, 2, 3, 4], [-1, 2])
+    );
+    const matrix = actual['Matrix,Array'](api.matrix([1, 2, 3, 4]), [2, -1]);
+    expect(compat.isMatrix(matrix)).toBe(true);
+    expect(api.format(matrix)).toBe(
+      mathjs.format(expected['Matrix,Array'](mathjs.matrix([1, 2, 3, 4]), [2, -1]))
+    );
+  }
+});

@@ -1214,34 +1214,28 @@ export function createCompatInstance(
     lgamma: namedLgamma,
     typeOf: withFixedArity('typeOf', 1, mathFunctions.typeOf),
     number: (() => {
+      const convert = (value: unknown) =>
+        typeof value === 'string' ? parseMathjsNumberLiteral(value) : mathFunctions.number(value);
       const number = Object.assign(
         mathFunctions.factory_compatBridge.createCompatTyped()('number', {
           '': () => 0,
-          'number | BigNumber | bigint | Fraction | Unit | string | Array | Matrix | null | boolean':
-            (value: unknown) =>
-              typeof value === 'string'
-                ? parseMathjsNumberLiteral(value)
-                : mathFunctions.number(value),
-          'Unit, Unit | string | boolean': (
+          'number | string | BigNumber | bigint | Fraction | Unit | null | boolean': convert,
+          'Unit, string | Unit | boolean': (
             value: { toNumeric(unit: unknown): unknown },
             unit: unknown
           ) => Number(value.toNumeric(typeof unit === 'boolean' ? String(unit) : unit)),
+          'Array | Matrix': convert,
         }),
         { fromJSON: (mathFunctions.number as { fromJSON?: unknown }).fromJSON }
       );
-      const wrapped = keepSurface(number, (...args: unknown[]) => {
+      delete number.signatures.boolean;
+      delete number.signatures['Unit,boolean'];
+      return keepSurface(number, (...args: unknown[]) => {
         const [value] = args;
         if (args.length === 1 && (isBigNumberLike(value) || isMathjsFraction(value))) {
           return mathFunctions.number(value);
         }
         return number(...args);
-      });
-      const keys =
-        '|number|string|BigNumber|bigint|Fraction|Unit|null|Unit,string|Unit,Unit|Array|Matrix'.split(
-          '|'
-        );
-      return Object.assign(wrapped, {
-        signatures: Object.fromEntries(keys.map((key) => [key, number.signatures[key]])),
       });
     })(),
     numeric: createCompatNumeric(mathFunctions.numeric as (...args: unknown[]) => unknown),
@@ -1462,7 +1456,7 @@ export function createCompatInstance(
     copyFunctionSurface(raw as (...args: unknown[]) => unknown, surfaced);
     flat[key] = surfaced;
   }
-  flat.diag = withCompatInstanceSurface(
+  const diag = withCompatInstanceSurface(
     createCompatDiag((...args) => {
       const value = args[0];
       const matrix = value as { size?: () => number[] };
@@ -1476,6 +1470,14 @@ export function createCompatInstance(
     currentConfig,
     usesOverlay
   );
+  flat.diag = Object.assign(diag, {
+    signatures: Object.fromEntries(
+      Object.entries(compatDiag.signatures).map(([key, signature]) => [
+        key,
+        setFunctionMetadata((...args: unknown[]) => diag(...args), 'length', signature.length),
+      ])
+    ),
+  });
   flat.Unit = localUnits.Unit;
   // #1791 / #1843: the mathjs 15.3.0 linear algebra (see mathjs-linalg/scope.ts).
   // The BigNumbers of a part become the BigNumbers of the instance; `map` of a matrix gives

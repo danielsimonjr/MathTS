@@ -5,18 +5,37 @@ import * as compat from '../src/index.js';
 const { create, createSin, sinDependencies } = compat;
 
 describe('native compatibility dependency bundles', () => {
-  it('constructs selected row and column matrices from sparse vectors', () => {
+  it('matches selected row and column constructor dispatch and direct signatures', () => {
     for (const name of ['matrixFromRows', 'matrixFromColumns'] as const) {
       const bundle = name + 'Dependencies';
       const actual = create({ [bundle]: Reflect.get(compat, bundle) });
       const expected = oracle.create({ [bundle]: Reflect.get(oracle, bundle) });
       const run = (instance: object) => {
-        const call = (key: string, ...args: unknown[]) =>
-          Reflect.apply(Reflect.get(instance, key), instance, args);
-        const vectors = [[[1, 0]], [[0, 2]]].map((data) => call('matrix', data, 'sparse'));
-        const result = call(name, ...vectors) as { storage(): string; valueOf(): unknown };
-        expect(() => call(name)).toThrow(TypeError);
-        return [result.storage(), result.valueOf()];
+        const build = Reflect.get(instance, name);
+        const matrix = Reflect.get(instance, 'matrix');
+        const arrays = [[[1, 0]], [[0, 2]]];
+        const matrices = arrays.map((data) => Reflect.apply(matrix, instance, [data, 'sparse']));
+        const signatures = Reflect.get(build, 'signatures');
+        const invoke = (...vectors: unknown[]) => Reflect.apply(build, instance, vectors);
+
+        expect(() => invoke()).toThrow(TypeError);
+        for (const signature of Object.values(signatures) as ((vectors: unknown[]) => unknown)[]) {
+          expect(() => signature([])).toThrow(
+            name === 'matrixFromRows'
+              ? 'At least one row is needed to construct a matrix.'
+              : 'At least one column is needed to construct a matrix.'
+          );
+        }
+
+        return [
+          Object.keys(signatures),
+          invoke(...arrays),
+          invoke(arrays[0], matrices[1]),
+          invoke(matrices[0], arrays[1]),
+          signatures['...Array'](arrays),
+          JSON.stringify(invoke(...matrices)),
+          JSON.stringify(signatures['...Matrix'](matrices)),
+        ];
       };
       expect(run(actual)).toEqual(run(expected));
     }
