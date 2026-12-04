@@ -27,6 +27,7 @@ export interface MathNode extends NativeMathNode {
   compile(): EvalFunction;
 }
 
+/** Values accepted by a compatibility constant node. */
 export type ConstantValue =
   | string
   | number
@@ -57,6 +58,7 @@ export interface CompatSymbolNode extends MathNode {
   cloneDeep(): CompatSymbolNode;
 }
 
+/** Maps expression operator function names to their symbols. */
 export type OperatorNodeMap = {
   xor: 'xor';
   and: 'and';
@@ -90,7 +92,9 @@ export type OperatorNodeMap = {
   factorial: '!';
 };
 
+/** An operator symbol recognized by the compatibility expression API. */
 export type OperatorNodeOp = OperatorNodeMap[keyof OperatorNodeMap];
+/** A function name represented by a compatibility operator node. */
 export type OperatorNodeFn = keyof OperatorNodeMap;
 
 /** An operator preserves the ordered child types through shallow and deep cloning. */
@@ -135,6 +139,7 @@ export interface CompatRangeNode<
   cloneDeep(): CompatRangeNode<TStart, TEnd, TStep>;
 }
 
+/** Constructors that retain the types of their expression nodes. */
 export type TypedNodeConstructors = {
   ParenthesisNode: new <TContent extends MathNode>(
     content: TContent
