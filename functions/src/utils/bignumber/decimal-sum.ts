@@ -22,15 +22,17 @@ export function sumDecimal(
   inputs: readonly DecimalInput[],
   reference: typeof Decimal
 ): BigNumber | string | number {
-  if (Constructor.minE !== -9e15 || Constructor.maxE !== 9e15) {
-    return sumWithBoundedAlignment(Constructor, inputs, reference);
-  }
+  const customBounds = Constructor.minE !== -9e15 || Constructor.maxE !== 9e15;
   const first = new Constructor(inputs[0]);
   let total = new BigNumber(first);
   let negativeZero = first.isNegative();
   for (let index = 1; index < inputs.length && !total.isNaN(); index++) {
     const input = inputs[index];
     const term = new Constructor(input);
+    // A later operand can cross the constructor bounds and still affect cancellation.
+    if (customBounds && (term.isZero() || !term.isFinite())) {
+      return sumWithBoundedAlignment(Constructor, inputs, reference);
+    }
     const operand = new BigNumber(term);
     if (!total.isFinite() || !operand.isFinite()) {
       // Decimal.sum applies exponent bounds to its first input and final result.
