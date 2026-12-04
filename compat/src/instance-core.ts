@@ -129,10 +129,7 @@ import {
   adoptCompatMatrix,
   promoteToCompatMatrix,
 } from './compat-matrix-model.js';
-import {
-  createCompatNumeric,
-  createCompatRandomInstance,
-} from './mathjs-parity-errors.js';
+import { createCompatNumeric, createCompatRandomInstance } from './mathjs-parity-errors.js';
 import { isComplex } from '@danielsimonjr/mathts-core';
 import { createCompatSubsetG09, installG09BridgeMatrixSubsetPatch } from './mathjs-parity-g09.js';
 import { createSymbolicAlgebra, registerNodesOnlySimplifyConstant } from './symbolic-algebra.js';
