@@ -3406,31 +3406,34 @@ function selectedMatrixFromVectors(
   return factory(base.fn, base.dependencies, (deps: Record<string, unknown>) => {
     const typed = deps.typed as TypedBuilder;
     const matrix = deps.matrix as (data: unknown) => unknown;
-    const { '...any': assemble } = Reflect.get(base(deps), 'signatures') as {
-      '...any': (vectors: unknown[]) => unknown;
+    const construct = base(deps) as unknown as {
+      signatures: { '...any': (vectors: unknown[]) => unknown };
     };
-    const build = typed(base.fn, {
-      '...Array': assemble,
-      '...Matrix': (vectors: { toArray(): unknown[] }[]) =>
-        matrix(assemble(vectors.map((vector) => vector.toArray()))),
-    });
-    return new Proxy(build, {
-      apply(target, receiver, vectors: unknown[]) {
-        // Selected factories share their registry with unrelated functions.
-        // Normalize mixed operands here, leaving the registry's conversions intact.
-        const mixed =
-          vectors.some(Array.isArray) &&
-          vectors.every((vector) => Array.isArray(vector) || checks.isMatrix(vector));
-        const inputs = mixed
-          ? vectors.map((vector) =>
-              checks.isMatrix(vector)
-                ? (vector as typeof vector & { toArray(): unknown[] }).toArray()
-                : vector
-            )
-          : vectors;
-        return Reflect.apply(target, receiver, inputs);
-      },
-    });
+    const assemble = construct.signatures['...any'];
+    return new Proxy(
+      typed(base.fn, {
+        '...Array': assemble,
+        '...Matrix': (vectors: { toArray(): unknown[] }[]) =>
+          matrix(assemble(vectors.map((vector) => vector.toArray()))),
+      }),
+      {
+        apply(target, receiver, vectors: unknown[]) {
+          // Keep implicit conversions local to this selected factory.
+          const mixed = vectors.some(Array.isArray) && vectors.every(checks.isCollection);
+          return Reflect.apply(
+            target,
+            receiver,
+            mixed
+              ? vectors.map((vector) =>
+                  checks.isMatrix(vector)
+                    ? (vector as typeof vector & { toArray(): unknown[] }).toArray()
+                    : vector
+                )
+              : vectors
+          );
+        },
+      }
+    );
   });
 }
 
