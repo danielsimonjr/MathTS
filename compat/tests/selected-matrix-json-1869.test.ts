@@ -57,14 +57,23 @@ it('keeps injected matrix dependencies and native class serializers intact', () 
   setJsonTypeKey('mathts');
   try {
     const native = factory_compatBridge.constructors;
-    class InjectedDense extends native.DenseMatrix {}
+    const onConstruct = vi.fn();
+    class InjectedDense extends native.DenseMatrix {
+      constructor(...args: ConstructorParameters<typeof native.DenseMatrix>) {
+        super(...args);
+        onConstruct();
+      }
+    }
     const smaller = vi.fn((a: number, b: number) => a < b);
     const deps = { DenseMatrix: InjectedDense, smaller };
     const raw = factory_compatBridge.compatFactoryExports().createImmutableDenseMatrixClass(deps);
     const rawSerializer = raw.prototype.toJSON;
     const Immutable = compat.createImmutableDenseMatrixClass(deps);
+    expect(onConstruct).not.toHaveBeenCalled();
     const value = new Immutable([3, 1]);
     expect(value).toBeInstanceOf(InjectedDense);
+    expect(value.constructor).toBe(InjectedDense);
+    expect(onConstruct).toHaveBeenCalledTimes(2);
     expect(value.min()).toBe(1);
     expect(smaller).toHaveBeenCalled();
     const getMatrixDataType = vi.fn(() => 'boolean');
@@ -93,4 +102,53 @@ it('keeps injected matrix dependencies and native class serializers intact', () 
   } finally {
     setJsonTypeKey(saved);
   }
+});
+
+it('matches MathJS immutable prototype ownership on direct and selected factories', () => {
+  type ImmutableConstructor = {
+    new (data: number[]): { clone(): object };
+    prototype: object;
+    fromJSON(json: unknown): object;
+  };
+  const inspect = (lib: object) => {
+    const selected = Reflect.apply(Reflect.get(lib, 'create'), lib, [
+      Reflect.get(lib, 'ImmutableDenseMatrixDependencies'),
+    ]) as object;
+    const Dense = Reflect.get(selected, 'DenseMatrix');
+    const direct = Reflect.apply(Reflect.get(lib, 'createImmutableDenseMatrixClass'), lib, [
+      { DenseMatrix: Dense, smaller: Reflect.get(selected, 'smaller') },
+    ]);
+    const constructors = [
+      Reflect.get(selected, 'ImmutableDenseMatrix'),
+      direct,
+    ] as ImmutableConstructor[];
+    return constructors.map((Immutable) => {
+      class Derived extends Immutable {}
+      const matrix = new Immutable([3, 1]);
+      const derived = new Derived([3, 1]);
+      const call = (name: string, ...args: unknown[]) =>
+        Reflect.apply(Reflect.get(matrix, name), matrix, args);
+      const json = call('toJSON');
+      const revived = Immutable.fromJSON(json);
+      const prototype = Immutable.prototype;
+      return {
+        denseParent: Object.getPrototypeOf(prototype) === Dense.prototype,
+        ownsConstructor: Object.hasOwn(prototype, 'constructor'),
+        inheritsDenseConstructor: Reflect.get(matrix, 'constructor') === Dense,
+        emptyFields: ['_data', '_size', '_datatype'].map((field) =>
+          Object.getOwnPropertyDescriptor(prototype, field)
+        ),
+        constructsInScope: Object.getPrototypeOf(matrix) === prototype,
+        cloneInScope: Object.getPrototypeOf(call('clone')) === prototype,
+        revivalInScope: Object.getPrototypeOf(revived) === prototype,
+        mapIsMutable: Object.getPrototypeOf(call('map', (v: unknown) => v)) === Dense.prototype,
+        derivedInScope: Object.getPrototypeOf(derived) === Derived.prototype,
+        derivedConstructor: derived.constructor === Derived,
+        derivedCloneInScope: Object.getPrototypeOf(derived.clone()) === prototype,
+        minimum: call('min'),
+        json,
+      };
+    });
+  };
+  expect(inspect(compat)).toEqual(inspect(oracle));
 });
