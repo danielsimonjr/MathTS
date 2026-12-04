@@ -33,6 +33,7 @@ import {
   column,
   matrixFromColumns,
   matrixFromFunction,
+  rotationMatrix,
   type MatrixFromFunctionCallback,
   type BigNumber,
   type MathArray,
@@ -258,3 +259,11 @@ export const columnDifferences: number[][] = create(all).diff(
   bignumber(1)
 );
 export const matrixDifferences: Matrix<number> = diff(numericMatrix, 0);
+
+export const configuredRotation: MathCollection = configured.rotationMatrix();
+export const axisRotation: MathArray = rotationMatrix(1, [0, 0, 1]);
+export const sparseRotation: Matrix = configured.rotationMatrix(configured.pi, [0, 0, 1], 'sparse');
+// @ts-expect-error The axis must be a collection.
+rotationMatrix(1, 1);
+// @ts-expect-error Unknown matrix storage formats are rejected.
+configured.rotationMatrix(1, [0, 0, 1], 'other');

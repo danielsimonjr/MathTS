@@ -253,6 +253,7 @@ interface MathInstanceOverrides {
   qr: typeof import('./mathjs-linalg/named.js').qr;
   schur: typeof import('./mathjs-linalg/named.js').schur & typeof mathFunctions.schur;
 
+  rotationMatrix: import('./collection-types.js').CompatRotationMatrix;
   diff: import('./collection-types.js').CompatNumberDiff;
   matrixFromFunction: import('./collection-types.js').CompatMatrixFromFunction;
   row: typeof import('./error-boundary-exports.js').row;

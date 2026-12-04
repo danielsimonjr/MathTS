@@ -1,9 +1,14 @@
-import type { Complex, UnitInstance } from '@danielsimonjr/mathts-core';
+import type {
+  BigNumber as NativeBigNumber,
+  Complex,
+  UnitInstance,
+} from '@danielsimonjr/mathts-core';
 import type {
   BridgeMatrix,
   diff,
   matrix,
   matrixFromFunction,
+  rotationMatrix,
 } from '@danielsimonjr/mathts-functions';
 import type { BigNumber } from './bignumber.js';
 import type { mathjsFractionClass as Fraction } from './mathjs-fraction-class.js';
@@ -31,6 +36,28 @@ export type MathCollection<T = MathGeneric> = MathArray<T> | CollectionMatrix<T>
 
 /** A numeric scalar, a unit, or a collection of numeric values. */
 export type MathType = MathScalarType | MathCollection;
+
+/** Rotation matrices use the configured storage unless an axis or explicit format selects it. */
+export type CompatRotationMatrix = {
+  (): MathCollection;
+  (format: MatrixStorageFormat): CollectionMatrix;
+  (theta: RotationAngle): MathCollection;
+  (theta: RotationAngle, format: MatrixStorageFormat): CollectionMatrix;
+  (theta: RotationAngle, axis: MathArray): MathArray;
+  (theta: RotationAngle, axis: BridgeMatrix): CollectionMatrix;
+  (
+    theta: RotationAngle,
+    axis: MathArray | BridgeMatrix,
+    format: MatrixStorageFormat
+  ): CollectionMatrix;
+  (
+    theta: RotationAngle,
+    axis: MathArray | BridgeMatrix,
+    format?: MatrixStorageFormat
+  ): MathCollection;
+} & Pick<typeof rotationMatrix, keyof typeof rotationMatrix>;
+
+type RotationAngle = number | NativeBigNumber | Complex | UnitInstance;
 
 /** Finite differences preserve array or matrix storage for number collections. */
 export type CompatNumberDiff = {
