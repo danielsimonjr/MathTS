@@ -11,51 +11,9 @@
  * conversion order of mathjs, and then runs its error analysis.
  */
 
+import { MATHJS_TYPE_ORDER_WITH_ANY as MATHJS_TYPE_ORDER } from './mathjs-type-order.js';
+
 /** The types of mathjs 15.3.0, in registration order (`any` has index 0). */
-const MATHJS_TYPE_ORDER: readonly string[] = [
-  'any',
-  'number',
-  'Complex',
-  'BigNumber',
-  'bigint',
-  'Fraction',
-  'Unit',
-  'identifier',
-  'string',
-  'Chain',
-  'Array',
-  'Matrix',
-  'DenseMatrix',
-  'SparseMatrix',
-  'Range',
-  'Index',
-  'boolean',
-  'ResultSet',
-  'Help',
-  'function',
-  'Date',
-  'RegExp',
-  'null',
-  'undefined',
-  'AccessorNode',
-  'ArrayNode',
-  'AssignmentNode',
-  'BlockNode',
-  'ConditionalNode',
-  'ConstantNode',
-  'FunctionNode',
-  'FunctionAssignmentNode',
-  'IndexNode',
-  'Node',
-  'ObjectNode',
-  'OperatorNode',
-  'ParenthesisNode',
-  'RangeNode',
-  'RelationalNode',
-  'SymbolNode',
-  'Map',
-  'Object',
-];
 
 /** The conversions of mathjs 15.3.0 as `from>to`, in registration order. */
 const MATHJS_CONVERSION_ORDER: readonly string[] = [
@@ -389,7 +347,12 @@ export function createMathjsTypedError(
   if (args.length > maxLength) {
     return withData(
       `Too many arguments in function ${fn} (expected: ${maxLength}, actual: ${args.length})`,
-      { category: 'tooManyArgs', fn, index: args.length, expectedLength: maxLength }
+      {
+        category: 'tooManyArgs',
+        fn,
+        index: args.length,
+        expectedLength: maxLength,
+      }
     );
   }
 
@@ -435,7 +398,9 @@ export function installMathjsTypedErrors(typed: TypedRegistryLike): void {
       (isArray?.(args[0]) === true || isMatrix?.(args[0]) === true) &&
       signatures.length > 0
     ) {
-      throw Object.assign(new TypeError(matrixHintMessage(name)), { data: error.data });
+      throw Object.assign(new TypeError(matrixHintMessage(name)), {
+        data: error.data,
+      });
     }
     throw error;
   };
