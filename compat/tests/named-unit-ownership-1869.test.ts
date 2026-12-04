@@ -1,7 +1,7 @@
 /** #1869 — named Unit, unit and createUnit use the default compat instance. */
 import { afterEach, describe, expect, it } from 'vitest';
 import { getJsonTypeKey, setJsonTypeKey } from '@danielsimonjr/mathts-core/internal';
-import { unit as mathjsUnit } from 'mathjs';
+import { createUnit as mathjsCreateUnit, unit as mathjsUnit } from 'mathjs';
 import { Unit, createUnit, unit } from '../src/index.js';
 
 describe('#1869 named Unit ownership', () => {
@@ -26,8 +26,11 @@ describe('#1869 named Unit ownership', () => {
     expect((unit as unknown as { signatures: unknown }).signatures).toBeDefined();
 
     const name = `namedUnit${Date.now()}`;
-    createUnit(name, '201.168 m');
+    const definition = '201.168 m';
+    createUnit(name, definition);
+    mathjsCreateUnit(name, definition);
     expect(unit(`1 ${name}`).toString()).toBe(`1 ${name}`);
+    expect(unit(`1 ${name}`).toNumber('m')).toBe(mathjsUnit(`1 ${name}`).toNumber('m'));
     expect(() => unit('1 definitelyNotAUnit1869')).toThrow(SyntaxError);
   });
 });
