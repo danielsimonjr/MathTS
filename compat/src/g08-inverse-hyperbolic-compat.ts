@@ -142,6 +142,6 @@ function wrapG08InverseHyperbolic(
     }
     return compatDecimalResult(result);
   };
-  copyFunctionSurface(base, wrapped, base.name, base.length, false);
+  copyFunctionSurface(base, wrapped, undefined, undefined, false);
   return wrapped;
 }

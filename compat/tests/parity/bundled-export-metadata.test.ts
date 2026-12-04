@@ -17,6 +17,26 @@ it('matches MathJS name and arity descriptors on the built named function export
   }
 });
 
+it('allows assigning a typed signature table without changing the function dispatch', () => {
+  for (const [api, configured, other] of [
+    [compat, compat.create(compat.all), compat.create(compat.all)],
+    [mathjs, mathjs.create(mathjs.all), mathjs.create(mathjs.all)],
+  ] as const) {
+    for (const fn of [api.add, configured.add]) {
+      const previous = Reflect.get(fn, 'signatures');
+      const replacement = {};
+      try {
+        expect(Reflect.set(fn, 'signatures', replacement)).toBe(true);
+        expect(Reflect.get(fn, 'signatures')).toBe(replacement);
+        expect(Reflect.get(other.add, 'signatures')).not.toBe(replacement);
+        expect(fn(2, 3)).toBe(5);
+      } finally {
+        Reflect.set(fn, 'signatures', previous);
+      }
+    }
+  }
+});
+
 it('matches the public typed signature keys and their order on every entry point', () => {
   const configured = compat.create(compat.all);
   const upstream = mathjs.create(mathjs.all);
