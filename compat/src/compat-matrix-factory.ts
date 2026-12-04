@@ -3,6 +3,7 @@
  */
 
 import { isUnit } from '@danielsimonjr/mathts-core';
+import { defineLazyTypedSurface, setFunctionShape } from './function-metadata.js';
 import { clone } from '@danielsimonjr/mathts-core/internal';
 import { factory_compatBridge, numeric } from '@danielsimonjr/mathts-functions';
 import {
@@ -102,19 +103,36 @@ function rejectInvalidMatrixArg(value: unknown): void {
 
 let matrixArgumentDiagnostic: MatrixFn | undefined;
 
-function createMatrixArgumentDiagnostic(): MatrixFn {
+function createMatrixTyped(construct: MatrixFn = () => undefined): MatrixFn {
   const typed = factory_compatBridge.createCompatTyped();
   typed.addTypes([{ name: 'identifier', test: isMathjsIdentifierValue }], 'string');
   typed.addConversion({ from: 'boolean', to: 'string', convert: String }, { override: true });
   installMathjsTypedErrors(typed as unknown as TypedRegistryLike);
-  const unused = () => undefined;
+  const fromData = (data: unknown, format: unknown, datatype: unknown) =>
+    construct(data, format, datatype);
   return typed('matrix', {
-    string: unused,
-    'string, string': unused,
-    'Array | Matrix': unused,
-    'Array | Matrix, string': unused,
-    'Array | Matrix, string, string': unused,
+    '': () => construct(),
+    string: (format: string) => construct(format),
+    'string, string': (format: string, datatype: string) => construct(format, datatype),
+    Array: (data: unknown[]) => construct(data),
+    Matrix: (data: { storage(): string }) => fromData(data, data.storage(), undefined),
+    'Array | Matrix, string': fromData,
+    'Array | Matrix, string, string': fromData,
   });
+}
+
+/** Expose typed calls through the same tolerance-scoped matrix constructor. */
+export function withMatrixConstructorSignatures<T extends (...args: never[]) => unknown>(
+  construct: T
+): T {
+  const matrix = setFunctionShape(
+    (...args: unknown[]) => Reflect.apply(construct, undefined, args),
+    'matrix',
+    2
+  );
+  let typed: MatrixFn | undefined;
+  defineLazyTypedSurface(matrix, () => (typed ??= createMatrixTyped(matrix)));
+  return matrix as unknown as T;
 }
 
 /**
@@ -130,7 +148,7 @@ export function createCompatMatrixFactory(
     const format = args[1];
     const datatype = typeof args[2] === 'string' ? args[2] : undefined;
     if (args.length > 3) {
-      return (matrixArgumentDiagnostic ??= createMatrixArgumentDiagnostic())(...args);
+      return (matrixArgumentDiagnostic ??= createMatrixTyped())(...args);
     }
     if (args.length === 0) {
       return promoteMatrix(new DenseMatrix([]), ctors);
