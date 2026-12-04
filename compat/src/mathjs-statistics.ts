@@ -1,6 +1,6 @@
 /**
  * The statistics functions of mathjs 15.3.0 (#1788): `min`, `max`, `sum`, `prod`,
- * `mean`, `median`, `mode`, `mad`, `variance`, `std`, `cumsum`, `quantileSeq`, `corr`.
+ * `mean`, `median`, `mad`, `variance`, `std`, `cumsum`, `quantileSeq`, `corr`.
  *
  * The native reductions differ from mathjs by design: they validate a dimension
  * argument first, they reduce `prod` and `median` along a dimension, they use a
@@ -387,7 +387,6 @@ const STATISTICS_NAMES = [
   'prod',
   'mean',
   'median',
-  'mode',
   'mad',
   'variance',
   'std',
@@ -843,45 +842,6 @@ export function mathjsStatisticsOverrides(
           }
           return all(args);
         },
-      });
-    },
-
-    mode: (resolve) => {
-      const typed = typedOf(resolve);
-      const mathIsNaN = dep(resolve, 'isNaN');
-      const isNumeric = dep(resolve, 'isNumeric');
-
-      function all(input: Collection): unknown[] {
-        const values = flatten(input.valueOf());
-        if (values.length === 0) {
-          throw new Error('Cannot calculate mode of an empty array');
-        }
-        // A plain object, as in mathjs: a value counts under its string, and a name
-        // that `Object.prototype` has (`'constructor'`) is found by `in`.
-        const count: Record<string, number> = {};
-        let mode: unknown[] = [];
-        let max = 0;
-        for (let i = 0; i < values.length; i++) {
-          const value = values[i];
-          if (isNumeric(value) && mathIsNaN(value)) {
-            throw new Error('Cannot calculate mode of an array containing NaN values');
-          }
-          const key = value as string;
-          if (!(key in count)) count[key] = 0;
-          count[key]++;
-          if (count[key] === max) {
-            mode.push(value);
-          } else if (count[key] > max) {
-            max = count[key];
-            mode = [value];
-          }
-        }
-        return mode;
-      }
-
-      return typed('mode', {
-        'Array | Matrix': all,
-        '...': (args: unknown[]) => all(args),
       });
     },
 

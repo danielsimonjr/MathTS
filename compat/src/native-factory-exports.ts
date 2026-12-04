@@ -154,10 +154,10 @@ function withSelectedSignatureEdits<
     dependencies: string[];
     meta?: Record<string, unknown>;
   },
->(native: Factory): Factory {
+>(native: Factory, dependencies = native.dependencies): Factory {
   return factory(
     native.fn,
-    native.dependencies,
+    dependencies,
     (scope: Record<string, unknown>) => {
       const context: SignatureContext = {
         call: (name, ...args) =>
@@ -4024,7 +4024,7 @@ const gammaDependencies: UnaryBundle<'createGamma'> & {
 };
 
 const mathjsCreateFactorial: CompatFactoryExports['createFactorial'] =
-  /* #__PURE__ */ withSelectedSignatureEdits(factories.createFactorial);
+  /* #__PURE__ */ withSelectedSignatureEdits(factories.createFactorial, ['typed', 'gamma']);
 const factorialDependencies: UnaryBundle<'createFactorial'> & {
   gammaDependencies: typeof gammaDependencies;
 } = {
