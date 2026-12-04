@@ -94,6 +94,14 @@ const CompatComplex = mathjsComplexProxy(CompatComplexBase, { isNumber, isUnit }
  * classes follow mathjs 15.3.0's `if (!(this instanceof X)) throw` convention.
  */
 class MathjsRange extends Range {
+  constructor(...args: ConstructorParameters<typeof Range>) {
+    super(...args);
+    Reflect.deleteProperty(this, 'type');
+    for (const key of ['_cache', '_cacheStart', '_cacheEnd', '_cacheStep']) {
+      Object.defineProperty(this, key, { enumerable: false });
+    }
+  }
+
   override toJSON() {
     return compatJsonTag(super.toJSON());
   }
@@ -114,6 +122,27 @@ class MathjsRange extends Range {
 Object.defineProperty(MathjsRange, 'name', { value: Range.name });
 Object.defineProperty(MathjsRange, 'length', { value: 3 });
 const CompatRange = newOperatorGuard(MathjsRange);
+const rangePrototype = MathjsRange.prototype;
+const { clone: cloneRange, toJSON: rangeToJSON } = rangePrototype;
+Reflect.deleteProperty(rangePrototype, 'clone');
+Reflect.deleteProperty(rangePrototype, 'toJSON');
+rangePrototype.constructor = CompatRange;
+for (const [name, value] of [
+  ['type', 'Range'],
+  ['isRange', true],
+  ['clone', cloneRange],
+  ...['size', 'min', 'max', 'forEach', 'map', 'toArray', 'valueOf', 'format', 'toString'].map(
+    (key) => [key, Reflect.get(Range.prototype, key)] as const
+  ),
+  ['toJSON', rangeToJSON],
+] as const) {
+  Object.defineProperty(rangePrototype, name, {
+    value,
+    enumerable: true,
+    writable: true,
+    configurable: true,
+  });
+}
 const CompatSpa = wrapCompatSpa(
   constructors.Spa,
   compatMatrixConstructors.FibonacciHeap as typeof constructors.FibonacciHeap
