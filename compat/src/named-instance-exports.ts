@@ -24,6 +24,7 @@ export { moduleDefaults } from './named-compat-defaults.js';
 import { moduleDefaults } from './named-compat-defaults.js';
 import { instanceSymbols } from './instance-symbols.js';
 import { defineLazyTypedSurface, setFunctionMetadata } from './function-metadata.js';
+import { withMathjsTypedArity } from './compat-typed-arity.js';
 import { arityDescriptor, NEW_OPERATOR_MESSAGE } from './constructors-without-new.js';
 import { defaultInstanceClass } from './default-instance-class.js';
 
@@ -273,5 +274,5 @@ export * from './constant-factory-exports.js';
 export * from './named-physical-constants.generated.js';
 
 const defaultTyped: typeof mathTyped & { isTypedFunction: (value: unknown) => boolean } =
-  /* #__PURE__ */ mathFunctions.factory_compatBridge.createCompatTyped();
+  /* #__PURE__ */ withMathjsTypedArity(mathFunctions.factory_compatBridge.createCompatTyped());
 export { defaultTyped as typed };

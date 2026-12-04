@@ -1,5 +1,6 @@
 import { setFunctionMetadata } from './function-metadata.js';
 import { createProjectedFactory as factory, projectFactory } from './compat-factory-boundary.js';
+import { withMathjsTypedArity } from './compat-typed-arity.js';
 import { createCompatArg } from './mathjs-parity-g02.js';
 import { DenseMatrix } from '@danielsimonjr/mathts-matrix';
 import { BigNumber } from './bignumber.js';
@@ -272,7 +273,7 @@ const mathjsCreateTyped = /* #__PURE__ */ factory(
   (scope: Record<string, unknown>) => {
     const typed = factories.createTyped(scope);
     installMathjsFactoryTypedErrors(typed);
-    return typed;
+    return withMathjsTypedArity(typed);
   }
 ) as CompatFactoryExports['createTyped'];
 
@@ -3824,8 +3825,13 @@ const compositionDependencies: UnaryBundle<'createComposition'> & {
   createComposition: mathjsCreateComposition,
 };
 
-const mathjsCreateParserClass: CompatFactoryExports['createParserClass'] =
-  /* #__PURE__ */ strictExpressionFactory(factories.createParserClass, ['evaluate', 'parse']);
+const mathjsCreateParserClass: CompatFactoryExports['createParserClass'] = /* #__PURE__ */ factory(
+  factories.createParserClass.fn,
+  factories.createParserClass.dependencies,
+  (scope: Record<string, unknown>) =>
+    setFunctionMetadata(factories.createParserClass(scope), 'length', 0),
+  factories.createParserClass.meta
+) as CompatFactoryExports['createParserClass'];
 const ParserDependencies: Pick<CompatFactoryExports, 'createParserClass'> & {
   evaluateDependencies: typeof evaluateDependencies;
   parseDependencies: typeof parseDependencies;
