@@ -1460,7 +1460,7 @@ export function createCompatInstance(
     copyFunctionSurface(raw as (...args: unknown[]) => unknown, surfaced);
     flat[key] = surfaced;
   }
-  flat.diag = withCompatInstanceSurface(
+  const diag = withCompatInstanceSurface(
     createCompatDiag((...args) => {
       const value = args[0];
       const matrix = value as { size?: () => number[] };
@@ -1474,6 +1474,14 @@ export function createCompatInstance(
     currentConfig,
     usesOverlay
   );
+  flat.diag = Object.assign(diag, {
+    signatures: Object.fromEntries(
+      Object.entries(compatDiag.signatures).map(([key, signature]) => [
+        key,
+        setFunctionMetadata((...args: unknown[]) => diag(...args), 'length', signature.length),
+      ])
+    ),
+  });
   flat.Unit = localUnits.Unit;
   // #1791 / #1843: the mathjs 15.3.0 linear algebra (see mathjs-linalg/scope.ts).
   // The BigNumbers of a part become the BigNumbers of the instance; `map` of a matrix gives
