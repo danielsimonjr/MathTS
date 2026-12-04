@@ -342,7 +342,8 @@ function projectSelectedEntry(value: unknown, expression: boolean): unknown {
 /** Project selected-factory errors without materializing the lazy entries. */
 export function applySelectedBundleErrorBoundaries(
   surface: Record<string, unknown>,
-  projectReadError: (error: unknown) => unknown = (error) => error
+  projectReadError: (error: unknown) => unknown = (error) => error,
+  callerFactoryFor?: (key: string) => (() => boolean) | undefined
 ): void {
   for (const key of Object.keys(surface)) {
     const descriptor = Object.getOwnPropertyDescriptor(surface, key);
@@ -352,8 +353,13 @@ export function applySelectedBundleErrorBoundaries(
     // Selected factories install lazy getters. Project public MathJS functions at that
     // boundary, while preserving data properties and the identity of class exports.
     const factoryFunction = read !== undefined && /^[a-z]/.test(key) && mathjsNames.has(key);
-    const boundary = expression || factoryFunction || MATHJS_ERROR_BOUNDARY_NAMES.includes(key);
+    // These solvers shape their own failures at the throw site. Catching around
+    // a product would also translate exceptions thrown by a caller's dependency.
+    const solver = key === 'inv' || key === 'lsolve' || key === 'sqrtm';
+    const boundary =
+      !solver && (expression || factoryFunction || MATHJS_ERROR_BOUNDARY_NAMES.includes(key));
     if (read) {
+      const callerFactory = factoryFunction && !expression ? callerFactoryFor?.(key) : undefined;
       let previous: unknown;
       let projected: unknown;
       Object.defineProperty(surface, key, {
@@ -361,7 +367,7 @@ export function applySelectedBundleErrorBoundaries(
         get(this: unknown): unknown {
           try {
             const value: unknown = read.call(this);
-            if (!boundary) return value;
+            if (!boundary || callerFactory?.()) return value;
             if (value !== previous) {
               projected = projectSelectedEntry(value, expression);
               previous = value;

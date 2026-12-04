@@ -5,7 +5,10 @@ import { selectedDecimalConstructors } from './compat-bignumber-instance.js';
 import { assertNoNullImport } from './create-factory-validation.js';
 import { applySelectedBundleErrorBoundaries, runWithMathjsErrors } from './error-mapping.js';
 
-import { orderSelectedFactoryDiagnostic } from './selected-factory-diagnostic-order.js';
+import {
+  isBuiltinFactory,
+  orderSelectedFactoryDiagnostic,
+} from './selected-factory-diagnostic-order.js';
 
 // These predicates are shared with the native factory loader. Forward them
 // without changing its functions or replacing predicates supplied by a factory.
@@ -30,8 +33,14 @@ export function createSelectedCompatInstance(
   config: Partial<MathJSConfig> = {}
 ) {
   assertNoNullImport(factories);
+  const imported: Record<string, unknown> = {};
   const selected = runWithMathjsErrors(() =>
-    factory_compatBridge.createFactoryInstance(factories, config, selectedDecimalConstructors)
+    factory_compatBridge.createFactoryInstance(
+      factories,
+      config,
+      selectedDecimalConstructors,
+      imported
+    )
   ) as Record<string, unknown>;
   for (const [name, native, named] of selectedPredicates) {
     const property = Object.getOwnPropertyDescriptor(selected, name);
@@ -39,8 +48,13 @@ export function createSelectedCompatInstance(
       selected[name] = named;
     }
   }
-  applySelectedBundleErrorBoundaries(selected, (error) =>
-    orderSelectedFactoryDiagnostic(error, factories)
+  applySelectedBundleErrorBoundaries(
+    selected,
+    (error) => orderSelectedFactoryDiagnostic(error, factories),
+    (key) => {
+      if (!Object.hasOwn(imported, key)) return;
+      return () => !isBuiltinFactory(imported[key]);
+    }
   );
   const createSibling = Object.getOwnPropertyDescriptor(selected, 'create')?.value;
   if (typeof createSibling === 'function' && createSibling.name === 'bound create') {

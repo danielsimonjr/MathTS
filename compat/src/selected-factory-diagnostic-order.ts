@@ -23,6 +23,12 @@ function selectedFactory(input: unknown, name: string): unknown {
   return candidates.size === 1 ? candidates.values().next().value : undefined;
 }
 
+let builtins: Set<unknown> | undefined;
+/** Identify the shim's own factories without evaluating any selected function. */
+export function isBuiltinFactory(factory: unknown): boolean {
+  return (builtins ??= new Set(Object.values(allFactories))).has(factory);
+}
+
 /** Order missing dependencies for known factories without changing their resolution. */
 export function orderSelectedFactoryDiagnostic(error: unknown, factories: unknown): unknown {
   if (!(error instanceof Error) || error.constructor !== Error) return error;
@@ -30,11 +36,7 @@ export function orderSelectedFactoryDiagnostic(error: unknown, factories: unknow
   if (!match) return error;
   const [, prefix, name, missing] = match;
   const candidate = selectedFactory(factories, name);
-  if (
-    typeof candidate !== 'function' ||
-    !Object.values(allFactories).some((factory) => factory === candidate)
-  )
-    return error;
+  if (typeof candidate !== 'function' || !isBuiltinFactory(candidate)) return error;
   const actual = [...missing.matchAll(/"([^"]+)"/g)].map((part) => part[1]);
   const ordered = diagnosticDependencies(candidate, actual);
   if (!ordered) return error;
