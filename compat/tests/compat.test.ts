@@ -5,6 +5,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
+import * as mathjs from 'mathjs';
 import {
   create,
   all,
@@ -116,11 +117,15 @@ describe('@danielsimonjr/mathts-compat', () => {
       expect(f(2n, 3n)).toMatchObject({ re: 2, im: 3 });
     });
 
-    it('should pass through Complex instances', () => {
+    it('clones Complex instances with the same components as MathJS', () => {
       const original = new Complex(1, 2);
-      const c = complex(original);
+      const oracleInput = mathjs.complex(1, 2);
+      const expected = mathjs.complex(oracleInput);
+      const actual = complex(original);
 
-      expect(c).toBe(original);
+      expect(expected).not.toBe(oracleInput);
+      expect(actual).not.toBe(original);
+      expect([actual.re, actual.im]).toEqual([expected.re, expected.im]);
     });
 
     it('should parse complex string', () => {
