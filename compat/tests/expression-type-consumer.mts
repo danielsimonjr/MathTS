@@ -145,8 +145,6 @@ const accessorName: string = access.object.name;
 const assignmentValue: number = assignment.value.value;
 const bodyValue: number = definition.expr.value;
 const propertyName: string = obj.properties.x.name;
-const blockNode: ast.MathNode = block.blocks[0].node;
-const conditionNode: ast.MathNode = conditional.trueExpr;
 // @ts-expect-error An index requires expression nodes.
 new ast.IndexNode([1]);
 // @ts-expect-error Access requires an index.
