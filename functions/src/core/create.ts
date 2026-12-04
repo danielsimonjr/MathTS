@@ -209,9 +209,12 @@ interface LazyTyped {
  *          - `config` to change configuration
  *          - `on`, `off`, `once`, `emit` for events
  */
+export function create(factories?: FactoriesInput, config?: Partial<ConfigOptions>): MathTSInstance;
+// The compatibility factory bridge supplies constructors that already own their precision scope.
 export function create(
   factories?: FactoriesInput,
-  config?: Partial<ConfigOptions>
+  config?: Partial<ConfigOptions>,
+  selfScoped: WeakSet<object> | undefined = undefined
 ): MathTSInstance {
   const configInternal: ConfigOptions = Object.assign({}, DEFAULT_CONFIG, config);
 
@@ -349,7 +352,8 @@ export function create(
   const scopedFunctions = new WeakSet<object>();
   const instantiateFactory = (resolve: () => unknown): unknown => {
     const value = runWithConfig(configInternal, resolve);
-    if (typeof value !== 'function' || scopedFunctions.has(value)) return value;
+    if (typeof value !== 'function' || scopedFunctions.has(value) || selfScoped?.has(value))
+      return value;
 
     const scoped = new Proxy(value, {
       apply(target, receiver, args) {

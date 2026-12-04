@@ -1,6 +1,7 @@
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
 import type { MathJSConfig } from './config-types.js';
 import type { CompatFactoryInput } from './compat-types.js';
+import { selectedDecimalConstructors } from './compat-bignumber-instance.js';
 import { assertNoNullImport } from './create-factory-validation.js';
 import { applySelectedBundleErrorBoundaries, runWithMathjsErrors } from './error-mapping.js';
 
@@ -30,7 +31,7 @@ export function createSelectedCompatInstance(
 ) {
   assertNoNullImport(factories);
   const selected = runWithMathjsErrors(() =>
-    factory_compatBridge.createFactoryInstance(factories, config)
+    factory_compatBridge.createFactoryInstance(factories, config, selectedDecimalConstructors)
   ) as Record<string, unknown>;
   for (const [name, native, named] of selectedPredicates) {
     const property = Object.getOwnPropertyDescriptor(selected, name);
