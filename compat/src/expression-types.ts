@@ -27,6 +27,17 @@ export interface MathNode extends NativeMathNode {
   compile(): EvalFunction;
 }
 
+/** @deprecated Use MathNode. */
+export type MathNodeCommon = MathNode;
+
+type NativeSimplify = typeof import('@danielsimonjr/mathts-functions').simplify;
+
+/** A rewrite rule accepted by the compatibility simplifier. */
+export type SimplifyRule = NonNullable<NativeSimplify['rules']>[number];
+
+/** The compatibility simplifier always exposes its replaceable rule list. */
+export type CompatSimplify = NativeSimplify & { rules: SimplifyRule[] };
+
 type Expression = MathNode | string;
 /** The symbolic derivative is another expression node. */
 export type CompatDerivative = ((

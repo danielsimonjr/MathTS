@@ -13,7 +13,7 @@
  * One name per line, in sorted order.
  */
 import { arityDescriptor } from './constructors-without-new.js';
-import type { CompatDerivative, CompatResolve } from './expression-types.js';
+import type { CompatDerivative, CompatResolve, CompatSimplify } from './expression-types.js';
 import * as mathFunctions from '@danielsimonjr/mathts-functions';
 import { defaultInstanceMember, defaultInstanceObject } from './named-instance-exports.js';
 import { nodesOnlySimplifyConstant } from './symbolic-algebra.js';
@@ -60,7 +60,7 @@ const namedLeafCount: typeof mathFunctions.leafCount = /* #__PURE__ */ defaultMe
 const namedRationalize: typeof mathFunctions.rationalize =
   /* #__PURE__ */ defaultMember('rationalize');
 const namedResolve: CompatResolve = /* #__PURE__ */ defaultMember('resolve') as CompatResolve;
-const namedSimplify: typeof mathFunctions.simplify = /* #__PURE__ */ defaultMember('simplify');
+const namedSimplify: CompatSimplify = /* #__PURE__ */ defaultMember('simplify') as CompatSimplify;
 // mathjs creates its named `simplifyConstant` before its parser, so that function has no
 // conversion from a string: a string argument is a type error. The member of an instance
 // accepts a string once the instance has loaded its parser.

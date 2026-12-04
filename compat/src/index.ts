@@ -18,10 +18,12 @@ export type {
   EvalFunction,
   MapLike,
   MathNode,
+  MathNodeCommon,
   MathScope,
   OperatorNodeMap,
   OperatorNodeOp,
   OperatorNodeFn,
+  SimplifyRule,
 } from './expression-types.js';
 export { default } from './public-exports.js';
 export * from './public-exports.js';

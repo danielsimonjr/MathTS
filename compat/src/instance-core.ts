@@ -282,6 +282,7 @@ interface MathInstanceOverrides {
   /** Parse a string or a collection of expressions. */
   parse: CompatParse;
   resolve: CompatResolve;
+  simplify: import('./expression-types.js').CompatSimplify;
   derivative: CompatDerivative;
   /** Compile an expression or a collection of expressions in this instance. */
   compile: WiredCompatInstance['compile'];

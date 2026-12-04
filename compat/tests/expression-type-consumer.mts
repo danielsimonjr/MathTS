@@ -21,6 +21,9 @@ import {
   type EvalFunction,
   type MapLike,
   type MathNode,
+  type MathNodeCommon,
+  type SimplifyRule,
+  simplify,
   type MathScope,
 } from '@danielsimonjr/mathts-compat';
 
@@ -90,3 +93,12 @@ export const derivativeValue = configured.derivative('x^3 + x^2', 'x').evaluate(
 export const resolvedChainNode: MathNode = configured.chain('x + y').parse().resolve(record).done();
 export const resolvedChainNodes: MathNode[] = chain(['x+y', '2*x']).parse().resolve().done();
 export const resolvedExistingNode: MathNode = chain(node).resolve(scope).done();
+
+export const nodeCommon: MathNodeCommon = parse('x + 0');
+export const defaultRules: SimplifyRule[] = simplify.rules;
+export const configuredRules: SimplifyRule[] = configured.simplify.rules;
+export const localRule: SimplifyRule = {
+  l: 'n + 0',
+  r: 'n',
+  assuming: { add: { associative: true } },
+};
