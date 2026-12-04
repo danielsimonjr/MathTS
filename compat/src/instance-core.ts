@@ -244,6 +244,7 @@ type CompatInstanceCreateInput = CompatFactoryInput | Partial<MathJSConfig>;
  */
 interface MathInstanceOverrides {
   lup: typeof import('./mathjs-linalg/named.js').lup;
+  slu: typeof import('./mathjs-linalg/named.js').slu;
   qr: typeof import('./mathjs-linalg/named.js').qr;
   schur: typeof import('./mathjs-linalg/named.js').schur & typeof mathFunctions.schur;
 

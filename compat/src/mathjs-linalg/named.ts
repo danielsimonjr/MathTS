@@ -10,7 +10,7 @@
  * linear-algebra scope, so the typings of the package do not change with the implementation.
  */
 import type * as mathFunctions from '@danielsimonjr/mathts-functions';
-import type { MathCollection } from '../collection-types.js';
+import type { CollectionMatrix, MathCollection } from '../collection-types.js';
 import type * as shims from '../shims.js';
 import { compatLinalg } from './index.js';
 import type { Fn } from './types.js';
@@ -21,6 +21,26 @@ export interface LUDecomposition {
   U: MathCollection;
   p: number[];
 }
+
+/** Sparse LU factors with the row permutation and optional column permutation. */
+export interface SLUDecomposition<
+  Q extends number[] | null = number[] | null,
+> extends LUDecomposition {
+  L: CollectionMatrix;
+  U: CollectionMatrix;
+  q: Q;
+}
+
+/** Natural ordering has no column permutation. Other valid orders return one. */
+export type CompatSlu = {
+  (matrix: mathFunctions.BridgeMatrix, order: 0, threshold: number): SLUDecomposition<null>;
+  (
+    matrix: mathFunctions.BridgeMatrix,
+    order: 1 | 2 | 3,
+    threshold: number
+  ): SLUDecomposition<number[]>;
+  (matrix: mathFunctions.BridgeMatrix, order: number, threshold: number): SLUDecomposition;
+} & typeof mathFunctions.slu;
 
 /** Orthogonal and upper triangular factors. */
 export interface QRDecomposition {
@@ -63,7 +83,7 @@ export const rotate = compatLinalg.rotate as unknown as typeof mathFunctions.rot
 export const rotationMatrix =
   compatLinalg.rotationMatrix as unknown as typeof mathFunctions.rotationMatrix;
 export const schur = compatLinalg.schur as Decompose<SchurDecomposition> & Fn;
-export const slu = compatLinalg.slu as unknown as typeof mathFunctions.slu;
+export const slu = compatLinalg.slu as unknown as CompatSlu;
 export const sqrtm = compatLinalg.sqrtm as unknown as typeof mathFunctions.sqrtm;
 export const sylvester: Fn = compatLinalg.sylvester;
 export const trace = compatLinalg.trace as unknown as typeof mathFunctions.trace;

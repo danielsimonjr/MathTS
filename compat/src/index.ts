@@ -39,4 +39,5 @@ export type {
   LUDecomposition,
   QRDecomposition,
   SchurDecomposition,
+  SLUDecomposition,
 } from './mathjs-linalg/named.js';
