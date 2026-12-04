@@ -73,6 +73,7 @@ import { TRANSFORM_KEYS } from './g13-transforms.js';
 import { applyG08CompatOverrides } from './g08-inverse-hyperbolic-compat.js';
 import { createCompatAtan2 } from './compat-atan2-sparse.js';
 import { compatDecimalAtan2Boundary } from './compat-bignumber-trig.js';
+import { decimalRoundingFromCode } from '@danielsimonjr/mathts-core/internal';
 import { createCompatTrigOverrides } from './compat-trig-overrides.js';
 import { compatFreqz, compatZpk2tf } from './compat-signal-factories.js';
 import { mathjsNames } from './parity-names.generated.js';
@@ -1055,7 +1056,7 @@ export function createCompatInstance(
             (aBn || typeof a === 'number' || typeof a === 'boolean') &&
             (bBn || typeof b === 'number' || typeof b === 'boolean')
           ) {
-            const outPrec = currentConfig.precision ?? 64;
+            const outPrec = instanceBigNumberClass.precision;
             const prev = NativeBigNumber.config();
             try {
               NativeBigNumber.config({ precision: outPrec + 8 });
@@ -1069,8 +1070,8 @@ export function createCompatInstance(
                 );
               }
               const raw = NativeBigNumber.atan2(yVal, xVal);
-              NativeBigNumber.config({ precision: outPrec });
-              const rounded = raw.toSignificantDigits(outPrec);
+              const rounding = decimalRoundingFromCode(instanceBigNumberClass.rounding);
+              const rounded = raw.roundToPrecision(outPrec, rounding);
               return new instanceBigNumberClass(rounded.toString());
             } finally {
               NativeBigNumber.config(prev);
