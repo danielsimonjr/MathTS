@@ -46,6 +46,8 @@ export interface CompatExpressionCompileApi {
 /** mathjs `mathWithTransform` namespace for factory `node._compile` (#1777). */
 export interface CompatFactoryCompileContext {
   mathWithTransform: Record<string, unknown>;
+  /** Built-in names hidden from the user expression scope but retained for wiring. */
+  hiddenNames?: ReadonlySet<string>;
   /** `Unit` is excluded from `mathWithTransform` keys but required for valueless units (`chain`, …). */
   unitCtor?: unknown;
   /** Resolves inherited API names (e.g. lazy `besselJ0`) like mathjs `name in math`. */
@@ -75,7 +77,8 @@ const compileScopeCache = new WeakMap<Record<string, unknown>, Record<string, un
 export function compileScopeForFactoryCompile(
   mathWithTransform: Record<string, unknown>,
   unitCtor?: unknown,
-  instance?: Record<string, unknown>
+  instance?: Record<string, unknown>,
+  hiddenNames?: ReadonlySet<string>
 ): Record<string, unknown> {
   if (instance === undefined) {
     const cached = compileScopeCache.get(mathWithTransform);
@@ -86,10 +89,25 @@ export function compileScopeForFactoryCompile(
       ? mathWithTransform
       : new Proxy(mathWithTransform, {
           get(target, prop, receiver) {
+            // The compiler uses Unit internally after checking lexical names with has().
             if (prop === 'Unit') return unitCtor;
+            if (
+              typeof prop === 'string' &&
+              hiddenNames?.has(prop) &&
+              !Object.hasOwn(target, prop)
+            ) {
+              return undefined;
+            }
             return Reflect.get(target, prop, receiver);
           },
           has(target, prop) {
+            if (
+              typeof prop === 'string' &&
+              hiddenNames?.has(prop) &&
+              !Object.hasOwn(target, prop)
+            ) {
+              return false;
+            }
             if (prop === 'Unit') return true;
             return Reflect.has(target, prop);
           },
@@ -104,12 +122,21 @@ export function compileScopeForFactoryCompile(
     has(target, prop) {
       if (prop === 'chain' || prop === 'import') return false;
       if (typeof prop !== 'string') return Reflect.has(target, prop);
+      if (hiddenNames?.has(prop) && !Object.hasOwn(mathWithTransform, prop)) return false;
       if (Reflect.has(target, prop)) return true;
       if (unitClass?.isValuelessUnit?.(prop)) return false;
       return resolveInheritedInstanceBinding(instance, prop) !== undefined;
     },
     get(target, prop, receiver) {
+      if (prop === 'Unit') return unitCtor;
       if (prop === 'chain' || prop === 'import') return undefined;
+      if (
+        typeof prop === 'string' &&
+        hiddenNames?.has(prop) &&
+        !Object.hasOwn(mathWithTransform, prop)
+      ) {
+        return undefined;
+      }
       if (
         typeof prop === 'string' &&
         instanceOverrides.has(prop) &&
@@ -216,7 +243,12 @@ export function compileParsedFactoryNode(
   node: MathNode,
   ctx: CompatFactoryCompileContext
 ): CompiledExpression {
-  const math = compileScopeForFactoryCompile(ctx.mathWithTransform, ctx.unitCtor, ctx.instance);
+  const math = compileScopeForFactoryCompile(
+    ctx.mathWithTransform,
+    ctx.unitCtor,
+    ctx.instance,
+    ctx.hiddenNames
+  );
   const factoryNode = node as FactoryCompileNode;
   const evalFn = factoryNode._compile.call(node, math, {});
   const unitCtor = ctx.unitCtor as UnitConstructor | undefined;
