@@ -61,7 +61,7 @@ export type CompatMultiply = {
 /** `dotMultiply`. */
 export type CompatDotMultiply = typeof dotMultiply;
 /** `sqrt`. */
-export type CompatSqrt = PublicSqrt;
+export type CompatSqrt = ((value: BigNumber) => number | BigNumber | Complex) & PublicSqrt;
 /** `abs`. */
 export type CompatAbs = PublicAbs;
 /** `exp`. */
