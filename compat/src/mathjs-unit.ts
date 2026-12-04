@@ -160,6 +160,10 @@ export function wrapCompatUnitClass<T extends CompatUnitConstructorLike>(
   registeredNames: Set<string>
 ): T {
   ownCompatUnitJson(Base);
+  // Native arithmetic still calls these extensions on the compatibility Unit.
+  for (const key of ['exactScale', 'add']) {
+    Object.defineProperty(Reflect.get(Base, 'prototype'), key, { enumerable: false });
+  }
   const units = Base.UNITS;
   const originalKeys = new Set(Object.keys(units));
   mathjsMissingStubs(units);
