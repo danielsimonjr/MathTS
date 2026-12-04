@@ -64,3 +64,26 @@ it('keeps writes isolated through inherited, sealed, and frozen instances', () =
   Object.freeze(math);
   expect(() => Reflect.set(math, 'pi', 1)).toThrow(TypeError);
 });
+
+it('restores the configured imaginary constant after assignment and keeps imported overrides', () => {
+  for (const math of [compat.create(compat.all), mathjs.create(mathjs.all)]) {
+    const initial = math.i;
+    expect(initial).toBeInstanceOf(Reflect.get(math, 'Complex'));
+    expect(Object.getOwnPropertyDescriptor(math, 'i')).toMatchObject({
+      enumerable: true,
+      configurable: true,
+      get: expect.any(Function),
+      set: expect.any(Function),
+    });
+
+    Reflect.set(math, 'i', 17);
+    expect(math.i).toBe(17);
+    math.config({});
+    expect(math.i).toBe(initial);
+
+    math.import({ i: 23 }, { override: true });
+    math.config({ precision: 36, number: 'BigNumber' });
+    expect(math.i).toBe(23);
+    expect(math.evaluate('i')).toBe(23);
+  }
+});

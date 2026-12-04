@@ -3,20 +3,22 @@ import { BigNumber, compatDecimalResult } from './bignumber.js';
 import { evaluate, factory_compatBridge, runWithConfig } from '@danielsimonjr/mathts-functions';
 import { MATHJS_UNIT_CONSTANTS } from './parity-names.generated.js';
 
-const mathConstants = {
-  E: 'e',
-  PI: 'pi',
-  e: 'e',
-  pi: 'pi',
-  tau: 'tau',
-  phi: 'phi',
-  LN2: 'LN2',
-  LN10: 'LN10',
-  LOG2E: 'LOG2E',
-  LOG10E: 'LOG10E',
-  SQRT1_2: 'SQRT1_2',
-  SQRT2: 'SQRT2',
-} as const;
+const mathConstants = [
+  'E',
+  'PI',
+  'e',
+  'pi',
+  'tau',
+  'phi',
+  'LN2',
+  'LN10',
+  'LOG2E',
+  'LOG10E',
+  'SQRT1_2',
+  'SQRT2',
+] as const;
+
+type MathConstant = (typeof mathConstants)[number];
 
 // Mathjs 15.2 constants. The functions package exposes its newer CODATA data
 // and associated uncertainties independently of the compatibility instance.
@@ -28,20 +30,19 @@ const scalarConstants = {
 } as const;
 
 /** Constant names whose values are configured by a compat instance. */
-export type CompatConstantName =
-  keyof typeof mathConstants | keyof typeof scalarConstants | 'Infinity' | 'NaN';
+export type CompatConstantName = MathConstant | keyof typeof scalarConstants | 'Infinity' | 'NaN';
 
 const Unit = factory_compatBridge.constructors.Unit;
 /** Resolve the MathJS numeric value of a constant using the supplied configuration. */
 export function configuredMathjsConstant(
-  name: keyof typeof mathConstants | 'Infinity' | 'NaN',
+  name: MathConstant | 'Infinity' | 'NaN',
   value: number,
   config: Parameters<typeof runWithConfig>[0],
   BigNumberCtor: typeof BigNumber = BigNumber
 ): number | BigNumber {
   if (config.number !== 'BigNumber') return value;
   if (name === 'Infinity' || name === 'NaN') return new BigNumberCtor(value);
-  const canonical = mathConstants[name];
+  const canonical = name === 'E' || name === 'PI' ? name.toLowerCase() : name;
   return compatDecimalResult(
     runWithConfig(config, () => {
       // MathJS rounds each operation in (sqrt(5) + 1) / 2 at the configured precision.
@@ -69,7 +70,7 @@ export function compatConstantReaders(
   const bind = (name: string, read: () => unknown): void => {
     if (Object.hasOwn(surface, name)) reads[name] = read;
   };
-  for (const name of Object.keys(mathConstants) as (keyof typeof mathConstants)[]) {
+  for (const name of mathConstants) {
     const number = surface[name] as number;
     let precision: number | undefined;
     let precise: ReturnType<typeof configuredMathjsConstant> | undefined;
@@ -115,6 +116,7 @@ export function compatConstantReaders(
       return precise;
     });
   }
+  bind('i', () => surface.i);
   bind('Infinity', () => (config.number === 'BigNumber' ? new BigNumber(Infinity) : Infinity));
   bind('NaN', () => (config.number === 'BigNumber' ? new BigNumber(NaN) : NaN));
   return reads;
