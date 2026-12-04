@@ -90,3 +90,24 @@ it('distinguishes the display exponent from the coefficient position used by ari
   expect(actual.valueOf()).toBe(expected.valueOf());
   expect(actual.toNumber()).toBe(expected.toNumber());
 });
+
+it('preserves an edited display order when adding or subtracting zero', () => {
+  for (const precision of [2, 10]) {
+    const actual = compat.create(compat.all, { precision });
+    const expected = oracle.create(oracle.all, { precision });
+    for (const exponent of [3, -7, 13]) {
+      const left = actual.BigNumber('123.456');
+      const right = expected.bignumber('123.456');
+      left.e = exponent;
+      Reflect.set(right, 'e', exponent);
+      expect(left.plus(0).toString()).toBe(right.plus(0).toString());
+      expect(left.minus(0).toString()).toBe(right.minus(0).toString());
+      expect(actual.BigNumber(0).plus(left).toString()).toBe(
+        expected.bignumber(0).plus(right).toString()
+      );
+      expect(actual.BigNumber(0).minus(left).toString()).toBe(
+        expected.bignumber(0).minus(right).toString()
+      );
+    }
+  }
+});
