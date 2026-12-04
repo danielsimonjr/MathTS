@@ -48,7 +48,7 @@ type DecimalCtor = typeof Decimal;
  */
 export type TrigCompute = {
   owner: 'operand' | 'instance';
-  run: (x: Decimal, Instance: DecimalCtor) => Decimal;
+  run: (x: Decimal, Instance: DecimalCtor, owner: CompatDecimalBigNumberCtor) => Decimal;
   nativeAbove?: number;
   propagateNaN?: true;
   terminalMethod?:
@@ -113,7 +113,36 @@ const reciprocalOf = (run: (x: Decimal) => Decimal): TrigCompute => ({
 const ofReciprocal = (run: (inverse: Decimal) => Decimal): TrigCompute => ({
   owner: 'instance',
   propagateNaN: true,
-  run: (x, Instance) => run(new Instance(1).div(x)),
+  run: (x, Instance, owner) => {
+    const { minE, maxE } = owner as typeof CompatBigNumber;
+    const customBounds = minE !== Instance.minE || maxE !== Instance.maxE;
+    // With tight bounds Decimal's inverse trig iterations can stop converging.
+    // Only use a custom range when the divisor coerces to zero or infinity
+    // and the terminal angle is within Decimal's four-guard-digit π table.
+    if (
+      customBounds &&
+      (Instance.precision > ATAN2_QUADRANT_PRECISION_LIMIT ||
+        (x.isFinite() && !x.isZero() && x.e >= minE && x.e <= maxE))
+    ) {
+      return run(new Instance(1).div(x));
+    }
+    const Destination = customBounds
+      ? decimalClassAt(Instance.precision, owner, { minE, maxE })
+      : Instance;
+    const denominator = new Destination(x);
+    const native = NativeBigNumber.config();
+    // Limit the scaled numerator to the native small-power cache. Decimal
+    // can finish an exact reciprocal without constructing 10^precision.
+    if (
+      native.minExponent <= minE &&
+      native.maxExponent >= maxE &&
+      (!denominator.isFinite() || Destination.precision + denominator.sd() + 10 <= 2048)
+    ) {
+      const inverse = new owner(1).div(new owner(denominator.valueOf()));
+      return run(new Destination(inverse.valueOf()));
+    }
+    return run(new Destination(1).div(denominator));
+  },
 });
 
 /**
@@ -150,15 +179,20 @@ export const COMPAT_BIGNUMBER_TRIG: Readonly<Record<CompatTrigName, TrigCompute>
 /** Decimal fallback classes scoped to the precision and rounding mode of the owner. */
 const decimalClasses = new Map<string, DecimalCtor>();
 
-function decimalClassAt(precision: number, owner: CompatDecimalBigNumberCtor): DecimalCtor {
+function decimalClassAt(
+  precision: number,
+  owner: CompatDecimalBigNumberCtor,
+  bounds?: Pick<DecimalCtor, 'minE' | 'maxE'>
+): DecimalCtor {
   const { rounding = Decimal.ROUND_HALF_UP } = owner as typeof CompatBigNumber;
-  const key = `${precision}/${rounding}`;
+  const key = `${precision}/${rounding}` + (bounds ? `/${bounds.minE}/${bounds.maxE}` : '');
   let cls = decimalClasses.get(key);
   if (cls === undefined) {
     cls = Decimal.clone({
       precision,
       rounding: rounding as Decimal.Rounding,
       modulo: Decimal.EUCLID,
+      ...bounds,
     });
     decimalClasses.set(key, cls);
   }
@@ -299,7 +333,11 @@ export function createCompatBigNumberTrigWrap(
       }
     }
     const Operand = decimalClassAt(operandPrec, operandCtor);
-    const result = compute.run(new Operand(text), decimalClassAt(instancePrec, instanceCtor));
+    const result = compute.run(
+      new Operand(text),
+      decimalClassAt(instancePrec, instanceCtor),
+      instanceCtor
+    );
     // The text of a decimal.js value is exact, and the result already has the
     // digits of its class; the overlay only keeps the constructor from reading
     // another instance's precision.
