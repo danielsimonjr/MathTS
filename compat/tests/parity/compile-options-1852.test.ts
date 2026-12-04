@@ -69,6 +69,9 @@ it('exposes MathJS compile signatures and uses each compiled evaluator with its 
     const signatures = Reflect.get(actual.compile, 'signatures');
     const reference = Reflect.get(expected.compile, 'signatures');
     expect(Object.keys(signatures)).toEqual(Object.keys(reference));
+    for (const key of Object.keys(reference)) {
+      expect(signatures[key].length).toBe(reference[key].length);
+    }
     const scope = new Map([['x', 4]]);
     expect(signatures.string('x + 2').evaluate(scope)).toBe(
       reference.string('x + 2').evaluate(scope)

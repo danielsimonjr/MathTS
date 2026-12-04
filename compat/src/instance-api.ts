@@ -1111,7 +1111,7 @@ export function wireMathjsInstanceApi(
       });
     instance.compile = setFunctionMetadata(
       instanceTyped('compile', {
-        'string | Array | Matrix': runBound('compile', (input: unknown) => compileInput(input)),
+        'string | Array | Matrix': runBound('compile', (input: unknown) => compileInput(input), 1),
       }),
       'length',
       2
