@@ -526,6 +526,7 @@ export function createCompatMatrixClass(checks: MatrixChecks): new () => {
       );
     },
   });
+  Matrix.prototype.constructor = Wrapped;
   return Wrapped;
 }
 
