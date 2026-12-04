@@ -1,8 +1,4 @@
-import { DenseMatrix } from '@danielsimonjr/mathts-matrix';
-import { BigNumber } from './bignumber.js';
-import { CompatComplexBase } from './mathjs-complex-prototype.js';
-import { mathjsFractionClass } from './mathjs-fraction-class.js';
-import { createTyped } from './mathjs-linalg/typed.js';
+import { createDefaultCompatRegistry } from './compat-dispatch-registry.js';
 import type { mathTyped } from '@danielsimonjr/mathts-core';
 import {
   factory_compare as compare,
@@ -20,12 +16,7 @@ const nativeFactory: SelectorFactory =
 type Vector = unknown[] | { size(): number[]; valueOf(): unknown[] };
 type Comparator = (a: unknown, b: unknown) => number;
 
-const compatTyped = /* #__PURE__ */ createTyped({
-  BigNumber,
-  Complex: CompatComplexBase,
-  DenseMatrix,
-  Fraction: mathjsFractionClass,
-}) as typeof mathTyped;
+const compatTyped = /* #__PURE__ */ createDefaultCompatRegistry() as typeof mathTyped;
 
 /** Build the MathJS selector using the native kernel that partitions caller-owned storage. */
 export const createCompatPartitionSelect: SelectorFactory = factory_compatBridge.factory(

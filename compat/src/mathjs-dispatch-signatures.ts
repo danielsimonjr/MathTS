@@ -16,6 +16,7 @@ import { compatComplexPow } from './mathjs-compat-pow.js';
 import { isBigNumberLike } from './mathjs-parity-g02.js';
 import { complexJsLog } from './complex-js-inverse-hyperbolic.js';
 import { complexJsDivide } from './mathjs-complex.js';
+import { withMathjsErrors } from './error-mapping.js';
 
 /** What an implementation of {@link SignatureEdit.replace} can reach. */
 export interface SignatureContext {
@@ -271,6 +272,9 @@ const SHIFT_ORDER: readonly string[] = [
   'SparseMatrix,Array',
 ];
 
+const projectSignatureErrors: Replacement = (_context, implementation) =>
+  withMathjsErrors(implementation as Implementation);
+
 const SIGNATURE_EDITS: Readonly<Record<string, SignatureEdit>> = {
   dot: {
     drop: [
@@ -303,6 +307,10 @@ const SIGNATURE_EDITS: Readonly<Record<string, SignatureEdit>> = {
         },
       ])
     ),
+  },
+  factorial: {
+    drop: ['bigint'],
+    replace: { number: projectSignatureErrors, BigNumber: projectSignatureErrors },
   },
   sqrt: { drop: ['bigint', 'Fraction'] },
   cbrt: { drop: ['number,boolean'] },
