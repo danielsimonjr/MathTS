@@ -1,3 +1,4 @@
+import type { CompatMedian, CompatMode } from './compat-statistics-types.js';
 import {
   compatMatrixKind,
   COMPAT_MATRIX_WRAPPER,
@@ -323,6 +324,8 @@ interface MathInstanceOverrides {
   atan2: typeof baseShims.atan2;
 
   // Statistics
+  median: CompatMedian;
+  mode: CompatMode;
   sum: typeof baseShims.sum;
   mean: typeof baseShims.mean;
   std: typeof baseShims.std;

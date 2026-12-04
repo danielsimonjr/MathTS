@@ -20,6 +20,7 @@
  * @packageDocumentation
  */
 
+import type { CompatMedian, CompatMode } from './compat-statistics-types.js';
 import type * as Arithmetic from './compat-arithmetic-types.js';
 import { defaultInstanceMember } from './named-instance-exports.js';
 
@@ -318,14 +319,14 @@ export {
 /** Statistics on the default instance use the public MathJS signatures. */
 export const namedMax: typeof import('./shims.js').max = /* #__PURE__ */ forward('max');
 export const namedMin: typeof import('./shims.js').min = /* #__PURE__ */ forward('min');
-export const namedMode: Reexports['mode'] = /* #__PURE__ */ forward('mode');
+export const namedMode: CompatMode = /* #__PURE__ */ forward('mode');
 export const namedSum: typeof import('./shims.js').sum = /* #__PURE__ */ forward('sum');
 export const namedMean: typeof import('./shims.js').mean = /* #__PURE__ */ forward('mean');
 export const namedStd: typeof import('./shims.js').std = /* #__PURE__ */ forward('std');
 export const namedVariance: typeof import('./shims.js').variance =
   /* #__PURE__ */ forward('variance');
 export const namedRange: (...args: unknown[]) => unknown = /* #__PURE__ */ forward('range');
-export const namedMedian: Reexports['median'] = /* #__PURE__ */ forward('median');
+export const namedMedian: CompatMedian = /* #__PURE__ */ forward('median');
 export const namedQuantileSeq: typeof import('@danielsimonjr/mathts-functions').quantileSeq =
   /* #__PURE__ */ forward('quantileSeq');
 export const namedProd: Reexports['prod'] = /* #__PURE__ */ forward('prod');
