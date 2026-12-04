@@ -20,7 +20,7 @@
     "autograd/package.json": 2304,
     "functions/dist/index.js": 2621440,
     "functions/dist/subpath-evaluate.js": 2097152,
-    "functions/dist/matrix/dot-traversal.js": 1536,
+    "functions/dist/dot.js": 1536,
     "functions/dist/matrix/kron-arrays.js": 768,
     "functions/dist/statistics/ordered-reductions.js": 2560,
     "functions/package.json": 3840,
@@ -115,7 +115,7 @@
       "export": "Parser",
       "treeShake": false
     },
-    "functions/dist/matrix/dot-traversal.js": {
+    "functions/dist/dot.js": {
       "export": "orderedDenseDot",
       "treeShake": true
     },

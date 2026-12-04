@@ -6,10 +6,7 @@
  * return `null`, and mathjs then throws the TypeError of reading `L` of `null`.
  */
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
-import {
-  orderedDenseDot,
-  orderedSparseDot,
-} from '@danielsimonjr/mathts-functions/internal/dot-traversal';
+import { orderedDenseDot, orderedSparseDot } from '@danielsimonjr/mathts-functions/internal/dot';
 import { createKronArrayKernel } from '@danielsimonjr/mathts-functions/internal/kron-arrays';
 import {
   factory,

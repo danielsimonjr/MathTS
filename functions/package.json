@@ -19,9 +19,10 @@
       "types": "./dist/subpath-evaluate.d.ts",
       "default": "./dist/subpath-evaluate.js"
     },
-    "./internal/dot-traversal": {
+    "./internal/dot": {
       "types": "./dist/matrix/dot-traversal.d.ts",
-      "import": "./dist/matrix/dot-traversal.js"
+      "import": "./dist/dot.js",
+      "default": "./dist/dot.js"
     },
     "./internal/kron-arrays": {
       "import": "./dist/matrix/kron-arrays.js",

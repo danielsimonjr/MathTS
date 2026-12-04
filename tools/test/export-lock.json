@@ -8273,7 +8273,7 @@
         "kind": "function"
       }
     },
-    "./internal/dot-traversal": {
+    "./internal/dot": {
       "orderedDenseDot": {
         "kind": "function"
       },
