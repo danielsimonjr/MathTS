@@ -279,6 +279,9 @@ export const SymbolNode: Symbols['SymbolNode'] = /* #__PURE__ */ namedAstClass('
 /** The default compatibility instance's documentation class. */
 export const namedHelpClass: typeof mathFunctions.Help = /* #__PURE__ */ namedClass('Help');
 
+/** The named default-instance Unit constructor used by the named surface. */
+export const namedUnitClass: typeof instanceSymbols.Unit = /* #__PURE__ */ namedClass('Unit');
+
 export * from './native-factory-exports.js';
 export * from './constant-factory-exports.js';
 export * from './named-physical-constants.generated.js';

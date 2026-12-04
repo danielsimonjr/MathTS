@@ -1,8 +1,7 @@
-import { defaultInstanceObject } from './named-instance-exports.js';
+import { namedUnitClass } from './named-instance-exports.js';
 import type { BigNumber as CompatBigNumber } from './bignumber.js';
 import type { Complex as CoreComplex } from '@danielsimonjr/mathts-core';
 import { compatVersion, instanceSymbols } from './instance-symbols.js';
-import { defaultInstanceClass } from './default-instance-class.js';
 import { wrapFactoryCreator } from './error-mapping.js';
 
 // Direct imports share the constructors and predicates used by configured instances.
@@ -45,10 +44,7 @@ const compatRelationalNode: (typeof instanceSymbols)['RelationalNode'] =
 const compatResultSet: (typeof instanceSymbols)['ResultSet'] = instanceSymbols.ResultSet;
 const compatSpa: (typeof instanceSymbols)['Spa'] = instanceSymbols.Spa;
 const compatSymbolNode: (typeof instanceSymbols)['SymbolNode'] = instanceSymbols.SymbolNode;
-const compatUnit: (typeof instanceSymbols)['Unit'] = /* #__PURE__ */ defaultInstanceClass(
-  'Unit',
-  defaultInstanceObject
-);
+const compatUnit: (typeof instanceSymbols)['Unit'] = namedUnitClass;
 const compatFactory: (typeof instanceSymbols)['factory'] = /* #__PURE__ */ wrapFactoryCreator(
   instanceSymbols.factory
 );
