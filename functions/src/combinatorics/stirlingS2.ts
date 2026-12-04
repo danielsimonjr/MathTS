@@ -144,18 +144,18 @@ function buildStirlingS2(
     return (value as BigNumberType).toSignificantDigits(precision) as unknown as NumericValue;
   }
 
+  function integerArgument(value: NumericValue): bigint {
+    if (!isInteger(value))
+      throw new TypeError('Non-negative integer value expected in function stirlingS2');
+    return BigInt(number(value));
+  }
+
   return typed(name, {
     'bigint, bigint': tableBigInt,
-    'bigint, number | BigNumber': (n: bigint, k: NumericValue) => {
-      if (!isInteger(k))
-        throw new TypeError('Non-negative integer value expected in function stirlingS2');
-      return tableBigInt(n, BigInt(number(k)));
-    },
-    'number | BigNumber, bigint': (n: NumericValue, k: bigint) => {
-      if (!isInteger(n))
-        throw new TypeError('Non-negative integer value expected in function stirlingS2');
-      return tableBigInt(BigInt(number(n)), k);
-    },
+    'bigint, number | BigNumber': (n: bigint, k: NumericValue) =>
+      tableBigInt(n, integerArgument(k)),
+    'number | BigNumber, bigint': (n: NumericValue, k: bigint) =>
+      tableBigInt(integerArgument(n), k),
     'number | BigNumber, number | BigNumber': table,
   });
 
