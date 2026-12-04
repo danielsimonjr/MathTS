@@ -15,6 +15,12 @@ export function compatMatrixKind(value: unknown): MatrixKind | undefined {
   return Object.getPrototypeOf(value)?.[COMPAT_MATRIX_WRAPPER] as MatrixKind | undefined;
 }
 
+/** Whether a boxed result inherits from this public constructor's result prototype. */
+export function isOwnedMatrixResult(constructor: object, value: unknown): boolean {
+  const prototype = owners.get(constructor);
+  return !!prototype && Object.prototype.isPrototypeOf.call(prototype, value as object);
+}
+
 /** Give a compatibility-owned prototype its enumerable MathJS constructor reference. */
 function setMatrixConstructor(prototype: object, constructor: object): void {
   Object.defineProperty(prototype, 'constructor', {

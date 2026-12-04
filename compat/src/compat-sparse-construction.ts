@@ -161,7 +161,7 @@ export function createNamedSparseMatrix(readTolerances: ReadTolerances): NamedSp
           if (
             (args.length === 1 && typeof data === 'number') ||
             Array.isArray(data) ||
-            data instanceof CompatSparse ||
+            compatMatrixKind(data) === 'sparse' ||
             data instanceof instanceSymbols.DenseMatrix ||
             isSparseColumnStorage(data) ||
             (typeof data === 'object' && data !== null && 'data' in data && 'size' in data)
@@ -182,7 +182,7 @@ export function createNamedSparseMatrix(readTolerances: ReadTolerances): NamedSp
       get(target, key, receiver) {
         if (key === 'fromJSON') return fromJSON;
         if (key === 'fromDense') return fromDense;
-        return getMatrixProperty(target, key, receiver, named, instanceSymbols.SparseMatrix);
+        return getMatrixProperty(target, key, receiver, named);
       },
     }
   );

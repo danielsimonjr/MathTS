@@ -337,3 +337,22 @@ it('uses the injected Matrix instance as the public factory prototype', () => {
     expect(inspect(compat)).toEqual(inspect(mathjs));
   }
 });
+
+it('recognizes only matrices owned by the named export or its native storage overload', () => {
+  for (const [api, instance] of [
+    [compat, compat.create(compat.all)],
+    [mathjs, mathjs.create(mathjs.all)],
+  ] as const) {
+    for (const name of ['DenseMatrix', 'SparseMatrix']) {
+      const Named = Reflect.get(api, name);
+      const Factory = Reflect.get(api, 'create' + name + 'Class')(api);
+      const Foreign = Reflect.get(instance, name);
+      const local = new Named(data);
+      expect(local.clone()).toBeInstanceOf(Named);
+      expect(Object.create(local)).toBeInstanceOf(Named);
+      expect(new Factory(data)).not.toBeInstanceOf(Named);
+      expect(new Foreign(data)).not.toBeInstanceOf(Named);
+      expect({ constructor: Named }).not.toBeInstanceOf(Named);
+    }
+  }
+});
