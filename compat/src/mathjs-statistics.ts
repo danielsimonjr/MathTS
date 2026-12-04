@@ -14,6 +14,13 @@
 import type { KernelResolver } from './mathjs-kernel.js';
 import { withMathjsDispatchOrder, type DispatchRegistry } from './mathjs-dispatch-order.js';
 
+import {
+  countNumberLeaves,
+  foldNumberLeaves,
+  productNumberLeaves,
+  sumNumberLeaves,
+} from '@danielsimonjr/mathts-functions/internal/ordered-reductions';
+
 type Fn = (...args: unknown[]) => unknown;
 type Signatures = Record<string, (...args: never[]) => unknown>;
 type TypedBuilder = (name: string, signatures: Signatures) => Fn;
@@ -146,92 +153,7 @@ function numberDataOf(collection: Collection): unknown[] | undefined {
       ? collection.valueOf()
       : undefined;
   // at least one leaf: `[[]]` holds no value, and mathjs throws for it
-  return data !== undefined && numberLeafCount(data) > 0 ? data : undefined;
-}
-
-/** The count of the leaves of nested data, or -1 when a leaf is not a number. */
-function numberLeafCount(items: unknown[]): number {
-  let count = 0;
-  for (let i = 0; i < items.length; i++) {
-    const item = items[i];
-    if (typeof item === 'number') {
-      count++;
-    } else {
-      const inner = Array.isArray(item) ? numberLeafCount(item) : -1;
-      if (inner < 0) return -1;
-      count += inner;
-    }
-  }
-  return count;
-}
-
-/**
- * Fold the leaves of number data from the left, in the order of mathjs `deepForEach`.
- * The first leaf is the start value, as in the mathjs folds (`sum === undefined ? value
- * : add(sum, value)`), so a lone `-0` stays `-0`.
- */
-function foldNumbers(items: unknown[], step: (acc: number, value: number) => number): number {
-  // a flat Array, the usual case: one loop without a closure variable
-  const first = items[0];
-  if (typeof first === 'number') {
-    let acc = first;
-    let i = 1;
-    for (; i < items.length; i++) {
-      const item = items[i];
-      if (typeof item !== 'number') break;
-      acc = step(acc, item);
-    }
-    if (i === items.length) return acc;
-  }
-  let acc = 0;
-  let started = false;
-  const walk = (level: unknown[]): void => {
-    for (let i = 0; i < level.length; i++) {
-      const item = level[i];
-      if (typeof item !== 'number') {
-        walk(item as unknown[]);
-      } else if (started) {
-        acc = step(acc, item);
-      } else {
-        acc = item;
-        started = true;
-      }
-    }
-  };
-  walk(items);
-  return acc;
-}
-
-/** {@link foldNumbers} with `+`, as its own loop: a shared step function is not inlined. */
-function sumNumbers(items: unknown[]): number {
-  const first = items[0];
-  if (typeof first === 'number') {
-    let acc = first;
-    let i = 1;
-    for (; i < items.length; i++) {
-      const item = items[i];
-      if (typeof item !== 'number') break;
-      acc += item;
-    }
-    if (i === items.length) return acc;
-  }
-  return foldNumbers(items, plusNumbers);
-}
-
-/** {@link foldNumbers} with `*`, as its own loop. */
-function productOfNumbers(items: unknown[]): number {
-  const first = items[0];
-  if (typeof first === 'number') {
-    let acc = first;
-    let i = 1;
-    for (; i < items.length; i++) {
-      const item = items[i];
-      if (typeof item !== 'number') break;
-      acc *= item;
-    }
-    if (i === items.length) return acc;
-  }
-  return foldNumbers(items, timesNumbers);
+  return data !== undefined && countNumberLeaves(data) > 0 ? data : undefined;
 }
 
 /** The leaves of number data as one flat Array (the data itself when it is flat). */
@@ -256,7 +178,6 @@ function flatNumbers(items: unknown[]): number[] {
   return leaves;
 }
 
-const plusNumbers = (a: number, b: number): number => a + b;
 /**
  * `add` as the callback of a reduction along a dimension: two numbers are added with
  * `+`, which is what `add` does with them; every other pair (two rows of a ragged Array,
@@ -266,7 +187,6 @@ const addOrPlus =
   (add: Fn) =>
   (a: unknown, b: unknown): unknown =>
     typeof a === 'number' && typeof b === 'number' ? a + b : add(a, b);
-const timesNumbers = (a: number, b: number): number => a * b;
 
 interface ToleranceConfig {
   relTol?: number;
@@ -513,7 +433,7 @@ export function mathjsStatisticsOverrides(
 
     function all(array: Collection): unknown {
       const data = tolerancesValid() ? numberDataOf(array) : undefined;
-      if (data !== undefined) return foldNumbers(data, stepNumbers);
+      if (data !== undefined) return foldNumberLeaves(data, stepNumbers);
       let res: unknown;
       deepForEach(array, (value) => {
         try {
@@ -669,7 +589,7 @@ export function mathjsStatisticsOverrides(
 
       function all(array: Collection): unknown {
         const data = numberDataOf(array);
-        if (data !== undefined) return sumNumbers(data);
+        if (data !== undefined) return sumNumberLeaves(data);
         let sum: unknown;
         deepForEach(array, (value) => {
           try {
@@ -714,7 +634,7 @@ export function mathjsStatisticsOverrides(
 
       function all(array: Collection): unknown {
         const data = numberDataOf(array);
-        if (data !== undefined) return productOfNumbers(data);
+        if (data !== undefined) return productNumberLeaves(data);
         let prod: unknown;
         deepForEach(array, (value) => {
           try {
@@ -759,7 +679,7 @@ export function mathjsStatisticsOverrides(
 
       function all(array: Collection): unknown {
         const data = numberDataOf(array);
-        if (data !== undefined) return sumNumbers(data) / numberLeafCount(data);
+        if (data !== undefined) return sumNumberLeaves(data) / countNumberLeaves(data);
         let sum: unknown;
         let num = 0;
         deepForEach(array, (value) => {
