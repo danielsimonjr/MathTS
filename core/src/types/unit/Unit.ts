@@ -572,6 +572,13 @@ const buildUnitClass =
       // ratio once instead of rounding through an SI double. The normalized value is that
       // quantity rounded once (what _normalize gives), so the scale and product are built once.
       setReading(this, value);
+      if (!useExactScales) {
+        // The compatibility factory keeps conversion state off the public enumeration.
+        Object.defineProperties(this, {
+          cycles: { enumerable: false },
+          _exactSI: { enumerable: false },
+        });
+      }
     } as unknown as UnitConstructor;
 
     /**
