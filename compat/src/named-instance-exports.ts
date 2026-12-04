@@ -25,14 +25,14 @@ import { moduleDefaults } from './named-compat-defaults.js';
 import { instanceSymbols } from './instance-symbols.js';
 import { defineLazyTypedSurface, setFunctionMetadata } from './function-metadata.js';
 import { withMathjsTypedArity } from './compat-typed-arity.js';
-import { arityDescriptor, NEW_OPERATOR_MESSAGE } from './constructors-without-new.js';
+import { arityDescriptor } from './constructors-without-new.js';
 import { namedMatrixOwners } from './named-matrix-constructors.js';
 import type { CompatMatrixCtors } from './compat-matrix-model.js';
 import { defaultInstanceClass } from './default-instance-class.js';
 
 let defaultInstance: Record<string, unknown> | undefined;
-const namedNodeOwners = new Map<string, unknown>();
-const defaultNodeTargets: Record<string, unknown> = Object.create(null);
+const namedClassOwners = new Map<string, unknown>();
+const defaultClassTargets: Record<string, unknown> = Object.create(null);
 
 function getDefaultInstance(): Record<string, unknown> {
   if (defaultInstance) return defaultInstance;
@@ -42,9 +42,9 @@ function getDefaultInstance(): Record<string, unknown> {
     false,
     namedMatrixOwners as unknown as Pick<CompatMatrixCtors, 'DenseMatrix' | 'SparseMatrix'>
   ) as unknown as Record<string, unknown>;
-  for (const [name, owner] of namedNodeOwners) {
+  for (const [name, owner] of namedClassOwners) {
     const target = defaultInstance[name] as { prototype: { constructor: unknown } };
-    defaultNodeTargets[name] = target;
+    defaultClassTargets[name] = target;
     target.prototype.constructor = owner;
     defaultInstance[name] = owner;
   }
@@ -122,33 +122,8 @@ const defaultParse = /* #__PURE__ */ new Proxy(mathFunctions.parse, {
 
 type CompatParser = ReturnType<typeof functionsParser>;
 
-/**
- * Stateful expression parser of the default compatibility instance. The class of that
- * instance is built on first use, so this is a forwarding stand-in: `prototype`,
- * `fromJSON` and construction are the instance's own, and a call without `new` throws
- * the mathjs 15.3.0 SyntaxError (#1774).
- */
-export const Parser = /* #__PURE__ */ new Proxy(
-  function Parser(): void {} as unknown as { new (): CompatParser },
-  {
-    /** A call without `new` throws the mathjs SyntaxError. */
-    apply(): never {
-      throw new SyntaxError(NEW_OPERATOR_MESSAGE);
-    },
-    /** `new Parser()` constructs the Parser of the default instance. */
-    construct(_target, args): object {
-      const Default = getDefaultInstance().Parser as new (...a: unknown[]) => object;
-      return new Default(...args);
-    },
-    /** `prototype` and `fromJSON` are those of the Parser of the default instance. */
-    get(target, key, receiver): unknown {
-      if (key === 'prototype' || key === 'fromJSON') {
-        return Reflect.get(getDefaultInstance().Parser as object, key);
-      }
-      return Reflect.get(target, key, receiver);
-    },
-  }
-);
+/** Stateful expression parser class of the named compatibility surface. */
+export const Parser: { new (): CompatParser } = /* #__PURE__ */ namedClass('Parser');
 
 /** Create a stateful default-instance parser with explicit policy options. */
 export const parserWithOptions = /* #__PURE__ */ forwardExpression(
@@ -247,7 +222,7 @@ export function reviver(key: string, value: unknown): unknown {
   return (getDefaultInstance().reviver as (k: string, v: unknown) => unknown)(key, value);
 }
 
-type Symbols = typeof instanceSymbols;
+type Symbols = typeof instanceSymbols & { Parser: { new (): CompatParser } };
 
 /**
  * A class of the default compatibility instance as a named export. The instance is
@@ -261,9 +236,9 @@ type Symbols = typeof instanceSymbols;
 function namedClass<K extends keyof Symbols>(name: K): Symbols[K] {
   const owner = defaultInstanceClass<Symbols[K]>(name, () => {
     getDefaultInstance();
-    return defaultNodeTargets;
+    return defaultClassTargets;
   });
-  namedNodeOwners.set(name, owner);
+  namedClassOwners.set(name, owner);
   return owner;
 }
 
@@ -292,10 +267,7 @@ export const RelationalNode: Symbols['RelationalNode'] =
 export const SymbolNode: Symbols['SymbolNode'] = /* #__PURE__ */ namedClass('SymbolNode');
 
 /** The default compatibility instance's documentation class. */
-export const namedHelpClass: typeof mathFunctions.Help = /* #__PURE__ */ defaultInstanceClass(
-  'Help',
-  getDefaultInstance
-);
+export const namedHelpClass: typeof mathFunctions.Help = /* #__PURE__ */ namedClass('Help');
 
 export * from './native-factory-exports.js';
 export * from './constant-factory-exports.js';
