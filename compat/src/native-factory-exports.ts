@@ -33,9 +33,30 @@ import { createMathjsMedian, createMathjsQuantileSeq } from './mathjs-statistics
 import { compatReplacer as replacer, reviveWithClasses } from './serialization.js';
 import { createConcatForShim } from './compat-concat-typed.js';
 
-const factory: typeof factory_compatBridge.factory = factory_compatBridge.factory;
+// Project errors at the shim boundary while preserving each factory's own metadata.
+function projectFactory<T extends (...args: never[]) => unknown>(native: T): T {
+  return new Proxy(native, {
+    apply(target, receiver, args) {
+      return runWithMathjsErrors(() => Reflect.apply(target, receiver, args));
+    },
+  });
+}
+
+const factory: typeof factory_compatBridge.factory = new Proxy(factory_compatBridge.factory, {
+  apply(target, receiver, args) {
+    return projectFactory(Reflect.apply(target, receiver, args));
+  },
+});
 const fractionPart: typeof factory_compatBridge.fractionPart = factory_compatBridge.fractionPart;
-const factories = /* #__PURE__ */ factory_compatBridge.compatFactoryExports();
+function projectedFactories() {
+  const catalog = factory_compatBridge.compatFactoryExports();
+  for (const [name, native] of Object.entries(catalog)) {
+    Reflect.set(catalog, name, projectFactory(native));
+  }
+  return catalog;
+}
+
+const factories = /* #__PURE__ */ projectedFactories();
 type ConstructorFactory<T> = ReturnType<typeof factory<Record<string, unknown>, T>>;
 type CompatFactoryExports = ReturnType<typeof factory_compatBridge.compatFactoryExports>;
 
