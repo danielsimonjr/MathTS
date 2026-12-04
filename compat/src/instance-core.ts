@@ -249,6 +249,7 @@ type CompatInstanceCreateInput = CompatFactoryInput | Partial<MathJSConfig>;
  * MathTS instance with mathjs-compatible API
  */
 interface MathInstanceOverrides {
+  eigs: typeof import('./mathjs-linalg/named.js').eigs;
   lup: typeof import('./mathjs-linalg/named.js').lup;
   slu: typeof import('./mathjs-linalg/named.js').slu;
   qr: typeof import('./mathjs-linalg/named.js').qr;
