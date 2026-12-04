@@ -6,7 +6,7 @@ import { expect, it } from 'vitest';
 it('matches the ordered MathJS Complex prototype descriptors and retains native isolation', () => {
   const reference = Reflect.get(mathjs, 'Complex') as typeof compat.Complex;
   const publicKeys = Object.keys(reference.prototype);
-  for (const { Complex } of [compat, compat.default, compat.create(compat.all)]) {
+  for (const { Complex, isComplex } of [compat, compat.default, compat.create(compat.all)]) {
     expect(Object.keys(Complex.prototype)).toEqual(publicKeys);
     for (const key of publicKeys) {
       const actual = Object.getOwnPropertyDescriptor(Complex.prototype, key);
@@ -19,6 +19,7 @@ it('matches the ordered MathJS Complex prototype descriptors and retains native 
     expect(Complex.prototype.re).toBe(0);
     expect(Complex.prototype.im).toBe(0);
     expect(Complex.prototype.constructor === Complex).toBe(true);
+    expect(isComplex(Complex.prototype)).toBe(mathjs.isComplex(reference.prototype));
     class Derived extends Complex {}
     const result = new Derived(2, -3);
     expect(Object.keys(result)).toEqual(['re', 'im']);
