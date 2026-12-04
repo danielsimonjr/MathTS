@@ -3,7 +3,7 @@ import * as mathjs from 'mathjs';
 import { DomainError, NumericError, ParseError } from '@danielsimonjr/mathts-core/internal';
 import { expect, it } from 'vitest';
 import { describeValue, OPERANDS, type SweepLib } from './arithmetic-bitwise-sweep.js';
-import roundingWitnesses from './named-rounding-overload-witnesses.json' with { type: 'json' };
+import arithmeticWitnesses from './named-arithmetic-overload-witnesses.json' with { type: 'json' };
 import witnesses from './named-overload-witnesses.json' with { type: 'json' };
 import { show, type HarnessInstance } from './oracle.js';
 import { oracleSignature } from './oracle-signature.js';
@@ -64,8 +64,19 @@ it.each([
   ['floor', 21],
   ['fix', 22],
   ['round', 26],
+  ['bitAnd', 13],
+  ['bitOr', 13],
+  ['bitXor', 13],
+  ['bitNot', 4],
+  ['leftShift', 19],
+  ['rightArithShift', 19],
+  ['rightLogShift', 12],
+  ['mod', 14],
+  ['invmod', 6],
+  ['lcm', 12],
+  ['xgcd', 2],
 ] as const)('matches pinned %s overloads through named and default bindings', (name, count) => {
-  const cases = Object.entries(roundingWitnesses[name]);
+  const cases = Object.entries(arithmeticWitnesses[name]);
   expect(cases).toHaveLength(count);
   for (const [key, indices] of cases) {
     const label = `${name}(${key})`;
@@ -74,8 +85,10 @@ it.each([
     const result = (surface: typeof mathjs | typeof compat | typeof compat.default) => {
       const lib = surface as unknown as SweepLib;
       const args = indices.map((index) => OPERANDS[index].make(lib));
-      if (surface === mathjs) expect(oracleSignature(surface[name], args), label).toBe(key);
-      return describeValue(lib, Reflect.apply(surface[name], surface, args));
+      const fn: unknown = name in surface ? Reflect.get(surface, name) : undefined;
+      if (typeof fn !== 'function') throw new Error(`Missing function ${name}`);
+      if (surface === mathjs) expect(oracleSignature(fn, args), label).toBe(key);
+      return describeValue(lib, Reflect.apply(fn, surface, args));
     };
     const expected = result(mathjs);
     expect(result(compat), label).toBe(expected);
