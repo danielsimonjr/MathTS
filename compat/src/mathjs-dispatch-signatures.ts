@@ -319,6 +319,10 @@ const adaptMadSignature: Replacement = (_context, implementation) => (value: nev
 };
 
 const SIGNATURE_EDITS: Readonly<Record<string, SignatureEdit>> = {
+  format: { drop: ['any,bigint'] },
+  gamma: { drop: ['bigint'] },
+  lgamma: { drop: ['bigint'] },
+  zeta: { drop: ['bigint'] },
   dot: {
     drop: [
       'SparseMatrix,Array',
@@ -389,6 +393,20 @@ const SIGNATURE_EDITS: Readonly<Record<string, SignatureEdit>> = {
       'any,Array',
       'any,any',
       'any,any,...any',
+    ],
+  },
+  multinomial: { order: ['...number|BigNumber|bigint|Fraction', 'Array', 'Matrix'] },
+  stirlingS2: {
+    order: [
+      'number,number',
+      'number,BigNumber',
+      'number,bigint',
+      'BigNumber,number',
+      'BigNumber,BigNumber',
+      'BigNumber,bigint',
+      'bigint,number',
+      'bigint,BigNumber',
+      'bigint,bigint',
     ],
   },
   leftShift: { order: SHIFT_ORDER },
