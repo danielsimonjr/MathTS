@@ -206,7 +206,7 @@ export const namedErf: Reexports['erf'] = /* #__PURE__ */ forward('erf', 'name')
 export const namedCompareNatural: Reexports['compareNatural'] =
   /* #__PURE__ */ forward('compareNatural');
 
-const forwardedGcd: Arithmetic.CompatTypedArithmetic = /* #__PURE__ */ forward('gcd');
+const forwardedGcd: Arithmetic.CompatGcd = /* #__PURE__ */ forward('gcd');
 const forwardedLcm: Arithmetic.CompatTypedArithmetic = /* #__PURE__ */ forward('lcm');
 const forwardedXgcd: import('./named-instance-exports.js').NamedXgcd =
   /* #__PURE__ */ forward('xgcd');

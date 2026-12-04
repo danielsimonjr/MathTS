@@ -348,7 +348,7 @@ interface MathInstanceOverrides {
   max: typeof baseShims.max;
 
   // Number theory
-  gcd: Arithmetic.CompatTypedArithmetic;
+  gcd: Arithmetic.CompatGcd;
   lcm: Arithmetic.CompatTypedArithmetic;
 
   // Rounding
