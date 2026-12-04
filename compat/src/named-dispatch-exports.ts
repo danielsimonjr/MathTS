@@ -75,7 +75,8 @@ export const namedFormat: typeof import('./instance-shared-overrides.js').format
 type Reexports = typeof import('./function-reexports.js');
 
 /** Named `diff` with compatibility instance dispatch. */
-export const namedDiff: Reexports['diff'] = /* #__PURE__ */ forward('diff');
+export const namedDiff: import('./collection-types.js').CompatNumberDiff =
+  /* #__PURE__ */ forward('diff');
 
 /** Named `sort` with compatibility instance dispatch. */
 export const namedSort: Reexports['sort'] = /* #__PURE__ */ forward('sort');
