@@ -84,7 +84,7 @@ import {
 import { decimalRoundingFromCode } from '@danielsimonjr/mathts-core/internal';
 import { createCompatTrigOverrides } from './compat-trig-overrides.js';
 import { compatFreqz, compatZpk2tf } from './compat-signal-factories.js';
-import { mathjsNames } from './parity-names.generated.js';
+import { mathjsNames, type MathJsRuntimeName } from './parity-names.generated.js';
 import { COMPAT_INTERNAL_NAMES, type CompatInternalName } from './internal-names.generated.js';
 import { createPrototypeLevels, definePrototypeAccessor } from './instance-layout.js';
 import { UNARY_NUMBER_FAST_PATH, type UnaryNumberFastPath } from './unary-fast-path.js';
@@ -367,6 +367,8 @@ interface MathInstanceOverrides {
   SQRT1_2: typeof baseShims.SQRT1_2;
   Infinity: typeof baseShims.Infinity_;
   NaN: typeof baseShims.NaN_;
+  /** The legacy MathJS declaration names this absent sentinel. */
+  uninitialized?: undefined;
 }
 
 /**
@@ -386,6 +388,55 @@ type MathInstanceMembers = Omit<
 
 /** Public instance interface that consumers can augment with functions installed by import(). */
 export interface MathJsInstance extends MathInstanceMembers {}
+
+/** Runtime own keys omitted by the pinned MathJsInstance declaration. */
+type RuntimeOnlyName =
+  | 'ArgumentsError'
+  | 'BigNumber'
+  | 'Chain'
+  | 'Complex'
+  | 'DenseMatrix'
+  | 'DimensionError'
+  | 'E'
+  | 'FibonacciHeap'
+  | 'Fraction'
+  | 'Help'
+  | 'ImmutableDenseMatrix'
+  | 'Index'
+  | 'IndexError'
+  | 'PI'
+  | 'Parser'
+  | 'Range'
+  | 'ResultSet'
+  | 'Spa'
+  | 'SparseMatrix'
+  | 'addScalar'
+  | 'bin'
+  | 'combinationsWithRep'
+  | 'coulombConstant'
+  | 'divideScalar'
+  | 'emit'
+  | 'equalScalar'
+  | 'false'
+  | 'hex'
+  | 'invmod'
+  | 'lsolveAll'
+  | 'multiplyScalar'
+  | 'null'
+  | 'oct'
+  | 'off'
+  | 'on'
+  | 'once'
+  | 'solveODE'
+  | 'subtractScalar'
+  | 'true'
+  | 'usolveAll';
+
+/** Factory dependency names declared by MathJS, including consumer instance augmentations. */
+export type MathJsFunctionName =
+  | 'uninitialized'
+  | Exclude<MathJsRuntimeName, RuntimeOnlyName>
+  | Exclude<keyof MathJsInstance, keyof MathInstanceMembers>;
 
 /** The MathTS name for the public compatibility instance. */
 export type MathInstance = MathJsInstance;

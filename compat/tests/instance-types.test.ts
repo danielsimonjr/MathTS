@@ -7,6 +7,8 @@
  * Compile-time checks use typed assignments; runtime checks use `typeof`.
  */
 import { describe, it, expect } from 'vitest';
+import type { MathJsFunctionName as PinnedFunctionName } from 'mathjs';
+import type { MathJsFunctionName } from '../src/index.js';
 import type { UnitInstance } from '@danielsimonjr/mathts-core';
 import { create, all, sqrt, unit, unitDependencies, type MathInstance } from '../src/index.js';
 
@@ -32,6 +34,15 @@ describe('MathInstance type (#737)', () => {
     type HasStringIndex = string extends keyof MathInstance ? true : false;
     const noIndex: HasStringIndex = false;
     expect(noIndex).toBe(false);
+  });
+
+  it('matches the declared MathJS factory names in both directions', () => {
+    type Difference =
+      | Exclude<MathJsFunctionName, PinnedFunctionName>
+      | Exclude<PinnedFunctionName, MathJsFunctionName>;
+    const exact: [Difference] extends [never] ? true : false = true;
+    expect(exact).toBe(true);
+    expect(create(all).uninitialized).toBeUndefined();
   });
 
   it('keeps the explicit compat members', () => {

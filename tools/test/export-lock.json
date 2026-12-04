@@ -13512,6 +13512,9 @@
       "MathJSConfig": {
         "kind": "type"
       },
+      "MathJsFunctionName": {
+        "kind": "type"
+      },
       "MathJsInstance": {
         "kind": "type"
       },
