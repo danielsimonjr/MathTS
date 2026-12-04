@@ -3,6 +3,7 @@
  * `functions` `createScopedParse` always binds module `numeric`, ignoring
  * per-instance parse-scope overrides in `buildEvaluatorScope()`.
  */
+import { withParseSignatureErrors } from './compat-parse-signatures.js';
 import { createParse } from '@danielsimonjr/mathts-expression';
 import { buildCompatExpressionNodeConstructors } from './compat-expression-nodes.js';
 
@@ -51,7 +52,9 @@ export function createCompatScopedParse(
     if (typeof nodes[key] === 'function') exprNodes[key] = nodes[key];
   }
   return createParse({
-    typed: instance.typed,
+    typed: withParseSignatureErrors(
+      instance.typed as Parameters<typeof withParseSignatureErrors>[0]
+    ),
     numeric: parseNumeric,
     config: instance.config,
     subset: instance.subset,

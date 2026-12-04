@@ -1959,6 +1959,8 @@ export function createCompatInstance(
     );
   });
 
+  let registerParser: (() => void) | undefined;
+  let parserRegistered = false;
   for (const key of flatKeys) {
     if (!parityNames.has(key)) continue;
     const readConstant = Object.hasOwn(constantReaders, key) ? constantReaders[key] : undefined;
@@ -1973,7 +1975,8 @@ export function createCompatInstance(
       continue;
     }
     const value = flat[key];
-    if (!isLazy(key, value)) {
+    const waitsForParser = parserDependents.has(key);
+    if (!waitsForParser && !isLazy(key, value)) {
       Object.defineProperty(instance, key, {
         value,
         writable: true,
@@ -1991,7 +1994,7 @@ export function createCompatInstance(
       cached = v;
       // A frozen or sealed instance cannot be redefined; the closure cache then
       // serves every later read (identity still holds).
-      if (!Object.isExtensible(instance)) return;
+      if ((waitsForParser && !parserRegistered) || !Object.isExtensible(instance)) return;
       try {
         Object.defineProperty(instance, key, {
           value: v,
@@ -2007,12 +2010,15 @@ export function createCompatInstance(
       enumerable: true,
       configurable: true,
       get() {
+        if (waitsForParser) registerParser?.();
         if (cached === undefined) {
           replaceWith(
-            SELF_SCOPED_FUNCTION_KEYS.has(key)
+            !isLazy(key, raw) || SELF_SCOPED_FUNCTION_KEYS.has(key)
               ? raw
               : buildWrapper(key, raw as (...args: unknown[]) => unknown)
           );
+        } else if (waitsForParser && parserRegistered) {
+          replaceWith(cached);
         }
         return cached;
       },
@@ -2103,22 +2109,14 @@ export function createCompatInstance(
     expressionConstants.random = () => instance.random;
   }
 
+  const parse = instance.parse as (value: unknown) => unknown;
+  const parseTyped = instance.typed as ReturnType<
+    typeof mathFunctions.factory_compatBridge.createCompatTyped
+  >;
   // Keep setup independent of Decimal when the initial config cannot initialize it.
   // These public properties resolve again after a successful precision update.
   if (deferInvalidPrecision) {
-    const affected = new Set(['BigNumber']);
-    for (let previousSize = 0; affected.size !== previousSize;) {
-      previousSize = affected.size;
-      for (const factory of Object.values(allFactories)) {
-        if (
-          factory.dependencies.some((dependency) =>
-            affected.has(dependency.replace(/^\?/, '').split('.')[0])
-          )
-        ) {
-          affected.add(factory.fn);
-        }
-      }
-    }
+    const affected = factoryDependents('BigNumber');
     if (affected.has('mapSlices')) affected.add('apply');
 
     for (const key of affected) {
@@ -2147,8 +2145,35 @@ export function createCompatInstance(
     }
   }
 
+  // Enable registration after wiring has finished reading the instance's parser.
+  registerParser = () => {
+    parseTyped.addConversion({ from: 'string', to: 'Node', convert: parse });
+    parserRegistered = true;
+    registerParser = undefined;
+  };
+
   return instance as unknown as MathInstance;
 }
+
+/** Resolve the public factories that transitively initialize a dependency. */
+function factoryDependents(dependency: string): Set<string> {
+  const affected = new Set([dependency]);
+  for (let previousSize = 0; affected.size !== previousSize;) {
+    previousSize = affected.size;
+    for (const factory of Object.values(allFactories)) {
+      if (
+        factory.dependencies.some((dependency) =>
+          affected.has(dependency.replace(/^\?/, '').split('.')[0])
+        )
+      ) {
+        affected.add(factory.fn);
+      }
+    }
+  }
+  return affected;
+}
+
+const parserDependents = /* #__PURE__ */ factoryDependents('parse');
 
 /**
  * All available factory functions

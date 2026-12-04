@@ -31,12 +31,19 @@ describe('compat typed registries', () => {
     expect(math.evaluate('inspect(box)', { box })).toBe('box');
   });
 
-  it('retains the factory Node signatures and string conversion', () => {
+  it('adds string conversion for Node signatures built after the parser loads', () => {
     const math = create(all);
-    const inspect = math.typed('inspect', {
-      Node: (node: { toString(): string }) => node.toString(),
-    });
-    expect(inspect(math.parse('x+1'))).toBe('x + 1');
-    expect(inspect('x+1')).toBe('x + 1');
+    const oracle = createOracle(oracleAll);
+    const signatures = { Node: (node: { toString(): string }) => node.toString() };
+    const inspect = math.typed('inspect', signatures);
+    const expectedInspect = oracle.typed('inspect', signatures);
+    expect(inspect(math.parse('x+1'))).toBe(expectedInspect(oracle.parse('x+1')));
+    const wrongType =
+      'Unexpected type of argument in function inspect (expected: Node, actual: string, index: 0)';
+    expect(() => expectedInspect('x+1')).toThrow(wrongType);
+    expect(() => inspect('x+1')).toThrow(wrongType);
+    expect(math.typed('inspect', signatures)('x+1')).toBe(
+      oracle.typed('inspect', signatures)('x+1')
+    );
   });
 });

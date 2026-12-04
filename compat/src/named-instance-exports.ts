@@ -95,11 +95,17 @@ export const namedCompileExpr = /* #__PURE__ */ forwardExpression(
 const defaultParse = /* #__PURE__ */ new Proxy(mathFunctions.parse, {
   get(target, key, receiver) {
     if (key === 'length') return arityDescriptor(target, key)?.value;
-    return typeof key === 'string' && key.startsWith('is')
+    return key === 'signatures' ||
+      key === '_typedFunctionData' ||
+      (typeof key === 'string' && key.startsWith('is'))
       ? Reflect.get(getDefaultInstance().parse as object, key)
       : Reflect.get(target, key, receiver);
   },
-  getOwnPropertyDescriptor: arityDescriptor,
+  getOwnPropertyDescriptor(target, key) {
+    return key === 'signatures' || key === '_typedFunctionData'
+      ? Reflect.getOwnPropertyDescriptor(getDefaultInstance().parse as object, key)
+      : arityDescriptor(target, key);
+  },
   apply: (_target, receiver, args) =>
     Reflect.apply(getDefaultInstance().parse as (...args: unknown[]) => unknown, receiver, args),
 }) as typeof mathFunctions.parse;
