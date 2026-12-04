@@ -352,6 +352,14 @@ describe('#1799 withMathjsErrors', () => {
       const signatures = Reflect.get(actual.factorial, 'signatures');
       const reference = Reflect.get(expected.factorial, 'signatures');
       expect(Object.keys(signatures)).toEqual(Object.keys(reference));
+      for (const args of [[], [1, 2], [2n ** 60n], [null], [undefined], ['bad']]) {
+        expect(shapeOf(() => actual.factorial(...args))).toEqual(
+          shapeOf(() => expected.factorial(...args))
+        );
+      }
+      for (const input of [true, 5n, '4']) {
+        expect(actual.factorial(input)).toBe(expected.factorial(input));
+      }
       for (const [key, input] of [
         ['number', (_m: Surface, n: number) => n],
         ['BigNumber', (m: Surface, n: number) => m.bignumber(n)],
