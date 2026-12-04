@@ -31,14 +31,24 @@ import type { CompatMatrixCtors } from './compat-matrix-model.js';
 import { defaultInstanceClass } from './default-instance-class.js';
 
 let defaultInstance: Record<string, unknown> | undefined;
+const namedNodeOwners = new Map<string, unknown>();
+const defaultNodeTargets: Record<string, unknown> = Object.create(null);
 
 function getDefaultInstance(): Record<string, unknown> {
-  return (defaultInstance ??= createCompatInstance(
+  if (defaultInstance) return defaultInstance;
+  defaultInstance = createCompatInstance(
     all,
     moduleDefaults,
     false,
     namedMatrixOwners as unknown as Pick<CompatMatrixCtors, 'DenseMatrix' | 'SparseMatrix'>
-  ) as unknown as Record<string, unknown>);
+  ) as unknown as Record<string, unknown>;
+  for (const [name, owner] of namedNodeOwners) {
+    const target = defaultInstance[name] as { prototype: { constructor: unknown } };
+    defaultNodeTargets[name] = target;
+    target.prototype.constructor = owner;
+    defaultInstance[name] = owner;
+  }
+  return defaultInstance;
 }
 
 /**
@@ -249,7 +259,12 @@ type Symbols = typeof instanceSymbols;
  * @returns The stand-in, typed as the class.
  */
 function namedClass<K extends keyof Symbols>(name: K): Symbols[K] {
-  return defaultInstanceClass(name, getDefaultInstance);
+  const owner = defaultInstanceClass<Symbols[K]>(name, () => {
+    getDefaultInstance();
+    return defaultNodeTargets;
+  });
+  namedNodeOwners.set(name, owner);
+  return owner;
 }
 
 // The expression node classes. Those of an instance evaluate in the scope of that
@@ -277,7 +292,10 @@ export const RelationalNode: Symbols['RelationalNode'] =
 export const SymbolNode: Symbols['SymbolNode'] = /* #__PURE__ */ namedClass('SymbolNode');
 
 /** The default compatibility instance's documentation class. */
-export const namedHelpClass: typeof mathFunctions.Help = /* #__PURE__ */ namedClass('Help');
+export const namedHelpClass: typeof mathFunctions.Help = /* #__PURE__ */ defaultInstanceClass(
+  'Help',
+  getDefaultInstance
+);
 
 export * from './native-factory-exports.js';
 export * from './constant-factory-exports.js';
