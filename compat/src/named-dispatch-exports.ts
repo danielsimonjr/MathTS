@@ -76,6 +76,14 @@ export const namedSort: Reexports['sort'] = /* #__PURE__ */ forward('sort');
 /** Named `filter` with compatibility instance dispatch. */
 export const namedFilter: Reexports['filter'] = /* #__PURE__ */ forward('filter');
 
+/** Construct a unit through the default compatibility registry. */
+export const namedUnit: import('./compat-unit-function-type.js').CompatUnitFunction =
+  /* #__PURE__ */ forward('unit');
+
+/** Register a unit through the default compatibility registry. */
+export const namedCreateUnit: typeof import('@danielsimonjr/mathts-functions').createUnit =
+  /* #__PURE__ */ forward('createUnit');
+
 /** Named `forEach` with compatibility instance dispatch. */
 export const namedForEach: Reexports['forEach'] = /* #__PURE__ */ forward('forEach');
 

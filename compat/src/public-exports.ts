@@ -16,11 +16,7 @@
  *
  * @packageDocumentation
  */
-import {
-  defineLazyTypedSurface,
-  setFunctionMetadata,
-  setFunctionShape,
-} from './function-metadata.js';
+import { setFunctionMetadata } from './function-metadata.js';
 import { createNamedDenseMatrix, type NamedDenseMatrix } from './compat-dense-construction.js';
 import { compatTo } from './compat-unit-conversion.js';
 import {
@@ -29,15 +25,13 @@ import {
 } from './named-matrix-builders.js';
 import { lazyDefaultObject } from './lazy-default-object.js';
 import { matrix as baseMatrix, sparse as baseSparse } from './shims.js';
-import type { CompatUnitFunction } from './compat-unit-function-type.js';
 import { isFraction as isCoreFraction } from '@danielsimonjr/mathts-core';
 import {
   isMathjsFraction,
   mathjsFractionClass,
   type MathjsFraction,
 } from './mathjs-fraction-class.js';
-import { withMathjsErrors, withNamedTypedErrors } from './error-mapping.js';
-import * as mathFunctions from '@danielsimonjr/mathts-functions';
+import { withNamedTypedErrors } from './error-mapping.js';
 import { compatMathjsSolveODE } from './mathjs-parity-g05.js';
 import {
   moduleDefaults,
@@ -77,7 +71,6 @@ import {
   toBest as namedToBest,
   string as namedCompatString,
   zeta as namedZeta,
-  defaultInstanceMember,
 } from './named-instance-exports.js';
 import { namedRange } from './named-dispatch-exports.js';
 import {
@@ -374,19 +367,7 @@ export {
   namedAcsch as acsch,
 } from './named-dispatch-exports.js';
 
-/** Forward calls and typed signatures to the default instance's unit registry. */
-function createNamedUnitFunction(name: 'unit' | 'createUnit') {
-  const resolve = () => defaultInstanceMember(name) as (...args: unknown[]) => unknown;
-  const fn = withMathjsErrors((...args: unknown[]) => resolve()(...args));
-  defineLazyTypedSurface(fn, resolve);
-  return setFunctionShape(fn, name, 2);
-}
-
-const namedUnit = /* #__PURE__ */ createNamedUnitFunction('unit') as CompatUnitFunction;
-const namedCreateUnit = /* #__PURE__ */ createNamedUnitFunction(
-  'createUnit'
-) as typeof mathFunctions.createUnit;
-export { namedUnit as unit, namedCreateUnit as createUnit };
+export { namedUnit as unit, namedCreateUnit as createUnit } from './named-dispatch-exports.js';
 
 // Re-export all shims for direct import
 export {
