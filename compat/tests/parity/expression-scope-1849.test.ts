@@ -51,7 +51,7 @@ type ExpressionMath = {
     evaluate: (expression: string) => unknown;
     set: (name: string, value: unknown) => unknown;
   };
-  chain: (value: string) => { done: () => unknown };
+  chain: (value: string) => { done: () => unknown; evaluate: () => { done: () => unknown } };
 };
 
 it('hides the 29 compat implementation names like MathJS across expression entry points', () => {
@@ -62,6 +62,7 @@ it('hides the 29 compat implementation names like MathJS across expression entry
     (name: string) => math.compile(name).evaluate(),
     (name: string) => math.parse(name).evaluate(),
     (name: string) => math.parser().evaluate(name),
+    (name: string) => math.chain(name).evaluate().done(),
   ];
 
   const actualEntries = entryPoints(actual as unknown as ExpressionMath);
