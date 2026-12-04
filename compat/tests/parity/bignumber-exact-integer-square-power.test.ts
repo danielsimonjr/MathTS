@@ -145,3 +145,37 @@ it('retains the precision error when the exponent order equals the receiving min
   expect(() => a.pow(new A(2), a.bignumber('0.01'))).toThrow('Precision limit exceeded');
   expect(() => b.pow(new B(2), b.bignumber('0.01'))).toThrow('Precision limit exceeded');
 });
+
+it('handles a fractional exponent that overflows at the receiving constructor', () => {
+  const a = compat.create(compat.all);
+  const b = mathjs.create(mathjs.all);
+  const spy = vi.spyOn(Decimal.prototype, 'pow');
+  try {
+    for (const precision of [1, 6, 64, 1050]) {
+      for (const rounding of [0, 3, 4, 8] as const) {
+        const settings = { precision, maxE: 0, rounding };
+        const A = a.BigNumber.clone(settings);
+        const B = Reflect.get(b, 'BigNumber').clone(settings);
+        for (const base of [
+          '0.001',
+          '0.5',
+          '0.999999999999999999999999999999',
+          '1.000000000000000000000000000001',
+          '2',
+          '7',
+        ]) {
+          for (const exponent of ['10.5', '-10.5']) {
+            const expected = b.pow(new B(base), b.bignumber(exponent));
+            spy.mockClear();
+            const result = a.pow(new A(base), a.bignumber(exponent)) as InstanceType<typeof A>;
+            expect(result.valueOf(), `${base} ^ ${exponent}`).toBe(expected.valueOf());
+            expect(result.constructor).toBe(A);
+            expect(spy).not.toHaveBeenCalled();
+          }
+        }
+      }
+    }
+  } finally {
+    spy.mockRestore();
+  }
+});

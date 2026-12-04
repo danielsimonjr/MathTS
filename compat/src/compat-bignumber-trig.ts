@@ -459,22 +459,19 @@ export function compatDecimalPow(
         }
       }
     } else {
-      const owner = resultCtor as typeof CompatBigNumber;
-      // The base constructor can underflow a foreign exponent before evaluating the power.
-      if (owner.minE > -9e15 && new resultCtor(exponent).isZero()) return new resultCtor(1);
-      if (
-        /^-?(?:0\.5|5e-1)$/.test(exponent) &&
-        precision <= 64 &&
-        owner.minE === -9e15 &&
-        owner.maxE === 9e15
-      ) {
+      const { minE, maxE } = resultCtor as typeof CompatBigNumber;
+      // Clamp a foreign exponent before handling Decimal's terminal power cases.
+      if (minE !== -9e15 || maxE !== 9e15) {
+        const power = new resultCtor(exponent);
+        if (!power.d?.[0]) return new resultCtor((+base) ** +power);
+      } else if (precision <= 64 && /^-?(?:0\.5|5e-1)$/.test(exponent)) {
         const value = new resultCtor(base);
         // All one-word integer squares and fitting results through precision 64 were
         // checked against MathJS. The square test is exact below the 10^7 word base.
         if (value.e >= 0 && value.e < 7 && value.d?.length === 1) {
           const word = value.d[0];
           const root = Math.sqrt(word);
-          if (Number.isInteger(root) && root * root === word) {
+          if (Number.isInteger(root)) {
             let exact: InstanceType<typeof resultCtor> | undefined;
             if (exponent[0] !== '-') exact = new resultCtor(root);
             // root <= 3162 < 2^12. Every terminating reciprocal has a denominator dividing 10^11.
@@ -491,7 +488,7 @@ export function compatDecimalPow(
         const order = new resultCtor(base).e;
         // |log10(base)| >= order for order >= 1, and >= -order-1 below 0.1.
         const decades = order < 0 ? -order - 1 : order;
-        const limit = estimate === 0 ? -owner.minE : owner.maxE;
+        const limit = estimate === 0 ? -minE : maxE;
         if (
           decades > 0 &&
           decades * Math.abs(new resultCtor(exponent).toNumber()) > 2 * (limit + 1)
