@@ -8273,6 +8273,14 @@
         "kind": "function"
       }
     },
+    "./internal/dot": {
+      "orderedDenseDot": {
+        "kind": "function"
+      },
+      "orderedSparseDot": {
+        "kind": "function"
+      }
+    },
     "./internal/kron-arrays": {
       "createKronArrayKernel": {
         "kind": "function"

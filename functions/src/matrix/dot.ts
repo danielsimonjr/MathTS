@@ -1,3 +1,4 @@
+import { orderedDenseDot, orderedSparseDot } from './dot-traversal.js';
 import { factory } from '../utils/factory.js';
 import { isMatrix } from '../utils/is.js';
 import { pairwiseDot } from '@danielsimonjr/mathts-core';
@@ -172,41 +173,7 @@ export const createDot = /* #__PURE__ */ factory(
         return pairwiseDot(adata as number[], bdata as number[]);
       }
 
-      // both vectors 1-dimensional
-      if (!aIsColumn && !bIsColumn) {
-        let c = mul(conj((adata as unknown[])[0]), (bdata as unknown[])[0]);
-        for (let i = 1; i < N; i++) {
-          c = add(c, mul(conj((adata as unknown[])[i]), (bdata as unknown[])[i]));
-        }
-        return c;
-      }
-
-      // a is 1-dim, b is column
-      if (!aIsColumn && bIsColumn) {
-        let c = mul(conj((adata as unknown[])[0]), (bdata as unknown[][])[0][0]);
-        for (let i = 1; i < N; i++) {
-          c = add(c, mul(conj((adata as unknown[])[i]), (bdata as unknown[][])[i][0]));
-        }
-        return c;
-      }
-
-      // a is column, b is 1-dim
-      if (aIsColumn && !bIsColumn) {
-        let c = mul(conj((adata as unknown[][])[0][0]), (bdata as unknown[])[0]);
-        for (let i = 1; i < N; i++) {
-          c = add(c, mul(conj((adata as unknown[][])[i][0]), (bdata as unknown[])[i]));
-        }
-        return c;
-      }
-
-      // both vectors are column
-      {
-        let c = mul(conj((adata as unknown[][])[0][0]), (bdata as unknown[][])[0][0]);
-        for (let i = 1; i < N; i++) {
-          c = add(c, mul(conj((adata as unknown[][])[i][0]), (bdata as unknown[][])[i][0]));
-        }
-        return c;
-      }
+      return orderedDenseDot(adata, bdata, N, aIsColumn, bIsColumn, add, mul, conj);
     }
 
     /**
@@ -218,40 +185,7 @@ export const createDot = /* #__PURE__ */ factory(
     function _sparseDot(x: SparseMatrix, y: SparseMatrix): unknown {
       _validateDim(x, y);
 
-      const xindex = x._index!;
-      const xvalues = x._values!;
-
-      const yindex = y._index!;
-      const yvalues = y._values!;
-
-      // The sum starts at the first product, not at 0, so a -0 product stays -0 (as mathjs).
-      let c: unknown;
-      const add: ScalarFn = addScalar;
-      const mul: ScalarFn = multiplyScalar;
-
-      let i = 0;
-      let j = 0;
-      while (i < xindex.length && j < yindex.length) {
-        const I = xindex[i];
-        const J = yindex[j];
-
-        if (I < J) {
-          i++;
-          continue;
-        }
-        if (I > J) {
-          j++;
-          continue;
-        }
-        if (I === J) {
-          const p = mul(conj(xvalues[i]), yvalues[j]);
-          c = c === undefined ? p : add(c, p);
-          i++;
-          j++;
-        }
-      }
-
-      return c === undefined ? 0 : c;
+      return orderedSparseDot(x, y, addScalar, multiplyScalar, conj);
     }
 
     /**

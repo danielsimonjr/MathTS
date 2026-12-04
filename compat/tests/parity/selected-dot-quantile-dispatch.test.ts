@@ -32,6 +32,23 @@ it('matches selected dot signatures and mixed sparse conversions', () => {
   );
 });
 
+it('matches MathJS ordered dense and zero-seeded sparse dot accumulation', () => {
+  const cancellation = [1e16, 1, -1e16, ...Array<number>(13).fill(1)];
+  const ones = Array<number>(cancellation.length).fill(1);
+  expect(compat.dot(cancellation, ones)).toBe(oracle.dot(cancellation, ones));
+
+  const tolerance = { absTol: 0, relTol: 1e-15 };
+  const actual = compat.create(compat.all, tolerance);
+  const expected = oracle.create(oracle.all, tolerance);
+  const left = actual.sparse([[-1e-200]]);
+  const right = actual.sparse([[1e-200]]);
+  expect(left.toArray()).toEqual([[-1e-200]]);
+  expect(right.toArray()).toEqual([[1e-200]]);
+  const oracleProduct = expected.dot(expected.sparse([[-1e-200]]), expected.sparse([[1e-200]]));
+  expect(oracleProduct).toBe(0);
+  expect(actual.dot(left, right)).toBe(oracleProduct);
+});
+
 it('matches selected quantileSeq signatures and equivalent bigint conversion', () => {
   const actual = compat.create({ quantileSeqDependencies: compat.quantileSeqDependencies });
   const expected = oracle.create({ quantileSeqDependencies: oracle.quantileSeqDependencies });
