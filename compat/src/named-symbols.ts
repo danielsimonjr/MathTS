@@ -1,7 +1,8 @@
 import { namedUnitClass } from './named-instance-exports.js';
 import type { CollectionMatrix, MathGeneric } from './collection-types.js';
 import type { BigNumber as CompatBigNumber } from './bignumber.js';
-import type { Complex as CoreComplex, UnitInstance } from '@danielsimonjr/mathts-core';
+import type { MathjsComplexValue } from './mathjs-complex-class.js';
+import type { UnitInstance } from '@danielsimonjr/mathts-core';
 import { compatVersion, instanceSymbols } from './instance-symbols.js';
 import { wrapFactoryCreator } from './error-mapping.js';
 
@@ -16,7 +17,7 @@ const compatBigNumber = instanceSymbols.BigNumber;
 type compatBigNumber = CompatBigNumber;
 const compatBlockNode: (typeof instanceSymbols)['BlockNode'] = instanceSymbols.BlockNode;
 const compatComplex: (typeof instanceSymbols)['Complex'] = instanceSymbols.Complex;
-type compatComplex = CoreComplex;
+type compatComplex = MathjsComplexValue;
 const compatConditionalNode: (typeof instanceSymbols)['ConditionalNode'] =
   instanceSymbols.ConditionalNode;
 const compatConstantNode: (typeof instanceSymbols)['ConstantNode'] = instanceSymbols.ConstantNode;
