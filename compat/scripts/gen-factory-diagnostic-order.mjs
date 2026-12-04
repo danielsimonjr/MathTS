@@ -29,6 +29,7 @@ async function generate() {
     'createAcosh',
     'createAcsch',
     'createAsech',
+    'createCbrt',
     'createConcat',
     'createCorr',
     'createDot',

@@ -3,6 +3,7 @@ export const FACTORY_DIAGNOSTIC_ORDER: Readonly<Record<string, string>> = {
   createAcosh: '210',
   createAcsch: '10',
   createAsech: '3210',
+  createCbrt: '36475102',
   createConcat: '210',
   createCorr: '9236807451',
   createDot: '40213',
