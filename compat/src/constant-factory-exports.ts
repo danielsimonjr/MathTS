@@ -1,4 +1,4 @@
-import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
+import { createProjectedFactory as factory } from './compat-factory-boundary.js';
 import {
   BigNumberDependencies,
   ComplexDependencies,
@@ -30,7 +30,6 @@ import {
 } from './native-factory-exports.js';
 import { configuredMathjsConstant } from './instance-constants.js';
 
-const factory: typeof factory_compatBridge.factory = factory_compatBridge.factory;
 type NumericFactoryDependencies = {
   config: Parameters<typeof configuredMathjsConstant>[2];
   BigNumber?: new (value: string) => object;
@@ -46,7 +45,7 @@ function numberFactory(
 ): NumberFactory {
   return factory(
     name,
-    ['?BigNumber', 'config'],
+    ['config', '?BigNumber'],
     ({ BigNumber, config }: NumericFactoryDependencies) => {
       const result = configuredMathjsConstant(name, value, config);
       return typeof result === 'number' || !BigNumber ? result : new BigNumber(result.toString());

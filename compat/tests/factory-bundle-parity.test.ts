@@ -78,9 +78,9 @@ describe('compat factory bundles', () => {
   });
 });
 
-function missingDependencyOutcome(factory: (...args: never[]) => unknown) {
+function missingDependencyOutcome(factory: (...args: never[]) => unknown, scope: object = {}) {
   try {
-    Reflect.apply(factory, undefined, [{}]);
+    Reflect.apply(factory, undefined, [scope]);
   } catch (error) {
     if (!(error instanceof Error)) throw error;
     return [error.constructor, error.message, Object.keys(error)];
@@ -95,6 +95,21 @@ it('projects direct factory dependency errors through the same named and bundled
     'createSin',
     'createHypot',
     'createFibonacciHeapClass',
+    'createE',
+    'createPi',
+    'createTau',
+    'createPhi',
+    'createLN2',
+    'createLN10',
+    'createLOG2E',
+    'createLOG10E',
+    'createSQRT1_2',
+    'createSQRT2',
+    'createInfinity',
+    'createNaN',
+    'createI',
+    'createUppercaseE',
+    'createUppercasePi',
   ] as const) {
     const native = compat[name];
     const reference = Reflect.get(oracle, name) as typeof native;
@@ -103,5 +118,42 @@ it('projects direct factory dependency errors through the same named and bundled
     expect(native.dependencies).toEqual(reference.dependencies);
     expect(Reflect.get(native, 'meta')).toEqual(Reflect.get(reference, 'meta'));
     expect(missingDependencyOutcome(native)).toEqual(missingDependencyOutcome(reference));
+  }
+});
+
+it('reads constant factory dependencies in MathJS order and computes the configured value', async () => {
+  const compat = await import('../src/index.js');
+  function invoke(factory: typeof compat.createPi) {
+    const reads: string[] = [];
+    const scope = {
+      get config() {
+        reads.push('config');
+        return { number: 'number' };
+      },
+      get BigNumber() {
+        reads.push('BigNumber');
+        return compat.BigNumber;
+      },
+    };
+    return [Reflect.apply(factory, undefined, [scope]), reads];
+  }
+  expect(invoke(compat.createPi)).toEqual(invoke(Reflect.get(oracle, 'createPi')));
+});
+
+it('matches direct factory diagnostics for empty and partially satisfied dependency scopes', async () => {
+  const compat = await import('../src/index.js');
+  for (const [name, reference] of Object.entries(oracle.all)) {
+    if (typeof reference !== 'function') throw new Error('Expected a factory: ' + name);
+    const factory = Reflect.get(compat.all, name);
+    const dependencies: string[] = Reflect.get(reference, 'dependencies');
+    const required = dependencies.filter((dependency) => !dependency.startsWith('?'));
+    if (required.length === 0) continue;
+    const scopes: Record<string, unknown>[] = [{}];
+    for (const supplied of required.slice(0, -1)) scopes.push({ [supplied]: true });
+    for (const scope of scopes) {
+      expect(missingDependencyOutcome(factory, scope), name).toEqual(
+        missingDependencyOutcome(reference, scope)
+      );
+    }
   }
 });

@@ -62,6 +62,10 @@ it('matches the missing-dependency diagnostics for the generated built-in factor
     const reference = complete[key as keyof typeof complete];
     const actual = create({ [key]: builtin });
     const expected = mathjs.create({ [key]: reference });
+    if (Reflect.get(builtin, 'meta')?.isTransformFunction) {
+      expect(Reflect.get(actual, builtin.fn), key).toBe(Reflect.get(expected, builtin.fn));
+      continue;
+    }
     expect(readError(actual, builtin.fn).message, key).toBe(
       readError(expected, builtin.fn).message
     );

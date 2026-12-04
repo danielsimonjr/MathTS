@@ -1,3 +1,4 @@
+import { createProjectedFactory as factory } from './compat-factory-boundary.js';
 import { withNamedTypedErrors } from './error-mapping.js';
 import { setFunctionMetadata } from './function-metadata.js';
 import { mathTyped } from '@danielsimonjr/mathts-core';
@@ -6,7 +7,7 @@ import { factory_compatBridge, flatten as nativeFlatten } from '@danielsimonjr/m
 type FlattenFactory = ReturnType<typeof factory_compatBridge.compatFactoryExports>['createFlatten'];
 
 /** Build MathJS flatten with the selected dispatcher and native Array and dense implementations. */
-export const createCompatFlatten: FlattenFactory = factory_compatBridge.factory(
+export const createCompatFlatten: FlattenFactory = factory(
   'flatten',
   ['typed'],
   ({ typed }: { typed: typeof nativeFlatten }) =>

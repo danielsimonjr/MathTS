@@ -1,6 +1,6 @@
 import * as allFactories from './all-factories.js';
 import { isCompatFactory } from './create-factory-validation.js';
-import { FACTORY_DIAGNOSTIC_ORDER } from './factory-diagnostic-order.generated.js';
+import { diagnosticDependencies } from './factory-diagnostic-dependencies.js';
 
 const missingDependencies =
   /^(Cannot create function "([^"]+)", some dependencies are missing: )(.+)\.$/;
@@ -30,14 +30,14 @@ export function orderSelectedFactoryDiagnostic(error: unknown, factories: unknow
   if (!match) return error;
   const [, prefix, name, missing] = match;
   const candidate = selectedFactory(factories, name);
-  if (!candidate) return error;
-  const entry = Object.keys(FACTORY_DIAGNOSTIC_ORDER).find(
-    (key) => (allFactories as Record<string, unknown>)[key] === candidate
-  );
-  if (!entry) return error;
-  const actual = new Set([...missing.matchAll(/"([^"]+)"/g)].map((part) => part[1]));
-  const ordered = FACTORY_DIAGNOSTIC_ORDER[entry].filter((dependency) => actual.has(dependency));
-  if (ordered.length !== actual.size) return error;
+  if (
+    typeof candidate !== 'function' ||
+    !Object.values(allFactories).some((factory) => factory === candidate)
+  )
+    return error;
+  const actual = [...missing.matchAll(/"([^"]+)"/g)].map((part) => part[1]);
+  const ordered = diagnosticDependencies(candidate, actual);
+  if (!ordered) return error;
   error.message = prefix + ordered.map((dependency) => `"${dependency}"`).join(', ') + '.';
   return error;
 }
