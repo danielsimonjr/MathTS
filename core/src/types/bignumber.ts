@@ -1347,20 +1347,19 @@ export class BigNumber implements MathTSValue {
   divide(other: Scalar | BigNumber | number | string): BigNumber {
     const b = this.ensureBigNumber(other);
 
-    if (this._isNaN || b._isNaN) return BigNumber.#allocate(0, 0n, 0, true);
-    if (this._isInfinite && b._isInfinite) return BigNumber.#allocate(0, 0n, 0, true);
-    if (b._sign === 0) {
-      if (this._sign === 0) return BigNumber.#allocate(0, 0n, 0, true);
-      return BigNumber.#allocate(this._sign, 0n, 0, false, true);
-    }
-    if (this._isInfinite) {
-      const sign: 1 | -1 = (this._sign * b._sign) as 1 | -1;
-      return BigNumber.#allocate(sign, 0n, 0, false, true);
-    }
-    if (b._isInfinite) return BigNumber.#allocate(0, 0n, 0);
-    if (this._sign === 0) return BigNumber.#allocate(0, 0n, 0);
+    if (
+      this._isNaN ||
+      b._isNaN ||
+      (this._isInfinite && b._isInfinite) ||
+      (this._sign === 0 && b._sign === 0)
+    )
+      return BigNumber.#allocate(0, 0n, 0, true);
 
-    const sign: 1 | -1 = (this._sign * b._sign) as 1 | -1;
+    // Native zero is unsigned, so a zero divisor preserves the dividend's sign.
+    const sign = (this._sign * (b._sign || 1)) as 1 | -1;
+    if (this._isInfinite || b._sign === 0) return BigNumber.#allocate(sign, 0n, 0, false, true);
+    if (b._isInfinite || this._sign === 0) return BigNumber.#allocate(0, 0n, 0);
+
     const precision = globalConfig.precision;
 
     // Scale the dividend so the integer division yields at least `precision + 10`
@@ -1386,7 +1385,12 @@ export class BigNumber implements MathTSValue {
     if (endsInZero(quotient) && scaledDividend % divisor) quotient += 1n;
     const exponent = this._exponent - b._exponent - scaleDigits;
 
-    return this.normalize(sign, quotient, exponent).roundToPrecision(precision);
+    // The quotient has excess guard digits. Round before clamping its order:
+    // a carry can bring a value just below minExponent back into range.
+    return BigNumber.#construct(sign, quotient, exponent, false, false).roundExcessDigits(
+      precision,
+      globalConfig.rounding
+    );
   }
 
   /** Divide, truncate toward zero, then round the integer half up to the requested precision. */
