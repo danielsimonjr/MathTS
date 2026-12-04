@@ -9,6 +9,7 @@
  * @packageDocumentation
  */
 import type { BigNumber, Complex, TypedFunction } from '@danielsimonjr/mathts-core';
+import type { BigNumber as CompatBigNumber } from './bignumber.js';
 import type { CollectionMatrix, MathArray } from './collection-types.js';
 import type { MathjsComplexValue } from './mathjs-complex-class.js';
 import type {
@@ -55,6 +56,15 @@ export type CompatExp = PublicExp;
 export type CompatLog = PublicLog;
 /** `divide`, `pow`, `fix`, `gcd`, `lcm`, `invmod`, `round`, `floor` and `ceil`. */
 export type CompatTypedArithmetic = TypedFunction;
+
+/** GCD reduces BigNumbers and computes elementwise results across multiple number collections. */
+export type CompatGcd = {
+  (left: CompatBigNumber, right: CompatBigNumber, ...rest: CompatBigNumber[]): CompatBigNumber;
+  (
+    matrices: [CollectionMatrix<number>, CollectionMatrix<number>, ...CollectionMatrix<number>[]]
+  ): CollectionMatrix<number>;
+  (left: number[][], right: number[][], ...rest: number[][][]): number[][];
+} & CompatTypedArithmetic;
 
 /** Roots of a linear, quadratic, or cubic polynomial in ascending coefficient order. */
 export type CompatPolynomialRoot = ((

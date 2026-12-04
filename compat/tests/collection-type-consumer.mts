@@ -44,7 +44,7 @@ import {
 } from '@danielsimonjr/mathts-compat';
 
 import { max, median, min, mode, unit as makeUnit, type Unit } from '@danielsimonjr/mathts-compat';
-import { add, std, subtract, variance } from '@danielsimonjr/mathts-compat';
+import { add, gcd, std, subtract, variance } from '@danielsimonjr/mathts-compat';
 
 import { concat as joinCollections } from '@danielsimonjr/mathts-compat';
 
@@ -54,6 +54,10 @@ const matrixNumbers: MathArray<number> = [
   [2, 3],
 ];
 const numericMatrix: Matrix<number> = makeMatrix(matrixNumbers, matrixStorage);
+export const decimalGcd: BigNumber = gcd(bignumber(-12), bignumber(8));
+export const arrayGcd: number[][] = create(all).gcd([[4, 9]], [[6, 3]]);
+export const matrixGcd: Matrix<number> = gcd([numericMatrix, numericMatrix]);
+
 export const numericCollection: MathCollection<number> = numericMatrix;
 export const numericValues: MathArray<number> = numericMatrix.clone().toArray();
 
