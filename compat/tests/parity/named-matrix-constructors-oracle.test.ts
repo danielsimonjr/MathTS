@@ -189,3 +189,44 @@ it('stores every generated sparse entry in native column order', () => {
     size: [2, 3],
   });
 });
+
+it('updates, deletes, and reinserts sparse cells in MathJS column order', () => {
+  type SparseResult = {
+    get(index: number[]): unknown;
+    set(index: number[], value: number): void;
+    forEach(callback: (cell: unknown, index: number[]) => void, skipZeros?: boolean): void;
+    toArray(): unknown;
+  };
+  const args = [[3, 2], ([row, col]: number[]) => row + (col === 0 ? 1 : 10), 'sparse'];
+  const actual = Reflect.apply(compat.matrixFromFunction, undefined, args) as SparseResult;
+  const expected = Reflect.apply(mathjs.matrixFromFunction, undefined, args) as SparseResult;
+  function snapshot(value: SparseResult) {
+    const stored: [number[], unknown][] = [];
+    const all: [number[], unknown][] = [];
+    value.forEach((cell, index) => stored.push([index, cell]), true);
+    value.forEach((cell, index) => all.push([index, cell]));
+    return [JSON.stringify(value), value.toArray(), value.get([0, 0]), stored, all];
+  }
+
+  const operations: [number[], number][] = [
+    [[0, 0], 99], // Replace the trailing row in a descending column.
+    [[1, 0], 0], // Delete a middle row and shift pointers for later columns.
+    [[1, 0], 0], // Leave a missing zero unstored.
+    [[1, 0], 44], // Reinsert at the head and leave the other rows in place.
+  ];
+  for (const [index, value] of operations) {
+    actual.set(index, value);
+    expected.set(index, value);
+    expect(snapshot(actual)).toEqual(snapshot(expected));
+  }
+
+  const payload = JSON.stringify(expected);
+  const revived = JSON.parse(payload, compat.reviver) as SparseResult;
+  const revivedOracle = JSON.parse(payload, mathjs.reviver) as SparseResult;
+  expect(snapshot(revived)).toEqual(snapshot(revivedOracle));
+  for (const [index, value] of operations) {
+    revived.set(index, value);
+    revivedOracle.set(index, value);
+    expect(snapshot(revived)).toEqual(snapshot(revivedOracle));
+  }
+});
