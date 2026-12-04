@@ -31,6 +31,10 @@ import { instanceSymbols } from './instance-symbols.js';
 import { withQuantileTransformSignatures } from './g13-transforms.js';
 import { createCompatPartitionSelect as mathjsCreatePartitionSelect } from './compat-partition-select.js';
 import { createCompatFlatten as mathjsCreateFlatten } from './compat-flatten.js';
+import {
+  createLusolve as scopedLusolve,
+  createUsolve as scopedUsolve,
+} from './mathjs-linalg/solve.js';
 import { createMathjsMedian, createMathjsQuantileSeq } from './mathjs-statistics.js';
 import { createMathjsSolveODE } from './mathjs-solveode.js';
 
@@ -1714,7 +1718,9 @@ const lsolveDependencies: UnaryBundle<'createLsolve'> & {
   createLsolve: mathjsCreateLsolve,
 };
 
-const mathjsCreateUsolve: CompatFactoryExports['createUsolve'] = factories.createUsolve;
+const mathjsCreateUsolve: CompatFactoryExports['createUsolve'] = /* #__PURE__ */ projectFactory(
+  scopedUsolve
+) as CompatFactoryExports['createUsolve'];
 const usolveDependencies: UnaryBundle<'createUsolve'> & {
   DenseMatrixDependencies: typeof DenseMatrixDependencies;
   divideScalarDependencies: typeof divideScalarDependencies;
@@ -4073,7 +4079,9 @@ const factorialDependencies: UnaryBundle<'createFactorial'> & {
   createFactorial: mathjsCreateFactorial,
 };
 
-const mathjsCreateLusolve: CompatFactoryExports['createLusolve'] = factories.createLusolve;
+const mathjsCreateLusolve: CompatFactoryExports['createLusolve'] = /* #__PURE__ */ projectFactory(
+  scopedLusolve
+) as CompatFactoryExports['createLusolve'];
 const lusolveDependencies: UnaryBundle<'createLusolve'> & {
   DenseMatrixDependencies: typeof DenseMatrixDependencies;
   lsolveDependencies: typeof lsolveDependencies;

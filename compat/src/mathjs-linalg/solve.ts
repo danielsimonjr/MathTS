@@ -10,9 +10,9 @@ import {
   formatGeneric as format,
   notSquareError,
 } from '@danielsimonjr/mathts-core/internal';
-import { newDense } from './structure.js';
 import {
   factory,
+  newDense,
   type LinalgFactory,
   isDense,
   isMatrixValue,
