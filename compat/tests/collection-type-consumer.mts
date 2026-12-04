@@ -19,6 +19,7 @@ import {
   lup,
   qr,
   schur,
+  eigs,
   slu,
   sparse,
   type LUDecomposition,
@@ -120,6 +121,20 @@ const sparseNumbers = sparse([
 export const naturalSparseLu: SLUDecomposition<null> = slu(sparseNumbers, 0, 0.5);
 export const orderedSparseLu: SLUDecomposition<number[]> = configured.slu(sparseNumbers, 2, 0.5);
 export const sparseLower = orderedSparseLu.L.toArray();
+const spectrum = eigs([[bignumber(2)]], { eigenvectors: false, precision: bignumber('1e-12') });
+export const firstEigenvalue = spectrum.values[0];
+// @ts-expect-error Disabling eigenvectors omits the property.
+void spectrum.eigenvectors;
+const matrixSpectrum = configured.eigs(sparseNumbers, { eigenvectors: false });
+export const matrixEigenvalues = matrixSpectrum.values.toArray();
+// @ts-expect-error The configured matrix result also omits the property.
+void matrixSpectrum.eigenvectors;
+export const defaultEigenvector = eigs([[1]]).eigenvectors[0].vector;
+declare const dynamicEigenvectors: boolean;
+const dynamicSpectrum = configured.eigs([[1]], { eigenvectors: dynamicEigenvectors });
+export const possibleEigenvector = dynamicSpectrum.eigenvectors?.[0].vector;
+// @ts-expect-error A dynamic option requires a presence check.
+void dynamicSpectrum.eigenvectors[0];
 const lu: LUDecomposition = lup(matrixNumbers);
 const orthogonal: QRDecomposition = configured.qr(numericMatrix);
 const triangular: SchurDecomposition = schur(numericMatrix);

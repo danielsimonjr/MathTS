@@ -56,17 +56,46 @@ export interface SchurDecomposition {
 
 type Decompose<TResult> = (matrix: MathCollection) => TResult;
 
-/** The result of `eigs`: the eigenvalues and, unless switched off, the eigenvectors. */
-type EigsFn = (...args: unknown[]) => {
-  values: unknown;
-  eigenvectors?: { value: unknown; vector: unknown }[];
-};
+type Eigenvalues = ReturnType<typeof mathFunctions.eigs>['values'];
+type Eigenvalue = Extract<Eigenvalues, unknown[]>[number];
+type EigenContainer<Input> = Input extends readonly unknown[]
+  ? Eigenvalue[]
+  : Input extends mathFunctions.BridgeMatrix
+    ? mathFunctions.BridgeMatrix
+    : Eigenvalues;
+type EigenPrecision = number | import('@danielsimonjr/mathts-core').BigNumber;
+type EigenOptions = { precision?: EigenPrecision; eigenvectors?: boolean; matricize?: boolean };
+type EigenStorage<Input, Options> = Options extends { matricize: true }
+  ? mathFunctions.BridgeMatrix
+  : Options extends { matricize: false }
+    ? Eigenvalue[]
+    : 'matricize' extends keyof Options
+      ? Eigenvalues
+      : EigenContainer<Input>;
+type Eigenvectors<Values> = { eigenvectors: { value: Eigenvalue; vector: Values }[] };
+type EigenResult<Values, Options> = { values: Values } & (Options extends {
+  eigenvectors: false | undefined;
+}
+  ? unknown
+  : Options extends { eigenvectors: true }
+    ? Eigenvectors<Values>
+    : 'eigenvectors' extends keyof Options
+      ? Partial<Eigenvectors<Values>>
+      : Eigenvectors<Values>);
+
+/** Eigenvectors are present by default and absent when explicitly disabled. */
+type EigsFn = {
+  <Input, const Options extends EigenOptions | EigenPrecision = number>(
+    matrix: Input,
+    options?: Options
+  ): EigenResult<EigenStorage<Input, Options>, Options>;
+} & typeof mathFunctions.eigs;
 
 export const cross = compatLinalg.cross as unknown as typeof mathFunctions.cross;
 export const ctranspose = compatLinalg.ctranspose as unknown as typeof mathFunctions.ctranspose;
 export const det = compatLinalg.det as unknown as typeof shims.det;
 export const dot = compatLinalg.dot as unknown as typeof mathFunctions.dot;
-export const eigs = compatLinalg.eigs as EigsFn;
+export const eigs = compatLinalg.eigs as unknown as EigsFn;
 export const expm: Fn = compatLinalg.expm;
 export const inv = compatLinalg.inv as unknown as typeof mathFunctions.inv;
 export const kron = compatLinalg.kron as unknown as typeof mathFunctions.kron;
