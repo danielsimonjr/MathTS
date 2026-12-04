@@ -1,5 +1,7 @@
 import {
   all,
+  type MathCollection,
+  type BigNumber,
   create,
   map as mapVector,
   forEach as visitVector,
@@ -44,3 +46,13 @@ matrixChain.cube();
 matrixChain.exp();
 // @ts-expect-error Subtracting one from an exponential requires a scalar receiver.
 vectorChain.expm1();
+
+export const scalarSizedOnes: MathCollection<number> = chainMath.chain(3).ones().done();
+export const decimalSizedZeros: MathCollection<BigNumber> = chainMath
+  .chain(chainMath.bignumber(2))
+  .zeros()
+  .done();
+// @ts-expect-error The scalar chain already supplies the dimension.
+chainMath.chain(3).ones(2, 'dense');
+// @ts-expect-error The scalar chain already supplies the dimension.
+chainMath.chain(3).zeros(2, 'sparse');
