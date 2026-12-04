@@ -162,7 +162,8 @@ export function createCompatDistance(deps: CompatDistanceDeps): GeometryTypedFun
 
   const name = 'distance';
 
-  const { pointLineDistance2d, pointLineCrossNormSquared } = mathFunctions.factory_compatBridge;
+  const { pointLineDistance2d, pointLineCrossNormSquared, orderedEuclideanDistance } =
+    mathFunctions.factory_compatBridge;
   function distancePointLine2D(x: Scalar, y: Scalar, a: Scalar, b: Scalar, c: Scalar): Scalar {
     return pointLineDistance2d(
       x,
@@ -213,13 +214,7 @@ export function createCompatDistance(deps: CompatDistanceDeps): GeometryTypedFun
 
   /** mathjs' plain square-and-sum loop; the summation order fixes the last bit. */
   function euclideanDistance(x: Scalar[], y: Scalar[]): Scalar {
-    const vectorSize = x.length;
-    let result: Scalar = 0;
-    for (let i = 0; i < vectorSize; i++) {
-      const diff = subtractScalar(x[i], y[i]);
-      result = addScalar(multiplyScalar(diff, diff), result);
-    }
-    return sqrt(result);
+    return orderedEuclideanDistance(x, y, addScalar, subtractScalar, multiplyScalar, sqrt);
   }
 
   return typed(name, {
