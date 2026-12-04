@@ -418,20 +418,12 @@ jobs:
       # TS2416 in dist/map.d.ts). Plain `node`: a `bun run` script would run it on Bun.
       # This step uses the npm 10 that Node 22 bundles, so it also proves that npm 10 users can
       # install the packed packages (no git dependencies; see check-published-deps.mjs).
-      - name: Consumer type check of packed packages
+      # Use the same installed tarballs for both strict compilers. NodeNext also
+      # checks ESM imports for explicit extensions and enforces the package format.
+      - name: Consumer type check of packed packages (Bundler and NodeNext)
         id: packed_consumer
         if: steps.changes.outputs.docs_only != 'true'
-        run: node tools/test/consumer-typecheck.mjs --skip-build
-
-      # The same check under moduleResolution NodeNext, which is what a Node 16+ consumer on
-      # "type": "module" gets. NodeNext rejects an extensionless relative specifier in a .d.ts
-      # (TS2834) and resolves bare dependencies by their CJS/ESM format, so it catches emit
-      # faults that Bundler resolution accepts. Before the tsconfig.dts.base.json nodenext emit
-      # it reported 60 errors (53 TS2834 + 7 TS2709); it must stay at 0.
-      - name: Consumer type check of packed packages (NodeNext)
-        id: packed_consumer_nodenext
-        if: steps.changes.outputs.docs_only != 'true'
-        run: node tools/test/consumer-typecheck.mjs --skip-build --module-resolution=NodeNext
+        run: node tools/test/consumer-typecheck.mjs --skip-build --module-resolution=both
 
       - name: Packaging metadata and no-node consumer typecheck (G29)
         id: packed_consumer_no_node

@@ -135,6 +135,13 @@ it('sums finite terms natively across custom exponent bounds and rounds once', (
         ['999', '1000', '-999'],
         ['0', '-1000'],
         ['0', '-1000', '1000'],
+        [-0.01, 0.009],
+        [-0.01, -1000],
+        [1, 1000, -1000],
+        [0, 0.002, 0.002, 0.002, 0.002, 0.002],
+        [0, -Number.MIN_VALUE],
+        [0, Number.MIN_VALUE, -Number.MIN_VALUE],
+        [-0, -0],
       ]) {
         const native = new actual(factory_compatBridge.sumDecimal(actual, inputs, nativeOnly));
         expect(native.valueOf()).toBe(expected.sum(...inputs).valueOf());
@@ -179,17 +186,28 @@ it('uses native sums for explicit infinities and NaN under custom bounds', () =>
   }
 });
 
-it('defers later underflowed and overflowed finite terms under custom exponent bounds', () => {
+it('defers wide alignment and clamped nondecimal literals under custom exponent bounds', () => {
   const settings = { minE: -2, maxE: 2, precision: 3 };
   const actual = compat.create(compat.all).BigNumber;
   actual.set(settings);
   const expected = Reflect.get(mathjs, 'BigNumber').clone(settings);
-  for (const tail of [0.009, -1000, '1e100000']) {
+  for (const tail of [1e100, '1e100000', '0x1000', '0b1111111111', '0.0_0_9']) {
     const inputs = [-0.01, tail];
     expect(() => factory_compatBridge.sumDecimal(actual, inputs, nativeOnly)).toThrow(
       'Unexpected fallback'
     );
     expect(actual.sum(...inputs).valueOf()).toBe(expected.sum(...inputs).valueOf());
+  }
+});
+
+it('preserves constructor rejection of boxed numbers and malformed strings before fallback', () => {
+  const actual = compat.create(compat.all).BigNumber;
+  actual.set({ minE: -2, maxE: 2 });
+  const expected = Reflect.get(mathjs, 'BigNumber').clone({ minE: -2, maxE: 2 });
+  for (const input of [Object(1000), '1eX']) {
+    const message = '[DecimalError] Invalid argument: ' + input;
+    expect(() => expected.sum(1, input)).toThrow(message);
+    expect(() => factory_compatBridge.sumDecimal(actual, [1, input], nativeOnly)).toThrow(message);
   }
 });
 

@@ -215,14 +215,15 @@ export function tscDiagnostics(output) {
 }
 
 /**
- * Run `tsc -p .` in a consumer folder.
+ * Run a TypeScript project in a consumer folder.
  * @param {string} consumer
+ * @param {string} [project] tsconfig path relative to the consumer
  * @returns {string[]} diagnostics (empty on success)
  */
-export function runTsc(consumer) {
+export function runTsc(consumer, project = '.') {
   let output = '';
   try {
-    output = execFileSync('npx', ['--no-install', 'tsc', '-p', '.'], {
+    output = execFileSync('npx', ['--no-install', 'tsc', '-p', project], {
       cwd: consumer,
       encoding: 'utf8',
       shell,
