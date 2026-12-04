@@ -1,6 +1,7 @@
 import type { BigNumber } from '@danielsimonjr/mathts-core';
 
-const unaryTranscendentals = [
+/** Native unary operations exposed by compatibility decimal constructors. */
+export const unaryTranscendentals = [
   'sqrt',
   'cbrt',
   'exp',

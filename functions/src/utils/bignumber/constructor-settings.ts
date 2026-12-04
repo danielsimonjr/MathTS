@@ -1,3 +1,4 @@
+import { unaryTranscendentals } from './decimal-transcendentals.js';
 import { validateDecimalCrypto } from './secure-random.js';
 
 const exponentLimit = 9e15;
@@ -74,29 +75,17 @@ export function installDecimalConstructorSettings<T extends object>(constructor:
 
 const cloneSettingNames = [...Object.keys(numericSettings), 'crypto'];
 const decimalStaticNames = [
+  ...unaryTranscendentals,
   'isDecimal',
   'abs',
-  'acos',
-  'acosh',
   'add',
-  'asin',
-  'asinh',
-  'atan',
-  'atanh',
   'atan2',
-  'cbrt',
   'ceil',
   'clamp',
-  'cos',
-  'cosh',
   'div',
-  'exp',
   'floor',
   'hypot',
-  'ln',
   'log',
-  'log10',
-  'log2',
   'max',
   'min',
   'mod',
@@ -105,15 +94,10 @@ const decimalStaticNames = [
   'random',
   'round',
   'sign',
-  'sin',
-  'sinh',
-  'sqrt',
   'sub',
   'sum',
-  'tan',
-  'tanh',
   'trunc',
-] as const;
+].sort();
 
 /** Install an independent Decimal constructor factory over a shared arithmetic prototype. */
 export function installDecimalClone(
