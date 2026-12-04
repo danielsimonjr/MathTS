@@ -133,14 +133,20 @@ export const COMPAT_BIGNUMBER_TRIG: Readonly<Record<CompatTrigName, TrigCompute>
   acsch: ofReciprocal((inverse) => inverse.asinh()),
 };
 
-/** decimal.js classes configured as mathjs configures its BigNumber, by precision. */
-const decimalClasses = new Map<number, DecimalCtor>();
+/** Decimal fallback classes scoped to the precision and rounding mode of the owner. */
+const decimalClasses = new Map<string, DecimalCtor>();
 
-function decimalClassAt(precision: number): DecimalCtor {
-  let cls = decimalClasses.get(precision);
+function decimalClassAt(precision: number, owner: CompatDecimalBigNumberCtor): DecimalCtor {
+  const { rounding = Decimal.ROUND_HALF_UP } = owner as typeof CompatBigNumber;
+  const key = `${precision}/${rounding}`;
+  let cls = decimalClasses.get(key);
   if (cls === undefined) {
-    cls = Decimal.clone({ precision, modulo: Decimal.EUCLID });
-    decimalClasses.set(precision, cls);
+    cls = Decimal.clone({
+      precision,
+      rounding: rounding as Decimal.Rounding,
+      modulo: Decimal.EUCLID,
+    });
+    decimalClasses.set(key, cls);
   }
   return cls;
 }
@@ -193,13 +199,14 @@ export function createCompatBigNumberTrigWrap(
     const instanceCtor = getBigNumberCtor();
     const instancePrec = precisionOfClass(instanceCtor, configSlice.precision ?? 64);
     const operandPrec = precisionOfOperand(operand, instancePrec);
-    const Operand = decimalClassAt(operandPrec);
+    const operandCtor = ctorOfOperand(operand, instanceCtor);
+    const Operand = decimalClassAt(operandPrec, operandCtor);
     const result = compute.run(
       new Operand(compatDecimalText(operand)),
-      decimalClassAt(instancePrec)
+      decimalClassAt(instancePrec, instanceCtor)
     );
     const ownedByOperand = compute.owner === 'operand';
-    const resultCtor = ownedByOperand ? ctorOfOperand(operand, instanceCtor) : instanceCtor;
+    const resultCtor = ownedByOperand ? operandCtor : instanceCtor;
     // The text of a decimal.js value is exact, and the result already has the
     // digits of its class; the overlay only keeps the constructor from reading
     // another instance's precision.
@@ -254,7 +261,7 @@ export function compatDecimalPow(
         instanceConfigScope.exit();
       }
     }
-    const Operand = decimalClassAt(precision);
+    const Operand = decimalClassAt(precision, resultCtor);
     return new resultCtor(new Operand(base).pow(new Operand(exponent)).valueOf());
   });
 }
@@ -268,7 +275,7 @@ export function compatDecimalAtan2Boundary(
 ): string {
   const precision = precisionOfClass(instanceCtor, fallbackPrecision);
   // Preserve Decimal's precision-limit errors for its fixed π table.
-  if (precision > 1021) return decimalClassAt(precision).atan2(y, x).valueOf();
+  if (precision > 1021) return decimalClassAt(precision, instanceCtor).atan2(y, x).valueOf();
   const ordinate = NativeBigNumber.from(y);
   let abscissa = NativeBigNumber.from(x);
   if (ordinate.isZero() && abscissa.isZero() && hasNegativeSign(x)) {
