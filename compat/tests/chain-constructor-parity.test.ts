@@ -19,6 +19,32 @@ describe('MathJS chain constructors', () => {
     expect(new Chain(2).add(3).done()).toBe(new OracleChain(2).add(3).done());
   });
 
+  it('registers a public chain proxy on just the owning constructor', () => {
+    const actual = create(all);
+    const reference = oracle.create(oracle.all);
+    const expected = Reflect.get(reference, 'Chain') as typeof Chain;
+    const name = 'tripleTestValue';
+    const operation = (value: number, scale = 3) => value * scale;
+    const actualChain = actual.chain(5);
+    const expectedChain = new expected(5);
+
+    expect(actual.Chain.createProxy.length).toBe(expected.createProxy.length);
+    expect(actual.Chain.createProxy(name, operation)).toBe(expected.createProxy(name, operation));
+    const read = (value: object) => Reflect.get(value, name);
+    expect(read(actualChain).call(actualChain, 4).done()).toBe(
+      read(expectedChain).call(expectedChain, 4).done()
+    );
+    expect(read(actualChain)).toBe(read(Object.getPrototypeOf(actualChain)));
+    expect(read(actualChain)).toBe(read(actualChain));
+    expect(read(create(all).chain(5))).toBeUndefined();
+    expect(read(chain(5))).toBeUndefined();
+    for (const value of [actualChain, expectedChain]) {
+      const descriptor = Object.getOwnPropertyDescriptor(Object.getPrototypeOf(value), name);
+      expect(descriptor).toMatchObject({ configurable: true, enumerable: true, writable: true });
+      expect(() => read(value)()).toThrow(TypeError);
+    }
+  });
+
   it('binds chain methods and constructor identity to the instance', () => {
     const math = create(all);
     const other = create(all);

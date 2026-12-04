@@ -58,6 +58,8 @@ export interface CompatChainInstance {
 export interface CompatChainCtor {
   new (value?: unknown): CompatChainInstance & Chain;
   fromJSON(json: { value: unknown }): CompatChainInstance & Chain;
+  /** Install a fluent method on chains created by this constructor. */
+  createProxy(name: string, operation: (...args: never[]) => unknown): void;
 }
 
 /** Options for `createChain`: override the `format` used by `Chain.toString`, the
