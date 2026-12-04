@@ -1,9 +1,12 @@
 import { describe, it, expect } from 'vitest';
-import { create as createCompat, all as compatAll } from '../../src/index.js';
-import { create as createMathjs, all as mathjsAll } from 'mathjs';
+import namedDefault, {
+  create as createCompat,
+  all as compatAll,
+  factory as namedFactory,
+} from '@danielsimonjr/mathts-compat';
+import { create as createMathjs, all as mathjsAll, factory as oracleFactory } from 'mathjs';
 import { compatMathjsSchur, compatMathjsSolveODE } from '../../src/mathjs-parity-g05.js';
 import { isCompatFactory } from '../../src/create-factory-validation.js';
-import { wrapFactoryMathjsErrors, type CompatFactory } from '../../src/error-mapping.js';
 import { MathError } from '@danielsimonjr/mathts-core/internal';
 
 /**
@@ -193,28 +196,64 @@ describe('G20 adapter branches: create factory validation', () => {
   });
 });
 
-function brandedFactory(run: (scope: Record<string, unknown>) => unknown): CompatFactory {
-  return Object.assign(run, {
-    isFactory: true as const,
-    fn: 'g20factory',
-    dependencies: [] as string[],
-  });
-}
+describe('G20 adapter branches: public factory error mapping', () => {
+  const useOracleFactory = oracleFactory as unknown as typeof namedFactory;
 
-describe('G20 adapter branches: factory error mapping', () => {
-  it('a MathError from a factory becomes a plain Error like mathjs', () => {
-    const failing = wrapFactoryMathjsErrors(
-      brandedFactory(() => {
-        throw new MathError('dependency "x" is missing');
-      })
-    );
-    expect(errorOf(() => failing({}))).toBe('Error: dependency "x" is missing');
-    const plain = wrapFactoryMathjsErrors(
-      brandedFactory(() => {
-        throw new TypeError('plain');
-      })
-    );
-    expect(errorOf(() => plain({}))).toBe('TypeError: plain');
+  function thrown(run: () => unknown): unknown {
+    try {
+      run();
+    } catch (error) {
+      return error;
+    }
+    throw new Error('Expected the factory to throw');
+  }
+
+  it('projects missing-dependency errors and preserves factory product descriptors', () => {
+    const dependencies = ['required', '?optional', 'another'];
+    const build = () => 42;
+    const expected = useOracleFactory('custom', dependencies, build);
+    const expectedError = thrown(() => expected({})) as Error;
+
+    for (const createFactory of [namedFactory, namedDefault.factory, compat.factory]) {
+      const actual = createFactory('custom', dependencies, build);
+      const error = thrown(() => actual({})) as Error;
+
+      expect(Object.getPrototypeOf(error)).toBe(Object.getPrototypeOf(expectedError));
+      expect(Reflect.ownKeys(error)).toEqual(Reflect.ownKeys(expectedError));
+      expect(Object.getOwnPropertyDescriptor(error, 'message')).toEqual(
+        Object.getOwnPropertyDescriptor(expectedError, 'message')
+      );
+      expect(Reflect.ownKeys(actual)).toEqual(Reflect.ownKeys(expected));
+      for (const key of ['name', 'length', 'isFactory', 'fn', 'dependencies']) {
+        expect(Object.getOwnPropertyDescriptor(actual, key)).toEqual(
+          Object.getOwnPropertyDescriptor(expected, key)
+        );
+      }
+      expect(actual.prototype.constructor).toBe(actual);
+      expect(thrown(() => Reflect.construct(actual, [{}]))).toMatchObject({
+        name: expectedError.name,
+        message: expectedError.message,
+      });
+      expect(actual({ required: 1, another: 2 })).toBe(expected({ required: 1, another: 2 }));
+    }
+  });
+
+  it('preserves even a MathTS missing-dependency error when the builder throws it', () => {
+    const callerError = new MathError('caller failure', {
+      code: 'FACTORY_MISSING_DEPENDENCIES',
+      details: { name: 'custom', missing: ['required'] },
+    });
+    for (const createFactory of [
+      namedFactory,
+      namedDefault.factory,
+      compat.factory,
+      useOracleFactory,
+    ]) {
+      const actual = createFactory('custom', ['required'], () => {
+        throw callerError;
+      });
+      expect(thrown(() => actual({ required: 1 }))).toBe(callerError);
+    }
   });
 });
 
