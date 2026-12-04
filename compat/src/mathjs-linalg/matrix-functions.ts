@@ -239,40 +239,31 @@ export const createPinv: LinalgFactory = /* #__PURE__ */ factory(
     'add',
     'Complex',
   ],
-  ({
-    typed,
-    matrix,
-    inv,
-    deepEqual,
-    equal,
-    dotDivide,
-    dot,
-    ctranspose,
-    divideScalar,
-    multiply,
-    add,
-    Complex,
-  }: PinvDependencies) => {
+  (operations: PinvDependencies) => {
+    const {
+      typed,
+      matrix,
+      inv,
+      deepEqual,
+      equal,
+      dotDivide,
+      dot,
+      ctranspose,
+      divideScalar,
+      multiply,
+      add,
+      Complex,
+    } = operations;
+    function shiftComplex(value: unknown): Scalar {
+      return add(value, new Complex(1, 1));
+    }
+
     function isZero(x: Scalar): boolean {
-      return equal(add(x, new Complex(1, 1)), add(0, new Complex(1, 1)));
+      return equal(shiftComplex(x), shiftComplex(0));
     }
 
     function isZeros(arr: unknown): boolean {
-      return deepEqual(add(arr, new Complex(1, 1)), add(multiply(arr, 0), new Complex(1, 1)));
-    }
-
-    const rankFactorizationPinv = factory_compatBridge.createRankFactorizationPinv({
-      isZero,
-      dotDivide,
-      add,
-      multiply,
-      dot,
-      inv,
-      ctranspose,
-    });
-
-    function pinv(mat: Scalar[][], rows: number, cols: number): unknown {
-      return rankFactorizationPinv(mat, clone(mat), rows, cols);
+      return deepEqual(shiftComplex(arr), shiftComplex(multiply(arr, 0)));
     }
 
     return typed('pinv', {
@@ -304,11 +295,16 @@ export const createPinv: LinalgFactory = /* #__PURE__ */ factory(
                 }
               }
             }
-            if (isMatrixValue(x)) {
-              return matrix(pinv(x.valueOf() as Scalar[][], rows, cols), x.storage());
-            } else {
-              return pinv(x as Scalar[][], rows, cols);
-            }
+            const source = isMatrixValue(x) ? x : undefined;
+            const data = (source ? source.valueOf() : x) as Scalar[][];
+            const result = factory_compatBridge.rankFactorizationPinv(
+              data,
+              rows,
+              cols,
+              operations,
+              isZero
+            );
+            return source ? matrix(result, source.storage()) : result;
           }
           default:
             throw new RangeError(
