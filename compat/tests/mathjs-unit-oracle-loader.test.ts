@@ -44,10 +44,10 @@ function writeModule(relativePath: string, source: string): void {
   writeFileSync(file, source);
 }
 
-function runThroughLoader(script: string): SpawnSyncReturns<string> {
+function runThroughLoader(script: string, env: NodeJS.ProcessEnv = {}): SpawnSyncReturns<string> {
   return spawnSync(realNode(), ['--import', register, join(fakeMathjs, script)], {
     cwd: fakeMathjs,
-    env: { ...process.env, MATHTS_COMPAT_DIST: distIndex, MATHJS_SOURCE_ROOT: fakeMathjs },
+    env: { ...process.env, MATHTS_COMPAT_DIST: distIndex, MATHJS_SOURCE_ROOT: fakeMathjs, ...env },
     encoding: 'utf8',
   });
 }
@@ -155,6 +155,35 @@ describe('mathjs unit oracle loader (#1785, #1836)', () => {
       scopeHelpers: [{ a: 1 }, true, true, true, true, true],
       embeddedDocsAreCompatDocs: true,
     });
+  });
+
+  it('redirects exactly one pinned test binding and preserves its default and configured helpers', () => {
+    const file = 'test/named-subject.mjs';
+    writeModule(
+      'subject-dist.mjs',
+      `export const add = () => 'named';
+export default { add: () => 'default', create: () => ({ add: () => 'configured' }) };`
+    );
+    const env = {
+      MATHTS_COMPAT_DIST: join(fakeMathjs, 'subject-dist.mjs'),
+      MATHJS_ORACLE_NAMED_BINDINGS: JSON.stringify({ [file]: 'add' }),
+    };
+    const declaration = 'const add = math.add';
+    writeModule(
+      file,
+      `import math from '../src/defaultInstance.js';
+${declaration}
+console.log(add(), math.add(), math.create().add());`
+    );
+    const valid = runThroughLoader(file, env);
+    expect(valid.status, valid.stderr).toBe(0);
+    expect(valid.stdout.trim()).toBe('named default configured');
+    for (const source of ['', declaration + '\n' + declaration]) {
+      writeModule(file, source);
+      const result = runThroughLoader(file, env);
+      expect(result.status).not.toBe(0);
+      expect(result.stderr).toContain('Expected exactly one named oracle binding');
+    }
   });
 
   it('refuses a mathjs src import that is not redirected', () => {

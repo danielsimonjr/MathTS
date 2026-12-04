@@ -7,6 +7,11 @@
     "pending": 4,
     "failing": 0
   },
+  "namedBindings": {
+    "test/unit-tests/function/arithmetic/add.test.js": "add",
+    "test/unit-tests/function/arithmetic/gcd.test.js": "gcd",
+    "test/unit-tests/function/arithmetic/subtract.test.js": "subtract"
+  },
   "files": [
     "test/unit-tests/function/arithmetic/abs.test.js",
     "test/unit-tests/function/arithmetic/add.test.js",

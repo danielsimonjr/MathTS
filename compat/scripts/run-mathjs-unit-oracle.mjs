@@ -127,9 +127,19 @@ if (manifest.includedTests) {
   console.log(`[oracle ${suite}] Excluding "${title}". ${reason}`);
   mochaArgs.push('--grep', `^${escapeTitle(title)}$`, '--invert');
 }
+const namedBindings = manifest.namedBindings ?? {};
+for (const file of Object.keys(namedBindings)) {
+  if (!manifest.files.includes(file))
+    throw new Error(`Named binding file missing from suite: ${file}`);
+}
 const result = spawnSync(process.execPath, [...mochaArgs, ...manifest.files], {
   cwd: mathjsRoot,
-  env: { ...process.env, MATHTS_COMPAT_DIST: compatDist, MATHJS_SOURCE_ROOT: mathjsRoot },
+  env: {
+    ...process.env,
+    MATHTS_COMPAT_DIST: compatDist,
+    MATHJS_SOURCE_ROOT: mathjsRoot,
+    MATHJS_ORACLE_NAMED_BINDINGS: JSON.stringify(namedBindings),
+  },
   encoding: 'utf8',
   maxBuffer: 20 * 1024 * 1024,
 });
