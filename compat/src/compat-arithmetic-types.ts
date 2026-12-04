@@ -13,6 +13,7 @@ import type { BigNumber as CompatBigNumber } from './bignumber.js';
 import type { CollectionMatrix, MathArray } from './collection-types.js';
 import type { MathjsComplexValue } from './mathjs-complex-class.js';
 import type {
+  BridgeMatrix,
   PublicAbs,
   PublicAdd,
   PublicExp,
@@ -75,6 +76,8 @@ export type CompatPolynomialRoot = ((
 ) => (number | MathjsComplexValue)[]) &
   typeof polynomialRoot;
 
+type RoundingCollection = readonly unknown[] | BridgeMatrix;
+
 /** Rounding a scalar at every supplied decimal count follows the precision collection's shape. */
 export type CompatRounding = {
   (value: number, decimals: number[]): number[];
@@ -82,4 +85,8 @@ export type CompatRounding = {
   (value: number, decimals: CollectionMatrix<number>): CollectionMatrix<number>;
   (value: number | BigNumber, decimals: MathArray<number>): MathArray;
   (value: number | BigNumber, decimals: CollectionMatrix<number>): CollectionMatrix;
-} & TypedFunction;
+  // A collection of decimal counts is supported only when rounding a scalar.
+  <Args extends unknown[]>(
+    ...args: Args extends [RoundingCollection, RoundingCollection] ? never : Args
+  ): unknown;
+} & Pick<TypedFunction, keyof TypedFunction>;
