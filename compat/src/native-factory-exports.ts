@@ -48,6 +48,7 @@ import { instanceSymbols } from './instance-symbols.js';
 import { withQuantileTransformSignatures } from './g13-transforms.js';
 import { createCompatPartitionSelect as mathjsCreatePartitionSelect } from './compat-partition-select.js';
 import { createCompatFlatten as mathjsCreateFlatten } from './compat-flatten.js';
+import { createDet as scopedDet } from './mathjs-linalg/det-inv.js';
 import {
   createLusolve as scopedLusolve,
   createUsolve as scopedUsolve,
@@ -2502,7 +2503,9 @@ const multiplyDependencies: UnaryBundle<'createMultiply'> & {
   createMultiply: mathjsCreateMultiply,
 };
 
-const mathjsCreateDet: CompatFactoryExports['createDet'] = factories.createDet;
+const mathjsCreateDet: CompatFactoryExports['createDet'] = /* #__PURE__ */ projectFactory(
+  scopedDet
+) as CompatFactoryExports['createDet'];
 const detDependencies: UnaryBundle<'createDet'> & {
   divideScalarDependencies: typeof divideScalarDependencies;
   isZeroDependencies: typeof isZeroDependencies;

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { create, all } from '../src/index.js';
+import { create, all, detDependencies, sparse } from '../src/index.js';
 
 const math = create(all);
 const { eigs, fraction } = math;
@@ -13,6 +13,19 @@ describe('linalg mathjs 15.3 parity (#1791)', () => {
       ])
     ).toBe(-2);
     expect(math.det([[]])).toBe(1);
+  });
+
+  it('uses MathJS determinant rules in selected imports (#2517)', () => {
+    const selected = create(detDependencies);
+    expect(
+      selected.det([
+        [1e200, 0, 0],
+        [0, 1e200, 0],
+        [0, 0, 1e-200],
+      ])
+    ).toBe(Infinity);
+    expect(selected.det([[]])).toBe(1);
+    expect(() => selected.det(sparse([]))).toThrow(TypeError);
   });
 
   it('qr rejects sparse matrices', () => {
