@@ -342,7 +342,8 @@ export function createMathjsTypedError(
   name: string,
   args: ArrayLike<unknown>,
   signatures: DispatchSignature[],
-  tests: TypeTests
+  tests: TypeTests,
+  callerActual?: Pick<MathjsTypedErrorData, 'index' | 'actual'>
 ): TypeError & { data: MathjsTypedErrorData } {
   const fn = name || 'unnamed';
   const withData = (message: string, data: MathjsTypedErrorData) =>
@@ -361,7 +362,13 @@ export function createMathjsTypedError(
     if (next.length === 0) {
       const expected = expectedTypeOrder(fn, index, mergeExpected(matching, index));
       if (expected.length > 0) {
-        const actual = mathjsTypeNames(args[index], tests);
+        // A caller may register additional types. Its dispatcher records all
+        // matching names, including types absent from the default MathJS table.
+        const actual =
+          callerActual?.index === index &&
+          callerActual.actual?.some((type) => !TYPE_INDEX.has(type))
+            ? callerActual.actual
+            : mathjsTypeNames(args[index], tests);
         return withData(
           `Unexpected type of argument in function ${fn} (expected: ${expected.join(' or ')}, actual: ${actual.join(' | ')}, index: ${index})`,
           { category: 'wrongType', fn, index, actual, expected }
@@ -405,13 +412,8 @@ export interface TypedRegistryLike {
   _findType(name: string): { test: (value: unknown) => boolean };
 }
 
-/**
- * Make a typed registry throw the dispatch errors of mathjs 15.3.0. Every typed
- * function of the registry reads the handler at the moment of the failed call.
- *
- * @param typed - The registry to change.
- */
-export function installMathjsTypedErrors(typed: TypedRegistryLike): void {
+/** Read the registered MathJS type predicates without changing the supplied dispatcher. */
+export function mathjsRegistryTests(typed: Pick<TypedRegistryLike, '_findType'>): TypeTests {
   const tests = new Map<string, (value: unknown) => boolean>();
   for (const name of MATHJS_TYPE_ORDER) {
     try {
@@ -420,6 +422,17 @@ export function installMathjsTypedErrors(typed: TypedRegistryLike): void {
       // The registry does not have this type; no value has it.
     }
   }
+  return tests;
+}
+
+/**
+ * Make a typed registry throw the dispatch errors of mathjs 15.3.0. Every typed
+ * function of the registry reads the handler at the moment of the failed call.
+ *
+ * @param typed - The registry to change.
+ */
+export function installMathjsTypedErrors(typed: TypedRegistryLike): void {
+  const tests = mathjsRegistryTests(typed);
   const isArray = tests.get('Array');
   const isMatrix = tests.get('Matrix');
   typed.onMismatch = (name, args, signatures) => {

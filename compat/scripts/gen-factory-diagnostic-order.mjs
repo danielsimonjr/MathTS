@@ -62,6 +62,7 @@ async function generate() {
     'createRangeTransform',
     'createReshape',
     'createRightArithShift',
+    'createRightLogShift',
     'createSchur',
     'createSign',
     'createSolveODE',

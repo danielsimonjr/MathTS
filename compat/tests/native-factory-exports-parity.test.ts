@@ -64,20 +64,30 @@ describe('native compatibility dependency bundles', () => {
   });
 
   it('handles zero BigNumber operands in selected collection logical shifts', () => {
-    // mathjs 15.3.0 (#3806, #3808) removed the equalScalar dependency of the logical
-    // shifts; in a bundle that loads no BigNumber equalScalar signature, its isZero cannot
-    // see a BigNumber, so the oracle itself can no longer shift a matrix by a BigNumber
-    // zero. The scalar-by-BigNumber rejection and the zero-shift results are unchanged.
-    const actual = create({
-      rightLogShiftDependencies: compat.rightLogShiftDependencies,
-      bignumberDependencies: compat.bignumberDependencies,
-    });
-    const call = (name: string, ...args: unknown[]) =>
-      Reflect.apply(Reflect.get(actual, name), actual, args);
-    const zero = call('bignumber', 0);
-    expect(() => call('rightLogShift', [1, 2], call('bignumber', 1))).toThrow(TypeError);
-    expect(call('rightLogShift', [1, 2], zero)).toEqual([1, 2]);
-    expect(call('rightLogShift', zero, [1, 2])).toEqual([0, 0]);
+    const selected = (api: object) =>
+      Reflect.get(
+        api,
+        'create'
+      )({
+        rightLogShiftDependencies: Reflect.get(api, 'rightLogShiftDependencies'),
+        bignumberDependencies: Reflect.get(api, 'bignumberDependencies'),
+      });
+    const actual = selected(compat);
+    const expected = selected(oracle);
+    const zero = actual.bignumber(0);
+    let expectedError: unknown;
+    try {
+      expected.rightLogShift([1, 2], expected.bignumber(0));
+    } catch (error) {
+      expectedError = error;
+    }
+    expect(expectedError).toBeInstanceOf(TypeError);
+    expect(() => actual.rightLogShift([1, 2], zero)).toThrow((expectedError as Error).message);
+    expect(() => actual.rightLogShift([1, 2], actual.bignumber(1))).toThrow(TypeError);
+    const result = actual.rightLogShift(zero, [1, 2]);
+    expect(result).toHaveLength(2);
+    expect(result[0]).toBe(zero);
+    expect(result[1]).toBe(zero);
   });
 
   it('computes selected matrix exponentials and numeric zeta values', () => {
