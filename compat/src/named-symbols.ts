@@ -1,5 +1,4 @@
 import { namedUnitClass } from './named-instance-exports.js';
-import type { CollectionMatrix, MathGeneric } from './collection-types.js';
 import type { BigNumber as CompatBigNumber } from './bignumber.js';
 import type { MathjsComplexValue } from './mathjs-complex-class.js';
 import type { UnitInstance } from '@danielsimonjr/mathts-core';
@@ -34,8 +33,6 @@ const compatIndex: (typeof instanceSymbols)['Index'] = instanceSymbols.Index;
 type compatIndex = CompatIndexToken;
 const compatIndexError: (typeof instanceSymbols)['IndexError'] = instanceSymbols.IndexError;
 const compatIndexNode: (typeof instanceSymbols)['IndexNode'] = instanceSymbols.IndexNode;
-const compatMatrix: (typeof instanceSymbols)['Matrix'] = instanceSymbols.Matrix;
-type compatMatrix<T = MathGeneric> = CollectionMatrix<T>;
 const compatNode: (typeof instanceSymbols)['Node'] = instanceSymbols.Node;
 const compatObjectNode: (typeof instanceSymbols)['ObjectNode'] = instanceSymbols.ObjectNode;
 const compatOperatorNode: (typeof instanceSymbols)['OperatorNode'] = instanceSymbols.OperatorNode;
@@ -50,6 +47,8 @@ const compatSpa: (typeof instanceSymbols)['Spa'] = instanceSymbols.Spa;
 const compatSymbolNode: (typeof instanceSymbols)['SymbolNode'] = instanceSymbols.SymbolNode;
 const compatUnit: (typeof instanceSymbols)['Unit'] = namedUnitClass;
 type compatUnit = UnitInstance;
+
+export { Matrix } from './instance-symbols.js';
 
 /** The name, scale, and scientific notation flag of an individual unit prefix. */
 export type { PrefixDef as UnitPrefix } from '@danielsimonjr/mathts-core/internal';
@@ -129,7 +128,6 @@ export {
   compatIndex as Index,
   compatIndexError as IndexError,
   compatIndexNode as IndexNode,
-  compatMatrix as Matrix,
   compatNode as Node,
   compatObjectNode as ObjectNode,
   compatOperatorNode as OperatorNode,

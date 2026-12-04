@@ -1,5 +1,6 @@
 import type { TypedFunction, UnitInstance } from '@danielsimonjr/mathts-core';
 import type { BridgeMatrix, median, mode } from '@danielsimonjr/mathts-functions';
+import type { Matrix } from './instance-symbols.js';
 import type { BigNumber } from './bignumber.js';
 import type {
   CollectionMatrix,
@@ -26,8 +27,7 @@ type PositiveIntegerAxis<Axis extends MeanAxis> = Axis extends number
   : never;
 
 type MatrixMeanResult<T extends MathScalarType, Axis extends MeanAxis> =
-  | CollectionMatrix<MeanScalar<T>>
-  | ([Axis] extends [PositiveIntegerAxis<Axis>] ? never : MeanScalar<T>);
+  Matrix<MeanScalar<T>> | ([Axis] extends [PositiveIntegerAxis<Axis>] ? never : MeanScalar<T>);
 
 /** Mean preserves decimal and unit values and reduces the rank along a selected axis. */
 export type CompatMean = {
