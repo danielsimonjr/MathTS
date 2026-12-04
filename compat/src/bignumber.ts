@@ -964,23 +964,25 @@ for (const op of ['add', 'subtract', 'multiply', 'divide'] as const) {
     ...Object.getOwnPropertyDescriptor(decimalPrototype, op),
     value(this: CompatBigNumber, arg: ConstructorParameters<typeof NativeBigNumber>[0]) {
       const right = arg instanceof CompatBigNumber ? arg : undefined;
+      let ctor: typeof CompatBigNumber | undefined;
+      let leftHole = hasSingleCoefficientHole(this.d);
       if (
-        op === 'multiply' &&
-        hasValidLeadingCoefficientHole(this.d) &&
+        op !== 'divide' &&
         right?.d?.[0] &&
+        hasValidLeadingCoefficientHole(this.d) &&
         (this.s === 1 || this.s === -1) &&
         (right.s === 1 || right.s === -1) &&
         !(right.d as (number | undefined)[]).includes(undefined)
       ) {
-        const Ctor = this.constructor as typeof CompatBigNumber;
-        if (right.e >= Ctor.minE && right.e <= Ctor.maxE) {
-          return new Ctor(this.s === right.s ? 0 : -0);
+        ctor = this.constructor as typeof CompatBigNumber;
+        if (right.e >= ctor.minE && right.e <= ctor.maxE) {
+          if (op === 'multiply') return new ctor(this.s === right.s ? 0 : -0);
+          leftHole = true;
         }
       }
-      const leftHole = hasSingleCoefficientHole(this.d);
       const rightHole = hasSingleCoefficientHole(right?.d);
       if (!leftHole && !rightHole) return Reflect.apply(ordinary, this, [arg]);
-      const Ctor = this.constructor as typeof CompatBigNumber;
+      const Ctor = ctor ?? (this.constructor as typeof CompatBigNumber);
       if (leftHole && rightHole) {
         // The receiving class clamps the right operand first. In range, two missing
         // words divide to NaN. Other operations treat the right word as signed zero.
