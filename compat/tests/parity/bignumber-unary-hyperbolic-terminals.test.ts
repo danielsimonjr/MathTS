@@ -51,6 +51,10 @@ it.each([1, 64, 1050])(
       expect(expected.constructor).toBe(operandOwned.includes(name) ? B : referenceCtor);
       expect(r).not.toBe(x);
     };
+    compare('acosh', '1', '0');
+    for (const negative of ['-1e-1000', '-1', '-1e1000']) compare('acosh', negative, 'NaN');
+    compare('atanh', '-1', '-Infinity');
+    compare('atanh', '1', 'Infinity');
     for (const name of [...operandOwned, ...instanceOwned]) compare(name, 'NaN', 'NaN');
     for (const text of ['-Infinity', '-0', '0', 'Infinity']) {
       const infinite = text.endsWith('Infinity');

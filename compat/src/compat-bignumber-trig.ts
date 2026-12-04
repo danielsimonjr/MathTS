@@ -218,8 +218,14 @@ export function createCompatBigNumberTrigWrap(
     const resultCtor = ownedByOperand ? operandCtor : instanceCtor;
     const text = compatDecimalText(operand);
     if (text === 'NaN' && compute.propagateNaN) return new resultCtor(NaN);
-    if (compute.terminalMethod && /^(?:-?0|-?Infinity)$/.test(text)) {
-      const result = NativeBigNumber.from(text)[compute.terminalMethod]();
+    const method = compute.terminalMethod;
+    if (
+      method &&
+      (/^(?:-?0|-?Infinity)$/.test(text) ||
+        (method === 'acosh' && (text.startsWith('-') || /^1(?:e\+0)?$/.test(text))) ||
+        (method === 'atanh' && /^-?1(?:e\+0)?$/.test(text)))
+    ) {
+      const result = NativeBigNumber.from(text)[method]();
       // Native decimals canonicalize zero. Odd functions preserve its sign.
       return new resultCtor(text === '-0' && result.isZero() ? '-0' : result);
     }
