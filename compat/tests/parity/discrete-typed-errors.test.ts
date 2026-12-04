@@ -182,7 +182,15 @@ it('matches named quantileSeq diagnostics with the compatibility signatures', ()
     expect(errorShape(compat.quantileSeq, args)).toEqual(expected);
     expect(errorShape(compat.default.quantileSeq, args)).toEqual(expected);
   }
-  expect(Reflect.apply(compat.quantileSeq, undefined, [new Float64Array([1, 2]), 0.5])).toBe(1.5);
+  const full = compat.create(compat.all);
+  const expectedSignatures = Object.keys(Reflect.get(mathjs.quantileSeq, 'signatures'));
+  for (const quantileSeq of [compat.quantileSeq, compat.default.quantileSeq, full.quantileSeq]) {
+    expect(Object.keys(Reflect.get(quantileSeq, 'signatures'))).toEqual(expectedSignatures);
+    for (const input of [new Float64Array([1, 2]), new Float32Array([1, 2])]) {
+      expect(Reflect.apply(quantileSeq, undefined, [input, 0.5])).toBe(1.5);
+      expect(Array.from(input)).toEqual([1, 2]);
+    }
+  }
 });
 
 it('exposes the MathJS isPrime signatures for scalar and collection calls', () => {
