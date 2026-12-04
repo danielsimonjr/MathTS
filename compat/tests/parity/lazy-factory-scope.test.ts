@@ -120,3 +120,35 @@ it.each(solverNames)('defers the %s factory until its expression binding is read
     expect(builds).toBe(2);
   }
 });
+
+it.each(instances)('keeps an imported format factory lazy until its first direct read', (make) => {
+  const math = make();
+  let builds = 0;
+  math.import(
+    customFactory(math, 'format', [], () => {
+      ++builds;
+      return (value: number) => `first ${value}`;
+    }),
+    { override: true }
+  );
+  expect(builds).toBe(0);
+  math.config({ precision: 43 });
+  expect(builds).toBe(0);
+  expect(math.format(4)).toBe('first 4');
+  expect(math.format(5)).toBe('first 5');
+  expect(builds).toBe(1);
+});
+
+it.each(instances)(
+  'uses a replacement format factory from an already compiled expression',
+  (make) => {
+    const math = make();
+    const replacement = (prefix: string) =>
+      customFactory(math, 'format', [], () => (value: number) => `${prefix} ${value}`);
+    math.import(replacement('first'), { override: true });
+    const compiled = math.compile('format(4)');
+    expect(compiled.evaluate()).toBe('first 4');
+    math.import(replacement('second'), { override: true });
+    expect(compiled.evaluate()).toBe('second 4');
+  }
+);
