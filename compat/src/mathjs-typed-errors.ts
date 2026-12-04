@@ -782,6 +782,15 @@ export function toMathjsTypedError(
   // matrices. ...`) is the final mathjs error; its data is the data of mathjs.
   if (MATRIX_HINT_MESSAGE.test(error.message)) return error;
   const { fn: name, index } = data;
+  // The signal adapters already list the exact match before its collection conversion.
+  if (
+    carried === data &&
+    index === 1 &&
+    data.category === 'tooFewArgs' &&
+    (name === 'freqz' || name === 'zpk2tf')
+  ) {
+    return error;
+  }
   if (typeof name !== 'string' || typeof index !== 'number' || !Array.isArray(data.expected)) {
     return error;
   }
