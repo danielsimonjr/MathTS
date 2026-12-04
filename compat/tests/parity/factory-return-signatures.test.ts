@@ -2,6 +2,8 @@ import * as compat from '@danielsimonjr/mathts-compat';
 import * as mathjs from 'mathjs';
 import { expect, it } from 'vitest';
 
+const mathjsFactories = mathjs as unknown as Record<string, (scope: object) => unknown>;
+
 interface CbrtDispatch {
   (value: number): number;
   (value: number, allRoots: true): { valueOf(): unknown };
@@ -10,7 +12,7 @@ interface CbrtDispatch {
 
 it('matches the signatures and numeric conversion of the directly constructed cbrt', () => {
   const actual = compat.createCbrt(compat.create(compat.all) as never) as unknown as CbrtDispatch;
-  const expected = mathjs.createCbrt(mathjs.create(mathjs.all) as never) as unknown as CbrtDispatch;
+  const expected = mathjsFactories.createCbrt(mathjs.create(mathjs.all)) as unknown as CbrtDispatch;
 
   expect(compat.createCbrt).toBe(compat.all.createCbrt);
   expect(Object.keys(actual.signatures)).toEqual(Object.keys(expected.signatures));
