@@ -77,3 +77,32 @@ describe('compat factory bundles', () => {
     expect(() => create({ answer })).toThrow(new TypeError('Factory, Object, or Array expected'));
   });
 });
+
+function missingDependencyOutcome(factory: (...args: never[]) => unknown) {
+  try {
+    Reflect.apply(factory, undefined, [{}]);
+  } catch (error) {
+    if (!(error instanceof Error)) throw error;
+    return [error.constructor, error.message, Object.keys(error)];
+  }
+  throw new Error('Expected a missing dependency error');
+}
+
+it('projects direct factory dependency errors through the same named and bundled factory', async () => {
+  const compat = await import('../src/index.js');
+  for (const name of [
+    'createAbs',
+    'createSin',
+    'createHypot',
+    'createFibonacciHeapClass',
+  ] as const) {
+    const native = compat[name];
+    const reference = Reflect.get(oracle, name) as typeof native;
+    expect(native).toBe(compat.all[name]);
+    if (name in compat.default) expect(Reflect.get(compat.default, name)).toBe(native);
+    expect(native.fn).toBe(reference.fn);
+    expect(native.dependencies).toEqual(reference.dependencies);
+    expect(Reflect.get(native, 'meta')).toEqual(Reflect.get(reference, 'meta'));
+    expect(missingDependencyOutcome(native)).toEqual(missingDependencyOutcome(reference));
+  }
+});
