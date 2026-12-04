@@ -1,4 +1,5 @@
 import { createCompatGamma } from './gamma.js';
+import { withMatrixConstructorSignatures } from './compat-matrix-factory.js';
 import { withShapeBigintDimensions, type ShapeRegistry } from './compat-shape-bigint.js';
 import {
   namedHasNumericValue,
@@ -880,7 +881,9 @@ export function createCompatInstance(
     complex: baseShims.complex,
     fraction: baseShims.fraction,
     bignumber: scopedBignumber,
-    matrix: withSparseFactoryTolerance(baseShims.matrix, readSparseTolerances, true),
+    matrix: withMatrixConstructorSignatures(
+      withSparseFactoryTolerance(baseShims.matrix, readSparseTolerances, true)
+    ),
     sparse: withSparseFactoryTolerance(baseShims.sparse, readSparseTolerances),
     // mathjs rejects a BigNumber symbolic order before the numeric kernel.
     // A real SparseMatrix (sparse() clones) reaches that check; a BigNumber
@@ -1211,44 +1214,28 @@ export function createCompatInstance(
     lgamma: namedLgamma,
     typeOf: withFixedArity('typeOf', 1, mathFunctions.typeOf),
     number: (() => {
+      const convert = (value: unknown) =>
+        typeof value === 'string' ? parseMathjsNumberLiteral(value) : mathFunctions.number(value);
       const number = Object.assign(
         mathFunctions.factory_compatBridge.createCompatTyped()('number', {
           '': () => 0,
-          'number | BigNumber | bigint | Fraction | Unit | string | Array | Matrix | null | boolean':
-            (value: unknown) =>
-              typeof value === 'string'
-                ? parseMathjsNumberLiteral(value)
-                : mathFunctions.number(value),
-          'Unit, Unit | string | boolean': (
+          'number | string | BigNumber | bigint | Fraction | Unit | null | boolean': convert,
+          'Unit, string | Unit | boolean': (
             value: { toNumeric(unit: unknown): unknown },
             unit: unknown
           ) => Number(value.toNumeric(typeof unit === 'boolean' ? String(unit) : unit)),
+          'Array | Matrix': convert,
         }),
         { fromJSON: (mathFunctions.number as { fromJSON?: unknown }).fromJSON }
       );
-      const wrapped = keepSurface(number, (...args: unknown[]) => {
+      delete number.signatures.boolean;
+      delete number.signatures['Unit,boolean'];
+      return keepSurface(number, (...args: unknown[]) => {
         const [value] = args;
         if (args.length === 1 && (isBigNumberLike(value) || isMathjsFraction(value))) {
           return mathFunctions.number(value);
         }
         return number(...args);
-      });
-      const signatures = number.signatures;
-      return Object.assign(wrapped, {
-        signatures: {
-          '': signatures[''],
-          number: signatures.number,
-          string: signatures.string,
-          BigNumber: signatures.BigNumber,
-          bigint: signatures.bigint,
-          Fraction: signatures.Fraction,
-          Unit: signatures.Unit,
-          null: signatures.null,
-          'Unit,string': signatures['Unit,string'],
-          'Unit,Unit': signatures['Unit,Unit'],
-          Array: signatures.Array,
-          Matrix: signatures.Matrix,
-        },
       });
     })(),
     numeric: createCompatNumeric(mathFunctions.numeric as (...args: unknown[]) => unknown),
