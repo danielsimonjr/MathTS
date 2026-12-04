@@ -16,7 +16,7 @@ import { toMathjsError } from './error-mapping.js';
 import { defineLazyTypedSurface } from './function-metadata.js';
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
 import { Complex, isUnit } from '@danielsimonjr/mathts-core';
-import { bigintToNumber } from '@danielsimonjr/mathts-core/internal';
+import { bigintToNumber, deepMap, isCollection } from '@danielsimonjr/mathts-core/internal';
 import { compatJsonTag } from './json-type-key.js';
 import {
   MATHJS_PREFIX_GROUPS,
@@ -386,11 +386,14 @@ export function wrapCompatUnitSources<T extends LocalUnitSources>(
     }
   );
   const { unit, createUnit, update } = sources;
-  const wrappedUnit = (...args: unknown[]) => {
+  const wrappedUnit = (...args: unknown[]): unknown => {
     try {
       if (args.length >= 2 && typeof args[1] === 'string') {
         rejectMathjsIncompatibleUnitToken(args[1]);
         args = [args[0], rewriteMathjsUnitString(args[1]), ...args.slice(2)];
+      }
+      if (args.length === 1 && isCollection(args[0])) {
+        return deepMap(args[0], (entry: unknown) => wrappedUnit(entry));
       }
       const unitArg = args[1];
       if (
