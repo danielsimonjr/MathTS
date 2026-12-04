@@ -350,6 +350,7 @@ try {
     ].join('\n');
     for (const [name, fixture] of [
       ['collections', 'collection-type-consumer.mts'],
+      ['vector-callbacks', 'vector-callback-type-consumer.mts'],
       ['expressions', 'expression-type-consumer.mts'],
       ['units', 'unit-type-consumer.mts'],
     ]) {
