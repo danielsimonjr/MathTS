@@ -238,3 +238,12 @@ it('exposes typed BigNumber conversion signatures in the named export and instan
   expect(actual.bignumber('1.23456').constructor).toBe(actual.BigNumber);
   expect(actual.BigNumber.precision).toBe(11);
 });
+
+it('resolves named function identities through the direct help signature', () => {
+  type HelpSignatures = Record<string, (search: unknown) => { toJSON(): unknown }>;
+  const signatures = (fn: object) => Reflect.get(fn, 'signatures') as HelpSignatures;
+  const actual = signatures(compat.help);
+  const expected = signatures(mathjs.help);
+  expect(Object.keys(actual)).toEqual(Object.keys(expected));
+  expect(actual.any(compat.add).toJSON()).toEqual(expected.any(mathjs.add).toJSON());
+});
