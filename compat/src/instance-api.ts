@@ -342,7 +342,8 @@ export function wireMathjsInstanceApi(
   bindParser: boolean,
   bindParse: boolean,
   constants: Record<string, () => unknown> = {},
-  defaultRandom: ReadonlySet<string> = new Set()
+  defaultRandom: ReadonlySet<string> = new Set(),
+  importedFactories: ImportableFactories = {}
 ): WiredCompatInstance {
   wiredInstances.add(instance);
   const brandHolder: object = Object.getPrototypeOf(instance) ?? instance;
@@ -541,7 +542,6 @@ export function wireMathjsInstanceApi(
       },
     });
   }
-  const importedFactories: ImportableFactories = {};
   const noopLoad = (): unknown => undefined;
   const internalImport = importFactory(
     instanceTyped as never,
