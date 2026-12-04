@@ -13,19 +13,28 @@ import {
 } from './mathjs-typed-errors.js';
 import { matrix } from './shims.js';
 
-function createVectorBuilder<T>(name: string, native: T): T {
+function createVectorBuilder<T extends object>(name: string, native: T): T {
   const typed = factory_compatBridge.createCompatTyped();
   typed.addTypes([{ name: 'identifier', test: isMathjsIdentifierValue }], 'string');
   installMathjsTypedErrors(typed as unknown as TypedRegistryLike);
+  // With mixed operands, MathJS converts the matrices to arrays.
+  typed.clearConversions();
+  typed.addConversion({
+    from: 'Matrix',
+    to: 'Array',
+    convert: (value) => (value as { toArray(): unknown }).toArray(),
+  });
+  const signatures = Reflect.get(native, 'signatures') as {
+    '...any': (vectors: unknown[]) => unknown;
+  };
   const assemble = createCompatMatrixFromRows(
-    native as (...args: unknown[]) => unknown,
+    (...vectors) => signatures['...any'](vectors),
     matrix,
     compatMatrixConstructors
   );
-  const build = typed(name, {
-    '...Array | Matrix': (vectors: unknown[]) => assemble(...vectors),
-  });
-  return setFunctionMetadata(build, 'length', 2) as T;
+  const buildVectors = (vectors: unknown[]) => assemble(...vectors);
+  const build = typed(name, { '...Array': buildVectors, '...Matrix': buildVectors });
+  return setFunctionMetadata(build, 'length', 2) as unknown as T;
 }
 
 /** Assemble rows using the native implementation and the MathJS result storage policy. */
