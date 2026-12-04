@@ -35,6 +35,7 @@ export const FACTORY_DIAGNOSTIC_ORDER: Readonly<Record<string, string>> = {
   createQuantileSeqTransform: 'c10b378249a56',
   createRangeTransform: 'b31049a78265',
   createRightArithShift: '32140',
+  createRightLogShift: '32140',
   createSchur: '6102435',
   createSign: '3012',
   createSolveODE: 'd1ca3970546b82e',

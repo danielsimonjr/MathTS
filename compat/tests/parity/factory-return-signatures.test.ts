@@ -132,3 +132,82 @@ it.each(['createIdentity', 'createOnes', 'createZeros'] as const)(
     }
   }
 );
+
+it('matches direct logical right-shift ordering and nested BigNumber rejection', () => {
+  type Shift = ((...args: unknown[]) => unknown) & Pick<ScalarDispatch, 'signatures'>;
+  const { createRightLogShift } = compat;
+  const actualScope = compat.create(compat.all);
+  const expectedScope = mathjs.create(mathjs.all);
+  const selectDependencies = (scope: object) =>
+    Object.fromEntries(
+      createRightLogShift.dependencies.map((key) => [key, Reflect.get(scope, key)])
+    );
+  const conversionSources = () =>
+    Reflect.get(
+      actualScope.typed,
+      '_findType'
+    )('number')?.conversionsTo?.map((conversion: { from: string }) => conversion.from);
+  const before = conversionSources();
+  expect(before).toContain('BigNumber');
+  const actual = createRightLogShift(selectDependencies(actualScope) as never) as unknown as Shift;
+  const expected = mathjsFactories.createRightLogShift(selectDependencies(expectedScope)) as Shift;
+  expect(createRightLogShift).toBe(compat.all.createRightLogShift);
+  expect(Object.keys(actual.signatures)).toEqual(Object.keys(expected.signatures));
+  expect(actual([4, 8], 1)).toEqual(expected([4, 8], 1));
+
+  for (const createOperands of [
+    (decimal: unknown) => [4, decimal],
+    (decimal: unknown) => [decimal, 1],
+    (decimal: unknown) => [decimal, decimal],
+    (decimal: unknown) => [[decimal], 2],
+    (decimal: unknown) => [[4, 8], decimal],
+    (decimal: unknown) => [decimal, [1, 2]],
+  ]) {
+    let expectedError: unknown;
+    try {
+      expected(...createOperands(expectedScope.bignumber(1)));
+    } catch (error) {
+      expectedError = error;
+    }
+    expect(expectedError).toBeInstanceOf(TypeError);
+    let actualError: unknown;
+    try {
+      actual(...createOperands(actualScope.bignumber(1)));
+    } catch (error) {
+      actualError = error;
+    }
+    expect(actualError).toBeInstanceOf(TypeError);
+    expect((actualError as Error).message).toBe((expectedError as Error).message);
+    expect((actualError as { data: unknown }).data).toEqual(
+      (expectedError as { data: unknown }).data
+    );
+  }
+  expect(conversionSources()).toEqual(before);
+
+  const box = { value: 8 };
+  for (const registry of [actualScope.typed, expectedScope.typed as typeof actualScope.typed]) {
+    registry.addType({ name: 'ShiftBox', test: (value: unknown) => value === box });
+    registry.addConversion({ from: 'ShiftBox', to: 'number', convert: () => box.value });
+  }
+  const custom = createRightLogShift(selectDependencies(actualScope) as never) as unknown as Shift;
+  const customOracle = mathjsFactories.createRightLogShift(
+    selectDependencies(expectedScope)
+  ) as Shift;
+  for (const operands of [
+    (decimal: unknown) => [4, decimal],
+    (decimal: unknown) => [decimal, box],
+    (decimal: unknown) => [box, decimal],
+  ]) {
+    let expectedError: unknown;
+    try {
+      customOracle(...operands(expectedScope.bignumber(1)));
+    } catch (error) {
+      expectedError = error;
+    }
+    expect(() => custom(...operands(actualScope.bignumber(1)))).toThrow(
+      (expectedError as Error).message
+    );
+  }
+  expect(custom(box, 1)).toBe(customOracle(box, 1));
+  expect(custom([box], 1)).toEqual(customOracle([box], 1));
+});

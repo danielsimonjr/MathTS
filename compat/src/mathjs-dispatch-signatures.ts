@@ -78,16 +78,12 @@ interface MathjsFractionLike {
 /** The decimal methods that the replacements call. */
 interface DecimalLike {
   isNegative(): boolean;
-  isZero(): boolean;
   isInteger(): boolean;
   toNumber(): number;
 }
 
 interface MatrixLike {
-  clone(): unknown;
-  map(callback: (value: unknown) => unknown, skipZeros?: boolean): unknown;
   size(): number[];
-  storage(): string;
   toArray(): unknown[];
   valueOf(): unknown;
 }
@@ -197,28 +193,6 @@ function flattenDeep(value: unknown, out: unknown[] = []): unknown[] {
   }
   return out;
 }
-
-/**
- * `rightLogShift` of a matrix and a BigNumber. mathjs 15.3.0 lists BigNumber as a
- * scalar of the matrix signatures but has no scalar signature for it, so a zero
- * count copies the matrix and any other count fails on the first element.
- */
-const logShiftMatrixByDecimal =
-  (skipZeros: boolean): Replacement =>
-  (context) =>
-  (x: MatrixLike, y: DecimalLike) =>
-    y.isZero() ? x.clone() : x.map((value) => context.call('rightLogShift', value, y), skipZeros);
-
-const logShiftDecimalByMatrix: Replacement = (context) => (x: DecimalLike, y: MatrixLike) => {
-  const size = y.size();
-  const storage = y.storage();
-  if (x.isZero()) return context.call('zeros', size, storage);
-  // A zero-row array loses its column count when converted back to a matrix.
-  if (size[0] === 0) return context.call('zeros', size, 'dense');
-  return (context.call('matrix', y.toArray()) as MatrixLike).map((value) =>
-    context.call('rightLogShift', x, value)
-  );
-};
 
 function isOneDimensional(array: unknown[]): boolean {
   return !array.some((entry) => Array.isArray(entry));
@@ -452,19 +426,7 @@ const SIGNATURE_EDITS: Readonly<Record<string, SignatureEdit>> = {
   },
   leftShift: { order: SHIFT_ORDER },
   rightArithShift: { order: SHIFT_ORDER },
-  rightLogShift: {
-    order: SHIFT_ORDER,
-    replace: {
-      'DenseMatrix,BigNumber': logShiftMatrixByDecimal(false),
-      'SparseMatrix,BigNumber': logShiftMatrixByDecimal(true),
-      'Array,BigNumber': (context) => (x: unknown[], y: unknown) =>
-        (context.call('rightLogShift', context.call('matrix', x), y) as MatrixLike).valueOf(),
-      'BigNumber,DenseMatrix': logShiftDecimalByMatrix,
-      'BigNumber,SparseMatrix': logShiftDecimalByMatrix,
-      'BigNumber,Array': (context) => (x: unknown, y: unknown[]) =>
-        (context.call('rightLogShift', x, context.call('matrix', y)) as MatrixLike).valueOf(),
-    },
-  },
+  rightLogShift: { order: SHIFT_ORDER },
   fix: {
     replace: {
       Fraction: () => (x: MathjsFractionLike) => (x.s < 0n ? x.ceil() : x.floor()),
@@ -657,6 +619,15 @@ export function editSignatureTable(args: unknown[], context: SignatureContext): 
     }
   }
 
+  if (name === 'rightLogShift') {
+    // MathJS binds number and BigNumber to the same collection implementation.
+    // Recursive scalar calls handle the unsupported BigNumber shift count.
+    const callbacks = new Map(entries);
+    entries = entries.map(([signature, implementation]) => [
+      signature,
+      callbacks.get(signature.replace('BigNumber', 'number')) ?? implementation,
+    ]);
+  }
   if (edit.drop) {
     const drop = new Set(edit.drop);
     entries = entries.filter(([signature]) => !drop.has(signature));

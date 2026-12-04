@@ -11,7 +11,14 @@ import type { MathJSConfig } from './config-types.js';
 import { mathjsFractionClass } from './mathjs-fraction-class.js';
 import { compatFractionFnExport } from './mathjs-compat-fraction.js';
 import { createTyped as createMathjsRegistry } from './mathjs-linalg/typed.js';
-import { installMathjsFactoryTypedErrors, toMathjsTypedError } from './mathjs-typed-errors.js';
+import {
+  installMathjsFactoryTypedErrors,
+  toMathjsTypedError,
+  createMathjsTypedError,
+  mathjsRegistryTests,
+  type TypedRegistryLike,
+  type DispatchSignature,
+} from './mathjs-typed-errors.js';
 import { CompatComplexBase } from './mathjs-complex-prototype.js';
 import { type BigNumber as NativeBigNumber, type Complex } from '@danielsimonjr/mathts-core';
 import { compatTrigSignatures } from './complex-trig-signatures.js';
@@ -192,7 +199,9 @@ function withSelectedSignatureEdits<
         apply: (target, receiver, args) =>
           Reflect.apply(target, receiver, editSignatureTable(args, context)),
       });
-      return native({ ...scope, typed });
+      return native.fn === 'rightLogShift'
+        ? createDirectLogicalShift(native, scope, typed)
+        : native({ ...scope, typed });
     },
     native.meta
   ) as unknown as Factory;
@@ -1246,8 +1255,75 @@ const rightArithShiftDependencies: UnaryBundle<'createRightArithShift'> & {
   createRightArithShift: mathjsCreateRightArithShift,
 };
 
+function createDirectLogicalShift(
+  native: (scope: Record<string, unknown>) => unknown,
+  scope: Record<string, unknown>,
+  registry: (...args: unknown[]) => unknown
+) {
+  const numberType = Reflect.get(registry, '_findType')?.('number');
+  const acceptsDecimals = numberType?.conversionsTo?.some(
+    (conversion: { from: string }) => conversion.from === 'BigNumber'
+  );
+  if (!acceptsDecimals) return native({ ...scope, typed: registry });
+
+  type ShiftRow = DispatchSignature & {
+    test(args: unknown[]): boolean;
+    implementation: (...args: unknown[]) => unknown;
+  };
+  const tests = mathjsRegistryTests(registry as unknown as TypedRegistryLike);
+  let diagnosticRows: ShiftRow[] | undefined;
+  const guard = (fn: (...args: unknown[]) => unknown) =>
+    new Proxy(fn, {
+      apply(target, receiver, args) {
+        if (
+          args.length === 2 &&
+          args.some((arg) => arg?.isBigNumber === true) &&
+          args.every((arg) => !Array.isArray(arg) && !arg?.isMatrix)
+        ) {
+          // The native dispatcher also converts BigNumber and Fraction to number.
+          // Keep every caller-defined row when diagnosing this scalar decimal call.
+          diagnosticRows ??= (
+            Reflect.get(fn, '_typedFunctionData').signatures as ShiftRow[]
+          ).filter((row) =>
+            row.params.every((param) =>
+              param.types.every(
+                ({ conversion }) =>
+                  conversion?.to !== 'number' ||
+                  (conversion.from !== 'BigNumber' && conversion.from !== 'Fraction')
+              )
+            )
+          );
+          const match = diagnosticRows.find((row) => row.test(args));
+          if (match) return Reflect.apply(match.implementation, receiver, args);
+          const callerError = Reflect.get(registry, 'createError')(
+            'rightLogShift',
+            args,
+            diagnosticRows
+          );
+          throw createMathjsTypedError(
+            'rightLogShift',
+            args,
+            diagnosticRows,
+            tests,
+            callerError.data
+          );
+        }
+        return Reflect.apply(target, receiver, args);
+      },
+    });
+  const typed = new Proxy(registry, {
+    get(target, key, receiver) {
+      const method = Reflect.get(target, key, receiver);
+      if (key !== 'referToSelf') return method;
+      return (build: (self: typeof target) => unknown) =>
+        method((self: typeof target) => build(guard(self)));
+    },
+  });
+  return guard(native({ ...scope, typed }) as typeof registry);
+}
+
 const mathjsCreateRightLogShift: CompatFactoryExports['createRightLogShift'] =
-  factories.createRightLogShift;
+  /* #__PURE__ */ withSelectedSignatureEdits(factories.createRightLogShift);
 const rightLogShiftDependencies: UnaryBundle<'createRightLogShift'> & {
   DenseMatrixDependencies: typeof DenseMatrixDependencies;
   isZeroDependencies: typeof isZeroDependencies;
