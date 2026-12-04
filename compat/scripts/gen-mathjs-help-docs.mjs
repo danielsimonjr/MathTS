@@ -72,11 +72,43 @@ async function generate() {
     schema,
     ...values.map((value) => (Array.isArray(value) ? value.map(encodeText) : encodeText(value))),
   ]);
+  // A token is '@' followed by one base-36 digit. Reserve '@@' for a literal '@'.
+  const wordCounts = new Map();
+  for (const value of [...texts, ...entries.flatMap((row) => row.slice(2).flat())]) {
+    if (typeof value !== 'string') continue;
+    for (const word of value.match(/[A-Za-z]{4,}/g) ?? []) {
+      wordCounts.set(word, (wordCounts.get(word) ?? 0) + 1);
+    }
+  }
+  const words = Array.from(wordCounts, ([word, count]) => ({
+    word,
+    saved: count * (word.length - 2) - word.length - 3,
+  }))
+    .filter(({ saved }) => saved > 0)
+    .sort((a, b) => b.saved - a.saved)
+    .slice(0, 36)
+    .map(({ word }) => word);
+  const tokens = new Map(words.map((word, index) => [word, '@' + index.toString(36)]));
+  const packWords = (value) =>
+    typeof value === 'string'
+      ? value.replace(/@|[A-Za-z]{4,}/g, (word) => (word === '@' ? '@@' : (tokens.get(word) ?? word)))
+      : value;
+  const packedEntries = entries.map(([name, schema, ...values]) => [
+    name,
+    schema,
+    ...values.map((value) => (Array.isArray(value) ? value.map(packWords) : packWords(value))),
+  ]);
   // Keep JSON quotes as-is inside a raw template. Escape its two delimiter sequences in JSON.
-  const packed = JSON.stringify({ fields, categories, texts, entries })
+  const packed = JSON.stringify({
+    fields,
+    categories,
+    texts: texts.map(packWords),
+    words,
+    entries: packedEntries,
+  })
     .replaceAll('`', '\\u0060')
     .replaceAll('${', '\\u0024{');
-  return `const data = /* #__PURE__ */ (() => JSON.parse(String.raw\`${packed}\`))() as {\n  fields: string[][];\n  categories: string[];\n  texts: string[];\n  entries: [string, number | string, ...unknown[]][];\n};\n\nexport default data;\n`;
+  return `const data = /* #__PURE__ */ (() => JSON.parse(String.raw\`${packed}\`))() as {\n  fields: string[][];\n  categories: string[];\n  texts: string[];\n  words: string[];\n  entries: [string, number | string, ...unknown[]][];\n};\n\nexport default data;\n`;
 }
 
 await runGenerator(output, generate, 'gen-mathjs-help-docs.mjs');

@@ -1,7 +1,12 @@
 import data from './mathjs-docs-15.3.0.generated.js';
 
 function unpackText(value: unknown): unknown {
-  return typeof value === 'number' ? data.texts[value] : value;
+  const text = typeof value === 'number' ? data.texts[value] : value;
+  return typeof text === 'string'
+    ? text.replace(/@([@\da-z])/g, (_token, code: string) =>
+        code === '@' ? '@' : data.words[parseInt(code, 36)]
+      )
+    : text;
 }
 
 function unpackHelpDocs(): Record<string, unknown> {
