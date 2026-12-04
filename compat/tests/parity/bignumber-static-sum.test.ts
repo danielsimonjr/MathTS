@@ -1,4 +1,4 @@
-import { expect, it } from 'vitest';
+import { expect, it, vi } from 'vitest';
 import { BigNumber as NativeBigNumber } from '@danielsimonjr/mathts-core';
 import * as compat from '@danielsimonjr/mathts-compat';
 import * as mathjs from 'mathjs';
@@ -148,5 +148,56 @@ it('defers later zero and nonfinite terms under custom exponent bounds', () => {
       'Unexpected fallback'
     );
     expect(actual.sum(...inputs).valueOf()).toBe(expected.sum(...inputs).valueOf());
+  }
+});
+
+it('aligns decimal words exactly through the precision-dependent cutoff', () => {
+  for (const precision of [7, 8]) {
+    const wordGap = Math.ceil(precision / 7) + 1;
+    for (const rounding of [0, 1, 2, 3, 4, 5, 6, 7, 8] as const) {
+      const settings = { precision, rounding };
+      const actual = compat.create(compat.all).BigNumber;
+      actual.set(settings);
+      const expected = Reflect.get(mathjs, 'BigNumber').clone(settings);
+      for (const order of [-29, -1, 0, 6]) {
+        for (const sign of ['', '-']) {
+          const small = sign + '1.23456785e' + order;
+          const exponent = order + 7 * wordGap;
+          const inputs = ['1e' + exponent, small, '-1e' + exponent];
+          const native = factory_compatBridge.sumDecimal(actual, inputs, nativeOnly);
+          expect(new actual(native).valueOf()).toBe(expected.sum(...inputs).valueOf());
+          expect(actual.sum(...inputs).valueOf()).toBe(
+            new expected(small).toSD(precision, rounding).valueOf()
+          );
+
+          const distant = ['1e' + (exponent + 7), small, '-1e' + (exponent + 7)];
+          expect(() => factory_compatBridge.sumDecimal(actual, distant, nativeOnly)).toThrow(
+            'Unexpected fallback'
+          );
+          expect(actual.sum(...distant).valueOf()).toBe(expected.sum(...distant).valueOf());
+        }
+      }
+    }
+  }
+});
+
+it('restores native precision and retries Decimal alignment when the engine rejects a coefficient', () => {
+  const precision = NativeBigNumber.precision;
+  const add = vi.spyOn(NativeBigNumber.prototype, 'add').mockImplementationOnce(() => {
+    throw new RangeError('Maximum BigInt size exceeded');
+  });
+  try {
+    const reference = new Proxy(Decimal, {
+      get(target, key, receiver) {
+        if (key === 'clone') expect(NativeBigNumber.precision).toBe(precision);
+        return Reflect.get(target, key, receiver);
+      },
+    });
+    const inputs = ['1e14', '0.125', '-1e14'];
+    expect(factory_compatBridge.sumDecimal(compat.BigNumber, inputs, reference)).toBe('0.125');
+    expect(add).toHaveBeenCalled();
+    expect(NativeBigNumber.precision).toBe(precision);
+  } finally {
+    add.mockRestore();
   }
 });
