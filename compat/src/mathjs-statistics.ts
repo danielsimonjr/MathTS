@@ -1,6 +1,6 @@
 /**
  * The statistics functions of mathjs 15.3.0 (#1788): `min`, `max`, `sum`, `prod`,
- * `mean`, `median`, `mad`, `variance`, `std`, `cumsum`, `quantileSeq`, `corr`.
+ * `mean`, `median`, `variance`, `std`, `cumsum`, `quantileSeq`, `corr`.
  *
  * The native reductions differ from mathjs by design: they validate a dimension
  * argument first, they reduce `prod` and `median` along a dimension, they use a
@@ -307,7 +307,6 @@ const STATISTICS_NAMES = [
   'prod',
   'mean',
   'median',
-  'mad',
   'variance',
   'std',
   'cumsum',
@@ -762,35 +761,6 @@ export function mathjsStatisticsOverrides(
           }
           return all(args);
         },
-      });
-    },
-
-    mad: (resolve) => {
-      const typed = typedOf(resolve);
-      const abs = dep(resolve, 'abs');
-      const map = dep(resolve, 'map');
-      const median = dep(resolve, 'median');
-      const subtract = dep(resolve, 'subtract');
-
-      function all(input: Collection): unknown {
-        const array = flatten(input.valueOf());
-        if (array.length === 0) {
-          throw new Error('Cannot calculate median absolute deviation (mad) of an empty array');
-        }
-        try {
-          const med = median(array);
-          return median(map(array, (value: unknown) => abs(subtract(value, med))));
-        } catch (err) {
-          if (err instanceof TypeError && err.message.includes('median')) {
-            throw new TypeError(err.message.replace('median', 'mad'));
-          }
-          throw improveErrorMessage(resolve, err, 'mad');
-        }
-      }
-
-      return typed('mad', {
-        'Array | Matrix': all,
-        '...': (args: unknown[]) => all(args),
       });
     },
 

@@ -232,6 +232,7 @@ export function bindKernelFunction(
       'equalText',
       'fft',
       'ifft',
+      'mad',
       'mode',
       'num',
       'den',

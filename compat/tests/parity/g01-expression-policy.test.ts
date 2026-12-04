@@ -210,3 +210,30 @@ it('matches MathJS evaluate arity while exposing the explicit policy API', async
     }
   }
 });
+
+it('exposes MathJS evaluate signatures with their individual scope behavior', async () => {
+  const shim = await import('@danielsimonjr/mathts-compat');
+  const oracle = await import('mathjs');
+  for (const [actual, expected] of [
+    [shim, oracle],
+    [shim.create(shim.all), oracle.create(oracle.all)],
+  ] as const) {
+    const signatures = Reflect.get(actual.evaluate, 'signatures');
+    const reference = Reflect.get(expected.evaluate, 'signatures');
+    expect(Object.keys(signatures)).toEqual(Object.keys(reference));
+    const evaluate = (api: typeof actual | typeof expected, key: string) => {
+      const direct = Reflect.get(api.evaluate, 'signatures')[key];
+      const [type, scopeType] = key.split(',');
+      const scope = scopeType === 'Map' ? new Map([['x', 4]]) : { x: 4 };
+      if (type === 'string') return direct(scopeType ? 'x + 2' : '4 + 2', scope);
+      const expressions = scopeType ? ['x + 2', 'x = 3', 'x + 2'] : ['x = 3', 'x + 2'];
+      const input = type === 'Array' ? expressions : api.matrix(expressions);
+      return direct(input, scope).valueOf();
+    };
+    expect(() => signatures.string('x', { x: 3 })).toThrow('Undefined symbol x');
+    for (const key of Object.keys(reference)) {
+      expect(signatures[key].length).toBe(reference[key].length);
+      expect(evaluate(actual, key)).toEqual(evaluate(expected, key));
+    }
+  }
+});
