@@ -29,6 +29,7 @@ import type {
 import type { CompatConcat } from './compat-concat-types.js';
 import type * as Arithmetic from './compat-arithmetic-types.js';
 import { defaultInstanceMember } from './named-instance-exports.js';
+import { setLazySignatures } from './function-metadata.js';
 
 type AnyFunction = (this: unknown, ...args: unknown[]) => unknown;
 
@@ -62,7 +63,16 @@ function forward<T>(name: string, functionName = name): T {
     getOwnPropertyDescriptor: (fn, key) => {
       if (key === 'name') return Reflect.getOwnPropertyDescriptor(fn, key);
       if (key === 'prototype') return undefined;
-      const descriptor = Reflect.getOwnPropertyDescriptor(member(), key);
+      const resolved = member();
+      const descriptor = Reflect.getOwnPropertyDescriptor(resolved, key);
+      if (key === 'signatures' && descriptor?.set === setLazySignatures) {
+        return {
+          configurable: true,
+          enumerable: descriptor.enumerable,
+          writable: true,
+          value: Reflect.get(resolved, key),
+        };
+      }
       // A proxy may only report a key of its target as non-configurable.
       return descriptor ? { ...descriptor, configurable: true } : undefined;
     },

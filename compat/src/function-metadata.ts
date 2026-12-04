@@ -32,6 +32,11 @@ export function copyDispatchProperties(target: object, source: object): void {
   }
 }
 
+/** Materialize a lazy public signature table when the caller replaces it. */
+export function setLazySignatures(this: object, value: unknown): void {
+  Object.defineProperty(this, 'signatures', { value, writable: true });
+}
+
 /** Expose typed metadata without loading the dispatch table until it is accessed. */
 export function defineLazyTypedSurface(target: object, resolve: () => object): void {
   for (const key of ['signatures', '_typedFunctionData']) {
@@ -39,12 +44,7 @@ export function defineLazyTypedSurface(target: object, resolve: () => object): v
       configurable: true,
       enumerable: key === 'signatures',
       get: () => (resolve() as Record<string, unknown>)[key],
-      set:
-        key === 'signatures'
-          ? function (this: object, value: unknown) {
-              Object.defineProperty(this, key, { value, writable: true });
-            }
-          : undefined,
+      set: key === 'signatures' ? setLazySignatures : undefined,
     });
   }
 }
