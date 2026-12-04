@@ -4,6 +4,7 @@ export default defineConfig({
   entry: [
     'src/index.ts',
     'src/subpath-evaluate.ts',
+    'src/matrix/kron-arrays.ts',
     'src/statistics/ordered-reductions.ts',
     'src/scalar-batch-parallel.ts',
     'src/scalar-batch.worker.ts',
