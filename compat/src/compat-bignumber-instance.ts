@@ -275,6 +275,11 @@ export function createInstanceBigNumberClass(
     constructor(...args: ConstructorParameters<typeof CompatBigNumber>) {
       readPrecision();
       super(...args);
+      Reflect.set(
+        this,
+        'constructor',
+        new.target.prototype === Decimal.prototype ? Callable : new.target
+      );
     }
   }
   factory_compatBridge.installDecimalConstructorSettings(
@@ -317,11 +322,7 @@ export function createInstanceBigNumberClass(
   installScopedDecimalMethods();
 
   const Callable = callableWithoutNew(Decimal) as unknown as InstanceBigNumberCtor;
-  Object.defineProperty(Decimal.prototype, 'constructor', {
-    value: Callable,
-    writable: true,
-    configurable: true,
-  });
+  Reflect.deleteProperty(Decimal.prototype, 'constructor');
   for (const [name, value] of Object.entries({
     type: 'BigNumber',
     isBigNumber: true,
