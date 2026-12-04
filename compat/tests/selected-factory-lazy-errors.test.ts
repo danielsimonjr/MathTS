@@ -1,3 +1,5 @@
+import { BigNumber as NativeBigNumber } from '@danielsimonjr/mathts-core';
+import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
 import * as mathjs from 'mathjs';
 import { expect, it } from 'vitest';
 import { all, create, factory } from '../src/index.js';
@@ -54,6 +56,45 @@ it('preserves the dependency order declared by a user factory with the same name
   const actual = create({ custom: factory('sqrtm', dependencies, () => 1) });
   const expected = mathjs.create({ custom: mathjs.factory('sqrtm', dependencies, () => 1) });
   expect(readError(actual, 'sqrtm').message).toBe(readError(expected, 'sqrtm').message);
+});
+
+it('keeps selected custom factory products by identity, including built-in names', () => {
+  const product = () => 42;
+  for (const name of ['customProduct', 'simplify']) {
+    const actual = create({ productFactory: factory(name, [], () => product) });
+    const expected = mathjs.create({ productFactory: mathjs.factory(name, [], () => product) });
+    for (const instance of [actual, expected]) {
+      expect(Reflect.get(instance, name)).toBe(product);
+      instance.config({ precision: 37 });
+      expect(Reflect.get(instance, name)).toBe(product);
+    }
+  }
+  const actual = create({});
+  const expected = mathjs.create({});
+  actual.import(factory('lateProduct', [], () => product));
+  expected.import(mathjs.factory('lateProduct', [], () => product));
+  expect(Reflect.get(actual, 'lateProduct')).toBe(product);
+  expect(Reflect.get(expected, 'lateProduct')).toBe(product);
+});
+
+it('scopes factory activation while leaving native factory products wrapped', () => {
+  const ambientPrecision = NativeBigNumber.precision;
+  const precision = ambientPrecision === 37 ? 38 : 37;
+  const product = () => NativeBigNumber.precision;
+  let activationPrecision: number | undefined;
+  const custom = factory('customProduct', [], () => {
+    activationPrecision = NativeBigNumber.precision;
+    return product;
+  });
+
+  const selected = create({ custom }, { precision });
+  expect(Reflect.get(selected, 'customProduct')).toBe(product);
+  expect(activationPrecision).toBe(precision);
+  expect(product()).toBe(ambientPrecision);
+  const native = factory_compatBridge.createFactoryInstance({ custom }, { precision }) as object;
+  const nativeProduct = Reflect.get(native, 'customProduct');
+  expect(nativeProduct).not.toBe(product);
+  expect(nativeProduct()).toBe(precision);
 });
 
 it('matches the missing-dependency diagnostics for the generated built-in factory orders', () => {

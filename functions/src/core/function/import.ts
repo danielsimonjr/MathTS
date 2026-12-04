@@ -75,13 +75,15 @@ function hasInheritedOrOwn(target: object, name: string): boolean {
  * Create the `import` function for a math.js instance.
  *
  * The created function adds functions, values and factories to `math`.
+ * Factory context is opt-in so existing instantiation callbacks keep their call shape.
  */
 export function importFactory(
   typed: TypedFunction,
   _load: (factory: FactoryFunction) => unknown,
   math: MathNamespace,
   importedFactories: Record<string, FactoryFunction>,
-  instantiateFactory?: (resolve: () => unknown) => unknown
+  instantiateFactory?: (resolve: () => unknown, factory?: FactoryFunction) => unknown,
+  includeFactoryContext = false
 ): (functions: unknown, options?: ImportOptions) => void {
   /**
    * Import functions from an object or a module.
@@ -390,7 +392,10 @@ export function importFactory(
       }
     };
 
-    const resolver = instantiateFactory ? () => instantiateFactory(resolve) : resolve;
+    const resolver = instantiateFactory
+      ? () =>
+          includeFactoryContext ? instantiateFactory(resolve, factory) : instantiateFactory(resolve)
+      : resolve;
 
     const meta = factory.meta as FactoryMeta | undefined;
     const former = (meta?.formerly as string | undefined) ?? '';

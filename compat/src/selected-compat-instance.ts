@@ -39,7 +39,8 @@ export function createSelectedCompatInstance(
       factories,
       config,
       selectedSelfScopedConstructors,
-      imported
+      imported,
+      isBuiltinFactory
     )
   ) as Record<string, unknown>;
   for (const [name, native, named] of selectedPredicates) {

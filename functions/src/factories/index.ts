@@ -4326,7 +4326,8 @@ export const factory_compatBridge = {
     factories: unknown,
     config?: NonNullable<Parameters<typeof createFactoryInstance>[1]>,
     selfScoped?: WeakSet<object>,
-    importedFactories?: Record<string, unknown>
+    importedFactories?: Record<string, unknown>,
+    scopeFactoryOutput?: (factory: unknown) => boolean
   ) => unknown,
   compatFactoryExports,
   partitionSelectInPlace,
