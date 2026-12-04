@@ -12,6 +12,7 @@ import { createAnd, createNot, createNullish, createOr, createXor } from './all-
 import { BigNumber } from './bignumber.js';
 import { CompatComplexBase } from './mathjs-complex-prototype.js';
 import { mathjsFractionClass } from './mathjs-fraction-class.js';
+import type { CompatMatrixCtors } from './compat-matrix-model.js';
 import { createTyped } from './mathjs-linalg/typed.js';
 
 /** Factory-bound logical/nullish callables used on the compat instance (mathjs 15.3.0). */
@@ -24,16 +25,18 @@ export type G07LogicalFns = {
 };
 
 /** Factory-built logical surface matching mathjs 15.3.0. */
-export function createG07LogicalParity(): G07LogicalFns {
+export function createG07LogicalParity(
+  constructors: Pick<CompatMatrixCtors, 'DenseMatrix' | 'SparseMatrix'>,
+  matrix: (data: unknown, format?: string) => unknown
+): G07LogicalFns {
   const typed = factory_compatBridge.createCompatTyped();
-  const { DenseMatrix, SparseMatrix } = factory_compatBridge.constructors;
+  const { DenseMatrix, SparseMatrix } = constructors;
   const binaryTyped = createTyped({
     BigNumber,
     Complex: CompatComplexBase,
     DenseMatrix,
     Fraction: mathjsFractionClass,
   });
-  const matrix = mathFunctions.matrix;
   const not = createNot({ typed }) as G07LogicalFns['not'];
   const and = createAnd({
     typed: binaryTyped,

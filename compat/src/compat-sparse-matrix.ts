@@ -18,6 +18,7 @@ import {
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
 import { compatDecimalResult } from './bignumber.js';
 import { compatJsonTag } from './json-type-key.js';
+import { matrixResultPrototype } from './compat-matrix-ownership.js';
 import { CompatComplexBase } from './mathjs-complex-prototype.js';
 import {
   COMPAT_MATRIX_WRAPPER,
@@ -341,7 +342,7 @@ function patchCompatSparseMatrixPrototype(
       const [rows, columns] = this._size;
       result._size[0] = Math.min(rows - Math.max(0, -k), columns - Math.max(0, k));
     }
-    decorateSparseInstance(result, wrapperProto);
+    decorateSparseInstance(result, matrixResultPrototype(this, wrapperProto));
     return result;
   };
 
@@ -383,7 +384,7 @@ function patchCompatSparseMatrixPrototype(
     const mapped = nativeMap.call(this, adapted, skipZeros, undefined, valueAdapter);
     // MathJS converts callback results to the source datatype but omits the result's declaration.
     mapped._datatype = undefined;
-    decorateSparseInstance(mapped, wrapperProto);
+    decorateSparseInstance(mapped, matrixResultPrototype(this, wrapperProto));
     return mapped;
   };
 
@@ -413,7 +414,7 @@ function patchCompatSparseMatrixPrototype(
   wrapperProto.clone = function cloneWrapped(this: SparseInstance): SparseInstance {
     const c = nativeClone.call(this);
     if (c._values) c._values = c._values.map((entry) => clone(entry));
-    decorateSparseInstance(c, wrapperProto);
+    decorateSparseInstance(c, matrixResultPrototype(this, wrapperProto));
     return c;
   };
 
@@ -439,7 +440,7 @@ function patchCompatSparseMatrixPrototype(
         if (result._values[i] === defaultValue) result._values[i] = fill;
       }
     }
-    if (result !== this) decorateSparseInstance(result, wrapperProto);
+    if (result !== this) decorateSparseInstance(result, matrixResultPrototype(this, wrapperProto));
     return result;
   };
 
@@ -494,7 +495,8 @@ function patchCompatSparseMatrixPrototype(
     switch (arguments.length) {
       case 1: {
         const result = nativeSubset.call(this, index);
-        if (result instanceof NativeSparse) Object.setPrototypeOf(result, wrapperProto);
+        if (result instanceof NativeSparse)
+          Object.setPrototypeOf(result, matrixResultPrototype(this, wrapperProto));
         return result;
       }
       case 2:
@@ -599,7 +601,7 @@ export function wrapCompatSparseMatrixClass(
           applySparseDatatype(inst, 'BigNumber', helpers);
         }
       }
-      decorateSparseInstance(inst, wrapperProto);
+      if (newTarget.prototype === Wrapped.prototype) decorateSparseInstance(inst, wrapperProto);
       return inst;
     },
     apply() {

@@ -61,10 +61,6 @@ export const G09_MATRIX_SUBSET_PATCHED = Symbol('g09MatrixSubsetPatched');
 
 const MATHJS_DENSE_MATRIX_NAME = 'BridgeDenseMatrix';
 
-function apply(fn: UnaryLike, args: unknown[]): unknown {
-  return (fn as (...args: unknown[]) => unknown)(...args);
-}
-
 function isBridgeDenseMatrix(value: unknown): value is BridgeMatrixMutable {
   if (typeof value !== 'object' || value === null) return false;
   if (isCompatWrappedMatrix(value)) {
@@ -332,7 +328,7 @@ export function createCompatSubsetG09(
     } else if (args.length === 2) {
       const index = args[1];
       if (isRuntimeIndex(index) && isEmptyIndex(index) && isBridgeDenseMatrix(args[0])) {
-        return apply(subset, args);
+        return deps.matrix();
       }
     }
     const result = forwardSubsetArgs(subset as (...a: unknown[]) => unknown, ...args);

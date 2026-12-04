@@ -2,9 +2,11 @@ import { DenseMatrix as NativeDenseMatrix } from '@danielsimonjr/mathts-matrix';
 import {
   arityDescriptor,
   getMatrixProperty,
+  namedMatrixTarget,
   NEW_OPERATOR_MESSAGE,
 } from './constructors-without-new.js';
 import { instanceSymbols } from './instance-symbols.js';
+import { ownCompatMatrixResult } from './compat-matrix-ownership.js';
 
 type CompatDenseResult = InstanceType<typeof instanceSymbols.DenseMatrix>;
 
@@ -32,23 +34,34 @@ export function createNamedDenseMatrix(): NamedDenseMatrix {
   const fromJSON = (json: DenseStorage | Parameters<typeof NativeDenseMatrix.fromJSON>[0]) =>
     'mathts' in json && json.mathts === 'DenseMatrix'
       ? NativeDenseMatrix.fromJSON(json)
-      : Reflect.construct(CompatDense, [json]);
-  const named: typeof NativeDenseMatrix = new Proxy<typeof NativeDenseMatrix>(NativeDenseMatrix, {
-    construct(target, args: unknown[], newTarget) {
-      if (newTarget !== named || typeof args[1] === 'number') {
-        return Reflect.construct(target, args, newTarget);
-      }
-      const [data, datatype] = args;
-      return Reflect.construct(CompatDense, [data || undefined, datatype]);
-    },
-    apply() {
-      throw new SyntaxError(NEW_OPERATOR_MESSAGE);
-    },
-    getOwnPropertyDescriptor: arityDescriptor,
-    get(target, key, receiver) {
-      if (key === 'fromJSON') return fromJSON;
-      return getMatrixProperty(target, key, receiver, named, CompatDense);
-    },
-  });
+      : ownCompatMatrixResult(Reflect.construct(CompatDense, [json]), named);
+  const named: typeof NativeDenseMatrix = new Proxy<typeof NativeDenseMatrix>(
+    namedMatrixTarget(NativeDenseMatrix),
+    {
+      construct(target, args: unknown[], newTarget) {
+        const nativeSubclass = newTarget.prototype !== target.prototype;
+        if (nativeSubclass || typeof args[1] === 'number') {
+          return Reflect.construct(
+            NativeDenseMatrix,
+            args,
+            nativeSubclass ? newTarget : NativeDenseMatrix
+          );
+        }
+        const [data, datatype] = args;
+        return ownCompatMatrixResult(
+          Reflect.construct(CompatDense, [data || undefined, datatype]),
+          named
+        ) as object;
+      },
+      apply() {
+        throw new SyntaxError(NEW_OPERATOR_MESSAGE);
+      },
+      getOwnPropertyDescriptor: arityDescriptor,
+      get(target, key, receiver) {
+        if (key === 'fromJSON') return fromJSON;
+        return getMatrixProperty(target, key, receiver, named, CompatDense);
+      },
+    }
+  );
   return named as NamedDenseMatrix;
 }

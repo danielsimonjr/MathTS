@@ -1,0 +1,207 @@
+import * as compat from '@danielsimonjr/mathts-compat';
+import { isMatrix as isBoxedMatrix } from '@danielsimonjr/mathts-core/internal';
+import {
+  DenseMatrix as NativeDenseMatrix,
+  SparseMatrix as NativeSparseMatrix,
+} from '@danielsimonjr/mathts-matrix';
+import * as mathjs from 'mathjs';
+import { expect, it } from 'vitest';
+
+const data = [
+  [1, 0],
+  [0, 2],
+];
+
+function checkOwner(value: unknown, constructor: object) {
+  expect(Object.getOwnPropertyDescriptor(Object.getPrototypeOf(value), 'constructor')).toEqual({
+    value: constructor,
+    enumerable: true,
+    configurable: true,
+    writable: true,
+  });
+  expect(value).toBeInstanceOf(constructor);
+}
+
+it('gives constructors, factories, clones, and addition the matrix class of their API', () => {
+  for (const api of [
+    compat,
+    compat.default,
+    compat.create(compat.all),
+    mathjs,
+    mathjs.create(mathjs.all),
+  ]) {
+    for (const [name, factory] of [
+      ['DenseMatrix', 'matrix'],
+      ['SparseMatrix', 'sparse'],
+    ] as const) {
+      const constructor = Reflect.get(api, name);
+      for (const matrix of [
+        Reflect.construct(constructor, [data]),
+        Reflect.apply(api[factory], api, [data]),
+      ]) {
+        checkOwner(matrix, constructor);
+        checkOwner(matrix.clone(), constructor);
+        checkOwner(Reflect.apply(api.add, api, [matrix, matrix]), constructor);
+      }
+    }
+  }
+});
+
+it('copies into the calling scope and follows the relevant operand when adding matrices', () => {
+  const check = (p: object, q: object) => {
+    const make = (api: object, name: string) => Reflect.apply(Reflect.get(api, name), api, [data]);
+    const pDense = make(p, 'matrix');
+    const qDense = make(q, 'matrix');
+    const pSparse = make(p, 'sparse');
+    const qSparse = make(q, 'sparse');
+    const qAdd = (a: unknown, b: unknown) => Reflect.apply(Reflect.get(q, 'add'), q, [a, b]);
+    const copied = Reflect.apply(Reflect.get(q, 'matrix'), q, [pDense]);
+
+    expect(copied).not.toBe(pDense);
+    checkOwner(pDense, Reflect.get(p, 'DenseMatrix'));
+    checkOwner(copied, Reflect.get(q, 'DenseMatrix'));
+    checkOwner(qAdd(pDense, qDense), Reflect.get(p, 'DenseMatrix'));
+    checkOwner(qAdd(qDense, pDense), Reflect.get(q, 'DenseMatrix'));
+    checkOwner(qAdd(pSparse, qSparse), Reflect.get(p, 'SparseMatrix'));
+    checkOwner(qAdd(pSparse, qDense), Reflect.get(q, 'DenseMatrix'));
+    checkOwner(qAdd(qDense, pSparse), Reflect.get(q, 'DenseMatrix'));
+  };
+  check(compat.create(compat.all), compat.create(compat.all));
+  check(mathjs.create(mathjs.all), mathjs.create(mathjs.all));
+});
+
+it('preserves subclass identity through construction', () => {
+  const api = compat.create(compat.all);
+  for (const name of ['DenseMatrix', 'SparseMatrix']) {
+    class CustomMatrix extends Reflect.get(api, name) {}
+    const matrix = Reflect.construct(CustomMatrix, [data]);
+    expect(matrix.constructor).toBe(CustomMatrix);
+    expect(matrix).toBeInstanceOf(CustomMatrix);
+    expect(matrix).toBeInstanceOf(Reflect.get(api, name));
+  }
+});
+
+it('preserves native constructor identity and native JSON through named overloads', () => {
+  class CustomDenseMatrix extends (compat.DenseMatrix as typeof NativeDenseMatrix) {}
+  class CustomSparseMatrix extends (compat.SparseMatrix as typeof NativeSparseMatrix) {}
+  const shaped = new compat.DenseMatrix(2, 2, Float64Array.of(1, 0, 0, 2));
+  const sparse = compat.SparseMatrix.fromDense(shaped);
+  const custom = new CustomDenseMatrix(2, 2, Float64Array.of(1, 0, 0, 2));
+  expect(shaped.constructor).toBe(NativeDenseMatrix);
+  expect(sparse.constructor).toBe(NativeSparseMatrix);
+  expect(custom.constructor).toBe(CustomDenseMatrix);
+  const customSparse = new CustomSparseMatrix(2, 2, [1, 2], [0, 1], [0, 1, 2]);
+  expect(customSparse.constructor).toBe(CustomSparseMatrix);
+  for (const matrix of [shaped, custom]) {
+    expect(matrix).toBeInstanceOf(NativeDenseMatrix);
+    expect(matrix).toBeInstanceOf(compat.DenseMatrix);
+    expect(isBoxedMatrix(matrix)).toBe(false);
+  }
+  for (const matrix of [sparse, customSparse]) {
+    expect(matrix).toBeInstanceOf(NativeSparseMatrix);
+    expect(matrix).toBeInstanceOf(compat.SparseMatrix);
+    expect(isBoxedMatrix(matrix)).toBe(false);
+  }
+  expect(shaped.toJSON().mathts).toBe('DenseMatrix');
+  expect(sparse.toJSON().mathts).toBe('SparseMatrix');
+  expect(isBoxedMatrix(shaped)).toBe(false);
+  expect(isBoxedMatrix(sparse)).toBe(false);
+  expect(isBoxedMatrix({ isMatrix: true })).toBe(false);
+});
+
+it('selects the instance or operand class for logical and matrix transformations', () => {
+  const check = (p: object, q: object) => {
+    const call = (api: object, name: string, ...args: unknown[]) =>
+      Reflect.apply(Reflect.get(api, name), api, args);
+    const dense = call(p, 'matrix', [1, 0, 2]);
+    const square = call(p, 'matrix', data);
+    const sparse = call(p, 'sparse', data);
+    const boolean = [true, false, true];
+    const owner = (api: object, kind = 'DenseMatrix') => Reflect.get(api, kind);
+    checkOwner(call(q, 'and', boolean, dense), owner(q));
+    checkOwner(call(q, 'and', dense, boolean), owner(p));
+    checkOwner(call(q, 'diag', dense), owner(q));
+    checkOwner(call(q, 'diag', square), owner(p));
+    checkOwner(call(q, 'diag', sparse), owner(p, 'SparseMatrix'));
+    checkOwner(call(q, 'diff', dense), owner(q));
+    checkOwner(call(q, 'diff', sparse), owner(q));
+    checkOwner(call(q, 'sort', dense), owner(q));
+    const vector = call(p, 'matrix', [call(p, 'bignumber', 1), call(p, 'bignumber', 2)]);
+    checkOwner(call(q, 'rotate', vector, call(p, 'bignumber', '1.2')), owner(q));
+    const sparseVector = call(p, 'sparse', [4, 5]);
+    checkOwner(
+      call(q, 'rotate', sparseVector, call(q, 'unit', '-90deg')),
+      owner(p, 'SparseMatrix')
+    );
+  };
+  check(compat.create(compat.all), compat.create(compat.all));
+  check(mathjs.create(mathjs.all), mathjs.create(mathjs.all));
+});
+
+it('maps rounding over named matrices from named and instance entry points', () => {
+  for (const [candidate, reference] of [
+    [compat, mathjs],
+    [compat.default, mathjs],
+    [compat.create(compat.all), mathjs.create(mathjs.all)],
+  ] as const) {
+    for (const kind of ['matrix', 'sparse'] as const) {
+      const input = compat[kind]([
+        [-2.75, 0],
+        [0, 1.25],
+      ]);
+      expect(isBoxedMatrix(input)).toBe(true);
+      const expectedInput = mathjs[kind]([
+        [-2.75, 0],
+        [0, 1.25],
+      ]);
+      for (const name of ['fix', 'round', 'ceil', 'floor'] as const) {
+        const result = Reflect.apply(candidate[name], candidate, [input, 0]) as {
+          storage(): string;
+          valueOf(): unknown;
+        };
+        const expected = Reflect.apply(reference[name], reference, [expectedInput, 0]);
+        expect(result.storage()).toBe(expected.storage());
+        expect(result.valueOf()).toEqual(expected.valueOf());
+      }
+    }
+  }
+});
+
+it('uses compat storage for matrix constructors reached through named factory dependencies', () => {
+  const sum = compat.add(compat.sparse([[0, 1]]), 1) as { valueOf(): unknown };
+  checkOwner(sum, compat.DenseMatrix);
+  expect(sum.valueOf()).toEqual([[1, 2]]);
+  const coefficients = compat.xgcd(65, 40);
+  checkOwner(coefficients, compat.DenseMatrix);
+  expect(coefficients.valueOf()).toEqual([5, -3, 5]);
+});
+
+it('uses the calling scope for empty subsets and caller-owned linear algebra results', () => {
+  const check = (p: object, q: object) => {
+    const call = (api: object, name: string, ...args: unknown[]) =>
+      Reflect.apply(Reflect.get(api, name), api, args);
+    const matrix = call(p, 'matrix', [
+      [4, 1],
+      [1, 3],
+    ]);
+    const sparse = call(p, 'sparse', [
+      [4, 1],
+      [1, 3],
+    ]);
+    const index = call(q, 'index', call(q, 'range', 0, 0));
+    checkOwner(call(q, 'subset', matrix, index), Reflect.get(q, 'DenseMatrix'));
+    checkOwner(call(q, 'inv', matrix), Reflect.get(q, 'DenseMatrix'));
+    checkOwner(call(q, 'inv', sparse), Reflect.get(q, 'SparseMatrix'));
+    const qr = call(q, 'qr', matrix) as { Q: unknown; R: unknown };
+    checkOwner(qr.Q, Reflect.get(q, 'DenseMatrix'));
+    checkOwner(qr.R, Reflect.get(p, 'DenseMatrix'));
+    const schur = call(q, 'schur', matrix) as { U: unknown; T: unknown };
+    checkOwner(schur.U, Reflect.get(q, 'DenseMatrix'));
+    checkOwner(schur.T, Reflect.get(p, 'DenseMatrix'));
+    checkOwner(call(q, 'transpose', matrix), Reflect.get(p, 'DenseMatrix'));
+    checkOwner(call(q, 'expm', sparse), Reflect.get(p, 'SparseMatrix'));
+  };
+  check(compat.create(compat.all), compat.create(compat.all));
+  check(compat.default, compat.create(compat.all));
+  check(mathjs.create(mathjs.all), mathjs.create(mathjs.all));
+});
