@@ -1,5 +1,9 @@
 import data from './mathjs-docs-15.3.0.generated.js';
 
+function unpackText(value: unknown): unknown {
+  return typeof value === 'number' ? data.texts[value] : value;
+}
+
 function unpackHelpDocs(): Record<string, unknown> {
   const docs: Record<string, unknown> = {};
   for (const [name, schema, ...values] of data.entries) {
@@ -13,7 +17,8 @@ function unpackHelpDocs(): Record<string, unknown> {
               if (field === 'seealso') {
                 return [field, (value as number[]).map((entry) => data.entries[entry][0])];
               }
-              return [field, field === 'category' ? data.categories[value as number] : value];
+              if (field === 'category') return [field, data.categories[value as number]];
+              return [field, Array.isArray(value) ? value.map(unpackText) : unpackText(value)];
             })
           );
   }
