@@ -11,7 +11,7 @@
  * conversion order of mathjs, and then runs its error analysis.
  */
 
-import { MATHJS_TYPE_ORDER_WITH_ANY as MATHJS_TYPE_ORDER } from './mathjs-type-order.js';
+import { MATHJS_TYPE_ORDER } from './mathjs-type-order.js';
 
 /** The types of mathjs 15.3.0, in registration order (`any` has index 0). */
 
@@ -279,7 +279,6 @@ function checkIdentifierDiagnostic(value: unknown): void {
 export function mathjsTypeNames(value: unknown, tests: TypeTests): string[] {
   const names: string[] = [];
   for (const name of MATHJS_TYPE_ORDER) {
-    if (name === 'any') continue;
     const test = tests.get(name);
     if (!test) continue;
     if (name === 'identifier') checkIdentifierDiagnostic(value);
@@ -374,7 +373,6 @@ export interface TypedRegistryLike {
 export function installMathjsTypedErrors(typed: TypedRegistryLike): void {
   const tests = new Map<string, (value: unknown) => boolean>();
   for (const name of MATHJS_TYPE_ORDER) {
-    if (name === 'any') continue;
     try {
       tests.set(name, typed._findType(name).test);
     } catch {
