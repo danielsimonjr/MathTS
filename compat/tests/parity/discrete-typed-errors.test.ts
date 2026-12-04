@@ -40,6 +40,62 @@ it('matches chain arity and typed signatures on named and full-instance calls', 
   }
 });
 
+it('matches unary collection diagnostics on named and full-instance calls', () => {
+  const names = [
+    'acos',
+    'acosh',
+    'acot',
+    'acoth',
+    'acsc',
+    'acsch',
+    'asec',
+    'asech',
+    'asin',
+    'asinh',
+    'atan',
+    'atanh',
+    'bernoulli',
+    'bin',
+    'cos',
+    'cosh',
+    'cot',
+    'coth',
+    'csc',
+    'csch',
+    'hex',
+    'oct',
+    'range',
+    'sec',
+    'sech',
+    'sin',
+    'sinh',
+    'solveODE',
+    'splitUnit',
+    'tan',
+    'tanh',
+    'toBest',
+    'zeta',
+  ] as const;
+  for (const [actual, oracle] of [
+    [compat, mathjs],
+    [compat.create(compat.all), mathjs.create(mathjs.all)],
+  ] as const) {
+    for (const name of names) {
+      for (const [input, reference] of [
+        [[], []],
+        [actual.matrix([[1]]), oracle.matrix([[1]])],
+        [actual.sparse([[1]]), oracle.sparse([[1]])],
+      ]) {
+        expect(errorShape(actual[name], [input]), name).toEqual(
+          errorShape(Reflect.get(oracle, name), [reference])
+        );
+      }
+    }
+    expect(actual.cos(0)).toBe(oracle.cos(0));
+    expect(errorShape(actual.cos, [null])).toEqual(errorShape(oracle.cos, [null]));
+  }
+});
+
 it.each(['bernoulli', 'composition'] as const)('matches %s typed errors', (name) => {
   const cases = [
     [],
