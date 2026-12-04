@@ -15,7 +15,7 @@ import {
   type NestedArray,
   type JsonTypeTag,
 } from '@danielsimonjr/mathts-core/internal';
-import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
+import { factory_compatBridge, numeric } from '@danielsimonjr/mathts-functions';
 import { compatDecimalResult } from './bignumber.js';
 import { compatJsonTag } from './json-type-key.js';
 import { matrixResultPrototype, MATRIX_RESULT_PROTOTYPE } from './compat-matrix-ownership.js';
@@ -27,7 +27,12 @@ import {
 } from './compat-matrix-model.js';
 import { NEW_OPERATOR_MESSAGE } from './constructors-without-new.js';
 import { mathjsFractionClass } from './mathjs-fraction-class.js';
-import { assertSparseDataStorable, sanitizeDenseSparseInput } from './sparse-structural-zero.js';
+import {
+  assertSparseCellStorable,
+  assertSparseDataStorable,
+  hasSparseArrayCells,
+  sanitizeDenseSparseInput,
+} from './sparse-structural-zero.js';
 
 /** Sanitize nested sparse input before `_factorySparse` (valueless Unit throw). */
 export function sanitizeSparseNestedInput(data: unknown[][]): unknown[][] {
@@ -95,10 +100,53 @@ function isArray(x: unknown): x is unknown[] {
   return Array.isArray(x);
 }
 
-function isMatrixInput(data: unknown): data is { isMatrix?: boolean; _datatype?: string } {
+function isMatrixInput(data: unknown): data is {
+  isMatrix: true;
+  type?: string;
+  _datatype?: string;
+  _size?: number[];
+  valueOf(): unknown[];
+} {
   return (
     typeof data === 'object' && data !== null && (data as { isMatrix?: boolean }).isMatrix === true
   );
+}
+
+function validateSparseCellConversion(value: unknown, datatype: string): void {
+  try {
+    typed.convert(value, datatype);
+  } catch {
+    numeric(value, datatype);
+  }
+}
+
+/** Adapt array-valued cells for MathJS sparse construction while retaining native CSC packing (#2479). */
+function normalizeSparseArrayCells(data: unknown[], datatype?: string): unknown[] {
+  if (!hasSparseArrayCells(data)) {
+    assertSparseDataStorable(data);
+    return data;
+  }
+  if (datatype !== undefined) validateSparseCellConversion(0, datatype);
+  const width = data.reduce<number>(
+    (max, row) => Math.max(max, Array.isArray(row) ? row.length : 1),
+    0
+  );
+  const rows: unknown[][] = Array.from(data, () => []);
+  for (let column = 0; column < width; column++) {
+    for (let i = 0; i < data.length; i++) {
+      const row = data[i];
+      if (Array.isArray(row) && column >= row.length) continue;
+      const cell = Array.isArray(row) ? row[column] : row;
+      if (datatype === undefined) {
+        assertSparseCellStorable(cell);
+      } else {
+        validateSparseCellConversion(cell, datatype);
+      }
+      // The untyped isZero result for an array is itself an array, so MathJS skips that cell.
+      rows[i].push(Array.isArray(cell) ? 0 : cell);
+    }
+  }
+  return rows;
 }
 
 function convertSparseValue(value: unknown, datatype: string | undefined): unknown {
@@ -555,10 +603,11 @@ export function wrapCompatSparseMatrixClass(
   let wrapperProto!: object;
   const Wrapped = new Proxy(Guarded, {
     construct(target, argArray: unknown[], newTarget) {
-      const [data, datatype] = argArray;
-      if (datatype !== undefined && typeof datatype !== 'string') {
-        throw new Error(`Invalid datatype: ${String(datatype)}`);
+      const [data, requestedDatatype] = argArray;
+      if (requestedDatatype !== undefined && typeof requestedDatatype !== 'string') {
+        throw new Error(`Invalid datatype: ${String(requestedDatatype)}`);
       }
+      let datatype = requestedDatatype;
       let dataArg = data;
       if (argArray.length === 1 && typeof data === 'number') {
         if (data) throw new TypeError('Unsupported type of data (number)');
@@ -573,12 +622,20 @@ export function wrapCompatSparseMatrixClass(
       ) {
         dataArg = { ...(data as Record<string, unknown>), values: null };
       }
-      const nativeArgs = dataArg !== data ? [dataArg, ...argArray.slice(1)] : argArray;
-      // mathjs asks `isZero` for every cell of Array data, and throws its error (#1788).
-      if (Array.isArray(data)) assertSparseDataStorable(data);
+      if (Array.isArray(data)) {
+        dataArg = normalizeSparseArrayCells(data, datatype);
+      } else if (
+        isMatrixInput(data) &&
+        data.type !== 'SparseMatrix' &&
+        (data._size?.length ?? 0) > 2
+      ) {
+        datatype = datatype || data._datatype;
+        dataArg = normalizeSparseArrayCells(data.valueOf(), datatype);
+      }
+      const nativeArgs = dataArg !== data ? [dataArg, datatype, ...argArray.slice(2)] : argArray;
       const inst = Reflect.construct(target, nativeArgs, newTarget) as SparseInstance;
       if (isMatrixInput(data)) {
-        const source = data as SparseInstance;
+        const source = data as unknown as SparseInstance;
         // The native constructor copies CSC storage only for `instanceof BridgeSparseMatrix`.
         // A compat-wrapped source has a different prototype, so the CSC path keeps the
         // caller's arrays. Copy them here (#1785).

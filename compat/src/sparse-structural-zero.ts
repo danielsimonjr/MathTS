@@ -96,6 +96,11 @@ export function assertSparseDataStorable(data: unknown[]): void {
   }
 }
 
+/** True when an array has list-valued cells below its row and column axes. */
+export function hasSparseArrayCells(data: unknown): data is unknown[] {
+  return Array.isArray(data) && data.some((row) => Array.isArray(row) && row.some(Array.isArray));
+}
+
 let mathjsIsZero: ((value: unknown) => unknown) | undefined;
 
 /**
