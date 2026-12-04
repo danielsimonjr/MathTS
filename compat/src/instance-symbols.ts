@@ -1,5 +1,6 @@
 import { defaultSparseBignumber } from './compat-instance-bignumber-source.js';
 import { compatJsonTag } from './json-type-key.js';
+import { wrapCompatSpa } from './compat-spa.js';
 import { CompatDimensionError } from './compat-dimension-error.js';
 import { CompatArgumentsError } from './compat-arguments-error.js';
 import { CompatIndexError } from './compat-index-error.js';
@@ -113,7 +114,10 @@ class MathjsRange extends Range {
 Object.defineProperty(MathjsRange, 'name', { value: Range.name });
 Object.defineProperty(MathjsRange, 'length', { value: 3 });
 const CompatRange = newOperatorGuard(MathjsRange);
-const CompatSpa = newOperatorGuard(constructors.Spa);
+const CompatSpa = wrapCompatSpa(
+  constructors.Spa,
+  compatMatrixConstructors.FibonacciHeap as typeof constructors.FibonacciHeap
+);
 
 export const compatIndex: typeof import('@danielsimonjr/mathts-functions').index =
   factory_compatBridge.compatFactoryExports().createIndex({
