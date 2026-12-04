@@ -5,10 +5,15 @@ export function nameUndefinedFunction<T extends object>(nodeClass: T): T {
 }
 
 /** Resolve the bound class's fallback through the public named constructor. */
-export function bindUndefinedFunction(nodeClass: object, target: object, owner: object): void {
-  Object.defineProperty(nodeClass, 'onUndefinedFunction', {
+export function bindUndefinedCallback(
+  nodeClass: object,
+  target: object,
+  owner: object,
+  key: string
+): void {
+  Object.defineProperty(nodeClass, key, {
     get() {
-      const callback: unknown = Reflect.get(target, 'onUndefinedFunction', owner);
+      const callback: unknown = Reflect.get(target, key, owner);
       return typeof callback === 'function'
         ? (name: string) => Reflect.apply(callback, owner, [name])
         : callback;

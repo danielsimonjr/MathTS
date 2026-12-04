@@ -220,3 +220,58 @@ it('gives direct FunctionNode factories isolated MathJS callback metadata and be
   expect(Reflect.get(native, undefinedFunction)).toBe(nativeCallback);
   expect(nativeCallback.name).toBe('onUndefinedFunction');
 });
+
+it('resolves previously compiled symbols through their owning constructor', () => {
+  function inspect(surface: typeof compat, direct: boolean) {
+    const ctor = direct
+      ? surface.createSymbolNode({ math: {}, Node: surface.Node, Unit: surface.Unit })
+      : surface.SymbolNode;
+    const name = 'compatMissingSymbol';
+    const compiled = direct ? new ctor(name).compile() : surface.compile(name);
+    const isolated = direct
+      ? new (surface.createSymbolNode({ math: {}, Node: surface.Node, Unit: surface.Unit }))(
+          name
+        ).compile()
+      : surface.create(surface.all).compile(name);
+    const key = 'onUndefinedSymbol';
+    const original = Object.getOwnPropertyDescriptor(ctor, key)!;
+    const seen: unknown[] = [];
+    function replacement(this: unknown, symbol: string) {
+      seen.push([symbol, this === ctor]);
+      return null;
+    }
+    try {
+      expect(() => compiled.evaluate()).toThrow(name);
+      expect(Reflect.set(ctor, key, replacement)).toBe(true);
+      expect(Object.getOwnPropertyDescriptor(ctor, key)?.value).toBe(replacement);
+      expect(compiled.evaluate({ [name]: 17 })).toBe(17);
+      expect(seen).toEqual([]);
+      expect(compiled.evaluate()).toBeNull();
+      expect(() => isolated.evaluate()).toThrow(name);
+      class Derived extends ctor {}
+      Reflect.set(Derived, key, () => 7);
+      expect(Reflect.get(ctor, key)).toBe(replacement);
+      expect(new Derived(name).evaluate()).toBeNull();
+      Object.defineProperty(ctor, key, {
+        configurable: true,
+        get() {
+          seen.push(['getter', this === ctor]);
+          return replacement;
+        },
+      });
+      expect(compiled.evaluate()).toBeNull();
+      Reflect.deleteProperty(ctor, key);
+      expect(() => compiled.evaluate()).toThrow(TypeError);
+    } finally {
+      Object.defineProperty(ctor, key, original);
+    }
+    expect(() => compiled.evaluate()).toThrow(name);
+    return [original.configurable, original.enumerable, original.writable, seen];
+  }
+  const oracle = mathjs as unknown as typeof compat;
+  const expected = inspect(oracle, false);
+  for (const surface of [compat, compat.default, compat.create(compat.all)]) {
+    expect(inspect(surface as typeof compat, false)).toEqual(expected);
+  }
+  expect(inspect(compat, true)).toEqual(inspect(oracle, true));
+});

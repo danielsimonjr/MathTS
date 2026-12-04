@@ -1,4 +1,4 @@
-import { bindUndefinedFunction } from './compat-function-node-callback.js';
+import { bindUndefinedCallback } from './compat-function-node-callback.js';
 
 type AnyClass = new (...args: unknown[]) => object;
 
@@ -17,8 +17,10 @@ function astClassProperties(
       const descriptors = Object.getOwnPropertyDescriptors(nodeClass);
       for (const key of Object.keys(descriptors)) {
         Object.defineProperty(target, key, descriptors[key]!);
+        if (key === 'onUndefinedSymbol' || key === 'onUndefinedFunction') {
+          bindUndefinedCallback(nodeClass, target, owner(), key);
+        }
       }
-      if (descriptors.onUndefinedFunction) bindUndefinedFunction(nodeClass, target, owner());
       ready = true;
     }
     return target;
