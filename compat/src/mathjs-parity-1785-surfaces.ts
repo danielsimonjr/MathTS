@@ -3,7 +3,15 @@
  */
 
 import { BigNumber as NativeBigNumber, isBigNumber, isFraction } from '@danielsimonjr/mathts-core';
-import { deepMap, DimensionError, flatten, isIndex } from '@danielsimonjr/mathts-core/internal';
+import {
+  deepMapArray,
+  DimensionError,
+  flatten,
+  isIndex,
+} from '@danielsimonjr/mathts-core/internal';
+import { createDefaultCompatRegistry } from './compat-dispatch-registry.js';
+import { defineLazyTypedSurface } from './function-metadata.js';
+import { callbackTyped, typedElementCallback } from './matrix-callback-errors.js';
 import { isMathjsFraction, mathjsFractionClass } from './mathjs-fraction-class.js';
 import {
   inheritMatrixDatatype,
@@ -22,27 +30,22 @@ function isMatrixValue(value: unknown): value is MatrixLike {
   return typeof value === 'object' && value !== null && (value as MatrixLike).isMatrix === true;
 }
 
-function jaggedArrayHasEmptyLeaf(array: unknown[]): boolean {
-  for (const row of array) {
-    if (Array.isArray(row) && row.length === 0) return true;
-  }
-  return false;
-}
+type MapCall = (...args: unknown[]) => unknown;
 
-/** Jagged empty inner arrays and map callback error text (#1785 map tests). */
-export function createCompatMap(
-  nativeMap: (...args: unknown[]) => unknown
-): (...args: unknown[]) => unknown {
+/** Expose MathJS map dispatch and adapt native callback errors and jagged arrays. */
+export function createCompatMap(nativeMap: MapCall): MapCall {
   const wrapped = (...args: unknown[]): unknown => {
     try {
+      const [value, callback] = args;
       if (
         args.length === 2 &&
-        Array.isArray(args[0]) &&
-        typeof args[1] === 'function' &&
-        jaggedArrayHasEmptyLeaf(args[0])
+        Array.isArray(value) &&
+        Array.isArray(value[0]) &&
+        value[0].length === 0 &&
+        typeof callback === 'function' &&
+        callbackTyped.isTypedFunction(callback)
       ) {
-        const cb = args[1] as (value: unknown) => unknown;
-        return deepMap(args[0], (value: unknown) => cb(value), true);
+        return deepMapArray(value, typedElementCallback(callback as MapCall, false));
       }
       return nativeMap(...args);
     } catch (err) {
@@ -52,6 +55,23 @@ export function createCompatMap(
       throw err;
     }
   };
+  const unary = (value: unknown, callback: unknown) => wrapped(value, callback);
+  let typed: object | undefined;
+  defineLazyTypedSurface(
+    wrapped,
+    () =>
+      (typed ??= (
+        createDefaultCompatRegistry() as (
+          name: string,
+          signatures: Record<string, MapCall>
+        ) => object
+      )('map', {
+        // Keep the native rest handlers, which accept a packed array of trailing arguments.
+        ...(nativeMap as MapCall & { signatures: Record<string, MapCall> }).signatures,
+        'Array,function': unary,
+        'Matrix,function': unary,
+      }))
+  );
   return wrapped;
 }
 

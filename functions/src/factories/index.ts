@@ -2372,9 +2372,8 @@ const createSelectedComplex = /* #__PURE__ */ factory(
   'complex',
   ['typed', 'Complex'],
   ({ typed, Complex }: { typed: TypedBuilder; Complex: typeof CoreComplex }) => {
-    const zero = new Complex(0, 0);
     return typed('complex', {
-      '': () => zero,
+      '': () => Complex.ZERO,
       number: (value: number) => new Complex(value, 0),
       'number, number': (re: number, im: number) => new Complex(re, im),
       'BigNumber, BigNumber': (re: CoreBigNumber, im: CoreBigNumber) =>
