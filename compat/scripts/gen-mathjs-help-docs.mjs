@@ -31,7 +31,11 @@ async function generate() {
       schemas.set(signature, schema);
       fields.push(names);
     }
-    return [name, schema, ...Object.values(doc)];
+    if (Object.hasOwn(doc, 'name') && doc.name !== name) {
+      throw new Error(`Help entry ${name} has a different name: ${doc.name}`);
+    }
+    const values = names.filter((field) => field !== 'name').map((field) => doc[field]);
+    return [name, schema, ...values];
   });
   return JSON.stringify({ fields, entries }) + '\n';
 }
