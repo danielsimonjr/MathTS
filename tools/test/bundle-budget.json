@@ -8,7 +8,8 @@
     "packages/workerpool/package.json": 2816,
     "core/dist/index.js": 327680,
     "core/dist/internal.js": 327680,
-    "core/package.json": 2048,
+    "core/dist/types/decimal-fields.js": 2304,
+    "core/package.json": 2304,
     "matrix/dist/index.js": 249856,
     "matrix/package.json": 2816,
     "matrix/dist/wasm/mathts-as.wasm": 73728,
@@ -76,6 +77,10 @@
     },
     "core/dist/internal.js": {
       "export": "ArgumentsError",
+      "treeShake": true
+    },
+    "core/dist/types/decimal-fields.js": {
+      "export": "makeDecimalFieldsMutable",
       "treeShake": true
     },
     "matrix/dist/index.js": {
