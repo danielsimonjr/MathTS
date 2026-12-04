@@ -855,7 +855,8 @@ export function createCompatInstance(
           const name = key as keyof typeof numericConstantFactories;
           if (constantOwners[name] !== numericConstantFactories[name]) continue;
           const descriptor = Object.getOwnPropertyDescriptor(instance, key);
-          if (descriptor && !descriptor.configurable) instance[key] = read();
+          // Replacing an existing accessor puts the instance in V8 dictionary mode.
+          if (descriptor?.set || (descriptor && !descriptor.configurable)) instance[key] = read();
           else if (descriptor || Object.isExtensible(instance))
             defineNumericConstant(instance, key, read());
         } else if (changed) instance[key] = read();
