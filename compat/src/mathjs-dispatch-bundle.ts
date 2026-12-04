@@ -14,6 +14,7 @@ import {
   setFunctionMetadata,
 } from './function-metadata.js';
 import { toMathjsError } from './error-mapping.js';
+import { isBigNumber } from '@danielsimonjr/mathts-core';
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
 import { isDenseMatrix, isSparseMatrix } from '@danielsimonjr/mathts-matrix';
 import type { InstanceConfigScope } from './compat-bignumber-instance.js';
@@ -250,13 +251,15 @@ export function createMathjsDispatchFunction(
     }
     const target = typed ?? materialize();
     let result: unknown;
-    scope?.enter();
+    // Unary BigNumber log calls the operand's ln(), which supplies its own precision.
+    const callScope = name === 'log' && count === 1 && isBigNumber(args[0]) ? undefined : scope;
+    callScope?.enter();
     try {
       result = target.apply(receiver, args);
     } catch (error) {
       throw isSubtract ? toMathjsError(error) : error;
     } finally {
-      scope?.exit();
+      callScope?.exit();
     }
     return typeof result === 'object' && result !== null ? adopt.result(result) : result;
   }
