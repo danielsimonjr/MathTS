@@ -1,3 +1,4 @@
+import { createCompatFilledShape } from './compat-filled-shape.js';
 import type { MathjsComplexValue } from './mathjs-complex-class.js';
 import { withNamedTypedErrors } from './error-mapping.js';
 import { withMathjsArity } from './constructors-without-new.js';
@@ -86,8 +87,6 @@ import {
   identity as _identityFactory,
   matrix as _factoryMatrix,
   sparse as _factorySparse,
-  zeros as _factoryZeros,
-  ones as _factoryOnes,
   factory_transpose as _transpose,
   det as _det,
   factory_compatBridge,
@@ -498,14 +497,20 @@ export const identity: TypedFunction = _identityFactory as unknown as TypedFunct
  * every other form — an Array size, three or more sizes, a trailing format —
  * goes to the same factory, which returns the mathjs shape.
  */
-export const zeros: TypedFunction = _factoryZeros as unknown as TypedFunction;
+export const zeros: TypedFunction = /* #__PURE__ */ createCompatFilledShape(
+  'zeros',
+  0
+) as unknown as TypedFunction;
 
 /**
  * Ones (mathjs-compatible).
  *
  * #1550: the mathjs-shaped factory, with the same forms as {@link zeros}.
  */
-export const ones: TypedFunction = _factoryOnes as unknown as TypedFunction;
+export const ones: TypedFunction = /* #__PURE__ */ createCompatFilledShape(
+  'ones',
+  1
+) as unknown as TypedFunction;
 
 function createCompatSize(): (value: unknown) => number[] {
   const typed = createDefaultCompatRegistry(instanceSymbols.BigNumber) as ReturnType<

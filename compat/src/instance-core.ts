@@ -147,6 +147,7 @@ import {
   withFixedArity,
   withIdentityValidation,
   withFractionRejection,
+  isMatrixLikeValue,
 } from './mathjs-parity-g02.js';
 import {
   inheritMatrixDatatype,
@@ -1042,6 +1043,8 @@ export function createCompatInstance(
     ])
   );
 
+  const convertShapeScalar = (value: unknown) =>
+    isMatrixLikeValue(value) ? value : convertForeignScalar(value);
   const compatResize = allFactories.createResize({
     config: currentConfig,
     matrix: baseShims.matrix,
@@ -1256,11 +1259,11 @@ export function createCompatInstance(
     ),
     zeros: shapeWithSignatures(
       'zeros',
-      withFractionRejection(withConvertedScalars(convertForeignScalar, mathFunctions.zeros))
+      withFractionRejection(withConvertedScalars(convertShapeScalar, baseShims.zeros))
     ),
     ones: shapeWithSignatures(
       'ones',
-      withFractionRejection(withConvertedScalars(convertForeignScalar, baseShims.ones))
+      withFractionRejection(withConvertedScalars(convertShapeScalar, baseShims.ones))
     ),
     size: mathFunctions.size,
 

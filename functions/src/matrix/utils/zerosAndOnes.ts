@@ -1,5 +1,4 @@
-import { isBigNumber } from '../../utils/is.js';
-import { isInteger } from '../../utils/number.js';
+import { isBigInt, isBigNumber } from '../../utils/is.js';
 import { resize } from '../../utils/array.js';
 import { assertAllocSize, dimensionNumber } from '../../utils/limits.js';
 import type { TypedFunction } from '../../core/function/typed.js';
@@ -55,11 +54,13 @@ export interface Dependencies {
 export function createZerosAndOnes(
   name: string,
   defaultValue: 0 | 1,
-  { typed, config, matrix, BigNumber }: Dependencies
+  { typed, config, matrix, BigNumber }: Dependencies,
+  normalizeDimensions?: (size: unknown[]) => boolean
 ) {
+  const defaultFormat = () => (config.matrix === 'Array' ? undefined : 'default');
   return typed(name, {
     '': function (): unknown[] | Matrix {
-      return config.matrix === 'Array' ? _zerosAndOnes([]) : _zerosAndOnes([], 'default');
+      return _zerosAndOnes([], defaultFormat());
     },
 
     // math.zeros/ones(m, n, p, ..., format)
@@ -67,15 +68,9 @@ export function createZerosAndOnes(
     '...number | bigint | BigNumber | string': function (
       size: (number | bigint | BigNumber | string)[]
     ): unknown[] | Matrix {
-      const last = size[size.length - 1];
-      if (typeof last === 'string') {
-        const format = size.pop() as string;
-        return _zerosAndOnes(size as (number | bigint | BigNumber)[], format);
-      } else if (config.matrix === 'Array') {
-        return _zerosAndOnes(size as (number | bigint | BigNumber)[]);
-      } else {
-        return _zerosAndOnes(size as (number | bigint | BigNumber)[], 'default');
-      }
+      const format =
+        typeof size[size.length - 1] === 'string' ? (size.pop() as string) : defaultFormat();
+      return _zerosAndOnes(size, format);
     },
 
     Array: _zerosAndOnes,
@@ -86,7 +81,7 @@ export function createZerosAndOnes(
     },
 
     'Array | Matrix, string': function (size: unknown[] | Matrix, format: string): Matrix {
-      const sizeArray = Array.isArray(size) ? size : (size as Matrix).valueOf();
+      const sizeArray = !normalizeDimensions && Array.isArray(size) ? size : size.valueOf();
       return _zerosAndOnes(sizeArray as number[], format) as Matrix;
     },
   });
@@ -98,50 +93,40 @@ export function createZerosAndOnes(
    * @return {Array | Matrix}
    * @private
    */
-  function _zerosAndOnes(
-    size: unknown[] | (number | bigint | BigNumber)[],
-    format?: string
-  ): unknown[] | Matrix {
-    const hasBigNumbers = size.some(isBigNumber);
-    const usesBigint = !hasBigNumbers && size.some((value) => typeof value === 'bigint');
-    const dims = size.map((value) =>
-      typeof value === 'bigint'
-        ? dimensionNumber(value)
-        : isBigNumber(value)
-          ? (value as BigNumber).toNumber()
-          : (value as number)
-    );
+  function _zerosAndOnes(size: unknown[], format?: string): unknown[] | Matrix {
+    let dims = size as number[];
+    let hasBigNumbers: boolean;
+    let usesBigint = false;
+    if (normalizeDimensions) {
+      hasBigNumbers = normalizeDimensions(size);
+    } else {
+      hasBigNumbers = size.some(isBigNumber);
+      usesBigint = !hasBigNumbers && size.some(isBigInt);
+      dims = size.map((value) =>
+        typeof value === 'bigint'
+          ? dimensionNumber(value)
+          : isBigNumber(value)
+            ? (value as BigNumber).toNumber()
+            : (value as number)
+      );
+    }
     const dflt = usesBigint
       ? BigInt(defaultValue)
       : hasBigNumbers
         ? new BigNumber(defaultValue)
         : defaultValue;
-    _validate(dims);
+    dims.forEach(function (value) {
+      if (!Number.isInteger(value) || value < 0) {
+        throw new Error(`Parameters in function ${name} must be positive integers`);
+      }
+    });
     if (format !== 'sparse') assertAllocSize(name, dims);
 
     if (format) {
       // return a matrix
       const m = usesBigint && format === 'sparse' ? matrix(format, 'bigint') : matrix(format);
-      if (dims.length > 0) {
-        return m.resize(dims, dflt);
-      }
-      return m;
-    } else {
-      // return an Array
-      const arr: unknown[] = [];
-      if (dims.length > 0) {
-        return resize(arr, dims, dflt) as unknown[];
-      }
-      return arr;
+      return dims.length > 0 ? m.resize(dims, dflt) : m;
     }
-  }
-
-  // validate arguments
-  function _validate(size: number[]): void {
-    size.forEach(function (value: unknown) {
-      if (typeof value !== 'number' || !isInteger(value) || value < 0) {
-        throw new Error(`Parameters in function ${name} must be positive integers`);
-      }
-    });
+    return dims.length > 0 ? (resize([], dims, dflt) as unknown[]) : [];
   }
 }

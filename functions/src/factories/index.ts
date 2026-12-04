@@ -467,6 +467,7 @@ factoryScope.filter = filter;
 import { createTranspose } from '../matrix/transpose.js';
 import { createCtranspose } from '../matrix/ctranspose.js';
 import { createIdentity } from '../matrix/identity.js';
+import { createZerosAndOnes } from '../matrix/utils/zerosAndOnes.js';
 import { createZeros } from '../matrix/zeros.js';
 import { createOnes } from '../matrix/ones.js';
 import { createDiag, createDiagForCompat } from '../matrix/diag.js';
@@ -4245,6 +4246,12 @@ const mathjsDispatchXgcd = /* #__PURE__ */ createSelectedXgcd({
 
 /** Internal host bindings for the mathjs compatibility package. */
 export const factory_compatBridge = {
+  filledShape: (
+    name: string,
+    value: 0 | 1,
+    normalize: NonNullable<Parameters<typeof createZerosAndOnes>[3]>,
+    scope = factoryScope as unknown as Parameters<typeof createZerosAndOnes>[2]
+  ) => createZerosAndOnes(name, value, scope, normalize),
   unscaledDet,
   rungeKuttaTableau,
   mapPairwiseDistances,

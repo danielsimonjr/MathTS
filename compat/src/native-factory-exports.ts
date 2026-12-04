@@ -1,3 +1,4 @@
+import { createCompatFilledShape } from './compat-filled-shape.js';
 import { createCompatResultSet } from './compat-result-set.js';
 import { setFunctionMetadata } from './function-metadata.js';
 import { withParseSignatureErrors } from './compat-parse-signatures.js';
@@ -195,7 +196,11 @@ function withSelectedSignatureEdits<
     dependencies: string[];
     meta?: Record<string, unknown>;
   },
->(native: Factory, dependencies = native.dependencies): Factory {
+>(
+  native: Factory,
+  dependencies = native.dependencies,
+  construct: (scope: Record<string, unknown>) => unknown = native
+): Factory {
   return factory(
     native.fn,
     dependencies,
@@ -208,14 +213,14 @@ function withSelectedSignatureEdits<
           Reflect.construct(scope[name] as new (...a: unknown[]) => object, args),
         config: (key) => (scope.config as Record<string, unknown>)[key],
       };
-      if (typeof scope.typed !== 'function') return native(scope);
+      if (typeof scope.typed !== 'function') return construct(scope);
       const typed = new Proxy(scope.typed as (...args: unknown[]) => unknown, {
         apply: (target, receiver, args) =>
           Reflect.apply(target, receiver, editSignatureTable(args, context)),
       });
       return native.fn === 'rightLogShift'
         ? createDirectLogicalShift(native, scope, typed)
-        : native({ ...scope, typed });
+        : construct({ ...scope, typed });
     },
     native.meta
   ) as unknown as Factory;
@@ -1029,7 +1034,9 @@ const matrixFromRowsDependencies: UnaryBundle<'createMatrixFromRows'> & {
   createMatrixFromRows: mathjsCreateMatrixFromRows,
 };
 const mathjsCreateOnes: CompatFactoryExports['createOnes'] =
-  /* #__PURE__ */ withSelectedSignatureEdits(factories.createOnes);
+  /* #__PURE__ */ withSelectedSignatureEdits(factories.createOnes, undefined, (scope) =>
+    createCompatFilledShape('ones', 1, scope)
+  );
 const onesDependencies: UnaryBundle<'createOnes'> & {
   BigNumberDependencies: typeof BigNumberDependencies;
   matrixDependencies: typeof matrixDependencies;
@@ -1089,7 +1096,9 @@ const transposeDependencies: UnaryBundle<'createTranspose'> & {
   matrixDependencies: typeof matrixDependencies;
 } = { matrixDependencies, typedDependencies, createTranspose: mathjsCreateTranspose };
 const mathjsCreateZeros: CompatFactoryExports['createZeros'] =
-  /* #__PURE__ */ withSelectedSignatureEdits(factories.createZeros);
+  /* #__PURE__ */ withSelectedSignatureEdits(factories.createZeros, undefined, (scope) =>
+    createCompatFilledShape('zeros', 0, scope)
+  );
 const zerosDependencies: UnaryBundle<'createZeros'> & {
   BigNumberDependencies: typeof BigNumberDependencies;
   matrixDependencies: typeof matrixDependencies;
