@@ -1090,9 +1090,26 @@ export function createCompatInstance(
                 instanceBigNumberClass.rounding = 1;
                 throw new Error('[DecimalError] Precision limit exceeded');
               }
-              const raw = NativeBigNumber.atan2(yVal, xVal);
               const rounding = decimalRoundingFromCode(instanceBigNumberClass.rounding);
-              const rounded = raw.roundToPrecision(outPrec, rounding);
+              const order = yVal.e - xVal.e;
+              let rounded: NativeBigNumber;
+              if (
+                pastQuadrantLimit &&
+                xVal.isPositive() &&
+                2 * order <= -outPrec - 8 &&
+                order - outPrec - 7 >= Math.max(prev.minExponent, instanceBigNumberClass.minE) &&
+                instanceBigNumberClass.maxE >= 9
+              ) {
+                // MathJS truncates the quotient before atan. Here the cubic correction
+                // is below the last quotient digit, but always points toward zero.
+                NativeBigNumber.config({ precision: outPrec + 4, rounding: 'down' });
+                const q = yVal.divide(xVal);
+                NativeBigNumber.config({ precision: outPrec, rounding });
+                const sticky = new NativeBigNumber('1e' + (q.e - outPrec - 5));
+                rounded = q.isNegative() ? q.add(sticky) : q.subtract(sticky);
+              } else {
+                rounded = NativeBigNumber.atan2(yVal, xVal).roundToPrecision(outPrec, rounding);
+              }
               return new instanceBigNumberClass(rounded.toString());
             } finally {
               NativeBigNumber.config(prev);
