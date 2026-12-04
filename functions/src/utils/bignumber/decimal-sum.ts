@@ -32,17 +32,18 @@ export function sumDecimal(
     const input = inputs[index];
     let term = new Constructor(input);
     // A later operand can cross the constructor bounds and still affect cancellation.
+    let termIsZero = term.isZero();
     const exactZero =
-      term.isZero() &&
+      termIsZero &&
       (input === 0 || input === 0n || (typeof input === 'string' && exactZeroLiteral.test(input)));
-    if (customBounds && !exactZero && (term.isZero() || !term.isFinite())) {
+    if (customBounds && (termIsZero ? !exactZero : !term.isFinite())) {
       // The owner validated the syntax. Reparse ordinary decimal strings without its bounds.
       if (typeof input === 'string' && !/[^\d.e+-]/i.test(input)) term = new BigNumber(input);
-      if (!term.isFinite() || term.isZero()) {
+      termIsZero = term.isZero();
+      if (!term.isFinite() || termIsZero) {
         return sumWithBoundedAlignment();
       }
     }
-    const termIsZero = term.isZero();
     const operand = new BigNumber(term);
     if (!total.isFinite() || !operand.isFinite()) {
       // Decimal.sum applies exponent bounds to its first input and final result.
