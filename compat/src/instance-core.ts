@@ -5,7 +5,11 @@ import {
   namedIsFinite,
   namedIsNumeric,
 } from './compat-numeric-predicates.js';
-import { setFunctionMetadata, setFunctionShape } from './function-metadata.js';
+import {
+  defineLazyTypedSurface,
+  setFunctionMetadata,
+  setFunctionShape,
+} from './function-metadata.js';
 import { deferSetFunction, isLazySetOperation } from './mathjs-parity-set.js';
 import type { CompatUnitFunction } from './compat-unit-function-type.js';
 import { createSelectedCompatInstance } from './selected-compat-instance.js';
@@ -820,6 +824,16 @@ export function createCompatInstance(
   });
   let shapeTyped: ShapeRegistry | undefined;
   const getShapeTyped = () => (shapeTyped ??= createRelationalTyped(instance) as ShapeRegistry);
+  const clone = withFixedArity('clone', 1, (...args: unknown[]) => {
+    const result = (mathFunctions.clone as (...a: unknown[]) => unknown)(...args);
+    return promoteToCompatMatrix(result, {
+      DenseMatrix: compatMatrixConstructors.DenseMatrix,
+      SparseMatrix: compatMatrixConstructors.SparseMatrix,
+      ImmutableDenseMatrix: compatMatrixConstructors.ImmutableDenseMatrix,
+    });
+  });
+  let typedClone: ReturnType<ShapeRegistry> | undefined;
+  defineLazyTypedSurface(clone, () => (typedClone ??= getShapeTyped()('clone', { any: clone })));
   const flat: Record<string, unknown> = {
     // Full @danielsimonjr/mathts-functions namespace — det, integrate, eigs,
     // simplify, and the rest. The compat-specific shims below overlay it.
@@ -1325,14 +1339,7 @@ export function createCompatInstance(
         ? Reflect.apply(namedSubset, undefined, args)
         : compatSubset(...args)
     ),
-    clone: withFixedArity('clone', 1, (...args: unknown[]) => {
-      const result = (mathFunctions.clone as (...a: unknown[]) => unknown)(...args);
-      return promoteToCompatMatrix(result, {
-        DenseMatrix: compatMatrixConstructors.DenseMatrix,
-        SparseMatrix: compatMatrixConstructors.SparseMatrix,
-        ImmutableDenseMatrix: compatMatrixConstructors.ImmutableDenseMatrix,
-      });
-    }),
+    clone,
     concat: createConcatForShim({ matrix: baseShims.matrix, isInteger: mathFunctions.isInteger }),
     resize: (...args: unknown[]) => {
       if (args.length < 2 || args.length > 3) {
