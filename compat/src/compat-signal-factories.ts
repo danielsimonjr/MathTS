@@ -34,7 +34,8 @@ const signalScope = {
   matrix: mathFunctions.matrix,
   add: compatAdd,
   multiply: compatMultiply,
-  divide: compatDivide,
+  // Each quotient becomes one Complex value in the frequency response.
+  divide: withCompatComplexResults(compatDivide),
 };
 
 /** `freqz` factory wired with complex.js add/multiply/divide. */
