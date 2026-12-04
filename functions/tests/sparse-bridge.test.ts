@@ -132,6 +132,22 @@ describe('BridgeSparseMatrix', () => {
   });
 
   describe('set', () => {
+    it('keeps canonical CSC order through replacement, deletion and reinsertion', () => {
+      const s = new BridgeSparseMatrix([
+        [1, 10],
+        [2, 11],
+        [3, 12],
+      ]);
+      s.set([0, 0], 99);
+      s.set([1, 0], 0);
+      expect(s._ptr).toEqual([0, 2, 5]);
+      s.set([1, 0], 44);
+      // SciPy csc_matrix for the same cells, with explicit zeros removed.
+      expect(s._values).toEqual([99, 44, 3, 10, 11, 12]);
+      expect(s._index).toEqual([0, 1, 2, 0, 1, 2]);
+      expect(s._ptr).toEqual([0, 3, 6]);
+    });
+
     it('updates existing entry', () => {
       const s = new BridgeSparseMatrix([
         [1, 0],
