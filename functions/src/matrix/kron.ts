@@ -1,4 +1,5 @@
 import { arraySize as size } from '../utils/array.js';
+import { createKronArrayKernel } from './kron-arrays.js';
 import { factory } from '../utils/factory.js';
 
 // Type definitions
@@ -36,6 +37,8 @@ export const createKron = /* #__PURE__ */ factory(
   name,
   dependencies,
   ({ typed, matrix, multiplyScalar }: Dependencies) => {
+    const _kron = createKronArrayKernel(multiplyScalar);
+
     /**
      * Calculates the Kronecker product of 2 matrices or vectors.
      *
@@ -99,45 +102,6 @@ export const createKron = /* #__PURE__ */ factory(
       const a = Array.isArray(x) ? x : x.toArray();
       const b = Array.isArray(y) ? y : y.toArray();
       return matrix(_kron(a, b));
-    }
-
-    /**
-     * Calculate the Kronecker product of two (1-dimensional) vectors,
-     * with no dimension checking
-     * @param {Array} a  First vector
-     * @param {Array} b  Second vector
-     * @returns {Array}  the 1-dimensional Kronecker product of a and b
-     * @private
-     */
-    function _kron1d(a: unknown[], b: unknown[]): unknown[] {
-      // TODO in core overhaul: would be faster to see if we can choose a
-      // particular implementation of multiplyScalar at the beginning,
-      // rather than re-dispatch for _every_ ordered pair of entries.
-      return a.flatMap((x) => b.map((y) => multiplyScalar(x, y)));
-    }
-
-    /**
-     * Calculate the Kronecker product of two possibly multidimensional arrays
-     * @param {Array} a  First array
-     * @param {Array} b  Second array
-     * @param {number} [d]  common dimension; if missing, compute and match args
-     * @returns {Array} Returns the Kronecker product of x and y
-     * @private
-     */
-    function _kron(a: unknown[], b: unknown[], d: number = -1): unknown[] {
-      if (d < 0) {
-        let adim = size(a).length;
-        let bdim = size(b).length;
-        d = Math.max(adim, bdim);
-        while (adim++ < d) a = [a];
-        while (bdim++ < d) b = [b];
-      }
-
-      if (d === 1) return _kron1d(a, b);
-
-      return a.flatMap((aSlice) =>
-        b.map((bSlice) => _kron(aSlice as unknown[], bSlice as unknown[], d - 1))
-      );
     }
   }
 );

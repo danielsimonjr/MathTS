@@ -958,6 +958,11 @@ export function createCompatInstance(
         createCompatAtan2(atan2BigNumberAndTyped, {
           DenseMatrix: compatMatrixConstructors.DenseMatrix,
           SparseMatrix: compatMatrixConstructors.SparseMatrix,
+          withConfig: (operation) =>
+            compatDecimalResult(
+              mathFunctions.runWithConfig(currentConfig, operation),
+              instanceBigNumberClass
+            ),
         })
       );
     })(),

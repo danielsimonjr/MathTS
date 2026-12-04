@@ -19,6 +19,11 @@
       "types": "./dist/subpath-evaluate.d.ts",
       "default": "./dist/subpath-evaluate.js"
     },
+    "./internal/kron-arrays": {
+      "import": "./dist/matrix/kron-arrays.js",
+      "types": "./dist/matrix/kron-arrays.d.ts",
+      "default": "./dist/matrix/kron-arrays.js"
+    },
     "./internal/ordered-reductions": {
       "import": "./dist/statistics/ordered-reductions.js",
       "types": "./dist/statistics/ordered-reductions.d.ts",
