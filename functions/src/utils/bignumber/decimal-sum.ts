@@ -6,6 +6,8 @@ import type { Decimal } from 'decimal.js';
 // it was exactly zero before exponent bounds were applied. Hexadecimal e is a digit.
 const exactZeroLiteral = /^[+-]?(?:[0._]+(?:e[+-]?[\d_]+)?|0[box][0._]+(?:p[+-]?[\d_]+)?)$/i;
 
+const specialLiteral = /^[+-]?(?:Infinity|NaN)$/;
+
 type DecimalInput = ConstructorParameters<typeof BigNumber>[0];
 
 interface DecimalSumConstructor {
@@ -36,7 +38,13 @@ export function sumDecimal(
     let termIsZero = term.isZero();
     const uncertainZero =
       termIsZero && (isLiteral ? !exactZeroLiteral.test(input) : Boolean(input));
-    if (customBounds && (uncertainZero || !term.isFinite())) {
+    // RegExp.test also accepts numeric inputs by converting them to their decimal text.
+    if (
+      customBounds &&
+      (uncertainZero ||
+        (!term.isFinite() &&
+          !((isLiteral || typeof input === 'number') && specialLiteral.test(input as string))))
+    ) {
       // The owner validated the syntax. Reparse ordinary decimal strings without its bounds.
       if (isLiteral && !/[^\d.e+-]/i.test(input)) term = new BigNumber(input);
       termIsZero = term.isZero();
@@ -48,7 +56,7 @@ export function sumDecimal(
     if (!total.isFinite() || !operand.isFinite()) {
       // Decimal.sum applies exponent bounds to its first input and final result.
       // A later finite literal can look infinite after the constructor applies bounds.
-      if (operand.isInfinite() && !/^[+-]?Infinity$/.test(String(input))) {
+      if (operand.isInfinite() && !specialLiteral.test(input as string)) {
         return sumWithBoundedAlignment();
       }
       total = total.add(operand);
