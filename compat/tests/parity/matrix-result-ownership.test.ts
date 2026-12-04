@@ -356,3 +356,28 @@ it('recognizes only matrices owned by the named export or its native storage ove
     }
   }
 });
+
+it('recognizes Matrix subclasses through their own prototype chain', () => {
+  for (const api of [compat, mathjs]) {
+    const Matrix = Reflect.get(api, 'Matrix');
+    class Derived extends Matrix {}
+    class Descendant extends Derived {}
+    for (const value of [new Matrix(), api.matrix([[1]]), api.sparse([[1]])]) {
+      expect(value).toBeInstanceOf(Matrix);
+      expect(value).not.toBeInstanceOf(Derived);
+    }
+    for (const value of [new Derived(), new Descendant()]) {
+      expect(value).toBeInstanceOf(Matrix);
+      expect(value).toBeInstanceOf(Derived);
+    }
+  }
+  const Matrix = compat.Matrix;
+  class Derived extends Matrix {}
+  const native = new NativeDenseMatrix(1, 1);
+  for (const value of [native, NativeSparseMatrix.fromDense(native)]) {
+    expect(value).toBeInstanceOf(Matrix);
+    expect(value).not.toBeInstanceOf(Derived);
+  }
+  expect(compat.create(compat.all).matrix([[1]])).toBeInstanceOf(Matrix);
+  expect(Object.hasOwn(Matrix, Symbol.hasInstance)).toBe(true);
+});
