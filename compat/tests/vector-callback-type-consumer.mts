@@ -19,3 +19,12 @@ visitVector(vectorSamples, (value, index, source) => {
   const element: number = source[coordinate];
   return value + element;
 });
+
+const chainMath = create(all);
+export const filteredValues = chainMath
+  .chain(vectorSamples)
+  .filter(chainMath.isPositive)
+  .filter(chainMath.isInteger)
+  .filter((value, index, source) => value !== 1000 && index[0] >= 0 && Array.isArray(source))
+  .done();
+export const regexValues = chainMath.chain(vectorSamples).filter(/3/).done();

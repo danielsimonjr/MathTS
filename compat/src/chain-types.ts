@@ -3,11 +3,13 @@
  * #1575 G20). Declared beside {@link ./chain.ts} so the runtime module stays
  * executable-code only.
  */
+import type { VectorCallback } from './compat-vector-callback-types.js';
 import type { BigNumber } from './bignumber.js';
 import type {
   CollectionMatrix,
   MathArray,
   MathCollection,
+  MathNumericType,
   MathScalarType,
 } from './collection-types.js';
 import type { mathjsFractionClass as Fraction } from './mathjs-fraction-class.js';
@@ -39,6 +41,15 @@ type FractionPartChain<T, R = FractionPartValue<T>> = {
   den(): FractionPartChain<R>;
 } & Chain;
 
+/** Filtering keeps the vector element type but can change its length. */
+type FilteredVectorChain<V extends MathNumericType[]> = {
+  filter(predicate: VectorCallback<V[number], boolean> | RegExp): FilteredVectorChain<V[number][]>;
+  // Built-in predicates expose the typed dispatcher, which has an unknown call result.
+  filter(
+    predicate: typeof import('@danielsimonjr/mathts-functions').isPositive
+  ): FilteredVectorChain<V[number][]>;
+} & FractionPartChain<V>;
+
 /** The chain operations with a known result for specific input types. */
 export interface CompatChainFactory {
   <T extends string | string[]>(
@@ -49,6 +60,7 @@ export interface CompatChainFactory {
   <T extends MathNode | MathNode[]>(
     value: T
   ): NodeChain<T extends MathNode ? MathNode : MathNode[]>;
+  <V extends MathNumericType[]>(value: V): FilteredVectorChain<V>;
   <T extends FractionPartInput>(value: T): FractionPartChain<T>;
   (value?: unknown): Chain;
 }

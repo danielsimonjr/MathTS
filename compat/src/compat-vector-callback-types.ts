@@ -1,7 +1,8 @@
 import type { filter, forEach, map } from '@danielsimonjr/mathts-functions';
 import type { MathNumericType, MathType } from './collection-types.js';
 
-type VectorCallback<T, R> = (value: T, index: number[], vector: T[]) => R;
+/** Arguments supplied to a callback while traversing a numeric vector. */
+export type VectorCallback<T, R> = (value: T, index: number[], vector: T[]) => R;
 
 /** Mapping a numeric vector yields one callback result per input element. */
 export type CompatVectorMap = (<T extends MathNumericType, R extends MathType | string>(
