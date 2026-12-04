@@ -121,6 +121,16 @@ constructedComplex.re = 3;
 const polarComplex = Complex.fromPolar(polar);
 polarComplex.im = 4;
 export const configuredPolar: PolarCoordinates = create(all).complex(polar).toPolar();
+export const meanDecimal: BigNumber = create(all).mean(bignumber(1), bignumber(2));
+export const meanLength: Unit = create(all).mean([unit('2 cm'), unit('4 cm')]);
+export const meanBigints: number = create(all).mean([1n, 2n], 0);
+export const meanColumns: number[] = create(all).mean(
+  [
+    [1, 2],
+    [3, 4],
+  ],
+  bignumber(0)
+);
 
 export const numerator: bigint = num(fraction(-3, 4));
 export const denominator: bigint = create(all).den(bignumber('-0.75'));

@@ -20,7 +20,7 @@
  * @packageDocumentation
  */
 
-import type { CompatMedian, CompatMode } from './compat-statistics-types.js';
+import type { CompatMean, CompatMedian, CompatMode } from './compat-statistics-types.js';
 import type { CompatConcat } from './compat-concat-types.js';
 import type * as Arithmetic from './compat-arithmetic-types.js';
 import { defaultInstanceMember } from './named-instance-exports.js';
@@ -322,7 +322,7 @@ export const namedMax: typeof import('./shims.js').max = /* #__PURE__ */ forward
 export const namedMin: typeof import('./shims.js').min = /* #__PURE__ */ forward('min');
 export const namedMode: CompatMode = /* #__PURE__ */ forward('mode');
 export const namedSum: typeof import('./shims.js').sum = /* #__PURE__ */ forward('sum');
-export const namedMean: typeof import('./shims.js').mean = /* #__PURE__ */ forward('mean');
+export const namedMean: CompatMean = /* #__PURE__ */ forward('mean');
 export const namedStd: typeof import('./shims.js').std = /* #__PURE__ */ forward('std');
 export const namedVariance: typeof import('./shims.js').variance =
   /* #__PURE__ */ forward('variance');
