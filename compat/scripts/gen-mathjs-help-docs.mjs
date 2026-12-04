@@ -20,6 +20,7 @@ async function generate() {
   const categories = [];
   const schemas = new Map();
   const canonicalEntries = new Map();
+  const entryIndexes = new Map(Object.keys(embeddedDocs).map((name, index) => [name, index]));
   const entries = Object.entries(embeddedDocs).map(([name, doc]) => {
     const alias = canonicalEntries.get(doc);
     if (alias !== undefined) return [name, alias];
@@ -39,6 +40,12 @@ async function generate() {
       .filter((field) => field !== 'name')
       .map((field) => {
         const value = doc[field];
+        if (field === 'seealso') {
+          return value.map((name) => {
+            if (!entryIndexes.has(name)) throw new Error(`Unknown related help entry: ${name}`);
+            return entryIndexes.get(name);
+          });
+        }
         if (field !== 'category') return value;
         const index = categories.indexOf(value);
         return index === -1 ? categories.push(value) - 1 : index;

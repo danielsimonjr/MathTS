@@ -14,6 +14,9 @@ function unpackHelpDocs(): Record<string, unknown> {
         : Object.fromEntries(
             data.fields[schema].map((field) => {
               const value = field === 'name' ? name : values[index++];
+              if (field === 'seealso') {
+                return [field, (value as number[]).map((entry) => data.entries[entry][0])];
+              }
               return [field, field === 'category' ? data.categories[value as number] : value];
             })
           );
