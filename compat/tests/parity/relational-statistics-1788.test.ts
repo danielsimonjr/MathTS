@@ -1,6 +1,13 @@
 import { describe, it, expect, afterEach } from 'vitest';
 import * as oracleNamedExports from 'mathjs';
-import { create, all, bignumber as namedBignumber, mad as namedMad } from '../../src/index.js';
+import {
+  create,
+  all,
+  bignumber as namedBignumber,
+  mad as namedMad,
+  mode as namedMode,
+  matrix as namedMatrix,
+} from '../../src/index.js';
 import { issueRelationalCases, issueStatisticsCases } from './issue-1788-cases.js';
 import {
   NEAR_PAIRS,
@@ -385,4 +392,24 @@ describe('#1788 what the compares and the statistics rest on', () => {
       String(oracleNamed.mad(data(oracleNamed)))
     );
   });
+});
+
+it('matches MathJS mode signatures on native-backed named and instance calls', () => {
+  for (const [actual, expected, matrix, oracleMatrix] of [
+    [namedMode, oracleNamedExports.mode, namedMatrix, oracleNamedExports.matrix],
+    [
+      create(all).mode,
+      oracleNamedExports.create(oracleNamedExports.all).mode,
+      namedMatrix,
+      oracleNamedExports.matrix,
+    ],
+  ] as const) {
+    const signatures = Reflect.get(actual, 'signatures');
+    const reference = Reflect.get(expected, 'signatures');
+    expect(Object.keys(signatures)).toEqual(Object.keys(reference));
+    const numbers = [4, 2, 2, 4, 6];
+    expect(signatures.Array(numbers)).toEqual(reference.Array(numbers));
+    expect(signatures['...any'](numbers)).toEqual(reference['...any'](numbers));
+    expect(signatures.Matrix(matrix([numbers]))).toEqual(reference.Matrix(oracleMatrix([numbers])));
+  }
 });

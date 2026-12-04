@@ -232,6 +232,7 @@ export function bindKernelFunction(
       'equalText',
       'fft',
       'ifft',
+      'mode',
       'num',
       'den',
     ].includes(name)
