@@ -801,7 +801,10 @@ export function toMathjsTypedError(
     );
     if (
       useKernelOrder ||
-      (index === 1 && referenceSignatures && data.category === 'tooFewArgs') ||
+      (index === 1 &&
+        referenceSignatures &&
+        data.category === 'tooFewArgs' &&
+        /^(atan2|column|matrixFromFunction|row)$/.test(name)) ||
       sameMembers(rebuilt, expected)
     ) {
       expected = rebuilt;
