@@ -118,7 +118,7 @@ export function buildInstanceReviveClasses(instance: SerializationHost): Record<
     Chain: instance.Chain,
     Help: instance.Help,
     Parser: instance.Parser,
-    ResultSet: instanceSymbols.ResultSet,
+    ResultSet: instance.ResultSet,
     ...instanceOwnedClasses(instance),
   };
 }

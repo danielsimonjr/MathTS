@@ -40,7 +40,8 @@ function getDefaultInstance(): Record<string, unknown> {
     all,
     moduleDefaults,
     false,
-    namedMatrixOwners as unknown as Pick<CompatMatrixCtors, 'DenseMatrix' | 'SparseMatrix'>
+    namedMatrixOwners as unknown as Pick<CompatMatrixCtors, 'DenseMatrix' | 'SparseMatrix'>,
+    instanceSymbols.ResultSet
   ) as unknown as Record<string, unknown>;
   for (const [name, owner] of namedClassOwners) {
     const target = defaultInstance[name] as { prototype: { constructor: unknown } };

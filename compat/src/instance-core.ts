@@ -756,7 +756,8 @@ export function createCompatInstance(
   factories: CompatFactoryInput | undefined,
   config: Partial<MathJSConfig> = {},
   isDefault = false,
-  matrixOwners?: Pick<CompatMatrixCtors, 'DenseMatrix' | 'SparseMatrix'>
+  matrixOwners?: Pick<CompatMatrixCtors, 'DenseMatrix' | 'SparseMatrix'>,
+  resultSetOwner?: typeof instanceSymbols.ResultSet
 ): MathInstance {
   if (!isCompleteFactoryBundle(factories)) {
     return createSelectedCompatInstance(factories, config) as unknown as MathInstance;
@@ -2092,6 +2093,7 @@ export function createCompatInstance(
   const canonicalI = new CompatComplexBase(0, 1);
   instance.i = canonicalI;
   instance.Complex = instanceSymbols.Complex;
+  instance.ResultSet = resultSetOwner ?? allFactories.createResultSet({});
   flat.i = canonicalI;
   wireMathjsInstanceApi(
     instance as Record<string, unknown>,
