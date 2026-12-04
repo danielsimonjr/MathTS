@@ -103,7 +103,7 @@ export const namedCompileExpr = /* #__PURE__ */ forwardExpression(
 ) as MathInstance['compileExpr'];
 
 /** Parse an expression into a mathjs-compatible syntax tree. */
-const defaultParse = /* #__PURE__ */ new Proxy(mathFunctions.parse, {
+const defaultParse: MathInstance['parse'] = /* #__PURE__ */ new Proxy(mathFunctions.parse, {
   get(target, key, receiver) {
     if (key === 'length') return arityDescriptor(target, key)?.value;
     return key === 'signatures' ||
@@ -122,6 +122,9 @@ const defaultParse = /* #__PURE__ */ new Proxy(mathFunctions.parse, {
 }) as typeof mathFunctions.parse;
 
 type CompatParser = ReturnType<typeof functionsParser>;
+
+/** Stateful MathJS expression parser returned by parser() and new Parser(). */
+export type Parser = CompatParser;
 
 /** Stateful expression parser class of the named compatibility surface. */
 export const Parser: { new (): CompatParser } = /* #__PURE__ */ namedClass('Parser');

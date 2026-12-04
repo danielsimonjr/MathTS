@@ -2,6 +2,15 @@ import type { CompatFactoryInput } from './compat-types.js';
 import type { MathJSConfig } from './config-types.js';
 import { createCompatInstance, type MathInstance } from './instance-core.js';
 
+export type {
+  MathArray,
+  MathCollection,
+  MathGeneric,
+  MathNumericType,
+  MathScalarType,
+  MatrixStorageFormat,
+} from './collection-types.js';
+export type { EvalFunction, MapLike, MathNode, MathScope } from './expression-types.js';
 export { default } from './public-exports.js';
 export * from './public-exports.js';
 export { help } from './named-help.js';

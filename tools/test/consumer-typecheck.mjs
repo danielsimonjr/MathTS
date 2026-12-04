@@ -348,6 +348,14 @@ try {
       '  const result: number = typed.testFun();',
       '}',
     ].join('\n');
+    for (const [name, fixture] of [
+      ['collections', 'collection-type-consumer.mts'],
+      ['expressions', 'expression-type-consumer.mts'],
+      ['units', 'unit-type-consumer.mts'],
+    ]) {
+      files[`${name}.mts`] = readFileSync(join(repoRoot, 'compat/tests', fixture), 'utf8');
+      files['index.ts'] += `\nimport './${name}.mjs';\n`;
+    }
   }
   mkdirSync(consumer);
   for (const [name, text] of Object.entries(files)) writeFileSync(join(consumer, name), text);

@@ -6,7 +6,8 @@ import {
   withTypedSurface,
 } from './function-metadata.js';
 import { namedCompatSin as _sin, namedCompatCos as _cos } from './named-complex-trig.js';
-import { compatDecimalResult } from './bignumber.js';
+import { compatDecimalResult, type CompatBigNumberInstance } from './bignumber.js';
+import type { CompatMatrixFactory } from './collection-types.js';
 import { keepSurface, tooFewArgumentsError, tooManyArgumentsError } from './mathjs-parity-g02.js';
 /**
  * mathjs Compatibility Shims
@@ -200,7 +201,7 @@ export function bignumber(
 ): unknown;
 export function bignumber(
   value?: number | string | bigint | boolean | null | BigNumber | Fraction
-): BigNumber;
+): CompatBigNumberInstance;
 export function bignumber(value?: unknown, _second?: unknown): unknown {
   if (arguments.length > 1) return compatBignumber(...arguments);
   if (arguments.length === 0) return new instanceSymbols.BigNumber(0);
@@ -256,8 +257,8 @@ const _compatSparseImpl = createCompatSparseFactory((...args: unknown[]) => {
   return (_factorySparse as (...a: unknown[]) => unknown)(...args);
 }, compatMatrixConstructors);
 
-export const matrix: typeof _factoryMatrix = setFunctionMetadata(
-  withTypedSurface(_compatMatrixImpl as unknown as typeof _factoryMatrix, _factoryMatrix),
+export const matrix = setFunctionMetadata(
+  withTypedSurface(_compatMatrixImpl as unknown as CompatMatrixFactory, _factoryMatrix),
   'length',
   2
 );
