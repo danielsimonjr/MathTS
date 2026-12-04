@@ -2015,6 +2015,9 @@ export function createCompatInstance(
   }
 
   const parse = instance.parse as (value: unknown) => unknown;
+  const parseTyped = instance.typed as ReturnType<
+    typeof mathFunctions.factory_compatBridge.createCompatTyped
+  >;
   // Keep setup independent of Decimal when the initial config cannot initialize it.
   // These public properties resolve again after a successful precision update.
   if (deferInvalidPrecision) {
@@ -2047,9 +2050,6 @@ export function createCompatInstance(
     }
   }
 
-  const parseTyped = instance.typed as ReturnType<
-    typeof mathFunctions.factory_compatBridge.createCompatTyped
-  >;
   // Enable registration after wiring has finished reading the instance's parser.
   registerParser = () => {
     parseTyped.addConversion({ from: 'string', to: 'Node', convert: parse });
