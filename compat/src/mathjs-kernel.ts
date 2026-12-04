@@ -17,6 +17,7 @@
 import { defineLazyTypedSurface, setFunctionShape } from './function-metadata.js';
 import { isMathjsFactory } from './create-factory-validation.js';
 import type { MathJSConfig } from './config-types.js';
+import type { KernelResolver } from './compat-types.js';
 import * as factoryExports from './all-factories.js';
 import { isCompatWrappedMatrix, promoteToCompatMatrix } from './compat-matrix-model.js';
 import { toCompatComplex } from './mathjs-complex-prototype.js';
@@ -101,8 +102,7 @@ export interface KernelSeed {
   Unit: unknown;
 }
 
-/** Resolves a function of the kernel by its mathjs name. */
-export type KernelResolver = (name: string) => unknown;
+export type { KernelResolver } from './compat-types.js';
 
 const COMPAT_TYPED_FUNCTIONS = new Set([
   'larger',
