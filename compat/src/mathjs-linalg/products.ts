@@ -7,7 +7,7 @@
  * return `null`, and mathjs then throws the TypeError of reading `L` of `null`.
  */
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
-import { arraySize } from '@danielsimonjr/mathts-core/internal';
+import { createKronArrayKernel } from '@danielsimonjr/mathts-functions/internal/kron-arrays';
 import {
   factory,
   type LinalgFactory,
@@ -179,26 +179,7 @@ export const createKron: LinalgFactory = /* #__PURE__ */ factory(
   'kron',
   ['typed', 'matrix', 'multiplyScalar'],
   ({ typed, matrix, multiplyScalar }: KronDependencies) => {
-    function kron1d(a: Scalar[], b: Scalar[]): Scalar[] {
-      return a.flatMap((x) => b.map((y) => multiplyScalar(x, y)));
-    }
-
-    function kron(aArg: unknown[], bArg: unknown[], dArg = -1): unknown[] {
-      let a = aArg;
-      let b = bArg;
-      let d = dArg;
-      if (d < 0) {
-        let adim = arraySize(a).length;
-        let bdim = arraySize(b).length;
-        d = Math.max(adim, bdim);
-        while (adim++ < d) a = [a];
-        while (bdim++ < d) b = [b];
-      }
-      if (d === 1) return kron1d(a, b);
-      return a.flatMap((aSlice) =>
-        b.map((bSlice) => kron(aSlice as unknown[], bSlice as unknown[], d - 1))
-      );
-    }
+    const kron = createKronArrayKernel(multiplyScalar);
 
     return typed('kron', {
       'Matrix, Matrix': function (x: Dense, y: Dense) {
