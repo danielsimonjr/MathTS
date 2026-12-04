@@ -2349,7 +2349,8 @@ const countDependencies: UnaryBundle<'createCount'> & {
   sizeDependencies: typeof sizeDependencies;
 } = { prodDependencies, sizeDependencies, typedDependencies, createCount: mathjsCreateCount };
 
-const mathjsCreateMultiply: CompatFactoryExports['createMultiply'] = factories.createMultiply;
+const mathjsCreateMultiply: CompatFactoryExports['createMultiply'] =
+  /* #__PURE__ */ withSelectedSignatureEdits(factories.createMultiply);
 const multiplyDependencies: UnaryBundle<'createMultiply'> & {
   addScalarDependencies: typeof addScalarDependencies;
   dotDependencies: typeof dotDependencies;
@@ -4146,7 +4147,7 @@ const catalanDependencies: UnaryBundle<'createCatalan'> & {
 };
 
 const mathjsCreateMultinomial: CompatFactoryExports['createMultinomial'] =
-  factories.createMultinomial;
+  /* #__PURE__ */ withSelectedSignatureEdits(factories.createMultinomial);
 const multinomialDependencies: UnaryBundle<'createMultinomial'> & {
   addDependencies: typeof addDependencies;
   combinationsDependencies: typeof combinationsDependencies;
@@ -4165,7 +4166,8 @@ const multinomialDependencies: UnaryBundle<'createMultinomial'> & {
   createMultinomial: mathjsCreateMultinomial,
 };
 
-const mathjsCreateStirlingS2: CompatFactoryExports['createStirlingS2'] = factories.createStirlingS2;
+const mathjsCreateStirlingS2: CompatFactoryExports['createStirlingS2'] =
+  /* #__PURE__ */ withSelectedSignatureEdits(factories.createStirlingS2);
 const stirlingS2Dependencies: UnaryBundle<'createStirlingS2'> & {
   bigintDependencies: typeof bigintDependencies;
   bignumberDependencies: typeof bignumberDependencies;

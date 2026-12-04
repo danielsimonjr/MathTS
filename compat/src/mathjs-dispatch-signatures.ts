@@ -395,6 +395,20 @@ const SIGNATURE_EDITS: Readonly<Record<string, SignatureEdit>> = {
       'any,any,...any',
     ],
   },
+  multinomial: { order: ['...number|BigNumber|bigint|Fraction', 'Array', 'Matrix'] },
+  stirlingS2: {
+    order: [
+      'number,number',
+      'number,BigNumber',
+      'number,bigint',
+      'BigNumber,number',
+      'BigNumber,BigNumber',
+      'BigNumber,bigint',
+      'bigint,number',
+      'bigint,BigNumber',
+      'bigint,bigint',
+    ],
+  },
   leftShift: { order: SHIFT_ORDER },
   rightArithShift: { order: SHIFT_ORDER },
   rightLogShift: {

@@ -90,3 +90,16 @@ it.each(['createLeftShift', 'createRightArithShift'] as const)(
     expect(actual([4, 8], 1)).toEqual(expected([4, 8], 1));
   }
 );
+
+it.each([
+  ['createMultiply', [3, 4]],
+  ['createMultinomial', [[2, 3, 4]]],
+  ['createStirlingS2', [5, 3]],
+] as const)('matches returned signature order and evaluation for %s', (name, operands) => {
+  type Dispatch = ((...args: unknown[]) => unknown) & Pick<ScalarDispatch, 'signatures'>;
+  const actual = compat[name](compat.create(compat.all) as never) as unknown as Dispatch;
+  const expected = mathjsFactories[name](mathjs.create(mathjs.all)) as Dispatch;
+  expect(compat[name]).toBe(compat.all[name]);
+  expect(Object.keys(actual.signatures)).toEqual(Object.keys(expected.signatures));
+  expect(actual(...operands)).toEqual(expected(...operands));
+});
