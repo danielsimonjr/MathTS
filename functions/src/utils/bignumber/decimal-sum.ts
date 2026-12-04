@@ -23,6 +23,7 @@ export function sumDecimal(
   reference: typeof Decimal
 ): BigNumber | string | number {
   const customBounds = Constructor.minE !== -9e15 || Constructor.maxE !== 9e15;
+  const exactWordGap = Math.ceil(Constructor.precision / 7) + 1;
   const first = new Constructor(inputs[0]);
   let total = new BigNumber(first);
   let negativeZero = first.isNegative();
@@ -43,25 +44,30 @@ export function sumDecimal(
       total = total.add(operand);
       continue;
     }
-    // Adjacent decimal words can be aligned exactly in both engines. The reference
-    // uses a bounded alignment window for distant exponents, which can affect cancellation.
+    // Decimal addition aligns at least ceil(precision / 7) + 1 base-1e7 words
+    // exactly, including opposite signs. A wider gap can change later cancellation.
     if (
       (term.isZero() && typeof input === 'string' && !exactZeroLiteral.test(input)) ||
-      (!total.isZero() && !term.isZero() && Math.abs(total.e - term.e) > 7)
+      (!total.isZero() &&
+        !term.isZero() &&
+        Math.abs(Math.floor(total.e / 7) - Math.floor(term.e / 7)) > exactWordGap)
     ) {
       return sumWithBoundedAlignment(Constructor, inputs, reference);
     }
 
     const savedPrecision = BigNumber.precision;
-    let next: BigNumber;
+    let next: BigNumber | undefined;
     BigNumber.config({ precision: Infinity });
     try {
       next = total.add(operand);
+    } catch (error) {
+      // Aligned native coefficients can exceed the engine's BigInt size limit.
+      if (!(error instanceof RangeError)) throw error;
     } finally {
       BigNumber.config({ precision: savedPrecision });
     }
     // A native exponent boundary must not erase a term that can cancel in the final sum.
-    if (!next.isFinite() || (next.isZero() && !total.eq(operand.neg()))) {
+    if (!next || !next.isFinite() || (next.isZero() && !total.eq(operand.neg()))) {
       return sumWithBoundedAlignment(Constructor, inputs, reference);
     }
     if (next.isZero()) {
