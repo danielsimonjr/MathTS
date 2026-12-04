@@ -26,7 +26,8 @@ export type G07LogicalFns = {
 
 /** Factory-built logical surface matching mathjs 15.3.0. */
 export function createG07LogicalParity(
-  constructors: Pick<CompatMatrixCtors, 'DenseMatrix' | 'SparseMatrix'>
+  constructors: Pick<CompatMatrixCtors, 'DenseMatrix' | 'SparseMatrix'>,
+  matrix: (data: unknown, format?: string) => unknown
 ): G07LogicalFns {
   const typed = factory_compatBridge.createCompatTyped();
   const { DenseMatrix, SparseMatrix } = constructors;
@@ -36,7 +37,6 @@ export function createG07LogicalParity(
     DenseMatrix,
     Fraction: mathjsFractionClass,
   });
-  const matrix = mathFunctions.matrix;
   const not = createNot({ typed }) as G07LogicalFns['not'];
   const and = createAnd({
     typed: binaryTyped,

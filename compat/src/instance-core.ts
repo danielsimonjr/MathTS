@@ -1140,7 +1140,7 @@ export function createCompatInstance(
       acsch: g08Overrides.acsch,
     },
   });
-  const g07Logical = createG07LogicalParity(instanceMatrixCtors);
+  const g07Logical = createG07LogicalParity(instanceMatrixCtors, scopedMatrix);
   const {
     rangeEvaluate: g18RangeEvaluate,
     range: g18RangeNative,
@@ -1313,11 +1313,16 @@ export function createCompatInstance(
     or: g07Logical.or,
     xor: g07Logical.xor,
     rotate: (...args: unknown[]) => {
-      const fn = mathFunctions.rotate as (...a: unknown[]) => unknown;
+      const fn = mathFunctions.rotate as (...args: unknown[]) => unknown;
+      const finishRotate = (value: unknown) =>
+        ownCompatMatrixResult(
+          adoptCompatMatrix(value, instanceMatrixCtors),
+          instanceMatrixCtors.DenseMatrix
+        );
       if (
         !args.some((a) => isBigNumber(a) || (Array.isArray(a) && a.some((e) => isBigNumber(e))))
       ) {
-        return fn(...args);
+        return finishRotate(fn(...args));
       }
       const outPrec = currentConfig.precision ?? 64;
       const prev = NativeBigNumber.config();
@@ -1352,7 +1357,7 @@ export function createCompatInstance(
           }
           return v;
         };
-        return roundBn(raw);
+        return finishRotate(roundBn(raw));
       } finally {
         NativeBigNumber.config(prev);
       }
@@ -1521,7 +1526,7 @@ export function createCompatInstance(
       const emptyVector =
         (Array.isArray(value) && value.length === 0) || (size.length === 1 && size[0] === 0);
       const diag = emptyVector ? compatDiag : mathFunctions.diag;
-      return Reflect.apply(diag, undefined, args);
+      return adoptCompatMatrix(Reflect.apply(diag, undefined, args), instanceMatrixCtors);
     }, instanceBigNumberClass),
     currentConfig,
     usesOverlay
@@ -1794,6 +1799,25 @@ export function createCompatInstance(
         )
       : wrapped;
   };
+  const scopedMatrixDependency = (key: string, raw: (...args: unknown[]) => unknown) => {
+    if (key === 'diff' && raw === mathFunctions.diff) {
+      return allFactories.createDiff({
+        typed: mathFunctions.factory_compatBridge.createCompatTyped(),
+        matrix: scopedMatrix,
+        subtract: mathFunctions.subtract,
+        number: mathFunctions.number,
+      });
+    }
+    if (key === 'sort' && raw === mathFunctions.sort) {
+      return allFactories.createSort({
+        typed: mathFunctions.factory_compatBridge.createCompatTyped(),
+        matrix: scopedMatrix,
+        compare: mathFunctions.compare,
+        compareNatural: mathFunctions.compareNatural,
+      });
+    }
+    return raw;
+  };
   const buildWrapper = (key: string, raw: (...args: unknown[]) => unknown): unknown =>
     dispatchNames.has(key)
       ? dispatchFunction(key)
@@ -1801,7 +1825,9 @@ export function createCompatInstance(
         ? deferSetFunction(() => buildConfigWrapper(key, raw))
         : buildConfigWrapper(
             key,
-            key === 'polynomialRoot' ? allFactories.createPolynomialRoot(instance) : raw
+            key === 'polynomialRoot'
+              ? allFactories.createPolynomialRoot(instance)
+              : scopedMatrixDependency(key, raw)
           );
   const isLazy = (key: string, value: unknown): value is (...args: unknown[]) => unknown =>
     typeof value === 'function' &&
