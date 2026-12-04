@@ -171,6 +171,14 @@ function isCompatBigNumberArgument(x: unknown): x is { toString(): string } {
     typeof x === 'object' && x !== null && (x as { isBigNumber?: boolean }).isBigNumber === true
   );
 }
+function parseFiniteDomainValue(text: string): NativeBigNumber | undefined {
+  try {
+    const value = NativeBigNumber.from(text);
+    return value.isFinite() ? value : undefined;
+  } catch {
+    return undefined;
+  }
+}
 
 /** The precision a compat instance BigNumber class carries, or `fallback` for another class. */
 function precisionOfClass(ctor: unknown, fallback: number): number {
@@ -218,6 +226,25 @@ export function createCompatBigNumberTrigWrap(
     const resultCtor = ownedByOperand ? operandCtor : instanceCtor;
     const text = compatDecimalText(operand);
     if (text === 'NaN' && compute.propagateNaN) return new resultCtor(NaN);
+    const needsDomainCheck =
+      compute === COMPAT_BIGNUMBER_TRIG.asin ||
+      compute === COMPAT_BIGNUMBER_TRIG.acos ||
+      compute === COMPAT_BIGNUMBER_TRIG.atanh ||
+      compute === COMPAT_BIGNUMBER_TRIG.acosh;
+    const domainValue = needsDomainCheck ? parseFiniteDomainValue(text) : undefined;
+    const magnitude = domainValue?.abs();
+    if (
+      magnitude &&
+      (((compute === COMPAT_BIGNUMBER_TRIG.asin ||
+        compute === COMPAT_BIGNUMBER_TRIG.acos ||
+        compute === COMPAT_BIGNUMBER_TRIG.atanh) &&
+        magnitude.greaterThan(1)) ||
+        (compute === COMPAT_BIGNUMBER_TRIG.acosh &&
+          domainValue?.greaterThan(0) &&
+          domainValue.lessThan(1)))
+    ) {
+      return new resultCtor(NaN);
+    }
     const method = compute.terminalMethod;
     if (
       method &&
