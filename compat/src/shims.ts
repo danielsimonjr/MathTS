@@ -7,7 +7,7 @@ import {
   withTypedSurface,
 } from './function-metadata.js';
 import { namedCompatSin as _sin, namedCompatCos as _cos } from './named-complex-trig.js';
-import { BigNumber as CompatBigNumber, compatDecimalResult } from './bignumber.js';
+import { compatDecimalResult } from './bignumber.js';
 import { tooFewArgumentsError, tooManyArgumentsError } from './mathjs-parity-g02.js';
 /**
  * mathjs Compatibility Shims
@@ -103,7 +103,7 @@ import {
 } from '@danielsimonjr/mathts-functions';
 import { inheritMatrixDatatype, promoteToCompatMatrix } from './compat-matrix-model.js';
 import { createCompatMatrixFactory, createCompatSparseFactory } from './compat-matrix-factory.js';
-import { compatMatrixConstructors } from './instance-symbols.js';
+import { compatMatrixConstructors, instanceSymbols } from './instance-symbols.js';
 import {
   wrapUnaryForMathjsFraction,
   compatFractionIsInteger,
@@ -133,7 +133,7 @@ import { createTyped } from './mathjs-linalg/typed.js';
 
 const compatComplex = /* #__PURE__ */ factory_compatBridge.compatFactoryExports().createComplex({
   typed: createTyped({
-    BigNumber: CompatBigNumber,
+    BigNumber: instanceSymbols.BigNumber,
     Complex: CompatComplexBase,
     DenseMatrix,
     Fraction: mathjsFractionClass,
@@ -187,7 +187,7 @@ export const fraction = compatFractionFnExport as CompatFraction;
 const compatBignumber = /* #__PURE__ */ withNamedTypedErrors(
   /* #__PURE__ */ factory_compatBridge.compatFactoryExports().createBignumber({
     typed: /* #__PURE__ */ factory_compatBridge.createCompatTyped(),
-    BigNumber: CompatBigNumber,
+    BigNumber: instanceSymbols.BigNumber,
   })
 );
 
@@ -207,12 +207,12 @@ export function bignumber(
 ): BigNumber;
 export function bignumber(value?: unknown, _second?: unknown): unknown {
   if (arguments.length > 1) return compatBignumber(...arguments);
-  if (arguments.length === 0) return new CompatBigNumber(0);
-  if (value instanceof CompatBigNumber) {
+  if (arguments.length === 0) return new instanceSymbols.BigNumber(0);
+  if (value instanceof instanceSymbols.BigNumber) {
     return value;
   }
   if (typeof value === 'bigint') {
-    return new CompatBigNumber(value.toString());
+    return new instanceSymbols.BigNumber(value.toString());
   }
   return compatDecimalResult(compatBignumber(value));
 }
@@ -502,7 +502,7 @@ export const ones: TypedFunction = _factoryOnes as unknown as TypedFunction;
 
 function createCompatSize(): (value: unknown) => number[] {
   const typed = createTyped({
-    BigNumber: CompatBigNumber,
+    BigNumber: instanceSymbols.BigNumber,
     Complex: CompatComplexBase,
     DenseMatrix,
     Fraction: mathjsFractionClass,
