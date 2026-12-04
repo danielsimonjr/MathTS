@@ -3,6 +3,7 @@
 import { isBigNumber } from '@danielsimonjr/mathts-core';
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
 import { adaptSparseElementwiseBinary } from '@danielsimonjr/mathts-matrix/sparse-elementwise-binary';
+import { defineLazyTypedSurface } from './function-metadata.js';
 import type { MathjsTypedErrorData } from './mathjs-typed-errors.js';
 
 type MatrixCtor = new (data: unknown) => unknown;
@@ -30,6 +31,25 @@ const FIRST_ARGUMENT_TYPES = [
   'boolean',
   'Matrix',
 ] as const;
+
+// Keep the published order used by mathjs's typed dispatcher.
+const COLLECTION_SIGNATURES = [
+  'DenseMatrix,DenseMatrix',
+  'Array,Array',
+  'Array,DenseMatrix',
+  'DenseMatrix,Array',
+  'SparseMatrix,SparseMatrix',
+  'DenseMatrix,SparseMatrix',
+  'Array,SparseMatrix',
+  'SparseMatrix,DenseMatrix',
+  'SparseMatrix,Array',
+  ...['DenseMatrix', 'Array', 'SparseMatrix'].flatMap((type) => [
+    `${type},number`,
+    `${type},BigNumber`,
+    `number,${type}`,
+    `BigNumber,${type}`,
+  ]),
+];
 
 let validateFirstArgument: ((value: unknown) => unknown) | undefined;
 
@@ -82,20 +102,21 @@ function missingFirstArgument(): TypeError {
 export type CompatAtan2Options = {
   DenseMatrix: MatrixCtor;
   SparseMatrix: MatrixCtor;
+  withConfig: (operation: () => unknown) => unknown;
 };
 
 /**
  * Wrap `atan2` so a SparseMatrix operand follows the mathjs sparse algorithms.
  *
  * @param base - The underlying typed `atan2`.
- * @param options - Matrix constructors of the compat instance.
+ * @param options - Matrix constructors and configuration of the compat instance.
  * @returns The wrapped `atan2`.
  */
 export function createCompatAtan2(
   base: (...args: unknown[]) => unknown,
   options: CompatAtan2Options
 ): (...args: unknown[]) => unknown {
-  const { DenseMatrix, SparseMatrix } = options;
+  const { DenseMatrix, SparseMatrix, withConfig } = options;
   const binary = adaptSparseElementwiseBinary(base, {
     toDense: (data) => new DenseMatrix(data),
     toSparse: (data) => new SparseMatrix(data),
@@ -105,9 +126,22 @@ export function createCompatAtan2(
     normalizeScalar: (value) => (typeof value === 'bigint' ? Number(value) : value),
   });
 
-  return (...args: unknown[]): unknown => {
+  const atan2 = (...args: unknown[]): unknown => {
     if (args.length === 0) throw missingFirstArgument();
     checkFirstArgument(args[0]);
     return args.length === 2 ? binary(args[0], args[1]) : base(...args);
   };
+
+  const direct = (y: unknown, x: unknown) => withConfig(() => binary(y, x));
+  let typed: object | undefined;
+  defineLazyTypedSurface(
+    atan2,
+    () =>
+      (typed ??= factory_compatBridge.createCompatTyped()('atan2', {
+        'number,number': Math.atan2,
+        'BigNumber,BigNumber': (y: unknown, x: unknown) => base(y, x),
+        ...Object.fromEntries(COLLECTION_SIGNATURES.map((signature) => [signature, direct])),
+      }))
+  );
+  return atan2;
 }
