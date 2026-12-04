@@ -858,7 +858,7 @@ export function createCompatInstance(
           // Replacing an existing accessor puts the instance in V8 dictionary mode.
           if (descriptor?.set || (descriptor && !descriptor.configurable)) instance[key] = read();
           else if (descriptor || Object.isExtensible(instance))
-            defineNumericConstant(instance, key, read());
+            defineInstanceConstant(instance, key, read());
         } else if (changed) instance[key] = read();
       }
       const emit = instance.emit as ((...args: unknown[]) => void) | undefined;
@@ -2046,11 +2046,15 @@ export function createCompatInstance(
   let parserRegistered = false;
   for (const key of flatKeys) {
     if (!parityNames.has(key)) continue;
+    if (key === 'true' || key === 'false' || key === 'null' || key === 'version') {
+      defineInstanceConstant(instance, key, flat[key]);
+      continue;
+    }
     const readConstant = Object.hasOwn(constantReaders, key) ? constantReaders[key] : undefined;
     if (readConstant) {
       const initial = deferInvalidPrecision ? flat[key] : readConstant();
       if (Object.hasOwn(numericConstantFactories, key))
-        defineNumericConstant(instance, key, initial);
+        defineInstanceConstant(instance, key, initial);
       else
         Object.defineProperty(instance, key, {
           value: initial,
@@ -2264,7 +2268,7 @@ const numericConstantFactories = {
   Infinity: allFactories.createInfinity,
 };
 
-function defineNumericConstant(
+function defineInstanceConstant(
   instance: Record<string, unknown>,
   key: string,
   initial: unknown
