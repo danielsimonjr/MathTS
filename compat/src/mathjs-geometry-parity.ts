@@ -162,10 +162,20 @@ export function createCompatDistance(deps: CompatDistanceDeps): GeometryTypedFun
 
   const name = 'distance';
 
+  const { pointLineDistance2d } = mathFunctions.factory_compatBridge;
   function distancePointLine2D(x: Scalar, y: Scalar, a: Scalar, b: Scalar, c: Scalar): Scalar {
-    const num = abs(addScalar(addScalar(multiplyScalar(a, x), multiplyScalar(b, y)), c));
-    const den = sqrt(addScalar(multiplyScalar(a, a), multiplyScalar(b, b)));
-    return divideScalar(num, den);
+    return pointLineDistance2d(
+      x,
+      y,
+      a,
+      b,
+      c,
+      addScalar,
+      multiplyScalar,
+      divideScalar,
+      sqrt,
+      abs
+    )[0];
   }
 
   function distancePointLine3D(
