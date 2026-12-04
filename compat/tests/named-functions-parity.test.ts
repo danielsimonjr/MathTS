@@ -79,6 +79,40 @@ describe('named compatibility function imports', () => {
     }
   });
 
+  it.each([
+    ['matrixFromRows', matrixFromRows],
+    ['matrixFromColumns', matrixFromColumns],
+  ] as const)('exposes MathJS typed rest signatures for %s', (name, named) => {
+    const math = create(all);
+    const expected = Reflect.get(oracle[name], 'signatures');
+    const dense = [[1, 0]];
+    const sparse = [[0, 2]];
+    const vectors = {
+      '...Array': [dense, sparse],
+      '...Matrix': [math.matrix(dense), math.sparse(sparse)],
+    };
+    const referenceVectors = {
+      '...Array': vectors['...Array'],
+      '...Matrix': [oracle.matrix(dense), oracle.sparse(sparse)],
+    };
+
+    for (const fn of [named, math[name]]) {
+      const signatures = Reflect.get(fn, 'signatures');
+      expect(Object.keys(signatures)).toEqual(Object.keys(expected));
+      for (const key of ['...Array', '...Matrix'] as const) {
+        const invoke = signatures[key];
+        const reference = expected[key];
+        expect(invoke.length).toBe(reference.length);
+        const expectedValue = JSON.stringify(reference(referenceVectors[key]));
+        expect(JSON.stringify(invoke(vectors[key]))).toEqual(expectedValue);
+        expect(JSON.stringify(Reflect.apply(fn, undefined, vectors[key]))).toEqual(expectedValue);
+        expect(() => invoke([])).toThrow(
+          name === 'matrixFromRows' ? 'At least one row' : 'At least one column'
+        );
+      }
+    }
+  });
+
   it('reports the MathJS matrix type names across compatibility entry points', () => {
     const math = create(all);
     const selected = create({ typeOfDependencies });
