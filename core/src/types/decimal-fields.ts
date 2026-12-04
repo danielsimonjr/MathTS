@@ -3,6 +3,26 @@ import type { BigNumber } from './bignumber.js';
 const wordSize = 7;
 const nativeFields = ['_sign', '_coefficient', '_exponent', '_isNaN', '_isInfinite'] as const;
 
+const backing = new WeakMap<BigNumber, () => BigNumber>();
+
+/** Return the synchronized native value for compatibility arithmetic. */
+export function readDecimal(value: BigNumber): BigNumber {
+  return backing.get(value)?.() ?? value;
+}
+
+/** Keep native arithmetic fields off the reflected surface of compatibility decimals. */
+export function installDecimalFieldBacking(prototype: BigNumber): void {
+  for (const field of nativeFields) {
+    Object.defineProperty(prototype, field, {
+      get(this: BigNumber) {
+        return Reflect.get(backing.get(this)!(), field);
+      },
+      configurable: true,
+    });
+  }
+  Object.defineProperty(prototype, 'type', { value: 'BigNumber', configurable: true });
+}
+
 type Fields = BigNumber & {
   s: number;
   e: number;
@@ -30,7 +50,7 @@ function decode(
 }
 
 function decimalFieldOrderOffset(value: BigNumber): number {
-  if (!Object.hasOwn(value, 'd')) return 0;
+  if (!backing.has(value)) return 0;
   const { d, e } = value as Fields;
   if (!d?.[0] || !Number.isSafeInteger(e)) return 0;
   return e - (wordSize * Math.floor(e / wordSize) + String(d[0]).length - 1);
@@ -56,7 +76,7 @@ export function decimalFieldDisplayValue(
   return decode(BigNumber, value as Fields, true);
 }
 
-/** Attach mutable coefficient fields on demand to a native-backed decimal. */
+/** Attach mutable coefficient fields to a native-backed decimal. */
 export function makeDecimalFieldsMutable(
   BigNumber: typeof import('./bignumber.js').BigNumber,
   value: BigNumber,
@@ -66,18 +86,10 @@ export function makeDecimalFieldsMutable(
   const sign = value.isNaN() ? NaN : value.isNegative() ? -1 : 1;
   const exponent = native.isFinite() ? native.e : NaN;
   const digits = native.coefficientWords(wordSize);
-  const descriptor = { configurable: true, enumerable: true, writable: true };
-  Object.defineProperties(value, {
-    constructor: { ...descriptor, value: value.constructor },
-    s: { ...descriptor, value: sign },
-    e: { ...descriptor, value: exponent },
-    d: { ...descriptor, value: digits },
-  });
+  Object.assign(value, { constructor: value.constructor, s: sign, e: exponent, d: digits });
 
-  Object.defineProperties(value, {
-    type: { enumerable: false },
-    isBigNumber: { enumerable: false },
-  });
+  Reflect.deleteProperty(value, 'type');
+  Reflect.deleteProperty(value, 'isBigNumber');
   const fields = value as Fields;
   let snapshot = digits?.slice() ?? null;
   let lastSign = sign;
@@ -90,7 +102,7 @@ export function makeDecimalFieldsMutable(
         ? snapshot === null
         : snapshot?.length === digits?.length &&
           digits?.every((digit, index) => digit === snapshot?.[index]);
-    if (fields.s !== lastSign || !Object.is(fields.e, lastExponent) || !sameDigits) {
+    if (!Object.is(fields.s, lastSign) || !Object.is(fields.e, lastExponent) || !sameDigits) {
       current = decode(BigNumber, fields);
       snapshot = digits?.slice() ?? null;
       lastSign = fields.s;
@@ -101,12 +113,7 @@ export function makeDecimalFieldsMutable(
     return current;
   }
 
-  for (const field of nativeFields) {
-    Object.defineProperty(value, field, {
-      configurable: true,
-      enumerable: false,
-      get: () => Reflect.get(read(), field),
-    });
-  }
+  backing.set(value, read);
+  for (const field of nativeFields) Reflect.deleteProperty(value, field);
   return fields;
 }

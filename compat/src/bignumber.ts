@@ -13,6 +13,8 @@ import { decimalRoundingFromCode, readRadixLiteral } from '@danielsimonjr/mathts
 import {
   decimalFieldDisplayValue,
   makeDecimalFieldsMutable,
+  installDecimalFieldBacking,
+  readDecimal,
   preserveZeroAddOrder,
 } from '@danielsimonjr/mathts-core/internal/decimal-fields';
 import { toCompatComplex } from './mathjs-complex-prototype.js';
@@ -25,6 +27,7 @@ type DecimalInput = ConstructorParameters<typeof NativeBigNumber>[0];
 // Native decimals canonicalize zero. Keep its sign on compatibility values only.
 export const decimalExponentBound = 9e15;
 
+const cloneValues = new WeakSet<NativeBigNumber>();
 const negativeZeros = new WeakSet<NativeBigNumber>();
 
 export const decimalNotationDefaults = { toExpNeg: -7, toExpPos: 21 };
@@ -141,6 +144,22 @@ const decimalMethodAliases = {
 
 /** Install aliases after the canonical methods have their per-instance precision wrappers. */
 export function installDecimalMethodAliases(prototype: CompatBigNumber): void {
+  const toJSON = prototype.toJSON;
+  const valueOf = prototype.valueOf;
+  Object.defineProperty(prototype, 'toJSON', {
+    get(this: CompatBigNumber) {
+      return cloneValues.has(this) ? valueOf : toJSON;
+    },
+    set(this: CompatBigNumber, value: unknown) {
+      Object.defineProperty(this, 'toJSON', {
+        value,
+        configurable: true,
+        writable: true,
+        enumerable: true,
+      });
+    },
+    configurable: true,
+  });
   for (const [alias, method] of Object.entries(decimalMethodAliases)) {
     Object.defineProperty(prototype, alias, {
       value: prototype[method],
@@ -232,17 +251,19 @@ class CompatBigNumber extends NativeBigNumber {
     operation: 'add' | 'subtract' | 'multiply' | 'divide'
   ): CompatBigNumber {
     const Ctor = this.constructor as typeof CompatBigNumber;
-    const operand = super.ensureBigNumber(value);
+    const publicOperand = super.ensureBigNumber(value);
+    const operand = readDecimal(publicOperand);
+    const receiver = readDecimal(this);
     const negativeZero = hasNegativeZeroInput(value);
     const additive = operation === 'add' || operation === 'subtract';
-    if (additive && this.isZero() && operand.isZero()) {
+    if (additive && receiver.isZero() && operand.isZero()) {
       return new Ctor(this.isNegative() && negativeZero === (operation === 'add') ? -0 : 0);
     }
-    const result = super[operation](operand);
+    const result = receiver[operation](operand);
     const output = new Ctor(
       additive ? result : super.withProductSign(result, operand, negativeZero)
     );
-    if (additive) preserveZeroAddOrder(output, this, operand);
+    if (additive) preserveZeroAddOrder(output, this, publicOperand);
     return output;
   }
 
@@ -259,12 +280,17 @@ class CompatBigNumber extends NativeBigNumber {
       typeof value === 'string'
         ? parseDecimalArgument(value, parseConstructorString, new.target)
         : NativeBigNumber.from(value);
-    super(parsed.withExponentBounds(new.target.minE, new.target.maxE));
+    const bounded = readDecimal(parsed.withExponentBounds(new.target.minE, new.target.maxE));
+    super(bounded);
     if (
       NativeBigNumber.prototype.isZero.call(this) &&
       (hasNegativeZeroInput(value) || parsed.isNegative())
     ) {
       negativeZeros.add(this);
+    }
+    makeDecimalFieldsMutable(NativeBigNumber, this, negativeZeros);
+    if (new.target !== CompatBigNumber && new.target.prototype === CompatBigNumber.prototype) {
+      cloneValues.add(this);
     }
   }
 
@@ -471,28 +497,21 @@ class CompatBigNumber extends NativeBigNumber {
     );
   }
 
-  get d(): number[] | null {
-    return makeDecimalFieldsMutable(NativeBigNumber, this, negativeZeros).d;
-  }
-
-  set d(digits: number[] | null) {
-    makeDecimalFieldsMutable(NativeBigNumber, this, negativeZeros).d = digits;
-  }
-
+  declare d: number[] | null;
+  declare s: number;
+  // The native prototype has a read-only exponent. Decimal instances shadow it
+  // with a writable data property, including when reassigning a deleted field.
   override get e(): number {
-    return this.isFinite() ? super.e : NaN;
+    return Object.getOwnPropertyDescriptor(this, 'e')?.value;
   }
 
-  set e(exponent: number) {
-    makeDecimalFieldsMutable(NativeBigNumber, this, negativeZeros).e = exponent;
-  }
-
-  get s(): number {
-    return this.isNaN() ? NaN : this.isNegative() ? -1 : 1;
-  }
-
-  set s(sign: number) {
-    makeDecimalFieldsMutable(NativeBigNumber, this, negativeZeros).s = sign;
+  set e(value: number) {
+    Object.defineProperty(this, 'e', {
+      value,
+      writable: true,
+      configurable: true,
+      enumerable: true,
+    });
   }
 
   override toFixed(places?: number, mode?: number): string {
@@ -663,6 +682,7 @@ class CompatBigNumber extends NativeBigNumber {
 }
 
 const decimalPrototype = CompatBigNumber.prototype;
+installDecimalFieldBacking(decimalPrototype);
 const precisionMethod = Object.getOwnPropertyDescriptor(decimalPrototype, 'precision');
 Object.defineProperties(decimalPrototype, {
   precision: { ...precisionMethod, enumerable: true },

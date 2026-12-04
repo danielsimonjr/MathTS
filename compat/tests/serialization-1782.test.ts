@@ -4,7 +4,7 @@
 import { describe, it, expect } from 'vitest';
 import { Fraction as CoreFraction } from '@danielsimonjr/mathts-core';
 import * as mathjs from 'mathjs';
-import { create, all } from '../src/index.js';
+import { create, all, BigNumber } from '../src/index.js';
 import { compatReplacer, reviveInstanceValue } from '../src/serialization.js';
 
 describe('#1782 JSON serialization', () => {
@@ -140,7 +140,12 @@ describe('#1782 JSON serialization', () => {
       f: { mathjs: 'Fraction', n: '1', d: '3' },
     });
 
-    const revivedBn = reviveInstanceValue('', { mathjs: 'BigNumber', value: '1.5' }, math.Unit, {});
-    expect(revivedBn).toEqual(math.bignumber('1.5'));
+    const payload = { mathjs: 'BigNumber', value: '1.5' };
+    const fallback = reviveInstanceValue('', payload, math.Unit, {});
+    expect(fallback).toEqual(new BigNumber('1.5'));
+    expect(Object.getOwnPropertyDescriptor(fallback, 'constructor')?.value).toBe(BigNumber);
+    const supplied = reviveInstanceValue('', payload, math.Unit, { BigNumber: math.BigNumber });
+    expect(supplied).toEqual(math.bignumber('1.5'));
+    expect(Object.getOwnPropertyDescriptor(supplied, 'constructor')?.value).toBe(math.BigNumber);
   });
 });

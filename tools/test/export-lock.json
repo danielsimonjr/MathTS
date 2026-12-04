@@ -1814,10 +1814,16 @@
       "decimalFieldDisplayValue": {
         "kind": "function"
       },
+      "installDecimalFieldBacking": {
+        "kind": "function"
+      },
       "makeDecimalFieldsMutable": {
         "kind": "function"
       },
       "preserveZeroAddOrder": {
+        "kind": "function"
+      },
+      "readDecimal": {
         "kind": "function"
       }
     }
