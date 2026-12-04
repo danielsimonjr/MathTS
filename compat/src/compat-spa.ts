@@ -6,14 +6,9 @@ type Constructors = typeof factory_compatBridge.constructors;
 /** Use the native accumulator and heap with MathJS's constructor and instance descriptors. */
 export function wrapCompatSpa(
   NativeSpa: Constructors['Spa'],
-  Heap: Constructors['FibonacciHeap']
+  Heap?: Constructors['FibonacciHeap']
 ): Constructors['Spa'] {
-  const heapPrototype = Object.hasOwn(Heap.prototype, 'isFibonacciHeap')
-    ? Heap.prototype
-    : Object.assign(Object.create(Heap.prototype), {
-        type: 'FibonacciHeap',
-        isFibonacciHeap: true,
-      });
+  const heapPrototype = Heap?.prototype;
 
   const Wrapped = newOperatorGuard(
     class Spa extends NativeSpa {
@@ -21,9 +16,11 @@ export function wrapCompatSpa(
         super();
         Reflect.deleteProperty(this, 'type');
         Reflect.deleteProperty(this, 'isSpa');
-        Reflect.deleteProperty(this._heap, 'type');
-        Reflect.deleteProperty(this._heap, 'isFibonacciHeap');
-        Object.setPrototypeOf(this._heap, heapPrototype);
+        if (heapPrototype) {
+          Reflect.deleteProperty(this._heap, 'type');
+          Reflect.deleteProperty(this._heap, 'isFibonacciHeap');
+          Object.setPrototypeOf(this._heap, heapPrototype);
+        }
       }
     }
   );

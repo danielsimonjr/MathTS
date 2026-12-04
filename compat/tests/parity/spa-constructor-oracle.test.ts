@@ -96,3 +96,39 @@ it('keeps the native sparse accumulator and heap operations', () => {
     isFibonacciHeap: true,
   });
 });
+
+it('uses compatibility prototypes in the direct and selected heap and Spa factories', () => {
+  const expected = mathjs.create(mathjs.all);
+  const ExpectedHeap = Reflect.get(expected, 'FibonacciHeap') as typeof native.FibonacciHeap;
+  const ExpectedSpa = Reflect.get(expected, 'Spa') as typeof native.Spa;
+  const selected = compat.create(compat.SpaDependencies);
+  const direct = compat.create(compat.all);
+  const Heap = compat.createFibonacciHeapClass(direct);
+  const Spa = compat.createSpaClass({ ...direct, FibonacciHeap: Heap });
+  for (const [HeapCtor, SpaCtor] of [
+    [Heap, Spa],
+    [Reflect.get(selected, 'FibonacciHeap'), Reflect.get(selected, 'Spa')],
+  ] as const) {
+    const heap = new HeapCtor();
+    const spa = new SpaCtor();
+    expect(descriptors(HeapCtor.prototype)).toEqual(descriptors(ExpectedHeap.prototype));
+    expect(descriptors(SpaCtor.prototype)).toEqual(descriptors(ExpectedSpa.prototype));
+    expect(heap.constructor).toBe(HeapCtor);
+    expect(spa.constructor).toBe(SpaCtor);
+    expect(Object.getPrototypeOf(spa._heap)).toBe(HeapCtor.prototype);
+    expect(JSON.stringify(spa)).toBe(JSON.stringify(new ExpectedSpa()));
+  }
+});
+
+it('preserves the exact heap injected into a direct Spa factory', () => {
+  class InjectedHeap extends native.FibonacciHeap {
+    custom = 'caller-owned';
+  }
+  const full = compat.create(compat.all);
+  const Spa = compat.createSpaClass({ ...full, FibonacciHeap: InjectedHeap });
+  const spa = new Spa();
+  expect(Object.getPrototypeOf(spa._heap)).toBe(InjectedHeap.prototype);
+  expect(spa._heap).toMatchObject({ custom: 'caller-owned', type: 'FibonacciHeap' });
+  spa.set(1, 3);
+  expect(spa.get(1)).toBe(3);
+});

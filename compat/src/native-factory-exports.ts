@@ -36,8 +36,12 @@ import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
 import { compatHelpDocForSearch, createCompatHelpClass } from './compat-help.js';
 import { assertDependencies, type JsonTypeTag } from '@danielsimonjr/mathts-core/internal';
 import { runWithMathjsErrors } from './error-mapping.js';
-import { ownSelectedImmutableDenseResults } from './compat-matrix-model.js';
+import {
+  ownSelectedImmutableDenseResults,
+  wrapCompatFibonacciHeapClass,
+} from './compat-matrix-model.js';
 import { withMatrixOwnership } from './compat-matrix-ownership.js';
+import { wrapCompatSpa } from './compat-spa.js';
 import { compatJsonTag } from './json-type-key.js';
 import { instanceSymbols } from './instance-symbols.js';
 import { withQuantileTransformSignatures } from './g13-transforms.js';
@@ -2268,8 +2272,16 @@ const rowDependencies: Pick<CompatFactoryExports, 'createRow'> & {
   createRow: mathjsCreateRow,
 };
 
-const mathjsCreateFibonacciHeapClass: CompatFactoryExports['createFibonacciHeapClass'] =
-  factories.createFibonacciHeapClass;
+const mathjsCreateFibonacciHeapClass: CompatFactoryExports['createFibonacciHeapClass'] = new Proxy(
+  factories.createFibonacciHeapClass,
+  {
+    apply(target, receiver, args) {
+      const Heap = wrapCompatFibonacciHeapClass(Reflect.apply(target, receiver, args));
+      selectedSelfScopedConstructors.add(Heap);
+      return Heap;
+    },
+  }
+);
 const FibonacciHeapDependencies: Pick<CompatFactoryExports, 'createFibonacciHeapClass'> & {
   largerDependencies: typeof largerDependencies;
   smallerDependencies: typeof smallerDependencies;
@@ -2279,7 +2291,16 @@ const FibonacciHeapDependencies: Pick<CompatFactoryExports, 'createFibonacciHeap
   createFibonacciHeapClass: mathjsCreateFibonacciHeapClass,
 };
 
-const mathjsCreateSpaClass: CompatFactoryExports['createSpaClass'] = factories.createSpaClass;
+const mathjsCreateSpaClass: CompatFactoryExports['createSpaClass'] = new Proxy(
+  factories.createSpaClass,
+  {
+    apply(target, receiver, args) {
+      const Spa = wrapCompatSpa(Reflect.apply(target, receiver, args));
+      selectedSelfScopedConstructors.add(Spa);
+      return Spa;
+    },
+  }
+);
 const SpaDependencies: Pick<CompatFactoryExports, 'createSpaClass'> & {
   FibonacciHeapDependencies: typeof FibonacciHeapDependencies;
   addScalarDependencies: typeof addScalarDependencies;
