@@ -298,6 +298,9 @@ export function compatDecimalPow(
   });
 }
 
+/** Maximum precision for an atan2 quadrant that needs four guard digits of π. */
+export const ATAN2_QUADRANT_PRECISION_LIMIT = 1021;
+
 /** Resolve atan2 quadrants at signed zero and infinity before native decimals normalize zero. */
 export function compatDecimalAtan2Boundary(
   y: string | number,
@@ -316,7 +319,7 @@ export function compatDecimalAtan2Boundary(
   }
   // The reference uses four guard digits for π/2, π/4, and 3π/4.
   const wholePi = ordinate.isFinite() && (ordinate.isZero() || abscissa.isInfinite());
-  if (precision > (wholePi ? 1025 : 1021)) {
+  if (precision > (wholePi ? 1025 : ATAN2_QUADRANT_PRECISION_LIMIT)) {
     throw new Error('[DecimalError] Precision limit exceeded');
   }
   if (ordinate.isZero() && abscissa.isZero() && negativeX) {
