@@ -6,7 +6,7 @@ function typedMetadata(value: unknown) {
   if (typeof value !== 'function') return;
   const signatures = Reflect.get(value, 'signatures') as object | undefined;
   if (!signatures) return;
-  return { name: value.name, length: value.length, keys: Object.keys(signatures).sort() };
+  return { name: value.name, length: value.length, keys: Object.keys(signatures) };
 }
 
 it('matches every typed MathJS export on named and full-instance surfaces', () => {
