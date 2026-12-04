@@ -38,3 +38,55 @@ it('matches readable Decimal coefficient words, exponent, and sign', () => {
     }
   }
 });
+
+it('uses edits to decimal coefficient words, exponent, and sign in native arithmetic', () => {
+  const settings = { precision: 30 };
+  const math = compat.create(compat.all, settings);
+  const reference = oracle.create(oracle.all, settings);
+  const actual = math.BigNumber('123.456');
+  const expected = Reflect.get(reference, 'BigNumber')('123.456');
+  const digits = actual.d!;
+  expect(Object.keys(actual)).toEqual(Object.keys(expected));
+  digits[1] = 7654321;
+  expected.d[1] = 7654321;
+  expect(actual.d).toBe(digits);
+  expect(actual.valueOf()).toBe(expected.valueOf());
+  expect(math.add(actual, 1).valueOf()).toBe(reference.add(expected, 1).valueOf());
+
+  const replacement = [987, 6543210];
+  actual.d = replacement;
+  expected.d = replacement.slice();
+  replacement[1] = 1000000;
+  expected.d[1] = 1000000;
+  actual.e = expected.e = 9;
+  actual.s = expected.s = -1;
+  expect(actual.d).toBe(replacement);
+  expect(actual.valueOf()).toBe(expected.valueOf());
+  expect(actual.plus(1).valueOf()).toBe(expected.plus(1).valueOf());
+
+  const zero = math.BigNumber(0);
+  zero.s = -1;
+  expect(zero.valueOf()).toBe('-0');
+  expect(Object.is(zero.toNumber(), -0)).toBe(true);
+});
+
+it('distinguishes the display exponent from the coefficient position used by arithmetic', () => {
+  for (const exponent of [3, -7, 13]) {
+    const actual = compat.bignumber('123.456');
+    const expected = oracle.bignumber('123.456');
+    Reflect.set(actual, 'e', exponent);
+    Reflect.set(expected, 'e', exponent);
+    expect(actual.toString()).toBe(expected.toString());
+    expect(actual.toNumber()).toBe(expected.toNumber());
+    expect(compat.multiply(actual, 2).toString()).toBe(oracle.multiply(expected, 2).toString());
+  }
+
+  const actual = compat.bignumber('-0');
+  const expected = oracle.bignumber('-0');
+  Reflect.set(actual, 'e', 2);
+  Reflect.set(expected, 'e', 2);
+  Reflect.set(actual, 'd', [1]);
+  Reflect.set(expected, 'd', [1]);
+  expect(actual.valueOf()).toBe(expected.valueOf());
+  expect(actual.toNumber()).toBe(expected.toNumber());
+});

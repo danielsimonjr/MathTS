@@ -1809,6 +1809,14 @@
       "withPow2Scale": {
         "kind": "function"
       }
+    },
+    "./internal/decimal-fields": {
+      "decimalFieldDisplayValue": {
+        "kind": "function"
+      },
+      "makeDecimalFieldsMutable": {
+        "kind": "function"
+      }
     }
   },
   "@danielsimonjr/mathts-matrix": {

@@ -97,7 +97,6 @@ import {
   isPositive as _isPositive,
   isNegative as _isNegative,
   isInteger as _isInteger,
-  isPrime as _isPrime,
   isZero as _isZero,
   factory_fix as _factoryFix,
 } from '@danielsimonjr/mathts-functions';
@@ -327,7 +326,7 @@ export const isInteger = /* #__PURE__ */ namedFractionPredicate(
   compatFractionIsInteger
 );
 export const isPrime = /* #__PURE__ */ namedFractionPredicate(
-  _isPrime as unknown as TypedFunction,
+  factory_compatBridge.isPrime as unknown as TypedFunction,
   compatFractionIsPrime
 );
 export const isZero = /* #__PURE__ */ namedFractionPredicate(

@@ -130,3 +130,45 @@ it('matches named quantileSeq diagnostics with the compatibility signatures', ()
   }
   expect(Reflect.apply(compat.quantileSeq, undefined, [new Float64Array([1, 2]), 0.5])).toBe(1.5);
 });
+
+it('exposes the MathJS isPrime signatures for scalar and collection calls', () => {
+  type PrimeSignatures = {
+    BigNumber(value: unknown): boolean;
+    Matrix(value: unknown): { toJSON(): unknown };
+  };
+  const actual = compat.create(compat.all);
+  const expected = mathjs.create(mathjs.all);
+  for (const [candidate, reference, left, right] of [
+    [compat.isPrime, mathjs.isPrime, compat, mathjs],
+    [actual.isPrime, expected.isPrime, actual, expected],
+  ] as const) {
+    const signatures = Reflect.get(candidate, 'signatures') as PrimeSignatures;
+    const oracleSignatures = Reflect.get(reference, 'signatures') as PrimeSignatures;
+    expect(Object.keys(signatures)).toEqual(Object.keys(oracleSignatures));
+    expect(signatures.BigNumber(left.bignumber(97))).toBe(
+      oracleSignatures.BigNumber(right.bignumber(97))
+    );
+    expect(
+      signatures
+        .Matrix(
+          left.matrix([
+            [2, 4],
+            [7, 9],
+          ])
+        )
+        .toJSON()
+    ).toEqual(
+      oracleSignatures
+        .Matrix(
+          right.matrix([
+            [2, 4],
+            [7, 9],
+          ])
+        )
+        .toJSON()
+    );
+    expect(errorShape(candidate, [left.fraction(3, 2)])).toEqual(
+      errorShape(reference, [right.fraction(3, 2)])
+    );
+  }
+});

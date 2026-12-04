@@ -17,6 +17,20 @@ it('matches MathJS name and arity descriptors on the built named function export
   }
 });
 
+it('clones matrices through the direct typed signature on full instances', () => {
+  const left = compat.create(compat.all);
+  const right = mathjs.create(mathjs.all);
+  type Signatures = Record<string, (data: unknown) => { toJSON(): unknown }>;
+  const actual = Reflect.get(left.clone, 'signatures') as Signatures;
+  const expected = Reflect.get(right.clone, 'signatures') as Signatures;
+  expect(Object.keys(actual)).toEqual(Object.keys(expected));
+  const source = left.sparse([[0, 2]]);
+  const result = actual.any(source);
+  expect(result).not.toBe(source);
+  expect(result.toJSON()).toEqual(expected.any(right.sparse([[0, 2]])).toJSON());
+  expect(result).toBeInstanceOf(left.SparseMatrix);
+});
+
 it('matches MathJS constructor names and lengths on named exports and instances', () => {
   const constructors = Object.entries(mathjs).filter(
     ([name, value]) => /^[A-Z]/.test(name) && typeof value === 'function'
@@ -245,6 +259,33 @@ it('matches named matrix and geometry function arity', () => {
       .toArray()
   );
   expect(compat.distance([0, 0], [3, 4])).toBe(mathjs.distance([0, 0], [3, 4]));
+});
+
+it('preserves unit parsing and registration through the instance typed signatures', () => {
+  const actual = compat.create(compat.all);
+  const expected = mathjs.create(mathjs.all);
+  const signatures = (fn: object) => Reflect.get(fn, 'signatures');
+  const unit = signatures(actual.unit);
+  const oracleUnit = signatures(expected.unit);
+  const register = signatures(actual.createUnit);
+  const oracleRegister = signatures(expected.createUnit);
+  expect(Object.keys(unit)).toEqual(Object.keys(oracleUnit));
+  expect(Object.keys(register)).toEqual(Object.keys(oracleRegister));
+  register['string,string']('signatureunit', '2 m');
+  oracleRegister['string,string']('signatureunit', '2 m');
+  expect(unit['number,string'](3, 'signatureunit').toNumeric('m')).toBe(
+    oracleUnit['number,string'](3, 'signatureunit').toNumeric('m')
+  );
+  expect(unit['number,string'](Infinity, 'm').toString()).toBe(
+    oracleUnit['number,string'](Infinity, 'm').toString()
+  );
+  expect(signatures(compat.unit)['number,string'](Infinity, 'm').toString()).toBe(
+    signatures(mathjs.unit)['number,string'](Infinity, 'm').toString()
+  );
+  expect(Object.keys(signatures(compat.createUnit))).toEqual(
+    Object.keys(signatures(mathjs.createUnit))
+  );
+  expect(compat.create(compat.all).Unit.isValuelessUnit('signatureunit')).toBe(false);
 });
 
 it('matches named unit conversion and zero-pole-gain function arity', () => {

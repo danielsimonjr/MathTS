@@ -4297,6 +4297,7 @@ export const factory_compatBridge = {
   setUnion: compatSetUnion,
   compareText,
   equalText,
+  isPrime: isPrimeFactory,
   arg,
   conj,
   im,
