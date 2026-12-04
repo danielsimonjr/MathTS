@@ -35,12 +35,42 @@ it('matches MathJS Spa constructor and nested heap reflection and serialization'
         heapOwn: Reflect.ownKeys(heap),
         heapType: Object.getOwnPropertyDescriptor(heapPrototype, 'type'),
         heapMarker: Object.getOwnPropertyDescriptor(heapPrototype, 'isFibonacciHeap'),
+        heapOwnsPrototype: heapPrototype === Heap.prototype,
+        heapOwnsConstructor: heap.constructor === Heap,
         heapInstance: heap instanceof Heap,
         json: JSON.stringify(spa),
       };
     };
     expect(inspect(actual)).toEqual(inspect(oracle));
   }
+});
+
+it('matches MathJS FibonacciHeap reflection and preserves subclasses', () => {
+  const inspect = (Heap: typeof native.FibonacciHeap) => {
+    const heap = new Heap();
+    class DerivedHeap extends Heap {}
+    const derived = new DerivedHeap();
+    return {
+      name: Heap.name,
+      length: Heap.length,
+      writablePrototype: Object.getOwnPropertyDescriptor(Heap, 'prototype')?.writable,
+      prototype: descriptors(Heap.prototype),
+      constructor: heap.constructor === Heap,
+      ownsPrototype: Object.getPrototypeOf(heap) === Heap.prototype,
+      own: Reflect.ownKeys(heap),
+      derived: derived instanceof Heap && derived.constructor === DerivedHeap,
+    };
+  };
+  for (const [actual, expected] of [
+    [compat, mathjs],
+    [compat.default, mathjs.create(mathjs.all)],
+    [compat.create(compat.all), mathjs.create(mathjs.all)],
+  ] as const) {
+    expect(inspect(Reflect.get(actual, 'FibonacciHeap'))).toEqual(
+      inspect(Reflect.get(expected, 'FibonacciHeap'))
+    );
+  }
+  expect(new compat.FibonacciHeap()).toBeInstanceOf(native.FibonacciHeap);
 });
 
 it('keeps the native sparse accumulator and heap operations', () => {
