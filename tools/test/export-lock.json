@@ -8273,6 +8273,11 @@
         "kind": "function"
       }
     },
+    "./internal/kron-arrays": {
+      "createKronArrayKernel": {
+        "kind": "function"
+      }
+    },
     "./internal/ordered-reductions": {
       "countNumberLeaves": {
         "kind": "function"
