@@ -1,3 +1,4 @@
+import * as oracle from 'mathjs';
 import { config as nativeConfig } from '@danielsimonjr/mathts-functions';
 import { describe, expect, it } from 'vitest';
 import { lazyDefaultObject } from '../src/lazy-default-object.js';
@@ -75,14 +76,24 @@ it('captures default instance settings when the entry is loaded', async () => {
     const zero = sparse.zero;
     expect(math.config().relTol).toBe(before.relTol);
     expect(math.add(2, 3)).toBe(5);
-    expect(value).toBeInstanceOf(math.BigNumber);
-    expect(zero).toBeInstanceOf(math.BigNumber);
-    expect(Reflect.get(Object(value), 'constructor')).toBe(math.BigNumber);
-    const ZeroConstructor = Reflect.get(Object(zero), 'constructor') as typeof math.BigNumber;
+    const reference = oracle.create(oracle.all);
+    const OracleSparse = Reflect.get(reference, 'SparseMatrix');
+    const referenceSparse = new OracleSparse(reference.matrix([[1, 0]]), 'BigNumber');
+    expect(value).toBeInstanceOf(instance.BigNumber);
+    expect(zero).toBeInstanceOf(instance.BigNumber);
+    expect(Reflect.get(Object(value), 'constructor')).toBe(instance.BigNumber);
+    expect(String(value)).toBe(String(referenceSparse.valueOf()[0][0]));
+    expect(String(zero)).toBe(String(referenceSparse.zero));
+
+    const DefaultSparse = math.SparseMatrix as typeof Sparse;
+    const defaultZero = new DefaultSparse(math.matrix([[1, 0]]), 'BigNumber').zero;
+    expect(defaultZero).toBeInstanceOf(math.BigNumber);
     const precision = math.config().precision;
+    const instancePrecision = instance.BigNumber.precision;
     try {
       math.config({ precision: 37 });
-      expect(ZeroConstructor.precision).toBe(37);
+      expect(Reflect.get(Object(defaultZero), 'constructor').precision).toBe(37);
+      expect(instance.BigNumber.precision).toBe(instancePrecision);
     } finally {
       math.config({ precision });
     }
