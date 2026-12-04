@@ -1,4 +1,13 @@
-import { all, create, unit, Unit, type UnitPrefix } from '@danielsimonjr/mathts-compat';
+import {
+  all,
+  create,
+  matrix,
+  sparse,
+  type MathArray,
+  unit,
+  Unit,
+  type UnitPrefix,
+} from '@danielsimonjr/mathts-compat';
 
 const distance: Unit = unit('1 m');
 const centimeters: Unit = distance.to('cm');
@@ -13,3 +22,10 @@ export const scale: number = lengthPrefix.value;
 
 export const namedRevived: Unit = Unit.fromJSON({ value: 5.2, unit: 'inch' });
 export const configuredRevived: Unit = create(all).Unit.fromJSON({ value: null, unit: 'cm' });
+
+export const numericUnits: Unit[] = unit([1, 2]);
+export const parsedUnits: Unit[][] = create(all).unit([['2 cm', '3 cm']]);
+export const boxedUnits: MathArray<Unit | 0> = unit(matrix([1, 2])).toArray();
+export const sparseUnits: MathArray<Unit | 0> = unit(sparse([[0, 1]])).toArray();
+// @ts-expect-error A boxed collection remains a matrix.
+export const unboxedUnits: Unit[] = unit(matrix([1, 2]));
