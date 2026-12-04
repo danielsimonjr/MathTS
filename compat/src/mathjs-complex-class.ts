@@ -218,7 +218,7 @@ export function mathjsComplexProxy(
     }
   };
 
-  return new Proxy(target, {
+  const publicConstructor = new Proxy(target, {
     apply(_target, _thisArg, args) {
       return constructComplex(mathjsComplexParse(...(args as [unknown?, unknown?])));
     },
@@ -252,4 +252,9 @@ export function mathjsComplexProxy(
       return Reflect.getOwnPropertyDescriptor(t, prop);
     },
   }) as unknown as MathjsComplexConstructor;
+  Object.defineProperty(target.prototype, 'constructor', {
+    value: publicConstructor,
+    enumerable: true,
+  });
+  return publicConstructor;
 }
