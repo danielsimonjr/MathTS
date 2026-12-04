@@ -110,6 +110,8 @@ const COMPAT_TYPED_FUNCTIONS = new Set([
   'smaller',
   'smallerEq',
   'bellNumbers',
+  'catalan',
+  'stirlingS2',
   'combinations',
   'composition',
   'multinomial',
@@ -221,7 +223,19 @@ export function bindKernelFunction(
   };
   setFunctionShape(call, name, 2);
   if (
-    ['compareText', 'composition', 'equalText', 'fft', 'ifft', 'mode', 'num', 'den'].includes(name)
+    [
+      'bellNumbers',
+      'catalan',
+      'stirlingS2',
+      'compareText',
+      'composition',
+      'equalText',
+      'fft',
+      'ifft',
+      'mode',
+      'num',
+      'den',
+    ].includes(name)
   ) {
     defineLazyTypedSurface(call, () => (target ??= binding.kernel()(name) as AnyFunction));
   } else if (typeof surface === 'function') {
@@ -302,6 +316,8 @@ export const MATHJS_KERNEL_FUNCTION_NAMES = [
   'smallerEq',
   'bellNumbers',
   'composition',
+  'catalan',
+  'stirlingS2',
   'multinomial',
   'min',
   'max',
