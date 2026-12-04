@@ -1,3 +1,3 @@
 ### Fixed
 
-- Match MathJS chain signatures and arity errors on named and full-instance calls.
+- Match MathJS chain signatures, arity errors, and value descriptors on named and full-instance calls.

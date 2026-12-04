@@ -13,6 +13,33 @@ function errorShape(fn: (...args: never[]) => unknown, args: unknown[]) {
   throw new Error('Expected the function to throw');
 }
 
+it('matches chain arity and typed signatures on named and full-instance calls', () => {
+  const actual = compat.create(compat.all);
+  const expected = mathjs.create(mathjs.all);
+  for (const [candidate, reference] of [
+    [compat.chain, mathjs.chain],
+    [actual.chain, expected.chain],
+  ] as const) {
+    const signatures = Reflect.get(candidate, 'signatures');
+    const oracle = Reflect.get(reference, 'signatures');
+    expect(Object.keys(signatures)).toEqual(Object.keys(oracle));
+    expect(signatures['']().done()).toBe(oracle['']().done());
+    expect(signatures.any(5).add(2).done()).toBe(oracle.any(5).add(2).done());
+    const value = candidate(5);
+    const expectedValue = reference(5);
+    expect(Object.getOwnPropertyDescriptors(value)).toEqual(
+      Object.getOwnPropertyDescriptors(expectedValue)
+    );
+    expect(value.constructor).toBe(Object.getPrototypeOf(value).constructor);
+    for (const property of ['type', 'isChain']) {
+      expect(Object.getOwnPropertyDescriptor(Object.getPrototypeOf(value), property)).toEqual(
+        Object.getOwnPropertyDescriptor(Object.getPrototypeOf(expectedValue), property)
+      );
+    }
+    expect(errorShape(candidate, [1, 2])).toEqual(errorShape(reference, [1, 2]));
+  }
+});
+
 it.each(['bernoulli', 'composition'] as const)('matches %s typed errors', (name) => {
   const cases = [
     [],
@@ -129,20 +156,4 @@ it('matches named quantileSeq diagnostics with the compatibility signatures', ()
     expect(errorShape(compat.default.quantileSeq, args)).toEqual(expected);
   }
   expect(Reflect.apply(compat.quantileSeq, undefined, [new Float64Array([1, 2]), 0.5])).toBe(1.5);
-});
-
-it('matches chain arity and typed signatures on named and full-instance calls', () => {
-  const actual = compat.create(compat.all);
-  const expected = mathjs.create(mathjs.all);
-  for (const [candidate, reference] of [
-    [compat.chain, mathjs.chain],
-    [actual.chain, expected.chain],
-  ] as const) {
-    const signatures = Reflect.get(candidate, 'signatures');
-    const oracle = Reflect.get(reference, 'signatures');
-    expect(Object.keys(signatures)).toEqual(Object.keys(oracle));
-    expect(signatures['']().done()).toBe(oracle['']().done());
-    expect(signatures.any(5).add(2).done()).toBe(oracle.any(5).add(2).done());
-    expect(errorShape(candidate, [1, 2])).toEqual(errorShape(reference, [1, 2]));
-  }
 });

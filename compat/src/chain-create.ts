@@ -51,8 +51,8 @@ export function createChain(
     options?.typed ?? (factory_compatBridge.createCompatTyped() as TypedLike);
 
   class ChainClass implements CompatChainInstance {
-    readonly type = 'Chain';
-    isChain: true = true;
+    declare readonly type: 'Chain';
+    declare isChain: true;
     value: unknown;
 
     constructor(value?: unknown) {
@@ -80,25 +80,16 @@ export function createChain(
     }
   }
 
-  ChainClass.prototype.isChain = true;
+  Object.assign(ChainClass.prototype, { type: 'Chain', isChain: true });
   setFunctionMetadata(ChainClass, 'name', 'Chain');
   const ChainCtor = ChainClass as unknown as CompatChainCtor;
 
-  function allocateChainValue(value?: unknown): ChainClass {
-    const inner = Object.create(ChainClass.prototype) as ChainClass;
-    const wrapped = isChainValue(value) ? (value as CompatChainInstance).value : value;
-    inner.value = wrapped;
-    Object.defineProperty(inner, 'type', { value: 'Chain', configurable: true });
-    inner.isChain = true;
-    return inner;
-  }
-
   function chainValue(value?: unknown): Chain {
-    const inner = allocateChainValue(value);
+    const inner = new ChainClass(value);
     return new Proxy(inner, {
       get(target, prop, receiver) {
         if (prop === 'constructor') {
-          return ChainClass;
+          return chainNew;
         }
         if (typeof prop === 'symbol') {
           return Reflect.get(target, prop, receiver);
@@ -146,6 +137,7 @@ export function createChain(
     return chain(value);
   }
   chainNew.prototype = ChainClass.prototype;
+  ChainClass.prototype.constructor = chainNew;
   Object.setPrototypeOf(chainNew, ChainClass);
   setFunctionMetadata(chainNew, 'name', 'Chain');
   chainNew.fromJSON = ChainCtor.fromJSON;
