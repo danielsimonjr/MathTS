@@ -17,6 +17,8 @@ import {
   namedMatrixTarget,
   NEW_OPERATOR_MESSAGE,
 } from './constructors-without-new.js';
+import { sparseSwapRows } from './mathjs-linalg/sparse-swap-rows.js';
+import { setFunctionMetadata } from './function-metadata.js';
 import { instanceSymbols } from './instance-symbols.js';
 
 type ReadTolerances = () => Pick<MathJSConfig, 'relTol' | 'absTol'>;
@@ -108,6 +110,14 @@ export type NamedSparseMatrix = typeof NativeSparseMatrix &
       | false,
     datatype?: string
   ) => InstanceType<BridgeSparseConstructor>) & {
+    _swapRows: typeof sparseSwapRows;
+    _forEachRow(
+      j: number,
+      values: unknown[] | null | undefined,
+      index: number[],
+      ptr: number[],
+      callback: (row: number, value: unknown) => void
+    ): void;
     fromJSON(
       json: SparseColumnStorage & { mathjs?: 'SparseMatrix' }
     ): InstanceType<BridgeSparseConstructor>;
@@ -134,7 +144,9 @@ export function createNamedSparseMatrix(readTolerances: ReadTolerances): NamedSp
       ? NativeSparseMatrix.fromJSON(json)
       : ownCompatMatrixResult(
           (
-            instanceSymbols.SparseMatrix as unknown as { fromJSON(value: unknown): unknown }
+            instanceSymbols.SparseMatrix as unknown as {
+              fromJSON(value: unknown): unknown;
+            }
           ).fromJSON(json),
           named
         );
@@ -186,5 +198,34 @@ export function createNamedSparseMatrix(readTolerances: ReadTolerances): NamedSp
       },
     }
   );
+  function forEachRow(
+    j: number,
+    values: unknown[] | null | undefined,
+    index: number[],
+    ptr: number[],
+    callback: (row: number, value: unknown) => void
+  ): void {
+    // Structural columns have no value to pass to a callback at an occupied position.
+    if (values == null && ptr[j] < ptr[j + 1]) {
+      const k = ptr[j];
+      callback(index[k], values![k]);
+      return;
+    }
+    instanceSymbols.SparseMatrix._forEachRow(j, values ?? [], index, ptr, callback);
+  }
+  Object.defineProperties(named, {
+    _swapRows: {
+      value: setFunctionMetadata(sparseSwapRows.bind(undefined), 'name', ''),
+      configurable: true,
+      enumerable: true,
+      writable: true,
+    },
+    _forEachRow: {
+      value: setFunctionMetadata(forEachRow, 'name', ''),
+      configurable: true,
+      enumerable: true,
+      writable: true,
+    },
+  });
   return named as NamedSparseMatrix;
 }
