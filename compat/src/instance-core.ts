@@ -370,7 +370,7 @@ interface MathInstanceOverrides {
  * The compat instance: every export of the functions namespace (`create(all)` surfaces
  * them all) except the internal names (#1216) with the compat-specific members above taking precedence. No index signature.
  */
-export type MathInstance = Omit<
+type MathInstanceMembers = Omit<
   typeof mathFunctions,
   | keyof MathInstanceOverrides
   | keyof typeof instanceSymbols
@@ -380,6 +380,12 @@ export type MathInstance = Omit<
   Omit<MathInstanceOverrides, CompatConstantName> &
   Omit<typeof instanceSymbols, CompatConstantName> &
   Record<CompatConstantName, number | ConfiguredBigNumber>;
+
+/** Public instance interface that consumers can augment with functions installed by import(). */
+export interface MathJsInstance extends MathInstanceMembers {}
+
+/** The MathTS name for the public compatibility instance. */
+export type MathInstance = MathJsInstance;
 
 /** The internal names of the functions namespace (#1216). */
 const INTERNAL_NAMES: ReadonlySet<string> = new Set(COMPAT_INTERNAL_NAMES);

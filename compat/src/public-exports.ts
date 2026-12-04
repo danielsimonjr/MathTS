@@ -80,8 +80,8 @@ import {
 import { namedRange } from './named-dispatch-exports.js';
 import { withSparseFactoryTolerance } from './compat-sparse-construction.js';
 import { compatArgDefault, createDefaultCompatInstance } from './instance-core.js';
-export { all, type MathInstance } from './instance-core.js';
-export type { MathJSConfig } from './config-types.js';
+export { all, type MathInstance, type MathJsInstance } from './instance-core.js';
+export type { MathJSConfig, MathJSConfig as ConfigOptions } from './config-types.js';
 
 // =============================================================================
 // Re-exports for direct use

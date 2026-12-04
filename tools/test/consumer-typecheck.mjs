@@ -335,6 +335,20 @@ try {
       `\nexport const all = [${specifiers.map((_, i) => `m${i}`).join(', ')}];\n`,
     'returns.ts': RETURNS_FIXTURE,
   };
+  if (specifiers.includes('@danielsimonjr/mathts-compat')) {
+    files['index.ts'] += [
+      "import math, { all as factories, create, type ConfigOptions, type MathJsInstance } from '@danielsimonjr/mathts-compat';",
+      "declare module '@danielsimonjr/mathts-compat' { interface MathJsInstance { testFun(): number } }",
+      "const options: ConfigOptions = { number: 'Fraction' };",
+      'const instance = create(factories, options);',
+      'const extensions = { testFun: () => 5 };',
+      'for (const target of [instance, instance.create(factories, options), math]) {',
+      '  target.import(extensions);',
+      '  const typed: MathJsInstance = target;',
+      '  const result: number = typed.testFun();',
+      '}',
+    ].join('\n');
+  }
   mkdirSync(consumer);
   for (const [name, text] of Object.entries(files)) writeFileSync(join(consumer, name), text);
 
