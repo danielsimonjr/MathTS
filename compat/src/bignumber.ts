@@ -1,3 +1,4 @@
+import { Decimal } from 'decimal.js';
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
 import {
   BigNumber as NativeBigNumber,
@@ -183,6 +184,11 @@ class CompatBigNumber extends NativeBigNumber {
   /** Add two operands with Decimal's signed-zero convention. */
   static add(left: DecimalInput, right: DecimalInput): CompatBigNumber {
     return new this(left).add(new this(right));
+  }
+
+  /** Sum Decimal values and round the final result at the constructor precision. */
+  static sum(...values: DecimalInput[]): CompatBigNumber {
+    return new this(factory_compatBridge.sumDecimal(this, values, Decimal));
   }
 
   /** Subtract two operands with Decimal's signed-zero convention. */
@@ -705,13 +711,13 @@ Object.defineProperties(decimalPrototype, {
   sd: { ...precisionMethod, enumerable: true },
 });
 
-function isBridgeMatrix(value: object): value is {
+function isBridgeMatrix(value: unknown): value is {
   isMatrix?: boolean;
   map: (callback: (entry: unknown) => unknown) => unknown;
   forEach?: (callback: (entry: unknown) => void) => void;
 } {
-  const candidate = value as { isMatrix?: boolean; map?: unknown; forEach?: unknown };
-  return candidate.isMatrix === true && typeof candidate.map === 'function';
+  const candidate = value as { isMatrix?: boolean; map?: unknown } | null | undefined;
+  return candidate?.isMatrix === true && typeof candidate.map === 'function';
 }
 
 /** When one operand is a BigNumber, mathjs promotes booleans to 0/1 BigNumbers. */
@@ -923,16 +929,7 @@ export function createCompatBignumberShim(
       }
       const raw = invokeNative(value);
       if (Array.isArray(raw)) return raw.map(promote);
-      const matrix = raw as
-        | {
-            isMatrix?: boolean;
-            map?: (cb: (value: unknown) => unknown) => unknown;
-          }
-        | null
-        | undefined;
-      if (matrix?.isMatrix === true && typeof matrix.map === 'function') {
-        return matrix.map(promote);
-      }
+      if (isBridgeMatrix(raw)) return raw.map(promote);
       return promote(raw);
     },
   }.bignumber;

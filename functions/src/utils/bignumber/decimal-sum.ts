@@ -1,0 +1,87 @@
+import { BigNumber, isBigNumber } from '@danielsimonjr/mathts-core';
+import { decimalRoundingFromCode } from '@danielsimonjr/mathts-core/internal';
+import type { Decimal } from 'decimal.js';
+
+type DecimalInput = ConstructorParameters<typeof BigNumber>[0];
+
+interface DecimalSumConstructor {
+  new (value: DecimalInput): BigNumber;
+  precision: number;
+  rounding: number;
+  minE: number;
+  maxE: number;
+}
+
+/** Accumulate decimal terms with native MathTS and round once at the constructor precision. */
+export function sumDecimal(
+  Constructor: DecimalSumConstructor,
+  inputs: readonly DecimalInput[],
+  reference: typeof Decimal
+): BigNumber | string | number {
+  if (Constructor.minE !== -9e15 || Constructor.maxE !== 9e15) {
+    return sumWithBoundedAlignment(Constructor, inputs, reference);
+  }
+  const first = new Constructor(inputs[0]);
+  let total = new BigNumber(first);
+  let negativeZero = first.isNegative();
+  for (let index = 1; index < inputs.length && !total.isNaN(); index++) {
+    const input = inputs[index];
+    const term = new Constructor(input);
+    const operand = new BigNumber(term);
+    // Adjacent decimal words can be aligned exactly in both engines. The reference
+    // uses a bounded alignment window for distant exponents, which can affect cancellation.
+    if (
+      !total.isFinite() ||
+      !term.isFinite() ||
+      (term.isZero() && typeof input === 'string') ||
+      (!total.isZero() && !term.isZero() && Math.abs(total.e - term.e) > 7)
+    ) {
+      return sumWithBoundedAlignment(Constructor, inputs, reference);
+    }
+
+    const savedPrecision = BigNumber.precision;
+    let next: BigNumber;
+    BigNumber.config({ precision: Infinity });
+    try {
+      next = total.add(operand);
+    } finally {
+      BigNumber.config({ precision: savedPrecision });
+    }
+    // A native exponent boundary must not erase a term that can cancel in the final sum.
+    if (!next.isFinite() || (next.isZero() && !total.eq(operand.neg()))) {
+      return sumWithBoundedAlignment(Constructor, inputs, reference);
+    }
+    if (next.isZero()) {
+      const bothZero = total.isZero() && term.isZero();
+      negativeZero =
+        Constructor.rounding === 3
+          ? !bothZero || negativeZero || term.isNegative()
+          : bothZero && negativeZero && term.isNegative();
+    }
+    total = next;
+  }
+  return total.isZero()
+    ? negativeZero
+      ? -0
+      : 0
+    : total.roundToPrecision(Constructor.precision, decimalRoundingFromCode(Constructor.rounding));
+}
+
+function sumWithBoundedAlignment(
+  Constructor: DecimalSumConstructor,
+  inputs: readonly DecimalInput[],
+  reference: typeof Decimal
+): string {
+  const Reference = reference.clone({
+    precision: Constructor.precision,
+    rounding: Constructor.rounding as Decimal.Rounding,
+    minE: Constructor.minE,
+    maxE: Constructor.maxE,
+  });
+  return Reference.sum(
+    ...inputs.map((input) => {
+      if (!isBigNumber(input)) return input as Decimal.Value;
+      return input.isZero() && input.isNegative() ? '-0' : input.toString();
+    })
+  ).valueOf();
+}
