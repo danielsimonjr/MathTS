@@ -191,8 +191,6 @@ const forwardedFloor: Arithmetic.CompatTypedArithmetic = /* #__PURE__ */ forward
 const forwardedFix: Arithmetic.CompatTypedArithmetic = /* #__PURE__ */ forward('fix');
 const forwardedRound: Arithmetic.CompatTypedArithmetic = /* #__PURE__ */ forward('round');
 export const namedErf: Reexports['erf'] = /* #__PURE__ */ forward('erf', 'name');
-export const namedGamma: typeof import('./error-boundary-exports.js').gamma =
-  /* #__PURE__ */ forward('gamma');
 
 export const namedCompareNatural: Reexports['compareNatural'] =
   /* #__PURE__ */ forward('compareNatural');
