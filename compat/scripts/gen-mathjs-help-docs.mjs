@@ -21,7 +21,7 @@ async function generate() {
   const schemas = new Map();
   const canonicalEntries = new Map();
   const entryIndexes = new Map(Object.keys(embeddedDocs).map((name, index) => [name, index]));
-  const entries = Object.entries(embeddedDocs).map(([name, doc]) => {
+  const rows = Object.entries(embeddedDocs).map(([name, doc]) => {
     const alias = canonicalEntries.get(doc);
     if (alias !== undefined) return [name, alias];
     canonicalEntries.set(doc, name);
@@ -52,11 +52,31 @@ async function generate() {
       });
     return [name, schema, ...values];
   });
+  const occurrences = new Map();
+  for (const [, schema, ...values] of rows) {
+    if (typeof schema === 'string') continue;
+    for (const value of values.flat()) {
+      if (typeof value === 'string') occurrences.set(value, (occurrences.get(value) ?? 0) + 1);
+    }
+  }
+  const texts = [];
+  const indexes = new Map();
+  for (const [value, count] of occurrences) {
+    const bytes = Buffer.byteLength(JSON.stringify(value));
+    if ((bytes - String(texts.length).length) * count <= bytes + 1) continue;
+    indexes.set(value, texts.push(value) - 1);
+  }
+  const encodeText = (value) => indexes.get(value) ?? value;
+  const entries = rows.map(([name, schema, ...values]) => [
+    name,
+    schema,
+    ...values.map((value) => (Array.isArray(value) ? value.map(encodeText) : encodeText(value))),
+  ]);
   // Keep JSON quotes as-is inside a raw template. Escape its two delimiter sequences in JSON.
-  const packed = JSON.stringify({ fields, categories, entries })
+  const packed = JSON.stringify({ fields, categories, texts, entries })
     .replaceAll('`', '\\u0060')
     .replaceAll('${', '\\u0024{');
-  return `const data = /* #__PURE__ */ JSON.parse(/* #__PURE__ */ String.raw\`${packed}\`) as {\n  fields: string[][];\n  categories: string[];\n  entries: [string, number | string, ...unknown[]][];\n};\n\nexport default data;\n`;
+  return `const data = /* #__PURE__ */ (() => JSON.parse(String.raw\`${packed}\`))() as {\n  fields: string[][];\n  categories: string[];\n  texts: string[];\n  entries: [string, number | string, ...unknown[]][];\n};\n\nexport default data;\n`;
 }
 
 await runGenerator(output, generate, 'gen-mathjs-help-docs.mjs');
