@@ -233,6 +233,14 @@ it('shares the instance random seed across direct signatures and guarded calls',
   const expected = mathjs.create(mathjs.all, config);
   const signatures = Reflect.get(actual.random, 'signatures');
   const oracle = Reflect.get(expected.random, 'signatures');
+  for (const key of ['signatures', '_typedFunctionData']) {
+    const { value, ...flags } = Object.getOwnPropertyDescriptor(expected.random, key)!;
+    expect(value).toBe(Reflect.get(expected.random, key));
+    expect(Object.getOwnPropertyDescriptor(actual.random, key)).toEqual({
+      ...flags,
+      value: Reflect.get(actual.random, key),
+    });
+  }
   expect(Object.keys(signatures)).toEqual(Object.keys(oracle));
   expect(signatures.number(4)).toBe(oracle.number(4));
   expect(actual.random()).toBe(expected.random());
