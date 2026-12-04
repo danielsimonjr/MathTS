@@ -35,18 +35,17 @@ export function sumDecimal(
     let term = new Constructor(input);
     // A later operand can cross the constructor bounds and still affect cancellation.
     const isLiteral = typeof input === 'string';
+    const text = isLiteral || typeof input === 'number' ? input : '';
     let termIsZero = term.isZero();
     const uncertainZero =
       termIsZero && (isLiteral ? !exactZeroLiteral.test(input) : Boolean(input));
-    // RegExp.test also accepts numeric inputs by converting them to their decimal text.
+    // Regex checks coerce primitive numbers to their shortest decimal representation.
     if (
       customBounds &&
-      (uncertainZero ||
-        (!term.isFinite() &&
-          !((isLiteral || typeof input === 'number') && specialLiteral.test(input as string))))
+      (uncertainZero || (!term.isFinite() && !specialLiteral.test(text as string)))
     ) {
-      // The owner validated the syntax. Reparse ordinary decimal strings without its bounds.
-      if (isLiteral && !/[^\d.e+-]/i.test(input)) term = new BigNumber(input);
+      // The owner validated the syntax. Reparse ordinary decimal inputs without its bounds.
+      if (/^[\d.e+-]+$/i.test(text as string)) term = new BigNumber(input);
       termIsZero = term.isZero();
       if (!term.isFinite() || termIsZero) {
         return sumWithBoundedAlignment();
@@ -86,7 +85,7 @@ export function sumDecimal(
       BigNumber.config({ precision: savedPrecision });
     }
     // A native exponent boundary must not erase a term that can cancel in the final sum.
-    if (!next || !next.isFinite() || (next.isZero() && !total.eq(operand.neg()))) {
+    if (!next?.isFinite() || (next.isZero() && !total.eq(operand.neg()))) {
       return sumWithBoundedAlignment();
     }
     if (next.isZero()) {
