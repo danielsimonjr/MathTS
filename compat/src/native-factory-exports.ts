@@ -1,3 +1,4 @@
+import { createCompatResultSet } from './compat-result-set.js';
 import { setFunctionMetadata } from './function-metadata.js';
 import { withParseSignatureErrors } from './compat-parse-signatures.js';
 import { diagnosticDependencies } from './factory-diagnostic-dependencies.js';
@@ -1595,14 +1596,7 @@ const chainDependencies: UnaryBundle<'createChain'> & {
 const mathjsCreateResultSet = /* #__PURE__ */ factory(
   factories.createResultSet.fn,
   factories.createResultSet.dependencies,
-  (scope: Parameters<CompatFactoryExports['createResultSet']>[0]) => {
-    const ResultSet = factories.createResultSet(scope);
-    const serialize = ResultSet.prototype.toJSON;
-    ResultSet.prototype.toJSON = function toJSON() {
-      return compatJsonTag(serialize.call(this));
-    };
-    return ResultSet;
-  },
+  createCompatResultSet,
   factories.createResultSet.meta
 ) as unknown as CompatFactoryExports['createResultSet'];
 const ResultSetDependencies: Pick<CompatFactoryExports, 'createResultSet'> = {
