@@ -60,6 +60,33 @@ it('uses exact native fourth roots of one-word powers at receiver precision', ()
   }
 });
 
+it('uses native roots for exact one-word fractional squares', () => {
+  const actual = compat.create(compat.all);
+  const expected = mathjs.create(mathjs.all);
+  for (const rounding of [0, 1, 2, 3, 4, 5, 6, 7, 8] as const) {
+    const A = actual.BigNumber.clone({ precision: 5, rounding });
+    const B = Reflect.get(expected, 'BigNumber').clone({ precision: 5, rounding });
+    for (const [base, root] of [
+      ['0.04', '0.2'],
+      ['0.0016', '0.04'],
+      ['0.015625', '0.125'],
+      ['4e-14', '0.0000002'],
+    ]) {
+      const reference = expected.pow(new B(base), new B('0.5')).valueOf();
+      const spy = vi.spyOn(Decimal.prototype, 'pow');
+      try {
+        const result = actual.pow(new A(base), new A('0.5')) as InstanceType<typeof A>;
+        expect(result.valueOf()).toBe(reference);
+        expect(result.toFixed()).toBe(root);
+        expect(result.constructor).toBe(A);
+        expect(spy).not.toHaveBeenCalled();
+      } finally {
+        spy.mockRestore();
+      }
+    }
+  }
+});
+
 it('preserves the fallback for squares outside the proven domain, close values and neighboring exponents', () => {
   const math = compat.create(compat.all);
   for (const [base, y, p] of [
@@ -74,6 +101,9 @@ it('preserves the fallback for squares outside the proven domain, close values a
     ['20736', '0.25', 1],
     ['16', '0.25', 65],
     ['16', '-0.25', 64],
+    ['0.0016', '-0.5', 64],
+    ['0.02', '0.5', 64],
+    ['4e-16', '0.5', 64],
   ] as const) {
     const C = math.BigNumber.clone({ precision: p });
     const spy = vi.spyOn(Decimal.prototype, 'pow');
