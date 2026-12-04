@@ -307,6 +307,24 @@ export function compatDecimalPow(
         const negative = value.isNegative() && power.isFinite() && !power.mod(2).isZero();
         return new resultCtor(negative ? -Infinity : Infinity);
       }
+    } else {
+      // Decimal estimates the decimal order without invoking logarithms only after
+      // the binary64 power underflows or overflows. A finite estimate can still
+      // enter its precision-limited logarithm, even for an out-of-range result.
+      const estimate = Number(base) ** Number(exponent);
+      if (estimate === 0 || estimate === Infinity) {
+        const order = new resultCtor(base).e;
+        // |log10(base)| >= order for order >= 1, and >= -order-1 below 0.1.
+        const decades = order < 0 ? -order - 1 : order;
+        const owner = resultCtor as typeof CompatBigNumber;
+        const limit = estimate === 0 ? -owner.minE : owner.maxE;
+        if (
+          decades > 0 &&
+          decades * Math.abs(new resultCtor(exponent).toNumber()) > 2 * (limit + 1)
+        ) {
+          return new resultCtor(estimate);
+        }
+      }
     }
     const Operand = decimalClassAt(precision, resultCtor);
     return new resultCtor(new Operand(base).pow(new Operand(exponent)).valueOf());
