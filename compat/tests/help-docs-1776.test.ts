@@ -9,8 +9,16 @@ describe('#1776 help() embedded documentation', () => {
   it('matches the full MathJS help catalog and its field order', () => {
     const reference = Reflect.get(mathjs, 'docs') as Record<string, object>;
     expect(Object.keys(docs)).toEqual(Object.keys(reference));
+    const canonical = new Map<object, string>();
+    const restored = new Map<object, string>();
     for (const [name, entry] of Object.entries(reference)) {
-      expect(Object.entries(docs[name] as object), name).toEqual(Object.entries(entry));
+      const document = docs[name] as object;
+      expect(Object.entries(document), name).toEqual(Object.entries(entry));
+      expect(restored.get(document), name).toBe(canonical.get(entry));
+      if (!canonical.has(entry)) {
+        canonical.set(entry, name);
+        restored.set(document, name);
+      }
     }
   });
 

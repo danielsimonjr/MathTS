@@ -12,7 +12,10 @@ function unpackHelpDocs(): Record<string, unknown> {
       typeof schema === 'string'
         ? docs[schema]
         : Object.fromEntries(
-            data.fields[schema].map((field) => [field, field === 'name' ? name : values[index++]])
+            data.fields[schema].map((field) => {
+              const value = field === 'name' ? name : values[index++];
+              return [field, field === 'category' ? data.categories[value as number] : value];
+            })
           );
   }
   return docs;
