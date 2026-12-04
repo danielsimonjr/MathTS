@@ -36,6 +36,17 @@ export function chainify(
   return wrap(fn.apply(fn, args));
 }
 
+/** Build a fluent method that uses the chain supplied as its receiver. */
+export function chainMethod(
+  wrap: (value?: unknown) => Chain,
+  fn: (...args: never[]) => unknown,
+  typed: TypedLike
+): (this: CompatChainInstance, ...args: unknown[]) => Chain {
+  return function (this: CompatChainInstance, ...args: unknown[]): Chain {
+    return chainify(wrap, fn as (...args: unknown[]) => unknown, typed, this.value, args);
+  };
+}
+
 /** Defines `name` on `prototype` as a lazy getter that resolves the function on
  * first access and returns a bound chain method, so an `import`-ed function only
  * touches the resolver when a chain actually uses it. */
@@ -56,15 +67,7 @@ export function createLazyProxy(
         if (typeof fn !== 'function') {
           return undefined;
         }
-        resolved = function resolvedMethod(this: CompatChainInstance, ...rest: unknown[]): Chain {
-          return chainify(
-            wrap,
-            fn as (...args: unknown[]) => unknown & { name?: string },
-            typed,
-            this.value,
-            rest
-          );
-        };
+        resolved = chainMethod(wrap, fn as (...args: never[]) => unknown, typed);
       }
       return resolved.bind(this);
     },
