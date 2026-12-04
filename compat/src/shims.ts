@@ -156,12 +156,13 @@ export const complex = withTypedSurface(function complex(
     return toCompatComplex((_complex as (...a: unknown[]) => Complex)(re, im, rest[0]));
   }
   return Reflect.apply(compatComplex, undefined, arguments) as Complex;
-}, compatComplex) as ((coordinates: PolarCoordinates) => Complex) &
+}, compatComplex) as ((coordinates: CompatPolarCoordinates) => Complex) &
   ((re?: number | string | Complex, im?: number, ...rest: unknown[]) => Complex) &
   Pick<TypedFunction, 'signatures'>;
 
 /** Radius and angle in radians, as returned by a native complex value. */
-export type PolarCoordinates = ReturnType<Complex['toPolar']>;
+type CompatPolarCoordinates = ReturnType<Complex['toPolar']>;
+export type { CompatPolarCoordinates as PolarCoordinates };
 
 /** The call forms of the compat {@link fraction}. */
 type CompatFraction = CompatFractionFn;
