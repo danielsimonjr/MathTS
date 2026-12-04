@@ -1,4 +1,4 @@
-import { decimalCryptoProvider } from './secure-random.js';
+import { validateDecimalCrypto } from './secure-random.js';
 
 const exponentLimit = 9e15;
 const numericSettings = {
@@ -48,7 +48,7 @@ function configureDecimalConstructor<T extends object>(this: T, settings: Decima
     if (crypto !== true && crypto !== false && crypto !== 0 && crypto !== 1) {
       throw invalidSetting('crypto', crypto);
     }
-    if (crypto) decimalCryptoProvider();
+    if (crypto) validateDecimalCrypto();
     target.crypto = Boolean(crypto);
   } else if (settings.defaults === true) {
     target.crypto = false;
