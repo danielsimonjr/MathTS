@@ -2,6 +2,8 @@ import {
   all,
   bignumber,
   create,
+  num,
+  den,
   complex,
   type Complex,
   type PolarCoordinates,
@@ -112,6 +114,11 @@ for (const roundValue of [ceil, floor, fix, round, create(all).round]) {
 const polar: PolarCoordinates = complex(3, 4).toPolar();
 export const rectangular: Complex = complex(polar);
 export const configuredPolar: PolarCoordinates = create(all).complex(polar).toPolar();
+
+export const numerator: bigint = num(fraction(-3, 4));
+export const denominator: bigint = create(all).den(bignumber('-0.75'));
+export const numeratorArray: MathArray<bigint> = create(all).num([[fraction(1, 2)]]);
+export const denominatorMatrix: Matrix<bigint> = den(makeMatrix([fraction(3, 4)]));
 
 export const mathValues: MathType[] = [
   1,

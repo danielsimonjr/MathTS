@@ -10,7 +10,8 @@ import { wrapCompatSpa } from './compat-spa.js';
 import { CompatDimensionError } from './compat-dimension-error.js';
 import { CompatArgumentsError } from './compat-arguments-error.js';
 import { CompatIndexError } from './compat-index-error.js';
-import { bindNamedBigNumber } from './bignumber.js';
+import type { CollectionMatrix, MathArray, MathScalarType } from './collection-types.js';
+import { bindNamedBigNumber, type BigNumber } from './bignumber.js';
 import {
   createInstanceBigNumberClass,
   type InstanceBigNumberCtor,
@@ -170,6 +171,12 @@ export function createCompatCollectionSymbols(
 const collections = createCompatCollectionSymbols();
 export const compatIndex: IndexFunction = collections.index;
 
+type FractionPartResult = {
+  (value: number | BigNumber | bigint | mathjsFractionClass): bigint;
+  (values: MathArray<MathScalarType>): MathArray<bigint>;
+  (values: CollectionMatrix<MathScalarType>): CollectionMatrix<bigint>;
+} & typeof num;
+
 type NativeCompatSymbols = {
   index: typeof compatIndex;
   Help: typeof Help;
@@ -187,8 +194,8 @@ type NativeCompatSymbols = {
   true: true;
   null: null;
   version: string;
-  num: typeof num;
-  den: typeof den;
+  num: FractionPartResult;
+  den: FractionPartResult;
   isDenseMatrix(value: unknown): boolean;
   isSparseMatrix(value: unknown): boolean;
   isCollection(value: unknown): boolean;
@@ -276,8 +283,8 @@ export const instanceSymbols: TypedNodeConstructors &
   true: true,
   null: null,
   version: MATHJS_PARITY_VERSION,
-  num,
-  den,
+  num: num as FractionPartResult,
+  den: den as FractionPartResult,
   ...compatChecks,
   isDenseMatrix: (value: unknown) => isDenseMatrix(value) || checks.isDenseMatrix(value),
   isSparseMatrix: (value: unknown) => isSparseMatrix(value) || checks.isSparseMatrix(value),
