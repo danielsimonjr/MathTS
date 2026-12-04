@@ -275,11 +275,12 @@ export function compatDecimalPow(
   const base = compatDecimalText(x);
   const exponent = compatDecimalText(y);
   const terminal = /^(?:NaN|[+-]?(?:Infinity|0))$/;
+  const unitBase = /^-?1(?:e\+0)?$/.test(base);
   return runWithConfig({ ...config, precision }, () => {
     if (
       terminal.test(base) ||
       terminal.test(exponent) ||
-      (y.isInteger() && Number.isSafeInteger(Number(exponent)))
+      (y.isInteger() ? Number.isSafeInteger(Number(exponent)) : base[0] === '-' || unitBase)
     ) {
       instanceConfigScope.enter();
       try {
@@ -288,7 +289,7 @@ export function compatDecimalPow(
         instanceConfigScope.exit();
       }
     }
-    if (/^-?1(?:e\+0)?$/.test(base) && y.isInteger()) {
+    if (unitBase && y.isInteger()) {
       return new resultCtor(NativeBigNumber.from(base).pow(new resultCtor(exponent).mod(2)));
     }
     const Operand = decimalClassAt(precision, resultCtor);
