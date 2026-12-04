@@ -1,4 +1,8 @@
 import * as compat from '@danielsimonjr/mathts-compat';
+import {
+  DenseMatrix as NativeDenseMatrix,
+  SparseMatrix as NativeSparseMatrix,
+} from '@danielsimonjr/mathts-matrix';
 import * as mathjs from 'mathjs';
 import { expect, it } from 'vitest';
 
@@ -71,4 +75,16 @@ it('preserves subclass identity through construction', () => {
     expect(matrix).toBeInstanceOf(CustomMatrix);
     expect(matrix).toBeInstanceOf(Reflect.get(api, name));
   }
+});
+
+it('preserves native constructor identity and native JSON through named overloads', () => {
+  class CustomDenseMatrix extends (compat.DenseMatrix as typeof NativeDenseMatrix) {}
+  const shaped = new compat.DenseMatrix(2, 2, Float64Array.of(1, 0, 0, 2));
+  const sparse = compat.SparseMatrix.fromDense(shaped);
+  const custom = new CustomDenseMatrix(2, 2, Float64Array.of(1, 0, 0, 2));
+  expect(shaped.constructor).toBe(NativeDenseMatrix);
+  expect(sparse.constructor).toBe(NativeSparseMatrix);
+  expect(custom.constructor).toBe(CustomDenseMatrix);
+  expect(shaped.toJSON().mathts).toBe('DenseMatrix');
+  expect(sparse.toJSON().mathts).toBe('SparseMatrix');
 });

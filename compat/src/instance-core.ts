@@ -1,4 +1,8 @@
-import { ownCompatMatrixResult, useBaseMatrixPrototype } from './compat-matrix-ownership.js';
+import {
+  compatMatrixKind,
+  ownCompatMatrixResult,
+  useBaseMatrixPrototype,
+} from './compat-matrix-ownership.js';
 import { createCompatGamma } from './gamma.js';
 import { withMatrixConstructorSignatures } from './compat-matrix-factory.js';
 import { withShapeBigintDimensions, type ShapeRegistry } from './compat-shape-bigint.js';
@@ -1356,10 +1360,7 @@ export function createCompatInstance(
     rotationMatrix: (...args: unknown[]) => {
       const fn = mathFunctions.rotationMatrix as (...a: unknown[]) => unknown;
       const promote = (value: unknown): unknown =>
-        ownCompatMatrixResult(
-          promoteToCompatMatrix(value, instanceMatrixCtors),
-          instanceMatrixCtors.DenseMatrix
-        );
+        promoteToCompatMatrix(value, instanceMatrixCtors);
       const matrixFactory = scopedMatrix as (...args: unknown[]) => unknown;
       if (!args.some((a) => isBigNumber(a))) {
         return normalizeCompatRotationMatrix(fn(...args), matrixFactory, (v) =>
@@ -1765,6 +1766,16 @@ export function createCompatInstance(
 
   /** The config-scoped wrapper of a surfaced function, built on first read. */
   const buildConfigWrapper = (key: string, raw: (...args: unknown[]) => unknown) => {
+    if (key === 'or' || key === 'xor' || key === 'range' || key === 'rotationMatrix') {
+      const run = raw;
+      raw = keepSurface(run, (...args: unknown[]) => {
+        const value = adoptCompatMatrix(run(...args), instanceMatrixCtors);
+        const kind = compatMatrixKind(value);
+        return kind === 'dense' && !args.some((arg) => compatMatrixKind(arg) === 'dense')
+          ? ownCompatMatrixResult(value, instanceMatrixCtors.DenseMatrix)
+          : value;
+      });
+    }
     const surfaced = isLazySetOperation(raw)
       ? withCompatInstanceSurface(raw, currentConfig, usesOverlay)
       : raw;
