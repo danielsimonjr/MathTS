@@ -333,9 +333,10 @@ interface MathInstanceOverrides {
   lcm: Arithmetic.CompatTypedArithmetic;
 
   // Rounding
-  round: Arithmetic.CompatTypedArithmetic;
-  floor: Arithmetic.CompatTypedArithmetic;
-  ceil: Arithmetic.CompatTypedArithmetic;
+  fix: Arithmetic.CompatRounding;
+  round: Arithmetic.CompatRounding;
+  floor: Arithmetic.CompatRounding;
+  ceil: Arithmetic.CompatRounding;
 
   // Complex-specific
   conj: typeof baseShims.conj;

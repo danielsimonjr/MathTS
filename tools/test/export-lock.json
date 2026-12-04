@@ -13593,6 +13593,9 @@
       "ParserDependencies": {
         "kind": "object"
       },
+      "PolarCoordinates": {
+        "kind": "type"
+      },
       "QRDecomposition": {
         "kind": "type"
       },
