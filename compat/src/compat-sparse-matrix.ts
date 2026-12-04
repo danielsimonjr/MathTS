@@ -77,6 +77,22 @@ type SparseInstance = {
   subset(index: unknown, replacement?: unknown, defaultValue?: unknown): unknown;
 };
 
+/** The MathJS matrix generator stores newly visited rows at the head of each column. */
+export function orderGeneratedSparseColumns(value: unknown): void {
+  const { _ptr, _index, _values } = value as SparseInstance;
+  if (!_values) return;
+  for (let column = 0; column < _ptr.length - 1; column++) {
+    let left = _ptr[column];
+    let right = _ptr[column + 1] - 1;
+    while (left < right) {
+      [_index[left], _index[right]] = [_index[right], _index[left]];
+      [_values[left], _values[right]] = [_values[right], _values[left]];
+      left++;
+      right--;
+    }
+  }
+}
+
 type SparseHelpers = {
   bignumber: (value: unknown) => unknown;
   fraction: (value: unknown) => unknown;

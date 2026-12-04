@@ -115,19 +115,7 @@ it('exposes MathJS matrixFromFunction signatures with compatible storage and JSO
             .split(',')
             .map((type) => (type === 'string' ? formats.shift() : operands[type]));
           const result = invoke(...args);
-          const json = JSON.parse(JSON.stringify(result));
-          if (json.mathjs === 'SparseMatrix') {
-            // Compare CSC entries independently of their order within a column.
-            const columns = json.ptr.slice(1).map((end: number, column: number) => {
-              const start = json.ptr[column];
-              return json.index
-                .slice(start, end)
-                .map((row: number, index: number) => [row, json.values[start + index]])
-                .sort(([left]: number[], [right]: number[]) => left - right);
-            });
-            return [api.typeOf(result), json.mathjs, json.size, json.datatype, columns, calls];
-          }
-          return [api.typeOf(result), json, calls];
+          return [api.typeOf(result), JSON.parse(JSON.stringify(result)), calls];
         }
         const expectedValue = run(expected, reference[key]);
         expect(run(actual, signatures[key])).toEqual(expectedValue);
@@ -137,6 +125,41 @@ it('exposes MathJS matrixFromFunction signatures with compatible storage and JSO
       }
     }
   }
+});
+
+it('keeps MathJS sparse generation order through iteration, revival, and mutation', () => {
+  const generate = ([row, col]: number[]) => (row === 1 && col === 0 ? 0 : row + col + 1);
+  const args = [[3, 2], generate, 'sparse'];
+  type SparseResult = {
+    toArray(): unknown;
+    forEach(callback: (cell: unknown, index: number[]) => void, skipZeros: boolean): void;
+    set(index: number[], value: number): void;
+  };
+  const expected = Reflect.apply(mathjs.matrixFromFunction, undefined, args) as SparseResult;
+  const actual = Reflect.apply(compat.matrixFromFunction, undefined, args) as SparseResult;
+  const payload = JSON.stringify(expected);
+  expect(JSON.stringify(actual)).toEqual(payload);
+  const revived = JSON.parse(payload, compat.reviver);
+  const rhs = [
+    [1, 2],
+    [3, 4],
+    [5, 6],
+  ];
+  const product = Reflect.apply(compat.dotMultiply, undefined, [actual, rhs]) as SparseResult;
+  const expectedProduct = Reflect.apply(mathjs.dotMultiply, undefined, [
+    expected,
+    rhs,
+  ]) as SparseResult;
+  expect(product.toArray()).toEqual(expectedProduct.toArray());
+  function inspect(value: SparseResult) {
+    const seen: unknown[] = [];
+    value.forEach((cell: unknown, index: number[]) => seen.push([cell, index]), true);
+    value.set([1, 0], 10);
+    return [seen, value.toArray(), JSON.parse(JSON.stringify(value))];
+  }
+  const expectedAfterSet = inspect(expected);
+  expect(inspect(actual)).toEqual(expectedAfterSet);
+  expect(inspect(revived)).toEqual(expectedAfterSet);
 });
 
 it('stores every generated sparse entry in native column order', () => {

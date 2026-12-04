@@ -5,6 +5,7 @@
 import { BigNumber as NativeBigNumber, isBigNumber, isFraction } from '@danielsimonjr/mathts-core';
 import { deepMap, DimensionError, flatten, isIndex } from '@danielsimonjr/mathts-core/internal';
 import { isMathjsFraction, mathjsFractionClass } from './mathjs-fraction-class.js';
+import { orderGeneratedSparseColumns } from './compat-sparse-matrix.js';
 import {
   inheritMatrixDatatype,
   promoteToCompatMatrix,
@@ -87,8 +88,11 @@ export function createCompatMatrixFromFunction(
   ctors: CompatMatrixCtors
 ): (...args: unknown[]) => unknown {
   return (...args: unknown[]): unknown => {
-    const result = native(...args);
-    return promoteToCompatMatrix(inheritMatrixDatatype(result, args), ctors);
+    const result = promoteToCompatMatrix(inheritMatrixDatatype(native(...args), args), ctors);
+    if (isMatrixValue(result) && result.storage?.() === 'sparse') {
+      orderGeneratedSparseColumns(result);
+    }
+    return result;
   };
 }
 
