@@ -32,13 +32,13 @@ export function sumDecimal(
     const input = inputs[index];
     let term = new Constructor(input);
     // A later operand can cross the constructor bounds and still affect cancellation.
+    const isLiteral = typeof input === 'string';
     let termIsZero = term.isZero();
-    const exactZero =
-      termIsZero &&
-      (input === 0 || input === 0n || (typeof input === 'string' && exactZeroLiteral.test(input)));
-    if (customBounds && (termIsZero ? !exactZero : !term.isFinite())) {
+    const uncertainZero =
+      termIsZero && (isLiteral ? !exactZeroLiteral.test(input) : Boolean(input));
+    if (customBounds && (uncertainZero || !term.isFinite())) {
       // The owner validated the syntax. Reparse ordinary decimal strings without its bounds.
-      if (typeof input === 'string' && !/[^\d.e+-]/i.test(input)) term = new BigNumber(input);
+      if (isLiteral && !/[^\d.e+-]/i.test(input)) term = new BigNumber(input);
       termIsZero = term.isZero();
       if (!term.isFinite() || termIsZero) {
         return sumWithBoundedAlignment();
@@ -57,7 +57,7 @@ export function sumDecimal(
     // Opposite signs subtract magnitudes, which Decimal aligns by one extra base-1e7 word.
     const wordGap = Math.abs(Math.floor(total.e / 7) - Math.floor(term.e / 7));
     if (
-      (termIsZero && typeof input === 'string' && !exactZero) ||
+      (termIsZero && isLiteral && uncertainZero) ||
       (!total.isZero() &&
         !termIsZero &&
         wordGap > exactWordGap &&
