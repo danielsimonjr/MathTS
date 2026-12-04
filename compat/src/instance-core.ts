@@ -5,6 +5,7 @@ import {
   withMatrixOwnership,
 } from './compat-matrix-ownership.js';
 import { createCompatGamma } from './gamma.js';
+import { newOperatorGuard } from './constructors-without-new.js';
 import { withMatrixConstructorSignatures } from './compat-matrix-factory.js';
 import { withShapeBigintDimensions, type ShapeRegistry } from './compat-shape-bigint.js';
 import {
@@ -876,6 +877,18 @@ export function createCompatInstance(
         isDefault
       ),
   };
+  if (!matrixOwners) {
+    const ImmutableDenseMatrix = allFactories.createImmutableDenseMatrixClass({
+      DenseMatrix: instanceMatrixCtors.DenseMatrix,
+      smaller: mathFunctions.smaller,
+    } as Parameters<typeof allFactories.createImmutableDenseMatrixClass>[0]);
+    Object.defineProperty(ImmutableDenseMatrix.prototype, COMPAT_MATRIX_WRAPPER, {
+      value: 'immutable',
+    });
+    instanceMatrixCtors.ImmutableDenseMatrix = newOperatorGuard(
+      ImmutableDenseMatrix
+    ) as typeof instanceMatrixCtors.ImmutableDenseMatrix;
+  }
 
   const scopedMatrix = withMatrixConstructorSignatures(
     withSparseFactoryTolerance(baseShims.matrix, readSparseTolerances, true, instanceMatrixCtors)
@@ -906,8 +919,14 @@ export function createCompatInstance(
 
   const originalSurface: Record<string, unknown> = { ...mathFunctions, ...instanceSymbols };
   // The named surface supplies matrix owners without enabling default config behavior.
-  if (!isDefault && !matrixOwners) {
-    Object.assign(originalSurface, createCompatCollectionSymbols());
+  if (!matrixOwners) {
+    Object.assign(
+      originalSurface,
+      createCompatCollectionSymbols(
+        instanceMatrixCtors.ImmutableDenseMatrix,
+        isDefault ? instanceSymbols.Range : undefined
+      )
+    );
   }
   // #1788: the relational and the statistics functions come from the mathjs kernel of
   // this instance (mathjs-kernel.ts), built on first use.
@@ -979,7 +998,7 @@ export function createCompatInstance(
     return promoteToCompatMatrix(result, {
       DenseMatrix: compatMatrixConstructors.DenseMatrix,
       SparseMatrix: compatMatrixConstructors.SparseMatrix,
-      ImmutableDenseMatrix: compatMatrixConstructors.ImmutableDenseMatrix,
+      ImmutableDenseMatrix: instanceMatrixCtors.ImmutableDenseMatrix,
     });
   });
   let typedClone: ReturnType<ShapeRegistry> | undefined;
@@ -1538,7 +1557,7 @@ export function createCompatInstance(
       return promoteToCompatMatrix(inheritMatrixDatatype(raw, [args[0]]), {
         DenseMatrix: compatMatrixConstructors.DenseMatrix,
         SparseMatrix: compatMatrixConstructors.SparseMatrix,
-        ImmutableDenseMatrix: compatMatrixConstructors.ImmutableDenseMatrix,
+        ImmutableDenseMatrix: instanceMatrixCtors.ImmutableDenseMatrix,
       });
     },
     subset: keepSurface(compatSubset, (...args: unknown[]) =>
@@ -1567,7 +1586,7 @@ export function createCompatInstance(
       const promoted = promoteToCompatMatrix(inheritMatrixDatatype(result, [args[0]]), {
         DenseMatrix: compatMatrixConstructors.DenseMatrix,
         SparseMatrix: compatMatrixConstructors.SparseMatrix,
-        ImmutableDenseMatrix: compatMatrixConstructors.ImmutableDenseMatrix,
+        ImmutableDenseMatrix: instanceMatrixCtors.ImmutableDenseMatrix,
       });
       if (
         typeof promoted === 'object' &&
@@ -2099,7 +2118,7 @@ export function createCompatInstance(
   instance.Matrix = compatMatrixConstructors.Matrix;
   instance.DenseMatrix = instanceMatrixCtors.DenseMatrix;
   instance.SparseMatrix = instanceMatrixCtors.SparseMatrix;
-  instance.ImmutableDenseMatrix = compatMatrixConstructors.ImmutableDenseMatrix;
+  instance.ImmutableDenseMatrix = instanceMatrixCtors.ImmutableDenseMatrix;
   instance.FibonacciHeap = compatMatrixConstructors.FibonacciHeap;
   const canonicalI = new CompatComplexBase(0, 1);
   instance.i = canonicalI;

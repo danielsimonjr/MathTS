@@ -128,6 +128,7 @@ const OWNED_JSON_CLASS_NAMES = [
   'SparseMatrix',
   'Index',
   'Range',
+  'ImmutableDenseMatrix',
   'Node',
   'AccessorNode',
   'ArrayNode',
@@ -148,7 +149,6 @@ const OWNED_JSON_CLASS_NAMES = [
 
 /** Tags the instance revives with its own class before the native reviver (node classes too). */
 const INSTANCE_CLASS_TAGS: ReadonlySet<string> = new Set<string>([
-  'ImmutableDenseMatrix',
   'Chain',
   'Help',
   'Parser',
