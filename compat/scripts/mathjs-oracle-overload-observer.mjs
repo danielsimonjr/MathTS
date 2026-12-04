@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 
 // The pinned upstream call sites are positive witnesses. A throwing call or skipped
 // enclosing test cannot claim coverage. Preserve its result for the upstream assertion.
+/** Verify that the pinned arithmetic calls exercise the expected signatures. */
 export function overloadObserver(math, name, keys) {
   const remaining = new Set(keys);
   return {
