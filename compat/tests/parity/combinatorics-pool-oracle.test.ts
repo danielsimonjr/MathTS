@@ -165,23 +165,62 @@ it('retains identity and mutation visibility for lazily materialized intermediat
   expect(String(mid1)).toBe(String(refMid1));
 
   // Mutate `.d` on an intermediate cell (130, 75) and verify extending the table to (131, 75) sees it.
+  const expectedBigNumber: unknown = Reflect.get(expected, 'BigNumber');
+  expect(typeof expectedBigNumber).toBe('function');
+  if (typeof expectedBigNumber !== 'function') {
+    throw new Error('Expected oracle BigNumber constructor');
+  }
   const edge = actual.stirlingS2(actual.bignumber(130), actual.bignumber(75));
   const refEdge = expected.stirlingS2(expected.bignumber(130), expected.bignumber(75));
-  if (
-    typeof edge === 'object' &&
-    edge !== null &&
-    typeof refEdge === 'object' &&
-    refEdge !== null
-  ) {
-    const digits: unknown = Reflect.get(edge, 'd');
-    const refDigits: unknown = Reflect.get(refEdge, 'd');
-    expect(Array.isArray(digits) && Array.isArray(refDigits)).toBe(true);
-    if (Array.isArray(digits) && Array.isArray(refDigits)) {
-      digits[0] = (typeof digits[0] === 'number' ? digits[0] : 0) + 1;
-      refDigits[0] = (typeof refDigits[0] === 'number' ? refDigits[0] : 0) + 1;
-    }
+  expect(edge).toBeInstanceOf(actual.BigNumber);
+  expect(refEdge).toBeInstanceOf(expectedBigNumber);
+  if (!(edge instanceof actual.BigNumber) || !(refEdge instanceof expectedBigNumber)) {
+    throw new Error('Expected BigNumber instances from stirlingS2(130, 75)');
   }
+  const digits: unknown = Reflect.get(edge, 'd');
+  const refDigits: unknown = Reflect.get(refEdge, 'd');
+  expect(Array.isArray(digits)).toBe(true);
+  expect(Array.isArray(refDigits)).toBe(true);
+  if (!Array.isArray(digits) || !Array.isArray(refDigits)) {
+    throw new Error('Expected BigNumber digit arrays on stirlingS2(130, 75)');
+  }
+  expect(typeof digits[0]).toBe('number');
+  expect(typeof refDigits[0]).toBe('number');
+  digits[0] = (typeof digits[0] === 'number' ? digits[0] : 0) + 1;
+  refDigits[0] = (typeof refDigits[0] === 'number' ? refDigits[0] : 0) + 1;
+
+  expect(actual.stirlingS2(actual.bignumber(130), actual.bignumber(75))).toBe(edge);
+  expect(expected.stirlingS2(expected.bignumber(130), expected.bignumber(75))).toBe(refEdge);
   expect(String(actual.stirlingS2(actual.bignumber(131), actual.bignumber(75)))).toBe(
     String(expected.stirlingS2(expected.bignumber(131), expected.bignumber(75)))
+  );
+
+  // Mutate a cell returned BEFORE a precision change, then extend the table AFTER config({ precision }) changes.
+  const preChange = actual.stirlingS2(actual.bignumber(131), actual.bignumber(76));
+  const refPreChange = expected.stirlingS2(expected.bignumber(131), expected.bignumber(76));
+  expect(preChange).toBeInstanceOf(actual.BigNumber);
+  expect(refPreChange).toBeInstanceOf(expectedBigNumber);
+  if (!(preChange instanceof actual.BigNumber) || !(refPreChange instanceof expectedBigNumber)) {
+    throw new Error('Expected BigNumber instances from stirlingS2(131, 76)');
+  }
+  const preDigits: unknown = Reflect.get(preChange, 'd');
+  const refPreDigits: unknown = Reflect.get(refPreChange, 'd');
+  expect(Array.isArray(preDigits)).toBe(true);
+  expect(Array.isArray(refPreDigits)).toBe(true);
+  if (!Array.isArray(preDigits) || !Array.isArray(refPreDigits)) {
+    throw new Error('Expected BigNumber digit arrays on stirlingS2(131, 76)');
+  }
+  expect(typeof preDigits[0]).toBe('number');
+  expect(typeof refPreDigits[0]).toBe('number');
+  preDigits[0] = (typeof preDigits[0] === 'number' ? preDigits[0] : 0) + 1;
+  refPreDigits[0] = (typeof refPreDigits[0] === 'number' ? refPreDigits[0] : 0) + 1;
+
+  actual.config({ precision: 24 });
+  expected.config({ precision: 24 });
+
+  expect(actual.stirlingS2(actual.bignumber(131), actual.bignumber(76))).toBe(preChange);
+  expect(expected.stirlingS2(expected.bignumber(131), expected.bignumber(76))).toBe(refPreChange);
+  expect(String(actual.stirlingS2(actual.bignumber(132), actual.bignumber(76)))).toBe(
+    String(expected.stirlingS2(expected.bignumber(132), expected.bignumber(76)))
   );
 });
