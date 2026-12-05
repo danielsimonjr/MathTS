@@ -399,7 +399,7 @@ export function createCompatDiag(
 ): (...args: unknown[]) => unknown {
   return (...args: unknown[]): unknown => {
     const result = native(...args);
-    if (!argsUseBigNumber(args)) {
+    if (!argsUseBigNumber(args.slice(0, 1))) {
       return compatDecimalResult(result);
     }
     const zero = new BigNumberClass(0);
