@@ -5,6 +5,7 @@ import { expect, it } from 'vitest';
 import { describeValue, OPERANDS, type SweepLib } from './arithmetic-bitwise-sweep.js';
 import arithBinaryWitnesses from './named-arith-binary-overload-witnesses.json' with { type: 'json' };
 import arithmeticWitnesses from './named-arithmetic-overload-witnesses.json' with { type: 'json' };
+import conversionsUnitsWitnesses from './named-conversions-units-overload-witnesses.json' with { type: 'json' };
 import expLogPowerWitnesses from './named-exp-log-power-overload-witnesses.json' with { type: 'json' };
 import gcdLcmUnaryWitnesses from './named-gcd-lcm-unary-overload-witnesses.json' with { type: 'json' };
 import logicalTrigWitnesses from './named-logical-trig-overload-witnesses.json' with { type: 'json' };
@@ -85,6 +86,7 @@ function mergeOperandWitnesses(...tables: OperandWitnessTable[]): OperandWitness
 const operandWitnesses = mergeOperandWitnesses(
   arithBinaryWitnesses,
   arithmeticWitnesses,
+  conversionsUnitsWitnesses,
   expLogPowerWitnesses,
   relationalWitnesses,
   gcdLcmUnaryWitnesses,
@@ -112,6 +114,27 @@ const WITNESS_OPERANDS: ReadonlyArray<(L: SweepLib) => unknown> = [
   (L) => L.matrix([6, 4]),
   () => undefined,
   (L) => L.unit(1, 'rad'),
+  () => 'mm',
+  () => ({ n: 1, d: 3 }),
+  () => ({ re: 1, im: 2 }),
+  () => ['cm', 'mm'],
+  (L) => L.matrix(['cm', 'mm']),
+  () => ({ offset: 1.5 }),
+  () => ({ precision: 4 }),
+  () => (value: unknown) => String(value),
+  () => 'val=$a',
+  () => ({ a: 2 }),
+  () => '$0+$1',
+  () => ({ override: true }),
+  () => ({ w4cu1: { definition: '2 cm' } }),
+  () => ({ w4cu2: { definition: '2 cm' } }),
+  () => 'w4cu3',
+  () => 'w4cu4',
+  () => 'w4cu5',
+  () => 'w4cu6',
+  () => 'w4cu7',
+  () => ({ definition: '2 cm' }),
+  () => '2 cm',
 ];
 
 it.each([
@@ -198,6 +221,23 @@ it.each([
   ['asech', 3],
   ['acsch', 3],
   ['acoth', 3],
+  ['number', 12],
+  ['fraction', 11],
+  ['bigint', 10],
+  ['bignumber', 10],
+  ['complex', 9],
+  ['boolean', 8],
+  ['string', 8],
+  ['unit', 15],
+  ['createUnit', 9],
+  ['splitUnit', 1],
+  ['to', 9],
+  ['toBest', 5],
+  ['format', 4],
+  ['print', 6],
+  ['hex', 4],
+  ['oct', 4],
+  ['bin', 4],
 ] as const)('matches pinned %s overloads through named and default bindings', (name, count) => {
   const cases = Object.entries(operandWitnesses[name] ?? {});
   expect(cases).toHaveLength(count);
