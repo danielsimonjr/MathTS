@@ -286,8 +286,7 @@ type TypedSource = ((...args: never[]) => unknown) & {
 };
 
 /** Callable compatibility shim carrying the source function's `signatures` map. */
-export type CompatTypedFunction = ((...args: unknown[]) => unknown) &
-  Pick<TypedFunction, 'signatures'>;
+type CompatTypedFunction = ((...args: unknown[]) => unknown) & Pick<TypedFunction, 'signatures'>;
 
 /**
  * One-argument shim with the same number fast path as `add` (#735, #889). A number
