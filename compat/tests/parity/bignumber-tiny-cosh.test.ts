@@ -239,3 +239,68 @@ it('keeps the regular tan formula above the tiny interval, for custom bounds, an
     '[DecimalError] Precision limit exceeded'
   );
 });
+
+it('rounds tiny finite sin, tanh, asin, atan, and asinh in the operand class across all rounding modes', () => {
+  const a = compat.create(compat.all, { precision: 3 });
+  const b = mathjs.create(mathjs.all, { precision: 3 });
+  for (const fn of ['sin', 'tanh', 'asin', 'atan', 'asinh'] as const) {
+    for (const precision of [1, 7, 16, 64]) {
+      const e = -Math.ceil(precision / 2) - 1;
+      const mantissas =
+        precision === 1
+          ? ['1', '9']
+          : ['1', '9.99999', ...(precision >= 16 ? ['1.000000000000001'] : [])];
+      for (const rounding of [0, 1, 2, 3, 4, 5, 6, 7, 8] as const) {
+        const settings = { precision, rounding, toExpPos: 0 };
+        const A = a.BigNumber.clone(settings);
+        const B = Reflect.get(b, 'BigNumber').clone(settings);
+        for (const mantissa of mantissas) {
+          for (const sign of ['', '-']) {
+            const t = sign + mantissa + 'e' + e;
+            const expected = Reflect.apply(b[fn], b, [new B(t)]);
+            const spy = vi.spyOn(Decimal.prototype, fn);
+            try {
+              const z = Reflect.apply(a[fn], a, [new A(t)]);
+              expect([z.valueOf(), z.constructor]).toEqual([expected.valueOf(), A]);
+              expect(spy).not.toHaveBeenCalled();
+            } finally {
+              spy.mockRestore();
+            }
+          }
+        }
+      }
+    }
+  }
+});
+
+it('keeps the regular formula for sin, tanh, asin, atan, and asinh outside the tiny interval and for custom bounds', () => {
+  const a = compat.create(compat.all);
+  const b = mathjs.create(mathjs.all);
+  for (const fn of ['sin', 'tanh', 'asin', 'atan', 'asinh'] as const) {
+    for (const [s, precision, minE, maxE] of [
+      ['-3e-3', 7, -9e15, 9e15],
+      ['-1e-5', 7, -20, 9e15],
+      ['-1e-5', 7, -9e15, 20],
+      ['1.2345e-10', 4, -9e15, 9e15],
+    ] as const) {
+      const settings = { precision, rounding: 4 as const, minE, maxE };
+      const A = a.BigNumber.clone(settings);
+      const B = Reflect.get(b, 'BigNumber').clone(settings);
+      const expected = Reflect.apply(b[fn], b, [new B(s)]).valueOf();
+      const spy = vi.spyOn(Decimal.prototype, fn);
+      try {
+        expect(Reflect.apply(a[fn], a, [new A(s)]).valueOf()).toBe(expected);
+        expect(spy).toHaveBeenCalled();
+      } finally {
+        spy.mockRestore();
+      }
+    }
+  }
+  const highPrec = { precision: 1020 } as const;
+  const AHigh = a.BigNumber.clone(highPrec);
+  const BHigh = Reflect.get(b, 'BigNumber').clone(highPrec);
+  expect(() => b.sin(new BHigh('1e-600'))).toThrow('[DecimalError] Precision limit exceeded');
+  expect(() => Reflect.apply(a.sin, a, [new AHigh('1e-600')])).toThrow(
+    '[DecimalError] Precision limit exceeded'
+  );
+});
