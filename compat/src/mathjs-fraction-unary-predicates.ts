@@ -42,7 +42,7 @@ function mathjsFractionIsPrime(_x: MathjsFraction): never {
 
 /** Unary typed shim: mathjs `Fraction` args use mathjs fraction.js predicates. */
 export function wrapUnaryForMathjsFraction(
-  fn: TypedFunction,
+  fn: (...args: never[]) => unknown,
   onFraction: (x: MathjsFraction) => unknown
 ): TypedFunction {
   const shim = function (this: unknown, value: unknown): unknown {
@@ -50,9 +50,13 @@ export function wrapUnaryForMathjsFraction(
       if (isMathjsFraction(value)) return onFraction(value);
       if (isCollection(value)) return deepMap(value, (element: unknown) => shim(element));
     }
-    return fn.apply(this, arguments as unknown as unknown[]);
+    return Reflect.apply(fn, this, arguments);
   };
-  return setFunctionMetadata(withTypedSurface(shim, fn), 'length', 2) as TypedFunction;
+  const typed = Object.assign(shim, {
+    signatures: {},
+    _typedFunctionData: { signatures: [], signatureMap: new Map() },
+  });
+  return setFunctionMetadata(withTypedSurface(typed, fn), 'length', 2);
 }
 
 export const compatFractionIsPositive = mathjsFractionIsPositive;

@@ -48,9 +48,11 @@ import {
   SQRT2 as CORE_SQRT2,
   SQRT1_2 as CORE_SQRT1_2,
 } from '@danielsimonjr/mathts-core';
-import type { TypedFunction } from '@danielsimonjr/mathts-core';
+import type { Dual, TypedFunction, UnitInstance } from '@danielsimonjr/mathts-core';
 import type {
   BridgeMatrix,
+  ElementwiseLeaf,
+  NumberTypedArray,
   PublicCos,
   PublicMean,
   PublicSin,
@@ -155,20 +157,27 @@ const compatComplex = /* #__PURE__ */ factory_compatBridge.compatFactoryExports(
  * Matrix converts, and an invalid part or a third argument throws a TypeError, as in mathjs.
  * The call shape `(value, index, collection)` converts the value, so `[1, 2].map(complex)` works.
  */
-export const complex = withTypedSurface(function complex(
+function compatComplexImpl(coordinates: CompatPolarCoordinates): MathjsComplexValue;
+function compatComplexImpl(
   re?: number | string | Complex,
   im?: number,
   ...rest: unknown[]
-): Complex {
+): MathjsComplexValue;
+function compatComplexImpl(re?: unknown, im?: unknown, ...rest: unknown[]): unknown {
   // A Complex from a second copy of core keeps its original class (#1033).
-  if (arguments.length === 1 && isComplex(re) && !(re instanceof Complex)) return re as Complex;
+  if (arguments.length === 1 && isComplex(re) && !(re instanceof Complex)) return re;
   if (rest.length === 1 && typeof im === 'number' && Array.isArray(rest[0])) {
-    return toCompatComplex((_complex as (...a: unknown[]) => Complex)(re, im, rest[0]));
+    return toCompatComplex(Reflect.apply(_complex, undefined, [re, im, rest[0]]));
   }
-  return Reflect.apply(compatComplex, undefined, arguments) as Complex;
-}, compatComplex) as ((coordinates: CompatPolarCoordinates) => MathjsComplexValue) &
-  ((re?: number | string | Complex, im?: number, ...rest: unknown[]) => MathjsComplexValue) &
-  Pick<TypedFunction, 'signatures'>;
+  return Reflect.apply(compatComplex, undefined, arguments);
+}
+
+const emptySignatures: TypedFunction['signatures'] = {};
+
+export const complex = withTypedSurface(
+  Object.assign(compatComplexImpl, { signatures: emptySignatures }),
+  compatComplex
+);
 
 /** Radius and angle in radians, as returned by a native complex value. */
 type CompatPolarCoordinates = ReturnType<Complex['toPolar']>;
@@ -230,18 +239,16 @@ copyDispatchProperties(bignumber, compatBignumber);
 /** Matrix values returned from the compat `matrix` shim (native, or the bridge matrix of `functions`). */
 export type CompatMatrixValue = DenseMatrix | SparseMatrix | BridgeMatrix;
 
-function promoteIfMatrix<T>(value: T): T {
-  return promoteToCompatMatrix(value) as T;
-}
-
 /** mathjs bridge matrix from `functions` factories (`prototype.isMatrix === true`). */
 function isCompatBridgeMatrix(x: unknown): boolean {
   if (isDenseMatrix(x) || isSparseMatrix(x)) {
     return true;
   }
   if (typeof x === 'object' && x !== null) {
-    const proto = Object.getPrototypeOf(x) as { isMatrix?: boolean } | null;
-    return proto?.isMatrix === true;
+    const proto: unknown = Object.getPrototypeOf(x);
+    return (
+      typeof proto === 'object' && proto !== null && 'isMatrix' in proto && proto.isMatrix === true
+    );
   }
   return false;
 }
@@ -279,19 +286,62 @@ export const matrix: CompatMatrixFactory = setFunctionMetadata(
  */
 export const sparse: typeof _factorySparse = setFunctionMetadata(_compatSparseImpl, 'length', 2);
 
+function toCompatTypedFunction(fn: (...args: never[]) => unknown): TypedFunction {
+  function wrapped(this: unknown, ...args: unknown[]): unknown {
+    return Reflect.apply(fn, this, args);
+  }
+  const typed = Object.assign(wrapped, {
+    signatures: {},
+    _typedFunctionData: { signatures: [], signatureMap: new Map() },
+  });
+  return withTypedSurface(typed, fn);
+}
+
 /**
  * One-argument shim with the same number fast path as `add` (#735, #889). A number
  * argument inside `inReal` takes `fastNumber` directly. Every other input (Complex,
  * BigNumber, matrices, out-of-domain reals that return Complex) goes to the typed function.
  */
-const makeUnaryFastPath = (scalarFn: (...args: unknown[]) => unknown, fp: UnaryNumberFastPath) => {
+const makeUnaryFastPath = (
+  scalarFn: (...args: never[]) => unknown,
+  fp: UnaryNumberFastPath
+): TypedFunction => {
   const fast = function (x?: unknown): unknown {
     if (arguments.length === 1 && typeof x === 'number' && fp.inReal(x)) {
       return fp.fastNumber(x);
     }
-    return toCompatComplex(scalarFn.apply(undefined, arguments as unknown as unknown[]));
+    return toCompatComplex(Reflect.apply(scalarFn, undefined, arguments));
   };
-  return withTypedSurface(fast, scalarFn);
+  const typed = Object.assign(fast, {
+    signatures: {},
+    _typedFunctionData: { signatures: [], signatureMap: new Map() },
+  });
+  return withTypedSurface(typed, scalarFn);
+};
+
+const makeUnaryTrigFastPath = (
+  scalarFn: (...args: never[]) => unknown,
+  fp: UnaryNumberFastPath
+): PublicSin => {
+  function fast(a: number): number;
+  function fast(a: Complex): Complex;
+  function fast(a: BigNumber): BigNumber;
+  function fast(a: Dual): Dual;
+  function fast(a: UnitInstance): number | Complex | BigNumber;
+  function fast(a: NumberTypedArray): Float64Array;
+  function fast(a: number[]): number[];
+  function fast(a: number[][]): number[][];
+  function fast(a: readonly ElementwiseLeaf[]): unknown[];
+  function fast(a: DenseMatrix): DenseMatrix;
+  function fast(a: SparseMatrix): SparseMatrix;
+  function fast(a: Fraction): number;
+  function fast(x?: unknown): unknown {
+    if (arguments.length === 1 && typeof x === 'number' && fp.inReal(x)) {
+      return fp.fastNumber(x);
+    }
+    return toCompatComplex(Reflect.apply(scalarFn, undefined, arguments));
+  }
+  return withTypedSurface(Object.assign(fast, { signatures: emptySignatures }), scalarFn);
 };
 
 /** Bridges a mathjs fraction.js value into a MathTS core `Fraction` for matrix internals. */
@@ -304,11 +354,11 @@ export function mathjsToCoreFraction(v: MathjsFraction): Fraction {
 
 /** Bridges a MathTS core `Fraction` into the bundled mathjs fraction.js class. */
 export function coreFractionToMathjs(v: Fraction): MathjsFraction {
-  return new mathjsFractionClass(v.numerator, v.denominator) as MathjsFraction;
+  return new mathjsFractionClass(v.numerator, v.denominator);
 }
 
 function namedFractionPredicate(
-  fn: TypedFunction,
+  fn: (...args: never[]) => unknown,
   predicate: Parameters<typeof wrapUnaryForMathjsFraction>[1]
 ): TypedFunction {
   return withNamedTypedErrors(wrapUnaryForMathjsFraction(fn, predicate));
@@ -316,56 +366,35 @@ function namedFractionPredicate(
 
 /** MathJS fraction.js predicate parity (#1779). */
 export const isPositive = /* #__PURE__ */ namedFractionPredicate(
-  _isPositive as unknown as TypedFunction,
+  _isPositive,
   compatFractionIsPositive
 );
 export const isNegative = /* #__PURE__ */ namedFractionPredicate(
-  _isNegative as unknown as TypedFunction,
+  _isNegative,
   compatFractionIsNegative
 );
 export const isInteger = /* #__PURE__ */ namedFractionPredicate(
-  _isInteger as unknown as TypedFunction,
+  _isInteger,
   compatFractionIsInteger
 );
 export const isPrime = /* #__PURE__ */ namedFractionPredicate(
-  factory_compatBridge.isPrime as unknown as TypedFunction,
+  factory_compatBridge.isPrime,
   compatFractionIsPrime
 );
-export const isZero = /* #__PURE__ */ namedFractionPredicate(
-  _isZero as unknown as TypedFunction,
-  compatFractionIsZero
-);
+export const isZero = /* #__PURE__ */ namedFractionPredicate(_isZero, compatFractionIsZero);
 // =============================================================================
 // Trigonometric Function Shims
 // =============================================================================
 
-export const sin = makeUnaryFastPath(
-  _sin as (...args: unknown[]) => unknown,
-  UNARY_NUMBER_FAST_PATH.sin
-) as PublicSin;
-export const cos = makeUnaryFastPath(
-  _cos as (...args: unknown[]) => unknown,
-  UNARY_NUMBER_FAST_PATH.cos
-) as PublicCos;
-export const tan = makeUnaryFastPath(
-  _tan as (...args: unknown[]) => unknown,
-  UNARY_NUMBER_FAST_PATH.tan
-) as PublicTan;
+export const sin: PublicSin = makeUnaryTrigFastPath(_sin, UNARY_NUMBER_FAST_PATH.sin);
+export const cos: PublicCos = makeUnaryTrigFastPath(_cos, UNARY_NUMBER_FAST_PATH.cos);
+export const tan: PublicTan = makeUnaryTrigFastPath(_tan, UNARY_NUMBER_FAST_PATH.tan);
 
 // Inverse trig — delegate to functions typed implementations (complex promotion).
 // asin and acos leave the real domain [-1, 1] to the typed function (it returns Complex there).
-export const asin: TypedFunction = makeUnaryFastPath(
-  _asin as (...args: unknown[]) => unknown,
-  UNARY_NUMBER_FAST_PATH.asin
-) as unknown as TypedFunction;
-export const acos: TypedFunction = makeUnaryFastPath(
-  _acos as (...args: unknown[]) => unknown,
-  UNARY_NUMBER_FAST_PATH.acos
-) as unknown as TypedFunction;
-export const atan: TypedFunction = makeUnaryFastPath(
-  _atan as (...args: unknown[]) => unknown,
-  UNARY_NUMBER_FAST_PATH.atan
-) as unknown as TypedFunction;
+export const asin: TypedFunction = makeUnaryFastPath(_asin, UNARY_NUMBER_FAST_PATH.asin);
+export const acos: TypedFunction = makeUnaryFastPath(_acos, UNARY_NUMBER_FAST_PATH.acos);
+export const atan: TypedFunction = makeUnaryFastPath(_atan, UNARY_NUMBER_FAST_PATH.atan);
 export const atan2: TypedFunction = _atan2;
 
 // =============================================================================
@@ -417,28 +446,59 @@ type ComplexProjection = {
   (value: unknown): unknown;
 };
 
-/** Complex conjugate applied elementwise to collections. */
-export const conj = /* #__PURE__ */ withMathjsArity(
-  /* #__PURE__ */ withNamedTypedErrors(factory_compatBridge.conj)
-) as {
+type ComplexConjugate = {
   (value: Complex): Complex;
   (value: number): number;
   (value: readonly unknown[]): unknown[];
   (value: unknown): unknown;
 };
 
+function createComplexConjugate(source: (...args: never[]) => unknown): ComplexConjugate {
+  function fn(value: Complex): Complex;
+  function fn(value: number): number;
+  function fn(value: readonly unknown[]): unknown[];
+  function fn(value: unknown): unknown;
+  function fn(...args: unknown[]): unknown {
+    return Reflect.apply(source, undefined, args);
+  }
+  return withTypedSurface(fn, source);
+}
+
+function createComplexProjection(source: (...args: never[]) => unknown): ComplexProjection {
+  function fn(value: Complex | number): number;
+  function fn(value: readonly unknown[]): unknown[];
+  function fn(value: unknown): unknown;
+  function fn(...args: unknown[]): unknown {
+    return Reflect.apply(source, undefined, args);
+  }
+  return withTypedSurface(fn, source);
+}
+
+/** Complex conjugate applied elementwise to collections. */
+export const conj: ComplexConjugate = /* #__PURE__ */ withMathjsArity(
+  /* #__PURE__ */ createComplexConjugate(
+    /* #__PURE__ */ withNamedTypedErrors(factory_compatBridge.conj)
+  )
+);
+
 /** Real part applied elementwise to collections. */
-export const re = /* #__PURE__ */ withMathjsArity(
-  /* #__PURE__ */ withNamedTypedErrors(factory_compatBridge.re)
-) as ComplexProjection;
+export const re: ComplexProjection = /* #__PURE__ */ withMathjsArity(
+  /* #__PURE__ */ createComplexProjection(
+    /* #__PURE__ */ withNamedTypedErrors(factory_compatBridge.re)
+  )
+);
 
 /** Imaginary part applied elementwise to collections. */
-export const im = /* #__PURE__ */ withMathjsArity(
-  /* #__PURE__ */ withNamedTypedErrors(factory_compatBridge.im)
-) as ComplexProjection;
+export const im: ComplexProjection = /* #__PURE__ */ withMathjsArity(
+  /* #__PURE__ */ createComplexProjection(
+    /* #__PURE__ */ withNamedTypedErrors(factory_compatBridge.im)
+  )
+);
 
 /** Complex phase applied elementwise to collections. */
-export const arg = factory_compatBridge.arg as ComplexProjection;
+export const arg: ComplexProjection = /* #__PURE__ */ createComplexProjection(
+  factory_compatBridge.arg
+);
 
 // =============================================================================
 // Matrix-specific Shims
@@ -457,10 +517,10 @@ export function transpose(m: unknown): unknown {
     throw tooManyArgumentsError('transpose', 1, arguments.length);
   }
   if (isDenseMatrix(m) || isSparseMatrix(m)) {
-    return promoteIfMatrix(inheritMatrixDatatype(m.transpose(), [m]));
+    return promoteToCompatMatrix(inheritMatrixDatatype(m.transpose(), [m]));
   }
   const t = _transpose(m);
-  return promoteIfMatrix(inheritMatrixDatatype(t, [m]));
+  return promoteToCompatMatrix(inheritMatrixDatatype(t, [m]));
 }
 
 /** Compute the determinant with typed scalar arithmetic, preserving fractional and complex values. */
@@ -487,7 +547,7 @@ export function det(m: unknown): unknown {
  * #1550: the mathjs-shaped factory — `identity(m, n)` is m×n, `identity()` is an
  * empty DenseMatrix and `identity([m, n])` an Array, as in mathjs.
  */
-export const identity: TypedFunction = _identityFactory as unknown as TypedFunction;
+export const identity: TypedFunction = /* #__PURE__ */ toCompatTypedFunction(_identityFactory);
 
 /**
  * Zeros (mathjs-compatible).
@@ -497,30 +557,38 @@ export const identity: TypedFunction = _identityFactory as unknown as TypedFunct
  * every other form — an Array size, three or more sizes, a trailing format —
  * goes to the same factory, which returns the mathjs shape.
  */
-export const zeros: TypedFunction = /* #__PURE__ */ createCompatFilledShape(
-  'zeros',
-  0
-) as unknown as TypedFunction;
+export const zeros: TypedFunction = /* #__PURE__ */ toCompatTypedFunction(
+  /* #__PURE__ */ createCompatFilledShape('zeros', 0)
+);
 
 /**
  * Ones (mathjs-compatible).
  *
  * #1550: the mathjs-shaped factory, with the same forms as {@link zeros}.
  */
-export const ones: TypedFunction = /* #__PURE__ */ createCompatFilledShape(
-  'ones',
-  1
-) as unknown as TypedFunction;
+export const ones: TypedFunction = /* #__PURE__ */ toCompatTypedFunction(
+  /* #__PURE__ */ createCompatFilledShape('ones', 1)
+);
+
+function isCallable(value: unknown): value is (...args: never[]) => unknown {
+  return typeof value === 'function';
+}
 
 function createCompatSize(): (value: unknown) => number[] {
-  const typed = createDefaultCompatRegistry(instanceSymbols.BigNumber) as ReturnType<
-    typeof factory_compatBridge.createCompatTyped
-  >;
+  const typed = createDefaultCompatRegistry(instanceSymbols.BigNumber);
+  if (!isCallable(typed)) {
+    throw new TypeError('Expected compat typed registry');
+  }
   const sizeOf = factory_compatBridge.compatFactoryExports().createSize({ typed });
-  const dispatch = typed('size', sizeOf.signatures);
-  return keepSurface(dispatch, (...args: unknown[]): number[] =>
-    args.length === 1 ? sizeOf(args[0]) : (dispatch(...args) as number[])
-  );
+  const dispatch: unknown = Reflect.apply(typed, undefined, ['size', sizeOf.signatures]);
+  if (!isCallable(dispatch)) {
+    throw new TypeError('Expected compat size dispatcher');
+  }
+  return keepSurface(dispatch, (...args: unknown[]): number[] => {
+    if (args.length === 1) return sizeOf(args[0]);
+    const result: unknown = Reflect.apply(dispatch, undefined, args);
+    return Array.isArray(result) ? result : [];
+  });
 }
 
 /** Return the dimensions of a scalar, string, array, or matrix. */
@@ -555,9 +623,14 @@ export function isFraction_(x: unknown): x is Fraction | MathjsFraction {
 }
 
 function isDecimalJsInstance(x: unknown): boolean {
-  if (typeof x !== 'object' || x === null) return false;
-  const ctor = (x as { constructor?: { isDecimal?: (v: unknown) => boolean } }).constructor;
-  return typeof ctor?.isDecimal === 'function' && ctor.isDecimal(x) === true;
+  if (typeof x !== 'object' || x === null || !('constructor' in x)) return false;
+  const ctor: unknown = x.constructor;
+  return (
+    (typeof ctor === 'function' || (typeof ctor === 'object' && ctor !== null)) &&
+    'isDecimal' in ctor &&
+    typeof ctor.isDecimal === 'function' &&
+    ctor.isDecimal(x) === true
+  );
 }
 
 /**
