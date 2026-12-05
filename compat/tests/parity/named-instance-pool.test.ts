@@ -4,6 +4,7 @@ import { DomainError, NumericError, ParseError } from '@danielsimonjr/mathts-cor
 import { expect, it } from 'vitest';
 import { describeValue, OPERANDS, type SweepLib } from './arithmetic-bitwise-sweep.js';
 import arithmeticWitnesses from './named-arithmetic-overload-witnesses.json' with { type: 'json' };
+import expLogPowerWitnesses from './named-exp-log-power-overload-witnesses.json' with { type: 'json' };
 import witnesses from './named-overload-witnesses.json' with { type: 'json' };
 import relationalWitnesses from './named-relational-overload-witnesses.json' with { type: 'json' };
 import { show, type HarnessInstance } from './oracle.js';
@@ -62,6 +63,7 @@ it('returns MathJS values for pinned named overload witnesses through both compa
 
 const operandWitnesses = {
   ...arithmeticWitnesses,
+  ...expLogPowerWitnesses,
   ...relationalWitnesses,
 };
 
@@ -81,6 +83,20 @@ it.each([
   ['invmod', 6],
   ['lcm', 12],
   ['xgcd', 2],
+  ['exp', 3],
+  ['expm1', 3],
+  ['log', 4],
+  ['log10', 6],
+  ['log2', 6],
+  ['log1p', 5],
+  ['nthRoot', 18],
+  ['sqrt', 4],
+  ['cbrt', 5],
+  ['pow', 5],
+  ['square', 6],
+  ['cube', 6],
+  ['dotPow', 14],
+  ['nthRoots', 1],
   ['compare', 15],
   ['compareText', 1],
   ['equal', 16],

@@ -1,0 +1,116 @@
+{
+  "exp": {
+    "number": [0],
+    "Complex": [8],
+    "BigNumber": [4]
+  },
+  "expm1": {
+    "number": [0],
+    "Complex": [8],
+    "BigNumber": [4]
+  },
+  "log": {
+    "number": [0],
+    "bigint": [2],
+    "Complex": [8],
+    "BigNumber": [4]
+  },
+  "log10": {
+    "number": [0],
+    "bigint": [2],
+    "Complex": [8],
+    "BigNumber": [4],
+    "Array": [14],
+    "Matrix": [16]
+  },
+  "log2": {
+    "number": [0],
+    "bigint": [2],
+    "Complex": [8],
+    "BigNumber": [4],
+    "Array": [14],
+    "Matrix": [16]
+  },
+  "log1p": {
+    "number": [0],
+    "Complex": [8],
+    "BigNumber": [4],
+    "Array": [14],
+    "Matrix": [16]
+  },
+  "nthRoot": {
+    "number": [0],
+    "BigNumber": [4],
+    "Array": [14],
+    "DenseMatrix": [16],
+    "SparseMatrix": [17],
+    "DenseMatrix,DenseMatrix": [16, 16],
+    "Array,Array": [14, 14],
+    "Array,DenseMatrix": [14, 16],
+    "DenseMatrix,Array": [16, 14],
+    "SparseMatrix,DenseMatrix": [17, 16],
+    "SparseMatrix,Array": [17, 14],
+    "DenseMatrix,BigNumber": [16, 4],
+    "number,DenseMatrix": [0, 16],
+    "BigNumber,DenseMatrix": [4, 16],
+    "Array,BigNumber": [14, 4],
+    "number,Array": [0, 14],
+    "BigNumber,Array": [4, 14],
+    "SparseMatrix,BigNumber": [17, 4]
+  },
+  "sqrt": {
+    "number": [0],
+    "Complex": [8],
+    "BigNumber": [4],
+    "Unit": [9]
+  },
+  "cbrt": {
+    "number": [0],
+    "Complex": [8],
+    "Complex,boolean": [8, 10],
+    "BigNumber": [4],
+    "Unit": [9]
+  },
+  "pow": {
+    "bigint,bigint": [2, 2],
+    "Array,BigNumber": [15, 4],
+    "Matrix,number": [16, 0],
+    "Matrix,BigNumber": [16, 4],
+    "Unit,BigNumber": [9, 4]
+  },
+  "square": {
+    "number": [0],
+    "Complex": [8],
+    "BigNumber": [4],
+    "bigint": [2],
+    "Fraction": [6],
+    "Unit": [9]
+  },
+  "cube": {
+    "number": [0],
+    "Complex": [8],
+    "BigNumber": [4],
+    "bigint": [2],
+    "Fraction": [6],
+    "Unit": [9]
+  },
+  "dotPow": {
+    "DenseMatrix,DenseMatrix": [16, 16],
+    "Array,Array": [14, 14],
+    "Array,DenseMatrix": [14, 16],
+    "DenseMatrix,Array": [16, 14],
+    "SparseMatrix,SparseMatrix": [17, 17],
+    "DenseMatrix,SparseMatrix": [16, 17],
+    "Array,SparseMatrix": [14, 17],
+    "SparseMatrix,DenseMatrix": [17, 16],
+    "SparseMatrix,Array": [17, 14],
+    "any,DenseMatrix": [0, 16],
+    "any,Array": [0, 14],
+    "any,SparseMatrix": [0, 17],
+    "bigint,bigint": [2, 2],
+    "Unit,BigNumber": [9, 4]
+  },
+  "nthRoots": {
+    "Complex": [0]
+  }
+}
