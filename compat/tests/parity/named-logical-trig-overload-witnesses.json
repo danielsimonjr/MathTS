@@ -1,0 +1,207 @@
+{
+  "and": {
+    "any,Array": [0, 14],
+    "any,DenseMatrix": [0, 16],
+    "any,SparseMatrix": [0, 17],
+    "bigint,bigint": [2, 2],
+    "Unit,Unit": [9, 9],
+    "Array,Array": [14, 14],
+    "Array,DenseMatrix": [14, 16],
+    "Array,SparseMatrix": [14, 17],
+    "DenseMatrix,Array": [16, 14],
+    "DenseMatrix,DenseMatrix": [16, 16],
+    "DenseMatrix,SparseMatrix": [16, 17],
+    "SparseMatrix,Array": [17, 14],
+    "SparseMatrix,DenseMatrix": [17, 16],
+    "SparseMatrix,SparseMatrix": [17, 17]
+  },
+  "or": {
+    "any,Array": [0, 14],
+    "any,DenseMatrix": [0, 16],
+    "any,SparseMatrix": [0, 17],
+    "bigint,bigint": [2, 2],
+    "Unit,Unit": [9, 9],
+    "Array,Array": [14, 14],
+    "Array,DenseMatrix": [14, 16],
+    "Array,SparseMatrix": [14, 17],
+    "DenseMatrix,Array": [16, 14],
+    "DenseMatrix,DenseMatrix": [16, 16],
+    "DenseMatrix,SparseMatrix": [16, 17],
+    "SparseMatrix,Array": [17, 14],
+    "SparseMatrix,DenseMatrix": [17, 16],
+    "SparseMatrix,SparseMatrix": [17, 17]
+  },
+  "xor": {
+    "any,Array": [0, 14],
+    "any,DenseMatrix": [0, 16],
+    "any,SparseMatrix": [0, 17],
+    "bigint,bigint": [2, 2],
+    "Unit,Unit": [9, 9],
+    "Array,Array": [14, 14],
+    "Array,DenseMatrix": [14, 16],
+    "Array,SparseMatrix": [14, 17],
+    "DenseMatrix,Array": [16, 14],
+    "DenseMatrix,DenseMatrix": [16, 16],
+    "DenseMatrix,SparseMatrix": [16, 17],
+    "SparseMatrix,Array": [17, 14],
+    "SparseMatrix,DenseMatrix": [17, 16],
+    "SparseMatrix,SparseMatrix": [17, 17]
+  },
+  "not": {
+    "number": [0],
+    "bigint": [2],
+    "BigNumber": [4],
+    "Complex": [8],
+    "Unit": [9],
+    "null": [13],
+    "Array": [14],
+    "Matrix": [16],
+    "undefined": [28]
+  },
+  "atan2": {
+    "number,Array": [0, 14],
+    "number,DenseMatrix": [0, 16],
+    "number,SparseMatrix": [0, 17],
+    "BigNumber,Array": [4, 14],
+    "BigNumber,DenseMatrix": [4, 16],
+    "BigNumber,SparseMatrix": [4, 17],
+    "Array,BigNumber": [14, 4],
+    "Array,Array": [14, 14],
+    "Array,DenseMatrix": [14, 16],
+    "Array,SparseMatrix": [14, 17],
+    "DenseMatrix,BigNumber": [16, 4],
+    "DenseMatrix,Array": [16, 14],
+    "DenseMatrix,DenseMatrix": [16, 16],
+    "DenseMatrix,SparseMatrix": [16, 17],
+    "SparseMatrix,BigNumber": [17, 4],
+    "SparseMatrix,Array": [17, 14],
+    "SparseMatrix,DenseMatrix": [17, 16],
+    "SparseMatrix,SparseMatrix": [17, 17]
+  },
+  "sin": {
+    "number": [0],
+    "BigNumber": [4],
+    "Complex": [8],
+    "Unit": [29]
+  },
+  "cos": {
+    "number": [0],
+    "BigNumber": [4],
+    "Complex": [8],
+    "Unit": [29]
+  },
+  "tan": {
+    "number": [0],
+    "BigNumber": [4],
+    "Complex": [8],
+    "Unit": [29]
+  },
+  "sec": {
+    "number": [0],
+    "BigNumber": [4],
+    "Complex": [8],
+    "Unit": [29]
+  },
+  "csc": {
+    "number": [0],
+    "BigNumber": [4],
+    "Complex": [8],
+    "Unit": [29]
+  },
+  "cot": {
+    "number": [0],
+    "BigNumber": [4],
+    "Complex": [8],
+    "Unit": [29]
+  },
+  "asin": {
+    "number": [0],
+    "BigNumber": [4],
+    "Complex": [8]
+  },
+  "acos": {
+    "number": [0],
+    "BigNumber": [4],
+    "Complex": [8]
+  },
+  "atan": {
+    "number": [0],
+    "BigNumber": [4],
+    "Complex": [8]
+  },
+  "asec": {
+    "number": [0],
+    "BigNumber": [4],
+    "Complex": [8]
+  },
+  "acsc": {
+    "number": [0],
+    "BigNumber": [4],
+    "Complex": [8]
+  },
+  "acot": {
+    "number": [0],
+    "BigNumber": [4],
+    "Complex": [8]
+  },
+  "sinh": {
+    "number": [0],
+    "BigNumber": [4],
+    "Complex": [8]
+  },
+  "cosh": {
+    "number": [0],
+    "BigNumber": [4],
+    "Complex": [8]
+  },
+  "tanh": {
+    "number": [0],
+    "BigNumber": [4],
+    "Complex": [8]
+  },
+  "sech": {
+    "number": [0],
+    "BigNumber": [4],
+    "Complex": [8]
+  },
+  "csch": {
+    "number": [0],
+    "BigNumber": [4],
+    "Complex": [8]
+  },
+  "coth": {
+    "number": [0],
+    "BigNumber": [4],
+    "Complex": [8]
+  },
+  "asinh": {
+    "number": [0],
+    "BigNumber": [4],
+    "Complex": [8]
+  },
+  "acosh": {
+    "number": [0],
+    "BigNumber": [4],
+    "Complex": [8]
+  },
+  "atanh": {
+    "number": [0],
+    "BigNumber": [4],
+    "Complex": [8]
+  },
+  "asech": {
+    "number": [0],
+    "BigNumber": [4],
+    "Complex": [8]
+  },
+  "acsch": {
+    "number": [0],
+    "BigNumber": [4],
+    "Complex": [8]
+  },
+  "acoth": {
+    "number": [0],
+    "BigNumber": [4],
+    "Complex": [8]
+  }
+}

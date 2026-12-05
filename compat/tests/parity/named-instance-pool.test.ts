@@ -7,6 +7,7 @@ import arithBinaryWitnesses from './named-arith-binary-overload-witnesses.json' 
 import arithmeticWitnesses from './named-arithmetic-overload-witnesses.json' with { type: 'json' };
 import expLogPowerWitnesses from './named-exp-log-power-overload-witnesses.json' with { type: 'json' };
 import gcdLcmUnaryWitnesses from './named-gcd-lcm-unary-overload-witnesses.json' with { type: 'json' };
+import logicalTrigWitnesses from './named-logical-trig-overload-witnesses.json' with { type: 'json' };
 import witnesses from './named-overload-witnesses.json' with { type: 'json' };
 import relationalWitnesses from './named-relational-overload-witnesses.json' with { type: 'json' };
 import { show, type HarnessInstance } from './oracle.js';
@@ -86,7 +87,8 @@ const operandWitnesses = mergeOperandWitnesses(
   arithmeticWitnesses,
   expLogPowerWitnesses,
   relationalWitnesses,
-  gcdLcmUnaryWitnesses
+  gcdLcmUnaryWitnesses,
+  logicalTrigWitnesses
 );
 
 const WITNESS_OPERANDS: ReadonlyArray<(L: SweepLib) => unknown> = [
@@ -108,6 +110,8 @@ const WITNESS_OPERANDS: ReadonlyArray<(L: SweepLib) => unknown> = [
   (L) => L.matrix([]),
   (L) => L.matrix([], 'sparse'),
   (L) => L.matrix([6, 4]),
+  () => undefined,
+  (L) => L.unit(1, 'rad'),
 ];
 
 it.each([
@@ -165,6 +169,35 @@ it.each([
   ['subtractScalar', 2],
   ['equalScalar', 3],
   ['hypot', 2],
+  ['and', 14],
+  ['or', 14],
+  ['xor', 14],
+  ['not', 9],
+  ['atan2', 18],
+  ['sin', 4],
+  ['cos', 4],
+  ['tan', 4],
+  ['sec', 4],
+  ['csc', 4],
+  ['cot', 4],
+  ['asin', 3],
+  ['acos', 3],
+  ['atan', 3],
+  ['asec', 3],
+  ['acsc', 3],
+  ['acot', 3],
+  ['sinh', 3],
+  ['cosh', 3],
+  ['tanh', 3],
+  ['sech', 3],
+  ['csch', 3],
+  ['coth', 3],
+  ['asinh', 3],
+  ['acosh', 3],
+  ['atanh', 3],
+  ['asech', 3],
+  ['acsch', 3],
+  ['acoth', 3],
 ] as const)('matches pinned %s overloads through named and default bindings', (name, count) => {
   const cases = Object.entries(operandWitnesses[name] ?? {});
   expect(cases).toHaveLength(count);
