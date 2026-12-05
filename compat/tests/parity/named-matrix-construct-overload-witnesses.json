@@ -1,0 +1,169 @@
+{
+  "range": {
+    "string": [52],
+    "string,boolean": [52, 10],
+    "number,number,number": [54, 0, 53],
+    "number,number,boolean": [54, 0, 10],
+    "number,number,number,boolean": [54, 0, 53, 10],
+    "bigint,bigint": [56, 2],
+    "number,bigint": [54, 2],
+    "bigint,bigint,bigint": [56, 2, 55],
+    "bigint,bigint,number": [56, 2, 53],
+    "bigint,number,bigint": [56, 0, 55],
+    "bigint,number,number": [56, 0, 53],
+    "number,bigint,bigint": [54, 2, 55],
+    "number,bigint,number": [54, 2, 53],
+    "bigint,bigint,boolean": [56, 2, 10],
+    "bigint,number,boolean": [56, 0, 10],
+    "number,bigint,boolean": [54, 2, 10],
+    "bigint,bigint,bigint,boolean": [56, 2, 55, 10],
+    "bigint,bigint,number,boolean": [56, 2, 53, 10],
+    "bigint,number,bigint,boolean": [56, 0, 55, 10],
+    "bigint,number,number,boolean": [56, 0, 53, 10],
+    "number,bigint,bigint,boolean": [54, 2, 55, 10],
+    "number,bigint,number,boolean": [54, 2, 53, 10],
+    "BigNumber,BigNumber,BigNumber": [58, 4, 57],
+    "BigNumber,BigNumber,boolean": [58, 4, 10],
+    "BigNumber,BigNumber,BigNumber,boolean": [58, 4, 57, 10],
+    "Fraction,Fraction,Fraction": [6, 7, 59],
+    "Fraction,Fraction,boolean": [6, 7, 10],
+    "Fraction,Fraction,Fraction,boolean": [6, 7, 59, 10],
+    "Unit,Unit,Unit": [60, 9, 61],
+    "Unit,Unit,Unit,boolean": [60, 9, 61, 10]
+  },
+  "identity": {
+    "": [],
+    "string": [62],
+    "number": [53],
+    "BigNumber": [57],
+    "number,string": [53, 63],
+    "BigNumber,string": [57, 63],
+    "number,BigNumber": [53, 57],
+    "BigNumber,BigNumber": [57, 57],
+    "number,number,string": [53, 53, 63],
+    "number,BigNumber,string": [53, 57, 63],
+    "BigNumber,number,string": [57, 53, 63],
+    "BigNumber,BigNumber,string": [57, 57, 63],
+    "Array": [65],
+    "Array,string": [65, 63],
+    "Matrix": [66],
+    "Matrix,string": [66, 63]
+  },
+  "diag": {
+    "Array": [14],
+    "Array,BigNumber": [14, 58],
+    "Array,string": [14, 63],
+    "Array,number,string": [14, 54, 63],
+    "Array,BigNumber,string": [14, 58, 63],
+    "Matrix": [16],
+    "Matrix,BigNumber": [16, 58],
+    "Matrix,string": [16, 63],
+    "Matrix,number,string": [16, 54, 63],
+    "Matrix,BigNumber,string": [16, 58, 63]
+  },
+  "matrix": {
+    "": [],
+    "string": [62],
+    "string,string": [62, 64],
+    "Array": [14],
+    "Matrix": [16],
+    "Array,string": [14, 62],
+    "Matrix,string": [16, 63],
+    "Array,string,string": [14, 62, 64],
+    "Matrix,string,string": [16, 63, 64]
+  },
+  "sparse": {
+    "": [],
+    "string": [64],
+    "Array": [15],
+    "Matrix": [16],
+    "Array,string": [15, 64],
+    "Matrix,string": [16, 64]
+  },
+  "ones": {
+    "": [],
+    "Array": [65],
+    "Matrix": [66],
+    "Array,string": [65, 62],
+    "Matrix,string": [66, 62]
+  },
+  "zeros": {
+    "": [],
+    "Array": [65],
+    "Matrix": [66],
+    "Array,string": [65, 62],
+    "Matrix,string": [66, 62]
+  },
+  "size": {
+    "Matrix": [16],
+    "Array": [15],
+    "string": [72],
+    "number": [0],
+    "Complex": [8],
+    "BigNumber": [4],
+    "Unit": [9],
+    "boolean": [10],
+    "null": [13]
+  },
+  "subset": {
+    "Matrix,Index": [16, 71],
+    "Array,Index": [15, 71],
+    "Object,Index": [39, 68],
+    "string,Index": [72, 67],
+    "Matrix,Index,any,any": [16, 71, 53, 54],
+    "Array,Index,any,any": [15, 71, 53, 54],
+    "Array,Index,any": [15, 71, 53],
+    "Matrix,Index,any": [16, 71, 53],
+    "string,Index,string": [72, 67, 12],
+    "string,Index,string,string": [72, 67, 12, 11],
+    "Object,Index,any": [39, 68, 0]
+  },
+  "reshape": {
+    "Matrix,Array": [16, 69],
+    "Array,Array": [15, 69]
+  },
+  "squeeze": {
+    "Array": [15],
+    "Matrix": [16],
+    "any": [0]
+  },
+  "flatten": {
+    "Array": [15],
+    "DenseMatrix": [16]
+  },
+  "concat": {
+    "...string": [12, 11]
+  },
+  "transpose": {
+    "Array": [15],
+    "Matrix": [16],
+    "any": [0]
+  },
+  "ctranspose": {
+    "any": [8]
+  },
+  "matrixFromFunction": {
+    "Array,function,string,string": [65, 70, 62, 64],
+    "Matrix,function,string,string": [66, 70, 62, 64],
+    "Array,function,string": [65, 70, 62],
+    "Matrix,function,string": [66, 70, 62],
+    "Matrix,function": [66, 70],
+    "Array,function": [65, 70],
+    "Array,string,function": [65, 62, 70],
+    "Matrix,string,function": [66, 62, 70],
+    "Array,string,string,function": [65, 62, 64, 70],
+    "Matrix,string,string,function": [66, 62, 64, 70]
+  },
+  "matrixFromColumns": {
+    "...Array": [14, 14],
+    "...Matrix": [66, 66]
+  },
+  "matrixFromRows": {
+    "...Array": [14, 14],
+    "...Matrix": [66, 66]
+  },
+  "getMatrixDataType": {
+    "Array": [14],
+    "Matrix": [16]
+  }
+}
