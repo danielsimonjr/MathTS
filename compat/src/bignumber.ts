@@ -946,15 +946,27 @@ function hasSingleCoefficientHole(words: number[] | null | undefined): boolean {
   return Array.isArray(words) && words.length === 1 && !(0 in words);
 }
 
+const isCoeffWord = (word: number): boolean => Number.isInteger(word) && word >= 0 && word < 1e7;
+
 function hasValidLeadingCoefficientHole(words: number[] | null | undefined): words is number[] {
   return (
     Array.isArray(words) &&
     words.length > 1 &&
     !(0 in words) &&
     words.at(-1) !== 0 &&
-    words.findIndex(
-      (word, index) => index > 0 && (!Number.isInteger(word) || word < 0 || word >= 1e7)
-    ) < 0
+    words.findIndex((word, index) => index > 0 && !isCoeffWord(word)) < 0
+  );
+}
+
+function isIntactFiniteWords(
+  words: number[] | null | undefined,
+  strict: boolean
+): words is number[] {
+  return !!(
+    words &&
+    (words[0] || (words.length === 1 && words[0] === 0)) &&
+    !(words as (number | undefined)[]).includes(undefined) &&
+    (!strict || words.every(isCoeffWord))
   );
 }
 
@@ -967,25 +979,22 @@ for (const op of ['add', 'subtract', 'multiply', 'divide'] as const) {
       const right = arg instanceof CompatBigNumber ? arg : undefined;
       let ctor: typeof CompatBigNumber | undefined;
       let leftHole = hasSingleCoefficientHole(this.d);
-      const words = right?.d;
-      if (
-        right &&
-        words &&
-        (words[0] || (words.length === 1 && words[0] === 0)) &&
-        hasValidLeadingCoefficientHole(this.d) &&
-        (this.s === 1 || this.s === -1) &&
-        (right.s === 1 || right.s === -1) &&
-        !(words as (number | undefined)[]).includes(undefined) &&
-        (op !== 'divide' ||
-          words.every((word) => Number.isInteger(word) && word >= 0 && word < 1e7))
-      ) {
+      let rightHole = hasSingleCoefficientHole(right?.d);
+      if (right && (this.s === 1 || this.s === -1) && (right.s === 1 || right.s === -1)) {
         ctor = this.constructor as typeof CompatBigNumber;
         if (right.e >= ctor.minE && right.e <= ctor.maxE) {
-          if (op === 'multiply') return new ctor(this.s === right.s ? 0 : -0);
-          leftHole = true;
+          if (
+            hasValidLeadingCoefficientHole(this.d) &&
+            isIntactFiniteWords(right.d, op === 'divide')
+          )
+            leftHole = true;
+          else if (
+            hasValidLeadingCoefficientHole(right.d) &&
+            isIntactFiniteWords(this.d, op === 'divide')
+          )
+            rightHole = true;
         }
       }
-      const rightHole = hasSingleCoefficientHole(right?.d);
       if (!leftHole && !rightHole) return Reflect.apply(ordinary, this, [arg]);
       const Ctor = ctor ?? (this.constructor as typeof CompatBigNumber);
       if (leftHole && rightHole) {
