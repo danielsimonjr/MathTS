@@ -2075,12 +2075,31 @@ export function createCompatInstance(
               ? allFactories.createPolynomialRoot(instance)
               : scopedMatrixDependency(key, raw)
           );
+  const NUMERIC_PREDICATE_KEYS = new Set([
+    'isBounded',
+    'isFinite',
+    'isInteger',
+    'isNaN',
+    'isNegative',
+    'isNumeric',
+    'isPositive',
+    'isPrime',
+    'isZero',
+  ]);
+  const CORE_DATA_KEYS = new Set([
+    'config',
+    'create',
+    'chain',
+    'format',
+    'factory',
+    'ArgumentsError',
+    'DimensionError',
+    'IndexError',
+  ]);
+  const isTypeCheck = (key: string): boolean =>
+    key.startsWith('is') && !NUMERIC_PREDICATE_KEYS.has(key);
   const isLazy = (key: string, value: unknown): value is (...args: unknown[]) => unknown =>
-    typeof value === 'function' &&
-    key !== 'config' &&
-    key !== 'create' &&
-    key !== 'chain' &&
-    key !== 'format';
+    typeof value === 'function' && !CORE_DATA_KEYS.has(key) && !isTypeCheck(key);
 
   inheritedKeys.forEach((key, index) => {
     const value = flat[key];
@@ -2111,14 +2130,7 @@ export function createCompatInstance(
     const readConstant = Object.hasOwn(constantReaders, key) ? constantReaders[key] : undefined;
     if (readConstant) {
       const initial = deferInvalidPrecision ? flat[key] : readConstant();
-      if (Object.hasOwn(constantFactories, key)) defineInstanceConstant(instance, key, initial);
-      else
-        Object.defineProperty(instance, key, {
-          value: initial,
-          writable: true,
-          enumerable: true,
-          configurable: true,
-        });
+      defineInstanceConstant(instance, key, initial);
       if (key !== 'Infinity' && key !== 'NaN') expressionConstants[key] = () => instance[key];
       continue;
     }
@@ -2126,12 +2138,16 @@ export function createCompatInstance(
     const stableAccessor = key === 'sort' || key === 'compareNatural';
     const waitsForParser = parserDependents.has(key);
     if (!waitsForParser && !isLazy(key, value)) {
-      Object.defineProperty(instance, key, {
-        value,
-        writable: true,
-        enumerable: true,
-        configurable: true,
-      });
+      if (CORE_DATA_KEYS.has(key) || isTypeCheck(key)) {
+        Object.defineProperty(instance, key, {
+          value,
+          writable: true,
+          enumerable: true,
+          configurable: true,
+        });
+      } else {
+        defineInstanceConstant(instance, key, value);
+      }
       continue;
     }
     // Lazy + memoized own key: the config-scoped wrapper is built on first access,
