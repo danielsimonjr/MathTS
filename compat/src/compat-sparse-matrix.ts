@@ -35,7 +35,7 @@ import {
 } from './sparse-structural-zero.js';
 
 /** Sanitize nested sparse input before `_factorySparse` (valueless Unit throw). */
-export function sanitizeSparseNestedInput(data: unknown[][]): unknown[][] {
+export function sanitizeSparseNestedInput(data: unknown[]): unknown[] {
   return sanitizeDenseSparseInput(data);
 }
 
