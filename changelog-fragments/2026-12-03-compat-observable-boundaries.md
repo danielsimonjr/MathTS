@@ -1,1 +1,0 @@
-Preserve BigNumber signed zero in compatibility trig, match MathJS atan2 argument errors, and preserve public error constructor names in the bundled package. Use the compatibility dispatch registry when loading partitionSelect across package copies.

@@ -1,5 +1,42 @@
 # @danielsimonjr/mathts-parallel
 
+## 0.12.3
+
+### Patch Changes
+
+- Updated dependencies [e01bb6f]
+- Updated dependencies [e6f5401]
+- Updated dependencies [c77aae6]
+- Updated dependencies [faf8abb]
+- Updated dependencies [37dd8a8]
+- Updated dependencies [6aaf0dc]
+- Updated dependencies [6321c2e]
+- Updated dependencies [ff586ee]
+- Updated dependencies [432a0b0]
+- Updated dependencies [2355d55]
+- Updated dependencies [41819c8]
+- Updated dependencies [c102550]
+- Updated dependencies [b03622e]
+- Updated dependencies [f712d08]
+- Updated dependencies [1db8f5a]
+- Updated dependencies [01620eb]
+- Updated dependencies [2d841de]
+- Updated dependencies [06c0267]
+- Updated dependencies [b5c3a08]
+- Updated dependencies [3f14de9]
+- Updated dependencies [80b5234]
+- Updated dependencies [957933f]
+- Updated dependencies [81a0d18]
+- Updated dependencies [c6d0432]
+- Updated dependencies [59a9656]
+- Updated dependencies [b03622e]
+- Updated dependencies [7f076f4]
+- Updated dependencies [0c31994]
+- Updated dependencies [2d841de]
+- Updated dependencies [8e10287]
+- Updated dependencies [81a0d18]
+  - @danielsimonjr/mathts-core@0.31.0
+
 ## 0.12.2
 
 ### Patch Changes

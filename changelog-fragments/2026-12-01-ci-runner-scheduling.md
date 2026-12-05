@@ -1,1 +1,0 @@
-- CI avoids allocating runners for documentation-only benchmark, coverage and browser jobs.
