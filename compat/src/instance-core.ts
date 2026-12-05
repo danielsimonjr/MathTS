@@ -2161,9 +2161,7 @@ export function createCompatInstance(
         if (waitsForParser) registerParser?.();
         if (!initialized) {
           cached =
-            !isLazy(key, raw) || SELF_SCOPED_FUNCTION_KEYS.has(key)
-              ? raw
-              : buildWrapper(key, raw as (...args: unknown[]) => unknown);
+            !isLazy(key, raw) || SELF_SCOPED_FUNCTION_KEYS.has(key) ? raw : buildWrapper(key, raw);
           initialized = true;
         }
         return cached;
