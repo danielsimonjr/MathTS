@@ -1,3 +1,5 @@
+import type { TypedFunction } from '@danielsimonjr/mathts-core';
+
 /** Set the visible name or arity of a compatibility-owned function. */
 export function setFunctionMetadata<T extends object>(
   target: T,
@@ -14,6 +16,11 @@ export function setFunctionShape<T extends object>(target: T, name: string, leng
 }
 
 /** Copy own typed-function descriptors onto a compatibility wrapper. */
+export function withTypedSurface<
+  T extends object,
+  S extends { signatures: Record<string, (...args: never[]) => unknown> },
+>(shim: T, typedFn: S): T & Pick<TypedFunction, 'signatures'>;
+export function withTypedSurface<T extends object>(shim: T, typedFn: object): T;
 export function withTypedSurface<T extends object>(shim: T, typedFn: object): T {
   for (const key of Reflect.ownKeys(typedFn)) {
     if (key === 'prototype') continue;
