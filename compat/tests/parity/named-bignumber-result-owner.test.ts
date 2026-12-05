@@ -61,3 +61,29 @@ it('evaluates exp and sqrt at the precision and rounding of the operand construc
   }
   expect(snapshot(compat)).toEqual(snapshot(mathjs));
 });
+
+it('preserves owning constructors on direct bernoulli signatures across instances', () => {
+  function snapshot(api: object) {
+    const Decimal = Reflect.get(api, 'BigNumber');
+    const Fr = Reflect.get(api, 'Fraction');
+    const sigs = Reflect.get(api, 'bernoulli').signatures;
+    const numResult = sigs.number(2);
+    const biResult = sigs.bigint(2n);
+    const frResult = sigs.Fraction(new Fr(2));
+    const bnResult = sigs.BigNumber(new Decimal(2));
+    return {
+      keys: Object.keys(sigs),
+      sameFractionSig: sigs.bigint === sigs.Fraction,
+      names: Object.keys(sigs).map((k) => sigs[k].name),
+      number: numResult,
+      bigint: [biResult.constructor === Fr, String(biResult)],
+      Fraction: [frResult.constructor === Fr, String(frResult)],
+      BigNumber: [bnResult.constructor === Decimal, String(bnResult)],
+    };
+  }
+  expect(snapshot(compat)).toEqual(snapshot(mathjs));
+  expect(snapshot(compat.default)).toEqual(snapshot(mathjs.create(mathjs.all)));
+  expect(snapshot(compat.create(compat.all, { precision: 10 }))).toEqual(
+    snapshot(mathjs.create(mathjs.all, { precision: 10 }))
+  );
+});

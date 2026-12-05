@@ -90,8 +90,6 @@ function bernoulliCore<T>(
 const fractionCache: (BernoulliTriple<CompatFractionType> | undefined)[] = [undefined];
 /** The float bernoulli cache (mathjs `numberCache`). */
 const numberCache: (BernoulliTriple<number> | undefined)[] = [undefined];
-/** The BigNumber bernoulli caches, one per precision (mathjs `bigCache`). */
-const bigCaches = new Map<number, (BernoulliTriple<CompatBigNumberType> | undefined)[]>();
 
 function bernoulliIndex(x: unknown): number {
   const index = Number(x);
@@ -108,6 +106,7 @@ function bernoulliIndex(x: unknown): number {
  */
 export function createCompatBernoulli(native: AnyFn, deps: CompatBernoulliDependencies): AnyFn {
   const { convert, BigNumberClass, FractionClass, precision } = deps;
+  const bigCaches = new Map<number, (BernoulliTriple<CompatBigNumberType> | undefined)[]>();
   const bernoulliFraction = (index: number): CompatFractionType =>
     bernoulliCore(
       index,
@@ -142,21 +141,37 @@ export function createCompatBernoulli(native: AnyFn, deps: CompatBernoulliDepend
       (a, b) => a * b,
       (a, b) => a / b
     );
-  return keepSurface(native, (...args: unknown[]): unknown => {
+  const number = (x: unknown): number => bernoulliNumber(bernoulliIndex(x));
+  const fraction = (x: unknown): CompatFractionType => bernoulliFraction(bernoulliIndex(x));
+  const BigNumber = (x: unknown): CompatBigNumberType => bernoulliBig(bernoulliIndex(x));
+  Object.defineProperty(fraction, 'name', { value: 'bigint | Fraction', configurable: true });
+  const wrapped = keepSurface(native, (...args: unknown[]): unknown => {
     const converted = args.map(convert);
     if (converted.length !== 1) {
       return native(...converted);
     }
     const x = converted[0];
     if (typeof x === 'number') {
-      return bernoulliNumber(bernoulliIndex(x));
+      return number(x);
     }
     if (typeof x === 'bigint' || isFractionLike(x)) {
-      return bernoulliFraction(bernoulliIndex(x));
+      return fraction(x);
     }
     if (isOwnBigNumber(x) || isBigNumberLike(x)) {
-      return bernoulliBig(bernoulliIndex(x));
+      return BigNumber(x);
     }
     return native(x);
   });
+  Object.defineProperty(wrapped, 'signatures', {
+    value: {
+      number,
+      bigint: fraction,
+      Fraction: fraction,
+      BigNumber,
+    },
+    writable: true,
+    enumerable: true,
+    configurable: true,
+  });
+  return wrapped;
 }

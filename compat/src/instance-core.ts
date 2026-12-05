@@ -858,20 +858,6 @@ export function createCompatInstance(
   const compatErf = createCompatErfExpression(mathFunctions.erf as (...args: unknown[]) => unknown);
   installG09BridgeMatrixSubsetPatch(mathFunctions.matrix([]));
 
-  // G06 (#1554): bernoulli keeps BigNumber / Fraction inputs; compare rejects a Complex
-  // operand the mathjs way. All compat-only adapters.
-  const compatBernoulli = createCompatBernoulli(
-    mathFunctions.bernoulli as (...args: unknown[]) => unknown,
-    {
-      convert: convertForeignScalar,
-      BigNumberClass: CompatBigNumberCtor,
-      FractionClass: mathjsFractionClass as unknown as new (
-        n: bigint,
-        d: bigint
-      ) => import('@danielsimonjr/mathts-core').Fraction,
-      precision: () => currentConfig.precision ?? 64,
-    }
-  );
   const compatGeometry = createCompatGeometry({
     config: currentConfig,
     scope: (name) => instance[name],
@@ -1440,7 +1426,15 @@ export function createCompatInstance(
     // #1789: the 24 unary trig functions, with the mathjs BigNumber and Complex
     // conventions and the #1587 Fraction rejection.
     ...compatTrigOverrides,
-    bernoulli: compatBernoulli,
+    bernoulli: createCompatBernoulli(mathFunctions.bernoulli as (...args: unknown[]) => unknown, {
+      convert: convertForeignScalar,
+      BigNumberClass: instanceBigNumberClass,
+      FractionClass: mathjsFractionClass as unknown as new (
+        n: bigint,
+        d: bigint
+      ) => import('@danielsimonjr/mathts-core').Fraction,
+      precision: () => currentConfig.precision ?? 64,
+    }),
     erf: compatErf,
     factorial: compatFactorial,
     gamma: createCompatGamma(instanceBigNumberClass),
