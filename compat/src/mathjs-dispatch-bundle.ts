@@ -262,6 +262,16 @@ export function createMathjsDispatchFunction(
     } finally {
       callScope?.exit();
     }
+    if (
+      typeof result === 'object' &&
+      result !== null &&
+      count === 1 &&
+      isBigNumber(args[0]) &&
+      isBigNumber(result) &&
+      result.constructor === args[0].constructor
+    ) {
+      return result;
+    }
     return typeof result === 'object' && result !== null ? adopt.result(result) : result;
   }
 

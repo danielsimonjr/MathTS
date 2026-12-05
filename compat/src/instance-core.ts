@@ -731,11 +731,18 @@ function wrapWithInstanceConfig<T extends (...args: unknown[]) => unknown>(
       }
       return fn.apply(this, callArgs);
     };
-    const finish = (raw: unknown): unknown =>
-      compatDecimalResult(
-        coerceBigNumberResultForNumberMode(currentConfig, callArgs, raw),
-        BigNumberCtor
-      );
+    const finish = (raw: unknown): unknown => {
+      const coerced = coerceBigNumberResultForNumberMode(currentConfig, callArgs, raw);
+      if (
+        callArgs.length === 1 &&
+        isBigNumber(callArgs[0]) &&
+        isBigNumber(coerced) &&
+        coerced.constructor === callArgs[0].constructor
+      ) {
+        return coerced;
+      }
+      return compatDecimalResult(coerced, BigNumberCtor);
+    };
     try {
       if (!usesOverlay()) {
         return finish(invoke());
