@@ -37,6 +37,31 @@ export type NamedDenseMatrix = Pick<typeof NativeDenseMatrix, keyof typeof Nativ
 /** Use the instance matrix model for the MathJS constructor signature. */
 export function createNamedDenseMatrix(): NamedDenseMatrix {
   const CompatDense = instanceSymbols.DenseMatrix;
+  const boxedSubProtos = new WeakMap<object, object>();
+  const getOwnedDenseProto = (): object =>
+    Object.getPrototypeOf(ownCompatMatrixResult(Reflect.construct(CompatDense, []), named));
+  const boxedSubclassPrototype = (subProto: object): object => {
+    let cached = boxedSubProtos.get(subProto);
+    if (cached) return cached;
+    const denseProto = getOwnedDenseProto();
+    const base: object = Object.create(subProto);
+    cached = new Proxy(base, {
+      get(target, key, receiver) {
+        for (
+          let proto: object | null = subProto;
+          proto && proto !== named.prototype;
+          proto = Object.getPrototypeOf(proto)
+        ) {
+          if (Object.hasOwn(proto, key)) {
+            return Reflect.get(target, key, receiver);
+          }
+        }
+        return Reflect.get(denseProto, key, receiver);
+      },
+    });
+    boxedSubProtos.set(subProto, cached);
+    return cached;
+  };
   const fromJSON = (json: DenseStorage | Parameters<typeof NativeDenseMatrix.fromJSON>[0]) =>
     'mathts' in json && json.mathts === 'DenseMatrix'
       ? NativeDenseMatrix.fromJSON(json)
@@ -46,7 +71,7 @@ export function createNamedDenseMatrix(): NamedDenseMatrix {
     {
       construct(target, args: unknown[], newTarget) {
         const nativeSubclass = newTarget.prototype !== target.prototype;
-        if (nativeSubclass || typeof args[1] === 'number') {
+        if (typeof args[1] === 'number') {
           return Reflect.construct(
             NativeDenseMatrix,
             args,
@@ -54,10 +79,12 @@ export function createNamedDenseMatrix(): NamedDenseMatrix {
           );
         }
         const [data, datatype] = args;
-        return ownCompatMatrixResult(
-          Reflect.construct(CompatDense, [data || undefined, datatype]),
-          named
-        ) as object;
+        const boxed: object = Reflect.construct(CompatDense, [data || undefined, datatype]);
+        if (nativeSubclass) {
+          return Object.setPrototypeOf(boxed, boxedSubclassPrototype(newTarget.prototype));
+        }
+        ownCompatMatrixResult(boxed, named);
+        return boxed;
       },
       apply() {
         throw new SyntaxError(NEW_OPERATOR_MESSAGE);
@@ -69,6 +96,7 @@ export function createNamedDenseMatrix(): NamedDenseMatrix {
       },
     }
   );
+  Object.setPrototypeOf(instanceSymbols.ImmutableDenseMatrix.prototype, getOwnedDenseProto());
   Object.defineProperty(named, '_swapRows', {
     value: setFunctionMetadata(CompatDense._swapRows.bind(CompatDense), 'name', ''),
     configurable: true,
