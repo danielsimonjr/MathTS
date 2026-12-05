@@ -11,6 +11,12 @@ import { namedCompatSin as _sin, namedCompatCos as _cos } from './named-complex-
 import { compatDecimalResult, type CompatBigNumberInstance } from './bignumber.js';
 import type { CompatMatrixFactory } from './collection-types.js';
 import {
+  createCompatStd,
+  createCompatVariance,
+  type CompatStd,
+  type CompatVariance,
+} from './compat-dispersion-types.js';
+import {
   createCompatExtremum,
   createCompatSum,
   type CompatExtremum,
@@ -381,13 +387,13 @@ export const mean: PublicMean = _mean;
  * the unbiased divisor (N - 1), as mathjs does, and it takes the dimension, the variadic form
  * and BigNumber data. Subnormal squares and squares that overflow keep every digit (#1280).
  */
-export const variance = _variance as import('./compat-dispersion-types.js').CompatVariance;
+export const variance: CompatVariance = createCompatVariance(_variance);
 
 /**
  * The standard deviation of the values in the data. This is the functions implementation, with
  * the same arguments as {@link variance}.
  */
-export const std = withTypedSurface(function (...args: unknown[]): unknown {
+export const std: CompatStd = createCompatStd(function (...args: unknown[]): unknown {
   const result: unknown = Reflect.apply(_std, undefined, args);
   // A matrix operand makes the result a collection; re-box it with the storage
   // of the operand. The varargs dispatch (#1550) may nest the argument list one
@@ -404,7 +410,7 @@ export const std = withTypedSurface(function (...args: unknown[]): unknown {
       typeof source.storage === 'function' &&
       source.storage() === 'sparse');
   return _factoryMatrix(result, sparse ? 'sparse' : 'dense');
-}, _std) as import('./compat-dispersion-types.js').CompatStd;
+}, _std);
 export const min: CompatExtremum = createCompatExtremum(_min);
 export const max: CompatExtremum = createCompatExtremum(_max);
 
