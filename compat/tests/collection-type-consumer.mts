@@ -240,6 +240,69 @@ export const meanBigNumberAxis: number | Matrix<number> = mean(numericMatrix, bi
 // @ts-expect-error The BigNumber type does not encode its numeric value.
 export const meanBigNumberAxisMatrixOnly: Matrix<number> = mean(numericMatrix, bignumber(1));
 
+export const sumMatrixRows: Matrix<number> = sum(numericMatrix, 1);
+export const sumSparseRows: Matrix<number> = configured.sum(
+  configured.matrix(matrixNumbers, 'sparse'),
+  1
+);
+export const sumUntypedSparseRows: Matrix<MathScalarType> = sum(
+  sparse([
+    [1, 2],
+    [3, 4],
+  ]),
+  1
+);
+export const sumCube: Matrix<BigNumber> = sum(makeMatrix([[[bignumber(3)]]]), 2);
+
+export function sumDynamicAxis(values: Matrix<number>, axis: number | BigNumber) {
+  const result: number | Matrix<number> | undefined = sum(values, axis);
+  // @ts-expect-error An axis supplied at runtime may produce a scalar or undefined.
+  const matrixOnly: Matrix<number> = result;
+  // @ts-expect-error Reducing a matrix does not produce a JavaScript array.
+  const arrayResult: number[] = result;
+  void [matrixOnly, arrayResult];
+  return result;
+}
+
+export const sumVectorOnZero: number | Matrix<number> | undefined = sum(makeMatrix([1, 2]), 0);
+// @ts-expect-error The BigNumber type does not encode its numeric value.
+export const sumBigNumberAxisMatrixOnly: Matrix<number> = sum(numericMatrix, bignumber(1));
+
+export const stdMatrixRows: Matrix<number> = std(numericMatrix, 1);
+export const stdMatrixRowsBiased: Matrix<number> = configured.std(numericMatrix, 1, 'biased');
+export const stdUntypedSparseRows: Matrix<MathScalarType> = std(
+  sparse([
+    [1, 2],
+    [3, 4],
+  ]),
+  1
+);
+export const stdCube: Matrix<BigNumber> = std(makeMatrix([[[bignumber(3)]]]), 2, 'uncorrected');
+
+export function stdDynamicAxis(values: Matrix<number>, axis: number | BigNumber) {
+  const result: number | Matrix<number> = std(values, axis);
+  // @ts-expect-error An axis supplied at runtime may produce a scalar.
+  const matrixOnly: Matrix<number> = result;
+  void matrixOnly;
+  return result;
+}
+
+export const varianceMatrixRows: Matrix<number> = variance(numericMatrix, 1);
+export const varianceMatrixRowsUncorrected: Matrix<number> = configured.variance(
+  numericMatrix,
+  1,
+  'uncorrected'
+);
+export const varianceCube: Matrix<BigNumber> = variance(makeMatrix([[[bignumber(3)]]]), 2);
+
+export function varianceAxisUnion(values: Matrix<number>, axis: 0 | 1) {
+  const result: number | Matrix<number> = configured.variance(values, axis, 'unbiased');
+  // @ts-expect-error Axis zero can reduce a vector to a scalar.
+  const matrixOnly: Matrix<number> = result;
+  void matrixOnly;
+  return result;
+}
+
 export const numerator: bigint = num(fraction(-3, 4));
 export const denominator: bigint = create(all).den(bignumber('-0.75'));
 export const numeratorArray: MathArray<bigint> = create(all).num([[fraction(1, 2)]]);
