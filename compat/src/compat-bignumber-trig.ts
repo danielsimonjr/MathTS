@@ -317,8 +317,9 @@ export function createCompatBigNumberTrigWrap(
     const atanh = compute === trig.atanh;
     const cosh = compute === trig.cosh;
     const cos = compute === trig.cos;
+    const tan = compute === trig.tan;
     if (
-      (cos || cosh || atanh || compute === trig.sinh) &&
+      (cos || cosh || atanh || tan || compute === trig.sinh) &&
       operand instanceof CompatBigNumber &&
       operand.e < 0
     ) {
@@ -331,8 +332,9 @@ export function createCompatBigNumberTrigWrap(
         // Keep the reduced argument and its first two even powers inside Decimal's range.
         4 * (operand.e - 10) > minE &&
         operandPrec + operand.significantDigits() + 4 <= 1e9 &&
-        // Decimal's cos reduces via its pi table and throws above its precision limit.
+        // Decimal's cos/tan reduce via its pi table and throw above its precision limit.
         (!cos || operandPrec <= 1000) &&
+        (!tan || operandPrec <= 990) &&
         isValidInstancePrecision(operandPrec) &&
         isValidInstancePrecision(instancePrec) &&
         Number.isInteger(rounding) &&
