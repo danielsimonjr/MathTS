@@ -119,11 +119,19 @@ it('preserves Stirling BigNumber cache above 10,000 cells across precision, maxE
   const cell = mutActual.stirlingS2(mutActual.bignumber(125), mutActual.bignumber(79));
   const refCell = mutExpected.stirlingS2(mutExpected.bignumber(125), mutExpected.bignumber(79));
   expect(typeof cell === 'object' && cell !== null).toBe(true);
-  if (typeof cell === 'object' && cell !== null) {
-    const digits = Reflect.get(cell, 'd') as number[];
-    const refDigits = Reflect.get(refCell, 'd') as number[];
-    digits[0] = (digits[0] ?? 0) + 1;
-    refDigits[0] = (refDigits[0] ?? 0) + 1;
+  if (
+    typeof cell === 'object' &&
+    cell !== null &&
+    typeof refCell === 'object' &&
+    refCell !== null
+  ) {
+    const digits: unknown = Reflect.get(cell, 'd');
+    const refDigits: unknown = Reflect.get(refCell, 'd');
+    expect(Array.isArray(digits) && Array.isArray(refDigits)).toBe(true);
+    if (Array.isArray(digits) && Array.isArray(refDigits)) {
+      digits[0] = (typeof digits[0] === 'number' ? digits[0] : 0) + 1;
+      refDigits[0] = (typeof refDigits[0] === 'number' ? refDigits[0] : 0) + 1;
+    }
   }
   expect(String(mutActual.stirlingS2(mutActual.bignumber(126), mutActual.bignumber(79)))).toBe(
     String(mutExpected.stirlingS2(mutExpected.bignumber(126), mutExpected.bignumber(79)))
