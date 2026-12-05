@@ -2,6 +2,8 @@ import * as compat from '@danielsimonjr/mathts-compat';
 import * as mathjs from 'mathjs';
 import { describe, expect, it } from 'vitest';
 
+const ROUNDING_MODES = [0, 1, 2, 3, 4, 5, 6, 7, 8] as const;
+
 interface DecimalShape {
   d: number[] | null;
   e: number | null;
@@ -24,17 +26,40 @@ interface DecimalCtor {
   }): DecimalCtor;
 }
 
+function isDecimalCtor(value: unknown): value is DecimalCtor {
+  return (
+    typeof value === 'function' &&
+    'clone' in value &&
+    typeof Reflect.get(value, 'clone') === 'function'
+  );
+}
+
 function getMathjsBigNumber(): DecimalCtor {
-  return Reflect.get(mathjs, 'BigNumber') as DecimalCtor;
+  const ctor: unknown = Reflect.get(mathjs, 'BigNumber');
+  if (!isDecimalCtor(ctor)) {
+    throw new Error('Expected mathjs.BigNumber to be a Decimal constructor with clone()');
+  }
+  return ctor;
 }
 
 function snapshot(value: object) {
-  const d = Reflect.get(value, 'd') as number[] | null;
+  const d: unknown = Reflect.get(value, 'd');
+  if (d !== null && !Array.isArray(d)) {
+    throw new Error(`Expected BigNumber .d to be an array or null, got ${typeof d}`);
+  }
+  const e: unknown = Reflect.get(value, 'e');
+  if (e !== null && typeof e !== 'number') {
+    throw new Error(`Expected BigNumber .e to be a number or null, got ${typeof e}`);
+  }
+  const s: unknown = Reflect.get(value, 's');
+  if (s !== null && typeof s !== 'number') {
+    throw new Error(`Expected BigNumber .s to be a number or null, got ${typeof s}`);
+  }
   return {
     d,
     hasLeadingWord: d === null ? null : Object.hasOwn(d, 0),
-    e: Reflect.get(value, 'e') as number | null,
-    s: Reflect.get(value, 's') as number | null,
+    e,
+    s,
     valueOf: value.valueOf(),
   };
 }
@@ -45,11 +70,8 @@ describe('BigNumber leading-hole signed-zero, scalar, and non-finite arithmetic 
     let comparisons = 0;
 
     for (let precision = 1; precision <= 64; precision++) {
-      for (let rounding = 0; rounding <= 8; rounding++) {
-        const A = compat.BigNumber.clone({
-          precision,
-          rounding: rounding as 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8,
-        });
+      for (const rounding of ROUNDING_MODES) {
+        const A = compat.BigNumber.clone({ precision, rounding });
         const B = MathjsBigNumber.clone({ precision, rounding });
 
         for (const input of ['1234567890123456', '-1234567890123456']) {
@@ -101,7 +123,7 @@ describe('BigNumber leading-hole signed-zero, scalar, and non-finite arithmetic 
     ];
 
     for (const precision of [1, 5, 20, 64]) {
-      for (const rounding of [0, 1, 2, 3, 4, 5, 6, 7, 8] as const) {
+      for (const rounding of ROUNDING_MODES) {
         const A = compat.BigNumber.clone({ precision, rounding });
         const B = MathjsBigNumber.clone({ precision, rounding });
 
