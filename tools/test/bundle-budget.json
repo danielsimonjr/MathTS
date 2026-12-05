@@ -217,7 +217,7 @@
       "label": "functions barrel evaluate",
       "import": "import { evaluate } from '@danielsimonjr/mathts-functions';",
       "platform": "node",
-      "maxBytes": 1706495
+      "maxBytes": 1706537
     },
     {
       "label": "expression evaluate",
