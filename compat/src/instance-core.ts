@@ -69,6 +69,7 @@ import {
   BigNumber as CompatBigNumberCtor,
   compatDecimalResult,
   compatDecimalText,
+  keepsUnaryBigNumberOwner,
   promoteBooleanScalarsForBigNumber,
   type CompatDecimalBigNumberCtor,
 } from './bignumber.js';
@@ -731,11 +732,12 @@ function wrapWithInstanceConfig<T extends (...args: unknown[]) => unknown>(
       }
       return fn.apply(this, callArgs);
     };
-    const finish = (raw: unknown): unknown =>
-      compatDecimalResult(
-        coerceBigNumberResultForNumberMode(currentConfig, callArgs, raw),
-        BigNumberCtor
-      );
+    const finish = (raw: unknown): unknown => {
+      const coerced = coerceBigNumberResultForNumberMode(currentConfig, callArgs, raw);
+      return keepsUnaryBigNumberOwner(callArgs, coerced)
+        ? coerced
+        : compatDecimalResult(coerced, BigNumberCtor);
+    };
     try {
       if (!usesOverlay()) {
         return finish(invoke());
