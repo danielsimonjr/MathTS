@@ -8,6 +8,7 @@ import type {
   MathScalarType,
 } from './collection-types.js';
 import type { PositiveIntegerAxis } from './compat-statistics-types.js';
+import { withTypedSurface } from './function-metadata.js';
 import type { Matrix } from './instance-symbols.js';
 
 type DispersionNormalization = 'unbiased' | 'uncorrected' | 'biased';
@@ -69,3 +70,94 @@ export type CompatStd = DispersionCalls & typeof std;
 
 /** Variance preserves the numeric category and reduces one axis when requested. */
 export type CompatVariance = DispersionCalls & typeof variance;
+
+/** Wrap a typed-function `variance` implementation with the `CompatVariance` overload surface without casts. */
+export function createCompatVariance(impl: typeof variance): CompatVariance {
+  function fn<T extends MathScalarType>(first: T, ...rest: T[]): DispersionScalar<T>;
+  function fn<T extends MathScalarType>(
+    values: MathArray<T>,
+    normalization?: DispersionNormalization
+  ): DispersionScalar<T>;
+  function fn<T extends MathScalarType>(
+    values: readonly T[],
+    axis: DispersionAxis,
+    normalization?: DispersionNormalization
+  ): DispersionScalar<T>;
+  function fn<T extends MathScalarType>(
+    values: readonly (readonly T[])[],
+    axis: DispersionAxis,
+    normalization?: DispersionNormalization
+  ): DispersionScalar<T>[];
+  function fn<T extends MathScalarType>(
+    values: MathArray<T>,
+    axis: DispersionAxis,
+    normalization?: DispersionNormalization
+  ): DispersionScalar<T> | MathArray<DispersionScalar<T>>;
+  function fn<T extends MathScalarType, Axis extends DispersionAxis = DispersionAxis>(
+    values: CollectionMatrix<T>,
+    axis: Axis,
+    normalization?: DispersionNormalization
+  ): MatrixDispersionResult<T, Axis>;
+  function fn<Axis extends DispersionAxis>(
+    values: BridgeMatrix,
+    axis: Axis,
+    normalization?: DispersionNormalization
+  ): MatrixDispersionResult<MathScalarType, Axis>;
+  function fn(
+    values: MathCollection,
+    axis: DispersionAxis,
+    normalization?: DispersionNormalization
+  ): MathScalarType | MathCollection;
+  function fn(...args: readonly unknown[]): never;
+  function fn(...args: unknown[]): unknown {
+    return Reflect.apply(impl, undefined, args);
+  }
+  return withTypedSurface(Object.assign(fn, { signatures: impl.signatures }), impl);
+}
+
+/** Wrap a typed-function `std` implementation with the `CompatStd` overload surface without casts. */
+export function createCompatStd(
+  call: (...args: unknown[]) => unknown,
+  typedSurface: typeof std
+): CompatStd {
+  function fn<T extends MathScalarType>(first: T, ...rest: T[]): DispersionScalar<T>;
+  function fn<T extends MathScalarType>(
+    values: MathArray<T>,
+    normalization?: DispersionNormalization
+  ): DispersionScalar<T>;
+  function fn<T extends MathScalarType>(
+    values: readonly T[],
+    axis: DispersionAxis,
+    normalization?: DispersionNormalization
+  ): DispersionScalar<T>;
+  function fn<T extends MathScalarType>(
+    values: readonly (readonly T[])[],
+    axis: DispersionAxis,
+    normalization?: DispersionNormalization
+  ): DispersionScalar<T>[];
+  function fn<T extends MathScalarType>(
+    values: MathArray<T>,
+    axis: DispersionAxis,
+    normalization?: DispersionNormalization
+  ): DispersionScalar<T> | MathArray<DispersionScalar<T>>;
+  function fn<T extends MathScalarType, Axis extends DispersionAxis = DispersionAxis>(
+    values: CollectionMatrix<T>,
+    axis: Axis,
+    normalization?: DispersionNormalization
+  ): MatrixDispersionResult<T, Axis>;
+  function fn<Axis extends DispersionAxis>(
+    values: BridgeMatrix,
+    axis: Axis,
+    normalization?: DispersionNormalization
+  ): MatrixDispersionResult<MathScalarType, Axis>;
+  function fn(
+    values: MathCollection,
+    axis: DispersionAxis,
+    normalization?: DispersionNormalization
+  ): MathScalarType | MathCollection;
+  function fn(...args: readonly unknown[]): never;
+  function fn(...args: unknown[]): unknown {
+    return call(...args);
+  }
+  return withTypedSurface(Object.assign(fn, { signatures: typedSurface.signatures }), typedSurface);
+}
