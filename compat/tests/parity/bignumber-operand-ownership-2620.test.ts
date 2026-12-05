@@ -192,3 +192,27 @@ it('preserves BigNumber operand ownership and precision for log1p across instanc
 
   expect(probe(compat)).toEqual(probe(mathjs));
 });
+
+it('handles decimal.js Decimal operands without .log1p() in compat.log1p (#2620)', () => {
+  const m64 = mathjs.create(mathjs.all, { precision: 64 });
+  const c20 = compat.create(compat.all, { precision: 20 });
+  const inputs = ['1e-30', '1.123456789123456789123456789', '0', '-0', '-1', '-2'];
+
+  for (const text of inputs) {
+    const x = m64.bignumber(text);
+    // mathjs BigNumber is a decimal.js Decimal subclass and has no .log1p method.
+    expect('log1p' in x).toBe(false);
+
+    const compatResult: unknown = c20.log1p(x);
+    const mathjsResult: unknown = m64.log1p(x);
+    expect(String(compatResult)).toBe(String(mathjsResult));
+
+    const isBn =
+      typeof mathjsResult === 'object' &&
+      mathjsResult !== null &&
+      Reflect.get(mathjsResult, 'isBigNumber') === true;
+    if (isBn) {
+      expect(ctorOf(compatResult)).toBe(ctorOf(mathjsResult));
+    }
+  }
+});
