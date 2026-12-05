@@ -165,9 +165,18 @@ describe('configured instance own-property descriptors (#2497)', () => {
     expect(Reflect.get(child, 'speedOfLight')).toBe(99);
     expect(candidate.speedOfLight).not.toBe(99);
 
+    const customAdd = () => 123;
+    Reflect.set(child, 'add', customAdd);
+    expect(Object.hasOwn(child, 'add')).toBe(true);
+    expect(Reflect.get(child, 'add')).toBe(customAdd);
+    expect(candidate.add(1, 2)).toBe(3);
+
     const frozen = Object.freeze(create(all));
     expect(() => {
       Reflect.set(frozen, 'speedOfLight', 1);
+    }).toThrow(TypeError);
+    expect(() => {
+      Reflect.set(frozen, 'add', customAdd);
     }).toThrow(TypeError);
   });
 });
