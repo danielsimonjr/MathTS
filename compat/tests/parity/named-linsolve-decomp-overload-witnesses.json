@@ -1,0 +1,94 @@
+{
+  "lusolve": {
+    "Array,Array": [15, 14],
+    "Array,Matrix": [15, 27],
+    "DenseMatrix,Array": [16, 14],
+    "DenseMatrix,Matrix": [16, 27],
+    "SparseMatrix,Array": [17, 14],
+    "SparseMatrix,Matrix": [17, 27],
+    "SparseMatrix,Array,number,number": [17, 14, 54, 113],
+    "SparseMatrix,Matrix,number,number": [17, 27, 54, 113],
+    "Object,Array": [112, 14],
+    "Object,Matrix": [112, 27]
+  },
+  "lsolve": {
+    "SparseMatrix,Array": [17, 14],
+    "SparseMatrix,Matrix": [17, 27],
+    "DenseMatrix,Array": [108, 14],
+    "DenseMatrix,Matrix": [108, 27],
+    "Array,Array": [107, 14],
+    "Array,Matrix": [107, 27]
+  },
+  "lsolveAll": {
+    "SparseMatrix,Array": [17, 14],
+    "SparseMatrix,Matrix": [17, 27],
+    "DenseMatrix,Array": [108, 14],
+    "DenseMatrix,Matrix": [108, 27],
+    "Array,Array": [107, 14],
+    "Array,Matrix": [107, 27]
+  },
+  "usolve": {
+    "SparseMatrix,Array": [111, 14],
+    "SparseMatrix,Matrix": [111, 27],
+    "DenseMatrix,Array": [110, 14],
+    "DenseMatrix,Matrix": [110, 27],
+    "Array,Array": [109, 14],
+    "Array,Matrix": [109, 27]
+  },
+  "usolveAll": {
+    "SparseMatrix,Array": [111, 14],
+    "SparseMatrix,Matrix": [111, 27],
+    "DenseMatrix,Array": [110, 14],
+    "DenseMatrix,Matrix": [110, 27],
+    "Array,Array": [109, 14],
+    "Array,Matrix": [109, 27]
+  },
+  "sylvester": {
+    "Matrix,Matrix,Matrix": [115, 117, 119],
+    "Array,Matrix,Matrix": [114, 117, 119],
+    "Array,Array,Matrix": [114, 116, 119],
+    "Array,Matrix,Array": [114, 117, 118],
+    "Matrix,Array,Matrix": [115, 116, 119],
+    "Matrix,Array,Array": [115, 116, 118],
+    "Matrix,Matrix,Array": [115, 117, 118],
+    "Array,Array,Array": [114, 116, 118]
+  },
+  "lyap": {
+    "Matrix,Matrix": [115, 119],
+    "Array,Matrix": [114, 119],
+    "Matrix,Array": [115, 118],
+    "Array,Array": [114, 118]
+  },
+  "eigs": {
+    "Array": [114],
+    "Array,BigNumber": [114, 121],
+    "Array,Object": [114, 122],
+    "Matrix": [115],
+    "Matrix,number": [115, 120],
+    "Matrix,BigNumber": [115, 121],
+    "Matrix,Object": [115, 122]
+  },
+  "lup": {
+    "DenseMatrix": [16],
+    "SparseMatrix": [17],
+    "Array": [15]
+  },
+  "qr": {
+    "DenseMatrix": [16],
+    "Array": [15]
+  },
+  "slu": {
+    "SparseMatrix,number,number": [17, 54, 113]
+  },
+  "schur": {
+    "Array": [114],
+    "Matrix": [115]
+  },
+  "sqrtm": {
+    "Array": [114],
+    "Matrix": [115]
+  },
+  "expm": {
+    "Matrix": [115]
+  }
+}

@@ -81,7 +81,7 @@ export const createLup: LinalgFactory = /* #__PURE__ */ factory(
     SparseMatrix,
     Spa,
   }: Dependencies) => {
-    function describe(this: LupResult<Dense | Sparse>): string {
+    function toString(this: LupResult<Dense | Sparse>): string {
       return 'L: ' + this.L.toString() + '\nU: ' + this.U.toString() + '\nP: ' + this.p;
     }
 
@@ -175,7 +175,7 @@ export const createLup: LinalgFactory = /* #__PURE__ */ factory(
       for (i = 0, n = p.length; i < n; i++) {
         pv[p[i]] = i;
       }
-      return { L: l, U: u, p: pv, toString: describe };
+      return { L: l, U: u, p: pv, toString };
     }
 
     function sparseLUP(m: Sparse): LupResult<Sparse> {
@@ -270,7 +270,7 @@ export const createLup: LinalgFactory = /* #__PURE__ */ factory(
         L: new SparseMatrix({ values: lvalues, index: lindex, ptr: lptr, size: lsize }),
         U: new SparseMatrix({ values: uvalues, index: uindex, ptr: uptr, size: usize }),
         p: pvCo,
-        toString: describe,
+        toString,
       };
     }
 

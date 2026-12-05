@@ -83,6 +83,7 @@ export interface SweepLib {
   matrix(data: unknown, format?: string): unknown;
   index(...args: unknown[]): unknown;
   parse(expr: string): unknown;
+  lup(value: unknown): unknown;
   [name: string]: unknown;
 }
 
