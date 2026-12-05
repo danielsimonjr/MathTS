@@ -100,3 +100,95 @@ it('preserves BigNumber operand ownership and precision across named and configu
 
   expect(probe(compat)).toEqual(probe(mathjs));
 });
+
+it('preserves BigNumber operand ownership and precision for log1p across instances (#2620)', () => {
+  const inputs = [
+    '1.1234567891234567891',
+    '1.123456789123456789123456789',
+    '0',
+    '-0',
+    '-1',
+    '-2',
+    'Infinity',
+    '-Infinity',
+    'NaN',
+  ];
+
+  function probe(api: object) {
+    const create = fnOf(api, 'create');
+    const all: unknown = Reflect.get(api, 'all');
+    const c20 = asObject(create(all, { precision: 20 }), 'c20');
+    const c64 = asObject(create(all, { precision: 64 }), 'c64');
+    const c20p = asObject(create(all, { precision: 20, predictable: true }), 'c20p');
+    const c64p = asObject(create(all, { precision: 64, predictable: true }), 'c64p');
+    const owners: object[] = [api, c20, c64, c20p, c64p];
+    const pairs: [object, object][] = [
+      [api, c20],
+      [c20, api],
+      [c64, c20],
+      [c20, c64],
+      [c64, c20p],
+      [c20, c64p],
+    ];
+
+    const results: unknown[] = [];
+    for (const [source, target] of pairs) {
+      const makeBn = fnOf(source, 'bignumber');
+      const call = fnOf(target, 'log1p');
+      const same = fnOf(source, 'log1p');
+      for (const text of inputs) {
+        const x = makeBn(text);
+        const y: unknown = call(x);
+        const yCtor: unknown = ctorOf(y);
+        const isBn = typeof y === 'object' && y !== null && Reflect.get(y, 'isBigNumber') === true;
+        const isCx = typeof y === 'object' && y !== null && Reflect.get(y, 'isComplex') === true;
+        if (isBn && target !== c20p && target !== c64p) {
+          const baseline: unknown = same(x);
+          expect(yCtor).toBe(ctorOf(baseline));
+          expect(String(y)).toBe(String(baseline));
+        }
+        const ownerIdx = isBn
+          ? owners.findIndex((owner) => yCtor === Reflect.get(owner, 'BigNumber'))
+          : isCx
+            ? owners.findIndex((owner) => yCtor === Reflect.get(owner, 'Complex'))
+            : -1;
+        // Skip string-value comparison against mathjs only when an over-precision 28-digit
+        // input is stored in a precision-20 BigNumber: mathjs rounds x.plus(1) to 20 digits
+        // before ln(), whereas MathTS computes x.log1p() accurately (#1118).
+        const isOverPrecisionC20 = source === c20 && text === '1.123456789123456789123456789';
+        results.push([
+          owners.indexOf(source),
+          owners.indexOf(target),
+          text,
+          isBn,
+          isCx,
+          ownerIdx,
+          isOverPrecisionC20 ? String(y).length : String(y),
+        ]);
+      }
+    }
+
+    // Two-argument log1p(x, base) across precision-20 and precision-64 instances
+    const x64 = fnOf(c64, 'bignumber')('1.123456789123456789123456789');
+    const b20 = fnOf(c20, 'bignumber')('2.23456789123456789');
+    const x20 = fnOf(c20, 'bignumber')('1.1234567891234567891');
+    const b64 = fnOf(c64, 'bignumber')('2.23456789123456789123456789');
+    for (const [target, x, base] of [
+      [c20, x64, b20],
+      [c64, x20, b64],
+    ] as const) {
+      const y: unknown = fnOf(target, 'log1p')(x, base);
+      const yCtor: unknown = ctorOf(y);
+      results.push([
+        '2-arg',
+        owners.indexOf(target),
+        owners.findIndex((owner) => yCtor === Reflect.get(owner, 'BigNumber')),
+        String(y),
+      ]);
+    }
+
+    return results;
+  }
+
+  expect(probe(compat)).toEqual(probe(mathjs));
+});
