@@ -1010,12 +1010,12 @@ export function wrapCompatImmutableDenseMatrixClass(
     configurable: true,
   });
   const Wrapped = new Proxy(Guarded, {
-    construct(target, argArray: unknown[], newTarget) {
+    construct(_target, argArray: unknown[], newTarget) {
       const inst = Reflect.construct(
-        target,
-        immutableConstructorArgs(argArray),
-        newTarget
+        NativeImmutable,
+        immutableConstructorArgs(argArray)
       ) as MatrixLike & Record<string, unknown>;
+      Object.setPrototypeOf(inst, newTarget.prototype);
       const [, rawDatatype] = argArray;
       if (typeof rawDatatype === 'string') {
         inst._datatype = rawDatatype;
