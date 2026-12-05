@@ -11,9 +11,9 @@ it('keeps ImmutableDenseMatrix markers, inherited constructor, instanceof, Index
     [compat.create(compat.all), mathjs.create(mathjs.all)],
   ] as const) {
     const Actual = actual.ImmutableDenseMatrix;
-    const Expected = Reflect.get(expected, 'ImmutableDenseMatrix') as typeof Actual;
+    const Expected: typeof Actual = Reflect.get(expected, 'ImmutableDenseMatrix');
     const ActualDense = actual.DenseMatrix;
-    const ExpectedDense = Reflect.get(expected, 'DenseMatrix') as typeof ActualDense;
+    const ExpectedDense: typeof ActualDense = Reflect.get(expected, 'DenseMatrix');
     const value = new Actual([[1, 2]]);
     const oracle = new Expected([[1, 2]]);
 

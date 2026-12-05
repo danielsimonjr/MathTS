@@ -1018,14 +1018,14 @@ export function wrapCompatImmutableDenseMatrixClass(
   });
   const Wrapped = new Proxy(Guarded, {
     construct(_target, argArray: unknown[], newTarget) {
-      const inst = Reflect.construct(
-        NativeImmutable,
-        immutableConstructorArgs(argArray)
-      ) as MatrixLike & Record<string, unknown>;
+      const inst: unknown = Reflect.construct(NativeImmutable, immutableConstructorArgs(argArray));
+      if (typeof inst !== 'object' || inst === null) {
+        throw new TypeError('ImmutableDenseMatrix constructor must return an object');
+      }
       Object.setPrototypeOf(inst, newTarget.prototype);
       const [, rawDatatype] = argArray;
       if (typeof rawDatatype === 'string') {
-        inst._datatype = rawDatatype;
+        Reflect.set(inst, '_datatype', rawDatatype);
       }
       // MathJS exposes these immutable markers on the prototype rather than as
       // enumerable own fields. The native MathTS class declares them as fields,
