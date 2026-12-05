@@ -2089,6 +2089,8 @@ export function createCompatInstance(
   const CORE_DATA_KEYS = new Set([
     'config',
     'create',
+    'chain',
+    'format',
     'factory',
     'ArgumentsError',
     'DimensionError',
@@ -2118,6 +2120,7 @@ export function createCompatInstance(
   });
 
   let registerParser: (() => void) | undefined;
+  let parserRegistered = false;
   for (const key of flatKeys) {
     if (!parityNames.has(key)) continue;
     if (key === 'true' || key === 'false' || key === 'null' || key === 'version') {
@@ -2132,6 +2135,7 @@ export function createCompatInstance(
       continue;
     }
     const value = flat[key];
+    const stableAccessor = key === 'sort' || key === 'compareNatural';
     const waitsForParser = parserDependents.has(key);
     if (!waitsForParser && !isLazy(key, value)) {
       if (CORE_DATA_KEYS.has(key) || isTypeCheck(key)) {
@@ -2146,42 +2150,52 @@ export function createCompatInstance(
       }
       continue;
     }
-    // Lazy + memoized own accessor: matches MathJS's `lazy()` descriptor both before
-    // and after first access so `Object.getOwnPropertyDescriptor` stays an accessor
-    // and V8 never transitions the instance into dictionary mode.
+    // Lazy + memoized own key: the config-scoped wrapper is built on first access,
+    // then the accessor is replaced by a plain data property so `math.add === math.add`
+    // and later reads cost nothing. Assigning `math.add = ...` replaces it as before.
     const raw = value;
     let cached: unknown;
     let initialized = false;
+    const replaceWith = (v: unknown): void => {
+      cached = v;
+      initialized = true;
+      // A frozen or sealed instance cannot be redefined; the closure cache then
+      // serves every later read (identity still holds).
+      if (stableAccessor || (waitsForParser && !parserRegistered) || !Object.isExtensible(instance))
+        return;
+      try {
+        Object.defineProperty(instance, key, {
+          value: v,
+          writable: true,
+          enumerable: true,
+          configurable: true,
+        });
+      } catch {
+        /* non-configurable: keep serving from the closure */
+      }
+    };
     Object.defineProperty(instance, key, {
       enumerable: true,
       configurable: true,
       get() {
         if (waitsForParser) registerParser?.();
-        if (!initialized) {
-          cached =
+        if (cached === undefined && !(stableAccessor && initialized)) {
+          replaceWith(
             !isLazy(key, raw) || SELF_SCOPED_FUNCTION_KEYS.has(key)
               ? raw
-              : buildWrapper(key, raw as (...args: unknown[]) => unknown);
-          initialized = true;
+              : buildWrapper(key, raw as (...args: unknown[]) => unknown)
+          );
+        } else if (waitsForParser && parserRegistered) {
+          replaceWith(cached);
         }
         return cached;
       },
-      set(this: object, v: unknown) {
-        if (this !== instance) {
-          Object.defineProperty(this, key, {
-            value: v,
-            writable: true,
-            enumerable: true,
-            configurable: true,
-          });
-          return;
-        }
+      set(v: unknown) {
         // A frozen instance is read-only, as for a data property.
         if (Object.isFrozen(instance)) {
           throw new TypeError(`Cannot assign to read only property '${key}' of object`);
         }
-        cached = v;
-        initialized = true;
+        replaceWith(v);
       },
     });
   }
@@ -2212,7 +2226,6 @@ export function createCompatInstance(
   instance.Complex = instanceSymbols.Complex;
   instance.ResultSet = resultSetOwner ?? allFactories.createResultSet({});
   flat.i = canonicalI;
-  defineInstanceConstant(instance, 'typed', undefined);
   wireMathjsInstanceApi(
     instance as Record<string, unknown>,
     currentConfig,
@@ -2309,6 +2322,7 @@ export function createCompatInstance(
   // Enable registration after wiring has finished reading the instance's parser.
   registerParser = () => {
     parseTyped.addConversion({ from: 'string', to: 'Node', convert: parse });
+    parserRegistered = true;
     registerParser = undefined;
   };
 
