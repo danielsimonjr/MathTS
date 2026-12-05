@@ -10,7 +10,12 @@ import {
 import { namedCompatSin as _sin, namedCompatCos as _cos } from './named-complex-trig.js';
 import { compatDecimalResult, type CompatBigNumberInstance } from './bignumber.js';
 import type { CompatMatrixFactory } from './collection-types.js';
-import type { CompatExtremum, CompatSum } from './compat-statistics-types.js';
+import {
+  createCompatExtremum,
+  createCompatSum,
+  type CompatExtremum,
+  type CompatSum,
+} from './compat-statistics-types.js';
 import { keepSurface, tooFewArgumentsError, tooManyArgumentsError } from './mathjs-parity-g02.js';
 /**
  * mathjs Compatibility Shims
@@ -368,8 +373,8 @@ export const atan2: TypedFunction = _atan2;
 // Statistical Function Shims
 // =============================================================================
 
-export const sum: CompatSum = _sum as CompatSum;
-export const mean = _mean as PublicMean;
+export const sum: CompatSum = createCompatSum(_sum);
+export const mean: PublicMean = _mean;
 
 /**
  * The variance of the values in the data. This is the functions implementation: it defaults to
@@ -383,7 +388,7 @@ export const variance = _variance as import('./compat-dispersion-types.js').Comp
  * the same arguments as {@link variance}.
  */
 export const std = withTypedSurface(function (...args: unknown[]): unknown {
-  const result = (_std as (...values: unknown[]) => unknown)(...args);
+  const result: unknown = Reflect.apply(_std, undefined, args);
   // A matrix operand makes the result a collection; re-box it with the storage
   // of the operand. The varargs dispatch (#1550) may nest the argument list one
   // level, so look through one level of arrays for the operand.
@@ -391,12 +396,17 @@ export const std = withTypedSurface(function (...args: unknown[]): unknown {
     .flat()
     .find((a) => typeof a === 'object' && a !== null && isCompatBridgeMatrix(a));
   if (!Array.isArray(result) || source === undefined) return result;
-  const boxed = source as { storage?: () => string };
-  const sparse = isSparseMatrix(source) || boxed.storage?.() === 'sparse';
+  const sparse =
+    isSparseMatrix(source) ||
+    (typeof source === 'object' &&
+      source !== null &&
+      'storage' in source &&
+      typeof source.storage === 'function' &&
+      source.storage() === 'sparse');
   return _factoryMatrix(result, sparse ? 'sparse' : 'dense');
 }, _std) as import('./compat-dispersion-types.js').CompatStd;
-export const min: CompatExtremum = _min as CompatExtremum;
-export const max: CompatExtremum = _max as CompatExtremum;
+export const min: CompatExtremum = createCompatExtremum(_min);
+export const max: CompatExtremum = createCompatExtremum(_max);
 
 // =============================================================================
 // Complex-specific Shims

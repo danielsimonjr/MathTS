@@ -8,6 +8,7 @@ import type {
   MathCollection,
   MathScalarType,
 } from './collection-types.js';
+import { withTypedSurface } from './function-metadata.js';
 
 type MeanScalar<T extends MathScalarType> = T extends number | bigint
   ? number
@@ -171,3 +172,89 @@ export type CompatExtremum = {
   ): MatrixExtremumResult<MathScalarType, Axis>;
   (values: MathCollection, dimension: ExtremumAxis): MathScalarType | MathCollection;
 } & TypedFunction;
+
+/** Wrap a typed-function `sum` implementation with the `CompatSum` overload surface without casts. */
+export function createCompatSum(impl: TypedFunction): CompatSum {
+  function fn(first: number, ...rest: number[]): number;
+  function fn(first: bigint, ...rest: bigint[]): bigint;
+  function fn(first: BigNumber, ...rest: BigNumber[]): BigNumber;
+  function fn(first: UnitInstance, ...rest: UnitInstance[]): UnitInstance;
+  function fn(values: readonly number[]): number;
+  function fn(values: NonemptyArray<bigint>): bigint;
+  function fn(values: NonemptyArray<BigNumber>): BigNumber;
+  function fn(values: NonemptyArray<UnitInstance>): UnitInstance;
+  function fn(values: MathCollection): MathScalarType;
+  function fn(values: NonemptyArray<number>, axis: SumAxis): number;
+  function fn(values: NonemptyArray<bigint>, axis: SumAxis): bigint;
+  function fn(values: NonemptyArray<BigNumber>, axis: SumAxis): BigNumber;
+  function fn(values: NonemptyArray<UnitInstance>, axis: SumAxis): UnitInstance;
+  function fn(values: NonemptyArray<readonly number[]>, axis: SumAxis): number[];
+  function fn(values: NonemptyArray<NonemptyArray<bigint>>, axis: SumAxis): bigint[];
+  function fn(values: NonemptyArray<NonemptyArray<BigNumber>>, axis: SumAxis): BigNumber[];
+  function fn(
+    values: MathArray<NumericSumValue>,
+    axis: SumAxis
+  ): MathArray<NumericSumValue> | NumericSumValue | undefined;
+  function fn<T extends MathScalarType, Axis extends SumAxis = SumAxis>(
+    values: CollectionMatrix<T>,
+    axis: Axis
+  ): MatrixSumResult<T, Axis>;
+  function fn<Axis extends SumAxis>(
+    values: BridgeMatrix,
+    axis: Axis
+  ): MatrixSumResult<MathScalarType, Axis>;
+  function fn(
+    values: MathCollection,
+    axis: SumAxis
+  ): MathArray | CollectionMatrix | MathScalarType | undefined;
+  function fn(...args: unknown[]): unknown;
+  function fn(...args: unknown[]): unknown {
+    return impl(...args);
+  }
+  return withTypedSurface(
+    Object.assign(fn, {
+      signatures: impl.signatures,
+      _typedFunctionData: impl._typedFunctionData,
+    }),
+    impl
+  );
+}
+
+/** Wrap a typed-function `min`/`max` implementation with the `CompatExtremum` overload surface without casts. */
+export function createCompatExtremum(impl: TypedFunction): CompatExtremum {
+  function fn<T extends MathScalarType>(first: T, ...rest: T[]): T;
+  function fn(first: MathScalarType, ...rest: MathScalarType[]): MathScalarType;
+  function fn<T extends MathScalarType>(values: MathArray<T>): T;
+  function fn<T extends MathScalarType>(values: CollectionMatrix<T>): T;
+  function fn(values: BridgeMatrix): MathScalarType;
+  function fn(values: MathCollection): MathScalarType;
+  function fn<T extends MathScalarType>(values: readonly T[], dimension: ExtremumAxis): T;
+  function fn<T extends MathScalarType>(
+    values: readonly (readonly T[])[],
+    dimension: ExtremumAxis
+  ): T[];
+  function fn<T extends MathScalarType>(
+    values: MathArray<T>,
+    dimension: ExtremumAxis
+  ): T | MathArray<T>;
+  function fn<T extends MathScalarType, Axis extends ExtremumAxis = ExtremumAxis>(
+    values: CollectionMatrix<T>,
+    dimension: Axis
+  ): MatrixExtremumResult<T, Axis>;
+  function fn<Axis extends ExtremumAxis>(
+    values: BridgeMatrix,
+    dimension: Axis
+  ): MatrixExtremumResult<MathScalarType, Axis>;
+  function fn(values: MathCollection, dimension: ExtremumAxis): MathScalarType | MathCollection;
+  function fn(...args: unknown[]): unknown;
+  function fn(...args: unknown[]): unknown {
+    return impl(...args);
+  }
+  return withTypedSurface(
+    Object.assign(fn, {
+      signatures: impl.signatures,
+      _typedFunctionData: impl._typedFunctionData,
+    }),
+    impl
+  );
+}
