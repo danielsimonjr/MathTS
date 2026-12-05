@@ -5,6 +5,7 @@ import { expect, it } from 'vitest';
 import { describeValue, OPERANDS, type SweepLib } from './arithmetic-bitwise-sweep.js';
 import arithmeticWitnesses from './named-arithmetic-overload-witnesses.json' with { type: 'json' };
 import witnesses from './named-overload-witnesses.json' with { type: 'json' };
+import relationalWitnesses from './named-relational-overload-witnesses.json' with { type: 'json' };
 import { show, type HarnessInstance } from './oracle.js';
 import { oracleSignature } from './oracle-signature.js';
 import { buildPool, sweepPool } from './sweep.js';
@@ -59,6 +60,11 @@ it('returns MathJS values for pinned named overload witnesses through both compa
   }
 });
 
+const operandWitnesses = {
+  ...arithmeticWitnesses,
+  ...relationalWitnesses,
+};
+
 it.each([
   ['ceil', 21],
   ['floor', 21],
@@ -75,8 +81,16 @@ it.each([
   ['invmod', 6],
   ['lcm', 12],
   ['xgcd', 2],
+  ['compare', 15],
+  ['compareText', 1],
+  ['equal', 16],
+  ['unequal', 12],
+  ['larger', 17],
+  ['largerEq', 15],
+  ['smaller', 17],
+  ['smallerEq', 15],
 ] as const)('matches pinned %s overloads through named and default bindings', (name, count) => {
-  const cases = Object.entries(arithmeticWitnesses[name]);
+  const cases = Object.entries(operandWitnesses[name]);
   expect(cases).toHaveLength(count);
   for (const [key, indices] of cases) {
     const label = `${name}(${key})`;
