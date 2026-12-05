@@ -1,0 +1,165 @@
+{
+  "number": {
+    "": [],
+    "number": [0],
+    "string": [11],
+    "BigNumber": [4],
+    "bigint": [2],
+    "Fraction": [6],
+    "Unit": [9],
+    "null": [13],
+    "Unit,string": [9, 30],
+    "Unit,Unit": [9, 18],
+    "Array": [14],
+    "Matrix": [16]
+  },
+  "fraction": {
+    "number": [0],
+    "string": [11],
+    "bigint,bigint": [2, 2],
+    "null": [13],
+    "BigNumber": [4],
+    "bigint": [2],
+    "Fraction": [6],
+    "Unit": [9],
+    "Object": [31],
+    "Array": [14],
+    "Matrix": [16]
+  },
+  "bigint": {
+    "": [],
+    "bigint": [2],
+    "number": [0],
+    "BigNumber": [4],
+    "Fraction": [7],
+    "string": [11],
+    "boolean": [10],
+    "null": [13],
+    "Array": [14],
+    "Matrix": [16]
+  },
+  "bignumber": {
+    "": [],
+    "number": [0],
+    "string": [11],
+    "BigNumber": [4],
+    "bigint": [2],
+    "Unit": [9],
+    "Fraction": [6],
+    "null": [13],
+    "Array": [14],
+    "Matrix": [16]
+  },
+  "complex": {
+    "": [],
+    "number": [0],
+    "Fraction": [6],
+    "Complex": [8],
+    "string": [11],
+    "null": [13],
+    "Object": [32],
+    "Array": [14],
+    "Matrix": [16]
+  },
+  "boolean": {
+    "": [],
+    "boolean": [10],
+    "number": [0],
+    "null": [13],
+    "BigNumber": [4],
+    "string": [11],
+    "Array": [14],
+    "Matrix": [16]
+  },
+  "string": {
+    "": [],
+    "number": [0],
+    "null": [13],
+    "boolean": [10],
+    "string": [11],
+    "Array": [14],
+    "Matrix": [16],
+    "any": [8]
+  },
+  "unit": {
+    "Unit": [9],
+    "string": [30],
+    "number,string": [0, 30],
+    "number,Unit": [0, 18],
+    "BigNumber,string": [4, 30],
+    "BigNumber,Unit": [4, 18],
+    "Fraction,string": [6, 30],
+    "Fraction,Unit": [6, 18],
+    "Complex,string": [8, 30],
+    "Complex,Unit": [8, 18],
+    "number": [0],
+    "BigNumber": [4],
+    "Fraction": [6],
+    "Array": [33],
+    "Matrix": [34]
+  },
+  "createUnit": {
+    "Object,Object": [42, 41],
+    "Object": [43],
+    "string,Unit,Object": [44, 9, 41],
+    "string,string,Object": [44, 50, 41],
+    "string,Object,Object": [44, 49, 41],
+    "string,Unit": [45, 9],
+    "string,string": [46, 50],
+    "string,Object": [47, 49],
+    "string": [48]
+  },
+  "splitUnit": {
+    "Unit,Array": [9, 33]
+  },
+  "to": {
+    "Unit,Unit": [9, 18],
+    "Unit,string": [9, 30],
+    "DenseMatrix,DenseMatrix": [20, 34],
+    "Array,Array": [19, 33],
+    "Array,DenseMatrix": [19, 34],
+    "DenseMatrix,Array": [20, 33],
+    "DenseMatrix,any": [20, 30],
+    "any,DenseMatrix": [9, 34],
+    "any,Array": [9, 33]
+  },
+  "toBest": {
+    "Unit": [9],
+    "Unit,string": [9, 30],
+    "Unit,string,Object": [9, 30, 35],
+    "Unit,Array": [9, 33],
+    "Unit,Array,Object": [9, 33, 35]
+  },
+  "format": {
+    "any": [0],
+    "any,Object": [0, 36],
+    "any,function": [0, 37],
+    "any,BigNumber": [0, 4]
+  },
+  "print": {
+    "string,Object": [38, 39],
+    "string,Array": [40, 14],
+    "string,Object,number": [38, 39, 0],
+    "string,Object,Object": [38, 39, 36],
+    "string,Array,number": [40, 14, 0],
+    "string,Array,Object": [40, 14, 36]
+  },
+  "hex": {
+    "number": [0],
+    "BigNumber": [4],
+    "number,BigNumber": [0, 4],
+    "BigNumber,BigNumber": [4, 4]
+  },
+  "oct": {
+    "number": [0],
+    "BigNumber": [4],
+    "number,BigNumber": [0, 4],
+    "BigNumber,BigNumber": [4, 4]
+  },
+  "bin": {
+    "number": [0],
+    "BigNumber": [4],
+    "number,BigNumber": [0, 4],
+    "BigNumber,BigNumber": [4, 4]
+  }
+}
