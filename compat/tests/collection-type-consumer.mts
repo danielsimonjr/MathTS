@@ -303,6 +303,37 @@ export function varianceAxisUnion(values: Matrix<number>, axis: 0 | 1) {
   return result;
 }
 
+export const maxMatrixRows: Matrix<number> = max(numericMatrix, 1);
+export const minMatrixRows: Matrix<number> = configured.min(
+  configured.matrix(matrixNumbers, 'sparse'),
+  1
+);
+export const maxUntypedSparseRows: Matrix<MathScalarType> = max(
+  sparse([
+    [1, 2],
+    [3, 4],
+  ]),
+  1
+);
+export const minCube: Matrix<BigNumber> = min(makeMatrix([[[bignumber(3)]]]), 2);
+export const minArray3d: number | MathArray<number> = min([[[1, 2]], [[3, 4]]], 0);
+const collectionInput: MathCollection = matrixNumbers;
+export const maxCollectionAxis: MathScalarType | MathCollection = max(collectionInput, 0);
+
+export function maxDynamicAxis(values: Matrix<number>, axis: number | BigNumber) {
+  const result: number | Matrix<number> | undefined = max(values, axis);
+  // @ts-expect-error An axis supplied at runtime may produce a scalar or undefined.
+  const matrixOnly: Matrix<number> = result;
+  // @ts-expect-error Reducing a matrix does not produce a JavaScript array.
+  const arrayResult: number[] = result;
+  void [matrixOnly, arrayResult];
+  return result;
+}
+
+export const minVectorOnZero: number | Matrix<number> | undefined = min(makeMatrix([1, 2]), 0);
+// @ts-expect-error The BigNumber type does not encode its numeric value.
+export const maxBigNumberAxisMatrixOnly: Matrix<number> = max(numericMatrix, bignumber(1));
+
 export const numerator: bigint = num(fraction(-3, 4));
 export const denominator: bigint = create(all).den(bignumber('-0.75'));
 export const numeratorArray: MathArray<bigint> = create(all).num([[fraction(1, 2)]]);
