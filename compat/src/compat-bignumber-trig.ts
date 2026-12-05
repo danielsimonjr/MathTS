@@ -314,26 +314,30 @@ export function createCompatBigNumberTrigWrap(
       // Native decimals canonicalize zero. Odd functions preserve its sign.
       return new resultCtor(text === '-0' && result.isZero() ? '-0' : result);
     }
-    const atanh = compute === trig.atanh;
-    const cosh = compute === trig.cosh;
     const cos = compute === trig.cos;
+    const cosh = compute === trig.cosh;
+    const sin = compute === trig.sin;
     const tan = compute === trig.tan;
+    const sinh = compute === trig.sinh;
+    const shrinks =
+      cos || sin || compute === trig.tanh || compute === trig.atan || compute === trig.asinh;
     if (
-      (cos || cosh || atanh || tan || compute === trig.sinh) &&
+      (shrinks || cosh || sinh || tan || compute === trig.atanh || compute === trig.asin) &&
       operand instanceof CompatBigNumber &&
       operand.e < 0
     ) {
       const { rounding, minE, maxE } = operandCtor as typeof CompatBigNumber;
       // For |x| < 1, 0 < cosh(x) - 1 < x² and 0 < 1 - cos(x) < x²/2.
-      // Here x² < 10^-precision, well below half the distance to the adjacent representable value.
+      // For odd functions here, |f(x) - x| < |x|³/3 (or 0.58|x|³ for asin).
+      // Under 2(e+1) <= -precision, x² < 10^-precision, well below half an ulp.
       if (
         minE === -9e15 &&
         maxE === 9e15 &&
         // Keep the reduced argument and its first two even powers inside Decimal's range.
         4 * (operand.e - 10) > minE &&
         operandPrec + operand.significantDigits() + 4 <= 1e9 &&
-        // Decimal's cos/tan reduce via its pi table and throw above its precision limit.
-        (!cos || operandPrec <= 1000) &&
+        // Decimal's sin/cos/tan reduce via its pi table and throw above its precision limit.
+        (!(cos || sin) || operandPrec <= 1000) &&
         (!tan || operandPrec <= 990) &&
         isValidInstancePrecision(operandPrec) &&
         isValidInstancePrecision(instancePrec) &&
@@ -344,21 +348,18 @@ export function createCompatBigNumberTrigWrap(
         2 * (NativeBigNumber.from(text).e + 1) <= -operandPrec
       ) {
         const center = new resultCtor(cos || cosh ? 1 : text);
-        // For |x| < 1, |sinh(x)-x| <= (sinh(1)-1)|x|³ < 0.18|x|³.
-        // Under the shared bound this is below half an ulp of a fitting x.
-        // Decimal evaluates at most two coefficient words without argument reduction.
+        // Decimal evaluates sinh/tan with at most two coefficient words without argument reduction.
         if (
           cos ||
           cosh ||
-          // Decimal finalises tiny atanh directly with an outward sticky remainder
-          // when max(sd, precision) < -2e - 1, implied here for a fitting operand.
           (center.significantDigits() <= operandPrec &&
-            (atanh || (center.d && center.d.length <= 2)))
+            (!(sinh || tan) || (center.d && center.d.length <= 2)))
         ) {
-          const negative = cos || center.isNegative();
-          if (rounding !== (cos ? 1 : 0) && rounding !== (negative ? 3 : 2)) return center;
+          const stepNegative = shrinks !== center.isNegative();
+          if (rounding !== (shrinks ? 1 : 0) && rounding !== (stepNegative ? 3 : 2)) return center;
+          const downUnit = shrinks && (cos || center.abs().eq(new resultCtor('1e' + center.e)));
           const ulp = new resultCtor(
-            (negative ? '-1e' : '1e') + (center.e + (cos ? 0 : 1) - operandPrec)
+            (stepNegative ? '-1e' : '1e') + (center.e + (downUnit ? 0 : 1) - operandPrec)
           );
           if (!ulp.isZero()) return center.add(ulp);
         }
