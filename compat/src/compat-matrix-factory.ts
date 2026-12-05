@@ -5,9 +5,25 @@
 import { isUnit } from '@danielsimonjr/mathts-core';
 import { withMathjsErrors } from './error-mapping.js';
 import { hasSparseArrayCells } from './sparse-structural-zero.js';
-import { setFunctionMetadata, withLazyTypedSurface } from './function-metadata.js';
+import {
+  setFunctionMetadata,
+  withLazyTypedSurface,
+  withTypedSurface,
+} from './function-metadata.js';
 import { clone } from '@danielsimonjr/mathts-core/internal';
-import { factory_compatBridge, numeric } from '@danielsimonjr/mathts-functions';
+import {
+  factory_compatBridge,
+  numeric,
+  type BridgeMatrix,
+  type sparse as FactorySparse,
+} from '@danielsimonjr/mathts-functions';
+import type {
+  CollectionMatrix,
+  CompatMatrixFactory,
+  MathCollection,
+  MathScalarType,
+  MatrixStorageFormat,
+} from './collection-types.js';
 import {
   SparseMatrix as NativeSparseMatrix,
   isDenseMatrix,
@@ -151,9 +167,15 @@ export function withMatrixConstructorSignatures<T extends (...args: never[]) => 
 export function createCompatMatrixFactory(
   factoryMatrix: MatrixFn,
   ctors: CompatMatrixCtors
-): MatrixFn {
+): CompatMatrixFactory {
   const { DenseMatrix, SparseMatrix } = ctors;
-  const wrapped: MatrixFn = function compatMatrix(...args: unknown[]): unknown {
+  function compatMatrix(format?: MatrixStorageFormat): CollectionMatrix;
+  function compatMatrix<T extends MathScalarType>(
+    data: MathCollection<T>,
+    format?: MatrixStorageFormat
+  ): CollectionMatrix<T>;
+  function compatMatrix(data?: unknown, format?: string, datatype?: string): BridgeMatrix;
+  function compatMatrix(...args: unknown[]): unknown {
     const data = args[0];
     const format = args[1];
     const datatype = typeof args[2] === 'string' ? args[2] : undefined;
@@ -210,8 +232,8 @@ export function createCompatMatrixFactory(
       return promoteMatrix(factoryMatrix(data, format, datatype), ctors, datatype);
     }
     return promoteMatrix(factoryMatrix(data, format), ctors);
-  };
-  return wrapped;
+  }
+  return compatMatrix;
 }
 
 /**
@@ -220,7 +242,7 @@ export function createCompatMatrixFactory(
 export function createCompatSparseFactory(
   factorySparse: SparseFn,
   ctors: CompatMatrixCtors
-): SparseFn {
+): typeof FactorySparse {
   const { SparseMatrix } = ctors;
   const typed = /* #__PURE__ */ factory_compatBridge.createCompatTyped();
   typed.addTypes([{ name: 'identifier', test: isMathjsIdentifierValue }], 'string');
@@ -242,10 +264,20 @@ export function createCompatSparseFactory(
     return promoteMatrix(factorySparse(data), ctors);
   }
 
-  return typed('sparse', {
+  const impl = typed('sparse', {
     '': () => fromData([]),
     string: (datatype: string) => fromData([], datatype),
     'Array | Matrix': fromData,
     'Array | Matrix, string': fromData,
   });
+
+  function sparse(
+    data: NativeDenseInstance | NativeSparseInstance,
+    datatype?: undefined
+  ): NativeSparseInstance;
+  function sparse(data?: unknown, datatype?: string): BridgeMatrix;
+  function sparse(...args: unknown[]): unknown {
+    return Reflect.apply(impl, undefined, args);
+  }
+  return withTypedSurface(sparse, impl);
 }

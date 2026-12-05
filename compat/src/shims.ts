@@ -190,7 +190,7 @@ type CompatFraction = CompatFractionFn;
  * returned unchanged (#1033), and a BigNumber, a bigint, null, an object `{ n, d }`, a Unit, an
  * Array and a Matrix convert, as in mathjs.
  */
-export const fraction = compatFractionFnExport as CompatFraction;
+export const fraction: CompatFraction = compatFractionFnExport;
 
 const compatBignumber = /* #__PURE__ */ withNamedTypedErrors(
   /* #__PURE__ */ factory_compatBridge.compatFactoryExports().createBignumber({
@@ -256,20 +256,20 @@ function isCompatBridgeMatrix(x: unknown): boolean {
  */
 const _compatMatrixImpl = createCompatMatrixFactory((...args: unknown[]) => {
   if (args.length === 1 && Array.isArray(args[0])) {
-    return _factoryMatrix(sanitizeSparseNestedInput(args[0] as unknown[][]));
+    return _factoryMatrix(sanitizeSparseNestedInput(args[0]));
   }
-  return (_factoryMatrix as (...a: unknown[]) => unknown)(...args);
+  return Reflect.apply(_factoryMatrix, undefined, args);
 }, compatMatrixConstructors);
 
 const _compatSparseImpl = createCompatSparseFactory((...args: unknown[]) => {
   if (args.length >= 1 && Array.isArray(args[0])) {
-    return _factorySparse(sanitizeSparseNestedInput(args[0] as unknown[][]));
+    return _factorySparse(sanitizeSparseNestedInput(args[0]));
   }
-  return (_factorySparse as (...a: unknown[]) => unknown)(...args);
+  return Reflect.apply(_factorySparse, undefined, args);
 }, compatMatrixConstructors);
 
-export const matrix = setFunctionMetadata(
-  withTypedSurface(_compatMatrixImpl as unknown as CompatMatrixFactory, _factoryMatrix),
+export const matrix: CompatMatrixFactory = setFunctionMetadata(
+  withTypedSurface(_compatMatrixImpl, _factoryMatrix),
   'length',
   2
 );
@@ -277,14 +277,7 @@ export const matrix = setFunctionMetadata(
 /**
  * Create a sparse matrix (mathjs-compatible)
  */
-function sparseImpl(...args: unknown[]): BridgeMatrix {
-  return _compatSparseImpl(...args) as BridgeMatrix;
-}
-export const sparse: typeof _factorySparse = setFunctionMetadata(
-  withTypedSurface(sparseImpl as unknown as typeof _factorySparse, _compatSparseImpl),
-  'length',
-  2
-);
+export const sparse: typeof _factorySparse = setFunctionMetadata(_compatSparseImpl, 'length', 2);
 
 /**
  * One-argument shim with the same number fast path as `add` (#735, #889). A number

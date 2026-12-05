@@ -98,30 +98,6 @@ export const compatFractionFn = typed('fraction', {
 
 const fractionTyped = compatFractionFn;
 
-const fractionDispatch = function fraction(
-  this: unknown,
-  value: unknown,
-  _denominator: unknown
-): unknown {
-  if (arguments.length === 1 && isMathjsFraction(value)) {
-    return value;
-  }
-  if (arguments.length === 1 && isBigNumberLike(value) && !isOwnBigNumber(value)) {
-    return new Fraction((value as { toString(): string }).toString()) as MathjsFraction;
-  }
-  try {
-    return Reflect.apply(fractionTyped, this, arguments);
-  } catch (error) {
-    throw toMathjsTypedError(error, fractionTyped, arguments, () => undefined);
-  }
-};
-
-/** mathjs `fraction` export with immutability passthrough. */
-export const compatFractionFnExport = Object.assign(
-  fractionDispatch,
-  fractionTyped
-) as CompatFractionFn;
-
 /** mathjs `fraction` export with the typed factory signatures. */
 type FractionScalar = number | string | bigint | boolean | null | BigNumber;
 
@@ -135,3 +111,29 @@ export type CompatFractionFn = {
   (numerator: bigint, denominator: bigint): MathjsFraction;
   (values: FractionScalar[]): MathjsFraction[];
 } & typeof fractionTyped;
+
+function fraction(value: NativeFraction): NativeFraction;
+function fraction(value: mathjsFractionClass): mathjsFractionClass;
+function fraction(value: UnitInstance): UnitInstance;
+function fraction(
+  value: FractionScalar | { n: number | bigint; d: number | bigint }
+): MathjsFraction;
+function fraction(numerator: number, denominator: number): MathjsFraction;
+function fraction(numerator: bigint, denominator: bigint): MathjsFraction;
+function fraction(values: FractionScalar[]): MathjsFraction[];
+function fraction(this: unknown, value: unknown, _denominator?: unknown): unknown {
+  if (arguments.length === 1 && isMathjsFraction(value)) {
+    return value;
+  }
+  if (arguments.length === 1 && isBigNumberLike(value) && !isOwnBigNumber(value)) {
+    return new Fraction(String(value));
+  }
+  try {
+    return Reflect.apply(fractionTyped, this, arguments);
+  } catch (error) {
+    throw toMathjsTypedError(error, fractionTyped, arguments, () => undefined);
+  }
+}
+
+/** mathjs `fraction` export with immutability passthrough. */
+export const compatFractionFnExport: CompatFractionFn = Object.assign(fraction, fractionTyped);

@@ -113,11 +113,11 @@ export function bindSparseCellZeroTest(isZero: (value: unknown) => unknown): voi
 }
 
 /** Drop structural zeros from a dense 2-D nest before the native sparse constructor runs. */
-export function sanitizeDenseSparseInput(data: unknown[][]): unknown[][] {
+export function sanitizeDenseSparseInput(data: unknown[]): unknown[] {
   return data.map((row) => {
     if (!Array.isArray(row)) {
       assertSparseCellStorable(row);
-      return isSparseStructuralZero(row) ? (undefined as unknown as unknown[]) : row;
+      return isSparseStructuralZero(row) ? undefined : row;
     }
     return row.map((cell) => {
       assertSparseCellStorable(cell);
