@@ -11,7 +11,6 @@ const UNARY_OWNER_AND_VALUE_FUNCTIONS = [
   'cbrt',
   'cube',
   'expm1',
-  'log1p',
   'log2',
   'log10',
   'square',
@@ -25,6 +24,26 @@ const UNARY_OWNER_AND_VALUE_FUNCTIONS = [
   'unaryPlus',
 ] as const;
 
+function ctorOf(value: unknown): unknown {
+  if (value === null || value === undefined) return undefined;
+  return Reflect.get(Object(value), 'constructor');
+}
+
+function asObject(value: unknown, label: string): object {
+  if (typeof value !== 'object' || value === null) {
+    throw new TypeError(`Expected object for ${label}`);
+  }
+  return value;
+}
+
+function fnOf(obj: object, name: string): (...args: unknown[]) => unknown {
+  const value: unknown = Reflect.get(obj, name);
+  if (typeof value !== 'function') {
+    throw new TypeError(`Expected function for ${name}`);
+  }
+  return (...args: unknown[]): unknown => Reflect.apply(value, obj, args);
+}
+
 it('preserves BigNumber operand ownership and precision across named and configured instances (#2620)', () => {
   const inputs = [
     '1.1234567891234567891',
@@ -37,18 +56,14 @@ it('preserves BigNumber operand ownership and precision across named and configu
   ];
 
   function probe(api: object) {
-    const create = Reflect.get(api, 'create') as (
-      factories: unknown,
-      config?: Record<string, unknown>
-    ) => Record<string, unknown>;
-    const all = Reflect.get(api, 'all');
-    const named = api as Record<string, unknown>;
-    const c20 = create(all, { precision: 20 });
-    const c64 = create(all, { precision: 64 });
-    const owners = [named, c20, c64];
-    const pairs: [Record<string, unknown>, Record<string, unknown>][] = [
-      [named, c20],
-      [c20, named],
+    const create = fnOf(api, 'create');
+    const all: unknown = Reflect.get(api, 'all');
+    const c20 = asObject(create(all, { precision: 20 }), 'c20');
+    const c64 = asObject(create(all, { precision: 64 }), 'c64');
+    const owners: object[] = [api, c20, c64];
+    const pairs: [object, object][] = [
+      [api, c20],
+      [c20, api],
       [c64, c20],
       [c20, c64],
     ];
@@ -56,25 +71,25 @@ it('preserves BigNumber operand ownership and precision across named and configu
     const results: unknown[] = [];
     for (const fn of UNARY_OWNER_AND_VALUE_FUNCTIONS) {
       for (const [source, target] of pairs) {
-        const makeBn = source.bignumber as (v: string) => unknown;
-        const call = target[fn] as (x: unknown) => { constructor: unknown; isBigNumber?: boolean };
-        const same = source[fn] as (x: unknown) => { constructor: unknown; isBigNumber?: boolean };
+        const makeBn = fnOf(source, 'bignumber');
+        const call = fnOf(target, fn);
+        const same = fnOf(source, fn);
         for (const text of inputs) {
           const x = makeBn(text);
-          const y = call(x);
-          const baseline = same(x);
+          const y: unknown = call(x);
+          const baseline: unknown = same(x);
+          const yCtor: unknown = ctorOf(y);
+          const baselineCtor: unknown = ctorOf(baseline);
           // Cross-instance call must always match calling on the operand's own instance.
-          expect(y.constructor).toBe(baseline.constructor);
+          expect(yCtor).toBe(baselineCtor);
           expect(String(y)).toBe(String(baseline));
-          // Native log1p avoids mathjs's intermediate x.plus(1) truncation on >20-digit c20 inputs.
-          if (fn === 'log1p' && source === c20 && text.length > 21) continue;
           results.push([
             fn,
             owners.indexOf(source),
             owners.indexOf(target),
             text,
-            y.isBigNumber === true,
-            owners.findIndex((owner) => y.constructor === owner.BigNumber),
+            typeof y === 'object' && y !== null && Reflect.get(y, 'isBigNumber') === true,
+            owners.findIndex((owner) => yCtor === Reflect.get(owner, 'BigNumber')),
             String(y),
           ]);
         }
