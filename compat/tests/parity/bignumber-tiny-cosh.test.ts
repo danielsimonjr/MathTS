@@ -123,3 +123,61 @@ it('rounds tiny atanh outward or to the input at the operand precision', () => {
     }
   }
 });
+
+it('rounds tiny finite cos in the operand class across all rounding modes', () => {
+  const a = compat.create(compat.all, { precision: 3 });
+  const b = mathjs.create(mathjs.all, { precision: 3 });
+  for (const precision of [1, 7, 16, 64, 1000]) {
+    for (const rounding of [0, 1, 2, 3, 4, 5, 6, 7, 8] as const) {
+      const settings = { precision, rounding, toExpPos: 0 };
+      const A = a.BigNumber.clone(settings);
+      const B = Reflect.get(b, 'BigNumber').clone(settings);
+      const e = -Math.ceil(precision / 2) - 1;
+      for (const sign of ['', '-']) {
+        const t = sign + '9.99999e' + e;
+        const expected = b.cos(new B(t));
+        const spy = vi.spyOn(Decimal.prototype, 'cos');
+        try {
+          const z = Reflect.apply(a.cos, a, [new A(t)]) as InstanceType<typeof A>;
+          expect([z.valueOf(), z.constructor]).toEqual([expected.valueOf(), A]);
+          const predecessor = '0.' + '9'.repeat(precision);
+          const exact = rounding === 1 || rounding === 3 ? predecessor : '1';
+          expect(z.valueOf()).toBe(new A(exact).valueOf());
+          expect(spy).not.toHaveBeenCalled();
+        } finally {
+          spy.mockRestore();
+        }
+      }
+    }
+  }
+});
+
+it('keeps the regular cos formula above the tiny interval, for custom bounds, and above the pi table', () => {
+  const a = compat.create(compat.all),
+    b = mathjs.create(mathjs.all);
+  for (const [s, precision, minE] of [
+    ['-3e-3', 7, -9e15],
+    ['-1e-5', 7, -20],
+  ] as const) {
+    const settings = { precision, rounding: 4, minE } as const;
+    const A = a.BigNumber.clone(settings),
+      B = Reflect.get(b, 'BigNumber').clone(settings);
+    const expected = b.cos(new B(s)).valueOf();
+    const spy = vi.spyOn(Decimal.prototype, 'cos');
+    try {
+      expect((Reflect.apply(a.cos, a, [new A(s)]) as InstanceType<typeof A>).valueOf()).toBe(
+        expected
+      );
+      expect(spy).toHaveBeenCalled();
+    } finally {
+      spy.mockRestore();
+    }
+  }
+  const highPrec = { precision: 1020 } as const;
+  const AHigh = a.BigNumber.clone(highPrec);
+  const BHigh = Reflect.get(b, 'BigNumber').clone(highPrec);
+  expect(() => b.cos(new BHigh('1e-600'))).toThrow('[DecimalError] Precision limit exceeded');
+  expect(() => Reflect.apply(a.cos, a, [new AHigh('1e-600')])).toThrow(
+    '[DecimalError] Precision limit exceeded'
+  );
+});

@@ -319,20 +319,23 @@ export function createCompatBigNumberTrigWrap(
     }
     const atanh = compute === COMPAT_BIGNUMBER_TRIG.atanh;
     const cosh = compute === COMPAT_BIGNUMBER_TRIG.cosh;
+    const cos = compute === COMPAT_BIGNUMBER_TRIG.cos;
     if (
-      (cosh || atanh || compute === COMPAT_BIGNUMBER_TRIG.sinh) &&
+      (cos || cosh || atanh || compute === COMPAT_BIGNUMBER_TRIG.sinh) &&
       operand instanceof CompatBigNumber &&
       operand.e < 0
     ) {
       const { rounding, minE, maxE } = operandCtor as typeof CompatBigNumber;
-      // For |x| < 1, 0 < cosh(x) - 1 < x². Here x² < 10^-precision,
-      // well below half the distance to the next representable number above one.
+      // For |x| < 1, 0 < cosh(x) - 1 < x² and 0 < 1 - cos(x) < x²/2.
+      // Here x² < 10^-precision, well below half the distance to the adjacent representable value.
       if (
         minE === -9e15 &&
         maxE === 9e15 &&
         // Keep the reduced argument and its first two even powers inside Decimal's range.
         4 * (operand.e - 10) > minE &&
         operandPrec + operand.significantDigits() + 4 <= 1e9 &&
+        // Decimal's cos reduces via its pi table and throws above its precision limit.
+        (!cos || operandPrec <= 1000) &&
         isValidInstancePrecision(operandPrec) &&
         isValidInstancePrecision(instancePrec) &&
         Number.isInteger(rounding) &&
@@ -341,7 +344,12 @@ export function createCompatBigNumberTrigWrap(
         Number.isFinite(Number(text)) &&
         2 * (NativeBigNumber.from(text).e + 1) <= -operandPrec
       ) {
-        const center = new resultCtor(cosh ? 1 : text);
+        const center = new resultCtor(cos || cosh ? 1 : text);
+        if (cos) {
+          if (rounding !== 1 && rounding !== 3) return center;
+          const ulp = new resultCtor('1e-' + operandPrec);
+          if (!ulp.isZero()) return center.sub(ulp);
+        }
         // For |x| < 1, |sinh(x)-x| <= (sinh(1)-1)|x|³ < 0.18|x|³.
         // Under the shared bound this is below half an ulp of a fitting x.
         // Decimal evaluates at most two coefficient words without argument reduction.
