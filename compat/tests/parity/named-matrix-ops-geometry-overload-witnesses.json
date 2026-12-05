@@ -1,0 +1,131 @@
+{
+  "rotationMatrix": {
+    "": [],
+    "string": [62],
+    "number": [54],
+    "BigNumber": [58],
+    "Complex": [8],
+    "Unit": [29],
+    "number,string": [54, 62],
+    "BigNumber,string": [58, 62],
+    "Complex,string": [8, 62],
+    "Unit,string": [29, 62],
+    "number,Array": [54, 73],
+    "BigNumber,Array": [58, 73],
+    "Complex,Array": [8, 73],
+    "Unit,Array": [29, 73],
+    "number,Matrix": [54, 76],
+    "BigNumber,Matrix": [58, 76],
+    "Complex,Matrix": [8, 76],
+    "Unit,Matrix": [29, 76],
+    "number,Array,string": [54, 73, 62],
+    "BigNumber,Array,string": [58, 73, 62],
+    "Complex,Array,string": [8, 73, 62],
+    "Unit,Array,string": [29, 73, 62],
+    "number,Matrix,string": [54, 76, 62],
+    "BigNumber,Matrix,string": [58, 76, 62],
+    "Complex,Matrix,string": [8, 76, 62],
+    "Unit,Matrix,string": [29, 76, 62]
+  },
+  "rotate": {
+    "Array,BigNumber": [14, 58],
+    "Array,Complex": [14, 8],
+    "Array,Unit": [14, 29],
+    "Matrix,BigNumber": [27, 58],
+    "Matrix,Complex": [27, 8],
+    "Matrix,Unit": [27, 29],
+    "Array,number,Array": [73, 54, 75],
+    "Array,number,Matrix": [73, 54, 78],
+    "Array,BigNumber,Array": [73, 58, 75],
+    "Array,BigNumber,Matrix": [73, 58, 78],
+    "Array,Complex,Array": [73, 8, 75],
+    "Array,Complex,Matrix": [73, 8, 78],
+    "Array,Unit,Array": [73, 29, 75],
+    "Array,Unit,Matrix": [73, 29, 78],
+    "Matrix,number,Array": [76, 54, 75],
+    "Matrix,number,Matrix": [76, 54, 78],
+    "Matrix,BigNumber,Array": [76, 58, 75],
+    "Matrix,BigNumber,Matrix": [76, 58, 78],
+    "Matrix,Complex,Array": [76, 8, 75],
+    "Matrix,Complex,Matrix": [76, 8, 78],
+    "Matrix,Unit,Array": [76, 29, 75],
+    "Matrix,Unit,Matrix": [76, 29, 78]
+  },
+  "kron": {
+    "Matrix,Matrix": [16, 16],
+    "Matrix,Array": [16, 15],
+    "Array,Matrix": [15, 16],
+    "Array,Array": [15, 15]
+  },
+  "cross": {
+    "Matrix,Matrix": [76, 77],
+    "Matrix,Array": [76, 74],
+    "Array,Matrix": [73, 77],
+    "Array,Array": [73, 74]
+  },
+  "dot": {
+    "Array,Array": [14, 14],
+    "Array,DenseMatrix": [14, 27],
+    "DenseMatrix,Array": [27, 14],
+    "DenseMatrix,DenseMatrix": [27, 27],
+    "SparseMatrix,SparseMatrix": [79, 79]
+  },
+  "trace": {
+    "Array": [15],
+    "SparseMatrix": [17],
+    "DenseMatrix": [16],
+    "any": [0]
+  },
+  "det": {
+    "any": [0],
+    "Array": [15],
+    "Matrix": [16]
+  },
+  "inv": {
+    "Array": [15],
+    "Matrix": [16],
+    "any": [0]
+  },
+  "pinv": {
+    "Array": [15],
+    "Matrix": [16],
+    "any": [0]
+  },
+  "norm": {
+    "number": [0],
+    "Complex": [8],
+    "BigNumber": [4],
+    "boolean": [10],
+    "Array": [14],
+    "Matrix": [27],
+    "Array,BigNumber": [81, 57],
+    "Array,string": [15, 80],
+    "Matrix,BigNumber": [82, 57],
+    "Matrix,string": [16, 80]
+  },
+  "distance": {
+    "Array,Array,Array": [83, 84, 85],
+    "Object,Object,Object": [99, 100, 101],
+    "Array,Array": [14, 65],
+    "Object,Object": [97, 98],
+    "Array": [15]
+  },
+  "intersect": {
+    "Array,Array,Array": [91, 92, 93],
+    "Array,Array,Array,Array": [83, 86, 85, 84],
+    "Matrix,Matrix,Matrix": [94, 95, 96],
+    "Matrix,Matrix,Matrix,Matrix": [87, 90, 89, 88]
+  },
+  "diff": {
+    "Array": [14],
+    "Matrix": [27],
+    "Array,BigNumber": [15, 58],
+    "Matrix,BigNumber": [16, 58]
+  },
+  "cumsum": {
+    "Array": [14],
+    "Matrix": [27],
+    "Array,BigNumber": [15, 58],
+    "Matrix,BigNumber": [16, 58]
+  }
+}
