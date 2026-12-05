@@ -10,6 +10,7 @@ import expLogPowerWitnesses from './named-exp-log-power-overload-witnesses.json'
 import gcdLcmUnaryWitnesses from './named-gcd-lcm-unary-overload-witnesses.json' with { type: 'json' };
 import logicalTrigWitnesses from './named-logical-trig-overload-witnesses.json' with { type: 'json' };
 import matrixConstructWitnesses from './named-matrix-construct-overload-witnesses.json' with { type: 'json' };
+import matrixOpsGeometryWitnesses from './named-matrix-ops-geometry-overload-witnesses.json' with { type: 'json' };
 import witnesses from './named-overload-witnesses.json' with { type: 'json' };
 import predicatesComplexWitnesses from './named-predicates-complex-overload-witnesses.json' with { type: 'json' };
 import relationalWitnesses from './named-relational-overload-witnesses.json' with { type: 'json' };
@@ -94,7 +95,8 @@ const operandWitnesses = mergeOperandWitnesses(
   relationalWitnesses,
   gcdLcmUnaryWitnesses,
   logicalTrigWitnesses,
-  matrixConstructWitnesses
+  matrixConstructWitnesses,
+  matrixOpsGeometryWitnesses
 );
 
 const WITNESS_OPERANDS: ReadonlyArray<(L: SweepLib) => unknown> = [
@@ -161,6 +163,35 @@ const WITNESS_OPERANDS: ReadonlyArray<(L: SweepLib) => unknown> = [
   () => () => 1,
   (L) => L.index(0, 1),
   () => 'ab',
+  () => [1, 0, 0],
+  () => [0, 1, 0],
+  () => [0, 0, 1],
+  (L) => L.matrix([1, 0, 0]),
+  (L) => L.matrix([0, 1, 0]),
+  (L) => L.matrix([0, 0, 1]),
+  (L) => L.matrix([[6], [4]], 'sparse'),
+  () => 'fro',
+  () => [[[1]]],
+  (L) => L.matrix([[[1]]]),
+  () => [0, 0],
+  () => [1, 0],
+  () => [0, 1],
+  () => [1, 1],
+  (L) => L.matrix([0, 0]),
+  (L) => L.matrix([1, 0]),
+  (L) => L.matrix([0, 1]),
+  (L) => L.matrix([1, 1]),
+  () => [0, 0, 0],
+  () => [1, 1, 1],
+  () => [0, 0, 1, 1],
+  (L) => L.matrix([0, 0, 0]),
+  (L) => L.matrix([1, 1, 1]),
+  (L) => L.matrix([0, 0, 1, 1]),
+  () => ({ pointOneX: 0, pointOneY: 0 }),
+  () => ({ pointTwoX: 3, pointTwoY: 4 }),
+  () => ({ pointX: 0, pointY: 0 }),
+  () => ({ lineOnePtX: 1, lineOnePtY: 0 }),
+  () => ({ lineTwoPtX: 0, lineTwoPtY: 1 }),
 ];
 
 it.each([
@@ -302,6 +333,20 @@ it.each([
   ['matrixFromColumns', 2],
   ['matrixFromRows', 2],
   ['getMatrixDataType', 2],
+  ['rotationMatrix', 26],
+  ['rotate', 22],
+  ['kron', 4],
+  ['cross', 4],
+  ['dot', 5],
+  ['trace', 4],
+  ['det', 3],
+  ['inv', 3],
+  ['pinv', 3],
+  ['norm', 10],
+  ['distance', 5],
+  ['intersect', 4],
+  ['diff', 4],
+  ['cumsum', 4],
 ] as const)('matches pinned %s overloads through named and default bindings', (name, count) => {
   const cases = Object.entries(operandWitnesses[name] ?? {});
   expect(cases).toHaveLength(count);
