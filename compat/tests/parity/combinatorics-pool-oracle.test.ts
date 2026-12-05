@@ -82,3 +82,67 @@ it('matches the rounding and cached decimal results of the Stirling recurrence',
     }
   }
 });
+
+it('preserves Stirling BigNumber cache above 10,000 cells across precision, maxE, and mutation', () => {
+  const actual = compat.create(compat.all, { precision: 12 });
+  const expected = oracle.create(oracle.all, { precision: 12 });
+
+  const first = actual.stirlingS2(actual.bignumber(125), actual.bignumber(79));
+  const refFirst = expected.stirlingS2(expected.bignumber(125), expected.bignumber(79));
+  expect(String(first)).toBe(String(refFirst));
+
+  actual.config({ precision: 7 });
+  expected.config({ precision: 7 });
+
+  const second = actual.stirlingS2(actual.bignumber(125), actual.bignumber(79));
+  const refSecond = expected.stirlingS2(expected.bignumber(125), expected.bignumber(79));
+  expect(second).toBe(first);
+  expect(String(second)).toBe(String(refSecond));
+
+  const neighbor = actual.stirlingS2(actual.bignumber(126), actual.bignumber(79));
+  const refNeighbor = expected.stirlingS2(expected.bignumber(126), expected.bignumber(79));
+  expect(String(neighbor)).toBe(String(refNeighbor));
+
+  const intermediate = actual.stirlingS2(actual.bignumber(124), actual.bignumber(78));
+  const refIntermediate = expected.stirlingS2(expected.bignumber(124), expected.bignumber(78));
+  expect(String(intermediate)).toBe(String(refIntermediate));
+
+  actual.BigNumber.config({ maxE: 50 });
+  const expectedBigNumber: unknown = Reflect.get(expected, 'BigNumber');
+  if (typeof expectedBigNumber === 'function' && 'config' in expectedBigNumber) {
+    const configFn: unknown = Reflect.get(expectedBigNumber, 'config');
+    if (typeof configFn === 'function') {
+      configFn.call(expectedBigNumber, { maxE: 50 });
+    }
+  }
+  const unclamped = actual.stirlingS2(actual.bignumber(123), actual.bignumber(77));
+  const refUnclamped = expected.stirlingS2(expected.bignumber(123), expected.bignumber(77));
+  expect(String(unclamped)).toBe(String(refUnclamped));
+  expect(typeof unclamped === 'object' && unclamped !== null).toBe(true);
+  if (typeof unclamped === 'object' && unclamped !== null) {
+    expect(Reflect.get(unclamped, 'e')).toBeGreaterThan(50);
+  }
+
+  const mutActual = compat.create(compat.all, { precision: 12 });
+  const mutExpected = oracle.create(oracle.all, { precision: 12 });
+  const cell = mutActual.stirlingS2(mutActual.bignumber(125), mutActual.bignumber(79));
+  const refCell = mutExpected.stirlingS2(mutExpected.bignumber(125), mutExpected.bignumber(79));
+  expect(typeof cell === 'object' && cell !== null).toBe(true);
+  if (
+    typeof cell === 'object' &&
+    cell !== null &&
+    typeof refCell === 'object' &&
+    refCell !== null
+  ) {
+    const digits: unknown = Reflect.get(cell, 'd');
+    const refDigits: unknown = Reflect.get(refCell, 'd');
+    expect(Array.isArray(digits) && Array.isArray(refDigits)).toBe(true);
+    if (Array.isArray(digits) && Array.isArray(refDigits)) {
+      digits[0] = (typeof digits[0] === 'number' ? digits[0] : 0) + 1;
+      refDigits[0] = (typeof refDigits[0] === 'number' ? refDigits[0] : 0) + 1;
+    }
+  }
+  expect(String(mutActual.stirlingS2(mutActual.bignumber(126), mutActual.bignumber(79)))).toBe(
+    String(mutExpected.stirlingS2(mutExpected.bignumber(126), mutExpected.bignumber(79)))
+  );
+});
