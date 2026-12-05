@@ -5,6 +5,7 @@ import { expect, it } from 'vitest';
 import { describeValue, OPERANDS, type SweepLib } from './arithmetic-bitwise-sweep.js';
 import arithmeticWitnesses from './named-arithmetic-overload-witnesses.json' with { type: 'json' };
 import expLogPowerWitnesses from './named-exp-log-power-overload-witnesses.json' with { type: 'json' };
+import gcdLcmUnaryWitnesses from './named-gcd-lcm-unary-overload-witnesses.json' with { type: 'json' };
 import witnesses from './named-overload-witnesses.json' with { type: 'json' };
 import relationalWitnesses from './named-relational-overload-witnesses.json' with { type: 'json' };
 import { show, type HarnessInstance } from './oracle.js';
@@ -61,35 +62,80 @@ it('returns MathJS values for pinned named overload witnesses through both compa
   }
 });
 
-const operandWitnesses = {
-  ...arithmeticWitnesses,
-  ...expLogPowerWitnesses,
-  ...relationalWitnesses,
-};
+type OperandWitnessTable = Record<string, Record<string, number[]>>;
+
+function mergeOperandWitnesses(...tables: OperandWitnessTable[]): OperandWitnessTable {
+  const merged: OperandWitnessTable = {};
+  for (const table of tables) {
+    for (const [name, overloads] of Object.entries(table)) {
+      const target = (merged[name] ??= {});
+      for (const [key, indices] of Object.entries(overloads)) {
+        if (Object.hasOwn(target, key)) {
+          throw new Error(`Duplicate operand witness key: ${name}(${key})`);
+        }
+        target[key] = indices;
+      }
+    }
+  }
+  return merged;
+}
+
+const operandWitnesses = mergeOperandWitnesses(
+  arithmeticWitnesses,
+  expLogPowerWitnesses,
+  relationalWitnesses,
+  gcdLcmUnaryWitnesses
+);
+
+const WITNESS_OPERANDS: ReadonlyArray<(L: SweepLib) => unknown> = [
+  ...OPERANDS.map((operand) => operand.make),
+  (L) => L.unit('cm'),
+  (L) => [L.unit(5.2, 'cm'), L.unit(3.7, 'cm')],
+  (L) => L.matrix([L.unit(5.2, 'cm'), L.unit(3.7, 'cm')]),
+  (L) => L.matrix(['a', 'b']),
+  () => ['a', 'b'],
+  (L) =>
+    L.matrix(
+      [
+        [6, 4],
+        [2, 8],
+      ],
+      'sparse'
+    ),
+  () => [],
+  (L) => L.matrix([]),
+  (L) => L.matrix([], 'sparse'),
+  (L) => L.matrix([6, 4]),
+];
 
 it.each([
-  ['ceil', 21],
-  ['floor', 21],
-  ['fix', 22],
-  ['round', 26],
+  ['ceil', 30],
+  ['floor', 30],
+  ['fix', 31],
+  ['round', 35],
   ['bitAnd', 13],
   ['bitOr', 13],
   ['bitXor', 13],
-  ['bitNot', 4],
+  ['bitNot', 5],
   ['leftShift', 19],
   ['rightArithShift', 19],
-  ['rightLogShift', 12],
+  ['rightLogShift', 18],
   ['mod', 14],
   ['invmod', 6],
-  ['lcm', 12],
+  ['gcd', 37],
+  ['lcm', 35],
   ['xgcd', 2],
+  ['abs', 8],
+  ['sign', 8],
+  ['unaryMinus', 8],
+  ['unaryPlus', 10],
   ['exp', 3],
   ['expm1', 3],
   ['log', 4],
   ['log10', 6],
   ['log2', 6],
   ['log1p', 5],
-  ['nthRoot', 18],
+  ['nthRoot', 23],
   ['sqrt', 4],
   ['cbrt', 5],
   ['pow', 5],
@@ -98,7 +144,7 @@ it.each([
   ['dotPow', 14],
   ['nthRoots', 1],
   ['compare', 15],
-  ['compareText', 1],
+  ['compareText', 8],
   ['equal', 16],
   ['unequal', 12],
   ['larger', 17],
@@ -106,7 +152,7 @@ it.each([
   ['smaller', 17],
   ['smallerEq', 15],
 ] as const)('matches pinned %s overloads through named and default bindings', (name, count) => {
-  const cases = Object.entries(operandWitnesses[name]);
+  const cases = Object.entries(operandWitnesses[name] ?? {});
   expect(cases).toHaveLength(count);
   for (const [key, indices] of cases) {
     const label = `${name}(${key})`;
@@ -114,7 +160,7 @@ it.each([
     // Rebuild its operands on each surface so matrices and numeric objects have the right owner.
     const result = (surface: typeof mathjs | typeof compat | typeof compat.default) => {
       const lib = surface as unknown as SweepLib;
-      const args = indices.map((index) => OPERANDS[index].make(lib));
+      const args = indices.map((index) => WITNESS_OPERANDS[index](lib));
       const fn: unknown = name in surface ? Reflect.get(surface, name) : undefined;
       if (typeof fn !== 'function') throw new Error(`Missing function ${name}`);
       if (surface === mathjs) expect(oracleSignature(fn, args), label).toBe(key);
