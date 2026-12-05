@@ -990,20 +990,22 @@ for (const op of ['add', 'subtract', 'multiply', 'divide'] as const) {
       let ctor: typeof CompatBigNumber | undefined;
       let leftHole = hasSingleCoefficientHole(this.d);
       let rightHole = hasSingleCoefficientHole(right?.d);
-      if (right && (this.s === 1 || this.s === -1) && (right.s === 1 || right.s === -1)) {
+      if (
+        !leftHole &&
+        (this.s === 1 || this.s === -1) &&
+        hasValidLeadingCoefficientHole(this.d) &&
+        (!right || !right.d || isIntactFiniteWords(right.d, op === 'divide'))
+      ) {
+        leftHole = true;
+      } else if (
+        !rightHole &&
+        right &&
+        (right.s === 1 || right.s === -1) &&
+        hasValidLeadingCoefficientHole(right.d) &&
+        (!this.d || isIntactFiniteWords(this.d, op === 'divide'))
+      ) {
         ctor = this.constructor as typeof CompatBigNumber;
-        if (right.e >= ctor.minE && right.e <= ctor.maxE) {
-          if (
-            hasValidLeadingCoefficientHole(this.d) &&
-            isIntactFiniteWords(right.d, op === 'divide')
-          )
-            leftHole = true;
-          else if (
-            hasValidLeadingCoefficientHole(right.d) &&
-            isIntactFiniteWords(this.d, op === 'divide')
-          )
-            rightHole = true;
-        }
+        if (right.e >= ctor.minE && right.e <= ctor.maxE) rightHole = true;
       }
       if (!leftHole && !rightHole) return Reflect.apply(ordinary, this, [arg]);
       const Ctor = ctor ?? (this.constructor as typeof CompatBigNumber);
