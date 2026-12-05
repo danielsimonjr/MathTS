@@ -913,6 +913,13 @@ function patchCompatImmutableDensePrototype(
       immutableProto[key] = method;
     }
   }
+  if (typeof nativeProto._extreme === 'function') {
+    Object.defineProperty(immutableProto, '_extreme', {
+      value: nativeProto._extreme,
+      writable: true,
+      configurable: true,
+    });
+  }
   const nativeToJSON = nativeProto.toJSON as () => JsonTypeTag;
   immutableProto.toJSON = function (this: MatrixLike) {
     return compatJsonTag(nativeToJSON.call(this));
