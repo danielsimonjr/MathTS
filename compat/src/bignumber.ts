@@ -796,6 +796,16 @@ export function bindNamedBigNumber(constructor: CompatDecimalBigNumberCtor): voi
   namedBigNumber = constructor;
 }
 
+/** True when a unary BigNumber call returned a BigNumber owned by the operand's constructor. */
+export function keepsUnaryBigNumberOwner(args: readonly unknown[], result: unknown): boolean {
+  return (
+    args.length === 1 &&
+    isBigNumber(args[0]) &&
+    isBigNumber(result) &&
+    result.constructor === args[0].constructor
+  );
+}
+
 /** Give a native decimal result the compatibility display convention (deep). */
 export function compatDecimalResult(
   value: unknown,

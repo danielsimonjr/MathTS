@@ -15,6 +15,7 @@ import {
 } from './function-metadata.js';
 import { toMathjsError } from './error-mapping.js';
 import { isBigNumber } from '@danielsimonjr/mathts-core';
+import { keepsUnaryBigNumberOwner } from './bignumber.js';
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
 import { isDenseMatrix, isSparseMatrix } from '@danielsimonjr/mathts-matrix';
 import type { InstanceConfigScope } from './compat-bignumber-instance.js';
@@ -183,7 +184,7 @@ export interface InstanceAdoption {
  * BigNumber of the instance first.
  */
 const DECIMAL_JS_OPERAND_NAMES =
-  /^(?:(?:add|subtract)(?:Scalar)?|(?:multiply|divide)Scalar|dot(?:Multiply|Divide)|exp|sqrt)$/;
+  /^(?:(?:add|subtract)(?:Scalar)?|(?:multiply|divide)Scalar|dot(?:Multiply|Divide)|exp|expm1|sqrt|cbrt|cube|square|log(?:2|10))$/;
 
 /**
  * The function that the instance exposes for one name of {@link MATHJS_DISPATCH_NAMES}.
@@ -262,7 +263,8 @@ export function createMathjsDispatchFunction(
     } finally {
       callScope?.exit();
     }
-    return typeof result === 'object' && result !== null ? adopt.result(result) : result;
+    if (typeof result !== 'object' || result === null) return result;
+    return keepsUnaryBigNumberOwner(args, result) ? result : adopt.result(result);
   }
 
   /** Build the typed function and give the front its own properties. */
