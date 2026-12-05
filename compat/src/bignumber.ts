@@ -807,11 +807,7 @@ export function compatDecimalResult(
   // Keep each compat instance's BigNumber class (#1780 — do not re-wrap with another instance's ctor),
   // but upgrade plain module-level CompatBigNumber instances to the owning instance's BigNumber class.
   if (value instanceof CompatBigNumber) {
-    if (
-      (value.constructor === decimalPrototype.constructor ||
-        value.constructor === namedBigNumber) &&
-      value.constructor !== instanceCtor
-    ) {
+    if (value.constructor === decimalPrototype.constructor && value.constructor !== instanceCtor) {
       return new instanceCtor(compatDecimalText(value));
     }
     return value;

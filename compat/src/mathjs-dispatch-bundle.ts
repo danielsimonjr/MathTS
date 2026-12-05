@@ -183,7 +183,7 @@ export interface InstanceAdoption {
  * BigNumber of the instance first.
  */
 const DECIMAL_JS_OPERAND_NAMES =
-  /^(?:(?:add|subtract)(?:Scalar)?|(?:multiply|divide)Scalar|dot(?:Multiply|Divide)|exp|sqrt)$/;
+  /^(?:(?:add|subtract)(?:Scalar)?|(?:multiply|divide)Scalar|dot(?:Multiply|Divide)|exp|expm1|sqrt|cbrt|cube|square|log(?:1p|2|10))$/;
 
 /**
  * The function that the instance exposes for one name of {@link MATHJS_DISPATCH_NAMES}.
