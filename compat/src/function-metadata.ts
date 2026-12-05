@@ -49,6 +49,25 @@ export function defineLazyTypedSurface(target: object, resolve: () => object): v
   }
 }
 
+/** Wrap a lazy-typed function so `signatures` reflects as a writable data property. */
+export function withLazyTypedSurface<T extends object>(target: T, resolve: () => object): T {
+  defineLazyTypedSurface(target, resolve);
+  return new Proxy(target, {
+    getOwnPropertyDescriptor(fn, key) {
+      const descriptor = Reflect.getOwnPropertyDescriptor(fn, key);
+      if (key === 'signatures' && descriptor?.set === setLazySignatures) {
+        return {
+          configurable: true,
+          enumerable: descriptor.enumerable,
+          writable: true,
+          value: Reflect.get(fn, key),
+        };
+      }
+      return descriptor;
+    },
+  });
+}
+
 /**
  * Copies the name, length, prototype and own properties of `from` onto the wrapper `to`.
  * Keys that refuse redefinition stay as they are. Inverse hyperbolic wrappers

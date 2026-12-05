@@ -5,7 +5,7 @@
 import { isUnit } from '@danielsimonjr/mathts-core';
 import { withMathjsErrors } from './error-mapping.js';
 import { hasSparseArrayCells } from './sparse-structural-zero.js';
-import { defineLazyTypedSurface, setFunctionMetadata } from './function-metadata.js';
+import { setFunctionMetadata, withLazyTypedSurface } from './function-metadata.js';
 import { clone } from '@danielsimonjr/mathts-core/internal';
 import { factory_compatBridge, numeric } from '@danielsimonjr/mathts-functions';
 import {
@@ -133,13 +133,16 @@ export function withMatrixConstructorSignatures<T extends (...args: never[]) => 
   construct: T
 ): T {
   const matrix = setFunctionMetadata(
-    withMathjsErrors(construct.bind(undefined)),
+    withMathjsErrors(construct.bind(undefined) as T),
     'name',
     'matrix'
-  ) as MatrixFn;
+  );
   let typed: MatrixFn | undefined;
-  defineLazyTypedSurface(matrix, () => (typed ??= createMatrixTyped(matrix)));
-  return matrix as unknown as T;
+  return withLazyTypedSurface(
+    matrix,
+    () =>
+      (typed ??= createMatrixTyped((...args: unknown[]) => Reflect.apply(matrix, undefined, args)))
+  );
 }
 
 /**

@@ -1,5 +1,5 @@
 import { factory_compatBridge, type help as nativeHelp } from '@danielsimonjr/mathts-functions';
-import { defineLazyTypedSurface } from './function-metadata.js';
+import { withLazyTypedSurface } from './function-metadata.js';
 import { defaultInstanceObject } from './named-instance-exports.js';
 import * as namedExports from './public-exports.js';
 
@@ -23,11 +23,10 @@ export const help = /* #__PURE__ */ (() => {
   }
 
   let typedHelp: object | undefined;
-  defineLazyTypedSurface(help, () => {
+  return withLazyTypedSurface(help, () => {
     typedHelp ??= factory_compatBridge.createCompatTyped()('help', { any: help });
     return typedHelp;
-  });
-  return help as typeof nativeHelp;
+  }) as typeof nativeHelp;
 })();
 
 // MathJS 15.3.0's named functions that its help API recognizes by identity.
