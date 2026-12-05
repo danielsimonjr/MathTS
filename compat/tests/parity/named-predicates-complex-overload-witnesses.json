@@ -1,0 +1,154 @@
+{
+  "isNumeric": {
+    "number": [0],
+    "BigNumber": [4],
+    "bigint": [2],
+    "Fraction": [6],
+    "boolean": [10],
+    "Complex": [8],
+    "Unit": [9],
+    "string": [11],
+    "null": [13],
+    "undefined": [28],
+    "Node": [51],
+    "Array": [15],
+    "Matrix": [16]
+  },
+  "isNaN": {
+    "number": [0],
+    "BigNumber": [4],
+    "bigint": [2],
+    "Fraction": [6],
+    "Complex": [8],
+    "Unit": [9],
+    "Array": [15],
+    "Matrix": [16]
+  },
+  "isZero": {
+    "number": [0],
+    "BigNumber": [4],
+    "Complex": [8],
+    "Fraction": [6],
+    "bigint": [2],
+    "Unit": [9],
+    "Array": [15],
+    "Matrix": [16]
+  },
+  "isNegative": {
+    "number": [0],
+    "BigNumber": [4],
+    "bigint": [2],
+    "Fraction": [6],
+    "Unit": [9],
+    "Array": [15],
+    "Matrix": [16]
+  },
+  "isPositive": {
+    "number": [0],
+    "BigNumber": [4],
+    "bigint": [2],
+    "Fraction": [6],
+    "Unit": [9],
+    "Array": [15],
+    "Matrix": [16]
+  },
+  "isInteger": {
+    "number": [0],
+    "BigNumber": [4],
+    "bigint": [2],
+    "Fraction": [6],
+    "Array": [15],
+    "Matrix": [16]
+  },
+  "isBounded": {
+    "number": [0],
+    "BigNumber": [4],
+    "Complex": [8],
+    "bigint": [2],
+    "Fraction": [6],
+    "null": [13],
+    "undefined": [28],
+    "Unit": [9],
+    "Array": [15],
+    "Matrix": [16]
+  },
+  "isFinite": {
+    "Array": [15],
+    "Matrix": [16],
+    "any": [0]
+  },
+  "isPrime": {
+    "number": [0],
+    "bigint": [2],
+    "BigNumber": [4],
+    "Array": [15],
+    "Matrix": [16]
+  },
+  "hasNumericValue": {
+    "boolean": [10],
+    "string": [11],
+    "any": [0]
+  },
+  "nullish": {
+    "null,any": [13, 0],
+    "undefined,any": [28, 0],
+    "SparseMatrix,Array": [17, 15],
+    "SparseMatrix,Matrix": [17, 16],
+    "DenseMatrix,DenseMatrix": [16, 16],
+    "DenseMatrix,SparseMatrix": [16, 17],
+    "DenseMatrix,Array": [16, 15],
+    "Array,Array": [15, 15],
+    "Array,DenseMatrix": [15, 16],
+    "Array,SparseMatrix": [15, 17]
+  },
+  "typeOf": {
+    "any": [0]
+  },
+  "re": {
+    "number": [0],
+    "BigNumber": [4],
+    "Fraction": [6],
+    "Complex": [8],
+    "Array": [15],
+    "Matrix": [16]
+  },
+  "im": {
+    "number": [0],
+    "BigNumber": [4],
+    "Fraction": [6],
+    "Complex": [8],
+    "Array": [15],
+    "Matrix": [16]
+  },
+  "conj": {
+    "number": [0],
+    "BigNumber": [4],
+    "Fraction": [6],
+    "Complex": [8],
+    "Unit": [9],
+    "Array": [15],
+    "Matrix": [16]
+  },
+  "arg": {
+    "number": [0],
+    "BigNumber": [4],
+    "Complex": [8],
+    "Array": [15],
+    "Matrix": [16]
+  },
+  "den": {
+    "Fraction": [6],
+    "BigNumber": [4],
+    "Array": [15],
+    "Matrix": [16]
+  },
+  "num": {
+    "Fraction": [6],
+    "BigNumber": [4],
+    "Array": [15],
+    "Matrix": [16]
+  },
+  "clone": {
+    "any": [0]
+  }
+}

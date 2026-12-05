@@ -10,6 +10,7 @@ import expLogPowerWitnesses from './named-exp-log-power-overload-witnesses.json'
 import gcdLcmUnaryWitnesses from './named-gcd-lcm-unary-overload-witnesses.json' with { type: 'json' };
 import logicalTrigWitnesses from './named-logical-trig-overload-witnesses.json' with { type: 'json' };
 import witnesses from './named-overload-witnesses.json' with { type: 'json' };
+import predicatesComplexWitnesses from './named-predicates-complex-overload-witnesses.json' with { type: 'json' };
 import relationalWitnesses from './named-relational-overload-witnesses.json' with { type: 'json' };
 import { show, type HarnessInstance } from './oracle.js';
 import { oracleSignature } from './oracle-signature.js';
@@ -88,6 +89,7 @@ const operandWitnesses = mergeOperandWitnesses(
   arithmeticWitnesses,
   conversionsUnitsWitnesses,
   expLogPowerWitnesses,
+  predicatesComplexWitnesses,
   relationalWitnesses,
   gcdLcmUnaryWitnesses,
   logicalTrigWitnesses
@@ -135,6 +137,7 @@ const WITNESS_OPERANDS: ReadonlyArray<(L: SweepLib) => unknown> = [
   () => 'w4cu7',
   () => ({ definition: '2 cm' }),
   () => '2 cm',
+  (L) => L.parse('x + 1'),
 ];
 
 it.each([
@@ -238,6 +241,25 @@ it.each([
   ['hex', 4],
   ['oct', 4],
   ['bin', 4],
+  ['isNumeric', 13],
+  ['isNaN', 8],
+  ['isZero', 8],
+  ['isNegative', 7],
+  ['isPositive', 7],
+  ['isInteger', 6],
+  ['isBounded', 10],
+  ['isFinite', 3],
+  ['isPrime', 5],
+  ['hasNumericValue', 3],
+  ['nullish', 10],
+  ['typeOf', 1],
+  ['re', 6],
+  ['im', 6],
+  ['conj', 7],
+  ['arg', 5],
+  ['den', 4],
+  ['num', 4],
+  ['clone', 1],
 ] as const)('matches pinned %s overloads through named and default bindings', (name, count) => {
   const cases = Object.entries(operandWitnesses[name] ?? {});
   expect(cases).toHaveLength(count);

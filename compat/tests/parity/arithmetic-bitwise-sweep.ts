@@ -81,6 +81,7 @@ export interface SweepLib {
   complex(re: number, im: number): unknown;
   unit(value: unknown, name?: string): unknown;
   matrix(data: unknown, format?: string): unknown;
+  parse(expr: string): unknown;
   [name: string]: unknown;
 }
 
