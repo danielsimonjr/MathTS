@@ -2075,12 +2075,29 @@ export function createCompatInstance(
               ? allFactories.createPolynomialRoot(instance)
               : scopedMatrixDependency(key, raw)
           );
+  const NUMERIC_PREDICATE_KEYS = new Set([
+    'isBounded',
+    'isFinite',
+    'isInteger',
+    'isNaN',
+    'isNegative',
+    'isNumeric',
+    'isPositive',
+    'isPrime',
+    'isZero',
+  ]);
+  const CORE_DATA_KEYS = new Set([
+    'config',
+    'create',
+    'factory',
+    'ArgumentsError',
+    'DimensionError',
+    'IndexError',
+  ]);
+  const isTypeCheck = (key: string): boolean =>
+    key.startsWith('is') && !NUMERIC_PREDICATE_KEYS.has(key);
   const isLazy = (key: string, value: unknown): value is (...args: unknown[]) => unknown =>
-    typeof value === 'function' &&
-    key !== 'config' &&
-    key !== 'create' &&
-    key !== 'chain' &&
-    key !== 'format';
+    typeof value === 'function' && !CORE_DATA_KEYS.has(key) && !isTypeCheck(key);
 
   inheritedKeys.forEach((key, index) => {
     const value = flat[key];
@@ -2101,7 +2118,6 @@ export function createCompatInstance(
   });
 
   let registerParser: (() => void) | undefined;
-  let parserRegistered = false;
   for (const key of flatKeys) {
     if (!parityNames.has(key)) continue;
     if (key === 'true' || key === 'false' || key === 'null' || key === 'version') {
@@ -2111,75 +2127,61 @@ export function createCompatInstance(
     const readConstant = Object.hasOwn(constantReaders, key) ? constantReaders[key] : undefined;
     if (readConstant) {
       const initial = deferInvalidPrecision ? flat[key] : readConstant();
-      if (Object.hasOwn(constantFactories, key)) defineInstanceConstant(instance, key, initial);
-      else
-        Object.defineProperty(instance, key, {
-          value: initial,
-          writable: true,
-          enumerable: true,
-          configurable: true,
-        });
+      defineInstanceConstant(instance, key, initial);
       if (key !== 'Infinity' && key !== 'NaN') expressionConstants[key] = () => instance[key];
       continue;
     }
     const value = flat[key];
-    const stableAccessor = key === 'sort' || key === 'compareNatural';
     const waitsForParser = parserDependents.has(key);
     if (!waitsForParser && !isLazy(key, value)) {
-      Object.defineProperty(instance, key, {
-        value,
-        writable: true,
-        enumerable: true,
-        configurable: true,
-      });
-      continue;
-    }
-    // Lazy + memoized own key: the config-scoped wrapper is built on first access,
-    // then the accessor is replaced by a plain data property so `math.add === math.add`
-    // and later reads cost nothing. Assigning `math.add = ...` replaces it as before.
-    const raw = value;
-    let cached: unknown;
-    let initialized = false;
-    const replaceWith = (v: unknown): void => {
-      cached = v;
-      initialized = true;
-      // A frozen or sealed instance cannot be redefined; the closure cache then
-      // serves every later read (identity still holds).
-      if (stableAccessor || (waitsForParser && !parserRegistered) || !Object.isExtensible(instance))
-        return;
-      try {
+      if (CORE_DATA_KEYS.has(key) || isTypeCheck(key)) {
         Object.defineProperty(instance, key, {
-          value: v,
+          value,
           writable: true,
           enumerable: true,
           configurable: true,
         });
-      } catch {
-        /* non-configurable: keep serving from the closure */
+      } else {
+        defineInstanceConstant(instance, key, value);
       }
-    };
+      continue;
+    }
+    // Lazy + memoized own accessor: matches MathJS's `lazy()` descriptor both before
+    // and after first access so `Object.getOwnPropertyDescriptor` stays an accessor
+    // and V8 never transitions the instance into dictionary mode.
+    const raw = value;
+    let cached: unknown;
+    let initialized = false;
     Object.defineProperty(instance, key, {
       enumerable: true,
       configurable: true,
       get() {
         if (waitsForParser) registerParser?.();
-        if (cached === undefined && !(stableAccessor && initialized)) {
-          replaceWith(
+        if (!initialized) {
+          cached =
             !isLazy(key, raw) || SELF_SCOPED_FUNCTION_KEYS.has(key)
               ? raw
-              : buildWrapper(key, raw as (...args: unknown[]) => unknown)
-          );
-        } else if (waitsForParser && parserRegistered) {
-          replaceWith(cached);
+              : buildWrapper(key, raw as (...args: unknown[]) => unknown);
+          initialized = true;
         }
         return cached;
       },
-      set(v: unknown) {
+      set(this: object, v: unknown) {
+        if (this !== instance) {
+          Object.defineProperty(this, key, {
+            value: v,
+            writable: true,
+            enumerable: true,
+            configurable: true,
+          });
+          return;
+        }
         // A frozen instance is read-only, as for a data property.
         if (Object.isFrozen(instance)) {
           throw new TypeError(`Cannot assign to read only property '${key}' of object`);
         }
-        replaceWith(v);
+        cached = v;
+        initialized = true;
       },
     });
   }
@@ -2210,6 +2212,7 @@ export function createCompatInstance(
   instance.Complex = instanceSymbols.Complex;
   instance.ResultSet = resultSetOwner ?? allFactories.createResultSet({});
   flat.i = canonicalI;
+  defineInstanceConstant(instance, 'typed', undefined);
   wireMathjsInstanceApi(
     instance as Record<string, unknown>,
     currentConfig,
@@ -2306,7 +2309,6 @@ export function createCompatInstance(
   // Enable registration after wiring has finished reading the instance's parser.
   registerParser = () => {
     parseTyped.addConversion({ from: 'string', to: 'Node', convert: parse });
-    parserRegistered = true;
     registerParser = undefined;
   };
 
