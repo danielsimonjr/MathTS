@@ -1,1 +1,0 @@
-- Added native BigNumber remainder with explicit quotient rounding, including exact half-even ties and large exponent gaps.

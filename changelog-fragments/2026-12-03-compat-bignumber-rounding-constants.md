@@ -1,1 +1,0 @@
-- Exposed the rounding and Euclidean modulo constants on named and configured compatibility BigNumber constructors.
