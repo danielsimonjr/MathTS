@@ -69,7 +69,7 @@ function toNumber(fn: Function, value: unknown): number {
  *   line 84) and caller mutations to `.d` remain visible to later recurrence steps
  *   (`cache[m - 1][i]`, lines 94 and 99).
  */
-export function createRoundedStirlingS2(
+export function createCompatCachedStirlingS2(
   baseFactory: (deps: Record<string, unknown>) => unknown,
   deps: Record<string, unknown>
 ): unknown {
