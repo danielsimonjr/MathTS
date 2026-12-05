@@ -9,7 +9,7 @@ import { createDefaultCompatRegistry } from './compat-dispatch-registry.js';
 import { compatMatrixConstructors } from './instance-symbols.js';
 import { withMathjsComplexBinary } from './mathjs-complex.js';
 import { withCompatComplexResults } from './complex-results.js';
-import { defineLazyTypedSurface, setFunctionShape } from './function-metadata.js';
+import { setFunctionShape, withLazyTypedSurface } from './function-metadata.js';
 import { keepSurface } from './mathjs-parity-g02.js';
 
 const { createFreqz, createZpk2tf } = mathFunctions.factory_compatBridge.compatFactoryExports();
@@ -57,10 +57,9 @@ function lazySignalDispatch(name: 'freqz' | 'zpk2tf', invoke: SignalCall): () =>
     )(name, signalSignatures(name, invoke)) as SignalCall);
 }
 
-function withSignalSurface<T>(name: string, fn: T, resolve: () => SignalCall): T {
-  setFunctionShape(fn as object, name, 2);
-  defineLazyTypedSurface(fn as object, resolve);
-  return fn;
+function withSignalSurface<T extends object>(name: string, fn: T, resolve: () => SignalCall): T {
+  setFunctionShape(fn, name, 2);
+  return withLazyTypedSurface(fn, resolve);
 }
 
 const freqzDispatch = lazySignalDispatch('freqz', nativeCompatFreqz as SignalCall);

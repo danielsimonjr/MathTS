@@ -11,7 +11,7 @@ import { FRACTION_TO_BIGNUMBER_ERROR } from './fraction-conversion-diagnostic.js
  * dispatch, the `mad` result behavior, and the `expm` Matrix return).
  */
 
-import { defineLazyTypedSurface, setFunctionShape } from './function-metadata.js';
+import { setFunctionShape, withLazyTypedSurface } from './function-metadata.js';
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
 import { withNamedTypedErrors } from './error-mapping.js';
 import { compatDecimalAtan2Boundary } from './compat-bignumber-trig.js';
@@ -267,8 +267,7 @@ export function createCompatArg(
   function arg(_value: unknown, _options: unknown): unknown {
     return Reflect.apply(resolveDispatch(), undefined, arguments);
   }
-  defineLazyTypedSurface(arg, resolveDispatch);
-  return arg;
+  return withLazyTypedSurface(arg, resolveDispatch);
 }
 
 /** Wrap a function so every argument (and Array element) is converted first. */

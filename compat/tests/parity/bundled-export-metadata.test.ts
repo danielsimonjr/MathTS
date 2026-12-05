@@ -390,3 +390,25 @@ it('exposes named forwarded signatures as writable data properties', () => {
     expect(Object.keys(actual!.value), name).toEqual(Object.keys(expected!.value));
   }
 });
+
+it('matches MathJS signatures property descriptors on all named typed exports', () => {
+  let compared = 0;
+  const mismatches: string[] = [];
+  for (const [name, reference] of Object.entries(mathjs)) {
+    if (typeof reference !== 'function' || !('signatures' in reference)) continue;
+    compared++;
+    const actual = Object.getOwnPropertyDescriptor(Reflect.get(compat, name), 'signatures');
+    const expected = Object.getOwnPropertyDescriptor(reference, 'signatures');
+    if (
+      Boolean(actual?.get) !== Boolean(expected?.get) ||
+      Boolean(actual?.set) !== Boolean(expected?.set) ||
+      actual?.writable !== expected?.writable ||
+      actual?.enumerable !== expected?.enumerable ||
+      actual?.configurable !== expected?.configurable
+    ) {
+      mismatches.push(name);
+    }
+  }
+  expect(compared).toBe(240);
+  expect(mismatches).toEqual([]);
+});

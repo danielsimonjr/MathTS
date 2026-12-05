@@ -42,7 +42,7 @@ import type { BoundInstanceConfig } from './compat-types.js';
 export { moduleDefaults } from './named-compat-defaults.js';
 import { moduleDefaults } from './named-compat-defaults.js';
 import { instanceSymbols } from './instance-symbols.js';
-import { defineLazyTypedSurface, setFunctionMetadata } from './function-metadata.js';
+import { setFunctionMetadata, withLazyTypedSurface } from './function-metadata.js';
 import { withMathjsTypedArity, installBigintConversions } from './compat-typed-arity.js';
 import { arityDescriptor } from './constructors-without-new.js';
 import { namedMatrixOwners } from './named-matrix-constructors.js';
@@ -101,7 +101,7 @@ function forwardExpression(
     },
   }[name];
   if (name === 'evaluate' || name === 'compile' || name === 'parser') {
-    defineLazyTypedSurface(forward, () => getDefaultInstance()[name] as object);
+    return withLazyTypedSurface(forward, () => getDefaultInstance()[name] as object);
   }
   return forward;
 }
