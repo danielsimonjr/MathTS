@@ -172,12 +172,7 @@ function compatComplexImpl(re?: unknown, im?: unknown, ...rest: unknown[]): unkn
   return Reflect.apply(compatComplex, undefined, arguments);
 }
 
-const emptySignatures: TypedFunction['signatures'] = {};
-
-export const complex = withTypedSurface(
-  Object.assign(compatComplexImpl, { signatures: emptySignatures }),
-  compatComplex
-);
+export const complex = withTypedSurface(compatComplexImpl, compatComplex);
 
 /** Radius and angle in radians, as returned by a native complex value. */
 type CompatPolarCoordinates = ReturnType<Complex['toPolar']>;
@@ -286,43 +281,30 @@ export const matrix: CompatMatrixFactory = setFunctionMetadata(
  */
 export const sparse: typeof _factorySparse = setFunctionMetadata(_compatSparseImpl, 'length', 2);
 
-function toCompatTypedFunction(fn: (...args: never[]) => unknown): TypedFunction {
-  function wrapped(this: unknown, ...args: unknown[]): unknown {
-    return Reflect.apply(fn, this, args);
-  }
-  const typed = Object.assign(wrapped, {
-    signatures: {},
-    _typedFunctionData: { signatures: [], signatureMap: new Map() },
-  });
-  return withTypedSurface(typed, fn);
-}
+type TypedSource = ((...args: never[]) => unknown) & {
+  signatures: Record<string, (...args: never[]) => unknown>;
+};
+
+/** Callable compatibility shim carrying the source function's `signatures` map. */
+export type CompatTypedFunction = ((...args: unknown[]) => unknown) &
+  Pick<TypedFunction, 'signatures'>;
 
 /**
  * One-argument shim with the same number fast path as `add` (#735, #889). A number
  * argument inside `inReal` takes `fastNumber` directly. Every other input (Complex,
  * BigNumber, matrices, out-of-domain reals that return Complex) goes to the typed function.
  */
-const makeUnaryFastPath = (
-  scalarFn: (...args: never[]) => unknown,
-  fp: UnaryNumberFastPath
-): TypedFunction => {
+const makeUnaryFastPath = (scalarFn: TypedSource, fp: UnaryNumberFastPath): CompatTypedFunction => {
   const fast = function (x?: unknown): unknown {
     if (arguments.length === 1 && typeof x === 'number' && fp.inReal(x)) {
       return fp.fastNumber(x);
     }
     return toCompatComplex(Reflect.apply(scalarFn, undefined, arguments));
   };
-  const typed = Object.assign(fast, {
-    signatures: {},
-    _typedFunctionData: { signatures: [], signatureMap: new Map() },
-  });
-  return withTypedSurface(typed, scalarFn);
+  return withTypedSurface(fast, scalarFn);
 };
 
-const makeUnaryTrigFastPath = (
-  scalarFn: (...args: never[]) => unknown,
-  fp: UnaryNumberFastPath
-): PublicSin => {
+const makeUnaryTrigFastPath = (scalarFn: TypedSource, fp: UnaryNumberFastPath): PublicSin => {
   function fast(a: number): number;
   function fast(a: Complex): Complex;
   function fast(a: BigNumber): BigNumber;
@@ -341,7 +323,7 @@ const makeUnaryTrigFastPath = (
     }
     return toCompatComplex(Reflect.apply(scalarFn, undefined, arguments));
   }
-  return withTypedSurface(Object.assign(fast, { signatures: emptySignatures }), scalarFn);
+  return withTypedSurface(fast, scalarFn);
 };
 
 /** Bridges a mathjs fraction.js value into a MathTS core `Fraction` for matrix internals. */
@@ -358,9 +340,9 @@ export function coreFractionToMathjs(v: Fraction): MathjsFraction {
 }
 
 function namedFractionPredicate(
-  fn: (...args: never[]) => unknown,
+  fn: TypedSource,
   predicate: Parameters<typeof wrapUnaryForMathjsFraction>[1]
-): TypedFunction {
+): CompatTypedFunction {
   return withNamedTypedErrors(wrapUnaryForMathjsFraction(fn, predicate));
 }
 
@@ -392,9 +374,9 @@ export const tan: PublicTan = makeUnaryTrigFastPath(_tan, UNARY_NUMBER_FAST_PATH
 
 // Inverse trig — delegate to functions typed implementations (complex promotion).
 // asin and acos leave the real domain [-1, 1] to the typed function (it returns Complex there).
-export const asin: TypedFunction = makeUnaryFastPath(_asin, UNARY_NUMBER_FAST_PATH.asin);
-export const acos: TypedFunction = makeUnaryFastPath(_acos, UNARY_NUMBER_FAST_PATH.acos);
-export const atan: TypedFunction = makeUnaryFastPath(_atan, UNARY_NUMBER_FAST_PATH.atan);
+export const asin = makeUnaryFastPath(_asin, UNARY_NUMBER_FAST_PATH.asin);
+export const acos = makeUnaryFastPath(_acos, UNARY_NUMBER_FAST_PATH.acos);
+export const atan = makeUnaryFastPath(_atan, UNARY_NUMBER_FAST_PATH.atan);
 export const atan2: TypedFunction = _atan2;
 
 // =============================================================================
@@ -547,7 +529,7 @@ export function det(m: unknown): unknown {
  * #1550: the mathjs-shaped factory — `identity(m, n)` is m×n, `identity()` is an
  * empty DenseMatrix and `identity([m, n])` an Array, as in mathjs.
  */
-export const identity: TypedFunction = /* #__PURE__ */ toCompatTypedFunction(_identityFactory);
+export const identity: CompatTypedFunction = _identityFactory;
 
 /**
  * Zeros (mathjs-compatible).
@@ -557,38 +539,33 @@ export const identity: TypedFunction = /* #__PURE__ */ toCompatTypedFunction(_id
  * every other form — an Array size, three or more sizes, a trailing format —
  * goes to the same factory, which returns the mathjs shape.
  */
-export const zeros: TypedFunction = /* #__PURE__ */ toCompatTypedFunction(
-  /* #__PURE__ */ createCompatFilledShape('zeros', 0)
-);
+export const zeros: CompatTypedFunction = /* #__PURE__ */ createCompatFilledShape('zeros', 0);
 
 /**
  * Ones (mathjs-compatible).
  *
  * #1550: the mathjs-shaped factory, with the same forms as {@link zeros}.
  */
-export const ones: TypedFunction = /* #__PURE__ */ toCompatTypedFunction(
-  /* #__PURE__ */ createCompatFilledShape('ones', 1)
-);
+export const ones: CompatTypedFunction = /* #__PURE__ */ createCompatFilledShape('ones', 1);
 
 function isCallable(value: unknown): value is (...args: never[]) => unknown {
   return typeof value === 'function';
 }
 
-function createCompatSize(): (value: unknown) => number[] {
+function createCompatSize(): (value: unknown) => unknown {
   const typed = createDefaultCompatRegistry(instanceSymbols.BigNumber);
   if (!isCallable(typed)) {
-    throw new TypeError('Expected compat typed registry');
+    throw new TypeError('typed is not a function');
   }
   const sizeOf = factory_compatBridge.compatFactoryExports().createSize({ typed });
   const dispatch: unknown = Reflect.apply(typed, undefined, ['size', sizeOf.signatures]);
   if (!isCallable(dispatch)) {
-    throw new TypeError('Expected compat size dispatcher');
+    throw new TypeError('dispatch is not a function');
   }
-  return keepSurface(dispatch, (...args: unknown[]): number[] => {
-    if (args.length === 1) return sizeOf(args[0]);
-    const result: unknown = Reflect.apply(dispatch, undefined, args);
-    return Array.isArray(result) ? result : [];
-  });
+  const dispatchFn = dispatch;
+  return keepSurface(dispatchFn, (...args: unknown[]): unknown =>
+    args.length === 1 ? sizeOf(args[0]) : Reflect.apply(dispatchFn, undefined, args)
+  );
 }
 
 /** Return the dimensions of a scalar, string, array, or matrix. */
