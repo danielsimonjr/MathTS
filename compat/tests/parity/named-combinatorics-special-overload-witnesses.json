@@ -1,0 +1,72 @@
+{
+  "factorial": {
+    "number": [0],
+    "BigNumber": [4],
+    "Array": [14],
+    "Matrix": [27]
+  },
+  "gamma": {
+    "number": [0],
+    "Complex": [123],
+    "BigNumber": [4]
+  },
+  "lgamma": {
+    "number": [0],
+    "Complex": [8]
+  },
+  "erf": {
+    "number": [0],
+    "Array": [14],
+    "Matrix": [27]
+  },
+  "zeta": {
+    "number": [0],
+    "BigNumber": [4],
+    "Complex": [8]
+  },
+  "bernoulli": {
+    "number": [0],
+    "bigint": [2],
+    "Fraction": [7],
+    "BigNumber": [4]
+  },
+  "stirlingS2": {
+    "number,BigNumber": [0, 57],
+    "number,bigint": [0, 55],
+    "BigNumber,BigNumber": [4, 57],
+    "BigNumber,bigint": [4, 55],
+    "bigint,BigNumber": [2, 57],
+    "bigint,bigint": [2, 55]
+  },
+  "bellNumbers": {
+    "number": [0],
+    "BigNumber": [4]
+  },
+  "catalan": {
+    "number": [0],
+    "BigNumber": [4],
+    "bigint": [2]
+  },
+  "composition": {
+    "number,BigNumber": [0, 57],
+    "BigNumber,BigNumber": [4, 57]
+  },
+  "multinomial": {
+    "Array": [14],
+    "Matrix": [27]
+  },
+  "permutations": {
+    "number": [0],
+    "BigNumber": [4]
+  },
+  "setMultiplicity": {
+    "number,Array": [0, 14],
+    "number,Matrix": [0, 27],
+    "BigNumber,Array": [4, 14],
+    "BigNumber,Matrix": [4, 27],
+    "Fraction,Array": [7, 14],
+    "Fraction,Matrix": [7, 27],
+    "Complex,Array": [8, 14],
+    "Complex,Matrix": [8, 27]
+  }
+}

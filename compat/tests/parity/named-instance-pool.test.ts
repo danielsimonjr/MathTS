@@ -5,6 +5,7 @@ import { expect, it } from 'vitest';
 import { describeValue, OPERANDS, type SweepLib } from './arithmetic-bitwise-sweep.js';
 import arithBinaryWitnesses from './named-arith-binary-overload-witnesses.json' with { type: 'json' };
 import arithmeticWitnesses from './named-arithmetic-overload-witnesses.json' with { type: 'json' };
+import combinatoricsSpecialWitnesses from './named-combinatorics-special-overload-witnesses.json' with { type: 'json' };
 import conversionsUnitsWitnesses from './named-conversions-units-overload-witnesses.json' with { type: 'json' };
 import expLogPowerWitnesses from './named-exp-log-power-overload-witnesses.json' with { type: 'json' };
 import gcdLcmUnaryWitnesses from './named-gcd-lcm-unary-overload-witnesses.json' with { type: 'json' };
@@ -91,6 +92,7 @@ function mergeOperandWitnesses(...tables: OperandWitnessTable[]): OperandWitness
 const operandWitnesses = mergeOperandWitnesses(
   arithBinaryWitnesses,
   arithmeticWitnesses,
+  combinatoricsSpecialWitnesses,
   conversionsUnitsWitnesses,
   expLogPowerWitnesses,
   predicatesComplexWitnesses,
@@ -263,6 +265,7 @@ const WITNESS_OPERANDS: ReadonlyArray<(L: SweepLib) => unknown> = [
   () => 1e-6,
   (L) => L.bignumber('1e-6'),
   () => ({ precision: 1e-6 }),
+  (L) => L.complex(1, 1),
 ];
 
 it.each([
@@ -446,6 +449,19 @@ it.each([
   ['schur', 2],
   ['sqrtm', 2],
   ['expm', 1],
+  ['factorial', 4],
+  ['gamma', 3],
+  ['lgamma', 2],
+  ['erf', 3],
+  ['zeta', 3],
+  ['bernoulli', 4],
+  ['stirlingS2', 6],
+  ['bellNumbers', 2],
+  ['catalan', 3],
+  ['composition', 2],
+  ['multinomial', 2],
+  ['permutations', 2],
+  ['setMultiplicity', 8],
 ] as const)('matches pinned %s overloads through named and default bindings', (name, count) => {
   const cases = Object.entries(operandWitnesses[name] ?? {});
   expect(cases).toHaveLength(count);

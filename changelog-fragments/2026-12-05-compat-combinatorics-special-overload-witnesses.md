@@ -1,0 +1,1 @@
+- compat: add 44 pinned positive overload witnesses for combinatorics and special functions (`factorial`, `gamma`, `lgamma`, `erf`, `zeta`, `bernoulli`, `stirlingS2`, `bellNumbers`, `catalan`, `composition`, `multinomial`, `permutations`, `setMultiplicity`) comparing named exports, `compat.default`, and MathJS 15.3.0.
