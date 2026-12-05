@@ -9,8 +9,8 @@ import {
 } from './function-metadata.js';
 import { namedCompatSin as _sin, namedCompatCos as _cos } from './named-complex-trig.js';
 import { compatDecimalResult, type CompatBigNumberInstance } from './bignumber.js';
-import type { CompatMatrixFactory, MathArray, MathScalarType } from './collection-types.js';
-import type { CompatSum } from './compat-statistics-types.js';
+import type { CompatMatrixFactory } from './collection-types.js';
+import type { CompatExtremum, CompatSum } from './compat-statistics-types.js';
 import { keepSurface, tooFewArgumentsError, tooManyArgumentsError } from './mathjs-parity-g02.js';
 /**
  * mathjs Compatibility Shims
@@ -395,17 +395,8 @@ export const std = withTypedSurface(function (...args: unknown[]): unknown {
   const sparse = isSparseMatrix(source) || boxed.storage?.() === 'sparse';
   return _factoryMatrix(result, sparse ? 'sparse' : 'dense');
 }, _std) as import('./compat-dispersion-types.js').CompatStd;
-/** Min and max select an existing scalar; reducing a two-dimensional array removes one dimension. */
-type Extremum = {
-  <T extends MathScalarType>(first: T, ...rest: T[]): T;
-  (first: MathScalarType, ...rest: MathScalarType[]): MathScalarType;
-  <T extends MathScalarType>(values: MathArray<T>): T;
-  <T extends MathScalarType>(values: T[], dimension: number | BigNumber): T;
-  <T extends MathScalarType>(values: T[][], dimension: number | BigNumber): T[];
-} & TypedFunction;
-
-export const min: Extremum = _min as Extremum;
-export const max: Extremum = _max as Extremum;
+export const min: CompatExtremum = _min as CompatExtremum;
+export const max: CompatExtremum = _max as CompatExtremum;
 
 // =============================================================================
 // Complex-specific Shims

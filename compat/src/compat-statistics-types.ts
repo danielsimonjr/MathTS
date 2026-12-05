@@ -143,3 +143,31 @@ export type CompatSum = {
     axis: SumAxis
   ): MathArray | CollectionMatrix | MathScalarType | undefined;
 } & TypedFunction;
+
+type ExtremumAxis = number | BigNumber;
+type MatrixExtremumResult<T extends MathScalarType, Axis extends ExtremumAxis> =
+  Matrix<T> | ([Axis] extends [PositiveIntegerAxis<Axis>] ? never : T | undefined);
+
+/** Min and max select an existing scalar; reducing a collection removes one dimension. */
+export type CompatExtremum = {
+  <T extends MathScalarType>(first: T, ...rest: T[]): T;
+  (first: MathScalarType, ...rest: MathScalarType[]): MathScalarType;
+  <T extends MathScalarType>(values: MathArray<T>): T;
+  <T extends MathScalarType>(values: CollectionMatrix<T>): T;
+  (values: BridgeMatrix): MathScalarType;
+  (values: MathCollection): MathScalarType;
+  <T extends MathScalarType>(values: readonly T[], dimension: ExtremumAxis): T;
+  <T extends MathScalarType>(values: readonly (readonly T[])[], dimension: ExtremumAxis): T[];
+  <T extends MathScalarType>(values: MathArray<T>, dimension: ExtremumAxis): T | MathArray<T>;
+  // A successful positive axis reduction needs rank >= 2 and keeps matrix storage.
+  // Axis zero and runtime axes, including BigNumber values, may reduce a vector to a scalar or undefined.
+  <T extends MathScalarType, Axis extends ExtremumAxis = ExtremumAxis>(
+    values: CollectionMatrix<T>,
+    dimension: Axis
+  ): MatrixExtremumResult<T, Axis>;
+  <Axis extends ExtremumAxis>(
+    values: BridgeMatrix,
+    dimension: Axis
+  ): MatrixExtremumResult<MathScalarType, Axis>;
+  (values: MathCollection, dimension: ExtremumAxis): MathScalarType | MathCollection;
+} & TypedFunction;
