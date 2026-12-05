@@ -3,6 +3,7 @@ import * as mathjs from 'mathjs';
 import { DomainError, NumericError, ParseError } from '@danielsimonjr/mathts-core/internal';
 import { expect, it } from 'vitest';
 import { describeValue, OPERANDS, type SweepLib } from './arithmetic-bitwise-sweep.js';
+import arithBinaryWitnesses from './named-arith-binary-overload-witnesses.json' with { type: 'json' };
 import arithmeticWitnesses from './named-arithmetic-overload-witnesses.json' with { type: 'json' };
 import expLogPowerWitnesses from './named-exp-log-power-overload-witnesses.json' with { type: 'json' };
 import gcdLcmUnaryWitnesses from './named-gcd-lcm-unary-overload-witnesses.json' with { type: 'json' };
@@ -81,6 +82,7 @@ function mergeOperandWitnesses(...tables: OperandWitnessTable[]): OperandWitness
 }
 
 const operandWitnesses = mergeOperandWitnesses(
+  arithBinaryWitnesses,
   arithmeticWitnesses,
   expLogPowerWitnesses,
   relationalWitnesses,
@@ -151,6 +153,18 @@ it.each([
   ['largerEq', 15],
   ['smaller', 17],
   ['smallerEq', 15],
+  ['add', 15],
+  ['subtract', 14],
+  ['multiply', 17],
+  ['divide', 15],
+  ['dotDivide', 21],
+  ['dotMultiply', 21],
+  ['divideScalar', 9],
+  ['multiplyScalar', 9],
+  ['addScalar', 2],
+  ['subtractScalar', 2],
+  ['equalScalar', 3],
+  ['hypot', 2],
 ] as const)('matches pinned %s overloads through named and default bindings', (name, count) => {
   const cases = Object.entries(operandWitnesses[name] ?? {});
   expect(cases).toHaveLength(count);
