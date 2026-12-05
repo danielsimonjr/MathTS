@@ -146,3 +146,42 @@ it('preserves Stirling BigNumber cache above 10,000 cells across precision, maxE
     String(mutExpected.stirlingS2(mutExpected.bignumber(126), mutExpected.bignumber(79)))
   );
 });
+
+it('retains identity and mutation visibility for lazily materialized intermediate Stirling cells', () => {
+  const actual = compat.create(compat.all, { precision: 12 });
+  const expected = oracle.create(oracle.all, { precision: 12 });
+
+  // Populate compact cache up to (130, 80) without returning intermediate cell (120, 75).
+  actual.stirlingS2(actual.bignumber(130), actual.bignumber(80));
+  expected.stirlingS2(expected.bignumber(130), expected.bignumber(80));
+
+  // Lazily materialize intermediate cell (120, 75) and verify repeated calls return the same object.
+  const mid1 = actual.stirlingS2(actual.bignumber(120), actual.bignumber(75));
+  const mid2 = actual.stirlingS2(actual.bignumber(120), actual.bignumber(75));
+  const refMid1 = expected.stirlingS2(expected.bignumber(120), expected.bignumber(75));
+  const refMid2 = expected.stirlingS2(expected.bignumber(120), expected.bignumber(75));
+  expect(mid2).toBe(mid1);
+  expect(refMid2).toBe(refMid1);
+  expect(String(mid1)).toBe(String(refMid1));
+
+  // Mutate `.d` on an intermediate cell (130, 75) and verify extending the table to (131, 75) sees it.
+  const edge = actual.stirlingS2(actual.bignumber(130), actual.bignumber(75));
+  const refEdge = expected.stirlingS2(expected.bignumber(130), expected.bignumber(75));
+  if (
+    typeof edge === 'object' &&
+    edge !== null &&
+    typeof refEdge === 'object' &&
+    refEdge !== null
+  ) {
+    const digits: unknown = Reflect.get(edge, 'd');
+    const refDigits: unknown = Reflect.get(refEdge, 'd');
+    expect(Array.isArray(digits) && Array.isArray(refDigits)).toBe(true);
+    if (Array.isArray(digits) && Array.isArray(refDigits)) {
+      digits[0] = (typeof digits[0] === 'number' ? digits[0] : 0) + 1;
+      refDigits[0] = (typeof refDigits[0] === 'number' ? refDigits[0] : 0) + 1;
+    }
+  }
+  expect(String(actual.stirlingS2(actual.bignumber(131), actual.bignumber(75)))).toBe(
+    String(expected.stirlingS2(expected.bignumber(131), expected.bignumber(75)))
+  );
+});

@@ -53,6 +53,145 @@ const dependencies = [
   'typeOf',
 ];
 
+/**
+ * Compact typed-array store for cached BigNumber cells in rounded stirlingS2 mode.
+ * Never-returned cells store only their Decimal (d, e, s) fields in flat typed arrays;
+ * cells returned to a caller are materialized once and retained in `liveCells` so
+ * object identity and `.d` mutation visibility match MathJS across precision/maxE changes.
+ */
+class CompactBigNumberTable {
+  private digits = new Uint32Array(4096);
+  private digitCount = 0;
+  private offsets = new Uint32Array(1024);
+  private lengths = new Int32Array(1024);
+  private exponents = new Float64Array(1024);
+  private signs = new Int8Array(1024);
+  private cellCount = 0;
+  private readonly rowCellIds: number[][] = [];
+  private readonly liveCells = new Map<number, BigNumberType>();
+  private readonly makeZero: () => BigNumberType;
+
+  constructor(bignumber: (x: NumericValue) => BigNumberType) {
+    this.makeZero = () => bignumber(0);
+  }
+
+  has(row: number, col: number): boolean {
+    const ids = this.rowCellIds[row];
+    return ids !== undefined && ids.length > col;
+  }
+
+  rowLength(row: number): number {
+    const ids = this.rowCellIds[row];
+    return ids !== undefined ? ids.length : 0;
+  }
+
+  private ensureCellCapacity(needed: number): void {
+    if (needed <= this.offsets.length) return;
+    let nextCap = this.offsets.length;
+    while (nextCap < needed) nextCap *= 2;
+
+    const nextOffsets = new Uint32Array(nextCap);
+    nextOffsets.set(this.offsets);
+    this.offsets = nextOffsets;
+
+    const nextLengths = new Int32Array(nextCap);
+    nextLengths.set(this.lengths);
+    this.lengths = nextLengths;
+
+    const nextExponents = new Float64Array(nextCap);
+    nextExponents.set(this.exponents);
+    this.exponents = nextExponents;
+
+    const nextSigns = new Int8Array(nextCap);
+    nextSigns.set(this.signs);
+    this.signs = nextSigns;
+  }
+
+  private ensureDigitCapacity(needed: number): void {
+    if (needed <= this.digits.length) return;
+    let nextCap = this.digits.length;
+    while (nextCap < needed) nextCap *= 2;
+    const nextDigits = new Uint32Array(nextCap);
+    nextDigits.set(this.digits);
+    this.digits = nextDigits;
+  }
+
+  store(row: number, col: number, value: BigNumberType): number {
+    const id = this.cellCount++;
+    this.ensureCellCapacity(this.cellCount);
+
+    const d = value.d;
+    if (d === null) {
+      this.offsets[id] = 0;
+      this.lengths[id] = -1;
+    } else {
+      const len = d.length;
+      const off = this.digitCount;
+      this.ensureDigitCapacity(off + len);
+      this.offsets[id] = off;
+      this.lengths[id] = len;
+      for (let j = 0; j < len; ++j) {
+        this.digits[off + j] = d[j]!;
+      }
+      this.digitCount = off + len;
+    }
+
+    this.exponents[id] = value.e;
+    this.signs[id] = Number.isNaN(value.s) ? 0 : value.s;
+
+    let ids = this.rowCellIds[row];
+    if (ids === undefined) {
+      ids = [];
+      this.rowCellIds[row] = ids;
+    }
+    ids[col] = id;
+    return id;
+  }
+
+  retain(row: number, col: number, value: BigNumberType): BigNumberType {
+    const id = this.rowCellIds[row]![col]!;
+    const existing = this.liveCells.get(id);
+    if (existing !== undefined) return existing;
+    this.liveCells.set(id, value);
+    return value;
+  }
+
+  private materialize(id: number, retain: boolean): BigNumberType {
+    const existing = this.liveCells.get(id);
+    if (existing !== undefined) return existing;
+
+    const bn = this.makeZero();
+    const len = this.lengths[id]!;
+    let d: number[] | null;
+    if (len < 0) {
+      d = null;
+    } else {
+      const off = this.offsets[id]!;
+      d = new Array<number>(len);
+      for (let j = 0; j < len; ++j) {
+        d[j] = this.digits[off + j]!;
+      }
+    }
+    const rawSign = this.signs[id]!;
+    const s = rawSign === 0 ? NaN : rawSign;
+    const e = this.exponents[id]!;
+    Object.assign(bn, { d, e, s });
+
+    if (retain) {
+      this.liveCells.set(id, bn);
+    }
+    return bn;
+  }
+
+  getForReturn(row: number, col: number): BigNumberType {
+    return this.materialize(this.rowCellIds[row]![col]!, true);
+  }
+
+  getForCompute(row: number, col: number): BigNumberType {
+    return this.materialize(this.rowCellIds[row]![col]!, false);
+  }
+}
+
 function buildStirlingS2(
   {
     typed,
@@ -73,6 +212,7 @@ function buildStirlingS2(
 ) {
   const smallCache: NumericValue[][] = [];
   const bigCache: NumericValue[][] = [];
+  let compactBigCache: CompactBigNumberTable | undefined;
   /**
    * The Stirling numbers of the second kind, counts the number of ways to partition
    * a set of n labelled objects into k nonempty unlabelled subsets.
@@ -171,7 +311,76 @@ function buildStirlingS2(
     const nn = number(n);
     const nk = number(k);
     if (big && exactDecimalTable) return exactBig(nn, nk);
-    return fill(nn, nk, big);
+    if (big) return fillCompactBig(nn, nk);
+    return fill(nn, nk, false);
+  }
+
+  function fillCompactBig(nn: number, nk: number): BigNumberType {
+    const makeBig = bignumber!;
+    if (!compactBigCache) {
+      compactBigCache = new CompactBigNumberTable(makeBig);
+    }
+    if (compactBigCache.has(nn, nk)) {
+      return compactBigCache.getForReturn(nn, nk);
+    }
+    assertLoopOrder('stirlingS2', '(n + 1) * (k + 1)', (nn + 1) * (nk + 1), BIG_MAX_ENTRIES);
+    assertAllocSize('stirlingS2', [nn + 1, nk + 1]);
+
+    const colFactors: BigNumberType[] = new Array<BigNumberType>(nk + 1);
+    for (let i = 1; i <= nk; ++i) {
+      colFactors[i] = makeBig(i);
+    }
+
+    let prevRow: (BigNumberType | undefined)[] | undefined;
+    let targetValue: BigNumberType | undefined;
+
+    for (let m = 0; m <= nn; ++m) {
+      const existingLen = compactBigCache.rowLength(m);
+      const neededLen = Math.min(m, nk) + 1;
+      if (existingLen >= neededLen) {
+        prevRow = undefined;
+        continue;
+      }
+
+      const curRow: (BigNumberType | undefined)[] = new Array<BigNumberType | undefined>(neededLen);
+      let startCol = existingLen;
+      if (startCol === 0) {
+        const firstVal = makeBig(m === 0 ? 1 : 0);
+        compactBigCache.store(m, 0, firstVal);
+        curRow[0] = firstVal;
+        startCol = 1;
+      }
+
+      for (let i = startCol; i < neededLen; ++i) {
+        let cellVal: BigNumberType;
+        if (i === m) {
+          cellVal = makeBig(1);
+        } else {
+          const prevSame =
+            prevRow !== undefined && prevRow[i] !== undefined
+              ? prevRow[i]!
+              : compactBigCache.getForCompute(m - 1, i);
+          const prevLeft =
+            prevRow !== undefined && prevRow[i - 1] !== undefined
+              ? prevRow[i - 1]!
+              : compactBigCache.getForCompute(m - 1, i - 1);
+          const computed = addScalar(multiplyScalar(colFactors[i]!, prevSame), prevLeft);
+          cellVal = isNumber(computed) ? makeBig(computed) : computed;
+        }
+        compactBigCache.store(m, i, cellVal);
+        curRow[i] = cellVal;
+      }
+
+      if (m === nn) {
+        targetValue = curRow[nk];
+      }
+      prevRow = curRow;
+    }
+
+    if (targetValue !== undefined) {
+      return compactBigCache.retain(nn, nk, targetValue);
+    }
+    return compactBigCache.getForReturn(nn, nk);
   }
 
   function fill(nn: number, nk: number, big: boolean): NumericValue {
@@ -185,13 +394,8 @@ function buildStirlingS2(
       assertLoopOrder('stirlingS2', '(n + 1) * (k + 1)', (nn + 1) * (nk + 1), BIG_MAX_ENTRIES);
     }
     assertAllocSize('stirlingS2', [nn + 1, nk + 1]);
-    /* A large table is computed row by row and is not kept, so memory stays O(k).
-     * In rounded BigNumber mode (exactDecimalTable === false), keep cached cells up to
-     * BIG_MAX_ENTRIES so results and object identity match MathJS across precision/maxE changes. */
-    if (
-      (!big || exactDecimalTable) &&
-      (nn + 1) * (nk + 1) > (big ? BIG_CACHE_MAX_ENTRIES : CACHE_MAX_ENTRIES)
-    ) {
+    /* A large table is computed row by row and is not kept, so memory stays O(k). */
+    if ((nn + 1) * (nk + 1) > (big ? BIG_CACHE_MAX_ENTRIES : CACHE_MAX_ENTRIES)) {
       let prev: NumericValue[] = [make(1)];
       for (let m = 1; m <= nn; ++m) {
         const row: NumericValue[] = [make(0)];

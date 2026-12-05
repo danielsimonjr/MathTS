@@ -6,7 +6,7 @@
     "packages/workerpool/dist/index.js": 59392,
     "packages/workerpool/dist/worker.js": 26624,
     "packages/workerpool/package.json": 2816,
-    "core/dist/index.js": 327936,
+    "core/dist/index.js": 335872,
     "core/dist/internal.js": 327680,
     "core/dist/types/decimal-fields.js": 3584,
     "core/package.json": 2304,
@@ -84,7 +84,7 @@
       "treeShake": true
     },
     "core/dist/types/decimal-fields.js": {
-      "export": "makeDecimalFieldsMutable",
+      "export": "decimalFieldDisplayValue",
       "treeShake": true
     },
     "matrix/dist/index.js": {
@@ -107,10 +107,6 @@
       "export": "ArgumentsError",
       "treeShake": true
     },
-    "functions/dist/statistics/ordered-reductions.js": {
-      "export": "sumNumberLeaves",
-      "treeShake": true
-    },
     "functions/dist/subpath-evaluate.js": {
       "export": "Parser",
       "treeShake": false
@@ -121,6 +117,10 @@
     },
     "functions/dist/matrix/kron-arrays.js": {
       "export": "createKronArrayKernel",
+      "treeShake": true
+    },
+    "functions/dist/statistics/ordered-reductions.js": {
+      "export": "countNumberLeaves",
       "treeShake": true
     },
     "expression/dist/index.js": {
@@ -217,7 +217,7 @@
       "label": "functions barrel evaluate",
       "import": "import { evaluate } from '@danielsimonjr/mathts-functions';",
       "platform": "node",
-      "maxBytes": 1703936
+      "maxBytes": 1736704
     },
     {
       "label": "expression evaluate",
