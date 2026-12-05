@@ -1,7 +1,14 @@
 import type { UnitInstance } from '@danielsimonjr/mathts-core';
-import type { std, variance } from '@danielsimonjr/mathts-functions';
+import type { BridgeMatrix, std, variance } from '@danielsimonjr/mathts-functions';
 import type { BigNumber } from './bignumber.js';
-import type { MathArray, MathCollection, MathScalarType } from './collection-types.js';
+import type {
+  CollectionMatrix,
+  MathArray,
+  MathCollection,
+  MathScalarType,
+} from './collection-types.js';
+import type { PositiveIntegerAxis } from './compat-statistics-types.js';
+import type { Matrix } from './instance-symbols.js';
 
 type DispersionNormalization = 'unbiased' | 'uncorrected' | 'biased';
 type DispersionAxis = number | BigNumber;
@@ -12,6 +19,10 @@ type DispersionScalar<T extends MathScalarType> = T extends number | bigint
     : T extends UnitInstance
       ? UnitInstance
       : MathScalarType;
+
+type MatrixDispersionResult<T extends MathScalarType, Axis extends DispersionAxis> =
+  | Matrix<DispersionScalar<T>>
+  | ([Axis] extends [PositiveIntegerAxis<Axis>] ? never : DispersionScalar<T>);
 
 type DispersionCalls = {
   <T extends MathScalarType>(first: T, ...rest: T[]): DispersionScalar<T>;
@@ -34,6 +45,18 @@ type DispersionCalls = {
     axis: DispersionAxis,
     normalization?: DispersionNormalization
   ): DispersionScalar<T> | MathArray<DispersionScalar<T>>;
+  // A successful positive axis reduction needs rank >= 2 and keeps matrix storage.
+  // Axis zero and runtime axes, including BigNumber values, may reduce a vector to a scalar.
+  <T extends MathScalarType, Axis extends DispersionAxis = DispersionAxis>(
+    values: CollectionMatrix<T>,
+    axis: Axis,
+    normalization?: DispersionNormalization
+  ): MatrixDispersionResult<T, Axis>;
+  <Axis extends DispersionAxis>(
+    values: BridgeMatrix,
+    axis: Axis,
+    normalization?: DispersionNormalization
+  ): MatrixDispersionResult<MathScalarType, Axis>;
   (
     values: MathCollection,
     axis: DispersionAxis,

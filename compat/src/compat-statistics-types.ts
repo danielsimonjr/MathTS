@@ -18,7 +18,8 @@ type MeanScalar<T extends MathScalarType> = T extends number | bigint
       : MathScalarType;
 
 type MeanAxis = number | BigNumber;
-type PositiveIntegerAxis<Axis extends MeanAxis> = Axis extends number
+/** Matches positive integer literal axes, which require rank >= 2 and preserve matrix storage. */
+export type PositiveIntegerAxis<Axis extends number | BigNumber> = Axis extends number
   ? `${Axis}` extends `${bigint}`
     ? `${Axis}` extends '0' | `-${string}`
       ? never
@@ -105,6 +106,8 @@ export type CompatMode = {
 type NumericSumValue = number | bigint | BigNumber;
 type SumAxis = number | BigNumber;
 type NonemptyArray<T> = readonly [T, ...T[]];
+type MatrixSumResult<T extends MathScalarType, Axis extends SumAxis> =
+  Matrix<T> | ([Axis] extends [PositiveIntegerAxis<Axis>] ? never : T | undefined);
 
 /** Sum preserves scalar types on nonempty homogeneous inputs and reduces one axis at a time. */
 export type CompatSum = {
@@ -128,6 +131,13 @@ export type CompatSum = {
     values: MathArray<NumericSumValue>,
     axis: SumAxis
   ): MathArray<NumericSumValue> | NumericSumValue | undefined;
+  // A successful positive axis reduction needs rank >= 2 and keeps matrix storage.
+  // Axis zero and runtime axes, including BigNumber values, may reduce a vector to a scalar or undefined.
+  <T extends MathScalarType, Axis extends SumAxis = SumAxis>(
+    values: CollectionMatrix<T>,
+    axis: Axis
+  ): MatrixSumResult<T, Axis>;
+  <Axis extends SumAxis>(values: BridgeMatrix, axis: Axis): MatrixSumResult<MathScalarType, Axis>;
   (
     values: MathCollection,
     axis: SumAxis
