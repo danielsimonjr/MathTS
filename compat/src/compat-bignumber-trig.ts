@@ -287,22 +287,19 @@ export function createCompatBigNumberTrigWrap(
     const resultCtor = ownedByOperand ? operandCtor : instanceCtor;
     const text = compatDecimalText(operand);
     if (text === 'NaN' && compute.propagateNaN) return new resultCtor(NaN);
+    const trig = COMPAT_BIGNUMBER_TRIG;
     const needsDomainCheck =
-      compute === COMPAT_BIGNUMBER_TRIG.asin ||
-      compute === COMPAT_BIGNUMBER_TRIG.acos ||
-      compute === COMPAT_BIGNUMBER_TRIG.atanh ||
-      compute === COMPAT_BIGNUMBER_TRIG.acosh;
+      compute === trig.asin ||
+      compute === trig.acos ||
+      compute === trig.atanh ||
+      compute === trig.acosh;
     const domainValue = needsDomainCheck ? parseFiniteDomainValue(text) : undefined;
     const magnitude = domainValue?.abs();
     if (
       magnitude &&
-      (((compute === COMPAT_BIGNUMBER_TRIG.asin ||
-        compute === COMPAT_BIGNUMBER_TRIG.acos ||
-        compute === COMPAT_BIGNUMBER_TRIG.atanh) &&
+      (((compute === trig.asin || compute === trig.acos || compute === trig.atanh) &&
         magnitude.greaterThan(1)) ||
-        (compute === COMPAT_BIGNUMBER_TRIG.acosh &&
-          domainValue?.greaterThan(0) &&
-          domainValue.lessThan(1)))
+        (compute === trig.acosh && domainValue?.greaterThan(0) && domainValue.lessThan(1)))
     ) {
       return new resultCtor(NaN);
     }
@@ -317,11 +314,11 @@ export function createCompatBigNumberTrigWrap(
       // Native decimals canonicalize zero. Odd functions preserve its sign.
       return new resultCtor(text === '-0' && result.isZero() ? '-0' : result);
     }
-    const atanh = compute === COMPAT_BIGNUMBER_TRIG.atanh;
-    const cosh = compute === COMPAT_BIGNUMBER_TRIG.cosh;
-    const cos = compute === COMPAT_BIGNUMBER_TRIG.cos;
+    const atanh = compute === trig.atanh;
+    const cosh = compute === trig.cosh;
+    const cos = compute === trig.cos;
     if (
-      (cos || cosh || atanh || compute === COMPAT_BIGNUMBER_TRIG.sinh) &&
+      (cos || cosh || atanh || compute === trig.sinh) &&
       operand instanceof CompatBigNumber &&
       operand.e < 0
     ) {
@@ -345,24 +342,22 @@ export function createCompatBigNumberTrigWrap(
         2 * (NativeBigNumber.from(text).e + 1) <= -operandPrec
       ) {
         const center = new resultCtor(cos || cosh ? 1 : text);
-        if (cos) {
-          if (rounding !== 1 && rounding !== 3) return center;
-          const ulp = new resultCtor('1e-' + operandPrec);
-          if (!ulp.isZero()) return center.sub(ulp);
-        }
         // For |x| < 1, |sinh(x)-x| <= (sinh(1)-1)|x|³ < 0.18|x|³.
         // Under the shared bound this is below half an ulp of a fitting x.
         // Decimal evaluates at most two coefficient words without argument reduction.
         if (
+          cos ||
           cosh ||
           // Decimal finalises tiny atanh directly with an outward sticky remainder
           // when max(sd, precision) < -2e - 1, implied here for a fitting operand.
           (center.significantDigits() <= operandPrec &&
             (atanh || (center.d && center.d.length <= 2)))
         ) {
-          const negative = center.isNegative();
-          if (rounding !== 0 && rounding !== (negative ? 3 : 2)) return center;
-          const ulp = new resultCtor((negative ? '-1e' : '1e') + (center.e + 1 - operandPrec));
+          const negative = cos || center.isNegative();
+          if (rounding !== (cos ? 1 : 0) && rounding !== (negative ? 3 : 2)) return center;
+          const ulp = new resultCtor(
+            (negative ? '-1e' : '1e') + (center.e + (cos ? 0 : 1) - operandPrec)
+          );
           if (!ulp.isZero()) return center.add(ulp);
         }
       }
