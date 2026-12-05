@@ -108,7 +108,16 @@ it('preserves Stirling BigNumber cache above 10,000 cells across precision, maxE
   expect(String(intermediate)).toBe(String(refIntermediate));
 
   actual.BigNumber.config({ maxE: 50 });
+  const expectedBigNumber: unknown = Reflect.get(expected, 'BigNumber');
+  if (typeof expectedBigNumber === 'function' && 'config' in expectedBigNumber) {
+    const configFn: unknown = Reflect.get(expectedBigNumber, 'config');
+    if (typeof configFn === 'function') {
+      configFn.call(expectedBigNumber, { maxE: 50 });
+    }
+  }
   const unclamped = actual.stirlingS2(actual.bignumber(123), actual.bignumber(77));
+  const refUnclamped = expected.stirlingS2(expected.bignumber(123), expected.bignumber(77));
+  expect(String(unclamped)).toBe(String(refUnclamped));
   expect(typeof unclamped === 'object' && unclamped !== null).toBe(true);
   if (typeof unclamped === 'object' && unclamped !== null) {
     expect(Reflect.get(unclamped, 'e')).toBeGreaterThan(50);

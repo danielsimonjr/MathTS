@@ -58,6 +58,7 @@ import {
   evaluate,
   matrix,
 } from '../src/index.js';
+import { create, all } from '@danielsimonjr/mathts-compat';
 import { BigNumber, isBigNumber } from '@danielsimonjr/mathts-core';
 
 describe('dogfood #990 allocation sites', () => {
@@ -231,6 +232,17 @@ describe('dogfood #990 allocation sites', () => {
     expect(isBigNumber(stirlingS2(bignumber(150), bignumber(150)))).toBe(true);
     expect(isBigNumber(stirlingS2(bignumber(5), bignumber(5)))).toBe(true);
     expect(() => stirlingS2(bignumber(1000), bignumber(998))).toThrow(
+      /exceeds the supported maximum of 300000/
+    );
+  });
+
+  it('createRoundedStirlingS2 caches BigNumber cells above 10,000 entries up to 300,000', () => {
+    const instance = create(all, { precision: 12 });
+    const first = instance.stirlingS2(instance.bignumber(125), instance.bignumber(79));
+    instance.config({ precision: 7 });
+    const second = instance.stirlingS2(instance.bignumber(125), instance.bignumber(79));
+    expect(second).toBe(first);
+    expect(() => instance.stirlingS2(instance.bignumber(1000), instance.bignumber(998))).toThrow(
       /exceeds the supported maximum of 300000/
     );
   });

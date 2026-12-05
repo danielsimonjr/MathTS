@@ -185,8 +185,13 @@ function buildStirlingS2(
       assertLoopOrder('stirlingS2', '(n + 1) * (k + 1)', (nn + 1) * (nk + 1), BIG_MAX_ENTRIES);
     }
     assertAllocSize('stirlingS2', [nn + 1, nk + 1]);
-    /* A large table is computed row by row and is not kept, so memory stays O(k). */
-    if ((nn + 1) * (nk + 1) > (big ? BIG_CACHE_MAX_ENTRIES : CACHE_MAX_ENTRIES)) {
+    /* A large table is computed row by row and is not kept, so memory stays O(k).
+     * In rounded BigNumber mode (exactDecimalTable === false), keep cached cells up to
+     * BIG_MAX_ENTRIES so results and object identity match MathJS across precision/maxE changes. */
+    if (
+      (!big || exactDecimalTable) &&
+      (nn + 1) * (nk + 1) > (big ? BIG_CACHE_MAX_ENTRIES : CACHE_MAX_ENTRIES)
+    ) {
       let prev: NumericValue[] = [make(1)];
       for (let m = 1; m <= nn; ++m) {
         const row: NumericValue[] = [make(0)];
