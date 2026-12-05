@@ -8,6 +8,7 @@ import type {
 } from '@danielsimonjr/mathts-core';
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
 import { isDenseMatrix, isSparseMatrix } from '@danielsimonjr/mathts-matrix';
+import { setFunctionMetadata } from './function-metadata.js';
 import { toMathjsTypedError } from './mathjs-typed-errors.js';
 import { isBigNumberLike, isOwnBigNumber } from './mathjs-parity-g02.js';
 import {
@@ -136,4 +137,8 @@ function fraction(this: unknown, value: unknown, _denominator?: unknown): unknow
 }
 
 /** mathjs `fraction` export with immutability passthrough. */
-export const compatFractionFnExport: CompatFractionFn = Object.assign(fraction, fractionTyped);
+export const compatFractionFnExport: CompatFractionFn = setFunctionMetadata(
+  Object.assign(fraction, fractionTyped),
+  'name',
+  'fraction'
+);

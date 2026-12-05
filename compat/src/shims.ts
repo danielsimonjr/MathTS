@@ -597,6 +597,7 @@ export const isComplex_ = /* #__PURE__ */ Object.defineProperty(
 export function isFraction_(x: unknown): x is Fraction | MathjsFraction {
   return isFraction(x) || isMathjsFraction(x);
 }
+setFunctionMetadata(isFraction_, 'name', 'isFraction');
 
 function isDecimalJsInstance(x: unknown): boolean {
   if (typeof x !== 'object' || x === null || !('constructor' in x)) return false;
@@ -618,6 +619,7 @@ function isDecimalJsInstance(x: unknown): boolean {
 export function isBigNumber_(x: unknown): x is BigNumber {
   return isBigNumber(x) || isDecimalJsInstance(x);
 }
+setFunctionMetadata(isBigNumber_, 'name', 'isBigNumber');
 
 /**
  * Return `true` if `x` is a number. This shim calls the core `isNumber` check.
@@ -628,6 +630,7 @@ export function isBigNumber_(x: unknown): x is BigNumber {
 export function isNumber_(x: unknown): x is number {
   return isNumber(x);
 }
+setFunctionMetadata(isNumber_, 'name', 'isNumber');
 
 /**
  * Return `true` if `x` is a DenseMatrix or a SparseMatrix instance.

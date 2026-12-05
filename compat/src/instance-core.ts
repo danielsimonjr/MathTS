@@ -2135,6 +2135,9 @@ export function createCompatInstance(
     const waitsForParser = parserDependents.has(key);
     if (!waitsForParser && !isLazy(key, value)) {
       if (CORE_DATA_KEYS.has(key) || isTypeCheck(key)) {
+        if (isTypeCheck(key) && typeof value === 'function' && value.name !== key) {
+          setFunctionMetadata(value, 'name', key);
+        }
         Object.defineProperty(instance, key, {
           value,
           writable: true,
