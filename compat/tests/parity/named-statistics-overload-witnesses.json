@@ -1,0 +1,113 @@
+{
+  "quantileSeq": {
+    "Array,BigNumber": [15, 103],
+    "Matrix,BigNumber": [17, 103],
+    "Array,number,number": [15, 102, 102],
+    "Array,BigNumber,number": [15, 103, 102],
+    "Matrix,number,number": [17, 102, 102],
+    "Matrix,BigNumber,number": [17, 103, 102],
+    "Array,number,boolean": [15, 102, 10],
+    "Array,BigNumber,boolean": [15, 103, 10],
+    "Matrix,number,boolean": [17, 102, 10],
+    "Matrix,BigNumber,boolean": [17, 103, 10],
+    "Array,number,boolean,number": [15, 102, 10, 102],
+    "Array,BigNumber,boolean,number": [15, 103, 10, 102],
+    "Matrix,number,boolean,number": [17, 102, 10, 102],
+    "Matrix,BigNumber,boolean,number": [17, 103, 10, 102],
+    "Array,Array": [15, 104],
+    "Array,Matrix": [15, 105],
+    "Matrix,Array": [17, 104],
+    "Matrix,Matrix": [17, 105],
+    "Array,Array,number": [15, 104, 102],
+    "Array,Matrix,number": [15, 105, 102],
+    "Matrix,Array,number": [17, 104, 102],
+    "Matrix,Matrix,number": [17, 105, 102],
+    "Array,Array,boolean": [15, 14, 10],
+    "Array,Matrix,boolean": [15, 27, 10],
+    "Matrix,Array,boolean": [17, 14, 10],
+    "Matrix,Matrix,boolean": [17, 27, 10],
+    "Array,Array,boolean,number": [15, 14, 10, 102],
+    "Array,Matrix,boolean,number": [15, 27, 10, 102],
+    "Matrix,Array,boolean,number": [17, 104, 10, 102],
+    "Matrix,Matrix,boolean,number": [17, 105, 10, 102]
+  },
+  "std": {
+    "Array": [15],
+    "Matrix": [17],
+    "Array,string": [15, 106],
+    "Matrix,string": [17, 106],
+    "Array,BigNumber": [15, 103],
+    "Matrix,BigNumber": [17, 103],
+    "Array,number,string": [15, 102, 106],
+    "Array,BigNumber,string": [15, 103, 106],
+    "Matrix,number,string": [17, 102, 106],
+    "Matrix,BigNumber,string": [17, 103, 106]
+  },
+  "variance": {
+    "Array": [15],
+    "Matrix": [17],
+    "Array,string": [15, 106],
+    "Matrix,string": [17, 106],
+    "Array,BigNumber": [15, 103],
+    "Matrix,BigNumber": [17, 103],
+    "Array,number,string": [15, 102, 106],
+    "Array,BigNumber,string": [15, 103, 106],
+    "Matrix,number,string": [17, 102, 106],
+    "Matrix,BigNumber,string": [17, 103, 106]
+  },
+  "median": {
+    "Array": [15],
+    "Matrix": [17]
+  },
+  "prod": {
+    "Array": [15],
+    "Matrix": [17]
+  },
+  "mean": {
+    "Array": [15],
+    "Matrix": [17],
+    "Array,BigNumber": [15, 103],
+    "Matrix,BigNumber": [17, 103]
+  },
+  "max": {
+    "Array": [15],
+    "Matrix": [17],
+    "Array,BigNumber": [15, 103],
+    "Matrix,BigNumber": [17, 103]
+  },
+  "min": {
+    "Array": [15],
+    "Matrix": [17],
+    "Array,BigNumber": [15, 103],
+    "Matrix,BigNumber": [17, 103]
+  },
+  "sum": {
+    "Array": [15],
+    "Matrix": [17],
+    "Array,BigNumber": [15, 103],
+    "Matrix,BigNumber": [17, 103]
+  },
+  "mad": {
+    "Array": [15],
+    "Matrix": [17]
+  },
+  "mode": {
+    "Array": [15],
+    "Matrix": [17]
+  },
+  "corr": {
+    "Array,Array": [15, 15],
+    "Matrix,Matrix": [17, 17]
+  },
+  "count": {
+    "string": [106],
+    "Matrix": [17],
+    "Array": [15]
+  },
+  "kldivergence": {
+    "Array,Array": [14, 14],
+    "Matrix,Array": [27, 14],
+    "Array,Matrix": [14, 27],
+    "Matrix,Matrix": [27, 27]
+  }
+}

@@ -14,6 +14,7 @@ import matrixOpsGeometryWitnesses from './named-matrix-ops-geometry-overload-wit
 import witnesses from './named-overload-witnesses.json' with { type: 'json' };
 import predicatesComplexWitnesses from './named-predicates-complex-overload-witnesses.json' with { type: 'json' };
 import relationalWitnesses from './named-relational-overload-witnesses.json' with { type: 'json' };
+import statisticsWitnesses from './named-statistics-overload-witnesses.json' with { type: 'json' };
 import { show, type HarnessInstance } from './oracle.js';
 import { oracleSignature } from './oracle-signature.js';
 import { buildPool, sweepPool } from './sweep.js';
@@ -96,7 +97,8 @@ const operandWitnesses = mergeOperandWitnesses(
   gcdLcmUnaryWitnesses,
   logicalTrigWitnesses,
   matrixConstructWitnesses,
-  matrixOpsGeometryWitnesses
+  matrixOpsGeometryWitnesses,
+  statisticsWitnesses
 );
 
 const WITNESS_OPERANDS: ReadonlyArray<(L: SweepLib) => unknown> = [
@@ -192,6 +194,11 @@ const WITNESS_OPERANDS: ReadonlyArray<(L: SweepLib) => unknown> = [
   () => ({ pointX: 0, pointY: 0 }),
   () => ({ lineOnePtX: 1, lineOnePtY: 0 }),
   () => ({ lineTwoPtX: 0, lineTwoPtY: 1 }),
+  () => 0,
+  (L) => L.bignumber(0),
+  () => [0.25, 0.75],
+  (L) => L.matrix([0.25, 0.75]),
+  () => 'unbiased',
 ];
 
 it.each([
@@ -347,6 +354,20 @@ it.each([
   ['intersect', 4],
   ['diff', 4],
   ['cumsum', 4],
+  ['quantileSeq', 30],
+  ['std', 10],
+  ['variance', 10],
+  ['median', 2],
+  ['prod', 2],
+  ['mean', 4],
+  ['max', 4],
+  ['min', 4],
+  ['sum', 4],
+  ['mad', 2],
+  ['mode', 2],
+  ['corr', 2],
+  ['count', 3],
+  ['kldivergence', 4],
 ] as const)('matches pinned %s overloads through named and default bindings', (name, count) => {
   const cases = Object.entries(operandWitnesses[name] ?? {});
   expect(cases).toHaveLength(count);
