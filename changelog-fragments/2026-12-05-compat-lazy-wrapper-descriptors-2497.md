@@ -1,0 +1,1 @@
+- fix(compat): preserve permanent lazy accessor descriptors on `create(all)` instances and keep V8 fast-mode properties across `math.import(...)` (#2497)
