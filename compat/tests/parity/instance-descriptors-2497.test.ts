@@ -88,6 +88,25 @@ describe('configured instance own-property descriptors (#2497)', () => {
     expect(collectDescriptorMismatches(reference, candidate, constantAndAccessorKeys)).toEqual([]);
   });
 
+  it('matches pinned MathJS 15.3.0 descriptors for every own key on create(all) before and after first access', () => {
+    const reference = mathjs.create(mathjs.all);
+    const candidate = create(all);
+
+    const allKeys = Object.getOwnPropertyNames(reference);
+    expect(Object.getOwnPropertyNames(candidate).length).toBe(allKeys.length);
+    expect(collectDescriptorMismatches(reference, candidate, allKeys)).toEqual([]);
+
+    for (const key of allKeys) {
+      const refFirst = Reflect.get(reference, key);
+      const refSecond = Reflect.get(reference, key);
+      const candFirst = Reflect.get(candidate, key);
+      const candSecond = Reflect.get(candidate, key);
+      expect(Object.is(candFirst, candSecond)).toBe(Object.is(refFirst, refSecond));
+    }
+
+    expect(collectDescriptorMismatches(reference, candidate, allKeys)).toEqual([]);
+  });
+
   it('matches pinned MathJS 15.3.0 own-property descriptors on selected factory instances', () => {
     const reference = mathjs.create({ addDependencies: mathjs.addDependencies });
     const candidate = create({ addDependencies });
@@ -146,9 +165,18 @@ describe('configured instance own-property descriptors (#2497)', () => {
     expect(Reflect.get(child, 'speedOfLight')).toBe(99);
     expect(candidate.speedOfLight).not.toBe(99);
 
+    const customAdd = () => 123;
+    Reflect.set(child, 'add', customAdd);
+    expect(Object.hasOwn(child, 'add')).toBe(true);
+    expect(Reflect.get(child, 'add')).toBe(customAdd);
+    expect(candidate.add(1, 2)).toBe(3);
+
     const frozen = Object.freeze(create(all));
     expect(() => {
       Reflect.set(frozen, 'speedOfLight', 1);
+    }).toThrow(TypeError);
+    expect(() => {
+      Reflect.set(frozen, 'add', customAdd);
     }).toThrow(TypeError);
   });
 });

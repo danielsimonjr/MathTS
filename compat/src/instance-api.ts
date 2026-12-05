@@ -526,7 +526,11 @@ export function wireMathjsInstanceApi(
             const wrapped = asMathjsExpressionScopeValue(current);
             if (wrapped !== current) {
               const desc = Object.getOwnPropertyDescriptor(instance, key);
-              if (desc && desc.writable && desc.configurable && 'value' in desc) {
+              if (
+                desc &&
+                desc.configurable &&
+                (('value' in desc && desc.writable) || typeof desc.set === 'function')
+              ) {
                 instance[key] = wrapped;
               }
             }

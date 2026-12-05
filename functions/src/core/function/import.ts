@@ -255,7 +255,16 @@ export function importFactory(
     }
 
     if (canImport) {
-      math[name] = importValue;
+      if (hasInheritedOrOwn(math, name)) {
+        math[name] = importValue;
+      } else {
+        Object.defineProperty(math, name, {
+          value: importValue,
+          writable: true,
+          enumerable: true,
+          configurable: true,
+        });
+      }
       delete importedFactories[name];
 
       _importTransform(name, importValue);
