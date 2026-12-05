@@ -8,6 +8,7 @@ import arithmeticWitnesses from './named-arithmetic-overload-witnesses.json' wit
 import conversionsUnitsWitnesses from './named-conversions-units-overload-witnesses.json' with { type: 'json' };
 import expLogPowerWitnesses from './named-exp-log-power-overload-witnesses.json' with { type: 'json' };
 import gcdLcmUnaryWitnesses from './named-gcd-lcm-unary-overload-witnesses.json' with { type: 'json' };
+import linsolveDecompWitnesses from './named-linsolve-decomp-overload-witnesses.json' with { type: 'json' };
 import logicalTrigWitnesses from './named-logical-trig-overload-witnesses.json' with { type: 'json' };
 import matrixConstructWitnesses from './named-matrix-construct-overload-witnesses.json' with { type: 'json' };
 import matrixOpsGeometryWitnesses from './named-matrix-ops-geometry-overload-witnesses.json' with { type: 'json' };
@@ -95,6 +96,7 @@ const operandWitnesses = mergeOperandWitnesses(
   predicatesComplexWitnesses,
   relationalWitnesses,
   gcdLcmUnaryWitnesses,
+  linsolveDecompWitnesses,
   logicalTrigWitnesses,
   matrixConstructWitnesses,
   matrixOpsGeometryWitnesses,
@@ -199,6 +201,68 @@ const WITNESS_OPERANDS: ReadonlyArray<(L: SweepLib) => unknown> = [
   () => [0.25, 0.75],
   (L) => L.matrix([0.25, 0.75]),
   () => 'unbiased',
+  () => [
+    [6, 0],
+    [1, 3],
+  ],
+  (L) =>
+    L.matrix([
+      [6, 0],
+      [1, 3],
+    ]),
+  () => [
+    [6, 4],
+    [0, 3],
+  ],
+  (L) =>
+    L.matrix([
+      [6, 4],
+      [0, 3],
+    ]),
+  (L) =>
+    L.matrix(
+      [
+        [6, 4],
+        [0, 3],
+      ],
+      'sparse'
+    ),
+  (L) =>
+    L.lup([
+      [6, 4],
+      [1, 3],
+    ]),
+  () => 0.01,
+  () => [
+    [2, 0],
+    [0, 3],
+  ],
+  (L) =>
+    L.matrix([
+      [2, 0],
+      [0, 3],
+    ]),
+  () => [
+    [1, 0],
+    [0, 4],
+  ],
+  (L) =>
+    L.matrix([
+      [1, 0],
+      [0, 4],
+    ]),
+  () => [
+    [6, 0],
+    [0, 14],
+  ],
+  (L) =>
+    L.matrix([
+      [6, 0],
+      [0, 14],
+    ]),
+  () => 1e-6,
+  (L) => L.bignumber('1e-6'),
+  () => ({ precision: 1e-6 }),
 ];
 
 it.each([
@@ -368,6 +432,20 @@ it.each([
   ['corr', 2],
   ['count', 3],
   ['kldivergence', 4],
+  ['lusolve', 10],
+  ['lsolve', 6],
+  ['lsolveAll', 6],
+  ['usolve', 6],
+  ['usolveAll', 6],
+  ['sylvester', 8],
+  ['lyap', 4],
+  ['eigs', 7],
+  ['lup', 3],
+  ['qr', 2],
+  ['slu', 1],
+  ['schur', 2],
+  ['sqrtm', 2],
+  ['expm', 1],
 ] as const)('matches pinned %s overloads through named and default bindings', (name, count) => {
   const cases = Object.entries(operandWitnesses[name] ?? {});
   expect(cases).toHaveLength(count);
