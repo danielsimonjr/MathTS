@@ -28,6 +28,7 @@ import {
 import { CompatComplexBase } from './mathjs-complex-prototype.js';
 import { type BigNumber as NativeBigNumber, type Complex } from '@danielsimonjr/mathts-core';
 import { compatTrigSignatures } from './complex-trig-signatures.js';
+import { withRoundedStirlingBigCache } from './stirling-cache.js';
 import {
   editSignatureTable,
   isEmptyStatisticsInput,
@@ -4349,7 +4350,9 @@ const multinomialDependencies: UnaryBundle<'createMultinomial'> & {
 };
 
 const mathjsCreateStirlingS2: CompatFactoryExports['createStirlingS2'] =
-  /* #__PURE__ */ withSelectedSignatureEdits(factories.createStirlingS2);
+  /* #__PURE__ */ withSelectedSignatureEdits(
+    /* #__PURE__ */ withRoundedStirlingBigCache(factories.createStirlingS2)
+  );
 const stirlingS2Dependencies: UnaryBundle<'createStirlingS2'> & {
   bigintDependencies: typeof bigintDependencies;
   bignumberDependencies: typeof bignumberDependencies;
