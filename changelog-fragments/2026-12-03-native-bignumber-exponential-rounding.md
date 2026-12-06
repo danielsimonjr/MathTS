@@ -1,1 +1,0 @@
-- Added native BigNumber exponential formatting with numeric rounding modes for MathJS compatibility.

@@ -1,5 +1,284 @@
 # @danielsimonjr/mathts-functions
 
+## 0.90.0
+
+### Minor Changes
+
+- e01bb6f: Function-valued parameters of expression functions, exact binary/octal/hexadecimal literals with a fraction part or a word-size suffix (one reader in core, shared by `number`, `fraction` and `bignumber`), and a bounded `kolmogorovSmirnov2Test` (#1879, #1874).
+  
+  Breaking: expression method calls are default-deny (a `_` name is never callable; matrices, units, numbers, ResultSet, Arrays, typed arrays and tensors expose only the methods listed in `docs/expressions/security.md`; an Array mutator needs `{ unsafe: true }`), and `partitionSelect` no longer reorders its argument in place.
+- e3c8bbc: Numeric set operations now return the first matrix operand's matrix-package class when it is native dense or sparse. Read dimensions from `rows` and `cols` and values from `toArray()`. Flat multisets use one column and Cartesian pairs use two. Results containing non-number entries retain boxed storage.
+- 6809679: Accept matrix objectives and constraints in native linear and quadratic programs.
+- ad7714c: Arithmetic with a matrix-package matrix and a number returns the native dense or sparse class. Callers using boxed matrix methods should read dimensions from the native matrix and entries with `toArray()`.
+- ff586ee: Typed-package surface exports and decisions (#1567–#1571): `core` exports canonical error classes and lowercase constant aliases; `functions` exports matrix helpers, `ArgumentsError`, and 63 `create*` factory aliases; `expression` exports `docs`, `ResultSet`, Node classes, and `Parser`. Compat adapters restore mathjs 15.3.0 broadcast errors, block `evaluate` `ResultSet` shapes, shared `DimensionError`, and the embedded-docs map. Native typed arithmetic is unchanged (`RangeError` on mismatched vectors). Expression `ResultSet`/parse identity fixes are native **good idea** changes for `instanceof` parity.
+- c345284: Accept numeric strings in add and multiply under the active numeric configuration.
+- 79f310c: compat `simplify`, `simplifyConstant`, `simplifyCore`, `derivative`, `resolve`, `rationalize`, `symbolicEqual` and `leafCount` return the strings and throw the errors of mathjs 15.3.0, on the named exports and on `create(all)` instances (#1790, #1846). compat builds them per instance from the rule list and the rule engine of `functions` alone, so `rationalize('-(x+1)^2 + x^2')` throws `Invalid ^ placing` and decimal expansions keep the last digit of mathjs. In `functions`, `derivative('acoth(x)', 'x')` is now `1 / (1 - x ^ 2)` (the sign was wrong), `rationalize` reads the implicit form `(2x+1)^6` with the exact reader as fast as `(2*x+1)^6`, and `simplify` writes the text of a node once per rule match.
+- 5307163: Return a dense boolean mask for native sparse isPrime inputs so every entry has the correct boolean type.
+- 4204569: Use imported native functions in a chain with pipe(fn, ...args).
+- 2d841de: Add `Fraction#divisible`, `Fraction#roundTo` and `Fraction#log` (exact rational logarithm or `null`); `DenseMatrix` / `SparseMatrix` `toJSON`, static `fromJSON` and static `diagonal`; `columns()` on the functions dense matrix and the `datatype` in its JSON (#1860).
+- b089126: Accept native matrix bounds and starting points in differential evolution, simulated annealing, and constrained minimization, and expose the three optimizers in expressions.
+- 3fb1416: Preserve native matrix result classes for numeric compareText results when the other operand has no boxed matrix storage.
+- b5c3a08: Match mathjs 15.3.0 on the trig surface (#1789). compat: BigNumber trig runs the mathjs decimal.js formulas at the precision of the operand's class, Complex trig runs the complex.js formulas (`acsc(0)` is `π/2 + ∞i`), `asin`/`acos` of a number outside `[-1, 1]` follow complex.js (`Complex(NaN, NaN)` at `±Infinity`), `atan2` with a SparseMatrix evaluates structural zeros, and BigNumber methods of a configured instance keep their guard digits. core: `Complex.atan` returns `±∞i` at the poles `±i` (was NaN), `+π/2` on the cut for a `+0` real part and for large arguments (was `−π/2`), and `π/2` at infinity (was NaN); `Complex.atanh(±1)` is `±∞` (was NaN). functions: `acoth(0)` with `predictable: true` is a NaN number instead of a Complex.
+- 3c9486e: Solving a system with a matrix-package SparseMatrix coefficient now returns a matrix-package DenseMatrix for numeric solution columns with Array or matrix-package right-hand sides. Use rows, cols and toArray() to inspect the solution. A boxed right-hand side or a solution with exact or complex entries retains boxed storage.
+- 18dc341: `parser()` returns an instance of the new `Parser` export (`getAll`, `getAllAsMap`, `toJSON`, `Parser.fromJSON`; sandboxed by default, opt-out per parser, a revived parser is sandboxed). A scope function with `rawArgs = true` receives the argument nodes. `reviver` revives the AST nodes, `ResultSet` and `Range`, and keeps a matrix `datatype`. Every function of the native expression namespace (the 17 mathjs functions included), `help` and the type guards are `chain` methods. Expression: `new Parser(options)` passes its options to `evaluate`, `reviveFunctionDefinition`, and expression functions carry `expr`.
+- 80b5234: Native packages adopt the error framework (#1799). Breaking for native callers that test the class or the `name` of an error: the expression parser throws `ParseError` (a `SyntaxError` with `offset`, `char`, `line`, `column`, `expression`; `name` is `'ParseError'`), singular-matrix and non-convergence failures throw `NumericError` (codes `SINGULAR_MATRIX`, `NO_CONVERGENCE`, `NUMERIC_OVERFLOW`) and domain failures such as `factorial(-1)` throw `DomainError` (code `DOMAIN_ERROR`), where they threw a plain `SyntaxError` or `Error`. The message text of every site is unchanged; catch by `isMathError(error)` and `error.code`. `core`: the structured form of `DomainError` and `NumericError` takes an optional `message`. `compat` is unchanged for its callers: the new module `error-mapping.ts` turns the native classes back into the plain `SyntaxError` / `Error` of mathjs 15.3.0 at the compat boundaries.
+- 9701fdc: The dimensionless CODATA constants (`fineStructure`, `sackurTetrode`, `weakMixingAngle`) are plain numbers, so arithmetic and expressions accept them; their uncertainty is on the new `codataUncertainty(name)` (`fineStructure.unc` is removed). Expression constants follow `number: 'BigNumber'`. `config({ randomSeed })` and `runWithConfig({ randomSeed }, fn)` seed `random`, `randomInt` and `pickRandom`.
+- 81a0d18: Complex `asec`, `acsc`, `asech`, `acsch`, `acoth` and `acot` are accurate near their branch points (#1867); `lgamma` is within one ulp and its WASM kernel returns the same bits (#1872); the counting functions of numbers return the correctly rounded value of the exact integer (#1872).
+  
+  Breaking: `composition` with a number and a bigint or Fraction argument returns a number (before: a BigNumber or a Fraction); `stirlingS2` with a Fraction and a number returns a number (before: a Fraction), and a Fraction with a BigNumber throws (before: a Fraction); `stirlingS2(1e6, 1e6)` is 1 and `stirlingS2(1e9, 2)` Infinity (before: a RangeError); `stirlingS2` of bigints throws a RangeError above 10^6 table cells; the number results of the counting functions change in their last digits where they were not correctly rounded.
+  
+  Breaking (#1872, follow-up): `divide(bigint, bigint)` returns the exact Fraction (before: the truncated bigint; `floorDivide` is new); `pow(bigint, bigint)` with a negative exponent throws a RangeError (before: a Fraction); `subtract`, `divide` and `pow` of a bigint and a number return a number (before: a Fraction); a Fraction argument of exp, log, sin and the other real transcendental functions returns a number (before: a Complex); `modPow` of three numbers returns a number (before: a bigint); `digitSum` of a bigint returns a bigint; `chineseRemainder` of numbers throws a RangeError when the solution is above 2^53 − 1.
+- e09df7e: Expose robust sample statistics, distances and empirical distribution functions in expressions. Matrix geometric z-scores preserve the sample's orientation and storage.
+- c6d0432: Match the mathjs 15.3.0 behavior changes and pin the compat parity oracle at mathjs 15.3.0.
+  
+  Updated `multinomial` (varargs, zeros, 2-D Dimension mismatch throw), `catalan(bigint)` (exact bigint), sparse element-wise ops (`dotPow`/`dotDivide`/`divide` evaluate implicit zeros), and `bigintToNumber` safe-integer range checks. BREAKING: out-of-range bigint-to-number conversions and 2-D `multinomial` inputs now throw; sparse `dotPow`/`dotDivide`/`divide` with non-zero image of 0 return `DenseMatrix`. The compat parity oracle is mathjs 15.3.0 (#1574): the pin, the regenerated parity names, the scheduled mathjs-oracle workflow, and the full-instance differential harness in `compat/tests/parity/`.
+- 59a9656: Expose the mathjs factories through compat's `all` bundle for custom instances.
+  Export `num`, `den`, `compile`, and the mathjs type predicates from the functions package.
+  Use mathjs scalar signatures for trigonometric, exponential, and counting functions across named imports and instance expressions. Parsed nodes use the instance’s expression bindings. Compat also matches mathjs Unicode tokenization and complex square roots on the real axis.
+  Compatibility units now normalize and format readings using the mathjs order of floating-point operations. Native MathTS units retain exact conversion scales.
+  Each full compatibility instance keeps its own custom unit definitions for conversion, expressions, and JSON restoration.
+  Compatibility combinations follow mathjs floating-point rounding for safe integer inputs. Compatibility xgcd uses mathjs coefficient arithmetic and the configured matrix output.
+  Decimal combinations round each multiplication and division at the configured precision. Combinations with replacement use the mathjs range products for number inputs.
+  BigNumber exponential and precision formatting now round the significand before choosing notation and account for carries into the next exponent.
+- d09a796: Evaluate forward-mode gradients at native matrix coordinate vectors.
+- 2d841de: Native `ceil`, `floor`, `fix`, `nthRoot`, `sign`, `unaryMinus`, `unaryPlus`, `pow` and `log` accept the mathjs signatures they lacked (decimal counts, valueless units, collections of roots, unit operands, negative integer matrix powers, Complex and bigint log bases, collections among the separate values of `variance` and `std`), taken from the mathjs-derived factories with the existing signatures unchanged (#1860). Exact inputs keep exact result types: `ceil`/`floor`/`fix` of a bigint, `bernoulli` of a bigint, Fraction or BigNumber, `nthRoot(collection, BigNumber)`, `pow(unit, BigNumber)`, and `combinations` of bigints or Fractions.
+- 2f8db2b: `rationalize` finishes the mathjs "really complex expression" case (#1794): `simplifyCore` visited the first operand of every sum and product twice, which cost 2^depth on a chain. The detailed form of `rationalize` now keeps the trailing zero coefficients of cancelled leading powers on the exact-reader path too (`[1, 3, 3, 0]` for `(x+1)^3 - x^3`), as the rule engine path and mathjs 15.3.0 do.
+- 88ef130: Accept native matrix coefficient vectors in polynomial arithmetic and real-root functions and expressions.
+- b03622e: BREAKING: MathTS-owned names no longer carry the `mathjs` name, and the native JSON type key is `mathts` (#1800). No deprecated alias is kept.
+  
+  Renames: `factory_mathjsCompat` is `factory_compatBridge` (`functions`); the matrix classes `MathJSDenseMatrix` / `MathJSSparseMatrix` are `BridgeDenseMatrix` / `BridgeSparseMatrix`, so `constructor.name` changes; `MathJsInstance` is `MathTSInstance`; the alias `MathJsConfig` of `core/internal` is removed (use `ConfigOptions`) and `createMathjsUnitClass` is `createCompatUnitClass`; `EvaluatePolicy` is `'safe' | 'compat'` (was `'safe' | 'mathjs'`) on `expression`, `parser`, `ast` and `evaluator`; the `createParse` option `mathjsSyntax` is `compatSyntax`.
+  
+  JSON: `toJSON()` of every native type, and the `replacer` of `functions`, write `{ mathts: 'Complex', ... }` instead of `{ mathjs: 'Complex', ... }` (`numbers` and `units` re-export those types). Every native `reviver` / `fromJSON` reads both keys, so older JSON and JSON written by mathjs still revive. `compat` keeps writing the `mathjs` key and reads both; loading compat selects the `mathjs` key for the whole process, because it shares the native classes.
+  
+  `docs/migration-guide.md` has the full old-to-new table.
+- 2d841de: Native signatures of audit work packages 4 and 5 (#1860): `conj(Unit)`, `to` on collections of units, `pinv` of Complex/BigNumber/Fraction scalars, `multinomial` with bigint and Fraction counts, `pickRandom` with an options object, `resolve(Array | Matrix, Object)`, `compile`/`evaluate` of nested Arrays and Matrices of expressions, and sparse `subset` with a scalar replacement.
+- 7f076f4: Native mathjs 15.3.0 parity (#1818–#1824). `functions` exports the mathjs matrix-subscript class as `MatrixIndex` (#1818), and its public `config()` translates the deprecated `epsilon` key to `relTol` / `absTol` (#1819). The 63 `create*` names of `functions` (`createAbs` … `createXgcd`) are now lazy mathjs-shaped factories instead of aliases of the constructed `factory_*` functions: `createAbs(scope)` returns the function, so a direct `createAbs(-2)` must become `abs(-2)` or `factory_abs(-2)` (#1821). `core` exports `factory` (#1820) and `PartitionedMap` / `ObjectWrappingMap` (#1822) from the package root. `docs/migration-guide.md` records what stays on compat (#1823) and the intentional native differences (#1824).
+- 18dc341: Breaking (#1860): a matrix literal `[...]` in `evaluate`, `compileExpr`, `parse(...).evaluate`, `parser()` and everything built on them follows `config.matrix`: a dense matrix under the default `'Matrix'`, an Array under `'Array'` (process-wide config or a `runWithConfig` overlay), as in mathjs. Before, `evaluate('[1, 2]')` returned an Array. A function with no Matrix signature (`dct`, `distance2D`, `polyFit`, ...) receives the Array form of a matrix argument from an expression. Expression: a nested literal builds one matrix (its rows stay plain). Functions: `matrix(data, format, datatype)` and `matrix(format, datatype)` set the datatype (a matrix argument keeps its own; a sparse result converts its entries to the datatype, as mathjs does); dense and sparse matrices have `rowList()` and `columnList()` (`columns()` is an alias). Compat: an instance revives AST nodes, `Parser`, `Chain`, `Help` and `ResultSet` with its own classes before the native reviver.
+- 0f77acd: Preserve native dense and sparse matrix result classes for ceil, floor, and fix with a number precision operand.
+- 81a0d18: Units, Fraction members, set functions, `zpk2tf` and the matrix predicates (#1877, #1878).
+  
+  **Breaking (native packages):**
+  
+  - `Fraction#gcd(other)` and `Fraction#lcm(other)` take the other operand and return a `Fraction` (the gcd / lcm of two rationals). `gcd()` without an argument returned `1n`.
+  - `Fraction#simplify(eps = 0.001)` returns the fraction with the smallest denominator within `eps`; it returned `this`. A value with no simpler neighbour is still returned as the same instance.
+  - `Fraction#pow` accepts a Fraction (or string) exponent and then returns `Fraction | null` (`null` when the power is not rational, or for a negative base with a non-integer exponent).
+  - A native `Unit` result of `multiply` / `divide` / `pow` prints in the unit system's unit for its dimension, preferring an operand's own unit, and no longer depends on the units parsed anywhere else (`2 N * 3 m` is `6 J`). The native `Unit.parse` no longer writes into `Unit.UNIT_SYSTEMS.auto`. The compat class is unchanged.
+  - `ceil` / `floor` / `fix` / `round` of a unit to digits in a target unit round the exact value and ignore `relTol` / `absTol`.
+  - `compareText` / `equalText` with a collection operand return a collection (element-wise).
+  - `zpk2tf` of bigint, Fraction or BigNumber roots returns coefficients of that type instead of Complex values.
+  - The public `isMatrix` / `isDenseMatrix` / `isSparseMatrix` / `isCollection` of the functions package are true for `@danielsimonjr/mathts-matrix` matrices; `matrixLogm` / `matrixSqrtm` return a matrix in the class of the argument.
+- 72a9891: **Breaking:** exact inputs keep exact result types in the combinatorics and number-theory functions (#1860). A bigint argument now gives a bigint (was a number or a BigNumber) and an integer Fraction argument a Fraction (was a BigNumber) in `factorial`, `permutations`, `combinationsWithRep`, `stirlingS2`, `bellNumbers`, `catalan`, `composition`, `invmod`, `primeFactors`, `divisors`, `divisorSigma`, `eulerPhi`, `carmichaelLambda`, `moebiusMu`, `nextPrime`, `prime`, `primePi`, `jacobiSymbol`, `integerDigits`, `fibonacci`, `lucas`, `lucasL`, `partitions`, `subfactorial`, `doubleFactorial`, `risingFactorial` and `fallingFactorial`, exact at every size (`factorial(30n)` is `265252859812191058636308480000000n`, not the double `2.6525285981219107e32`). `harmonicNumber` of a bigint or Fraction is the exact Fraction; `mean` of bigints is the exact Fraction (was a rounded number); `pow(bigint, negative bigint)` is the exact Fraction (threw); `lgamma` of a Fraction is a number and of a BigNumber a BigNumber (both went to the Complex row); `isPrime` of a non-integer Fraction is false (was true). A number argument beside an exact one still gives a number. `pickRandom` flattens nested weights with the values and accepts zero picks (the empty sample, as NumPy). `isPrime` of a bigint of 2^32 or more uses the Miller-Rabin test (trial division of 2^61 - 1 took two seconds).
+- 2bcf965: Relational compares and statistics parity with mathjs 15.3.0, and live config tolerance (#1788, #1844).
+  
+  functions: `equal`, `unequal`, `larger`, `largerEq`, `smaller`, `smallerEq`, `compare`, `equalScalar` and `deepEqual` read `relTol` / `absTol` from the active config (`config()` and a `runWithConfig` overlay) on every call. Two numbers or two BigNumbers that are equal within the tolerance now compare as equal in all of them (`larger(1 + 1e-13, 1)` is `false`, `compare(1 + 1e-13, 1)` is `0`). The `compareNatural` factory orders bigints; `mapSlices` of a one-dimensional matrix returns a scalar callback result as it is.
+  
+  compat: the relational functions and `min`, `max`, `sum`, `prod`, `mean`, `median`, `mode`, `mad`, `variance`, `std`, `cumsum`, `quantileSeq`, `corr` of a `create(all)` instance give the results and the errors of mathjs 15.3.0.
+  
+  expression: `std(A, dim, normalization)` and `variance(A, dim, normalization)` read the dimension as one-based, like every other form (it was zero-based when a normalization followed).
+
+### Patch Changes
+
+- 3256ccd: Preserve configured scalar comparison signs and evaluate mixed bigint logarithms with real constants such as Euler’s number (#1875).
+- 78851af: Reuse the native rank-factorization fallback for compatibility pseudoinverses while preserving MathJS factory dependencies and matrix results.
+- 93c6821: Preserve matrix orientation and storage in movingAverage, ewma, detrend and acf, and expose them in native expressions.
+- 26a1d1d: Accumulate finite decimal string terms that cross the sum constructor's exponent bounds using native addition when their decimal words align exactly.
+- 9273d01: Accept matrix vectors for initial states, time spans and boundary-value meshes across five ODE routines.
+- efeb410: Use native addition for the extra decimal word retained when summing terms with opposite signs.
+- 0e4815f: Multiply native dense matrices directly through the selected numeric backend, preserving native storage.
+- bbb98f2: Accept native matrix vectors in ray and segment intersections, spherical interpolation, and nearest-neighbour queries.
+- 5c2fccb: Solve native Sylvester and continuous-time Lyapunov equations with exact rational or BigNumber coefficients (#1875).
+- e6f5401: Fix Fraction field reads (`isPositive`/`isNegative`/`isInteger`/`fix`, Unit BigNumber converter) to use `numerator`/`denominator`, and exact rational `pow` via `rationalPow` (#1551). Compat still prints whole fractions as `n/1`.
+- 892fd69: Compute mutual information from matrix label vectors in direct calls and expressions.
+- b4ecc69: Accept arrays and native matrices in multiset superset, equality and disjointness checks through direct and expression calls.
+- 98ee4a0: **`eigs` mathjs 15.3.0 quirks in compat only (#1561).** The public `eigs` of `@danielsimonjr/mathts-functions` stays the native `correctEigs` orthes/hqr2 route. The mathjs 15.3.0 factory port (precision collapse, non-unit eigenvector scale, magnitude-ordered values) lives in `compat/src/mathjs-eigs/` and is bound on `create(all)` via `compat/src/eigs-mathjs.ts`. Native `eig` Rayleigh-refines a small eigenvalue beside a 1e15 diagonal (mpmath: exactly 5). BREAKING (compat): instance `eigs` matches mathjs 15.3.0 including loose `precision`; the native package export keeps unit-normalized vectors and ignores numeric-only precision.
+- e14eec8: Accept native matrix samples in distribution fitting, Gaussian kernel density estimation, multiple-testing corrections and Tukey group comparisons.
+- c77aae6: **Unit equality and ordering (#1552):** Typed `unitsEqual` / `unitCmp` / `Unit.equals` compare absolute SI (including degC/degF offset) with `coreEqual` / typed value compare, not `===` or a number cast. Compat still copies mathjs 15.3.0 (`0 degC == 32 degF` is false) via factory adapters (`unit-relational.ts`); `min`/`max`/`sign` of Units use the same factories.
+- 29e26c0: Accept native matrices for Fisher's exact test and expose four contingency-table tests in expressions.
+- de5aa01: Support native matrix vectors in successive differences, finite-difference weights, trapezoidal integration and Frobenius numbers.
+- d433ff8: Support matrix coefficients and state-space inputs in native filter response expressions and direct calls.
+- 5abe71e: Generate reproducible, uniformly sampled bigint integers over arbitrary-width half-open intervals in scalar and shaped native randomInt calls.
+- 1c7c327: Preserve matrix storage for cumulative sample operations and softmax, and expose those operations and log-sum-exp in expressions.
+- a0da535: Compute numerical Jacobians and Hessians at matrix-valued coordinate vectors through direct and expression calls.
+- 022bfe4: Accept an Array and a matrix in either operand position of native `corr`.
+- 37dd8a8: G08 inverse hyperbolic (#1558–#1560): native C99 principal values for `Complex.asin`/`atanh` at infinity (so `acsc(0)`/`asec(0)`/`acoth(0)` are not NaN), `acsch(complex)` via `asinh(1/z)`, and compat `create(all)` complex.js 2.4.2 adapters for mathjs 15.3.0 quirks.
+- 94adbfe: Accept native matrix vectors in t-tests, the mean confidence interval, the D'Agostino–Pearson normality test, polygon containment, planar intersections, and nearest-neighbor queries.
+- f1fa5ef: Accept dense and sparse matrices of real and imaginary inverse STFT coefficients.
+- be029e0: Fit Gaussian processes with native matrix targets and predict on matrix query rows through both public function names.
+- c6a4fa3: Expose eleven native descriptive statistics for matrix sample vectors in expressions and retain JavaScript callback behavior.
+- ced6896: Evaluate irrational mathematical constants at the configured decimal precision in bigint expressions.
+- e8cb640: Accept dense and sparse vector inputs for native scalar distances, angles, dot products, triangle area and order-statistic selection (#1873).
+- 6321c2e: Honor number-formatting options on Complex components and positional BigNumber precision.
+- b6ff213: Evaluate trigonometric functions of exact-valued angle units using BigNumber kernels.
+- 884b66d: Reuse the native unscaled determinant and Bareiss elimination in the MathJS shim while preserving each package's numeric dispatch and factory callbacks.
+- 1c7c327: Apply clamp and sigmoid to nested Arrays and matrices in direct and expression calls, including implicit sparse zeros.
+- 8d59fe9: Share dot product traversal across MathTS and the MathJS compatibility shim while preserving their accumulation and dispatch rules.
+- ceed46f: Accept matrix points and polygons in native geometric predicates and preserve matrix storage for barycentric coordinates.
+- 0c49a8a: Accept native matrices in covariance and correlation calls and expressions, preserving the matrix storage of table results.
+- dcb0ffb: Share the native Kronecker product kernel with the MathJS compatibility shim.
+- dcb0ffb: Share the native 3D line intersection calculation with the MathJS shim.
+- e669b15: Support native matrices in seeded multivariate sampling and generalized linear model expressions.
+- bbb4f53: Match MathJS sparse variadic map results by reusing the native callback arity and traversal implementation.
+- 64c0cec: Read matrix samples in native peak detection, spectral estimation, short-time Fourier analysis and decimation, preserving vector result storage. Discrete and continuous wavelet transforms preserve matrix coefficients, including per-level orientation in multilevel reconstruction.
+- b778195: Compute native matrix powers with BigNumber, Fraction and bigint entries. Negative powers of integer matrices retain exact rational quotients (#1875).
+- 9f52410: Preserve matrix vector storage and orientation in rankdata and zscore and expose both in native expressions.
+- df5970b: Reuse the native Runge–Kutta coefficient tables in the MathJS shim while preserving each solver's coefficient precision and step control.
+- 9701fdc: functions: `chain(x)` has a method for every function on the factory scope. The `Chain` class was built before most factories were registered, so `chain(5).subtract(2)`, `.divide`, `.mean`, `.zeta` and `.simplify` were not chain methods. The first chain now adds a lazy proxy for each factory-scope function it lacks; the methods it had keep their behaviour.
+- 03bed3f: Differentiate sampled data on matrix grids and evaluate matrix functions with a complex scalar callback in expressions.
+- fee64b5: Return numeric negative zero when the MathJS-compatible square root downgrades a negative BigNumber to negative zero.
+- 41819c8: G07 (#1555): typed `nullish` keeps Fraction/Unit and is element-wise on collections; `not`/`and`/`or`/`xor` use numeric Unit/Fraction truthiness (not `!!object`). Compat `create(all)` binds mathjs factories (`nullish({}, 2)` TypeError). Native `nullish({}, 2)` still returns `{}`. Fraction `format` (`2/1`) remains G15 (#1721).
+- b7de0d6: Parser, `evaluate`, `compile`, `parser()` and AST node parity with mathjs 15.3.0 (#1786, #1843 rows 1 and 6). compat builds its node classes under an opt-in mathjs policy of the expression package (`compatSyntax: true`: the mathjs member-access rules, tokenizer and LaTeX output); the default of the expression package is unchanged, except that both member-access rule sets refuse `Object.prototype` and `Array.prototype` as a receiver and the default `createParse` builds default-policy nodes even for a scope that carries mathjs-policy node classes. `OperatorNode` lists its own keys in the mathjs order, and `errorTransform` keeps an `IndexError` without an upper bound without one. The compat matrix bridge of functions reports a negative index with the axis length on reads and assignments.
+- 5927253: Use the two-group Student-t identity for Tukey range probabilities and critical values with finite degrees of freedom.
+- d42f47c: Use native BigNumber addition for NaN and infinity in compatibility Decimal sums while preserving finite input overflow behavior.
+- b42cafd: Preserve callback results, including transformed implicit zeros, in multi-collection map calls that start with a sparse matrix.
+- b03622e: Unified errors and messages framework (#1799). `core` exports one error hierarchy: the base class `MathError` (`code`, `details`, `cause`), `ArgumentsError` (moved from `functions`), `DimensionError`, `IndexError`, and the new `DomainError`, `NumericError` and `ParseError`, with the message catalog `ErrorCode` / `ERROR_CODES` / `formatErrorMessage` / `isErrorCode` and the guard `isMathError`. Every class has a machine-readable `code`; the message text, constructors, names and own properties of the existing classes are unchanged. `functions` re-exports the `ArgumentsError` of core, so both packages hold one class identity. Breaking: `MathjsError` (on `@danielsimonjr/mathts-core/internal`) and its `isMathjsError` property are removed with no alias; use `MathError` and `isMathError`.
+- 290a140: Preserve BigNumber operand precision and constructor ownership for `log1p` across named and configured instances, with a safe `x.plus(1).ln()` fallback for decimal.js operands lacking `.log1p()`.
+- 6868b57: Set the datatype in native `sparse(data, datatype)` and `sparse(datatype)`, and convert the stored entries to that datatype.
+- 6b9bbba: Accept native dense and sparse vector coordinates in six interpolation functions, including Lagrange interpolation, Hermite interpolation and cubic splines (#1873).
+- 195bc6e: Preserve MathJS BigNumber dimension conversion and reuse for `ones` and `zeros` while sharing native validation and allocation.
+- 2bd5665: Read matrix row and column samples in the native two-sample Kolmogorov–Smirnov test.
+- 80243cb: Pass matrix arguments directly to native functions in expressions so each function can preserve the input shape and storage.
+- e4692dd: Filter and smooth native matrix sample vectors through direct calls and expressions, retaining their orientation and storage.
+- 69921e3: Keep explicit infinity and NaN terms in native BigNumber sums under custom exponent bounds.
+- dcb0ffb: Reuse native line-plane intersection arithmetic in the MathJS shim.
+- 06c0267: Keep compatibility JSON replacer tags stable for nonfinite numbers and bigint values.
+- 1a810ee: Accept native coefficient matrices and vector right-hand sides in the four Krylov solvers, with sparse matrix-vector products and Jacobi preconditioning. The Lanczos eigensolver shares sparse multiplication, and constrained least-squares solvers accept row and column right-hand sides and bounds.
+- ec7fd7b: Return matrix distances, centrality scores and vertex colors from native adjacency matrices and expose graph operations through expressions.
+- c7a8db6: Preserve the identity of functions returned by user factories in selected compatibility instances.
+- aaf063e: Reject array inputs before iterative evaluation in native coulombFG, coulombG and lerchPhi (#1894).
+- 5a68eda: Accept native matrix vectors in waveform generation, filtering, resampling, Fourier analysis, and phase unwrapping.
+- b7745a5: Use decimal Householder arithmetic for QR factorization of bigint matrices.
+- dcb0ffb: Reuse the native ordered point-to-point distance calculation in the MathJS shim.
+- 79f310c: compat: the arithmetic and bitwise functions dispatch as in mathjs 15.3.0 (#1787), on a `create(all)` instance and as named exports. They are built from the mathjs factories with the classes of the instance and the signature tables of mathjs, so every operand combination returns the value and the type, or throws the error, that mathjs does; the named exports are the functions of the default instance, as in mathjs (`mod(8, fraction(3))` is a Fraction and `mod(true, bignumber(3))` a BigNumber, #1848). Dispatch errors of every compat function list the expected types in the mathjs order, name the `identifier` and `Chain` types and carry the typed-function `data`, at one boundary that `distance` and `intersect` now share. BigNumber results keep their last digits on an instance with a config, and the Complex class has the complex.js arithmetic.
+  
+  Breaking (#1853): `create` takes the inputs that mathjs 15.3.0 `create` takes. `create()` and an input without a factory (`{}`, `[]`, `null`) give the bare mathjs instance instead of the complete one, an input that holds anything but a factory (another instance, `{ ...all, foo: 1 }`, `{ precision: 20 }`) throws `TypeError: Factory, Object, or Array expected`, and `create` of an instance takes its first argument as the config and ignores a second one. A native `DenseMatrix` or `SparseMatrix` passed to the 45 functions becomes the compat matrix of the same data and takes the mathjs signature. The named `mad` and the arithmetic members of `shims` are the functions of the default instance; the `createCompatPow` export is removed. The functions package adds the `createFactoryInstance` member to its internal compat bridge.
+- f151e6a: Compat `create(all)` matches mathjs **15.3.0** expression behavior by default (#1549, #1556, #1562, #1576, #1580): assignment, in-expression `help` / `config` / `parse` / `evaluate` / `compile` / `parser`, and `ResultSet` block results. Pass `{ safe: true }` on compat `evaluate` / `compile` / `parser` to opt back into the MathTS sandbox. Native `@danielsimonjr/mathts-expression` and `evaluate` from `@danielsimonjr/mathts-functions` stay safe by default (`{ unsafe: true }` opt-out); block statements keep native return semantics (ResultSet is enabled only when `compatBlockResultSet` is in the math scope). Expression assignment compilation fixes index/property scope-binding bugs (security). `createInstanceEvaluator` accepts optional compat-only unsafe-scope bindings without changing default native evaluate. Native bug (#1551): `isPositive` / `isNegative` / `fix` on Fraction now call `isPositive()` / `isNegative()` instead of reading undefined fraction.js `.s` / `.n` fields. Compat `isValuelessUnit('d')` uses an instance-local constructor (`wrapCompatUnitConstructor` in `compat/src/mathjs-unit.ts`) and does not patch the shared core `Unit` class (#1557). G14 PR #1730 owns `Unit.UNITS` / `wrapCompatUnitClass`; this PR owns the constructor wrapper until that lands.
+- d3b4826: Compute exact quantile locations and interpolation weights for bigint data. Number and bigint partition counts preserve integer or rational results. Explicit BigNumber counts and probabilities request decimal results.
+- b86c8ab: Compat matches mathjs 15.3.0 on `zeta`, `symbolicEqual`, and `range` (#1585) via adapters in `compat/src/mathjs-parity-1585.ts`; native `@danielsimonjr/mathts-functions` keeps the more accurate implementations. Native `zeta`/`gamma`/`lgamma`/`factorial` now have explicit `bigint` signatures so typed-function does not promote a safe integer to BigNumber. Documented under `Native MathTS differences` in `docs/api/compat.md`.
+- 3f14de9: Preserve native Complex trigonometric limits, signed zeros and inverse-function precision while computing the mathjs formulas in the compatibility package.
+- dcb0ffb: Match the MathJS diagnostic for Fourier transforms with a zero-length dimension on Bun.
+- b5b703f: Flatten sparse matrices into dense rank-one matrices while preserving implicit zeros and exact values.
+- dcb0ffb: Keep exact zero terms in native BigNumber sums with custom exponent bounds.
+- 4a59148: Expose native graph flow, cut, assignment, shortest-path and isomorphism results in expressions for Array and matrix inputs.
+- cbd5fc1: Preserve matrix storage and dimension sizes in frequency shifts and expose real Fourier transforms in expressions.
+- 12aa276: Share condensed pairwise distance traversal between native MathTS and the MathJS shim while preserving their existing distance and rounding rules.
+- 552e3d5: Return exact bigint medians and median absolute deviations for bigint observations, using Fraction for non-integral results.
+- 4849863: Preserve compatibility matrix JSON tags and revive matrix and index payloads with the receiving API's classes.
+- 3752674: Expose the MathJS `matrixFromRows` and `matrixFromColumns` typed signatures through the native vector builders. Keep mixed vectors as arrays in selected factory bundles.
+- 6a9b521: Accept matrix vectors in Hilbert transforms and polynomial multiplication and preserve their storage and orientation.
+- 2c6a1d4: Expose singular-value and incomplete factorizations, matrix sine and cosine, and orthonormal bases in native expressions.
+- dcb0ffb: Use the native sparse permutation kernel in the compatibility LU solver.
+- 376a32c: Share native point-to-line distance arithmetic with the MathJS shim for two- and three-dimensional lines.
+- 579ffbb: Reduce dense element-wise addition and scalar multiplication overhead.
+- 2fd4fd1: Return native matrix solutions for discrete Lyapunov and Riccati equations and expose them in expressions.
+- f207f7e: Preserve native matrix storage for factorial and dense elementwise arithmetic, map bitwise NOT over native sparse entries, and evaluate lazy bitwise operations on native matrices element by element.
+- 7e9dd64: Fit and evaluate B-splines with native matrix coordinates, samples and query points.
+- a00cd83: Preserve Fraction values when computing their real and imaginary parts in the native API (#1875).
+- 88f1d5d: Compute real Schur factors of BigNumber, Fraction and bigint matrices using native decimal QR iteration (#1875).
+- b425364: Convert concrete numeric matrices elementwise while preserving exact scalar types and matrix dimensions. Sparse conversion preserves NaN entries.
+- ab0c97c: Preserve matrix storage and vector orientation in minSelect, maxSelect, crossCorrelation and autoCorrelation for direct and expression calls.
+- 8900e2a: Accept native row and column vectors in quaternion arithmetic, interpolation and conversions, preserving matrix storage and orientation.
+- e0dadb0: Accept matrix samples in Anderson–Darling and Shapiro–Wilk normality tests and matrix coordinates in Mahalanobis distance and Hotelling's T-squared test.
+- 714ec07: Accept matrix starting points in BFGS, gradient descent, Nelder–Mead and Levenberg–Marquardt through direct and expression calls.
+- 5e3dbc3: **compat linear algebra matches mathjs 15.3.0 (#1791, #1843).** The compat decompositions, solvers, `det`, `inv`, `pinv`, `eigs`, `schur`, `sqrtm`, `expm`, `lyap`, `sylvester`, the products, `divide`, `multiply` and `pow` are the mathjs 15.3.0 factories ported in compat, with the results and errors of mathjs. `functions` adds two internal fields to `factory_compatBridge` (`liveConfig`, `sparseFactories`) for the compat scope; its own results do not change.
+- e8ca6d4: Preserve the selected BigNumber constructor on its decimal values, conversion results, and arithmetic results.
+- 20ccbf2: `MathJSSparseMatrix` construction paths (#1582) use `isStructuralZero` so BigNumber, Fraction, Complex and Unit zeros are not stored like mathjs 15.3.0; number storage keeps exact `=== 0` (tiny values such as 1e-100 stay stored). CSC sparse add/subtract/multiply with Unit operands route through factory matAlgo paths. Compat wraps the fixed native sparse class and matches mathjs on the G17 adversarial surface.
+- 7af1b31: Sum finite BigNumber terms natively under custom exponent bounds, preserving final rounding and signed zero.
+- 4f3138b: Preserve native matrix storage and right-hand-side orientation in tridiagonal, Toeplitz and banded linear solves.
+- 2b22295: Visit every coordinate in native sparse matrix generation and expose the MathJS typed signatures for `matrixFromFunction` through the compatibility shim. Preserve MathJS sparse column order when inserting, updating, or deleting entries through the compatibility shim.
+- b6ac8bc: Accept exact integer dimensions for reshape, random and randomInt.
+- 8bda2e3: Use matrix integration bounds and call Monte Carlo integration and A-star with callbacks in expressions.
+- 7e9dd64: Design least-squares FIR coefficients, convert filter roots to second-order sections and filter native matrix signals through direct calls and expressions.
+- 86500a9: Propagate NaN in logsumexp when no finite sample is present.
+- 97f8195: Read dense and sparse vectors for native weighted statistics and effect sizes. Expose all nine statistics through native expressions and accept matrix rows as groups for eta squared. Circular mean, variance and standard deviation also accept row and column samples. Time-series diagnostics and interquartile range accept matrix samples in direct calls and expressions.
+- 8d39d1d: Fill dense diagonals built from BigNumber vectors with decimal zeros.
+- 38cfbce: Preserve dense or sparse matrix storage in tril and triu, and expose both operations to native expressions. Sparse inputs visit stored elements only.
+- fedf505: Match MathJS's signature order in the compatibility variants of the Stirling number and unit conversion factories.
+- 8c87b43: Accept matrix samples in bootstrap and permutation tests and expose the jackknife estimator in expressions.
+- c8d9c9a: Retain matrix storage when drawing a counted sample with pickRandom.
+- 7b5b899: Solve nonlinear systems from a matrix starting point and return the root in the same storage and orientation.
+- cf19efe: Use native BigNumber summation for exact zero literals, including negative zero and radix inputs.
+- 76f7a5b: Use mathjs exponential notation for compatibility BigNumbers, including arithmetic results, expression conversions and JSON round trips.
+- dcb0ffb: Use native BigNumber sum throughout the exact decimal word-alignment window.
+- 9ab885c: Interpolate boxed multidimensional value grids and preserve matrix query batches as result columns.
+- e3bf75d: Accept native matrix vectors and tables in categorical tests, and expose the sign, runs, Mood median, G and power divergence tests in native expressions.
+- d1d604c: Partition arrays and rank-one matrices in place when calling the MathJS compatibility selector.
+- 38990ad: Fit curves, solve least-squares systems and interpolate PCHIP and scattered grid data using native matrix samples directly or in expressions.
+- 3774cae: compat: `gcd`, `lcm` and `invmod` dispatch as mathjs 15.3.0 does, on `create(all)` and as named exports. A bigint converts to a number first (`gcd(12n, 8n)` is `4`, not a Fraction or a bigint; a bigint outside the safe-integer range is a `TypeError`), Fraction does not mix with BigNumber (`TypeError`, also for `xgcd` and `invmod` with a Fraction), and the "Too few arguments" / "Unexpected type" messages list the types in the mathjs order. `DenseMatrix.map` / `forEach` no longer rewrite every callback error as `TypeError: Function map cannot apply callback arguments ...`: as in mathjs, only a typed-function callback is wrapped, and the error of a plain callback (and so of `gcd(matrix, 2.5)`, `bitAnd(matrix, 1.5)`, ...) passes unchanged. The mathjs v15.3.0 mocha oracle under `compat/scripts/` redirects every mathjs `src/` import of the pinned tests to the built compat and refuses any other one, so no mathjs module runs in place of compat.
+  
+  functions: the callback error of `map` / `filter` / `forEach` reads "Function map cannot apply callback arguments ..." (it read "AnyFunction map ..."). The native `gcd`, `lcm`, `xgcd` and `invmod` are unchanged; `factory_compatBridge` gains the mathjs-dispatch `gcd`, `lcm` and `invmod` that compat uses.
+- 7dd41b6: Use the native exact counting and number-theory functions in expressions, including bigint Bell numbers and compositions.
+- 977395b: Preserve matrix storage and row or column orientation through native sine and cosine transforms, cross products, convolution and correlation. Polynomial, Chebyshev and Legendre fits also preserve the coordinate vector storage for their returned coefficients.
+- 6424bc2: Use matrix points in native halfspace intersections and expose point-table geometry functions through expressions.
+- dcb0ffb: Share ordered sums of squared deviations through native MathTS.
+- ed68463: Preserve matrix storage for optimization results. minimize and maximize retain the orientation of the starting vector, and globalMinimize returns a column of coordinates for a matrix of bounds.
+- 2d841de: core: the native `Complex` elementary functions are numerically sound (#1847, #1852). `asin`, `acos`, `asinh`, `acosh` follow Hull, Fairgrieve and Tang (1997) and `atan`, `atanh` Kahan (1987), both in the FreeBSD `catrig.c` form; they are finite and within 3 ulps from 1e-308 to 1e308. `divide` is correctly rounded (error-free products, with Baudin and Smith's robust method at the ends of the exponent range), `inverse` is within 1 ulp, `sqrt` and `log` are accurate at the ends of the range and near the unit circle, and `exp`, `sin`, `cos`, `sinh`, `cosh` and their reciprocals no longer overflow in an intermediate. New methods `acsch`, `asech`, `acoth`; new `/internal` exports `complexDivideParts`, `complexInverseParts`.
+  
+  Behaviour change: results change in the last bits for most inputs of these methods (they are now closer to the exact value), and a Complex argument on a branch cut now takes the side of the sign of its zero part (C99 Annex G): `new Complex(2, 0).asin()` is `π/2 + 1.317i` (before `π/2 − 1.317i`) and `new Complex(2, 0).atanh()` is `0.549 + iπ/2` (before `− iπ/2`). Number arguments of the `functions` wrappers keep their previous branch (`asin(2)` is still `π/2 − 1.317i`). functions: its hand-written complex divisions use the core kernel, and the Complex paths of `acsc`, `asec`, `asech`, `acoth` stay finite where 1/x overflows.
+- 08c99f6: Accept Array and matrix vectors independently for filter coefficients, frequencies, zeros and poles in freqz and zpk2tf.
+- a37e89c: Expose matrix-package dense and sparse operands in the TypeScript overloads for kron.
+- 898069d: Accept row and column matrices in multivariate-normal and Dirichlet density evaluations and generalized hypergeometric series.
+- 8e10287: Expose the writable coefficient fields of a fresh compatibility BigNumber in MathJS order and preserve JSON serialization for cloned constructors.
+- ad8bcea: Preserve bigint entries and implicit sparse zeros when native zeros, ones and identity receive bigint dimensions. Array and matrix sizes are read without changing the supplied shape.
+- dcb0ffb: Share ordered numeric reductions through native MathTS.
+- b75e51c: Support native statistical reduction options in expressions.
+- 60c5d29: Fit linear, logistic and regularized regressions from matrix response vectors through programmatic calls and expressions.
+- 2ea38f4: Reject non-scalar arguments before the noncentral F distribution mixture or polylogarithm series can coerce them to misleading values.
+- 75b9cf7: Use paired matrix vectors for native rank correlations, correlation tests and linear regression in expressions.
+- 0b1a495: Preserve row and column matrix operands in expression calls to native scalar geometry and order-statistic functions.
+- c5c2b99: Accept boxed dense and sparse matrix inputs in scientific functions that use the native numeric row reader.
+- f8121e1: Match direct and selected linear-algebra factory errors while retaining the identity of exceptions from caller-supplied dependencies.
+- 7d8e919: Preserve matrix storage in four structured constructors and expose native linear algebra results through expressions.
+- 216a765: Use native exact accumulation for later finite JavaScript numbers outside a BigNumber sum constructor's exponent bounds when the terms fit the supported alignment.
+- Updated dependencies [e01bb6f]
+- Updated dependencies [e6f5401]
+- Updated dependencies [6161427]
+- Updated dependencies [98ee4a0]
+- Updated dependencies [c77aae6]
+- Updated dependencies [faf8abb]
+- Updated dependencies [37dd8a8]
+- Updated dependencies [6aaf0dc]
+- Updated dependencies [6321c2e]
+- Updated dependencies [ff586ee]
+- Updated dependencies [432a0b0]
+- Updated dependencies [2355d55]
+- Updated dependencies [41819c8]
+- Updated dependencies [b7de0d6]
+- Updated dependencies [c102550]
+- Updated dependencies [b03622e]
+- Updated dependencies [f712d08]
+- Updated dependencies [1db8f5a]
+- Updated dependencies [01620eb]
+- Updated dependencies [2d841de]
+- Updated dependencies [06c0267]
+- Updated dependencies [b5c3a08]
+- Updated dependencies [ebc2851]
+- Updated dependencies [98094c3]
+- Updated dependencies [18dc341]
+- Updated dependencies [f151e6a]
+- Updated dependencies [d3b4826]
+- Updated dependencies [3f14de9]
+- Updated dependencies [80b5234]
+- Updated dependencies [957933f]
+- Updated dependencies [81a0d18]
+- Updated dependencies [f207f7e]
+- Updated dependencies [c6d0432]
+- Updated dependencies [b425364]
+- Updated dependencies [59a9656]
+- Updated dependencies [b03622e]
+- Updated dependencies [c4d21a3]
+- Updated dependencies [7f076f4]
+- Updated dependencies [18dc341]
+- Updated dependencies [0c31994]
+- Updated dependencies [2d841de]
+- Updated dependencies [8e10287]
+- Updated dependencies [81a0d18]
+- Updated dependencies [84a82cb]
+- Updated dependencies [2bcf965]
+  - @danielsimonjr/mathts-expression@0.15.0
+  - @danielsimonjr/mathts-core@0.31.0
+  - @danielsimonjr/mathts-matrix@0.14.0
+  - @danielsimonjr/mathts-parallel@0.12.3
+
 ## 0.89.22
 
 ### Patch Changes

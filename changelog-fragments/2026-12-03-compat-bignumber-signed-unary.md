@@ -1,1 +1,0 @@
-- Matched MathJS signed zero and result ownership for BigNumber absolute value, negation, and sign predicates.

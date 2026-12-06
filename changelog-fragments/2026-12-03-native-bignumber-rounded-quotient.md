@@ -1,1 +1,0 @@
-- Reduced the native BigNumber bundle by sharing exact quotient rounding across decimal places, nearest multiples, and radix formatting.

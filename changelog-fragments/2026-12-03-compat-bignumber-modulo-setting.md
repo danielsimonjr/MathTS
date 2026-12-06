@@ -1,1 +1,0 @@
-- Applied the Decimal constructor modulo setting through native BigNumber quotient rounding while preserving typed floored modulo.
