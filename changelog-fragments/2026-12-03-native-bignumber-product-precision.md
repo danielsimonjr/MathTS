@@ -1,1 +1,0 @@
-- Added native BigNumber multiplication at an explicit precision and used it for binary exponent parsing in the compatibility shim.

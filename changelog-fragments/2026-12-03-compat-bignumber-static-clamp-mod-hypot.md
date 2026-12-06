@@ -1,1 +1,0 @@
-- Added MathJS-compatible static BigNumber `clamp`, `mod`, and `hypot` backed by MathTS decimals.

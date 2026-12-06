@@ -1,1 +1,0 @@
-- Added native BigNumber atan2 handling for infinite coordinates and reused it in the MathJS compatibility boundary.

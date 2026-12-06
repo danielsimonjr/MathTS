@@ -1,1 +1,0 @@
-- Honor the owning BigNumber constructor's rounding settings in compatibility dot multiplication and dot division.

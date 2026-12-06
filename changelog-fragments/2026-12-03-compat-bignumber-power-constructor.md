@@ -1,1 +1,0 @@
-- Preserved the source BigNumber constructor for compatible powers across MathTS instances.
