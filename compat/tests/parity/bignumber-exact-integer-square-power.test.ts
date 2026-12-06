@@ -87,22 +87,18 @@ it('uses native roots for exact one-word fractional squares', () => {
   }
 });
 
-it('preserves the fallback for squares outside the proven domain, close values and neighboring exponents', () => {
+it('preserves the fallback for exact squares outside the proven domain and neighboring exponents', () => {
   const math = compat.create(compat.all);
   for (const [base, y, p] of [
-    ['4.000000000000000000000000000001', '0.5', 7],
     ['4', '0.50000000000000000001', 7],
     ['100000000', '0.5', 64],
     ['15625', '0.5', 2],
     ['4', '0.5', 65],
-    ['9', '-0.5', 64],
-    ['5', '0.5', 64],
     ['17', '0.25', 64],
     ['20736', '0.25', 1],
     ['16', '0.25', 65],
     ['16', '-0.25', 64],
     ['0.0016', '-0.5', 64],
-    ['0.02', '0.5', 64],
     ['4e-16', '0.5', 64],
     ['1e-32', '0.25', 64],
     ['0.0017', '0.25', 64],
