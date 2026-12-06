@@ -20,7 +20,7 @@
 import { Decimal } from 'decimal.js';
 import { BigNumber as NativeBigNumber, isBigNumber } from '@danielsimonjr/mathts-core';
 import { decimalFieldDisplayValue } from '@danielsimonjr/mathts-core/internal/decimal-fields';
-import { integerNthRoot, runWithConfig } from '@danielsimonjr/mathts-functions';
+import { integerNthRoot, integerSqrt, runWithConfig } from '@danielsimonjr/mathts-functions';
 import {
   BigNumber as CompatBigNumber,
   compatDecimalText,
@@ -407,6 +407,79 @@ export function createCompatBigNumberTrigWrap(
   };
 }
 
+/** Highest precision at which Decimal's `pow` cannot reach its ln(10) table limit (1025 digits). */
+const SQUARE_ROOT_POWER_PRECISION_LIMIT = 991;
+
+/**
+ * Round `base ** ±0.5` natively where Decimal's `pow` provably returns the correctly rounded value.
+ *
+ * Decimal evaluates a non-integer power as `exp(y * ln(x))` and truncates it to precision + 5
+ * digits. It retries only when those five rounding digits are near a rounding boundary. This
+ * function computes the exact integer root to precision + 15 digits, and declines (returns
+ * `undefined`) when the root is exact or when its five rounding digits lie within ten units of a
+ * boundary for the rounding mode. In every remaining case, an approximation that is within ten units
+ * of the fifth rounding digit rounds the same way as the true value, so the result equals Decimal's.
+ *
+ * @param base - Decimal text of a positive finite base other than one.
+ * @param exponent - Decimal text of the exponent.
+ * @param precision - Significant digits of the result.
+ * @param rounding - Decimal rounding mode (0-8) of the result constructor.
+ * @returns The rounded result as decimal text, or `undefined` when Decimal must decide.
+ */
+export function nativeSquareRootPower(
+  base: string,
+  exponent: string,
+  precision: number,
+  rounding: number
+): string | undefined {
+  const reciprocal = /^-(?:0\.5|5e-1)$/.test(exponent);
+  if (!reciprocal && !/^(?:0\.5|5e-1)$/.test(exponent)) return undefined;
+  if (!Number.isInteger(precision) || precision < 1) return undefined;
+  if (precision > SQUARE_ROOT_POWER_PRECISION_LIMIT) return undefined;
+  if (!Number.isInteger(rounding) || rounding < 0 || rounding > 8) return undefined;
+  const match = /^(\d+)(?:\.(\d+))?(?:e([+-]?\d+))?$/.exec(base);
+  if (!match) return undefined;
+  const fraction = match[2] ?? '';
+  const digits = (match[1] + fraction).replace(/^0+/, '');
+  if (digits === '') return undefined;
+  const coefficient = BigInt(digits);
+  // base = coefficient * 10^scale
+  const scale = Number(match[3] ?? 0) - fraction.length;
+  if (!Number.isSafeInteger(scale)) return undefined;
+  const width = digits.length;
+  const wanted = precision + 16;
+  let shift: number;
+  let root: bigint;
+  let exact: boolean;
+  if (!reciprocal) {
+    // root = floor(sqrt(coefficient * 10^(scale + 2 * shift))) = floor(base^0.5 * 10^shift)
+    shift = Math.max(Math.ceil((2 * wanted - width - scale) / 2), Math.ceil(-scale / 2));
+    const radicand = coefficient * 10n ** BigInt(scale + 2 * shift);
+    root = integerSqrt(radicand);
+    exact = root * root === radicand;
+  } else {
+    // root = floor(sqrt(floor(10^(2 * shift - scale) / coefficient))) = floor(base^-0.5 * 10^shift)
+    shift = Math.max(Math.ceil((2 * wanted + width + scale) / 2), Math.ceil(scale / 2));
+    const numerator = 10n ** BigInt(2 * shift - scale);
+    const quotient = numerator / coefficient;
+    root = integerSqrt(quotient);
+    exact = quotient * coefficient === numerator && root * root === quotient;
+  }
+  if (exact) return undefined;
+  const rootText = root.toString();
+  const dropped = rootText.length - precision;
+  if (dropped < 15) return undefined;
+  let lead = BigInt(rootText.slice(0, precision));
+  const guard = Number(rootText.slice(precision, precision + 5));
+  const half = rounding >= 4;
+  if (half ? guard >= 49990 && guard <= 50010 : guard <= 10 || guard >= 99990) return undefined;
+  // The value is positive, so CEIL rounds as UP and FLOOR as DOWN. The root is inexact and the
+  // guard digits are clear of the boundary, so no half-way tie can occur.
+  const up = half ? guard >= 50000 : rounding === 0 || rounding === 2;
+  if (up) lead += 1n;
+  return `${lead}e${dropped - shift}`;
+}
+
 /**
  * Evaluate BigNumber powers at the base constructor's precision. Use native
  * MathTS for safe integer exponents and terminal values, and preserve Decimal
@@ -499,6 +572,11 @@ export function compatDecimalPow(
             if (exact && exact.significantDigits() <= precision) return exact;
           }
         }
+      }
+      if (minE === -9e15 && maxE === 9e15) {
+        const { rounding = Decimal.ROUND_HALF_UP } = resultCtor as typeof CompatBigNumber;
+        const root = nativeSquareRootPower(base, exponent, precision, rounding);
+        if (root !== undefined) return new resultCtor(root);
       }
       // Decimal estimates the decimal order without invoking logarithms only after
       // the binary64 power underflows or overflows. A finite estimate can still
