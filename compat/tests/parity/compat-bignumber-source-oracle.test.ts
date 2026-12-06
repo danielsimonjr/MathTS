@@ -30,7 +30,7 @@ type AnyCtor = {
 const base = (create(all) as unknown as { BigNumber: AnyCtor }).BigNumber;
 const pair = (settings: Settings): [AnyCtor, AnyCtor] => [
   base.clone(settings),
-  Decimal.clone(settings) as unknown as AnyCtor,
+  Decimal.clone(settings as Decimal.Config) as unknown as AnyCtor,
 ];
 const outcome = (run: () => unknown): string => {
   try {
