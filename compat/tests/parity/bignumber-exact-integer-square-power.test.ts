@@ -87,6 +87,26 @@ it('uses native roots for exact one-word fractional squares', () => {
   }
 });
 
+it('rounds an exact fourth root at precision 1 natively, as mathjs does', () => {
+  // 20736 ** 0.25 = 12 is outside the exact-root domain at precision 1, but its rounding digits
+  // (20000) are clear of every boundary, so the fixed-point power path (#2416) takes it.
+  const a = compat.create(compat.all),
+    b = mathjs.create(mathjs.all);
+  for (const rounding of [0, 1, 4, 6] as const) {
+    const A = a.BigNumber.clone({ precision: 1, rounding }),
+      B = Reflect.get(b, 'BigNumber').clone({ precision: 1, rounding });
+    const expected = b.pow(new B('20736'), b.bignumber('0.25')).valueOf();
+    const spy = vi.spyOn(Decimal.prototype, 'pow');
+    try {
+      const z = a.pow(new A('20736'), a.bignumber('0.25')) as InstanceType<typeof A>;
+      expect(z.valueOf()).toBe(expected);
+      expect(spy).not.toHaveBeenCalled();
+    } finally {
+      spy.mockRestore();
+    }
+  }
+});
+
 it('preserves the fallback for exact squares outside the proven domain and neighboring exponents', () => {
   const math = compat.create(compat.all);
   for (const [base, y, p] of [
@@ -94,7 +114,6 @@ it('preserves the fallback for exact squares outside the proven domain and neigh
     ['100000000', '0.5', 64],
     ['15625', '0.5', 2],
     ['4', '0.5', 65],
-    ['20736', '0.25', 1],
     ['16', '0.25', 65],
     ['16', '-0.25', 64],
     ['0.0016', '-0.5', 64],
@@ -155,8 +174,9 @@ it('keeps constructor-clamped exponent behavior and rejects a reciprocal that ne
     try {
       const z = a.pow(new A(base), a.bignumber(y)) as InstanceType<typeof A>;
       expect(z.valueOf()).toBe(expected.valueOf());
-      if (minE === 0) expect(spy).not.toHaveBeenCalled();
-      else expect(spy).toHaveBeenCalled();
+      // The exact-root path rejects 1/625 at precision 1; the fixed-point power path (#2416)
+      // rounds it natively because its rounding digits are clear of every boundary.
+      expect(spy).not.toHaveBeenCalled();
     } finally {
       spy.mockRestore();
     }

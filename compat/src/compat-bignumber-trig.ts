@@ -32,6 +32,7 @@ import {
   isValidInstancePrecision,
 } from './compat-bignumber-instance.js';
 import { copyTrigFunctionSurface } from './compat-trig-complex.js';
+import { nativeDecimalPow } from './native-decimal-pow.js';
 import { decimalRoundingFromCode } from '@danielsimonjr/mathts-core/internal';
 
 type ConfigSlice = Parameters<typeof runWithConfig>[0];
@@ -643,6 +644,8 @@ export function compatDecimalPow(
         const { rounding = Decimal.ROUND_HALF_UP } = resultCtor as typeof CompatBigNumber;
         const root = nativeRationalPower(base, exponent, precision, rounding);
         if (root !== undefined) return new resultCtor(root);
+        const power = nativeDecimalPow(base, exponent, precision, rounding);
+        if (power !== undefined) return new resultCtor(power);
       }
       // Decimal estimates the decimal order without invoking logarithms only after
       // the binary64 power underflows or overflows. A finite estimate can still
