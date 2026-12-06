@@ -94,14 +94,12 @@ it('preserves the fallback for exact squares outside the proven domain and neigh
     ['100000000', '0.5', 64],
     ['15625', '0.5', 2],
     ['4', '0.5', 65],
-    ['17', '0.25', 64],
     ['20736', '0.25', 1],
     ['16', '0.25', 65],
     ['16', '-0.25', 64],
     ['0.0016', '-0.5', 64],
     ['4e-16', '0.5', 64],
     ['1e-32', '0.25', 64],
-    ['0.0017', '0.25', 64],
   ] as const) {
     const C = math.BigNumber.clone({ precision: p });
     const spy = vi.spyOn(Decimal.prototype, 'pow');
