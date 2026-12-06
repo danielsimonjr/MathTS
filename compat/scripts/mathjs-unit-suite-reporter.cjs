@@ -15,6 +15,7 @@ const { writeFileSync } = require('node:fs');
 const { inspect } = require('node:util');
 
 /**
+ * Renders one side of a failed assertion as text.
  * @param {unknown} value One side of a failed assertion.
  * @returns {string}
  */
@@ -23,6 +24,7 @@ function render(value) {
 }
 
 /**
+ * Describes what a failed test threw.
  * @param {unknown} err What a failed test threw.
  * @returns {{ name: string, message: string, operator?: string, actual?: string, expected?: string }}
  */
@@ -42,12 +44,14 @@ function describeError(err) {
 
 module.exports = class MathjsUnitSuiteReporter {
   /**
+   * Attaches the reporter to a mocha runner.
    * @param {import('node:events').EventEmitter} runner The mocha runner.
    * @param {{ reporterOptions?: { output?: string }, reporterOption?: { output?: string } }} options
    */
   constructor(runner, options) {
     const output = options?.reporterOptions?.output ?? options?.reporterOption?.output;
-    if (!output) throw new Error('mathjs-unit-suite-reporter needs --reporter-option output=<file>');
+    if (!output)
+      throw new Error('mathjs-unit-suite-reporter needs --reporter-option output=<file>');
     let passes = 0;
     let pending = 0;
     const failures = [];

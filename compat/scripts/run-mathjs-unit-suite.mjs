@@ -51,7 +51,10 @@ function fail(message) {
   process.exit(2);
 }
 
-/** @param {string[]} argv */
+/**
+ * Parses the command-line options of the runner.
+ * @param {string[]} argv
+ */
 function parseArgs(argv) {
   const options = { out: '', fileTimeoutMs: 180000, jobs: 1, only: '', baseline: '' };
   const names = {
@@ -100,7 +103,11 @@ process.env.MATHTS_COMPAT_DIST = compatDist;
 process.env.MATHJS_SOURCE_ROOT = mathjsRoot;
 const { classifyModule, NOT_APPLICABLE_MARK } = await import('./mathjs-unit-oracle-loader.mjs');
 
-/** @param {string} dir @returns {string[]} The `*.test.js` files under `dir`, sorted. */
+/**
+ * Lists the mathjs test files under a directory.
+ * @param {string} dir
+ * @returns {string[]} The `*.test.js` files under `dir`, sorted.
+ */
 function testFiles(dir) {
   const found = [];
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -129,7 +136,12 @@ function notApplicableImport(file) {
     const names = named
       .replaceAll(/\/\/[^\n]*/g, '')
       .split(',')
-      .map((name) => name.trim().split(/\s+as\s+/)[0].trim())
+      .map((name) =>
+        name
+          .trim()
+          .split(/\s+as\s+/)[0]
+          .trim()
+      )
       .filter((name) => name !== '');
     const kind = classifyModule(path);
     if (kind.kind === 'not-applicable') return { module: path, names, reason: kind.reason };
@@ -151,7 +163,11 @@ const scratch = mkdtempSync(join(tmpdir(), 'mathjs-unit-suite-'));
 const register = join(here, 'mathjs-unit-oracle-register.mjs');
 const reporter = join(here, 'mathjs-unit-suite-reporter.cjs');
 
-/** @param {string} text @returns {string} */
+/**
+ * Truncates a message to the report limit.
+ * @param {string} text
+ * @returns {string}
+ */
 function clip(text) {
   return text.length > MESSAGE_LIMIT ? `${text.slice(0, MESSAGE_LIMIT)}…` : text;
 }
@@ -181,7 +197,16 @@ function runFile(file, index) {
   return new Promise((done) => {
     const child = spawn(
       process.execPath,
-      ['--import', register, mocha, '--reporter', reporter, '--reporter-option', `output=${report}`, file],
+      [
+        '--import',
+        register,
+        mocha,
+        '--reporter',
+        reporter,
+        '--reporter-option',
+        `output=${report}`,
+        file,
+      ],
       { cwd: mathjsRoot, env: process.env, stdio: ['ignore', 'pipe', 'pipe'] }
     );
     let output = '';
