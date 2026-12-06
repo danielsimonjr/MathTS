@@ -9,8 +9,6 @@
  * compat or to this file.
  */
 
-import { pathToFileURL } from 'node:url';
-
 /**
  * `hasOwnProperty` of `src/utils/object.js`. The tests use it only to walk the keys of an
  * object under test (`Unit.UNITS`).
@@ -56,19 +54,31 @@ export {
   PartitionedMap,
 } from '@danielsimonjr/mathts-core/internal';
 
-/** Internal imports that must link in mixed suites. The selected public tests never call them. */
-function unusedInternal() {
-  throw new Error('An upstream public API test called an unmapped internal helper.');
+/**
+ * `flatten` of `src/utils/array.js`. `pickRandom.test.js` uses it to count the values of a
+ * nested array that `pickRandom` returned. It is not `math.flatten`.
+ *
+ * @param {unknown[]} array
+ * @returns {unknown[]} The elements of `array` at any depth, in order.
+ */
+export function flatten(array) {
+  return Array.isArray(array) ? array.flat(Infinity) : array;
 }
 
-export const isFactory = unusedInternal;
-export const sortFactories = unusedInternal;
-export const assign = unusedInternal;
-
 /**
- * `embeddedDocs` of `src/expression/embeddedDocs/embeddedDocs.js` (#1786): the docs of the
- * compat build under test (`docs`, which mathjs also exposes as `math.docs`). The help tests
- * compare `help(name).doc` with it, so both sides are compat.
+ * A name that only mathjs code can provide (a `notApplicable` name of the loader). The
+ * result throws when it is called or constructed, so a test that touches it fails with the
+ * mark and is counted as a test of a mathjs internal, not as a compat failure.
+ *
+ * @param {string} name
+ * @param {string} modulePath The mathjs `src/` module that exports `name`.
+ * @returns {(...args: unknown[]) => never}
  */
-const compatModule = await import(pathToFileURL(process.env.MATHTS_COMPAT_DIST ?? '').href);
-export const embeddedDocs = compatModule.docs;
+export function notApplicable(name, modulePath) {
+  return function mathjsInternal() {
+    throw new Error(
+      `[mathjs internal, not applicable to compat] ${name} of ${modulePath} is not on the ` +
+        'mathjs public API'
+    );
+  };
+}
