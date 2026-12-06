@@ -1,4 +1,4 @@
-import { expect, it, vi } from 'vitest';
+import { expect, it } from 'vitest';
 import { BigNumber as NativeBigNumber } from '@danielsimonjr/mathts-core';
 import * as compat from '@danielsimonjr/mathts-compat';
 import * as mathjs from 'mathjs';
@@ -186,12 +186,32 @@ it('uses native sums for explicit infinities and NaN under custom bounds', () =>
   }
 });
 
-it('defers wide alignment and clamped nondecimal literals under custom exponent bounds', () => {
+it('sums decimal literals beyond custom exponent bounds natively', () => {
   const settings = { minE: -2, maxE: 2, precision: 3 };
   const actual = compat.create(compat.all).BigNumber;
   actual.set(settings);
   const expected = Reflect.get(mathjs, 'BigNumber').clone(settings);
-  for (const tail of [1e100, '1e100000', '0x1000', '0b1111111111', '0.0_0_9']) {
+  for (const inputs of [
+    [-0.01, 1e100],
+    [-0.01, '1e100000'],
+    [-0.01, '0.0_0_9'],
+    [1, '1e100000', '-1e100000'],
+    ['-0.5', '-1e-50'],
+    [Infinity, '-1e9000000000000001'],
+  ]) {
+    const native = factory_compatBridge.sumDecimal(actual, inputs, nativeOnly);
+    expect(new actual(native).valueOf(), JSON.stringify(inputs)).toBe(
+      expected.sum(...inputs).valueOf()
+    );
+  }
+});
+
+it('defers nonzero radix literals, which switch decimal.js to per-step rounding', () => {
+  const settings = { minE: -2, maxE: 2, precision: 3 };
+  const actual = compat.create(compat.all).BigNumber;
+  actual.set(settings);
+  const expected = Reflect.get(mathjs, 'BigNumber').clone(settings);
+  for (const tail of ['0x1000', '0b1111111111']) {
     const inputs = [-0.01, tail];
     expect(() => factory_compatBridge.sumDecimal(actual, inputs, nativeOnly)).toThrow(
       'Unexpected fallback'
@@ -230,34 +250,95 @@ it('aligns decimal words exactly through the precision-dependent cutoff', () => 
             new expected(small).toSD(precision, rounding).valueOf()
           );
 
-          const distant = ['1e' + (exponent + 7), small, '-1e' + (exponent + 7)];
-          expect(() => factory_compatBridge.sumDecimal(actual, distant, nativeOnly)).toThrow(
-            'Unexpected fallback'
-          );
-          expect(actual.sum(...distant).valueOf()).toBe(expected.sum(...distant).valueOf());
+          // Beyond the cutoff decimal.js keeps only the small term's leading base-1e7 word.
+          for (const shift of [7, 14, 700]) {
+            const distant = ['1e' + (exponent + shift), small, '-1e' + (exponent + shift)];
+            const result = factory_compatBridge.sumDecimal(actual, distant, nativeOnly);
+            expect(new actual(result).valueOf()).toBe(expected.sum(...distant).valueOf());
+          }
         }
       }
     }
   }
 });
 
-it('restores native precision and retries Decimal alignment when the engine rejects a coefficient', () => {
-  const precision = NativeBigNumber.precision;
-  const add = vi.spyOn(NativeBigNumber.prototype, 'add').mockImplementationOnce(() => {
-    throw new RangeError('Maximum BigInt size exceeded');
-  });
-  try {
-    const reference = new Proxy(Decimal, {
-      get(target, key, receiver) {
-        if (key === 'clone') expect(NativeBigNumber.precision).toBe(precision);
-        return Reflect.get(target, key, receiver);
-      },
-    });
-    const inputs = ['1e14', '0.125', '-1e14'];
-    expect(factory_compatBridge.sumDecimal(compat.BigNumber, inputs, reference)).toBe('0.125');
-    expect(add).toHaveBeenCalled();
-    expect(NativeBigNumber.precision).toBe(precision);
-  } finally {
-    add.mockRestore();
+it('reproduces decimal.js word truncation natively for wide alignments', () => {
+  const oracle = Reflect.get(mathjs.create(mathjs.all), 'BigNumber');
+  const cases = [
+    ['1e50', '1.2345678901234567e-40', '-1e50'],
+    ['1e-100', '1e100', '-1e100'],
+    ['-1e-100', '1e100', '-1e100'],
+    ['1.234567890123456789e-30', '-9.87654321e40', '9.87654321e40', '5e-31'],
+    ['123456789.123456789', '-1e60', '1e60', '-123456789.123456789'],
+    ['7e-1000000', '3e1000000', '-3e1000000', '-7e-1000000'],
+    [1, '1e-5000', '-1'],
+  ];
+  for (const precision of [1, 7, 8, 20, 100])
+    for (const rounding of [0, 1, 2, 3, 4, 5, 6, 7, 8] as const) {
+      const actual = compat.create(compat.all).BigNumber;
+      actual.set({ precision, rounding });
+      const expected = oracle.clone({ precision, rounding });
+      for (const inputs of cases) {
+        const native = factory_compatBridge.sumDecimal(actual, inputs, nativeOnly);
+        expect(new actual(native).valueOf(), `${precision}/${rounding} ${inputs}`).toBe(
+          expected.sum(...inputs).valueOf()
+        );
+        expect(actual.sum(...inputs).valueOf()).toBe(expected.sum(...inputs).valueOf());
+      }
+    }
+});
+
+it('keeps signed underflow and overflow of the rounded sum', () => {
+  const settings = { minE: -3, maxE: 3, precision: 2 };
+  const oracle = Reflect.get(mathjs, 'BigNumber');
+  for (const rounding of [0, 1, 2, 3, 4, 5, 6, 7, 8] as const) {
+    const actual = compat.create(compat.all).BigNumber;
+    actual.set({ ...settings, rounding });
+    const expected = oracle.clone({ ...settings, rounding });
+    for (const inputs of [
+      ['0.001', '-0.0019'],
+      ['-0.001', '0.0009'],
+      ['999', '9.6'],
+      ['-999', '-9.4'],
+      ['5000', '-1e9', '1e9'],
+    ]) {
+      const native = factory_compatBridge.sumDecimal(actual, inputs, nativeOnly);
+      expect(new actual(native).valueOf()).toBe(expected.sum(...inputs).valueOf());
+    }
   }
+});
+
+it('defers radix terms and coefficients wider than the native width to decimal.js', () => {
+  const oracle = Reflect.get(mathjs, 'BigNumber');
+  let clones = 0;
+  const counting = new Proxy(Decimal, {
+    get(target, key, receiver) {
+      if (key === 'clone') clones++;
+      return Reflect.get(target, key, receiver);
+    },
+  });
+  const specs: [object, unknown[]][] = [
+    // parseOther turns `external` on: every later step rounds (7, where the exact sum gives 6).
+    [{ precision: 1, rounding: 4 }, [1, '0x4', '0.5', '0.5']],
+    // The constructor bounds a radix literal; parseOther does not.
+    [{ precision: 3, minE: -2, maxE: 0 }, ['0x1f', '-1e5', '1e5']],
+    [{ precision: 2000 }, ['1e1500', '1', '-1e1500']],
+    [{ precision: 20 }, ['1' + '2'.repeat(800), '1']],
+  ];
+  for (const [settings, inputs] of specs) {
+    const actual = compat.create(compat.all).BigNumber;
+    actual.set(settings);
+    const before = clones;
+    const result = factory_compatBridge.sumDecimal(actual, inputs as string[], counting);
+    expect(clones).toBe(before + 1);
+    expect(new actual(result).valueOf()).toBe(
+      oracle
+        .clone(settings)
+        .sum(...inputs)
+        .valueOf()
+    );
+  }
+  expect(
+    compat.BigNumber.clone({ precision: 1, rounding: 4 }).sum(1, '0x4', '0.5', '0.5').valueOf()
+  ).toBe('7');
 });
