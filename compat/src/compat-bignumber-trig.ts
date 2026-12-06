@@ -33,6 +33,7 @@ import {
 } from './compat-bignumber-instance.js';
 import { copyTrigFunctionSurface } from './compat-trig-complex.js';
 import { nativeDecimalPow } from './native-decimal-pow.js';
+import { nativeInverseTrig, type NativeInverseTrigName } from './native-decimal-trig.js';
 import { decimalRoundingFromCode } from '@danielsimonjr/mathts-core/internal';
 
 type ConfigSlice = Parameters<typeof runWithConfig>[0];
@@ -204,6 +205,14 @@ export const COMPAT_BIGNUMBER_TRIG: Readonly<Record<CompatTrigName, TrigCompute>
   acsch: ofReciprocal((inverse) => inverse.asinh()),
 };
 
+/** The operand-owned formulas that {@link nativeInverseTrig} evaluates with the digits of decimal.js. */
+const NATIVE_INVERSE_TRIG = new Map<TrigCompute, NativeInverseTrigName>([
+  [COMPAT_BIGNUMBER_TRIG.atan, 'atan'],
+  [COMPAT_BIGNUMBER_TRIG.asin, 'asin'],
+  [COMPAT_BIGNUMBER_TRIG.acos, 'acos'],
+  [COMPAT_BIGNUMBER_TRIG.atanh, 'atanh'],
+]);
+
 /** Decimal fallback classes scoped to the precision and rounding mode of the owner. */
 const decimalClasses = new Map<string, DecimalCtor>();
 
@@ -315,6 +324,25 @@ export function createCompatBigNumberTrigWrap(
       // Native decimals canonicalize zero. Odd functions preserve its sign.
       return new resultCtor(text === '-0' && result.isZero() ? '-0' : result);
     }
+    const nativeName = NATIVE_INVERSE_TRIG.get(compute);
+    if (nativeName !== undefined) {
+      const {
+        rounding = Decimal.ROUND_HALF_UP,
+        minE,
+        maxE,
+      } = operandCtor as typeof CompatBigNumber;
+      // Default exponent bounds only: the native chain neither overflows nor underflows there.
+      const digits =
+        minE === -9e15 && maxE === 9e15 && isValidInstancePrecision(operandPrec)
+          ? nativeInverseTrig(nativeName, text, operandPrec, rounding)
+          : undefined;
+      if (digits !== undefined) {
+        return runWithConfig(
+          { ...configSlice, precision: operandPrec },
+          () => new resultCtor(digits)
+        );
+      }
+    }
     const cos = compute === trig.cos;
     const cosh = compute === trig.cosh;
     const sin = compute === trig.sin;
@@ -323,7 +351,9 @@ export function createCompatBigNumberTrigWrap(
     const shrinks =
       cos || sin || compute === trig.tanh || compute === trig.atan || compute === trig.asinh;
     if (
-      (shrinks || cosh || sinh || tan || compute === trig.atanh || compute === trig.asin) &&
+      // asin is not here: decimal.js rounds 2 * atan(x / (1 + sqrt(1 - x * x))) truncated at pr + 6
+      // digits, which can differ from the interval below (the native chain above repeats it).
+      (shrinks || cosh || sinh || tan || compute === trig.atanh) &&
       operand instanceof CompatBigNumber &&
       operand.e < 0
     ) {

@@ -290,7 +290,11 @@ it('keeps the regular formula for sin, tanh, asin, atan, and asinh outside the t
       const spy = vi.spyOn(Decimal.prototype, fn);
       try {
         expect(Reflect.apply(a[fn], a, [new A(s)]).valueOf()).toBe(expected);
-        expect(spy).toHaveBeenCalled();
+        // #2416: asin of -3e-3 under default bounds repeats the decimal.js chain natively
+        // (1.2345e-10 lies near a truncation boundary of that chain and keeps decimal.js).
+        if (fn === 'asin' && s === '-3e-3' && minE === -9e15 && maxE === 9e15) {
+          expect(spy).not.toHaveBeenCalled();
+        } else expect(spy).toHaveBeenCalled();
       } finally {
         spy.mockRestore();
       }
