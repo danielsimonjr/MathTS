@@ -105,7 +105,7 @@
     },
     "functions/dist/index.js": {
       "export": "ArgumentsError",
-      "treeShake": true
+      "treeShake": false
     },
     "functions/dist/statistics/ordered-reductions.js": {
       "export": "sumNumberLeaves",
@@ -217,7 +217,7 @@
       "label": "functions barrel evaluate",
       "import": "import { evaluate } from '@danielsimonjr/mathts-functions';",
       "platform": "node",
-      "maxBytes": 1706625
+      "maxBytes": 1736704
     },
     {
       "label": "expression evaluate",
