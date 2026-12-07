@@ -221,14 +221,14 @@ const { U, S, V, rank } = svd(M.toArray());
 Public `lu`, `qr`, `cholesky`, and related helpers use the JS implementations in
 `matrix/src/operations/` (not `WASMBackend` decomposition methods).
 
-| Function                                                              | Input                                                       | Notes                                               |
-| --------------------------------------------------------------------- | ----------------------------------------------------------- | --------------------------------------------------- |
-| `lu`, `qr`, `qrPivoted`, `lq`, `ql`, `rq`, `cholesky`                 | `DenseMatrix`, `SparseMatrix`, `number[][]`, `Float64Array` | JS primitives in `matrix/src/operations/`           |
-| `luSolve`                                                             | `(LUResult, ArrayLike<number>)`                             | Solve using `lu` factors                            |
-| `matrixSchur`, `matrixExpm`, `matrixLogm`, `matrixSqrtm`, `condest`   | `DenseMatrix`, `SparseMatrix`, `number[][]`, `Float64Array` | Matrix functions                                    |
-| `matrixPinv`                                                          | `DenseMatrix` or `SparseMatrix` only (an array throws)      | Moore-Penrose pseudo-inverse, returns `DenseMatrix` |
-| `pinv`, `cond`, `lowRankApprox`, `norm2`, `normFro`, `powerIteration` | `DenseMatrix`, `SparseMatrix`, `number[][]`, `Float64Array` | Via SVD / norms                                     |
-| `singularValues`, `eigvals`                                           | `DenseMatrix`, `SparseMatrix`, `number[][]`, `Float64Array` | Supporting eigen/SVD tooling                        |
+| Function                                                              | Input                                                          | Notes                                               |
+| --------------------------------------------------------------------- | -------------------------------------------------------------- | --------------------------------------------------- |
+| `lu`, `qr`, `qrPivoted`, `lq`, `ql`, `rq`, `cholesky`                 | `DenseMatrix`, `SparseMatrix`, `number[][]`, `Float64Array`    | JS primitives in `matrix/src/operations/`           |
+| `luSolve`                                                             | `(LUResult, ArrayLike<number>)`                                | Solve using `lu` factors                            |
+| `matrixSchur`, `matrixExpm`, `matrixLogm`, `matrixSqrtm`, `condest`   | `DenseMatrix`, `SparseMatrix`, `number[][]`, `Float64Array`    | Matrix functions                                    |
+| `matrixPinv`                                                          | `DenseMatrix` (typed); a `number[][]` or `Float64Array` throws | Moore-Penrose pseudo-inverse, returns `DenseMatrix` |
+| `pinv`, `cond`, `lowRankApprox`, `norm2`, `normFro`, `powerIteration` | `DenseMatrix`, `SparseMatrix`, `number[][]`, `Float64Array`    | Via SVD / norms                                     |
+| `singularValues`, `eigvals`                                           | `DenseMatrix`, `SparseMatrix`, `number[][]`, `Float64Array`    | Supporting eigen/SVD tooling                        |
 
 `@danielsimonjr/mathts-linalg` re-exports the decomposition-focused subset; extra
 factorizations such as `luSolve` and `condest` remain on `@danielsimonjr/mathts-matrix`
