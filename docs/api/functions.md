@@ -768,7 +768,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `rightLogShift`
 `xor`
 
-**Special Functions** (99):
+**Special Functions** (100):
 `airyAi`
 `airyBi`
 `barnesG`
@@ -867,6 +867,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `trigamma`
 `wigner3j`
 `wigner6j`
+`workerKernel`
 `zeta`
 
 **Combinatorics & Number Theory** (83):
@@ -1159,7 +1160,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `wishartSample`
 `zipfPMF`
 
-**Linear Algebra** (122):
+**Linear Algebra** (123):
 `bicgstab`
 `blockDiag`
 `care`
@@ -1229,6 +1230,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `lq`
 `lsolve`
 `lsolveAll`
+`lstsq`
 `lup`
 `lusolve`
 `lyap`
@@ -1886,7 +1888,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `terminateSignal`
 `terminateStatistics`
 
-**Other exports (uncategorized)** (161):
+**Other exports (uncategorized)** (159):
 `codataUncertainty`
 `compile`
 `createAbs`
@@ -2004,7 +2006,6 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `isSymbolNode`
 `isUndefined`
 `isUnit`
-`lstsq`
 `mat3Inverse`
 `mat3Multiply`
 `mat3MulVec`
@@ -2047,7 +2048,6 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `vec3Scale`
 `vec3ScaleAndAdd`
 `vec3Sub`
-`workerKernel`
 
 ### Constants & values (73)
 

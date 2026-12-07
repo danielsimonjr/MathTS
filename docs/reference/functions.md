@@ -57,6 +57,10 @@ Function tables in hardware-accelerated categories carry an **Accel** column:
 - **`WASM (band)`** — after `loadWasm()`, `wasmPolicyAllows` may route a
   `Float64Array` path to AssemblyScript in the band listed (see
   `functions/src/wasm/policy.ts`; missing kernel ⇒ JS only).
+- **`WASM (matrix, ≥13,824)`** — the dense product behind `multiply` and matrix `pow` runs
+  the matrix package's SIMD GEMM from 13,824 flops. That tier loads with
+  `await backendManager.initialize()` from `@danielsimonjr/mathts-matrix`; the functions
+  package's `loadWasm()` does not load it.
 - **`GPU‡`** — optional WebGPU FFT path for `parallelFFT` / `parallelIFFT` only
   (`enableGpu()`, power-of-two n ≥ 262 144); falls back to JS otherwise.
 - **`WebGPU`** — the function runs on the GPU via WebGPU compute shaders for
@@ -77,13 +81,13 @@ WebGPU device is unavailable.
 > report `docs/Architecture/parallel-pairing.md`
 > (`bun run docs:deps` writes it, and the repository does not commit it; data in
 > `parallel-pairing.json`). Typed `matmul` /
-> `matvec` call `ComputePool` directly (see Accel on those rows). Factory
+> `matvec` are synchronous in-thread helpers that do not touch the pool (Accel `—` on those rows); for workers call `computePool.matmul` / `computePool.matvec`. Factory
 > `DenseMatrix` linear algebra (`det`, `inv`, LU/QR/Cholesky, …) lives in the
 > `matrix` package: public `lu`/`qr`/`cholesky` are JS; WASM GEMM is
 > `backendManager.multiply` — `wasm-pairing.md` (generated, not committed)
 > / [`backends.md`](../backends.md).
 
-> **WebGPU coverage at the typed-dispatch layer is deliberately SMALL — 2 of 215.** The
+> **WebGPU coverage at the typed-dispatch layer is deliberately SMALL — 2 of 216.** The
 > generated report `webgpu-pairing.md` (not committed; `bun run docs:deps` writes it) lists the
 > standalone functions that route to the GPU (`fuseUnaryChainAsync`, `fuseUnaryChainReduceAsync`,
 > `fftGpuDispatch`, and the four `gpu*` matrix helpers — 7 in the generated report; the two
@@ -177,41 +181,41 @@ The primitives are exported from `@danielsimonjr/mathts-core` (`pairwiseSum`, `n
 
 ## Arithmetic
 
-| Function         | Description                                                                                                                          | Types                                             | Accel                    |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------- | ------------------------ |
-| `add(a, b)`      | Addition                                                                                                                             | number, bigint, Complex, Fraction, Float64Array   | —                        |
-| `subtract(a, b)` | Subtraction                                                                                                                          | number, bigint, Complex, Fraction, Float64Array   | —                        |
-| `multiply(a, b)` | Multiplication / matrix product                                                                                                      | number, bigint, Complex, Fraction, Float64Array   | —                        |
-| `divide(a, b)`   | Division                                                                                                                             | number, bigint, Complex, Fraction, Float64Array   | —                        |
-| `unaryMinus(x)`  | Negation `-x`                                                                                                                        | number, bigint, Complex, Fraction, Float64Array   | —                        |
-| `unaryPlus(x)`   | Identity `+x`                                                                                                                        | number, bigint, Complex, Fraction                 | —                        |
-| `abs(x)`         | Absolute value                                                                                                                       | number, bigint, Complex, Fraction, Float64Array   | WASM (≥1024)             |
-| `sign(x)`        | Sign of x: -1, 0, or 1                                                                                                               | number, bigint, Complex, Fraction, Float64Array   | —                        |
-| `pow(x, y)`      | Power `x^y`; square-matrix power `A^n` for non-negative integer `n` (native-accelerated) — use `matrixPower` for negative/fractional | number, bigint, Complex, Fraction, Array (matrix) | WASM (GEMM, matrix path) |
-| `sqrt(x)`        | Square root                                                                                                                          | number, Complex, BigNumber, Float64Array          | —                        |
-| `square(x)`      | `x²`                                                                                                                                 | number, bigint, Complex, Fraction, Float64Array   | —                        |
-| `cube(x)`        | `x³`                                                                                                                                 | number, bigint, Complex, Fraction, Float64Array   | —                        |
-| `cbrt(x)`        | Cube root                                                                                                                            | number, Complex, BigNumber, Float64Array          | —                        |
-| `nthRoot(x, n)`  | nth root                                                                                                                             | number, Complex                                   | —                        |
-| `exp(x)`         | `e^x`                                                                                                                                | number, Complex, BigNumber, Float64Array          | —                        |
-| `expm1(x)`       | `e^x - 1` (stable near 0)                                                                                                            | number, Complex, Float64Array                     | —                        |
-| `log(x[, base])` | Natural log (or log base)                                                                                                            | number, Complex, BigNumber, Float64Array          | WASM (≥16384)            |
-| `log2(x)`        | Base-2 logarithm                                                                                                                     | number, Complex, BigNumber, Float64Array          | —                        |
-| `log10(x)`       | Base-10 logarithm                                                                                                                    | number, Complex, BigNumber, Float64Array          | WASM (≥1024)             |
-| `log1p(x)`       | `ln(1 + x)` (stable near 0)                                                                                                          | number, Complex, Float64Array                     | WASM ([1024, 16384))     |
-| `round(x[, n])`  | Round to n digits                                                                                                                    | number, bigint, Complex, Fraction, Float64Array   | —                        |
-| `floor(x)`       | Round down                                                                                                                           | number, Complex, Fraction, Float64Array           | —                        |
-| `ceil(x)`        | Round up                                                                                                                             | number, Complex, Fraction, Float64Array           | —                        |
-| `fix(x)`         | Round toward zero                                                                                                                    | number, Complex, Fraction, Float64Array           | —                        |
-| `mod(a, b)`      | Modulo `a % b` (sign of `b`; `b = 0` returns `a`); an Array or a matrix applies it to each element                                   | number, bigint, Fraction, BigNumber, Array        | —                        |
-| `gcd(a, b)`      | Greatest common divisor                                                                                                              | number, bigint                                    | —                        |
-| `lcm(a, b)`      | Least common multiple                                                                                                                | number, bigint                                    | —                        |
-| `xgcd(a, b)`     | Extended GCD: `{gcd, x, y}`                                                                                                          | number                                            | —                        |
-| `norm(x[, p])`   | p-norm                                                                                                                               | number, Float64Array, DenseMatrix                 | —                        |
-| `dot(a, b)`      | Vector dot product                                                                                                                   | Float64Array, array                               | —                        |
-| `outer(a, b)`    | Vector outer product                                                                                                                 | Float64Array, array                               | —                        |
-| `matmul(A, B)`   | Matrix multiplication                                                                                                                | Float64Array, DenseMatrix                         | —                        |
-| `matvec(A, x)`   | Matrix–vector product                                                                                                                | Float64Array, DenseMatrix                         | —                        |
+| Function         | Description                                                                                                                     | Types                                             | Accel                  |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- | ---------------------- |
+| `add(a, b)`      | Addition                                                                                                                        | number, bigint, Complex, Fraction, Float64Array   | —                      |
+| `subtract(a, b)` | Subtraction                                                                                                                     | number, bigint, Complex, Fraction, Float64Array   | —                      |
+| `multiply(a, b)` | Multiplication / matrix product                                                                                                 | number, bigint, Complex, Fraction, Float64Array   | WASM (matrix, ≥13,824) |
+| `divide(a, b)`   | Division                                                                                                                        | number, bigint, Complex, Fraction, Float64Array   | —                      |
+| `unaryMinus(x)`  | Negation `-x`                                                                                                                   | number, bigint, Complex, Fraction, Float64Array   | —                      |
+| `unaryPlus(x)`   | Identity `+x`                                                                                                                   | number, bigint, Complex, Fraction                 | —                      |
+| `abs(x)`         | Absolute value                                                                                                                  | number, bigint, Complex, Fraction, Float64Array   | WASM (≥1024)           |
+| `sign(x)`        | Sign of x: -1, 0, or 1                                                                                                          | number, bigint, Complex, Fraction, Float64Array   | —                      |
+| `pow(x, y)`      | Power `x^y`; square-matrix power `A^n` for integer `n` (native-accelerated; negative `n` inverts); `matrixPower` for fractional | number, bigint, Complex, Fraction, Array (matrix) | WASM (matrix, ≥13,824) |
+| `sqrt(x)`        | Square root                                                                                                                     | number, Complex, BigNumber, Float64Array          | —                      |
+| `square(x)`      | `x²`                                                                                                                            | number, bigint, Complex, Fraction, Float64Array   | —                      |
+| `cube(x)`        | `x³`                                                                                                                            | number, bigint, Complex, Fraction, Float64Array   | —                      |
+| `cbrt(x)`        | Cube root                                                                                                                       | number, Complex, BigNumber, Float64Array          | —                      |
+| `nthRoot(x, n)`  | nth root                                                                                                                        | number, Complex                                   | —                      |
+| `exp(x)`         | `e^x`                                                                                                                           | number, Complex, BigNumber, Float64Array          | —                      |
+| `expm1(x)`       | `e^x - 1` (stable near 0)                                                                                                       | number, Complex, Float64Array                     | —                      |
+| `log(x[, base])` | Natural log (or log base)                                                                                                       | number, Complex, BigNumber, Float64Array          | WASM (≥16384)          |
+| `log2(x)`        | Base-2 logarithm                                                                                                                | number, Complex, BigNumber, Float64Array          | —                      |
+| `log10(x)`       | Base-10 logarithm                                                                                                               | number, Complex, BigNumber, Float64Array          | WASM (≥1024)           |
+| `log1p(x)`       | `ln(1 + x)` (stable near 0)                                                                                                     | number, Complex, Float64Array                     | WASM ([1024, 16384))   |
+| `round(x[, n])`  | Round to n digits                                                                                                               | number, bigint, Complex, Fraction, Float64Array   | —                      |
+| `floor(x)`       | Round down                                                                                                                      | number, Complex, Fraction, Float64Array           | —                      |
+| `ceil(x)`        | Round up                                                                                                                        | number, Complex, Fraction, Float64Array           | —                      |
+| `fix(x)`         | Round toward zero                                                                                                               | number, Complex, Fraction, Float64Array           | —                      |
+| `mod(a, b)`      | Modulo `a % b` (sign of `b`; `b = 0` returns `a`); an Array or a matrix applies it to each element                              | number, bigint, Fraction, BigNumber, Array        | —                      |
+| `gcd(a, b)`      | Greatest common divisor                                                                                                         | number, bigint                                    | —                      |
+| `lcm(a, b)`      | Least common multiple                                                                                                           | number, bigint                                    | —                      |
+| `xgcd(a, b)`     | Extended GCD: `{gcd, x, y}`                                                                                                     | number                                            | —                      |
+| `norm(x[, p])`   | p-norm                                                                                                                          | number, Float64Array, DenseMatrix                 | —                      |
+| `dot(a, b)`      | Vector dot product                                                                                                              | Float64Array, array                               | —                      |
+| `outer(a, b)`    | Vector outer product                                                                                                            | Float64Array, array                               | —                      |
+| `matmul`         | Row-major matrix product of flat Float64Arrays: `matmul(a, aRows, aCols, b, bCols)`                                             | Float64Array                                      | —                      |
+| `matvec`         | Matrix–vector product of a flat row-major Float64Array: `matvec(matrix, rows, cols, vector)`                                    | Float64Array                                      | —                      |
 
 The factory layer additionally provides scalar variants used internally and by
 the expression evaluator: `addScalar`, `subtractScalar`, `multiplyScalar`,
@@ -226,12 +230,12 @@ the expression evaluator: `addScalar`, `subtractScalar`, `multiplyScalar`,
   overloads are synchronous. The plain helpers `matmul`, `transpose`, `matvec` and `outer`
   are synchronous too. The lower-level pool API (`computePool.matmul` and the others)
   returns a `Promise` of a `ParallelResult`.
-- `add` and `multiply` on a `DenseMatrix` perform matrix algebra (the matrix
-  product, not the element-wise product). Use `dotMultiply` / `dotDivide` /
-  `dotPow` for element-wise operations.
+- `multiply` on two matrices (a `DenseMatrix` or nested arrays) is the matrix product,
+  not the element-wise product. `add` and `subtract` are element-wise. Use `dotMultiply` /
+  `dotDivide` / `dotPow` for element-wise products, quotients and powers.
 - `pow` with a negative base and a fractional exponent returns a `Complex`;
-  `sqrt`, `cbrt`, and `log` of negative reals likewise return `Complex` when the
-  input type allows it.
+  `sqrt` and `log` of negative reals likewise return `Complex` when the
+  input type allows it. `cbrt` stays real: `cbrt(-8)` is `-2`.
 - `expm1` and `log1p` preserve precision for arguments near zero, where
   `exp(x) - 1` and `log(1 + x)` lose significant digits to cancellation.
 - `mod` returns a result with the sign of the divisor (true mathematical
@@ -286,7 +290,7 @@ mod(17, 5); // 2
 
 - The `equal`/`unequal`/`smaller`/`larger` family return booleans; `compare`
   returns `-1`, `0`, or `1`.
-- Numeric comparisons apply a configurable tolerance (`epsilon`) so that results
+- Numeric comparisons apply a configurable tolerance (`relTol` and `absTol`, set with `config`; the deprecated `epsilon` option sets both) so that results
   differing only by rounding error compare as equal — exact equality is rarely
   meaningful for floating-point values.
 - `compareNatural` defines a deterministic total order across mixed types and is
@@ -325,7 +329,7 @@ deepEqual([1, 2, 3], [1, 2, 3]); // true
 
 ## Trigonometry
 
-Functions support `number`, `Complex`, `BigNumber`, and parallel `Float64Array`.
+Functions support `number`, `Complex`, `BigNumber`, and synchronous `Float64Array`.
 
 | Function                         | Description                                      | Accel                   |
 | -------------------------------- | ------------------------------------------------ | ----------------------- |
@@ -376,7 +380,7 @@ them directly over `Complex` arguments.
 import { sin, cos, toDegrees } from '@danielsimonjr/mathts-functions';
 import { Complex } from '@danielsimonjr/mathts-core';
 
-sin(Math.PI / 6); // 0.5
+sin(Math.PI / 6); // 0.49999999999999994 (≈ 0.5)
 cos(new Complex(0, 1)); // Complex(cosh(1), 0) ≈ Complex(1.543, 0)
 
 const angles = new Float64Array([0, Math.PI / 6, Math.PI / 4, Math.PI / 3, Math.PI / 2]);
@@ -404,7 +408,7 @@ toDegrees(Math.PI); // 180
 `Int32Array` paths are synchronous and return a new `Int32Array`; a length mismatch
 throws `RangeError`. Bitwise ops have **no** WASM dispatch entry in `wasmPolicyAllows`,
 so they run as inline JS. Scalar (`number`, `bigint`, `BigNumber`) inputs are
-synchronous. Shift operations also accept `(Int32Array, number)` for a scalar shift count.
+synchronous.
 
 ### Logical
 
@@ -418,7 +422,7 @@ synchronous. Shift operations also accept `(Int32Array, number)` for a scalar sh
 
 Truthiness rules: `number` — non-zero and non-NaN; `bigint` — non-zero;
 `BigNumber` — non-zero and non-NaN; `Complex` — `re !== 0 || im !== 0`.
-All operators accept a variadic third+ argument. `nullish` is unlike `or` — a
+`and`, `or` and `xor` accept a variadic third+ argument; over three or more operands `xor` is true when an odd number are truthy. `not` takes one argument and `nullish` two. `nullish` is unlike `or` — a
 value of `0`, `false`, or `''` is **not** considered nullish.
 
 ### Details
@@ -474,12 +478,12 @@ See [the migration guide](../migration-guide.md#worker-threads-for-special-funct
 | `gammaincp(a, x)`                                               | Regularized upper incomplete gamma `Q(a, x)`                                                                                                                                                                           | —           |
 | `digamma(x)`                                                    | Digamma `d/dx ln Γ(x)`                                                                                                                                                                                                 | —           |
 | `gamma(x)`                                                      | Gamma function (factory layer)                                                                                                                                                                                         | —           |
-| `lgamma(x)`                                                     | Log-gamma (`typed` + factory); WASM only after `loadWasm()` at n ≥ 1 048 576                                                                                                                                           | WASM (≥1 M) |
+| `lgamma(x)`                                                     | Log-gamma (`typed` + factory); WASM only after `loadWasm()` at n ≥ 131 072                                                                                                                                             | WASM (131K) |
 | `besselJ0(x)` `besselJ1(x)` `besselJ(n, x)`                     | Bessel first kind; `n` may be a **real (non-integer) order** (Temme series for `x < 2`, Steed continued fraction beyond, ~1e-15; JS `Float64Array`, no WASM policy entry)                                              | —           |
 | `besselY0(x)` `besselY1(x)` `besselY(n, x)`                     | Bessel second kind (`x > 0`); real (non-integer) order `n` via the same Temme/Steed scheme                                                                                                                             | —           |
 | `besselI(n, x)` `besselK(n, x)`                                 | Modified Bessel functions                                                                                                                                                                                              | —           |
 | `airyAi(x)` `airyBi(x)`                                         | Airy functions of the first / second kind (JS; no WASM policy entry)                                                                                                                                                   | —           |
-| `ellipticK(m)` `ellipticE(m)`                                   | Complete elliptic integrals (JS; WASM dispatch refused; workers unreachable)                                                                                                                                           | —           |
+| `ellipticK(m)` `ellipticE(m)`                                   | Complete elliptic integrals (JS; WASM dispatch refused; `workerKernel('ellipticK')` works)                                                                                                                             | —           |
 | `fresnelC(x)` `fresnelS(x)`                                     | Fresnel integrals                                                                                                                                                                                                      | —           |
 | `sinIntegral(x)` `cosIntegral(x)`                               | Sine / cosine integrals                                                                                                                                                                                                | —           |
 | `expIntegralEi(x)`                                              | Exponential integral `Ei(x)`                                                                                                                                                                                           | —           |
@@ -568,10 +572,10 @@ See [the migration guide](../migration-guide.md#worker-threads-for-special-funct
   (default) or `branch = -1` for the lower real branch on `[-1/e, 0)`.
 - **WASM acceleration (after `loadWasm()`):** only kernels listed in
   `functions/src/wasm/policy.ts` dispatch to AssemblyScript — notably `lgamma_f64`
-  from **n ≥ 1 048 576** and a few element-wise / fit kernels in smaller bands.
+  from **n ≥ 131 072** and a few element-wise / fit kernels in smaller bands.
   Bessel, Airy, Carlson, and elliptic integrals stay on JS even when WASM is loaded.
-  Bessel J/Y use an
-  ascending series for `|x| ≤ 13` and the Hankel asymptotic above; `besselJ(n,x)`
+  Bessel J0, J1, Y0 and Y1 use the ascending series for `|x| ≤ 4`, Temme's method for
+  `4 < |x| < 17` and the Hankel asymptotic expansion from `|x| = 17`; `besselJ(n,x)`
   uses upward recurrence for `n < x` and Miller's backward recurrence otherwise.
   A non-integer (real) order `n` instead takes the Temme series (`x < 2`) / Steed continued
   fraction (`x ≥ 2`) path, accurate to ~1e-15 with no loss near integer orders.
@@ -670,7 +674,7 @@ Exact integer functions: the `bigint` entry points are marked in the Types colum
 
 | Function                                | Description                                                                                                                                                            | Types          | Accel |
 | --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------- | ----- |
-| `modPow(base, exp, mod)`                | Modular exponentiation (right-to-left binary); returns a `bigint`                                                                                                      | number, bigint | —     |
+| `modPow(base, exp, mod)`                | Modular exponentiation (right-to-left binary); returns a `bigint` (a `number` for all-number arguments)                                                                | number, bigint | —     |
 | `prevPrime(n)`                          | Largest prime below `n`; `n ≤ 2` throws `RangeError`                                                                                                                   | number         | —     |
 | `legendreSymbol(a, p)`                  | Legendre symbol `(a/p)` in `{−1, 0, 1}` by Euler's criterion; `p` must be an odd prime                                                                                 | number         | —     |
 | `sqrtMod(a, p)`                         | Smallest square root of `a` modulo prime `p` (Tonelli–Shanks); `null` for a non-residue                                                                                | number         | —     |
@@ -728,7 +732,7 @@ Exact integer functions: the `bigint` entry points are marked in the Types colum
   `invmod` and the integer sequences and arithmetic functions of this section
   (`factorial(30n)` is `265252859812191058636308480000000n`). `bernoulli`,
   `harmonicNumber` and `mean` of bigints give the exact rational as a
-  `Fraction`; `pow(5n, -2n)` is the `Fraction` 1/25. A `number` argument gives a
+  `Fraction`; `pow(fraction(5), -2)` is the `Fraction` 1/25 (`pow(5n, -2n)` throws). A `number` argument gives a
   `number` (exact below 2^53, then rounded), also beside an exact argument. An
   irrational value of an exact argument is a `number`: `factorial(fraction(5, 2))`
   is gamma(3.5), and `gamma` and `lgamma` of a `bigint` are numbers (`gamma` is
@@ -805,7 +809,7 @@ most op thresholds in `ComputePool` are `'never'` (inline JS). Scalar overloads
 | `parallelStatStd(a[, type])`              | Standard deviation                                           | parallel†   |
 | `parallelStatMin(a)` `parallelStatMax(a)` | Min / max                                                    | parallel†   |
 | `parallelStatMinMax(a)`                   | `{ min, max }` in one pass                                   | parallel†   |
-| `parallelStatMedian(a)`                   | Median (`sort_f64` when n ≥ 1 048 576 after `loadWasm()`)    | WASM (≥1 M) |
+| `parallelStatMedian(a)`                   | Median (quickselect; `sort_f64` for NaN input ≥ 1 M)         | —           |
 | `parallelStatMode(a)`                     | Mode                                                         | —           |
 | `parallelStatProd(a)`                     | Product                                                      | parallel†   |
 | `parallelStatNorm(a[, p])`                | p-norm                                                       | parallel†   |
@@ -814,7 +818,7 @@ most op thresholds in `ComputePool` are `'never'` (inline JS). Scalar overloads
 | `parallelStatMAD(a)`                      | Mean absolute deviation from the mean                        | parallel†   |
 | `parallelStatMeanAD(a)`                   | Alias of `parallelStatMAD` (same mean AD, not factory `mad`) | parallel†   |
 | `parallelStatCumsum(a)`                   | Cumulative sum                                               | —           |
-| `parallelStatQuantile(a, q)`              | q-th quantile (0–1); uses `sort_f64` like median             | WASM (≥1 M) |
+| `parallelStatQuantile(a, q)`              | q-th quantile (0–1); sorts a copy (`sort_f64` ≥ 1 M)         | WASM (≥1 M) |
 | `parallelStatHistogram(a, bins)`          | Histogram bin counts                                         | parallel†   |
 
 Factory `mad([1, 2, 3, 4, 5])` is **1** (median absolute deviation). `parallelStatMAD` /
@@ -902,7 +906,7 @@ Factory `mad([1, 2, 3, 4, 5])` is **1** (median absolute deviation). `parallelSt
 | `knnRegress(train, targets, query, k)`        | k-nearest-neighbour regressor; mean of the `k` closest training targets (Euclidean)                                                                                                                                                                                              |
 | `mvnPdf(x, mean, cov)`                        | Multivariate-normal density; handles the 1-D scalar case and the general k×k covariance case (thin wrapper over `multivariateNormal`); matches `scipy.stats.multivariate_normal.pdf`                                                                                             |
 | `mvnSample(mean, cov, n[, opts])`             | Draw `n` samples from a multivariate normal via Cholesky (`x = mean + L·z`); `opts.seed` for reproducible draws; returns an `n`-length array of length-k row vectors                                                                                                             |
-| `tTestPower(effectSize, nobs, alpha[, opts])` | Power of a two-sample t-test (equal group sizes) via the noncentral-t CDF; `opts.solveFor: 'nobs'` solves for the per-group sample size needed to reach a target power instead; matches `statsmodels.stats.power.tt_ind_solve_power`                                             |
+| `tTestPower(effectSize, nobs, alpha[, opts])` | Power of a two-sample t-test (equal group sizes) via the noncentral-t CDF; `opts.solveFor: 'nobs'` solves for the per-group sample size; the second argument is then the target power; matches `statsmodels.stats.power.tt_ind_solve_power`                                      |
 
 ### Weighted statistics
 
@@ -980,7 +984,7 @@ import { parallelStatMean, parallelStatStd, quickSelect } from '@danielsimonjr/m
 
 const data = new Float64Array([2, 4, 4, 4, 5, 5, 7, 9]);
 await parallelStatMean(data); // 5
-await parallelStatStd(data); // 2
+await parallelStatStd(data); // 2.138 (unbiased; `'uncorrected'` gives 2)
 quickSelect([3, 1, 4, 1, 5, 9, 2], 3); // 3 (4th smallest)
 ```
 
@@ -1012,7 +1016,7 @@ See [the migration guide](../migration-guide.md#worker-threads-for-special-funct
 
 ### Distribution objects
 
-Constructors returning objects with `pdf`, `cdf`, `ppf` (quantile), and
+Constructors returning objects with `pdf`, `cdf`, `quantile`, and
 `sample` methods.
 
 | Function                     | Description              |
@@ -1065,6 +1069,9 @@ Free functions giving the SciPy-style standalone surface (`chi2.cdf(x, k)` → `
 | `noncentralChi2CDF(x, df, nc)`    | Noncentral chi-squared CDF (Poisson-mixture over `chiSquaredCDF`); matches `scipy.stats.ncx2.cdf`                             | —     |
 | `noncentralFCDF(x, dfn, dfd, nc)` | Noncentral F CDF (Poisson-mixture over `fCDF`); matches `scipy.stats.ncf.cdf`                                                 | —     |
 | `noncentralTCDF(t, df, nc)`       | Noncentral Student-t CDF (Simpson quadrature of the `Φ(t·sqrt(V/ν) − δ)` mixture); matches `scipy.stats.nct.cdf` to ~3 digits | —     |
+| `betainc(a, b, x)`                | Regularized incomplete beta `I_x(a, b)`; `betainc(2, 2, 0.5)` = 0.5                                                           | —     |
+| `gammainc(a, x)`                  | Regularized lower incomplete gamma `P(a, x)`; `gammainc(2, 1)` = 1 − 2/e                                                      | —     |
+| `gammaincp(a, x)`                 | Regularized upper incomplete gamma `Q(a, x)` = 1 − `gammainc(a, x)`                                                           | —     |
 
 ### Circular Statistics
 
@@ -1073,7 +1080,7 @@ Statistics on angular data (radians), matching `scipy.stats.circmean`/`circstd`/
 | Function                        | Description                                                                                               | Accel |
 | ------------------------------- | --------------------------------------------------------------------------------------------------------- | ----- |
 | `circmean(angles[, opts])`      | Circular mean via `atan2(Σsinθ, Σcosθ)`; `opts.low`/`opts.high` set the angular range (default `[0, 2π)`) | —     |
-| `circstd(angles[, opts])`       | Circular standard deviation, `sqrt(−2·ln R))`, `R` = mean resultant length                                | —     |
+| `circstd(angles[, opts])`       | Circular standard deviation, `sqrt(−2·ln R)`, `R` = mean resultant length                                 | —     |
 | `circvar(angles[, opts])`       | Circular variance, `1 − R`, `R ∈ [0, 1]`                                                                  | —     |
 | `vonMisesPDF(theta, mu, kappa)` | Von Mises (circular normal) PDF, `exp(κ·cos(θ−μ)) / (2π·I₀(κ))`                                           | —     |
 
@@ -1123,8 +1130,8 @@ Backs Tukey's HSD post-hoc test.
 ### Details
 
 - Standalone `*PDF` / `*PMF` / `*CDF` functions evaluate a single point; the
-  `*Dist` constructors bundle `pdf`, `cdf`, `ppf`, and `sample` into one object.
-- `ppf` is the inverse CDF (the quantile function): `dist.ppf(0.975)` returns
+  `*Dist` constructors bundle `pdf`, `cdf`, `quantile`, and `sample` into one object.
+- `quantile` is the inverse CDF (the quantile function): `dist.quantile(0.975)` returns
   the value with 97.5 % of the mass below it.
 - `entropy` is reported in **bits** (base-2 logarithm). `kldivergence` is
   asymmetric; `jsDivergence` is its symmetrised, bounded variant.
@@ -1150,7 +1157,7 @@ import { normalDist, tDist, poissonPMF } from '@danielsimonjr/mathts-functions';
 const N = normalDist(0, 1);
 N.pdf(0); // ~0.3989
 N.cdf(1.96); // ~0.975
-N.ppf(0.975); // ~1.96
+N.quantile(0.975); // ~1.96
 
 poissonPMF(2, 3); // ~0.2240
 ```
@@ -1159,8 +1166,13 @@ poissonPMF(2, 3); // ~0.2240
 
 ## Linear Algebra
 
-Operates on `DenseMatrix` (and `SparseMatrix` where applicable). Heavy
-operations are eligible for WASM/GPU acceleration via the matrix package.
+Operates on `DenseMatrix` (and `SparseMatrix` where applicable). The functions in
+this section run on JavaScript; none of them reaches the WASM or GPU tier (`det`, `inv`,
+`lup`, `qr`, `svd`, `eigs`, `cholesky`, `matrixPower` and `expm` made no WASM-backend call on a
+60x60 input). Only the dense product behind `multiply` and `pow` can run on WASM: from
+13,824 flops (`rows(A)·cols(A)·cols(B)`), and only after `await backendManager.initialize()`
+(from `@danielsimonjr/mathts-matrix`). The explicit `gpu*` helpers below are the only GPU entry
+points.
 
 | Function                           | Description                                                                                    |
 | ---------------------------------- | ---------------------------------------------------------------------------------------------- |
@@ -1180,7 +1192,7 @@ operations are eligible for WASM/GPU acceleration via the matrix package.
 | `lsolve(A, b)` / `lsolveAll(A, b)` | Forward substitution (lower-triangular)                                                        |
 | `usolve(A, b)` / `usolveAll(A, b)` | Back substitution (upper-triangular)                                                           |
 | `sylvester(A, B, C)`               | Solve `AX + XB = C`                                                                            |
-| `lyap(A, Q)`                       | Solve the Lyapunov equation                                                                    |
+| `lyap(A, Q)`                       | Solve the continuous Lyapunov equation `A P + P Aᵀ + Q = 0`                                    |
 | `dlyap(A, Q)`                      | Discrete Lyapunov `A X Aᵀ − X + Q = 0` (see below)                                             |
 | `care(A, B, Q, R)`                 | Continuous algebraic Riccati equation, for LQR design (see below)                              |
 | `dare(A, B, Q, R)`                 | Discrete algebraic Riccati equation, for LQR design (see below)                                |
@@ -1194,26 +1206,28 @@ operations are eligible for WASM/GPU acceleration via the matrix package.
 
 ### Decompositions & analysis (typed `matrix-ops`)
 
-| Function                      | Description                | Accel |
-| ----------------------------- | -------------------------- | ----- |
-| `cholesky(A)`                 | Cholesky decomposition     | —     |
-| `hessenbergForm(A)`           | Hessenberg reduction       | —     |
-| `jordanForm(A)`               | Jordan normal form         | —     |
-| `characteristicPolynomial(A)` | Characteristic polynomial  | —     |
-| `matrixRank(A)`               | Rank                       | —     |
-| `matrixPower(A, p)`           | Matrix power (non-integer) | —     |
-| `matrixLog(A)`                | Matrix logarithm           | —     |
-| `polarDecomposition(A)`       | Polar decomposition        | —     |
-| `rowReduce(A)`                | Reduced row echelon form   | —     |
+| Function                      | Description                                                  | Accel |
+| ----------------------------- | ------------------------------------------------------------ | ----- |
+| `cholesky(A)`                 | Cholesky decomposition                                       | —     |
+| `hessenbergForm(A)`           | Hessenberg reduction                                         | —     |
+| `jordanForm(A)`               | Jordan normal form                                           | —     |
+| `characteristicPolynomial(A)` | Characteristic polynomial coefficients, lowest degree first  | —     |
+| `matrixRank(A)`               | Rank by row reduction (`tol` default 1e-10)                  | —     |
+| `matrixPower(A, p)`           | Matrix power, any real `p` (integer, negative or fractional) | —     |
+| `matrixLog(A)`                | Matrix logarithm                                             | —     |
+| `polarDecomposition(A)`       | Polar decomposition                                          | —     |
+| `rowReduce(A)`                | Reduced row echelon form                                     | —     |
 
-These decompositions are synchronous. The internal `matMul` of each decomposition is the
-dense kernel of `@danielsimonjr/mathts-matrix` at every size.
+These decompositions are synchronous and run on JavaScript. Where one multiplies internally
+(`characteristicPolynomial`, `matrixPower`, `matrixLog`, `polarDecomposition`, `jordanForm`),
+its `matMul` is the dense JS `gemmF64` kernel of `@danielsimonjr/mathts-matrix` at every size;
+`cholesky`, `rowReduce`, `matrixRank` and `hessenbergForm` do not multiply matrices.
 
 ### Iterative Solvers
 
 Krylov-subspace iterative solvers for `Ax = b` (Phase 7 Task 1) — for the
 large sparse systems a dense factorization (`lusolve`, `qr`, …) can't handle.
-Each accepts `A` as either a dense matrix or a **matvec callback**
+Each accepts `A` as either a dense or sparse matrix or a **matvec callback**
 `(x: number[]) => number[]` (a linear-operator style, so `A` never needs to be
 formed or filled in), plus an optional preconditioner:
 
@@ -1239,9 +1253,9 @@ solver(A, b, {
 Convergence is measured as the relative residual `‖b − A x‖₂ / ‖b‖₂ < tol`.
 `gmres` additionally accepts `restart` (default 30).
 
-**Preconditioners.** Three built-ins accelerate convergence; all require a
-dense matrix (they read `A`'s entries) and throw a clear error if requested
-with a matvec-only `A`:
+**Preconditioners.** Three built-ins accelerate convergence; all require a matrix
+operand (dense or sparse; `'jacobi'` needs only its diagonal, `'ilu'`/`'ic'` read its entries)
+and throw a clear error if requested with a matvec-only `A`:
 
 | Option     | `M⁻¹`                                                   | Applicability                   |
 | ---------- | ------------------------------------------------------- | ------------------------------- |
@@ -1263,7 +1277,8 @@ Pinned: `cg([[4, 1], [1, 3]], [1, 2])` → `x = [1/11, 7/11]`.
 `eigsh(A, k = 1, opts?)` (Phase 7 Task 2) — the `k` largest (`which: 'LM'`,
 default) or smallest (`which: 'SM'`) eigenpairs of a **symmetric** matrix via
 the Lanczos iteration, for large problems where the dense `eigs` (full
-eigendecomposition) is prohibitive. Like the Krylov solvers above, `A` may be
+eigendecomposition) is prohibitive. `'LM'` and `'SM'` order by the algebraic value, not by
+magnitude as scipy's `which='LM'` does: for `diag(-10, 1, 2)`, `which: 'LM'` returns `2`. Like the Krylov solvers above, `A` may be
 a dense matrix or a matvec callback `(x: number[]) => number[]` — the matvec
 form requires `opts.n` (the dimension can't otherwise be inferred).
 
@@ -1348,8 +1363,8 @@ natural starting point is not always stabilizing — e.g. the classic
 double-integrator `A = [[0,1],[0,0]]` is only marginally stable), avoiding the
 Hamiltonian pencil's complex eigenvectors entirely. (As of 2026-07, the matrix
 package's `eig` DOES expose complex eigenvectors — see `EigResult.vectorsIm`
-— but `care`/`dare` still use the matrix sign function rather than an
-eigenvector basis.) All three return the (numerically symmetrized) stabilizing
+— but `care` still uses the matrix sign function and `dare` the doubling
+algorithm rather than an eigenvector basis.) All three return the (numerically symmetrized) stabilizing
 solution.
 
 Pinned vs scipy: `care([[0,1],[0,0]], [[0],[1]], [[1,0],[0,1]], [[1]])` →
@@ -1381,8 +1396,9 @@ then carry f32 precision (~7 significant digits). It is a separate `async`
 function rather than a change to the synchronous `fuseUnaryChain`, because a GPU
 dispatch is inherently asynchronous.
 
-With the flag **off** — the default — this is exactly WASM → JS and results are
-bit-identical f64. Opting out costs nothing.
+With the flag **off** — the default — this is exactly WASM → JS (the WASM tier only after
+`await loadWasm()`, and only from 1,024 elements, per `functions/src/wasm/policy.ts`) and
+results are f64, as before the GPU tier existed. Opting out costs nothing.
 
 Why only a _chain_: a single element-wise op on the GPU is pure transfer tax —
 upload n floats, do one flop each, read n floats back. A fused chain uploads
@@ -1453,7 +1469,8 @@ array, call `fuseUnaryChainAsync` — you pay the `n`-float readback either way,
 summing it in JS afterwards costs almost nothing on top.
 
 > **A standalone GPU reduction is deliberately not offered.** Passing an empty `ops`
-> returns `null`. Uploading `n` floats to produce one number is pure transfer tax and
+> to `elementwiseChainReduceGpuDispatch` returns `null`, and `fuseUnaryChainReduceAsync`
+> then reduces on the CPU. Uploading `n` floats to produce one number is pure transfer tax and
 > was measured **3–9× slower than a plain JS sum** — there is no chain to amortise the
 > upload against. The GPU only earns the transfer when real work rides along with it.
 > (Reductions have no WASM kernel either, so the CPU baseline here is JS.)
@@ -1499,9 +1516,11 @@ magnitude is ≈0 have unbounded relative error from any rounding at all.
 Also exported: `resetGpuFft()`, `GpuFftOptions`, `GpuFftResult`.
 
 **Per-call override.** `enableGpu()` is process-global state — any dependency could
-flip it. Pass `{ gpu: true | false }` as the **last** argument — third for `fuseUnaryChainAsync` / `elementwiseChainGpuDispatch`, fourth for `fuseUnaryChainReduceAsync` / `elementwiseChainReduceGpuDispatch`
-(or to `elementwiseChainGpuDispatch`) to make a call self-describing and immune to
-that. `resetGpuElementwise()` drops the cached GPU pipelines/buffers (after a device
+flip it. Pass `{ gpu: true | false }` as the **last** argument — third for `fuseUnaryChainAsync` /
+`elementwiseChainGpuDispatch`, fourth for `fuseUnaryChainReduceAsync` /
+`elementwiseChainReduceGpuDispatch` / `fftGpuDispatch` — to make a call self-describing and
+immune to that. Deterministic mode (`setDeterministic(true)` from `@danielsimonjr/mathts-core`)
+refuses the implicit GPU tier even with `{ gpu: true }`. `resetGpuElementwise()` drops the cached GPU pipelines/buffers (after a device
 loss, or between tests).
 
 **Domain edges match JS exactly.** WGSL leaves `log(x<=0)`, `atanh(|x|>=1)` and
@@ -1509,9 +1528,9 @@ division-by-zero _indeterminate_ — an implementation may return anything. The 
 pin IEEE semantics explicitly, so `log(0)` is `-Infinity` and `atanh(2)` is `NaN` on
 the GPU exactly as on the CPU, on every device rather than just the ones we tested.
 
-The GPU engages only when you have opted in, **WASM declined**, a device exists,
-the array clears **65,536 elements**, and every op in the chain has a GPU kernel.
-Otherwise the call transparently falls through to the CPU tiers.
+The GPU engages only when you have opted in, a device exists, the array has at least
+**65,536 elements**, and every op in the chain has a GPU kernel. It is tried before WASM;
+otherwise the call transparently falls through to the CPU tiers (WASM, then JS).
 
 **Supported ops** (15; chains outside this set fall back to the exact CPU
 tiers): `abs`, `sin`, `cos`, `tan`, `exp`, `log`, `atan`, `sinh`, `tanh`,
@@ -1532,12 +1551,14 @@ GPU compute-shader implementations of four core matrix operations. These are
 standalone helpers, deliberately named `gpu*`, not typed-dispatch entries —
 calling `multiply` or `transpose` never reaches the GPU.
 
-All four are `async`. Each runs a WGSL compute shader **only when all of the
+All four are `async`, take `DenseMatrix` operands (a nested array throws a `TypeError`) and
+resolve to a `DenseMatrix`. Each runs a WGSL compute shader **only when all of the
 following hold**, and otherwise computes the same result on the CPU:
 
 - a WebGPU device is actually present (`navigator.gpu`), and
 - the operation is large enough to amortize the upload/readback (≥ 65,536
-  elements — a 256×256 matrix), and
+  elements: `rows × cols` for `gpuAdd`/`gpuTranspose`/`gpuScale`, a 256×256 matrix;
+  `m·k·n` for `gpuMatmul`, so a 41×41×41 product already qualifies), and
 - the device initializes successfully.
 
 **Browser-only in practice.** Node has no `navigator.gpu`, so under Node (and
@@ -1624,11 +1645,15 @@ the CPU implementation rather than rejecting.
 | `signm(A[, { tol, maxIter }])`                      | Matrix sign function by determinant-scaled Newton iteration `X ← (μX + (μX)⁻¹)/2`                                                                                                           | number[][]           | —     |
 | `fractionalMatrixPower(A, t)`                       | `A^t = expm(t·logm(A))` for real `t` (principal logarithm required); integer `t` is exact repeated multiplication                                                                           | number[][]           | —     |
 | `choleskyUpdate(L, x)` `choleskyDowndate(L, x)`     | Rank-1 update / downdate of a lower Cholesky factor: factor of `L·Lᵀ + x·xᵀ` / `L·Lᵀ − x·xᵀ`; downdate throws `RangeError` if the result is not positive definite                           | number[][], number[] | —     |
+| `lstsq(A, b)`                                       | Least-squares solution of `A x ≈ b` for any shape of `A` (pivoted Householder QR); rank-deficient or wide systems give the minimum-norm solution, as NumPy `lstsq`                          | number[][]           | —     |
 
 ### Details
 
-- `det` and `inv` use LU factorisation with partial pivoting; `eigs` uses the
-  QR iteration, with a specialised symmetric path for Hermitian inputs.
+- `det` and `inv` use LU factorisation with partial pivoting on a plain `number[][]` of side 8
+  or more; smaller inputs, `DenseMatrix` operands and non-number entries take the factory path
+  (closed forms and Bareiss elimination for `det`, Gauss–Jordan for `inv`). `eigs` reduces to
+  Hessenberg form and runs the Francis double-shift QR iteration (EISPACK `orthes`/`hqr2`) for
+  symmetric and nonsymmetric input alike; there is no separate symmetric path.
 - `cholesky` requires a symmetric positive-definite matrix and will throw
   otherwise; it is roughly twice as fast as LU when applicable.
 - `expm` uses scaling-and-squaring with a Padé approximant — the recommended
@@ -1665,35 +1690,35 @@ const A = new DenseMatrix([
   [5, 3],
 ]);
 det(A); // 1
-inv(A); // [[3,-1],[-5,2]]
-const { values, vectors } = eigs(A);
+inv(A); // DenseMatrix [[3,-1],[-5,2]]
+const { values, eigenvectors } = eigs(A); // eigenvectors: [{ value, vector }, ...]
 ```
 
 ---
 
 ## Matrix Construction & Manipulation
 
-| Function                                         | Description                            |
-| ------------------------------------------------ | -------------------------------------- |
-| `identity(n)`                                    | Identity matrix                        |
-| `zeros(...dims)` / `ones(...dims)`               | Zero / one matrices                    |
-| `diag(v)`                                        | Diagonal matrix or diagonal extraction |
-| `range(start, end[, step])`                      | Numeric range                          |
-| `matrixFromRows(...)` / `matrixFromColumns(...)` | Build matrix from vectors              |
-| `matrixFromFunction(size, fn)`                   | Build matrix from a generator          |
-| `concat(...)`                                    | Concatenate matrices                   |
-| `reshape(A, size)` / `resize(A, size)`           | Reshape / resize                       |
-| `flatten(A)` / `squeeze(A)`                      | Flatten / drop singleton dims          |
-| `subset(A, index[, replacement])`                | Get/set a submatrix                    |
-| `size(A)` / `count(A)`                           | Dimensions / element count             |
-| `column(A, i)` / `row(A, i)`                     | Extract a column / row                 |
-| `diff(A[, axis])`                                | Discrete differences                   |
-| `sort(A[, compare])`                             | Sort elements                          |
-| `partitionSelect(A, k)`                          | kth element via partitioning           |
-| `map` / `forEach` / `filter`                     | Functional iteration                   |
-| `mapSlices(A, dim, fn)`                          | Apply a function along a dimension     |
-| `getMatrixDataType(A)`                           | Detect element data type               |
-| `indexFn(...ranges)`                             | Construct an `Index` object            |
+| Function                                         | Description                                         |
+| ------------------------------------------------ | --------------------------------------------------- |
+| `identity(n)`                                    | Identity matrix                                     |
+| `zeros(...dims)` / `ones(...dims)`               | Zero / one matrices                                 |
+| `diag(v[, k])`                                   | Diagonal matrix (offset `k`) or diagonal extraction |
+| `range(start, end[, step[, includeEnd]])`        | Numeric range                                       |
+| `matrixFromRows(...)` / `matrixFromColumns(...)` | Build matrix from vectors                           |
+| `matrixFromFunction(size, fn)`                   | Build matrix from a generator                       |
+| `concat(...)`                                    | Concatenate matrices                                |
+| `reshape(A, size)` / `resize(A, size)`           | Reshape (one `-1` is inferred) / resize             |
+| `flatten(A)` / `squeeze(A)`                      | Flatten / drop singleton dims                       |
+| `subset(A, index[, replacement])`                | Get/set a submatrix                                 |
+| `size(A)` / `count(A)`                           | Dimensions / element count                          |
+| `column(A, i)` / `row(A, i)`                     | Extract a column / row                              |
+| `diff(A[, axis])`                                | Discrete differences                                |
+| `sort(A[, compare])`                             | Sort a one-dimensional collection                   |
+| `partitionSelect(A, k)`                          | kth smallest element (zero-based) via partitioning  |
+| `map` / `forEach` / `filter`                     | Functional iteration                                |
+| `mapSlices(A, dim, fn)`                          | Apply a function along a dimension                  |
+| `getMatrixDataType(A)`                           | Detect element data type                            |
+| `indexFn(...ranges)`                             | Construct an `Index` object                         |
 
 ### Details
 
@@ -1722,8 +1747,8 @@ _what_ the array is rather than writing explicit element loops.
 import { identity, diag, range, reshape } from '@danielsimonjr/mathts-functions';
 
 identity(3); // 3×3 identity matrix
-range(0, 10, 2); // [0, 2, 4, 6, 8]
-diag([1, 2, 3]); // diagonal matrix with 1, 2, 3
+range(0, 10, 2); // matrix [0, 2, 4, 6, 8]
+diag([1, 2, 3]); // [[1,0,0],[0,2,0],[0,0,3]] (a nested array for an array input)
 reshape([1, 2, 3, 4, 5, 6], [2, 3]); // 2×3 matrix
 ```
 
@@ -1740,7 +1765,7 @@ Polynomial arithmetic and symbolic manipulation.
 | `polyder(coeffs[, n])`                                 | nth polynomial derivative                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | `polynomialGCD(a, b)` `polynomialLCM(a, b)`            | Polynomial GCD / LCM                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | `polynomialQuotient(a, b)` `polynomialRemainder(a, b)` | Polynomial division                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| `polynomialRoot(coeffs)`                               | Polynomial roots (factory layer)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| `polynomialRoot(c0, c1, ...)`                          | Polynomial roots (factory layer)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | `degree(coeffs)`                                       | Polynomial degree                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | `discriminant(coeffs)`                                 | Discriminant                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | `coefficientList(expr, var)`                           | Extract coefficients                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
@@ -1982,7 +2007,7 @@ solve('x^2 - 4', 'x'); // [-2, 2]
   `monte-carlo.ts`'s module doc for why (its direction numbers are the only
   ones forced by the recurrence with no external Joe-Kuo lookup table); use
   `'halton'` for higher-dimensional integrals.
-- `simpson` requires an **even** number of subintervals `n`.
+- `simpson` rounds an odd `n` up to the next even number of subintervals (`n += 1`).
 - `gaussQuad` with `n` nodes integrates polynomials up to degree `2n − 1`
   exactly — far more accurate per evaluation than equally spaced rules for
   smooth integrands.
@@ -2052,8 +2077,8 @@ quad((x) => 1 / Math.sqrt(x), 0, 1).value; // ~2.0, endpoint singularity
 | `hermiteInterp(xs, ys, dys, x)`               | Hermite interpolation                                                                          | —     |
 | `pchipInterp(xs, ys, x)` / `pchip(xs, ys, x)` | Shape-preserving PCHIP at query `x`                                                            | —     |
 | `polyFit(xs, ys, degree)`                     | Least-squares polynomial fit (WASM `poly_fit_f64` from 1024 after `loadWasm()`)                | WASM  |
-| `interpolate(xs, ys, x[, method])`            | General interpolation dispatcher                                                               | —     |
-| `griddata(xs, ys, values, xi, yi)`            | Scattered-data interpolation to a grid                                                         | —     |
+| `interpolate(xs, ys[, method])`               | General interpolation; returns an evaluator `(x) => number`                                    | —     |
+| `griddata(points, values, xi, yi)`            | Scattered-data interpolation to a grid                                                         | —     |
 | `rbfInterpolate(centers, values, query)`      | Radial basis function interpolation                                                            | —     |
 | `interpn(grids, values, query)`               | Regular-grid N-D multilinear interpolation (`scipy.interpolate.interpn`)                       | —     |
 | `loess(xs, ys, x[, bandwidth])`               | LOESS local regression                                                                         | —     |
@@ -2063,7 +2088,7 @@ quad((x) => 1 / Math.sqrt(x), 0, 1).value; // ~2.0, endpoint singularity
 | `bspline(controlPoints, degree, t)`           | B-spline curve evaluation                                                                      | —     |
 | `bsplineFit(xs, ys[, opts])`                  | Fit a B-spline to data (`tck` tuple): interpolation (`s=0`) or least-squares smoothing (`s>0`) | —     |
 | `bsplineEval(spline, xnew)`                   | Evaluate a fitted B-spline (de Boor's algorithm) at a point or array of points                 | —     |
-| `curvefit(xs, ys, model, p0)`                 | Nonlinear curve fitting                                                                        | —     |
+| `curvefit(model, xs, ys, p0)`                 | Nonlinear curve fitting                                                                        | —     |
 | `expfit(xs, ys)`                              | Exponential fit `a·exp(b·x)`                                                                   | —     |
 | `logfit(xs, ys)`                              | Logarithmic fit                                                                                | —     |
 | `powerfit(xs, ys)`                            | Power-law fit                                                                                  | —     |
@@ -2075,7 +2100,7 @@ quad((x) => 1 / Math.sqrt(x), 0, 1).value; // ~2.0, endpoint singularity
 
 - **Interpolation** passes exactly through the data points; **fitting**
   minimises residuals and need not.
-- Only `cubicSpline` returns an _evaluator function_ — call it at any query point.
+- `cubicSpline`, `cspline`, `interpolate` and `chebyshevApprox` return _evaluator functions_ — call them at any query point.
   `pchipInterp` / `pchip` evaluate at a single `x` and return a `number`.
   PCHIP is monotone-preserving and avoids overshoot between data points.
 - `polyFit` solves a least-squares normal-equation system; `curvefit` fits an
@@ -2147,13 +2172,13 @@ Root-finding, optimization, linear systems, and differential equations.
 | `minimize(f, x0[, opts])`                                                                        | Local minimization                                                                                                                                                                                                                                                                                                                                          | —     |
 | `minimizeScalar(f[, opts])`                                                                      | 1-D minimization via Brent's method (golden-section + parabolic interp)                                                                                                                                                                                                                                                                                     | —     |
 | `maximize(f, x0[, opts])`                                                                        | Local maximization                                                                                                                                                                                                                                                                                                                                          | —     |
-| `globalMinimize(f, bounds[, opts])`                                                              | Global minimization                                                                                                                                                                                                                                                                                                                                         | —     |
+| `globalMinimize(f, bounds[, opts])`                                                              | Global minimization by basin-hopping (random restarts of the Nelder–Mead local search; `bounds` is `[[lo, hi], …]`, `opts.nHops` default 20; uses `Math.random`, so results are not reproducible)                                                                                                                                                           | —     |
 | `linprog(c, A_ub, b_ub)`                                                                         | Linear programming (legacy positional form); returns `x`                                                                                                                                                                                                                                                                                                    | —     |
 | `linprog(c, { A_ub, b_ub, A_eq, b_eq, bounds })`                                                 | LP via two-phase simplex — equality constraints + bounds; returns `{ x, fun, success, status }`                                                                                                                                                                                                                                                             | —     |
 | `quadprog(Q, c, A, b[, opts])`                                                                   | Quadratic programming                                                                                                                                                                                                                                                                                                                                       | —     |
 | `solveODE(f, tspan, y0[, opts])`                                                                 | ODE solver (factory layer)                                                                                                                                                                                                                                                                                                                                  | —     |
 | `solveODESystem(f, y0, tspan[, opts])`                                                           | System of ODEs (RK, JS)                                                                                                                                                                                                                                                                                                                                     | —     |
-| `solveBVP(f, bc, mesh[, y0Guess])`                                                               | Boundary value problem solver for a general first-order system `y' = f(t,y)` via single shooting; `y0Guess` (default `[0, 0]`) sets the state dimension `n`                                                                                                                                                                                                 | —     |
+| `solveBVP(f, bc, mesh[, y0Guess])`                                                               | Boundary value problem solver for a general first-order system `y' = f(t,y)` via single shooting; `y0Guess` (default `[0, 0]`) sets the state dimension `n`; only the endpoints of `mesh` are used, and the solution is returned on a fixed 51-point grid (`dt = span / 50`) as `{ t, y }`                                                                  | —     |
 | `solvePDE(...)`                                                                                  | 1-D heat-equation PDE solver (explicit Euler, fixed step; legacy)                                                                                                                                                                                                                                                                                           | —     |
 | `solveParabolicPDE({ diffusion, advection?, source?, x0, x1, T, nx, u0, bcLeft, bcRight, ... })` | General 1-D parabolic PDE `u_t = D(x)·u_xx + c(x)·u_x + f(x,t,u)` via method-of-lines onto the BDF stiff solver; Dirichlet/Neumann BCs; returns `{ x, t, u[t][x] }` (O(h²) in space)                                                                                                                                                                        | —     |
 | `solveDAE(f, g, tspan, y0[, z0][, opts])`                                                        | Semi-explicit **index-1 DAE** `y' = f(t,y,z)`, `0 = g(t,y,z)` via variable-step BDF(1–2) with a coupled Newton solve for `(y,z)` each step; consistent-`z0` solve; returns `{ t, y[t], z[t] }` (higher-index input detected via singular `∂g/∂z`)                                                                                                           | —     |
@@ -2162,7 +2187,7 @@ Root-finding, optimization, linear systems, and differential equations.
 | `odeAdaptiveStep(...)`                                                                           | Adaptive-step ODE integration                                                                                                                                                                                                                                                                                                                               | —     |
 | `eventDetection(...)`                                                                            | ODE event detection                                                                                                                                                                                                                                                                                                                                         | —     |
 | `cond(A)`                                                                                        | Condition number (SVD ratio, JS)                                                                                                                                                                                                                                                                                                                            | —     |
-| `rank(A)`                                                                                        | Numerical rank (Gaussian elimination, JS)                                                                                                                                                                                                                                                                                                                   | —     |
+| `rank(A[, tol])`                                                                                 | Numerical rank: the number of singular values above `max(S)·max(m, n)·eps` (NumPy `matrix_rank`); an explicit `tol`, or a matrix with a non-finite entry, counts Gaussian-elimination pivots instead (JS)                                                                                                                                                   | —     |
 | `nullspace(A)`                                                                                   | Null-space basis                                                                                                                                                                                                                                                                                                                                            | —     |
 | `residue(b, a)`                                                                                  | Partial-fraction residues                                                                                                                                                                                                                                                                                                                                   | —     |
 
@@ -2181,15 +2206,15 @@ Root-finding, optimization, linear systems, and differential equations.
 
 ### Differentiation
 
-| Function                                            | Description                                                                                                                                                                      |
-| --------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `gradient(y[, x])`                                  | Numeric gradient of sampled data (second-order central differences, one-sided at edges; matches `numpy.gradient`)                                                                |
-| `hessian(f, x[, h])`                                | Numeric Hessian (second partials) of `f: ℝⁿ → ℝ` via central differences, symmetric by construction                                                                              |
-| `numericJacobian(f, x0[, opts])`                    | Numeric Jacobian of `f: ℝⁿ → ℝᵐ` (non-square OK) via central differences with a per-coordinate relative step; `jacobian(f, x0)` dispatches here when the first arg is a function |
-| `derivativeAt(f, x)`                                | Exact scalar derivative of `f: ℝ → ℝ` at `x` via forward-mode autodiff (the `Dual` type; no finite differences)                                                                  |
-| `gradientAt(f, x)`                                  | Exact gradient of `f: ℝⁿ → ℝ` at `x` by `n` forward-mode passes                                                                                                                  |
-| `valueAndDerivativeAt(f, x)`                        | Value plus the exact forward-mode derivative of `f` at `x`; returns `{ value, deriv }`                                                                                           |
-| `finiteDifferenceCoefficients(derivOrder, offsets)` | Fornberg finite-difference weights for the `derivOrder`-th derivative at 0 on a stencil of `offsets` (in units of the step); e.g. `(2, [-1, 0, 1])` is `[1, -2, 1]`              |
+| Function                                            | Description                                                                                                                                                                                                                                                                       |
+| --------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `gradient(y[, x])`                                  | Numeric gradient of sampled data (second-order central differences, one-sided at edges; matches `numpy.gradient`)                                                                                                                                                                 |
+| `hessian(f, x[, h])`                                | Numeric Hessian (second partials) of `f: ℝⁿ → ℝ` via central differences, symmetric by construction                                                                                                                                                                               |
+| `numericJacobian(f, x0[, opts])`                    | Numeric Jacobian of `f: ℝⁿ → ℝᵐ` (non-square OK) via central differences with a per-coordinate relative step; `jacobian(f, x0)` dispatches here when the first arg is a function                                                                                                  |
+| `derivativeAt(f, x)`                                | Exact scalar derivative of `f: ℝ → ℝ` at `x` via forward-mode autodiff (the `Dual` type; no finite differences); `f` must be written with the typed arithmetic functions (`multiply`, `sin`, …), because a native operator such as `x * x` throws `TypeError: must return a Dual` |
+| `gradientAt(f, x)`                                  | Exact gradient of `f: ℝⁿ → ℝ` at `x` by `n` forward-mode passes                                                                                                                                                                                                                   |
+| `valueAndDerivativeAt(f, x)`                        | Value plus the exact forward-mode derivative of `f` at `x`; returns `{ value, deriv }`                                                                                                                                                                                            |
+| `finiteDifferenceCoefficients(derivOrder, offsets)` | Fornberg finite-difference weights for the `derivOrder`-th derivative at 0 on a stencil of `offsets` (in units of the step); e.g. `(2, [-1, 0, 1])` is `[1, -2, 1]`                                                                                                               |
 
 ### Interval Arithmetic
 
@@ -2249,8 +2274,8 @@ floating-point value.
   Newton step (`λ = 1`) if no halving helps. Converges when
   `max_i |F_i(x)| < tol` (default `tol = 1e-10`, `maxIter = 100`); throws on a
   singular Jacobian or non-convergence.
-- `minimize` / `maximize` find a **local** optimum near the starting point
-  `x0`; `minimize` calls `nelderMead` with absolute simplex step and absolute
+- `minimize` / `maximize` find a **local** optimum near the starting vector
+  `x0` (an array; `f` receives an array); `minimize` calls `nelderMead` with absolute simplex step and absolute
   vertex-spread tolerance (`step` 0.1, `maxIter` 1000) and returns `x` only.
   `nelderMead` itself keeps relative defaults for `fitScalarParameters`.
   `globalMinimize` searches a bounded region for a global optimum.
@@ -2322,7 +2347,7 @@ newton((x) => x * x - 2, 1); // ~1.4142135623730951
 secant((x) => x * x - 2, 1, 2); // ~1.4142135623730951
 halley((x) => x ** 3 - 2, 1); // ~1.2599210498948732
 fsolve((v) => [v[0] ** 2 - v[1], v[0] + v[1] - 2], [0.5, 0.5]); // ~[1, 1]
-minimize((x) => (x - 3) ** 2, 0); // ~3.0
+minimize((x) => (x[0] - 1) ** 2 + (x[1] - 2) ** 2, [0, 0]); // ~[1, 2]
 minimizeScalar((x) => (x - 2) ** 2, { bracket: [-5, 5] }); // { x: ~2, fval: ~0 }
 leastSquares(
   [
@@ -2339,51 +2364,54 @@ leastSquares(
 ## Signal Processing
 
 `parallelFFT`, `parallelIFFT`, `parallelConv`, and related `parallel*` helpers may
-return a `Promise`. The **named** FFT ops are `'never'` in `ComputePool`
-(`parallelFFT`, `parallelConv`, `fft2d`), so the radix-2 core runs inline — but
-`parallelConv` / `parallelXCorr` / `parallelAutoCorr` additionally gate a worker
-`fftBatch` through a **nameless** `shouldParallelize(2·nextPow2(len))` call, so
-those three DO engage workers once the padded length reaches the 50,000-element
-global fallback. Optional WebGPU FFT (`enableGpu()`, power-of-two
-n ≥ 262 144) is separate from the worker pool.
+return a `Promise`: `parallelFFT(number[])` is synchronous and returns the result object
+directly, while its `Float64Array` signature, `parallelIFFT`, `parallelConv` and the other
+`parallel*` helpers are async. The `'parallelFFT'` op is `'never'` in `ComputePool` (read by
+`parallelFFT`, `parallelIFFT`, `parallelFFTMagnitude` and `parallelFFTPower`), so the radix-2
+core runs inline. `parallelConv`'s own `'never'` entry (like `fft2d`'s, which is synchronous)
+is not consulted; instead `parallelConv` / `parallelXCorr` / `parallelAutoCorr` gate a worker
+`fftBatch` through a **nameless** `shouldParallelize(2·nextPow2(n + m − 1))` call, so those
+three DO engage workers once that argument reaches the 50,000-element global fallback (a
+padded length of 32,768 or more). Optional WebGPU FFT (`enableGpu()`, power-of-two
+n ≥ 262 144, `Float64Array` input only, f32 precision) is separate from the worker pool.
 
-| Function                                        | Description                                                                                                                                                                                            | Accel           |
-| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------- |
-| `parallelFFT(x)`                                | FFT → `{ real, imag, originalLength }`                                                                                                                                                                 | parallel†, GPU‡ |
-| `parallelIFFT(X)`                               | Inverse FFT → `{ real, imag }`                                                                                                                                                                         | parallel†, GPU‡ |
-| `parallelFFTMagnitude(x)`                       | FFT magnitude spectrum                                                                                                                                                                                 | parallel†       |
-| `parallelFFTPower(x)`                           | FFT power spectrum                                                                                                                                                                                     | parallel†       |
-| `parallelConv(a, b)`                            | Convolution → `Promise<Float64Array>`                                                                                                                                                                  | parallel        |
-| `parallelXCorr(a, b)`                           | Cross-correlation → `Promise<Float64Array>`                                                                                                                                                            | parallel        |
-| `parallelAutoCorr(a)`                           | Auto-correlation → `Promise<Float64Array>`                                                                                                                                                             | parallel        |
-| `fft(x)` / `ifft(X)`                            | Discrete Fourier transform / inverse (factory layer)                                                                                                                                                   | —               |
-| `fft2d(matrix)`                                 | 2D FFT (synchronous; for worker threads use `computePool.fftBatch`)                                                                                                                                    | —               |
-| `fourier(f)` / `invFourier(F)`                  | Continuous Fourier transform                                                                                                                                                                           | —               |
-| `dct(x)` / `idct(X)`                            | Discrete cosine transform / inverse (JS loops)                                                                                                                                                         | —               |
-| `dst(x)` / `idst(X)`                            | Discrete sine transform / inverse (JS loops)                                                                                                                                                           | —               |
-| `dwt(x[, wavelet])`                             | Discrete wavelet transform (haar/db1-4/sym2-4/coif1-2)                                                                                                                                                 | —               |
-| `idwt(cA, cD[, wavelet])`                       | Inverse discrete wavelet transform (haar/db1-4/sym2-4/coif1-2)                                                                                                                                         | —               |
-| `wavedec(x[, wavelet, level])`                  | Multilevel discrete wavelet decomposition (haar/db1-4/sym2-4/coif1-2)                                                                                                                                  | —               |
-| `waverec(coeffs[, wavelet])`                    | Multilevel inverse discrete wavelet transform (haar/db1-4/sym2-4/coif1-2)                                                                                                                              | —               |
-| `cwt(x, scales[, wavelet])`                     | Continuous wavelet transform (Ricker/Morlet)                                                                                                                                                           | —               |
-| `hilbertTransform(x)`                           | Hilbert transform (JS)                                                                                                                                                                                 | —               |
-| `convolve(a, b)` / `correlate(a, b)`            | Convolution / correlation                                                                                                                                                                              | —               |
-| `crossCorrelation(a, b)` / `autoCorrelation(a)` | Sync sliding dot products (not the async `parallel*` conv path)                                                                                                                                        | —               |
-| `lowpassFilter(x, fc)`                          | Low-pass filter (JS)                                                                                                                                                                                   | —               |
-| `highpassFilter(x, fc)`                         | High-pass filter (JS)                                                                                                                                                                                  | —               |
-| `bandpassFilter(x, f1, f2)`                     | Band-pass filter (JS)                                                                                                                                                                                  | —               |
-| `medfilt(x[, window])`                          | Median filter                                                                                                                                                                                          | —               |
-| `windowFunction(n, type)`                       | Window functions (Hamming, Hann, …)                                                                                                                                                                    | —               |
-| `resample(x, ratio)`                            | Signal resampling                                                                                                                                                                                      | —               |
-| `decimate(x, q)`                                | Anti-aliased downsampling by integer factor `q` (Butterworth lowpass + `filtfilt`, then every `q`-th sample) — `scipy.signal.decimate`                                                                 | —               |
-| `stft(x[, opts])`                               | Short-time Fourier transform (windowed overlapping frames → one exact `nperseg`-point DFT per frame, `nperseg` bins per row; default `nperseg` 256 clamped to the signal length) — `scipy.signal.stft` | —               |
-| `istft(S[, opts])`                              | Inverse STFT via overlap-add, normalized by the running sum of squared window values (COLA); `nperseg` defaults to the frame width of `S` — `scipy.signal.istft`                                       | —               |
-| `spectrogram(x[, opts])`                        | Magnitude spectrogram; each frame is zero-padded to the next power of two (bin `i` at `i / nfft`); default `windowSize` 256 clamped to the signal length                                               | —               |
-| `periodogram(x)`                                | Power spectral density estimate (JS)                                                                                                                                                                   | —               |
-| `groupDelay(b, a, w)`                           | Filter group delay                                                                                                                                                                                     | —               |
-| `unwrapPhase(phase)`                            | Remove 2π phase discontinuities                                                                                                                                                                        | —               |
-| `freqz(b, a)`                                   | Digital filter frequency response (factory layer)                                                                                                                                                      | —               |
-| `zpk2tf(z, p, k)`                               | Zero-pole-gain → transfer function (factory layer)                                                                                                                                                     | —               |
+| Function                                             | Description                                                                                                                                                                                                                                      | Accel           |
+| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------- |
+| `parallelFFT(x)`                                     | FFT → `{ real, imag, originalLength }`; `real` / `imag` are zero-padded to the next power of two (`originalLength` is the input length); a `number[]` input is computed synchronously (no `Promise`), a `Float64Array` input returns a `Promise` | parallel†, GPU‡ |
+| `parallelIFFT(X)`                                    | Inverse FFT → `{ real, imag }`                                                                                                                                                                                                                   | parallel†, GPU‡ |
+| `parallelFFTMagnitude(x)`                            | FFT magnitude spectrum                                                                                                                                                                                                                           | parallel†       |
+| `parallelFFTPower(x)`                                | FFT power spectrum                                                                                                                                                                                                                               | parallel†       |
+| `parallelConv(a, b)`                                 | Convolution → `Promise<Float64Array>`                                                                                                                                                                                                            | parallel        |
+| `parallelXCorr(a, b)`                                | Cross-correlation → `Promise<Float64Array>`                                                                                                                                                                                                      | parallel        |
+| `parallelAutoCorr(a)`                                | Auto-correlation → `Promise<Float64Array>`                                                                                                                                                                                                       | parallel        |
+| `fft(x)` / `ifft(X)`                                 | Discrete Fourier transform / inverse (factory layer)                                                                                                                                                                                             | —               |
+| `fft2d(matrix)`                                      | 2D FFT → `{ real, imag }` (rows and columns are zero-padded to powers of two; synchronous; for worker threads use `computePool.fftBatch`)                                                                                                        | —               |
+| `fourier(f)` / `invFourier(F)`                       | Continuous Fourier transform                                                                                                                                                                                                                     | —               |
+| `dct(x)` / `idct(X)`                                 | Discrete cosine transform / inverse (JS loops)                                                                                                                                                                                                   | —               |
+| `dst(x)` / `idst(X)`                                 | Discrete sine transform / inverse (JS loops)                                                                                                                                                                                                     | —               |
+| `dwt(x[, wavelet])`                                  | Discrete wavelet transform → `{ approx, detail }` (haar/db1-4/sym2-4/coif1-2)                                                                                                                                                                    | —               |
+| `idwt(approx, detail[, wavelet])`                    | Inverse discrete wavelet transform (haar/db1-4/sym2-4/coif1-2)                                                                                                                                                                                   | —               |
+| `wavedec(x[, wavelet, level])`                       | Multilevel discrete wavelet decomposition (haar/db1-4/sym2-4/coif1-2)                                                                                                                                                                            | —               |
+| `waverec(coeffs[, wavelet])`                         | Multilevel inverse discrete wavelet transform (haar/db1-4/sym2-4/coif1-2)                                                                                                                                                                        | —               |
+| `cwt(x, scales[, wavelet])`                          | Continuous wavelet transform (Ricker/Morlet)                                                                                                                                                                                                     | —               |
+| `hilbertTransform(x)`                                | Hilbert transform (JS)                                                                                                                                                                                                                           | —               |
+| `convolve(a, b)` / `correlate(a, b)`                 | Convolution / correlation                                                                                                                                                                                                                        | —               |
+| `crossCorrelation(a, b)` / `autoCorrelation(a)`      | Sync sliding dot products (not the async `parallel*` conv path)                                                                                                                                                                                  | —               |
+| `lowpassFilter(x, fc[, order])`                      | Windowed-sinc FIR low-pass filter; `fc` normalized to the sample rate (0 to 0.5), `order` default 31 (JS)                                                                                                                                        | —               |
+| `highpassFilter(x, fc[, order])`                     | Windowed-sinc FIR high-pass filter; same `fc` / `order` convention as `lowpassFilter` (JS)                                                                                                                                                       | —               |
+| `bandpassFilter(x, f1, f2[, order])`                 | Windowed-sinc FIR band-pass filter; `f1` / `f2` normalized to the sample rate (0 to 0.5), `order` default 31 (JS)                                                                                                                                | —               |
+| `medfilt(x[, window])`                               | Median filter                                                                                                                                                                                                                                    | —               |
+| `windowFunction(n, type)`                            | Window functions (Hamming, Hann, …)                                                                                                                                                                                                              | —               |
+| `resample(x, num)` / `resample(x, newRate, oldRate)` | Signal resampling: the 2-argument form Fourier-resamples to that many samples (a positive integer, as in `scipy.signal.resample`); the 3-argument form linearly interpolates from `oldRate` to `newRate`                                         | —               |
+| `decimate(x, q)`                                     | Anti-aliased downsampling by integer factor `q` (Butterworth lowpass + `filtfilt`, then every `q`-th sample) — `scipy.signal.decimate`                                                                                                           | —               |
+| `stft(x[, opts])`                                    | Short-time Fourier transform (windowed overlapping frames → one exact `nperseg`-point DFT per frame, `nperseg` bins per row; default `nperseg` 256 clamped to the signal length) — `scipy.signal.stft`                                           | —               |
+| `istft(S[, opts])`                                   | Inverse STFT via overlap-add, normalized by the running sum of squared window values (COLA); `nperseg` defaults to the frame width of `S` — `scipy.signal.istft`                                                                                 | —               |
+| `spectrogram(x[, opts])`                             | Magnitude spectrogram; each frame is zero-padded to the next power of two (bin `i` at `i / nfft`); default `windowSize` 256 clamped to the signal length                                                                                         | —               |
+| `periodogram(x)`                                     | Power spectral density estimate (JS)                                                                                                                                                                                                             | —               |
+| `groupDelay(b, a, w)`                                | Filter group delay                                                                                                                                                                                                                               | —               |
+| `unwrapPhase(phase)`                                 | Remove 2π phase discontinuities                                                                                                                                                                                                                  | —               |
+| `freqz(b, a)`                                        | Digital filter frequency response (factory layer)                                                                                                                                                                                                | —               |
+| `zpk2tf(z, p, k)`                                    | Zero-pole-gain → transfer function (factory layer)                                                                                                                                                                                               | —               |
 
 ### numpy.fft-style helpers (vs `numpy.fft`)
 
@@ -2422,15 +2450,15 @@ n ≥ 262 144) is separate from the worker pool.
 
 ### Spectral estimation
 
-| Function                                       | Description                                                                                                                                                                                                                                                                            | Accel |
-| ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----- |
-| `welchPSD(x[, opts])`                          | Welch overlapped-segment-averaging PSD; `opts = { frameLength, overlap, window }` (defaults 256 clamped to the signal length, frameLength/2, `'hann'`; a frame that is not a power of two uses an exact-length DFT) → `{ psd, frequencies, frameLength }` (JS; WASM refused by policy) | —     |
-| `bartlettPSD(x[, opts])`                       | Bartlett non-overlapped segment-averaging PSD (Welch with overlap 0, rectangular window) → `{ psd, frequencies, frameLength }` (JS)                                                                                                                                                    | —     |
-| `multiTaperPSD(x[, opts])`                     | Thomson multi-taper PSD; averages `K` Slepian-tapered periodograms to cut leakage; `opts = { nfft, K }` (default K=5) → `{ psd, frequencies }` (JS)                                                                                                                                    | —     |
-| `goertzel(x, targetFreq, sampleRate)`          | Goertzel algorithm: power \|X[k]\|² at a single target frequency (Hz) (JS)                                                                                                                                                                                                             | —     |
-| `chirpZTransform(x, m[, phiStart[, phiStep]])` | Chirp-Z (Bluestein) transform: `m` z-transform points along a chirp contour (`phiStart`/`phiStep` in turns; default `phiStep = -1/n`) → `{ re, im }` (JS)                                                                                                                              | —     |
-| `csd(x, y[, opts])`                            | Cross-spectral density of `x`/`y` via Welch averaging (segment, window, FFT, average `X·conj(Y)`); `opts = { nperseg, noverlap, window, fs }` → `{ frequencies, power }` — `scipy.signal.csd`                                                                                          | —     |
-| `coherence(x, y[, opts])`                      | Magnitude-squared coherence `\|Pxy\|² / (Pxx·Pyy)` per Welch frequency bin (values in `[0, 1]`) → `{ frequencies, coherence }` — `scipy.signal.coherence`                                                                                                                              | —     |
+| Function                                       | Description                                                                                                                                                                                                                                                                                                                                                                                    | Accel |
+| ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----- |
+| `welchPSD(x[, opts])`                          | Welch overlapped-segment-averaging PSD; `opts = { frameLength, overlap, window, periodic, detrend }` (defaults 256 clamped to the signal length, frameLength/2, `'hann'`, `true` (DFT-periodic window), `'constant'` (subtract each segment's mean, as SciPy); a frame that is not a power of two uses an exact-length DFT) → `{ psd, frequencies, frameLength }` (JS; WASM refused by policy) | —     |
+| `bartlettPSD(x[, opts])`                       | Bartlett non-overlapped segment-averaging PSD (Welch with overlap 0, rectangular window) → `{ psd, frequencies, frameLength }` (JS)                                                                                                                                                                                                                                                            | —     |
+| `multiTaperPSD(x[, opts])`                     | Thomson multi-taper PSD; averages `K` sine-family tapered periodograms (an approximation of Slepian tapers) to cut leakage; `opts = { nfft, K }` (default `nfft` the next power of two ≥ the signal length, `K` = 5) → `{ psd, frequencies }` (JS)                                                                                                                                             | —     |
+| `goertzel(x, targetFreq, sampleRate)`          | Goertzel algorithm: power \|X[k]\|² at a single target frequency (Hz) (JS)                                                                                                                                                                                                                                                                                                                     | —     |
+| `chirpZTransform(x, m[, phiStart[, phiStep]])` | Chirp-Z (Bluestein) transform: `m` z-transform points along a chirp contour (`phiStart`/`phiStep` in turns; default `phiStep = -1/n`) → `{ re, im }` (JS)                                                                                                                                                                                                                                      | —     |
+| `csd(x, y[, opts])`                            | Cross-spectral density of `x`/`y` via Welch averaging (segment, window, FFT, average `X·conj(Y)`); `opts = { nperseg, noverlap, window, fs, periodic, detrend }` (`periodic` default `true`, `detrend` default `'constant'`, as for `welchPSD`) → `{ frequencies, power }` — `scipy.signal.csd`                                                                                                | —     |
+| `coherence(x, y[, opts])`                      | Magnitude-squared coherence `\|Pxy\|² / (Pxx·Pyy)` per Welch frequency bin (values in `[0, 1]`) → `{ frequencies, coherence }` — `scipy.signal.coherence`                                                                                                                                                                                                                                      | —     |
 
 ### Peak detection
 
@@ -2443,15 +2471,15 @@ n ≥ 262 144) is separate from the worker pool.
 
 Every window takes `{ sym }`: symmetric by default, `sym: false` gives the periodic variant used for spectral analysis (built at length `n + 1` and truncated).
 
-| Function                                                                                         | Description                                                                                                                                                                                              | Types          | Accel |
-| ------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------- | ----- |
-| `kaiserWindow(n, beta[, { sym }])`                                                               | Kaiser window (`beta = 0` is rectangular)                                                                                                                                                                | number         | —     |
-| `gaussianWindow(n, std[, { sym }])`                                                              | Gaussian window with standard deviation `std` samples                                                                                                                                                    | number         | —     |
-| `tukeyWindow(n[, alpha, { sym }])`                                                               | Tapered-cosine window; `alpha = 0` rectangular, `alpha = 1` Hann (default 0.5)                                                                                                                           | number         | —     |
-| `blackmanHarrisWindow(n[, { sym }])` `nuttallWindow(n[, { sym }])` `flattopWindow(n[, { sym }])` | Cosine-sum windows with the scipy coefficients (4-term Blackman–Harris, 4-term Nuttall, 5-term flat-top)                                                                                                 | number         | —     |
-| `bohmanWindow(n[, { sym }])` `parzenWindow(n[, { sym }])` `cosineWindow(n[, { sym }])`           | Bohman, Parzen (4th-order B-spline) and half-sine windows                                                                                                                                                | number         | —     |
-| `exponentialWindow(n, tau[, { sym }])`                                                           | Two-sided exponential `exp(−\|i − center\|/tau)` centred on `(n−1)/2`                                                                                                                                    | number         | —     |
-| `getWindow(name, n[, param])`                                                                    | Window by name: the ten above plus `hamming`, `hann`, `blackman`, `bartlett`, `rectangular`; `param` is beta / std / alpha / tau; the classic five delegate to `windowFunction` and are always symmetric | string, number | —     |
+| Function                                                                                         | Description                                                                                                                                                                                                                                                           | Types          | Accel |
+| ------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------- | ----- |
+| `kaiserWindow(n, beta[, { sym }])`                                                               | Kaiser window (`beta = 0` is rectangular)                                                                                                                                                                                                                             | number         | —     |
+| `gaussianWindow(n, std[, { sym }])`                                                              | Gaussian window with standard deviation `std` samples                                                                                                                                                                                                                 | number         | —     |
+| `tukeyWindow(n[, alpha, { sym }])`                                                               | Tapered-cosine window; `alpha = 0` rectangular, `alpha = 1` Hann (default 0.5)                                                                                                                                                                                        | number         | —     |
+| `blackmanHarrisWindow(n[, { sym }])` `nuttallWindow(n[, { sym }])` `flattopWindow(n[, { sym }])` | Cosine-sum windows with the scipy coefficients (4-term Blackman–Harris, 4-term Nuttall, 5-term flat-top)                                                                                                                                                              | number         | —     |
+| `bohmanWindow(n[, { sym }])` `parzenWindow(n[, { sym }])` `cosineWindow(n[, { sym }])`           | Bohman, Parzen (4th-order B-spline) and half-sine windows                                                                                                                                                                                                             | number         | —     |
+| `exponentialWindow(n, tau[, { sym }])`                                                           | Two-sided exponential `exp(−\|i − center\|/tau)` centred on `(n−1)/2`                                                                                                                                                                                                 | number         | —     |
+| `getWindow(name, n[, param])`                                                                    | Window by lower-case name (e.g. `'blackmanharris'`, not `'blackmanHarris'`): the ten above plus `hamming`, `hann`, `blackman`, `bartlett`, `rectangular`; `param` is beta / std / alpha / tau; the classic five delegate to `windowFunction` and are always symmetric | string, number | —     |
 
 ### Waveforms & test signals
 
@@ -2489,12 +2517,14 @@ Time-vector functions take a `number[]` (or `Float64Array`) of sample times and 
 ### Details
 
 - The `parallel†`-marked transforms return a `Promise` but use inline JS today
-  because `parallelFFT` / `parallelConv` thresholds are `'never'`. Optional GPU
-  FFT (`GPU‡`) applies only to `parallelFFT` / `parallelIFFT` after `enableGpu()`
-  with power-of-two n ≥ 262 144. `crossCorrelation` / `autoCorrelation` are
-  synchronous helpers, not aliases of `parallelXCorr` / `parallelAutoCorr`.
-- FFT routines are fastest at power-of-two lengths; other lengths use a
-  mixed-radix path.
+  because the `'parallelFFT'` threshold is `'never'`. Optional GPU FFT (`GPU‡`) applies only
+  to `parallelFFT` (`Float64Array` input) / `parallelIFFT` after `enableGpu()` with
+  power-of-two n ≥ 262 144, and runs in f32 (about 4e-7 relative to the spectrum's peak),
+  which `enableGpu()` consents to; otherwise the exact f64 CPU path runs.
+  `crossCorrelation` / `autoCorrelation` are synchronous helpers, not aliases of
+  `parallelXCorr` / `parallelAutoCorr`.
+- FFT routines are fastest at power-of-two lengths; the factory `fft` / `ifft` run an exact length-`n` Bluestein
+  transform for other lengths, while `parallelFFT` and `fft2d` zero-pad to the next power of two.
 - Most signal transforms (`dct`, `dwt`, Welch PSD, goertzel, chirp-Z, simple FIR
   filters, …) are pure TypeScript loops; WASM bridges exist for some kernels but
   `wasmPolicyAllows` keeps them on JS in public calls.
@@ -2542,35 +2572,35 @@ const filtered = await parallelConv(signal, new Float64Array([0.25, 0.5, 0.25]))
 
 Geometric operations on 2D/3D/nD coordinate arrays.
 
-| Function                                                      | Description                                                               | Accel    |
-| ------------------------------------------------------------- | ------------------------------------------------------------------------- | -------- |
-| `angle2D(v1, v2)` / `angle3D(v1, v2)`                         | Angle between vectors                                                     | —        |
-| `cross3D(a, b)` / `dot3D(a, b)`                               | 3D cross / dot product                                                    | —        |
-| `triangleArea(a, b, c)`                                       | Triangle area                                                             | —        |
-| `polygonArea(vertices)`                                       | Polygon area (shoelace)                                                   | —        |
-| `polygonPerimeter(vertices)`                                  | Polygon perimeter                                                         | —        |
-| `area(shape)`                                                 | Area of a shape                                                           | —        |
-| `centroid(polygon)`                                           | Centroid of a polygon                                                     | —        |
-| `convexHull(points)`                                          | Convex hull, 2-D/3-D, structured result                                   | —        |
-| `pointInPolygon(point, polygon)`                              | Ray-casting containment test                                              | —        |
-| `rotateVector2D(v, angle)` / `rotateVector3D(v, axis, angle)` | Vector rotation                                                           | —        |
-| `reflectVector(v, normal)`                                    | Reflection across a plane                                                 | —        |
-| `projectVector(v, onto)`                                      | Vector projection                                                         | —        |
-| `distance2D(a, b)` / `distance3D(a, b)` / `distanceND(a, b)`  | Euclidean distance                                                        | —        |
-| `distancePointToLine2D(point, lineA, lineB)`                  | Point-to-line distance                                                    | —        |
-| `manhattanDistance(a, b)`                                     | L1 distance                                                               | —        |
-| `chebyshevDistance(a, b)`                                     | L∞ distance                                                               | —        |
-| `minkowskiDistance(a, b, p)`                                  | Lp distance                                                               | —        |
-| `distance(...)`                                               | mathjs-style distance (factory layer)                                     | —        |
-| `intersectLines2D(p1, d1, p2, d2)`                            | Line intersection                                                         | —        |
-| `intersectSegments2D(a1, a2, b1, b2)`                         | Segment intersection                                                      | —        |
-| `intersect(...)`                                              | mathjs-style intersection (factory layer)                                 | —        |
-| `coordinateTransform(point, from, to)`                        | Coordinate-system conversion                                              | —        |
-| `delaunayTriangulation(points)`                               | Delaunay triangulation (JS)                                               | —        |
-| `voronoiDiagram(points, bounds)`                              | Voronoi diagram inside `bounds`                                           | —        |
-| `kdTree(points)` / `kdTreeNearest(tree, query)`               | k-d tree + nearest query                                                  | —        |
-| `nearestNeighbor(points, query)`                              | Nearest-neighbour search (k-d tree, JS)                                   | —        |
-| `distanceMatrix(points)`                                      | All-pairs Euclidean distance matrix (always `computePool.distanceMatrix`) | parallel |
+| Function                                                      | Description                                                            | Accel                                                                                                      |
+| ------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `angle2D(v1, v2)` / `angle3D(v1, v2)`                         | Angle between vectors                                                  | —                                                                                                          |
+| `cross3D(a, b)` / `dot3D(a, b)`                               | 3D cross / dot product                                                 | —                                                                                                          |
+| `triangleArea(a, b, c)`                                       | Triangle area                                                          | —                                                                                                          |
+| `polygonArea(vertices)`                                       | Polygon area (shoelace)                                                | —                                                                                                          |
+| `polygonPerimeter(vertices)`                                  | Polygon perimeter                                                      | —                                                                                                          |
+| `area(shape)`                                                 | Area of a shape                                                        | —                                                                                                          |
+| `centroid(polygon)`                                           | Centroid of a polygon                                                  | —                                                                                                          |
+| `convexHull(points)`                                          | Convex hull, 2-D/3-D, structured result                                | —                                                                                                          |
+| `pointInPolygon(point, polygon)`                              | Ray-casting containment test                                           | —                                                                                                          |
+| `rotateVector2D(v, angle)` / `rotateVector3D(v, axis, angle)` | Vector rotation                                                        | —                                                                                                          |
+| `reflectVector(v, normal)`                                    | Reflection across a plane                                              | —                                                                                                          |
+| `projectVector(v, onto)`                                      | Vector projection                                                      | —                                                                                                          |
+| `distance2D(a, b)` / `distance3D(a, b)` / `distanceND(a, b)`  | Euclidean distance                                                     | —                                                                                                          |
+| `distancePointToLine2D(point, lineA, lineB)`                  | Point-to-line distance                                                 | —                                                                                                          |
+| `manhattanDistance(a, b)`                                     | L1 distance                                                            | —                                                                                                          |
+| `chebyshevDistance(a, b)`                                     | L∞ distance                                                            | —                                                                                                          |
+| `minkowskiDistance(a, b, p)`                                  | Lp distance                                                            | —                                                                                                          |
+| `distance(...)`                                               | mathjs-style distance (factory layer)                                  | —                                                                                                          |
+| `intersectLines2D(p1, d1, p2, d2)`                            | Line intersection                                                      | —                                                                                                          |
+| `intersectSegments2D(a1, a2, b1, b2)`                         | Segment intersection                                                   | —                                                                                                          |
+| `intersect(...)`                                              | mathjs-style intersection (factory layer)                              | —                                                                                                          |
+| `coordinateTransform(point, from, to)`                        | Coordinate-system conversion                                           | —                                                                                                          |
+| `delaunayTriangulation(points)`                               | Delaunay triangulation (JS)                                            | —                                                                                                          |
+| `voronoiDiagram(points, bounds)`                              | Voronoi diagram inside `bounds`                                        | —                                                                                                          |
+| `kdTree(points)` / `kdTreeNearest(tree, query)`               | k-d tree + nearest query                                               | —                                                                                                          |
+| `nearestNeighbor(points, query)`                              | Nearest-neighbour search (k-d tree, JS)                                | —                                                                                                          |
+| `distanceMatrix(points)`                                      | All-pairs Euclidean distance matrix (via `computePool.distanceMatrix`) | parallel only when the worker pool is initialized and n² ≥ 50 000; otherwise sequential on the main thread |
 
 ### Geodesy & interpolation
 
@@ -2717,7 +2747,7 @@ convexHull([
   [0, 1],
   [1, 1],
   [0.5, 0.5],
-]); // [[0,0],[1,0],[1,1],[0,1]]
+]); // { vertices: [0, 1, 3, 2], simplices: [[0, 1], [1, 3], [3, 2], [2, 0]], area: 4, volume: 1 }
 ```
 
 ---
@@ -2934,7 +2964,7 @@ analysis goes back to Karl Pearson (1901) and Harold Hotelling (1933).
 import { studentTTest, anova } from '@danielsimonjr/mathts-functions';
 
 studentTTest([2.1, 2.5, 2.3], [3.1, 3.5, 2.9]);
-// { t, pValue, degreesOfFreedom, significant }
+// { statistic, pValue, degreesOfFreedom }
 ```
 
 ---
@@ -3155,8 +3185,9 @@ over the same conversions.
 - Conversions to `BigNumber` and `Fraction` are **exact** when the source
   permits; converting _out_ of them (`number`) is lossy and may round.
 - Convert from a string for exactness — `bignumber('0.1')` is the true value
-  one-tenth, whereas `bignumber(0.1)` first inherits the binary rounding error
-  of the literal `0.1`.
+  one-tenth. A `number` argument is taken at its shortest decimal form, so
+  `bignumber(0.1)` is also exactly `0.1`; a value already computed in binary
+  floating point, such as `0.1 + 0.2`, keeps its binary error.
 - `matrix` produces dense storage; `sparse` produces compressed-sparse-column
   storage suited to matrices that are mostly zero.
 
@@ -3477,7 +3508,7 @@ await terminatePool();
 `rightLogShift`
 `xor`
 
-**Special Functions** (99):
+**Special Functions** (100):
 `airyAi`
 `airyBi`
 `barnesG`
@@ -3576,6 +3607,7 @@ await terminatePool();
 `trigamma`
 `wigner3j`
 `wigner6j`
+`workerKernel`
 `zeta`
 
 **Combinatorics & Number Theory** (83):
@@ -3868,7 +3900,7 @@ await terminatePool();
 `wishartSample`
 `zipfPMF`
 
-**Linear Algebra** (122):
+**Linear Algebra** (123):
 `bicgstab`
 `blockDiag`
 `care`
@@ -3938,6 +3970,7 @@ await terminatePool();
 `lq`
 `lsolve`
 `lsolveAll`
+`lstsq`
 `lup`
 `lusolve`
 `lyap`
@@ -4595,7 +4628,7 @@ await terminatePool();
 `terminateSignal`
 `terminateStatistics`
 
-**Other exports (uncategorized)** (161):
+**Other exports (uncategorized)** (159):
 `codataUncertainty`
 `compile`
 `createAbs`
@@ -4713,7 +4746,6 @@ await terminatePool();
 `isSymbolNode`
 `isUndefined`
 `isUnit`
-`lstsq`
 `mat3Inverse`
 `mat3Multiply`
 `mat3MulVec`
@@ -4756,7 +4788,6 @@ await terminatePool();
 `vec3Scale`
 `vec3ScaleAndAdd`
 `vec3Sub`
-`workerKernel`
 
 ### Constants & values (73)
 

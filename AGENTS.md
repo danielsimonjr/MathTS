@@ -167,7 +167,7 @@ amortises the upload more slowly). A shared threshold is convenient and wrong.
   - eight element-wise ops up to 1.6×
 
   The copy in and out costs more than the kernel saves. Only fused chains, the least-squares fits,
-  a few element-wise ops in size bands, and `lgamma`/sort at 1M+ elements run on WASM.
+  a few element-wise ops in size bands, and `lgamma` from 131,072 elements and sort from 1M run on WASM.
 
 ### Benchmarking rules (learned the hard way — the tier order was wrong TWICE)
 
