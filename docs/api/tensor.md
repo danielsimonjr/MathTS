@@ -35,28 +35,35 @@ import { Tensor } from '@danielsimonjr/mathts-tensor';
 #### Constructor
 
 ```typescript
-new Tensor(shape: number[], data: Float64Array, axisLabels?: Index[])
+new Tensor(shape: number[], data: Float64Array | Float32Array, axisLabels?: Index[], storage?: TensorStorage)
 ```
 
 #### Properties
 
-| Property     | Type                    | Description                          |
-| ------------ | ----------------------- | ------------------------------------ |
-| `shape`      | `ReadonlyArray<number>` | Tensor shape                         |
-| `data`       | `Float64Array`          | Underlying row-major buffer          |
-| `axisLabels` | `ReadonlyArray<Index>?` | Optional named-index labels per axis |
+| Property     | Type                    | Description                                                 |
+| ------------ | ----------------------- | ----------------------------------------------------------- |
+| `shape`      | `ReadonlyArray<number>` | Tensor shape                                                |
+| `data`       | `Float64Array`          | Logical row-major values (a copy for a non-contiguous view) |
+| `buffer`     | `Float64Array`          | Raw backing storage (shared with the parent for a view)     |
+| `offset`     | `number`                | Element offset of index `[0,…,0]` in `buffer`               |
+| `strides`    | `number[]`              | Per-axis strides in elements                                |
+| `dtype`      | `'float64'`             | Always `'float64'`                                          |
+| `axisLabels` | `ReadonlyArray<Index>?` | Optional named-index labels per axis                        |
 
 #### Static Methods
 
-| Method            | Signature                                             | Description                                           |
-| ----------------- | ----------------------------------------------------- | ----------------------------------------------------- |
-| `sizeOf`          | `(shape: number[]) => number`                         | Total element count                                   |
-| `rowMajorStrides` | `(shape: number[]) => number[]`                       | Strides for a row-major layout                        |
-| `fromNested`      | `(data: NestedArray, shape?: number[]) => Tensor`     | Build from nested arrays; shape inferred when omitted |
-| `identity`        | `(n: number) => Tensor`                               | Rank-2 identity                                       |
-| `fromDenseMatrix` | `(m: DenseMatrix) => Tensor`                          | Rank-2 bridge from `matrix`                           |
-| `broadcastShape`  | `(a: number[], b: number[]) => number[]`              | NumPy right-align broadcast rules                     |
-| `einsum`          | `(spec: EinsumSpec, ...operands: Tensor[]) => Tensor` | Einstein summation                                    |
+| Method                     | Signature                                             | Description                                                       |
+| -------------------------- | ----------------------------------------------------- | ----------------------------------------------------------------- |
+| `sizeOf`                   | `(shape: number[]) => number`                         | Total element count                                               |
+| `rowMajorStrides`          | `(shape: number[]) => number[]`                       | Strides for a row-major layout                                    |
+| `fromNested`               | `(data: NestedArray, shape?: number[]) => Tensor`     | Build from nested arrays; shape inferred when omitted             |
+| `identity`                 | `(n: number) => Tensor`                               | Rank-2 identity                                                   |
+| `zeros` / `ones` / `empty` | `(...shape: number[]) => Tensor`                      | Filled tensors (`empty` is zero-filled); throws with no dimension |
+| `full`                     | `(shape: number[], value: number) => Tensor`          | Constant-filled tensor                                            |
+| `arange`                   | `(start: number, stop?: number, step = 1) => Tensor`  | NumPy half-open range (rank 1); zero step throws                  |
+| `fromDenseMatrix`          | `(m: DenseMatrix) => Tensor`                          | Rank-2 bridge from `matrix`                                       |
+| `broadcastShape`           | `(a: number[], b: number[]) => number[]`              | NumPy right-align broadcast rules                                 |
+| `einsum`                   | `(spec: EinsumSpec, ...operands: Tensor[]) => Tensor` | Einstein summation                                                |
 
 #### Conversion
 
@@ -72,7 +79,12 @@ new Tensor(shape: number[], data: Float64Array, axisLabels?: Index[])
 | `add`     | `(other: Tensor \| number) => Tensor`      | Element-wise addition (broadcasting)                         |
 | `sub`     | `(other: Tensor \| number) => Tensor`      | Element-wise subtraction                                     |
 | `mul`     | `(other: Tensor \| number) => Tensor`      | Element-wise multiplication                                  |
+| `div`     | `(other: Tensor \| number) => Tensor`      | Element-wise division (broadcasting, IEEE-754)               |
+| `neg`     | `() => Tensor`                             | Element-wise negation                                        |
+| `map`     | `(f: (x, index) => number) => Tensor`      | Apply `f` to every element                                   |
 | `scale`   | `(k: number) => Tensor`                    | Scalar multiplication                                        |
+| `dot`     | `(other: Tensor) => number`                | Inner product of two rank-1 tensors                          |
+| `cross`   | `(other: Tensor) => Tensor`                | Cross product of two length-3 vectors                        |
 | `normInf` | `() => number`                             | Infinity norm                                                |
 | `sum`     | `(axis?, opts?: {keepDims?}) => Tensor`    | Strided reduction                                            |
 | `mean`    | `(axis?, opts?: {keepDims?}) => Tensor`    | Mean reduction                                               |
@@ -83,15 +95,15 @@ new Tensor(shape: number[], data: Float64Array, axisLabels?: Index[])
 
 #### Shape / Contraction
 
-| Method         | Signature                                      | Description                                                          |
-| -------------- | ---------------------------------------------- | -------------------------------------------------------------------- |
-| `reshape`      | `(shape: number[]) => Tensor`                  | Reshape (same element count)                                         |
-| `transpose`    | `(perm?: number[]) => Tensor`                  | Permute axes                                                         |
-| `matMul`       | `(other: Tensor) => Tensor`                    | Calls `backendManager.multiply` (WASM GEMM when initialized + gated) |
-| `tensordot`    | `(other: Tensor, axes) => Tensor`              | NumPy `tensordot` semantics (delegates to `einsum`)                  |
-| `axisOf`       | `(index: Index) => number`                     | Axis position of a named index                                       |
-| `replaceIndex` | `(oldIndex: Index, newIndex: Index) => Tensor` | Swap a named index                                                   |
-| `contract`     | `(other: Tensor) => Tensor`                    | Named-index contraction over ALL shared indices                      |
+| Method              | Signature                                      | Description                                                                                                                                                                               |
+| ------------------- | ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `reshape`           | `(shape: number[]) => Tensor`                  | Reshape (same element count)                                                                                                                                                              |
+| `transpose`         | `(perm?: number[]) => Tensor`                  | Permute axes                                                                                                                                                                              |
+| `matmul` / `matMul` | `(other: Tensor) => Tensor`                    | NumPy `matmul` rules (rank-1 operands, broadcast batch axes); each 2-D slab calls `backendManager.multiply`, so WASM GEMM needs `await backendManager.initialize()` and `m·k·n >= 13,824` |
+| `tensordot`         | `(other: Tensor, axes) => Tensor`              | NumPy `tensordot` semantics (delegates to `einsum`)                                                                                                                                       |
+| `axisOf`            | `(index: Index) => number`                     | Axis position of a named index                                                                                                                                                            |
+| `replaceIndex`      | `(oldIndex: Index, newIndex: Index) => Tensor` | Swap a named index                                                                                                                                                                        |
+| `contract`          | `(other: Tensor) => Tensor`                    | Named-index contraction over ALL shared indices                                                                                                                                           |
 
 > `contract` throws if either operand has no `axisLabels`, there are no shared
 > indices, or a shared index has mismatched dimensions.
@@ -121,7 +133,7 @@ new Index(dim: number, opts?: IndexOpts)
 | `id`         | `symbol`                    | Unique identity                           |
 | `dim`        | `number`                    | Dimension                                 |
 | `name`       | `string?`                   | Optional label                            |
-| `tags`       | (set)                       | Optional tags                             |
+| `tags`       | `ReadonlyArray<string>`     | Optional tags                             |
 | `primeLevel` | `number`                    | Prime level (part of matching)            |
 | `prime`      | `(by?: number) => Index`    | Increase prime level                      |
 | `noprime`    | `() => Index`               | Reset prime level                         |
@@ -153,9 +165,9 @@ reshaped back.
 
 ## Tensor-Network Utilities
 
-| Function          | Signature                                   | Description                                                                                                                                                    |
-| ----------------- | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `contractNetwork` | `(tensors, opts?) => ContractNetworkResult` | `{result, contractionOrder, totalFlops, intermediateSizes}` — optimal pairwise order via bitmask DP (`'exact'`, N≤16) or greedy (`'greedy'`); `'auto'` chooses |
+| Function          | Signature                                   | Description                                                                                                                                                                                                            |
+| ----------------- | ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `contractNetwork` | `(tensors, opts?) => ContractNetworkResult` | `{result, contractionOrder, totalFlops, intermediateSizes}` — optimal pairwise order via bitmask DP (`'exact'`, slow beyond ~16 tensors, capped at 30) or greedy (`'greedy'`); `'auto'` (default) picks exact for N≤16 |
 
 ## Construction & Manipulation
 
@@ -180,12 +192,7 @@ one options/result interface pair per decomposition/manipulation function.
 ## Example
 
 ```typescript
-import { Tensor, idx } from '@danielsimonjr/mathts-tensor';
-
-// Named-index contraction (ITensor-style)
-const i = idx(2, 'i');
-const j = idx(3, 'j');
-const k = idx(4, 'k');
+import { Tensor } from '@danielsimonjr/mathts-tensor';
 
 const A = Tensor.fromNested(
   [

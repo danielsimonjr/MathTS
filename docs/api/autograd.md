@@ -13,9 +13,10 @@ npm install @danielsimonjr/mathts-autograd
 
 ## Overview
 
-Both `DualTensor` and `TapedTensor` source their elementary-function
-primal/derivative pairs from core's shared `DUAL_UNARY_RULES` table, keeping
-forward-mode, reverse-mode, and the scalar `Dual` type in lock-step.
+`DualTensor` takes its elementary-function primal/derivative pairs from core's
+shared `DUAL_UNARY_RULES` table (`core/src/types/dual-rules.ts`). `TapedTensor` does
+not use that table: its elementary functions write their own adjoints in
+`autograd/src/tape.ts`.
 
 > Functions passed to `forwardGrad` / `reverseGrad` / the JAX layer must be
 > written using `Tensor` / `TapedTensor` methods (add/sub/mul/scale/...) — NOT
@@ -54,13 +55,13 @@ new DualTensor(shape: number[], primal: Float64Array, tangent: Float64Array)
 
 #### Operations
 
-| Method   | Signature                           | Description                                    |
-| -------- | ----------------------------------- | ---------------------------------------------- |
-| `add`    | `(other: DualTensor) => DualTensor` | Addition                                       |
-| `sub`    | `(other: DualTensor) => DualTensor` | Subtraction                                    |
-| `mul`    | `(other: DualTensor) => DualTensor` | Product rule (with `this === other` fast path) |
-| `scale`  | `(k: number) => DualTensor`         | Scalar multiply                                |
-| `divide` | `(other: DualTensor) => DualTensor` | Quotient rule                                  |
+| Method   | Signature                           | Description                                   |
+| -------- | ----------------------------------- | --------------------------------------------- |
+| `add`    | `(other: DualTensor) => DualTensor` | Addition                                      |
+| `sub`    | `(other: DualTensor) => DualTensor` | Subtraction                                   |
+| `mul`    | `(other: DualTensor) => DualTensor` | Product rule                                  |
+| `scale`  | `(k: number) => DualTensor`         | Scalar multiply                               |
+| `divide` | `(other: DualTensor) => DualTensor` | Quotient rule; `a.divide(a)` returns `(1, 0)` |
 
 Elementary functions (each following the dual-number chain rule, ~24 ops):
 `exp`, `log`, `sin`, `cos`, `tan`, `sqrt`, `square`, `reciprocal`, `abs`,
@@ -70,7 +71,7 @@ Elementary functions (each following the dual-number chain rule, ~24 ops):
 ### forwardGrad
 
 ```typescript
-forwardGrad(fn: (x: Tensor) => Tensor, x: Tensor): { value: Tensor; jacobian: ... }
+forwardGrad(fn: (x: Tensor) => Tensor, x: Tensor): { value: Tensor; jacobian: Tensor }
 ```
 
 Dense Jacobian via one `DualTensor` trace per input flat index.
@@ -97,12 +98,12 @@ The reverse-mode op-recording graph.
 import { Tape } from '@danielsimonjr/mathts-autograd';
 ```
 
-| Method         | Signature                                                        | Description                         |
-| -------------- | ---------------------------------------------------------------- | ----------------------------------- |
-| `allocate`     | `(size: number) => {id, gradSlot}`                               | Allocate a graph node               |
-| `record`       | `(inputIds, outputSize, backward: BackwardFn) => {id, gradSlot}` | Record an op + its backward closure |
-| `backward`     | `(outputId, outputGrad) => void`                                 | Seed + replay in reverse            |
-| `getInputGrad` | `(id) => Float64Array`                                           | Read an input's accumulated grad    |
+| Method         | Signature                                                          | Description                         |
+| -------------- | ------------------------------------------------------------------ | ----------------------------------- |
+| `allocate`     | `(size: number) => {id, gradSlot}`                                 | Allocate a graph node               |
+| `record`       | `(inputIds, outputSize, backward: BackwardFn) => {id, gradSlot}`   | Record an op + its backward closure |
+| `backward`     | `(outputId, outputGrad, opts?: { retainGraph?: boolean }) => void` | Seed + replay in reverse            |
+| `getInputGrad` | `(id) => Float64Array \| undefined`                                | Read an input's accumulated grad    |
 
 ### TapedTensor
 
@@ -127,17 +128,19 @@ new TapedTensor(shape, primal, tape, id, axisLabels?)
 
 #### Operations
 
-| Method         | Signature                             | Description                                                    |
-| -------------- | ------------------------------------- | -------------------------------------------------------------- |
-| `add`/`sub`    | `(other: TapedTensor) => TapedTensor` | Addition / subtraction                                         |
-| `mul`/`divide` | `(other: TapedTensor) => TapedTensor` | Multiplication / division                                      |
-| `scale`        | `(k: number) => TapedTensor`          | Scalar multiply                                                |
-| `contract`     | `(other: TapedTensor) => TapedTensor` | Reverse-mode AD over `Tensor.contract` (named-index)           |
-| `matmul`       | `(other: TapedTensor) => TapedTensor` | Batched matmul adjoint (`dA = dY·Bᵀ`, `dB = Aᵀ·dY`)            |
-| `tensordot`    | `(other, axes) => TapedTensor`        | General adjoint (Townsend 2016 / PyTorch `TensorDotBackward0`) |
+| Method      | Signature                                       | Description                                                    |
+| ----------- | ----------------------------------------------- | -------------------------------------------------------------- |
+| `add`       | `(other: TapedTensor \| number) => TapedTensor` | Addition (a scalar is broadcast)                               |
+| `sub`       | `(other: TapedTensor) => TapedTensor`           | Subtraction                                                    |     |
+| `mul`       | `(other: TapedTensor \| number) => TapedTensor` | Multiplication (a scalar is broadcast)                         |
+| `divide`    | `(other: TapedTensor) => TapedTensor`           | Division                                                       |     |
+| `scale`     | `(k: number) => TapedTensor`                    | Scalar multiply                                                |
+| `contract`  | `(other: TapedTensor) => TapedTensor`           | Reverse-mode AD over `Tensor.contract` (named-index)           |
+| `matmul`    | `(other: TapedTensor) => TapedTensor`           | Batched matmul adjoint (`dA = dY·Bᵀ`, `dB = Aᵀ·dY`)            |
+| `tensordot` | `(other, axes) => TapedTensor`                  | General adjoint (Townsend 2016 / PyTorch `TensorDotBackward0`) |
 
 Reductions: `sum`, `mean`, `prod`, `max`, `min(axis?, {keepDims?})`, and
-`norm(opts?: {p: 1 | 2 | 'fro' | 'inf', axis?, keepDims?})` (first-wins
+`norm(opts?: {p?: 1 | 2 | 'fro' | 'inf', axis?, keepDims?})` (first-wins
 tie-break for max/min/inf-norm gradient scatter).
 
 Losses:
@@ -191,10 +194,10 @@ import { grad, valueAndGrad, derivative, jacobian } from '@danielsimonjr/mathts-
 
 ## Types
 
-| Type           | Definition                                    |
-| -------------- | --------------------------------------------- |
-| `ScalarFn`     | `(x: TapedTensor) => TapedTensor`             |
-| `NumericInput` | `number \| readonly number[] \| Float64Array` |
+| Type           | Definition                                              |
+| -------------- | ------------------------------------------------------- |
+| `ScalarFn`     | `(x: TapedTensor) => TapedTensor`                       |
+| `NumericInput` | `number \| readonly number[] \| Float64Array \| Tensor` |
 
 ## Example
 

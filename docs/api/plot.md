@@ -84,12 +84,12 @@ All `(x, y, opts?) => string` unless noted:
 
 ## Types
 
-| Type          | Definition                                                                                                                              |
-| ------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| `Data`        | `unknown`                                                                                                                               |
-| `AxisSpec`    | `{ label?, scale?: 'linear' \| 'log' }`                                                                                                 |
-| `PlotOptions` | `{ title?, xLabel?, yLabel?, x?, y?, width?, height?, theme?, palette?, legend?, from?, to?, samples?, kind?, scope?, format?, tikz? }` |
-| `Layer2D`     | `{ type: 'line' \| 'scatter' \| 'bar' \| 'area' \| 'step' \| 'errorbar' \| 'quiver', x?, y, yerr?, u?, v?, label?, color? }`            |
+| Type          | Definition                                                                                                                                                                     |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `Data`        | `unknown`                                                                                                                                                                      |
+| `AxisSpec`    | `{ label?, scale?: 'linear' \| 'log' }`                                                                                                                                        |
+| `PlotOptions` | `{ title?, xLabel?, yLabel?, x?, y?, width?, height?, theme?, palette?, legend?, colorbar?, xTickLabels?, yTickLabels?, from?, to?, samples?, kind?, scope?, format?, tikz? }` |
+| `Layer2D`     | `{ type: 'line' \| 'scatter' \| 'bar' \| 'area' \| 'step' \| 'errorbar' \| 'quiver', x?, y, yerr?, u?, v?, label?, color? }`                                                   |
 
 ## Constants
 
@@ -109,15 +109,15 @@ required dependency; when it is absent the error names `@resvg/resvg-wasm`.
 import { renderToFile, latexToPdf, PlotRenderError } from '@danielsimonjr/mathts-plot/render';
 ```
 
-| Export            | Signature                                           | Description                                                           |
-| ----------------- | --------------------------------------------------- | --------------------------------------------------------------------- |
-| `renderToFile`    | `(svg, outPath, opts?: RenderOptions) => ...`       | SVG → PNG/PDF via PATH tools, or PNG via optional `@resvg/resvg-wasm` |
-| `latexToPdf`      | `(texSource, outPath, opts?: RenderOptions) => ...` | TikZ/LaTeX → PDF via `pdflatex` or `tectonic`                         |
-| `runTool`         | `(...) => ...`                                      | Low-level external-tool invocation                                    |
-| `hasTool`         | `(...) => boolean`                                  | Probe whether a tool is on PATH                                       |
-| `latexArgs`       | `(...) => ...`                                      | Build LaTeX engine args                                               |
-| `PlotRenderError` | `extends Error` — `readonly missingTool?: string`   | Plot's one deliberate exception (missing tool or I/O failure)         |
-| `RenderOptions`   | `{ tool?, timeoutMs?, density?, background? }`      | Render options                                                        |
+| Export            | Signature                                                     | Description                                                                                                                                          |
+| ----------------- | ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `renderToFile`    | `(svg, outPath, opts?: RenderOptions) => Promise<void>`       | SVG → PNG/PDF via PATH tools, or PNG via optional `@resvg/resvg-wasm`                                                                                |
+| `latexToPdf`      | `(texSource, outPath, opts?: RenderOptions) => Promise<void>` | TikZ/LaTeX → PDF via `pdflatex` or `tectonic` by default (first found on PATH); `opts.tool` may name `xelatex`, `lualatex` or another allowed engine |
+| `runTool`         | `(...) => ...`                                                | Low-level external-tool invocation                                                                                                                   |
+| `hasTool`         | `(name: string) => Promise<boolean>`                          | Probe whether a tool is on PATH                                                                                                                      |
+| `latexArgs`       | `(...) => ...`                                                | Build LaTeX engine args                                                                                                                              |
+| `PlotRenderError` | `extends Error` — `readonly missingTool?: string`             | Plot's one deliberate exception (missing tool or I/O failure)                                                                                        |
+| `RenderOptions`   | `{ tool?, timeoutMs?, density?, background? }`                | Render options                                                                                                                                       |
 
 > `PlotRenderError` is exported **only** from `./render`, never from the main
 > `.` entry.

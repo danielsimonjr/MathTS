@@ -1,6 +1,6 @@
 # MathTS API Reference
 
-Per-package **markdown** API indexes for all public MathTS packages (maintained in this repo on
+Per-package **markdown** API indexes for the eleven main public MathTS packages (maintained in this repo on
 `main`). There is no generated TypeDoc site: `danielsimonjr.com/MathTS` is a searchable
 **functions** landing page (`bun run docs:site`). The published index at `/api/` lists these
 pages and links each one to GitHub. Browse the `docs/api/*.md` files on GitHub or in a clone for
@@ -87,8 +87,8 @@ matrix.multiply(other);
 matrix.transpose();
 
 // Parallel (for large data)
-await computePool.sum(Float64Array);
-await computePool.matmul(A, rows, cols, B, bCols);
+const { result: total } = await computePool.sum(data); // data: Float64Array
+const { result: C } = await computePool.matmul(A, rows, cols, B, bCols);
 ```
 
 ## See Also

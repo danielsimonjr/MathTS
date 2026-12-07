@@ -24,16 +24,16 @@ import { DenseMatrix } from '@danielsimonjr/mathts-matrix';
 
 #### Static Factory Methods
 
-| Method      | Signature                                                     | Description            |
-| ----------- | ------------------------------------------------------------- | ---------------------- |
-| `fromArray` | `(arr: number[][]) => DenseMatrix`                            | Create from 2D array   |
-| `fromFlat`  | `(rows: number, cols: number, data: number[]) => DenseMatrix` | Create from flat array |
-| `zeros`     | `(rows: number, cols: number) => DenseMatrix`                 | Zero matrix            |
-| `ones`      | `(rows: number, cols: number) => DenseMatrix`                 | Matrix of ones         |
-| `identity`  | `(n: number) => DenseMatrix`                                  | Identity matrix        |
-| `diag`      | `(values: number[]) => DenseMatrix`                           | Diagonal matrix        |
-| `fill`      | `(rows: number, cols: number, value: number) => DenseMatrix`  | Filled matrix          |
-| `random`    | `(rows: number, cols: number) => DenseMatrix`                 | Random [0,1) values    |
+| Method      | Signature                                                     | Description                  |
+| ----------- | ------------------------------------------------------------- | ---------------------------- |
+| `fromArray` | `(arr: number[][] \| number[]) => DenseMatrix`                | Create from 2D array (or 1D) |
+| `fromFlat`  | `(rows: number, cols: number, data: number[]) => DenseMatrix` | Create from flat array       |
+| `zeros`     | `(rows: number, cols: number) => DenseMatrix`                 | Zero matrix                  |
+| `ones`      | `(rows: number, cols: number) => DenseMatrix`                 | Matrix of ones               |
+| `identity`  | `(n: number) => DenseMatrix`                                  | Identity matrix              |
+| `diag`      | `(values: number[]) => DenseMatrix`                           | Diagonal matrix              |
+| `fill`      | `(rows: number, cols: number, value: number) => DenseMatrix`  | Filled matrix                |
+| `random`    | `(rows: number, cols: number) => DenseMatrix`                 | Random [0,1) values          |
 
 #### Instance Properties
 
@@ -57,15 +57,15 @@ import { DenseMatrix } from '@danielsimonjr/mathts-matrix';
 
 #### Arithmetic Operations
 
-| Method                | Signature                         | Description           |
-| --------------------- | --------------------------------- | --------------------- |
-| `add`                 | `(other: Matrix) => DenseMatrix`  | Matrix addition       |
-| `subtract`            | `(other: Matrix) => DenseMatrix`  | Matrix subtraction    |
-| `multiply`            | `(other: Matrix) => DenseMatrix`  | Matrix multiplication |
-| `multiplyElementwise` | `(other: Matrix) => DenseMatrix`  | Hadamard product      |
-| `scale`               | `(scalar: number) => DenseMatrix` | Scalar multiplication |
-| `negate`              | `() => DenseMatrix`               | Negate all elements   |
-| `transpose`           | `() => DenseMatrix`               | Matrix transpose      |
+| Method                | Signature                                  | Description                                           |
+| --------------------- | ------------------------------------------ | ----------------------------------------------------- |
+| `add`                 | `(other: Matrix) => DenseMatrix`           | Matrix addition                                       |
+| `subtract`            | `(other: Matrix) => DenseMatrix`           | Matrix subtraction                                    |
+| `multiply`            | `(other: Matrix \| number) => DenseMatrix` | Matrix multiplication (a number delegates to `scale`) |
+| `multiplyElementwise` | `(other: Matrix) => DenseMatrix`           | Hadamard product                                      |
+| `scale`               | `(scalar: number) => DenseMatrix`          | Scalar multiplication                                 |
+| `negate`              | `() => DenseMatrix`                        | Negate all elements                                   |
+| `transpose`           | `() => DenseMatrix`                        | Matrix transpose                                      |
 
 #### Reduction Operations
 
@@ -183,9 +183,10 @@ const coo = SparseMatrix.fromCOO(3, 3, [
 
 ### Eigenvalue Decomposition
 
-`eig` takes `number[][]` or `Float64Array` (not `DenseMatrix`). Eigenvalues are
+`eig` takes a `DenseMatrix`, `SparseMatrix` (densified), `number[][]`, a square
+`Float64Array` or `{ data, rows, cols }` (`DecompositionMatrixInput`). Eigenvalues are
 `{ re, im }` objects. The solver runs on JS; `eigWasm` is an async delegate to the
-same implementation.
+same implementation (the AS eig kernel was removed).
 
 ```typescript
 import { eig } from '@danielsimonjr/mathts-matrix';
@@ -200,8 +201,9 @@ const { values, vectors } = eig(A);
 
 ### SVD (Singular Value Decomposition)
 
-`svd` also expects `number[][]` or `Float64Array`. Result fields: `U`, `S`, `V`,
-`rank`. JS solver; `svdWasm` async wrapper delegates to JS.
+`svd` takes the same inputs as `eig` (`DenseMatrix`, `SparseMatrix`, `number[][]`, square
+`Float64Array`, `{ data, rows, cols }`). Result fields: `U`, `S`, `V`, `rank`. JS solver;
+the `svdWasm` async wrapper delegates to JS and returns the thin (economy) form.
 
 ```typescript
 import { svd, DenseMatrix } from '@danielsimonjr/mathts-matrix';
@@ -219,13 +221,14 @@ const { U, S, V, rank } = svd(M.toArray());
 Public `lu`, `qr`, `cholesky`, and related helpers use the JS implementations in
 `matrix/src/operations/` (not `WASMBackend` decomposition methods).
 
-| Function                                                                          | Input                           | Notes                                     |
-| --------------------------------------------------------------------------------- | ------------------------------- | ----------------------------------------- |
-| `lu`, `qr`, `qrPivoted`, `lq`, `ql`, `rq`, `cholesky`                             | `DenseMatrix`                   | JS primitives in `matrix/src/operations/` |
-| `luSolve`                                                                         | `(LUResult, ArrayLike<number>)` | Solve using `lu` factors                  |
-| `matrixSchur`, `matrixExpm`, `matrixLogm`, `matrixSqrtm`, `matrixPinv`, `condest` | `DenseMatrix`                   | Matrix functions                          |
-| `pinv`, `cond`, `lowRankApprox`, `norm2`, `normFro`, `powerIteration`             | `number[][]`                    | Via SVD / norms                           |
-| `singularValues`, `eigvals`                                                       | `number[][] \| Float64Array`    | Supporting eigen/SVD tooling              |
+| Function                                                              | Input                                                          | Notes                                               |
+| --------------------------------------------------------------------- | -------------------------------------------------------------- | --------------------------------------------------- |
+| `lu`, `qr`, `qrPivoted`, `lq`, `ql`, `rq`, `cholesky`                 | `DenseMatrix`, `SparseMatrix`, `number[][]`, `Float64Array`    | JS primitives in `matrix/src/operations/`           |
+| `luSolve`                                                             | `(LUResult, ArrayLike<number>)`                                | Solve using `lu` factors                            |
+| `matrixSchur`, `matrixExpm`, `matrixLogm`, `matrixSqrtm`, `condest`   | `DenseMatrix`, `SparseMatrix`, `number[][]`, `Float64Array`    | Matrix functions                                    |
+| `matrixPinv`                                                          | `DenseMatrix` (typed); a `number[][]` or `Float64Array` throws | Moore-Penrose pseudo-inverse, returns `DenseMatrix` |
+| `pinv`, `cond`, `lowRankApprox`, `norm2`, `normFro`, `powerIteration` | `DenseMatrix`, `SparseMatrix`, `number[][]`, `Float64Array`    | Via SVD / norms                                     |
+| `singularValues`, `eigvals`                                           | `DenseMatrix`, `SparseMatrix`, `number[][]`, `Float64Array`    | Supporting eigen/SVD tooling                        |
 
 `@danielsimonjr/mathts-linalg` re-exports the decomposition-focused subset; extra
 factorizations such as `luSolve` and `condest` remain on `@danielsimonjr/mathts-matrix`
@@ -233,8 +236,10 @@ only.
 
 ### WASM GEMM entry points
 
-`DenseMatrix.multiply` always uses JS. For AssemblyScript GEMM after
-`await backendManager.initialize()`:
+`DenseMatrix.multiply` always uses JS. The AssemblyScript SIMD GEMM loads only after
+`await backendManager.initialize()`; `backendManager.multiply` then dispatches to it when
+`rows(A) * cols(A) * cols(B) >= 13,824` (24³, `DEFAULT_CONFIG` in `matrix/src/config.ts`),
+and stays on JS below that or before `initialize()`:
 
 ```typescript
 import { backendManager, wasmBackend, DenseMatrix } from '@danielsimonjr/mathts-matrix';

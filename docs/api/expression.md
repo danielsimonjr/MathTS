@@ -30,21 +30,32 @@ root:
    a flat `mathScope`. This is what `workbook`'s executor and other lightweight
    consumers use (no DI bootstrapping needed).
 
-> The package exports **no plain top-level `parse` / `evaluate` function** — only
-> the DI factories and the standalone-path builders. A consumer either
-> bootstraps the full factory graph, or parses via a bootstrapped `parse` and
-> then uses the standalone `compile` / `createEvaluate`.
+> The package also exports a default-instance `parse`, `evaluate` and `compileExpression`
+> (`expression/src/evaluator/index.ts`, `expression/src/default-instance.ts`) that use
+> `defaultMathScope`; `evaluate('2+3')` returns `5`. The factory-built `parse` and the
+> `createEvaluate` / `compileExpression` builders take an explicit parser and scope, and
+> the factory-injected names need a host to bootstrap them.
 
 ## Security Sandbox
 
 String property and method access in the compiler routes through helpers in
 `expression/src/utils/customs.ts` (`getSafeProperty`, `setSafeProperty`,
 `getSafeMethod` — internal, not package exports). They block prototype pollution
-and ghosted methods. `isSafeMethod` allows any function value that is not ghosted
-(own property shadowing a prototype method) and whose name is not on
-`Object.prototype` or `Function.prototype`. Inherited `Array.prototype` methods
-(`map`, `concat`, …) are allowed. `toString` / `valueOf` / `toLocaleString` are
-the extra native-method allowlist.
+and ghosted methods. `isSafeMethod` (`expression/src/utils/customs.ts:172`) refuses a name
+that starts with `_` (line 175), a ghosted method (own property shadowing a prototype method),
+and a name on `Object.prototype` or `Function.prototype`. Two receivers are checked before the
+sandbox-receiver test: a `toString` on an expression-defined function (`customs.ts:176-182`),
+and the `NODE_METHODS` of an AST node (`customs.ts:190`). Any other method needs a receiver that
+`isSandboxReceiver` accepts (`customs.ts:195`: plain objects, arrays and the math classes), and
+a math-class value (matrix, list, tensor) may call only the methods its list names
+(`expressionMethodsOf`, `customs.ts:637`, used at line 216). `toString` / `valueOf` /
+`toLocaleString` are the extra native-method allowlist (`safeNativeMethods`, `customs.ts:758`),
+and apply only to such receivers: `x.toString()` with `x = 5` throws `No access to method "toString"`.
+Non-mutating `Array.prototype` methods are allowed on arrays (observed: `[1,2].concat([3])` gives
+`[1,2,3]`, `[1,2,3].slice(1)` gives `[2,3]`). The mutating list methods (`MUTATING_LIST_METHODS`,
+`customs.ts:621`) are refused by the `evaluate` validator unless `unsafe: true` is passed:
+`[1,2].push(3)`, `[3,1].sort()` and `[3,1].reverse()` throw `Security: the method "push" changes its
+receiver, like an assignment, and is disabled` (the name varies by method).
 
 If `math.subset` is present (the functions-wired evaluator), indexing goes through
 `subset` (1-based). Only the no-`subset` fallback in `compileAccessorNode` does
@@ -64,7 +75,7 @@ from the package root and not wired to `ConfigOptions`):
 | `MAX_PARSE_RECURSION`   | 500 rule re-entries    | `SyntaxError`: `expression exceeds nesting limit (char …)` (long `-`, `^`, `a=` or `?:` chains) |
 | `MAX_COMPILE_DEPTH`     | 512 AST nodes deep     | `Error`: `expression exceeds compile depth 512`                                                 |
 
-Object literal keys from user text still throw at parse time for `{__proto__: …}`.
+An object literal key `__proto__` in user text creates no key: `{__proto__: 1}` evaluates to `{}`.
 Hand-built `ObjectNode` values use the same `setSafeProperty` checks in `map` and
 `clone`. Regression-guarded by `expression/tests/security/limits.test.ts`.
 
@@ -95,7 +106,9 @@ registers it: `typed.addConversion({from: 'string', to: 'Node', convert: parse})
 ## AST Node Hierarchy
 
 Every node type is exported as a `create<Name>Node` factory
-(`FactoryFunction<Deps, NodeCtor>`), not a plain class. A node instance's shape
+(`FactoryFunction<Deps, NodeCtor>`), and the node classes are exported as well
+(`AccessorNode`, `ConstantNode`, `OperatorNode`, `FunctionNode`, …, `Node`, re-exported from
+`node/classes.ts` through `expression/src/index.ts`). A node instance's shape
 is the `MathNode` type alias.
 
 ### Node (base)
@@ -154,23 +167,26 @@ standalone compiler dispatches on these flags rather than `instanceof`.
 
 ## Compilation / Evaluation
 
-| Function            | Signature                                                                     | Description                                                                      |
-| ------------------- | ----------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| `compile`           | `(node: MathNode, mathScope: Record<string, unknown>) => CompiledExpression`  | Pre-compiles the tree into an arity-specialized closure                          |
-| `createEvaluate`    | `(parseFn, mathScope) => evaluate`                                            | Returns an `evaluate(expr, scope?, options?)` that runs `validateAst` by default |
-| `compileExpression` | `(parseFn, mathScope, expr, options?: EvaluateOptions) => CompiledExpression` | Same validation, reusable compiled expression                                    |
+| Function            | Signature                                                                                                                                                           | Description                                                                      |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `compile`           | `(node: MathNode, mathScope: Record<string, unknown>) => CompiledExpression`                                                                                        | Pre-compiles the tree into an arity-specialized closure                          |
+| `createEvaluate`    | `(parseFn?, mathScope?, cacheKey?) => evaluate`                                                                                                                     | Returns an `evaluate(expr, scope?, options?)` that runs `validateAst` by default |
+| `compileExpression` | `(parseFn, mathScope, expr, options?: EvaluateOptions) => CompiledExpression`, or `(expr, options?) => CallableCompiledExpression` with the default parse and scope | Same validation, reusable compiled expression                                    |
 
 `CompiledExpression = { evaluate(scope?: Record<string, unknown> \| Scope): unknown }`.
 
 `Scope` is Map-like: `{ has(key), get(key), set(key, value) }`; a plain
 `Record` scope is wrapped by `ObjectWrappingMap`.
 
-**`validateAst`** (run by `createEvaluate` unless `options.unsafe === true`)
-rejects `AssignmentNode`, `FunctionAssignmentNode`, and calls to a
+**`validateAst`** (run by `createEvaluate` unless `options.unsafe === true` or
+`policy: 'compat'`) rejects `AssignmentNode`, `FunctionAssignmentNode`, and calls to a
 forbidden-function blocklist: `import`, `createUnit`, `evaluate`, `parse`,
-`compile`, `simplify`, `derivative`, `help`, `chain`.
+`compile`, `typed`, `simplify`, `derivative`, `help`, `chain`
+(`expression/src/evaluator/evaluate.ts:83-94`).
 
-`EvaluateOptions = { unsafe?: boolean }`.
+`EvaluateOptions = { unsafe?: boolean; safe?: boolean; policy?: 'safe' | 'compat' }`
+(`expression/src/evaluator/evaluate.ts:41-53`). `{ safe: true, unsafe: true }` throws a
+`TypeError` before the expression is parsed.
 
 ## Operators & Precedence
 
@@ -239,7 +255,8 @@ Evaluate built scalars with `evaluateScalar` from `@danielsimonjr/mathts-functio
 | `createHelpClass` | Factory (dep `evaluate`) → `Help` instances with `doc`, `toString()`, `toJSON()`, `valueOf()`                                  |
 | `createParser`    | Factory (deps `typed` + `Parser`) → stateful `math.parser()`: `.evaluate(expr)`, `.get(name)`, `.set(name, value)`, `.clear()` |
 
-**Transform factories** (`create*Transform`, all re-exported): `createAndTransform`,
+**Transform factories** (`create*Transform`, all re-exported): `createApplyTransform`,
+`createAndTransform`,
 `createOrTransform`, `createNullishTransform`, `createBitAndTransform`,
 `createBitOrTransform`, `createMapTransform`, `createFilterTransform`,
 `createForEachTransform`, `createMapSlicesTransform`, `createIndexTransform`,
@@ -273,11 +290,10 @@ getStringSubset('abcd', {} as never); // throws TypeError('Index expected')
 ## Example
 
 ```typescript
-import { compile } from '@danielsimonjr/mathts-expression';
+import { compile, defaultMathScope, parse } from '@danielsimonjr/mathts-expression';
 
-// Given a parsed MathNode `ast` and a flat math scope:
-const compiled = compile(ast, mathScope);
-const result = compiled.evaluate({ x: 2, y: 3 });
+const compiled = compile(parse('x + 2'), defaultMathScope);
+compiled.evaluate({ x: 2 }); // 4
 ```
 
 ## See Also
