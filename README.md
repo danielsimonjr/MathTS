@@ -210,13 +210,14 @@ WASM memory and back, and V8 compiles the JavaScript paths well. So a loaded
 module is used only where `tools/benchmark/wasm/opt-in.bench.ts` measured the
 public call faster in two runs (the table lives in `functions/src/wasm/policy.ts`):
 
-| Where WASM runs after `loadWasm()`                             | Loaded / JS time |
-| -------------------------------------------------------------- | ---------------- |
-| `fuseUnaryChain` (any chain), from 1K elements                 | 0.36–0.77        |
-| `polyFit`, `chebyshevFit`, `legendreFit`, from 1K points       | 0.34–0.67        |
-| `abs`, `log10` from 1K; `cos`, `atanh`, `log` from 16K         | 0.42–0.89        |
-| `sin` (1K–131K), `sec` (16K–1M), `log1p` (1K–16K)              | 0.72–0.88        |
-| `lgamma`, `parallelStatMedian`/`parallelStatQuantile`, from 1M | 0.77–0.81        |
+| Where WASM runs after `loadWasm()`                       | Loaded / JS time |
+| -------------------------------------------------------- | ---------------- |
+| `fuseUnaryChain` (any chain), from 1K elements           | 0.36–0.77        |
+| `polyFit`, `chebyshevFit`, `legendreFit`, from 1K points | 0.34–0.67        |
+| `abs`, `log10` from 1K; `cos`, `atanh`, `log` from 16K   | 0.42–0.89        |
+| `sin` (1K–131K), `sec` (16K–1M), `log1p` (1K–16K)        | 0.72–0.88        |
+| `lgamma`, from 131K                                      | 0.69–0.87        |
+| `parallelStatQuantile` (its sort), from 1M               | 0.77–0.81        |
 
 Everything else keeps its JavaScript path even when loaded, because the WASM
 path measured slower: `welchPSD`/`bartlettPSD` 4.0–4.6×, `resultant`,
