@@ -6,8 +6,10 @@ generic shader compile/cache, and capability detection.
 > This package ships **no domain kernels**. It provides the reusable WebGPU
 > plumbing (`GPUContext`, `BufferPool`, `ShaderManager`, capability `detect`).
 > Consumers such as `@danielsimonjr/mathts-matrix` register their own WGSL onto
-> the shared `ShaderManager` — `matrix` also re-exports this whole foundation
-> for back-compat.
+> the shared `ShaderManager` — `matrix` also re-exports part of this foundation
+> for back-compat (`GPUContext`, `BufferPool`, `ShaderManager`, `hasWebGPU`,
+> `detectGPUCapabilities`, `getGlobalGPUContext`, `destroyGlobalGPU`, …), but not
+> the opt-in flag, `GPU_MIN_ELEMENTS`, `serializeGpu` or `getGpuDevice`.
 
 ## Installation
 
@@ -160,17 +162,17 @@ import {
 } from '@danielsimonjr/mathts-gpu';
 ```
 
-| Function                       | Signature                                                             | Description                                    |
-| ------------------------------ | --------------------------------------------------------------------- | ---------------------------------------------- |
-| `hasWebGPU`                    | `() => boolean`                                                       | Adapter available (false after a failed probe) |
-| `hasWebGPUSurface`             | `() => boolean`                                                       | `navigator.gpu` present (API only)             |
-| `resetWebGPUAvailabilityCache` | `() => void`                                                          | Clear adapter probe cache (tests)              |
-| `isBrowser`                    | `() => boolean`                                                       | Browser vs Node detection                      |
-| `getGPUAdapter`                | `(options?: GPURequestAdapterOptions) => Promise<GPUAdapter \| null>` | Request an adapter                             |
-| `detectGPUCapabilities`        | `(preferHighPerformance?: boolean) => Promise<GPUCapabilities>`       | Probe adapter limits/features                  |
-| `isGPUSuitableForMatrixOps`    | `(capabilities?, minBufferSize?) => boolean`                          | Heuristic suitability check (no args → false)  |
-| `getRecommendedWorkgroupSize`  | `(capabilities) => [number, number, number]`                          | Suggested workgroup dims                       |
-| `getMaxMatrixSize`             | `(capabilities, bytesPerElement?) => number`                          | Largest matrix that fits buffer limits         |
+| Function                       | Signature                                                             | Description                                                                               |
+| ------------------------------ | --------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| `hasWebGPU`                    | `() => boolean`                                                       | Adapter available (false after a failed probe)                                            |
+| `hasWebGPUSurface`             | `() => boolean`                                                       | `navigator.gpu` present (API only)                                                        |
+| `resetWebGPUAvailabilityCache` | `() => void`                                                          | Clear adapter probe cache (tests)                                                         |
+| `isBrowser`                    | `() => boolean`                                                       | Browser vs Node detection                                                                 |
+| `getGPUAdapter`                | `(options?: GPURequestAdapterOptions) => Promise<GPUAdapter \| null>` | Request an adapter                                                                        |
+| `detectGPUCapabilities`        | `(preferHighPerformance?: boolean) => Promise<GPUCapabilities>`       | Probe adapter limits/features                                                             |
+| `isGPUSuitableForMatrixOps`    | `(capabilities?, minBufferSize?) => boolean`                          | Heuristic suitability check (no args → false)                                             |
+| `getRecommendedWorkgroupSize`  | `(capabilities) => [number, number, number]`                          | Suggested workgroup dims                                                                  |
+| `getMaxMatrixSize`             | `(capabilities, bytesPerElement?) => number`                          | Largest square dimension `n` whose `n²` elements fit the buffer limits (0 if unsupported) |
 
 ## Global Context & Device Singleton
 
@@ -213,8 +215,9 @@ disableGpu(); // back to CPU tiers
 | `enableGpuUnavailableWarnings`  | `() => void`    | Log once when the adapter is missing (off by default) |
 | `disableGpuUnavailableWarnings` | `() => void`    | Silence that warning again                            |
 
-> Explicit entry points (e.g. `gpuMatmul`) are their own opt-in and do not
-> require `enableGpu()`.
+> Explicit entry points (e.g. `gpuMatmul`, exported from `@danielsimonjr/mathts-functions`) are
+> their own opt-in and do not require `enableGpu()`. They still fall back to the CPU product
+> when no device exists or `m * k * n < 65,536` (`minElements` of `GPUMatrixBackend`).
 
 ## Dispatch Serialization
 

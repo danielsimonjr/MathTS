@@ -18,7 +18,7 @@ npm install @danielsimonjr/mathts-parallel
 `Float64Array` data. Most element-wise and reduction ops default to **sequential**
 (`DEFAULT_THRESHOLD_BY_OP` → `'never'`); `matmul` parallelizes at **7,077,888**
 multiply-adds (`aRows * aCols * bCols`, 192×192×192). Unlisted ops use the global **50,000** element fallback. Standalone `parallel*`
-functions and bitwise ops (`bitAnd`, …) share the same threshold table.
+functions share the same threshold table. The standalone bitwise functions (`bitAnd`, …) run in-process and never use the pool (see Bitwise below).
 
 ```typescript
 import { computePool } from '@danielsimonjr/mathts-parallel';
@@ -40,12 +40,12 @@ await computePool.terminate();
 
 ### Lifecycle Methods
 
-| Method       | Signature                           | Description                                                                     |
-| ------------ | ----------------------------------- | ------------------------------------------------------------------------------- |
-| `initialize` | `() => Promise<void>`               | Start worker pool                                                               |
-| `warmup`     | `(count?: number) => Promise<void>` | Start `count` workers (default `maxWorkers`) and wait until each has run a task |
-| `terminate`  | `() => Promise<void>`               | Stop all workers                                                                |
-| `stats`      | `() => PoolStats`                   | Get pool statistics                                                             |
+| Method       | Signature                            | Description                                                                     |
+| ------------ | ------------------------------------ | ------------------------------------------------------------------------------- |
+| `initialize` | `() => Promise<void>`                | Start worker pool                                                               |
+| `warmup`     | `(count?: number) => Promise<void>`  | Start `count` workers (default `maxWorkers`) and wait until each has run a task |
+| `terminate`  | `(force?: boolean) => Promise<void>` | Stop all workers                                                                |
+| `stats`      | `() => PoolStats`                    | Get pool statistics                                                             |
 
 ### Pool configuration
 
@@ -57,7 +57,7 @@ import { ComputePool } from '@danielsimonjr/mathts-parallel';
 
 const pool = new ComputePool({
   minWorkers: 2,
-  maxWorkers: 8, // default 4 in Node (no navigator)
+  maxWorkers: 8, // default: navigator.hardwareConcurrency || 4
   workerType: 'auto', // 'auto' | 'web' | 'thread'
   chunkSize: 10000, // chunk width when parallelizing, not the cutoff
 });
@@ -202,13 +202,13 @@ const C = (await computePool.matmul(A, 2, 2, B, 2)).result;
 // Matrix multiplication: (3×2) × (2×4) = (3×4)
 const A = new Float64Array(6); // 3×2
 const B = new Float64Array(8); // 2×4
-const C = await computePool.matmul(A, 3, 2, B, 4);
+const C = (await computePool.matmul(A, 3, 2, B, 4)).result;
 // C is Float64Array of length 12 (3×4)
 
 // Matrix-vector multiplication
 const matrix = new Float64Array([1, 2, 3, 4, 5, 6]); // 2×3
 const vector = new Float64Array([1, 2, 3]); // length 3
-const result = await computePool.matvec(matrix, 2, 3, vector);
+const result = (await computePool.matvec(matrix, 2, 3, vector)).result;
 // result is Float64Array of length 2
 ```
 
@@ -218,12 +218,12 @@ const result = await computePool.matvec(matrix, 2, 3, vector);
 
 ### Map, Reduce, Filter
 
-| Method   | Signature                                                                  | Description     |
-| -------- | -------------------------------------------------------------------------- | --------------- |
-| `map`    | `(data: T[], fn) => Promise<ParallelResult<T[]>>`                          | Parallel map    |
-| `reduce` | `(data: T[], fn, initial) => Promise<ParallelResult<T>>`                   | Parallel reduce |
-| `filter` | `(data: T[], predicate) => Promise<ParallelResult<T[]>>`                   | Parallel filter |
-| `find`   | `(data: T[], predicate) => Promise<ParallelResult<{found, value, index}>>` | Parallel find   |
+| Method   | Signature                                                                    | Description     |
+| -------- | ---------------------------------------------------------------------------- | --------------- |
+| `map`    | `(data: T[], fn) => Promise<ParallelResult<T[]>>`                            | Parallel map    |
+| `reduce` | `(data: T[], fn, initial) => Promise<ParallelResult<T>>`                     | Parallel reduce |
+| `filter` | `(data: T[], predicate) => Promise<ParallelResult<T[]>>`                     | Parallel filter |
+| `find`   | `(data: T[], predicate) => Promise<ParallelResult<{found, value?, index?}>>` | Parallel find   |
 
 ### Sort
 
@@ -282,7 +282,7 @@ console.log(result.parallelized); // false for many defaults at moderate n
 ### Bitwise (parallel)
 
 `bitAnd`, `bitOr`, `bitXor`, `bitNot`, `leftShift`, `rightArithShift`,
-`rightLogShift` are exported as standalone functions with the same pool thresholds.
+`rightLogShift` are exported as standalone in-process functions. They take `ChunkOptions`, return an `Int32Array` synchronously and never use the worker pool. The pool-gated versions are the `ComputePool` methods (`computePool.bitAnd(a, b)` etc.), which follow the `'never'` entries of `DEFAULT_THRESHOLD_BY_OP`.
 
 ### `stats()`
 
@@ -322,16 +322,16 @@ const tiny = new Float64Array([1, 2, 3]);
 Type-only exports do not appear in the generated index below (it lists runtime values).
 The main ones:
 
-| Type                 | Description                                                                                                                                      |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `OpName`             | Union of the operation names that `shouldParallelize(length, op)` and `thresholdByOp` accept (`'add'`, `'sum'`, `'matmul'`, `'tensordot'`, ...). |
-| `OpThreshold`        | A per-op cutoff: an element count, `'never'` (never parallelize) or `'always'` (threshold 0).                                                    |
-| `ThresholdConfig`    | Category-level thresholds (`matmul`, `elementwise`, `reduce`, `map`, `sort`, `decomposition`, `general`) used by `ThresholdDispatcher`.          |
-| `PoolOptions`        | Options of the underlying `workerpool` pool (`minWorkers`, `maxWorkers`, `workerType`, `script`, ...).                                           |
-| `ExecOptions`        | Options for one `exec` call: `on` (progress callback), `transfer` (transferables to move instead of clone), `metadata`.                          |
-| `DispatchOptions`    | Per-call `forceParallel` / `forceSequential` accepted by the `ComputePool` operations. `forceSequential` wins when both are set.                 |
-| `ElementwiseOptions` | Options of the standalone `parallel*` element-wise functions: `pool`, `forceParallel`, `forceSequential`.                                        |
-| `ChunkOptions`       | Chunk planning: `minChunkSize`, `maxChunks`, `targetChunkSize`, `balanced`.                                                                      |
+| Type                 | Description                                                                                                                                                  |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `OpName`             | Union of the operation names that `ComputePool.shouldParallelize(length, op)` and `thresholdByOp` accept (`'add'`, `'sum'`, `'matmul'`, `'tensordot'`, ...). |
+| `OpThreshold`        | A per-op cutoff: an element count, `'never'` (never parallelize) or `'always'` (threshold 0).                                                                |
+| `ThresholdConfig`    | Category-level thresholds (`matmul`, `elementwise`, `reduce`, `map`, `sort`, `decomposition`, `general`) used by `ThresholdDispatcher`.                      |
+| `PoolOptions`        | Options of the underlying `workerpool` pool (`minWorkers`, `maxWorkers`, `workerType`, `script`, ...).                                                       |
+| `ExecOptions`        | Options for one `exec` call: `on` (progress callback), `transfer` (transferables to move instead of clone), `metadata`.                                      |
+| `DispatchOptions`    | Per-call `forceParallel` / `forceSequential` accepted by the `ComputePool` operations. `forceSequential` wins when both are set.                             |
+| `ElementwiseOptions` | Options of the standalone `parallel*` element-wise functions: `pool`, `forceParallel`, `forceSequential`.                                                    |
+| `ChunkOptions`       | Chunk planning: `minChunkSize`, `maxChunks`, `targetChunkSize`, `balanced`.                                                                                  |
 
 ### Forcing a branch
 

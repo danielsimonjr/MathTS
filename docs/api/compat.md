@@ -82,12 +82,12 @@ math.config({ precision: 128 });
 
 ### `eigs` (#1561)
 
-On `create(all)`, `eigs` is the mathjs 15.3.0 factory (precision options, non-unit eigenvector scale, magnitude-ordered values). The native `@danielsimonjr/mathts-functions` export keeps the corrected orthes/hqr2 solver with unit-normalized vectors and ignores a numeric-only `precision` knob. The factory port lives in `compat/src/mathjs-eigs/` (compat-only; not a critical-library change).
+On `create(all)`, `eigs` is the mathjs 15.3.0 factory (precision options, non-unit eigenvector scale, magnitude-ordered values). The native `@danielsimonjr/mathts-functions` export keeps the corrected orthes/hqr2 solver with unit-normalized vectors and ignores a numeric-only `precision` knob. The factory port lives in `compat/src/mathjs-linalg/` (`eigs.ts`, `eigs-real-symmetric.ts`, `eigs-complex.ts`; compat-only; not a critical-library change).
 
 ### `schur`, `sylvester`, `lyap` and `solveODE` (#1553, #1584)
 
-On `create(all)` these four run the mathjs 15.3.0 algorithms through adapters in
-`compat/src/mathjs-parity-g05.ts` (compat-only; the critical libraries keep their
+On `create(all)` these four run the mathjs 15.3.0 algorithms ported in-tree in
+`compat/src/mathjs-linalg/` (`schur`, `sylvester`, `lyap`) and `compat/src/mathjs-solveode.ts` (`solveODE`), re-exported by `compat/src/mathjs-parity-g05.ts`
 own implementations):
 
 - `schur` is mathjs's unshifted QR iteration (`qr`, then `R·Q`, until the L2 norm
@@ -96,9 +96,9 @@ own implementations):
   subdiagonal residue the oracle leaves (`5.147e-118`, not an exact `0`). It also
   accepts BigNumber matrices (#1553): every step runs on the entries, so a
   BigNumber input returns BigNumber entries.
-- `sylvester` and `lyap` are the activated factories of
-  `@danielsimonjr/mathts-functions` (ports of the mathjs factories) wired to that
-  `schur`, so BigNumber matrices flow through and match the oracle (#1553).
+- `sylvester` and `lyap` are ports of the mathjs factories
+  (`compat/src/mathjs-linalg/schur-sylvester.ts`) wired to that `schur`, so BigNumber
+  matrices flow through and match the oracle (#1553).
 - `solveODE` is a port of the mathjs adaptive Runge-Kutta factory; its initial
   step is `(tEnd - tStart) / 1` unless `firstStep` is given (#1584).
 
@@ -116,7 +116,7 @@ Native MathTS differences (import the names from
   rule (Jacobi `eigs` with lexicographic `<` on `abs` when sorting eigenvalues),
   not the corrected MathTS `norm`/`eigs` ordering. The adapter computes that
   2-norm in-tree via `createRealSymmetric({ lexicographicAbsSort: true })` in
-  `compat/src/mathjs-eigs/realSymmetric.ts`. A native
+  `compat/src/mathjs-linalg/eigs-real-symmetric.ts`. A native
   `@danielsimonjr/mathts-matrix` `DenseMatrix` argument to `schur` runs the same
   mathjs QR iteration as array input (not the native Francis path). Complex
   matrices use the same in-tree Householder QR / Schur loop (no `mathjs`
@@ -144,12 +144,7 @@ Differences that remain, each pinned by `compat/tests/parity/relational-statisti
   mathjs gives `Infinity`. On other data the results agree to the last digits.
 - The type list of a typed-function mismatch (`expected: number or string or ...`) names the
   same types as mathjs, in the order of the typed-function version of this package.
-- With `number: 'Fraction'`, a statistic of units throws `Invalid argument`: `multiply(unit, 3)`
-  and `divide(unit, 3)` of a Fraction-valued Unit do (the Unit class, not the statistics).
-- A Unit with a non-finite value is rejected (`Unit value must be finite`); mathjs builds it.
-- `pow([], 2)` is `[]` (#1233); mathjs throws. `corr` of a matrix with an empty row reaches it.
-- In an expression, with `number: 'BigNumber'`, `quantileSeq(A, p, dim)` reduces along the
-  BigNumber dimension; mathjs has no signature for a BigNumber dimension there and throws.
+
 - The named exports (`import { std } from '@danielsimonjr/mathts-compat'`) are the native
   functions, as before; the instance functions are the mathjs ones.
 
@@ -239,14 +234,14 @@ dense and sparse matrices, and Fraction unit magnitudes), `string(fraction(1, 3)
 
 ### Matrix Operations
 
-| Method      | Signature                                    | Description                                              |
-| ----------- | -------------------------------------------- | -------------------------------------------------------- |
-| `transpose` | `(m) => Matrix`                              | Transpose                                                |
-| `det`       | `(m) => number`                              | Determinant                                              |
-| `identity`  | `(n) => Matrix`                              | Identity matrix                                          |
-| `zeros`     | `(n) => number[]` · `(rows, cols) => Matrix` | Zero **vector** (1-arg, mathjs parity) or matrix (2-arg) |
-| `ones`      | `(n) => number[]` · `(rows, cols) => Matrix` | Ones **vector** (1-arg, mathjs parity) or matrix (2-arg) |
-| `size`      | `(m) => [rows, cols]`                        | Matrix dimensions                                        |
+| Method      | Signature                                  | Description                                                                                       |
+| ----------- | ------------------------------------------ | ------------------------------------------------------------------------------------------------- |
+| `transpose` | `(m) => Matrix`                            | Transpose                                                                                         |
+| `det`       | `(m) => number`                            | Determinant                                                                                       |
+| `identity`  | `(n) => Matrix`                            | Identity matrix                                                                                   |
+| `zeros`     | `(n) => Matrix` · `(rows, cols) => Matrix` | 1-arg: zero **vector** (a size-`[n]` Matrix, or `number[]` with `matrix: 'Array'`); 2-arg: matrix |
+| `ones`      | `(n) => Matrix` · `(rows, cols) => Matrix` | 1-arg: ones **vector** (a size-`[n]` Matrix, or `number[]` with `matrix: 'Array'`); 2-arg: matrix |
+| `size`      | `(m) => [rows, cols]`                      | Matrix dimensions                                                                                 |
 
 ### Type Checking
 
@@ -413,8 +408,8 @@ async function parallelSum(data) {
 
 `create(all)` routes **Unit–Unit** comparisons for `equal`, `unequal`, `equalScalar`,
 `deepEqual`, `compare`, `larger`, `smaller`, `largerEq`, and `smallerEq` through thin
-adapters in `compat/src/unit-relational.ts`. They delegate to the activated mathjs
-factories in `@danielsimonjr/mathts-functions` so results match mathjs 15.3.0 (for
+the mathjs kernel (`compat/src/mathjs-kernel.ts`, #1788). They use the activated mathjs
+factories so results match mathjs 15.3.0 (for
 example `50cm == 0.5m` under `number: 'BigNumber'`, dimension mismatches throw
 `Cannot compare units with different base`, and `deepEqual` of two Units follows
 mathjs’s `valueOf` + `equal` path). Affine temperatures on the compat instance follow
@@ -424,21 +419,27 @@ compat instance also use the factories. Expression evaluation uses the same inst
 methods via the expression scope.
 
 Integral Fraction values shown by `format` use an `n/1` suffix on the compat instance
-(`format-parity.ts`) so compare results such as `Fraction 1/1` match the oracle; full
+(`fraction-format-parity.ts`) so compare results such as `Fraction 1/1` match the oracle; full
 Fraction formatting parity is #1579 (G15).
 
 ---
 
 ## API Differences from mathjs
 
-| mathjs                         | @danielsimonjr/mathts-compat                      |
-| ------------------------------ | ------------------------------------------------- |
-| `math.bignumber(x).toNumber()` | `math.bignumber(x).toNumber()` (also `valueOf()`) |
-| `m.get([row, col])`            | `m.get(row, col)`                                 |
-| `m.size()`                     | `math.size(m)` returns `[rows, cols]`             |
-| `f.n`, `f.d`                   | `f.numerator`, `f.denominator` (bigint)           |
+| mathjs                         | @danielsimonjr/mathts-compat                                                      |
+| ------------------------------ | --------------------------------------------------------------------------------- |
+| `math.bignumber(x).toNumber()` | `math.bignumber(x).toNumber()` (same; `valueOf()` returns a string, as in mathjs) |
+| `m.get([row, col])`            | `m.get([row, col])` (same; `m.get(row, col)` throws)                              |
+| `m.size()`                     | `m.size()` and `math.size(m)` both return `[rows, cols]`                          |
+| `f.n`, `f.d` (bigint)          | `f.n`, `f.d` (same), also `f.numerator`, `f.denominator` (bigint)                 |
 
-**`Complex` non-finite arithmetic and `zpk2tf` (#1589):** on `create(all)` only, compat matches mathjs 15.3.0 complex.js rules (NaN parts count as infinite in `add`/`subtract`/`multiply`/`divide`/`dotMultiply`; compat `zpk2tf`/`freqz` use the same arithmetic). Native MathTS `Complex` elsewhere keeps IEEE semantics. The 2-D Matrix `zpk2tf` repro above matches the oracle; 1-D results unchanged. Compat `zpk2tf` gain: `number | bigint | string | boolean` only (not BigNumber or Fraction).
+**JSON type key (#1800):** compat serializes with the mathjs key (`JSON.stringify(math.fraction(1, 2))` is `{"mathjs":"Fraction","n":"1","d":"2"}`); the native packages write `mathts` (`@danielsimonjr/mathts-functions` `complex(1, 2)` gives `{"mathts":"Complex",...}`).
+
+**Errors (#1799):** compat maps native framework errors to mathjs's classes (`evaluate('2 +')` throws a `SyntaxError` with `char` 4; a singular `inv` throws a plain `Error`, where native functions throw `NumericError`).
+
+**BigNumber:** each compat instance has its own BigNumber class (named `Decimal`), so `math.bignumber(1) instanceof BigNumber` (the named re-export) is `false`; use `math.isBigNumber`.
+
+**`Complex` non-finite arithmetic and `zpk2tf` (#1589):** on `create(all)` only, compat matches mathjs 15.3.0 complex.js rules (NaN parts count as infinite in `add`/`subtract`/`multiply`/`divide`/`dotMultiply`; compat `zpk2tf`/`freqz` use the same arithmetic). Native MathTS `Complex` elsewhere keeps IEEE semantics. Compat `zpk2tf` gain: `number | bigint | string | boolean` only (not BigNumber or Fraction).
 
 See [Migration Guide](../migration/guide.md) for complete details.
 

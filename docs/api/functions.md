@@ -209,21 +209,24 @@ sin(new Complex(0, 1)); // i * sinh(1)
 
 `mad([1, 2, 3, 4, 5])` is **1** (median of |xᵢ − median|). `parallelStatMAD` /
 `parallelStatMeanAD` are the **mean** absolute deviation from the mean (**1.2** on the same
-array); they are not interchangeable with factory `mad`.
+array, returned as a `Promise`); they are not interchangeable with factory `mad`.
 
 ### Advanced
 
-| Function      | Signature                 | Description          |
-| ------------- | ------------------------- | -------------------- |
-| `prod`        | `(arr) => number`         | Product of array     |
-| `quantileSeq` | `(arr, q) => number`      | Quantile (0–1)       |
-| `histogram`   | `(arr, bins) => number[]` | Histogram bin counts |
-| `cumsum`      | `(arr) => number[]`       | Cumulative sum       |
-| `corr`        | `(a, b) => number`        | Pearson correlation  |
-| `distance`    | `(a, b, type?) => number` | Statistical distance |
+| Function      | Signature                         | Description                                                                            |
+| ------------- | --------------------------------- | -------------------------------------------------------------------------------------- |
+| `prod`        | `(arr) => number`                 | Product of array                                                                       |
+| `quantileSeq` | `(arr, q) => number`              | Quantile (0–1)                                                                         |
+| `histogram`   | `(arr, bins?) => {counts, edges}` | Histogram bin counts and edges (default 10 bins)                                       |
+| `cumsum`      | `(arr) => number[]`               | Cumulative sum                                                                         |
+| `corr`        | `(a, b) => number`                | Pearson correlation                                                                    |
+| `distance`    | `(a, b, c?) => number`            | Geometric distance: point-point (2-D/3-D/N-D arrays) or point-line (mathjs `distance`) |
 
-Plain `number[]` inputs run synchronously. `Float64Array` paths may return a `Promise`; worker
-dispatch depends on per-op thresholds in `ComputePool` (many reductions are `'never'` today).
+Every function in the tables above is synchronous for both `number[]` and `Float64Array` input. The
+async, pool-backed variants are the separate `parallelStat*` exports (`parallelStatSum`,
+`parallelStatMean`, `parallelStatMedian`, `parallelStatStd`, …); they always return a `Promise`, even
+for a plain array, and whether they use workers depends on per-op thresholds in `ComputePool` (the
+reductions are `'never'` by default, so they run inline).
 
 ### Example
 
@@ -245,12 +248,12 @@ max(data); // 5
 
 ### FFT
 
-| Function               | Signature                         | Description            |
-| ---------------------- | --------------------------------- | ---------------------- |
-| `parallelFFT`          | `(x) => Promise<{real, imag, …}>` | Fast Fourier Transform |
-| `parallelIFFT`         | `(X) => Promise<{real, imag, …}>` | Inverse FFT            |
-| `parallelFFTMagnitude` | `(x) => Promise<Float64Array>`    | FFT magnitude spectrum |
-| `parallelFFTPower`     | `(x) => Promise<Float64Array>`    | FFT power spectrum     |
+| Function               | Signature                             | Description                                                                        |
+| ---------------------- | ------------------------------------- | ---------------------------------------------------------------------------------- |
+| `parallelFFT`          | `(x) => Promise<{real, imag, …}>`     | Fast Fourier Transform                                                             |
+| `parallelIFFT`         | `(X) => Promise<{real, imag, …}>`     | Inverse FFT                                                                        |
+| `parallelFFTMagnitude` | `(spectrum) => Promise<Float64Array>` | FFT magnitude spectrum of a `parallelFFT` result (or `(real, imag)` Float64Arrays) |
+| `parallelFFTPower`     | `(spectrum) => Promise<Float64Array>` | FFT power spectrum (\|X\|²) of a `parallelFFT` result (or `(real, imag)`)          |
 
 ### Convolution & Correlation
 
@@ -264,10 +267,10 @@ max(data); // 5
 
 ### Analysis
 
-| Function      | Signature             | Description                  |
-| ------------- | --------------------- | ---------------------------- |
-| `groupDelay`  | `(h) => number[]`     | Group delay of filter        |
-| `unwrapPhase` | `(phase) => number[]` | Unwrap phase discontinuities |
+| Function      | Signature                  | Description                  |
+| ------------- | -------------------------- | ---------------------------- |
+| `groupDelay`  | `(b, a, w?) => {w, delay}` | Group delay of filter b/a    |
+| `unwrapPhase` | `(phase) => number[]`      | Unwrap phase discontinuities |
 
 The barrel also exports factory-layer and scipy-style helpers (`fft`, `rfft`, `firwin`, `butter`,
 `welchPSD`, …) — see the [complete export index](#complete-export-index).
@@ -294,7 +297,7 @@ const filtered = await parallelConv(signal, kernel);
 | `lgamma`   | `(x) => number`    | Natural log of \|Γ(x)\|; negative non-integers are finite; the mathjs factory `lgammaNumber` returns `NaN` for every negative argument |
 | `erfc`     | `(x) => number`    | Complementary error function                                                                                                           |
 | `beta`     | `(a, b) => number` | Beta function B(a,b)                                                                                                                   |
-| `gammainc` | `(x, a) => number` | Incomplete gamma function                                                                                                              |
+| `gammainc` | `(a, x) => number` | Regularized lower incomplete gamma P(a, x)                                                                                             |
 | `digamma`  | `(x) => number`    | Digamma function ψ(x)                                                                                                                  |
 | `besselJ0` | `(x) => number`    | Bessel J₀(x)                                                                                                                           |
 | `besselJ1` | `(x) => number`    | Bessel J₁(x)                                                                                                                           |
@@ -338,26 +341,26 @@ poissonPMF(3, 2); // P(X=3) where lambda=2
 
 ## Geometry
 
-| Function                | Signature                      | Description              |
-| ----------------------- | ------------------------------ | ------------------------ |
-| `distance2D`            | `(p1, p2) => number`           | 2D Euclidean distance    |
-| `distance3D`            | `(p1, p2) => number`           | 3D Euclidean distance    |
-| `distanceND`            | `(p1, p2) => number`           | N-dimensional distance   |
-| `angle2D`               | `(v1, v2) => number`           | Angle between 2D vectors |
-| `angle3D`               | `(v1, v2) => number`           | Angle between 3D vectors |
-| `cross3D`               | `(a, b) => number[]`           | 3D cross product         |
-| `dot3D`                 | `(a, b) => number`             | 3D dot product           |
-| `triangleArea`          | `(p1, p2, p3) => number`       | Triangle area            |
-| `polygonArea`           | `(pts) => number`              | Polygon area (shoelace)  |
-| `convexHull`            | `(pts) => ConvexHullResult`    | Convex hull (2-D/3-D)    |
-| `pointInPolygon`        | `(pt, poly) => boolean`        | Point-in-polygon test    |
-| `rotateVector2D`        | `(v, angle) => number[]`       | Rotate 2D vector         |
-| `rotateVector3D`        | `(v, axis, angle) => number[]` | Rotate 3D vector         |
-| `reflectVector`         | `(v, normal) => number[]`      | Reflect vector           |
-| `projectVector`         | `(v, onto) => number[]`        | Project vector           |
-| `distancePointToLine2D` | `(pt, l1, l2) => number`       | Point to line distance   |
-| `intersectLines2D`      | `(l1, l2) => number[] \| null` | Line intersection        |
-| `intersectSegments2D`   | `(s1, s2) => number[] \| null` | Segment intersection     |
+| Function                | Signature                              | Description                                |
+| ----------------------- | -------------------------------------- | ------------------------------------------ |
+| `distance2D`            | `(p1, p2) => number`                   | 2D Euclidean distance                      |
+| `distance3D`            | `(p1, p2) => number`                   | 3D Euclidean distance                      |
+| `distanceND`            | `(p1, p2) => number`                   | N-dimensional distance                     |
+| `angle2D`               | `(v1, v2) => number`                   | Angle between 2D vectors                   |
+| `angle3D`               | `(v1, v2) => number`                   | Angle between 3D vectors                   |
+| `cross3D`               | `(a, b) => number[]`                   | 3D cross product                           |
+| `dot3D`                 | `(a, b) => number`                     | 3D dot product                             |
+| `triangleArea`          | `(p1, p2, p3) => number`               | Triangle area                              |
+| `polygonArea`           | `(pts) => number`                      | Polygon area (shoelace)                    |
+| `convexHull`            | `(pts) => ConvexHullResult`            | Convex hull (2-D/3-D)                      |
+| `pointInPolygon`        | `(pt, poly) => boolean`                | Point-in-polygon test                      |
+| `rotateVector2D`        | `(v, angle) => number[]`               | Rotate 2D vector                           |
+| `rotateVector3D`        | `(v, axis, angle) => number[]`         | Rotate 3D vector                           |
+| `reflectVector`         | `(v, normal) => number[]`              | Reflect vector                             |
+| `projectVector`         | `(v, onto) => number[]`                | Project vector                             |
+| `distancePointToLine2D` | `(pt, l1, l2) => number`               | Point to line distance                     |
+| `intersectLines2D`      | `(p1, d1, p2, d2) => number[] \| null` | Line intersection (point + direction each) |
+| `intersectSegments2D`   | `(a1, a2, b1, b2) => number[] \| null` | Segment intersection (endpoints of each)   |
 
 ```typescript
 import { distance2D, convexHull, triangleArea } from '@danielsimonjr/mathts-functions';
@@ -434,12 +437,12 @@ polyFit(xs, ys, 2); // [0, 0, 1]  (low-degree-first; y ≈ x²)
 
 ## Numerical Integration
 
-| Function    | Signature                   | Description         |
-| ----------- | --------------------------- | ------------------- |
-| `trapz`     | `(ys, xs?) => number`       | Trapezoidal rule    |
-| `simpson`   | `(ys, xs?) => number`       | Simpson's rule      |
-| `gaussQuad` | `(f, a, b, n?) => number`   | Gaussian quadrature |
-| `romberg`   | `(f, a, b, tol?) => number` | Romberg integration |
+| Function    | Signature                   | Description                                         |
+| ----------- | --------------------------- | --------------------------------------------------- |
+| `trapz`     | `(ys, xs?) => number`       | Trapezoidal rule                                    |
+| `simpson`   | `(f, a, b, n?) => number`   | Simpson's rule (odd `n` is rounded up; default 100) |
+| `gaussQuad` | `(f, a, b, n?) => number`   | Gaussian quadrature                                 |
+| `romberg`   | `(f, a, b, tol?) => number` | Romberg integration                                 |
 
 ```typescript
 import { trapz, gaussQuad } from '@danielsimonjr/mathts-functions';
@@ -453,7 +456,7 @@ gaussQuad((x) => x * x, 0, 2); // ~2.6667 (exact)
 
 ## Nonlinear least squares
 
-`levenbergMarquardt` minimizes \(\|r(x)\|_2\) for a vector residual. Options (`LMOptions`) include `maxIter`, `tol`, and an optional analytic `jacobian`; when `jacobian` is omitted the solver uses `numericJacobian` with `scheme: 'forward'` and `h = 1e-7` (unchanged default). `curvefit` is a thin wrapper that builds residuals `y_i - f(x_i, p)` and calls the same solver. Stiff `solveODE`, `solveDAE`, and `solveBVP` (shooting) take their forward finite-difference Jacobians from the same `numericJacobian` helper (`step: { rel: 1e-7, floor: 1e-8 }` and optional `f0` on ODE/DAE; `h = 1e-7` on BVP). Forward differences on a linear map are exact for any step:
+`levenbergMarquardt` minimizes \(\|r(x)\|_2\) for a vector residual. Options (`LMOptions`) include `maxIter`, `tol`, and an optional analytic `jacobian`; when `jacobian` is omitted the solver uses `numericJacobian` with `scheme: 'forward'` and `h = 1e-7` (unchanged default). `curvefit` is a thin wrapper that builds residuals `y_i - f(x_i, p)` and calls the same solver. Stiff `solveODE`, `solveDAE`, and `solveBVP` (shooting) take their forward finite-difference Jacobians from the same `numericJacobian` helper (`step: { rel: 1e-7, floor: 1e-8 }` and optional `f0` on ODE/DAE; `h = 1e-7` on BVP). Forward differences on a linear map are exact for any step, up to floating-point rounding (about 1e-8 at `h = 1e-7`):
 
 ```ts
 import { numericJacobian } from '@danielsimonjr/mathts-functions';
@@ -463,7 +466,7 @@ const A = [
 ];
 const f = (v) => [A[0][0] * v[0] + A[0][1] * v[1], A[1][0] * v[0] + A[1][1] * v[1]];
 numericJacobian(f, [1, 2], { scheme: 'forward', h: 1e-7 });
-// => [[1, 2], [3, 4]]
+// => ≈ [[1, 2], [3, 4]] (each entry within ~1e-8)
 ```
 
 `fitScalarParameters` fits free constants in a `ScalarNode` to columnar data using `compileScalarGradient` for residuals and (for `l2`) standard errors. Example (slope `a·x` on `(1,2),(2,4),(3,6)` → `a ≈ 2`, `restarts: 0`):
@@ -587,7 +590,7 @@ const quotient = scalar.op('/', [
   scalar.symbol('a'),
   scalar.op('/', [scalar.symbol('b'), scalar.symbol('c')]),
 ]);
-scalarToTex(simplifyScalar(quotient)); // \frac{ a\cdot c}{ b}
+scalarToTex(simplifyScalar(quotient)); // \frac{ a\cdot\mathrm{c}}{\mathrm{b}}
 nodeToScalar(scalarToNode(node)); // round-trip scalar tree
 
 const compiled = compileScalar(node, { variables: ['x'] });

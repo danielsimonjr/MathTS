@@ -124,21 +124,22 @@ new Fraction(numerator: number | bigint, denominator: number | bigint)
 
 #### Instance Methods
 
-| Method      | Signature                       | Description                         |
-| ----------- | ------------------------------- | ----------------------------------- |
-| `add`       | `(other: Fraction) => Fraction` | Addition                            |
-| `subtract`  | `(other: Fraction) => Fraction` | Subtraction                         |
-| `multiply`  | `(other: Fraction) => Fraction` | Multiplication                      |
-| `divide`    | `(other: Fraction) => Fraction` | Division                            |
-| `negate`    | `() => Fraction`                | Negation                            |
-| `inverse`   | `() => Fraction`                | Reciprocal                          |
-| `abs`       | `() => Fraction`                | Absolute value                      |
-| `pow`       | `(n: number) => Fraction`       | Integer power (TypeError otherwise) |
-| `valueOf`   | `() => number`                  | Convert to number                   |
-| `equals`    | `(other: Fraction) => boolean`  | Equality check                      |
-| `compareTo` | `(other: Fraction) => number`   | Comparison (-1, 0, 1)               |
-| `toString`  | `() => string`                  | String "n/d"                        |
-| `toDecimal` | `(decimals?: number) => string` | Fixed-point decimal string          |
+| Method       | Signature                       | Description                         |
+| ------------ | ------------------------------- | ----------------------------------- |
+| `add`        | `(other: Fraction) => Fraction` | Addition                            |
+| `subtract`   | `(other: Fraction) => Fraction` | Subtraction                         |
+| `multiply`   | `(other: Fraction) => Fraction` | Multiplication                      |
+| `divide`     | `(other: Fraction) => Fraction` | Division                            |
+| `negate`     | `() => Fraction`                | Negation                            |
+| `inverse`    | `() => Fraction`                | Reciprocal                          |
+| `abs`        | `() => Fraction`                | Absolute value                      |
+| `pow`        | `(n: number) => Fraction`       | Integer power (TypeError otherwise) |
+| `valueOf`    | `() => number`                  | Convert to number                   |
+| `equals`     | `(other: Fraction) => boolean`  | Equality check                      |
+| `compareTo`  | `(other: Fraction) => number`   | Comparison (-1, 0, 1)               |
+| `toString`   | `() => string`                  | Decimal, mathjs notation            |
+| `toFraction` | `() => string`                  | Exact `n/d` form                    |
+| `toDecimal`  | `(decimals?: number) => string` | Fixed-point decimal string          |
 
 #### Constants
 
@@ -156,11 +157,11 @@ const half = new Fraction(1, 2);
 const third = new Fraction(1, 3);
 
 const sum = half.add(third); // Fraction(5, 6)
-console.log(sum.toString()); // "5/6"
+console.log(sum.toFraction()); // "5/6"
 console.log(sum.valueOf()); // 0.8333...
 
 const fromDecimal = Fraction.fromNumber(0.125);
-console.log(fromDecimal.toString()); // "1/8"
+console.log(fromDecimal.toFraction()); // "1/8"
 ```
 
 ---
@@ -181,11 +182,11 @@ import {
 
 #### Static Methods
 
-| Method       | Signature                                | Description          |
-| ------------ | ---------------------------------------- | -------------------- |
-| `fromNumber` | `(n: number) => BigNumber`               | Create from number   |
-| `parse`      | `(str: string) => BigNumber`             | Parse decimal string |
-| `config`     | `(opts: { precision?: number }) => void` | Configure precision  |
+| Method       | Signature                                              | Description          |
+| ------------ | ------------------------------------------------------ | -------------------- |
+| `fromNumber` | `(n: number) => BigNumber`                             | Create from number   |
+| `parse`      | `(str: string) => BigNumber`                           | Parse decimal string |
+| `config`     | `(opts?: Partial<BigNumberConfig>) => BigNumberConfig` | Set/read config      |
 
 BigNumber is implemented in pure TypeScript (`sign`, `bigint` coefficient, decimal exponent) with full trig and transcendental instance methods (see `docs/datatypes/bignumbers.md`).
 
@@ -244,12 +245,12 @@ BigNumber is implemented in pure TypeScript (`sign`, `bigint` coefficient, decim
 
 #### Constants
 
-| Constant         | Description                                                               |
-| ---------------- | ------------------------------------------------------------------------- |
-| `BIGNUMBER_ZERO` | Zero                                                                      |
-| `BIGNUMBER_ONE`  | One                                                                       |
-| `BIGNUMBER_PI`   | Pre-parsed π literal (fixed string; not recomputed when `config` changes) |
-| `BIGNUMBER_E`    | Euler's number                                                            |
+| Constant         | Description                                                                                 |
+| ---------------- | ------------------------------------------------------------------------------------------- |
+| `BIGNUMBER_ZERO` | Zero                                                                                        |
+| `BIGNUMBER_ONE`  | One                                                                                         |
+| `BIGNUMBER_PI`   | π to 100 digits, computed when the module loads (Machin series); not recomputed by `config` |
+| `BIGNUMBER_E`    | Euler's number                                                                              |
 
 #### Example
 
@@ -364,7 +365,7 @@ The main ones:
 | `IBigNumber`      | Interface of `BigNumber`: arithmetic taking `IBigNumber \| number \| string`, `negate`, `abs`, `pow`, `sqrt`, `isNaN()` and other predicates.                                         |
 | `MatrixBackend`   | Contract of a matrix compute backend: `name`, `isAvailable`, `matmul` / `transpose` / `add` / `subtract` / `scale` on `Float64Array` buffers, and `lu` / `qr` / `svd` / `eig`.        |
 | `NumericType`     | Element type of a typed buffer: `'float32' \| 'float64' \| 'int32' \| 'int64' \| 'complex64' \| 'complex128'`.                                                                        |
-| `RoundingMode`    | BigNumber rounding: `'up'`, `'down'`, `'ceil'`, `'floor'`, `'halfUp'` (default), `'halfDown'`, `'halfEven'`, `'halfCeil'`.                                                            |
+| `RoundingMode`    | BigNumber rounding: `'up'`, `'down'`, `'ceil'`, `'floor'`, `'halfUp'` (default), `'halfDown'`, `'halfEven'`, `'halfCeil'`, `'halfFloor'`.                                             |
 | `BigNumberConfig` | Global BigNumber settings: `precision` (default 64), `rounding`, `minExponent` / `maxExponent` (default ±9.007e15), `toExpNeg` / `toExpPos` (default ±1e6); see `BigNumber.config()`. |
 
 ---
