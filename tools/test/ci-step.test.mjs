@@ -26,8 +26,8 @@ test('control: a step with continue-on-error or an if is reported', () => {
   assert.match(ciStepProblem(CMD, job(gated)), /cannot fail/);
 });
 
-test('docs-only CI gate if is allowed', () => {
-  const steps = `      - name: X\n        if: steps.changes.outputs.docs_only != 'true'\n        run: ${CMD}`;
+test('non-code CI gate if is allowed', () => {
+  const steps = `      - name: X\n        if: steps.changes.outputs.non_code != 'true'\n        run: ${CMD}`;
   assert.equal(ciStepProblem(CMD, job(steps)), null);
 });
 

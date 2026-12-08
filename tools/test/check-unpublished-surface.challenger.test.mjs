@@ -404,7 +404,7 @@ test('a REMOVED export is caught (property held)', async () => {
 });
 
 test('DEFECT: the check runs on push to main, where ETARGET is guaranteed', () => {
-  // The step's `if:` has no `github.event_name` clause, and `docs_only` is always `false`
+  // The step's `if:` has no `github.event_name` clause, and `non_code` is always `false`
   // on a non-PR event (see the `Classify changed paths` step), so on the push that merges
   // the version PR the step runs before Publish creates those tarballs. Every package then
   // hits ETARGET (defect 4) and the required Compile & Lint check goes red for that push.

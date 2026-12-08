@@ -28,8 +28,8 @@ export function ciStepProblem(command, text) {
     return `the step that runs \`${command}\` cannot fail the job or may not run`;
   }
   if (/^\s+if:/m.test(stepBlock)) {
-    const docsOnlyGate = /steps\.changes\.outputs\.docs_only\s*!=\s*'true'/;
-    if (!docsOnlyGate.test(stepBlock)) {
+    const nonCodeGate = /steps\.changes\.outputs\.non_code\s*!=\s*'true'/;
+    if (!nonCodeGate.test(stepBlock)) {
       return `the step that runs \`${command}\` cannot fail the job or may not run`;
     }
   }

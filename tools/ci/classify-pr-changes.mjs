@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Classify documentation and compatibility-test-only pull requests. Used by .github/workflows/ci.yml.
+ * Classify documentation, non-code and compatibility-test-only pull requests. Used by .github/workflows/ci.yml.
  * Docs-only means every changed path is an allowlisted documentation path; anything else
  * (src, tests, tools, .github, lockfiles, tsconfig, bundle locks, assembly, etc.) is code.
  */
@@ -29,6 +29,55 @@ export function isDocsOnlyChange(paths) {
   const files = paths.map((p) => p.trim()).filter(Boolean);
   if (files.length === 0) return false;
   return files.every(isDocsOnlyPath);
+}
+
+/**
+ * Repository metadata that no build, test or lint step reads: Claude Code project
+ * settings, git attributes and ignore files, editor settings, license and code owners.
+ * Lint and format configuration is not here, because those steps read it.
+ */
+const INERT_PATHS = [
+  /^\.claude\//,
+  /^\.vscode\//,
+  /^\.gitignore$/,
+  /^\.gitattributes$/,
+  /^\.editorconfig$/,
+  /^\.dropboxignore$/,
+  /^LICENSE[^/]*$/,
+  /^CODEOWNERS$/,
+];
+
+/** Return whether a changed path is inert repository metadata (see `INERT_PATHS`). */
+export function isInertPath(filePath) {
+  const path = filePath.replace(/\\/g, '/').trim();
+  return path !== '' && INERT_PATHS.some((pattern) => pattern.test(path));
+}
+
+/**
+ * Return whether no changed path is code: every path is documentation or inert
+ * metadata. Such a pull request skips the build, test, coverage, browser and
+ * benchmark gates; it keeps the changelog and format checks.
+ */
+export function isNonCodeChange(paths) {
+  const files = paths.map((p) => p.trim()).filter(Boolean);
+  if (files.length === 0) return false;
+  return files.every((path) => isDocsOnlyPath(path) || isInertPath(path));
+}
+
+/**
+ * Return whether a non-code pull request changes Markdown that tests read, so the
+ * documentation gates must run. Changelog fragments and changesets are read only by
+ * the release tools, not by any test.
+ */
+export function needsDocsGates(paths) {
+  const files = paths.map((p) => p.trim()).filter(Boolean);
+  return (
+    isNonCodeChange(files) &&
+    files.some(
+      (path) =>
+        isDocsOnlyPath(path) && !/^(?:changelog-fragments|\.changeset)\//.test(path)
+    )
+  );
 }
 
 /**
@@ -136,14 +185,14 @@ function main() {
 
   const event = process.env.GITHUB_EVENT_NAME ?? '';
   if (event && event !== 'pull_request') {
-    process.stdout.write('docs_only=false\ncompat_test_only=false\ncompat_source_only=false\n');
+    process.stdout.write('docs_only=false\nnon_code=false\ndocs_gates=false\ncompat_test_only=false\ncompat_source_only=false\n');
     return;
   }
 
   const paths = readChangedPaths();
   const docsOnly = isDocsOnlyChange(paths);
   process.stdout.write(
-    `docs_only=${docsOnly}\ncompat_test_only=${isCompatTestOnlyChange(paths)}\ncompat_source_only=${isCompatSourceOnlyChange(paths)}\n`
+    `docs_only=${docsOnly}\nnon_code=${isNonCodeChange(paths)}\ndocs_gates=${needsDocsGates(paths)}\ncompat_test_only=${isCompatTestOnlyChange(paths)}\ncompat_source_only=${isCompatSourceOnlyChange(paths)}\n`
   );
 }
 

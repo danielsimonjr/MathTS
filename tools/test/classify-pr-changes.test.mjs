@@ -6,6 +6,9 @@ import {
   isCompatTestOnlyChange,
   isDocsOnlyChange,
   isDocsOnlyPath,
+  isInertPath,
+  isNonCodeChange,
+  needsDocsGates,
 } from '../ci/classify-pr-changes.mjs';
 
 test('markdown anywhere is documentation', () => {
@@ -158,4 +161,55 @@ test('only compatibility code and its own byte ceiling qualify for focused CI', 
   );
   assert.equal(isCompatBundleBudgetFollowup(paths, before, { ...after, files: {} }), false);
   assert.equal(isCompatBundleBudgetFollowup(paths, null, after), false);
+});
+
+test('inert repository metadata is non-code', () => {
+  for (const path of [
+    '.claude/settings.json',
+    '.claude/output-styles/terse.md',
+    '.vscode/settings.json',
+    '.gitignore',
+    '.gitattributes',
+    '.editorconfig',
+    '.dropboxignore',
+    'LICENSE',
+    'CODEOWNERS',
+  ]) {
+    assert.equal(isInertPath(path), true, path);
+  }
+  for (const path of [
+    '',
+    'core/src/index.ts',
+    'core/.gitignore',
+    'functions/tests/a.test.ts',
+    '.github/workflows/ci.yml',
+    '.oxlintrc.json',
+    '.prettierrc',
+    '.prettierignore',
+    '.husky/pre-commit',
+    'package.json',
+    'bun.lock',
+    'tools/ci/classify-pr-changes.mjs',
+  ]) {
+    assert.equal(isInertPath(path), false, path);
+  }
+});
+
+test('a diff of docs and inert metadata is non-code; any code path makes it code', () => {
+  assert.equal(isNonCodeChange(['.claude/settings.json', '.gitignore']), true);
+  assert.equal(isNonCodeChange(['README.md', '.claude/settings.json']), true);
+  assert.equal(isNonCodeChange(['README.md']), true);
+  assert.equal(isNonCodeChange(['.gitignore', 'core/src/index.ts']), false);
+  assert.equal(isNonCodeChange(['.gitignore', 'core/tests/a.test.ts']), false);
+  assert.equal(isNonCodeChange(['.gitignore', '.changeset/brave-lions.md']), false);
+  assert.equal(isNonCodeChange([]), false);
+});
+
+test('the docs gates run only for non-code diffs that change test-read Markdown', () => {
+  assert.equal(needsDocsGates(['README.md', '.gitignore']), true);
+  assert.equal(needsDocsGates(['docs/api/core.md']), true);
+  assert.equal(needsDocsGates(['.claude/settings.json', 'changelog-fragments/x.md']), false);
+  assert.equal(needsDocsGates(['changelog-fragments/x.md']), false);
+  assert.equal(needsDocsGates(['.gitignore']), false);
+  assert.equal(needsDocsGates(['README.md', 'core/src/index.ts']), false);
 });
