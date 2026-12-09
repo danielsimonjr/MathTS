@@ -285,6 +285,21 @@ describe('WP3b challenge vs mathjs 15.3.0', () => {
     }
   });
 
+  it('bitwise BigNumber results keep the published Decimal constructor', () => {
+    for (const [actual, expected] of [namedPair, createdPair]) {
+      const left = asObject(
+        call(actual, 'bitAnd', [call(actual, 'bignumber', [5]), true]),
+        'bitAnd'
+      );
+      const right = asObject(
+        call(expected, 'bitAnd', [call(expected, 'bignumber', [5]), true]),
+        'bitAnd'
+      );
+      expect(Reflect.get(left, 'constructor')).toBe(Reflect.get(actual, 'BigNumber'));
+      expect(Reflect.get(right, 'constructor')).toBe(Reflect.get(expected, 'BigNumber'));
+    }
+  });
+
   it('Fraction public prototype own names match mathjs (kernel aliases are inherited)', () => {
     for (const [actual, expected] of [namedPair, createdPair]) {
       const Ctor = asFunction(Reflect.get(actual, 'Fraction'), 'Fraction');

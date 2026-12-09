@@ -1196,7 +1196,8 @@ export function exposeDecimalConstructor(Ctor: typeof CompatBigNumber): typeof C
       created !== null &&
       typeof created === 'object' &&
       Ctor.prototype.isPrototypeOf(created);
-    const isPublishedNew = new.target === Decimal || Object.is(new.target, published);
+    const isPublishedNew =
+      new.target === Decimal || Object.is(new.target, published) || Object.is(new.target, Ctor);
     const instance = Reflect.construct(
       Ctor,
       args,

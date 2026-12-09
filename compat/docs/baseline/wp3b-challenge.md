@@ -117,9 +117,9 @@ decimal.js does `x.constructor = Decimal` in the constructor (`decimal.js` aroun
 
 **Evidence.** mathjs 15.3.0 `Decimal.clone()` is a different function whose `prototype` is the same object as `Decimal.prototype`. `JSON.stringify(clone(-0))` is `"-0"`; clone `toJSON` is `valueOf`. After F7, `exposeDecimalConstructor` used `Ctor` as `new.target` whenever `new.target.prototype === Ctor.prototype`. Clone construction goes through that shell (`installDecimalClone` uses the published constructor as `base`), so clone instances were built as ordinary Decimals: tagged `toJSON`, constructor bounds from the class, and overflow sign `-Infinity` where mathjs saturates `Infinity`.
 
-**Fix.** Only the inner `function Decimal` and the settings Proxy count as published `new`. Any other `new.target` (clone, or a further clone) is kept.
+**Fix.** The inner `function Decimal`, the settings Proxy, and the implementation class count as published `new` (so bitwise/`floor` results keep `constructor === math.BigNumber`). Any other `new.target` (clone, or a further clone) is kept.
 
-**Repro.** `cloned BigNumber JSON is a string like mathjs`; `bignumber-constructor-clone.test.ts`; `bignumber-large-unit-power.test.ts`.
+**Repro.** `cloned BigNumber JSON is a string like mathjs`; `bitwise BigNumber results keep the published Decimal constructor`; `bignumber-constructor-clone.test.ts`; `bignumber-large-unit-power.test.ts`.
 
 ## Probe claims that held
 
