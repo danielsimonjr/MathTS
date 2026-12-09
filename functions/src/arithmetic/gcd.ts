@@ -3,7 +3,7 @@ import { factory } from '../utils/factory.js';
 import { fractionGcd } from './fraction-gcd.js';
 import type { TypedFunction } from '../core/function/typed.js';
 import type { AlgorithmFunction } from '../type/matrix/types.js';
-import type { ConfigOptions } from '../core/config.js';
+import type { ConfigOptions } from '../shared/config.js';
 import { createMod } from './mod.js';
 import { createMatAlgo03xDSf } from '../type/matrix/utils/matAlgo03xDSf.js';
 import { createMatAlgo05xSfSf } from '../type/matrix/utils/matAlgo05xSfSf.js';

@@ -39,7 +39,7 @@ import {
 } from '@danielsimonjr/mathts-matrix';
 import { BigNumber, Complex, Fraction } from '@danielsimonjr/mathts-core';
 import { nearlyEqualBigNumber } from '@danielsimonjr/mathts-core/internal';
-import { DEFAULT_CONFIG } from '../core/config.js';
+import { DEFAULT_CONFIG } from './config.js';
 import { nearlyEqual } from '../utils/number.js';
 import { jsonTagged, type JsonTagged } from '@danielsimonjr/mathts-core/internal';
 

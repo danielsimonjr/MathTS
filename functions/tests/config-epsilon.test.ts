@@ -1,7 +1,7 @@
 import { describe, it, expect, afterEach, beforeEach, vi, type MockInstance } from 'vitest';
 import { config, equal, identity } from '../src/index.js';
 import { configFactory } from '../src/core/function/config.js';
-import { DEFAULT_CONFIG, type ConfigOptions } from '../src/core/config.js';
+import { DEFAULT_CONFIG, type ConfigOptions } from '../src/shared/config.js';
 
 /**
  * #1819 (NAT-CFG-1): the package-level `config()` accepts the deprecated mathjs

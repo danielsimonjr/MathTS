@@ -5,8 +5,8 @@
 import { BigNumber, Complex, Fraction } from '@danielsimonjr/mathts-core';
 import { isInteger, isPowZeroAtInfinity } from '../utils/number.js';
 import { nthRootNumber, powNumber } from '../plain/number/index.js';
-import { factoryScope } from '../factories/scope.js';
-import type { ConfigOptions } from '../core/config.js';
+import { factoryScope } from '../shared/scope.js';
+import type { ConfigOptions } from '../shared/config.js';
 
 /** The live factory config, including {@link runWithConfig} overlays. */
 export function liveConfig(): ConfigOptions {

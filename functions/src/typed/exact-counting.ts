@@ -20,7 +20,7 @@ import { BigNumber } from '@danielsimonjr/mathts-core';
 import type { Fraction, TypedFunction } from '@danielsimonjr/mathts-core';
 import { mapEachLeaf } from './f64-kernels.js';
 import { isSparseMatrix as isNativeSparseMatrix } from '@danielsimonjr/mathts-matrix';
-import { boxedOfNative, denseOfSize } from '../factories/matrix-bridge.js';
+import { boxedOfNative, denseOfSize } from '../shared/matrix-bridge.js';
 import { DomainError } from '@danielsimonjr/mathts-core/internal';
 import { factoryImplementation, factorySignatures } from './factory-signatures.js';
 import {

@@ -1,7 +1,7 @@
 import { describe, it, expect, afterEach } from 'vitest';
 import { create as createOracle, all as oracleAll } from 'mathjs';
 import * as native from '../src/index.js';
-import { DEFAULT_CONFIG } from '../src/core/config.js';
+import { DEFAULT_CONFIG } from '../src/shared/config.js';
 
 /**
  * #1844: every relational function reads `relTol` / `absTol` from the active config on

@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { Complex, Fraction, BigNumber } from '@danielsimonjr/mathts-core';
-import { initTypeBridge } from '../src/typed/typed-bridge.js';
+import { initTypeBridge } from '../src/shared/typed-bridge.js';
 
 describe('Typed Bridge', () => {
   it('should initialize without error', () => {

@@ -10,7 +10,7 @@ import {
   BridgeDenseMatrix,
   BridgeSparseMatrix,
   createMatrixBridge,
-} from '../src/factories/matrix-bridge.js';
+} from '../src/shared/matrix-bridge.js';
 import {
   factory_transpose,
   factory_ctranspose,

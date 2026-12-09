@@ -47,7 +47,7 @@ import {
   vectorResult,
   type OutputMatrix,
 } from './vector-transform.js';
-import { factoryScope } from '../factories/scope.js';
+import { factoryScope } from '../shared/scope.js';
 import {
   optimizerBounds,
   optimizerPoint,

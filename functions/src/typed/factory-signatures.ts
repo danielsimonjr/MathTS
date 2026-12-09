@@ -22,8 +22,8 @@
  */
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import type { ReferToSelf, TypedFunction } from '@danielsimonjr/mathts-core';
-import { factoryScope } from '../factories/scope.js';
-import { boxedOfNative } from '../factories/matrix-bridge.js';
+import { factoryScope } from '../shared/scope.js';
+import { boxedOfNative } from '../shared/matrix-bridge.js';
 
 /** An implementation of one signature, called with the arguments of the public function. */
 type Implementation = (...args: unknown[]) => unknown;

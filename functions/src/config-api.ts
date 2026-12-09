@@ -14,9 +14,9 @@
  */
 import { BigNumber, isDeterministic, setDeterministic } from '@danielsimonjr/mathts-core';
 import { decimalRoundingFromCode } from '@danielsimonjr/mathts-core/internal';
-import { DEFAULT_CONFIG, type ConfigOptions } from './core/config.js';
+import { DEFAULT_CONFIG, type ConfigOptions } from './shared/config.js';
 import { translateDeprecatedEpsilon } from './core/function/config.js';
-import { pushConfigOverlay, popConfigOverlay } from './factories/scope.js';
+import { pushConfigOverlay, popConfigOverlay } from './shared/scope.js';
 import { enterSeedFrame, exitSeedFrame, reseedProcessRng } from './probability/util/live-rng.js';
 
 /**

@@ -7,7 +7,7 @@ import {
 } from '@danielsimonjr/mathts-matrix';
 import { hessian as hessianArray } from '../calculus-extra.js';
 import { numericJacobian as jacobianArray } from '../numeric/numeric-jacobian.js';
-import { denseOfSize, sparseOfSize } from '../factories/matrix-bridge.js';
+import { denseOfSize, sparseOfSize } from '../shared/matrix-bridge.js';
 import { isSparseMatrix } from '../utils/is.js';
 import { vectorCoordinates, type VectorMatrix } from './number-matrix.js';
 

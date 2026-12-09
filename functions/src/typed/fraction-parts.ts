@@ -1,4 +1,4 @@
-import { boxForScalarConversion } from '../factories/sparse-adapter.js';
+import { boxForScalarConversion } from '../shared/sparse-adapter.js';
 import { type BigNumber, Fraction, mathTyped } from '@danielsimonjr/mathts-core';
 import { deepMap } from '@danielsimonjr/mathts-core/internal';
 import { fractionNumDen } from '../arithmetic/fraction-num.js';

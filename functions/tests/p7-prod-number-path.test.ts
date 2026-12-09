@@ -4,7 +4,7 @@
 import { describe, it, expect } from 'vitest';
 import { Fraction } from '@danielsimonjr/mathts-core';
 import { bignumber, matrix, prod } from '../src/factories/index.js';
-import { factoryScope } from '../src/factories/scope.js';
+import { factoryScope } from '../src/shared/scope.js';
 import { createProd } from '../src/statistics/prod.js';
 
 describe('P7-2 prod number path', () => {

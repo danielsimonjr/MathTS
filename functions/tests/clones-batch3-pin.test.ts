@@ -15,7 +15,7 @@ import { snapBig, snapNumber } from '../src/arithmetic/snap-to-round.js';
 import { hermiteCubic } from '../src/numeric/hermite.js';
 import { nearlyEqual as bigNearlyEqual } from '../src/utils/bignumber/nearlyEqual.js';
 import { disableGpu, enableGpu } from '@danielsimonjr/mathts-gpu';
-import { DEFAULT_CONFIG } from '../src/core/config.js';
+import { DEFAULT_CONFIG } from '../src/shared/config.js';
 
 const nm = factory_norm as (x: unknown, p?: unknown) => number;
 const ceilNum = factory_ceil as (x: number) => number;

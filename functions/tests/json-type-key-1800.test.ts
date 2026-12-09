@@ -21,7 +21,7 @@ import {
   sparse,
   unit,
 } from '../src/index.js';
-import { factoryScope } from '../src/factories/scope.js';
+import { factoryScope } from '../src/shared/scope.js';
 import { createResultSet } from '../src/type/resultset/ResultSet.js';
 
 type Tagged = Record<string, unknown>;

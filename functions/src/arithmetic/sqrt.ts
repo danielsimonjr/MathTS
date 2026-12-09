@@ -1,6 +1,6 @@
 import { factory } from '../utils/factory.js';
 import type { TypedFunction } from '../core/function/typed.js';
-import type { ConfigOptions } from '../core/config.js';
+import type { ConfigOptions } from '../shared/config.js';
 import type { BigNumber, Complex } from '@danielsimonjr/mathts-core';
 import { bigintToNumber } from '@danielsimonjr/mathts-core/internal';
 import { sqrtBigNumberWith, sqrtNumberWith } from '../typed/complex-promotion.js';

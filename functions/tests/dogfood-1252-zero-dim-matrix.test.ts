@@ -10,7 +10,7 @@
 
 import { describe, it, expect } from 'vitest';
 import * as math from '../src/index.js';
-import { BridgeDenseMatrix } from '../src/factories/matrix-bridge.js';
+import { BridgeDenseMatrix } from '../src/shared/matrix-bridge.js';
 
 const { matrix, bignumber, complex } = math;
 const m = math as unknown as Record<string, (...a: unknown[]) => unknown>;

@@ -4,7 +4,7 @@
 import { describe, it, expect } from 'vitest';
 import { Fraction } from '@danielsimonjr/mathts-core';
 import { bignumber, lup, lusolve, matrix } from '../src/factories/index.js';
-import { factoryScope } from '../src/factories/scope.js';
+import { factoryScope } from '../src/shared/scope.js';
 import { createLup } from '../src/algebra/decomposition/lup.js';
 
 type LupOut = { L: unknown; U: unknown; p: number[] };

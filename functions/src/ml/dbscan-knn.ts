@@ -2,7 +2,7 @@ import { vertexStatistic } from '../graph/vertex-results.js';
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import { isSparseMatrix as isNativeSparse } from '@danielsimonjr/mathts-matrix';
 import { isSparseMatrix as isBoxedSparse } from '../utils/is.js';
-import { denseOfSize, sparseOfSize } from '../factories/matrix-bridge.js';
+import { denseOfSize, sparseOfSize } from '../shared/matrix-bridge.js';
 import { matrixVector, vectorResult, type OutputMatrix } from '../typed/vector-transform.js';
 import { collectionSize, vectorMatrixEntries, type VectorMatrix } from '../typed/number-matrix.js';
 import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';

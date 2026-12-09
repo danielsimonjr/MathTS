@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { BridgeDenseMatrix } from '../src/factories/matrix-bridge.js';
+import { BridgeDenseMatrix } from '../src/shared/matrix-bridge.js';
 
 /**
  * Accelerated matrix-bridge multiply/transpose (EXPANSION_PLAN W6).

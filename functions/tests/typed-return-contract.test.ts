@@ -9,7 +9,7 @@ import { describe, it, expect, expectTypeOf } from 'vitest';
 import { median, mode, mad, matrix, bignumber, parallelFFT } from '../src/index.js';
 import { DenseMatrix, SparseMatrix } from '@danielsimonjr/mathts-matrix';
 import type { BridgeMatrix } from '../src/index.js';
-import type { BridgeDenseMatrix, BridgeSparseMatrix } from '../src/factories/matrix-bridge.js';
+import type { BridgeDenseMatrix, BridgeSparseMatrix } from '../src/shared/matrix-bridge.js';
 
 const XS: number[] = [4, 1, 3, 2, 5];
 const GRID: number[][] = [

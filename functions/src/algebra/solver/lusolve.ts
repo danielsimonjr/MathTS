@@ -19,7 +19,7 @@ import {
 } from './utils/solveValidation.js';
 import { csIpvec } from '../sparse/csIpvec.js';
 import type { TypedFunction } from '../../core/function/typed.js';
-import { BridgeSparseMatrix } from '../../factories/matrix-bridge.js';
+import { BridgeSparseMatrix } from '../../shared/matrix-bridge.js';
 import { LUSOLVE_SINGULAR_MESSAGE } from './pivot-tolerance.js';
 import {
   validatePackedUpperTriangularPivots,

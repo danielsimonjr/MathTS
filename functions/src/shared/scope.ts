@@ -15,8 +15,8 @@ import {
   isFraction,
 } from '@danielsimonjr/mathts-core';
 import { readRadixLiteral, radixLiteralDecimalText } from '@danielsimonjr/mathts-core/internal';
-import { initTypeBridge } from '../typed/typed-bridge.js';
-import { DEFAULT_CONFIG, type ConfigOptions } from '../core/config.js';
+import { initTypeBridge } from './typed-bridge.js';
+import { DEFAULT_CONFIG, type ConfigOptions } from './config.js';
 import { BridgeDenseMatrix, BridgeSparseMatrix, createMatrixBridge } from './matrix-bridge.js';
 import { acceptsMatrix, adaptSparse, boxForScalarConversion } from './sparse-adapter.js';
 

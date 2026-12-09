@@ -6,7 +6,7 @@
  * byte-for-byte. The implementation now lives once in
  * `@danielsimonjr/mathts-core/internal` (see the `project-all-libraries-build-on-core`
  * principle and the cross-package dedup pass, docs/Architecture/duplicate-symbols.json).
- * Thin re-export so existing `../core/config.js` / `./config.js` imports across
+ * Thin re-export so existing `../shared/config.js` / `./config.js` imports across
  * `functions/src/` keep working unchanged.
  */
 export type { ConfigOptions } from '@danielsimonjr/mathts-core/internal';

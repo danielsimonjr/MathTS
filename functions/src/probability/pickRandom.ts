@@ -4,7 +4,7 @@ import { isMatrix, isNumber } from '../utils/is.js';
 import { createRng } from './util/seededRNG.js';
 import { liveRng } from './util/live-rng.js';
 import type { TypedFunction } from '../core/function/typed.js';
-import type { ConfigOptions } from '../core/config.js';
+import type { ConfigOptions } from '../shared/config.js';
 
 // Type definitions for pickRandom
 interface MatrixType {

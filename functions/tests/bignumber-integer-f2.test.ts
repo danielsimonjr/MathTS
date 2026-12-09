@@ -2,7 +2,7 @@ import { afterEach, describe, it, expect } from 'vitest';
 import { BigNumber, Fraction } from '@danielsimonjr/mathts-core';
 import { gcdBigInt } from '@danielsimonjr/mathts-core/internal';
 import * as f from '../src/index.js';
-import { BridgeDenseMatrix, BridgeSparseMatrix } from '../src/factories/matrix-bridge.js';
+import { BridgeDenseMatrix, BridgeSparseMatrix } from '../src/shared/matrix-bridge.js';
 import {
   bitAndBigNumber,
   bitNotBigNumber,

@@ -7,7 +7,7 @@
  * helpers, so no row holds a tolerance captured when the module loaded.
  */
 import type { BigNumber, Complex } from '@danielsimonjr/mathts-core';
-import { liveAbsTol, liveRelTol } from '../factories/scope.js';
+import { liveAbsTol, liveRelTol } from '../shared/scope.js';
 import { nearlyEqual as bigNearlyEqual } from '../utils/bignumber/nearlyEqual.js';
 import { nearlyEqual } from '../utils/number.js';
 
