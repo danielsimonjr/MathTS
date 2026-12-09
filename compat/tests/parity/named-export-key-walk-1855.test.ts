@@ -85,8 +85,12 @@ function reflection(
   };
 }
 
+function publicNamedExportKeys(surface: object): string[] {
+  return Object.keys(surface).filter((name) => name !== 'default' && !INTERNAL.has(name));
+}
+
 it('matches kind, constructor, length, and name for every public named export', () => {
-  const names = Object.keys(compat).filter((name) => name !== 'default' && !INTERNAL.has(name));
+  const names = publicNamedExportKeys(compat);
   expect(names.filter((name) => !(name in mathjs)).sort()).toEqual([...COMPAT_ONLY]);
   const instance = mathjs.create(mathjs.all);
   const pools = [mathjs, compat, compat.default].map((surface) =>
@@ -104,6 +108,39 @@ it('matches kind, constructor, length, and name for every public named export', 
     expect(reflection(name, Reflect.get(compat.default, name)), `default.${name}`).toEqual(
       reflection(name, Reflect.get(instance, name))
     );
+  }
+});
+
+it('fails when a mathjs 15.3.0 enumerable export is missing from the walked named surface', () => {
+  const walked = new Set(publicNamedExportKeys(compat));
+  const missing = Object.keys(mathjs)
+    .filter((name) => name !== 'default' && !INTERNAL.has(name) && !walked.has(name))
+    .sort();
+  expect(missing).toEqual([]);
+});
+
+it('fails when a shared named export diverges in kind, length, or name', () => {
+  const add = reflection('add', mathjs.add);
+  expect(add).toEqual(reflection('add', compat.add));
+  expect({ ...add, length: (add.length ?? 0) + 1 }).not.toEqual(reflection('add', compat.add));
+  expect({ ...add, name: 'notAdd' }).not.toEqual(reflection('add', compat.add));
+  expect({ ...add, kind: 'class' as const }).not.toEqual(reflection('add', compat.add));
+  expect(reflection('pi', 3)).toEqual(reflection('pi', mathjs.pi));
+  expect(3).not.toBe(mathjs.pi);
+});
+
+it('matches primitive constant values on shared named exports', () => {
+  for (const name of publicNamedExportKeys(compat)) {
+    if (!(name in mathjs)) continue;
+    const actual = Reflect.get(compat, name);
+    const expected = Reflect.get(mathjs, name);
+    if (
+      typeof expected === 'number' ||
+      typeof expected === 'string' ||
+      typeof expected === 'boolean'
+    ) {
+      expect(actual, name).toBe(expected);
+    }
   }
 });
 
