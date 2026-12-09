@@ -2780,9 +2780,6 @@
       "Chain": {
         "kind": "function"
       },
-      "ChainInstance": {
-        "kind": "type"
-      },
       "Chi2ContingencyOptions": {
         "kind": "type"
       },

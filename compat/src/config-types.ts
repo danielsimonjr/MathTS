@@ -39,10 +39,10 @@ export interface MathJSConfig extends Partial<FunctionsRuntimeConfig> {
   /** Predictable random seed */
   randomSeed?: string | null;
 }
-
 /**
  * Options for `format`. The numeric fields are the native number formatter's
- * options; `fraction` and `truncate` are the fields the generic formatter reads.
+ * options. `fraction` is mathjs 15.3.0 `FormatOptions.fraction` (`types/index.d.ts`).
+ * `truncate` is the field the generic formatter reads.
  */
 export type FormatOptions = NumberFormatOptions & {
   truncate?: number;
@@ -50,11 +50,15 @@ export type FormatOptions = NumberFormatOptions & {
 };
 
 /**
- * Options for `createUnit`. `override` is the native third-argument flag.
- * Prefix, alias, and offset are the definition fields mathjs types on this bag.
+ * mathjs 15.3.0 `CreateUnitOptions` (`types/index.d.ts`): `prefixes`, `aliases`,
+ * `offset`, and `override`. Native `CreateUnitOptions` is only `override`.
+ * `aliases` and `offset` are the fields of `CreateUnitDefObject`. `prefixes` is
+ * the mathjs union, which is narrower than that object's `string`.
  */
 export type CreateUnitOptions = NativeCreateUnitOptions &
-  Pick<CreateUnitDefObject, 'prefixes' | 'aliases' | 'offset'>;
+  Pick<CreateUnitDefObject, 'aliases' | 'offset'> & {
+    prefixes?: 'none' | 'short' | 'long' | 'binary_short' | 'binary_long';
+  };
 
 /** Numerator and denominator of a fraction literal (`{ a, b }`). */
 export interface FractionDefinition {

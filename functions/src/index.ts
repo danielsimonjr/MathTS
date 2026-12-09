@@ -27,7 +27,6 @@ export type { PublicConfigOptions } from './config-api.js';
 export { MatrixIndex } from './matrix-index-api.js'; // #1818: the mathjs matrix `Index` class
 export type { MatrixIndexInstance } from './matrix-index-api.js';
 export { importFactory, type ImportObject, type ImportOptions } from './core/function/import.js';
-export type { ChainInstance } from './type/chain/Chain.js';
 export type { SimplifyOptions } from './algebra/simplify.js';
 
 // Canonical `ArgumentsError` (#1567): the one class identity for the argument-count
