@@ -2,7 +2,6 @@ import { factory } from '../utils/factory.js';
 import type { TypedFunction } from '../core/function/typed.js';
 import type { ConfigOptions } from '../core/config.js';
 import type { Complex } from '../type/complex/Complex.js';
-import type { BigNumber } from '../type/bignumber/BigNumber.js';
 import { acothNumber } from '../plain/number/index.js';
 
 // Type definitions for acoth
@@ -10,13 +9,13 @@ interface ComplexConstructor {
   new (re: number, im: number): Complex;
 }
 
-interface BigNumberValue extends BigNumber {
-  divide(n: BigNumberValue): BigNumberValue;
-  atanh(): BigNumberValue;
+interface FactoryDecimal {
+  divide(n: FactoryDecimal): FactoryDecimal;
+  atanh(): FactoryDecimal;
 }
 
 interface BigNumberConstructor {
-  new (value: number): BigNumberValue;
+  new (value: number): FactoryDecimal;
 }
 
 interface AcothDependencies {
@@ -75,7 +74,7 @@ export const createAcoth = /* #__PURE__ */ factory(
         return x.acoth();
       },
 
-      BigNumber: function (x: BigNumberValue): BigNumberValue {
+      BigNumber: function (x: FactoryDecimal): FactoryDecimal {
         // Use the instance methods (divide/atanh), not decimal.js `div`/`atanh` on a
         // cast. The published Decimal shell is not a decimal.js instance.
         return new BigNumber(1).divide(x).atanh();
