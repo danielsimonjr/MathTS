@@ -264,3 +264,35 @@ it('matches mathjs on S(599, 499) @ precision 64, rounding modes, and maxE overf
     String(expectedInf.stirlingS2(expectedInf.bignumber(40), expectedInf.bignumber(18)))
   );
 });
+
+it('matches mathjs when a mutated live cell produces a cached zero read on the compact fast path', () => {
+  const actual = compat.create(compat.all, { precision: 64 });
+  const expected = oracle.create(oracle.all, { precision: 64 });
+
+  const actualCell = actual.stirlingS2(actual.bignumber(3), actual.bignumber(1));
+  const expectedCell = expected.stirlingS2(expected.bignumber(3), expected.bignumber(1));
+
+  if (typeof actualCell === 'object' && actualCell !== null && 'd' in actualCell) {
+    actualCell.d = [0];
+  }
+  if (typeof expectedCell === 'object' && expectedCell !== null && 'd' in expectedCell) {
+    expectedCell.d = [0];
+  }
+
+  // Row 4 computes S(4, 1) = 1 * 0 + 0 = 0 via the live-cell fallback and stores it non-live.
+  // Row 5 reads non-live S(4, 1) = 0 on the compact fast path; mathjs returns 0 (e = 0), not NaN (e = -Infinity).
+  const actualNext = actual.stirlingS2(actual.bignumber(5), actual.bignumber(1));
+  const expectedNext = expected.stirlingS2(expected.bignumber(5), expected.bignumber(1));
+
+  expect(String(actualNext)).toBe(String(expectedNext));
+  if (
+    typeof actualNext === 'object' &&
+    actualNext !== null &&
+    'e' in actualNext &&
+    typeof expectedNext === 'object' &&
+    expectedNext !== null &&
+    'e' in expectedNext
+  ) {
+    expect(actualNext.e).toBe(expectedNext.e);
+  }
+});
