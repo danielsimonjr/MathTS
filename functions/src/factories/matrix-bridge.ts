@@ -925,6 +925,14 @@ function sparseZeroFor(datatype: string | undefined): unknown {
   }
 }
 
+/** Shared own `isZero` / `isZero_Full` so a clone compares equal to its source. */
+function sparseOwnIsZero(value: unknown): boolean {
+  return isZeroScalar(value);
+}
+function sparseOwnIsZeroFull(value: unknown): boolean {
+  return isZeroScalar(value);
+}
+
 /**
  * mathjs-compatible sparse matrix using CSC format.
  *
@@ -940,13 +948,18 @@ function sparseZeroFor(datatype: string | undefined): unknown {
 export class BridgeSparseMatrix {
   /** The matrix flag. The prototype holds the value (see `Object.defineProperty` below). */
   declare readonly isMatrix: boolean;
-  _values!: unknown[] | null;
-  _index!: number[];
-  _ptr!: number[];
-  _size!: number[];
-  _datatype: string | undefined;
+  // `declare` keeps these off the constructor prologue. mathjs 15.3.0's own-key
+  // order is the assignment order of each construction path (array vs CSC), and
+  // a class field would create every key before the body ran.
+  declare _values: unknown[] | null;
+  declare _index: number[];
+  declare _ptr: number[];
+  declare _size: number[];
+  declare _datatype: string | undefined;
   /** The zero value of the matrix datatype (mathjs 15.3.0 SparseMatrix API). */
-  zero: unknown;
+  declare zero: unknown;
+  declare isZero: (value: unknown) => boolean;
+  declare isZero_Full: (value: unknown) => boolean;
 
   constructor(
     data?:
@@ -964,10 +977,18 @@ export class BridgeSparseMatrix {
           data?: unknown[][];
           datatype?: string;
           _datatype?: string;
-        }
+        },
+    datatype?: string
   ) {
-    this._construct(data);
-    this.zero = sparseZeroFor(this._datatype);
+    this._construct(data, datatype);
+    // Array construction assigns `zero` and `isZero` before `_size`. CSC, clone,
+    // and JSON assign `_size` and `_datatype` first, then these two, then
+    // `isZero_Full` (mathjs `SparseMatrix` constructor).
+    if (!Object.hasOwn(this, 'zero')) {
+      this.zero = sparseZeroFor(this._datatype);
+      this.isZero = sparseOwnIsZero;
+    }
+    this.isZero_Full = sparseOwnIsZeroFull;
   }
 
   private _construct(
@@ -986,15 +1007,17 @@ export class BridgeSparseMatrix {
           data?: unknown[][];
           datatype?: string;
           _datatype?: string;
-        }
+        },
+    datatype?: string
   ): void {
     // A string is a datatype in mathjs (`sparse('number')`): it builds the empty matrix
     if (data === undefined || data === null || typeof (data as unknown) === 'string') {
-      // Empty matrix
+      // Empty matrix. Same own-key order as CSC: size, then datatype.
       this._values = [];
       this._index = [];
       this._ptr = [0];
       this._size = [0, 0];
+      this._datatype = datatype;
       return;
     }
 
@@ -1012,12 +1035,7 @@ export class BridgeSparseMatrix {
       return;
     }
     if (data instanceof BridgeDenseMatrix) {
-      this._values = [];
-      this._index = [];
-      this._ptr = [];
-      this._size = [];
-      this._fromSizedDense(data._data, data._size);
-      this._datatype = data._datatype;
+      this._fromSizedDense(data._data, data._size, datatype ?? data._datatype);
       return;
     }
     if ('_data' in data) {
@@ -1026,15 +1044,11 @@ export class BridgeSparseMatrix {
     }
 
     if (Array.isArray(data)) {
-      // Dense array input — convert to CSC
-      this._values = [];
-      this._index = [];
-      this._ptr = [];
-      this._size = [];
       // A matrix inside the data is replaced by its nested array first, as the dense
       // constructor does (mathjs `preprocess`); else the matrix would be one entry.
       this._fromDenseArray(
-        (hasMatrixElement(data) ? unwrapNestedMatrices(data) : data) as unknown[][]
+        (hasMatrixElement(data) ? unwrapNestedMatrices(data) : data) as unknown[][],
+        datatype
       );
       return;
     }
@@ -1042,12 +1056,7 @@ export class BridgeSparseMatrix {
     // Object input — CSC fields or dense data
     if (data.data) {
       // { data: number[][], size: [...] }
-      this._values = [];
-      this._index = [];
-      this._ptr = [];
-      this._size = [];
-      this._fromSizedDense(data.data, data.size);
-      this._datatype = data.datatype ?? data._datatype;
+      this._fromSizedDense(data.data, data.size, datatype ?? data.datatype ?? data._datatype);
       return;
     }
 
@@ -1076,16 +1085,17 @@ export class BridgeSparseMatrix {
    * zero axis is `[]` for every 0 x n matrix, so the size decides that case, not the data (#1337).
    * Every other size takes the data (`_fromDenseArray`).
    */
-  private _fromSizedDense(nested: unknown[][], size: unknown): void {
+  private _fromSizedDense(nested: unknown[][], size: unknown, datatype?: string): void {
     if (Array.isArray(size) && isEmpty2DSize(size)) {
       const [rows, cols] = size as [number, number];
       this._values = [];
       this._index = [];
       this._ptr = new Array<number>(cols + 1).fill(0);
       this._size = [rows, cols];
+      this._datatype = datatype;
       return;
     }
-    this._fromDenseArray(nested);
+    this._fromDenseArray(nested, datatype);
   }
 
   /**
@@ -1093,7 +1103,7 @@ export class BridgeSparseMatrix {
    * of size [n, 1], as in mathjs. A ragged array has as many columns as its longest
    * row, and a short row is read as zero after its last entry.
    */
-  private _fromDenseArray(input: unknown[][] | unknown[]): void {
+  private _fromDenseArray(input: unknown[][] | unknown[], datatype?: string): void {
     // A sparse matrix has two axes. A value that is not an Array has no axis.
     if (!Array.isArray(input)) {
       throw new RangeError('Matrix must be two dimensional (size: [])');
@@ -1136,9 +1146,14 @@ export class BridgeSparseMatrix {
       }
       ptr.push(values.length);
     }
+    // Array path (mathjs `_createFromArray`): datatype, zero, and isZero land
+    // before `_size`. `isZero_Full` is assigned by the constructor after this returns.
     this._values = values;
     this._index = index;
     this._ptr = ptr;
+    this._datatype = datatype;
+    this.zero = sparseZeroFor(datatype);
+    this.isZero = sparseOwnIsZero;
     this._size = [rows, cols];
   }
 
@@ -1446,21 +1461,6 @@ export class BridgeSparseMatrix {
   }
 
   /**
-   * The full zero test, whatever the matrix datatype (mathjs 15.3.0 stores the
-   * typed-function `isZero` here).
-   */
-  isZero_Full(value: unknown): boolean {
-    return isZeroScalar(value);
-  }
-
-  /**
-   * The zero test for the matrix datatype (mathjs 15.3.0 SparseMatrix API).
-   */
-  isZero(value: unknown): boolean {
-    return isZeroScalar(value);
-  }
-
-  /**
    * Convert to dense nested array.
    */
   valueOf(): unknown[][] {
@@ -1499,9 +1499,7 @@ export class BridgeSparseMatrix {
    * Used internally by mathjs factories (e.g., transpose calls x.create(...)).
    */
   create(data: unknown[][], datatype?: string): BridgeSparseMatrix {
-    const m = new BridgeSparseMatrix(data);
-    m._datatype = datatype;
-    return m;
+    return new BridgeSparseMatrix(data, datatype);
   }
 
   /**

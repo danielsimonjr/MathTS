@@ -1,6 +1,4 @@
 import * as compat from '@danielsimonjr/mathts-compat';
-import { isMatrix as isBoxedMatrix } from '@danielsimonjr/mathts-core/internal';
-import { DenseMatrix as NativeDenseMatrix } from '@danielsimonjr/mathts-matrix';
 import * as mathjs from 'mathjs';
 import { expect, it } from 'vitest';
 
@@ -90,7 +88,8 @@ it('preserves boxed string-array and native numeric storage for named DenseMatri
   const native = new NumericDense(2, 2, Float64Array.of(1, 0, 0, 2));
   expect(native).toBeInstanceOf(NumericDense);
   expect(native).toBeInstanceOf(compat.DenseMatrix);
-  expect(native).toBeInstanceOf(NativeDenseMatrix);
+  expect(Object.getPrototypeOf(native)).toBe(NumericDense.prototype);
+  expect(Object.getOwnPropertyDescriptor(NumericDense.prototype, 'isMatrix')).toBeUndefined();
   expect(native.constructor).toBe(NumericDense);
-  expect(isBoxedMatrix(native)).toBe(false);
+  expect(Reflect.get(native, 'data')).toBeInstanceOf(Float64Array);
 });

@@ -81,31 +81,47 @@ it('preserves subclass identity through construction', () => {
   }
 });
 
-it('preserves native constructor identity and native JSON through named overloads', () => {
-  class CustomDenseMatrix extends (compat.DenseMatrix as typeof NativeDenseMatrix) {}
-  class CustomSparseMatrix extends (compat.SparseMatrix as typeof NativeSparseMatrix) {}
-  const shaped = new compat.DenseMatrix(2, 2, Float64Array.of(1, 0, 0, 2));
-  const sparse = compat.SparseMatrix.fromDense(shaped);
-  const custom = new CustomDenseMatrix(2, 2, Float64Array.of(1, 0, 0, 2));
+function constructorOf(value: unknown): new (...args: unknown[]) => {
+  toArray(): unknown;
+  constructor: unknown;
+} {
+  if (typeof value !== 'function') throw new TypeError('constructor');
+  return value as new (...args: unknown[]) => { toArray(): unknown; constructor: unknown };
+}
+
+it('keeps native matrices on the native classes and mathjs data on the named class', () => {
+  class CustomDenseMatrix extends constructorOf(compat.DenseMatrix) {}
+  class CustomSparseMatrix extends constructorOf(compat.SparseMatrix) {}
+  expect(() => new compat.DenseMatrix(2, 2)).toThrow(/Invalid datatype/);
+  const shaped = new NativeDenseMatrix(2, 2, Float64Array.of(1, 0, 0, 2));
+  const sparse = NativeSparseMatrix.fromDense(shaped);
+  const custom = new CustomDenseMatrix([
+    [1, 0],
+    [0, 2],
+  ]);
   expect(shaped.constructor).toBe(NativeDenseMatrix);
   expect(sparse.constructor).toBe(NativeSparseMatrix);
   expect(custom.constructor).toBe(CustomDenseMatrix);
-  const customSparse = new CustomSparseMatrix(2, 2, [1, 2], [0, 1], [0, 1, 2]);
+  expect(Object.getPrototypeOf(custom)).toBe(CustomDenseMatrix.prototype);
+  expect(Object.getOwnPropertyDescriptor(CustomDenseMatrix.prototype, 'isMatrix')).toBeUndefined();
+  const customSparse = new CustomSparseMatrix([
+    [1, 0],
+    [0, 2],
+  ]);
   expect(customSparse.constructor).toBe(CustomSparseMatrix);
-  for (const matrix of [shaped, custom]) {
+  expect(Object.getPrototypeOf(customSparse)).toBe(CustomSparseMatrix.prototype);
+  expect(customSparse).toBeInstanceOf(compat.SparseMatrix);
+  expect(isBoxedMatrix(customSparse)).toBe(true);
+  expect(customSparse.toArray()).toEqual(data);
+  for (const matrix of [shaped]) {
     expect(matrix).toBeInstanceOf(NativeDenseMatrix);
-    expect(matrix).toBeInstanceOf(compat.DenseMatrix);
     expect(isBoxedMatrix(matrix)).toBe(false);
   }
-  for (const matrix of [sparse, customSparse]) {
-    expect(matrix).toBeInstanceOf(NativeSparseMatrix);
-    expect(matrix).toBeInstanceOf(compat.SparseMatrix);
-    expect(isBoxedMatrix(matrix)).toBe(false);
-  }
+  expect(sparse).toBeInstanceOf(NativeSparseMatrix);
+  expect(sparse).toBeInstanceOf(compat.SparseMatrix);
+  expect(isBoxedMatrix(sparse)).toBe(false);
   expect(shaped.toJSON().mathts).toBe('DenseMatrix');
   expect(sparse.toJSON().mathts).toBe('SparseMatrix');
-  expect(isBoxedMatrix(shaped)).toBe(false);
-  expect(isBoxedMatrix(sparse)).toBe(false);
   expect(isBoxedMatrix({ isMatrix: true })).toBe(false);
 });
 

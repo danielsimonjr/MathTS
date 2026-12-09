@@ -188,8 +188,8 @@ type UnitMultiplyProto = {
   value: unknown;
   toString: () => string;
   clone: () => UnitMultiplyProto;
+  clearExactSI(): void;
   _normalize: (value: number) => unknown;
-  _exactSI?: unknown;
 };
 
 function installValuelessUnitMultiply(Unit: { prototype: object }, scalars: ScalarOps): void {
@@ -237,7 +237,7 @@ function installValuelessUnitMultiply(Unit: { prototype: object }, scalars: Scal
       const res = self.clone();
       const selfValue = self.value ?? self._normalize(1);
       res.value = scalars.multiplyScalar(selfValue, other);
-      res._exactSI = undefined;
+      res.clearExactSI();
       return res;
     }
     const res = nativeMul.call(this, other) as { value: unknown; _exactSI?: unknown };

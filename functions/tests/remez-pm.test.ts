@@ -104,13 +104,15 @@ describe('remez — exact Parks-McClellan (scipy.signal.remez oracle)', () => {
 });
 
 it('preserves matrix storage and orientation in equiripple designs', async () => {
-  const { matrix, sparse, evaluate } = await import('../dist/index.js');
+  const { matrix, sparse, evaluate, remez: remezBuilt } = await import('../dist/index.js');
   const edges = [0, 0.2, 0.3, 0.5],
     desired = [1, 0],
     weights = [1, 2];
   const expected = remez(25, edges, desired, weights);
   const w = sparse(weights.map((v) => [v]));
-  expect(remez(25, edges, desired, w)).toEqual(sparse(expected.map((v) => [v])));
+  // `isZero` is an own function. Compare two matrices from the built module:
+  // the source import and `dist` are different function objects.
+  expect(remezBuilt(25, edges, desired, w)).toEqual(sparse(expected.map((v) => [v])));
   expect(evaluate('remez(25,e,d,w)', { e: matrix([edges]), d: matrix(desired), w })).toEqual(
     matrix([expected])
   );

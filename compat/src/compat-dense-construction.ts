@@ -18,7 +18,7 @@ type CompatDenseResult = InstanceType<typeof instanceSymbols.DenseMatrix>;
 type DenseStorage = { data: unknown[]; size: number[]; datatype?: string };
 type NativeDenseArgs = ConstructorParameters<typeof NativeDenseMatrix>;
 
-/** The MathJS constructor input and MathTS dimension overload. */
+/** MathJS data constructor and the native dimension overload (the named call throws). */
 export type NamedDenseMatrix = Pick<typeof NativeDenseMatrix, keyof typeof NativeDenseMatrix> & {
   _swapRows(i: number, j: number, data: unknown[][]): void;
   fromJSON(json: DenseStorage & { mathjs?: 'DenseMatrix' }): CompatDenseResult;
@@ -37,65 +37,49 @@ export type NamedDenseMatrix = Pick<typeof NativeDenseMatrix, keyof typeof Nativ
 /** Use the instance matrix model for the MathJS constructor signature. */
 export function createNamedDenseMatrix(): NamedDenseMatrix {
   const CompatDense = instanceSymbols.DenseMatrix;
-  const boxedSubProtos = new WeakMap<object, object>();
   const getOwnedDenseProto = (): object =>
     Object.getPrototypeOf(ownCompatMatrixResult(Reflect.construct(CompatDense, []), named));
-  const boxedSubclassPrototype = (subProto: object): object => {
-    let cached = boxedSubProtos.get(subProto);
-    if (cached) return cached;
-    const denseProto = getOwnedDenseProto();
-    const base: object = Object.create(subProto);
-    cached = new Proxy(base, {
-      get(target, key, receiver) {
-        for (
-          let proto: object | null = subProto;
-          proto && proto !== named.prototype;
-          proto = Object.getPrototypeOf(proto)
-        ) {
-          if (Object.hasOwn(proto, key)) {
-            return Reflect.get(target, key, receiver);
-          }
-        }
-        return Reflect.get(denseProto, key, receiver);
-      },
-    });
-    boxedSubProtos.set(subProto, cached);
-    return cached;
-  };
   const fromJSON = (json: DenseStorage | Parameters<typeof NativeDenseMatrix.fromJSON>[0]) =>
     'mathts' in json && json.mathts === 'DenseMatrix'
       ? NativeDenseMatrix.fromJSON(json)
       : ownCompatMatrixResult(Reflect.construct(CompatDense, [json]), named);
-  const named: typeof NativeDenseMatrix = new Proxy<typeof NativeDenseMatrix>(
-    namedMatrixTarget(NativeDenseMatrix),
-    {
-      construct(target, args: unknown[], newTarget) {
-        const nativeSubclass = newTarget.prototype !== target.prototype;
-        if (typeof args[1] === 'number') {
-          return Reflect.construct(
-            NativeDenseMatrix,
-            args,
-            nativeSubclass ? newTarget : NativeDenseMatrix
-          );
-        }
-        const [data, datatype] = args;
-        const boxed: object = Reflect.construct(CompatDense, [data || undefined, datatype]);
-        if (nativeSubclass) {
-          return Object.setPrototypeOf(boxed, boxedSubclassPrototype(newTarget.prototype));
-        }
-        ownCompatMatrixResult(boxed, named);
-        return boxed;
-      },
-      apply() {
-        throw new SyntaxError(NEW_OPERATOR_MESSAGE);
-      },
-      getOwnPropertyDescriptor: arityDescriptor,
-      get(target, key, receiver) {
-        if (key === 'fromJSON') return fromJSON;
-        return getMatrixProperty(target, key, receiver, named);
-      },
-    }
-  );
+  const denseTarget = namedMatrixTarget(NativeDenseMatrix, true);
+  const named: typeof NativeDenseMatrix = new Proxy<typeof NativeDenseMatrix>(denseTarget, {
+    construct(_target, args: unknown[], newTarget) {
+      const datatype = args[1];
+      // mathjs 15.3.0: the second argument is a datatype string. A number is
+      // `Invalid datatype`, including `new DenseMatrix(2, 2)`. A subclass keeps
+      // the numeric storage overload without writing onto its prototype.
+      if (typeof datatype === 'number') {
+        if (newTarget === named) throw new Error('Invalid datatype: ' + String(datatype));
+        return Reflect.construct(NativeDenseMatrix, args, newTarget);
+      }
+      if (datatype !== undefined && typeof datatype !== 'string') {
+        throw new Error('Invalid datatype: ' + String(datatype));
+      }
+      const data = args[0];
+      // `newTarget` is the public constructor or the user's subclass, so
+      // `Object.getPrototypeOf(instance)` is that constructor's `.prototype`.
+      return Reflect.construct(CompatDense, [data || undefined, datatype], newTarget);
+    },
+    apply() {
+      throw new SyntaxError(NEW_OPERATOR_MESSAGE);
+    },
+    getOwnPropertyDescriptor: arityDescriptor,
+    get(target, key, receiver) {
+      if (key === 'fromJSON') return fromJSON;
+      return getMatrixProperty(target, key, receiver, named);
+    },
+  });
+  // Instances from `ownCompatMatrixResult` use this object. The shell created by
+  // `namedMatrixTarget` is a different object, so `Object.getPrototypeOf(instance)`
+  // was not `DenseMatrix.prototype` (mathjs and `create(all)` both are).
+  Object.defineProperty(denseTarget, 'prototype', {
+    value: getOwnedDenseProto(),
+    writable: true,
+    enumerable: false,
+    configurable: false,
+  });
   Object.setPrototypeOf(instanceSymbols.ImmutableDenseMatrix.prototype, getOwnedDenseProto());
   Object.defineProperty(named, '_swapRows', {
     value: setFunctionMetadata(CompatDense._swapRows.bind(CompatDense), 'name', ''),

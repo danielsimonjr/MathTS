@@ -58,7 +58,7 @@ const REFUSED: Readonly<Record<string, readonly string[]>> = {
     'toFlatArray',
     'toSparse',
   ],
-  unit: ['exactScale'],
+  unit: ['clearExactSI', 'exactScale'],
   complex: [],
   fraction: ['addSub', 'scaledBound', 'truncBound'],
   bignumber: [
