@@ -10,6 +10,7 @@ interface ComplexConstructor {
 }
 
 interface FactoryDecimal {
+  acoth?(): FactoryDecimal;
   divide(n: FactoryDecimal): FactoryDecimal;
   atanh(): FactoryDecimal;
 }
@@ -75,8 +76,10 @@ export const createAcoth = /* #__PURE__ */ factory(
       },
 
       BigNumber: function (x: FactoryDecimal): FactoryDecimal {
-        // Use the instance methods (divide/atanh), not decimal.js `div`/`atanh` on a
-        // cast. The published Decimal shell is not a decimal.js instance.
+        // Compat installs decimal.js-parity `acoth` on the instance. Prefer it so
+        // `acoth(bignumber(2))` keeps the mathjs 15.3.0 sign. Core BigNumbers fall
+        // through to divide/atanh.
+        if (typeof x.acoth === 'function') return x.acoth();
         return new BigNumber(1).divide(x).atanh();
       },
     }) as TypedFunction;
