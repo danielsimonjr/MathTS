@@ -35,8 +35,10 @@ import { copyTrigFunctionSurface } from './compat-trig-complex.js';
 import { nativeDecimalPow } from './native-decimal-pow.js';
 import {
   nativeForwardCircularTrig,
+  nativeForwardHyperbolicTrig,
   nativeInverseTrig,
   type NativeForwardCircularTrigName,
+  type NativeForwardHyperbolicTrigName,
   type NativeInverseTrigName,
 } from './native-decimal-trig.js';
 import { decimalRoundingFromCode } from '@danielsimonjr/mathts-core/internal';
@@ -232,6 +234,20 @@ const NATIVE_RECIPROCAL_CIRCULAR_TRIG = new Map<TrigCompute, NativeForwardCircul
   [COMPAT_BIGNUMBER_TRIG.csc, 'sin'],
 ]);
 
+/** The operand-owned hyperbolic formulas that {@link nativeForwardHyperbolicTrig} evaluates natively. */
+const NATIVE_FORWARD_HYPERBOLIC_TRIG = new Map<TrigCompute, NativeForwardHyperbolicTrigName>([
+  [COMPAT_BIGNUMBER_TRIG.sinh, 'sinh'],
+  [COMPAT_BIGNUMBER_TRIG.cosh, 'cosh'],
+  [COMPAT_BIGNUMBER_TRIG.tanh, 'tanh'],
+]);
+
+/** The instance-owned reciprocal hyperbolic formulas backed by {@link nativeForwardHyperbolicTrig}. */
+const NATIVE_RECIPROCAL_HYPERBOLIC_TRIG = new Map<TrigCompute, NativeForwardHyperbolicTrigName>([
+  [COMPAT_BIGNUMBER_TRIG.coth, 'tanh'],
+  [COMPAT_BIGNUMBER_TRIG.sech, 'cosh'],
+  [COMPAT_BIGNUMBER_TRIG.csch, 'sinh'],
+]);
+
 function readCtorNumber(ctor: CompatDecimalBigNumberCtor, key: string, fallback: number): number {
   const value = Reflect.get(ctor, key);
   return typeof value === 'number' ? value : fallback;
@@ -368,13 +384,18 @@ export function createCompatBigNumberTrigWrap(
       }
     }
     const circularName = NATIVE_FORWARD_CIRCULAR_TRIG.get(compute);
-    if (circularName !== undefined) {
+    const hyperbolicName = NATIVE_FORWARD_HYPERBOLIC_TRIG.get(compute);
+    if (circularName !== undefined || hyperbolicName !== undefined) {
       const rounding = readCtorNumber(operandCtor, 'rounding', Decimal.ROUND_HALF_UP);
       const minE = readCtorNumber(operandCtor, 'minE', -9e15);
       const maxE = readCtorNumber(operandCtor, 'maxE', 9e15);
       const digits =
         minE === -9e15 && maxE === 9e15 && isValidInstancePrecision(operandPrec)
-          ? nativeForwardCircularTrig(circularName, text, operandPrec, rounding)
+          ? circularName !== undefined
+            ? nativeForwardCircularTrig(circularName, text, operandPrec, rounding)
+            : hyperbolicName !== undefined
+              ? nativeForwardHyperbolicTrig(hyperbolicName, text, operandPrec, rounding)
+              : undefined
           : undefined;
       if (digits !== undefined) {
         return runWithConfig(
@@ -384,7 +405,8 @@ export function createCompatBigNumberTrigWrap(
       }
     }
     const reciprocalCircularName = NATIVE_RECIPROCAL_CIRCULAR_TRIG.get(compute);
-    if (reciprocalCircularName !== undefined) {
+    const reciprocalHyperbolicName = NATIVE_RECIPROCAL_HYPERBOLIC_TRIG.get(compute);
+    if (reciprocalCircularName !== undefined || reciprocalHyperbolicName !== undefined) {
       const operandRounding = readCtorNumber(operandCtor, 'rounding', Decimal.ROUND_HALF_UP);
       const operandMinE = readCtorNumber(operandCtor, 'minE', -9e15);
       const operandMaxE = readCtorNumber(operandCtor, 'maxE', 9e15);
@@ -402,12 +424,17 @@ export function createCompatBigNumberTrigWrap(
         isValidInstancePrecision(instancePrec) &&
         instancePrec + operandPrec + 10 <= 2048
       ) {
-        const innerDigits = nativeForwardCircularTrig(
-          reciprocalCircularName,
-          text,
-          operandPrec,
-          operandRounding
-        );
+        const innerDigits =
+          reciprocalCircularName !== undefined
+            ? nativeForwardCircularTrig(reciprocalCircularName, text, operandPrec, operandRounding)
+            : reciprocalHyperbolicName !== undefined
+              ? nativeForwardHyperbolicTrig(
+                  reciprocalHyperbolicName,
+                  text,
+                  operandPrec,
+                  operandRounding
+                )
+              : undefined;
         if (innerDigits !== undefined) {
           return runWithConfig({ ...configSlice, precision: instancePrec }, () =>
             new resultCtor(1).div(new resultCtor(innerDigits))

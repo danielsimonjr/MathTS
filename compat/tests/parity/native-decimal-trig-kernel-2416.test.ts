@@ -3,10 +3,13 @@ import { describe, expect, it } from 'vitest';
 import { all, create } from '../../src/index.js';
 import {
   NATIVE_CIRCULAR_TRIG_MAX_PRECISION,
+  NATIVE_HYPERBOLIC_TRIG_MAX_PRECISION,
   NATIVE_INVERSE_TRIG_MAX_PRECISION,
   nativeForwardCircularTrig,
+  nativeForwardHyperbolicTrig,
   nativeInverseTrig,
   type NativeForwardCircularTrigName,
+  type NativeForwardHyperbolicTrigName,
   type NativeInverseTrigName,
 } from '../../src/native-decimal-trig.js';
 
@@ -178,6 +181,101 @@ describe('nativeForwardCircularTrig kernel against Decimal digits (#2416)', () =
     const mathjsLow = mathjs.create(mathjs.all, { precision: 18 });
     const inputs = ['0.5', '-1.234567890123456789', '12.345', '-0.0001234', '1e-12'];
     const fns = ['sin', 'cos', 'tan', 'cot', 'sec', 'csc'] as const;
+
+    for (const x of inputs) {
+      const cArg = compatHigh.bignumber(x);
+      const mArg = mathjsHigh.bignumber(x);
+      for (const fn of fns) {
+        const cSame = compatHigh[fn](cArg);
+        const mSame = mathjsHigh[fn](mArg);
+        expect(String(cSame), `${fn}(${x}) same precision`).toBe(String(mSame));
+
+        const cMixed = compatLow[fn](cArg);
+        const mMixed = mathjsLow[fn](mArg);
+        expect(String(cMixed), `${fn}(${x}) mixed precision`).toBe(String(mMixed));
+      }
+    }
+  });
+});
+
+function mathjsHyperbolicRef(
+  name: NativeForwardHyperbolicTrigName,
+  x: string,
+  precision: number,
+  rounding: number
+): string {
+  const ctor = Reflect.get(mathjs, 'BigNumber');
+  const clone = typeof ctor === 'function' ? Reflect.get(ctor, 'clone') : undefined;
+  if (typeof clone !== 'function') throw new Error('mathjs.BigNumber.clone unavailable');
+  const D: unknown = Reflect.apply(clone, ctor, [{ precision, rounding }]);
+  if (typeof D !== 'function') throw new Error('mathjs.BigNumber.clone did not return constructor');
+  const instance: unknown = Reflect.construct(D, [x]);
+  if (typeof instance !== 'object' || instance === null) {
+    throw new Error('mathjs BigNumber instance unavailable');
+  }
+  const fn = Reflect.get(instance, name);
+  if (typeof fn !== 'function') throw new Error(`mathjs BigNumber.${name} unavailable`);
+  return String(Reflect.apply(fn, instance, []));
+}
+
+describe('nativeForwardHyperbolicTrig kernel against Decimal digits (#2416)', () => {
+  it('matches every rounding mode across precisions and random arguments', () => {
+    let seed = 20261210;
+    const rand = () => {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      return seed / 4294967296;
+    };
+    const randomArg = () => {
+      const sign = rand() < 0.5 ? '-' : '';
+      const len = 1 + Math.floor(rand() * 24);
+      let digits = String(1 + Math.floor(rand() * 9));
+      for (let i = 1; i < len; i++) digits += String(Math.floor(rand() * 10));
+      const exp = Math.floor(rand() * 8) - 5;
+      return `${sign}${digits[0]}${digits.length > 1 ? '.' + digits.slice(1) : ''}e${exp}`;
+    };
+
+    const names: readonly NativeForwardHyperbolicTrigName[] = ['sinh', 'cosh', 'tanh'];
+    let nativeHits = 0;
+    for (const name of names) {
+      for (const precision of [1, 7, 16, 20, 64, 150]) {
+        for (const rounding of [0, 1, 2, 3, 4, 5, 6, 7, 8]) {
+          for (let i = 0; i < 6; i++) {
+            const x = randomArg();
+            const digits = nativeForwardHyperbolicTrig(name, x, precision, rounding);
+            if (digits === undefined) continue;
+            expect(
+              normalizeMathjsDecimal(digits, precision, rounding),
+              `${name}(${x}) @ ${precision}/${rounding}`
+            ).toBe(mathjsHyperbolicRef(name, x, precision, rounding));
+            nativeHits++;
+          }
+        }
+      }
+    }
+    expect(nativeHits).toBeGreaterThan(700);
+  }, 120_000);
+
+  it('declines inputs outside its proven domain', () => {
+    expect(nativeForwardHyperbolicTrig('sinh', '0.5', 0, 4)).toBeUndefined();
+    expect(
+      nativeForwardHyperbolicTrig('sinh', '0.5', NATIVE_HYPERBOLIC_TRIG_MAX_PRECISION + 1, 4)
+    ).toBeUndefined();
+    expect(nativeForwardHyperbolicTrig('cosh', '0.5', 1.5, 4)).toBeUndefined();
+    expect(nativeForwardHyperbolicTrig('tanh', '0.5', 64, 9)).toBeUndefined();
+    expect(nativeForwardHyperbolicTrig('sinh', 'NaN', 64, 4)).toBeUndefined();
+    expect(nativeForwardHyperbolicTrig('sinh', '0', 64, 4)).toBeUndefined();
+    expect(nativeForwardHyperbolicTrig('cosh', '1'.repeat(2001), 64, 4)).toBeUndefined();
+    expect(nativeForwardHyperbolicTrig('tanh', '5e1001', 64, 4)).toBeUndefined();
+    expect(nativeForwardHyperbolicTrig('sinh', '1e6', 64, 4)).toBeUndefined();
+  });
+
+  it('matches pinned mathjs 15.3.0 through compat sinh/cosh/tanh/coth/sech/csch with mixed precisions', () => {
+    const compatHigh = create(all, { precision: 40 });
+    const compatLow = create(all, { precision: 18 });
+    const mathjsHigh = mathjs.create(mathjs.all, { precision: 40 });
+    const mathjsLow = mathjs.create(mathjs.all, { precision: 18 });
+    const inputs = ['0.5', '-1.234567890123456789', '12.345', '-0.0001234', '1e-12', '50'];
+    const fns = ['sinh', 'cosh', 'tanh', 'coth', 'sech', 'csch'] as const;
 
     for (const x of inputs) {
       const cArg = compatHigh.bignumber(x);
