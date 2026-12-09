@@ -125,9 +125,7 @@ export function createNamedDenseMatrix(): NamedDenseMatrix {
       configurable: true,
       writable: true,
       value(value: unknown): boolean {
-        if (
-          Reflect.apply(Function.prototype[Symbol.hasInstance], NativeDenseMatrix, [value])
-        ) {
+        if (Reflect.apply(Function.prototype[Symbol.hasInstance], NativeDenseMatrix, [value])) {
           return true;
         }
         if (typeof value !== 'object' || value === null) return false;
