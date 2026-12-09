@@ -2,15 +2,13 @@
 
 Role: B-Team challenger on branch `cursor/compat-wp3b-reflection-a7c3`. Pinned oracle: mathjs 15.3.0. Live probes: `compat/docs/baseline/challenge/wp3b-live-probe.mjs` and `wp3b-live-probe2.mjs`. Regression file: `compat/tests/parity/wp3b-challenge.test.ts`.
 
-**Verdict: F1–F5 and F7 fixed; F6 leftover (kernel parent required)**
+**Verdict: F1–F7 fixed**
 
-| Severity |                  Count |
-| -------- | ---------------------: |
-| blocker  |                      0 |
-| major    |              3 (fixed) |
-| minor    | 3 (fixed) + 1 leftover |
-
-Closing F6 (forcing `Fraction.prototype` onto `Object.prototype` and dropping inherited `multiply` / `numerator`) made mixed `corr` throw `Division by Zero` instead of mathjs's Fraction/BigNumber conversion `TypeError`, and shifted native `sqrtm` under `number: 'Fraction'`. Those aliases stay on a hidden parent so public `getOwnPropertyNames(Fraction.prototype)` still matches mathjs.
+| Severity | Count |
+| -------- | ----: |
+| blocker  |     0 |
+| major    |     3 |
+| minor    |     4 |
 
 ## Severity table
 
@@ -21,7 +19,7 @@ Closing F6 (forcing `Fraction.prototype` onto `Object.prototype` and dropping in
 | F3  | BigNumber `[[Prototype]]` is native helpers, then `Function.prototype`                        | minor    | fixed    |
 | F4  | Named `DenseMatrix` / `SparseMatrix` still own factory statics mathjs does not                | minor    | fixed    |
 | F5  | `create(all)` dense/sparse `prototype` is non-writable (class)                                | minor    | fixed    |
-| F6  | Fraction extra prototype holds `numerator` / `denominator` / `multiply`                       | minor    | leftover |
+| F6  | Fraction `[[Prototype]]` and `numerator`                                                      | minor    | fixed    |
 | F7  | `new` of the Decimal Proxy used the Proxy as `new.target` (`acoth` BigNumber sign)            | major    | fixed    |
 
 ## Findings
@@ -92,15 +90,13 @@ decimal.js does `x.constructor = Decimal` in the constructor (`decimal.js` aroun
 
 **Repro.** `create(all) matrix prototype is writable like mathjs`.
 
-### F6. Fraction hidden prototype vs mathjs `Object.prototype`
+### F6. Fraction `[[Prototype]]` and `numerator`
 
-**Severity:** minor (leftover)
+**Severity:** minor (fixed)
 
-**Evidence.** mathjs 15.3.0: `Object.getPrototypeOf(Fraction.prototype) === Object.prototype` and `new Fraction(1, 2).numerator` is `undefined`. Compat keeps a non-own parent with `numerator`, `denominator`, `multiply`, `subtract`, and `divide` so typed kernels (`a.multiply`, `a.subtract`, `fromFraction`, `corr`) keep working. `Object.getOwnPropertyNames(Fraction.prototype)` still matches mathjs.
+**Evidence.** mathjs 15.3.0: `Object.getPrototypeOf(Fraction.prototype) === Object.prototype` and `new Fraction(1, 2).numerator` is `undefined`. fraction.js stores `s`, `n`, and `d`, and multiplies with `mul`.
 
-A follow-up that deleted that parent made `corr([bn…], [frac…])` throw `Error: Division by Zero` while mathjs 15.3.0 throws `TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa`. Native `sqrtm([[33, 24], [48, 57]])` under `number: 'Fraction'` also left the docs-examples baseline.
-
-**Decision.** Leave the hidden parent. Matching mathjs reflection here is not worth a conversion and kernel mismatch.
+**Fix.** The published prototype's parent is `Object.prototype`. The core brand is a symbol on that prototype, so it is not a string own name. Call sites that used to read `numerator` or call `multiply` / `subtract` / `divide` read `s`/`n`/`d` or call `mul`/`sub`/`div`. `corr` still throws mathjs's Fraction/BigNumber conversion `TypeError`, and `sqrtm` under `number: 'Fraction'` matches the docs-examples baseline.
 
 **Repro.** Challenge test `Fraction public prototype own names match mathjs (kernel aliases are inherited)`.
 

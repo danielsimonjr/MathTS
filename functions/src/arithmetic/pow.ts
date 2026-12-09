@@ -1,5 +1,6 @@
 import { factory } from '../utils/factory.js';
 import { isInteger, isPowZeroAtInfinity } from '../utils/number.js';
+import { fractionNumDen } from './fraction-num.js';
 import { arraySize as size } from '../utils/array.js';
 import { powNumber } from '../plain/number/index.js';
 import type { TypedFunction } from '../core/function/typed.js';
@@ -145,11 +146,12 @@ export const createPow = /* #__PURE__ */ factory(
         x: FractionType,
         y: FractionType
       ): Fraction | FractionType | number | ComplexType {
+        const [num, den] = fractionNumDen(y);
         const result =
           x instanceof Fraction && y instanceof Fraction
             ? rationalPow(x, y)
-            : y.denominator === 1n
-              ? x.pow(y.numerator)
+            : den === 1n
+              ? x.pow(num)
               : null;
 
         if (result != null) {
@@ -196,9 +198,8 @@ export const createPow = /* #__PURE__ */ factory(
           const yFrac = fraction(y);
           const yNum = number(yFrac);
           if (y === yNum || Math.abs((y - yNum) / y) < 1e-14) {
-            if (yFrac.denominator % 2n === 1n) {
-              return (yFrac.numerator % 2n === 0n ? 1 : -1) * Math.pow(-x, y);
-            }
+            const [num, den] = fractionNumDen(yFrac);
+            if (den % 2n === 1n) return (num % 2n === 0n ? 1 : -1) * Math.pow(-x, y);
           }
         } catch {
           // fraction() throws an error if y is Infinity, etc.

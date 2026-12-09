@@ -292,9 +292,11 @@ describe('WP3b challenge vs mathjs 15.3.0', () => {
       expect(Object.getOwnPropertyNames(Ctor.prototype)).toEqual(
         Object.getOwnPropertyNames(Oracle.prototype)
       );
+      expect(Object.getPrototypeOf(Ctor.prototype)).toBe(Object.prototype);
       expect(Object.getPrototypeOf(Oracle.prototype)).toBe(Object.prototype);
       const left = construct(actual, 'Fraction', [1, 2]);
       const right = construct(expected, 'Fraction', [1, 2]);
+      expect(Reflect.get(left, 'numerator')).toBeUndefined();
       expect(Reflect.get(right, 'numerator')).toBeUndefined();
       expect(Reflect.get(left, 'n')).toBe(Reflect.get(right, 'n'));
       expect(Reflect.get(left, 'd')).toBe(Reflect.get(right, 'd'));

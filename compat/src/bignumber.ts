@@ -608,27 +608,30 @@ class CompatBigNumber extends NativeBigNumber {
 
   /** Return the largest Decimal value, with positive zero above negative zero. */
   static max(...values: ConstructorParameters<typeof NativeBigNumber>[0][]): CompatBigNumber {
-    return this.extremum(values, 1);
-  }
-
-  /** Return the smallest Decimal value, with negative zero below positive zero. */
-  static min(...values: ConstructorParameters<typeof NativeBigNumber>[0][]): CompatBigNumber {
-    return this.extremum(values, -1);
-  }
-
-  private static extremum(
-    values: ConstructorParameters<typeof NativeBigNumber>[0][],
-    direction: 1 | -1
-  ): CompatBigNumber {
+    // The body is inline: the published shell's prototype is Function.prototype,
+    // so a private helper on the implementation class is not visible here.
     let result = new this(values[0]);
     for (let index = 1; index < values.length; index += 1) {
       const candidate = new this(values[index]);
       if (candidate.isNaN()) result = candidate;
       if (result.isNaN()) continue;
-
       const order =
         candidate.compareTo(result) || Number(result.isNegative()) - Number(candidate.isNegative());
-      if (order * direction > 0) result = candidate;
+      if (order > 0) result = candidate;
+    }
+    return result;
+  }
+
+  /** Return the smallest Decimal value, with negative zero below positive zero. */
+  static min(...values: ConstructorParameters<typeof NativeBigNumber>[0][]): CompatBigNumber {
+    let result = new this(values[0]);
+    for (let index = 1; index < values.length; index += 1) {
+      const candidate = new this(values[index]);
+      if (candidate.isNaN()) result = candidate;
+      if (result.isNaN()) continue;
+      const order =
+        candidate.compareTo(result) || Number(result.isNegative()) - Number(candidate.isNegative());
+      if (order < 0) result = candidate;
     }
     return result;
   }
@@ -726,32 +729,25 @@ class CompatBigNumber extends NativeBigNumber {
   }
 
   static ceil(value: ConstructorParameters<typeof NativeBigNumber>[0]): CompatBigNumber {
-    return this.roundInteger(value, 'ceil');
+    return new this(new this(value).ceil());
   }
 
   static floor(value: ConstructorParameters<typeof NativeBigNumber>[0]): CompatBigNumber {
-    return this.roundInteger(value, 'floor');
+    return new this(new this(value).floor());
   }
 
   static round(value: ConstructorParameters<typeof NativeBigNumber>[0]): CompatBigNumber {
-    return this.roundInteger(value, 'round');
+    return new this(new this(value).round());
   }
 
   static trunc(value: ConstructorParameters<typeof NativeBigNumber>[0]): CompatBigNumber {
-    return this.roundInteger(value, 'trunc');
+    return new this(new this(value).trunc());
   }
 
   static sign(value: ConstructorParameters<typeof NativeBigNumber>[0]): number {
     const operand = new this(value);
     if (operand.isNaN()) return NaN;
     return (operand.isNegative() ? -1 : 1) * (operand.isZero() ? 0 : 1);
-  }
-
-  private static roundInteger(
-    value: ConstructorParameters<typeof NativeBigNumber>[0],
-    method: 'ceil' | 'floor' | 'round' | 'trunc'
-  ): CompatBigNumber {
-    return new this(new this(value)[method]());
   }
 }
 

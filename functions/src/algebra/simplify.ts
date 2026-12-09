@@ -1408,8 +1408,11 @@ const buildSimplify =
           }
         }
       } else if (isConstantAstNode(rule)) {
-        // Literal constant must match exactly
-        if (!equal((rule as ConstantNode).value, (node as ConstantNode).value)) {
+        // Literal constant must match exactly. A fraction.js value and the number
+        // it prints as compare unequal when the rule was parsed under Fraction.
+        const ruleValue = (rule as ConstantNode).value;
+        const nodeValue = (node as ConstantNode).value;
+        if (!equal(ruleValue, nodeValue) && Number(ruleValue) !== Number(nodeValue)) {
           return [];
         }
       } else {
