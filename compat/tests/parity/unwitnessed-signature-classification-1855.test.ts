@@ -16,9 +16,10 @@ import { oracleSignature } from './oracle-signature.js';
  *   The file check is `MOCHA_NEVER_CALLS_THIS_SHAPE` below, plus
  *   `mapSlices` with a BigNumber dimension and unary `nthRoot(Complex)`.
  * (b) `mochaAlreadyGreen` — shapes the unit files already call, including throws.
- * (c) `nonDeterministic` — `random`, `randomInt`, and `pickRandom`. A shared
- * `randomSeed` makes those draws deterministic (pinned below). The bucket means
- * the pool still has no per-key witness. Drop-in is not blocked on filling `random()`.
+ * (c) `seededDeterministic` — `random`, `randomInt`, and `pickRandom`. A shared
+ * `randomSeed` makes every one of these 38 keys deterministic. Each key is
+ * witnessed below against mathjs 15.3.0. The pool still has no row for them.
+ * Drop-in is not blocked on filling `random()`.
  */
 
 const unwitnessed = baseline.unwitnessedSignatures;
@@ -27,7 +28,7 @@ it('partitions the 215 unwitnessed signature keys into the three WP1 lists', () 
   const buckets = [
     classification.noMochaCoverage,
     classification.mochaAlreadyGreen,
-    classification.nonDeterministic,
+    classification.seededDeterministic,
   ];
   const flat = buckets.flat();
   expect(unwitnessed).toHaveLength(215);
@@ -37,12 +38,12 @@ it('partitions the 215 unwitnessed signature keys into the three WP1 lists', () 
   expect(classification.counts).toEqual({
     noMochaCoverage: classification.noMochaCoverage.length,
     mochaAlreadyGreen: classification.mochaAlreadyGreen.length,
-    nonDeterministic: classification.nonDeterministic.length,
+    seededDeterministic: classification.seededDeterministic.length,
   });
-  expect(classification.counts.noMochaCoverage).toBe(32);
-  expect(classification.counts.mochaAlreadyGreen).toBe(145);
-  expect(classification.counts.nonDeterministic).toBe(38);
-  for (const key of classification.nonDeterministic) {
+  expect(classification.counts.noMochaCoverage).toBe(66);
+  expect(classification.counts.mochaAlreadyGreen).toBe(111);
+  expect(classification.counts.seededDeterministic).toBe(38);
+  for (const key of classification.seededDeterministic) {
     expect(
       key.startsWith('random(') || key.startsWith('randomInt(') || key.startsWith('pickRandom(')
     ).toBe(true);
@@ -200,6 +201,176 @@ const MOCHA_NEVER_CALLS_THIS_SHAPE: ReadonlyArray<{ key: string; file: string; n
     file: 'test/unit-tests/expression/function/evaluate.test.js',
     note: 'no Matrix+Map',
   },
+  {
+    key: 'evaluate(Array,Object)',
+    file: 'test/unit-tests/expression/function/evaluate.test.js',
+    note: 'Array forms have no scope argument; Object scopes are string-only',
+  },
+  {
+    key: 'evaluate(Matrix,Object)',
+    file: 'test/unit-tests/expression/function/evaluate.test.js',
+    note: 'Matrix forms have no scope argument',
+  },
+  {
+    key: 'median(Matrix,number)',
+    file: 'test/unit-tests/function/statistics/median.test.js',
+    note: '`median([], 2)` is an Array dim; Matrix is called with no dimension',
+  },
+  {
+    key: 'parse(Array,Object)',
+    file: 'test/unit-tests/expression/function/parse.test.js',
+    note: 'parse(Array) and parse(string, Object); never Array+Object',
+  },
+  {
+    key: 'parse(Matrix,Object)',
+    file: 'test/unit-tests/expression/parse.test.js',
+    note: 'parse(Matrix) has no options object',
+  },
+  {
+    key: 'prod(Matrix,number)',
+    file: 'test/unit-tests/function/statistics/prod.test.js',
+    note: '`prod([], 2)` is an Array dim; Matrix is called with no dimension',
+  },
+  {
+    key: 'rationalize(Node,boolean)',
+    file: 'test/unit-tests/function/algebra/rationalize.test.js',
+    note: 'the boolean detailed flag is always passed with an Object scope',
+  },
+  {
+    key: 'setDifference(Array,Matrix)',
+    file: 'test/unit-tests/function/set/setDifference.test.js',
+    note: 'Array,Array and Matrix,Matrix only',
+  },
+  {
+    key: 'setDifference(Matrix,Array)',
+    file: 'test/unit-tests/function/set/setDifference.test.js',
+    note: 'no mixed Matrix+Array',
+  },
+  {
+    key: 'setIntersect(Array,Matrix)',
+    file: 'test/unit-tests/function/set/setIntersect.test.js',
+    note: 'Array,Array and Matrix,Matrix only',
+  },
+  {
+    key: 'setIntersect(Matrix,Array)',
+    file: 'test/unit-tests/function/set/setIntersect.test.js',
+    note: 'no mixed Matrix+Array',
+  },
+  {
+    key: 'setIsSubset(Array,Matrix)',
+    file: 'test/unit-tests/function/set/setIsSubset.test.js',
+    note: 'the file never constructs a Matrix',
+  },
+  {
+    key: 'setIsSubset(Matrix,Array)',
+    file: 'test/unit-tests/function/set/setIsSubset.test.js',
+    note: 'the file never constructs a Matrix',
+  },
+  {
+    key: 'setIsSubset(Matrix,Matrix)',
+    file: 'test/unit-tests/function/set/setIsSubset.test.js',
+    note: 'the file never constructs a Matrix',
+  },
+  {
+    key: 'setSize(Matrix)',
+    file: 'test/unit-tests/function/set/setSize.test.js',
+    note: 'Array only; no Matrix',
+  },
+  {
+    key: 'setSize(Matrix,boolean)',
+    file: 'test/unit-tests/function/set/setSize.test.js',
+    note: 'the unique flag is Array-only',
+  },
+  {
+    key: 'setSymDifference(Array,Matrix)',
+    file: 'test/unit-tests/function/set/setSymDifference.test.js',
+    note: 'Array,Array and Matrix,Matrix only',
+  },
+  {
+    key: 'setSymDifference(Matrix,Array)',
+    file: 'test/unit-tests/function/set/setSymDifference.test.js',
+    note: 'no mixed Matrix+Array',
+  },
+  {
+    key: 'setUnion(Array,Matrix)',
+    file: 'test/unit-tests/function/set/setUnion.test.js',
+    note: 'Array,Array and Matrix,Matrix only',
+  },
+  {
+    key: 'setUnion(Matrix,Array)',
+    file: 'test/unit-tests/function/set/setUnion.test.js',
+    note: 'no mixed Matrix+Array',
+  },
+  {
+    key: 'solveODE(function,Array,BigNumber)',
+    file: 'test/unit-tests/function/numeric/solveODE.test.js',
+    note: '`bignumber(tspan)` stays an Array of BigNumbers, not a scalar BigNumber y0',
+  },
+  {
+    key: 'solveODE(function,Array,BigNumber,Object)',
+    file: 'test/unit-tests/function/numeric/solveODE.test.js',
+    note: 'no scalar BigNumber y0 with options',
+  },
+  {
+    key: 'solveODE(function,Array,Unit)',
+    file: 'test/unit-tests/function/numeric/solveODE.test.js',
+    note: 'unit spans are Arrays of Units, not a scalar Unit y0',
+  },
+  {
+    key: 'solveODE(function,Array,Unit,Object)',
+    file: 'test/unit-tests/function/numeric/solveODE.test.js',
+    note: 'no scalar Unit y0 with options',
+  },
+  {
+    key: 'solveODE(function,Array,number,Object)',
+    file: 'test/unit-tests/function/numeric/solveODE.test.js',
+    note: 'scalar y0 is called without options; options are called with an Array y0',
+  },
+  {
+    key: 'solveODE(function,Matrix,BigNumber)',
+    file: 'test/unit-tests/function/numeric/solveODE.test.js',
+    note: 'no Matrix span with a scalar BigNumber y0',
+  },
+  {
+    key: 'solveODE(function,Matrix,BigNumber,Object)',
+    file: 'test/unit-tests/function/numeric/solveODE.test.js',
+    note: 'no Matrix span with a scalar BigNumber y0 and options',
+  },
+  {
+    key: 'solveODE(function,Matrix,Matrix,Object)',
+    file: 'test/unit-tests/function/numeric/solveODE.test.js',
+    note: 'Matrix,Matrix is called without an options object',
+  },
+  {
+    key: 'solveODE(function,Matrix,Unit)',
+    file: 'test/unit-tests/function/numeric/solveODE.test.js',
+    note: 'no Matrix span with a scalar Unit y0',
+  },
+  {
+    key: 'solveODE(function,Matrix,Unit,Object)',
+    file: 'test/unit-tests/function/numeric/solveODE.test.js',
+    note: 'no Matrix span with a scalar Unit y0 and options',
+  },
+  {
+    key: 'solveODE(function,Matrix,number)',
+    file: 'test/unit-tests/function/numeric/solveODE.test.js',
+    note: 'scalar y0 is paired with an Array span, not a Matrix span',
+  },
+  {
+    key: 'solveODE(function,Matrix,number,Object)',
+    file: 'test/unit-tests/function/numeric/solveODE.test.js',
+    note: 'no Matrix span with a scalar number y0 and options',
+  },
+  {
+    key: 'sort(Matrix,function)',
+    file: 'test/unit-tests/function/matrix/sort.test.js',
+    note: 'a compare function is Array-only; Matrix is called with no compare',
+  },
+  {
+    key: 'sort(Matrix,string)',
+    file: 'test/unit-tests/function/matrix/sort.test.js',
+    note: "'asc'/'desc'/'natural' is Array-only",
+  },
 ];
 
 it('does not file mocha-untested operand shapes as mochaAlreadyGreen', () => {
@@ -222,11 +393,7 @@ type Outcome =
   | { ok: true; value: string; signature: string | undefined }
   | { ok: false; name: string; message: string; signature: string | undefined };
 
-function call(
-  surface: typeof mathjs | typeof compat | typeof compat.default,
-  name: string,
-  args: unknown[]
-): Outcome {
+function call(surface: object, name: string, args: unknown[]): Outcome {
   const fn: unknown = Reflect.get(surface, name);
   if (typeof fn !== 'function') throw new Error(`Missing function ${name}`);
   const signature = surface === mathjs ? oracleSignature(fn, args) : undefined;
@@ -252,6 +419,8 @@ it('witnesses every signature key whose mocha file never calls that form', () =>
   const addScalars = (left: number, right: number) => left + right;
   const compareNumbers = (left: number, right: number) => left - right;
   const scope = () => new Map<string, number>([['x', 2]]);
+  const ode = (_t: number, y: number) => y;
+  const span = [0, 0.05] as const;
   const cases: Array<{
     key: string;
     name: string;
@@ -417,6 +586,176 @@ it('witnesses every signature key whose mocha file never calls that form', () =>
       name: 'simplify',
       args: (lib) => [lib.parse('x + 1'), scope(), {}],
     },
+    {
+      key: 'Array,Object',
+      name: 'evaluate',
+      args: () => [['x+1'], { x: 2 }],
+    },
+    {
+      key: 'Matrix,Object',
+      name: 'evaluate',
+      args: (lib) => [lib.matrix(['x+1']), { x: 2 }],
+    },
+    {
+      key: 'Matrix,number',
+      name: 'median',
+      args: (lib) => [lib.matrix([1, 2, 3]), 0],
+    },
+    {
+      key: 'Array,Object',
+      name: 'parse',
+      args: () => [['1+1'], {}],
+    },
+    {
+      key: 'Matrix,Object',
+      name: 'parse',
+      args: (lib) => [lib.matrix(['1+1']), {}],
+    },
+    {
+      key: 'Matrix,number',
+      name: 'prod',
+      args: (lib) => [lib.matrix([1, 2, 3]), 0],
+    },
+    {
+      key: 'Node,boolean',
+      name: 'rationalize',
+      args: (lib) => [lib.parse('x+1'), true],
+    },
+    {
+      key: 'Array,Matrix',
+      name: 'setDifference',
+      args: (lib) => [[1, 2, 3], lib.matrix([3, 4])],
+    },
+    {
+      key: 'Matrix,Array',
+      name: 'setDifference',
+      args: (lib) => [lib.matrix([1, 2, 3]), [3, 4]],
+    },
+    {
+      key: 'Array,Matrix',
+      name: 'setIntersect',
+      args: (lib) => [[1, 2, 3], lib.matrix([3, 4])],
+    },
+    {
+      key: 'Matrix,Array',
+      name: 'setIntersect',
+      args: (lib) => [lib.matrix([1, 2, 3]), [3, 4]],
+    },
+    {
+      key: 'Array,Matrix',
+      name: 'setIsSubset',
+      args: (lib) => [[1, 2], lib.matrix([1, 2, 3])],
+    },
+    {
+      key: 'Matrix,Array',
+      name: 'setIsSubset',
+      args: (lib) => [lib.matrix([1, 2]), [1, 2, 3]],
+    },
+    {
+      key: 'Matrix,Matrix',
+      name: 'setIsSubset',
+      args: (lib) => [lib.matrix([1, 2]), lib.matrix([1, 2, 3])],
+    },
+    {
+      key: 'Matrix',
+      name: 'setSize',
+      args: (lib) => [lib.matrix([1, 1, 2])],
+    },
+    {
+      key: 'Matrix,boolean',
+      name: 'setSize',
+      args: (lib) => [lib.matrix([1, 1, 2]), true],
+    },
+    {
+      key: 'Array,Matrix',
+      name: 'setSymDifference',
+      args: (lib) => [[1, 2, 3], lib.matrix([3, 4])],
+    },
+    {
+      key: 'Matrix,Array',
+      name: 'setSymDifference',
+      args: (lib) => [lib.matrix([1, 2, 3]), [3, 4]],
+    },
+    {
+      key: 'Array,Matrix',
+      name: 'setUnion',
+      args: (lib) => [[1, 2], lib.matrix([2, 3])],
+    },
+    {
+      key: 'Matrix,Array',
+      name: 'setUnion',
+      args: (lib) => [lib.matrix([1, 2]), [2, 3]],
+    },
+    {
+      key: 'function,Array,BigNumber',
+      name: 'solveODE',
+      args: (lib) => [ode, span, lib.bignumber(1)],
+    },
+    {
+      key: 'function,Array,BigNumber,Object',
+      name: 'solveODE',
+      args: (lib) => [ode, span, lib.bignumber(1), {}],
+    },
+    {
+      key: 'function,Array,Unit',
+      name: 'solveODE',
+      args: (lib) => [ode, span, lib.unit(1, 's')],
+    },
+    {
+      key: 'function,Array,Unit,Object',
+      name: 'solveODE',
+      args: (lib) => [ode, span, lib.unit(1, 's'), {}],
+    },
+    {
+      key: 'function,Array,number,Object',
+      name: 'solveODE',
+      args: () => [ode, span, 1, {}],
+    },
+    {
+      key: 'function,Matrix,BigNumber',
+      name: 'solveODE',
+      args: (lib) => [ode, lib.matrix(span), lib.bignumber(1)],
+    },
+    {
+      key: 'function,Matrix,BigNumber,Object',
+      name: 'solveODE',
+      args: (lib) => [ode, lib.matrix(span), lib.bignumber(1), {}],
+    },
+    {
+      key: 'function,Matrix,Matrix,Object',
+      name: 'solveODE',
+      args: (lib) => [ode, lib.matrix(span), lib.matrix([1]), {}],
+    },
+    {
+      key: 'function,Matrix,Unit',
+      name: 'solveODE',
+      args: (lib) => [ode, lib.matrix(span), lib.unit(1, 's')],
+    },
+    {
+      key: 'function,Matrix,Unit,Object',
+      name: 'solveODE',
+      args: (lib) => [ode, lib.matrix(span), lib.unit(1, 's'), {}],
+    },
+    {
+      key: 'function,Matrix,number',
+      name: 'solveODE',
+      args: (lib) => [ode, lib.matrix(span), 1],
+    },
+    {
+      key: 'function,Matrix,number,Object',
+      name: 'solveODE',
+      args: (lib) => [ode, lib.matrix(span), 1, {}],
+    },
+    {
+      key: 'Matrix,function',
+      name: 'sort',
+      args: (lib) => [lib.matrix([5, 10, 1]), compareNumbers],
+    },
+    {
+      key: 'Matrix,string',
+      name: 'sort',
+      args: (lib) => [lib.matrix([5, 10, 1]), 'asc'],
+    },
   ];
   expect(cases.map((entry) => `${entry.name}(${entry.key})`).sort()).toEqual(
     [...classification.noMochaCoverage].sort()
@@ -449,11 +788,104 @@ it('witnesses every signature key whose mocha file never calls that form', () =>
   }
 });
 
-it('matches mathjs 15.3.0 on a seeded random* draw (those keys are deterministic)', () => {
+it('matches mathjs 15.3.0 on every seeded random* signature key', () => {
   const seed = { randomSeed: 'wp1-challenge' };
-  const oracle = mathjs.create(mathjs.all, seed);
-  const named = compat.create(compat.all, seed);
-  expect(named.random()).toBe(oracle.random());
-  expect(named.randomInt(1, 100)).toBe(oracle.randomInt(1, 100));
-  expect(named.pickRandom([1, 2, 3, 4, 5])).toBe(oracle.pickRandom([1, 2, 3, 4, 5]));
+  const possibles = [1, 2, 3];
+  const weights = [1, 1, 1];
+  const cases: Array<{
+    key: string;
+    name: 'random' | 'randomInt' | 'pickRandom';
+    args: (lib: SweepLib) => unknown[];
+  }> = [
+    { key: '', name: 'random', args: () => [] },
+    { key: 'number', name: 'random', args: () => [4] },
+    { key: 'number,number', name: 'random', args: () => [1, 4] },
+    { key: 'Array', name: 'random', args: () => [[2, 2]] },
+    { key: 'Matrix', name: 'random', args: (lib) => [lib.matrix([2, 2])] },
+    { key: 'Array,number', name: 'random', args: () => [[2], 3] },
+    { key: 'Array,number,number', name: 'random', args: () => [[2], 1, 4] },
+    { key: 'Matrix,number', name: 'random', args: (lib) => [lib.matrix([2]), 3] },
+    { key: 'Matrix,number,number', name: 'random', args: (lib) => [lib.matrix([2]), 1, 4] },
+    { key: '', name: 'randomInt', args: () => [] },
+    { key: 'number', name: 'randomInt', args: () => [5] },
+    { key: 'number,number', name: 'randomInt', args: () => [1, 5] },
+    { key: 'bigint', name: 'randomInt', args: () => [10n] },
+    { key: 'bigint,bigint', name: 'randomInt', args: () => [1n, 8n] },
+    { key: 'Array', name: 'randomInt', args: () => [[2]] },
+    { key: 'Array,number', name: 'randomInt', args: () => [[2], 4] },
+    { key: 'Array,number,number', name: 'randomInt', args: () => [[2], 1, 4] },
+    { key: 'Matrix', name: 'randomInt', args: (lib) => [lib.matrix([2])] },
+    { key: 'Matrix,number', name: 'randomInt', args: (lib) => [lib.matrix([2]), 4] },
+    { key: 'Matrix,number,number', name: 'randomInt', args: (lib) => [lib.matrix([2]), 1, 4] },
+    { key: 'Array', name: 'pickRandom', args: () => [possibles] },
+    { key: 'Array,number', name: 'pickRandom', args: () => [possibles, 2] },
+    { key: 'Array,Array', name: 'pickRandom', args: () => [possibles, weights] },
+    { key: 'Array,Object', name: 'pickRandom', args: () => [possibles, { number: 1 }] },
+    { key: 'Array,number,Array', name: 'pickRandom', args: () => [possibles, 1, weights] },
+    { key: 'Array,Array,number', name: 'pickRandom', args: () => [possibles, weights, 1] },
+    { key: 'Array,Matrix', name: 'pickRandom', args: (lib) => [possibles, lib.matrix(weights)] },
+    {
+      key: 'Array,Matrix,number',
+      name: 'pickRandom',
+      args: (lib) => [possibles, lib.matrix(weights), 1],
+    },
+    {
+      key: 'Array,number,Matrix',
+      name: 'pickRandom',
+      args: (lib) => [possibles, 1, lib.matrix(weights)],
+    },
+    { key: 'Matrix', name: 'pickRandom', args: (lib) => [lib.matrix(possibles)] },
+    { key: 'Matrix,number', name: 'pickRandom', args: (lib) => [lib.matrix(possibles), 1] },
+    { key: 'Matrix,Array', name: 'pickRandom', args: (lib) => [lib.matrix(possibles), weights] },
+    {
+      key: 'Matrix,Array,number',
+      name: 'pickRandom',
+      args: (lib) => [lib.matrix(possibles), weights, 1],
+    },
+    {
+      key: 'Matrix,Matrix',
+      name: 'pickRandom',
+      args: (lib) => [lib.matrix(possibles), lib.matrix(weights)],
+    },
+    {
+      key: 'Matrix,Matrix,number',
+      name: 'pickRandom',
+      args: (lib) => [lib.matrix(possibles), lib.matrix(weights), 1],
+    },
+    {
+      key: 'Matrix,Object',
+      name: 'pickRandom',
+      args: (lib) => [lib.matrix(possibles), { number: 1 }],
+    },
+    {
+      key: 'Matrix,number,Array',
+      name: 'pickRandom',
+      args: (lib) => [lib.matrix(possibles), 1, weights],
+    },
+    {
+      key: 'Matrix,number,Matrix',
+      name: 'pickRandom',
+      args: (lib) => [lib.matrix(possibles), 1, lib.matrix(weights)],
+    },
+  ];
+  expect(cases.map((entry) => `${entry.name}(${entry.key})`).sort()).toEqual(
+    [...classification.seededDeterministic].sort()
+  );
+  for (const entry of cases) {
+    const oracle = mathjs.create(mathjs.all, seed);
+    const named = compat.create(compat.all, seed);
+    const instance = compat.create(compat.all, seed);
+    const oracleArgs = entry.args(oracle as unknown as SweepLib);
+    const label = `${entry.name}(${entry.key})`;
+    expect(oracleSignature(Reflect.get(oracle, entry.name), oracleArgs), label).toBe(entry.key);
+    const outcomes = [oracle, named, instance].map((surface, index) =>
+      call(
+        surface,
+        entry.name,
+        index === 0 ? oracleArgs : entry.args(surface as unknown as SweepLib)
+      )
+    );
+    expect(outcomes[1], label).toEqual({ ...outcomes[0], signature: undefined });
+    expect(outcomes[2], label).toEqual({ ...outcomes[0], signature: undefined });
+  }
 });
