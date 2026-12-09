@@ -495,12 +495,6 @@ class CompatBigNumber extends NativeBigNumber {
     return new Ctor(remainder);
   }
 
-  /** Apply the shim's string syntax at the native factory's parsing boundary. */
-  static parseCompatString(value: string, parse: (text: string) => NativeBigNumber) {
-    const parsed = parseDecimalArgument(value, parse, this);
-    return new this(parsed.isZero() && hasNegativeZeroInput(value) ? '-0' : parsed);
-  }
-
   declare sd: CompatBigNumber['precision'];
 
   /** Count significant digits with Decimal's optional 0/1 or boolean flag. */

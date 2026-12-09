@@ -35,12 +35,7 @@ import {
  * conflicts with the active typed implementations.
  */
 
-import {
-  factoryScope,
-  parseBigNumberString,
-  registerCompatFactoryTypes,
-  type TypedBuilder,
-} from './scope.js';
+import { factoryScope, registerCompatFactoryTypes, type TypedBuilder } from './scope.js';
 import { replacer, replaceJsonPrimitive } from '../utils/json-replacer.js';
 import type { ConfigOptions } from '../core/config.js';
 import { DimensionError } from '../error/DimensionError.js';
@@ -2297,22 +2292,12 @@ const createSelectedBignumber = /* #__PURE__ */ factory(
     BigNumber,
   }: {
     typed: TypedBuilder;
-    BigNumber: typeof CoreBigNumber & {
-      parseCompatString?: (value: string, parse: typeof parseBigNumberString) => CoreBigNumber;
-    };
+    BigNumber: typeof CoreBigNumber;
   }) =>
     typed('bignumber', {
       '': () => new BigNumber(0),
       number: (value: number) => new BigNumber(String(value)),
-      string: (value: string) => {
-        if (BigNumber.parseCompatString)
-          return BigNumber.parseCompatString(value, parseBigNumberString);
-        const parsed = parseBigNumberString(value);
-        // String(parsed) drops the sign of zero. The constructor keeps '-0'.
-        return new BigNumber(
-          parsed.isZero() && value.trimStart().startsWith('-') ? '-0' : parsed.toString()
-        );
-      },
+      string: (value: string) => new BigNumber(value),
       BigNumber: (value: CoreBigNumber) => value,
       bigint: (value: bigint) => new BigNumber(String(value)),
       Unit: typed.referToSelf(
