@@ -133,14 +133,14 @@ export const csc = mathTyped('csc', {
   ...fractionAsNumberRow(),
   number: (a: number): number => 1 / Math.sin(a),
   Complex: (a: Complex): Complex => a.sin().inverse(),
-  BigNumber: (a: BigNumber): BigNumber => BigNumber.fromNumber(1).divide(a.sin()),
+  BigNumber: (a: BigNumber): BigNumber => new BigNumber(1).divide(a.sin()),
   Unit: (a: UnitInstance): number | Complex | BigNumber =>
     trigFromAngleUnit(
       a,
       'csc',
       (x) => 1 / Math.sin(x),
       (z) => z.sin().inverse(),
-      (x) => BigNumber.fromNumber(1).divide(x.sin())
+      (x) => new BigNumber(1).divide(x.sin())
     ),
 
   Float64Array: (a: Float64Array): Float64Array =>
@@ -156,14 +156,14 @@ export const sec = mathTyped('sec', {
   ...fractionAsNumberRow(),
   number: (a: number): number => 1 / Math.cos(a),
   Complex: (a: Complex): Complex => a.cos().inverse(),
-  BigNumber: (a: BigNumber): BigNumber => BigNumber.fromNumber(1).divide(a.cos()),
+  BigNumber: (a: BigNumber): BigNumber => new BigNumber(1).divide(a.cos()),
   Unit: (a: UnitInstance): number | Complex | BigNumber =>
     trigFromAngleUnit(
       a,
       'sec',
       (x) => 1 / Math.cos(x),
       (z) => z.cos().inverse(),
-      (x) => BigNumber.fromNumber(1).divide(x.cos())
+      (x) => new BigNumber(1).divide(x.cos())
     ),
 
   Float64Array: (a: Float64Array): Float64Array =>
@@ -179,14 +179,14 @@ export const cot = mathTyped('cot', {
   ...fractionAsNumberRow(),
   number: (a: number): number => 1 / Math.tan(a),
   Complex: (a: Complex): Complex => a.tan().inverse(),
-  BigNumber: (a: BigNumber): BigNumber => BigNumber.fromNumber(1).divide(a.tan()),
+  BigNumber: (a: BigNumber): BigNumber => new BigNumber(1).divide(a.tan()),
   Unit: (a: UnitInstance): number | Complex | BigNumber =>
     trigFromAngleUnit(
       a,
       'cot',
       (x) => 1 / Math.tan(x),
       (z) => z.tan().inverse(),
-      (x) => BigNumber.fromNumber(1).divide(x.tan())
+      (x) => new BigNumber(1).divide(x.tan())
     ),
 
   Float64Array: (a: Float64Array): Float64Array =>
@@ -269,7 +269,7 @@ export const acsc = mathTyped('acsc', {
   // At 0, asin(1/0) = asin(∞ + ∞i); elsewhere `acsc` stays finite where 1/a overflows.
   Complex: (a: Complex): Complex => (a.re === 0 && a.im === 0 ? a.inverse().asin() : a.acsc()),
   // BigNumber: acsc(a) = asin(1/a) — matches the forward csc's BigNumber path.
-  BigNumber: (a: BigNumber): BigNumber => BigNumber.fromNumber(1).divide(a).asin(),
+  BigNumber: (a: BigNumber): BigNumber => new BigNumber(1).divide(a).asin(),
   'Array | Matrix': unaryCollection({
     real: (x) => Math.asin(1 / x),
     inRealDomain: staysRealAbsAtLeastOne,
@@ -285,7 +285,7 @@ export const asec = mathTyped('asec', {
   number: (a: number): number | Complex => asecReal(a),
   Complex: (a: Complex): Complex => (a.re === 0 && a.im === 0 ? a.inverse().acos() : a.asec()),
   // BigNumber: asec(a) = acos(1/a).
-  BigNumber: (a: BigNumber): BigNumber => BigNumber.fromNumber(1).divide(a).acos(),
+  BigNumber: (a: BigNumber): BigNumber => new BigNumber(1).divide(a).acos(),
   'Array | Matrix': unaryCollection({
     real: (x) => Math.acos(1 / x),
     inRealDomain: staysRealAbsAtLeastOne,
@@ -301,7 +301,7 @@ export const acot = mathTyped('acot', {
   number: (a: number): number => Math.atan(1 / a),
   Complex: (a: Complex): Complex => a.inverse().atan(),
   // BigNumber: acot(a) = atan(1/a).
-  BigNumber: (a: BigNumber): BigNumber => BigNumber.fromNumber(1).divide(a).atan(),
+  BigNumber: (a: BigNumber): BigNumber => new BigNumber(1).divide(a).atan(),
   'Array | Matrix': unaryCollection({ real: (x) => Math.atan(1 / x) }),
 }) as PublicAcot;
 
@@ -416,7 +416,7 @@ function checkedRealList(xs: readonly unknown[]): (number | BigNumber)[] {
   // through the conversion (`hypot(3n, 4n, 5n)` is a BigNumber): a bigint array threw (#1878).
   return xs.map((x) => {
     if (typeof x === 'number' || x instanceof BigNumber) return x;
-    if (typeof x === 'bigint') return BigNumber.fromBigInt(x);
+    if (typeof x === 'bigint') return new BigNumber(x);
     if (isFraction(x)) return BigNumber.fromFraction(x);
     throw new TypeError('hypot: expects number, BigNumber, bigint or Fraction values');
   });

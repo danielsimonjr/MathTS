@@ -9,7 +9,7 @@ import { BigNumber, SQUARES_SAFE_MIN } from '@danielsimonjr/mathts-core';
  * An infinite value gives Infinity, also with a NaN. Else a NaN value gives NaN (#1259).
  */
 export function bigHypot(values: readonly (number | BigNumber)[]): BigNumber {
-  return BigNumber.hypotN(values.map((v) => (typeof v === 'number' ? BigNumber.fromNumber(v) : v)));
+  return BigNumber.hypotN(values.map((v) => (typeof v === 'number' ? new BigNumber(v) : v)));
 }
 
 /** True when a sum of p-th powers of numbers did not overflow and did not lose digits (#1255). */

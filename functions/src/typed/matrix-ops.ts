@@ -1093,7 +1093,7 @@ export const pinv = mathTyped('pinv', {
   // The pseudo-inverse of a nonzero scalar is its reciprocal; of zero, zero (mathjs). Each
   // scalar type keeps its type, so BigNumber and Fraction stay exact.
   number: (x: number): number => (x === 0 ? 0 : 1 / x),
-  BigNumber: (x: BigNumber): BigNumber => (x.isZero() ? x : BigNumber.fromNumber(1).divide(x)),
+  BigNumber: (x: BigNumber): BigNumber => (x.isZero() ? x : new BigNumber(1).divide(x)),
   Fraction: (x: Fraction): Fraction => (x.isZero() ? x : x.inverse()),
   Complex: complexPseudoInverse,
   // A native DenseMatrix goes to the SVD path. A boxed matrix (from `matrix()`) of numbers goes

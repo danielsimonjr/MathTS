@@ -40,6 +40,7 @@ interface BigNumberType {
   div(n: number | BigNumberType): BigNumberType;
   ln(): BigNumberType;
   exp(): BigNumberType;
+  acos(): BigNumberType;
   /** The decimal exponent of the leading digit. */
   readonly e: number;
   toNumber(): number;
@@ -47,6 +48,7 @@ interface BigNumberType {
 }
 
 interface BigNumberConstructor extends PrecisionClass {
+  new (value: number | bigint): BigNumberType;
   fromNumber(n: number): BigNumberType;
   fromBigInt(n: bigint): BigNumberType;
   piAt(): BigNumberType;
@@ -181,12 +183,12 @@ export const createGamma = /* #__PURE__ */ factory(
         if (n.isNaN()) return n;
         if (n.isInteger()) {
           return n.isNegative() || n.isZero()
-            ? BigNumber.fromNumber(Infinity)
+            ? new BigNumber(Infinity)
             : bigFactorial(exactPredecessor(n));
         }
 
         if (!n.isFinite()) {
-          return BigNumber.fromNumber(n.isNegative() ? NaN : Infinity);
+          return new BigNumber(n.isNegative() ? NaN : Infinity);
         }
 
         return n.isNegative() ? reflectedGamma(n) : shiftedGamma(n);
@@ -202,7 +204,7 @@ export const createGamma = /* #__PURE__ */ factory(
      */
     function exactPredecessor(n: BigNumberType): BigNumberType {
       const value = n.toNumber();
-      return Number.isSafeInteger(value) ? BigNumber.fromNumber(value - 1) : n.sub(1);
+      return Number.isSafeInteger(value) ? new BigNumber(value - 1) : n.sub(1);
     }
 
     /**
@@ -263,9 +265,9 @@ export const createGamma = /* #__PURE__ */ factory(
       ).e;
       const extra = integerDigits + Math.max(0, -distanceExponent);
       return atWorkPrecision(BigNumber, precision + STIRLING_GUARD_DIGITS + extra, () => {
-        const pi = BigNumber.piAt();
+        const pi = new BigNumber(-1).acos();
         const sine = pi.mul(x).sin();
-        return pi.div(sine.mul(shiftedGamma(BigNumber.fromNumber(1).sub(x))));
+        return pi.div(sine.mul(shiftedGamma(new BigNumber(1).sub(x))));
       });
     }
 
@@ -287,16 +289,17 @@ export const createGamma = /* #__PURE__ */ factory(
       const tangent = tangentNumbers(termLimit);
       let converged = false;
       const result = atWorkPrecision(BigNumber, workPrecision, () => {
-        let lnFactorial = n.mul(n.ln()).sub(n).add(BigNumber.piAt().mul(2).mul(n).ln().div(2));
-        const inverse = BigNumber.fromNumber(1).div(n);
+        let lnFactorial = n
+          .mul(n.ln())
+          .sub(n)
+          .add(new BigNumber(-1).acos().mul(2).mul(n).ln().div(2));
+        const inverse = new BigNumber(1).div(n);
         const inverseSquare = inverse.mul(inverse);
         let power = inverse; // n^-(2k - 1)
         for (let k = 1; k <= termLimit; k++) {
           const scale = 4n ** BigInt(k);
           const divisor = scale * (scale - 1n) * BigInt(2 * k - 1);
-          const term = BigNumber.fromBigInt(tangent[k])
-            .div(BigNumber.fromBigInt(divisor))
-            .mul(power);
+          const term = new BigNumber(tangent[k]).div(new BigNumber(divisor)).mul(power);
           lnFactorial = k % 2 === 1 ? lnFactorial.add(term) : lnFactorial.sub(term);
           if (term.e < -(precision + STIRLING_GUARD_DIGITS)) {
             converged = true;
@@ -321,12 +324,12 @@ export const createGamma = /* #__PURE__ */ factory(
     function bigFactorial(n: BigNumberType): BigNumberType {
       const nNum = n.toNumber();
       if (nNum < 8) {
-        return BigNumber.fromNumber([1, 1, 2, 6, 24, 120, 720, 5040][nNum]);
+        return new BigNumber([1, 1, 2, 6, 24, 120, 720, 5040][nNum]);
       }
 
       // An n above the range of a number has an n! far above every exponent bound. The loop below
       // would not end, and the Stirling table would have no size.
-      if (!Number.isFinite(nNum)) return BigNumber.fromNumber(Infinity);
+      if (!Number.isFinite(nNum)) return new BigNumber(Infinity);
 
       // Above the Stirling limit the product of nNum terms is too slow (n = 1e9 never returned,
       // #1115), and the exact product has far more digits than the precision anyway.
@@ -338,7 +341,7 @@ export const createGamma = /* #__PURE__ */ factory(
       // The guard digits hold the factor of one step and the rounding error of the nNum steps.
       const guardDigits = String(nNum).length + 10;
       return atWorkPrecision(BigNumber, BigNumber.precision + guardDigits, () => {
-        let prod = BigNumber.fromNumber(1);
+        let prod = new BigNumber(1);
         for (let k = 2; k <= nNum; k++) {
           prod = prod.mul(k);
         }
@@ -360,7 +363,7 @@ export const createSelectedGamma = /* #__PURE__ */ factory(
     return typed(name, {
       ...gamma.signatures,
       BigNumber: (value: BigNumberType) => {
-        if (value.isNaN()) return BigNumber.fromNumber(Infinity);
+        if (value.isNaN()) return new BigNumber(Infinity);
         if (value.isFinite() && !value.isInteger()) throw new Error('Integer BigNumber expected');
         const precision = BigNumber.precision;
         if (config.precision === undefined || config.precision === precision)
