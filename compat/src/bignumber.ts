@@ -1182,11 +1182,15 @@ function isPublishedDecimal(value: object): value is typeof CompatBigNumber {
  * @returns The function callers import as `BigNumber`.
  */
 export function exposeDecimalConstructor(Ctor: typeof CompatBigNumber): typeof CompatBigNumber {
+  let published: typeof CompatBigNumber | undefined;
   function Decimal(value?: ConstructorParameters<typeof CompatBigNumber>[0]): CompatBigNumber {
     const args = arguments.length === 0 ? [] : [value];
     if (!new.target) return Reflect.construct(Decimal, args) as CompatBigNumber;
     const target = new.target === Decimal ? Ctor : new.target;
-    return Reflect.construct(Ctor, args, target) as CompatBigNumber;
+    const instance = Reflect.construct(Ctor, args, target) as CompatBigNumber;
+    // decimal.js writes `this.constructor = Decimal` on every instance, including subclasses.
+    Object.assign(instance, { constructor: published ?? Decimal });
+    return instance;
   }
   for (const key of DECIMAL_STATIC_ORDER) {
     const descriptor = decimalStaticDescriptor(Ctor, key);
@@ -1212,7 +1216,7 @@ export function exposeDecimalConstructor(Ctor: typeof CompatBigNumber): typeof C
   if (!isPublishedDecimal(shell)) {
     throw new Error('BigNumber constructor is missing Decimal statics');
   }
-  const published = shell;
+  published = shell;
   const syncedSettings = new Set<string>([
     'precision',
     'rounding',
@@ -1249,6 +1253,7 @@ export function exposeDecimalConstructor(Ctor: typeof CompatBigNumber): typeof C
       value: exposed,
     });
   }
+  published = exposed;
   return exposed;
 }
 

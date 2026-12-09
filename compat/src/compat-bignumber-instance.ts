@@ -286,11 +286,8 @@ export function createInstanceBigNumberClass(
     constructor(...args: ConstructorParameters<typeof CompatBigNumber>) {
       readPrecision();
       super(...args);
-      Reflect.set(
-        this,
-        'constructor',
-        new.target.prototype === Decimal.prototype ? Callable : new.target
-      );
+      // decimal.js always assigns the Decimal constructor, not the subclass.
+      Reflect.set(this, 'constructor', Callable);
     }
   }
   factory_compatBridge.installDecimalConstructorSettings(

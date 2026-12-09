@@ -196,6 +196,18 @@ export function withMatrixOwnership<T extends abstract new (...args: never[]) =>
   }
   const shell = Object.defineProperties(constructor.bind(undefined), descriptors) as T;
   Object.setPrototypeOf(shell, Object.getPrototypeOf(constructor));
+  // mathjs assigns these helpers on the constructor (enumerable). They live on
+  // the bridge class, so a bound shell would otherwise only inherit them.
+  for (const key of ['_forEachRow', '_swapRows']) {
+    const method = Reflect.get(constructor, key);
+    if (typeof method !== 'function' || Object.hasOwn(shell, key)) continue;
+    Object.defineProperty(shell, key, {
+      value: method,
+      enumerable: true,
+      writable: true,
+      configurable: true,
+    });
+  }
   // The bridge class accepts compat matrices. This constructor must not: `instanceof`
   // here is the prototype chain, so another factory's matrices stay out.
   Object.defineProperty(shell, Symbol.hasInstance, {

@@ -125,6 +125,7 @@ export function ownMatrixResults(
         return result;
       },
       configurable: true,
+      enumerable: true,
       writable: true,
     });
   }
@@ -805,7 +806,7 @@ export function wrapCompatDenseMatrixClass(
   setFunctionMetadata(Wrapped, 'name', 'DenseMatrix');
   Object.defineProperty(Wrapped, 'length', { value: 2 });
   Object.defineProperty(Wrapped, MATRIX_RESULT_PROTOTYPE, { value: wrapperProto });
-  ownMatrixResults(Wrapped, NativeDense, wrapperProto, ['diagonal', 'fromNative']);
+  ownMatrixResults(Wrapped, NativeDense, wrapperProto, ['diagonal']);
   const nativeCreate = (NativeDense.prototype as { create: unknown }).create as (
     this: MatrixLike,
     data: unknown,
