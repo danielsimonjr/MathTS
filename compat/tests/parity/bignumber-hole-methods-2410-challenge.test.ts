@@ -115,7 +115,14 @@ const CHALLENGE_PROBES: readonly ChallengeProbe[] = [
     run: (x) => x.toFixed(5),
   },
   { label: 'F6: toExponential(-1)', run: (x) => x.toExponential(-1) },
-  { label: 'F6: toPrecision(0)', values: [2, -2, -5, '1e30'], run: (x) => x.toPrecision(0) },
+  {
+    label: 'F6: toPrecision(0)',
+    values: [2, -2, -5, '1e30'],
+    run: (x) => {
+      const invalidDigits = 0;
+      return x.toPrecision(invalidDigits);
+    },
+  },
   {
     label: 'F7: cmp(holed)',
     run: (x, factory) => x.cmp(makeHoled(factory, 2)),
