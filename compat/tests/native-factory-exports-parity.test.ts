@@ -1119,8 +1119,8 @@ describe('native compatibility dependency bundles', () => {
     if (compat.isBigNumber(result) && oracle.isBigNumber(reference)) {
       expect(reference.eq(result.toString())).toBe(true);
     } else if (compat.isFraction(result) && oracle.isFraction(reference)) {
-      expect(result.numerator).toBe(reference.s * reference.n);
-      expect(result.denominator).toBe(reference.d);
+      expect(result.s * result.n).toBe(reference.s * reference.n);
+      expect(result.d).toBe(reference.d);
     } else if (compat.isComplex(result) && oracle.isComplex(reference)) {
       expect([result.re, result.im]).toEqual([reference.re, reference.im]);
     } else {

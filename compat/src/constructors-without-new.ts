@@ -67,20 +67,26 @@ export function namedMatrixTarget<T extends abstract new (...args: never[]) => o
   native: T,
   configurablePrototype = false
 ): T {
-  const descriptors = Object.getOwnPropertyDescriptors(native);
   const prototype = Object.create(native.prototype);
   Object.defineProperty(prototype, 'isMatrix', {
     get(): boolean {
       return this === prototype;
     },
   });
-  descriptors.prototype.value = prototype;
-  // A non-configurable `prototype` cannot be replaced later. The named dense
-  // constructor needs to point `prototype` at the compatibility result object.
-  if (configurablePrototype && descriptors.prototype) {
-    descriptors.prototype.configurable = true;
-  }
-  return Object.defineProperties(native.bind(undefined), descriptors) as unknown as T;
+  // Copying the class descriptors would publish factory statics mathjs does not
+  // have (`zeros`, `fromArray`, `fromDense`, …) as own properties.
+  const shell = native.bind(undefined);
+  // A bound class keeps the superclass as [[Prototype]] (`Matrix`). mathjs uses
+  // Function.prototype, which also hides the native factory statics.
+  Object.setPrototypeOf(shell, Function.prototype);
+  Object.defineProperty(shell, 'name', { value: native.name, configurable: true });
+  Object.defineProperty(shell, 'prototype', {
+    value: prototype,
+    writable: true,
+    enumerable: false,
+    configurable: configurablePrototype,
+  });
+  return shell as unknown as T;
 }
 
 /** Expose MathJS arity without changing the native function or its dispatch. */

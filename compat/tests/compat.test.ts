@@ -6,6 +6,7 @@
 
 import { describe, it, expect } from 'vitest';
 import * as mathjs from 'mathjs';
+import { DenseMatrix as NativeDenseMatrix } from '@danielsimonjr/mathts-matrix';
 import {
   create,
   all,
@@ -141,29 +142,29 @@ describe('@danielsimonjr/mathts-compat', () => {
       const f = fraction(1, 2) as MathjsFraction;
 
       expect(f).toBeInstanceOf(Fraction);
-      expect(f.numerator).toBe(1n);
-      expect(f.denominator).toBe(2n);
+      expect(f.s * f.n).toBe(1n);
+      expect(f.d).toBe(2n);
     });
 
     it('should create fraction from string', () => {
       const f = fraction('3/4') as MathjsFraction;
 
-      expect(f.numerator).toBe(3n);
-      expect(f.denominator).toBe(4n);
+      expect(f.s * f.n).toBe(3n);
+      expect(f.d).toBe(4n);
     });
 
     it('should create fraction from number', () => {
       const f = fraction(0.5) as MathjsFraction;
 
-      expect(f.numerator).toBe(1n);
-      expect(f.denominator).toBe(2n);
+      expect(f.s * f.n).toBe(1n);
+      expect(f.d).toBe(2n);
     });
 
     it('should return zero fraction for zero', () => {
       const f = fraction(0) as MathjsFraction;
 
-      expect(f.numerator).toBe(0n);
-      expect(f.denominator).toBe(1n);
+      expect(f.s * f.n).toBe(0n);
+      expect(f.d).toBe(1n);
     });
   });
 
@@ -369,7 +370,7 @@ describe('@danielsimonjr/mathts-compat', () => {
     });
 
     it('isBigNumber_() should detect BigNumber', () => {
-      expect(isBigNumber_(BigNumber.fromNumber(5))).toBe(true);
+      expect(isBigNumber_(new BigNumber(5))).toBe(true);
       expect(isBigNumber_(5)).toBe(false);
     });
 
@@ -379,7 +380,7 @@ describe('@danielsimonjr/mathts-compat', () => {
     });
 
     it('isMatrix() should detect matrices', () => {
-      expect(isMatrix(DenseMatrix.zeros(2, 2))).toBe(true);
+      expect(isMatrix(new NativeDenseMatrix(2, 2))).toBe(true);
       expect(isMatrix([[1, 2]])).toBe(false);
     });
   });

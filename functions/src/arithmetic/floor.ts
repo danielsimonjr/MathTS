@@ -55,7 +55,7 @@ interface FloorDependencies extends FloorNumberDependencies {
 const name = 'floor';
 const dependencies = ['typed', 'config', 'round', 'matrix', 'isZero', 'zeros', 'DenseMatrix'];
 
-const bigTen = BigNumber.fromNumber(10);
+const bigTen = new BigNumber(10);
 
 export const createFloorNumber = /* #__PURE__ */ factory(
   name,

@@ -28,21 +28,24 @@ Re-probe of the rows issue #2432 left after WP3 (`c48488706`) against pinned mat
 
 ## After
 
-| Row                                                                    | named                                     | default | create(all) | mathjs               |
-| ---------------------------------------------------------------------- | ----------------------------------------- | ------- | ----------- | -------------------- |
-| `getPrototypeOf(DenseMatrix.prototype) === Matrix.prototype`           | T                                         | T       | T           | T                    |
-| `getPrototypeOf(SparseMatrix.prototype) === Matrix.prototype`          | T                                         | T       | T           | T                    |
-| Dense/Sparse prototype own names                                       | T                                         | T       | T           | T                    |
-| Foreign `create(all)` matrix `instanceof` the other factory's `Matrix` | F                                         | —       | F           | F                    |
-| Same-factory `instanceof Matrix` / `DenseMatrix`                       | T                                         | T       | T           | T                    |
-| Complex / Fraction foreign `instanceof`                                | T                                         | —       | T           | T                    |
-| BigNumber / Unit foreign `instanceof`                                  | F                                         | —       | F           | F                    |
-| BigNumber writable `prototype` and static own names                    | T                                         | T       | T           | T                    |
-| BigNumber `[[Prototype]]`                                              | native helpers, then `Function.prototype` | same    | same        | `Function.prototype` |
-| Fraction static and prototype own names                                | T                                         | T       | T           | T                    |
+| Row                                                                    | named                | default | create(all) | mathjs               |
+| ---------------------------------------------------------------------- | -------------------- | ------- | ----------- | -------------------- |
+| `getPrototypeOf(DenseMatrix.prototype) === Matrix.prototype`           | T                    | T       | T           | T                    |
+| `getPrototypeOf(SparseMatrix.prototype) === Matrix.prototype`          | T                    | T       | T           | T                    |
+| Dense/Sparse prototype own names                                       | T                    | T       | T           | T                    |
+| Foreign `create(all)` matrix `instanceof` the other factory's `Matrix` | F                    | —       | F           | F                    |
+| Same-factory `instanceof Matrix` / `DenseMatrix`                       | T                    | T       | T           | T                    |
+| Complex / Fraction foreign `instanceof`                                | T                    | —       | T           | T                    |
+| BigNumber / Unit foreign `instanceof`                                  | F                    | —       | F           | F                    |
+| BigNumber writable `prototype` and static own names                    | T                    | T       | T           | T                    |
+| BigNumber `[[Prototype]]`                                              | `Function.prototype` | same    | same        | `Function.prototype` |
+| Fraction static and prototype own names                                | T                    | T       | T           | T                    |
+| Fraction `[[Prototype]]` of `.prototype`                               | `Object.prototype`   | same    | same        | `Object.prototype`   |
+| Named Dense/Sparse own static names and descriptor flags               | T                    | T       | T           | T                    |
+| `create(all)` dense/sparse `prototype` writable                        | T                    | T       | T           | T                    |
 
 Native MathTS matrices (no compat wrapper brand) remain `instanceof` the named `Matrix`. A matrix built by another compat factory does not.
 
-## Left as the native class surface
+## Native class surface
 
-Named `DenseMatrix` / `SparseMatrix` still own factory statics mathjs does not (`zeros`, `ones`, `diag`, and the sparse validators). `create(all)` dense/sparse constructors are classes, so `prototype` is non-writable, and mathjs keeps a few non-enumerable helpers (`_swapRows`, sparse `_forEachRow`). Those are outside the audited #2432 table. Subclass construction stays on the class constructors.
+Native `DenseMatrix` / `SparseMatrix` (the matrix package) still own `zeros`, `fromArray`, `fromDense`, and the other factory statics. The compat named export and `create(all)` do not: their own static names, descriptor flags, and `[[Prototype]]` (`Function.prototype`) match mathjs 15.3.0. `_swapRows` and sparse `_forEachRow` are own enumerable data properties, as on mathjs. `prototype` is writable. Subclass construction still uses the published constructors. `fromNumber` remains on the native BigNumber class and is not reachable from the published Decimal constructor.

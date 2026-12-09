@@ -462,8 +462,8 @@ describe('named compatibility function imports', () => {
     const input = -Math.sqrt(10);
     const expected = oracle.fraction(input);
     for (const actual of [fraction(input), math.fraction(input), selected.fraction(input)]) {
-      expect(actual.numerator).toBe(expected.s * expected.n);
-      expect(actual.denominator).toBe(expected.d);
+      expect(actual.s * actual.n).toBe(expected.s * expected.n);
+      expect(actual.d).toBe(expected.d);
     }
     expect(String(math.evaluate('fraction(sqrt(10))'))).toBe(
       String(oracle.evaluate('fraction(sqrt(10))'))
@@ -494,8 +494,8 @@ describe('named compatibility function imports', () => {
       const named = fraction(text);
       const evaluated = math.evaluate(`fraction("${text}")`) as typeof named;
       for (const actual of [named, selected.fraction(text), evaluated]) {
-        expect(actual.numerator).toBe(expected.s * expected.n);
-        expect(actual.denominator).toBe(expected.d);
+        expect(actual.s * actual.n).toBe(expected.s * expected.n);
+        expect(actual.d).toBe(expected.d);
       }
     }
     expect(() => fraction('1e4')).toThrow();

@@ -186,7 +186,9 @@ export function withMatrixOwnership<T extends abstract new (...args: never[]) =>
         ? base
         : (Object.create(base) as object);
   const descriptors = Object.getOwnPropertyDescriptors(constructor);
-  descriptors.prototype.value = prototype;
+  // A class `prototype` is non-writable. mathjs 15.3.0 constructors are functions,
+  // so this property stays writable, non-enumerable, and non-configurable.
+  delete descriptors.prototype;
   const diagonal = descriptors.diagonal;
   if (typeof diagonal?.value === 'function') {
     const method = diagonal.value;
@@ -194,8 +196,19 @@ export function withMatrixOwnership<T extends abstract new (...args: never[]) =>
       return ownCompatMatrixResult(Reflect.apply(method, this, args), owned);
     };
   }
-  const shell = Object.defineProperties(constructor.bind(undefined), descriptors) as T;
-  Object.setPrototypeOf(shell, Object.getPrototypeOf(constructor));
+  const shell = constructor.bind(undefined) as T;
+  // `prototype` is installed before the copied statics so own-key order matches
+  // mathjs: length, name, prototype, then diagonal / fromJSON / the helpers.
+  Object.defineProperty(shell, 'prototype', {
+    value: prototype,
+    writable: true,
+    enumerable: false,
+    configurable: false,
+  });
+  Object.defineProperties(shell, descriptors);
+  // Native factory statics (`zeros`, `fromArray`, …) stay on the bridge class.
+  // mathjs 15.3.0's [[Prototype]] is Function.prototype, so they are not visible here.
+  Object.setPrototypeOf(shell, Function.prototype);
   // mathjs assigns these helpers on the constructor (enumerable). They live on
   // the bridge class, so a bound shell would otherwise only inherit them.
   for (const key of ['_forEachRow', '_swapRows']) {

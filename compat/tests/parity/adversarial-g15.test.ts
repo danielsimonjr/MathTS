@@ -147,9 +147,9 @@ describe('G15 compat: ConstantNode.toString under number: "Fraction" (#1586)', (
   });
 
   it('F3 evaluate("1/3 + 1/4") stays the Fraction 7/12 (value must not change)', () => {
-    const value = compat(cfg).evaluate('1/3 + 1/4') as { numerator: bigint; denominator: bigint };
-    expect(value.numerator).toBe(7n);
-    expect(value.denominator).toBe(12n);
+    const value = compat(cfg).evaluate('1/3 + 1/4') as { s: bigint; n: bigint; d: bigint };
+    expect(value.s * value.n).toBe(7n);
+    expect(value.d).toBe(12n);
   });
 });
 

@@ -1198,20 +1198,16 @@ export function exposeDecimalConstructor(Ctor: typeof CompatBigNumber): typeof C
     Object.defineProperty(Decimal, key, { ...descriptor, enumerable: true });
   }
   Decimal.prototype = Ctor.prototype;
-  // Native decimal helpers (fromNumber, ln2At, …) are not part of the mathjs
-  // static list. Keep them off the own-name list, one step above Function.prototype.
-  const nativeStatics = Object.create(Function.prototype);
-  let owner: object | null = Ctor;
-  while (owner !== null && owner !== Function.prototype) {
-    for (const key of Reflect.ownKeys(owner)) {
-      if (key === 'prototype' || key === 'length' || key === 'name') continue;
-      if (Object.hasOwn(Decimal, key) || Object.hasOwn(nativeStatics, key)) continue;
-      const descriptor = Object.getOwnPropertyDescriptor(owner, key);
-      if (descriptor) Object.defineProperty(nativeStatics, key, descriptor);
-    }
-    owner = objectPrototype(owner);
+  // decimal.js and mathjs 15.3.0 use Function.prototype. Native helpers
+  // (`fromNumber`, `ln2At`, …) stay on the implementation class, which is not
+  // on this chain, so they are not visible through the published constructor.
+  // Symbol keys (the per-instance precision reader) are not string own names.
+  for (const key of Reflect.ownKeys(Ctor)) {
+    if (typeof key !== 'symbol' || Object.hasOwn(Decimal, key)) continue;
+    const descriptor = Object.getOwnPropertyDescriptor(Ctor, key);
+    if (descriptor) Object.defineProperty(Decimal, key, descriptor);
   }
-  Object.setPrototypeOf(Decimal, nativeStatics);
+  Object.setPrototypeOf(Decimal, Function.prototype);
   const shell = Decimal;
   if (!isPublishedDecimal(shell)) {
     throw new Error('BigNumber constructor is missing Decimal statics');

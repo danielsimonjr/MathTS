@@ -242,18 +242,19 @@ describe('#1779 fraction helpers and edge cases', () => {
     expect(mapped.size()).toEqual([2, 2]);
   });
 
-  it('covers MathjsFraction numerator, denominator, equals, and multiply', () => {
+  it('covers fraction.js sign, denominator, equals, and mul', () => {
     const f = math.fraction(-3, 4);
-    expect(f.numerator).toBe(-3n);
-    expect(f.denominator).toBe(4n);
+    expect(f.s * f.n).toBe(-3n);
+    expect(f.d).toBe(4n);
+    expect(Reflect.get(f, 'numerator')).toBeUndefined();
     const fCompat = f as MathjsFraction & {
       equals(y: unknown): boolean;
-      multiply(y: unknown): MathjsFraction;
+      mul(y: unknown): MathjsFraction;
     };
     expect(fCompat.equals(new CoreFraction(-3, 4))).toBe(true);
     expect(fCompat.equals(new CoreFraction(1, 4))).toBe(false);
     expect(fCompat.equals({ invalid: true })).toBe(false);
-    equalFraction(fCompat.multiply(math.fraction(2, 3)), new FractionJS(-1, 2));
+    equalFraction(fCompat.mul(math.fraction(2, 3)), new FractionJS(-1, 2));
   });
 
   it('covers equal, unary predicates, fix, and multiplyScalar on fractions', () => {

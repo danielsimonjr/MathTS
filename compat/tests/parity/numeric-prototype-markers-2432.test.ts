@@ -52,9 +52,9 @@ it('matches ordered MathJS Fraction and BigNumber metadata on their public proto
     const candidateCtor = asFunction(candidate, 'BigNumber');
     const oracleCtor = asFunction(oracle, 'BigNumber');
     expect(Object.getPrototypeOf(oracleCtor)).toBe(Function.prototype);
-    // Native helpers stay on the parent so they are callable and absent from the own-name list.
-    expect(Object.getPrototypeOf(Object.getPrototypeOf(candidateCtor))).toBe(Function.prototype);
-    expect(typeof Reflect.get(candidateCtor, 'fromNumber')).toBe('function');
+    expect(Object.getPrototypeOf(candidateCtor)).toBe(Function.prototype);
+    expect(Reflect.get(candidateCtor, 'fromNumber')).toBeUndefined();
+    expect(Reflect.get(oracleCtor, 'fromNumber')).toBeUndefined();
     expect(Object.getOwnPropertyDescriptor(candidateCtor, 'prototype')?.writable).toBe(
       Object.getOwnPropertyDescriptor(oracleCtor, 'prototype')?.writable
     );
@@ -73,11 +73,15 @@ it('matches ordered MathJS Fraction and BigNumber metadata on their public proto
     expect(ownNames(Reflect.get(candidateCtor, 'prototype'), 'Fraction.prototype')).toEqual(
       ownNames(Reflect.get(oracleCtor, 'prototype'), 'Fraction.prototype')
     );
+    expect(Object.getPrototypeOf(Reflect.get(candidateCtor, 'prototype'))).toBe(Object.prototype);
+    expect(Object.getPrototypeOf(Reflect.get(oracleCtor, 'prototype'))).toBe(Object.prototype);
     const value = Reflect.construct(candidateCtor, [1, 2]);
     const oracleValue = Reflect.construct(oracleCtor, [1, 2]);
-    expect(Reflect.get(value, 'numerator')).toBe(1n);
-    expect(Reflect.get(value, 'denominator')).toBe(2n);
-    const product = Reflect.apply(Reflect.get(value, 'multiply'), value, [value]);
+    expect(Reflect.get(value, 'numerator')).toBeUndefined();
+    expect(Reflect.get(oracleValue, 'numerator')).toBeUndefined();
+    expect(Reflect.get(value, 'n')).toBe(1n);
+    expect(Reflect.get(value, 'd')).toBe(2n);
+    const product = Reflect.apply(Reflect.get(value, 'mul'), value, [value]);
     const oracleProduct = Reflect.apply(Reflect.get(oracleValue, 'mul'), oracleValue, [
       oracleValue,
     ]);

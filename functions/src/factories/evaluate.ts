@@ -294,13 +294,13 @@ const preciseConstants: Record<string, () => BigNumber> = {
   pi: () => BigNumber.piAt(),
   π: () => BigNumber.piAt(),
   tau: () => BigNumber.piAt().multiply(2),
-  phi: () => BigNumber.fromNumber(5).sqrt().add(1).divide(2),
-  SQRT2: () => BigNumber.fromNumber(2).sqrt(),
-  SQRT1_2: () => BigNumber.fromNumber(0.5).sqrt(),
+  phi: () => new BigNumber(5).sqrt().add(1).divide(2),
+  SQRT2: () => new BigNumber(2).sqrt(),
+  SQRT1_2: () => new BigNumber(0.5).sqrt(),
   LN2: () => BigNumber.ln2At(),
   LN10: () => BigNumber.ln10At(),
-  LOG2E: () => BigNumber.fromNumber(1).divide(BigNumber.ln2At()),
-  LOG10E: () => BigNumber.fromNumber(1).divide(BigNumber.ln10At()),
+  LOG2E: () => new BigNumber(1).divide(BigNumber.ln2At()),
+  LOG10E: () => new BigNumber(1).divide(BigNumber.ln10At()),
 };
 
 /** Compute a constant with guard digits under the evaluator's live precision. */

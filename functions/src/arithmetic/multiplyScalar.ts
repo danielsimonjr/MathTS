@@ -7,6 +7,11 @@ interface HasMulMethod {
   mul(other: unknown): unknown;
 }
 
+interface FractionMul {
+  mul(other: unknown): { div(value: unknown): unknown };
+  multiply?(other: unknown): unknown;
+}
+
 interface HasTimesMethod {
   times(other: unknown): unknown;
 }
@@ -53,8 +58,12 @@ export const createMultiplyScalar = /* #__PURE__ */ factory(
         return x * y;
       },
 
-      'Fraction, Fraction': function (x: HasMulMethod, y: HasMulMethod): unknown {
-        return x.mul(y);
+      'Fraction, Fraction': function (
+        x: FractionMul,
+        y: { n?: bigint; numerator?: bigint; denominator?: bigint }
+      ): unknown {
+        if (typeof x.mul !== 'function') return x.multiply?.(y);
+        return typeof y.n === 'bigint' ? x.mul(y) : x.mul(y.numerator).div(y.denominator);
       },
 
       'number | Fraction | BigNumber | Complex, Unit': (

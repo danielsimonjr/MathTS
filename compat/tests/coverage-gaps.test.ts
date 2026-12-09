@@ -9,6 +9,8 @@
 
 import { describe, it, expect } from 'vitest';
 import * as mathjs from 'mathjs';
+import { BigNumber } from '@danielsimonjr/mathts-core';
+import { DenseMatrix, SparseMatrix } from '@danielsimonjr/mathts-matrix';
 import {
   fraction,
   bignumber,
@@ -17,9 +19,6 @@ import {
   det,
   size,
   Fraction,
-  BigNumber,
-  DenseMatrix,
-  SparseMatrix,
   isMatrix,
   type MathjsFraction,
 } from '../src/index.js';
@@ -29,8 +28,8 @@ describe('factory pass-through (mathjs returns the same instance)', () => {
     const original = new Fraction(3, 7) as MathjsFraction;
     const f = fraction(original) as MathjsFraction;
     expect(f).toBe(original);
-    expect(f.numerator).toBe(3n);
-    expect(f.denominator).toBe(7n);
+    expect(f.s * f.n).toBe(3n);
+    expect(f.d).toBe(7n);
   });
 
   it('bignumber() returns the same CompatBigNumber instance unchanged', () => {

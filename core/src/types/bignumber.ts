@@ -682,7 +682,12 @@ export class BigNumber implements MathTSValue {
    * Create from a fraction as numerator / denominator, rounded to the configured precision
    * (#1117). The numerator carries the sign; the denominator is positive.
    */
-  static fromFraction(f: { numerator: bigint; denominator: bigint }): BigNumber {
+  static fromFraction(
+    f: { numerator: bigint; denominator: bigint } | { n: bigint; d: bigint; s?: bigint }
+  ): BigNumber {
+    if ('n' in f) {
+      return BigNumber.fromBigInt(f.s === -1n ? -f.n : f.n).divide(BigNumber.fromBigInt(f.d));
+    }
     return BigNumber.fromBigInt(f.numerator).divide(BigNumber.fromBigInt(f.denominator));
   }
 

@@ -242,4 +242,56 @@ describe('WP3b challenge vs mathjs 15.3.0', () => {
       expect(call(actual, 'add', [revived, revived])).toBeTruthy();
     }
   });
+
+  it('BigNumber [[Prototype]] is Function.prototype, like mathjs', () => {
+    for (const [actual, expected] of [namedPair, createdPair]) {
+      const Ctor = asFunction(Reflect.get(actual, 'BigNumber'), 'BigNumber');
+      const Oracle = asFunction(Reflect.get(expected, 'BigNumber'), 'BigNumber');
+      expect(Object.getPrototypeOf(Ctor)).toBe(Function.prototype);
+      expect(Object.getPrototypeOf(Oracle)).toBe(Function.prototype);
+      expect(Reflect.get(Ctor, 'fromNumber')).toBeUndefined();
+      expect(Reflect.get(Oracle, 'fromNumber')).toBeUndefined();
+    }
+  });
+
+  it('named DenseMatrix and SparseMatrix own static names match mathjs', () => {
+    for (const name of ['DenseMatrix', 'SparseMatrix']) {
+      const left = asFunction(Reflect.get(namedPair[0], name), name);
+      const right = asFunction(Reflect.get(namedPair[1], name), name);
+      expect(Object.getOwnPropertyNames(left)).toEqual(Object.getOwnPropertyNames(right));
+      expect(Object.getPrototypeOf(left)).toBe(Function.prototype);
+      expect(Object.getPrototypeOf(right)).toBe(Function.prototype);
+      for (const key of Object.getOwnPropertyNames(right)) {
+        expect(flags(left, key)).toEqual(flags(right, key));
+      }
+    }
+  });
+
+  it('create(all) matrix prototype is writable like mathjs', () => {
+    for (const name of ['DenseMatrix', 'SparseMatrix', 'Matrix']) {
+      const left = asFunction(Reflect.get(createdPair[0], name), name);
+      const right = asFunction(Reflect.get(createdPair[1], name), name);
+      expect(Object.getOwnPropertyDescriptor(left, 'prototype')?.writable).toBe(true);
+      expect(flags(left, 'prototype')).toEqual(flags(right, 'prototype'));
+      expect(Object.getPrototypeOf(left)).toBe(Function.prototype);
+    }
+  });
+
+  it('Fraction.prototype [[Prototype]] is Object.prototype and numerator is absent', () => {
+    for (const [actual, expected] of [namedPair, createdPair]) {
+      const Ctor = asFunction(Reflect.get(actual, 'Fraction'), 'Fraction');
+      const Oracle = asFunction(Reflect.get(expected, 'Fraction'), 'Fraction');
+      expect(Object.getPrototypeOf(Ctor.prototype)).toBe(Object.prototype);
+      expect(Object.getPrototypeOf(Oracle.prototype)).toBe(Object.prototype);
+      const left = construct(actual, 'Fraction', [1, 2]);
+      const right = construct(expected, 'Fraction', [1, 2]);
+      expect(Reflect.get(left, 'numerator')).toBeUndefined();
+      expect(Reflect.get(right, 'numerator')).toBeUndefined();
+      expect(Reflect.get(left, 'denominator')).toBeUndefined();
+      expect(Reflect.get(left, 'multiply')).toBeUndefined();
+      expect(Reflect.get(right, 'multiply')).toBeUndefined();
+      expect(Reflect.get(left, 'n')).toBe(Reflect.get(right, 'n'));
+      expect(Reflect.get(left, 'd')).toBe(Reflect.get(right, 'd'));
+    }
+  });
 });
