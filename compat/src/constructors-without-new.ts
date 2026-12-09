@@ -64,7 +64,8 @@ function getArityProperty(target: object, key: PropertyKey, receiver: unknown): 
 
 /** Give an overloaded named matrix a public brand without modifying the native prototype. */
 export function namedMatrixTarget<T extends abstract new (...args: never[]) => object>(
-  native: T
+  native: T,
+  configurablePrototype = false
 ): T {
   const descriptors = Object.getOwnPropertyDescriptors(native);
   const prototype = Object.create(native.prototype);
@@ -74,6 +75,11 @@ export function namedMatrixTarget<T extends abstract new (...args: never[]) => o
     },
   });
   descriptors.prototype.value = prototype;
+  // A non-configurable `prototype` cannot be replaced later. The named dense
+  // constructor needs to point `prototype` at the compatibility result object.
+  if (configurablePrototype && descriptors.prototype) {
+    descriptors.prototype.configurable = true;
+  }
   return Object.defineProperties(native.bind(undefined), descriptors) as unknown as T;
 }
 

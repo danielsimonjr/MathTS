@@ -972,7 +972,9 @@ function unitAddSub(a: unknown, b: unknown, op: ScalarOp): unknown {
   }
   const res = ua.clone();
   res.value = op(ua.value, ub.value);
-  res._exactSI = undefined;
+  // The compatibility unit class has no `_exactSI` own name. Writing `undefined`
+  // would create one. The exact-scale class already has the name; clear it.
+  if (Object.hasOwn(res, '_exactSI')) res._exactSI = undefined;
   return res;
 }
 

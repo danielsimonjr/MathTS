@@ -968,6 +968,33 @@ export class BridgeSparseMatrix {
   ) {
     this._construct(data);
     this.zero = sparseZeroFor(this._datatype);
+    // mathjs 15.3.0 assigns these as own enumerable properties, in this order.
+    // `isZero` / `isZero_Full` used to live only on the prototype, so
+    // `Object.keys` omitted them, and a result matrix did not deep-equal a
+    // matrix built with `new SparseMatrix`. The values are the ones this
+    // constructor already stored.
+    const ownKeys = [
+      '_values',
+      '_index',
+      '_ptr',
+      '_datatype',
+      'zero',
+      'isZero',
+      '_size',
+      'isZero_Full',
+    ] as const;
+    const saved = ownKeys.map((key) => this[key]);
+    for (const key of ownKeys) {
+      if (Object.hasOwn(this, key)) delete this[key];
+    }
+    for (let i = 0; i < ownKeys.length; i++) {
+      Object.defineProperty(this, ownKeys[i], {
+        value: saved[i],
+        writable: true,
+        enumerable: true,
+        configurable: true,
+      });
+    }
   }
 
   private _construct(

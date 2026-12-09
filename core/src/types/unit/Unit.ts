@@ -521,6 +521,16 @@ const buildUnitClass =
      * @param value - Optional. A value like 5.2
      * @param valuelessUnit - A unit without value. Can have prefix, like "cm"
      */
+    // The compatibility class (`useExactScales === false`) must not grow the own
+    // names `cycles` and `_exactSI`. mathjs 15.3.0 has neither. The exact-scale
+    // class still stores both. Readers treat a missing value like `undefined`.
+    function storeExactSI(unit: UnitInstance, exact: UnitInstance['_exactSI']): void {
+      if (useExactScales) unit._exactSI = exact;
+    }
+    function storeCycles(unit: UnitInstance, cycles: number): void {
+      if (useExactScales) unit.cycles = cycles;
+    }
+
     const Unit = function (
       this: UnitInstance,
       value?: Numeric | null,
@@ -547,7 +557,7 @@ const buildUnitClass =
       // The justification behind this is that if the constructor is explicitly called,
       // the caller wishes the units to be returned exactly as supplied.
       this.skipAutomaticSimplification = skipAutomaticSimplificationDefault;
-      this.cycles = 0;
+      storeCycles(this, 0);
 
       if (valuelessUnit === undefined) {
         this.units = [];
@@ -572,11 +582,6 @@ const buildUnitClass =
       // ratio once instead of rounding through an SI double. The normalized value is that
       // quantity rounded once (what _normalize gives), so the scale and product are built once.
       setReading(this, value);
-      if (!useExactScales) {
-        // The compatibility factory keeps conversion state off the public enumeration.
-        const hidden = { enumerable: false };
-        Object.defineProperties(this, { cycles: hidden, _exactSI: hidden });
-      }
     } as unknown as UnitConstructor;
 
     /**
@@ -593,15 +598,16 @@ const buildUnitClass =
         useExactScales && typeof reading === 'bigint'
           ? (new Fraction(reading, 1n) as unknown as Numeric)
           : reading;
-      unit._exactSI = undefined;
+      storeExactSI(unit, undefined);
       const hasLogarithmicUnit = unit.units.some((u) => u.unit.logarithmic !== undefined);
       const scale =
         !hasLogarithmicUnit && Number.isFinite(value) && value !== 0 && unit.units.length > 0
           ? unit.exactScale()
           : null;
       if (scale !== null) {
-        unit._exactSI = multiplyExactScales(exactScaleOf(value as number), scale);
-        unit.value = roundExactScale(unit._exactSI);
+        const exactReading = multiplyExactScales(exactScaleOf(value as number), scale);
+        storeExactSI(unit, exactReading);
+        unit.value = roundExactScale(exactReading);
       } else {
         unit.value = unit._normalize(value);
       }
@@ -1290,8 +1296,8 @@ const buildUnitClass =
       unit.skipAutomaticSimplification = this.skipAutomaticSimplification;
 
       unit.value = clone(this.value);
-      unit._exactSI = this._exactSI;
-      unit.cycles = this.cycles;
+      storeExactSI(unit, this._exactSI);
+      storeCycles(unit, this.cycles);
       unit.dimensions = this.dimensions.slice(0);
       unit.units = [];
       for (let i = 0; i < this.units.length; i++) {
@@ -1542,7 +1548,7 @@ const buildUnitClass =
           if (typeof value === 'number' && value === exactSiNumber) {
             return roundExactScale(divideExactScales(this._exactSI, scale));
           }
-          this._exactSI = undefined;
+          storeExactSI(this, undefined);
         }
         const exact = applyExactScale(value, scale, true);
         if (exact !== undefined) return exact;
@@ -1843,7 +1849,7 @@ const buildUnitClass =
       }
       const res = this.clone();
       res.value = addScalar(this.value, other.value);
-      res._exactSI = undefined;
+      storeExactSI(res, undefined);
       return res;
     };
 
@@ -1926,18 +1932,19 @@ const buildUnitClass =
         const exactProduct =
           readingScale === null ? exactOperandProduct(this, _other, other, false) : undefined;
         if (readingScale !== null && typeof _other === 'number') {
-          res._exactSI = multiplyExactScales(exactScaleOf(_other), readingScale);
-          res.value = roundExactScale(res._exactSI);
+          const exactReading = multiplyExactScales(exactScaleOf(_other), readingScale);
+          storeExactSI(res, exactReading);
+          res.value = roundExactScale(exactReading);
         } else if (exactProduct !== undefined) {
-          res._exactSI = exactProduct;
+          storeExactSI(res, exactProduct);
           res.value = roundExactScale(exactProduct);
         } else {
           res.value = multiplyScalar(valThis!, valOther!);
-          res._exactSI = undefined;
+          storeExactSI(res, undefined);
         }
       } else {
         res.value = null;
-        res._exactSI = undefined;
+        storeExactSI(res, undefined);
       }
 
       if (isUnit(_other)) {
@@ -2008,18 +2015,19 @@ const buildUnitClass =
         const exactQuotient =
           otherScale === null ? exactOperandProduct(this, _other, other, true) : undefined;
         if (exactThis !== undefined && otherScale !== null) {
-          res._exactSI = divideExactScales(exactThis, otherScale);
-          res.value = roundExactScale(res._exactSI);
+          const exactReading = divideExactScales(exactThis, otherScale);
+          storeExactSI(res, exactReading);
+          res.value = roundExactScale(exactReading);
         } else if (exactQuotient !== undefined) {
-          res._exactSI = exactQuotient;
+          storeExactSI(res, exactQuotient);
           res.value = roundExactScale(exactQuotient);
         } else {
           res.value = divideScalar(valThis!, valOther!);
-          res._exactSI = undefined;
+          storeExactSI(res, undefined);
         }
       } else {
         res.value = null;
-        res._exactSI = undefined;
+        storeExactSI(res, undefined);
       }
 
       if (isUnit(_other)) {
@@ -2055,7 +2063,7 @@ const buildUnitClass =
 
       if (res.value !== null) {
         res.value = pow(res.value, p);
-        res._exactSI = undefined;
+        storeExactSI(res, undefined);
 
         // only allow numeric output, we don't want to return a Complex number
         // if (!isNumeric(res.value)) {
@@ -2064,7 +2072,7 @@ const buildUnitClass =
         // Update: Complex supported now
       } else {
         res.value = null;
-        res._exactSI = undefined;
+        storeExactSI(res, undefined);
       }
 
       res.skipAutomaticSimplification = false;
@@ -2345,18 +2353,19 @@ const buildUnitClass =
       if (other.value !== null) {
         throw new Error('Cannot convert to a unit with a value');
       }
-      other.cycles = bridge;
+      storeCycles(other, bridge);
 
       if (bridge !== 0) {
         // 1 Hz = 1/s, and 1 Hz = 2π rad/s. The extra angle is one cycle.
         const factor = cyclesToRadians(bridge);
         const exact = liveExactSI(this);
         if (exact) {
-          other._exactSI = multiplyExactScales(exact, factor);
-          other.value = roundExactScale(other._exactSI);
+          const exactReading = multiplyExactScales(exact, factor);
+          storeExactSI(other, exactReading);
+          other.value = roundExactScale(exactReading);
         } else {
           other.value = value === null ? null : multiplyScalar(value, roundExactScale(factor));
-          other._exactSI = undefined;
+          storeExactSI(other, undefined);
         }
         other.fixPrefix = true;
         other.skipAutomaticSimplification = true;
@@ -2376,7 +2385,7 @@ const buildUnitClass =
           logarithmicKindOf(this),
           logarithmicKindOf(other)
         );
-        other._exactSI = liveExactSI(this);
+        storeExactSI(other, liveExactSI(this));
       } else {
         /* Need to adjust value by difference in offset to convert */
         // With exact scales on both units: value + scale_from × offset_from −
@@ -2388,7 +2397,7 @@ const buildUnitClass =
         if (shift !== null && exactSI) {
           const sum = addExactScales(exactSI, shift);
           if (sum !== null) {
-            other._exactSI = sum;
+            storeExactSI(other, sum);
             other.value = roundExactScale(sum);
             other.fixPrefix = true;
             other.skipAutomaticSimplification = true;
@@ -2398,7 +2407,7 @@ const buildUnitClass =
         const shifted = shift === null ? undefined : addExactShift(this, value!, shift);
         if (shifted !== undefined) {
           other.value = shifted;
-          other._exactSI = undefined;
+          storeExactSI(other, undefined);
           other.fixPrefix = true;
           other.skipAutomaticSimplification = true;
           return other;
