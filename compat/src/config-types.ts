@@ -96,4 +96,4 @@ export interface UnitComponent {
   unit: UnitDef;
   prefix: string;
   power: number;
-};
+}
