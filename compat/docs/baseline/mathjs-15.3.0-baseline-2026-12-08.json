@@ -22,7 +22,7 @@
     "passing": 6502,
     "pending": 18,
     "failing": 0,
-    "note": "The passing total sums nine manifests. add.test.js, gcd.test.js and subtract.test.js are in both arithmetic1787 and matrix, so those tests are counted twice in this total.",
+    "note": "6502 - 93 + 63 + 16 + 1 = 6489. 93: add.test.js, gcd.test.js and subtract.test.js (25+34+34) are in both arithmetic1787 and matrix, so the manifest sum counts them twice. 63: resolve.test.js imports simplify.test.js, so the per-file full-tree sum counts those passing tests again. 16: publicUtils1855 greps 4 tests while isolated factory.test.js + map.test.js pass 20. 1: eigs1855 excludes the BigNumber diagonalize case, which passes when the file runs (16 vs 15). Nothing was dropped from the 291 public files.",
     "suites": [
       {
         "name": "algebra1790",
@@ -102,7 +102,10 @@
     "failing": 0,
     "internal": 3,
     "filesOutsideManifests": 0,
-    "durationMs": 129830
+    "durationMs": 129830,
+    "passingIdentity": "6502 - 93 + 63 + 16 + 1 = 6489",
+    "pendingIdentity": "18 manifest pending + 2 factory it.skip omitted from the pinned grep + 1 duplicate simplify skip via resolve.test.js = 21. Not 21 distinct upstream skips.",
+    "eigsBigNumberCase": "excluded from eigs1855 because the upstream comparator walks private BigNumber fields; the case passes in the full-tree file (16 passing vs 15 in the manifest)"
   },
   "pendingTests": [
     {
@@ -4178,10 +4181,14 @@
   "typecheck": {
     "compatTscExit": 0,
     "packedNodeNext": {
+      "status": "not re-run on this SHA",
+      "recordedOn": "5d7a1613af21847217d43ad2b7cb0cd26e2adb1e",
+      "liveGate": false,
       "packages": 24,
       "entryPoints": 34,
       "unexpectedErrors": 0,
-      "callableExportsAsserted": 3973
+      "callableExportsAsserted": 3973,
+      "note": "Planner measurement only. The challenge and the review did not rebuild all 24 packages or re-run consumer-typecheck.mjs. Do not treat 3973 as verified on this docs commit."
     }
   },
   "declarationImportTypeFixture": {
@@ -4212,7 +4219,7 @@
       "SimplifyContext",
       "SymbolNodeCtor"
     ],
-    "reportedAsValueNotType": [
+    "absentTs2614": [
       "BaseUnit",
       "CreateUnitOptions",
       "Distribution",

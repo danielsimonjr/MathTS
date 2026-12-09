@@ -22,7 +22,22 @@ The full-tree command runs every `test/unit-tests/**/*.test.js` file in its own 
 | Pinned manifests (`run-mathjs-unit-oracle.mjs all`, exit 0) |           291 covered, 20 inapplicable, 311 classified |   6,502 |      18 |       0 |
 | Full tree, one process per file (exit 1)                    | 291 ran, 18 static not-applicable, 2 crashed at import |   6,489 |      21 |       0 |
 
-Zero tests failed on either run. The manifest total counts `add.test.js`, `gcd.test.js`, and `subtract.test.js` twice because each file is in both `arithmetic1787` and `matrix`. The full-tree total counts each file once. The full-tree process exits 1 because two private-internals files crash at import (`utils/array.test.js`, `utils/number.test.js`); that exit is the runner rule for a crash, and both files are already on the inapplicable list.
+Zero tests failed on either run. Nothing was dropped from the 291 public files. The 13-test gap is:
+
+`6502 − 93 + 63 + 16 + 1 = 6489`
+
+| Effect                                                                                                               | Tests | Direction                          |
+| -------------------------------------------------------------------------------------------------------------------- | ----: | ---------------------------------- |
+| `add.test.js` / `gcd.test.js` / `subtract.test.js` in both `arithmetic1787` (named) and `matrix` (default): 25+34+34 |    93 | counted twice in the manifest sum  |
+| `resolve.test.js` imports `simplify.test.js`; the per-file full-tree sum counts those passing tests again            |    63 | counted twice in the full-tree sum |
+| `publicUtils1855` greps 4 tests; isolated `factory.test.js` + `map.test.js` pass 3+17 = 20                           |    16 | present only in the full-tree sum  |
+| `eigs1855` excludes "eigs diagonalizes matrix with bigNumber"; the full-tree file reports 16 passing                 |     1 | present only in the full-tree sum  |
+
+That excluded eigs case passes when the file is run. It is not a hidden public-API failure. The exclusion stays because the upstream approximate comparator recurses into private BigNumber fields; `compat/tests/parity/g10-eigs.test.ts` is the public-precision equivalent.
+
+Pending is `18 + 2 + 1 = 21`: the two `factory.test.js` `it.skip` titles are omitted from the pinned grep, and the simplify skip is reported again because `resolve.test.js` imports that file. Full-tree pending 21 is not 21 distinct upstream skips.
+
+The full-tree process exits 1 because two private-internals files crash at import (`utils/array.test.js`, `utils/number.test.js`); that exit is the runner rule for a crash, and both files are already on the inapplicable list. The 3 internal assertions inside `factory.test.js` / `map.test.js` are loader refusals of `isFactory` / `sortFactories` / `assign`.
 
 No file that ran sits outside the nine manifests (`filesOutsideManifests: 0`).
 
@@ -40,11 +55,11 @@ No file that ran sits outside the nine manifests (`filesOutsideManifests: 0`).
 | publicUtils1855 |     2 |       4 |       0 |       0 |
 | unit1784        |     8 |     204 |       1 |       0 |
 
-`eigs1855` excludes the upstream test "eigs diagonalizes matrix with bigNumber". The runner printed: the upstream approximate comparator recurses into private BigNumber representation fields. The public-precision equivalent is `compat/tests/parity/g10-eigs.test.ts`.
+`eigs1855` excludes the upstream test "eigs diagonalizes matrix with bigNumber" (15 passing in the manifest, 16 when the file runs alone). The runner printed: the upstream approximate comparator recurses into private BigNumber representation fields. The case passes against compat. The public-precision equivalent is `compat/tests/parity/g10-eigs.test.ts`.
 
-## Pending tests (21)
+## Pending tests (21 rows, 20 distinct titles)
 
-Each title below was pending in the mocha JSON of that file. Each body in the MathJS 15.3.0 sources is `it.skip`. `resolve.test.js` reports the skipped derivative test because it imports `simplify.test.js`, where that test is defined, so the same skip is listed twice.
+Each title below was pending in the mocha JSON of that file. Each body in the MathJS 15.3.0 sources is `it.skip`. `resolve.test.js` reports the skipped derivative test because it imports `simplify.test.js`, where that test is defined, so the same skip is listed twice. The two `factory.test.js` skips are in the full tree and not in the pinned grep (manifest pending is 18).
 
 | File                                                      | Test                                                                                              | Category              |
 | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | --------------------- |
@@ -120,8 +135,8 @@ A second mocha process was started for every file the suite marked `not-applicab
 ## Types
 
 - `tsc --noEmit` and `tsc -p tsconfig.test.json` in `compat`: exit 0.
-- Packed strict NodeNext consumer (`consumer-typecheck.mjs --module-resolution=NodeNext --skip-build`): 24 packages, 34 entry points, 3,973 callable-export assertions, 0 unexpected errors.
-- Separate import-type scan of the 94 capitalized exports in `mathjs/types/index.d.ts` against local `compat/dist` (`strict`, `skipLibCheck: false`, NodeNext): 45 errors. 23 names are the still-missing public types (`MathJsChain`, `MathJsStatic`, `FormatOptions`, and the rest of `reportedAsValueNotType` in the JSON). 22 further names (`AccessorNodeCtor` and the other constructor aliases) are absent. The packed consumer fixture does not import these names, so it stays green.
+- Packed strict NodeNext consumer (`consumer-typecheck.mjs --module-resolution=NodeNext --skip-build`): the planner recorded 24 packages, 34 entry points, 3,973 callable-export assertions, and 0 unexpected errors on `main` `5d7a1613`. That command was not re-run on this branch (docs-only; the 24-package pack was not rebuilt). It is a historical measurement, not a live gate of this SHA. Re-run it after `bun run build` before treating 3,973 as current.
+- Separate import-type scan of the 94 capitalized exports in `mathjs/types/index.d.ts` against local `compat/dist` (`strict`, `skipLibCheck: false`, NodeNext): 45 errors. 23 names (`absentTs2614` in the JSON) fail with TS2614 "has no exported member". The diagnostic text "Did you mean to use import default" is misleading: those names are absent, not a value/type merge. 22 further names (`AccessorNodeCtor` and the other `*Ctor` / helper aliases, field `absent`) are TS2724 absences. The packed consumer fixture does not import these names.
 
 ## Categories
 
