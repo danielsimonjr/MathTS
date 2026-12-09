@@ -2287,13 +2287,7 @@ function convertUnitValue(
 const createSelectedBignumber = /* #__PURE__ */ factory(
   'bignumber',
   ['typed', 'BigNumber'],
-  ({
-    typed,
-    BigNumber,
-  }: {
-    typed: TypedBuilder;
-    BigNumber: typeof CoreBigNumber;
-  }) =>
+  ({ typed, BigNumber }: { typed: TypedBuilder; BigNumber: typeof CoreBigNumber }) =>
     typed('bignumber', {
       '': () => new BigNumber(0),
       number: (value: number) => new BigNumber(String(value)),
