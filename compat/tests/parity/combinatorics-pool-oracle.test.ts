@@ -273,10 +273,10 @@ it('matches mathjs when a mutated live cell produces a cached zero read on the c
   const expectedCell = expected.stirlingS2(expected.bignumber(3), expected.bignumber(1));
 
   if (typeof actualCell === 'object' && actualCell !== null && 'd' in actualCell) {
-    actualCell.d = [0];
+    Reflect.set(actualCell, 'd', [0]);
   }
   if (typeof expectedCell === 'object' && expectedCell !== null && 'd' in expectedCell) {
-    expectedCell.d = [0];
+    Reflect.set(expectedCell, 'd', [0]);
   }
 
   // Row 4 computes S(4, 1) = 1 * 0 + 0 = 0 via the live-cell fallback and stores it non-live.

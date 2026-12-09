@@ -231,8 +231,9 @@ function createCompactBigFiller(
           live.has(idB) ||
           sg[idA] !== 1 ||
           sg[idB] !== 1 ||
-          (aLen >= 0 && aE < 0) ||
-          (bLen >= 0 && bE < 0)
+          aE < 0 ||
+          bE < 0 ||
+          (aLen > 0 && !d[o[idA]!])
         ) {
           const v = addScalar(multiplyScalar(makeBig(i), mat(idA, false)), mat(idB, false));
           const bv = isNumber(v) ? makeBig(v) : v;
