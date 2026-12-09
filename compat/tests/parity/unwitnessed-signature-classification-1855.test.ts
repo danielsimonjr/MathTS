@@ -390,10 +390,7 @@ it('witnesses every signature key whose mocha file never calls that form', () =>
     {
       key: 'Array,Matrix',
       name: 'setCartesian',
-      args: (lib) => [
-        [1, 2],
-        lib.matrix([2, 3]),
-      ],
+      args: (lib) => [[1, 2], lib.matrix([2, 3])],
     },
     {
       key: 'Matrix,Array',
