@@ -447,8 +447,7 @@ export function createCompatBigNumberTrigWrap(
     const sin = compute === trig.sin;
     const tan = compute === trig.tan;
     const sinh = compute === trig.sinh;
-    const shrinks =
-      cos || sin || compute === trig.tanh || compute === trig.atan || compute === trig.asinh;
+    const shrinks = cos || sin || compute === trig.atan || compute === trig.asinh;
     if (
       // asin is not here: decimal.js rounds 2 * atan(x / (1 + sqrt(1 - x * x))) truncated at pr + 6
       // digits, which can differ from the interval below (the native chain above repeats it).
