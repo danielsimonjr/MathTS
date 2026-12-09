@@ -2,12 +2,12 @@
 
 Role: B-Team challenger on branch `cursor/compat-wp3b-reflection-a7c3`. Pinned oracle: mathjs 15.3.0. Live probes: `compat/docs/baseline/challenge/wp3b-live-probe.mjs` and `wp3b-live-probe2.mjs`. Regression file: `compat/tests/parity/wp3b-challenge.test.ts`.
 
-**Verdict: F1–F7 fixed**
+**Verdict: F1–F8 fixed**
 
 | Severity | Count |
 | -------- | ----: |
 | blocker  |     0 |
-| major    |     3 |
+| major    |     4 |
 | minor    |     4 |
 
 ## Severity table
@@ -21,6 +21,7 @@ Role: B-Team challenger on branch `cursor/compat-wp3b-reflection-a7c3`. Pinned o
 | F5  | `create(all)` dense/sparse `prototype` is non-writable (class)                                | minor    | fixed  |
 | F6  | Fraction `[[Prototype]]` and `numerator`                                                      | minor    | fixed  |
 | F7  | `new` of the Decimal Proxy used the Proxy as `new.target` (`acoth` BigNumber sign)            | major    | fixed  |
+| F8  | `Decimal.clone()` shares `prototype` with Decimal, so F7 stole clone `new.target`             | major    | fixed  |
 
 ## Findings
 
@@ -110,6 +111,16 @@ decimal.js does `x.constructor = Decimal` in the constructor (`decimal.js` aroun
 
 **Repro.** Challenge test `acoth of a BigNumber matches mathjs`.
 
+### F8. Clone constructors were treated as published `new`
+
+**Severity:** major (fixed)
+
+**Evidence.** mathjs 15.3.0 `Decimal.clone()` is a different function whose `prototype` is the same object as `Decimal.prototype`. `JSON.stringify(clone(-0))` is `"-0"`; clone `toJSON` is `valueOf`. After F7, `exposeDecimalConstructor` used `Ctor` as `new.target` whenever `new.target.prototype === Ctor.prototype`. Clone construction goes through that shell (`installDecimalClone` uses the published constructor as `base`), so clone instances were built as ordinary Decimals: tagged `toJSON`, constructor bounds from the class, and overflow sign `-Infinity` where mathjs saturates `Infinity`.
+
+**Fix.** Only the inner `function Decimal` and the settings Proxy count as published `new`. Any other `new.target` (clone, or a further clone) is kept.
+
+**Repro.** `cloned BigNumber JSON is a string like mathjs`; `bignumber-constructor-clone.test.ts`; `bignumber-large-unit-power.test.ts`.
+
 ## Probe claims that held
 
 Live Node against `compat/dist` and `mathjs@15.3.0`:
@@ -129,4 +140,4 @@ No new `any`, `as any`, `as unknown as`, `@ts-ignore`, `@ts-expect-error`, or `.
 
 ## Bundle
 
-`compat/dist/index.js` after the F1–F6 edits is 928803 bytes (`ceilingFor` **933888**). The ceiling was not raised.
+`compat/dist/index.js` after the F1–F8 edits stayed under `ceilingFor` **933888**. The ceiling was not raised.

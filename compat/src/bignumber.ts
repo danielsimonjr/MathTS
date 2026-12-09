@@ -1185,20 +1185,27 @@ export function exposeDecimalConstructor(Ctor: typeof CompatBigNumber): typeof C
     if (!new.target) return Reflect.construct(shell, args) as CompatBigNumber;
     // The returned constructor is a Proxy (precision writes sync onto `Ctor`).
     // `new` of that Proxy, and `new Decimal` of the inner function, must use
-    // `Ctor` as `new.target`. Only a real subclass keeps its own `new.target`.
+    // `Ctor` as `new.target`. A real subclass keeps its own `new.target`.
+    // `Decimal.clone()` returns a different function that shares `prototype`
+    // with the published constructor; that function must stay `new.target`
+    // so clone instances use clone settings, clone JSON (`valueOf`), and
+    // `constructor === clone` (mathjs 15.3.0).
     const created = new.target.prototype;
     const isSubclass =
       created !== Ctor.prototype &&
       created !== null &&
       typeof created === 'object' &&
       Ctor.prototype.isPrototypeOf(created);
+    const isPublishedNew = new.target === Decimal || Object.is(new.target, published);
     const instance = Reflect.construct(
       Ctor,
       args,
-      isSubclass ? new.target : Ctor
+      isSubclass || !isPublishedNew ? new.target : Ctor
     ) as CompatBigNumber;
     // decimal.js writes `this.constructor = Decimal` on every instance, including subclasses.
-    Object.assign(instance, { constructor: published ?? Decimal });
+    Object.assign(instance, {
+      constructor: isPublishedNew || isSubclass ? (published ?? Decimal) : new.target,
+    });
     return instance;
   }
   for (const key of DECIMAL_STATIC_ORDER) {
