@@ -128,6 +128,7 @@ interface ParserState {
   recursionDepth: number;
 }
 
+/** Options for `parse`: extra node constructors keyed by node type. */
 export interface ParseOptions {
   nodes?: Record<string, NodeConstructor>;
 }

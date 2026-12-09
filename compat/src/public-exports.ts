@@ -104,8 +104,11 @@ export type {
   SimplifyOptions,
 } from '@danielsimonjr/mathts-functions';
 export type { ParseOptions } from '@danielsimonjr/mathts-expression';
+/** Constructor type of the native expression `Node` class. */
 export type NodeCtor = typeof import('@danielsimonjr/mathts-expression').Node;
+/** Constructor type of the native `Matrix` class. */
 export type MatrixCtor = typeof import('@danielsimonjr/mathts-matrix').Matrix;
+/** Constructor type of the native `Unit` class. */
 export type UnitCtor = typeof import('@danielsimonjr/mathts-core').Unit;
 
 // =============================================================================

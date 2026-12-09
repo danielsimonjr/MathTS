@@ -146,6 +146,7 @@ type SimplifyRule =
     }
   | ((node: MathNode, options?: SimplifyOptions) => MathNode);
 
+/** Options for `simplify`: exact fractions, their size cap, debug logging, and operator context. */
 export type SimplifyOptions = {
   consoleDebug?: boolean;
   context?: SimplifyContext;
