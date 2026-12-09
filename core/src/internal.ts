@@ -125,6 +125,7 @@ export type {
   UnitComponent,
   UnitSystemEntry,
   UnitSystem,
+  UnitSystemName,
   UnitJSON,
   ConverterFn,
   TypeConverters,

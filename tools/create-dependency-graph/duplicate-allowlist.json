@@ -153,12 +153,13 @@
     {
       "names": ["FactoryFunction", "CreateFunction"],
       "filesGlob": [
+        "compat/src/config-types.ts",
         "core/src/factory.ts",
         "core/src/factory/factory.ts",
         "expression/src/utils/factory.ts",
         "functions/src/utils/factory.ts"
       ],
-      "reason": "genuinely distinct generic constraints on TDeps (core/src/factory.ts: Record<string, unknown>; expression: object; functions: Record<string, any>) \u2014 redirecting to one shape breaks tsc at real call sites in the other packages (confirmed empirically; see each file's header comment). core/src/factory/factory.ts's FactoryFunction is a THIRD, completely unrelated shape ({name, dependencies, factory} \u2014 the newer MathTSConfig-based registry, vs. the mathjs-style callable-with-isFactory/fn/dependencies/meta shape in core/src/factory.ts): two intentionally distinct 'FactoryFunction' concepts coexist within core itself for two different subsystems, mirroring the already-allowlisted DEFAULT_CONFIG/ConfigOptions-vs-MathTSConfig split. FactoryMeta (core/src/factory.ts + expression + functions only) WAS byte-identical and has been consolidated onto core's copy instead (2026-07 type-dedup pass)."
+      "reason": "genuinely distinct generic constraints on TDeps (core/src/factory.ts: Record<string, unknown>; expression: object; functions: Record<string, any>) \u2014 redirecting to one shape breaks tsc at real call sites in the other packages (confirmed empirically; see each file's header comment). core/src/factory/factory.ts's FactoryFunction is a THIRD, completely unrelated shape ({name, dependencies, factory} \u2014 the newer MathTSConfig-based registry, vs. the mathjs-style callable-with-isFactory/fn/dependencies/meta shape in core/src/factory.ts): two intentionally distinct 'FactoryFunction' concepts coexist within core itself for two different subsystems, mirroring the already-allowlisted DEFAULT_CONFIG/ConfigOptions-vs-MathTSConfig split. compat/src/config-types.ts is a fourth: mathjs 15.3.0 `(scope) => T` with no `isFactory` fields, so a consumer factory function is assignable (Refs #2484). FactoryMeta (core/src/factory.ts + expression + functions only) WAS byte-identical and has been consolidated onto core's copy instead (2026-07 type-dedup pass)."
     },
     {
       "names": ["SymbolicAnalysis"],
@@ -733,6 +734,21 @@
         "functions/src/factories/evaluate.ts"
       ],
       "reason": "#1786: compat's named node classes, help and reviver are forwarding stand-ins for the members of the lazily created default compat instance (the classes built under the mathjs policy of the expression package), not independent bodies; expression/src/node/classes.ts holds the native classes at the default policy and functions holds the native help/reviver. Guarded by compat/tests/parity/issue-1786-parser-ast.test.ts against live mathjs 15.3.0."
+    },
+    {
+      "names": ["FormatOptions", "CreateUnitOptions", "UnitComponent", "Distribution"],
+      "filesGlob": [
+        "compat/src/config-types.ts",
+        "core/src/number.ts",
+        "core/src/types/unit/unit-types.ts",
+        "functions/src/typed/dist-objects.ts"
+      ],
+      "reason": "compat/src/config-types.ts declares the mathjs 15.3.0 consumer shapes (types/index.d.ts) under the public compat names. core FormatOptions has no fraction key, core CreateUnitOptions is only override, core UnitComponent.prefix is PrefixDef, and functions Distribution is a pdf/cdf object. Those native types stay as other packages use them (Refs #2484)."
+    },
+    {
+      "names": ["ParseOptions"],
+      "filesGlob": ["core/src/types/unit/unit-types.ts", "expression/src/parse.ts"],
+      "reason": "Two native option bags share the spelling and must stay split. core/src/types/unit/unit-types.ts is Unit.parse ({ allowNoUnits?, affine? }) and stays on @danielsimonjr/mathts-core/internal. expression/src/parse.ts is { nodes?: Record<string, NodeConstructor> }, which is the mathjs 15.3.0 public ParseOptions (types/index.d.ts types that field as MathNode instances; the parser stores constructors). Compat publishes the expression bag. Merging them would type Unit.parse options as node constructors."
     }
   ]
 }

@@ -17,9 +17,22 @@ import type { mathjsFractionClass as Fraction } from './mathjs-fraction-class.js
 import type { MathNode, MathScope } from './expression-types.js';
 import type { mathTyped } from '@danielsimonjr/mathts-core';
 
-/** The fluent chain object mathjs `chain()` returns: every instance method returns
- * another `Chain` (via `ChainMethods`), and `done()` unwraps the held value. */
+/**
+ * mathjs 15.3.0 `MathJsChain` (`types/index.d.ts`; `testTypes.ts` writes
+ * `chain(1).add(2).done()`). This is {@link Chain}, the type `chain()` returns.
+ * Its method index is `(...args: unknown[]) => Chain`, so `add` and `done` are
+ * callable. A mapped `(...args: unknown[]) => MathJsChain` over `MathJsInstance`
+ * is not a type `chain(1)` can inhabit: numeric `done()` returns the held value
+ * and drops that index. Intersecting the mapped type back on widens every method
+ * and accepts calls the numeric overloads reject.
+ *
+ * The fluent chain object mathjs `chain()` returns: every instance method returns
+ * another `Chain` (via `ChainMethods`), and `done()` unwraps the held value.
+ */
 export type Chain = ChainMethods & ChainUnwrap;
+
+/** Public mathjs 15.3.0 `MathJsChain`. */
+export type MathJsChain = Chain;
 
 /** A parsed or resolved expression retains its scalar or list shape when unwrapped. */
 type NodeChain<T extends MathNode | MathNode[]> = {

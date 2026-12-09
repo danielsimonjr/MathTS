@@ -3,6 +3,7 @@ import type {
   CompiledExpression,
   createParse,
 } from '@danielsimonjr/mathts-expression';
+import type { MathCollection } from './collection-types.js';
 import type { BigNumber } from './bignumber.js';
 import type { mathjsFractionClass } from './mathjs-fraction-class.js';
 import type { clone, derivative, parse, resolve } from '@danielsimonjr/mathts-functions';
@@ -26,6 +27,9 @@ export interface MathNode extends NativeMathNode {
   evaluate(scope?: MathScope): unknown;
   compile(): EvalFunction;
 }
+
+/** Text or a parsed node accepted by `parse` and `evaluate`. */
+export type MathExpression = string | string[] | MathNode | MathCollection;
 
 /**
  * Legacy alias for an expression node.

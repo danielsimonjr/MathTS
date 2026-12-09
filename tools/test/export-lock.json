@@ -1272,6 +1272,9 @@
       "UnitSystemEntry": {
         "kind": "type"
       },
+      "UnitSystemName": {
+        "kind": "type"
+      },
       "WASM_ABORT_TEXT": {
         "kind": "string"
       },
@@ -3142,6 +3145,9 @@
       },
       "ImmutableDenseMatrix": {
         "kind": "function"
+      },
+      "ImportObject": {
+        "kind": "type"
       },
       "ImportOptions": {
         "kind": "type"
@@ -8384,6 +8390,9 @@
       "ParenthesisNode": {
         "kind": "function"
       },
+      "ParseOptions": {
+        "kind": "type"
+      },
       "Parser": {
         "kind": "function"
       },
@@ -8767,6 +8776,9 @@
         "kind": "type"
       },
       "ParenthesisNode": {
+        "kind": "type"
+      },
+      "ParseOptions": {
         "kind": "type"
       },
       "Parser": {
@@ -9454,6 +9466,9 @@
         "kind": "type"
       },
       "ParenthesisNode": {
+        "kind": "type"
+      },
+      "ParseOptions": {
         "kind": "type"
       },
       "Parser": {
@@ -13341,6 +13356,9 @@
       "BIGNUMBER_ZERO": {
         "kind": "object"
       },
+      "BaseUnit": {
+        "kind": "type"
+      },
       "BigNumber": {
         "kind": "function"
       },
@@ -13389,6 +13407,9 @@
       "ConstantNodeDependencies": {
         "kind": "object"
       },
+      "CreateUnitOptions": {
+        "kind": "type"
+      },
       "DenseMatrix": {
         "kind": "function"
       },
@@ -13397,6 +13418,9 @@
       },
       "DimensionError": {
         "kind": "function"
+      },
+      "Distribution": {
+        "kind": "type"
       },
       "EDependencies": {
         "kind": "object"
@@ -13410,14 +13434,26 @@
       "FRACTION_ZERO": {
         "kind": "object"
       },
+      "FactoryFunction": {
+        "kind": "type"
+      },
+      "FactoryFunctionMap": {
+        "kind": "type"
+      },
       "FibonacciHeap": {
         "kind": "function"
       },
       "FibonacciHeapDependencies": {
         "kind": "object"
       },
+      "FormatOptions": {
+        "kind": "type"
+      },
       "Fraction": {
         "kind": "function"
+      },
+      "FractionDefinition": {
+        "kind": "type"
       },
       "FractionDependencies": {
         "kind": "object"
@@ -13448,6 +13484,12 @@
       },
       "ImmutableDenseMatrixDependencies": {
         "kind": "object"
+      },
+      "ImportObject": {
+        "kind": "type"
+      },
+      "ImportOptions": {
+        "kind": "type"
       },
       "Index": {
         "kind": "function"
@@ -13506,6 +13548,9 @@
       "MathCollection": {
         "kind": "type"
       },
+      "MathExpression": {
+        "kind": "type"
+      },
       "MathGeneric": {
         "kind": "type"
       },
@@ -13515,10 +13560,19 @@
       "MathJSConfig": {
         "kind": "type"
       },
+      "MathJSON": {
+        "kind": "type"
+      },
+      "MathJsChain": {
+        "kind": "type"
+      },
       "MathJsFunctionName": {
         "kind": "type"
       },
       "MathJsInstance": {
+        "kind": "type"
+      },
+      "MathJsStatic": {
         "kind": "type"
       },
       "MathNode": {
@@ -13545,6 +13599,9 @@
       "Matrix": {
         "kind": "function"
       },
+      "MatrixCtor": {
+        "kind": "type"
+      },
       "MatrixDependencies": {
         "kind": "object"
       },
@@ -13560,8 +13617,14 @@
       "NaN_": {
         "kind": "number"
       },
+      "NoLiteralType": {
+        "kind": "type"
+      },
       "Node": {
         "kind": "function"
+      },
+      "NodeCtor": {
+        "kind": "type"
       },
       "NodeDependencies": {
         "kind": "object"
@@ -13595,6 +13658,9 @@
       },
       "ParenthesisNodeDependencies": {
         "kind": "object"
+      },
+      "ParseOptions": {
+        "kind": "type"
       },
       "Parser": {
         "kind": "function"
@@ -13650,6 +13716,9 @@
       "SchurDecomposition": {
         "kind": "type"
       },
+      "SimplifyOptions": {
+        "kind": "type"
+      },
       "SimplifyRule": {
         "kind": "type"
       },
@@ -13674,10 +13743,25 @@
       "Unit": {
         "kind": "function"
       },
+      "UnitComponent": {
+        "kind": "type"
+      },
+      "UnitCtor": {
+        "kind": "type"
+      },
+      "UnitDefinition": {
+        "kind": "type"
+      },
       "UnitDependencies": {
         "kind": "object"
       },
       "UnitPrefix": {
+        "kind": "type"
+      },
+      "UnitStatic": {
+        "kind": "type"
+      },
+      "UnitSystemName": {
         "kind": "type"
       },
       "_Infinity": {

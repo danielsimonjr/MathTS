@@ -13,6 +13,15 @@ import type {
 import type { BigNumber } from './bignumber.js';
 import type { mathjsFractionClass as Fraction } from './mathjs-fraction-class.js';
 
+/** Drops numeric, string, and boolean literal types to their primitive types. */
+export type NoLiteralType<T> = T extends number
+  ? number
+  : T extends string
+    ? string
+    : T extends boolean
+      ? boolean
+      : T;
+
 /** Numeric scalar types accepted by the MathJS collection functions. */
 export type MathNumericType = number | bigint | BigNumber | Fraction | Complex;
 /** Scalar values, including quantities with units. */

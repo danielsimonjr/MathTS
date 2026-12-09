@@ -27,6 +27,7 @@ export type {
   UnitComponent,
   UnitSystemEntry,
   UnitSystem,
+  UnitSystemName,
   UnitJSON,
   UnitReadingFactor,
   ConverterFn,

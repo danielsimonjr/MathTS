@@ -1,0 +1,3 @@
+### Added
+
+- **compat public type names (Refs #1855, Refs #2484):** the 23 type names mathjs 15.3.0 exports and compat omitted are importable from `@danielsimonjr/mathts-compat`. `MathJsChain` is the chain type `chain()` returns, so `chain(1).add(2).done()` type-checks. `FormatOptions`, `CreateUnitOptions`, `UnitComponent`, `MathJSON`, `FractionDefinition`, `Distribution`, `FactoryFunction`, and `FactoryFunctionMap` match the mathjs 15.3.0 consumer shapes (with `unknown` where mathjs writes `any`). `MatrixCtor` is the named compat `Matrix` constructor. Native core and functions types those packages already use are unchanged. `MathJsInstance` stays an interface. `MathJsStatic` is that interface.
