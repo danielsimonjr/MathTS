@@ -1174,6 +1174,13 @@ function isPublishedDecimal(value: object): value is typeof CompatBigNumber {
   );
 }
 
+/**
+ * Publish a Decimal constructor whose `[[Prototype]]` is `Function.prototype` and whose
+ * `prototype` property is writable, matching mathjs 15.3.0. The class stays the implementation.
+ *
+ * @param Ctor - The class that `new` constructs.
+ * @returns The function callers import as `BigNumber`.
+ */
 export function exposeDecimalConstructor(Ctor: typeof CompatBigNumber): typeof CompatBigNumber {
   function Decimal(value?: ConstructorParameters<typeof CompatBigNumber>[0]): CompatBigNumber {
     const args = arguments.length === 0 ? [] : [value];
