@@ -1,5 +1,7 @@
 # Plot Scene/Backend + TikZ Implementation Plan (Plan 1 of 2)
 
+> **Status: ✅ Complete (checked 2026-12-09).** Evidence: `plot/src/index.ts` exports `toTikZ`; ROADMAP “LaTeX output” `plot@0.2.0` (2026-07-08).
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Refactor `@danielsimonjr/mathts-plot` so every mark emits an intermediate **Scene** of drawing primitives, add a **TikZ** backend (`emitTikZ` + `toTikZ()` + a `format` option) alongside the existing SVG one, and ship it as **plot 0.2.0** — with SVG output byte-identical to today.

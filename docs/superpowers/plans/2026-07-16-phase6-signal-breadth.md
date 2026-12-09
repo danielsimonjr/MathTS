@@ -1,5 +1,7 @@
 # Phase 6 — Signal Processing Breadth Implementation Plan
 
+> **Status: ✅ Complete (checked 2026-12-09).** Evidence: `TODO.md` oracle-gap Phases 0–8 complete (2026-07-15/16).
+
 > **For agentic workers:** REQUIRED SUB-SKILL: superpowers:subagent-driven-development. Steps use `- [ ]` checkboxes.
 
 **Goal:** Fill the signal-processing gap — FFT helpers, IIR/FIR filter design, smoothing filters, wavelets, and spectral/peak analysis — all oracle-pinned vs scipy.signal / numpy.fft / pywt.

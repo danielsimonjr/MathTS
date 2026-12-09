@@ -1,5 +1,7 @@
 # Plan: Extract @danielsimonjr/mathts-gpu Foundation
 
+> **Status: ✅ Complete (checked 2026-12-09).** Evidence: leaf package `gpu/` (`@danielsimonjr/mathts-gpu`), `matrix` depends on it; ROADMAP “WebGPU foundation extraction (Spec 1a)” 2026-07-10.
+
 **Spec:** `docs/superpowers/specs/2026-07-10-webgpu-acceleration-design.md` §Spec 1a
 
 **Goal:** Extract the WebGPU foundation (GPUContext, BufferPool, ShaderManager, detect) from `matrix/src/backends/gpu/` into a new leaf package `@danielsimonjr/mathts-gpu`, rewire matrix to depend on it, and add back-compat re-export shims. This unblocks GPU acceleration across packages while remaining **headless-CI-verifiable, zero new GPU features, no new code**.

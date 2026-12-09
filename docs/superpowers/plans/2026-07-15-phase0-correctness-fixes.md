@@ -1,5 +1,7 @@
 # Phase 0 — Correctness & Honesty Fixes Implementation Plan
 
+> **Status: ✅ Complete (checked 2026-12-09).** Evidence: `TODO.md` “Phase 0 — Correctness & honesty — RELEASED `functions@0.28.0`”; regression tests e.g. `functions/tests/invmod-correctness.test.ts`, `functions/tests/lambertw-branch.test.ts`, `functions/tests/stiffodesolver-correct.test.ts`.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Fix every confirmed P0 correctness bug and documentation-honesty gap surfaced by the 2026-07-15 oracle-gap survey — functions that ship today, are documented (several with worked examples that are false), and return a wrong answer, `null`, or throw.

@@ -1,5 +1,7 @@
 # Factorization Layer 2 — Multivariate over ℤ via Kronecker Substitution — Plan
 
+> **Status: ✅ Complete (checked 2026-12-09).** Evidence: `functions/src/typed/factorization/` multivariate path; `TODO.md` #7 both layers complete.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: superpowers:subagent-driven-development.
 > Steps use `- [ ]` checkboxes. See ADR in
 > `docs/superpowers/specs/2026-07-20-multivariate-factorization-design.md` §5a.

@@ -1,5 +1,7 @@
 # Phase 2 — Optimization Core Implementation Plan
 
+> **Status: ✅ Complete (checked 2026-12-09).** Evidence: `TODO.md` “ORACLE-GAP ROADMAP COMPLETE (Phases 0–8)” (`functions@0.28.0 → 0.36.0`).
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development. Steps use checkbox (`- [ ]`) syntax.
 
 **Goal:** Add the optimization workhorses missing from MathTS — a BFGS quasi-Newton minimizer, non-negative / bounded least-squares, and a proper two-phase `linprog` supporting equality constraints, variable bounds, and status flags.

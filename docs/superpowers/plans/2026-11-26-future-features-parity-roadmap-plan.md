@@ -2,9 +2,11 @@
 
 > **For agentic workers:** This is the execution plan for every open MathTS issue that is not the mathjs 15.3.0 compat full-suite. The compat suite is a prerequisite milestone and is not re-planned here. Docs only. Implementation PRs come later, one wave batch at a time.
 
+> **Reconciliation (2026-12-09):** Prerequisite compat issues #1773, #1776–#1794 are **closed** (see `2026-11-26-mathjs-full-suite-plan.md`). Phase 0 waves **0.1 (#1799)** and **0.2 (#1800)** are **closed** (PR #1841–#1842; `core/src/error/`, `core/tests/error/error-framework.test.ts`). Phases 1–4 remain active (~146 open issues on GitHub).
+
 **Snapshot:** `gh issue list -R danielsimonjr/MathTS --state open --limit 500 --json number,title,labels,body` on 2026-11-26. **145 open issues.** Head of `main` at plan time: `c5c16f935869b28318de047220bd5574037969c9`.
 
-**Prerequisite (do not implement from this file):** [`docs/superpowers/plans/2026-11-26-mathjs-full-suite-plan.md`](2026-11-26-mathjs-full-suite-plan.md) (PR #1795) owns the `@danielsimonjr/mathts-compat` release against mathjs `v15.3.0`.
+**Prerequisite (do not implement from this file):** [`docs/superpowers/plans/2026-11-26-mathjs-full-suite-plan.md`](2026-11-26-mathjs-full-suite-plan.md) — **✅ complete** (all listed compat parity issues closed on GitHub as of 2026-12-09; release checklist #1806 still open).
 
 ## Executive summary
 
@@ -119,9 +121,9 @@ Hard dependencies copied from issue text:
 
 ## Phases and waves
 
-### Wave 0.1 — Error hierarchy (#1799)
+### Wave 0.1 — Error hierarchy (#1799) — ✅ complete (2026-11-29)
 
-Issues in this wave: 1.
+Issues in this wave: 1. **Closed:** #1799. Evidence: `core/src/error/MathError.ts`, `core/src/error/messages.ts`, `core/tests/error/error-framework.test.ts`, PR #1841–#1842, `changelog-fragments/2026-11-29-core-error-framework.md`.
 
 | Issue | Priority | Package | References | Title                                                                                                          |
 | ----: | -------- | ------- | ---------- | -------------------------------------------------------------------------------------------------------------- |
@@ -146,9 +148,9 @@ Unit tests for each class (code, message, `cause`). Snapshot the formatted catal
 
 `MathjsError.ts` is gone from `core/src/error/`. Every core error class lives under `core/src/error/` with a MathTS name. `messages.ts` is the only catalog. `rg -l MathjsError core/src` is empty except a temporary deprecated alias if compat still needs the old export name, and that alias is not a filename.
 
-### Wave 0.2 — Filename audit (#1800)
+### Wave 0.2 — Filename audit (#1800) — ✅ complete (2026-11-29)
 
-Issues in this wave: 1.
+Issues in this wave: 1. **Closed:** #1800. Evidence: no `*mathjs*` filenames under `core/src/error/`; `changelog-fragments/2026-11-29-remove-mathjs-naming.md`, PR #1841.
 
 | Issue | Priority | Package | References | Title                                                                              |
 | ----: | -------- | ------- | ---------- | ---------------------------------------------------------------------------------- |

@@ -1,5 +1,7 @@
 # Risch Layer 1 — Rational-Function Integration — Plan
 
+> **Status: ✅ Complete (checked 2026-12-09).** Evidence: `functions/src/cas/` Risch layers; `TODO.md` “#8 Risch integration — COMPLETE (Layers 1–3)” (`functions@0.60.0`–`0.61.0`, Layer 3 shipped 2026-08-30).
+
 > **For agentic workers:** REQUIRED SUB-SKILL: superpowers:subagent-driven-development.
 > Steps use `- [ ]` checkboxes. See `docs/superpowers/specs/2026-07-20-risch-integration-design.md`.
 

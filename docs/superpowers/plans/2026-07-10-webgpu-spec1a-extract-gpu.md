@@ -1,5 +1,7 @@
 # WebGPU Spec 1a — Extract `@danielsimonjr/mathts-gpu` Implementation Plan
 
+> **Status: ✅ Complete (checked 2026-12-09).** Evidence: same as `2026-07-10-extract-mathts-gpu-foundation.md` — `gpu/src/GPUContext.ts`, `gpu/src/ShaderManager.ts`, `matrix/src/backends/GPUBackend.ts`.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Extract the WebGPU foundation out of `matrix/src/backends/gpu/` into a new shared, publishable `@danielsimonjr/mathts-gpu` leaf package, rewire matrix onto it with its public surface preserved, and harden the shared GPU device — a pure refactor with the whole repo green in headless CI (no GPU execution).

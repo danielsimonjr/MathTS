@@ -1,5 +1,7 @@
 # Native MathJS parity implementation and release reference
 
+> **Status: ◐ Reference doc (checked 2026-12-09).** Review tracker #1825 and children #1818–#1824 are closed. Collection contract #1873 and related native-parity issues remain open on GitHub.
+
 This companion to the [November 25 MathJS 15.3.0 parity plan](2026-11-25-mathjs-parity-plan.md) connects the merged native matrix dispatch change to the proposed package release. Use [#1860](https://github.com/danielsimonjr/MathTS/issues/1860) to track native parity. Use MathJS 15.3.0 to inventory capabilities. NumPy and SciPy govern numerical and scientific behavior in their domains, SymPy governs symbolic behavior, and PySR governs symbolic regression. Implement these capabilities through MathTS's native APIs and preserve documented native contracts. Keep changes to `mathts-compat` outside these sprints.
 
 ## Implementation and release baseline

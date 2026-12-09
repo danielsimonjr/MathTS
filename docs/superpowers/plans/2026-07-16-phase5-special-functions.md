@@ -1,5 +1,7 @@
 # Phase 5 — Special Functions & Number Theory Implementation Plan
 
+> **Status: ✅ Complete (checked 2026-12-09).** Evidence: `TODO.md` oracle-gap Phases 0–8 complete (2026-07-15/16).
+
 > **For agentic workers:** REQUIRED SUB-SKILL: superpowers:subagent-driven-development. Steps use `- [ ]` checkboxes.
 
 **Goal:** Add the highest-leverage missing special functions (hypergeometric `pFq`, polygamma, Jacobi elliptic, Gauss-quadrature nodes, orthogonal polynomials) and number-theory fills — all oracle-pinned vs mpmath/scipy/sympy.

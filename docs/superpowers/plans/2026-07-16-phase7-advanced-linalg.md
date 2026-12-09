@@ -1,5 +1,7 @@
 # Phase 7 — Advanced Linear Algebra Implementation Plan
 
+> **Status: ✅ Complete (checked 2026-12-09).** Evidence: `TODO.md` oracle-gap Phases 0–8 complete (2026-07-15/16).
+
 > **For agentic workers:** REQUIRED SUB-SKILL: superpowers:subagent-driven-development. Steps use `- [ ]` checkboxes.
 
 **Goal:** Add the large-scale / structured / matrix-function linear algebra MathTS lacks — iterative Krylov solvers, an iterative eigensolver, structured & indefinite solvers, complex matrix functions, and control-theory matrix equations — all in the `functions` package (accepting dense `number[][]` or a matvec callback), oracle-pinned vs scipy.

@@ -1,5 +1,7 @@
 # Factorization Layer 1 — Univariate over ℤ (Zassenhaus) Implementation Plan
 
+> **Status: ✅ Complete (checked 2026-12-09).** Evidence: `functions/src/typed/factorization/`; `TODO.md` “#7 polynomial factorization over ℤ/ℚ — COMPLETE (both layers)”.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development
 > to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax.
 
