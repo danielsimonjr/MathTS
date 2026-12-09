@@ -1,5 +1,4 @@
 import { factory } from '../utils/factory.js';
-import { Decimal } from 'decimal.js';
 import type { TypedFunction } from '../core/function/typed.js';
 import type { ConfigOptions } from '../core/config.js';
 import type { Complex } from '../type/complex/Complex.js';
@@ -11,8 +10,13 @@ interface ComplexConstructor {
   new (re: number, im: number): Complex;
 }
 
+interface BigNumberValue extends BigNumber {
+  divide(n: BigNumberValue): BigNumberValue;
+  atanh(): BigNumberValue;
+}
+
 interface BigNumberConstructor {
-  new (value: number): BigNumber;
+  new (value: number): BigNumberValue;
 }
 
 interface AcothDependencies {
@@ -71,8 +75,10 @@ export const createAcoth = /* #__PURE__ */ factory(
         return x.acoth();
       },
 
-      BigNumber: function (x: BigNumber): BigNumber {
-        return new BigNumber(1).div(x as unknown as Decimal).atanh() as unknown as BigNumber;
+      BigNumber: function (x: BigNumberValue): BigNumberValue {
+        // Use the instance methods (divide/atanh), not decimal.js `div`/`atanh` on a
+        // cast. The published Decimal shell is not a decimal.js instance.
+        return new BigNumber(1).divide(x).atanh();
       },
     }) as TypedFunction;
   }

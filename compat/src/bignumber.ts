@@ -1196,7 +1196,11 @@ export function exposeDecimalConstructor(Ctor: typeof CompatBigNumber): typeof C
       created !== null &&
       typeof created === 'object' &&
       Ctor.prototype.isPrototypeOf(created);
-    const instance = Reflect.construct(Ctor, args, isSubclass ? new.target : Ctor) as CompatBigNumber;
+    const instance = Reflect.construct(
+      Ctor,
+      args,
+      isSubclass ? new.target : Ctor
+    ) as CompatBigNumber;
     // decimal.js writes `this.constructor = Decimal` on every instance, including subclasses.
     Object.assign(instance, { constructor: published ?? Decimal });
     return instance;
