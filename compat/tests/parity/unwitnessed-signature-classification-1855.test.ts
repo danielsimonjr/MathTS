@@ -393,14 +393,38 @@ type Outcome =
   | { ok: true; value: string; signature: string | undefined }
   | { ok: false; name: string; message: string; signature: string | undefined };
 
+const SWEEP_METHODS = [
+  'typeOf',
+  'bignumber',
+  'fraction',
+  'complex',
+  'unit',
+  'matrix',
+  'index',
+  'parse',
+  'lup',
+] as const;
+
+function isSweepLib(value: object): value is SweepLib {
+  return SWEEP_METHODS.every((name) => typeof Reflect.get(value, name) === 'function');
+}
+
+function sweepLib(value: object): SweepLib {
+  if (!isSweepLib(value)) {
+    throw new Error('surface is missing a sweep method');
+  }
+  return value;
+}
+
 function call(surface: object, name: string, args: unknown[]): Outcome {
-  const fn: unknown = Reflect.get(surface, name);
+  const lib = sweepLib(surface);
+  const fn: unknown = Reflect.get(lib, name);
   if (typeof fn !== 'function') throw new Error(`Missing function ${name}`);
   const signature = surface === mathjs ? oracleSignature(fn, args) : undefined;
   try {
     return {
       ok: true,
-      value: describeValue(surface as unknown as SweepLib, Reflect.apply(fn, surface, args)),
+      value: describeValue(lib, Reflect.apply(fn, lib, args)),
       signature,
     };
   } catch (error) {
@@ -762,7 +786,7 @@ it('witnesses every signature key whose mocha file never calls that form', () =>
   );
   for (const entry of cases) {
     const outcomes = surfaces.map((surface) =>
-      call(surface, entry.name, entry.args(surface as unknown as SweepLib))
+      call(surface, entry.name, entry.args(sweepLib(surface)))
     );
     const reference = outcomes[0];
     expect(reference.signature, `${entry.name}(${entry.key})`).toBe(entry.key);
@@ -875,14 +899,14 @@ it('matches mathjs 15.3.0 on every seeded random* signature key', () => {
     const oracle = mathjs.create(mathjs.all, seed);
     const named = compat.create(compat.all, seed);
     const instance = compat.create(compat.all, seed);
-    const oracleArgs = entry.args(oracle as unknown as SweepLib);
+    const oracleArgs = entry.args(sweepLib(oracle));
     const label = `${entry.name}(${entry.key})`;
     expect(oracleSignature(Reflect.get(oracle, entry.name), oracleArgs), label).toBe(entry.key);
     const outcomes = [oracle, named, instance].map((surface, index) =>
       call(
         surface,
         entry.name,
-        index === 0 ? oracleArgs : entry.args(surface as unknown as SweepLib)
+        index === 0 ? oracleArgs : entry.args(sweepLib(surface))
       )
     );
     expect(outcomes[1], label).toEqual({ ...outcomes[0], signature: undefined });

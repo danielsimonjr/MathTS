@@ -89,13 +89,35 @@ function publicNamedExportKeys(surface: object): string[] {
   return Object.keys(surface).filter((name) => name !== 'default' && !INTERNAL.has(name));
 }
 
+/** Methods `buildPool` and `HarnessInstance` actually call. */
+const HARNESS_METHODS = [
+  'evaluate',
+  'format',
+  'typeOf',
+  'complex',
+  'bignumber',
+  'fraction',
+  'unit',
+  'matrix',
+  'sparse',
+] as const;
+
+function isLib(value: object): value is Lib {
+  return HARNESS_METHODS.every((name) => typeof Reflect.get(value, name) === 'function');
+}
+
+function harnessLib(value: object): Lib {
+  if (!isLib(value)) {
+    throw new Error('named surface is missing a harness method');
+  }
+  return value;
+}
+
 it('matches kind, constructor, length, and name for every public named export', () => {
   const names = publicNamedExportKeys(compat);
   expect(names.filter((name) => !(name in mathjs)).sort()).toEqual([...COMPAT_ONLY]);
   const instance = mathjs.create(mathjs.all);
-  const pools = [mathjs, compat, compat.default].map((surface) =>
-    buildPool(surface as unknown as Lib)
-  );
+  const pools = [mathjs, compat, compat.default].map((surface) => buildPool(harnessLib(surface)));
   expect(pools[1]).toHaveLength(pools[0].length);
   expect(pools[2]).toHaveLength(pools[0].length);
 
