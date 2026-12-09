@@ -1,0 +1,224 @@
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+import { describe, it } from 'node:test';
+import { fileURLToPath } from 'node:url';
+import {
+  analyzeFunctionsLayers,
+  compareAgainstBaseline,
+  resolveInternalTarget,
+} from './functions-layers.mjs';
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+const SCRIPT_PATH = join(__dirname, 'functions-layers.mjs');
+
+describe('functions-layers', () => {
+  it('resolves relative internal targets to normalized .ts paths', () => {
+    assert.equal(
+      resolveInternalTarget('functions/src/typed/cas.ts', '../factories/evaluate.js'),
+      'functions/src/factories/evaluate.ts'
+    );
+    assert.equal(
+      resolveInternalTarget('functions/src/factories/scope.ts', '../typed/typed-bridge.js'),
+      'functions/src/typed/typed-bridge.ts'
+    );
+  });
+
+  it('detects direct non-barrel re-exports in functions/src/index.ts while allowing declared barrels', () => {
+    const graph = {
+      modules: {
+        functions: {
+          'functions/src/index.ts': {
+            internalDependencies: [
+              { file: './typed/index.js', imports: ['*'], reExport: true },
+              { file: './typed/public-type-exports.js', imports: ['*'], reExport: true },
+              { file: './factories/index.js', imports: ['*'], reExport: true },
+              { file: './native/index.js', imports: ['*'], reExport: true },
+              { file: './support/index.js', imports: ['*'], reExport: true },
+              { file: './typed/unit.js', imports: ['to', 'toBest'], reExport: true },
+              { file: './numeric/fsolve.js', imports: ['fsolve'], reExport: true },
+            ],
+            workspaceDependencies: [
+              { package: '@danielsimonjr/mathts-matrix', imports: ['svd'] },
+              {
+                package: '@danielsimonjr/mathts-core',
+                subpath: 'internal',
+                imports: ['isObjectWrappingMap'],
+              },
+            ],
+          },
+        },
+      },
+    };
+
+    const result = analyzeFunctionsLayers(graph);
+    assert.deepEqual(result.directIndexExports, [
+      './numeric/fsolve.js',
+      '@danielsimonjr/mathts-core/internal',
+      '@danielsimonjr/mathts-matrix',
+    ]);
+  });
+
+  it('reports typed -> factories, factories -> typed (excluding registration hooks), shared -> layer, and native -> factories', () => {
+    const graph = {
+      modules: {
+        functions: {
+          'functions/src/index.ts': {
+            internalDependencies: [],
+            workspaceDependencies: [],
+          },
+        },
+        'functions/typed': {
+          'functions/src/typed/cas.ts': {
+            internalDependencies: [
+              { file: '../factories/evaluate.js', imports: ['evaluate'] },
+              { file: '../shared/scope.js', imports: ['factoryScope'] },
+            ],
+          },
+        },
+        'functions/factories': {
+          'functions/src/factories/index.ts': {
+            internalDependencies: [
+              { file: '../typed/divide-inverse.js', imports: ['registerDivideInverse'] },
+              { file: '../typed/collection-binary.js', imports: ['registerCollectionBinary'] },
+              { file: '../typed/exact-reductions.js', imports: ['registerExactReductions'] },
+              { file: '../typed/arithmetic.js', imports: ['add'] },
+              { file: '../shared/scope.js', imports: ['factoryScope'] },
+            ],
+          },
+        },
+        'functions/shared': {
+          'functions/src/shared/scope.ts': {
+            internalDependencies: [{ file: '../typed/typed-bridge.js', imports: ['init'] }],
+          },
+        },
+        'functions/native': {
+          'functions/src/native/numeric/fsolve.ts': {
+            internalDependencies: [{ file: '../../factories/index.js', imports: ['sin'] }],
+          },
+        },
+      },
+    };
+
+    const result = analyzeFunctionsLayers(graph);
+    assert.deepEqual(result.typedImportsFactories, [
+      'functions/src/typed/cas.ts -> functions/src/factories/evaluate.ts',
+    ]);
+    assert.deepEqual(result.factoriesImportsTyped, [
+      'functions/src/factories/index.ts -> functions/src/typed/arithmetic.ts',
+    ]);
+    assert.deepEqual(result.sharedImportsLayer, [
+      'functions/src/shared/scope.ts -> functions/src/typed/typed-bridge.ts',
+    ]);
+    assert.deepEqual(result.nativeImportsFactories, [
+      'functions/src/native/numeric/fsolve.ts -> functions/src/factories/index.ts',
+    ]);
+  });
+
+  it('compares current violations against a baseline and identifies added and resolved items', () => {
+    const baseline = {
+      directIndexExports: ['./a.js', './b.js'],
+      typedImportsFactories: ['functions/src/typed/a.ts -> functions/src/factories/b.ts'],
+      factoriesImportsTyped: [],
+      sharedImportsLayer: [],
+      nativeImportsFactories: [],
+    };
+    const current = {
+      directIndexExports: ['./a.js', './c.js'],
+      typedImportsFactories: [],
+      factoriesImportsTyped: [],
+      sharedImportsLayer: [],
+      nativeImportsFactories: [],
+    };
+
+    const diff = compareAgainstBaseline(current, baseline);
+    assert.equal(diff.totalAdded, 1);
+    assert.equal(diff.totalResolved, 2);
+    assert.deepEqual(diff.added.directIndexExports, ['./c.js']);
+    assert.deepEqual(diff.resolved.directIndexExports, ['./b.js']);
+    assert.deepEqual(diff.resolved.typedImportsFactories, [
+      'functions/src/typed/a.ts -> functions/src/factories/b.ts',
+    ]);
+  });
+
+  it('CLI passes in baseline mode with no new violations and fails in --enforce mode', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'functions-layers-test-'));
+    try {
+      const graphPath = join(dir, 'graph.json');
+      const baselinePath = join(dir, 'baseline.json');
+
+      writeFileSync(
+        graphPath,
+        JSON.stringify({
+          modules: {
+            functions: {
+              'functions/src/index.ts': {
+                internalDependencies: [],
+                workspaceDependencies: [],
+              },
+            },
+            'functions/typed': {
+              'functions/src/typed/cas.ts': {
+                internalDependencies: [{ file: '../factories/evaluate.js', imports: ['evaluate'] }],
+              },
+            },
+          },
+        })
+      );
+
+      execFileSync(
+        process.execPath,
+        [SCRIPT_PATH, '--graph', graphPath, '--baseline', baselinePath, '--write-baseline'],
+        { encoding: 'utf8' }
+      );
+
+      const okOut = execFileSync(
+        process.execPath,
+        [SCRIPT_PATH, '--graph', graphPath, '--baseline', baselinePath],
+        { encoding: 'utf8' }
+      );
+      assert.match(okOut, /baseline mode.*1 total violation/);
+
+      assert.throws(() => {
+        execFileSync(
+          process.execPath,
+          [SCRIPT_PATH, '--graph', graphPath, '--baseline', baselinePath, '--enforce'],
+          { encoding: 'utf8', stdio: 'pipe' }
+        );
+      });
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it('flags non-tie-break re-exports from ./typed/unit.js (F2)', () => {
+    const graph = {
+      modules: {
+        functions: {
+          'functions/src/index.ts': {
+            internalDependencies: [
+              { file: './typed/unit.js', imports: ['to', 'toBest', 'createUnit'], reExport: true },
+            ],
+            workspaceDependencies: [],
+          },
+        },
+      },
+    };
+
+    const result = analyzeFunctionsLayers(graph);
+    assert.ok(
+      result.directIndexExports.length > 0,
+      'expected non-tie-break re-export from ./typed/unit.js to be reported as a directIndexExports violation'
+    );
+  });
+
+  it('throws when functions/src/index.ts is missing from the dependency graph (F3)', () => {
+    assert.throws(
+      () => analyzeFunctionsLayers({ modules: {} }),
+      /functions\/src\/index\.ts/,
+      'expected analyzeFunctionsLayers to fail loudly when functions/src/index.ts is absent'
+    );
+  });
+});
