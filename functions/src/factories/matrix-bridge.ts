@@ -172,12 +172,21 @@ function diagonalIndex(k: unknown): number {
   return n;
 }
 
+/**
+ * A compat-owned dense matrix inherits `Matrix.prototype`, so it is not
+ * `instanceof BridgeDenseMatrix`, but it still stores `_data` like one.
+ */
+function isOwnedStorage(data: object, flag: string, field: string): boolean {
+  return Reflect.get(data, flag) === true && Array.isArray(Reflect.get(data, field));
+}
+
 /** Compat matrices are not on this class's prototype chain. `instanceof` still has to see them. */
 function acceptOwned(flag: string, field: string) {
   return function (this: unknown, value: unknown): boolean {
-    if (Function.prototype[Symbol.hasInstance].call(this, value)) return true;
-    const owned = value as Record<string, unknown> | null;
-    return owned != null && owned[flag] === true && Array.isArray(owned[field]);
+    return (
+      Function.prototype[Symbol.hasInstance].call(this, value) ||
+      (value !== null && typeof value === 'object' && isOwnedStorage(value, flag, field))
+    );
   };
 }
 
@@ -885,7 +894,7 @@ export function isStructuralZero(value: unknown): boolean {
   if (typeof value === 'string') return nearlyEqual(Number(value), 0, relTol, absTol);
   if (value !== null && typeof value === 'object') {
     if (isBigNumberLike(value)) {
-      return value.isZero() || nearlyEqualBigNumber(value, new BigNumber(0), relTol, absTol);
+      return value.isZero() || nearlyEqualBigNumber(value, BigNumber.fromNumber(0), relTol, absTol);
     }
     if (isComplexParts(value)) {
       return nearlyEqual(value.re, 0, relTol, absTol) && nearlyEqual(value.im, 0, relTol, absTol);
@@ -1048,8 +1057,9 @@ export class BridgeSparseMatrix {
       this._datatype = data._datatype;
       return;
     }
-    if (data instanceof BridgeDenseMatrix) {
-      this._fromSizedDense(data._data, data._size, datatype ?? data._datatype);
+    if (data instanceof BridgeDenseMatrix || isOwnedStorage(data, 'isDenseMatrix', '_data')) {
+      const dense = data as BridgeDenseMatrix;
+      this._fromSizedDense(dense._data, dense._size, datatype ?? dense._datatype);
       return;
     }
     if ('_data' in data) {

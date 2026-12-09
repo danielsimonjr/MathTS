@@ -164,8 +164,8 @@ export const createSylvester = /* #__PURE__ */ factory(
       const convert = (x: unknown): BigNumber | Fraction => {
         if (decimal) {
           if (isBigNumber(x)) return x;
-          if (typeof x === 'number') return new BigNumber(x);
-          if (typeof x === 'bigint') return new BigNumber(x);
+          if (typeof x === 'number') return BigNumber.fromNumber(x);
+          if (typeof x === 'bigint') return BigNumber.fromBigInt(x);
         } else {
           if (isFraction(x)) return x;
           if (typeof x === 'number' || typeof x === 'bigint') return new Fraction(x);

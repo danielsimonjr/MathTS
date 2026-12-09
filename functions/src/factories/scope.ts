@@ -298,10 +298,10 @@ export function parseBigNumberString(text: string): BigNumber {
 function toBigNumber(x: unknown): unknown {
   // `isBigNumber` reads the brand, so a BigNumber of a second copy of core keeps its digits.
   if (isBigNumber(x)) return x;
-  if (x === null) return new BigNumber(0); // as mathjs; a Butcher tableau holds null
+  if (x === null) return BigNumber.fromNumber(0); // as mathjs; a Butcher tableau holds null
   if (typeof x === 'string') return parseBigNumberString(x);
-  if (typeof x === 'number') return new BigNumber(x);
-  if (typeof x === 'bigint') return new BigNumber(x);
+  if (typeof x === 'number') return BigNumber.fromNumber(x);
+  if (typeof x === 'bigint') return BigNumber.fromBigInt(x);
   x = boxForScalarConversion(x);
   if (Array.isArray(x)) return x.map(toBigNumber);
   if (isFraction(x)) {
@@ -326,7 +326,7 @@ function toBigNumber(x: unknown): unknown {
     u.value = toBigNumber(o.value);
     return u;
   }
-  if (typeof x === 'boolean') return new BigNumber(x ? 1 : 0);
+  if (typeof x === 'boolean') return BigNumber.fromNumber(x ? 1 : 0);
   // A BigNumber or a Fraction of another library (decimal.js, fraction.js, mathjs) has the
   // marker but not the brand of core. The decimal text keeps every digit of the BigNumber.
   if (o.isBigNumber === true) return BigNumber.parse(String(x));
@@ -335,7 +335,7 @@ function toBigNumber(x: unknown): unknown {
     if (typeof n === 'bigint' && typeof d === 'bigint') {
       return BigNumber.fromFraction({ numerator: (sign as bigint) < 0n ? -n : n, denominator: d });
     }
-    return new BigNumber(Number(o.valueOf()));
+    return BigNumber.fromNumber(Number(o.valueOf()));
   }
   // As mathjs: Complex, a plain object and undefined have no BigNumber form.
   throw new TypeError(
@@ -375,7 +375,7 @@ function bignumberFn(...args: unknown[]): unknown {
       `Too many arguments in function bignumber (expected: 1, actual: ${args.length})`
     );
   }
-  return args.length === 0 ? new BigNumber(0) : toBigNumber(args[0]);
+  return args.length === 0 ? BigNumber.fromNumber(0) : toBigNumber(args[0]);
 }
 
 /** The members of the typed-function factory that `fraction` and `number` use. */

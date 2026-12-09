@@ -60,7 +60,7 @@ interface CeilDependencies extends CeilNumberDependencies {
 const name = 'ceil';
 const dependencies = ['typed', 'config', 'round', 'matrix', 'isZero', 'zeros', 'DenseMatrix'];
 
-const bigTen = new BigNumber(10);
+const bigTen = BigNumber.fromNumber(10);
 
 export const createCeilNumber = /* #__PURE__ */ factory(
   name,

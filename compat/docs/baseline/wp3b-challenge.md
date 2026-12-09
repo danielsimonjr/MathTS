@@ -2,15 +2,15 @@
 
 Role: B-Team challenger on branch `cursor/compat-wp3b-reflection-a7c3`. Pinned oracle: mathjs 15.3.0. Live probes: `compat/docs/baseline/challenge/wp3b-live-probe.mjs` and `wp3b-live-probe2.mjs`. Regression file: `compat/tests/parity/wp3b-challenge.test.ts`.
 
-**Verdict: FIXES LANDED for F1–F6**
+**Verdict: F1–F5 fixed; F6 leftover (kernel parent required)**
 
 | Severity |     Count |
 | -------- | --------: |
 | blocker  |         0 |
 | major    | 2 (fixed) |
-| minor    | 4 (fixed) |
+| minor    | 3 (fixed) + 1 leftover |
 
-The WP3b probe (`compat/docs/baseline/wp3b-probe.md`) is accurate on the rows it names. The after table matches a live `create(all)` / named / default run for prototype inheritance, foreign `instanceof Matrix`, BigNumber `[[Prototype]]` and own static names (including `atan2`), Fraction public-prototype own names and `Object.prototype`, named matrix statics, and a writable `create(all)` `prototype`. F1–F6 are fixed on the constructors.
+Closing F6 (forcing `Fraction.prototype` onto `Object.prototype` and dropping inherited `multiply` / `numerator`) made mixed `corr` throw `Division by Zero` instead of mathjs's Fraction/BigNumber conversion `TypeError`, and shifted native `sqrtm` under `number: 'Fraction'`. Those aliases stay on a hidden parent so public `getOwnPropertyNames(Fraction.prototype)` still matches mathjs.
 
 ## Severity table
 
@@ -21,7 +21,7 @@ The WP3b probe (`compat/docs/baseline/wp3b-probe.md`) is accurate on the rows it
 | F3  | BigNumber `[[Prototype]]` is native helpers, then `Function.prototype`                        | minor    | fixed  |
 | F4  | Named `DenseMatrix` / `SparseMatrix` still own factory statics mathjs does not                | minor    | fixed  |
 | F5  | `create(all)` dense/sparse `prototype` is non-writable (class)                                | minor    | fixed  |
-| F6  | Fraction extra prototype holds `numerator` / `denominator` / `multiply`                       | minor    | fixed  |
+| F6  | Fraction extra prototype holds `numerator` / `denominator` / `multiply`                       | minor    | leftover |
 
 ## Findings
 
@@ -93,13 +93,15 @@ decimal.js does `x.constructor = Decimal` in the constructor (`decimal.js` aroun
 
 ### F6. Fraction hidden prototype vs mathjs `Object.prototype`
 
-**Severity:** minor (fixed)
+**Severity:** minor (leftover)
 
-**Evidence.** `Object.getOwnPropertyNames(Fraction.prototype)` already matched mathjs. Compat inserted a parent with `numerator`, `denominator`, and `multiply`, so `Object.getPrototypeOf(Fraction.prototype)` was not `Object.prototype` and `new Fraction(1, 2).numerator` was a bigint. mathjs 15.3.0: the parent is `Object.prototype`, and `numerator` is `undefined` (`s`, `n`, `d`, and `mul` are the fraction.js surface).
+**Evidence.** mathjs 15.3.0: `Object.getPrototypeOf(Fraction.prototype) === Object.prototype` and `new Fraction(1, 2).numerator` is `undefined`. Compat keeps a non-own parent with `numerator`, `denominator`, `multiply`, `subtract`, and `divide` so typed kernels (`a.multiply`, `a.subtract`, `fromFraction`, `corr`) keep working. `Object.getOwnPropertyNames(Fraction.prototype)` still matches mathjs.
 
-**Fix.** Those three properties are not installed. The core brand symbol stays on the public prototype so `isFraction` still accepts these instances; it is not a string name. `Fraction.compare` and `BigNumber.fromFraction` read `s` / `n` / `d` when `numerator` is absent. Typed `multiply` calls `mul` when `multiply` is absent.
+A follow-up that deleted that parent made `corr([bn…], [frac…])` throw `Error: Division by Zero` while mathjs 15.3.0 throws `TypeError: Cannot implicitly convert a Fraction to BigNumber or vice versa`. Native `sqrtm([[33, 24], [48, 57]])` under `number: 'Fraction'` also left the docs-examples baseline.
 
-**Repro.** `Fraction.prototype [[Prototype]] is Object.prototype and numerator is absent`.
+**Decision.** Leave the hidden parent. Matching mathjs reflection here is not worth a conversion and kernel mismatch.
+
+**Repro.** Challenge test `Fraction public prototype own names match mathjs (kernel aliases are inherited)`.
 
 ## Probe claims that held
 

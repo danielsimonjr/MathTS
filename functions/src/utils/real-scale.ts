@@ -41,7 +41,7 @@ export function realScale(values: readonly unknown[]): RealScale | undefined {
   if (anyBig) {
     let order: number | undefined;
     for (const v of values) {
-      const b = v instanceof BigNumber ? v : new BigNumber(v as number);
+      const b = v instanceof BigNumber ? v : BigNumber.fromNumber(v as number);
       if (b.isZero()) continue;
       if (order === undefined || b.e > order) order = b.e;
     }
@@ -52,8 +52,8 @@ export function realScale(values: readonly unknown[]): RealScale | undefined {
       big: true,
       unit: order === 0,
       order,
-      down: (v) => (v instanceof BigNumber ? v : new BigNumber(v)).multiply(down10),
-      up: (r) => (r instanceof BigNumber ? r : new BigNumber(r)).multiply(up10),
+      down: (v) => (v instanceof BigNumber ? v : BigNumber.fromNumber(v)).multiply(down10),
+      up: (r) => (r instanceof BigNumber ? r : BigNumber.fromNumber(r)).multiply(up10),
     };
   }
   let max = 0;

@@ -12,7 +12,7 @@ import { binomialBigInt } from './bigint-binomial.js';
  * same factors rounds at every step, and the digits of that result depend on the order of the steps.
  */
 function roundedBigNumber(value: bigint): BigNumber {
-  return new BigNumber(value).toSignificantDigits(BigNumber.precision);
+  return BigNumber.fromBigInt(value).toSignificantDigits(BigNumber.precision);
 }
 
 /**
@@ -120,7 +120,10 @@ function roundedInterval(
   const centre = c * 10n ** BigInt(precision - 1);
   const radius = c * BigInt(8 * operations);
   const scale = BigNumber.parse(`1e${Number(order) - digits.length + 2 - precision}`);
-  return [new BigNumber(centre - radius).times(scale), new BigNumber(centre + radius).times(scale)];
+  return [
+    BigNumber.fromBigInt(centre - radius).times(scale),
+    BigNumber.fromBigInt(centre + radius).times(scale),
+  ];
 }
 
 /**
@@ -167,9 +170,9 @@ export function roundedWorkLoop(
  * binomial coefficient, so it is not larger than the result.
  */
 export function binomialLoop(total: bigint, steps: bigint): BigNumber {
-  let result = new BigNumber(1);
+  let result = BigNumber.fromNumber(1);
   for (let i = 1n; i <= steps; i++) {
-    result = result.times(new BigNumber(total - steps + i)).div(new BigNumber(i));
+    result = result.times(BigNumber.fromBigInt(total - steps + i)).div(BigNumber.fromBigInt(i));
   }
   return result;
 }
@@ -191,7 +194,7 @@ export interface RoundedLoopParts {
 export function catalanLoop(n: bigint): RoundedLoopParts {
   return {
     shape: { steps: n, top: 2n * n * (n + 1n), divides: true, operations: 2 * Number(n) + 1 },
-    work: () => binomialLoop(2n * n, n).div(new BigNumber(n + 1n)),
+    work: () => binomialLoop(2n * n, n).div(BigNumber.fromBigInt(n + 1n)),
     exact: () => binomialBigInt(2n * n, n) / (n + 1n),
   };
 }
@@ -233,7 +236,7 @@ export function bellLoop(n: number): RoundedLoopParts {
       divides: false,
       operations: (n * (n + 1)) / 2 + 1,
     },
-    work: () => bellTriangle(n, new BigNumber(1), (x, y) => x.plus(y)),
+    work: () => bellTriangle(n, BigNumber.fromNumber(1), (x, y) => x.plus(y)),
     exact: () => bellTriangle(n, 1n, (x, y) => x + y),
   };
 }

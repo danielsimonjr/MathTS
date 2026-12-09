@@ -211,9 +211,13 @@ const FRACTION_FIELD: ExactField = {
 };
 
 const BIGNUMBER_FIELD: ExactField = {
-  one: new BigNumber(1),
+  one: BigNumber.fromNumber(1),
   of: (v) =>
-    isBigNumber(v) ? v : typeof v === 'bigint' ? new BigNumber(v) : new BigNumber(v as number),
+    isBigNumber(v)
+      ? v
+      : typeof v === 'bigint'
+        ? BigNumber.fromBigInt(v)
+        : BigNumber.fromNumber(v as number),
   mul: (a, b) => (a as BigNumber).times(b as BigNumber),
   sub: (a, b) => (a as BigNumber).minus(b as BigNumber),
 };

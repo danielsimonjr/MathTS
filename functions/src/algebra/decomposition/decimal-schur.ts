@@ -8,8 +8,8 @@ type Factors = { U: Rows; T: Rows };
 function decimal(value: unknown): BigNumber {
   if (isBigNumber(value)) return value;
   if (isFraction(value)) return BigNumber.fromFraction(value);
-  if (typeof value === 'bigint') return new BigNumber(value);
-  if (typeof value === 'number') return new BigNumber(value);
+  if (typeof value === 'bigint') return BigNumber.fromBigInt(value);
+  if (typeof value === 'number') return BigNumber.fromNumber(value);
   throw new TypeError('schur: only real (number) matrices are supported');
 }
 
@@ -26,8 +26,8 @@ export function decimalSchur(
   const precision = BigNumber.precision;
   const n = input.length;
   return withWorkPrecision(BigNumber, precision + 12, () => {
-    const zero = new BigNumber(0);
-    const one = new BigNumber(1);
+    const zero = BigNumber.fromNumber(0);
+    const one = BigNumber.fromNumber(1);
     const tolerance = new BigNumber(`1e-${precision + 3}`);
     let T = input.map((row) => row.map(decimal));
     if (T.some((row) => row.some((x) => !x.isFinite())))

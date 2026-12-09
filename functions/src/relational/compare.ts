@@ -118,7 +118,7 @@ export const createCompare = /* #__PURE__ */ factory(
           // `new BigNumber(n)`. `x.cmp(y)` + `new BigNumber(n)` both silently failed here, so this
           // factory compare (used by sort/median/quantileSeq) left BigNumber arrays unsorted.
           const cmp = bigNearlyEqual(x, y, config.relTol, config.absTol) ? 0 : x.compareTo(y);
-          return new BigNumber(cmp);
+          return BigNumber.fromNumber(cmp);
         },
 
         'bigint, bigint': function (x: bigint, y: bigint): bigint {

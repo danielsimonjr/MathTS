@@ -1222,11 +1222,6 @@ function arrayAsSparseOrDense(a: unknown[]): BridgeDenseMatrix | BridgeSparseMat
   return size.length === 2 ? sparseOfSize(a as unknown[][], size) : denseOfSize(a, size);
 }
 
-/** Core fractions expose `multiply`; fraction.js exposes `mul`. */
-function fractionProduct(a: Fraction & { mul?(value: Fraction): Fraction }, b: Fraction): Fraction {
-  return a.mul ? a.mul(b) : a.multiply(b);
-}
-
 /** Multiply native dense operands in their storage, or use the boxed matrix and vector paths. */
 function denseProduct(a: unknown, b: unknown): unknown {
   if (isDenseMatrix(a) && isDenseMatrix(b)) return backendManager.multiply(a, b);
@@ -1252,7 +1247,7 @@ export const multiply = withBinaryScalarGuards(
 
     'Complex, Complex': (a: Complex, b: Complex): Complex => a.multiply(b),
 
-    'Fraction, Fraction': (a: Fraction, b: Fraction): Fraction => fractionProduct(a, b),
+    'Fraction, Fraction': (a: Fraction, b: Fraction): Fraction => a.multiply(b),
 
     'BigNumber, BigNumber': (a: BigNumber, b: BigNumber): BigNumber => a.multiply(b),
 
@@ -1526,7 +1521,7 @@ export const sign = mathTyped('sign', {
   number: (a: f64): f64 => Math.sign(a),
   bigint: (a: i64): i64 => (a > 0n ? 1n : a < 0n ? -1n : 0n),
   Fraction: (a: Fraction): Fraction => new Fraction(BigInt(a.sign()), 1n),
-  BigNumber: (a: BigNumber): BigNumber => new BigNumber(a.sign()),
+  BigNumber: (a: BigNumber): BigNumber => BigNumber.fromNumber(a.sign()),
   // sign(z) = z/|z| (unit-modulus complex); sign(0) = 0 (mathjs parity).
   Complex: (a: Complex): Complex => {
     const m = Math.hypot(a.re, a.im);
@@ -1614,7 +1609,7 @@ function matrixPowRows(rows: unknown[][], exponent: number): unknown[][] {
   const decimal = rows.some((row) => row.some(isBigNumber));
   const rational = !decimal && (exponent < 0 || rows.some((row) => row.some(isFraction)));
   const scalar = decimal
-    ? (v: number) => new BigNumber(v)
+    ? (v: number) => BigNumber.fromNumber(v)
     : rational
       ? (v: number) => new Fraction(v)
       : BigInt;
@@ -1627,7 +1622,7 @@ function matrixPowRows(rows: unknown[][], exponent: number): unknown[][] {
       ? rows.map((row) =>
           row.map((value) => {
             if (typeof value !== 'bigint') return value;
-            return decimal ? new BigNumber(value) : new Fraction(value);
+            return decimal ? BigNumber.fromBigInt(value) : new Fraction(value);
           })
         )
       : rows;
@@ -1759,7 +1754,7 @@ export const square = mathTyped('square', {
   number: (a: f64): f64 => a * a,
   bigint: (a: i64): i64 => a * a,
   Complex: (a: Complex): Complex => a.multiply(a),
-  Fraction: (a: Fraction): Fraction => fractionProduct(a, a),
+  Fraction: (a: Fraction): Fraction => a.multiply(a),
   BigNumber: (a: BigNumber): BigNumber => a.multiply(a),
   Dual: (a: Dual): Dual => a.square(),
 
@@ -1776,7 +1771,7 @@ export const cube = mathTyped('cube', {
   number: (a: f64): f64 => a * a * a,
   bigint: (a: i64): i64 => a * a * a,
   Complex: (a: Complex): Complex => a.multiply(a).multiply(a),
-  Fraction: (a: Fraction): Fraction => fractionProduct(fractionProduct(a, a), a),
+  Fraction: (a: Fraction): Fraction => a.multiply(a).multiply(a),
   BigNumber: (a: BigNumber): BigNumber => a.multiply(a).multiply(a),
   Dual: (a: Dual): Dual => a.powConst(3),
 
@@ -2149,8 +2144,8 @@ function logMixedReal(a: BigNumber | number, base: BigNumber | number): BigNumbe
   const negative = (x: BigNumber | number) => (typeof x === 'number' ? x < 0 : x.isNegative());
   if (!isPredictableMode() && (negative(a) || negative(base))) {
     return logBigNumberBase(
-      typeof a === 'number' ? new BigNumber(a) : a,
-      typeof base === 'number' ? new BigNumber(base) : base
+      typeof a === 'number' ? BigNumber.fromNumber(a) : a,
+      typeof base === 'number' ? BigNumber.fromNumber(base) : base
     );
   }
   return logBigNumberBase(
@@ -2187,8 +2182,8 @@ const mixedFractionLogGuards = {
 /** Promote the real operands of a bigint logarithm, retaining the supplied binary64 value. */
 function logOfReals(x: number | BigNumber, base: number | BigNumber): BigNumber | Complex {
   return logBigNumberBase(
-    typeof x === 'number' ? new BigNumber(x) : x,
-    typeof base === 'number' ? new BigNumber(base) : base
+    typeof x === 'number' ? BigNumber.fromNumber(x) : x,
+    typeof base === 'number' ? BigNumber.fromNumber(base) : base
   );
 }
 
@@ -2226,9 +2221,12 @@ export const log = mathTyped('log', {
     x: bigint,
     base: number | bigint | BigNumber
   ): BigNumber | Complex =>
-    logOfReals(new BigNumber(x), typeof base === 'bigint' ? new BigNumber(base) : base),
+    logOfReals(
+      BigNumber.fromBigInt(x),
+      typeof base === 'bigint' ? BigNumber.fromBigInt(base) : base
+    ),
   'number | BigNumber, bigint': (x: number | BigNumber, base: bigint): BigNumber | Complex =>
-    logOfReals(x, new BigNumber(base)),
+    logOfReals(x, BigNumber.fromBigInt(base)),
   'Complex, bigint': (x: Complex, base: bigint): unknown => logOfBase(x, base),
   'bigint, Complex': (x: bigint, base: Complex): unknown => logOfBase(x, base),
   // Float64Array log (synchronous)
@@ -2348,7 +2346,7 @@ export const round = mathTyped('round', {
   // because the number converts to Complex before it converts to BigNumber.
   'number, BigNumber': (a: f64, decimals: BigNumber): BigNumber => {
     if (!decimals.isInteger()) throw new TypeError(ROUND_DECIMALS_NOT_INTEGER);
-    return roundBigNumberLive(new BigNumber(a), decimals.toNumber());
+    return roundBigNumberLive(BigNumber.fromNumber(a), decimals.toNumber());
   },
   'Fraction, number': (a: Fraction, decimals: f64): Fraction => a.round(decimals),
   'Fraction, BigNumber': (a: Fraction, decimals: BigNumber): Fraction => {
@@ -2676,7 +2674,7 @@ export const lcm = mathTyped('lcm', {
       throw new Error('Parameters in function lcm must be integer numbers');
     }
     const g = gcd(a, b);
-    if (g.isZero()) return new BigNumber(0);
+    if (g.isZero()) return BigNumber.fromNumber(0);
     // The product rounds to the precision (#1118). With the digits of a and b together, the
     // product and the quotient are exact, and the result rounds one time.
     return atWorkPrecision(BigNumber, a.e + b.e + 4, () => a.abs().multiply(b.abs()).divide(g));
@@ -2748,7 +2746,7 @@ function xgcdBigIntTruncating(a: bigint, b: bigint): [bigint, bigint, bigint] {
 function xgcdBigNumber(a: BigNumber, b: BigNumber): [BigNumber, BigNumber | number, BigNumber] {
   if (!a.isInteger() || !b.isInteger()) throw new Error(XGCD_INTEGER_MESSAGE);
   const [g, x, y] = xgcdBigIntFloored(a.toBigInt(), b.toBigInt());
-  return [new BigNumber(g), g === 0n ? 0 : new BigNumber(x), new BigNumber(y)];
+  return [BigNumber.fromBigInt(g), g === 0n ? 0 : BigNumber.fromBigInt(x), BigNumber.fromBigInt(y)];
 }
 
 /** The largest safe integer as a bigint. */
@@ -2794,8 +2792,8 @@ export const xgcd = mathTyped('xgcd', {
     return xgcdBigIntTruncating(BigInt(a), b);
   },
   'BigNumber, BigNumber': xgcdBigNumber,
-  'BigNumber, number': (a: BigNumber, b: f64) => xgcdBigNumber(a, new BigNumber(b)),
-  'number, BigNumber': (a: f64, b: BigNumber) => xgcdBigNumber(new BigNumber(a), b),
+  'BigNumber, number': (a: BigNumber, b: f64) => xgcdBigNumber(a, BigNumber.fromNumber(b)),
+  'number, BigNumber': (a: f64, b: BigNumber) => xgcdBigNumber(BigNumber.fromNumber(a), b),
   // As in mathjs, the middle result of `xgcd(0, 0)` is the number 0.
   'Fraction, Fraction': (a: Fraction, b: Fraction): [Fraction, Fraction | number, Fraction] => {
     if (!a.isInteger() || !b.isInteger()) throw new Error(XGCD_INTEGER_MESSAGE);
@@ -3147,13 +3145,13 @@ export const compare = mathTyped('compare', {
   },
   'BigNumber, BigNumber': (a: BigNumber, b: BigNumber): i32 | BigNumber => {
     const sign = tolEqualBigNumber(a, b) ? 0 : a.compare(b);
-    return liveConfig().number === 'BigNumber' ? new BigNumber(sign) : sign;
+    return liveConfig().number === 'BigNumber' ? BigNumber.fromNumber(sign) : sign;
   },
   'Unit, Unit': (a: Unit, b: Unit): i32 | BigNumber | Fraction => {
     const sign = unitCmp(a, b);
     switch (liveConfig().number) {
       case 'BigNumber':
-        return new BigNumber(sign);
+        return BigNumber.fromNumber(sign);
       case 'Fraction':
         return new Fraction(sign);
       default:

@@ -22,17 +22,7 @@ import type { TypedFunction } from '../core/function/typed.js';
 interface FractionLike {
   numerator: bigint;
   denominator: bigint;
-  n?: bigint;
-  d?: bigint;
-  s?: bigint;
   valueOf(): number;
-}
-
-/** fraction.js stores `s`, `n`, and `d`. Core fractions store `numerator` and `denominator`. */
-function fractionTerms(f: FractionLike): { numerator: bigint; denominator: bigint } {
-  return typeof f.n === 'bigint' && typeof f.d === 'bigint'
-    ? { numerator: f.s === -1n ? -f.n : f.n, denominator: f.d }
-    : f;
 }
 /** Simplification options */
 type Options = {
@@ -374,9 +364,8 @@ function buildSimplifyConstant(
       const fractionsLimit =
         options && typeof options.fractionsLimit === 'number' ? options.fractionsLimit : Infinity; // no limit by default
 
-      const parts = fractionTerms(f);
-      const num = parts.numerator < 0n ? -parts.numerator : parts.numerator;
-      const den = parts.denominator;
+      const num = f.numerator < 0n ? -f.numerator : f.numerator;
+      const den = f.denominator;
       if (f.valueOf() === n && num < fractionsLimit && den < fractionsLimit) {
         return f;
       }
@@ -449,7 +438,8 @@ function buildSimplifyConstant(
     const fromBigInt = (value: bigint): unknown =>
       config.number === 'BigNumber' && bignumber ? bignumber(value) : Number(value);
 
-    const { numerator: numeratorValue, denominator } = fractionTerms(f);
+    const numeratorValue = f.numerator;
+    const denominator = f.denominator;
     const numeratorNode =
       numeratorValue < 0n
         ? new OperatorNode('-', 'unaryMinus', [

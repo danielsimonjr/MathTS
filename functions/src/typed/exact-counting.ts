@@ -336,12 +336,12 @@ export const composition = mathTyped('composition', {
   'bigint, BigNumber': mathTyped.referToSelf(
     (self) =>
       (n: bigint, k: BigNumber): BigNumber =>
-        self(new BigNumber(n), k) as BigNumber
+        self(BigNumber.fromBigInt(n), k) as BigNumber
   ),
   'BigNumber, bigint': mathTyped.referToSelf(
     (self) =>
       (n: BigNumber, k: bigint): BigNumber =>
-        self(n, new BigNumber(k)) as BigNumber
+        self(n, BigNumber.fromBigInt(k)) as BigNumber
   ),
   'Fraction, BigNumber': rejectFractionBigNumber,
   'BigNumber, Fraction': rejectFractionBigNumber,
