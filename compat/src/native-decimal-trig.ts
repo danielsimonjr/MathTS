@@ -39,10 +39,13 @@ import { integerSqrt } from '@danielsimonjr/mathts-functions';
 type Exact = { s: 1 | -1; c: bigint; e: number };
 
 /** The native transcendental functions that the chains above need. */
-type NativeFn = 'atan' | 'ln';
+type NativeFn = 'atan' | 'ln' | 'sin' | 'cos' | 'tan';
 
-/** The functions this module evaluates. */
+/** The inverse functions this module evaluates. */
 export type NativeInverseTrigName = 'atan' | 'asin' | 'acos' | 'atanh';
+
+/** The forward circular functions this module evaluates. */
+export type NativeForwardCircularTrigName = 'sin' | 'cos' | 'tan';
 
 /** Digits of the native approximation beyond the digits a step keeps. */
 const EXTRA_DIGITS = 25;
@@ -58,6 +61,9 @@ const MARGIN_DIGITS = 4;
 
 /** The largest precision this module takes: decimal.js `ln` needs ln(10) digits above ~1000. */
 export const NATIVE_INVERSE_TRIG_MAX_PRECISION = 1000;
+
+/** Largest `max(0, order) + pr` for circular trig, staying below decimal.js's ~1025-digit pi table. */
+export const NATIVE_CIRCULAR_TRIG_MAX_PRECISION = 980;
 
 /** atanh evaluates `ln` at `pr + 4` (+ its own guard) digits; keep clear of the ln(10) table. */
 const ATANH_MAX_PRECISION = 900;
@@ -299,4 +305,35 @@ function trimZeros(v: Exact): Exact {
 function isUnit(v: Exact): boolean {
   const t = trimZeros(v);
   return t.c === 1n && t.e === 0;
+}
+
+/**
+ * The text of the decimal.js result of `name(x)` (`sin`, `cos`, `tan`) at
+ * precision `pr` and mode `rm` for a finite nonzero argument `text`, or
+ * `undefined` when the native evaluation cannot prove equal digits (or the
+ * argument is outside the domain this module takes).
+ */
+export function nativeForwardCircularTrig(
+  name: NativeForwardCircularTrigName,
+  text: string,
+  pr: number,
+  rm: number
+): string | undefined {
+  if (!Number.isInteger(pr) || pr < 1 || pr > NATIVE_CIRCULAR_TRIG_MAX_PRECISION) return undefined;
+  if (!Number.isInteger(rm) || rm < 0 || rm > 8) return undefined;
+  const x = parseExact(text);
+  if (!x || x.c === 0n) return undefined;
+  const sd = digitCount(x.c);
+  if (sd > MAX_ARGUMENT_DIGITS) return undefined;
+  const order = x.e + sd - 1;
+  if (Math.abs(order) > MAX_ARGUMENT_EXPONENT) return undefined;
+  const extraOrder = order > 0 ? order : 0;
+  if (extraOrder + pr > NATIVE_CIRCULAR_TRIG_MAX_PRECISION) return undefined;
+  const approx = nativeApprox(name, x, pr + EXTRA_DIGITS + extraOrder);
+  if (!approx) return undefined;
+  // Decline when range reduction for |x| >= 1 lands near a zero or pole (cancellation).
+  const approxOrder = approx.e + digitCount(approx.c) - 1;
+  if (order >= 0 && Math.abs(approxOrder) > 5) return undefined;
+  const rounded = roundApprox(approx, pr, rm);
+  return rounded && toText(rounded);
 }

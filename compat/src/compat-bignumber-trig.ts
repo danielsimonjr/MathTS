@@ -33,7 +33,12 @@ import {
 } from './compat-bignumber-instance.js';
 import { copyTrigFunctionSurface } from './compat-trig-complex.js';
 import { nativeDecimalPow } from './native-decimal-pow.js';
-import { nativeInverseTrig, type NativeInverseTrigName } from './native-decimal-trig.js';
+import {
+  nativeForwardCircularTrig,
+  nativeInverseTrig,
+  type NativeForwardCircularTrigName,
+  type NativeInverseTrigName,
+} from './native-decimal-trig.js';
 import { decimalRoundingFromCode } from '@danielsimonjr/mathts-core/internal';
 
 type ConfigSlice = Parameters<typeof runWithConfig>[0];
@@ -213,6 +218,25 @@ const NATIVE_INVERSE_TRIG = new Map<TrigCompute, NativeInverseTrigName>([
   [COMPAT_BIGNUMBER_TRIG.atanh, 'atanh'],
 ]);
 
+/** The operand-owned circular formulas that {@link nativeForwardCircularTrig} evaluates natively. */
+const NATIVE_FORWARD_CIRCULAR_TRIG = new Map<TrigCompute, NativeForwardCircularTrigName>([
+  [COMPAT_BIGNUMBER_TRIG.sin, 'sin'],
+  [COMPAT_BIGNUMBER_TRIG.cos, 'cos'],
+  [COMPAT_BIGNUMBER_TRIG.tan, 'tan'],
+]);
+
+/** The instance-owned reciprocal circular formulas backed by {@link nativeForwardCircularTrig}. */
+const NATIVE_RECIPROCAL_CIRCULAR_TRIG = new Map<TrigCompute, NativeForwardCircularTrigName>([
+  [COMPAT_BIGNUMBER_TRIG.cot, 'tan'],
+  [COMPAT_BIGNUMBER_TRIG.sec, 'cos'],
+  [COMPAT_BIGNUMBER_TRIG.csc, 'sin'],
+]);
+
+function readCtorNumber(ctor: CompatDecimalBigNumberCtor, key: string, fallback: number): number {
+  const value = Reflect.get(ctor, key);
+  return typeof value === 'number' ? value : fallback;
+}
+
 /** Decimal fallback classes scoped to the precision and rounding mode of the owner. */
 const decimalClasses = new Map<string, DecimalCtor>();
 
@@ -341,6 +365,54 @@ export function createCompatBigNumberTrigWrap(
           { ...configSlice, precision: operandPrec },
           () => new resultCtor(digits)
         );
+      }
+    }
+    const circularName = NATIVE_FORWARD_CIRCULAR_TRIG.get(compute);
+    if (circularName !== undefined) {
+      const rounding = readCtorNumber(operandCtor, 'rounding', Decimal.ROUND_HALF_UP);
+      const minE = readCtorNumber(operandCtor, 'minE', -9e15);
+      const maxE = readCtorNumber(operandCtor, 'maxE', 9e15);
+      const digits =
+        minE === -9e15 && maxE === 9e15 && isValidInstancePrecision(operandPrec)
+          ? nativeForwardCircularTrig(circularName, text, operandPrec, rounding)
+          : undefined;
+      if (digits !== undefined) {
+        return runWithConfig(
+          { ...configSlice, precision: operandPrec },
+          () => new resultCtor(digits)
+        );
+      }
+    }
+    const reciprocalCircularName = NATIVE_RECIPROCAL_CIRCULAR_TRIG.get(compute);
+    if (reciprocalCircularName !== undefined) {
+      const operandRounding = readCtorNumber(operandCtor, 'rounding', Decimal.ROUND_HALF_UP);
+      const operandMinE = readCtorNumber(operandCtor, 'minE', -9e15);
+      const operandMaxE = readCtorNumber(operandCtor, 'maxE', 9e15);
+      const instanceMinE = readCtorNumber(instanceCtor, 'minE', -9e15);
+      const instanceMaxE = readCtorNumber(instanceCtor, 'maxE', 9e15);
+      const nativeBounds = NativeBigNumber.config();
+      if (
+        operandMinE === -9e15 &&
+        operandMaxE === 9e15 &&
+        instanceMinE === -9e15 &&
+        instanceMaxE === 9e15 &&
+        nativeBounds.minExponent <= instanceMinE &&
+        nativeBounds.maxExponent >= instanceMaxE &&
+        isValidInstancePrecision(operandPrec) &&
+        isValidInstancePrecision(instancePrec) &&
+        instancePrec + operandPrec + 10 <= 2048
+      ) {
+        const innerDigits = nativeForwardCircularTrig(
+          reciprocalCircularName,
+          text,
+          operandPrec,
+          operandRounding
+        );
+        if (innerDigits !== undefined) {
+          return runWithConfig({ ...configSlice, precision: instancePrec }, () =>
+            new resultCtor(1).div(new resultCtor(innerDigits))
+          );
+        }
       }
     }
     const cos = compute === trig.cos;
