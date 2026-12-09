@@ -2,12 +2,12 @@
 
 Role: B-Team challenger on branch `cursor/compat-wp3b-reflection-a7c3`. Pinned oracle: mathjs 15.3.0. Live probes: `compat/docs/baseline/challenge/wp3b-live-probe.mjs` and `wp3b-live-probe2.mjs`. Regression file: `compat/tests/parity/wp3b-challenge.test.ts`.
 
-**Verdict: F1–F5 fixed; F6 leftover (kernel parent required)**
+**Verdict: F1–F5 and F7 fixed; F6 leftover (kernel parent required)**
 
 | Severity |                  Count |
 | -------- | ---------------------: |
 | blocker  |                      0 |
-| major    |              2 (fixed) |
+| major    |              3 (fixed) |
 | minor    | 3 (fixed) + 1 leftover |
 
 Closing F6 (forcing `Fraction.prototype` onto `Object.prototype` and dropping inherited `multiply` / `numerator`) made mixed `corr` throw `Division by Zero` instead of mathjs's Fraction/BigNumber conversion `TypeError`, and shifted native `sqrtm` under `number: 'Fraction'`. Those aliases stay on a hidden parent so public `getOwnPropertyNames(Fraction.prototype)` still matches mathjs.
@@ -22,6 +22,7 @@ Closing F6 (forcing `Fraction.prototype` onto `Object.prototype` and dropping in
 | F4  | Named `DenseMatrix` / `SparseMatrix` still own factory statics mathjs does not                | minor    | fixed    |
 | F5  | `create(all)` dense/sparse `prototype` is non-writable (class)                                | minor    | fixed    |
 | F6  | Fraction extra prototype holds `numerator` / `denominator` / `multiply`                       | minor    | leftover |
+| F7  | `new` of the Decimal Proxy used the Proxy as `new.target` (`acoth` BigNumber sign)            | major    | fixed    |
 
 ## Findings
 
@@ -102,6 +103,16 @@ A follow-up that deleted that parent made `corr([bn…], [frac…])` throw `Erro
 **Decision.** Leave the hidden parent. Matching mathjs reflection here is not worth a conversion and kernel mismatch.
 
 **Repro.** Challenge test `Fraction public prototype own names match mathjs (kernel aliases are inherited)`.
+
+### F7. `new` of the published Decimal Proxy used the Proxy as `new.target`
+
+**Severity:** major (fixed)
+
+**Evidence.** mathjs 15.3.0 `acoth(bignumber(2))` is a positive Decimal. After putting native helpers off `Function.prototype`, `exposeDecimalConstructor` returned a Proxy so `precision` writes still reached the implementation class. `new` of that Proxy sets `new.target` to the Proxy. The shell treated only the inner `function Decimal` as the published constructor, so `Reflect.construct(Ctor, args, proxy)` built instances whose `atanh` sign did not match decimal.js. Oracle `extended1855` then failed `acoth` “should return the hyperbolic arccot of a bignumber” (`s: -1` vs `s: 1`). Factory `compare` uses `new BigNumber(cmp)` on the same constructor.
+
+**Fix.** Treat `new.target === published` (the Proxy) the same as `new.target === Decimal`.
+
+**Repro.** Challenge test `acoth of a BigNumber matches mathjs`.
 
 ## Probe claims that held
 

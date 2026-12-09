@@ -277,6 +277,14 @@ describe('WP3b challenge vs mathjs 15.3.0', () => {
     }
   });
 
+  it('acoth of a BigNumber matches mathjs (new Decimal(1) uses the implementation class)', () => {
+    for (const [actual, expected] of [namedPair, createdPair]) {
+      const left = call(actual, 'acoth', [call(actual, 'bignumber', [2])]);
+      const right = call(expected, 'acoth', [call(expected, 'bignumber', [2])]);
+      expect(String(left)).toBe(String(right));
+    }
+  });
+
   it('Fraction public prototype own names match mathjs (kernel aliases are inherited)', () => {
     for (const [actual, expected] of [namedPair, createdPair]) {
       const Ctor = asFunction(Reflect.get(actual, 'Fraction'), 'Fraction');
