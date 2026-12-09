@@ -1,6 +1,8 @@
 # WASM / workpool / WebGPU optimization sprint
 
-**Date:** 2026-11-26. **Status:** execution plan. **Source of truth:** `docs/superpowers/optimization/inventory.json` (generated 2026-11-25 by `docs/superpowers/optimization/build-inventory.mjs`) and the code anchors named below. Do not edit `inventory.json` by hand.
+**Date:** 2026-11-26. **Status:** execution plan (Wave 0 **not** shipped as of 2026-12-09). **Source of truth:** `docs/superpowers/optimization/inventory.json` (generated 2026-11-25 by `docs/superpowers/optimization/build-inventory.mjs`) and the code anchors named below. Do not edit `inventory.json` by hand.
+
+> **Reconciliation (2026-12-09):** Rank-1 / Wave 0.1–0.2 routing is **not** in the tree yet — `matrix/src/types/dense/arithmetic.ts` uses `gemmF64`; `functions/src/typed/arithmetic.ts` synchronous `matmul` uses `matmulSequential`. GPU foundation extraction (Spec 1a) **is** shipped (`@danielsimonjr/mathts-gpu`). Policy bands in `functions/src/wasm/policy.ts` and `gpu/src/flag.ts` match the tables below.
 
 This plan turns that inventory into dependency-ordered implementation waves. It does not authorize a kernel because a tier exists. A kernel joins WASM or WebGPU only after the measurement rule in [Dispatch and equivalence](#dispatch-and-equivalence).
 

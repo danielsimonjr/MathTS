@@ -1,5 +1,7 @@
 # Unit Merge Implementation Plan
 
+> **Status: ✅ Complete (checked 2026-12-09).** Evidence: canonical `Unit` in `core/src/types/unit/Unit.ts`, `units` re-export package; `TODO.md` “UNIT MERGE — COMPLETE (2026-07-04)”; `core/tests/arithmetic/scalar.test.ts`.
+
 > **For agentic workers:** implement task-by-task, TDD-strict, atomic commits. Steps use checkbox (`- [ ]`) syntax.
 
 **Goal:** Collapse the two coexisting `Unit` implementations (core `Unit` in `core/src/types/unit.ts`; mathjs `Unit` factory in `functions/src/type/unit/Unit.ts`) into **one** unified class that both packages use, with no capability loss and the nicer canonical-`toBest` behavior preserved.

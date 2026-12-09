@@ -1,5 +1,7 @@
 # Phase 4 — Statistics Inference Implementation Plan
 
+> **Status: ✅ Complete (checked 2026-12-09).** Evidence: `TODO.md` oracle-gap Phases 0–8 complete (2026-07-15/16).
+
 > **For agentic workers:** REQUIRED SUB-SKILL: superpowers:subagent-driven-development. Steps use `- [ ]` checkboxes.
 
 **Goal:** Add the statistical-inference breadth MathTS lacks — distribution MLE fitting, exact small-n p-values, time-series inference, noncentral distribution CDFs, and circular statistics — all oracle-pinned vs scipy/statsmodels.

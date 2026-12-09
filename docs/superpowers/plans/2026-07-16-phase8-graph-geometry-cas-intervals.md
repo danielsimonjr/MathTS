@@ -1,5 +1,7 @@
 # Phase 8 — Graph · Geometry · Interpolation/BVP · Intervals · CAS Engine Implementation Plan
 
+> **Status: ✅ Complete (checked 2026-12-09).** Evidence: `TODO.md` oracle-gap Phases 0–8 complete; ROADMAP 2026-11-04 gap-analysis closure.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: superpowers:subagent-driven-development. Steps use `- [ ]` checkboxes.
 
 **Goal:** Close the remaining breadth gaps — graph algorithms, computational-geometry additions, N-D interpolation + general BVP, interval arithmetic, and a real symbolic CAS engine (resolving the Phase-0 pass-through no-ops) — all oracle-pinned vs scipy/networkx/sympy.

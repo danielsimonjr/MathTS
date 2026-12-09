@@ -1,5 +1,7 @@
 # mathjs 15.3.0 parity fix plan
 
+> **Status: ✅ Complete (checked 2026-12-09).** Tracker #1590 (`[parity] mathjs 15.3.0 full-parity tracker`) is closed. Subsequent compat work continued in the full-suite plan (#1773–#1794), also closed.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Make `@danielsimonjr/mathts-compat` `create(all)` match mathjs 15.3.0 on every name in tracker #1590 (issues #1549–#1589), by fixing the shared causes, and record an explicit decision for every mathjs name the typed packages do not export.

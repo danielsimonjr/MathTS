@@ -1,5 +1,7 @@
 # Export-Formats Expansion Implementation Plan
 
+> **Status: ✅ Complete (checked 2026-12-09).** Evidence: `plot/src/render-file.ts` (`renderToFile`, `latexToPdf`), `plot/tests/render-file.test.ts`; expression `Node.toMarkdown` / `toDOT`; workbook `toDOT`, `export --format json|pdf`; ROADMAP “Export-formats expansion” (2026-07-09).
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Add PNG/PDF chart output, Markdown-embeddable math, Graphviz DOT (expression trees + notebook graphs), and workbook JSON/PDF export to MathTS — preserving plot's zero-dependency guarantee via an external-tool bridge.

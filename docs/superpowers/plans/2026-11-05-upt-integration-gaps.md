@@ -1,5 +1,7 @@
 # UPT Integration Gaps Implementation Plan
 
+> **Status: ◐ Mostly complete (checked 2026-12-09).** Shipped: tasks MT-1–MT-10, D1, D4–D7 via PRs #607–#622 (`TODO.md`). **Not implemented (by design):** MT-5 (U8 `bit = ln2`), MT-7 (bare `ton`) per spec §4.10 and §4.8.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Close the open MathTS-side gaps from the 2026-11-05 UPT audit (N4, U2–U7, U9, U10, D1, D2, and the optional/doc rows N5, U8, D4–D7) without taking on UPT pin bumps or UPT-local policy.

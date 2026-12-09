@@ -1,5 +1,7 @@
 # Phase 1 — Foundational Numeric Primitives Implementation Plan
 
+> **Status: ✅ Complete (checked 2026-12-09).** Evidence: `TODO.md` oracle-gap Phases 0–8 — Phase 1 released `functions@0.29.0` (2026-07-15).
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax.
 
 **Goal:** Add the foundational numeric primitives that unlock optimization, ODE, and quadrature breadth downstream — numeric Jacobian, open root-finders, a nonlinear system solver, a scalar minimizer, adaptive Gauss–Kronrod quadrature, and exposing full SVD — all oracle-pinned.

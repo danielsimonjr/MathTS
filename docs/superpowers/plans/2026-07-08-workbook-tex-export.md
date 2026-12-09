@@ -1,5 +1,7 @@
 # Workbook LaTeX Export Implementation Plan (Plan 2 of 2)
 
+> **Status: ✅ Complete (checked 2026-12-09).** Evidence: `workbook` CLI `mtsw export --format tex` documented in ROADMAP; `workbook/src/tex.ts`; workbook tests cover export paths.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Add `mtsw export --format tex` — render a `.mtsw` notebook to a standalone (or `--fragment`) LaTeX document, using the expression package's `.toTex()` for equations and `plot.toTikZ()` for chart cells, mirroring the existing `toHTML` document exporter.

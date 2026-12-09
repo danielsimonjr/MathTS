@@ -1,5 +1,7 @@
 # mathjs 15.3.0 full unit-suite relay
 
+> **Status: ✅ Complete (checked 2026-12-09).** All tracker issues #1773, #1776–#1794 are closed on GitHub. Native/export parity follow-up tracker #1825 is also closed. Open follow-up: release checklist #1806 only.
+
 > **For agentic workers:** Use superpowers:executing-plans. Each batch is one PR in `compat/` unless the issue text says a native bug. Checkbox steps.
 
 **Goal:** Make the mathjs `v15.3.0` public-API unit tests pass against `@danielsimonjr/mathts-compat`.

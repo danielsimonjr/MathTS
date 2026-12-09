@@ -5,7 +5,7 @@ WebWorker acceleration, plus a reactive YAML-based **Scientific Workbook** (`.mt
 system. This document is **forward-looking**: what's planned and why. Shipped history
 lives in per-package `CHANGELOG.md` files and in `TODO.md` (the working tracker).
 
-_Last updated: 2026-11-26._
+_Last updated: 2026-12-09._
 
 > **Process:** features follow the lifecycle in [`docs/FEATURE_WORKFLOW.md`](docs/FEATURE_WORKFLOW.md)
 > — idea → (lightweight brainstorm + CDG placement probe) → ROADMAP entry →
@@ -38,8 +38,8 @@ That plan accounts for all **145** open issues at snapshot time:
 
 | Phase        | What                                                                                                                                                                                              | Issues                                                                  |
 | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
-| Prerequisite | mathjs 15.3.0 compat full-suite (other plan)                                                                                                                                                      | #1773, #1776–#1794 (20)                                                 |
-| Phase 0      | Immediately after the compat release: drop `mathjs` filenames outside `compat/`, and land the unified `core/src/error/` hierarchy plus `messages.ts`                                              | #1800, #1799                                                            |
+| Prerequisite | mathjs 15.3.0 compat full-suite (other plan) — **✅ complete** (#1773, #1776–#1794 closed; plan `2026-11-26-mathjs-full-suite-plan.md`)                                                           | #1773, #1776–#1794 (20)                                                 |
+| Phase 0      | Post-compat filename sweep + unified `core/src/error/` — **✅ complete** (#1799, #1800 closed; PR #1841–#1842; `core/src/error/messages.ts`, `core/tests/error/error-framework.test.ts`)          | #1800, #1799                                                            |
 | Phase 1      | Foundations: numbers, arithmetic, trigonometry, unit registry, sparse matrix, tensor, array language                                                                                              | #1602, #1604–#1613, #1706–#1710                                         |
 | Phase 2      | Numerical correctness and breadth: statistics, signal, specials, polynomials, quadrature, ODE, optimization, interpolation, linalg, geometry, graphs, discrete math, control, PDE, finance, image | #1592–#1596, #1599, #1601, #1603, #1614–#1617, #1627–#1643, #1655–#1705 |
 | Phase 3      | Symbolic: CAS bugs and breadth, expression language, symbolic regression (except throughput)                                                                                                      | #1597, #1598, #1600, #1618–#1626, #1644–#1648, #1650–#1654, #1711       |
@@ -55,9 +55,11 @@ inventory the code was checked against
 
 [`docs/superpowers/plans/2026-11-26-wasm-workpool-webgpu-optimization-plan.md`](docs/superpowers/plans/2026-11-26-wasm-workpool-webgpu-optimization-plan.md).
 
-Wave 0 wires the public dense product and flat matmul through the thresholds
+Wave 0 would wire the public dense product and flat `matmul` through the thresholds
 already measured in code (WASM GEMM at 13_824 flops, pool matmul at 7_077_888
-multiply-adds). Later waves add import-free AssemblyScript only for ranked
+multiply-adds). **As of 2026-12-09, Wave 0 is not shipped:** `matrix/src/types/dense/arithmetic.ts`
+still calls `gemmF64`, and `functions/src/typed/arithmetic.ts` `matmul` stays on
+`matmulSequential`. Later waves add import-free AssemblyScript only for ranked
 kernels, pool fan-out only where copy cost is paid back, and WebGPU only where
 `enableGpu()` and the per-kernel size cut amortize the transfer. It sits beside
 the compat full-suite plan and the future-features parity plan above; it does
@@ -152,6 +154,18 @@ the Definition of Ready (see the process doc). Add here so ideas aren't lost.
 
 > Short rolling window (most recent first). Full history lives in per-package
 > `CHANGELOG.md`; prune this list periodically so ROADMAP stays forward-looking.
+
+- **2026-11-29 — Core error framework + native naming cleanup (#1799, #1800).**
+  Unified hierarchy under `core/src/error/` (`MathError`, `messages.ts` catalog);
+  `MathjsError.ts` removed. Native packages shed `mathjs` filenames and export
+  names; JSON tag defaults to `mathts` (`core/src/json-tag.ts`). Evidence: PR
+  #1841–#1842, `compat/tests/error-mapping-1799.test.ts`,
+  `changelog-fragments/2026-11-29-core-error-framework.md`.
+
+- **2026-11-26 — mathjs 15.3.0 compat full-suite prerequisite closed.**
+  Issues #1773 and #1776–#1794 are closed on GitHub; execution plan
+  `docs/superpowers/plans/2026-11-26-mathjs-full-suite-plan.md`. Release
+  checklist #1806 remains open.
 
 - **2026-11-04 — Gap analysis closure (32 items, 5 batches).** A verified
   SciPy/NumPy/SymPy/mathjs/MATLAB diff (`docs/roadmap/GAP_ANALYSIS_2026-11-04.md`,
