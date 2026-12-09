@@ -12,6 +12,7 @@ import {
   installDecimalConstructorSettings,
 } from '../utils/bignumber/constructor-settings.js';
 import FractionJS from 'fraction.js';
+import { fractionNumDen } from '../arithmetic/fraction-num.js';
 import { createSelectedAdd } from '../arithmetic/selectedAdd.js';
 import { createSelectedMultiply } from '../arithmetic/selectedMultiply.js';
 import { createSelectedMatrix, createSelectedSparse } from './selected-matrix.js';
@@ -34,12 +35,7 @@ import {
  * conflicts with the active typed implementations.
  */
 
-import {
-  factoryScope,
-  parseBigNumberString,
-  registerCompatFactoryTypes,
-  type TypedBuilder,
-} from './scope.js';
+import { factoryScope, registerCompatFactoryTypes, type TypedBuilder } from './scope.js';
 import { replacer, replaceJsonPrimitive } from '../utils/json-replacer.js';
 import type { ConfigOptions } from '../core/config.js';
 import { DimensionError } from '../error/DimensionError.js';
@@ -2291,30 +2287,21 @@ function convertUnitValue(
 const createSelectedBignumber = /* #__PURE__ */ factory(
   'bignumber',
   ['typed', 'BigNumber'],
-  ({
-    typed,
-    BigNumber,
-  }: {
-    typed: TypedBuilder;
-    BigNumber: typeof CoreBigNumber & {
-      parseCompatString?: (value: string, parse: typeof parseBigNumberString) => CoreBigNumber;
-    };
-  }) =>
+  ({ typed, BigNumber }: { typed: TypedBuilder; BigNumber: typeof CoreBigNumber }) =>
     typed('bignumber', {
       '': () => new BigNumber(0),
       number: (value: number) => new BigNumber(String(value)),
-      string: (value: string) =>
-        BigNumber.parseCompatString
-          ? BigNumber.parseCompatString(value, parseBigNumberString)
-          : new BigNumber(parseBigNumberString(value).toString()),
+      string: (value: string) => new BigNumber(value),
       BigNumber: (value: CoreBigNumber) => value,
       bigint: (value: bigint) => new BigNumber(String(value)),
       Unit: typed.referToSelf(
         (self) => (value: unknown) =>
           convertUnitValue(self, value as Parameters<typeof convertUnitValue>[1])
       ),
-      Fraction: (value: CoreFraction) =>
-        new BigNumber(String(value.numerator)).dividedBy(new BigNumber(String(value.denominator))),
+      Fraction: (value: CoreFraction & { n?: bigint; d?: bigint; s?: bigint }) => {
+        const [numerator, denominator] = fractionNumDen(value);
+        return new BigNumber(String(numerator)).dividedBy(new BigNumber(String(denominator)));
+      },
       null: () => new BigNumber(0),
       'Array | Matrix': typed.referToSelf(
         (self) => (value: unknown) =>
@@ -2525,7 +2512,10 @@ export function bigint(x?: unknown): unknown {
   if (x === undefined || x === null) return 0n;
   const mapped = mapCollection(boxForScalarConversion(x), (v) => bigint(v));
   if (mapped !== undefined) return mapped;
-  if (coreIsFraction(x)) return roundRatio(x.numerator, x.denominator);
+  if (coreIsFraction(x)) {
+    const [numerator, denominator] = fractionNumDen(x);
+    return roundRatio(numerator, denominator);
+  }
   if (coreIsBigNumber(x)) {
     // BigNumber.toString() is plain decimal text (no exponent), which Fraction.parse reads exactly.
     const f = CoreFraction.parse(x.toString());

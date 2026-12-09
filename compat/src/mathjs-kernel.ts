@@ -162,9 +162,9 @@ export function createMathjsKernel(
           const isInteger = deps.isInteger as (value: unknown) => boolean;
           const isNegative = deps.isNegative as (value: unknown) => boolean;
           deps.isInteger = (value: unknown) =>
-            isMathjsFraction(value) ? value.denominator === 1n : isInteger(value);
+            isMathjsFraction(value) ? value.d === 1n : isInteger(value);
           deps.isNegative = (value: unknown) =>
-            isMathjsFraction(value) ? value.numerator < 0n : isNegative(value);
+            isMathjsFraction(value) ? value.s * value.n < 0n : isNegative(value);
         }
         value = factory(deps);
         if (name === 'stirlingS2') {

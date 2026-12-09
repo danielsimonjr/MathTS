@@ -17,6 +17,7 @@ import { createUtil } from './simplify/util.js';
 import { noBignumber, noFraction } from '../utils/noop.js';
 import type { MathNode, ConstantNode, ArrayNode, OperatorNode } from '../utils/node.js';
 import type { TypedFunction } from '../core/function/typed.js';
+import { fractionNumDen } from '../arithmetic/fraction-num.js';
 
 /** Core `Fraction` (or compatible) injected by the factory scope */
 interface FractionLike {
@@ -364,8 +365,9 @@ function buildSimplifyConstant(
       const fractionsLimit =
         options && typeof options.fractionsLimit === 'number' ? options.fractionsLimit : Infinity; // no limit by default
 
-      const num = f.numerator < 0n ? -f.numerator : f.numerator;
-      const den = f.denominator;
+      const [signed, den] = fractionNumDen(f);
+      if (den === 0n) return n;
+      const num = signed < 0n ? -signed : signed;
       if (f.valueOf() === n && num < fractionsLimit && den < fractionsLimit) {
         return f;
       }
@@ -438,8 +440,7 @@ function buildSimplifyConstant(
     const fromBigInt = (value: bigint): unknown =>
       config.number === 'BigNumber' && bignumber ? bignumber(value) : Number(value);
 
-    const numeratorValue = f.numerator;
-    const denominator = f.denominator;
+    const [numeratorValue, denominator] = fractionNumDen(f);
     const numeratorNode =
       numeratorValue < 0n
         ? new OperatorNode('-', 'unaryMinus', [

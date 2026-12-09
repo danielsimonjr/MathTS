@@ -263,8 +263,8 @@ function roundedRangeProduct(lo: bigint, hi: bigint): BigNumber {
   return roundedLoop(
     { steps: hi - lo + 1n, top: hi, divides: false, operations: Number(hi - lo + 1n) },
     () => {
-      let result = BigNumber.fromNumber(1);
-      for (let i = lo; i <= hi; i++) result = result.times(BigNumber.fromBigInt(i));
+      let result = new BigNumber(1);
+      for (let i = lo; i <= hi; i++) result = result.times(new BigNumber(i));
       return result;
     },
     () => rangeProductBigInt(lo, hi)
@@ -367,7 +367,7 @@ export const bernoulli = mathTyped('bernoulli', {
  * are exact (a BigNumber of a bigint keeps every digit), and the division rounds once.
  */
 function exactQuotientBigNumber(numerator: bigint, denominator: bigint): BigNumber {
-  return BigNumber.fromBigInt(numerator).div(BigNumber.fromBigInt(denominator));
+  return new BigNumber(numerator).div(new BigNumber(denominator));
 }
 
 /** Throws the mathjs `TypeError` when an argument is not a non-negative integer BigNumber. */
@@ -432,9 +432,9 @@ export const combinations = mathTyped('combinations', {
     combinationsExact(n, scalarToNumber(k)),
   'BigNumber, BigNumber': combinationsBigNumber,
   'BigNumber, number': (n: BigNumber, k: number): BigNumber =>
-    combinationsBigNumber(n, BigNumber.fromNumber(k)),
+    combinationsBigNumber(n, new BigNumber(k)),
   'number, BigNumber': (n: number, k: BigNumber): BigNumber =>
-    combinationsBigNumber(BigNumber.fromNumber(n), k),
+    combinationsBigNumber(new BigNumber(n), k),
   // Collections map elementwise over whichever argument is the collection
   // (as `permutations` does); two collections are not zipped.
   'Array | Matrix, number | BigNumber': mathTyped.referToSelf(
@@ -505,9 +505,9 @@ export const combinationsWithRep = mathTyped('combinationsWithRep', {
     fractionOf(combinationsWithRepBigInt(exactCountOf('combinationsWithRep', n), k)),
   'BigNumber, BigNumber': combinationsWithRepBigNumber,
   'BigNumber, number': (n: BigNumber, k: number): BigNumber =>
-    combinationsWithRepBigNumber(n, BigNumber.fromNumber(k)),
+    combinationsWithRepBigNumber(n, new BigNumber(k)),
   'number, BigNumber': (n: number, k: BigNumber): BigNumber =>
-    combinationsWithRepBigNumber(BigNumber.fromNumber(n), k),
+    combinationsWithRepBigNumber(new BigNumber(n), k),
 });
 
 /**
@@ -623,7 +623,7 @@ function roundedMultinomial(parts: readonly bigint[]): BigNumber {
     { steps, top: total, divides: true, operations: 2 * Number(steps) + parts.length },
     () => {
       let sum = 0n;
-      let result = BigNumber.fromNumber(1);
+      let result = new BigNumber(1);
       for (const a of parts) {
         result = result.times(binomialLoop(sum + a, a < sum ? a : sum));
         sum += a;
@@ -769,9 +769,9 @@ export const permutations = /* #__PURE__ */ unaryCollectionCallback(
       permutationsOfNumbers(n, scalarToNumber(k)),
     'BigNumber, BigNumber': permutationsBigNumber,
     'BigNumber, number': (n: BigNumber, k: number): BigNumber =>
-      permutationsBigNumber(n, BigNumber.fromNumber(k)),
+      permutationsBigNumber(n, new BigNumber(k)),
     'number, BigNumber': (n: number, k: BigNumber): BigNumber =>
-      permutationsBigNumber(BigNumber.fromNumber(n), k),
+      permutationsBigNumber(new BigNumber(n), k),
     'Array | Matrix': mathTyped.referToSelf(
       (self) =>
         (n: CountCollection): CountCollection =>

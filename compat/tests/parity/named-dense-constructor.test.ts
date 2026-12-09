@@ -1,4 +1,8 @@
 import { DenseMatrix, SparseMatrix } from '@danielsimonjr/mathts-compat';
+import {
+  DenseMatrix as NativeDenseMatrix,
+  SparseMatrix as NativeSparseMatrix,
+} from '@danielsimonjr/mathts-matrix';
 import * as mathjs from 'mathjs';
 import { expect, it } from 'vitest';
 
@@ -41,13 +45,13 @@ it('constructs named DenseMatrix values with MathJS shape and serialization', ()
 
 it('rejects a numeric datatype the way mathjs does and keeps static factories', () => {
   expect(() => new DenseMatrix(1, 2, [1, 2])).toThrow(/Invalid datatype/);
-  const value = DenseMatrix.fromArray([[1, 2]]);
+  const value = NativeDenseMatrix.fromArray([[1, 2]]);
   expect(value).toBeInstanceOf(DenseMatrix);
   expect(value.toArray()).toEqual([[1, 2]]);
 });
 
 it('passes a named dense value to the native sparse static converter', () => {
-  const sparse = SparseMatrix.fromDense(new DenseMatrix([[0, 0.01, 3]]), 0.1);
+  const sparse = NativeSparseMatrix.fromDense(NativeDenseMatrix.fromArray([[0, 0.01, 3]]), 0.1);
   expect(sparse.toArray()).toEqual([[0, 0, 3]]);
 });
 
@@ -72,8 +76,8 @@ it('reconstructs MathJS and native matrices through the named static methods', (
   expect(sparseValue.size()).toEqual([1, 1]);
   expect(denseValue.toJSON()).toEqual(dense);
   expect(sparseValue.toJSON()).toEqual(sparse);
-  const nativeDense = DenseMatrix.fromArray([[1, 2]]).toJSON();
-  const nativeSparse = SparseMatrix.fromDense(DenseMatrix.fromArray([[0, 2]])).toJSON();
+  const nativeDense = NativeDenseMatrix.fromArray([[1, 2]]).toJSON();
+  const nativeSparse = NativeSparseMatrix.fromDense(NativeDenseMatrix.fromArray([[0, 2]])).toJSON();
   expect(DenseMatrix.fromJSON(nativeDense).toJSON()).toEqual(nativeDense);
   expect(SparseMatrix.fromJSON(nativeSparse).toJSON()).toEqual(nativeSparse);
 });

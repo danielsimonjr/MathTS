@@ -8,11 +8,11 @@ import { factory_compatBridge, type runWithConfig } from '@danielsimonjr/mathts-
 import {
   BigNumber as CompatBigNumber,
   compatDecimalResult,
+  exposeDecimalConstructor,
   installDecimalMethodAliases,
 } from './bignumber.js';
 
 type CompatBigNumberClass = InstanceType<typeof CompatBigNumber>;
-import { callableWithoutNew } from './constructors-without-new.js';
 export const decimalRoundingConstants = {
   ROUND_UP: 0,
   ROUND_DOWN: 1,
@@ -36,6 +36,13 @@ type CloneConstructor = Omit<InstanceBigNumberCtor, 'fromJSON'> & {
   new (value: DecimalInput): ClonedDecimal;
   (value: DecimalInput): ClonedDecimal;
 };
+
+function isInstanceBigNumberCtor(value: typeof CompatBigNumber): value is InstanceBigNumberCtor {
+  return (
+    typeof Reflect.get(value, 'clone') === 'function' &&
+    typeof Reflect.get(value, 'set') === 'function'
+  );
+}
 
 /** Callable per-instance BigNumber class with isolated Decimal settings. */
 export type InstanceBigNumberCtor = {
@@ -252,6 +259,7 @@ export function createInstanceBigNumberClass(
 ): InstanceBigNumberCtor {
   const initialPrecision = getConfig().precision;
   let initialized = isValidInstancePrecision(initialPrecision);
+  let published: typeof CompatBigNumber | undefined;
   const readPrecision = (): number => {
     if (!initialized) {
       const precision = getConfig().precision;
@@ -259,7 +267,10 @@ export function createInstanceBigNumberClass(
       installPrecision(precision ?? 64);
       initialized = true;
     }
-    return Decimal.precision;
+    // Read the data property. The deferred configuration installs a getter, and calling it
+    // from here would recurse.
+    const descriptor = Object.getOwnPropertyDescriptor(Decimal, 'precision');
+    return typeof descriptor?.value === 'number' ? descriptor.value : 64;
   };
   const installPrecision = (value: number): void => {
     Object.defineProperty(Decimal, 'precision', {
@@ -275,11 +286,8 @@ export function createInstanceBigNumberClass(
     constructor(...args: ConstructorParameters<typeof CompatBigNumber>) {
       readPrecision();
       super(...args);
-      Reflect.set(
-        this,
-        'constructor',
-        new.target.prototype === Decimal.prototype ? Callable : new.target
-      );
+      // decimal.js always assigns the Decimal constructor, not the subclass.
+      Reflect.set(this, 'constructor', Callable);
     }
   }
   factory_compatBridge.installDecimalConstructorSettings(
@@ -314,14 +322,22 @@ export function createInstanceBigNumberClass(
     const precision = getConfig().precision;
     validatePrecisionSetting(precision);
     if (!initialized) installPrecision(precision ?? 64);
-    else if (precision !== undefined) Reflect.set(Decimal, 'precision', precision);
+    else if (precision !== undefined) {
+      // The published constructor is a shell. Computation reads that property.
+      Reflect.set(Decimal, 'precision', precision);
+      Reflect.set(Callable, 'precision', precision);
+    }
     initialized = true;
   });
 
   materializeMathJSBigNumberStatics(Decimal);
   installScopedDecimalMethods();
 
-  const Callable = callableWithoutNew(Decimal) as unknown as InstanceBigNumberCtor;
+  published = exposeDecimalConstructor(Decimal);
+  if (!isInstanceBigNumberCtor(published)) {
+    throw new Error('BigNumber constructor is missing Decimal clone');
+  }
+  const Callable = published;
   Reflect.deleteProperty(Decimal.prototype, 'constructor');
   for (const [name, value] of Object.entries({
     type: 'BigNumber',

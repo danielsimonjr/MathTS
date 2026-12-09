@@ -35,7 +35,9 @@ import {
 import { compatJsonTag } from './json-type-key.js';
 import { wrapCompatSparseMatrixClass } from './compat-sparse-matrix.js';
 import {
+  bindCompatMatrixInterface,
   COMPAT_MATRIX_WRAPPER,
+  isFactoryOwnedPrototype,
   compatMatrixKind,
   matrixResultPrototype,
   matrixInterfaceMethods,
@@ -123,6 +125,7 @@ export function ownMatrixResults(
         return result;
       },
       configurable: true,
+      enumerable: true,
       writable: true,
     });
   }
@@ -476,6 +479,10 @@ export function createCompatMatrixClass(checks: MatrixChecks): new () => {
   type: string;
   isMatrix: boolean;
 } {
+  // `checks` stays in the signature for callers that build a Matrix with the
+  // instance's matrix predicates. `instanceof` uses the prototype chain, not
+  // that duck test, so a matrix from another factory is not an instance here.
+  void checks;
   function Matrix(this: { type: string; isMatrix: boolean }): void {
     if (!(this instanceof Matrix)) {
       throw new SyntaxError(NEW_OPERATOR_MESSAGE);
@@ -500,9 +507,17 @@ export function createCompatMatrixClass(checks: MatrixChecks): new () => {
   Object.defineProperty(Wrapped, Symbol.hasInstance, {
     configurable: true,
     value(value: unknown): boolean {
+      // Same-factory matrices sit on this prototype chain (`X.prototype = new Matrix()`).
+      // A native MathTS matrix has the core brand and no compat wrapper. A matrix built
+      // by another compat factory is neither: mathjs `instanceof` is false across factories.
+      if (Function.prototype[Symbol.hasInstance].call(this, value)) return true;
+      if (this !== Wrapped || typeof value !== 'object' || value === null || !coreIsMatrix(value)) {
+        return false;
+      }
+      const prototype = Object.getPrototypeOf(value);
+      // Another factory's matrices use that factory's prototype. A native bridge does not.
       return (
-        Function.prototype[Symbol.hasInstance].call(this, value) ||
-        (this === Wrapped && (coreIsMatrix(value) || checks.isMatrix(value)))
+        prototype === null || typeof prototype !== 'object' || !isFactoryOwnedPrototype(prototype)
       );
     },
   });
@@ -791,7 +806,7 @@ export function wrapCompatDenseMatrixClass(
   setFunctionMetadata(Wrapped, 'name', 'DenseMatrix');
   Object.defineProperty(Wrapped, 'length', { value: 2 });
   Object.defineProperty(Wrapped, MATRIX_RESULT_PROTOTYPE, { value: wrapperProto });
-  ownMatrixResults(Wrapped, NativeDense, wrapperProto, ['diagonal', 'fromNative']);
+  ownMatrixResults(Wrapped, NativeDense, wrapperProto, ['diagonal']);
   const nativeCreate = (NativeDense.prototype as { create: unknown }).create as (
     this: MatrixLike,
     data: unknown,
@@ -1152,6 +1167,26 @@ export function wrapCompatIndexClass(
   return Wrapped;
 }
 
+const freshMatrixChecks: MatrixChecks = {
+  isMatrix: (value: unknown): boolean =>
+    typeof value === 'object' &&
+    value !== null &&
+    (value as { isMatrix?: boolean }).isMatrix === true,
+  isDenseMatrix: (value: unknown): boolean =>
+    typeof value === 'object' &&
+    value !== null &&
+    (value as { isDenseMatrix?: boolean }).isDenseMatrix === true,
+  isSparseMatrix: (value: unknown): boolean =>
+    typeof value === 'object' &&
+    value !== null &&
+    (value as { isSparseMatrix?: boolean }).isSparseMatrix === true,
+};
+
+/** A Matrix interface that belongs to one `create()` call, not the named export. */
+export function createFreshCompatMatrixClass(): ReturnType<typeof createCompatMatrixClass> {
+  return createCompatMatrixClass(freshMatrixChecks);
+}
+
 /** Builds wrapped matrix constructors for `create(all)` export wiring (#1785). */
 export function buildCompatMatrixWrappers<T extends Record<string, MatrixCtor>>(
   checks: MatrixChecks,
@@ -1165,6 +1200,7 @@ export function buildCompatMatrixWrappers<T extends Record<string, MatrixCtor>>(
   FibonacciHeap: MatrixCtor;
 } {
   const Matrix = createCompatMatrixClass(checks);
+  bindCompatMatrixInterface(Matrix);
   const helpers: DenseHelpers = {
     checks,
     typeOf: typeName,

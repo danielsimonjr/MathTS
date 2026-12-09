@@ -27,9 +27,8 @@ interface BigNumberValue {
 }
 
 interface BigNumberCtor {
-  new (value: number | string): BigNumberValue;
+  new (value: number | string | bigint): BigNumberValue;
   precision: number;
-  fromBigInt(value: bigint): BigNumberValue;
 }
 
 /** A bitwise operator on two's-complement integers of any size. */
@@ -115,7 +114,7 @@ export function bitNotBigNumber(x: BigNumberValue): BigNumberValue {
 
   // ~x = -x - 1. An infinite operand gives the infinity of the other sign, and NaN stays NaN.
   if (!x.isFinite()) return x.neg();
-  return x.constructor.fromBigInt(-x.toBigInt() - 1n);
+  return new x.constructor(-x.toBigInt() - 1n);
 }
 
 /**
@@ -181,7 +180,7 @@ export function bitOrBigNumber(x: BigNumberValue, y: BigNumberValue): BigNumberV
  * @return {BigNumber}
  */
 export function bitwise(x: BigNumberValue, y: BigNumberValue, op: BitOp): BigNumberValue {
-  return x.constructor.fromBigInt(op(x.toBigInt(), y.toBigInt()));
+  return new x.constructor(op(x.toBigInt(), y.toBigInt()));
 }
 
 /**

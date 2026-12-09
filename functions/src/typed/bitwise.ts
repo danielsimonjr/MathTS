@@ -72,7 +72,7 @@ function bigNumberToBigInt(value: BigNumber, fnName: string): bigint {
 
 /**
  * Convert a native `bigint` back into a `BigNumber`. Avoids the lossy
- * `BigNumber.fromNumber(Number(x))` round-trip for values outside the
+ * `new BigNumber(Number(x))` round-trip for values outside the
  * safe-integer range.
  */
 function bigIntToBigNumber(value: bigint): BigNumber {

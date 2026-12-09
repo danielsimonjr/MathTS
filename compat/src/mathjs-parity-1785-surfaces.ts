@@ -20,6 +20,7 @@ import {
   promoteToCompatMatrix,
   type CompatMatrixCtors,
 } from './compat-matrix-model.js';
+import { isFactoryOwnedPrototype } from './compat-matrix-ownership.js';
 
 type MatrixLike = {
   isMatrix?: boolean;
@@ -117,21 +118,29 @@ export function createCompatMap(nativeMap: MapCall): MapCall {
 
 function densifyMatrixFromResult(
   result: unknown,
-  matrixFn: (data: unknown, storage: 'dense') => unknown,
+  matrixFn: (data: unknown, storage?: 'dense') => unknown,
   ctors: CompatMatrixCtors
 ): unknown {
   if (!isMatrixValue(result)) return result;
   if (result.storage?.() === 'sparse') {
-    const dense = matrixFn(result.toArray(), 'dense');
+    const dense = matrixFn(result.toArray());
     return promoteToCompatMatrix(dense, ctors);
   }
-  return promoteToCompatMatrix(result, ctors);
+  const promoted = promoteToCompatMatrix(result, ctors);
+  if (typeof promoted !== 'object' || promoted === null) return promoted;
+  const prototype = Object.getPrototypeOf(promoted);
+  if (typeof prototype === 'object' && prototype !== null && isFactoryOwnedPrototype(prototype)) {
+    return promoted;
+  }
+  const data = (promoted as { toArray?: () => unknown }).toArray?.();
+  // A single array argument takes the ownership factory. A storage argument stays on the bridge.
+  return data === undefined ? promoted : matrixFn(data);
 }
 
 /** Sparse row/column builders return dense matrices in mathjs 15.3.0 (#1785). */
 export function createCompatMatrixFromRows(
   native: (...args: unknown[]) => unknown,
-  matrixFn: (data: unknown, storage: 'dense') => unknown,
+  matrixFn: (data: unknown, storage?: 'dense') => unknown,
   ctors: CompatMatrixCtors
 ): (...args: unknown[]) => unknown {
   return (...args: unknown[]): unknown => {

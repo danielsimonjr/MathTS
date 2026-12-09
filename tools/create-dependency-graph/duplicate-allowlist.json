@@ -90,6 +90,11 @@
     },
     {
       "names": ["BigNumber"],
+      "filesGlob": ["compat/src/bignumber.ts", "core/src/types/bignumber.ts"],
+      "reason": "The published compat BigNumber is a function shell around the core class so its [[Prototype]], writable prototype, and own static names match mathjs 15.3.0 Decimal. It constructs the core-backed CompatBigNumber class. compat/tests/parity/numeric-prototype-markers-2432.test.ts pins the reflection (Refs #2432)."
+    },
+    {
+      "names": ["BigNumber"],
       "filesGlob": [
         "functions/src/matrix/utils/zerosAndOnes.ts",
         "functions/src/type/bignumber/BigNumber.ts"

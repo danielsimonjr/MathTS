@@ -1,6 +1,7 @@
 import * as compat from '@danielsimonjr/mathts-compat';
 import * as mathjs from 'mathjs';
 import { sparse as nativeSparse } from '@danielsimonjr/mathts-functions';
+import { SparseMatrix as NativeSparseMatrix } from '@danielsimonjr/mathts-matrix';
 import { expect, it } from 'vitest';
 
 type Matrix = { toArray(): unknown[][]; density(): number };
@@ -42,15 +43,17 @@ it('uses the MathJS instance tolerance only for explicit sparse construction', (
   expect(nativeSparse(data).toArray()).toEqual(data);
 });
 
-it('retains native CSR construction and static factories on the named export', () => {
+it('keeps native CSR construction and leaves factory statics on the native class', () => {
   const native = new compat.SparseMatrix(1, 2, [4], [1], [0, 1]);
-  const factory = compat.SparseMatrix.zeros(2, 1);
+  const factory = NativeSparseMatrix.zeros(2, 1);
   const bridge = new compat.SparseMatrix([[0, 4]]);
   expect(native.toArray()).toEqual([[0, 4]]);
   expect(factory.toArray()).toEqual([[0], [0]]);
   expect(bridge.toArray()).toEqual([[0, 4]]);
-  for (const matrix of [native, factory, bridge])
-    expect(matrix).toBeInstanceOf(compat.SparseMatrix);
+  expect(native).toBeInstanceOf(compat.SparseMatrix);
+  expect(bridge).toBeInstanceOf(compat.SparseMatrix);
+  expect(Reflect.get(compat.SparseMatrix, 'zeros')).toBeUndefined();
+  expect(Reflect.get(Reflect.get(mathjs, 'SparseMatrix'), 'zeros')).toBeUndefined();
 });
 
 it('accepts named SparseMatrix inputs for empty, dense, sparse and CSC construction', () => {

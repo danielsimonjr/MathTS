@@ -7,7 +7,7 @@ import {
   factory_sin as barrelSin,
   Interval,
 } from '@danielsimonjr/mathts-functions';
-import { BigNumber, Fraction } from '@danielsimonjr/mathts-core';
+import { BigNumber } from '@danielsimonjr/mathts-core';
 
 /** The Fraction class of an instance, as `math.Fraction` of mathjs. */
 function instanceFraction(math: object): new (...args: never[]) => unknown {
@@ -42,10 +42,22 @@ describe('create(all, config) instance isolation (#425)', () => {
     const bHalf = (b.evaluate as EvaluateFn)('1/2');
     expect(bHalf).toBeInstanceOf(instanceFraction(b));
     expect(bHalf).toBeInstanceOf(Object.getPrototypeOf(b.fraction(1, 2)).constructor);
-    expect((bHalf as Fraction).numerator).toBe(1n);
-    expect((bHalf as Fraction).denominator).toBe(2n);
-    expect((bHalf as unknown as { n: bigint; d: bigint }).n).toBe(1n);
-    expect((bHalf as unknown as { n: bigint; d: bigint }).d).toBe(2n);
+    if (
+      bHalf === null ||
+      typeof bHalf !== 'object' ||
+      !('s' in bHalf) ||
+      !('n' in bHalf) ||
+      !('d' in bHalf)
+    ) {
+      throw new Error('expected a fraction.js value');
+    }
+    const { s, n, d } = bHalf;
+    if (typeof s !== 'bigint' || typeof n !== 'bigint' || typeof d !== 'bigint') {
+      throw new Error('expected fraction.js components');
+    }
+    expect(s * n).toBe(1n);
+    expect(d).toBe(2n);
+    expect(n).toBe(1n);
 
     const aAgain = (a.evaluate as EvaluateFn)('e ^ 2');
     expect(aAgain).toBeInstanceOf(BigNumber);

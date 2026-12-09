@@ -495,12 +495,6 @@ class CompatBigNumber extends NativeBigNumber {
     return new Ctor(remainder);
   }
 
-  /** Apply the shim's string syntax at the native factory's parsing boundary. */
-  static parseCompatString(value: string, parse: (text: string) => NativeBigNumber) {
-    const parsed = parseDecimalArgument(value, parse, this);
-    return new this(parsed.isZero() && hasNegativeZeroInput(value) ? '-0' : parsed);
-  }
-
   declare sd: CompatBigNumber['precision'];
 
   /** Count significant digits with Decimal's optional 0/1 or boolean flag. */
@@ -608,27 +602,30 @@ class CompatBigNumber extends NativeBigNumber {
 
   /** Return the largest Decimal value, with positive zero above negative zero. */
   static max(...values: ConstructorParameters<typeof NativeBigNumber>[0][]): CompatBigNumber {
-    return this.extremum(values, 1);
-  }
-
-  /** Return the smallest Decimal value, with negative zero below positive zero. */
-  static min(...values: ConstructorParameters<typeof NativeBigNumber>[0][]): CompatBigNumber {
-    return this.extremum(values, -1);
-  }
-
-  private static extremum(
-    values: ConstructorParameters<typeof NativeBigNumber>[0][],
-    direction: 1 | -1
-  ): CompatBigNumber {
+    // The body is inline: the published shell's prototype is Function.prototype,
+    // so a private helper on the implementation class is not visible here.
     let result = new this(values[0]);
     for (let index = 1; index < values.length; index += 1) {
       const candidate = new this(values[index]);
       if (candidate.isNaN()) result = candidate;
       if (result.isNaN()) continue;
-
       const order =
         candidate.compareTo(result) || Number(result.isNegative()) - Number(candidate.isNegative());
-      if (order * direction > 0) result = candidate;
+      if (order > 0) result = candidate;
+    }
+    return result;
+  }
+
+  /** Return the smallest Decimal value, with negative zero below positive zero. */
+  static min(...values: ConstructorParameters<typeof NativeBigNumber>[0][]): CompatBigNumber {
+    let result = new this(values[0]);
+    for (let index = 1; index < values.length; index += 1) {
+      const candidate = new this(values[index]);
+      if (candidate.isNaN()) result = candidate;
+      if (result.isNaN()) continue;
+      const order =
+        candidate.compareTo(result) || Number(result.isNegative()) - Number(candidate.isNegative());
+      if (order < 0) result = candidate;
     }
     return result;
   }
@@ -726,32 +723,25 @@ class CompatBigNumber extends NativeBigNumber {
   }
 
   static ceil(value: ConstructorParameters<typeof NativeBigNumber>[0]): CompatBigNumber {
-    return this.roundInteger(value, 'ceil');
+    return new this(new this(value).ceil());
   }
 
   static floor(value: ConstructorParameters<typeof NativeBigNumber>[0]): CompatBigNumber {
-    return this.roundInteger(value, 'floor');
+    return new this(new this(value).floor());
   }
 
   static round(value: ConstructorParameters<typeof NativeBigNumber>[0]): CompatBigNumber {
-    return this.roundInteger(value, 'round');
+    return new this(new this(value).round());
   }
 
   static trunc(value: ConstructorParameters<typeof NativeBigNumber>[0]): CompatBigNumber {
-    return this.roundInteger(value, 'trunc');
+    return new this(new this(value).trunc());
   }
 
   static sign(value: ConstructorParameters<typeof NativeBigNumber>[0]): number {
     const operand = new this(value);
     if (operand.isNaN()) return NaN;
     return (operand.isNegative() ? -1 : 1) * (operand.isZero() ? 0 : 1);
-  }
-
-  private static roundInteger(
-    value: ConstructorParameters<typeof NativeBigNumber>[0],
-    method: 'ceil' | 'floor' | 'round' | 'trunc'
-  ): CompatBigNumber {
-    return new this(new this(value)[method]());
   }
 }
 
@@ -1079,7 +1069,195 @@ Object.defineProperty(CompatBigNumber, 'name', { value: 'Decimal', configurable:
 installDecimalMethodAliases(decimalPrototype);
 factory_compatBridge.installDecimalTranscendentals(CompatBigNumber);
 
-export { CompatBigNumber as BigNumber };
+/**
+ * mathjs `Decimal.clone` returns a function whose `[[Prototype]]` is
+ * `Function.prototype` and whose `prototype` property is writable. A class
+ * keeps the parent constructor on its chain and a non-writable `prototype`.
+ * The shell copies the class's own static descriptors and constructs the class.
+ */
+/** Own static order of mathjs 15.3.0 `Decimal.clone`, after `length`, `name`, and `prototype`. */
+const DECIMAL_STATIC_ORDER = [
+  'ROUND_UP',
+  'ROUND_DOWN',
+  'ROUND_CEIL',
+  'ROUND_FLOOR',
+  'ROUND_HALF_UP',
+  'ROUND_HALF_DOWN',
+  'ROUND_HALF_EVEN',
+  'ROUND_HALF_CEIL',
+  'ROUND_HALF_FLOOR',
+  'EUCLID',
+  'set',
+  'config',
+  'clone',
+  'isDecimal',
+  'abs',
+  'acos',
+  'acosh',
+  'add',
+  'asin',
+  'asinh',
+  'atan',
+  'atanh',
+  'atan2',
+  'cbrt',
+  'ceil',
+  'clamp',
+  'cos',
+  'cosh',
+  'div',
+  'exp',
+  'floor',
+  'hypot',
+  'ln',
+  'log',
+  'log10',
+  'log2',
+  'max',
+  'min',
+  'mod',
+  'mul',
+  'pow',
+  'random',
+  'round',
+  'sign',
+  'sin',
+  'sinh',
+  'sqrt',
+  'sub',
+  'sum',
+  'tan',
+  'tanh',
+  'trunc',
+  'precision',
+  'rounding',
+  'toExpNeg',
+  'toExpPos',
+  'maxE',
+  'minE',
+  'modulo',
+  'crypto',
+  'fromJSON',
+] as const;
+
+function objectPrototype(value: object): object | null {
+  const parent: unknown = Object.getPrototypeOf(value);
+  if (typeof parent === 'object' || typeof parent === 'function') return parent;
+  return null;
+}
+
+function decimalStaticDescriptor(Ctor: object, key: string): PropertyDescriptor | undefined {
+  let owner: object | null = Ctor;
+  while (owner !== null && owner !== Function.prototype) {
+    if (Object.prototype.hasOwnProperty.call(owner, key)) {
+      return Object.getOwnPropertyDescriptor(owner, key);
+    }
+    owner = objectPrototype(owner);
+  }
+  return undefined;
+}
+
+function isPublishedDecimal(value: object): value is typeof CompatBigNumber {
+  return (
+    typeof Reflect.get(value, 'sqrt') === 'function' &&
+    typeof Reflect.get(value, 'atan2') === 'function'
+  );
+}
+
+/**
+ * Publish a Decimal constructor whose `[[Prototype]]` is `Function.prototype` and whose
+ * `prototype` property is writable, matching mathjs 15.3.0. The class stays the implementation.
+ *
+ * @param Ctor - The class that `new` constructs.
+ * @returns The function callers import as `BigNumber`.
+ */
+export function exposeDecimalConstructor(Ctor: typeof CompatBigNumber): typeof CompatBigNumber {
+  let published: typeof CompatBigNumber | undefined;
+  function Decimal(value?: ConstructorParameters<typeof CompatBigNumber>[0]): CompatBigNumber {
+    const args = arguments.length === 0 ? [] : [value];
+    const shell = published ?? Decimal;
+    if (!new.target) return Reflect.construct(shell, args) as CompatBigNumber;
+    // The returned constructor is a Proxy (precision writes sync onto `Ctor`).
+    // `new` of that Proxy, and `new Decimal` of the inner function, must use
+    // `Ctor` as `new.target` so decimal.js does not treat the Proxy as the
+    // implementation. A clone shares `Ctor.prototype` and must keep its own
+    // `new.target` (clone settings and string `toJSON`). A subclass does too.
+    const isPublishedShell = new.target === shell || new.target === Decimal;
+    const instance = Reflect.construct(
+      Ctor,
+      args,
+      isPublishedShell ? Ctor : new.target
+    ) as CompatBigNumber;
+    // decimal.js writes `this.constructor = Decimal` on every instance, including subclasses.
+    // `Decimal.clone()` then overwrites constructor with the clone function.
+    Object.assign(instance, { constructor: published ?? Decimal });
+    return instance;
+  }
+  for (const key of DECIMAL_STATIC_ORDER) {
+    const descriptor = decimalStaticDescriptor(Ctor, key);
+    if (!descriptor) continue;
+    Object.defineProperty(Decimal, key, { ...descriptor, enumerable: true });
+  }
+  Decimal.prototype = Ctor.prototype;
+  // decimal.js and mathjs 15.3.0 use Function.prototype. Native helpers
+  // (`fromNumber`, `ln2At`, …) stay on the implementation class, which is not
+  // on this chain, so they are not visible through the published constructor.
+  // Symbol keys (the per-instance precision reader) are not string own names.
+  for (const key of Reflect.ownKeys(Ctor)) {
+    if (typeof key !== 'symbol' || Object.hasOwn(Decimal, key)) continue;
+    const descriptor = Object.getOwnPropertyDescriptor(Ctor, key);
+    if (descriptor) Object.defineProperty(Decimal, key, descriptor);
+  }
+  Object.setPrototypeOf(Decimal, Function.prototype);
+  const shell = Decimal;
+  if (!isPublishedDecimal(shell)) {
+    throw new Error('BigNumber constructor is missing Decimal statics');
+  }
+  published = shell;
+  const syncedSettings = new Set<string>([
+    'precision',
+    'rounding',
+    'toExpNeg',
+    'toExpPos',
+    'maxE',
+    'minE',
+    'modulo',
+    'crypto',
+  ]);
+  // Decimal.js reads these fields on the class. The public constructor is the shell, and
+  // mathjs stores them as writable data properties, so a set on the shell updates the class.
+  const exposed = new Proxy(published, {
+    set(target, key, value, receiver) {
+      const wrote = Reflect.set(target, key, value, receiver);
+      if (wrote && typeof key === 'string' && syncedSettings.has(key)) {
+        Object.defineProperty(Ctor, key, {
+          configurable: true,
+          enumerable: true,
+          writable: true,
+          value,
+        });
+      }
+      return wrote;
+    },
+  });
+  if (!isPublishedDecimal(exposed)) {
+    throw new Error('BigNumber constructor is missing Decimal statics');
+  }
+  const constructorDescriptor = Object.getOwnPropertyDescriptor(Ctor.prototype, 'constructor');
+  if (constructorDescriptor) {
+    Object.defineProperty(Ctor.prototype, 'constructor', {
+      ...constructorDescriptor,
+      value: exposed,
+    });
+  }
+  published = exposed;
+  return exposed;
+}
+
+/** Instance type of the public BigNumber constructor. The value is a function shell. */
+export type BigNumber = CompatBigNumber;
+
+export const BigNumber = /* #__PURE__ */ exposeDecimalConstructor(CompatBigNumber);
 
 /** Constructor type for compat decimal normalization (#1780). */
 export type CompatDecimalBigNumberCtor = new (

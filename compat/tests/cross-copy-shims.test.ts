@@ -30,10 +30,15 @@ describe('the shims with a value of a second copy of core', () => {
   it('fraction keeps a denominator above 2^53', () => {
     const d = 2n ** 60n + 1n;
     const f = fraction(new core2.Fraction(1n, d) as never) as unknown as {
-      numerator: bigint;
-      denominator: bigint;
+      numerator?: bigint;
+      denominator?: bigint;
+      s?: bigint;
+      n?: bigint;
+      d?: bigint;
     };
-    expect([f.numerator, f.denominator]).toEqual([1n, d]);
+    const numerator = typeof f.numerator === 'bigint' ? f.numerator : (f.s ?? 1n) * (f.n ?? 0n);
+    const denominator = typeof f.denominator === 'bigint' ? f.denominator : f.d;
+    expect([numerator, denominator]).toEqual([1n, d]);
   });
 
   it('bignumber keeps every digit', () => {

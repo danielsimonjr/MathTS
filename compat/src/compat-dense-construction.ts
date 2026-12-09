@@ -67,7 +67,6 @@ export function createNamedDenseMatrix(): NamedDenseMatrix {
     },
     getOwnPropertyDescriptor: arityDescriptor,
     get(target, key, receiver) {
-      if (key === 'fromJSON') return fromJSON;
       return getMatrixProperty(target, key, receiver, named);
     },
   });
@@ -81,6 +80,24 @@ export function createNamedDenseMatrix(): NamedDenseMatrix {
     configurable: false,
   });
   Object.setPrototypeOf(instanceSymbols.ImmutableDenseMatrix.prototype, getOwnedDenseProto());
+  // mathjs assignment order after length, name, prototype: diagonal, fromJSON, _swapRows.
+  Object.defineProperty(denseTarget, 'diagonal', {
+    configurable: true,
+    enumerable: true,
+    writable: true,
+    value(...args: unknown[]) {
+      return ownCompatMatrixResult(
+        Reflect.apply(NativeDenseMatrix.diagonal, NativeDenseMatrix, args),
+        named
+      );
+    },
+  });
+  Object.defineProperty(denseTarget, 'fromJSON', {
+    configurable: true,
+    enumerable: true,
+    writable: true,
+    value: fromJSON,
+  });
   Object.defineProperty(named, '_swapRows', {
     value: setFunctionMetadata(CompatDense._swapRows.bind(CompatDense), 'name', ''),
     configurable: true,

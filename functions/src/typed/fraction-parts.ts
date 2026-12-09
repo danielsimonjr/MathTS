@@ -1,6 +1,7 @@
 import { boxForScalarConversion } from '../factories/sparse-adapter.js';
 import { type BigNumber, Fraction, mathTyped } from '@danielsimonjr/mathts-core';
 import { deepMap } from '@danielsimonjr/mathts-core/internal';
+import { fractionNumDen } from '../arithmetic/fraction-num.js';
 
 /** Build a typed numerator or denominator function for scalars and collections. */
 export function fractionPart(
@@ -10,8 +11,14 @@ export function fractionPart(
   fraction: (value: BigNumber | number) => Fraction = (value) => new Fraction(value),
   directBoolean = true
 ) {
-  const read = (value: Fraction) =>
-    typeof value[key] === 'bigint' ? value[key] : new Fraction(String(value))[key];
+  const read = (value: Fraction & { n?: bigint; d?: bigint; s?: bigint }) => {
+    if (typeof value[key] === 'bigint') return value[key];
+    if (typeof value.n === 'bigint') {
+      const [num, den] = fractionNumDen(value);
+      return key === 'denominator' ? den : num;
+    }
+    return new Fraction(String(value))[key];
+  };
 
   return typed(name, {
     Fraction: read,

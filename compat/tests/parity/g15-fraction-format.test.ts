@@ -79,9 +79,9 @@ describe('Fraction-config ConstantNode.toString parity (G15, #1586)', () => {
 
   it('#1586 evaluate("1/3 + 1/4") stays the Fraction 7/12', () => {
     const compat = createCompat(compatAll, { number: 'Fraction' });
-    const value = compat.evaluate('1/3 + 1/4') as { numerator: bigint; denominator: bigint };
+    const value = compat.evaluate('1/3 + 1/4') as { s: bigint; n: bigint; d: bigint };
     expect(compat.typeOf(value)).toBe('Fraction');
-    expect(value.numerator).toBe(7n);
-    expect(value.denominator).toBe(12n);
+    expect(value.s * value.n).toBe(7n);
+    expect(value.d).toBe(12n);
   });
 });

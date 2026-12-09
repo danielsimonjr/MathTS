@@ -67,7 +67,8 @@ export function withSparseConstructorTolerance<T extends new (...args: never[]) 
   ctor: T,
   readTolerances: ReadTolerances,
   convert?: (value: unknown) => unknown,
-  useBase = false
+  useBase = false,
+  matrix?: new () => object
 ): T {
   return withMatrixOwnership(
     ctor,
@@ -75,14 +76,13 @@ export function withSparseConstructorTolerance<T extends new (...args: never[]) 
       if (args.length <= 2) prepareSparseData(args, args[1], readTolerances);
       return withSparseBignumber(convert, () => Reflect.construct(target, args, newTarget));
     },
-    useBase
+    useBase,
+    matrix
   );
 }
 
 type BridgeSparseConstructor = typeof factory_compatBridge.constructors.SparseMatrix;
 type BridgeDenseMatrix = InstanceType<typeof factory_compatBridge.constructors.DenseMatrix>;
-type DenseInput = NativeDenseMatrix | BridgeDenseMatrix;
-
 type SparseColumnStorage = {
   values?: unknown[] | null;
   index: number[];
@@ -121,21 +121,11 @@ export type NamedSparseMatrix = typeof NativeSparseMatrix &
     fromJSON(
       json: SparseColumnStorage & { mathjs?: 'SparseMatrix' }
     ): InstanceType<BridgeSparseConstructor>;
-    fromDense(dense: DenseInput, dropTolerance?: number): NativeSparseMatrix;
   };
 
 /** Build the named SparseMatrix with MathJS inputs and the native CSR overload and statics. */
 export function createNamedSparseMatrix(readTolerances: ReadTolerances): NamedSparseMatrix {
   const CompatSparse = withSparseConstructorTolerance(instanceSymbols.SparseMatrix, readTolerances);
-  function fromDense(dense: DenseInput, dropTolerance?: number): NativeSparseMatrix {
-    if (dense instanceof NativeDenseMatrix)
-      return NativeSparseMatrix.fromDense(dense, dropTolerance);
-    const shape = dense.size();
-    const native = shape.includes(0)
-      ? new NativeDenseMatrix(shape.length === 1 ? 1 : shape[0], shape.at(-1) ?? 0)
-      : new NativeDenseMatrix(dense.toArray() as number[] | number[][]);
-    return NativeSparseMatrix.fromDense(native, dropTolerance);
-  }
 
   const fromJSON = (
     json: SparseColumnStorage | Parameters<typeof NativeSparseMatrix.fromJSON>[0]
@@ -194,8 +184,6 @@ export function createNamedSparseMatrix(readTolerances: ReadTolerances): NamedSp
     },
     getOwnPropertyDescriptor: arityDescriptor,
     get(target, key, receiver) {
-      if (key === 'fromJSON') return fromJSON;
-      if (key === 'fromDense') return fromDense;
       return getMatrixProperty(target, key, receiver, named);
     },
   });
@@ -207,6 +195,25 @@ export function createNamedSparseMatrix(readTolerances: ReadTolerances): NamedSp
     writable: true,
     enumerable: false,
     configurable: false,
+  });
+  // mathjs assignment order: fromJSON, diagonal, _forEachRow, _swapRows.
+  // `fromDense` stays on the native class; mathjs SparseMatrix does not have it.
+  Object.defineProperty(sparseTarget, 'fromJSON', {
+    configurable: true,
+    enumerable: true,
+    writable: true,
+    value: fromJSON,
+  });
+  Object.defineProperty(sparseTarget, 'diagonal', {
+    configurable: true,
+    enumerable: true,
+    writable: true,
+    value(...args: unknown[]) {
+      return ownCompatMatrixResult(
+        Reflect.apply(NativeSparseMatrix.diagonal, NativeSparseMatrix, args),
+        named
+      );
+    },
   });
   function forEachRow(
     j: number,
@@ -224,14 +231,14 @@ export function createNamedSparseMatrix(readTolerances: ReadTolerances): NamedSp
     instanceSymbols.SparseMatrix._forEachRow(j, values ?? [], index, ptr, callback);
   }
   Object.defineProperties(named, {
-    _swapRows: {
-      value: setFunctionMetadata(sparseSwapRows.bind(undefined), 'name', ''),
+    _forEachRow: {
+      value: setFunctionMetadata(forEachRow, 'name', ''),
       configurable: true,
       enumerable: true,
       writable: true,
     },
-    _forEachRow: {
-      value: setFunctionMetadata(forEachRow, 'name', ''),
+    _swapRows: {
+      value: setFunctionMetadata(sparseSwapRows.bind(undefined), 'name', ''),
       configurable: true,
       enumerable: true,
       writable: true,

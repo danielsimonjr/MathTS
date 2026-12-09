@@ -13,6 +13,7 @@ interface BigNumberType {
 }
 
 interface BigNumberConstructor {
+  new (value: number): BigNumberType;
   fromNumber(n: number): BigNumberType;
 }
 
@@ -87,7 +88,7 @@ export const createFactorial = /* #__PURE__ */ factory(
         // BigNumber constructor is an optional dependency, so a scope without it keeps `add`.
         const value = n.toNumber();
         return gamma(
-          BigNumber && Number.isSafeInteger(value) ? BigNumber.fromNumber(value + 1) : n.add(1)
+          BigNumber && Number.isSafeInteger(value) ? new BigNumber(value + 1) : n.add(1)
         );
       },
 

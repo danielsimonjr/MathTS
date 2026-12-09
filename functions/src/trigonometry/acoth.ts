@@ -1,9 +1,7 @@
 import { factory } from '../utils/factory.js';
-import { Decimal } from 'decimal.js';
 import type { TypedFunction } from '../core/function/typed.js';
 import type { ConfigOptions } from '../core/config.js';
 import type { Complex } from '../type/complex/Complex.js';
-import type { BigNumber } from '../type/bignumber/BigNumber.js';
 import { acothNumber } from '../plain/number/index.js';
 
 // Type definitions for acoth
@@ -11,8 +9,14 @@ interface ComplexConstructor {
   new (re: number, im: number): Complex;
 }
 
+interface FactoryDecimal {
+  acoth?(): FactoryDecimal;
+  divide(n: FactoryDecimal): FactoryDecimal;
+  atanh(): FactoryDecimal;
+}
+
 interface BigNumberConstructor {
-  new (value: number): BigNumber;
+  new (value: number): FactoryDecimal;
 }
 
 interface AcothDependencies {
@@ -71,8 +75,12 @@ export const createAcoth = /* #__PURE__ */ factory(
         return x.acoth();
       },
 
-      BigNumber: function (x: BigNumber): BigNumber {
-        return new BigNumber(1).div(x as unknown as Decimal).atanh() as unknown as BigNumber;
+      BigNumber: function (x: FactoryDecimal): FactoryDecimal {
+        // Compat installs decimal.js-parity `acoth` on the instance. Prefer it so
+        // `acoth(bignumber(2))` keeps the mathjs 15.3.0 sign. Core BigNumbers fall
+        // through to divide/atanh.
+        if (typeof x.acoth === 'function') return x.acoth();
+        return new BigNumber(1).divide(x).atanh();
       },
     }) as TypedFunction;
   }

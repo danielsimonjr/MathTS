@@ -12,10 +12,23 @@ export const namedDenseFactoryParents = new WeakMap<object, () => object>();
 const owners = new WeakMap<object, object>();
 const basePrototypes = new WeakMap<object, object>();
 
+/** The public `Matrix` interface used as `DenseMatrix.prototype`'s parent, matching mathjs. */
+let matrixInterface: (new () => object) | undefined;
+
+/** Record the compat `Matrix` constructor once `createCompatMatrixClass` has built it. */
+export function bindCompatMatrixInterface(Matrix: new () => object): void {
+  matrixInterface = Matrix;
+}
+
 /** Read storage from the marker on a compatibility matrix result prototype. */
 export function compatMatrixKind(value: unknown): MatrixKind | undefined {
   if (typeof value !== 'object' || value === null) return undefined;
   return Object.getPrototypeOf(value)?.[COMPAT_MATRIX_WRAPPER] as MatrixKind | undefined;
+}
+
+/** A prototype created for one compat factory. A native bridge prototype is not one of these. */
+export function isFactoryOwnedPrototype(prototype: object): boolean {
+  return basePrototypes.has(prototype);
 }
 
 /** Whether a boxed result inherits from this public constructor's result prototype. */
@@ -45,7 +58,9 @@ export function ownCompatMatrixResult(value: unknown, constructor: object): unkn
   if (kind !== 'dense' && kind !== 'sparse') return value;
   let owned = owners.get(constructor);
   if (!owned) {
-    owned = Object.create(base) as object;
+    owned = matrixInterface
+      ? factoryMatrixPrototype(base, matrixInterface)
+      : (Object.create(base) as object);
     setMatrixConstructor(owned, constructor);
     owners.set(constructor, owned);
     basePrototypes.set(owned, base);
@@ -62,28 +77,75 @@ export const matrixInterfaceMethods = [
 ];
 
 function factoryMatrixPrototype(base: object, Matrix: new () => object): object {
+  // mathjs: `DenseMatrix.prototype = new Matrix()` (and the same for sparse), then
+  // each method is assigned in source order. `[[Prototype]]` is `Matrix.prototype`.
   const target = new Matrix();
   const dense = Reflect.get(base, COMPAT_MATRIX_WRAPPER) === 'dense';
   const name = dense ? 'DenseMatrix' : 'SparseMatrix';
-  const keys = [
-    'create' + name,
-    'constructor',
-    'type',
-    'is' + name,
-    'getDataType',
-    ...matrixInterfaceMethods.slice(0, 3),
-    ...(dense ? [] : ['density']),
-    ...matrixInterfaceMethods.slice(3, 12),
-    ...(dense ? ['rows', 'columns'] : []),
-    ...matrixInterfaceMethods.slice(12),
-    'toJSON',
-    'diagonal',
-    'swapRows',
-  ];
+  const keys: (string | symbol)[] = dense
+    ? [
+        'create' + name,
+        'constructor',
+        'type',
+        'is' + name,
+        'getDataType',
+        'storage',
+        'datatype',
+        'create',
+        'subset',
+        'get',
+        'set',
+        'resize',
+        'reshape',
+        'clone',
+        'size',
+        'map',
+        'forEach',
+        Symbol.iterator,
+        'rows',
+        'columns',
+        'toArray',
+        'valueOf',
+        'format',
+        'toString',
+        'toJSON',
+        'diagonal',
+        'swapRows',
+      ]
+    : [
+        'create' + name,
+        'constructor',
+        'type',
+        'is' + name,
+        'getDataType',
+        'storage',
+        'datatype',
+        'create',
+        'density',
+        'subset',
+        'get',
+        'set',
+        'resize',
+        'reshape',
+        'clone',
+        'size',
+        'map',
+        'forEach',
+        Symbol.iterator,
+        'toArray',
+        'valueOf',
+        'format',
+        'toString',
+        'toJSON',
+        'diagonal',
+        'swapRows',
+      ];
   for (const key of keys) {
     const source = key === 'rows' ? 'rowList' : key === 'columns' ? 'columnList' : key;
+    const value = Reflect.get(base, source);
+    if (value === undefined) continue;
     Object.defineProperty(target, key, {
-      value: Reflect.get(base, source),
+      value,
       configurable: true,
       writable: true,
       enumerable: true,
@@ -91,7 +153,16 @@ function factoryMatrixPrototype(base: object, Matrix: new () => object): object 
   }
   // Existing bridge methods call private storage helpers on the receiver.
   return new Proxy(target, {
+    has(object, key) {
+      return Reflect.has(object, key) || key === 'isMatrix' || Reflect.has(base, key);
+    },
     get(object, key, receiver) {
+      // The mathjs method `rows` is an own function. The bridge also exposes a numeric
+      // `rows` getter, which is what `matrix.rows` reads.
+      if (key === 'rows' || key === 'columns' || key === 'cols') {
+        const numeric = Reflect.get(base, key, receiver);
+        if (typeof numeric === 'number') return numeric;
+      }
       return Reflect.has(object, key) || key === 'isMatrix'
         ? Reflect.get(object, key, receiver)
         : Reflect.get(base, key, receiver);
@@ -109,11 +180,15 @@ export function withMatrixOwnership<T extends abstract new (...args: never[]) =>
   const base = Reflect.get(constructor, MATRIX_RESULT_PROTOTYPE) as object;
   const prototype = factoryParent
     ? factoryMatrixPrototype(base, factoryParent)
-    : useBase
-      ? base
-      : (Object.create(base) as object);
+    : matrixInterface
+      ? factoryMatrixPrototype(base, matrixInterface)
+      : useBase
+        ? base
+        : (Object.create(base) as object);
   const descriptors = Object.getOwnPropertyDescriptors(constructor);
-  descriptors.prototype.value = prototype;
+  // A class `prototype` is non-writable. mathjs 15.3.0 constructors are functions,
+  // so this property stays writable, non-enumerable, and non-configurable.
+  delete descriptors.prototype;
   const diagonal = descriptors.diagonal;
   if (typeof diagonal?.value === 'function') {
     const method = diagonal.value;
@@ -121,11 +196,41 @@ export function withMatrixOwnership<T extends abstract new (...args: never[]) =>
       return ownCompatMatrixResult(Reflect.apply(method, this, args), owned);
     };
   }
-  const shell = Object.defineProperties(constructor.bind(undefined), descriptors) as T;
-  Object.setPrototypeOf(shell, Object.getPrototypeOf(constructor));
+  const shell = constructor.bind(undefined) as T;
+  // `prototype` is installed before the copied statics so own-key order matches
+  // mathjs: length, name, prototype, then diagonal / fromJSON / the helpers.
+  Object.defineProperty(shell, 'prototype', {
+    value: prototype,
+    writable: true,
+    enumerable: false,
+    configurable: false,
+  });
+  Object.defineProperties(shell, descriptors);
+  // Native factory statics (`zeros`, `fromArray`, …) stay on the bridge class.
+  // mathjs 15.3.0's [[Prototype]] is Function.prototype, so they are not visible here.
+  Object.setPrototypeOf(shell, Function.prototype);
+  // mathjs assigns these helpers on the constructor (enumerable). They live on
+  // the bridge class, so a bound shell would otherwise only inherit them.
+  for (const key of ['_forEachRow', '_swapRows']) {
+    const method = Reflect.get(constructor, key);
+    if (typeof method !== 'function' || Object.hasOwn(shell, key)) continue;
+    Object.defineProperty(shell, key, {
+      value: method,
+      enumerable: true,
+      writable: true,
+      configurable: true,
+    });
+  }
+  // The bridge class accepts compat matrices. This constructor must not: `instanceof`
+  // here is the prototype chain, so another factory's matrices stay out.
+  Object.defineProperty(shell, Symbol.hasInstance, {
+    configurable: true,
+    value: Function.prototype[Symbol.hasInstance],
+  });
   function fromJSON(json: unknown): unknown {
-    const reviver = constructor as unknown as { fromJSON(value: unknown): unknown };
-    return ownCompatMatrixResult(reviver.fromJSON(json), owned);
+    const revive = Reflect.get(constructor, 'fromJSON');
+    if (typeof revive !== 'function') return json;
+    return ownCompatMatrixResult(Reflect.apply(revive, constructor, [json]), owned);
   }
   const owned: T = new Proxy(shell, {
     construct(_target, args, newTarget) {

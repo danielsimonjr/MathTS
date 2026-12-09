@@ -310,6 +310,18 @@ it('reports the product prototype on scoped and factory DenseMatrix and SparseMa
   }
 });
 
+function rowList(matrix: object): { toArray(): unknown }[] {
+  const own = Reflect.get(matrix, 'rows');
+  const descriptor = Object.getOwnPropertyDescriptor(Object.getPrototypeOf(matrix), 'rows');
+  const method =
+    typeof own === 'function'
+      ? own
+      : typeof descriptor?.value === 'function'
+        ? descriptor.value
+        : own;
+  return Reflect.apply(method, matrix, []) as { toArray(): unknown }[];
+}
+
 it('uses the injected Matrix instance as the public factory prototype', () => {
   for (const kind of ['DenseMatrix', 'SparseMatrix']) {
     const inspect = (api: object) => {
@@ -346,7 +358,7 @@ it('uses the injected Matrix instance as the public factory prototype', () => {
         at: x.get([1, 1]),
         rows:
           kind === 'DenseMatrix'
-            ? x.rows().map((row: { toArray(): unknown }) => row.toArray())
+            ? rowList(x).map((row: { toArray(): unknown }) => row.toArray())
             : undefined,
       };
     };
@@ -394,6 +406,6 @@ it('recognizes Matrix subclasses through their own prototype chain', () => {
     expect(value).toBeInstanceOf(Matrix);
     expect(value).not.toBeInstanceOf(Derived);
   }
-  expect(compat.create(compat.all).matrix([[1]])).toBeInstanceOf(Matrix);
+  expect(compat.create(compat.all).matrix([[1]])).not.toBeInstanceOf(Matrix);
   expect(Object.hasOwn(Matrix, Symbol.hasInstance)).toBe(true);
 });

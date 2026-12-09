@@ -172,6 +172,15 @@ function diagonalIndex(k: unknown): number {
   return n;
 }
 
+/** Compat matrices are not on this class's prototype chain. `instanceof` still has to see them. */
+function acceptOwned(flag: string, field: string) {
+  return function (this: unknown, value: unknown): boolean {
+    if (Function.prototype[Symbol.hasInstance].call(this, value)) return true;
+    const owned = value as Record<string, unknown> | null;
+    return owned != null && owned[flag] === true && Array.isArray(owned[field]);
+  };
+}
+
 /**
  * Dense matrix of numbers with the mathjs `DenseMatrix` interface that the activated
  * factory functions expect.
@@ -831,6 +840,11 @@ Object.defineProperty(BridgeDenseMatrix.prototype, 'type', {
 });
 
 // ---------------------------------------------------------------------------
+Object.defineProperty(BridgeDenseMatrix, Symbol.hasInstance, {
+  configurable: true,
+  value: acceptOwned('isDenseMatrix', '_data'),
+});
+
 // SparseMatrix — real CSC (Compressed Sparse Column) implementation
 // ---------------------------------------------------------------------------
 
@@ -871,7 +885,7 @@ export function isStructuralZero(value: unknown): boolean {
   if (typeof value === 'string') return nearlyEqual(Number(value), 0, relTol, absTol);
   if (value !== null && typeof value === 'object') {
     if (isBigNumberLike(value)) {
-      return value.isZero() || nearlyEqualBigNumber(value, BigNumber.fromNumber(0), relTol, absTol);
+      return value.isZero() || nearlyEqualBigNumber(value, new BigNumber(0), relTol, absTol);
     }
     if (isComplexParts(value)) {
       return nearlyEqual(value.re, 0, relTol, absTol) && nearlyEqual(value.im, 0, relTol, absTol);
@@ -1915,6 +1929,11 @@ Object.defineProperty(BridgeSparseMatrix.prototype, 'type', {
 });
 
 // ---------------------------------------------------------------------------
+Object.defineProperty(BridgeSparseMatrix, Symbol.hasInstance, {
+  configurable: true,
+  value: acceptOwned('isSparseMatrix', '_ptr'),
+});
+
 // Matrices of a stated size
 // ---------------------------------------------------------------------------
 
