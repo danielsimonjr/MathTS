@@ -8,6 +8,7 @@ import {
 import { setFunctionMetadata } from './function-metadata.js';
 import { instanceSymbols } from './instance-symbols.js';
 import {
+  COMPAT_MATRIX_WRAPPER,
   MATRIX_RESULT_PROTOTYPE,
   namedDenseFactoryParents,
   ownCompatMatrixResult,
@@ -71,6 +72,16 @@ export function createNamedDenseMatrix(): NamedDenseMatrix {
     construct(target, args: unknown[], newTarget) {
       const nativeSubclass = newTarget.prototype !== target.prototype;
       if (typeof args[1] === 'number') {
+        if (nativeSubclass && !Object.hasOwn(newTarget.prototype, 'isMatrix')) {
+          // `isMatrix` reads `constructor.prototype.isMatrix`. The boxed result
+          // prototype inherits `true`; a numeric subclass is native storage.
+          Object.defineProperty(newTarget.prototype, 'isMatrix', {
+            value: false,
+            configurable: true,
+            enumerable: true,
+            writable: true,
+          });
+        }
         return Reflect.construct(
           NativeDenseMatrix,
           args,
@@ -104,6 +115,34 @@ export function createNamedDenseMatrix(): NamedDenseMatrix {
     configurable: false,
   });
   Object.setPrototypeOf(instanceSymbols.ImmutableDenseMatrix.prototype, getOwnedDenseProto());
+  // Numeric `class Sub extends DenseMatrix` instances are real native matrices
+  // whose prototype is the subclass, then the boxed result prototype. That keeps
+  // `Object.getPrototypeOf(new DenseMatrix(...)) === DenseMatrix.prototype`.
+  // The native brand stays off the boxed chain, so `instanceof` is extended here.
+  const nativeHasInstance = Symbol.hasInstance;
+  if (!Object.hasOwn(NativeDenseMatrix, nativeHasInstance)) {
+    Object.defineProperty(NativeDenseMatrix, nativeHasInstance, {
+      configurable: true,
+      writable: true,
+      value(value: unknown): boolean {
+        if (
+          Reflect.apply(Function.prototype[Symbol.hasInstance], NativeDenseMatrix, [value])
+        ) {
+          return true;
+        }
+        if (typeof value !== 'object' || value === null) return false;
+        if (!(Reflect.get(value, 'data') instanceof Float64Array)) return false;
+        // Src and dist each build their own result prototype. The wrapper
+        // symbol is shared, so a numeric subclass of either copy still matches.
+        let proto = Object.getPrototypeOf(value) as object | null;
+        while (proto && proto !== Object.prototype) {
+          if (Reflect.get(proto, COMPAT_MATRIX_WRAPPER) === 'dense') return true;
+          proto = Object.getPrototypeOf(proto) as object | null;
+        }
+        return false;
+      },
+    });
+  }
   Object.defineProperty(named, '_swapRows', {
     value: setFunctionMetadata(CompatDense._swapRows.bind(CompatDense), 'name', ''),
     configurable: true,
