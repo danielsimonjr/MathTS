@@ -29,9 +29,8 @@ export const decimalExponentBound = 9e15;
 
 const cloneValues = new WeakSet<NativeBigNumber>();
 
-/** Format the terminating Decimal display case after its leading coefficient word is deleted. */
-function leadingHoleText(words: number[], e: number, expNeg: number, expPos: number) {
-  if (!Number.isSafeInteger(e)) return undefined;
+/** Build the digit string for a coefficient array whose leading word was deleted. */
+function leadingHoleDigits(words: number[]): string | undefined {
   let digits = 'undefined';
   for (let i = 1; i < words.length; i++) {
     const word = words[i];
@@ -39,12 +38,45 @@ function leadingHoleText(words: number[], e: number, expNeg: number, expPos: num
     if (i === words.length - 1 && word === 0) return undefined;
     digits += String(word).padStart(7, '0');
   }
-  digits = digits.replace(/0+$/, '');
+  return digits.replace(/0+$/, '');
+}
+
+/** Format the terminating Decimal display case after its leading coefficient word is deleted. */
+function leadingHoleText(
+  words: number[],
+  e: number,
+  expNeg: number,
+  expPos: number,
+  fixedPlaces?: number
+) {
+  if (!Number.isSafeInteger(e)) return undefined;
+  const digits = leadingHoleDigits(words);
+  if (digits === undefined) return undefined;
   if (e <= expNeg || e >= expPos)
     return digits[0] + '.' + digits.slice(1) + 'e' + (e >= 0 ? '+' : '') + e;
   if (e < 0) return '0.' + '0'.repeat(-e - 1) + digits;
-  if (e + 1 >= digits.length) return digits.padEnd(e + 1, '0');
+  if (e + 1 >= digits.length) {
+    const intPart = digits.padEnd(e + 1, '0');
+    return fixedPlaces !== undefined && fixedPlaces > 0
+      ? intPart + '.' + '0'.repeat(fixedPlaces)
+      : intPart;
+  }
   return digits.slice(0, e + 1) + '.' + digits.slice(e + 1);
+}
+
+function hasLeadingHole(value: CompatBigNumber): value is CompatBigNumber & { d: number[] } {
+  return Array.isArray(value.d) && value.d.length > 0 && !(0 in value.d);
+}
+
+function cloneLeadingHole(
+  value: CompatBigNumber & { d: number[] },
+  sign = value.s
+): CompatBigNumber {
+  const Ctor = value.constructor as typeof CompatBigNumber;
+  const copy = new Ctor(sign);
+  copy.e = value.e;
+  copy.d = value.d.slice();
+  return copy;
 }
 
 const negativeZeros = new WeakSet<NativeBigNumber>();
@@ -382,11 +414,16 @@ class CompatBigNumber extends NativeBigNumber {
 
   override pow(exponent: Parameters<NativeBigNumber['pow']>[0]): CompatBigNumber {
     const Ctor = this.constructor as typeof CompatBigNumber;
+    if (hasLeadingHole(this)) return new Ctor(NaN);
     const power = NativeBigNumber.from(exponent);
     if (this.isZero() || power.isZero() || !this.isFinite() || !power.isFinite()) {
       return CompatBigNumber.pow.call(Ctor, this, power);
     }
     return new Ctor(super.pow(exponent));
+  }
+
+  override isZero(): boolean {
+    return hasLeadingHole(this) ? false : super.isZero();
   }
 
   override isNegative(): boolean {
@@ -398,11 +435,13 @@ class CompatBigNumber extends NativeBigNumber {
   }
 
   override abs(): CompatBigNumber {
+    if (hasLeadingHole(this)) return cloneLeadingHole(this, 1);
     const Ctor = this.constructor as typeof CompatBigNumber;
     return new Ctor(this.isZero() ? 0 : super.abs());
   }
 
   override negate(): CompatBigNumber {
+    if (hasLeadingHole(this)) return cloneLeadingHole(this, -this.s);
     const Ctor = this.constructor as typeof CompatBigNumber;
     return new Ctor(this.isZero() ? -this.toNumber() : super.negate());
   }
@@ -414,6 +453,7 @@ class CompatBigNumber extends NativeBigNumber {
   }
 
   override toDecimalPlaces(places?: number, mode?: number): NativeBigNumber {
+    if (hasLeadingHole(this)) return cloneLeadingHole(this);
     const Ctor = this.constructor as typeof CompatBigNumber;
     return new Ctor(places === undefined ? this : super.roundDecimalPlaces(places, mode, 1e9));
   }
@@ -424,6 +464,7 @@ class CompatBigNumber extends NativeBigNumber {
   ): NativeBigNumber {
     const Ctor = this.constructor as typeof CompatBigNumber;
     const unit = new Ctor(step ?? 1);
+    if (hasLeadingHole(this)) return this.divide(unit).round().multiply(unit);
     if (step == null) mode = undefined;
     if (mode !== undefined) validateDecimalInteger(mode, 0, 8);
     const result = super.toNearest(unit, mode ?? Ctor.rounding);
@@ -486,6 +527,7 @@ class CompatBigNumber extends NativeBigNumber {
 
   /** Return the remainder using the Decimal constructor's quotient mode. */
   override mod(value: Parameters<NativeBigNumber['mod']>[0] | bigint): CompatBigNumber {
+    if (hasLeadingHole(this)) return cloneLeadingHole(this);
     const Ctor = this.constructor as typeof CompatBigNumber;
     const divisor = new Ctor(value as DecimalInput);
     const remainder =
@@ -513,7 +555,10 @@ class CompatBigNumber extends NativeBigNumber {
   override toSignificantDigits(n?: number, mode?: number): NativeBigNumber {
     const Ctor = this.constructor as typeof CompatBigNumber;
     const words = this.d;
-    if (hasValidLeadingCoefficientHole(words)) {
+    if (
+      Array.isArray(words) &&
+      (hasSingleCoefficientHole(words) || hasValidLeadingCoefficientHole(words))
+    ) {
       if (n !== undefined) {
         validateDecimalInteger(n, 1, 1e9);
         if (mode !== undefined) validateDecimalInteger(mode, 0, 8);
@@ -579,15 +624,72 @@ class CompatBigNumber extends NativeBigNumber {
   }
 
   override toFixed(places?: number, mode?: number): string {
+    if (hasLeadingHole(this)) {
+      const text = leadingHoleText(this.d, this.e, -Infinity, Infinity, places);
+      if (text !== undefined) return this.s < 0 ? '-' + text : text;
+    }
     return super.formatFixed(places, mode, 1e9);
   }
 
+  override toExponential(places?: number, mode?: number): string {
+    if (hasLeadingHole(this)) {
+      if (places !== undefined && this.d.length > 1) {
+        return this.toSignificantDigits(places + 1, mode).toExponential(places, mode);
+      }
+      const text = leadingHoleText(this.d, this.e, Infinity, -Infinity);
+      if (text !== undefined) return this.s < 0 ? '-' + text : text;
+    }
+    return super.toExponential(places, mode);
+  }
+
   override toPrecision(digits?: number, mode?: number): string {
+    if (hasLeadingHole(this)) {
+      if (digits !== undefined && this.d.length > 1) {
+        return this.toSignificantDigits(digits, mode).toPrecision(digits, mode);
+      }
+      return this.toString();
+    }
     return super.formatPrecision(
       digits,
       mode,
       (this.constructor as typeof CompatBigNumber).toExpNeg
     );
+  }
+
+  override compareTo(other: Parameters<NativeBigNumber['compareTo']>[0]): number {
+    if (hasLeadingHole(this)) {
+      return new (this.constructor as typeof CompatBigNumber)(0).compareTo(other);
+    }
+    return super.compareTo(other);
+  }
+
+  override equals(other: Parameters<NativeBigNumber['equals']>[0]): boolean {
+    return hasLeadingHole(this) ? this.compareTo(other) === 0 : super.equals(other);
+  }
+
+  override lessThan(other: Parameters<NativeBigNumber['lessThan']>[0]): boolean {
+    return hasLeadingHole(this) ? this.compareTo(other) < 0 : super.lessThan(other);
+  }
+
+  override lte(other: Parameters<NativeBigNumber['lte']>[0]): boolean {
+    return hasLeadingHole(this) ? this.compareTo(other) <= 0 : super.lte(other);
+  }
+
+  override greaterThan(other: Parameters<NativeBigNumber['greaterThan']>[0]): boolean {
+    return hasLeadingHole(this) ? this.compareTo(other) > 0 : super.greaterThan(other);
+  }
+
+  override gte(other: Parameters<NativeBigNumber['gte']>[0]): boolean {
+    return hasLeadingHole(this) ? this.compareTo(other) >= 0 : super.gte(other);
+  }
+
+  override toFraction(
+    maxDenominator?: Parameters<NativeBigNumber['toFraction']>[0]
+  ): ReturnType<NativeBigNumber['toFraction']> {
+    if (hasLeadingHole(this)) {
+      throw invalidDecimalArgument(leadingHoleDigits(this.d) ?? 'undefined');
+    }
+    return super.toFraction(maxDenominator);
   }
 
   override toString(): string {
@@ -641,6 +743,7 @@ class CompatBigNumber extends NativeBigNumber {
   dividedToIntegerBy(value: NativeBigNumber | number | string | bigint): CompatBigNumber {
     const Ctor = this.constructor as typeof CompatBigNumber;
     const divisor = new Ctor(value);
+    if (hasLeadingHole(this)) return new Ctor(this.divide(divisor).trunc());
     const negative = this.isNegative() !== divisor.isNegative();
     const quotient = factory_compatBridge.roundedIntegerQuotient(
       this,
@@ -1056,6 +1159,7 @@ Object.defineProperty(decimalPrototype, 'valueOf', {
 
 Object.defineProperty(decimalPrototype, 'toNumber', {
   value(this: CompatBigNumber): number {
+    if (hasLeadingHole(this)) return NaN;
     const display = decimalFieldDisplayValue(NativeBigNumber, this);
     const number = NativeBigNumber.prototype.valueOf.call(display ?? this);
     return negativeZeros.has(this) ? -0 : number;
@@ -1068,6 +1172,28 @@ Object.defineProperty(CompatBigNumber, 'name', { value: 'Decimal', configurable:
 
 installDecimalMethodAliases(decimalPrototype);
 factory_compatBridge.installDecimalTranscendentals(CompatBigNumber);
+
+for (const [name, kind] of [
+  ['sqrt', 0],
+  ['squareRoot', 0],
+  ['exp', 1],
+  ['naturalExponential', 1],
+  ['ln', 2],
+  ['naturalLogarithm', 2],
+  ['log', 2],
+  ['logarithm', 2],
+] as const) {
+  const ordinary = Reflect.get(decimalPrototype, name);
+  if (typeof ordinary !== 'function') continue;
+  Object.defineProperty(decimalPrototype, name, {
+    ...Object.getOwnPropertyDescriptor(decimalPrototype, name),
+    value(this: CompatBigNumber, ...args: unknown[]) {
+      if (!hasLeadingHole(this)) return Reflect.apply(ordinary, this, args);
+      const Ctor = this.constructor as typeof CompatBigNumber;
+      return kind === 0 ? cloneLeadingHole(this) : new Ctor(kind === 1 ? 1 : -Infinity);
+    },
+  });
+}
 
 /**
  * mathjs `Decimal.clone` returns a function whose `[[Prototype]]` is
