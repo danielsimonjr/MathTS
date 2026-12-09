@@ -1187,12 +1187,16 @@ export function exposeDecimalConstructor(Ctor: typeof CompatBigNumber): typeof C
     const args = arguments.length === 0 ? [] : [value];
     const shell = published ?? Decimal;
     if (!new.target) return Reflect.construct(shell, args) as CompatBigNumber;
-    // `exposeDecimalConstructor` returns a Proxy so settings writes reach the
-    // implementation class. `new` of that Proxy sets `new.target` to the Proxy,
-    // not the inner `Decimal` function. Treat that as the published constructor
-    // so `new BigNumber(1)` still uses the implementation class (acoth, compare).
-    const target = new.target === Decimal || new.target === shell ? Ctor : new.target;
-    const instance = Reflect.construct(Ctor, args, target) as CompatBigNumber;
+    // The returned constructor is a Proxy (precision writes sync onto `Ctor`).
+    // `new` of that Proxy, and `new Decimal` of the inner function, must use
+    // `Ctor` as `new.target`. Only a real subclass keeps its own `new.target`.
+    const created = new.target.prototype;
+    const isSubclass =
+      created !== Ctor.prototype &&
+      created !== null &&
+      typeof created === 'object' &&
+      Ctor.prototype.isPrototypeOf(created);
+    const instance = Reflect.construct(Ctor, args, isSubclass ? new.target : Ctor) as CompatBigNumber;
     // decimal.js writes `this.constructor = Decimal` on every instance, including subclasses.
     Object.assign(instance, { constructor: published ?? Decimal });
     return instance;
