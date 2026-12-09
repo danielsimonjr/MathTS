@@ -4,23 +4,23 @@ Role: B-Team challenger on branch `cursor/compat-wp3b-reflection-a7c3`. Pinned o
 
 **Verdict: F1–F5 fixed; F6 leftover (kernel parent required)**
 
-| Severity |     Count |
-| -------- | --------: |
-| blocker  |         0 |
-| major    | 2 (fixed) |
+| Severity |                  Count |
+| -------- | ---------------------: |
+| blocker  |                      0 |
+| major    |              2 (fixed) |
 | minor    | 3 (fixed) + 1 leftover |
 
 Closing F6 (forcing `Fraction.prototype` onto `Object.prototype` and dropping inherited `multiply` / `numerator`) made mixed `corr` throw `Division by Zero` instead of mathjs's Fraction/BigNumber conversion `TypeError`, and shifted native `sqrtm` under `number: 'Fraction'`. Those aliases stay on a hidden parent so public `getOwnPropertyNames(Fraction.prototype)` still matches mathjs.
 
 ## Severity table
 
-| ID  | Topic                                                                                         | Severity | Status |
-| --- | --------------------------------------------------------------------------------------------- | -------- | ------ |
-| F1  | `create(all)` Dense/Sparse own static names (`fromNative` extra; `_swapRows` / `_forEachRow`) | major    | fixed  |
-| F2  | Subclassed `BigNumber` instance `constructor` is the subclass, not `Decimal`                  | major    | fixed  |
-| F3  | BigNumber `[[Prototype]]` is native helpers, then `Function.prototype`                        | minor    | fixed  |
-| F4  | Named `DenseMatrix` / `SparseMatrix` still own factory statics mathjs does not                | minor    | fixed  |
-| F5  | `create(all)` dense/sparse `prototype` is non-writable (class)                                | minor    | fixed  |
+| ID  | Topic                                                                                         | Severity | Status   |
+| --- | --------------------------------------------------------------------------------------------- | -------- | -------- |
+| F1  | `create(all)` Dense/Sparse own static names (`fromNative` extra; `_swapRows` / `_forEachRow`) | major    | fixed    |
+| F2  | Subclassed `BigNumber` instance `constructor` is the subclass, not `Decimal`                  | major    | fixed    |
+| F3  | BigNumber `[[Prototype]]` is native helpers, then `Function.prototype`                        | minor    | fixed    |
+| F4  | Named `DenseMatrix` / `SparseMatrix` still own factory statics mathjs does not                | minor    | fixed    |
+| F5  | `create(all)` dense/sparse `prototype` is non-writable (class)                                | minor    | fixed    |
 | F6  | Fraction extra prototype holds `numerator` / `denominator` / `multiply`                       | minor    | leftover |
 
 ## Findings
