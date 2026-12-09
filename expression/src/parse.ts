@@ -128,7 +128,7 @@ interface ParserState {
   recursionDepth: number;
 }
 
-interface ParseOptions {
+export interface ParseOptions {
   nodes?: Record<string, NodeConstructor>;
 }
 

@@ -82,6 +82,31 @@ import { withSparseFactoryTolerance } from './compat-sparse-construction.js';
 import { compatArgDefault, createDefaultCompatInstance } from './instance-core.js';
 export { all, type MathInstance, type MathJsInstance } from './instance-core.js';
 export type { MathJSConfig, MathJSConfig as ConfigOptions } from './config-types.js';
+export type { FactoryFunctionMap } from './config-types.js';
+/** Same instance type as {@link MathJsInstance}. Kept as an alias so augmentation stays on the interface. */
+export type { MathJsInstance as MathJsStatic } from './instance-core.js';
+export type {
+  BaseUnitDef as BaseUnit,
+  CreateUnitDefObject as UnitDefinition,
+  CreateUnitOptions,
+  FormatOptions,
+  JsonTagged as MathJSON,
+  UnitComponent,
+  UnitConstructor as UnitStatic,
+  UnitSystemName,
+} from '@danielsimonjr/mathts-core/internal';
+export type { FactoryFunction, IFraction as FractionDefinition } from '@danielsimonjr/mathts-core';
+export type {
+  ChainInstance as MathJsChain,
+  Distribution,
+  ImportObject,
+  ImportOptions,
+  SimplifyOptions,
+} from '@danielsimonjr/mathts-functions';
+export type { ParseOptions } from '@danielsimonjr/mathts-expression';
+export type NodeCtor = typeof import('@danielsimonjr/mathts-expression').Node;
+export type MatrixCtor = typeof import('@danielsimonjr/mathts-matrix').Matrix;
+export type UnitCtor = typeof import('@danielsimonjr/mathts-core').Unit;
 
 // =============================================================================
 // Re-exports for direct use

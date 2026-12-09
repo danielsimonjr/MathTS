@@ -6,6 +6,7 @@
  * closed a type-only import cycle through the barrel.
  */
 
+import type { FactoryFunction } from '@danielsimonjr/mathts-core';
 import type * as mathFunctions from '@danielsimonjr/mathts-functions';
 
 /**
@@ -32,3 +33,11 @@ export interface MathJSConfig extends Partial<FunctionsRuntimeConfig> {
   /** Predictable random seed */
   randomSeed?: string | null;
 }
+
+/**
+ * Nested map of native factories. `create` flattens this the way the core
+ * factory loader walks a factory list.
+ */
+export type FactoryFunctionMap = {
+  [key: string]: FactoryFunction | FactoryFunctionMap;
+};

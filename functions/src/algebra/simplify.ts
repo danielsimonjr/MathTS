@@ -146,7 +146,7 @@ type SimplifyRule =
     }
   | ((node: MathNode, options?: SimplifyOptions) => MathNode);
 
-type SimplifyOptions = {
+export type SimplifyOptions = {
   consoleDebug?: boolean;
   context?: SimplifyContext;
   exactFractions?: boolean;

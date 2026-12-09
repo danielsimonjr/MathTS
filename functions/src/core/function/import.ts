@@ -10,6 +10,12 @@ import { ArgumentsError } from '../../error/ArgumentsError.js';
 import type { TypedFunction } from './typed.js';
 
 /**
+ * A module namespace or plain object of functions and factories passed to `import`.
+ * Arrays of these objects are accepted by the same call.
+ */
+export type ImportObject = Record<string, unknown>;
+
+/**
  * Options for the import function
  */
 export interface ImportOptions {

@@ -733,6 +733,11 @@
         "functions/src/factories/evaluate.ts"
       ],
       "reason": "#1786: compat's named node classes, help and reviver are forwarding stand-ins for the members of the lazily created default compat instance (the classes built under the mathjs policy of the expression package), not independent bodies; expression/src/node/classes.ts holds the native classes at the default policy and functions holds the native help/reviver. Guarded by compat/tests/parity/issue-1786-parser-ast.test.ts against live mathjs 15.3.0."
+    },
+    {
+      "names": ["ParseOptions"],
+      "filesGlob": ["core/src/types/unit/unit-types.ts", "expression/src/parse.ts"],
+      "reason": "Two native option bags share the spelling. core Unit.parse options stay on @danielsimonjr/mathts-core/internal. expression/src/parse.ts is the expression parser's nodes option, which compat publishes as ParseOptions (Refs #2484). They are not the same type."
     }
   ]
 }

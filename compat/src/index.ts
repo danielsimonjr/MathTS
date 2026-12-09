@@ -13,10 +13,12 @@ export type {
   MathType,
   MatrixStorageFormat,
   MatrixFromFunctionCallback,
+  NoLiteralType,
 } from './collection-types.js';
 export type {
   EvalFunction,
   MapLike,
+  MathExpression,
   MathNode,
   MathNodeCommon,
   MathScope,
