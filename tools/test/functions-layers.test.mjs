@@ -180,4 +180,33 @@ describe('functions-layers', () => {
       rmSync(dir, { recursive: true, force: true });
     }
   });
+
+  it('flags non-tie-break re-exports from ./typed/unit.js (F2)', () => {
+    const graph = {
+      modules: {
+        functions: {
+          'functions/src/index.ts': {
+            internalDependencies: [
+              { file: './typed/unit.js', imports: ['to', 'toBest', 'createUnit'], reExport: true },
+            ],
+            workspaceDependencies: [],
+          },
+        },
+      },
+    };
+
+    const result = analyzeFunctionsLayers(graph);
+    assert.ok(
+      result.directIndexExports.length > 0,
+      'expected non-tie-break re-export from ./typed/unit.js to be reported as a directIndexExports violation'
+    );
+  });
+
+  it('throws when functions/src/index.ts is missing from the dependency graph (F3)', () => {
+    assert.throws(
+      () => analyzeFunctionsLayers({ modules: {} }),
+      /functions\/src\/index\.ts/,
+      'expected analyzeFunctionsLayers to fail loudly when functions/src/index.ts is absent'
+    );
+  });
 });
