@@ -23,10 +23,25 @@ it('keeps BigNumber constructor ownership on values and clones', () => {
   }
 });
 
-it('keeps the MathTS subclass constructor available to the decimal owner', () => {
+function isBigNumberCtor(value: unknown): value is typeof compat.BigNumber {
+  return typeof value === 'function';
+}
+
+it('matches mathjs Decimal subclass constructor ownership', () => {
+  const oracleCtor = Reflect.get(mathjs, 'BigNumber');
+  if (!isBigNumberCtor(oracleCtor)) throw new TypeError('mathjs BigNumber');
   class DecimalSubclass extends compat.BigNumber {}
+  class OracleSubclass extends oracleCtor {}
   const value = new DecimalSubclass(2);
-  expect(value.constructor).toBe(DecimalSubclass);
+  const oracle = new OracleSubclass(2);
+  expect(value.constructor).toBe(compat.BigNumber);
+  expect(oracle.constructor).toBe(oracleCtor);
   expect(value).toBeInstanceOf(DecimalSubclass);
-  expect(value.plus(3)).toBeInstanceOf(DecimalSubclass);
+  expect(oracle).toBeInstanceOf(OracleSubclass);
+  const sum = value.plus(3);
+  const oracleSum = oracle.plus(3);
+  expect(sum).toBeInstanceOf(compat.BigNumber);
+  expect(oracleSum).toBeInstanceOf(oracleCtor);
+  expect(sum).not.toBeInstanceOf(DecimalSubclass);
+  expect(oracleSum).not.toBeInstanceOf(OracleSubclass);
 });

@@ -137,6 +137,16 @@ describe('WP3b challenge vs mathjs 15.3.0', () => {
       expect(Reflect.get(right, 'constructor')).toBe(Oracle);
       expect(Object.hasOwn(left, 'constructor')).toBe(true);
       expect(Object.hasOwn(right, 'constructor')).toBe(true);
+      const plus = Reflect.get(left, 'plus');
+      const oraclePlus = Reflect.get(right, 'plus');
+      if (typeof plus !== 'function' || typeof oraclePlus !== 'function') {
+        throw new TypeError('plus is not a function');
+      }
+      const sum = asObject(Reflect.apply(plus, left, [3]), 'plus');
+      const oracleSum = asObject(Reflect.apply(oraclePlus, right, [3]), 'plus');
+      expect(sum instanceof Sub).toBe(oracleSum instanceof OracleSub);
+      expect(Reflect.get(sum, 'constructor')).toBe(Ctor);
+      expect(Reflect.get(oracleSum, 'constructor')).toBe(Oracle);
     }
   });
 
