@@ -12,15 +12,15 @@ Role: B-Team challenger on branch `cursor/compat-wp3b-reflection-a7c3`. Pinned o
 
 ## Severity table
 
-| ID  | Topic                                                                                         | Severity | Status   |
-| --- | --------------------------------------------------------------------------------------------- | -------- | -------- |
-| F1  | `create(all)` Dense/Sparse own static names (`fromNative` extra; `_swapRows` / `_forEachRow`) | major    | fixed    |
-| F2  | Subclassed `BigNumber` instance `constructor` is the subclass, not `Decimal`                  | major    | fixed    |
-| F3  | BigNumber `[[Prototype]]` is native helpers, then `Function.prototype`                        | minor    | fixed    |
-| F4  | Named `DenseMatrix` / `SparseMatrix` still own factory statics mathjs does not                | minor    | fixed    |
-| F5  | `create(all)` dense/sparse `prototype` is non-writable (class)                                | minor    | fixed    |
-| F6  | Fraction `[[Prototype]]` and `numerator`                                                      | minor    | fixed    |
-| F7  | `new` of the Decimal Proxy used the Proxy as `new.target` (`acoth` BigNumber sign)            | major    | fixed    |
+| ID  | Topic                                                                                         | Severity | Status |
+| --- | --------------------------------------------------------------------------------------------- | -------- | ------ |
+| F1  | `create(all)` Dense/Sparse own static names (`fromNative` extra; `_swapRows` / `_forEachRow`) | major    | fixed  |
+| F2  | Subclassed `BigNumber` instance `constructor` is the subclass, not `Decimal`                  | major    | fixed  |
+| F3  | BigNumber `[[Prototype]]` is native helpers, then `Function.prototype`                        | minor    | fixed  |
+| F4  | Named `DenseMatrix` / `SparseMatrix` still own factory statics mathjs does not                | minor    | fixed  |
+| F5  | `create(all)` dense/sparse `prototype` is non-writable (class)                                | minor    | fixed  |
+| F6  | Fraction `[[Prototype]]` and `numerator`                                                      | minor    | fixed  |
+| F7  | `new` of the Decimal Proxy used the Proxy as `new.target` (`acoth` BigNumber sign)            | major    | fixed  |
 
 ## Findings
 
