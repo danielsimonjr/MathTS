@@ -13,18 +13,12 @@ import { oracleSignature } from './oracle-signature.js';
  * calls this operand shape. These are the only keys that can block drop-in,
  * and each one has a witness below.
  *   File check against tag v15.3.0 (`0f5c9095`):
- *   - `mapSlices.test.js` calls number dimensions only, never BigNumber.
- *   - `nthRoot.test.js` throws on `nthRoot(complex, number)` and never calls
- *     unary `nthRoot(Complex)`.
- * (b) `mochaAlreadyGreen` — expression Node/Map forms, `chain`, `set*`,
- * `add`/`multiply`/`subtract`/`help` `(any,any)`, and the collection, signal,
- * and stat keys whose unit files already pass, plus the shapes the file check
- * found (including throws): `leafCount(Node)`, `nthRoot(Complex,number)`,
- * `qr(SparseMatrix)`, `range(boolean)`, `range(number)`, `lgamma(BigNumber)`,
- * `partitionSelect` with a comparator or `'asc'`/`'desc'`, `parser()`,
- * `flatten(SparseMatrix)`, and `mapSlices` with a number dimension.
- * (c) `nonDeterministic` — `random`, `randomInt`, and `pickRandom`. Drop-in
- * is not blocked on filling `random()`.
+ *   The file check is `MOCHA_NEVER_CALLS_THIS_SHAPE` below, plus
+ *   `mapSlices` with a BigNumber dimension and unary `nthRoot(Complex)`.
+ * (b) `mochaAlreadyGreen` — shapes the unit files already call, including throws.
+ * (c) `nonDeterministic` — `random`, `randomInt`, and `pickRandom`. A shared
+ * `randomSeed` makes those draws deterministic (pinned below). The bucket means
+ * the pool still has no per-key witness. Drop-in is not blocked on filling `random()`.
  */
 
 const unwitnessed = baseline.unwitnessedSignatures;
@@ -45,8 +39,8 @@ it('partitions the 215 unwitnessed signature keys into the three WP1 lists', () 
     mochaAlreadyGreen: classification.mochaAlreadyGreen.length,
     nonDeterministic: classification.nonDeterministic.length,
   });
-  expect(classification.counts.noMochaCoverage).toBe(3);
-  expect(classification.counts.mochaAlreadyGreen).toBe(174);
+  expect(classification.counts.noMochaCoverage).toBe(32);
+  expect(classification.counts.mochaAlreadyGreen).toBe(145);
   expect(classification.counts.nonDeterministic).toBe(38);
   for (const key of classification.nonDeterministic) {
     expect(
@@ -248,8 +242,16 @@ function call(
   }
 }
 
-it('witnesses the three signature keys whose mocha files never call that form', () => {
+it('witnesses every signature key whose mocha file never calls that form', () => {
   const surfaces = [mathjs, compat, compat.default] as const;
+  const grid = [
+    [1, 2],
+    [3, 4],
+  ] as const;
+  const addPair = (row: readonly number[]) => row[0] + row[1];
+  const addScalars = (left: number, right: number) => left + right;
+  const compareNumbers = (left: number, right: number) => left - right;
+  const scope = () => new Map<string, number>([['x', 2]]);
   const cases: Array<{
     key: string;
     name: string;
@@ -257,32 +259,166 @@ it('witnesses the three signature keys whose mocha files never call that form', 
   }> = [
     {
       key: 'Array,BigNumber,function',
+      name: 'apply',
+      args: (lib) => [grid, lib.bignumber(1), addPair],
+    },
+    {
+      key: 'Matrix,BigNumber,function',
+      name: 'apply',
+      args: (lib) => [lib.matrix(grid), lib.bignumber(0), (column: unknown) => column],
+    },
+    {
+      key: 'Matrix',
+      name: 'compile',
+      args: (lib) => [lib.matrix(['1+1'])],
+    },
+    {
+      key: 'Array,Map',
+      name: 'evaluate',
+      args: () => [['x+1'], scope()],
+    },
+    {
+      key: 'Matrix,Map',
+      name: 'evaluate',
+      args: (lib) => [lib.matrix(['x+1']), scope()],
+    },
+    {
+      key: 'BigNumber,Fraction,...number|BigNumber|Fraction|Matrix|Array',
+      name: 'gcd',
+      args: (lib) => [lib.bignumber(6), lib.fraction(3, 1), 2],
+    },
+    {
+      key: 'Fraction,BigNumber,...number|BigNumber|Fraction|Matrix|Array',
+      name: 'gcd',
+      args: (lib) => [lib.fraction(6, 1), lib.bignumber(3), 2],
+    },
+    {
+      key: 'BigNumber,Fraction,...number|BigNumber|Fraction|Matrix|Array',
+      name: 'lcm',
+      args: (lib) => [lib.bignumber(6), lib.fraction(3, 1), 2],
+    },
+    {
+      key: 'Fraction,BigNumber,...number|BigNumber|Fraction|Matrix|Array',
+      name: 'lcm',
+      args: (lib) => [lib.fraction(6, 1), lib.bignumber(3), 2],
+    },
+    {
+      key: 'Array,Matrix,...Array|Matrix|function',
+      name: 'map',
+      args: (lib) => [[1, 2], lib.matrix([3, 4]), addScalars],
+    },
+    {
+      key: 'Matrix,Array,...Array|Matrix|function',
+      name: 'map',
+      args: (lib) => [lib.matrix([1, 2]), [3, 4], addScalars],
+    },
+    {
+      key: 'Array,BigNumber,function',
       name: 'mapSlices',
-      args: (lib) => [
-        [
-          [1, 2],
-          [3, 4],
-        ],
-        lib.bignumber(1),
-        (row: readonly number[]) => row[0] + row[1],
-      ],
+      args: (lib) => [grid, lib.bignumber(1), addPair],
     },
     {
       key: 'Matrix,BigNumber,function',
       name: 'mapSlices',
-      args: (lib) => [
-        lib.matrix([
-          [1, 2],
-          [3, 4],
-        ]),
-        lib.bignumber(0),
-        (column: unknown) => column,
-      ],
+      args: (lib) => [lib.matrix(grid), lib.bignumber(0), (column: unknown) => column],
+    },
+    {
+      key: 'Array,BigNumber',
+      name: 'median',
+      args: (lib) => [[1, 2, 3], lib.bignumber(0)],
+    },
+    {
+      key: 'Matrix,BigNumber',
+      name: 'median',
+      args: (lib) => [lib.matrix([1, 2, 3]), lib.bignumber(0)],
     },
     {
       key: 'Complex',
       name: 'nthRoot',
       args: (lib) => [lib.complex(1, 1)],
+    },
+    {
+      key: 'Matrix,number,function',
+      name: 'partitionSelect',
+      args: (lib) => [lib.matrix([5, 10, 1]), 1, compareNumbers],
+    },
+    {
+      key: 'Matrix,number,string',
+      name: 'partitionSelect',
+      args: (lib) => [lib.matrix([5, 10, 1]), 1, 'asc'],
+    },
+    {
+      key: 'Array,BigNumber',
+      name: 'prod',
+      args: (lib) => [[1, 2, 3], lib.bignumber(0)],
+    },
+    {
+      key: 'Matrix,BigNumber',
+      name: 'prod',
+      args: (lib) => [lib.matrix([1, 2, 3]), lib.bignumber(0)],
+    },
+    {
+      key: 'Array,null',
+      name: 'resolve',
+      args: () => [['x+1'], null],
+    },
+    {
+      key: 'Array,undefined',
+      name: 'resolve',
+      args: () => [['x+1'], undefined],
+    },
+    {
+      key: 'Matrix,null',
+      name: 'resolve',
+      args: (lib) => [lib.matrix(['x+1']), null],
+    },
+    {
+      key: 'Matrix,undefined',
+      name: 'resolve',
+      args: (lib) => [lib.matrix(['x+1']), undefined],
+    },
+    {
+      key: 'Node,null',
+      name: 'resolve',
+      args: (lib) => [lib.parse('x + 1'), null],
+    },
+    {
+      key: 'Node,undefined',
+      name: 'resolve',
+      args: (lib) => [lib.parse('x + 1'), undefined],
+    },
+    {
+      key: 'Array,Matrix',
+      name: 'setCartesian',
+      args: (lib) => [
+        [1, 2],
+        lib.matrix([2, 3]),
+      ],
+    },
+    {
+      key: 'Matrix,Array',
+      name: 'setCartesian',
+      args: (lib) => [lib.matrix([1, 2]), [2, 3]],
+    },
+    {
+      key: 'Node,Array,Map',
+      name: 'simplify',
+      args: (lib) => [lib.parse('x + 1'), [], scope()],
+    },
+    {
+      key: 'Node,Array,Map,Object',
+      name: 'simplify',
+      args: (lib) => [lib.parse('x + 1'), [], scope(), {}],
+    },
+    {
+      key: 'Node,Map',
+      name: 'simplify',
+      args: (lib) => [lib.parse('x + 1'), scope()],
+    },
+    {
+      key: 'Node,Map,Object',
+      name: 'simplify',
+      args: (lib) => [lib.parse('x + 1'), scope(), {}],
     },
   ];
   expect(cases.map((entry) => `${entry.name}(${entry.key})`).sort()).toEqual(
