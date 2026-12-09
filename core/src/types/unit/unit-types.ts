@@ -247,6 +247,11 @@ export interface UnitInstance {
    * while `value` is still the double this quantity rounds to.
    */
   _exactSI?: ExactScale;
+  /**
+   * Clear the exact SI quantity. A compatibility unit (`useExactScales === false`)
+   * has no own `_exactSI` name; this does not create one.
+   */
+  clearExactSI(): void;
   /** Cycle bridge k used by the last `to()` (1 for Hz->rad/s, -1 for rad/s->Hz); 0 otherwise. */
   cycles: number;
   units: UnitComponent[];

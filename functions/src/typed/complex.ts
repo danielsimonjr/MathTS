@@ -116,7 +116,7 @@ export const conj = mathTyped('conj', {
     const out = x.clone();
     if (out.value instanceof Complex) {
       out.value = out.value.conjugate();
-      if (Object.hasOwn(out, '_exactSI')) out._exactSI = undefined;
+      out.clearExactSI();
     }
     return out;
   },

@@ -7,6 +7,10 @@ function isConstructor(value: unknown): value is new (...args: unknown[]) => obj
   return typeof value === 'function';
 }
 
+function extend(base: new (...args: unknown[]) => object): new (...args: unknown[]) => object {
+  return class Sub extends base {};
+}
+
 function construct(api: object, name: string, args: unknown[]): object {
   const ctor = Reflect.get(api, name);
   if (!isConstructor(ctor)) throw new TypeError(`${name} is not a constructor`);
@@ -184,7 +188,7 @@ describe('WP3 challenge vs mathjs 15.3.0', () => {
   it('numeric subclass of named DenseMatrix does not write isMatrix onto the subclass prototype', () => {
     const Dense = Reflect.get(compat, 'DenseMatrix');
     if (!isConstructor(Dense)) throw new TypeError('DenseMatrix');
-    class Sub extends Dense {}
+    const Sub = extend(Dense);
     expect(Object.getOwnPropertyDescriptor(Sub.prototype, 'isMatrix')).toBeUndefined();
     Reflect.construct(Sub, [2, 2]);
     expect(Object.getOwnPropertyDescriptor(Sub.prototype, 'isMatrix')).toBeUndefined();
@@ -193,7 +197,7 @@ describe('WP3 challenge vs mathjs 15.3.0', () => {
   it('boxed subclass of named DenseMatrix keeps Sub.prototype as [[Prototype]]', () => {
     const Dense = Reflect.get(compat, 'DenseMatrix');
     if (!isConstructor(Dense)) throw new TypeError('DenseMatrix');
-    class Sub extends Dense {}
+    const Sub = extend(Dense);
     const m = Reflect.construct(Sub, [
       [
         [1, 2],
@@ -204,7 +208,7 @@ describe('WP3 challenge vs mathjs 15.3.0', () => {
     expect(m instanceof Sub).toBe(true);
     const OracleDense = Reflect.get(mathjs, 'DenseMatrix');
     if (!isConstructor(OracleDense)) throw new TypeError('DenseMatrix');
-    class OracleSub extends OracleDense {}
+    const OracleSub = extend(OracleDense);
     const o = Reflect.construct(OracleSub, [
       [
         [1, 2],

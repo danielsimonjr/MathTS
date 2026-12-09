@@ -39,11 +39,11 @@ it('constructs named DenseMatrix values with MathJS shape and serialization', ()
   }
 });
 
-it('retains the native dimension overload and static factories', () => {
-  for (const value of [new DenseMatrix(1, 2, [1, 2]), DenseMatrix.fromArray([[1, 2]])]) {
-    expect(value).toBeInstanceOf(DenseMatrix);
-    expect(value.toArray()).toEqual([[1, 2]]);
-  }
+it('rejects a numeric datatype the way mathjs does and keeps static factories', () => {
+  expect(() => new DenseMatrix(1, 2, [1, 2])).toThrow(/Invalid datatype/);
+  const value = DenseMatrix.fromArray([[1, 2]]);
+  expect(value).toBeInstanceOf(DenseMatrix);
+  expect(value.toArray()).toEqual([[1, 2]]);
 });
 
 it('passes a named dense value to the native sparse static converter', () => {

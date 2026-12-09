@@ -1314,6 +1314,14 @@ const buildUnitClass =
       return unit;
     };
 
+    Object.defineProperty(Unit.prototype, 'clearExactSI', {
+      value(this: UnitInstance): void {
+        storeExactSI(this, undefined);
+      },
+      writable: true,
+      configurable: true,
+    });
+
     /**
      * Return the type of the value of this unit
      *

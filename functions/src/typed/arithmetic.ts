@@ -935,6 +935,7 @@ interface UnitLike {
   _exactSI?: unknown;
   equalBase(other: unknown): boolean;
   clone(): UnitLike;
+  clearExactSI(): void;
   toSI(): UnitLike;
   multiply(other: unknown): unknown;
   divide(other: unknown): unknown;
@@ -972,9 +973,7 @@ function unitAddSub(a: unknown, b: unknown, op: ScalarOp): unknown {
   }
   const res = ua.clone();
   res.value = op(ua.value, ub.value);
-  // The compatibility unit class has no `_exactSI` own name. Writing `undefined`
-  // would create one. The exact-scale class already has the name; clear it.
-  if (Object.hasOwn(res, '_exactSI')) res._exactSI = undefined;
+  res.clearExactSI();
   return res;
 }
 

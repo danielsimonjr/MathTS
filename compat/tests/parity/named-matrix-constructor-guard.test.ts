@@ -79,5 +79,6 @@ it('exposes the named DenseMatrix row swap as a writable static', () => {
   expect(target[2]).toBe(rows[0]);
   swap(1, 1, target);
   expect(target).toEqual(reference);
-  expect(new compat.DenseMatrix(2, 3)).toBeInstanceOf(NativeDenseMatrix);
+  expect(() => new compat.DenseMatrix(2, 3)).toThrow(/Invalid datatype/);
+  expect(new NativeDenseMatrix(2, 3)).toBeInstanceOf(NativeDenseMatrix);
 });

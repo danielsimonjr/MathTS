@@ -152,52 +152,62 @@ export function createNamedSparseMatrix(readTolerances: ReadTolerances): NamedSp
         );
   const constructOwned = (args: unknown[]) =>
     ownCompatMatrixResult(Reflect.construct(CompatSparse, args), named) as object;
-  const named: typeof NativeSparseMatrix = new Proxy<typeof NativeSparseMatrix>(
-    namedMatrixTarget(NativeSparseMatrix),
-    {
-      construct(target, args: unknown[], newTarget) {
-        const nativeSubclass = newTarget.prototype !== target.prototype;
-        if (!nativeSubclass) {
-          const [data, datatype] = args;
-          if (data === undefined || data === null || data === false) {
-            return constructOwned([undefined, datatype]);
-          }
-          if (data instanceof NativeDenseMatrix) {
-            const values = data.shape.length === 1 ? data.toFlatArray() : data.toArray();
-            const filtered =
-              datatype === undefined || datatype === 'number'
-                ? filterSparseNumberZeros(values, readTolerances)
-                : values;
-            return constructOwned([{ data: filtered, size: [...data.shape] }, datatype]);
-          }
-          if (
-            (args.length === 1 && typeof data === 'number') ||
-            Array.isArray(data) ||
-            compatMatrixKind(data) === 'sparse' ||
-            data instanceof instanceSymbols.DenseMatrix ||
-            isSparseColumnStorage(data) ||
-            (typeof data === 'object' && data !== null && 'data' in data && 'size' in data)
-          ) {
-            return constructOwned(args);
-          }
-        }
-        return Reflect.construct(
-          NativeSparseMatrix,
-          args,
-          nativeSubclass ? newTarget : NativeSparseMatrix
-        );
-      },
-      apply() {
-        throw new SyntaxError(NEW_OPERATOR_MESSAGE);
-      },
-      getOwnPropertyDescriptor: arityDescriptor,
-      get(target, key, receiver) {
-        if (key === 'fromJSON') return fromJSON;
-        if (key === 'fromDense') return fromDense;
-        return getMatrixProperty(target, key, receiver, named);
-      },
+  const sparseTarget = namedMatrixTarget(NativeSparseMatrix, true);
+  const mathjsSparseArgs = (args: unknown[]): unknown[] | undefined => {
+    const [data, datatype] = args;
+    if (data === undefined || data === null || data === false) return [undefined, datatype];
+    if (data instanceof NativeDenseMatrix) {
+      const values = data.shape.length === 1 ? data.toFlatArray() : data.toArray();
+      const filtered =
+        datatype === undefined || datatype === 'number'
+          ? filterSparseNumberZeros(values, readTolerances)
+          : values;
+      return [{ data: filtered, size: [...data.shape] }, datatype];
     }
-  );
+    if (
+      (args.length === 1 && typeof data === 'number') ||
+      Array.isArray(data) ||
+      compatMatrixKind(data) === 'sparse' ||
+      data instanceof instanceSymbols.DenseMatrix ||
+      isSparseColumnStorage(data) ||
+      (typeof data === 'object' && data !== null && 'data' in data && 'size' in data)
+    ) {
+      return args;
+    }
+    return undefined;
+  };
+  const named: typeof NativeSparseMatrix = new Proxy<typeof NativeSparseMatrix>(sparseTarget, {
+    construct(target, args: unknown[], newTarget) {
+      const prepared = mathjsSparseArgs(args);
+      if (prepared) {
+        // A subclass keeps its own prototype. The named export's instances use
+        // the owned result prototype pinned onto this constructor below.
+        return newTarget.prototype === target.prototype
+          ? constructOwned(prepared)
+          : (Reflect.construct(CompatSparse, prepared, newTarget) as object);
+      }
+      const subclass = newTarget.prototype !== target.prototype;
+      return Reflect.construct(NativeSparseMatrix, args, subclass ? newTarget : NativeSparseMatrix);
+    },
+    apply() {
+      throw new SyntaxError(NEW_OPERATOR_MESSAGE);
+    },
+    getOwnPropertyDescriptor: arityDescriptor,
+    get(target, key, receiver) {
+      if (key === 'fromJSON') return fromJSON;
+      if (key === 'fromDense') return fromDense;
+      return getMatrixProperty(target, key, receiver, named);
+    },
+  });
+  // `ownCompatMatrixResult` installs this object. The shell from
+  // `namedMatrixTarget` is a different object, so without this pin
+  // `Object.getPrototypeOf(new SparseMatrix(...))` is not `SparseMatrix.prototype`.
+  Object.defineProperty(sparseTarget, 'prototype', {
+    value: Object.getPrototypeOf(constructOwned([[1]])),
+    writable: true,
+    enumerable: false,
+    configurable: false,
+  });
   function forEachRow(
     j: number,
     values: unknown[] | null | undefined,
