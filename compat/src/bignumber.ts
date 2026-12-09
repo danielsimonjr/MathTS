@@ -1189,7 +1189,7 @@ export function exposeDecimalConstructor(Ctor: typeof CompatBigNumber): typeof C
       isPublishedShell ? Ctor : new.target
     ) as CompatBigNumber;
     // decimal.js writes `this.constructor = Decimal` on every instance, including subclasses.
-    // A clone wrapper replaces this with the clone after construct returns.
+    // `Decimal.clone()` then overwrites constructor with the clone function.
     Object.assign(instance, { constructor: published ?? Decimal });
     return instance;
   }
