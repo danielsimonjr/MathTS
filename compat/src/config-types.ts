@@ -6,7 +6,13 @@
  * closed a type-only import cycle through the barrel.
  */
 
-import type { FactoryFunction } from '@danielsimonjr/mathts-core';
+import type {
+  CreateUnitDefObject,
+  CreateUnitOptions as NativeCreateUnitOptions,
+  FormatOptions as NumberFormatOptions,
+  JsonTagged,
+  UnitDef,
+} from '@danielsimonjr/mathts-core/internal';
 import type * as mathFunctions from '@danielsimonjr/mathts-functions';
 
 /**
@@ -35,9 +41,59 @@ export interface MathJSConfig extends Partial<FunctionsRuntimeConfig> {
 }
 
 /**
- * Nested map of native factories. `create` flattens this the way the core
- * factory loader walks a factory list.
+ * Options for `format`. The numeric fields are the native number formatter's
+ * options; `fraction` and `truncate` are the fields the generic formatter reads.
+ */
+export type FormatOptions = NumberFormatOptions & {
+  truncate?: number;
+  fraction?: 'ratio' | 'decimal';
+};
+
+/**
+ * Options for `createUnit`. `override` is the native third-argument flag.
+ * Prefix, alias, and offset are the definition fields mathjs types on this bag.
+ */
+export type CreateUnitOptions = NativeCreateUnitOptions &
+  Pick<CreateUnitDefObject, 'prefixes' | 'aliases' | 'offset'>;
+
+/** Numerator and denominator of a fraction literal (`{ a, b }`). */
+export interface FractionDefinition {
+  a: number;
+  b: number;
+}
+
+/** The random-number bag mathjs names `Distribution`: `random`, `randomInt`, and `pickRandom`. */
+export interface Distribution {
+  random(size: unknown, min?: unknown, max?: unknown): unknown;
+  randomInt(min: unknown, max?: unknown): unknown;
+  pickRandom(array: unknown): unknown;
+}
+
+/** A factory of the dependency scope. `create` calls it with the resolved dependencies. */
+export type FactoryFunction<T = unknown> = (scope: Record<string, unknown>) => T;
+
+/**
+ * Nested map of {@link FactoryFunction} values. `create` flattens this the way
+ * the core factory loader walks a factory list.
  */
 export type FactoryFunctionMap = {
-  [key: string]: FactoryFunction | FactoryFunctionMap;
+  [key: string]: FactoryFunction<unknown> | FactoryFunctionMap;
+};
+
+/** Unit JSON: a `Unit` tag plus the value, unit name, and prefix flag `toJSON` writes. */
+export type MathJSON = JsonTagged<
+  'Unit',
+  {
+    value: number;
+    unit: string;
+    fixPrefix?: boolean;
+    skipSimp?: boolean;
+  }
+>;
+
+/** One factor of a unit product. `prefix` is the prefix name (`'k'`, `''`). */
+export interface UnitComponent {
+  unit: UnitDef;
+  prefix: string;
+  power: number;
 };

@@ -82,32 +82,32 @@ import { withSparseFactoryTolerance } from './compat-sparse-construction.js';
 import { compatArgDefault, createDefaultCompatInstance } from './instance-core.js';
 export { all, type MathInstance, type MathJsInstance } from './instance-core.js';
 export type { MathJSConfig, MathJSConfig as ConfigOptions } from './config-types.js';
-export type { FactoryFunctionMap } from './config-types.js';
+export type {
+  CreateUnitOptions,
+  Distribution,
+  FactoryFunction,
+  FactoryFunctionMap,
+  FormatOptions,
+  FractionDefinition,
+  MathJSON,
+  UnitComponent,
+} from './config-types.js';
 /** Same instance type as {@link MathJsInstance}. Kept as an alias so augmentation stays on the interface. */
 export type { MathJsInstance as MathJsStatic } from './instance-core.js';
+/** Fluent chain returned by `chain()`. */
+export type { Chain as MathJsChain } from './chain-types.js';
 export type {
   BaseUnitDef as BaseUnit,
   CreateUnitDefObject as UnitDefinition,
-  CreateUnitOptions,
-  FormatOptions,
-  JsonTagged as MathJSON,
-  UnitComponent,
   UnitConstructor as UnitStatic,
   UnitSystemName,
 } from '@danielsimonjr/mathts-core/internal';
-export type { FactoryFunction, IFraction as FractionDefinition } from '@danielsimonjr/mathts-core';
-export type {
-  ChainInstance as MathJsChain,
-  Distribution,
-  ImportObject,
-  ImportOptions,
-  SimplifyOptions,
-} from '@danielsimonjr/mathts-functions';
+export type { ImportObject, ImportOptions, SimplifyOptions } from '@danielsimonjr/mathts-functions';
 export type { ParseOptions } from '@danielsimonjr/mathts-expression';
 /** Constructor type of the native expression `Node` class. */
 export type NodeCtor = typeof import('@danielsimonjr/mathts-expression').Node;
-/** Constructor type of the native `Matrix` class. */
-export type MatrixCtor = typeof import('@danielsimonjr/mathts-matrix').Matrix;
+/** Constructor type of the named compat `Matrix` value. */
+export type MatrixCtor = typeof import('./instance-symbols.js').Matrix;
 /** Constructor type of the native `Unit` class. */
 export type UnitCtor = typeof import('@danielsimonjr/mathts-core').Unit;
 
