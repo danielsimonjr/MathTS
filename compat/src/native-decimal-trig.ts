@@ -328,12 +328,13 @@ export function nativeForwardCircularTrig(
   const order = x.e + sd - 1;
   if (Math.abs(order) > MAX_ARGUMENT_EXPONENT) return undefined;
   const extraOrder = order > 0 ? order : 0;
-  if (extraOrder + pr > NATIVE_CIRCULAR_TRIG_MAX_PRECISION) return undefined;
+  const cancelBudget = order >= 0 ? Math.max(extraOrder, sd) : 0;
+  if (cancelBudget + pr > NATIVE_CIRCULAR_TRIG_MAX_PRECISION) return undefined;
   const approx = nativeApprox(name, x, pr + EXTRA_DIGITS + extraOrder);
   if (!approx) return undefined;
   // Decline when range reduction for |x| >= 1 lands near a zero or pole (cancellation).
   const approxOrder = approx.e + digitCount(approx.c) - 1;
-  if (order >= 0 && Math.abs(approxOrder) > 5) return undefined;
+  if (order >= 0 && Math.abs(approxOrder) > 3) return undefined;
   const rounded = roundApprox(approx, pr, rm);
   return rounded && toText(rounded);
 }

@@ -23,12 +23,21 @@ describe('WP4 Slice 1 challenger findings (Refs #2416, Refs #1855)', () => {
     for (const rm of [4, 5, 6, 7, 8]) {
       const m = createMathJs(mathJsAll, { number: 'BigNumber', precision: 20 });
       const c = create(all, { number: 'BigNumber', precision: 20 });
-      const BM = m.BigNumber.clone({ precision: 20, rounding: rm });
+      const mBN: unknown = Reflect.get(m, 'BigNumber');
+      if (typeof mBN !== 'function' || !('clone' in mBN) || typeof mBN.clone !== 'function') {
+        throw new Error('Expected mathjs BigNumber.clone');
+      }
+      const BM: unknown = mBN.clone({ precision: 20, rounding: rm });
+      if (typeof BM !== 'function') {
+        throw new Error('Expected cloned mathjs BigNumber constructor');
+      }
       const BC = c.BigNumber.clone({ precision: 20, rounding: rm });
       const val = '1.57079';
+      const mArg: unknown = Reflect.construct(BM, [val]);
+      const cArg = new BC(val);
 
-      expect(c.tan(new BC(val)).toString()).toBe(m.tan(new BM(val)).toString());
-      expect(c.cot(new BC(val)).toString()).toBe(m.cot(new BM(val)).toString());
+      expect(String(Reflect.apply(c.tan, c, [cArg]))).toBe(String(Reflect.apply(m.tan, m, [mArg])));
+      expect(String(Reflect.apply(c.cot, c, [cArg]))).toBe(String(Reflect.apply(m.cot, m, [mArg])));
     }
   });
 });
