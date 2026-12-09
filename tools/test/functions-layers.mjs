@@ -34,15 +34,17 @@ const DEFAULT_BASELINE_PATH = join(
   'functions-layers-baseline.json'
 );
 
-/** Declared barrels and explicit tie-break targets allowed in `functions/src/index.ts`. */
+/** Declared barrels allowed in `functions/src/index.ts`. */
 export const ALLOWED_INDEX_REEXPORT_TARGETS = new Set([
   './typed/index.js',
   './typed/public-type-exports.js',
   './factories/index.js',
   './native/index.js',
   './support/index.js',
-  './typed/unit.js',
 ]);
+
+/** Explicit tie-break re-exports allowed in `functions/src/index.ts`. */
+export const ALLOWED_INDEX_TIE_BREAKS = new Map([['./typed/unit.js', new Set(['to', 'toBest'])]]);
 
 /** Named registration hooks that `factories/` is permitted to import from `typed/`. */
 export const ALLOWED_REGISTRATION_HOOKS = new Set([
@@ -116,16 +118,29 @@ export function analyzeFunctionsLayers(graph) {
   const nativeImportsFactories = new Set();
 
   const indexInfo = fnFiles.get('functions/src/index.ts');
-  if (indexInfo) {
-    for (const dep of indexInfo.internalDependencies ?? []) {
-      if (!ALLOWED_INDEX_REEXPORT_TARGETS.has(dep.file)) {
-        directIndexExports.add(dep.file);
-      }
+  if (!indexInfo) {
+    throw new Error(
+      'functions-layers: functions/src/index.ts is missing from the dependency graph'
+    );
+  }
+  for (const dep of indexInfo.internalDependencies ?? []) {
+    if (ALLOWED_INDEX_REEXPORT_TARGETS.has(dep.file)) {
+      continue;
     }
-    for (const dep of indexInfo.workspaceDependencies ?? []) {
-      const target = dep.subpath ? `${dep.package}/${dep.subpath}` : dep.package;
-      directIndexExports.add(target);
+    const allowedTieBreaks = ALLOWED_INDEX_TIE_BREAKS.get(dep.file);
+    if (
+      allowedTieBreaks &&
+      Array.isArray(dep.imports) &&
+      dep.imports.length > 0 &&
+      dep.imports.every((name) => allowedTieBreaks.has(name))
+    ) {
+      continue;
     }
+    directIndexExports.add(dep.file);
+  }
+  for (const dep of indexInfo.workspaceDependencies ?? []) {
+    const target = dep.subpath ? `${dep.package}/${dep.subpath}` : dep.package;
+    directIndexExports.add(target);
   }
 
   for (const [filePath, info] of fnFiles) {
@@ -245,7 +260,7 @@ function main() {
       generated: new Date().toISOString().slice(0, 10),
       note:
         'Baseline for @danielsimonjr/mathts-functions layer refactor (#2682). ' +
-        'Each PR shrinks this baseline; `bun run check:functions-layers` fails on NEW violations.',
+        'Each PR shrinks this baseline; `node tools/test/functions-layers.mjs` fails on NEW violations.',
       ...current,
     };
     writeFileSync(

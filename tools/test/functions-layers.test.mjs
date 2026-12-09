@@ -64,6 +64,12 @@ describe('functions-layers', () => {
   it('reports typed -> factories, factories -> typed (excluding registration hooks), shared -> layer, and native -> factories', () => {
     const graph = {
       modules: {
+        functions: {
+          'functions/src/index.ts': {
+            internalDependencies: [],
+            workspaceDependencies: [],
+          },
+        },
         'functions/typed': {
           'functions/src/typed/cas.ts': {
             internalDependencies: [
@@ -147,6 +153,12 @@ describe('functions-layers', () => {
         graphPath,
         JSON.stringify({
           modules: {
+            functions: {
+              'functions/src/index.ts': {
+                internalDependencies: [],
+                workspaceDependencies: [],
+              },
+            },
             'functions/typed': {
               'functions/src/typed/cas.ts': {
                 internalDependencies: [{ file: '../factories/evaluate.js', imports: ['evaluate'] }],

@@ -1,6 +1,6 @@
 {
   "generated": "2026-12-09",
-  "note": "Baseline for @danielsimonjr/mathts-functions layer refactor (#2682). Each PR shrinks this baseline; `bun run check:functions-layers` fails on NEW violations.",
+  "note": "Baseline for @danielsimonjr/mathts-functions layer refactor (#2682). Each PR shrinks this baseline; `node tools/test/functions-layers.mjs` fails on NEW violations.",
   "directIndexExports": [
     "./algebra/simplify.js",
     "./cas-integration.js",
