@@ -224,3 +224,75 @@ it('retains identity and mutation visibility for lazily materialized intermediat
     String(expected.stirlingS2(expected.bignumber(132), expected.bignumber(76)))
   );
 });
+
+it('matches mathjs on S(599, 499) @ precision 64, rounding modes, and maxE overflow', () => {
+  const actual64 = compat.create(compat.all, { precision: 64 });
+  const expected64 = oracle.create(oracle.all, { precision: 64 });
+  expect(String(actual64.stirlingS2(actual64.bignumber(599), actual64.bignumber(499)))).toBe(
+    String(expected64.stirlingS2(expected64.bignumber(599), expected64.bignumber(499)))
+  );
+
+  for (const rounding of [0, 1, 4, 5, 6]) {
+    for (const precision of [5, 7, 14, 21]) {
+      const actual = compat.create(compat.all, { precision });
+      const expected = oracle.create(oracle.all, { precision });
+      actual.BigNumber.config({ rounding });
+      const expectedBN: unknown = Reflect.get(expected, 'BigNumber');
+      if (typeof expectedBN === 'function' && 'config' in expectedBN) {
+        const configFn: unknown = Reflect.get(expectedBN, 'config');
+        if (typeof configFn === 'function') {
+          configFn.call(expectedBN, { rounding });
+        }
+      }
+      expect(String(actual.stirlingS2(actual.bignumber(40), actual.bignumber(18)))).toBe(
+        String(expected.stirlingS2(expected.bignumber(40), expected.bignumber(18)))
+      );
+    }
+  }
+
+  const actualInf = compat.create(compat.all, { precision: 12 });
+  const expectedInf = oracle.create(oracle.all, { precision: 12 });
+  actualInf.BigNumber.config({ maxE: 20 });
+  const expectedInfBN: unknown = Reflect.get(expectedInf, 'BigNumber');
+  if (typeof expectedInfBN === 'function' && 'config' in expectedInfBN) {
+    const configFn: unknown = Reflect.get(expectedInfBN, 'config');
+    if (typeof configFn === 'function') {
+      configFn.call(expectedInfBN, { maxE: 20 });
+    }
+  }
+  expect(String(actualInf.stirlingS2(actualInf.bignumber(40), actualInf.bignumber(18)))).toBe(
+    String(expectedInf.stirlingS2(expectedInf.bignumber(40), expectedInf.bignumber(18)))
+  );
+});
+
+it('matches mathjs when a mutated live cell produces a cached zero read on the compact fast path', () => {
+  const actual = compat.create(compat.all, { precision: 64 });
+  const expected = oracle.create(oracle.all, { precision: 64 });
+
+  const actualCell = actual.stirlingS2(actual.bignumber(3), actual.bignumber(1));
+  const expectedCell = expected.stirlingS2(expected.bignumber(3), expected.bignumber(1));
+
+  if (typeof actualCell === 'object' && actualCell !== null && 'd' in actualCell) {
+    Reflect.set(actualCell, 'd', [0]);
+  }
+  if (typeof expectedCell === 'object' && expectedCell !== null && 'd' in expectedCell) {
+    Reflect.set(expectedCell, 'd', [0]);
+  }
+
+  // Row 4 computes S(4, 1) = 1 * 0 + 0 = 0 via the live-cell fallback and stores it non-live.
+  // Row 5 reads non-live S(4, 1) = 0 on the compact fast path; mathjs returns 0 (e = 0), not NaN (e = -Infinity).
+  const actualNext = actual.stirlingS2(actual.bignumber(5), actual.bignumber(1));
+  const expectedNext = expected.stirlingS2(expected.bignumber(5), expected.bignumber(1));
+
+  expect(String(actualNext)).toBe(String(expectedNext));
+  if (
+    typeof actualNext === 'object' &&
+    actualNext !== null &&
+    'e' in actualNext &&
+    typeof expectedNext === 'object' &&
+    expectedNext !== null &&
+    'e' in expectedNext
+  ) {
+    expect(actualNext.e).toBe(expectedNext.e);
+  }
+});

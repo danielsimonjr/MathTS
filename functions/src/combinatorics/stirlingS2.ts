@@ -53,143 +53,245 @@ const dependencies = [
   'typeOf',
 ];
 
-/**
- * Compact typed-array store for cached BigNumber cells in rounded stirlingS2 mode.
- * Never-returned cells store only their Decimal (d, e, s) fields in flat typed arrays;
- * cells returned to a caller are materialized once and retained in `liveCells` so
- * object identity and `.d` mutation visibility match MathJS across precision/maxE changes.
- */
-class CompactBigNumberTable {
-  private digits = new Uint32Array(4096);
-  private digitCount = 0;
-  private offsets = new Uint32Array(1024);
-  private lengths = new Int32Array(1024);
-  private exponents = new Float64Array(1024);
-  private signs = new Int8Array(1024);
-  private cellCount = 0;
-  private readonly rowCellIds: number[][] = [];
-  private readonly liveCells = new Map<number, BigNumberType>();
-  private readonly makeZero: () => BigNumberType;
+const ERR_NEG = 'Non-negative integer value expected in function stirlingS2';
+const ERR_K_GT_N = 'k must be less than or equal to n in function stirlingS2';
+const B7 = 1e7;
+const fl = Math.floor;
+const mx = Math.max;
+const U32 = Uint32Array;
+const d7 = (w: number): number => fl(Math.log10(w)) + 1;
 
-  constructor(bignumber: (x: NumericValue) => BigNumberType) {
-    this.makeZero = () => bignumber(0);
-  }
+function assertBigTable(nn: number, nk: number): void {
+  assertLoopOrder(name, '(n + 1) * (k + 1)', (nn + 1) * (nk + 1), BIG_MAX_ENTRIES);
+  assertAllocSize(name, [nn + 1, nk + 1]);
+}
 
-  has(row: number, col: number): boolean {
-    const ids = this.rowCellIds[row];
-    return ids !== undefined && ids.length > col;
-  }
+function growTA<T extends Uint32Array | Int32Array | Float64Array | Int8Array>(
+  a: T,
+  n: number,
+  C: new (k: number) => T
+): T {
+  let cap = a.length;
+  while (cap < n) cap *= 2;
+  const b = new C(cap);
+  b.set(a);
+  return b;
+}
 
-  rowLength(row: number): number {
-    const ids = this.rowCellIds[row];
-    return ids !== undefined ? ids.length : 0;
-  }
+function createCompactBigFiller(
+  deps: StirlingS2Dependencies
+): (nn: number, nk: number) => BigNumberType {
+  const { addScalar, multiplyScalar, bignumber } = deps;
+  let d = new U32(4096);
+  let dc = 0;
+  let o = new U32(1024);
+  let l = new Int32Array(1024);
+  let ex = new Float64Array(1024);
+  let sg = new Int8Array(1024);
+  let cc = 0;
+  const rows: number[][] = [];
+  const live = new Map<number, BigNumberType>();
 
-  private ensureCellCapacity(needed: number): void {
-    if (needed <= this.offsets.length) return;
-    let nextCap = this.offsets.length;
-    while (nextCap < needed) nextCap *= 2;
-
-    const nextOffsets = new Uint32Array(nextCap);
-    nextOffsets.set(this.offsets);
-    this.offsets = nextOffsets;
-
-    const nextLengths = new Int32Array(nextCap);
-    nextLengths.set(this.lengths);
-    this.lengths = nextLengths;
-
-    const nextExponents = new Float64Array(nextCap);
-    nextExponents.set(this.exponents);
-    this.exponents = nextExponents;
-
-    const nextSigns = new Int8Array(nextCap);
-    nextSigns.set(this.signs);
-    this.signs = nextSigns;
-  }
-
-  private ensureDigitCapacity(needed: number): void {
-    if (needed <= this.digits.length) return;
-    let nextCap = this.digits.length;
-    while (nextCap < needed) nextCap *= 2;
-    const nextDigits = new Uint32Array(nextCap);
-    nextDigits.set(this.digits);
-    this.digits = nextDigits;
-  }
-
-  store(row: number, col: number, value: BigNumberType): number {
-    const id = this.cellCount++;
-    this.ensureCellCapacity(this.cellCount);
-
-    const d = value.d;
-    if (d === null) {
-      this.offsets[id] = 0;
-      this.lengths[id] = -1;
+  const storeRaw = (
+    r: number,
+    c: number,
+    buf: ArrayLike<number> | null,
+    st = 0,
+    len = -1,
+    e = NaN,
+    s = 1
+  ): void => {
+    const id = cc++;
+    if (cc > o.length) {
+      o = growTA(o, cc, U32);
+      l = growTA(l, cc, Int32Array);
+      ex = growTA(ex, cc, Float64Array);
+      sg = growTA(sg, cc, Int8Array);
+    }
+    if (buf === null || len < 0) {
+      l[id] = -1;
     } else {
-      const len = d.length;
-      const off = this.digitCount;
-      this.ensureDigitCapacity(off + len);
-      this.offsets[id] = off;
-      this.lengths[id] = len;
-      for (let j = 0; j < len; ++j) {
-        this.digits[off + j] = d[j]!;
-      }
-      this.digitCount = off + len;
+      const off = dc;
+      if (off + len > d.length) d = growTA(d, off + len, U32);
+      o[id] = off;
+      l[id] = len;
+      for (let j = 0; j < len; ++j) d[off + j] = buf[st + j]!;
+      dc = off + len;
     }
+    ex[id] = e;
+    sg[id] = Number.isNaN(s) ? 0 : s;
+    (rows[r] ?? (rows[r] = []))[c] = id;
+  };
 
-    this.exponents[id] = value.e;
-    this.signs[id] = Number.isNaN(value.s) ? 0 : value.s;
-
-    let ids = this.rowCellIds[row];
-    if (ids === undefined) {
-      ids = [];
-      this.rowCellIds[row] = ids;
-    }
-    ids[col] = id;
-    return id;
-  }
-
-  retain(row: number, col: number, value: BigNumberType): BigNumberType {
-    const id = this.rowCellIds[row]![col]!;
-    const existing = this.liveCells.get(id);
-    if (existing !== undefined) return existing;
-    this.liveCells.set(id, value);
-    return value;
-  }
-
-  private materialize(id: number, retain: boolean): BigNumberType {
-    const existing = this.liveCells.get(id);
-    if (existing !== undefined) return existing;
-
-    const bn = this.makeZero();
-    const len = this.lengths[id]!;
-    let d: number[] | null;
-    if (len < 0) {
-      d = null;
-    } else {
-      const off = this.offsets[id]!;
-      d = new Array<number>(len);
-      for (let j = 0; j < len; ++j) {
-        d[j] = this.digits[off + j]!;
-      }
-    }
-    const rawSign = this.signs[id]!;
-    const s = rawSign === 0 ? NaN : rawSign;
-    const e = this.exponents[id]!;
-    Object.assign(bn, { d, e, s });
-
-    if (retain) {
-      this.liveCells.set(id, bn);
-    }
+  const mat = (id: number, ret: boolean): BigNumberType => {
+    const prev = live.get(id);
+    if (prev !== undefined) return prev;
+    const bn = bignumber!(0);
+    const len = l[id]!;
+    Object.assign(bn, {
+      d: len < 0 ? null : Array.from(d.subarray(o[id]!, o[id]! + len)),
+      e: ex[id]!,
+      s: sg[id] || NaN,
+    });
+    if (ret) live.set(id, bn);
     return bn;
-  }
+  };
 
-  getForReturn(row: number, col: number): BigNumberType {
-    return this.materialize(this.rowCellIds[row]![col]!, true);
-  }
+  return function fillCompactBig(nn: number, nk: number): BigNumberType {
+    const makeBig = bignumber!;
+    if (rows[nn] && rows[nn].length > nk) return mat(rows[nn][nk]!, true);
+    assertBigTable(nn, nk);
 
-  getForCompute(row: number, col: number): BigNumberType {
-    return this.materialize(this.rowCellIds[row]![col]!, false);
-  }
+    const ctor = makeBig(1).constructor;
+    const cfg = (k: string, def: number): number => {
+      const v: unknown = Reflect.get(ctor, k);
+      return typeof v === 'number' ? v : def;
+    };
+    const prec = mx(1, cfg('precision', 64));
+    const rm = cfg('rounding', 4);
+    const maxE = cfg('maxE', 9e15);
+    const maxWOff = Math.ceil(prec / 7) + 4;
+    let sP = new U32(mx(32, maxWOff + 4));
+    let sS = new U32(mx(32, maxWOff + 4));
+    let rLen = 0;
+    let rE = 0;
+
+    const rnd = (buf: Uint32Array, st: number, len: number, wExp: number, more: boolean): void => {
+      const f0 = d7(buf[st]!);
+      let e = wExp * 7 + f0 - 1;
+      if (f0 + (len - 1) * 7 <= prec && !more) {
+        while (len > 1 && buf[st + len - 1] === 0) --len;
+        rLen = e > maxE ? -1 : len;
+        rE = e > maxE ? NaN : e;
+        return;
+      }
+      const ki = prec <= f0 ? 0 : Math.ceil((prec - f0) / 7);
+      const drop = prec <= f0 ? f0 - prec : 7 - (prec - f0 - (ki - 1) * 7);
+      const scale = 10 ** drop;
+      const w = buf[st + ki]!;
+      const q = fl(w / scale);
+      const kept = q * scale;
+      let rd = 0;
+      if (drop > 0) {
+        const sub = scale / 10;
+        const rem = w - kept;
+        rd = fl(rem / sub);
+        if (rem % sub !== 0) more = true;
+      } else if (ki + 1 < len) {
+        const nw = buf[st + ki + 1]!;
+        rd = fl(nw / 1e6);
+        if (nw % 1e6 !== 0) more = true;
+      }
+      for (let j = ki + (drop > 0 ? 1 : 2); !more && j < len; ++j) if (buf[st + j]) more = true;
+      buf[st + ki] = kept;
+      let nLen = ki + 1;
+      const up =
+        rm < 4
+          ? !(rm & 1) && (rd > 0 || more)
+          : rd > 5 || (rd === 5 && (rm === 4 || rm === 7 || more || (rm === 6 && !!(q & 1))));
+      if (up) {
+        let c = scale;
+        for (let j = ki; j >= 0 && c > 0; --j) {
+          const s = buf[st + j]! + c;
+          buf[st + j] = s >= B7 ? s - B7 : s;
+          c = s >= B7 ? 1 : 0;
+        }
+        if (c > 0) {
+          buf[st] = 1;
+          nLen = 1;
+          e += 1;
+        } else if (d7(buf[st]!) > f0) e += 1;
+      }
+      while (nLen > 1 && buf[st + nLen - 1] === 0) --nLen;
+      rLen = e > maxE ? -1 : nLen;
+      rE = e > maxE ? NaN : e;
+    };
+
+    const hasNZ = (buf: Uint32Array, from: number, to: number): boolean => {
+      for (let j = from; j < to; ++j) if (buf[j]) return true;
+      return false;
+    };
+
+    for (let m = 0; m <= nn; ++m) {
+      const need = Math.min(m, nk) + 1;
+      for (let i = rows[m]?.length ?? 0; i < need; ++i) {
+        if (i === 0 || i === m) {
+          storeRaw(m, i, [i === m ? 1 : 0], 0, 1, 0);
+          continue;
+        }
+        const pr = rows[m - 1]!;
+        const idA = pr[i]!;
+        const idB = pr[i - 1]!;
+        const aLen = l[idA]!;
+        const bLen = l[idB]!;
+        const aE = ex[idA]!;
+        const bE = ex[idB]!;
+        if (
+          live.has(idA) ||
+          live.has(idB) ||
+          sg[idA] !== 1 ||
+          sg[idB] !== 1 ||
+          aE < 0 ||
+          bE < 0 ||
+          (aLen > 0 && !d[o[idA]!])
+        ) {
+          const v = addScalar(multiplyScalar(makeBig(i), mat(idA, false)), mat(idB, false));
+          const bv = isNumber(v) ? makeBig(v) : v;
+          storeRaw(m, i, bv.d, 0, bv.d === null ? -1 : bv.d.length, bv.e, bv.s);
+          continue;
+        }
+        if (aLen < 0 || bLen < 0) {
+          storeRaw(m, i, null);
+          continue;
+        }
+        const aOff = o[idA]!;
+        const bOff = o[idB]!;
+        if (sP.length < aLen + 1) sP = new U32(aLen + 16);
+        let c = 0;
+        for (let j = aLen - 1; j >= 0; --j) {
+          const p = d[aOff + j]! * i + c;
+          sP[j + 1] = p % B7;
+          c = fl(p / B7);
+        }
+        const pSt = c > 0 ? 0 : 1;
+        if (c > 0) sP[0] = c;
+        rnd(sP, pSt, c > 0 ? aLen + 1 : aLen, fl(aE / 7) + (c > 0 ? 1 : 0), false);
+        if (rLen < 0) {
+          storeRaw(m, i, null);
+          continue;
+        }
+        const pLen = rLen;
+        const pW = fl(rE / 7);
+        const bW = fl(bE / 7);
+        const maxW = pW >= bW ? pW : bW;
+        const pMinW = pW - pLen + 1;
+        const bMinW = bW - bLen + 1;
+        const minW = mx(maxW - maxWOff, pMinW <= bMinW ? pMinW : bMinW);
+        const sticky =
+          (pMinW < minW && hasNZ(sP, pSt + mx(0, pW - minW + 1), pSt + pLen)) ||
+          (bMinW < minW && hasNZ(d, bOff + mx(0, bW - minW + 1), bOff + bLen));
+        const span = maxW - minW + 1;
+        if (sS.length < span + 1) sS = new U32(span + 16);
+        c = 0;
+        for (let k = span - 1; k >= 0; --k) {
+          const w = maxW - k;
+          const pi = pW - w;
+          const bi = bW - w;
+          const s =
+            (pi >= 0 && pi < pLen ? sP[pSt + pi]! : 0) +
+            (bi >= 0 && bi < bLen ? d[bOff + bi]! : 0) +
+            c;
+          sS[k + 1] = s >= B7 ? s - B7 : s;
+          c = s >= B7 ? 1 : 0;
+        }
+        const sSt = c > 0 ? 0 : 1;
+        if (c > 0) sS[0] = c;
+        rnd(sS, sSt, c > 0 ? span + 1 : span, maxW + (c > 0 ? 1 : 0), sticky);
+        storeRaw(m, i, rLen < 0 ? null : sS, sSt, rLen, rE);
+      }
+    }
+    return mat(rows[nn]![nk]!, true);
+  };
 }
 
 function buildStirlingS2(
@@ -208,11 +310,10 @@ function buildStirlingS2(
     bignumber,
     larger,
   }: StirlingS2Dependencies,
-  exactDecimalTable: boolean
+  roundedBigFiller?: (nn: number, nk: number) => BigNumberType
 ) {
   const smallCache: NumericValue[][] = [];
   const bigCache: NumericValue[][] = [];
-  let compactBigCache: CompactBigNumberTable | undefined;
   /**
    * The Stirling numbers of the second kind, counts the number of ways to partition
    * a set of n labelled objects into k nonempty unlabelled subsets.
@@ -247,9 +348,9 @@ function buildStirlingS2(
    * rounds to the precision of the call.
    */
   function tableBigInt(n: bigint, k: bigint): bigint {
-    if (k > n) throw new TypeError('k must be less than or equal to n in function stirlingS2');
+    if (k > n) throw new TypeError(ERR_K_GT_N);
     if (k < 0n || n < 0n) {
-      throw new TypeError('Non-negative integer value expected in function stirlingS2');
+      throw new TypeError(ERR_NEG);
     }
     if (k === 0n) return n === 0n ? 1n : 0n;
     if (k === n) return 1n;
@@ -285,8 +386,7 @@ function buildStirlingS2(
   }
 
   function integerArgument(value: NumericValue): bigint {
-    if (!isInteger(value))
-      throw new TypeError('Non-negative integer value expected in function stirlingS2');
+    if (!isInteger(value)) throw new TypeError(ERR_NEG);
     return BigInt(number(value));
   }
 
@@ -301,86 +401,18 @@ function buildStirlingS2(
 
   function table(n: NumericValue, k: NumericValue): NumericValue {
     if (!isInteger(n) || isNegative(n) || !isInteger(k) || isNegative(k)) {
-      throw new TypeError('Non-negative integer value expected in function stirlingS2');
+      throw new TypeError(ERR_NEG);
     }
     if (larger(k, n)) {
-      throw new TypeError('k must be less than or equal to n in function stirlingS2');
+      throw new TypeError(ERR_K_GT_N);
     }
 
     const big = !(isNumber(n) && isNumber(k));
     const nn = number(n);
     const nk = number(k);
-    if (big && exactDecimalTable) return exactBig(nn, nk);
-    if (big) return fillCompactBig(nn, nk);
+    if (big && roundedBigFiller) return roundedBigFiller(nn, nk);
+    if (big) return exactBig(nn, nk);
     return fill(nn, nk, false);
-  }
-
-  function fillCompactBig(nn: number, nk: number): BigNumberType {
-    const makeBig = bignumber!;
-    if (!compactBigCache) {
-      compactBigCache = new CompactBigNumberTable(makeBig);
-    }
-    if (compactBigCache.has(nn, nk)) {
-      return compactBigCache.getForReturn(nn, nk);
-    }
-    assertLoopOrder('stirlingS2', '(n + 1) * (k + 1)', (nn + 1) * (nk + 1), BIG_MAX_ENTRIES);
-    assertAllocSize('stirlingS2', [nn + 1, nk + 1]);
-
-    const colFactors: BigNumberType[] = new Array<BigNumberType>(nk + 1);
-    for (let i = 1; i <= nk; ++i) {
-      colFactors[i] = makeBig(i);
-    }
-
-    let prevRow: (BigNumberType | undefined)[] | undefined;
-    let targetValue: BigNumberType | undefined;
-
-    for (let m = 0; m <= nn; ++m) {
-      const existingLen = compactBigCache.rowLength(m);
-      const neededLen = Math.min(m, nk) + 1;
-      if (existingLen >= neededLen) {
-        prevRow = undefined;
-        continue;
-      }
-
-      const curRow: (BigNumberType | undefined)[] = new Array<BigNumberType | undefined>(neededLen);
-      let startCol = existingLen;
-      if (startCol === 0) {
-        const firstVal = makeBig(m === 0 ? 1 : 0);
-        compactBigCache.store(m, 0, firstVal);
-        curRow[0] = firstVal;
-        startCol = 1;
-      }
-
-      for (let i = startCol; i < neededLen; ++i) {
-        let cellVal: BigNumberType;
-        if (i === m) {
-          cellVal = makeBig(1);
-        } else {
-          const prevSame =
-            prevRow !== undefined && prevRow[i] !== undefined
-              ? prevRow[i]!
-              : compactBigCache.getForCompute(m - 1, i);
-          const prevLeft =
-            prevRow !== undefined && prevRow[i - 1] !== undefined
-              ? prevRow[i - 1]!
-              : compactBigCache.getForCompute(m - 1, i - 1);
-          const computed = addScalar(multiplyScalar(colFactors[i]!, prevSame), prevLeft);
-          cellVal = isNumber(computed) ? makeBig(computed) : computed;
-        }
-        compactBigCache.store(m, i, cellVal);
-        curRow[i] = cellVal;
-      }
-
-      if (m === nn) {
-        targetValue = curRow[nk];
-      }
-      prevRow = curRow;
-    }
-
-    if (targetValue !== undefined) {
-      return compactBigCache.retain(nn, nk, targetValue);
-    }
-    return compactBigCache.getForReturn(nn, nk);
   }
 
   function fill(nn: number, nk: number, big: boolean): NumericValue {
@@ -391,9 +423,10 @@ function buildStirlingS2(
       return cache[nn][nk];
     }
     if (big) {
-      assertLoopOrder('stirlingS2', '(n + 1) * (k + 1)', (nn + 1) * (nk + 1), BIG_MAX_ENTRIES);
+      assertBigTable(nn, nk);
+    } else {
+      assertAllocSize(name, [nn + 1, nk + 1]);
     }
-    assertAllocSize('stirlingS2', [nn + 1, nk + 1]);
     /* A large table is computed row by row and is not kept, so memory stays O(k). */
     if ((nn + 1) * (nk + 1) > (big ? BIG_CACHE_MAX_ENTRIES : CACHE_MAX_ENTRIES)) {
       let prev: NumericValue[] = [make(1)];
@@ -432,12 +465,12 @@ function buildStirlingS2(
 export const createStirlingS2 = /* #__PURE__ */ factory(
   name,
   dependencies,
-  (deps: StirlingS2Dependencies) => buildStirlingS2(deps, true)
+  (deps: StirlingS2Dependencies) => buildStirlingS2(deps)
 );
 
 /** Build a Stirling table whose decimal steps round at the selected working precision. */
 export const createRoundedStirlingS2 = /* #__PURE__ */ factory(
   name,
   dependencies,
-  (deps: StirlingS2Dependencies) => buildStirlingS2(deps, false)
+  (deps: StirlingS2Dependencies) => buildStirlingS2(deps, createCompactBigFiller(deps))
 );
