@@ -903,11 +903,7 @@ it('matches mathjs 15.3.0 on every seeded random* signature key', () => {
     const label = `${entry.name}(${entry.key})`;
     expect(oracleSignature(Reflect.get(oracle, entry.name), oracleArgs), label).toBe(entry.key);
     const outcomes = [oracle, named, instance].map((surface, index) =>
-      call(
-        surface,
-        entry.name,
-        index === 0 ? oracleArgs : entry.args(sweepLib(surface))
-      )
+      call(surface, entry.name, index === 0 ? oracleArgs : entry.args(sweepLib(surface)))
     );
     expect(outcomes[1], label).toEqual({ ...outcomes[0], signature: undefined });
     expect(outcomes[2], label).toEqual({ ...outcomes[0], signature: undefined });
