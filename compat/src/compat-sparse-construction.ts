@@ -67,7 +67,8 @@ export function withSparseConstructorTolerance<T extends new (...args: never[]) 
   ctor: T,
   readTolerances: ReadTolerances,
   convert?: (value: unknown) => unknown,
-  useBase = false
+  useBase = false,
+  matrix?: new () => object
 ): T {
   return withMatrixOwnership(
     ctor,
@@ -75,7 +76,8 @@ export function withSparseConstructorTolerance<T extends new (...args: never[]) 
       if (args.length <= 2) prepareSparseData(args, args[1], readTolerances);
       return withSparseBignumber(convert, () => Reflect.construct(target, args, newTarget));
     },
-    useBase
+    useBase,
+    matrix
   );
 }
 

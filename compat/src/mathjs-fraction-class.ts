@@ -48,11 +48,16 @@ export function installMathjsFractionClass(): MathjsFractionConstructor {
     writable: true,
     configurable: true,
   });
-  Object.defineProperty(proto, Symbol.for('mathts.core.Fraction'), {
+  // mathjs `getOwnPropertyNames(Fraction.prototype)` is the fraction.js prototype
+  // plus `type` / `isFraction` / `toJSON`. Kernel accessors and the core brand
+  // stay reachable, on the object behind that prototype, so they are not own names.
+  const kernelProto = Object.create(Object.getPrototypeOf(proto) as object);
+  Object.setPrototypeOf(proto, kernelProto);
+  Object.defineProperty(kernelProto, Symbol.for('mathts.core.Fraction'), {
     value: true,
     configurable: true,
   });
-  Object.defineProperty(proto, 'numerator', {
+  Object.defineProperty(kernelProto, 'numerator', {
     configurable: true,
     get(this: MathjsFraction): bigint {
       const s = typeof this.s === 'bigint' ? this.s : BigInt(this.s);
@@ -60,7 +65,7 @@ export function installMathjsFractionClass(): MathjsFractionConstructor {
       return s < 0n ? -n : n;
     },
   });
-  Object.defineProperty(proto, 'denominator', {
+  Object.defineProperty(kernelProto, 'denominator', {
     configurable: true,
     get(this: MathjsFraction): bigint {
       return typeof this.d === 'bigint' ? this.d : BigInt(this.d);
@@ -88,7 +93,7 @@ export function installMathjsFractionClass(): MathjsFractionConstructor {
       }
     },
   });
-  Object.defineProperty(proto, 'multiply', {
+  Object.defineProperty(kernelProto, 'multiply', {
     configurable: true,
     value: function (this: MathjsFraction, y: unknown): MathjsFraction {
       return this.mul(y as ConstructorParameters<typeof FractionJS>[0]) as MathjsFraction;

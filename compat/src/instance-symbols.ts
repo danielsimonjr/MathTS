@@ -345,6 +345,8 @@ export const instanceSymbols: TypedNodeConstructors &
   isDenseMatrix: (value: unknown) => isDenseMatrix(value) || checks.isDenseMatrix(value),
   isSparseMatrix: (value: unknown) => isSparseMatrix(value) || checks.isSparseMatrix(value),
   isCollection: (value: unknown) =>
-    checks.isArray(value) || value instanceof compatMatrixConstructors.Matrix,
+    checks.isArray(value) ||
+    checks.isMatrix(value) ||
+    value instanceof compatMatrixConstructors.Matrix,
   isObjectWrappingMap,
 };

@@ -1079,7 +1079,176 @@ Object.defineProperty(CompatBigNumber, 'name', { value: 'Decimal', configurable:
 installDecimalMethodAliases(decimalPrototype);
 factory_compatBridge.installDecimalTranscendentals(CompatBigNumber);
 
-export { CompatBigNumber as BigNumber };
+/**
+ * mathjs `Decimal.clone` returns a function whose `[[Prototype]]` is
+ * `Function.prototype` and whose `prototype` property is writable. A class
+ * keeps the parent constructor on its chain and a non-writable `prototype`.
+ * The shell copies the class's own static descriptors and constructs the class.
+ */
+/** Own static order of mathjs 15.3.0 `Decimal.clone`, after `length`, `name`, and `prototype`. */
+const DECIMAL_STATIC_ORDER = [
+  'ROUND_UP',
+  'ROUND_DOWN',
+  'ROUND_CEIL',
+  'ROUND_FLOOR',
+  'ROUND_HALF_UP',
+  'ROUND_HALF_DOWN',
+  'ROUND_HALF_EVEN',
+  'ROUND_HALF_CEIL',
+  'ROUND_HALF_FLOOR',
+  'EUCLID',
+  'set',
+  'config',
+  'clone',
+  'isDecimal',
+  'abs',
+  'acos',
+  'acosh',
+  'add',
+  'asin',
+  'asinh',
+  'atan',
+  'atanh',
+  'atan2',
+  'cbrt',
+  'ceil',
+  'clamp',
+  'cos',
+  'cosh',
+  'div',
+  'exp',
+  'floor',
+  'hypot',
+  'ln',
+  'log',
+  'log10',
+  'log2',
+  'max',
+  'min',
+  'mod',
+  'mul',
+  'pow',
+  'random',
+  'round',
+  'sign',
+  'sin',
+  'sinh',
+  'sqrt',
+  'sub',
+  'sum',
+  'tan',
+  'tanh',
+  'trunc',
+  'precision',
+  'rounding',
+  'toExpNeg',
+  'toExpPos',
+  'maxE',
+  'minE',
+  'modulo',
+  'crypto',
+  'fromJSON',
+] as const;
+
+function objectPrototype(value: object): object | null {
+  const parent: unknown = Object.getPrototypeOf(value);
+  if (typeof parent === 'object' || typeof parent === 'function') return parent;
+  return null;
+}
+
+function decimalStaticDescriptor(Ctor: object, key: string): PropertyDescriptor | undefined {
+  let owner: object | null = Ctor;
+  while (owner !== null && owner !== Function.prototype) {
+    if (Object.prototype.hasOwnProperty.call(owner, key)) {
+      return Object.getOwnPropertyDescriptor(owner, key);
+    }
+    owner = objectPrototype(owner);
+  }
+  return undefined;
+}
+
+function isPublishedDecimal(value: object): value is typeof CompatBigNumber {
+  return (
+    typeof Reflect.get(value, 'sqrt') === 'function' &&
+    typeof Reflect.get(value, 'atan2') === 'function'
+  );
+}
+
+export function exposeDecimalConstructor(Ctor: typeof CompatBigNumber): typeof CompatBigNumber {
+  function Decimal(value?: ConstructorParameters<typeof CompatBigNumber>[0]): CompatBigNumber {
+    const args = arguments.length === 0 ? [] : [value];
+    if (!new.target) return Reflect.construct(Decimal, args) as CompatBigNumber;
+    const target = new.target === Decimal ? Ctor : new.target;
+    return Reflect.construct(Ctor, args, target) as CompatBigNumber;
+  }
+  for (const key of DECIMAL_STATIC_ORDER) {
+    const descriptor = decimalStaticDescriptor(Ctor, key);
+    if (!descriptor) continue;
+    Object.defineProperty(Decimal, key, { ...descriptor, enumerable: true });
+  }
+  Decimal.prototype = Ctor.prototype;
+  // Native decimal helpers (fromNumber, ln2At, …) are not part of the mathjs
+  // static list. Keep them off the own-name list, one step above Function.prototype.
+  const nativeStatics = Object.create(Function.prototype);
+  let owner: object | null = Ctor;
+  while (owner !== null && owner !== Function.prototype) {
+    for (const key of Reflect.ownKeys(owner)) {
+      if (key === 'prototype' || key === 'length' || key === 'name') continue;
+      if (Object.hasOwn(Decimal, key) || Object.hasOwn(nativeStatics, key)) continue;
+      const descriptor = Object.getOwnPropertyDescriptor(owner, key);
+      if (descriptor) Object.defineProperty(nativeStatics, key, descriptor);
+    }
+    owner = objectPrototype(owner);
+  }
+  Object.setPrototypeOf(Decimal, nativeStatics);
+  const shell = Decimal;
+  if (!isPublishedDecimal(shell)) {
+    throw new Error('BigNumber constructor is missing Decimal statics');
+  }
+  const published = shell;
+  const syncedSettings = new Set<string>([
+    'precision',
+    'rounding',
+    'toExpNeg',
+    'toExpPos',
+    'maxE',
+    'minE',
+    'modulo',
+    'crypto',
+  ]);
+  // Decimal.js reads these fields on the class. The public constructor is the shell, and
+  // mathjs stores them as writable data properties, so a set on the shell updates the class.
+  const exposed = new Proxy(published, {
+    set(target, key, value, receiver) {
+      const wrote = Reflect.set(target, key, value, receiver);
+      if (wrote && typeof key === 'string' && syncedSettings.has(key)) {
+        Object.defineProperty(Ctor, key, {
+          configurable: true,
+          enumerable: true,
+          writable: true,
+          value,
+        });
+      }
+      return wrote;
+    },
+  });
+  if (!isPublishedDecimal(exposed)) {
+    throw new Error('BigNumber constructor is missing Decimal statics');
+  }
+  const constructorDescriptor = Object.getOwnPropertyDescriptor(Ctor.prototype, 'constructor');
+  if (constructorDescriptor) {
+    Object.defineProperty(Ctor.prototype, 'constructor', {
+      ...constructorDescriptor,
+      value: exposed,
+    });
+  }
+  return exposed;
+}
+
+/** Instance type of the public BigNumber constructor. The value is a function shell. */
+export type BigNumber = CompatBigNumber;
+
+export const BigNumber = /* #__PURE__ */ exposeDecimalConstructor(CompatBigNumber);
 
 /** Constructor type for compat decimal normalization (#1780). */
 export type CompatDecimalBigNumberCtor = new (

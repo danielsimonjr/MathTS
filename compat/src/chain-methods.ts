@@ -28,10 +28,6 @@ export function chainify(
           ' cannot match rest parameter between chain value and additional arguments.'
       );
     }
-    const implementation = sigObject?.implementation;
-    if (implementation) {
-      return wrap(implementation.apply(fn, args));
-    }
   }
   return wrap(fn.apply(fn, args));
 }

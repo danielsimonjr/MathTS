@@ -24,6 +24,12 @@ function callMethod(value: object, name: string, args: unknown[]): unknown {
   return Reflect.apply(method, value, args);
 }
 
+function instanceOf(value: object, api: object, name: string): boolean {
+  const ctor = Reflect.get(api, name);
+  if (typeof ctor !== 'function') throw new TypeError(`${name} is not a constructor`);
+  return value instanceof ctor;
+}
+
 const pairs: [object, object][] = [
   [compat, mathjs],
   [compat.create(compat.all), mathjs.create(mathjs.all)],
@@ -107,6 +113,78 @@ describe('constructor and prototype reflection (#2432)', () => {
       expect(JSON.parse(JSON.stringify(left))).toEqual(JSON.parse(JSON.stringify(right)));
       expect(Object.getOwnPropertyNames(sumLeft)).toEqual(Object.getOwnPropertyNames(sumRight));
     }
+  });
+
+  it('DenseMatrix and SparseMatrix prototypes inherit Matrix.prototype', () => {
+    const surfaces: [object, object][] = [
+      [compat, mathjs],
+      [compat.default, mathjs],
+      [compat.create(compat.all), mathjs.create(mathjs.all)],
+    ];
+    for (const [actual, expected] of surfaces) {
+      for (const name of ['DenseMatrix', 'SparseMatrix']) {
+        const left = Reflect.get(actual, name);
+        const right = Reflect.get(expected, name);
+        const leftMatrix = Reflect.get(actual, 'Matrix');
+        const rightMatrix = Reflect.get(expected, 'Matrix');
+        expect(Object.getPrototypeOf(Reflect.get(left, 'prototype'))).toBe(
+          Reflect.get(leftMatrix, 'prototype')
+        );
+        expect(Object.getPrototypeOf(Reflect.get(right, 'prototype'))).toBe(
+          Reflect.get(rightMatrix, 'prototype')
+        );
+        expect(Object.getOwnPropertyNames(Reflect.get(left, 'prototype'))).toEqual(
+          Object.getOwnPropertyNames(Reflect.get(right, 'prototype'))
+        );
+      }
+    }
+  });
+
+  it('a matrix from one factory is not an instance of another factory Matrix', () => {
+    const left = compat.create(compat.all);
+    const right = compat.create(compat.all);
+    const mathLeft = mathjs.create(mathjs.all);
+    const mathRight = mathjs.create(mathjs.all);
+    const dense = construct(left, 'DenseMatrix', [
+      [
+        [1, 2],
+        [3, 4],
+      ],
+    ]);
+    const sparse = construct(left, 'SparseMatrix', [
+      [
+        [1, 0],
+        [0, 2],
+      ],
+    ]);
+    const oracleDense = construct(mathLeft, 'DenseMatrix', [
+      [
+        [1, 2],
+        [3, 4],
+      ],
+    ]);
+    const oracleSparse = construct(mathLeft, 'SparseMatrix', [
+      [
+        [1, 0],
+        [0, 2],
+      ],
+    ]);
+    expect(instanceOf(dense, left, 'Matrix')).toBe(instanceOf(oracleDense, mathLeft, 'Matrix'));
+    expect(instanceOf(dense, right, 'Matrix')).toBe(instanceOf(oracleDense, mathRight, 'Matrix'));
+    expect(instanceOf(dense, right, 'DenseMatrix')).toBe(
+      instanceOf(oracleDense, mathRight, 'DenseMatrix')
+    );
+    expect(instanceOf(sparse, right, 'Matrix')).toBe(instanceOf(oracleSparse, mathRight, 'Matrix'));
+    expect(instanceOf(sparse, right, 'SparseMatrix')).toBe(
+      instanceOf(oracleSparse, mathRight, 'SparseMatrix')
+    );
+    const built = call(left, 'matrix', [[[1]]]);
+    const oracleBuilt = call(mathLeft, 'matrix', [[[1]]]);
+    if (typeof built !== 'object' || built === null) throw new TypeError('matrix');
+    if (typeof oracleBuilt !== 'object' || oracleBuilt === null) throw new TypeError('matrix');
+    expect(instanceOf(built, right, 'Matrix')).toBe(instanceOf(oracleBuilt, mathRight, 'Matrix'));
+    expect(instanceOf(dense, left, 'DenseMatrix')).toBe(true);
+    expect(callMethod(dense, 'toArray', [])).toEqual(callMethod(oracleDense, 'toArray', []));
   });
 
   it('ConstantNode and Complex already match mathjs', () => {

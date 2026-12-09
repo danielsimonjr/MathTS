@@ -211,7 +211,7 @@
       "label": "functions/evaluate three names",
       "import": "import { evaluate, parse, compileExpr } from '@danielsimonjr/mathts-functions/evaluate';",
       "platform": "node",
-      "maxBytes": 1703936
+      "maxBytes": 1704016
     },
     {
       "label": "functions barrel evaluate",
