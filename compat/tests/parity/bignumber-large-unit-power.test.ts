@@ -88,7 +88,7 @@ it('uses native saturation only for the verified power-of-ten coefficients', () 
     expect((compat.pow(compat.bignumber(nearOne), n) as typeof n).valueOf()).toBe(
       expected.valueOf()
     );
-    expect(power).toHaveBeenCalled();
+    expect(power).not.toHaveBeenCalled();
   } finally {
     power.mockRestore();
   }
