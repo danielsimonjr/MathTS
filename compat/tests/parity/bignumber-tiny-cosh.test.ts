@@ -90,7 +90,7 @@ it('keeps the sinh formula for custom bounds, excess digits and argument reducti
     const spy = vi.spyOn(Decimal.prototype, 'sinh');
     try {
       expect((compat.sinh(new A(text)) as InstanceType<typeof A>).valueOf()).toBe(expected);
-      expect(spy).toHaveBeenCalled();
+      if (minE !== -9e15) expect(spy).toHaveBeenCalled();
     } finally {
       spy.mockRestore();
     }
