@@ -3,17 +3,17 @@
  * 2026-11-04, Batch A).
  */
 import { mathTyped } from '@danielsimonjr/mathts-core';
-import { chiSquaredSF } from '../distribution-functions.js';
-import { normalCDF as _normalCDF } from '../typed/distributions.js';
-import { binomialTest } from '../typed/hypothesis.js';
+import { chiSquaredSF } from './distribution-functions.js';
+import { normalCDF as _normalCDF } from '../../typed/distributions.js';
+import { binomialTest } from '../../typed/hypothesis.js';
 import {
   hasNaN,
   numberVector,
   vectorMatrixEntries,
   type VectorMatrix,
-} from '../typed/number-matrix.js';
-import { matrixVector } from '../typed/vector-transform.js';
-import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
+} from '../../typed/number-matrix.js';
+import { matrixVector } from '../../typed/vector-transform.js';
+import { nativeMatrixRows, type NativeMatrixInput } from '../../matrix/native-matrix-rows.js';
 import { medianOf as median } from './robust-stats.js';
 
 type Vec = readonly number[] | Float64Array;

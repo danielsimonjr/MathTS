@@ -6,7 +6,7 @@ import {
   theilSen,
   siegelSlopes,
   partialCorrelation,
-} from '../src/stats/robust-stats.js';
+} from '../src/native/stats/robust-stats.js';
 
 describe('pmean', () => {
   it('reproduces power, geometric and harmonic means', () => {
@@ -66,7 +66,7 @@ describe('partialCorrelation', () => {
 
 describe('robust-stats small samples', () => {
   it('gstd / gzscore throw RangeError when n <= ddof', async () => {
-    const m = await import('../src/stats/robust-stats.js');
+    const m = await import('../src/native/stats/robust-stats.js');
     expect(() => m.gstd([2])).toThrow(RangeError);
     expect(() => m.gzscore([2])).toThrow(RangeError);
     expect(m.gstd([2], { ddof: 0 })).toBeCloseTo(1, 12);

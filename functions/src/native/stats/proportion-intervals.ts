@@ -5,8 +5,8 @@
  * - `newcombePairedInterval`: Newcombe (1998) method 10 for a paired difference.
  * - `cohensKappa`: Cohen's kappa for a square agreement matrix.
  */
-import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
-import { normalQuantile } from '../distribution-functions.js';
+import { nativeMatrixRows, type NativeMatrixInput } from '../../matrix/native-matrix-rows.js';
+import { normalQuantile } from './distribution-functions.js';
 import { notSquareError } from '@danielsimonjr/mathts-core/internal';
 
 /**

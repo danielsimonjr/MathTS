@@ -1,4 +1,4 @@
-import type { VectorMatrix } from './typed/number-matrix.js';
+import type { VectorMatrix } from '../../typed/number-matrix.js';
 import { mathTyped } from '@danielsimonjr/mathts-core';
 /**
  * Ordinary least-squares regression (Wave D / regression primitives).
@@ -14,7 +14,7 @@ import {
   sumSquaredDeviations,
 } from '@danielsimonjr/mathts-core';
 import { studentTTwoSidedP } from './distribution-functions.js';
-import { numberVector } from './typed/number-matrix.js';
+import { numberVector } from '../../typed/number-matrix.js';
 
 type Vec = readonly number[] | Float64Array;
 

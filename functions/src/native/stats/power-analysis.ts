@@ -10,7 +10,7 @@
  * duplicated. Matches `statsmodels.stats.power.tt_ind_solve_power` (equal
  * group sizes, `ratio=1`).
  */
-import { studentTQuantile } from '../distribution-functions.js';
+import { studentTQuantile } from './distribution-functions.js';
 import { noncentralTCDF } from './inference-extra2.js';
 
 /** Alternative hypothesis direction. */

@@ -4,7 +4,7 @@
 import { decompositionInputToNestedArray } from '@danielsimonjr/mathts-matrix';
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import { divideByScale, scaleForVariance } from '@danielsimonjr/mathts-core';
-import { hasNaN, numberVector, type VectorMatrix } from '../typed/number-matrix.js';
+import { hasNaN, numberVector, type VectorMatrix } from '../../typed/number-matrix.js';
 type Vec = readonly number[] | Float64Array | VectorMatrix;
 
 const meanOf = (a: number[]): number => a.reduce((s, v) => s + v, 0) / a.length;

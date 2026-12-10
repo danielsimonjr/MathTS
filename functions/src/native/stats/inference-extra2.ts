@@ -9,12 +9,12 @@
  * duplicated: only the mixture weighting is new.
  */
 import { mathTyped } from '@danielsimonjr/mathts-core';
-import { numberVector, type VectorMatrix } from '../typed/number-matrix.js';
-import { prefixedDomainError } from '../utils/domain-error.js';
-import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
-import { chiSquaredCDF, chiSquaredSF, fCDF } from '../distribution-functions.js';
-import { chiSquaredDist, normalDist } from '../typed/dist-objects.js';
-import { besselIScalar } from '../wasm/special/scalars.js';
+import { numberVector, type VectorMatrix } from '../../typed/number-matrix.js';
+import { prefixedDomainError } from '../../utils/domain-error.js';
+import { nativeMatrixRows, type NativeMatrixInput } from '../../matrix/native-matrix-rows.js';
+import { chiSquaredCDF, chiSquaredSF, fCDF } from './distribution-functions.js';
+import { chiSquaredDist, normalDist } from '../../typed/dist-objects.js';
+import { besselIScalar } from '../../wasm/special/scalars.js';
 
 const TWO_PI = 2 * Math.PI;
 
