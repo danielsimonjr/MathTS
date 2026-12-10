@@ -5,7 +5,7 @@ import {
   spheroidalCharacteristic,
   spheroidalAngular,
   spheroidalRadial,
-} from '../src/special/spheroidal.js';
+} from '../src/native/special/spheroidal.js';
 
 describe('ferrersP (associated Legendre)', () => {
   it('P_0^0 = 1', () => {

@@ -1,4 +1,4 @@
-import { prefixedDomainError } from '../utils/domain-error.js';
+import { prefixedDomainError } from '../../utils/domain-error.js';
 /**
  * Jacobi elliptic functions sn, cn, dn.
  *

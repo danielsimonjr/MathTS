@@ -17,7 +17,7 @@
  */
 
 import { mathTyped } from '@danielsimonjr/mathts-core';
-import { vectorCoordinates, type ScientificVector } from '../typed/number-matrix.js';
+import { vectorCoordinates, type ScientificVector } from '../../typed/number-matrix.js';
 
 /** Hard cap on the number of series terms accumulated. */
 const MAX_TERMS = 500;

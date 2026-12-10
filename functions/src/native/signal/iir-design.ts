@@ -31,7 +31,7 @@ import {
 } from '../../signal-filter-extra.js';
 import { lfilter } from '../../signal-filter-extra.js';
 import { ellipticKScalar } from '../../wasm/special/scalars.js';
-import { jacobiCN, jacobiDN, jacobiSN } from '../../special/jacobi-elliptic.js';
+import { jacobiCN, jacobiDN, jacobiSN } from '../special/jacobi-elliptic.js';
 import {
   matrixVector,
   vectorResult,

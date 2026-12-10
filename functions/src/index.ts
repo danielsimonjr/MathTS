@@ -682,54 +682,6 @@ export { rfft, irfft, fftshift, ifftshift, fftfreq, rfftfreq, fftn } from './sig
 // cross-package type resolution (the package-name re-export poisoned this
 // module's export list for consumers).
 
-// Phase 5 Task 1 — hypergeometric master functions (0F1/1F1/2F1) + the
-// generic pFq series engine they delegate to.
-export { hyp0f1, hyp1f1, hyp2f1, pFq } from './special/hypergeometric.js';
-
-// Phase 5 Task 2 — polygamma/trigamma (higher derivatives of digamma) plus
-// the Jacobi/Gegenbauer orthogonal polynomials, generalizing the existing
-// Chebyshev/Hermite/Laguerre/Legendre family.
-export { polygamma, trigamma, jacobiP, gegenbauerC } from './special/polygamma-orthopoly.js';
-
-// Phase 5 Task 3 — Jacobi elliptic functions sn/cn/dn (AGM/descending-Landen;
-// parameter m = k^2), the elliptic *functions* complementing the existing
-// elliptic *integrals*, plus rootsLegendre(n) (Gauss-Legendre quadrature
-// nodes/weights via Newton refinement) for custom-order quadrature.
-export { jacobiSN, jacobiCN, jacobiDN } from './special/jacobi-elliptic.js';
-
-// Niche special functions — polylogarithm (|z| < 1 series), Struve H/L,
-// Kelvin ber/bei (order 0), and the Barnes G-function (real z > 0).
-export { polylog, struveH, struveL, kelvinBer, kelvinBei, barnesG } from './special/niche.js';
-
-// Advanced niche special functions — the Riemann–Siegel Z-function, the Lerch
-// transcendent Φ(z,s,a) (|z| < 1 series), the parabolic-cylinder function
-// D_ν(x), and the regular/irregular Coulomb wave functions F_L/G_L(η,ρ).
-export {
-  siegelZ,
-  riemannSiegelZ,
-  lerchPhi,
-  parabolicCylinderD,
-  coulombF,
-  coulombG,
-  coulombFG,
-} from './special/wave-functions.js';
-export type { CoulombFG } from './special/wave-functions.js';
-
-// Mathieu functions — characteristic values a_n(q)/b_n(q) and the 2π-periodic
-// angular functions ce_n(x,q)/se_n(x,q), via the symmetric-tridiagonal
-// eigenvalue problem for the Fourier coefficients (reuses matrix `eig`).
-export { mathieuA, mathieuB, mathieuCe, mathieuSe } from './special/mathieu.js';
-
-// Spheroidal wave functions — prolate angular characteristic values λ_mn(c)
-// and S_mn(c, η) / R_mn^{(1)}(c, ξ) via the associated-Legendre expansion.
-export {
-  spheroidalLambda,
-  spheroidalCharacteristic,
-  spheroidalAngular,
-  spheroidalRadial,
-  ferrersP,
-} from './special/spheroidal.js';
-
 // Phase 8 Task 1 — graph traversal (bfs/dfs), all-pairs Floyd-Warshall,
 // single-source Bellman-Ford (negative-weight/cycle-aware), and
 // closeness/harmonic centrality, complementing the existing Dijkstra
@@ -805,31 +757,6 @@ export type {
   PinvOptions,
   EigOptions,
 } from '@danielsimonjr/mathts-matrix';
-
-// Gap-analysis 2026-11-04 Batch B — special functions (erf/Dawson, exponential integrals, spherical Bessel, angular momentum, zeta family).
-export { erfinv, erfcinv, erfcx, dawson } from './special/erf-extra.js';
-export { expIntegralE1, expn, sinhIntegral, coshIntegral } from './special/exp-integrals.js';
-export {
-  sphericalBesselJ,
-  sphericalBesselY,
-  sphericalBesselI,
-  sphericalBesselK,
-  hankelH1,
-  hankelH2,
-  besselJZeros,
-} from './special/spherical-bessel.js';
-export {
-  wigner3j,
-  clebschGordan,
-  wigner6j,
-  sphericalHarmonic,
-} from './special/angular-momentum.js';
-export {
-  hurwitzZeta,
-  dirichletEta,
-  bernoulliPolynomial,
-  eulerPolynomial,
-} from './special/zeta-extra.js';
 
 // Gap-analysis 2026-11-04 Batch C — numerical methods (global optimizers, constrained, Gauss nodes, quadrature, finite differences).
 

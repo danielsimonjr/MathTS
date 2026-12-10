@@ -22,12 +22,12 @@ import {
   sphericalBesselK,
   sphericalBesselY,
   besselJZeros,
-} from '../src/special/spherical-bessel.js';
-import { polygamma, jacobiP, gegenbauerC } from '../src/special/polygamma-orthopoly.js';
-import { ferrersP } from '../src/special/spheroidal.js';
-import { sphericalHarmonic } from '../src/special/angular-momentum.js';
-import { expn } from '../src/special/exp-integrals.js';
-import { siegelZ } from '../src/special/wave-functions.js';
+} from '../src/native/special/spherical-bessel.js';
+import { polygamma, jacobiP, gegenbauerC } from '../src/native/special/polygamma-orthopoly.js';
+import { ferrersP } from '../src/native/special/spheroidal.js';
+import { sphericalHarmonic } from '../src/native/special/angular-momentum.js';
+import { expn } from '../src/native/special/exp-integrals.js';
+import { siegelZ } from '../src/native/special/wave-functions.js';
 import { zipfPMF } from '../src/native/stats/distributions-extra.js';
 import { binomialTest } from '../src/typed/hypothesis.js';
 import { rootsLegendre } from '../src/native/numeric/gauss-nodes.js';
@@ -37,7 +37,7 @@ import {
   rootsJacobi,
   gaussHermiteIntegrate,
 } from '../src/native/numeric/gauss-nodes-extra.js';
-import { mathieuA, mathieuB, mathieuCe, mathieuSe } from '../src/special/mathieu.js';
+import { mathieuA, mathieuB, mathieuCe, mathieuSe } from '../src/native/special/mathieu.js';
 import { discreteLog } from '../src/numbertheory/extra.js';
 import { gaussQuad } from '../src/typed/integration.js';
 import { workerKernel } from '../src/typed/worker-kernels.js';

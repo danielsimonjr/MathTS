@@ -8,7 +8,7 @@
 
 import { Complex } from '@danielsimonjr/mathts-core';
 import { ferrersP } from './spheroidal.js';
-import { MAX_FERRERS_ORDER, assertLoopOrder } from '../utils/limits.js';
+import { MAX_FERRERS_ORDER, assertLoopOrder } from '../../utils/limits.js';
 
 function assertHalfInteger(value: number, name: string): void {
   if (!Number.isFinite(value) || !Number.isInteger(2 * value)) {

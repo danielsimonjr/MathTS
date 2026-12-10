@@ -13,7 +13,7 @@
  */
 
 import { eig } from '@danielsimonjr/mathts-matrix';
-import { assertLoopOrder, MAX_FERRERS_ORDER } from '../utils/limits.js';
+import { assertLoopOrder, MAX_FERRERS_ORDER } from '../../utils/limits.js';
 
 type f64 = number;
 

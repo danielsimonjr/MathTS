@@ -9,8 +9,8 @@
  * Scalar kernels only (number in, number out).
  */
 
-import { normalQuantile } from '../native/stats/distribution-functions.js';
-import { erfcScalar } from '../wasm/special/scalars.js';
+import { normalQuantile } from '../stats/distribution-functions.js';
+import { erfcScalar } from '../../wasm/special/scalars.js';
 
 const SQRT_PI = Math.sqrt(Math.PI);
 const TWO_OVER_SQRT_PI = 2 / SQRT_PI;

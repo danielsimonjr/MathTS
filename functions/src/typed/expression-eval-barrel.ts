@@ -108,7 +108,7 @@ export { typedSpecial } from './special.js';
 export * from './distributions.js';
 export { mvnPdf } from '../native/stats/mvn.js';
 export { dirichletPdf } from '../native/stats/multivariate-sampling.js';
-export { pFq } from '../special/hypergeometric.js';
+export { pFq } from '../native/special/hypergeometric.js';
 export { typedDistributions } from './distributions.js';
 export { workerKernel } from './worker-kernels.js';
 

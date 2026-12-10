@@ -7,8 +7,8 @@
  */
 
 import { Complex } from '@danielsimonjr/mathts-core';
-import { besselJ, besselY } from '../typed/special.js';
-import { assertLoopOrder, MAX_SPHERICAL_BESSEL_ORDER } from '../utils/limits.js';
+import { besselJ, besselY } from '../../typed/special.js';
+import { assertLoopOrder, MAX_SPHERICAL_BESSEL_ORDER } from '../../utils/limits.js';
 
 /** Largest `k * max(1, |nu|)` that `besselJZeros` accepts (the cost grows with this product). */
 const MAX_ZEROS_WORK = 100_000_000;
