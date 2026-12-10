@@ -15,7 +15,7 @@
  * @packageDocumentation
  */
 
-import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
+import { nativeMatrixRows, type NativeMatrixInput } from '../../matrix/native-matrix-rows.js';
 import { delaunay } from './delaunay.js';
 import { circumcircle } from './circumcircle.js';
 

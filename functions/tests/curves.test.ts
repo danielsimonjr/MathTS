@@ -8,7 +8,7 @@ import {
   catmullRom,
   arcLength,
   curvature,
-} from '../src/geometry/curves.js';
+} from '../src/native/geometry/curves.js';
 
 describe('geometry curves', () => {
   it('douglasPeucker simplifies the reference polyline', () => {
@@ -139,7 +139,7 @@ describe('geometry curves', () => {
 
 describe('arcLength reversed bounds', () => {
   it('is non-negative for a > b', async () => {
-    const { arcLength } = await import('../src/geometry/curves.js');
+    const { arcLength } = await import('../src/native/geometry/curves.js');
     expect(arcLength((t) => [t, 0], 1, 0)).toBeCloseTo(1, 8);
   });
 });

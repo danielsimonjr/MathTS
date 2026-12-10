@@ -15,8 +15,8 @@
  * @packageDocumentation
  */
 
-import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
-import { convexHull3D } from '../typed/geometry.js';
+import { nativeMatrixRows, type NativeMatrixInput } from '../../matrix/native-matrix-rows.js';
+import { convexHull3D } from '../../typed/geometry.js';
 
 /** Structured spherical-Voronoi result (mirrors `scipy.spatial.SphericalVoronoi`). */
 export interface SphericalVoronoiResult {

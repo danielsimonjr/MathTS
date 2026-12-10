@@ -8,11 +8,11 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { voronoi } from '../src/geometry/voronoi.js';
-import { alphaShape } from '../src/geometry/alpha-shape.js';
-import { circumcircle } from '../src/geometry/circumcircle.js';
-import { sphericalVoronoi } from '../src/geometry/spherical-voronoi.js';
-import { delaunay } from '../src/geometry/delaunay.js';
+import { voronoi } from '../src/native/geometry/voronoi.js';
+import { alphaShape } from '../src/native/geometry/alpha-shape.js';
+import { circumcircle } from '../src/native/geometry/circumcircle.js';
+import { sphericalVoronoi } from '../src/native/geometry/spherical-voronoi.js';
+import { delaunay } from '../src/native/geometry/delaunay.js';
 
 const RANDOM20_2D = [
   [0.08564916714362436, 0.2368105065960997],

@@ -677,78 +677,6 @@ export { firwin, butter, lfilter, lfilterZi, filtfilt } from './signal-filter-ex
 // Phase 6 Task 1 — numpy.fft-style helpers (rfft/irfft, fftshift/ifftshift, fftfreq/rfftfreq, fftn).
 export { rfft, irfft, fftshift, ifftshift, fftfreq, rfftfreq, fftn } from './signal/fft-helpers.js';
 
-// Geodesy and vector slerp.
-export { haversine, EARTH_RADIUS_KM, slerp } from './geometry-extra.js';
-
-// Quaternion algebra and rotation conversions (one module, one convention).
-export {
-  quaternionMultiply,
-  quaternionConjugate,
-  quaternionNormalize,
-  quaternionInverse,
-  quaternionFromAxisAngle,
-  quaternionRotate,
-  quaternionToRotationMatrix,
-  quaternionSlerp,
-  quaternionToEuler,
-  quaternionLog,
-  quaternionExp,
-  quaternionPow,
-  quaternionToAxisAngle,
-  quaternionFromRotationMatrix,
-  quaternionFromEuler,
-} from './geometry/quaternion.js';
-
-// Allocation-free fixed-size kernels (vec2, vec3, quat, mat3).
-export * from './geometry/kernels.generated.js';
-export * from './geometry/sym3.js';
-export * from './geometry/mat4.js';
-export * from './geometry/frustum.js';
-
-// boundingBox, procrustes, kNN/radius queries, and multiset
-// setIsSuperset/setEqual/setDisjoint.
-export {
-  boundingBox,
-  procrustes,
-  kdTreeKNN,
-  kdTreeRadius,
-  setIsSuperset,
-  setEqual,
-  setDisjoint,
-} from './geometry/geometry-extra.js';
-export type { ProcrustesResult } from './geometry/geometry-extra.js';
-
-// Geometry breadth follow-up — 3-D ray/segment intersections.
-export {
-  rayTriangleIntersect,
-  rayPlaneIntersect,
-  segmentSegmentClosest,
-} from './geometry/intersect3d.js';
-export type { RayHit, SegmentClosestResult } from './geometry/intersect3d.js';
-
-// Computational-geometry engine — convex hull (2-D/3-D), Delaunay, and the
-// hull-based consumers (Voronoi, spherical Voronoi, alpha shapes). Pinned
-// against scipy.spatial.
-export { convexHull } from './geometry/hull.js';
-export type { ConvexHullResult } from './geometry/hull.js';
-export { delaunay } from './geometry/delaunay.js';
-export type { DelaunayResult } from './geometry/delaunay.js';
-export { voronoi } from './geometry/voronoi.js';
-export type { VoronoiResult } from './geometry/voronoi.js';
-export { alphaShape } from './geometry/alpha-shape.js';
-export type { AlphaShapeResult } from './geometry/alpha-shape.js';
-export { sphericalVoronoi } from './geometry/spherical-voronoi.js';
-export type { SphericalVoronoiResult } from './geometry/spherical-voronoi.js';
-export { halfspaceIntersection } from './geometry/halfspace-intersection.js';
-export type { HalfspaceIntersectionResult } from './geometry/halfspace-intersection.js';
-// Mass properties (volume, centroid, inertia) of primitives, polygons and convex polyhedra.
-export { massProperties, MASS_PROPERTY_SHAPES } from './geometry/mass-properties.js';
-export type {
-  MassProperties2D,
-  MassProperties3D,
-  MassPropertyShape,
-  MassPropertyShapeRecord,
-} from './geometry/mass-properties.js';
 // Note: the rendering generators (toMathML/toHTML/…) live in and are imported
 // directly from `@danielsimonjr/mathts-expression`; re-exporting them here broke
 // cross-package type resolution (the package-name re-export poisoned this
@@ -987,22 +915,3 @@ export {
   choleskyUpdate,
   choleskyDowndate,
 } from './linalg-extra2.js';
-export {
-  orient2D,
-  orient3D,
-  inCircle,
-  pointInTriangle,
-  barycentricCoordinates,
-  polygonIsConvex,
-} from './geometry/predicates.js';
-export { polygonClip, minkowskiSum, earClipping } from './geometry/polygon-ops.js';
-export {
-  douglasPeucker,
-  hausdorffDistance,
-  frechetDistance,
-  closestPair,
-  minimumEnclosingCircle,
-  catmullRom,
-  arcLength,
-  curvature,
-} from './geometry/curves.js';

@@ -2,7 +2,7 @@
  * Polygon operations (Gap-analysis 2026-11-04 Batch E9): Sutherland-Hodgman
  * clipping, Minkowski sum of convex polygons and ear-clipping triangulation.
  */
-import { convexHull2D } from '../typed/geometry.js';
+import { convexHull2D } from '../../typed/geometry.js';
 import { orient2D, type Pt } from './predicates.js';
 
 /** Signed shoelace area; positive for counter-clockwise order. */
