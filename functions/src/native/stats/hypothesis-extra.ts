@@ -1,4 +1,4 @@
-import { nativeMatrixRows, type NativeMatrixInput } from './matrix/native-matrix-rows.js';
+import { nativeMatrixRows, type NativeMatrixInput } from '../../matrix/native-matrix-rows.js';
 /**
  * Additional hypothesis tests (Wave B / bridge C9).
  *
@@ -8,18 +8,18 @@ import { nativeMatrixRows, type NativeMatrixInput } from './matrix/native-matrix
  * `{ statistic, pValue, … }` shape used in `typed/hypothesis.ts`.
  */
 import { mathTyped, divideByScale, scaleForVariance } from '@danielsimonjr/mathts-core';
-import { variance as _variance, mean as _mean } from './typed/arithmetic.js';
-import { skewness, kurtosis, rankdata } from './descriptive-stats.js';
+import { variance as _variance, mean as _mean } from '../../typed/arithmetic.js';
+import { skewness, kurtosis, rankdata } from '../../descriptive-stats.js';
 import { chiSquaredSF, fCDF, fSF } from './distribution-functions.js';
-import { normalCDF as _normalCDF, normalPDF as _normalPDF } from './typed/distributions.js';
-import { lgamma as _lgamma } from './typed/special.js';
+import { normalCDF as _normalCDF, normalPDF as _normalPDF } from '../../typed/distributions.js';
+import { lgamma as _lgamma } from '../../typed/special.js';
 import {
   assertNumberScalar,
   hasNaN,
   numberVector,
   type VectorMatrix,
-} from './typed/number-matrix.js';
-import { assertLoopOrder } from './utils/limits.js';
+} from '../../typed/number-matrix.js';
+import { assertLoopOrder } from '../../utils/limits.js';
 
 type Vec = readonly number[] | Float64Array;
 const sampleVar = (x: number[]): number => _variance(x) as number; // default: unbiased (n−1)

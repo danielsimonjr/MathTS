@@ -3,11 +3,11 @@
  * 2026-11-04, Batch A): Owen's T, skew-normal, truncated normal, inverse gamma,
  * GEV, Skellam, Zipf, Nakagami and Rice.
  */
-import { normalPDF as _normalPDF, normalCDF as _normalCDF } from '../typed/distributions.js';
-import { gammainc as _gammainc, lgamma as _lgamma } from '../typed/special.js';
-import { quad } from '../native/numeric/adaptive-quad.js';
-import { besselIScalar } from '../wasm/special/scalars.js';
-import { erfcx } from '../special/erf-extra.js';
+import { normalPDF as _normalPDF, normalCDF as _normalCDF } from '../../typed/distributions.js';
+import { gammainc as _gammainc, lgamma as _lgamma } from '../../typed/special.js';
+import { quad } from '../numeric/adaptive-quad.js';
+import { besselIScalar } from '../../wasm/special/scalars.js';
+import { erfcx } from '../../special/erf-extra.js';
 
 /** Largest `n` that `harmonicGeneral` sums term by term, so these results do not change. */
 const ZIPF_DIRECT = 100_000_000;

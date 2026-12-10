@@ -48,8 +48,8 @@ import {
 } from '../wasm/special/scalars.js';
 import { erfcScalar } from './special.js';
 import { kernelSource } from './parallel-map.js';
-import { studentTQuantile, normalQuantile } from '../distribution-functions.js';
-import { multipleTest } from '../stats/inference-extra.js';
+import { studentTQuantile, normalQuantile } from '../native/stats/distribution-functions.js';
+import { multipleTest } from '../native/stats/inference-extra.js';
 import { assertAllocSize, assertLoopOrder, MAX_LOOP_ORDER } from '../utils/limits.js';
 import {
   assertNumberScalar,

@@ -110,3 +110,148 @@ export type { TanhSinhOptions, Limit1, Limit2 } from './numeric/quadrature-extra
 
 export { finiteDifferenceCoefficients, ridders, fixedPoint } from './numeric/finite-differences.js';
 export type { ScalarSolveOptions, FixedPointOptions } from './numeric/finite-differences.js';
+
+export {
+  normalQuantile,
+  studentTCDF,
+  studentTQuantile,
+  studentTTwoSidedP,
+  chiSquaredCDF,
+  chiSquaredQuantile,
+  chiSquaredSF,
+  fCDF,
+  fQuantile,
+  fSF,
+  gammaCDF,
+  gammaQuantile,
+  betaCDF,
+  betaQuantile,
+  cauchyPDF,
+  cauchyCDF,
+  cauchyQuantile,
+  laplacePDF,
+  laplaceCDF,
+  laplaceQuantile,
+  logisticPDF,
+  logisticCDF,
+  logisticQuantile,
+} from './stats/distribution-functions.js';
+
+export {
+  fTest,
+  jarqueBera,
+  kruskalWallis,
+  wilcoxon,
+  fisherExact,
+  studentizedRangeCDF,
+  studentizedRangeQuantile,
+  tukeyHSD,
+} from './stats/hypothesis-extra.js';
+export type {
+  FTestResult,
+  JarqueBeraResult,
+  KruskalResult,
+  WilcoxonResult,
+  FisherExactResult,
+  TukeyComparison,
+} from './stats/hypothesis-extra.js';
+
+export { movingAverage, ewma, detrend, acf } from './stats/timeseries-extra.js';
+
+export { pacf, ljungBox, durbinWatson, adfuller } from './stats/timeseries.js';
+export type { LjungBoxResult, AdfullerResult } from './stats/timeseries.js';
+
+export { linearRegression } from './stats/regression-extra.js';
+export type { LinregressResult } from './stats/regression-extra.js';
+
+export { chi2Contingency, multipleTest } from './stats/inference-extra.js';
+export type {
+  Chi2ContingencyOptions,
+  Chi2ContingencyResult,
+  MultipleTestMethod,
+} from './stats/inference-extra.js';
+
+export { fitDistribution } from './stats/fit-distribution.js';
+export type { DistributionName, FitDistributionResult } from './stats/fit-distribution.js';
+
+export {
+  noncentralChi2CDF,
+  noncentralFCDF,
+  noncentralTCDF,
+  circmean,
+  circstd,
+  circvar,
+  vonMisesPDF,
+  mcnemar,
+  cochranQ,
+} from './stats/inference-extra2.js';
+export type {
+  CircularOptions,
+  McNemarOptions,
+  McNemarResult,
+  CochranQResult,
+} from './stats/inference-extra2.js';
+
+export {
+  wilsonInterval,
+  newcombePairedInterval,
+  cohensKappa,
+} from './stats/proportion-intervals.js';
+
+export { mvnPdf, mvnSample } from './stats/mvn.js';
+export type { MvnVector, MvnCov, MvnSampleOptions } from './stats/mvn.js';
+
+export { tTestPower } from './stats/power-analysis.js';
+export type { TTestPowerAlternative, TTestPowerOptions } from './stats/power-analysis.js';
+
+export { gaussianProcessRegression, gpRegression } from './stats/gaussian-process.js';
+export type { GPKernel, GPOptions, GPPrediction, GPModel } from './stats/gaussian-process.js';
+
+export { dirichletSample, dirichletPdf, wishartSample } from './stats/multivariate-sampling.js';
+export type { SampleSeedOptions } from './stats/multivariate-sampling.js';
+
+export {
+  weightedMean,
+  weightedVariance,
+  weightedMedian,
+  weightedQuantile,
+} from './stats/weighted-stats.js';
+
+export {
+  pmean,
+  gstd,
+  gzscore,
+  theilSen,
+  siegelSlopes,
+  partialCorrelation,
+} from './stats/robust-stats.js';
+
+export { cohensD, hedgesG, glassDelta, etaSquared, rankBiserial } from './stats/effect-sizes.js';
+
+export {
+  owensT,
+  skewNormalPDF,
+  skewNormalCDF,
+  truncatedNormalPDF,
+  truncatedNormalCDF,
+  truncatedNormalMean,
+  inverseGammaPDF,
+  inverseGammaCDF,
+  gevCDF,
+  gevPDF,
+  skellamPMF,
+  zipfPMF,
+  nakagamiPDF,
+  ricePDF,
+} from './stats/distributions-extra.js';
+
+export {
+  signTest,
+  runsTest,
+  moodMedianTest,
+  powerDivergence,
+  gTest,
+  jackknife,
+} from './stats/nonparametric-extra.js';
+
+export { wassersteinDistance, energyDistance, mutualInformation, ecdf } from './stats/distances.js';

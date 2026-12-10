@@ -14,7 +14,7 @@ import {
   zipfPMF,
   nakagamiPDF,
   ricePDF,
-} from '../src/stats/distributions-extra.js';
+} from '../src/native/stats/distributions-extra.js';
 import { quad } from '../src/native/numeric/adaptive-quad.js';
 import { normalPDF, normalCDF } from '../src/typed/distributions.js';
 
@@ -106,7 +106,7 @@ describe('discrete and Bessel-based laws', () => {
 
 describe('review fixes: tails and large-argument Rice', () => {
   it('truncated normal tails are finite and accurate', async () => {
-    const m = await import('../src/stats/distributions-extra.js');
+    const m = await import('../src/native/stats/distributions-extra.js');
     expect(m.truncatedNormalMean(10, Infinity)).toBeCloseTo(10.098, 3);
     expect(m.truncatedNormalMean(-Infinity, -40)).toBeCloseTo(-40.0249, 3);
     const m910 = m.truncatedNormalMean(9, 10);
@@ -120,7 +120,7 @@ describe('review fixes: tails and large-argument Rice', () => {
   });
 
   it('ricePDF(50, 49, 1) is finite', async () => {
-    const m = await import('../src/stats/distributions-extra.js');
+    const m = await import('../src/native/stats/distributions-extra.js');
     expect(m.ricePDF(50, 49, 1)).toBeCloseTo(0.24444, 4);
   });
 });

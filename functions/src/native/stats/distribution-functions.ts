@@ -16,8 +16,8 @@ import {
   gammaDist as gammaD,
   type GammaDistOptions,
   betaDist as betaD,
-} from './typed/dist-objects.js';
-import { betaincScalar, gammaincpScalar } from './wasm/special/scalars.js';
+} from '../../typed/dist-objects.js';
+import { betaincScalar, gammaincpScalar } from '../../wasm/special/scalars.js';
 
 /** True when any argument is NaN. The distribution constructors throw on a NaN parameter. */
 function nanIn(...xs: number[]): boolean {

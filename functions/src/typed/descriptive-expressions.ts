@@ -2,7 +2,7 @@
  * callables also support use as callbacks, including Array.map's extra arguments.
  */
 import { mathTyped } from '@danielsimonjr/mathts-core';
-import * as inference from '../hypothesis-extra.js';
+import * as inference from '../native/stats/hypothesis-extra.js';
 import * as stats from '../descriptive-stats.js';
 
 /** Expression binding for {@link stats.gmean}. */

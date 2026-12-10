@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 
-import { gammaQuantile, betaQuantile } from '../src/distribution-functions.js';
+import { gammaQuantile, betaQuantile } from '../src/native/stats/distribution-functions.js';
 
 /**
  * External-oracle pins for the two quantile functions the WS-1 oracle-coverage

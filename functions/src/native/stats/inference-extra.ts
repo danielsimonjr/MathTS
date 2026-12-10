@@ -9,9 +9,9 @@
  * (`typed/hypothesis.ts`) with the same three corrections under the name used
  * by `statsmodels.stats.multitest.multipletests`.
  */
-import { optionalVectorTransform } from '../typed/vector-transform.js';
-import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
-import { chiSquaredSF } from '../distribution-functions.js';
+import { optionalVectorTransform } from '../../typed/vector-transform.js';
+import { nativeMatrixRows, type NativeMatrixInput } from '../../matrix/native-matrix-rows.js';
+import { chiSquaredSF } from './distribution-functions.js';
 
 /** Result of {@link chi2Contingency}. */
 export interface Chi2ContingencyResult {
