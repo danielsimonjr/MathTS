@@ -368,6 +368,7 @@ try {
       ['vector-callbacks', 'vector-callback-type-consumer.mts'],
       ['expressions', 'expression-type-consumer.mts'],
       ['units', 'unit-type-consumer.mts'],
+      ['public-type-scan', 'public-type-scan-consumer.mts'],
     ]) {
       files[`${name}.mts`] = readFileSync(join(repoRoot, 'compat/tests', fixture), 'utf8');
       files['index.ts'] += `\nimport './${name}.mjs';\n`;
