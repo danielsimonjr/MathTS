@@ -5,7 +5,7 @@
  * compared with the pre-P6-3 bodies in `fixtures/stiff-legacy-reference.ts`, in one process.
  */
 import { describe, it, expect } from 'vitest';
-import { rosenbrockSolve, rodasSolve } from '../src/numeric/solveODE.js';
+import { rosenbrockSolve, rodasSolve } from '../src/native/numeric/solveODE.js';
 import { legacyRosenbrockSolve, legacyRodasSolve } from './fixtures/stiff-legacy-reference.js';
 import { STIFF_CASES, STIFF_MAXITER_CASE, type StiffCase } from './fixtures/stiff-driver-cases.js';
 

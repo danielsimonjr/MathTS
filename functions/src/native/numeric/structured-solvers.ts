@@ -3,10 +3,10 @@ import {
   vectorCoordinates,
   type ScientificVector,
   type VectorMatrix,
-} from '../typed/number-matrix.js';
-import { matrixVector, vectorResult, type OutputMatrix } from '../typed/vector-transform.js';
+} from '../../typed/number-matrix.js';
+import { matrixVector, vectorResult, type OutputMatrix } from '../../typed/vector-transform.js';
 import { NumericError } from '@danielsimonjr/mathts-core/internal';
-import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
+import { nativeMatrixRows, type NativeMatrixInput } from '../../matrix/native-matrix-rows.js';
 import { notSquareError } from '@danielsimonjr/mathts-core/internal';
 /**
  * Structured and indefinite direct linear solvers.

@@ -1410,7 +1410,7 @@ import { createSetMultiplicity } from '../set/setMultiplicity.js';
 import { createSetPowerset } from '../set/setPowerset.js';
 import { createSimplifyCore } from '../algebra/simplifyCore.js';
 import { createPolynomialRoot } from '../algebra/polynomialRoot.js';
-import { createSolveODE, rungeKuttaTableau } from '../numeric/solveODE.js';
+import { createSolveODE, rungeKuttaTableau } from '../native/numeric/solveODE.js';
 import { createZeta } from '../special/zeta.js';
 import { createIndex as createIndexFn } from '../type/matrix/function/index.js';
 

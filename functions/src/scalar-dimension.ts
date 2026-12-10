@@ -19,7 +19,7 @@ import {
   type SiDimensionVector,
 } from '@danielsimonjr/mathts-core';
 import { hasOwnProperty } from './utils/object.js';
-import { rationalNullspace } from './numeric/rational-nullspace.js';
+import { rationalNullspace } from './native/numeric/rational-nullspace.js';
 
 /** SI dimension vector with exact {@link Fraction} exponents. */
 export type RationalDimension = SiDimensionVector;

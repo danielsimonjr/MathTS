@@ -7,7 +7,7 @@ import {
   rootsJacobi,
   gaussHermiteIntegrate,
   gaussLaguerreIntegrate,
-} from '../src/numeric/gauss-nodes-extra.js';
+} from '../src/native/numeric/gauss-nodes-extra.js';
 
 const expectArrayClose = (a: number[], b: number[], tol: number): void => {
   expect(a.length).toBe(b.length);

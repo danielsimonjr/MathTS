@@ -6,7 +6,7 @@
  */
 import { describe, it, expect } from 'vitest';
 import * as math from '../src/index.js';
-import { odeRmsNorm } from '../src/numeric/ode-norm.js';
+import { odeRmsNorm } from '../src/native/numeric/ode-norm.js';
 
 type Fn = (...a: unknown[]) => unknown;
 const mt = math as unknown as Record<string, Fn>;

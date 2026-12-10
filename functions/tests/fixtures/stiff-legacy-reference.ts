@@ -4,8 +4,8 @@
  * existed. P6-3 pins the driver against these bodies in one process: a golden file would hold the
  * last bits of one engine's `Math.pow`, and Node (V8) and Bun (JavaScriptCore) differ there.
  */
-import { numericJacobian } from '../../src/numeric/numeric-jacobian.js';
-import { _factorSolver } from '../../src/numeric/solveODE.js';
+import { numericJacobian } from '../../src/native/numeric/numeric-jacobian.js';
+import { _factorSolver } from '../../src/native/numeric/solveODE.js';
 
 type MathNumericType = number;
 type MathArray = number[];

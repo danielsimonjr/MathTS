@@ -7,7 +7,7 @@
 import { hypotList } from './utils/hypot-list.js';
 import { pairwiseDot } from '@danielsimonjr/mathts-core';
 import { inv as _invRaw } from './factories/index.js';
-import { centralDifferenceGradient, numericJacobian } from './numeric/numeric-jacobian.js';
+import { centralDifferenceGradient, numericJacobian } from './native/numeric/numeric-jacobian.js';
 
 import { vectorCoordinates, type VectorMatrix } from './typed/number-matrix.js';
 

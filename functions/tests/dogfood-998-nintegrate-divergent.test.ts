@@ -1,8 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import { nintegrate } from '../src/typed/numeric.js';
 import { integrate } from '../src/typed/cas.js';
-import { quad } from '../src/numeric/adaptive-quad.js';
-import { dblquad, tanhSinh, tplquad } from '../src/numeric/quadrature-extra.js';
+import { quad } from '../src/native/numeric/adaptive-quad.js';
+import { dblquad, tanhSinh, tplquad } from '../src/native/numeric/quadrature-extra.js';
 
 describe('nintegrate on divergent or non-finite integrals (#998)', () => {
   it.each([

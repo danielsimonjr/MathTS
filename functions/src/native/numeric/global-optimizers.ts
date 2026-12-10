@@ -19,7 +19,7 @@ import {
   type OptimizerBounds,
   type OptimizerPoint,
 } from './optimizer-inputs.js';
-import { createRng } from '../probability/util/seededRNG.js';
+import { createRng } from '../../probability/util/seededRNG.js';
 
 /** Options shared by the global optimizers. */
 export interface GlobalOptimizeOptions {

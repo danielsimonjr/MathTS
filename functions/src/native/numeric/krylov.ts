@@ -14,14 +14,14 @@
  * @packageDocumentation
  */
 
-import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
+import { nativeMatrixRows, type NativeMatrixInput } from '../../matrix/native-matrix-rows.js';
 import { notSquareError } from '@danielsimonjr/mathts-core/internal';
 import { sparseOperator } from './sparse-operator.js';
 import {
   collectionSize,
   vectorCoordinates,
   type ScientificVector,
-} from '../typed/number-matrix.js';
+} from '../../typed/number-matrix.js';
 import { mathTyped, norm2 } from '@danielsimonjr/mathts-core';
 
 /** A linear operator: either a dense matrix or a matvec callback `x -> A x`. */

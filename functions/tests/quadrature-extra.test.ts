@@ -1,5 +1,10 @@
 import { describe, it, expect } from 'vitest';
-import { tanhSinh, clenshawCurtis, dblquad, tplquad } from '../src/numeric/quadrature-extra.js';
+import {
+  tanhSinh,
+  clenshawCurtis,
+  dblquad,
+  tplquad,
+} from '../src/native/numeric/quadrature-extra.js';
 
 describe('tanhSinh', () => {
   it('endpoint singularity 1/sqrt(1-x²) over [-1, 1] = π', () => {
@@ -64,7 +69,7 @@ describe('dblquad / tplquad', () => {
 
 describe('tanhSinh reversed limits', () => {
   it('integrates x^2 from 1 to 0 as -1/3', async () => {
-    const { tanhSinh } = await import('../src/numeric/quadrature-extra.js');
+    const { tanhSinh } = await import('../src/native/numeric/quadrature-extra.js');
     expect(tanhSinh((x) => x * x, 1, 0).value).toBeCloseTo(-1 / 3, 10);
   });
 });

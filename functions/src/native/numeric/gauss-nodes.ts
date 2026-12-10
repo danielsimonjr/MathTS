@@ -12,7 +12,7 @@
  * @packageDocumentation
  */
 
-import { assertLoopOrder } from '../utils/limits.js';
+import { assertLoopOrder } from '../../utils/limits.js';
 
 /** Largest `n` for `rootsLegendre` (the cost grows with n squared: n = 14000 took 20.7 s). */
 const MAX_LEGENDRE_NODES = 14_000;

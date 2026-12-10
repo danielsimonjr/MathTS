@@ -8,9 +8,9 @@
  */
 
 import { mathTyped } from '@danielsimonjr/mathts-core';
-import { vectorCoordinates, type ScientificVector } from '../typed/number-matrix.js';
-import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
-import { leastSquares } from '../typed/numeric.js';
+import { vectorCoordinates, type ScientificVector } from '../../typed/number-matrix.js';
+import { nativeMatrixRows, type NativeMatrixInput } from '../../matrix/native-matrix-rows.js';
+import { leastSquares } from '../../typed/numeric.js';
 
 /** Options shared by `nnls` and `lsqBounded`. */
 export interface NnlsOptions {

@@ -5,7 +5,7 @@
  */
 import { normalPDF as _normalPDF, normalCDF as _normalCDF } from '../typed/distributions.js';
 import { gammainc as _gammainc, lgamma as _lgamma } from '../typed/special.js';
-import { quad } from '../numeric/adaptive-quad.js';
+import { quad } from '../native/numeric/adaptive-quad.js';
 import { besselIScalar } from '../wasm/special/scalars.js';
 import { erfcx } from '../special/erf-extra.js';
 

@@ -23,7 +23,7 @@ import { vectorCoordinates, type VectorMatrix } from '../typed/number-matrix.js'
 
 import { mean as _mean, std as _std } from '../typed/arithmetic.js';
 import { digamma as _digamma, lgamma as _lgamma } from '../typed/special.js';
-import { secant } from '../numeric/open-root-finders.js';
+import { secant } from '../native/numeric/open-root-finders.js';
 
 /** Supported distribution families for {@link fitDistribution}. */
 export type DistributionName = 'normal' | 'exponential' | 'lognormal' | 'poisson' | 'gamma';

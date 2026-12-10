@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { minimizeConstrained } from '../src/numeric/constrained.js';
-import { bfgs } from '../src/numeric/bfgs.js';
+import { minimizeConstrained } from '../src/native/numeric/constrained.js';
+import { bfgs } from '../src/native/numeric/bfgs.js';
 
 describe('minimizeConstrained', () => {
   it('equality constraint: min x²+y² s.t. x+y=1', () => {
