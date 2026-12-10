@@ -1,4 +1,4 @@
-import { Decimal } from 'decimal.js';
+import type { Decimal, DecimalConfig } from '../local/Decimal.js';
 import type { JsonTagged } from '@danielsimonjr/mathts-core/internal';
 
 /**
@@ -7,19 +7,23 @@ import type { JsonTagged } from '@danielsimonjr/mathts-core/internal';
 export type BigNumberJSON = JsonTagged<'BigNumber', { value: string }>;
 
 /**
+ * Value accepted by a BigNumber constructor
+ */
+export type BigNumberValue = Decimal | number | string;
+
+/**
  * BigNumber class constructor interface
  */
 export interface BigNumberClass {
-  new (value: Decimal.Value): BigNumberInstance;
+  new (value: BigNumberValue): BigNumberInstance;
   fromJSON(json: BigNumberJSON): BigNumberInstance;
-  config(options: Decimal.Config): BigNumberClass;
+  config(options: DecimalConfig): BigNumberClass;
 }
 
 /**
  * BigNumber instance interface with mathjs-specific properties
- * Extends Omit<Decimal, 'toJSON'> to avoid conflict with Decimal's toJSON() signature
  */
-export interface BigNumberInstance extends Omit<Decimal, 'toJSON'> {
+export interface BigNumberInstance extends Decimal {
   type: 'BigNumber';
   isBigNumber: true;
   toJSON(): BigNumberJSON;

@@ -1,5 +1,4 @@
 import { factory } from '../utils/factory.js';
-import { Decimal } from 'decimal.js';
 import type { TypedFunction } from '../core/function/typed.js';
 import type { BigNumber } from '../type/bignumber/BigNumber.js';
 import type { Complex } from '../type/complex/Complex.js';
@@ -52,8 +51,8 @@ export const createAcot = /* #__PURE__ */ factory(
         return x.acot();
       },
 
-      BigNumber: function (x: BigNumber): BigNumber {
-        return new BigNumber(1).div(x as unknown as Decimal).atan() as unknown as BigNumber;
+      BigNumber: function (x: BigNumber) {
+        return new BigNumber(1).div(x).atan();
       },
     }) as TypedFunction;
   }
