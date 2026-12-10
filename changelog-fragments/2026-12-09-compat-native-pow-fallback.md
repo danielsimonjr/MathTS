@@ -1,0 +1,1 @@
+- compat: route non-default exponent bounds and large integer exponents near 1 in `compatDecimalPow` through native `nativeRationalPower` and `nativeDecimalPow` instead of falling back to `Decimal.prototype.pow` (Refs #2416, Refs #1855).
