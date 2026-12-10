@@ -91,33 +91,43 @@ function parseUnsignedDecimal(str: string, s: Sign): Term {
 const DEFAULT_CFG: DecimalRoundingConfig = { precision: 20, rounding: 4, minE: -9e15, maxE: 9e15 };
 
 function parseRadix(str: string, s: Sign, Ctor: DecimalSumConstructor): Term {
-  const pfx = str.slice(0, 2).toLowerCase();
-  const bits = pfx === '0b' ? 1 : pfx === '0o' ? 3 : 4;
+  const c1 = str.charCodeAt(1) | 32;
   const body = str.slice(2);
   const pi = body.search(/p/i);
   const man = pi > -1 ? body.slice(0, pi) : body;
   const p = pi > -1 ? Number(body.slice(pi + 1)) : 0;
   const dot = man.indexOf('.');
-  const fb = (dot > -1 ? man.length - dot - 1 : 0) * bits;
-  const m = BigInt(pfx + (dot > -1 ? man.slice(0, dot) + man.slice(dot + 1) : man));
+  const fb = (dot > -1 ? man.length - dot - 1 : 0) * (c1 === 98 ? 1 : c1 === 111 ? 3 : 4);
+  const m = BigInt(str.slice(0, 2) + man.replace('.', ''));
   if (m === 0n) return { k: 2, s };
   let n = fb > 0 ? m * 5n ** BigInt(fb) : m;
   let x = -fb;
   if (p !== 0) {
-    if (!Number.isFinite(p)) return { k: p > 0 ? 1 : 2, s };
-    if (Math.abs(p) < 54) {
-      const sc = parseUnsignedDecimal(String(Math.pow(2, p)), 1);
-      if (sc.k !== 3) return sc;
-      n *= sc.n;
-      x += sc.x;
+    const small = Math.abs(p) < 54;
+    let sc: Term;
+    if (small) {
+      sc = parseUnsignedDecimal(String(Math.pow(2, p)), 1);
+    } else if (!(Math.abs(p) <= 29897352853986264)) {
+      return { k: p > 0 ? 1 : 2, s };
     } else {
-      const pv = p > 0 ? 1n << BigInt(p) : 5n ** BigInt(-p);
-      const sc = roundAndBound(finite(1, pv, p > 0 ? 0 : p, decimalDigits(pv)), DEFAULT_CFG);
-      if (sc.k !== 3) return sc.k === 0 ? NAN : { k: sc.k, s };
-      n *= sc.n;
-      x += sc.x;
-      return roundAndBound(finite(s, n, x, decimalDigits(n)), Ctor);
+      const mul = (a: [bigint, bigint], b: [bigint, bigint]): [bigint, bigint] => {
+        const mn = a[0] * b[0];
+        const d = decimalDigits(mn) - 50;
+        const mx = a[1] + b[1];
+        return d > 0 ? [mn / pow10(d), mx + BigInt(d)] : [mn, mx];
+      };
+      let r: [bigint, bigint] = [1n, p > 0 ? 0n : BigInt(p)];
+      let b: [bigint, bigint] = [p > 0 ? 2n : 5n, 0n];
+      for (let e = BigInt(Math.abs(p)); e > 0n; e >>= 1n) {
+        if (e & 1n) r = mul(r, b);
+        if (e > 1n) b = mul(b, b);
+      }
+      sc = roundAndBound(finite(1, r[0], Number(r[1]), decimalDigits(r[0])), DEFAULT_CFG);
     }
+    if (sc.k !== 3) return sc.k === 0 ? NAN : { k: sc.k, s };
+    n *= sc.n;
+    x += sc.x;
+    if (!small) return roundAndBound(finite(s, n, x, decimalDigits(n)), Ctor);
   }
   return finite(s, n, x, decimalDigits(n));
 }
@@ -195,21 +205,20 @@ function parseTerm(
       if (c === 45) s = -1;
     }
     if (decimalLiteral.test(str)) return b(parseUnsignedDecimal(str, s));
+    if (radixLiteral.test(str)) {
+      if (radixZero.test(str)) {
+        st.flipped = str.indexOf('.') > -1;
+        return { k: 2, s };
+      }
+      st.flipped = true;
+      return parseRadix(str, s, Ctor);
+    }
     new Ctor(input);
     if (str.indexOf('_') > -1) {
       str = str.replace(/(\d)_(?=\d)/g, '$1');
       if (decimalLiteral.test(str)) return b(parseUnsignedDecimal(str, s));
-    } else if (str === 'Infinity') {
-      return { k: 1, s };
-    } else if (str === 'NaN') {
-      return NAN;
     }
-    if (radixLiteral.test(str) && radixZero.test(str)) {
-      st.flipped = str.indexOf('.') > -1;
-      return { k: 2, s };
-    }
-    st.flipped = true;
-    return parseRadix(str, s, Ctor);
+    return str === 'Infinity' ? { k: 1, s } : NAN;
   }
   if (input instanceof BigNumber) return b(fromBigNumber(input));
   const raw: unknown = input;
