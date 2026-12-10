@@ -31,7 +31,7 @@ import { describe, it, expect } from 'vitest';
 import { create, all } from 'mathjs';
 import { create as createCompat, all as compatAll } from '../../src/index.js';
 import { parse as nativeParse } from '@danielsimonjr/mathts-expression';
-import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
+import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
 
 type Instance = ReturnType<typeof createCompat> & ReturnType<typeof create>;
 

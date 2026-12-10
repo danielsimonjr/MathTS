@@ -3,7 +3,7 @@
  */
 
 import { BigNumber as NativeBigNumber, isBigNumber, isFraction } from '@danielsimonjr/mathts-core';
-import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
+import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
 import {
   deepMapArray,
   DimensionError,

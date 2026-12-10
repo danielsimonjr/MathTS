@@ -1,4 +1,4 @@
-import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
+import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
 import { createDefaultCompatRegistry } from './compat-dispatch-registry.js';
 
 type RandomSources = typeof factory_compatBridge.createCompatRandomSources;

@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import * as functions from '../src/index.js';
-import { derivative, factory_compatBridge, parse, rationalize, simplify } from '../src/index.js';
+import { derivative, parse, rationalize, simplify } from '../src/index.js';
+import { factory_compatBridge } from '../src/factories/internal.js';
 
 // #1790, #1846: what changed in this package, and what did not.
 //

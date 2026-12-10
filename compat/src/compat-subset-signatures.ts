@@ -1,4 +1,5 @@
 import * as mathFunctions from '@danielsimonjr/mathts-functions';
+import * as internalFactories from '@danielsimonjr/mathts-functions/internal/factories';
 import { createDefaultCompatRegistry } from './compat-dispatch-registry.js';
 import { withMathjsErrors } from './error-mapping.js';
 import { withLazyTypedSurface } from './function-metadata.js';
@@ -15,7 +16,7 @@ export function getSubsetWithMathjsSignatures(): typeof mathFunctions.subset {
   return (projectedSubset = withLazyTypedSurface(keepSurface(native, subset), () => {
     if (dispatch) return dispatch;
     const typed = createDefaultCompatRegistry() as ReturnType<
-      typeof mathFunctions.factory_compatBridge.createCompatTyped
+      typeof internalFactories.factory_compatBridge.createCompatTyped
     >;
     const signatures = Object.fromEntries(
       Object.entries(native.signatures).map(([key, signature]) => [

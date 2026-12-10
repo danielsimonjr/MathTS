@@ -14,7 +14,7 @@
 import { NEW_OPERATOR_MESSAGE } from './constructors-without-new.js';
 import { toMathjsError } from './error-mapping.js';
 import { defineLazyTypedSurface } from './function-metadata.js';
-import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
+import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
 import { Complex, isUnit } from '@danielsimonjr/mathts-core';
 import { bigintToNumber, deepMap, isCollection } from '@danielsimonjr/mathts-core/internal';
 import { compatJsonTag } from './json-type-key.js';

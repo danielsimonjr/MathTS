@@ -10,14 +10,19 @@
 import { mock } from 'bun:test';
 import {
   buildMockedFunctionsModule,
+  buildMockedInternalFactoriesModule,
   type UnaryFastPathGlobal,
 } from './helpers/unary-fast-path-mock.js';
 import { registerUnaryFastPathSuite } from './helpers/unary-fast-path-suite.js';
 
 const g = globalThis as UnaryFastPathGlobal;
-const orig = { ...(await import('@danielsimonjr/mathts-functions')) } as Record<string, unknown>;
+const orig = { ...(await import('@danielsimonjr/mathts-functions')) };
+const origInternal = { ...(await import('@danielsimonjr/mathts-functions/internal/factories')) };
 g.__fpOrig = orig;
 mock.module('@danielsimonjr/mathts-functions', () => buildMockedFunctionsModule(orig, g));
+mock.module('@danielsimonjr/mathts-functions/internal/factories', () =>
+  buildMockedInternalFactoriesModule(origInternal, g)
+);
 
 const { create, all } = await import('../src/index.js');
 await registerUnaryFastPathSuite(create, all);

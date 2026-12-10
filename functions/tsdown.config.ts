@@ -5,6 +5,7 @@ export default defineConfig({
     index: 'src/index.ts',
     'subpath-evaluate': 'src/subpath-evaluate.ts',
     dot: 'src/matrix/dot-traversal.ts',
+    'factories/internal': 'src/factories/internal.ts',
     'matrix/kron-arrays': 'src/matrix/kron-arrays.ts',
     'statistics/ordered-reductions': 'src/statistics/ordered-reductions.ts',
     'scalar-batch-parallel': 'src/scalar-batch-parallel.ts',

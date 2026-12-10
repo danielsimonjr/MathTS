@@ -1,6 +1,7 @@
 import { expect, it } from 'vitest';
 import * as compat from '@danielsimonjr/mathts-compat';
-import { factory_compatBridge, Help as NativeHelp } from '@danielsimonjr/mathts-functions';
+import { Help as NativeHelp } from '@danielsimonjr/mathts-functions';
+import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
 import * as mathjs from 'mathjs';
 
 const surfaces = [

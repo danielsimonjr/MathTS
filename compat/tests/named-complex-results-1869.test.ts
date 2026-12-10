@@ -3,16 +3,17 @@ import * as mathjs from 'mathjs';
 import { Complex as NativeComplex } from '@danielsimonjr/mathts-core';
 import { getJsonTypeKey, setJsonTypeKey } from '@danielsimonjr/mathts-core/internal';
 import * as native from '@danielsimonjr/mathts-functions';
+import * as internalFactories from '@danielsimonjr/mathts-functions/internal/factories';
 import * as compat from '../src/index.js';
 
 const prototype = Object.getPrototypeOf(compat.complex(0));
 const promotions = [
-  ['asin', 2, native.factory_asin],
-  ['acos', 2, native.factory_acos],
-  ['asec', 0.5, native.factory_asec],
-  ['acsc', 0.5, native.factory_acsc],
-  ['acosh', 0.5, native.factory_acosh],
-  ['atanh', 2, native.factory_atanh],
+  ['asin', 2, internalFactories.factory_asin],
+  ['acos', 2, internalFactories.factory_acos],
+  ['asec', 0.5, internalFactories.factory_asec],
+  ['acsc', 0.5, internalFactories.factory_acsc],
+  ['acosh', 0.5, internalFactories.factory_acosh],
+  ['atanh', 2, internalFactories.factory_atanh],
   ['asech', 2, native.asech],
   ['acoth', 0.5, native.acoth],
 ] as const;
@@ -73,7 +74,10 @@ it('serializes named results with their owning class alongside native results', 
     for (const z of named as NativeComplex[]) {
       expect(JSON.parse(JSON.stringify(z))).toEqual({ mathjs: 'Complex', re: z.re, im: z.im });
     }
-    expect((native.factory_acos(2) as NativeComplex).toJSON()).toHaveProperty('mathts', 'Complex');
+    expect((internalFactories.factory_acos(2) as NativeComplex).toJSON()).toHaveProperty(
+      'mathts',
+      'Complex'
+    );
   } finally {
     setJsonTypeKey(saved);
   }

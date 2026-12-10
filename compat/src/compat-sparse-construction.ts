@@ -10,7 +10,7 @@ import {
   DenseMatrix as NativeDenseMatrix,
   SparseMatrix as NativeSparseMatrix,
 } from '@danielsimonjr/mathts-matrix';
-import type { factory_compatBridge } from '@danielsimonjr/mathts-functions';
+import type { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
 import {
   arityDescriptor,
   getMatrixProperty,

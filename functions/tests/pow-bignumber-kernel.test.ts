@@ -6,7 +6,8 @@
  */
 import { describe, it, expect } from 'vitest';
 import { BigNumber, Complex } from '@danielsimonjr/mathts-core';
-import { pow, factory_pow, runWithConfig } from '../src/index.js';
+import { pow, runWithConfig } from '../src/index.js';
+import { factory_pow } from '../src/factories/internal.js';
 
 const B = (x: string): BigNumber => BigNumber.from(x);
 const both = [

@@ -13,17 +13,18 @@
 import { describe, it, expect } from 'vitest';
 import { BigNumber, Complex } from '@danielsimonjr/mathts-core';
 import * as math from '../src/index.js';
+import * as internalFactories from '../src/factories/internal.js';
 
 type Fn = (...a: unknown[]) => unknown;
 const hypot = math.hypot as unknown as Fn;
-const factoryHypot = math.factory_hypot as unknown as Fn;
+const factoryHypot = internalFactories.factory_hypot as unknown as Fn;
 const bignumber = math.bignumber as unknown as Fn;
 const matrix = math.matrix as unknown as Fn;
 const norm = math.norm as unknown as Fn;
-const factoryNorm = math.factory_norm as unknown as Fn;
+const factoryNorm = internalFactories.factory_norm as unknown as Fn;
 const distance = math.distance as unknown as Fn;
 const abs = math.abs as unknown as Fn;
-const factoryAbs = math.factory_abs as unknown as Fn;
+const factoryAbs = internalFactories.factory_abs as unknown as Fn;
 const evaluate = math.evaluate as unknown as Fn;
 
 /** The argument lists of the rule. Each list has an infinite value, a NaN, or both. */

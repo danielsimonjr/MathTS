@@ -1,18 +1,20 @@
 import {
+  acoth as baseAcoth,
+  asech as baseAsech,
+  acsch as baseAcsch,
+} from '@danielsimonjr/mathts-functions';
+import {
   factory_compatBridge,
   factory_acosh,
   factory_asec,
   factory_acsc,
   factory_atanh,
-  acoth as baseAcoth,
-  asech as baseAsech,
-  acsch as baseAcsch,
   factory_asinh,
   factory_sin,
   factory_cos,
   factory_sinh,
   factory_cosh,
-} from '@danielsimonjr/mathts-functions';
+} from '@danielsimonjr/mathts-functions/internal/factories';
 import { CompatComplexBase } from './mathjs-complex-prototype.js';
 import { withCompatComplexResults } from './complex-results.js';
 import { compatTrigSignatures } from './complex-trig-signatures.js';

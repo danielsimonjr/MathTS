@@ -12,7 +12,7 @@ import { FRACTION_TO_BIGNUMBER_ERROR } from './fraction-conversion-diagnostic.js
  */
 
 import { setFunctionShape, withLazyTypedSurface } from './function-metadata.js';
-import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
+import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
 import { withNamedTypedErrors } from './error-mapping.js';
 import { compatDecimalAtan2Boundary } from './compat-bignumber-trig.js';
 import {

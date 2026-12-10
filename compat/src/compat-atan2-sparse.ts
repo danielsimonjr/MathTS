@@ -1,7 +1,7 @@
 /** mathjs 15.3.0 typed dispatch and scalar conversions for sparse `atan2` (#1789). */
 
 import { isBigNumber } from '@danielsimonjr/mathts-core';
-import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
+import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
 import { adaptSparseElementwiseBinary } from '@danielsimonjr/mathts-matrix/sparse-elementwise-binary';
 import { defineLazyTypedSurface } from './function-metadata.js';
 import type { MathjsTypedErrorData } from './mathjs-typed-errors.js';

@@ -1,5 +1,5 @@
 import { BigNumber as NativeBigNumber } from '@danielsimonjr/mathts-core';
-import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
+import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
 import * as mathjs from 'mathjs';
 import { expect, it } from 'vitest';
 import { all, create, factory } from '../src/index.js';

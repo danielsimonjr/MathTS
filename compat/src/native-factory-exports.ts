@@ -34,7 +34,7 @@ import {
   type SignatureContext,
 } from './mathjs-dispatch-signatures.js';
 import { createMathjsSymbolicEqual } from './mathjs-parity-1585.js';
-import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
+import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
 import { compatHelpDocForSearch, createCompatHelpClass } from './compat-help.js';
 import { assertDependencies, type JsonTypeTag } from '@danielsimonjr/mathts-core/internal';
 import { runWithMathjsErrors } from './error-mapping.js';

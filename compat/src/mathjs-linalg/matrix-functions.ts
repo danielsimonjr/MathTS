@@ -13,7 +13,7 @@ import {
   formatGeneric as format,
   notSquareError,
 } from '@danielsimonjr/mathts-core/internal';
-import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
+import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
 import { jsAdd, jsGreater } from './js-operators.js';
 import {
   factory,

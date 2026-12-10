@@ -17,6 +17,8 @@ import {
   unit,
   bignumber,
   fraction,
+} from '@danielsimonjr/mathts-functions';
+import {
   factory_ceil,
   factory_floor,
   factory_fix,
@@ -26,7 +28,7 @@ import {
   factory_unaryPlus,
   factory_pow,
   factory_log,
-} from '@danielsimonjr/mathts-functions';
+} from '@danielsimonjr/mathts-functions/internal/factories';
 import { DenseMatrix } from '@danielsimonjr/mathts-matrix';
 import {
   mathTyped,

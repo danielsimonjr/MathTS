@@ -13,7 +13,8 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 // @ts-expect-error -- untyped repo tool module; tests are outside the tsc project.
 import { preflightPackage } from '../../tools/generate-functions-reference.mjs';
 import * as fns from '../src/index.js';
-import { erfc, normalCDF, primePi, compare, factory_compare, zeta, isPrime } from '../src/index.js';
+import { erfc, normalCDF, primePi, compare, zeta, isPrime } from '../src/index.js';
+import { factory_acsc, factory_asec, factory_compare } from '../src/factories/internal.js';
 import { parallelStatMedian } from '../src/typed/statistics.js';
 
 /**
@@ -653,10 +654,10 @@ describe('non-finite inputs: direct rows', () => {
     const c = (v: unknown) => [(v as { re: number }).re, (v as { im: number }).im];
     expect(c(fns.acoth(0.5))[0]).toBeCloseTo(0.5493061443340548, 14);
     expect(c(fns.acoth(0.5))[1]).toBeCloseTo(-1.5707963267948966, 14);
-    expect(c(fns.factory_acsc(0.5))[1]).toBeCloseTo(-1.3169578969248166, 14);
-    expect(c(fns.factory_asec(0.5))[1]).toBeCloseTo(1.3169578969248166, 14);
+    expect(c(factory_acsc(0.5))[1]).toBeCloseTo(-1.3169578969248166, 14);
+    expect(c(factory_asec(0.5))[1]).toBeCloseTo(1.3169578969248166, 14);
     expect(c(fns.asech(2))[1]).toBeCloseTo(1.0471975511965976, 14);
-    for (const f of [fns.acoth, fns.asech, fns.factory_acsc, fns.factory_asec]) {
+    for (const f of [fns.acoth, fns.asech, factory_acsc, factory_asec]) {
       expect(c(f(NaN)).some(Number.isNaN)).toBe(true);
     }
   });

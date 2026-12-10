@@ -34,6 +34,7 @@ import { createCompatRandomSources } from './compat-random-sources.js';
  */
 import type { mathTyped } from '@danielsimonjr/mathts-core';
 import * as mathFunctions from '@danielsimonjr/mathts-functions';
+import * as internalFactories from '@danielsimonjr/mathts-functions/internal/factories';
 import mathjsDocs1530 from './compat-embedded-docs.js';
 import { parser as functionsParser } from '@danielsimonjr/mathts-functions';
 import { createChain } from './chain-create.js';
@@ -207,7 +208,7 @@ const defaultConfigReader = /* #__PURE__ */ Object.assign(
 
 const namedRandomSources = /* #__PURE__ */ createCompatRandomSources(moduleDefaults, undefined);
 type NamedRandomSources = ReturnType<
-  typeof mathFunctions.factory_compatBridge.createCompatRandomSources
+  typeof internalFactories.factory_compatBridge.createCompatRandomSources
 >;
 
 const defaultRandom: ReturnType<NamedRandomSources['random']> = /* #__PURE__ */ setFunctionMetadata(
@@ -351,7 +352,7 @@ export * from './named-physical-constants.generated.js';
 const defaultTyped: typeof mathTyped & { isTypedFunction: (value: unknown) => boolean } =
   /* #__PURE__ */ withMathjsTypedArity(
     installBigintConversions(
-      mathFunctions.factory_compatBridge.createCompatTyped(),
+      internalFactories.factory_compatBridge.createCompatTyped(),
       instanceSymbols.BigNumber
     )
   );

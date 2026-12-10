@@ -1,4 +1,5 @@
-import { concat, factory_compatBridge } from '@danielsimonjr/mathts-functions';
+import { concat } from '@danielsimonjr/mathts-functions';
+import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
 import { createDefaultCompatRegistry } from './compat-dispatch-registry.js';
 import { isNativeMatrix } from './compat-matrix-model.js';
 import { createCompatConcat } from './mathjs-parity-1785-surfaces.js';

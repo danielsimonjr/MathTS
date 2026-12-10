@@ -1,5 +1,5 @@
 import { isBigNumber } from '@danielsimonjr/mathts-core';
-import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
+import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
 
 type ShapeDependencies = NonNullable<Parameters<typeof factory_compatBridge.filledShape>[3]>;
 

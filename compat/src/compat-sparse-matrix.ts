@@ -15,7 +15,8 @@ import {
   type NestedArray,
   type JsonTypeTag,
 } from '@danielsimonjr/mathts-core/internal';
-import { factory_compatBridge, numeric } from '@danielsimonjr/mathts-functions';
+import { numeric } from '@danielsimonjr/mathts-functions';
+import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
 import { compatDecimalResult } from './bignumber.js';
 import { compatJsonTag } from './json-type-key.js';
 import { matrixResultPrototype, MATRIX_RESULT_PROTOTYPE } from './compat-matrix-ownership.js';

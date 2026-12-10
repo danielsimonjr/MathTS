@@ -16,7 +16,7 @@ import {
 import { toMathjsError } from './error-mapping.js';
 import { isBigNumber } from '@danielsimonjr/mathts-core';
 import { keepsUnaryBigNumberOwner } from './bignumber.js';
-import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
+import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
 import { isDenseMatrix, isSparseMatrix } from '@danielsimonjr/mathts-matrix';
 import type { InstanceConfigScope } from './compat-bignumber-instance.js';
 import { isBigNumberLike } from './mathjs-parity-g02.js';

@@ -1,5 +1,5 @@
 import * as mathFunctions from '@danielsimonjr/mathts-functions';
-import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
+import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
 import { withMathjsDispatchOrder, type DispatchRegistry } from './mathjs-dispatch-order.js';
 
 const factory = factory_compatBridge.factory;

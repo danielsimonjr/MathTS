@@ -4,7 +4,8 @@
  * a rename of the type alias `Function` to `AnyFunction` had also changed the message.
  */
 import { describe, it, expect } from 'vitest';
-import { factory_sqrt, forEach, map } from '../src/index.js';
+import { forEach, map } from '../src/index.js';
+import { factory_sqrt } from '../src/factories/internal.js';
 
 type Callable = (...args: unknown[]) => unknown;
 const mapOf = map as unknown as Callable;

@@ -2,7 +2,8 @@ import { createProjectedFactory as factory } from './compat-factory-boundary.js'
 import { withNamedTypedErrors } from './error-mapping.js';
 import { setFunctionMetadata } from './function-metadata.js';
 import { mathTyped } from '@danielsimonjr/mathts-core';
-import { factory_compatBridge, flatten as nativeFlatten } from '@danielsimonjr/mathts-functions';
+import { flatten as nativeFlatten } from '@danielsimonjr/mathts-functions';
+import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
 
 type FlattenFactory = ReturnType<typeof factory_compatBridge.compatFactoryExports>['createFlatten'];
 

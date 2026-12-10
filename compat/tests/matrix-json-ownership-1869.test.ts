@@ -1,6 +1,7 @@
 import { expect, it } from 'vitest';
 import { getJsonTypeKey, setJsonTypeKey } from '@danielsimonjr/mathts-core/internal';
-import { factory_compatBridge, reviver as nativeReviver } from '@danielsimonjr/mathts-functions';
+import { reviver as nativeReviver } from '@danielsimonjr/mathts-functions';
+import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
 import * as oracle from 'mathjs';
 import { all, create, createReviver, reviver } from '../src/index.js';
 

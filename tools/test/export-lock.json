@@ -5129,201 +5129,6 @@
       "factorial": {
         "kind": "function"
       },
-      "factory_abs": {
-        "kind": "function"
-      },
-      "factory_acos": {
-        "kind": "function"
-      },
-      "factory_acosh": {
-        "kind": "function"
-      },
-      "factory_acot": {
-        "kind": "function"
-      },
-      "factory_acsc": {
-        "kind": "function"
-      },
-      "factory_asec": {
-        "kind": "function"
-      },
-      "factory_asin": {
-        "kind": "function"
-      },
-      "factory_asinh": {
-        "kind": "function"
-      },
-      "factory_atan": {
-        "kind": "function"
-      },
-      "factory_atan2": {
-        "kind": "function"
-      },
-      "factory_atanh": {
-        "kind": "function"
-      },
-      "factory_cbrt": {
-        "kind": "function"
-      },
-      "factory_ceil": {
-        "kind": "function"
-      },
-      "factory_compare": {
-        "kind": "function"
-      },
-      "factory_compatBridge": {
-        "kind": "object"
-      },
-      "factory_cos": {
-        "kind": "function"
-      },
-      "factory_cosh": {
-        "kind": "function"
-      },
-      "factory_cot": {
-        "kind": "function"
-      },
-      "factory_createUnit": {
-        "kind": "function"
-      },
-      "factory_csc": {
-        "kind": "function"
-      },
-      "factory_ctranspose": {
-        "kind": "function"
-      },
-      "factory_cube": {
-        "kind": "function"
-      },
-      "factory_cumsum": {
-        "kind": "function"
-      },
-      "factory_divide": {
-        "kind": "function"
-      },
-      "factory_dot": {
-        "kind": "function"
-      },
-      "factory_equal": {
-        "kind": "function"
-      },
-      "factory_exp": {
-        "kind": "function"
-      },
-      "factory_expm1": {
-        "kind": "function"
-      },
-      "factory_fix": {
-        "kind": "function"
-      },
-      "factory_floor": {
-        "kind": "function"
-      },
-      "factory_gcd": {
-        "kind": "function"
-      },
-      "factory_hypot": {
-        "kind": "function"
-      },
-      "factory_larger": {
-        "kind": "function"
-      },
-      "factory_largerEq": {
-        "kind": "function"
-      },
-      "factory_lcm": {
-        "kind": "function"
-      },
-      "factory_log": {
-        "kind": "function"
-      },
-      "factory_log10": {
-        "kind": "function"
-      },
-      "factory_log1p": {
-        "kind": "function"
-      },
-      "factory_log2": {
-        "kind": "function"
-      },
-      "factory_max": {
-        "kind": "function"
-      },
-      "factory_mean": {
-        "kind": "function"
-      },
-      "factory_min": {
-        "kind": "function"
-      },
-      "factory_mod": {
-        "kind": "function"
-      },
-      "factory_norm": {
-        "kind": "function"
-      },
-      "factory_nthRoot": {
-        "kind": "function"
-      },
-      "factory_pow": {
-        "kind": "function"
-      },
-      "factory_round": {
-        "kind": "function"
-      },
-      "factory_sec": {
-        "kind": "function"
-      },
-      "factory_sign": {
-        "kind": "function"
-      },
-      "factory_sin": {
-        "kind": "function"
-      },
-      "factory_sinh": {
-        "kind": "function"
-      },
-      "factory_smaller": {
-        "kind": "function"
-      },
-      "factory_smallerEq": {
-        "kind": "function"
-      },
-      "factory_sqrt": {
-        "kind": "function"
-      },
-      "factory_square": {
-        "kind": "function"
-      },
-      "factory_std": {
-        "kind": "function"
-      },
-      "factory_subtract": {
-        "kind": "function"
-      },
-      "factory_sum": {
-        "kind": "function"
-      },
-      "factory_tan": {
-        "kind": "function"
-      },
-      "factory_tanh": {
-        "kind": "function"
-      },
-      "factory_transpose": {
-        "kind": "function"
-      },
-      "factory_unaryMinus": {
-        "kind": "function"
-      },
-      "factory_unaryPlus": {
-        "kind": "function"
-      },
-      "factory_variance": {
-        "kind": "function"
-      },
-      "factory_xgcd": {
-        "kind": "function"
-      },
       "fallingFactorial": {
         "kind": "function"
       },
@@ -8290,6 +8095,203 @@
         "kind": "function"
       },
       "orderedSparseDot": {
+        "kind": "function"
+      }
+    },
+    "./internal/factories": {
+      "factory_abs": {
+        "kind": "function"
+      },
+      "factory_acos": {
+        "kind": "function"
+      },
+      "factory_acosh": {
+        "kind": "function"
+      },
+      "factory_acot": {
+        "kind": "function"
+      },
+      "factory_acsc": {
+        "kind": "function"
+      },
+      "factory_asec": {
+        "kind": "function"
+      },
+      "factory_asin": {
+        "kind": "function"
+      },
+      "factory_asinh": {
+        "kind": "function"
+      },
+      "factory_atan": {
+        "kind": "function"
+      },
+      "factory_atan2": {
+        "kind": "function"
+      },
+      "factory_atanh": {
+        "kind": "function"
+      },
+      "factory_cbrt": {
+        "kind": "function"
+      },
+      "factory_ceil": {
+        "kind": "function"
+      },
+      "factory_compare": {
+        "kind": "function"
+      },
+      "factory_compatBridge": {
+        "kind": "object"
+      },
+      "factory_cos": {
+        "kind": "function"
+      },
+      "factory_cosh": {
+        "kind": "function"
+      },
+      "factory_cot": {
+        "kind": "function"
+      },
+      "factory_createUnit": {
+        "kind": "function"
+      },
+      "factory_csc": {
+        "kind": "function"
+      },
+      "factory_ctranspose": {
+        "kind": "function"
+      },
+      "factory_cube": {
+        "kind": "function"
+      },
+      "factory_cumsum": {
+        "kind": "function"
+      },
+      "factory_divide": {
+        "kind": "function"
+      },
+      "factory_dot": {
+        "kind": "function"
+      },
+      "factory_equal": {
+        "kind": "function"
+      },
+      "factory_exp": {
+        "kind": "function"
+      },
+      "factory_expm1": {
+        "kind": "function"
+      },
+      "factory_fix": {
+        "kind": "function"
+      },
+      "factory_floor": {
+        "kind": "function"
+      },
+      "factory_gcd": {
+        "kind": "function"
+      },
+      "factory_hypot": {
+        "kind": "function"
+      },
+      "factory_larger": {
+        "kind": "function"
+      },
+      "factory_largerEq": {
+        "kind": "function"
+      },
+      "factory_lcm": {
+        "kind": "function"
+      },
+      "factory_log": {
+        "kind": "function"
+      },
+      "factory_log10": {
+        "kind": "function"
+      },
+      "factory_log1p": {
+        "kind": "function"
+      },
+      "factory_log2": {
+        "kind": "function"
+      },
+      "factory_max": {
+        "kind": "function"
+      },
+      "factory_mean": {
+        "kind": "function"
+      },
+      "factory_min": {
+        "kind": "function"
+      },
+      "factory_mod": {
+        "kind": "function"
+      },
+      "factory_norm": {
+        "kind": "function"
+      },
+      "factory_nthRoot": {
+        "kind": "function"
+      },
+      "factory_pow": {
+        "kind": "function"
+      },
+      "factory_round": {
+        "kind": "function"
+      },
+      "factory_sec": {
+        "kind": "function"
+      },
+      "factory_sign": {
+        "kind": "function"
+      },
+      "factory_sin": {
+        "kind": "function"
+      },
+      "factory_sinh": {
+        "kind": "function"
+      },
+      "factory_smaller": {
+        "kind": "function"
+      },
+      "factory_smallerEq": {
+        "kind": "function"
+      },
+      "factory_sqrt": {
+        "kind": "function"
+      },
+      "factory_square": {
+        "kind": "function"
+      },
+      "factory_std": {
+        "kind": "function"
+      },
+      "factory_subtract": {
+        "kind": "function"
+      },
+      "factory_sum": {
+        "kind": "function"
+      },
+      "factory_tan": {
+        "kind": "function"
+      },
+      "factory_tanh": {
+        "kind": "function"
+      },
+      "factory_transpose": {
+        "kind": "function"
+      },
+      "factory_unaryMinus": {
+        "kind": "function"
+      },
+      "factory_unaryPlus": {
+        "kind": "function"
+      },
+      "factory_variance": {
+        "kind": "function"
+      },
+      "factory_xgcd": {
         "kind": "function"
       }
     },

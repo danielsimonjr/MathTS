@@ -5,7 +5,8 @@ import {
   readJsonTypeTag,
 } from '@danielsimonjr/mathts-core/internal';
 import { isMathjsFraction } from './mathjs-fraction-class.js';
-import { factory_compatBridge, reviver as nativeReviver } from '@danielsimonjr/mathts-functions';
+import { reviver as nativeReviver } from '@danielsimonjr/mathts-functions';
+import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
 import { instanceSymbols } from './instance-symbols.js';
 import { ownCompatMatrixResult } from './compat-matrix-ownership.js';
 

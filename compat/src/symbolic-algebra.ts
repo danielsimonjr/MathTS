@@ -25,7 +25,8 @@
  */
 import { withTypedSurface } from './function-metadata.js';
 import * as mathFunctions from '@danielsimonjr/mathts-functions';
-import { factory_compatBridge, isNode } from '@danielsimonjr/mathts-functions';
+import { isNode } from '@danielsimonjr/mathts-functions';
+import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
 import { createMathjsSymbolicEqual } from './mathjs-parity-1585.js';
 
 type SymbolicFn = (...args: unknown[]) => unknown;
