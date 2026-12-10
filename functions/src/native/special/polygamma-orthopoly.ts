@@ -23,8 +23,8 @@
  * @packageDocumentation
  */
 
-import { digamma } from '../typed/special.js';
-import { assertLoopOrder, MAX_GEGENBAUER_ORDER, MAX_JACOBI_ORDER } from '../utils/limits.js';
+import { digamma } from '../../typed/special.js';
+import { assertLoopOrder, MAX_GEGENBAUER_ORDER, MAX_JACOBI_ORDER } from '../../utils/limits.js';
 
 /** Largest argument shift that `polygamma` runs (a shift of 2.5e9 took 24.2 s). */
 const MAX_POLYGAMMA_SHIFT = 2_000_000_000;

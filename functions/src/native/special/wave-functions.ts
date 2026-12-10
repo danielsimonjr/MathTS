@@ -17,10 +17,10 @@
  */
 
 import { complexDivideParts, complexInverseParts } from '@danielsimonjr/mathts-core/internal';
-import { prefixedDomainError } from '../utils/domain-error.js';
-import { _lgamma, rgammaScalar } from '../wasm/special/scalars.js';
+import { prefixedDomainError } from '../../utils/domain-error.js';
+import { _lgamma, rgammaScalar } from '../../wasm/special/scalars.js';
 import { hyp1f1 } from './hypergeometric.js';
-import { MAX_SIEGEL_Z_T, assertLoopOrder } from '../utils/limits.js';
+import { MAX_SIEGEL_Z_T, assertLoopOrder } from '../../utils/limits.js';
 
 /** 64-bit float (default for decimals) */
 type f64 = number;

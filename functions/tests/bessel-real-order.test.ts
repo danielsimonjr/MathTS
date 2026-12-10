@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { besselJ, besselY } from '../src/typed/special.js';
-import { hankelH1, hankelH2, besselJZeros } from '../src/special/spherical-bessel.js';
+import { hankelH1, hankelH2, besselJZeros } from '../src/native/special/spherical-bessel.js';
 
 const close = (a: unknown, b: number, tol = 1e-12): void => {
   expect(Math.abs((a as number) - b)).toBeLessThan(tol);

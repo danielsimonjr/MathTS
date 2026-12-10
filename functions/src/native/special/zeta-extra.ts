@@ -2,7 +2,7 @@
  * Hurwitz zeta, Dirichlet eta, and Bernoulli / Euler polynomials.
  */
 
-import { bernoulli, combinations } from '../typed/probability.js';
+import { bernoulli, combinations } from '../../typed/probability.js';
 
 /** Largest degree that the Bernoulli and Euler polynomial sums run for (n = 10000 takes about 0.4 s); above it they return NaN. */
 const BERNOULLI_POLYNOMIAL_MAX_N = 10_000;

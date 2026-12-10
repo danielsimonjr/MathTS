@@ -7,7 +7,7 @@ import {
   hankelH1,
   hankelH2,
   besselJZeros,
-} from '../src/special/spherical-bessel.js';
+} from '../src/native/special/spherical-bessel.js';
 
 const relErr = (a: number, b: number): number => Math.abs(a - b) / Math.max(1e-300, Math.abs(b));
 

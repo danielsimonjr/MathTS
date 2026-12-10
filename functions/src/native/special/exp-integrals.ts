@@ -2,7 +2,7 @@
  * Exponential-type integrals: E1 / E_n, Shi (sinh integral) and Chi (cosh integral).
  */
 
-import { assertLoopOrder, MAX_EXPN_ORDER } from '../utils/limits.js';
+import { assertLoopOrder, MAX_EXPN_ORDER } from '../../utils/limits.js';
 
 const EULER_GAMMA = 0.5772156649015329;
 const EPS = 1e-16;

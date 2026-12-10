@@ -10,7 +10,7 @@
 import { describe, it, expect } from 'vitest';
 import { expfit, logfit, powerfit } from '../src/typed/numeric.js';
 import { chebyshevFit, legendreFit } from '../src/typed/interpolation.js';
-import { struveH, struveL, kelvinBer, kelvinBei } from '../src/special/niche.js';
+import { struveH, struveL, kelvinBer, kelvinBei } from '../src/native/special/niche.js';
 import { add, sub } from '../src/typed/factorization/integer-poly.js';
 import { addP, subP } from '../src/typed/factorization/finite-field.js';
 import { fibonacci, lucas } from '../src/typed/combinatorics.js';

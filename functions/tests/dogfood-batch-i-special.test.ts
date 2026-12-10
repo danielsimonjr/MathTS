@@ -9,9 +9,9 @@ import { describe, it, expect } from 'vitest';
 import { besselJ, besselY, chebyshevT, laguerreL, legendreP } from '../src/typed/special.js';
 import { MAX_CHEBYSHEV_ORDER } from '../src/utils/limits.js';
 import { bernoulli, catalan, zeros } from '../src/index.js';
-import { siegelZ } from '../src/special/wave-functions.js';
-import { sphericalHarmonic } from '../src/special/angular-momentum.js';
-import { mathieuA, mathieuB, mathieuCe, mathieuSe } from '../src/special/mathieu.js';
+import { siegelZ } from '../src/native/special/wave-functions.js';
+import { sphericalHarmonic } from '../src/native/special/angular-momentum.js';
+import { mathieuA, mathieuB, mathieuCe, mathieuSe } from '../src/native/special/mathieu.js';
 import { rootsHermite, rootsLaguerre } from '../src/native/numeric/gauss-nodes-extra.js';
 import {
   symTridiagEigenvalue,
@@ -25,7 +25,7 @@ import {
   sphericalBesselI,
   sphericalBesselK,
   sphericalBesselY,
-} from '../src/special/spherical-bessel.js';
+} from '../src/native/special/spherical-bessel.js';
 
 /** Relative error |a / b - 1|. */
 const rel = (a: number, b: number) => Math.abs(a / b - 1);

@@ -33,11 +33,8 @@
  * @packageDocumentation
  */
 
-import {
-  symTridiagEigenvalue,
-  symTridiagEigenvector,
-} from '../native/numeric/tridiagonal-eigen.js';
-import { MAX_MATHIEU_HARMONICS } from '../utils/limits.js';
+import { symTridiagEigenvalue, symTridiagEigenvector } from '../numeric/tridiagonal-eigen.js';
+import { MAX_MATHIEU_HARMONICS } from '../../utils/limits.js';
 
 /** 64-bit float (default for decimals) */
 type f64 = number;

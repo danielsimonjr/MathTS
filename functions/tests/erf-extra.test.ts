@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { erfinv, erfcinv, erfcx, dawson } from '../src/special/erf-extra.js';
+import { erfinv, erfcinv, erfcx, dawson } from '../src/native/special/erf-extra.js';
 import { erfcScalar } from '../src/wasm/special/scalars.js';
 
 const relErr = (a: number, b: number): number => Math.abs(a - b) / Math.max(1e-300, Math.abs(b));

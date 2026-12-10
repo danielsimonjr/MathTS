@@ -1,5 +1,10 @@
 import { describe, it, expect } from 'vitest';
-import { expIntegralE1, expn, sinhIntegral, coshIntegral } from '../src/special/exp-integrals.js';
+import {
+  expIntegralE1,
+  expn,
+  sinhIntegral,
+  coshIntegral,
+} from '../src/native/special/exp-integrals.js';
 
 const relErr = (a: number, b: number): number => Math.abs(a - b) / Math.max(1e-300, Math.abs(b));
 
