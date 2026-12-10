@@ -8,7 +8,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { convexHull } from '../src/geometry/hull.js';
+import { convexHull } from '../src/native/geometry/hull.js';
 
 const RANDOM30_2D = [
   [0.7739560485559633, 0.4388784397520523],

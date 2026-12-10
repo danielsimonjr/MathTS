@@ -22,7 +22,7 @@
  */
 import { acf } from './timeseries-extra.js';
 import { chiSquaredSF } from './distribution-functions.js';
-import { ols } from '../../ml/ols.js';
+import { ols } from '../ml/ols.js';
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import { unaryVectorTransform } from '../../typed/vector-transform.js';
 import { numberVector, type ScientificVector } from '../../typed/number-matrix.js';

@@ -9,7 +9,7 @@ import {
   iirPeak,
   tf2zpk,
   sos2tf,
-} from '../src/signal/system-response.js';
+} from '../src/native/signal/system-response.js';
 
 describe('system responses', () => {
   it('impulse and step responses of a first-order IIR', () => {

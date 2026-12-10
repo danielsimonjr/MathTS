@@ -7,7 +7,7 @@
  */
 import { describe, it, expect } from 'vitest';
 import { dwt, idwt, wavedec, waverec } from '../src/index.js';
-import { getWaveletFilters, SUPPORTED_WAVELETS } from '../src/signal/wavelet-filters.js';
+import { getWaveletFilters, SUPPORTED_WAVELETS } from '../src/native/signal/wavelet-filters.js';
 
 const FAMILIES = ['haar', 'db1', 'db2', 'db3', 'db4', 'sym2', 'sym3', 'sym4', 'coif1', 'coif2'];
 

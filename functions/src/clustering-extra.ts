@@ -1,4 +1,4 @@
-import { vertexStatistic } from './graph/vertex-results.js';
+import { vertexStatistic } from './native/graph/vertex-results.js';
 /**
  * Clustering (Wave D / remaining). `kmeans` (Lloyd) + `spectralClustering`, the
  * latter reusing the `laplacianMatrix` connector and the corrected `eigs`. k-means

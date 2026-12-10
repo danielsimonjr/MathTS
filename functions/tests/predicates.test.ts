@@ -6,7 +6,7 @@ import {
   pointInTriangle,
   barycentricCoordinates,
   polygonIsConvex,
-} from '../src/geometry/predicates.js';
+} from '../src/native/geometry/predicates.js';
 
 const square = [
   [0, 0],

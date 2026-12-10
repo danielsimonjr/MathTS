@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { dtw } from '../src/signal/dtw.js';
+import { dtw } from '../src/native/signal/dtw.js';
 
 describe('dtw', () => {
   it('identical sequences have zero distance', () => {

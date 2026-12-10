@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { mathieuA } from '../src/special/mathieu.js';
+import { mathieuA } from '../src/native/special/mathieu.js';
 
 // mathieuA builds an eigenproblem; a huge q made the QR iteration run for ever (#989).
 describe('mathieuA with a huge q (#989)', () => {

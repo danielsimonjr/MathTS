@@ -24,12 +24,19 @@ import {
 import { matrixVector, vectorResult, type OutputMatrix } from './vector-transform.js';
 import { vectorCoordinates, type ScientificVector, type VectorMatrix } from './number-matrix.js';
 import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
-import { windowFunctionCore, type SpectralSegmentOptions } from '../signal/spectral-segments.js';
+import {
+  windowFunctionCore,
+  type SpectralSegmentOptions,
+} from '../native/signal/spectral-segments.js';
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import { assertAllocSize } from '../utils/limits.js';
 import { toSamples } from '../utils/samples.js';
 import type { PublicParallelFFT } from './public-type-exports.js';
-import { fftCoreFloat64, fftExactFloat64, fftRealCoreFloat64 } from '../signal/fft-core-f64.js';
+import {
+  fftCoreFloat64,
+  fftExactFloat64,
+  fftRealCoreFloat64,
+} from '../native/signal/fft-core-f64.js';
 import { fftGpuDispatch } from '../gpu/fft-gpu.js';
 import { implicitGpuAllowed } from '../gpu/implicit.js';
 import { computePool } from '@danielsimonjr/mathts-parallel';
@@ -44,7 +51,7 @@ import {
   windowTypeCode,
   WASM_SIGNAL_THRESHOLD,
 } from '../wasm/signal/wasm-bridge.js';
-import { dwtPeriodization } from '../signal/wavelet-filters.js';
+import { dwtPeriodization } from '../native/signal/wavelet-filters.js';
 
 // =============================================================================
 // AssemblyScript-Compatible Type Aliases

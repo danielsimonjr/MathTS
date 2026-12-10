@@ -607,7 +607,7 @@ import { createEqual } from '../relational/equal.js';
 import { createIsInteger } from '../utils/isInteger.js';
 
 // signal
-import { createZpk2tf } from '../signal/zpk2tf.js';
+import { createZpk2tf } from '../native/signal/zpk2tf.js';
 
 // statistics
 import { createCumSum } from '../statistics/cumsum.js';
@@ -1400,7 +1400,7 @@ import { createMedian } from '../statistics/median.js';
 import { createVariance, createVarianceDdof } from '../statistics/variance.js';
 import { createQuantileSeq } from '../statistics/quantileSeq.js';
 import { createKldivergence } from '../probability/kldivergence.js';
-import { createFreqz } from '../signal/freqz.js';
+import { createFreqz } from '../native/signal/freqz.js';
 import { createSetCartesian } from '../set/setCartesian.js';
 import { createSetDifference } from '../set/setDifference.js';
 import { createSetDistinct } from '../set/setDistinct.js';

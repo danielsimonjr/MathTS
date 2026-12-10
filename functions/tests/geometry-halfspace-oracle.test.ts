@@ -11,7 +11,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { halfspaceIntersection } from '../src/geometry/halfspace-intersection.js';
+import { halfspaceIntersection } from '../src/native/geometry/halfspace-intersection.js';
 
 /** Sort a vertex list into a canonical order for set comparison. */
 function sortVerts(v: number[][]): number[][] {

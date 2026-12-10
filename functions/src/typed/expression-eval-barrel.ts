@@ -22,7 +22,7 @@ export { typedTrigonometry } from './trigonometry.js';
 export * from './statistics.js';
 export { multipleTest } from '../native/stats/inference-extra.js';
 export { fitDistribution } from '../native/stats/fit-distribution.js';
-export { gaussianKDE } from '../ml/kde.js';
+export { gaussianKDE } from '../native/ml/kde.js';
 export { tukeyHSD } from '../native/stats/hypothesis-extra.js';
 export * from './robust-distance-expressions.js';
 export { iqr } from '../descriptive-stats.js';
@@ -52,10 +52,10 @@ export {
 
 // Signal processing functions (parallel-first)
 export * from './signal.js';
-export { firls, remez, savgol, wiener, deconvolve } from '../signal/fir-smoothing.js';
-export { zpk2sos, sosfilt, bilinear } from '../signal/iir-design.js';
+export { firls, remez, savgol, wiener, deconvolve } from '../native/signal/fir-smoothing.js';
+export { zpk2sos, sosfilt, bilinear } from '../native/signal/iir-design.js';
 export { chirpZExpression as chirpZTransform } from './chirp-z-expression.js';
-export { cwt, idwt, wavedec, waverec } from '../signal/wavelets.js';
+export { cwt, idwt, wavedec, waverec } from '../native/signal/wavelets.js';
 export {
   findPeaks,
   peakWidths,
@@ -64,10 +64,10 @@ export {
   stft,
   istft,
   decimate,
-} from '../signal/spectral-peaks.js';
+} from '../native/signal/spectral-peaks.js';
 export { typedSignal } from './signal.js';
 
-export { chirp, squareWave, sawtooth, gaussPulse, sweepPoly } from '../signal/waveforms.js';
+export { chirp, squareWave, sawtooth, gaussPulse, sweepPoly } from '../native/signal/waveforms.js';
 
 // Bitwise functions (Int32Array elementwise via ComputePool)
 export * from './bitwise.js';
@@ -108,20 +108,20 @@ export { typedSpecial } from './special.js';
 export * from './distributions.js';
 export { mvnPdf } from '../native/stats/mvn.js';
 export { dirichletPdf } from '../native/stats/multivariate-sampling.js';
-export { pFq } from '../special/hypergeometric.js';
+export { pFq } from '../native/special/hypergeometric.js';
 export { typedDistributions } from './distributions.js';
 export { workerKernel } from './worker-kernels.js';
 
 // Geometry functions (pure math)
 export * from './geometry.js';
-export { knnClassify, knnRegress } from '../ml/dbscan-knn.js';
-export { slerp } from '../geometry-extra.js';
+export { knnClassify, knnRegress } from '../native/ml/dbscan-knn.js';
+export { slerp } from '../native/geometry-extra.js';
 export {
   rayTriangleIntersect,
   rayPlaneIntersect,
   segmentSegmentClosest,
-} from '../geometry/intersect3d.js';
-export { kdTreeKNN, kdTreeRadius } from '../geometry/geometry-extra.js';
+} from '../native/geometry/intersect3d.js';
+export { kdTreeKNN, kdTreeRadius } from '../native/geometry/geometry-extra.js';
 export {
   orient2D,
   orient3D,
@@ -129,7 +129,7 @@ export {
   barycentricCoordinates,
   pointInTriangle,
   polygonIsConvex,
-} from '../geometry/predicates.js';
+} from '../native/geometry/predicates.js';
 export {
   quaternionToAxisAngle,
   quaternionFromRotationMatrix,
@@ -146,7 +146,7 @@ export {
   quaternionExp,
   quaternionPow,
   quaternionFromEuler,
-} from '../geometry/quaternion.js';
+} from '../native/geometry/quaternion.js';
 
 export { fftshift, ifftshift, rfft, irfft } from '../signal/fft-helpers.js';
 
@@ -183,7 +183,7 @@ export { nnls, lsqBounded } from '../native/numeric/nnls.js';
 export { cg, minres, gmres, bicgstab } from '../native/numeric/krylov.js';
 
 export { finiteDifferenceCoefficients } from '../native/numeric/finite-differences.js';
-export { frobeniusNumber } from '../numbertheory/diophantine.js';
+export { frobeniusNumber } from '../native/numbertheory/diophantine.js';
 export {
   sturmSequenceExpression as sturmSequence,
   sturmRootCountExpression as sturmRootCount,
@@ -203,9 +203,9 @@ export * from './combinatorics.js';
 
 // Graph theory functions (pure exports)
 export * from './graph.js';
-export { astar, maxFlow, minCut, hungarian } from '../graph/optimization.js';
-export { bellmanFord } from '../graph/traversal-centrality.js';
-export { isIsomorphic } from '../graph/community-coloring.js';
+export { astar, maxFlow, minCut, hungarian } from '../native/graph/optimization.js';
+export { bellmanFord } from '../native/graph/traversal-centrality.js';
+export { isIsomorphic } from '../native/graph/community-coloring.js';
 export { tril, triu } from '../matrix/triangular-part.js';
 
 // Filter responses and transfer-function / state-space conversions.
@@ -217,7 +217,7 @@ export {
   ss2tf,
   sos2tf,
   cont2discrete,
-} from '../signal/system-response.js';
+} from '../native/signal/system-response.js';
 
 // Distribution objects (factory functions returning Distribution objects)
 export * from './dist-objects.js';
@@ -315,16 +315,16 @@ export {
   floydWarshall,
   harmonicCentrality,
   closenessCentrality,
-} from '../graph/traversal-centrality.js';
+} from '../native/graph/traversal-centrality.js';
 export {
   katzCentrality,
   graphColoring,
   louvainCommunities,
   maxClique,
-} from '../graph/community-coloring.js';
+} from '../native/graph/community-coloring.js';
 export { spectralClustering, kmeans } from '../clustering-extra.js';
-export { dbscan } from '../ml/dbscan-knn.js';
-export { voronoi } from '../geometry/voronoi.js';
+export { dbscan } from '../native/ml/dbscan-knn.js';
+export { voronoi } from '../native/geometry/voronoi.js';
 export {
   spearman,
   kendallTau,
@@ -335,12 +335,12 @@ export {
   kendallTauTest,
 } from '../descriptive-stats.js';
 export { linearRegression } from '../native/stats/regression-extra.js';
-export { halfspaceIntersection } from '../geometry/halfspace-intersection.js';
-export { convexHull } from '../geometry/hull.js';
-export { delaunay } from '../geometry/delaunay.js';
-export { alphaShape } from '../geometry/alpha-shape.js';
-export { sphericalVoronoi } from '../geometry/spherical-voronoi.js';
-export { boundingBox, procrustes } from '../geometry/geometry-extra.js';
+export { halfspaceIntersection } from '../native/geometry/halfspace-intersection.js';
+export { convexHull } from '../native/geometry/hull.js';
+export { delaunay } from '../native/geometry/delaunay.js';
+export { alphaShape } from '../native/geometry/alpha-shape.js';
+export { sphericalVoronoi } from '../native/geometry/spherical-voronoi.js';
+export { boundingBox, procrustes } from '../native/geometry/geometry-extra.js';
 export { fisherExact } from '../native/stats/hypothesis-extra.js';
 export { chi2Contingency } from '../native/stats/inference-extra.js';
 export { cochranQ, mcnemar } from '../native/stats/inference-extra2.js';
@@ -348,7 +348,7 @@ export { acf, detrend, ewma, movingAverage } from '../native/stats/timeseries-ex
 export { interpn } from '../native/numeric/interpn.js';
 export { rankdata, zscore } from '../descriptive-stats.js';
 export { gaussianProcessRegression, gpRegression } from '../native/stats/gaussian-process.js';
-export { ols } from '../ml/ols.js';
-export { logisticRegression } from '../ml/logistic-regression.js';
+export { ols } from '../native/ml/ols.js';
+export { logisticRegression } from '../native/ml/logistic-regression.js';
 export { mutualInformation } from '../native/stats/distances.js';
-export { ridge, lasso, elasticNet } from '../ml/regularized-regression.js';
+export { ridge, lasso, elasticNet } from '../native/ml/regularized-regression.js';

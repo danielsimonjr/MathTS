@@ -1,7 +1,7 @@
 import { Complex } from '@danielsimonjr/mathts-core';
 import { arraySize, validate } from '../utils/array.js';
 import { isBigNumber, isFraction } from '../utils/is.js';
-import { fftExactFloat64 } from '../signal/fft-core-f64.js';
+import { fftExactFloat64 } from '../native/signal/fft-core-f64.js';
 import { complexToSplit } from './complex-to-interleaved.js';
 import { factory } from '../utils/factory.js';
 import type { TypedFunction } from '../core/function/typed.js';

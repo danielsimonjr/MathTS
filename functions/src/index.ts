@@ -365,10 +365,6 @@ export {
   replacer,
 } from './factories/evaluate.js';
 export type { PhysicsEvaluateOptions, ParserScopeInstance } from './factories/evaluate.js';
-// Result/option types of the factory-built solveODE / freqz / zpk2tf. `ODESolution` is already
-// taken by typed/numeric.ts (solveODESystem's result), so solveODE's generic one is `SolveODESolution`.
-export type { FrequencyResponse, FreqzFunction } from './signal/freqz.js';
-export type { TransferFunction, ZPKValue, Zpk2tfFunction } from './signal/zpk2tf.js';
 
 // Scalar trees. `ln` lowers to natural `log`, `log` lowers to `log10`.
 // A formula string is rejected.
@@ -457,22 +453,6 @@ export { codataUncertainty } from './type/unit/physicalConstants.js';
 
 // GC4 — mathjs canonical `help(search)` export (Help class + embedded docs).
 export { help, Help } from './help.js';
-
-// Number-theory fills (Task 4): continued fractions, Euler numbers, signed
-// Stirling 1st kind, discrete log (BSGS), primitive roots, multiplicative
-// order, Kronecker symbol, and lexicographic permutation/combination
-// enumerators (the existing `permutations`/`combinations` only count).
-export {
-  continuedFraction,
-  eulerNumbers,
-  stirlingS1,
-  discreteLog,
-  primitiveRoot,
-  multiplicativeOrder,
-  kroneckerSymbol,
-  permutationsGen,
-  combinationsGen,
-} from './numbertheory/extra.js';
 
 // Forward-mode AD over the plain functions surface (Dual-number overloading).
 export { derivativeAt, valueAndDerivativeAt, gradientAt } from './grad-forward.js';
@@ -618,25 +598,6 @@ export { hessian, numericJacobian } from './typed/numeric-derivatives.js';
 // low-discrepancy), Sobol (dimensions 1-2, forced direction numbers, no
 // external table — see monte-carlo.ts module doc).
 
-// Phase 3 Task 1 — multiple linear regression (general design matrix) with inference.
-export { ols } from './ml/ols.js';
-export type { OlsOptions, OlsResult } from './ml/ols.js';
-
-// Phase 3 Task 2 — regularized regression (ridge/lasso/elastic net).
-export { ridge, lasso, elasticNet } from './ml/regularized-regression.js';
-export type {
-  RidgeOptions,
-  CoordinateDescentOptions,
-  RegularizedRegressionResult,
-} from './ml/regularized-regression.js';
-
-// Phase 3 Task 3 — binary logistic regression via IRLS (first classifier/GLM).
-export { logisticRegression } from './ml/logistic-regression.js';
-export type {
-  LogisticRegressionOptions,
-  LogisticRegressionResult,
-} from './ml/logistic-regression.js';
-
 // Gap-analysis Wave D — named optimizers + nonlinear least squares.
 export { nelderMead, gradientDescent, levenbergMarquardt } from './optimization-extra.js';
 export type {
@@ -650,15 +611,6 @@ export type { FitScalarOptions, FitScalarResult } from './fit-scalar.js';
 
 // Gap-analysis Wave D — clustering (kmeans + spectral, reuse laplacianMatrix + eigs).
 export { kmeans, spectralClustering } from './clustering-extra.js';
-
-// Phase 3 Task 4 — density-based clustering (DBSCAN) + k-nearest-neighbour
-// classifier/regressor (brute-force Euclidean neighbour search).
-export { dbscan, knnClassify, knnRegress } from './ml/dbscan-knn.js';
-
-// Phase 3 Task 5 — 1-D Gaussian kernel density estimation (first nonparametric
-// density estimator), with Silverman's rule-of-thumb default bandwidth.
-export { gaussianKDE } from './ml/kde.js';
-export type { GaussianKDEOptions, GaussianKDEResult } from './ml/kde.js';
 
 // Phase 2 Task 1 — BFGS quasi-Newton minimizer (inverse-Hessian update +
 // Armijo line search; optional analytic gradient or box-bounds projection).
@@ -681,219 +633,10 @@ export { firwin, butter, lfilter, lfilterZi, filtfilt } from './signal-filter-ex
 // Phase 6 Task 1 — numpy.fft-style helpers (rfft/irfft, fftshift/ifftshift, fftfreq/rfftfreq, fftn).
 export { rfft, irfft, fftshift, ifftshift, fftfreq, rfftfreq, fftn } from './signal/fft-helpers.js';
 
-// Phase 6 Task 2 — Chebyshev/elliptic IIR design (extends the butter/lfilter pipeline
-// above with cheby1/cheby2/ellip prototypes, btype routing, and SOS cascades).
-export { cheby1, cheby2, ellip, sosfilt, zpk2sos, bilinear, buttord } from './signal/iir-design.js';
-
-// Phase 6 Task 3 — FIR bandpass design, least-squares/equiripple FIR design,
-// Savitzky-Golay smoothing, Wiener adaptive filter, and FIR/polynomial deconvolution.
-export {
-  firwinBandpass,
-  firls,
-  remez,
-  savgol,
-  wiener,
-  deconvolve,
-} from './signal/fir-smoothing.js';
-export type { DeconvolveResult } from './signal/fir-smoothing.js';
-export type { RemezType } from './signal/remez-exchange.js';
-
-// Phase 6 Task 4 — inverse DWT, multilevel wavedec/waverec (perfect
-// reconstruction), and the continuous wavelet transform (cwt, Ricker/Morlet).
-export { idwt, wavedec, waverec, cwt } from './signal/wavelets.js';
-
-// Phase 6 Task 5 — peak detection (findPeaks/peakWidths), cross-spectral density +
-// magnitude-squared coherence (Welch averaging), short-time FFT + COLA-normalized
-// inverse (stft/istft), and anti-aliased decimation (decimate).
-export {
-  findPeaks,
-  peakWidths,
-  csd,
-  coherence,
-  stft,
-  istft,
-  decimate,
-} from './signal/spectral-peaks.js';
-export type {
-  FindPeaksOptions,
-  CsdOptions,
-  StftOptions,
-  StftResult,
-} from './signal/spectral-peaks.js';
-
-// Geodesy and vector slerp.
-export { haversine, EARTH_RADIUS_KM, slerp } from './geometry-extra.js';
-
-// Quaternion algebra and rotation conversions (one module, one convention).
-export {
-  quaternionMultiply,
-  quaternionConjugate,
-  quaternionNormalize,
-  quaternionInverse,
-  quaternionFromAxisAngle,
-  quaternionRotate,
-  quaternionToRotationMatrix,
-  quaternionSlerp,
-  quaternionToEuler,
-  quaternionLog,
-  quaternionExp,
-  quaternionPow,
-  quaternionToAxisAngle,
-  quaternionFromRotationMatrix,
-  quaternionFromEuler,
-} from './geometry/quaternion.js';
-
-// Allocation-free fixed-size kernels (vec2, vec3, quat, mat3).
-export * from './geometry/kernels.generated.js';
-export * from './geometry/sym3.js';
-export * from './geometry/mat4.js';
-export * from './geometry/frustum.js';
-
-// boundingBox, procrustes, kNN/radius queries, and multiset
-// setIsSuperset/setEqual/setDisjoint.
-export {
-  boundingBox,
-  procrustes,
-  kdTreeKNN,
-  kdTreeRadius,
-  setIsSuperset,
-  setEqual,
-  setDisjoint,
-} from './geometry/geometry-extra.js';
-export type { ProcrustesResult } from './geometry/geometry-extra.js';
-
-// Geometry breadth follow-up — 3-D ray/segment intersections.
-export {
-  rayTriangleIntersect,
-  rayPlaneIntersect,
-  segmentSegmentClosest,
-} from './geometry/intersect3d.js';
-export type { RayHit, SegmentClosestResult } from './geometry/intersect3d.js';
-
-// Computational-geometry engine — convex hull (2-D/3-D), Delaunay, and the
-// hull-based consumers (Voronoi, spherical Voronoi, alpha shapes). Pinned
-// against scipy.spatial.
-export { convexHull } from './geometry/hull.js';
-export type { ConvexHullResult } from './geometry/hull.js';
-export { delaunay } from './geometry/delaunay.js';
-export type { DelaunayResult } from './geometry/delaunay.js';
-export { voronoi } from './geometry/voronoi.js';
-export type { VoronoiResult } from './geometry/voronoi.js';
-export { alphaShape } from './geometry/alpha-shape.js';
-export type { AlphaShapeResult } from './geometry/alpha-shape.js';
-export { sphericalVoronoi } from './geometry/spherical-voronoi.js';
-export type { SphericalVoronoiResult } from './geometry/spherical-voronoi.js';
-export { halfspaceIntersection } from './geometry/halfspace-intersection.js';
-export type { HalfspaceIntersectionResult } from './geometry/halfspace-intersection.js';
-// Mass properties (volume, centroid, inertia) of primitives, polygons and convex polyhedra.
-export { massProperties, MASS_PROPERTY_SHAPES } from './geometry/mass-properties.js';
-export type {
-  MassProperties2D,
-  MassProperties3D,
-  MassPropertyShape,
-  MassPropertyShapeRecord,
-} from './geometry/mass-properties.js';
 // Note: the rendering generators (toMathML/toHTML/…) live in and are imported
 // directly from `@danielsimonjr/mathts-expression`; re-exporting them here broke
 // cross-package type resolution (the package-name re-export poisoned this
 // module's export list for consumers).
-
-// Phase 5 Task 1 — hypergeometric master functions (0F1/1F1/2F1) + the
-// generic pFq series engine they delegate to.
-export { hyp0f1, hyp1f1, hyp2f1, pFq } from './special/hypergeometric.js';
-
-// Phase 5 Task 2 — polygamma/trigamma (higher derivatives of digamma) plus
-// the Jacobi/Gegenbauer orthogonal polynomials, generalizing the existing
-// Chebyshev/Hermite/Laguerre/Legendre family.
-export { polygamma, trigamma, jacobiP, gegenbauerC } from './special/polygamma-orthopoly.js';
-
-// Phase 5 Task 3 — Jacobi elliptic functions sn/cn/dn (AGM/descending-Landen;
-// parameter m = k^2), the elliptic *functions* complementing the existing
-// elliptic *integrals*, plus rootsLegendre(n) (Gauss-Legendre quadrature
-// nodes/weights via Newton refinement) for custom-order quadrature.
-export { jacobiSN, jacobiCN, jacobiDN } from './special/jacobi-elliptic.js';
-
-// Niche special functions — polylogarithm (|z| < 1 series), Struve H/L,
-// Kelvin ber/bei (order 0), and the Barnes G-function (real z > 0).
-export { polylog, struveH, struveL, kelvinBer, kelvinBei, barnesG } from './special/niche.js';
-
-// Advanced niche special functions — the Riemann–Siegel Z-function, the Lerch
-// transcendent Φ(z,s,a) (|z| < 1 series), the parabolic-cylinder function
-// D_ν(x), and the regular/irregular Coulomb wave functions F_L/G_L(η,ρ).
-export {
-  siegelZ,
-  riemannSiegelZ,
-  lerchPhi,
-  parabolicCylinderD,
-  coulombF,
-  coulombG,
-  coulombFG,
-} from './special/wave-functions.js';
-export type { CoulombFG } from './special/wave-functions.js';
-
-// Mathieu functions — characteristic values a_n(q)/b_n(q) and the 2π-periodic
-// angular functions ce_n(x,q)/se_n(x,q), via the symmetric-tridiagonal
-// eigenvalue problem for the Fourier coefficients (reuses matrix `eig`).
-export { mathieuA, mathieuB, mathieuCe, mathieuSe } from './special/mathieu.js';
-
-// Spheroidal wave functions — prolate angular characteristic values λ_mn(c)
-// and S_mn(c, η) / R_mn^{(1)}(c, ξ) via the associated-Legendre expansion.
-export {
-  spheroidalLambda,
-  spheroidalCharacteristic,
-  spheroidalAngular,
-  spheroidalRadial,
-  ferrersP,
-} from './special/spheroidal.js';
-
-// Phase 8 Task 1 — graph traversal (bfs/dfs), all-pairs Floyd-Warshall,
-// single-source Bellman-Ford (negative-weight/cycle-aware), and
-// closeness/harmonic centrality, complementing the existing Dijkstra
-// shortestPath/graphDistance in typed/graph.ts.
-export {
-  bfs,
-  dfs,
-  floydWarshall,
-  bellmanFord,
-  closenessCentrality,
-  harmonicCentrality,
-} from './graph/traversal-centrality.js';
-export type { BellmanFordResult } from './graph/traversal-centrality.js';
-
-// Phase 8 Task 2 — graph optimization: Edmonds-Karp max-flow/min-cut, A*
-// heuristic shortest path (reduces to Dijkstra with heuristic = 0), and the
-// Kuhn-Munkres Hungarian algorithm for optimal (minimum-cost) assignment.
-export { maxFlow, minCut, astar, hungarian } from './graph/optimization.js';
-export type {
-  MaxFlowResult,
-  MinCutResult,
-  AStarResult,
-  HungarianResult,
-} from './graph/optimization.js';
-
-// Phase 8 Task 5 — rigorous interval arithmetic with outward rounding
-// (Interval type, add/sub/mul/div/neg, width/mid/contains, sqrt/exp/log/pow),
-// the first verified-bounds numeric type in the library (mpmath.iv / INTLAB
-// analogue).
-
-// Graph breadth (Phase 8 follow-up) — greedy proper vertex coloring
-// (Welsh-Powell), maximum clique (Bron-Kerbosch), Louvain modularity
-// community detection, Katz centrality (networkx-compatible), and a
-// backtracking graph-isomorphism test, complementing the existing
-// traversal/shortest-path/optimization graph functions.
-export {
-  graphColoring,
-  maxClique,
-  louvainCommunities,
-  katzCentrality,
-  isIsomorphic,
-} from './graph/community-coloring.js';
-
-// Stats-breadth chunk — generalized linear models (IRLS/Fisher scoring;
-// Poisson log link, Gamma log/inverse link) generalizing the existing
-// logistic-regression IRLS to the wider GLM family.
-export { glm } from './ml/glm.js';
-export type { GlmFamily, GlmLink, GlmOptions, GlmResult } from './ml/glm.js';
 
 // Gap-analysis 2026-11-04 (§5.1) — matrix-package decompositions that were
 // implemented in `@danielsimonjr/mathts-matrix` but never surfaced here:
@@ -922,83 +665,9 @@ export type {
   EigOptions,
 } from '@danielsimonjr/mathts-matrix';
 
-// Gap-analysis 2026-11-04 Batch B — special functions (erf/Dawson, exponential integrals, spherical Bessel, angular momentum, zeta family).
-export { erfinv, erfcinv, erfcx, dawson } from './special/erf-extra.js';
-export { expIntegralE1, expn, sinhIntegral, coshIntegral } from './special/exp-integrals.js';
-export {
-  sphericalBesselJ,
-  sphericalBesselY,
-  sphericalBesselI,
-  sphericalBesselK,
-  hankelH1,
-  hankelH2,
-  besselJZeros,
-} from './special/spherical-bessel.js';
-export {
-  wigner3j,
-  clebschGordan,
-  wigner6j,
-  sphericalHarmonic,
-} from './special/angular-momentum.js';
-export {
-  hurwitzZeta,
-  dirichletEta,
-  bernoulliPolynomial,
-  eulerPolynomial,
-} from './special/zeta-extra.js';
-
 // Gap-analysis 2026-11-04 Batch C — numerical methods (global optimizers, constrained, Gauss nodes, quadrature, finite differences).
 
-// Gap-analysis 2026-11-04 Batch D — number theory, integer matrices, real roots.
-export {
-  modPow,
-  prevPrime,
-  legendreSymbol,
-  sqrtMod,
-  isCarmichael,
-} from './numbertheory/modular.js';
-export {
-  isSquarefree,
-  radical,
-  bigOmega,
-  smallOmega,
-  liouvilleLambda,
-  vonMangoldt,
-  mertens,
-  isPerfect,
-  isPerfectPower,
-  isPrimePower,
-  integerSqrt,
-  integerNthRoot,
-  digitSum,
-  digitalRoot,
-  collatzSteps,
-  primorial,
-} from './numbertheory/arithmetic-functions.js';
-export {
-  motzkin,
-  narayana,
-  schroder,
-  delannoy,
-  pell,
-  tribonacci,
-  eulerianNumber,
-  lahNumber,
-  integerPartitionsGen,
-  compositionsGen,
-  grayCode,
-  binomialMod,
-} from './numbertheory/sequences.js';
-export {
-  linearDiophantine,
-  pellSolve,
-  frobeniusNumber,
-  zeckendorf,
-  sumOfTwoSquares,
-  egyptianFraction,
-  fareySequence,
-} from './numbertheory/diophantine.js';
-export { hermiteNormalForm, smithNormalForm, lll } from './numbertheory/integer-matrices.js';
+// Gap-analysis 2026-11-04 Batch D — real roots (number theory and integer matrices live in ./native/index.js).
 export {
   sturmSequence,
   sturmRootCount,
@@ -1007,49 +676,8 @@ export {
   realRoots,
 } from './cas/real-roots.js';
 
-// Gap-analysis 2026-11-04 Batch E1–E6 — signal processing (conv2/sinc re-exports, windows, waveforms, Lomb-Scargle, system response, DTW).
-export { conv2 } from './signal/conv.js';
-export type { ConvMode } from './signal/conv.js';
+// Gap-analysis 2026-11-04 Batch E1 — signal processing (sinc re-export; other signal modules live in ./native/index.js).
 export { sinc } from './signal-filter-extra.js';
-export {
-  kaiserWindow,
-  gaussianWindow,
-  tukeyWindow,
-  blackmanHarrisWindow,
-  nuttallWindow,
-  flattopWindow,
-  bohmanWindow,
-  parzenWindow,
-  cosineWindow,
-  exponentialWindow,
-  getWindow,
-} from './signal/windows-extra.js';
-export type { ExtraWindowName, WindowOptions } from './signal/windows-extra.js';
-export {
-  chirp,
-  squareWave,
-  sawtooth,
-  gaussPulse,
-  unitImpulse,
-  sweepPoly,
-} from './signal/waveforms.js';
-export type { ChirpMethod, ChirpOptions } from './signal/waveforms.js';
-export { lombScargle } from './signal/lomb-scargle.js';
-export type { LombScargleOptions } from './signal/lomb-scargle.js';
-export {
-  impulseResponse,
-  stepResponse,
-  tf2ss,
-  ss2tf,
-  cont2discrete,
-  iirNotch,
-  iirPeak,
-  tf2zpk,
-  sos2tf,
-} from './signal/system-response.js';
-export type { StateSpace, DiscretizeMethod, BiquadCoefficients } from './signal/system-response.js';
-export { dtw } from './signal/dtw.js';
-export type { DtwOptions, DtwResult } from './signal/dtw.js';
 
 // Gap-analysis 2026-11-04 Batch E2 — special matrices, linalg extras, geometry predicates/curves.
 export {
@@ -1072,22 +700,3 @@ export {
   choleskyUpdate,
   choleskyDowndate,
 } from './linalg-extra2.js';
-export {
-  orient2D,
-  orient3D,
-  inCircle,
-  pointInTriangle,
-  barycentricCoordinates,
-  polygonIsConvex,
-} from './geometry/predicates.js';
-export { polygonClip, minkowskiSum, earClipping } from './geometry/polygon-ops.js';
-export {
-  douglasPeucker,
-  hausdorffDistance,
-  frechetDistance,
-  closestPair,
-  minimumEnclosingCircle,
-  catmullRom,
-  arcLength,
-  curvature,
-} from './geometry/curves.js';

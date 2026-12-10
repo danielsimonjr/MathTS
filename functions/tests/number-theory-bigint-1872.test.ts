@@ -9,8 +9,8 @@
  */
 import { describe, expect, it } from 'vitest';
 import { chineseRemainder } from '../src/index.js';
-import { digitSum, isPerfect } from '../src/numbertheory/arithmetic-functions.js';
-import { modPow } from '../src/numbertheory/modular.js';
+import { digitSum, isPerfect } from '../src/native/numbertheory/arithmetic-functions.js';
+import { modPow } from '../src/native/numbertheory/modular.js';
 
 describe('chineseRemainder', () => {
   it('is exact for bigints whose moduli multiply past 2^53 (before: silently wrong)', () => {

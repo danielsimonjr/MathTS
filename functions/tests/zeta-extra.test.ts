@@ -4,7 +4,7 @@ import {
   dirichletEta,
   bernoulliPolynomial,
   eulerPolynomial,
-} from '../src/special/zeta-extra.js';
+} from '../src/native/special/zeta-extra.js';
 
 const relErr = (a: number, b: number): number => Math.abs(a - b) / Math.max(1e-300, Math.abs(b));
 

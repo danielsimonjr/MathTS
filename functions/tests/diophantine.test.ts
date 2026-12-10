@@ -7,7 +7,7 @@ import {
   sumOfTwoSquares,
   egyptianFraction,
   fareySequence,
-} from '../src/numbertheory/diophantine.js';
+} from '../src/native/numbertheory/diophantine.js';
 
 describe('linearDiophantine', () => {
   it('finds a particular solution and the step vector', () => {

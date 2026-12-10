@@ -4,7 +4,7 @@ import {
   clebschGordan,
   wigner6j,
   sphericalHarmonic,
-} from '../src/special/angular-momentum.js';
+} from '../src/native/special/angular-momentum.js';
 
 const relErr = (a: number, b: number): number => Math.abs(a - b) / Math.max(1e-300, Math.abs(b));
 

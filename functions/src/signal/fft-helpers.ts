@@ -20,7 +20,10 @@ import { collectionSize, type VectorMatrix } from '../typed/number-matrix.js';
 import { isMatrix, isSparseMatrix } from '../utils/is.js';
 import { boxedOfNative, denseOfSize, sparseOfSize } from '../shared/matrix-bridge.js';
 import { arraySize, validate } from '../utils/array.js';
-import { fftshift as fftshiftGeneric, ifftshift as ifftshiftGeneric } from './fft.js';
+import {
+  fftshift as fftshiftGeneric,
+  ifftshift as ifftshiftGeneric,
+} from '../native/signal/fft.js';
 
 /** Minimal complex shape used to normalize typed-function outputs (number or Complex). */
 interface ComplexLike {
