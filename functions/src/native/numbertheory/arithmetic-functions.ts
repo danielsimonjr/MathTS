@@ -4,9 +4,9 @@
  * prime-power tests, exact integer roots, digit sums, Collatz and primorial.
  */
 
-import { assertLoopOrder, MAX_ALLOC_ELEMENTS } from '../utils/limits.js';
+import { assertLoopOrder, MAX_ALLOC_ELEMENTS } from '../../utils/limits.js';
 import { trialFactorize as factorize } from './modular.js';
-import { divisorSigmaBigInt } from '../typed/exact-integers.js';
+import { divisorSigmaBigInt } from '../../typed/exact-integers.js';
 
 /** Largest `n` for primorial (n = 1e7 takes about 2 s). */
 const PRIMORIAL_MAX_N = 10_000_000;

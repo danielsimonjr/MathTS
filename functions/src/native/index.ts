@@ -465,3 +465,119 @@ export {
   bernoulliPolynomial,
   eulerPolynomial,
 } from './special/zeta-extra.js';
+
+export { ols } from './ml/ols.js';
+export type { OlsOptions, OlsResult } from './ml/ols.js';
+
+export { ridge, lasso, elasticNet } from './ml/regularized-regression.js';
+export type {
+  RidgeOptions,
+  CoordinateDescentOptions,
+  RegularizedRegressionResult,
+} from './ml/regularized-regression.js';
+
+export { logisticRegression } from './ml/logistic-regression.js';
+export type {
+  LogisticRegressionOptions,
+  LogisticRegressionResult,
+} from './ml/logistic-regression.js';
+
+export { dbscan, knnClassify, knnRegress } from './ml/dbscan-knn.js';
+
+export { gaussianKDE } from './ml/kde.js';
+export type { GaussianKDEOptions, GaussianKDEResult } from './ml/kde.js';
+
+export { glm } from './ml/glm.js';
+export type { GlmFamily, GlmLink, GlmOptions, GlmResult } from './ml/glm.js';
+
+export {
+  bfs,
+  dfs,
+  floydWarshall,
+  bellmanFord,
+  closenessCentrality,
+  harmonicCentrality,
+} from './graph/traversal-centrality.js';
+export type { BellmanFordResult } from './graph/traversal-centrality.js';
+
+export { maxFlow, minCut, astar, hungarian } from './graph/optimization.js';
+export type {
+  MaxFlowResult,
+  MinCutResult,
+  AStarResult,
+  HungarianResult,
+} from './graph/optimization.js';
+
+export {
+  graphColoring,
+  maxClique,
+  louvainCommunities,
+  katzCentrality,
+  isIsomorphic,
+} from './graph/community-coloring.js';
+
+export {
+  continuedFraction,
+  eulerNumbers,
+  stirlingS1,
+  discreteLog,
+  primitiveRoot,
+  multiplicativeOrder,
+  kroneckerSymbol,
+  permutationsGen,
+  combinationsGen,
+} from './numbertheory/extra.js';
+
+export {
+  modPow,
+  prevPrime,
+  legendreSymbol,
+  sqrtMod,
+  isCarmichael,
+} from './numbertheory/modular.js';
+
+export {
+  isSquarefree,
+  radical,
+  bigOmega,
+  smallOmega,
+  liouvilleLambda,
+  vonMangoldt,
+  mertens,
+  isPerfect,
+  isPerfectPower,
+  isPrimePower,
+  integerSqrt,
+  integerNthRoot,
+  digitSum,
+  digitalRoot,
+  collatzSteps,
+  primorial,
+} from './numbertheory/arithmetic-functions.js';
+
+export {
+  motzkin,
+  narayana,
+  schroder,
+  delannoy,
+  pell,
+  tribonacci,
+  eulerianNumber,
+  lahNumber,
+  integerPartitionsGen,
+  compositionsGen,
+  grayCode,
+  binomialMod,
+} from './numbertheory/sequences.js';
+
+export {
+  linearDiophantine,
+  pellSolve,
+  frobeniusNumber,
+  zeckendorf,
+  sumOfTwoSquares,
+  egyptianFraction,
+  fareySequence,
+} from './numbertheory/diophantine.js';
+
+export { hermiteNormalForm, smithNormalForm, lll } from './numbertheory/integer-matrices.js';

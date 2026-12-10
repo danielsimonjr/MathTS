@@ -1,11 +1,15 @@
 import { vertexStatistic } from '../graph/vertex-results.js';
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import { isSparseMatrix as isNativeSparse } from '@danielsimonjr/mathts-matrix';
-import { isSparseMatrix as isBoxedSparse } from '../utils/is.js';
-import { denseOfSize, sparseOfSize } from '../shared/matrix-bridge.js';
-import { matrixVector, vectorResult, type OutputMatrix } from '../typed/vector-transform.js';
-import { collectionSize, vectorMatrixEntries, type VectorMatrix } from '../typed/number-matrix.js';
-import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
+import { isSparseMatrix as isBoxedSparse } from '../../utils/is.js';
+import { denseOfSize, sparseOfSize } from '../../shared/matrix-bridge.js';
+import { matrixVector, vectorResult, type OutputMatrix } from '../../typed/vector-transform.js';
+import {
+  collectionSize,
+  vectorMatrixEntries,
+  type VectorMatrix,
+} from '../../typed/number-matrix.js';
+import { nativeMatrixRows, type NativeMatrixInput } from '../../matrix/native-matrix-rows.js';
 /**
  * Density-based clustering (DBSCAN) + k-nearest-neighbour classifier/regressor
  * (Phase 3 Task 4 — ML primitives).

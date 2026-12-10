@@ -6,9 +6,9 @@
  * each step solves `(XᵀWX) Δ = Xᵀ(y - p)` for the Newton update, `W = diag(p(1-p))`.
  */
 import { mathTyped } from '@danielsimonjr/mathts-core';
-import { vectorCoordinates, type ScientificVector } from '../typed/number-matrix.js';
-import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
-import { linsolve } from '../typed/numeric.js';
+import { vectorCoordinates, type ScientificVector } from '../../typed/number-matrix.js';
+import { nativeMatrixRows, type NativeMatrixInput } from '../../matrix/native-matrix-rows.js';
+import { linsolve } from '../../typed/numeric.js';
 
 /** Options for `logisticRegression`. */
 export interface LogisticRegressionOptions {

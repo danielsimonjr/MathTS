@@ -10,7 +10,7 @@ import { matrixVector, vectorResult, type OutputMatrix } from '../../typed/vecto
 import { vectorMatrixEntries, type VectorMatrix } from '../../typed/number-matrix.js';
 import { nativeMatrixRows, type NativeMatrixInput } from '../../matrix/native-matrix-rows.js';
 import { matMul, svd } from '@danielsimonjr/mathts-matrix';
-import { rankNearest } from '../../ml/dbscan-knn.js';
+import { rankNearest } from '../ml/dbscan-knn.js';
 
 // =============================================================================
 // Bounding box

@@ -8,11 +8,11 @@
  */
 import { NumericError } from '@danielsimonjr/mathts-core/internal';
 import { mathTyped } from '@danielsimonjr/mathts-core';
-import { vectorCoordinates, type ScientificVector } from '../typed/number-matrix.js';
-import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
+import { vectorCoordinates, type ScientificVector } from '../../typed/number-matrix.js';
+import { nativeMatrixRows, type NativeMatrixInput } from '../../matrix/native-matrix-rows.js';
 import { pairwiseDot, sumSquaredDeviations } from '@danielsimonjr/mathts-core';
 import { matMul as matmul } from '@danielsimonjr/mathts-matrix';
-import { studentTTwoSidedP } from '../native/stats/distribution-functions.js';
+import { studentTTwoSidedP } from '../stats/distribution-functions.js';
 
 /** Options for `ols`. */
 export interface OlsOptions {

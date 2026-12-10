@@ -16,7 +16,7 @@ import {
   digitalRoot,
   collatzSteps,
   primorial,
-} from '../src/numbertheory/arithmetic-functions.js';
+} from '../src/native/numbertheory/arithmetic-functions.js';
 
 describe('arithmetic functions', () => {
   it('squarefree, radical and Omega counts', () => {
