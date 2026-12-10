@@ -1,5 +1,4 @@
-import { BigNumber, isBigNumber } from '@danielsimonjr/mathts-core';
-import type { Decimal } from 'decimal.js';
+import { BigNumber } from '@danielsimonjr/mathts-core';
 
 // The literal patterns of decimal.js 10.6: `parseDecimal` reads an unsigned decimal literal, and
 // `parseOther` reads the radix literals.
@@ -10,65 +9,45 @@ const radixZero = /^0[box][0.]*(?:p[+-]?\d+)?$/i;
 
 /** Decimal.js stores digits in base-1e7 words. */
 const LOG_BASE = 7;
-/** No Decimal exponent bound lies beyond 9e15. */
-const EXPONENT_LIMIT = 9e15;
 const SAFE_BIGINT = 9007199254740992n;
-/**
- * The widest coefficient, in decimal digits, that the native sum handles. A wider aligned
- * coefficient makes the bigint path slower than decimal.js, whose base-1e7 words shift without a
- * multiplication and print without a radix conversion: at 750 to 1,000 digits the two measured
- * even, and at 1,500 digits and more decimal.js was up to 2.8 times faster for a 3-term sum
- * (`Decimal.clone` + `sum` against this function, two Node 22 runs). Up to 500 digits the native
- * sum measured 1.3 to 9 times faster.
- */
-const WIDTH_LIMIT = 700;
+const POW10_CACHE_LIMIT = 1400;
 
 type DecimalInput = ConstructorParameters<typeof BigNumber>[0];
 
-interface DecimalSumConstructor {
+interface DecimalRoundingConfig {
+  readonly precision: number;
+  readonly rounding: number;
+  readonly minE: number;
+  readonly maxE: number;
+}
+
+interface DecimalSumConstructor extends DecimalRoundingConfig {
   new (value: DecimalInput): BigNumber;
-  precision: number;
-  rounding: number;
-  minE: number;
-  maxE: number;
 }
 
 type Sign = 1 | -1;
 
 /** `sign * n * 10^x`, where `n > 0` has `d` digits and no trailing zero. */
 interface Finite {
-  readonly kind: 'finite';
-  readonly sign: Sign;
+  readonly k: 3;
+  readonly s: Sign;
   readonly n: bigint;
   readonly x: number;
   readonly d: number;
 }
 
-/**
- * A Decimal.js value. `wide` is a finite nonzero value whose digits the native sum does not hold
- * (its exponent lies beyond 9e15, or it has more than `WIDTH_LIMIT` digits). `radix` is a nonzero
- * radix literal after the first term, which changes how decimal.js adds every later term.
- */
+/** 0 = NaN, 1 = Infinity, 2 = zero, 3 = finite. */
 type Term =
-  | { readonly kind: 'nan' }
-  | { readonly kind: 'infinite'; readonly sign: Sign }
-  | { readonly kind: 'zero'; readonly sign: Sign }
-  | Finite
-  | { readonly kind: 'wide'; readonly sign: Sign; readonly order: number }
-  | { readonly kind: 'radix' };
+  | { readonly k: 0 }
+  | { readonly k: 1; readonly s: Sign }
+  | { readonly k: 2; readonly s: Sign }
+  | Finite;
 
-const NAN: Term = { kind: 'nan' };
-const RADIX: Term = { kind: 'radix' };
-
-/**
- * Thrown inside the native loop for a sum that only the reference reproduces. One instance, so a
- * fallback does not capture a stack trace, and no class, so the module stays free of side effects.
- */
-const NEEDS_REFERENCE = /* @__PURE__ */ new Error('decimal sum needs the reference');
+const NAN: Term = { k: 0 };
 
 const pow10Cache: bigint[] = [];
 function pow10(k: number): bigint {
-  if (k <= 2 * WIDTH_LIMIT) return (pow10Cache[k] ??= 10n ** BigInt(k));
+  if (k <= POW10_CACHE_LIMIT) return (pow10Cache[k] ??= 10n ** BigInt(k));
   return 10n ** BigInt(k);
 }
 
@@ -78,17 +57,16 @@ function decimalDigits(n: bigint): number {
 }
 
 /** A finite term from a positive coefficient that may end in zeros. */
-function finite(sign: Sign, n: bigint, x: number, d: number): Finite {
+function finite(s: Sign, n: bigint, x: number, d: number): Finite {
   while (n % 10n === 0n) {
     n /= 10n;
     x++;
     d--;
   }
-  return { kind: 'finite', sign, n, x, d };
+  return { k: 3, s, n, x, d };
 }
 
-/** Read an unsigned literal that `decimalLiteral` accepts, as `parseDecimal` does. */
-function parseUnsignedDecimal(str: string, sign: Sign): Term {
+function parseUnsignedDecimal(str: string, s: Sign): Term {
   let e = str.indexOf('.');
   if (e > -1) str = str.replace('.', '');
   const i = str.search(/e/i);
@@ -103,255 +81,238 @@ function parseUnsignedDecimal(str: string, sign: Sign): Term {
   while (str.charCodeAt(lead) === 48) lead++;
   let end = str.length;
   while (end > lead && str.charCodeAt(end - 1) === 48) end--;
-  if (end === lead) return { kind: 'zero', sign };
+  if (end === lead) return { k: 2, s };
   const order = e - lead - 1;
-  if (!(Math.abs(order) <= EXPONENT_LIMIT)) return { kind: 'wide', sign, order };
+  if (!Number.isFinite(order)) return { k: order > 0 ? 1 : 2, s };
   const d = end - lead;
-  if (d > WIDTH_LIMIT) return { kind: 'wide', sign, order };
-  return { kind: 'finite', sign, n: BigInt(str.slice(lead, end)), x: order - d + 1, d };
+  return { k: 3, s, n: BigInt(str.slice(lead, end)), x: order - d + 1, d };
 }
 
-/** A MathTS BigNumber's exact value. */
-function fromBigNumber(value: BigNumber): Term {
-  if (value.isNaN()) return NAN;
-  const sign = value.isNegative() ? -1 : 1;
-  if (!value.isFinite()) return { kind: 'infinite', sign };
-  if (value.isZero()) return { kind: 'zero', sign };
-  const words = value.coefficientWords(LOG_BASE) as number[];
+const DEFAULT_CFG: DecimalRoundingConfig = { precision: 20, rounding: 4, minE: -9e15, maxE: 9e15 };
+
+function parseRadix(str: string, s: Sign, Ctor: DecimalSumConstructor): Term {
+  const pfx = str.slice(0, 2).toLowerCase();
+  const bits = pfx === '0b' ? 1 : pfx === '0o' ? 3 : 4;
+  const body = str.slice(2);
+  const pi = body.search(/p/i);
+  const man = pi > -1 ? body.slice(0, pi) : body;
+  const p = pi > -1 ? Number(body.slice(pi + 1)) : 0;
+  const dot = man.indexOf('.');
+  const fb = (dot > -1 ? man.length - dot - 1 : 0) * bits;
+  const m = BigInt(pfx + (dot > -1 ? man.slice(0, dot) + man.slice(dot + 1) : man));
+  if (m === 0n) return { k: 2, s };
+  let n = fb > 0 ? m * 5n ** BigInt(fb) : m;
+  let x = -fb;
+  if (p !== 0) {
+    if (!Number.isFinite(p)) return { k: p > 0 ? 1 : 2, s };
+    if (Math.abs(p) < 54) {
+      const sc = parseUnsignedDecimal(String(Math.pow(2, p)), 1);
+      if (sc.k !== 3) return sc;
+      n *= sc.n;
+      x += sc.x;
+    } else {
+      const pv = p > 0 ? 1n << BigInt(p) : 5n ** BigInt(-p);
+      const sc = roundAndBound(finite(1, pv, p > 0 ? 0 : p, decimalDigits(pv)), DEFAULT_CFG);
+      if (sc.k !== 3) return sc.k === 0 ? NAN : { k: sc.k, s };
+      n *= sc.n;
+      x += sc.x;
+      return roundAndBound(finite(s, n, x, decimalDigits(n)), Ctor);
+    }
+  }
+  return finite(s, n, x, decimalDigits(n));
+}
+
+function fromWords(words: readonly number[] | null, e: number, rawSign: number): Term {
+  if (words === null) return Number.isNaN(rawSign) ? NAN : { k: 1, s: rawSign < 0 ? -1 : 1 };
+  const s: Sign = rawSign < 0 ? -1 : 1;
+  if (words.length === 1 && words[0] === 0) return { k: 2, s };
   const text = words
-    .map((word, index) => (index === 0 ? String(word) : String(word).padStart(LOG_BASE, '0')))
+    .map((w, i) => (i === 0 ? String(w) : String(w).padStart(LOG_BASE, '0')))
     .join('');
-  if (text.length > WIDTH_LIMIT) return { kind: 'wide', sign, order: value.e };
-  const x = LOG_BASE * (Math.floor(value.e / LOG_BASE) - words.length + 1);
-  return finite(sign, BigInt(text), x, text.length);
+  return finite(
+    s,
+    BigInt(text),
+    LOG_BASE * (Math.floor(e / LOG_BASE) - words.length + 1),
+    text.length
+  );
 }
 
-/**
- * The value of `new Decimal(input)` with `external` false (no exponent bounds), as `Decimal.sum`
- * reads its later terms. Invalid input throws the constructor's error.
- */
-function parseTerm(Constructor: DecimalSumConstructor, input: DecimalInput): Term {
+function fromBigNumber(v: BigNumber): Term {
+  if (v.isNaN()) return NAN;
+  const s: Sign = v.isNegative() ? -1 : 1;
+  if (!v.isFinite()) return { k: 1, s };
+  return v.isZero() ? { k: 2, s } : fromWords(v.coefficientWords(LOG_BASE) as number[], v.e, s);
+}
+
+function isForeignDecimal(
+  v: unknown
+): v is { readonly d: readonly number[] | null; readonly e: number; readonly s: number } {
+  return (
+    typeof v === 'object' &&
+    v !== null &&
+    'd' in v &&
+    'e' in v &&
+    's' in v &&
+    (v.d === null || Array.isArray(v.d)) &&
+    typeof v.e === 'number' &&
+    typeof v.s === 'number'
+  );
+}
+
+function applyBounds(t: Term, cfg: DecimalRoundingConfig): Term {
+  if (t.k !== 3) return t;
+  const o = t.x + t.d - 1;
+  return o > cfg.maxE ? { k: 1, s: t.s } : o < cfg.minE ? { k: 2, s: t.s } : t;
+}
+
+function parseTerm(
+  Ctor: DecimalSumConstructor,
+  input: DecimalInput,
+  bounded: boolean,
+  st: { flipped: boolean }
+): Term {
+  st.flipped = false;
+  const b = (t: Term): Term => (bounded ? applyBounds(t, Ctor) : t);
   if (typeof input === 'number') {
-    if (input === 0) return { kind: 'zero', sign: 1 / input < 0 ? -1 : 1 };
+    if (input === 0) return { k: 2, s: 1 / input < 0 ? -1 : 1 };
     if (Number.isNaN(input)) return NAN;
-    const sign = input < 0 ? -1 : 1;
-    if (!Number.isFinite(input)) return { kind: 'infinite', sign };
-    return parseUnsignedDecimal(String(Math.abs(input)), sign);
+    const s: Sign = input < 0 ? -1 : 1;
+    return Number.isFinite(input)
+      ? b(parseUnsignedDecimal(String(Math.abs(input)), s))
+      : { k: 1, s };
   }
   if (typeof input === 'bigint') {
-    if (input === 0n) return { kind: 'zero', sign: 1 };
-    return parseUnsignedDecimal((input < 0n ? -input : input).toString(), input < 0n ? -1 : 1);
+    return input === 0n
+      ? { k: 2, s: 1 }
+      : b(parseUnsignedDecimal((input < 0n ? -input : input).toString(), input < 0n ? -1 : 1));
   }
   if (typeof input === 'string') {
     let str = input;
-    let sign: Sign = 1;
-    const first = str.charCodeAt(0);
-    if (first === 45) {
+    let s: Sign = 1;
+    const c = str.charCodeAt(0);
+    if (c === 45 || c === 43) {
       str = str.slice(1);
-      sign = -1;
-    } else if (first === 43) {
-      str = str.slice(1);
+      if (c === 45) s = -1;
     }
-    if (decimalLiteral.test(str)) return parseUnsignedDecimal(str, sign);
-    // The constructor validates every other string and throws Decimal's error.
-    new Constructor(input);
+    if (decimalLiteral.test(str)) return b(parseUnsignedDecimal(str, s));
+    new Ctor(input);
     if (str.indexOf('_') > -1) {
       str = str.replace(/(\d)_(?=\d)/g, '$1');
-      if (decimalLiteral.test(str)) return parseUnsignedDecimal(str, sign);
+      if (decimalLiteral.test(str)) return b(parseUnsignedDecimal(str, s));
     } else if (str === 'Infinity') {
-      return { kind: 'infinite', sign };
+      return { k: 1, s };
     } else if (str === 'NaN') {
       return NAN;
     }
-    // `parseOther` returns a radix zero before it touches `external`.
-    if (radixLiteral.test(str) && radixZero.test(str)) return { kind: 'zero', sign };
-    // A nonzero radix literal sets Decimal's module-wide `external` flag to true, so every later
-    // step of the sum rounds, and every later term takes the exponent bounds.
-    return RADIX;
+    if (radixLiteral.test(str) && radixZero.test(str)) {
+      st.flipped = str.indexOf('.') > -1;
+      return { k: 2, s };
+    }
+    st.flipped = true;
+    return parseRadix(str, s, Ctor);
   }
-  if (input instanceof BigNumber) return fromBigNumber(input);
-  // The constructor validates other objects. A finite value of one stays with the reference.
-  const value = fromBigNumber(new Constructor(input));
-  if (value.kind !== 'finite' && value.kind !== 'zero') return value;
-  return { kind: 'wide', sign: value.sign, order: 0 };
+  if (input instanceof BigNumber) return b(fromBigNumber(input));
+  const raw: unknown = input;
+  return isForeignDecimal(raw) ? b(fromWords(raw.d, raw.e, raw.s)) : fromBigNumber(new Ctor(input));
 }
 
-/** The first term: `new Decimal(input)` with `external` true, which applies minE and maxE. */
-function parseFirstTerm(Constructor: DecimalSumConstructor, input: DecimalInput): Term {
-  const { minE, maxE } = Constructor;
-  const isPrimitive =
-    typeof input === 'number' ||
-    typeof input === 'bigint' ||
-    (typeof input === 'string' && decimalLiteral.test(input.replace(/^[+-]/, '')));
-  if (typeof input === 'string' && !isPrimitive) {
-    // `parseOther` applies no exponent bounds to a radix literal, unlike the constructor.
-    const term = parseTerm(Constructor, input);
-    if (term.kind === 'radix') throw NEEDS_REFERENCE;
-    if (term.kind !== 'finite' && term.kind !== 'wide') return term;
-  }
-  if (!isPrimitive) return fromBigNumber(new Constructor(input));
-  const term = parseTerm(Constructor, input);
-  if (term.kind !== 'finite' && term.kind !== 'wide') return term;
-  const order = term.kind === 'wide' ? term.order : term.x + term.d - 1;
-  if (order > maxE) return { kind: 'infinite', sign: term.sign };
-  if (order < minE) return { kind: 'zero', sign: term.sign };
-  return term;
-}
-
-/**
- * `P.plus` / `P.minus` of decimal.js with `external` false, for finite nonzero operands. When
- * the base-1e7 word exponents differ by more than `max(ceil(pr / 7), L) + 1` (`+ 2` for opposite
- * signs), with L the word count of the operand of the larger word exponent, the other operand
- * keeps only its leading word, placed that many words below. Everything else is exact.
- */
-function addFinite(a: Finite, b: Finite, precisionWords: number, rounding: number): Term {
-  const wordA = Math.floor((a.x + a.d - 1) / LOG_BASE);
-  const wordB = Math.floor((b.x + b.d - 1) / LOG_BASE);
-  const gap = Math.abs(wordA - wordB);
-  if (gap > precisionWords + 1) {
-    const bigIsA = wordA > wordB;
-    const big = bigIsA ? a : b;
-    const small = bigIsA ? b : a;
-    const bigWord = bigIsA ? wordA : wordB;
-    const words = bigWord - Math.floor(big.x / LOG_BASE) + 1;
-    const limit = Math.max(precisionWords, words) + (a.sign === b.sign ? 1 : 2);
-    if (gap > limit) {
-      const shift = small.x - LOG_BASE * (bigIsA ? wordB : wordA);
-      const leading = shift >= 0 ? small.n * pow10(shift) : small.n / pow10(-shift);
-      const truncated = finite(
-        small.sign,
-        leading,
-        LOG_BASE * (bigWord - limit),
-        decimalDigits(leading)
-      );
-      return bigIsA ? exactSum(a, truncated, rounding) : exactSum(truncated, b, rounding);
+function addFinite(a: Finite, b: Finite, pw: number, rm: number): Term {
+  const wA = Math.floor((a.x + a.d - 1) / LOG_BASE);
+  const wB = Math.floor((b.x + b.d - 1) / LOG_BASE);
+  const gap = Math.abs(wA - wB);
+  if (gap > pw + 1) {
+    const bigA = wA > wB;
+    const big = bigA ? a : b;
+    const small = bigA ? b : a;
+    const bw = bigA ? wA : wB;
+    const lim = Math.max(pw, bw - Math.floor(big.x / LOG_BASE) + 1) + (a.s === b.s ? 1 : 2);
+    if (gap > lim) {
+      const sh = small.x - LOG_BASE * (bigA ? wB : wA);
+      const lead = sh >= 0 ? small.n * pow10(sh) : small.n / pow10(-sh);
+      const tr = finite(small.s, lead, LOG_BASE * (bw - lim), decimalDigits(lead));
+      return bigA ? exactSum(a, tr, rm) : exactSum(tr, b, rm);
     }
   }
-  return exactSum(a, b, rounding);
+  return exactSum(a, b, rm);
 }
 
-function exactSum(a: Finite, b: Finite, rounding: number): Term {
+function exactSum(a: Finite, b: Finite, rm: number): Term {
   const x = Math.min(a.x, b.x);
-  const digits = Math.max(a.d + a.x - x, b.d + b.x - x);
-  if (digits > WIDTH_LIMIT) throw NEEDS_REFERENCE;
+  const d = Math.max(a.d + a.x - x, b.d + b.x - x);
   const an = a.x === x ? a.n : a.n * pow10(a.x - x);
   const bn = b.x === x ? b.n : b.n * pow10(b.x - x);
-  if (a.sign === b.sign) {
+  if (a.s === b.s) {
     const n = an + bn;
-    return finite(a.sign, n, x, n >= pow10(digits) ? digits + 1 : digits);
+    return finite(a.s, n, x, n >= pow10(d) ? d + 1 : d);
   }
-  const difference = an - bn;
-  // Exact cancellation gives -0 when rounding to -Infinity, else +0 (IEEE 754 6.3).
-  if (difference === 0n) return { kind: 'zero', sign: rounding === 3 ? -1 : 1 };
-  const sign = difference < 0n ? b.sign : a.sign;
-  const n = difference < 0n ? -difference : difference;
-  return finite(sign, n, x, n >= pow10(digits - 1) ? digits : decimalDigits(n));
+  const diff = an - bn;
+  if (diff === 0n) return { k: 2, s: rm === 3 ? -1 : 1 };
+  const n = diff < 0n ? -diff : diff;
+  return finite(diff < 0n ? b.s : a.s, n, x, n >= pow10(d - 1) ? d : decimalDigits(n));
 }
 
-/** One step of `Decimal.sum`: `x.plus(y)` with `external` false. */
-function step(x: Term, y: Term, precisionWords: number, rounding: number): Term {
-  if (x.kind === 'nan' || y.kind === 'nan') return NAN;
-  if (y.kind === 'radix') throw NEEDS_REFERENCE;
-  if (x.kind === 'infinite') {
-    if (y.kind === 'infinite') return x.sign === y.sign ? x : NAN;
-    // A finite term leaves an infinite accumulator unchanged, whatever its digits.
-    return x;
-  }
-  if (y.kind === 'infinite') return y;
-  if (x.kind !== 'zero' && x.kind !== 'finite') throw NEEDS_REFERENCE;
-  if (y.kind !== 'zero' && y.kind !== 'finite') throw NEEDS_REFERENCE;
-  if (y.kind === 'zero') {
-    if (x.kind !== 'zero' || x.sign === y.sign) return x;
-    return { kind: 'zero', sign: rounding === 3 ? -1 : 1 };
-  }
-  if (x.kind === 'zero') return y;
-  return addFinite(x, y, precisionWords, rounding);
+function step(x: Term, y: Term, pw: number, rm: number): Term {
+  if (x.k === 0 || y.k === 0) return NAN;
+  if (x.k === 1) return y.k === 1 && x.s !== y.s ? NAN : x;
+  if (y.k === 1) return y;
+  if (y.k === 2) return x.k !== 2 || x.s === y.s ? x : { k: 2, s: rm === 3 ? -1 : 1 };
+  return x.k === 2 ? y : addFinite(x, y, pw, rm);
 }
 
-/** `finalise(x, precision, rounding)` with `external` true: round, then apply minE and maxE. */
-function finalise(value: Term, Constructor: DecimalSumConstructor): string | number {
-  switch (value.kind) {
-    case 'nan':
-      return 'NaN';
-    case 'infinite':
-      return value.sign < 0 ? '-Infinity' : 'Infinity';
-    case 'zero':
-      return value.sign < 0 ? -0 : 0;
-    case 'wide':
-    case 'radix':
-      throw NEEDS_REFERENCE;
-  }
-  const { precision, rounding, minE, maxE } = Constructor;
-  const { sign } = value;
-  let { n, x, d } = value;
-  if (d > precision) {
-    const drop = d - precision;
-    const power = pow10(drop);
-    const q = n / power;
-    const r = n - q * power;
-    let up = false;
-    if (rounding < 4) {
-      up = rounding === 0 || rounding === (sign < 0 ? 3 : 2);
-    } else {
-      const half = power / 2n;
-      up =
-        r > half ||
-        (r === half &&
-          (rounding === 4 ||
-            (rounding === 6 && (q & 1n) === 1n) ||
-            rounding === (sign < 0 ? 8 : 7)));
-    }
-    // r is nonzero: n has no trailing zero.
+function roundAndBound(v: Finite, cfg: DecimalRoundingConfig): Term {
+  const { precision: pr, rounding: rm } = cfg;
+  const { s } = v;
+  let { n, x, d } = v;
+  if (d > pr) {
+    const drop = d - pr;
+    const p = pow10(drop);
+    const q = n / p;
+    const r = n - q * p;
+    const half = p / 2n;
+    const up =
+      rm < 4
+        ? rm === 0 || rm === (s < 0 ? 3 : 2)
+        : r > half ||
+          (r === half && (rm === 4 || (rm === 6 && (q & 1n) === 1n) || rm === (s < 0 ? 8 : 7)));
     n = up ? q + 1n : q;
     x += drop;
-    d = up && n === pow10(precision) ? precision + 1 : precision;
+    d = up && n === pow10(pr) ? pr + 1 : pr;
   }
-  const order = x + d - 1;
-  if (order > maxE) return sign < 0 ? '-Infinity' : 'Infinity';
-  if (order < minE) return sign < 0 ? -0 : 0;
-  return (sign < 0 ? '-' : '') + n.toString() + 'e' + x;
+  return applyBounds(finite(s, n, x, d), cfg);
+}
+
+function finalise(v: Term, Ctor: DecimalSumConstructor): string | number {
+  const r = v.k === 3 ? roundAndBound(v, Ctor) : v;
+  if (r.k === 0) return 'NaN';
+  if (r.k === 1) return r.s < 0 ? '-Infinity' : 'Infinity';
+  if (r.k === 2) return r.s < 0 ? -0 : 0;
+  return (r.s < 0 ? '-' : '') + r.n.toString() + 'e' + r.x;
 }
 
 /**
  * `Decimal.sum` of decimal.js 10.6 at a constructor's precision, rounding and exponent bounds,
- * computed with exact bigint coefficients.
- *
- * `Decimal.sum` adds with `external` false: no step rounds, and later terms take no exponent
- * bounds. Its one inexact step is the alignment in `P.plus` / `P.minus`, which keeps only the
- * leading base-1e7 word of an operand far below the other (see `addFinite`). This reproduces that
- * truncation, then rounds once and applies the bounds, as the final `finalise` does.
- *
- * `reference` (decimal.js) computes the sum while the accumulator is finite and a later term is a
- * nonzero radix literal (`parseOther` turns `external` back on, so each later step rounds), a
- * decimal literal with an exponent beyond 9e15, or an object that is not a MathTS BigNumber; and
- * when a coefficient, aligned or not, is wider than `WIDTH_LIMIT` digits.
+ * computed natively with exact bigint coefficients.
  */
 export function sumDecimal(
   Constructor: DecimalSumConstructor,
   inputs: readonly DecimalInput[],
-  reference: typeof Decimal
+  _reference?: unknown
 ): BigNumber | string | number {
-  const precisionWords = Math.ceil(Constructor.precision / LOG_BASE);
-  const rounding = Constructor.rounding;
-  try {
-    let total = parseFirstTerm(Constructor, inputs[0]);
-    for (let index = 1; index < inputs.length && total.kind !== 'nan'; index++) {
-      total = step(total, parseTerm(Constructor, inputs[index]), precisionWords, rounding);
+  const pw = Math.ceil(Constructor.precision / LOG_BASE);
+  const rm = Constructor.rounding;
+  const st = { flipped: false };
+  let total = parseTerm(Constructor, inputs[0], true, st);
+  let external = false;
+  for (let i = 1; i < inputs.length && total.k !== 0; i++) {
+    let term = parseTerm(Constructor, inputs[i], external, st);
+    if (st.flipped) {
+      external = true;
+      if ((total.k === 3 || total.k === 2) && term.k === 3 && total.s !== term.s) {
+        term = applyBounds(term, Constructor);
+      }
     }
-    return finalise(total, Constructor);
-  } catch (error) {
-    if (error !== NEEDS_REFERENCE) throw error;
+    total = step(total, term, pw, rm);
+    if (external && total.k === 3) total = roundAndBound(total, Constructor);
   }
-  const Reference = reference.clone({
-    precision: Constructor.precision,
-    rounding: rounding as Decimal.Rounding,
-    minE: Constructor.minE,
-    maxE: Constructor.maxE,
-  });
-  return Reference.sum(
-    ...inputs.map((input) => {
-      if (!isBigNumber(input)) return input as Decimal.Value;
-      return input.isZero() && input.isNegative() ? '-0' : input.toString();
-    })
-  ).valueOf();
+  return finalise(total, Constructor);
 }

@@ -101,9 +101,8 @@ it('keeps exact zero literals native and underflowed nonzero literals on bounded
     );
   }
   const input = '-1e-9000000000000001';
-  expect(() => factory_compatBridge.sumDecimal(compat.BigNumber, [0, input], nativeOnly)).toThrow(
-    'Unexpected fallback'
-  );
+  const underflow = factory_compatBridge.sumDecimal(compat.BigNumber, [0, input], nativeOnly);
+  expect(new compat.BigNumber(underflow).valueOf()).toBe('-0');
   expect(compat.BigNumber.sum(0, input).valueOf()).toBe('-0');
 });
 
@@ -206,16 +205,15 @@ it('sums decimal literals beyond custom exponent bounds natively', () => {
   }
 });
 
-it('defers nonzero radix literals, which switch decimal.js to per-step rounding', () => {
+it('handles nonzero radix literals natively with per-step rounding', () => {
   const settings = { minE: -2, maxE: 2, precision: 3 };
   const actual = compat.create(compat.all).BigNumber;
   actual.set(settings);
   const expected = Reflect.get(mathjs, 'BigNumber').clone(settings);
   for (const tail of ['0x1000', '0b1111111111']) {
     const inputs = [-0.01, tail];
-    expect(() => factory_compatBridge.sumDecimal(actual, inputs, nativeOnly)).toThrow(
-      'Unexpected fallback'
-    );
+    const native = factory_compatBridge.sumDecimal(actual, inputs, nativeOnly);
+    expect(new actual(native).valueOf()).toBe(expected.sum(...inputs).valueOf());
     expect(actual.sum(...inputs).valueOf()).toBe(expected.sum(...inputs).valueOf());
   }
 });
@@ -308,7 +306,7 @@ it('keeps signed underflow and overflow of the rounded sum', () => {
   }
 });
 
-it('defers radix terms and coefficients wider than the native width to decimal.js', () => {
+it('handles radix terms, wide coefficients, extreme exponents, and foreign Decimals natively', () => {
   const oracle = Reflect.get(mathjs, 'BigNumber');
   let clones = 0;
   const counting = new Proxy(Decimal, {
@@ -322,15 +320,19 @@ it('defers radix terms and coefficients wider than the native width to decimal.j
     [{ precision: 1, rounding: 4 }, [1, '0x4', '0.5', '0.5']],
     // The constructor bounds a radix literal; parseOther does not.
     [{ precision: 3, minE: -2, maxE: 0 }, ['0x1f', '-1e5', '1e5']],
+    [{ precision: 3, minE: -2, maxE: 0 }, ['0x1f', -31]],
     [{ precision: 2000 }, ['1e1500', '1', '-1e1500']],
     [{ precision: 20 }, ['1' + '2'.repeat(800), '1']],
+    [{ precision: 5, minE: -2, maxE: 2 }, [1, new Decimal('1e5'), '-1e5']],
+    [{ precision: 5, minE: -2, maxE: 2 }, [new Decimal('1e5'), '-1e5']],
+    [{ precision: 3, rounding: 0 }, [1, '1e-9000000000000001']],
+    [{ precision: 3, rounding: 4 }, [0, '1e9000000000000001', '-1e9000000000000001']],
   ];
   for (const [settings, inputs] of specs) {
     const actual = compat.create(compat.all).BigNumber;
     actual.set(settings);
-    const before = clones;
     const result = factory_compatBridge.sumDecimal(actual, inputs as string[], counting);
-    expect(clones).toBe(before + 1);
+    expect(clones).toBe(0);
     expect(new actual(result).valueOf()).toBe(
       oracle
         .clone(settings)
@@ -341,4 +343,30 @@ it('defers radix terms and coefficients wider than the native width to decimal.j
   expect(
     compat.BigNumber.clone({ precision: 1, rounding: 4 }).sum(1, '0x4', '0.5', '0.5').valueOf()
   ).toBe('7');
+});
+
+it('matches mathjs 15.3.0 across rounding modes and precisions on radix and wide sums', () => {
+  const oracle = Reflect.get(mathjs, 'BigNumber');
+  const radixCases = [
+    ['0x1.8p1', '0b1.1p-2', '-0o7.4p3'],
+    ['1', '0x10', '0.4', '0.4', '-0x11'],
+    ['0x1.fffffffffffffp10', '-0x1.fffffffffffffp10', '0b0.0001p-5'],
+    ['-0o123.45p-3', '0xab.cdp2', '0.123456789'],
+    ['0x1p-50', '1', '-1'],
+    ['1' + '9'.repeat(750), '1', '-' + '1' + '9'.repeat(750)],
+  ];
+  for (const precision of [1, 3, 7, 20, 64]) {
+    for (const rounding of [0, 1, 2, 3, 4, 5, 6, 7, 8] as const) {
+      const settings = { precision, rounding };
+      const actual = compat.create(compat.all).BigNumber;
+      actual.set(settings);
+      const expected = oracle.clone(settings);
+      for (const inputs of radixCases) {
+        const native = factory_compatBridge.sumDecimal(actual, inputs, nativeOnly);
+        expect(new actual(native).valueOf(), `${precision}/${rounding} ${inputs}`).toBe(
+          expected.sum(...inputs).valueOf()
+        );
+      }
+    }
+  }
 });
