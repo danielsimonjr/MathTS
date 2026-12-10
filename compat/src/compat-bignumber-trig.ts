@@ -682,64 +682,65 @@ export function compatDecimalPow(
       const magnitude = value.abs();
       if (magnitude.isFinite() && !magnitude.isZero()) {
         const power = new resultCtor(exponent);
+        if (!power.isFinite()) return new resultCtor((+base) ** +power);
         const shrinking = magnitude.lt(1) !== power.isNegative();
         const owner = resultCtor as typeof CompatBigNumber;
         const limit = shrinking ? -owner.minE : owner.maxE;
         // For magnitudes outside (0.1, 10), the absolute logarithm is at least one.
         // Outside (1/2, 2) it exceeds 1/4 since 2^4 > 10.
+        const negative = value.isNegative() && !power.mod(2).isZero();
         if (
           magnitude.gte(10) ||
           magnitude.lte(0.1) ||
           ((magnitude.gte(2) || magnitude.lte(0.5)) && Math.abs(power.toNumber()) > 4 * (limit + 1))
         ) {
-          if (shrinking) return new resultCtor(0);
-          const negative = value.isNegative() && power.isFinite() && !power.mod(2).isZero();
-          return new resultCtor(negative ? -Infinity : Infinity);
+          return new resultCtor(shrinking ? 0 : negative ? -Infinity : Infinity);
         }
+        const rm = owner.rounding ?? 4;
+        const p = nativeDecimalPow(
+          value.isNegative() ? base.slice(1) : base,
+          exponent,
+          precision,
+          negative && (rm === 2 || rm === 3) ? 5 - rm : rm,
+          true
+        );
+        if (p !== undefined) return new resultCtor(negative ? '-' + p : p);
       }
     } else {
-      const { minE, maxE } = resultCtor as typeof CompatBigNumber;
-      // Clamp a foreign exponent before handling Decimal's terminal power cases.
-      if (minE !== -9e15 || maxE !== 9e15) {
+      const owner = resultCtor as typeof CompatBigNumber;
+      const { minE, maxE, rounding = 4 } = owner;
+      const customBounds = minE !== -9e15 || maxE !== 9e15;
+      let b = base;
+      let e = exponent;
+      if (customBounds) {
         const power = new resultCtor(exponent);
         if (!power.d?.[0]) return new resultCtor((+base) ** +power);
+        b = new resultCtor(base).toString();
+        e = power.toString();
       } else if (precision <= 64 && /^(?:-?(?:0\.5|5e-1)|0\.25|2\.5e-1)$/.test(exponent)) {
-        const value = new resultCtor(base);
-        // The exact path covers one-word integer powers and positive square and fourth roots
-        // of one-word fractions through precision 64.
-        const fourth = exponent === '0.25' || exponent === '2.5e-1';
-        const fractionalSquare = value.e >= -14 && value.e < 0 && !fourth && exponent[0] !== '-';
-        const fractionalFourth = value.e >= -28 && value.e < 0 && fourth;
-        const fractionalRoot = fractionalSquare || fractionalFourth;
-        if ((value.e >= 0 || fractionalRoot) && value.e < 7 && value.d?.length === 1) {
-          const word = value.d[0];
-          const degree = fourth ? 4 : 2;
-          const shift = fractionalRoot ? value.e + 1 - String(word).length : 0;
-          const rootShift = Math.floor(shift / degree);
-          const remainder = shift - rootShift * degree;
-          const coefficient = remainder === 0 ? word : word * 10 ** remainder;
-          const root =
-            fractionalRoot || fourth
-              ? Number(integerNthRoot(BigInt(coefficient), degree))
-              : Math.sqrt(coefficient);
-          if (Number.isInteger(root) && root ** degree === coefficient) {
+        const v = new resultCtor(base);
+        const f4 = exponent === '0.25' || exponent === '2.5e-1';
+        const frac = v.e < 0 && (f4 ? v.e >= -28 : v.e >= -14 && exponent[0] !== '-');
+        if ((v.e >= 0 || frac) && v.e < 7 && v.d?.length === 1) {
+          const w = v.d[0];
+          const deg = f4 ? 4 : 2;
+          const sh = frac ? v.e + 1 - String(w).length : 0;
+          const rSh = Math.floor(sh / deg);
+          const rem = sh - rSh * deg;
+          const c = rem === 0 ? w : w * 10 ** rem;
+          const r = frac || f4 ? Number(integerNthRoot(BigInt(c), deg)) : Math.sqrt(c);
+          if (Number.isInteger(r) && r ** deg === c) {
             let exact: InstanceType<typeof resultCtor> | undefined;
-            if (exponent[0] !== '-') {
-              exact = new resultCtor(shift === 0 ? root : root + 'e' + rootShift);
-            }
-            // root <= 3162 < 2^12. Every terminating reciprocal has a denominator dividing 10^11.
-            else if (1e11 % root === 0) exact = new resultCtor(String(1e11 / root) + 'e-11');
+            if (exponent[0] !== '-') exact = new resultCtor(sh === 0 ? r : r + 'e' + rSh);
+            else if (1e11 % r === 0) exact = new resultCtor(String(1e11 / r) + 'e-11');
             if (exact && exact.significantDigits() <= precision) return exact;
           }
         }
       }
-      if (minE === -9e15 && maxE === 9e15) {
-        const { rounding = Decimal.ROUND_HALF_UP } = resultCtor as typeof CompatBigNumber;
-        const root = nativeRationalPower(base, exponent, precision, rounding);
-        if (root !== undefined) return new resultCtor(root);
-        const power = nativeDecimalPow(base, exponent, precision, rounding);
-        if (power !== undefined) return new resultCtor(power);
-      }
+      const p =
+        nativeRationalPower(b, e, precision, rounding) ??
+        nativeDecimalPow(b, e, precision, rounding);
+      if (p !== undefined) return new resultCtor(p);
       // Decimal estimates the decimal order without invoking logarithms only after
       // the binary64 power underflows or overflows. A finite estimate can still
       // enter its precision-limited logarithm, even for an out-of-range result.
