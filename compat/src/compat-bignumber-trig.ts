@@ -682,12 +682,13 @@ export function compatDecimalPow(
       const magnitude = value.abs();
       if (magnitude.isFinite() && !magnitude.isZero()) {
         const power = new resultCtor(exponent);
+        if (!power.isFinite()) return new resultCtor((+base) ** +power);
         const shrinking = magnitude.lt(1) !== power.isNegative();
         const owner = resultCtor as typeof CompatBigNumber;
         const limit = shrinking ? -owner.minE : owner.maxE;
         // For magnitudes outside (0.1, 10), the absolute logarithm is at least one.
         // Outside (1/2, 2) it exceeds 1/4 since 2^4 > 10.
-        const negative = value.isNegative() && power.isFinite() && !power.mod(2).isZero();
+        const negative = value.isNegative() && !power.mod(2).isZero();
         if (
           magnitude.gte(10) ||
           magnitude.lte(0.1) ||

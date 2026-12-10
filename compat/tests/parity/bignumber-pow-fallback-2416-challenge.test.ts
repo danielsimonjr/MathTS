@@ -17,8 +17,8 @@ describe('WP4 Slice 4 challenger: compatDecimalPow custom bounds + foreign large
     ];
 
     for (const [base, exponent] of cases) {
-      const expected = b.pow(new B(base), b.bignumber(exponent)).valueOf();
-      const actual = a.pow(new A(base), a.bignumber(exponent)).valueOf();
+      const expected = String(b.pow(new B(base), b.bignumber(exponent)));
+      const actual = String(a.pow(new A(base), a.bignumber(exponent)));
       expect(actual, `${base}^${exponent} @[minE=-5,maxE=5]`).toBe(expected);
     }
   });
