@@ -73,6 +73,9 @@ export interface Distribution {
   pickRandom(array: unknown): unknown;
 }
 
+/** Marker type for mathjs `*Dependencies` factory dependency bundles. */
+export type FactoryDependencies = void;
+
 /** A factory of the dependency scope. `create` calls it with the resolved dependencies. */
 export type FactoryFunction<T = unknown> = (scope: Record<string, unknown>) => T;
 

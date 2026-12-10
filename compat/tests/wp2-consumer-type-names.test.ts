@@ -6,11 +6,12 @@
  * 15.3.0 consumer writes them. No `any`, no `@ts-ignore`, no `@ts-expect-error`.
  */
 import { describe, expect, it } from 'vitest';
-import { chain, Node, Unit, Matrix } from '../src/index.js';
+import { chain, Node, Unit, Matrix, parse, simplify } from '../src/index.js';
 import type {
   BaseUnit,
   CreateUnitOptions,
   Distribution,
+  FactoryDependencies,
   FactoryFunction,
   FactoryFunctionMap,
   FormatOptions,
@@ -20,11 +21,17 @@ import type {
   MathExpression,
   MathJSON,
   MathJsChain,
+  MathJsFactory,
   MathJsStatic,
   MatrixCtor,
   NoLiteralType,
   NodeCtor,
+  ObjectWrappingMap,
+  ParseFunction,
   ParseOptions,
+  PartitionedMap,
+  Simplify,
+  SimplifyContext,
   SimplifyOptions,
   UnitComponent,
   UnitCtor,
@@ -180,5 +187,33 @@ describe('WP2 consumer-style type names (Refs #2484)', () => {
       : false;
     const same: Same = true;
     expect(same).toBe(true);
+  });
+
+  it('accepts Slice 2 non-Ctor public types (FactoryDependencies, MathJsFactory, ObjectWrappingMap, PartitionedMap, ParseFunction, Simplify, SimplifyContext)', () => {
+    const deps: FactoryDependencies = undefined;
+    const wrappingMap: ObjectWrappingMap<string, number> = { wrappedObject: { x: 1 } };
+    const partitioned: PartitionedMap<string, number> = {
+      a: new Map([['x', 1]]),
+      b: new Map([['y', 2]]),
+    };
+    const parseFn: ParseFunction = parse;
+    const simplifyFn: Simplify = simplify;
+    const ctx: SimplifyContext = {
+      add: { trivial: true, total: true, commutative: true, associative: true },
+    };
+    type FactoryHasCreate = MathJsFactory['create'] extends (
+      factories: FactoryFunctionMap
+    ) => MathJsStatic
+      ? true
+      : false;
+    const hasCreate: FactoryHasCreate = true;
+
+    expect(deps).toBeUndefined();
+    expect(wrappingMap.wrappedObject.x).toBe(1);
+    expect(partitioned.a.get('x')).toBe(1);
+    expect(parseFn('1 + 2').evaluate()).toBe(3);
+    expect(String(simplifyFn('x + x'))).toBe('2 * x');
+    expect(ctx.add?.commutative).toBe(true);
+    expect(hasCreate).toBe(true);
   });
 });

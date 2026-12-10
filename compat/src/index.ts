@@ -22,9 +22,14 @@ export type {
   MathNode,
   MathNodeCommon,
   MathScope,
+  ObjectWrappingMap,
   OperatorNodeMap,
   OperatorNodeOp,
   OperatorNodeFn,
+  ParseFunction,
+  PartitionedMap,
+  Simplify,
+  SimplifyContext,
   SimplifyRule,
 } from './expression-types.js';
 export { default } from './public-exports.js';

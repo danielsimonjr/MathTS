@@ -1,5 +1,5 @@
 /**
- * Packed-consumer `import type` guard for all 69 currently-usable-as-type capitalized
+ * Packed-consumer `import type` guard for all 76 currently-usable-as-type capitalized
  * mathjs 15.3.0 public type names (Refs #2484, Refs #1855).
  *
  * Explicitly excluded from the 95 capitalized names in `mathjs@15.3.0` `types/index.d.ts`
@@ -11,9 +11,6 @@
  *   ConditionalNodeCtor, ConstantNodeCtor, FunctionAssignmentNodeCtor,
  *   FunctionNodeCtor, IndexNodeCtor, ObjectNodeCtor, OperatorNodeCtor,
  *   ParenthesisNodeCtor, RangeNodeCtor, RelationalNodeCtor, SymbolNodeCtor
- * - 7 non-`*Ctor` names tracked for Slice 2:
- *   FactoryDependencies, MathJsFactory, ObjectWrappingMap, ParseFunction,
- *   PartitionedMap, Simplify, SimplifyContext
  */
 import type {
   AccessorNode,
@@ -29,6 +26,7 @@ import type {
   CreateUnitOptions,
   Distribution,
   EvalFunction,
+  FactoryDependencies,
   FactoryFunction,
   FactoryFunctionMap,
   FormatOptions,
@@ -47,6 +45,7 @@ import type {
   MathGeneric,
   MathJSON,
   MathJsChain,
+  MathJsFactory,
   MathJsFunctionName,
   MathJsInstance,
   MathJsStatic,
@@ -63,18 +62,23 @@ import type {
   NoLiteralType,
   NodeCtor,
   ObjectNode,
+  ObjectWrappingMap,
   OperatorNode,
   OperatorNodeFn,
   OperatorNodeMap,
   OperatorNodeOp,
   ParenthesisNode,
+  ParseFunction,
   ParseOptions,
   Parser,
+  PartitionedMap,
   PolarCoordinates,
   QRDecomposition,
   RangeNode,
   SLUDecomposition,
   SchurDecomposition,
+  Simplify,
+  SimplifyContext,
   SimplifyOptions,
   SimplifyRule,
   SymbolNode,
@@ -101,6 +105,7 @@ export type PackedPublicTypeScan =
   | CreateUnitOptions
   | Distribution
   | EvalFunction
+  | FactoryDependencies
   | FactoryFunction<number>
   | FactoryFunctionMap
   | FormatOptions
@@ -119,6 +124,7 @@ export type PackedPublicTypeScan =
   | MathGeneric
   | MathJSON
   | MathJsChain
+  | MathJsFactory
   | MathJsFunctionName
   | MathJsInstance
   | MathJsStatic
@@ -135,18 +141,23 @@ export type PackedPublicTypeScan =
   | NoLiteralType<1>
   | NodeCtor
   | ObjectNode
+  | ObjectWrappingMap<string, number>
   | OperatorNode
   | OperatorNodeFn
   | OperatorNodeMap
   | OperatorNodeOp
   | ParenthesisNode
+  | ParseFunction
   | ParseOptions
   | Parser
+  | PartitionedMap<string, number>
   | PolarCoordinates
   | QRDecomposition
   | RangeNode
   | SLUDecomposition
   | SchurDecomposition
+  | Simplify
+  | SimplifyContext
   | SimplifyOptions
   | SimplifyRule
   | SymbolNode

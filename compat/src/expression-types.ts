@@ -16,6 +16,17 @@ export interface MapLike<TKey = string, TValue = unknown> {
   keys(): IterableIterator<TKey> | TKey[];
 }
 
+/** Map wrapper around a plain key-value record, recognized by `isObjectWrappingMap`. */
+export interface ObjectWrappingMap<T extends string | number | symbol = string, U = unknown> {
+  wrappedObject: Record<T, U>;
+}
+
+/** Two-layer map (`a` and `b`) recognized by `isPartitionedMap`. */
+export interface PartitionedMap<T = string, U = unknown> {
+  a: Map<T, U>;
+  b: Map<T, U>;
+}
+
 /** Bindings available to an expression during evaluation. */
 export type MathScope<TValue = unknown> = Record<string, TValue> | MapLike<string, TValue>;
 
@@ -44,6 +55,9 @@ export type SimplifyRule = NonNullable<NativeSimplify['rules']>[number];
 
 /** The compatibility simplifier always exposes its replaceable rule list. */
 export type CompatSimplify = NativeSimplify & { rules: SimplifyRule[] };
+
+/** Compatibility expression simplifier function type, including its `rules` list. */
+export type Simplify = CompatSimplify;
 
 type Expression = MathNode | string;
 /** Cloning an expression yields the node returned by its own clone method. */
@@ -139,6 +153,19 @@ export type OperatorNodeMap = {
 export type OperatorNodeOp = OperatorNodeMap[keyof OperatorNodeMap];
 /** A function name represented by a compatibility operator node. */
 export type OperatorNodeFn = keyof OperatorNodeMap;
+
+/** Operator algebra properties accepted by `SimplifyOptions['context']`. */
+export type SimplifyContext = Partial<
+  Record<
+    OperatorNodeFn,
+    {
+      trivial: boolean;
+      total: boolean;
+      commutative: boolean;
+      associative: boolean;
+    }
+  >
+>;
 
 /** An operator preserves the ordered child types through shallow and deep cloning. */
 export interface CompatOperatorNode<
@@ -324,3 +351,6 @@ export type CompatParse = {
   (expression: string[], options?: ParseOptions): MathNode[];
   (expression: string | string[], options?: ParseOptions): MathNode | MathNode[];
 } & typeof parse;
+
+/** Compatibility expression parser function type. */
+export type ParseFunction = CompatParse;
