@@ -6,6 +6,7 @@
  */
 import { describe, it, expect } from 'vitest';
 import * as math from '../src/index.js';
+import { factory_mod } from '../src/factories/internal.js';
 
 type Fn = (...a: unknown[]) => unknown;
 const mt = math as unknown as Record<string, Fn>;
@@ -45,7 +46,7 @@ describe('mod with a quotient of 2^53 or more', () => {
     it(`mod(${a}, ${b}) is the exact remainder, typed and factory`, () => {
       const expected = exactRemainder(a, b);
       expect(mt.mod(a, b)).toBe(expected);
-      expect(mt.factory_mod(a, b)).toBe(expected);
+      expect(factory_mod(a, b)).toBe(expected);
     });
   }
 

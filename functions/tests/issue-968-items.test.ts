@@ -15,6 +15,7 @@ import {
   SparseMatrix as PublicSparse,
 } from '@danielsimonjr/mathts-matrix';
 import * as math from '../src/index.js';
+import { factory_mod } from '../src/factories/internal.js';
 import * as stepLimit from '../src/numeric/ode-step-limit.js';
 import * as fftCore from '../src/signal/fft-core-f64.js';
 import { MAX_ALLOC_ELEMENTS } from '../src/utils/limits.js';
@@ -101,7 +102,7 @@ describe('#968 item 1: typed mod equals mathjs', () => {
     ]);
     for (const [a, b] of cases) {
       expect(mt.mod(a, b), `mod(${a}, ${b})`).toBe(exactMod(a, b));
-      expect(mt.factory_mod(a, b), `factory_mod(${a}, ${b})`).toBe(exactMod(a, b));
+      expect(factory_mod(a, b), `factory_mod(${a}, ${b})`).toBe(exactMod(a, b));
     }
   });
 
@@ -111,7 +112,7 @@ describe('#968 item 1: typed mod equals mathjs', () => {
       for (let b = -30; b <= 30; b++) {
         const x = a / 10;
         const y = b / 10;
-        if (!same(mt.factory_mod(x, y) as number, mt.mod(x, y) as number)) {
+        if (!same(factory_mod(x, y) as number, mt.mod(x, y) as number)) {
           differences.push(`${x}, ${y}`);
         }
       }
@@ -906,7 +907,7 @@ describe('#968 pins for the items that are already fixed', () => {
 
   it('16 (item 4): factory_mod keeps a 3-D array', () => {
     expect(
-      mt.factory_mod(
+      factory_mod(
         [
           [
             [5, 6],
