@@ -17,7 +17,7 @@ import { ROUND_DECIMALS_NOT_INTEGER } from '../src/utils/bignumber/round-decimal
 
 type Fn = (...a: unknown[]) => unknown;
 const round = math.round as unknown as Fn;
-const factoryRound = internalFactories.factory_round as unknown as Fn;
+const factoryRound: Fn = (...a) => Reflect.apply(internalFactories.factory_round, undefined, a);
 const bignumber = math.bignumber as unknown as Fn;
 const fraction = math.fraction as unknown as Fn;
 const complex = math.complex as unknown as Fn;

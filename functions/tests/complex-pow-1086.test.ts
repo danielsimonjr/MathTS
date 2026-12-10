@@ -69,7 +69,7 @@ describe('pow and cbrt of a Complex equal mathjs (#1086, M8)', () => {
     );
     same(cbrt(new Complex(-5, 8)), mathjs.cbrt(mathjs.complex(-5, 8)), 'cbrt(-5+8i)');
     same(
-      (internalFactories.factory_cbrt as unknown as Fn)(new Complex(-5, 8)),
+      Reflect.apply(internalFactories.factory_cbrt, undefined, [new Complex(-5, 8)]),
       mathjs.cbrt(mathjs.complex(-5, 8)),
       'factory cbrt(-5+8i)'
     );
