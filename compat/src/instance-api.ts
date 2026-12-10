@@ -21,13 +21,13 @@ import type { mathTyped } from '@danielsimonjr/mathts-core';
 import { deepMap, isIndex, isMatrix } from '@danielsimonjr/mathts-core/internal';
 import {
   createInstanceEvaluator,
-  factory_compatBridge,
   EVALUATE_SCOPE_OMIT,
   parser as functionsParser,
   runWithConfig,
   type BridgeMatrix,
   type PhysicsEvaluateOptions,
 } from '@danielsimonjr/mathts-functions';
+import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
 import { createCompatHelpEvaluate } from './help-evaluate.js';
 import { createCompatHelpClass, createCompatTypedHelp } from './compat-help.js';
 import { importFactory, type ImportOptions } from '@danielsimonjr/mathts-functions';

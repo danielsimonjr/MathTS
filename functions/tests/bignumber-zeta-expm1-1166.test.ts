@@ -9,10 +9,15 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { BigNumber } from '@danielsimonjr/mathts-core';
 import { create, all } from '@danielsimonjr/mathts-compat';
 import * as f from '../src/index.js';
+import * as factories from '../src/factories/internal.js';
 import { expm1 as typedExpm1 } from '../src/typed/arithmetic.js';
 
 type AnyFn = (...args: unknown[]) => unknown;
-const fn = (name: string): AnyFn => (f as unknown as Record<string, AnyFn>)[name];
+const fn = (name: string): AnyFn => {
+  const candidate: unknown = Reflect.get(factories, name) ?? Reflect.get(f, name);
+  if (typeof candidate !== 'function') throw new TypeError(`Missing export: ${name}`);
+  return (...args: unknown[]) => Reflect.apply(candidate, undefined, args);
+};
 const bn = (s: string | number): BigNumber => BigNumber.parse(String(s));
 const eq = (actual: unknown, literal: string): void => {
   expect(actual).toBeInstanceOf(BigNumber);

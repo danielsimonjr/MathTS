@@ -15,8 +15,8 @@
  * Nothing is read at module load, so a bundle that does not import `chain` drops this module.
  *
  * Names left out, with the reason of mathjs: classes (a capitalized name is a constructor, not
- * a function of a value), the factory constructors (`create*`, `factory_*`: they build
- * functions from a dependency scope) and `isChain` (it collides with the chain's own flag).
+ * a function of a value), the factory constructors (`create*`: they build functions from a
+ * dependency scope) and `isChain` (it collides with the chain's own flag).
  *
  * @packageDocumentation
  */
@@ -37,7 +37,6 @@ function isChainableName(name: string, value: unknown): boolean {
     typeof value === 'function' &&
     !/^[A-Z]/.test(name) &&
     !name.startsWith('create') &&
-    !name.startsWith('factory_') &&
     !NOT_CHAINED.has(name)
   );
 }

@@ -1,5 +1,6 @@
 import { setFunctionMetadata } from './function-metadata.js';
-import { factory_compatBridge, type to as NativeTo } from '@danielsimonjr/mathts-functions';
+import { type to as NativeTo } from '@danielsimonjr/mathts-functions';
+import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
 import { withMathjsErrors, withNamedTypedErrors } from './error-mapping.js';
 import { matrix } from './shims.js';
 

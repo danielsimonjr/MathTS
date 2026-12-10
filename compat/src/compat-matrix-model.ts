@@ -1061,7 +1061,7 @@ export function wrapCompatImmutableDenseMatrixClass(
 }
 
 type IndexConstructor =
-  typeof import('@danielsimonjr/mathts-functions').factory_compatBridge.constructors.Index;
+  typeof import('@danielsimonjr/mathts-functions/internal/factories').factory_compatBridge.constructors.Index;
 
 function isBareImmutableIndexDimension(d: unknown): boolean {
   if (typeof d !== 'object' || d === null) return false;

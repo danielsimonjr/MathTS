@@ -1,6 +1,7 @@
 import { Complex } from '@danielsimonjr/mathts-core';
 import { expect, it } from 'vitest';
-import { asech, factory_acosh as acosh } from '../src/index.js';
+import { asech } from '../src/index.js';
+import { factory_acosh as acosh } from '../src/factories/internal.js';
 
 it('retains both signs of zero in asinh at the origin', () => {
   for (const re of [0, -0]) {

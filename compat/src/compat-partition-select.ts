@@ -2,13 +2,11 @@ import { createProjectedFactory as factory } from './compat-factory-boundary.js'
 import { createDefaultCompatRegistry } from './compat-dispatch-registry.js';
 import { createMathjsPartitionSelect } from './partition-select-core.js';
 import type { mathTyped } from '@danielsimonjr/mathts-core';
+import { isNaN, isNumeric, partitionSelect } from '@danielsimonjr/mathts-functions';
 import {
   factory_compare as compare,
   factory_compatBridge,
-  isNaN,
-  isNumeric,
-  partitionSelect,
-} from '@danielsimonjr/mathts-functions';
+} from '@danielsimonjr/mathts-functions/internal/factories';
 
 type SelectorFactory = ReturnType<
   typeof factory_compatBridge.compatFactoryExports

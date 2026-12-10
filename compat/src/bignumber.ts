@@ -1,4 +1,4 @@
-import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
+import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
 import {
   BigNumber as NativeBigNumber,
   Complex,

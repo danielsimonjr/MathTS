@@ -1,6 +1,7 @@
 import { createLgammaDispatcher } from './gamma.js';
 import { withMathjsArity } from './constructors-without-new.js';
 import * as mathFunctions from '@danielsimonjr/mathts-functions';
+import * as internalFactories from '@danielsimonjr/mathts-functions/internal/factories';
 import { instanceSymbols } from './instance-symbols.js';
 import { createZetaFactorial, createZetaSmallerEq } from './mathjs-parity-1787-arithmetic.js';
 import {
@@ -28,7 +29,7 @@ import {
   namedSetUnion,
 } from './mathjs-parity-set.js';
 
-const namedString = mathFunctions.factory_compatBridge.string as typeof mathFunctions.string;
+const namedString = internalFactories.factory_compatBridge.string as typeof mathFunctions.string;
 const namedCompatString = /* #__PURE__ */ createCompatString(namedString);
 function namedBaseFormat(fn: typeof mathFunctions.bin): typeof mathFunctions.bin {
   return createCompatBaseFormat(
@@ -45,27 +46,27 @@ const namedPrint = /* #__PURE__ */ createCompatPrint(
   mathFunctions.format
 );
 const namedCompareText = /* #__PURE__ */ withMathjsArity(
-  mathFunctions.factory_compatBridge.compareText as {
+  internalFactories.factory_compatBridge.compareText as {
     (left: string, right: string): number;
     (left: unknown, right: unknown): unknown;
   }
 );
 const namedEqualText = /* #__PURE__ */ withMathjsArity(
-  mathFunctions.factory_compatBridge.equalText as {
+  internalFactories.factory_compatBridge.equalText as {
     (left: string, right: string): boolean;
     (left: unknown, right: unknown): unknown;
   }
 );
 const namedCombinationsWithRep = /* #__PURE__ */ withMathjsArity(
   /* #__PURE__ */ withNamedTypedErrors(
-    mathFunctions.factory_compatBridge
+    internalFactories.factory_compatBridge
       .combinationsWithRep as typeof mathFunctions.combinationsWithRep
   )
 );
 const namedCombinations = /* #__PURE__ */ withMathjsArity(
   /* #__PURE__ */ withMathjsErrors(
     /* #__PURE__ */ withNamedTypedErrors(
-      mathFunctions.factory_compatBridge.combinations as typeof mathFunctions.combinations
+      internalFactories.factory_compatBridge.combinations as typeof mathFunctions.combinations
     )
   )
 );
@@ -74,20 +75,20 @@ export type NamedXgcd = (a: unknown, b: unknown) => unknown[] | mathFunctions.Br
 const namedPermutations = /* #__PURE__ */ withMathjsArity(
   /* #__PURE__ */ withMathjsErrors(
     /* #__PURE__ */ withNamedTypedErrors(
-      mathFunctions.factory_compatBridge.permutations as typeof mathFunctions.permutations
+      internalFactories.factory_compatBridge.permutations as typeof mathFunctions.permutations
     )
   )
 );
 const namedLgamma = /* #__PURE__ */ withMathjsArity(/* #__PURE__ */ createLgammaDispatcher());
 const namedToBest = /* #__PURE__ */ withMathjsArity(
   /* #__PURE__ */ withNamedTypedErrors(
-    mathFunctions.factory_compatBridge.toBest as (
+    internalFactories.factory_compatBridge.toBest as (
       ...args: unknown[]
     ) => ReturnType<typeof mathFunctions.toBest>
   )
 );
 
-const g18Typed = mathFunctions.factory_compatBridge.createCompatTyped();
+const g18Typed = internalFactories.factory_compatBridge.createCompatTyped();
 const parityIsBounded = Reflect.get(mathFunctions, 'isBounded') as (x: unknown) => boolean;
 const parityIsNegative = Reflect.get(mathFunctions, 'isNegative') as (x: unknown) => boolean;
 

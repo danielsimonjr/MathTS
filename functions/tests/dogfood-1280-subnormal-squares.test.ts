@@ -14,9 +14,14 @@
 import { describe, expect, it } from 'vitest';
 import { evaluate } from '../src/index.js';
 import * as f from '../src/index.js';
+import * as factories from '../src/factories/internal.js';
 
 type AnyFn = (...args: unknown[]) => unknown;
-const fn = (name: string): AnyFn => (f as unknown as Record<string, AnyFn>)[name];
+const fn = (name: string): AnyFn => {
+  const candidate: unknown = Reflect.get(factories, name) ?? Reflect.get(f, name);
+  if (typeof candidate !== 'function') throw new TypeError(`Missing export: ${name}`);
+  return (...args: unknown[]) => Reflect.apply(candidate, undefined, args);
+};
 const std = fn('std') as (x: unknown, ...r: unknown[]) => number;
 const EPS4 = 4 * Number.EPSILON;
 const rel = (a: number, b: number): number => (a === b ? 0 : Math.abs(a - b) / Math.abs(b));

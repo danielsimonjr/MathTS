@@ -14,11 +14,11 @@
 import { toMathjsError } from './error-mapping.js';
 import { isBigNumber } from '@danielsimonjr/mathts-core';
 import { isMathjsIdentifierValue, toMathjsTypedError } from './mathjs-typed-errors.js';
-import * as mathFunctions from '@danielsimonjr/mathts-functions';
+import * as internalFactories from '@danielsimonjr/mathts-functions/internal/factories';
 
 type Scalar = unknown;
 type ScalarRecord = Record<string, Scalar>;
-type CompatTyped = ReturnType<typeof mathFunctions.factory_compatBridge.createCompatTyped>;
+type CompatTyped = ReturnType<typeof internalFactories.factory_compatBridge.createCompatTyped>;
 /** The typed function that `CompatTyped` builds. */
 export type GeometryTypedFunction = ReturnType<CompatTyped>;
 type AnyFunction = (...args: unknown[]) => unknown;
@@ -163,7 +163,7 @@ export function createCompatDistance(deps: CompatDistanceDeps): GeometryTypedFun
   const name = 'distance';
 
   const { pointLineDistance2d, pointLineCrossNormSquared, orderedEuclideanDistance } =
-    mathFunctions.factory_compatBridge;
+    internalFactories.factory_compatBridge;
   function distancePointLine2D(x: Scalar, y: Scalar, a: Scalar, b: Scalar, c: Scalar): Scalar {
     return pointLineDistance2d(
       x,
@@ -399,7 +399,7 @@ export function createCompatDistance(deps: CompatDistanceDeps): GeometryTypedFun
       if (!pairwise(arr)) {
         throw new TypeError('Incorrect array format entered for pairwise distance calculation');
       }
-      return mathFunctions.factory_compatBridge.mapPairwiseDistances(arr, euclideanDistance);
+      return internalFactories.factory_compatBridge.mapPairwiseDistances(arr, euclideanDistance);
     },
   });
 }
@@ -512,7 +512,7 @@ export function createCompatIntersect(deps: CompatIntersectDeps): GeometryTypedF
   }
 
   const { intersectLines, intersectLinePlane } =
-    mathFunctions.factory_compatBridge.createIntersection3d<Scalar>(
+    internalFactories.factory_compatBridge.createIntersection3d<Scalar>(
       addScalar,
       subtract,
       multiplyScalar,
@@ -684,7 +684,7 @@ export function createCompatGeometry(options: CompatGeometryOptions): CompatGeom
       isNumberOrBigNumber(a) && isNumberOrBigNumber(b) ? withTolerance(a, b) : fallback(a, b);
   };
 
-  const typed = mathFunctions.factory_compatBridge.createCompatTyped();
+  const typed = internalFactories.factory_compatBridge.createCompatTyped();
   const distance = createCompatDistance({
     typed,
     addScalar: binary('addScalar'),
@@ -704,8 +704,8 @@ export function createCompatGeometry(options: CompatGeometryOptions): CompatGeom
     multiplyScalar: binary('multiplyScalar'),
     divideScalar: binary('divideScalar'),
     subtract: binary('subtract'),
-    smaller: tolerant('smaller', mathFunctions.factory_smaller),
-    equalScalar: tolerant('equalScalar', mathFunctions.factory_equal),
+    smaller: tolerant('smaller', internalFactories.factory_smaller),
+    equalScalar: tolerant('equalScalar', internalFactories.factory_equal),
     flatten: unary('flatten'),
     isZero: unary('isZero'),
     isNumeric: unary('isNumeric'),

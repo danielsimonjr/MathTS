@@ -7,7 +7,7 @@
  * row (keep a non-nullish left value, including a plain object) is unchanged.
  */
 import * as mathFunctions from '@danielsimonjr/mathts-functions';
-import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
+import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
 import { createAnd, createNot, createNullish, createOr, createXor } from './all-factories.js';
 import { BigNumber } from './bignumber.js';
 import { CompatComplexBase } from './mathjs-complex-prototype.js';

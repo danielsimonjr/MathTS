@@ -24,6 +24,11 @@
       "import": "./dist/dot.js",
       "default": "./dist/dot.js"
     },
+    "./internal/factories": {
+      "import": "./dist/factories/internal.js",
+      "types": "./dist/factories/internal.d.ts",
+      "default": "./dist/factories/internal.js"
+    },
     "./internal/kron-arrays": {
       "import": "./dist/matrix/kron-arrays.js",
       "types": "./dist/matrix/kron-arrays.d.ts",

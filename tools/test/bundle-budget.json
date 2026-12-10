@@ -19,11 +19,12 @@
     "autograd/dist/index.js": 75776,
     "autograd/package.json": 2304,
     "functions/dist/index.js": 2621440,
-    "functions/dist/subpath-evaluate.js": 2097152,
+    "functions/dist/subpath-evaluate.js": 2105344,
+    "functions/dist/factories/internal.js": 1302528,
     "functions/dist/dot.js": 1536,
     "functions/dist/matrix/kron-arrays.js": 768,
     "functions/dist/statistics/ordered-reductions.js": 2560,
-    "functions/package.json": 3840,
+    "functions/package.json": 4096,
     "functions/dist/wasm/mathts-as.wasm": 73728,
     "expression/dist/index.js": 401408,
     "expression/package.json": 2304,
@@ -113,6 +114,10 @@
     },
     "functions/dist/subpath-evaluate.js": {
       "export": "Parser",
+      "treeShake": false
+    },
+    "functions/dist/factories/internal.js": {
+      "export": "factory_abs",
       "treeShake": false
     },
     "functions/dist/dot.js": {
@@ -205,13 +210,13 @@
       "label": "functions/evaluate",
       "import": "import { evaluate } from '@danielsimonjr/mathts-functions/evaluate';",
       "platform": "node",
-      "maxBytes": 1703936
+      "maxBytes": 1716224
     },
     {
       "label": "functions/evaluate three names",
       "import": "import { evaluate, parse, compileExpr } from '@danielsimonjr/mathts-functions/evaluate';",
       "platform": "node",
-      "maxBytes": 1703936
+      "maxBytes": 1716224
     },
     {
       "label": "functions barrel evaluate",

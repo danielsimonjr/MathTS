@@ -2,7 +2,6 @@ import { describe, it, expect } from 'vitest';
 import type { SolveODESolution } from '@danielsimonjr/mathts-functions';
 import {
   mod,
-  factory_mod,
   lcm,
   evaluate,
   bignumber,
@@ -13,6 +12,7 @@ import {
   solveODE,
   solveODESystem,
 } from '@danielsimonjr/mathts-functions';
+import { factory_mod } from '@danielsimonjr/mathts-functions/internal/factories';
 import { mod as arithmeticMod } from '@danielsimonjr/mathts-arithmetic';
 import { create, all } from '@danielsimonjr/mathts-compat';
 import {

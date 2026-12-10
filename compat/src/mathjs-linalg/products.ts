@@ -5,7 +5,7 @@
  * functions of the scope, and reads the result as mathjs does: a singular matrix makes `csLu`
  * return `null`, and mathjs then throws the TypeError of reading `L` of `null`.
  */
-import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
+import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
 import { orderedDenseDot, orderedSparseDot } from '@danielsimonjr/mathts-functions/internal/dot';
 import { createKronArrayKernel } from '@danielsimonjr/mathts-functions/internal/kron-arrays';
 import {

@@ -26,8 +26,6 @@ import fc from 'fast-check';
 import {
   pow,
   round,
-  factory_fix,
-  factory_round,
   fix,
   equal,
   add,
@@ -36,6 +34,7 @@ import {
   divide,
   abs,
 } from '@danielsimonjr/mathts-functions';
+import { factory_fix, factory_round } from '@danielsimonjr/mathts-functions/internal/factories';
 import {
   BigNumber,
   Fraction,

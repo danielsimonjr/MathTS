@@ -1,10 +1,10 @@
 import type { CompatVectorBuilder } from './collection-types.js';
 import { setFunctionMetadata } from './function-metadata.js';
 import {
-  factory_compatBridge,
   matrixFromColumns as nativeMatrixFromColumns,
   matrixFromRows as nativeMatrixFromRows,
 } from '@danielsimonjr/mathts-functions';
+import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
 import { compatMatrixConstructors } from './instance-symbols.js';
 import { createCompatMatrixFromRows } from './mathjs-parity-1785-surfaces.js';
 import {

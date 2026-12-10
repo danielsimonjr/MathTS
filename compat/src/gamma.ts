@@ -1,4 +1,5 @@
-import { factory_compatBridge, gamma, lgamma } from '@danielsimonjr/mathts-functions';
+import { gamma, lgamma } from '@danielsimonjr/mathts-functions';
+import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
 import { BigNumber, compatDecimalResult } from './bignumber.js';
 import { createDefaultCompatRegistry } from './compat-dispatch-registry.js';
 import { withNamedTypedErrors } from './error-mapping.js';

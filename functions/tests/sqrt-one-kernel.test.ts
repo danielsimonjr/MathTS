@@ -5,7 +5,8 @@
  */
 import { describe, it, expect } from 'vitest';
 import { BigNumber, Complex, Fraction } from '@danielsimonjr/mathts-core';
-import { sqrt, factory_sqrt, runWithConfig } from '../src/index.js';
+import { sqrt, runWithConfig } from '../src/index.js';
+import { factory_sqrt } from '../src/factories/internal.js';
 
 const both = [
   ['typed', sqrt as (x: unknown) => unknown],

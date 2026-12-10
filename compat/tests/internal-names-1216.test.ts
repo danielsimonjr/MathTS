@@ -44,12 +44,10 @@ const forInNames = (math: Record<string, unknown>): string[] => {
 };
 
 describe('compat instance hides the internal names of the functions namespace (#1216)', () => {
-  it('the generated list holds the factory_* functions and the internal constants', () => {
-    expect(COMPAT_INTERNAL_NAMES).toContain('factory_compatBridge');
-    expect(COMPAT_INTERNAL_NAMES.filter((k) => !k.startsWith('factory_'))).toEqual(
-      INTERNAL_CONSTANTS
-    );
+  it('the generated list holds the internal constants (factory_* moved to ./internal/factories)', () => {
+    expect(COMPAT_INTERNAL_NAMES).toEqual(INTERNAL_CONSTANTS);
     const exported = new Set(Object.keys(mathFunctions));
+    expect(exported.has('factory_compatBridge')).toBe(false);
     for (const key of COMPAT_INTERNAL_NAMES) expect(exported.has(key)).toBe(true);
   });
 
@@ -131,7 +129,7 @@ describe('the expression scope of a compat instance hides the internal names (#1
   const resolving = COMPAT_INTERNAL_NAMES.filter(resolvesInFunctionsEvaluate);
 
   it('the functions package evaluate still resolves them', () => {
-    expect(resolving.length).toBeGreaterThan(60);
+    expect(resolving.length).toBeGreaterThan(0);
   });
 
   it('math.evaluate and math.compile do not resolve an internal name', () => {

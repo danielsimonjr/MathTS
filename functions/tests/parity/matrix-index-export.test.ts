@@ -1,14 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import * as mathjs from 'mathjs';
 import * as functions from '../../src/index.js';
-import {
-  MatrixIndex,
-  factory_compatBridge,
-  index,
-  range,
-  subset,
-  type MatrixIndexInstance,
-} from '../../src/index.js';
+import { MatrixIndex, index, range, subset, type MatrixIndexInstance } from '../../src/index.js';
+import { factory_compatBridge } from '../../src/factories/internal.js';
 
 /**
  * #1818 (NAT-IDX-1): the mathjs matrix-subscript class `Index` is a native value

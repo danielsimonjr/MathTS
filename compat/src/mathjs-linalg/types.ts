@@ -5,7 +5,7 @@
  * bigint and Unit entries, and reaches them only through the scalar functions of the scope
  * (`addScalar`, `divideScalar`, ...), which dispatch on the runtime type as mathjs does.
  */
-import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
+import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
 import { validate } from '@danielsimonjr/mathts-core/internal';
 
 /** The mathjs `factory(name, dependencies, create)` helper of the functions package. */

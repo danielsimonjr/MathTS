@@ -1,4 +1,4 @@
-import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
+import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
 import { formatErrorMessage, MathError } from '@danielsimonjr/mathts-core';
 import { toMathjsError } from './error-mapping.js';
 import { diagnosticDependencies } from './factory-diagnostic-dependencies.js';

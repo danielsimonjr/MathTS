@@ -1,4 +1,5 @@
-import { factory_compatBridge, type help as nativeHelp } from '@danielsimonjr/mathts-functions';
+import { type help as nativeHelp } from '@danielsimonjr/mathts-functions';
+import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
 import { withLazyTypedSurface } from './function-metadata.js';
 import { defaultInstanceObject } from './named-instance-exports.js';
 import * as namedExports from './public-exports.js';

@@ -1,4 +1,5 @@
 import * as native from '@danielsimonjr/mathts-functions';
+import * as internalFactories from '@danielsimonjr/mathts-functions/internal/factories';
 import { withMathjsArity } from './constructors-without-new.js';
 import { withNamedTypedErrors } from './error-mapping.js';
 
@@ -11,15 +12,17 @@ export const namedIsNumeric: typeof native.isNumeric = /* #__PURE__ */ withMathj
 );
 
 export const namedHasNumericValue: typeof native.hasNumericValue = /* #__PURE__ */ withMathjsArity(
-  /* #__PURE__ */ native.factory_compatBridge.compatFactoryExports().createHasNumericValue({
-    typed: /* #__PURE__ */ native.factory_compatBridge.createCompatTyped(),
-    isNumeric: namedIsNumeric,
-  })
+  /* #__PURE__ */ internalFactories.factory_compatBridge
+    .compatFactoryExports()
+    .createHasNumericValue({
+      typed: /* #__PURE__ */ internalFactories.factory_compatBridge.createCompatTyped(),
+      isNumeric: namedIsNumeric,
+    })
 );
 
 export const namedIsFinite: typeof native.isFinite = /* #__PURE__ */ withMathjsArity(
-  /* #__PURE__ */ native.factory_compatBridge.compatFactoryExports().createIsFinite({
-    typed: /* #__PURE__ */ native.factory_compatBridge.createCompatTyped(),
+  /* #__PURE__ */ internalFactories.factory_compatBridge.compatFactoryExports().createIsFinite({
+    typed: /* #__PURE__ */ internalFactories.factory_compatBridge.createCompatTyped(),
     isBounded: namedIsBounded,
     map: native.map,
   })

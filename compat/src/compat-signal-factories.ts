@@ -2,6 +2,7 @@
  * Signal factories built with mathjs complex.js multiply/add/divide (#1589, compat-only).
  */
 import * as mathFunctions from '@danielsimonjr/mathts-functions';
+import * as internalFactories from '@danielsimonjr/mathts-functions/internal/factories';
 import { Complex, isBigNumber, mathTyped, type BigNumber } from '@danielsimonjr/mathts-core';
 import { signalSignatures, compatZpkRoots } from './compat-signal-dispatch.js';
 
@@ -12,7 +13,7 @@ import { withCompatComplexResults } from './complex-results.js';
 import { setFunctionShape, withLazyTypedSurface } from './function-metadata.js';
 import { keepSurface } from './mathjs-parity-g02.js';
 
-const { createFreqz, createZpk2tf } = mathFunctions.factory_compatBridge.compatFactoryExports();
+const { createFreqz, createZpk2tf } = internalFactories.factory_compatBridge.compatFactoryExports();
 
 const compatAdd = withMathjsComplexBinary(
   mathFunctions.add as (a: unknown, b: unknown) => unknown,

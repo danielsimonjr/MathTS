@@ -1,4 +1,4 @@
-import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
+import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
 import type { MathJSConfig } from './config-types.js';
 import type { CompatFactoryInput } from './compat-types.js';
 import { selectedSelfScopedConstructors } from './compat-bignumber-instance.js';

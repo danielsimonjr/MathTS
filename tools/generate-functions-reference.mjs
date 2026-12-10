@@ -386,7 +386,6 @@ function buildIndexBlock(mod, pkg, domains) {
 
   const classes = [];
   const constants = [];
-  const factoryShadows = [];
   const byCategory = new Map(); // label -> string[]
   const uncategorizedFns = [];
   // When a domain taxonomy is supplied (the functions package), group callable
@@ -398,10 +397,6 @@ function buildIndexBlock(mod, pkg, domains) {
   for (const name of Object.keys(mod)) {
     if (/^typed[A-Z]/.test(name) && typeof mod[name] === 'object') continue; // namespace objects
     const val = mod[name];
-    if (name.startsWith('factory_')) {
-      factoryShadows.push(name);
-      continue;
-    }
     if (typeof val === 'function') {
       // Compatibility BigNumber and matrix constructors can inherit their prototype methods.
       const isClass =
@@ -449,10 +444,6 @@ function buildIndexBlock(mod, pkg, domains) {
   if (constants.length)
     out += `### Constants & values (${constants.length})\n\n${code(constants)}\n\n`;
   if (classes.length) out += `### Classes & types (${classes.length})\n\n${code(classes)}\n\n`;
-  if (factoryShadows.length) {
-    out += `### Factory-shadowed (\`factory_*\`, ${factoryShadows.length})\n\n`;
-    out += `These duplicate a typed export under a \`factory_\` prefix.\n\n${code(factoryShadows)}\n\n`;
-  }
   if (CATEGORY_NS.length) {
     out += `### Namespace aggregates (${CATEGORY_NS.length})\n\n`;
     out += `Per-category objects bundling the functions above.\n\n${code(CATEGORY_NS)}\n\n`;

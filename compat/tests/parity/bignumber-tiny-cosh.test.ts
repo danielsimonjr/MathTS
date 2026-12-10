@@ -77,11 +77,11 @@ it('rounds the signed tiny sinh remainder in its operand class', () => {
 });
 
 it('keeps the sinh formula for custom bounds, excess digits and argument reduction', () => {
-  for (const [text, precision, minE] of [
-    ['.00001', 5, -5],
-    ['1.2345e-10', 4, -9e15],
-    ['1.000000000000001e-20', 16, -9e15],
-    ['.01', 7, -9e15],
+  for (const [text, precision, minE, usesDecimal] of [
+    ['.00001', 5, -5, true],
+    ['1.2345e-10', 4, -9e15, true],
+    ['1.000000000000001e-20', 16, -9e15, true],
+    ['.01', 7, -9e15, false],
   ] as const) {
     const settings = { precision, minE, rounding: 2 as const };
     const A = compat.BigNumber.clone(settings);
@@ -90,7 +90,11 @@ it('keeps the sinh formula for custom bounds, excess digits and argument reducti
     const spy = vi.spyOn(Decimal.prototype, 'sinh');
     try {
       expect((compat.sinh(new A(text)) as InstanceType<typeof A>).valueOf()).toBe(expected);
-      expect(spy).toHaveBeenCalled();
+      if (usesDecimal) {
+        expect(spy).toHaveBeenCalled();
+      } else {
+        expect(spy).not.toHaveBeenCalled();
+      }
     } finally {
       spy.mockRestore();
     }

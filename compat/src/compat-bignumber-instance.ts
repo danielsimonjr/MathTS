@@ -4,7 +4,8 @@
  */
 
 import { BigNumber as NativeBigNumber, isBigNumber } from '@danielsimonjr/mathts-core';
-import { factory_compatBridge, type runWithConfig } from '@danielsimonjr/mathts-functions';
+import { type runWithConfig } from '@danielsimonjr/mathts-functions';
+import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
 import {
   BigNumber as CompatBigNumber,
   compatDecimalResult,
