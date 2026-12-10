@@ -19,9 +19,9 @@ import {
   nanmedian,
   nanvariance,
   nanstd,
-  factory_variance,
   parallelStatMode,
 } from '../src/index.js';
+import { factory_variance } from '../src/factories/internal.js';
 import { BigNumber } from '@danielsimonjr/mathts-core';
 import { DenseMatrix } from '@danielsimonjr/mathts-matrix';
 

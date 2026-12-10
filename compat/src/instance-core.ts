@@ -144,6 +144,7 @@ import {
 import { namedCompatNthRoots } from './complex-results.js';
 import { namedCompatAcosh, namedCompatAsech } from './named-complex-trig.js';
 import * as mathFunctions from '@danielsimonjr/mathts-functions';
+import * as internalFactories from '@danielsimonjr/mathts-functions/internal/factories';
 import {
   createCompatArg,
   createCompatErfExpression,
@@ -288,7 +289,7 @@ interface MathInstanceOverrides {
 
   // Configuration
   config: ((newConfig?: Partial<MathJSConfig>) => MathJSConfig) &
-    Omit<ReturnType<typeof mathFunctions.factory_compatBridge.configFactory>, never>;
+    Omit<ReturnType<typeof internalFactories.factory_compatBridge.configFactory>, never>;
 
   /** mathjs extension API — register functions visible to `evaluate`. */
   import: (
@@ -843,7 +844,7 @@ export function createCompatInstance(
   const currentConfig: MathJSConfig = { ...configBaseline };
   const readSparseTolerances = () => currentConfig;
 
-  const booleanTyped = mathFunctions.factory_compatBridge.createCompatTyped();
+  const booleanTyped = internalFactories.factory_compatBridge.createCompatTyped();
   for (const to of ['number', 'BigNumber']) {
     booleanTyped.addConversion(
       {
@@ -875,14 +876,14 @@ export function createCompatInstance(
   // `instanceSymbols.Unit` would mutate the shared native constructor that
   // functions/core use (#1551).
   const localUnits = wrapCompatUnitSources(
-    mathFunctions.factory_compatBridge.createCompatUnitSources(currentConfig),
+    internalFactories.factory_compatBridge.createCompatUnitSources(currentConfig),
     () => currentConfig.number
   );
   // Filled when the instance BigNumber class is built (below). mathjs applies
   // a precision config change onto that class and leaves a direct
   // `BigNumber.precision = n` assignment in place until then.
   let applyInstanceBigNumberPrecision: () => void = () => {};
-  const instanceConfig = mathFunctions.factory_compatBridge.configFactory(
+  const instanceConfig = internalFactories.factory_compatBridge.configFactory(
     currentConfig as RuntimeConfig,
     (event, current, previous, changes) => {
       configGeneration += 1;
@@ -1062,10 +1063,10 @@ export function createCompatInstance(
     matrix: baseShims.matrix,
   });
   const compatDiag = allFactories.createDiag({
-    typed: mathFunctions.factory_compatBridge.createCompatTyped(),
+    typed: internalFactories.factory_compatBridge.createCompatTyped(),
     matrix: mathFunctions.matrix,
-    DenseMatrix: mathFunctions.factory_compatBridge.constructors.DenseMatrix,
-    SparseMatrix: mathFunctions.factory_compatBridge.constructors.SparseMatrix,
+    DenseMatrix: internalFactories.factory_compatBridge.constructors.DenseMatrix,
+    SparseMatrix: internalFactories.factory_compatBridge.constructors.SparseMatrix,
   });
   let shapeTyped: ShapeRegistry | undefined;
   const getShapeTyped = () => (shapeTyped ??= createRelationalTyped(instance) as ShapeRegistry);
@@ -1324,14 +1325,14 @@ export function createCompatInstance(
   const functionsNamespace = mathFunctions as unknown as Record<string, unknown>;
   const g08Overrides = applyG08CompatOverrides(
     {
-      factory_asinh: mathFunctions.factory_asinh,
+      factory_asinh: internalFactories.factory_asinh,
       factory_acosh: namedCompatAcosh,
-      factory_atanh: mathFunctions.factory_atanh,
+      factory_atanh: internalFactories.factory_atanh,
       acoth: mathFunctions.acoth,
       acsch: mathFunctions.acsch,
       asech: namedCompatAsech,
-      factory_acsc: mathFunctions.factory_acsc,
-      factory_asec: mathFunctions.factory_asec,
+      factory_acsc: internalFactories.factory_acsc,
+      factory_asec: internalFactories.factory_asec,
     },
     { predictable: () => Boolean(currentConfig.predictable) }
   );
@@ -1340,21 +1341,21 @@ export function createCompatInstance(
     getConfig: () => currentConfig,
     getBigNumberCtor: () => instanceBigNumberClass,
     bases: {
-      sin: mathFunctions.factory_sin,
-      cos: mathFunctions.factory_cos,
-      tan: mathFunctions.factory_tan,
-      cot: mathFunctions.factory_cot,
-      sec: mathFunctions.factory_sec,
-      csc: mathFunctions.factory_csc,
+      sin: internalFactories.factory_sin,
+      cos: internalFactories.factory_cos,
+      tan: internalFactories.factory_tan,
+      cot: internalFactories.factory_cot,
+      sec: internalFactories.factory_sec,
+      csc: internalFactories.factory_csc,
       asin: baseShims.asin as TrigBase,
       acos: baseShims.acos as TrigBase,
       atan: baseShims.atan as TrigBase,
-      acot: mathFunctions.factory_acot,
+      acot: internalFactories.factory_acot,
       asec: g08Overrides.asec,
       acsc: g08Overrides.acsc,
-      sinh: mathFunctions.factory_sinh,
-      cosh: mathFunctions.factory_cosh,
-      tanh: mathFunctions.factory_tanh,
+      sinh: internalFactories.factory_sinh,
+      cosh: internalFactories.factory_cosh,
+      tanh: internalFactories.factory_tanh,
       coth: mathFunctions.coth as TrigBase,
       sech: mathFunctions.sech as TrigBase,
       csch: mathFunctions.csch as TrigBase,
@@ -1476,7 +1477,7 @@ export function createCompatInstance(
       // The typed signatures of mathjs 15.3.0 (`format(value)` and
       // `format(value, Object | function | number | BigNumber)`): a callback user such as
       // `map` reads the arity from them, and other options throw the typed TypeError.
-      const typed = mathFunctions.factory_compatBridge.createCompatTyped()('format', {
+      const typed = internalFactories.factory_compatBridge.createCompatTyped()('format', {
         any: (value: unknown) => formatFn(value),
         'any, Object | function | number | BigNumber': (value: unknown, options: unknown) =>
           formatFn(value, options),
@@ -1511,7 +1512,7 @@ export function createCompatInstance(
       const convert = (value: unknown) =>
         typeof value === 'string' ? parseMathjsNumberLiteral(value) : mathFunctions.number(value);
       const number = Object.assign(
-        mathFunctions.factory_compatBridge.createCompatTyped()('number', {
+        internalFactories.factory_compatBridge.createCompatTyped()('number', {
           '': () => 0,
           'number | string | BigNumber | bigint | Fraction | Unit | null | boolean': convert,
           'Unit, string | Unit | boolean': (
@@ -1533,11 +1534,11 @@ export function createCompatInstance(
       });
     })(),
     numeric: createCompatNumeric(mathFunctions.numeric as (...args: unknown[]) => unknown),
-    boolean: mathFunctions.factory_compatBridge.compatFactoryExports().createBoolean({
+    boolean: internalFactories.factory_compatBridge.compatFactoryExports().createBoolean({
       typed: booleanTyped,
     }),
-    bigint: mathFunctions.factory_compatBridge.compatFactoryExports().createBigint({
-      typed: mathFunctions.factory_compatBridge.createCompatTyped(),
+    bigint: internalFactories.factory_compatBridge.compatFactoryExports().createBigint({
+      typed: internalFactories.factory_compatBridge.createCompatTyped(),
     }),
     ...g18Surface,
     range: g18Range,
@@ -1818,7 +1819,7 @@ export function createCompatInstance(
           left instanceof CompatBigNumberCtor
             ? (left.constructor as typeof CompatBigNumberCtor)
             : instanceBigNumberClass;
-        raw = mathFunctions.factory_compatBridge.runWithBigNumberConfig(
+        raw = internalFactories.factory_compatBridge.runWithBigNumberConfig(
           Ctor.precision,
           Ctor.rounding,
           run
@@ -1978,7 +1979,7 @@ export function createCompatInstance(
   const relationalTable = (name: string): unknown => {
     if (!relational) {
       const typed = createRelationalTyped(instance);
-      const factories = mathFunctions.factory_compatBridge.compatFactoryExports();
+      const factories = internalFactories.factory_compatBridge.compatFactoryExports();
       const scope = {
         typed,
         config: currentConfig,
@@ -2082,7 +2083,7 @@ export function createCompatInstance(
   const scopedMatrixDependency = (key: string, raw: (...args: unknown[]) => unknown) => {
     if (key === 'diff' && raw === mathFunctions.diff) {
       return allFactories.createDiff({
-        typed: mathFunctions.factory_compatBridge.createCompatTyped(),
+        typed: internalFactories.factory_compatBridge.createCompatTyped(),
         matrix: scopedMatrix,
         subtract: (...args: unknown[]) =>
           (instance.subtract as (...values: unknown[]) => unknown)(...args),
@@ -2091,7 +2092,7 @@ export function createCompatInstance(
     }
     if (key === 'sort' && raw === mathFunctions.sort) {
       return allFactories.createSort({
-        typed: mathFunctions.factory_compatBridge.createCompatTyped(),
+        typed: internalFactories.factory_compatBridge.createCompatTyped(),
         matrix: scopedMatrix,
         compare: mathFunctions.compare,
         compareNatural: mathFunctions.compareNatural,
@@ -2309,7 +2310,7 @@ export function createCompatInstance(
 
   const parse = instance.parse as (value: unknown) => unknown;
   const parseTyped = instance.typed as ReturnType<
-    typeof mathFunctions.factory_compatBridge.createCompatTyped
+    typeof internalFactories.factory_compatBridge.createCompatTyped
   >;
   // Keep setup independent of Decimal when the initial config cannot initialize it.
   // These public properties resolve again after a successful precision update.

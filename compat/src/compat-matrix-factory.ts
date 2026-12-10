@@ -12,11 +12,11 @@ import {
 } from './function-metadata.js';
 import { clone } from '@danielsimonjr/mathts-core/internal';
 import {
-  factory_compatBridge,
   numeric,
   type BridgeMatrix,
   type sparse as FactorySparse,
 } from '@danielsimonjr/mathts-functions';
+import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
 import type {
   CollectionMatrix,
   CompatMatrixFactory,

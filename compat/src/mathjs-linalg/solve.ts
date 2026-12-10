@@ -5,7 +5,7 @@
  * mathjs skips a zero right-hand entry before it looks at the pivot, so a singular system
  * whose matching right-hand entries are zero has a solution; `lusolve` inherits that.
  */
-import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
+import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
 import {
   arraySize,
   formatGeneric as format,

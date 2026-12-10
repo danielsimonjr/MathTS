@@ -1,4 +1,5 @@
-import { factory_compatBridge, runWithConfig } from '@danielsimonjr/mathts-functions';
+import { runWithConfig } from '@danielsimonjr/mathts-functions';
+import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
 import { createCompatBignumberShim } from './bignumber.js';
 import {
   createInstanceBigNumberClass,

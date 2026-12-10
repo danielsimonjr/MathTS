@@ -17,7 +17,7 @@
  * Its `config` is the live config of the functions package, so a call that runs inside
  * `runWithConfig` (every call of a compat instance does) reads the config of that instance.
  */
-import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
+import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
 import * as allFactories from '../all-factories.js';
 import { linalgFactories } from './factories.js';
 import type { Fn } from './types.js';

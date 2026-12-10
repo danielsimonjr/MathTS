@@ -17,7 +17,7 @@ import {
   isMatrix,
 } from '@danielsimonjr/mathts-core';
 import { reshape as reshapeArray } from '@danielsimonjr/mathts-core/internal';
-import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
+import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
 import { tryDecimalJsBinary } from './mathjs-parity-1787-arithmetic.js';
 import { compatComplexPow } from './mathjs-compat-pow.js';
 import { isBigNumberLike } from './mathjs-parity-g02.js';

@@ -2,7 +2,7 @@ import { expect, it } from 'vitest';
 import { BigNumber as NativeBigNumber } from '@danielsimonjr/mathts-core';
 import * as compat from '@danielsimonjr/mathts-compat';
 import * as mathjs from 'mathjs';
-import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
+import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
 import Decimal from 'decimal.js';
 
 const nativeOnly = new Proxy(Decimal, {

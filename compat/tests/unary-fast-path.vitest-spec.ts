@@ -5,13 +5,20 @@
 import { vi } from 'vitest';
 import {
   buildMockedFunctionsModule,
+  buildMockedInternalFactoriesModule,
   type UnaryFastPathGlobal,
 } from './helpers/unary-fast-path-mock.js';
 
 vi.mock('@danielsimonjr/mathts-functions', async (importOriginal) => {
   const g = globalThis as UnaryFastPathGlobal;
-  const orig = { ...((await importOriginal!()) as object) } as Record<string, unknown>;
+  const orig: Record<string, unknown> = { ...(await importOriginal<Record<string, unknown>>()) };
   return buildMockedFunctionsModule(orig, g);
+});
+
+vi.mock('@danielsimonjr/mathts-functions/internal/factories', async (importOriginal) => {
+  const g = globalThis as UnaryFastPathGlobal;
+  const orig: Record<string, unknown> = { ...(await importOriginal<Record<string, unknown>>()) };
+  return buildMockedInternalFactoriesModule(orig, g);
 });
 
 const { create, all } = await import('../src/index.js');

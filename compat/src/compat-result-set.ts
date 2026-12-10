@@ -1,4 +1,4 @@
-import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
+import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
 import { compatJsonTag } from './json-type-key.js';
 
 type ResultSetFactory = ReturnType<

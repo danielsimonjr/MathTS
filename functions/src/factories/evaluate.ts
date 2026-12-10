@@ -247,6 +247,7 @@ export function chainableNamespace(): Record<string, unknown> {
     Record<string, unknown>
   >) {
     for (const key of Object.keys(layer)) {
+      if (key.startsWith('factory_')) continue;
       if (!Object.hasOwn(out, key)) out[key] = layer[key];
     }
   }

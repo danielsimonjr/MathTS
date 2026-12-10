@@ -7,6 +7,7 @@
   "include": [
     "src/index.ts",
     "src/subpath-evaluate.ts",
+    "src/factories/internal.ts",
     "src/matrix/dot-traversal.ts",
     "src/matrix/kron-arrays.ts",
     "src/statistics/ordered-reductions.ts",

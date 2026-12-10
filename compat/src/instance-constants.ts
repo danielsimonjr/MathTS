@@ -1,6 +1,7 @@
 import { BigNumber as NativeBigNumber, isBigNumber } from '@danielsimonjr/mathts-core';
 import { BigNumber, compatDecimalResult } from './bignumber.js';
-import { evaluate, factory_compatBridge, runWithConfig } from '@danielsimonjr/mathts-functions';
+import { evaluate, runWithConfig } from '@danielsimonjr/mathts-functions';
+import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
 import { MATHJS_UNIT_CONSTANTS } from './parity-names.generated.js';
 
 const mathConstants = [

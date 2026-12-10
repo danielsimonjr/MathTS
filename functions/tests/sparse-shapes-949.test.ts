@@ -1,7 +1,8 @@
 import { describe, it, expect } from 'vitest';
 // Issue #949: the factory sparse paths read the CSC form; the public SparseMatrix is CSR.
 // The sweep and the class table import the built package, the way a consumer calls it.
-import * as F from '@danielsimonjr/mathts-functions';
+import * as functionsPkg from '@danielsimonjr/mathts-functions';
+import * as factories from '@danielsimonjr/mathts-functions/internal/factories';
 import { SparseMatrix, DenseMatrix } from '@danielsimonjr/mathts-matrix';
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import { factoryScope } from '../src/shared/scope.js';
@@ -9,10 +10,20 @@ import { BridgeSparseMatrix } from '../src/shared/matrix-bridge.js';
 import { adaptSparse, cscToPublic } from '../src/shared/sparse-adapter.js';
 import '../src/factories/index.js';
 
-type Fn = (...a: unknown[]) => unknown;
-const exportsOf = F as unknown as Record<string, Fn>;
+type Fn = ((...a: unknown[]) => unknown) & { signatures?: Record<string, unknown> };
+function isFn(value: unknown): value is Fn {
+  return typeof value === 'function';
+}
+const lookupFn = (obj: object, key: string): Fn | undefined => {
+  const value: unknown = Reflect.get(obj, key);
+  return isFn(value) ? value : undefined;
+};
 // `factory_<name>` is the mathjs-shaped factory function where the typed layer owns `<name>`.
-const fn = (name: string): Fn => exportsOf[`factory_${name}`] ?? exportsOf[name]!;
+const fn = (name: string): Fn => {
+  const found = lookupFn(factories, `factory_${name}`) ?? lookupFn(functionsPkg, name);
+  if (!found) throw new TypeError(`Missing export: ${name}`);
+  return found;
+};
 
 const toSparse = (rows: number[][]): SparseMatrix =>
   SparseMatrix.fromDense(DenseMatrix.fromArray(rows));
@@ -116,8 +127,8 @@ describe('issue #949: one SparseMatrix contract for the factory functions', () =
     const problems: string[] = [];
     let called = 0;
     let compared = 0;
-    for (const name of Object.keys(exportsOf).sort()) {
-      const f = fn(name) as Fn & { signatures?: Record<string, unknown> };
+    for (const name of Object.keys(functionsPkg).sort()) {
+      const f = lookupFn(factories, `factory_${name}`) ?? lookupFn(functionsPkg, name);
       if (typeof f !== 'function' || !f.signatures) continue;
       for (const sig of Object.keys(f.signatures)) {
         const types = sig.split(',').map((t) => t.trim());
@@ -206,8 +217,8 @@ describe('issue #949: one SparseMatrix contract for the factory functions', () =
   }
 
   it('adding a number to a boxed sparse operand returns boxed dense entries', () => {
-    const input = F.sparse(A);
-    const boxedDense = F.matrix(A);
+    const input = functionsPkg.sparse(A);
+    const boxedDense = functionsPkg.matrix(A);
     for (const args of [
       [input, 2],
       [2, input],
@@ -376,7 +387,8 @@ describe('issue #949: public comparison functions take a collection of every cla
   };
   for (const name of ['equal', 'compare', 'larger', 'smaller', 'largerEq', 'smallerEq']) {
     it(`${name} takes a collection of every class`, () => {
-      const f = exportsOf[name]!;
+      const f = lookupFn(functionsPkg, name);
+      if (!f) throw new TypeError(`Missing export: ${name}`);
       const [same, withScalar] = expected[name]!;
       for (const arg of [DenseMatrix.fromArray(SQ), SQ]) {
         expect(nested(f(arg, arg))).toEqual(same);
@@ -391,7 +403,8 @@ describe('issue #949: public comparison functions take a collection of every cla
       expect(nested(f(toSparse(SQ), 1))).toEqual(withScalar);
     });
     it(`factory_${name} takes a public SparseMatrix`, () => {
-      const f = exportsOf[`factory_${name}`]!;
+      const f = lookupFn(factories, `factory_${name}`);
+      if (!f) throw new TypeError(`Missing export: factory_${name}`);
       expect(f(toSparse(SQ), toSparse(SQ))).toBeInstanceOf(SparseMatrix);
     });
   }

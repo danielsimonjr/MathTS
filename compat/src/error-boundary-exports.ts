@@ -13,6 +13,7 @@
  * adapter is defined.
  */
 import * as mathFunctions from '@danielsimonjr/mathts-functions';
+import * as internalFactories from '@danielsimonjr/mathts-functions/internal/factories';
 import type { CompatMatrixSlice } from './collection-types.js';
 import type { CompatSlu } from './mathjs-linalg/named.js';
 import { sharedKernelFunction } from './mathjs-shared-kernel.js';
@@ -35,7 +36,7 @@ const columnBoundary: CompatMatrixSlice<typeof mathFunctions.column> =
   ) as CompatMatrixSlice<typeof mathFunctions.column>;
 const factorialBoundary: typeof mathFunctions.factorial = /* #__PURE__ */ (() => {
   const typed = createDefaultCompatRegistry() as ReturnType<
-    typeof mathFunctions.factory_compatBridge.createCompatTyped
+    typeof internalFactories.factory_compatBridge.createCompatTyped
   >;
   const { signatures } = mathFunctions.factorial;
   const scalar = (key: string) => (input: unknown) =>

@@ -5,7 +5,7 @@ import { NEW_OPERATOR_MESSAGE } from './constructors-without-new.js';
  * {@link ./chain-methods.ts}.
  */
 import { setFunctionMetadata } from './function-metadata.js';
-import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
+import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
 import { attachImportProxies, chainify, chainMethod } from './chain-methods.js';
 import type {
   Chain,

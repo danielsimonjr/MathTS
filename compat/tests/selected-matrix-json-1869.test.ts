@@ -1,6 +1,6 @@
 import { expect, it, vi } from 'vitest';
 import * as oracle from 'mathjs';
-import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
+import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
 import { getJsonTypeKey, setJsonTypeKey } from '@danielsimonjr/mathts-core/internal';
 import * as compat from '../src/index.js';
 

@@ -13,7 +13,8 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 // @ts-expect-error -- untyped repo tool module; tests are outside the tsc project.
 import { preflightPackage } from '../../tools/generate-functions-reference.mjs';
 import * as fns from '../src/index.js';
-import { erfc, normalCDF, primePi, compare, factory_compare, zeta, isPrime } from '../src/index.js';
+import { erfc, normalCDF, primePi, compare, zeta, isPrime } from '../src/index.js';
+import { factory_acsc, factory_asec, factory_compare } from '../src/factories/internal.js';
 import { parallelStatMedian } from '../src/typed/statistics.js';
 
 /**
@@ -40,7 +41,6 @@ const NOT_NAN_ALLOWLIST: Record<string, string> = {
   im: 'the imaginary part of a real number is 0',
   size: 'the size of a scalar is []',
   compare: 'NaN compares as -1, the same as mathjs compare',
-  factory_compare: 'NaN compares as -1, the same as mathjs compare',
   and: 'NaN is falsy, so and(NaN, x) is false',
   or: 'NaN is falsy, so or(NaN, 2) is the truth value of 2 (true)',
   xor: 'NaN is falsy, so xor(NaN, 2) is the truth value of 2 (true)',
@@ -51,11 +51,6 @@ const NOT_NAN_ALLOWLIST: Record<string, string> = {
   largerEq: 'IEEE 754 comparison with NaN is false',
   smaller: 'IEEE 754 comparison with NaN is false',
   smallerEq: 'IEEE 754 comparison with NaN is false',
-  factory_equal: 'IEEE 754 comparison with NaN is false',
-  factory_larger: 'IEEE 754 comparison with NaN is false',
-  factory_largerEq: 'IEEE 754 comparison with NaN is false',
-  factory_smaller: 'IEEE 754 comparison with NaN is false',
-  factory_smallerEq: 'IEEE 754 comparison with NaN is false',
   isBounded: 'predicate: NaN is not bounded',
   isInteger: 'predicate: NaN is not an integer',
   isNaN: 'predicate: NaN is NaN',
@@ -88,16 +83,9 @@ const THROWS_ON_NAN: Record<string, string[]> = {
   divisors: ['Error'],
   doubleFactorial: ['Error'],
   eulerPhi: ['Error'],
-  factory_ceil: ['RangeError'],
-  factory_fix: ['RangeError'],
-  factory_floor: ['RangeError'],
-  factory_gcd: ['Error'],
-  factory_lcm: ['Error'],
   // #1002: the typed copies throw the mathjs integer error, as the factory copies do.
   gcd: ['Error'],
   lcm: ['Error'],
-  factory_round: ['Error'],
-  factory_xgcd: ['Error'],
   fallingFactorial: ['Error'],
   fibonacci: ['Error'],
   // #1160: `fraction` is a typed-function. A Fraction holds no NaN, so a NaN numerator or denominator throws.
@@ -653,10 +641,10 @@ describe('non-finite inputs: direct rows', () => {
     const c = (v: unknown) => [(v as { re: number }).re, (v as { im: number }).im];
     expect(c(fns.acoth(0.5))[0]).toBeCloseTo(0.5493061443340548, 14);
     expect(c(fns.acoth(0.5))[1]).toBeCloseTo(-1.5707963267948966, 14);
-    expect(c(fns.factory_acsc(0.5))[1]).toBeCloseTo(-1.3169578969248166, 14);
-    expect(c(fns.factory_asec(0.5))[1]).toBeCloseTo(1.3169578969248166, 14);
+    expect(c(factory_acsc(0.5))[1]).toBeCloseTo(-1.3169578969248166, 14);
+    expect(c(factory_asec(0.5))[1]).toBeCloseTo(1.3169578969248166, 14);
     expect(c(fns.asech(2))[1]).toBeCloseTo(1.0471975511965976, 14);
-    for (const f of [fns.acoth, fns.asech, fns.factory_acsc, fns.factory_asec]) {
+    for (const f of [fns.acoth, fns.asech, factory_acsc, factory_asec]) {
       expect(c(f(NaN)).some(Number.isNaN)).toBe(true);
     }
   });

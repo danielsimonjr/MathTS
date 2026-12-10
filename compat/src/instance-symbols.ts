@@ -33,7 +33,8 @@ import {
   isObjectWrappingMap,
   type UnitJSON,
 } from '@danielsimonjr/mathts-core/internal';
-import { factory_compatBridge, Help, num, den } from '@danielsimonjr/mathts-functions';
+import { Help, num, den } from '@danielsimonjr/mathts-functions';
+import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
 import { isDenseMatrix, isSparseMatrix, isMatrix } from '@danielsimonjr/mathts-matrix';
 import { newOperatorGuard } from './constructors-without-new.js';
 import {

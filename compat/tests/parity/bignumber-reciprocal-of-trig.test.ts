@@ -36,8 +36,8 @@ it('evaluates trig at the operand precision before dividing at the receiving pre
         // tan(-0.75) rounds toward zero to -0.93. ROUND_UP at seven digits
         // takes its exact reciprocal, -100/93, to -1.075269.
         if (name === 'cot' && rounding === 0) expect(result.valueOf()).toBe('-1.075269');
-        expect(trig).not.toHaveBeenCalled();
         expect(divide).toHaveBeenCalled();
+        expect(trig).not.toHaveBeenCalled();
       } finally {
         divide.mockRestore();
         trig.mockRestore();

@@ -12,11 +12,12 @@ import { describe, it, expect } from 'vitest';
 import * as mathjs from 'mathjs';
 import { BigNumber, Complex, Fraction } from '@danielsimonjr/mathts-core';
 import * as math from '../src/index.js';
+import * as internalFactories from '../src/factories/internal.js';
 import { ROUND_DECIMALS_NOT_INTEGER } from '../src/utils/bignumber/round-decimals.js';
 
 type Fn = (...a: unknown[]) => unknown;
 const round = math.round as unknown as Fn;
-const factoryRound = math.factory_round as unknown as Fn;
+const factoryRound: Fn = (...a) => Reflect.apply(internalFactories.factory_round, undefined, a);
 const bignumber = math.bignumber as unknown as Fn;
 const fraction = math.fraction as unknown as Fn;
 const complex = math.complex as unknown as Fn;

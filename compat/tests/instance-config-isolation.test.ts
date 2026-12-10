@@ -4,9 +4,9 @@ import { det as mathjsDet, divide as mathjsDivide, sin as mathjsSin } from 'math
 import {
   config as barrelConfig,
   evaluate as barrelEvaluate,
-  factory_sin as barrelSin,
   Interval,
 } from '@danielsimonjr/mathts-functions';
+import { factory_sin as barrelSin } from '@danielsimonjr/mathts-functions/internal/factories';
 import { BigNumber } from '@danielsimonjr/mathts-core';
 
 /** The Fraction class of an instance, as `math.Fraction` of mathjs. */

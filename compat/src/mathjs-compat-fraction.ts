@@ -6,7 +6,7 @@ import type {
   Fraction as NativeFraction,
   UnitInstance,
 } from '@danielsimonjr/mathts-core';
-import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
+import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
 import { isDenseMatrix, isSparseMatrix } from '@danielsimonjr/mathts-matrix';
 import { setFunctionMetadata } from './function-metadata.js';
 import { toMathjsTypedError } from './mathjs-typed-errors.js';

@@ -7,6 +7,7 @@
 import { describe, it, expect } from 'vitest';
 import * as mathjs from 'mathjs';
 import * as math from '../src/index.js';
+import { factory_mod } from '../src/factories/internal.js';
 
 type Fn = (...a: unknown[]) => unknown;
 const mt = math as unknown as Record<string, Fn>;
@@ -36,7 +37,7 @@ describe('BigNumber mod snaps the floor of the quotient as mathjs does', () => {
   for (const [a, b] of SNAPPING) {
     it(`mod(${a}, ${b}) equals mathjs, typed and factory`, () => {
       const expected = mj.mod(mbig(a), mbig(b)) as { toNumber(): number };
-      for (const mod of [mt.mod, mt.factory_mod]) {
+      for (const mod of [mt.mod, factory_mod]) {
         const result = mod(big(a), big(b)) as { eq(x: string): boolean; toNumber(): number };
         expect(result.eq(text(expected)), `${text(result)} vs ${text(expected)}`).toBe(true);
         expect(Object.is(result.toNumber(), -0)).toBe(Object.is(expected.toNumber(), -0));
@@ -57,7 +58,7 @@ describe('BigNumber mod snaps the floor of the quotient as mathjs does', () => {
 describe('BigNumber mod keeps the exact remainder where no snap applies', () => {
   it('two integers: mod(1700006399999, 86400000) is 86399999 as the number kernel gives it', () => {
     expect(text(mt.mod(big('1700006399999'), big('86400000')))).toBe('86399999');
-    expect(text(mt.factory_mod(big('1700006399999'), big('86400000')))).toBe('86399999');
+    expect(text(factory_mod(big('1700006399999'), big('86400000')))).toBe('86399999');
   });
 
   it('a quotient that is wider than the precision does not round (#1118)', () => {

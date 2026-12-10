@@ -16,7 +16,7 @@ import { FRACTION_TO_BIGNUMBER_ERROR } from '../fraction-conversion-diagnostic.j
  * typed-function 4.2.1 is bundled into the compat build (the package is a devDependency
  * under the name `typed-function-upstream`), as fraction.js is.
  */
-import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
+import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
 import { digits } from '@danielsimonjr/mathts-core/internal';
 import typedFunction from 'typed-function-upstream';
 import { factory, type LinalgFactory } from './types.js';

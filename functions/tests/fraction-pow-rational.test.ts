@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { Complex, Fraction } from '@danielsimonjr/mathts-core';
-import { config, factory_pow, fraction, pow, runWithConfig } from '../src/index.js';
+import { config, fraction, pow, runWithConfig } from '../src/index.js';
+import { factory_pow } from '../src/factories/internal.js';
 
 describe('#1551 Fraction rational pow (native factory)', () => {
   it('returns an exact Fraction when the power is rational', () => {

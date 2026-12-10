@@ -16,9 +16,14 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { BigNumber } from '@danielsimonjr/mathts-core';
 import * as f from '../src/index.js';
+import * as factories from '../src/factories/internal.js';
 
 type AnyFn = (...args: unknown[]) => unknown;
-const fn = (name: string): AnyFn => (f as unknown as Record<string, AnyFn>)[name];
+const fn = (name: string): AnyFn => {
+  const candidate: unknown = Reflect.get(factories, name) ?? Reflect.get(f, name);
+  if (typeof candidate !== 'function') throw new TypeError(`Missing export: ${name}`);
+  return (...args: unknown[]) => Reflect.apply(candidate, undefined, args);
+};
 const bn = (v: string | number): BigNumber => new BigNumber(String(v));
 const complex = fn('complex');
 const matrix = fn('matrix');
