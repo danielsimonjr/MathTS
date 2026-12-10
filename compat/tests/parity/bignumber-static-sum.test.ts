@@ -370,3 +370,21 @@ it('matches mathjs 15.3.0 across rounding modes and precisions on radix and wide
     }
   }
 });
+
+it('matches mathjs 15.3.0 for radix literals with large binary exponents', () => {
+  const oracle = Reflect.get(mathjs, 'BigNumber');
+  const settings = { precision: 10, rounding: 4 as const };
+  const actual = compat.create(compat.all).BigNumber;
+  actual.set(settings);
+  const expected = oracle.clone(settings);
+  for (const inputs of [
+    ['0x1p1000000'],
+    ['0x1p-1000000'],
+    ['0x1p99999999999999999'],
+    ['0x1p-99999999999999999'],
+  ]) {
+    expect(actual.sum(...inputs).valueOf(), JSON.stringify(inputs)).toBe(
+      expected.sum(...inputs).valueOf()
+    );
+  }
+});
