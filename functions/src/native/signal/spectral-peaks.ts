@@ -10,7 +10,7 @@
  *
  * @packageDocumentation
  */
-import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
+import { nativeMatrixRows, type NativeMatrixInput } from '../../matrix/native-matrix-rows.js';
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import {
   matrixVector,
@@ -18,17 +18,17 @@ import {
   unaryVectorTransform,
   optionalVectorTransform,
   type OutputMatrix,
-} from '../typed/vector-transform.js';
-import { vectorMatrixEntries, type VectorMatrix } from '../typed/number-matrix.js';
+} from '../../typed/vector-transform.js';
+import { vectorMatrixEntries, type VectorMatrix } from '../../typed/number-matrix.js';
 import { fftExactFloat64 } from './fft-core-f64.js';
-import { windowFunction } from '../typed/signal.js';
+import { windowFunction } from '../../typed/signal.js';
 import {
   segmentOffset,
   windowFunctionCore,
   type SpectralSegmentOptions,
 } from './spectral-segments.js';
-import { toSamples } from '../utils/samples.js';
-import { butter, filtfilt } from '../signal-filter-extra.js';
+import { toSamples } from '../../utils/samples.js';
+import { butter, filtfilt } from '../../signal-filter-extra.js';
 
 type SampleInput = readonly number[] | VectorMatrix;
 

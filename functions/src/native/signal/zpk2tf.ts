@@ -1,6 +1,6 @@
 import { BigNumber, Fraction, isBigNumber, isFraction } from '@danielsimonjr/mathts-core';
-import { factory } from '../utils/factory.js';
-import type { Matrix, Complex, TypedFunction } from '../types.js';
+import { factory } from '../../utils/factory.js';
+import type { Matrix, Complex, TypedFunction } from '../../types.js';
 
 const name = 'zpk2tf';
 

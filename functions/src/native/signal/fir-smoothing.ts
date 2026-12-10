@@ -11,14 +11,14 @@ import {
   matrixVector,
   vectorResult,
   type OutputMatrix,
-} from '../typed/vector-transform.js';
-import { vectorMatrixEntries, type VectorMatrix } from '../typed/number-matrix.js';
+} from '../../typed/vector-transform.js';
+import { vectorMatrixEntries, type VectorMatrix } from '../../typed/number-matrix.js';
 import { NumericError } from '@danielsimonjr/mathts-core/internal';
-import { sinc } from '../signal-filter-extra.js';
+import { sinc } from '../../signal-filter-extra.js';
 import { convDirect } from './conv.js';
 import { remezExchange, type RemezType } from './remez-exchange.js';
-import { numberVector } from '../typed/number-matrix.js';
-import { assertAllocSize, assertLoopOrder } from '../utils/limits.js';
+import { numberVector } from '../../typed/number-matrix.js';
+import { assertAllocSize, assertLoopOrder } from '../../utils/limits.js';
 
 type Vec = readonly number[] | Float64Array;
 

@@ -4,7 +4,7 @@
  *
  * @packageDocumentation
  */
-import { numberVector } from '../typed/number-matrix.js';
+import { numberVector } from '../../typed/number-matrix.js';
 
 type Vec = readonly number[] | Float64Array;
 

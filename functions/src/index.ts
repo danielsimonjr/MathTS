@@ -365,10 +365,6 @@ export {
   replacer,
 } from './factories/evaluate.js';
 export type { PhysicsEvaluateOptions, ParserScopeInstance } from './factories/evaluate.js';
-// Result/option types of the factory-built solveODE / freqz / zpk2tf. `ODESolution` is already
-// taken by typed/numeric.ts (solveODESystem's result), so solveODE's generic one is `SolveODESolution`.
-export type { FrequencyResponse, FreqzFunction } from './signal/freqz.js';
-export type { TransferFunction, ZPKValue, Zpk2tfFunction } from './signal/zpk2tf.js';
 
 // Scalar trees. `ln` lowers to natural `log`, `log` lowers to `log10`.
 // A formula string is rejected.
@@ -681,46 +677,6 @@ export { firwin, butter, lfilter, lfilterZi, filtfilt } from './signal-filter-ex
 // Phase 6 Task 1 — numpy.fft-style helpers (rfft/irfft, fftshift/ifftshift, fftfreq/rfftfreq, fftn).
 export { rfft, irfft, fftshift, ifftshift, fftfreq, rfftfreq, fftn } from './signal/fft-helpers.js';
 
-// Phase 6 Task 2 — Chebyshev/elliptic IIR design (extends the butter/lfilter pipeline
-// above with cheby1/cheby2/ellip prototypes, btype routing, and SOS cascades).
-export { cheby1, cheby2, ellip, sosfilt, zpk2sos, bilinear, buttord } from './signal/iir-design.js';
-
-// Phase 6 Task 3 — FIR bandpass design, least-squares/equiripple FIR design,
-// Savitzky-Golay smoothing, Wiener adaptive filter, and FIR/polynomial deconvolution.
-export {
-  firwinBandpass,
-  firls,
-  remez,
-  savgol,
-  wiener,
-  deconvolve,
-} from './signal/fir-smoothing.js';
-export type { DeconvolveResult } from './signal/fir-smoothing.js';
-export type { RemezType } from './signal/remez-exchange.js';
-
-// Phase 6 Task 4 — inverse DWT, multilevel wavedec/waverec (perfect
-// reconstruction), and the continuous wavelet transform (cwt, Ricker/Morlet).
-export { idwt, wavedec, waverec, cwt } from './signal/wavelets.js';
-
-// Phase 6 Task 5 — peak detection (findPeaks/peakWidths), cross-spectral density +
-// magnitude-squared coherence (Welch averaging), short-time FFT + COLA-normalized
-// inverse (stft/istft), and anti-aliased decimation (decimate).
-export {
-  findPeaks,
-  peakWidths,
-  csd,
-  coherence,
-  stft,
-  istft,
-  decimate,
-} from './signal/spectral-peaks.js';
-export type {
-  FindPeaksOptions,
-  CsdOptions,
-  StftOptions,
-  StftResult,
-} from './signal/spectral-peaks.js';
-
 // Geodesy and vector slerp.
 export { haversine, EARTH_RADIUS_KM, slerp } from './geometry-extra.js';
 
@@ -1007,49 +963,8 @@ export {
   realRoots,
 } from './cas/real-roots.js';
 
-// Gap-analysis 2026-11-04 Batch E1–E6 — signal processing (conv2/sinc re-exports, windows, waveforms, Lomb-Scargle, system response, DTW).
-export { conv2 } from './signal/conv.js';
-export type { ConvMode } from './signal/conv.js';
+// Gap-analysis 2026-11-04 Batch E1 — signal processing (sinc re-export; other signal modules live in ./native/index.js).
 export { sinc } from './signal-filter-extra.js';
-export {
-  kaiserWindow,
-  gaussianWindow,
-  tukeyWindow,
-  blackmanHarrisWindow,
-  nuttallWindow,
-  flattopWindow,
-  bohmanWindow,
-  parzenWindow,
-  cosineWindow,
-  exponentialWindow,
-  getWindow,
-} from './signal/windows-extra.js';
-export type { ExtraWindowName, WindowOptions } from './signal/windows-extra.js';
-export {
-  chirp,
-  squareWave,
-  sawtooth,
-  gaussPulse,
-  unitImpulse,
-  sweepPoly,
-} from './signal/waveforms.js';
-export type { ChirpMethod, ChirpOptions } from './signal/waveforms.js';
-export { lombScargle } from './signal/lomb-scargle.js';
-export type { LombScargleOptions } from './signal/lomb-scargle.js';
-export {
-  impulseResponse,
-  stepResponse,
-  tf2ss,
-  ss2tf,
-  cont2discrete,
-  iirNotch,
-  iirPeak,
-  tf2zpk,
-  sos2tf,
-} from './signal/system-response.js';
-export type { StateSpace, DiscretizeMethod, BiquadCoefficients } from './signal/system-response.js';
-export { dtw } from './signal/dtw.js';
-export type { DtwOptions, DtwResult } from './signal/dtw.js';
 
 // Gap-analysis 2026-11-04 Batch E2 — special matrices, linalg extras, geometry predicates/curves.
 export {

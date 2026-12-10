@@ -6,7 +6,7 @@ import {
   gaussPulse,
   unitImpulse,
   sweepPoly,
-} from '../src/signal/waveforms.js';
+} from '../src/native/signal/waveforms.js';
 
 describe('waveforms', () => {
   it('square wave', () => {

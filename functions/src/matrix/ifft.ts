@@ -1,6 +1,6 @@
 import { Complex } from '@danielsimonjr/mathts-core';
 import { arraySize } from '../utils/array.js';
-import { fftCoreFloat64 } from '../signal/fft-core-f64.js';
+import { fftCoreFloat64 } from '../native/signal/fft-core-f64.js';
 import { complexToInterleaved } from './complex-to-interleaved.js';
 import { factory } from '../utils/factory.js';
 import { isMatrix } from '../utils/is.js';

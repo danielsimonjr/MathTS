@@ -22,7 +22,7 @@
  * is an optimisation, not a correctness requirement.
  */
 
-import { segmentOffset } from '../../signal/spectral-segments.js';
+import { segmentOffset } from '../../native/signal/spectral-segments.js';
 import {
   getWasm,
   isAsWasm,
@@ -31,7 +31,7 @@ import {
   type RawWasm,
 } from '../bridges/common.js';
 import { wasmPolicyAllows } from '../policy.js';
-import { fftExactFloat64 } from '../../signal/fft-core-f64.js';
+import { fftExactFloat64 } from '../../native/signal/fft-core-f64.js';
 
 // ---------------------------------------------------------------------------
 // Threshold

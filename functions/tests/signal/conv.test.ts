@@ -14,7 +14,7 @@ import {
   conv2FFT,
   xcorr,
   autocorr,
-} from '../../src/signal/conv.js';
+} from '../../src/native/signal/conv.js';
 
 describe('Convolution', () => {
   describe('1D Convolution (conv)', () => {
