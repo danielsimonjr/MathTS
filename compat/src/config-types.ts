@@ -74,7 +74,7 @@ export interface Distribution {
 }
 
 /** Marker type for mathjs `*Dependencies` factory dependency bundles. */
-export type FactoryDependencies = void;
+export type MathJSFactoryDependencies = void;
 
 /** A factory of the dependency scope. `create` calls it with the resolved dependencies. */
 export type FactoryFunction<T = unknown> = (scope: Record<string, unknown>) => T;

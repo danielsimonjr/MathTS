@@ -85,7 +85,7 @@ export type { MathJSConfig, MathJSConfig as ConfigOptions } from './config-types
 export type {
   CreateUnitOptions,
   Distribution,
-  FactoryDependencies,
+  MathJSFactoryDependencies as FactoryDependencies,
   FactoryFunction,
   FactoryFunctionMap,
   FormatOptions,
