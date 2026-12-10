@@ -1,6 +1,6 @@
 import * as mathjs from 'mathjs';
 import { describe, expect, it } from 'vitest';
-import { all, create } from '../../src/index.ts';
+import { all, create } from '../../src/index.js';
 
 describe('WP4 slice 3 challenge: BigNumber inverse trig parity (#2416)', () => {
   it('F1: asinh(tiny negative x) matches pinned mathjs 15.3.0 under directed rounding modes', () => {
@@ -23,7 +23,16 @@ describe('WP4 slice 3 challenge: BigNumber inverse trig parity (#2416)', () => {
       const c = create(all, { precision });
       const m = mathjs.create(mathjs.all, { precision });
       c.BigNumber.config({ rounding });
-      m.BigNumber.config({ rounding });
+      const mBigNumber: unknown = Reflect.get(m, 'BigNumber');
+      if (
+        typeof mBigNumber === 'function' &&
+        'config' in mBigNumber &&
+        typeof mBigNumber.config === 'function'
+      ) {
+        mBigNumber.config({ rounding });
+      } else {
+        throw new Error('Expected mathjs instance to expose BigNumber.config');
+      }
       expect(
         String(c.asinh(c.bignumber(x))),
         `asinh(${x}) @ precision=${precision}, rounding=${rounding}`

@@ -411,10 +411,11 @@ export function createCompatBigNumberTrigWrap(
     const sin = compute === trig.sin;
     const tan = compute === trig.tan;
     const sinh = compute === trig.sinh;
-    const shrinks = cos || sin || compute === trig.atan || compute === trig.asinh;
+    const shrinks = cos || sin || compute === trig.atan;
     if (
-      // asin is not here: decimal.js rounds 2 * atan(x / (1 + sqrt(1 - x * x))) truncated at pr + 6
-      // digits, which can differ from the interval below (the native chain above repeats it).
+      // asin and asinh are not here: decimal.js evaluates them via truncated intermediate formulas
+      // (e.g., ln(x + sqrt(x^2 + 1)) for asinh, where x^2 can truncate to 0 for tiny negative x,
+      // making |ln(1 - |x|)| > |x|), which can differ from the interval below.
       (shrinks || cosh || sinh || tan || compute === trig.atanh) &&
       operand instanceof CompatBigNumber &&
       operand.e < 0
