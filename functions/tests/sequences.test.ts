@@ -12,7 +12,7 @@ import {
   compositionsGen,
   grayCode,
   binomialMod,
-} from '../src/numbertheory/sequences.js';
+} from '../src/native/numbertheory/sequences.js';
 import { partitions } from '../src/typed/combinatorics.js';
 
 describe('integer sequences', () => {

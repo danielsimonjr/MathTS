@@ -12,8 +12,8 @@
  * @packageDocumentation
  */
 
-import { assertAllocSize } from '../utils/limits.js';
-import { chooseScalar } from '../wasm/special/scalars.js';
+import { assertAllocSize } from '../../utils/limits.js';
+import { chooseScalar } from '../../wasm/special/scalars.js';
 import { gcdBigInt } from '@danielsimonjr/mathts-core/internal';
 import { modPow } from './modular.js';
 

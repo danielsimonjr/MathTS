@@ -38,7 +38,7 @@ import {
   gaussHermiteIntegrate,
 } from '../src/native/numeric/gauss-nodes-extra.js';
 import { mathieuA, mathieuB, mathieuCe, mathieuSe } from '../src/native/special/mathieu.js';
-import { discreteLog } from '../src/numbertheory/extra.js';
+import { discreteLog } from '../src/native/numbertheory/extra.js';
 import { gaussQuad } from '../src/typed/integration.js';
 import { workerKernel } from '../src/typed/worker-kernels.js';
 import {

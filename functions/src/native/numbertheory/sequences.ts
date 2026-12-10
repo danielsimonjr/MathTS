@@ -4,8 +4,8 @@
  * generators, Gray code, and binomial coefficients mod a prime (Lucas).
  */
 
-import { assertLoopOrder } from '../utils/limits.js';
-import { binomialBigInt } from '../probability/bigint-binomial.js';
+import { assertLoopOrder } from '../../utils/limits.js';
+import { binomialBigInt } from '../../probability/bigint-binomial.js';
 
 /**
  * Largest index whose value is a finite double. The next index rounds to Infinity

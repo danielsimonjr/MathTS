@@ -1,5 +1,9 @@
 import { describe, it, expect } from 'vitest';
-import { hermiteNormalForm, smithNormalForm, lll } from '../src/numbertheory/integer-matrices.js';
+import {
+  hermiteNormalForm,
+  smithNormalForm,
+  lll,
+} from '../src/native/numbertheory/integer-matrices.js';
 
 describe('smithNormalForm', () => {
   it('invariant factors', () => {

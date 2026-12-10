@@ -22,7 +22,7 @@ export { typedTrigonometry } from './trigonometry.js';
 export * from './statistics.js';
 export { multipleTest } from '../native/stats/inference-extra.js';
 export { fitDistribution } from '../native/stats/fit-distribution.js';
-export { gaussianKDE } from '../ml/kde.js';
+export { gaussianKDE } from '../native/ml/kde.js';
 export { tukeyHSD } from '../native/stats/hypothesis-extra.js';
 export * from './robust-distance-expressions.js';
 export { iqr } from '../descriptive-stats.js';
@@ -114,7 +114,7 @@ export { workerKernel } from './worker-kernels.js';
 
 // Geometry functions (pure math)
 export * from './geometry.js';
-export { knnClassify, knnRegress } from '../ml/dbscan-knn.js';
+export { knnClassify, knnRegress } from '../native/ml/dbscan-knn.js';
 export { slerp } from '../native/geometry-extra.js';
 export {
   rayTriangleIntersect,
@@ -183,7 +183,7 @@ export { nnls, lsqBounded } from '../native/numeric/nnls.js';
 export { cg, minres, gmres, bicgstab } from '../native/numeric/krylov.js';
 
 export { finiteDifferenceCoefficients } from '../native/numeric/finite-differences.js';
-export { frobeniusNumber } from '../numbertheory/diophantine.js';
+export { frobeniusNumber } from '../native/numbertheory/diophantine.js';
 export {
   sturmSequenceExpression as sturmSequence,
   sturmRootCountExpression as sturmRootCount,
@@ -203,9 +203,9 @@ export * from './combinatorics.js';
 
 // Graph theory functions (pure exports)
 export * from './graph.js';
-export { astar, maxFlow, minCut, hungarian } from '../graph/optimization.js';
-export { bellmanFord } from '../graph/traversal-centrality.js';
-export { isIsomorphic } from '../graph/community-coloring.js';
+export { astar, maxFlow, minCut, hungarian } from '../native/graph/optimization.js';
+export { bellmanFord } from '../native/graph/traversal-centrality.js';
+export { isIsomorphic } from '../native/graph/community-coloring.js';
 export { tril, triu } from '../matrix/triangular-part.js';
 
 // Filter responses and transfer-function / state-space conversions.
@@ -315,15 +315,15 @@ export {
   floydWarshall,
   harmonicCentrality,
   closenessCentrality,
-} from '../graph/traversal-centrality.js';
+} from '../native/graph/traversal-centrality.js';
 export {
   katzCentrality,
   graphColoring,
   louvainCommunities,
   maxClique,
-} from '../graph/community-coloring.js';
+} from '../native/graph/community-coloring.js';
 export { spectralClustering, kmeans } from '../clustering-extra.js';
-export { dbscan } from '../ml/dbscan-knn.js';
+export { dbscan } from '../native/ml/dbscan-knn.js';
 export { voronoi } from '../native/geometry/voronoi.js';
 export {
   spearman,
@@ -348,7 +348,7 @@ export { acf, detrend, ewma, movingAverage } from '../native/stats/timeseries-ex
 export { interpn } from '../native/numeric/interpn.js';
 export { rankdata, zscore } from '../descriptive-stats.js';
 export { gaussianProcessRegression, gpRegression } from '../native/stats/gaussian-process.js';
-export { ols } from '../ml/ols.js';
-export { logisticRegression } from '../ml/logistic-regression.js';
+export { ols } from '../native/ml/ols.js';
+export { logisticRegression } from '../native/ml/logistic-regression.js';
 export { mutualInformation } from '../native/stats/distances.js';
-export { ridge, lasso, elasticNet } from '../ml/regularized-regression.js';
+export { ridge, lasso, elasticNet } from '../native/ml/regularized-regression.js';

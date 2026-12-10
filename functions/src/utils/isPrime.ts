@@ -1,6 +1,6 @@
 import { deepMap } from '../utils/collection.js';
 import { factory } from '../utils/factory.js';
-import { modPow } from '../numbertheory/modular.js';
+import { modPow } from '../native/numbertheory/modular.js';
 import type { TypedFunction } from '../core/function/typed.js';
 
 // Type definitions for isPrime.

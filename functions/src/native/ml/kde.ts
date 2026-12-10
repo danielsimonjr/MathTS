@@ -12,13 +12,13 @@
  * against variance (too noisy) using the sample spread.
  */
 import { mathTyped } from '@danielsimonjr/mathts-core';
-import { unaryVectorTransform } from '../typed/vector-transform.js';
+import { unaryVectorTransform } from '../../typed/vector-transform.js';
 import {
   vectorCoordinates,
   type ScientificVector,
   type VectorMatrix,
-} from '../typed/number-matrix.js';
-import type { OutputMatrix } from '../typed/vector-transform.js';
+} from '../../typed/number-matrix.js';
+import type { OutputMatrix } from '../../typed/vector-transform.js';
 
 import { stdFromSquaredDeviations } from '@danielsimonjr/mathts-core';
 

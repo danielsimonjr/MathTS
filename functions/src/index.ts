@@ -454,22 +454,6 @@ export { codataUncertainty } from './type/unit/physicalConstants.js';
 // GC4 — mathjs canonical `help(search)` export (Help class + embedded docs).
 export { help, Help } from './help.js';
 
-// Number-theory fills (Task 4): continued fractions, Euler numbers, signed
-// Stirling 1st kind, discrete log (BSGS), primitive roots, multiplicative
-// order, Kronecker symbol, and lexicographic permutation/combination
-// enumerators (the existing `permutations`/`combinations` only count).
-export {
-  continuedFraction,
-  eulerNumbers,
-  stirlingS1,
-  discreteLog,
-  primitiveRoot,
-  multiplicativeOrder,
-  kroneckerSymbol,
-  permutationsGen,
-  combinationsGen,
-} from './numbertheory/extra.js';
-
 // Forward-mode AD over the plain functions surface (Dual-number overloading).
 export { derivativeAt, valueAndDerivativeAt, gradientAt } from './grad-forward.js';
 export type { DualFn } from './grad-forward.js';
@@ -614,25 +598,6 @@ export { hessian, numericJacobian } from './typed/numeric-derivatives.js';
 // low-discrepancy), Sobol (dimensions 1-2, forced direction numbers, no
 // external table — see monte-carlo.ts module doc).
 
-// Phase 3 Task 1 — multiple linear regression (general design matrix) with inference.
-export { ols } from './ml/ols.js';
-export type { OlsOptions, OlsResult } from './ml/ols.js';
-
-// Phase 3 Task 2 — regularized regression (ridge/lasso/elastic net).
-export { ridge, lasso, elasticNet } from './ml/regularized-regression.js';
-export type {
-  RidgeOptions,
-  CoordinateDescentOptions,
-  RegularizedRegressionResult,
-} from './ml/regularized-regression.js';
-
-// Phase 3 Task 3 — binary logistic regression via IRLS (first classifier/GLM).
-export { logisticRegression } from './ml/logistic-regression.js';
-export type {
-  LogisticRegressionOptions,
-  LogisticRegressionResult,
-} from './ml/logistic-regression.js';
-
 // Gap-analysis Wave D — named optimizers + nonlinear least squares.
 export { nelderMead, gradientDescent, levenbergMarquardt } from './optimization-extra.js';
 export type {
@@ -646,15 +611,6 @@ export type { FitScalarOptions, FitScalarResult } from './fit-scalar.js';
 
 // Gap-analysis Wave D — clustering (kmeans + spectral, reuse laplacianMatrix + eigs).
 export { kmeans, spectralClustering } from './clustering-extra.js';
-
-// Phase 3 Task 4 — density-based clustering (DBSCAN) + k-nearest-neighbour
-// classifier/regressor (brute-force Euclidean neighbour search).
-export { dbscan, knnClassify, knnRegress } from './ml/dbscan-knn.js';
-
-// Phase 3 Task 5 — 1-D Gaussian kernel density estimation (first nonparametric
-// density estimator), with Silverman's rule-of-thumb default bandwidth.
-export { gaussianKDE } from './ml/kde.js';
-export type { GaussianKDEOptions, GaussianKDEResult } from './ml/kde.js';
 
 // Phase 2 Task 1 — BFGS quasi-Newton minimizer (inverse-Hessian update +
 // Armijo line search; optional analytic gradient or box-bounds projection).
@@ -681,55 +637,6 @@ export { rfft, irfft, fftshift, ifftshift, fftfreq, rfftfreq, fftn } from './sig
 // directly from `@danielsimonjr/mathts-expression`; re-exporting them here broke
 // cross-package type resolution (the package-name re-export poisoned this
 // module's export list for consumers).
-
-// Phase 8 Task 1 — graph traversal (bfs/dfs), all-pairs Floyd-Warshall,
-// single-source Bellman-Ford (negative-weight/cycle-aware), and
-// closeness/harmonic centrality, complementing the existing Dijkstra
-// shortestPath/graphDistance in typed/graph.ts.
-export {
-  bfs,
-  dfs,
-  floydWarshall,
-  bellmanFord,
-  closenessCentrality,
-  harmonicCentrality,
-} from './graph/traversal-centrality.js';
-export type { BellmanFordResult } from './graph/traversal-centrality.js';
-
-// Phase 8 Task 2 — graph optimization: Edmonds-Karp max-flow/min-cut, A*
-// heuristic shortest path (reduces to Dijkstra with heuristic = 0), and the
-// Kuhn-Munkres Hungarian algorithm for optimal (minimum-cost) assignment.
-export { maxFlow, minCut, astar, hungarian } from './graph/optimization.js';
-export type {
-  MaxFlowResult,
-  MinCutResult,
-  AStarResult,
-  HungarianResult,
-} from './graph/optimization.js';
-
-// Phase 8 Task 5 — rigorous interval arithmetic with outward rounding
-// (Interval type, add/sub/mul/div/neg, width/mid/contains, sqrt/exp/log/pow),
-// the first verified-bounds numeric type in the library (mpmath.iv / INTLAB
-// analogue).
-
-// Graph breadth (Phase 8 follow-up) — greedy proper vertex coloring
-// (Welsh-Powell), maximum clique (Bron-Kerbosch), Louvain modularity
-// community detection, Katz centrality (networkx-compatible), and a
-// backtracking graph-isomorphism test, complementing the existing
-// traversal/shortest-path/optimization graph functions.
-export {
-  graphColoring,
-  maxClique,
-  louvainCommunities,
-  katzCentrality,
-  isIsomorphic,
-} from './graph/community-coloring.js';
-
-// Stats-breadth chunk — generalized linear models (IRLS/Fisher scoring;
-// Poisson log link, Gamma log/inverse link) generalizing the existing
-// logistic-regression IRLS to the wider GLM family.
-export { glm } from './ml/glm.js';
-export type { GlmFamily, GlmLink, GlmOptions, GlmResult } from './ml/glm.js';
 
 // Gap-analysis 2026-11-04 (§5.1) — matrix-package decompositions that were
 // implemented in `@danielsimonjr/mathts-matrix` but never surfaced here:
@@ -760,56 +667,7 @@ export type {
 
 // Gap-analysis 2026-11-04 Batch C — numerical methods (global optimizers, constrained, Gauss nodes, quadrature, finite differences).
 
-// Gap-analysis 2026-11-04 Batch D — number theory, integer matrices, real roots.
-export {
-  modPow,
-  prevPrime,
-  legendreSymbol,
-  sqrtMod,
-  isCarmichael,
-} from './numbertheory/modular.js';
-export {
-  isSquarefree,
-  radical,
-  bigOmega,
-  smallOmega,
-  liouvilleLambda,
-  vonMangoldt,
-  mertens,
-  isPerfect,
-  isPerfectPower,
-  isPrimePower,
-  integerSqrt,
-  integerNthRoot,
-  digitSum,
-  digitalRoot,
-  collatzSteps,
-  primorial,
-} from './numbertheory/arithmetic-functions.js';
-export {
-  motzkin,
-  narayana,
-  schroder,
-  delannoy,
-  pell,
-  tribonacci,
-  eulerianNumber,
-  lahNumber,
-  integerPartitionsGen,
-  compositionsGen,
-  grayCode,
-  binomialMod,
-} from './numbertheory/sequences.js';
-export {
-  linearDiophantine,
-  pellSolve,
-  frobeniusNumber,
-  zeckendorf,
-  sumOfTwoSquares,
-  egyptianFraction,
-  fareySequence,
-} from './numbertheory/diophantine.js';
-export { hermiteNormalForm, smithNormalForm, lll } from './numbertheory/integer-matrices.js';
+// Gap-analysis 2026-11-04 Batch D — real roots (number theory and integer matrices live in ./native/index.js).
 export {
   sturmSequence,
   sturmRootCount,

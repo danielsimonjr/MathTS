@@ -1,5 +1,5 @@
 import { mathTyped } from '@danielsimonjr/mathts-core';
-import { glm } from '../ml/glm.js';
+import { glm } from '../native/ml/glm.js';
 import { mvnSample } from '../native/stats/mvn.js';
 import { dirichletSample, wishartSample } from '../native/stats/multivariate-sampling.js';
 
