@@ -7,9 +7,9 @@
  * @packageDocumentation
  */
 
-import { windowFunction } from '../typed/signal.js';
-import { besselIScalar } from '../wasm/special/scalars.js';
-import { assertAllocSize, assertLoopOrder } from '../utils/limits.js';
+import { windowFunction } from '../../typed/signal.js';
+import { besselIScalar } from '../../wasm/special/scalars.js';
+import { assertAllocSize, assertLoopOrder } from '../../utils/limits.js';
 
 /** Window names accepted by {@link getWindow}. */
 export type ExtraWindowName =

@@ -255,3 +255,84 @@ export {
 } from './stats/nonparametric-extra.js';
 
 export { wassersteinDistance, energyDistance, mutualInformation, ecdf } from './stats/distances.js';
+
+export type { FrequencyResponse, FreqzFunction } from './signal/freqz.js';
+export type { TransferFunction, ZPKValue, Zpk2tfFunction } from './signal/zpk2tf.js';
+
+export { cheby1, cheby2, ellip, sosfilt, zpk2sos, bilinear, buttord } from './signal/iir-design.js';
+
+export {
+  firwinBandpass,
+  firls,
+  remez,
+  savgol,
+  wiener,
+  deconvolve,
+} from './signal/fir-smoothing.js';
+export type { DeconvolveResult } from './signal/fir-smoothing.js';
+export type { RemezType } from './signal/remez-exchange.js';
+
+export { idwt, wavedec, waverec, cwt } from './signal/wavelets.js';
+
+export {
+  findPeaks,
+  peakWidths,
+  csd,
+  coherence,
+  stft,
+  istft,
+  decimate,
+} from './signal/spectral-peaks.js';
+export type {
+  FindPeaksOptions,
+  CsdOptions,
+  StftOptions,
+  StftResult,
+} from './signal/spectral-peaks.js';
+
+export { conv2 } from './signal/conv.js';
+export type { ConvMode } from './signal/conv.js';
+
+export {
+  kaiserWindow,
+  gaussianWindow,
+  tukeyWindow,
+  blackmanHarrisWindow,
+  nuttallWindow,
+  flattopWindow,
+  bohmanWindow,
+  parzenWindow,
+  cosineWindow,
+  exponentialWindow,
+  getWindow,
+} from './signal/windows-extra.js';
+export type { ExtraWindowName, WindowOptions } from './signal/windows-extra.js';
+
+export {
+  chirp,
+  squareWave,
+  sawtooth,
+  gaussPulse,
+  unitImpulse,
+  sweepPoly,
+} from './signal/waveforms.js';
+export type { ChirpMethod, ChirpOptions } from './signal/waveforms.js';
+
+export { lombScargle } from './signal/lomb-scargle.js';
+export type { LombScargleOptions } from './signal/lomb-scargle.js';
+
+export {
+  impulseResponse,
+  stepResponse,
+  tf2ss,
+  ss2tf,
+  cont2discrete,
+  iirNotch,
+  iirPeak,
+  tf2zpk,
+  sos2tf,
+} from './signal/system-response.js';
+export type { StateSpace, DiscretizeMethod, BiquadCoefficients } from './signal/system-response.js';
+
+export { dtw } from './signal/dtw.js';
+export type { DtwOptions, DtwResult } from './signal/dtw.js';

@@ -17,7 +17,7 @@ import {
 import * as math from '../src/index.js';
 import { factory_mod } from '../src/factories/internal.js';
 import * as stepLimit from '../src/native/numeric/ode-step-limit.js';
-import * as fftCore from '../src/signal/fft-core-f64.js';
+import * as fftCore from '../src/native/signal/fft-core-f64.js';
 import { MAX_ALLOC_ELEMENTS } from '../src/utils/limits.js';
 
 type Fn = (...a: unknown[]) => unknown;

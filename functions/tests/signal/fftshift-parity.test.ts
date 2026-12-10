@@ -20,7 +20,7 @@ import {
 import {
   fftshift as fftshiftGeneric,
   ifftshift as ifftshiftGeneric,
-} from '../../src/signal/fft.js';
+} from '../../src/native/signal/fft.js';
 
 // Shared corpus: even and odd lengths (the floor/ceil split only matters for odd
 // lengths), plus empty and single-element edge cases.

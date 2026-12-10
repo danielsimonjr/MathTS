@@ -5,9 +5,9 @@
  *
  * @packageDocumentation
  */
-import { numberVector, type VectorMatrix } from '../typed/number-matrix.js';
-import { signalVectorFunction } from '../typed/vector-transform.js';
-import { assertAllocSize } from '../utils/limits.js';
+import { numberVector, type VectorMatrix } from '../../typed/number-matrix.js';
+import { signalVectorFunction } from '../../typed/vector-transform.js';
+import { assertAllocSize } from '../../utils/limits.js';
 
 type Vec = readonly number[] | Float64Array;
 const TWO_PI = 2 * Math.PI;

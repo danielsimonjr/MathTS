@@ -1,4 +1,4 @@
-import { assertAllocSize } from '../utils/limits.js';
+import { assertAllocSize } from '../../utils/limits.js';
 
 /** Window and detrending rules for Welch and cross-spectrum estimates. */
 export interface SpectralSegmentOptions {

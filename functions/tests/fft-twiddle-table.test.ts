@@ -12,7 +12,7 @@ import {
   fftCoreFloat64,
   setTwiddleCacheMaxBytes,
   twiddleCacheState,
-} from '../src/signal/fft-core-f64.js';
+} from '../src/native/signal/fft-core-f64.js';
 import {
   TWIDDLE_CACHE_DEFAULT_MAX_BYTES as POOL_DEFAULT_MAX_BYTES,
   fftFrameInPlace,

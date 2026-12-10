@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { lombScargle } from '../src/signal/lomb-scargle.js';
+import { lombScargle } from '../src/native/signal/lomb-scargle.js';
 
 /** Small seeded LCG so the uneven sampling is reproducible. */
 function lcg(seed: number): () => number {

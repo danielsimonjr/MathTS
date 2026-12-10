@@ -1,7 +1,7 @@
-import { factory } from '../utils/factory.js';
-import type { Matrix, Complex, TypedFunction } from '../types.js';
-import { assertAllocSize } from '../utils/limits.js';
-import { collectionSize } from '../typed/number-matrix.js';
+import { factory } from '../../utils/factory.js';
+import type { Matrix, Complex, TypedFunction } from '../../types.js';
+import { assertAllocSize } from '../../utils/limits.js';
+import { collectionSize } from '../../typed/number-matrix.js';
 
 const name = 'freqz';
 
