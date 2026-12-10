@@ -5,6 +5,7 @@
 - **Failing test added**: `compat/tests/issue-2484-s2-challenge.test.ts`
 
 ## Hard-Rule Audit
+
 - Issue references (PR title, body, commits): `Refs #2484`, `Refs #1855` only; no closing keywords. PASS.
 - `tools/test/bundle-budget.json` and `tools/test/wall-clock-gates.json`: untouched. PASS.
 - Forbidden TypeScript patterns in added lines (`as unknown as`, `as any`, `<any>`, `: any`, `@ts-ignore`, `@ts-expect-error`, `@ts-nocheck`, `.skip(`): none. PASS.
@@ -13,6 +14,7 @@
 ## Findings
 
 ### F1 (High) — `Simplify` returns `unknown` instead of `MathNode`
+
 - **Location**: `compat/src/expression-types.ts:57-60` (`CompatSimplify` / `Simplify`)
 - **Evidence**:
   - In `node_modules/mathjs/types/index.d.ts:4805-4820`, every overload of `Simplify` returns `MathNode`.
@@ -23,6 +25,7 @@
   - The coder's test in `compat/tests/wp2-consumer-type-names.test.ts:215` masked this by wrapping the result in `String(simplifyFn('x + x'))`.
 
 ### F2 (Medium) — `ParseFunction` rejects `MathExpression` and `MathExpression[]`
+
 - **Location**: `compat/src/expression-types.ts:351-356` (`CompatParse` / `ParseFunction`)
 - **Evidence**:
   - In `node_modules/mathjs/types/index.d.ts:85-103`, `ParseFunction` has call signatures:
@@ -32,6 +35,7 @@
 - **Note on upstream-only `ParseFunction.isHexDigit`**: `node_modules/mathjs/types/index.d.ts` also declares `isHexDigit(c: string): boolean` on `ParseFunction`, but runtime probing shows `mathjs.parse.isHexDigit` is `undefined` in `mathjs@15.3.0` (and absent in compat). Both runtimes expose the exact same keys (`isAlpha`, `isValidLatinOrGreek`, `isValidMathSymbol`, `isWhitespace`, `isDecimalMark`, `isDigitDot`, `isDigit`). Per the #2484 reconciliation rule, `isHexDigit` is NOT filed as a compat bug.
 
 ### F3 (Medium) — `compat`'s own `{ create, factory }` is not assignable to `MathJsFactory`
+
 - **Location**: `compat/src/public-exports.ts:97-113` (`MathJsFactory`) vs `compat`'s exported `factory`
 - **Evidence**:
   - Against `mathjs@15.3.0`, `const f: MathJsFactory = { create: mathjs.create, factory: mathjs.factory }` compiles with 0 errors.
