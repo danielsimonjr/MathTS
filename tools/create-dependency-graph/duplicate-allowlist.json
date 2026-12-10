@@ -12,7 +12,10 @@
     },
     {
       "names": ["TWIDDLE_CACHE_DEFAULT_MAX_BYTES", "setTwiddleCacheMaxBytes", "twiddleCacheState"],
-      "filesGlob": ["functions/src/native/signal/fft-core-f64.ts", "packages/workerpool/src/fft-core.ts"],
+      "filesGlob": [
+        "functions/src/native/signal/fft-core-f64.ts",
+        "packages/workerpool/src/fft-core.ts"
+      ],
       "reason": "the published workerpool package cannot import functions; functions/tests/fft-twiddle-table.test.ts pins both copies to the same bits, the same cache order and the same byte cap"
     },
     {
