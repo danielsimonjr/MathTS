@@ -47,6 +47,8 @@ type ConfigSlice = Parameters<typeof runWithConfig>[0];
 type UnaryFn = (...args: unknown[]) => unknown;
 type DecimalCtor = typeof Decimal;
 
+type NativeDirectFn = (text: string, pr: number, rm: number) => string | undefined;
+
 /**
  * One mathjs BigNumber trig formula.
  *
@@ -67,6 +69,8 @@ export type TrigCompute = {
   propagateNaN?: true;
   terminalMethod?:
     'sin' | 'cos' | 'tan' | 'asin' | 'sinh' | 'cosh' | 'tanh' | 'asinh' | 'acosh' | 'atanh';
+  nativeFn?: NativeDirectFn;
+  nativeKind?: 1 | 2 | 3;
 };
 
 /**
@@ -113,10 +117,28 @@ export type CompatTrigName =
   | 'asech'
   | 'acsch';
 
-const onOperand = (
-  run: (x: Decimal) => Decimal,
-  terminalMethod?: TrigCompute['terminalMethod']
-): TrigCompute => ({ owner: 'operand', run, terminalMethod, propagateNaN: true });
+type NativeTrigName =
+  NativeInverseTrigName | NativeForwardCircularTrigName | NativeForwardHyperbolicTrigName;
+
+type NativeEvalFn<M extends string> = (
+  name: M,
+  text: string,
+  pr: number,
+  rm: number
+) => string | undefined;
+
+const onOperand = <M extends NativeTrigName>(
+  method: M,
+  evalFn: NativeEvalFn<M>,
+  terminal?: true
+): TrigCompute => ({
+  owner: 'operand',
+  run: (x) => x[method](),
+  terminalMethod: terminal && method !== 'acos' && method !== 'atan' ? method : undefined,
+  propagateNaN: true,
+  nativeFn: (t, p, r) => evalFn(method, t, p, r),
+  nativeKind: 1,
+});
 function divideReciprocal(
   denominator: Decimal,
   Destination: DecimalCtor,
@@ -138,11 +160,16 @@ function divideReciprocal(
 }
 
 /** `new BigNumber(1).div(f(x))`: the method at the operand's precision, the division at the instance's. */
-const reciprocalOf = (run: (x: Decimal) => Decimal): TrigCompute => ({
+const reciprocalOf = <M extends NativeForwardCircularTrigName | NativeForwardHyperbolicTrigName>(
+  method: M,
+  evalFn: NativeEvalFn<M>
+): TrigCompute => ({
   owner: 'instance',
   propagateNaN: true,
+  nativeFn: (t, p, r) => evalFn(method, t, p, r),
+  nativeKind: 2,
   run: (x, Instance, owner, operandOwner) => {
-    const trig = run(x);
+    const trig = x[method]();
     const operand = operandOwner as typeof CompatBigNumber;
     const destination = owner as typeof CompatBigNumber;
     if (
@@ -157,9 +184,11 @@ const reciprocalOf = (run: (x: Decimal) => Decimal): TrigCompute => ({
   },
 });
 /** `g(new BigNumber(1).div(x))`: both steps at the instance's precision. */
-const ofReciprocal = (run: (inverse: Decimal) => Decimal): TrigCompute => ({
+const ofReciprocal = (method: NativeInverseTrigName): TrigCompute => ({
   owner: 'instance',
   propagateNaN: true,
+  nativeFn: (t, p, r) => nativeInverseTrig(method, t, p, r),
+  nativeKind: 3,
   run: (x, Instance, owner) => {
     const { minE, maxE } = owner as typeof CompatBigNumber;
     const customBounds = minE !== Instance.minE || maxE !== Instance.maxE;
@@ -171,86 +200,60 @@ const ofReciprocal = (run: (inverse: Decimal) => Decimal): TrigCompute => ({
       (Instance.precision > ATAN2_QUADRANT_PRECISION_LIMIT ||
         (x.isFinite() && !x.isZero() && x.e >= minE && x.e <= maxE))
     ) {
-      return run(new Instance(1).div(x));
+      return new Instance(1).div(x)[method]();
     }
     const Destination = customBounds
       ? decimalClassAt(Instance.precision, owner, { minE, maxE })
       : Instance;
     const denominator = new Destination(x);
-    return run(divideReciprocal(denominator, Destination, owner));
+    return divideReciprocal(denominator, Destination, owner)[method]();
   },
 });
+
+const inv = nativeInverseTrig;
+const circ = nativeForwardCircularTrig;
+const hyp = nativeForwardHyperbolicTrig;
 
 /**
  * The BigNumber signature of each mathjs 15.3.0 trig function
  * (`mathjs/src/function/trigonometry/*.js`), formula for formula.
  */
 export const COMPAT_BIGNUMBER_TRIG: Readonly<Record<CompatTrigName, TrigCompute>> = {
-  sin: onOperand((x) => x.sin(), 'sin'),
-  cos: onOperand((x) => x.cos(), 'cos'),
-  tan: onOperand((x) => x.tan(), 'tan'),
-  cot: reciprocalOf((x) => x.tan()),
-  sec: reciprocalOf((x) => x.cos()),
-  csc: reciprocalOf((x) => x.sin()),
-  asin: onOperand((x) => x.asin(), 'asin'),
-  acos: onOperand((x) => x.acos()),
-  atan: onOperand((x) => x.atan()),
-  acot: ofReciprocal((inverse) => inverse.atan()),
-  asec: ofReciprocal((inverse) => inverse.acos()),
-  acsc: ofReciprocal((inverse) => inverse.asin()),
-  sinh: hyperbolic(onOperand((x) => x.sinh(), 'sinh')),
-  cosh: hyperbolic(onOperand((x) => x.cosh(), 'cosh')),
-  tanh: hyperbolic(onOperand((x) => x.tanh(), 'tanh')),
-  coth: hyperbolic(reciprocalOf((x) => x.tanh())),
-  sech: hyperbolic(reciprocalOf((x) => x.cosh())),
-  csch: hyperbolic(reciprocalOf((x) => x.sinh())),
-  asinh: onOperand((x) => x.asinh(), 'asinh'),
-  acosh: onOperand((x) => x.acosh(), 'acosh'),
-  atanh: onOperand((x) => x.atanh(), 'atanh'),
-  acoth: ofReciprocal((inverse) => inverse.atanh()),
-  asech: ofReciprocal((inverse) => inverse.acosh()),
-  acsch: ofReciprocal((inverse) => inverse.asinh()),
+  sin: onOperand('sin', circ, true),
+  cos: onOperand('cos', circ, true),
+  tan: onOperand('tan', circ, true),
+  cot: reciprocalOf('tan', circ),
+  sec: reciprocalOf('cos', circ),
+  csc: reciprocalOf('sin', circ),
+  asin: onOperand('asin', inv, true),
+  acos: onOperand('acos', inv),
+  atan: onOperand('atan', inv),
+  acot: ofReciprocal('atan'),
+  asec: ofReciprocal('acos'),
+  acsc: ofReciprocal('asin'),
+  sinh: hyperbolic(onOperand('sinh', hyp, true)),
+  cosh: hyperbolic(onOperand('cosh', hyp, true)),
+  tanh: hyperbolic(onOperand('tanh', hyp, true)),
+  coth: hyperbolic(reciprocalOf('tanh', hyp)),
+  sech: hyperbolic(reciprocalOf('cosh', hyp)),
+  csch: hyperbolic(reciprocalOf('sinh', hyp)),
+  asinh: onOperand('asinh', inv, true),
+  acosh: onOperand('acosh', inv, true),
+  atanh: onOperand('atanh', inv, true),
+  acoth: ofReciprocal('atanh'),
+  asech: ofReciprocal('acosh'),
+  acsch: ofReciprocal('asinh'),
 };
-
-/** The operand-owned formulas that {@link nativeInverseTrig} evaluates with the digits of decimal.js. */
-const NATIVE_INVERSE_TRIG = new Map<TrigCompute, NativeInverseTrigName>([
-  [COMPAT_BIGNUMBER_TRIG.atan, 'atan'],
-  [COMPAT_BIGNUMBER_TRIG.asin, 'asin'],
-  [COMPAT_BIGNUMBER_TRIG.acos, 'acos'],
-  [COMPAT_BIGNUMBER_TRIG.atanh, 'atanh'],
-]);
-
-/** The operand-owned circular formulas that {@link nativeForwardCircularTrig} evaluates natively. */
-const NATIVE_FORWARD_CIRCULAR_TRIG = new Map<TrigCompute, NativeForwardCircularTrigName>([
-  [COMPAT_BIGNUMBER_TRIG.sin, 'sin'],
-  [COMPAT_BIGNUMBER_TRIG.cos, 'cos'],
-  [COMPAT_BIGNUMBER_TRIG.tan, 'tan'],
-]);
-
-/** The instance-owned reciprocal circular formulas backed by {@link nativeForwardCircularTrig}. */
-const NATIVE_RECIPROCAL_CIRCULAR_TRIG = new Map<TrigCompute, NativeForwardCircularTrigName>([
-  [COMPAT_BIGNUMBER_TRIG.cot, 'tan'],
-  [COMPAT_BIGNUMBER_TRIG.sec, 'cos'],
-  [COMPAT_BIGNUMBER_TRIG.csc, 'sin'],
-]);
-
-/** The operand-owned hyperbolic formulas that {@link nativeForwardHyperbolicTrig} evaluates natively. */
-const NATIVE_FORWARD_HYPERBOLIC_TRIG = new Map<TrigCompute, NativeForwardHyperbolicTrigName>([
-  [COMPAT_BIGNUMBER_TRIG.sinh, 'sinh'],
-  [COMPAT_BIGNUMBER_TRIG.cosh, 'cosh'],
-  [COMPAT_BIGNUMBER_TRIG.tanh, 'tanh'],
-]);
-
-/** The instance-owned reciprocal hyperbolic formulas backed by {@link nativeForwardHyperbolicTrig}. */
-const NATIVE_RECIPROCAL_HYPERBOLIC_TRIG = new Map<TrigCompute, NativeForwardHyperbolicTrigName>([
-  [COMPAT_BIGNUMBER_TRIG.coth, 'tanh'],
-  [COMPAT_BIGNUMBER_TRIG.sech, 'cosh'],
-  [COMPAT_BIGNUMBER_TRIG.csch, 'sinh'],
-]);
 
 function readCtorNumber(ctor: CompatDecimalBigNumberCtor, key: string, fallback: number): number {
   const value = Reflect.get(ctor, key);
   return typeof value === 'number' ? value : fallback;
+}
+
+function hasDefaultBounds(ctor: CompatDecimalBigNumberCtor): boolean {
+  return (
+    readCtorNumber(ctor, 'minE', -9e15) === -9e15 && readCtorNumber(ctor, 'maxE', 9e15) === 9e15
+  );
 }
 
 /** Decimal fallback classes scoped to the precision and rounding mode of the owner. */
@@ -364,81 +367,42 @@ export function createCompatBigNumberTrigWrap(
       // Native decimals canonicalize zero. Odd functions preserve its sign.
       return new resultCtor(text === '-0' && result.isZero() ? '-0' : result);
     }
-    const nativeName = NATIVE_INVERSE_TRIG.get(compute);
-    if (nativeName !== undefined) {
-      const {
-        rounding = Decimal.ROUND_HALF_UP,
-        minE,
-        maxE,
-      } = operandCtor as typeof CompatBigNumber;
-      // Default exponent bounds only: the native chain neither overflows nor underflows there.
-      const digits =
-        minE === -9e15 && maxE === 9e15 && isValidInstancePrecision(operandPrec)
-          ? nativeInverseTrig(nativeName, text, operandPrec, rounding)
-          : undefined;
-      if (digits !== undefined) {
-        return runWithConfig(
-          { ...configSlice, precision: operandPrec },
-          () => new resultCtor(digits)
-        );
-      }
-    }
-    const circularName = NATIVE_FORWARD_CIRCULAR_TRIG.get(compute);
-    const hyperbolicName = NATIVE_FORWARD_HYPERBOLIC_TRIG.get(compute);
-    if (circularName !== undefined || hyperbolicName !== undefined) {
-      const rounding = readCtorNumber(operandCtor, 'rounding', Decimal.ROUND_HALF_UP);
-      const minE = readCtorNumber(operandCtor, 'minE', -9e15);
-      const maxE = readCtorNumber(operandCtor, 'maxE', 9e15);
-      const digits =
-        minE === -9e15 && maxE === 9e15 && isValidInstancePrecision(operandPrec)
-          ? circularName !== undefined
-            ? nativeForwardCircularTrig(circularName, text, operandPrec, rounding)
-            : hyperbolicName !== undefined
-              ? nativeForwardHyperbolicTrig(hyperbolicName, text, operandPrec, rounding)
-              : undefined
-          : undefined;
-      if (digits !== undefined) {
-        return runWithConfig(
-          { ...configSlice, precision: operandPrec },
-          () => new resultCtor(digits)
-        );
-      }
-    }
-    const reciprocalCircularName = NATIVE_RECIPROCAL_CIRCULAR_TRIG.get(compute);
-    const reciprocalHyperbolicName = NATIVE_RECIPROCAL_HYPERBOLIC_TRIG.get(compute);
-    if (reciprocalCircularName !== undefined || reciprocalHyperbolicName !== undefined) {
-      const operandRounding = readCtorNumber(operandCtor, 'rounding', Decimal.ROUND_HALF_UP);
-      const operandMinE = readCtorNumber(operandCtor, 'minE', -9e15);
-      const operandMaxE = readCtorNumber(operandCtor, 'maxE', 9e15);
-      const instanceMinE = readCtorNumber(instanceCtor, 'minE', -9e15);
-      const instanceMaxE = readCtorNumber(instanceCtor, 'maxE', 9e15);
-      const nativeBounds = NativeBigNumber.config();
-      if (
-        operandMinE === -9e15 &&
-        operandMaxE === 9e15 &&
-        instanceMinE === -9e15 &&
-        instanceMaxE === 9e15 &&
-        nativeBounds.minExponent <= instanceMinE &&
-        nativeBounds.maxExponent >= instanceMaxE &&
-        isValidInstancePrecision(operandPrec) &&
-        isValidInstancePrecision(instancePrec) &&
-        instancePrec + operandPrec + 10 <= 2048
-      ) {
-        const innerDigits =
-          reciprocalCircularName !== undefined
-            ? nativeForwardCircularTrig(reciprocalCircularName, text, operandPrec, operandRounding)
-            : reciprocalHyperbolicName !== undefined
-              ? nativeForwardHyperbolicTrig(
-                  reciprocalHyperbolicName,
-                  text,
-                  operandPrec,
-                  operandRounding
-                )
-              : undefined;
-        if (innerDigits !== undefined) {
-          return runWithConfig({ ...configSlice, precision: instancePrec }, () =>
-            new resultCtor(1).div(new resultCtor(innerDigits))
-          );
+    const withPrec = <T>(precision: number, fn: () => T) =>
+      runWithConfig({ ...configSlice, precision }, fn);
+    const validPrec = isValidInstancePrecision;
+    const nativeFn = compute.nativeFn;
+    if (nativeFn !== undefined) {
+      const rmOf = (ctor: CompatDecimalBigNumberCtor) =>
+        readCtorNumber(ctor, 'rounding', Decimal.ROUND_HALF_UP);
+      const kind = compute.nativeKind;
+      if (kind === 1) {
+        if (hasDefaultBounds(operandCtor) && validPrec(operandPrec)) {
+          const digits = nativeFn(text, operandPrec, rmOf(operandCtor));
+          if (digits !== undefined) return withPrec(operandPrec, () => new resultCtor(digits));
+        }
+      } else {
+        const b = NativeBigNumber.config();
+        if (
+          hasDefaultBounds(instanceCtor) &&
+          b.minExponent <= -9e15 &&
+          b.maxExponent >= 9e15 &&
+          validPrec(instancePrec)
+        ) {
+          if (
+            kind === 2 &&
+            hasDefaultBounds(operandCtor) &&
+            validPrec(operandPrec) &&
+            instancePrec + operandPrec + 10 <= 2048
+          ) {
+            const d = nativeFn(text, operandPrec, rmOf(operandCtor));
+            if (d !== undefined) {
+              return withPrec(instancePrec, () => new resultCtor(1).div(new resultCtor(d)));
+            }
+          } else if (kind === 3 && instancePrec + text.length <= 2000) {
+            const inv = withPrec(instancePrec, () => new resultCtor(1).div(new resultCtor(text)));
+            const d = nativeFn(compatDecimalText(inv), instancePrec, rmOf(instanceCtor));
+            if (d !== undefined) return withPrec(instancePrec, () => new resultCtor(d));
+          }
         }
       }
     }
@@ -447,10 +411,11 @@ export function createCompatBigNumberTrigWrap(
     const sin = compute === trig.sin;
     const tan = compute === trig.tan;
     const sinh = compute === trig.sinh;
-    const shrinks = cos || sin || compute === trig.atan || compute === trig.asinh;
+    const shrinks = cos || sin || compute === trig.atan;
     if (
-      // asin is not here: decimal.js rounds 2 * atan(x / (1 + sqrt(1 - x * x))) truncated at pr + 6
-      // digits, which can differ from the interval below (the native chain above repeats it).
+      // asin and asinh are not here: decimal.js evaluates them via truncated intermediate formulas
+      // (e.g., ln(x + sqrt(x^2 + 1)) for asinh, where x^2 can truncate to 0 for tiny negative x,
+      // making |ln(1 - |x|)| > |x|), which can differ from the interval below.
       (shrinks || cosh || sinh || tan || compute === trig.atanh) &&
       operand instanceof CompatBigNumber &&
       operand.e < 0
@@ -468,8 +433,8 @@ export function createCompatBigNumberTrigWrap(
         // Decimal's sin/cos/tan reduce via its pi table and throw above its precision limit.
         (!(cos || sin) || operandPrec <= 1000) &&
         (!tan || operandPrec <= 990) &&
-        isValidInstancePrecision(operandPrec) &&
-        isValidInstancePrecision(instancePrec) &&
+        validPrec(operandPrec) &&
+        validPrec(instancePrec) &&
         Number.isInteger(rounding) &&
         rounding >= 0 &&
         rounding <= 8 &&
@@ -504,8 +469,8 @@ export function createCompatBigNumberTrigWrap(
     // The text of a decimal.js value is exact, and the result already has the
     // digits of its class; the overlay only keeps the constructor from reading
     // another instance's precision.
-    return runWithConfig(
-      { ...configSlice, precision: ownedByOperand ? operandPrec : instancePrec },
+    return withPrec(
+      ownedByOperand ? operandPrec : instancePrec,
       () => new resultCtor(result.valueOf())
     );
   };
