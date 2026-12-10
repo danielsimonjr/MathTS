@@ -1,7 +1,7 @@
 import type { UnitInstance } from '@danielsimonjr/mathts-core';
 import { factory } from '../../utils/factory.js';
 import type { ConfigOptions } from '../../shared/config.js';
-import type { Decimal } from 'decimal.js';
+import type { Decimal } from '../local/Decimal.js';
 
 /**
  * Constructor for BigNumber instances
