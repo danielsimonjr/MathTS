@@ -13,6 +13,9 @@
 export * from './typed/index.js';
 export type * from './typed/public-type-exports.js';
 
+// Native plain TypeScript modules (without mathTyped dispatch)
+export * from './native/index.js';
+
 // CAS functions — re-exported from the entry point rather than from
 // `typed/index.js` so the module graph stays acyclic: `cas.ts` depends on the
 // expression evaluator, which depends on the `typed/index.js` barrel.
@@ -364,13 +367,6 @@ export {
 export type { PhysicsEvaluateOptions, ParserScopeInstance } from './factories/evaluate.js';
 // Result/option types of the factory-built solveODE / freqz / zpk2tf. `ODESolution` is already
 // taken by typed/numeric.ts (solveODESystem's result), so solveODE's generic one is `SolveODESolution`.
-export type {
-  SolveODESolution,
-  ODEMatrixSolution,
-  ODEOptions,
-  ForcingFunction,
-  SolveODEFunction,
-} from './numeric/solveODE.js';
 export type { FrequencyResponse, FreqzFunction } from './signal/freqz.js';
 export type { TransferFunction, ZPKValue, Zpk2tfFunction } from './signal/zpk2tf.js';
 
@@ -518,7 +514,6 @@ export type {
 } from './descriptive-stats.js';
 
 // Gap-analysis Wave A — elementwise / cumulative / log-domain primitives.
-export { clamp, sigmoid } from './numeric-extra.js';
 export {
   logsumexp,
   softmax,
@@ -605,51 +600,32 @@ export type { OrthOptions } from './linalg-svd-extra.js';
 // forward scheme) — foundation for fsolve (Phase 1 Task 3). Complements the
 // symbolic `jacobian` (typed/cas.ts).
 export { hessian, numericJacobian } from './typed/numeric-derivatives.js';
-export type { VectorField, NumericJacobianOptions } from './numeric/numeric-jacobian.js';
 
 // Phase 1 Task 2 — open (non-bracketing) scalar root-finders. Complement the
 // bracketing `findRoot` (bisection/Brent, typed/numeric.ts).
-export { newton, secant, halley } from './numeric/open-root-finders.js';
-export type { NewtonOptions, SecantOptions, HalleyOptions } from './numeric/open-root-finders.js';
 
 // Phase 1 Task 3 — nonlinear system solver (damped Newton), reusing
 // numericJacobian (Task 1) + linsolve (typed/numeric.ts). `root` is an alias.
-export { fsolve, root } from './numeric/fsolve.js';
-export type { FsolveOptions } from './numeric/fsolve.js';
 
 // Phase 7 Task 1 — iterative Krylov-subspace linear solvers (cg/minres for
 // symmetric systems, gmres/bicgstab for general nonsymmetric ones) for the
 // large sparse systems a dense factorization can't handle. Each accepts a
 // dense matrix or a matvec callback plus an optional Jacobi preconditioner.
-export { cg, minres, gmres, bicgstab, incompleteLU, incompleteCholesky } from './numeric/krylov.js';
-export type {
-  LinearOperatorInput,
-  Preconditioner,
-  KrylovOptions,
-  GmresOptions,
-  KrylovResult,
-} from './numeric/krylov.js';
 
 // Phase 7 Task 2 — eigsh: iterative Lanczos symmetric eigensolver returning
 // the k largest/smallest eigenpairs of a symmetric matrix (dense or matvec),
 // for large problems where the dense `eigs` (full eigendecomposition) is
 // prohibitive.
-export { eigsh } from './numeric/eigsh.js';
-export type { EigshOperatorInput, EigshOptions, EigshResult } from './numeric/eigsh.js';
 
 // Sparse / partial SVD — the top-k singular triplets via Lanczos on the
 // smaller normal operator (AᵀA / AAᵀ), for large/sparse A where a full `svd`
 // is wasteful. Singular values returned descending (opposite of scipy svds).
-export { svds } from './numeric/svds.js';
-export type { SvdsOptions, SvdsResult } from './numeric/svds.js';
 
 // Phase 7 Task 3 — structured & indefinite direct solvers: O(n) tridiagonal
 // (thomasSolve), banded-aware Gaussian elimination (solveBanded), O(n^2)
 // Toeplitz via Levinson-Durbin (toeplitzSolve), and Bunch-Kaufman-pivoted
 // LDL^T for symmetric indefinite matrices (ldl) — for structure `lusolve`/
 // `cholesky` don't exploit.
-export { thomasSolve, solveBanded, toeplitzSolve, ldl } from './numeric/structured-solvers.js';
-export type { LDLResult } from './numeric/structured-solvers.js';
 
 // Phase 7 Task 4 — complex matrix functions: `funm(A, f)` evaluates a general
 // matrix function returning a complex-valued result (via diagonal fast path
@@ -657,12 +633,6 @@ export type { LDLResult } from './numeric/structured-solvers.js';
 // matrices with distinct eigenvalues), plus `cosm`/`sinm` built on it — so
 // indefinite/complex-spectrum inputs work where `sqrtm`/`matrixLogm` only
 // handle real positive spectra.
-export { funm, cosm, sinm, complexCos, complexSin } from './numeric/matrix-functions.js';
-export type {
-  ComplexValue,
-  ComplexMatrix,
-  ScalarComplexFunction,
-} from './numeric/matrix-functions.js';
 
 // Phase 7 Task 5 — control-theory matrix equations for LQR/Kalman design:
 // `dlyap` (discrete Lyapunov, via an explicit Kronecker-product linear
@@ -670,41 +640,30 @@ export type {
 // matrix sign function / structure-preserving doubling algorithm — neither
 // needs a stabilizing initial gain or complex eigenvectors), complementing
 // the existing continuous `sylvester`/`lyap`.
-export { dlyap, care, dare } from './numeric/control-equations.js';
 
 // Phase 1 Task 4 — scalar minimizer (Brent's method: golden-section +
 // parabolic interpolation). Distinct from root-finding; complements the
 // vector Nelder–Mead `minimize` (typed/numeric.ts) for the 1-D case.
-export { minimizeScalar } from './numeric/minimize-scalar.js';
-export type { MinimizeScalarOptions, MinimizeScalarResult } from './numeric/minimize-scalar.js';
 
 // Phase 1 Task 5 — adaptive Gauss-Kronrod (G7-K15) quadrature. `nintegrate`
 // (typed/numeric.ts) now routes through this, fixing its endpoint-singular
 // accuracy (was ~1.7e-6 off on x^-1/2, now ~1e-10).
-export { quad } from './numeric/adaptive-quad.js';
-export type { QuadOptions, QuadResult } from './numeric/adaptive-quad.js';
 
 // Phase 8 Task 4 — regular-grid N-D multilinear interpolation, matching
 // `scipy.interpolate.interpn`. Distinct from `griddata`/`rbfInterpolate`
 // (scattered-data) — this requires a rectilinear grid but is exact O(2^n)
 // per query rather than a scattered-data reconstruction.
-export { interpn } from './numeric/interpn.js';
-export type { NDArrayInput } from './numeric/interpn.js';
 
 // B-spline fitting (de Boor collocation for s=0 interpolation, least-squares
 // smoothing for s>0) + de Boor evaluation. Distinct from the existing
 // control-point `bspline(controlPoints, degree, t)` curve evaluator
 // (typed/numeric.ts) — this fits data (x, y), matching scipy's
 // `splrep`/`splev` tck-tuple convention.
-export { bsplineFit, bsplineEval } from './numeric/bspline.js';
-export type { BSplineFitOptions, BSplineTuple } from './numeric/bspline.js';
 
 // Monte-Carlo / quasi-Monte-Carlo integration over an axis-aligned box:
 // uniform (seeded RNG, variance-based stderr), Halton (dimension-general
 // low-discrepancy), Sobol (dimensions 1-2, forced direction numbers, no
 // external table — see monte-carlo.ts module doc).
-export { monteCarloIntegrate } from './numeric/monte-carlo.js';
-export type { Bound, MonteCarloOptions, MonteCarloResult } from './numeric/monte-carlo.js';
 
 // Gap-analysis Wave D — time-series basics (bridge signal ↔ statistics).
 export { movingAverage, ewma, detrend, acf } from './timeseries-extra.js';
@@ -778,24 +737,13 @@ export type { DistributionName, FitDistributionResult } from './stats/fit-distri
 // Armijo line search; optional analytic gradient or box-bounds projection).
 // The smooth-optimization workhorse complementing derivative-free `minimize`
 // / `nelderMead`.
-export { bfgs } from './numeric/bfgs.js';
-export type { BfgsOptions, BfgsResult } from './numeric/bfgs.js';
 export type { KMeansResult } from './clustering-extra.js';
 
 // Phase 2 Task 2 — nnls (Lawson-Hanson non-negative least squares) + lsqBounded
 // (projected-gradient box-constrained least squares); complements the
 // unconstrained `leastSquares` (typed/numeric.ts).
-export { nnls, lsqBounded } from './numeric/nnls.js';
-export type {
-  NnlsOptions,
-  NnlsResult,
-  LsqBoundedOptions,
-  LsqBoundedResult,
-} from './numeric/nnls.js';
 
 // Issue 379 — box-constrained LCP (projected Gauss-Seidel) for contact and joint impulses.
-export { solveBoxLcp } from './numeric/box-lcp.js';
-export type { BoxLcpOptions, BoxLcpResult } from './numeric/box-lcp.js';
 
 // Gap-analysis Wave D — symbolic indefinite integration (complements numeric integrate).
 export { symbolicIntegral } from './cas-integration.js';
@@ -966,8 +914,6 @@ export { polygamma, trigamma, jacobiP, gegenbauerC } from './special/polygamma-o
 // elliptic *integrals*, plus rootsLegendre(n) (Gauss-Legendre quadrature
 // nodes/weights via Newton refinement) for custom-order quadrature.
 export { jacobiSN, jacobiCN, jacobiDN } from './special/jacobi-elliptic.js';
-export { rootsLegendre } from './numeric/gauss-nodes.js';
-export type { RootsLegendreResult } from './numeric/gauss-nodes.js';
 
 // Niche special functions — polylogarithm (|z| < 1 series), Struve H/L,
 // Kelvin ber/bei (order 0), and the Barnes G-function (real z > 0).
@@ -1031,7 +977,6 @@ export type {
 // (Interval type, add/sub/mul/div/neg, width/mid/contains, sqrt/exp/log/pow),
 // the first verified-bounds numeric type in the library (mpmath.iv / INTLAB
 // analogue).
-export { interval, Interval } from './numeric/interval.js';
 
 // Graph breadth (Phase 8 follow-up) — greedy proper vertex coloring
 // (Welsh-Powell), maximum clique (Bron-Kerbosch), Louvain modularity
@@ -1168,28 +1113,6 @@ export {
 } from './special/zeta-extra.js';
 
 // Gap-analysis 2026-11-04 Batch C — numerical methods (global optimizers, constrained, Gauss nodes, quadrature, finite differences).
-export { differentialEvolution, simulatedAnnealing } from './numeric/global-optimizers.js';
-export type {
-  GlobalOptimizeOptions,
-  GlobalOptimizeResult,
-  SimulatedAnnealingOptions,
-} from './numeric/global-optimizers.js';
-export { minimizeConstrained } from './numeric/constrained.js';
-export type { ConstrainedOptions, ConstrainedResult } from './numeric/constrained.js';
-export {
-  rootsHermite,
-  rootsLaguerre,
-  rootsChebyshevT,
-  rootsChebyshevU,
-  rootsJacobi,
-  gaussHermiteIntegrate,
-  gaussLaguerreIntegrate,
-} from './numeric/gauss-nodes-extra.js';
-export type { GaussRule } from './numeric/gauss-nodes-extra.js';
-export { tanhSinh, clenshawCurtis, dblquad, tplquad } from './numeric/quadrature-extra.js';
-export type { TanhSinhOptions, Limit1, Limit2 } from './numeric/quadrature-extra.js';
-export { finiteDifferenceCoefficients, ridders, fixedPoint } from './numeric/finite-differences.js';
-export type { ScalarSolveOptions, FixedPointOptions } from './numeric/finite-differences.js';
 
 // Gap-analysis 2026-11-04 Batch D — number theory, integer matrices, real roots.
 export {

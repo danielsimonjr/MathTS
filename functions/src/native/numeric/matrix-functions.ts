@@ -45,7 +45,7 @@
  * @packageDocumentation
  */
 
-import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
+import { nativeMatrixRows, type NativeMatrixInput } from '../../matrix/native-matrix-rows.js';
 import { eig } from '@danielsimonjr/mathts-matrix';
 /**
  * A complex number as a plain `{re, im}` pair. Consolidated onto

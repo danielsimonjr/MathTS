@@ -17,8 +17,8 @@
  * @packageDocumentation
  */
 
-import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
-import { collectionSize } from '../typed/number-matrix.js';
+import { nativeMatrixRows, type NativeMatrixInput } from '../../matrix/native-matrix-rows.js';
+import { collectionSize } from '../../typed/number-matrix.js';
 import { sparseOperator } from './sparse-operator.js';
 import { mathTyped, norm2 } from '@danielsimonjr/mathts-core';
 import { notSquareError } from '@danielsimonjr/mathts-core/internal';

@@ -5,7 +5,7 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { rosenbrockSolve, rodasSolve } from '../src/numeric/solveODE.js';
+import { rosenbrockSolve, rodasSolve } from '../src/native/numeric/solveODE.js';
 
 const golden = JSON.parse(
   readFileSync(

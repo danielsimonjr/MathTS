@@ -15,7 +15,7 @@ import {
   nakagamiPDF,
   ricePDF,
 } from '../src/stats/distributions-extra.js';
-import { quad } from '../src/numeric/adaptive-quad.js';
+import { quad } from '../src/native/numeric/adaptive-quad.js';
 import { normalPDF, normalCDF } from '../src/typed/distributions.js';
 
 const phi = (z: number): number => normalPDF(z) as number;

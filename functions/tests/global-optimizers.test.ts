@@ -1,5 +1,8 @@
 import { describe, it, expect } from 'vitest';
-import { differentialEvolution, simulatedAnnealing } from '../src/numeric/global-optimizers.js';
+import {
+  differentialEvolution,
+  simulatedAnnealing,
+} from '../src/native/numeric/global-optimizers.js';
 
 const rastrigin = (x: number[]): number =>
   10 * x.length + x.reduce((s, v) => s + v * v - 10 * Math.cos(2 * Math.PI * v), 0);

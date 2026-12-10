@@ -68,8 +68,8 @@ import {
   exactQuadraticRoots,
   powerRuleText,
 } from '../cas/exact-roots.js';
-import { quadValue } from '../numeric/adaptive-quad.js';
-import { numericJacobian, type VectorField } from '../numeric/numeric-jacobian.js';
+import { quadValue } from '../native/numeric/adaptive-quad.js';
+import { numericJacobian, type VectorField } from '../native/numeric/numeric-jacobian.js';
 import { findRoot } from './numeric.js';
 import { NoClosedFormError } from '../cas/no-closed-form.js';
 

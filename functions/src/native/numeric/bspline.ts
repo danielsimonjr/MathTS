@@ -29,9 +29,9 @@
  * @packageDocumentation
  */
 import { mathTyped } from '@danielsimonjr/mathts-core';
-import { matrixVector, vectorResult, type OutputMatrix } from '../typed/vector-transform.js';
-import { vectorMatrixEntries, numberVector, type VectorMatrix } from '../typed/number-matrix.js';
-import { linsolve, leastSquares } from '../typed/numeric.js';
+import { matrixVector, vectorResult, type OutputMatrix } from '../../typed/vector-transform.js';
+import { vectorMatrixEntries, numberVector, type VectorMatrix } from '../../typed/number-matrix.js';
+import { linsolve, leastSquares } from '../../typed/numeric.js';
 
 type f64 = number;
 type i32 = number;

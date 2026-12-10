@@ -11,7 +11,7 @@ import {
   GL4_C,
   GL4ConvergenceError,
   gaussLegendre4,
-} from '../src/numeric/gauss-legendre4.js';
+} from '../src/native/numeric/gauss-legendre4.js';
 import { gaussQuad } from '../src/typed/integration.js';
 
 const SQRT3_OVER_6 = Math.sqrt(3) / 6;

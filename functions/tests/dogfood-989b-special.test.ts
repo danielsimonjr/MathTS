@@ -30,13 +30,13 @@ import { expn } from '../src/special/exp-integrals.js';
 import { siegelZ } from '../src/special/wave-functions.js';
 import { zipfPMF } from '../src/stats/distributions-extra.js';
 import { binomialTest } from '../src/typed/hypothesis.js';
-import { rootsLegendre } from '../src/numeric/gauss-nodes.js';
+import { rootsLegendre } from '../src/native/numeric/gauss-nodes.js';
 import {
   rootsHermite,
   rootsLaguerre,
   rootsJacobi,
   gaussHermiteIntegrate,
-} from '../src/numeric/gauss-nodes-extra.js';
+} from '../src/native/numeric/gauss-nodes-extra.js';
 import { mathieuA, mathieuB, mathieuCe, mathieuSe } from '../src/special/mathieu.js';
 import { discreteLog } from '../src/numbertheory/extra.js';
 import { gaussQuad } from '../src/typed/integration.js';

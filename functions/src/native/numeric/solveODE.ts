@@ -7,8 +7,8 @@ import {
   odeMaxAttempts,
   odeMaxStepsError,
 } from './ode-step-limit.js';
-import { isUnit, isNumber, isBigNumber } from '../utils/is.js';
-import { factory } from '../utils/factory.js';
+import { isUnit, isNumber, isBigNumber } from '../../utils/is.js';
+import { factory } from '../../utils/factory.js';
 import { DenseMatrix, lu, luSolve, matMul as _matMul } from '@danielsimonjr/mathts-matrix';
 import type {
   MathNumericType,
@@ -17,7 +17,7 @@ import type {
   Unit,
   BigNumber,
   TypedFunction,
-} from '../types.js';
+} from '../../types.js';
 
 const name = 'solveODE';
 const dependencies = [
