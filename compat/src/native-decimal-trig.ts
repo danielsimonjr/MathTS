@@ -42,7 +42,7 @@ type Exact = { s: 1 | -1; c: bigint; e: number };
 type NativeFn = 'atan' | 'ln' | 'sin' | 'cos' | 'tan' | 'sinh' | 'cosh' | 'tanh';
 
 /** The inverse functions this module evaluates. */
-export type NativeInverseTrigName = 'atan' | 'asin' | 'acos' | 'atanh';
+export type NativeInverseTrigName = 'atan' | 'asin' | 'acos' | 'atanh' | 'asinh' | 'acosh';
 
 /** The forward circular functions this module evaluates. */
 export type NativeForwardCircularTrigName = 'sin' | 'cos' | 'tan';
@@ -231,6 +231,23 @@ function decimalAtan(y: Exact, p: number, rm: number): Exact | undefined {
   return approx && roundApprox(approx, p, rm);
 }
 
+function parseFiniteTrigInput(
+  text: string,
+  pr: number,
+  rm: number,
+  maxPr: number
+): { x: Exact; sd: number; order: number } | undefined {
+  if (!Number.isInteger(pr) || pr < 1 || pr > maxPr) return undefined;
+  if (!Number.isInteger(rm) || rm < 0 || rm > 8) return undefined;
+  const x = parseExact(text);
+  if (!x || x.c === 0n) return undefined;
+  const sd = digitCount(x.c);
+  if (sd > MAX_ARGUMENT_DIGITS) return undefined;
+  const order = x.e + sd - 1;
+  if (Math.abs(order) > MAX_ARGUMENT_EXPONENT) return undefined;
+  return { x, sd, order };
+}
+
 /**
  * The text of the decimal.js result of `name(x)` at precision `pr` and mode
  * `rm` for a finite argument `text`, or `undefined` when the native evaluation
@@ -243,15 +260,9 @@ export function nativeInverseTrig(
   pr: number,
   rm: number
 ): string | undefined {
-  if (!Number.isInteger(pr) || pr < 1 || pr > NATIVE_INVERSE_TRIG_MAX_PRECISION) return undefined;
-  if (!Number.isInteger(rm) || rm < 0 || rm > 8) return undefined;
-  const x = parseExact(text);
-  if (!x || x.c === 0n) return undefined;
-  const sd = digitCount(x.c);
-  if (sd > MAX_ARGUMENT_DIGITS) return undefined;
-  // decimal.js `e`: the exponent of the leading digit.
-  const order = x.e + sd - 1;
-  if (Math.abs(order) > MAX_ARGUMENT_EXPONENT) return undefined;
+  const parsed = parseFiniteTrigInput(text, pr, rm, NATIVE_INVERSE_TRIG_MAX_PRECISION);
+  if (!parsed) return undefined;
+  const { x, sd, order } = parsed;
   const xsd = digitCount(trimZeros(x).c);
   let result: Exact | undefined;
   switch (name) {
@@ -295,6 +306,21 @@ export function nativeInverseTrig(
       result = l && roundExact(mul(l, { s: 1, c: 5n, e: -1 }), pr, rm);
       break;
     }
+    case 'asinh':
+    case 'acosh': {
+      if (pr > ATANH_MAX_PRECISION) return undefined;
+      if (name === 'acosh' && (x.s < 0 || order < 0 || isUnit(x))) return undefined;
+      const span = Math.max(Math.abs(order), xsd);
+      const wp = name === 'asinh' ? pr + 2 * span + 6 : pr + span + 4;
+      if (wp > 2500) return undefined;
+      const rad = trunc(add(trunc(mul(x, x), wp), name === 'asinh' ? ONE : neg(ONE)), wp);
+      if (rad.s < 0 || rad.c === 0n) return undefined;
+      const y = trunc(add(sqrtTrunc(rad, wp), x), wp);
+      if (y.s < 0 || y.c === 0n || isUnit(y)) return undefined;
+      const ln = nativeApprox('ln', y, pr + EXTRA_DIGITS);
+      result = ln && roundApprox(ln, pr, rm);
+      break;
+    }
   }
   return result && toText(result);
 }
@@ -325,14 +351,9 @@ export function nativeForwardCircularTrig(
   pr: number,
   rm: number
 ): string | undefined {
-  if (!Number.isInteger(pr) || pr < 1 || pr > NATIVE_CIRCULAR_TRIG_MAX_PRECISION) return undefined;
-  if (!Number.isInteger(rm) || rm < 0 || rm > 8) return undefined;
-  const x = parseExact(text);
-  if (!x || x.c === 0n) return undefined;
-  const sd = digitCount(x.c);
-  if (sd > MAX_ARGUMENT_DIGITS) return undefined;
-  const order = x.e + sd - 1;
-  if (Math.abs(order) > MAX_ARGUMENT_EXPONENT) return undefined;
+  const parsed = parseFiniteTrigInput(text, pr, rm, NATIVE_CIRCULAR_TRIG_MAX_PRECISION);
+  if (!parsed) return undefined;
+  const { x, sd, order } = parsed;
   const extraOrder = order > 0 ? order : 0;
   const cancelBudget = order >= 0 ? Math.max(extraOrder, sd) : 0;
   if (cancelBudget + pr > NATIVE_CIRCULAR_TRIG_MAX_PRECISION) return undefined;
@@ -357,16 +378,9 @@ export function nativeForwardHyperbolicTrig(
   pr: number,
   rm: number
 ): string | undefined {
-  if (!Number.isInteger(pr) || pr < 1 || pr > NATIVE_HYPERBOLIC_TRIG_MAX_PRECISION)
-    return undefined;
-  if (!Number.isInteger(rm) || rm < 0 || rm > 8) return undefined;
-  const x = parseExact(text);
-  if (!x || x.c === 0n) return undefined;
-  const sd = digitCount(x.c);
-  if (sd > MAX_ARGUMENT_DIGITS) return undefined;
-  const order = x.e + sd - 1;
-  if (Math.abs(order) > MAX_ARGUMENT_EXPONENT || order > 5) return undefined;
-  const approx = nativeApprox(name, x, pr + EXTRA_DIGITS);
+  const parsed = parseFiniteTrigInput(text, pr, rm, NATIVE_HYPERBOLIC_TRIG_MAX_PRECISION);
+  if (!parsed || parsed.order > 5) return undefined;
+  const approx = nativeApprox(name, parsed.x, pr + EXTRA_DIGITS);
   if (!approx) return undefined;
   const rounded = roundApprox(approx, pr, rm);
   return rounded && toText(rounded);
