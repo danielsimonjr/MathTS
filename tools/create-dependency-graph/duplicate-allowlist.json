@@ -12,7 +12,7 @@
     },
     {
       "names": ["TWIDDLE_CACHE_DEFAULT_MAX_BYTES", "setTwiddleCacheMaxBytes", "twiddleCacheState"],
-      "filesGlob": ["functions/src/signal/fft-core-f64.ts", "packages/workerpool/src/fft-core.ts"],
+      "filesGlob": ["functions/src/native/signal/fft-core-f64.ts", "packages/workerpool/src/fft-core.ts"],
       "reason": "the published workerpool package cannot import functions; functions/tests/fft-twiddle-table.test.ts pins both copies to the same bits, the same cache order and the same byte cap"
     },
     {
@@ -550,8 +550,8 @@
     },
     {
       "names": ["complex"],
-      "filesGlob": ["compat/src/shims.ts", "functions/src/signal/fft.ts"],
-      "reason": "the Complex constructor homonym: compat/src/shims.ts's complex(re,im) is the compat factory; functions/src/signal/fft.ts's complex is the FFT toolkit's Complex helper; functions/src/factories/index.ts's (left canonical) is the mathjs `complex` factory (assembly/src/types/complex.ts already allowlisted). compat's re/im pinned in compat/tests/parity-oracle.test.ts. 2026-07 dedup campaign, closing tail slice."
+      "filesGlob": ["compat/src/shims.ts", "functions/src/native/signal/fft.ts"],
+      "reason": "the Complex constructor homonym: compat/src/shims.ts's complex(re,im) is the compat factory; functions/src/native/signal/fft.ts's complex is the FFT toolkit's Complex helper; functions/src/factories/index.ts's (left canonical) is the mathjs `complex` factory (assembly/src/types/complex.ts already allowlisted). compat's re/im pinned in compat/tests/parity-oracle.test.ts. 2026-07 dedup campaign, closing tail slice."
     },
     {
       "names": ["e", "pi", "phi", "tau"],
@@ -560,8 +560,8 @@
     },
     {
       "names": ["fft", "ifft"],
-      "filesGlob": ["functions/src/factories/index.ts", "functions/src/signal/fft.ts"],
-      "reason": "Bucket-D domain-FFT split: functions/src/signal/fft.ts (left canonical) is the public Complex-object FFT toolkit; functions/src/factories/index.ts is the mathjs `fft`/`ifft` factory wrapper (assembly/src/ops/fft.ts is allowlisted via assembly/src/**). Matrix fft-wasm bridge removed in PR-DELETE. 2026-07 dedup campaign, closing tail slice."
+      "filesGlob": ["functions/src/factories/index.ts", "functions/src/native/signal/fft.ts"],
+      "reason": "Bucket-D domain-FFT split: functions/src/native/signal/fft.ts (left canonical) is the public Complex-object FFT toolkit; functions/src/factories/index.ts is the mathjs `fft`/`ifft` factory wrapper (assembly/src/ops/fft.ts is allowlisted via assembly/src/**). Matrix fft-wasm bridge removed in PR-DELETE. 2026-07 dedup campaign, closing tail slice."
     },
     {
       "names": ["to", "toBest"],
