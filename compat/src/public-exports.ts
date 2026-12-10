@@ -108,7 +108,7 @@ export interface MathJsFactory {
         Extract<import('./instance-core.js').MathJsFunctionName, TDeps[number]>
       >
     ) => T,
-    meta?: unknown
+    meta?: import('@danielsimonjr/mathts-core/internal').FactoryMeta
   ) => import('./config-types.js').FactoryFunction<T>;
 }
 /** Same instance type as {@link MathJsInstance}. Kept as an alias so augmentation stays on the interface. */

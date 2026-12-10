@@ -6,7 +6,14 @@ import type {
 import type { MathCollection } from './collection-types.js';
 import type { BigNumber } from './bignumber.js';
 import type { mathjsFractionClass } from './mathjs-fraction-class.js';
-import type { clone, derivative, parse, resolve } from '@danielsimonjr/mathts-functions';
+import type {
+  BridgeMatrix,
+  clone,
+  derivative,
+  parse,
+  resolve,
+  SimplifyOptions,
+} from '@danielsimonjr/mathts-functions';
 
 /** The four map operations MathJS recognizes on an expression scope. */
 export interface MapLike<TKey = string, TValue = unknown> {
@@ -40,7 +47,7 @@ export interface MathNode extends NativeMathNode {
 }
 
 /** Text or a parsed node accepted by `parse` and `evaluate`. */
-export type MathExpression = string | string[] | MathNode | MathCollection;
+export type MathExpression = string | string[] | MathNode | MathCollection | BridgeMatrix;
 
 /**
  * Legacy alias for an expression node.
@@ -53,8 +60,18 @@ type NativeSimplify = typeof import('@danielsimonjr/mathts-functions').simplify;
 /** A rewrite rule accepted by the compatibility simplifier. */
 export type SimplifyRule = NonNullable<NativeSimplify['rules']>[number];
 
-/** The compatibility simplifier always exposes its replaceable rule list. */
-export type CompatSimplify = NativeSimplify & { rules: SimplifyRule[] };
+/** The compatibility simplifier always exposes its replaceable rule list and returns a MathNode. */
+export type CompatSimplify = {
+  (expr: MathNode | string): MathNode;
+  (
+    expr: MathNode | string,
+    rules: SimplifyRule[],
+    scope?: MathScope,
+    options?: SimplifyOptions
+  ): MathNode;
+  (expr: MathNode | string, scope: MathScope, options?: SimplifyOptions): MathNode;
+  rules: SimplifyRule[];
+} & NativeSimplify;
 
 /** Compatibility expression simplifier function type, including its `rules` list. */
 export type Simplify = CompatSimplify;
@@ -345,11 +362,13 @@ export type TypedNodeConstructors = CompoundNodeConstructors & {
 
 type ParseOptions = Parameters<ReturnType<typeof createParse>>[1];
 
-/** Retain the native parser options and typed-function properties for strings and lists. */
+/** Retain the native parser options and typed-function properties for expressions and lists. */
 export type CompatParse = {
   (expression: string, options?: ParseOptions): MathNode;
   (expression: string[], options?: ParseOptions): MathNode[];
   (expression: string | string[], options?: ParseOptions): MathNode | MathNode[];
+  (expression: MathExpression, options?: ParseOptions): MathNode;
+  (expressions: MathExpression[], options?: ParseOptions): MathNode[];
 } & typeof parse;
 
 /** Compatibility expression parser function type. */
