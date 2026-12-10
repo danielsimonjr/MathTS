@@ -2,7 +2,7 @@
 
 Measured on `origin/main` `69f2520c9` with `tsc 7.0.2` (`strict: true`, `module: "NodeNext"`, `moduleResolution: "NodeNext"`, `skipLibCheck: false`) against pinned `mathjs@15.3.0`.
 
-## 1. Re-derived Capitalized Export Audit (95 names: 94 declarations + `export { Fraction }`)
+## 1. Re-derived Capitalized Type-Declaration Audit (95 names: 94 declarations + `export { Fraction }`)
 
 Command:
 
@@ -11,7 +11,7 @@ bun run build
 node compat/docs/baseline/audit-declarations-2484.mjs
 ```
 
-`node_modules/mathjs/types/index.d.ts` exports **95** capitalized names (94 `export interface`/`export type` declarations plus `export { Fraction }`).
+`node_modules/mathjs/types/index.d.ts` exports **95** capitalized type/interface/re-export declarations (94 `export interface`/`export type` declarations plus `export { Fraction }`). Note: `index.d.ts` also has two `export const { ... }` blocks exporting 46 capitalized value-only names (39 `*Dependencies` objects, 6 constants `LN2`/`LN10`/`LOG2E`/`LOG10E`/`SQRT1_2`/`SQRT2`, and `Node`), which are outside this type-declaration scan. Both `mathjs/types/index.d.ts` and `compat/dist/index.d.ts` report `0` `.d.ts` errors under `skipLibCheck: false`.
 
 | Category (`mathjs` -> `compat`) |  Count | Notes                                                                                                                                                                                                                                          |
 | ------------------------------- | -----: | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -38,14 +38,24 @@ node compat/docs/baseline/audit-declarations-2484.mjs
 
 This replaces the unverified "93 differing declaration meanings" figure:
 
-| Direction                                                                                                         |       Count |
-| ----------------------------------------------------------------------------------------------------------------- | ----------: |
-| Mutually assignable (`mathjs <-> compat`)                                                                         |          19 |
-| `mathjs -> compat` only                                                                                           |           4 |
-| `compat -> mathjs` only                                                                                           |           4 |
-| Neither direction assignable (includes generic types with required type parameters and class/nominal differences) |          42 |
-| **Total non-mutual (present as type)**                                                                            |      **50** |
-| **Total non-mutual + value-only + absent**                                                                        | **76 / 95** |
+| Direction / Bucket                                                            |       Count |
+| ----------------------------------------------------------------------------- | ----------: |
+| Mutually assignable (`mathjs <-> compat`)                                     |          19 |
+| `mathjs -> compat` only                                                       |           4 |
+| `compat -> mathjs` only                                                       |           4 |
+| Neither direction assignable (structural / nominal differences)               |          38 |
+| Generic-arity (`TS2314`: requires type argument(s), not comparable at 0 args) |           4 |
+| **Total structural non-mutual (present as type)**                             |      **46** |
+| **Total non-mutual including generic-arity (present as type)**                |      **50** |
+| **Total non-mutual + value-only + absent**                                    | **76 / 95** |
+
+Per-name breakdown:
+
+- **Mutually assignable (19):** `ConfigOptions`, `CreateUnitOptions`, `Distribution`, `EvalFunction`, `FractionDefinition`, `ImportObject`, `ImportOptions`, `Index`, `MapLike`, `MathJsFunctionName`, `MathScope`, `MatrixStorageFormat`, `OperatorNodeFn`, `OperatorNodeMap`, `OperatorNodeOp`, `PolarCoordinates`, `SimplifyOptions`, `UnitPrefix`, `UnitSystemName`.
+- **`mathjs -> compat` only (4):** `BaseUnit`, `FactoryFunctionMap`, `SimplifyRule`, `UnitComponent`.
+- **`compat -> mathjs` only (4):** `FormatOptions`, `Fraction`, `MathJSON`, `Parser`.
+- **Neither direction assignable (38):** `AccessorNode`, `ArrayNode`, `AssignmentNode`, `BigNumber`, `BlockNode`, `Complex`, `ConditionalNode`, `ConstantNode`, `FunctionAssignmentNode`, `IndexNode`, `LUDecomposition`, `MathArray`, `MathCollection`, `MathExpression`, `MathGeneric`, `MathJsInstance`, `MathJsStatic`, `MathNode`, `MathNodeCommon`, `MathNumericType`, `MathScalarType`, `MathType`, `Matrix`, `MatrixCtor`, `NodeCtor`, `ObjectNode`, `OperatorNode`, `ParenthesisNode`, `ParseOptions`, `QRDecomposition`, `RangeNode`, `SLUDecomposition`, `SchurDecomposition`, `SymbolNode`, `Unit`, `UnitCtor`, `UnitDefinition`, `UnitStatic`.
+- **Generic-arity `TS2314` (4):** `FactoryFunction`, `MathJsChain`, `MatrixFromFunctionCallback`, `NoLiteralType`.
 
 ## 2. Strict NodeNext `testTypes.ts` Fixture (mathjs 15.3.0)
 

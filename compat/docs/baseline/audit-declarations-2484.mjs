@@ -2,20 +2,32 @@
 /**
  * Reproducible declaration-surface audit for #2484 (Refs #2484, Refs #1855).
  *
- * Compares all capitalized exported names in pinned `node_modules/mathjs/types/index.d.ts`
- * against `compat/dist/index.d.ts` under TypeScript strict NodeNext (`skipLibCheck: false`).
+ * Compares all 95 capitalized type/interface/re-export declarations in pinned
+ * `node_modules/mathjs/types/index.d.ts` (94 `export interface`/`export type`
+ * declarations plus `export { Fraction }`; excludes the 46 capitalized value-only
+ * names in `export const { ... }` blocks) against `compat/dist/index.d.ts` under
+ * TypeScript strict NodeNext (`skipLibCheck: false`).
  *
  * Usage (after `bun run build`):
  *   node compat/docs/baseline/audit-declarations-2484.mjs
  */
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
 const repoRoot = resolve(import.meta.dirname, '../../..');
 const mathjsDts = join(repoRoot, 'node_modules/mathjs/types/index.d.ts');
 const compatDts = join(repoRoot, 'compat/dist/index.d.ts');
+
+if (!existsSync(mathjsDts)) {
+  console.error(`Missing ${mathjsDts}. Run "bun install" first.`);
+  process.exit(1);
+}
+if (!existsSync(compatDts)) {
+  console.error(`Missing ${compatDts}. Run "bun run build" first.`);
+  process.exit(1);
+}
 
 const text = readFileSync(mathjsDts, 'utf8');
 const nameSet = new Set();
@@ -69,6 +81,7 @@ function runTsc(files) {
     cwd: repoRoot,
     encoding: 'utf8',
   });
+  if (res.error) throw res.error;
   return (res.stdout || '') + (res.stderr || '');
 }
 
@@ -86,7 +99,18 @@ function lineErrors(output, file) {
   return map;
 }
 
+function externalDtsErrors(output, probeFiles) {
+  const errors = [];
+  for (const line of output.split(NL)) {
+    if (!/: error TS\d+:/.test(line)) continue;
+    const isProbe = probeFiles.some((f) => line.includes(`${f}(`));
+    if (!isProbe) errors.push(line.trim());
+  }
+  return errors;
+}
+
 try {
+  const probe1Files = ['tm.ts', 'vm.ts', 'tc.ts', 'vc.ts'];
   const out1 = runTsc({
     'tm.ts':
       names
@@ -117,6 +141,8 @@ try {
         .join(NL) + NL,
   });
 
+  const dtsErrors1 = externalDtsErrors(out1, probe1Files);
+
   const eTM = lineErrors(out1, 'tm.ts');
   const eVM = lineErrors(out1, 'vm.ts');
   const eTC = lineErrors(out1, 'tc.ts');
@@ -143,6 +169,7 @@ try {
   }));
 
   const presentAsType = rows.filter((r) => r.compat === 'type-only' || r.compat === 'value+type');
+  const probe2Files = ['m2c.ts', 'c2m.ts'];
   const out2 = runTsc({
     'm2c.ts':
       presentAsType
@@ -160,20 +187,32 @@ try {
         .join(NL) + NL,
   });
 
+  const dtsErrors2 = externalDtsErrors(out2, probe2Files);
+  const dtsErrors = [...new Set([...dtsErrors1, ...dtsErrors2])];
+
   const eM2C = lineErrors(out2, 'm2c.ts');
   const eC2M = lineErrors(out2, 'c2m.ts');
 
-  let mutual = 0;
-  let m2cOnly = 0;
-  let c2mOnly = 0;
-  let neither = 0;
+  const mutual = [];
+  const m2cOnly = [];
+  const c2mOnly = [];
+  const neither = [];
+  const genericArity = [];
+
   for (let i = 0; i < presentAsType.length; i++) {
-    const okM2C = !eM2C.has(i);
-    const okC2M = !eC2M.has(i);
-    if (okM2C && okC2M) mutual++;
-    else if (okM2C) m2cOnly++;
-    else if (okC2M) c2mOnly++;
-    else neither++;
+    const name = presentAsType[i].name;
+    const m2cCodes = eM2C.get(i);
+    const c2mCodes = eC2M.get(i);
+    if (m2cCodes?.has('TS2314') || c2mCodes?.has('TS2314')) {
+      genericArity.push(name);
+      continue;
+    }
+    const okM2C = !m2cCodes;
+    const okC2M = !c2mCodes;
+    if (okM2C && okC2M) mutual.push(name);
+    else if (okM2C) m2cOnly.push(name);
+    else if (okC2M) c2mOnly.push(name);
+    else neither.push(name);
   }
 
   const countsByTransition = {};
@@ -185,24 +224,32 @@ try {
   console.log(
     JSON.stringify(
       {
-        totalCapitalizedMathjsExports: names.length,
+        totalCapitalizedTypeDeclarations: names.length,
+        skipLibCheckDtsErrors: dtsErrors,
         countsByTransition,
         presentAsTypeCount: presentAsType.length,
         presentAsTypeNames: presentAsType.map((r) => r.name),
         valueOnlyInCompat: rows.filter((r) => r.compat === 'value-only').map((r) => r.name),
         absentInCompat: rows.filter((r) => r.compat === 'absent').map((r) => r.name),
         assignabilityZeroArg: {
-          mutual,
-          m2cOnly,
-          c2mOnly,
-          neither,
-          nonMutual: m2cOnly + c2mOnly + neither,
+          mutual: { count: mutual.length, names: mutual },
+          m2cOnly: { count: m2cOnly.length, names: m2cOnly },
+          c2mOnly: { count: c2mOnly.length, names: c2mOnly },
+          neither: { count: neither.length, names: neither },
+          genericArity: { count: genericArity.length, names: genericArity },
+          structuralNonMutualCount: m2cOnly.length + c2mOnly.length + neither.length,
+          nonMutualIncludingGenericArityCount:
+            m2cOnly.length + c2mOnly.length + neither.length + genericArity.length,
         },
       },
       null,
       2
     )
   );
+
+  if (dtsErrors.length > 0) {
+    process.exitCode = 1;
+  }
 } finally {
   rmSync(workDir, { recursive: true, force: true });
 }

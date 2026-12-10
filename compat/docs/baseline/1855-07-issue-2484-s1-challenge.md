@@ -34,3 +34,10 @@ Audited PR `#2706` (`gemini/1855-07-issue-2484-s1-baseline-guards`, commit `15c4
 
 - **Location:** `compat/docs/baseline/audit-declarations-2484.mjs:22-38`, `compat/docs/baseline/issue-2484-declaration-audit-2026-12-10.md:16`
 - **Evidence:** Both files describe the 95 names as all capitalized exports of `node_modules/mathjs/types/index.d.ts`. In fact, `node_modules/mathjs/types/index.d.ts` also has two `export const { ... }` blocks (lines 4141 and 7721) exporting 46 capitalized value-only names (39 `*Dependencies` objects, 6 constants `LN2`/`LN10`/`LOG2E`/`LOG10E`/`SQRT1_2`/`SQRT2`, and `Node`). Clarifying the scope as "95 capitalized type/interface/re-export declarations" avoids ambiguity.
+
+## Review Resolution
+
+- **F1 — Fixed:** Updated `compat/docs/baseline/audit-declarations-2484.mjs` to emit per-name arrays (`mutual`, `m2cOnly`, `c2mOnly`, `neither`, `genericArity`) and recorded the complete per-name breakdown in `compat/docs/baseline/issue-2484-declaration-audit-2026-12-10.md`.
+- **F2 — Fixed:** Separated `TS2314` (required generic type arguments) into its own `genericArity` bucket (4 names: `FactoryFunction`, `MathJsChain`, `MatrixFromFunctionCallback`, `NoLiteralType`), leaving 38 structural `neither` names (46 structural non-mutual, 50 including generic-arity).
+- **F3 — Fixed:** Added `existsSync` fail-fast guards for `node_modules/mathjs/types/index.d.ts` and `compat/dist/index.d.ts` in `audit-declarations-2484.mjs`, plus `externalDtsErrors()` to surface any `skipLibCheck: false` diagnostics outside the probe files and exit non-zero if any occur (verified `skipLibCheckDtsErrors: []`).
+- **F4 — Fixed:** Clarified both `audit-declarations-2484.mjs` and `issue-2484-declaration-audit-2026-12-10.md` to scope the 95 names as capitalized type/interface/re-export declarations and explicitly note the 46 capitalized value-only names in `export const { ... }` blocks.
