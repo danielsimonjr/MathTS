@@ -523,53 +523,6 @@ export {
   cumtrapz,
 } from './typed/sample-reductions.js';
 
-// Gap-analysis Wave B — standalone distribution CDF/quantile surface (bridge C4).
-export {
-  normalQuantile,
-  studentTCDF,
-  studentTQuantile,
-  studentTTwoSidedP,
-  chiSquaredCDF,
-  chiSquaredQuantile,
-  chiSquaredSF,
-  fCDF,
-  fQuantile,
-  fSF,
-  gammaCDF,
-  gammaQuantile,
-  betaCDF,
-  betaQuantile,
-  cauchyPDF,
-  cauchyCDF,
-  cauchyQuantile,
-  laplacePDF,
-  laplaceCDF,
-  laplaceQuantile,
-  logisticPDF,
-  logisticCDF,
-  logisticQuantile,
-} from './distribution-functions.js';
-
-// Gap-analysis Wave B/D — additional hypothesis tests (bridge C9) + Tukey HSD.
-export {
-  fTest,
-  jarqueBera,
-  kruskalWallis,
-  wilcoxon,
-  fisherExact,
-  studentizedRangeCDF,
-  studentizedRangeQuantile,
-  tukeyHSD,
-} from './hypothesis-extra.js';
-export type {
-  FTestResult,
-  JarqueBeraResult,
-  KruskalResult,
-  WilcoxonResult,
-  FisherExactResult,
-  TukeyComparison,
-} from './hypothesis-extra.js';
-
 // Gap-analysis Wave C — structured-matrix constructors + logdet + graph Laplacian
 // (bridges C2, C5, C6).
 export {
@@ -665,18 +618,6 @@ export { hessian, numericJacobian } from './typed/numeric-derivatives.js';
 // low-discrepancy), Sobol (dimensions 1-2, forced direction numbers, no
 // external table — see monte-carlo.ts module doc).
 
-// Gap-analysis Wave D — time-series basics (bridge signal ↔ statistics).
-export { movingAverage, ewma, detrend, acf } from './timeseries-extra.js';
-
-// Phase 4 Task 3 — time-series inference (pacf, portmanteau/autocorrelation
-// diagnostics, unit-root test) built on the basics above + `ols`.
-export { pacf, ljungBox, durbinWatson, adfuller } from './stats/timeseries.js';
-export type { LjungBoxResult, AdfullerResult } from './stats/timeseries.js';
-
-// Gap-analysis Wave D — OLS regression (bridge statistics ↔ linear algebra).
-export { linearRegression } from './regression-extra.js';
-export type { LinregressResult } from './regression-extra.js';
-
 // Phase 3 Task 1 — multiple linear regression (general design matrix) with inference.
 export { ols } from './ml/ols.js';
 export type { OlsOptions, OlsResult } from './ml/ols.js';
@@ -718,20 +659,6 @@ export { dbscan, knnClassify, knnRegress } from './ml/dbscan-knn.js';
 // density estimator), with Silverman's rule-of-thumb default bandwidth.
 export { gaussianKDE } from './ml/kde.js';
 export type { GaussianKDEOptions, GaussianKDEResult } from './ml/kde.js';
-
-// Phase 3 Task 6 — chi-square test of independence (Yates correction +
-// Cramer's V) and multiple-testing p-value correction (Bonferroni/Holm/BH).
-export { chi2Contingency, multipleTest } from './stats/inference-extra.js';
-export type {
-  Chi2ContingencyOptions,
-  Chi2ContingencyResult,
-  MultipleTestMethod,
-} from './stats/inference-extra.js';
-
-// Phase 4 Task 1 — MLE distribution fitting (normal/exponential/lognormal/
-// poisson closed-form; gamma via the digamma shape equation + a root-finder).
-export { fitDistribution } from './stats/fit-distribution.js';
-export type { DistributionName, FitDistributionResult } from './stats/fit-distribution.js';
 
 // Phase 2 Task 1 — BFGS quasi-Newton minimizer (inverse-Hessian update +
 // Armijo line search; optional analytic gradient or box-bounds projection).
@@ -871,35 +798,6 @@ export type {
 // cross-package type resolution (the package-name re-export poisoned this
 // module's export list for consumers).
 
-// Phase 4 Task 4 — noncentral distribution CDFs (Poisson-mixture series over
-// the existing central chiSquaredCDF/fCDF, plus a Simpson-quadrature
-// noncentral-t), circular statistics (circmean/circstd/circvar + von Mises
-// PDF), and paired-categorical tests (McNemar / Cochran's Q).
-export {
-  noncentralChi2CDF,
-  noncentralFCDF,
-  noncentralTCDF,
-  circmean,
-  circstd,
-  circvar,
-  vonMisesPDF,
-  mcnemar,
-  cochranQ,
-} from './stats/inference-extra2.js';
-export type {
-  CircularOptions,
-  McNemarOptions,
-  McNemarResult,
-  CochranQResult,
-} from './stats/inference-extra2.js';
-
-// UPT plan task M4 — proportion intervals and rater agreement.
-export {
-  wilsonInterval,
-  newcombePairedInterval,
-  cohensKappa,
-} from './stats/proportion-intervals.js';
-
 // Phase 5 Task 1 — hypergeometric master functions (0F1/1F1/2F1) + the
 // generic pFq series engine they delegate to.
 export { hyp0f1, hyp1f1, hyp2f1, pFq } from './special/hypergeometric.js';
@@ -997,27 +895,6 @@ export {
 export { glm } from './ml/glm.js';
 export type { GlmFamily, GlmLink, GlmOptions, GlmResult } from './ml/glm.js';
 
-// Stats-breadth chunk — multivariate-normal density (thin wrapper over the
-// existing `multivariateNormal` distribution object) + Cholesky-based
-// sampling, handling both the 1-D and general k-D cases.
-export { mvnPdf, mvnSample } from './stats/mvn.js';
-export type { MvnVector, MvnCov, MvnSampleOptions } from './stats/mvn.js';
-
-// Stats-breadth chunk — two-sample t-test power analysis via the existing
-// noncentral-t CDF, matching statsmodels' tt_ind_solve_power.
-export { tTestPower } from './stats/power-analysis.js';
-export type { TTestPowerAlternative, TTestPowerOptions } from './stats/power-analysis.js';
-
-// Stats-breadth chunk — Gaussian-process regression (RBF / Matérn 3/2 & 5/2
-// kernels; posterior mean + variance), oracle-pinned against sklearn.
-export { gaussianProcessRegression, gpRegression } from './stats/gaussian-process.js';
-export type { GPKernel, GPOptions, GPPrediction, GPModel } from './stats/gaussian-process.js';
-
-// Stats-breadth chunk — Dirichlet + Wishart sampling and Dirichlet density,
-// beyond MVN (Gamma-normalization / Bartlett decomposition).
-export { dirichletSample, dirichletPdf, wishartSample } from './stats/multivariate-sampling.js';
-export type { SampleSeedOptions } from './stats/multivariate-sampling.js';
-
 // Gap-analysis 2026-11-04 (§5.1) — matrix-package decompositions that were
 // implemented in `@danielsimonjr/mathts-matrix` but never surfaced here:
 // rank-revealing `qrPivoted`, the `lq`/`rq`/`ql` QR family, `condest` (1-norm
@@ -1044,48 +921,6 @@ export type {
   PinvOptions,
   EigOptions,
 } from '@danielsimonjr/mathts-matrix';
-
-// Gap-analysis 2026-11-04 Batch A — weighted, robust, effect-size, distribution, nonparametric and distance statistics.
-export {
-  weightedMean,
-  weightedVariance,
-  weightedMedian,
-  weightedQuantile,
-} from './stats/weighted-stats.js';
-export {
-  pmean,
-  gstd,
-  gzscore,
-  theilSen,
-  siegelSlopes,
-  partialCorrelation,
-} from './stats/robust-stats.js';
-export { cohensD, hedgesG, glassDelta, etaSquared, rankBiserial } from './stats/effect-sizes.js';
-export {
-  owensT,
-  skewNormalPDF,
-  skewNormalCDF,
-  truncatedNormalPDF,
-  truncatedNormalCDF,
-  truncatedNormalMean,
-  inverseGammaPDF,
-  inverseGammaCDF,
-  gevCDF,
-  gevPDF,
-  skellamPMF,
-  zipfPMF,
-  nakagamiPDF,
-  ricePDF,
-} from './stats/distributions-extra.js';
-export {
-  signTest,
-  runsTest,
-  moodMedianTest,
-  powerDivergence,
-  gTest,
-  jackknife,
-} from './stats/nonparametric-extra.js';
-export { wassersteinDistance, energyDistance, mutualInformation, ecdf } from './stats/distances.js';
 
 // Gap-analysis 2026-11-04 Batch B — special functions (erf/Dawson, exponential integrals, spherical Bessel, angular momentum, zeta family).
 export { erfinv, erfcinv, erfcx, dawson } from './special/erf-extra.js';

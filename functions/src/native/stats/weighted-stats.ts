@@ -5,7 +5,7 @@
  * contribute to a quantile.
  */
 import { mathTyped } from '@danielsimonjr/mathts-core';
-import { numberVector, type VectorMatrix } from '../typed/number-matrix.js';
+import { numberVector, type VectorMatrix } from '../../typed/number-matrix.js';
 type Vec = readonly number[] | Float64Array | VectorMatrix;
 
 /** Validates matching lengths and weights; returns true when some weight is NaN. */

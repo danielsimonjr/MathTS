@@ -15,13 +15,13 @@ import {
   vectorCoordinates,
   type ScientificVector,
   type VectorMatrix,
-} from '../typed/number-matrix.js';
-import { matrixVector, matrixResult, type OutputMatrix } from '../typed/vector-transform.js';
-import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
-import { multivariateNormal } from '../typed/dist-objects.js';
-import { cholesky } from '../typed/matrix-ops.js';
-import { createRng } from '../probability/util/seededRNG.js';
-import { assertAllocSize } from '../utils/limits.js';
+} from '../../typed/number-matrix.js';
+import { matrixVector, matrixResult, type OutputMatrix } from '../../typed/vector-transform.js';
+import { nativeMatrixRows, type NativeMatrixInput } from '../../matrix/native-matrix-rows.js';
+import { multivariateNormal } from '../../typed/dist-objects.js';
+import { cholesky } from '../../typed/matrix-ops.js';
+import { createRng } from '../../probability/util/seededRNG.js';
+import { assertAllocSize } from '../../utils/limits.js';
 
 /** A vector given either as a scalar (1-D case) or an array (k-D case). */
 export type MvnVector = number | readonly number[];

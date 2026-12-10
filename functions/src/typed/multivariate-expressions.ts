@@ -1,7 +1,7 @@
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import { glm } from '../ml/glm.js';
-import { mvnSample } from '../stats/mvn.js';
-import { dirichletSample, wishartSample } from '../stats/multivariate-sampling.js';
+import { mvnSample } from '../native/stats/mvn.js';
+import { dirichletSample, wishartSample } from '../native/stats/multivariate-sampling.js';
 
 /** Multivariate normal draws with optional seed. */
 export const normalSampleExpression = /* @__PURE__ */ mathTyped('mvnSample', {

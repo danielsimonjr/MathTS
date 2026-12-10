@@ -27,9 +27,13 @@ import {
 import { mean as _mean, std as _std, sum as _sum } from './typed/arithmetic.js';
 import { deviationSums, scaledDeviationSums } from './utils/deviation-sums.js';
 import { quantileSeq as _quantileSeqRaw } from './factories/index.js';
-import { studentTCDF as _studentTCDF } from './distribution-functions.js';
+import { studentTCDF as _studentTCDF } from './native/stats/distribution-functions.js';
 import { betaincScalar } from './wasm/special/scalars.js';
-import { fitLineScaled, linregressFromFit, unscaleLinregress } from './regression-extra.js';
+import {
+  fitLineScaled,
+  linregressFromFit,
+  unscaleLinregress,
+} from './native/stats/regression-extra.js';
 import { normalCDF as _normalCDF } from './typed/distributions.js';
 import { kendallPExact, kendallShouldUseExact } from './kendall-exact.js';
 import { matrixVector, matrixResult, type OutputMatrix } from './typed/vector-transform.js';
