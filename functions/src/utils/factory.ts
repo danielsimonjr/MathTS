@@ -104,7 +104,7 @@ export type CreateFunction<TDeps extends Record<string, any>, TResult> = (
 export function factory<TDeps extends Record<string, any> = any, TResult = any>(
   /* eslint-enable @typescript-eslint/no-explicit-any */
   name: string,
-  dependencies: DependencyName[],
+  dependencies: readonly DependencyName[],
   create: CreateFunction<TDeps, TResult>,
   meta?: FactoryMeta
 ): FactoryFunction<TDeps, TResult> {

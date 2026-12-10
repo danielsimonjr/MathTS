@@ -13436,6 +13436,9 @@
       "FRACTION_ZERO": {
         "kind": "object"
       },
+      "FactoryDependencies": {
+        "kind": "type"
+      },
       "FactoryFunction": {
         "kind": "type"
       },
@@ -13568,6 +13571,9 @@
       "MathJsChain": {
         "kind": "type"
       },
+      "MathJsFactory": {
+        "kind": "type"
+      },
       "MathJsFunctionName": {
         "kind": "type"
       },
@@ -13637,6 +13643,9 @@
       "ObjectNodeDependencies": {
         "kind": "object"
       },
+      "ObjectWrappingMap": {
+        "kind": "type"
+      },
       "OperatorNode": {
         "kind": "function"
       },
@@ -13661,6 +13670,9 @@
       "ParenthesisNodeDependencies": {
         "kind": "object"
       },
+      "ParseFunction": {
+        "kind": "type"
+      },
       "ParseOptions": {
         "kind": "type"
       },
@@ -13669,6 +13681,9 @@
       },
       "ParserDependencies": {
         "kind": "object"
+      },
+      "PartitionedMap": {
+        "kind": "type"
       },
       "PolarCoordinates": {
         "kind": "type"
@@ -13716,6 +13731,12 @@
         "kind": "object"
       },
       "SchurDecomposition": {
+        "kind": "type"
+      },
+      "Simplify": {
+        "kind": "type"
+      },
+      "SimplifyContext": {
         "kind": "type"
       },
       "SimplifyOptions": {

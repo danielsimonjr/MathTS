@@ -140,7 +140,7 @@ const defaultParse: MathInstance['parse'] = /* #__PURE__ */ new Proxy(mathFuncti
   },
   apply: (_target, receiver, args) =>
     Reflect.apply(getDefaultInstance().parse as (...args: unknown[]) => unknown, receiver, args),
-}) as typeof mathFunctions.parse;
+}) as MathInstance['parse'];
 
 type CompatParser = ReturnType<typeof functionsParser>;
 

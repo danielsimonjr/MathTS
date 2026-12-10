@@ -257,7 +257,7 @@ export function isFactory(obj: unknown): obj is FactoryFunction {
  */
 export function assertDependencies(
   name: string,
-  dependencies: DependencyName[],
+  dependencies: readonly DependencyName[],
   scope: Record<string, unknown>
 ): void {
   const allDefined = dependencies

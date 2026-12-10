@@ -6,7 +6,14 @@ import type {
 import type { MathCollection } from './collection-types.js';
 import type { BigNumber } from './bignumber.js';
 import type { mathjsFractionClass } from './mathjs-fraction-class.js';
-import type { clone, derivative, parse, resolve } from '@danielsimonjr/mathts-functions';
+import type {
+  BridgeMatrix,
+  clone,
+  derivative,
+  parse,
+  resolve,
+  SimplifyOptions,
+} from '@danielsimonjr/mathts-functions';
 
 /** The four map operations MathJS recognizes on an expression scope. */
 export interface MapLike<TKey = string, TValue = unknown> {
@@ -14,6 +21,17 @@ export interface MapLike<TKey = string, TValue = unknown> {
   set(key: TKey, value: TValue): MapLike<TKey, TValue>;
   has(key: TKey): boolean;
   keys(): IterableIterator<TKey> | TKey[];
+}
+
+/** Map wrapper around a plain key-value record, recognized by `isObjectWrappingMap`. */
+export interface ObjectWrappingMap<T extends string | number | symbol = string, U = unknown> {
+  wrappedObject: Record<T, U>;
+}
+
+/** Two-layer map (`a` and `b`) recognized by `isPartitionedMap`. */
+export interface PartitionedMap<T = string, U = unknown> {
+  a: Map<T, U>;
+  b: Map<T, U>;
 }
 
 /** Bindings available to an expression during evaluation. */
@@ -29,7 +47,7 @@ export interface MathNode extends NativeMathNode {
 }
 
 /** Text or a parsed node accepted by `parse` and `evaluate`. */
-export type MathExpression = string | string[] | MathNode | MathCollection;
+export type MathExpression = string | string[] | MathNode | MathCollection | BridgeMatrix;
 
 /**
  * Legacy alias for an expression node.
@@ -42,8 +60,21 @@ type NativeSimplify = typeof import('@danielsimonjr/mathts-functions').simplify;
 /** A rewrite rule accepted by the compatibility simplifier. */
 export type SimplifyRule = NonNullable<NativeSimplify['rules']>[number];
 
-/** The compatibility simplifier always exposes its replaceable rule list. */
-export type CompatSimplify = NativeSimplify & { rules: SimplifyRule[] };
+/** The compatibility simplifier always exposes its replaceable rule list and returns a MathNode. */
+export type CompatSimplify = {
+  (expr: MathNode | string): MathNode;
+  (
+    expr: MathNode | string,
+    rules: SimplifyRule[],
+    scope?: MathScope,
+    options?: SimplifyOptions
+  ): MathNode;
+  (expr: MathNode | string, scope: MathScope, options?: SimplifyOptions): MathNode;
+  rules: SimplifyRule[];
+} & NativeSimplify;
+
+/** Compatibility expression simplifier function type, including its `rules` list. */
+export type Simplify = CompatSimplify;
 
 type Expression = MathNode | string;
 /** Cloning an expression yields the node returned by its own clone method. */
@@ -139,6 +170,19 @@ export type OperatorNodeMap = {
 export type OperatorNodeOp = OperatorNodeMap[keyof OperatorNodeMap];
 /** A function name represented by a compatibility operator node. */
 export type OperatorNodeFn = keyof OperatorNodeMap;
+
+/** Operator algebra properties accepted by `SimplifyOptions['context']`. */
+export type SimplifyContext = Partial<
+  Record<
+    OperatorNodeFn,
+    {
+      trivial: boolean;
+      total: boolean;
+      commutative: boolean;
+      associative: boolean;
+    }
+  >
+>;
 
 /** An operator preserves the ordered child types through shallow and deep cloning. */
 export interface CompatOperatorNode<
@@ -318,9 +362,14 @@ export type TypedNodeConstructors = CompoundNodeConstructors & {
 
 type ParseOptions = Parameters<ReturnType<typeof createParse>>[1];
 
-/** Retain the native parser options and typed-function properties for strings and lists. */
+/** Retain the native parser options and typed-function properties for expressions and lists. */
 export type CompatParse = {
   (expression: string, options?: ParseOptions): MathNode;
   (expression: string[], options?: ParseOptions): MathNode[];
   (expression: string | string[], options?: ParseOptions): MathNode | MathNode[];
+  (expression: MathExpression, options?: ParseOptions): MathNode;
+  (expressions: MathExpression[], options?: ParseOptions): MathNode[];
 } & typeof parse;
+
+/** Compatibility expression parser function type. */
+export type ParseFunction = CompatParse;
