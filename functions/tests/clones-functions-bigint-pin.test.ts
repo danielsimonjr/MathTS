@@ -2,7 +2,7 @@
  * Oracle pins for clone batch PR 2 (M3 BigNumber combinations, M8 schoolbook mul, M16 binomialExact).
  */
 import { describe, it, expect } from 'vitest';
-import { factoryScope } from '../src/factories/scope.js';
+import { factoryScope } from '../src/shared/scope.js';
 import { mul } from '../src/typed/factorization/integer-poly.js';
 import { mulP } from '../src/typed/factorization/finite-field.js';
 import type { IntPoly } from '../src/typed/factorization/integer-poly.js';

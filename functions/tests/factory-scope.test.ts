@@ -7,7 +7,7 @@
 
 import { describe, it, expect } from 'vitest';
 import { Complex, Fraction, BigNumber, mathTyped } from '@danielsimonjr/mathts-core';
-import { factoryScope } from '../src/factories/scope.js';
+import { factoryScope } from '../src/shared/scope.js';
 
 // ---------------------------------------------------------------------------
 // Key / shape assertions

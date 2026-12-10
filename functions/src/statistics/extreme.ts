@@ -2,7 +2,7 @@ import { deepForEach } from '../utils/collection.js';
 import { safeNumberType } from '../utils/number.js';
 import { improveErrorMessage } from './utils/improveErrorMessage.js';
 import type { TypedFunction } from '../core/function/typed.js';
-import type { ConfigOptions } from '../core/config.js';
+import type { ConfigOptions } from '../shared/config.js';
 
 interface MatrixType {
   forEach(callback: (value: unknown) => void, skipZeros: boolean, recurse: boolean): void;

@@ -11,7 +11,7 @@ import {
   roundBigNumberDecimals,
 } from '../utils/bignumber/round-decimals.js';
 import type { TypedFunction } from '../core/function/typed.js';
-import type { ConfigOptions } from '../core/config.js';
+import type { ConfigOptions } from '../shared/config.js';
 
 // Type definitions for dependency injection
 interface Matrix {

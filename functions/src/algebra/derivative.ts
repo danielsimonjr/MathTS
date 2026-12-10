@@ -11,7 +11,7 @@ import type {
   FunctionAssignmentNode,
 } from '../utils/node.js';
 import type { TypedFunction } from '../core/function/typed.js';
-import type { ConfigOptions } from '../core/config.js';
+import type { ConfigOptions } from '../shared/config.js';
 
 // Type definitions for derivative
 interface ConstantNodeConstructor {

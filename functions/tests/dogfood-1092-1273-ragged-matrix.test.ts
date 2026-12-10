@@ -9,7 +9,7 @@
 import { describe, it, expect } from 'vitest';
 import * as mathjs from 'mathjs';
 import * as math from '../src/index.js';
-import { BridgeDenseMatrix } from '../src/factories/matrix-bridge.js';
+import { BridgeDenseMatrix } from '../src/shared/matrix-bridge.js';
 
 type Fn = (...a: unknown[]) => unknown;
 const matrix = math.matrix as unknown as Fn;

@@ -5,7 +5,7 @@
  * algebra, statistics, set operations, signal processing, and more.
  */
 import { describe, it, expect } from 'vitest';
-import { factoryScope } from '../src/factories/scope.js';
+import { factoryScope } from '../src/shared/scope.js';
 
 // set ops moved from factories/ to typed/ — import from the typed layer
 import {

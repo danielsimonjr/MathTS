@@ -52,8 +52,8 @@ import {
 import { deepFlatten, isLegacyFactory } from '../utils/object.js';
 import { isObjectWrappingMap } from '../utils/map.js';
 import * as emitter from './../utils/emitter.js';
-import { DEFAULT_CONFIG } from './config.js';
-import type { ConfigOptions } from './config.js';
+import { DEFAULT_CONFIG } from '../shared/config.js';
+import type { ConfigOptions } from '../shared/config.js';
 
 // Re-export ConfigOptions for backward compatibility
 export type { ConfigOptions };

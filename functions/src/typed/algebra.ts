@@ -56,7 +56,7 @@ import {
   polynomialSizeMessage,
 } from '../cas/polynomial-limits.js';
 import { derivativeOfAdditiveTerms } from './string-derivative.js';
-import { factoryScope } from '../factories/scope.js';
+import { factoryScope } from '../shared/scope.js';
 import {
   rewriteCalls,
   topLevelFactors,

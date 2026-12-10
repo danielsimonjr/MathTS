@@ -11,7 +11,7 @@ import {
   getMatrixDataType,
   matrix,
 } from '../src/factories/index.js';
-import { factoryScope } from '../src/factories/scope.js';
+import { factoryScope } from '../src/shared/scope.js';
 import { createMatAlgo13xDD } from '../src/type/matrix/utils/matAlgo13xDD.js';
 import type { TypedFunction } from '../src/core/function/typed.js';
 

@@ -1,8 +1,8 @@
 import { describe, it, expect, afterEach } from 'vitest';
 import { BigNumber, Fraction } from '@danielsimonjr/mathts-core';
 import { config, runWithConfig, evaluate, range } from '../src/index.js';
-import { factoryScope } from '../src/factories/scope.js';
-import { DEFAULT_CONFIG } from '../src/core/config.js';
+import { factoryScope } from '../src/shared/scope.js';
+import { DEFAULT_CONFIG } from '../src/shared/config.js';
 
 afterEach(() => {
   config({ number: 'number', matrix: 'Matrix' });

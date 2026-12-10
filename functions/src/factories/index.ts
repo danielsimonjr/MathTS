@@ -1,7 +1,7 @@
 import { runWithBigNumberConfig } from '../config-api.js';
 import { sumDecimal } from '../utils/bignumber/decimal-sum.js';
 import { roundedIntegerQuotient } from '../utils/bignumber/integer-quotient.js';
-import { boxForScalarConversion } from './sparse-adapter.js';
+import { boxForScalarConversion } from '../shared/sparse-adapter.js';
 import { MAX_LOOP_ORDER } from '../utils/limits.js';
 import { product } from '../utils/product.js';
 import { fractionPart } from '../typed/fraction-parts.js';
@@ -35,9 +35,9 @@ import {
  * conflicts with the active typed implementations.
  */
 
-import { factoryScope, registerCompatFactoryTypes, type TypedBuilder } from './scope.js';
+import { factoryScope, registerCompatFactoryTypes, type TypedBuilder } from '../shared/scope.js';
 import { replacer, replaceJsonPrimitive } from '../utils/json-replacer.js';
-import type { ConfigOptions } from '../core/config.js';
+import type { ConfigOptions } from '../shared/config.js';
 import { DimensionError } from '../error/DimensionError.js';
 import { format as formatNumber } from '../utils/number.js';
 import { createMap as createScopeMap } from '../utils/map.js';
@@ -47,7 +47,7 @@ import { factory, isFactory, type FactoryFunction } from '../utils/factory.js';
 import { create as createFactoryInstance, type FactoriesInput } from '../core/create.js';
 import { mixin as attachEmitter } from '../utils/emitter.js';
 import { ArgumentsError } from '../error/ArgumentsError.js';
-import { BridgeDenseMatrix, BridgeSparseMatrix } from './matrix-bridge.js';
+import { BridgeDenseMatrix, BridgeSparseMatrix } from '../shared/matrix-bridge.js';
 import { add, multiply } from '../typed/arithmetic.js';
 import { registerDivideInverse } from '../typed/divide-inverse.js';
 import { registerCollectionBinary } from '../typed/collection-binary.js';

@@ -13,7 +13,7 @@ import {
   type DenseMatrix,
   type SparseMatrix,
 } from '@danielsimonjr/mathts-matrix';
-import type { BridgeDenseMatrix, BridgeSparseMatrix } from './factories/matrix-bridge.js';
+import type { BridgeDenseMatrix, BridgeSparseMatrix } from './shared/matrix-bridge.js';
 import { isMatrix } from './utils/is.js';
 import { sum as _sum } from './typed/arithmetic.js';
 import { assertNumberScalar, numberVector, type VectorMatrix } from './typed/number-matrix.js';

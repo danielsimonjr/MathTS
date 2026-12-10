@@ -1,5 +1,5 @@
 import type { TypedFunction } from '../core/function/typed.js';
-import { BridgeDenseMatrix, BridgeSparseMatrix } from '../factories/matrix-bridge.js';
+import { BridgeDenseMatrix, BridgeSparseMatrix } from '../shared/matrix-bridge.js';
 import { cscProduct } from '../typed/sparse-product.js';
 import { createMatAlgo11xS0s } from '../type/matrix/utils/matAlgo11xS0s.js';
 import { createMatAlgo14xDs } from '../type/matrix/utils/matAlgo14xDs.js';

@@ -4,7 +4,7 @@
  */
 import { describe, it, expect } from 'vitest';
 import { mathTyped } from '@danielsimonjr/mathts-core';
-import { adaptSparse } from '../src/factories/sparse-adapter.js';
+import { adaptSparse } from '../src/shared/sparse-adapter.js';
 import {
   factory_sum,
   factory_mean,

@@ -15,7 +15,7 @@ import {
   isNaN as mathIsNaN,
   matrix,
 } from '../src/factories/index.js';
-import { factoryScope } from '../src/factories/scope.js';
+import { factoryScope } from '../src/shared/scope.js';
 import { createMax } from '../src/statistics/max.js';
 import { createMin } from '../src/statistics/min.js';
 

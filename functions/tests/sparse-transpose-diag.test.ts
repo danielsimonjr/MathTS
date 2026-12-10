@@ -6,7 +6,7 @@
 import { describe, expect, it } from 'vitest';
 import { DenseMatrix, SparseMatrix } from '@danielsimonjr/mathts-matrix';
 import { bignumber, diag, evaluate, matrix, sparse, transpose } from '../src/index.js';
-import { BridgeSparseMatrix } from '../src/factories/matrix-bridge.js';
+import { BridgeSparseMatrix } from '../src/shared/matrix-bridge.js';
 
 type M = { storage(): string; size(): number[]; valueOf(): unknown };
 const asM = (x: unknown): M => x as M;

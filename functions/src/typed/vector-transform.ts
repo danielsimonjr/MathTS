@@ -5,7 +5,7 @@ import {
   isNativeMatrix,
   isSparseMatrix as isNativeSparse,
 } from '@danielsimonjr/mathts-matrix';
-import { denseOfSize, sparseOfSize } from '../factories/matrix-bridge.js';
+import { denseOfSize, sparseOfSize } from '../shared/matrix-bridge.js';
 import { isMatrix, isSparseMatrix } from '../utils/is.js';
 import { collectionSize, vectorMatrixEntries, type VectorMatrix } from './number-matrix.js';
 

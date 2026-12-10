@@ -30,7 +30,7 @@ import {
   subtract,
   zeros,
 } from '../src/index.js';
-import { BridgeSparseMatrix } from '../src/factories/matrix-bridge.js';
+import { BridgeSparseMatrix } from '../src/shared/matrix-bridge.js';
 
 type Bin = (a: unknown, b: unknown) => unknown;
 type Boxed = { size(): number[]; toArray(): unknown; storage?: () => string };
@@ -222,8 +222,8 @@ describe('S8 the class guard: one constructor, no size read from the result data
   // scope.ts holds `createDenseMatrix`, the constructor that the mathjs factories call with their
   // own `{ data, size }` storage object.
   const allowed = new Set([
-    'functions/src/factories/matrix-bridge.ts',
-    'functions/src/factories/scope.ts',
+    'functions/src/shared/matrix-bridge.ts',
+    'functions/src/shared/scope.ts',
   ]);
   it('no file under functions/src or compat/src but the two allowed calls `new BridgeDenseMatrix(`', () => {
     const hits = files

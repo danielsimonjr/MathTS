@@ -9,8 +9,8 @@
  */
 import { isBigNumber, isComplex, isDual, isFraction, mathTyped } from '@danielsimonjr/mathts-core';
 import { safeNumberType } from '../utils/number.js';
-import type { ConfigOptions } from '../core/config.js';
-import { factoryScope } from '../factories/scope.js';
+import type { ConfigOptions } from '../shared/config.js';
+import { factoryScope } from '../shared/scope.js';
 import { isNativeMatrix } from '@danielsimonjr/mathts-matrix';
 
 /** Human-readable label for a rejected operand in a `TypeError` message. */

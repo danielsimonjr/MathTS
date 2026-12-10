@@ -3,7 +3,7 @@
 
 // Re-export from local TypeScript definitions
 export type { TypedFunction } from './core/function/typed.js';
-export type { ConfigOptions } from './core/config.js';
+export type { ConfigOptions } from './shared/config.js';
 export type { MathTSInstance } from './core/create.js';
 
 // Re-export from the types declaration file for external types

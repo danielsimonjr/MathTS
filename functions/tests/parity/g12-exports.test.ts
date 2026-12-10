@@ -3,7 +3,7 @@ import * as functions from '../../src/index.js';
 import * as core from '@danielsimonjr/mathts-core';
 import * as mathjs from 'mathjs';
 import { factory_compatBridge } from '../../src/factories/index.js';
-import { factoryScope } from '../../src/factories/scope.js';
+import { factoryScope } from '../../src/shared/scope.js';
 import type { FactoryFunction } from '../../src/utils/factory.js';
 
 /**

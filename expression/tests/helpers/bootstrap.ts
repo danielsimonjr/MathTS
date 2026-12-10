@@ -8,7 +8,7 @@
  * borrow only the math *functions/constants* (add, sin, subset, size, …) from
  * the functions factory scope so that `_compile`/`_toTex` find real operations.
  */
-import { factoryScope } from '../../../functions/src/factories/scope.js';
+import { factoryScope } from '../../../functions/src/shared/scope.js';
 import * as activatedFactories from '../../../functions/src/factories/index.js';
 import * as typedFns from '../../../functions/src/typed/expression-eval-barrel.js';
 

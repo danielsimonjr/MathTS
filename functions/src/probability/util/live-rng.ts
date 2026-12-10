@@ -19,7 +19,7 @@
  * @packageDocumentation
  */
 import seedrandom from 'seedrandom';
-import { DEFAULT_CONFIG } from '../../core/config.js';
+import { DEFAULT_CONFIG } from '../../shared/config.js';
 
 /** A uniform generator on [0, 1). */
 export type Rng = () => number;

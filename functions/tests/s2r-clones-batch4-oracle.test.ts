@@ -17,7 +17,7 @@ import {
   factory_sum as sum,
   matrix,
 } from '../src/factories/index.js';
-import { factoryScope } from '../src/factories/scope.js';
+import { factoryScope } from '../src/shared/scope.js';
 import { print as typedPrint } from '../src/typed/string.js';
 import { Decimal } from '../src/type/local/Decimal.js';
 import { matrixFromVectorList, vectorLength } from '../src/matrix/from-vectors.js';

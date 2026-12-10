@@ -8,7 +8,7 @@
 
 import { describe, it, expect } from 'vitest';
 import { sparse, matrix, zeros, lusolve } from '../src/factories/index.js';
-import { BridgeSparseMatrix } from '../src/factories/matrix-bridge.js';
+import { BridgeSparseMatrix } from '../src/shared/matrix-bridge.js';
 
 const a3 = [
   [[1], [2]],

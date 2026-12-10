@@ -5,7 +5,7 @@ import { complexEquals } from '../utils/complex.js';
 import { createCompareUnits } from './compareUnits.js';
 
 import { TypedFunction, BigNumber, Complex, Fraction } from '../types.js';
-import { ConfigOptions } from '../core/config.js';
+import { ConfigOptions } from '../shared/config.js';
 
 const name = 'equalScalar';
 const dependencies = ['typed', 'config'];

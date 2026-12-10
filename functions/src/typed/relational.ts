@@ -38,7 +38,7 @@ import {
 import { isDenseMatrix, isSparseMatrix } from '../utils/is.js';
 import { isMatrix as isPublicMatrix } from '../utils/matrix-predicates.js';
 import { arraySize, broadcastArrays, broadcastSizes } from '../utils/array.js';
-import { denseOfSize } from '../factories/matrix-bridge.js';
+import { denseOfSize } from '../shared/matrix-bridge.js';
 import {
   tolEqualBigNumber,
   tolEqualComplex,

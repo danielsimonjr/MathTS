@@ -4,7 +4,7 @@ import { isPositiveNumber } from '../plain/number/index.js';
 import { nearlyEqual as bigNearlyEqual } from '../utils/bignumber/nearlyEqual.js';
 import { nearlyEqual } from '../utils/number.js';
 import type { TypedFunction } from '../core/function/typed.js';
-import type { ConfigOptions } from '../core/config.js';
+import type { ConfigOptions } from '../shared/config.js';
 
 // Type definitions for isPositive
 interface BigNumberType {

@@ -49,7 +49,7 @@ interface Scope {
 
 import { readJsonTypeTag } from '@danielsimonjr/mathts-core/internal';
 import type { BridgeMatrix } from '../typed/public-type-exports.js';
-import { factoryScope } from './scope.js';
+import { factoryScope } from '../shared/scope.js';
 import * as activatedFactories from './index.js';
 import * as typedFns from '../typed/expression-eval-barrel.js';
 import { matrixWithNumber, nativeRoundingResult } from '../typed/rounding-matrix-result.js';

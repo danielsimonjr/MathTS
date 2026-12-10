@@ -149,31 +149,8 @@
     "@danielsimonjr/mathts-matrix"
   ],
   "typedImportsFactories": [
-    "functions/src/typed/algebra.ts -> functions/src/factories/scope.ts",
-    "functions/src/typed/arithmetic.ts -> functions/src/factories/matrix-bridge.ts",
-    "functions/src/typed/arithmetic.ts -> functions/src/factories/scope.ts",
     "functions/src/typed/cas.ts -> functions/src/factories/evaluate.ts",
-    "functions/src/typed/cas.ts -> functions/src/factories/index.ts",
-    "functions/src/typed/complex-promotion.ts -> functions/src/factories/scope.ts",
-    "functions/src/typed/exact-counting.ts -> functions/src/factories/matrix-bridge.ts",
-    "functions/src/typed/factory-signatures.ts -> functions/src/factories/matrix-bridge.ts",
-    "functions/src/typed/factory-signatures.ts -> functions/src/factories/scope.ts",
-    "functions/src/typed/fraction-parts.ts -> functions/src/factories/sparse-adapter.ts",
-    "functions/src/typed/invalid-scalar-guards.ts -> functions/src/factories/scope.ts",
-    "functions/src/typed/matrix-ops.ts -> functions/src/factories/matrix-bridge.ts",
-    "functions/src/typed/matrix-ops.ts -> functions/src/factories/scope.ts",
-    "functions/src/typed/numeric-derivatives.ts -> functions/src/factories/matrix-bridge.ts",
-    "functions/src/typed/numeric.ts -> functions/src/factories/scope.ts",
-    "functions/src/typed/probability.ts -> functions/src/factories/matrix-bridge.ts",
-    "functions/src/typed/probability.ts -> functions/src/factories/sparse-adapter.ts",
-    "functions/src/typed/relational.ts -> functions/src/factories/matrix-bridge.ts",
-    "functions/src/typed/rounding-matrix-result.ts -> functions/src/factories/matrix-bridge.ts",
-    "functions/src/typed/rounding-matrix-result.ts -> functions/src/factories/sparse-adapter.ts",
-    "functions/src/typed/set.ts -> functions/src/factories/matrix-bridge.ts",
-    "functions/src/typed/sparse-product.ts -> functions/src/factories/matrix-bridge.ts",
-    "functions/src/typed/sparse-product.ts -> functions/src/factories/sparse-adapter.ts",
-    "functions/src/typed/special.ts -> functions/src/factories/scope.ts",
-    "functions/src/typed/vector-transform.ts -> functions/src/factories/matrix-bridge.ts"
+    "functions/src/typed/cas.ts -> functions/src/factories/index.ts"
   ],
   "factoriesImportsTyped": [
     "functions/src/factories/evaluate.ts -> functions/src/typed/expression-eval-barrel.ts",
@@ -184,8 +161,7 @@
     "functions/src/factories/index.ts -> functions/src/typed/matrix-ops.ts",
     "functions/src/factories/index.ts -> functions/src/typed/probability.ts",
     "functions/src/factories/index.ts -> functions/src/typed/public-type-exports.ts",
-    "functions/src/factories/index.ts -> functions/src/typed/set.ts",
-    "functions/src/factories/scope.ts -> functions/src/typed/typed-bridge.ts"
+    "functions/src/factories/index.ts -> functions/src/typed/set.ts"
   ],
   "sharedImportsLayer": [],
   "nativeImportsFactories": []

@@ -1,5 +1,5 @@
 import { clone, deepExtend } from '../../utils/object.js';
-import { DEFAULT_CONFIG, type ConfigOptions as CoreConfigOptions } from '../config.js';
+import { DEFAULT_CONFIG, type ConfigOptions as CoreConfigOptions } from '../../shared/config.js';
 
 export const MATRIX_OPTIONS = ['Matrix', 'Array'] as const; // valid values for option matrix
 export const NUMBER_OPTIONS = ['number', 'BigNumber', 'bigint', 'Fraction'] as const; // valid values for option number

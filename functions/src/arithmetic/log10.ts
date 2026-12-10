@@ -3,7 +3,7 @@ import { promoteLogarithm } from '../utils/bigint.js';
 import { deepMap } from '../utils/collection.js';
 import { factory } from '../utils/factory.js';
 import type { TypedFunction } from '../core/function/typed.js';
-import type { ConfigOptions } from '../core/config.js';
+import type { ConfigOptions } from '../shared/config.js';
 
 // Type definitions for log10
 interface ComplexType {

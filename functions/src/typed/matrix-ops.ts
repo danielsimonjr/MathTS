@@ -41,7 +41,7 @@ import {
   transposeNestedArray as transpose,
 } from '@danielsimonjr/mathts-matrix';
 import { mathTyped, BigNumber, Complex, Fraction } from '@danielsimonjr/mathts-core';
-import { factoryScope } from '../factories/scope.js';
+import { factoryScope } from '../shared/scope.js';
 import {
   collectionSize,
   isNumberMatrix,
@@ -50,7 +50,7 @@ import {
   type SparseLike,
 } from './number-matrix.js';
 import { arraySize } from '../utils/array.js';
-import { denseOfSize, sparseOfSize } from '../factories/matrix-bridge.js';
+import { denseOfSize, sparseOfSize } from '../shared/matrix-bridge.js';
 import { notSquareError } from '@danielsimonjr/mathts-core/internal';
 
 // =============================================================================

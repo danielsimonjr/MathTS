@@ -2,7 +2,7 @@ import { isBigNumber } from '../utils/is.js';
 import { factory } from '../utils/factory.js';
 
 import type { TypedFunction, Matrix, BigNumber, Complex, Unit } from '../types.js';
-import type { ConfigOptions } from '../core/config.js';
+import type { ConfigOptions } from '../shared/config.js';
 
 /** Rotation angle scalar */
 type Scalar = number | BigNumber | Complex | Unit;

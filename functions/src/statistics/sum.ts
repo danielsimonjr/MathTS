@@ -5,7 +5,7 @@ import { selectedReductionNumberParser } from '../utils/parseNumber.js';
 import { improveErrorMessage } from './utils/improveErrorMessage.js';
 import { rejectMisusedIndexedSum } from './sum-indexed-guard.js';
 import type { TypedFunction } from '../core/function/typed.js';
-import type { ConfigOptions } from '../core/config.js';
+import type { ConfigOptions } from '../shared/config.js';
 
 // Minimum array length for WASM to be beneficial
 

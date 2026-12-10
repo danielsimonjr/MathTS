@@ -25,7 +25,7 @@ import {
   squareOrder,
   type SparseLike,
 } from './number-matrix.js';
-import { factoryScope } from '../factories/scope.js';
+import { factoryScope } from '../shared/scope.js';
 import {
   mathTyped,
   Complex,
@@ -99,7 +99,7 @@ import {
   boxedOfNative,
   denseOfSize,
   sparseOfSize,
-} from '../factories/matrix-bridge.js';
+} from '../shared/matrix-bridge.js';
 import { createSelectedAdd } from '../arithmetic/selectedAdd.js';
 import { createCompatSubtract } from '../arithmetic/subtract.js';
 import { createSelectedMultiply } from '../arithmetic/selectedMultiply.js';

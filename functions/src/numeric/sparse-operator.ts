@@ -1,6 +1,6 @@
 import { isSparseMatrix as isNativeSparse } from '@danielsimonjr/mathts-matrix';
 import { isSparseMatrix as isBoxedSparse } from '../utils/is.js';
-import type { BridgeSparseMatrix } from '../factories/matrix-bridge.js';
+import type { BridgeSparseMatrix } from '../shared/matrix-bridge.js';
 
 /** Read native sparse entries once for repeated matrix-vector multiplication and optional Jacobi scaling. */
 export function sparseOperator(name: string, input: unknown, n: number, readDiagonal = false) {

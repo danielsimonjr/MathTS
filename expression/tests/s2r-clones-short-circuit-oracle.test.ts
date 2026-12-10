@@ -3,7 +3,7 @@
  */
 import { describe, it, expect } from 'vitest';
 import { evaluate } from '../../functions/src/factories/evaluate.js';
-import { factoryScope } from '../../functions/src/factories/scope.js';
+import { factoryScope } from '../../functions/src/shared/scope.js';
 
 const and = factoryScope.and as (a: unknown, b: unknown) => unknown;
 const or = factoryScope.or as (a: unknown, b: unknown) => unknown;
