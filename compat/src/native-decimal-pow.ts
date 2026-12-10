@@ -157,7 +157,8 @@ export function nativeDecimalPow(
   base: string,
   exponent: string,
   precision: number,
-  rounding: number
+  rounding: number,
+  allowInt = false
 ): string | undefined {
   if (!Number.isInteger(precision) || precision < 1 || precision > PRECISION_LIMIT) {
     return undefined;
@@ -165,36 +166,38 @@ export function nativeDecimalPow(
   if (!Number.isInteger(rounding) || rounding < 0 || rounding > 8) return undefined;
   const x = parseDecimal(base);
   const y = parseDecimal(exponent);
-  if (!x || x.negative || !y || y.scale >= 0) return undefined;
+  if (!x || x.negative || !y || (!allowInt && y.scale >= 0) || y.scale > 1000) return undefined;
   if (x.coefficient === 1n && x.scale === 0) return undefined;
 
-  // Estimate |log10(result)| and |y| in binary64 to size the working width.
   const xOrder = x.scale + x.digits;
-  const yValue = Number(`${y.coefficient}e${y.scale}`);
-  const yMagnitude = Number.isFinite(yValue) ? yValue : Infinity;
-  const orderEstimate = yMagnitude * (Math.abs(xOrder) + 1);
-  if (!(orderEstimate <= ORDER_LIMIT)) return undefined;
+  const yVal = Number(`${y.coefficient}e${y.scale}`);
+  const yMag = Number.isFinite(yVal) ? yVal : Infinity;
+  const xNum = Number(base);
+  const ordEst =
+    yMag *
+    (Number.isFinite(xNum) && xNum > 0
+      ? (xNum === 1 ? 0 : Math.abs(Math.log10(xNum))) + 1e-14
+      : Math.abs(xOrder) + 1);
+  if (!(ordEst <= ORDER_LIMIT)) return undefined;
 
-  const targetBits = Math.ceil((precision + EXTRA_DIGITS + 2) * LOG2_10);
-  const yBits = Math.ceil(Math.log2(yMagnitude + 2));
-  const scaleBits = Math.ceil(Math.log2(Math.abs(x.scale) + x.digits * LOG2_10 + 2));
-  const orderBits = Math.ceil(Math.log2(orderEstimate + 2));
-  const base0 = targetBits + 48 + yBits + scaleBits + orderBits;
-  const lnHalvings = logHalvings(base0);
-  const exHalvings = expHalvings(base0);
-  const w = base0 + lnHalvings + exHalvings;
+  const base0 =
+    Math.ceil((precision + EXTRA_DIGITS + 2) * LOG2_10) +
+    48 +
+    Math.ceil(Math.log2(yMag + 2)) +
+    Math.ceil(Math.log2(Math.abs(x.scale) + x.digits * LOG2_10 + 2)) +
+    Math.ceil(Math.log2(ordEst + 2));
+  const lnH = logHalvings(base0);
+  const exH = expHalvings(base0);
+  const w = base0 + lnH + exH;
   const shift = BigInt(w);
   const { ln2, ln10 } = logConstants(w);
 
-  // ln(x) = j ln 2 + ln(c / 2^j) + scale ln 10, with 1 <= c / 2^j < 2.
   const j = bitLength(x.coefficient) - 1;
   const unit = j <= w ? x.coefficient << BigInt(w - j) : x.coefficient >> BigInt(j - w);
-  const lnX = BigInt(j) * ln2 + lnUnit(unit, w, lnHalvings) + BigInt(x.scale) * ln10;
+  const lnX = BigInt(j) * ln2 + lnUnit(unit, w, lnH) + BigInt(x.scale) * ln10;
 
-  // z = y ln(x) = n ln 10 + r, 0 <= r < ln 10
-  const scaled = y.coefficient * lnX;
-  const divisor = 10n ** BigInt(-y.scale);
-  let z = scaled / divisor;
+  const scaled = y.scale >= 0 ? y.coefficient * 10n ** BigInt(y.scale) * lnX : y.coefficient * lnX;
+  let z = y.scale >= 0 ? scaled : scaled / 10n ** BigInt(-y.scale);
   if (y.negative) z = -z;
   let n = z / ln10;
   let r = z - n * ln10;
@@ -204,20 +207,14 @@ export function nativeDecimalPow(
   }
   if (n > BigInt(ORDER_LIMIT) || n < -BigInt(ORDER_LIMIT)) return undefined;
 
-  // result = exp(r) * 10^n, 1 <= exp(r) < 10 up to the approximation error
-  const e = expFixed(r, w, exHalvings);
-  const digitsWanted = precision + EXTRA_DIGITS;
-  const approx = (e * 10n ** BigInt(digitsWanted)) >> shift;
-  const text = approx.toString();
+  const e = expFixed(r, w, exH);
+  const want = precision + EXTRA_DIGITS;
+  const text = ((e * 10n ** BigInt(want)) >> shift).toString();
   const dropped = text.length - precision;
   if (dropped < 15) return undefined;
   const guard = Number(text.slice(precision, precision + 5));
-  // Decline within ten units of any boundary of any mode: exact or near-exact values, half-way
-  // values, and the digits that would make Decimal retry at a higher precision.
   if (guard <= 10 || guard >= 99990 || (guard >= 49990 && guard <= 50010)) return undefined;
   let lead = BigInt(text.slice(0, precision));
-  // The value is positive, so CEIL rounds as UP and FLOOR as DOWN; no tie can occur.
-  const up = rounding >= 4 ? guard >= 50000 : rounding === 0 || rounding === 2;
-  if (up) lead += 1n;
-  return `${lead}e${BigInt(dropped - digitsWanted) + n}`;
+  if (rounding >= 4 ? guard >= 50000 : rounding === 0 || rounding === 2) lead += 1n;
+  return `${lead}e${BigInt(dropped - want) + n}`;
 }
