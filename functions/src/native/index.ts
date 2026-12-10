@@ -336,3 +336,86 @@ export type { StateSpace, DiscretizeMethod, BiquadCoefficients } from './signal/
 
 export { dtw } from './signal/dtw.js';
 export type { DtwOptions, DtwResult } from './signal/dtw.js';
+
+export { haversine, EARTH_RADIUS_KM, slerp } from './geometry-extra.js';
+
+export {
+  quaternionMultiply,
+  quaternionConjugate,
+  quaternionNormalize,
+  quaternionInverse,
+  quaternionFromAxisAngle,
+  quaternionRotate,
+  quaternionToRotationMatrix,
+  quaternionSlerp,
+  quaternionToEuler,
+  quaternionLog,
+  quaternionExp,
+  quaternionPow,
+  quaternionToAxisAngle,
+  quaternionFromRotationMatrix,
+  quaternionFromEuler,
+} from './geometry/quaternion.js';
+
+export * from './geometry/kernels.generated.js';
+export * from './geometry/sym3.js';
+export * from './geometry/mat4.js';
+export * from './geometry/frustum.js';
+
+export {
+  boundingBox,
+  procrustes,
+  kdTreeKNN,
+  kdTreeRadius,
+  setIsSuperset,
+  setEqual,
+  setDisjoint,
+} from './geometry/geometry-extra.js';
+export type { ProcrustesResult } from './geometry/geometry-extra.js';
+
+export {
+  rayTriangleIntersect,
+  rayPlaneIntersect,
+  segmentSegmentClosest,
+} from './geometry/intersect3d.js';
+export type { RayHit, SegmentClosestResult } from './geometry/intersect3d.js';
+
+export { convexHull } from './geometry/hull.js';
+export type { ConvexHullResult } from './geometry/hull.js';
+export { delaunay } from './geometry/delaunay.js';
+export type { DelaunayResult } from './geometry/delaunay.js';
+export { voronoi } from './geometry/voronoi.js';
+export type { VoronoiResult } from './geometry/voronoi.js';
+export { alphaShape } from './geometry/alpha-shape.js';
+export type { AlphaShapeResult } from './geometry/alpha-shape.js';
+export { sphericalVoronoi } from './geometry/spherical-voronoi.js';
+export type { SphericalVoronoiResult } from './geometry/spherical-voronoi.js';
+export { halfspaceIntersection } from './geometry/halfspace-intersection.js';
+export type { HalfspaceIntersectionResult } from './geometry/halfspace-intersection.js';
+export { massProperties, MASS_PROPERTY_SHAPES } from './geometry/mass-properties.js';
+export type {
+  MassProperties2D,
+  MassProperties3D,
+  MassPropertyShape,
+  MassPropertyShapeRecord,
+} from './geometry/mass-properties.js';
+
+export {
+  orient2D,
+  orient3D,
+  inCircle,
+  pointInTriangle,
+  barycentricCoordinates,
+  polygonIsConvex,
+} from './geometry/predicates.js';
+export { polygonClip, minkowskiSum, earClipping } from './geometry/polygon-ops.js';
+export {
+  douglasPeucker,
+  hausdorffDistance,
+  frechetDistance,
+  closestPair,
+  minimumEnclosingCircle,
+  catmullRom,
+  arcLength,
+  curvature,
+} from './geometry/curves.js';

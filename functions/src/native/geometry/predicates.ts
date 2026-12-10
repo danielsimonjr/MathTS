@@ -6,9 +6,9 @@
  */
 
 import { mathTyped } from '@danielsimonjr/mathts-core';
-import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
-import { numberVector, type VectorMatrix } from '../typed/number-matrix.js';
-import { matrixVector, vectorResult, type OutputMatrix } from '../typed/vector-transform.js';
+import { nativeMatrixRows, type NativeMatrixInput } from '../../matrix/native-matrix-rows.js';
+import { numberVector, type VectorMatrix } from '../../typed/number-matrix.js';
+import { matrixVector, vectorResult, type OutputMatrix } from '../../typed/vector-transform.js';
 
 /** A point as [x, y] (2D) or [x, y, z] (3D). */
 export type Pt = readonly number[];

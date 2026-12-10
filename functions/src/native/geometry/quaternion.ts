@@ -4,9 +4,9 @@ import {
   type OutputMatrix,
   unaryVectorTransform,
   binaryVectorTransform,
-} from '../typed/vector-transform.js';
-import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
-import { vectorMatrixEntries, type VectorMatrix } from '../typed/number-matrix.js';
+} from '../../typed/vector-transform.js';
+import { nativeMatrixRows, type NativeMatrixInput } from '../../matrix/native-matrix-rows.js';
+import { vectorMatrixEntries, type VectorMatrix } from '../../typed/number-matrix.js';
 import { mathTyped, SQUARES_SAFE_MIN } from '@danielsimonjr/mathts-core';
 /**
  * Quaternion algebra and rotation conversions. This module is the one

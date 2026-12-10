@@ -8,8 +8,8 @@
  * @packageDocumentation
  */
 import { mathTyped } from '@danielsimonjr/mathts-core';
-import { matrixVector } from '../typed/vector-transform.js';
-import { vectorMatrixEntries, type VectorMatrix } from '../typed/number-matrix.js';
+import { matrixVector } from '../../typed/vector-transform.js';
+import { vectorMatrixEntries, type VectorMatrix } from '../../typed/number-matrix.js';
 
 type PointInput = readonly number[] | VectorMatrix;
 

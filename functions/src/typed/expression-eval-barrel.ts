@@ -115,13 +115,13 @@ export { workerKernel } from './worker-kernels.js';
 // Geometry functions (pure math)
 export * from './geometry.js';
 export { knnClassify, knnRegress } from '../ml/dbscan-knn.js';
-export { slerp } from '../geometry-extra.js';
+export { slerp } from '../native/geometry-extra.js';
 export {
   rayTriangleIntersect,
   rayPlaneIntersect,
   segmentSegmentClosest,
-} from '../geometry/intersect3d.js';
-export { kdTreeKNN, kdTreeRadius } from '../geometry/geometry-extra.js';
+} from '../native/geometry/intersect3d.js';
+export { kdTreeKNN, kdTreeRadius } from '../native/geometry/geometry-extra.js';
 export {
   orient2D,
   orient3D,
@@ -129,7 +129,7 @@ export {
   barycentricCoordinates,
   pointInTriangle,
   polygonIsConvex,
-} from '../geometry/predicates.js';
+} from '../native/geometry/predicates.js';
 export {
   quaternionToAxisAngle,
   quaternionFromRotationMatrix,
@@ -146,7 +146,7 @@ export {
   quaternionExp,
   quaternionPow,
   quaternionFromEuler,
-} from '../geometry/quaternion.js';
+} from '../native/geometry/quaternion.js';
 
 export { fftshift, ifftshift, rfft, irfft } from '../signal/fft-helpers.js';
 
@@ -324,7 +324,7 @@ export {
 } from '../graph/community-coloring.js';
 export { spectralClustering, kmeans } from '../clustering-extra.js';
 export { dbscan } from '../ml/dbscan-knn.js';
-export { voronoi } from '../geometry/voronoi.js';
+export { voronoi } from '../native/geometry/voronoi.js';
 export {
   spearman,
   kendallTau,
@@ -335,12 +335,12 @@ export {
   kendallTauTest,
 } from '../descriptive-stats.js';
 export { linearRegression } from '../native/stats/regression-extra.js';
-export { halfspaceIntersection } from '../geometry/halfspace-intersection.js';
-export { convexHull } from '../geometry/hull.js';
-export { delaunay } from '../geometry/delaunay.js';
-export { alphaShape } from '../geometry/alpha-shape.js';
-export { sphericalVoronoi } from '../geometry/spherical-voronoi.js';
-export { boundingBox, procrustes } from '../geometry/geometry-extra.js';
+export { halfspaceIntersection } from '../native/geometry/halfspace-intersection.js';
+export { convexHull } from '../native/geometry/hull.js';
+export { delaunay } from '../native/geometry/delaunay.js';
+export { alphaShape } from '../native/geometry/alpha-shape.js';
+export { sphericalVoronoi } from '../native/geometry/spherical-voronoi.js';
+export { boundingBox, procrustes } from '../native/geometry/geometry-extra.js';
 export { fisherExact } from '../native/stats/hypothesis-extra.js';
 export { chi2Contingency } from '../native/stats/inference-extra.js';
 export { cochranQ, mcnemar } from '../native/stats/inference-extra2.js';

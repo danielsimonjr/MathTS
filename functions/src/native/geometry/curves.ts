@@ -5,8 +5,8 @@
  * closest pair (divide and conquer), minimum enclosing circle (Welzl), Catmull-Rom
  * splines, arc length and curvature of parametric planar curves.
  */
-import { distance2D, distancePointToLine2D } from '../typed/geometry.js';
-import { quad } from '../native/numeric/adaptive-quad.js';
+import { distance2D, distancePointToLine2D } from '../../typed/geometry.js';
+import { quad } from '../numeric/adaptive-quad.js';
 
 /** A planar point [x, y]. */
 import type { Pt } from './predicates.js';

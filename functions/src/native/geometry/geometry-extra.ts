@@ -6,11 +6,11 @@
  * @packageDocumentation
  */
 import { mathTyped } from '@danielsimonjr/mathts-core';
-import { matrixVector, vectorResult, type OutputMatrix } from '../typed/vector-transform.js';
-import { vectorMatrixEntries, type VectorMatrix } from '../typed/number-matrix.js';
-import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
+import { matrixVector, vectorResult, type OutputMatrix } from '../../typed/vector-transform.js';
+import { vectorMatrixEntries, type VectorMatrix } from '../../typed/number-matrix.js';
+import { nativeMatrixRows, type NativeMatrixInput } from '../../matrix/native-matrix-rows.js';
 import { matMul, svd } from '@danielsimonjr/mathts-matrix';
-import { rankNearest } from '../ml/dbscan-knn.js';
+import { rankNearest } from '../../ml/dbscan-knn.js';
 
 // =============================================================================
 // Bounding box
@@ -195,4 +195,4 @@ function kdTreeRadiusValue(points: number[][], query: number[], r: number): numb
   return result;
 }
 
-export { setIsSuperset, setEqual, setDisjoint } from '../typed/set.js';
+export { setIsSuperset, setEqual, setDisjoint } from '../../typed/set.js';

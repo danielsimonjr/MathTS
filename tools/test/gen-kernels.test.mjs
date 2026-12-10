@@ -9,7 +9,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const SCRIPT = join(ROOT, 'functions/scripts/gen-kernels.mjs');
-const GENERATED = join(ROOT, 'functions/src/geometry/kernels.generated.ts');
+const GENERATED = join(ROOT, 'functions/src/native/geometry/kernels.generated.ts');
 
 function run(script, args) {
   return spawnSync(process.execPath, [script, ...args], { encoding: 'utf8' });
@@ -19,13 +19,13 @@ function run(script, args) {
 function sandbox() {
   const dir = mkdtempSync(join(tmpdir(), 'gen-kernels-'));
   mkdirSync(join(dir, 'scripts'));
-  mkdirSync(join(dir, 'src/geometry'), { recursive: true });
+  mkdirSync(join(dir, 'src/native/geometry'), { recursive: true });
   cpSync(SCRIPT, join(dir, 'scripts/gen-kernels.mjs'));
-  cpSync(GENERATED, join(dir, 'src/geometry/kernels.generated.ts'));
+  cpSync(GENERATED, join(dir, 'src/native/geometry/kernels.generated.ts'));
   return {
     dir,
     script: join(dir, 'scripts/gen-kernels.mjs'),
-    generated: join(dir, 'src/geometry/kernels.generated.ts'),
+    generated: join(dir, 'src/native/geometry/kernels.generated.ts'),
   };
 }
 
