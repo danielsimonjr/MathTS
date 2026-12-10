@@ -1,4 +1,3 @@
-import { Decimal } from 'decimal.js';
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions';
 import {
   BigNumber as NativeBigNumber,
@@ -230,7 +229,7 @@ class CompatBigNumber extends NativeBigNumber {
 
   /** Sum Decimal values and round the final result at the constructor precision. */
   static sum(...values: DecimalInput[]): CompatBigNumber {
-    return new this(factory_compatBridge.sumDecimal(this, values, Decimal));
+    return new this(factory_compatBridge.sumDecimal(this, values));
   }
 
   /** Subtract two operands with Decimal's signed-zero convention. */
