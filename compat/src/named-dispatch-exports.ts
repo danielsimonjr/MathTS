@@ -189,7 +189,7 @@ export const namedZeros: typeof import('./shims.js').zeros = /* #__PURE__ */ for
 const forwardedMod: Reexports['mod'] = /* #__PURE__ */ forward('mod');
 const forwardedPow: Arithmetic.CompatTypedArithmetic = /* #__PURE__ */ forward('pow');
 const forwardedSqrt: Arithmetic.CompatSqrt = /* #__PURE__ */ forward('sqrt');
-const forwardedCbrt: Reexports['cbrt'] = /* #__PURE__ */ forward('cbrt');
+const forwardedCbrt: Arithmetic.CompatCbrt = /* #__PURE__ */ forward('cbrt');
 const forwardedNthRoot: Reexports['nthRoot'] = /* #__PURE__ */ forward('nthRoot');
 const forwardedExp: Arithmetic.CompatExp = /* #__PURE__ */ forward('exp');
 const forwardedExpm1: Reexports['expm1'] = /* #__PURE__ */ forward('expm1');
@@ -204,7 +204,7 @@ export const namedNumeric: Reexports['numeric'] = /* #__PURE__ */ forward('numer
 
 const forwardedSign: Reexports['sign'] = /* #__PURE__ */ forward('sign');
 const forwardedSquare: Reexports['square'] = /* #__PURE__ */ forward('square');
-const forwardedCube: Reexports['cube'] = /* #__PURE__ */ forward('cube');
+const forwardedCube: Arithmetic.CompatCube = /* #__PURE__ */ forward('cube');
 const forwardedUnaryMinus: Reexports['unaryMinus'] = /* #__PURE__ */ forward('unaryMinus');
 const forwardedUnaryPlus: Reexports['unaryPlus'] = /* #__PURE__ */ forward('unaryPlus');
 const forwardedCeil: Arithmetic.CompatRounding = /* #__PURE__ */ forward('ceil');
