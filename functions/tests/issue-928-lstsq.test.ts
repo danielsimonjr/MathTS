@@ -1,7 +1,8 @@
 import { describe, it, expect } from 'vitest';
 // Issue #928: lstsq (QR least squares) must be exported, and the rectangular
 // lsolve error must name it. Imported by package name (built dist).
-import { lsolve, pinv, lstsq } from '@danielsimonjr/mathts-functions';
+import { lsolve, pinv } from '@danielsimonjr/mathts-functions';
+import { lstsq } from '@danielsimonjr/mathts-matrix';
 
 function applyRows(A: number[][], x: number[]): number[] {
   return A.map((row) => row.reduce((s, a, j) => s + a * x[j], 0));

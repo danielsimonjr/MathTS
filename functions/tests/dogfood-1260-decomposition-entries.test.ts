@@ -1,11 +1,14 @@
 /**
- * Entries of a nested array through the matrix decompositions that `@danielsimonjr/mathts-functions`
- * re-exports (code review F1 of batch A2). The matrix reader converts each entry by the implicit
+ * Entries of a nested array through the matrix decompositions of `@danielsimonjr/mathts-matrix`
+ * (formerly re-exported by `@danielsimonjr/mathts-functions`) (code review F1 of batch A2). The matrix reader converts each entry by the implicit
  * rule of mathjs (`implicitNumber`, #1003): a string that is not a number throws the `Error` of the
  * typed conversion, an object throws a `TypeError`, and `true` and a numeric string convert.
  */
 import { describe, it, expect } from 'vitest';
-import * as math from '../src/index.js';
+import * as matrixPkg from '@danielsimonjr/mathts-matrix';
+import { qr } from '../src/index.js';
+
+const math = { ...matrixPkg, qr };
 
 type Call = (a: unknown) => unknown;
 const SURFACES: Record<string, Call> = {

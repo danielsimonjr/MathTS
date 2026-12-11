@@ -23,7 +23,7 @@ Where a name exists in both layers (`add`, `multiply`, `sin`, …) the typed
 implementation is the public export. A subset of factory shadows are also exported
 under a `factory_` prefix (for example `factory_sin`); there is no `factory_add`.
 
-**Coverage**: the [export index](#complete-export-index) below lists **1439** exports
+**Coverage**: the [export index](#complete-export-index) below lists **1429** exports
 (incl. 53 CODATA names — see [Physical Constants](#physical-constants) — and 8
 type-conversion helpers in the generated index). The
 complete, always-current export list is the [export index](#complete-export-index)
@@ -1179,7 +1179,6 @@ points.
 | `det(A)`                           | Determinant                                                                                    |
 | `inv(A)`                           | Matrix inverse                                                                                 |
 | `pinv(A)`                          | Moore–Penrose pseudoinverse                                                                    |
-| `svd(A)`                           | Full singular value decomposition — `{ U, S, V, rank }`, `S` descending                        |
 | `transpose(A)`                     | Transpose                                                                                      |
 | `ctranspose(A)`                    | Conjugate (Hermitian) transpose                                                                |
 | `eigs(A)`                          | Eigenvalues and eigenvectors                                                                   |
@@ -1633,19 +1632,16 @@ the CPU implementation rather than rejecting.
 
 ### Rank-revealing, QR-family & eigen helpers
 
-| Function                                            | Description                                                                                                                                                                                 | Types                | Accel |
-| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------- | ----- |
-| `qrPivoted(A[, { tolerance }])`                     | Column-pivoted rank-revealing QR: `{ Q, R, P, rank }` with `A[:, P] = Q·R`; `rank` counts `\|R_ii\| > tolerance·\|R_00\|` (default 1e-10)                                                   | DenseMatrix          | —     |
-| `lq(A)` `rq(A)` `ql(A)`                             | QR-family variants built from reduced QR: `A = L·Q` (`L` lower, `Q` has orthonormal rows), `A = R·Q` (`R` upper, orthonormal rows), `A = Q·L` (orthonormal columns, `L` lower)              | DenseMatrix          | —     |
-| `condest(A[, p])`                                   | Hager/Higham **estimate** of the 1-norm condition number `‖A‖₁·‖A⁻¹‖₁` without forming `A⁻¹` (a close lower bound; exact `cond` uses a full SVD); square input, only `p = 1` is implemented | DenseMatrix          | —     |
-| `eigvals(A[, opts])`                                | Eigenvalues only, as `{ re, im }` pairs (skips the eigenvector computation)                                                                                                                 | number[][]           | —     |
-| `powerIteration(A[, { maxIterations, tolerance }])` | Dominant eigenpair `{ value, vector }` (defaults 1000 iterations, 1e-12)                                                                                                                    | number[][]           | —     |
-| `matrixPinv(A[, { rcond }])`                        | Moore–Penrose pseudoinverse via SVD with `rcond·max(S)` thresholding; the matrix package's routine under a non-colliding name (the typed pinv also accepts nested arrays)                   | DenseMatrix          | —     |
-| `subspaceAngles(A, B)`                              | Principal angles between the column spaces of `A` and `B` in radians, **descending** like `scipy.linalg.subspace_angles`; small angles keep full relative accuracy                          | number[][]           | —     |
-| `signm(A[, { tol, maxIter }])`                      | Matrix sign function by determinant-scaled Newton iteration `X ← (μX + (μX)⁻¹)/2`                                                                                                           | number[][]           | —     |
-| `fractionalMatrixPower(A, t)`                       | `A^t = expm(t·logm(A))` for real `t` (principal logarithm required); integer `t` is exact repeated multiplication                                                                           | number[][]           | —     |
-| `choleskyUpdate(L, x)` `choleskyDowndate(L, x)`     | Rank-1 update / downdate of a lower Cholesky factor: factor of `L·Lᵀ + x·xᵀ` / `L·Lᵀ − x·xᵀ`; downdate throws `RangeError` if the result is not positive definite                           | number[][], number[] | —     |
-| `lstsq(A, b)`                                       | Least-squares solution of `A x ≈ b` for any shape of `A` (pivoted Householder QR); rank-deficient or wide systems give the minimum-norm solution, as NumPy `lstsq`                          | number[][]           | —     |
+`svd`, `qrPivoted`, `lq`, `rq`, `ql`, `condest`, `eigvals`, `powerIteration`, `matrixPinv` and
+`lstsq` are exported by `@danielsimonjr/mathts-matrix` (see `docs/api/matrix.md`); `functions` no
+longer re-exports them.
+
+| Function                                        | Description                                                                                                                                                        | Types                | Accel |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------- | ----- |
+| `subspaceAngles(A, B)`                          | Principal angles between the column spaces of `A` and `B` in radians, **descending** like `scipy.linalg.subspace_angles`; small angles keep full relative accuracy | number[][]           | —     |
+| `signm(A[, { tol, maxIter }])`                  | Matrix sign function by determinant-scaled Newton iteration `X ← (μX + (μX)⁻¹)/2`                                                                                  | number[][]           | —     |
+| `fractionalMatrixPower(A, t)`                   | `A^t = expm(t·logm(A))` for real `t` (principal logarithm required); integer `t` is exact repeated multiplication                                                  | number[][]           | —     |
+| `choleskyUpdate(L, x)` `choleskyDowndate(L, x)` | Rank-1 update / downdate of a lower Cholesky factor: factor of `L·Lᵀ + x·xᵀ` / `L·Lᵀ − x·xᵀ`; downdate throws `RangeError` if the result is not positive definite  | number[][], number[] | —     |
 
 ### Details
 
@@ -3388,7 +3384,7 @@ await terminatePool();
 
 > **Generated** — do not edit by hand. Run `npm run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (1439 exports).
+> `@danielsimonjr/mathts-functions` (1429 exports).
 
 ### Functions by category
 
@@ -3900,7 +3896,7 @@ await terminatePool();
 `wishartSample`
 `zipfPMF`
 
-**Linear Algebra** (123):
+**Linear Algebra** (111):
 `bicgstab`
 `blockDiag`
 `care`
@@ -3911,8 +3907,6 @@ await terminatePool();
 `choleskyUpdate`
 `circulant`
 `companion`
-`cond`
-`condest`
 `cosm`
 `cross`
 `csAmd`
@@ -3931,7 +3925,6 @@ await terminatePool();
 `dlyap`
 `eigs`
 `eigsh`
-`eigvals`
 `elementwiseChainGpuDispatch`
 `elementwiseChainReduceGpuDispatch`
 `enableGpu`
@@ -3967,17 +3960,14 @@ await terminatePool();
 `linsolve`
 `logdet`
 `lowRankApprox`
-`lq`
 `lsolve`
 `lsolveAll`
-`lstsq`
 `lup`
 `lusolve`
 `lyap`
 `matrixExpm`
 `matrixLog`
 `matrixLogm`
-`matrixPinv`
 `matrixRank`
 `matrixSqrtm`
 `minres`
@@ -3989,12 +3979,8 @@ await terminatePool();
 `pascalMatrix`
 `pinv`
 `polarDecomposition`
-`powerIteration`
-`ql`
 `qr`
-`qrPivoted`
 `qz`
-`rank`
 `rationalNullspace`
 `reduce`
 `resetGpuElementwise`
@@ -4002,7 +3988,6 @@ await terminatePool();
 `rotate`
 `rotationMatrix`
 `rowReduce`
-`rq`
 `schur`
 `signm`
 `singularValues`
@@ -4011,7 +3996,6 @@ await terminatePool();
 `solveBanded`
 `sqrtm`
 `subspaceAngles`
-`svd`
 `svds`
 `sylvester`
 `thomasSolve`
@@ -4202,8 +4186,9 @@ await terminatePool();
 `powerfit`
 `rbfInterpolate`
 
-**Numerical Methods** (47):
+**Numerical Methods** (49):
 `bfgs`
+`cond`
 `derivativeAt`
 `differentialEvolution`
 `eventDetection`
@@ -4236,6 +4221,7 @@ await terminatePool();
 `odeAdaptiveStep`
 `propagateUncertainty`
 `quadprog`
+`rank`
 `residue`
 `ridders`
 `root`

@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { svd, orth } from '../src/index.js';
+import { svd } from '@danielsimonjr/mathts-matrix';
+import { orth } from '../src/index.js';
 
 describe('svd + orth exposed on functions', () => {
   it('svd(diag(1,2,3)).S = [3,2,1]', () => {
