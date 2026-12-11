@@ -2503,16 +2503,26 @@ const roundRatio = (n: bigint, d: bigint): bigint => {
   return neg ? -q : q;
 };
 
+/** An array of bigints, nested to the depth of the converted array. */
+type BigintArray = bigint[] | BigintArray[];
+
+/** A matrix of bigints, as `bigint` returns for a matrix input. */
+interface BigintMatrix extends BridgeMatrix {
+  toArray(): BigintArray;
+  valueOf(): BigintArray;
+  clone(): BigintMatrix;
+}
+
 /**
  * Convert a value to a bigint. A non-integer rounds to the nearest integer, half away from
  * zero, as mathjs does. A BigNumber and a Fraction convert exactly, with no float step.
  * An array or a matrix converts element-wise.
  */
-export function bigint(x: DenseMatrix | SparseMatrix | BridgeMatrix): BridgeMatrix;
+export function bigint(x: DenseMatrix | SparseMatrix | BridgeMatrix): BigintMatrix;
 export function bigint(
   x?: number | string | boolean | bigint | null | CoreBigNumber | CoreFraction
 ): bigint;
-export function bigint(x: readonly unknown[]): unknown[];
+export function bigint(x: readonly unknown[]): BigintArray;
 export function bigint(x: unknown): unknown;
 export function bigint(x?: unknown): unknown {
   if (x === undefined || x === null) return 0n;
