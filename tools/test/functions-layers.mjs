@@ -19,6 +19,9 @@
  *     members of its layer, so a target outside the directory would escape that
  *     layer's import rules.
  *
+ * `functions/types/*.d.ts` is outside `src/` and so outside the graph; every layer
+ * may import it type-only (see `functions/ARCHITECTURE.md`).
+ *
  * Modes:
  *   - default: compares against `docs/Architecture/functions-layers-baseline.json`
  *     and fails only on NEW violations not in the baseline.
