@@ -1,4 +1,5 @@
 import { copyDispatchProperties, setFunctionShape } from './function-metadata.js';
+import { signatureComparator } from './mathjs-typed-errors.js';
 /**
  * The conversion dispatch of typed-function 4.2.1, the version that mathjs 15.3.0 ships
  * (#1788).
@@ -176,79 +177,13 @@ function splitParams(params: Param[]): Param[][] {
   return split(0, []);
 }
 
-function lowestTypeIndex(param: Param): number {
-  let min = NO_INDEX;
-  for (const type of param.types) {
-    if (isExactType(type)) min = Math.min(min, type.typeIndex);
-  }
-  return min;
-}
-
-function lowestConversionIndex(param: Param): number {
-  let min = NO_INDEX;
-  for (const type of param.types) {
-    if (!isExactType(type)) min = Math.min(min, type.conversionIndex);
-  }
-  return min;
-}
-
-/** typed-function 4.2.1 `compareParams` (rest parameters do not occur here). */
-function compareParams(param1: Param, param2: Param): number {
-  if (param1.hasAny) {
-    if (!param2.hasAny) return 1;
-  } else if (param2.hasAny) {
-    return -1;
-  }
-  if (param1.hasConversion) {
-    if (!param2.hasConversion) return 1;
-  } else if (param2.hasConversion) {
-    return -1;
-  }
-  const typeDiff = lowestTypeIndex(param1) - lowestTypeIndex(param2);
-  if (typeDiff < 0) return -1;
-  if (typeDiff > 0) return 1;
-  const convDiff = lowestConversionIndex(param1) - lowestConversionIndex(param2);
-  if (convDiff < 0) return -1;
-  if (convDiff > 0) return 1;
-  return 0;
-}
-
-/** typed-function 4.2.1 `compareSignatures` for signatures without a rest parameter. */
-function compareSignatures(signature1: SplitSignature, signature2: SplitSignature): number {
-  const pars1 = signature1.params;
-  const pars2 = signature2.params;
-  let any1 = 0;
-  let conv1 = 0;
-  for (const par of pars1) {
-    if (par.hasAny) ++any1;
-    if (par.hasConversion) ++conv1;
-  }
-  let any2 = 0;
-  let conv2 = 0;
-  for (const par of pars2) {
-    if (par.hasAny) ++any2;
-    if (par.hasConversion) ++conv2;
-  }
-  if (any1 !== any2) return any1 - any2;
-  if (conv1 !== conv2) return conv1 - conv2;
-  const lengthCriterion = pars1.length - pars2.length;
-  if (lengthCriterion !== 0) return lengthCriterion;
-  const comparisons: number[] = [];
-  let tc = 0;
-  for (let i = 0; i < pars1.length; ++i) {
-    const p1 = pars1[i];
-    const p2 = pars2[i];
-    if (p1 === undefined || p2 === undefined) continue;
-    const comparison = compareParams(p1, p2);
-    comparisons.push(comparison);
-    tc += comparison;
-  }
-  if (tc !== 0) return tc;
-  for (const c of comparisons) {
-    if (c !== 0) return c;
-  }
-  return 0;
-}
+/** typed-function 4.2.1 `compareSignatures` (no signature here has a rest parameter). */
+const compareSignatures = signatureComparator<ParamType, Param>(
+  isExactType,
+  (type) => type.typeIndex,
+  (type) => type.conversionIndex,
+  NO_INDEX
+);
 
 /**
  * The split signatures of `signatures` in the dispatch order of typed-function 4.2.1,

@@ -1,7 +1,6 @@
 /**
  * #2669 slice 1 challenge: Complex gamma of the compat instance against the pinned mathjs 15.3.0.
- * These cases fail on the slice 1 branch (findings F1 and F2 in
- * `compat/docs/baseline/1855-wp7-2669-s1-challenge.md`).
+ * Findings F1 and F2 in `compat/docs/baseline/1855-wp7-2669-s1-challenge.md` (both fixed).
  */
 import { describe, expect, it } from 'vitest';
 import * as mathjs from 'mathjs';
