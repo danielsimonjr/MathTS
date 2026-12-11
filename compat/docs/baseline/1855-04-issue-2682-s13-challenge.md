@@ -20,3 +20,7 @@ None. No compat-observable behavior changes (functions dist namespace unchanged)
 ## Remaining on #2682
 
 13 direct re-exports in `functions/src/index.ts` (step PR 12 part 2), then PR 13 and PR 14.
+
+## Reviewer (pass 3)
+
+No findings to fix. Merged `origin/main` (f13e5036e); re-ran `bun run build`, `check-export-lock` (OK, 5712), `functions-layers` (no new violations), `gen-internal-names --check` / `gen-parity-names --check` (OK), compat `bun run typecheck` (0), `error-mapping-1799` (89/0), `bun run prepush` (OK, budget unchanged).
