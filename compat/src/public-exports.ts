@@ -114,7 +114,7 @@ export interface MathJsFactory {
 /** Same instance type as {@link MathJsInstance}. Kept as an alias so augmentation stays on the interface. */
 export type { MathJsInstance as MathJsStatic } from './instance-core.js';
 /** Fluent chain returned by `chain()`. */
-export type { Chain as MathJsChain } from './chain-types.js';
+export type { MathJsChain } from './chain-types.js';
 export type {
   BaseUnitDef as BaseUnit,
   CreateUnitDefObject as UnitDefinition,
