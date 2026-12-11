@@ -28,7 +28,7 @@ import {
   type SpectralSegmentOptions,
 } from './spectral-segments.js';
 import { toSamples } from '../../utils/samples.js';
-import { butter, filtfilt } from '../../signal-filter-extra.js';
+import { butter, filtfilt } from '../../composite/signal-filter-extra.js';
 
 type SampleInput = readonly number[] | VectorMatrix;
 

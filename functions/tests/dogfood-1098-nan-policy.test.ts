@@ -1,7 +1,12 @@
 import { describe, it, expect } from 'vitest';
 import { quantileSeq } from '../src/factories/index.js';
 import { bignumber } from '../src/factories/index.js';
-import { ptp, histogram, iqr, describe as describeStats } from '../src/descriptive-stats.js';
+import {
+  ptp,
+  histogram,
+  iqr,
+  describe as describeStats,
+} from '../src/composite/descriptive-stats.js';
 
 const B = bignumber as (x: number) => unknown;
 const num = (v: unknown): unknown => (Array.isArray(v) ? v.map(num) : Number(v));

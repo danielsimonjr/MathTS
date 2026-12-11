@@ -21,3 +21,13 @@ export {
   isolateRealRoots,
   realRoots,
 } from './real-roots.js';
+
+// First-order uncertainty propagation: it evaluates expressions with the
+// evaluator (`factories/evaluate.ts`) and differentiates them symbolically, so it
+// belongs to the CAS layer rather than `native/`.
+export {
+  propagateUncertainty,
+  type UncertaintyExpression,
+  type UncertaintyPropagationOptions,
+  type UncertaintyPropagationResult,
+} from './propagate-uncertainty.js';

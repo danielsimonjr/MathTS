@@ -16,6 +16,10 @@ export type * from './typed/public-type-exports.js';
 // Native plain TypeScript modules (without mathTyped dispatch)
 export * from './native/index.js';
 
+// Composite modules built on factory-made functions (stats, linalg extras,
+// optimizers, clustering, filter design, numpy.fft-style helpers).
+export * from './composite/index.js';
+
 // CAS barrel — its own layer rather than part of `typed/index.js` so the module
 // graph stays acyclic: the CAS depends on the expression evaluator, which
 // depends on the `typed/index.js` barrel.

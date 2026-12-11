@@ -17,7 +17,11 @@ import {
 } from '@danielsimonjr/mathts-core';
 import type { ScalarNode } from '@danielsimonjr/mathts-expression';
 import { bfgs } from '../numeric/bfgs.js';
-import { nelderMead, levenbergMarquardt, type LMOptions } from '../../optimization-extra.js';
+import {
+  nelderMead,
+  levenbergMarquardt,
+  type LMOptions,
+} from '../../composite/optimization-extra.js';
 import { compileScalarGradient } from './scalar-compile.js';
 import { lstsq, qr } from '@danielsimonjr/mathts-matrix';
 

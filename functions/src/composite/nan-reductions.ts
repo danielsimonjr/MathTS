@@ -1,5 +1,9 @@
 import { median } from '../factories/index.js';
-import { finiteNumbers, reduceNumericMatrix, type NumericVectorInput } from './numeric-data.js';
+import {
+  finiteNumbers,
+  reduceNumericMatrix,
+  type NumericVectorInput,
+} from '../statistics/numeric-data.js';
 
 /** `median` with NaN omitted (`numpy.nanmedian`). A `dim` reduces along that axis. */
 export function nanmedian(x: NumericVectorInput | number[][], dim?: number): number | number[] {

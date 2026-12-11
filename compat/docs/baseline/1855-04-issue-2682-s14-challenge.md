@@ -22,3 +22,17 @@ Refs #2682, Refs #1855. Challenger pass on PR #2721 (`gemini/1855-04-issue-2682-
 ### F2 (nit): `support/` now re-exports `factories/evaluate`
 
 - `functions/src/support/index.ts` (end of file) re-exports `evaluate`/`parse`/`compile`/... from `../factories/evaluate.js`. No rule covers `support -> factories`, but the ARCHITECTURE table says the factory surface left `.`. The evaluator is a mathematical entry point rather than support. Record this as a decision in ARCHITECTURE.md, or give it its own barrel.
+
+## Resolution (reviewer/fixer pass)
+
+### F1: Fixed
+
+- `git mv` (its own commit, no edits): `descriptive-stats`, `linalg-extra`, `linalg-extra2`, `linalg-special-matrices`, `linalg-svd-extra`, `optimization-extra`, `clustering-extra`, `signal-filter-extra`, `signal/fft-helpers`, `statistics/nan-reductions` moved to `functions/src/composite/`. `numeric/propagate-uncertainty` moved to `functions/src/cas/`, because it uses the evaluator. Imports were rewritten in a separate commit.
+- New declared barrel `functions/src/composite/index.ts`, re-exported by `src/index.ts`. `native/index.ts` no longer re-exports anything outside `native/`. `cas/index.ts` re-exports `propagateUncertainty`.
+- `tools/test/functions-layers.mjs` has two new rules. `barrelReexportsOutsideLayer` covers the `native/`, `composite/` and `cas/` barrels, so a barrel's re-export targets count as part of its layer; it currently finds 0. `layerImportsComposite` reports any module outside `composite/` that imports `composite/`. Both are covered by unit tests in `functions-layers.test.mjs`. The challenge pin `functions-native-barrel-2682-challenge.test.mjs` now passes (2/2).
+- Honest accounting: `layerImportsComposite` now shows 16 edges that already existed, from `typed/` (expression-eval-barrel, numeric, descriptive/covariance expressions) and `native/` (signal fir/iir/peaks/system-response, hypothesis-extra, fit-scalar). These edges reach `factories/` transitively and were invisible before. They are in the baseline and are left for the next #2682 slice.
+- Public surface unchanged: `check-export-lock` reports 5712 names matching, and `gen-internal-names` / `gen-parity-names --check` pass.
+
+### F2: Fixed (recorded decision)
+
+- Added accepted decision 6 to `functions/ARCHITECTURE.md`. `support/` re-exports the mathjs-public expression API (`evaluate`, `parse`, `compile`, ...) from `factories/evaluate.ts`. These are mathjs names, not `factory_*` constructors, so decision 4 does not apply to them.
