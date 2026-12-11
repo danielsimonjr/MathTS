@@ -9,7 +9,7 @@ import {
 } from './function-metadata.js';
 import { namedCompatSin as _sin, namedCompatCos as _cos } from './named-complex-trig.js';
 import { compatDecimalResult, type CompatBigNumberInstance } from './bignumber.js';
-import type { CompatMatrixFactory, MathArray } from './collection-types.js';
+import type { CollectionMatrix, CompatMatrixFactory, MathArray } from './collection-types.js';
 import {
   createCompatStd,
   createCompatVariance,
@@ -161,6 +161,7 @@ const compatComplex = /* #__PURE__ */ factory_compatBridge.compatFactoryExports(
  */
 function compatComplexImpl(coordinates: CompatPolarCoordinates): MathjsComplexValue;
 function compatComplexImpl(values: readonly unknown[]): MathArray<MathjsComplexValue>;
+function compatComplexImpl(values: CompatMatrixValue): CollectionMatrix<MathjsComplexValue>;
 function compatComplexImpl(
   re?: number | string | Complex,
   im?: number,
@@ -215,7 +216,8 @@ const compatBignumber = /* #__PURE__ */ withNamedTypedErrors(
  * bignumber([1, 2]) // [BigNumber 1, BigNumber 2]
  */
 export function bignumber(value: readonly unknown[]): MathArray<CompatBigNumberInstance>;
-export function bignumber(value: CompatMatrixValue | { readonly isUnit: boolean }): unknown;
+export function bignumber(value: CompatMatrixValue): CollectionMatrix<CompatBigNumberInstance>;
+export function bignumber(value: { readonly isUnit: boolean }): unknown;
 export function bignumber(
   value?: number | string | bigint | boolean | null | BigNumber | Fraction
 ): CompatBigNumberInstance;
