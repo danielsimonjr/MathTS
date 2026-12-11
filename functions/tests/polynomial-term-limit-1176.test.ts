@@ -5,7 +5,7 @@ import {
   MAX_POLYNOMIAL_TERMS,
   PolynomialSizeError,
   polynomialSizeMessage,
-} from '../src/cas/polynomial-limits.js';
+} from '../src/typed/polynomial-limits.js';
 
 // #1176: the polynomial reader bounded the degree but not the number of terms. A power such as
 // (a+b+c+d+x)^21 has 12650 terms and took seconds; ^40 took 28 s and ^60 did not end in 100 s.

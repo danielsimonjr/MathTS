@@ -43,9 +43,9 @@ import {
   simplify as factorySimplify,
 } from '../factories/index.js';
 import { antiderivativeReciprocal } from './antiderivative.js';
-import { tryPolynomialCanonicalForm } from './polynomial-canonical.js';
+import { tryPolynomialCanonicalForm } from '../typed/polynomial-canonical.js';
 import { solveElementary } from './elementary-solve.js';
-import { PolynomialSizeError } from './polynomial-limits.js';
+import { PolynomialSizeError } from '../typed/polynomial-limits.js';
 import {
   type AstNode,
   MAX_POLYNOMIAL_DEGREE,
@@ -58,9 +58,9 @@ import {
   polynomialCoefficients,
 } from './syntax-tree.js';
 import { closedFormRoots, snapRoot } from './closed-form-roots.js';
-import { coefficientTexts, renderPolynomial } from './render-polynomial.js';
+import { coefficientTexts, renderPolynomial } from '../typed/render-polynomial.js';
 import { gcdNumber } from '../plain/number/arithmetic.js';
-import { realRoots } from './real-roots.js';
+import { realRoots } from '../typed/real-roots.js';
 import { jetCoefficients, jetValueIsZero } from './taylor-jet.js';
 import {
   exactLinearRoot,

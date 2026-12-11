@@ -7,7 +7,7 @@ import {
   isConstantExpression,
 } from './simplify/wildcards.js';
 import { factory } from '../utils/factory.js';
-import { tryPolynomialCanonicalForm } from '../cas/polynomial-canonical.js';
+import { tryPolynomialCanonicalForm } from '../typed/polynomial-canonical.js';
 import { createUtil } from './simplify/util.js';
 import { hasOwnProperty } from '../utils/object.js';
 import { createEmptyMap, createMap } from '../utils/map.js';

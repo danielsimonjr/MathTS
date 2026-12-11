@@ -5,8 +5,8 @@
  * of univariate integer-coefficient polynomials.
  */
 
-import { expand, factor, variables } from '../typed/algebra.js';
-import { polyFromExpression, polyToDenseCoefficients } from '../typed/polynomial-ideal.js';
+import { expand, factor, variables } from './algebra.js';
+import { polyFromExpression, polyToDenseCoefficients } from './polynomial-ideal.js';
 
 /**
  * `factor` enumerates every divisor of each integer coefficient (`divisorsOf`).

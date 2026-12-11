@@ -5,7 +5,7 @@ import {
   descartesSignChanges,
   isolateRealRoots,
   realRoots,
-} from '../src/cas/real-roots.js';
+} from '../src/typed/real-roots.js';
 
 const p = [1, -3, 0, 1]; // x^3 - 3x + 1
 

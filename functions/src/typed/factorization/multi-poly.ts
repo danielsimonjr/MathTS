@@ -14,7 +14,7 @@
  */
 
 import { bigintGcd } from './integer-poly.js';
-import { renderPolynomial } from '../../cas/render-polynomial.js';
+import { renderPolynomial } from '../render-polynomial.js';
 import { polyFromExpression, type Poly } from '../polynomial-ideal.js';
 
 /** Sparse multivariate polynomial over ℤ. */
