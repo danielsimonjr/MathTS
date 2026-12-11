@@ -1,0 +1,88 @@
+/**
+ * Support barrel (#2682): the non-mathematical public exports of
+ * `@danielsimonjr/mathts-functions` — runtime config, `help`, `importFactory`,
+ * type predicates, the opt-in WASM loader, the canonical error class, the
+ * native `chain`, CODATA uncertainties, front export and the mathjs `Index`
+ * class. `src/index.ts` re-exports it with `export *`.
+ *
+ * @packageDocumentation
+ */
+
+export { config, runWithConfig } from '../config-api.js'; // GC12: runtime config accessor
+// Every public function is a chain method (audit work package 7); overrides the factory `chain`.
+export { chain } from '../type/chain/native-chain.js';
+export type { PublicConfigOptions } from '../config-api.js';
+export { MatrixIndex } from '../matrix-index-api.js'; // #1818: the mathjs matrix `Index` class
+export type { MatrixIndexInstance } from '../matrix-index-api.js';
+export { importFactory, type ImportObject, type ImportOptions } from '../core/function/import.js';
+// Canonical `ArgumentsError` (#1567): the one class identity for the argument-count
+// errors the typed layer throws (`DimensionError`/`IndexError` are canonical on
+// `@danielsimonjr/mathts-core`, which this package imports).
+export { ArgumentsError } from '../error/ArgumentsError.js';
+
+// Opt-in AssemblyScript tier. Nothing loads the WASM binary on its own; until
+// `await loadWasm()` resolves true, every function runs its JavaScript path.
+export { loadWasm, isWasmLoaded } from '../wasm/WasmLoader.js';
+
+export {
+  isNumber,
+  isBigNumber,
+  isBigInt,
+  isComplex,
+  isFraction,
+  isUnit,
+  isString,
+  isArray,
+  isRange,
+  isIndex,
+  isBoolean,
+  isResultSet,
+  isHelp,
+  isFunction,
+  isDate,
+  isRegExp,
+  isObject,
+  isMap,
+  isPartitionedMap,
+  isNull,
+  isUndefined,
+  isAccessorNode,
+  isArrayNode,
+  isAssignmentNode,
+  isBlockNode,
+  isConditionalNode,
+  isConstantNode,
+  isFunctionAssignmentNode,
+  isFunctionNode,
+  isIndexNode,
+  isNode,
+  isObjectNode,
+  isOperatorNode,
+  isParenthesisNode,
+  isRangeNode,
+  isRelationalNode,
+  isSymbolNode,
+  isChain,
+} from '../utils/is.js';
+// True for a matrix of either family (a `matrix()` result or a matrix-package matrix, #1878).
+export {
+  isMatrix,
+  isCollection,
+  isDenseMatrix,
+  isSparseMatrix,
+} from '../utils/matrix-predicates.js';
+export { isObjectWrappingMap } from '@danielsimonjr/mathts-core/internal';
+
+export { frontToJson, frontToLatexTable } from '../front-export.js';
+export type {
+  FrontJson,
+  FrontJsonNumber,
+  FrontJsonRow,
+  FrontLatexTableOptions,
+} from '../front-export.js';
+// CODATA 2022 absolute uncertainty of a physical constant by name. The dimensionless
+// constants (`fineStructure`, ...) are plain numbers, so their uncertainty lives here (#1860).
+export { codataUncertainty } from '../type/unit/physicalConstants.js';
+
+// GC4 — mathjs canonical `help(search)` export (Help class + embedded docs).
+export { help, Help } from '../help.js';
