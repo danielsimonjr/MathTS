@@ -29,7 +29,8 @@ Every public export of `@danielsimonjr/mathts-functions` belongs to one declared
 5. **Matrix decompositions removed from `functions`:** `svd`, `qrPivoted`, `lq`, `rq`, `ql`, `condest`, `eigvals`, `powerIteration`, `matrixPinv`, and `lstsq` are no longer re-exported from `@danielsimonjr/mathts-functions`; users import them from `@danielsimonjr/mathts-matrix` or `@danielsimonjr/mathts-linalg`.
 
 6. **Evaluator entry points on `support/` (2026-12-11):** `support/index.ts` re-exports the public mathjs expression API (`evaluate`, `parse`, `compile`, `parser`, `Parser`, `reviver`, `replacer`, ...) from `factories/evaluate.ts`. These are mathjs-public names, not `factory_*` constructors, so they stay on `.`; decision 4 moves only the factory constructors. `support/` is a re-export barrel and owns no code that imports `factories/`.
-7. **Composite layer (2026-12-11):** modules that call factory-built functions are not native (rule 5), so they live in `src/composite/` with their own barrel instead of being re-exported from `native/index.ts`. `numeric/propagate-uncertainty.ts` evaluates expressions, so it moved to `cas/`.
+7. **Expression scope built on first use (2026-12-11):** `factories/evaluate.ts` merges its scope layers into the safe and unsafe expression namespaces, binds their live constants and builds both evaluators in `expressionScopes()`, on the first `evaluate`, `compile`, `Parser` or instance-evaluator call, not at module load. The transform overlay and constant binding on `factoryScope.mathWithTransform` stay at module load, because `parse(...).compile()` closes over that object and must see them without a prior `evaluate`.
+8. **Composite layer (2026-12-11):** modules that call factory-built functions are not native (rule 5), so they live in `src/composite/` with their own barrel instead of being re-exported from `native/index.ts`. `numeric/propagate-uncertainty.ts` evaluates expressions, so it moved to `cas/`.
 
 ## Boundary rules
 
