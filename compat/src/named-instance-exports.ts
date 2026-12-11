@@ -4,6 +4,8 @@ import type {
   CompatBlockNode,
   CompatConditionalNode,
   CompatFunctionAssignmentNode,
+  CompatFunctionNode,
+  CompatRelationalNode,
   CompatIndexNode,
   CompatObjectNode,
   CompatArrayNode,
@@ -307,6 +309,11 @@ export const ConstantNode: Symbols['ConstantNode'] = /* #__PURE__ */ namedAstCla
 export type FunctionAssignmentNode<T extends MathNode = MathNode> = CompatFunctionAssignmentNode<T>;
 export const FunctionAssignmentNode: Symbols['FunctionAssignmentNode'] =
   /* #__PURE__ */ namedAstClass('FunctionAssignmentNode');
+/** A function call with its callee and argument expressions. */
+export type FunctionNode<
+  TFn = CompatSymbolNode,
+  TArgs extends MathNode[] = MathNode[],
+> = CompatFunctionNode<TFn, TArgs>;
 export const FunctionNode: Symbols['FunctionNode'] = /* #__PURE__ */ namedAstClass('FunctionNode');
 /** The dimension expressions used for indexing. */
 export type IndexNode<T extends MathNode[] = MathNode[]> = CompatIndexNode<T>;
@@ -333,13 +340,16 @@ export type RangeNode<
   TStep extends MathNode = MathNode,
 > = CompatRangeNode<TStart, TEnd, TStep>;
 export const RangeNode: Symbols['RangeNode'] = /* #__PURE__ */ namedAstClass('RangeNode');
+/** A chain of comparisons between parameter expressions. */
+export type RelationalNode<TParams extends MathNode[] = MathNode[]> = CompatRelationalNode<TParams>;
 export const RelationalNode: Symbols['RelationalNode'] =
   /* #__PURE__ */ namedAstClass('RelationalNode');
 /** A MathJS-compatible symbol expression node. */
 export type SymbolNode = CompatSymbolNode;
 export const SymbolNode: Symbols['SymbolNode'] = /* #__PURE__ */ namedAstClass('SymbolNode');
 
-/** The default compatibility instance's documentation class. */
+/** A documentation object returned by `help`. */
+export type namedHelpClass = InstanceType<typeof mathFunctions.Help>;
 export const namedHelpClass: typeof mathFunctions.Help = /* #__PURE__ */ namedClass('Help');
 
 /** The named default-instance Unit constructor used by the named surface. */

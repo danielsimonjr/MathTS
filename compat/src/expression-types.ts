@@ -275,6 +275,25 @@ export interface CompatFunctionAssignmentNode<T extends MathNode = MathNode> ext
   expr: T;
 }
 
+/** A function call with its callee and argument expressions. */
+export interface CompatFunctionNode<
+  TFn = CompatSymbolNode,
+  TArgs extends MathNode[] = MathNode[],
+> extends MathNode {
+  type: 'FunctionNode';
+  isFunctionNode: true;
+  fn: TFn;
+  args: [...TArgs];
+}
+
+/** A chain of comparisons between parameter expressions. */
+export interface CompatRelationalNode<TParams extends MathNode[] = MathNode[]> extends MathNode {
+  type: 'RelationalNode';
+  isRelationalNode: true;
+  conditionals: string[];
+  params: [...TParams];
+}
+
 /** The dimension expressions used for indexing. */
 export interface CompatIndexNode<T extends MathNode[] = MathNode[]> extends MathNode {
   type: 'IndexNode';
@@ -358,6 +377,14 @@ export type TypedNodeConstructors = CompoundNodeConstructors & {
 
   ConstantNode: new <T extends ConstantValue>(value: T) => CompatConstantNode<T>;
   SymbolNode: new (name: string) => CompatSymbolNode;
+  FunctionNode: new <TFn extends MathNode | string, TArgs extends MathNode[]>(
+    fn: TFn,
+    args: [...TArgs]
+  ) => CompatFunctionNode<TFn extends string ? CompatSymbolNode : TFn, TArgs>;
+  RelationalNode: new <TParams extends MathNode[]>(
+    conditionals: string[],
+    params: [...TParams]
+  ) => CompatRelationalNode<TParams>;
 };
 
 type ParseOptions = Parameters<ReturnType<typeof createParse>>[1];

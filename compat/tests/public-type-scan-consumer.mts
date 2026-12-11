@@ -1,11 +1,9 @@
 /**
- * Packed-consumer `import type` guard for all 76 currently-usable-as-type capitalized
+ * Packed-consumer `import type` guard for all 80 usable-as-type capitalized
  * mathjs 15.3.0 public type names (Refs #2484, Refs #1855).
  *
  * Explicitly excluded from the 95 capitalized names in `mathjs@15.3.0` `types/index.d.ts`
  * (see `compat/docs/baseline/issue-2484-declaration-audit-2026-12-10.md`):
- * - 4 value-only exports in compat (missing type merge; tracked for Slice 3):
- *   FunctionNode, Help, RelationalNode, ResultSet
  * - 15 node `*Ctor` aliases (unshipped unless a mathjs 15.3.0 consumer import is cited):
  *   AccessorNodeCtor, ArrayNodeCtor, AssignmentNodeCtor, BlockNodeCtor,
  *   ConditionalNodeCtor, ConstantNodeCtor, FunctionAssignmentNodeCtor,
@@ -33,6 +31,8 @@ import type {
   Fraction,
   FractionDefinition,
   FunctionAssignmentNode,
+  FunctionNode,
+  Help,
   ImportObject,
   ImportOptions,
   Index,
@@ -75,6 +75,8 @@ import type {
   PolarCoordinates,
   QRDecomposition,
   RangeNode,
+  RelationalNode,
+  ResultSet,
   SLUDecomposition,
   SchurDecomposition,
   Simplify,
@@ -89,6 +91,19 @@ import type {
   UnitPrefix,
   UnitStatic,
   UnitSystemName,
+} from '@danielsimonjr/mathts-compat';
+import {
+  ConstantNode as ConstantNodeClass,
+  FunctionNode as FunctionNodeClass,
+  RelationalNode as RelationalNodeClass,
+  ResultSet as ResultSetClass,
+  SymbolNode as SymbolNodeClass,
+  evaluate,
+  help,
+  isFunctionNode,
+  isHelp,
+  isRelationalNode,
+  isResultSet,
 } from '@danielsimonjr/mathts-compat';
 
 export type PackedPublicTypeScan =
@@ -112,6 +127,8 @@ export type PackedPublicTypeScan =
   | Fraction
   | FractionDefinition
   | FunctionAssignmentNode
+  | FunctionNode
+  | Help
   | ImportObject
   | ImportOptions
   | Index
@@ -154,6 +171,8 @@ export type PackedPublicTypeScan =
   | PolarCoordinates
   | QRDecomposition
   | RangeNode
+  | RelationalNode
+  | ResultSet
   | SLUDecomposition
   | SchurDecomposition
   | Simplify
@@ -168,3 +187,38 @@ export type PackedPublicTypeScan =
   | UnitPrefix
   | UnitStatic
   | UnitSystemName;
+
+// The four runtime classes whose type was missing (value-only until Slice 3) now merge
+// a type into the same export: constructing the value yields that type, and each guard
+// narrows to it.
+const callee: SymbolNode = new SymbolNodeClass('sin');
+const call: FunctionNode<SymbolNode, [ConstantNode]> = new FunctionNodeClass(callee, [
+  new ConstantNodeClass(1),
+]);
+const byName: FunctionNode = new FunctionNodeClass('cos', []);
+const comparison: RelationalNode<[ConstantNode, SymbolNode]> = new RelationalNodeClass(
+  ['smaller'],
+  [new ConstantNodeClass(1), new SymbolNodeClass('x')]
+);
+const doc: Help = help('sin');
+const blocks: unknown = evaluate('1; 2');
+const results: ResultSet = new ResultSetClass([1, 2]);
+export const mergedValueTypes: [
+  SymbolNode,
+  FunctionNode,
+  string[],
+  string,
+  string,
+  unknown[],
+  boolean,
+  boolean,
+] = [
+  call.fn,
+  byName,
+  comparison.conditionals,
+  doc.toString(),
+  byName.fn.name,
+  isResultSet(blocks) ? blocks.entries : results.valueOf(),
+  isHelp(doc) && isFunctionNode(call),
+  isRelationalNode(comparison),
+];
