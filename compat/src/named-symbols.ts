@@ -43,6 +43,7 @@ const compatRangeNode: (typeof instanceSymbols)['RangeNode'] = instanceSymbols.R
 const compatRelationalNode: (typeof instanceSymbols)['RelationalNode'] =
   instanceSymbols.RelationalNode;
 const compatResultSet: (typeof instanceSymbols)['ResultSet'] = instanceSymbols.ResultSet;
+type compatResultSet = InstanceType<(typeof instanceSymbols)['ResultSet']>;
 const compatSpa: (typeof instanceSymbols)['Spa'] = instanceSymbols.Spa;
 const compatSymbolNode: (typeof instanceSymbols)['SymbolNode'] = instanceSymbols.SymbolNode;
 const compatUnit: (typeof instanceSymbols)['Unit'] = namedUnitClass;
