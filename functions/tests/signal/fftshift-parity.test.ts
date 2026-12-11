@@ -16,7 +16,7 @@ import { describe, it, expect } from 'vitest';
 import {
   fftshift as fftshiftPublic,
   ifftshift as ifftshiftPublic,
-} from '../../src/signal/fft-helpers.js';
+} from '../../src/composite/fft-helpers.js';
 import {
   fftshift as fftshiftGeneric,
   ifftshift as ifftshiftGeneric,

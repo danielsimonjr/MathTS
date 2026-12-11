@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { conv2 } from '../src/native/signal/conv.js';
-import { sinc } from '../src/signal-filter-extra.js';
+import { sinc } from '../src/composite/signal-filter-extra.js';
 
 describe('batch E1 re-exports (conv2, sinc)', () => {
   it('conv2 identity kernel returns the input', () => {

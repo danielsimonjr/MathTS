@@ -255,4 +255,49 @@ describe('functions-layers', () => {
     ]);
     assert.deepEqual(result.directIndexExports, []);
   });
+
+  it('reports layerImportsComposite and barrel re-exports that leave the layer directory', () => {
+    const graph = {
+      modules: {
+        functions: {
+          'functions/src/index.ts': {
+            internalDependencies: [
+              { file: './native/index.js', imports: ['*'], reExport: true },
+              { file: './composite/index.js', imports: ['*'], reExport: true },
+            ],
+          },
+          'functions/src/native/index.ts': {
+            internalDependencies: [
+              { file: './signal/fft.js', imports: ['fft'], reExport: true },
+              { file: '../descriptive-stats.js', imports: ['gmean'], reExport: true },
+            ],
+          },
+          'functions/src/composite/index.ts': {
+            internalDependencies: [
+              { file: './linalg-extra.js', imports: ['tril'], reExport: true },
+              { file: '../numeric/fsolve.js', imports: ['fsolve'], reExport: true },
+            ],
+          },
+          'functions/src/composite/clustering-extra.ts': {
+            internalDependencies: [{ file: './linalg-extra.js', imports: ['laplacianMatrix'] }],
+          },
+          'functions/src/native/signal/iir-design.ts': {
+            internalDependencies: [
+              { file: '../../composite/signal-filter-extra.js', imports: ['butter'] },
+            ],
+          },
+        },
+      },
+    };
+
+    const result = analyzeFunctionsLayers(graph);
+    assert.deepEqual(result.layerImportsComposite, [
+      'functions/src/native/signal/iir-design.ts -> functions/src/composite/signal-filter-extra.ts',
+    ]);
+    assert.deepEqual(result.barrelReexportsOutsideLayer, [
+      'functions/src/composite/index.ts -> functions/src/numeric/fsolve.ts',
+      'functions/src/native/index.ts -> functions/src/descriptive-stats.ts',
+    ]);
+    assert.deepEqual(result.directIndexExports, []);
+  });
 });

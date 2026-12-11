@@ -1,11 +1,11 @@
-import { vertexStatistic } from './native/graph/vertex-results.js';
+import { vertexStatistic } from '../native/graph/vertex-results.js';
 /**
  * Clustering (Wave D / remaining). `kmeans` (Lloyd) + `spectralClustering`, the
  * latter reusing the `laplacianMatrix` connector and the corrected `eigs`. k-means
  * uses a deterministic maximin (Gonzalez) seeding so results are reproducible.
  */
-import { nativeMatrixRows, type NativeMatrixInput } from './matrix/native-matrix-rows.js';
-import { eigs as _eigsRaw } from './factories/index.js';
+import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
+import { eigs as _eigsRaw } from '../factories/index.js';
 import { laplacianMatrix } from './linalg-extra.js';
 import { notSquareError } from '@danielsimonjr/mathts-core/internal';
 

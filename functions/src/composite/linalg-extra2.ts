@@ -2,8 +2,8 @@
  * Subspace angles, matrix sign, fractional matrix power and Cholesky rank-1
  * up/downdates (Gap-analysis 2026-11-04 Batch E8).
  */
-import { nativeMatrixRows, type NativeMatrixInput } from './matrix/native-matrix-rows.js';
-import { matrixExpm, matrixLogm, singularValues } from './typed/matrix-ops.js';
+import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
+import { matrixExpm, matrixLogm, singularValues } from '../typed/matrix-ops.js';
 
 type Vec = readonly number[] | Float64Array;
 

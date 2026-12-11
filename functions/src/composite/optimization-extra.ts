@@ -4,12 +4,12 @@
  * nonlinear least squares. LM reuses the matrix `inv` for the normal-equations solve
  * rather than re-implementing elimination.
  */
-import { hypotList } from './utils/hypot-list.js';
+import { hypotList } from '../utils/hypot-list.js';
 import { pairwiseDot } from '@danielsimonjr/mathts-core';
-import { inv as _invRaw } from './factories/index.js';
-import { centralDifferenceGradient, numericJacobian } from './native/numeric/numeric-jacobian.js';
+import { inv as _invRaw } from '../factories/index.js';
+import { centralDifferenceGradient, numericJacobian } from '../native/numeric/numeric-jacobian.js';
 
-import { vectorCoordinates, type VectorMatrix } from './typed/number-matrix.js';
+import { vectorCoordinates, type VectorMatrix } from '../typed/number-matrix.js';
 
 const _inv = _invRaw as unknown as (m: number[][]) => number[][];
 

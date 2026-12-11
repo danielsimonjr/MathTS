@@ -16,36 +16,36 @@ import { mathTyped } from '@danielsimonjr/mathts-core';
  *     as an observation, each column as a variable (the data-matrix convention).
  *   - `zscore` uses population std (`ddof=0`); `sem` uses sample std (`ddof=1`).
  */
-import { unaryVectorTransform } from './typed/vector-transform.js';
-import { nativeMatrixRows, type NativeMatrixInput } from './matrix/native-matrix-rows.js';
+import { unaryVectorTransform } from '../typed/vector-transform.js';
+import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 import {
   divideByScale,
   powerOfTwoScaleOf,
   scaleForVariance,
   SQUARES_SAFE_MIN,
 } from '@danielsimonjr/mathts-core';
-import { mean as _mean, std as _std, sum as _sum } from './typed/arithmetic.js';
-import { deviationSums, scaledDeviationSums } from './utils/deviation-sums.js';
-import { quantileSeq as _quantileSeqRaw } from './factories/index.js';
-import { studentTCDF as _studentTCDF } from './native/stats/distribution-functions.js';
-import { betaincScalar } from './wasm/special/scalars.js';
+import { mean as _mean, std as _std, sum as _sum } from '../typed/arithmetic.js';
+import { deviationSums, scaledDeviationSums } from '../utils/deviation-sums.js';
+import { quantileSeq as _quantileSeqRaw } from '../factories/index.js';
+import { studentTCDF as _studentTCDF } from '../native/stats/distribution-functions.js';
+import { betaincScalar } from '../wasm/special/scalars.js';
 import {
   fitLineScaled,
   linregressFromFit,
   unscaleLinregress,
-} from './native/stats/regression-extra.js';
-import { normalCDF as _normalCDF } from './typed/distributions.js';
-import { kendallPExact, kendallShouldUseExact } from './kendall-exact.js';
-import { matrixVector, matrixResult, type OutputMatrix } from './typed/vector-transform.js';
+} from '../native/stats/regression-extra.js';
+import { normalCDF as _normalCDF } from '../typed/distributions.js';
+import { kendallPExact, kendallShouldUseExact } from '../kendall-exact.js';
+import { matrixVector, matrixResult, type OutputMatrix } from '../typed/vector-transform.js';
 import {
   collectionSize,
   vectorMatrixEntries,
   type VectorMatrix,
   hasNaN,
   numberVector,
-} from './typed/number-matrix.js';
-import { assertAllocSize } from './utils/limits.js';
-import { readSkip } from './statistics/numeric-data.js';
+} from '../typed/number-matrix.js';
+import { assertAllocSize } from '../utils/limits.js';
+import { readSkip } from '../statistics/numeric-data.js';
 
 const _quantileSeq = _quantileSeqRaw as (
   data: readonly number[],

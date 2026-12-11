@@ -6,7 +6,7 @@
 import { describe, it, expect } from 'vitest';
 import { centralDifferenceGradient } from '../src/native/numeric/numeric-jacobian.js';
 import { bfgs } from '../src/native/numeric/bfgs.js';
-import { gradientDescent } from '../src/optimization-extra.js';
+import { gradientDescent } from '../src/composite/optimization-extra.js';
 import { indexCombinations } from '../src/typed/factorization/zassenhaus.js';
 import { matrixRank, jordanForm } from '../src/typed/matrix-ops.js';
 import { cummax, cummin } from '../src/native/numeric/numeric-extra.js';

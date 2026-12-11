@@ -5,7 +5,7 @@ import {
   fractionalMatrixPower,
   choleskyUpdate,
   choleskyDowndate,
-} from '../src/linalg-extra2.js';
+} from '../src/composite/linalg-extra2.js';
 
 const mm = (A: number[][], B: number[][]): number[][] =>
   A.map((r) => B[0].map((_, j) => r.reduce((s, a, k) => s + a * B[k][j], 0)));

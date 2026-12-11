@@ -25,7 +25,7 @@ export { fitDistribution } from '../native/stats/fit-distribution.js';
 export { gaussianKDE } from '../native/ml/kde.js';
 export { tukeyHSD } from '../native/stats/hypothesis-extra.js';
 export * from './robust-distance-expressions.js';
-export { iqr } from '../descriptive-stats.js';
+export { iqr } from '../composite/descriptive-stats.js';
 export { pacf, ljungBox, durbinWatson, adfuller } from '../native/stats/timeseries.js';
 export { circmean, circstd, circvar } from '../native/stats/inference-extra2.js';
 export { typedStatistics } from './statistics.js';
@@ -148,7 +148,7 @@ export {
   quaternionFromEuler,
 } from '../native/geometry/quaternion.js';
 
-export { fftshift, ifftshift, rfft, irfft } from '../signal/fft-helpers.js';
+export { fftshift, ifftshift, rfft, irfft } from '../composite/fft-helpers.js';
 
 // Algebra functions (polynomial, expression manipulation)
 export * from './algebra.js';
@@ -175,7 +175,11 @@ export { thomasSolve, toeplitzSolve, solveBanded } from '../native/numeric/struc
 export { gradientAtExpression as gradientAt } from '../native/scalar/grad-forward.js';
 export { hessian, numericJacobian } from './numeric-derivatives.js';
 export { bfgs } from '../native/numeric/bfgs.js';
-export { gradientDescent, levenbergMarquardt, nelderMead } from '../optimization-extra.js';
+export {
+  gradientDescent,
+  levenbergMarquardt,
+  nelderMead,
+} from '../composite/optimization-extra.js';
 export { differentialEvolution, simulatedAnnealing } from '../native/numeric/global-optimizers.js';
 export { minimizeConstrained } from '../native/numeric/constrained.js';
 export { eigsh } from '../native/numeric/eigsh.js';
@@ -269,11 +273,11 @@ export {
   correlationMatrixExpression as corrcoef,
 } from './covariance-expressions.js';
 
-export { lfilter, lfilterZi, filtfilt } from '../signal-filter-extra.js';
-export { fftn } from '../signal/fft-helpers.js';
+export { lfilter, lfilterZi, filtfilt } from '../composite/signal-filter-extra.js';
+export { fftn } from '../composite/fft-helpers.js';
 export { bsplineFit, bsplineEval } from '../native/numeric/bspline.js';
 export { dlyap, care, dare } from '../native/numeric/control-equations.js';
-export { orth } from '../linalg-svd-extra.js';
+export { orth } from '../composite/linalg-svd-extra.js';
 export { svd } from '@danielsimonjr/mathts-matrix';
 export { svds } from '../native/numeric/svds.js';
 export { incompleteLU, incompleteCholesky } from '../native/numeric/krylov.js';
@@ -309,7 +313,7 @@ export {
   generalizedEig,
   qz,
   logdet,
-} from '../linalg-extra.js';
+} from '../composite/linalg-extra.js';
 export { ldl } from '../native/numeric/structured-solvers.js';
 export {
   floydWarshall,
@@ -322,7 +326,7 @@ export {
   louvainCommunities,
   maxClique,
 } from '../native/graph/community-coloring.js';
-export { spectralClustering, kmeans } from '../clustering-extra.js';
+export { spectralClustering, kmeans } from '../composite/clustering-extra.js';
 export { dbscan } from '../native/ml/dbscan-knn.js';
 export { voronoi } from '../native/geometry/voronoi.js';
 export {
@@ -333,7 +337,7 @@ export {
   spearmanr,
   kendalltau,
   kendallTauTest,
-} from '../descriptive-stats.js';
+} from '../composite/descriptive-stats.js';
 export { linearRegression } from '../native/stats/regression-extra.js';
 export { halfspaceIntersection } from '../native/geometry/halfspace-intersection.js';
 export { convexHull } from '../native/geometry/hull.js';
@@ -346,7 +350,7 @@ export { chi2Contingency } from '../native/stats/inference-extra.js';
 export { cochranQ, mcnemar } from '../native/stats/inference-extra2.js';
 export { acf, detrend, ewma, movingAverage } from '../native/stats/timeseries-extra.js';
 export { interpn } from '../native/numeric/interpn.js';
-export { rankdata, zscore } from '../descriptive-stats.js';
+export { rankdata, zscore } from '../composite/descriptive-stats.js';
 export { gaussianProcessRegression, gpRegression } from '../native/stats/gaussian-process.js';
 export { ols } from '../native/ml/ols.js';
 export { logisticRegression } from '../native/ml/logistic-regression.js';
