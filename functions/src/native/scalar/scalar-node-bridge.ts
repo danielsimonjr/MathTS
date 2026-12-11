@@ -11,14 +11,14 @@ import type {
   StringOptions,
 } from '@danielsimonjr/mathts-expression';
 import { SCALAR_FUNCTION_LOWERING, ScalarBuildError } from '@danielsimonjr/mathts-expression';
-import type { SimplifyOptions } from '../types/index.js';
+import type { SimplifyOptions } from '../../../types/index.js';
 import {
   isConstantNode,
   isFunctionNode,
   isOperatorNode,
   isParenthesisNode,
   isSymbolNode,
-} from './utils/is.js';
+} from '../../utils/is.js';
 
 export type { MathNode, StringOptions, SimplifyOptions };
 

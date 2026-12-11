@@ -27,7 +27,7 @@ import {
   weightedMutation,
   type ScalarMutationContext,
   type ScalarMutationOperator,
-} from '../src/scalar-mutate.js';
+} from '../src/native/scalar/scalar-mutate.js';
 
 const b = createScalarBuilder();
 

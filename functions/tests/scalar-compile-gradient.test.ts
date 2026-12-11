@@ -11,7 +11,7 @@ import {
   ScalarEvalError,
   scalarToNode,
 } from '../src/index.js';
-import { compileScalarGradient as gradFromCompile } from '../src/scalar-compile.js';
+import { compileScalarGradient as gradFromCompile } from '../src/native/scalar/scalar-compile.js';
 
 function relClose(actual: number, expected: number, relTol: number): void {
   const scale = Math.max(1, Math.abs(expected));

@@ -5,7 +5,7 @@
  * correctly rounded, so the numbers do not depend on the engine's `Math.pow`/`exp`/`log`.
  */
 import { scalar } from '../../src/index.js';
-import type { FitScalarOptions } from '../../src/fit-scalar.js';
+import type { FitScalarOptions } from '../../src/native/scalar/fit-scalar.js';
 
 type Node = ReturnType<typeof scalar.symbol>;
 

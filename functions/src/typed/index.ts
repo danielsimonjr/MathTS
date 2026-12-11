@@ -246,3 +246,8 @@ export const typedFunctions = {
   ...typedAlgebra,
   ...typedUnit,
 };
+
+// Sampled-data reductions, numeric gradient and numeric Hessian / Jacobian (#2682).
+export { logsumexp, softmax, cumprod, cummax, cummin, cumtrapz } from './sample-reductions.js';
+export { gradient } from './sample-gradient.js';
+export { hessian, numericJacobian } from './numeric-derivatives.js';
