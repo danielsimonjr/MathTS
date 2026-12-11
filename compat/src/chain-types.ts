@@ -175,7 +175,7 @@ type NumberPreservingMethod =
   | 'square'
   | 'unaryMinus';
 
-/** Binary methods: the chain supplies the first operand, so one more is required. */
+/** Binary methods: the chain supplies the first operand, so one more is required (`chain(2).add()` is rejected). */
 type NumberBinaryMethod = 'add' | 'divide' | 'mod' | 'multiply' | 'subtract';
 
 /**
@@ -200,7 +200,7 @@ type DeclaredChainMethod<K> = K extends 'format'
  */
 type ValueChainMembers = {
   [K in keyof MathJsInstance]-?: DeclaredChainMethod<K> &
-    (<Held, Rest extends unknown[]>(
+    (<Held, Rest extends (K extends NumberBinaryMethod ? [unknown, ...unknown[]] : unknown[])>(
       this: { done(): Held },
       ...rest: Rest
     ) => ChainResult<MathJsInstance[K], Held, Rest>);
