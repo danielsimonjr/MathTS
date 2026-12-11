@@ -48,13 +48,13 @@ import {
 import { polyGcdZ } from './factorization/integer-poly.js';
 import { euclidSnap } from './euclid.js';
 import { toSamples } from '../utils/samples.js';
-import { renderPolynomial } from '../cas/render-polynomial.js';
+import { renderPolynomial } from './render-polynomial.js';
 import {
   PolynomialDegreeError,
   PolynomialSizeError,
   polynomialDegreeMessage,
   polynomialSizeMessage,
-} from '../cas/polynomial-limits.js';
+} from './polynomial-limits.js';
 import { derivativeOfAdditiveTerms } from './string-derivative.js';
 import { factoryScope } from '../shared/scope.js';
 import {
@@ -63,10 +63,7 @@ import {
   isParenthesised,
   hasTopLevelComma,
 } from './call-rewrite.js';
-import {
-  collapseIdenticalFactors,
-  tryPolynomialCanonicalForm,
-} from '../cas/polynomial-canonical.js';
+import { collapseIdenticalFactors, tryPolynomialCanonicalForm } from './polynomial-canonical.js';
 
 // =============================================================================
 // Type Aliases

@@ -6,7 +6,7 @@
 
 import { describe, it, expect } from 'vitest';
 import { solve, solveExact, integrate, expand } from '../src/index.js';
-import { coefficientTexts } from '../src/cas/render-polynomial.js';
+import { coefficientTexts } from '../src/typed/render-polynomial.js';
 
 describe('#966 item 1: a polynomial that is identically zero is an identity, whatever its power', () => {
   it('solve((x-x)^1000000000) is an identity, not a degree error', () => {

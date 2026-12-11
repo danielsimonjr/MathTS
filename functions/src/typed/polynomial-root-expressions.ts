@@ -1,5 +1,5 @@
 import { mathTyped } from '@danielsimonjr/mathts-core';
-import * as roots from '../cas/real-roots.js';
+import * as roots from './real-roots.js';
 import { residue, padeApproximant } from './numeric.js';
 import { polyval, degree, discriminant, resultant } from './algebra.js';
 

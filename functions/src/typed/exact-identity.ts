@@ -21,8 +21,8 @@ import {
   negMP,
   totalDegree,
   type MultiPoly,
-} from '../typed/factorization/multi-poly.js';
-import { bigintGcd } from '../typed/factorization/integer-poly.js';
+} from './factorization/multi-poly.js';
+import { bigintGcd } from './factorization/integer-poly.js';
 import type { MathNode } from '../utils/node.js';
 import { MAX_POLYNOMIAL_DEGREE, MAX_POLYNOMIAL_TERMS } from './polynomial-limits.js';
 

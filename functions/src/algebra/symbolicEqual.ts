@@ -1,5 +1,8 @@
 import { isConstantNode } from '../utils/is.js';
-import { isExactPolynomialIdentity, isSyntacticPolynomialIdentity } from '../cas/exact-identity.js';
+import {
+  isExactPolynomialIdentity,
+  isSyntacticPolynomialIdentity,
+} from '../typed/exact-identity.js';
 import { factory } from '../utils/factory.js';
 import type { MathNode } from '../utils/node.js';
 import type { TypedFunction } from '../core/function/typed.js';

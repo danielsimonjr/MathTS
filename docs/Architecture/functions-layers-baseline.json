@@ -16,17 +16,7 @@
   ],
   "sharedImportsLayer": [],
   "nativeImportsFactories": [],
-  "layerImportsCas": [
-    "functions/src/algebra/simplify.ts -> functions/src/cas/polynomial-canonical.ts",
-    "functions/src/algebra/symbolicEqual.ts -> functions/src/cas/exact-identity.ts",
-    "functions/src/typed/algebra.ts -> functions/src/cas/polynomial-canonical.ts",
-    "functions/src/typed/algebra.ts -> functions/src/cas/polynomial-limits.ts",
-    "functions/src/typed/algebra.ts -> functions/src/cas/render-polynomial.ts",
-    "functions/src/typed/factorization/multi-poly.ts -> functions/src/cas/render-polynomial.ts",
-    "functions/src/typed/polynomial-ideal.ts -> functions/src/cas/polynomial-limits.ts",
-    "functions/src/typed/polynomial-ideal.ts -> functions/src/cas/render-polynomial.ts",
-    "functions/src/typed/polynomial-root-expressions.ts -> functions/src/cas/real-roots.ts"
-  ],
+  "layerImportsCas": [],
   "layerImportsComposite": [
     "functions/src/native/scalar/fit-scalar.ts -> functions/src/composite/optimization-extra.ts",
     "functions/src/native/signal/fir-smoothing.ts -> functions/src/composite/signal-filter-extra.ts",

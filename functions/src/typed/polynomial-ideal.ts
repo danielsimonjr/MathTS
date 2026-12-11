@@ -12,13 +12,13 @@
  * basis-size caps throw an honest error instead of returning wrong results.
  */
 
-import { coefficientTexts, renderPolynomial } from '../cas/render-polynomial.js';
+import { coefficientTexts, renderPolynomial } from './render-polynomial.js';
 import {
   MAX_POLYNOMIAL_DEGREE,
   MAX_POLYNOMIAL_TERMS,
   PolynomialDegreeError,
   PolynomialSizeError,
-} from '../cas/polynomial-limits.js';
+} from './polynomial-limits.js';
 
 /** One monomial: coefficient × Π varsᵢ^powersᵢ (dense exponent vector). */
 export interface Term {

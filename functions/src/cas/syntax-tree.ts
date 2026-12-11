@@ -7,7 +7,7 @@
  */
 
 import { parse, evaluate } from '../factories/evaluate.js';
-import { MAX_POLYNOMIAL_DEGREE, PolynomialDegreeError } from './polynomial-limits.js';
+import { MAX_POLYNOMIAL_DEGREE, PolynomialDegreeError } from '../typed/polynomial-limits.js';
 
 export { MAX_POLYNOMIAL_DEGREE, PolynomialDegreeError };
 

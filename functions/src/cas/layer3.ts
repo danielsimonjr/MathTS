@@ -28,7 +28,7 @@ import {
 import { factorUnivariateZ } from '../typed/factorization/zassenhaus.js';
 import { ratAdd, ratSub, ratMul, ratDiv, ratFromBigint, RAT_ZERO, type Rat } from './rat.js';
 import { renderCoeffTimes } from './render-coeff-times.js';
-import { renderPolynomial } from './render-polynomial.js';
+import { renderPolynomial } from '../typed/render-polynomial.js';
 
 function ratEq(a: Rat, b: Rat): boolean {
   return a.num === b.num && a.den === b.den;
