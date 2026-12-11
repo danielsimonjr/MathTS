@@ -1,5 +1,5 @@
 /**
- * Coverage tests for functions/src/typed/cas.ts.
+ * Coverage tests for functions/src/cas/symbolic.ts.
  *
  * These tests target branches not exercised by the existing cas.test.ts and
  * typed-cas-batch-workers.test.ts suites:
@@ -46,7 +46,7 @@ import {
   casExpand,
   casFactor,
   CAS_BATCH_THRESHOLD,
-} from '../src/typed/cas.js';
+} from '../src/cas/symbolic.js';
 
 // =============================================================================
 // integrate — symbolic-form branches

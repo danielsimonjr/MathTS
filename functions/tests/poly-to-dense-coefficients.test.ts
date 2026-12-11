@@ -6,7 +6,7 @@ import {
 } from '../src/typed/polynomial-ideal.js';
 import { parseRationalFunction } from '../src/cas/rational-integrate.js';
 import { factorPolynomialUnivariate } from '../src/typed/factorization/index.js';
-import { symbolicIntegral } from '../src/cas-integration.js';
+import { symbolicIntegral } from '../src/cas/integration.js';
 
 /**
  * Independent dense-fill oracle (the pre-consolidation loop). Expected values

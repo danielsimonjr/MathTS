@@ -6,7 +6,7 @@
  * sampled table cannot tell the input from 1/s^2.
  */
 import { describe, it, expect } from 'vitest';
-import { limit, inverseLaplaceTransform } from '../src/typed/cas.js';
+import { limit, inverseLaplaceTransform } from '../src/cas/symbolic.js';
 
 describe('#1022 limit: samples that shrink to zero, and an oscillation', () => {
   it.each([

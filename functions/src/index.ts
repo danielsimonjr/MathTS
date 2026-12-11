@@ -16,10 +16,10 @@ export type * from './typed/public-type-exports.js';
 // Native plain TypeScript modules (without mathTyped dispatch)
 export * from './native/index.js';
 
-// CAS functions — re-exported from the entry point rather than from
-// `typed/index.js` so the module graph stays acyclic: `cas.ts` depends on the
-// expression evaluator, which depends on the `typed/index.js` barrel.
-export * from './typed/cas.js';
+// CAS barrel — its own layer rather than part of `typed/index.js` so the module
+// graph stays acyclic: the CAS depends on the expression evaluator, which
+// depends on the `typed/index.js` barrel.
+export * from './cas/index.js';
 
 // Activated mathjs leaf factory functions (factory_* and factory_compatBridge live on ./internal/factories)
 export {
@@ -438,7 +438,7 @@ export type {
 } from './scalar-dimension.js';
 
 // First-order uncertainty propagation. Kept off `typed/index.js` for the same
-// reason as `cas.ts`: this module imports the expression evaluator, and the
+// reason as the CAS barrel (`cas/index.js`): this module imports the expression evaluator, and the
 // evaluator imports the typed barrel.
 export {
   propagateUncertainty,
@@ -531,7 +531,7 @@ export type { OrthOptions } from './linalg-svd-extra.js';
 
 // Numeric Jacobian (F: R^n -> R^m; central differences by default, optional
 // forward scheme) — foundation for fsolve (Phase 1 Task 3). Complements the
-// symbolic `jacobian` (typed/cas.ts).
+// symbolic `jacobian` (cas/symbolic.ts).
 export { hessian, numericJacobian } from './typed/numeric-derivatives.js';
 
 // Phase 1 Task 2 — open (non-bracketing) scalar root-finders. Complement the
@@ -624,9 +624,6 @@ export type { KMeansResult } from './clustering-extra.js';
 
 // Issue 379 — box-constrained LCP (projected Gauss-Seidel) for contact and joint impulses.
 
-// Gap-analysis Wave D — symbolic indefinite integration (complements numeric integrate).
-export { symbolicIntegral } from './cas-integration.js';
-
 // Gap-analysis Wave D — digital filter design + application (vs scipy.signal).
 export { firwin, butter, lfilter, lfilterZi, filtfilt } from './signal-filter-extra.js';
 
@@ -666,15 +663,6 @@ export type {
 } from '@danielsimonjr/mathts-matrix';
 
 // Gap-analysis 2026-11-04 Batch C — numerical methods (global optimizers, constrained, Gauss nodes, quadrature, finite differences).
-
-// Gap-analysis 2026-11-04 Batch D — real roots (number theory and integer matrices live in ./native/index.js).
-export {
-  sturmSequence,
-  sturmRootCount,
-  descartesSignChanges,
-  isolateRealRoots,
-  realRoots,
-} from './cas/real-roots.js';
 
 // Gap-analysis 2026-11-04 Batch E1 — signal processing (sinc re-export; other signal modules live in ./native/index.js).
 export { sinc } from './signal-filter-extra.js';

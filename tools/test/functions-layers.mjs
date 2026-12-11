@@ -40,6 +40,7 @@ export const ALLOWED_INDEX_REEXPORT_TARGETS = new Set([
   './typed/public-type-exports.js',
   './factories/index.js',
   './native/index.js',
+  './cas/index.js',
   './support/index.js',
 ]);
 

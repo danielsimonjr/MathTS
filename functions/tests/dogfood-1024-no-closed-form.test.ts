@@ -4,7 +4,7 @@
  * typed error, so each function now throws a `NoClosedFormError`.
  */
 import { describe, it, expect } from 'vitest';
-import { laplace, inverseLaplace, NoClosedFormError } from '../src/typed/cas.js';
+import { laplace, inverseLaplace, NoClosedFormError } from '../src/cas/symbolic.js';
 import * as functions from '../src/index.js';
 
 describe('#1024 laplace and inverseLaplace: a typed error, not a marker', () => {

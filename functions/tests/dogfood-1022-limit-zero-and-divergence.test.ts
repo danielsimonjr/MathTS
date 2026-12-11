@@ -3,7 +3,7 @@
  * divergence. Expected values from SymPy `limit` (oracle script of the batch fixer).
  */
 import { describe, it, expect } from 'vitest';
-import { limit } from '../src/typed/cas.js';
+import { limit } from '../src/cas/symbolic.js';
 
 type Dir = 'left' | 'right' | undefined;
 const ORACLE: [string, number, Dir, number][] = [
