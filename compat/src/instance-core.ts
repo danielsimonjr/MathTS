@@ -318,6 +318,8 @@ interface MathInstanceOverrides {
   subset: (...args: unknown[]) => unknown;
   unit: CompatUnitFunction;
   xgcd: NamedXgcd;
+  /** The type name of any value. */
+  typeOf: ((value: unknown) => string) & typeof mathFunctions.typeOf;
 
   // Type creation
   complex: typeof baseShims.complex;

@@ -56,14 +56,21 @@ export type CompatMultiply = {
   (left: number[], right: number[][]): number[];
   (left: MathNumericType[], right: MathArray[]): MathNumericType[];
   (left: BridgeMatrix, right: MathArray[]): BridgeMatrix;
+  (left: CollectionMatrix, right: CollectionMatrix): CollectionMatrix;
+  (left: BridgeMatrix, right: BridgeMatrix): BridgeMatrix;
 } & NumericStringArithmetic &
   BinaryMultiply;
 /** `dotMultiply`. */
 export type CompatDotMultiply = typeof dotMultiply;
 /** `sqrt`. */
-export type CompatSqrt = ((value: BigNumber) => number | BigNumber | Complex) & PublicSqrt;
-/** `abs`. */
-export type CompatAbs = PublicAbs;
+export type CompatSqrt = ((value: CompatBigNumber) => CompatBigNumber | MathjsComplexValue) &
+  ((value: BigNumber) => BigNumber | Complex) &
+  PublicSqrt;
+/** `abs`: a Fraction or BigNumber keeps its type. */
+export type CompatAbs = {
+  (value: MathjsFraction): MathjsFraction;
+  (value: CompatBigNumber): CompatBigNumber;
+} & PublicAbs;
 /** `exp`. */
 export type CompatExp = ((value: CompatBigNumber) => CompatBigNumber) & PublicExp;
 
@@ -103,6 +110,7 @@ type RoundingCollection = readonly unknown[] | BridgeMatrix;
 
 /** Rounding a scalar at every supplied decimal count follows the precision collection's shape. */
 export type CompatRounding = {
+  (value: CompatBigNumber, decimals?: number | CompatBigNumber): CompatBigNumber;
   (value: number, decimals: number[]): number[];
   (value: number, decimals: MathArray<number>): MathArray<number>;
   (value: number, decimals: CollectionMatrix<number>): CollectionMatrix<number>;
