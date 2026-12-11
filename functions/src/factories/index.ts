@@ -52,13 +52,13 @@ import { add, multiply } from '../typed/arithmetic.js';
 import { registerDivideInverse } from '../typed/divide-inverse.js';
 import { registerCollectionBinary } from '../typed/collection-binary.js';
 import { registerExactReductions } from '../typed/exact-reductions.js';
+import type { BridgeMatrix } from '../../types/bridge-matrix.js';
 import type {
-  BridgeMatrix,
   PublicDet,
   PublicMad,
   PublicMedian,
   PublicMode,
-} from '../typed/public-type-exports.js';
+} from '../../types/public-overloads.generated.js';
 
 type ScalarValue = number | CoreComplex | CoreBigNumber | CoreFraction;
 type FactoryCallable<Factory extends (...args: never[]) => unknown, Call> = Omit<

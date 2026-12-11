@@ -48,7 +48,7 @@ interface Scope {
 }
 
 import { readJsonTypeTag } from '@danielsimonjr/mathts-core/internal';
-import type { BridgeMatrix } from '../typed/public-type-exports.js';
+import type { BridgeMatrix } from '../../types/bridge-matrix.js';
 import { factoryScope } from '../shared/scope.js';
 import * as activatedFactories from './index.js';
 import * as typedFns from '../typed/expression-eval-barrel.js';
