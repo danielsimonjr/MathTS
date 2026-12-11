@@ -1,5 +1,5 @@
 import { mathTyped } from '@danielsimonjr/mathts-core';
-import { cov, corrcoef } from '../descriptive-stats.js';
+import { cov, corrcoef } from '../composite/descriptive-stats.js';
 
 /** Evaluate scalar and matrix covariance with optional normalization and layout. */
 export const covarianceExpression = /* @__PURE__ */ mathTyped('cov', {

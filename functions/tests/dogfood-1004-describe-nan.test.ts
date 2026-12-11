@@ -1,5 +1,5 @@
 import { describe as suite, it, expect } from 'vitest';
-import { describe } from '../src/descriptive-stats.js';
+import { describe } from '../src/composite/descriptive-stats.js';
 
 const KEYS = [
   'min',

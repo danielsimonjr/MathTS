@@ -5,9 +5,9 @@
  * Hadamard (Sylvester), Pascal, DFT, Hankel, block-diagonal, Khatri-Rao,
  * Fiedler, Leslie and Helmert matrices.
  */
-import { nativeMatrixRows, type NativeMatrixInput } from './matrix/native-matrix-rows.js';
+import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 import { Complex } from '@danielsimonjr/mathts-core';
-import { assertAllocSize, assertLoopOrder } from './utils/limits.js';
+import { assertAllocSize, assertLoopOrder } from '../utils/limits.js';
 
 type Vec = readonly number[] | Float64Array;
 

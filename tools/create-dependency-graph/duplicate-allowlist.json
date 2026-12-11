@@ -301,7 +301,7 @@
     },
     {
       "names": ["fftshift", "ifftshift"],
-      "filesGlob": ["functions/src/signal/fft-helpers.ts"],
+      "filesGlob": ["functions/src/composite/fft-helpers.ts"],
       "reason": "toolkit-vs-public-surface split: after the 2026-07 consolidation both fftshift/ifftshift route through ONE roll algorithm (rollBy<T> in functions/src/signal/fft.ts) \u2014 fft.ts keeps the generic <T> toolkit member used by the complex-FFT toolkit and its tests, fft-helpers.ts keeps the thin public number[] surface (exported from the package index) that delegates to it. The static scanner still counts each `export function fftshift` as an own declaration; allowlisting the public wrapper leaves fft.ts's generic as the single canonical algorithm. Guarded by functions/tests/signal/fftshift-parity.test.ts (asserts both surfaces produce identical rolls). 2026-07 dedup campaign."
     },
     {
@@ -438,7 +438,7 @@
     {
       "names": ["histogram"],
       "filesGlob": ["plot/src/histogram.ts"],
-      "reason": "same name, different function: plot/src/histogram.ts renders an SVG histogram; functions/src/descriptive-stats.ts's histogram (left canonical) computes bin counts/edges (HistogramResult). Distinct-by-domain. 2026-07 dedup campaign, closing tail slice."
+      "reason": "same name, different function: plot/src/histogram.ts renders an SVG histogram; functions/src/composite/descriptive-stats.ts's histogram (left canonical) computes bin counts/edges (HistogramResult). Distinct-by-domain. 2026-07 dedup campaign, closing tail slice."
     },
     {
       "names": ["line"],

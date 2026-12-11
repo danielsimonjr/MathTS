@@ -3781,7 +3781,7 @@ function generateParallelPairingMarkdown(p: ParallelPairing): string {
  * `cumsum`/`variance` duplicated across the typed/factory/compat layers;
  * `fftshift`/`ifftshift` defined independently in both
  * `functions/src/signal/fft.ts` (generic `<T>`) and
- * `functions/src/signal/fft-helpers.ts` (`number[]`). This is the measurement
+ * `functions/src/composite/fft-helpers.ts` (`number[]`). This is the measurement
  * that scopes a consolidation campaign — later it can gate CI directly.
  *
  * A "definer" is a file that OWNS a symbol's implementation body — the name is
@@ -4097,7 +4097,7 @@ function collectOwnDefiners(
  * in `publicSurface.publicNamed` (`${file}::${name}`, a NAMED re-export chain
  * to a root). This is what correctly resolves cases like `fftshift`, which is
  * OWN-defined in both `functions/src/signal/fft.ts` and
- * `functions/src/signal/fft-helpers.ts` — only the latter is named-re-exported
+ * `functions/src/composite/fft-helpers.ts` — only the latter is named-re-exported
  * by `functions/src/index.ts`, so only it is flagged public; a coarser "is the
  * NAME present anywhere in the package's export surface" check would wrongly
  * call both public (package-export-surfaces.json is a flat per-package name
@@ -4155,7 +4155,7 @@ function finalizeDuplicateEntry(
  * in `publicSurface.publicNamed` (`${file}::${name}`, a NAMED re-export chain
  * to a root). This is what correctly resolves cases like `fftshift`, which is
  * OWN-defined in both `functions/src/signal/fft.ts` and
- * `functions/src/signal/fft-helpers.ts` — only the latter is named-re-exported
+ * `functions/src/composite/fft-helpers.ts` — only the latter is named-re-exported
  * by `functions/src/index.ts`, so only it is flagged public; a coarser "is the
  * NAME present anywhere in the package's export surface" check would wrongly
  * call both public (package-export-surfaces.json is a flat per-package name

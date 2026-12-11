@@ -11,7 +11,7 @@ import {
   fiedlerMatrix,
   leslieMatrix,
   helmertMatrix,
-} from '../src/linalg-special-matrices.js';
+} from '../src/composite/linalg-special-matrices.js';
 
 const det = (M: number[][]): number => {
   const A = M.map((r) => r.slice());

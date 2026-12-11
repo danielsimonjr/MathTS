@@ -9,7 +9,7 @@ import { nativeMatrixRows, type NativeMatrixInput } from '../../matrix/native-ma
  */
 import { mathTyped, divideByScale, scaleForVariance } from '@danielsimonjr/mathts-core';
 import { variance as _variance, mean as _mean } from '../../typed/arithmetic.js';
-import { skewness, kurtosis, rankdata } from '../../descriptive-stats.js';
+import { skewness, kurtosis, rankdata } from '../../composite/descriptive-stats.js';
 import { chiSquaredSF, fCDF, fSF } from './distribution-functions.js';
 import { normalCDF as _normalCDF, normalPDF as _normalPDF } from '../../typed/distributions.js';
 import { lgamma as _lgamma } from '../../typed/special.js';

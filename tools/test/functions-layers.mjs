@@ -12,6 +12,12 @@
  *   - nativeImportsFactories: `functions/src/native/**` importing `functions/src/factories/**`
  *   - layerImportsCas: every `functions/src/**` module outside `cas/` (except the
  *     root `index.ts`, which re-exports the `cas/index.ts` barrel) importing `functions/src/cas/**`
+ *   - layerImportsComposite: every `functions/src/**` module outside `composite/` (except the
+ *     root `index.ts`) importing `functions/src/composite/**`
+ *   - barrelReexportsOutsideLayer: a layer barrel (`native/`, `composite/`, `cas/` `index.ts`)
+ *     re-exporting a module outside its own directory. A barrel's re-export targets are
+ *     members of its layer, so a target outside the directory would escape that
+ *     layer's import rules.
  *
  * Modes:
  *   - default: compares against `docs/Architecture/functions-layers-baseline.json`
@@ -42,6 +48,7 @@ export const ALLOWED_INDEX_REEXPORT_TARGETS = new Set([
   './typed/public-type-exports.js',
   './factories/index.js',
   './native/index.js',
+  './composite/index.js',
   './cas/index.js',
   './support/index.js',
 ]);
@@ -56,6 +63,13 @@ export const ALLOWED_REGISTRATION_HOOKS = new Set([
   'registerExactReductions',
 ]);
 
+/** Layer barrels whose re-export targets must stay inside the barrel's directory. */
+export const LAYER_BARRELS = [
+  'functions/src/native/index.ts',
+  'functions/src/composite/index.ts',
+  'functions/src/cas/index.ts',
+];
+
 export const VIOLATION_CATEGORIES = [
   'directIndexExports',
   'typedImportsFactories',
@@ -63,6 +77,8 @@ export const VIOLATION_CATEGORIES = [
   'sharedImportsLayer',
   'nativeImportsFactories',
   'layerImportsCas',
+  'layerImportsComposite',
+  'barrelReexportsOutsideLayer',
 ];
 
 /**
@@ -122,6 +138,10 @@ export function analyzeFunctionsLayers(graph) {
   const nativeImportsFactories = new Set();
   /** @type {Set<string>} */
   const layerImportsCas = new Set();
+  /** @type {Set<string>} */
+  const layerImportsComposite = new Set();
+  /** @type {Set<string>} */
+  const barrelReexportsOutsideLayer = new Set();
 
   const indexInfo = fnFiles.get('functions/src/index.ts');
   if (!indexInfo) {
@@ -192,6 +212,22 @@ export function analyzeFunctionsLayers(graph) {
       ) {
         layerImportsCas.add(edge);
       }
+
+      if (
+        filePath !== 'functions/src/index.ts' &&
+        !filePath.startsWith('functions/src/composite/') &&
+        target.startsWith('functions/src/composite/')
+      ) {
+        layerImportsComposite.add(edge);
+      }
+
+      if (
+        LAYER_BARRELS.includes(filePath) &&
+        dep.reExport === true &&
+        !target.startsWith(posix.dirname(filePath) + '/')
+      ) {
+        barrelReexportsOutsideLayer.add(edge);
+      }
     }
   }
 
@@ -202,6 +238,8 @@ export function analyzeFunctionsLayers(graph) {
     sharedImportsLayer: [...sharedImportsLayer].sort(),
     nativeImportsFactories: [...nativeImportsFactories].sort(),
     layerImportsCas: [...layerImportsCas].sort(),
+    layerImportsComposite: [...layerImportsComposite].sort(),
+    barrelReexportsOutsideLayer: [...barrelReexportsOutsideLayer].sort(),
   };
 }
 
