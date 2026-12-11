@@ -5,6 +5,7 @@
  * @packageDocumentation
  */
 import type { TypedFunction } from '@danielsimonjr/mathts-core';
+import type { BridgeMatrix } from '@danielsimonjr/mathts-functions';
 import type {
   CollectionMatrix,
   MathArray,
@@ -32,6 +33,9 @@ export type CompatIsFinite = {
   (x: MathScalarType | string | null): boolean;
   <E>(x: MathArray<E>): MathArray<boolean>;
   <E>(x: CollectionMatrix<E>): CollectionMatrix<boolean>;
+  // An untyped collection (`MathCollection`, a `sparse(...)` result) keeps
+  // mathjs's declared `MathCollection` result; the elements are booleans.
+  (x: MathCollection | BridgeMatrix): MathCollection;
 } & TypedMetadata;
 
 /** `count(x)`: the number of elements of a collection, or the length of a string. */

@@ -12,3 +12,10 @@ Audit: diff has no forbidden patterns, no budget/gate edits, no closing keywords
 Pinned (failing) by `compat/tests/chain-predicates-2484-s8-challenge-type-consumer.mts`, added to `compat/tests/chain-generic-2484-s4-challenge.test.ts`. The same file with `mathjs` as the import compiles with 0 diagnostics (strict NodeNext).
 
 Command: `cd compat && bunx vitest run tests/chain-generic-2484-s4-challenge.test.ts` -> 1 failed (4 diagnostics, lines 11-12).
+
+## Resolution (reviewer pass)
+
+- **F1 Fixed**: `CompatIsFinite` gains a last overload `(x: MathCollection | BridgeMatrix): MathCollection` (mathjs's declared result); the typed `MathArray<E>` / `CollectionMatrix<E>` overloads still return boolean collections.
+- **F2 Fixed**: the same overload accepts `BridgeMatrix` (the `sparse(...)` result).
+
+Command: `cd compat && bunx vitest run tests/chain-generic-2484-s4-challenge.test.ts` -> 1 passed (0 diagnostics).
