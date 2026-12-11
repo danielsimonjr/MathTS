@@ -9,7 +9,7 @@ import type {
   MathNode,
   TypedNodeConstructors,
 } from './expression-types.js';
-import { createCompatResultSet } from './compat-result-set.js';
+import { createCompatResultSet, type CompatResultSetClass } from './compat-result-set.js';
 import { defaultSparseBignumber } from './compat-instance-bignumber-source.js';
 import { compatJsonTag } from './json-type-key.js';
 import { wrapCompatSpa } from './compat-spa.js';
@@ -201,6 +201,7 @@ type FractionPartResult = {
 type NativeCompatSymbols = {
   index: typeof compatIndex;
   Help: typeof Help;
+  ResultSet: CompatResultSetClass;
   BigNumber: InstanceBigNumberCtor;
   Complex: MathjsComplexConstructor;
   Fraction: MathjsFractionConstructor;
@@ -305,7 +306,7 @@ type FallbackNodeClass<C extends FallbackClassName, K extends keyof FactoryConst
 
 type FactoryConstructorSurfaces = Omit<
   FactoryConstructors,
-  keyof CompoundNodeConstructors | FallbackClassName
+  keyof CompoundNodeConstructors | FallbackClassName | 'ResultSet'
 > & {
   SymbolNode: FallbackNodeClass<'SymbolNode', 'onUndefinedSymbol'>;
   FunctionNode: FallbackNodeClass<'FunctionNode', 'onUndefinedFunction'>;

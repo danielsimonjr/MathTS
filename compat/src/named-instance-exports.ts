@@ -348,7 +348,6 @@ export const RelationalNode: Symbols['RelationalNode'] =
 export type SymbolNode = CompatSymbolNode;
 export const SymbolNode: Symbols['SymbolNode'] = /* #__PURE__ */ namedAstClass('SymbolNode');
 
-/** The default compatibility instance's documentation class. */
 /** A documentation object returned by `help`. */
 export type namedHelpClass = InstanceType<typeof mathFunctions.Help>;
 export const namedHelpClass: typeof mathFunctions.Help = /* #__PURE__ */ namedClass('Help');
