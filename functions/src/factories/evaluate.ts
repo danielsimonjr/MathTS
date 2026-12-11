@@ -219,20 +219,6 @@ const scopeLayers: ReadonlyArray<Record<string, unknown>> = [
   evaluateConstantsAndOverrides,
   transforms,
 ];
-const scopeNames = new Set(scopeLayers.flatMap((layer) => Object.keys(layer)));
-const mathScope: Record<string, unknown> = {};
-const unsafeMathScope: Record<string, unknown> = {};
-for (const key of scopeNames) {
-  for (let i = scopeLayers.length - 1; i >= 0; i--) {
-    const layer = scopeLayers[i];
-    if (!Object.hasOwn(layer, key)) continue;
-    const binding = layer[key];
-    unsafeMathScope[key] = binding;
-    if (!EVALUATE_SCOPE_OMIT.has(key)) mathScope[key] = binding;
-    break;
-  }
-}
-
 /**
  * The functions of the native math namespace for `chain` (#1860): every function an
  * expression can call (the factory scope, the activated factories and the typed functions,
@@ -343,8 +329,6 @@ function bindNumericConstants(
   bindLivePhysicalConstants(scope, imported, activatedFactories, physicalConstantDeps);
 }
 
-bindNumericConstants(mathScope);
-bindNumericConstants(unsafeMathScope);
 bindNumericConstants(factoryScope.mathWithTransform as Record<string, unknown>);
 
 /**
@@ -356,14 +340,55 @@ bindNumericConstants(factoryScope.mathWithTransform as Record<string, unknown>);
  */
 const MATRIX_LITERALS = Symbol.for('mathts.expression.matrixLiterals');
 const matrixLiteralsFollowConfig = (): boolean => liveConfig.matrix !== 'Array';
-for (const scope of [mathScope, unsafeMathScope]) {
-  Object.defineProperty(scope, MATRIX_LITERALS, { value: matrixLiteralsFollowConfig });
-}
-
-const _evaluate = createEvaluate(parse, mathScope, configFingerprint);
-const _evaluateUnsafe = createEvaluate(parse, unsafeMathScope, configFingerprint);
 
 type EvaluateRunner = ReturnType<typeof createEvaluate>;
+
+/** The merged expression namespaces and their evaluators, built on first use (#2682 PR 13). */
+interface ExpressionScopes {
+  /** The sandboxed namespace: every scope layer minus `EVALUATE_SCOPE_OMIT`. */
+  readonly safe: Record<string, unknown>;
+  /** The namespace of the `{ unsafe: true }` paths: every scope layer. */
+  readonly unsafe: Record<string, unknown>;
+  readonly evaluate: EvaluateRunner;
+  readonly evaluateUnsafe: EvaluateRunner;
+}
+
+let expressionScopesCache: ExpressionScopes | undefined;
+
+/**
+ * Merge `scopeLayers` (later layers win) into the safe and unsafe namespaces, bind the live
+ * numeric and physical constants and the matrix-literal host setting, and build both
+ * evaluators. The work runs on the first evaluate/compile/parser/reviver call instead of at
+ * module load, so importing this module does not copy the whole namespace (#2671).
+ */
+function expressionScopes(): ExpressionScopes {
+  if (expressionScopesCache) return expressionScopesCache;
+  const scopeNames = new Set(scopeLayers.flatMap((layer) => Object.keys(layer)));
+  const mathScope: Record<string, unknown> = {};
+  const unsafeMathScope: Record<string, unknown> = {};
+  for (const key of scopeNames) {
+    for (let i = scopeLayers.length - 1; i >= 0; i--) {
+      const layer = scopeLayers[i];
+      if (!Object.hasOwn(layer, key)) continue;
+      const binding = layer[key];
+      unsafeMathScope[key] = binding;
+      if (!EVALUATE_SCOPE_OMIT.has(key)) mathScope[key] = binding;
+      break;
+    }
+  }
+  bindNumericConstants(mathScope);
+  bindNumericConstants(unsafeMathScope);
+  for (const scope of [mathScope, unsafeMathScope]) {
+    Object.defineProperty(scope, MATRIX_LITERALS, { value: matrixLiteralsFollowConfig });
+  }
+  expressionScopesCache = {
+    safe: mathScope,
+    unsafe: unsafeMathScope,
+    evaluate: createEvaluate(parse, mathScope, configFingerprint),
+    evaluateUnsafe: createEvaluate(parse, unsafeMathScope, configFingerprint),
+  };
+  return expressionScopesCache;
+}
 type ExpressionScope = Parameters<typeof _compileExpression>[1];
 
 /** Expression strings in nested arrays, as `evaluate` and `compile` take them (mathjs). */
@@ -631,7 +656,8 @@ export function evaluate(
   scope?: Record<string, unknown> | Scope,
   options?: PhysicsEvaluateOptions
 ): number | unknown[] | BridgeMatrix {
-  return runEvaluate(_evaluate, _evaluateUnsafe, exprOrExprs, scope, options) as
+  const { evaluate: run, evaluateUnsafe } = expressionScopes();
+  return runEvaluate(run, evaluateUnsafe, exprOrExprs, scope, options) as
     number | unknown[] | BridgeMatrix;
 }
 
@@ -670,8 +696,9 @@ export function compileExpr(
   expr: string | NestedExpressions | BridgeMatrix,
   options?: PhysicsEvaluateOptions
 ): CompiledExpressionResult | unknown[] | BridgeMatrix {
-  return eachExpression(expr, (one) => compileInScope(mathScope, unsafeMathScope, one, options)) as
-    CompiledExpressionResult | unknown[] | BridgeMatrix;
+  return eachExpression(expr, (one) =>
+    compileInScope(expressionScopes().safe, expressionScopes().unsafe, one, options)
+  ) as CompiledExpressionResult | unknown[] | BridgeMatrix;
 }
 
 // ---------------------------------------------------------------------------
@@ -684,9 +711,10 @@ function parserEvaluate(
   scope?: Map<string, unknown>,
   options?: Readonly<Record<string, unknown>>
 ): unknown {
+  const { evaluate: run, evaluateUnsafe } = expressionScopes();
   return runEvaluate(
-    _evaluate,
-    _evaluateUnsafe,
+    run,
+    evaluateUnsafe,
     expr,
     scope,
     options as PhysicsEvaluateOptions | undefined
@@ -720,7 +748,7 @@ export const Parser: ParserConstructor = /* #__PURE__ */ createParserClass({
   evaluate: parserEvaluate,
   parse,
   reviveFunction: (source: string, scope: Map<string, unknown>): unknown =>
-    reviveFunctionDefinition(parse, mathScope, source, scope),
+    reviveFunctionDefinition(parse, expressionScopes().safe, source, scope),
 } as unknown as Parameters<typeof createParserClass>[0]);
 
 /**
@@ -905,6 +933,7 @@ function buildScopedMathNamespace(
   imported: Record<string, unknown>,
   hidden: ReadonlySet<string>
 ): Record<string, unknown> {
+  const mathScope = expressionScopes().safe;
   const base: Record<string, unknown> = {};
   for (const key of Object.keys(mathScope)) {
     if (!hidden.has(key)) base[key] = Object.getOwnPropertyDescriptor(mathScope, key)?.value;
@@ -919,6 +948,7 @@ function buildUnsafeScopedMathNamespace(
   hidden: ReadonlySet<string>
 ): Record<string, unknown> {
   const scoped = buildScopedMathNamespace(imported, hidden);
+  const unsafeMathScope = expressionScopes().unsafe;
   for (const key of EVALUATE_SCOPE_OMIT) {
     if (!hidden.has(key) && Object.hasOwn(unsafeMathScope, key)) {
       scoped[key] = unsafeMathScope[key];
