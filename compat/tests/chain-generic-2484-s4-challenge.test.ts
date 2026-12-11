@@ -10,6 +10,7 @@ const fixtures = [
   './chain-predicates-2484-s8-type-consumer.mts',
   './chain-predicates-2484-s8-challenge-type-consumer.mts',
   './chain-number-theory-2484-s9-type-consumer.mts',
+  './chain-conversions-2484-s10-type-consumer.mts',
 ].map((file) => fileURLToPath(new URL(file, import.meta.url)));
 
 describe('MathJsChain<T> propagates through methods like mathjs 15.3.0 (Refs #2484)', () => {
