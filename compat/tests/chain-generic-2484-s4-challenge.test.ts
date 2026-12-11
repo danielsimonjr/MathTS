@@ -2,12 +2,13 @@ import { describe, it, expect } from 'vitest';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
-const fixture = fileURLToPath(
-  new URL('./chain-generic-2484-s4-type-consumer.mts', import.meta.url)
-);
+const fixtures = [
+  './chain-generic-2484-s4-type-consumer.mts',
+  './chain-members-2484-s6-type-consumer.mts',
+].map((file) => fileURLToPath(new URL(file, import.meta.url)));
 
 describe('MathJsChain<T> propagates through methods like mathjs 15.3.0 (Refs #2484)', () => {
-  it('strict NodeNext tsc reports no diagnostics on the chain fixture', () => {
+  it('strict NodeNext tsc reports no diagnostics on the chain fixtures', () => {
     const run = spawnSync(
       'bunx',
       [
@@ -20,7 +21,7 @@ describe('MathJsChain<T> propagates through methods like mathjs 15.3.0 (Refs #24
         '--moduleResolution',
         'nodenext',
         '--skipLibCheck',
-        fixture,
+        ...fixtures,
       ],
       { encoding: 'utf8', timeout: 300_000 }
     );

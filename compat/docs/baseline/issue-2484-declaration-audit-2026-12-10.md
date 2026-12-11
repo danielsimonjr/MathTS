@@ -173,3 +173,14 @@ for (const [name, m] of [
 ```
 
 Output (identical for `mathjs` and `compat`): `add23` 5, `add35`/`add3cm` throw `Cannot convert ... to a number`, `mul22` 4, `mul35`/`mul3cm` throw, `piBig` BigNumber, `sumAxis0` number, `rootPathParent` `[null,null]`, `subsetScalar` number.
+
+## 6. Slice 6: chain methods from the instance overloads (2026-12-11)
+
+Measured on `origin/main` `ef5ce1fea` after `bun run build` (**172**) and on the slice branch after `bunx turbo build --filter=@danielsimonjr/mathts-compat` (**133**), same fixture and `tsc` 7.0.2 as section 2. Pinned mathjs itself: 8 (unchanged).
+
+- `MathJsChain<T>` and the typed `chain()` results (number, BigNumber, Fraction, bigint, collection, string, node and any other held value) now carry one method per `MathJsInstance` key (`ValueChainMembers` in `compat/src/chain-types.ts`). A method reads the held type from the receiver's `done()` (`this: { done(): Held }`), lists the instance function's call signatures in declaration order (one pattern with 40 signatures; a function with more than 40 loses its first ones), and returns `MathJsChain<R>` for the first signature whose parameters accept `[Held, ...args]`. A signature that accepts any argument list (`(...args: unknown[])`) is skipped; when nothing matches, the method returns the open `Chain` (no change from before).
+- The previous slice's explicit declarations stay ahead of the derived overloads: `format` gives `MathJsChain<string>`, and the number methods keep a number chain numeric (mathjs declares `sqrt(number): number`; compat's `sqrt` says `number | Complex`).
+- `chain(3).ones(2, 'dense')` and `zeros(2, 'sparse')` stay rejected (fixture lines 1407/1409 keep their `@ts-expect-error` used); `cbrt`/`cube`/`exp`/`expm1` stay rejected on a collection chain.
+- Counts by code, before -> after: `TS2554` 119 -> 80; all other codes unchanged (`TS2344` 30, `TS2578` 6, `TS2322` 5, `TS2740` 4, `TS18046` 3, `TS2339`/`TS2345`/`TS2362`/`TS2363`/`TS2532` 1 each).
+- The 80 remaining `TS2554` are declaration gaps of the instance functions themselves, not of the chain: the matching overload returns `unknown` or a wider type than mathjs declares (for example `bignumber`/`complex`/`boolean`/`string`/`bigint` of an array, `matrix`/`sparse`/`index` of an array, `lsolve`/`lusolve`/`usolve`, `ceil`/`fix`/`floor`/`round` of a number (`MathNumericType` expected), `gcd`/`hypot`/`count`/`isFinite` of an array, unit `divide`/`cube`, `clone` of a BigNumber (compat `clone` is typed for nodes only)).
+- Pinned by `compat/tests/chain-members-2484-s6-type-consumer.mts` (19 upstream assertions in assignment form plus `MathJsChain<number>` not assignable to `MathJsChain<string>`), compiled with strict NodeNext by `compat/tests/chain-generic-2484-s4-challenge.test.ts`.

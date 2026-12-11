@@ -16,6 +16,7 @@ import type {
 import type { mathjsFractionClass as Fraction } from './mathjs-fraction-class.js';
 import type { MathNode, MathScope } from './expression-types.js';
 import type { mathTyped } from '@danielsimonjr/mathts-core';
+import type { MathJsInstance } from './instance-core.js';
 
 /**
  * mathjs 15.3.0 `MathJsChain` (`types/index.d.ts`; `testTypes.ts` writes
@@ -33,12 +34,130 @@ export type Chain = ChainMethods & ChainUnwrap;
 
 /**
  * Public mathjs 15.3.0 `MathJsChain<TValue>`: a {@link Chain} whose `done()`
- * returns the held value type and whose typed methods carry it. `MathJsChain`
- * with no argument (or `unknown`) is the open {@link Chain}; `MathJsChain<number>` is not assignable to `MathJsChain<string>`.
+ * returns the held value type and whose methods carry the result type of the
+ * matching instance overload. `MathJsChain` with no argument (or `unknown`) is
+ * the open {@link Chain}; `MathJsChain<number>` is not assignable to
+ * `MathJsChain<string>`.
  */
 export type MathJsChain<TValue = unknown> = unknown extends TValue
   ? Chain
-  : { done(): TValue } & ValueChainMethods<TValue> & Chain;
+  : ValueChain<TValue> & OpenChainBody;
+
+/**
+ * The call signatures of `Fn` as `[parameters, result]` pairs in declaration
+ * order. Matching one pattern with 40 signatures reads the last 40 overloads
+ * of `Fn`; a function with fewer repeats its first signature in the free slots.
+ */
+type ChainOverloads<Fn> = Fn extends {
+  (...args: infer A1): infer R1;
+  (...args: infer A2): infer R2;
+  (...args: infer A3): infer R3;
+  (...args: infer A4): infer R4;
+  (...args: infer A5): infer R5;
+  (...args: infer A6): infer R6;
+  (...args: infer A7): infer R7;
+  (...args: infer A8): infer R8;
+  (...args: infer A9): infer R9;
+  (...args: infer A10): infer R10;
+  (...args: infer A11): infer R11;
+  (...args: infer A12): infer R12;
+  (...args: infer A13): infer R13;
+  (...args: infer A14): infer R14;
+  (...args: infer A15): infer R15;
+  (...args: infer A16): infer R16;
+  (...args: infer A17): infer R17;
+  (...args: infer A18): infer R18;
+  (...args: infer A19): infer R19;
+  (...args: infer A20): infer R20;
+  (...args: infer A21): infer R21;
+  (...args: infer A22): infer R22;
+  (...args: infer A23): infer R23;
+  (...args: infer A24): infer R24;
+  (...args: infer A25): infer R25;
+  (...args: infer A26): infer R26;
+  (...args: infer A27): infer R27;
+  (...args: infer A28): infer R28;
+  (...args: infer A29): infer R29;
+  (...args: infer A30): infer R30;
+  (...args: infer A31): infer R31;
+  (...args: infer A32): infer R32;
+  (...args: infer A33): infer R33;
+  (...args: infer A34): infer R34;
+  (...args: infer A35): infer R35;
+  (...args: infer A36): infer R36;
+  (...args: infer A37): infer R37;
+  (...args: infer A38): infer R38;
+  (...args: infer A39): infer R39;
+  (...args: infer A40): infer R40;
+}
+  ? [
+      [A1, R1],
+      [A2, R2],
+      [A3, R3],
+      [A4, R4],
+      [A5, R5],
+      [A6, R6],
+      [A7, R7],
+      [A8, R8],
+      [A9, R9],
+      [A10, R10],
+      [A11, R11],
+      [A12, R12],
+      [A13, R13],
+      [A14, R14],
+      [A15, R15],
+      [A16, R16],
+      [A17, R17],
+      [A18, R18],
+      [A19, R19],
+      [A20, R20],
+      [A21, R21],
+      [A22, R22],
+      [A23, R23],
+      [A24, R24],
+      [A25, R25],
+      [A26, R26],
+      [A27, R27],
+      [A28, R28],
+      [A29, R29],
+      [A30, R30],
+      [A31, R31],
+      [A32, R32],
+      [A33, R33],
+      [A34, R34],
+      [A35, R35],
+      [A36, R36],
+      [A37, R37],
+      [A38, R38],
+      [A39, R39],
+      [A40, R40],
+    ]
+  : [];
+
+/**
+ * The result of the first overload whose parameters accept `Args`, as a
+ * one-element tuple, or `[]` when none does. A signature that takes any
+ * argument list (`(...args: unknown[])`) says nothing about the result and is
+ * skipped, so such a method keeps the open {@link Chain}.
+ */
+type FirstOverloadResult<List, Args extends readonly unknown[]> = List extends [
+  infer Pair,
+  ...infer Tail,
+]
+  ? Pair extends [infer Params extends readonly unknown[], infer Result]
+    ? unknown[] extends Params
+      ? FirstOverloadResult<Tail, Args>
+      : Args extends Params
+        ? [Result]
+        : FirstOverloadResult<Tail, Args>
+    : FirstOverloadResult<Tail, Args>
+  : [];
+
+/** The chain a method returns: the typed chain of the matching overload's result, else the open chain. */
+type ChainResult<Fn, Held, Rest extends readonly unknown[]> =
+  FirstOverloadResult<ChainOverloads<Fn>, [Held, ...Rest]> extends [infer Result]
+    ? ValueChain<Result> & OpenChainBody
+    : Chain;
 
 /** Methods whose result on number arguments is a number (mathjs 15.3.0 declarations). */
 type NumberPreservingMethod =
@@ -56,39 +175,50 @@ type NumberPreservingMethod =
   | 'square'
   | 'unaryMinus';
 
-/** A chain method that keeps a number chain numeric and otherwise stays an open {@link Chain}. */
-interface NumberChainMethod {
-  (...args: number[]): MathJsChain<number>;
-  (...args: unknown[]): Chain;
-}
-
 /** Binary methods: the chain supplies the first operand, so one more is required. */
 type NumberBinaryMethod = 'add' | 'divide' | 'mod' | 'multiply' | 'subtract';
 
-/** A binary chain method that keeps a number chain numeric. */
-interface NumberBinaryChainMethod {
-  (first: number, ...rest: number[]): MathJsChain<number>;
-  (first: unknown, ...rest: unknown[]): Chain;
+/**
+ * The mathjs 15.3.0 declaration that a method states ahead of the instance
+ * overloads: `format` always holds a string, and the number methods keep a
+ * number chain numeric (where compat's `sqrt` of a number says `number | Complex`).
+ */
+type DeclaredChainMethod<K> = K extends 'format'
+  ? (...args: unknown[]) => MathJsChain<string>
+  : K extends NumberPreservingMethod
+    ? (this: { done(): number }, ...args: number[]) => MathJsChain<number>
+    : K extends NumberBinaryMethod
+      ? (this: { done(): number }, first: number, ...rest: number[]) => MathJsChain<number>
+      : unknown;
+
+/**
+ * Every instance function as a chain method, as mathjs declares `MathJsChain`:
+ * the chain supplies the first argument. The held type is read from the
+ * receiver's `done()`, so the members do not depend on it and a held type only
+ * changes `done()`. An instance augmentation (`declare module` on
+ * `MathJsInstance`) adds its functions here too.
+ */
+type ValueChainMembers = {
+  [K in keyof MathJsInstance]-?: DeclaredChainMethod<K> &
+    (<Held, Rest extends unknown[]>(
+      this: { done(): Held },
+      ...rest: Rest
+    ) => ChainResult<MathJsInstance[K], Held, Rest>);
+};
+
+/** A chain that holds a `T`: the typed instance methods plus `done(): T`. */
+interface ValueChain<T> extends ValueChainMembers {
+  done(): T;
 }
 
-/** `format` always holds a string, whatever the chain held before. */
-interface FormatChainMethod {
-  format(...args: unknown[]): MathJsChain<string>;
-}
-
-/** Methods with a known result for the held value type `T`; `T` propagates through them. */
-type ValueChainMethods<T> = FormatChainMethod &
-  ([T] extends [number]
-    ? { [K in NumberPreservingMethod]: NumberChainMethod } & {
-        [K in NumberBinaryMethod]: NumberBinaryChainMethod;
-      }
-    : unknown);
+/** The open {@link Chain} without its `done()`, so a typed `done()` decides the held type. */
+type OpenChainBody = ChainMethods & Omit<ChainUnwrap, 'done'>;
 
 /** A parsed or resolved expression retains its scalar or list shape when unwrapped. */
 type NodeChain<T extends MathNode | MathNode[]> = {
   resolve(scope?: MathScope): NodeChain<T>;
-  done(): T;
-} & Chain;
+} & ValueChain<T> &
+  OpenChainBody;
 
 type FractionPartInput = number | bigint | BigNumber | Fraction | MathCollection<MathScalarType>;
 type FractionPartValue<T> =
@@ -99,11 +229,9 @@ type FractionPartValue<T> =
       : bigint;
 
 /** These scalar functions reject a chain holding an array or matrix. */
-type CollectionChain = Record<
-  'cbrt' | 'cube' | 'exp' | 'expm1',
-  (this: never, ...args: unknown[]) => Chain
-> &
-  Chain;
+type ScalarOnlyMethod = 'cbrt' | 'cube' | 'exp' | 'expm1';
+type CollectionRejects = Record<ScalarOnlyMethod, (this: never, ...args: unknown[]) => Chain>;
+type CollectionChain = CollectionRejects & Chain;
 
 /** Scalar dimensions use the configured matrix storage when creating ones or zeros. */
 type ScalarSizeBuilders<T> = T extends number | BigNumber
@@ -130,9 +258,13 @@ type FractionPartChain<T, R = FractionPartValue<T>> = {
   num(): FractionPartChain<R>;
   den(): FractionPartChain<R>;
 } & NumberAddition<T> &
-  ValueChainMethods<T> &
   ScalarSizeBuilders<T> &
-  (T extends MathCollection<MathScalarType> ? CollectionChain : Chain);
+  (T extends MathCollection<MathScalarType>
+    ? CollectionRejects & Omit<ValueChainMembers, ScalarOnlyMethod>
+    : T extends number | BigNumber
+      ? Omit<ValueChainMembers, 'ones' | 'zeros'>
+      : ValueChainMembers) &
+  OpenChainBody;
 
 /** Filtering keeps the vector element type but can change its length. */
 type FilteredVectorChain<V extends MathNumericType[]> = {
@@ -149,14 +281,15 @@ export interface CompatChainFactory {
     value: T
   ): {
     parse(options?: unknown): NodeChain<T extends string ? MathNode : MathNode[]>;
-  } & Chain;
+  } & MathJsChain<T>;
   <T extends MathNode | MathNode[]>(
     value: T
   ): NodeChain<T extends MathNode ? MathNode : MathNode[]>;
   <V extends MathNumericType[]>(value: V): FilteredVectorChain<V>;
   <T extends FractionPartInput>(value: T): FractionPartChain<T>;
   (value: BridgeMatrix): CollectionChain;
-  (value?: unknown): Chain;
+  <T>(value: T): MathJsChain<T>;
+  (): Chain;
 }
 
 /** Method index for {@link Chain}: any method name resolves to a chain-returning
