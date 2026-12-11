@@ -19,3 +19,10 @@ Pinned by `compat/tests/number-theory-2484-s9-challenge.test.ts` (fails on bb88e
 
 - `node <probe> mathjs|compat` (40 cases, identical output).
 - `bunx vitest run compat/tests/number-theory-2484-s9-challenge.test.ts`: 2 failed (invalid lines 9-12 compile; 4 valid lines error).
+
+## Resolution (reviewer, pass 3)
+
+- **F1 Fixed.** `CompatHypot` no longer intersects `typeof hypot`; its fallback is `Pick<TypedFunction, keyof TypedFunction>` (metadata only, no call signature), so the three throwing calls are TS2769/TS2554.
+- **F2 Fixed.** `CompatLcm` uses the same metadata-only fallback; `lcm([4, 6])` is rejected.
+- **F3 Fixed.** Added overloads `gcd(Fraction[]): Fraction`, `gcd(number, MathArray): MathArray`, `lcm(Matrix, Array)` / `lcm(Array, Matrix)`: Matrix, `hypot((number | BigNumber)[] | Matrix): BigNumber`. Probe (pinned mathjs 15.3.0 and compat dist, identical): `hypot([4, bignumber(3)])`, `hypot(matrix([bignumber(3), 4]))` BigNumber 5; `gcd([F(1,2), F(1,3)])` Fraction 1/6; `gcd(3, [4, 6])` Array [1, 3]; `lcm([4, 6], matrix([3, 4]))` and `lcm(matrix([4, 6]), [3, 4])` DenseMatrix [12, 12].
+- `bunx vitest run tests/number-theory-2484-s9-challenge.test.ts` (from compat/): 2 passed. `bun run typecheck` (compat): clean.

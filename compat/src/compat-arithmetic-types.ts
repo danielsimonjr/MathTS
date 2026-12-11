@@ -22,7 +22,6 @@ import type {
   PublicSqrt,
   bernoulli,
   dotMultiply,
-  hypot,
   multiply,
   polynomialRoot,
   subtract,
@@ -95,9 +94,11 @@ export type CompatGcd = {
   (values: readonly number[]): number;
   (values: readonly CompatBigNumber[]): CompatBigNumber;
   (left: number, right: number, ...rest: number[]): number;
+  (values: readonly MathjsFraction[]): MathjsFraction;
   (left: MathjsFraction, right: MathjsFraction, ...rest: MathjsFraction[]): MathjsFraction;
-  // A list with scalars maps element-wise: `gcd([4, 6], 3)` is `[1, 3]` in both runtimes.
+  // A list with scalars maps element-wise: `gcd([4, 6], 3)` and `gcd(3, [4, 6])` are `[1, 3]` in both runtimes.
   (values: MathArray<number>, right: number, ...rest: number[]): MathArray<number>;
+  (left: number, values: MathArray<number>): MathArray<number>;
   (left: CompatBigNumber, right: CompatBigNumber, ...rest: CompatBigNumber[]): CompatBigNumber;
   (
     matrices: [CollectionMatrix<number>, CollectionMatrix<number>, ...CollectionMatrix<number>[]]
@@ -114,10 +115,10 @@ export type CompatLcm = {
   (left: MathArray<number>, right: number): MathArray<number>;
   (
     left: CollectionMatrix<number>,
-    right: CollectionMatrix<number> | number
+    right: CollectionMatrix<number> | MathArray<number> | number
   ): CollectionMatrix<number>;
-  (left: number, right: CollectionMatrix<number>): CollectionMatrix<number>;
-} & CompatTypedArithmetic;
+  (left: MathArray<number> | number, right: CollectionMatrix<number>): CollectionMatrix<number>;
+} & Pick<TypedFunction, keyof TypedFunction>;
 
 /**
  * `hypot` of scalars or of one list (mathjs 15.3.0 `hypot<T>(...args: T[]): T` and
@@ -128,7 +129,11 @@ export type CompatHypot = {
   (first: CompatBigNumber, ...rest: CompatBigNumber[]): CompatBigNumber;
   (values: readonly number[] | CollectionMatrix<number>): number;
   (values: readonly CompatBigNumber[]): CompatBigNumber;
-} & typeof hypot;
+  // A list mixing numbers and BigNumbers converts to BigNumber in both runtimes.
+  (
+    values: readonly (number | CompatBigNumber)[] | CollectionMatrix<number | CompatBigNumber>
+  ): CompatBigNumber;
+} & Pick<TypedFunction, keyof TypedFunction>;
 
 /** Roots of a linear, quadratic, or cubic polynomial in ascending coefficient order. */
 export type CompatPolynomialRoot = ((
