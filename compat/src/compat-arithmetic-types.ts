@@ -8,7 +8,7 @@
  *
  * @packageDocumentation
  */
-import type { BigNumber, Complex, TypedFunction } from '@danielsimonjr/mathts-core';
+import type { BigNumber, Complex, TypedFunction, UnitInstance } from '@danielsimonjr/mathts-core';
 import type { BigNumber as CompatBigNumber } from './bignumber.js';
 import type { CollectionMatrix, MathArray, MathNumericType } from './collection-types.js';
 import type { MathjsFraction } from './mathjs-fraction-class.js';
@@ -116,6 +116,16 @@ export type CompatRounding = {
   (value: number, decimals: CollectionMatrix<number>): CollectionMatrix<number>;
   (value: number | BigNumber, decimals: MathArray<number>): MathArray;
   (value: number | BigNumber, decimals: CollectionMatrix<number>): CollectionMatrix;
+  // Rounding a numeric collection keeps its storage (mathjs 15.3.0 `ceil<T extends MathCollection>`).
+  (value: MathArray<number>, decimals?: number | CompatBigNumber): MathArray<number>;
+  (value: CollectionMatrix<number>, decimals?: number | CompatBigNumber): CollectionMatrix<number>;
+  // A Unit is rounded in the valueless unit it names: `ceil(unit('5.2cm'), unit('cm'))`.
+  (value: UnitInstance, valuelessUnit: UnitInstance): UnitInstance;
+  (
+    value: UnitInstance,
+    decimals: number | CompatBigNumber,
+    valuelessUnit: UnitInstance
+  ): UnitInstance;
   // A collection of decimal counts is supported only when rounding a scalar.
   <Args extends unknown[]>(
     ...args: Args extends [RoundingCollection, RoundingCollection] ? never : Args
