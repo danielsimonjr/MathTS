@@ -9,9 +9,12 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import * as math from '../src/index.js';
+import { qrPivoted } from '@danielsimonjr/mathts-matrix';
+import * as functionsNs from '../src/index.js';
 import { BridgeDenseMatrix } from '../src/shared/matrix-bridge.js';
 
+// qrPivoted is owned by matrix (functions stopped re-exporting it, #2682).
+const math = { ...functionsNs, qrPivoted };
 const { matrix, bignumber, complex } = math;
 const m = math as unknown as Record<string, (...a: unknown[]) => unknown>;
 

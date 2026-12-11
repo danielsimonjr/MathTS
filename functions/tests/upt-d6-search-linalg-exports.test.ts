@@ -9,7 +9,6 @@ describe('D6 search linalg exports', () => {
       'ols',
       'matrixRank',
       'rationalNullspace',
-      'svd',
       'eigs',
       'leastSquares',
     ] as const) {

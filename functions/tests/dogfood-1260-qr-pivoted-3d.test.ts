@@ -6,7 +6,7 @@
  * of the class; this file pins the surface that the issue names.
  */
 import { describe, it, expect } from 'vitest';
-import * as math from '../src/index.js';
+import * as math from '@danielsimonjr/mathts-matrix';
 
 const qrPivoted = math.qrPivoted as unknown as (a: unknown) => { R: unknown };
 
