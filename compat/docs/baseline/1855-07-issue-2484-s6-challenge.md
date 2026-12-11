@@ -12,8 +12,7 @@ Refs #2484, Refs #1855. Branch `gemini/1855-07-issue-2484-s6-chain-arity`, audit
 
 ## Findings
 
-Each is pinned in `compat/tests/chain-members-2484-s6-challenge-gaps.mts` (fails on compat with 5 `TS2322`; the same file importing `mathjs` compiles clean; both runtimes return the asserted type). The file is not wired into a vitest runner. Reproduce:
-`bunx tsc --ignoreConfig --noEmit --strict --module nodenext --moduleResolution nodenext --skipLibCheck compat/tests/chain-members-2484-s6-challenge-gaps.mts`
+Each was pinned in `compat/tests/chain-members-2484-s6-challenge-gaps.mts` (failed on compat with 5 `TS2322`). The review pass renamed it to `chain-members-2484-s6-challenge-type-consumer.mts` and wired it into `chain-generic-2484-s4-challenge.test.ts`.
 
 | id  | severity | evidence                                                                                                                                        |
 | --- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -24,3 +23,15 @@ Each is pinned in `compat/tests/chain-members-2484-s6-challenge-gaps.mts` (fails
 | F5  | low      | `chain(bignumber(2)).sqrt()` is `number \| BigNumber \| Complex`, `.round()` is `unknown`; mathjs `BigNumber`; runtime BigNumber in both.       |
 
 No finding shows a chain type that contradicts runtime. Verdict: the PR is a sound improvement (172 -> 133); #2484 is not complete (133 strict diagnostics remain, versus the 59 last recorded before the chain slices).
+
+## Review resolution (2026-12-11)
+
+Runtime probe (`node` on pinned mathjs 15.3.0 and on `compat/dist`, identical): `typeOf` of `sqrt(bignumber(-2))` Complex, `sqrt(bignumber(2))` BigNumber, `round(bignumber(2.5))` BigNumber, `round(bignumber(2.555), 1)` BigNumber, `abs(fraction(-1,2))` Fraction, `abs(bignumber(-1))` BigNumber, `multiply(matrix, matrix)` DenseMatrix, `multiply(sparse, matrix)` SparseMatrix.
+
+| id  | status                                     | resolution                                                                                                                                                                                                                                                                                                                         |
+| --- | ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| F1  | Fixed (partly)                             | F2-F5 fixed at the instance declarations; `TS2554` 80 -> 73, strict fixture 133 -> 126. The other wide instance overloads are remaining #2484 work (listed in the audit `.md` section 6).                                                                                                                                          |
+| F2  | Fixed                                      | `CompatAbs` adds `(MathjsFraction) => MathjsFraction` and `(BigNumber) => BigNumber`.                                                                                                                                                                                                                                              |
+| F3  | Fixed                                      | Root cause was two gaps: `matrix([[1, 2], [3, 4]])` inferred no `T` and fell to the native `BridgeMatrix` overload, and `chain(BridgeMatrix)` was the open chain. `CompatMatrixFactory` adds a `number[] \| number[][]` overload, `CompatMultiply` adds matrix x matrix overloads, `chain(BridgeMatrix)` is a typed `MatrixChain`. |
+| F4  | Fixed                                      | Instance `typeOf` is `((value: unknown) => string) & typeof typeOf`.                                                                                                                                                                                                                                                               |
+| F5  | Fixed (round) / Invalid (sqrt as asserted) | `CompatRounding` adds `(BigNumber, decimals?) => BigNumber`. `sqrt(bignumber(-2))` is a Complex in both runtimes, so the mathjs `BigNumber` declaration contradicts both; compat now says `BigNumber \| Complex` (was `number \| BigNumber \| Complex`) and the fixture asserts that.                                              |

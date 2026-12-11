@@ -231,7 +231,10 @@ type FractionPartValue<T> =
 /** These scalar functions reject a chain holding an array or matrix. */
 type ScalarOnlyMethod = 'cbrt' | 'cube' | 'exp' | 'expm1';
 type CollectionRejects = Record<ScalarOnlyMethod, (this: never, ...args: unknown[]) => Chain>;
-type CollectionChain = CollectionRejects & Chain;
+/** A chain holding a matrix: typed members except the scalar-only ones, which reject it. */
+type MatrixChain = CollectionRejects &
+  Omit<ValueChain<BridgeMatrix>, ScalarOnlyMethod> &
+  OpenChainBody;
 
 /** Scalar dimensions use the configured matrix storage when creating ones or zeros. */
 type ScalarSizeBuilders<T> = T extends number | BigNumber
@@ -287,7 +290,7 @@ export interface CompatChainFactory {
   ): NodeChain<T extends MathNode ? MathNode : MathNode[]>;
   <V extends MathNumericType[]>(value: V): FilteredVectorChain<V>;
   <T extends FractionPartInput>(value: T): FractionPartChain<T>;
-  (value: BridgeMatrix): CollectionChain;
+  (value: BridgeMatrix): MatrixChain;
   <T>(value: T): MathJsChain<T>;
   (): Chain;
 }

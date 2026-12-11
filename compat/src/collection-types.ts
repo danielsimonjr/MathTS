@@ -79,6 +79,8 @@ export type CompatNumberDiff = {
 /** Preserve element types for matrix calls that do not request datatype conversion. */
 export type CompatMatrixFactory = {
   (format?: MatrixStorageFormat): CollectionMatrix;
+  // Number rows with different literal elements infer no single `T`, so they are typed first.
+  (data: number[] | number[][], format?: MatrixStorageFormat): CollectionMatrix<number>;
   <T extends MathScalarType>(
     data: MathCollection<T>,
     format?: MatrixStorageFormat
