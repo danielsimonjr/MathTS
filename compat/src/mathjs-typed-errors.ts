@@ -162,103 +162,103 @@ function conversionIndexOf(type: DispatchType): number {
   );
 }
 
-function lowestTypeIndex(param: DispatchParam): number {
-  let min = MATHJS_TYPE_ORDER.length + 1;
-  for (const type of param.types) {
-    if (isExact(type)) min = Math.min(min, typeIndexOf(type));
-  }
-  return min;
+/** A parameter as typed-function 4.2.1 records it, over the type record `T` of the caller. */
+interface OrderedParam<T> {
+  types: readonly T[];
+  hasAny: boolean;
+  hasConversion: unknown;
+  restParam: boolean;
 }
 
-function lowestConversionIndex(param: DispatchParam): number {
-  let min = MATHJS_CONVERSION_ORDER.length + 1;
-  for (const type of param.types) {
-    if (!isExact(type)) min = Math.min(min, conversionIndexOf(type));
-  }
-  return min;
-}
-
-/** `compareParams` of typed-function 4.2.1. */
-function compareParams(a: DispatchParam, b: DispatchParam): number {
-  if (a.hasAny) {
-    if (!b.hasAny) return 1;
-  } else if (b.hasAny) {
-    return -1;
-  }
-  if (a.restParam) {
-    if (!b.restParam) return 1;
-  } else if (b.restParam) {
-    return -1;
-  }
-  if (a.hasConversion) {
-    if (!b.hasConversion) return 1;
-  } else if (b.hasConversion) {
-    return -1;
-  }
-  const typeDiff = lowestTypeIndex(a) - lowestTypeIndex(b);
-  if (typeDiff !== 0) return typeDiff < 0 ? -1 : 1;
-  const conversionDiff = lowestConversionIndex(a) - lowestConversionIndex(b);
-  if (conversionDiff !== 0) return conversionDiff < 0 ? -1 : 1;
-  return 0;
-}
-
-function hasRestParam(params: DispatchParam[]): boolean {
+function hasRestParam(params: readonly OrderedParam<unknown>[]): boolean {
   const last = params[params.length - 1];
   return last !== undefined && last.restParam;
 }
 
-/** `compareSignatures` of typed-function 4.2.1. */
-function compareSignatures(first: DispatchSignature, second: DispatchSignature): number {
-  const pars1 = first.params;
-  const pars2 = second.params;
-  const last1 = pars1[pars1.length - 1];
-  const last2 = pars2[pars2.length - 1];
-  const rest1 = hasRestParam(pars1);
-  const rest2 = hasRestParam(pars2);
-  if (rest1 && last1.hasAny) {
-    if (!rest2 || !last2.hasAny) return 1;
-  } else if (rest2 && last2.hasAny) {
-    return -1;
-  }
-  let any1 = 0;
-  let conv1 = 0;
-  for (const param of pars1) {
-    if (param.hasAny) ++any1;
-    if (param.hasConversion) ++conv1;
-  }
-  let any2 = 0;
-  let conv2 = 0;
-  for (const param of pars2) {
-    if (param.hasAny) ++any2;
-    if (param.hasConversion) ++conv2;
-  }
-  if (any1 !== any2) return any1 - any2;
-  if (rest1 && last1.hasConversion) {
-    if (!rest2 || !last2.hasConversion) return 1;
-  } else if (rest2 && last2.hasConversion) {
-    return -1;
-  }
-  if (conv1 !== conv2) return conv1 - conv2;
-  if (rest1) {
-    if (!rest2) return 1;
-  } else if (rest2) {
-    return -1;
-  }
-  const lengthCriterion = (pars1.length - pars2.length) * (rest1 ? -1 : 1);
-  if (lengthCriterion !== 0) return lengthCriterion;
-  const comparisons: number[] = [];
-  let total = 0;
-  for (let i = 0; i < pars1.length; ++i) {
-    const comparison = compareParams(pars1[i], pars2[i]);
-    comparisons.push(comparison);
-    total += comparison;
-  }
-  if (total !== 0) return total;
-  for (const comparison of comparisons) {
-    if (comparison !== 0) return comparison;
-  }
-  return 0;
+/**
+ * `compareSignatures` (with its `compareParams`) of typed-function 4.2.1, shared by the error
+ * emulation here and the conversion order of `mathjs-dispatch-order.ts`. `exact`, `typeIndex`
+ * and `conversionIndex` read the caller's type records; `none` is the index of a parameter with
+ * no type of the kind (larger than every real index).
+ */
+export function signatureComparator<T, P extends OrderedParam<T>>(
+  exact: (type: T) => boolean,
+  typeIndex: (type: T) => number,
+  conversionIndex: (type: T) => number,
+  none: number
+): (first: { params: P[] }, second: { params: P[] }) => number {
+  const lowest = (param: P, wantExact: boolean, index: (type: T) => number): number => {
+    let min = none;
+    for (const type of param.types) if (exact(type) === wantExact) min = Math.min(min, index(type));
+    return min;
+  };
+  const flag = (a: unknown, b: unknown): number => (a ? (b ? 0 : 1) : b ? -1 : 0);
+  const order = (a: number, b: number): number => (a < b ? -1 : a > b ? 1 : 0);
+  const compareParams = (a: P, b: P): number =>
+    flag(a.hasAny, b.hasAny) ||
+    flag(a.restParam, b.restParam) ||
+    flag(a.hasConversion, b.hasConversion) ||
+    order(lowest(a, true, typeIndex), lowest(b, true, typeIndex)) ||
+    order(lowest(a, false, conversionIndex), lowest(b, false, conversionIndex));
+  return (first, second) => {
+    const pars1 = first.params;
+    const pars2 = second.params;
+    const last1 = pars1[pars1.length - 1];
+    const last2 = pars2[pars2.length - 1];
+    const rest1 = hasRestParam(pars1);
+    const rest2 = hasRestParam(pars2);
+    if (rest1 && last1.hasAny) {
+      if (!rest2 || !last2.hasAny) return 1;
+    } else if (rest2 && last2.hasAny) {
+      return -1;
+    }
+    let any1 = 0;
+    let conv1 = 0;
+    for (const param of pars1) {
+      if (param.hasAny) ++any1;
+      if (param.hasConversion) ++conv1;
+    }
+    let any2 = 0;
+    let conv2 = 0;
+    for (const param of pars2) {
+      if (param.hasAny) ++any2;
+      if (param.hasConversion) ++conv2;
+    }
+    if (any1 !== any2) return any1 - any2;
+    if (rest1 && last1.hasConversion) {
+      if (!rest2 || !last2.hasConversion) return 1;
+    } else if (rest2 && last2.hasConversion) {
+      return -1;
+    }
+    if (conv1 !== conv2) return conv1 - conv2;
+    if (rest1) {
+      if (!rest2) return 1;
+    } else if (rest2) {
+      return -1;
+    }
+    const lengthCriterion = (pars1.length - pars2.length) * (rest1 ? -1 : 1);
+    if (lengthCriterion !== 0) return lengthCriterion;
+    const comparisons: number[] = [];
+    let total = 0;
+    for (let i = 0; i < pars1.length; ++i) {
+      const comparison = compareParams(pars1[i], pars2[i]);
+      comparisons.push(comparison);
+      total += comparison;
+    }
+    if (total !== 0) return total;
+    for (const comparison of comparisons) {
+      if (comparison !== 0) return comparison;
+    }
+    return 0;
+  };
 }
+
+const compareSignatures = signatureComparator<DispatchType, DispatchParam>(
+  isExact,
+  typeIndexOf,
+  conversionIndexOf,
+  MATHJS_TYPE_ORDER.length + MATHJS_CONVERSION_ORDER.length + 1
+);
 
 function paramAt(params: DispatchParam[], index: number): DispatchParam | null {
   if (index < params.length) return params[index];

@@ -35,12 +35,10 @@ it.each(promotions)(
 it('preserves the gamma components on native and compatibility Complex arguments', () => {
   for (const input of [compat.complex(1, 2), new NativeComplex(1, 2)]) {
     const actual = compat.gamma(input) as NativeComplex;
-    const previous = native.gamma(input) as NativeComplex;
     const expected = mathjs.gamma(mathjs.complex(1, 2));
     expect(Object.getPrototypeOf(actual)).toBe(prototype);
-    expect([actual.re, actual.im]).toEqual([previous.re, previous.im]);
-    expect(actual.re).toBeCloseTo(expected.re, 14);
-    expect(actual.im).toBeCloseTo(expected.im, 14);
+    // #2669: compat runs the mathjs Lanczos, so the components equal mathjs exactly.
+    expect([actual.re, actual.im]).toEqual([expected.re, expected.im]);
   }
   expect(compat.gamma(5)).toBe(24);
 });
