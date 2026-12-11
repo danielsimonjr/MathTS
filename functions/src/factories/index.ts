@@ -1632,7 +1632,7 @@ factoryScope.setSymDifference = setSymDifference;
 export const simplify = createSimplify(factoryScope as Parameters<typeof createSimplify>[0]);
 factoryScope.simplify = simplify;
 
-import { createScalarNodeBridge } from '../scalar-node-bridge.js';
+import { createScalarNodeBridge } from '../native/scalar/scalar-node-bridge.js';
 
 const { scalarToNode, nodeToScalar, simplifyScalar, scalarToTex } = createScalarNodeBridge({
   ConstantNode: _ConstantNode,
@@ -1646,7 +1646,11 @@ const { scalarToNode, nodeToScalar, simplifyScalar, scalarToTex } = createScalar
 });
 
 export { scalarToNode, nodeToScalar, simplifyScalar, scalarToTex };
-export type { MathNode, StringOptions, SimplifyOptions } from '../scalar-node-bridge.js';
+export type {
+  MathNode,
+  StringOptions,
+  SimplifyOptions,
+} from '../native/scalar/scalar-node-bridge.js';
 
 // ---------------------------------------------------------------------------
 // Tier 15: factories unlocked by tier 14

@@ -14,7 +14,7 @@ import {
   type ScalarSearchProblem,
   type SearchProgress,
 } from '../src/index.js';
-import type { RationalDimension } from '../src/scalar-dimension.js';
+import type { RationalDimension } from '../src/native/scalar/scalar-dimension.js';
 
 const b = createScalarBuilder();
 const X = b.symbol('x');

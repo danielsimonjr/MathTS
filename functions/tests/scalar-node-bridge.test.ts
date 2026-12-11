@@ -20,7 +20,10 @@ import {
 import type { ScalarNode } from '@danielsimonjr/mathts-expression';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const bridgeSource = readFileSync(join(__dirname, '../src/scalar-node-bridge.ts'), 'utf8');
+const bridgeSource = readFileSync(
+  join(__dirname, '../src/native/scalar/scalar-node-bridge.ts'),
+  'utf8'
+);
 const factoriesSource = readFileSync(join(__dirname, '../src/factories/index.ts'), 'utf8');
 
 function sameScalar(a: ScalarNode, b: ScalarNode): boolean {

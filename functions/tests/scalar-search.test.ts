@@ -22,12 +22,12 @@ import {
   type ScalarSearchResult,
   type SearchProgress,
 } from '../src/index.js';
-import type { RationalDimension } from '../src/scalar-dimension.js';
+import type { RationalDimension } from '../src/native/scalar/scalar-dimension.js';
 import {
   inferScalarDimension,
   rationalDimensionsEqual,
   solveParameterDimensions,
-} from '../src/scalar-dimension.js';
+} from '../src/native/scalar/scalar-dimension.js';
 import {
   ComplexityFrequency,
   migrateIslands,
@@ -37,7 +37,7 @@ import {
   hallFrontForTest,
   type EvaluatedIndividual,
   type Island,
-} from '../src/scalar-search.js';
+} from '../src/native/scalar/scalar-search.js';
 
 // Records the temperature every mutation is given and otherwise passes through, so the
 // search runs exactly as shipped. `failMutations` is for the crossover wiring test:
@@ -50,8 +50,8 @@ const seenTemperatures = vi.hoisted(() => ({
   forceCrossover: undefined as unknown,
   replaceMutation: undefined as unknown,
 }));
-vi.mock('../src/scalar-mutate.js', async (importOriginal) => {
-  const original = await importOriginal<typeof import('../src/scalar-mutate.js')>();
+vi.mock('../src/native/scalar/scalar-mutate.js', async (importOriginal) => {
+  const original = await importOriginal<typeof import('../src/native/scalar/scalar-mutate.js')>();
   return {
     ...original,
     crossoverSubtrees: (...args: Parameters<typeof original.crossoverSubtrees>) => {

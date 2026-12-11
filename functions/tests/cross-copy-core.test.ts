@@ -260,7 +260,7 @@ describe('relational, string and scope functions with values of a second copy', 
   });
 
   it('a dimension vector of Fractions of a second copy is valid', async () => {
-    const { validateDimensionVector } = await import('../src/scalar-dimension.js');
+    const { validateDimensionVector } = await import('../src/native/scalar/scalar-dimension.js');
     const v = Array.from({ length: core1.SI_DIMENSION_LENGTH }, () => new core2.Fraction(0, 1));
     expect(v).toHaveLength(7);
     expect(() => validateDimensionVector(v as never)).not.toThrow();

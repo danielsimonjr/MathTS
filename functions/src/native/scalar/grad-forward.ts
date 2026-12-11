@@ -15,8 +15,8 @@
  * differences and no manual tape.
  */
 import { Dual, isDual, mathTyped } from '@danielsimonjr/mathts-core';
-import { numberVector, type VectorMatrix } from './typed/number-matrix.js';
-import { matrixVector, vectorResult, type OutputMatrix } from './typed/vector-transform.js';
+import { numberVector, type VectorMatrix } from '../../typed/number-matrix.js';
+import { matrixVector, vectorResult, type OutputMatrix } from '../../typed/vector-transform.js';
 
 /** Function of one dual number, as the forward-mode derivative helpers take it. */
 export type DualFn = (x: Dual) => Dual;

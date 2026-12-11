@@ -2,10 +2,10 @@ import { describe, expect, it } from 'vitest';
 import type { ScalarNode } from '@danielsimonjr/mathts-expression';
 import { frontToJson, frontToLatexTable } from '../src/front-export.js';
 import type { FrontJson } from '../src/front-export.js';
-import { paretoFront, scoreFront } from '../src/pareto-front.js';
-import type { ScoredCandidate } from '../src/pareto-front.js';
+import { paretoFront, scoreFront } from '../src/native/scalar/pareto-front.js';
+import type { ScoredCandidate } from '../src/native/scalar/pareto-front.js';
 import { scalarToTex } from '../src/factories/index.js';
-import { scalar } from '../src/scalar-eval.js';
+import { scalar } from '../src/native/scalar/scalar-eval.js';
 
 const a = scalar.symbol('a');
 const y = scalar.symbol('y');

@@ -7,7 +7,7 @@ import {
   solveParameterDimensions,
   unitToRationalDimension,
   type RationalDimension,
-} from '../src/scalar-dimension.js';
+} from '../src/native/scalar/scalar-dimension.js';
 
 const scalar = createScalarBuilder();
 

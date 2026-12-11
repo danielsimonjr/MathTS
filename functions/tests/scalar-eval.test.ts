@@ -13,7 +13,7 @@ import {
   tanh,
 } from '../src/typed/arithmetic.js';
 import { atan, cos, sin, tan } from '../src/typed/trigonometry.js';
-import { ScalarEvalError, evaluateScalar, scalar } from '../src/scalar-eval.js';
+import { ScalarEvalError, evaluateScalar, scalar } from '../src/native/scalar/scalar-eval.js';
 import { evaluateScalar as evaluateFromIndex, scalar as scalarFromIndex } from '../src/index.js';
 
 const asNumber = (value: unknown): number => value as number;

@@ -41,7 +41,7 @@ import {
   INVALID_ROW_PENALTY,
   type NamedScalarLoss,
 } from './fit-scalar.js';
-import * as scalarFactories from './factories/index.js';
+import * as scalarFactories from '../../factories/index.js';
 import { paretoFront, scoreFront, selectFrontModel, type ScoredCandidate } from './pareto-front.js';
 import {
   createScalarBatchPool,

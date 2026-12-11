@@ -1,7 +1,11 @@
 import { describe, it, expect } from 'vitest';
 import { createSeededRng } from '@danielsimonjr/mathts-core';
 import { fitScalarParameters, levenbergMarquardt, scalar, ScalarEvalError } from '../src/index.js';
-import { HUBER_DELTA, namedScalarLossTerm, rankScalarBatchLoss } from '../src/fit-scalar.js';
+import {
+  HUBER_DELTA,
+  namedScalarLossTerm,
+  rankScalarBatchLoss,
+} from '../src/native/scalar/fit-scalar.js';
 
 function expModelNode() {
   const a = scalar.symbol('a');

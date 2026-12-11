@@ -9,7 +9,7 @@
 import type { ScalarNode } from '@danielsimonjr/mathts-expression';
 import { scalarCanonicalKey } from '@danielsimonjr/mathts-expression';
 import { scalarToTex } from './factories/index.js';
-import type { ScoredCandidate } from './pareto-front.js';
+import type { ScoredCandidate } from './native/scalar/pareto-front.js';
 
 const DEFAULT_PRECISION = 6;
 const MAX_PRECISION = 100;
