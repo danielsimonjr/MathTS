@@ -1633,6 +1633,7 @@ export const simplify = createSimplify(factoryScope as Parameters<typeof createS
 factoryScope.simplify = simplify;
 
 import { createScalarNodeBridge } from '../native/scalar/scalar-node-bridge.js';
+import { setScalarSimplifier } from '../native/scalar/scalar-simplifier.js';
 
 const { scalarToNode, nodeToScalar, simplifyScalar, scalarToTex } = createScalarNodeBridge({
   ConstantNode: _ConstantNode,
@@ -1646,6 +1647,7 @@ const { scalarToNode, nodeToScalar, simplifyScalar, scalarToTex } = createScalar
 });
 
 export { scalarToNode, nodeToScalar, simplifyScalar, scalarToTex };
+setScalarSimplifier((node) => simplifyScalar(node));
 export type {
   MathNode,
   StringOptions,

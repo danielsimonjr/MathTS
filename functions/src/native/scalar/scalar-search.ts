@@ -41,7 +41,7 @@ import {
   INVALID_ROW_PENALTY,
   type NamedScalarLoss,
 } from './fit-scalar.js';
-import * as scalarFactories from '../../factories/index.js';
+import { simplifyScalarAlgebraic } from './scalar-simplifier.js';
 import { paretoFront, scoreFront, selectFrontModel, type ScoredCandidate } from './pareto-front.js';
 import {
   createScalarBatchPool,
@@ -1413,7 +1413,7 @@ function simplifyCandidate(
     return simplifyConstants(node);
   }
   try {
-    return scalarFactories.simplifyScalar(node);
+    return simplifyScalarAlgebraic(node);
   } catch (err) {
     if (err instanceof ScalarBuildError || err instanceof RangeError) {
       recordFallback?.();

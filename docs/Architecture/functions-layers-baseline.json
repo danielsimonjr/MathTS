@@ -42,9 +42,7 @@
     "functions/src/factories/index.ts -> functions/src/typed/set.ts"
   ],
   "sharedImportsLayer": [],
-  "nativeImportsFactories": [
-    "functions/src/native/scalar/scalar-search.ts -> functions/src/factories/index.ts"
-  ],
+  "nativeImportsFactories": [],
   "layerImportsCas": [
     "functions/src/algebra/simplify.ts -> functions/src/cas/polynomial-canonical.ts",
     "functions/src/algebra/symbolicEqual.ts -> functions/src/cas/exact-identity.ts",

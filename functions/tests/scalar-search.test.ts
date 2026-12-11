@@ -2601,8 +2601,8 @@ describe('searchScalars: simplify', () => {
     // the real scalar subset (ScalarBuildError). Drive the throw with a spy so
     // the pin does not depend on which folds produce Complex: log(-1) still
     // does; an exact odd root of a negative no longer does.
-    const factories = await import('../src/factories/index.js');
-    const spy = vi.spyOn(factories, 'simplifyScalar').mockImplementation(() => {
+    const { setScalarSimplifier } = await import('../src/native/scalar/scalar-simplifier.js');
+    setScalarSimplifier(() => {
       throw new ScalarBuildError('scalar bridge: Complex');
     });
     try {
@@ -2620,7 +2620,7 @@ describe('searchScalars: simplify', () => {
       expect(progress).toHaveLength(plain.progress.length);
       expect(Object.is(result.front[0]!.loss, plain.result.front[0]!.loss)).toBe(true);
     } finally {
-      spy.mockRestore();
+      setScalarSimplifier(simplifyScalar);
     }
   });
 
@@ -2736,8 +2736,8 @@ describe('searchScalars: simplify', () => {
   });
 
   it('RangeError from simplifyScalar keeps the original tree', async () => {
-    const factories = await import('../src/factories/index.js');
-    const spy = vi.spyOn(factories, 'simplifyScalar').mockImplementation(() => {
+    const { setScalarSimplifier } = await import('../src/native/scalar/scalar-simplifier.js');
+    setScalarSimplifier(() => {
       throw new RangeError('stack');
     });
     try {
@@ -2750,7 +2750,7 @@ describe('searchScalars: simplify', () => {
       expect(scalarCanonicalKey(result.front[0]!.item)).toBe(scalarCanonicalKey(seed23x));
       expect(result.simplifyFallbacks).toBe(1);
     } finally {
-      spy.mockRestore();
+      setScalarSimplifier(simplifyScalar);
     }
   });
 
