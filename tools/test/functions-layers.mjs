@@ -10,7 +10,7 @@
  *     (excluding named registration hooks)
  *   - sharedImportsLayer: `functions/src/shared/**` importing `typed/`, `factories/`, or `native/`
  *   - nativeImportsFactories: `functions/src/native/**` importing `functions/src/factories/**`
- *   - layerImportsCas: any `functions/src/**` module outside `cas/` (except the
+ *   - layerImportsCas: every `functions/src/**` module outside `cas/` (except the
  *     root `index.ts`, which re-exports the `cas/index.ts` barrel) importing `functions/src/cas/**`
  *
  * Modes:
