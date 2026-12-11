@@ -21,3 +21,8 @@ Refs #2484, Refs #1855. Branch `gemini/1855-07-issue-2484-s12-unit-divide`, audi
 ## Verdict
 
 PR #2732 is correct for what it claims. #2484 remains open (strict fixture 88 vs 8, `*Ctor` aliases, close-out write-up, F1).
+
+## Review resolution
+
+- F1: Fixed. `CompatTriangularSolveAll` (`compat/src/mathjs-linalg/named.ts`) declares `Matrix[]` for a matrix system and `MathArray[]` for an array system; `lsolveAll`/`usolveAll` of `MathJsInstance` use it (`compat/src/instance-core.ts`). `bun test tests/linear-solve-all-2484-s12-challenge.test.ts`: 2 pass, 0 fail.
+- F2: Invalid as a defect. The mathjs 15.3.0 declaration `lusolve(A: MathArray, b, order?, threshold?)` accepts the call, and compat mirrors it; the fixture checks the declaration, not a return value. Kept mathjs-faithful.

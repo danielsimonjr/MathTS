@@ -33,6 +33,16 @@ export type CompatTriangularSolve = {
   (matrix: unknown, b: unknown): unknown;
 };
 
+/**
+ * `lsolveAll` and `usolveAll`: every solution, as matrices for a matrix system and as arrays for
+ * an array system (mathjs 15.3.0 declarations; both runtimes return those containers).
+ */
+export type CompatTriangularSolveAll = {
+  (matrix: CollectionMatrix | mathFunctions.BridgeMatrix, b: MathCollection): CollectionMatrix[];
+  (matrix: MathArray, b: MathCollection): MathArray[];
+  (matrix: unknown, b: unknown): unknown[];
+};
+
 /** `lusolve`: as {@link CompatTriangularSolve}; a decomposition from `lup` or `slu` gives a matrix. */
 export type CompatLusolve = {
   (
