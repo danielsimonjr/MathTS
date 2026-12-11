@@ -27,3 +27,15 @@ Refs #2484, Refs #1855. Challenger pass on head `5b15cad1f`.
   `compat/tests/cube-cbrt-2484-s11-challenge.test.ts` (0/5 marked lines rejected).
 - Not a finding: `cbrt(x, true)` returns a DenseMatrix in both runtimes while mathjs declares
   `Complex`; that declaration contradicts both runtimes and is not pinned.
+
+## Resolution (reviewer pass)
+
+- **F1: Fixed.** `CompatCube` / `CompatCbrt` (`compat/src/compat-arithmetic-types.ts`) no longer
+  intersect `typeof cube` / `typeof cbrt`; they list the accepted overloads only (number,
+  BigNumber, Complex, Unit, plus Fraction for `cube`; `cbrt(complex, true)` declares the
+  `CollectionMatrix<Complex>` both runtimes return). A chain holding a Fraction (and
+  `MathJsChain<Fraction>`, as in mathjs, whose chain `cbrt` excludes Fraction) rejects `cbrt`
+  (`FractionRejects` in `compat/src/chain-types.ts`). `bun test
+compat/tests/cube-cbrt-2484-s11-challenge.test.ts`: 1 pass (5/5 lines rejected). Strict
+  NodeNext fixture: 96 before and after (diffed line by line, identical). All
+  `compat/tests/*-type-consumer.mts` compile clean; `cd compat && bun run typecheck` passes.
