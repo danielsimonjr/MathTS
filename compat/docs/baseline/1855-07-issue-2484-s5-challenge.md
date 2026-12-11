@@ -9,3 +9,9 @@ Reviewed `git diff origin/main...HEAD` at `955fbda8d` (docs + changelog fragment
 - **F3 (low)** The probe block in section 5 is pseudo-code (a `node -e` string with comments and `...`) and cannot be run as written. The evidence cannot be reproduced from the doc.
 
 No runtime gap was found: rank-one axis-0 `max`/`variance`/`sum`, scalar `subset`, `pi` under BigNumber and the string-operand throws match mathjs. So no failing runtime test was added. F1 is a type-level gap, and type tests that would pin it require `@ts-expect-error`, which this run forbids.
+
+## Review resolution (pass 3, 2026-12-11)
+
+- **F1: Fixed.** The `TS2578` row now names the real lines (`add`/`multiply` with a string operand) and classifies all six as a fixable declaration gap (compat admits `string`, mathjs rejects it); runtime: `'3'`/`'2'` run in both, `'3 + 5'`/`'3 cm'` throw in both (probe output in section 5). Narrowing the signatures is left in `remaining`.
+- **F2: Fixed (status).** The acceptance item is not met (172 > 59); the audit and the state file say so, `completes_issue` stays false, and `remaining` lists 119 chain `TS2554`, 6 string-operand `TS2578`, 14 class-shape, 3 return-type and 3 evaluate-scope diagnostics.
+- **F3: Fixed.** Section 5 now holds a runnable ES module probe (both runtimes, every claimed line) and its output.
