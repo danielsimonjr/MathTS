@@ -79,8 +79,8 @@ export * from './geometry.js';
 // Algebra functions (polynomial, expression manipulation)
 export * from './algebra.js';
 export { typedAlgebra } from './algebra.js';
-// Real-root isolation over coefficient vectors (Sturm, Descartes); a leaf of
-// `algebra.ts`, so it sits below the CAS layer (#2682).
+// Real-root isolation over coefficient vectors (Sturm, Descartes); it builds on
+// `polyval` from `algebra.ts` and sits below the CAS layer (#2682).
 export {
   sturmSequence,
   sturmRootCount,
