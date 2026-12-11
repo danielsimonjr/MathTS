@@ -73,3 +73,19 @@ WP2 (#2688) exported `MathJsChain` as an alias of the unparameterized `Chain` ty
 ## 3. Packed-Consumer Guard
 
 `compat/tests/public-type-scan-consumer.mts` is wired into `tools/test/consumer-typecheck.mjs` (both default and `NodeNext` resolutions) and imports all **69** currently-usable-as-type capitalized mathjs 15.3.0 type names via `import type` so any accidental removal fails the packed consumer check.
+
+## Slice 3 update: value/type merges for the four value-only names (2026-12-10)
+
+Measured on `origin/main` `29590a568` (before) and the Slice 3 branch (after), same commands as above.
+
+- `FunctionNode`, `RelationalNode`, `Help` and `ResultSet` now export a type merged into the runtime value (`compat/src/named-instance-exports.ts`, `compat/src/named-symbols.ts`). Types are defined over the native classes: `CompatFunctionNode` and `CompatRelationalNode` (`compat/src/expression-types.ts`), the instance types of the native `Help` and `ResultSet` classes.
+- `new FunctionNode(fn, args)` returns `CompatFunctionNode<fn, args>` (a string callee becomes `SymbolNode`, as in both runtimes); `new RelationalNode(conditionals, params)` returns `CompatRelationalNode<params>`. `isFunctionNode`, `isRelationalNode` and `isHelp` narrow to those types.
+- Audit script after the change: `valueOnlyInCompat` 4 -> **0**; `presentAsTypeCount` 80 (all 95 minus the 15 `*Ctor` aliases). Zero-arg assignability: 21 mutual, 4 `mathjs -> compat` only, 4 `compat -> mathjs` only, 45 neither (the four merged names join this bucket), 6 generic-arity.
+- Strict NodeNext fixture: **190 -> 187** diagnostics (pinned mathjs itself: 8). Removed: the two `TS2749` "refers to a value" errors (`toMatchTypeOf<Help>`, `toMatchTypeOf<FunctionNode>` after the guards) and the `TS2344` at `node4.args[1].args[0]` (`SymbolNode`), now inferred through the typed `FunctionNode` constructor. The `toMatchTypeOf<math.RelationalNode>` line still fails (TS2344 -> TS2740), like the other node classes: compat's `MathNode` lacks `comment` and carries the native private members.
+
+Declarations of mathjs that contradict both runtimes (probed with `node -e` against pinned mathjs 15.3.0 and the compat build; not copied into compat's types):
+
+| Declaration (mathjs `types/index.d.ts`) | mathjs runtime                                                        | compat runtime |
+| --------------------------------------- | --------------------------------------------------------------------- | -------------- |
+| `Help.toJSON(): string`                 | returns an object (`typeof` `object`)                                 | same           |
+| `ResultSet.toJSON(): MathJSON`          | returns `{ mathjs: 'ResultSet', entries: [...] }` (no `value`/`unit`) | same           |

@@ -1,5 +1,7 @@
 import type {
   CompatArrayNode,
+  CompatFunctionNode,
+  CompatRelationalNode,
   CompoundNodeConstructors,
   CompatParenthesisNode,
   CompatRangeNode,
@@ -273,13 +275,16 @@ type CompatNodeChecks = {
   isSymbolNode(value: unknown): value is CompatSymbolNode;
   isParenthesisNode(value: unknown): value is CompatParenthesisNode;
   isRangeNode(value: unknown): value is CompatRangeNode;
+  isFunctionNode(value: unknown): value is CompatFunctionNode;
+  isRelationalNode(value: unknown): value is CompatRelationalNode;
 };
 
 type CompatChecks = Pick<
   typeof factory_compatBridge.checks,
-  Exclude<(typeof checkNames)[number], keyof CompatNodeChecks | 'isResultSet'>
+  Exclude<(typeof checkNames)[number], keyof CompatNodeChecks | 'isResultSet' | 'isHelp'>
 > &
   CompatNodeChecks & {
+    isHelp(value: unknown): value is InstanceType<typeof Help>;
     isResultSet(value: unknown): value is { entries: unknown[]; valueOf(): unknown[] };
   };
 
