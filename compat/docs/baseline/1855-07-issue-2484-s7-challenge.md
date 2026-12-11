@@ -39,3 +39,13 @@ break the compat typecheck gate; the snippets above reproduce each finding.
 
 Verified correct: `ceil([[1.25]], 1)`, `round(unit, bignumber(1), unit('cm'))`, `round(matrix, bignumber(1))`,
 rejection of `round(matrix)` to `string` and of array result to `number`.
+
+## Review resolution (pass 3)
+
+- **F1 Fixed.** The catch-all of `CompatRounding` now maps a lone `[UnitInstance]` argument list to `never`, so
+  `round(unit('5cm'))` fails with TS2769 (both runtimes throw `Too few arguments`); `round(unit, unit('cm'))` still
+  compiles. Probe: `tsc --ignoreConfig --strict --module nodenext` on the F1 snippet.
+- **F2 Fixed.** The collection overloads are generic over the element (`<E extends MathNumericType>` for `MathArray<E>`
+  and `CollectionMatrix<E>`), so BigNumber/Fraction/Complex collections keep their element type. Pinned positively in
+  `compat/tests/chain-rounding-2484-s7-type-consumer.mts` (`ceil([bignumber])`, `floor([fraction])`,
+  `round([complex], 1)`, `fix(matrix([bignumber]))`), run by `chain-generic-2484-s4-challenge.test.ts`.

@@ -117,8 +117,14 @@ export type CompatRounding = {
   (value: number | BigNumber, decimals: MathArray<number>): MathArray;
   (value: number | BigNumber, decimals: CollectionMatrix<number>): CollectionMatrix;
   // Rounding a numeric collection keeps its storage (mathjs 15.3.0 `ceil<T extends MathCollection>`).
-  (value: MathArray<number>, decimals?: number | CompatBigNumber): MathArray<number>;
-  (value: CollectionMatrix<number>, decimals?: number | CompatBigNumber): CollectionMatrix<number>;
+  <E extends MathNumericType>(
+    value: MathArray<E>,
+    decimals?: number | CompatBigNumber
+  ): MathArray<E>;
+  <E extends MathNumericType>(
+    value: CollectionMatrix<E>,
+    decimals?: number | CompatBigNumber
+  ): CollectionMatrix<E>;
   // A Unit is rounded in the valueless unit it names: `ceil(unit('5.2cm'), unit('cm'))`.
   (value: UnitInstance, valuelessUnit: UnitInstance): UnitInstance;
   (
@@ -126,8 +132,9 @@ export type CompatRounding = {
     decimals: number | CompatBigNumber,
     valuelessUnit: UnitInstance
   ): UnitInstance;
-  // A collection of decimal counts is supported only when rounding a scalar.
+  // A collection of decimal counts is supported only when rounding a scalar, and a
+  // Unit needs a valueless unit (both runtimes throw `Too few arguments`).
   <Args extends unknown[]>(
-    ...args: Args extends [RoundingCollection, RoundingCollection] ? never : Args
+    ...args: Args extends [RoundingCollection, RoundingCollection] | [UnitInstance] ? never : Args
   ): unknown;
 } & Pick<TypedFunction, keyof TypedFunction>;

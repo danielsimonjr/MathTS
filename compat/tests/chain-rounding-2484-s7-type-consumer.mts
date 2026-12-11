@@ -11,6 +11,13 @@ import {
   matrix,
   round,
   unit,
+  bignumber,
+  complex,
+  fraction,
+  type BigNumber,
+  type Complex,
+  type Fraction,
+  type MathArray,
   type MathCollection,
   type MathJsChain,
   type Unit,
@@ -30,3 +37,10 @@ export const ceilArray: MathCollection = ceil([1.2], 1);
 export const floorMatrix: MathCollection = floor(matrix([1.2]));
 export const fixUnitDirect: Unit = fix(unit('5.2cm'), unit('cm'));
 export const roundUnitDirect: Unit = round(unit('5.2cm'), 1, unit('cm'));
+
+// Challenge F2: element types other than number keep their type (both runtimes
+// return an Array/Matrix of BigNumber, Fraction or Complex).
+export const ceilBig: MathArray<BigNumber> = ceil([bignumber(1.2)]);
+export const floorFraction: MathArray<Fraction> = floor([fraction(1, 3)]);
+export const roundComplex: MathArray<Complex> = round([complex(1.25, 2.5)], 1);
+export const fixBigMatrix: MathCollection<BigNumber> = fix(matrix([bignumber(-1.5)]));
