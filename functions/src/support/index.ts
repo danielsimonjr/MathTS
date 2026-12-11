@@ -3,7 +3,8 @@
  * `@danielsimonjr/mathts-functions` — runtime config, `help`, `importFactory`,
  * type predicates, the opt-in WASM loader, the canonical error class, the
  * native `chain`, CODATA uncertainties, front export and the mathjs `Index`
- * class. `src/index.ts` re-exports it with `export *`.
+ * class, plus the expression entry points (`evaluate`, `parse`, `compile`,
+ * `parser`, ...). `src/index.ts` re-exports it with `export *`.
  *
  * @packageDocumentation
  */
@@ -86,3 +87,21 @@ export { codataUncertainty } from '../type/unit/physicalConstants.js';
 
 // GC4 — mathjs canonical `help(search)` export (Help class + embedded docs).
 export { help, Help } from '../help.js';
+
+// Expression evaluator (wired to full math scope)
+export {
+  evaluate,
+  compileExpr,
+  compileExpr as compile,
+  createInstanceEvaluator,
+  EVALUATE_SCOPE_OMIT,
+  parse,
+  parser,
+  Parser,
+  physicsScope,
+  reviver,
+  replacer,
+} from '../factories/evaluate.js';
+export type { PhysicsEvaluateOptions, ParserScopeInstance } from '../factories/evaluate.js';
+// Public simplify options type (the mathjs `simplify` factory's option bag).
+export type { SimplifyOptions } from '../algebra/simplify.js';

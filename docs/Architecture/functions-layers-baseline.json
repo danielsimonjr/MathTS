@@ -1,21 +1,7 @@
 {
   "generated": "2026-12-11",
   "note": "Baseline for @danielsimonjr/mathts-functions layer refactor (#2682). Each PR shrinks this baseline; `node tools/test/functions-layers.mjs` fails on NEW violations.",
-  "directIndexExports": [
-    "./algebra/simplify.js",
-    "./clustering-extra.js",
-    "./descriptive-stats.js",
-    "./factories/evaluate.js",
-    "./linalg-extra.js",
-    "./linalg-extra2.js",
-    "./linalg-special-matrices.js",
-    "./linalg-svd-extra.js",
-    "./numeric/propagate-uncertainty.js",
-    "./optimization-extra.js",
-    "./signal-filter-extra.js",
-    "./signal/fft-helpers.js",
-    "./statistics/nan-reductions.js"
-  ],
+  "directIndexExports": [],
   "typedImportsFactories": [],
   "factoriesImportsTyped": [
     "functions/src/factories/evaluate.ts -> functions/src/typed/expression-eval-barrel.ts",
