@@ -22,6 +22,7 @@ import type {
   PublicSqrt,
   bernoulli,
   dotMultiply,
+  hypot,
   multiply,
   polynomialRoot,
   subtract,
@@ -90,12 +91,44 @@ export type CompatTypedArithmetic = TypedFunction;
 
 /** GCD reduces BigNumbers and computes elementwise results across multiple number collections. */
 export type CompatGcd = {
+  // A single list reduces to one value; scalars reduce variadically (mathjs 15.3.0 `gcd<T>(...args: T[]): T`).
+  (values: readonly number[]): number;
+  (values: readonly CompatBigNumber[]): CompatBigNumber;
+  (left: number, right: number, ...rest: number[]): number;
+  (left: MathjsFraction, right: MathjsFraction, ...rest: MathjsFraction[]): MathjsFraction;
+  // A list with scalars maps element-wise: `gcd([4, 6], 3)` is `[1, 3]` in both runtimes.
+  (values: MathArray<number>, right: number, ...rest: number[]): MathArray<number>;
   (left: CompatBigNumber, right: CompatBigNumber, ...rest: CompatBigNumber[]): CompatBigNumber;
   (
     matrices: [CollectionMatrix<number>, CollectionMatrix<number>, ...CollectionMatrix<number>[]]
   ): CollectionMatrix<number>;
   (left: number[][], right: number[][], ...rest: number[][][]): number[][];
 } & CompatTypedArithmetic;
+
+/** LCM of two or more values; a collection operand maps element-wise and keeps its storage. */
+export type CompatLcm = {
+  (left: number, right: number, ...rest: number[]): number;
+  (left: CompatBigNumber, right: CompatBigNumber, ...rest: CompatBigNumber[]): CompatBigNumber;
+  (left: MathjsFraction, right: MathjsFraction, ...rest: MathjsFraction[]): MathjsFraction;
+  (left: MathArray<number> | number, right: MathArray<number>): MathArray<number>;
+  (left: MathArray<number>, right: number): MathArray<number>;
+  (
+    left: CollectionMatrix<number>,
+    right: CollectionMatrix<number> | number
+  ): CollectionMatrix<number>;
+  (left: number, right: CollectionMatrix<number>): CollectionMatrix<number>;
+} & CompatTypedArithmetic;
+
+/**
+ * `hypot` of scalars or of one list (mathjs 15.3.0 `hypot<T>(...args: T[]): T` and
+ * `hypot<T>(args: T[]): T`); a mixed number/BigNumber list keeps the native result.
+ */
+export type CompatHypot = {
+  (first: number, ...rest: number[]): number;
+  (first: CompatBigNumber, ...rest: CompatBigNumber[]): CompatBigNumber;
+  (values: readonly number[] | CollectionMatrix<number>): number;
+  (values: readonly CompatBigNumber[]): CompatBigNumber;
+} & typeof hypot;
 
 /** Roots of a linear, quadratic, or cubic polynomial in ascending coefficient order. */
 export type CompatPolynomialRoot = ((
