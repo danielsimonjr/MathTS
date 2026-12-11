@@ -1,3 +1,10 @@
+/**
+ * mathjs 15.3.0 `partitionSelect` (#2669 part 1, partition-select row: differs by design).
+ * Measured 2026-12-11 over 2,317 seeded cases: the native `partitionSelect` of
+ * `@danielsimonjr/mathts-functions` returns the same element and error, but it leaves the
+ * caller's array unchanged, while mathjs partitions it in place. Pinned by
+ * `tests/partition-select-oracle-2669.test.ts`.
+ */
 type Fn = (...args: unknown[]) => unknown;
 type TypedBuilder = (name: string, signatures: Record<string, (...args: never[]) => unknown>) => Fn;
 type Order = (left: unknown, right: unknown) => number;
