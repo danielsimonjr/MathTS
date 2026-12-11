@@ -1,9 +1,13 @@
-import { boxForScalarConversion } from '../shared/sparse-adapter.js';
+import { boxForScalarConversion } from './sparse-adapter.js';
 import { type BigNumber, Fraction, mathTyped } from '@danielsimonjr/mathts-core';
 import { deepMap } from '@danielsimonjr/mathts-core/internal';
 import { fractionNumDen } from '../arithmetic/fraction-num.js';
 
-/** Build a typed numerator or denominator function for scalars and collections. */
+/**
+ * Build a typed numerator or denominator function for scalars and collections. Shared by
+ * the typed `num`/`den` (`typed/fraction-parts.ts`) and the factory scope's BigNumber-aware
+ * `num`/`den` (`factories/index.ts`), so neither layer imports the other.
+ */
 export function fractionPart(
   name: 'num' | 'den',
   key: 'numerator' | 'denominator',
@@ -30,6 +34,3 @@ export function fractionPart(
     ),
   });
 }
-
-export const num = fractionPart('num', 'numerator');
-export const den = fractionPart('den', 'denominator');
