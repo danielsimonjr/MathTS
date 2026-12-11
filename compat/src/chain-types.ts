@@ -31,8 +31,12 @@ import type { mathTyped } from '@danielsimonjr/mathts-core';
  */
 export type Chain = ChainMethods & ChainUnwrap;
 
-/** Public mathjs 15.3.0 `MathJsChain`. */
-export type MathJsChain = Chain;
+/**
+ * Public mathjs 15.3.0 `MathJsChain<TValue>`: a {@link Chain} whose `done()`
+ * returns the held value type. `MathJsChain` with no argument is the open
+ * {@link Chain}; `MathJsChain<number>` is not assignable to `MathJsChain<string>`.
+ */
+export type MathJsChain<TValue = unknown> = { done(): TValue } & Chain;
 
 /** A parsed or resolved expression retains its scalar or list shape when unwrapped. */
 type NodeChain<T extends MathNode | MathNode[]> = {

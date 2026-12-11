@@ -59,6 +59,16 @@ describe('WP2 consumer-style type names (Refs #2484)', () => {
     expect(done).toBe(3);
   });
 
+  it('carries the held value type through MathJsChain<T> like mathjs testTypes.ts', () => {
+    const held: MathJsChain<number> = chain(12);
+    const value: number = held.done();
+    expect(value).toBe(12);
+    // A chain of one value type is not assignable to a chain of another.
+    const distinct: MathJsChain<number> extends MathJsChain<string> ? false : true = true;
+    const open: MathJsChain<unknown> extends MathJsChain ? true : false = true;
+    expect([distinct, open]).toEqual([true, true]);
+  });
+
   it('accepts ImportOptions and ImportObject the way mathjs import() is typed', () => {
     const options: ImportOptions = { override: true, silent: false, wrap: false };
     const object: ImportObject = {

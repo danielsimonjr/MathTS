@@ -89,3 +89,12 @@ Declarations of mathjs that contradict both runtimes (probed with `node -e` agai
 | --------------------------------------- | --------------------------------------------------------------------- | -------------- |
 | `Help.toJSON(): string`                 | returns an object (`typeof` `object`)                                 | same           |
 | `ResultSet.toJSON(): MathJSON`          | returns `{ mathjs: 'ResultSet', entries: [...] }` (no `value`/`unit`) | same           |
+
+## 4. Slice 4: generic `MathJsChain<TValue>` (2026-12-10)
+
+Measured on the Slice 4 branch (base `origin/main` `88e33b68b`), same fixture and `tsc` as section 2, after `bunx turbo build --filter=@danielsimonjr/mathts-compat`.
+
+- `MathJsChain<TValue = unknown>` is now `{ done(): TValue } & Chain` (`compat/src/chain-types.ts`). `MathJsChain<number>` is not assignable to `MathJsChain<string>`; bare `MathJsChain` is the open `Chain`.
+- Strict NodeNext fixture: **187 -> 178** diagnostics (pinned mathjs itself: 8). The 135 `TS2315 Type 'Chain' is not generic` are gone; 125 `TS2554` `toMatchTypeOf<MathJsChain<T>>` failures remain.
+- Classification of the 125: chain methods resolve through the open method index `(...args: unknown[]) => Chain`, so their `done()` is `unknown`. Propagating the result type needs a per-method chain declaration selected by the held type. Deriving it from `MathJsInstance` with `ReturnType` takes the last overload and gives wrong types (`sqrt` -> `(number | Complex)[][] | SparseMatrix`, `boolean` -> `boolean[]` for a scalar), so it was not shipped. Fixable declaration work, left for a later slice.
+- A variant that also typed `valueOf()` and `value` as `TValue` measured 186: the existing typed chain factories hold `value: unknown`, so `chain(12)` was not assignable.
