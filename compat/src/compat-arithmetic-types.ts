@@ -71,6 +71,23 @@ export type CompatAbs = {
   (value: MathjsFraction): MathjsFraction;
   (value: CompatBigNumber): CompatBigNumber;
 } & PublicAbs;
+/** `cube`: a BigNumber, Fraction or Unit keeps its type (`8 m^3` from `2 m` in both runtimes). */
+export type CompatCube = {
+  (value: CompatBigNumber): CompatBigNumber;
+  (value: MathjsFraction): MathjsFraction;
+  (value: UnitInstance): UnitInstance;
+  (value: number): number;
+  (value: Complex): Complex;
+};
+/** `cbrt`: the principal cube root of a BigNumber is a BigNumber, of a Unit a Unit. */
+export type CompatCbrt = {
+  (value: CompatBigNumber): CompatBigNumber;
+  (value: UnitInstance): UnitInstance;
+  (value: number): number;
+  (value: Complex, allRoots?: false): Complex;
+  (value: Complex, allRoots: true): CollectionMatrix<Complex>;
+  (value: Complex, allRoots?: boolean): Complex | CollectionMatrix<Complex>;
+};
 /** `exp`. */
 export type CompatExp = ((value: CompatBigNumber) => CompatBigNumber) & PublicExp;
 

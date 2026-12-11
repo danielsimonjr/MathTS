@@ -41,7 +41,9 @@ export type Chain = ChainMethods & ChainUnwrap;
  */
 export type MathJsChain<TValue = unknown> = unknown extends TValue
   ? Chain
-  : ValueChain<TValue> & OpenChainBody;
+  : [TValue] extends [Fraction]
+    ? FractionRejects & Omit<ValueChain<TValue>, 'cbrt'> & OpenChainBody
+    : ValueChain<TValue> & OpenChainBody;
 
 /**
  * The call signatures of `Fn` as `[parameters, result]` pairs in declaration
@@ -156,7 +158,9 @@ type FirstOverloadResult<List, Args extends readonly unknown[]> = List extends [
 /** The chain a method returns: the typed chain of the matching overload's result, else the open chain. */
 type ChainResult<Fn, Held, Rest extends readonly unknown[]> =
   FirstOverloadResult<ChainOverloads<Fn>, [Held, ...Rest]> extends [infer Result]
-    ? ValueChain<Result> & OpenChainBody
+    ? [Result] extends [Fraction]
+      ? MathJsChain<Result>
+      : ValueChain<Result> & OpenChainBody
     : Chain;
 
 /** Methods whose result on number arguments is a number (mathjs 15.3.0 declarations). */
@@ -231,6 +235,8 @@ type FractionPartValue<T> =
 /** These scalar functions reject a chain holding an array or matrix. */
 type ScalarOnlyMethod = 'cbrt' | 'cube' | 'exp' | 'expm1';
 type CollectionRejects = Record<ScalarOnlyMethod, (this: never, ...args: unknown[]) => Chain>;
+/** `cbrt` has no Fraction signature: both runtimes throw converting a Fraction to BigNumber. */
+type FractionRejects = Record<'cbrt', (this: never, ...args: unknown[]) => Chain>;
 /** A chain holding a matrix: typed members except the scalar-only ones, which reject it. */
 type MatrixChain = CollectionRejects &
   Omit<ValueChain<BridgeMatrix>, ScalarOnlyMethod> &
@@ -266,7 +272,9 @@ type FractionPartChain<T, R = FractionPartValue<T>> = {
     ? CollectionRejects & Omit<ValueChainMembers, ScalarOnlyMethod>
     : T extends number | BigNumber
       ? Omit<ValueChainMembers, 'ones' | 'zeros'>
-      : ValueChainMembers) &
+      : T extends Fraction
+        ? FractionRejects & Omit<ValueChainMembers, 'cbrt'>
+        : ValueChainMembers) &
   OpenChainBody;
 
 /** Filtering keeps the vector element type but can change its length. */

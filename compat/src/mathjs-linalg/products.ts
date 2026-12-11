@@ -1,6 +1,11 @@
 /**
  * MathJS 15.3.0 compatibility factories for `dot`, `kron` and `slu`.
  *
+ * `dot` and `kron` delegate to native kernels of `@danielsimonjr/mathts-functions`
+ * (`orderedDenseDot`, `orderedSparseDot`, `createKronArrayKernel`); these factories keep only
+ * the mathjs signatures and dimension errors. #2669 part 1 measured them identical to mathjs
+ * 15.3.0 (values, types, -0 and errors), pinned by `tests/kron-dot-oracle-2669.test.ts`.
+ *
  * `slu` runs the CSparse port of the functions package (`csSqr`, `csLu`) against the scalar
  * functions of the scope, and reads the result as mathjs does: a singular matrix makes `csLu`
  * return `null`, and mathjs then throws the TypeError of reading `L` of `null`.
