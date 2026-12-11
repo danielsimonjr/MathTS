@@ -13,6 +13,6 @@ Refs #2682, Refs #1855. Branch `gemini/1855-04-issue-2682-s12-drop-matrix-reexpo
 
 ## Findings
 
-- F1 (nit, functions/tests/decomposition-expressions-1873.test.ts:13): the scope check compares results with `toEqual`, not binding identity; the identity holds by probe. No failing test needed.
+- F1 (nit, functions/tests/decomposition-expressions-1873.test.ts:13): the scope check compares results with `toEqual`, not binding identity; the identity holds by probe. **Fixed** (reviewer pass): added `expect(m.evaluate('svd')).toBe(svd)` to that test; `bunx vitest run tests/decomposition-expressions-1873.test.ts` 8/8 pass.
 
 No behavioural gap found; compat surface unchanged.

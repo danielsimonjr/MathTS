@@ -19,3 +19,6 @@ it('computes orthonormal basis columns and preserves zero-rank dimensions', () =
   expect(result.toArray()).toEqual([[], [], []]);
   expect(result).toBeInstanceOf(DenseMatrix);
 });
+it('binds the expression-scope svd to the matrix-owned function', () => {
+  expect(m.evaluate('svd')).toBe(svd);
+});
