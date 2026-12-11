@@ -5,7 +5,7 @@ import {
   type ScalarNode,
 } from '@danielsimonjr/mathts-expression';
 import type { WorkerPool } from '@danielsimonjr/mathts-parallel';
-import { buildTape, compileScalar } from '../src/scalar-compile.js';
+import { buildTape, compileScalar } from '../src/native/scalar/scalar-compile.js';
 import {
   DEFAULT_SCALAR_PARALLEL_TIMEOUT_MS,
   evaluateScalarPopulation,
@@ -13,12 +13,12 @@ import {
   resolveScalarBatchWorkerScript,
   SCALAR_PARALLEL_MIN_ROWS,
   type ScalarPopulationEvalItem,
-} from '../src/scalar-batch-parallel.js';
+} from '../src/native/scalar/scalar-batch-parallel.js';
 import {
   runScalarBatchTask,
   type ScalarBatchTask,
   type ScalarBatchTaskResult,
-} from '../src/scalar-batch-task.js';
+} from '../src/native/scalar/scalar-batch-task.js';
 
 const b = createScalarBuilder();
 const x = b.symbol('x');

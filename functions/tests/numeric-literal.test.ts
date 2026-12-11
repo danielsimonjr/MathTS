@@ -1,8 +1,13 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { compileScalar } from '../src/scalar-compile.js';
-import { NUMERIC_LITERAL, ScalarEvalError, evaluateScalar, scalar } from '../src/scalar-eval.js';
+import { compileScalar } from '../src/native/scalar/scalar-compile.js';
+import {
+  NUMERIC_LITERAL,
+  ScalarEvalError,
+  evaluateScalar,
+  scalar,
+} from '../src/native/scalar/scalar-eval.js';
 import * as barrel from '../src/index.js';
 
 const accepted: Array<[string, number]> = [
@@ -58,8 +63,10 @@ describe('NUMERIC_LITERAL', () => {
   });
 
   it('is defined once in scalar-eval and imported by scalar-compile; not on the barrel', () => {
-    const evalPath = fileURLToPath(new URL('../src/scalar-eval.ts', import.meta.url));
-    const compilePath = fileURLToPath(new URL('../src/scalar-compile.ts', import.meta.url));
+    const evalPath = fileURLToPath(new URL('../src/native/scalar/scalar-eval.ts', import.meta.url));
+    const compilePath = fileURLToPath(
+      new URL('../src/native/scalar/scalar-compile.ts', import.meta.url)
+    );
     const evalSrc = readFileSync(evalPath, 'utf8');
     const compileSrc = readFileSync(compilePath, 'utf8');
     const localDef = ['const', ' NUMERIC_LITERAL'].join('');

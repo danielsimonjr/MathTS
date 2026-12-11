@@ -581,3 +581,82 @@ export {
 } from './numbertheory/diophantine.js';
 
 export { hermiteNormalForm, smithNormalForm, lll } from './numbertheory/integer-matrices.js';
+
+// Scalar trees. `ln` lowers to natural `log`, `log` lowers to `log10`.
+// A formula string is rejected.
+export { evaluateScalar, scalar, ScalarEvalError } from './scalar/scalar-eval.js';
+export type { ScalarScope } from './scalar/scalar-eval.js';
+export { compileScalar, compileScalarGradient } from './scalar/scalar-compile.js';
+export type {
+  CompileScalarOptions,
+  ScalarBatchResult,
+  CompiledScalar,
+  CompiledScalarGradient,
+} from './scalar/scalar-compile.js';
+export {
+  addNode,
+  crossoverSubtrees,
+  DEFAULT_MUTATION_WEIGHTS,
+  deleteNode,
+  identityMutation,
+  insertNode,
+  mutateConstant,
+  mutateFeature,
+  mutateOperator,
+  MUTATE_CONSTANT_NEGATE_PROBABILITY,
+  randomizeTree,
+  rotateTree,
+  simplifyConstants,
+  swapOperands,
+  weightedMutation,
+} from './scalar/scalar-mutate.js';
+export type {
+  MutationWeightKey,
+  ScalarMutationContext,
+  ScalarMutationOperator,
+} from './scalar/scalar-mutate.js';
+export { runScalarSearch, searchScalars } from './scalar/scalar-search.js';
+export type {
+  ScalarDimensionFilter,
+  ScalarFitOptions,
+  ScalarSearchOptions,
+  ScalarSearchProblem,
+  ScalarSearchResult,
+  ScalarSearchRunOptions,
+  ScalarSearchRunProblem,
+  ScalarSearchStopReason,
+  SearchProgress,
+} from './scalar/scalar-search.js';
+export type { ScalarPopulationParallelOptions } from './scalar/scalar-batch-parallel.js';
+
+export {
+  paretoFront,
+  scoreFront,
+  selectFrontModel,
+  ParetoFrontError,
+} from './scalar/pareto-front.js';
+export type { FrontCandidate, ScoredCandidate } from './scalar/pareto-front.js';
+
+export { numericallyEquivalent, NumericEquivalenceError } from './scalar/numeric-equivalence.js';
+export type {
+  NumericEquivalenceOptions,
+  NumericEquivalence,
+} from './scalar/numeric-equivalence.js';
+export {
+  inferScalarDimension,
+  solveParameterDimensions,
+  unitToRationalDimension,
+} from './scalar/scalar-dimension.js';
+export type {
+  DimensionInference,
+  ParameterDimensionResult,
+  RationalDimension,
+  UnitDimensionOptions,
+} from './scalar/scalar-dimension.js';
+
+// Forward-mode AD over the plain functions surface (Dual-number overloading).
+export { derivativeAt, valueAndDerivativeAt, gradientAt } from './scalar/grad-forward.js';
+export type { DualFn } from './scalar/grad-forward.js';
+
+export { fitScalarParameters } from './scalar/fit-scalar.js';
+export type { FitScalarOptions, FitScalarResult } from './scalar/fit-scalar.js';

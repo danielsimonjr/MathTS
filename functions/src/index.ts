@@ -366,56 +366,6 @@ export {
 } from './factories/evaluate.js';
 export type { PhysicsEvaluateOptions, ParserScopeInstance } from './factories/evaluate.js';
 
-// Scalar trees. `ln` lowers to natural `log`, `log` lowers to `log10`.
-// A formula string is rejected.
-export { evaluateScalar, scalar, ScalarEvalError } from './scalar-eval.js';
-export type { ScalarScope } from './scalar-eval.js';
-export { compileScalar, compileScalarGradient } from './scalar-compile.js';
-export type {
-  CompileScalarOptions,
-  ScalarBatchResult,
-  CompiledScalar,
-  CompiledScalarGradient,
-} from './scalar-compile.js';
-export {
-  addNode,
-  crossoverSubtrees,
-  DEFAULT_MUTATION_WEIGHTS,
-  deleteNode,
-  identityMutation,
-  insertNode,
-  mutateConstant,
-  mutateFeature,
-  mutateOperator,
-  MUTATE_CONSTANT_NEGATE_PROBABILITY,
-  randomizeTree,
-  rotateTree,
-  simplifyConstants,
-  swapOperands,
-  weightedMutation,
-} from './scalar-mutate.js';
-export type {
-  MutationWeightKey,
-  ScalarMutationContext,
-  ScalarMutationOperator,
-} from './scalar-mutate.js';
-export { runScalarSearch, searchScalars } from './scalar-search.js';
-export type {
-  ScalarDimensionFilter,
-  ScalarFitOptions,
-  ScalarSearchOptions,
-  ScalarSearchProblem,
-  ScalarSearchResult,
-  ScalarSearchRunOptions,
-  ScalarSearchRunProblem,
-  ScalarSearchStopReason,
-  SearchProgress,
-} from './scalar-search.js';
-export type { ScalarPopulationParallelOptions } from './scalar-batch-parallel.js';
-// scalarToNode, nodeToScalar, simplifyScalar, scalarToTex are exported via export * from './factories/index.js'.
-
-export { paretoFront, scoreFront, selectFrontModel, ParetoFrontError } from './pareto-front.js';
-export type { FrontCandidate, ScoredCandidate } from './pareto-front.js';
 export { frontToJson, frontToLatexTable } from './front-export.js';
 export type {
   FrontJson,
@@ -423,20 +373,6 @@ export type {
   FrontJsonRow,
   FrontLatexTableOptions,
 } from './front-export.js';
-export { numericallyEquivalent, NumericEquivalenceError } from './numeric-equivalence.js';
-export type { NumericEquivalenceOptions, NumericEquivalence } from './numeric-equivalence.js';
-export {
-  inferScalarDimension,
-  solveParameterDimensions,
-  unitToRationalDimension,
-} from './scalar-dimension.js';
-export type {
-  DimensionInference,
-  ParameterDimensionResult,
-  RationalDimension,
-  UnitDimensionOptions,
-} from './scalar-dimension.js';
-
 // First-order uncertainty propagation. Kept off `typed/index.js` for the same
 // reason as the CAS barrel (`cas/index.js`): this module imports the expression evaluator, and the
 // evaluator imports the typed barrel.
@@ -453,10 +389,6 @@ export { codataUncertainty } from './type/unit/physicalConstants.js';
 
 // GC4 — mathjs canonical `help(search)` export (Help class + embedded docs).
 export { help, Help } from './help.js';
-
-// Forward-mode AD over the plain functions surface (Dual-number overloading).
-export { derivativeAt, valueAndDerivativeAt, gradientAt } from './grad-forward.js';
-export type { DualFn } from './grad-forward.js';
 
 // Gap-analysis Wave A — descriptive-statistics composites (reuse mean/std/quantileSeq).
 export {
@@ -493,16 +425,6 @@ export type {
   HistogramResult,
 } from './descriptive-stats.js';
 
-// Gap-analysis Wave A — elementwise / cumulative / log-domain primitives.
-export {
-  logsumexp,
-  softmax,
-  cumprod,
-  cummax,
-  cummin,
-  cumtrapz,
-} from './typed/sample-reductions.js';
-
 // Gap-analysis Wave C — structured-matrix constructors + logdet + graph Laplacian
 // (bridges C2, C5, C6).
 export {
@@ -518,9 +440,6 @@ export {
   qz,
 } from './linalg-extra.js';
 
-// Gap-analysis Wave C — numeric Hessian (bridge C3); Wave D — numeric gradient.
-export { gradient } from './typed/sample-gradient.js';
-
 // Phase 1 Task 6 — full SVD (matrix package already has it; only
 // singularValues/pinv were reachable from this surface) + orth (orthonormal
 // basis for the column space, built on svd's U).
@@ -528,11 +447,6 @@ export { svd } from '@danielsimonjr/mathts-matrix';
 export type { SVDResult, SVDOptions } from '@danielsimonjr/mathts-matrix';
 export { orth } from './linalg-svd-extra.js';
 export type { OrthOptions } from './linalg-svd-extra.js';
-
-// Numeric Jacobian (F: R^n -> R^m; central differences by default, optional
-// forward scheme) — foundation for fsolve (Phase 1 Task 3). Complements the
-// symbolic `jacobian` (cas/symbolic.ts).
-export { hessian, numericJacobian } from './typed/numeric-derivatives.js';
 
 // Phase 1 Task 2 — open (non-bracketing) scalar root-finders. Complement the
 // bracketing `findRoot` (bisection/Brent, typed/numeric.ts).
@@ -606,8 +520,6 @@ export type {
   LMOptions,
   NelderMeadOptions,
 } from './optimization-extra.js';
-export { fitScalarParameters } from './fit-scalar.js';
-export type { FitScalarOptions, FitScalarResult } from './fit-scalar.js';
 
 // Gap-analysis Wave D — clustering (kmeans + spectral, reuse laplacianMatrix + eigs).
 export { kmeans, spectralClustering } from './clustering-extra.js';

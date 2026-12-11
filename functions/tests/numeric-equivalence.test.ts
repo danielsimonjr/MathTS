@@ -1,9 +1,12 @@
 import { describe, it, expect } from 'vitest';
 import { createSeededRng } from '@danielsimonjr/mathts-core';
 import { nearlyEqual } from '@danielsimonjr/mathts-core/internal';
-import { numericallyEquivalent, NumericEquivalenceError } from '../src/numeric-equivalence.js';
+import {
+  numericallyEquivalent,
+  NumericEquivalenceError,
+} from '../src/native/scalar/numeric-equivalence.js';
 import * as barrel from '../src/index.js';
-import { scalar, ScalarEvalError } from '../src/scalar-eval.js';
+import { scalar, ScalarEvalError } from '../src/native/scalar/scalar-eval.js';
 import type { ScalarNode } from '@danielsimonjr/mathts-expression';
 
 describe('numericallyEquivalent', () => {

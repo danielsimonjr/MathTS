@@ -172,7 +172,7 @@ export * from './interpolation.js';
 export * from './numeric.js';
 export { fsolve, root } from '../native/numeric/fsolve.js';
 export { thomasSolve, toeplitzSolve, solveBanded } from '../native/numeric/structured-solvers.js';
-export { gradientAtExpression as gradientAt } from '../grad-forward.js';
+export { gradientAtExpression as gradientAt } from '../native/scalar/grad-forward.js';
 export { hessian, numericJacobian } from './numeric-derivatives.js';
 export { bfgs } from '../native/numeric/bfgs.js';
 export { gradientDescent, levenbergMarquardt, nelderMead } from '../optimization-extra.js';
