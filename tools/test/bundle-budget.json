@@ -114,7 +114,7 @@
     },
     "functions/dist/subpath-evaluate.js": {
       "export": "Parser",
-      "treeShake": false
+      "treeShake": true
     },
     "functions/dist/factories/internal.js": {
       "export": "factory_abs",
