@@ -212,3 +212,12 @@ Measured on `origin/main` `d81a19675` after `bun run build` (**103**) and on the
 - Runtime probe (identical for `mathjs` and `compat`): `bignumber([1,[2,3]])` nested BigNumbers, `complex([1,[2,3]])` nested Complex values, `bigint([1,[2,3]])` `[1n,[2n,3n]]`, `chain([12,13]).bignumber().done()` and `.complex().done()` arrays.
 - Kept as diagnostics (contradict both runtimes): fixture lines 317 and 400, `chain([12, 13, 14]).boolean()` and `chain([1, 2, 3]).string()` asserted as `MathJsChain<MathCollection>` (numeric elements); both runtimes return `[true, true, true]` and `['1', '2', '3']`, and compat declares `boolean[]` and `string[]`.
 - Pinned by `compat/tests/chain-conversions-2484-s10-type-consumer.mts`, compiled with strict NodeNext by `compat/tests/chain-generic-2484-s4-challenge.test.ts`.
+
+## 11. Slice 11: `cube` and `cbrt` of BigNumber, Fraction and Unit (2026-12-11)
+
+Measured on `origin/main` `58ffb7e93` after `bun run build` (**100**) and on the slice branch after `bunx turbo build --filter=@danielsimonjr/mathts-compat` (**96**), same fixture and `tsc` as section 2. Pinned mathjs itself: 8 (unchanged). Removed: fixture lines 658, 729, 732, 755 (`TS2554` 47 -> 43); no new diagnostic.
+
+- `compat/src/compat-arithmetic-types.ts`: `CompatCube` (`BigNumber`, `Fraction`, `Unit` keep their type) and `CompatCbrt` (`BigNumber`, `Unit`), used by `MathJsInstance` (`instance-core.ts`) and the named exports (`named-dispatch-exports.ts`). Before, `cube`/`cbrt` declared core's `BigNumber` (not compat's `BigNumber`) and `unknown` for Fraction and Unit.
+- Runtime probe (identical for `mathjs` and `compat`): `cube(bignumber(8))` Decimal 512, `cbrt(bignumber(8))` Decimal 2, `cube(fraction(1,2))` Fraction 0.125, `cube(unit('2 m'))` Unit `8 m^3`, `cbrt(unit('8 m^3'))` `2 m`.
+- Kept (contradict both runtimes): fixture lines 957-964, `log`/`log10` of number or BigNumber asserted as `number`/`BigNumber`; both runtimes return a Complex for a negative argument (`log10(bignumber(-1))` is `1.364...i`), and compat declares `number | Complex` / `BigNumber | Complex`.
+- Pinned by `compat/tests/chain-cube-cbrt-2484-s11-type-consumer.mts`, compiled with strict NodeNext by `compat/tests/chain-generic-2484-s4-challenge.test.ts`.

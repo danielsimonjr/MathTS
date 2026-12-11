@@ -341,6 +341,8 @@ interface MathInstanceOverrides {
   sqrt: Arithmetic.CompatSqrt;
   abs: Arithmetic.CompatAbs;
   exp: Arithmetic.CompatExp;
+  cube: Arithmetic.CompatCube;
+  cbrt: Arithmetic.CompatCbrt;
   log: Arithmetic.CompatLog;
 
   // Trigonometry

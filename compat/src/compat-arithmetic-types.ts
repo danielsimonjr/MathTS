@@ -21,6 +21,8 @@ import type {
   PublicLog,
   PublicSqrt,
   bernoulli,
+  cbrt,
+  cube,
   dotMultiply,
   multiply,
   polynomialRoot,
@@ -71,6 +73,17 @@ export type CompatAbs = {
   (value: MathjsFraction): MathjsFraction;
   (value: CompatBigNumber): CompatBigNumber;
 } & PublicAbs;
+/** `cube`: a BigNumber, Fraction or Unit keeps its type (`8 m^3` from `2 m` in both runtimes). */
+export type CompatCube = {
+  (value: CompatBigNumber): CompatBigNumber;
+  (value: MathjsFraction): MathjsFraction;
+  (value: UnitInstance): UnitInstance;
+} & typeof cube;
+/** `cbrt`: the principal cube root of a BigNumber is a BigNumber, of a Unit a Unit. */
+export type CompatCbrt = {
+  (value: CompatBigNumber): CompatBigNumber;
+  (value: UnitInstance): UnitInstance;
+} & typeof cbrt;
 /** `exp`. */
 export type CompatExp = ((value: CompatBigNumber) => CompatBigNumber) & PublicExp;
 
