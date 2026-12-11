@@ -27,3 +27,17 @@ Refs #2682, Refs #1855. Branch `gemini/1855-04-issue-2682-s15-lazy-scope`, PR 27
   `treeShake: true` for `subpath-evaluate.js` is the only indirect guard.
 
 No behavioural gap against mathjs 15.3.0 found, so no failing test was added.
+
+## Resolution (reviewer pass)
+
+- F1 — Invalid as a fix for this PR: the overlay must stay eager. `factoryScope.mathWithTransform`
+  is the object `createNode({ mathWithTransform })` (`functions/src/factories/index.ts:1083`)
+  closes over, so `parse(...).compile()` and inline map/filter callbacks read it directly and
+  never pass through `expressionScopes()`. Deferring the 1-based transforms or
+  `bindNumericConstants` there would let a compile before the first `evaluate` see 0-based
+  functions and unbound constants. Making it lazy needs a hook in Node compile; left to PR 14 /
+  the issue's remaining work, recorded in the state file.
+- F2 — Fixed: `compileExpr` destructures `expressionScopes()` once.
+- F3 — Fixed: `functions/tests/evaluate-lazy-scope.test.ts` adds a `factoryScope` binding after
+  import and evaluates it; passes on this branch, fails against `origin/main`'s eager
+  `evaluate.ts` (verified by swapping the file).

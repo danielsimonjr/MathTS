@@ -696,9 +696,9 @@ export function compileExpr(
   expr: string | NestedExpressions | BridgeMatrix,
   options?: PhysicsEvaluateOptions
 ): CompiledExpressionResult | unknown[] | BridgeMatrix {
-  return eachExpression(expr, (one) =>
-    compileInScope(expressionScopes().safe, expressionScopes().unsafe, one, options)
-  ) as CompiledExpressionResult | unknown[] | BridgeMatrix;
+  const { safe, unsafe } = expressionScopes();
+  return eachExpression(expr, (one) => compileInScope(safe, unsafe, one, options)) as
+    CompiledExpressionResult | unknown[] | BridgeMatrix;
 }
 
 // ---------------------------------------------------------------------------
