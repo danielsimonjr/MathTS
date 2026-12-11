@@ -17,3 +17,14 @@ Fixture: `compat/tests/chain-generic-2484-s4-type-consumer.mts`, run by `compat/
 Root: `MathJsChain<T>` only types `done()`; methods resolve through `ChainMethods` `(...args: unknown[]) => Chain`, so `T` is lost after the first call. This is the 125 TS2554 family the coder recorded as remaining; the PR is a strict improvement (187 -> 178) but does not complete #2484.
 
 Checked and matching mathjs: `MathJsChain<number> = chain('abc')` rejected; `MathJsChain<number>` not assignable to `MathJsChain<string>`; `chain([1,2])` assignable to `MathJsChain<number[]>`.
+
+## Review resolution (2026-12-11)
+
+| ID  | Status | Evidence                                                                                                                            |
+| --- | ------ | ----------------------------------------------------------------------------------------------------------------------------------- |
+| F1  | Fixed  | `MathJsChain<number>` number methods return `MathJsChain<number>` (`ValueChainMethods`, `compat/src/chain-types.ts`).               |
+| F2  | Fixed  | Same root: `held.add(4).done()` is `number`.                                                                                        |
+| F3  | Fixed  | The typed `chain(3)` factory result (`FractionPartChain<number>`) carries `ValueChainMethods<number>`; `sqrt().done()` is `number`. |
+| F4  | Fixed  | `format` returns `MathJsChain<string>` on every chain.                                                                              |
+
+`bun test compat/tests/chain-generic-2484-s4-challenge.test.ts` passes (0 diagnostics); bare `MathJsChain` stays the open `Chain` (`unknown extends TValue`). Strict fixture 178 -> 172.

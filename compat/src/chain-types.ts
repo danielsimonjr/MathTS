@@ -33,10 +33,48 @@ export type Chain = ChainMethods & ChainUnwrap;
 
 /**
  * Public mathjs 15.3.0 `MathJsChain<TValue>`: a {@link Chain} whose `done()`
- * returns the held value type. `MathJsChain` with no argument is the open
- * {@link Chain}; `MathJsChain<number>` is not assignable to `MathJsChain<string>`.
+ * returns the held value type and whose typed methods carry it. `MathJsChain`
+ * with no argument (or `unknown`) is the open {@link Chain}; `MathJsChain<number>` is not assignable to `MathJsChain<string>`.
  */
-export type MathJsChain<TValue = unknown> = { done(): TValue } & Chain;
+export type MathJsChain<TValue = unknown> = unknown extends TValue
+  ? Chain
+  : { done(): TValue } & ValueChainMethods<TValue> & Chain;
+
+/** Methods whose result on number arguments is a number (mathjs 15.3.0 declarations). */
+type NumberPreservingMethod =
+  | 'abs'
+  | 'add'
+  | 'cbrt'
+  | 'ceil'
+  | 'clone'
+  | 'cube'
+  | 'divide'
+  | 'exp'
+  | 'expm1'
+  | 'fix'
+  | 'floor'
+  | 'mod'
+  | 'multiply'
+  | 'round'
+  | 'sqrt'
+  | 'square'
+  | 'subtract'
+  | 'unaryMinus';
+
+/** A chain method that keeps a number chain numeric and otherwise stays an open {@link Chain}. */
+interface NumberChainMethod {
+  (...args: number[]): MathJsChain<number>;
+  (...args: unknown[]): Chain;
+}
+
+/** `format` always holds a string, whatever the chain held before. */
+interface FormatChainMethod {
+  format(...args: unknown[]): MathJsChain<string>;
+}
+
+/** Methods with a known result for the held value type `T`; `T` propagates through them. */
+type ValueChainMethods<T> = FormatChainMethod &
+  ([T] extends [number] ? { [K in NumberPreservingMethod]: NumberChainMethod } : unknown);
 
 /** A parsed or resolved expression retains its scalar or list shape when unwrapped. */
 type NodeChain<T extends MathNode | MathNode[]> = {
@@ -84,6 +122,7 @@ type FractionPartChain<T, R = FractionPartValue<T>> = {
   num(): FractionPartChain<R>;
   den(): FractionPartChain<R>;
 } & NumberAddition<T> &
+  ValueChainMethods<T> &
   ScalarSizeBuilders<T> &
   (T extends MathCollection<MathScalarType> ? CollectionChain : Chain);
 
