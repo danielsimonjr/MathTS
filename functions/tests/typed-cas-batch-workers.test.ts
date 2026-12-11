@@ -2,7 +2,7 @@
  * Tests for Slice 5.14 — CAS batch processing.
  *
  * Covers `casSimplify`, `casDerivative`, `casExpand`, `casFactor` from
- * `functions/src/typed/cas.ts`.  Each function has a single-expression
+ * `functions/src/cas/symbolic.ts`.  Each function has a single-expression
  * overload (returns `string`) and a batch overload (returns `Promise<string[]>`).
  *
  * Batch overloads are processed in-process (worker fan-out was removed).
@@ -28,7 +28,7 @@ import {
   casExpand,
   casFactor,
   CAS_BATCH_THRESHOLD,
-} from '../src/typed/cas.js';
+} from '../src/cas/symbolic.js';
 import { derivative } from '../src/factories/index.js';
 
 // ---------------------------------------------------------------------------

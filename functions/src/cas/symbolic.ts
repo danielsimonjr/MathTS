@@ -21,12 +21,12 @@
  */
 
 import { parse, evaluate, compileExpr } from '../factories/evaluate.js';
-import { euclidSnap } from './euclid.js';
+import { euclidSnap } from '../typed/euclid.js';
 import {
   polyFromExpression,
   buchberger,
   polyToString as idealPolyToString,
-} from './polynomial-ideal.js';
+} from '../typed/polynomial-ideal.js';
 // Real polynomial/rational CAS engines — casExpand/casFactor delegate to these
 // (they were formerly crude string-manipulation stubs).
 import {
@@ -35,17 +35,17 @@ import {
   polyder,
   polynomialGCD,
   polynomialQuotient,
-} from './algebra.js';
+} from '../typed/algebra.js';
 
 import { Complex } from '@danielsimonjr/mathts-core';
 import {
   derivative as factoryDerivative,
   simplify as factorySimplify,
 } from '../factories/index.js';
-import { antiderivativeReciprocal } from '../cas/antiderivative.js';
-import { tryPolynomialCanonicalForm } from '../cas/polynomial-canonical.js';
-import { solveElementary } from '../cas/elementary-solve.js';
-import { PolynomialSizeError } from '../cas/polynomial-limits.js';
+import { antiderivativeReciprocal } from './antiderivative.js';
+import { tryPolynomialCanonicalForm } from './polynomial-canonical.js';
+import { solveElementary } from './elementary-solve.js';
+import { PolynomialSizeError } from './polynomial-limits.js';
 import {
   type AstNode,
   MAX_POLYNOMIAL_DEGREE,
@@ -56,22 +56,22 @@ import {
   operatorName,
   parseTree,
   polynomialCoefficients,
-} from '../cas/syntax-tree.js';
-import { closedFormRoots, snapRoot } from '../cas/closed-form-roots.js';
-import { coefficientTexts, renderPolynomial } from '../cas/render-polynomial.js';
+} from './syntax-tree.js';
+import { closedFormRoots, snapRoot } from './closed-form-roots.js';
+import { coefficientTexts, renderPolynomial } from './render-polynomial.js';
 import { gcdNumber } from '../plain/number/arithmetic.js';
-import { realRoots } from '../cas/real-roots.js';
-import { jetCoefficients, jetValueIsZero } from '../cas/taylor-jet.js';
+import { realRoots } from './real-roots.js';
+import { jetCoefficients, jetValueIsZero } from './taylor-jet.js';
 import {
   exactLinearRoot,
   exactLinearText,
   exactQuadraticRoots,
   powerRuleText,
-} from '../cas/exact-roots.js';
+} from './exact-roots.js';
 import { quadValue } from '../native/numeric/adaptive-quad.js';
 import { numericJacobian, type VectorField } from '../native/numeric/numeric-jacobian.js';
-import { findRoot } from './numeric.js';
-import { NoClosedFormError } from '../cas/no-closed-form.js';
+import { findRoot } from '../typed/numeric.js';
+import { NoClosedFormError } from './no-closed-form.js';
 
 /**
  * The errors that a CAS function throws for a polynomial of a degree above 1000

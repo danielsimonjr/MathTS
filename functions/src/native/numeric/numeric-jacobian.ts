@@ -2,7 +2,7 @@
  * Numeric Jacobian of a vector-valued function `f: R^n -> R^m` via finite
  * differences. Default `scheme` is `'central'`; `'forward'` is
  * `(f(x + h·e_j) − f(x)) / h` and reuses the `f(x)` value already computed.
- * Complements the symbolic `jacobian(exprs, vars, scope)` in `typed/cas.ts` —
+ * Complements the symbolic `jacobian(exprs, vars, scope)` in `cas/symbolic.ts` —
  * that path requires expression strings and throws on a plain numeric function
  * (`exprs.map is not a function`). This is the foundation for numeric
  * root-finding (`fsolve`, Phase 1 Task 3).

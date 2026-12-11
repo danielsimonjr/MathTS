@@ -3,7 +3,7 @@
  * rounding, and a coefficient reads as a small fraction only when it is that fraction's double.
  */
 import { describe, it, expect } from 'vitest';
-import { solve } from '../src/typed/cas.js';
+import { solve } from '../src/cas/symbolic.js';
 
 const numeric = (expr: string): number[] =>
   solve(expr, 'x', { numeric: true, range: [-3, 3] } as never) as number[];

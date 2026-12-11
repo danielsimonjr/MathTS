@@ -39,7 +39,7 @@ import {
   piecewise,
   odeGeneral,
   curl,
-} from '../src/typed/cas.js';
+} from '../src/cas/symbolic.js';
 
 // =============================================================================
 // CALCULUS
