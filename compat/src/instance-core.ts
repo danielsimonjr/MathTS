@@ -368,6 +368,11 @@ interface MathInstanceOverrides {
   gcd: Arithmetic.CompatGcd;
   lcm: Arithmetic.CompatTypedArithmetic;
 
+  // Predicates and counting
+  isBounded: import('./compat-predicate-types.js').CompatIsBounded;
+  isFinite: import('./compat-predicate-types.js').CompatIsFinite;
+  count: import('./compat-predicate-types.js').CompatCount;
+
   // Rounding
   fix: Arithmetic.CompatRounding;
   round: Arithmetic.CompatRounding;
