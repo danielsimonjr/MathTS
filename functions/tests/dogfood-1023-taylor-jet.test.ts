@@ -5,7 +5,7 @@
  * from mpmath `taylor` for gamma(x+1) at 30 digits.
  */
 import { describe, it, expect } from 'vitest';
-import { taylor, seriesCoefficient } from '../src/typed/cas.js';
+import { taylor, seriesCoefficient } from '../src/cas/symbolic.js';
 
 /** [expression, x0, order, coefficients c_0..c_n] */
 const ORACLE: [string, number, number, number[]][] = [

@@ -3,8 +3,6 @@
   "note": "Baseline for @danielsimonjr/mathts-functions layer refactor (#2682). Each PR shrinks this baseline; `node tools/test/functions-layers.mjs` fails on NEW violations.",
   "directIndexExports": [
     "./algebra/simplify.js",
-    "./cas-integration.js",
-    "./cas/real-roots.js",
     "./clustering-extra.js",
     "./config-api.js",
     "./core/function/import.js",
@@ -35,7 +33,6 @@
     "./statistics/nan-reductions.js",
     "./type/chain/native-chain.js",
     "./type/unit/physicalConstants.js",
-    "./typed/cas.js",
     "./typed/numeric-derivatives.js",
     "./typed/sample-gradient.js",
     "./typed/sample-reductions.js",
@@ -45,10 +42,7 @@
     "@danielsimonjr/mathts-core/internal",
     "@danielsimonjr/mathts-matrix"
   ],
-  "typedImportsFactories": [
-    "functions/src/typed/cas.ts -> functions/src/factories/evaluate.ts",
-    "functions/src/typed/cas.ts -> functions/src/factories/index.ts"
-  ],
+  "typedImportsFactories": [],
   "factoriesImportsTyped": [
     "functions/src/factories/evaluate.ts -> functions/src/typed/expression-eval-barrel.ts",
     "functions/src/factories/evaluate.ts -> functions/src/typed/public-type-exports.ts",
@@ -61,5 +55,16 @@
     "functions/src/factories/index.ts -> functions/src/typed/set.ts"
   ],
   "sharedImportsLayer": [],
-  "nativeImportsFactories": []
+  "nativeImportsFactories": [],
+  "layerImportsCas": [
+    "functions/src/algebra/simplify.ts -> functions/src/cas/polynomial-canonical.ts",
+    "functions/src/algebra/symbolicEqual.ts -> functions/src/cas/exact-identity.ts",
+    "functions/src/typed/algebra.ts -> functions/src/cas/polynomial-canonical.ts",
+    "functions/src/typed/algebra.ts -> functions/src/cas/polynomial-limits.ts",
+    "functions/src/typed/algebra.ts -> functions/src/cas/render-polynomial.ts",
+    "functions/src/typed/factorization/multi-poly.ts -> functions/src/cas/render-polynomial.ts",
+    "functions/src/typed/polynomial-ideal.ts -> functions/src/cas/polynomial-limits.ts",
+    "functions/src/typed/polynomial-ideal.ts -> functions/src/cas/render-polynomial.ts",
+    "functions/src/typed/polynomial-root-expressions.ts -> functions/src/cas/real-roots.ts"
+  ]
 }
