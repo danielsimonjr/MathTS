@@ -221,3 +221,12 @@ Measured on `origin/main` `58ffb7e93` after `bun run build` (**100**) and on the
 - Runtime probe (identical for `mathjs` and `compat`): `cube(bignumber(8))` Decimal 512, `cbrt(bignumber(8))` Decimal 2, `cube(fraction(1,2))` Fraction 0.125, `cube(unit('2 m'))` Unit `8 m^3`, `cbrt(unit('8 m^3'))` `2 m`.
 - Kept (contradict both runtimes): fixture lines 957-964, `log`/`log10` of number or BigNumber asserted as `number`/`BigNumber`; both runtimes return a Complex for a negative argument (`log10(bignumber(-1))` is `1.364...i`), and compat declares `number | Complex` / `BigNumber | Complex`.
 - Pinned by `compat/tests/chain-cube-cbrt-2484-s11-type-consumer.mts`, compiled with strict NodeNext by `compat/tests/chain-generic-2484-s4-challenge.test.ts`.
+
+## 12. Slice 12: `lsolve`, `usolve` and `lusolve` containers (2026-12-11)
+
+Measured on `origin/main` `426f045ee` after `bun run build` (**96**) and on the slice branch after `bunx turbo build --filter=@danielsimonjr/mathts-compat` (**88**), same fixture and `tsc` as section 2. Pinned mathjs itself: 8 (unchanged). Removed: the eight `TS2554` chain assertions of the `lsolve`, `lusolve` and `usolve` blocks (fixture lines 452, 462, 494, 505, 514, 523, 601, 611); `TS2554` 43 -> 35; no new diagnostic.
+
+- `compat/src/mathjs-linalg/named.ts`: `CompatTriangularSolve` (`lsolve`, `usolve`) and `CompatLusolve`, used by `MathJsInstance` (`instance-core.ts`). Before, the three instance members returned `unknown`. The named exports keep their declared type.
+- Runtime probe (identical for `mathjs` and `compat`): `lsolve(A, [1,2])` Array, `lsolve(A, matrix)` Array, `lsolve(matrix(A), [1,2])` DenseMatrix, `usolve(U, matrix)` Array, `usolve(matrix(U), [1,2])` DenseMatrix, `lusolve(A, b)` Array for array or matrix `b`, `lusolve(matrix(A), [1,2])` DenseMatrix, `lusolve(lup(A), [1,2])` DenseMatrix; `lusolve(2, [4])` throws in both, so no number overload.
+- Kept as diagnostics (contradict both runtimes, section 10): fixture lines 317 and 400 (`boolean`/`string` of an array asserted as numeric `MathCollection`).
+- Pinned by `compat/tests/chain-linear-solve-2484-s12-type-consumer.mts` (strict NodeNext through `chain-generic-2484-s4-challenge.test.ts`) and `compat/tests/linear-solve-2484-s12.test.ts` (runtime containers of both runtimes, and three rejected containers; an `unknown` input keeps `unknown` because the named `identity` is typed `unknown`).

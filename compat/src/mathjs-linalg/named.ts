@@ -10,7 +10,7 @@
  * linear-algebra scope, so the typings of the package do not change with the implementation.
  */
 import type * as mathFunctions from '@danielsimonjr/mathts-functions';
-import type { CollectionMatrix, MathCollection } from '../collection-types.js';
+import type { CollectionMatrix, MathArray, MathCollection } from '../collection-types.js';
 import type * as shims from '../shims.js';
 import { compatLinalg } from './index.js';
 import type { Fn } from './types.js';
@@ -21,6 +21,30 @@ export interface LUDecomposition {
   U: MathCollection;
   p: number[];
 }
+
+/**
+ * `lsolve` and `usolve` (mathjs 15.3.0 declarations): a matrix system gives a matrix, an array
+ * system an array, whatever the right-hand side is. Both runtimes return that container. A
+ * value whose type is not known (the named `identity` returns `unknown`) keeps `unknown`.
+ */
+export type CompatTriangularSolve = {
+  (matrix: CollectionMatrix | mathFunctions.BridgeMatrix, b: MathCollection): CollectionMatrix;
+  (matrix: MathArray, b: MathCollection): MathArray;
+  (matrix: unknown, b: unknown): unknown;
+};
+
+/** `lusolve`: as {@link CompatTriangularSolve}; a decomposition from `lup` or `slu` gives a matrix. */
+export type CompatLusolve = {
+  (
+    matrix: CollectionMatrix | mathFunctions.BridgeMatrix,
+    b: MathCollection,
+    order?: number,
+    threshold?: number
+  ): CollectionMatrix;
+  (matrix: MathArray, b: MathCollection, order?: number, threshold?: number): MathArray;
+  (decomposition: LUDecomposition, b: MathCollection): CollectionMatrix;
+  (matrix: unknown, b: unknown, order?: number, threshold?: number): unknown;
+};
 
 /** Sparse LU factors with the row permutation and optional column permutation. */
 export interface SLUDecomposition<
