@@ -221,4 +221,38 @@ describe('functions-layers', () => {
       'expected analyzeFunctionsLayers to fail loudly when functions/src/index.ts is absent'
     );
   });
+  it('reports layerImportsCas for non-cas modules importing cas/, but not the root barrel or cas itself', () => {
+    const graph = {
+      modules: {
+        functions: {
+          'functions/src/index.ts': {
+            internalDependencies: [{ file: './cas/index.js', imports: ['*'], reExport: true }],
+          },
+          'functions/src/cas/symbolic.ts': {
+            internalDependencies: [{ file: './real-roots.js', imports: ['realRoots'] }],
+          },
+          'functions/src/typed/algebra.ts': {
+            internalDependencies: [
+              { file: '../cas/render-polynomial.js', imports: ['renderPolynomial'] },
+            ],
+          },
+          'functions/src/algebra/simplify.ts': {
+            internalDependencies: [
+              { file: '../cas/polynomial-canonical.js', imports: ['tryPolynomialCanonicalForm'] },
+            ],
+          },
+          'functions/src/native/numeric/numeric-jacobian.ts': {
+            internalDependencies: [{ file: '../../typed/index.js', imports: ['derivative'] }],
+          },
+        },
+      },
+    };
+
+    const result = analyzeFunctionsLayers(graph);
+    assert.deepEqual(result.layerImportsCas, [
+      'functions/src/algebra/simplify.ts -> functions/src/cas/polynomial-canonical.ts',
+      'functions/src/typed/algebra.ts -> functions/src/cas/render-polynomial.ts',
+    ]);
+    assert.deepEqual(result.directIndexExports, []);
+  });
 });

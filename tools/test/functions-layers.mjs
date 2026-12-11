@@ -10,6 +10,8 @@
  *     (excluding named registration hooks)
  *   - sharedImportsLayer: `functions/src/shared/**` importing `typed/`, `factories/`, or `native/`
  *   - nativeImportsFactories: `functions/src/native/**` importing `functions/src/factories/**`
+ *   - layerImportsCas: any `functions/src/**` module outside `cas/` (except the
+ *     root `index.ts`, which re-exports the `cas/index.ts` barrel) importing `functions/src/cas/**`
  *
  * Modes:
  *   - default: compares against `docs/Architecture/functions-layers-baseline.json`
@@ -60,6 +62,7 @@ export const VIOLATION_CATEGORIES = [
   'factoriesImportsTyped',
   'sharedImportsLayer',
   'nativeImportsFactories',
+  'layerImportsCas',
 ];
 
 /**
@@ -117,6 +120,8 @@ export function analyzeFunctionsLayers(graph) {
   const sharedImportsLayer = new Set();
   /** @type {Set<string>} */
   const nativeImportsFactories = new Set();
+  /** @type {Set<string>} */
+  const layerImportsCas = new Set();
 
   const indexInfo = fnFiles.get('functions/src/index.ts');
   if (!indexInfo) {
@@ -179,6 +184,14 @@ export function analyzeFunctionsLayers(graph) {
       ) {
         nativeImportsFactories.add(edge);
       }
+
+      if (
+        filePath !== 'functions/src/index.ts' &&
+        !filePath.startsWith('functions/src/cas/') &&
+        target.startsWith('functions/src/cas/')
+      ) {
+        layerImportsCas.add(edge);
+      }
     }
   }
 
@@ -188,6 +201,7 @@ export function analyzeFunctionsLayers(graph) {
     factoriesImportsTyped: [...factoriesImportsTyped].sort(),
     sharedImportsLayer: [...sharedImportsLayer].sort(),
     nativeImportsFactories: [...nativeImportsFactories].sort(),
+    layerImportsCas: [...layerImportsCas].sort(),
   };
 }
 
