@@ -4,8 +4,8 @@ import {
   vectorResult,
   binaryVectorTransform,
   type OutputMatrix,
-} from './typed/vector-transform.js';
-import { vectorMatrixEntries, type VectorMatrix } from './typed/number-matrix.js';
+} from '../typed/vector-transform.js';
+import { vectorMatrixEntries, type VectorMatrix } from '../typed/number-matrix.js';
 /**
  * Digital filter design + application (Wave D / remaining). FIR window design
  * (`firwin`), IIR Butterworth design (`butter`), the direct-form filter (`lfilter`),
@@ -14,10 +14,10 @@ import { vectorMatrixEntries, type VectorMatrix } from './typed/number-matrix.js
  */
 import { NumericError } from '@danielsimonjr/mathts-core/internal';
 import { Complex } from '@danielsimonjr/mathts-core';
-import { inv as _invRaw } from './factories/index.js';
+import { inv as _invRaw } from '../factories/index.js';
 import { companion } from './linalg-extra.js';
-import { numberVector } from './typed/number-matrix.js';
-import { assertAllocSize, assertLoopOrder } from './utils/limits.js';
+import { numberVector } from '../typed/number-matrix.js';
+import { assertAllocSize, assertLoopOrder } from '../utils/limits.js';
 
 const _inv = _invRaw as unknown as (m: number[][]) => number[][];
 

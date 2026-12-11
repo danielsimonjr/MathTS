@@ -7,14 +7,14 @@
  * interpolation, circulant ↔ FFT, companion ↔ polynomial roots, `logdet` ↔
  * Gaussian likelihoods (stats).
  */
-import { nativeMatrixRows, type NativeMatrixInput } from './matrix/native-matrix-rows.js';
+import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 import { DenseMatrix, lu, matrixSchur } from '@danielsimonjr/mathts-matrix';
-import { inv as _invRaw, eigs as _eigsRaw, qr as _qrRaw } from './factories/index.js';
-import { multiply as _multiplyRaw } from './typed/arithmetic.js';
+import { inv as _invRaw, eigs as _eigsRaw, qr as _qrRaw } from '../factories/index.js';
+import { multiply as _multiplyRaw } from '../typed/arithmetic.js';
 import { mathTyped } from '@danielsimonjr/mathts-core';
-import { matrixResult, matrixVector, type OutputMatrix } from './typed/vector-transform.js';
-import { vectorMatrixEntries, type VectorMatrix, numberVector } from './typed/number-matrix.js';
-import { assertAllocSize } from './utils/limits.js';
+import { matrixResult, matrixVector, type OutputMatrix } from '../typed/vector-transform.js';
+import { vectorMatrixEntries, type VectorMatrix, numberVector } from '../typed/number-matrix.js';
+import { assertAllocSize } from '../utils/limits.js';
 
 const _inv = _invRaw as unknown as (m: number[][]) => number[][];
 const _eigs = _eigsRaw as unknown as (m: number[][]) => {
@@ -70,7 +70,7 @@ export function generalizedEig(
   return _eigs(M);
 }
 
-export { tril, triu } from './matrix/triangular-part.js';
+export { tril, triu } from '../matrix/triangular-part.js';
 
 /**
  * Vandermonde matrix of `x`: column `j` is `xᵢ` to a power. With `increasing`

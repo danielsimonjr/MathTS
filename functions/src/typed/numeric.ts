@@ -64,7 +64,7 @@ import {
   odeMaxStepsError,
 } from '../native/numeric/ode-step-limit.js';
 import { quadValue } from '../native/numeric/adaptive-quad.js';
-import { levenbergMarquardt, nelderMead } from '../optimization-extra.js';
+import { levenbergMarquardt, nelderMead } from '../composite/optimization-extra.js';
 export {
   rationalNullspace,
   type RationalNullspaceOptions,

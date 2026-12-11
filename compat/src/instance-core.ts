@@ -366,7 +366,8 @@ interface MathInstanceOverrides {
 
   // Number theory
   gcd: Arithmetic.CompatGcd;
-  lcm: Arithmetic.CompatTypedArithmetic;
+  lcm: Arithmetic.CompatLcm;
+  hypot: Arithmetic.CompatHypot;
 
   // Predicates and counting
   isBounded: import('./compat-predicate-types.js').CompatIsBounded;

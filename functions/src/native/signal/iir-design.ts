@@ -28,8 +28,8 @@ import {
   realPolyMul as polyMul,
   type AnalogProto,
   type FilterBtype,
-} from '../../signal-filter-extra.js';
-import { lfilter } from '../../signal-filter-extra.js';
+} from '../../composite/signal-filter-extra.js';
+import { lfilter } from '../../composite/signal-filter-extra.js';
 import { ellipticKScalar } from '../../wasm/special/scalars.js';
 import { jacobiCN, jacobiDN, jacobiSN } from '../special/jacobi-elliptic.js';
 import {
