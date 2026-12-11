@@ -99,3 +99,77 @@ Measured on the Slice 4 branch (base `origin/main` `88e33b68b`), same fixture an
 - Classification of the 125: chain methods resolve through the open method index `(...args: unknown[]) => Chain`, so their `done()` is `unknown`. Propagating the result type needs a per-method chain declaration selected by the held type. Deriving it from `MathJsInstance` with `ReturnType` takes the last overload and gives wrong types (`sqrt` -> `(number | Complex)[][] | SparseMatrix`, `boolean` -> `boolean[]` for a scalar), so it was not shipped. Fixable declaration work, left for a later slice.
 - A variant that also typed `valueOf()` and `value` as `TValue` measured 186: the existing typed chain factories hold `value: unknown`, so `chain(12)` was not assignable.
 - Review pass (2026-12-11): `MathJsChain<TValue>` adds typed methods selected by the held type (`ValueChainMethods`): `format` gives `MathJsChain<string>` for any held type; on a number chain, `abs add cbrt ceil clone cube divide exp expm1 fix floor mod multiply round sqrt square subtract unaryMinus` with number arguments give `MathJsChain<number>` (other arguments keep the open `Chain` overload). The typed `chain(3)` factory result carries the same methods. Strict fixture: **178 -> 172** (pinned mathjs: 8). The remaining TS2554 chain assertions cover other methods/held types (`bignumber`, `bigint`, `fraction`, `unit`, `count`, `gcd`, `log`, collection chains, ...); same fixable declaration family, left for a later slice.
+
+## 5. Slice 5: `*Ctor` aliases and reconciliation of the remaining strict diagnostics (2026-12-11)
+
+Measured on `origin/main` `81bd4c07d` after `bun run build`, same fixture and `tsc` as section 2: **172** diagnostics (pinned mathjs itself: 8, unchanged).
+
+### The 15 node `*Ctor` aliases stay unshipped
+
+Plan-1855 WP2 / review F12 ship an alias only with a cited mathjs 15.3.0 consumer import. Evidence that none exists:
+
+- `test/typescript-tests/testTypes.ts` at `v15.3.0` imports none of the 15 names (section 2 fixture).
+- GitHub code search, 2026-12-11, one query per name (`gh search code "<Name> mathjs" --limit 50`, results with paths ending `.d.ts`, `.scala`, `.json`, `.fs`, `.md` and this repository dropped): **0** hits for each of the 15 names. A broader `gh search code ConstantNodeCtor` / `SymbolNodeCtor` returned only copies of `types/index.d.ts`, ScalablyTyped Scala facades, a JS file and `pawtograder/platform` `lib/gradebookExpressionTester.ts`, whose `SymbolNodeCtor` / `FunctionNodeCtor` are local `const` names (it imports only `AssignmentNode, FunctionNode, MathNode` from `mathjs`).
+
+The exception list (these 15 names) is committed in the header of `compat/tests/public-type-scan-consumer.mts`; the runtime classes (`math.SymbolNode`, ...) are exported and typed.
+
+### Classification of the 172 diagnostics
+
+| Family                                                                                                                                                                                                                  | Count | Class                                                                                                                                                                                                                            | Evidence       |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------- |
+| `TS2554` `toMatchTypeOf<MathJsChain<T>>()` on chain methods/held types without a typed `ValueChainMethods` entry                                                                                                        |   119 | fixable declaration (continue section 4)                                                                                                                                                                                         | section 4      |
+| `TS2578` unused `@ts-expect-error` (lines 92, 94, 96, 105, 107, 109: `add`/`multiply` with a string operand)                                                                                                            |     6 | fixable declaration: compat's `add`/`multiply` signatures admit `string`, mathjs's reject it. Runtime: `add(2,'3')` = 5 and `multiply(2,'2')` = 4 in both; `'3 + 5'` and `'3 cm'` throw `Cannot convert ... to a number` in both | probe below    |
+| `TS2362`/`TS2363` `math.pi` in arithmetic (lines 81, 1138)                                                                                                                                                              |     2 | compat types `pi` as `number \| BigNumber`; both runtimes return a BigNumber under `{ number: 'BigNumber' }`                                                                                                                     | probe below    |
+| `TS2344`/`TS2532`/`TS2339` reductions with an axis on rank-one input (`sum`/`max`/`variance`, lines 3073-3190)                                                                                                          |    22 | 6 also error on pinned mathjs (lines 3096, 3097, 3124, 3126, 3146, 3154); the rest: rank-one axis-0 returns a scalar in both runtimes                                                                                            | probe below    |
+| `TS2345` `traverse((node, path: string, parent: MathNode) => ...)` (line 2019)                                                                                                                                          |     1 | contradicts both runtimes: root call gets `path === null`, `parent === null`                                                                                                                                                     | probe below    |
+| `TS2322` `f.subset(index(1))` as `Matrix` (line 1444)                                                                                                                                                                   |     1 | contradicts both runtimes: scalar index returns a number                                                                                                                                                                         | probe below    |
+| `TS2322` `ValueType \| undefined` (line 1240)                                                                                                                                                                           |     1 | upstream also errors                                                                                                                                                                                                             | `upstream.out` |
+| `TS18046` evaluated function in scope is `unknown` (lines 1199, 1200, 1321)                                                                                                                                             |     3 | fixable declaration (typed `evaluate` scope)                                                                                                                                                                                     | —              |
+| `TS2322` `matrix()`/`diag()`/`range()` not assignable to `Matrix` (lines 1404, 1471, 1473)                                                                                                                              |     3 | fixable declaration (return types)                                                                                                                                                                                               | —              |
+| `TS2740`/`TS2344` class shape: `Unit[]` from `unit(matrix)`, `Unit.PREFIXES`, `BigNumber`, `Fraction`, `Unit`, `Matrix`, `ConstantNode`, `OperatorNode`, `RelationalNode`, `Chain`, `resolve(matrix)` (lines 1849-2953) |    14 | fixable declaration per class (native classes lack or rename mathjs members; section 1 "neither" bucket)                                                                                                                         | —              |
+
+Total: 119 + 6 + 2 + 22 + 1 + 1 + 1 + 3 + 3 + 14 = 172.
+
+Runtime probe (both runtimes agree on every line). Save as `compat/probe-2484.mjs` (so both packages resolve), run `node compat/probe-2484.mjs` after `bun run build`, then delete it:
+
+```js
+import * as mj from 'mathjs';
+import { create as cc, all as ca } from '@danielsimonjr/mathts-compat';
+for (const [name, m] of [
+  ['mathjs', mj.create(mj.all)],
+  ['compat', cc(ca)],
+]) {
+  const t = (f) => {
+    try {
+      return String(f());
+    } catch (e) {
+      return 'throws: ' + e.message;
+    }
+  };
+  const b =
+    name === 'mathjs'
+      ? mj.create(mj.all, { number: 'BigNumber' })
+      : cc(ca, { number: 'BigNumber' });
+  const roots = [];
+  m.parse('1+x').traverse((n, p, parent) => {
+    if (!roots.length) roots.push([p, parent]);
+  });
+  console.log(
+    name,
+    JSON.stringify({
+      add23: t(() => m.add(2, '3')),
+      add35: t(() => m.add(2, '3 + 5')),
+      add3cm: t(() => m.add(2, '3 cm')),
+      mul22: t(() => m.multiply(2, '2')),
+      mul35: t(() => m.multiply(2, '3 + 5')),
+      mul3cm: t(() => m.multiply(2, '3 cm')),
+      piBig: m.typeOf(b.pi),
+      sumAxis0: m.typeOf(m.sum(m.matrix([1, 2, 3]), 0)),
+      rootPathParent: roots[0],
+      subsetScalar: m.typeOf(m.matrix([1, 2]).subset(m.index(1))),
+    })
+  );
+}
+```
+
+Output (identical for `mathjs` and `compat`): `add23` 5, `add35`/`add3cm` throw `Cannot convert ... to a number`, `mul22` 4, `mul35`/`mul3cm` throw, `piBig` BigNumber, `sumAxis0` number, `rootPathParent` `[null,null]`, `subsetScalar` number.
