@@ -777,7 +777,6 @@ export const CALLS: Record<string, unknown[][]> = {
   dlyap: [[[[0.5]], [[1]]]],
   care: [[[[-1]], [[1]], [[1]], [[1]]]],
   dare: [[[[0.5]], [[1]], [[1]], [[1]]]],
-  svd: [[A2]],
   orth: [[A2]],
   tril: [[A2]],
   triu: [[A2]],

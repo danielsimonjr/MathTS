@@ -142,7 +142,6 @@
   "sosfilt": "boxed dense: expression throws Error: Undefined function \"sosfilt\"; boxed dense: returns no matrix for a matrix; boxed sparse: expression throws Error: Undefine",
   "spectralClustering": "boxed dense: expression throws Error: Undefined function \"spectralCluste; boxed dense: returns no matrix for a matrix; boxed sparse: expression throws Error: Un",
   "studentTPDF": "no fixture",
-  "svd": "boxed dense: expression throws Error: Undefined function \"svd\"; boxed sparse: expression throws Error: Undefined function \"svd\"; native dense: expression throws",
   "svds": "boxed dense: expression throws Error: Undefined function \"svds\"; boxed sparse: expression throws Error: Undefined function \"svds\"; native dense: expression thro",
   "trimmedMean": "boxed dense: expression throws Error: Undefined function \"trimmedMean\": ",
   "tukeyHSD": "boxed dense: throws TypeError: tukeyHSD: expects an array of numbers, go; boxed sparse: throws TypeError: tukeyHSD: expects an array of numbers, go; native dens",

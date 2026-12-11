@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { svds, svd } from '../src/index.js';
+import { svd } from '@danielsimonjr/mathts-matrix';
+import { svds } from '../src/index.js';
 
 /** Full singular values (descending) via the dense matrix-package svd. */
 function fullSingularValues(A: number[][]): number[] {

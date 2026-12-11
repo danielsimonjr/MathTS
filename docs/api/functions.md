@@ -651,7 +651,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 
 > **Generated** — do not edit by hand. Run `npm run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (1439 exports).
+> `@danielsimonjr/mathts-functions` (1429 exports).
 
 ### Functions by category
 
@@ -1163,7 +1163,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `wishartSample`
 `zipfPMF`
 
-**Linear Algebra** (123):
+**Linear Algebra** (111):
 `bicgstab`
 `blockDiag`
 `care`
@@ -1174,8 +1174,6 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `choleskyUpdate`
 `circulant`
 `companion`
-`cond`
-`condest`
 `cosm`
 `cross`
 `csAmd`
@@ -1194,7 +1192,6 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `dlyap`
 `eigs`
 `eigsh`
-`eigvals`
 `elementwiseChainGpuDispatch`
 `elementwiseChainReduceGpuDispatch`
 `enableGpu`
@@ -1230,17 +1227,14 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `linsolve`
 `logdet`
 `lowRankApprox`
-`lq`
 `lsolve`
 `lsolveAll`
-`lstsq`
 `lup`
 `lusolve`
 `lyap`
 `matrixExpm`
 `matrixLog`
 `matrixLogm`
-`matrixPinv`
 `matrixRank`
 `matrixSqrtm`
 `minres`
@@ -1252,12 +1246,8 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `pascalMatrix`
 `pinv`
 `polarDecomposition`
-`powerIteration`
-`ql`
 `qr`
-`qrPivoted`
 `qz`
-`rank`
 `rationalNullspace`
 `reduce`
 `resetGpuElementwise`
@@ -1265,7 +1255,6 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `rotate`
 `rotationMatrix`
 `rowReduce`
-`rq`
 `schur`
 `signm`
 `singularValues`
@@ -1274,7 +1263,6 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `solveBanded`
 `sqrtm`
 `subspaceAngles`
-`svd`
 `svds`
 `sylvester`
 `thomasSolve`
@@ -1465,8 +1453,9 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `powerfit`
 `rbfInterpolate`
 
-**Numerical Methods** (47):
+**Numerical Methods** (49):
 `bfgs`
+`cond`
 `derivativeAt`
 `differentialEvolution`
 `eventDetection`
@@ -1499,6 +1488,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `odeAdaptiveStep`
 `propagateUncertainty`
 `quadprog`
+`rank`
 `residue`
 `ridders`
 `root`

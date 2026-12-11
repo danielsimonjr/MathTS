@@ -1,17 +1,6 @@
-import { DenseMatrix } from '@danielsimonjr/mathts-matrix';
+import { DenseMatrix, lq, ql, qrPivoted, rq, svd } from '@danielsimonjr/mathts-matrix';
 import { describe, expect, it } from 'vitest';
-import {
-  cholesky,
-  evaluate,
-  lq,
-  matrix,
-  matrixExpm,
-  ql,
-  qrPivoted,
-  rq,
-  sparse,
-  svd,
-} from '../src/index.js';
+import { cholesky, evaluate, matrix, matrixExpm, sparse } from '../src/index.js';
 
 const entries = [
   [4, 1],

@@ -170,7 +170,7 @@ main();
 | **Hypothesis Tests**          | `studentTTest`, `chiSquareTest`, `anova`, `mannWhitneyTest`, `shapiroWilkTest`, `signTest`, `runsTest`, `gTest`                                                         |
 | **Numerical Methods**         | `findRoot`, `ridders`, `fixedPoint`, `minimize`, `minimizeConstrained`, `differentialEvolution`, `simulatedAnnealing`, `finiteDifferenceCoefficients`                   |
 | **Number Theory**             | `modPow`, `sqrtMod`, `legendreSymbol`, `isCarmichael`, `zeckendorf`, `pellSolve`, `frobeniusNumber`, `hermiteNormalForm`, `smithNormalForm`, `lll`, `realRoots`         |
-| **Linear Algebra**            | `det`, `inv`, `eigs`, `qrPivoted`, `lq`, `condest`, `eigvals`, `matrixPinv`, `hilbertMatrix`, `hadamardMatrix`, `subspaceAngles`, `signm`, `choleskyUpdate`             |
+| **Linear Algebra**            | `det`, `inv`, `eigs`, `hilbertMatrix`, `hadamardMatrix`, `subspaceAngles`, `signm`, `choleskyUpdate`                                                                    |
 | **Scalar Search**             | `runScalarSearch`, `searchScalars`, `fitScalarParameters`, `paretoFront` (see [reference/scalar-search.md](reference/scalar-search.md))                                 |
 
 ## Package Overview

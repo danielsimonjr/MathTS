@@ -8,15 +8,16 @@ import {
   eigvals,
   powerIteration,
   matrixPinv,
-} from '../src/index.js';
+} from '@danielsimonjr/mathts-matrix';
 
 /**
  * Gap analysis 2026-11-04 §5.1 — the matrix package's rank-revealing QR,
  * the lq/rq/ql family, condest, eigvals/powerIteration and matrixPinv were
- * implemented but never surfaced on the `functions` barrel. This pins that
- * each name is reachable and callable from `@danielsimonjr/mathts-functions`.
+ * implemented but not surfaced. `functions` re-exported them until #2682
+ * moved them back to their owner; this pins that each name is reachable and
+ * callable from `@danielsimonjr/mathts-matrix`.
  */
-describe('matrix decompositions re-exported from functions', () => {
+describe('matrix decompositions exported from matrix', () => {
   it('every name is a function', () => {
     for (const f of [qrPivoted, lq, rq, ql, condest, eigvals, powerIteration, matrixPinv]) {
       expect(typeof f).toBe('function');

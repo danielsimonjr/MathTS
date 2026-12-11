@@ -440,11 +440,7 @@ export {
   qz,
 } from './linalg-extra.js';
 
-// Phase 1 Task 6 — full SVD (matrix package already has it; only
-// singularValues/pinv were reachable from this surface) + orth (orthonormal
-// basis for the column space, built on svd's U).
-export { svd } from '@danielsimonjr/mathts-matrix';
-export type { SVDResult, SVDOptions } from '@danielsimonjr/mathts-matrix';
+// orth: orthonormal column-space basis, built on matrix's svd U.
 export { orth } from './linalg-svd-extra.js';
 export type { OrthOptions } from './linalg-svd-extra.js';
 
@@ -546,33 +542,6 @@ export { rfft, irfft, fftshift, ifftshift, fftfreq, rfftfreq, fftn } from './sig
 // directly from `@danielsimonjr/mathts-expression`; re-exporting them here broke
 // cross-package type resolution (the package-name re-export poisoned this
 // module's export list for consumers).
-
-// Gap-analysis 2026-11-04 (§5.1) — matrix-package decompositions that were
-// implemented in `@danielsimonjr/mathts-matrix` but never surfaced here:
-// rank-revealing `qrPivoted`, the `lq`/`rq`/`ql` QR family, `condest` (1-norm
-// condition estimate), `eigvals`/`powerIteration`, and `matrixPinv` (the
-// matrix package's pinv, kept under its non-colliding name because `pinv`
-// here is the typed dispatcher).
-export {
-  qrPivoted,
-  lq,
-  rq,
-  ql,
-  condest,
-  eigvals,
-  powerIteration,
-  matrixPinv,
-  lstsq,
-} from '@danielsimonjr/mathts-matrix';
-export type {
-  QRPivotedResult,
-  QRPivotedOptions,
-  LQResult,
-  RQResult,
-  QLResult,
-  PinvOptions,
-  EigOptions,
-} from '@danielsimonjr/mathts-matrix';
 
 // Gap-analysis 2026-11-04 Batch C — numerical methods (global optimizers, constrained, Gauss nodes, quadrature, finite differences).
 

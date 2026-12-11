@@ -2927,9 +2927,6 @@
       "EVALUATE_SCOPE_OMIT": {
         "kind": "object"
       },
-      "EigOptions": {
-        "kind": "type"
-      },
       "EigenvectorOptions": {
         "kind": "type"
       },
@@ -3203,9 +3200,6 @@
       "LMResult": {
         "kind": "type"
       },
-      "LQResult": {
-        "kind": "type"
-      },
       "Limit1": {
         "kind": "type"
       },
@@ -3455,9 +3449,6 @@
       "PickRandomOptions": {
         "kind": "type"
       },
-      "PinvOptions": {
-        "kind": "type"
-      },
       "PolarResult": {
         "kind": "type"
       },
@@ -3578,22 +3569,10 @@
       "PublicVariance": {
         "kind": "type"
       },
-      "QLResult": {
-        "kind": "type"
-      },
-      "QRPivotedOptions": {
-        "kind": "type"
-      },
-      "QRPivotedResult": {
-        "kind": "type"
-      },
       "QuadOptions": {
         "kind": "type"
       },
       "QuadResult": {
-        "kind": "type"
-      },
-      "RQResult": {
         "kind": "type"
       },
       "RationalDimension": {
@@ -3621,12 +3600,6 @@
         "kind": "type"
       },
       "RootsLegendreResult": {
-        "kind": "type"
-      },
-      "SVDOptions": {
-        "kind": "type"
-      },
-      "SVDResult": {
         "kind": "type"
       },
       "SWBootstrapResult": {
@@ -4379,9 +4352,6 @@
       "cond": {
         "kind": "function"
       },
-      "condest": {
-        "kind": "function"
-      },
       "conductanceQuantum": {
         "kind": "object"
       },
@@ -4956,9 +4926,6 @@
         "kind": "function"
       },
       "eigsh": {
-        "kind": "function"
-      },
-      "eigvals": {
         "kind": "function"
       },
       "elasticNet": {
@@ -6173,9 +6140,6 @@
       "lowpassFilter": {
         "kind": "function"
       },
-      "lq": {
-        "kind": "function"
-      },
       "lsolve": {
         "kind": "function"
       },
@@ -6183,9 +6147,6 @@
         "kind": "function"
       },
       "lsqBounded": {
-        "kind": "function"
-      },
-      "lstsq": {
         "kind": "function"
       },
       "lucas": {
@@ -6303,9 +6264,6 @@
         "kind": "function"
       },
       "matrixLogm": {
-        "kind": "function"
-      },
-      "matrixPinv": {
         "kind": "function"
       },
       "matrixPower": {
@@ -6905,9 +6863,6 @@
       "powerExpand": {
         "kind": "function"
       },
-      "powerIteration": {
-        "kind": "function"
-      },
       "powerfit": {
         "kind": "function"
       },
@@ -6959,13 +6914,7 @@
       "ptp": {
         "kind": "function"
       },
-      "ql": {
-        "kind": "function"
-      },
       "qr": {
-        "kind": "function"
-      },
-      "qrPivoted": {
         "kind": "function"
       },
       "quad": {
@@ -7212,9 +7161,6 @@
         "kind": "function"
       },
       "rowReduce": {
-        "kind": "function"
-      },
-      "rq": {
         "kind": "function"
       },
       "runScalarSearch": {
@@ -7650,9 +7596,6 @@
         "kind": "function"
       },
       "summation": {
-        "kind": "function"
-      },
-      "svd": {
         "kind": "function"
       },
       "svds": {

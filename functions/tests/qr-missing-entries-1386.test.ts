@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { qr as mathjsQr } from 'mathjs';
-import { lu } from '@danielsimonjr/mathts-matrix';
-import { matrix, qr, qrPivoted, svd } from '../src/index.js';
+import { lu, qrPivoted, svd } from '@danielsimonjr/mathts-matrix';
+import { matrix, qr } from '../src/index.js';
 
 function factorValues(value: unknown) {
   return Object.fromEntries(
