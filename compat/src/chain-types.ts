@@ -43,28 +43,32 @@ export type MathJsChain<TValue = unknown> = unknown extends TValue
 /** Methods whose result on number arguments is a number (mathjs 15.3.0 declarations). */
 type NumberPreservingMethod =
   | 'abs'
-  | 'add'
   | 'cbrt'
   | 'ceil'
   | 'clone'
   | 'cube'
-  | 'divide'
   | 'exp'
   | 'expm1'
   | 'fix'
   | 'floor'
-  | 'mod'
-  | 'multiply'
   | 'round'
   | 'sqrt'
   | 'square'
-  | 'subtract'
   | 'unaryMinus';
 
 /** A chain method that keeps a number chain numeric and otherwise stays an open {@link Chain}. */
 interface NumberChainMethod {
   (...args: number[]): MathJsChain<number>;
   (...args: unknown[]): Chain;
+}
+
+/** Binary methods: the chain supplies the first operand, so one more is required. */
+type NumberBinaryMethod = 'add' | 'divide' | 'mod' | 'multiply' | 'subtract';
+
+/** A binary chain method that keeps a number chain numeric. */
+interface NumberBinaryChainMethod {
+  (first: number, ...rest: number[]): MathJsChain<number>;
+  (first: unknown, ...rest: unknown[]): Chain;
 }
 
 /** `format` always holds a string, whatever the chain held before. */
@@ -74,7 +78,11 @@ interface FormatChainMethod {
 
 /** Methods with a known result for the held value type `T`; `T` propagates through them. */
 type ValueChainMethods<T> = FormatChainMethod &
-  ([T] extends [number] ? { [K in NumberPreservingMethod]: NumberChainMethod } : unknown);
+  ([T] extends [number]
+    ? { [K in NumberPreservingMethod]: NumberChainMethod } & {
+        [K in NumberBinaryMethod]: NumberBinaryChainMethod;
+      }
+    : unknown);
 
 /** A parsed or resolved expression retains its scalar or list shape when unwrapped. */
 type NodeChain<T extends MathNode | MathNode[]> = {
