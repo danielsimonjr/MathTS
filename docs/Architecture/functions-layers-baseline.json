@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-11",
+  "generated": "2026-12-12",
   "note": "Baseline for @danielsimonjr/mathts-functions layer refactor (#2682). Each PR shrinks this baseline; `node tools/test/functions-layers.mjs` fails on NEW violations.",
   "directIndexExports": [],
   "typedImportsFactories": [],
@@ -13,7 +13,6 @@
   "nativeImportsFactories": [],
   "layerImportsCas": [],
   "layerImportsComposite": [
-    "functions/src/native/scalar/fit-scalar.ts -> functions/src/composite/optimization-extra.ts",
     "functions/src/native/stats/hypothesis-extra.ts -> functions/src/composite/descriptive-stats.ts",
     "functions/src/typed/covariance-expressions.ts -> functions/src/composite/descriptive-stats.ts",
     "functions/src/typed/descriptive-expressions.ts -> functions/src/composite/descriptive-stats.ts",
@@ -22,9 +21,7 @@
     "functions/src/typed/expression-eval-barrel.ts -> functions/src/composite/fft-helpers.ts",
     "functions/src/typed/expression-eval-barrel.ts -> functions/src/composite/linalg-extra.ts",
     "functions/src/typed/expression-eval-barrel.ts -> functions/src/composite/linalg-svd-extra.ts",
-    "functions/src/typed/expression-eval-barrel.ts -> functions/src/composite/optimization-extra.ts",
-    "functions/src/typed/expression-eval-barrel.ts -> functions/src/composite/signal-filter-extra.ts",
-    "functions/src/typed/numeric.ts -> functions/src/composite/optimization-extra.ts"
+    "functions/src/typed/expression-eval-barrel.ts -> functions/src/composite/signal-filter-extra.ts"
   ],
   "barrelReexportsOutsideLayer": []
 }

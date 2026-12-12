@@ -12,8 +12,10 @@ import {
   scalarParallelWorkerCount,
   SCALAR_PARALLEL_MIN_ROWS,
 } from '../src/native/scalar/scalar-batch-parallel.js';
+// The public entry loads `factories/`, which registers the algebraic simplifier that
+// `simplify: 'algebraic'` uses (native/ cannot import it; #2682).
+import { searchScalars } from '../src/index.js';
 import {
-  searchScalars,
   type ScalarSearchOptions,
   type ScalarSearchProblem,
   type ScalarSearchResult,
