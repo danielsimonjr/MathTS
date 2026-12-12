@@ -259,6 +259,8 @@ export { wassersteinDistance, energyDistance, mutualInformation, ecdf } from './
 export type { FrequencyResponse, FreqzFunction } from './signal/freqz.js';
 export type { TransferFunction, ZPKValue, Zpk2tfFunction } from './signal/zpk2tf.js';
 
+// Digital filter design + application (vs scipy.signal); lfilterZi/filtfilt are in ../composite.
+export { firwin, butter, lfilter, sinc } from './signal/filter-design.js';
 export { cheby1, cheby2, ellip, sosfilt, zpk2sos, bilinear, buttord } from './signal/iir-design.js';
 
 export {

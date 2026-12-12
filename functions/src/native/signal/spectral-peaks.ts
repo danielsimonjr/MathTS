@@ -5,7 +5,7 @@
  * Reuses the package's own object-array FFT (`fft`/`ifft`/`ifftReal` from
  * `./fft.js` — the same internal FFT `./conv.ts` already builds on), the shared
  * `windowFunction` (`../typed/signal.js`), and the existing Butterworth +
- * zero-phase filter pipeline (`butter`/`filtfilt` from `../signal-filter-extra.js`)
+ * zero-phase filter pipeline (`butter`/`filtfilt` from `./filter-design.js` and `../../composite/signal-filter-extra.js`)
  * for the anti-alias lowpass in `decimate`.
  *
  * @packageDocumentation
@@ -28,7 +28,8 @@ import {
   type SpectralSegmentOptions,
 } from './spectral-segments.js';
 import { toSamples } from '../../utils/samples.js';
-import { butter, filtfilt } from '../../composite/signal-filter-extra.js';
+import { butter } from './filter-design.js';
+import { filtfilt } from '../../composite/signal-filter-extra.js';
 
 type SampleInput = readonly number[] | VectorMatrix;
 

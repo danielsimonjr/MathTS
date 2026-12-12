@@ -8,7 +8,7 @@
  */
 
 import { nativeMatrixRows, type NativeMatrixInput } from '../../matrix/native-matrix-rows.js';
-import { lfilter, realPolyMul } from '../../composite/signal-filter-extra.js';
+import { lfilter, realPolyMul } from './filter-design.js';
 import type { ComplexNumber } from './fft.js';
 import { numberVector, type VectorMatrix } from '../../typed/number-matrix.js';
 import { binaryVectorTransform } from '../../typed/vector-transform.js';

@@ -14,7 +14,7 @@ import {
 } from '../../typed/vector-transform.js';
 import { vectorMatrixEntries, type VectorMatrix } from '../../typed/number-matrix.js';
 import { NumericError } from '@danielsimonjr/mathts-core/internal';
-import { sinc } from '../../composite/signal-filter-extra.js';
+import { sinc } from './filter-design.js';
 import { convDirect } from './conv.js';
 import { remezExchange, type RemezType } from './remez-exchange.js';
 import { numberVector } from '../../typed/number-matrix.js';
@@ -74,7 +74,7 @@ function solveLinearSystem(Ain: readonly (readonly number[])[], bin: readonly nu
  * window): `h[n] = (f2·sinc(f2·(n−M/2)) − f1·sinc(f1·(n−M/2)))·hamming[n]`,
  * `M = numtaps−1`. `[f1, f2]` are cutoffs normalized to Nyquist (1 = Nyquist).
  * This is the array-cutoff (bandpass) case the scalar-only `firwin` in
- * `../signal-filter-extra.ts` didn't support (resolves the Phase-0 note).
+ * `./filter-design.ts` didn't support (resolves the Phase-0 note).
  */
 export function firwinBandpass(numtaps: number, cutoffs: readonly [number, number]): number[] {
   if (!Number.isInteger(numtaps) || numtaps < 2)

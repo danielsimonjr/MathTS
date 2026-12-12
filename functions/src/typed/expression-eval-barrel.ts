@@ -273,7 +273,8 @@ export {
   correlationMatrixExpression as corrcoef,
 } from './covariance-expressions.js';
 
-export { lfilter, lfilterZi, filtfilt } from '../composite/signal-filter-extra.js';
+export { lfilter } from '../native/signal/filter-design.js';
+export { lfilterZi, filtfilt } from '../composite/signal-filter-extra.js';
 export { fftn } from '../composite/fft-helpers.js';
 export { bsplineFit, bsplineEval } from '../native/numeric/bspline.js';
 export { dlyap, care, dare } from '../native/numeric/control-equations.js';

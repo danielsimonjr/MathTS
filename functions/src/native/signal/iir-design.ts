@@ -1,7 +1,7 @@
 /**
  * Chebyshev I/II and elliptic (Cauer) IIR filter design, plus the supporting
  * `zpk2sos`/`sosfilt`/`bilinear`/`buttord` utilities. Extends the Butterworth
- * pipeline in `../signal-filter-extra.ts` with two more analog prototypes and
+ * pipeline in `./filter-design.ts` with two more analog prototypes and
  * reuses its shared zpk→transfer-function plumbing (`analogToDigital`,
  * `polyFromRoots`). Matches `scipy.signal` — every coefficient set pinned
  * against `scipy.signal.{cheby1,cheby2,ellip,bilinear,buttord}` (see
@@ -28,8 +28,8 @@ import {
   realPolyMul as polyMul,
   type AnalogProto,
   type FilterBtype,
-} from '../../composite/signal-filter-extra.js';
-import { lfilter } from '../../composite/signal-filter-extra.js';
+} from './filter-design.js';
+import { lfilter } from './filter-design.js';
 import { ellipticKScalar } from '../../wasm/special/scalars.js';
 import { jacobiCN, jacobiDN, jacobiSN } from '../special/jacobi-elliptic.js';
 import {
