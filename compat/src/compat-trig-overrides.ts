@@ -17,13 +17,8 @@ import {
   createCompatBigNumberTrigWrap,
   type CompatTrigName,
 } from './compat-bignumber-trig.js';
-import {
-  COMPLEX_JS_TRIG,
-  complexJsAcos,
-  complexJsAsin,
-  wrapCompatArcNumberBranch,
-  wrapCompatTrigComplexBranch,
-} from './compat-trig-complex.js';
+import { wrapCompatArcNumberBranch, wrapCompatTrigComplexBranch } from './compat-trig-complex.js';
+import { COMPLEX_JS_TRIG, complexJsAcos, complexJsAsin } from './complex-js-trig.js';
 import { withFractionRejection } from './mathjs-parity-g02.js';
 
 type UnaryFn = (...args: unknown[]) => unknown;

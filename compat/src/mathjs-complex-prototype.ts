@@ -17,7 +17,7 @@ import {
 import { compatJsonTag } from './json-type-key.js';
 import { compatComplexPow } from './mathjs-compat-pow.js';
 
-import { COMPLEX_JS_TRIG } from './compat-trig-complex.js';
+import { COMPLEX_JS_TRIG } from './complex-js-trig.js';
 import {
   complexJsAcosh,
   complexJsAcoth,
