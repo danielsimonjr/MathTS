@@ -63,9 +63,8 @@ export function complexJsAsinPair(a: number, b: number): Complex {
 
 /** complex.js 2.4.2 `acos` on a real–imaginary pair (compat oracle only). */
 export function complexJsAcosPair(a: number, b: number): Complex {
-  const t1 = complexJsSqrt(b * b - a * a + 1, -2 * a * b);
-  const t2 = complexJsLog(t1.re - b, t1.im + a);
-  return new Complex(Math.PI / 2 - t2.im, t2.re);
+  const asin = complexJsAsinPair(a, b);
+  return new Complex(Math.PI / 2 - asin.re, -asin.im);
 }
 
 /** complex.js 2.4.2 `asinh` on a core `Complex` argument (compat oracle only). */
@@ -101,72 +100,50 @@ export function complexJsAtanh(z: Complex): Complex {
   return new Complex(re, noIM ? -im : im);
 }
 
-/** complex.js 2.4.2 `acoth` (compat oracle only). */
-export function complexJsAcoth(z: Complex): Complex {
+/**
+ * `1 / z` as the complex.js inverse functions compute it: `(a/d, -b/d)` with `d = |z|²`,
+ * or signed infinities when `d` is zero (or underflows to zero).
+ */
+export function complexJsReciprocal(z: Complex): Complex {
   const a = z.re;
   const b = z.im;
-  if (a === 0 && b === 0) {
-    return new Complex(0, Math.PI / 2);
-  }
   const d = a * a + b * b;
-  if (d !== 0) {
-    return complexJsAtanh(new Complex(a / d, -b / d));
-  }
-  return complexJsAtanh(new Complex(a !== 0 ? a / 0 : 0, b !== 0 ? -b / 0 : 0));
+  return d !== 0
+    ? new Complex(a / d, -b / d)
+    : new Complex(a !== 0 ? a / 0 : 0, b !== 0 ? -b / 0 : 0);
+}
+
+const isZero = (z: Complex): boolean => z.re === 0 && z.im === 0;
+
+/** complex.js 2.4.2 `acoth` (compat oracle only). */
+export function complexJsAcoth(z: Complex): Complex {
+  return isZero(z) ? new Complex(0, Math.PI / 2) : complexJsAtanh(complexJsReciprocal(z));
 }
 
 /** complex.js 2.4.2 `acsch` (compat oracle only). */
 export function complexJsAcsch(z: Complex): Complex {
   const a = z.re;
-  const b = z.im;
-  if (b === 0) {
+  if (z.im === 0) {
     return new Complex(a !== 0 ? Math.log(a + Math.sqrt(a * a + 1)) : Infinity, 0);
   }
-  const d = a * a + b * b;
-  if (d !== 0) {
-    return complexJsAsinh(new Complex(a / d, -b / d));
-  }
-  return complexJsAsinh(new Complex(a !== 0 ? a / 0 : 0, b !== 0 ? -b / 0 : 0));
+  return complexJsAsinh(complexJsReciprocal(z));
 }
 
 /** complex.js 2.4.2 `asech` (compat oracle only). */
 export function complexJsAsech(z: Complex): Complex {
-  const a = z.re;
-  const b = z.im;
-  if (a === 0 && b === 0) {
-    return new Complex(Infinity, Infinity);
-  }
-  const d = a * a + b * b;
-  if (d !== 0) {
-    return complexJsAcosh(new Complex(a / d, -b / d));
-  }
-  return complexJsAcosh(new Complex(a !== 0 ? a / 0 : 0, b !== 0 ? -b / 0 : 0));
+  return isZero(z) ? new Complex(Infinity, Infinity) : complexJsAcosh(complexJsReciprocal(z));
 }
 
 /** complex.js-style `acsc` via ported `asin` (compat oracle only). */
 export function complexJsAcsc(z: Complex): Complex {
-  const a = z.re;
-  const b = z.im;
-  if (a === 0 && b === 0) {
-    return new Complex(Math.PI / 2, Infinity);
-  }
-  const d = a * a + b * b;
-  if (d !== 0) {
-    return complexJsAsinPair(a / d, -b / d);
-  }
-  return complexJsAsinPair(a !== 0 ? a / 0 : 0, b !== 0 ? -b / 0 : 0);
+  if (isZero(z)) return new Complex(Math.PI / 2, Infinity);
+  const r = complexJsReciprocal(z);
+  return complexJsAsinPair(r.re, r.im);
 }
 
 /** complex.js-style `asec` via ported `acos` (compat oracle only). */
 export function complexJsAsec(z: Complex): Complex {
-  const a = z.re;
-  const b = z.im;
-  if (a === 0 && b === 0) {
-    return new Complex(0, Infinity);
-  }
-  const d = a * a + b * b;
-  if (d !== 0) {
-    return complexJsAcosPair(a / d, -b / d);
-  }
-  return complexJsAcosPair(a !== 0 ? a / 0 : 0, b !== 0 ? -b / 0 : 0);
+  if (isZero(z)) return new Complex(0, Infinity);
+  const r = complexJsReciprocal(z);
+  return complexJsAcosPair(r.re, r.im);
 }

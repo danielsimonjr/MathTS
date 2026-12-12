@@ -1,6 +1,7 @@
 /**
- * #2669 slice 11 challenge: Complex surfaces still differing from pinned mathjs 15.3.0.
- * Failing by design until fixed; see docs/baseline/1855-05-wp7-2669-s11-challenge.md.
+ * #2669 slice 11 challenge: Complex prototype methods and cbrt vs pinned mathjs 15.3.0.
+ * Fixed in slice 11 (complex.js overrides on CompatComplexBase); see
+ * docs/baseline/1855-05-wp7-2669-s11-challenge.md.
  */
 import { describe, expect, it } from 'vitest';
 import * as mathjs from 'mathjs';

@@ -266,7 +266,7 @@ export const createAbs: LinalgFactory = /* #__PURE__ */ factory(
   ({ typed }: { typed: Typed }) => {
     return typed('abs', {
       number: Math.abs,
-      Complex: (x: ComplexValue) => complexJsAbs(x),
+      Complex: complexJsAbs,
       'BigNumber | Fraction | Unit': (x: { abs(): unknown }) => x.abs(),
       bigint: (x: bigint) => (x < 0n ? -x : x),
       'Array | Matrix': typed.referToSelf((self) => (x: Collection) => mapDeep(x, self, true)),
@@ -369,7 +369,7 @@ export const createUnaryMinus: LinalgFactory = /* #__PURE__ */ factory(
   ({ typed }: { typed: Typed }) => {
     return typed('unaryMinus', {
       number: (x: number) => -x,
-      Complex: (x: ComplexValue) => complexJsNegate(x),
+      Complex: complexJsNegate,
       'BigNumber | Fraction': (x: { neg(): unknown }) => x.neg(),
       bigint: (x: bigint) => -x,
       Unit: typed.referToSelf((self) => (x: UnitValue) => {
@@ -389,7 +389,7 @@ export const createConj: LinalgFactory = /* #__PURE__ */ factory(
   ({ typed }: { typed: Typed }) => {
     return typed('conj', {
       'number | BigNumber | Fraction': (x: unknown) => x,
-      Complex: (x: ComplexValue) => complexJsConjugate(x),
+      Complex: complexJsConjugate,
       Unit: typed.referToSelf(
         (self) => (x: UnitValue) => new x.constructor(self(x.toNumeric()), x.formatUnits())
       ),

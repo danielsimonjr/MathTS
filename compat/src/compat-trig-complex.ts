@@ -13,10 +13,12 @@
 import { setFunctionShape } from './function-metadata.js';
 import { Complex, isComplex } from '@danielsimonjr/mathts-core';
 import { compatDecimalResult } from './bignumber.js';
+import { complexJsDirectTrig } from './complex-trig-signatures.js';
 import {
   complexJsAcosPair,
   complexJsAsinPair,
   complexJsLog,
+  complexJsReciprocal,
 } from './complex-js-inverse-hyperbolic.js';
 
 /** complex.js 2.4.2 `atan` on a real–imaginary pair. */
@@ -37,16 +39,9 @@ export function complexJsAtan(z: Complex): Complex {
 
 /** complex.js 2.4.2 `acot`: `atan` of the reciprocal, and `atan2(1, re)` on the real axis. */
 export function complexJsAcot(z: Complex): Complex {
-  const a = z.re;
-  const b = z.im;
-  if (b === 0) {
-    return new Complex(Math.atan2(1, a), 0);
-  }
-  const d = a * a + b * b;
-  if (d !== 0) {
-    return complexJsAtanPair(a / d, -b / d);
-  }
-  return complexJsAtanPair(a !== 0 ? a / 0 : 0, b !== 0 ? -b / 0 : 0);
+  if (z.im === 0) return new Complex(Math.atan2(1, z.re), 0);
+  const r = complexJsReciprocal(z);
+  return complexJsAtanPair(r.re, r.im);
 }
 
 /** complex.js 2.4.2 `asin`. */
@@ -96,22 +91,6 @@ export function complexJsCsc(z: Complex): Complex {
   return new Complex((Math.sin(a) * Math.cosh(b)) / d, (-Math.cos(a) * Math.sinh(b)) / d);
 }
 
-/** complex.js 2.4.2 `tanh`. */
-export function complexJsTanh(z: Complex): Complex {
-  const a = 2 * z.re;
-  const b = 2 * z.im;
-  const d = Math.cosh(a) + Math.cos(b);
-  return new Complex(Math.sinh(a) / d, Math.sin(b) / d);
-}
-
-/** complex.js 2.4.2 `coth`. */
-export function complexJsCoth(z: Complex): Complex {
-  const a = 2 * z.re;
-  const b = 2 * z.im;
-  const d = Math.cosh(a) - Math.cos(b);
-  return new Complex(Math.sinh(a) / d, -Math.sin(b) / d);
-}
-
 /** complex.js 2.4.2 `csch`. */
 export function complexJsCsch(z: Complex): Complex {
   const a = z.re;
@@ -127,6 +106,37 @@ export function complexJsSech(z: Complex): Complex {
   const d = Math.cos(2 * b) + Math.cosh(2 * a);
   return new Complex((2 * Math.cosh(a) * Math.cos(b)) / d, (-2 * Math.sinh(a) * Math.sin(b)) / d);
 }
+
+/** complex.js 2.4.2 `tanh`: `tan` with the parts swapped (`d = cosh 2a + cos 2b`). */
+export function complexJsTanh(z: Complex): Complex {
+  const t = complexJsTan(new Complex(z.im, z.re));
+  return new Complex(t.im, t.re);
+}
+
+/** complex.js 2.4.2 `coth`. */
+export function complexJsCoth(z: Complex): Complex {
+  const a = 2 * z.re;
+  const b = 2 * z.im;
+  const d = Math.cosh(a) - Math.cos(b);
+  return new Complex(Math.sinh(a) / d, -Math.sin(b) / d);
+}
+
+/** The complex.js direct trig formulas and their inverses that compat applies to a Complex. */
+export const COMPLEX_JS_TRIG = {
+  ...complexJsDirectTrig,
+  tan: complexJsTan,
+  cot: complexJsCot,
+  sec: complexJsSec,
+  csc: complexJsCsc,
+  asin: complexJsAsin,
+  acos: complexJsAcos,
+  atan: complexJsAtan,
+  acot: complexJsAcot,
+  tanh: complexJsTanh,
+  coth: complexJsCoth,
+  sech: complexJsSech,
+  csch: complexJsCsch,
+};
 
 type UnaryFn = (...args: unknown[]) => unknown;
 
