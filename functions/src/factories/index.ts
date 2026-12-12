@@ -861,8 +861,6 @@ factoryScope.or = or;
 const xor = createXor(factoryScope as Parameters<typeof createXor>[0]);
 factoryScope.xor = xor;
 
-// matrix
-
 // trigonometry
 export const factory_atan2 = createAtan2(factoryScope as Parameters<typeof createAtan2>[0]);
 factoryScope.atan2 = factory_atan2;

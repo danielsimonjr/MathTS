@@ -14,3 +14,11 @@ Probes against pinned mathjs 15.3.0 (compat dist built from this branch), via `c
 ## Findings
 
 None.
+
+## Reviewer pass
+
+No challenger findings to resolve. Maintainer review found one nit, Fixed: the move left an empty
+`// matrix` section header in `functions/src/factories/index.ts`; removed. Re-ran `bun run build`,
+`functions-layers.mjs` (21), export lock (5712 OK), gen-internal/parity-names `--check`, functions
+`tsc --noEmit`, `dogfood-1233-empty-matrix-ops` (37 pass), compat `error-mapping-1799` (89 pass / 0 fail),
+`bun run prepush` OK. `tools/test/bundle-budget.json` unchanged vs origin/main.
