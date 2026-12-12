@@ -4,6 +4,7 @@ import { DenseMatrix } from '@danielsimonjr/mathts-matrix';
 import { createTyped } from './mathjs-linalg/typed.js';
 import { mathjsFractionClass } from './mathjs-fraction-class.js';
 import { CompatComplexBase, toCompatComplex } from './mathjs-complex-prototype.js';
+import type { Complex as CoreComplex } from '@danielsimonjr/mathts-core';
 import { keepSurface } from './mathjs-parity-g02.js';
 
 /** Keep native dispatch and typed-function metadata while returning compatibility-owned Complex values. */
@@ -13,7 +14,20 @@ export function withCompatComplexResults<F extends (...args: never[]) => unknown
   }) as unknown as F;
 }
 
-function createCompatNthRoots(): typeof nthRoots {
+/**
+ * mathjs 15.3.0 `nthRoots(a, n?)`: every root of a number, BigNumber, Fraction,
+ * numeric string or Complex, as Complex values (both runtimes return a Complex
+ * array; a collection argument throws in both).
+ */
+export type CompatNthRoots = ((
+  value: number | string | BigNumber | mathjsFractionClass | CoreComplex,
+  root?: number
+) => CoreComplex[]) &
+  // typed-function metadata only: `Omit` drops the native call signatures, which
+  // accept arguments (arrays, bigint, a BigNumber root) that both runtimes reject.
+  Omit<typeof nthRoots, never>;
+
+function createCompatNthRoots(): CompatNthRoots {
   // The registry uses its Complex dependency for implicit string conversion.
   function Complex(re: number | string, im?: number): CompatComplexBase {
     return typeof re === 'string' ? CompatComplexBase.parse(re) : new CompatComplexBase(re, im);
@@ -23,10 +37,7 @@ function createCompatNthRoots(): typeof nthRoots {
     Complex,
     DenseMatrix,
     Fraction: mathjsFractionClass,
-  }) as (
-    name: string,
-    signatures: Record<string, (...args: never[]) => unknown>
-  ) => typeof nthRoots;
+  }) as (name: string, signatures: Record<string, (...args: never[]) => unknown>) => CompatNthRoots;
   const native = withCompatComplexResults(nthRoots);
   function roots(value: CompatComplexBase, degree?: number) {
     const result = (
@@ -41,4 +52,4 @@ function createCompatNthRoots(): typeof nthRoots {
   return typed('nthRoots', { Complex: roots, 'Complex,number': roots });
 }
 
-export const namedCompatNthRoots: typeof nthRoots = /* #__PURE__ */ createCompatNthRoots();
+export const namedCompatNthRoots: CompatNthRoots = /* #__PURE__ */ createCompatNthRoots();
