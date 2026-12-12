@@ -13,6 +13,12 @@
  * but differs for a line parallel to a plane, Fraction and SparseMatrix arguments and the
  * `identifier` error label, so this port stays (differs by design).
  *
+ * #2669 measurement (2026-12-12, `tests/distance-oracle-2669.test.ts`): native `distance`
+ * equals mathjs on points, lines, planes, pairwise lists, object forms and every
+ * shape/arity error, but differs for 1e±200 coordinates (scaled sum of squares), an
+ * Infinity/NaN pair (`hypot` rule), the `identifier` error label and BigNumber/Matrix
+ * arguments from another instance, so the `distance` port stays (differs by design).
+ *
  * @packageDocumentation
  */
 
