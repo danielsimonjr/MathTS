@@ -138,6 +138,8 @@ export {
 } from './stats/distribution-functions.js';
 
 export { moment, skewness, kurtosis, rankdata } from './stats/moments.js';
+
+export { cov, corrcoef } from './stats/covariance.js';
 export {
   fTest,
   jarqueBera,
