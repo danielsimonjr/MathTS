@@ -1,12 +1,12 @@
 /**
  * Peak detection/width analysis, cross-spectral density + coherence, short-time
- * Fourier transform (+ inverse), and anti-aliased decimation — vs `scipy.signal`.
+ * Fourier transform (+ inverse) — vs `scipy.signal`. Anti-aliased `decimate`
+ * lives in `../../composite/signal-filter-extra.ts`, because its `filtfilt`
+ * reaches the factory `inv`.
  *
  * Reuses the package's own object-array FFT (`fft`/`ifft`/`ifftReal` from
- * `./fft.js` — the same internal FFT `./conv.ts` already builds on), the shared
- * `windowFunction` (`../typed/signal.js`), and the existing Butterworth +
- * zero-phase filter pipeline (`butter`/`filtfilt` from `./filter-design.js` and `../../composite/signal-filter-extra.js`)
- * for the anti-alias lowpass in `decimate`.
+ * `./fft.js` — the same internal FFT `./conv.ts` already builds on) and the shared
+ * `windowFunction` (`../typed/signal.js`).
  *
  * @packageDocumentation
  */
@@ -15,7 +15,6 @@ import { mathTyped } from '@danielsimonjr/mathts-core';
 import {
   matrixVector,
   vectorResult,
-  unaryVectorTransform,
   optionalVectorTransform,
   type OutputMatrix,
 } from '../../typed/vector-transform.js';
@@ -28,8 +27,6 @@ import {
   type SpectralSegmentOptions,
 } from './spectral-segments.js';
 import { toSamples } from '../../utils/samples.js';
-import { butter } from './filter-design.js';
-import { filtfilt } from '../../composite/signal-filter-extra.js';
 
 type SampleInput = readonly number[] | VectorMatrix;
 
@@ -534,35 +531,4 @@ export function istft(
   }
 
   return output;
-}
-
-// =============================================================================
-// Decimation (anti-aliased downsampling)
-// =============================================================================
-
-/**
- * Downsample `x` by an integer factor `q`: apply a Butterworth anti-alias lowpass
- * (order 4, cutoff `min(0.8/q, 0.99)` of Nyquist) with zero-phase `filtfilt`, then
- * take every `q`-th sample — `scipy.signal.decimate` (IIR mode).
- *
- * @param x - Input signal
- * @param q - Downsampling factor (positive integer)
- * @returns Downsampled signal, length `ceil(x.length / q)`
- */
-export const decimate = /* @__PURE__ */ unaryVectorTransform('decimate', decimateValue, 'number');
-
-function decimateValue(x: readonly number[], q: number): number[] {
-  if (!Number.isInteger(q) || q < 1) {
-    throw new Error('decimate: q must be a positive integer');
-  }
-  if (q === 1) return x.slice();
-
-  const order = 4;
-  const wn = Math.min(0.8 / q, 0.99);
-  const { b, a } = butter(order, wn);
-  const filtered = filtfilt(b, a, x);
-
-  const out: number[] = [];
-  for (let i = 0; i < filtered.length; i += q) out.push(filtered[i]);
-  return out;
 }

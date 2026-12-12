@@ -276,15 +276,7 @@ export type { RemezType } from './signal/remez-exchange.js';
 
 export { idwt, wavedec, waverec, cwt } from './signal/wavelets.js';
 
-export {
-  findPeaks,
-  peakWidths,
-  csd,
-  coherence,
-  stft,
-  istft,
-  decimate,
-} from './signal/spectral-peaks.js';
+export { findPeaks, peakWidths, csd, coherence, stft, istft } from './signal/spectral-peaks.js';
 export type {
   FindPeaksOptions,
   CsdOptions,
