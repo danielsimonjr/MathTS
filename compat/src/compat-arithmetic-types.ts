@@ -21,7 +21,9 @@ import type {
   PublicLog,
   PublicSqrt,
   bernoulli,
+  dotDivide,
   dotMultiply,
+  dotPow,
   multiply,
   polynomialRoot,
   subtract,
@@ -60,8 +62,35 @@ export type CompatMultiply = {
   (left: BridgeMatrix, right: BridgeMatrix): BridgeMatrix;
 } & NumericStringArithmetic &
   BinaryMultiply;
+/**
+ * Element-wise binary operators: a number pair gives `Scalar`, a collection operand
+ * maps element-wise and keeps its storage (a matrix operand gives a matrix).
+ */
+type ElementwiseCollections<Scalar> = {
+  (left: UnitInstance, right: number): UnitInstance;
+  (left: MathArray<number>, right: number | MathArray<number>): MathArray<Scalar>;
+  (left: number, right: MathArray<number>): MathArray<Scalar>;
+  (
+    left: CollectionMatrix<number>,
+    right: number | MathArray<number> | CollectionMatrix<number>
+  ): CollectionMatrix<Scalar>;
+  (left: number | MathArray<number>, right: CollectionMatrix<number>): CollectionMatrix<Scalar>;
+};
+/** `dotDivide` and `dotMultiply`: exact types keep their type, a number times a Unit is a Unit. */
+type ElementwiseProductQuotient = {
+  (left: number, right: number): number;
+  (left: CompatBigNumber, right: CompatBigNumber): CompatBigNumber;
+  (left: MathjsFraction, right: MathjsFraction): MathjsFraction;
+  (left: number, right: UnitInstance): UnitInstance;
+} & ElementwiseCollections<number>;
 /** `dotMultiply`. */
-export type CompatDotMultiply = typeof dotMultiply;
+export type CompatDotMultiply = ElementwiseProductQuotient & typeof dotMultiply;
+/** `dotDivide`. */
+export type CompatDotDivide = ElementwiseProductQuotient & typeof dotDivide;
+/** `dotPow`: a negative base with a fractional exponent is Complex in both runtimes (`dotPow(-8, 1/3)`). */
+export type CompatDotPow = ((left: number, right: number) => number | Complex) &
+  ElementwiseCollections<number | Complex> &
+  typeof dotPow;
 /** `sqrt`. */
 export type CompatSqrt = ((value: CompatBigNumber) => CompatBigNumber | MathjsComplexValue) &
   ((value: BigNumber) => BigNumber | Complex) &
@@ -102,7 +131,22 @@ export type CompatBernoulli = {
 } & typeof bernoulli;
 /** `log`. */
 export type CompatLog = PublicLog;
-/** `divide`, `pow`, `fix`, `gcd`, `lcm`, `invmod`, `round`, `floor` and `ceil`. */
+/**
+ * `divide`: the operand types decide the result in both runtimes (mathjs 15.3.0
+ * `divide(Unit, Unit): Unit | number`, `divide(Unit, number): Unit`,
+ * `divide(number, number): number`); a collection divided by a number keeps its storage.
+ */
+export type CompatDivide = {
+  (left: UnitInstance, right: UnitInstance): UnitInstance | number;
+  (left: UnitInstance, right: number): UnitInstance;
+  (left: number, right: UnitInstance): UnitInstance;
+  (left: number, right: number): number;
+  (left: CompatBigNumber, right: CompatBigNumber): CompatBigNumber;
+  (left: MathjsFraction, right: MathjsFraction): MathjsFraction;
+  (left: MathArray<number>, right: number): MathArray<number>;
+  (left: CollectionMatrix<number>, right: number): CollectionMatrix<number>;
+} & CompatTypedArithmetic;
+/** `pow`, `fix`, `gcd`, `lcm`, `invmod`, `round`, `floor` and `ceil`. */
 export type CompatTypedArithmetic = TypedFunction;
 
 /** GCD reduces BigNumbers and computes elementwise results across multiple number collections. */

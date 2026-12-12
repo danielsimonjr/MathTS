@@ -338,7 +338,10 @@ interface MathInstanceOverrides {
   add: Arithmetic.CompatNamespaceAdd;
   subtract: Arithmetic.CompatSubtract;
   multiply: Arithmetic.CompatMultiply;
-  divide: Arithmetic.CompatTypedArithmetic;
+  divide: Arithmetic.CompatDivide;
+  dotDivide: Arithmetic.CompatDotDivide;
+  dotMultiply: Arithmetic.CompatDotMultiply;
+  dotPow: Arithmetic.CompatDotPow;
   pow: Arithmetic.CompatTypedArithmetic;
   compareText: typeof namedCompareText;
   equalText: typeof namedEqualText;
