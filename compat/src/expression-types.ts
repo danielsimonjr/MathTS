@@ -400,3 +400,34 @@ export type CompatParse = {
 
 /** Compatibility expression parser function type. */
 export type ParseFunction = CompatParse;
+
+/** The detailed `rationalize` result (both runtimes; mathjs 15.3.0 declaration). */
+export interface RationalizeDetails {
+  expression: MathNode | string;
+  variables: string[];
+  coefficients: unknown[];
+}
+
+/**
+ * mathjs 15.3.0 `rationalize`: a node, or the detailed record when `detailed` is
+ * `true` (as second argument too: both runtimes read a boolean there as `detailed`).
+ */
+export interface CompatRationalize {
+  (expr: MathNode | string, detailed: true): RationalizeDetails;
+  (
+    expr: MathNode | string,
+    scope: Record<string, unknown> | undefined,
+    detailed: true
+  ): RationalizeDetails;
+  (
+    expr: MathNode | string,
+    optional?: Record<string, unknown> | boolean,
+    detailed?: false
+  ): MathNode;
+}
+
+/** mathjs 15.3.0 `splitUnit`: the unit split over the given parts. */
+export type CompatSplitUnit = (
+  unit: import('@danielsimonjr/mathts-core').UnitInstance,
+  parts: ReadonlyArray<string | import('@danielsimonjr/mathts-core').UnitInstance>
+) => import('@danielsimonjr/mathts-core').UnitInstance[];
