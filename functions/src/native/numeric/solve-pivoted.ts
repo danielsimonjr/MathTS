@@ -8,9 +8,14 @@ import { NumericError } from '@danielsimonjr/mathts-core/internal';
  * holds no digits (a rank-deficient matrix leaves such a pivot). A pivot that no term
  * cancelled is valid at any size, so the test does not change when a row or a column of
  * `A` is multiplied by a constant. `lusolve` applies the same rule to its factors
- * (`isBadLuFactorPivot`).
+ * (`isBadLuFactorPivot`). `fn` names the caller in the thrown error.
  */
-export function solvePivoted(A: number[][], b: number[], pivotTol: number): number[] {
+export function solvePivoted(
+  A: number[][],
+  b: number[],
+  pivotTol: number,
+  fn = 'linsolve'
+): number[] {
   const n = A.length;
 
   // Augmented matrix. After step `col`, the entries of a row below the diagonal hold its
@@ -38,8 +43,8 @@ export function solvePivoted(A: number[][], b: number[], pivotTol: number): numb
     if (maxVal === 0 || maxVal < pivotTol * cancelScale) {
       throw new NumericError({
         reason: 'singular',
-        fn: 'linsolve',
-        message: 'linsolve: singular matrix',
+        fn,
+        message: `${fn}: singular matrix`,
       });
     }
     if (maxRow !== col) [M[col], M[maxRow]] = [M[maxRow], M[col]];

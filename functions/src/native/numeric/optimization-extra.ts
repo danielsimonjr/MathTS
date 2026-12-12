@@ -241,7 +241,8 @@ export function levenbergMarquardt(
       delta = solvePivoted(
         A,
         Jtr.map((v) => -v),
-        0
+        0,
+        'levenbergMarquardt'
       );
     } catch (e) {
       // A singular damped normal-equations matrix is the one expected failure —

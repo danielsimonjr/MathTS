@@ -22,3 +22,9 @@ Probe (old `inv`-based delta vs new `solvePivoted`, src via bun):
   undocumented in the changelog fragment.
 - F2 (nit, functions/src/native/numeric/solve-pivoted.ts:40): the shared helper's NumericError
   says `fn: 'linsolve'` also when LM calls it. Swallowed by LM's retry, so not user-visible.
+
+## Reviewer resolution
+
+- F1: Fixed — the Inf behaviour change is now stated in the changelog fragment.
+- F2: Fixed — `solvePivoted` takes the caller name (`fn`, default `linsolve`); LM passes
+  `levenbergMarquardt`, so its NumericError names the right function.
