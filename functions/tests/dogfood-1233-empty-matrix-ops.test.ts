@@ -6,8 +6,8 @@
  * with a zero dimension gives a result of the right size.
  */
 import { describe, expect, it } from 'vitest';
+import { matrixExpm as expm } from '../src/typed/matrix-ops.js';
 import {
-  expm,
   factory_pow as powFn,
   kron,
   matrix,

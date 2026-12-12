@@ -746,9 +746,6 @@ import { createRightLogShift, createSelectedRightLogShift } from '../bitwise/rig
 import { createOr } from '../logical/or.js';
 import { createXor } from '../logical/xor.js';
 
-// matrix
-import { matrixExpm } from '../typed/matrix-ops.js';
-
 // relational
 import { createCompare } from '../relational/compare.js';
 import { createCompareText } from '../relational/compareText.js';
@@ -865,13 +862,6 @@ const xor = createXor(factoryScope as Parameters<typeof createXor>[0]);
 factoryScope.xor = xor;
 
 // matrix
-// The canonical `expm` routes to the native `matrixExpm` (DenseMatrix/Array dispatch,
-// backend-accelerated). The former factory-Padé `createExpm` was instantiated inside
-// the window where `factoryScope.multiply` is temporarily bound to `multiplyScalar`
-// (for `det`), so it captured a scalar-only multiply and threw on every matrix input
-// (`multiplyScalar` rejects a Matrix) — and it had no `Array` signature. See B2.
-export const expm = matrixExpm;
-factoryScope.expm = expm;
 
 // trigonometry
 export const factory_atan2 = createAtan2(factoryScope as Parameters<typeof createAtan2>[0]);

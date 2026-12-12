@@ -1312,6 +1312,13 @@ export const matrixExpm = mathTyped('matrixExpm', {
   Array: expmArray,
 });
 
+// The canonical `expm` is this native `matrixExpm` (DenseMatrix/Array dispatch,
+// backend-accelerated); `typed/index.ts` re-exports it under that name. The former
+// factory-Padé `createExpm` captured a scalar-only `multiply` and threw on every matrix
+// input, and it had no `Array` signature (B2). The factory scope reads the same function,
+// so the parse path and the API agree.
+factoryScope.expm = matrixExpm;
+
 /**
  * The exponential of a dense matrix argument, in the class of the argument. A native
  * `DenseMatrix` takes the matrix package. A boxed matrix (the dispatch type `DenseMatrix` also
