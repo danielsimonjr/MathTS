@@ -1,1 +1,0 @@
-- Applied the receiving Decimal constructor precision to typed scalar BigNumber multiplication and division.

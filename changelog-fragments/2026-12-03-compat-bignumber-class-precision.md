@@ -1,1 +1,0 @@
-- Applied the owning Decimal constructor precision to direct compatibility BigNumber instance arithmetic.

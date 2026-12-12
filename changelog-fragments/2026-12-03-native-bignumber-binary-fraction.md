@@ -1,1 +1,0 @@
-- Added exact native BigNumber construction from binary fractions and reused it for native and compatible radix parsing.

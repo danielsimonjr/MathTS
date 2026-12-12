@@ -1,1 +1,0 @@
-- Support matrix response vectors and matrix designs in native regression fits. (#1873)

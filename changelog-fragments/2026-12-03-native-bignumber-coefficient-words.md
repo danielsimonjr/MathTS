@@ -1,1 +1,0 @@
-- Added native decimal coefficient words and used them to expose the MathJS BigNumber digit field in the compatibility shim.

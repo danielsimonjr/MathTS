@@ -1,1 +1,0 @@
-- Route compat BigNumber inverse trig (`asinh`, `acosh`, `acot`, `asec`, `acsc`, `acoth`, `asech`, `acsch`) through the native inverse trig kernel (`nativeInverseTrig`) with pinned `mathjs` 15.3.0 parity (Refs #2416, Refs #1855).
