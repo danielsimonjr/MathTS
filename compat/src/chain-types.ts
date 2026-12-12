@@ -17,6 +17,7 @@ import type { mathjsFractionClass as Fraction } from './mathjs-fraction-class.js
 import type { MathNode, MathScope } from './expression-types.js';
 import type { mathTyped } from '@danielsimonjr/mathts-core';
 import type { MathJsInstance } from './instance-core.js';
+import type { CompatIndexToken } from './instance-symbols.js';
 
 /**
  * mathjs 15.3.0 `MathJsChain` (`types/index.d.ts`; `testTypes.ts` writes
@@ -181,6 +182,9 @@ type NumberPreservingMethod =
 /** Binary methods: the chain supplies the first operand, so one more is required (`chain(2).add()` is rejected). */
 type NumberBinaryMethod = 'add' | 'divide' | 'mod' | 'multiply' | 'subtract';
 
+/** `numeric(value, outputType)` result per output type (both runtimes). */
+type NumericOutput = { number: number; bigint: bigint; BigNumber: BigNumber; Fraction: Fraction };
+
 /**
  * The mathjs 15.3.0 declaration that a method states ahead of the instance
  * overloads: `format` always holds a string, and the number methods keep a
@@ -188,13 +192,20 @@ type NumberBinaryMethod = 'add' | 'divide' | 'mod' | 'multiply' | 'subtract';
  */
 type DeclaredChainMethod<K> = K extends 'format'
   ? (...args: unknown[]) => MathJsChain<string>
-  : K extends 'clone'
-    ? <Held>(this: { done(): Held }) => MathJsChain<Held>
-    : K extends NumberPreservingMethod
-      ? (this: { done(): number }, ...args: number[]) => MathJsChain<number>
-      : K extends NumberBinaryMethod
-        ? (this: { done(): number }, first: number, ...rest: number[]) => MathJsChain<number>
-        : unknown;
+  : K extends 'index'
+    ? (...ranges: unknown[]) => MathJsChain<CompatIndexToken>
+    : K extends 'numeric'
+      ? <Output extends keyof NumericOutput>(
+          this: { done(): string | number | BigNumber | Fraction },
+          outputType: Output
+        ) => MathJsChain<NumericOutput[Output]>
+      : K extends 'clone'
+        ? <Held>(this: { done(): Held }) => MathJsChain<Held>
+        : K extends NumberPreservingMethod
+          ? (this: { done(): number }, ...args: number[]) => MathJsChain<number>
+          : K extends NumberBinaryMethod
+            ? (this: { done(): number }, first: number, ...rest: number[]) => MathJsChain<number>
+            : unknown;
 
 /**
  * Every instance function as a chain method, as mathjs declares `MathJsChain`:
