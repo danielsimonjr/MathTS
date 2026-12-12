@@ -737,8 +737,8 @@ export function describe(
   const plain = deviationSums(a, m);
   const variance = plain.m2 / (n - 1);
   // The std of the sample, and the skewness and the kurtosis, keep every digit when the squares
-  // are subnormal or the powers leave the range (#1280): see `momentInput` in `native/stats/moments.ts`. A sample of one value
-  // keeps the NaN variance, so its std stays NaN.
+  // are subnormal or the powers leave the range (#1280): see `momentInput` in
+  // `native/stats/moments.ts`. A sample of one value keeps the NaN variance, so its std stays NaN.
   const std =
     n > 1 && !(plain.m2 >= SQUARES_SAFE_MIN && plain.m2 < Infinity)
       ? stdSample(a)
