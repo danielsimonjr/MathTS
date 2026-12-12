@@ -2462,8 +2462,10 @@ export function string(x?: unknown): unknown {
  * BigNumber, Fraction or bigint is false. An array or a matrix converts element-wise.
  */
 export function boolean(x: DenseMatrix | SparseMatrix | BridgeMatrix): BridgeMatrix;
-export function boolean(x?: unknown): boolean;
+export function boolean(x: readonly (readonly (readonly unknown[])[])[]): boolean[][][];
+export function boolean(x: readonly (readonly unknown[])[]): boolean[][];
 export function boolean(x: readonly unknown[]): boolean[];
+export function boolean(x?: unknown): boolean;
 export function boolean(x?: unknown): unknown {
   if (x === undefined || x === null) return false;
   const mapped = mapCollection(boxForScalarConversion(x), (v) => boolean(v));
