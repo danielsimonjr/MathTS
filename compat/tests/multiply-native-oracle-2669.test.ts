@@ -87,6 +87,7 @@ const EDGE: Array<[string, unknown, unknown]> = [
   ['mixed entry', [[1, 'a']], [[1], [2]]],
   ['dimension mismatch', [[1, 2]], [[1, 2]]],
   ['empty inner', [[]], [[]]],
+  ['0 x 2 times 2 x 0', [], [[], []]],
 ];
 
 describe('compat multiply dense numbers on native backendManager (#2669)', () => {

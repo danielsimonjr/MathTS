@@ -13,11 +13,14 @@
 import { backendManager, DenseMatrix } from '@danielsimonjr/mathts-matrix';
 
 const isNumberRows = (data: unknown[]): data is number[][] =>
-  data.every((row) => Array.isArray(row) && row.every((v) => typeof v === 'number'));
+  data.length > 0 &&
+  data.every(
+    (row) => Array.isArray(row) && row.length > 0 && row.every((v) => typeof v === 'number')
+  );
 
 /**
  * `A · B` of two rectangular number arrays, or `undefined` when an entry is not a number
- * or the inner dimension is empty.
+ * or a dimension is empty.
  */
 export function nativeNumberProduct(
   a: unknown[],
