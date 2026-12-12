@@ -137,7 +137,7 @@ function covarianceArray(
     if (opts.rowvar === true) {
       throw new Error('cov: rowvar applies to the matrix form only (pass one matrix)');
     }
-    const a = numberVector('cov', x as Vec);
+    const a = numberVector('cov', x);
     const b = numberVector('cov', y);
     if (a.length !== b.length) throw new Error(`cov: length mismatch ${a.length} vs ${b.length}`);
     if (a.length <= ddof)
