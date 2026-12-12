@@ -37,14 +37,12 @@ import {
 import { factoryScope, registerCompatFactoryTypes, type TypedBuilder } from '../shared/scope.js';
 import { replacer, replaceJsonPrimitive } from '../utils/json-replacer.js';
 import type { ConfigOptions } from '../shared/config.js';
-import { DimensionError } from '../error/DimensionError.js';
 import { format as formatNumber } from '../utils/number.js';
 import { createMap as createScopeMap } from '../utils/map.js';
 import * as checks from '../utils/is.js';
 import { factory, isFactory, type FactoryFunction } from '../utils/factory.js';
 import { create as createFactoryInstance, type FactoriesInput } from '../core/create.js';
 import { mixin as attachEmitter } from '../utils/emitter.js';
-import { ArgumentsError } from '../error/ArgumentsError.js';
 import { BridgeDenseMatrix, BridgeSparseMatrix } from '../shared/matrix-bridge.js';
 import { add, multiply } from '../typed/arithmetic.js';
 import { registerDivideInverse } from '../typed/divide-inverse.js';
@@ -1266,6 +1264,8 @@ import {
   createMathTSTyped,
 } from '@danielsimonjr/mathts-core';
 import {
+  DimensionError,
+  ArgumentsError,
   createCompatUnitClass,
   createUnitClass,
   notSquareError,

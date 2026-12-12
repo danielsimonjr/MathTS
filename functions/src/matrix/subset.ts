@@ -8,7 +8,7 @@ import {
   validateIndexSourceSize,
 } from '../utils/array.js';
 import { getSafeProperty, setSafeProperty } from '../utils/customs.js';
-import { DimensionError } from '../error/DimensionError.js';
+import { DimensionError } from '@danielsimonjr/mathts-core/internal';
 import { factory } from '../utils/factory.js';
 import type { TypedFunction } from '../core/function/typed.js';
 import type { Index } from '../utils/is.js';

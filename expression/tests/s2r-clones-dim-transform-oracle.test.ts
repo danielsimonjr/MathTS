@@ -6,7 +6,7 @@ import { describe, it, expect } from 'vitest';
 import { evaluate } from '../../functions/src/factories/evaluate.js';
 import { cumsum, mapSlices, factory_sum as sum } from '../../functions/src/factories/index.js';
 import { factoryScope } from '../../functions/src/shared/scope.js';
-import { IndexError } from '../src/error/IndexError.js';
+import { IndexError } from '@danielsimonjr/mathts-core/internal';
 import { dimToZeroBase } from '../src/transform/utils/dimToZeroBase.js';
 
 const A = [

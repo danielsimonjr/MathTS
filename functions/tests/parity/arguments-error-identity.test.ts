@@ -2,16 +2,16 @@ import { describe, it, expect } from 'vitest';
 import * as mathjs from 'mathjs';
 import * as core from '@danielsimonjr/mathts-core';
 import * as functions from '../../src/index.js';
-import { ArgumentsError as shimArgumentsError } from '../../src/error/ArgumentsError.js';
+import { ArgumentsError as internalArgumentsError } from '@danielsimonjr/mathts-core/internal';
 
 /**
- * #1799: `ArgumentsError` lives in core. The `functions` export and the local
- * shim are that one class, and the errors it builds keep the mathjs 15.3.0 text.
+ * #1799: `ArgumentsError` lives in core. The `functions` export and core’s internal
+ * export are that one class, and the errors it builds keep the mathjs 15.3.0 text.
  */
 describe('#1799 ArgumentsError single identity', () => {
   it('functions re-exports the class of core', () => {
     expect(functions.ArgumentsError).toBe(core.ArgumentsError);
-    expect(shimArgumentsError).toBe(core.ArgumentsError);
+    expect(internalArgumentsError).toBe(core.ArgumentsError);
   });
 
   it('an error built by functions is a core framework error with the mathjs text', () => {

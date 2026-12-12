@@ -6,7 +6,7 @@
  */
 import { BigNumber, Complex, isBigNumber, isComplex, isFraction } from '@danielsimonjr/mathts-core';
 import type { UnitInstance } from '@danielsimonjr/mathts-core';
-import { DimensionError } from '../error/DimensionError.js';
+import { DimensionError } from '@danielsimonjr/mathts-core/internal';
 
 type TrigKernel = (x: number) => number;
 type ComplexTrigKernel = (x: Complex) => Complex;

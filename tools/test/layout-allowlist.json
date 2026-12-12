@@ -47,6 +47,10 @@
       "reason": "Repository and compat documentation have a dedicated test suite.",
       "paths": ["compat/docs", "docs", "tests/docs"]
     },
+    "error": {
+      "reason": "Tests mirror the error implementation.",
+      "paths": ["core/src/error", "core/tests/error"]
+    },
     "evaluator": {
       "reason": "The public evaluator facade re-exports the expression evaluator.",
       "paths": ["evaluator", "expression/src/evaluator"]
@@ -259,11 +263,6 @@
         "functions/tests/core",
         "tools/benchmark/core"
       ]
-    },
-    "error": {
-      "targetPR": "2",
-      "resolution": "Delete expression and functions error re-exports and import core/internal directly.",
-      "paths": ["core/src/error", "core/tests/error", "expression/src/error", "functions/src/error"]
     },
     "expression": {
       "targetPR": "3",

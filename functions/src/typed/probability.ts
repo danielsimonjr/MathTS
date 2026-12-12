@@ -32,6 +32,7 @@
 import { boxForScalarConversion } from '../shared/sparse-adapter.js';
 import {
   bigintToNumber,
+  DimensionError,
   gammaNumber,
   product,
   unaryCollectionCallback,
@@ -62,7 +63,6 @@ import {
 import { isSparseMatrix as isBoxedSparse } from '../utils/is.js';
 import { collectionSize, type VectorMatrix } from './number-matrix.js';
 import { arraySize } from '../utils/array.js';
-import { DimensionError } from '../error/DimensionError.js';
 import { multinomialExact } from '../probability/multinomial-exact.js';
 
 type CountCollection = unknown[] | Matrix | DenseMatrix | SparseMatrix;

@@ -13,6 +13,7 @@
 import { isUnaryCollectionCallback } from '@danielsimonjr/mathts-core/internal';
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import {
+  DimensionError,
   formatGeneric,
   getArrayDataType,
   isEmpty2DSize,
@@ -29,7 +30,6 @@ import {
   unsqueeze,
   broadcastTo,
 } from '../utils/array.js';
-import { DimensionError } from '../error/DimensionError.js';
 import { assertAllocSize } from '../utils/limits.js';
 import {
   DenseMatrix,

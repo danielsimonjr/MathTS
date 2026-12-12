@@ -9,8 +9,7 @@
 import { describe, it, expect } from 'vitest';
 import { setStringSubset, type IndexLike } from '../src/node/utils/stringSubset.js';
 import { index, range, subset } from '../../functions/src/factories/index.js';
-import { DimensionError } from '../src/error/DimensionError.js';
-import { IndexError } from '../src/error/IndexError.js';
+import { DimensionError, IndexError } from '@danielsimonjr/mathts-core/internal';
 
 /** Duck-typed index like assign.test.ts (must pass isIndex === true guard, not isIndex()). */
 function duckIndexAt(i: number): IndexLike {

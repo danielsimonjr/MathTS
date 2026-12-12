@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { IndexError, createIndexError } from '../src/error/IndexError.js';
+import { IndexError, createIndexError } from '@danielsimonjr/mathts-core/internal';
 
 describe('IndexError - construction: two-arg form (index, max)', () => {
   it('creates an IndexError with 2 args', () => {
