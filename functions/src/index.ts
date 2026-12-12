@@ -278,7 +278,7 @@ export {
   zeta,
   zpk2tf,
 } from './factories/index.js';
-export type { MathNode, StringOptions } from './factories/index.js';
+export type { MathNode, StringOptions, StringResult } from './factories/index.js';
 // Non-mathematical support exports (config, help, predicates, WASM loader, errors, chain, ...).
 export * from './support/index.js';
 

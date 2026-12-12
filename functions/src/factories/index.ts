@@ -2445,10 +2445,17 @@ function numberSignatures(): Record<string, unknown> {
  */
 export const number = coreTyped('number', numberSignatures() as never) as unknown as NumberFunction;
 
+/** `string` of an array keeps its shape: `string([1, [2]])` is `['1', ['2']]` in both runtimes. */
+export type StringResult<T> = T extends readonly unknown[]
+  ? { -readonly [K in keyof T]: StringResult<T[K]> }
+  : string;
+
 /** Convert a value to a string, as mathjs `string` does. An array or a matrix converts element-wise. */
 export function string(x: DenseMatrix | SparseMatrix | BridgeMatrix): BridgeMatrix;
+export function string(x: readonly (readonly (readonly unknown[])[])[]): string[][][];
+export function string(x: readonly (readonly unknown[])[]): string[][];
+export function string<T extends readonly unknown[]>(x: T): StringResult<T>;
 export function string(x?: unknown): string;
-export function string(x: readonly unknown[]): string[];
 export function string(x?: unknown): unknown {
   if (x === undefined) return '';
   const mapped = mapCollection(boxForScalarConversion(x), (v) => string(v));
