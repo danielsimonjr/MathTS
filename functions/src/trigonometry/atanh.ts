@@ -3,7 +3,7 @@ import type { TypedFunction } from '../core/function/typed.js';
 import type { ConfigOptions } from '../shared/config.js';
 import type { Complex } from '../type/complex/Complex.js';
 import type { BigNumber } from '../type/bignumber/BigNumber.js';
-import { atanhNumber } from '../plain/number/index.js';
+import { atanhNumber } from '@danielsimonjr/mathts-core/internal';
 
 // Type definitions for atanh
 interface ComplexConstructor {

@@ -1,6 +1,6 @@
 import { factory } from '../utils/factory.js';
 import { isBigNumber, isComplex, isFraction } from '../utils/is.js';
-import { cbrtNumber } from '../plain/number/index.js';
+import { cbrtNumber } from '@danielsimonjr/mathts-core/internal';
 import type { TypedFunction } from '../core/function/typed.js';
 import type { ConfigOptions } from '../shared/config.js';
 

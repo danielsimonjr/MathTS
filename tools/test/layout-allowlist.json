@@ -1,0 +1,411 @@
+{
+  "forbiddenPaths": {
+    "functions/src/plain": "active",
+    "functions/src/native": "pending"
+  },
+  "accepted": {
+    "audit": {
+      "reason": "Assembly audit tests and repository audit documents serve different purposes.",
+      "paths": ["assembly/tests/audit", "docs/audit"]
+    },
+    "backends": {
+      "reason": "Tests mirror the backends implementation.",
+      "paths": ["matrix/src/backends", "matrix/tests/backends"]
+    },
+    "baseline": {
+      "reason": "Compat reference reports and native parity test inputs are scoped separately.",
+      "paths": ["compat/docs/baseline", "functions/tests/native-parity/baseline"]
+    },
+    "bitwise": {
+      "reason": "Embedded help mirrors the factories and the WASM bridge adapts the same operations.",
+      "paths": [
+        "expression/src/embeddedDocs/function/bitwise",
+        "functions/src/bitwise",
+        "functions/src/wasm/bitwise"
+      ]
+    },
+    "combinatorics": {
+      "reason": "Embedded help mirrors the combinatorics factories.",
+      "paths": ["expression/src/embeddedDocs/function/combinatorics", "functions/src/combinatorics"]
+    },
+    "data": {
+      "reason": "Each parity report keeps its own data.",
+      "paths": [
+        "docs/reports/2026-11-25-mathjs-parity/data",
+        "docs/reports/2026-11-25-six-system-parity/data"
+      ]
+    },
+    "decomposition": {
+      "reason": "Matrix decomposition tests and algebra factories belong to separate packages.",
+      "paths": ["functions/src/algebra/decomposition", "matrix/tests/decomposition"]
+    },
+    "dense": {
+      "reason": "Tests mirror the dense implementation.",
+      "paths": ["matrix/src/types/dense", "matrix/tests/types/dense"]
+    },
+    "docs": {
+      "reason": "Repository and compat documentation have a dedicated test suite.",
+      "paths": ["compat/docs", "docs", "tests/docs"]
+    },
+    "evaluator": {
+      "reason": "The public evaluator facade re-exports the expression evaluator.",
+      "paths": ["evaluator", "expression/src/evaluator"]
+    },
+    "examples": {
+      "reason": "Migration examples accompany the guide independently of runnable repository examples.",
+      "paths": ["docs/migration/examples", "examples"]
+    },
+    "factorization": {
+      "reason": "Tests mirror the factorization implementation.",
+      "paths": ["functions/src/typed/factorization", "functions/tests/factorization"]
+    },
+    "factory": {
+      "reason": "Tests mirror the factory implementation.",
+      "paths": ["core/src/factory", "core/tests/factory"]
+    },
+    "fixtures": {
+      "reason": "Each package owns its test fixtures directory.",
+      "paths": [
+        "core/tests/fixtures",
+        "functions/tests/fixtures",
+        "packages/workerpool/tests/fixtures"
+      ]
+    },
+    "functions": {
+      "reason": "Benchmarks are grouped by the functions package they measure.",
+      "paths": ["functions", "tools/benchmark/functions"]
+    },
+    "golden": {
+      "reason": "Assembly and functions keep separate golden test cases.",
+      "paths": ["assembly/tests/golden", "functions/tests/golden"]
+    },
+    "helpers": {
+      "reason": "Each package owns its test helpers directory.",
+      "paths": [
+        "compat/tests/helpers",
+        "core/tests/helpers",
+        "expression/tests/helpers",
+        "functions/tests/helpers",
+        "gpu/tests/helpers",
+        "matrix/tests/helpers"
+      ]
+    },
+    "logical": {
+      "reason": "Embedded help mirrors the logical factories.",
+      "paths": ["expression/src/embeddedDocs/function/logical", "functions/src/logical"]
+    },
+    "operations": {
+      "reason": "Package-specific operations and their corresponding tests.",
+      "paths": [
+        "matrix/src/operations",
+        "matrix/tests/operations",
+        "parallel/src/operations",
+        "parallel/tests/operations",
+        "tensor/src/operations",
+        "tensor/tests/operations"
+      ]
+    },
+    "parallel": {
+      "reason": "Benchmarks are grouped by the parallel package they measure.",
+      "paths": ["parallel", "tools/benchmark/parallel"]
+    },
+    "parity": {
+      "reason": "Each package owns its test parity directory.",
+      "paths": [
+        "compat/tests/parity",
+        "core/tests/parity",
+        "expression/tests/parity",
+        "functions/tests/parity"
+      ]
+    },
+    "probability": {
+      "reason": "Embedded help mirrors the probability factories.",
+      "paths": ["expression/src/embeddedDocs/function/probability", "functions/src/probability"]
+    },
+    "relational": {
+      "reason": "Embedded help mirrors the relational factories.",
+      "paths": ["expression/src/embeddedDocs/function/relational", "functions/src/relational"]
+    },
+    "scripts": {
+      "reason": "Workflow and package scripts are local to their owners.",
+      "paths": [
+        ".github/scripts",
+        "assembly/scripts",
+        "compat/scripts",
+        "functions/scripts",
+        "matrix/scripts",
+        "packages/workerpool/scripts"
+      ]
+    },
+    "security": {
+      "reason": "Each package owns its test security directory.",
+      "paths": ["expression/tests/security", "functions/tests/security", "matrix/tests/security"]
+    },
+    "set": {
+      "reason": "Embedded help mirrors the set factories.",
+      "paths": ["expression/src/embeddedDocs/function/set", "functions/src/set"]
+    },
+    "sparse": {
+      "reason": "Algebra owns the CSparse port and matrix owns sparse matrix tests.",
+      "paths": ["functions/src/algebra/sparse", "matrix/tests/sparse"]
+    },
+    "strategies": {
+      "reason": "Tests mirror the strategies implementation.",
+      "paths": ["parallel/src/strategies", "parallel/tests/strategies"]
+    },
+    "tensor": {
+      "reason": "Benchmarks are grouped by the tensor package they measure.",
+      "paths": ["tensor", "tools/benchmark/tensor"]
+    },
+    "types": {
+      "reason": "Local types and their tests belong to each package.",
+      "paths": [
+        "assembly/src/types",
+        "core/src/types",
+        "core/tests/types",
+        "functions/types",
+        "matrix/src/types",
+        "matrix/tests/types"
+      ]
+    },
+    "units": {
+      "reason": "The public units facade exports core Unit and embedded help mirrors its domain.",
+      "paths": ["expression/src/embeddedDocs/function/units", "units"]
+    },
+    "utils": {
+      "reason": "Helpers are scoped to their parent modules, including embedded help.",
+      "paths": [
+        "core/src/types/matrix/utils",
+        "expression/src/embeddedDocs/function/utils",
+        "expression/src/node/utils",
+        "expression/src/transform/utils",
+        "expression/src/utils",
+        "functions/src/algebra/solver/utils",
+        "functions/src/arithmetic/utils",
+        "functions/src/matrix/utils",
+        "functions/src/statistics/utils",
+        "functions/src/type/matrix/utils",
+        "functions/src/utils"
+      ]
+    },
+    "wasm": {
+      "reason": "Package bridges, backend tests, integration tests and benchmarks share the backend name.",
+      "paths": [
+        "functions/src/wasm",
+        "matrix/src/backends/wasm",
+        "matrix/tests/wasm",
+        "tests/wasm",
+        "tools/benchmark/wasm"
+      ]
+    },
+    "workerpool": {
+      "reason": "Benchmarks are grouped by the workerpool package they measure.",
+      "paths": ["packages/workerpool", "tools/benchmark/workerpool"]
+    }
+  },
+  "baseline": {
+    "algebra": {
+      "targetPR": "13",
+      "resolution": "Rename assembly/src/algebra to assembly/src/matrix-kernels. Keep embedded help.",
+      "paths": [
+        "assembly/src/algebra",
+        "expression/src/embeddedDocs/function/algebra",
+        "functions/src/algebra"
+      ]
+    },
+    "arithmetic": {
+      "targetPR": "6, 13",
+      "resolution": "Move functions arithmetic to arithmetic/src and rename core arithmetic to scalar-arithmetic.",
+      "paths": [
+        "arithmetic",
+        "core/src/arithmetic",
+        "core/tests/arithmetic",
+        "expression/src/embeddedDocs/function/arithmetic",
+        "functions/src/arithmetic"
+      ]
+    },
+    "benchmark": {
+      "targetPR": "14",
+      "resolution": "Rename tests/benchmark to tests/performance.",
+      "paths": ["tests/benchmark", "tools/benchmark"]
+    },
+    "benchmarks": {
+      "targetPR": "14",
+      "resolution": "Merge tools/benchmarks into tools/benchmark and keep result JSON under docs/benchmarks/results.",
+      "paths": ["docs/benchmarks", "tools/benchmarks"]
+    },
+    "bignumber": {
+      "targetPR": "3",
+      "resolution": "Merge BigNumber types and utilities into core/src/factory-substrate/bignumber.",
+      "paths": ["functions/src/type/bignumber", "functions/src/utils/bignumber"]
+    },
+    "complex": {
+      "targetPR": "3, 13",
+      "resolution": "Move the Complex alias and JSON types into the factory substrate or rename type/complex to complex-compat.",
+      "paths": [
+        "expression/src/embeddedDocs/function/complex",
+        "functions/src/complex",
+        "functions/src/type/complex"
+      ]
+    },
+    "core": {
+      "targetPR": "3",
+      "resolution": "Move create, typed, config and import into core/src/factory-substrate.",
+      "paths": [
+        "core",
+        "docs/core",
+        "expression/src/embeddedDocs/core",
+        "functions/src/core",
+        "functions/tests/core",
+        "tools/benchmark/core"
+      ]
+    },
+    "error": {
+      "targetPR": "2",
+      "resolution": "Delete expression and functions error re-exports and import core/internal directly.",
+      "paths": ["core/src/error", "core/tests/error", "expression/src/error", "functions/src/error"]
+    },
+    "expression": {
+      "targetPR": "3",
+      "resolution": "Move operators.ts into the factory substrate as expression-operators.ts.",
+      "paths": [
+        "expression",
+        "expression/src/embeddedDocs/function/expression",
+        "functions/src/expression"
+      ]
+    },
+    "function": {
+      "targetPR": "3, 13",
+      "resolution": "Move core/function with the substrate, rename expression/src/function to parser-factory and chain, matrix and unit function folders to factories.",
+      "paths": [
+        "expression/src/embeddedDocs/function",
+        "expression/src/function",
+        "functions/src/core/function",
+        "functions/src/type/chain/function",
+        "functions/src/type/matrix/function",
+        "functions/src/type/unit/function",
+        "functions/tests/core/function"
+      ]
+    },
+    "geometry": {
+      "targetPR": "10-12",
+      "resolution": "Merge native/geometry and native/geometry-extra.ts into functions/src/geometry.",
+      "paths": [
+        "expression/src/embeddedDocs/function/geometry",
+        "functions/src/geometry",
+        "functions/src/native/geometry",
+        "functions/tests/geometry"
+      ]
+    },
+    "gpu": {
+      "targetPR": "13",
+      "resolution": "Rename functions/src/gpu to gpu-kernels and move matrix/gpu/shaders into matrix/src/backends/gpu/shaders.",
+      "paths": [
+        "functions/src/gpu",
+        "gpu",
+        "matrix/gpu",
+        "matrix/src/backends/gpu",
+        "matrix/tests/gpu",
+        "tools/benchmark/gpu"
+      ]
+    },
+    "matrix": {
+      "targetPR": "3, 13",
+      "resolution": "Rename functions/src/matrix to matrix-functions and move type/matrix to matrix-compat or the substrate. Keep core Range.",
+      "paths": [
+        "core/src/types/matrix",
+        "core/tests/types/matrix",
+        "expression/src/embeddedDocs/function/matrix",
+        "functions/src/matrix",
+        "functions/src/type/matrix",
+        "matrix"
+      ]
+    },
+    "native": {
+      "targetPR": "10-12",
+      "resolution": "Flatten remaining native domains into functions/src and delete the native barrel and directory.",
+      "paths": ["functions/src/native"]
+    },
+    "numeric": {
+      "targetPR": "10-12",
+      "resolution": "Move native/numeric to functions/src/numeric.",
+      "paths": [
+        "core/src/numeric",
+        "core/tests/numeric",
+        "expression/src/embeddedDocs/function/numeric",
+        "functions/src/native/numeric"
+      ]
+    },
+    "ops": {
+      "targetPR": "13",
+      "resolution": "Move parallel/src/ops/bitwise.ts to parallel/src/operations.",
+      "paths": ["assembly/src/ops", "parallel/src/ops"]
+    },
+    "plans": {
+      "targetPR": "14",
+      "resolution": "Keep active plans in docs/plans and consolidate historical plans in docs/archive/plans.",
+      "paths": ["docs/archive/plans", "docs/plans", "docs/superpowers/plans"]
+    },
+    "refactoring": {
+      "targetPR": "14",
+      "resolution": "Consolidate refactoring documents in docs/archive/refactoring.",
+      "paths": ["docs/archive/refactoring", "docs/refactoring"]
+    },
+    "signal": {
+      "targetPR": "9",
+      "resolution": "Move native/signal to signal/src and keep the WASM bridge.",
+      "paths": [
+        "expression/src/embeddedDocs/function/signal",
+        "functions/src/native/signal",
+        "functions/src/wasm/signal",
+        "functions/tests/signal",
+        "signal"
+      ]
+    },
+    "special": {
+      "targetPR": "10-12",
+      "resolution": "Merge native/special into functions/src/special and keep the WASM bridge.",
+      "paths": [
+        "expression/src/embeddedDocs/function/special",
+        "functions/src/native/special",
+        "functions/src/special",
+        "functions/src/wasm/special"
+      ]
+    },
+    "statistics": {
+      "targetPR": "7-8",
+      "resolution": "Move functions statistics, native/stats and their probability helpers into statistics/src.",
+      "paths": [
+        "expression/src/embeddedDocs/function/statistics",
+        "functions/src/statistics",
+        "functions/tests/statistics",
+        "statistics"
+      ]
+    },
+    "trigonometry": {
+      "targetPR": "5",
+      "resolution": "Move functions trigonometry to trigonometry/src.",
+      "paths": [
+        "expression/src/embeddedDocs/function/trigonometry",
+        "functions/src/trigonometry",
+        "trigonometry"
+      ]
+    },
+    "typed": {
+      "targetPR": "13",
+      "resolution": "Rename core/src/typed to core/src/typed-function and keep functions dispatch in functions/src/typed.",
+      "paths": ["core/src/typed", "core/tests/typed", "functions/src/typed"]
+    },
+    "unit": {
+      "targetPR": "13",
+      "resolution": "Rename functions/src/unit to unit-functions and type/unit to unit-compat.",
+      "paths": [
+        "core/src/types/unit",
+        "core/tests/types/unit",
+        "core/tests/unit",
+        "functions/src/type/unit",
+        "functions/src/unit"
+      ]
+    }
+  }
+}

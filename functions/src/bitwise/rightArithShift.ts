@@ -9,7 +9,7 @@ import { factory } from '../utils/factory.js';
 import { createMatrixAlgorithmSuite } from '../type/matrix/utils/matrixAlgorithmSuite.js';
 import { createMatAlgo15xAs } from '../type/matrix/utils/matAlgo15xAs.js';
 import { clone, deepMap } from '../utils/array.js';
-import { rightArithShiftNumber } from '../plain/number/index.js';
+import { rightArithShiftNumber } from '@danielsimonjr/mathts-core/internal';
 import type { BigNumber } from '../type/bignumber/BigNumber.js';
 import type { TypedFunction } from '../core/function/typed.js';
 import type { AlgorithmFunction } from '../type/matrix/types.js';

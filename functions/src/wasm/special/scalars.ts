@@ -12,9 +12,9 @@
  *
  * Serialization invariant (do NOT regress):
  *   Every function in this module is a standalone declaration that references
- *   ONLY `Math.*`, its own arguments, and the other functions in this module.
- *   It must NOT reference module-level constants or imports. This is required
- *   because `typed/special.ts` serializes these into self-contained worker
+ *   ONLY `Math.*`, its own arguments, and other declarations included in the worker
+ *   kernel (including the standalone sinPiScalar from core). No module-level constants.
+ *   This is required because `typed/special.ts` serializes these into self-contained worker
  *   kernels via `Function.prototype.toString()` (the worker `eval`s the text in
  *   an isolated context — see `kernelSource` / `packages/workerpool/src/worker.ts`).
  *   Numeric constants are therefore inlined as literals:
@@ -24,30 +24,18 @@
  * @packageDocumentation
  */
 
+import * as core from '@danielsimonjr/mathts-core/internal';
+
+// Keep a local binding so Vite leaves the bare name in serialized callers.
+// The worker receives the original named function via kernelSource.
+export const { sinPiScalar } = core;
+
 /** 64-bit float (default for decimals) */
 type f64 = number;
 
 // =============================================================================
 // sin(pi x), cos(pi x) and 1/Gamma(x)
 // =============================================================================
-
-/**
- * sin(pi x) with the argument reduced EXACTLY before it meets pi.
- *
- * `Math.sin(Math.PI * x)` rounds the product by ulp(pi * x), and next to a nonzero integer m the
- * sine is about pi * (x - m), so the result keeps only log10(|dist| / ulp(pi * x)) digits
- * (`sin(pi * -1.0000001)` is wrong from the tenth digit). Here `x - 2 * round(x / 2)` is exact
- * (a double of at most 53 bits, as the difference of two doubles that share their leading bits),
- * and so is `1 - a` for `a` in [0.5, 1]. The argument of `Math.sin` is then in [0, pi / 2] and
- * computed from an exact difference. The result is exactly 0 at an integer and exactly +-1 at a
- * half-integer. A non-finite x gives NaN. Standalone: `Math` only (see the serialization invariant).
- */
-export function sinPiScalar(x: f64): f64 {
-  const r = x - 2 * Math.round(x / 2);
-  const a = Math.abs(r);
-  const s = a > 0.5 ? Math.sin(Math.PI * (1 - a)) : Math.sin(Math.PI * a);
-  return s === 0 ? 0 : r < 0 ? -s : s;
-}
 
 /**
  * cos(pi x) with the same exact reduction as `sinPiScalar`. The result is exactly 0 at a

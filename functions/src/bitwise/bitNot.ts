@@ -1,7 +1,7 @@
 import { bitNotBigNumber } from '../utils/bignumber/bitwise.js';
 import { deepMap } from '../utils/collection.js';
 import { factory } from '../utils/factory.js';
-import { bitNotNumber } from '../plain/number/index.js';
+import { bitNotNumber } from '@danielsimonjr/mathts-core/internal';
 import type { TypedFunction } from '../core/function/typed.js';
 
 // Type definitions for bitNot

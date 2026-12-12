@@ -4,7 +4,7 @@ import { createMatAlgo07xSSf } from '../type/matrix/utils/matAlgo07xSSf.js';
 import { createMatAlgo12xSfs } from '../type/matrix/utils/matAlgo12xSfs.js';
 import { factory } from '../utils/factory.js';
 import { createMatrixAlgorithmSuite } from '../type/matrix/utils/matrixAlgorithmSuite.js';
-import { bitXorNumber } from '../plain/number/index.js';
+import { bitXorNumber } from '@danielsimonjr/mathts-core/internal';
 import type { TypedFunction } from '../core/function/typed.js';
 import type { AlgorithmFunction } from '../type/matrix/types.js';
 

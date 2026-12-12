@@ -1,5 +1,5 @@
 import { factory } from '../utils/factory.js';
-import { expNumber } from '../plain/number/index.js';
+import { expNumber } from '@danielsimonjr/mathts-core/internal';
 import type { TypedFunction } from '../core/function/typed.js';
 
 // Type definitions for exp

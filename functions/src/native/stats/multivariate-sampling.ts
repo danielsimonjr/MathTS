@@ -27,9 +27,8 @@ import { nativeMatrixRows, type NativeMatrixInput } from '../../matrix/native-ma
 import { cholesky } from '../../typed/matrix-ops.js';
 import { createRng } from '../../probability/util/seededRNG.js';
 import { gammaSampleRng, normalSampleRng } from '../../probability/util/gammaSample.js';
-import { lgammaNumber } from '../../plain/number/probability.js';
+import { lgammaNumber, notSquareError } from '@danielsimonjr/mathts-core/internal';
 import { assertAllocSize } from '../../utils/limits.js';
-import { notSquareError } from '@danielsimonjr/mathts-core/internal';
 
 /** Options for the multivariate samplers (shared shape with mvnSample). */
 export interface SampleSeedOptions {

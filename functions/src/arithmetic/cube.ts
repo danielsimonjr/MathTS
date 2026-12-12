@@ -1,5 +1,5 @@
 import { factory } from '../utils/factory.js';
-import { cubeNumber } from '../plain/number/index.js';
+import { cubeNumber } from '@danielsimonjr/mathts-core/internal';
 import type { TypedFunction } from '../core/function/typed.js';
 
 // Type definitions for cube

@@ -8,76 +8,62 @@ import {
   sign,
   toFixed,
   isPowZeroAtInfinity,
-} from '../../utils/number.js';
-
-const n1 = 'number';
-const n2 = 'number, number';
+} from '../../number.js';
 
 /** Return the absolute value of `a`. */
 export function absNumber(a: number): number {
   return Math.abs(a);
 }
-absNumber.signature = n1;
 
 /** Return the sum `a + b`. */
 export function addNumber(a: number, b: number): number {
   return a + b;
 }
-addNumber.signature = n2;
 
 /** Return the difference `a - b`. */
 export function subtractNumber(a: number, b: number): number {
   return a - b;
 }
-subtractNumber.signature = n2;
 
 /** Return the product `a * b`. */
 export function multiplyNumber(a: number, b: number): number {
   return a * b;
 }
-multiplyNumber.signature = n2;
 
 /** Return the quotient `a / b`. Division by 0 gives an infinity or NaN, as in JavaScript. */
 export function divideNumber(a: number, b: number): number {
   return a / b;
 }
-divideNumber.signature = n2;
 
 /** Return the negation `-x`. */
 export function unaryMinusNumber(x: number): number {
   return -x;
 }
-unaryMinusNumber.signature = n1;
 
 /** Return `x` unchanged. */
 export function unaryPlusNumber(x: number): number {
   return x;
 }
-unaryPlusNumber.signature = n1;
 
 /** Return the real cube root of `x`. */
 export function cbrtNumber(x: number): number {
   return cbrt(x);
 }
-cbrtNumber.signature = n1;
 
 /** Return the cube `x * x * x`. */
 export function cubeNumber(x: number): number {
   return x * x * x;
 }
-cubeNumber.signature = n1;
 
 /** Return `e` to the power `x` (`Math.exp`). */
 export function expNumber(x: number): number {
   return Math.exp(x);
 }
-expNumber.signature = n1;
 
 /** Return `exp(x) - 1`. */
 export function expm1Number(x: number): number {
   return expm1(x);
 }
-expm1Number.signature = n1;
 
 /**
  * Calculate gcd for numbers
@@ -99,7 +85,6 @@ export function gcdNumber(a: number, b: number): number {
   }
   return a < 0 ? -a : a;
 }
-gcdNumber.signature = n2;
 
 /**
  * Calculate lcm for two numbers
@@ -127,7 +112,6 @@ export function lcmNumber(a: number, b: number): number {
   }
   return Math.abs(prod / a);
 }
-lcmNumber.signature = n2;
 
 /**
  * Calculate the logarithm of a value, optionally to a given base.
@@ -150,7 +134,6 @@ export function logNumber(x: number, y?: number): number {
 export function log10Number(x: number): number {
   return log10(x);
 }
-log10Number.signature = n1;
 
 /**
  * Calculate the 2-base logarithm of a number
@@ -160,7 +143,6 @@ log10Number.signature = n1;
 export function log2Number(x: number): number {
   return log2(x);
 }
-log2Number.signature = n1;
 
 /**
  * Calculate the natural logarithm of a `number+1`
@@ -170,7 +152,6 @@ log2Number.signature = n1;
 export function log1pNumber(x: number): number {
   return log1p(x);
 }
-log1pNumber.signature = n1;
 
 /**
  * Calculate the modulus of two numbers
@@ -185,7 +166,6 @@ export function modNumber(x: number, y: number): number {
   // see https://en.wikipedia.org/wiki/Modulo_operation
   return y === 0 ? x : x - y * Math.floor(x / y);
 }
-modNumber.signature = n2;
 
 /**
  * Calculate the nth root of a, solve x^root == a
@@ -249,19 +229,16 @@ export function nthRootNumber(a: number, root: number = 2): number {
 export function signNumber(x: number): number {
   return sign(x);
 }
-signNumber.signature = n1;
 
 /** Return the square root of `x` (`Math.sqrt`). A negative `x` gives NaN. */
 export function sqrtNumber(x: number): number {
   return Math.sqrt(x);
 }
-sqrtNumber.signature = n1;
 
 /** Return the square `x * x`. */
 export function squareNumber(x: number): number {
   return x * x;
 }
-squareNumber.signature = n1;
 
 /**
  * Calculates the power of x to y, x^y, for two numbers.
@@ -278,7 +255,6 @@ export function powNumber(x: number, y: number): number {
 
   return Math.pow(x, y);
 }
-powNumber.signature = n2;
 
 /**
  * round a number to the given number of decimals, or to zero if decimals is
@@ -304,4 +280,3 @@ export function roundNumber(value: number, decimals: number = 0): number {
 export function normNumber(x: number): number {
   return Math.abs(x);
 }
-normNumber.signature = n1;

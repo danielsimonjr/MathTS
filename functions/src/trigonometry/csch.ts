@@ -2,7 +2,7 @@ import { factory } from '../utils/factory.js';
 import type { TypedFunction } from '../core/function/typed.js';
 import type { BigNumber } from '../type/bignumber/BigNumber.js';
 import type { Complex } from '../type/complex/Complex.js';
-import { cschNumber } from '../plain/number/index.js';
+import { cschNumber } from '@danielsimonjr/mathts-core/internal';
 
 // Type definitions for csch
 interface BigNumberConstructor {

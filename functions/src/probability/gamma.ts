@@ -1,7 +1,11 @@
-import { NumericError } from '@danielsimonjr/mathts-core/internal';
-import { bigintToNumber } from '@danielsimonjr/mathts-core/internal';
+import {
+  NumericError,
+  bigintToNumber,
+  gammaG,
+  gammaNumber,
+  gammaP,
+} from '@danielsimonjr/mathts-core/internal';
 import { factory } from '../utils/factory.js';
-import { gammaG, gammaNumber, gammaP } from '../plain/number/index.js';
 import { cosPiScalar, sinPiScalar } from '../wasm/special/scalars.js';
 import type { TypedFunction } from '../core/function/typed.js';
 import { atWorkPrecision, type PrecisionClass } from '../utils/bignumber/work-precision.js';

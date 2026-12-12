@@ -1290,7 +1290,31 @@
       "_switch": {
         "kind": "function"
       },
+      "absNumber": {
+        "kind": "function"
+      },
+      "acosNumber": {
+        "kind": "function"
+      },
       "acosh": {
+        "kind": "function"
+      },
+      "acoshNumber": {
+        "kind": "function"
+      },
+      "acotNumber": {
+        "kind": "function"
+      },
+      "acothNumber": {
+        "kind": "function"
+      },
+      "acscNumber": {
+        "kind": "function"
+      },
+      "acschNumber": {
+        "kind": "function"
+      },
+      "addNumber": {
         "kind": "function"
       },
       "allFinite": {
@@ -1299,10 +1323,25 @@
       "allocAsHeader": {
         "kind": "function"
       },
+      "andNumber": {
+        "kind": "function"
+      },
       "arraySize": {
         "kind": "function"
       },
+      "asecNumber": {
+        "kind": "function"
+      },
+      "asechNumber": {
+        "kind": "function"
+      },
+      "asinNumber": {
+        "kind": "function"
+      },
       "asinh": {
+        "kind": "function"
+      },
+      "asinhNumber": {
         "kind": "function"
       },
       "assertDependencies": {
@@ -1311,10 +1350,31 @@
       "assignMap": {
         "kind": "function"
       },
+      "atan2Number": {
+        "kind": "function"
+      },
+      "atanNumber": {
+        "kind": "function"
+      },
       "atanh": {
         "kind": "function"
       },
+      "atanhNumber": {
+        "kind": "function"
+      },
       "bigintToNumber": {
+        "kind": "function"
+      },
+      "bitAndNumber": {
+        "kind": "function"
+      },
+      "bitNotNumber": {
+        "kind": "function"
+      },
+      "bitOrNumber": {
+        "kind": "function"
+      },
+      "bitXorNumber": {
         "kind": "function"
       },
       "broadcastArrays": {
@@ -1332,6 +1392,9 @@
       "cbrt": {
         "kind": "function"
       },
+      "cbrtNumber": {
+        "kind": "function"
+      },
       "checkBroadcastingRules": {
         "kind": "function"
       },
@@ -1339,6 +1402,9 @@
         "kind": "function"
       },
       "cloneArray": {
+        "kind": "function"
+      },
+      "compareNumber": {
         "kind": "function"
       },
       "compareText": {
@@ -1362,7 +1428,19 @@
       "copysign": {
         "kind": "function"
       },
+      "cosNumber": {
+        "kind": "function"
+      },
       "cosh": {
+        "kind": "function"
+      },
+      "coshNumber": {
+        "kind": "function"
+      },
+      "cotNumber": {
+        "kind": "function"
+      },
+      "cothNumber": {
         "kind": "function"
       },
       "create": {
@@ -1381,6 +1459,15 @@
         "kind": "function"
       },
       "createUnitClass": {
+        "kind": "function"
+      },
+      "cscNumber": {
+        "kind": "function"
+      },
+      "cschNumber": {
+        "kind": "function"
+      },
+      "cubeNumber": {
         "kind": "function"
       },
       "decimalRoundingFromCode": {
@@ -1413,10 +1500,19 @@
       "digits": {
         "kind": "function"
       },
+      "divideNumber": {
+        "kind": "function"
+      },
+      "e": {
+        "kind": "number"
+      },
       "endsWith": {
         "kind": "function"
       },
       "entryRange": {
+        "kind": "function"
+      },
+      "equalNumber": {
         "kind": "function"
       },
       "escape": {
@@ -1425,7 +1521,13 @@
       "exactUnitValueIn": {
         "kind": "function"
       },
+      "expNumber": {
+        "kind": "function"
+      },
       "expm1": {
+        "kind": "function"
+      },
+      "expm1Number": {
         "kind": "function"
       },
       "extend": {
@@ -1461,7 +1563,19 @@
       "formatGeneric": {
         "kind": "function"
       },
+      "gammaG": {
+        "kind": "number"
+      },
+      "gammaNumber": {
+        "kind": "function"
+      },
+      "gammaP": {
+        "kind": "object"
+      },
       "gcdBigInt": {
+        "kind": "function"
+      },
+      "gcdNumber": {
         "kind": "function"
       },
       "generalize": {
@@ -1542,6 +1656,9 @@
       "isInteger": {
         "kind": "function"
       },
+      "isIntegerNumber": {
+        "kind": "function"
+      },
       "isJsonTypeKey": {
         "kind": "function"
       },
@@ -1555,6 +1672,12 @@
         "kind": "function"
       },
       "isMatrix": {
+        "kind": "function"
+      },
+      "isNaNNumber": {
+        "kind": "function"
+      },
+      "isNegativeNumber": {
         "kind": "function"
       },
       "isNull": {
@@ -1573,6 +1696,9 @@
         "kind": "function"
       },
       "isOptionalDependency": {
+        "kind": "function"
+      },
+      "isPositiveNumber": {
         "kind": "function"
       },
       "isPowZeroAtInfinity": {
@@ -1602,10 +1728,19 @@
       "isUnit": {
         "kind": "function"
       },
+      "isZeroNumber": {
+        "kind": "function"
+      },
       "join": {
         "kind": "function"
       },
       "jsonTagged": {
+        "kind": "function"
+      },
+      "largerEqNumber": {
+        "kind": "function"
+      },
+      "largerNumber": {
         "kind": "function"
       },
       "last": {
@@ -1614,11 +1749,32 @@
       "lazy": {
         "kind": "function"
       },
+      "lcmNumber": {
+        "kind": "function"
+      },
       "ldexp": {
         "kind": "function"
       },
       "ldexpMatrix": {
         "kind": "function"
+      },
+      "leftShiftNumber": {
+        "kind": "function"
+      },
+      "lgammaG": {
+        "kind": "number"
+      },
+      "lgammaN": {
+        "kind": "number"
+      },
+      "lgammaNumber": {
+        "kind": "function"
+      },
+      "lgammaSeries": {
+        "kind": "object"
+      },
+      "lnSqrt2PI": {
+        "kind": "number"
       },
       "loadWasmManifest": {
         "kind": "function"
@@ -1626,10 +1782,22 @@
       "log10": {
         "kind": "function"
       },
+      "log10Number": {
+        "kind": "function"
+      },
       "log1p": {
         "kind": "function"
       },
+      "log1pNumber": {
+        "kind": "function"
+      },
       "log2": {
+        "kind": "function"
+      },
+      "log2Number": {
+        "kind": "function"
+      },
+      "logNumber": {
         "kind": "function"
       },
       "map": {
@@ -1644,17 +1812,41 @@
       "memoize": {
         "kind": "function"
       },
+      "modNumber": {
+        "kind": "function"
+      },
+      "multiplyNumber": {
+        "kind": "function"
+      },
       "nearlyEqual": {
         "kind": "function"
       },
       "nearlyEqualBigNumber": {
         "kind": "function"
       },
+      "normNumber": {
+        "kind": "function"
+      },
       "normalizeFormatOptions": {
+        "kind": "function"
+      },
+      "notNumber": {
         "kind": "function"
       },
       "notSquareError": {
         "kind": "function"
+      },
+      "nthRootNumber": {
+        "kind": "function"
+      },
+      "orNumber": {
+        "kind": "function"
+      },
+      "phi": {
+        "kind": "number"
+      },
+      "pi": {
+        "kind": "number"
       },
       "pick": {
         "kind": "function"
@@ -1665,7 +1857,13 @@
       "pow2ScaleExponent": {
         "kind": "function"
       },
+      "powNumber": {
+        "kind": "function"
+      },
       "processSizesWildcard": {
+        "kind": "function"
+      },
+      "product": {
         "kind": "function"
       },
       "radixLiteralDecimalText": {
@@ -1689,6 +1887,12 @@
       "resolvePackagedWasm": {
         "kind": "function"
       },
+      "rightArithShiftNumber": {
+        "kind": "function"
+      },
+      "rightLogShiftNumber": {
+        "kind": "function"
+      },
       "roundBigNumberDecimals": {
         "kind": "function"
       },
@@ -1696,6 +1900,9 @@
         "kind": "function"
       },
       "roundHalfAway": {
+        "kind": "function"
+      },
+      "roundNumber": {
         "kind": "function"
       },
       "roundNumberTol": {
@@ -1713,6 +1920,12 @@
       "scatter": {
         "kind": "function"
       },
+      "secNumber": {
+        "kind": "function"
+      },
+      "sechNumber": {
+        "kind": "function"
+      },
       "set": {
         "kind": "function"
       },
@@ -1725,13 +1938,37 @@
       "sign": {
         "kind": "function"
       },
+      "signNumber": {
+        "kind": "function"
+      },
+      "sinNumber": {
+        "kind": "function"
+      },
+      "sinPiScalar": {
+        "kind": "function"
+      },
       "sinh": {
+        "kind": "function"
+      },
+      "sinhNumber": {
+        "kind": "function"
+      },
+      "smallerEqNumber": {
+        "kind": "function"
+      },
+      "smallerNumber": {
         "kind": "function"
       },
       "sortFactories": {
         "kind": "function"
       },
       "splitNumber": {
+        "kind": "function"
+      },
+      "sqrtNumber": {
+        "kind": "function"
+      },
+      "squareNumber": {
         "kind": "function"
       },
       "squeeze": {
@@ -1746,8 +1983,20 @@
       "stripOptionalNotation": {
         "kind": "function"
       },
+      "subtractNumber": {
+        "kind": "function"
+      },
+      "tanNumber": {
+        "kind": "function"
+      },
       "tanh": {
         "kind": "function"
+      },
+      "tanhNumber": {
+        "kind": "function"
+      },
+      "tau": {
+        "kind": "number"
       },
       "toEngineering": {
         "kind": "function"
@@ -1785,6 +2034,15 @@
       "unaryCollectionCallback": {
         "kind": "function"
       },
+      "unaryMinusNumber": {
+        "kind": "function"
+      },
+      "unaryPlusNumber": {
+        "kind": "function"
+      },
+      "unequalNumber": {
+        "kind": "function"
+      },
       "unitDependencies": {
         "kind": "object"
       },
@@ -1810,6 +2068,9 @@
         "kind": "function"
       },
       "withPow2Scale": {
+        "kind": "function"
+      },
+      "xorNumber": {
         "kind": "function"
       }
     },

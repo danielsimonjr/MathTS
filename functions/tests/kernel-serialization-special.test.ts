@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import { workerKernel as builtWorkerKernel } from '@danielsimonjr/mathts-functions';
 import { airyAi, airyBi, betainc, normalCDF } from '../src/index.js';
 import { erfcScalar } from '../src/typed/special.js';
 import {
@@ -245,6 +246,11 @@ describe('kernels that reach the reflection of _lgamma match the scalar bit for 
     for (const x of [-1.5, -1.0000001, 0.25]) {
       expect(fn(x)).toBe(lgamma(x));
     }
+  });
+
+  it('preserves the sinPiScalar binding in the bundled beta worker', () => {
+    // A renamed import in a serialized caller cannot resolve the original declaration.
+    expect(evalKernel(builtWorkerKernel('beta', -0.5))(0.25)).toBe(beta(0.25, -0.5));
   });
 
   it('beta with b = -0.5 at a = 0.25', () => {

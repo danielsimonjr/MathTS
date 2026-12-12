@@ -21,7 +21,7 @@ import { logSinPiForReflection } from '../probability/log-sin-pi.js';
 import { mathTyped, Complex } from '@danielsimonjr/mathts-core';
 import type { BigNumber, Fraction } from '@danielsimonjr/mathts-core';
 import { factoryScope } from '../shared/scope.js';
-import { gammaG, gammaP } from '../plain/number/index.js';
+import { gammaG, gammaP } from '@danielsimonjr/mathts-core/internal';
 import { elementwiseUnaryDispatch } from '../wasm/elementwise/wasm-bridge.js';
 import { f64Unary } from './f64-kernels.js';
 import { kernelSource } from './parallel-map.js';

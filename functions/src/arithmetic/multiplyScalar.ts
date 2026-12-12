@@ -1,5 +1,5 @@
 import { factory } from '../utils/factory.js';
-import { multiplyNumber } from '../plain/number/index.js';
+import { multiplyNumber } from '@danielsimonjr/mathts-core/internal';
 import type { TypedFunction } from '../core/function/typed.js';
 
 // Type definitions for multiplyScalar

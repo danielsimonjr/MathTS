@@ -4,7 +4,7 @@
  */
 import { BigNumber, Complex, Fraction } from '@danielsimonjr/mathts-core';
 import { isInteger, isPowZeroAtInfinity } from '../utils/number.js';
-import { nthRootNumber, powNumber } from '../plain/number/index.js';
+import { nthRootNumber, powNumber } from '@danielsimonjr/mathts-core/internal';
 import { factoryScope } from '../shared/scope.js';
 import type { ConfigOptions } from '../shared/config.js';
 

@@ -6,7 +6,7 @@ import { createMatAlgo02xDS0 } from '../type/matrix/utils/matAlgo02xDS0.js';
 import { createMatAlgo06xS0S0 } from '../type/matrix/utils/matAlgo06xS0S0.js';
 import { createMatAlgo11xS0s } from '../type/matrix/utils/matAlgo11xS0s.js';
 import { createMatrixAlgorithmSuite } from '../type/matrix/utils/matrixAlgorithmSuite.js';
-import { nthRootNumber } from '../plain/number/index.js';
+import { nthRootNumber } from '@danielsimonjr/mathts-core/internal';
 
 // Type definitions for nthRoot
 interface BigNumberType {

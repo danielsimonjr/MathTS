@@ -59,7 +59,7 @@ import {
 } from './syntax-tree.js';
 import { closedFormRoots, snapRoot } from './closed-form-roots.js';
 import { coefficientTexts, renderPolynomial } from '../typed/render-polynomial.js';
-import { gcdNumber } from '../plain/number/arithmetic.js';
+import { gcdNumber } from '@danielsimonjr/mathts-core/internal';
 import { realRoots } from '../typed/real-roots.js';
 import { jetCoefficients, jetValueIsZero } from './taylor-jet.js';
 import {

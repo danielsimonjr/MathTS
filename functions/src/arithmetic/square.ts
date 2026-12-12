@@ -1,5 +1,5 @@
 import { factory } from '../utils/factory.js';
-import { squareNumber } from '../plain/number/index.js';
+import { squareNumber } from '@danielsimonjr/mathts-core/internal';
 import type { TypedFunction } from '../core/function/typed.js';
 
 // Type definitions for square
