@@ -1,6 +1,6 @@
 import { deepMap } from '../utils/collection.js';
 import { factory } from '../utils/factory.js';
-import { isNaNNumber } from '../plain/number/index.js';
+import { isNaNNumber } from '@danielsimonjr/mathts-core/internal';
 import type { TypedFunction } from '../core/function/typed.js';
 
 // Type definitions for isNaN

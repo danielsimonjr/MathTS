@@ -55,7 +55,7 @@ table here mirrors that file with prose.
 **What it covers:** every file under
 `functions/src/{arithmetic, algebra, bitwise, logical, relational,
 trigonometry, statistics, set, special, matrix, signal, combinatorics,
-complex, probability, string, geometry, unit, utils, plain, type,
+complex, probability, string, geometry, unit, utils, type,
 expression, error, numeric, core/function}/`.
 
 **Why it isn't direct-tested:** these are factory-pattern category
@@ -100,12 +100,13 @@ parse / compile / evaluate).
 
 ### `synced_core_helpers`
 
-**What it covers:** `core/src/{bignumber, function, types/matrix,
+**What it covers:** `core/src/{bignumber, function, kernels/number, types/matrix,
 types/unit}/**` plus the synced helpers at the `core/src/` root
 (`array.ts`, `customs.ts`, `emitter.ts`, `factory.ts`, `function.ts`,
 `is.ts`, `latex.ts`, `map.ts`, `number.ts`, `object.ts`,
 `optimizeCallback.ts`, `scope.ts`, `string.ts`, `create.ts`, and the
 type-definition wrappers under `core/src/types/`).
+The functions tests exercise number kernels through factories, typed dispatch and serialized workers.
 
 **Why it isn't direct-tested:** hand-ported analogues of mathjs's own
 utilities. Exercised through the active `core/src/numeric/` (`BigNumber`,

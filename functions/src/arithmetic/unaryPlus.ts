@@ -1,6 +1,6 @@
 import { factory } from '../utils/factory.js';
 import { deepMap } from '../utils/collection.js';
-import { unaryPlusNumber } from '../plain/number/index.js';
+import { unaryPlusNumber } from '@danielsimonjr/mathts-core/internal';
 import { safeNumberType } from '../utils/number.js';
 import type { TypedFunction } from '../core/function/typed.js';
 import type { ConfigOptions } from '../shared/config.js';

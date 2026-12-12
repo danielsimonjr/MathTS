@@ -3,7 +3,7 @@ import type { TypedFunction } from '../core/function/typed.js';
 import type { ConfigOptions } from '../shared/config.js';
 import type { Complex } from '../type/complex/Complex.js';
 import type { BigNumber } from '../type/bignumber/BigNumber.js';
-import { acscNumber } from '../plain/number/index.js';
+import { acscNumber } from '@danielsimonjr/mathts-core/internal';
 
 // Type definitions for acsc
 interface ComplexConstructor {

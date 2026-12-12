@@ -1,5 +1,5 @@
 import { factory } from '../utils/factory.js';
-import { subtractNumber } from '../plain/number/index.js';
+import { subtractNumber } from '@danielsimonjr/mathts-core/internal';
 import type { TypedFunction } from '../core/function/typed.js';
 
 // Type definitions for subtractScalar

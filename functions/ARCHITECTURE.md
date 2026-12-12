@@ -20,6 +20,8 @@ Every public export of `@danielsimonjr/mathts-functions` belongs to one declared
 | `src/support/`     | Non-mathematical support exports (`config-api`, `help`, `importFactory`, `utils/is`, `utils/matrix-predicates`, `WasmLoader`, error classes, `native-chain`, physical constants, `front-export`, `matrix-index-api`) and the expression entry points re-exported from `factories/evaluate` (`evaluate`, `parse`, `compile`, `parser`, ...).                           | `.` (`src/index.ts`)                                        |
 | `src/shared/`      | Internal infrastructure shared by both `typed/` and `factories/` (`scope`, `matrix-bridge`, `sparse-adapter`, `typed-bridge`, `config`).                                                                                                                                                                                                                              | Not publicly re-exported                                    |
 
+Shared number kernels live in `core/src/kernels/number/`. Factories, typed dispatch and worker kernels import them through `@danielsimonjr/mathts-core/internal`.
+
 ### Accepted decisions (2026-12-07)
 
 1. **Definition of typed:** A function belongs in `typed/` only if it is created with `mathTyped` (or a typed group) and dispatches on argument types. Plain functions over `number[]` / `Float64Array` belong in `native/`, not `typed/`.

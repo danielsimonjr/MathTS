@@ -2,7 +2,7 @@ import { factory } from '../utils/factory.js';
 import type { TypedFunction } from '../core/function/typed.js';
 import type { Complex } from '../type/complex/Complex.js';
 import type { BigNumber } from '../type/bignumber/BigNumber.js';
-import { asinhNumber } from '../plain/number/index.js';
+import { asinhNumber } from '@danielsimonjr/mathts-core/internal';
 
 const name = 'asinh';
 const dependencies = ['typed'];

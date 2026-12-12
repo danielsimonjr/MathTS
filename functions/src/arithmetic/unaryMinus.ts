@@ -1,6 +1,6 @@
 import { factory } from '../utils/factory.js';
 import { deepMap } from '../utils/collection.js';
-import { unaryMinusNumber } from '../plain/number/index.js';
+import { unaryMinusNumber } from '@danielsimonjr/mathts-core/internal';
 import type { TypedFunction } from '../core/function/typed.js';
 import type { ConfigOptions } from '../shared/config.js';
 

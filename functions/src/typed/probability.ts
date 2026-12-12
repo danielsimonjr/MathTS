@@ -30,9 +30,13 @@
  */
 
 import { boxForScalarConversion } from '../shared/sparse-adapter.js';
-import { unaryCollectionCallback } from '@danielsimonjr/mathts-core/internal';
+import {
+  bigintToNumber,
+  gammaNumber,
+  product,
+  unaryCollectionCallback,
+} from '@danielsimonjr/mathts-core/internal';
 import { mathTyped, BigNumber, isBigNumber } from '@danielsimonjr/mathts-core';
-import { bigintToNumber } from '@danielsimonjr/mathts-core/internal';
 import { Fraction } from '@danielsimonjr/mathts-core';
 import { factorySignatures } from './factory-signatures.js';
 import {
@@ -47,8 +51,6 @@ import { assertAllocSize, assertLoopOrder, dimensionNumber } from '../utils/limi
 import { binomialBigInt, rangeProductBigInt } from '../probability/bigint-binomial.js';
 import { binomialLoop, roundedLoop } from '../probability/rounded-loop.js';
 import { activeRng, seedProcessRng } from '../probability/util/live-rng.js';
-import { gammaNumber } from '../plain/number/probability.js';
-import { product } from '../utils/product.js';
 import { denseOfSize, sparseOfSize } from '../shared/matrix-bridge.js';
 import {
   DenseMatrix,

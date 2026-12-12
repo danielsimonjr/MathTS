@@ -8,7 +8,7 @@ import { factory } from '../utils/factory.js';
 import { createMatrixAlgorithmSuite } from '../type/matrix/utils/matrixAlgorithmSuite.js';
 import { createMatAlgo15xAs } from '../type/matrix/utils/matAlgo15xAs.js';
 import { clone, deepMap } from '../utils/array.js';
-import { leftShiftNumber } from '../plain/number/index.js';
+import { leftShiftNumber } from '@danielsimonjr/mathts-core/internal';
 import { leftShiftBigNumber } from '../utils/bignumber/bitwise.js';
 import type { BigNumber } from '../type/bignumber/BigNumber.js';
 import type { TypedFunction } from '../core/function/typed.js';

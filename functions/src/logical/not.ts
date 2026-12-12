@@ -1,6 +1,6 @@
 import { deepMap } from '../utils/collection.js';
 import { factory } from '../utils/factory.js';
-import { notNumber } from '../plain/number/index.js';
+import { notNumber } from '@danielsimonjr/mathts-core/internal';
 import type { TypedFunction } from '../core/function/typed.js';
 
 // Type definitions for logical not operation

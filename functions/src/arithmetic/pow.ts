@@ -2,12 +2,11 @@ import { factory } from '../utils/factory.js';
 import { isInteger, isPowZeroAtInfinity } from '../utils/number.js';
 import { fractionNumDen } from './fraction-num.js';
 import { arraySize as size } from '../utils/array.js';
-import { powNumber } from '../plain/number/index.js';
+import { notSquareError, powNumber } from '@danielsimonjr/mathts-core/internal';
 import type { TypedFunction } from '../core/function/typed.js';
 import type { ConfigOptions } from '../shared/config.js';
 import { Fraction, rationalPow, type BigNumber } from '@danielsimonjr/mathts-core';
 import { powBigNumberWith } from '../typed/complex-promotion.js';
-import { notSquareError } from '@danielsimonjr/mathts-core/internal';
 
 // Type definitions for pow
 interface BigNumberType {

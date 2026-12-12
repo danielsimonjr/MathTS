@@ -1,8 +1,6 @@
-/* eslint-disable no-loss-of-precision */
-
-import { isInteger } from '../../utils/number.js';
-import { product } from '../../utils/product.js';
-import { sinPiScalar } from '../../wasm/special/scalars.js';
+import { isInteger } from '../../number.js';
+import { product } from './product.js';
+import { sinPiScalar } from './trigonometry.js';
 
 /**
  * Return the gamma function of `n`.
@@ -65,31 +63,29 @@ export function gammaNumber(n: number): number {
   const t = n + gammaG + 0.5;
   return Math.sqrt(2 * Math.PI) * Math.pow(t, n + 0.5) * Math.exp(-t) * x;
 }
-gammaNumber.signature = 'number';
 
 // TODO: comment on the variables g and p
 
 export const gammaG: number = 4.7421875;
 
 export const gammaP: number[] = [
-  0.99999999999999709182, 57.156235665862923517, -59.597960355475491248, 14.136097974741747174,
-  -0.49191381609762019978, 0.33994649984811888699e-4, 0.46523628927048575665e-4,
-  -0.98374475304879564677e-4, 0.15808870322491248884e-3, -0.21026444172410488319e-3,
-  0.2174396181152126432e-3, -0.16431810653676389022e-3, 0.84418223983852743293e-4,
-  -0.2619083840158140867e-4, 0.36899182659531622704e-5,
+  0.9999999999999971, 57.15623566586292, -59.59796035547549, 14.136097974741746,
+  -0.4919138160976202, 0.00003399464998481189, 0.00004652362892704858, -0.00009837447530487956,
+  0.0001580887032249125, -0.00021026444172410488, 0.00021743961811521265, -0.0001643181065367639,
+  0.00008441822398385275, -0.000026190838401581408, 0.0000036899182659531625,
 ];
 
 // lgamma implementation ref: https://mrob.com/pub/ries/lanczos-gamma.html#code
 
 // log(2 * pi) / 2
-export const lnSqrt2PI: number = 0.91893853320467274178;
+export const lnSqrt2PI: number = 0.9189385332046728;
 
 export const lgammaG: number = 5; // Lanczos parameter "g"
 export const lgammaN: number = 7; // Range of coefficients "n"
 
 export const lgammaSeries: number[] = [
-  1.000000000190015, 76.18009172947146, -86.50532032941677, 24.01409824083091, -1.231739572450155,
-  0.1208650973866179e-2, -0.5395239384953e-5,
+  1.000000000190015, 76.18009172947146, -86.50532032941678, 24.01409824083091, -1.231739572450155,
+  0.001208650973866179, -0.000005395239384953,
 ];
 
 /**
@@ -128,4 +124,3 @@ export function lgammaNumber(n: number): number {
 
   return lnSqrt2PI + (n + 0.5) * Math.log(base) - base + Math.log(sum);
 }
-lgammaNumber.signature = 'number';

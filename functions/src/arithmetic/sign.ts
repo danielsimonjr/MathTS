@@ -1,6 +1,6 @@
 import { factory } from '../utils/factory.js';
 import { deepMap } from '../utils/collection.js';
-import { signNumber } from '../plain/number/index.js';
+import { signNumber } from '@danielsimonjr/mathts-core/internal';
 import type { TypedFunction } from '../core/function/typed.js';
 
 // Type definitions for sign

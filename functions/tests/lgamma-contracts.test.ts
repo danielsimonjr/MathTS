@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { lgamma } from '../src/typed/special.js';
-import { lgammaNumber } from '../src/plain/number/probability.js';
+import { lgammaNumber } from '@danielsimonjr/mathts-core/internal';
 import { _lgamma } from '../src/wasm/special/scalars.js';
 
 describe('log-gamma contracts (_lgamma vs lgammaNumber)', () => {

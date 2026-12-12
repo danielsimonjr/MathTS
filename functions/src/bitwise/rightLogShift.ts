@@ -7,7 +7,7 @@ import { createMatAlgo09xS0Sf } from '../type/matrix/utils/matAlgo09xS0Sf.js';
 import { isBigNumber } from '../utils/is.js';
 import { factory } from '../utils/factory.js';
 import { createMatrixAlgorithmSuite } from '../type/matrix/utils/matrixAlgorithmSuite.js';
-import { rightLogShiftNumber } from '../plain/number/index.js';
+import { rightLogShiftNumber } from '@danielsimonjr/mathts-core/internal';
 import { createMatAlgo15xAs } from '../type/matrix/utils/matAlgo15xAs.js';
 import { deepMap } from '../utils/array.js';
 import type { TypedFunction } from '../core/function/typed.js';

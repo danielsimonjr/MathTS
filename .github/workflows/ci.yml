@@ -172,6 +172,11 @@ jobs:
           node --test tools/test/classify-pr-changes.test.mjs
           node --test tools/test/docs-only-ci-guard.test.mjs
 
+      - name: Tracked directory layout
+        run: |
+          node --test tools/test/check-layout.test.mjs
+          node tools/test/check-layout.mjs
+
       # The dependency-graph reports in docs/Architecture are generated and not committed
       # (.gitignore names them), so a clean checkout has none of them. This step writes them and
       # holds two gates that read them: the file census (`docs:deps` fails when a tracked .ts is

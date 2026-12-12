@@ -264,7 +264,7 @@ special functions. The largest package (478 src files).
 ```typescript
 // Single active graph reachable from src/index.ts, in three layers:
 //   typed/       parallel-first typed implementations (arithmetic, trigonometry, statistics, signal, cas)
-//   factories/   activated mathjs-derived factory functions (algebra, type, utils, plain, …)
+//   factories/   activated mathjs-derived factory functions (algebra, type, utils, …) using core/src/kernels/number
 //   wasm/        JS-side *Dispatch bridges + WasmLoader (backend is assembly/src)
 //                bridges/common.ts: asReadReturned / withAsTyped (f64 id 5, 8 B; i32 id 6, 4 B;
 //                finally asUnpin + heap_reset). poly chebBasisRow / legendreBasisRow also

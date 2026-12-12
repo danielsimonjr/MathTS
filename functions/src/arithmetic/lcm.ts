@@ -6,7 +6,7 @@ import { createMatAlgo02xDS0 } from '../type/matrix/utils/matAlgo02xDS0.js';
 import { createMatAlgo06xS0S0 } from '../type/matrix/utils/matAlgo06xS0S0.js';
 import { createMatAlgo11xS0s } from '../type/matrix/utils/matAlgo11xS0s.js';
 import { createMatrixAlgorithmSuite } from '../type/matrix/utils/matrixAlgorithmSuite.js';
-import { lcmNumber } from '../plain/number/index.js';
+import { lcmNumber } from '@danielsimonjr/mathts-core/internal';
 import { atWorkPrecision, type PrecisionClass } from '../utils/bignumber/work-precision.js';
 
 // Type definitions for lcm

@@ -53,7 +53,7 @@ What remains in `functions/src/` is **all reachable from
 - ✅ `typed/` (typed-dispatch impls) + `typed/cas.ts`
 - ✅ `factories/` — **activated** mathjs leaf factories, re-exported from
   `index.ts` (these import the surviving category dirs `arithmetic/`, `algebra/`,
-  `type/`, `utils/`, `plain/`, … — those are now ACTIVE, edit them normally)
+  `type/`, `utils/`, … — those are now ACTIVE, edit them normally)
 - ✅ `wasm/` bridges (`*Dispatch`, `WasmLoader`, `integrity`) + the wired
   expression evaluator `factories/evaluate.ts` (`evaluate` / `compileExpr` /
   `parse`, backed by the `expression` package)

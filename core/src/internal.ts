@@ -299,3 +299,5 @@ export {
   ROUND_DECIMALS_NOT_INTEGER,
   roundBigNumberDecimals,
 } from './arithmetic/round-bignumber.js';
+
+export * from './kernels/number/index.js';

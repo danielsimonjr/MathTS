@@ -1,6 +1,6 @@
 import { deepMap } from '../utils/collection.js';
 import { factory } from '../utils/factory.js';
-import { isNegativeNumber } from '../plain/number/index.js';
+import { isNegativeNumber } from '@danielsimonjr/mathts-core/internal';
 import { nearlyEqual as bigNearlyEqual } from '../utils/bignumber/nearlyEqual.js';
 import { nearlyEqual } from '../utils/number.js';
 import type { TypedFunction } from '../core/function/typed.js';

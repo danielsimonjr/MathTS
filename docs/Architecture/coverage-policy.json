@@ -25,7 +25,6 @@
         "functions/src/geometry/",
         "functions/src/unit/",
         "functions/src/utils/",
-        "functions/src/plain/",
         "functions/src/type/",
         "functions/src/expression/",
         "functions/src/error/",
@@ -59,8 +58,8 @@
     },
     "synced_core_helpers": {
       "label": "Synced helpers in core/src/",
-      "rationale": "Hand-ported analogues of mathjs utils that share the same factory pattern. Exercised through core/src/{numeric,typed,factory}/ which DO have direct tests.",
-      "pathPrefixes": ["core/src/types/matrix/"],
+      "rationale": "Hand-ported analogues of mathjs utils that share the same factory pattern. Core tests exercise numeric, typed and factory helpers. Functions tests exercise number kernels through dispatch, factories and serialized workers.",
+      "pathPrefixes": ["core/src/types/matrix/", "core/src/kernels/number/"],
       "exactPaths": [
         "core/src/factory.ts",
         "core/src/is.ts",

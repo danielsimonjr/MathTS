@@ -22,5 +22,7 @@ export default defineConfig({
   outputOptions: { comments: { legal: true, annotation: true, jsdoc: false } },
   clean: true,
   sourcemap: true,
+  // Compact whitespace while preserving function names used by serialized worker kernels.
+  minify: { compress: false, mangle: false, codegen: { legalComments: 'inline' } },
   define: { __PKG_VERSION__: JSON.stringify(version) },
 });

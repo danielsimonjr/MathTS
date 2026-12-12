@@ -559,7 +559,7 @@
     {
       "names": ["e", "pi", "phi", "tau"],
       "filesGlob": ["compat/src/shims.ts"],
-      "reason": "trivial mathematical constants (Math.PI / Math.E / 2\u03c0 / golden ratio): compat/src/shims.ts's public copies vs functions/src/plain/number/constants.ts's plain-number internal copies (left canonical; not re-exported from the functions index). Pinned to closed-form oracles in compat/tests/parity-oracle.test.ts. 2026-07 dedup campaign, closing tail slice."
+      "reason": "trivial mathematical constants (Math.PI / Math.E / 2\u03c0 / golden ratio): compat/src/shims.ts's public copies vs core/src/kernels/number/constants.ts's plain-number internal copies (left canonical; not re-exported from the functions index). Pinned to closed-form oracles in compat/tests/parity-oracle.test.ts. 2026-07 dedup campaign, closing tail slice."
     },
     {
       "names": ["fft", "ifft"],
