@@ -123,6 +123,8 @@ export * from './hypothesis.js';
 // was unreachable (this barrel's `export *` collision + explicit override made
 // matrix-ops' `cond` win) and had no internal caller.
 export * from './matrix-ops.js';
+// The public `expm` is the native `matrixExpm` (B2).
+export { matrixExpm as expm } from './matrix-ops.js';
 
 // WebGPU-accelerated matrix operations (gpuMatmul, gpuAdd, gpuTranspose, gpuScale)
 export * from './gpu.js';
