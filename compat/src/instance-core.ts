@@ -262,6 +262,11 @@ interface MathInstanceOverrides {
   lup: typeof import('./mathjs-linalg/named.js').lup;
   slu: typeof import('./mathjs-linalg/named.js').slu;
   qr: typeof import('./mathjs-linalg/named.js').qr;
+  lsolve: import('./mathjs-linalg/named.js').CompatTriangularSolve;
+  usolve: import('./mathjs-linalg/named.js').CompatTriangularSolve;
+  lsolveAll: import('./mathjs-linalg/named.js').CompatTriangularSolveAll;
+  usolveAll: import('./mathjs-linalg/named.js').CompatTriangularSolveAll;
+  lusolve: import('./mathjs-linalg/named.js').CompatLusolve;
   schur: typeof import('./mathjs-linalg/named.js').schur & typeof mathFunctions.schur;
 
   rotationMatrix: import('./collection-types.js').CompatRotationMatrix;
