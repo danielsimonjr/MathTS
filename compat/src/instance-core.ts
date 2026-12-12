@@ -323,7 +323,7 @@ interface MathInstanceOverrides {
   replacer: (key: string, value: unknown) => unknown;
   subset: (...args: unknown[]) => unknown;
   unit: CompatUnitFunction;
-  rationalize: import('./expression-types.js').CompatRationalize & typeof mathFunctions.rationalize;
+  rationalize: import('./expression-types.js').CompatRationalize;
   splitUnit: import('./expression-types.js').CompatSplitUnit & typeof mathFunctions.splitUnit;
   xgcd: NamedXgcd;
   /** The type name of any value. */

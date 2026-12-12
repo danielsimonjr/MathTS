@@ -19,3 +19,8 @@ export const direct: Fraction = math.fraction('3', 2);
 export const details: string[] = math.rationalize('x/2+1', true).variables;
 export const scoped: MathNode = math.rationalize('x/2+1', { x: 1 });
 export const split: Unit[] = math.splitUnit(math.unit('1.5 ft'), ['ft', 'inch']);
+
+// A boolean `detailed` that is not a literal types as the union (review F1).
+declare const flag: boolean;
+const either: MathNode | { variables: string[] } = math.rationalize('x', {}, flag);
+void either;

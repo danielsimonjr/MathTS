@@ -22,3 +22,13 @@ Type probes (strict NodeNext, `tsc --ignoreConfig`): `fraction(3,'2')`, `splitUn
 
 No gap against mathjs behaviour found; strict fixture remainder (68 vs 8) and the 15 `*Ctor`
 aliases stay open as recorded by the coder.
+
+## Review resolution (pass 3)
+
+- F1: **Fixed.** Root cause: `rationalize` on the instance was `CompatRationalize & typeof
+mathFunctions.rationalize`, so a call no `CompatRationalize` overload matched fell through
+  to the untyped native member. The intersection is removed and `CompatRationalize` gains a
+  non-literal-`boolean` `detailed` overload returning `MathNode | RationalizeDetails`
+  (mathjs 15.3.0 accepts that call shape too). `rationalize(s, true, true)` now types as that
+  union instead of `unknown`; a `boolean` variable `detailed` is pinned in
+  `compat/tests/symbolic-unit-chain-2484-s18-type-consumer.mts`. Strict fixture: 68 (unchanged).

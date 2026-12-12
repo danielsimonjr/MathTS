@@ -424,6 +424,11 @@ export interface CompatRationalize {
     optional?: Record<string, unknown> | boolean,
     detailed?: false
   ): MathNode;
+  (
+    expr: MathNode | string,
+    optional?: Record<string, unknown> | boolean,
+    detailed?: boolean
+  ): MathNode | RationalizeDetails;
 }
 
 /** mathjs 15.3.0 `splitUnit`: the unit split over the given parts. */
