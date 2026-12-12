@@ -1,3 +1,14 @@
+/**
+ * mathjs 15.3.0 `solveODE` (RK23 / RK45 with mathjs step control) for the compat instance.
+ *
+ * #2669 class: differs by design. Measured 2026-12-11 against the native `solveODE` of
+ * `@danielsimonjr/mathts-functions` over 302 cases (five scalar and vector right-hand sides,
+ * five spans including a reversed one, RK23/RK45, tol, firstStep, maxStep, minStep, maxIter
+ * and the option errors): 225 differ. Native picks its own first step and step control (so
+ * every `t` grid differs), counts `maxIter` as accepted steps and throws its own text, and
+ * lists more methods in the unknown-method error. The port stays;
+ * `compat/tests/solveode-oracle-2669.test.ts` pins it to mathjs and pins those differences.
+ */
 import * as mathFunctions from '@danielsimonjr/mathts-functions';
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
 import { withMathjsDispatchOrder, type DispatchRegistry } from './mathjs-dispatch-order.js';
