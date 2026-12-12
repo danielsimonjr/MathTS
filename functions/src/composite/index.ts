@@ -66,15 +66,6 @@ export {
 export { orth } from './linalg-svd-extra.js';
 export type { OrthOptions } from './linalg-svd-extra.js';
 
-// Gap-analysis Wave D — named optimizers + nonlinear least squares.
-export { nelderMead, gradientDescent, levenbergMarquardt } from './optimization-extra.js';
-export type {
-  OptimizeResult,
-  LMResult,
-  LMOptions,
-  NelderMeadOptions,
-} from './optimization-extra.js';
-
 // Gap-analysis Wave D — clustering (kmeans + spectral, reuse laplacianMatrix + eigs).
 export { kmeans, spectralClustering } from './clustering-extra.js';
 export type { KMeansResult } from './clustering-extra.js';

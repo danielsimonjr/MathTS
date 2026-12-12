@@ -1,17 +1,15 @@
 /**
  * Named optimizers (Wave D / remaining). Derivative-free simplex (`nelderMead`;
  * `minimize` is the absolute-step wrapper), gradient descent, and Levenberg–Marquardt
- * nonlinear least squares. LM reuses the matrix `inv` for the normal-equations solve
- * rather than re-implementing elimination.
+ * nonlinear least squares. LM solves the damped normal equations with the pivoted
+ * elimination that `linsolve` uses (`solve-pivoted.ts`).
  */
-import { hypotList } from '../utils/hypot-list.js';
+import { hypotList } from '../../utils/hypot-list.js';
 import { pairwiseDot } from '@danielsimonjr/mathts-core';
-import { inv as _invRaw } from '../factories/index.js';
-import { centralDifferenceGradient, numericJacobian } from '../native/numeric/numeric-jacobian.js';
+import { solvePivoted } from './solve-pivoted.js';
+import { centralDifferenceGradient, numericJacobian } from './numeric-jacobian.js';
 
-import { vectorCoordinates, type VectorMatrix } from '../typed/number-matrix.js';
-
-const _inv = _invRaw as unknown as (m: number[][]) => number[][];
+import { vectorCoordinates, type VectorMatrix } from '../../typed/number-matrix.js';
 
 /**
  * Result of `nelderMead` and `gradientDescent`: the best point `x`,
@@ -187,7 +185,7 @@ export interface LMOptions {
  * Levenberg–Marquardt nonlinear least squares: minimize ½‖r(x)‖² for a vector
  * residual `r`. Uses `opts.jacobian` when provided, otherwise a forward-difference
  * {@link numericJacobian} (`h = 1e-7`). Damped normal equations `(JᵀJ + λI)δ = Jᵀr`
- * solved via the matrix `inv`. Mirrors `scipy.optimize.least_squares(method='lm')`.
+ * solved by pivoted Gaussian elimination. Mirrors `scipy.optimize.least_squares(method='lm')`.
  */
 export function levenbergMarquardt(
   residual: (x: number[]) => number[],
@@ -240,14 +238,17 @@ export function levenbergMarquardt(
     const A = JtJ.map((row, a) => row.map((v, b) => v + (a === b ? lambda * JtJ[a][a] : 0)));
     let delta: number[];
     try {
-      const Ainv = _inv(A);
-      delta = Ainv.map((row) => row.reduce((s, v, k) => s - v * Jtr[k], 0));
+      delta = solvePivoted(
+        A,
+        Jtr.map((v) => -v),
+        0
+      );
     } catch (e) {
       // A singular damped normal-equations matrix is the one expected failure —
       // bumping λ adds to the diagonal and restores invertibility. Any OTHER error
       // must not be silently retried as "bump λ"; re-throw it so a real bug surfaces
       // instead of being reported as converged:false. (A is always square/numeric, so
-      // in practice only the singular case reaches here — matches inv.ts's own guard.)
+      // in practice only the singular case reaches here — matches solvePivoted's exact-zero pivot test.)
       if (e instanceof Error && /determinant is zero|singular|zero pivot/i.test(e.message)) {
         lambda *= 10;
         continue;
