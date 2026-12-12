@@ -6,13 +6,8 @@ import { FRACTION_TO_BIGNUMBER_ERROR } from './fraction-conversion-diagnostic.js
  */
 import { setFunctionMetadata, withTypedSurface } from './function-metadata.js';
 import type { TypedFunction } from '@danielsimonjr/mathts-core';
-import { isMatrix } from '@danielsimonjr/mathts-core';
-import { deepMap } from '@danielsimonjr/mathts-core/internal';
+import { deepMap, isCollection } from '@danielsimonjr/mathts-core/internal';
 import { isMathjsFraction, type MathjsFraction } from './mathjs-fraction-class.js';
-
-function isCollection(value: unknown): boolean {
-  return Array.isArray(value) || isMatrix(value);
-}
 
 function bigintField(value: unknown): bigint {
   return typeof value === 'bigint' ? value : BigInt(value as number | string);

@@ -17,8 +17,20 @@ import {
 import { compatJsonTag } from './json-type-key.js';
 import { compatComplexPow } from './mathjs-compat-pow.js';
 
-import { complexJsDirectTrig } from './complex-trig-signatures.js';
-import { complexJsAsinh } from './complex-js-inverse-hyperbolic.js';
+import { COMPLEX_JS_TRIG } from './complex-js-trig.js';
+import {
+  complexJsAcosh,
+  complexJsAcoth,
+  complexJsAcsc,
+  complexJsAcsch,
+  complexJsAsec,
+  complexJsAsech,
+  complexJsAsinh,
+  complexJsAtanh,
+  complexJsLog,
+  complexJsSqrt,
+  hypotComplexJs,
+} from './complex-js-inverse-hyperbolic.js';
 
 type ComplexFormatOptions =
   number | { precision?: number | { toNumber(): number } } | null | undefined;
@@ -126,24 +138,68 @@ export class CompatComplexBase extends CoreComplex {
     return new CompatComplexBase(json.re, json.im);
   }
 
-  override asinh(): CoreComplex {
-    return compatResult(complexJsAsinh(this));
+  /**
+   * #2669 complex row: the core kernels of `abs`, `sign`, `sqrt`, `exp` and `log` keep
+   * IEEE signed zeros and scale tiny parts; complex.js 2.4.2 (mathjs 15.3.0) does not
+   * (`sqrt(-0)` is `-0`, `exp`/`log` of `x - 0i` give `+0i`, `abs(1e-300i)` is 0).
+   * Differs by design; pinned by `tests/complex-oracle-2669.test.ts`.
+   */
+  override abs(): number {
+    return hypotComplexJs(this.re, this.im);
   }
 
-  override sin(): CoreComplex {
-    return compatResult(complexJsDirectTrig.sin(this));
+  override sign(): CoreComplex {
+    const abs = this.abs();
+    return new CompatComplexBase(this.re / abs, this.im / abs);
   }
 
-  override cos(): CoreComplex {
-    return compatResult(complexJsDirectTrig.cos(this));
+  override sqrt(): CoreComplex {
+    const root = complexJsSqrt(this.re, this.im);
+    return new CompatComplexBase(root.re, root.im);
   }
 
-  override sinh(): CoreComplex {
-    return compatResult(complexJsDirectTrig.sinh(this));
+  override exp(): CoreComplex {
+    const er = Math.exp(this.re);
+    if (this.im === 0) return new CompatComplexBase(er, 0);
+    return new CompatComplexBase(er * Math.cos(this.im), er * Math.sin(this.im));
   }
 
-  override cosh(): CoreComplex {
-    return compatResult(complexJsDirectTrig.cosh(this));
+  override log(): CoreComplex {
+    const value = complexJsLog(this.re, this.im);
+    return new CompatComplexBase(value.re, value.im);
+  }
+
+  /** complex.js 2.4.2 `expm1`: `expm1(a)·cos(b) + cosm1(b)`, `exp(a)·sin(b)`. */
+  override expm1(): CoreComplex {
+    return new CompatComplexBase(
+      Math.expm1(this.re) * Math.cos(this.im) + cosm1(this.im),
+      Math.exp(this.re) * Math.sin(this.im)
+    );
+  }
+
+  /** complex.js `inverse`: 1/0 is the point at infinity, 1/∞ is zero. */
+  override inverse(): CoreComplex {
+    if (this.re === 0 && this.im === 0) return CompatComplexBase.INFINITY;
+    if (this.isInfinite()) return CompatComplexBase.ZERO;
+    const d = this.re * this.re + this.im * this.im;
+    return new CompatComplexBase(this.re / d, -this.im / d);
+  }
+
+  /** complex.js `isInfinite`: not finite, so a NaN part counts as infinite. */
+  override isInfinite(): boolean {
+    return !(isFinite(this.re) && isFinite(this.im));
+  }
+
+  /** mathjs `_cbrtComplex`: `cbrt(|z|) · exp(i·arg(z)/3)` with complex.js `mul`/`exp`. */
+  override cbrt(): CoreComplex {
+    return this.cbrtRoots()[0];
+  }
+
+  override cbrtRoots(): [CoreComplex, CoreComplex, CoreComplex] {
+    const r = new CompatComplexBase(Math.cbrt(this.abs()), 0);
+    const root = (k: number) =>
+      r.multiply(new CompatComplexBase(0, this.arg() / 3 + (k * Math.PI * 2) / 3).exp());
+    return [root(0), root(1), root(-1)];
   }
 
   // complex.js arithmetic of two Complex values (#1589, #1787): a non-finite operand is
@@ -193,6 +249,30 @@ export class CompatComplexBase extends CoreComplex {
 }
 
 type ComplexOperand = Parameters<CoreComplex['add']>[0];
+
+/** complex.js 2.4.2 `cosm1`: `cos(x) - 1`, a Taylor polynomial for |x| <= π/4. */
+function cosm1(x: number): number {
+  if (Math.abs(x) > Math.PI / 4) return Math.cos(x) - 1;
+  const xx = x * x;
+  let p = xx / 20922789888000 - 1 / 87178291200;
+  for (const c of [1 / 479001600, -1 / 3628800, 1 / 40320, -1 / 720, 1 / 24, -1 / 2]) {
+    p = xx * p + c;
+  }
+  return xx * p;
+}
+
+/** complex.js formulas for the trig prototype methods (#2669); core kernels differ. */
+const COMPLEX_JS_METHODS: Record<string, (z: CoreComplex) => CoreComplex> = {
+  ...COMPLEX_JS_TRIG,
+  asinh: complexJsAsinh,
+  asec: complexJsAsec,
+  acsc: complexJsAcsc,
+  acosh: complexJsAcosh,
+  atanh: complexJsAtanh,
+  acoth: complexJsAcoth,
+  acsch: complexJsAcsch,
+  asech: complexJsAsech,
+};
 
 function compatResult(value: CoreComplex): CoreComplex {
   return Object.getPrototypeOf(value) === CompatComplexBase.prototype
@@ -302,10 +382,11 @@ for (const name of Object.getOwnPropertyNames(CoreComplex.prototype)) {
   const descriptor = Object.getOwnPropertyDescriptor(CoreComplex.prototype, name);
   const method = descriptor?.value;
   if (typeof method !== 'function') continue;
+  const formula = Object.hasOwn(COMPLEX_JS_METHODS, name) ? COMPLEX_JS_METHODS[name] : null;
   Object.defineProperty(CompatComplexBase.prototype, name, {
     ...descriptor,
     value(this: CompatComplexBase, ...args: unknown[]) {
-      return toCompatComplex(Reflect.apply(method, this, args));
+      return toCompatComplex(formula ? formula(this) : Reflect.apply(method, this, args));
     },
   });
 }
