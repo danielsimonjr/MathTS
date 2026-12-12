@@ -353,6 +353,7 @@ interface MathInstanceOverrides {
   cube: Arithmetic.CompatCube;
   cbrt: Arithmetic.CompatCbrt;
   log: Arithmetic.CompatLog;
+  nthRoots: typeof namedCompatNthRoots;
 
   // Trigonometry
   sin: PublicSin;

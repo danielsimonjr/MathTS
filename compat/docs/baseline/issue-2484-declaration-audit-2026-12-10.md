@@ -248,3 +248,11 @@ Measured on `origin/main` `11d3c2db1` after `bun run build` (**85**) and on the 
 - Runtime probe (identical for `mathjs` and `compat`, `/tmp` scratch, `typeOf` and `format` of each result): `divide(3 m, 1 m)` number 3; `divide(2 m, 6)` Unit; `divide(6, 2 s)` Unit `3 Hz`; `divide([1,2,3], 6)` Array; `divide(matrix, 2)` DenseMatrix; `dotDivide`/`dotMultiply` of number, BigNumber, Fraction, Unit with number (both orders), array with number, array with array, matrix with number/matrix/array give number, BigNumber, Fraction, Unit, Array, Array, DenseMatrix; `dotPow(-8, 1/3)` Complex `1 + 1.732050807568877i`; `dotPow(2, 2 m)` throws in both.
 - Runtime difference seen again (section 14, not in scope): `unit('furlong')` exists only in compat.
 - Pinned by `compat/tests/divide-elementwise-2484-s15.test.ts` (result kinds of both runtimes, the strict NodeNext consumer fixture `divide-elementwise-2484-s15-type-consumer.mts`, and six rejected lines in `divide-elementwise-2484-s15-invalid.mts`).
+
+## 16. Slice 16: `nthRoots` returns `Complex[]` (2026-12-12)
+
+Measured on `origin/main` `1dce02613` after `bun run build` (**76**) and on the slice branch after `bunx turbo build --filter=@danielsimonjr/mathts-compat` (**75**), same fixture and `tsc` as section 2. Pinned mathjs itself: 8 (unchanged). Removed: fixture line 985 (`chain(1).nthRoots(5)` asserted as `MathJsChain<Array<Complex>>`); `TS2554` 23 -> 22; no new diagnostic.
+
+- `compat/src/complex-results.ts`: `CompatNthRoots` (`number | string | BigNumber | Fraction | Complex`, optional `number` root, gives core `Complex[]`), intersected with the previous typed-function type, used by `MathJsInstance` (`instance-core.ts`) and the named export. Before, the member returned `unknown`.
+- Runtime probe (identical for `mathjs` and `compat`): `nthRoots(8, 3)`, `nthRoots(bignumber(8), 3)`, `nthRoots(fraction(1, 4), 2)`, `nthRoots('16', 4)` and `nthRoots(complex(1, 1))` each return an array of Complex values; `nthRoots([1], 2)` throws in both.
+- Pinned by `compat/tests/nth-roots-2484-s16.test.ts` (result kinds of both runtimes, the strict NodeNext consumer fixture `nth-roots-2484-s16-type-consumer.mts`, and three rejected lines in `nth-roots-2484-s16-invalid.mts`).
