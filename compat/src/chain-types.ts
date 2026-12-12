@@ -185,6 +185,19 @@ type NumberBinaryMethod = 'add' | 'divide' | 'mod' | 'multiply' | 'subtract';
 /** Both runtimes throw when these chain methods get an argument (mathjs declares none). */
 type ArgumentlessMethod = 'index';
 
+/**
+ * `pickRandom` on a held array: one element with no count, an array of elements
+ * with a count (both runtimes; `chain([1, 2, 3]).pickRandom(2)` holds `[x, y]`).
+ */
+type PickRandomChainMethod = {
+  <Element>(this: { done(): readonly Element[] }): MathJsChain<Element>;
+  <Element>(
+    this: { done(): readonly Element[] },
+    count: number,
+    weights?: readonly number[]
+  ): MathJsChain<Element[]>;
+};
+
 /** `numeric(value, outputType)` result per output type (both runtimes). */
 type NumericOutput = { number: number; bigint: bigint; BigNumber: BigNumber; Fraction: Fraction };
 
@@ -204,11 +217,13 @@ type DeclaredChainMethod<K> = K extends 'format'
         ) => MathJsChain<NumericOutput[Output]>
       : K extends 'clone'
         ? <Held>(this: { done(): Held }) => MathJsChain<Held>
-        : K extends NumberPreservingMethod
-          ? (this: { done(): number }, ...args: number[]) => MathJsChain<number>
-          : K extends NumberBinaryMethod
-            ? (this: { done(): number }, first: number, ...rest: number[]) => MathJsChain<number>
-            : unknown;
+        : K extends 'pickRandom'
+          ? PickRandomChainMethod
+          : K extends NumberPreservingMethod
+            ? (this: { done(): number }, ...args: number[]) => MathJsChain<number>
+            : K extends NumberBinaryMethod
+              ? (this: { done(): number }, first: number, ...rest: number[]) => MathJsChain<number>
+              : unknown;
 
 /**
  * Every instance function as a chain method, as mathjs declares `MathJsChain`:

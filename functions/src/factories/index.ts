@@ -2447,8 +2447,10 @@ export const number = coreTyped('number', numberSignatures() as never) as unknow
 
 /** Convert a value to a string, as mathjs `string` does. An array or a matrix converts element-wise. */
 export function string(x: DenseMatrix | SparseMatrix | BridgeMatrix): BridgeMatrix;
-export function string(x?: unknown): string;
+export function string(x: readonly (readonly (readonly unknown[])[])[]): string[][][];
+export function string(x: readonly (readonly unknown[])[]): string[][];
 export function string(x: readonly unknown[]): string[];
+export function string(x?: unknown): string;
 export function string(x?: unknown): unknown {
   if (x === undefined) return '';
   const mapped = mapCollection(boxForScalarConversion(x), (v) => string(v));
