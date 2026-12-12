@@ -12,10 +12,15 @@ import { Complex } from '@danielsimonjr/mathts-core';
 import { numberVector } from '../../typed/number-matrix.js';
 import { assertAllocSize, assertLoopOrder } from '../../utils/limits.js';
 
+/** A real coefficient or sample vector. */
 export type Vec = readonly number[] | Float64Array;
 
 type FilterInput = Vec | VectorMatrix;
 
+/**
+ * Wraps a `(b, a, x)` filter kernel as a typed function that also takes a vector
+ * matrix for any argument and returns a matrix of the shape of `x` when `x` is one.
+ */
 export function filterTransform(name: string, kernel: (b: Vec, a: Vec, x: Vec) => number[]) {
   const values = (input: FilterInput) =>
     matrixVector(input) ? (vectorMatrixEntries(name, input) as number[]) : input;
