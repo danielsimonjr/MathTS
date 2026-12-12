@@ -146,7 +146,6 @@ export {
   electronMass,
   elementaryCharge,
   erf,
-  expm,
   faraday,
   fermiCoupling,
   fft,
