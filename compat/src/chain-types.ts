@@ -168,7 +168,6 @@ type NumberPreservingMethod =
   | 'abs'
   | 'cbrt'
   | 'ceil'
-  | 'clone'
   | 'cube'
   | 'exp'
   | 'expm1'
@@ -189,11 +188,13 @@ type NumberBinaryMethod = 'add' | 'divide' | 'mod' | 'multiply' | 'subtract';
  */
 type DeclaredChainMethod<K> = K extends 'format'
   ? (...args: unknown[]) => MathJsChain<string>
-  : K extends NumberPreservingMethod
-    ? (this: { done(): number }, ...args: number[]) => MathJsChain<number>
-    : K extends NumberBinaryMethod
-      ? (this: { done(): number }, first: number, ...rest: number[]) => MathJsChain<number>
-      : unknown;
+  : K extends 'clone'
+    ? <Held>(this: { done(): Held }) => MathJsChain<Held>
+    : K extends NumberPreservingMethod
+      ? (this: { done(): number }, ...args: number[]) => MathJsChain<number>
+      : K extends NumberBinaryMethod
+        ? (this: { done(): number }, first: number, ...rest: number[]) => MathJsChain<number>
+        : unknown;
 
 /**
  * Every instance function as a chain method, as mathjs declares `MathJsChain`:
