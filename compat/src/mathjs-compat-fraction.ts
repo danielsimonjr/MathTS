@@ -108,7 +108,7 @@ export type CompatFractionFn = {
   (value: mathjsFractionClass): mathjsFractionClass;
   (value: UnitInstance): UnitInstance;
   (value: FractionScalar | { n: number | bigint; d: number | bigint }): MathjsFraction;
-  (numerator: number, denominator: number): MathjsFraction;
+  (numerator: number | string, denominator: number): MathjsFraction;
   (numerator: bigint, denominator: bigint): MathjsFraction;
   (values: FractionScalar[]): MathjsFraction[];
 } & typeof fractionTyped;
@@ -119,7 +119,7 @@ function fraction(value: UnitInstance): UnitInstance;
 function fraction(
   value: FractionScalar | { n: number | bigint; d: number | bigint }
 ): MathjsFraction;
-function fraction(numerator: number, denominator: number): MathjsFraction;
+function fraction(numerator: number | string, denominator: number): MathjsFraction;
 function fraction(numerator: bigint, denominator: bigint): MathjsFraction;
 function fraction(values: FractionScalar[]): MathjsFraction[];
 function fraction(this: unknown, value: unknown, _denominator?: unknown): unknown {
