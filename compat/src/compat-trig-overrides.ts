@@ -11,29 +11,14 @@
  *  - everything else (numbers, units, wrong arity) reaches the base function.
  */
 
-import { complexJsDirectTrig } from './complex-trig-signatures.js';
 import type { Complex } from '@danielsimonjr/mathts-core';
 import {
   COMPAT_BIGNUMBER_TRIG,
   createCompatBigNumberTrigWrap,
   type CompatTrigName,
 } from './compat-bignumber-trig.js';
-import {
-  complexJsAcos,
-  complexJsAcot,
-  complexJsAsin,
-  complexJsAtan,
-  complexJsCot,
-  complexJsCoth,
-  complexJsCsc,
-  complexJsCsch,
-  complexJsSec,
-  complexJsSech,
-  complexJsTan,
-  complexJsTanh,
-  wrapCompatArcNumberBranch,
-  wrapCompatTrigComplexBranch,
-} from './compat-trig-complex.js';
+import { wrapCompatArcNumberBranch, wrapCompatTrigComplexBranch } from './compat-trig-complex.js';
+import { COMPLEX_JS_TRIG, complexJsAcos, complexJsAsin } from './complex-js-trig.js';
 import { withFractionRejection } from './mathjs-parity-g02.js';
 
 type UnaryFn = (...args: unknown[]) => unknown;
@@ -42,23 +27,8 @@ type UnaryFn = (...args: unknown[]) => unknown;
  * complex.js formulas compat applies on top of a base function. The inverse
  * hyperbolics and `asec` / `acsc` get theirs from the G08 wrappers.
  */
-export const COMPAT_COMPLEX_TRIG: Readonly<
-  Partial<Record<CompatTrigName, (z: Complex) => Complex>>
-> = {
-  ...complexJsDirectTrig,
-  tan: complexJsTan,
-  cot: complexJsCot,
-  sec: complexJsSec,
-  csc: complexJsCsc,
-  asin: complexJsAsin,
-  acos: complexJsAcos,
-  atan: complexJsAtan,
-  acot: complexJsAcot,
-  tanh: complexJsTanh,
-  coth: complexJsCoth,
-  sech: complexJsSech,
-  csch: complexJsCsch,
-};
+const COMPAT_COMPLEX_TRIG: Readonly<Partial<Record<CompatTrigName, (z: Complex) => Complex>>> =
+  COMPLEX_JS_TRIG;
 
 /** What {@link createCompatTrigOverrides} needs from the owning instance. */
 export type CompatTrigOverrideDeps = {

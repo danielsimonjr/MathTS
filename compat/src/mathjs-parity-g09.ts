@@ -6,6 +6,7 @@
 
 import { getSubsetWithMathjsSignatures } from './compat-subset-signatures.js';
 import { keepSurface } from './mathjs-parity-g02.js';
+import { isMatrixValue } from './mathjs-linalg/types.js';
 import { DimensionError } from '@danielsimonjr/mathts-core';
 import { COMPAT_MATRIX_WRAPPER, isCompatWrappedMatrix } from './compat-matrix-model.js';
 import {
@@ -77,12 +78,6 @@ function isBridgeDenseMatrix(value: unknown): value is BridgeMatrixMutable {
     obj.constructor?.name === MATHJS_DENSE_MATRIX_NAME &&
     Array.isArray(obj._size)
   );
-}
-
-function isMatrixValue(value: unknown): boolean {
-  if (typeof value !== 'object' || value === null) return false;
-  const obj = value as { isMatrix?: boolean };
-  return obj.isMatrix === true;
 }
 
 function isRuntimeIndex(value: unknown): value is RuntimeIndex {

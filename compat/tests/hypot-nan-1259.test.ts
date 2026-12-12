@@ -49,7 +49,12 @@ describe('shim Euclidean magnitudes (#1259, #1852)', () => {
   });
 
   it('abs of a Complex and distance', () => {
-    expect(m.abs(m.complex(Infinity, NaN))).toBe(Infinity);
+    // #2669: mathjs 15.3.0 (complex.js `hypot`) gives NaN here, not Infinity.
+    const oracleAbs: unknown = Reflect.apply(mathjs.abs, undefined, [
+      mathjs.complex(Infinity, NaN),
+    ]);
+    expect(m.abs(m.complex(Infinity, NaN))).toBe(oracleAbs);
+    expect(oracleAbs).toBeNaN();
     expect(m.abs(m.complex(NaN, 3))).toBeNaN();
     expect(m.distance([0, 0], [Infinity, Infinity])).toBe(Infinity);
     // #1792: mathjs 15.3.0 gives NaN here; the native function keeps the IEEE rule.
