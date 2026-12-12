@@ -654,3 +654,12 @@ export type { DualFn } from './scalar/grad-forward.js';
 
 export { fitScalarParameters } from './scalar/fit-scalar.js';
 export type { FitScalarOptions, FitScalarResult } from './scalar/fit-scalar.js';
+
+// Gap-analysis Wave D — named optimizers + nonlinear least squares.
+export { nelderMead, gradientDescent, levenbergMarquardt } from './numeric/optimization-extra.js';
+export type {
+  OptimizeResult,
+  LMResult,
+  LMOptions,
+  NelderMeadOptions,
+} from './numeric/optimization-extra.js';

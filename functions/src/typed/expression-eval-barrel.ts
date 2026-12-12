@@ -178,7 +178,7 @@ export {
   gradientDescent,
   levenbergMarquardt,
   nelderMead,
-} from '../composite/optimization-extra.js';
+} from '../native/numeric/optimization-extra.js';
 export { differentialEvolution, simulatedAnnealing } from '../native/numeric/global-optimizers.js';
 export { minimizeConstrained } from '../native/numeric/constrained.js';
 export { eigsh } from '../native/numeric/eigsh.js';
