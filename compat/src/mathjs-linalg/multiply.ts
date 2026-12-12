@@ -9,6 +9,7 @@
  * including the datatype dispatch (`typed.find` on a declared datatype).
  */
 import { arraySize, deepMapArray } from '@danielsimonjr/mathts-core/internal';
+import { nativeNumberProduct } from './native-multiply.js';
 import { newDense } from './structure.js';
 import {
   factory,
@@ -424,6 +425,18 @@ export const createMultiply: LinalgFactory = /* #__PURE__ */ factory(
       const arows = asize[0];
       const acolumns = asize[1];
       const bcolumns = bsize[1];
+
+      // number entries: the native product (see native-multiply.ts)
+      if ((adt === undefined || adt === 'number') && (bdt === undefined || bdt === 'number')) {
+        const native = nativeNumberProduct(adata, bdata);
+        if (native !== undefined) {
+          return a.createDenseMatrix({
+            data: native,
+            size: [arows, bcolumns],
+            datatype: adt === a._datatype && bdt === b._datatype && adt === bdt ? adt : undefined,
+          });
+        }
+      }
 
       // datatype
       let dt: string | undefined;
