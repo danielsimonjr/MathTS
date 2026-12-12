@@ -80,13 +80,10 @@ export { kmeans, spectralClustering } from './clustering-extra.js';
 export type { KMeansResult } from './clustering-extra.js';
 
 // Gap-analysis Wave D — digital filter design + application (vs scipy.signal).
-export { firwin, butter, lfilter, lfilterZi, filtfilt } from './signal-filter-extra.js';
+export { lfilterZi, filtfilt } from './signal-filter-extra.js';
 
 // Phase 6 Task 1 — numpy.fft-style helpers (rfft/irfft, fftshift/ifftshift, fftfreq/rfftfreq, fftn).
 export { rfft, irfft, fftshift, ifftshift, fftfreq, rfftfreq, fftn } from './fft-helpers.js';
-
-// Gap-analysis 2026-11-04 Batch E1 — signal processing (sinc re-export; other signal modules live in ./native/index.js).
-export { sinc } from './signal-filter-extra.js';
 
 // Gap-analysis 2026-11-04 Batch E2 — special matrices, linalg extras, geometry predicates/curves.
 export {

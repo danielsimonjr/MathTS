@@ -14,10 +14,7 @@
   "layerImportsCas": [],
   "layerImportsComposite": [
     "functions/src/native/scalar/fit-scalar.ts -> functions/src/composite/optimization-extra.ts",
-    "functions/src/native/signal/fir-smoothing.ts -> functions/src/composite/signal-filter-extra.ts",
-    "functions/src/native/signal/iir-design.ts -> functions/src/composite/signal-filter-extra.ts",
     "functions/src/native/signal/spectral-peaks.ts -> functions/src/composite/signal-filter-extra.ts",
-    "functions/src/native/signal/system-response.ts -> functions/src/composite/signal-filter-extra.ts",
     "functions/src/native/stats/hypothesis-extra.ts -> functions/src/composite/descriptive-stats.ts",
     "functions/src/typed/covariance-expressions.ts -> functions/src/composite/descriptive-stats.ts",
     "functions/src/typed/descriptive-expressions.ts -> functions/src/composite/descriptive-stats.ts",

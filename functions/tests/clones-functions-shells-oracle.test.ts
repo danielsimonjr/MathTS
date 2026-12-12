@@ -5,7 +5,7 @@
 import { describe, it, expect } from 'vitest';
 import { Complex } from '@danielsimonjr/mathts-core';
 import { welchPSD, bartlettPSD, newton, halley, butter } from '../src/index.js';
-import { analogToDigital } from '../src/composite/signal-filter-extra.js';
+import { analogToDigital } from '../src/native/signal/filter-design.js';
 
 const arrCloseTo = (a: number[], b: number[], d = 10) => {
   expect(a).toHaveLength(b.length);

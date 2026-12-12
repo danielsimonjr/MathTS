@@ -1,31 +1,22 @@
 import { mathTyped } from '@danielsimonjr/mathts-core';
-import {
-  matrixVector,
-  vectorResult,
-  binaryVectorTransform,
-  type OutputMatrix,
-} from '../typed/vector-transform.js';
-import { vectorMatrixEntries, type VectorMatrix } from '../typed/number-matrix.js';
+import { matrixVector, vectorResult, type OutputMatrix } from '../../typed/vector-transform.js';
+import { vectorMatrixEntries, type VectorMatrix } from '../../typed/number-matrix.js';
 /**
  * Digital filter design + application (Wave D / remaining). FIR window design
  * (`firwin`), IIR Butterworth design (`butter`), the direct-form filter (`lfilter`),
- * and zero-phase filtering (`filtfilt`). Matches `scipy.signal`. `butter` reuses the
- * core `Complex` type for the analog-pole bilinear-transform pipeline.
+ * and the IIR design plumbing. Zero-phase filtering (`filtfilt`) and `lfilterZi` need
+ * the factory `inv`, so they live in `composite/signal-filter-extra.ts`. Matches
+ * `scipy.signal`. `butter` reuses the core `Complex` type for the analog-pole bilinear-transform pipeline.
  */
-import { NumericError } from '@danielsimonjr/mathts-core/internal';
 import { Complex } from '@danielsimonjr/mathts-core';
-import { inv as _invRaw } from '../factories/index.js';
-import { companion } from './linalg-extra.js';
-import { numberVector } from '../typed/number-matrix.js';
-import { assertAllocSize, assertLoopOrder } from '../utils/limits.js';
+import { numberVector } from '../../typed/number-matrix.js';
+import { assertAllocSize, assertLoopOrder } from '../../utils/limits.js';
 
-const _inv = _invRaw as unknown as (m: number[][]) => number[][];
-
-type Vec = readonly number[] | Float64Array;
+export type Vec = readonly number[] | Float64Array;
 
 type FilterInput = Vec | VectorMatrix;
 
-function filterTransform(name: string, kernel: (b: Vec, a: Vec, x: Vec) => number[]) {
+export function filterTransform(name: string, kernel: (b: Vec, a: Vec, x: Vec) => number[]) {
   const values = (input: FilterInput) =>
     matrixVector(input) ? (vectorMatrixEntries(name, input) as number[]) : input;
   return mathTyped(name, {
@@ -63,7 +54,7 @@ export function firwin(numtaps: number, cutoff: number): number[] {
 }
 
 /** Normalize (b, a) by a[0] and zero-pad both to length n = max(len a, len b). */
-function padCoeffs(b: number[], a: number[]): { b: number[]; a: number[]; n: number } {
+export function padCoeffs(b: number[], a: number[]): { b: number[]; a: number[]; n: number } {
   const n = Math.max(a.length, b.length);
   const a0 = a[0];
   const bn = Array.from({ length: n }, (_, i) => (i < b.length ? b[i] : 0) / a0);
@@ -75,7 +66,7 @@ function padCoeffs(b: number[], a: number[]): { b: number[]; a: number[]; n: num
  * Direct-form II transposed filter with optional initial state `zi` (length n−1).
  * Returns the output and the final state — the building block for `lfilter`/`filtfilt`.
  */
-function lfilterState(
+export function lfilterState(
   b: number[],
   a: number[],
   x: number[],
@@ -106,81 +97,6 @@ function lfilterValue(b: Vec, a: Vec, x: Vec): number[] {
     numberVector('lfilter', a),
     numberVector('lfilter', x)
   ).y;
-}
-
-/**
- * Steady-state initial conditions for `lfilter` so a constant input is unchanged at
- * the boundary — `scipy.signal.lfilter_zi`. Solves `(I − Aᵀ) zi = B` where `A` is the
- * companion matrix of `a` and `B = b[1:] − a[1:]·b[0]`. Reuses `companion` + `inv`.
- */
-export const lfilterZi = /* @__PURE__ */ binaryVectorTransform('lfilterZi', lfilterZiValue);
-
-function lfilterZiValue(b: Vec, a: Vec): number[] {
-  const { b: bb, a: aa, n } = padCoeffs(numberVector('lfilterZi', b), numberVector('lfilterZi', a));
-  if (n < 2) return [];
-  const C = companion(aa); // (n−1)×(n−1) companion of the (monic) denominator
-  const M = Array.from({ length: n - 1 }, (_, i) =>
-    Array.from({ length: n - 1 }, (_, j) => (i === j ? 1 : 0) - C[j][i])
-  ); // I − Aᵀ
-  const B = Array.from({ length: n - 1 }, (_, i) => bb[i + 1] - aa[i + 1] * bb[0]);
-  let Minv: number[][];
-  try {
-    Minv = _inv(M);
-  } catch {
-    // (I − Aᵀ) is singular ⇔ the denominator has a root at z = 1 (a pure integrator /
-    // marginally-stable filter); the steady state is undefined. Fail with a clear message
-    // instead of leaking inv's cryptic "determinant is zero".
-    throw new NumericError({
-      reason: 'singular',
-      fn: 'lfilterZi',
-      message:
-        'lfilterZi: filter has a pole at z=1 (singular I − Aᵀ); steady-state zi is undefined',
-    });
-  }
-  const zi = Minv.map((row) => row.reduce((s, v, k) => s + v * B[k], 0));
-  if (zi.some((v) => !Number.isFinite(v)))
-    throw new Error('lfilterZi: non-finite steady state (unstable or marginally-stable filter)');
-  return zi;
-}
-
-/**
- * Zero-phase forward–backward filtering (`scipy.signal.filtfilt`), with odd
- * reflection padding (default pad length `3·max(len a, len b)`). The squared
- * magnitude response is applied with no phase distortion.
- */
-export const filtfilt = /* @__PURE__ */ filterTransform('filtfilt', filtfiltValue);
-
-function filtfiltValue(b: Vec, a: Vec, x: Vec): number[] {
-  const bb = numberVector('filtfilt', b);
-  const aa = numberVector('filtfilt', a);
-  const xx = numberVector('filtfilt', x);
-  const n = xx.length;
-  const ntaps = Math.max(aa.length, bb.length);
-  const pad = 3 * ntaps; // scipy default padlen = 3·max(len a, len b)
-  if (pad >= n) throw new Error(`filtfilt: signal length ${n} must exceed padlen ${pad}`);
-  // odd reflection padding at both ends: 2·x[edge] − x[edge∓k]
-  const left: number[] = [];
-  for (let k = pad; k >= 1; k--) left.push(2 * xx[0] - xx[k]);
-  const right: number[] = [];
-  for (let k = 1; k <= pad; k++) right.push(2 * xx[n - 1] - xx[n - 1 - k]);
-  const ext = [...left, ...xx, ...right];
-  const zi = lfilterZi(bb, aa);
-  // forward pass seeded with steady state for ext[0]
-  const fwd = lfilterState(
-    bb,
-    aa,
-    ext,
-    zi.map((v) => v * ext[0])
-  ).y;
-  // backward pass seeded with steady state for the (reversed) first sample
-  const rev = fwd.slice().reverse();
-  const back = lfilterState(
-    bb,
-    aa,
-    rev,
-    zi.map((v) => v * rev[0])
-  ).y.reverse();
-  return back.slice(pad, pad + n);
 }
 
 // --- IIR design shared plumbing (zpk analog prototype → frequency transform →
