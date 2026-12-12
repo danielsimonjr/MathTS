@@ -18,7 +18,12 @@ import { compatJsonTag } from './json-type-key.js';
 import { compatComplexPow } from './mathjs-compat-pow.js';
 
 import { complexJsDirectTrig } from './complex-trig-signatures.js';
-import { complexJsAsinh } from './complex-js-inverse-hyperbolic.js';
+import {
+  complexJsAsinh,
+  complexJsLog,
+  complexJsSqrt,
+  hypotComplexJs,
+} from './complex-js-inverse-hyperbolic.js';
 
 type ComplexFormatOptions =
   number | { precision?: number | { toNumber(): number } } | null | undefined;
@@ -124,6 +129,37 @@ export class CompatComplexBase extends CoreComplex {
 
   static override fromJSON(json: { re: number; im: number }): CompatComplexBase {
     return new CompatComplexBase(json.re, json.im);
+  }
+
+  /**
+   * #2669 complex row: the core kernels of `abs`, `sign`, `sqrt`, `exp` and `log` keep
+   * IEEE signed zeros and scale tiny parts; complex.js 2.4.2 (mathjs 15.3.0) does not
+   * (`sqrt(-0)` is `-0`, `exp`/`log` of `x - 0i` give `+0i`, `abs(1e-300i)` is 0).
+   * Differs by design; pinned by `tests/complex-oracle-2669.test.ts`.
+   */
+  override abs(): number {
+    return hypotComplexJs(this.re, this.im);
+  }
+
+  override sign(): CoreComplex {
+    const abs = hypotComplexJs(this.re, this.im);
+    return new CompatComplexBase(this.re / abs, this.im / abs);
+  }
+
+  override sqrt(): CoreComplex {
+    const root = complexJsSqrt(this.re, this.im);
+    return new CompatComplexBase(root.re, root.im);
+  }
+
+  override exp(): CoreComplex {
+    const er = Math.exp(this.re);
+    if (this.im === 0) return new CompatComplexBase(er, 0);
+    return new CompatComplexBase(er * Math.cos(this.im), er * Math.sin(this.im));
+  }
+
+  override log(): CoreComplex {
+    const value = complexJsLog(this.re, this.im);
+    return new CompatComplexBase(value.re, value.im);
   }
 
   override asinh(): CoreComplex {

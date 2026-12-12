@@ -11,19 +11,7 @@
  * those native differences.
  */
 import { Complex } from '@danielsimonjr/mathts-core';
-
-function logHypot(a: number, b: number): number {
-  const absA = Math.abs(a);
-  const absB = Math.abs(b);
-  if (a === 0) return Math.log(absB);
-  if (b === 0) return Math.log(absA);
-  if (absA < 3000 && absB < 3000) {
-    return Math.log(a * a + b * b) * 0.5;
-  }
-  a = a * 0.5;
-  b = b * 0.5;
-  return 0.5 * Math.log(a * a + b * b) + Math.LN2;
-}
+import { logHypotComplexJs as logHypot } from './complex-js-inverse-hyperbolic.js';
 
 /**
  * Raise `base` to `exponent` with complex.js 2.4.3 semantics (quirks included).

@@ -5,7 +5,8 @@
 
 import { Complex } from '@danielsimonjr/mathts-core';
 
-function logHypotComplexJs(a: number, b: number): number {
+/** complex.js `logHypot`: `log(|a + bi|)` without overflow. */
+export function logHypotComplexJs(a: number, b: number): number {
   const absA = Math.abs(a);
   const absB = Math.abs(b);
   if (a === 0) return Math.log(absB);
@@ -18,8 +19,8 @@ function logHypotComplexJs(a: number, b: number): number {
   return 0.5 * Math.log(halfA * halfA + halfB * halfB) + Math.LN2;
 }
 
-/** complex.js `hypot` (used only in the ported `sqrt`). */
-function hypotComplexJs(a: number, b: number): number {
+/** complex.js 2.4.2 `hypot`: plain Pythagoras below 1e8, so tiny parts underflow to 0. */
+export function hypotComplexJs(a: number, b: number): number {
   let ax = Math.abs(a);
   let ay = Math.abs(b);
   if (ax < ay) [ax, ay] = [ay, ax];
