@@ -22,13 +22,6 @@ function isNumberRows(value: unknown): value is number[][] {
   );
 }
 
-/** The factory `inv` of a real square matrix given as rows; its result is rows too. */
-function _inv(m: number[][]): number[][] {
-  const result: unknown = inv(m);
-  if (!isNumberRows(result)) throw new TypeError('lfilterZi: inv returned a non-numeric matrix');
-  return result;
-}
-
 /**
  * Steady-state initial conditions for `lfilter` so a constant input is unchanged at
  * the boundary — `scipy.signal.lfilter_zi`. Solves `(I − Aᵀ) zi = B` where `A` is the
@@ -44,9 +37,9 @@ function lfilterZiValue(b: Vec, a: Vec): number[] {
     Array.from({ length: n - 1 }, (_, j) => (i === j ? 1 : 0) - C[j][i])
   ); // I − Aᵀ
   const B = Array.from({ length: n - 1 }, (_, i) => bb[i + 1] - aa[i + 1] * bb[0]);
-  let Minv: number[][];
+  let inverse: unknown;
   try {
-    Minv = _inv(M);
+    inverse = inv(M);
   } catch {
     // (I − Aᵀ) is singular ⇔ the denominator has a root at z = 1 (a pure integrator /
     // marginally-stable filter); the steady state is undefined. Fail with a clear message
@@ -58,7 +51,9 @@ function lfilterZiValue(b: Vec, a: Vec): number[] {
         'lfilterZi: filter has a pole at z=1 (singular I − Aᵀ); steady-state zi is undefined',
     });
   }
-  const zi = Minv.map((row) => row.reduce((s, v, k) => s + v * B[k], 0));
+  // Checked after the try, so this error is not reported as the singular case above.
+  if (!isNumberRows(inverse)) throw new TypeError('lfilterZi: inv returned a non-numeric matrix');
+  const zi = inverse.map((row) => row.reduce((s, v, k) => s + v * B[k], 0));
   if (zi.some((v) => !Number.isFinite(v)))
     throw new Error('lfilterZi: non-finite steady state (unstable or marginally-stable filter)');
   return zi;

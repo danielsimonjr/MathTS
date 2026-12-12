@@ -23,3 +23,9 @@ denominator gives "non-finite steady state"; `lfilterZi([1],[1])` = `[]`; `filtf
   Behaviour does not change. No failing test is possible.
 
 No behaviour gaps. No failing tests added.
+
+## Reviewer resolution
+
+- F1: Fixed. `_inv` is removed; `lfilterZiValue` calls `inv` inside the `try` (only a singular solve maps to
+  the `NumericError`) and checks the result with `isNumberRows` after it, so the `TypeError` is no longer
+  swallowed. Behaviour for number input is unchanged (filter tests pass).
