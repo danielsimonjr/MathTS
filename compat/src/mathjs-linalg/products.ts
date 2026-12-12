@@ -9,6 +9,12 @@
  * `slu` runs the CSparse port of the functions package (`csSqr`, `csLu`) against the scalar
  * functions of the scope, and reads the result as mathjs does: a singular matrix makes `csLu`
  * return `null`, and mathjs then throws the TypeError of reading `L` of `null`.
+ *
+ * `slu` differs by design from native `@danielsimonjr/mathts-functions` `slu` (#2669, measured
+ * 2026-12-11, 24 of 104 calls over 13 inputs x 8 order/threshold pairs): native throws a
+ * `NumericError` for a singular matrix and a `RangeError` for a rectangular one where mathjs
+ * throws the TypeError above, and rejects Fraction entries. Pinned by
+ * `tests/slu-oracle-2669.test.ts`.
  */
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
 import { orderedDenseDot, orderedSparseDot } from '@danielsimonjr/mathts-functions/internal/dot';
