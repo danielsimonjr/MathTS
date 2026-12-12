@@ -4,11 +4,12 @@
  * kernels they share live in `native/signal/filter-design.ts`.
  */
 import { NumericError } from '@danielsimonjr/mathts-core/internal';
-import { binaryVectorTransform } from '../typed/vector-transform.js';
+import { binaryVectorTransform, unaryVectorTransform } from '../typed/vector-transform.js';
 import { numberVector } from '../typed/number-matrix.js';
 import { inv } from '../factories/index.js';
 import { companion } from './linalg-extra.js';
 import {
+  butter,
   filterTransform,
   lfilterState,
   padCoeffs,
@@ -97,4 +98,35 @@ function filtfiltValue(b: Vec, a: Vec, x: Vec): number[] {
     zi.map((v) => v * rev[0])
   ).y.reverse();
   return back.slice(pad, pad + n);
+}
+
+// =============================================================================
+// Decimation (anti-aliased downsampling)
+// =============================================================================
+
+/**
+ * Downsample `x` by an integer factor `q`: apply a Butterworth anti-alias lowpass
+ * (order 4, cutoff `min(0.8/q, 0.99)` of Nyquist) with zero-phase `filtfilt`, then
+ * take every `q`-th sample — `scipy.signal.decimate` (IIR mode).
+ *
+ * @param x - Input signal
+ * @param q - Downsampling factor (positive integer)
+ * @returns Downsampled signal, length `ceil(x.length / q)`
+ */
+export const decimate = /* @__PURE__ */ unaryVectorTransform('decimate', decimateValue, 'number');
+
+function decimateValue(x: readonly number[], q: number): number[] {
+  if (!Number.isInteger(q) || q < 1) {
+    throw new Error('decimate: q must be a positive integer');
+  }
+  if (q === 1) return x.slice();
+
+  const order = 4;
+  const wn = Math.min(0.8 / q, 0.99);
+  const { b, a } = butter(order, wn);
+  const filtered = filtfilt(b, a, x);
+
+  const out: number[] = [];
+  for (let i = 0; i < filtered.length; i += q) out.push(filtered[i]);
+  return out;
 }
