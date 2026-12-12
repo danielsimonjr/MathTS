@@ -180,7 +180,7 @@ export const namedAcsch: Reexports['acsch'] = /* #__PURE__ */ forward('acsch');
 const forwardedAdd: Arithmetic.CompatAdd = /* #__PURE__ */ forward('add');
 const forwardedSubtract: Arithmetic.CompatSubtract = /* #__PURE__ */ forward('subtract');
 const forwardedMultiply: Arithmetic.CompatMultiply = /* #__PURE__ */ forward('multiply');
-const forwardedDivide: Arithmetic.CompatTypedArithmetic = /* #__PURE__ */ forward('divide');
+const forwardedDivide: Arithmetic.CompatDivide = /* #__PURE__ */ forward('divide');
 export const namedIdentity: typeof import('./shims.js').identity =
   /* #__PURE__ */ forward('identity');
 export const namedOnes: typeof import('./shims.js').ones = /* #__PURE__ */ forward('ones');
@@ -231,9 +231,9 @@ const forwardedDen: typeof import('./instance-symbols.js').instanceSymbols.den =
 const forwardedNorm: Reexports['norm'] = /* #__PURE__ */ forward('norm');
 export const namedConcat: CompatConcat = /* #__PURE__ */ forward('concat');
 const forwardedResize: Reexports['resize'] = /* #__PURE__ */ forward('resize');
-const forwardedDotMultiply: Reexports['dotMultiply'] = /* #__PURE__ */ forward('dotMultiply');
-const forwardedDotDivide: Reexports['dotDivide'] = /* #__PURE__ */ forward('dotDivide');
-const forwardedDotPow: Reexports['dotPow'] = /* #__PURE__ */ forward('dotPow');
+const forwardedDotMultiply: Arithmetic.CompatDotMultiply = /* #__PURE__ */ forward('dotMultiply');
+const forwardedDotDivide: Arithmetic.CompatDotDivide = /* #__PURE__ */ forward('dotDivide');
+const forwardedDotPow: Arithmetic.CompatDotPow = /* #__PURE__ */ forward('dotPow');
 const forwardedAddScalar: Reexports['addScalar'] = /* #__PURE__ */ forward('addScalar');
 const forwardedSubtractScalar: Reexports['subtractScalar'] =
   /* #__PURE__ */ forward('subtractScalar');
