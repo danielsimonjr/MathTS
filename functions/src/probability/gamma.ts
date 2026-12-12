@@ -4,11 +4,12 @@ import {
   gammaG,
   gammaNumber,
   gammaP,
+  factory,
+  type TypedFunction,
+  atWorkPrecision,
+  type PrecisionClass,
 } from '@danielsimonjr/mathts-core/internal';
-import { factory } from '../utils/factory.js';
 import { cosPiScalar, sinPiScalar } from '../wasm/special/scalars.js';
-import type { TypedFunction } from '../core/function/typed.js';
-import { atWorkPrecision, type PrecisionClass } from '../utils/bignumber/work-precision.js';
 
 // Type definitions for gamma
 interface ComplexType {

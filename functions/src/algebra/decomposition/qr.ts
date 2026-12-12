@@ -1,18 +1,22 @@
-import { factory } from '../../utils/factory.js';
-import { format } from '../../utils/string.js';
-import { isExactZero } from '../../utils/isExactZero.js';
-import { createNumberFieldOps, type NumberFieldOps } from '../../utils/typed-impl.js';
-import type { TypedFunction } from '../../core/function/typed.js';
-import { isBigNumber, isComplex, isFraction } from '../../utils/is.js';
-import { realScale, squaresLeaveRange } from '../../utils/real-scale.js';
-import { BigNumber, SQUARES_SAFE_MIN } from '@danielsimonjr/mathts-core';
 import {
+  factory,
+  formatGeneric as format,
+  isExactZero,
+  createNumberFieldOps,
+  type NumberFieldOps,
+  type TypedFunction,
+  factoryIsBigNumber as isBigNumber,
+  isFraction,
+  realScale,
+  squaresLeaveRange,
   UNIT_FLOOR_LO,
   SQUARED,
   entryRange,
   ldexp,
   withPow2Scale,
 } from '@danielsimonjr/mathts-core/internal';
+import { isComplex } from '../../utils/is.js';
+import { BigNumber, SQUARES_SAFE_MIN } from '@danielsimonjr/mathts-core';
 
 // Type definitions
 interface MatrixConstructor {

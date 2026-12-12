@@ -1,4 +1,4 @@
-import { nearlyEqual } from '../utils/number.js';
+import { nearlyEqual } from '@danielsimonjr/mathts-core/internal';
 
 type TowardNumber = (x: number) => number;
 

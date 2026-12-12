@@ -5,7 +5,7 @@ import * as core from '@danielsimonjr/mathts-core';
 import * as mathjs from 'mathjs';
 import { factory_compatBridge } from '../../src/factories/index.js';
 import { factoryScope } from '../../src/shared/scope.js';
-import type { FactoryFunction } from '../../src/utils/factory.js';
+import type { FactoryFunction } from '@danielsimonjr/mathts-core/internal';
 
 /**
  * G12 typed-package surface decisions (#1567, #1568, #1570).
@@ -161,7 +161,7 @@ const COMPAT_VARIANTS: ReadonlySet<string> = new Set([
   'createXgcd',
 ]);
 
-type LazyFactory = FactoryFunction<Record<string, unknown>, (...args: unknown[]) => unknown>;
+type LazyFactory = FactoryFunction<(...args: unknown[]) => unknown>;
 
 /** A barrel export, narrowed to the mathjs factory shape (asserted by the first test). */
 function lazyFactory(name: string): LazyFactory {

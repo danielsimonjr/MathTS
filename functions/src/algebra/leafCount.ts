@@ -1,6 +1,5 @@
-import { factory } from '../utils/factory.js';
+import { factory, type TypedFunction } from '@danielsimonjr/mathts-core/internal';
 import type { MathNode } from '../utils/node.js';
-import type { TypedFunction } from '../core/function/typed.js';
 
 // Type definitions for leafCount
 interface LeafCountDependencies {

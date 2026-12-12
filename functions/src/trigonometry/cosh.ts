@@ -1,6 +1,8 @@
-import { factory } from '../utils/factory.js';
-import type { TypedFunction } from '../core/function/typed.js';
-import { cosh as coshNumber } from '../utils/number.js';
+import {
+  factory,
+  type TypedFunction,
+  cosh as coshNumber,
+} from '@danielsimonjr/mathts-core/internal';
 
 // Type definitions for cosh
 interface CoshableType {

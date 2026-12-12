@@ -20,7 +20,7 @@ import { mathTyped } from '@danielsimonjr/mathts-core';
 import { isDenseMatrix, isSparseMatrix } from '@danielsimonjr/mathts-matrix';
 import { isNumberMatrix } from './number-matrix.js';
 import { matrixResult } from './vector-transform.js';
-import { flatten as flattenArray } from '../utils/array.js';
+import { flatten as flattenArray } from '@danielsimonjr/mathts-core/internal';
 import { denseOfSize } from '../shared/matrix-bridge.js';
 import { compareNatural } from './relational.js';
 

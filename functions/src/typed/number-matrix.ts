@@ -8,6 +8,8 @@ import {
   isNumberTypedArray,
   matrixSize,
   notSquareError,
+  arraySize,
+  type Matrix as FactoryMatrix,
 } from '@danielsimonjr/mathts-core/internal';
 import {
   decompositionInputToNestedArray,
@@ -19,8 +21,7 @@ import {
   type DenseMatrix,
   type SparseMatrix,
 } from '@danielsimonjr/mathts-matrix';
-import { arraySize } from '../utils/array.js';
-import { isMatrix, type Matrix as FactoryMatrix } from '../utils/is.js';
+import { isMatrix } from '../utils/is.js';
 
 /**
  * Tells if every entry of a 2-D array is a number.

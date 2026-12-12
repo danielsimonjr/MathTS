@@ -1,10 +1,14 @@
 import { Complex } from '@danielsimonjr/mathts-core';
-import { arraySize, validate } from '../utils/array.js';
-import { isBigNumber, isFraction } from '../utils/is.js';
+import {
+  arraySize,
+  validate,
+  factoryIsBigNumber as isBigNumber,
+  isFraction,
+  factory,
+  type TypedFunction,
+} from '@danielsimonjr/mathts-core/internal';
 import { fftExactFloat64 } from '../native/signal/fft-core-f64.js';
 import { complexToSplit } from './complex-to-interleaved.js';
-import { factory } from '../utils/factory.js';
-import type { TypedFunction } from '../core/function/typed.js';
 
 // Below this length the recursive path runs, so short inputs keep the values they had before
 // the flat kernel existed. From this length on, `fft` calls the flat kernel.

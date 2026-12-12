@@ -1,7 +1,9 @@
 import { dimensionNumber } from '../utils/limits.js';
-import { reshape as arrayReshape } from '../utils/array.js';
-import { factory } from '../utils/factory.js';
-import type { TypedFunction } from '../core/function/typed.js';
+import {
+  reshape as arrayReshape,
+  factory,
+  type TypedFunction,
+} from '@danielsimonjr/mathts-core/internal';
 
 interface ReshapeDependencies {
   typed: TypedFunction;

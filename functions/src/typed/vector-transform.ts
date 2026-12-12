@@ -6,7 +6,8 @@ import {
   isSparseMatrix as isNativeSparse,
 } from '@danielsimonjr/mathts-matrix';
 import { denseOfSize, sparseOfSize } from '../shared/matrix-bridge.js';
-import { isMatrix, isSparseMatrix } from '../utils/is.js';
+import { isMatrix } from '../utils/is.js';
+import { factoryIsSparseMatrix as isSparseMatrix } from '@danielsimonjr/mathts-core/internal';
 import { collectionSize, vectorMatrixEntries, type VectorMatrix } from './number-matrix.js';
 
 /** Matrix representation returned by native numerical transforms. */

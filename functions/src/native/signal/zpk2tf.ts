@@ -1,6 +1,14 @@
 import { BigNumber, Fraction, isBigNumber, isFraction } from '@danielsimonjr/mathts-core';
-import { factory } from '../../utils/factory.js';
-import type { Matrix, Complex, TypedFunction } from '../../types.js';
+import { factory, type TypedFunction } from '@danielsimonjr/mathts-core/internal';
+import type { Matrix, Complex } from '../../types.js';
+
+interface Zpk2tfDependencies {
+  typed: TypedFunction;
+  add: TypedFunction;
+  multiply: TypedFunction;
+  Complex: new (re: number, im: number) => Complex;
+  number: (value: unknown) => number;
+}
 
 const name = 'zpk2tf';
 
@@ -45,9 +53,7 @@ export type Zpk2tfFunction = Zpk2tfOverloads & TypedFunction;
 export const createZpk2tf = /* #__PURE__ */ factory(
   name,
   dependencies,
-  // The deps are untyped (`any`), so the result is declared: without it the export
-  // inherits `any` from `typed(...)` instead of being a TypedFunction like the rest.
-  ({ typed, add, multiply, Complex, number }): Zpk2tfFunction => {
+  ({ typed, add, multiply, Complex, number }: Zpk2tfDependencies): Zpk2tfFunction => {
     /**
      * Compute the transfer function of a zero-pole-gain model.
      *

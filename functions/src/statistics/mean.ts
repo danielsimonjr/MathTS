@@ -1,8 +1,12 @@
-import { containsCollections, deepForEach, reduce } from '../utils/collection.js';
-import { arraySize } from '../utils/array.js';
-import { factory } from '../utils/factory.js';
+import {
+  containsCollections,
+  deepForEach,
+  reduce,
+  arraySize,
+  factory,
+  type TypedFunction,
+} from '@danielsimonjr/mathts-core/internal';
 import { improveErrorMessage } from './utils/improveErrorMessage.js';
-import type { TypedFunction } from '../core/function/typed.js';
 
 // Type definitions for mean
 interface MatrixType {

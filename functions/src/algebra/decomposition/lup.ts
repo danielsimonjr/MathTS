@@ -1,10 +1,13 @@
 import { BigNumber } from '@danielsimonjr/mathts-core';
-import { clone } from '../../utils/object.js';
-import { format } from '../../utils/string.js';
-import { factory } from '../../utils/factory.js';
-import { isZeroEntry } from '../../utils/isExactZero.js';
-import { createNumberFieldOps, type NumberFieldOps } from '../../utils/typed-impl.js';
-import type { TypedFunction } from '../../core/function/typed.js';
+import {
+  clone,
+  formatGeneric as format,
+  factory,
+  isZeroEntry,
+  createNumberFieldOps,
+  type NumberFieldOps,
+  type TypedFunction,
+} from '@danielsimonjr/mathts-core/internal';
 
 // Type definitions
 interface MatrixConstructor {

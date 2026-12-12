@@ -1,10 +1,12 @@
-import { NumericError } from '@danielsimonjr/mathts-core/internal';
+import {
+  NumericError,
+  factory,
+  isZeroEntry,
+  type TypedFunction,
+} from '@danielsimonjr/mathts-core/internal';
 import { densifyForSolver } from '@danielsimonjr/mathts-matrix';
-import { factory } from '../../utils/factory.js';
-import { isZeroEntry } from '../../utils/isExactZero.js';
 import { createSolveValidation } from './utils/solveValidation.js';
 import { createSolveNumberOps, type SolveNumberOps } from './utils/solveNumberOps.js';
-import type { TypedFunction } from '../../core/function/typed.js';
 import { LUSOLVE_SINGULAR_MESSAGE } from './pivot-tolerance.js';
 
 // Type definitions

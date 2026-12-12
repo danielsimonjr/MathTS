@@ -1,7 +1,9 @@
-import { factory } from '../utils/factory.js';
-import { deepMap } from '../utils/collection.js';
-import { absNumber } from '@danielsimonjr/mathts-core/internal';
-import type { TypedFunction } from '../core/function/typed.js';
+import {
+  factory,
+  deepMap,
+  absNumber,
+  type TypedFunction,
+} from '@danielsimonjr/mathts-core/internal';
 
 // Type definitions for abs
 interface HasAbsMethod {

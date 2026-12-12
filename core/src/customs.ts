@@ -1,14 +1,5 @@
-/**
- * NOT the security-invariant sandbox file. `expression/src/utils/customs.ts` and
- * `functions/src/utils/customs.ts` remain the packages' own canonical copies and
- * ARE the ones the security invariant in the repo's CLAUDE.md governs ("Any
- * property/method access in expression/src/ must route through getSafeProperty/
- * setSafeProperty/getSafeMethod from expression/src/utils/customs.ts") — this
- * copy is a byte-behavior-identical mirror (verified equivalent via the
- * fast-check harness, see `functions/tests/dedup-bucketB-equivalence.test.ts`),
- * scoped ONLY to satisfy `core/src/map.ts`'s `ObjectWrappingMap`, which needs
- * these three functions to relocate to core along with the class. Not
- * re-exported from `internal.ts`; not part of this slice's public dedup surface.
+/** Property guards shared by ObjectWrappingMap and the dependency factories.
+ * The expression sandbox owns its own checks in expression/src/utils/customs.ts.
  */
 import { hasOwnProperty } from './shared.js';
 

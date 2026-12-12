@@ -1,10 +1,12 @@
-import { factory } from '../utils/factory.js';
-import type { TypedFunction } from '../core/function/typed.js';
+import {
+  factory,
+  type TypedFunction,
+  flatten,
+  bigHypot,
+} from '@danielsimonjr/mathts-core/internal';
 import type { BigNumber } from '../types.js';
-import { flatten } from '../utils/array.js';
 import { isComplex } from '../utils/is.js';
 import { BigNumber as CoreBigNumber } from '@danielsimonjr/mathts-core';
-import { bigHypot } from '../utils/bignumber-hypot.js';
 
 // Type definitions for dependency injection
 interface Matrix {

@@ -13,7 +13,7 @@ import {
   SparseMatrix,
   isSparseMatrix,
 } from '@danielsimonjr/mathts-matrix';
-import { deepMap } from '../utils/collection.js';
+import { deepMap } from '@danielsimonjr/mathts-core/internal';
 import { assertAllocSize } from '../utils/limits.js';
 import { collectionSize, isNumberMatrix } from './number-matrix.js';
 import {

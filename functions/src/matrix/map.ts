@@ -1,8 +1,14 @@
-import { optimizeCallback } from '../utils/optimizeCallback.js';
-import { callbackArity } from '../utils/function-source.js';
-import { arraySize, broadcastSizes, broadcastTo, get, deepMap } from '../utils/array.js';
-import { factory } from '../utils/factory.js';
-import type { TypedFunction } from '../core/function/typed.js';
+import {
+  optimizeCallback,
+  callbackArity,
+  arraySize,
+  broadcastSizes,
+  broadcastTo,
+  getArrayElement as get,
+  deepMapArray as deepMap,
+  factory,
+  type TypedFunction,
+} from '@danielsimonjr/mathts-core/internal';
 
 // Type definitions for map
 interface MatrixType {

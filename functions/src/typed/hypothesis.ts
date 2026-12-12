@@ -29,7 +29,7 @@
  * @packageDocumentation
  */
 
-import { NumericError } from '@danielsimonjr/mathts-core/internal';
+import { NumericError, scaledDeviationSums } from '@danielsimonjr/mathts-core/internal';
 import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 import {
   mathTyped,
@@ -61,7 +61,6 @@ import {
   type VectorMatrix,
 } from './number-matrix.js';
 import { matrixVector } from './vector-transform.js';
-import { scaledDeviationSums } from '../utils/deviation-sums.js';
 
 /** Largest `n` that `binomialTest` accepts (`binomialTest(5e10 + 1e5, 1e11)` takes 7.1 s). */
 const MAX_BINOMIAL_TEST_N = 100_000_000_000;

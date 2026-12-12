@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { quickSelectInPlace, medianNumbers } from '../src/utils/median-numbers.js';
+import { quickSelectInPlace, medianNumbers } from '@danielsimonjr/mathts-core/internal';
 import { quickSelect, medianSelect, minSelect, maxSelect } from '../src/typed/statistics.js';
 import { quantileSeq } from '../src/factories/index.js';
 import {

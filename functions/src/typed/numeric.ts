@@ -12,7 +12,16 @@
  */
 
 import { mathTyped } from '@danielsimonjr/mathts-core';
-import { NumericError, complexDivideParts } from '@danielsimonjr/mathts-core/internal';
+import {
+  NumericError,
+  complexDivideParts,
+  ABS_CUTOFF_LO,
+  SQUARED,
+  entryRange,
+  ldexp,
+  pow2ScaleExponent,
+  type Matrix as FactoryMatrix,
+} from '@danielsimonjr/mathts-core/internal';
 import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 import {
   decompositionInputToNestedArray,
@@ -22,15 +31,7 @@ import {
   type DenseMatrix,
   type SparseMatrix,
 } from '@danielsimonjr/mathts-matrix';
-import {
-  ABS_CUTOFF_LO,
-  SQUARED,
-  entryRange,
-  ldexp,
-  pow2ScaleExponent,
-} from '@danielsimonjr/mathts-core/internal';
 import { pivotTolerance } from '../algebra/solver/pivot-tolerance.js';
-import type { Matrix as FactoryMatrix } from '../utils/is.js';
 import {
   collectionSize,
   matrixRows,

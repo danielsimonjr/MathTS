@@ -30,7 +30,7 @@ import {
 } from '../native/signal/spectral-segments.js';
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import { assertAllocSize } from '../utils/limits.js';
-import { toSamples } from '../utils/samples.js';
+import { toSamples } from '@danielsimonjr/mathts-core/internal';
 import type { PublicParallelFFT } from './public-type-exports.js';
 import {
   fftCoreFloat64,

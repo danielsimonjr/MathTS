@@ -12,7 +12,7 @@
  *   - bin/hex/oct: sign-magnitude representation for negative numbers (NOT two's-complement),
  *     e.g. bin(-5) === '-0b101', hex(-5) === '-0x5'.
  *     (Two's-complement only applies when the optional wordSize argument is used.)
- *   - format: delegates to utils/string.ts `format()` which dispatches on number vs
+ *   - format: delegates to core/src/string.ts `format()` which dispatches on number vs
  *     BigNumber, with full options-object support (notation, precision, lowerExp, upperExp, etc.)
  *   - print: replaces $key / $key.nested placeholders in a template string using
  *     values from a supplied object or array.
@@ -20,10 +20,12 @@
  * @packageDocumentation
  */
 
-import { unaryCollectionCallback } from '@danielsimonjr/mathts-core/internal';
+import {
+  unaryCollectionCallback,
+  formatBigNumber,
+  formatGeneric as formatValue,
+} from '@danielsimonjr/mathts-core/internal';
 import { mathTyped, BigNumber, isBigNumber } from '@danielsimonjr/mathts-core';
-import { formatBigNumber } from '@danielsimonjr/mathts-core/internal';
-import { format as formatValue } from '../utils/string.js';
 import { formatWithOptions, fillPrintTemplate } from '../utils/print.js';
 
 // =============================================================================
@@ -182,7 +184,7 @@ export const oct = mathTyped('oct', {
  * Format a value of any type into a string.
  *
  * When called with a plain number or BigNumber it delegates to the lower-level
- * `utils/string.ts` formatter which supports the full options object:
+ * `core/src/string.ts` formatter which supports the full options object:
  * `{ notation, precision, lowerExp, upperExp, fraction, truncate }`.
  *
  * Passing a positional number as the second argument is shorthand for

@@ -1,14 +1,20 @@
-import { flatten, identify } from '../utils/array.js';
-import { factory } from '../utils/factory.js';
+import type { SetComparisonDeps } from './flatten-pair.js';
+import { flatten, identify, factory } from '@danielsimonjr/mathts-core/internal';
 import type { MathArray, Matrix } from '../../types/index.js';
 
 const name = 'setIsSubset';
-const dependencies = ['typed', 'size', 'subset', 'compareNatural', 'Index'];
+const dependencies = ['typed', 'size', 'subset', 'compareNatural', 'Index'] as const;
 
 export const createSetIsSubset = /* #__PURE__ */ factory(
   name,
   dependencies,
-  ({ typed, size, subset, compareNatural, Index }) => {
+  ({
+    typed,
+    size,
+    subset,
+    compareNatural,
+    Index,
+  }: Pick<SetComparisonDeps, (typeof dependencies)[number]>) => {
     /**
      * Check whether a (multi)set is a subset of another (multi)set. (Every element of set1 is the element of set2.)
      * Multi-dimension arrays will be converted to single-dimension arrays before the operation.

@@ -1,11 +1,6 @@
 // Type definitions re-exported for internal use
 // This file provides types needed by various source files
 
-// Re-export from local TypeScript definitions
-export type { TypedFunction } from './core/function/typed.js';
-export type { ConfigOptions } from './shared/config.js';
-export type { MathTSInstance } from './core/create.js';
-
 // Re-export from the types declaration file for external types
 export type {
   Matrix,
@@ -17,7 +12,7 @@ export type {
 
 // Type aliases for common types used internally
 /** The BigNumber type: the local Decimal class. */
-export type BigNumber = import('./type/local/Decimal.js').Decimal;
+export type BigNumber = import('@danielsimonjr/mathts-core/internal').Decimal;
 /** The Complex type from `complex.js`. */
 export type Complex = import('complex.js').default;
 /** The Fraction type from `fraction.js`. */

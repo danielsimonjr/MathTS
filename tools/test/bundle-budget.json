@@ -106,7 +106,7 @@
     },
     "functions/dist/index.js": {
       "export": "ArgumentsError",
-      "treeShake": false
+      "treeShake": true
     },
     "functions/dist/statistics/ordered-reductions.js": {
       "export": "sumNumberLeaves",

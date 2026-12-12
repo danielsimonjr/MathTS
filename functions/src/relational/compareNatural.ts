@@ -1,8 +1,10 @@
 import { naturalSort } from './natural-sort.js';
-import { typeOf } from '../utils/is.js';
+import {
+  factoryTypeOf as typeOf,
+  factory,
+  type TypedFunction,
+} from '@danielsimonjr/mathts-core/internal';
 import { compareArrays, compareMatricesAndArrays } from './compare-collections.js';
-import { factory } from '../utils/factory.js';
-import type { TypedFunction } from '../core/function/typed.js';
 
 // Type definitions for compareNatural
 interface Complex {

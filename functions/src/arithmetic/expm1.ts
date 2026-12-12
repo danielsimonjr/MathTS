@@ -1,6 +1,4 @@
-import { factory } from '../utils/factory.js';
-import type { TypedFunction } from '../core/function/typed.js';
-import { expm1Number } from '@danielsimonjr/mathts-core/internal';
+import { factory, type TypedFunction, expm1Number } from '@danielsimonjr/mathts-core/internal';
 
 // Type definitions for expm1
 interface ComplexType {

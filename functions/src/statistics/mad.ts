@@ -1,7 +1,6 @@
 import { isFraction } from '@danielsimonjr/mathts-core';
-import { factory } from '../utils/factory.js';
+import { factory, type TypedFunction } from '@danielsimonjr/mathts-core/internal';
 import { improveErrorMessage } from './utils/improveErrorMessage.js';
-import type { TypedFunction } from '../core/function/typed.js';
 import { flattenForStatistics, type FloatTyped } from './numeric-data.js';
 
 // Type definitions for mad

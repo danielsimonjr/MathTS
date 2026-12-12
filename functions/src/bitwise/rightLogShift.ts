@@ -1,17 +1,19 @@
-import { createMatAlgo02xDS0 } from '../type/matrix/utils/matAlgo02xDS0.js';
-import { createMatAlgo11xS0s } from '../type/matrix/utils/matAlgo11xS0s.js';
-import { createMatAlgo14xDs } from '../type/matrix/utils/matAlgo14xDs.js';
-import { createMatAlgo03xDSf } from '../type/matrix/utils/matAlgo03xDSf.js';
-import { createMatAlgo10xSids } from '../type/matrix/utils/matAlgo10xSids.js';
-import { createMatAlgo09xS0Sf } from '../type/matrix/utils/matAlgo09xS0Sf.js';
-import { isBigNumber } from '../utils/is.js';
-import { factory } from '../utils/factory.js';
-import { createMatrixAlgorithmSuite } from '../type/matrix/utils/matrixAlgorithmSuite.js';
-import { rightLogShiftNumber } from '@danielsimonjr/mathts-core/internal';
-import { createMatAlgo15xAs } from '../type/matrix/utils/matAlgo15xAs.js';
-import { deepMap } from '../utils/array.js';
-import type { TypedFunction } from '../core/function/typed.js';
-import type { AlgorithmFunction } from '../type/matrix/types.js';
+import {
+  createMatAlgo02xDS0,
+  createMatAlgo11xS0s,
+  createMatAlgo14xDs,
+  createMatAlgo03xDSf,
+  createMatAlgo10xSids,
+  createMatAlgo09xS0Sf,
+  factoryIsBigNumber as isBigNumber,
+  factory,
+  createMatrixAlgorithmSuite,
+  rightLogShiftNumber,
+  createMatAlgo15xAs,
+  deepMapArray as deepMap,
+  type TypedFunction,
+  type AlgorithmFunction,
+} from '@danielsimonjr/mathts-core/internal';
 
 // Type definitions for rightLogShift
 interface Matrix {

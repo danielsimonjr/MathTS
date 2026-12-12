@@ -46,9 +46,9 @@ describe('#1551 Fraction sign / integer fields (native factories)', () => {
 
   it('does not read fraction.js .s / .n / .d on Fraction signatures', () => {
     const files = [
-      'utils/isPositive.ts',
-      'utils/isNegative.ts',
-      'utils/isInteger.ts',
+      '../../core/src/factory-substrate/is-positive.ts',
+      '../../core/src/factory-substrate/is-negative.ts',
+      '../../core/src/factory-substrate/is-integer.ts',
       'arithmetic/fix.ts',
       'arithmetic/pow.ts',
     ];

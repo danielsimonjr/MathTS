@@ -7,7 +7,7 @@
  * (`BridgeDenseMatrix`, `BridgeSparseMatrix`: the mathjs storage layout that the factory
  * functions read). The `@danielsimonjr/mathts-matrix` package exports its own `DenseMatrix` and
  * `SparseMatrix` (Float64Array storage, the linear-algebra kernels), which some functions return
- * for an argument of that class. Every function accepts both. The predicates in `is.ts` test the
+ * for an argument of that class. Every function accepts both. The boxed matrix predicates test the
  * mathjs prototype flags only: the factory layer dispatches on them, and its implementations
  * read the boxed layout, so they must stay as they are. These public predicates are true for a
  * matrix of either family (#1878): before, `isMatrix(DenseMatrix.diagonal([2, 2], [1, 2]))` and
@@ -23,14 +23,14 @@ import {
   type DenseMatrix as NativeDenseMatrix,
   type SparseMatrix as NativeSparseMatrix,
 } from '@danielsimonjr/mathts-matrix';
+import { isMatrix as isBoxedMatrix } from './is.js';
 import {
-  isMatrix as isBoxedMatrix,
-  isDenseMatrix as isBoxedDenseMatrix,
-  isSparseMatrix as isBoxedSparseMatrix,
+  factoryIsDenseMatrix as isBoxedDenseMatrix,
+  factoryIsSparseMatrix as isBoxedSparseMatrix,
   type Matrix,
   type DenseMatrix,
   type SparseMatrix,
-} from './is.js';
+} from '@danielsimonjr/mathts-core/internal';
 
 /** True for a matrix of either family: a `matrix()` / `sparse()` result or a matrix-package matrix. */
 export function isMatrix(x: unknown): x is Matrix | NativeMatrix<number> {

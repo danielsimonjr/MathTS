@@ -1,10 +1,12 @@
-import type { TypedFunction } from '../core/function/typed.js';
-import type { AlgorithmFunction } from '../type/matrix/types.js';
-import { createMatAlgo01xDSid } from '../type/matrix/utils/matAlgo01xDSid.js';
-import { createMatAlgo04xSidSid } from '../type/matrix/utils/matAlgo04xSidSid.js';
-import { createMatAlgo10xSids } from '../type/matrix/utils/matAlgo10xSids.js';
-import { createMatrixAlgorithmSuite } from '../type/matrix/utils/matrixAlgorithmSuite.js';
-import { factory } from '../utils/factory.js';
+import {
+  type TypedFunction,
+  type AlgorithmFunction,
+  createMatAlgo01xDSid,
+  createMatAlgo04xSidSid,
+  createMatAlgo10xSids,
+  createMatrixAlgorithmSuite,
+  factory,
+} from '@danielsimonjr/mathts-core/internal';
 
 interface SelectedAddDependencies {
   typed: TypedFunction;

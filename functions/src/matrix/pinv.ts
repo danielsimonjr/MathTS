@@ -1,8 +1,10 @@
 import { isMatrix } from '../utils/is.js';
-import { arraySize } from '../utils/array.js';
-import { factory } from '../utils/factory.js';
-import { format } from '../utils/string.js';
-import { clone } from '../utils/object.js';
+import {
+  arraySize,
+  factory,
+  formatGeneric as format,
+  clone,
+} from '@danielsimonjr/mathts-core/internal';
 
 // Type definitions
 import type BigNumber from 'bignumber.js';

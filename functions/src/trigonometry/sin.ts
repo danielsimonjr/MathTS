@@ -1,6 +1,5 @@
-import { factory } from '../utils/factory.js';
+import { factory, type TypedFunction } from '@danielsimonjr/mathts-core/internal';
 import { createTrigUnit } from './trigUnit.js';
-import type { TypedFunction } from '../core/function/typed.js';
 
 // Type definitions for sin
 interface BigNumberType {

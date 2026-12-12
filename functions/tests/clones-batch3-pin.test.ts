@@ -8,14 +8,16 @@ import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { BigNumber } from '@danielsimonjr/mathts-core';
 import { setEqual, setDisjoint, solveDDE, solveODE } from '../src/index.js';
 import { factory_ceil, factory_floor, factory_norm, matrix } from '../src/factories/index.js';
-import { flatten } from '../src/utils/array.js';
+import {
+  flatten,
+  nearlyEqualBigNumber as bigNearlyEqual,
+  DEFAULT_CONFIG,
+} from '@danielsimonjr/mathts-core/internal';
 import { fuseUnaryChainReduceAsync } from '../src/typed/fused.js';
 import { reduceNumbers } from '../src/gpu/elementwise-gpu.js';
 import { snapBig, snapNumber } from '../src/arithmetic/snap-to-round.js';
 import { hermiteCubic } from '../src/native/numeric/hermite.js';
-import { nearlyEqual as bigNearlyEqual } from '../src/utils/bignumber/nearlyEqual.js';
 import { disableGpu, enableGpu } from '@danielsimonjr/mathts-gpu';
-import { DEFAULT_CONFIG } from '../src/shared/config.js';
 
 const nm = factory_norm as (x: unknown, p?: unknown) => number;
 const ceilNum = factory_ceil as (x: number) => number;

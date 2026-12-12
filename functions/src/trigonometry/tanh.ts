@@ -1,6 +1,4 @@
-import { factory } from '../utils/factory.js';
-import type { TypedFunction } from '../core/function/typed.js';
-import { tanh as _tanh } from '../utils/number.js';
+import { factory, type TypedFunction, tanh as _tanh } from '@danielsimonjr/mathts-core/internal';
 
 // Type definitions for tanh
 interface TanhableType {

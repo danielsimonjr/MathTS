@@ -1,9 +1,11 @@
-import { factory } from '../utils/factory.js';
-import { deepMap } from '../utils/collection.js';
-import { unaryPlusNumber } from '@danielsimonjr/mathts-core/internal';
-import { safeNumberType } from '../utils/number.js';
-import type { TypedFunction } from '../core/function/typed.js';
-import type { ConfigOptions } from '../shared/config.js';
+import {
+  factory,
+  deepMap,
+  unaryPlusNumber,
+  safeNumberType,
+  type TypedFunction,
+  type ConfigOptions,
+} from '@danielsimonjr/mathts-core/internal';
 
 // Type definitions for unaryPlus
 interface HasCloneMethod {

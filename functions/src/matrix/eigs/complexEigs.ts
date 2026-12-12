@@ -1,7 +1,5 @@
-import { NumericError } from '@danielsimonjr/mathts-core/internal';
+import { NumericError, clone, realScale } from '@danielsimonjr/mathts-core/internal';
 import { isBigNumber } from '@danielsimonjr/mathts-core';
-import { clone } from '../../utils/object.js';
-import { realScale } from '../../utils/real-scale.js';
 import type BigNumber from 'bignumber.js';
 import type { Complex } from 'complex.js';
 

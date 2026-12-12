@@ -1,12 +1,14 @@
-import { factory } from '../utils/factory.js';
-import type { TypedFunction } from '../core/function/typed.js';
-import type { AlgorithmFunction } from '../type/matrix/types.js';
-import { createMatAlgo01xDSid } from '../type/matrix/utils/matAlgo01xDSid.js';
-import { createMatAlgo02xDS0 } from '../type/matrix/utils/matAlgo02xDS0.js';
-import { createMatAlgo06xS0S0 } from '../type/matrix/utils/matAlgo06xS0S0.js';
-import { createMatAlgo11xS0s } from '../type/matrix/utils/matAlgo11xS0s.js';
-import { createMatrixAlgorithmSuite } from '../type/matrix/utils/matrixAlgorithmSuite.js';
-import { nthRootNumber } from '@danielsimonjr/mathts-core/internal';
+import {
+  factory,
+  type TypedFunction,
+  type AlgorithmFunction,
+  createMatAlgo01xDSid,
+  createMatAlgo02xDS0,
+  createMatAlgo06xS0S0,
+  createMatAlgo11xS0s,
+  createMatrixAlgorithmSuite,
+  nthRootNumber,
+} from '@danielsimonjr/mathts-core/internal';
 
 // Type definitions for nthRoot
 interface BigNumberType {

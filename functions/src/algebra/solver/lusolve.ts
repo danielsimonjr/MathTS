@@ -1,4 +1,14 @@
-import { NumericError } from '@danielsimonjr/mathts-core/internal';
+import {
+  NumericError,
+  isArray,
+  factoryIsDenseMatrix as isDenseMatrix,
+  factoryIsSparseMatrix as isSparseMatrix,
+  factory,
+  formatGeneric as format,
+  arraySize,
+  type TypedFunction,
+  notSquareError,
+} from '@danielsimonjr/mathts-core/internal';
 import {
   decompositionInputToNestedArray,
   isPackedMatrixDescriptor,
@@ -8,24 +18,19 @@ import {
   densifyForSolver,
 } from '@danielsimonjr/mathts-matrix';
 import type { PackedMatrixDescriptor } from '@danielsimonjr/mathts-matrix';
-import { isArray, isDenseMatrix, isMatrix, isSparseMatrix } from '../../utils/is.js';
-import { factory } from '../../utils/factory.js';
-import { format } from '../../utils/string.js';
-import { arraySize } from '../../utils/array.js';
+import { isMatrix } from '../../utils/is.js';
 import {
   createSolveValidation,
   denseRightHandSide,
   nonSquareSolveError,
 } from './utils/solveValidation.js';
 import { csIpvec } from '../sparse/csIpvec.js';
-import type { TypedFunction } from '../../core/function/typed.js';
 import { BridgeSparseMatrix } from '../../shared/matrix-bridge.js';
 import { LUSOLVE_SINGULAR_MESSAGE } from './pivot-tolerance.js';
 import {
   validatePackedUpperTriangularPivots,
   validateUpperTriangularPivots,
 } from './validate-u-pivots.js';
-import { notSquareError } from '@danielsimonjr/mathts-core/internal';
 
 interface MatrixConstructor {
   (data: unknown[] | unknown[][], storage?: 'dense' | 'sparse'): DenseMatrix | SparseMatrix;

@@ -1,5 +1,5 @@
 import { BigNumber, isBigNumber, isFraction } from '@danielsimonjr/mathts-core';
-import { withWorkPrecision } from '../../utils/bignumber/work-precision.js';
+import { withWorkPrecision } from '@danielsimonjr/mathts-core/internal';
 
 type Rows = BigNumber[][];
 type Product = (a: Rows, b: Rows) => Rows;

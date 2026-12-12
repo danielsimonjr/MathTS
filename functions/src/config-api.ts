@@ -2,7 +2,7 @@
  * Runtime configuration accessor (GC12) — standalone module.
  *
  * `factoryScope.config` is a proxy over the same logical config every activated
- * factory captured as its `config` dependency (see factories/scope.ts). Functions
+ * factory captured as its `config` dependency (see shared/scope.ts). Functions
  * read it live at call time — e.g. `identity`/`range`'s `config.matrix === 'Array'`
  * return-type switch and `parseNumber`'s `config.number`. Process-wide updates go
  * through `config()` and mutate `DEFAULT_CONFIG` in place; synchronous per-call
@@ -13,10 +13,13 @@
  * generated declaration file.
  */
 import { BigNumber, isDeterministic, setDeterministic } from '@danielsimonjr/mathts-core';
-import { decimalRoundingFromCode } from '@danielsimonjr/mathts-core/internal';
-import { DEFAULT_CONFIG, type ConfigOptions } from './shared/config.js';
-import { translateDeprecatedEpsilon } from './core/function/config.js';
-import { pushConfigOverlay, popConfigOverlay } from './shared/scope.js';
+import {
+  DEFAULT_CONFIG,
+  pushConfigOverlay,
+  popConfigOverlay,
+  type ConfigOptions,
+  translateDeprecatedEpsilon,
+} from '@danielsimonjr/mathts-core/internal';
 import { enterSeedFrame, exitSeedFrame, reseedProcessRng } from './probability/util/live-rng.js';
 
 /**
@@ -63,20 +66,6 @@ export function runWithConfig<T>(overlay: Partial<ConfigOptions>, fn: () => T): 
     if (previous !== undefined && precision !== previous) {
       BigNumber.config({ precision: previous });
     }
-  }
-}
-
-/** Run synchronous BigNumber operations with local precision and a numeric decimal rounding code. */
-export function runWithBigNumberConfig<T>(precision: number, code: number, fn: () => T): T {
-  const rounding = decimalRoundingFromCode(code);
-  if (precision === BigNumber.precision && rounding === BigNumber.roundingMode) return fn();
-
-  const previous = { precision: BigNumber.precision, rounding: BigNumber.roundingMode };
-  BigNumber.config({ precision, rounding });
-  try {
-    return fn();
-  } finally {
-    BigNumber.config(previous);
   }
 }
 

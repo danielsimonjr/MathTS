@@ -1,10 +1,12 @@
 import { BigNumber as NativeBigNumber, isBigNumber } from '@danielsimonjr/mathts-core';
 import { isMatrix } from '../utils/is.js';
-import { arraySize } from '../utils/array.js';
-import { isInteger } from '../utils/number.js';
+import {
+  arraySize,
+  isInteger,
+  factory,
+  type TypedFunction,
+} from '@danielsimonjr/mathts-core/internal';
 import { assertAllocSize } from '../utils/limits.js';
-import { factory } from '../utils/factory.js';
-import type { TypedFunction } from '../core/function/typed.js';
 import type BigNumber from 'bignumber.js';
 
 // Type definitions for diag

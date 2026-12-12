@@ -1,7 +1,9 @@
-import { factory } from '../utils/factory.js';
-import { extend } from '../utils/object.js';
-import { createMatAlgo12xSfs } from '../type/matrix/utils/matAlgo12xSfs.js';
-import { createMatAlgo14xDs } from '../type/matrix/utils/matAlgo14xDs.js';
+import {
+  factory,
+  extend,
+  createMatAlgo12xSfs,
+  createMatAlgo14xDs,
+} from '@danielsimonjr/mathts-core/internal';
 
 // Type definitions
 interface TypedFunction<T = unknown> {

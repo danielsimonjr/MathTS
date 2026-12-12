@@ -1,15 +1,22 @@
-import { factory } from '../utils/factory.js';
-import { format } from '../utils/string.js';
+import {
+  factory,
+  formatGeneric as format,
+  realScale,
+  squaresLeaveRange,
+  factoryTypeOf as typeOf,
+  factoryIsBigNumber as isBigNumber,
+  isFraction,
+  ldexp,
+  notSquareError,
+  isExactZero,
+} from '@danielsimonjr/mathts-core/internal';
 import { createComplexEigs } from './eigs/complexEigs.js';
 import { createRealSymmetric } from './eigs/realSymmetric.js';
-import { realScale, squaresLeaveRange } from '../utils/real-scale.js';
-import { typeOf, isNumber, isBigNumber, isComplex, isFraction } from '../utils/is.js';
+import { isNumber, isComplex } from '../utils/is.js';
 
 // Type definitions
 import type BigNumber from 'bignumber.js';
 import type { Complex } from 'complex.js';
-import { ldexp, notSquareError } from '@danielsimonjr/mathts-core/internal';
-import { isExactZero } from '../utils/isExactZero.js';
 
 /** Scalar types supported by eigs */
 type Scalar = number | BigNumber | Complex;

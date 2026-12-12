@@ -2,8 +2,13 @@
  * Frozen snapshot of `functions/src/utils/map.ts` as it stood at the commit
  * BEFORE the Bucket B slice 2 redirect. See `functions-array-original.ts`'s header.
  */
-import { getSafeProperty, isSafeProperty, setSafeProperty } from '../../../src/utils/customs.js';
-import { isMap, isObject } from '../../../src/utils/is.js';
+import {
+  getSafeProperty,
+  isSafeProperty,
+  setSafeProperty,
+  isMap,
+  isObject,
+} from '@danielsimonjr/mathts-core/internal';
 
 /**
  * A map facade on a bare object.

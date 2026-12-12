@@ -17,9 +17,13 @@ import {
   isSparseMatrix as nativeSparse,
 } from '@danielsimonjr/mathts-matrix';
 import { collectionSize, type VectorMatrix } from '../typed/number-matrix.js';
-import { isMatrix, isSparseMatrix } from '../utils/is.js';
+import { isMatrix } from '../utils/is.js';
+import {
+  factoryIsSparseMatrix as isSparseMatrix,
+  arraySize,
+  validate,
+} from '@danielsimonjr/mathts-core/internal';
 import { boxedOfNative, denseOfSize, sparseOfSize } from '../shared/matrix-bridge.js';
-import { arraySize, validate } from '../utils/array.js';
 import {
   fftshift as fftshiftGeneric,
   ifftshift as ifftshiftGeneric,

@@ -14,7 +14,7 @@ import {
   bignumber,
 } from '../src/factories/index.js';
 import { factoryScope } from '../src/shared/scope.js';
-import { createIndexClass } from '../src/type/matrix/MatrixIndex.js';
+import { createIndexClass } from '@danielsimonjr/mathts-core/internal';
 import { matrixFromVectorList } from '../src/matrix/from-vectors.js';
 import { isLargeNumericSquare, NATIVE_MATRIX_THRESHOLD } from '../src/matrix/native-accel.js';
 

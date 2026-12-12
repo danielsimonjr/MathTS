@@ -51,9 +51,7 @@ export type DependencyName = string;
 /**
  * Type for the create callback function
  */
-export type CreateFunction<TDeps extends Record<string, unknown>, TResult> = (
-  dependencies: TDeps
-) => TResult;
+export type CreateFunction<TDeps extends object, TResult> = (dependencies: TDeps) => TResult;
 
 /**
  * Create a factory function, which can be used to inject dependencies.
@@ -86,7 +84,20 @@ export function factory<
   TResult = unknown,
 >(
   name: string,
-  dependencies: DependencyName[],
+  dependencies: readonly DependencyName[],
+  create: CreateFunction<TDeps, TResult>,
+  meta?: FactoryMeta
+): FactoryFunction<TResult>;
+// Factory dependency interfaces need only their named fields, without an index signature.
+export function factory<TDeps extends object = Record<string, unknown>, TResult = unknown>(
+  name: string,
+  dependencies: readonly DependencyName[],
+  create: CreateFunction<TDeps, TResult>,
+  meta?: FactoryMeta
+): FactoryFunction<TResult>;
+export function factory<TDeps extends object = Record<string, unknown>, TResult = unknown>(
+  name: string,
+  dependencies: readonly DependencyName[],
   create: CreateFunction<TDeps, TResult>,
   meta?: FactoryMeta
 ): FactoryFunction<TResult> {

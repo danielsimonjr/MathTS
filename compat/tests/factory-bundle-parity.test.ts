@@ -29,7 +29,7 @@ describe('compat factory bundles', () => {
     const answer = math.factory(
       'answer',
       ['initial'],
-      ({ initial }) =>
+      ({ initial }: { initial: number }) =>
         () =>
           initial * 6
     );

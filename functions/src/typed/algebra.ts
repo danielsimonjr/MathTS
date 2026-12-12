@@ -47,7 +47,7 @@ import {
 } from './factorization/index.js';
 import { polyGcdZ } from './factorization/integer-poly.js';
 import { euclidSnap } from './euclid.js';
-import { toSamples } from '../utils/samples.js';
+import { toSamples } from '@danielsimonjr/mathts-core/internal';
 import { renderPolynomial } from './render-polynomial.js';
 import {
   PolynomialDegreeError,

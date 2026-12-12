@@ -1,7 +1,16 @@
-import { factory } from '../../utils/factory.js';
-import type { Matrix, Complex, TypedFunction } from '../../types.js';
+import { factory, type TypedFunction } from '@danielsimonjr/mathts-core/internal';
+import type { Matrix, Complex } from '../../types.js';
 import { assertAllocSize } from '../../utils/limits.js';
 import { collectionSize } from '../../typed/number-matrix.js';
+
+interface FreqzDependencies {
+  typed: TypedFunction;
+  add: TypedFunction;
+  multiply: TypedFunction;
+  Complex: new (re: number, im: number) => Complex;
+  divide: TypedFunction;
+  matrix: (data: unknown) => Matrix;
+}
 
 const name = 'freqz';
 
@@ -28,9 +37,7 @@ export type FreqzFunction = FreqzOverloads & TypedFunction;
 export const createFreqz = /* #__PURE__ */ factory(
   name,
   dependencies,
-  // The deps are untyped (`any`), so the result is declared: without it the export
-  // inherits `any` from `typed(...)` instead of being a TypedFunction like the rest.
-  ({ typed, add, multiply, Complex, divide, matrix }): FreqzFunction => {
+  ({ typed, add, multiply, Complex, divide, matrix }: FreqzDependencies): FreqzFunction => {
     /**
      * Calculates the frequency response of a filter given its numerator and denominator coefficients.
      *

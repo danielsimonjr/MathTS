@@ -1,10 +1,13 @@
-import { deepForEach, reduce } from '../utils/collection.js';
-import { factory } from '../utils/factory.js';
-import { selectedReductionNumberParser } from '../utils/parseNumber.js';
-import { findTypedImpl } from '../utils/typed-impl.js';
+import {
+  deepForEach,
+  reduce,
+  factory,
+  selectedReductionNumberParser,
+  findTypedImpl,
+  type TypedFunction,
+  type ConfigOptions,
+} from '@danielsimonjr/mathts-core/internal';
 import { improveErrorMessage } from './utils/improveErrorMessage.js';
-import type { TypedFunction } from '../core/function/typed.js';
-import type { ConfigOptions } from '../shared/config.js';
 
 // Type definitions for prod
 interface MatrixType {

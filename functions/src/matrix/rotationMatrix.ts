@@ -1,8 +1,11 @@
-import { isBigNumber } from '../utils/is.js';
-import { factory } from '../utils/factory.js';
+import {
+  factoryIsBigNumber as isBigNumber,
+  factory,
+  type ConfigOptions,
+  type TypedFunction,
+} from '@danielsimonjr/mathts-core/internal';
 
-import type { TypedFunction, Matrix, BigNumber, Complex, Unit } from '../types.js';
-import type { ConfigOptions } from '../shared/config.js';
+import type { Matrix, BigNumber, Complex, Unit } from '../types.js';
 
 /** Rotation angle scalar */
 type Scalar = number | BigNumber | Complex | Unit;

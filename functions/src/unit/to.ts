@@ -1,6 +1,8 @@
-import { factory } from '../utils/factory.js';
-import { createMatrixAlgorithmSuite } from '../type/matrix/utils/matrixAlgorithmSuite.js';
-import type { TypedFunction } from '../core/function/typed.js';
+import {
+  factory,
+  createMatrixAlgorithmSuite,
+  type TypedFunction,
+} from '@danielsimonjr/mathts-core/internal';
 
 // Type definitions for unit conversion
 interface UnitType {

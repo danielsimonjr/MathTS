@@ -1,6 +1,5 @@
-import { factory } from '../utils/factory.js';
+import { factory, type TypedFunction } from '@danielsimonjr/mathts-core/internal';
 import { fillPrintTemplate } from '../utils/print.js';
-import type { TypedFunction } from '../core/function/typed.js';
 
 // Type definitions for print function
 interface PrintDependencies {

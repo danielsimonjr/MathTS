@@ -1,8 +1,10 @@
-import { clone } from '../utils/object.js';
-import { format } from '../utils/string.js';
-import { factory } from '../utils/factory.js';
-import type { TypedFunction } from '../core/function/typed.js';
-import { notSquareError } from '@danielsimonjr/mathts-core/internal';
+import {
+  clone,
+  formatGeneric as format,
+  factory,
+  type TypedFunction,
+  notSquareError,
+} from '@danielsimonjr/mathts-core/internal';
 
 // Type definitions for trace
 interface DenseMatrix {

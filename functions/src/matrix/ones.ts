@@ -1,4 +1,4 @@
-import { factory } from '../utils/factory.js';
+import { factory } from '@danielsimonjr/mathts-core/internal';
 import { createZerosAndOnes, Dependencies } from './utils/zerosAndOnes.js';
 
 const name = 'ones';

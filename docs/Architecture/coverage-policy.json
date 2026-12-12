@@ -5,7 +5,7 @@
   "categories": {
     "synced_mathjs_functions": {
       "label": "Synced mathjs categories in functions/",
-      "rationale": "Mechanically synced from upstream mathjs by ~/.claude/scripts/sync_mathjs_to_mathts.py. Exercised end-to-end through the active functions/src/typed/ dispatch layer (1,774 functions tests). Per CLAUDE.md: 'synced files are dormant — they are NOT exported from functions/src/index.ts directly; only functions/src/typed/ contains active implementations.'",
+      "rationale": "The activated mathjs factories are exercised through functions/src/factories/index.ts and the typed dispatch layer.",
       "pathPrefixes": [
         "functions/src/arithmetic/",
         "functions/src/algebra/",
@@ -26,9 +26,7 @@
         "functions/src/unit/",
         "functions/src/utils/",
         "functions/src/type/",
-        "functions/src/expression/",
-        "functions/src/numeric/",
-        "functions/src/core/function/"
+        "functions/src/numeric/"
       ]
     },
     "synced_wasm_bindings": {
@@ -76,7 +74,7 @@
     "type_only_barrels": {
       "label": "Type-only files",
       "rationale": "Pure interface / type declarations with no runtime to exercise. A vitest test would be a no-op.",
-      "exactPaths": ["functions/src/core/config.ts", "functions/src/types.ts"]
+      "exactPaths": ["functions/src/types.ts"]
     }
   }
 }

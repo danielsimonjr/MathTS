@@ -1,13 +1,17 @@
-import { isBigNumber, isMatrix } from '../utils/is.js';
-import { ArgumentsError, DimensionError } from '@danielsimonjr/mathts-core/internal';
-import { isInteger } from '../utils/number.js';
-import { format } from '../utils/string.js';
-import { clone } from '../utils/object.js';
-import { resize as arrayResize } from '../utils/array.js';
-import { factory } from '../utils/factory.js';
+import {
+  factoryIsBigNumber as isBigNumber,
+  ArgumentsError,
+  DimensionError,
+  isInteger,
+  formatGeneric as format,
+  clone,
+  resize as arrayResize,
+  factory,
+  type ConfigOptions,
+  type TypedFunction,
+} from '@danielsimonjr/mathts-core/internal';
+import { isMatrix } from '../utils/is.js';
 import { assertAllocSize } from '../utils/limits.js';
-import type { ConfigOptions } from '../shared/config.js';
-import type { TypedFunction } from '../core/function/typed.js';
 
 interface MatrixType {
   valueOf(): unknown[];

@@ -1,22 +1,170 @@
-import { runWithBigNumberConfig } from '../config-api.js';
-import { sumDecimal } from '../utils/bignumber/decimal-sum.js';
-import { roundedIntegerQuotient } from '../utils/bignumber/integer-quotient.js';
+import {
+  runWithBigNumberConfig,
+  sumDecimal,
+  roundedIntegerQuotient,
+  randomBigNumber,
+  installDecimalTranscendentals,
+  installDecimalClone,
+  installDecimalConstructorSettings,
+  createTyped,
+  fractionToNumberConversion,
+  configFactory,
+  replacer,
+  replaceJsonPrimitive,
+  type ConfigOptions,
+  format as formatNumber,
+  createMap as createScopeMap,
+  factoryChecks as checks,
+  factory,
+  isFactory,
+  type FactoryFunction,
+  bindFactoryCreator,
+  type FactoriesInput,
+  createClone,
+  createIsBounded,
+  createIsNaN,
+  createIsNegative,
+  createIsNumeric,
+  createIsPositive,
+  createNumeric,
+  createTypeOf,
+  createHasNumericValue,
+  createIsFinite,
+  createIsZero,
+  createParseNumberWithConfig,
+  createIsInteger,
+  createResultSet,
+  createSplitUnit,
+  createChainClass,
+  createIndexClass,
+  createChain,
+  createCreateUnit,
+  createUnitFunction,
+  DimensionError,
+  ArgumentsError,
+  createCompatUnitClass,
+  createUnitClass,
+  notSquareError,
+  product,
+  radixLiteralDecimalText,
+  readRadixLiteral,
+  createFibonacciHeapClass,
+  createImmutableDenseMatrixClass,
+  createSpaClass,
+  createIndex as createIndexFn,
+  createSpeedOfLight,
+  createGravitationConstant,
+  createPlanckConstant,
+  createReducedPlanckConstant,
+  createMagneticConstant,
+  createElectricConstant,
+  createVacuumImpedance,
+  createCoulomb,
+  createCoulombConstant,
+  createElementaryCharge,
+  createBohrMagneton,
+  createConductanceQuantum,
+  createInverseConductanceQuantum,
+  createMagneticFluxQuantum,
+  createNuclearMagneton,
+  createKlitzing,
+  createJosephson,
+  createFaraday,
+  createFineStructure,
+  createBoltzmann,
+  createGasConstant,
+  createMolarVolume,
+  createMolarMass,
+  createMolarMassC12,
+  createMolarPlanckConstant,
+  createAvogadro,
+  createLoschmidt,
+  createSackurTetrode,
+  createStefanBoltzmann,
+  createFirstRadiation,
+  createSpectralRadiance,
+  createSecondRadiation,
+  createWienDisplacement,
+  createElectronMass,
+  createProtonMass,
+  createNeutronMass,
+  createDeuteronMass,
+  createAtomicMass,
+  createBohrRadius,
+  createClassicalElectronRadius,
+  createGravity,
+  createPlanckLength,
+  createPlanckMass,
+  createPlanckTime,
+  createPlanckCharge,
+  createPlanckTemperature,
+  createHartreeEnergy,
+  createQuantumOfCirculation,
+  createRydberg,
+  createThomsonCrossSection,
+  createWeakMixingAngle,
+  createEfimovFactor,
+  createFermiCoupling,
+  compatCreateAtomicMass,
+  compatCreateAvogadro,
+  compatCreateBohrMagneton,
+  compatCreateBohrRadius,
+  compatCreateBoltzmann,
+  compatCreateClassicalElectronRadius,
+  compatCreateConductanceQuantum,
+  compatCreateCoulomb,
+  compatCreateCoulombConstant,
+  compatCreateDeuteronMass,
+  compatCreateEfimovFactor,
+  compatCreateElectricConstant,
+  compatCreateElectronMass,
+  compatCreateElementaryCharge,
+  compatCreateFaraday,
+  compatCreateFermiCoupling,
+  compatCreateFineStructure,
+  compatCreateFirstRadiation,
+  compatCreateGasConstant,
+  compatCreateGravitationConstant,
+  compatCreateGravity,
+  compatCreateHartreeEnergy,
+  compatCreateInverseConductanceQuantum,
+  compatCreateKlitzing,
+  compatCreateLoschmidt,
+  compatCreateMagneticConstant,
+  compatCreateMagneticFluxQuantum,
+  compatCreateMolarMass,
+  compatCreateMolarMassC12,
+  compatCreateMolarPlanckConstant,
+  compatCreateMolarVolume,
+  compatCreateNeutronMass,
+  compatCreateNuclearMagneton,
+  compatCreatePlanckCharge,
+  compatCreatePlanckConstant,
+  compatCreatePlanckLength,
+  compatCreatePlanckMass,
+  compatCreatePlanckTemperature,
+  compatCreatePlanckTime,
+  compatCreateProtonMass,
+  compatCreateQuantumOfCirculation,
+  compatCreateReducedPlanckConstant,
+  compatCreateRydberg,
+  compatCreateSackurTetrode,
+  compatCreateSecondRadiation,
+  compatCreateSpeedOfLight,
+  compatCreateStefanBoltzmann,
+  compatCreateThomsonCrossSection,
+  compatCreateVacuumImpedance,
+  compatCreateWeakMixingAngle,
+  compatCreateWienDisplacement,
+} from '@danielsimonjr/mathts-core/internal';
 import { boxForScalarConversion } from '../shared/sparse-adapter.js';
 import { MAX_LOOP_ORDER } from '../utils/limits.js';
 import { fractionPart } from '../shared/fraction-part.js';
-import { randomBigNumber } from '../utils/bignumber/secure-random.js';
-import { installDecimalTranscendentals } from '../utils/bignumber/decimal-transcendentals.js';
-import {
-  installDecimalClone,
-  installDecimalConstructorSettings,
-} from '../utils/bignumber/constructor-settings.js';
 import FractionJS from 'fraction.js';
 import { fractionNumDen } from '../arithmetic/fraction-num.js';
 import { createSelectedAdd } from '../arithmetic/selectedAdd.js';
 import { createSelectedMultiply } from '../arithmetic/selectedMultiply.js';
 import { createSelectedMatrix, createSelectedSparse } from './selected-matrix.js';
-import { createTyped, fractionToNumberConversion } from '../core/function/typed.js';
-import { configFactory } from '../core/function/config.js';
 import type { MathNode } from '@danielsimonjr/mathts-expression';
 import {
   type DenseMatrix,
@@ -35,13 +183,7 @@ import {
  */
 
 import { factoryScope, registerCompatFactoryTypes, type TypedBuilder } from '../shared/scope.js';
-import { replacer, replaceJsonPrimitive } from '../utils/json-replacer.js';
-import type { ConfigOptions } from '../shared/config.js';
-import { format as formatNumber } from '../utils/number.js';
-import { createMap as createScopeMap } from '../utils/map.js';
-import * as checks from '../utils/is.js';
-import { factory, isFactory, type FactoryFunction } from '../utils/factory.js';
-import { create as createFactoryInstance, type FactoriesInput } from '../core/create.js';
+import { runWithConfig } from '../config-api.js';
 import { mixin as attachEmitter } from '../utils/emitter.js';
 import { BridgeDenseMatrix, BridgeSparseMatrix } from '../shared/matrix-bridge.js';
 import { add, multiply } from '../typed/arithmetic.js';
@@ -172,15 +314,7 @@ import { createTanh } from '../trigonometry/tanh.js';
 import { createCompatToBest, createToBest } from '../unit/toBest.js';
 
 // utils
-import { createClone } from '../utils/clone.js';
-import { createIsBounded } from '../utils/isBounded.js';
-import { createIsNaN } from '../utils/isNaN.js';
-import { createIsNegative } from '../utils/isNegative.js';
-import { createIsNumeric } from '../utils/isNumeric.js';
-import { createIsPositive } from '../utils/isPositive.js';
 import { createIsPrime } from '../utils/isPrime.js';
-import { createNumeric } from '../utils/numeric.js';
-import { createTypeOf } from '../utils/typeOf.js';
 
 // ---------------------------------------------------------------------------
 // Tier 2: all imports
@@ -206,10 +340,6 @@ import { createHex } from '../string/hex.js';
 import { createOct } from '../string/oct.js';
 
 // utils
-import { createHasNumericValue } from '../utils/hasNumericValue.js';
-import { createIsFinite } from '../utils/isFinite.js';
-import { createIsZero } from '../utils/isZero.js';
-import { createParseNumberWithConfig } from '../utils/parseNumber.js';
 
 // ---------------------------------------------------------------------------
 // Tier 1: activate factories
@@ -600,7 +730,6 @@ import { createBernoulli } from '../probability/bernoulli.js';
 import { createEqual } from '../relational/equal.js';
 
 // utils
-import { createIsInteger } from '../utils/isInteger.js';
 
 // signal
 import { createZpk2tf } from '../native/signal/zpk2tf.js';
@@ -1053,8 +1182,6 @@ import {
   createHelpClass,
 } from '@danielsimonjr/mathts-expression';
 
-import { createResultSet } from '../type/resultset/ResultSet.js';
-
 // Build a mathWithTransform proxy (full math scope used as a proxy for now)
 const _mathWithTransform: Record<string, unknown> = { ...factoryScope };
 factoryScope.mathWithTransform = _mathWithTransform;
@@ -1201,9 +1328,7 @@ import {
   createSelectedSimplifyConstant,
 } from '../algebra/simplifyConstant.js';
 import { createUtil as createSimplifyUtil } from '../algebra/simplify/util.js';
-import { createSplitUnit } from '../type/unit/function/splitUnit.js';
 import { createFft, createSelectedFft } from '../matrix/fft.js';
-import { createChainClass } from '../type/chain/Chain.js';
 
 export const nodeOperations = createNodeOperations(
   factoryScope as Parameters<typeof createNodeOperations>[0]
@@ -1235,7 +1360,9 @@ factoryScope.splitUnit = splitUnit;
 export const fft = createFft(factoryScope as Parameters<typeof createFft>[0]);
 factoryScope.fft = fft;
 
-export const Chain = createChainClass(factoryScope as Parameters<typeof createChainClass>[0]);
+export const Chain: ReturnType<typeof createChainClass> = createChainClass(
+  factoryScope as Parameters<typeof createChainClass>[0]
+);
 factoryScope.Chain = Chain;
 // The class proxies the names on the scope now; the factories of the later tiers (subtract,
 // divide, mean, zeta, simplify, ...) are proxied when the first chain is built.
@@ -1248,10 +1375,6 @@ Chain.pendingProxies = (): Record<string, unknown> => factoryScope;
 import { createCompatSubtract, createSubtract } from '../arithmetic/subtract.js';
 import { createDivide, createSelectedDivide } from '../arithmetic/divide.js';
 import { createIfft, createSelectedIfft } from '../matrix/ifft.js';
-import { createIndexClass } from '../type/matrix/MatrixIndex.js';
-import { createChain } from '../type/chain/function/chain.js';
-import { createCreateUnit } from '../type/unit/function/createUnit.js';
-import { createUnitFunction } from '../type/unit/function/unit.js';
 import {
   type BigNumber as CoreBigNumber,
   type Complex as CoreComplex,
@@ -1263,18 +1386,6 @@ import {
   mathTyped as coreTyped,
   createMathTSTyped,
 } from '@danielsimonjr/mathts-core';
-import {
-  DimensionError,
-  ArgumentsError,
-  createCompatUnitClass,
-  createUnitClass,
-  notSquareError,
-  product,
-  radixLiteralDecimalText,
-  readRadixLiteral,
-} from '@danielsimonjr/mathts-core/internal';
-import { createFibonacciHeapClass } from '../type/matrix/FibonacciHeap.js';
-import { createImmutableDenseMatrixClass } from '../type/matrix/ImmutableDenseMatrix.js';
 
 // Need type constructors for downstream factories
 const _Unit = createUnitClass(factoryScope as Parameters<typeof createUnitClass>[0]);
@@ -1376,7 +1487,6 @@ import { createCsChol } from '../algebra/sparse/csChol.js';
 import { createCsLu } from '../algebra/sparse/csLu.js';
 import { csIpvec } from '../algebra/sparse/csIpvec.js';
 import { createCsSpsolve } from '../algebra/sparse/csSpsolve.js';
-import { createSpaClass } from '../type/matrix/Spa.js';
 import {
   createIntersect,
   createIntersection3d,
@@ -1399,7 +1509,6 @@ import { createSimplifyCore } from '../algebra/simplifyCore.js';
 import { createPolynomialRoot } from '../algebra/polynomialRoot.js';
 import { createSolveODE, rungeKuttaTableau } from '../native/numeric/solveODE.js';
 import { createZeta } from '../special/zeta.js';
-import { createIndex as createIndexFn } from '../type/matrix/function/index.js';
 
 // Spa needs FibonacciHeap
 const _Spa: ReturnType<typeof createSpaClass> = createSpaClass(
@@ -1714,118 +1823,6 @@ factoryScope.lyap = lyap;
 // each produces a `Unit` (or a dimensionless number) — see EXPANSION_PLAN W1.
 // ---------------------------------------------------------------------------
 
-import {
-  createSpeedOfLight,
-  createGravitationConstant,
-  createPlanckConstant,
-  createReducedPlanckConstant,
-  createMagneticConstant,
-  createElectricConstant,
-  createVacuumImpedance,
-  createCoulomb,
-  createCoulombConstant,
-  createElementaryCharge,
-  createBohrMagneton,
-  createConductanceQuantum,
-  createInverseConductanceQuantum,
-  createMagneticFluxQuantum,
-  createNuclearMagneton,
-  createKlitzing,
-  createJosephson,
-  createFaraday,
-  createFineStructure,
-  createBoltzmann,
-  createGasConstant,
-  createMolarVolume,
-  createMolarMass,
-  createMolarMassC12,
-  createMolarPlanckConstant,
-  createAvogadro,
-  createLoschmidt,
-  createSackurTetrode,
-  createStefanBoltzmann,
-  createFirstRadiation,
-  createSpectralRadiance,
-  createSecondRadiation,
-  createWienDisplacement,
-  createElectronMass,
-  createProtonMass,
-  createNeutronMass,
-  createDeuteronMass,
-  createAtomicMass,
-  createBohrRadius,
-  createClassicalElectronRadius,
-} from '../type/unit/physicalConstants.js';
-import {
-  createGravity,
-  createPlanckLength,
-  createPlanckMass,
-  createPlanckTime,
-  createPlanckCharge,
-  createPlanckTemperature,
-  createHartreeEnergy,
-  createQuantumOfCirculation,
-  createRydberg,
-  createThomsonCrossSection,
-  createWeakMixingAngle,
-  createEfimovFactor,
-  createFermiCoupling,
-} from '../type/unit/physicalConstants.js';
-
-import {
-  compatCreateAtomicMass,
-  compatCreateAvogadro,
-  compatCreateBohrMagneton,
-  compatCreateBohrRadius,
-  compatCreateBoltzmann,
-  compatCreateClassicalElectronRadius,
-  compatCreateConductanceQuantum,
-  compatCreateCoulomb,
-  compatCreateCoulombConstant,
-  compatCreateDeuteronMass,
-  compatCreateEfimovFactor,
-  compatCreateElectricConstant,
-  compatCreateElectronMass,
-  compatCreateElementaryCharge,
-  compatCreateFaraday,
-  compatCreateFermiCoupling,
-  compatCreateFineStructure,
-  compatCreateFirstRadiation,
-  compatCreateGasConstant,
-  compatCreateGravitationConstant,
-  compatCreateGravity,
-  compatCreateHartreeEnergy,
-  compatCreateInverseConductanceQuantum,
-  compatCreateKlitzing,
-  compatCreateLoschmidt,
-  compatCreateMagneticConstant,
-  compatCreateMagneticFluxQuantum,
-  compatCreateMolarMass,
-  compatCreateMolarMassC12,
-  compatCreateMolarPlanckConstant,
-  compatCreateMolarVolume,
-  compatCreateNeutronMass,
-  compatCreateNuclearMagneton,
-  compatCreatePlanckCharge,
-  compatCreatePlanckConstant,
-  compatCreatePlanckLength,
-  compatCreatePlanckMass,
-  compatCreatePlanckTemperature,
-  compatCreatePlanckTime,
-  compatCreateProtonMass,
-  compatCreateQuantumOfCirculation,
-  compatCreateReducedPlanckConstant,
-  compatCreateRydberg,
-  compatCreateSackurTetrode,
-  compatCreateSecondRadiation,
-  compatCreateSpeedOfLight,
-  compatCreateStefanBoltzmann,
-  compatCreateThomsonCrossSection,
-  compatCreateVacuumImpedance,
-  compatCreateWeakMixingAngle,
-  compatCreateWienDisplacement,
-} from '../type/unit/physicalConstants.js';
-
 export const speedOfLight = createSpeedOfLight(
   factoryScope as Parameters<typeof createSpeedOfLight>[0]
 );
@@ -2111,18 +2108,16 @@ const createSelectedCombinationsWithRep = /* #__PURE__ */ factory(
     })
 );
 
-const createSelectedParse: FactoryFunction<
-  Record<string, unknown>,
-  ReturnType<typeof createParse>
-> = /* #__PURE__ */ factory('parse', createParse.dependencies, (deps: Record<string, unknown>) => {
-  const parse = createParse(Object.assign(Object.create(deps), { compatSyntax: true }));
-  const typed = deps.typed as typeof coreTyped;
-  typed.addConversion(
-    { from: 'string', to: 'Node', convert: (value) => parse(value as string) },
-    { override: true }
-  );
-  return parse;
-});
+const createSelectedParse: FactoryFunction<ReturnType<typeof createParse>> =
+  /* #__PURE__ */ factory('parse', createParse.dependencies, (deps: Record<string, unknown>) => {
+    const parse = createParse(Object.assign(Object.create(deps), { compatSyntax: true }));
+    const typed = deps.typed as typeof coreTyped;
+    typed.addConversion(
+      { from: 'string', to: 'Node', convert: (value) => parse(value as string) },
+      { override: true }
+    );
+    return parse;
+  });
 
 const createSelectedMean = /* #__PURE__ */ factory(
   'mean',
@@ -2782,6 +2777,8 @@ function isFactoryBundle(value: unknown, ancestors: Set<object>): boolean {
   return result;
 }
 
+const createFactoryInstance = /* @__PURE__ */ bindFactoryCreator(attachEmitter, runWithConfig);
+
 /** Load a namespace of dependency factories through the mathjs factory loader. */
 function tryCreateFactoryBundle(
   factories: Record<string, unknown> | readonly unknown[],
@@ -2798,7 +2795,7 @@ function selectedTransform<TResult>(
   // mathjs transform factories declare the full dependency list of the raw function they
   // wrap; the selected transform pins that list so its `.dependencies` matches the oracle.
   transformDependencies?: string[]
-): FactoryFunction<Record<string, unknown>, TResult> {
+): FactoryFunction<TResult> {
   return factory(
     base.fn,
     transformDependencies ?? [...base.dependencies, ...extraDependencies],
@@ -2807,63 +2804,48 @@ function selectedTransform<TResult>(
   );
 }
 
-const createSelectedMapTransform: FactoryFunction<
-  Record<string, unknown>,
-  ReturnType<typeof createMapTransform>
-> = /* #__PURE__ */ selectedTransform(createMapTransform, createMap);
+const createSelectedMapTransform: FactoryFunction<ReturnType<typeof createMapTransform>> =
+  /* #__PURE__ */ selectedTransform(createMapTransform, createMap);
 
-const createSelectedFilterTransform: FactoryFunction<
-  Record<string, unknown>,
-  ReturnType<typeof createFilterTransform>
-> = /* #__PURE__ */ selectedTransform(createFilterTransform, createFilter);
+const createSelectedFilterTransform: FactoryFunction<ReturnType<typeof createFilterTransform>> =
+  /* #__PURE__ */ selectedTransform(createFilterTransform, createFilter);
 
-const createSelectedForEachTransform: FactoryFunction<
-  Record<string, unknown>,
-  ReturnType<typeof createForEachTransform>
-> = /* #__PURE__ */ selectedTransform(createForEachTransform, createForEach);
+const createSelectedForEachTransform: FactoryFunction<ReturnType<typeof createForEachTransform>> =
+  /* #__PURE__ */ selectedTransform(createForEachTransform, createForEach);
 
-const createSelectedMinTransform: FactoryFunction<
-  Record<string, unknown>,
-  ReturnType<typeof createMinTransform>
-> = /* #__PURE__ */ selectedTransform(
-  createMinTransform,
-  createMin,
-  [],
-  ['typed', 'config', 'numeric', 'smaller', 'isNaN']
-);
+const createSelectedMinTransform: FactoryFunction<ReturnType<typeof createMinTransform>> =
+  /* #__PURE__ */ selectedTransform(
+    createMinTransform,
+    createMin,
+    [],
+    ['typed', 'config', 'numeric', 'smaller', 'isNaN']
+  );
 
-const createSelectedMaxTransform: FactoryFunction<
-  Record<string, unknown>,
-  ReturnType<typeof createMaxTransform>
-> = /* #__PURE__ */ selectedTransform(
-  createMaxTransform,
-  createMax,
-  [],
-  ['typed', 'config', 'numeric', 'larger', 'isNaN']
-);
+const createSelectedMaxTransform: FactoryFunction<ReturnType<typeof createMaxTransform>> =
+  /* #__PURE__ */ selectedTransform(
+    createMaxTransform,
+    createMax,
+    [],
+    ['typed', 'config', 'numeric', 'larger', 'isNaN']
+  );
 
-const createSelectedSumTransform: FactoryFunction<
-  Record<string, unknown>,
-  ReturnType<typeof createSumTransform>
-> = /* #__PURE__ */ selectedTransform(
-  createSumTransform,
-  createCompatBridgeSum,
-  [],
-  ['typed', 'config', 'add', 'numeric']
-);
+const createSelectedSumTransform: FactoryFunction<ReturnType<typeof createSumTransform>> =
+  /* #__PURE__ */ selectedTransform(
+    createSumTransform,
+    createCompatBridgeSum,
+    [],
+    ['typed', 'config', 'add', 'numeric']
+  );
 
-const createSelectedCumSumTransform: FactoryFunction<
-  Record<string, unknown>,
-  ReturnType<typeof createCumSumTransform>
-> = /* #__PURE__ */ selectedTransform(
-  createCumSumTransform,
-  createCumSum,
-  [],
-  ['typed', 'add', 'unaryPlus']
-);
+const createSelectedCumSumTransform: FactoryFunction<ReturnType<typeof createCumSumTransform>> =
+  /* #__PURE__ */ selectedTransform(
+    createCumSumTransform,
+    createCumSum,
+    [],
+    ['typed', 'add', 'unaryPlus']
+  );
 
 const createSelectedMapSlicesTransform: FactoryFunction<
-  Record<string, unknown>,
   ReturnType<typeof createMapSlicesTransform>
 > = /* #__PURE__ */ selectedTransform(
   createMapSlicesTransform,
@@ -2872,125 +2854,99 @@ const createSelectedMapSlicesTransform: FactoryFunction<
   ['typed', 'isInteger']
 );
 
-const createSelectedMeanTransform: FactoryFunction<
-  Record<string, unknown>,
-  ReturnType<typeof createMeanTransform>
-> = /* #__PURE__ */ selectedTransform(createMeanTransform, createSelectedMean);
+const createSelectedMeanTransform: FactoryFunction<ReturnType<typeof createMeanTransform>> =
+  /* #__PURE__ */ selectedTransform(createMeanTransform, createSelectedMean);
 
-const createSelectedOrTransform: FactoryFunction<
-  Record<string, unknown>,
-  ReturnType<typeof createOrTransform>
-> = /* #__PURE__ */ selectedTransform(
-  createOrTransform,
-  createOr,
-  [],
-  ['typed', 'matrix', 'equalScalar', 'DenseMatrix', 'concat']
-);
+const createSelectedOrTransform: FactoryFunction<ReturnType<typeof createOrTransform>> =
+  /* #__PURE__ */ selectedTransform(
+    createOrTransform,
+    createOr,
+    [],
+    ['typed', 'matrix', 'equalScalar', 'DenseMatrix', 'concat']
+  );
 
-const createSelectedBitOrTransform: FactoryFunction<
-  Record<string, unknown>,
-  ReturnType<typeof createBitOrTransform>
-> = /* #__PURE__ */ selectedTransform(
-  createBitOrTransform,
-  createBitOr,
-  [],
-  ['typed', 'matrix', 'equalScalar', 'DenseMatrix', 'concat']
-);
+const createSelectedBitOrTransform: FactoryFunction<ReturnType<typeof createBitOrTransform>> =
+  /* #__PURE__ */ selectedTransform(
+    createBitOrTransform,
+    createBitOr,
+    [],
+    ['typed', 'matrix', 'equalScalar', 'DenseMatrix', 'concat']
+  );
 
-const createSelectedNullishTransform: FactoryFunction<
-  Record<string, unknown>,
-  ReturnType<typeof createNullishTransform>
-> = /* #__PURE__ */ selectedTransform(
-  createNullishTransform,
-  createNullish,
-  [],
-  ['typed', 'matrix', 'size', 'flatten', 'deepEqual']
-);
+const createSelectedNullishTransform: FactoryFunction<ReturnType<typeof createNullishTransform>> =
+  /* #__PURE__ */ selectedTransform(
+    createNullishTransform,
+    createNullish,
+    [],
+    ['typed', 'matrix', 'size', 'flatten', 'deepEqual']
+  );
 
-const createSelectedColumnTransform: FactoryFunction<
-  Record<string, unknown>,
-  ReturnType<typeof createColumnTransform>
-> = /* #__PURE__ */ selectedTransform(
-  createColumnTransform,
-  createColumn,
-  [],
-  ['typed', 'Index', 'matrix', 'range']
-);
+const createSelectedColumnTransform: FactoryFunction<ReturnType<typeof createColumnTransform>> =
+  /* #__PURE__ */ selectedTransform(
+    createColumnTransform,
+    createColumn,
+    [],
+    ['typed', 'Index', 'matrix', 'range']
+  );
 
-const createSelectedRowTransform: FactoryFunction<
-  Record<string, unknown>,
-  ReturnType<typeof createRowTransform>
-> = /* #__PURE__ */ selectedTransform(
-  createRowTransform,
-  createRow,
-  [],
-  ['typed', 'Index', 'matrix', 'range']
-);
+const createSelectedRowTransform: FactoryFunction<ReturnType<typeof createRowTransform>> =
+  /* #__PURE__ */ selectedTransform(
+    createRowTransform,
+    createRow,
+    [],
+    ['typed', 'Index', 'matrix', 'range']
+  );
 
-const createSelectedConcatTransform: FactoryFunction<
-  Record<string, unknown>,
-  ReturnType<typeof createConcatTransform>
-> = /* #__PURE__ */ selectedTransform(
-  createConcatTransform,
-  createConcat,
-  [],
-  ['typed', 'matrix', 'isInteger']
-);
+const createSelectedConcatTransform: FactoryFunction<ReturnType<typeof createConcatTransform>> =
+  /* #__PURE__ */ selectedTransform(
+    createConcatTransform,
+    createConcat,
+    [],
+    ['typed', 'matrix', 'isInteger']
+  );
 
-const createSelectedAndTransform: FactoryFunction<
-  Record<string, unknown>,
-  ReturnType<typeof createAndTransform>
-> = /* #__PURE__ */ selectedTransform(
-  createAndTransform,
-  createAnd,
-  [],
-  ['typed', 'matrix', 'zeros', 'add', 'equalScalar', 'isZero', 'not', 'concat']
-);
+const createSelectedAndTransform: FactoryFunction<ReturnType<typeof createAndTransform>> =
+  /* #__PURE__ */ selectedTransform(
+    createAndTransform,
+    createAnd,
+    [],
+    ['typed', 'matrix', 'zeros', 'add', 'equalScalar', 'isZero', 'not', 'concat']
+  );
 
-const createSelectedBitAndTransform: FactoryFunction<
-  Record<string, unknown>,
-  ReturnType<typeof createBitAndTransform>
-> = /* #__PURE__ */ selectedTransform(
-  createBitAndTransform,
-  createBitAnd,
-  [],
-  ['typed', 'matrix', 'zeros', 'add', 'equalScalar', 'isZero', 'not', 'concat']
-);
+const createSelectedBitAndTransform: FactoryFunction<ReturnType<typeof createBitAndTransform>> =
+  /* #__PURE__ */ selectedTransform(
+    createBitAndTransform,
+    createBitAnd,
+    [],
+    ['typed', 'matrix', 'zeros', 'add', 'equalScalar', 'isZero', 'not', 'concat']
+  );
 
-const createSelectedDiffTransform: FactoryFunction<
-  Record<string, unknown>,
-  ReturnType<typeof createDiffTransform>
-> = /* #__PURE__ */ selectedTransform(
-  createDiffTransform,
-  createDiff,
-  [],
-  ['typed', 'matrix', 'subtract', 'number', 'bignumber']
-);
+const createSelectedDiffTransform: FactoryFunction<ReturnType<typeof createDiffTransform>> =
+  /* #__PURE__ */ selectedTransform(
+    createDiffTransform,
+    createDiff,
+    [],
+    ['typed', 'matrix', 'subtract', 'number', 'bignumber']
+  );
 
-const createSelectedSubsetTransform: FactoryFunction<
-  Record<string, unknown>,
-  ReturnType<typeof createSubsetTransform>
-> = /* #__PURE__ */ selectedTransform(
-  createSubsetTransform,
-  createSubset,
-  [],
-  ['typed', 'matrix', 'zeros', 'add']
-);
+const createSelectedSubsetTransform: FactoryFunction<ReturnType<typeof createSubsetTransform>> =
+  /* #__PURE__ */ selectedTransform(
+    createSubsetTransform,
+    createSubset,
+    [],
+    ['typed', 'matrix', 'zeros', 'add']
+  );
 
-const createSelectedPrintTransform: FactoryFunction<
-  Record<string, unknown>,
-  ReturnType<typeof createPrintTransform>
-> = /* #__PURE__ */ selectedTransform(
-  createPrintTransform,
-  createPrint,
-  [],
-  ['typed', 'matrix', 'zeros', 'add']
-);
+const createSelectedPrintTransform: FactoryFunction<ReturnType<typeof createPrintTransform>> =
+  /* #__PURE__ */ selectedTransform(
+    createPrintTransform,
+    createPrint,
+    [],
+    ['typed', 'matrix', 'zeros', 'add']
+  );
 
-const createSelectedRangeTransform: FactoryFunction<
-  Record<string, unknown>,
-  ReturnType<typeof createRangeTransform>
-> = /* #__PURE__ */ selectedTransform(createRangeTransform, createRange);
+const createSelectedRangeTransform: FactoryFunction<ReturnType<typeof createRangeTransform>> =
+  /* #__PURE__ */ selectedTransform(createRangeTransform, createRange);
 
 const createSelectedSolveODE: typeof createSolveODE = /* #__PURE__ */ factory(
   'solveODE',
@@ -3275,28 +3231,23 @@ const createSelectedQuantileSeq: typeof createQuantileSeq = /* #__PURE__ */ fact
     })
 );
 
-const createSelectedVarianceTransform: FactoryFunction<
-  Record<string, unknown>,
-  ReturnType<typeof createVarianceTransform>
-> = /* #__PURE__ */ selectedTransform(
-  createVarianceTransform,
-  createSelectedVariance,
-  [],
-  ['typed', 'add', 'subtract', 'multiply', 'divide', 'mapSlices', 'isNaN']
-);
+const createSelectedVarianceTransform: FactoryFunction<ReturnType<typeof createVarianceTransform>> =
+  /* #__PURE__ */ selectedTransform(
+    createVarianceTransform,
+    createSelectedVariance,
+    [],
+    ['typed', 'add', 'subtract', 'multiply', 'divide', 'mapSlices', 'isNaN']
+  );
 
-const createSelectedStdTransform: FactoryFunction<
-  Record<string, unknown>,
-  ReturnType<typeof createStdTransform>
-> = /* #__PURE__ */ selectedTransform(
-  createStdTransform,
-  createSelectedStd,
-  [],
-  ['typed', 'map', 'sqrt', 'variance']
-);
+const createSelectedStdTransform: FactoryFunction<ReturnType<typeof createStdTransform>> =
+  /* #__PURE__ */ selectedTransform(
+    createStdTransform,
+    createSelectedStd,
+    [],
+    ['typed', 'map', 'sqrt', 'variance']
+  );
 
 const createSelectedQuantileSeqTransform: FactoryFunction<
-  Record<string, unknown>,
   ReturnType<typeof createQuantileSeqTransform>
 > = /* #__PURE__ */ factory(
   'quantileSeq',
@@ -3416,8 +3367,8 @@ const createSelectedExpm = /* #__PURE__ */ factory(
 );
 
 function selectedMatrixFromVectors(
-  base: FactoryFunction<Record<string, unknown>, (...vectors: unknown[]) => unknown>
-): FactoryFunction<Record<string, unknown>, (...vectors: unknown[]) => unknown> {
+  base: FactoryFunction<(...vectors: unknown[]) => unknown>
+): FactoryFunction<(...vectors: unknown[]) => unknown> {
   return factory(base.fn, base.dependencies, (deps: Record<string, unknown>) => {
     const typed = deps.typed as TypedBuilder;
     const matrix = deps.matrix as (data: unknown) => unknown;
@@ -4302,14 +4253,8 @@ export const factory_compatBridge = {
    */
   sparseFactories: {
     csIpvec,
-    createCsSqr: createCsSqr as FactoryFunction<
-      Record<string, unknown>,
-      (...args: unknown[]) => unknown
-    >,
-    createCsLu: createCsLu as FactoryFunction<
-      Record<string, unknown>,
-      (...args: unknown[]) => unknown
-    >,
+    createCsSqr: createCsSqr as FactoryFunction<(...args: unknown[]) => unknown>,
+    createCsLu: createCsLu as FactoryFunction<(...args: unknown[]) => unknown>,
   },
   checks,
   factory,

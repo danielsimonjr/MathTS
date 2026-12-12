@@ -3,8 +3,11 @@ import {
   isFunctionNode,
   isOperatorNode,
   isParenthesisNode,
-} from '../../utils/is.js';
-export { isConstantNode, isSymbolNode as isVariableNode } from '../../utils/is.js';
+} from '@danielsimonjr/mathts-core/internal';
+export {
+  isConstantNode,
+  isSymbolNode as isVariableNode,
+} from '@danielsimonjr/mathts-core/internal';
 import type { MathNode, OperatorNode, FunctionNode, ParenthesisNode } from '../../utils/node.js';
 
 /**

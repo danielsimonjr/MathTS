@@ -1,5 +1,5 @@
 import { readSkip } from './numeric-data.js';
-import { minFrom, quickSelectInPlace } from '../utils/median-numbers.js';
+import { minFrom, quickSelectInPlace } from '@danielsimonjr/mathts-core/internal';
 
 /**
  * NumPy 2.x `method=` quantile definitions (Hyndman–Fan + legacy names).

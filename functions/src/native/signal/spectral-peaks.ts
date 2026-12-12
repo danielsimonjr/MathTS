@@ -26,7 +26,7 @@ import {
   windowFunctionCore,
   type SpectralSegmentOptions,
 } from './spectral-segments.js';
-import { toSamples } from '../../utils/samples.js';
+import { toSamples } from '@danielsimonjr/mathts-core/internal';
 
 type SampleInput = readonly number[] | VectorMatrix;
 

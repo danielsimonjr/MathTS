@@ -1,14 +1,14 @@
-import { createMap } from '../utils/map.js';
 import {
+  createMap,
   isFunctionNode,
   isNode,
   isOperatorNode,
   isParenthesisNode,
   isSymbolNode,
-} from '../utils/is.js';
-import { factory } from '../utils/factory.js';
+  factory,
+  type TypedFunction,
+} from '@danielsimonjr/mathts-core/internal';
 import type { MathNode } from '../utils/node.js';
-import type { TypedFunction } from '../core/function/typed.js';
 
 // Type definitions for resolve
 interface SymbolNodeType extends MathNode {

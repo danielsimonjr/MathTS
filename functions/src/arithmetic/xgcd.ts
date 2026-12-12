@@ -1,7 +1,9 @@
 import type { BigNumber as Decimal } from '@danielsimonjr/mathts-core';
-import { factory } from '../utils/factory.js';
-import type { TypedFunction } from '../core/function/typed.js';
-import type { ConfigOptions } from '../shared/config.js';
+import {
+  factory,
+  type TypedFunction,
+  type ConfigOptions,
+} from '@danielsimonjr/mathts-core/internal';
 import { xgcd as typedXgcd } from '../typed/arithmetic.js';
 
 interface XgcdDependencies {

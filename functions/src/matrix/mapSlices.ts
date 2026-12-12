@@ -1,9 +1,14 @@
-import { IndexError, _switch, validateDimension } from '@danielsimonjr/mathts-core/internal';
-import { factory } from '../utils/factory.js';
-import { arraySize } from '../utils/array.js';
+import {
+  IndexError,
+  _switch,
+  validateDimension,
+  factory,
+  arraySize,
+  type TypedFunction,
+} from '@danielsimonjr/mathts-core/internal';
 import { isMatrix } from '../utils/is.js';
 
-import { TypedFunction, Matrix, BigNumber } from '../types.js';
+import type { Matrix, BigNumber } from '../types.js';
 
 /** Callback applied to each slice (an array), returning a scalar. */
 type SliceCallback = (...args: unknown[]) => unknown;

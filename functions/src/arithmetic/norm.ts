@@ -1,9 +1,13 @@
 import { BigNumber as CoreBigNumber } from '@danielsimonjr/mathts-core';
-import { bigHypot, pNormSumInRange } from '../utils/bignumber-hypot.js';
-import { factory } from '../utils/factory.js';
+import {
+  bigHypot,
+  pNormSumInRange,
+  factory,
+  type TypedFunction,
+  realScale,
+  rootOfSquaresLostDigits,
+} from '@danielsimonjr/mathts-core/internal';
 import { norm2, SQUARES_SAFE_MIN } from '@danielsimonjr/mathts-core';
-import type { TypedFunction } from '../core/function/typed.js';
-import { realScale, rootOfSquaresLostDigits } from '../utils/real-scale.js';
 
 // Type definitions for norm
 interface ComplexType {

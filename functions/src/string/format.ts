@@ -1,7 +1,9 @@
-import { format as formatString } from '../utils/string.js';
+import {
+  formatGeneric as formatString,
+  factory,
+  type TypedFunction,
+} from '@danielsimonjr/mathts-core/internal';
 import { formatWithOptions } from '../utils/print.js';
-import { factory } from '../utils/factory.js';
-import type { TypedFunction } from '../core/function/typed.js';
 
 // Type definitions for format function
 interface FormatDependencies {

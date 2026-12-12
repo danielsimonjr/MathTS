@@ -1,17 +1,17 @@
-import { factory } from '../utils/factory.js';
-import { exactRoundedValueIn } from './round-unit-exact.js';
-import { deepMap } from '../utils/collection.js';
-import { createMatAlgo11xS0s } from '../type/matrix/utils/matAlgo11xS0s.js';
-import { createMatAlgo12xSfs } from '../type/matrix/utils/matAlgo12xSfs.js';
-import { createMatAlgo14xDs } from '../type/matrix/utils/matAlgo14xDs.js';
-import { roundNumberTol } from '@danielsimonjr/mathts-core/internal';
-import type { BigNumber } from '@danielsimonjr/mathts-core';
 import {
+  factory,
+  deepMap,
+  createMatAlgo11xS0s,
+  createMatAlgo12xSfs,
+  createMatAlgo14xDs,
+  roundNumberTol,
   ROUND_DECIMALS_NOT_INTEGER,
   roundBigNumberDecimals,
-} from '../utils/bignumber/round-decimals.js';
-import type { TypedFunction } from '../core/function/typed.js';
-import type { ConfigOptions } from '../shared/config.js';
+  type TypedFunction,
+  type ConfigOptions,
+} from '@danielsimonjr/mathts-core/internal';
+import { exactRoundedValueIn } from './round-unit-exact.js';
+import type { BigNumber } from '@danielsimonjr/mathts-core';
 
 // Type definitions for dependency injection
 interface Matrix {

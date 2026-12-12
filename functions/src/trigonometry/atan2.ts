@@ -1,13 +1,15 @@
-import { factory } from '../utils/factory.js';
-import { createMatAlgo02xDS0 } from '../type/matrix/utils/matAlgo02xDS0.js';
-import { createMatAlgo03xDSf } from '../type/matrix/utils/matAlgo03xDSf.js';
-import { createMatAlgo09xS0Sf } from '../type/matrix/utils/matAlgo09xS0Sf.js';
-import { createMatAlgo11xS0s } from '../type/matrix/utils/matAlgo11xS0s.js';
-import { createMatAlgo12xSfs } from '../type/matrix/utils/matAlgo12xSfs.js';
-import { createMatrixAlgorithmSuite } from '../type/matrix/utils/matrixAlgorithmSuite.js';
-import type { TypedFunction } from '../core/function/typed.js';
-import type { AlgorithmFunction } from '../type/matrix/types.js';
-import type { BigNumber } from '../type/bignumber/BigNumber.js';
+import {
+  factory,
+  createMatAlgo02xDS0,
+  createMatAlgo03xDSf,
+  createMatAlgo09xS0Sf,
+  createMatAlgo11xS0s,
+  createMatAlgo12xSfs,
+  createMatrixAlgorithmSuite,
+  type TypedFunction,
+  type AlgorithmFunction,
+  type BigNumberInstance as BigNumber,
+} from '@danielsimonjr/mathts-core/internal';
 import type { Matrix } from '../types.js';
 
 // Type definitions for atan2

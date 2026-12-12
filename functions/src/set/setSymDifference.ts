@@ -1,9 +1,11 @@
-import { flatten } from '../utils/array.js';
+import {
+  flatten,
+  factory,
+  type TypedFunction,
+  type IndexInterface,
+} from '@danielsimonjr/mathts-core/internal';
 import { flattenSetPair } from './flatten-pair.js';
-import { factory } from '../utils/factory.js';
 import type { MathArray, Matrix, MathNumericType } from '../../types/index.js';
-import type { TypedFunction } from '../core/function/typed.js';
-import type { IndexInterface } from '../type/matrix/types.js';
 
 // Type definitions for setSymDifference
 type Index = IndexInterface;

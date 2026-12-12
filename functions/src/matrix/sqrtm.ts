@@ -1,10 +1,8 @@
-import { NumericError } from '@danielsimonjr/mathts-core/internal';
-import { isMatrix } from '../utils/is.js';
-import { format } from '../utils/string.js';
-import { arraySize } from '../utils/array.js';
-import { factory } from '../utils/factory.js';
-import { DenseMatrix, matrixSqrtm } from '@danielsimonjr/mathts-matrix';
 import {
+  NumericError,
+  formatGeneric as format,
+  arraySize,
+  factory,
   ABS_CUTOFF_LO,
   SQUARED,
   allFinite,
@@ -14,6 +12,8 @@ import {
   type EntryRange,
   notSquareError,
 } from '@danielsimonjr/mathts-core/internal';
+import { isMatrix } from '../utils/is.js';
+import { DenseMatrix, matrixSqrtm } from '@danielsimonjr/mathts-matrix';
 
 // Type definitions
 import type BigNumber from 'bignumber.js';

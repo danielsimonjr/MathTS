@@ -17,7 +17,7 @@ import { mathTyped } from '@danielsimonjr/mathts-core';
 import { unaryVectorTransform } from '../typed/vector-transform.js';
 import { rankdata } from '../native/stats/moments.js';
 import { mean as _mean, std as _std, sum as _sum } from '../typed/arithmetic.js';
-import { deviationSums, scaledDeviationSums } from '../utils/deviation-sums.js';
+import { deviationSums, scaledDeviationSums } from '@danielsimonjr/mathts-core/internal';
 import { quantileSeq as _quantileSeqRaw } from '../factories/index.js';
 import { studentTCDF as _studentTCDF } from '../native/stats/distribution-functions.js';
 import { betaincScalar } from '../wasm/special/scalars.js';

@@ -55,8 +55,7 @@ table here mirrors that file with prose.
 **What it covers:** every file under
 `functions/src/{arithmetic, algebra, bitwise, logical, relational,
 trigonometry, statistics, set, special, matrix, signal, combinatorics,
-complex, probability, string, geometry, unit, utils, type,
-expression, numeric, core/function}/`.
+complex, probability, string, geometry, unit, utils, type, numeric}/`.
 
 **Why it isn't direct-tested:** these are factory-pattern category
 implementations (`create*` factories) originally synced from upstream
@@ -100,12 +99,8 @@ parse / compile / evaluate).
 
 ### `synced_core_helpers`
 
-**What it covers:** `core/src/{bignumber, function, kernels/number, types/matrix,
-types/unit}/**` plus the synced helpers at the `core/src/` root
-(`array.ts`, `customs.ts`, `emitter.ts`, `factory.ts`, `function.ts`,
-`is.ts`, `latex.ts`, `map.ts`, `number.ts`, `object.ts`,
-`optimizeCallback.ts`, `scope.ts`, `string.ts`, `create.ts`, and the
-type-definition wrappers under `core/src/types/`).
+**What it covers** includes `core/src/types/matrix/`, `core/src/kernels/number/`
+and the individual numeric, factory and utility files in `coverage-policy.json`.
 The functions tests exercise number kernels through factories, typed dispatch and serialized workers.
 
 **Why it isn't direct-tested:** hand-ported analogues of mathjs's own
@@ -127,8 +122,7 @@ suite at `tests/wasm/` invoked by `npm run test:wasm:integration`
 
 ### `type_only_barrels`
 
-**What it covers:** `functions/src/core/config.ts` (interface-only
-`ConfigOptions` definitions) and `functions/src/types.ts` (a
+**What it covers:** `functions/src/types.ts` (a
 type-only re-export barrel).
 
 **Why it isn't direct-tested:** no runtime to test. A direct-import

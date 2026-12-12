@@ -1,8 +1,10 @@
-import { factory } from '../utils/factory.js';
-import type { TypedFunction } from '../core/function/typed.js';
-import type { ConfigOptions } from '../shared/config.js';
-import type { Complex } from '../type/complex/Complex.js';
-import { acothNumber } from '@danielsimonjr/mathts-core/internal';
+import {
+  factory,
+  type TypedFunction,
+  type ConfigOptions,
+  type FactoryComplex as Complex,
+  acothNumber,
+} from '@danielsimonjr/mathts-core/internal';
 
 // Type definitions for acoth
 interface ComplexConstructor {

@@ -1,17 +1,18 @@
 import { getStringSubset, setStringSubset } from '@danielsimonjr/mathts-expression';
-import { clone } from '../utils/object.js';
 import {
+  clone,
   arraySize,
   broadcastSizes,
   broadcastTo,
   isEmptyIndex,
   validateIndexSourceSize,
-} from '../utils/array.js';
-import { getSafeProperty, setSafeProperty } from '../utils/customs.js';
-import { DimensionError } from '@danielsimonjr/mathts-core/internal';
-import { factory } from '../utils/factory.js';
-import type { TypedFunction } from '../core/function/typed.js';
-import type { Index } from '../utils/is.js';
+  getSafeProperty,
+  setSafeProperty,
+  DimensionError,
+  factory,
+  type TypedFunction,
+  type Index,
+} from '@danielsimonjr/mathts-core/internal';
 
 /** A Range-like dimension within an Index */
 interface DimensionRange {

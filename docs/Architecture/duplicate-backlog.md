@@ -176,7 +176,7 @@ Names: `canUseWasm`, `canUseSharedMemory` (`packages/workerpool/src/index.ts` vs
 ## 5. Other residual clusters (smaller, mixed)
 
 - **`bitXor`** stays `TRUE_DUPLICATE` even after the bitwise allowlist: its third definer
-  `functions/src/utils/bignumber/bitwise.ts` (the BigNumber bit op) is a separate `functions`-internal
+  `core/src/factory-substrate/bignumber/bitwise.ts` (the BigNumber bit op) is a separate core
   concern from the `functions/typed` ↔ `parallel` dispatch pair. Reconcile the BigNumber bitwise layer
   separately.
 - **`fft`/`ifft`/`rfft` (Bucket D domain-FFT):** `functions/src/signal/fft.ts` (Complex-object) vs
@@ -234,7 +234,7 @@ caps = 4, §1 `qr` = 1) — since resolved in §7 above. Dispositions:
   the matrix WASM-FFT bridge (`matrix/src/backends/wasm/fft-wasm.ts`: `fft`/`ifft`/`rfft`/`convolve`) — a
   coherent split-`Float64Array` accelerator module, currently unreferenced from matrix's public surface but
   kept as scaffolding rather than deleted to satisfy the metric.
-- **`bitXor`** cleared by allowlisting its functions-internal BigNumber body (`functions/src/utils/bignumber/bitwise.ts`) —
+- **`bitXor`** cleared by allowlisting its BigNumber implementation in core (`core/src/factory-substrate/bignumber/bitwise.ts`) —
   it was never an ADR, just the last BigNumber-bitwise sibling.
 
 ### SURFACED for Daniel (not fixed — outward-facing / design)

@@ -18,7 +18,7 @@ import {
   UnitParseError,
   type SiDimensionVector,
 } from '@danielsimonjr/mathts-core';
-import { hasOwnProperty } from '../../utils/object.js';
+import { hasOwnProperty } from '@danielsimonjr/mathts-core/internal';
 import { rationalNullspace } from '../numeric/rational-nullspace.js';
 
 /** SI dimension vector with exact {@link Fraction} exponents. */

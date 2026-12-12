@@ -1,5 +1,5 @@
 import { cmpNanLast } from '../wasm/sort/wasm-bridge.js';
-import { nearlyEqual } from './number.js';
+import { nearlyEqual } from '@danielsimonjr/mathts-core/internal';
 
 /** Default factory `compare` for plain numbers (`config.relTol` = 1e-12). */
 export function defaultNumberCompare(x: number, y: number): number {

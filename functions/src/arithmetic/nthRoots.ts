@@ -1,7 +1,9 @@
-import { factory } from '../utils/factory.js';
+import {
+  factory,
+  type TypedFunction,
+  type ConfigOptions,
+} from '@danielsimonjr/mathts-core/internal';
 import { assertAllocSize } from '../utils/limits.js';
-import type { TypedFunction } from '../core/function/typed.js';
-import type { ConfigOptions } from '../shared/config.js';
 
 // Type definitions for nthRoots
 interface ComplexType {

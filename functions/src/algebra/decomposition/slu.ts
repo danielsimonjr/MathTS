@@ -1,10 +1,12 @@
-import { NumericError } from '@danielsimonjr/mathts-core/internal';
-import { isInteger } from '../../utils/number.js';
-import { factory } from '../../utils/factory.js';
+import {
+  NumericError,
+  isInteger,
+  factory,
+  type TypedFunction,
+  notSquareError,
+} from '@danielsimonjr/mathts-core/internal';
 import { createCsSqr } from '../sparse/csSqr.js';
 import { createCsLu } from '../sparse/csLu.js';
-import type { TypedFunction } from '../../core/function/typed.js';
-import { notSquareError } from '@danielsimonjr/mathts-core/internal';
 
 // Type definitions
 interface SparseMatrix {

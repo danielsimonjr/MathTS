@@ -1,11 +1,14 @@
-import { hypotList } from '../utils/hypot-list.js';
-import { bigHypot, pNormSumInRange } from '../utils/bignumber-hypot.js';
+import {
+  hypotList,
+  bigHypot,
+  pNormSumInRange,
+  factoryIsBigNumber as isBigNumber,
+  factory,
+  type TypedFunction,
+} from '@danielsimonjr/mathts-core/internal';
 import { BigNumber as CoreBigNumber } from '@danielsimonjr/mathts-core';
-import { isBigNumber } from '../utils/is.js';
-import { factory } from '../utils/factory.js';
 import { scaledDistance } from '@danielsimonjr/mathts-core';
 import type { MathNumericType } from '../types.js';
-import type { TypedFunction } from '../core/function/typed.js';
 
 // Type definitions for distance
 interface DistanceDependencies {

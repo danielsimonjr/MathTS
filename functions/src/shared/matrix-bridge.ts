@@ -10,17 +10,16 @@
  * rewriting each one.
  */
 
-import { isUnaryCollectionCallback } from '@danielsimonjr/mathts-core/internal';
-import { mathTyped } from '@danielsimonjr/mathts-core';
 import {
+  isUnaryCollectionCallback,
   DimensionError,
   formatGeneric,
   getArrayDataType,
   isEmpty2DSize,
-} from '@danielsimonjr/mathts-core/internal';
-import { isIndex, isUnit, typeOf } from '../utils/is.js';
-import { callbackArity } from '../utils/function-source.js';
-import {
+  factoryIsIndex as isIndex,
+  factoryIsUnit as isUnit,
+  factoryTypeOf as typeOf,
+  callbackArity,
   arraySize,
   validate,
   validateIndex,
@@ -29,7 +28,13 @@ import {
   processSizesWildcard,
   unsqueeze,
   broadcastTo,
-} from '../utils/array.js';
+  nearlyEqualBigNumber,
+  DEFAULT_CONFIG,
+  nearlyEqual,
+  jsonTagged,
+  type JsonTagged,
+} from '@danielsimonjr/mathts-core/internal';
+import { mathTyped } from '@danielsimonjr/mathts-core';
 import { assertAllocSize } from '../utils/limits.js';
 import {
   DenseMatrix,
@@ -38,10 +43,6 @@ import {
   isSparseMatrix as isNativeSparseMatrix,
 } from '@danielsimonjr/mathts-matrix';
 import { BigNumber, Complex, Fraction } from '@danielsimonjr/mathts-core';
-import { nearlyEqualBigNumber } from '@danielsimonjr/mathts-core/internal';
-import { DEFAULT_CONFIG } from './config.js';
-import { nearlyEqual } from '../utils/number.js';
-import { jsonTagged, type JsonTagged } from '@danielsimonjr/mathts-core/internal';
 
 // Do not call `backendManager.initialize()` at import time. That compiles and
 // instantiates the AssemblyScript module on every process that loads the

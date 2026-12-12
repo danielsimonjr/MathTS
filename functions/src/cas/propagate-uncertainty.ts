@@ -45,7 +45,7 @@
 import { isUnit, type UnitInstance } from '@danielsimonjr/mathts-core';
 import { derivative } from '../factories/index.js';
 import { evaluate } from '../factories/evaluate.js';
-import type { createFineStructure } from '../type/unit/physicalConstants.js';
+import type { createFineStructure } from '@danielsimonjr/mathts-core/internal';
 
 /** A scalar expression, or a black-box map of the same names. */
 export type UncertaintyExpression = string | ((values: Record<string, number>) => number);

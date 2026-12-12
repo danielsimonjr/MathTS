@@ -18,7 +18,7 @@ import {
   isOperatorNode,
   isParenthesisNode,
   isSymbolNode,
-} from '../../utils/is.js';
+} from '@danielsimonjr/mathts-core/internal';
 
 export type { MathNode, StringOptions, SimplifyOptions };
 

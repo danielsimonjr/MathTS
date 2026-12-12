@@ -1,6 +1,9 @@
-import { arraySize, squeeze } from '../utils/array.js';
-import { factory } from '../utils/factory.js';
-import type { TypedFunction } from '../core/function/typed.js';
+import {
+  arraySize,
+  squeeze,
+  factory,
+  type TypedFunction,
+} from '@danielsimonjr/mathts-core/internal';
 import type { Matrix } from '../types.js';
 
 const name = 'cross';

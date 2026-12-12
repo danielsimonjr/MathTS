@@ -6,8 +6,7 @@ import { csPost } from './csPost.js';
 import { csEtree } from './csEtree.js';
 import { createCsAmd } from './csAmd.js';
 import { createCsCounts } from './csCounts.js';
-import { factory } from '../../utils/factory.js';
-import type { TypedFunction } from '../../core/function/typed.js';
+import { factory, type TypedFunction } from '@danielsimonjr/mathts-core/internal';
 
 // Sparse matrix internal structure
 /**

@@ -1,4 +1,4 @@
-import { prefixedDomainError } from '../../utils/domain-error.js';
+import { prefixedDomainError } from '@danielsimonjr/mathts-core/internal';
 /**
  * Jacobi elliptic functions sn, cn, dn.
  *

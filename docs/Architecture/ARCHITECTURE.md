@@ -66,7 +66,8 @@ complete per-file breakdown.
 
 ### Circular Dependencies
 
-The dependency graph has **0 runtime import cycles** and **0 type-only cycles**.
+The workspace package graph is acyclic. See the generated [dependency graph](DEPENDENCY_GRAPH.md)
+for runtime and type-only cycles within individual packages.
 
 These seven cycles do not occur. Each row names the change that breaks the cycle:
 
@@ -79,6 +80,11 @@ These seven cycles do not occur. Each row names the change that breaks the cycle
 | `matrix/src/backends/`: `BackendManager ↔ config`                                   | the `OperationType` type moved from `BackendManager.ts` to `config.ts` (the lower-level module); `config.ts` no longer imports `BackendManager`                     |
 
 ## Core Systems
+
+The shared mathjs factory substrate lives in `core/src/factory-substrate/`.
+It imports core modules and `typed-function`. Downstream packages access it through
+`@danielsimonjr/mathts-core/internal`. The functions package injects the configuration
+runner and event emitter, and supplies concrete matrix constructors at activation time.
 
 ### 1. Type System
 

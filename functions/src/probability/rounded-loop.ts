@@ -4,7 +4,7 @@
  * its result is the exact value rounded one time. Not exported from the package barrel.
  */
 import { BigNumber } from '@danielsimonjr/mathts-core';
-import { withWorkPrecision } from '../utils/bignumber/work-precision.js';
+import { withWorkPrecision } from '@danielsimonjr/mathts-core/internal';
 import { binomialBigInt } from './bigint-binomial.js';
 
 /**

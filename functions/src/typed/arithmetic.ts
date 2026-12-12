@@ -1,4 +1,23 @@
-import { bigintToNumber } from '@danielsimonjr/mathts-core/internal';
+import {
+  bigintToNumber,
+  gcdBigInt,
+  rootOfSquaresLostDigits,
+  rescaled,
+  roundNumberTol,
+  roundNumberWide,
+  factoryIsUnit as isUnit,
+  arraySize,
+  broadcastTo,
+  atWorkPrecision,
+  flooredModSnappedBigNumber,
+  nearlyEqualBigNumber as bigNearlyEqual,
+  pNormSumInRange,
+  deepMap,
+  ROUND_DECIMALS_NOT_INTEGER,
+  roundBigNumberDecimals,
+  isEmpty2DSize,
+  notSquareError,
+} from '@danielsimonjr/mathts-core/internal';
 import type { PublicSinh, PublicCosh, PublicTanh } from './public-type-exports.js';
 /**
  * Typed Arithmetic Functions
@@ -38,7 +57,6 @@ import {
   isFraction,
   isComplex,
 } from '@danielsimonjr/mathts-core';
-import { gcdBigInt } from '@danielsimonjr/mathts-core/internal';
 import { multiplyMatrixEntries } from '../arithmetic/matrix-product.js';
 import { fractionGcd, fractionLcm } from '../arithmetic/fraction-gcd.js';
 import { euclidSnap } from './euclid.js';
@@ -61,7 +79,6 @@ import {
   ROOT_SAFE_MIN,
   SQUARES_SAFE_MIN,
 } from '@danielsimonjr/mathts-core';
-import { rootOfSquaresLostDigits, rescaled } from '../utils/real-scale.js';
 import {
   finiteNumbers,
   normalizationFromSecondArg,
@@ -82,7 +99,6 @@ import {
   fix as coreFix,
   equal as coreEqual,
 } from '@danielsimonjr/mathts-core';
-import { roundNumberTol, roundNumberWide } from '@danielsimonjr/mathts-core/internal';
 // The Unit is now the single merged class; use its instance type in type position.
 import type { UnitInstance as Unit, TypedFunction } from '@danielsimonjr/mathts-core';
 import {
@@ -103,15 +119,10 @@ import {
 import { createSelectedAdd } from '../arithmetic/selectedAdd.js';
 import { createCompatSubtract } from '../arithmetic/subtract.js';
 import { createSelectedMultiply } from '../arithmetic/selectedMultiply.js';
-import { isUnit } from '../utils/is.js';
-import { arraySize, broadcastTo } from '../utils/array.js';
 
 import { computePool, ComputePool, matmulSequential } from '@danielsimonjr/mathts-parallel';
 import { numericOperand, withBinaryScalarGuards } from './invalid-scalar-guards.js';
 import { fractionAsNumberRow } from './exact-integers.js';
-import { atWorkPrecision } from '../utils/bignumber/work-precision.js';
-import { flooredModSnappedBigNumber } from '../utils/bignumber/floored-mod.js';
-import { nearlyEqual as bigNearlyEqual } from '../utils/bignumber/nearlyEqual.js';
 import {
   tolEqualBigNumber,
   tolEqualComplex,
@@ -119,7 +130,6 @@ import {
 } from '../relational/live-tolerance.js';
 import { snapBig, snapNumber } from '../arithmetic/snap-to-round.js';
 import { modWithFloor } from '../arithmetic/mod-with-floor.js';
-import { pNormSumInRange } from '../utils/bignumber-hypot.js';
 import { assertAllocSize } from '../utils/limits.js';
 import { divideInverse } from './divide-inverse.js';
 import { assertInnerDimensions, sparseProduct } from './sparse-product.js';
@@ -130,13 +140,8 @@ import {
   unitsEqual,
 } from './collection-binary.js';
 import { exactReductions } from './exact-reductions.js';
-import { deepMap } from '../utils/collection.js';
 import { factoryImplementation, factorySignatures } from './factory-signatures.js';
 import { matrixWithNumber, nativeRoundingResult } from './rounding-matrix-result.js';
-import {
-  ROUND_DECIMALS_NOT_INTEGER,
-  roundBigNumberDecimals,
-} from '../utils/bignumber/round-decimals.js';
 import type {
   PublicAbs,
   PublicAdd,
@@ -167,7 +172,6 @@ import {
   powReal,
   nthRootReal,
 } from './complex-promotion.js';
-import { isEmpty2DSize, notSquareError } from '@danielsimonjr/mathts-core/internal';
 
 // =============================================================================
 // AssemblyScript-Compatible Type Aliases

@@ -1,10 +1,14 @@
-import { isBigNumber, isMatrix, isNumber } from '../utils/is.js';
-import { clone } from '../utils/object.js';
-import { validateDimension } from '../utils/collection.js';
-import { arraySize, concat as _concat } from '../utils/array.js';
-import { DimensionError } from '@danielsimonjr/mathts-core/internal';
-import { factory } from '../utils/factory.js';
-import type { TypedFunction } from '../core/function/typed.js';
+import {
+  factoryIsBigNumber as isBigNumber,
+  clone,
+  validateDimension,
+  arraySize,
+  concat as _concat,
+  DimensionError,
+  factory,
+  type TypedFunction,
+} from '@danielsimonjr/mathts-core/internal';
+import { isMatrix, isNumber } from '../utils/is.js';
 import type { Matrix } from '../types.js';
 
 interface ConcatDependencies {

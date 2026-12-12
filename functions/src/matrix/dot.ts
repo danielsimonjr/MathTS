@@ -1,8 +1,7 @@
 import { orderedDenseDot, orderedSparseDot } from './dot-traversal.js';
-import { factory } from '../utils/factory.js';
+import { factory, type TypedFunction } from '@danielsimonjr/mathts-core/internal';
 import { isMatrix } from '../utils/is.js';
 import { pairwiseDot } from '@danielsimonjr/mathts-core';
-import type { TypedFunction } from '../core/function/typed.js';
 
 /** A scalar implementation resolved from a typed-function (e.g. via typed.find) */
 type ScalarFn = (...args: unknown[]) => unknown;

@@ -1,9 +1,12 @@
-import { arraySize as size } from '../utils/array.js';
-import { factory } from '../utils/factory.js';
-import { findTypedImpl } from '../utils/typed-impl.js';
+import {
+  arraySize as size,
+  factory,
+  findTypedImpl,
+  type TypedFunction,
+} from '@danielsimonjr/mathts-core/internal';
 import { sortNumbersDescendingInPlace, sortNumbersInPlace } from '../utils/sort-numbers.js';
 
-import { TypedFunction, Matrix } from '../types.js';
+import type { Matrix } from '../types.js';
 
 /** Comparator: returns >0, 0, or <0 for (a, b). */
 type CompareFn = (a: unknown, b: unknown) => number;

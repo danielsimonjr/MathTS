@@ -6,7 +6,7 @@
 import { describe, it, expect } from 'vitest';
 import { BigNumber } from '@danielsimonjr/mathts-core';
 import { hypot, gradientDescent } from '../src/index.js';
-import { hypotList } from '../src/utils/hypot-list.js';
+import { hypotList } from '@danielsimonjr/mathts-core/internal';
 
 const N = 600_000;
 

@@ -1,14 +1,14 @@
 import { afterEach, describe, it, expect } from 'vitest';
 import { BigNumber, Fraction } from '@danielsimonjr/mathts-core';
-import { gcdBigInt } from '@danielsimonjr/mathts-core/internal';
-import * as f from '../src/index.js';
-import { BridgeDenseMatrix, BridgeSparseMatrix } from '../src/shared/matrix-bridge.js';
 import {
+  gcdBigInt,
   bitAndBigNumber,
   bitNotBigNumber,
   bitOrBigNumber,
   bitXor as bitXorBigNumber,
-} from '../src/utils/bignumber/bitwise.js';
+} from '@danielsimonjr/mathts-core/internal';
+import * as f from '../src/index.js';
+import { BridgeDenseMatrix, BridgeSparseMatrix } from '../src/shared/matrix-bridge.js';
 
 /**
  * Batch F2 (#1164, #1097, #1096, #1137, #1093): integer functions of BigNumber, Fraction and

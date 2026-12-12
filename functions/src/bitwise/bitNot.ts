@@ -1,8 +1,10 @@
-import { bitNotBigNumber } from '../utils/bignumber/bitwise.js';
-import { deepMap } from '../utils/collection.js';
-import { factory } from '../utils/factory.js';
-import { bitNotNumber } from '@danielsimonjr/mathts-core/internal';
-import type { TypedFunction } from '../core/function/typed.js';
+import {
+  bitNotBigNumber,
+  deepMap,
+  factory,
+  bitNotNumber,
+  type TypedFunction,
+} from '@danielsimonjr/mathts-core/internal';
 
 // Type definitions for bitNot
 interface Matrix {

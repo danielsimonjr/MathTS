@@ -60,6 +60,7 @@ import {
   withPow2Scale,
   notSquareError,
   guardWasmAborts,
+  importModule,
 } from '@danielsimonjr/mathts-core/internal';
 import { scaleDense } from '../operations/common.js';
 import { detectWasmFeatures, type WasmFeatures } from './wasm/detect.js';
@@ -505,7 +506,6 @@ export class WASMBackend implements MatrixBackend {
     const { loadWasmManifest, verifyWasmIntegrity } = await import('./wasm/integrity.js');
     let instance: WebAssembly.Instance;
     if (isNode) {
-      const { importModule } = await import('@danielsimonjr/mathts-core/internal');
       const fs = (await importModule('node:fs')) as typeof import('node:fs');
       const { promisify } = (await importModule('node:util')) as typeof import('node:util');
       const readFile = promisify(fs.readFile);
