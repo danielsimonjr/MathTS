@@ -4,6 +4,7 @@
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import * as inference from '../native/stats/hypothesis-extra.js';
 import * as stats from '../composite/descriptive-stats.js';
+import * as moments from '../native/stats/moments.js';
 
 /** Expression binding for {@link stats.gmean}. */
 export const gmeanExpression = /* @__PURE__ */ mathTyped('gmean', {
@@ -30,22 +31,22 @@ export const trimmedMeanExpression = /* @__PURE__ */ mathTyped('trimmedMean', {
   'any, number': stats.trimmedMean,
 });
 
-/** Expression binding for {@link stats.moment}. */
+/** Expression binding for {@link moments.moment}. */
 export const momentExpression = /* @__PURE__ */ mathTyped('moment', {
-  'any, number': stats.moment,
-  'any, number, boolean': stats.moment,
+  'any, number': moments.moment,
+  'any, number, boolean': moments.moment,
 });
 
-/** Expression binding for {@link stats.skewness}. */
+/** Expression binding for {@link moments.skewness}. */
 export const skewnessExpression = /* @__PURE__ */ mathTyped('skewness', {
-  any: stats.skewness,
-  'any, any': stats.skewness,
+  any: moments.skewness,
+  'any, any': moments.skewness,
 });
 
-/** Expression binding for {@link stats.kurtosis}. */
+/** Expression binding for {@link moments.kurtosis}. */
 export const kurtosisExpression = /* @__PURE__ */ mathTyped('kurtosis', {
-  any: stats.kurtosis,
-  'any, any': stats.kurtosis,
+  any: moments.kurtosis,
+  'any, any': moments.kurtosis,
 });
 
 /** Expression binding for {@link stats.ptp}. */

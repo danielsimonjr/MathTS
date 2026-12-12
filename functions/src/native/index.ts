@@ -137,6 +137,7 @@ export {
   logisticQuantile,
 } from './stats/distribution-functions.js';
 
+export { moment, skewness, kurtosis, rankdata } from './stats/moments.js';
 export {
   fTest,
   jarqueBera,
