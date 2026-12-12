@@ -13,6 +13,7 @@ import type {
   JsonTagged,
   UnitDef,
 } from '@danielsimonjr/mathts-core/internal';
+import type { UnitInstance } from '@danielsimonjr/mathts-core';
 import type * as mathFunctions from '@danielsimonjr/mathts-functions';
 
 /**
@@ -59,6 +60,23 @@ export type CreateUnitOptions = NativeCreateUnitOptions &
   Pick<CreateUnitDefObject, 'aliases' | 'offset'> & {
     prefixes?: 'none' | 'short' | 'long' | 'binary_short' | 'binary_long';
   };
+
+/**
+ * Instance `createUnit` (mathjs 15.3.0 declarations): a name with an optional
+ * definition, or a record of definitions, gives the last unit created. Both
+ * runtimes return a `Unit` for each form.
+ */
+export interface CompatCreateUnit {
+  (
+    name: string,
+    definition?: string | CreateUnitDefObject | UnitInstance,
+    options?: CreateUnitOptions
+  ): UnitInstance;
+  (
+    units: Record<string, string | CreateUnitDefObject | UnitInstance>,
+    options?: CreateUnitOptions
+  ): UnitInstance;
+}
 
 /** Numerator and denominator of a fraction literal (`{ a, b }`). */
 export interface FractionDefinition {

@@ -230,3 +230,12 @@ Measured on `origin/main` `426f045ee` after `bun run build` (**96**) and on the 
 - Runtime probe (identical for `mathjs` and `compat`): `lsolve(A, [1,2])` Array, `lsolve(A, matrix)` Array, `lsolve(matrix(A), [1,2])` DenseMatrix, `usolve(U, matrix)` Array, `usolve(matrix(U), [1,2])` DenseMatrix, `lusolve(A, b)` Array for array or matrix `b`, `lusolve(matrix(A), [1,2])` DenseMatrix, `lusolve(lup(A), [1,2])` DenseMatrix; `lusolve(2, [4])` throws in both, so no number overload.
 - Kept as diagnostics (contradict both runtimes, section 10): fixture lines 317 and 400 (`boolean`/`string` of an array asserted as numeric `MathCollection`).
 - Pinned by `compat/tests/chain-linear-solve-2484-s12-type-consumer.mts` (strict NodeNext through `chain-generic-2484-s4-challenge.test.ts`) and `compat/tests/linear-solve-2484-s12.test.ts` (runtime containers of both runtimes, and three rejected containers; an `unknown` input keeps `unknown` because the named `identity` is typed `unknown`).
+
+## 14. Slice 14: instance `createUnit` returns `Unit` (2026-12-11)
+
+Measured on `origin/main` `91b62cb37` after `bun run build` (**87**) and on the slice branch after `bunx turbo build --filter=@danielsimonjr/mathts-compat` (**85**), same fixture and `tsc` as section 2. Pinned mathjs itself: 8 (unchanged). Removed: fixture lines 336 and 345 (`chain(math.createUnit(...))` asserted as `MathJsChain<Unit>`); `TS2554` 34 -> 32; no new diagnostic.
+
+- `compat/src/config-types.ts`: `CompatCreateUnit` (a name with an optional string, definition object or `Unit`, or a record of those, plus `CreateUnitOptions`), used by `MathJsInstance` (`instance-core.ts`). Before, the instance member returned `unknown`, so `chain(createUnit(...))` was the open `Chain`. The named export keeps its declared type.
+- Runtime probe (identical for `mathjs` and `compat`): `createUnit(name)`, `createUnit(name, '2 m', { override: false })`, `createUnit(name, { definition, aliases })`, `createUnit({ a: '4 m', b: { definition: '5 m' } })` and `createUnit(name, unit('6 m'))` each return a `Unit`.
+- Runtime difference found, not in scope (declarations only): compat has a built-in `furlong` unit and mathjs 15.3.0 does not, so `createUnit('furlong')` (fixture line 336) throws `a unit with that name already exists` in compat and succeeds in mathjs. Owner: the unit-table work package.
+- Pinned by `compat/tests/create-unit-2484-s14.test.ts` (runtime of both, the strict NodeNext consumer fixture `create-unit-2484-s14-type-consumer.mts`, and three rejected lines in `create-unit-2484-s14-invalid.mts`).
