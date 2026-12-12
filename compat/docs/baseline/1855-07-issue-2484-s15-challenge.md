@@ -15,3 +15,11 @@ Runtime probe (pinned mathjs 15.3.0 vs compat dist, 15 cases incl. Unit/Unit, Un
 Failing test: `compat/tests/divide-elementwise-2484-s15-challenge.test.ts` (+ `-type-consumer.mts`): runtime kinds pass, tsc check fails with 3 TS2322 (lines 8-10).
 
 Not findings: `dotDivide(Unit, Unit)` (mathjs declares `Unit`, runtime gives number; compat `unknown` does not claim the wrong type).
+
+## Resolution (reviewer pass)
+
+- F1 Fixed: `ElementwiseCollections` gains `BridgeMatrix` operand overloads (what `sparse` returns) giving `CollectionMatrix`.
+- F2 Fixed: `ElementwiseProductQuotient` gains `(CollectionMatrix<number>, UnitInstance): CollectionMatrix` (default element type `MathGeneric`, which includes Unit).
+- F3 Fixed: `CompatDotPow` gains `(MathjsComplexValue, number | MathjsComplexValue): MathjsComplexValue`.
+
+Evidence: `bun test compat/tests/divide-elementwise-2484-s15-challenge.test.ts compat/tests/divide-elementwise-2484-s15.test.ts`: 5 pass, 0 fail.

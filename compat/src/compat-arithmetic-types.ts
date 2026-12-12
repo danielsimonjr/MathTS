@@ -75,6 +75,8 @@ type ElementwiseCollections<Scalar> = {
     right: number | MathArray<number> | CollectionMatrix<number>
   ): CollectionMatrix<Scalar>;
   (left: number | MathArray<number>, right: CollectionMatrix<number>): CollectionMatrix<Scalar>;
+  (left: BridgeMatrix, right: number | MathArray<number> | BridgeMatrix): CollectionMatrix;
+  (left: number | MathArray<number>, right: BridgeMatrix): CollectionMatrix;
 };
 /** `dotDivide` and `dotMultiply`: exact types keep their type, a number times a Unit is a Unit. */
 type ElementwiseProductQuotient = {
@@ -82,6 +84,7 @@ type ElementwiseProductQuotient = {
   (left: CompatBigNumber, right: CompatBigNumber): CompatBigNumber;
   (left: MathjsFraction, right: MathjsFraction): MathjsFraction;
   (left: number, right: UnitInstance): UnitInstance;
+  (left: CollectionMatrix<number>, right: UnitInstance): CollectionMatrix;
 } & ElementwiseCollections<number>;
 /** `dotMultiply`. */
 export type CompatDotMultiply = ElementwiseProductQuotient & typeof dotMultiply;
@@ -89,6 +92,7 @@ export type CompatDotMultiply = ElementwiseProductQuotient & typeof dotMultiply;
 export type CompatDotDivide = ElementwiseProductQuotient & typeof dotDivide;
 /** `dotPow`: a negative base with a fractional exponent is Complex in both runtimes (`dotPow(-8, 1/3)`). */
 export type CompatDotPow = ((left: number, right: number) => number | Complex) &
+  ((left: MathjsComplexValue, right: number | MathjsComplexValue) => MathjsComplexValue) &
   ElementwiseCollections<number | Complex> &
   typeof dotPow;
 /** `sqrt`. */
