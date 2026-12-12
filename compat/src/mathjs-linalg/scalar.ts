@@ -23,28 +23,16 @@ import {
   complexJsSubtract,
 } from '../mathjs-complex.js';
 import { copyTrigFunctionSurface } from '../compat-trig-complex.js';
+import {
+  complexJsSqrt as complexJsSqrtPair,
+  hypotComplexJs,
+} from '../complex-js-inverse-hyperbolic.js';
 import { factory, type Fn, type LinalgFactory, type Typed } from './types.js';
 
 interface ComplexValue {
   re: number;
   im: number;
   constructor: new (re: number, im: number) => ComplexValue;
-}
-
-/** `hypot` of complex.js 2.4.3. */
-function hypot(a: number, b: number): number {
-  let x = Math.abs(a);
-  let y = Math.abs(b);
-
-  // Ensure `x` is the larger value
-  if (x < y) [x, y] = [y, x];
-
-  // If both are below the threshold, use straightforward Pythagoras
-  if (x < 1e8) return Math.sqrt(x * x + y * y);
-
-  // For larger values, scale to avoid overflow
-  y /= x;
-  return x * Math.sqrt(1 + y * y);
 }
 
 type ComplexJsBinary = (a: ComplexValue, z: ComplexValue) => { re: number; im: number };
@@ -67,42 +55,21 @@ const complexSubtract = inClassOfLeft(complexJsSubtract);
 const complexMultiply = inClassOfLeft(complexJsMultiply);
 const complexDivide = inClassOfLeft(complexJsDivide);
 
-/** `Complex.prototype.abs` of complex.js 2.4.3. */
+/** `Complex.prototype.abs` of complex.js. */
 export function complexJsAbs(z: ComplexValue): number {
-  return hypot(z.re, z.im);
+  return hypotComplexJs(z.re, z.im);
 }
 
-/** `Complex.prototype.sign` of complex.js 2.4.3. */
+/** `Complex.prototype.sign` of complex.js. */
 export function complexJsSign(z: ComplexValue): ComplexValue {
-  const abs = hypot(z.re, z.im);
+  const abs = hypotComplexJs(z.re, z.im);
   return new z.constructor(z.re / abs, z.im / abs);
 }
 
-/** `Complex.prototype.sqrt` of complex.js 2.4.3. */
+/** `Complex.prototype.sqrt` of complex.js. */
 export function complexJsSqrt(z: ComplexValue): ComplexValue {
-  const Complex = z.constructor;
-  const a = z.re;
-  const b = z.im;
-
-  if (b === 0) {
-    // Real number case
-    if (a >= 0) {
-      return new Complex(Math.sqrt(a), 0);
-    } else {
-      return new Complex(0, Math.sqrt(-a));
-    }
-  }
-
-  const r = hypot(a, b);
-
-  const re = Math.sqrt(0.5 * (r + Math.abs(a))); // sqrt(2x) / 2 = sqrt(x / 2)
-  const im = Math.abs(b) / (2 * re);
-
-  if (a >= 0) {
-    return new Complex(re, b < 0 ? -im : im);
-  } else {
-    return new Complex(im, b < 0 ? -re : re);
-  }
+  const root = complexJsSqrtPair(z.re, z.im);
+  return new z.constructor(root.re, root.im);
 }
 
 /** `Complex.prototype.neg` of complex.js 2.4.3. */
@@ -299,7 +266,7 @@ export const createAbs: LinalgFactory = /* #__PURE__ */ factory(
   ({ typed }: { typed: Typed }) => {
     return typed('abs', {
       number: Math.abs,
-      Complex: (x: ComplexValue) => complexJsAbs(x),
+      Complex: complexJsAbs,
       'BigNumber | Fraction | Unit': (x: { abs(): unknown }) => x.abs(),
       bigint: (x: bigint) => (x < 0n ? -x : x),
       'Array | Matrix': typed.referToSelf((self) => (x: Collection) => mapDeep(x, self, true)),
@@ -402,7 +369,7 @@ export const createUnaryMinus: LinalgFactory = /* #__PURE__ */ factory(
   ({ typed }: { typed: Typed }) => {
     return typed('unaryMinus', {
       number: (x: number) => -x,
-      Complex: (x: ComplexValue) => complexJsNegate(x),
+      Complex: complexJsNegate,
       'BigNumber | Fraction': (x: { neg(): unknown }) => x.neg(),
       bigint: (x: bigint) => -x,
       Unit: typed.referToSelf((self) => (x: UnitValue) => {
@@ -422,7 +389,7 @@ export const createConj: LinalgFactory = /* #__PURE__ */ factory(
   ({ typed }: { typed: Typed }) => {
     return typed('conj', {
       'number | BigNumber | Fraction': (x: unknown) => x,
-      Complex: (x: ComplexValue) => complexJsConjugate(x),
+      Complex: complexJsConjugate,
       Unit: typed.referToSelf(
         (self) => (x: UnitValue) => new x.constructor(self(x.toNumeric()), x.formatUnits())
       ),
