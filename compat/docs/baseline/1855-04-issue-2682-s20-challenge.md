@@ -10,3 +10,7 @@ Audit of `git diff origin/main...HEAD`: removes `factory_compatBridge.setUnion` 
 ## Findings
 
 None. No failing test added.
+
+## Reviewer (pass 3)
+
+No findings to fix. Re-checked after merging `origin/main`: `git grep` finds no `compatSetUnion` or bridge `setUnion` reader; budget, tolerances and tests unchanged; commit messages carry only Refs lines.
