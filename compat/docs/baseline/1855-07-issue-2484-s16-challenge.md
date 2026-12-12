@@ -31,3 +31,11 @@ Refs #2484, Refs #1855. Branch `gemini/1855-07-issue-2484-s16-strict-fixture`, a
 - `bunx tsc --ignoreConfig --noEmit --strict --module nodenext --moduleResolution nodenext --skipLibCheck compat/tests/nth-roots-2484-s16-challenge-invalid.mts` → 0 errors (expected 6).
 - Same probe with `mathjs` as the import → TS2345 on each line.
 - `bun test compat/tests/nth-roots-2484-s16-challenge.test.ts` → 1 pass (runtime), 1 fail (F1).
+
+## Review resolution (pass 3)
+
+- **F1 Fixed.** `CompatNthRoots` now intersects the mathjs-shaped signature with
+  `Omit<typeof nthRoots, never>` (typed-function metadata only, no native call signatures).
+  `bun test compat/tests/nth-roots-2484-s16-challenge.test.ts` → 2 pass.
+- **F2 Fixed.** `nth-roots-2484-s16-invalid.mts` gains three argument lines (array, bigint,
+  BigNumber root); `bun test compat/tests/nth-roots-2484-s16.test.ts` → 3 pass.

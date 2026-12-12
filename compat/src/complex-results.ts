@@ -23,7 +23,9 @@ export type CompatNthRoots = ((
   value: number | string | BigNumber | mathjsFractionClass | CoreComplex,
   root?: number
 ) => CoreComplex[]) &
-  typeof nthRoots;
+  // typed-function metadata only: `Omit` drops the native call signatures, which
+  // accept arguments (arrays, bigint, a BigNumber root) that both runtimes reject.
+  Omit<typeof nthRoots, never>;
 
 function createCompatNthRoots(): CompatNthRoots {
   // The registry uses its Complex dependency for implicit string conversion.
