@@ -4,6 +4,13 @@
  *
  * mathjs skips a zero right-hand entry before it looks at the pivot, so a singular system
  * whose matching right-hand entries are zero has a solution; `lusolve` inherits that.
+ *
+ * #2669 measurement (2026-12-11, `tests/solvers-oracle-2669.test.ts`): the native
+ * `lsolve`/`usolve`/`lsolveAll`/`usolveAll`/`lusolve` of `@danielsimonjr/mathts-functions`
+ * differ from mathjs 15.3.0 (a near-zero pivot such as 1e-300 counts as singular, `lusolve`
+ * returns -0, rejects NaN entries, throws `NumericError` for a singular matrix whose zero
+ * right-hand side mathjs solves, and words square/dimension errors differently), so this port
+ * stays (differs by design).
  */
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
 import {
