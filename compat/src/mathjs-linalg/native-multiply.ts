@@ -22,12 +22,8 @@ const isNumberRows = (data: unknown[]): data is number[][] =>
  * `A · B` of two rectangular number arrays, or `undefined` when an entry is not a number
  * or a dimension is empty.
  */
-export function nativeNumberProduct(
-  a: unknown[],
-  b: unknown[],
-  inner: number
-): number[][] | undefined {
-  if (inner === 0 || !isNumberRows(a) || !isNumberRows(b)) return undefined;
+export function nativeNumberProduct(a: unknown[], b: unknown[]): number[][] | undefined {
+  if (!isNumberRows(a) || !isNumberRows(b)) return undefined;
   const c = backendManager.multiply(new DenseMatrix(a), new DenseMatrix(b)).toArray();
   for (let i = 0; i < c.length; i++) {
     const ci = c[i];

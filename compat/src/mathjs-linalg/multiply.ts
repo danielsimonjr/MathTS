@@ -428,7 +428,7 @@ export const createMultiply: LinalgFactory = /* #__PURE__ */ factory(
 
       // number entries: the native product (see native-multiply.ts)
       if ((adt === undefined || adt === 'number') && (bdt === undefined || bdt === 'number')) {
-        const native = nativeNumberProduct(adata, bdata, acolumns);
+        const native = nativeNumberProduct(adata, bdata);
         if (native !== undefined) {
           return a.createDenseMatrix({
             data: native,
