@@ -19,8 +19,6 @@ export {
   iqr,
   sem,
   zscore,
-  cov,
-  corrcoef,
   spearman,
   kendallTau,
   linregress,

@@ -9,7 +9,7 @@
 
 import { describe, it, expect } from 'vitest';
 import { Complex, Fraction, BigNumber } from '@danielsimonjr/mathts-core';
-import { cov } from '../src/composite/descriptive-stats.js';
+import { cov } from '../src/native/stats/covariance.js';
 import { ComputePool } from '@danielsimonjr/mathts-parallel';
 import {
   add,
