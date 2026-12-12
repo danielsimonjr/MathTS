@@ -103,7 +103,7 @@ export const namedUnit: import('./compat-unit-function-type.js').CompatUnitFunct
   /* #__PURE__ */ forward('unit');
 
 /** Register a unit through the default compatibility registry. */
-export const namedCreateUnit: typeof import('@danielsimonjr/mathts-functions').createUnit =
+export const namedCreateUnit: import('./config-types.js').CompatCreateUnit =
   /* #__PURE__ */ forward('createUnit');
 
 /** Named `forEach` with compatibility instance dispatch. */
