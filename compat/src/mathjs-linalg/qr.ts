@@ -5,8 +5,8 @@
  *
  * Differs by design from native `@danielsimonjr/mathts-functions` (#2669, measured
  * 2026-12-11, 37 of 96 calls): native `qr` accepts SparseMatrix, empty and Fraction input
- * that mathjs rejects and drops a -0 imaginary part. Pinned by `tests/lup-qr-
- * oracle-2669.test.ts`.
+ * that mathjs rejects and drops a -0 imaginary part. Pinned by
+ * `tests/lup-qr-oracle-2669.test.ts`.
  */
 import {
   factory,
