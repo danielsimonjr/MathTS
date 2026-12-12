@@ -4,7 +4,7 @@ import { roundedIntegerQuotient } from '../utils/bignumber/integer-quotient.js';
 import { boxForScalarConversion } from '../shared/sparse-adapter.js';
 import { MAX_LOOP_ORDER } from '../utils/limits.js';
 import { product } from '../utils/product.js';
-import { fractionPart } from '../typed/fraction-parts.js';
+import { fractionPart } from '../shared/fraction-part.js';
 import { randomBigNumber } from '../utils/bignumber/secure-random.js';
 import { installDecimalTranscendentals } from '../utils/bignumber/decimal-transcendentals.js';
 import {
