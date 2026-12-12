@@ -63,7 +63,6 @@ export {
   coherence,
   stft,
   istft,
-  decimate,
 } from '../native/signal/spectral-peaks.js';
 export { typedSignal } from './signal.js';
 
@@ -274,7 +273,7 @@ export {
 } from './covariance-expressions.js';
 
 export { lfilter } from '../native/signal/filter-design.js';
-export { lfilterZi, filtfilt } from '../composite/signal-filter-extra.js';
+export { lfilterZi, filtfilt, decimate } from '../composite/signal-filter-extra.js';
 export { fftn } from '../composite/fft-helpers.js';
 export { bsplineFit, bsplineEval } from '../native/numeric/bspline.js';
 export { dlyap, care, dare } from '../native/numeric/control-equations.js';
