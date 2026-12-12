@@ -1,6 +1,6 @@
 import { isIndex } from '../../utils/is.js';
 import { isEmptyIndex, validateIndex, validateIndexSourceSize } from '../../utils/array.js';
-import { DimensionError } from '../../error/DimensionError.js';
+import { DimensionError } from '@danielsimonjr/mathts-core/internal';
 
 /** A Range-like dimension within an Index */
 interface DimensionRange {

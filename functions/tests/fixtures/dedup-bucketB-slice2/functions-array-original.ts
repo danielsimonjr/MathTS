@@ -17,8 +17,7 @@ import {
   IndexDimension,
 } from '../../../src/utils/is.js';
 import { format } from '../../../src/utils/string.js';
-import { DimensionError } from '../../../src/error/DimensionError.js';
-import { IndexError } from '../../../src/error/IndexError.js';
+import { DimensionError, IndexError } from '@danielsimonjr/mathts-core/internal';
 import { deepStrictEqual } from '../../../src/utils/object.js';
 
 // Type definitions

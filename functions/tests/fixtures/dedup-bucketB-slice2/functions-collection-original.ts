@@ -3,7 +3,7 @@
  * BEFORE the Bucket B slice 2 redirect. See `functions-array-original.ts`'s header.
  */
 import { isCollection, isMatrix } from '../../../src/utils/is.js';
-import { DimensionError } from '../../../src/error/DimensionError.js';
+import { DimensionError } from '@danielsimonjr/mathts-core/internal';
 import {
   arraySize,
   deepMap as arrayDeepMap,

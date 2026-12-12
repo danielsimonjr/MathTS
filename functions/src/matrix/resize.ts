@@ -1,6 +1,5 @@
 import { isBigNumber, isMatrix } from '../utils/is.js';
-import { ArgumentsError } from '../error/ArgumentsError.js';
-import { DimensionError } from '../error/DimensionError.js';
+import { ArgumentsError, DimensionError } from '@danielsimonjr/mathts-core/internal';
 import { isInteger } from '../utils/number.js';
 import { format } from '../utils/string.js';
 import { clone } from '../utils/object.js';

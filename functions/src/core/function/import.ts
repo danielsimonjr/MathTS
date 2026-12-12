@@ -6,7 +6,7 @@ import {
   FactoryMeta,
 } from '../../utils/factory.js';
 import { hasOwnProperty, lazy } from '../../utils/object.js';
-import { ArgumentsError } from '../../error/ArgumentsError.js';
+import { ArgumentsError } from '@danielsimonjr/mathts-core/internal';
 import type { TypedFunction } from './typed.js';
 
 /**

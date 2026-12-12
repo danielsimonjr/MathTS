@@ -1,5 +1,5 @@
 import { factory } from '../../../utils/factory.js';
-import { DimensionError } from '../../../error/DimensionError.js';
+import { DimensionError } from '@danielsimonjr/mathts-core/internal';
 import type {
   DataType,
   MatrixValue,

@@ -7,7 +7,7 @@
  * compares IndexError extra fields and is the wrong matcher here).
  */
 import { describe, it, expect } from 'vitest';
-import { IndexError } from '../src/error/IndexError.js';
+import { IndexError } from '@danielsimonjr/mathts-core/internal';
 import {
   pageRank,
   betweennessCentrality,

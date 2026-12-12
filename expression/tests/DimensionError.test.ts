@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { DimensionError } from '../src/error/DimensionError.js';
+import { DimensionError } from '@danielsimonjr/mathts-core/internal';
 
 describe('DimensionError - construction: standard two-number usage', () => {
   it('creates error with actual and expected numbers', () => {

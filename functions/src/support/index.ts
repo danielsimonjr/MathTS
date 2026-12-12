@@ -19,7 +19,7 @@ export { importFactory, type ImportObject, type ImportOptions } from '../core/fu
 // Canonical `ArgumentsError` (#1567): the one class identity for the argument-count
 // errors the typed layer throws (`DimensionError`/`IndexError` are canonical on
 // `@danielsimonjr/mathts-core`, which this package imports).
-export { ArgumentsError } from '../error/ArgumentsError.js';
+export { ArgumentsError } from '@danielsimonjr/mathts-core/internal';
 
 // Opt-in AssemblyScript tier. Nothing loads the WASM binary on its own; until
 // `await loadWasm()` resolves true, every function runs its JavaScript path.

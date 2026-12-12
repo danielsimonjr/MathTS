@@ -1,8 +1,6 @@
 import { runWithConfig } from '../config-api.js';
 import typedFunction from 'typed-function';
-import { ArgumentsError } from '../error/ArgumentsError.js';
-import { DimensionError } from '../error/DimensionError.js';
-import { IndexError } from '../error/IndexError.js';
+import { ArgumentsError, DimensionError, IndexError } from '@danielsimonjr/mathts-core/internal';
 import { factory, isFactory } from '../utils/factory.js';
 import type { FactoryFunction, LegacyFactory } from '../utils/factory.js';
 import {

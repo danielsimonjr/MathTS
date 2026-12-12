@@ -27,7 +27,6 @@
         "functions/src/utils/",
         "functions/src/type/",
         "functions/src/expression/",
-        "functions/src/error/",
         "functions/src/numeric/",
         "functions/src/core/function/"
       ]

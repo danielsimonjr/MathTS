@@ -1,8 +1,7 @@
-import { _switch, validateDimension } from '@danielsimonjr/mathts-core/internal';
+import { IndexError, _switch, validateDimension } from '@danielsimonjr/mathts-core/internal';
 import { factory } from '../utils/factory.js';
 import { arraySize } from '../utils/array.js';
 import { isMatrix } from '../utils/is.js';
-import { IndexError } from '../error/IndexError.js';
 
 import { TypedFunction, Matrix, BigNumber } from '../types.js';
 

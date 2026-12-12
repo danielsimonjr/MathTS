@@ -56,7 +56,7 @@ table here mirrors that file with prose.
 `functions/src/{arithmetic, algebra, bitwise, logical, relational,
 trigonometry, statistics, set, special, matrix, signal, combinatorics,
 complex, probability, string, geometry, unit, utils, type,
-expression, error, numeric, core/function}/`.
+expression, numeric, core/function}/`.
 
 **Why it isn't direct-tested:** these are factory-pattern category
 implementations (`create*` factories) originally synced from upstream

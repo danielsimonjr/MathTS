@@ -1,4 +1,4 @@
-import { IndexError } from '../../error/IndexError.js';
+import { IndexError } from '@danielsimonjr/mathts-core/internal';
 
 interface IndexErrorLike {
   isIndexError?: boolean;

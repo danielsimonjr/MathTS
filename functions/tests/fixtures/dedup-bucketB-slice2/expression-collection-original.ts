@@ -4,7 +4,7 @@
  * header.
  */
 import { isCollection, isMatrix } from '../../../../expression/src/utils/is.js';
-import { DimensionError } from '../../../../expression/src/error/DimensionError.js';
+import { DimensionError } from '@danielsimonjr/mathts-core/internal';
 import {
   arraySize,
   deepMap as arrayDeepMap,

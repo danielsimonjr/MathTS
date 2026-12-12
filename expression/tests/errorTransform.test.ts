@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { errorTransform } from '../src/transform/utils/errorTransform.js';
-import { IndexError } from '../src/error/IndexError.js';
+import { IndexError } from '@danielsimonjr/mathts-core/internal';
 
 describe('errorTransform - non-IndexError passthrough', () => {
   it('returns a generic Error unchanged', () => {
