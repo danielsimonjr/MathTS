@@ -182,6 +182,9 @@ type NumberPreservingMethod =
 /** Binary methods: the chain supplies the first operand, so one more is required (`chain(2).add()` is rejected). */
 type NumberBinaryMethod = 'add' | 'divide' | 'mod' | 'multiply' | 'subtract';
 
+/** Both runtimes throw when these chain methods get an argument (mathjs declares none). */
+type ArgumentlessMethod = 'index';
+
 /** `numeric(value, outputType)` result per output type (both runtimes). */
 type NumericOutput = { number: number; bigint: bigint; BigNumber: BigNumber; Fraction: Fraction };
 
@@ -193,7 +196,7 @@ type NumericOutput = { number: number; bigint: bigint; BigNumber: BigNumber; Fra
 type DeclaredChainMethod<K> = K extends 'format'
   ? (...args: unknown[]) => MathJsChain<string>
   : K extends 'index'
-    ? (...ranges: unknown[]) => MathJsChain<CompatIndexToken>
+    ? () => MathJsChain<CompatIndexToken>
     : K extends 'numeric'
       ? <Output extends keyof NumericOutput>(
           this: { done(): string | number | BigNumber | Fraction },
@@ -215,11 +218,13 @@ type DeclaredChainMethod<K> = K extends 'format'
  * `MathJsInstance`) adds its functions here too.
  */
 type ValueChainMembers = {
-  [K in keyof MathJsInstance]-?: DeclaredChainMethod<K> &
-    (<Held, Rest extends (K extends NumberBinaryMethod ? [unknown, ...unknown[]] : unknown[])>(
-      this: { done(): Held },
-      ...rest: Rest
-    ) => ChainResult<MathJsInstance[K], Held, Rest>);
+  [K in keyof MathJsInstance]-?: K extends ArgumentlessMethod
+    ? DeclaredChainMethod<K>
+    : DeclaredChainMethod<K> &
+        (<Held, Rest extends (K extends NumberBinaryMethod ? [unknown, ...unknown[]] : unknown[])>(
+          this: { done(): Held },
+          ...rest: Rest
+        ) => ChainResult<MathJsInstance[K], Held, Rest>);
 };
 
 /** A chain that holds a `T`: the typed instance methods plus `done(): T`. */

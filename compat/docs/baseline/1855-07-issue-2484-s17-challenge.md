@@ -7,6 +7,7 @@ Hard-rule audit of `git diff origin/main...HEAD`: no forbidden patterns, no clos
 ## Findings
 
 - **F1 (medium)** `compat/src/chain-types.ts` (`K extends 'index'` branch): compat declares chain `index` as `(...ranges: unknown[]) => MathJsChain<Index>`. mathjs 15.3.0 declares `index(this: MathJsChain<any[]>): MathJsChain<Index>` (`types/index.d.ts:5252`, no arguments), and both runtimes throw `chain function index cannot match rest parameter between chain value and additional arguments.` for `math.chain([1, 2]).index(0)`. compat's declaration accepts a call that always throws. Failing test: `compat/tests/conversion-chain-2484-s17-challenge.test.ts` (runtime row passes in both; type row fails: `bunx tsc ... conversion-chain-2484-s17-challenge-invalid.mts` exits 0).
+  - **Fixed** (reviewer): `index` is now `() => MathJsChain<CompatIndexToken>` and is listed in `ArgumentlessMethod`, so `ValueChainMembers` no longer intersects it with the generic rest-argument overload. Both rows of the challenge test pass; `chain([12, 13, 14]).index()` still types as `MathJsChain<Index>`; compat test typecheck clean; strict fixture unchanged at 72 (pinned mathjs 8).
 
 ## Checked, no gap
 
