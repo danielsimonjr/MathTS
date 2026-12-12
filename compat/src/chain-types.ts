@@ -3,7 +3,7 @@
  * #1575 G20). Declared beside {@link ./chain.ts} so the runtime module stays
  * executable-code only.
  */
-import type { BridgeMatrix } from '@danielsimonjr/mathts-functions';
+import type { BridgeMatrix, StringResult } from '@danielsimonjr/mathts-functions';
 import type { VectorCallback } from './compat-vector-callback-types.js';
 import type { BigNumber } from './bignumber.js';
 import type {
@@ -185,6 +185,30 @@ type NumberBinaryMethod = 'add' | 'divide' | 'mod' | 'multiply' | 'subtract';
 /** Both runtimes throw when these chain methods get an argument (mathjs declares none). */
 type ArgumentlessMethod = 'index';
 
+/**
+ * `pickRandom` on a held array: one element with no count, an array of elements
+ * with a count (both runtimes; `chain([1, 2, 3]).pickRandom(2)` holds `[x, y]`).
+ * A nested array is flattened first.
+ */
+type PickRandomChainMethod = {
+  <Element>(this: { done(): readonly Element[] }): MathJsChain<FlatElement<Element>>;
+  <Element>(
+    this: { done(): readonly Element[] },
+    count: number,
+    weights?: readonly number[]
+  ): MathJsChain<FlatElement<Element>[]>;
+};
+
+/** Both runtimes flatten a nested array before picking (`chain([[1, 2]]).pickRandom()` holds a number). */
+type FlatElement<Element> = Element extends readonly (infer Inner)[] ? FlatElement<Inner> : Element;
+
+/** `string` keeps an array's shape and a matrix's type; a scalar becomes a string (both runtimes). */
+type StringChainResult<Held> = Held extends readonly unknown[]
+  ? StringResult<Held>
+  : Held extends { toArray(): unknown }
+    ? BridgeMatrix
+    : string;
+
 /** `numeric(value, outputType)` result per output type (both runtimes). */
 type NumericOutput = { number: number; bigint: bigint; BigNumber: BigNumber; Fraction: Fraction };
 
@@ -204,11 +228,19 @@ type DeclaredChainMethod<K> = K extends 'format'
         ) => MathJsChain<NumericOutput[Output]>
       : K extends 'clone'
         ? <Held>(this: { done(): Held }) => MathJsChain<Held>
-        : K extends NumberPreservingMethod
-          ? (this: { done(): number }, ...args: number[]) => MathJsChain<number>
-          : K extends NumberBinaryMethod
-            ? (this: { done(): number }, first: number, ...rest: number[]) => MathJsChain<number>
-            : unknown;
+        : K extends 'pickRandom'
+          ? PickRandomChainMethod
+          : K extends 'string'
+            ? <Held>(this: { done(): Held }) => MathJsChain<StringChainResult<Held>>
+            : K extends NumberPreservingMethod
+              ? (this: { done(): number }, ...args: number[]) => MathJsChain<number>
+              : K extends NumberBinaryMethod
+                ? (
+                    this: { done(): number },
+                    first: number,
+                    ...rest: number[]
+                  ) => MathJsChain<number>
+                : unknown;
 
 /**
  * Every instance function as a chain method, as mathjs declares `MathJsChain`:
