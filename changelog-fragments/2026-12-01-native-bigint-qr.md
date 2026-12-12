@@ -1,1 +1,0 @@
-- Factor bigint matrices with the native decimal QR kernel, preserving integer inputs beyond binary64 precision. (#1875)

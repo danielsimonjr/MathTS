@@ -1,5 +1,82 @@
 # @danielsimonjr/mathts-core
 
+## 0.31.0
+
+### Minor Changes
+
+- e01bb6f: Function-valued parameters of expression functions, exact binary/octal/hexadecimal literals with a fraction part or a word-size suffix (one reader in core, shared by `number`, `fraction` and `bignumber`), and a bounded `kolmogorovSmirnov2Test` (#1879, #1874).
+  
+  Breaking: expression method calls are default-deny (a `_` name is never callable; matrices, units, numbers, ResultSet, Arrays, typed arrays and tensors expose only the methods listed in `docs/expressions/security.md`; an Array mutator needs `{ unsafe: true }`), and `partitionSelect` no longer reorders its argument in place.
+- ff586ee: Typed-package surface exports and decisions (#1567–#1571): `core` exports canonical error classes and lowercase constant aliases; `functions` exports matrix helpers, `ArgumentsError`, and 63 `create*` factory aliases; `expression` exports `docs`, `ResultSet`, Node classes, and `Parser`. Compat adapters restore mathjs 15.3.0 broadcast errors, block `evaluate` `ResultSet` shapes, shared `DimensionError`, and the embedded-docs map. Native typed arithmetic is unchanged (`RangeError` on mismatched vectors). Expression `ResultSet`/parse identity fixes are native **good idea** changes for `instanceof` parity.
+- b03622e: Unified errors and messages framework (#1799). `core` exports one error hierarchy: the base class `MathError` (`code`, `details`, `cause`), `ArgumentsError` (moved from `functions`), `DimensionError`, `IndexError`, and the new `DomainError`, `NumericError` and `ParseError`, with the message catalog `ErrorCode` / `ERROR_CODES` / `formatErrorMessage` / `isErrorCode` and the guard `isMathError`. Every class has a machine-readable `code`; the message text, constructors, names and own properties of the existing classes are unchanged. `functions` re-exports the `ArgumentsError` of core, so both packages hold one class identity. Breaking: `MathjsError` (on `@danielsimonjr/mathts-core/internal`) and its `isMathjsError` property are removed with no alias; use `MathError` and `isMathError`.
+- 1db8f5a: Add BigNumber decimal-place and significant-digit counts and exact clamping.
+- 01620eb: Add exact nearest-multiple rounding, bounded rational approximation and significant radix digit formatting to BigNumber.
+- 2d841de: Add `Fraction#divisible`, `Fraction#roundTo` and `Fraction#log` (exact rational logarithm or `null`); `DenseMatrix` / `SparseMatrix` `toJSON`, static `fromJSON` and static `diagonal`; `columns()` on the functions dense matrix and the `datatype` in its JSON (#1860).
+- b5c3a08: Match mathjs 15.3.0 on the trig surface (#1789). compat: BigNumber trig runs the mathjs decimal.js formulas at the precision of the operand's class, Complex trig runs the complex.js formulas (`acsc(0)` is `π/2 + ∞i`), `asin`/`acos` of a number outside `[-1, 1]` follow complex.js (`Complex(NaN, NaN)` at `±Infinity`), `atan2` with a SparseMatrix evaluates structural zeros, and BigNumber methods of a configured instance keep their guard digits. core: `Complex.atan` returns `±∞i` at the poles `±i` (was NaN), `+π/2` on the cut for a `+0` real part and for large arguments (was `−π/2`), and `π/2` at infinity (was NaN); `Complex.atanh(±1)` is `±∞` (was NaN). functions: `acoth(0)` with `predictable: true` is a NaN number instead of a Complex.
+- 80b5234: Native packages adopt the error framework (#1799). Breaking for native callers that test the class or the `name` of an error: the expression parser throws `ParseError` (a `SyntaxError` with `offset`, `char`, `line`, `column`, `expression`; `name` is `'ParseError'`), singular-matrix and non-convergence failures throw `NumericError` (codes `SINGULAR_MATRIX`, `NO_CONVERGENCE`, `NUMERIC_OVERFLOW`) and domain failures such as `factorial(-1)` throw `DomainError` (code `DOMAIN_ERROR`), where they threw a plain `SyntaxError` or `Error`. The message text of every site is unchanged; catch by `isMathError(error)` and `error.code`. `core`: the structured form of `DomainError` and `NumericError` takes an optional `message`. `compat` is unchanged for its callers: the new module `error-mapping.ts` turns the native classes back into the plain `SyntaxError` / `Error` of mathjs 15.3.0 at the compat boundaries.
+- b03622e: BREAKING: MathTS-owned names no longer carry the `mathjs` name, and the native JSON type key is `mathts` (#1800). No deprecated alias is kept.
+  
+  Renames: `factory_mathjsCompat` is `factory_compatBridge` (`functions`); the matrix classes `MathJSDenseMatrix` / `MathJSSparseMatrix` are `BridgeDenseMatrix` / `BridgeSparseMatrix`, so `constructor.name` changes; `MathJsInstance` is `MathTSInstance`; the alias `MathJsConfig` of `core/internal` is removed (use `ConfigOptions`) and `createMathjsUnitClass` is `createCompatUnitClass`; `EvaluatePolicy` is `'safe' | 'compat'` (was `'safe' | 'mathjs'`) on `expression`, `parser`, `ast` and `evaluator`; the `createParse` option `mathjsSyntax` is `compatSyntax`.
+  
+  JSON: `toJSON()` of every native type, and the `replacer` of `functions`, write `{ mathts: 'Complex', ... }` instead of `{ mathjs: 'Complex', ... }` (`numbers` and `units` re-export those types). Every native `reviver` / `fromJSON` reads both keys, so older JSON and JSON written by mathjs still revive. `compat` keeps writing the `mathjs` key and reads both; loading compat selects the `mathjs` key for the whole process, because it shares the native classes.
+  
+  `docs/migration-guide.md` has the full old-to-new table.
+- 7f076f4: Native mathjs 15.3.0 parity (#1818–#1824). `functions` exports the mathjs matrix-subscript class as `MatrixIndex` (#1818), and its public `config()` translates the deprecated `epsilon` key to `relTol` / `absTol` (#1819). The 63 `create*` names of `functions` (`createAbs` … `createXgcd`) are now lazy mathjs-shaped factories instead of aliases of the constructed `factory_*` functions: `createAbs(scope)` returns the function, so a direct `createAbs(-2)` must become `abs(-2)` or `factory_abs(-2)` (#1821). `core` exports `factory` (#1820) and `PartitionedMap` / `ObjectWrappingMap` (#1822) from the package root. `docs/migration-guide.md` records what stays on compat (#1823) and the intentional native differences (#1824).
+- 2d841de: core: the native `Complex` elementary functions are numerically sound (#1847, #1852). `asin`, `acos`, `asinh`, `acosh` follow Hull, Fairgrieve and Tang (1997) and `atan`, `atanh` Kahan (1987), both in the FreeBSD `catrig.c` form; they are finite and within 3 ulps from 1e-308 to 1e308. `divide` is correctly rounded (error-free products, with Baudin and Smith's robust method at the ends of the exponent range), `inverse` is within 1 ulp, `sqrt` and `log` are accurate at the ends of the range and near the unit circle, and `exp`, `sin`, `cos`, `sinh`, `cosh` and their reciprocals no longer overflow in an intermediate. New methods `acsch`, `asech`, `acoth`; new `/internal` exports `complexDivideParts`, `complexInverseParts`.
+  
+  Behaviour change: results change in the last bits for most inputs of these methods (they are now closer to the exact value), and a Complex argument on a branch cut now takes the side of the sign of its zero part (C99 Annex G): `new Complex(2, 0).asin()` is `π/2 + 1.317i` (before `π/2 − 1.317i`) and `new Complex(2, 0).atanh()` is `0.549 + iπ/2` (before `− iπ/2`). Number arguments of the `functions` wrappers keep their previous branch (`asin(2)` is still `π/2 − 1.317i`). functions: its hand-written complex divisions use the core kernel, and the Complex paths of `acsc`, `asec`, `asech`, `acoth` stay finite where 1/x overflows.
+- 81a0d18: Units, Fraction members, set functions, `zpk2tf` and the matrix predicates (#1877, #1878).
+  
+  **Breaking (native packages):**
+  
+  - `Fraction#gcd(other)` and `Fraction#lcm(other)` take the other operand and return a `Fraction` (the gcd / lcm of two rationals). `gcd()` without an argument returned `1n`.
+  - `Fraction#simplify(eps = 0.001)` returns the fraction with the smallest denominator within `eps`; it returned `this`. A value with no simpler neighbour is still returned as the same instance.
+  - `Fraction#pow` accepts a Fraction (or string) exponent and then returns `Fraction | null` (`null` when the power is not rational, or for a negative base with a non-integer exponent).
+  - A native `Unit` result of `multiply` / `divide` / `pow` prints in the unit system's unit for its dimension, preferring an operand's own unit, and no longer depends on the units parsed anywhere else (`2 N * 3 m` is `6 J`). The native `Unit.parse` no longer writes into `Unit.UNIT_SYSTEMS.auto`. The compat class is unchanged.
+  - `ceil` / `floor` / `fix` / `round` of a unit to digits in a target unit round the exact value and ignore `relTol` / `absTol`.
+  - `compareText` / `equalText` with a collection operand return a collection (element-wise).
+  - `zpk2tf` of bigint, Fraction or BigNumber roots returns coefficients of that type instead of Complex values.
+  - The public `isMatrix` / `isDenseMatrix` / `isSparseMatrix` / `isCollection` of the functions package are true for `@danielsimonjr/mathts-matrix` matrices; `matrixLogm` / `matrixSqrtm` return a matrix in the class of the argument.
+
+### Patch Changes
+
+- e6f5401: Fix Fraction field reads (`isPositive`/`isNegative`/`isInteger`/`fix`, Unit BigNumber converter) to use `numerator`/`denominator`, and exact rational `pow` via `rationalPow` (#1551). Compat still prints whole fractions as `n/1`.
+- c77aae6: **Unit equality and ordering (#1552):** Typed `unitsEqual` / `unitCmp` / `Unit.equals` compare absolute SI (including degC/degF offset) with `coreEqual` / typed value compare, not `===` or a number cast. Compat still copies mathjs 15.3.0 (`0 degC == 32 degF` is false) via factory adapters (`unit-relational.ts`); `min`/`max`/`sign` of Units use the same factories.
+- faf8abb: Use BigNumber precision for native Unit conversions involving pi or ln 2 and exact rational readings, preserving Fraction arithmetic for rational scales.
+- 37dd8a8: G08 inverse hyperbolic (#1558–#1560): native C99 principal values for `Complex.asin`/`atanh` at infinity (so `acsc(0)`/`asec(0)`/`acoth(0)` are not NaN), `acsch(complex)` via `asinh(1/z)`, and compat `create(all)` complex.js 2.4.2 adapters for mathjs 15.3.0 quirks.
+- 6aaf0dc: Read compatibility BigNumber coefficient words directly when checking for edits, including when a caller has overridden the array's `every` method.
+- 6321c2e: Honor number-formatting options on Complex components and positional BigNumber precision.
+- 432a0b0: Match mathjs 15.3.0 `toTex` unit names and boolean-operator spacing on the compat instance (#1577, #1578).
+  
+  Compat wraps parse output with a thin `toTex` adapter: `Unit.UNITS` / `isValuelessUnit` follow the mathjs 15.3.0 oracle (not core's wider table), bare unit symbols honor the `math[name] === undefined` guard, and boolean operators join with no space (`true\wedgefalse`, `\negtrue`, `true\veebarfalse`). Native MathTS expression output is unchanged.
+  
+  **Native bug (good idea):** `VERSION` in `core` / `plot` / `workbook` is a tsdown `__PKG_VERSION__` define. Bun `docs:functions` can still evaluate `src/` (root tsconfig `paths`), where the identifier was undefined and the pre-commit hook aborted. Source execution now reads the same global the bun-test preload already sets, and `docs:functions` injects `--define`.
+- 2355d55: Compat `create(all)` binds the mathjs-shaped factories (#1550, #1583, #1587, #1588). Complex `variance`/`std` on the compat instance follow mathjs `diff * diff`; native `functions` statistics stay NumPy-correct. Fraction and Complex `ceil`/`floor` honor the digit-count argument.
+- 41819c8: G07 (#1555): typed `nullish` keeps Fraction/Unit and is element-wise on collections; `not`/`and`/`or`/`xor` use numeric Unit/Fraction truthiness (not `!!object`). Compat `create(all)` binds mathjs factories (`nullish({}, 2)` TypeError). Native `nullish({}, 2)` still returns `{}`. Fraction `format` (`2/1`) remains G15 (#1721).
+- c102550: Expose common constants on the native Complex class and reuse the existing imaginary unit and identity values.
+- f712d08: Round BigNumber quotients before applying the exponent bounds so a carry into the minimum finite magnitude is retained.
+- 06c0267: Keep compatibility JSON replacer tags stable for nonfinite numbers and bigint values.
+- 3f14de9: Preserve native Complex trigonometric limits, signed zeros and inverse-function precision while computing the mathjs formulas in the compatibility package.
+- 957933f: Preserve hidden remainders when rounding BigNumber division at a grid point or halfway between representable values.
+- 81a0d18: Complex `asec`, `acsc`, `asech`, `acsch`, `acoth` and `acot` are accurate near their branch points (#1867); `lgamma` is within one ulp and its WASM kernel returns the same bits (#1872); the counting functions of numbers return the correctly rounded value of the exact integer (#1872).
+  
+  Breaking: `composition` with a number and a bigint or Fraction argument returns a number (before: a BigNumber or a Fraction); `stirlingS2` with a Fraction and a number returns a number (before: a Fraction), and a Fraction with a BigNumber throws (before: a Fraction); `stirlingS2(1e6, 1e6)` is 1 and `stirlingS2(1e9, 2)` Infinity (before: a RangeError); `stirlingS2` of bigints throws a RangeError above 10^6 table cells; the number results of the counting functions change in their last digits where they were not correctly rounded.
+  
+  Breaking (#1872, follow-up): `divide(bigint, bigint)` returns the exact Fraction (before: the truncated bigint; `floorDivide` is new); `pow(bigint, bigint)` with a negative exponent throws a RangeError (before: a Fraction); `subtract`, `divide` and `pow` of a bigint and a number return a number (before: a Fraction); a Fraction argument of exp, log, sin and the other real transcendental functions returns a number (before: a Complex); `modPow` of three numbers returns a number (before: a bigint); `digitSum` of a bigint returns a bigint; `chineseRemainder` of numbers throws a RangeError when the solution is above 2^53 − 1.
+- c6d0432: Match the mathjs 15.3.0 behavior changes and pin the compat parity oracle at mathjs 15.3.0.
+  
+  Updated `multinomial` (varargs, zeros, 2-D Dimension mismatch throw), `catalan(bigint)` (exact bigint), sparse element-wise ops (`dotPow`/`dotDivide`/`divide` evaluate implicit zeros), and `bigintToNumber` safe-integer range checks. BREAKING: out-of-range bigint-to-number conversions and 2-D `multinomial` inputs now throw; sparse `dotPow`/`dotDivide`/`divide` with non-zero image of 0 return `DenseMatrix`. The compat parity oracle is mathjs 15.3.0 (#1574): the pin, the regenerated parity names, the scheduled mathjs-oracle workflow, and the full-instance differential harness in `compat/tests/parity/`.
+- 59a9656: Expose the mathjs factories through compat's `all` bundle for custom instances.
+  Export `num`, `den`, `compile`, and the mathjs type predicates from the functions package.
+  Use mathjs scalar signatures for trigonometric, exponential, and counting functions across named imports and instance expressions. Parsed nodes use the instance’s expression bindings. Compat also matches mathjs Unicode tokenization and complex square roots on the real axis.
+  Compatibility units now normalize and format readings using the mathjs order of floating-point operations. Native MathTS units retain exact conversion scales.
+  Each full compatibility instance keeps its own custom unit definitions for conversion, expressions, and JSON restoration.
+  Compatibility combinations follow mathjs floating-point rounding for safe integer inputs. Compatibility xgcd uses mathjs coefficient arithmetic and the configured matrix output.
+  Decimal combinations round each multiplication and division at the configured precision. Combinations with replacement use the mathjs range products for number inputs.
+  BigNumber exponential and precision formatting now round the significand before choosing notation and account for carries into the next exponent.
+- 0c31994: Match MathJS Unit own enumerable fields while retaining native conversion metadata.
+- 8e10287: Expose the writable coefficient fields of a fresh compatibility BigNumber in MathJS order and preserve JSON serialization for cloned constructors.
+
 ## 0.30.3
 
 ### Patch Changes

@@ -1,1 +1,0 @@
-- Moved fixed hexadecimal rounding to native BigNumber and delegated MathJS-compatible hexadecimal formatting to it.

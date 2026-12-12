@@ -1,5 +1,52 @@
 # @danielsimonjr/mathts-numbers
 
+## 0.3.0
+
+### Minor Changes
+
+- b03622e: BREAKING: MathTS-owned names no longer carry the `mathjs` name, and the native JSON type key is `mathts` (#1800). No deprecated alias is kept.
+  
+  Renames: `factory_mathjsCompat` is `factory_compatBridge` (`functions`); the matrix classes `MathJSDenseMatrix` / `MathJSSparseMatrix` are `BridgeDenseMatrix` / `BridgeSparseMatrix`, so `constructor.name` changes; `MathJsInstance` is `MathTSInstance`; the alias `MathJsConfig` of `core/internal` is removed (use `ConfigOptions`) and `createMathjsUnitClass` is `createCompatUnitClass`; `EvaluatePolicy` is `'safe' | 'compat'` (was `'safe' | 'mathjs'`) on `expression`, `parser`, `ast` and `evaluator`; the `createParse` option `mathjsSyntax` is `compatSyntax`.
+  
+  JSON: `toJSON()` of every native type, and the `replacer` of `functions`, write `{ mathts: 'Complex', ... }` instead of `{ mathjs: 'Complex', ... }` (`numbers` and `units` re-export those types). Every native `reviver` / `fromJSON` reads both keys, so older JSON and JSON written by mathjs still revive. `compat` keeps writing the `mathjs` key and reads both; loading compat selects the `mathjs` key for the whole process, because it shares the native classes.
+  
+  `docs/migration-guide.md` has the full old-to-new table.
+
+### Patch Changes
+
+- Updated dependencies [e01bb6f]
+- Updated dependencies [e6f5401]
+- Updated dependencies [c77aae6]
+- Updated dependencies [faf8abb]
+- Updated dependencies [37dd8a8]
+- Updated dependencies [6aaf0dc]
+- Updated dependencies [6321c2e]
+- Updated dependencies [ff586ee]
+- Updated dependencies [432a0b0]
+- Updated dependencies [2355d55]
+- Updated dependencies [41819c8]
+- Updated dependencies [c102550]
+- Updated dependencies [b03622e]
+- Updated dependencies [f712d08]
+- Updated dependencies [1db8f5a]
+- Updated dependencies [01620eb]
+- Updated dependencies [2d841de]
+- Updated dependencies [06c0267]
+- Updated dependencies [b5c3a08]
+- Updated dependencies [3f14de9]
+- Updated dependencies [80b5234]
+- Updated dependencies [957933f]
+- Updated dependencies [81a0d18]
+- Updated dependencies [c6d0432]
+- Updated dependencies [59a9656]
+- Updated dependencies [b03622e]
+- Updated dependencies [7f076f4]
+- Updated dependencies [0c31994]
+- Updated dependencies [2d841de]
+- Updated dependencies [8e10287]
+- Updated dependencies [81a0d18]
+  - @danielsimonjr/mathts-core@0.31.0
+
 ## 0.2.2
 
 ### Patch Changes
