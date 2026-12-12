@@ -42,7 +42,6 @@ import { DimensionError } from '../error/DimensionError.js';
 import { format as formatNumber } from '../utils/number.js';
 import { createMap as createScopeMap } from '../utils/map.js';
 import * as checks from '../utils/is.js';
-import { compatSetUnion } from '../typed/set.js';
 import { factory, isFactory, type FactoryFunction } from '../utils/factory.js';
 import { create as createFactoryInstance, type FactoriesInput } from '../core/create.js';
 import { mixin as attachEmitter } from '../utils/emitter.js';
@@ -4350,7 +4349,6 @@ export const factory_compatBridge = {
   createIntersection3d,
   partitionSelectInPlace,
   string: createSelectedString({ typed: createTyped(factoryScope) }),
-  setUnion: compatSetUnion,
   compareText,
   equalText,
   isPrime: isPrimeFactory,

@@ -61,11 +61,10 @@ function setMatrixResult(result: unknown[], operand: unknown, tupleWidth?: numbe
 function binaryMatrixSet(
   name: string,
   calculate: (a: unknown, b: unknown) => unknown[],
-  tupleWidth?: number,
-  boxedOnly = false
+  tupleWidth?: number
 ) {
   const matrixResult = (a: unknown, b: unknown) =>
-    setMatrixResult(calculate(a, b), boxedOnly ? undefined : Array.isArray(a) ? b : a, tupleWidth);
+    setMatrixResult(calculate(a, b), Array.isArray(a) ? b : a, tupleWidth);
   return mathTyped(name, {
     'Array, Array': calculate,
     'Array, Matrix': matrixResult,
@@ -135,30 +134,13 @@ function identify(sorted: unknown[]): Identified[] {
  * setUnion([1, 2, 2], [2, 3])            // [1, 2, 2, 3]
  * ```
  */
-export const setUnion = setUnionWithOrder(false);
-
-/** Build the compatibility variant, which places the intersection last. */
-export const compatSetUnion = setUnionWithOrder(true);
-
-function setUnionWithOrder(compatibility: boolean) {
-  return binaryMatrixSet(
-    'setUnion',
-    (a1, a2): unknown[] => {
-      const b1 = toFlatArray(a1);
-      const b2 = toFlatArray(a2);
-      if (b1.length === 0) return b2;
-      if (b2.length === 0) return b1;
-      const left = _difference(b1, b2);
-      const right = _difference(b2, b1);
-      const intersection = _intersect(b1, b2);
-      return compatibility
-        ? [...left, ...right, ...intersection]
-        : [...left, ...intersection, ...right];
-    },
-    undefined,
-    compatibility
-  );
-}
+export const setUnion = binaryMatrixSet('setUnion', (a1, a2): unknown[] => {
+  const b1 = toFlatArray(a1);
+  const b2 = toFlatArray(a2);
+  if (b1.length === 0) return b2;
+  if (b2.length === 0) return b1;
+  return [..._difference(b1, b2), ..._intersect(b1, b2), ..._difference(b2, b1)];
+});
 
 // =============================================================================
 // setIntersect — intersection of two multisets
