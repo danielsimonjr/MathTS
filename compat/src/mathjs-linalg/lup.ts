@@ -1,6 +1,10 @@
 /**
  * mathjs 15.3.0 `lup` (`function/algebra/decomposition/lup.js`), ported statement for
  * statement: partial pivoting on the largest `abs` in the column, the first one on a tie.
+ *
+ * Differs by design from native `@danielsimonjr/mathts-functions` (#2669, measured
+ * 2026-12-11, 37 of 96 calls): native `lup` rejects Fraction, accepts an empty matrix and
+ * words dimension errors differently. Pinned by `tests/lup-qr-oracle-2669.test.ts`.
  */
 import { clone } from '@danielsimonjr/mathts-core/internal';
 import { sparseSwapRows } from './sparse-swap-rows.js';
