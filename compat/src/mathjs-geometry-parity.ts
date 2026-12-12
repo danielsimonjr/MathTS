@@ -8,6 +8,11 @@
  * and divides by zero for the parallel plane. This module ports the mathjs
  * algorithms so that the compat instance gives the mathjs results and errors.
  *
+ * #2669 measurement (2026-12-11, `tests/intersect-oracle-2669.test.ts`): native
+ * `intersect` equals mathjs on number lines and on BigNumber/DenseMatrix crossing lines,
+ * but differs for a line parallel to a plane, Fraction and SparseMatrix arguments and the
+ * `identifier` error label, so this port stays (differs by design).
+ *
  * @packageDocumentation
  */
 
