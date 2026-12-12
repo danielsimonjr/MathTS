@@ -11,3 +11,8 @@ to dense `lusolve`; 3-arg `lusolve` on dense; Unit and string rhs; boolean entri
 error; BigNumber `lusolve`; `lsolve` singular with -0 rhs.
 
 Findings: none (F0). Remaining WP7 Part 1 rows unchanged (multiply, lup/qr, slu, matrix classes, complex, dispatch-order, typed.ts).
+
+## Reviewer (pass 3)
+
+No findings to fix (F0 confirmed). Re-audited diff: no forbidden patterns, only `Refs` lines, budget file unchanged.
+After merging origin/main: build 0, compat typecheck 0, solver + linalg 1791 oracle/parity tests 61 pass / 0 fail, `bun run prepush` OK.
