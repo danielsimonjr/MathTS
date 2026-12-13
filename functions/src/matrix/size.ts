@@ -1,9 +1,5 @@
-import {
-  matrixSize,
-  arraySize,
-  factory,
-  type TypedFunction,
-} from '@danielsimonjr/mathts-core/internal';
+import { matrixSize, arraySize, factory } from '@danielsimonjr/mathts-core/internal';
+import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 
 // Type definitions
 interface MatrixLike {

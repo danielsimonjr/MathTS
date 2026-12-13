@@ -1,4 +1,20 @@
 import {
+  type ConfigOptions,
+  format as formatNumber,
+  createMap as createScopeMap,
+  factory,
+  isFactory,
+  type FactoryFunction,
+  DimensionError,
+  ArgumentsError,
+  createCompatUnitClass,
+  createUnitClass,
+  notSquareError,
+  product,
+  radixLiteralDecimalText,
+  readRadixLiteral,
+} from '@danielsimonjr/mathts-core/internal';
+import {
   runWithBigNumberConfig,
   sumDecimal,
   roundedIntegerQuotient,
@@ -11,13 +27,7 @@ import {
   configFactory,
   replacer,
   replaceJsonPrimitive,
-  type ConfigOptions,
-  format as formatNumber,
-  createMap as createScopeMap,
   factoryChecks as checks,
-  factory,
-  isFactory,
-  type FactoryFunction,
   bindFactoryCreator,
   type FactoriesInput,
   createClone,
@@ -40,14 +50,6 @@ import {
   createChain,
   createCreateUnit,
   createUnitFunction,
-  DimensionError,
-  ArgumentsError,
-  createCompatUnitClass,
-  createUnitClass,
-  notSquareError,
-  product,
-  radixLiteralDecimalText,
-  readRadixLiteral,
   createFibonacciHeapClass,
   createImmutableDenseMatrixClass,
   createSpaClass,
@@ -156,7 +158,7 @@ import {
   compatCreateVacuumImpedance,
   compatCreateWeakMixingAngle,
   compatCreateWienDisplacement,
-} from '@danielsimonjr/mathts-core/internal';
+} from '@danielsimonjr/mathts-core/factory-substrate';
 import { boxForScalarConversion } from '../shared/sparse-adapter.js';
 import { MAX_LOOP_ORDER } from '../utils/limits.js';
 import { fractionPart } from '../shared/fraction-part.js';

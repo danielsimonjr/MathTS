@@ -4,8 +4,8 @@ import {
   factory,
   _switch,
   arraySize,
-  type TypedFunction,
 } from '@danielsimonjr/mathts-core/internal';
+import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 import { improveErrorMessage } from './utils/improveErrorMessage.js';
 import { neumaierCumsum } from '@danielsimonjr/mathts-core';
 

@@ -5,9 +5,9 @@ import {
   arraySize as size,
   notSquareError,
   powNumber,
-  type TypedFunction,
   type ConfigOptions,
 } from '@danielsimonjr/mathts-core/internal';
+import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 import { fractionNumDen } from './fraction-num.js';
 import { Fraction, rationalPow, type BigNumber } from '@danielsimonjr/mathts-core';
 import { powBigNumberWith } from '../typed/complex-promotion.js';

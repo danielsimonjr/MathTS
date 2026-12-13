@@ -6,13 +6,15 @@ import {
   broadcastTo,
   isEmptyIndex,
   validateIndexSourceSize,
-  getSafeProperty,
-  setSafeProperty,
   DimensionError,
   factory,
-  type TypedFunction,
   type Index,
 } from '@danielsimonjr/mathts-core/internal';
+import {
+  getSafeProperty,
+  setSafeProperty,
+  type TypedFunction,
+} from '@danielsimonjr/mathts-core/factory-substrate';
 
 /** A Range-like dimension within an Index */
 interface DimensionRange {

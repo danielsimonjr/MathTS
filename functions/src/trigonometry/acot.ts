@@ -1,10 +1,9 @@
+import { factory, acotNumber } from '@danielsimonjr/mathts-core/internal';
 import {
-  factory,
   type TypedFunction,
   type BigNumberInstance as BigNumber,
   type FactoryComplex as Complex,
-  acotNumber,
-} from '@danielsimonjr/mathts-core/internal';
+} from '@danielsimonjr/mathts-core/factory-substrate';
 
 // Type definitions for acot
 interface BigNumberConstructor {

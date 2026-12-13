@@ -1,12 +1,11 @@
+import { factory, deepForEach } from '@danielsimonjr/mathts-core/internal';
 import {
-  factory,
   factoryIsBigNumber as isBigNumber,
   factoryIsCollection as isCollection,
-  deepForEach,
   rootOfSquaresLostDigits,
   rescaled,
   type TypedFunction,
-} from '@danielsimonjr/mathts-core/internal';
+} from '@danielsimonjr/mathts-core/factory-substrate';
 
 // Type definitions for std
 interface MatrixType {

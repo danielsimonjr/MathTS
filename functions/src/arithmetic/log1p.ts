@@ -1,10 +1,10 @@
 import {
   factory,
-  type TypedFunction,
   type ConfigOptions,
   deepMap,
   log1p as _log1p,
 } from '@danielsimonjr/mathts-core/internal';
+import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 
 // Type definitions for log1p
 interface ComplexType {

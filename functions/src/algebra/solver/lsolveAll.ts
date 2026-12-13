@@ -1,5 +1,6 @@
 import { densifyForSolver } from '@danielsimonjr/mathts-matrix';
-import { factory, isZeroEntry } from '@danielsimonjr/mathts-core/internal';
+import { factory } from '@danielsimonjr/mathts-core/internal';
+import { isZeroEntry } from '@danielsimonjr/mathts-core/factory-substrate';
 import { createSolveValidation } from './utils/solveValidation.js';
 
 // Type definitions

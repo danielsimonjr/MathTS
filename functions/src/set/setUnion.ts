@@ -1,9 +1,8 @@
+import { flatten, factory } from '@danielsimonjr/mathts-core/internal';
 import {
-  flatten,
-  factory,
   type TypedFunction,
   type IndexInterface,
-} from '@danielsimonjr/mathts-core/internal';
+} from '@danielsimonjr/mathts-core/factory-substrate';
 import { flattenSetPair } from './flatten-pair.js';
 import type { MathArray, Matrix, MathNumericType } from '../../types/index.js';
 

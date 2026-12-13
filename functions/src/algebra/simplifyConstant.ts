@@ -1,19 +1,17 @@
 import FractionJS from 'fraction.js';
+import { isFraction, factory, safeNumberType } from '@danielsimonjr/mathts-core/internal';
 import {
   factoryIsBigNumber as isBigNumber,
-  isFraction,
   isNode,
   isArrayNode,
   isConstantNode,
   isIndexNode,
   isObjectNode,
   isOperatorNode,
-  factory,
-  safeNumberType,
   noBignumber,
   noFraction,
   type TypedFunction,
-} from '@danielsimonjr/mathts-core/internal';
+} from '@danielsimonjr/mathts-core/factory-substrate';
 import { isComplex, isMatrix } from '../utils/is.js';
 import { createUtil } from './simplify/util.js';
 import type { MathNode, ConstantNode, ArrayNode, OperatorNode } from '../utils/node.js';

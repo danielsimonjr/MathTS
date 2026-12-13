@@ -8,7 +8,7 @@ import {
 import { hessian as hessianArray } from '../native/numeric/calculus-extra.js';
 import { numericJacobian as jacobianArray } from '../native/numeric/numeric-jacobian.js';
 import { denseOfSize, sparseOfSize } from '../shared/matrix-bridge.js';
-import { factoryIsSparseMatrix as isSparseMatrix } from '@danielsimonjr/mathts-core/internal';
+import { factoryIsSparseMatrix as isSparseMatrix } from '@danielsimonjr/mathts-core/factory-substrate';
 import { vectorCoordinates, type VectorMatrix } from './number-matrix.js';
 
 function derivativeMatrix(input: VectorMatrix, data: number[][], columns: number) {

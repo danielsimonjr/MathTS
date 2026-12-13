@@ -1,4 +1,10 @@
 import {
+  factory,
+  cloneArray as clone,
+  deepMapArray as deepMap,
+  rightArithShiftNumber,
+} from '@danielsimonjr/mathts-core/internal';
+import {
   rightArithShiftBigNumber,
   createMatAlgo02xDS0,
   createMatAlgo11xS0s,
@@ -6,16 +12,12 @@ import {
   createMatAlgo01xDSid,
   createMatAlgo10xSids,
   createMatAlgo08xS0Sid,
-  factory,
   createMatrixAlgorithmSuite,
   createMatAlgo15xAs,
-  cloneArray as clone,
-  deepMapArray as deepMap,
-  rightArithShiftNumber,
   type BigNumberInstance as BigNumber,
   type TypedFunction,
   type AlgorithmFunction,
-} from '@danielsimonjr/mathts-core/internal';
+} from '@danielsimonjr/mathts-core/factory-substrate';
 
 // Type definitions for rightArithShift
 interface Matrix {

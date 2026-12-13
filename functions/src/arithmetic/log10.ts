@@ -1,11 +1,10 @@
 import {
   log10Number,
-  promoteLogarithm,
   deepMap,
   factory,
-  type TypedFunction,
   type ConfigOptions,
 } from '@danielsimonjr/mathts-core/internal';
+import { promoteLogarithm, type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 
 // Type definitions for log10
 interface ComplexType {

@@ -1,5 +1,5 @@
+import { factory } from '@danielsimonjr/mathts-core/internal';
 import {
-  factory,
   createMatAlgo02xDS0,
   createMatAlgo03xDSf,
   createMatAlgo09xS0Sf,
@@ -9,7 +9,7 @@ import {
   type TypedFunction,
   type AlgorithmFunction,
   type BigNumberInstance as BigNumber,
-} from '@danielsimonjr/mathts-core/internal';
+} from '@danielsimonjr/mathts-core/factory-substrate';
 import type { Matrix } from '../types.js';
 
 // Type definitions for atan2

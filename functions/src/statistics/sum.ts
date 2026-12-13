@@ -3,10 +3,12 @@ import {
   deepForEach,
   reduce,
   factory,
-  selectedReductionNumberParser,
-  type TypedFunction,
   type ConfigOptions,
 } from '@danielsimonjr/mathts-core/internal';
+import {
+  selectedReductionNumberParser,
+  type TypedFunction,
+} from '@danielsimonjr/mathts-core/factory-substrate';
 import { pairwiseSum } from '@danielsimonjr/mathts-core';
 import { improveErrorMessage } from './utils/improveErrorMessage.js';
 import { rejectMisusedIndexedSum } from './sum-indexed-guard.js';

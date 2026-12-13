@@ -1,4 +1,5 @@
-import { factory, type TypedFunction, tanh as _tanh } from '@danielsimonjr/mathts-core/internal';
+import { factory, tanh as _tanh } from '@danielsimonjr/mathts-core/internal';
+import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 
 // Type definitions for tanh
 interface TanhableType {

@@ -25,12 +25,14 @@ import {
 } from '@danielsimonjr/mathts-matrix';
 import { isMatrix as isBoxedMatrix } from './is.js';
 import {
-  factoryIsDenseMatrix as isBoxedDenseMatrix,
-  factoryIsSparseMatrix as isBoxedSparseMatrix,
   type Matrix,
   type DenseMatrix,
   type SparseMatrix,
 } from '@danielsimonjr/mathts-core/internal';
+import {
+  factoryIsDenseMatrix as isBoxedDenseMatrix,
+  factoryIsSparseMatrix as isBoxedSparseMatrix,
+} from '@danielsimonjr/mathts-core/factory-substrate';
 
 /** True for a matrix of either family: a `matrix()` / `sparse()` result or a matrix-package matrix. */
 export function isMatrix(x: unknown): x is Matrix | NativeMatrix<number> {

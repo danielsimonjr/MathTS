@@ -1,10 +1,9 @@
+import { bigintToNumber, factory } from '@danielsimonjr/mathts-core/internal';
 import {
-  bigintToNumber,
-  factory,
   type TypedFunction,
   atWorkPrecision,
   type PrecisionClass,
-} from '@danielsimonjr/mathts-core/internal';
+} from '@danielsimonjr/mathts-core/factory-substrate';
 import type { BigNumber as BigNumberType } from '../types.js';
 import { cosPiScalar, sinPiScalar } from '../wasm/special/scalars.js';
 

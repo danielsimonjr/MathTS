@@ -8,11 +8,10 @@
  */
 import type { BigNumber, Complex } from '@danielsimonjr/mathts-core';
 import {
-  liveAbsTol,
-  liveRelTol,
   nearlyEqualBigNumber as bigNearlyEqual,
   nearlyEqual,
 } from '@danielsimonjr/mathts-core/internal';
+import { liveAbsTol, liveRelTol } from '@danielsimonjr/mathts-core/factory-substrate';
 
 /** True when two numbers are equal within the active `relTol` / `absTol`. */
 export function tolEqualNumber(x: number, y: number): boolean {

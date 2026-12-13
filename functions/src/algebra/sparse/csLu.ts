@@ -2,7 +2,8 @@
 // SPDX-License-Identifier: LGPL-2.1+
 // https://github.com/DrTimothyAldenDavis/SuiteSparse/tree/dev/CSparse/Source
 
-import { factory, type TypedFunction } from '@danielsimonjr/mathts-core/internal';
+import { factory } from '@danielsimonjr/mathts-core/internal';
+import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 import { createCsSpsolve } from './csSpsolve.js';
 
 // Sparse matrix internal structure

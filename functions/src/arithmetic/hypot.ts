@@ -1,9 +1,5 @@
-import {
-  factory,
-  type TypedFunction,
-  flatten,
-  bigHypot,
-} from '@danielsimonjr/mathts-core/internal';
+import { factory, flatten } from '@danielsimonjr/mathts-core/internal';
+import { type TypedFunction, bigHypot } from '@danielsimonjr/mathts-core/factory-substrate';
 import type { BigNumber } from '../types.js';
 import { isComplex } from '../utils/is.js';
 import { BigNumber as CoreBigNumber } from '@danielsimonjr/mathts-core';

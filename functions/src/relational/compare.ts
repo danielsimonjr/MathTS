@@ -2,14 +2,16 @@ import {
   nearlyEqualBigNumber as bigNearlyEqual,
   nearlyEqual,
   factory,
+  type ConfigOptions,
+} from '@danielsimonjr/mathts-core/internal';
+import {
   createMatAlgo03xDSf,
   createMatAlgo12xSfs,
   createMatAlgo05xSfSf,
   createMatrixAlgorithmSuite,
   type TypedFunction,
-  type ConfigOptions,
   type AlgorithmFunction,
-} from '@danielsimonjr/mathts-core/internal';
+} from '@danielsimonjr/mathts-core/factory-substrate';
 import { createCompareUnits } from './compareUnits.js';
 
 // Type definitions for compare

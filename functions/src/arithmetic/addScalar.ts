@@ -1,4 +1,5 @@
-import { factory, addNumber, type TypedFunction } from '@danielsimonjr/mathts-core/internal';
+import { factory, addNumber } from '@danielsimonjr/mathts-core/internal';
+import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 
 // Type definitions for addScalar
 interface HasAddMethod {

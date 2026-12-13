@@ -1,9 +1,5 @@
-import {
-  factory,
-  deepMap,
-  signNumber,
-  type TypedFunction,
-} from '@danielsimonjr/mathts-core/internal';
+import { factory, deepMap, signNumber } from '@danielsimonjr/mathts-core/internal';
+import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 
 // Type definitions for sign
 interface BigNumberType {

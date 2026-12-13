@@ -9,7 +9,7 @@ import {
   createSpaClass,
   createImmutableDenseMatrixClass,
   createIndexClass,
-} from '../src/internal.js';
+} from '../src/factory-substrate.js';
 import type {
   DenseMatrixConstructorData,
   SparseMatrixConstructorData,

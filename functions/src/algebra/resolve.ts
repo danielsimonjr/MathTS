@@ -1,13 +1,12 @@
+import { createMap, factory } from '@danielsimonjr/mathts-core/internal';
 import {
-  createMap,
   isFunctionNode,
   isNode,
   isOperatorNode,
   isParenthesisNode,
   isSymbolNode,
-  factory,
   type TypedFunction,
-} from '@danielsimonjr/mathts-core/internal';
+} from '@danielsimonjr/mathts-core/factory-substrate';
 import type { MathNode } from '../utils/node.js';
 
 // Type definitions for resolve

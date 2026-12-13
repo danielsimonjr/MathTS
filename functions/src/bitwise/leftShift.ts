@@ -1,21 +1,23 @@
 import {
+  factory,
+  cloneArray as clone,
+  deepMapArray as deepMap,
+  leftShiftNumber,
+} from '@danielsimonjr/mathts-core/internal';
+import {
   createMatAlgo02xDS0,
   createMatAlgo11xS0s,
   createMatAlgo14xDs,
   createMatAlgo01xDSid,
   createMatAlgo10xSids,
   createMatAlgo08xS0Sid,
-  factory,
   createMatrixAlgorithmSuite,
   createMatAlgo15xAs,
-  cloneArray as clone,
-  deepMapArray as deepMap,
-  leftShiftNumber,
   leftShiftBigNumber,
   type BigNumberInstance as BigNumber,
   type TypedFunction,
   type AlgorithmFunction,
-} from '@danielsimonjr/mathts-core/internal';
+} from '@danielsimonjr/mathts-core/factory-substrate';
 
 // Type definitions for leftShift
 interface Matrix {

@@ -1,12 +1,12 @@
 import { BigNumber as CoreBigNumber } from '@danielsimonjr/mathts-core';
+import { factory } from '@danielsimonjr/mathts-core/internal';
 import {
   bigHypot,
   pNormSumInRange,
-  factory,
   type TypedFunction,
   realScale,
   rootOfSquaresLostDigits,
-} from '@danielsimonjr/mathts-core/internal';
+} from '@danielsimonjr/mathts-core/factory-substrate';
 import { norm2, SQUARES_SAFE_MIN } from '@danielsimonjr/mathts-core';
 
 // Type definitions for norm

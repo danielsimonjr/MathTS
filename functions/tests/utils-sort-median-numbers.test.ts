@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { sortNumbersInPlace } from '../src/utils/sort-numbers.js';
-import { medianNumbers } from '@danielsimonjr/mathts-core/internal';
+import { medianNumbers } from '@danielsimonjr/mathts-core/factory-substrate';
 
 describe('sortNumbersInPlace', () => {
   it('sorts finite values', () => {

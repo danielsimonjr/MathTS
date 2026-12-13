@@ -35,13 +35,11 @@ import {
   isFraction,
   isUnit,
 } from '@danielsimonjr/mathts-core';
+import { arraySize, broadcastArrays, broadcastSizes } from '@danielsimonjr/mathts-core/internal';
 import {
   factoryIsDenseMatrix as isDenseMatrix,
   factoryIsSparseMatrix as isSparseMatrix,
-  arraySize,
-  broadcastArrays,
-  broadcastSizes,
-} from '@danielsimonjr/mathts-core/internal';
+} from '@danielsimonjr/mathts-core/factory-substrate';
 import { isMatrix as isPublicMatrix } from '../utils/matrix-predicates.js';
 import { denseOfSize } from '../shared/matrix-bridge.js';
 import {

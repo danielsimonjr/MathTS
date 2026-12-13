@@ -18,11 +18,8 @@ import {
 } from '@danielsimonjr/mathts-matrix';
 import { collectionSize, type VectorMatrix } from '../typed/number-matrix.js';
 import { isMatrix } from '../utils/is.js';
-import {
-  factoryIsSparseMatrix as isSparseMatrix,
-  arraySize,
-  validate,
-} from '@danielsimonjr/mathts-core/internal';
+import { arraySize, validate } from '@danielsimonjr/mathts-core/internal';
+import { factoryIsSparseMatrix as isSparseMatrix } from '@danielsimonjr/mathts-core/factory-substrate';
 import { boxedOfNative, denseOfSize, sparseOfSize } from '../shared/matrix-bridge.js';
 import {
   fftshift as fftshiftGeneric,

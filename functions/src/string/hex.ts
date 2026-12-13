@@ -1,8 +1,8 @@
+import { factory } from '@danielsimonjr/mathts-core/internal';
 import {
-  factory,
   type TypedFunction,
   type BigNumberInstance as BigNumber,
-} from '@danielsimonjr/mathts-core/internal';
+} from '@danielsimonjr/mathts-core/factory-substrate';
 
 // Type definitions for hex formatting
 type BigNumberType = BigNumber;

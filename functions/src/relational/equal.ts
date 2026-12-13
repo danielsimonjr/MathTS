@@ -1,12 +1,12 @@
+import { factory } from '@danielsimonjr/mathts-core/internal';
 import {
-  factory,
   createMatAlgo03xDSf,
   createMatAlgo07xSSf,
   createMatAlgo12xSfs,
   createMatrixAlgorithmSuite,
   type TypedFunction,
   type AlgorithmFunction,
-} from '@danielsimonjr/mathts-core/internal';
+} from '@danielsimonjr/mathts-core/factory-substrate';
 
 // Type definitions for equal
 interface MatrixFactory {

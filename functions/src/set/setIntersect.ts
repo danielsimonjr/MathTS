@@ -1,11 +1,8 @@
+import { flatten, generalize, identify, factory } from '@danielsimonjr/mathts-core/internal';
 import {
-  flatten,
-  generalize,
-  identify,
-  factory,
   type TypedFunction,
   type IndexInterface,
-} from '@danielsimonjr/mathts-core/internal';
+} from '@danielsimonjr/mathts-core/factory-substrate';
 import type { MathArray, Matrix } from '../../types/index.js';
 
 // Type definitions for setIntersect

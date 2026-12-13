@@ -1,4 +1,5 @@
-import { isConstantNode, factory, type TypedFunction } from '@danielsimonjr/mathts-core/internal';
+import { factory } from '@danielsimonjr/mathts-core/internal';
+import { isConstantNode, type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 import {
   isExactPolynomialIdentity,
   isSyntacticPolynomialIdentity,

@@ -1,5 +1,5 @@
 import { isSparseMatrix as isNativeSparse } from '@danielsimonjr/mathts-matrix';
-import { factoryIsSparseMatrix as isBoxedSparse } from '@danielsimonjr/mathts-core/internal';
+import { factoryIsSparseMatrix as isBoxedSparse } from '@danielsimonjr/mathts-core/factory-substrate';
 import type { BridgeSparseMatrix } from '../../shared/matrix-bridge.js';
 
 /** Read native sparse entries once for repeated matrix-vector multiplication and optional Jacobi scaling. */

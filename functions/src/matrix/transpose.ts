@@ -1,9 +1,5 @@
-import {
-  clone,
-  formatGeneric as format,
-  factory,
-  type TypedFunction,
-} from '@danielsimonjr/mathts-core/internal';
+import { clone, formatGeneric as format, factory } from '@danielsimonjr/mathts-core/internal';
+import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 
 interface MatrixData {
   data?: unknown[] | unknown[][];

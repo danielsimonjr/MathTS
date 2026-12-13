@@ -1,8 +1,8 @@
+import { factory } from '@danielsimonjr/mathts-core/internal';
 import {
-  factory,
   createMatrixAlgorithmSuite,
   type TypedFunction,
-} from '@danielsimonjr/mathts-core/internal';
+} from '@danielsimonjr/mathts-core/factory-substrate';
 
 // Type definitions for unit conversion
 interface UnitType {

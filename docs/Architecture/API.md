@@ -239,6 +239,11 @@ Added to fix a measured ~46,000× accuracy gap vs NumPy: `pairwiseSum` (NumPy
 `number(x)` (throws on non-real Complex). Type `NumericScalar`. Named `number`
 constants: `PI`, `E`, `TAU`, `PHI`, `SQRT2`, `SQRT1_2`, `LN2`, `LN10`, `LOG2E`, `LOG10E`.
 
+### `@danielsimonjr/mathts-core/factory-substrate` subpath
+
+The functions host imports the typed factory, configuration view, matrix algorithms,
+chain and unit factories, and BigNumber helpers through this entry.
+
 ### `@danielsimonjr/mathts-core/internal` subpath
 
 mathjs-lineage low-level utilities NOT on the main surface but consumed

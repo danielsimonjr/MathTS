@@ -13,13 +13,12 @@
  * generated declaration file.
  */
 import { BigNumber, isDeterministic, setDeterministic } from '@danielsimonjr/mathts-core';
+import { DEFAULT_CONFIG, type ConfigOptions } from '@danielsimonjr/mathts-core/internal';
 import {
-  DEFAULT_CONFIG,
   pushConfigOverlay,
   popConfigOverlay,
-  type ConfigOptions,
   translateDeprecatedEpsilon,
-} from '@danielsimonjr/mathts-core/internal';
+} from '@danielsimonjr/mathts-core/factory-substrate';
 import { enterSeedFrame, exitSeedFrame, reseedProcessRng } from './probability/util/live-rng.js';
 
 /**

@@ -4,12 +4,14 @@ import {
   deepMap,
   isInteger,
   nearlyEqualBigNumber as bigNearlyEqual,
+  type ConfigOptions,
+} from '@danielsimonjr/mathts-core/internal';
+import {
   createMatAlgo11xS0s,
   createMatAlgo12xSfs,
   createMatAlgo14xDs,
   type TypedFunction,
-  type ConfigOptions,
-} from '@danielsimonjr/mathts-core/internal';
+} from '@danielsimonjr/mathts-core/factory-substrate';
 import { exactRoundedValueIn } from './round-unit-exact.js';
 import { snapBig, snapNumber } from './snap-to-round.js';
 

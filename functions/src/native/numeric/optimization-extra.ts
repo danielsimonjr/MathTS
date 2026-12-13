@@ -4,7 +4,7 @@
  * nonlinear least squares. LM solves the damped normal equations with the pivoted
  * elimination that `linsolve` uses (`solve-pivoted.ts`).
  */
-import { hypotList } from '@danielsimonjr/mathts-core/internal';
+import { hypotList } from '@danielsimonjr/mathts-core/factory-substrate';
 import { pairwiseDot } from '@danielsimonjr/mathts-core';
 import { solvePivoted } from './solve-pivoted.js';
 import { centralDifferenceGradient, numericJacobian } from './numeric-jacobian.js';

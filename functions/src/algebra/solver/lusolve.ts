@@ -1,14 +1,16 @@
 import {
   NumericError,
   isArray,
-  factoryIsDenseMatrix as isDenseMatrix,
-  factoryIsSparseMatrix as isSparseMatrix,
   factory,
   formatGeneric as format,
   arraySize,
-  type TypedFunction,
   notSquareError,
 } from '@danielsimonjr/mathts-core/internal';
+import {
+  factoryIsDenseMatrix as isDenseMatrix,
+  factoryIsSparseMatrix as isSparseMatrix,
+  type TypedFunction,
+} from '@danielsimonjr/mathts-core/factory-substrate';
 import {
   decompositionInputToNestedArray,
   isPackedMatrixDescriptor,

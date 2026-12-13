@@ -1,9 +1,8 @@
+import { compareText as _compareText, factory } from '@danielsimonjr/mathts-core/internal';
 import {
-  compareText as _compareText,
-  factory,
   createMatrixAlgorithmSuite,
   type TypedFunction,
-} from '@danielsimonjr/mathts-core/internal';
+} from '@danielsimonjr/mathts-core/factory-substrate';
 
 // Type definitions for compareText
 interface MatrixFactory {

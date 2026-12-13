@@ -1,4 +1,5 @@
-import { factory, isInteger, type TypedFunction } from '@danielsimonjr/mathts-core/internal';
+import { factory, isInteger } from '@danielsimonjr/mathts-core/internal';
+import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 import { isMatrix } from '../utils/is.js';
 
 import type { Matrix } from '../types.js';

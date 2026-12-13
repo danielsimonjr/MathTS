@@ -1,5 +1,5 @@
+import { factory, nthRootNumber } from '@danielsimonjr/mathts-core/internal';
 import {
-  factory,
   type TypedFunction,
   type AlgorithmFunction,
   createMatAlgo01xDSid,
@@ -7,8 +7,7 @@ import {
   createMatAlgo06xS0S0,
   createMatAlgo11xS0s,
   createMatrixAlgorithmSuite,
-  nthRootNumber,
-} from '@danielsimonjr/mathts-core/internal';
+} from '@danielsimonjr/mathts-core/factory-substrate';
 
 // Type definitions for nthRoot
 interface BigNumberType {

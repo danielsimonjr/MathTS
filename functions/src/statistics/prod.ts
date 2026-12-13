@@ -2,11 +2,13 @@ import {
   deepForEach,
   reduce,
   factory,
+  type ConfigOptions,
+} from '@danielsimonjr/mathts-core/internal';
+import {
   selectedReductionNumberParser,
   findTypedImpl,
   type TypedFunction,
-  type ConfigOptions,
-} from '@danielsimonjr/mathts-core/internal';
+} from '@danielsimonjr/mathts-core/factory-substrate';
 import { improveErrorMessage } from './utils/improveErrorMessage.js';
 
 // Type definitions for prod

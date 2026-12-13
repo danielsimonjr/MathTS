@@ -1,4 +1,5 @@
-import { factory, deepMap, type TypedFunction } from '@danielsimonjr/mathts-core/internal';
+import { factory, deepMap } from '@danielsimonjr/mathts-core/internal';
+import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 import type { Matrix } from '../types.js';
 
 // Type definitions for complex arg operation

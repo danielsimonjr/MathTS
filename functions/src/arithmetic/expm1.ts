@@ -1,4 +1,5 @@
-import { factory, type TypedFunction, expm1Number } from '@danielsimonjr/mathts-core/internal';
+import { factory, expm1Number } from '@danielsimonjr/mathts-core/internal';
+import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 
 // Type definitions for expm1
 interface ComplexType {

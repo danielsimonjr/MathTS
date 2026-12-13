@@ -1,10 +1,9 @@
+import { factory, asinhNumber } from '@danielsimonjr/mathts-core/internal';
 import {
-  factory,
   type TypedFunction,
   type FactoryComplex as Complex,
   type BigNumberInstance as BigNumber,
-  asinhNumber,
-} from '@danielsimonjr/mathts-core/internal';
+} from '@danielsimonjr/mathts-core/factory-substrate';
 
 const name = 'asinh';
 const dependencies = ['typed'];

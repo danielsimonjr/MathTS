@@ -1,9 +1,5 @@
-import {
-  factory,
-  type TypedFunction,
-  type ConfigOptions,
-  bigintToNumber,
-} from '@danielsimonjr/mathts-core/internal';
+import { factory, type ConfigOptions, bigintToNumber } from '@danielsimonjr/mathts-core/internal';
+import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 import type { BigNumber, Complex } from '@danielsimonjr/mathts-core';
 import { sqrtBigNumberWith, sqrtNumberWith } from '../typed/complex-promotion.js';
 

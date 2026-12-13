@@ -1,11 +1,10 @@
+import { factory, DimensionError } from '@danielsimonjr/mathts-core/internal';
 import {
-  factory,
   createMatAlgo03xDSf,
   createMatAlgo14xDs,
   createMatAlgo13xDD,
-  DimensionError,
   type TypedFunction,
-} from '@danielsimonjr/mathts-core/internal';
+} from '@danielsimonjr/mathts-core/factory-substrate';
 
 import type {
   Matrix,

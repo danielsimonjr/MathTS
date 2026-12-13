@@ -32,7 +32,7 @@ import {
   polyFit,
   polymul,
 } from '../src/index.js';
-import { toSamples } from '@danielsimonjr/mathts-core/internal';
+import { toSamples } from '@danielsimonjr/mathts-core/factory-substrate';
 
 type Loose = (...args: unknown[]) => unknown;
 const loose = (f: unknown): Loose => f as Loose;

@@ -1,13 +1,15 @@
 import {
-  factoryIsBigNumber as isBigNumber,
   clone,
   validateDimension,
   arraySize,
   concat as _concat,
   DimensionError,
   factory,
-  type TypedFunction,
 } from '@danielsimonjr/mathts-core/internal';
+import {
+  factoryIsBigNumber as isBigNumber,
+  type TypedFunction,
+} from '@danielsimonjr/mathts-core/factory-substrate';
 import { isMatrix, isNumber } from '../utils/is.js';
 import type { Matrix } from '../types.js';
 

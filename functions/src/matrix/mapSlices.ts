@@ -4,8 +4,8 @@ import {
   validateDimension,
   factory,
   arraySize,
-  type TypedFunction,
 } from '@danielsimonjr/mathts-core/internal';
+import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 import { isMatrix } from '../utils/is.js';
 
 import type { Matrix, BigNumber } from '../types.js';

@@ -1,9 +1,9 @@
+import { factory } from '@danielsimonjr/mathts-core/internal';
 import {
   type TypedFunction,
   createMatAlgo11xS0s,
   createMatAlgo14xDs,
-  factory,
-} from '@danielsimonjr/mathts-core/internal';
+} from '@danielsimonjr/mathts-core/factory-substrate';
 import { BridgeDenseMatrix, BridgeSparseMatrix } from '../shared/matrix-bridge.js';
 import { cscProduct } from '../typed/sparse-product.js';
 import { isMatrix } from '../utils/is.js';

@@ -1,8 +1,5 @@
-import {
-  factory,
-  type TypedFunction,
-  cosh as coshNumber,
-} from '@danielsimonjr/mathts-core/internal';
+import { factory, cosh as coshNumber } from '@danielsimonjr/mathts-core/internal';
+import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 
 // Type definitions for cosh
 interface CoshableType {

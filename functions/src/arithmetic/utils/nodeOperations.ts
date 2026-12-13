@@ -9,7 +9,8 @@
  * symbolic computation.
  */
 
-import { factory, isNode } from '@danielsimonjr/mathts-core/internal';
+import { factory } from '@danielsimonjr/mathts-core/internal';
+import { isNode } from '@danielsimonjr/mathts-core/factory-substrate';
 
 // Type definitions
 /** Minimum structural type of an expression-tree node, as the node operations use it. */

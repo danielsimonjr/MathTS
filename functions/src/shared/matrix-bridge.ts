@@ -16,10 +16,6 @@ import {
   formatGeneric,
   getArrayDataType,
   isEmpty2DSize,
-  factoryIsIndex as isIndex,
-  factoryIsUnit as isUnit,
-  factoryTypeOf as typeOf,
-  callbackArity,
   arraySize,
   validate,
   validateIndex,
@@ -34,6 +30,12 @@ import {
   jsonTagged,
   type JsonTagged,
 } from '@danielsimonjr/mathts-core/internal';
+import {
+  factoryIsIndex as isIndex,
+  factoryIsUnit as isUnit,
+  factoryTypeOf as typeOf,
+  callbackArity,
+} from '@danielsimonjr/mathts-core/factory-substrate';
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import { assertAllocSize } from '../utils/limits.js';
 import {

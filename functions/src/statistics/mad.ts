@@ -1,5 +1,6 @@
 import { isFraction } from '@danielsimonjr/mathts-core';
-import { factory, type TypedFunction } from '@danielsimonjr/mathts-core/internal';
+import { factory } from '@danielsimonjr/mathts-core/internal';
+import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 import { improveErrorMessage } from './utils/improveErrorMessage.js';
 import { flattenForStatistics, type FloatTyped } from './numeric-data.js';
 

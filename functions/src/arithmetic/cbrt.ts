@@ -1,11 +1,13 @@
 import {
   factory,
-  factoryIsBigNumber as isBigNumber,
   isFraction,
   cbrtNumber,
-  type TypedFunction,
   type ConfigOptions,
 } from '@danielsimonjr/mathts-core/internal';
+import {
+  factoryIsBigNumber as isBigNumber,
+  type TypedFunction,
+} from '@danielsimonjr/mathts-core/factory-substrate';
 import { isComplex } from '../utils/is.js';
 
 // Type definitions for cbrt

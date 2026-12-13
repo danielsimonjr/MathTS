@@ -15,11 +15,8 @@ import {
   isComplex,
   isFraction,
 } from '@danielsimonjr/mathts-core';
-import {
-  readRadixLiteral,
-  radixLiteralDecimalText,
-  configView,
-} from '@danielsimonjr/mathts-core/internal';
+import { readRadixLiteral, radixLiteralDecimalText } from '@danielsimonjr/mathts-core/internal';
+import { configView } from '@danielsimonjr/mathts-core/factory-substrate';
 import { BridgeDenseMatrix, BridgeSparseMatrix, createMatrixBridge } from './matrix-bridge.js';
 import { acceptsMatrix, adaptSparse, boxForScalarConversion } from './sparse-adapter.js';
 

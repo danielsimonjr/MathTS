@@ -1,9 +1,8 @@
+import { isBigInt, resize } from '@danielsimonjr/mathts-core/internal';
 import {
-  isBigInt,
   factoryIsBigNumber as isBigNumber,
-  resize,
   type TypedFunction,
-} from '@danielsimonjr/mathts-core/internal';
+} from '@danielsimonjr/mathts-core/factory-substrate';
 import { assertAllocSize, dimensionNumber } from '../../utils/limits.js';
 
 // Type definitions

@@ -1,13 +1,12 @@
 import { Fraction } from '@danielsimonjr/mathts-core';
 import { partitionSelectInPlace } from '../matrix/partitionSelect.js';
+import { containsCollections, factory } from '@danielsimonjr/mathts-core/internal';
 import {
-  containsCollections,
-  factory,
   type TypedFunction,
   findTypedImpl,
   medianInPlace,
   medianNumbers,
-} from '@danielsimonjr/mathts-core/internal';
+} from '@danielsimonjr/mathts-core/factory-substrate';
 import { improveErrorMessage } from './utils/improveErrorMessage.js';
 import { arrayHasNaN } from '../utils/sort-numbers.js';
 import {

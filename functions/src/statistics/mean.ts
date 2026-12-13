@@ -4,8 +4,8 @@ import {
   reduce,
   arraySize,
   factory,
-  type TypedFunction,
 } from '@danielsimonjr/mathts-core/internal';
+import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 import { improveErrorMessage } from './utils/improveErrorMessage.js';
 
 // Type definitions for mean

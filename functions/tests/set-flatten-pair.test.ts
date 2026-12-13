@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { flattenSetPair, type FlattenSetPairDeps } from '../src/set/flatten-pair.js';
-import { flatten, type IndexInterface } from '@danielsimonjr/mathts-core/internal';
+import { flatten } from '@danielsimonjr/mathts-core/internal';
+import { type IndexInterface } from '@danielsimonjr/mathts-core/factory-substrate';
 import { setUnion, setSymDifference } from '../src/index.js';
 
 /** Minimal Index that `flattenSetPair` constructs as `new Index(0)`. */

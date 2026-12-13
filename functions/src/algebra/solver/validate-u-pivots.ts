@@ -1,8 +1,8 @@
+import { NumericError } from '@danielsimonjr/mathts-core/internal';
 import {
-  NumericError,
   factoryIsDenseMatrix as isDenseMatrix,
   factoryIsSparseMatrix as isSparseMatrix,
-} from '@danielsimonjr/mathts-core/internal';
+} from '@danielsimonjr/mathts-core/factory-substrate';
 import { isBadLuFactorPivot, LUSOLVE_SINGULAR_MESSAGE } from './pivot-tolerance.js';
 
 interface DenseMatrix {

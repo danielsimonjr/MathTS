@@ -1,5 +1,5 @@
+import { factory } from '@danielsimonjr/mathts-core/internal';
 import {
-  factory,
   type TypedFunction,
   type AlgorithmFunction,
   createMatAlgo02xDS0,
@@ -7,7 +7,7 @@ import {
   createMatAlgo07xSSf,
   createMatAlgo12xSfs,
   createMatrixAlgorithmSuite,
-} from '@danielsimonjr/mathts-core/internal';
+} from '@danielsimonjr/mathts-core/factory-substrate';
 
 // Type definitions for dotDivide
 interface DotDivideDependencies {

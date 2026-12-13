@@ -1,9 +1,8 @@
+import { factory, extend } from '@danielsimonjr/mathts-core/internal';
 import {
-  factory,
-  extend,
   createMatAlgo12xSfs,
   createMatAlgo14xDs,
-} from '@danielsimonjr/mathts-core/internal';
+} from '@danielsimonjr/mathts-core/factory-substrate';
 
 // Type definitions
 interface TypedFunction<T = unknown> {

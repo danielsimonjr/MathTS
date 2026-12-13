@@ -1,9 +1,5 @@
-import {
-  clone,
-  squeeze as arraySqueeze,
-  factory,
-  type TypedFunction,
-} from '@danielsimonjr/mathts-core/internal';
+import { clone, squeeze as arraySqueeze, factory } from '@danielsimonjr/mathts-core/internal';
+import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 
 interface SqueezeDependencies {
   typed: TypedFunction;

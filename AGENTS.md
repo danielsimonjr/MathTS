@@ -94,7 +94,7 @@ input-position param types). Trust the **export surface in
 
 | You want…                                                                                  | Look in                                                                         |
 | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------- |
-| Shared factory loader, matrix algorithms, config view and BigNumber helpers                | `core/src/factory-substrate/` via `@danielsimonjr/mathts-core/internal`         |
+| Shared factory loader, matrix algorithms, config view and BigNumber helpers                | `core/src/factory-substrate` via `@danielsimonjr/mathts-core/factory-substrate` |
 | Numeric types (Complex/Fraction/BigNumber), typed-function, factory                        | `core/src/`                                                                     |
 | Dense/Sparse matrix, JS/WASM/GPU backends, BackendManager, decompositions                  | `matrix/src/`                                                                   |
 | **Shared WebGPU foundation** (GPUContext, BufferPool, ShaderManager, `serializeGpu`, flag) | `gpu/src/` (`@danielsimonjr/mathts-gpu`)                                        |

@@ -1,14 +1,12 @@
+import { isInteger, factory, type ConfigOptions } from '@danielsimonjr/mathts-core/internal';
 import {
-  isInteger,
-  factory,
   type TypedFunction,
   type AlgorithmFunction,
-  type ConfigOptions,
   createMatAlgo03xDSf,
   createMatAlgo05xSfSf,
   createMatAlgo12xSfs,
   createMatrixAlgorithmSuite,
-} from '@danielsimonjr/mathts-core/internal';
+} from '@danielsimonjr/mathts-core/factory-substrate';
 import { fractionGcd } from './fraction-gcd.js';
 import { createMod } from './mod.js';
 

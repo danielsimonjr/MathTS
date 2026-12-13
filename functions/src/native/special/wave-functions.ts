@@ -16,11 +16,8 @@
  * @packageDocumentation
  */
 
-import {
-  complexDivideParts,
-  complexInverseParts,
-  prefixedDomainError,
-} from '@danielsimonjr/mathts-core/internal';
+import { complexDivideParts, complexInverseParts } from '@danielsimonjr/mathts-core/internal';
+import { prefixedDomainError } from '@danielsimonjr/mathts-core/factory-substrate';
 import { _lgamma, rgammaScalar } from '../../wasm/special/scalars.js';
 import { hyp1f1 } from './hypergeometric.js';
 import { MAX_SIEGEL_Z_T, assertLoopOrder } from '../../utils/limits.js';

@@ -7,12 +7,12 @@ import {
   odeMaxAttempts,
   odeMaxStepsError,
 } from './ode-step-limit.js';
+import { factory } from '@danielsimonjr/mathts-core/internal';
 import {
   factoryIsUnit as isUnit,
   factoryIsBigNumber as isBigNumber,
-  factory,
   type TypedFunction,
-} from '@danielsimonjr/mathts-core/internal';
+} from '@danielsimonjr/mathts-core/factory-substrate';
 import { isNumber } from '../../utils/is.js';
 import { DenseMatrix, lu, luSolve, matMul as _matMul } from '@danielsimonjr/mathts-matrix';
 import type { MathNumericType, MathArray, Matrix, Unit, BigNumber } from '../../types.js';

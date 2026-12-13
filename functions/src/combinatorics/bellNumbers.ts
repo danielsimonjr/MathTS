@@ -1,8 +1,8 @@
+import { factory } from '@danielsimonjr/mathts-core/internal';
 import {
-  factory,
   type TypedFunction,
   type BigNumberInstance as BigNumber,
-} from '@danielsimonjr/mathts-core/internal';
+} from '@danielsimonjr/mathts-core/factory-substrate';
 import { assertLoopOrder } from '../utils/limits.js';
 import { roundedBell } from '../probability/rounded-loop.js';
 

@@ -1,9 +1,5 @@
-import {
-  deepMap,
-  factory,
-  notNumber,
-  type TypedFunction,
-} from '@danielsimonjr/mathts-core/internal';
+import { deepMap, factory, notNumber } from '@danielsimonjr/mathts-core/internal';
+import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 
 // Type definitions for logical not operation
 interface Complex {

@@ -1,10 +1,9 @@
+import { factory, secNumber } from '@danielsimonjr/mathts-core/internal';
 import {
-  factory,
   type TypedFunction,
   type BigNumberInstance as BigNumber,
   type FactoryComplex as Complex,
-  secNumber,
-} from '@danielsimonjr/mathts-core/internal';
+} from '@danielsimonjr/mathts-core/factory-substrate';
 import { createTrigUnit } from './trigUnit.js';
 
 // Type definitions for sec

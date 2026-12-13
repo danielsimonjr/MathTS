@@ -1,10 +1,5 @@
-import {
-  bitNotBigNumber,
-  deepMap,
-  factory,
-  bitNotNumber,
-  type TypedFunction,
-} from '@danielsimonjr/mathts-core/internal';
+import { deepMap, factory, bitNotNumber } from '@danielsimonjr/mathts-core/internal';
+import { bitNotBigNumber, type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 
 // Type definitions for bitNot
 interface Matrix {

@@ -1,12 +1,14 @@
 import {
-  factoryChecks as is,
-  isParenthesisNode,
   factory,
   hasOwnProperty,
   createEmptyMap,
   createMap,
-  type TypedFunction,
 } from '@danielsimonjr/mathts-core/internal';
+import {
+  factoryChecks as is,
+  isParenthesisNode,
+  type TypedFunction,
+} from '@danielsimonjr/mathts-core/factory-substrate';
 import {
   isConstantNode,
   isVariableNode,

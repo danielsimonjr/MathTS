@@ -1,4 +1,5 @@
-import { factory, cubeNumber, type TypedFunction } from '@danielsimonjr/mathts-core/internal';
+import { factory, cubeNumber } from '@danielsimonjr/mathts-core/internal';
+import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 
 // Type definitions for cube
 interface HasMulMethod {

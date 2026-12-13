@@ -2,7 +2,6 @@ import {
   NumericError,
   arraySize,
   factory,
-  isExactZero,
   formatGeneric as format,
   SQUARED,
   entryRange,
@@ -10,6 +9,7 @@ import {
   withPow2Scale,
   notSquareError,
 } from '@danielsimonjr/mathts-core/internal';
+import { isExactZero } from '@danielsimonjr/mathts-core/factory-substrate';
 import { isMatrix } from '../utils/is.js';
 
 // Type definitions

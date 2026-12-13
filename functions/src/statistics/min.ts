@@ -2,10 +2,9 @@ import {
   containsCollections,
   reduce,
   factory,
-  findTypedImpl,
-  type TypedFunction,
   type ConfigOptions,
 } from '@danielsimonjr/mathts-core/internal';
+import { findTypedImpl, type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 import { reduceExtreme } from './extreme.js';
 import { improveErrorMessage } from './utils/improveErrorMessage.js';
 

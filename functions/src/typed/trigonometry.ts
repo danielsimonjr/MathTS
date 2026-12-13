@@ -38,7 +38,10 @@ import {
   staysRealAcosh,
   staysRealUnitInterval,
 } from './complex-promotion.js';
-import { bigHypot as scaledBigHypot, hypotList } from '@danielsimonjr/mathts-core/internal';
+import {
+  bigHypot as scaledBigHypot,
+  hypotList,
+} from '@danielsimonjr/mathts-core/factory-substrate';
 import { f64Unary, f64UnaryDispatched, unaryCollection } from './f64-kernels.js';
 import type { PublicCos, PublicSin, PublicTan } from './public-type-exports.js';
 import { trigFromAngleUnit } from './trig-angle-unit.js';

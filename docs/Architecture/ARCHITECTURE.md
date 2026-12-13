@@ -83,7 +83,7 @@ These seven cycles do not occur. Each row names the change that breaks the cycle
 
 The shared mathjs factory substrate lives in `core/src/factory-substrate/`.
 It imports core modules and `typed-function`. Downstream packages access it through
-`@danielsimonjr/mathts-core/internal`. The functions package injects the configuration
+`@danielsimonjr/mathts-core/factory-substrate`. The functions package injects the configuration
 runner and event emitter, and supplies concrete matrix constructors at activation time.
 
 ### 1. Type System

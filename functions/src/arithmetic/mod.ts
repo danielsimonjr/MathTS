@@ -1,7 +1,6 @@
 import type { BigNumber } from '@danielsimonjr/mathts-core';
+import { factory, isInteger, type ConfigOptions } from '@danielsimonjr/mathts-core/internal';
 import {
-  factory,
-  isInteger,
   flooredModSnappedBigNumber,
   createMatAlgo02xDS0,
   createMatAlgo03xDSf,
@@ -11,8 +10,7 @@ import {
   createMatrixAlgorithmSuite,
   type TypedFunction,
   type AlgorithmFunction,
-  type ConfigOptions,
-} from '@danielsimonjr/mathts-core/internal';
+} from '@danielsimonjr/mathts-core/factory-substrate';
 import { createFloor } from './floor.js';
 import { modWithFloor } from './mod-with-floor.js';
 

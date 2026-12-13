@@ -1,4 +1,5 @@
-import { factory, type TypedFunction } from '@danielsimonjr/mathts-core/internal';
+import { factory } from '@danielsimonjr/mathts-core/internal';
+import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 import { createTrigUnit } from './trigUnit.js';
 
 // Type definitions for tan

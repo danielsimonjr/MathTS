@@ -1,11 +1,11 @@
 import type { MathArray, Matrix, MathNumericType } from '../../types/index.js';
-import type { IndexInterface } from '@danielsimonjr/mathts-core/internal';
+import type { IndexInterface } from '@danielsimonjr/mathts-core/factory-substrate';
 
 type Index = IndexInterface;
 
 /** Dependencies for set factories that compare sorted elements. */
 export interface SetComparisonDeps extends Omit<FlattenSetPairDeps, 'flatten'> {
-  typed: import('@danielsimonjr/mathts-core/internal').TypedFunction;
+  typed: import('@danielsimonjr/mathts-core/factory-substrate').TypedFunction;
   compareNatural(a: unknown, b: unknown): number;
   DenseMatrix: new (data: unknown[]) => Matrix;
 }

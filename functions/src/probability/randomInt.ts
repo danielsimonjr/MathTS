@@ -1,8 +1,5 @@
-import {
-  factory,
-  type TypedFunction,
-  type ConfigOptions,
-} from '@danielsimonjr/mathts-core/internal';
+import { factory, type ConfigOptions } from '@danielsimonjr/mathts-core/internal';
+import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 import { randomMatrix } from './util/randomMatrix.js';
 import { createRng } from './util/seededRNG.js';
 import { liveRng } from './util/live-rng.js';

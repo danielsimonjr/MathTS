@@ -1,12 +1,12 @@
 import { afterEach, describe, it, expect } from 'vitest';
 import { BigNumber, Fraction } from '@danielsimonjr/mathts-core';
+import { gcdBigInt } from '@danielsimonjr/mathts-core/internal';
 import {
-  gcdBigInt,
   bitAndBigNumber,
   bitNotBigNumber,
   bitOrBigNumber,
   bitXor as bitXorBigNumber,
-} from '@danielsimonjr/mathts-core/internal';
+} from '@danielsimonjr/mathts-core/factory-substrate';
 import * as f from '../src/index.js';
 import { BridgeDenseMatrix, BridgeSparseMatrix } from '../src/shared/matrix-bridge.js';
 

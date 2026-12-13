@@ -8,7 +8,6 @@
  */
 import {
   isInteger,
-  factoryIsBigNumber as isBigNumber,
   isArray,
   isString,
   Index,
@@ -19,6 +18,7 @@ import {
   IndexError,
   deepStrictEqual,
 } from '@danielsimonjr/mathts-core/internal';
+import { factoryIsBigNumber as isBigNumber } from '@danielsimonjr/mathts-core/factory-substrate';
 import { isNumber } from '../../../src/utils/is.js';
 
 // Type definitions

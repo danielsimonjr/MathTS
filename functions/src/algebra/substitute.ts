@@ -1,4 +1,5 @@
-import { factory, isNode, type TypedFunction } from '@danielsimonjr/mathts-core/internal';
+import { factory } from '@danielsimonjr/mathts-core/internal';
+import { isNode, type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 import type { MathNode } from '../utils/node.js';
 
 interface SubstituteDependencies {

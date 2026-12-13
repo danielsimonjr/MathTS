@@ -1,6 +1,7 @@
 import { decimalSchur } from './decimal-schur.js';
 import type { BigNumber } from '@danielsimonjr/mathts-core';
-import { factory, type TypedFunction, notSquareError } from '@danielsimonjr/mathts-core/internal';
+import { factory, notSquareError } from '@danielsimonjr/mathts-core/internal';
+import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 import { matrixSchur, DenseMatrix as NativeDenseMatrix } from '@danielsimonjr/mathts-matrix';
 
 /**

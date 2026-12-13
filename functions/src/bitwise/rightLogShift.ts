@@ -1,4 +1,9 @@
 import {
+  factory,
+  rightLogShiftNumber,
+  deepMapArray as deepMap,
+} from '@danielsimonjr/mathts-core/internal';
+import {
   createMatAlgo02xDS0,
   createMatAlgo11xS0s,
   createMatAlgo14xDs,
@@ -6,14 +11,11 @@ import {
   createMatAlgo10xSids,
   createMatAlgo09xS0Sf,
   factoryIsBigNumber as isBigNumber,
-  factory,
   createMatrixAlgorithmSuite,
-  rightLogShiftNumber,
   createMatAlgo15xAs,
-  deepMapArray as deepMap,
   type TypedFunction,
   type AlgorithmFunction,
-} from '@danielsimonjr/mathts-core/internal';
+} from '@danielsimonjr/mathts-core/factory-substrate';
 
 // Type definitions for rightLogShift
 interface Matrix {

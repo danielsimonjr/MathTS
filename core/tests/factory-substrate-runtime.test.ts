@@ -1,8 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import { BigNumber, Complex, Fraction } from '../src/index.js';
+import { factory, DEFAULT_CONFIG, type ConfigOptions } from '../src/internal.js';
 import {
   bindFactoryCreator,
-  factory,
   createTyped,
   createChainClass,
   createChain,
@@ -16,12 +16,10 @@ import {
   createClone,
   createParseNumberWithConfig,
   configView,
-  DEFAULT_CONFIG,
   liveAbsTol,
   liveRelTol,
   pushConfigOverlay,
   popConfigOverlay,
-  type ConfigOptions,
   type ChainInstance,
   sumDecimal,
   bitAndBigNumber,
@@ -30,7 +28,7 @@ import {
   bitXor,
   leftShiftBigNumber,
   rightArithShiftBigNumber,
-} from '../src/internal.js';
+} from '../src/factory-substrate.js';
 
 function withOverlay<T>(overlay: Partial<ConfigOptions>, fn: () => T) {
   pushConfigOverlay(overlay as ConfigOptions);

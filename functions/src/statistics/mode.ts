@@ -1,8 +1,8 @@
+import { factory } from '@danielsimonjr/mathts-core/internal';
 import {
-  factory,
   type TypedFunction,
   factoryTypeOf as typeOf,
-} from '@danielsimonjr/mathts-core/internal';
+} from '@danielsimonjr/mathts-core/factory-substrate';
 import { isMatrix } from '../utils/is.js';
 import { flattenForStatistics, type FloatTyped } from './numeric-data.js';
 

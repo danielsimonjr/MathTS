@@ -1,10 +1,5 @@
-import {
-  optimizeCallback,
-  filter,
-  filterRegExp,
-  factory,
-  type TypedFunction,
-} from '@danielsimonjr/mathts-core/internal';
+import { filter, filterRegExp, factory } from '@danielsimonjr/mathts-core/internal';
+import { optimizeCallback, type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 
 interface FilterDependencies {
   typed: TypedFunction;

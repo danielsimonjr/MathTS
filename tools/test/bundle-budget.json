@@ -8,6 +8,7 @@
     "packages/workerpool/package.json": 2816,
     "core/dist/index.js": 335872,
     "core/dist/internal.js": 327680,
+    "core/dist/factory-substrate.js": 294912,
     "core/dist/types/decimal-fields.js": 3584,
     "core/package.json": 2304,
     "matrix/dist/index.js": 249856,
@@ -82,6 +83,10 @@
     },
     "core/dist/internal.js": {
       "export": "ArgumentsError",
+      "treeShake": true
+    },
+    "core/dist/factory-substrate.js": {
+      "export": "Decimal",
       "treeShake": true
     },
     "core/dist/types/decimal-fields.js": {

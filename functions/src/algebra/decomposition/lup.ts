@@ -1,13 +1,11 @@
 import { BigNumber } from '@danielsimonjr/mathts-core';
+import { clone, formatGeneric as format, factory } from '@danielsimonjr/mathts-core/internal';
 import {
-  clone,
-  formatGeneric as format,
-  factory,
   isZeroEntry,
   createNumberFieldOps,
   type NumberFieldOps,
   type TypedFunction,
-} from '@danielsimonjr/mathts-core/internal';
+} from '@danielsimonjr/mathts-core/factory-substrate';
 
 // Type definitions
 interface MatrixConstructor {

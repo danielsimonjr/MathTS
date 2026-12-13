@@ -1,10 +1,9 @@
+import { factory, hasOwnProperty } from '@danielsimonjr/mathts-core/internal';
 import {
   isFunctionNode,
   isOperatorNode,
   isParenthesisNode,
-  factory,
-  hasOwnProperty,
-} from '@danielsimonjr/mathts-core/internal';
+} from '@danielsimonjr/mathts-core/factory-substrate';
 import type { MathNode } from '../../utils/node.js';
 
 const name = 'simplifyUtil';

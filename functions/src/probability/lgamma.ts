@@ -10,8 +10,8 @@ import {
   lgammaNumber,
   lnSqrt2PI,
   factory,
-  type TypedFunction,
 } from '@danielsimonjr/mathts-core/internal';
+import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 import { logSinPiForReflection } from './log-sin-pi.js';
 
 // Type definitions for lgamma

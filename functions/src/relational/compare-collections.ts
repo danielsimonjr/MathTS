@@ -1,7 +1,7 @@
 import {
   factoryIsDenseMatrix as isDenseMatrix,
   factoryIsSparseMatrix as isSparseMatrix,
-} from '@danielsimonjr/mathts-core/internal';
+} from '@danielsimonjr/mathts-core/factory-substrate';
 
 /**
  * Compare mixed matrix/array types, by converting to same-shaped array.

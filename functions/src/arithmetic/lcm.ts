@@ -1,15 +1,14 @@
+import { factory, lcmNumber } from '@danielsimonjr/mathts-core/internal';
 import {
-  factory,
   type TypedFunction,
   type AlgorithmFunction,
   createMatAlgo02xDS0,
   createMatAlgo06xS0S0,
   createMatAlgo11xS0s,
   createMatrixAlgorithmSuite,
-  lcmNumber,
   atWorkPrecision,
   type PrecisionClass,
-} from '@danielsimonjr/mathts-core/internal';
+} from '@danielsimonjr/mathts-core/factory-substrate';
 import { fractionLcm } from './fraction-gcd.js';
 
 // Type definitions for lcm

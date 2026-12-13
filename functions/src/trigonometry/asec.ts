@@ -1,11 +1,9 @@
+import { factory, type ConfigOptions, asecNumber } from '@danielsimonjr/mathts-core/internal';
 import {
-  factory,
   type TypedFunction,
-  type ConfigOptions,
   type FactoryComplex as Complex,
   type BigNumberInstance as BigNumber,
-  asecNumber,
-} from '@danielsimonjr/mathts-core/internal';
+} from '@danielsimonjr/mathts-core/factory-substrate';
 
 // Type definitions for asec
 interface ComplexConstructor {

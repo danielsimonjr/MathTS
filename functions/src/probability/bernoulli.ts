@@ -1,9 +1,5 @@
-import {
-  factory,
-  isInteger,
-  type TypedFunction,
-  type ConfigOptions,
-} from '@danielsimonjr/mathts-core/internal';
+import { factory, isInteger, type ConfigOptions } from '@danielsimonjr/mathts-core/internal';
+import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 
 // Type definitions for bernoulli
 

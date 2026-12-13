@@ -18,7 +18,7 @@ import {
   isOperatorNode,
   isParenthesisNode,
   isSymbolNode,
-} from '@danielsimonjr/mathts-core/internal';
+} from '@danielsimonjr/mathts-core/factory-substrate';
 
 export type { MathNode, StringOptions, SimplifyOptions };
 

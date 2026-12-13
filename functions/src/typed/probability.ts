@@ -37,9 +37,9 @@ import {
   product,
   unaryCollectionCallback,
   deepMap,
-  factoryIsSparseMatrix as isBoxedSparse,
   arraySize,
 } from '@danielsimonjr/mathts-core/internal';
+import { factoryIsSparseMatrix as isBoxedSparse } from '@danielsimonjr/mathts-core/factory-substrate';
 import { mathTyped, BigNumber, isBigNumber } from '@danielsimonjr/mathts-core';
 import { Fraction } from '@danielsimonjr/mathts-core';
 import { factorySignatures } from './factory-signatures.js';

@@ -1,12 +1,9 @@
 import { Complex } from '@danielsimonjr/mathts-core';
+import { arraySize, validate, isFraction, factory } from '@danielsimonjr/mathts-core/internal';
 import {
-  arraySize,
-  validate,
   factoryIsBigNumber as isBigNumber,
-  isFraction,
-  factory,
   type TypedFunction,
-} from '@danielsimonjr/mathts-core/internal';
+} from '@danielsimonjr/mathts-core/factory-substrate';
 import { fftExactFloat64 } from '../native/signal/fft-core-f64.js';
 import { complexToSplit } from './complex-to-interleaved.js';
 

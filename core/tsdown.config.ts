@@ -9,7 +9,12 @@ const { version } = JSON.parse(
 ) as { version: string };
 
 export default defineConfig({
-  entry: ['src/index.ts', 'src/internal.ts', 'src/types/decimal-fields.ts'],
+  entry: {
+    index: 'src/index.ts',
+    internal: 'src/internal.ts',
+    'factory-substrate': 'src/factory-substrate/index.ts',
+    'types/decimal-fields': 'src/types/decimal-fields.ts',
+  },
   format: 'esm',
   // Declarations come from tsc (tsconfig.dts.json), not tsdown: rolldown-plugin-dts
 
@@ -22,13 +27,7 @@ export default defineConfig({
   outputOptions: { comments: { legal: true, annotation: true, jsdoc: false } },
   clean: true,
   sourcemap: true,
-  // Shorten local bindings while preserving class names and serialized worker kernels.
-  minify: {
-    compress: { keepNames: { class: true, function: true } },
-    // V8 exposes b.toNumber and JavaScriptCore exposes object[key] in TypeErrors
-    // from promoteLogarithm and pickShallow. Preserve the mathjs diagnostics.
-    mangle: { keepNames: true, reserved: ['sinPiScalar', 'b', 'object', 'key'] },
-    codegen: { legalComments: 'inline' },
-  },
+  // Compact whitespace while preserving function names used by serialized worker kernels.
+  minify: { compress: false, mangle: false, codegen: { legalComments: 'inline' } },
   define: { __PKG_VERSION__: JSON.stringify(version) },
 });

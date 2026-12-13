@@ -21,11 +21,11 @@
  * @packageDocumentation
  */
 
+import { isObjectWrappingMap } from '@danielsimonjr/mathts-core/internal';
 import {
   type ChainInstance,
   factoryChecks as typeGuards,
-  isObjectWrappingMap,
-} from '@danielsimonjr/mathts-core/internal';
+} from '@danielsimonjr/mathts-core/factory-substrate';
 import { Chain, chain as factoryChain } from '../../factories/index.js';
 import { chainableNamespace } from '../../factories/evaluate.js';
 import { help } from '../../help.js';

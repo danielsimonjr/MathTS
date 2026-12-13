@@ -29,7 +29,8 @@
  * @packageDocumentation
  */
 
-import { NumericError, scaledDeviationSums } from '@danielsimonjr/mathts-core/internal';
+import { NumericError } from '@danielsimonjr/mathts-core/internal';
+import { scaledDeviationSums } from '@danielsimonjr/mathts-core/factory-substrate';
 import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 import {
   mathTyped,

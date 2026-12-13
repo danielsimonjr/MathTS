@@ -1,11 +1,7 @@
 import { BigNumber as NativeBigNumber, isBigNumber } from '@danielsimonjr/mathts-core';
 import { isMatrix } from '../utils/is.js';
-import {
-  arraySize,
-  isInteger,
-  factory,
-  type TypedFunction,
-} from '@danielsimonjr/mathts-core/internal';
+import { arraySize, isInteger, factory } from '@danielsimonjr/mathts-core/internal';
+import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 import { assertAllocSize } from '../utils/limits.js';
 import type BigNumber from 'bignumber.js';
 

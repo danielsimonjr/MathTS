@@ -1,10 +1,9 @@
+import { factory, cschNumber } from '@danielsimonjr/mathts-core/internal';
 import {
-  factory,
   type TypedFunction,
   type BigNumberInstance as BigNumber,
   type FactoryComplex as Complex,
-  cschNumber,
-} from '@danielsimonjr/mathts-core/internal';
+} from '@danielsimonjr/mathts-core/factory-substrate';
 
 // Type definitions for csch
 interface BigNumberConstructor {

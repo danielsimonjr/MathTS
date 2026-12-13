@@ -1,10 +1,5 @@
-import {
-  factory,
-  type TypedFunction,
-  type ConfigOptions,
-  promoteLogarithm,
-  logNumber,
-} from '@danielsimonjr/mathts-core/internal';
+import { factory, type ConfigOptions, logNumber } from '@danielsimonjr/mathts-core/internal';
+import { type TypedFunction, promoteLogarithm } from '@danielsimonjr/mathts-core/factory-substrate';
 
 // Type definitions for log
 interface ComplexType {

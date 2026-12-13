@@ -1,4 +1,5 @@
-import { deepMap, factory, type TypedFunction } from '@danielsimonjr/mathts-core/internal';
+import { deepMap, factory } from '@danielsimonjr/mathts-core/internal';
+import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 import { modPow } from '../native/numbertheory/modular.js';
 
 // Type definitions for isPrime.

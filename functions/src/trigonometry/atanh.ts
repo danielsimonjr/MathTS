@@ -1,11 +1,9 @@
+import { factory, type ConfigOptions, atanhNumber } from '@danielsimonjr/mathts-core/internal';
 import {
-  factory,
   type TypedFunction,
-  type ConfigOptions,
   type FactoryComplex as Complex,
   type BigNumberInstance as BigNumber,
-  atanhNumber,
-} from '@danielsimonjr/mathts-core/internal';
+} from '@danielsimonjr/mathts-core/factory-substrate';
 
 // Type definitions for atanh
 interface ComplexConstructor {

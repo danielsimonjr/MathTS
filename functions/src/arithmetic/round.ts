@@ -1,15 +1,17 @@
 import {
   factory,
   deepMap,
-  createMatAlgo11xS0s,
-  createMatAlgo12xSfs,
-  createMatAlgo14xDs,
   roundNumberTol,
   ROUND_DECIMALS_NOT_INTEGER,
   roundBigNumberDecimals,
-  type TypedFunction,
   type ConfigOptions,
 } from '@danielsimonjr/mathts-core/internal';
+import {
+  createMatAlgo11xS0s,
+  createMatAlgo12xSfs,
+  createMatAlgo14xDs,
+  type TypedFunction,
+} from '@danielsimonjr/mathts-core/factory-substrate';
 import { exactRoundedValueIn } from './round-unit-exact.js';
 import type { BigNumber } from '@danielsimonjr/mathts-core';
 

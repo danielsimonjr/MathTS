@@ -17,7 +17,8 @@
  * against numpy.
  */
 import { determinantFromPivots } from './determinant-scale.js';
-import { hypotList, isFraction } from '@danielsimonjr/mathts-core/internal';
+import { isFraction } from '@danielsimonjr/mathts-core/internal';
+import { hypotList } from '@danielsimonjr/mathts-core/factory-substrate';
 import { DenseMatrix, lu, eig, balanceForEig } from '@danielsimonjr/mathts-matrix';
 import { Complex } from '@danielsimonjr/mathts-core';
 import { defineRemovedVectorsGetter } from './eigs.js';

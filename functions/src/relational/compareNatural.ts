@@ -1,9 +1,9 @@
 import { naturalSort } from './natural-sort.js';
+import { factory } from '@danielsimonjr/mathts-core/internal';
 import {
   factoryTypeOf as typeOf,
-  factory,
   type TypedFunction,
-} from '@danielsimonjr/mathts-core/internal';
+} from '@danielsimonjr/mathts-core/factory-substrate';
 import { compareArrays, compareMatricesAndArrays } from './compare-collections.js';
 
 // Type definitions for compareNatural

@@ -1,5 +1,4 @@
 import {
-  factoryIsBigNumber as isBigNumber,
   ArgumentsError,
   DimensionError,
   isInteger,
@@ -8,8 +7,11 @@ import {
   resize as arrayResize,
   factory,
   type ConfigOptions,
-  type TypedFunction,
 } from '@danielsimonjr/mathts-core/internal';
+import {
+  factoryIsBigNumber as isBigNumber,
+  type TypedFunction,
+} from '@danielsimonjr/mathts-core/factory-substrate';
 import { isMatrix } from '../utils/is.js';
 import { assertAllocSize } from '../utils/limits.js';
 

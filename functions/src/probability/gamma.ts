@@ -5,10 +5,12 @@ import {
   gammaNumber,
   gammaP,
   factory,
+} from '@danielsimonjr/mathts-core/internal';
+import {
   type TypedFunction,
   atWorkPrecision,
   type PrecisionClass,
-} from '@danielsimonjr/mathts-core/internal';
+} from '@danielsimonjr/mathts-core/factory-substrate';
 import { cosPiScalar, sinPiScalar } from '../wasm/special/scalars.js';
 
 // Type definitions for gamma

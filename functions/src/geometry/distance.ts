@@ -1,11 +1,11 @@
+import { factory } from '@danielsimonjr/mathts-core/internal';
 import {
   hypotList,
   bigHypot,
   pNormSumInRange,
   factoryIsBigNumber as isBigNumber,
-  factory,
   type TypedFunction,
-} from '@danielsimonjr/mathts-core/internal';
+} from '@danielsimonjr/mathts-core/factory-substrate';
 import { BigNumber as CoreBigNumber } from '@danielsimonjr/mathts-core';
 import { scaledDistance } from '@danielsimonjr/mathts-core';
 import type { MathNumericType } from '../types.js';

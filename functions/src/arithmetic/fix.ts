@@ -1,10 +1,9 @@
+import { factory, deepMap } from '@danielsimonjr/mathts-core/internal';
 import {
-  factory,
-  deepMap,
   createMatAlgo12xSfs,
   createMatAlgo14xDs,
   type TypedFunction,
-} from '@danielsimonjr/mathts-core/internal';
+} from '@danielsimonjr/mathts-core/factory-substrate';
 import { exactRoundedValueIn } from './round-unit-exact.js';
 
 // Type definitions for dependency injection

@@ -1,5 +1,5 @@
+import { factory } from '@danielsimonjr/mathts-core/internal';
 import {
-  factory,
   type TypedFunction,
   type AlgorithmFunction,
   createMatAlgo01xDSid,
@@ -8,7 +8,7 @@ import {
   createMatAlgo10xSids,
   createMatAlgo12xSfs,
   createMatrixAlgorithmSuite,
-} from '@danielsimonjr/mathts-core/internal';
+} from '@danielsimonjr/mathts-core/factory-substrate';
 
 // Type definitions for subtract
 interface NodeOperations {

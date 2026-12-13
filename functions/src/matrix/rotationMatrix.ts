@@ -1,9 +1,8 @@
+import { factory, type ConfigOptions } from '@danielsimonjr/mathts-core/internal';
 import {
   factoryIsBigNumber as isBigNumber,
-  factory,
-  type ConfigOptions,
   type TypedFunction,
-} from '@danielsimonjr/mathts-core/internal';
+} from '@danielsimonjr/mathts-core/factory-substrate';
 
 import type { Matrix, BigNumber, Complex, Unit } from '../types.js';
 

@@ -12,7 +12,10 @@ import {
   matrix,
 } from '../src/factories/index.js';
 import { factoryScope } from '../src/shared/scope.js';
-import { createMatAlgo13xDD, type TypedFunction } from '@danielsimonjr/mathts-core/internal';
+import {
+  createMatAlgo13xDD,
+  type TypedFunction,
+} from '@danielsimonjr/mathts-core/factory-substrate';
 
 function attachedDatatype(x: unknown): string | undefined {
   if (x && typeof x === 'object' && '_datatype' in x) {

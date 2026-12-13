@@ -11,7 +11,7 @@ import { nativeMatrixRows, type NativeMatrixInput } from './native-matrix-rows.j
 import {
   factoryIsSparseMatrix as isBoxedSparse,
   factoryIsDenseMatrix as isBoxedDense,
-} from '@danielsimonjr/mathts-core/internal';
+} from '@danielsimonjr/mathts-core/factory-substrate';
 
 type Rows = readonly number[][];
 type Input = NativeMatrixInput<Rows>;

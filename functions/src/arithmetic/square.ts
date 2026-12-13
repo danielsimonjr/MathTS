@@ -1,4 +1,5 @@
-import { factory, squareNumber, type TypedFunction } from '@danielsimonjr/mathts-core/internal';
+import { factory, squareNumber } from '@danielsimonjr/mathts-core/internal';
+import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 
 // Type definitions for square
 interface HasMulMethod {

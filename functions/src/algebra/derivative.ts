@@ -1,11 +1,9 @@
+import { factory, safeNumberType, type ConfigOptions } from '@danielsimonjr/mathts-core/internal';
 import {
   isConstantNode,
   factoryTypeOf as typeOf,
-  factory,
-  safeNumberType,
   type TypedFunction,
-  type ConfigOptions,
-} from '@danielsimonjr/mathts-core/internal';
+} from '@danielsimonjr/mathts-core/factory-substrate';
 import type {
   MathNode,
   ConstantNode,

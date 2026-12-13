@@ -1,9 +1,5 @@
-import {
-  arraySize as size,
-  factory,
-  findTypedImpl,
-  type TypedFunction,
-} from '@danielsimonjr/mathts-core/internal';
+import { arraySize as size, factory } from '@danielsimonjr/mathts-core/internal';
+import { findTypedImpl, type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 import { sortNumbersDescendingInPlace, sortNumbersInPlace } from '../utils/sort-numbers.js';
 
 import type { Matrix } from '../types.js';

@@ -2,9 +2,9 @@ import {
   NumericError,
   isInteger,
   factory,
-  type TypedFunction,
   notSquareError,
 } from '@danielsimonjr/mathts-core/internal';
+import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 import { createCsSqr } from '../sparse/csSqr.js';
 import { createCsLu } from '../sparse/csLu.js';
 

@@ -1,23 +1,25 @@
 import {
   bigintToNumber,
   gcdBigInt,
-  rootOfSquaresLostDigits,
-  rescaled,
   roundNumberTol,
   roundNumberWide,
-  factoryIsUnit as isUnit,
   arraySize,
   broadcastTo,
-  atWorkPrecision,
-  flooredModSnappedBigNumber,
   nearlyEqualBigNumber as bigNearlyEqual,
-  pNormSumInRange,
   deepMap,
   ROUND_DECIMALS_NOT_INTEGER,
   roundBigNumberDecimals,
   isEmpty2DSize,
   notSquareError,
 } from '@danielsimonjr/mathts-core/internal';
+import {
+  rootOfSquaresLostDigits,
+  rescaled,
+  factoryIsUnit as isUnit,
+  atWorkPrecision,
+  flooredModSnappedBigNumber,
+  pNormSumInRange,
+} from '@danielsimonjr/mathts-core/factory-substrate';
 import type { PublicSinh, PublicCosh, PublicTanh } from './public-type-exports.js';
 /**
  * Typed Arithmetic Functions

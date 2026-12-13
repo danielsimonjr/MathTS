@@ -47,7 +47,8 @@ interface Scope {
   set(key: string, value: unknown): void;
 }
 
-import { readJsonTypeTag, bindLivePhysicalConstants } from '@danielsimonjr/mathts-core/internal';
+import { readJsonTypeTag } from '@danielsimonjr/mathts-core/internal';
+import { bindLivePhysicalConstants } from '@danielsimonjr/mathts-core/factory-substrate';
 import type { BridgeMatrix } from '../../types/bridge-matrix.js';
 import { factoryScope } from '../shared/scope.js';
 import * as activatedFactories from './index.js';
@@ -795,7 +796,7 @@ export function parser(options?: PhysicsEvaluateOptions): ParserScopeInstance {
 // JSON reviver / replacer (EXPANSION_PLAN W9)
 // ---------------------------------------------------------------------------
 
-export { replacer } from '@danielsimonjr/mathts-core/internal';
+export { replacer } from '@danielsimonjr/mathts-core/factory-substrate';
 
 /**
  * The classes whose JSON {@link reviver} turns back into instances through their static

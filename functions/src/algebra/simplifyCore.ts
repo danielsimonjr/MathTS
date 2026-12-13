@@ -1,3 +1,4 @@
+import { factory } from '@danielsimonjr/mathts-core/internal';
 import {
   isAccessorNode,
   isArrayNode,
@@ -7,9 +8,8 @@ import {
   isObjectNode,
   isOperatorNode,
   getOperator,
-  factory,
   type TypedFunction,
-} from '@danielsimonjr/mathts-core/internal';
+} from '@danielsimonjr/mathts-core/factory-substrate';
 import { createUtil } from './simplify/util.js';
 import type { MathNode } from '../utils/node.js';
 

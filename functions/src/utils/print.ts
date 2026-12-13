@@ -1,8 +1,5 @@
-import {
-  formatGeneric as format,
-  factoryIsBigNumber as isBigNumber,
-  isString,
-} from '@danielsimonjr/mathts-core/internal';
+import { formatGeneric as format, isString } from '@danielsimonjr/mathts-core/internal';
+import { factoryIsBigNumber as isBigNumber } from '@danielsimonjr/mathts-core/factory-substrate';
 import { assertLoopOrder } from './limits.js';
 
 /**

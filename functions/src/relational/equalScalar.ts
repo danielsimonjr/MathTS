@@ -2,10 +2,9 @@ import {
   nearlyEqualBigNumber as bigNearlyEqual,
   nearlyEqual,
   factory,
-  complexEquals,
   ConfigOptions,
-  type TypedFunction,
 } from '@danielsimonjr/mathts-core/internal';
+import { complexEquals, type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 import { createCompareUnits } from './compareUnits.js';
 
 import type { BigNumber, Complex, Fraction } from '../types.js';

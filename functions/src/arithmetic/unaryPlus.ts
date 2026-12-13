@@ -3,9 +3,9 @@ import {
   deepMap,
   unaryPlusNumber,
   safeNumberType,
-  type TypedFunction,
   type ConfigOptions,
 } from '@danielsimonjr/mathts-core/internal';
+import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 
 // Type definitions for unaryPlus
 interface HasCloneMethod {

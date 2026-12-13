@@ -1,4 +1,5 @@
-import { factory, multiplyNumber, type TypedFunction } from '@danielsimonjr/mathts-core/internal';
+import { factory, multiplyNumber } from '@danielsimonjr/mathts-core/internal';
+import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 
 // Type definitions for multiplyScalar
 interface HasMulMethod {

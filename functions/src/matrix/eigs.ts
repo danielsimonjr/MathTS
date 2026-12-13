@@ -1,15 +1,17 @@
 import {
   factory,
   formatGeneric as format,
+  isFraction,
+  ldexp,
+  notSquareError,
+} from '@danielsimonjr/mathts-core/internal';
+import {
   realScale,
   squaresLeaveRange,
   factoryTypeOf as typeOf,
   factoryIsBigNumber as isBigNumber,
-  isFraction,
-  ldexp,
-  notSquareError,
   isExactZero,
-} from '@danielsimonjr/mathts-core/internal';
+} from '@danielsimonjr/mathts-core/factory-substrate';
 import { createComplexEigs } from './eigs/complexEigs.js';
 import { createRealSymmetric } from './eigs/realSymmetric.js';
 import { isNumber, isComplex } from '../utils/is.js';

@@ -1,13 +1,12 @@
+import { factory, orNumber } from '@danielsimonjr/mathts-core/internal';
 import {
   createMatAlgo03xDSf,
   createMatAlgo12xSfs,
   createMatAlgo05xSfSf,
-  factory,
   createMatrixAlgorithmSuite,
-  orNumber,
   type TypedFunction,
   type AlgorithmFunction,
-} from '@danielsimonjr/mathts-core/internal';
+} from '@danielsimonjr/mathts-core/factory-substrate';
 
 // Type definitions for logical or operation
 interface Complex {

@@ -1,13 +1,12 @@
+import { factory, xorNumber } from '@danielsimonjr/mathts-core/internal';
 import {
   createMatAlgo03xDSf,
   createMatAlgo07xSSf,
   createMatAlgo12xSfs,
-  factory,
   createMatrixAlgorithmSuite,
-  xorNumber,
   type TypedFunction,
   type AlgorithmFunction,
-} from '@danielsimonjr/mathts-core/internal';
+} from '@danielsimonjr/mathts-core/factory-substrate';
 
 // Type definitions for logical xor operation
 interface Complex {

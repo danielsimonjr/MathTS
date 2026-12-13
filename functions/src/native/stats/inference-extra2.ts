@@ -10,7 +10,7 @@
  */
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import { numberVector, type VectorMatrix } from '../../typed/number-matrix.js';
-import { prefixedDomainError } from '@danielsimonjr/mathts-core/internal';
+import { prefixedDomainError } from '@danielsimonjr/mathts-core/factory-substrate';
 import { nativeMatrixRows, type NativeMatrixInput } from '../../matrix/native-matrix-rows.js';
 import { chiSquaredCDF, chiSquaredSF, fCDF } from './distribution-functions.js';
 import { chiSquaredDist, normalDist } from '../../typed/dist-objects.js';

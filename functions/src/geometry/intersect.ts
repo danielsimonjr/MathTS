@@ -1,8 +1,5 @@
-import {
-  factory,
-  type TypedFunction,
-  type ConfigOptions,
-} from '@danielsimonjr/mathts-core/internal';
+import { factory, type ConfigOptions } from '@danielsimonjr/mathts-core/internal';
+import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 import type { MathNumericType } from '../types.js';
 
 // Type definitions for intersect

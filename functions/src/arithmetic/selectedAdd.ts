@@ -1,3 +1,4 @@
+import { factory } from '@danielsimonjr/mathts-core/internal';
 import {
   type TypedFunction,
   type AlgorithmFunction,
@@ -5,8 +6,7 @@ import {
   createMatAlgo04xSidSid,
   createMatAlgo10xSids,
   createMatrixAlgorithmSuite,
-  factory,
-} from '@danielsimonjr/mathts-core/internal';
+} from '@danielsimonjr/mathts-core/factory-substrate';
 
 interface SelectedAddDependencies {
   typed: TypedFunction;

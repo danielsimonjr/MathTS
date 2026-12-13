@@ -1,14 +1,13 @@
+import { factory, bitXorNumber } from '@danielsimonjr/mathts-core/internal';
 import {
   bitXor as bigBitXor,
   createMatAlgo03xDSf,
   createMatAlgo07xSSf,
   createMatAlgo12xSfs,
-  factory,
   createMatrixAlgorithmSuite,
-  bitXorNumber,
   type TypedFunction,
   type AlgorithmFunction,
-} from '@danielsimonjr/mathts-core/internal';
+} from '@danielsimonjr/mathts-core/factory-substrate';
 
 // Type definitions for bitXor
 interface BitXorDependencies {

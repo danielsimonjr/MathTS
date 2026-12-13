@@ -1,14 +1,13 @@
+import { factory, bitOrNumber } from '@danielsimonjr/mathts-core/internal';
 import {
   bitOrBigNumber,
-  factory,
   createMatAlgo10xSids,
   createMatAlgo04xSidSid,
   createMatAlgo01xDSid,
   createMatrixAlgorithmSuite,
-  bitOrNumber,
   type TypedFunction,
   type AlgorithmFunction,
-} from '@danielsimonjr/mathts-core/internal';
+} from '@danielsimonjr/mathts-core/factory-substrate';
 
 // Type definitions for bitOr
 interface BitOrDependencies {

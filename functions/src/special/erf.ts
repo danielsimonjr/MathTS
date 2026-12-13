@@ -1,6 +1,7 @@
 /* eslint-disable no-loss-of-precision */
 
-import { deepMap, sign, factory, type TypedFunction } from '@danielsimonjr/mathts-core/internal';
+import { deepMap, sign, factory } from '@danielsimonjr/mathts-core/internal';
+import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 
 // Type definitions for erf
 interface Matrix {

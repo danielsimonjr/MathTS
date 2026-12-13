@@ -1,9 +1,5 @@
-import {
-  optimizeCallback,
-  factory,
-  deepForEachArray as deepForEach,
-  type TypedFunction,
-} from '@danielsimonjr/mathts-core/internal';
+import { factory, deepForEachArray as deepForEach } from '@danielsimonjr/mathts-core/internal';
+import { optimizeCallback, type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 
 interface ForEachDependencies {
   typed: TypedFunction;

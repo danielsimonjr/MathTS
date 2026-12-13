@@ -1,4 +1,4 @@
-import { findTypedImpl, type TypedFunction } from '@danielsimonjr/mathts-core/internal';
+import { findTypedImpl, type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 
 type NumberBin = (a: number, b: number) => number;
 /** The `number, number` implementations a triangular solver calls in its number fast path. */

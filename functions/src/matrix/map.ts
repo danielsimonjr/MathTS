@@ -1,14 +1,16 @@
 import {
-  optimizeCallback,
-  callbackArity,
   arraySize,
   broadcastSizes,
   broadcastTo,
   getArrayElement as get,
   deepMapArray as deepMap,
   factory,
-  type TypedFunction,
 } from '@danielsimonjr/mathts-core/internal';
+import {
+  optimizeCallback,
+  callbackArity,
+  type TypedFunction,
+} from '@danielsimonjr/mathts-core/factory-substrate';
 
 // Type definitions for map
 interface MatrixType {

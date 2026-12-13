@@ -1,9 +1,8 @@
+import { deepForEach, factory } from '@danielsimonjr/mathts-core/internal';
 import {
-  deepForEach,
   factoryIsBigNumber as isBigNumber,
-  factory,
   type TypedFunction,
-} from '@danielsimonjr/mathts-core/internal';
+} from '@danielsimonjr/mathts-core/factory-substrate';
 import { isComplex } from '../utils/is.js';
 import { improveErrorMessage } from './utils/improveErrorMessage.js';
 import { sumSquaredDeviations } from '@danielsimonjr/mathts-core';

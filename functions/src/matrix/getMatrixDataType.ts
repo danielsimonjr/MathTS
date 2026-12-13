@@ -1,9 +1,8 @@
+import { factory, getArrayDataType } from '@danielsimonjr/mathts-core/internal';
 import {
-  factory,
-  getArrayDataType,
   factoryTypeOf as typeOf,
   type TypedFunction,
-} from '@danielsimonjr/mathts-core/internal';
+} from '@danielsimonjr/mathts-core/factory-substrate';
 
 interface GetMatrixDataTypeDependencies {
   typed: TypedFunction;

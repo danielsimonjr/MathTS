@@ -1,9 +1,5 @@
-import {
-  factory,
-  deepMap,
-  absNumber,
-  type TypedFunction,
-} from '@danielsimonjr/mathts-core/internal';
+import { factory, deepMap, absNumber } from '@danielsimonjr/mathts-core/internal';
+import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 
 // Type definitions for abs
 interface HasAbsMethod {

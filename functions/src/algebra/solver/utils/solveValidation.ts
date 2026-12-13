@@ -1,12 +1,14 @@
 import { densifyForSolver } from '@danielsimonjr/mathts-matrix';
 import {
   isArray,
-  factoryIsDenseMatrix as isDenseMatrix,
-  factoryIsSparseMatrix as isSparseMatrix,
   arraySize,
   formatGeneric as format,
   notSquareError,
 } from '@danielsimonjr/mathts-core/internal';
+import {
+  factoryIsDenseMatrix as isDenseMatrix,
+  factoryIsSparseMatrix as isSparseMatrix,
+} from '@danielsimonjr/mathts-core/factory-substrate';
 import { isMatrix } from '../../../utils/is.js';
 
 // Type definitions

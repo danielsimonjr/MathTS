@@ -155,7 +155,7 @@ Everything remaining in `functions/src/` is reachable from `functions/src/index.
 
 `functions/tsconfig.json` now uses `strict: true` (flipped 2026-06-27). The former ~430 strict-mode violations across the active graph (activated factories like `arithmetic/floor.ts`, `algebra/simplify.ts`, plus the path-mapped `expression`/`core` sources) were fixed honestly — no blanket `any`/`@ts-ignore`. The single largest root cause was typed-function dispatch: the published `SignatureFunction` (`(...args: unknown[]) => unknown`) rejected concrete-typed implementations under `strictFunctionTypes` (params are contravariant); the fix introduced `MathTSTyped`/`SignatureImpl` in `core/src/typed/mathts-typed.ts` (and mirrored input-position types in `core/src/factory-substrate/typed.ts`) using the `never[]` top-type for "any function" in input positions, collapsing ~300 errors. The remainder were genuine null-safety guards / narrowing (and two CSparse port typos in `csChol`/`csSqr` fixed at root).
 
-Import shared factories, matrix algorithms, numeric helpers and the configuration view from `@danielsimonjr/mathts-core/internal`. They live in `core/src/factory-substrate/` alongside the shared helpers in `core/src/`. The functions host supplies the matrix bridge, event emitter and seeded configuration scope. Relative imports use `.js`.
+Import shared factories, matrix algorithms, numeric helpers and the configuration view from `@danielsimonjr/mathts-core/factory-substrate`. They live in `core/src/factory-substrate/` alongside the shared helpers in `core/src/`. The functions host supplies the matrix bridge, event emitter and seeded configuration scope. Relative imports use `.js`.
 
 ### `@danielsimonjr/mathts-core` Exports
 

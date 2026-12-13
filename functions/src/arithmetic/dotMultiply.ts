@@ -1,12 +1,12 @@
+import { factory } from '@danielsimonjr/mathts-core/internal';
 import {
-  factory,
   type TypedFunction,
   type AlgorithmFunction,
   createMatAlgo02xDS0,
   createMatAlgo09xS0Sf,
   createMatAlgo11xS0s,
   createMatrixAlgorithmSuite,
-} from '@danielsimonjr/mathts-core/internal';
+} from '@danielsimonjr/mathts-core/factory-substrate';
 
 // Type definitions for dotMultiply
 interface DotMultiplyDependencies {

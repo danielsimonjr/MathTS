@@ -23,11 +23,11 @@
  * @packageDocumentation
  */
 
+import { isFraction } from '@danielsimonjr/mathts-core/internal';
 import {
   prefixedDomainError,
   factoryIsBigNumber as isBigNumber,
-  isFraction,
-} from '@danielsimonjr/mathts-core/internal';
+} from '@danielsimonjr/mathts-core/factory-substrate';
 import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 import { isDeterministic, mulberry32 as _makeMulberry32 } from '@danielsimonjr/mathts-core';
 import { computePool } from '@danielsimonjr/mathts-parallel';

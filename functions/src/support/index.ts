@@ -19,7 +19,7 @@ export {
   importFactory,
   type ImportObject,
   type ImportOptions,
-} from '@danielsimonjr/mathts-core/internal';
+} from '@danielsimonjr/mathts-core/factory-substrate';
 // Canonical `ArgumentsError` (#1567): the one class identity for the argument-count
 // errors the typed layer throws (`DimensionError`/`IndexError` are canonical on
 // `@danielsimonjr/mathts-core`, which this package imports).
@@ -31,25 +31,27 @@ export { loadWasm, isWasmLoaded } from '../wasm/WasmLoader.js';
 
 export { isNumber, isComplex } from '../utils/is.js';
 export {
-  factoryIsBigNumber as isBigNumber,
   isBigInt,
   isFraction,
-  factoryIsUnit as isUnit,
   isString,
   isArray,
-  factoryIsRange as isRange,
-  factoryIsIndex as isIndex,
   isBoolean,
-  isResultSet,
-  isHelp,
   isFunction,
   isDate,
   isRegExp,
   isObject,
   isMap,
-  isPartitionedMap,
   isNull,
   isUndefined,
+} from '@danielsimonjr/mathts-core/internal';
+export {
+  factoryIsBigNumber as isBigNumber,
+  factoryIsUnit as isUnit,
+  factoryIsRange as isRange,
+  factoryIsIndex as isIndex,
+  isResultSet,
+  isHelp,
+  isPartitionedMap,
   isAccessorNode,
   isArrayNode,
   isAssignmentNode,
@@ -67,7 +69,7 @@ export {
   isRelationalNode,
   isSymbolNode,
   isChain,
-} from '@danielsimonjr/mathts-core/internal';
+} from '@danielsimonjr/mathts-core/factory-substrate';
 // True for a matrix of either family (a `matrix()` result or a matrix-package matrix, #1878).
 export {
   isMatrix,
@@ -86,7 +88,7 @@ export type {
 } from '../front-export.js';
 // CODATA 2022 absolute uncertainty of a physical constant by name. The dimensionless
 // constants (`fineStructure`, ...) are plain numbers, so their uncertainty lives here (#1860).
-export { codataUncertainty } from '@danielsimonjr/mathts-core/internal';
+export { codataUncertainty } from '@danielsimonjr/mathts-core/factory-substrate';
 
 // GC4 — mathjs canonical `help(search)` export (Help class + embedded docs).
 export { help, Help } from '../help.js';
