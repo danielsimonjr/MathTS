@@ -422,7 +422,7 @@ Sources: `functions/src/typed/cas.ts`, `functions/src/calculus-extra.ts`,
 
 ## Geometry
 
-Sources: `functions/src/typed/geometry.ts`, `functions/src/geometry-extra.ts`. Tests:
+Sources: `functions/src/typed/geometry.ts`, `functions/src/geometry/geodesy.ts`, `functions/src/geometry/quaternion.ts`. Tests:
 `geometry`, `geometry-extended`, `typed-geometry`, `cov-geometry`, `typed-geometry-hull-wasm`,
 `gap-wave-c`, `gap-wave-c2`.
 

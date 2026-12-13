@@ -35,7 +35,9 @@ describe('functions-layers', () => {
               { file: './typed/index.js', imports: ['*'], reExport: true },
               { file: './typed/public-type-exports.js', imports: ['*'], reExport: true },
               { file: './factories/index.js', imports: ['*'], reExport: true },
+              { file: './geometry/index.js', imports: ['*'], reExport: true },
               { file: './signal/index.js', imports: ['*'], reExport: true },
+              { file: './special/index.js', imports: ['*'], reExport: true },
               { file: './statistics/index.js', imports: ['*'], reExport: true },
               { file: './native/index.js', imports: ['*'], reExport: true },
               { file: './support/index.js', imports: ['*'], reExport: true },
@@ -95,12 +97,24 @@ describe('functions-layers', () => {
           'functions/src/shared/scope.ts': {
             internalDependencies: [
               { file: '../typed/typed-bridge.js', imports: ['init'] },
+              { file: '../geometry/hull.js', imports: ['convexHull'] },
               { file: '../signal/dtw.js', imports: ['dtw'] },
+              { file: '../special/mathieu.js', imports: ['mathieuA'] },
             ],
+          },
+        },
+        'functions/geometry': {
+          'functions/src/geometry/curves.ts': {
+            internalDependencies: [{ file: '../factories/index.js', imports: ['fft'] }],
           },
         },
         'functions/signal': {
           'functions/src/signal/conv.ts': {
+            internalDependencies: [{ file: '../factories/index.js', imports: ['fft'] }],
+          },
+        },
+        'functions/special': {
+          'functions/src/special/mathieu.ts': {
             internalDependencies: [{ file: '../factories/index.js', imports: ['fft'] }],
           },
         },
@@ -120,12 +134,16 @@ describe('functions-layers', () => {
       'functions/src/factories/index.ts -> functions/src/typed/arithmetic.ts',
     ]);
     assert.deepEqual(result.sharedImportsLayer, [
+      'functions/src/shared/scope.ts -> functions/src/geometry/hull.ts',
       'functions/src/shared/scope.ts -> functions/src/signal/dtw.ts',
+      'functions/src/shared/scope.ts -> functions/src/special/mathieu.ts',
       'functions/src/shared/scope.ts -> functions/src/typed/typed-bridge.ts',
     ]);
     assert.deepEqual(result.nativeImportsFactories, [
+      'functions/src/geometry/curves.ts -> functions/src/factories/index.ts',
       'functions/src/native/numeric/fsolve.ts -> functions/src/factories/index.ts',
       'functions/src/signal/conv.ts -> functions/src/factories/index.ts',
+      'functions/src/special/mathieu.ts -> functions/src/factories/index.ts',
     ]);
   });
 
@@ -274,16 +292,30 @@ describe('functions-layers', () => {
         functions: {
           'functions/src/index.ts': {
             internalDependencies: [
+              { file: './geometry/index.js', imports: ['*'], reExport: true },
               { file: './signal/index.js', imports: ['*'], reExport: true },
+              { file: './special/index.js', imports: ['*'], reExport: true },
               { file: './statistics/index.js', imports: ['*'], reExport: true },
               { file: './native/index.js', imports: ['*'], reExport: true },
               { file: './composite/index.js', imports: ['*'], reExport: true },
+            ],
+          },
+          'functions/src/geometry/index.ts': {
+            internalDependencies: [
+              { file: './hull.js', imports: ['convexHull'], reExport: true },
+              { file: '../typed/geometry.js', imports: ['distance2D'], reExport: true },
             ],
           },
           'functions/src/signal/index.ts': {
             internalDependencies: [
               { file: './dtw.js', imports: ['dtw'], reExport: true },
               { file: '../typed/signal.js', imports: ['dwt'], reExport: true },
+            ],
+          },
+          'functions/src/special/index.ts': {
+            internalDependencies: [
+              { file: './mathieu.js', imports: ['mathieuA'], reExport: true },
+              { file: '../typed/special.js', imports: ['digamma'], reExport: true },
             ],
           },
           'functions/src/statistics/index.ts': {
@@ -322,8 +354,10 @@ describe('functions-layers', () => {
     ]);
     assert.deepEqual(result.barrelReexportsOutsideLayer, [
       'functions/src/composite/index.ts -> functions/src/numeric/fsolve.ts',
+      'functions/src/geometry/index.ts -> functions/src/typed/geometry.ts',
       'functions/src/native/index.ts -> functions/src/descriptive-stats.ts',
       'functions/src/signal/index.ts -> functions/src/typed/signal.ts',
+      'functions/src/special/index.ts -> functions/src/typed/special.ts',
       'functions/src/statistics/index.ts -> functions/src/typed/special.ts',
     ]);
     assert.deepEqual(result.directIndexExports, []);

@@ -95,6 +95,14 @@
       "reason": "Benchmarks are grouped by the functions package they measure.",
       "paths": ["functions", "tools/benchmark/functions"]
     },
+    "geometry": {
+      "reason": "Tests and embedded help mirror the geometry implementation.",
+      "paths": [
+        "expression/src/embeddedDocs/function/geometry",
+        "functions/src/geometry",
+        "functions/tests/geometry"
+      ]
+    },
     "golden": {
       "reason": "Assembly and functions keep separate golden test cases.",
       "paths": ["assembly/tests/golden", "functions/tests/golden"]
@@ -179,6 +187,14 @@
       "reason": "Algebra owns the CSparse port and matrix owns sparse matrix tests.",
       "paths": ["functions/src/algebra/sparse", "matrix/tests/sparse"]
     },
+    "special": {
+      "reason": "Embedded help mirrors the special functions, and the WASM bridge adapts their operations.",
+      "paths": [
+        "expression/src/embeddedDocs/function/special",
+        "functions/src/special",
+        "functions/src/wasm/special"
+      ]
+    },
     "strategies": {
       "reason": "Tests mirror the strategies implementation.",
       "paths": ["parallel/src/strategies", "parallel/tests/strategies"]
@@ -258,16 +274,6 @@
       "resolution": "Rename expression/src/function to parser-factory. Embedded help keeps its function categories.",
       "paths": ["expression/src/embeddedDocs/function", "expression/src/function"]
     },
-    "geometry": {
-      "targetPR": "10-12",
-      "resolution": "Merge native/geometry and native/geometry-extra.ts into functions/src/geometry.",
-      "paths": [
-        "expression/src/embeddedDocs/function/geometry",
-        "functions/src/geometry",
-        "functions/src/native/geometry",
-        "functions/tests/geometry"
-      ]
-    },
     "gpu": {
       "targetPR": "13",
       "resolution": "Rename functions/src/gpu to gpu-kernels and move matrix/gpu/shaders into matrix/src/backends/gpu/shaders.",
@@ -320,16 +326,6 @@
       "targetPR": "14",
       "resolution": "Consolidate refactoring documents in docs/archive/refactoring.",
       "paths": ["docs/archive/refactoring", "docs/refactoring"]
-    },
-    "special": {
-      "targetPR": "10-12",
-      "resolution": "Merge native/special into functions/src/special and keep the WASM bridge.",
-      "paths": [
-        "expression/src/embeddedDocs/function/special",
-        "functions/src/native/special",
-        "functions/src/special",
-        "functions/src/wasm/special"
-      ]
     },
     "statistics": {
       "targetPR": "7-8",

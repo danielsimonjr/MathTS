@@ -7,7 +7,7 @@ import { normalPDF as _normalPDF, normalCDF as _normalCDF } from '../typed/distr
 import { gammainc as _gammainc, lgamma as _lgamma } from '../typed/special.js';
 import { quad } from '../native/numeric/adaptive-quad.js';
 import { besselIScalar } from '../wasm/special/scalars.js';
-import { erfcx } from '../native/special/erf-extra.js';
+import { erfcx } from '../special/erf-extra.js';
 
 /** Largest `n` that `harmonicGeneral` sums term by term, so these results do not change. */
 const ZIPF_DIRECT = 100_000_000;
