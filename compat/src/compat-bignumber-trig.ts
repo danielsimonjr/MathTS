@@ -20,7 +20,7 @@
 import { Decimal } from 'decimal.js';
 import { BigNumber as NativeBigNumber, isBigNumber } from '@danielsimonjr/mathts-core';
 import { decimalFieldDisplayValue } from '@danielsimonjr/mathts-core/internal/decimal-fields';
-import { integerNthRoot, integerSqrt, runWithConfig } from '@danielsimonjr/mathts-functions';
+import { integerNthRoot, runWithConfig } from '@danielsimonjr/mathts-functions';
 import {
   BigNumber as CompatBigNumber,
   compatDecimalText,
@@ -32,16 +32,17 @@ import {
   isValidInstancePrecision,
 } from './compat-bignumber-instance.js';
 import { copyTrigFunctionSurface } from './compat-trig-complex.js';
-import { nativeDecimalPow } from './native-decimal-pow.js';
 import {
+  decimalRoundingFromCode,
+  integerSqrt,
+  nativeDecimalPow,
   nativeForwardCircularTrig,
   nativeForwardHyperbolicTrig,
   nativeInverseTrig,
   type NativeForwardCircularTrigName,
   type NativeForwardHyperbolicTrigName,
   type NativeInverseTrigName,
-} from './native-decimal-trig.js';
-import { decimalRoundingFromCode } from '@danielsimonjr/mathts-core/internal';
+} from '@danielsimonjr/mathts-core/internal';
 
 type ConfigSlice = Parameters<typeof runWithConfig>[0];
 type UnaryFn = (...args: unknown[]) => unknown;

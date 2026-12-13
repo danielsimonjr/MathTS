@@ -2,7 +2,7 @@ import * as compat from '@danielsimonjr/mathts-compat';
 import * as mathjs from 'mathjs';
 import Decimal from 'decimal.js';
 import { describe, expect, it, vi } from 'vitest';
-import { nativeDecimalPow } from '../../src/native-decimal-pow.js';
+import { nativeDecimalPow } from '@danielsimonjr/mathts-core/internal';
 
 describe('native compatDecimalPow fallback removal (#2416)', () => {
   it('evaluates non-default exponent bounds natively across all rounding modes', () => {

@@ -97,6 +97,7 @@ input-position param types). Trust the **export surface in
 | Vector transforms and fraction parts                                                       | `functions/src/shared/`                                                                         |
 | Shared factory loader, matrix algorithms, config view and BigNumber helpers                | `core/src/factory-substrate` via `@danielsimonjr/mathts-core/factory-substrate`                 |
 | Numeric types (Complex/Fraction/BigNumber), typed-function, factory                        | `core/src/`                                                                                     |
+| Native decimal helpers (`integerSqrt`, BigNumber pow/trig kernels)                         | `core/src/decimal/` via `@danielsimonjr/mathts-core/internal`                                   |
 | Typed arithmetic, factory scope and arithmetic promotion                                   | `arithmetic/src/` and `arithmetic/src/arith-factories/` via the package root and `/internal`    |
 | Typed trigonometry and leaf factories                                                      | `trigonometry/src/` and `trigonometry/src/trig-factories/` via the package root and `/internal` |
 | Matrix factories, solvers, bridge, input checks, sparse products and collection kernels    | `matrix/src/` via `@danielsimonjr/mathts-matrix/internal`                                       |

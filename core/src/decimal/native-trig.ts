@@ -32,8 +32,8 @@
  * decimal.js.
  */
 
-import { BigNumber as NativeBigNumber } from '@danielsimonjr/mathts-core';
-import { integerSqrt } from '@danielsimonjr/mathts-functions';
+import { BigNumber as NativeBigNumber } from '../types/bignumber.js';
+import { integerSqrt } from './integer-sqrt.js';
 
 /** Exact decimal `s · c · 10^e` with `c >= 0`. */
 type Exact = { s: 1 | -1; c: bigint; e: number };
