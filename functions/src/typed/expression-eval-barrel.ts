@@ -232,37 +232,33 @@ export { typedAlgebra } from './algebra.js';
 
 export { logsumexp, softmax, cumprod, cummax, cummin, cumtrapz } from './sample-reductions.js';
 
-export { clamp, sigmoid } from '../native/numeric/numeric-extra.js';
+export { clamp, sigmoid } from '../numeric/numeric-extra.js';
 export { gradient } from './sample-gradient.js';
-export { funm } from '../native/numeric/matrix-functions.js';
+export { funm } from '../numeric/matrix-functions.js';
 
 // Numerical integration functions (plain exports - callback arguments)
 export * from './integration.js';
 
-export { monteCarloIntegrate } from '../native/numeric/monte-carlo.js';
+export { monteCarloIntegrate } from '../numeric/monte-carlo.js';
 
 // Interpolation functions (plain exports - return functions)
 export * from './interpolation.js';
 
 // Numerical methods (root finding, optimization, ODE, curve fitting, etc.)
 export * from './numeric.js';
-export { fsolve, root } from '../native/numeric/fsolve.js';
-export { thomasSolve, toeplitzSolve, solveBanded } from '../native/numeric/structured-solvers.js';
+export { fsolve, root } from '../numeric/fsolve.js';
+export { thomasSolve, toeplitzSolve, solveBanded } from '../numeric/structured-solvers.js';
 export { gradientAtExpression as gradientAt } from '../native/scalar/grad-forward.js';
 export { hessian, numericJacobian } from './numeric-derivatives.js';
-export { bfgs } from '../native/numeric/bfgs.js';
-export {
-  gradientDescent,
-  levenbergMarquardt,
-  nelderMead,
-} from '../native/numeric/optimization-extra.js';
-export { differentialEvolution, simulatedAnnealing } from '../native/numeric/global-optimizers.js';
-export { minimizeConstrained } from '../native/numeric/constrained.js';
-export { eigsh } from '../native/numeric/eigsh.js';
-export { nnls, lsqBounded } from '../native/numeric/nnls.js';
-export { cg, minres, gmres, bicgstab } from '../native/numeric/krylov.js';
+export { bfgs } from '../numeric/bfgs.js';
+export { gradientDescent, levenbergMarquardt, nelderMead } from '../numeric/optimization-extra.js';
+export { differentialEvolution, simulatedAnnealing } from '../numeric/global-optimizers.js';
+export { minimizeConstrained } from '../numeric/constrained.js';
+export { eigsh } from '../numeric/eigsh.js';
+export { nnls, lsqBounded } from '../numeric/nnls.js';
+export { cg, minres, gmres, bicgstab } from '../numeric/krylov.js';
 
-export { finiteDifferenceCoefficients } from '../native/numeric/finite-differences.js';
+export { finiteDifferenceCoefficients } from '../numeric/finite-differences.js';
 export { frobeniusNumber } from '../native/numbertheory/diophantine.js';
 export {
   sturmSequenceExpression as sturmSequence,
@@ -352,13 +348,13 @@ export {
 export { lfilter } from '../signal/filter-design.js';
 export { lfilterZi, filtfilt, decimate } from '../composite/signal-filter-extra.js';
 export { fftn } from '../composite/fft-helpers.js';
-export { bsplineFit, bsplineEval } from '../native/numeric/bspline.js';
-export { dlyap, care, dare } from '../native/numeric/control-equations.js';
+export { bsplineFit, bsplineEval } from '../numeric/bspline.js';
+export { dlyap, care, dare } from '../numeric/control-equations.js';
 export { orth } from '../composite/linalg-svd-extra.js';
 export { svd } from '@danielsimonjr/mathts-matrix';
-export { svds } from '../native/numeric/svds.js';
-export { incompleteLU, incompleteCholesky } from '../native/numeric/krylov.js';
-export { cosm, sinm } from '../native/numeric/matrix-functions.js';
+export { svds } from '../numeric/svds.js';
+export { incompleteLU, incompleteCholesky } from '../numeric/krylov.js';
+export { cosm, sinm } from '../numeric/matrix-functions.js';
 export {
   normalSampleExpression as mvnSample,
   dirichletSampleExpression as dirichletSample,
@@ -391,7 +387,7 @@ export {
   qz,
   logdet,
 } from '../composite/linalg-extra.js';
-export { ldl } from '../native/numeric/structured-solvers.js';
+export { ldl } from '../numeric/structured-solvers.js';
 export {
   floydWarshall,
   harmonicCentrality,
@@ -426,7 +422,7 @@ export { fisherExact } from '../statistics/hypothesis-extra.js';
 export { chi2Contingency } from '../statistics/inference-extra.js';
 export { cochranQ, mcnemar } from '../statistics/inference-extra2.js';
 export { acf, detrend, ewma, movingAverage } from '../statistics/timeseries-extra.js';
-export { interpn } from '../native/numeric/interpn.js';
+export { interpn } from '../numeric/interpn.js';
 export { zscore } from '../composite/descriptive-stats.js';
 export { rankdata } from '../statistics/moments.js';
 export { gaussianProcessRegression, gpRegression } from '../statistics/gaussian-process.js';

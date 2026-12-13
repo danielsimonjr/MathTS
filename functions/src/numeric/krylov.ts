@@ -14,7 +14,7 @@
  * @packageDocumentation
  */
 
-import { nativeMatrixRows, type NativeMatrixInput } from '../../matrix/native-matrix-rows.js';
+import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 import { notSquareError } from '@danielsimonjr/mathts-core/internal';
 import { sparseOperator } from './sparse-operator.js';
 import {

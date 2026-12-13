@@ -4,9 +4,9 @@ import {
   type ScientificVector,
   type VectorMatrix,
 } from '@danielsimonjr/mathts-matrix/internal';
-import { matrixVector, vectorResult, type OutputMatrix } from '../../shared/vector-transform.js';
+import { matrixVector, vectorResult, type OutputMatrix } from '../shared/vector-transform.js';
 import { NumericError } from '@danielsimonjr/mathts-core/internal';
-import { nativeMatrixRows, type NativeMatrixInput } from '../../matrix/native-matrix-rows.js';
+import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 import { notSquareError } from '@danielsimonjr/mathts-core/internal';
 /**
  * Structured and indefinite direct linear solvers.

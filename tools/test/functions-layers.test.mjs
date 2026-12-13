@@ -36,6 +36,7 @@ describe('functions-layers', () => {
               { file: './typed/public-type-exports.js', imports: ['*'], reExport: true },
               { file: './factories/index.js', imports: ['*'], reExport: true },
               { file: './geometry/index.js', imports: ['*'], reExport: true },
+              { file: './numeric/index.js', imports: ['*'], reExport: true },
               { file: './signal/index.js', imports: ['*'], reExport: true },
               { file: './special/index.js', imports: ['*'], reExport: true },
               { file: './statistics/index.js', imports: ['*'], reExport: true },
@@ -98,6 +99,7 @@ describe('functions-layers', () => {
             internalDependencies: [
               { file: '../typed/typed-bridge.js', imports: ['init'] },
               { file: '../geometry/hull.js', imports: ['convexHull'] },
+              { file: '../numeric/fsolve.js', imports: ['fsolve'] },
               { file: '../signal/dtw.js', imports: ['dtw'] },
               { file: '../special/mathieu.js', imports: ['mathieuA'] },
             ],
@@ -119,8 +121,13 @@ describe('functions-layers', () => {
           },
         },
         'functions/native': {
-          'functions/src/native/numeric/fsolve.ts': {
+          'functions/src/native/ml/ols.ts': {
             internalDependencies: [{ file: '../../factories/index.js', imports: ['sin'] }],
+          },
+        },
+        'functions/numeric': {
+          'functions/src/numeric/fsolve.ts': {
+            internalDependencies: [{ file: '../factories/index.js', imports: ['sin'] }],
           },
         },
       },
@@ -135,13 +142,15 @@ describe('functions-layers', () => {
     ]);
     assert.deepEqual(result.sharedImportsLayer, [
       'functions/src/shared/scope.ts -> functions/src/geometry/hull.ts',
+      'functions/src/shared/scope.ts -> functions/src/numeric/fsolve.ts',
       'functions/src/shared/scope.ts -> functions/src/signal/dtw.ts',
       'functions/src/shared/scope.ts -> functions/src/special/mathieu.ts',
       'functions/src/shared/scope.ts -> functions/src/typed/typed-bridge.ts',
     ]);
     assert.deepEqual(result.nativeImportsFactories, [
       'functions/src/geometry/curves.ts -> functions/src/factories/index.ts',
-      'functions/src/native/numeric/fsolve.ts -> functions/src/factories/index.ts',
+      'functions/src/native/ml/ols.ts -> functions/src/factories/index.ts',
+      'functions/src/numeric/fsolve.ts -> functions/src/factories/index.ts',
       'functions/src/signal/conv.ts -> functions/src/factories/index.ts',
       'functions/src/special/mathieu.ts -> functions/src/factories/index.ts',
     ]);
@@ -271,8 +280,8 @@ describe('functions-layers', () => {
               { file: '../cas/polynomial-canonical.js', imports: ['tryPolynomialCanonicalForm'] },
             ],
           },
-          'functions/src/native/numeric/numeric-jacobian.ts': {
-            internalDependencies: [{ file: '../../typed/index.js', imports: ['derivative'] }],
+          'functions/src/numeric/numeric-jacobian.ts': {
+            internalDependencies: [{ file: '../typed/index.js', imports: ['derivative'] }],
           },
         },
       },
@@ -293,6 +302,7 @@ describe('functions-layers', () => {
           'functions/src/index.ts': {
             internalDependencies: [
               { file: './geometry/index.js', imports: ['*'], reExport: true },
+              { file: './numeric/index.js', imports: ['*'], reExport: true },
               { file: './signal/index.js', imports: ['*'], reExport: true },
               { file: './special/index.js', imports: ['*'], reExport: true },
               { file: './statistics/index.js', imports: ['*'], reExport: true },
@@ -304,6 +314,12 @@ describe('functions-layers', () => {
             internalDependencies: [
               { file: './hull.js', imports: ['convexHull'], reExport: true },
               { file: '../typed/geometry.js', imports: ['distance2D'], reExport: true },
+            ],
+          },
+          'functions/src/numeric/index.ts': {
+            internalDependencies: [
+              { file: './fsolve.js', imports: ['fsolve'], reExport: true },
+              { file: '../typed/numeric.js', imports: ['linsolve'], reExport: true },
             ],
           },
           'functions/src/signal/index.ts': {
@@ -326,7 +342,7 @@ describe('functions-layers', () => {
           },
           'functions/src/native/index.ts': {
             internalDependencies: [
-              { file: './numeric/fsolve.js', imports: ['fsolve'], reExport: true },
+              { file: './ml/ols.js', imports: ['ols'], reExport: true },
               { file: '../descriptive-stats.js', imports: ['gmean'], reExport: true },
             ],
           },
@@ -356,6 +372,7 @@ describe('functions-layers', () => {
       'functions/src/composite/index.ts -> functions/src/numeric/fsolve.ts',
       'functions/src/geometry/index.ts -> functions/src/typed/geometry.ts',
       'functions/src/native/index.ts -> functions/src/descriptive-stats.ts',
+      'functions/src/numeric/index.ts -> functions/src/typed/numeric.ts',
       'functions/src/signal/index.ts -> functions/src/typed/signal.ts',
       'functions/src/special/index.ts -> functions/src/typed/special.ts',
       'functions/src/statistics/index.ts -> functions/src/typed/special.ts',

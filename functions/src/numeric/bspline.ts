@@ -29,13 +29,13 @@
  * @packageDocumentation
  */
 import { mathTyped } from '@danielsimonjr/mathts-core';
-import { matrixVector, vectorResult, type OutputMatrix } from '../../shared/vector-transform.js';
+import { matrixVector, vectorResult, type OutputMatrix } from '../shared/vector-transform.js';
 import {
   vectorMatrixEntries,
   numberVector,
   type VectorMatrix,
 } from '@danielsimonjr/mathts-matrix/internal';
-import { linsolve, leastSquares } from '../../typed/numeric.js';
+import { linsolve, leastSquares } from '../typed/numeric.js';
 
 type f64 = number;
 type i32 = number;

@@ -1,7 +1,7 @@
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import { type VectorMatrix } from '@danielsimonjr/mathts-matrix/internal';
-import { matrixVector, matrixResult, type OutputMatrix } from '../../shared/vector-transform.js';
-import { nativeMatrixRows, type NativeMatrixInput } from '../../matrix/native-matrix-rows.js';
+import { matrixVector, matrixResult, type OutputMatrix } from '../shared/vector-transform.js';
+import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 /**
  * Regular-grid N-D multilinear interpolation — `scipy.interpolate.interpn`
  * (default `method='linear'`, `bounds_error=True`).

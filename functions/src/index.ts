@@ -16,6 +16,7 @@ export type * from './typed/public-type-exports.js';
 // Native modules and domain barrels
 export * from './native/index.js';
 export * from './geometry/index.js';
+export * from './numeric/index.js';
 export * from './signal/index.js';
 export * from './special/index.js';
 export * from './statistics/index.js';

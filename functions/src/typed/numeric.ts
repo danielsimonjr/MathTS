@@ -54,24 +54,24 @@ import {
   optimizerPoint,
   type OptimizerBounds,
   type OptimizerPoint,
-} from '../native/numeric/optimizer-inputs.js';
-import { numericJacobian } from '../native/numeric/numeric-jacobian.js';
-import { rosenbrockSolve } from '../native/numeric/solveODE.js';
-import { odeRmsNorm } from '../native/numeric/ode-norm.js';
+} from '../numeric/optimizer-inputs.js';
+import { numericJacobian } from '../numeric/numeric-jacobian.js';
+import { rosenbrockSolve } from '../numeric/solveODE.js';
+import { odeRmsNorm } from '../numeric/ode-norm.js';
 import {
   odeAcceptedBudget,
   odeFastestDecayRate,
   odeMaxAttempts,
   odeMaxStepsError,
-} from '../native/numeric/ode-step-limit.js';
-import { quadValue } from '../native/numeric/adaptive-quad.js';
-import { levenbergMarquardt, nelderMead } from '../native/numeric/optimization-extra.js';
-import { solvePivoted } from '../native/numeric/solve-pivoted.js';
+} from '../numeric/ode-step-limit.js';
+import { quadValue } from '../numeric/adaptive-quad.js';
+import { levenbergMarquardt, nelderMead } from '../numeric/optimization-extra.js';
+import { solvePivoted } from '../numeric/solve-pivoted.js';
 export {
   rationalNullspace,
   type RationalNullspaceOptions,
   type RationalNullspaceResult,
-} from '../native/numeric/rational-nullspace.js';
+} from '../numeric/rational-nullspace.js';
 
 // General 1-D parabolic PDE via method-of-lines onto the BDF stiff solver (new
 // public entry, distinct from the legacy explicit-Euler heat-only `solvePDE`).
@@ -83,7 +83,7 @@ export {
   type SpaceCoefficient,
   type BoundaryDatum,
   type ParabolicSource,
-} from '../native/numeric/solveParabolicPDE.js';
+} from '../numeric/solveParabolicPDE.js';
 
 // Semi-explicit index-1 DAE solver (BDF + coupled Newton on the algebraic constraint).
 export {
@@ -93,7 +93,7 @@ export {
   type DAEDifferential,
   type DAEConstraint,
   type DAEJacobianBlocks,
-} from '../native/numeric/solveDAE.js';
+} from '../numeric/solveDAE.js';
 
 // Constant-delay DDE solver (method of steps: adaptive BS23 + cubic-Hermite continuous extension).
 export {
@@ -102,7 +102,7 @@ export {
   type DDESolution,
   type DDEForcing,
   type DDEHistory,
-} from '../native/numeric/solveDDE.js';
+} from '../numeric/solveDDE.js';
 
 // Symplectic 2-stage Gauss–Legendre RK (order 4). Not quadrature (`gaussQuad`).
 export {
@@ -113,7 +113,7 @@ export {
   GL4ConvergenceError,
   type GaussLegendre4Options,
   type GaussLegendre4Solution,
-} from '../native/numeric/gauss-legendre4.js';
+} from '../numeric/gauss-legendre4.js';
 
 // =============================================================================
 // AssemblyScript-Compatible Type Aliases

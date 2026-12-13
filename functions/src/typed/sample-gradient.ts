@@ -1,5 +1,5 @@
 import { mathTyped } from '@danielsimonjr/mathts-core';
-import { gradient as sampleGradient } from '../native/numeric/calculus-extra.js';
+import { gradient as sampleGradient } from '../numeric/calculus-extra.js';
 import { vectorCoordinates, type VectorMatrix } from '@danielsimonjr/mathts-matrix/internal';
 import { vectorResult } from '../shared/vector-transform.js';
 

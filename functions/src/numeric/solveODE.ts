@@ -13,9 +13,9 @@ import {
   factoryIsBigNumber as isBigNumber,
   type TypedFunction,
 } from '@danielsimonjr/mathts-core/factory-substrate';
-import { isNumber } from '../../utils/is.js';
+import { isNumber } from '../utils/is.js';
 import { DenseMatrix, lu, luSolve, matMul as _matMul } from '@danielsimonjr/mathts-matrix';
-import type { MathNumericType, MathArray, Matrix, Unit, BigNumber } from '../../types.js';
+import type { MathNumericType, MathArray, Matrix, Unit, BigNumber } from '../types.js';
 
 interface SolveODEDependencies {
   typed: TypedFunction;
