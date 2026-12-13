@@ -6,11 +6,11 @@
  * @packageDocumentation
  */
 import { mathTyped } from '@danielsimonjr/mathts-core';
-import { matrixVector, vectorResult, type OutputMatrix } from '../../shared/vector-transform.js';
+import { matrixVector, vectorResult, type OutputMatrix } from '../shared/vector-transform.js';
 import { vectorMatrixEntries, type VectorMatrix } from '@danielsimonjr/mathts-matrix/internal';
-import { nativeMatrixRows, type NativeMatrixInput } from '../../matrix/native-matrix-rows.js';
+import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 import { matMul, svd } from '@danielsimonjr/mathts-matrix';
-import { rankNearest } from '../ml/dbscan-knn.js';
+import { rankNearest } from '../native/ml/dbscan-knn.js';
 
 // =============================================================================
 // Bounding box
@@ -167,7 +167,7 @@ function neighborQuery(
 
 /**
  * Indices of the `k` nearest points to `query` (Euclidean distance,
- * nearest-first). Brute-force — see `../ml/dbscan-knn.ts` for the same
+ * nearest-first). Brute-force — see `../native/ml/dbscan-knn.ts` for the same
  * strategy used by the k-NN classifier/regressor.
  *
  * @example
@@ -195,4 +195,4 @@ function kdTreeRadiusValue(points: number[][], query: number[], r: number): numb
   return result;
 }
 
-export { setIsSuperset, setEqual, setDisjoint } from '../../typed/set.js';
+export { setIsSuperset, setEqual, setDisjoint } from '../typed/set.js';

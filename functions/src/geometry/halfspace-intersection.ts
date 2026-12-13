@@ -57,7 +57,7 @@
 
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import { type ScientificVector, vectorCoordinates } from '@danielsimonjr/mathts-matrix/internal';
-import { nativeMatrixRows, type NativeMatrixInput } from '../../matrix/native-matrix-rows.js';
+import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 import { convexHull } from './hull.js';
 
 /** Structured halfspace-intersection result (mirrors SciPy's vertex output). */
