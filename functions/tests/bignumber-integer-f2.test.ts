@@ -13,7 +13,7 @@ import { BridgeDenseMatrix, BridgeSparseMatrix } from '@danielsimonjr/mathts-mat
 /**
  * Batch F2 (#1164, #1097, #1096, #1137, #1093): integer functions of BigNumber, Fraction and
  * bigint arguments, through the public typed API. The expression-language rows (evaluate and
- * parse) are in `compat/tests/bignumber-integer-f2.test.ts`.
+ * parse) are in `compat/tests/bignumber/operations-and-dispatch/bignumber-integer-f2.test.ts`.
  *
  * Oracle: mathjs 15.2.0 for the shape and the error texts, Python 3 (`math.comb`, `math.gcd`,
  * exact integer arithmetic) for the values. Where mathjs breaks the Bezout identity

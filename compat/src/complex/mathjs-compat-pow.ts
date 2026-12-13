@@ -7,7 +7,7 @@
  * 1.5, -2.5, 7}^4: 12,610 of 194,481 results differ (Object.is on re and im), all at a
  * zero, infinite or NaN operand: 0^-1 is complex.js `(0, -Infinity)` and core
  * `(Infinity, 0)`; 0^2 is `(-0, 0)` vs `(0, 0)`; 0^-0.5 is `NaN` vs `Infinity`. The port
- * stays; `compat/tests/compat-pow-oracle-2669.test.ts` pins it to mathjs 15.3.0 and pins
+ * stays; `compat/tests/complex/compat-pow-oracle-2669.test.ts` pins it to mathjs 15.3.0 and pins
  * those native differences.
  */
 import { Complex } from '@danielsimonjr/mathts-core';

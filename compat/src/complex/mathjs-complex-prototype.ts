@@ -142,7 +142,7 @@ export class CompatComplexBase extends CoreComplex {
    * #2669 complex row: the core kernels of `abs`, `sign`, `sqrt`, `exp` and `log` keep
    * IEEE signed zeros and scale tiny parts; complex.js 2.4.2 (mathjs 15.3.0) does not
    * (`sqrt(-0)` is `-0`, `exp`/`log` of `x - 0i` give `+0i`, `abs(1e-300i)` is 0).
-   * Differs by design; pinned by `tests/complex-oracle-2669.test.ts`.
+   * Differs by design; pinned by `tests/complex/complex-oracle-2669.test.ts`.
    */
   override abs(): number {
     return hypotComplexJs(this.re, this.im);

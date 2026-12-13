@@ -25,8 +25,12 @@
       "paths": ["compat/docs/baseline", "functions/tests/native-parity/baseline"]
     },
     "bignumber": {
-      "reason": "compat's mathjs BigNumber adapters (instance, trig, foreign decimal) and core's BigNumber factory substrate share the BigNumber domain name in different packages.",
-      "paths": ["compat/src/bignumber", "core/src/factory-substrate/bignumber"]
+      "reason": "compat's mathjs BigNumber adapters (instance, trig, foreign decimal) and core's BigNumber factory substrate share the BigNumber domain name in different packages; compat/tests/bignumber mirrors compat/src/bignumber and holds its tests.",
+      "paths": [
+        "compat/src/bignumber",
+        "compat/tests/bignumber",
+        "core/src/factory-substrate/bignumber"
+      ]
     },
     "bitwise": {
       "reason": "Embedded help mirrors the factories and the WASM bridge adapts the same operations.",
@@ -41,9 +45,10 @@
       "paths": ["expression/src/embeddedDocs/function/combinatorics", "functions/src/combinatorics"]
     },
     "complex": {
-      "reason": "Embedded help mirrors the complex factories, and compat's mathjs Complex adapters group under the same domain name.",
+      "reason": "Embedded help mirrors the complex factories, and compat's mathjs Complex adapters group under the same domain name; compat/tests/complex mirrors compat/src/complex and holds its tests.",
       "paths": [
         "compat/src/complex",
+        "compat/tests/complex",
         "expression/src/embeddedDocs/function/complex",
         "functions/src/complex"
       ]
@@ -66,6 +71,10 @@
     "dense": {
       "reason": "Tests mirror the dense implementation.",
       "paths": ["matrix/src/types/dense", "matrix/tests/types/dense"]
+    },
+    "dispatch": {
+      "reason": "Tests mirror compat's mathjs dispatch implementation.",
+      "paths": ["compat/src/dispatch", "compat/tests/dispatch"]
     },
     "docs": {
       "reason": "Repository and compat documentation have a dedicated test suite.",
