@@ -13,7 +13,10 @@ import {
   type VectorMatrix,
 } from '@danielsimonjr/mathts-matrix/internal';
 import { matrixVector } from '../shared/vector-transform.js';
-import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
+import {
+  nativeMatrixRows,
+  type NativeMatrixInput,
+} from '../matrix-functions/native-matrix-rows.js';
 import { medianOf as median } from './robust-stats.js';
 
 type Vec = readonly number[] | Float64Array;

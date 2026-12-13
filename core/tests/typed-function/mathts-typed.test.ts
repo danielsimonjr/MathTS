@@ -1,6 +1,6 @@
 /**
  * typed-function integration tests
- * @module @danielsimonjr/mathts-core/tests/typed/mathts-typed
+ * @module @danielsimonjr/mathts-core/tests/typed-function/mathts-typed
  */
 
 import { describe, it, expect } from 'vitest';
@@ -13,7 +13,7 @@ import {
   isComplex,
   isFraction,
   isBigNumber,
-} from '../../src/typed/mathts-typed';
+} from '../../src/typed-function/mathts-typed';
 import { Complex } from '../../src/types/complex';
 import { Fraction } from '../../src/types/fraction';
 import { BigNumber } from '../../src/types/bignumber';

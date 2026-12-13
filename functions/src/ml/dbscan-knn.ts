@@ -10,7 +10,10 @@ import {
   type VectorMatrix,
 } from '@danielsimonjr/mathts-matrix/internal';
 import { matrixVector, vectorResult, type OutputMatrix } from '../shared/vector-transform.js';
-import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
+import {
+  nativeMatrixRows,
+  type NativeMatrixInput,
+} from '../matrix-functions/native-matrix-rows.js';
 /**
  * Density-based clustering (DBSCAN) + k-nearest-neighbour classifier/regressor
  * (Phase 3 Task 4 — ML primitives).

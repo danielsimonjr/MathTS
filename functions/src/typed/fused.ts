@@ -22,7 +22,7 @@ import {
   reduceNumbers,
   type GpuChainOptions,
   type GpuReduceOp,
-} from '../gpu/elementwise-gpu.js';
+} from '../gpu-kernels/elementwise-gpu.js';
 import { erfcScalar } from './special.js';
 
 /** Scalar implementation of every fusable op, for the JS fallback path. */

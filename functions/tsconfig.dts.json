@@ -8,8 +8,8 @@
     "src/index.ts",
     "src/subpath-evaluate.ts",
     "src/factories/internal.ts",
-    "src/matrix/dot-traversal.ts",
-    "src/matrix/kron-arrays.ts",
+    "src/matrix-functions/dot-traversal.ts",
+    "src/matrix-functions/kron-arrays.ts",
     "src/statistics/ordered-reductions.ts",
     "types/**/*.d.ts",
     "src/**/*.d.ts"

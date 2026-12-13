@@ -105,7 +105,7 @@ The functions tests exercise number kernels through factories, typed dispatch an
 
 **Why it isn't direct-tested:** hand-ported analogues of mathjs's own
 utilities. Exercised through the active `core/src/numeric/` (`BigNumber`,
-`Complex`, `Fraction`), `core/src/typed/`, and `core/src/factory/`
+`Complex`, `Fraction`), `core/src/typed-function/`, and `core/src/factory/`
 modules, which all have direct test files (`BigNumber.test.ts`,
 `Complex.test.ts`, `Fraction.test.ts`, `typed.test.ts`, etc.).
 

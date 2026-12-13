@@ -1,5 +1,5 @@
 import { Fraction } from '@danielsimonjr/mathts-core';
-import { partitionSelectInPlace } from '../matrix/partitionSelect.js';
+import { partitionSelectInPlace } from '../matrix-functions/partitionSelect.js';
 import { containsCollections, factory } from '@danielsimonjr/mathts-core/internal';
 import {
   type TypedFunction,

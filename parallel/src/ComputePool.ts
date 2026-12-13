@@ -39,7 +39,7 @@ import {
   leftShift as leftShiftOp,
   rightArithShift as rightArithShiftOp,
   rightLogShift as rightLogShiftOp,
-} from './ops/bitwise.js';
+} from './operations/bitwise.js';
 
 /**
  * Recognised kernel / operation names.
@@ -1815,7 +1815,7 @@ export class ComputePool {
   // Above the elementwise threshold these dispatch to the `Int32Array`-keyed
   // worker kernels in `@danielsimonjr/mathts-workerpool` (`bitwiseChunk`,
   // `bitwiseScalarChunk`, `bitwiseNotChunk`). Below threshold they fall back
-  // to the pure in-process drivers in `./ops/bitwise.ts`. The fallback path
+  // to the pure in-process drivers in `./operations/bitwise.ts`. The fallback path
   // uses those drivers verbatim so the algorithm lives in one place.
 
   /**

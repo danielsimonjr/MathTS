@@ -1,5 +1,5 @@
 /**
- * Direct unit tests for parallel/src/ops/bitwise.ts
+ * Direct unit tests for parallel/src/operations/bitwise.ts
  *
  * These tests import the in-process op functions directly so the CDG
  * coverage report counts the source file as tested. No ComputePool or
@@ -15,7 +15,7 @@ import {
   leftShift,
   rightArithShift,
   rightLogShift,
-} from '../src/ops/bitwise.js';
+} from '../src/operations/bitwise.js';
 
 // ---------------------------------------------------------------------------
 // Helpers

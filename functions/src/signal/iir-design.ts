@@ -17,7 +17,10 @@
  * convention, matching scipy's `ellipk`/`ellipj`).
  */
 import { NumericError } from '@danielsimonjr/mathts-core/internal';
-import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
+import {
+  nativeMatrixRows,
+  type NativeMatrixInput,
+} from '../matrix-functions/native-matrix-rows.js';
 import { mathTyped, Complex, isComplex } from '@danielsimonjr/mathts-core';
 import {
   analogToDigital,

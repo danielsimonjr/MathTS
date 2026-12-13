@@ -30,7 +30,10 @@
  */
 
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
-import { elementwiseChainGpuDispatch, type GpuElementwiseOp } from '../src/gpu/elementwise-gpu.js';
+import {
+  elementwiseChainGpuDispatch,
+  type GpuElementwiseOp,
+} from '../src/gpu-kernels/elementwise-gpu.js';
 import { elementwiseChainDispatch } from '../src/wasm/elementwise/wasm-bridge.js';
 import { wasmLoader } from '../src/wasm/WasmLoader.js';
 import { fuseUnaryChainAsync } from '../src/typed/fused.js';

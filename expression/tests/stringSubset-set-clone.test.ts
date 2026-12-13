@@ -3,7 +3,7 @@
  *
  * Independent literals: expected strings and error messages are written out,
  * not read back from the implementation. Covers the former `_setSubstring`
- * contract (origin/main functions/src/matrix/subset.ts) which this merge
+ * contract (origin/main functions/src/matrix-functions/subset.ts) which this merge
  * delegates to expression setStringSubset.
  */
 import { describe, it, expect } from 'vitest';

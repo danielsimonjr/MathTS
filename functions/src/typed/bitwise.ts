@@ -6,7 +6,7 @@ import { rejectBigNumberShift } from '../bitwise/rightLogShift.js';
  * dispatch. Supports `number`, `BigNumber`, `bigint`, and `Int32Array`.
  *
  * Every Int32Array signature in this file is synchronous and returns a new Int32Array.
- * The loops are the in-process drivers of `@danielsimonjr/mathts-parallel` (`ops/bitwise.ts`).
+ * The loops are the in-process drivers of `@danielsimonjr/mathts-parallel` (`operations/bitwise.ts`).
  * A length mismatch throws RangeError.
  *
  * BigNumber bitwise semantics: a finite integer operand goes through native `bigint`,

@@ -2,7 +2,7 @@
  * Supplementary typed-function integration tests targeting previously-uncovered
  * code: WASM init helpers, conversion convert() callbacks, duck-typed guards
  * (isUnit/isMatrix/isDenseMatrix/isSparseMatrix), and TypeRegistry methods.
- * @module @danielsimonjr/mathts-core/tests/typed/mathts-typed-coverage
+ * @module @danielsimonjr/mathts-core/tests/typed-function/mathts-typed-coverage
  */
 
 import { describe, it, expect } from 'vitest';
@@ -16,7 +16,7 @@ import {
   MATHTS_CONVERSIONS,
   TypeRegistry,
   type ConversionDef,
-} from '../../src/typed/mathts-typed';
+} from '../../src/typed-function/mathts-typed';
 import { Complex } from '../../src/types/complex';
 import { Fraction } from '../../src/types/fraction';
 import { BigNumber } from '../../src/types/bignumber';

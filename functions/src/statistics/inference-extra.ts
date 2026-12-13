@@ -10,7 +10,10 @@
  * by `statsmodels.stats.multitest.multipletests`.
  */
 import { optionalVectorTransform } from '../shared/vector-transform.js';
-import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
+import {
+  nativeMatrixRows,
+  type NativeMatrixInput,
+} from '../matrix-functions/native-matrix-rows.js';
 import { chiSquaredSF } from './distribution-functions.js';
 
 /** Result of {@link chi2Contingency}. */

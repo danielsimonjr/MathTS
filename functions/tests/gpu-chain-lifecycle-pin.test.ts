@@ -142,7 +142,7 @@ import {
   elementwiseChainReduceGpuDispatch,
   resetGpuElementwise,
   type GpuReduceOp,
-} from '../src/gpu/elementwise-gpu.js';
+} from '../src/gpu-kernels/elementwise-gpu.js';
 import { enableGpu, disableGpu, GPU_MIN_ELEMENTS } from '@danielsimonjr/mathts-gpu';
 
 const N = GPU_MIN_ELEMENTS;

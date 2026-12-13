@@ -7,7 +7,10 @@
  * @packageDocumentation
  */
 
-import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
+import {
+  nativeMatrixRows,
+  type NativeMatrixInput,
+} from '../matrix-functions/native-matrix-rows.js';
 import { lfilter, realPolyMul } from './filter-design.js';
 import type { ComplexNumber } from './fft.js';
 import {

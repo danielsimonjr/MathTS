@@ -1,4 +1,4 @@
-import { scaledDiagonalProduct } from '../algebra/diagonal-product';
+import { scaledDiagonalProduct } from '../matrix-kernels/diagonal-product';
 
 /**
  * Polynomial algebra — AssemblyScript fallback.

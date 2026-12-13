@@ -105,7 +105,11 @@ active graph reachable from `functions/src/index.ts`:
 | Activated mathjs factories | `functions/src/<category>/` | Active, exported |
 
 The mathjs-derived factories are wired into the graph via
-`functions/src/factories/index.ts`. They are edited like any other source.
+`functions/src/factories/index.ts`. Matrix and unit factories live in
+`functions/src/matrix-functions/` and `functions/src/unit-functions/`.
+Core adapts typed-function in `core/src/typed-function/`. The expression
+package exports `createParser` from `expression/src/parser-factory/parser.ts`.
+
 Clone-merge batch 4 (Sprint 2R) shares internals across those factories without
 changing public names: `mapSlices` calls core `_switch`; `matrixFromColumns` /
 `matrixFromRows` share `matrixFromVectorList` and `vectorLength`; factory `max` /

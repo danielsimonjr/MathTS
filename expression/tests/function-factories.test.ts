@@ -1,9 +1,9 @@
 import { describe, it, expect } from 'vitest';
-import { createParser } from '../src/function/parser.js';
+import { createParser } from '../src/parser-factory/parser.js';
 
 /**
  * `createParser` is the one surviving mathjs-style factory in
- * `expression/src/function/` — it is wired into the package index and consumed
+ * `expression/src/parser-factory/` — it is wired into the package index and consumed
  * by the live `Parser` class. Its former siblings `createCompile`,
  * `createEvaluate`, and `createHelp` were superseded, mathjs-lineage duplicates
  * of the active `compiler/compile.ts`, `evaluator/evaluate.ts`, and `Help.ts`
@@ -58,7 +58,7 @@ function makeTyped() {
   };
 }
 
-describe('function/parser factory', () => {
+describe('parser-factory/parser factory', () => {
   const typed = makeTyped();
 
   it('creates a new Parser instance via the no-arg signature', () => {

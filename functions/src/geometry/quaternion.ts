@@ -5,7 +5,10 @@ import {
   unaryVectorTransform,
   binaryVectorTransform,
 } from '../shared/vector-transform.js';
-import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
+import {
+  nativeMatrixRows,
+  type NativeMatrixInput,
+} from '../matrix-functions/native-matrix-rows.js';
 import { vectorMatrixEntries, type VectorMatrix } from '@danielsimonjr/mathts-matrix/internal';
 import { mathTyped, SQUARES_SAFE_MIN } from '@danielsimonjr/mathts-core';
 /**

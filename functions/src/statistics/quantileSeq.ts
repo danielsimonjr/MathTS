@@ -1,5 +1,5 @@
 import { Fraction, isFraction } from '@danielsimonjr/mathts-core';
-import { partitionSelectInPlace } from '../matrix/partitionSelect.js';
+import { partitionSelectInPlace } from '../matrix-functions/partitionSelect.js';
 import { flatten, factory, isNumber } from '@danielsimonjr/mathts-core/internal';
 import {
   factoryIsBigNumber as isBigNumber,

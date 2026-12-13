@@ -1091,7 +1091,7 @@ export class MathWorkerPool {
    * the binary op is computed in-process; otherwise chunks are distributed
    * to `bitwiseChunk` worker kernels.
    *
-   * Op codes correspond to the seven `parallel/src/ops/bitwise.ts` exports:
+   * Op codes correspond to the seven `parallel/src/operations/bitwise.ts` exports:
    * `'bitAnd' | 'bitOr' | 'bitXor' | 'leftShift' | 'rightArithShift' |
    * 'rightLogShift'`.
    */

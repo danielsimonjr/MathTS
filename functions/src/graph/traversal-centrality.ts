@@ -2,7 +2,10 @@ import { mathTyped } from '@danielsimonjr/mathts-core';
 import { matrixVector, matrixResult, type OutputMatrix } from '../shared/vector-transform.js';
 import type { VectorMatrix } from '@danielsimonjr/mathts-matrix/internal';
 import { vertexStatistic } from './vertex-results.js';
-import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
+import {
+  nativeMatrixRows,
+  type NativeMatrixInput,
+} from '../matrix-functions/native-matrix-rows.js';
 /**
  * Graph Traversal, All-Pairs Shortest Paths, and Distance-Based Centrality
  *

@@ -310,7 +310,7 @@ Dispatch is **measured per operation**, not a single JS → WASM → worker ladd
   keeps most kernels on JS even when loaded.
 - **WebGPU**: explicit `gpuMatmul` et al. (size gate 65,536, no `enableGpu()`);
   fused element-wise after `enableGpu()` at `GPU_MIN_ELEMENTS` (65,536); GPU FFT
-  at 262,144 (`FFT_GPU_MIN_ELEMENTS` in `functions/src/gpu/fft-gpu.ts`).
+  at 262,144 (`FFT_GPU_MIN_ELEMENTS` in `functions/src/gpu-kernels/fft-gpu.ts`).
 
 `ComputePool.shouldParallelize(n, op?)` resolves per-op thresholds via `thresholdByOp`.
 

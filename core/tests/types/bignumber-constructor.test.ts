@@ -5,7 +5,7 @@
 
 import { describe, it, expect, beforeEach } from 'vitest';
 import { BigNumber, bignumber, isBigNumber } from '../../src/types/bignumber.js';
-import { mathTyped } from '../../src/typed/mathts-typed.js';
+import { mathTyped } from '../../src/typed-function/mathts-typed.js';
 
 describe('BigNumber public construction (#714)', () => {
   beforeEach(() => {

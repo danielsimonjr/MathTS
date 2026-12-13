@@ -22,7 +22,10 @@ import {
   pow2ScaleExponent,
   type Matrix as FactoryMatrix,
 } from '@danielsimonjr/mathts-core/internal';
-import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
+import {
+  nativeMatrixRows,
+  type NativeMatrixInput,
+} from '../matrix-functions/native-matrix-rows.js';
 import {
   decompositionInputToNestedArray,
   isTypedScalar,

@@ -116,7 +116,7 @@ Only reset when all caller-owned pointers and `Complex` handles from that heap a
 
 ### Dense decompositions (AS exports)
 
-From `algebra/decomposition.ts` (used by matrix `WASMBackend` tests, not public
+From `matrix-kernels/decomposition.ts` (used by matrix `WASMBackend` tests, not public
 `lu()`/`qr()` in JS):
 
 - `matrix_lu_decompose`, `matrix_qr_decompose`, `matrix_cholesky`,
@@ -132,7 +132,7 @@ matrix does not — it pools buffers.
 assembly/
 ├── src/
 │   ├── index.ts              # AS export surface
-│   ├── algebra/decomposition.ts
+│   ├── matrix-kernels/decomposition.ts
 │   ├── elementwise.ts, heap.ts, poly.ts, signal.ts, sort.ts, special.ts, tridiag.ts
 │   ├── types/complex.ts
 │   └── ops/                  # scalar, array, matrix, complex-ops, fft, …

@@ -15,7 +15,10 @@
  * @packageDocumentation
  */
 
-import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
+import {
+  nativeMatrixRows,
+  type NativeMatrixInput,
+} from '../matrix-functions/native-matrix-rows.js';
 import { delaunayTriangulation } from '../typed/geometry.js';
 
 /** Structured Delaunay result (mirrors `scipy.spatial.Delaunay`). */

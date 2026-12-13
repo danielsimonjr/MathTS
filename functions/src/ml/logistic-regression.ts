@@ -7,7 +7,10 @@
  */
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import { vectorCoordinates, type ScientificVector } from '@danielsimonjr/mathts-matrix/internal';
-import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
+import {
+  nativeMatrixRows,
+  type NativeMatrixInput,
+} from '../matrix-functions/native-matrix-rows.js';
 import { linsolve } from '../typed/numeric.js';
 
 /** Options for `logisticRegression`. */
