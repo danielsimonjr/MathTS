@@ -51,15 +51,10 @@ closed sprint cycles).
 - [2026-11-26-mathjs-full-suite-plan.md](plans/2026-11-26-mathjs-full-suite-plan.md)
 - [2026-11-26-wasm-workpool-webgpu-optimization-plan.md](plans/2026-11-26-wasm-workpool-webgpu-optimization-plan.md)
 - [2026-12-02-native-mathjs-parity-release-reference.md](plans/2026-12-02-native-mathjs-parity-release-reference.md)
-
-## superpowers-plans/ — agent execution notes
-
-One-off execution runs that have shipped (integration, WASM optimization).
-
-- [2026-04-03-fix-all-preexisting-issues.md](superpowers-plans/2026-04-03-fix-all-preexisting-issues.md)
-- [2026-04-03-integration-plan.md](superpowers-plans/2026-04-03-integration-plan.md)
-- [2026-04-03-remaining-integration.md](superpowers-plans/2026-04-03-remaining-integration.md)
-- [2026-04-10-wasm-optimization.md](superpowers-plans/2026-04-10-wasm-optimization.md)
+- [2026-04-03-fix-all-preexisting-issues.md](plans/2026-04-03-fix-all-preexisting-issues.md)
+- [2026-04-03-integration-plan.md](plans/2026-04-03-integration-plan.md)
+- [2026-04-03-remaining-integration.md](plans/2026-04-03-remaining-integration.md)
+- [2026-04-10-wasm-optimization.md](plans/2026-04-10-wasm-optimization.md)
 
 ## refactoring/ — completed refactoring reports
 

@@ -312,9 +312,8 @@ most work is landed or superseded by `docs/roadmap/` and package changelogs.
 Completed/superseded work, moved out of the active tree. See
 [archive/README.md](archive/README.md).
 
-| Folder                                                   | Contents                                               |
-| -------------------------------------------------------- | ------------------------------------------------------ |
-| [archive/plans/](archive/plans/)                         | 39 historical designs and plans.                       |
-| [archive/superpowers-plans/](archive/superpowers-plans/) | 4 agent execution-note plans (2026-04).                |
-| [archive/refactoring/](archive/refactoring/)             | 10 refactoring documents and 2 candidate data files.   |
-| [archive/sprints/](archive/sprints/)                     | 50 sprint TODO JSON files (Phases 1–10, all complete). |
+| Folder                                       | Contents                                               |
+| -------------------------------------------- | ------------------------------------------------------ |
+| [archive/plans/](archive/plans/)             | 43 historical designs and plans.                       |
+| [archive/refactoring/](archive/refactoring/) | 10 refactoring documents and 2 candidate data files.   |
+| [archive/sprints/](archive/sprints/)         | 50 sprint TODO JSON files (Phases 1–10, all complete). |
