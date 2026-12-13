@@ -20,7 +20,7 @@ import { rejectBigNumberShift } from '../bitwise/rightLogShift.js';
 
 import { collectionBinaryRows } from './collection-binary.js';
 import { mathTyped, BigNumber } from '@danielsimonjr/mathts-core';
-import { mapEachLeaf } from './f64-kernels.js';
+import { mapEachLeaf } from '@danielsimonjr/mathts-matrix/internal';
 import {
   bitAnd as bitAndOp,
   bitOr as bitOrOp,

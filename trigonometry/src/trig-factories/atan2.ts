@@ -10,7 +10,7 @@ import {
   type AlgorithmFunction,
   type BigNumberInstance as BigNumber,
 } from '@danielsimonjr/mathts-core/factory-substrate';
-import type { Matrix } from '../types.js';
+import type { Matrix } from '@danielsimonjr/mathts-core/internal';
 
 // Type definitions for atan2
 interface BigNumberConstructor {

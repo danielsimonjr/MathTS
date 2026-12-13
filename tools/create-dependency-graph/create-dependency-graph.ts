@@ -2756,7 +2756,7 @@ function generatePackageDependencySection(
 /**
  * WASM-accelerator ↔ function pairing analysis.
  *
- * Scans the `functions` package's public typed API (`functions/src/typed/*.ts`)
+ * Scans the `functions` package's public typed API (`functions/src/typed/*.ts` and `trigonometry/src/trigonometry.ts`)
  * and determines, per `mathTyped` export, whether it routes to a WASM bridge
  * (a `*Dispatch` call inside its definition) or runs pure-JS. This makes the
  * "which functions are WASM-accelerated" map a generated artifact instead of a
@@ -3024,6 +3024,16 @@ function probeWasmBinary(rootDir: string): WasmBinaryProbe | null {
   };
 }
 
+/** Typed implementations exported by the functions host, including standalone domains. */
+function typedSources(rootDir: string, typedDir: string): string[] {
+  const files = readDirSorted(typedDir)
+    .filter((name) => name.endsWith('.ts'))
+    .map((name) => join(typedDir, name));
+  const trig = join(rootDir, 'trigonometry', 'src', 'trigonometry.ts');
+  if (existsSync(trig)) files.push(trig);
+  return files;
+}
+
 function analyzeWasmPairing(rootDir: string): WasmPairing | null {
   const candidates = [join(rootDir, 'functions', 'src', 'typed'), join(rootDir, 'src', 'typed')];
   const typedDir = candidates.find((d) => existsSync(d));
@@ -3042,9 +3052,9 @@ function analyzeWasmPairing(rootDir: string): WasmPairing | null {
   const jsOnly: string[] = [];
   const byFile: Record<string, { wasm: number; parallel: number; jsOnly: number }> = {};
 
-  for (const fname of readDirSorted(typedDir)) {
-    if (!fname.endsWith('.ts')) continue;
-    const src = readFileSync(join(typedDir, fname), 'utf-8');
+  for (const path of typedSources(rootDir, typedDir)) {
+    const fname = basename(path);
+    const src = readFileSync(path, 'utf-8');
     const re = /export const (\w+) = mathTyped\(\s*'\w+'\s*,\s*\{/g;
     let m: RegExpExecArray | null;
     while ((m = re.exec(src)) !== null) {
@@ -3119,7 +3129,7 @@ function analyzeWasmPairing(rootDir: string): WasmPairing | null {
 function generateWasmPairingMarkdown(p: WasmPairing): string {
   let md = '# WASM Accelerator ↔ Function Pairing\n\n';
   md += `**Generated**: ${p.generated} (by tools/create-dependency-graph)\n\n`;
-  md += `Per public \`mathTyped\` function in \`functions/src/typed/\`, its acceleration `;
+  md += `Per public \`mathTyped\` function exported by the host, its acceleration `;
   md += `routing: **wasm** (a \`*Dispatch\` bridge), **parallel** (worker pool via `;
   md += `\`computePool\`/\`shouldParallelize\`), or **js-only**. WASM engages for `;
   md += `\`Float64Array\` inputs above threshold; the functions dispatch is AS → JS.\n\n`;
@@ -3182,7 +3192,7 @@ function generateWasmPairingMarkdown(p: WasmPairing): string {
  * WebGPU accelerator ↔ function pairing analysis.
  *
  * The GPU analog of {@link analyzeWasmPairing}. Scans the SAME public typed API
- * (`functions/src/typed/*.ts`) for a WebGPU-routing marker — a `*GpuDispatch`
+ * (`functions/src/typed/*.ts` and `trigonometry/src/trigonometry.ts`) for a WebGPU-routing marker — a `*GpuDispatch`
  * bridge (mirroring the `*Dispatch` WASM convention) or a GPU pool/backend
  * reference (`gpuPool` / `getGlobalGPUBackend` / `GPUBackend`).
  *
@@ -3248,9 +3258,9 @@ function analyzeWebGPUPairing(rootDir: string): WebGPUPairing | null {
   const gpuDispatchRe = /\b\w+GpuDispatch\b/g;
   const gpuRefRe = /\b(?:gpuPool|getGlobalGPUBackend|GPUBackend|gpuMatrixBackend|getGpuDevice)\b/;
 
-  for (const fname of readDirSorted(typedDir)) {
-    if (!fname.endsWith('.ts')) continue;
-    const src = readFileSync(join(typedDir, fname), 'utf-8');
+  for (const path of typedSources(rootDir, typedDir)) {
+    const fname = basename(path);
+    const src = readFileSync(path, 'utf-8');
     const re = /export const (\w+) = mathTyped\(\s*'\w+'\s*,\s*\{/g;
     let m: RegExpExecArray | null;
     while ((m = re.exec(src)) !== null) {
@@ -3456,7 +3466,7 @@ function generateWebGPUPairingMarkdown(p: WebGPUPairing): string {
  * Parallel (worker-pool) ↔ function pairing analysis.
  *
  * The parallel analog of {@link analyzeWasmPairing}. Scans the `functions`
- * package's public typed API (`functions/src/typed/*.ts`) and determines, per
+ * package's public typed API (`functions/src/typed/*.ts` and `trigonometry/src/trigonometry.ts`) and determines, per
  * `mathTyped` export, whether it dispatches to the worker pool — via a
  * `computePool.<op>()` call (a named op with a tunable threshold) or a generic
  * kernel path (`applyKernel` / `mapArray` / a bare `parallel*` helper / a
@@ -3607,9 +3617,9 @@ function analyzeParallelPairing(rootDir: string): ParallelPairing | null {
   const byFile: Record<string, { effective: number; disabled: number; none: number }> = {};
   const opUsers = new Map<string, Set<string>>();
 
-  for (const fname of readDirSorted(typedDir)) {
-    if (!fname.endsWith('.ts')) continue;
-    const src = readFileSync(join(typedDir, fname), 'utf-8');
+  for (const path of typedSources(rootDir, typedDir)) {
+    const fname = basename(path);
+    const src = readFileSync(path, 'utf-8');
     const re = /export const (\w+) = mathTyped\(\s*'\w+'\s*,\s*\{/g;
     let m: RegExpExecArray | null;
     while ((m = re.exec(src)) !== null) {
@@ -3705,7 +3715,7 @@ function analyzeParallelPairing(rootDir: string): ParallelPairing | null {
 function generateParallelPairingMarkdown(p: ParallelPairing): string {
   let md = '# Parallel (Worker-Pool) ↔ Function Pairing\n\n';
   md += `**Generated**: ${p.generated} (by tools/create-dependency-graph)\n\n`;
-  md += `Per public \`mathTyped\` function in \`functions/src/typed/\`, its worker-pool `;
+  md += `Per public \`mathTyped\` function exported by the host, its worker-pool `;
   md += `routing: a **named op** (\`computePool.<op>()\`, which consults a tunable threshold) `;
   md += `or a **generic kernel** path (\`applyKernel\`/\`mapArray\`/\`shouldParallelize\`/a bare `;
   md += `\`parallel*\` helper — gated by the global \`thresholdElements\`). A function counts as `;

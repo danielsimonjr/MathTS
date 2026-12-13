@@ -44,7 +44,7 @@ import {
   subtract,
   tanh,
 } from '../../typed/arithmetic.js';
-import { atan, cos, sin, tan } from '../../typed/trigonometry.js';
+import { atan, cos, sin, tan } from '@danielsimonjr/mathts-trigonometry';
 
 /** Scope for {@link evaluateScalar}. Caller bindings win over literal names. */
 export type ScalarScope = Readonly<Record<string, number>>;

@@ -8,7 +8,7 @@ import {
   bitXor as bitXorBigNumber,
 } from '@danielsimonjr/mathts-core/factory-substrate';
 import * as f from '../src/index.js';
-import { BridgeDenseMatrix, BridgeSparseMatrix } from '../src/shared/matrix-bridge.js';
+import { BridgeDenseMatrix, BridgeSparseMatrix } from '@danielsimonjr/mathts-matrix/internal';
 
 /**
  * Batch F2 (#1164, #1097, #1096, #1137, #1093): integer functions of BigNumber, Fraction and

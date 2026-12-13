@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 
 import { schur, lup, qr, slu, sparse, matrix } from '../src/factories/index.js';
-import { BridgeDenseMatrix } from '../src/shared/matrix-bridge.js';
+import { BridgeDenseMatrix } from '@danielsimonjr/mathts-matrix/internal';
 
 /**
  * External-oracle pins for the four **factory-layer** decompositions

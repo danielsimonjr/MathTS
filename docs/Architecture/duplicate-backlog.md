@@ -119,7 +119,7 @@ follow-up slice. No behavior change expected — verify against the matrix-layer
 Names: `sinh`, `cosh`, `tanh`, `asinh`, `acosh`, `atanh`, `cbrt`, `log2`, `log10`, `log1p`, `expm1`, `sign`.
 
 The established Bucket-C pattern: `core/src/number.ts` (and `core/src/arithmetic/scalar.ts`) own the
-**hot `number` primitive** (kept inline for V8 inlining), and `functions/src/typed/{arithmetic,trigonometry}.ts`
+**hot `number` primitive** (kept inline for V8 inlining), and `functions/src/typed/arithmetic.ts and trigonometry/src/trigonometry.ts`
 register a `mathTyped` dispatch that handles the **rich types** (`BigNumber`/`Complex`/`Fraction`) and should
 delegate the `number` case to the core primitive. This is the same temperature-split already applied to
 `round`/`pow`/`equal` (Bucket C slice 1, which fixed 3 real BigNumber bugs). **Disposition:** delegate the

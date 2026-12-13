@@ -49,7 +49,7 @@ import {
   sparseToArray,
   type SparseLike,
 } from '../shared/number-matrix.js';
-import { denseOfSize, sparseOfSize } from '../shared/matrix-bridge.js';
+import { denseOfSize, sparseOfSize } from '@danielsimonjr/mathts-matrix/internal';
 
 // =============================================================================
 // AssemblyScript-Compatible Type Aliases

@@ -30,7 +30,7 @@ import {
   subtract,
   zeros,
 } from '../src/index.js';
-import { BridgeSparseMatrix } from '../src/shared/matrix-bridge.js';
+import { BridgeSparseMatrix } from '@danielsimonjr/mathts-matrix/internal';
 
 type Bin = (a: unknown, b: unknown) => unknown;
 type Boxed = { size(): number[]; toArray(): unknown; storage?: () => string };
@@ -216,23 +216,20 @@ describe('S8 the class guard: one constructor, no size read from the result data
     readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
       e.isDirectory() ? walk(join(dir, e.name)) : e.name.endsWith('.ts') ? [join(dir, e.name)] : []
     );
-  const files = ['functions/src', 'compat/src'].flatMap((d) => walk(join(root, d)));
+  const files = ['functions/src', 'compat/src', 'matrix/src'].flatMap((d) => walk(join(root, d)));
   const rel = (file: string) => relative(root, file).split(sep).join('/');
   // Allowed: matrix-bridge.ts defines the boxed class and the one constructor (`denseOfSize`);
   // scope.ts holds `createDenseMatrix`, the constructor that the mathjs factories call with their
   // own `{ data, size }` storage object.
-  const allowed = new Set([
-    'functions/src/shared/matrix-bridge.ts',
-    'functions/src/shared/scope.ts',
-  ]);
-  it('no file under functions/src or compat/src but the two allowed calls `new BridgeDenseMatrix(`', () => {
+  const allowed = new Set(['matrix/src/matrix-bridge.ts', 'functions/src/shared/scope.ts']);
+  it('no file under functions/src, matrix/src or compat/src but the two allowed calls `new BridgeDenseMatrix(`', () => {
     const hits = files
       .filter((file) => readFileSync(file, 'utf8').includes('new BridgeDenseMatrix('))
       .map(rel)
       .filter((name) => !allowed.has(name));
     expect(hits).toEqual([]);
   });
-  it('no file under functions/src or compat/src passes arraySize(...) as the size of a result', () => {
+  it('no file under functions/src, matrix/src or compat/src passes arraySize(...) as the size of a result', () => {
     const call = new RegExp(String.raw`(denseOfSize|sparseOfSize)\([^;]*?arraySize\(`, 's');
     const hits = files.filter((file) => call.test(readFileSync(file, 'utf8'))).map(rel);
     expect(hits).toEqual([]);

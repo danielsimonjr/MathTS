@@ -21,7 +21,7 @@ import { isDenseMatrix, isSparseMatrix } from '@danielsimonjr/mathts-matrix';
 import { isNumberMatrix } from '../shared/number-matrix.js';
 import { matrixResult } from '../shared/vector-transform.js';
 import { flatten as flattenArray } from '@danielsimonjr/mathts-core/internal';
-import { denseOfSize } from '../shared/matrix-bridge.js';
+import { denseOfSize } from '@danielsimonjr/mathts-matrix/internal';
 import { compareNatural } from './relational.js';
 
 // =============================================================================

@@ -11,7 +11,7 @@
 import { describe, it, expect } from 'vitest';
 import { qrPivoted } from '@danielsimonjr/mathts-matrix';
 import * as functionsNs from '../src/index.js';
-import { BridgeDenseMatrix } from '../src/shared/matrix-bridge.js';
+import { BridgeDenseMatrix } from '@danielsimonjr/mathts-matrix/internal';
 
 // qrPivoted is owned by matrix (functions stopped re-exporting it, #2682).
 const math = { ...functionsNs, qrPivoted };

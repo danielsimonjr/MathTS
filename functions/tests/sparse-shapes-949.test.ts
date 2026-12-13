@@ -6,8 +6,11 @@ import * as factories from '@danielsimonjr/mathts-functions/internal/factories';
 import { SparseMatrix, DenseMatrix } from '@danielsimonjr/mathts-matrix';
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import { factoryScope } from '../src/shared/scope.js';
-import { BridgeSparseMatrix } from '../src/shared/matrix-bridge.js';
-import { adaptSparse, cscToPublic } from '../src/shared/sparse-adapter.js';
+import {
+  BridgeSparseMatrix,
+  adaptSparse,
+  cscToPublic,
+} from '@danielsimonjr/mathts-matrix/internal';
 import '../src/factories/index.js';
 
 type Fn = ((...a: unknown[]) => unknown) & { signatures?: Record<string, unknown> };

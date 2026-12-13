@@ -29,7 +29,11 @@
  * @packageDocumentation
  */
 
-import { boxForScalarConversion } from '../shared/sparse-adapter.js';
+import {
+  boxForScalarConversion,
+  denseOfSize,
+  sparseOfSize,
+} from '@danielsimonjr/mathts-matrix/internal';
 import {
   bigintToNumber,
   DimensionError,
@@ -54,7 +58,6 @@ import { assertAllocSize, assertLoopOrder, dimensionNumber } from '../utils/limi
 import { binomialBigInt, rangeProductBigInt } from '../probability/bigint-binomial.js';
 import { binomialLoop, roundedLoop } from '../probability/rounded-loop.js';
 import { activeRng, seedProcessRng } from '../probability/util/live-rng.js';
-import { denseOfSize, sparseOfSize } from '../shared/matrix-bridge.js';
 import {
   DenseMatrix,
   SparseMatrix,

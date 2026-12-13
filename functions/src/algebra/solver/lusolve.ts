@@ -27,7 +27,7 @@ import {
   nonSquareSolveError,
 } from './utils/solveValidation.js';
 import { csIpvec } from '../sparse/csIpvec.js';
-import { BridgeSparseMatrix } from '../../shared/matrix-bridge.js';
+import { BridgeSparseMatrix } from '@danielsimonjr/mathts-matrix/internal';
 import { LUSOLVE_SINGULAR_MESSAGE } from './pivot-tolerance.js';
 import {
   validatePackedUpperTriangularPivots,

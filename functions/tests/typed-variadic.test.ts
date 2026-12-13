@@ -11,7 +11,7 @@
  */
 import { describe, it, expect } from 'vitest';
 import { add, multiply, min, max } from '../src/typed/arithmetic.js';
-import { hypot } from '../src/typed/trigonometry.js';
+import { hypot } from '@danielsimonjr/mathts-trigonometry';
 
 describe('variadic add', () => {
   it('add(1, 2) returns the number 3', () => {

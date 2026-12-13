@@ -3487,6 +3487,107 @@
       "adaptSparseElementwiseBinary": {
         "kind": "function"
       }
+    },
+    "./internal": {
+      "BinaryFn": {
+        "kind": "type"
+      },
+      "BridgeDenseMatrix": {
+        "kind": "function"
+      },
+      "BridgeSparseMatrix": {
+        "kind": "function"
+      },
+      "ElementwiseLeaf": {
+        "kind": "type"
+      },
+      "MAX_ALLOC_ELEMENTS": {
+        "kind": "number"
+      },
+      "NumberTypedArray": {
+        "kind": "type"
+      },
+      "UnaryRealSpec": {
+        "kind": "type"
+      },
+      "WASM_ELEMENTWISE_OPS": {
+        "kind": "object"
+      },
+      "WasmElementwiseOp": {
+        "kind": "type"
+      },
+      "acceptsMatrix": {
+        "kind": "function"
+      },
+      "adaptSparse": {
+        "kind": "function"
+      },
+      "assertAllocSize": {
+        "kind": "function"
+      },
+      "binaryRows": {
+        "kind": "function"
+      },
+      "boxForScalarConversion": {
+        "kind": "function"
+      },
+      "boxedOfNative": {
+        "kind": "function"
+      },
+      "collectionSize": {
+        "kind": "function"
+      },
+      "createMatrixBridge": {
+        "kind": "function"
+      },
+      "cscToPublic": {
+        "kind": "function"
+      },
+      "csrToCsc": {
+        "kind": "function"
+      },
+      "denseOfSize": {
+        "kind": "function"
+      },
+      "denseToPublic": {
+        "kind": "function"
+      },
+      "f64Unary": {
+        "kind": "function"
+      },
+      "f64UnaryDispatched": {
+        "kind": "function"
+      },
+      "factoryMatrix": {
+        "kind": "function"
+      },
+      "factoryTyped": {
+        "kind": "function"
+      },
+      "fractionAsNumberRow": {
+        "kind": "function"
+      },
+      "isNumberMatrix": {
+        "kind": "function"
+      },
+      "isStructuralZero": {
+        "kind": "function"
+      },
+      "mapEachLeaf": {
+        "kind": "function"
+      },
+      "mapEachLeafOfSecond": {
+        "kind": "function"
+      },
+      "registerUnaryDispatch": {
+        "kind": "function"
+      },
+      "sparseOfSize": {
+        "kind": "function"
+      },
+      "unaryCollection": {
+        "kind": "function"
+      }
     }
   },
   "@danielsimonjr/mathts-tensor": {
@@ -11109,6 +11210,239 @@
         "kind": "function"
       },
       "csc": {
+        "kind": "function"
+      },
+      "hypot": {
+        "kind": "function"
+      },
+      "sec": {
+        "kind": "function"
+      },
+      "sin": {
+        "kind": "function"
+      },
+      "tan": {
+        "kind": "function"
+      },
+      "toDegrees": {
+        "kind": "function"
+      },
+      "toRadians": {
+        "kind": "function"
+      },
+      "typedTrigonometry": {
+        "kind": "object"
+      }
+    },
+    "./internal": {
+      "AcosCallable": {
+        "kind": "type"
+      },
+      "AcoshCallable": {
+        "kind": "type"
+      },
+      "AcotCallable": {
+        "kind": "type"
+      },
+      "AcscCallable": {
+        "kind": "type"
+      },
+      "AsecCallable": {
+        "kind": "type"
+      },
+      "AsinCallable": {
+        "kind": "type"
+      },
+      "AsinhCallable": {
+        "kind": "type"
+      },
+      "AtanCallable": {
+        "kind": "type"
+      },
+      "AtanhCallable": {
+        "kind": "type"
+      },
+      "CosCallable": {
+        "kind": "type"
+      },
+      "CotCallable": {
+        "kind": "type"
+      },
+      "CscCallable": {
+        "kind": "type"
+      },
+      "PublicAcos": {
+        "kind": "type"
+      },
+      "PublicAcosh": {
+        "kind": "type"
+      },
+      "PublicAcot": {
+        "kind": "type"
+      },
+      "PublicAcsc": {
+        "kind": "type"
+      },
+      "PublicAsec": {
+        "kind": "type"
+      },
+      "PublicAsin": {
+        "kind": "type"
+      },
+      "PublicAsinh": {
+        "kind": "type"
+      },
+      "PublicAtan": {
+        "kind": "type"
+      },
+      "PublicAtanh": {
+        "kind": "type"
+      },
+      "PublicCos": {
+        "kind": "type"
+      },
+      "PublicCot": {
+        "kind": "type"
+      },
+      "PublicCsc": {
+        "kind": "type"
+      },
+      "PublicSec": {
+        "kind": "type"
+      },
+      "PublicSin": {
+        "kind": "type"
+      },
+      "PublicTan": {
+        "kind": "type"
+      },
+      "SecCallable": {
+        "kind": "type"
+      },
+      "SinCallable": {
+        "kind": "type"
+      },
+      "TanCallable": {
+        "kind": "type"
+      },
+      "acos": {
+        "kind": "function"
+      },
+      "acosh": {
+        "kind": "function"
+      },
+      "acot": {
+        "kind": "function"
+      },
+      "acsc": {
+        "kind": "function"
+      },
+      "asec": {
+        "kind": "function"
+      },
+      "asin": {
+        "kind": "function"
+      },
+      "asinh": {
+        "kind": "function"
+      },
+      "atan": {
+        "kind": "function"
+      },
+      "atan2": {
+        "kind": "function"
+      },
+      "atanh": {
+        "kind": "function"
+      },
+      "cos": {
+        "kind": "function"
+      },
+      "cot": {
+        "kind": "function"
+      },
+      "createAcos": {
+        "kind": "function"
+      },
+      "createAcosh": {
+        "kind": "function"
+      },
+      "createAcot": {
+        "kind": "function"
+      },
+      "createAcoth": {
+        "kind": "function"
+      },
+      "createAcsc": {
+        "kind": "function"
+      },
+      "createAcsch": {
+        "kind": "function"
+      },
+      "createAsec": {
+        "kind": "function"
+      },
+      "createAsech": {
+        "kind": "function"
+      },
+      "createAsin": {
+        "kind": "function"
+      },
+      "createAsinh": {
+        "kind": "function"
+      },
+      "createAtan": {
+        "kind": "function"
+      },
+      "createAtan2": {
+        "kind": "function"
+      },
+      "createAtanh": {
+        "kind": "function"
+      },
+      "createCos": {
+        "kind": "function"
+      },
+      "createCosh": {
+        "kind": "function"
+      },
+      "createCot": {
+        "kind": "function"
+      },
+      "createCoth": {
+        "kind": "function"
+      },
+      "createCsc": {
+        "kind": "function"
+      },
+      "createCsch": {
+        "kind": "function"
+      },
+      "createSec": {
+        "kind": "function"
+      },
+      "createSech": {
+        "kind": "function"
+      },
+      "createSin": {
+        "kind": "function"
+      },
+      "createSinh": {
+        "kind": "function"
+      },
+      "createTan": {
+        "kind": "function"
+      },
+      "createTanh": {
+        "kind": "function"
+      },
+      "createTrigUnit": {
+        "kind": "function"
+      },
+      "csc": {
+        "kind": "function"
+      },
+      "factoryAtan2": {
         "kind": "function"
       },
       "hypot": {

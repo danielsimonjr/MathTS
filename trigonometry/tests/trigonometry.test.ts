@@ -1,11 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { sin, cos, tan, atan2 } from '../src/index.js';
 
-/**
- * Re-export of the trigonometry typed-function domain from
- * `@danielsimonjr/mathts-functions`. Functions are callable, so these compute
- * real results. Full behaviour is covered by the functions package.
- */
 describe('@danielsimonjr/mathts-trigonometry', () => {
   it('computes trig at known points', () => {
     expect(cos(0)).toBe(1);

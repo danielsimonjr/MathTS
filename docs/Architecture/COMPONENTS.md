@@ -45,7 +45,7 @@ AssemblyScript WASM backend where SIMD wins, and an experimental WebGPU tier —
    (parenthesised numbers are src/*.ts file counts)
 
    Thin re-export surfaces (1 file each): parser · ast · evaluator · units ·
-   numbers · linalg · arithmetic · trigonometry · statistics · signal
+   numbers · linalg · arithmetic · statistics · signal
 ```
 
 ---
@@ -266,7 +266,7 @@ special functions. The largest package (478 src files).
 
 ```typescript
 // Single active graph reachable from src/index.ts, in three layers:
-//   typed/       parallel-first typed implementations (arithmetic, trigonometry, statistics, signal, cas)
+//   typed/       parallel-first typed implementations (arithmetic, statistics, signal, cas)
 //   factories/   activated mathjs-derived factory functions (algebra, type, utils, …) using core/src/kernels/number
 //   wasm/        JS-side *Dispatch bridges + WasmLoader (backend is assembly/src)
 //                bridges/common.ts: asReadReturned / withAsTyped (f64 id 5, 8 B; i32 id 6, 4 B;
@@ -396,23 +396,26 @@ Depends on `core`, `functions`, `expression`.
 
 ---
 
+## Trigonometry
+
+`@danielsimonjr/mathts-trigonometry` depends on core and matrix. Its 20 root bindings include the typed functions and `typedTrigonometry`. The functions package imports those bindings and uses the factory creators from `/internal`.
+
 ## Focused Re-export Packages
 
 Thin single-file entry points (1 src file each) that re-export a curated slice of a parent package's surface —
 no duplicated implementation. They let consumers install a focused domain.
 
-| Package                              | Re-exports from | Surface                              |
-| ------------------------------------ | --------------- | ------------------------------------ |
-| `@danielsimonjr/mathts-parser`       | `expression`    | expression parser                    |
-| `@danielsimonjr/mathts-ast`          | `expression`    | AST node constructors                |
-| `@danielsimonjr/mathts-evaluator`    | `expression`    | compile / evaluate                   |
-| `@danielsimonjr/mathts-units`        | `core`          | `Unit` / dimensional analysis        |
-| `@danielsimonjr/mathts-numbers`      | `core`          | `Complex` / `Fraction` / `BigNumber` |
-| `@danielsimonjr/mathts-linalg`       | `matrix`        | matrix decompositions                |
-| `@danielsimonjr/mathts-arithmetic`   | `functions`     | arithmetic domain                    |
-| `@danielsimonjr/mathts-trigonometry` | `functions`     | trigonometry domain                  |
-| `@danielsimonjr/mathts-statistics`   | `functions`     | statistics domain                    |
-| `@danielsimonjr/mathts-signal`       | `functions`     | signal-processing domain             |
+| Package                            | Re-exports from | Surface                              |
+| ---------------------------------- | --------------- | ------------------------------------ |
+| `@danielsimonjr/mathts-parser`     | `expression`    | expression parser                    |
+| `@danielsimonjr/mathts-ast`        | `expression`    | AST node constructors                |
+| `@danielsimonjr/mathts-evaluator`  | `expression`    | compile / evaluate                   |
+| `@danielsimonjr/mathts-units`      | `core`          | `Unit` / dimensional analysis        |
+| `@danielsimonjr/mathts-numbers`    | `core`          | `Complex` / `Fraction` / `BigNumber` |
+| `@danielsimonjr/mathts-linalg`     | `matrix`        | matrix decompositions                |
+| `@danielsimonjr/mathts-arithmetic` | `functions`     | arithmetic domain                    |
+| `@danielsimonjr/mathts-statistics` | `functions`     | statistics domain                    |
+| `@danielsimonjr/mathts-signal`     | `functions`     | signal-processing domain             |
 
 ---
 
@@ -434,11 +437,12 @@ core
     │     ├── tensor
     │     │     └── autograd ── (also → core)
     │     └── compat ── parallel · functions ── (also → core)
-    ├── functions ── matrix · parallel · expression · gpu
+    ├── trigonometry ── matrix
+    ├── functions ── trigonometry · matrix · parallel · expression · gpu
     │     ├── workbook ── expression · plot ── (also → core)
     │     └── plot ── expression ── (also → core)
     ├── numbers · units          (re-export core)
-    └── arithmetic · trigonometry · statistics · signal   (re-export functions)
+    └── arithmetic · statistics · signal   (re-export functions)
 
 gpu          ← matrix                 (shared WebGPU foundation)
 assembly     → mathts-as.wasm         (built artifact loaded by functions + matrix)

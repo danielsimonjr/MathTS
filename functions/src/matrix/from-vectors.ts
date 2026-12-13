@@ -1,4 +1,4 @@
-import { isStructuralZero } from '../shared/matrix-bridge.js';
+import { isStructuralZero } from '@danielsimonjr/mathts-matrix/internal';
 import { buildSparseCscFromEntries } from './sparse-csc-tail.js';
 
 interface Matrix {

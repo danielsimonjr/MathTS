@@ -6,7 +6,7 @@
  * out-of-memory failure ends the process.
  */
 import { isBigNumber, isFraction, type BigNumber, type Fraction } from '@danielsimonjr/mathts-core';
-import { DENSE_MATRIX_MAX_ELEMENTS } from '@danielsimonjr/mathts-matrix';
+export { assertAllocSize, MAX_ALLOC_ELEMENTS } from '@danielsimonjr/mathts-matrix/internal';
 
 /** Read an exact dimension without allowing a fractional value to round to an integer. */
 export function dimensionNumber(value: number | bigint | BigNumber | Fraction): number {
@@ -23,9 +23,6 @@ export function dimensionNumber(value: number | bigint | BigNumber | Fraction): 
   if (!Number.isSafeInteger(n)) throw new RangeError('Dimension exceeds safe integer range');
   return n;
 }
-
-/** Maximum number of elements that one dense result may hold (same cap as `DenseMatrix`). */
-export const MAX_ALLOC_ELEMENTS: number = DENSE_MATRIX_MAX_ELEMENTS;
 
 /** Maximum order or iteration count that a recurrence or sum loop accepts. */
 export const MAX_LOOP_ORDER = 10_000_000;
@@ -97,32 +94,6 @@ export const MAX_SIEGEL_Z_T = 80_000_000;
  * so the limit covers `|q|` up to about 1.8e19 at `n = 3` and about 5e17 at `n = 99`.
  */
 export const MAX_MATHIEU_HARMONICS = 1_000_000;
-
-/**
- * Throw a RangeError when the product of `dims` exceeds {@link MAX_ALLOC_ELEMENTS}.
- *
- * The test divides step by step, so the product cannot overflow. A NaN or negative
- * dimension passes through, so the existing argument validation reports it. The
- * dimensions before a zero dimension still count, because each one allocates a
- * container. The dimensions after the first zero do not count.
- *
- * @throws RangeError if the result would hold more than MAX_ALLOC_ELEMENTS elements
- */
-export function assertAllocSize(fn: string, dims: readonly number[]): void {
-  for (const d of dims) {
-    if (Number.isNaN(d) || d < 0) return;
-  }
-  let room = MAX_ALLOC_ELEMENTS;
-  for (const d of dims) {
-    if (d > room) {
-      throw new RangeError(
-        `${fn}: result too large (${dims.join('×')} exceeds limit of ${MAX_ALLOC_ELEMENTS} elements)`
-      );
-    }
-    if (d === 0) return;
-    room = Math.floor(room / d);
-  }
-}
 
 /**
  * Throw a RangeError when one array call needs more recurrence steps than `max`.

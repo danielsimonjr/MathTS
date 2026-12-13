@@ -44,7 +44,6 @@
         "build",
         "@danielsimonjr/mathts-compat#build",
         "@danielsimonjr/mathts-statistics#build",
-        "@danielsimonjr/mathts-trigonometry#build",
         "@danielsimonjr/mathts-units#build",
         "@danielsimonjr/mathts-arithmetic#build"
       ],
@@ -56,7 +55,6 @@
         "build",
         "@danielsimonjr/mathts-compat#build",
         "@danielsimonjr/mathts-statistics#build",
-        "@danielsimonjr/mathts-trigonometry#build",
         "@danielsimonjr/mathts-units#build",
         "@danielsimonjr/mathts-arithmetic#build"
       ],
@@ -89,7 +87,6 @@
         "build",
         "@danielsimonjr/mathts-compat#build",
         "@danielsimonjr/mathts-statistics#build",
-        "@danielsimonjr/mathts-trigonometry#build",
         "@danielsimonjr/mathts-units#build",
         "@danielsimonjr/mathts-arithmetic#build"
       ],

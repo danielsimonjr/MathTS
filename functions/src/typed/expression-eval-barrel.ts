@@ -14,9 +14,30 @@ export * from './arithmetic.js';
 export { num, den } from './fraction-parts.js';
 export { typedArithmetic } from './arithmetic.js';
 
-// Trigonometric functions (includes parallel Float64Array support)
-export * from './trigonometry.js';
-export { typedTrigonometry } from './trigonometry.js';
+// Typed trigonometry is owned by its domain package.
+
+export {
+  sin,
+  cos,
+  tan,
+  csc,
+  sec,
+  cot,
+  asin,
+  acos,
+  atan,
+  atan2,
+  acsc,
+  asec,
+  acot,
+  asinh,
+  acosh,
+  atanh,
+  toRadians,
+  toDegrees,
+  hypot,
+  typedTrigonometry,
+} from '@danielsimonjr/mathts-trigonometry';
 
 // Statistics functions (parallel-first)
 export * from './statistics.js';

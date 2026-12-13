@@ -16,7 +16,7 @@ import { mathTyped } from '@danielsimonjr/mathts-core';
 import { WASM_SPECIAL_THRESHOLD, lgammaDispatch, lgammaJS } from '../wasm/special/wasm-bridge.js';
 import { _lgamma, erfcSelfContained, normalCDFScalar } from '../wasm/special/scalars.js';
 import { gammaDist, type GammaDistOptions } from './dist-objects.js';
-import { f64Unary } from './f64-kernels.js';
+import { f64Unary } from '@danielsimonjr/mathts-matrix/internal';
 import { kernelSource } from './parallel-map.js';
 import { numberLiteral, registerWorkerKernels } from './worker-kernels.js';
 

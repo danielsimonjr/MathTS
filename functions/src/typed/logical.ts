@@ -29,7 +29,7 @@ import {
   isUnitValue,
 } from '@danielsimonjr/mathts-core';
 import type { UnitInstance as Unit } from '@danielsimonjr/mathts-core';
-import { mapEachLeaf } from './f64-kernels.js';
+import { mapEachLeaf } from '@danielsimonjr/mathts-matrix/internal';
 
 // =============================================================================
 // Internal helpers

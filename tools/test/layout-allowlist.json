@@ -348,15 +348,6 @@
         "statistics"
       ]
     },
-    "trigonometry": {
-      "targetPR": "5",
-      "resolution": "Move functions trigonometry to trigonometry/src.",
-      "paths": [
-        "expression/src/embeddedDocs/function/trigonometry",
-        "functions/src/trigonometry",
-        "trigonometry"
-      ]
-    },
     "typed": {
       "targetPR": "13",
       "resolution": "Rename core/src/typed to core/src/typed-function and keep functions dispatch in functions/src/typed.",

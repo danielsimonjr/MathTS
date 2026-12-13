@@ -32,9 +32,9 @@ There is one active code graph. Every file is reachable from a package `src/inde
 
 ## Packages
 
-The monorepo has **24 npm packages**. The 14 primary packages are listed below;
-the other 10 are thin re-export leaf packages (`parser`, `ast`, `evaluator`,
-`units`, `numbers`, `linalg`, `arithmetic`, `trigonometry`, `statistics`,
+The monorepo has **24 npm packages**. The 15 primary packages are listed below;
+the other 9 are thin re-export leaf packages (`parser`, `ast`, `evaluator`,
+`units`, `numbers`, `linalg`, `arithmetic`, `statistics`,
 `signal`) — see `ARCHITECTURE.md`. AssemblyScript (`assembly/`) is the sole WASM
 toolchain. The Active Files column counts the `src/` files of each package, per
 `dependency-graph.json`; regenerate with `npm run docs:deps:full`.
@@ -42,19 +42,20 @@ toolchain. The Active Files column counts the `src/` files of each package, per
 | Package                                   | Description                                                  | Active Files |
 | ----------------------------------------- | ------------------------------------------------------------ | ------------ |
 | `@danielsimonjr/mathts-typed-function`    | Type dispatch system (forked)                                | 1            |
-| `@danielsimonjr/mathts-workerpool`        | Worker pool management (forked)                              | 6            |
-| `@danielsimonjr/mathts-gpu`               | Shared WebGPU device, buffer pool and shader manager         | 8            |
-| `@danielsimonjr/mathts-core`              | Types, typed-function, factory, seeded RNG                   | 48           |
-| `@danielsimonjr/mathts-matrix`            | DenseMatrix, SparseMatrix, backends                          | 45           |
-| `@danielsimonjr/mathts-tensor`            | Rank-N Float64Array-backed dense Tensor (einsum/contraction) | 21           |
-| `@danielsimonjr/mathts-autograd`          | Forward + reverse-mode automatic differentiation over Tensor | 6            |
-| `@danielsimonjr/mathts-functions`         | Math functions via typed dispatch                            | 478          |
-| `@danielsimonjr/mathts-parallel`          | ComputePool, WebWorker operations                            | 14           |
-| `@danielsimonjr/mathts-expression`        | Parser/compiler/evaluator (fully functional)                 | 477          |
-| `@danielsimonjr/mathts-plot`              | Headless SVG 2D/3D plotting for MathTS                       | 21           |
+| `@danielsimonjr/mathts-workerpool`        | Worker pool management (forked)                              | 13           |
+| `@danielsimonjr/mathts-gpu`               | Shared WebGPU device, buffer pool and shader manager         | 9            |
+| `@danielsimonjr/mathts-core`              | Types, typed-function, factory, seeded RNG                   | 160          |
+| `@danielsimonjr/mathts-matrix`            | DenseMatrix, SparseMatrix, backends                          | 72           |
+| `@danielsimonjr/mathts-tensor`            | Rank-N Float64Array-backed dense Tensor (einsum/contraction) | 23           |
+| `@danielsimonjr/mathts-autograd`          | Forward + reverse-mode automatic differentiation over Tensor | 7            |
+| `@danielsimonjr/mathts-trigonometry`      | Typed trigonometry and factories                             | 33           |
+| `@danielsimonjr/mathts-functions`         | Math functions via typed dispatch                            | 524          |
+| `@danielsimonjr/mathts-parallel`          | ComputePool, WebWorker operations                            | 16           |
+| `@danielsimonjr/mathts-expression`        | Parser/compiler/evaluator (fully functional)                 | 492          |
+| `@danielsimonjr/mathts-plot`              | Headless SVG 2D/3D plotting for MathTS                       | 22           |
 | `@danielsimonjr/mathts-workbook`          | .mtsw notebook runtime + CLI                                 | 25           |
-| `@danielsimonjr/mathts-compat`            | mathjs compatibility shim                                    | 3            |
-| `@danielsimonjr/mathts-wasm` (`assembly`) | WASM backend (AssemblyScript) — sole WASM toolchain          | 27           |
+| `@danielsimonjr/mathts-compat`            | mathjs compatibility shim                                    | 178          |
+| `@danielsimonjr/mathts-wasm` (`assembly`) | WASM backend (AssemblyScript) — sole WASM toolchain          | 29           |
 
 Versions are not listed here. Each package's `package.json` gives its version.
 
@@ -67,7 +68,7 @@ The mathjs-derived factories are wired into the graph via
 `functions/src/factories/index.ts`. Highlights:
 
 - **3 numeric types**: Complex (83 methods), Fraction (61 methods), BigNumber (96 methods including 22 math functions)
-- **`@danielsimonjr/mathts-functions`**: the typed-dispatch source dir (`functions/src/typed/`) holds 40 files, including `factorization/`. They span arithmetic, trigonometry, statistics, signal, special, distributions, combinatorics, geometry, algebra, CAS, hypothesis tests, numeric/optimization, bitwise, relational, and set domains.
+- **`@danielsimonjr/mathts-functions`**: the typed-dispatch source dir (`functions/src/typed/`) includes `factorization/`. Its modules span arithmetic, statistics, signal, special, distributions, combinatorics, geometry, algebra, CAS, hypothesis tests, numeric/optimization, bitwise, relational, and set domains.
 - **mathjs factory layer**: the mathjs-derived factory functions are wired into the graph via `functions/src/factories/index.ts` (reachable from `functions/src/index.ts`).
 - **Matrix system**: DenseMatrix / SparseMatrix methods and public `lu`/`qr`/`cholesky` stay JS; WASM GEMM is `backendManager` (GPU is opt-in, not registered)
 - **Parallel**: ComputePool with 40+ parallel operations
