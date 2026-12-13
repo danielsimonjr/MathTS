@@ -762,6 +762,14 @@
       "names": ["ParseOptions"],
       "filesGlob": ["core/src/types/unit/unit-types.ts", "expression/src/parse.ts"],
       "reason": "Two native option bags share the spelling and must stay split. core/src/types/unit/unit-types.ts is Unit.parse ({ allowNoUnits?, affine? }) and stays on @danielsimonjr/mathts-core/internal. expression/src/parse.ts is { nodes?: Record<string, NodeConstructor> }, which is the mathjs 15.3.0 public ParseOptions (types/index.d.ts types that field as MathNode instances; the parser stores constructors). Compat publishes the expression bag. Merging them would type Unit.parse options as node constructors."
+    },
+    {
+      "names": ["MatrixLike"],
+      "filesGlob": [
+        "compat/src/linear-algebra/types.ts",
+        "compat/src/matrix/compat-matrix-promotion.ts"
+      ],
+      "reason": "Two distinct structural views inside compat that share a name. compat/src/linear-algebra/types.ts is the full mathjs Matrix interface that the linear-algebra ports call (storage/get/set/map/forEach/clone, isMatrix: true). compat/src/matrix/compat-matrix-promotion.ts is the storage view (_data/_size/_datatype, toArray/size/valueOf) that the compat matrix wrappers read; it was private to compat-matrix-model.ts and moved with the promotion helpers when the matrix runtime import cycles were broken (Refs #2757)."
     }
   ]
 }

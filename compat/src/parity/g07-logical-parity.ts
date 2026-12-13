@@ -18,7 +18,7 @@ import {
 import { BigNumber } from '../bignumber/bignumber.js';
 import { CompatComplexBase } from '../complex/mathjs-complex-prototype.js';
 import { mathjsFractionClass } from '../fraction/mathjs-fraction-class.js';
-import type { CompatMatrixCtors } from '../matrix/compat-matrix-model.js';
+import type { CompatMatrixCtors } from '../matrix/compat-matrix-promotion.js';
 import { createTyped } from '../linear-algebra/typed.js';
 
 /** Factory-bound logical/nullish callables used on the compat instance (mathjs 15.3.0). */

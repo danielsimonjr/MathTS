@@ -8,7 +8,7 @@ import { getSubsetWithMathjsSignatures } from '../matrix/compat-subset-signature
 import { keepSurface } from './mathjs-parity-g02.js';
 import { isMatrixValue } from '../linear-algebra/types.js';
 import { DimensionError } from '@danielsimonjr/mathts-core';
-import { COMPAT_MATRIX_WRAPPER, isCompatWrappedMatrix } from '../matrix/compat-matrix-model.js';
+import { COMPAT_MATRIX_WRAPPER, isCompatWrappedMatrix } from '../matrix/compat-matrix-ownership.js';
 import {
   applyCompatLegacySubsetGet,
   forwardSubsetArgs,

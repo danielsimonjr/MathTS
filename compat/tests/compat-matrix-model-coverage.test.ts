@@ -3,12 +3,12 @@
  */
 import { describe, it, expect } from 'vitest';
 import { create, all } from '../src/index.js';
+import { createCompatMatrixClass } from '../src/matrix/compat-matrix-model.js';
 import {
-  createCompatMatrixClass,
   promoteToCompatMatrix,
   bindCompatMatrixPromotion,
   type CompatMatrixCtors,
-} from '../src/matrix/compat-matrix-model.js';
+} from '../src/matrix/compat-matrix-promotion.js';
 import { setCompatSparseBignumberFactory } from '../src/matrix/compat-sparse-matrix.js';
 import { createCompatReshape } from '../src/parity/mathjs-parity-1785-surfaces.js';
 import { createCompatSubsetG09 } from '../src/parity/mathjs-parity-g09.js';

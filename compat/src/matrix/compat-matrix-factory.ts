@@ -36,13 +36,13 @@ import {
   isMathjsIdentifierValue,
   type TypedRegistryLike,
 } from '../errors/mathjs-typed-errors.js';
+import { isCompatWrappedMatrix } from './compat-matrix-ownership.js';
 import {
-  isCompatWrappedMatrix,
   promoteToCompatMatrix,
   readMatrixDatatype,
   stampMatrixDatatype,
   type CompatMatrixCtors,
-} from './compat-matrix-model.js';
+} from './compat-matrix-promotion.js';
 
 function promoteMatrix(value: unknown, ctors: CompatMatrixCtors, datatype?: string): unknown {
   const out = promoteToCompatMatrix(value, ctors);

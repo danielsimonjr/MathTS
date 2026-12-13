@@ -49,7 +49,7 @@ import { setFunctionMetadata, withLazyTypedSurface } from '../function-metadata.
 import { withMathjsTypedArity, installBigintConversions } from '../dispatch/compat-typed-arity.js';
 import { arityDescriptor } from '../instance/constructors-without-new.js';
 import { namedMatrixOwners } from './named-matrix-constructors.js';
-import type { CompatMatrixCtors } from '../matrix/compat-matrix-model.js';
+import type { CompatMatrixCtors } from '../matrix/compat-matrix-promotion.js';
 import { defaultInstanceClass } from '../instance/default-instance-class.js';
 
 let defaultInstance: Record<string, unknown> | undefined;

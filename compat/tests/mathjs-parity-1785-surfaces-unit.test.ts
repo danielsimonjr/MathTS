@@ -16,15 +16,15 @@ import {
   guardCompatRangeZeroStep,
   normalizeCompatRotationMatrix,
 } from '../src/parity/mathjs-parity-1785-surfaces.js';
+import { isCompatWrappedMatrix } from '../src/matrix/compat-matrix-ownership.js';
 import {
   bindCompatMatrixPromotion,
   inheritMatrixDatatype,
-  isCompatWrappedMatrix,
   promoteToCompatMatrix,
   readMatrixDatatype,
   stampMatrixDatatype,
   type CompatMatrixCtors,
-} from '../src/matrix/compat-matrix-model.js';
+} from '../src/matrix/compat-matrix-promotion.js';
 
 const math = create(all);
 const matrixCtors = {

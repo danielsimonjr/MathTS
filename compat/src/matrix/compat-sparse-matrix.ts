@@ -19,13 +19,14 @@ import { numeric } from '@danielsimonjr/mathts-functions';
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
 import { compatDecimalResult } from '../bignumber/bignumber.js';
 import { compatJsonTag } from '../serialization/json-type-key.js';
-import { matrixResultPrototype, MATRIX_RESULT_PROTOTYPE } from './compat-matrix-ownership.js';
-import { CompatComplexBase } from '../complex/mathjs-complex-prototype.js';
 import {
   COMPAT_MATRIX_WRAPPER,
-  ownMatrixStatics,
+  matrixResultPrototype,
+  MATRIX_RESULT_PROTOTYPE,
   ownMatrixResults,
-} from './compat-matrix-model.js';
+  ownMatrixStatics,
+} from './compat-matrix-ownership.js';
+import { CompatComplexBase } from '../complex/mathjs-complex-prototype.js';
 import { NEW_OPERATOR_MESSAGE } from '../instance/constructors-without-new.js';
 import { mathjsFractionClass } from '../fraction/mathjs-fraction-class.js';
 import {

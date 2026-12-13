@@ -169,13 +169,15 @@ import {
   isMatrixLikeValue,
 } from '../parity/mathjs-parity-g02.js';
 import {
-  inheritMatrixDatatype,
-  isCompatWrappedMatrix,
   adoptCompatMatrix,
   removeCompatImmutableOwnMarkers,
+} from '../matrix/compat-matrix-model.js';
+import { isCompatWrappedMatrix } from '../matrix/compat-matrix-ownership.js';
+import {
+  inheritMatrixDatatype,
   type CompatMatrixCtors,
   promoteToCompatMatrix,
-} from '../matrix/compat-matrix-model.js';
+} from '../matrix/compat-matrix-promotion.js';
 import { createCompatNumeric, createCompatRandomInstance } from '../errors/mathjs-parity-errors.js';
 import { isComplex } from '@danielsimonjr/mathts-core';
 import {

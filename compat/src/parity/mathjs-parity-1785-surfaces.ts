@@ -19,7 +19,7 @@ import {
   inheritMatrixDatatype,
   promoteToCompatMatrix,
   type CompatMatrixCtors,
-} from '../matrix/compat-matrix-model.js';
+} from '../matrix/compat-matrix-promotion.js';
 import { isFactoryOwnedPrototype } from '../matrix/compat-matrix-ownership.js';
 
 type MatrixLike = {

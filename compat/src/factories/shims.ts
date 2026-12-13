@@ -124,7 +124,7 @@ import {
   factory_compatBridge,
   factory_fix as _factoryFix,
 } from '@danielsimonjr/mathts-functions/internal/factories';
-import { inheritMatrixDatatype, promoteToCompatMatrix } from '../matrix/compat-matrix-model.js';
+import { inheritMatrixDatatype, promoteToCompatMatrix } from '../matrix/compat-matrix-promotion.js';
 import {
   createCompatMatrixFactory,
   createCompatSparseFactory,

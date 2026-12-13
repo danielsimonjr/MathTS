@@ -6,11 +6,9 @@
  * error boundary of `error-mapping.ts`. A matrix of `@danielsimonjr/mathts-matrix` becomes the
  * compat matrix of the same data and storage first (#1853).
  */
-import {
-  isCompatWrappedMatrix,
-  isNativeMatrix,
-  promoteToCompatMatrix,
-} from '../matrix/compat-matrix-model.js';
+import { isNativeMatrix } from '../matrix/compat-matrix-model.js';
+import { isCompatWrappedMatrix } from '../matrix/compat-matrix-ownership.js';
+import { promoteToCompatMatrix } from '../matrix/compat-matrix-promotion.js';
 import { toMathjsError } from '../errors/error-mapping.js';
 import { compatMatrixConstructors } from '../instance/instance-symbols.js';
 import { lazyScopeFunction } from './scope.js';

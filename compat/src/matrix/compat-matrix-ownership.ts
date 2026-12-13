@@ -254,3 +254,51 @@ export function matrixResultPrototype(receiver: unknown, fallback: object): obje
   const prototype = Object.getPrototypeOf(receiver) as object;
   return basePrototypes.get(prototype) === fallback ? prototype : fallback;
 }
+
+/** Constructor shape for a native matrix class wired through compat (#1785). */
+export type MatrixCtorForCompat = new (...args: unknown[]) => unknown;
+type MatrixCtor = MatrixCtorForCompat;
+
+/** A constructor target that inherits native statics and owns its compatibility factories. */
+export function ownMatrixStatics<T extends MatrixCtor>(Native: T, prototype = Native.prototype): T {
+  const target = Native.bind(undefined);
+  Object.setPrototypeOf(target, Native);
+  Object.defineProperties(target, {
+    name: { value: Native.name, configurable: true },
+    prototype: { value: prototype },
+  });
+  return target as T;
+}
+
+/** Decorate the fresh matrices (or lists of them) returned by these native matrix methods. */
+export function ownMatrixResults(
+  target: object,
+  source: object,
+  resultPrototype: object,
+  methods: readonly string[]
+): void {
+  for (const name of methods) {
+    const method: unknown = Reflect.get(source, name);
+    if (typeof method !== 'function') continue;
+    Object.defineProperty(target, name, {
+      value(this: unknown, ...args: unknown[]) {
+        const result = Reflect.apply(method, this, args);
+        const prototype = matrixResultPrototype(this, resultPrototype);
+        if (Array.isArray(result)) {
+          for (const matrix of result) Object.setPrototypeOf(matrix, prototype);
+        } else {
+          Object.setPrototypeOf(result, prototype);
+        }
+        return result;
+      },
+      configurable: true,
+      enumerable: true,
+      writable: true,
+    });
+  }
+}
+
+/** Reports whether `value` was built by a compat matrix wrapper prototype (#1785). */
+export function isCompatWrappedMatrix(value: unknown): boolean {
+  return compatMatrixKind(value) != null;
+}
