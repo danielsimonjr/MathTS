@@ -46,7 +46,7 @@ import {
   ownMatrixStatics,
   type MatrixCtorForCompat as MatrixCtor,
 } from './compat-matrix-ownership.js';
-import type { CompatMatrixCtors, MatrixLike } from './compat-matrix-promotion.js';
+import type { CompatMatrixCtors, CompatStorageMatrix } from './compat-matrix-promotion.js';
 
 const immutableDenseResultMethods = [
   'create',
@@ -80,18 +80,22 @@ type MatrixChecks = {
   isSparseMatrix(value: unknown): boolean;
 };
 
-type DenseInstance = MatrixLike &
+type DenseInstance = CompatStorageMatrix &
   Record<string, unknown> & {
     get(index: unknown, col?: unknown): unknown;
     set(index: unknown, value?: unknown, defaultValue?: unknown): unknown;
     subset(index: unknown, replacement?: unknown, defaultValue?: unknown): unknown;
-    map(callback: unknown, skipZeros?: unknown, isUnary?: unknown): MatrixLike;
+    map(callback: unknown, skipZeros?: unknown, isUnary?: unknown): CompatStorageMatrix;
     forEach(callback: unknown): void;
     clone(): DenseInstance;
-    resize(size: unknown, defaultValue?: unknown, copy?: boolean): MatrixLike | number;
+    resize(size: unknown, defaultValue?: unknown, copy?: boolean): CompatStorageMatrix | number;
     toJSON(): Record<string, unknown>;
-    create(data: unknown, datatype?: string): MatrixLike;
-    createDenseMatrix?(opts: { data: unknown; size: number[]; datatype?: string }): MatrixLike;
+    create(data: unknown, datatype?: string): CompatStorageMatrix;
+    createDenseMatrix?(opts: {
+      data: unknown;
+      size: number[];
+      datatype?: string;
+    }): CompatStorageMatrix;
   };
 
 type DenseHelpers = {
@@ -148,7 +152,7 @@ function isArray(x: unknown): x is unknown[] {
   return Array.isArray(x);
 }
 
-function isCompatMatrix(value: unknown, checks: MatrixChecks): value is MatrixLike {
+function isCompatMatrix(value: unknown, checks: MatrixChecks): value is CompatStorageMatrix {
   if (typeof value !== 'object' || value === null) return false;
   return (
     checks.isMatrix(value) ||
@@ -176,7 +180,7 @@ function typeName(value: unknown): string {
 }
 
 function decorateDenseInstance(
-  inst: MatrixLike & Record<string, unknown>,
+  inst: CompatStorageMatrix & Record<string, unknown>,
   wrapperProto: object
 ): void {
   Object.setPrototypeOf(inst, wrapperProto);
@@ -225,11 +229,16 @@ function callNonFunctionCallback(callback: unknown, expression: string): never {
  * `mod(matrix, complex)`, ...) map a plain callback, so their own error reaches the caller.
  */
 function wrapDenseCallbackMethod<R>(
-  nativeMethod: (this: MatrixLike, callback: unknown, skipZeros?: unknown, isUnary?: unknown) => R,
+  nativeMethod: (
+    this: CompatStorageMatrix,
+    callback: unknown,
+    skipZeros?: unknown,
+    isUnary?: unknown
+  ) => R,
   method: 'map' | 'forEach'
-): (this: MatrixLike, callback: unknown, skipZeros?: unknown, isUnary?: unknown) => R {
+): (this: CompatStorageMatrix, callback: unknown, skipZeros?: unknown, isUnary?: unknown) => R {
   return function withMathjsCallback(
-    this: MatrixLike,
+    this: CompatStorageMatrix,
     callback: unknown,
     skipZeros?: unknown,
     isUnary?: unknown
@@ -267,7 +276,7 @@ function wrapDenseCallbackMethod<R>(
 }
 
 function denseIterator(
-  this: MatrixLike & { _data: unknown[]; _size: number[] }
+  this: CompatStorageMatrix & { _data: unknown[]; _size: number[] }
 ): Generator<{ value: unknown; index: number[] }, void, undefined> {
   const maxDepth = this._size.length - 1;
   if (maxDepth < 0) {
@@ -373,7 +382,7 @@ export function patchCompatDenseMatrixPrototype(Native: MatrixCtor): object {
     defaultValue?: unknown
   ) => unknown;
   wrapperProto.subset = function subsetWrapped(
-    this: MatrixLike,
+    this: CompatStorageMatrix,
     index: unknown,
     replacement?: unknown,
     defaultValue?: unknown
@@ -399,7 +408,7 @@ export function patchCompatDenseMatrixPrototype(Native: MatrixCtor): object {
     }
     const legacy = () => (mathtsConfig() as { legacySubset?: boolean }).legacySubset === true;
     const matrixFromScalar = (value: unknown): unknown =>
-      Reflect.construct(Native, [[value]]) as MatrixLike;
+      Reflect.construct(Native, [[value]]) as CompatStorageMatrix;
     const invoke = (i: unknown, r?: unknown, d?: unknown) => originalSubset.call(this, i, r, d);
     if (arguments.length === 1) {
       const result = forwardSubsetArgs(invoke, index);
@@ -409,7 +418,7 @@ export function patchCompatDenseMatrixPrototype(Native: MatrixCtor): object {
         adjusted,
         index,
         legacyOn,
-        (data) => Reflect.construct(Native, [data]) as MatrixLike
+        (data) => Reflect.construct(Native, [data]) as CompatStorageMatrix
       );
       if (
         shaped instanceof Native &&
@@ -426,7 +435,7 @@ export function patchCompatDenseMatrixPrototype(Native: MatrixCtor): object {
   };
 
   const originalGet = nativeProto.get as (index: unknown) => unknown;
-  wrapperProto.get = function getWrapped(this: MatrixLike, index: unknown): unknown {
+  wrapperProto.get = function getWrapped(this: CompatStorageMatrix, index: unknown): unknown {
     try {
       // mathjs DenseMatrix#get takes one array index (`utils/array.get`).
       if (!isArray(index)) {
@@ -442,9 +451,9 @@ export function patchCompatDenseMatrixPrototype(Native: MatrixCtor): object {
     callback: unknown,
     skipZeros?: unknown,
     isUnary?: unknown
-  ) => MatrixLike;
+  ) => CompatStorageMatrix;
   wrapperProto.map = wrapDenseCallbackMethod(function mapNative(
-    this: MatrixLike,
+    this: CompatStorageMatrix,
     callback: unknown,
     skipZeros?: unknown,
     isUnary?: unknown
@@ -466,7 +475,7 @@ export function patchCompatDenseMatrixPrototype(Native: MatrixCtor): object {
     isUnary?: unknown
   ) => void;
   wrapperProto.forEach = wrapDenseCallbackMethod(function forEachNative(
-    this: MatrixLike,
+    this: CompatStorageMatrix,
     callback: unknown,
     skipZeros?: unknown,
     isUnary?: unknown
@@ -484,17 +493,17 @@ export function patchCompatDenseMatrixPrototype(Native: MatrixCtor): object {
     size: unknown,
     defaultValue?: unknown,
     copy?: boolean
-  ) => MatrixLike | number;
+  ) => CompatStorageMatrix | number;
   wrapperProto.resize = function resizeWrapped(
-    this: MatrixLike & { _data: unknown; _size: number[]; clone(): DenseInstance },
+    this: CompatStorageMatrix & { _data: unknown; _size: number[]; clone(): DenseInstance },
     size: unknown,
     defaultValue?: unknown,
     copy?: boolean
-  ): MatrixLike | number {
+  ): CompatStorageMatrix | number {
     if (defaultValue !== null) {
       return originalResize.call(this, size, defaultValue, copy);
     }
-    const target = (copy ? this.clone() : this) as MatrixLike & {
+    const target = (copy ? this.clone() : this) as CompatStorageMatrix & {
       _data: unknown;
       _size: number[];
     };
@@ -517,28 +526,30 @@ export function patchCompatDenseMatrixPrototype(Native: MatrixCtor): object {
     return target;
   };
 
-  wrapperProto.datatype = function datatypeWrapped(this: MatrixLike): string | undefined {
+  wrapperProto.datatype = function datatypeWrapped(this: CompatStorageMatrix): string | undefined {
     return this._datatype;
   };
 
   const originalToJSON = nativeProto.toJSON as () => JsonTypeTag;
-  wrapperProto.toJSON = function toJSONWrapped(this: MatrixLike): Record<string, unknown> {
+  wrapperProto.toJSON = function toJSONWrapped(this: CompatStorageMatrix): Record<string, unknown> {
     return { ...compatJsonTag(originalToJSON.call(this)), datatype: this._datatype };
   };
 
   const originalClone = nativeProto.clone as () => DenseInstance;
-  wrapperProto.clone = function cloneWrapped(this: MatrixLike): MatrixLike {
-    const c = originalClone.call(this) as MatrixLike & { _data: unknown; _size: number[] };
+  wrapperProto.clone = function cloneWrapped(this: CompatStorageMatrix): CompatStorageMatrix {
+    const c = originalClone.call(this) as CompatStorageMatrix & { _data: unknown; _size: number[] };
     c._data = clone(c._data);
     c._datatype = this._datatype;
     decorateDenseInstance(c, matrixResultPrototype(this, wrapperProto));
     return c;
   };
 
-  const originalTranspose = nativeProto.transpose as (() => MatrixLike) | undefined;
+  const originalTranspose = nativeProto.transpose as (() => CompatStorageMatrix) | undefined;
   if (typeof originalTranspose === 'function') {
-    wrapperProto.transpose = function transposeWrapped(this: MatrixLike): MatrixLike {
-      const t = originalTranspose.call(this) as MatrixLike & { _datatype?: string };
+    wrapperProto.transpose = function transposeWrapped(
+      this: CompatStorageMatrix
+    ): CompatStorageMatrix {
+      const t = originalTranspose.call(this) as CompatStorageMatrix & { _datatype?: string };
       t._datatype = this._datatype;
       decorateDenseInstance(t, matrixResultPrototype(this, wrapperProto));
       return t;
@@ -557,7 +568,7 @@ function buildDenseConstructorArgs(argArray: unknown[], helpers: DenseHelpers): 
     return [];
   }
   if (isCompatMatrix(data, helpers.checks)) {
-    const source = data as MatrixLike;
+    const source = data as CompatStorageMatrix;
     if (source.type === 'DenseMatrix' || helpers.checks.isDenseMatrix(source)) {
       return [
         {
@@ -610,12 +621,12 @@ export function wrapCompatDenseMatrixClass(
         NativeDense,
         nativeArgs.length ? nativeArgs : [],
         newTarget
-      ) as MatrixLike & Record<string, unknown>;
+      ) as CompatStorageMatrix & Record<string, unknown>;
       const [rawData, rawDatatype] = argArray;
       if (typeof rawDatatype === 'string') {
         inst._datatype = rawDatatype;
       } else if (isCompatMatrix(rawData, helpers.checks)) {
-        inst._datatype = (rawData as MatrixLike)._datatype;
+        inst._datatype = (rawData as CompatStorageMatrix)._datatype;
       } else if (
         typeof rawData === 'object' &&
         rawData !== null &&
@@ -638,12 +649,12 @@ export function wrapCompatDenseMatrixClass(
   Object.defineProperty(Wrapped, MATRIX_RESULT_PROTOTYPE, { value: wrapperProto });
   ownMatrixResults(Wrapped, NativeDense, wrapperProto, ['diagonal']);
   const nativeCreate = (NativeDense.prototype as { create: unknown }).create as (
-    this: MatrixLike,
+    this: CompatStorageMatrix,
     data: unknown,
     datatype?: string
-  ) => MatrixLike;
+  ) => CompatStorageMatrix;
   (wrapperProto as Record<string, unknown>).create = function createWrapped(
-    this: MatrixLike,
+    this: CompatStorageMatrix,
     data: unknown,
     datatype?: string
   ): unknown {
@@ -653,16 +664,16 @@ export function wrapCompatDenseMatrixClass(
     }
     const result =
       data === undefined
-        ? (new Wrapped(undefined, datatype) as MatrixLike)
+        ? (new Wrapped(undefined, datatype) as CompatStorageMatrix)
         : isCompatMatrix(data, helpers.checks) ||
             (typeof data === 'object' &&
               data !== null &&
               isArray((data as { data?: unknown }).data) &&
               isArray((data as { size?: unknown }).size))
-          ? (new Wrapped(data, datatype) as MatrixLike)
-          : (nativeCreate.call(this, data, datatype) as MatrixLike);
+          ? (new Wrapped(data, datatype) as CompatStorageMatrix)
+          : (nativeCreate.call(this, data, datatype) as CompatStorageMatrix);
     decorateDenseInstance(
-      result as MatrixLike & Record<string, unknown>,
+      result as CompatStorageMatrix & Record<string, unknown>,
       matrixResultPrototype(this, wrapperProto)
     );
     return result;
@@ -677,16 +688,16 @@ export function wrapCompatDenseMatrixClass(
           data: unknown;
           size: number[];
           datatype?: string;
-        }) => MatrixLike;
+        }) => CompatStorageMatrix;
       }
     ).createDenseMatrix;
     (wrapperProto as Record<string, unknown>).createDenseMatrix = function createDenseMatrixWrapped(
-      this: MatrixLike,
+      this: CompatStorageMatrix,
       opts: { data: unknown; size: number[]; datatype?: string }
-    ): MatrixLike {
+    ): CompatStorageMatrix {
       const result = nativeCreateDenseMatrix.call(this, opts);
       decorateDenseInstance(
-        result as MatrixLike & Record<string, unknown>,
+        result as CompatStorageMatrix & Record<string, unknown>,
         matrixResultPrototype(this, wrapperProto)
       );
       return result;
@@ -694,7 +705,8 @@ export function wrapCompatDenseMatrixClass(
   }
 
   if (!Reflect.get(wrapperProto, G09_MATRIX_SUBSET_PATCHED)) {
-    const g09Sample = Reflect.construct(NativeDense, [[]]) as MatrixLike & Record<string, unknown>;
+    const g09Sample = Reflect.construct(NativeDense, [[]]) as CompatStorageMatrix &
+      Record<string, unknown>;
     decorateDenseInstance(g09Sample, wrapperProto);
     installG09BridgeMatrixSubsetPatch(g09Sample);
     Object.defineProperty(wrapperProto, G09_MATRIX_SUBSET_PATCHED, { value: true });
@@ -704,8 +716,8 @@ export function wrapCompatDenseMatrixClass(
     data: unknown;
     size: number[];
     datatype?: string;
-  }): MatrixLike {
-    return new Wrapped(json, json.datatype) as MatrixLike;
+  }): CompatStorageMatrix {
+    return new Wrapped(json, json.datatype) as CompatStorageMatrix;
   };
 
   return Wrapped;
@@ -766,7 +778,7 @@ function patchCompatImmutableDensePrototype(
     });
   }
   const nativeToJSON = nativeProto.toJSON as () => JsonTypeTag;
-  immutableProto.toJSON = function (this: MatrixLike) {
+  immutableProto.toJSON = function (this: CompatStorageMatrix) {
     return compatJsonTag(nativeToJSON.call(this));
   };
   ownMatrixResults(immutableProto, nativeProto, immutableProto, ['clone']);
@@ -778,7 +790,7 @@ function patchCompatImmutableDensePrototype(
     defaultValue?: unknown
   ) => unknown;
   immutableProto.subset = function subsetImmutableWrapped(
-    this: MatrixLike,
+    this: CompatStorageMatrix,
     index: unknown,
     replacement?: unknown,
     defaultValue?: unknown
@@ -797,9 +809,11 @@ function patchCompatImmutableDensePrototype(
     }
     const result = denseSubset.call(this, index, replacement, defaultValue);
     if (result && typeof result === 'object' && (result as { isMatrix?: boolean }).isMatrix) {
-      const m = result as MatrixLike;
-      const imm = Reflect.construct(ImmutableCtor, [m.toArray(), m._datatype]) as MatrixLike &
-        Record<string, unknown>;
+      const m = result as CompatStorageMatrix;
+      const imm = Reflect.construct(ImmutableCtor, [
+        m.toArray(),
+        m._datatype,
+      ]) as CompatStorageMatrix & Record<string, unknown>;
       decorateDenseInstance(imm, immutableProto);
       return removeCompatImmutableOwnMarkers(imm);
     }
@@ -829,7 +843,7 @@ function immutableConstructorArgs(argArray: unknown[]): unknown[] {
     !Array.isArray(data) &&
     !('data' in (data as object) && 'size' in (data as object))
   ) {
-    const source = data as MatrixLike & { toArray(): unknown; size(): number[] };
+    const source = data as CompatStorageMatrix & { toArray(): unknown; size(): number[] };
     const next: unknown[] = [source.toArray()];
     if (datatype !== undefined) next.push(datatype);
     else if (source._datatype !== undefined) next.push(source._datatype);

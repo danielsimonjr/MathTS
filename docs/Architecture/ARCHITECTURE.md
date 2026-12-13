@@ -13,7 +13,7 @@ The figures in this section come from `docs/Architecture/dependency-graph.json` 
 - **198,637 lines of code**
 - **6,145 total exports** (2,592 re-exports) — 58 classes, 530 interfaces, 1,954 functions, 158 type guards, 1,617 constants, 0 enums; 602 type-only imports
 - Test-coverage figures are in the generated `TEST_COVERAGE.md`
-- **0 runtime circular dependencies** and **0 type-only circular dependencies**
+- **2 runtime circular dependencies** and **4 type-only circular dependencies** (the counts of the dependency-graph `statistics` below)
 - All 24 packages have a `build` script. 23 packages have a `typecheck` script. Each one runs `tsc --noEmit`, then `tsc -p tsconfig.test.json`. `assembly` has no `typecheck` script.
 - The CI workflow (`.github/workflows/ci.yml`) runs `bun run build` and `bun run typecheck`.
 - `tsconfig.base.json` sets `strict: true`. Fourteen TypeScript packages use `strict: true`. The nine thin re-export packages set `strict: false` in their own `tsconfig.json`.

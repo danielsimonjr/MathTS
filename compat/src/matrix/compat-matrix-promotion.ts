@@ -13,7 +13,7 @@ import {
 } from './compat-matrix-ownership.js';
 
 /** The storage fields and methods of a mathjs matrix instance that the compat wrappers read. */
-export type MatrixLike = {
+export type CompatStorageMatrix = {
   type?: string;
   isMatrix?: boolean;
   _data: unknown;
@@ -92,7 +92,7 @@ export function promoteToCompatMatrix(value: unknown, ctors?: CompatMatrixCtors)
   if (resolved == null) return value;
   if (value == null || typeof value !== 'object') return value;
   if (isCompatWrappedMatrix(value)) return value;
-  const m = value as MatrixLike & {
+  const m = value as CompatStorageMatrix & {
     storage?: () => string;
     type?: string;
     isImmutableDenseMatrix?: boolean;
