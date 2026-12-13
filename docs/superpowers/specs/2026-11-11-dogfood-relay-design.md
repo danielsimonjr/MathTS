@@ -2,7 +2,7 @@
 
 Date: 2026-11-11  
 Scope: 139 open GitHub issues labeled `dogfood` (13 P0, 68 P1, 58 P2).  
-This spec is the grouping and policy document. Implementation lives in `docs/superpowers/plans/2026-11-11-dogfood-relay-plan.md`.
+This spec is the grouping and policy document. Implementation lives in `docs/archive/plans/2026-11-11-dogfood-relay-plan.md`.
 
 ## Verification (2026-11-11, `main`)
 

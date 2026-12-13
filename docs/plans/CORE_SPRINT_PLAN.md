@@ -20,8 +20,8 @@ No optimization lands before PR 1's committed baseline. Later PRs may change spe
 - No `sideEffects: false` on a package until PR 3's measurement shows a consumer bundle drops a sentinel and a test shows load-time registration still runs. `core/src/types/unit/Unit.ts` mutates unit tables at load. Expect `treeShake: false` for `core`'s bundled entries.
 - Do not merge the two `deepMap` implementations. `core/src/array.ts` walks arrays and can pass an index. `core/src/collection.ts` dispatches arrays and matrices. They are allowlisted duplicates on purpose.
 - Do not rewrite existing tier tests that already compare results (`matrix/tests/wasm/operations.test.ts`, `functions/tests/special-as-wasm.test.ts`, `functions/tests/gpu-elementwise.test.ts`, `parallel/tests/ComputePool.coverage.test.ts`). PR 7 adds the missing registry, not a second copy.
-- Do not put a wall-clock assertion in the aggregate `bun run test` suite. `vitest.config.bench.ts` explains why `tests/benchmark/**` is excluded.
-- Do not use `TypedArray.from` in a new benchmark or dispatch. `new Float64Array(n)` plus a fill loop is the allowed construction. `tools/benchmarks/core-hot-paths.mjs` line 34 uses `Float64Array.from` today; PR 1 deletes that call.
+- Do not put a wall-clock assertion in the aggregate `bun run test` suite. `vitest.config.bench.ts` explains why `tests/performance/**` is excluded.
+- Do not use `TypedArray.from` in a new benchmark or dispatch. `new Float64Array(n)` plus a fill loop is the allowed construction. `tools/benchmark/core-hot-paths.mjs` line 34 uses `Float64Array.from` today; PR 1 deletes that call.
 
 ## Roles
 
@@ -75,7 +75,7 @@ Use these. Do not write a second copy.
 | Packed public types                             | `tools/test/consumer-typecheck.mjs`                                                                                                                                                                                                                                    |
 | Skip-count lock pattern                         | `tools/test/check-skip-budget.mjs` and `tools/test/skip-baseline.json`                                                                                                                                                                                                 |
 | Export-name census (generated, not a lock)      | `docs/Architecture/package-export-surfaces.json`, written by `bun run docs:deps`                                                                                                                                                                                       |
-| Core hot-path bench entry                       | `tools/benchmarks/core-hot-paths.mjs`, script `bench:core`                                                                                                                                                                                                             |
+| Core hot-path bench entry                       | `tools/benchmark/core-hot-paths.mjs`, script `bench:core`                                                                                                                                                                                                              |
 | Node (V8) bench runner                          | `tools/benchmark/wasm/run-node.mjs` (`node`, never `bun run`)                                                                                                                                                                                                          |
 | Why wall-clock stays out of the aggregate suite | `vitest.config.bench.ts`, script `test:bench`                                                                                                                                                                                                                          |
 | Median timing discussion                        | `tools/benchmark/parallel/harness.ts` (do not import it; it pulls `ComputePool`)                                                                                                                                                                                       |
@@ -105,7 +105,7 @@ A Node (V8) benchmark of the calls a user actually makes, with committed fingerp
 
 Time these, and no others, in this PR. Each case returns a fingerprint (see below) and a median time.
 
-Core, imported from the built `@danielsimonjr/mathts-core` and `@danielsimonjr/mathts-core/internal` (same symbols `tools/benchmarks/core-hot-paths.mjs` already imports, plus the two internal helpers):
+Core, imported from the built `@danielsimonjr/mathts-core` and `@danielsimonjr/mathts-core/internal` (same symbols `tools/benchmark/core-hot-paths.mjs` already imports, plus the two internal helpers):
 
 | Case                     | Call                                                                                                                     | Iterations            |
 | ------------------------ | ------------------------------------------------------------------------------------------------------------------------ | --------------------- |
@@ -144,7 +144,7 @@ Build `functions` before this bench (`bunx turbo build --filter=@danielsimonjr/m
 
 ### Harness rules
 
-- Run with `node`, not `bun`. New script `bench:sprint` in the root `package.json`: `node tools/benchmarks/sprint-baseline.mjs`.
+- Run with `node`, not `bun`. New script `bench:sprint` in the root `package.json`: `node tools/benchmark/sprint-baseline.mjs`.
 - Warm up 8 times, then take the median of 5 timed reps. Interleave nothing except the control, which is a separate case run after `complex-add` (AB then, later, the control). Record `control-add / complex-add`. On the author's machine that ratio is about 1. A ratio outside `[0.5, 2]` on the author's two runs means the harness is wrong; fix the harness before committing numbers.
 - Fingerprint: one untimed call. Spell the result with `JSON.stringify` of a plain value. Numbers use `Object.is(n, -0) ? '-0' : Number.isNaN(n) ? 'NaN' : String(n)`. A `Complex` is `{ re, im }` with that spelling. A `Fraction` is `{ n: String(numerator), d: String(denominator) }`. A `BigNumber` is its `toString()`. An AST or compiled function is the fingerprint of `evaluate` of that expression, not the source text.
 - `sum-squared-deviations` allocates the array with `new Float64Array(50_000)` and a loop. Delete the `Float64Array.from` call in `core-hot-paths.mjs`. Keep `bench:core` working: it may call the same module.
@@ -152,14 +152,14 @@ Build `functions` before this bench (`bunx turbo build --filter=@danielsimonjr/m
 
 ### Files
 
-| Path                                        | Action                                                                                                                                                                                                                                                                                                                                |
-| ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `tools/benchmarks/sprint-baseline.mjs`      | **Add.** The cases, the median timer, JSON on stdout, `--check`.                                                                                                                                                                                                                                                                      |
-| `tools/benchmarks/core-hot-paths.mjs`       | **Change.** Remove `Float64Array.from`. Keep the existing rows. It may import the timer from `sprint-baseline.mjs` only if that import does not run the suite; otherwise duplicate the 15-line median helper in `core-hot-paths.mjs` and say so in the PR (a shared import that starts the suite is worse than 15 lines).             |
-| `docs/benchmarks/core-sprint-baseline.json` | **Add.** Written by the author, not by CI.                                                                                                                                                                                                                                                                                            |
-| `tools/test/sprint-baseline.test.mjs`       | **Add.** `node:test`. Spawns `node tools/benchmarks/sprint-baseline.mjs --check` with a fixture JSON, and checks the speller for `-0` and `NaN`.                                                                                                                                                                                      |
-| `package.json`                              | **Change.** Add `bench:sprint`.                                                                                                                                                                                                                                                                                                       |
-| `.github/workflows/ci.yml`                  | **Change.** New job `benchmark-baseline` (ubuntu-latest, timeout 15). Steps: checkout, setup Bun (same action as `compile`), `bun install --frozen-lockfile`, `bunx turbo build --filter=@danielsimonjr/mathts-functions`, then `node tools/benchmarks/sprint-baseline.mjs --check`. Do not add this to the `test` or `coverage` job. |
+| Path                                        | Action                                                                                                                                                                                                                                                                                                                               |
+| ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `tools/benchmark/sprint-baseline.mjs`       | **Add.** The cases, the median timer, JSON on stdout, `--check`.                                                                                                                                                                                                                                                                     |
+| `tools/benchmark/core-hot-paths.mjs`        | **Change.** Remove `Float64Array.from`. Keep the existing rows. It may import the timer from `sprint-baseline.mjs` only if that import does not run the suite; otherwise duplicate the 15-line median helper in `core-hot-paths.mjs` and say so in the PR (a shared import that starts the suite is worse than 15 lines).            |
+| `docs/benchmarks/core-sprint-baseline.json` | **Add.** Written by the author, not by CI.                                                                                                                                                                                                                                                                                           |
+| `tools/test/sprint-baseline.test.mjs`       | **Add.** `node:test`. Spawns `node tools/benchmark/sprint-baseline.mjs --check` with a fixture JSON, and checks the speller for `-0` and `NaN`.                                                                                                                                                                                      |
+| `package.json`                              | **Change.** Add `bench:sprint`.                                                                                                                                                                                                                                                                                                      |
+| `.github/workflows/ci.yml`                  | **Change.** New job `benchmark-baseline` (ubuntu-latest, timeout 15). Steps: checkout, setup Bun (same action as `compile`), `bun install --frozen-lockfile`, `bunx turbo build --filter=@danielsimonjr/mathts-functions`, then `node tools/benchmark/sprint-baseline.mjs --check`. Do not add this to the `test` or `coverage` job. |
 
 ### Committed JSON
 
@@ -170,7 +170,7 @@ Run the script twice on Node and store both runs:
   "node": "v22.x.y",
   "platform": "linux",
   "arch": "x64",
-  "command": "node tools/benchmarks/sprint-baseline.mjs",
+  "command": "node tools/benchmark/sprint-baseline.mjs",
   "note": "Timings are one machine. Fingerprints are the contract. Not a speedup claim.",
   "runs": [
     { "medianMs": {}, "controlRatio": 1.0 },
@@ -751,7 +751,7 @@ One implementation of each helper this sprint added, docs that match the code, c
 2. Grep for a second expression-length or depth constant. Only `expression/src/limits.ts` defines the three numbers.
 3. `bun run docs:deps` and commit the generated architecture diff if a previous PR missed it.
 4. `repo-tools check . --docs=docs/Architecture` at version 2.2.4. Fix Verification cells that drift.
-5. Re-run `node tools/benchmarks/sprint-baseline.mjs --check`. It must pass. If a fingerprint drifted, that is a bug in an earlier PR; fix the bug, do not refresh the fingerprint to hide it.
+5. Re-run `node tools/benchmark/sprint-baseline.mjs --check`. It must pass. If a fingerprint drifted, that is a bug in an earlier PR; fix the bug, do not refresh the fingerprint to hide it.
 6. Re-run coverage. If a package's measured percent is more than 2 points above its floor, raise the floor to `floor(measured) - 1` in `coverage-floors.json`.
 7. `bun run check:duplicates:fast` reports no new `TRUE_DUPLICATE`. `isPollutingKey` must not show up as one.
 8. Add a short note to [`docs/reference/scalar-search.md`](../reference/scalar-search.md) (or the core sprint section of `docs/README.md` if that is where the pointer lives) that the core sprint is planned in this file and gated by PRs 1–10. Releases stay off (PR #398 unmerged).

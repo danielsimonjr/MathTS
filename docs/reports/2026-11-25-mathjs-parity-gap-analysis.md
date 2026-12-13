@@ -4,7 +4,7 @@
 > Related: issues [#1549](https://github.com/danielsimonjr/MathTS/issues/1549)–[#1589](https://github.com/danielsimonjr/MathTS/issues/1589),
 > tracker [#1590](https://github.com/danielsimonjr/MathTS/issues/1590).
 > Implementation plan (already in the repo, not duplicated here):
-> [docs/superpowers/plans/2026-11-25-mathjs-parity-plan.md](../superpowers/plans/2026-11-25-mathjs-parity-plan.md).
+> [docs/archive/plans/2026-11-25-mathjs-parity-plan.md](../archive/plans/2026-11-25-mathjs-parity-plan.md).
 > Companion data: [parity.csv](2026-11-25-mathjs-parity/data/parity.csv),
 > [appendix](2026-11-25-mathjs-parity/appendix.md),
 > [totals.txt](2026-11-25-mathjs-parity/data/totals.txt),

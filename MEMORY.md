@@ -30,7 +30,7 @@ via Changesets (for example `functions/package.json` on `main`). What Phases 0â€
 | 8 Graph/geometry/CAS/intervals | 0.36.0  | graph algorithms, quaternion/procrustes, N-D `interpn`, `interval`, real `expand`/`factor`/`apart`/`together`                       |
 
 Full inventory + measured gaps: [`docs/roadmap/ORACLE_GAP_INVENTORY_2026-07-15.md`](docs/roadmap/ORACLE_GAP_INVENTORY_2026-07-15.md).
-Per-phase implementation plans: `docs/superpowers/plans/2026-07-1{5,6}-phase*.md`. Pending follow-ups
+Per-phase implementation plans: `docs/archive/plans/2026-07-1{5,6}-phase*.md`. Pending follow-ups
 (additive, non-blocking): the "Pending / follow-ups" list in [`TODO.md`](TODO.md).
 
 ---

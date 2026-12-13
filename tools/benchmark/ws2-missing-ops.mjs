@@ -7,7 +7,7 @@
  * Measures inline-JS sequential baseline vs the computePool worker path across
  * a size ladder (median of N reps). Run from repo root after a build:
  *
- *   node tools/benchmarks/ws2-missing-ops.mjs
+ *   node tools/benchmark/ws2-missing-ops.mjs
  *
  * CAVEAT: hardware/load dependent — medians of interleaved reps mitigate noise.
  */

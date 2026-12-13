@@ -21,8 +21,8 @@
  * Run from the repo root after `bun run build`. The base tree comes from
  * `node tools/benchmark/ab/make-base.mjs --workspace` (a snapshot of a built ref).
  *
- *   node tools/benchmarks/ws-r-compute-pool.mjs --tree head --out head.json
- *   node tools/benchmarks/ws-r-compute-pool.mjs --ab --out ab.json
+ *   node tools/benchmark/ws-r-compute-pool.mjs --tree head --out head.json
+ *   node tools/benchmark/ws-r-compute-pool.mjs --ab --out ab.json
  *
  * Options (every value has one default below; an environment variable WSR_<NAME> or a
  * flag overrides it):

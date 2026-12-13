@@ -77,7 +77,7 @@ export interface EigOptions {
 // eigenvectors). This is the canonical EISPACK `orthes`/`hqr2` algorithm and is
 // numerically robust for general real matrices. (A WASM `matrix_eig_general` kernel
 // once mirrored this; it was removed 2026-07-01 as a scalar pessimization — eig runs
-// in JS. See CHANGELOG / tools/benchmarks/decomp-audit.)
+// in JS. See CHANGELOG / tools/benchmark/decomp-audit.)
 //
 // Replaces the previous ad-hoc `doubleShiftQR` + inverse-iteration path, which
 // failed to converge on companion-style matrices (returned all-zero eigenvalues).

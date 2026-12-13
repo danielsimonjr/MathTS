@@ -2,9 +2,9 @@
  * Core sprint benchmark baseline (Node / V8).
  *
  *   bunx turbo build --filter=@danielsimonjr/mathts-functions
- *   node tools/benchmarks/sprint-baseline.mjs
- *   node tools/benchmarks/sprint-baseline.mjs --check
- *   node tools/benchmarks/sprint-baseline.mjs --runs 2 > docs/benchmarks/core-sprint-baseline.json
+ *   node tools/benchmark/sprint-baseline.mjs
+ *   node tools/benchmark/sprint-baseline.mjs --check
+ *   node tools/benchmark/sprint-baseline.mjs --runs 2 > docs/benchmarks/core-sprint-baseline.json
  */
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -373,7 +373,7 @@ function printMode() {
     node: process.version,
     platform: process.platform,
     arch: process.arch,
-    command: 'node tools/benchmarks/sprint-baseline.mjs',
+    command: 'node tools/benchmark/sprint-baseline.mjs',
     note: 'Timings are one machine. Fingerprints are the contract. Not a speedup claim.',
     runs,
     fingerprints,

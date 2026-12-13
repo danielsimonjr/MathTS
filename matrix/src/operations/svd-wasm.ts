@@ -3,7 +3,7 @@
  *
  * The WASM SVD path was RETIRED and REMOVED (2026-07-01): the AssemblyScript one-sided
  * Jacobi kernel was scalar + async and measured 0.4–0.7× of the pure-JS Golub-Reinsch
- * {@link svd}, worsening with size — see `tools/benchmarks/decomp-audit`. It now delegates
+ * {@link svd}, worsening with size — see `tools/benchmark/decomp-audit`. It now delegates
  * to the JS `svd`, truncated to the **thin / economy** form (`U` is `m×k`, `V` is `n×k`,
  * `k = min(m, n)`) so the result shape is unchanged. The `async` signature is retained so
  * existing callers (which `await`) are unaffected.

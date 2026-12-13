@@ -3,8 +3,8 @@
  *
  * Runs the hot unit paths straight from source with Bun:
  *
- *   bun tools/benchmarks/unit-conversions.ts            # this checkout
- *   bun tools/benchmarks/unit-conversions.ts <core/src>  # another checkout, for comparison
+ *   bun tools/benchmark/unit-conversions.ts            # this checkout
+ *   bun tools/benchmark/unit-conversions.ts <core/src>  # another checkout, for comparison
  *
  * Each row reports the median of several timed rounds after a warm-up.
  */

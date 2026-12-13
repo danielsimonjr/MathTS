@@ -5,7 +5,7 @@ import { ComputePool, DEFAULT_THRESHOLD_BY_OP } from '../src/index';
  * WS-2 completion: histogram / transpose / matvec / outer previously dispatched
  * to the worker pool UNCONDITIONALLY (no `shouldParallelize` gate), paying worker
  * copy overhead on every call — benchmarked 0.00–0.56× at every size up to 4.2M
- * elements (tools/benchmarks/ws2-missing-ops.mjs). They are now `'never'` in
+ * elements (tools/benchmark/ws2-missing-ops.mjs). They are now `'never'` in
  * DEFAULT_THRESHOLD_BY_OP with an inline sequential fallback. These tests pin:
  * (a) the inline results are numerically correct (closed-form oracles), and
  * (b) the default path really is sequential (`parallelized: false`).

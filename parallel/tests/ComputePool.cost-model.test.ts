@@ -7,7 +7,7 @@ import { ComputePool, DEFAULT_THRESHOLD_BY_OP } from '../src/index.js';
  * WS-R cost model for `ComputePool.matmul` (#935).
  *
  * `DEFAULT_THRESHOLD_BY_OP.matmul` is a count of multiply-adds (`aRows * aCols * bCols`). It is
- * the cube of the crossover size that the rule in `tools/benchmarks/ws-r-compute-pool.mjs
+ * the cube of the crossover size that the rule in `tools/benchmark/ws-r-compute-pool.mjs
  * --decide` gives for the processes recorded in `docs/benchmarks/ws-r-matmul-decision.json`.
  * The recorded grid is square and comes from one host, so the first test checks that the
  * constant follows the record. It does not check that the rule is right for other hosts.

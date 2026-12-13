@@ -5,7 +5,7 @@
  * The WASM eig path was RETIRED and REMOVED (2026-07-01): the AssemblyScript Jacobi
  * (symmetric) / Hessenberg+Francis (general) kernels were scalar + async and measured
  * 0.2–0.7× of the pure-JS path, worsening with size (~5× slower at 128²) — see
- * `tools/benchmarks/decomp-audit`. Since a genuinely fast version would be a from-scratch
+ * `tools/benchmark/decomp-audit`. Since a genuinely fast version would be a from-scratch
  * SIMD implementation (not the removed scalar code), these now simply delegate to the
  * synchronous JS `eig` / `eigvals` / `powerIteration`. The `async` signature is retained so
  * existing callers (which `await`) are unaffected.

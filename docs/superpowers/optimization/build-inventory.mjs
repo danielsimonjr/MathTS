@@ -105,7 +105,7 @@ const POLICY = 'functions/src/wasm/policy.ts';
  * `backends.wasm.operationThresholds.multiply`. `BackendManager.multiply` counts
  * `rows(A) × cols(A) × cols(B)` (multiply-adds) and picks the WASM backend at or above
  * this value; 13 824 = 24³, the first measured clear win of two Node 24 runs of
- * `tools/benchmarks/matmul-threshold.mjs` (commit 25ce9aa5, #1420). This was `256`
+ * `tools/benchmark/matmul-threshold.mjs` (commit 25ce9aa5, #1420). This was `256`
  * before that commit; do not hard-code the number in prose again. */
 const MATRIX_WASM_MULTIPLY_FLOPS = 13_824;
 const MATRIX_WASM_MULTIPLY_TEXT = 'flop count ≥ 13824 (24³)';

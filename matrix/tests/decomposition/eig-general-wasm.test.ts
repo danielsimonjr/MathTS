@@ -2,7 +2,7 @@
  * Correctness of the NON-SYMMETRIC eig path via `eigWasm`.
  *
  * `eigWasm` delegates to the JS `eig` (the WASM `matrix_eig_general` kernel was removed
- * 2026-07-01 as a scalar pessimization — see CHANGELOG / tools/benchmarks/decomp-audit). The
+ * 2026-07-01 as a scalar pessimization — see CHANGELOG / tools/benchmark/decomp-audit). The
  * JS non-symmetric path is the canonical EISPACK `orthes`/`hqr2` algorithm, so these cross-checks
  * against the JS `eig` on random non-symmetric matrices verify the shared implementation.
  *

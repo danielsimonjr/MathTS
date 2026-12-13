@@ -15,7 +15,7 @@
  * workstream.
  *
  * Run from the repo root after `bun run build`:
- *   node tools/benchmarks/ws-r-kernel-routing.mjs --out record.json
+ *   node tools/benchmark/ws-r-kernel-routing.mjs --out record.json
  *
  * Options (every value has one default below; an environment variable WSR_<NAME> or a flag
  * overrides it):

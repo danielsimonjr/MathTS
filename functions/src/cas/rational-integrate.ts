@@ -9,7 +9,7 @@
  * convention (`IntPoly`, index = degree) from the #7 factorization engine
  * for the integer representation.
  *
- * See docs/superpowers/plans/2026-07-20-risch-layer1-rational-integration.md
+ * See docs/archive/plans/2026-07-20-risch-layer1-rational-integration.md
  * (Task 1). Later tasks build denominator factorization, exact-ℚ partial
  * fractions, and per-factor closed-form integration on top of this module.
  */

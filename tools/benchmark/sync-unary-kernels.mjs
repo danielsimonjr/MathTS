@@ -25,7 +25,7 @@
  *
  * Run from the repo root after a build:
  *
- *   node tools/benchmarks/sync-unary-kernels.mjs unary mapped fft matmul
+ *   node tools/benchmark/sync-unary-kernels.mjs unary mapped fft matmul
  */
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';

@@ -29,10 +29,10 @@ _Last updated: 2026-12-09._
 ### Post-compat-release parity roadmap
 
 The mathjs 15.3.0 compat full-suite is the prerequisite milestone
-([`docs/superpowers/plans/2026-11-26-mathjs-full-suite-plan.md`](docs/superpowers/plans/2026-11-26-mathjs-full-suite-plan.md),
+([`docs/archive/plans/2026-11-26-mathjs-full-suite-plan.md`](docs/archive/plans/2026-11-26-mathjs-full-suite-plan.md),
 `@danielsimonjr/mathts-compat`). Everything else that was open on 2026-11-26
 is sequenced in
-[`docs/superpowers/plans/2026-11-26-future-features-parity-roadmap-plan.md`](docs/superpowers/plans/2026-11-26-future-features-parity-roadmap-plan.md).
+[`docs/archive/plans/2026-11-26-future-features-parity-roadmap-plan.md`](docs/archive/plans/2026-11-26-future-features-parity-roadmap-plan.md).
 
 That plan accounts for all **145** open issues at snapshot time:
 
@@ -53,7 +53,7 @@ Acceleration work is sequenced separately from the parity issues, from the same
 inventory the code was checked against
 (`docs/superpowers/optimization/inventory.json`, README in that directory):
 
-[`docs/superpowers/plans/2026-11-26-wasm-workpool-webgpu-optimization-plan.md`](docs/superpowers/plans/2026-11-26-wasm-workpool-webgpu-optimization-plan.md).
+[`docs/archive/plans/2026-11-26-wasm-workpool-webgpu-optimization-plan.md`](docs/archive/plans/2026-11-26-wasm-workpool-webgpu-optimization-plan.md).
 
 Wave 0 would wire the public dense product and flat `matmul` through the thresholds
 already measured in code (WASM GEMM at 13_824 flops, pool matmul at 7_077_888
@@ -164,7 +164,7 @@ the Definition of Ready (see the process doc). Add here so ideas aren't lost.
 
 - **2026-11-26 — mathjs 15.3.0 compat full-suite prerequisite closed.**
   Issues #1773 and #1776–#1794 are closed on GitHub; execution plan
-  `docs/superpowers/plans/2026-11-26-mathjs-full-suite-plan.md`. Release
+  `docs/archive/plans/2026-11-26-mathjs-full-suite-plan.md`. Release
   checklist #1806 remains open.
 
 - **2026-11-04 — Gap analysis closure (32 items, 5 batches).** A verified

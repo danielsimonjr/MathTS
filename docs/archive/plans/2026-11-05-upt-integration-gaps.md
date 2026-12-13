@@ -933,7 +933,7 @@ Placeholder scan: no TBD. The D1 test contains the full `searchScalars` call. Ty
 
 ## Execution Handoff
 
-Plan complete and saved to `docs/superpowers/plans/2026-11-05-upt-integration-gaps.md`. Two execution options:
+Plan complete and saved to `docs/archive/plans/2026-11-05-upt-integration-gaps.md`. Two execution options:
 
 **1. Subagent-Driven (recommended)** — a fresh subagent per task, review between tasks.
 

@@ -6,7 +6,7 @@
 
 **Snapshot:** `gh issue list -R danielsimonjr/MathTS --state open --limit 500 --json number,title,labels,body` on 2026-11-26. **145 open issues.** Head of `main` at plan time: `c5c16f935869b28318de047220bd5574037969c9`.
 
-**Prerequisite (do not implement from this file):** [`docs/superpowers/plans/2026-11-26-mathjs-full-suite-plan.md`](2026-11-26-mathjs-full-suite-plan.md) — **✅ complete** (all listed compat parity issues closed on GitHub as of 2026-12-09; release checklist #1806 still open).
+**Prerequisite (do not implement from this file):** [`docs/archive/plans/2026-11-26-mathjs-full-suite-plan.md`](2026-11-26-mathjs-full-suite-plan.md) — **✅ complete** (all listed compat parity issues closed on GitHub as of 2026-12-09; release checklist #1806 still open).
 
 ## Executive summary
 

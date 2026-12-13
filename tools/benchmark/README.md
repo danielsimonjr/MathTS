@@ -1,7 +1,7 @@
 # Benchmarks
 
 Standalone reproducible micro-benchmarks (not a workspace member). Run with a plain
-`node tools/benchmarks/<file>.mjs` from the repo root (needs `npm run build:wasm` first so
+`node tools/benchmark/<file>.mjs` from the repo root (needs `npm run build:wasm` first so
 `assembly/build/mathts.wasm` exists).
 
 ## `elementwise-wasm-single.mjs` / `elementwise-wasm-chain.mjs` — the B8 acceleration spike
