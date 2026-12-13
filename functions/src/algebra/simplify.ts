@@ -1,16 +1,22 @@
-import * as is from '../utils/is.js';
-import { isParenthesisNode } from '../utils/is.js';
+import {
+  factory,
+  hasOwnProperty,
+  createEmptyMap,
+  createMap,
+} from '@danielsimonjr/mathts-core/internal';
+import {
+  factoryChecks as is,
+  isParenthesisNode,
+  type TypedFunction,
+} from '@danielsimonjr/mathts-core/factory-substrate';
 import {
   isConstantNode,
   isVariableNode,
   isNumericNode,
   isConstantExpression,
 } from './simplify/wildcards.js';
-import { factory } from '../utils/factory.js';
 import { tryPolynomialCanonicalForm } from '../typed/polynomial-canonical.js';
 import { createUtil } from './simplify/util.js';
-import { hasOwnProperty } from '../utils/object.js';
-import { createEmptyMap, createMap } from '../utils/map.js';
 import type {
   MathNode,
   SymbolNode,
@@ -23,11 +29,10 @@ import type {
   ObjectNode,
   FunctionNode,
 } from '../utils/node.js';
-import type { TypedFunction } from '../core/function/typed.js';
 
 /**
  * Structural node guards, narrowed to the node types of this file. They test the
- * node's flag and its constructor prototype (see utils/is.ts) and never its class,
+ * node's flag and its constructor prototype (see core/src/factory-substrate/factory-guards.ts) and never its class,
  * so a node built by another parse is matched like an own node (#937).
  */
 function nodeGuard<T>(test: (x: unknown) => boolean): (x: unknown) => x is T {

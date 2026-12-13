@@ -1,9 +1,9 @@
-import { factory } from '../utils/factory.js';
-import type { TypedFunction } from '../core/function/typed.js';
-import type { ConfigOptions } from '../shared/config.js';
-import type { Complex } from '../type/complex/Complex.js';
-import type { BigNumber } from '../type/bignumber/BigNumber.js';
-import { asechNumber } from '@danielsimonjr/mathts-core/internal';
+import { factory, type ConfigOptions, asechNumber } from '@danielsimonjr/mathts-core/internal';
+import {
+  type TypedFunction,
+  type FactoryComplex as Complex,
+  type BigNumberInstance as BigNumber,
+} from '@danielsimonjr/mathts-core/factory-substrate';
 
 // Type definitions for asech
 interface ComplexConstructor {

@@ -1,5 +1,4 @@
-import { factory } from '../utils/factory.js';
-import { clone } from '../utils/object.js';
+import { factory, clone } from '@danielsimonjr/mathts-core/internal';
 import { slice2d } from './slice-2d.js';
 
 // Type definitions

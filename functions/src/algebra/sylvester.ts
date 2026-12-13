@@ -1,8 +1,7 @@
 import { BigNumber, Fraction, isBigNumber, isFraction } from '@danielsimonjr/mathts-core';
 import { assertAllocSize } from '../utils/limits.js';
-import { factory } from '../utils/factory.js';
-import type { TypedFunction } from '../core/function/typed.js';
-import { notSquareError } from '@danielsimonjr/mathts-core/internal';
+import { factory, notSquareError } from '@danielsimonjr/mathts-core/internal';
+import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 
 // Type definitions for sylvester
 interface MatrixType {

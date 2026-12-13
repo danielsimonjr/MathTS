@@ -1,6 +1,7 @@
-import { factory } from '../utils/factory.js';
+import { factory } from '@danielsimonjr/mathts-core/internal';
+import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 
-import { TypedFunction, Matrix } from '../types.js';
+import type { Matrix } from '../types.js';
 
 /** Generator callback: maps an index to an entry value. */
 type GeneratorFn = (index: number[]) => unknown;

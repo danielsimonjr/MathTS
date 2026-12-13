@@ -1,3 +1,4 @@
+import { factory } from '@danielsimonjr/mathts-core/internal';
 import {
   isAccessorNode,
   isArrayNode,
@@ -6,12 +7,11 @@ import {
   isIndexNode,
   isObjectNode,
   isOperatorNode,
-} from '../utils/is.js';
-import { getOperator } from '../expression/operators.js';
+  getOperator,
+  type TypedFunction,
+} from '@danielsimonjr/mathts-core/factory-substrate';
 import { createUtil } from './simplify/util.js';
-import { factory } from '../utils/factory.js';
 import type { MathNode } from '../utils/node.js';
-import type { TypedFunction } from '../core/function/typed.js';
 
 // Rich runtime node shapes. The is.ts guards only assert the discriminant flag,
 // so accessing runtime fields (op, fn, value, items, ...) requires casting the

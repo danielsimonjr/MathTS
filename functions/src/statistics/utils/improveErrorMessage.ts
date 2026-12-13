@@ -1,4 +1,4 @@
-import { typeOf } from '../../utils/is.js';
+import { factoryTypeOf as typeOf } from '@danielsimonjr/mathts-core/factory-substrate';
 
 // Error with additional data property
 interface TypedError extends Error {

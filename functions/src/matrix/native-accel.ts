@@ -17,11 +17,11 @@
  * against numpy.
  */
 import { determinantFromPivots } from './determinant-scale.js';
-import { hypotList } from '../utils/hypot-list.js';
+import { isFraction } from '@danielsimonjr/mathts-core/internal';
+import { hypotList } from '@danielsimonjr/mathts-core/factory-substrate';
 import { DenseMatrix, lu, eig, balanceForEig } from '@danielsimonjr/mathts-matrix';
 import { Complex } from '@danielsimonjr/mathts-core';
 import { defineRemovedVectorsGetter } from './eigs.js';
-import { isFraction } from '../utils/is.js';
 
 /** Below this dimension the factory path is already sub-millisecond; native
  *  conversion overhead isn't worth it and the well-tested factory path runs. */

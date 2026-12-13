@@ -1,5 +1,5 @@
-import { isInteger } from '../utils/number.js';
-import { factory } from '../utils/factory.js';
+import { isInteger, factory, type ConfigOptions } from '@danielsimonjr/mathts-core/internal';
+import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 import { expand as algebraExpand } from '../typed/algebra.js';
 import { polyFromExpression, polyToDenseCoefficients } from '../typed/polynomial-ideal.js';
 import type {
@@ -9,8 +9,6 @@ import type {
   OperatorNode,
   ParenthesisNode,
 } from '../utils/node.js';
-import type { TypedFunction } from '../core/function/typed.js';
-import type { ConfigOptions } from '../shared/config.js';
 
 // Type definitions for rationalize
 interface ConstantNodeConstructor {

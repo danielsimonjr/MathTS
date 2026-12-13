@@ -1,6 +1,5 @@
-import { factory } from '../utils/factory.js';
-import { deepMap } from '../utils/collection.js';
-import type { TypedFunction } from '../core/function/typed.js';
+import { factory, deepMap } from '@danielsimonjr/mathts-core/internal';
+import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 import type { Matrix, BigNumber, Fraction } from '../types.js';
 
 // Type definitions for real part operation

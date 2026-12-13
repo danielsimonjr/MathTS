@@ -36,7 +36,10 @@ import {
   gammaNumber,
   product,
   unaryCollectionCallback,
+  deepMap,
+  arraySize,
 } from '@danielsimonjr/mathts-core/internal';
+import { factoryIsSparseMatrix as isBoxedSparse } from '@danielsimonjr/mathts-core/factory-substrate';
 import { mathTyped, BigNumber, isBigNumber } from '@danielsimonjr/mathts-core';
 import { Fraction } from '@danielsimonjr/mathts-core';
 import { factorySignatures } from './factory-signatures.js';
@@ -47,7 +50,6 @@ import {
   integerOfFraction,
 } from './exact-integers.js';
 import type { IMatrix as Matrix } from '@danielsimonjr/mathts-core';
-import { deepMap } from '../utils/collection.js';
 import { assertAllocSize, assertLoopOrder, dimensionNumber } from '../utils/limits.js';
 import { binomialBigInt, rangeProductBigInt } from '../probability/bigint-binomial.js';
 import { binomialLoop, roundedLoop } from '../probability/rounded-loop.js';
@@ -60,9 +62,7 @@ import {
   isNativeMatrix,
   isSparseMatrix as isNativeSparse,
 } from '@danielsimonjr/mathts-matrix';
-import { isSparseMatrix as isBoxedSparse } from '../utils/is.js';
 import { collectionSize, type VectorMatrix } from './number-matrix.js';
-import { arraySize } from '../utils/array.js';
 import { multinomialExact } from '../probability/multinomial-exact.js';
 
 type CountCollection = unknown[] | Matrix | DenseMatrix | SparseMatrix;

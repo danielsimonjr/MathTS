@@ -1,9 +1,11 @@
-import { deepForEach } from '../utils/collection.js';
-import { isBigNumber, isComplex } from '../utils/is.js';
-import { factory } from '../utils/factory.js';
+import { deepForEach, factory } from '@danielsimonjr/mathts-core/internal';
+import {
+  factoryIsBigNumber as isBigNumber,
+  type TypedFunction,
+} from '@danielsimonjr/mathts-core/factory-substrate';
+import { isComplex } from '../utils/is.js';
 import { improveErrorMessage } from './utils/improveErrorMessage.js';
 import { sumSquaredDeviations } from '@danielsimonjr/mathts-core';
-import type { TypedFunction } from '../core/function/typed.js';
 
 /**
  * Check if an array is a flat array of plain numbers

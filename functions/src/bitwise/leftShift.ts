@@ -1,18 +1,23 @@
-import { createMatAlgo02xDS0 } from '../type/matrix/utils/matAlgo02xDS0.js';
-import { createMatAlgo11xS0s } from '../type/matrix/utils/matAlgo11xS0s.js';
-import { createMatAlgo14xDs } from '../type/matrix/utils/matAlgo14xDs.js';
-import { createMatAlgo01xDSid } from '../type/matrix/utils/matAlgo01xDSid.js';
-import { createMatAlgo10xSids } from '../type/matrix/utils/matAlgo10xSids.js';
-import { createMatAlgo08xS0Sid } from '../type/matrix/utils/matAlgo08xS0Sid.js';
-import { factory } from '../utils/factory.js';
-import { createMatrixAlgorithmSuite } from '../type/matrix/utils/matrixAlgorithmSuite.js';
-import { createMatAlgo15xAs } from '../type/matrix/utils/matAlgo15xAs.js';
-import { clone, deepMap } from '../utils/array.js';
-import { leftShiftNumber } from '@danielsimonjr/mathts-core/internal';
-import { leftShiftBigNumber } from '../utils/bignumber/bitwise.js';
-import type { BigNumber } from '../type/bignumber/BigNumber.js';
-import type { TypedFunction } from '../core/function/typed.js';
-import type { AlgorithmFunction } from '../type/matrix/types.js';
+import {
+  factory,
+  cloneArray as clone,
+  deepMapArray as deepMap,
+  leftShiftNumber,
+} from '@danielsimonjr/mathts-core/internal';
+import {
+  createMatAlgo02xDS0,
+  createMatAlgo11xS0s,
+  createMatAlgo14xDs,
+  createMatAlgo01xDSid,
+  createMatAlgo10xSids,
+  createMatAlgo08xS0Sid,
+  createMatrixAlgorithmSuite,
+  createMatAlgo15xAs,
+  leftShiftBigNumber,
+  type BigNumberInstance as BigNumber,
+  type TypedFunction,
+  type AlgorithmFunction,
+} from '@danielsimonjr/mathts-core/factory-substrate';
 
 // Type definitions for leftShift
 interface Matrix {

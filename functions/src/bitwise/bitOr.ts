@@ -1,12 +1,13 @@
-import { bitOrBigNumber } from '../utils/bignumber/bitwise.js';
-import { factory } from '../utils/factory.js';
-import { createMatAlgo10xSids } from '../type/matrix/utils/matAlgo10xSids.js';
-import { createMatAlgo04xSidSid } from '../type/matrix/utils/matAlgo04xSidSid.js';
-import { createMatAlgo01xDSid } from '../type/matrix/utils/matAlgo01xDSid.js';
-import { createMatrixAlgorithmSuite } from '../type/matrix/utils/matrixAlgorithmSuite.js';
-import { bitOrNumber } from '@danielsimonjr/mathts-core/internal';
-import type { TypedFunction } from '../core/function/typed.js';
-import type { AlgorithmFunction } from '../type/matrix/types.js';
+import { factory, bitOrNumber } from '@danielsimonjr/mathts-core/internal';
+import {
+  bitOrBigNumber,
+  createMatAlgo10xSids,
+  createMatAlgo04xSidSid,
+  createMatAlgo01xDSid,
+  createMatrixAlgorithmSuite,
+  type TypedFunction,
+  type AlgorithmFunction,
+} from '@danielsimonjr/mathts-core/factory-substrate';
 
 // Type definitions for bitOr
 interface BitOrDependencies {

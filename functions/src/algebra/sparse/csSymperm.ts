@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: LGPL-2.1+
 // https://github.com/DrTimothyAldenDavis/SuiteSparse/tree/dev/CSparse/Source
 import { csCumsum } from './csCumsum.js';
-import { factory } from '../../utils/factory.js';
-import type { TypedFunction } from '../../core/function/typed.js';
+import { factory } from '@danielsimonjr/mathts-core/internal';
+import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 
 // Sparse matrix internal structure
 /**

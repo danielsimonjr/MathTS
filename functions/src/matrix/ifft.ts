@@ -1,8 +1,7 @@
 import { Complex } from '@danielsimonjr/mathts-core';
-import { arraySize } from '../utils/array.js';
+import { arraySize, factory } from '@danielsimonjr/mathts-core/internal';
 import { fftCoreFloat64 } from '../native/signal/fft-core-f64.js';
 import { complexToInterleaved } from './complex-to-interleaved.js';
-import { factory } from '../utils/factory.js';
 import { isMatrix } from '../utils/is.js';
 
 // Minimum array size for WASM to be beneficial

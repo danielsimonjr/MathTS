@@ -1,7 +1,5 @@
-import { clone } from '../utils/object.js';
-import { squeeze as arraySqueeze } from '../utils/array.js';
-import { factory } from '../utils/factory.js';
-import type { TypedFunction } from '../core/function/typed.js';
+import { clone, squeeze as arraySqueeze, factory } from '@danielsimonjr/mathts-core/internal';
+import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 
 interface SqueezeDependencies {
   typed: TypedFunction;

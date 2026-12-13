@@ -1,14 +1,14 @@
-import { isInteger } from '../utils/number.js';
-import { factory } from '../utils/factory.js';
+import { isInteger, factory, type ConfigOptions } from '@danielsimonjr/mathts-core/internal';
+import {
+  type TypedFunction,
+  type AlgorithmFunction,
+  createMatAlgo03xDSf,
+  createMatAlgo05xSfSf,
+  createMatAlgo12xSfs,
+  createMatrixAlgorithmSuite,
+} from '@danielsimonjr/mathts-core/factory-substrate';
 import { fractionGcd } from './fraction-gcd.js';
-import type { TypedFunction } from '../core/function/typed.js';
-import type { AlgorithmFunction } from '../type/matrix/types.js';
-import type { ConfigOptions } from '../shared/config.js';
 import { createMod } from './mod.js';
-import { createMatAlgo03xDSf } from '../type/matrix/utils/matAlgo03xDSf.js';
-import { createMatAlgo05xSfSf } from '../type/matrix/utils/matAlgo05xSfSf.js';
-import { createMatAlgo12xSfs } from '../type/matrix/utils/matAlgo12xSfs.js';
-import { createMatrixAlgorithmSuite } from '../type/matrix/utils/matrixAlgorithmSuite.js';
 
 // Type definitions for gcd
 interface BigNumberType {

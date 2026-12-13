@@ -19,9 +19,7 @@ export { hasOwnProperty, endsWith, warnOnce, memoize } from './shared.js';
 export type { MemoizedFunction } from './shared.js';
 
 // mathjs-compatible tolerance/matrix/number config (ConfigOptions/DEFAULT_CONFIG),
-// consolidated from the byte-identical copy formerly in
-// `functions/src/core/config.ts` (see the cross-package dedup pass,
-// docs/Architecture/duplicate-symbols.json). Distinct from — and NOT to be
+// shared by the factory substrate and its hosts. Distinct from — and NOT to be
 // confused with — the publicly-exported `MathTSConfig`/`DEFAULT_CONFIG` from
 // `./factory/factory.ts` (the factory-registry/backend-routing config); the two
 // serve different subsystems and are intentionally NOT merged.
@@ -65,24 +63,8 @@ export type {
 // The one bigint greatest common divisor of the monorepo (non-negative for any signs).
 export { gcdBigInt } from './types/bigint-gcd.js';
 
-// mathjs-style factory helpers (name-sorted DAG loader), consolidated from the
-// duplicate copies formerly in expression/src/utils/factory.ts and
-// functions/src/utils/factory.ts. `isFactory`/`assertDependencies`/
-// `isOptionalDependency`/`stripOptionalNotation` were adopted in Bucket B slice 1;
-// `sortFactories`/`create` are now ALSO adopted (Bucket B, commit 2) — this file's
-// `sortFactories` throws on ANY circular dependency (direct or indirect; see
-// `core/tests/factory-sort.test.ts`), which was a proven behavioral fix over the two
-// packages' former local copies (which only special-cased direct 2-cycles and
-// otherwise silently broke longer cycles via a visited-set guard without throwing).
-// Verified neither package's real factory-registration graph contains an actual
-// cycle before adopting core's stricter version — see
-// `functions/tests/dedup-bucketB-equivalence.test.ts` and each package's
-// `tests/utils-factory.test.ts`.
-//
-// `factory()`/`FactoryFunction`/`CreateFunction` remain DELIBERATELY LOCAL to each
-// package — core's stricter `CreateFunction<TDeps extends Record<string, unknown>>`
-// constraint rejects real call sites (see slice 1's note); only `sortFactories`/
-// `create` (which don't depend on that generic) are shared here.
+// Dependency factories and their DAG loader. The callable factory accepts
+// both indexed dependency records and named dependency interfaces.
 export * from './factory.js';
 
 // Generic-value string formatting, consolidated from expression/src/utils/string.ts

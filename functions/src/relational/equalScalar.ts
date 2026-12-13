@@ -1,11 +1,13 @@
-import { nearlyEqual as bigNearlyEqual } from '../utils/bignumber/nearlyEqual.js';
-import { nearlyEqual } from '../utils/number.js';
-import { factory } from '../utils/factory.js';
-import { complexEquals } from '../utils/complex.js';
+import {
+  nearlyEqualBigNumber as bigNearlyEqual,
+  nearlyEqual,
+  factory,
+  ConfigOptions,
+} from '@danielsimonjr/mathts-core/internal';
+import { complexEquals, type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 import { createCompareUnits } from './compareUnits.js';
 
-import { TypedFunction, BigNumber, Complex, Fraction } from '../types.js';
-import { ConfigOptions } from '../shared/config.js';
+import type { BigNumber, Complex, Fraction } from '../types.js';
 
 const name = 'equalScalar';
 const dependencies = ['typed', 'config'];

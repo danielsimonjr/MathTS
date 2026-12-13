@@ -1,13 +1,15 @@
 import { determinantWithScaledRows } from './determinant-scale.js';
 import { isMatrix } from '../utils/is.js';
-import { clone } from '../utils/object.js';
-import { format } from '../utils/string.js';
-import { factory } from '../utils/factory.js';
+import {
+  clone,
+  formatGeneric as format,
+  factory,
+  notSquareError,
+} from '@danielsimonjr/mathts-core/internal';
 
 // Type definitions
 import type BigNumber from 'bignumber.js';
 import type { Complex } from 'complex.js';
-import { notSquareError } from '@danielsimonjr/mathts-core/internal';
 
 /** Scalar types supported by det */
 type Scalar = number | BigNumber | Complex;

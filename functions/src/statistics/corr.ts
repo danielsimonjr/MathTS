@@ -1,4 +1,5 @@
-import { factory } from '../utils/factory.js';
+import { factory } from '@danielsimonjr/mathts-core/internal';
+import { realScale, type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 import {
   BigNumber,
   isFraction,
@@ -6,8 +7,6 @@ import {
   pairwiseDot,
   squareSumsKeepDigits,
 } from '@danielsimonjr/mathts-core';
-import { realScale } from '../utils/real-scale.js';
-import type { TypedFunction } from '../core/function/typed.js';
 import { typedArrayPairToNumbers } from './numeric-data.js';
 
 // Type definitions for corr

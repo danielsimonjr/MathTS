@@ -15,7 +15,11 @@ export { chain } from '../type/chain/native-chain.js';
 export type { PublicConfigOptions } from '../config-api.js';
 export { MatrixIndex } from '../matrix-index-api.js'; // #1818: the mathjs matrix `Index` class
 export type { MatrixIndexInstance } from '../matrix-index-api.js';
-export { importFactory, type ImportObject, type ImportOptions } from '../core/function/import.js';
+export {
+  importFactory,
+  type ImportObject,
+  type ImportOptions,
+} from '@danielsimonjr/mathts-core/factory-substrate';
 // Canonical `ArgumentsError` (#1567): the one class identity for the argument-count
 // errors the typed layer throws (`DimensionError`/`IndexError` are canonical on
 // `@danielsimonjr/mathts-core`, which this package imports).
@@ -25,28 +29,29 @@ export { ArgumentsError } from '@danielsimonjr/mathts-core/internal';
 // `await loadWasm()` resolves true, every function runs its JavaScript path.
 export { loadWasm, isWasmLoaded } from '../wasm/WasmLoader.js';
 
+export { isNumber, isComplex } from '../utils/is.js';
 export {
-  isNumber,
-  isBigNumber,
   isBigInt,
-  isComplex,
   isFraction,
-  isUnit,
   isString,
   isArray,
-  isRange,
-  isIndex,
   isBoolean,
-  isResultSet,
-  isHelp,
   isFunction,
   isDate,
   isRegExp,
   isObject,
   isMap,
-  isPartitionedMap,
   isNull,
   isUndefined,
+} from '@danielsimonjr/mathts-core/internal';
+export {
+  factoryIsBigNumber as isBigNumber,
+  factoryIsUnit as isUnit,
+  factoryIsRange as isRange,
+  factoryIsIndex as isIndex,
+  isResultSet,
+  isHelp,
+  isPartitionedMap,
   isAccessorNode,
   isArrayNode,
   isAssignmentNode,
@@ -64,7 +69,7 @@ export {
   isRelationalNode,
   isSymbolNode,
   isChain,
-} from '../utils/is.js';
+} from '@danielsimonjr/mathts-core/factory-substrate';
 // True for a matrix of either family (a `matrix()` result or a matrix-package matrix, #1878).
 export {
   isMatrix,
@@ -83,7 +88,7 @@ export type {
 } from '../front-export.js';
 // CODATA 2022 absolute uncertainty of a physical constant by name. The dimensionless
 // constants (`fineStructure`, ...) are plain numbers, so their uncertainty lives here (#1860).
-export { codataUncertainty } from '../type/unit/physicalConstants.js';
+export { codataUncertainty } from '@danielsimonjr/mathts-core/factory-substrate';
 
 // GC4 — mathjs canonical `help(search)` export (Help class + embedded docs).
 export { help, Help } from '../help.js';

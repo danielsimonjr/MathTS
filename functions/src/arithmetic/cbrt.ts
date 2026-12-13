@@ -1,8 +1,14 @@
-import { factory } from '../utils/factory.js';
-import { isBigNumber, isComplex, isFraction } from '../utils/is.js';
-import { cbrtNumber } from '@danielsimonjr/mathts-core/internal';
-import type { TypedFunction } from '../core/function/typed.js';
-import type { ConfigOptions } from '../shared/config.js';
+import {
+  factory,
+  isFraction,
+  cbrtNumber,
+  type ConfigOptions,
+} from '@danielsimonjr/mathts-core/internal';
+import {
+  factoryIsBigNumber as isBigNumber,
+  type TypedFunction,
+} from '@danielsimonjr/mathts-core/factory-substrate';
+import { isComplex } from '../utils/is.js';
 
 // Type definitions for cbrt
 interface ComplexType {

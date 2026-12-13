@@ -6,19 +6,20 @@
  * import paths below were adjusted (fixture moved one directory deeper); the
  * function bodies are untouched. Do not import this file from `src/`.
  */
-import { isInteger } from '../../../src/utils/number.js';
 import {
-  isNumber,
-  isBigNumber,
+  isInteger,
   isArray,
   isString,
   Index,
   Matrix,
   IndexDimension,
-} from '../../../src/utils/is.js';
-import { format } from '../../../src/utils/string.js';
-import { DimensionError, IndexError } from '@danielsimonjr/mathts-core/internal';
-import { deepStrictEqual } from '../../../src/utils/object.js';
+  formatGeneric as format,
+  DimensionError,
+  IndexError,
+  deepStrictEqual,
+} from '@danielsimonjr/mathts-core/internal';
+import { factoryIsBigNumber as isBigNumber } from '@danielsimonjr/mathts-core/factory-substrate';
+import { isNumber } from '../../../src/utils/is.js';
 
 // Type definitions
 export type NestedArray<T> = T | NestedArray<T>[];

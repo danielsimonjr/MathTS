@@ -164,6 +164,9 @@ export const DEFAULT_CONFIG
 // Error classes
 export class MathError, ArgumentsError, IndexError, DimensionError, DomainError, NumericError, ParseError, DimensionMismatchError, UnitParseError
 
+// Subpath: @danielsimonjr/mathts-core/factory-substrate — typed factory, configuration view,
+// matrix algorithms, chain and unit factories, and BigNumber helpers.
+
 // Subpath: @danielsimonjr/mathts-core/internal — cold shared utils (is/number/object/array/
 // collection/map/string/customs/switch), WASM integrity + WasmModuleLoader, and shared types.
 // NOT on the browser-safe `.` entry.

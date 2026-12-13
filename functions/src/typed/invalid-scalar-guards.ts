@@ -8,8 +8,7 @@
  * for values typed-function would convert or report as a missing argument.
  */
 import { isBigNumber, isComplex, isDual, isFraction, mathTyped } from '@danielsimonjr/mathts-core';
-import { safeNumberType } from '../utils/number.js';
-import type { ConfigOptions } from '../shared/config.js';
+import { safeNumberType, type ConfigOptions } from '@danielsimonjr/mathts-core/internal';
 import { factoryScope } from '../shared/scope.js';
 import { isNativeMatrix } from '@danielsimonjr/mathts-matrix';
 

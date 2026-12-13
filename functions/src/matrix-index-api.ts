@@ -10,7 +10,7 @@
  * Kept in its own file (not factories/index.ts), like `config-api.ts`.
  */
 import { factory_compatBridge } from './factories/index.js';
-import type { createIndexClass } from './type/matrix/MatrixIndex.js';
+import type { createIndexClass } from '@danielsimonjr/mathts-core/factory-substrate';
 
 /**
  * Matrix subscript: one range, set or number per dimension. `Matrix.get`,

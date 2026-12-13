@@ -1,8 +1,5 @@
-import { factory } from '../utils/factory.js';
-import type { TypedFunction } from '../core/function/typed.js';
-import type { ConfigOptions } from '../shared/config.js';
-import { promoteLogarithm } from '../utils/bigint.js';
-import { logNumber } from '@danielsimonjr/mathts-core/internal';
+import { factory, type ConfigOptions, logNumber } from '@danielsimonjr/mathts-core/internal';
+import { type TypedFunction, promoteLogarithm } from '@danielsimonjr/mathts-core/factory-substrate';
 
 // Type definitions for log
 interface ComplexType {

@@ -1,7 +1,6 @@
 import { isMatrix } from '../utils/is.js';
-import { isInteger } from '../utils/number.js';
-import { factory } from '../utils/factory.js';
-import { findTypedImpl } from '../utils/typed-impl.js';
+import { isInteger, factory } from '@danielsimonjr/mathts-core/internal';
+import { findTypedImpl } from '@danielsimonjr/mathts-core/factory-substrate';
 
 // Type definitions
 interface Matrix {

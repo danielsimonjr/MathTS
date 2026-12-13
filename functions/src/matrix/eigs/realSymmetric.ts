@@ -1,4 +1,4 @@
-import { clone } from '../../utils/object.js';
+import { clone } from '@danielsimonjr/mathts-core/internal';
 import type BigNumber from 'bignumber.js';
 
 /** Scalar types for real symmetric eigenvalue computation */

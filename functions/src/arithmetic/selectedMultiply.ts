@@ -1,9 +1,11 @@
-import type { TypedFunction } from '../core/function/typed.js';
+import { factory } from '@danielsimonjr/mathts-core/internal';
+import {
+  type TypedFunction,
+  createMatAlgo11xS0s,
+  createMatAlgo14xDs,
+} from '@danielsimonjr/mathts-core/factory-substrate';
 import { BridgeDenseMatrix, BridgeSparseMatrix } from '../shared/matrix-bridge.js';
 import { cscProduct } from '../typed/sparse-product.js';
-import { createMatAlgo11xS0s } from '../type/matrix/utils/matAlgo11xS0s.js';
-import { createMatAlgo14xDs } from '../type/matrix/utils/matAlgo14xDs.js';
-import { factory } from '../utils/factory.js';
 import { isMatrix } from '../utils/is.js';
 import { multiplyMatrixEntries } from './matrix-product.js';
 

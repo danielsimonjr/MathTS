@@ -20,7 +20,7 @@ import { mathTyped } from '@danielsimonjr/mathts-core';
 // The single, merged Unit. `Unit` (the value) constructs it; `UnitInstance` is the
 // instance type used in signatures.
 import { Unit, type UnitInstance } from '@danielsimonjr/mathts-core';
-import { arraySize, broadcastSizes, broadcastTo } from '../utils/array.js';
+import { arraySize, broadcastSizes, broadcastTo } from '@danielsimonjr/mathts-core/internal';
 
 /** A matrix operand of `to`: its entries as an array, and a matrix of its own kind for a result. */
 interface UnitMatrix {

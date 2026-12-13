@@ -7,17 +7,32 @@ import {
   odeMaxAttempts,
   odeMaxStepsError,
 } from './ode-step-limit.js';
-import { isUnit, isNumber, isBigNumber } from '../../utils/is.js';
-import { factory } from '../../utils/factory.js';
+import { factory } from '@danielsimonjr/mathts-core/internal';
+import {
+  factoryIsUnit as isUnit,
+  factoryIsBigNumber as isBigNumber,
+  type TypedFunction,
+} from '@danielsimonjr/mathts-core/factory-substrate';
+import { isNumber } from '../../utils/is.js';
 import { DenseMatrix, lu, luSolve, matMul as _matMul } from '@danielsimonjr/mathts-matrix';
-import type {
-  MathNumericType,
-  MathArray,
-  Matrix,
-  Unit,
-  BigNumber,
-  TypedFunction,
-} from '../../types.js';
+import type { MathNumericType, MathArray, Matrix, Unit, BigNumber } from '../../types.js';
+
+interface SolveODEDependencies {
+  typed: TypedFunction;
+  add: TypedFunction;
+  subtract: TypedFunction;
+  multiply: TypedFunction;
+  divide: TypedFunction;
+  max: TypedFunction;
+  abs: TypedFunction;
+  isPositive: TypedFunction;
+  isNegative: TypedFunction;
+  larger: TypedFunction;
+  smaller: TypedFunction;
+  unaryMinus: TypedFunction;
+  matrix: (data: unknown) => Matrix;
+  bignumber: (value: unknown) => BigNumber;
+}
 
 const name = 'solveODE';
 const dependencies = [
@@ -1581,9 +1596,7 @@ export type SolveODEFunction = SolveODEOverloads & TypedFunction;
 
 export const createSolveODE = /* #__PURE__ */ factory(
   name,
-  dependencies as unknown as string[],
-  // The deps are untyped (`any`), so the result is declared: without it the export
-  // inherits `any` from `typed(...)` instead of being a TypedFunction like the rest.
+  dependencies,
   ({
     typed,
     add,
@@ -1599,7 +1612,7 @@ export const createSolveODE = /* #__PURE__ */ factory(
     matrix,
     bignumber,
     unaryMinus,
-  }): SolveODEFunction => {
+  }: SolveODEDependencies): SolveODEFunction => {
     /**
      * Numerical Integration of Ordinary Differential Equations
      *
@@ -1764,7 +1777,7 @@ export const createSolveODE = /* #__PURE__ */ factory(
         const t: unknown[] = [t0]; // start the time array
         const y: unknown[] = [y0]; // start the solution array
 
-        const deltaB = subtract(b, bp); // b - bp
+        const deltaB = subtract(b, bp) as RungeKuttaCoefficient[]; // b - bp
 
         // Weighted sum of Runge-Kutta stages: Σⱼ coeffs[j]·k[j]. Each k[j] is the state's shape —
         // a scalar (number/BigNumber/Unit) for a scalar ODE, or a vector for a system. Done term by
@@ -1884,7 +1897,12 @@ export const createSolveODE = /* #__PURE__ */ factory(
 
           // calculate the rest of the values of k
           for (let i = 1; i < (c as unknown[]).length; ++i) {
-            k.push(f(add(t[n], multiply(c[i], h)), add(y[n], multiply(h, stageCombo(a[i], k)))));
+            k.push(
+              f(
+                add(t[n], multiply(c[i], h)) as MathNumericType,
+                add(y[n], multiply(h, stageCombo(a[i], k))) as MathNumericType | MathArray
+              )
+            );
           }
 
           // estimate the error by comparing solutions of different orders
@@ -1914,7 +1932,7 @@ export const createSolveODE = /* #__PURE__ */ factory(
             lastRejectedRatio = error;
           }
 
-          let delta = safety * (1 / error) ** errorExponent;
+          let delta: number | BigNumber = safety * (1 / error) ** errorExponent;
 
           if (smaller(delta, minDelta)) {
             delta = minDelta;

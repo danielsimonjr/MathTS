@@ -1,11 +1,10 @@
-import { isConstantNode } from '../utils/is.js';
+import { factory } from '@danielsimonjr/mathts-core/internal';
+import { isConstantNode, type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 import {
   isExactPolynomialIdentity,
   isSyntacticPolynomialIdentity,
 } from '../typed/exact-identity.js';
-import { factory } from '../utils/factory.js';
 import type { MathNode } from '../utils/node.js';
-import type { TypedFunction } from '../core/function/typed.js';
 
 // Type definitions for symbolicEqual
 interface ConstantNodeType extends MathNode {

@@ -2,7 +2,7 @@ import { describe, it, expect, afterEach } from 'vitest';
 import { BigNumber, Fraction } from '@danielsimonjr/mathts-core';
 import { config, runWithConfig, evaluate, range } from '../src/index.js';
 import { factoryScope } from '../src/shared/scope.js';
-import { DEFAULT_CONFIG } from '../src/shared/config.js';
+import { DEFAULT_CONFIG } from '@danielsimonjr/mathts-core/internal';
 
 afterEach(() => {
   config({ number: 'number', matrix: 'Matrix' });

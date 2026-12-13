@@ -6,9 +6,9 @@ import { assertEquivalent } from '../../core/tests/helpers/equivalence.js';
 // The ORIGINAL (pre-redirect) local copies, imported directly by relative path so
 // this test proves equivalence independent of how the shims end up wired.
 import * as exprFactory from '../../expression/src/utils/factory.js';
-import * as fnFactory from '../src/utils/factory.js';
+import * as fnFactory from '@danielsimonjr/mathts-core/internal';
 import * as exprString from '../../expression/src/utils/string.js';
-import * as fnString from '../src/utils/string.js';
+import * as fnString from '@danielsimonjr/mathts-core/internal';
 
 import {
   factory as coreFactory,
@@ -342,7 +342,7 @@ describe('string utils — generic format()', () => {
       'format',
       [
         { name: 'expression', fn: tryCall(exprString.format) },
-        { name: 'functions', fn: tryCall(fnString.format) },
+        { name: 'functions', fn: tryCall(fnString.formatGeneric) },
         { name: 'core', fn: tryCall(coreFormat) },
       ],
       fc.tuple(valueArb, numberFormatOptionsArb),
@@ -355,7 +355,7 @@ describe('string utils — generic format()', () => {
       'format(truncate)',
       [
         { name: 'expression', fn: exprString.format },
-        { name: 'functions', fn: fnString.format },
+        { name: 'functions', fn: fnString.formatGeneric },
         { name: 'core', fn: coreFormat },
       ],
       fc.tuple(

@@ -7,9 +7,11 @@
  * helpers, so no row holds a tolerance captured when the module loaded.
  */
 import type { BigNumber, Complex } from '@danielsimonjr/mathts-core';
-import { liveAbsTol, liveRelTol } from '../shared/scope.js';
-import { nearlyEqual as bigNearlyEqual } from '../utils/bignumber/nearlyEqual.js';
-import { nearlyEqual } from '../utils/number.js';
+import {
+  nearlyEqualBigNumber as bigNearlyEqual,
+  nearlyEqual,
+} from '@danielsimonjr/mathts-core/internal';
+import { liveAbsTol, liveRelTol } from '@danielsimonjr/mathts-core/factory-substrate';
 
 /** True when two numbers are equal within the active `relTol` / `absTol`. */
 export function tolEqualNumber(x: number, y: number): boolean {

@@ -8,6 +8,7 @@
     "packages/workerpool/package.json": 2816,
     "core/dist/index.js": 335872,
     "core/dist/internal.js": 327680,
+    "core/dist/factory-substrate.js": 294912,
     "core/dist/types/decimal-fields.js": 3584,
     "core/package.json": 2304,
     "matrix/dist/index.js": 249856,
@@ -84,6 +85,10 @@
       "export": "ArgumentsError",
       "treeShake": true
     },
+    "core/dist/factory-substrate.js": {
+      "export": "Decimal",
+      "treeShake": true
+    },
     "core/dist/types/decimal-fields.js": {
       "export": "makeDecimalFieldsMutable",
       "treeShake": true
@@ -106,7 +111,7 @@
     },
     "functions/dist/index.js": {
       "export": "ArgumentsError",
-      "treeShake": false
+      "treeShake": true
     },
     "functions/dist/statistics/ordered-reductions.js": {
       "export": "sumNumberLeaves",

@@ -28,7 +28,8 @@ import * as core from '@danielsimonjr/mathts-core/internal';
 
 // Keep a local binding so Vite leaves the bare name in serialized callers.
 // The worker receives the original named function via kernelSource.
-export const { sinPiScalar } = core;
+const sinPiScalar = core.sinPiScalar;
+export { sinPiScalar };
 
 /** 64-bit float (default for decimals) */
 type f64 = number;

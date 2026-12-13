@@ -5,8 +5,9 @@
  * `mode`, `variance`, and `std` return `NaN` on length 0 (no throw). `mode`
  * otherwise returns the list of modes.
  */
-import { flatten } from '../utils/array.js';
-import { isBigNumber, isNumber } from '../utils/is.js';
+import { flatten } from '@danielsimonjr/mathts-core/internal';
+import { factoryIsBigNumber as isBigNumber } from '@danielsimonjr/mathts-core/factory-substrate';
+import { isNumber } from '../utils/is.js';
 
 type Exact = { cmp(other: unknown): number };
 

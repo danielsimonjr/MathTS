@@ -1,7 +1,5 @@
-import { clone } from '../utils/object.js';
-import { format } from '../utils/string.js';
-import { factory } from '../utils/factory.js';
-import type { TypedFunction } from '../core/function/typed.js';
+import { clone, formatGeneric as format, factory } from '@danielsimonjr/mathts-core/internal';
+import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 
 interface MatrixData {
   data?: unknown[] | unknown[][];

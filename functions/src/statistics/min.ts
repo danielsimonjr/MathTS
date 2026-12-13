@@ -1,10 +1,12 @@
-import { containsCollections, reduce } from '../utils/collection.js';
+import {
+  containsCollections,
+  reduce,
+  factory,
+  type ConfigOptions,
+} from '@danielsimonjr/mathts-core/internal';
+import { findTypedImpl, type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 import { reduceExtreme } from './extreme.js';
-import { factory } from '../utils/factory.js';
-import { findTypedImpl } from '../utils/typed-impl.js';
 import { improveErrorMessage } from './utils/improveErrorMessage.js';
-import type { TypedFunction } from '../core/function/typed.js';
-import type { ConfigOptions } from '../shared/config.js';
 
 // Type definitions for min
 interface MatrixType {

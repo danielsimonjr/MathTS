@@ -12,7 +12,7 @@
  * @packageDocumentation
  */
 
-import { NumericError } from '@danielsimonjr/mathts-core/internal';
+import { NumericError, arraySize, notSquareError } from '@danielsimonjr/mathts-core/internal';
 import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 import {
   eig,
@@ -49,9 +49,7 @@ import {
   sparseToArray,
   type SparseLike,
 } from './number-matrix.js';
-import { arraySize } from '../utils/array.js';
 import { denseOfSize, sparseOfSize } from '../shared/matrix-bridge.js';
-import { notSquareError } from '@danielsimonjr/mathts-core/internal';
 
 // =============================================================================
 // AssemblyScript-Compatible Type Aliases

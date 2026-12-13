@@ -2074,6 +2074,764 @@
         "kind": "function"
       }
     },
+    "./factory-substrate": {
+      "AlgorithmFunction": {
+        "kind": "type"
+      },
+      "BigNumberInstance": {
+        "kind": "type"
+      },
+      "ChainConstructor": {
+        "kind": "type"
+      },
+      "ChainInstance": {
+        "kind": "type"
+      },
+      "Decimal": {
+        "kind": "function"
+      },
+      "ElementwiseOperation": {
+        "kind": "type"
+      },
+      "FactoriesInput": {
+        "kind": "type"
+      },
+      "FactoryComplex": {
+        "kind": "type"
+      },
+      "ImportObject": {
+        "kind": "type"
+      },
+      "ImportOptions": {
+        "kind": "type"
+      },
+      "IndexInterface": {
+        "kind": "type"
+      },
+      "MathTSInstance": {
+        "kind": "type"
+      },
+      "NumberFieldOps": {
+        "kind": "type"
+      },
+      "PrecisionClass": {
+        "kind": "type"
+      },
+      "TypedFunction": {
+        "kind": "type"
+      },
+      "atWorkPrecision": {
+        "kind": "function"
+      },
+      "bigHypot": {
+        "kind": "function"
+      },
+      "bindFactoryCreator": {
+        "kind": "function"
+      },
+      "bindLivePhysicalConstants": {
+        "kind": "function"
+      },
+      "bitAndBigNumber": {
+        "kind": "function"
+      },
+      "bitNotBigNumber": {
+        "kind": "function"
+      },
+      "bitOrBigNumber": {
+        "kind": "function"
+      },
+      "bitXor": {
+        "kind": "function"
+      },
+      "callbackArity": {
+        "kind": "function"
+      },
+      "codataUncertainty": {
+        "kind": "function"
+      },
+      "compatCreateAtomicMass": {
+        "kind": "function"
+      },
+      "compatCreateAvogadro": {
+        "kind": "function"
+      },
+      "compatCreateBohrMagneton": {
+        "kind": "function"
+      },
+      "compatCreateBohrRadius": {
+        "kind": "function"
+      },
+      "compatCreateBoltzmann": {
+        "kind": "function"
+      },
+      "compatCreateClassicalElectronRadius": {
+        "kind": "function"
+      },
+      "compatCreateConductanceQuantum": {
+        "kind": "function"
+      },
+      "compatCreateCoulomb": {
+        "kind": "function"
+      },
+      "compatCreateCoulombConstant": {
+        "kind": "function"
+      },
+      "compatCreateDeuteronMass": {
+        "kind": "function"
+      },
+      "compatCreateEfimovFactor": {
+        "kind": "function"
+      },
+      "compatCreateElectricConstant": {
+        "kind": "function"
+      },
+      "compatCreateElectronMass": {
+        "kind": "function"
+      },
+      "compatCreateElementaryCharge": {
+        "kind": "function"
+      },
+      "compatCreateFaraday": {
+        "kind": "function"
+      },
+      "compatCreateFermiCoupling": {
+        "kind": "function"
+      },
+      "compatCreateFineStructure": {
+        "kind": "function"
+      },
+      "compatCreateFirstRadiation": {
+        "kind": "function"
+      },
+      "compatCreateGasConstant": {
+        "kind": "function"
+      },
+      "compatCreateGravitationConstant": {
+        "kind": "function"
+      },
+      "compatCreateGravity": {
+        "kind": "function"
+      },
+      "compatCreateHartreeEnergy": {
+        "kind": "function"
+      },
+      "compatCreateInverseConductanceQuantum": {
+        "kind": "function"
+      },
+      "compatCreateKlitzing": {
+        "kind": "function"
+      },
+      "compatCreateLoschmidt": {
+        "kind": "function"
+      },
+      "compatCreateMagneticConstant": {
+        "kind": "function"
+      },
+      "compatCreateMagneticFluxQuantum": {
+        "kind": "function"
+      },
+      "compatCreateMolarMass": {
+        "kind": "function"
+      },
+      "compatCreateMolarMassC12": {
+        "kind": "function"
+      },
+      "compatCreateMolarPlanckConstant": {
+        "kind": "function"
+      },
+      "compatCreateMolarVolume": {
+        "kind": "function"
+      },
+      "compatCreateNeutronMass": {
+        "kind": "function"
+      },
+      "compatCreateNuclearMagneton": {
+        "kind": "function"
+      },
+      "compatCreatePlanckCharge": {
+        "kind": "function"
+      },
+      "compatCreatePlanckConstant": {
+        "kind": "function"
+      },
+      "compatCreatePlanckLength": {
+        "kind": "function"
+      },
+      "compatCreatePlanckMass": {
+        "kind": "function"
+      },
+      "compatCreatePlanckTemperature": {
+        "kind": "function"
+      },
+      "compatCreatePlanckTime": {
+        "kind": "function"
+      },
+      "compatCreateProtonMass": {
+        "kind": "function"
+      },
+      "compatCreateQuantumOfCirculation": {
+        "kind": "function"
+      },
+      "compatCreateReducedPlanckConstant": {
+        "kind": "function"
+      },
+      "compatCreateRydberg": {
+        "kind": "function"
+      },
+      "compatCreateSackurTetrode": {
+        "kind": "function"
+      },
+      "compatCreateSecondRadiation": {
+        "kind": "function"
+      },
+      "compatCreateSpeedOfLight": {
+        "kind": "function"
+      },
+      "compatCreateStefanBoltzmann": {
+        "kind": "function"
+      },
+      "compatCreateThomsonCrossSection": {
+        "kind": "function"
+      },
+      "compatCreateVacuumImpedance": {
+        "kind": "function"
+      },
+      "compatCreateWeakMixingAngle": {
+        "kind": "function"
+      },
+      "compatCreateWienDisplacement": {
+        "kind": "function"
+      },
+      "complexEquals": {
+        "kind": "function"
+      },
+      "configFactory": {
+        "kind": "function"
+      },
+      "configView": {
+        "kind": "object"
+      },
+      "createAtomicMass": {
+        "kind": "function"
+      },
+      "createAvogadro": {
+        "kind": "function"
+      },
+      "createBohrMagneton": {
+        "kind": "function"
+      },
+      "createBohrRadius": {
+        "kind": "function"
+      },
+      "createBoltzmann": {
+        "kind": "function"
+      },
+      "createChain": {
+        "kind": "function"
+      },
+      "createChainClass": {
+        "kind": "function"
+      },
+      "createClassicalElectronRadius": {
+        "kind": "function"
+      },
+      "createClone": {
+        "kind": "function"
+      },
+      "createConductanceQuantum": {
+        "kind": "function"
+      },
+      "createCoulomb": {
+        "kind": "function"
+      },
+      "createCoulombConstant": {
+        "kind": "function"
+      },
+      "createCreateUnit": {
+        "kind": "function"
+      },
+      "createDeuteronMass": {
+        "kind": "function"
+      },
+      "createEfimovFactor": {
+        "kind": "function"
+      },
+      "createElectricConstant": {
+        "kind": "function"
+      },
+      "createElectronMass": {
+        "kind": "function"
+      },
+      "createElementaryCharge": {
+        "kind": "function"
+      },
+      "createFaraday": {
+        "kind": "function"
+      },
+      "createFermiCoupling": {
+        "kind": "function"
+      },
+      "createFibonacciHeapClass": {
+        "kind": "function"
+      },
+      "createFineStructure": {
+        "kind": "function"
+      },
+      "createFirstRadiation": {
+        "kind": "function"
+      },
+      "createGasConstant": {
+        "kind": "function"
+      },
+      "createGravitationConstant": {
+        "kind": "function"
+      },
+      "createGravity": {
+        "kind": "function"
+      },
+      "createHartreeEnergy": {
+        "kind": "function"
+      },
+      "createHasNumericValue": {
+        "kind": "function"
+      },
+      "createImmutableDenseMatrixClass": {
+        "kind": "function"
+      },
+      "createIndex": {
+        "kind": "function"
+      },
+      "createIndexClass": {
+        "kind": "function"
+      },
+      "createInverseConductanceQuantum": {
+        "kind": "function"
+      },
+      "createIsBounded": {
+        "kind": "function"
+      },
+      "createIsFinite": {
+        "kind": "function"
+      },
+      "createIsInteger": {
+        "kind": "function"
+      },
+      "createIsNaN": {
+        "kind": "function"
+      },
+      "createIsNegative": {
+        "kind": "function"
+      },
+      "createIsNumeric": {
+        "kind": "function"
+      },
+      "createIsPositive": {
+        "kind": "function"
+      },
+      "createIsZero": {
+        "kind": "function"
+      },
+      "createJosephson": {
+        "kind": "function"
+      },
+      "createKlitzing": {
+        "kind": "function"
+      },
+      "createLoschmidt": {
+        "kind": "function"
+      },
+      "createMagneticConstant": {
+        "kind": "function"
+      },
+      "createMagneticFluxQuantum": {
+        "kind": "function"
+      },
+      "createMatAlgo01xDSid": {
+        "kind": "function"
+      },
+      "createMatAlgo02xDS0": {
+        "kind": "function"
+      },
+      "createMatAlgo03xDSf": {
+        "kind": "function"
+      },
+      "createMatAlgo04xSidSid": {
+        "kind": "function"
+      },
+      "createMatAlgo05xSfSf": {
+        "kind": "function"
+      },
+      "createMatAlgo06xS0S0": {
+        "kind": "function"
+      },
+      "createMatAlgo07xSSf": {
+        "kind": "function"
+      },
+      "createMatAlgo08xS0Sid": {
+        "kind": "function"
+      },
+      "createMatAlgo09xS0Sf": {
+        "kind": "function"
+      },
+      "createMatAlgo10xSids": {
+        "kind": "function"
+      },
+      "createMatAlgo11xS0s": {
+        "kind": "function"
+      },
+      "createMatAlgo12xSfs": {
+        "kind": "function"
+      },
+      "createMatAlgo13xDD": {
+        "kind": "function"
+      },
+      "createMatAlgo14xDs": {
+        "kind": "function"
+      },
+      "createMatAlgo15xAs": {
+        "kind": "function"
+      },
+      "createMatrixAlgorithmSuite": {
+        "kind": "function"
+      },
+      "createMolarMass": {
+        "kind": "function"
+      },
+      "createMolarMassC12": {
+        "kind": "function"
+      },
+      "createMolarPlanckConstant": {
+        "kind": "function"
+      },
+      "createMolarVolume": {
+        "kind": "function"
+      },
+      "createNeutronMass": {
+        "kind": "function"
+      },
+      "createNuclearMagneton": {
+        "kind": "function"
+      },
+      "createNumberFieldOps": {
+        "kind": "function"
+      },
+      "createNumeric": {
+        "kind": "function"
+      },
+      "createParseNumberWithConfig": {
+        "kind": "function"
+      },
+      "createPlanckCharge": {
+        "kind": "function"
+      },
+      "createPlanckConstant": {
+        "kind": "function"
+      },
+      "createPlanckLength": {
+        "kind": "function"
+      },
+      "createPlanckMass": {
+        "kind": "function"
+      },
+      "createPlanckTemperature": {
+        "kind": "function"
+      },
+      "createPlanckTime": {
+        "kind": "function"
+      },
+      "createProtonMass": {
+        "kind": "function"
+      },
+      "createQuantumOfCirculation": {
+        "kind": "function"
+      },
+      "createReducedPlanckConstant": {
+        "kind": "function"
+      },
+      "createResultSet": {
+        "kind": "function"
+      },
+      "createRydberg": {
+        "kind": "function"
+      },
+      "createSackurTetrode": {
+        "kind": "function"
+      },
+      "createSecondRadiation": {
+        "kind": "function"
+      },
+      "createSpaClass": {
+        "kind": "function"
+      },
+      "createSpectralRadiance": {
+        "kind": "function"
+      },
+      "createSpeedOfLight": {
+        "kind": "function"
+      },
+      "createSplitUnit": {
+        "kind": "function"
+      },
+      "createStefanBoltzmann": {
+        "kind": "function"
+      },
+      "createThomsonCrossSection": {
+        "kind": "function"
+      },
+      "createTypeOf": {
+        "kind": "function"
+      },
+      "createTyped": {
+        "kind": "function"
+      },
+      "createUnitFunction": {
+        "kind": "function"
+      },
+      "createVacuumImpedance": {
+        "kind": "function"
+      },
+      "createWeakMixingAngle": {
+        "kind": "function"
+      },
+      "createWienDisplacement": {
+        "kind": "function"
+      },
+      "deviationSums": {
+        "kind": "function"
+      },
+      "factoryChecks": {
+        "kind": "object"
+      },
+      "factoryIsBigNumber": {
+        "kind": "function"
+      },
+      "factoryIsCollection": {
+        "kind": "function"
+      },
+      "factoryIsDenseMatrix": {
+        "kind": "function"
+      },
+      "factoryIsIndex": {
+        "kind": "function"
+      },
+      "factoryIsRange": {
+        "kind": "function"
+      },
+      "factoryIsSparseMatrix": {
+        "kind": "function"
+      },
+      "factoryIsUnit": {
+        "kind": "function"
+      },
+      "factoryTypeOf": {
+        "kind": "function"
+      },
+      "findTypedImpl": {
+        "kind": "function"
+      },
+      "flooredModSnappedBigNumber": {
+        "kind": "function"
+      },
+      "fractionToNumberConversion": {
+        "kind": "object"
+      },
+      "getOperator": {
+        "kind": "function"
+      },
+      "getSafeProperty": {
+        "kind": "function"
+      },
+      "hypotList": {
+        "kind": "function"
+      },
+      "importFactory": {
+        "kind": "function"
+      },
+      "installDecimalClone": {
+        "kind": "function"
+      },
+      "installDecimalConstructorSettings": {
+        "kind": "function"
+      },
+      "installDecimalTranscendentals": {
+        "kind": "function"
+      },
+      "isAccessorNode": {
+        "kind": "function"
+      },
+      "isArrayNode": {
+        "kind": "function"
+      },
+      "isAssignmentNode": {
+        "kind": "function"
+      },
+      "isBlockNode": {
+        "kind": "function"
+      },
+      "isChain": {
+        "kind": "function"
+      },
+      "isConditionalNode": {
+        "kind": "function"
+      },
+      "isConstantNode": {
+        "kind": "function"
+      },
+      "isExactZero": {
+        "kind": "function"
+      },
+      "isFunctionAssignmentNode": {
+        "kind": "function"
+      },
+      "isFunctionNode": {
+        "kind": "function"
+      },
+      "isHelp": {
+        "kind": "function"
+      },
+      "isIndexNode": {
+        "kind": "function"
+      },
+      "isNode": {
+        "kind": "function"
+      },
+      "isObjectNode": {
+        "kind": "function"
+      },
+      "isOperatorNode": {
+        "kind": "function"
+      },
+      "isParenthesisNode": {
+        "kind": "function"
+      },
+      "isPartitionedMap": {
+        "kind": "function"
+      },
+      "isRangeNode": {
+        "kind": "function"
+      },
+      "isRelationalNode": {
+        "kind": "function"
+      },
+      "isResultSet": {
+        "kind": "function"
+      },
+      "isSafeProperty": {
+        "kind": "function"
+      },
+      "isSymbolNode": {
+        "kind": "function"
+      },
+      "isZeroEntry": {
+        "kind": "function"
+      },
+      "leftShiftBigNumber": {
+        "kind": "function"
+      },
+      "liveAbsTol": {
+        "kind": "function"
+      },
+      "liveRelTol": {
+        "kind": "function"
+      },
+      "medianInPlace": {
+        "kind": "function"
+      },
+      "medianNumbers": {
+        "kind": "function"
+      },
+      "minFrom": {
+        "kind": "function"
+      },
+      "noBignumber": {
+        "kind": "function"
+      },
+      "noFraction": {
+        "kind": "function"
+      },
+      "noMatrix": {
+        "kind": "function"
+      },
+      "optimizeCallback": {
+        "kind": "function"
+      },
+      "pNormSumInRange": {
+        "kind": "function"
+      },
+      "parameterName": {
+        "kind": "function"
+      },
+      "popConfigOverlay": {
+        "kind": "function"
+      },
+      "prefixedDomainError": {
+        "kind": "function"
+      },
+      "promoteLogarithm": {
+        "kind": "function"
+      },
+      "pushConfigOverlay": {
+        "kind": "function"
+      },
+      "quickSelectInPlace": {
+        "kind": "function"
+      },
+      "randomBigNumber": {
+        "kind": "function"
+      },
+      "readParameterList": {
+        "kind": "function"
+      },
+      "realScale": {
+        "kind": "function"
+      },
+      "replaceJsonPrimitive": {
+        "kind": "function"
+      },
+      "replacer": {
+        "kind": "function"
+      },
+      "rescaled": {
+        "kind": "function"
+      },
+      "rightArithShiftBigNumber": {
+        "kind": "function"
+      },
+      "rootOfSquaresLostDigits": {
+        "kind": "function"
+      },
+      "roundedIntegerQuotient": {
+        "kind": "function"
+      },
+      "runWithBigNumberConfig": {
+        "kind": "function"
+      },
+      "scaledDeviationSums": {
+        "kind": "function"
+      },
+      "selectedReductionNumberParser": {
+        "kind": "function"
+      },
+      "setSafeProperty": {
+        "kind": "function"
+      },
+      "squaresLeaveRange": {
+        "kind": "function"
+      },
+      "sumDecimal": {
+        "kind": "function"
+      },
+      "toSamples": {
+        "kind": "function"
+      },
+      "translateDeprecatedEpsilon": {
+        "kind": "function"
+      },
+      "withWorkPrecision": {
+        "kind": "function"
+      }
+    },
     "./internal/decimal-fields": {
       "decimalFieldDisplayValue": {
         "kind": "function"

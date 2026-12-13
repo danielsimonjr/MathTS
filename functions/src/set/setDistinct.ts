@@ -1,14 +1,21 @@
-import { flatten } from '../utils/array.js';
-import { factory } from '../utils/factory.js';
+import type { SetComparisonDeps } from './flatten-pair.js';
+import { flatten, factory } from '@danielsimonjr/mathts-core/internal';
 import type { MathArray, Matrix, MathNumericType } from '../../types/index.js';
 
 const name = 'setDistinct';
-const dependencies = ['typed', 'size', 'subset', 'compareNatural', 'Index', 'DenseMatrix'];
+const dependencies = ['typed', 'size', 'subset', 'compareNatural', 'Index', 'DenseMatrix'] as const;
 
 export const createSetDistinct = /* #__PURE__ */ factory(
   name,
   dependencies,
-  ({ typed, size, subset, compareNatural, Index, DenseMatrix }) => {
+  ({
+    typed,
+    size,
+    subset,
+    compareNatural,
+    Index,
+    DenseMatrix,
+  }: Pick<SetComparisonDeps, (typeof dependencies)[number]>) => {
     /**
      * Collect the distinct elements of a multiset.
      * A multi-dimension array will be converted to a single-dimension array before the operation.

@@ -22,7 +22,7 @@ import {
   unit,
 } from '../src/index.js';
 import { factoryScope } from '../src/shared/scope.js';
-import { createResultSet } from '../src/type/resultset/ResultSet.js';
+import { createResultSet } from '@danielsimonjr/mathts-core/factory-substrate';
 
 type Tagged = Record<string, unknown>;
 

@@ -21,12 +21,14 @@
  * @packageDocumentation
  */
 
-import type { ChainInstance } from './Chain.js';
+import { isObjectWrappingMap } from '@danielsimonjr/mathts-core/internal';
+import {
+  type ChainInstance,
+  factoryChecks as typeGuards,
+} from '@danielsimonjr/mathts-core/factory-substrate';
 import { Chain, chain as factoryChain } from '../../factories/index.js';
 import { chainableNamespace } from '../../factories/evaluate.js';
 import { help } from '../../help.js';
-import * as typeGuards from '../../utils/is.js';
-import { isObjectWrappingMap } from '@danielsimonjr/mathts-core/internal';
 
 /** Names that never become chain methods, and why (see the module comment). */
 const NOT_CHAINED: ReadonlySet<string> = new Set(['isChain']);

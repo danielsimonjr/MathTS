@@ -42,6 +42,7 @@
         "core/src/is.ts",
         "expression/src/utils/is.ts",
         "functions/src/utils/is.ts",
+        "core/src/factory-substrate/factory-guards.ts",
         "packages/typed-function/src/index.ts"
       ],
       "reason": "hot-path, V8 inlining, kept local per project-all-libraries-build-on-core"
@@ -50,10 +51,10 @@
       "names": ["NestedArray"],
       "filesGlob": [
         "core/src/array.ts",
-        "functions/src/type/matrix/types.ts",
+        "core/src/factory-substrate/matrix-types.ts",
         "tensor/src/Tensor.ts"
       ],
-      "reason": "already consolidated in substance, not just name: both non-core copies are now generic-specialization aliases that delegate 100% of their body to core's canonical `NestedArray<T>` (functions/src/type/matrix/types.ts keeps its own default type param `T = MatrixValue`; tensor/src/Tensor.ts specializes `T = number`) \u2014 the static scanner still counts each `export type X = ...` as an own declaration since neither can use a bare `export type { NestedArray } from ...` re-export without losing the default/specialization. 2026-07 type-dedup pass."
+      "reason": "already consolidated in substance, not just name: both specializations are now generic-specialization aliases that delegate 100% of their body to core's canonical `NestedArray<T>` (core/src/factory-substrate/matrix-types.ts keeps its own default type param `T = MatrixValue`; tensor/src/Tensor.ts specializes `T = number`) \u2014 the static scanner still counts each `export type X = ...` as an own declaration since neither can use a bare `export type { NestedArray } from ...` re-export without losing the default/specialization. 2026-07 type-dedup pass."
     },
     {
       "names": ["*"],
@@ -68,7 +69,7 @@
     {
       "names": ["DEFAULT_CONFIG"],
       "filesGlob": ["core/src/config.ts", "core/src/factory/factory.ts", "matrix/src/config.ts"],
-      "reason": "package/module-specific default config \u2014 three genuinely distinct shapes for distinct subsystems: core/src/config.ts's ConfigOptions (mathjs-style relTol/absTol/matrix/number/predictable tolerance config, internal-only), core/src/factory/factory.ts's MathTSConfig (the public factory-registry/backend-routing config: precision/preferredBackend/wasmThreshold/gpuThreshold/parallelEnabled), and matrix/src/config.ts's MatrixConfig (backend enable/preference/threshold + adaptive-tuning + profiling settings, matrix-only fields). functions/src/core/config.ts's former byte-identical copy of core's ConfigOptions/DEFAULT_CONFIG was consolidated to a re-export shim instead of allowlisted (see @danielsimonjr/mathts-core/internal)."
+      "reason": "package/module-specific default config \u2014 three genuinely distinct shapes for distinct subsystems: core/src/config.ts's ConfigOptions (mathjs-style relTol/absTol/matrix/number/predictable tolerance config, internal-only), core/src/factory/factory.ts's MathTSConfig (the public factory-registry/backend-routing config: precision/preferredBackend/wasmThreshold/gpuThreshold/parallelEnabled), and matrix/src/config.ts's MatrixConfig (backend enable/preference/threshold + adaptive-tuning + profiling settings, matrix-only fields)."
     },
     {
       "names": [
@@ -83,7 +84,11 @@
         "Index",
         "DenseMatrix"
       ],
-      "filesGlob": ["core/src/is.ts", "expression/src/utils/is.ts", "functions/src/utils/is.ts"],
+      "filesGlob": [
+        "core/src/is.ts",
+        "expression/src/utils/is.ts",
+        "core/src/factory-substrate/factory-guards.ts"
+      ],
       "reason": "rides with keep-local hot-path is* guard types (project-all-libraries-build-on-core); byte-identical duck-typing interfaces paired 1:1 with the already-allowlisted is* functions in the same 3 files. 2026-07 type-dedup pass."
     },
     {
@@ -100,13 +105,13 @@
       "names": ["BigNumber"],
       "filesGlob": [
         "functions/src/matrix/utils/zerosAndOnes.ts",
-        "functions/src/type/bignumber/BigNumber.ts"
+        "core/src/factory-substrate/bignumber/big-number.ts"
       ],
       "reason": "additional minimal per-consumer structural views of BigNumber beyond the is.ts guard pair \u2014 zerosAndOnes.ts needs only what its zeros/ones construction path reads; type/bignumber/BigNumber.ts is the local mathjs-mirror BigNumber type. 2026-07 type-dedup pass."
     },
     {
       "names": ["Complex"],
-      "filesGlob": ["functions/src/type/complex/Complex.ts"],
+      "filesGlob": ["core/src/factory-substrate/complex-types.ts"],
       "reason": "the local mathjs-mirror Complex type, additional to the is.ts guard pair. 2026-07 type-dedup pass."
     },
     {
@@ -124,7 +129,7 @@
     },
     {
       "names": ["IndexDimension"],
-      "filesGlob": ["functions/src/type/matrix/MatrixIndex.ts"],
+      "filesGlob": ["core/src/factory-substrate/matrix-index.ts"],
       "reason": "the local mathjs-mirror IndexDimension type used by MatrixIndex's own implementation, additional to the is.ts guard pair. 2026-07 type-dedup pass."
     },
     {
@@ -155,7 +160,7 @@
         "ResultSet",
         "SymbolNode"
       ],
-      "filesGlob": ["expression/src/utils/is.ts", "functions/src/utils/is.ts"],
+      "filesGlob": ["expression/src/utils/is.ts", "core/src/factory-substrate/factory-guards.ts"],
       "reason": "AST-node / collection duck-type guard interfaces, byte-identical, paired 1:1 with the keep-local hot-path is* guard functions in the same 2 files (project-all-libraries-build-on-core). 2026-07 type-dedup pass."
     },
     {
@@ -164,10 +169,9 @@
         "compat/src/config-types.ts",
         "core/src/factory.ts",
         "core/src/factory/factory.ts",
-        "expression/src/utils/factory.ts",
-        "functions/src/utils/factory.ts"
+        "expression/src/utils/factory.ts"
       ],
-      "reason": "genuinely distinct generic constraints on TDeps (core/src/factory.ts: Record<string, unknown>; expression: object; functions: Record<string, any>) \u2014 redirecting to one shape breaks tsc at real call sites in the other packages (confirmed empirically; see each file's header comment). core/src/factory/factory.ts's FactoryFunction is a THIRD, completely unrelated shape ({name, dependencies, factory} \u2014 the newer MathTSConfig-based registry, vs. the mathjs-style callable-with-isFactory/fn/dependencies/meta shape in core/src/factory.ts): two intentionally distinct 'FactoryFunction' concepts coexist within core itself for two different subsystems, mirroring the already-allowlisted DEFAULT_CONFIG/ConfigOptions-vs-MathTSConfig split. compat/src/config-types.ts is a fourth: mathjs 15.3.0 `(scope) => T` with no `isFactory` fields, so a consumer factory function is assignable (Refs #2484). FactoryMeta (core/src/factory.ts + expression + functions only) WAS byte-identical and has been consolidated onto core's copy instead (2026-07 type-dedup pass)."
+      "reason": "Expression retains its local factory typing. Core shares the callable factory with functions, independently of the registry object and compat consumer types."
     },
     {
       "names": ["SymbolicAnalysis"],
@@ -182,8 +186,8 @@
       "names": ["TypedFunction"],
       "filesGlob": [
         "expression/src/types.ts",
-        "functions/src/core/function/typed.ts",
-        "functions/src/type/matrix/types.ts"
+        "core/src/factory-substrate/typed.ts",
+        "core/src/factory-substrate/matrix-types.ts"
       ],
       "reason": "three genuinely distinct shapes: expression's is a minimal callable-with-signatures duck type, functions/core/function/typed.ts's is the full typed-function instance API (create/addTypes/referTo/find/resolve/...), functions/type/matrix/types.ts's is a narrow find-only view. 2026-07 type-dedup pass."
     },
@@ -202,7 +206,10 @@
     },
     {
       "names": ["ComplexConstructor"],
-      "filesGlob": ["core/src/types/unit/unit-types.ts", "functions/src/type/complex/Complex.ts"],
+      "filesGlob": [
+        "core/src/types/unit/unit-types.ts",
+        "core/src/factory-substrate/complex-types.ts"
+      ],
       "reason": "core's is a minimal {readonly I} view for the Unit factory; functions' is the full Complex constructor contract (new/callable/prototype/fromPolar/...). 2026-07 type-dedup pass."
     },
     {
@@ -227,8 +234,8 @@
     },
     {
       "names": ["ConfigOptions"],
-      "filesGlob": ["core/src/config.ts", "functions/src/core/function/config.ts"],
-      "reason": "functions' copy is a Partial of core's ConfigOptions plus {epsilon}, a legacy-compat partial wrapper for the config() function's overload \u2014 not a copy of core's full ConfigOptions (which functions/src/core/config.ts already re-exports as-is from @danielsimonjr/mathts-core/internal). 2026-07 type-dedup pass."
+      "filesGlob": ["core/src/config.ts", "core/src/factory-substrate/config-function.ts"],
+      "reason": "The factory overload uses a Partial of core's ConfigOptions plus {epsilon}, a legacy-compat partial wrapper for the config() function's overload \u2014 not a copy of core's full ConfigOptions."
     },
     {
       "names": ["ExecutionMode"],
@@ -260,7 +267,7 @@
     },
     {
       "names": ["TypeTest"],
-      "filesGlob": ["functions/src/core/function/typed.ts", "packages/typed-function/src/index.ts"],
+      "filesGlob": ["core/src/factory-substrate/typed.ts", "packages/typed-function/src/index.ts"],
       "reason": "functions' is a plain (value: unknown) => boolean; typed-function's is generic (x: unknown) => x is T (a type predicate) \u2014 different signatures. 2026-07 type-dedup pass."
     },
     {
@@ -297,7 +304,7 @@
         "rightLogShift"
       ],
       "filesGlob": ["parallel/src/ops/bitwise.ts"],
-      "reason": "dispatch-variant, not copy-paste: parallel/src/ops/bitwise.ts is the chunked worker-thread kernel over Int32Array buffers; functions/src/typed/bitwise.ts is the scalar/BigNumber typed-dispatch layer (mathTyped registrations). Different input types, different execution model \u2014 the finder can't auto-tag the parallel side DISPATCH_VARIANT because it isn't a mathTyped() call. bitXor's third definer (functions/src/utils/bignumber/bitwise.ts, the BigNumber bit op) is separately allowlisted, so all three definers are now resolved (entry ALLOWLISTED). 2026-07 dedup campaign."
+      "reason": "dispatch-variant, not copy-paste: parallel/src/ops/bitwise.ts is the chunked worker-thread kernel over Int32Array buffers; functions/src/typed/bitwise.ts is the scalar/BigNumber typed-dispatch layer (mathTyped registrations). Different input types, different execution model \u2014 the finder can't auto-tag the parallel side DISPATCH_VARIANT because it isn't a mathTyped() call. bitXor's third definer (core/src/factory-substrate/bignumber/bitwise.ts, the BigNumber bit op) is separately allowlisted, so all three definers are now resolved (entry ALLOWLISTED). 2026-07 dedup campaign."
     },
     {
       "names": ["fftshift", "ifftshift"],
@@ -365,7 +372,7 @@
       "filesGlob": [
         "core/src/is.ts",
         "expression/src/utils/is.ts",
-        "functions/src/utils/is.ts",
+        "core/src/factory-substrate/factory-guards.ts",
         "functions/src/factories/index.ts"
       ],
       "reason": "hot-path type-dispatch helper (rides with the is* guards; project-all-libraries-build-on-core). core/expression/functions each keep a local typeOf switch over the same guards for V8-inlinable dispatch; functions/src/factories/index.ts is the mathjs factory-registry copy. Same duck-typed logic, kept local by the same policy as is*. 2026-07 dedup campaign, closing tail slice."
@@ -404,11 +411,6 @@
       "names": ["createTypedFunction"],
       "filesGlob": ["core/src/typed/mathts-typed.ts"],
       "reason": "two distinct core subsystems (mirrors the already-allowlisted DEFAULT_CONFIG / FactoryFunction core-internal splits): core/src/typed/mathts-typed.ts's createTypedFunction builds a MathTSTyped dispatch instance; core/src/factory/factory.ts's is the factory-registry helper. Different shapes for different subsystems. 2026-07 dedup campaign, closing tail slice."
-    },
-    {
-      "names": ["nearlyEqual"],
-      "filesGlob": ["functions/src/utils/bignumber/nearlyEqual.ts"],
-      "reason": "BigNumber near-equality, distinct by input type from core/src/number.ts's number nearlyEqual (which stays canonical). 2026-07 dedup campaign, closing tail slice."
     },
     {
       "names": ["reduce"],
@@ -472,13 +474,13 @@
     },
     {
       "names": ["factory"],
-      "filesGlob": ["expression/src/utils/factory.ts", "functions/src/utils/factory.ts"],
-      "reason": "genuinely distinct generic constraints on TDeps (same reason as the already-allowlisted FactoryFunction/CreateFunction types: core Record<string,unknown> vs expression object vs functions Record<string,any>) \u2014 redirecting to one shape breaks tsc at real call sites in the other packages. core/src/factory.ts's factory stays canonical. 2026-07 dedup campaign, closing tail slice."
+      "filesGlob": ["expression/src/utils/factory.ts"],
+      "reason": "Expression retains its local factory typing. Core shares the callable factory with functions, independently of the registry object and compat consumer types."
     },
     {
       "names": ["create"],
-      "filesGlob": ["compat/src/index.ts", "functions/src/core/create.ts"],
-      "reason": "three distinct instance-creators: compat/src/index.ts's create builds a mathjs-compat MathInstance; functions/src/core/create.ts's builds a MathTSInstance from factories; core/src/factory.ts's create (left canonical) is the core factory-registry constructor. Different contracts per package. 2026-07 dedup campaign, closing tail slice."
+      "filesGlob": ["compat/src/index.ts", "core/src/factory-substrate/create.ts"],
+      "reason": "three distinct instance-creators: compat/src/index.ts's create builds a mathjs-compat MathInstance; core/src/factory-substrate/create.ts's builds a MathTSInstance from factories; core/src/factory.ts's create (left canonical) is the core factory-registry constructor. Different contracts per package. 2026-07 dedup campaign, closing tail slice."
     },
     {
       "names": ["createChain"],
@@ -487,11 +489,11 @@
         "compat/src/chain-types.ts",
         "compat/src/chain-methods.ts"
       ],
-      "reason": "distinct chain surfaces (mirrors the already-allowlisted Chain type split): compat/src/chain.ts's createChain builds the real done/valueOf method-chaining proxy; functions/src/type/chain/function/chain.ts's (left canonical) is the mathjs `Chain` factory. 2026-07 dedup campaign, closing tail slice."
+      "reason": "distinct chain surfaces (mirrors the already-allowlisted Chain type split): compat/src/chain.ts's createChain builds the real done/valueOf method-chaining proxy; core/src/factory-substrate/chain.ts's (left canonical) is the mathjs `Chain` factory. 2026-07 dedup campaign, closing tail slice."
     },
     {
       "names": ["getOperator", "properties"],
-      "filesGlob": ["functions/src/expression/operators.ts"],
+      "filesGlob": ["core/src/factory-substrate/expression-operators.ts"],
       "reason": "mathjs operator-precedence table + lookup, kept local to the functions expression-node helpers; expression/src/operators.ts (left canonical) is the parser's copy. Pinned identical by expression\u2194functions operator tables in their own suites; a divergence here is inert (each package reads its own). 2026-07 dedup campaign, closing tail slice."
     },
     {
@@ -573,7 +575,7 @@
     },
     {
       "names": ["bitXor"],
-      "filesGlob": ["functions/src/utils/bignumber/bitwise.ts"],
+      "filesGlob": ["core/src/factory-substrate/bignumber/bitwise.ts"],
       "reason": "the BigNumber bit-xor op, the functions-internal sibling of the already-allowlisted bitAnd/bitOr/... BigNumber bitwise layer. With this, bitXor's remaining definers are functions/src/typed/bitwise.ts (auto-tagged DISPATCH_VARIANT) and parallel/src/ops/bitwise.ts (already allowlisted). 2026-07 dedup campaign, closing tail slice."
     },
     {
@@ -710,7 +712,7 @@
       "filesGlob": [
         "compat/src/index.ts",
         "expression/src/ResultSet.ts",
-        "functions/src/type/resultset/ResultSet.ts"
+        "core/src/factory-substrate/result-set.ts"
       ],
       "reason": "#1567: functions' createResultSet factory and expression's canonical ResultSet class are two independent implementations of the mathjs JSON shape; merging them is a consolidation-backlog item, not a G12 behavior change."
     },

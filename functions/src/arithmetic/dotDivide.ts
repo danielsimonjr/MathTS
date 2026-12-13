@@ -1,11 +1,13 @@
-import { factory } from '../utils/factory.js';
-import type { TypedFunction } from '../core/function/typed.js';
-import type { AlgorithmFunction } from '../type/matrix/types.js';
-import { createMatAlgo02xDS0 } from '../type/matrix/utils/matAlgo02xDS0.js';
-import { createMatAlgo03xDSf } from '../type/matrix/utils/matAlgo03xDSf.js';
-import { createMatAlgo07xSSf } from '../type/matrix/utils/matAlgo07xSSf.js';
-import { createMatAlgo12xSfs } from '../type/matrix/utils/matAlgo12xSfs.js';
-import { createMatrixAlgorithmSuite } from '../type/matrix/utils/matrixAlgorithmSuite.js';
+import { factory } from '@danielsimonjr/mathts-core/internal';
+import {
+  type TypedFunction,
+  type AlgorithmFunction,
+  createMatAlgo02xDS0,
+  createMatAlgo03xDSf,
+  createMatAlgo07xSSf,
+  createMatAlgo12xSfs,
+  createMatrixAlgorithmSuite,
+} from '@danielsimonjr/mathts-core/factory-substrate';
 
 // Type definitions for dotDivide
 interface DotDivideDependencies {

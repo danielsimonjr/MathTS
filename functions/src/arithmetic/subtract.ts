@@ -1,12 +1,14 @@
-import { factory } from '../utils/factory.js';
-import type { TypedFunction } from '../core/function/typed.js';
-import type { AlgorithmFunction } from '../type/matrix/types.js';
-import { createMatAlgo01xDSid } from '../type/matrix/utils/matAlgo01xDSid.js';
-import { createMatAlgo03xDSf } from '../type/matrix/utils/matAlgo03xDSf.js';
-import { createMatAlgo05xSfSf } from '../type/matrix/utils/matAlgo05xSfSf.js';
-import { createMatAlgo10xSids } from '../type/matrix/utils/matAlgo10xSids.js';
-import { createMatAlgo12xSfs } from '../type/matrix/utils/matAlgo12xSfs.js';
-import { createMatrixAlgorithmSuite } from '../type/matrix/utils/matrixAlgorithmSuite.js';
+import { factory } from '@danielsimonjr/mathts-core/internal';
+import {
+  type TypedFunction,
+  type AlgorithmFunction,
+  createMatAlgo01xDSid,
+  createMatAlgo03xDSf,
+  createMatAlgo05xSfSf,
+  createMatAlgo10xSids,
+  createMatAlgo12xSfs,
+  createMatrixAlgorithmSuite,
+} from '@danielsimonjr/mathts-core/factory-substrate';
 
 // Type definitions for subtract
 interface NodeOperations {

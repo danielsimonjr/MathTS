@@ -1,8 +1,11 @@
-import { factory } from '../utils/factory.js';
-import { isBigNumber, isCollection } from '../utils/is.js';
-import { deepForEach } from '../utils/collection.js';
-import { rootOfSquaresLostDigits, rescaled } from '../utils/real-scale.js';
-import type { TypedFunction } from '../core/function/typed.js';
+import { factory, deepForEach } from '@danielsimonjr/mathts-core/internal';
+import {
+  factoryIsBigNumber as isBigNumber,
+  factoryIsCollection as isCollection,
+  rootOfSquaresLostDigits,
+  rescaled,
+  type TypedFunction,
+} from '@danielsimonjr/mathts-core/factory-substrate';
 
 // Type definitions for std
 interface MatrixType {

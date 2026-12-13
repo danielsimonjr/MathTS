@@ -1,18 +1,18 @@
 import type { BigNumber } from '@danielsimonjr/mathts-core';
-import { factory } from '../utils/factory.js';
-import { isInteger } from '@danielsimonjr/mathts-core/internal';
+import { factory, isInteger, type ConfigOptions } from '@danielsimonjr/mathts-core/internal';
+import {
+  flooredModSnappedBigNumber,
+  createMatAlgo02xDS0,
+  createMatAlgo03xDSf,
+  createMatAlgo05xSfSf,
+  createMatAlgo11xS0s,
+  createMatAlgo12xSfs,
+  createMatrixAlgorithmSuite,
+  type TypedFunction,
+  type AlgorithmFunction,
+} from '@danielsimonjr/mathts-core/factory-substrate';
 import { createFloor } from './floor.js';
-import { flooredModSnappedBigNumber } from '../utils/bignumber/floored-mod.js';
 import { modWithFloor } from './mod-with-floor.js';
-import { createMatAlgo02xDS0 } from '../type/matrix/utils/matAlgo02xDS0.js';
-import { createMatAlgo03xDSf } from '../type/matrix/utils/matAlgo03xDSf.js';
-import { createMatAlgo05xSfSf } from '../type/matrix/utils/matAlgo05xSfSf.js';
-import { createMatAlgo11xS0s } from '../type/matrix/utils/matAlgo11xS0s.js';
-import { createMatAlgo12xSfs } from '../type/matrix/utils/matAlgo12xSfs.js';
-import { createMatrixAlgorithmSuite } from '../type/matrix/utils/matrixAlgorithmSuite.js';
-import type { TypedFunction } from '../core/function/typed.js';
-import type { AlgorithmFunction } from '../type/matrix/types.js';
-import type { ConfigOptions } from '../shared/config.js';
 
 // Type definitions for mod
 interface FractionType {

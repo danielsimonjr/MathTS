@@ -1,6 +1,9 @@
-import { isFunctionNode, isOperatorNode, isParenthesisNode } from '../../utils/is.js';
-import { factory } from '../../utils/factory.js';
-import { hasOwnProperty } from '../../utils/object.js';
+import { factory, hasOwnProperty } from '@danielsimonjr/mathts-core/internal';
+import {
+  isFunctionNode,
+  isOperatorNode,
+  isParenthesisNode,
+} from '@danielsimonjr/mathts-core/factory-substrate';
 import type { MathNode } from '../../utils/node.js';
 
 const name = 'simplifyUtil';

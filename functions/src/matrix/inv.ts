@@ -1,16 +1,16 @@
-import { NumericError } from '@danielsimonjr/mathts-core/internal';
-import { isMatrix } from '../utils/is.js';
-import { arraySize } from '../utils/array.js';
-import { factory } from '../utils/factory.js';
-import { isExactZero } from '../utils/isExactZero.js';
-import { format } from '../utils/string.js';
 import {
+  NumericError,
+  arraySize,
+  factory,
+  formatGeneric as format,
   SQUARED,
   entryRange,
   ldexp,
   withPow2Scale,
   notSquareError,
 } from '@danielsimonjr/mathts-core/internal';
+import { isExactZero } from '@danielsimonjr/mathts-core/factory-substrate';
+import { isMatrix } from '../utils/is.js';
 
 // Type definitions
 import type BigNumber from 'bignumber.js';

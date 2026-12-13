@@ -1,6 +1,5 @@
-import { factory } from '../utils/factory.js';
-import { addNumber } from '@danielsimonjr/mathts-core/internal';
-import type { TypedFunction } from '../core/function/typed.js';
+import { factory, addNumber } from '@danielsimonjr/mathts-core/internal';
+import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 
 // Type definitions for addScalar
 interface HasAddMethod {

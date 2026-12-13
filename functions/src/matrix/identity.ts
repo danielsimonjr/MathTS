@@ -1,9 +1,9 @@
-import { isBigNumber } from '../utils/is.js';
-import { resize } from '../utils/array.js';
-import { isInteger } from '../utils/number.js';
-import { factory } from '../utils/factory.js';
+import { resize, isInteger, factory } from '@danielsimonjr/mathts-core/internal';
+import {
+  factoryIsBigNumber as isBigNumber,
+  type TypedFunction,
+} from '@danielsimonjr/mathts-core/factory-substrate';
 import { assertAllocSize, dimensionNumber } from '../utils/limits.js';
-import type { TypedFunction } from '../core/function/typed.js';
 
 // Type definitions
 interface BigNumberConstructor {

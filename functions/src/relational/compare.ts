@@ -1,14 +1,18 @@
-import { nearlyEqual as bigNearlyEqual } from '../utils/bignumber/nearlyEqual.js';
-import { nearlyEqual } from '../utils/number.js';
-import { factory } from '../utils/factory.js';
-import { createMatAlgo03xDSf } from '../type/matrix/utils/matAlgo03xDSf.js';
-import { createMatAlgo12xSfs } from '../type/matrix/utils/matAlgo12xSfs.js';
-import { createMatAlgo05xSfSf } from '../type/matrix/utils/matAlgo05xSfSf.js';
-import { createMatrixAlgorithmSuite } from '../type/matrix/utils/matrixAlgorithmSuite.js';
+import {
+  nearlyEqualBigNumber as bigNearlyEqual,
+  nearlyEqual,
+  factory,
+  type ConfigOptions,
+} from '@danielsimonjr/mathts-core/internal';
+import {
+  createMatAlgo03xDSf,
+  createMatAlgo12xSfs,
+  createMatAlgo05xSfSf,
+  createMatrixAlgorithmSuite,
+  type TypedFunction,
+  type AlgorithmFunction,
+} from '@danielsimonjr/mathts-core/factory-substrate';
 import { createCompareUnits } from './compareUnits.js';
-import type { TypedFunction } from '../core/function/typed.js';
-import type { ConfigOptions } from '../shared/config.js';
-import type { AlgorithmFunction } from '../type/matrix/types.js';
 
 // Type definitions for compare
 interface BigNumberType {

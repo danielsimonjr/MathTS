@@ -3,10 +3,14 @@
  * Reads the live factory config (including {@link runWithConfig} overlays).
  */
 import { BigNumber, Complex, Fraction } from '@danielsimonjr/mathts-core';
-import { isInteger, isPowZeroAtInfinity } from '../utils/number.js';
-import { nthRootNumber, powNumber } from '@danielsimonjr/mathts-core/internal';
+import {
+  isInteger,
+  isPowZeroAtInfinity,
+  nthRootNumber,
+  powNumber,
+  type ConfigOptions,
+} from '@danielsimonjr/mathts-core/internal';
 import { factoryScope } from '../shared/scope.js';
-import type { ConfigOptions } from '../shared/config.js';
 
 /** The live factory config, including {@link runWithConfig} overlays. */
 export function liveConfig(): ConfigOptions {

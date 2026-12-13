@@ -1,7 +1,5 @@
-import { bigintToNumber, DomainError } from '@danielsimonjr/mathts-core/internal';
-import { deepMap } from '../utils/collection.js';
-import { factory } from '../utils/factory.js';
-import type { TypedFunction } from '../core/function/typed.js';
+import { bigintToNumber, DomainError, deepMap, factory } from '@danielsimonjr/mathts-core/internal';
+import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 
 // Type definitions for factorial
 interface BigNumberType {

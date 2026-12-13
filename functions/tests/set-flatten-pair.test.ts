@@ -1,8 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import { flattenSetPair, type FlattenSetPairDeps } from '../src/set/flatten-pair.js';
-import { flatten } from '../src/utils/array.js';
+import { flatten } from '@danielsimonjr/mathts-core/internal';
+import { type IndexInterface } from '@danielsimonjr/mathts-core/factory-substrate';
 import { setUnion, setSymDifference } from '../src/index.js';
-import type { IndexInterface } from '../src/type/matrix/types.js';
 
 /** Minimal Index that `flattenSetPair` constructs as `new Index(0)`. */
 class TestIndex implements IndexInterface {

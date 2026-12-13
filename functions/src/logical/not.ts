@@ -1,7 +1,5 @@
-import { deepMap } from '../utils/collection.js';
-import { factory } from '../utils/factory.js';
-import { notNumber } from '@danielsimonjr/mathts-core/internal';
-import type { TypedFunction } from '../core/function/typed.js';
+import { deepMap, factory, notNumber } from '@danielsimonjr/mathts-core/internal';
+import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 
 // Type definitions for logical not operation
 interface Complex {

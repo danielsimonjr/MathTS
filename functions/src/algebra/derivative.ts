@@ -1,6 +1,9 @@
-import { isConstantNode, typeOf } from '../utils/is.js';
-import { factory } from '../utils/factory.js';
-import { safeNumberType } from '../utils/number.js';
+import { factory, safeNumberType, type ConfigOptions } from '@danielsimonjr/mathts-core/internal';
+import {
+  isConstantNode,
+  factoryTypeOf as typeOf,
+  type TypedFunction,
+} from '@danielsimonjr/mathts-core/factory-substrate';
 import type {
   MathNode,
   ConstantNode,
@@ -10,8 +13,6 @@ import type {
   OperatorNode,
   FunctionAssignmentNode,
 } from '../utils/node.js';
-import type { TypedFunction } from '../core/function/typed.js';
-import type { ConfigOptions } from '../shared/config.js';
 
 // Type definitions for derivative
 interface ConstantNodeConstructor {

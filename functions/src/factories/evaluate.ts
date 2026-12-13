@@ -48,12 +48,12 @@ interface Scope {
 }
 
 import { readJsonTypeTag } from '@danielsimonjr/mathts-core/internal';
+import { bindLivePhysicalConstants } from '@danielsimonjr/mathts-core/factory-substrate';
 import type { BridgeMatrix } from '../../types/bridge-matrix.js';
 import { factoryScope } from '../shared/scope.js';
 import * as activatedFactories from './index.js';
 import * as typedFns from '../typed/expression-eval-barrel.js';
 import { matrixWithNumber, nativeRoundingResult } from '../typed/rounding-matrix-result.js';
-import { bindLivePhysicalConstants } from '../type/unit/physicalConstants.js';
 
 /**
  * Symbols that build or evaluate other expressions, or that are the typed-function
@@ -796,7 +796,7 @@ export function parser(options?: PhysicsEvaluateOptions): ParserScopeInstance {
 // JSON reviver / replacer (EXPANSION_PLAN W9)
 // ---------------------------------------------------------------------------
 
-export { replacer } from '../utils/json-replacer.js';
+export { replacer } from '@danielsimonjr/mathts-core/factory-substrate';
 
 /**
  * The classes whose JSON {@link reviver} turns back into instances through their static

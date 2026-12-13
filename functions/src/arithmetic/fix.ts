@@ -1,9 +1,10 @@
-import { factory } from '../utils/factory.js';
+import { factory, deepMap } from '@danielsimonjr/mathts-core/internal';
+import {
+  createMatAlgo12xSfs,
+  createMatAlgo14xDs,
+  type TypedFunction,
+} from '@danielsimonjr/mathts-core/factory-substrate';
 import { exactRoundedValueIn } from './round-unit-exact.js';
-import { deepMap } from '../utils/collection.js';
-import { createMatAlgo12xSfs } from '../type/matrix/utils/matAlgo12xSfs.js';
-import { createMatAlgo14xDs } from '../type/matrix/utils/matAlgo14xDs.js';
-import type { TypedFunction } from '../core/function/typed.js';
 
 // Type definitions for dependency injection
 interface Matrix {

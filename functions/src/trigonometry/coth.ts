@@ -1,8 +1,9 @@
-import { factory } from '../utils/factory.js';
-import type { TypedFunction } from '../core/function/typed.js';
-import type { BigNumber } from '../type/bignumber/BigNumber.js';
-import type { Complex } from '../type/complex/Complex.js';
-import { cothNumber } from '@danielsimonjr/mathts-core/internal';
+import { factory, cothNumber } from '@danielsimonjr/mathts-core/internal';
+import {
+  type TypedFunction,
+  type BigNumberInstance as BigNumber,
+  type FactoryComplex as Complex,
+} from '@danielsimonjr/mathts-core/factory-substrate';
 
 // Type definitions for coth
 interface BigNumberConstructor {

@@ -9,7 +9,7 @@ import { bignumber, complex, lsolve, lusolve, matrix, usolve } from '../src/fact
 import { factoryScope } from '../src/shared/scope.js';
 import { createLsolve } from '../src/algebra/solver/lsolve.js';
 import { createUsolve } from '../src/algebra/solver/usolve.js';
-import type { TypedFunction } from '../src/core/function/typed.js';
+import type { TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 
 function isComplexLike(v: unknown): v is { re: number; im: number } {
   return (

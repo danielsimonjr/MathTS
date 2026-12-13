@@ -1,6 +1,9 @@
-import { factory } from '../utils/factory.js';
-import type { TypedFunction } from '../core/function/typed.js';
-import { isMatrix, typeOf } from '../utils/is.js';
+import { factory } from '@danielsimonjr/mathts-core/internal';
+import {
+  type TypedFunction,
+  factoryTypeOf as typeOf,
+} from '@danielsimonjr/mathts-core/factory-substrate';
+import { isMatrix } from '../utils/is.js';
 import { flattenForStatistics, type FloatTyped } from './numeric-data.js';
 
 // Type definitions for mode

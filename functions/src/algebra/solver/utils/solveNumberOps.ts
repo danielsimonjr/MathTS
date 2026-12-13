@@ -1,5 +1,4 @@
-import { findTypedImpl } from '../../../utils/typed-impl.js';
-import type { TypedFunction } from '../../../core/function/typed.js';
+import { findTypedImpl, type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 
 type NumberBin = (a: number, b: number) => number;
 /** The `number, number` implementations a triangular solver calls in its number fast path. */

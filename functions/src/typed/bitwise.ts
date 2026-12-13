@@ -12,7 +12,7 @@ import { rejectBigNumberShift } from '../bitwise/rightLogShift.js';
  * BigNumber bitwise semantics: a finite integer operand goes through native `bigint`,
  * and the result is a BigNumber. A NaN operand gives a BigNumber NaN, and a non-integer
  * operand throws, as in mathjs. An infinite operand throws here. The expression parser
- * scope runs the helpers of `functions/src/utils/bignumber/bitwise.ts`, which also read
+ * scope runs the helpers of `core/src/factory-substrate/bignumber/bitwise.ts`, which also read
  * the infinite operands by the mathjs tables.
  *
  * @packageDocumentation

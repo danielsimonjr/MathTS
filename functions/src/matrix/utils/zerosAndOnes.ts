@@ -1,7 +1,9 @@
-import { isBigInt, isBigNumber } from '../../utils/is.js';
-import { resize } from '../../utils/array.js';
+import { isBigInt, resize } from '@danielsimonjr/mathts-core/internal';
+import {
+  factoryIsBigNumber as isBigNumber,
+  type TypedFunction,
+} from '@danielsimonjr/mathts-core/factory-substrate';
 import { assertAllocSize, dimensionNumber } from '../../utils/limits.js';
-import type { TypedFunction } from '../../core/function/typed.js';
 
 // Type definitions
 export type { TypedFunction };

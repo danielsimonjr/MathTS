@@ -1,6 +1,5 @@
-import { factory } from '../utils/factory.js';
-import { squareNumber } from '@danielsimonjr/mathts-core/internal';
-import type { TypedFunction } from '../core/function/typed.js';
+import { factory, squareNumber } from '@danielsimonjr/mathts-core/internal';
+import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 
 // Type definitions for square
 interface HasMulMethod {

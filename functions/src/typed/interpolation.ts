@@ -34,7 +34,7 @@ import {
 import { solveAugmentedNormalEquations } from './normal-equations-solve.js';
 import { vectorCoordinates, type ScientificVector } from './number-matrix.js';
 import { binaryVectorTransform } from './vector-transform.js';
-import { toSamples } from '../utils/samples.js';
+import { toSamples } from '@danielsimonjr/mathts-core/factory-substrate';
 
 // =============================================================================
 // linearInterp - Linear Interpolation

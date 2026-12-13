@@ -59,7 +59,7 @@ What remains in `functions/src/` is **all reachable from
   `parse`, backed by the `expression` package)
 
 A few legacy synced files were intentionally KEPT because direct tests exercise
-them: `functions/src/signal/{fft,conv}.ts` and `functions/src/type/local/Decimal.ts`.
+them: `functions/src/signal/{fft,conv}.ts` and `core/src/factory-substrate/bignumber/decimal.ts`.
 
 > ⚠️ **There are THREE different `fft`s in this repo. Know which one you are touching.**
 >
@@ -94,6 +94,7 @@ input-position param types). Trust the **export surface in
 
 | You want…                                                                                  | Look in                                                                         |
 | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------- |
+| Shared factory loader, matrix algorithms, config view and BigNumber helpers                | `core/src/factory-substrate` via `@danielsimonjr/mathts-core/factory-substrate` |
 | Numeric types (Complex/Fraction/BigNumber), typed-function, factory                        | `core/src/`                                                                     |
 | Dense/Sparse matrix, JS/WASM/GPU backends, BackendManager, decompositions                  | `matrix/src/`                                                                   |
 | **Shared WebGPU foundation** (GPUContext, BufferPool, ShaderManager, `serializeGpu`, flag) | `gpu/src/` (`@danielsimonjr/mathts-gpu`)                                        |

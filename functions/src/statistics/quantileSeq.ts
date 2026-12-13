@@ -1,10 +1,12 @@
 import { Fraction, isFraction } from '@danielsimonjr/mathts-core';
 import { partitionSelectInPlace } from '../matrix/partitionSelect.js';
-import { isNumber, isBigNumber } from '../utils/is.js';
-import { flatten } from '../utils/array.js';
-import { factory } from '../utils/factory.js';
+import { isNumber } from '../utils/is.js';
+import { flatten, factory } from '@danielsimonjr/mathts-core/internal';
+import {
+  factoryIsBigNumber as isBigNumber,
+  type TypedFunction,
+} from '@danielsimonjr/mathts-core/factory-substrate';
 import { assertLoopOrder } from '../utils/limits.js';
-import type { TypedFunction } from '../core/function/typed.js';
 import { exactOrder, isFloatTyped, type FloatTyped } from './numeric-data.js';
 import {
   NUMBER_ARITH,

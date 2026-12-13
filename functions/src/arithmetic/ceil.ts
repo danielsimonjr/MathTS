@@ -1,15 +1,19 @@
 import { BigNumber } from '@danielsimonjr/mathts-core';
-import { factory } from '../utils/factory.js';
+import {
+  factory,
+  deepMap,
+  isInteger,
+  nearlyEqualBigNumber as bigNearlyEqual,
+  type ConfigOptions,
+} from '@danielsimonjr/mathts-core/internal';
+import {
+  createMatAlgo11xS0s,
+  createMatAlgo12xSfs,
+  createMatAlgo14xDs,
+  type TypedFunction,
+} from '@danielsimonjr/mathts-core/factory-substrate';
 import { exactRoundedValueIn } from './round-unit-exact.js';
-import { deepMap } from '../utils/collection.js';
-import { isInteger } from '../utils/number.js';
-import { nearlyEqual as bigNearlyEqual } from '../utils/bignumber/nearlyEqual.js';
 import { snapBig, snapNumber } from './snap-to-round.js';
-import { createMatAlgo11xS0s } from '../type/matrix/utils/matAlgo11xS0s.js';
-import { createMatAlgo12xSfs } from '../type/matrix/utils/matAlgo12xSfs.js';
-import { createMatAlgo14xDs } from '../type/matrix/utils/matAlgo14xDs.js';
-import type { TypedFunction } from '../core/function/typed.js';
-import type { ConfigOptions } from '../shared/config.js';
 
 // Type definitions for dependency injection
 interface Matrix {

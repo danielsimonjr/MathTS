@@ -1,4 +1,4 @@
-import { factory } from '../utils/factory.js';
+import { factory } from '@danielsimonjr/mathts-core/internal';
 import { matrixFromVectorList, sparseMatrixFromVectors, vectorLength } from './from-vectors.js';
 
 // Type definitions

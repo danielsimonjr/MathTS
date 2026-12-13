@@ -1,4 +1,4 @@
-import { validateIndex } from '../utils/array.js';
+import { validateIndex } from '@danielsimonjr/mathts-core/internal';
 import { isMatrix } from '../utils/is.js';
 
 interface MatrixLike {

@@ -1,11 +1,17 @@
-import { containsCollections, deepForEach, reduce } from '../utils/collection.js';
+import {
+  containsCollections,
+  deepForEach,
+  reduce,
+  factory,
+  type ConfigOptions,
+} from '@danielsimonjr/mathts-core/internal';
+import {
+  selectedReductionNumberParser,
+  type TypedFunction,
+} from '@danielsimonjr/mathts-core/factory-substrate';
 import { pairwiseSum } from '@danielsimonjr/mathts-core';
-import { factory } from '../utils/factory.js';
-import { selectedReductionNumberParser } from '../utils/parseNumber.js';
 import { improveErrorMessage } from './utils/improveErrorMessage.js';
 import { rejectMisusedIndexedSum } from './sum-indexed-guard.js';
-import type { TypedFunction } from '../core/function/typed.js';
-import type { ConfigOptions } from '../shared/config.js';
 
 // Minimum array length for WASM to be beneficial
 

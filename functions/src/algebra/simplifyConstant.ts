@@ -1,22 +1,20 @@
 import FractionJS from 'fraction.js';
+import { isFraction, factory, safeNumberType } from '@danielsimonjr/mathts-core/internal';
 import {
-  isBigNumber,
-  isComplex,
-  isFraction,
-  isMatrix,
+  factoryIsBigNumber as isBigNumber,
   isNode,
   isArrayNode,
   isConstantNode,
   isIndexNode,
   isObjectNode,
   isOperatorNode,
-} from '../utils/is.js';
-import { factory } from '../utils/factory.js';
-import { safeNumberType } from '../utils/number.js';
+  noBignumber,
+  noFraction,
+  type TypedFunction,
+} from '@danielsimonjr/mathts-core/factory-substrate';
+import { isComplex, isMatrix } from '../utils/is.js';
 import { createUtil } from './simplify/util.js';
-import { noBignumber, noFraction } from '../utils/noop.js';
 import type { MathNode, ConstantNode, ArrayNode, OperatorNode } from '../utils/node.js';
-import type { TypedFunction } from '../core/function/typed.js';
 import { fractionNumDen } from '../arithmetic/fraction-num.js';
 
 /** Core `Fraction` (or compatible) injected by the factory scope */

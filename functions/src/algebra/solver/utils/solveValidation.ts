@@ -1,8 +1,15 @@
 import { densifyForSolver } from '@danielsimonjr/mathts-matrix';
-import { isArray, isMatrix, isDenseMatrix, isSparseMatrix } from '../../../utils/is.js';
-import { arraySize } from '../../../utils/array.js';
-import { format } from '../../../utils/string.js';
-import { notSquareError } from '@danielsimonjr/mathts-core/internal';
+import {
+  isArray,
+  arraySize,
+  formatGeneric as format,
+  notSquareError,
+} from '@danielsimonjr/mathts-core/internal';
+import {
+  factoryIsDenseMatrix as isDenseMatrix,
+  factoryIsSparseMatrix as isSparseMatrix,
+} from '@danielsimonjr/mathts-core/factory-substrate';
+import { isMatrix } from '../../../utils/is.js';
 
 // Type definitions
 interface DenseMatrixType {

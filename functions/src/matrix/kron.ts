@@ -1,6 +1,5 @@
-import { arraySize as size } from '../utils/array.js';
+import { arraySize as size, factory } from '@danielsimonjr/mathts-core/internal';
 import { createKronArrayKernel } from './kron-arrays.js';
-import { factory } from '../utils/factory.js';
 
 // Type definitions
 interface Matrix {
