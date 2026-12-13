@@ -5,7 +5,7 @@
  */
 import { NumericError } from '@danielsimonjr/mathts-core/internal';
 import { binaryVectorTransform, unaryVectorTransform } from '../shared/vector-transform.js';
-import { numberVector } from '../shared/number-matrix.js';
+import { numberVector } from '@danielsimonjr/mathts-arithmetic/internal';
 import { inv } from '../factories/index.js';
 import { companion } from './linalg-extra.js';
 import {

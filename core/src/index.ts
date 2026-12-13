@@ -129,8 +129,8 @@ export {
   equal,
   isNumeric,
   number,
-} from './arithmetic/scalar.js';
-export type { NumericScalar } from './arithmetic/scalar.js';
+} from './scalar-arithmetic/scalar.js';
+export type { NumericScalar } from './scalar-arithmetic/scalar.js';
 
 // Units (dimensional analysis)
 export {

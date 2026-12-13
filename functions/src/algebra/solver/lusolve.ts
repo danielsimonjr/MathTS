@@ -22,13 +22,13 @@ import {
 import type { PackedMatrixDescriptor } from '@danielsimonjr/mathts-matrix';
 import { isMatrix } from '../../utils/is.js';
 import {
+  LUSOLVE_SINGULAR_MESSAGE,
   createSolveValidation,
   denseRightHandSide,
   nonSquareSolveError,
-} from './utils/solveValidation.js';
+} from '@danielsimonjr/mathts-arithmetic/internal';
 import { csIpvec } from '../sparse/csIpvec.js';
 import { BridgeSparseMatrix } from '@danielsimonjr/mathts-matrix/internal';
-import { LUSOLVE_SINGULAR_MESSAGE } from './pivot-tolerance.js';
 import {
   validatePackedUpperTriangularPivots,
   validateUpperTriangularPivots,

@@ -1,7 +1,7 @@
 /**
  * Oracle parity guard for the rich-type (BigNumber / Complex) cases of the 12
  * transcendental scalars whose NAMES collide between `@danielsimonjr/mathts-core`
- * (scalar `number→number` primitive) and `functions/src/typed/arithmetic.ts`
+ * (scalar `number→number` primitive) and `arithmetic/src/arithmetic.ts`
  * and `trigonometry/src/trigonometry.ts` (full typed dispatch). The collision is by name, not role —
  * the `number` case inlines `Math.*` as a V8 hot-path guard (kept local per
  * [[project-all-libraries-build-on-core]]), while the rich-type cases delegate to
@@ -23,7 +23,15 @@
  */
 import { describe, it, expect } from 'vitest';
 import { Complex, BigNumber, Fraction } from '@danielsimonjr/mathts-core';
-import { sinh, cosh, tanh, cbrt, log2, log10, sign } from '../src/typed/arithmetic.js';
+import {
+  sinh,
+  cosh,
+  tanh,
+  cbrt,
+  log2,
+  log10,
+  sign,
+} from '@danielsimonjr/mathts-arithmetic/internal';
 import { asinh, acosh, atanh } from '@danielsimonjr/mathts-trigonometry';
 
 // -- oracle data (see header) -------------------------------------------------

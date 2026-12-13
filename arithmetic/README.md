@@ -2,11 +2,10 @@
 
 Standalone arithmetic functions for [MathTS](https://github.com/danielsimonjr/mathts).
 
-A focused entry point over the `arithmetic` typed-function domain in
-[`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions).
-The implementation is re-exported, not duplicated. These are MathTS typed
-functions (polymorphic dispatch across number / Complex / Fraction / BigNumber /
-Matrix where supported).
+This package owns the typed operations and their factory implementations.
+The root and the functions package share all 46 bindings by reference.
+The internal entry supplies factory creators and the common scope to the host.
+Standalone imports support exact reductions, units and matrix operations.
 
 ## Install
 
@@ -25,19 +24,13 @@ multiply(new Complex(1, 2), new Complex(3, 4)); // -5 + 10i
 sqrt(9); // 3
 ```
 
-For hyperbolic functions use `@danielsimonjr/mathts-trigonometry` (`sinh`, `cosh`, …). For
-`mean` / `variance` / `std` use `@danielsimonjr/mathts-statistics`. This package still
-re-exports those names on the `typedArithmetic` bundle for one-import scripts, but the domain
-packages above are the supported entry points.
-
 ## What it exports
 
 Core arithmetic: `add`, `subtract`, `multiply`, `divide`, `unaryMinus`, `unaryPlus`, `abs`,
 `sign`, `pow`, `sqrt`, `square`, `cube`, `cbrt`, `nthRoot`, `exp`, `log`, `log10`, `log2`,
 `log1p`, `expm1`, `round`, `floor`, `ceil`, `fix`, `mod`, `gcd`, `lcm`, `xgcd`, `norm`,
-`equal`, `smaller`, `larger`, `smallerEq`, `largerEq`, `compare`, `min`, `max` (plus the
-`typedArithmetic` bundle, which also carries adjacent reducers and hyperbolic names from the
-functions typed graph).
+`equal`, `smaller`, `larger`, `smallerEq`, `largerEq`, `compare`, `min`, `max`, `sinh`, `cosh`, `tanh`, `sum`, `mean`, `variance`,
+`std`, `dot` and `typedArithmetic`.
 
 ## License
 

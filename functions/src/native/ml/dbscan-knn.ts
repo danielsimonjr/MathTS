@@ -8,7 +8,7 @@ import {
   collectionSize,
   vectorMatrixEntries,
   type VectorMatrix,
-} from '../../shared/number-matrix.js';
+} from '@danielsimonjr/mathts-arithmetic/internal';
 import { nativeMatrixRows, type NativeMatrixInput } from '../../matrix/native-matrix-rows.js';
 /**
  * Density-based clustering (DBSCAN) + k-nearest-neighbour classifier/regressor

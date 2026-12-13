@@ -8,7 +8,10 @@
  */
 import { NumericError } from '@danielsimonjr/mathts-core/internal';
 import { mathTyped } from '@danielsimonjr/mathts-core';
-import { vectorCoordinates, type ScientificVector } from '../../shared/number-matrix.js';
+import {
+  vectorCoordinates,
+  type ScientificVector,
+} from '@danielsimonjr/mathts-arithmetic/internal';
 import { nativeMatrixRows, type NativeMatrixInput } from '../../matrix/native-matrix-rows.js';
 import { pairwiseDot, sumSquaredDeviations } from '@danielsimonjr/mathts-core';
 import { matMul as matmul } from '@danielsimonjr/mathts-matrix';

@@ -5,7 +5,7 @@
  */
 
 import { mathTyped } from '@danielsimonjr/mathts-core';
-import { numberVector, type VectorMatrix } from '../../shared/number-matrix.js';
+import { numberVector, type VectorMatrix } from '@danielsimonjr/mathts-arithmetic/internal';
 import { matrixVector } from '../../shared/vector-transform.js';
 import { assertAllocSize, assertLoopOrder } from '../../utils/limits.js';
 import { gcdBigInt } from '@danielsimonjr/mathts-core/internal';

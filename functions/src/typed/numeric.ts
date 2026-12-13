@@ -31,16 +31,17 @@ import {
   type DenseMatrix,
   type SparseMatrix,
 } from '@danielsimonjr/mathts-matrix';
-import { pivotTolerance } from '../algebra/solver/pivot-tolerance.js';
 import {
   collectionSize,
+  factoryScope,
   matrixRows,
+  pivotTolerance,
   squareOrder,
   type MatrixArgument,
   type ScientificVector,
   type VectorMatrix,
   vectorCoordinates,
-} from '../shared/number-matrix.js';
+} from '@danielsimonjr/mathts-arithmetic/internal';
 import {
   binaryVectorTransform,
   matrixResult,
@@ -48,7 +49,6 @@ import {
   vectorResult,
   type OutputMatrix,
 } from '../shared/vector-transform.js';
-import { factoryScope } from '../shared/scope.js';
 import {
   optimizerBounds,
   optimizerPoint,

@@ -14,7 +14,7 @@ import { beforeAll, describe, expect, it, vi } from 'vitest';
 import * as core1 from '@danielsimonjr/mathts-core';
 import { add, divide, multiply, subtract, zpk2sos } from '../src/index.js';
 import '../src/factories/index.js';
-import { factoryScope } from '../src/shared/scope.js';
+import { factoryScope } from '@danielsimonjr/mathts-arithmetic/internal';
 
 type Core = typeof core1;
 
@@ -254,7 +254,7 @@ describe('relational, string and scope functions with values of a second copy', 
   });
 
   it('sum rejects the imaginary unit of a second copy as a dummy index', async () => {
-    const { rejectMisusedIndexedSum } = await import('../src/statistics/sum-indexed-guard.js');
+    const { rejectMisusedIndexedSum } = await import('@danielsimonjr/mathts-arithmetic/internal');
     const i = new core2.Complex(0, 1);
     expect(() => rejectMisusedIndexedSum([i, 1, 3, i])).toThrow(/imaginary unit/);
   });

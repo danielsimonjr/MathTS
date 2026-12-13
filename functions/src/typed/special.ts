@@ -20,7 +20,7 @@ import { logSinPiForReflection } from '../probability/log-sin-pi.js';
 
 import { mathTyped, Complex } from '@danielsimonjr/mathts-core';
 import type { BigNumber, Fraction } from '@danielsimonjr/mathts-core';
-import { factoryScope } from '../shared/scope.js';
+import { factoryScope } from '@danielsimonjr/mathts-arithmetic/internal';
 import { gammaG, gammaP } from '@danielsimonjr/mathts-core/internal';
 import { elementwiseUnaryDispatch } from '../wasm/elementwise/wasm-bridge.js';
 import { f64Unary } from '@danielsimonjr/mathts-matrix/internal';

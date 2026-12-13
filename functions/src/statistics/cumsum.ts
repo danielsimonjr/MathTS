@@ -6,7 +6,7 @@ import {
   arraySize,
 } from '@danielsimonjr/mathts-core/internal';
 import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
-import { improveErrorMessage } from './utils/improveErrorMessage.js';
+import { improveErrorMessage } from '@danielsimonjr/mathts-arithmetic/internal';
 import { neumaierCumsum } from '@danielsimonjr/mathts-core';
 
 /**

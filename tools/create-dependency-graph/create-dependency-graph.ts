@@ -2756,7 +2756,7 @@ function generatePackageDependencySection(
 /**
  * WASM-accelerator ↔ function pairing analysis.
  *
- * Scans the `functions` package's public typed API (`functions/src/typed/*.ts` and `trigonometry/src/trigonometry.ts`)
+ * Scans the `functions` package's public typed API (`functions/src/typed/*.ts`, `arithmetic/src/arithmetic.ts` and `trigonometry/src/trigonometry.ts`)
  * and determines, per `mathTyped` export, whether it routes to a WASM bridge
  * (a `*Dispatch` call inside its definition) or runs pure-JS. This makes the
  * "which functions are WASM-accelerated" map a generated artifact instead of a
@@ -3029,8 +3029,10 @@ function typedSources(rootDir: string, typedDir: string): string[] {
   const files = readDirSorted(typedDir)
     .filter((name) => name.endsWith('.ts'))
     .map((name) => join(typedDir, name));
-  const trig = join(rootDir, 'trigonometry', 'src', 'trigonometry.ts');
-  if (existsSync(trig)) files.push(trig);
+  for (const domain of ['arithmetic', 'trigonometry']) {
+    const path = join(rootDir, domain, 'src', `${domain}.ts`);
+    if (existsSync(path)) files.push(path);
+  }
   return files;
 }
 
@@ -3192,7 +3194,7 @@ function generateWasmPairingMarkdown(p: WasmPairing): string {
  * WebGPU accelerator ↔ function pairing analysis.
  *
  * The GPU analog of {@link analyzeWasmPairing}. Scans the SAME public typed API
- * (`functions/src/typed/*.ts` and `trigonometry/src/trigonometry.ts`) for a WebGPU-routing marker — a `*GpuDispatch`
+ * (`functions/src/typed/*.ts`, `arithmetic/src/arithmetic.ts` and `trigonometry/src/trigonometry.ts`) for a WebGPU-routing marker — a `*GpuDispatch`
  * bridge (mirroring the `*Dispatch` WASM convention) or a GPU pool/backend
  * reference (`gpuPool` / `getGlobalGPUBackend` / `GPUBackend`).
  *
@@ -3466,7 +3468,7 @@ function generateWebGPUPairingMarkdown(p: WebGPUPairing): string {
  * Parallel (worker-pool) ↔ function pairing analysis.
  *
  * The parallel analog of {@link analyzeWasmPairing}. Scans the `functions`
- * package's public typed API (`functions/src/typed/*.ts` and `trigonometry/src/trigonometry.ts`) and determines, per
+ * package's public typed API (`functions/src/typed/*.ts`, `arithmetic/src/arithmetic.ts` and `trigonometry/src/trigonometry.ts`) and determines, per
  * `mathTyped` export, whether it dispatches to the worker pool — via a
  * `computePool.<op>()` call (a named op with a tunable threshold) or a generic
  * kernel path (`applyKernel` / `mapArray` / a bare `parallel*` helper / a

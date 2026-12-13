@@ -21,7 +21,10 @@ import type { Fraction, TypedFunction } from '@danielsimonjr/mathts-core';
 import { mapEachLeaf, boxedOfNative, denseOfSize } from '@danielsimonjr/mathts-matrix/internal';
 import { isSparseMatrix as isNativeSparseMatrix } from '@danielsimonjr/mathts-matrix';
 import { DomainError } from '@danielsimonjr/mathts-core/internal';
-import { factoryImplementation, factorySignatures } from './factory-signatures.js';
+import {
+  factoryImplementation,
+  factorySignatures,
+} from '@danielsimonjr/mathts-arithmetic/internal';
 import {
   STIRLING_EXACT_MAX_CELLS,
   factorialBigInt,

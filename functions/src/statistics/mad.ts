@@ -1,8 +1,11 @@
 import { isFraction } from '@danielsimonjr/mathts-core';
 import { factory } from '@danielsimonjr/mathts-core/internal';
 import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
-import { improveErrorMessage } from './utils/improveErrorMessage.js';
-import { flattenForStatistics, type FloatTyped } from './numeric-data.js';
+import {
+  flattenForStatistics,
+  improveErrorMessage,
+  type FloatTyped,
+} from '@danielsimonjr/mathts-arithmetic/internal';
 
 // Type definitions for mad
 interface MatrixType {

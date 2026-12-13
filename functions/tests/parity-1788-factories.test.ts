@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { create as createOracle, all as oracleAll } from 'mathjs';
 import { bignumber, mapSlices, matrix } from '../src/index.js';
-import { factoryScope } from '../src/shared/scope.js';
+import { factoryScope } from '@danielsimonjr/mathts-arithmetic/internal';
 import { createMatAlgo14xDs } from '@danielsimonjr/mathts-core/factory-substrate';
 
 /**

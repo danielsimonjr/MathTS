@@ -41,7 +41,6 @@ import {
   createHasNumericValue,
   createIsFinite,
   createIsZero,
-  createParseNumberWithConfig,
   createIsInteger,
   createResultSet,
   createSplitUnit,
@@ -167,9 +166,98 @@ import {
 import { MAX_LOOP_ORDER } from '../utils/limits.js';
 import { fractionPart } from '../shared/fraction-part.js';
 import FractionJS from 'fraction.js';
-import { fractionNumDen } from '../arithmetic/fraction-num.js';
-import { createSelectedAdd } from '../arithmetic/selectedAdd.js';
-import { createSelectedMultiply } from '../arithmetic/selectedMultiply.js';
+import {
+  add,
+  arithmeticFactories,
+  createAbs,
+  createAddScalar,
+  createCbrt,
+  createCeil,
+  createCompare,
+  createCompatBridgeSum,
+  createCompatMapSlices,
+  createCompatSqrt,
+  createCompatSubtract,
+  createCompatUnaryMinus,
+  createConj,
+  createCtranspose,
+  createCube,
+  createDet,
+  createDiag,
+  createDiagForCompat,
+  createDivide,
+  createDivideScalar,
+  createDot,
+  createDotDivide,
+  createDotMultiply,
+  createDotPow,
+  createEigs,
+  createEqual,
+  createEqualScalar,
+  createExp,
+  createExpm1,
+  createFix,
+  createFlatten,
+  createFloor,
+  createGcd,
+  createHypot,
+  createIdentity,
+  createIm,
+  createInv,
+  createInvForCompat,
+  createInvmod,
+  createLarger,
+  createLargerEq,
+  createLcm,
+  createLog,
+  createLog10,
+  createLog1p,
+  createLog2,
+  createMax,
+  createMean,
+  createMin,
+  createMod,
+  createMultiplyScalar,
+  createNodeOperations,
+  createNorm,
+  createNthRoot,
+  createNthRoots,
+  createPow,
+  createQr,
+  createRe,
+  createReshape,
+  createRound,
+  createSelectedAdd,
+  createSelectedDivide,
+  createSelectedHypot,
+  createSelectedInvmod,
+  createSelectedMultiply,
+  createSelectedXgcd,
+  createSign,
+  createSize,
+  createSmaller,
+  createSmallerEq,
+  createSqrt,
+  createSquare,
+  createSubtract,
+  createSubtractScalar,
+  createSum,
+  createTranspose,
+  createUnaryMinus,
+  createUnaryPlus,
+  createUsolve,
+  createVariance,
+  createXgcd,
+  createZeros,
+  createZerosAndOnes,
+  factoryScope,
+  fractionNumDen,
+  multiply,
+  registerCompatFactoryTypes,
+  type BridgeMatrix,
+  type TypedBuilder,
+  unscaledDet,
+} from '@danielsimonjr/mathts-arithmetic/internal';
 import { createSelectedMatrix, createSelectedSparse } from './selected-matrix.js';
 import type { MathNode } from '@danielsimonjr/mathts-expression';
 import {
@@ -188,14 +276,10 @@ import {
  * conflicts with the active typed implementations.
  */
 
-import { factoryScope, registerCompatFactoryTypes, type TypedBuilder } from '../shared/scope.js';
 import { runWithConfig } from '../config-api.js';
 import { mixin as attachEmitter } from '../utils/emitter.js';
-import { add, multiply } from '../typed/arithmetic.js';
-import { registerDivideInverse } from '../typed/divide-inverse.js';
-import { registerCollectionBinary } from '../typed/collection-binary.js';
-import { registerExactReductions } from '../typed/exact-reductions.js';
-import type { BridgeMatrix } from '../../types/bridge-matrix.js';
+import { registerUnaryDispatch } from '@danielsimonjr/mathts-matrix/internal';
+import { elementwiseUnaryDispatch } from '../wasm/elementwise/wasm-bridge.js';
 import type {
   PublicDet,
   PublicMad,
@@ -230,40 +314,20 @@ interface SpectralResult<Container> {
 // Tier 1: all imports
 // ---------------------------------------------------------------------------
 
-// arithmetic
-import { createAbs } from '../arithmetic/abs.js';
-import { createAddScalar } from '../arithmetic/addScalar.js';
-import { createCube } from '../arithmetic/cube.js';
-import { createExp } from '../arithmetic/exp.js';
-import { createExpm1 } from '../arithmetic/expm1.js';
-import { createLog10 } from '../arithmetic/log10.js';
-import { createLog2 } from '../arithmetic/log2.js';
-import { createMultiplyScalar } from '../arithmetic/multiplyScalar.js';
-import { createSign } from '../arithmetic/sign.js';
-import { createCompatSqrt, createSqrt } from '../arithmetic/sqrt.js';
-import { createSquare } from '../arithmetic/square.js';
-import { createSubtractScalar } from '../arithmetic/subtractScalar.js';
-import { createCompatUnaryMinus, createUnaryMinus } from '../arithmetic/unaryMinus.js';
-
 // bitwise
 import { createBitNot } from '../bitwise/bitNot.js';
 
 // complex
-import { createArg } from '../complex/arg.js';
-import { createConj } from '../complex/conj.js';
-import { createIm } from '../complex/im.js';
-import { createRe } from '../complex/re.js';
+import { createArg } from './complex-arg.js';
 
 // logical
 import { createNot } from '../logical/not.js';
 
 // matrix
 import { createFilter } from '../matrix/filter.js';
-import { createFlatten } from '../matrix/flatten.js';
 import { createForEach } from '../matrix/forEach.js';
 import { createGetMatrixDataType } from '../matrix/getMatrixDataType.js';
 import { createMap, createMapWithSparseResult } from '../matrix/map.js';
-import { createSize } from '../matrix/size.js';
 import { createSqueeze } from '../matrix/squeeze.js';
 
 // probability
@@ -278,9 +342,6 @@ import {
 import { createLgamma, createCompatLgamma } from '../probability/lgamma.js';
 import { createPickRandom } from '../probability/pickRandom.js';
 import { createRandom } from '../probability/random.js';
-
-// relational
-import { createEqualScalar } from '../relational/equalScalar.js';
 
 // special
 import { createErf } from '../special/erf.js';
@@ -329,13 +390,6 @@ import { createIsPrime } from '../utils/isPrime.js';
 // Tier 2: all imports
 // ---------------------------------------------------------------------------
 
-// arithmetic
-import { createDivideScalar } from '../arithmetic/divideScalar.js';
-import { createUnaryPlus } from '../arithmetic/unaryPlus.js';
-
-// matrix (dot only — transpose/ctranspose/csCounts deferred: need mathjs-internal matrix type)
-import { createDot } from '../matrix/dot.js';
-
 // probability
 import { createRandomInt } from '../probability/randomInt.js';
 
@@ -348,51 +402,45 @@ import { createBin } from '../string/bin.js';
 import { createHex } from '../string/hex.js';
 import { createOct } from '../string/oct.js';
 
-// utils
-
 // ---------------------------------------------------------------------------
 // Tier 1: activate factories
 // ---------------------------------------------------------------------------
 
+// The host supplies the optional WASM tier for both standalone domains.
+registerUnaryDispatch(elementwiseUnaryDispatch);
+
 // arithmetic (non-conflicting)
-export const addScalar = createAddScalar(factoryScope as Parameters<typeof createAddScalar>[0]);
-export const multiplyScalar = createMultiplyScalar(
-  factoryScope as Parameters<typeof createMultiplyScalar>[0]
-);
-export const subtractScalar = createSubtractScalar(
-  factoryScope as Parameters<typeof createSubtractScalar>[0]
-);
+export const addScalar = arithmeticFactories.addScalar;
+export const multiplyScalar = arithmeticFactories.multiplyScalar;
+export const subtractScalar = arithmeticFactories.subtractScalar;
 
 // bitwise (activated factory — superseded by typed/bitwise; kept internal for factoryScope wiring)
 const bitNot = createBitNot(factoryScope as Parameters<typeof createBitNot>[0]);
 
 // complex (activated factories — superseded by typed/complex; kept internal for factoryScope wiring)
 const arg = createArg(factoryScope as Parameters<typeof createArg>[0]);
-const conj = createConj(factoryScope as Parameters<typeof createConj>[0]);
-const im = createIm(factoryScope as Parameters<typeof createIm>[0]);
-const re = createRe(factoryScope as Parameters<typeof createRe>[0]);
+const conj = arithmeticFactories.conj;
+const im = arithmeticFactories.im;
+const re = arithmeticFactories.re;
 
 // logical (activated factory — superseded by typed/logical; kept internal for factoryScope wiring)
 const not = createNot(factoryScope as Parameters<typeof createNot>[0]);
 
 // matrix
 export const filter = createFilter(factoryScope as Parameters<typeof createFilter>[0]);
-export const flatten = createFlatten(factoryScope as Parameters<typeof createFlatten>[0]);
+export const flatten = arithmeticFactories.flatten;
 export const forEach = createForEach(factoryScope as Parameters<typeof createForEach>[0]);
 export const getMatrixDataType = createGetMatrixDataType(
   factoryScope as Parameters<typeof createGetMatrixDataType>[0]
 );
 export const map = createMap(factoryScope as Parameters<typeof createMap>[0]);
-export const size = createSize(factoryScope as Parameters<typeof createSize>[0]);
+export const size = arithmeticFactories.size;
 export const squeeze = createSqueeze(factoryScope as Parameters<typeof createSqueeze>[0]);
 
 // lgamma superseded by typed/special.ts (WASM-backed); kept internal for factoryScope wiring
 const lgamma = createLgamma(factoryScope as Parameters<typeof createLgamma>[0]);
 const pickRandom = createPickRandom(factoryScope as Parameters<typeof createPickRandom>[0]);
 const random = createRandom(factoryScope as Parameters<typeof createRandom>[0]);
-
-// relational (activated factory — superseded by typed/relational; kept internal for factoryScope wiring)
-const equalScalar = createEqualScalar(factoryScope as Parameters<typeof createEqualScalar>[0]);
 
 // special
 export const erf = createErf(factoryScope as Parameters<typeof createErf>[0]);
@@ -415,37 +463,35 @@ export const toBest = createToBest(factoryScope as Parameters<typeof createToBes
 // utils
 export const clone = createClone(factoryScope as Parameters<typeof createClone>[0]);
 export const isBounded = createIsBounded(factoryScope as Parameters<typeof createIsBounded>[0]);
-export const isNaN = createIsNaN(factoryScope as Parameters<typeof createIsNaN>[0]);
-export const isNegative = createIsNegative(factoryScope as Parameters<typeof createIsNegative>[0]);
+export const isNaN = arithmeticFactories.isNaN;
+export const isNegative = arithmeticFactories.isNegative;
 export const isNumeric = createIsNumeric(factoryScope as Parameters<typeof createIsNumeric>[0]);
 export const isPositive = createIsPositive(factoryScope as Parameters<typeof createIsPositive>[0]);
 // The public `isPrime` adds exact rows to this factory (typed/exact-counting.ts, #1860).
 const isPrimeFactory = createIsPrime(factoryScope as Parameters<typeof createIsPrime>[0]);
-export const numeric = createNumeric(factoryScope as Parameters<typeof createNumeric>[0]) as {
+export const numeric = arithmeticFactories.numeric as {
   (value: unknown, outputType?: 'number'): number;
   (value: unknown, outputType: 'bigint'): bigint;
   (value: unknown, outputType: 'BigNumber'): CoreBigNumber;
   (value: unknown, outputType: 'Fraction'): CoreFraction;
   (value: unknown, outputType: string): number | bigint | CoreBigNumber | CoreFraction;
 };
-export const typeOf = createTypeOf(factoryScope as Parameters<typeof createTypeOf>[0]);
+export const typeOf = arithmeticFactories.typeOf;
 
 // ---------------------------------------------------------------------------
 // Tier 1: factory_ versions of conflicting names
 // ---------------------------------------------------------------------------
 
-export const factory_abs = createAbs(factoryScope as Parameters<typeof createAbs>[0]);
-export const factory_cube = createCube(factoryScope as Parameters<typeof createCube>[0]);
+export const factory_abs = arithmeticFactories.abs;
+export const factory_cube = arithmeticFactories.cube;
 export const factory_exp = createExp(factoryScope as Parameters<typeof createExp>[0]);
-export const factory_expm1 = createExpm1(factoryScope as Parameters<typeof createExpm1>[0]);
+export const factory_expm1 = arithmeticFactories.expm1;
 export const factory_log10 = createLog10(factoryScope as Parameters<typeof createLog10>[0]);
 export const factory_log2 = createLog2(factoryScope as Parameters<typeof createLog2>[0]);
-export const factory_sign = createSign(factoryScope as Parameters<typeof createSign>[0]);
-export const factory_sqrt = createSqrt(factoryScope as Parameters<typeof createSqrt>[0]);
-export const factory_square = createSquare(factoryScope as Parameters<typeof createSquare>[0]);
-export const factory_unaryMinus = createUnaryMinus(
-  factoryScope as Parameters<typeof createUnaryMinus>[0]
-);
+export const factory_sign = arithmeticFactories.sign;
+export const factory_sqrt = arithmeticFactories.sqrt;
+export const factory_square = arithmeticFactories.square;
+export const factory_unaryMinus = arithmeticFactories.unaryMinus;
 export const factory_acos = createAcos(factoryScope as Parameters<typeof createAcos>[0]);
 export const factory_acosh = createAcosh(factoryScope as Parameters<typeof createAcosh>[0]);
 export const factory_acot = createAcot(factoryScope as Parameters<typeof createAcot>[0]);
@@ -469,12 +515,10 @@ export const factory_tanh = createTanh(factoryScope as Parameters<typeof createT
 // Inject tier 1 results into scope so tier 2 factories can resolve their deps
 // ---------------------------------------------------------------------------
 
-factoryScope.abs = factory_abs;
 factoryScope.acos = factory_acos;
 factoryScope.acosh = factory_acosh;
 factoryScope.acot = factory_acot;
 factoryScope.acsc = factory_acsc;
-factoryScope.addScalar = addScalar;
 factoryScope.arg = arg;
 factoryScope.asec = factory_asec;
 factoryScope.asin = factory_asin;
@@ -485,21 +529,14 @@ factoryScope.bitNot = bitNot;
 factoryScope.clone = clone;
 factoryScope.combinations = typedCombinations;
 factoryScope.combinationsWithRep = typedCombinationsWithRep;
-factoryScope.conj = conj;
 factoryScope.cos = factory_cos;
 factoryScope.cosh = factory_cosh;
 factoryScope.cot = factory_cot;
 factoryScope.csc = factory_csc;
-factoryScope.cube = factory_cube;
-factoryScope.equalScalar = equalScalar;
 factoryScope.erf = erf;
 factoryScope.exp = factory_exp;
-factoryScope.expm1 = factory_expm1;
 factoryScope.format = format;
-factoryScope.im = im;
 factoryScope.isBounded = isBounded;
-factoryScope.isNaN = isNaN;
-factoryScope.isNegative = isNegative;
 factoryScope.isNumeric = isNumeric;
 factoryScope.isPositive = isPositive;
 factoryScope.isPrime = isPrimeFactory;
@@ -507,21 +544,13 @@ factoryScope.lgamma = lgamma;
 factoryScope.log2 = factory_log2;
 factoryScope.log10 = factory_log10;
 factoryScope.map = map;
-factoryScope.multiplyScalar = multiplyScalar;
 factoryScope.not = not;
-factoryScope.numeric = numeric;
 factoryScope.print = print;
-factoryScope.re = re;
 factoryScope.sec = factory_sec;
-factoryScope.sign = factory_sign;
 factoryScope.sin = factory_sin;
 factoryScope.sinh = factory_sinh;
-factoryScope.size = size;
-factoryScope.sqrt = factory_sqrt;
-factoryScope.square = factory_square;
 factoryScope.tan = factory_tan;
 factoryScope.tanh = factory_tanh;
-factoryScope.typeOf = typeOf;
 factoryScope.getMatrixDataType = getMatrixDataType;
 factoryScope.random = random;
 factoryScope.pickRandom = pickRandom;
@@ -537,16 +566,11 @@ factoryScope.sech = sech;
 // Tier 2: activate factories
 // ---------------------------------------------------------------------------
 
-// Prerequisite: parseNumberWithConfig (needed by prod)
-export const parseNumberWithConfig = createParseNumberWithConfig(
-  factoryScope as Parameters<typeof createParseNumberWithConfig>[0]
-);
-factoryScope.parseNumberWithConfig = parseNumberWithConfig;
+// The shared parser also supplies prod.
+export const parseNumberWithConfig = arithmeticFactories.parseNumberWithConfig;
 
 // arithmetic
-export const divideScalar = createDivideScalar(
-  factoryScope as Parameters<typeof createDivideScalar>[0]
-);
+export const divideScalar = arithmeticFactories.divideScalar;
 
 // probability (activated factory — superseded by typed/probability; kept internal for factoryScope wiring)
 createRandomInt(factoryScope as Parameters<typeof createRandomInt>[0]);
@@ -565,28 +589,19 @@ export const hasNumericValue = createHasNumericValue(
   factoryScope as Parameters<typeof createHasNumericValue>[0]
 );
 export const isFinite = createIsFinite(factoryScope as Parameters<typeof createIsFinite>[0]);
-export const isZero = createIsZero(factoryScope as Parameters<typeof createIsZero>[0]);
+export const isZero = arithmeticFactories.isZero;
 
 // Tier 2 conflicting names — use factory_ prefix
-export const factory_unaryPlus = createUnaryPlus(
-  factoryScope as Parameters<typeof createUnaryPlus>[0]
-);
-export const factory_dot = createDot(factoryScope as Parameters<typeof createDot>[0]);
+export const factory_unaryPlus = arithmeticFactories.unaryPlus;
+export const factory_dot = arithmeticFactories.dot;
 
 // ---------------------------------------------------------------------------
 // Inject tier 2 results into scope so tier 3 factories can resolve their deps
 // ---------------------------------------------------------------------------
 
-factoryScope.subtractScalar = subtractScalar;
-factoryScope.divideScalar = divideScalar;
-factoryScope.unaryMinus = factory_unaryMinus;
-factoryScope.unaryPlus = factory_unaryPlus;
-factoryScope.flatten = flatten;
 factoryScope.hasNumericValue = hasNumericValue;
 factoryScope.isFinite = isFinite;
-factoryScope.isZero = isZero;
 factoryScope.prod = prod;
-factoryScope.dot = factory_dot;
 factoryScope.squeeze = squeeze;
 factoryScope.forEach = forEach;
 factoryScope.filter = filter;
@@ -595,50 +610,28 @@ factoryScope.filter = filter;
 // Tier 3: matrix-dependent factories (enabled by matrix bridge)
 // ---------------------------------------------------------------------------
 
-import { createTranspose } from '../matrix/transpose.js';
-import { createCtranspose } from '../matrix/ctranspose.js';
-import { createIdentity } from '../matrix/identity.js';
-import { createZerosAndOnes } from '../matrix/utils/zerosAndOnes.js';
-import { createZeros } from '../matrix/zeros.js';
 import { createOnes } from '../matrix/ones.js';
-import { createDiag, createDiagForCompat } from '../matrix/diag.js';
 import { createKron } from '../matrix/kron.js';
 import { createMatrixFromFunction } from '../matrix/matrixFromFunction.js';
 import { createMatrixFromColumns } from '../matrix/matrixFromColumns.js';
 import { createMatrixFromRows } from '../matrix/matrixFromRows.js';
 import { createCount } from '../matrix/count.js';
 import { createTrace } from '../matrix/trace.js';
-import { unscaledDet, createDet } from '../matrix/det.js';
-import {
-  acceleratedDet,
-  acceleratedInv,
-  correctEigs,
-  correctEigsOfMatrix,
-} from '../matrix/native-accel.js';
-import { createReshape } from '../matrix/reshape.js';
+import { acceleratedDet, correctEigs, correctEigsOfMatrix } from '../matrix/native-accel.js';
 
 // Simple matrix factories (no deep dependency chains)
-export const factory_transpose = createTranspose(
-  factoryScope as Parameters<typeof createTranspose>[0]
-);
-factoryScope.transpose = factory_transpose;
+export const factory_transpose = arithmeticFactories.transpose;
 
-export const factory_ctranspose = createCtranspose(
-  factoryScope as Parameters<typeof createCtranspose>[0]
-);
-factoryScope.ctranspose = factory_ctranspose;
+export const factory_ctranspose = arithmeticFactories.ctranspose;
 
-export const identity = createIdentity(factoryScope as Parameters<typeof createIdentity>[0]);
-factoryScope.identity = identity;
+export const identity = arithmeticFactories.identity;
 
-export const zeros = createZeros(factoryScope as Parameters<typeof createZeros>[0]);
-factoryScope.zeros = zeros;
+export const zeros = arithmeticFactories.zeros;
 
 export const ones = createOnes(factoryScope as Parameters<typeof createOnes>[0]);
 factoryScope.ones = ones;
 
-export const diag = createDiag(factoryScope as Parameters<typeof createDiag>[0]);
-factoryScope.diag = diag;
+export const diag = arithmeticFactories.diag;
 
 type KronMatrixOperand = BridgeMatrix | DenseMatrix | SparseMatrix;
 
@@ -680,13 +673,12 @@ factoryScope.add = factoryScope.addScalar;
 export const trace = createTrace(factoryScope as Parameters<typeof createTrace>[0]);
 factoryScope.trace = trace;
 
-// det is created here (tier 3) because `inv` (tier 4) depends on it. det's
+// The arithmetic package has already activated det for inv. Its
 // internal use of `multiply` is scalar-only (Bareiss/LU over scalar elements),
 // so binding `multiply` to `multiplyScalar` is correct for scalar-element
 // matrices — full `multiply` would only add block-matrix support.
 factoryScope.multiply = factoryScope.multiplyScalar;
-const factoryDet = createDet(factoryScope as Parameters<typeof createDet>[0]);
-factoryScope.det = factoryDet;
+const factoryDet = arithmeticFactories.det;
 // Public `det` accelerates large numeric square matrices via native Float64Array
 // LU (factory path is pure-JS over boxed number[][], ~90ms for 80×80). Falls back
 // to the factory for small / non-numeric / non-square inputs. Internal factory
@@ -694,10 +686,8 @@ factoryScope.det = factoryDet;
 export const det = ((m: unknown) =>
   acceleratedDet(m, factoryDet as unknown as (x: unknown) => unknown)) as PublicDet;
 
-// reshape needs isInteger — provide a simple stub
-factoryScope.isInteger = (x: unknown) => typeof x === 'number' && Number.isInteger(x);
-export const reshape = createReshape(factoryScope as Parameters<typeof createReshape>[0]);
-factoryScope.reshape = reshape;
+// Arithmetic initializes reshape with its scalar integer check.
+export const reshape = arithmeticFactories.reshape;
 
 // ---------------------------------------------------------------------------
 // Tier 4: factories unlocked by tiers 1-3
@@ -712,46 +702,29 @@ import { createCsSymperm } from '../algebra/sparse/csSymperm.js';
 // algebra/solver
 import { createLsolve, createLsolveForCompat } from '../algebra/solver/lsolve.js';
 import { createLsolveAll } from '../algebra/solver/lsolveAll.js';
-import { createUsolve } from '../algebra/solver/usolve.js';
 import { createUsolveAll } from '../algebra/solver/usolveAll.js';
-
-// arithmetic
-import { createCbrt } from '../arithmetic/cbrt.js';
-import { createNthRoots } from '../arithmetic/nthRoots.js';
-import { createRound } from '../arithmetic/round.js';
-import { createXgcd, createSelectedXgcd } from '../arithmetic/xgcd.js';
-import { createLog } from '../arithmetic/log.js';
 
 // combinatorics
 import { createCatalan } from '../combinatorics/catalan.js';
 
 // matrix
 import { createConcatForCompat, createConcat } from '../matrix/concat.js';
-import { createInv, createInvForCompat } from '../matrix/inv.js';
-import { createMapSlices, createCompatMapSlices } from '../matrix/mapSlices.js';
 import { createCompatResize, createResize } from '../matrix/resize.js';
 import { createSubset } from '../matrix/subset.js';
 
 // probability
 import { createBernoulli } from '../probability/bernoulli.js';
 
-// relational
-import { createEqual } from '../relational/equal.js';
-
-// utils
-
 // signal
 import { createZpk2tf } from '../native/signal/zpk2tf.js';
 
 // statistics
 import { createCumSum } from '../statistics/cumsum.js';
-import { createCompatBridgeSum, createSum } from '../statistics/sum.js';
 
 // --- Activate tier 4 ---
 
 // relational (needed by others)
-export const factory_equal = createEqual(factoryScope as Parameters<typeof createEqual>[0]);
-factoryScope.equal = factory_equal;
+export const factory_equal = arithmeticFactories.equal;
 
 // isInteger needs `equal` — the real factory replaces the tier-3 inline stub
 export const isInteger = createIsInteger(factoryScope as Parameters<typeof createIsInteger>[0]);
@@ -761,8 +734,7 @@ factoryScope.isInteger = isInteger;
 export const concat = createConcat(factoryScope as Parameters<typeof createConcat>[0]);
 factoryScope.concat = concat;
 
-export const mapSlices = createMapSlices(factoryScope as Parameters<typeof createMapSlices>[0]);
-factoryScope.mapSlices = mapSlices;
+export const mapSlices = arithmeticFactories.mapSlices;
 
 export const resize = createResize(factoryScope as Parameters<typeof createResize>[0]);
 factoryScope.resize = resize;
@@ -770,13 +742,10 @@ factoryScope.resize = resize;
 export const subset = createSubset(factoryScope as Parameters<typeof createSubset>[0]);
 factoryScope.subset = subset;
 
-const factoryInv = createInv(factoryScope as Parameters<typeof createInv>[0]);
-factoryScope.inv = factoryInv;
 // Public `inv` accelerates large numeric square matrices via native LU-solve
 // (factory path is pure-JS over boxed number[][], ~144ms for 80×80). Singular
 // and all other inputs delegate to the factory unchanged.
-export const inv = ((m: unknown) =>
-  acceleratedInv(m, factoryInv as unknown as (x: unknown) => unknown)) as FactoryCallable<
+export const inv = arithmeticFactories.inverse as FactoryCallable<
   typeof createInv,
   {
     (value: number): number;
@@ -786,27 +755,18 @@ export const inv = ((m: unknown) =>
     (value: unknown): ScalarValue | ScalarValue[] | ScalarValue[][] | BridgeMatrix;
   }
 >;
-// `divide(scalar, square matrix)` multiplies by this `inv` (#960). Registered here because the
-// typed arithmetic module cannot import the factory layer.
-registerDivideInverse(inv as unknown as (m: unknown) => unknown);
-// The typed comparison functions take collections through the factory ports (#975, #1307).
-registerCollectionBinary(factoryScope);
-
 // arithmetic (conflicting names use factory_ prefix)
-export const factory_cbrt = createCbrt(factoryScope as Parameters<typeof createCbrt>[0]);
-factoryScope.cbrt = factory_cbrt;
+export const factory_cbrt = arithmeticFactories.cbrt;
 
 export const nthRoots = createNthRoots(factoryScope as Parameters<typeof createNthRoots>[0]);
 factoryScope.nthRoots = nthRoots;
 
-export const factory_round = createRound(factoryScope as Parameters<typeof createRound>[0]);
-factoryScope.round = factory_round;
+export const factory_round = arithmeticFactories.round;
 
 export const factory_xgcd = createXgcd(factoryScope as Parameters<typeof createXgcd>[0]);
 factoryScope.xgcd = factory_xgcd;
 
-export const factory_log = createLog(factoryScope as Parameters<typeof createLog>[0]);
-factoryScope.log = factory_log;
+export const factory_log = arithmeticFactories.log;
 
 // combinatorics
 // The public `catalan` adds exact rows to this factory (typed/exact-counting.ts, #1860).
@@ -821,10 +781,7 @@ factoryScope.bernoulli = bernoulli_factory;
 export const zpk2tf = createZpk2tf(factoryScope as Parameters<typeof createZpk2tf>[0]);
 factoryScope.zpk2tf = zpk2tf;
 
-// statistics (conflicting names use factory_ prefix)
-
-export const factory_sum = createSum(factoryScope as Parameters<typeof createSum>[0]);
-factoryScope.sum = factory_sum;
+export const factory_sum = arithmeticFactories.sum;
 
 // algebra/sparse
 export const csCounts = createCsCounts(factoryScope as Parameters<typeof createCsCounts>[0]);
@@ -846,8 +803,7 @@ factoryScope.lsolve = lsolve;
 export const lsolveAll = createLsolveAll(factoryScope as Parameters<typeof createLsolveAll>[0]);
 factoryScope.lsolveAll = lsolveAll;
 
-export const usolve = createUsolve(factoryScope as Parameters<typeof createUsolve>[0]);
-factoryScope.usolve = usolve;
+export const usolve = arithmeticFactories.usolve;
 
 export const usolveAll = createUsolveAll(factoryScope as Parameters<typeof createUsolveAll>[0]);
 factoryScope.usolveAll = usolveAll;
@@ -855,18 +811,6 @@ factoryScope.usolveAll = usolveAll;
 // ---------------------------------------------------------------------------
 // Tier 5: factories unlocked by tier 4
 // ---------------------------------------------------------------------------
-
-// arithmetic
-import { createDotDivide } from '../arithmetic/dotDivide.js';
-import { createDotMultiply } from '../arithmetic/dotMultiply.js';
-import { createGcd } from '../arithmetic/gcd.js';
-import { createLcm } from '../arithmetic/lcm.js';
-import { createLog1p } from '../arithmetic/log1p.js';
-import { createMod } from '../arithmetic/mod.js';
-import { createNthRoot } from '../arithmetic/nthRoot.js';
-import { createPow } from '../arithmetic/pow.js';
-import { createCeil } from '../arithmetic/ceil.js';
-import { createFloor } from '../arithmetic/floor.js';
 
 // bitwise
 import { createBitAnd } from '../bitwise/bitAnd.js';
@@ -881,13 +825,8 @@ import { createOr } from '../logical/or.js';
 import { createXor } from '../logical/xor.js';
 
 // relational
-import { createCompare } from '../relational/compare.js';
 import { createCompareText } from '../relational/compareText.js';
 import { createDeepEqual } from '../relational/deepEqual.js';
-import { createLarger } from '../relational/larger.js';
-import { createLargerEq } from '../relational/largerEq.js';
-import { createSmaller } from '../relational/smaller.js';
-import { createSmallerEq } from '../relational/smallerEq.js';
 import { createUnequal } from '../relational/unequal.js';
 
 // unit
@@ -896,8 +835,7 @@ import { createTo } from '../unit/to.js';
 // --- Activate tier 5 ---
 
 // relational (needed by later tiers)
-export const factory_compare = createCompare(factoryScope as Parameters<typeof createCompare>[0]);
-factoryScope.compare = factory_compare;
+export const factory_compare = arithmeticFactories.compare;
 
 // compareText (activated factory — superseded by typed/relational; kept internal for factoryScope wiring)
 const compareText = createCompareText(factoryScope as Parameters<typeof createCompareText>[0]);
@@ -907,21 +845,13 @@ factoryScope.compareText = compareText;
 const deepEqual = createDeepEqual(factoryScope as Parameters<typeof createDeepEqual>[0]);
 factoryScope.deepEqual = deepEqual;
 
-export const factory_larger = createLarger(factoryScope as Parameters<typeof createLarger>[0]);
-factoryScope.larger = factory_larger;
+export const factory_larger = arithmeticFactories.larger;
 
-export const factory_largerEq = createLargerEq(
-  factoryScope as Parameters<typeof createLargerEq>[0]
-);
-factoryScope.largerEq = factory_largerEq;
+export const factory_largerEq = arithmeticFactories.largerEq;
 
-export const factory_smaller = createSmaller(factoryScope as Parameters<typeof createSmaller>[0]);
-factoryScope.smaller = factory_smaller;
+export const factory_smaller = arithmeticFactories.smaller;
 
-export const factory_smallerEq = createSmallerEq(
-  factoryScope as Parameters<typeof createSmallerEq>[0]
-);
-factoryScope.smallerEq = factory_smallerEq;
+export const factory_smallerEq = arithmeticFactories.smallerEq;
 
 // unequal (activated factory — superseded by typed/relational; kept internal for factoryScope wiring)
 const unequal = createUnequal(factoryScope as Parameters<typeof createUnequal>[0]);
@@ -936,11 +866,9 @@ export const dotMultiply = createDotMultiply(
 );
 factoryScope.dotMultiply = dotMultiply;
 
-export const factory_gcd = createGcd(factoryScope as Parameters<typeof createGcd>[0]);
-factoryScope.gcd = factory_gcd;
+export const factory_gcd = arithmeticFactories.gcd;
 
-export const factory_lcm = createLcm(factoryScope as Parameters<typeof createLcm>[0]);
-factoryScope.lcm = factory_lcm;
+export const factory_lcm = arithmeticFactories.lcm;
 
 export const factory_log1p = createLog1p(factoryScope as Parameters<typeof createLog1p>[0]);
 factoryScope.log1p = factory_log1p;
@@ -948,19 +876,16 @@ factoryScope.log1p = factory_log1p;
 export const factory_mod = createMod(factoryScope as Parameters<typeof createMod>[0]);
 factoryScope.mod = factory_mod;
 
-export const factory_nthRoot = createNthRoot(factoryScope as Parameters<typeof createNthRoot>[0]);
-factoryScope.nthRoot = factory_nthRoot;
+export const factory_nthRoot = arithmeticFactories.nthRoot;
 
 // dotPow, gamma, stirlingS2 and fft need pow here, and call pow on scalars only. This early pow
 // holds the scalar add and multiply stubs. A matrix power calls multiply on the matrix, so the
 // code after the upgrade below creates the public factory_pow again.
 factoryScope.pow = createPow(factoryScope as Parameters<typeof createPow>[0]);
 
-export const factory_ceil = createCeil(factoryScope as Parameters<typeof createCeil>[0]);
-factoryScope.ceil = factory_ceil;
+export const factory_ceil = arithmeticFactories.ceil;
 
-export const factory_floor = createFloor(factoryScope as Parameters<typeof createFloor>[0]);
-factoryScope.floor = factory_floor;
+export const factory_floor = arithmeticFactories.floor;
 
 // bitwise (activated factories — superseded by typed/bitwise; kept internal for factoryScope wiring)
 const bitAnd = createBitAnd(factoryScope as Parameters<typeof createBitAnd>[0]);
@@ -1004,11 +929,6 @@ factoryScope.to = to;
 // Tier 6: factories unlocked by tier 5 + full scope injections
 // ---------------------------------------------------------------------------
 
-// arithmetic
-import { createDotPow } from '../arithmetic/dotPow.js';
-import { createFix } from '../arithmetic/fix.js';
-import { createInvmod, createSelectedInvmod } from '../arithmetic/invmod.js';
-
 // bitwise/logical
 import { createAnd } from '../logical/and.js';
 
@@ -1018,7 +938,6 @@ import { createComposition } from '../combinatorics/composition.js';
 // matrix
 import { createPartitionSelect, partitionSelectInPlace } from '../matrix/partitionSelect.js';
 import { createPinv, rankFactorizationPinv } from '../matrix/pinv.js';
-import { createQr } from '../algebra/decomposition/qr.js';
 import { createRange } from '../matrix/range.js';
 
 // probability
@@ -1028,15 +947,10 @@ import { createGamma, createSelectedGamma } from '../probability/gamma.js';
 import { createCompareNatural } from '../relational/compareNatural.js';
 import { createEqualText } from '../relational/equalText.js';
 
-// statistics
-import { createMax } from '../statistics/max.js';
-import { createMin } from '../statistics/min.js';
-
 // logical
 import { createNullish } from '../logical/nullish.js';
 
 // special
-import { createHypot, createSelectedHypot } from '../arithmetic/hypot.js';
 import {
   createDistance,
   pointLineCrossNormSquared,
@@ -1060,8 +974,7 @@ factoryScope.equalText = equalText;
 export const dotPow = createDotPow(factoryScope as Parameters<typeof createDotPow>[0]);
 factoryScope.dotPow = dotPow;
 
-export const factory_fix = createFix(factoryScope as Parameters<typeof createFix>[0]);
-factoryScope.fix = factory_fix;
+export const factory_fix = arithmeticFactories.fix;
 
 // The public `invmod` adds exact rows to this factory (typed/exact-counting.ts, #1860).
 const invmodFactory = createInvmod(factoryScope as Parameters<typeof createInvmod>[0]);
@@ -1093,8 +1006,7 @@ export const partitionSelect = createPartitionSelect(
 >;
 factoryScope.partitionSelect = partitionSelect;
 
-export const qr = createQr(factoryScope as Parameters<typeof createQr>[0]);
-factoryScope.qr = qr;
+export const qr = arithmeticFactories.qr;
 
 export const range = createRange(factoryScope as Parameters<typeof createRange>[0]);
 factoryScope.range = range;
@@ -1107,11 +1019,9 @@ export const gamma = createGamma(factoryScope as Parameters<typeof createGamma>[
 factoryScope.gamma = gamma;
 
 // statistics
-export const factory_max = createMax(factoryScope as Parameters<typeof createMax>[0]);
-factoryScope.max = factory_max;
+export const factory_max = arithmeticFactories.max;
 
-export const factory_min = createMin(factoryScope as Parameters<typeof createMin>[0]);
-factoryScope.min = factory_min;
+export const factory_min = arithmeticFactories.min;
 
 // trigonometry
 export const factory_hypot = createHypot(factoryScope as Parameters<typeof createHypot>[0]);
@@ -1324,7 +1234,6 @@ factoryScope.math = factoryScope;
 // Tier 11: expression-dependent factories (nodeOperations, simplify utils, etc.)
 // ---------------------------------------------------------------------------
 
-import { createNodeOperations } from '../arithmetic/utils/nodeOperations.js';
 import { createLeafCount } from '../algebra/leafCount.js';
 import { createResolve } from '../algebra/resolve.js';
 import { createSubstitute } from '../algebra/substitute.js';
@@ -1378,8 +1287,6 @@ Chain.pendingProxies = (): Record<string, unknown> => factoryScope;
 // Tier 12: subtract, divide, and dependent types
 // ---------------------------------------------------------------------------
 
-import { createCompatSubtract, createSubtract } from '../arithmetic/subtract.js';
-import { createDivide, createSelectedDivide } from '../arithmetic/divide.js';
 import { createIfft, createSelectedIfft } from '../matrix/ifft.js';
 import {
   type BigNumber as CoreBigNumber,
@@ -1424,13 +1331,10 @@ factoryScope.pinv = pinv_factory;
 // the upgrade too. cumsum of a 2-D array and pow of a square matrix threw on the scalar stubs.
 export const factory_cumsum = createCumSum(factoryScope as Parameters<typeof createCumSum>[0]);
 factoryScope.cumsum = factory_cumsum;
-export const factory_pow = createPow(factoryScope as Parameters<typeof createPow>[0]);
+export const factory_pow = arithmeticFactories.pow;
 factoryScope.pow = factory_pow;
 
-export const factory_subtract = createSubtract(
-  factoryScope as Parameters<typeof createSubtract>[0]
-);
-factoryScope.subtract = factory_subtract;
+export const factory_subtract = arithmeticFactories.subtract;
 
 export const factory_divide = createDivide(
   factoryScope as Parameters<typeof createDivide>[0]
@@ -1498,9 +1402,7 @@ import {
   createIntersection3d,
   createSelectedIntersect,
 } from '../geometry/intersect.js';
-import { createMean } from '../statistics/mean.js';
 import { createMedian } from '../statistics/median.js';
-import { createVariance, createVarianceDdof } from '../statistics/variance.js';
 import { createQuantileSeq } from '../statistics/quantileSeq.js';
 import { createKldivergence } from '../probability/kldivergence.js';
 import { createFreqz } from '../native/signal/freqz.js';
@@ -1578,18 +1480,14 @@ factoryScope.csSpsolve = csSpsolve;
 export const intersect = createIntersect(factoryScope as Parameters<typeof createIntersect>[0]);
 factoryScope.intersect = intersect;
 
-export const factory_mean = createMean(factoryScope as Parameters<typeof createMean>[0]);
-factoryScope.mean = factory_mean;
+export const factory_mean = arithmeticFactories.mean;
 
 export const median = createMedian(
   factoryScope as Parameters<typeof createMedian>[0]
 ) as PublicMedian;
 factoryScope.median = median;
 
-export const factory_variance = createVariance(
-  factoryScope as Parameters<typeof createVariance>[0]
-);
-factoryScope.variance = factory_variance;
+export const factory_variance = arithmeticFactories.variance;
 
 export const quantileSeq = createQuantileSeq(
   factoryScope as Parameters<typeof createQuantileSeq>[0]
@@ -1661,7 +1559,6 @@ factoryScope.index = indexFn;
 // Tier 14: factories unlocked by tier 13
 // ---------------------------------------------------------------------------
 
-import { createEigs } from '../matrix/eigs.js';
 import { createLusolve, createSelectedLusolve } from '../algebra/solver/lusolve.js';
 import { createCorr, createSelectedCorr } from '../statistics/corr.js';
 import { createMad } from '../statistics/mad.js';
@@ -1669,8 +1566,7 @@ import { createStd } from '../statistics/std.js';
 import { createSetSymDifference } from '../set/setSymDifference.js';
 import { createRuleListSimplify, createSimplify } from '../algebra/simplify.js';
 
-const factoryEigs = createEigs(factoryScope as Parameters<typeof createEigs>[0]);
-factoryScope.eigs = factoryEigs;
+const factoryEigs = arithmeticFactories.eigs;
 // The mathjs factory `eigs` returns WRONG eigenvalues for every non-symmetric
 // matrix (even triangular ones). Route the public `eigs` through the native
 // orthes/hqr2 solver, which is correct for symmetric/non-symmetric/complex spectra;
@@ -1712,19 +1608,6 @@ factoryScope.mad = mad;
 export const factory_std = createStd(factoryScope as Parameters<typeof createStd>[0]);
 factoryScope.std = factory_std;
 
-registerExactReductions({
-  sum: factory_sum,
-  mean: factory_mean,
-  min: factory_min,
-  max: factory_max,
-  variance: factory_variance,
-  sqrt: factory_sqrt,
-  dot: factory_dot,
-  varianceDdof: createVarianceDdof(factoryScope as Parameters<typeof createVarianceDdof>[0]),
-  isNaN,
-  transpose: factory_transpose,
-});
-
 // setSymDifference (activated factory — superseded by typed/set; kept internal for factoryScope wiring)
 const setSymDifference = createSetSymDifference(
   factoryScope as Parameters<typeof createSetSymDifference>[0]
@@ -1761,7 +1644,6 @@ export type {
 // ---------------------------------------------------------------------------
 
 import { createDerivative } from '../algebra/derivative.js';
-import { createNorm } from '../arithmetic/norm.js';
 import { createRationalize, createRuleEngineRationalize } from '../algebra/rationalize.js';
 import { createSetUnion } from '../set/setUnion.js';
 import { createSymbolicEqual } from '../algebra/symbolicEqual.js';
@@ -1769,8 +1651,7 @@ import { createSymbolicEqual } from '../algebra/symbolicEqual.js';
 export const derivative = createDerivative(factoryScope as Parameters<typeof createDerivative>[0]);
 factoryScope.derivative = derivative;
 
-export const factory_norm = createNorm(factoryScope as Parameters<typeof createNorm>[0]);
-factoryScope.norm = factory_norm;
+export const factory_norm = arithmeticFactories.norm;
 
 export const rationalize = createRationalize(
   factoryScope as Parameters<typeof createRationalize>[0]

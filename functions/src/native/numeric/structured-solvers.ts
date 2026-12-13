@@ -3,7 +3,7 @@ import {
   vectorCoordinates,
   type ScientificVector,
   type VectorMatrix,
-} from '../../shared/number-matrix.js';
+} from '@danielsimonjr/mathts-arithmetic/internal';
 import { matrixVector, vectorResult, type OutputMatrix } from '../../shared/vector-transform.js';
 import { NumericError } from '@danielsimonjr/mathts-core/internal';
 import { nativeMatrixRows, type NativeMatrixInput } from '../../matrix/native-matrix-rows.js';

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { matrixVector } from '../src/shared/vector-transform.js';
-import { collectionSize } from '../src/shared/number-matrix.js';
+import { collectionSize } from '@danielsimonjr/mathts-arithmetic/internal';
 import { DenseMatrix, SparseMatrix } from '@danielsimonjr/mathts-matrix';
 import {
   differences,

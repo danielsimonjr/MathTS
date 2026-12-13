@@ -20,7 +20,7 @@ describe('the return-class rule is written once (#2005)', () => {
   });
 
   it('has a comment in factory-signatures.ts that refers to the section', () => {
-    const source = read('../src/typed/factory-signatures.ts');
+    const source = read('../../arithmetic/src/factory-signatures.ts');
     expect(source).toContain(HEADING);
     expect(source).not.toMatch(/the result is in\s*\/\/\s*the class of `matrix\(\)`/);
   });

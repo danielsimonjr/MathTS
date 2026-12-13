@@ -32,9 +32,9 @@ There is one active code graph. Every file is reachable from a package `src/inde
 
 ## Packages
 
-The monorepo has **24 npm packages**. The 15 primary packages are listed below;
-the other 9 are thin re-export leaf packages (`parser`, `ast`, `evaluator`,
-`units`, `numbers`, `linalg`, `arithmetic`, `statistics`,
+The monorepo has **24 npm packages**. The 16 primary packages are listed below;
+the other 8 are thin re-export leaf packages (`parser`, `ast`, `evaluator`,
+`units`, `numbers`, `linalg`, `statistics`,
 `signal`) — see `ARCHITECTURE.md`. AssemblyScript (`assembly/`) is the sole WASM
 toolchain. The Active Files column counts the `src/` files of each package, per
 `dependency-graph.json`; regenerate with `npm run docs:deps:full`.
@@ -48,8 +48,9 @@ toolchain. The Active Files column counts the `src/` files of each package, per
 | `@danielsimonjr/mathts-matrix`            | DenseMatrix, SparseMatrix, backends                          | 72           |
 | `@danielsimonjr/mathts-tensor`            | Rank-N Float64Array-backed dense Tensor (einsum/contraction) | 23           |
 | `@danielsimonjr/mathts-autograd`          | Forward + reverse-mode automatic differentiation over Tensor | 7            |
+| `@danielsimonjr/mathts-arithmetic`        | Typed arithmetic and factories                               | 109          |
 | `@danielsimonjr/mathts-trigonometry`      | Typed trigonometry and factories                             | 33           |
-| `@danielsimonjr/mathts-functions`         | Math functions via typed dispatch                            | 524          |
+| `@danielsimonjr/mathts-functions`         | Math functions via typed dispatch                            | 424          |
 | `@danielsimonjr/mathts-parallel`          | ComputePool, WebWorker operations                            | 16           |
 | `@danielsimonjr/mathts-expression`        | Parser/compiler/evaluator (fully functional)                 | 492          |
 | `@danielsimonjr/mathts-plot`              | Headless SVG 2D/3D plotting for MathTS                       | 22           |
@@ -61,14 +62,13 @@ Versions are not listed here. Each package's `package.json` gives its version.
 
 ## Single Active Code Graph
 
-MathTS is **one active code graph**. Every file is reachable from a package
-`src/index.ts`. The `src/` tree of every workspace package has 1,269 files and
-0 unused files, per `dependency-graph.json` (regenerate with `npm run docs:deps:full`).
+MathTS is **one active code graph**. Package roots and internal entry points supply the
+graph roots. Run `bun run docs:deps` for current reachability counts.
 The mathjs-derived factories are wired into the graph via
 `functions/src/factories/index.ts`. Highlights:
 
 - **3 numeric types**: Complex (83 methods), Fraction (61 methods), BigNumber (96 methods including 22 math functions)
-- **`@danielsimonjr/mathts-functions`**: the typed-dispatch source dir (`functions/src/typed/`) includes `factorization/`. Its modules span arithmetic, statistics, signal, special, distributions, combinatorics, geometry, algebra, CAS, hypothesis tests, numeric/optimization, bitwise, relational, and set domains.
+- **`@danielsimonjr/mathts-functions`**: the typed-dispatch source dir (`functions/src/typed/`) includes `factorization/`. Its barrels re-export arithmetic and trigonometry. Local modules span statistics, signal, special, distributions, combinatorics, geometry, algebra, CAS, hypothesis tests, numeric/optimization, bitwise, relational, and set domains.
 - **mathjs factory layer**: the mathjs-derived factory functions are wired into the graph via `functions/src/factories/index.ts` (reachable from `functions/src/index.ts`).
 - **Matrix system**: DenseMatrix / SparseMatrix methods and public `lu`/`qr`/`cholesky` stay JS; WASM GEMM is `backendManager` (GPU is opt-in, not registered)
 - **Parallel**: ComputePool with 40+ parallel operations
@@ -157,18 +157,18 @@ math.add(1, 2);
 
 ## Current Status
 
-| Package    | Status      | Notes                                                                                                                                                                                                                                                     |
-| ---------- | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Core       | Stable      | Types with full method sets, factory, typed dispatch                                                                                                                                                                                                      |
-| Matrix     | Stable      | Dense/Sparse; `BackendManager` registers JS + WASM only (`register-backends.ts`); GPU via explicit opt-in paths                                                                                                                                           |
-| Tensor     | Active      | Rank-N Float64Array-backed dense Tensor with einsum/contraction                                                                                                                                                                                           |
-| Autograd   | Active      | Forward + reverse-mode automatic differentiation over Tensor                                                                                                                                                                                              |
-| Functions  | Active      | typed dispatch (`typed/`, 40 files) plus the mathjs factory layer, all in one live graph (arithmetic, trig, stats, signal, special, distributions, combinatorics, geometry, algebra, CAS, graph theory, hypothesis tests, numerical/optimizers, and more) |
-| Parallel   | Active      | ComputePool, 57 named operations (`OpName`), 7 threshold categories                                                                                                                                                                                       |
-| Workbook   | Active      | YAML parsing, dep graphs, executor; `executeCode()` evaluates cells via `evaluate()` from functions                                                                                                                                                       |
-| Expression | Active      | Parser (15 node classes), compiler, and evaluator fully functional; sandbox-hardened                                                                                                                                                                      |
-| Compat     | Active      | mathjs-compatible shims wired to real implementations                                                                                                                                                                                                     |
-| Assembly   | **Primary** | Sole WASM backend — export counts in `wasm-pairing.md` (generated); `matrix` SIMD matmul via `backendManager` (public `DenseMatrix.multiply` / `lu`/`qr`/`cholesky` stay JS); `functions` kernels (AS → JS dispatch)                                      |
+| Package    | Status      | Notes                                                                                                                                                                                                                                           |
+| ---------- | ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Core       | Stable      | Types with full method sets, factory, typed dispatch                                                                                                                                                                                            |
+| Matrix     | Stable      | Dense/Sparse; `BackendManager` registers JS + WASM only (`register-backends.ts`); GPU via explicit opt-in paths                                                                                                                                 |
+| Tensor     | Active      | Rank-N Float64Array-backed dense Tensor with einsum/contraction                                                                                                                                                                                 |
+| Autograd   | Active      | Forward + reverse-mode automatic differentiation over Tensor                                                                                                                                                                                    |
+| Functions  | Active      | typed dispatch (`typed/`) plus the mathjs factory layer, all in one live graph (arithmetic, trig, stats, signal, special, distributions, combinatorics, geometry, algebra, CAS, graph theory, hypothesis tests, numerical/optimizers, and more) |
+| Parallel   | Active      | ComputePool, 57 named operations (`OpName`), 7 threshold categories                                                                                                                                                                             |
+| Workbook   | Active      | YAML parsing, dep graphs, executor; `executeCode()` evaluates cells via `evaluate()` from functions                                                                                                                                             |
+| Expression | Active      | Parser (15 node classes), compiler, and evaluator fully functional; sandbox-hardened                                                                                                                                                            |
+| Compat     | Active      | mathjs-compatible shims wired to real implementations                                                                                                                                                                                           |
+| Assembly   | **Primary** | Sole WASM backend — export counts in `wasm-pairing.md` (generated); `matrix` SIMD matmul via `backendManager` (public `DenseMatrix.multiply` / `lu`/`qr`/`cholesky` stay JS); `functions` kernels (AS → JS dispatch)                            |
 
 ## Integration Status
 

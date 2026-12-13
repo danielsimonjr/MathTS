@@ -28,14 +28,9 @@ The trigonometry package owns the typed operations, angle units, inverse-functio
 
 The matrix package exposes the bridge classes, sparse conversion, factory dispatch, collection signatures, allocation guards and unary kernels through `@danielsimonjr/mathts-matrix/internal`. Both packages use the same matrix constructors.
 
-The following helpers stay in `functions/src/shared/` because each depends on `@danielsimonjr/mathts-matrix`, directly or through the factory scope (#2757).
+The arithmetic package owns typed dispatch, scalar and collection factories, input checks, complex promotion and sparse products. Its `activate.ts` initializes the shared scope in dependency order so comparisons, unit rounding, exact reductions and matrix division work on standalone imports. The host imports those instances and extends the scope with expression and other domain factories. The numeric eigenvalue kernels used by matrix norms take their BigNumber trigonometric operations from the decimal class. The two domain packages remain independent.
 
-- `number-matrix.ts` validates arrays and reads native matrix inputs.
-- `vector-transform.ts` uses the matrix bridge to preserve vector orientation and storage.
-- `complex-promotion.ts` reads the live configuration from `scope.ts`, which registers matrix types.
-- `sparse-product.ts` uses the sparse adapter to multiply native and factory matrices.
-
-`src/arithmetic/` has no dependency on `src/typed/`. Fraction arithmetic and polynomial factorization both use `gcdBigInt` from core's internal entry point. The factories and `typedArithmetic` share the extended GCD implementation in `src/arithmetic/xgcd.ts`.
+The arithmetic factories and `typedArithmetic` share extended GCD in `arithmetic/src/arith-factories/xgcd.ts`. Fraction arithmetic and polynomial factorization both use `gcdBigInt` from core's internal entry point.
 
 Shared number kernels live in `core/src/kernels/number/`. Factories, typed dispatch and worker kernels import them through `@danielsimonjr/mathts-core/internal`.
 
@@ -45,7 +40,7 @@ Functions and expression import their error classes directly from `@danielsimonj
 
 1. **Definition of typed:** A function belongs in `typed/` only if it is created with `mathTyped` (or a typed group) and dispatches on argument types. Plain functions over `number[]` / `Float64Array` belong in `native/`, not `typed/`.
 2. **Three declared barrels (`typed/`, `factories/`, `native/`) plus `support/`:** Avoids forcing ~650 plain functions through `mathTyped` dispatch overhead while keeping every public export accounted for by a declared barrel.
-3. **Shared infrastructure in `src/shared/`:** `scope` and `fraction-part` live in `src/shared/`. Both `typed/` and `factories/` may import `shared/`; `shared/` imports neither layer.
+3. **Shared infrastructure in `src/shared/`:** `vector-transform` and `fraction-part` live in `src/shared/`. Both `typed/` and `factories/` may import `shared/`; `shared/` imports neither layer.
 4. **Factory surface moved to `./internal/factories`:** The 65 `factory_*` names, `factory_compatBridge`, and `create*ForCompat` factories move to `@danielsimonjr/mathts-functions/internal/factories` and are dropped from `.`.
 5. **Matrix decompositions removed from `functions`:** `svd`, `qrPivoted`, `lq`, `rq`, `ql`, `condest`, `eigvals`, `powerIteration`, `matrixPinv`, and `lstsq` are no longer re-exported from `@danielsimonjr/mathts-functions`; users import them from `@danielsimonjr/mathts-matrix` or `@danielsimonjr/mathts-linalg`.
 

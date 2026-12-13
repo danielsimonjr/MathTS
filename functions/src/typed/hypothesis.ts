@@ -60,7 +60,7 @@ import {
   vectorCoordinates,
   type ScientificVector,
   type VectorMatrix,
-} from '../shared/number-matrix.js';
+} from '@danielsimonjr/mathts-arithmetic/internal';
 import { matrixVector } from '../shared/vector-transform.js';
 
 /** Largest `n` that `binomialTest` accepts (`binomialTest(5e10 + 1e5, 1e11)` takes 7.1 s). */

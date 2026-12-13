@@ -4,238 +4,29 @@ import type { DenseMatrix, SparseMatrix } from '@danielsimonjr/mathts-matrix';
 import type { ElementwiseLeaf, NumberTypedArray } from '@danielsimonjr/mathts-matrix/internal';
 export type { ElementwiseLeaf, NumberTypedArray };
 import type { StatReduceOptions } from './stat-reduce-options.js';
-import type { BridgeMatrix, MatrixValue } from './bridge-matrix.js';
+import type { BridgeMatrix, MatrixValue, ExactData } from '@danielsimonjr/mathts-arithmetic/internal';
 import type { PhysicsEvaluateOptions } from './physics-evaluate-options.js';
 
 export type Matrix = DenseMatrix | SparseMatrix;
-export type { BridgeMatrix, MatrixValue };
-/** A flat or nested array of exact values of one type, for the element-typed reduction overloads. */
-export type ExactData<T> = readonly T[] | readonly (readonly T[])[];
+export type { BridgeMatrix, MatrixValue, ExactData };
 
-export interface AddCallable {
-  (a: number, b: number): number;
-  (a: bigint, b: bigint): bigint;
-  (a: bigint, b: number): number;
-  (a: number, b: bigint): number;
-  (a: Complex, b: Complex): Complex;
-  (a: Fraction, b: Fraction): Fraction;
-  (a: BigNumber, b: BigNumber): BigNumber;
-  (a: UnitInstance, b: UnitInstance): UnitInstance;
-  (a: Dual, b: Dual): Dual;
-  (a: Dual, b: number): Dual;
-  (a: number, b: Dual): Dual;
-  (a: number, b: Complex): Complex;
-  (a: Complex, b: number): Complex;
-  (a: number, b: Fraction): Fraction;
-  (a: Fraction, b: number): Fraction;
-  (a: number, b: BigNumber): BigNumber;
-  (a: BigNumber, b: number): BigNumber;
-  (a: NumberTypedArray, b: NumberTypedArray): Float64Array;
-  (a: number[], b: number[]): number[];
-  (a: number[], b: number): number[];
-  (a: number, b: number[]): number[];
-  (a: DenseMatrix, b: DenseMatrix): DenseMatrix;
-  (a: SparseMatrix, b: SparseMatrix): SparseMatrix;
-  (a: DenseMatrix, b: number): DenseMatrix;
-  (a: number, b: DenseMatrix): DenseMatrix;
-  (a: SparseMatrix, b: number): SparseMatrix;
-  (a: number, b: SparseMatrix): SparseMatrix;
-  (a: DenseMatrix, b: number[]): DenseMatrix;
-  (a: number[], b: DenseMatrix): DenseMatrix;
-  (a: SparseMatrix, b: number[]): DenseMatrix;
-  (a: number[], b: SparseMatrix): DenseMatrix;
-  (a: DenseMatrix, b: SparseMatrix): DenseMatrix;
-  (a: SparseMatrix, b: DenseMatrix): DenseMatrix;
-  (a: unknown, b: unknown, ...rest: unknown[]): unknown;
-  readonly name: string;
-  readonly signatures: Readonly<Record<string, (...args: readonly unknown[]) => unknown>>;
-}
-export type PublicAdd = AddCallable;
+export type { AddCallable, PublicAdd } from '@danielsimonjr/mathts-arithmetic/internal';
 
-export interface AbsCallable {
-  (a: number): number;
-  (a: bigint): bigint;
-  (a: Complex): number;
-  (a: Fraction): Fraction;
-  (a: BigNumber): BigNumber;
-  (a: Dual): Dual;
-  (a: UnitInstance): UnitInstance;
-  (a: NumberTypedArray): Float64Array;
-  (a: number[]): number[];
-  (a: number[][]): number[][];
-  (a: readonly ElementwiseLeaf[]): unknown[];
-  (a: DenseMatrix): DenseMatrix;
-  (a: SparseMatrix): SparseMatrix;
-  readonly name: string;
-  readonly signatures: Readonly<Record<string, (...args: readonly unknown[]) => unknown>>;
-}
-export type PublicAbs = AbsCallable;
+export type { AbsCallable, PublicAbs } from '@danielsimonjr/mathts-arithmetic/internal';
 
-export interface SqrtCallable {
-  (a: UnitInstance): UnitInstance;
-  (a: bigint): number | Complex;
-  (a: number): number | Complex;
-  (a: Complex): Complex;
-  (a: BigNumber): BigNumber | Complex;
-  (a: Fraction): number | Complex;
-  (a: Dual): Dual;
-  (a: NumberTypedArray): Float64Array;
-  (a: number[]): (number | Complex)[];
-  (a: number[][]): (number | Complex)[][];
-  (a: readonly ElementwiseLeaf[]): unknown[];
-  (a: DenseMatrix): DenseMatrix | (number | Complex)[][];
-  (a: SparseMatrix): SparseMatrix | (number | Complex)[][];
-  readonly name: string;
-  readonly signatures: Readonly<Record<string, (...args: readonly unknown[]) => unknown>>;
-}
-export type PublicSqrt = SqrtCallable;
+export type { SqrtCallable, PublicSqrt } from '@danielsimonjr/mathts-arithmetic/internal';
 
-export interface ExpCallable {
-  (a: number): number;
-  (a: Complex): Complex;
-  (a: BigNumber): BigNumber;
-  (a: Dual): Dual;
-  (a: NumberTypedArray): Float64Array;
-  (a: number[]): number[];
-  (a: number[][]): number[][];
-  (a: readonly ElementwiseLeaf[]): unknown[];
-  (a: DenseMatrix): DenseMatrix;
-  (a: SparseMatrix): SparseMatrix;
-  (a: Fraction): number;
-  readonly name: string;
-  readonly signatures: Readonly<Record<string, (...args: readonly unknown[]) => unknown>>;
-}
-export type PublicExp = ExpCallable;
+export type { ExpCallable, PublicExp } from '@danielsimonjr/mathts-arithmetic/internal';
 
-export interface LogCallable {
-  (a: number): number | Complex;
-  (a: Complex): Complex;
-  (a: BigNumber): BigNumber | Complex;
-  (a: Dual): Dual;
-  (a: number, b: number): number | Complex;
-  (a: BigNumber, b: BigNumber): BigNumber | Complex;
-  (a: BigNumber, b: number): BigNumber | Complex;
-  (a: number, b: BigNumber): BigNumber | Complex;
-  (a: bigint, b: number | bigint | BigNumber): BigNumber | Complex;
-  (a: number | BigNumber, b: bigint): BigNumber | Complex;
-  (a: Complex, b: bigint): unknown;
-  (a: bigint, b: Complex): unknown;
-  (a: NumberTypedArray): Float64Array;
-  (a: number[]): (number | Complex)[];
-  (a: number[][]): (number | Complex)[][];
-  (a: readonly ElementwiseLeaf[]): unknown[];
-  (a: DenseMatrix): DenseMatrix | (number | Complex)[][];
-  (a: SparseMatrix): SparseMatrix | (number | Complex)[][];
-  (a: unknown, b: unknown): unknown;
-  (a: Fraction): number | Complex;
-  readonly name: string;
-  readonly signatures: Readonly<Record<string, (...args: readonly unknown[]) => unknown>>;
-}
-export type PublicLog = LogCallable;
+export type { LogCallable, PublicLog } from '@danielsimonjr/mathts-arithmetic/internal';
 
-export interface Log10Callable {
-  (a: number): number | Complex;
-  (a: Complex): Complex;
-  (a: BigNumber): BigNumber | Complex;
-  (a: NumberTypedArray): Float64Array;
-  (a: number[]): (number | Complex)[];
-  (a: number[][]): (number | Complex)[][];
-  (a: readonly ElementwiseLeaf[]): unknown[];
-  (a: DenseMatrix): DenseMatrix | (number | Complex)[][];
-  (a: SparseMatrix): SparseMatrix | (number | Complex)[][];
-  (a: Fraction): number | Complex;
-  readonly name: string;
-  readonly signatures: Readonly<Record<string, (...args: readonly unknown[]) => unknown>>;
-}
-export type PublicLog10 = Log10Callable;
+export type { Log10Callable, PublicLog10 } from '@danielsimonjr/mathts-arithmetic/internal';
 
-export interface MeanCallable {
-  (a: number[] | number[][]): number;
-  (a: number[] | number[][], b: StatReduceOptions): number;
-  (a: number[] | number[][], b: number | BigNumber): number | number[];
-  (a: number[] | number[][], b: number | BigNumber, c: StatReduceOptions): number | number[];
-  (a: NumberTypedArray): number;
-  (a: NumberTypedArray, b: StatReduceOptions): number;
-  (a: Float32Array): number;
-  (a: Float32Array, b: StatReduceOptions): number;
-  (a: Matrix): number;
-  (a: Matrix, b: StatReduceOptions): number;
-  (a: Matrix, b: number | BigNumber): number | number[];
-  (a: Matrix, b: number | BigNumber, c: StatReduceOptions): number | number[];
-  (...values: bigint[]): Fraction;
-  (...rest: (number | bigint | Fraction | BigNumber | Complex | UnitInstance)[]): number;
-  <T extends Fraction | BigNumber | Complex>(a: ExactData<T>): T;
-  (a: ExactData<bigint>): Fraction;
-  (a: readonly unknown[] | Matrix | MatrixValue, b?: number | BigNumber | StatReduceOptions, c?: StatReduceOptions): unknown;
-  readonly name: string;
-  readonly signatures: Readonly<Record<string, (...args: readonly unknown[]) => unknown>>;
-}
-export type PublicMean = MeanCallable;
+export type { MeanCallable, PublicMean } from '@danielsimonjr/mathts-arithmetic/internal';
 
-export interface VarianceCallable {
-  (a: number[] | number[][]): number;
-  (a: number[] | number[][], b: string): number;
-  (a: number[] | number[][], b: StatReduceOptions): number;
-  (a: number[] | number[][], b: string, c: StatReduceOptions): number;
-  (a: number[] | number[][], b: number | BigNumber): number | number[];
-  (a: number[] | number[][], b: number | BigNumber, c: string): number | number[];
-  (a: number[] | number[][], b: number | BigNumber, c: StatReduceOptions): number | number[];
-  (a: NumberTypedArray): number;
-  (a: Float32Array): number;
-  (a: NumberTypedArray, b: string): number;
-  (a: Float32Array, b: string): number;
-  (a: NumberTypedArray, b: StatReduceOptions): number;
-  (a: Float32Array, b: StatReduceOptions): number;
-  (a: NumberTypedArray, b: string, c: StatReduceOptions): number;
-  (a: Float32Array, b: string, c: StatReduceOptions): number;
-  (a: Matrix): number;
-  (a: Matrix, b: string): number;
-  (a: Matrix, b: StatReduceOptions): number;
-  (a: Matrix, b: string, c: StatReduceOptions): number;
-  (a: Matrix, b: number | BigNumber): number | number[];
-  (a: Matrix, b: number | BigNumber, c: string): number | number[];
-  (a: Matrix, b: number | BigNumber, c: StatReduceOptions): number | number[];
-  (...rest: (number | bigint | Fraction | BigNumber | Complex | UnitInstance)[]): number;
-  <T extends Fraction | BigNumber>(a: ExactData<T>): T;
-  (a: ExactData<Complex | bigint>): number;
-  (a: number | bigint | Fraction | BigNumber | Complex | UnitInstance | readonly unknown[] | Matrix | MatrixValue, b: number | bigint | Fraction | BigNumber | Complex | UnitInstance | readonly unknown[] | Matrix | MatrixValue, ...rest: (number | bigint | Fraction | BigNumber | Complex | UnitInstance | readonly unknown[] | Matrix | MatrixValue)[]): unknown;
-  (a: readonly unknown[] | Matrix | MatrixValue, b?: number | BigNumber | string | StatReduceOptions, c?: string | StatReduceOptions): unknown;
-  readonly name: string;
-  readonly signatures: Readonly<Record<string, (...args: readonly unknown[]) => unknown>>;
-}
-export type PublicVariance = VarianceCallable;
+export type { VarianceCallable, PublicVariance } from '@danielsimonjr/mathts-arithmetic/internal';
 
-export interface StdCallable {
-  (a: number[] | number[][]): number;
-  (a: number[] | number[][], b: string): number;
-  (a: number[] | number[][], b: StatReduceOptions): number;
-  (a: number[] | number[][], b: string, c: StatReduceOptions): number;
-  (a: number[] | number[][], b: number | BigNumber): number | number[];
-  (a: number[] | number[][], b: number | BigNumber, c: string): number | number[];
-  (a: number[] | number[][], b: number | BigNumber, c: StatReduceOptions): number | number[];
-  (a: NumberTypedArray): number;
-  (a: Float32Array): number;
-  (a: NumberTypedArray, b: string): number;
-  (a: Float32Array, b: string): number;
-  (a: NumberTypedArray, b: StatReduceOptions): number;
-  (a: Float32Array, b: StatReduceOptions): number;
-  (a: NumberTypedArray, b: string, c: StatReduceOptions): number;
-  (a: Float32Array, b: string, c: StatReduceOptions): number;
-  (a: Matrix): number;
-  (a: Matrix, b: string): number;
-  (a: Matrix, b: StatReduceOptions): number;
-  (a: Matrix, b: number | BigNumber): number | number[];
-  (a: Matrix, b: number | BigNumber, c: string): number | number[];
-  (a: Matrix, b: number | BigNumber, c: StatReduceOptions): number | number[];
-  (...rest: (number | bigint | Fraction | BigNumber | Complex | UnitInstance)[]): number;
-  (a: ExactData<BigNumber>): BigNumber;
-  (a: ExactData<Fraction | Complex | bigint>): number;
-  (a: number | bigint | Fraction | BigNumber | Complex | UnitInstance | readonly unknown[] | Matrix | MatrixValue, b: number | bigint | Fraction | BigNumber | Complex | UnitInstance | readonly unknown[] | Matrix | MatrixValue, ...rest: (number | bigint | Fraction | BigNumber | Complex | UnitInstance | readonly unknown[] | Matrix | MatrixValue)[]): unknown;
-  (a: readonly unknown[] | Matrix | MatrixValue, b?: number | BigNumber | string | StatReduceOptions, c?: string | StatReduceOptions): unknown;
-  readonly name: string;
-  readonly signatures: Readonly<Record<string, (...args: readonly unknown[]) => unknown>>;
-}
-export type PublicStd = StdCallable;
+export type { StdCallable, PublicStd } from '@danielsimonjr/mathts-arithmetic/internal';
 
 export type { SinCallable, PublicSin } from '@danielsimonjr/mathts-trigonometry/internal';
 
@@ -243,15 +34,7 @@ export type { CosCallable, PublicCos } from '@danielsimonjr/mathts-trigonometry/
 
 export type { TanCallable, PublicTan } from '@danielsimonjr/mathts-trigonometry/internal';
 
-export interface DetCallable {
-  (A: number[][]): number;
-  (A: readonly number[][]): number;
-  (a: number[] | Matrix): number | BigNumber | Complex;
-  (a: unknown): number | BigNumber | Complex;
-  readonly name: string;
-  readonly signatures: Readonly<Record<string, (...args: readonly unknown[]) => unknown>>;
-}
-export type PublicDet = DetCallable;
+export type { DetCallable, PublicDet } from '@danielsimonjr/mathts-arithmetic/internal';
 
 export interface MedianCallable {
   (a: readonly number[] | readonly (readonly number[])[] | Matrix): number;
@@ -330,56 +113,11 @@ export type { AcoshCallable, PublicAcosh } from '@danielsimonjr/mathts-trigonome
 
 export type { AtanhCallable, PublicAtanh } from '@danielsimonjr/mathts-trigonometry/internal';
 
-export interface SinhCallable {
-  (a: number): number;
-  (a: Complex): Complex;
-  (a: BigNumber): BigNumber;
-  (a: NumberTypedArray): Float64Array;
-  (a: number[]): number[];
-  (a: number[][]): number[][];
-  (a: readonly ElementwiseLeaf[]): unknown[];
-  (a: DenseMatrix): DenseMatrix;
-  (a: SparseMatrix): SparseMatrix;
-  (a: Fraction): number;
-  (a: unknown): unknown;
-  readonly name: string;
-  readonly signatures: Readonly<Record<string, (...args: readonly unknown[]) => unknown>>;
-}
-export type PublicSinh = SinhCallable;
+export type { SinhCallable, PublicSinh } from '@danielsimonjr/mathts-arithmetic/internal';
 
-export interface CoshCallable {
-  (a: number): number;
-  (a: Complex): Complex;
-  (a: BigNumber): BigNumber;
-  (a: NumberTypedArray): Float64Array;
-  (a: number[]): number[];
-  (a: number[][]): number[][];
-  (a: readonly ElementwiseLeaf[]): unknown[];
-  (a: DenseMatrix): DenseMatrix;
-  (a: SparseMatrix): SparseMatrix;
-  (a: Fraction): number;
-  (a: unknown): unknown;
-  readonly name: string;
-  readonly signatures: Readonly<Record<string, (...args: readonly unknown[]) => unknown>>;
-}
-export type PublicCosh = CoshCallable;
+export type { CoshCallable, PublicCosh } from '@danielsimonjr/mathts-arithmetic/internal';
 
-export interface TanhCallable {
-  (a: number): number;
-  (a: Complex): Complex;
-  (a: BigNumber): BigNumber;
-  (a: NumberTypedArray): Float64Array;
-  (a: number[]): number[];
-  (a: number[][]): number[][];
-  (a: readonly ElementwiseLeaf[]): unknown[];
-  (a: DenseMatrix): DenseMatrix;
-  (a: SparseMatrix): SparseMatrix;
-  (a: Fraction): number;
-  (a: unknown): unknown;
-  readonly name: string;
-  readonly signatures: Readonly<Record<string, (...args: readonly unknown[]) => unknown>>;
-}
-export type PublicTanh = TanhCallable;
+export type { TanhCallable, PublicTanh } from '@danielsimonjr/mathts-arithmetic/internal';
 
 export interface EvaluateCallable {
   (expr: string, scope?: Record<string, unknown>, options?: PhysicsEvaluateOptions): number;

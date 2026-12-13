@@ -1,7 +1,7 @@
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import { nativeMatrixRows, type NativeMatrixInput } from '../../matrix/native-matrix-rows.js';
 import { matrixVector, matrixResult, type OutputMatrix } from '../../shared/vector-transform.js';
-import type { VectorMatrix } from '../../shared/number-matrix.js';
+import type { VectorMatrix } from '@danielsimonjr/mathts-arithmetic/internal';
 
 /** A graph statistic has one numeric result for each row of the adjacency matrix. */
 export function vertexStatistic<P extends unknown[]>(

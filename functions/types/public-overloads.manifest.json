@@ -2,34 +2,34 @@
   "exports": [
     {
       "name": "add",
-      "source": "src/typed/arithmetic.ts"
+      "source": "../arithmetic/src/arithmetic.ts"
     },
     {
       "name": "abs",
-      "source": "src/typed/arithmetic.ts"
+      "source": "../arithmetic/src/arithmetic.ts"
     },
     {
       "name": "sqrt",
-      "source": "src/typed/arithmetic.ts"
+      "source": "../arithmetic/src/arithmetic.ts"
     },
     {
       "name": "exp",
-      "source": "src/typed/arithmetic.ts",
+      "source": "../arithmetic/src/arithmetic.ts",
       "fallback": ["(a: Fraction): number;"]
     },
     {
       "name": "log",
-      "source": "src/typed/arithmetic.ts",
+      "source": "../arithmetic/src/arithmetic.ts",
       "fallback": ["(a: Fraction): number | Complex;"]
     },
     {
       "name": "log10",
-      "source": "src/typed/arithmetic.ts",
+      "source": "../arithmetic/src/arithmetic.ts",
       "fallback": ["(a: Fraction): number | Complex;"]
     },
     {
       "name": "mean",
-      "source": "src/typed/arithmetic.ts",
+      "source": "../arithmetic/src/arithmetic.ts",
       "leadingOverloads": {
         "...number | bigint | Fraction | BigNumber | Complex | Unit": [
           "(...values: bigint[]): Fraction;"
@@ -43,7 +43,7 @@
     },
     {
       "name": "variance",
-      "source": "src/typed/arithmetic.ts",
+      "source": "../arithmetic/src/arithmetic.ts",
       "fallback": [
         "<T extends Fraction | BigNumber>(a: ExactData<T>): T;",
         "(a: ExactData<Complex | bigint>): number;",
@@ -53,7 +53,7 @@
     },
     {
       "name": "std",
-      "source": "src/typed/arithmetic.ts",
+      "source": "../arithmetic/src/arithmetic.ts",
       "mathTypedPattern": "const stdSignatures",
       "fallback": [
         "(a: ExactData<BigNumber>): BigNumber;",
@@ -79,7 +79,7 @@
     },
     {
       "name": "det",
-      "source": "src/matrix/det.ts",
+      "source": "../arithmetic/src/collection-factories/det.ts",
       "mathTypedPattern": "return typed(name,",
       "leadingOverloads": {
         "Array | Matrix": ["(A: number[][]): number;", "(A: readonly number[][]): number;"]
@@ -201,17 +201,17 @@
     },
     {
       "name": "sinh",
-      "source": "src/typed/arithmetic.ts",
+      "source": "../arithmetic/src/arithmetic.ts",
       "fallback": ["(a: Fraction): number;", "(a: unknown): unknown;"]
     },
     {
       "name": "cosh",
-      "source": "src/typed/arithmetic.ts",
+      "source": "../arithmetic/src/arithmetic.ts",
       "fallback": ["(a: Fraction): number;", "(a: unknown): unknown;"]
     },
     {
       "name": "tanh",
-      "source": "src/typed/arithmetic.ts",
+      "source": "../arithmetic/src/arithmetic.ts",
       "fallback": ["(a: Fraction): number;", "(a: unknown): unknown;"]
     }
   ]

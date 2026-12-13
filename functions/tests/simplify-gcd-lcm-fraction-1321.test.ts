@@ -1,8 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { simplify, replacer, reviver } from '../src/index.js';
-import { createGcd } from '../src/arithmetic/gcd.js';
-import { createLcm } from '../src/arithmetic/lcm.js';
-import { factoryScope } from '../src/shared/scope.js';
+import { createGcd, createLcm, factoryScope } from '@danielsimonjr/mathts-arithmetic/internal';
 import { Fraction } from '@danielsimonjr/mathts-core';
 
 // #1321: simplify folds constants as Fractions. The Fraction signature of gcd called

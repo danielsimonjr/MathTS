@@ -17,7 +17,7 @@
  * @packageDocumentation
  */
 
-import { collectionBinaryRows } from './collection-binary.js';
+import { collectionBinaryRows } from '@danielsimonjr/mathts-arithmetic/internal';
 import {
   mathTyped,
   Complex,

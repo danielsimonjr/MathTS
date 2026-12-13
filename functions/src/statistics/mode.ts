@@ -4,7 +4,7 @@ import {
   factoryTypeOf as typeOf,
 } from '@danielsimonjr/mathts-core/factory-substrate';
 import { isMatrix } from '../utils/is.js';
-import { flattenForStatistics, type FloatTyped } from './numeric-data.js';
+import { flattenForStatistics, type FloatTyped } from '@danielsimonjr/mathts-arithmetic/internal';
 
 // Type definitions for mode
 interface MatrixType {

@@ -5,7 +5,7 @@
  *
  * @packageDocumentation
  */
-import { numberVector, type VectorMatrix } from '../../shared/number-matrix.js';
+import { numberVector, type VectorMatrix } from '@danielsimonjr/mathts-arithmetic/internal';
 import { signalVectorFunction } from '../../shared/vector-transform.js';
 import { assertAllocSize } from '../../utils/limits.js';
 

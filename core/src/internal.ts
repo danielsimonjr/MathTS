@@ -276,10 +276,10 @@ export { notSquareError } from './square-error.js';
 
 export { isUnaryCollectionCallback, unaryCollectionCallback } from './typed/collection-callback.js';
 
-export { nearlyEqualBigNumber } from './arithmetic/nearly-equal-bignumber.js';
+export { nearlyEqualBigNumber } from './scalar-arithmetic/nearly-equal-bignumber.js';
 export {
   ROUND_DECIMALS_NOT_INTEGER,
   roundBigNumberDecimals,
-} from './arithmetic/round-bignumber.js';
+} from './scalar-arithmetic/round-bignumber.js';
 
 export * from './kernels/number/index.js';

@@ -5,7 +5,7 @@
  * package used typed-function dispatch and its own util layer to satisfy the
  * factory's 19 dependencies, core wires them from:
  *
- *   - `core/src/arithmetic/scalar.ts` — the polymorphic scalar ops
+ *   - `core/src/scalar-arithmetic/scalar.ts` — the polymorphic scalar ops
  *   - core `Complex` / `BigNumber` / `Fraction` (+ small constructor adapters so
  *     the factory's `new BigNumber(...)` / `Complex.I` call sites keep working
  *     against core's private-ctor BigNumber and module-level imaginary unit)
@@ -28,7 +28,7 @@ import {
   equal as scalarEqual,
   isNumeric as scalarIsNumeric,
   number as scalarNumber,
-} from '../../arithmetic/scalar.js';
+} from '../../scalar-arithmetic/scalar.js';
 import { DEFAULT_CONFIG } from '../../config.js';
 import { isUnit } from '../../is.js';
 import { format, type FormatOptions } from '../../number.js';

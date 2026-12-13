@@ -4,7 +4,7 @@
  * Before the fix, both operands went through `toArray()`, a dense product and a re-sparsify
  * pass. Time was O(n^3) and memory O(n^2) for the identity plus 0.1% random entries (11.4 s
  * at n = 2000 for a CSC pair, mathjs 6 ms). The product is now a column Gustavson kernel that
- * reads only the stored entries (`functions/src/shared/sparse-product.ts`).
+ * reads only the stored entries (`arithmetic/src/sparse-product.ts`).
  *
  * The oracle is the mathjs devDependency (15.2.0). mathjs stores a sum that cancels to zero
  * as an explicit entry, and csAmd/slu depend on that structural pattern (#1271, comment 2).

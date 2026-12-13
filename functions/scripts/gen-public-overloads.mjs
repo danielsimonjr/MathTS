@@ -348,7 +348,7 @@ function optionKeys(source, typeName) {
 }
 
 function assertOptionSync() {
-  const stats = readFileSync(join(ROOT, 'src/statistics/numeric-data.ts'), 'utf8');
+  const stats = readFileSync(join(ROOT, '../arithmetic/src/numeric-data.ts'), 'utf8');
   const statsPublic = readFileSync(join(ROOT, 'types/stat-reduce-options.d.ts'), 'utf8');
   const evaluate = readFileSync(join(ROOT, 'src/factories/evaluate.ts'), 'utf8');
   const evaluatePublic = readFileSync(join(ROOT, 'types/physics-evaluate-options.d.ts'), 'utf8');
@@ -375,17 +375,16 @@ function buildFile(manifest) {
     "import type { ElementwiseLeaf, NumberTypedArray } from '@danielsimonjr/mathts-matrix/internal';",
   ];
   const trig = [];
+  const arithmetic = [];
   const host = [
     ...common,
     'export type { ElementwiseLeaf, NumberTypedArray };',
     "import type { StatReduceOptions } from './stat-reduce-options.js';",
-    "import type { BridgeMatrix, MatrixValue } from './bridge-matrix.js';",
+    "import type { BridgeMatrix, MatrixValue, ExactData } from '@danielsimonjr/mathts-arithmetic/internal';",
     "import type { PhysicsEvaluateOptions } from './physics-evaluate-options.js';",
     '',
     'export type Matrix = DenseMatrix | SparseMatrix;',
-    'export type { BridgeMatrix, MatrixValue };',
-    '/** A flat or nested array of exact values of one type, for the element-typed reduction overloads. */',
-    'export type ExactData<T> = readonly T[] | readonly (readonly T[])[];',
+    'export type { BridgeMatrix, MatrixValue, ExactData };',
     '',
   ];
   for (const entry of manifest.exports) {
@@ -414,14 +413,15 @@ function buildFile(manifest) {
       }
     }
     const iface = `${capitalize(entry.name)}Callable`;
-    const lines = entry.source.startsWith('../trigonometry/') ? trig : host;
-    if (lines === trig) {
+    const domain = entry.source.split('/')[1];
+    const lines = domain === 'trigonometry' ? trig : domain === 'arithmetic' ? arithmetic : host;
+    if (lines !== host) {
       host.push(
-        `export type { ${iface}, Public${capitalize(entry.name)} } from '@danielsimonjr/mathts-trigonometry/internal';`,
+        `export type { ${iface}, Public${capitalize(entry.name)} } from '@danielsimonjr/mathts-${domain}/internal';`,
         ''
       );
     }
-    if (lines === trig)
+    if (lines !== host)
       lines.push(`/** Scalar and collection call signatures for ${entry.name}. */`);
     lines.push(`export interface ${iface} {`);
     const seen = new Set();
@@ -447,7 +447,7 @@ function buildFile(manifest) {
       '  readonly signatures: Readonly<Record<string, (...args: readonly unknown[]) => unknown>>;'
     );
     lines.push('}');
-    if (lines === trig) lines.push(`/** Public type of the typed ${entry.name} operation. */`);
+    if (lines !== host) lines.push(`/** Public type of the typed ${entry.name} operation. */`);
     lines.push(`export type Public${capitalize(entry.name)} = ${iface};`, '');
   }
   host.push(
@@ -460,6 +460,20 @@ function buildFile(manifest) {
   );
   const outputs = [[OUT, host.join('\n') + '\n']];
   if (trig.length) outputs.push([TRIG_OUT, [...common, '', ...trig].join('\n')]);
+  if (arithmetic.length)
+    outputs.push([
+      join(ROOT, '../arithmetic/src/overloads.generated.ts'),
+      [
+        ...common,
+        "import type { StatReduceOptions } from './numeric-data.js';",
+        "import type { BridgeMatrixValue as MatrixValue } from './bridge-matrix.js';",
+        'type Matrix = DenseMatrix | SparseMatrix;',
+        '/** A flat or nested array of exact values of one type, for the element-typed reduction overloads. */',
+        'export type ExactData<T> = readonly T[] | readonly (readonly T[])[];',
+        '',
+        ...arithmetic,
+      ].join('\n'),
+    ]);
   return outputs;
 }
 

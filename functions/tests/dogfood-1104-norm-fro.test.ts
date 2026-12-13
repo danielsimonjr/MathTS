@@ -9,7 +9,7 @@
 
 import { describe, it, expect } from 'vitest';
 import { BigNumber, Complex } from '@danielsimonjr/mathts-core';
-import { norm } from '../src/typed/arithmetic.js';
+import { norm } from '@danielsimonjr/mathts-arithmetic/internal';
 import { factory_norm, matrix } from '../src/factories/index.js';
 
 const nm = factory_norm as (x: unknown, p?: unknown) => unknown;

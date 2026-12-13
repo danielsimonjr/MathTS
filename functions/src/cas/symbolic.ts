@@ -21,7 +21,7 @@
  */
 
 import { parse, evaluate, compileExpr } from '../factories/evaluate.js';
-import { euclidSnap } from '../typed/euclid.js';
+import { euclidSnap } from '@danielsimonjr/mathts-arithmetic/internal';
 import {
   polyFromExpression,
   buchberger,

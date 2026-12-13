@@ -1,12 +1,4 @@
-/**
- * @danielsimonjr/mathts-arithmetic
- *
- * Standalone arithmetic functions for MathTS. Re-exports the `arithmetic` typed-function domain
- * from {@link @danielsimonjr/mathts-functions} as a focused package. The
- * implementation lives in functions; this is an entry point, not a copy.
- *
- * @packageDocumentation
- */
+/** Standalone typed arithmetic functions. @packageDocumentation */
 
 export {
   add,
@@ -55,4 +47,4 @@ export {
   std,
   dot,
   typedArithmetic,
-} from '@danielsimonjr/mathts-functions';
+} from '@danielsimonjr/mathts-arithmetic/internal';

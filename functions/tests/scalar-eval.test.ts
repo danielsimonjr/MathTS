@@ -11,7 +11,7 @@ import {
   sinh,
   sqrt,
   tanh,
-} from '../src/typed/arithmetic.js';
+} from '@danielsimonjr/mathts-arithmetic/internal';
 import { atan, cos, sin, tan } from '@danielsimonjr/mathts-trigonometry';
 import { ScalarEvalError, evaluateScalar, scalar } from '../src/native/scalar/scalar-eval.js';
 import { evaluateScalar as evaluateFromIndex, scalar as scalarFromIndex } from '../src/index.js';

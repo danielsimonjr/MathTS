@@ -18,7 +18,7 @@ import { rejectBigNumberShift } from '../bitwise/rightLogShift.js';
  * @packageDocumentation
  */
 
-import { collectionBinaryRows } from './collection-binary.js';
+import { collectionBinaryRows } from '@danielsimonjr/mathts-arithmetic/internal';
 import { mathTyped, BigNumber } from '@danielsimonjr/mathts-core';
 import { mapEachLeaf } from '@danielsimonjr/mathts-matrix/internal';
 import {

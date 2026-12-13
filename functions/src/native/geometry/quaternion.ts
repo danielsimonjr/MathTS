@@ -6,7 +6,7 @@ import {
   binaryVectorTransform,
 } from '../../shared/vector-transform.js';
 import { nativeMatrixRows, type NativeMatrixInput } from '../../matrix/native-matrix-rows.js';
-import { vectorMatrixEntries, type VectorMatrix } from '../../shared/number-matrix.js';
+import { vectorMatrixEntries, type VectorMatrix } from '@danielsimonjr/mathts-arithmetic/internal';
 import { mathTyped, SQUARES_SAFE_MIN } from '@danielsimonjr/mathts-core';
 /**
  * Quaternion algebra and rotation conversions. This module is the one

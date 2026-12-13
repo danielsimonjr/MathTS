@@ -5,7 +5,7 @@
  * This file must not evaluate anything before the probe below.
  */
 import { describe, it, expect } from 'vitest';
-import { factoryScope } from '../src/shared/scope.js';
+import { factoryScope } from '@danielsimonjr/mathts-arithmetic/internal';
 import { evaluate } from '../src/factories/evaluate.js';
 
 describe('expression scope is built on first use', () => {

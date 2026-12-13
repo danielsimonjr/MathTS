@@ -10,7 +10,7 @@
  * flat array directly.
  */
 import { describe, it, expect } from 'vitest';
-import { add, multiply, min, max } from '../src/typed/arithmetic.js';
+import { add, multiply, min, max } from '@danielsimonjr/mathts-arithmetic/internal';
 import { hypot } from '@danielsimonjr/mathts-trigonometry';
 
 describe('variadic add', () => {

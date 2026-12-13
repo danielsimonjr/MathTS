@@ -56,7 +56,10 @@
  */
 
 import { mathTyped } from '@danielsimonjr/mathts-core';
-import { type ScientificVector, vectorCoordinates } from '../../shared/number-matrix.js';
+import {
+  type ScientificVector,
+  vectorCoordinates,
+} from '@danielsimonjr/mathts-arithmetic/internal';
 import { nativeMatrixRows, type NativeMatrixInput } from '../../matrix/native-matrix-rows.js';
 import { convexHull } from './hull.js';
 

@@ -46,7 +46,12 @@ import {
 import { factoryIsSparseMatrix as isBoxedSparse } from '@danielsimonjr/mathts-core/factory-substrate';
 import { mathTyped, BigNumber, isBigNumber } from '@danielsimonjr/mathts-core';
 import { Fraction } from '@danielsimonjr/mathts-core';
-import { factorySignatures } from './factory-signatures.js';
+import {
+  collectionSize,
+  dimensionNumber,
+  factorySignatures,
+  type VectorMatrix,
+} from '@danielsimonjr/mathts-arithmetic/internal';
 import {
   factorialBigInt,
   fallingProductBigInt,
@@ -54,7 +59,7 @@ import {
   integerOfFraction,
 } from './exact-integers.js';
 import type { IMatrix as Matrix } from '@danielsimonjr/mathts-core';
-import { assertAllocSize, assertLoopOrder, dimensionNumber } from '../utils/limits.js';
+import { assertAllocSize, assertLoopOrder } from '../utils/limits.js';
 import { binomialBigInt, rangeProductBigInt } from '../probability/bigint-binomial.js';
 import { binomialLoop, roundedLoop } from '../probability/rounded-loop.js';
 import { activeRng, seedProcessRng } from '../probability/util/live-rng.js';
@@ -65,7 +70,6 @@ import {
   isNativeMatrix,
   isSparseMatrix as isNativeSparse,
 } from '@danielsimonjr/mathts-matrix';
-import { collectionSize, type VectorMatrix } from '../shared/number-matrix.js';
 import { multinomialExact } from '../probability/multinomial-exact.js';
 
 type CountCollection = unknown[] | Matrix | DenseMatrix | SparseMatrix;

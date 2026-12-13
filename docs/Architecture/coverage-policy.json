@@ -7,7 +7,7 @@
       "label": "Synced mathjs categories in functions/",
       "rationale": "The activated mathjs factories are exercised through functions/src/factories/index.ts and the typed dispatch layer.",
       "pathPrefixes": [
-        "functions/src/arithmetic/",
+        "arithmetic/src/arith-factories/",
         "functions/src/algebra/",
         "functions/src/bitwise/",
         "functions/src/logical/",

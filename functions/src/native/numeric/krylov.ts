@@ -21,7 +21,7 @@ import {
   collectionSize,
   vectorCoordinates,
   type ScientificVector,
-} from '../../shared/number-matrix.js';
+} from '@danielsimonjr/mathts-arithmetic/internal';
 import { mathTyped, norm2 } from '@danielsimonjr/mathts-core';
 
 /** A linear operator: either a dense matrix or a matvec callback `x -> A x`. */

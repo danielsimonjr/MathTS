@@ -41,14 +41,14 @@ import {
   transposeNestedArray as transpose,
 } from '@danielsimonjr/mathts-matrix';
 import { mathTyped, BigNumber, Complex, Fraction } from '@danielsimonjr/mathts-core';
-import { factoryScope } from '../shared/scope.js';
 import {
   collectionSize,
+  factoryScope,
   isNumberMatrix,
-  squareOrder,
   sparseToArray,
+  squareOrder,
   type SparseLike,
-} from '../shared/number-matrix.js';
+} from '@danielsimonjr/mathts-arithmetic/internal';
 import { denseOfSize, sparseOfSize } from '@danielsimonjr/mathts-matrix/internal';
 
 // =============================================================================

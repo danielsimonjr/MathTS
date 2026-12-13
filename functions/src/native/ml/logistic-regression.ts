@@ -6,7 +6,10 @@
  * each step solves `(XᵀWX) Δ = Xᵀ(y - p)` for the Newton update, `W = diag(p(1-p))`.
  */
 import { mathTyped } from '@danielsimonjr/mathts-core';
-import { vectorCoordinates, type ScientificVector } from '../../shared/number-matrix.js';
+import {
+  vectorCoordinates,
+  type ScientificVector,
+} from '@danielsimonjr/mathts-arithmetic/internal';
 import { nativeMatrixRows, type NativeMatrixInput } from '../../matrix/native-matrix-rows.js';
 import { linsolve } from '../../typed/numeric.js';
 

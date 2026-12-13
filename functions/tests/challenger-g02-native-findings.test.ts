@@ -7,7 +7,7 @@
  * native output to match mathjs: where mathjs and NumPy disagree, NumPy /
  * SciPy / fraction.js wins for a critical library (Daniel, 2026-11-25).
  *
- * Finding N1 — `functions/src/statistics/variance.ts` (critical library) was
+ * Finding N1 — `arithmetic/src/reduction-factories/variance.ts` (critical library) was
  * changed to mathjs's `diff * diff` complex square. The variance of complex
  * data is `E[|x - mu|^2]`, a real, non-negative number: NumPy
  * `np.var([1+2j, 2], ddof=1)` is `2.5` and `np.var([1+0j, 0+1j, -1+2j])` is
@@ -60,13 +60,15 @@ describe('N1: the variance and std of Complex data are real (NumPy), not mathjs 
 });
 
 describe('N2: the published variance/std overloads keep their number returns', () => {
-  const generated = readFileSync(
-    join(HERE, '..', 'types', 'public-overloads.generated.d.ts'),
-    'utf8'
-  );
+  const host = readFileSync(join(HERE, '..', 'types', 'public-overloads.generated.d.ts'), 'utf8');
+
+  const generated = readFileSync(join(HERE, '../../arithmetic/src/overloads.generated.ts'), 'utf8');
 
   /** The `export interface <name>Callable { ... }` block of the generated file. */
   const blockOf = (name: string): string => {
+    expect(host).toContain(
+      `export type { ${name}Callable, Public${name} } from '@danielsimonjr/mathts-arithmetic/internal';`
+    );
     const start = generated.indexOf(`export interface ${name}Callable {`);
     expect(start, `${name}Callable is generated`).toBeGreaterThanOrEqual(0);
     const end = generated.indexOf('\n}', start);

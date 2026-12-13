@@ -6,9 +6,8 @@
 import { describe, it, expect } from 'vitest';
 import { Complex, Fraction } from '@danielsimonjr/mathts-core';
 import { bignumber, complex, lsolve, lusolve, matrix, usolve } from '../src/factories/index.js';
-import { factoryScope } from '../src/shared/scope.js';
+import { createUsolve, factoryScope } from '@danielsimonjr/mathts-arithmetic/internal';
 import { createLsolve } from '../src/algebra/solver/lsolve.js';
-import { createUsolve } from '../src/algebra/solver/usolve.js';
 import type { TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 
 function isComplexLike(v: unknown): v is { re: number; im: number } {

@@ -17,7 +17,7 @@ import {
   factory_sum as sum,
   matrix,
 } from '../src/factories/index.js';
-import { factoryScope } from '../src/shared/scope.js';
+import { factoryScope } from '@danielsimonjr/mathts-arithmetic/internal';
 import { print as typedPrint } from '../src/typed/string.js';
 import { Decimal } from '@danielsimonjr/mathts-core/factory-substrate';
 import { matrixFromVectorList, vectorLength } from '../src/matrix/from-vectors.js';

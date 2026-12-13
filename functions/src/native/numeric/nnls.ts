@@ -8,7 +8,10 @@
  */
 
 import { mathTyped } from '@danielsimonjr/mathts-core';
-import { vectorCoordinates, type ScientificVector } from '../../shared/number-matrix.js';
+import {
+  vectorCoordinates,
+  type ScientificVector,
+} from '@danielsimonjr/mathts-arithmetic/internal';
 import { nativeMatrixRows, type NativeMatrixInput } from '../../matrix/native-matrix-rows.js';
 import { leastSquares } from '../../typed/numeric.js';
 

@@ -1,5 +1,5 @@
 import { mathTyped } from '@danielsimonjr/mathts-core';
-import { type VectorMatrix } from '../../shared/number-matrix.js';
+import { type VectorMatrix } from '@danielsimonjr/mathts-arithmetic/internal';
 import { matrixVector, matrixResult, type OutputMatrix } from '../../shared/vector-transform.js';
 import { nativeMatrixRows, type NativeMatrixInput } from '../../matrix/native-matrix-rows.js';
 /**

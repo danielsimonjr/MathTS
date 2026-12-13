@@ -1,6 +1,10 @@
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import { matrixVector, vectorResult, type OutputMatrix } from '../../shared/vector-transform.js';
-import { vectorMatrixEntries, type VectorMatrix } from '../../shared/number-matrix.js';
+import {
+  numberVector,
+  type VectorMatrix,
+  vectorMatrixEntries,
+} from '@danielsimonjr/mathts-arithmetic/internal';
 /**
  * Digital filter design + application (Wave D / remaining). FIR window design
  * (`firwin`), IIR Butterworth design (`butter`), the direct-form filter (`lfilter`),
@@ -9,7 +13,6 @@ import { vectorMatrixEntries, type VectorMatrix } from '../../shared/number-matr
  * `scipy.signal`. `butter` reuses the core `Complex` type for the analog-pole bilinear-transform pipeline.
  */
 import { Complex } from '@danielsimonjr/mathts-core';
-import { numberVector } from '../../shared/number-matrix.js';
 import { assertAllocSize, assertLoopOrder } from '../../utils/limits.js';
 
 /** A real coefficient or sample vector. */

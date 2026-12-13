@@ -1,7 +1,7 @@
 import { deepMap } from '../collection.js';
 import { factory } from '../factory.js';
 import { isPositiveNumber } from '../kernels/number/index.js';
-import { nearlyEqualBigNumber as bigNearlyEqual } from '../arithmetic/nearly-equal-bignumber.js';
+import { nearlyEqualBigNumber as bigNearlyEqual } from '../scalar-arithmetic/nearly-equal-bignumber.js';
 import { nearlyEqual } from '../number.js';
 import type { TypedFunction } from './typed.js';
 import type { ConfigOptions } from '../config.js';

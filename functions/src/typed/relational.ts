@@ -43,11 +43,13 @@ import {
 import { isMatrix as isPublicMatrix } from '../utils/matrix-predicates.js';
 import { denseOfSize } from '@danielsimonjr/mathts-matrix/internal';
 import {
+  collectionBinaryRows,
   tolEqualBigNumber,
   tolEqualComplex,
   tolEqualNumber,
-} from '../relational/live-tolerance.js';
-import { collectionBinaryRows, unitSiValue, unitsEqual } from './collection-binary.js';
+  unitSiValue,
+  unitsEqual,
+} from '@danielsimonjr/mathts-arithmetic/internal';
 import {
   isDenseMatrix as isNativeDense,
   isSparseMatrix as isNativeSparse,
