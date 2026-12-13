@@ -11,9 +11,9 @@
 import { NumericError } from '@danielsimonjr/mathts-core/internal';
 import { mathTyped, norm2 } from '@danielsimonjr/mathts-core';
 import { numericJacobian, type VectorField } from './numeric-jacobian.js';
-import { vectorResult } from '../../shared/vector-transform.js';
+import { vectorResult } from '../shared/vector-transform.js';
 import { vectorCoordinates, type VectorMatrix } from '@danielsimonjr/mathts-matrix/internal';
-import { linsolve } from '../../typed/numeric.js';
+import { linsolve } from '../typed/numeric.js';
 
 /** Residual map for `fsolve` — vector form, or scalar in 1-D when `x0` is a number. */
 export type FsolveField = ((x: number[]) => number | number[]) | ((x: number) => number);

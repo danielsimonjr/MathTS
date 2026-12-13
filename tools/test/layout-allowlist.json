@@ -122,6 +122,15 @@
       "reason": "Embedded help mirrors the logical factories.",
       "paths": ["expression/src/embeddedDocs/function/logical", "functions/src/logical"]
     },
+    "numeric": {
+      "reason": "Core owns numeric utilities and their tests. Functions owns numerical algorithms, mirrored by embedded help.",
+      "paths": [
+        "core/src/numeric",
+        "core/tests/numeric",
+        "expression/src/embeddedDocs/function/numeric",
+        "functions/src/numeric"
+      ]
+    },
     "operations": {
       "reason": "Package-specific operations and their corresponding tests.",
       "paths": [
@@ -301,16 +310,6 @@
       "targetPR": "10-12",
       "resolution": "Flatten remaining native domains into functions/src and delete the native barrel and directory.",
       "paths": ["functions/src/native"]
-    },
-    "numeric": {
-      "targetPR": "10-12",
-      "resolution": "Move native/numeric to functions/src/numeric.",
-      "paths": [
-        "core/src/numeric",
-        "core/tests/numeric",
-        "expression/src/embeddedDocs/function/numeric",
-        "functions/src/native/numeric"
-      ]
     },
     "ops": {
       "targetPR": "13",

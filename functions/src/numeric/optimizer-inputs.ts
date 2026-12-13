@@ -1,4 +1,4 @@
-import { nativeMatrixRows, type NativeMatrixInput } from '../../matrix/native-matrix-rows.js';
+import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 import { numberVector, type VectorMatrix } from '@danielsimonjr/mathts-matrix/internal';
 
 /** One lower and upper bound for each coordinate, in row order. */

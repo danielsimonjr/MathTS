@@ -1,7 +1,7 @@
 import { mathTyped } from '@danielsimonjr/mathts-core';
-import { matrixResult, matrixVector, type OutputMatrix } from '../../shared/vector-transform.js';
+import { matrixResult, matrixVector, type OutputMatrix } from '../shared/vector-transform.js';
 import type { VectorMatrix } from '@danielsimonjr/mathts-matrix/internal';
-import { nativeMatrixRows, type NativeMatrixInput } from '../../matrix/native-matrix-rows.js';
+import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 import { matMul as matmul } from '@danielsimonjr/mathts-matrix';
 
 /**
@@ -52,7 +52,7 @@ import { matMul as matmul } from '@danielsimonjr/mathts-matrix';
  * @packageDocumentation
  */
 
-import { linsolve } from '../../typed/numeric.js';
+import { linsolve } from '../typed/numeric.js';
 import { notSquareError } from '@danielsimonjr/mathts-core/internal';
 
 // ---------------------------------------------------------------------------

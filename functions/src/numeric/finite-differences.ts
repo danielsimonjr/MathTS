@@ -1,6 +1,6 @@
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import { numberVector, type VectorMatrix } from '@danielsimonjr/mathts-matrix/internal';
-import { matrixVector, vectorResult, type OutputMatrix } from '../../shared/vector-transform.js';
+import { matrixVector, vectorResult, type OutputMatrix } from '../shared/vector-transform.js';
 import { NumericError } from '@danielsimonjr/mathts-core/internal';
 /**
  * Finite-difference weights and two scalar fixed-point / bracketing solvers.
