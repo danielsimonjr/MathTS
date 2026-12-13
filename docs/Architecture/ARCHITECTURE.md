@@ -50,7 +50,7 @@ leaves. Run `bun run docs:deps` for the full cross-package import table in
 The workspace package graph is acyclic. See the generated [dependency graph](DEPENDENCY_GRAPH.md)
 for runtime and type-only cycles within individual packages.
 
-These seven cycles do not occur. Each row names the change that breaks the cycle:
+These cycles do not occur. Each row names the change that breaks the cycle:
 
 | Former cycle                                                                        | Fix                                                                                                                                                                 |
 | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -59,6 +59,7 @@ These seven cycles do not occur. Each row names the change that breaks the cycle
 | `functions/src/factories/evaluate.ts → typed/index.ts → typed/cas.ts → evaluate.ts` | the `export * from './cas.js'` re-export moved from `typed/index.ts` to the package entry `functions/src/index.ts`, so the `typed/index.ts → cas.ts` edge is gone   |
 | `matrix/src/types/`: `DenseMatrix ↔ SparseMatrix`                                   | `DenseMatrix` dropped its `import type { SparseMatrix }`; `toSparse()` is typed as the `Matrix` base (the `SparseMatrix` subtype is still loaded lazily at runtime) |
 | `matrix/src/backends/`: `BackendManager ↔ config`                                   | the `OperationType` type moved from `BackendManager.ts` to `config.ts` (the lower-level module); `config.ts` no longer imports `BackendManager`                     |
+| `compat/src/`: `compat-matrix-model` ↔ sparse wrapper, G09 patch, #1785 surfaces    | the helpers they import back moved to `matrix/compat-matrix-ownership.ts` and `matrix/compat-matrix-promotion.ts`, which do not import the model (#2757)            |
 
 ## Core Systems
 
@@ -370,5 +371,5 @@ Regenerate: `repo-tools map . --out=<dir>` · Check: `repo-tools check . --docs=
 | Claim                | Value | Source                                                                                                       |
 | -------------------- | ----- | ------------------------------------------------------------------------------------------------------------ |
 | totalModules         | 6     | `repo-tools map . --out=<tmp>`, `statistics` of its dependency-graph.json; `repo-tools check` fails on drift |
-| runtimeCircularDeps  | 6     | `repo-tools map . --out=<tmp>`, `statistics` of its dependency-graph.json; `repo-tools check` fails on drift |
+| runtimeCircularDeps  | 2     | `repo-tools map . --out=<tmp>`, `statistics` of its dependency-graph.json; `repo-tools check` fails on drift |
 | typeOnlyCircularDeps | 4     | `repo-tools map . --out=<tmp>`, `statistics` of its dependency-graph.json; `repo-tools check` fails on drift |
