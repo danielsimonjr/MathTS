@@ -81,7 +81,8 @@ describe('G05 schur ordering and subdiagonal (#1584)', () => {
 
   it('a BigNumber schur keeps the Schur invariants', () => {
     // Differential parity (precision 14) is in challenger-g05.test.ts and
-    // g05-bignumber-matrix.test.ts. Here we only assert U·T·Uᵀ = A.
+    // bignumber/operations-and-dispatch/g05-bignumber-matrix.test.ts. Here we only
+    // assert U·T·Uᵀ = A.
     const L = createCompat(compatAll, { number: 'BigNumber' });
     const bn = L.bignumber;
     const result = L.schur([
