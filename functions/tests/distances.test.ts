@@ -4,7 +4,7 @@ import {
   energyDistance,
   mutualInformation,
   ecdf,
-} from '../src/native/stats/distances.js';
+} from '../src/statistics/distances.js';
 
 describe('wassersteinDistance', () => {
   it('shifted samples: 1-D W1 is 5', () => {

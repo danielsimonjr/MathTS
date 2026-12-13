@@ -6,7 +6,7 @@
  * noncentrality `δ = effectSize·sqrt(nobs/2)`. Power is `P(|T| > t_crit)`
  * evaluated against that noncentral distribution — reusing the existing
  * `noncentralTCDF` (`./inference-extra2.ts`, Phase 4) and `studentTQuantile`
- * (`../distribution-functions.ts`) building blocks; no distribution math is
+ * (`./distribution-functions.ts`) building blocks; no distribution math is
  * duplicated. Matches `statsmodels.stats.power.tt_ind_solve_power` (equal
  * group sizes, `ratio=1`).
  */

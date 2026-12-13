@@ -10,6 +10,7 @@ import {
 import { exactOrder, flattenForStatistics } from './numeric-data.js';
 import {
   finiteNumbers,
+  hasNaN,
   isFloatTyped,
   numberGrid,
   reduceNumericMatrix,
@@ -17,7 +18,6 @@ import {
   type StatReduceOptions,
 } from '@danielsimonjr/mathts-matrix/internal';
 import { improveErrorMessage } from './improveErrorMessage.js';
-import { arrayHasNaN } from '../utils/sort-numbers.js';
 
 // Type definitions for median
 interface MatrixType {
@@ -169,7 +169,7 @@ export const createMedian = /* #__PURE__ */ factory(
         }
 
         const cmpNum = flatAllNumbers(flat) ? getNumberCompare() : null;
-        if (cmpNum && !arrayHasNaN(flat as number[])) {
+        if (cmpNum && !hasNaN(flat as number[])) {
           return medianNumbers(flat as number[]);
         }
 

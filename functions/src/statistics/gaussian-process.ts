@@ -21,8 +21,8 @@
  */
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import { vectorCoordinates, type VectorMatrix } from '@danielsimonjr/mathts-matrix/internal';
-import { nativeMatrixRows, type NativeMatrixInput } from '../../matrix/native-matrix-rows.js';
-import { cholesky } from '../../typed/matrix-ops.js';
+import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
+import { cholesky } from '../typed/matrix-ops.js';
 
 /** Supported covariance kernels. */
 export type GPKernel = 'rbf' | 'matern32' | 'matern52';

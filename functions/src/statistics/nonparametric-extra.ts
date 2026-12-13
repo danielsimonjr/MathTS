@@ -4,16 +4,16 @@
  */
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import { chiSquaredSF } from './distribution-functions.js';
-import { normalCDF as _normalCDF } from '../../typed/distributions.js';
-import { binomialTest } from '../../typed/hypothesis.js';
+import { normalCDF as _normalCDF } from '../typed/distributions.js';
+import { binomialTest } from '../typed/hypothesis.js';
 import {
   hasNaN,
   numberVector,
   vectorMatrixEntries,
   type VectorMatrix,
 } from '@danielsimonjr/mathts-matrix/internal';
-import { matrixVector } from '../../shared/vector-transform.js';
-import { nativeMatrixRows, type NativeMatrixInput } from '../../matrix/native-matrix-rows.js';
+import { matrixVector } from '../shared/vector-transform.js';
+import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 import { medianOf as median } from './robust-stats.js';
 
 type Vec = readonly number[] | Float64Array;

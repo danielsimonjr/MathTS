@@ -6,7 +6,7 @@
 import { divideByScale, scaleForVariance } from '@danielsimonjr/mathts-core';
 import { hasNaN, numberVector, type VectorMatrix } from '@danielsimonjr/mathts-matrix/internal';
 import { mean as _mean } from '@danielsimonjr/mathts-arithmetic/internal';
-import { unaryVectorTransform } from '../../shared/vector-transform.js';
+import { unaryVectorTransform } from '../shared/vector-transform.js';
 
 type Vec = readonly number[] | Float64Array;
 

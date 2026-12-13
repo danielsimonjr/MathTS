@@ -49,8 +49,8 @@ import {
 } from '../wasm/special/scalars.js';
 import { erfcScalar } from './special.js';
 import { kernelSource } from './parallel-map.js';
-import { studentTQuantile, normalQuantile } from '../native/stats/distribution-functions.js';
-import { multipleTest } from '../native/stats/inference-extra.js';
+import { studentTQuantile, normalQuantile } from '../statistics/distribution-functions.js';
+import { multipleTest } from '../statistics/inference-extra.js';
 import { assertAllocSize, assertLoopOrder, MAX_LOOP_ORDER } from '../utils/limits.js';
 import {
   assertNumberScalar,
@@ -503,7 +503,7 @@ function _oneSampleTTest(sample: f64[], mu: f64): TTestResult {
  * empirical p-value is the fraction of resampled statistics ≥ the base.
  *
  * Complementary to (NOT a duplicate of) `chi2Contingency`
- * (`stats/inference-extra.js`): this function's 2D form is a plain
+ * (`statistics/inference-extra.js`): this function's 2D form is a plain
  * independence test, while `chi2Contingency` is the
  * `scipy.stats.chi2_contingency`-parity contingency test, adding the Yates
  * continuity correction (2x2 tables), an expected-frequency table, and
@@ -2163,7 +2163,7 @@ export function anova2(data: f64[][][]): Anova2Result {
  * Multiple-comparison p-value correction: bonferroni, holm (step-down), or bh
  * (Benjamini-Hochberg FDR). Matches statsmodels multipletests.
  *
- * Same algorithm as {@link multipleTest} (`../stats/inference-extra.js`) —
+ * Same algorithm as {@link multipleTest} (`../statistics/inference-extra.js`) —
  * an equivalent alias kept for backward-compatible naming; both names are
  * supported and always return identical results.
  */

@@ -1,7 +1,6 @@
 import { Fraction, isFraction } from '@danielsimonjr/mathts-core';
 import { partitionSelectInPlace } from '../matrix/partitionSelect.js';
-import { isNumber } from '../utils/is.js';
-import { flatten, factory } from '@danielsimonjr/mathts-core/internal';
+import { flatten, factory, isNumber } from '@danielsimonjr/mathts-core/internal';
 import {
   factoryIsBigNumber as isBigNumber,
   type TypedFunction,

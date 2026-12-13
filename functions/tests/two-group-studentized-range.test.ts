@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   studentizedRangeCDF,
   studentizedRangeQuantile,
-} from '../src/native/stats/hypothesis-extra.js';
+} from '../src/statistics/hypothesis-extra.js';
 
 describe('two-group studentized range with finite degrees of freedom', () => {
   it('matches the absolute Cauchy distribution for one degree of freedom', () => {

@@ -334,7 +334,7 @@
     },
     "statistics": {
       "targetPR": "7-8",
-      "resolution": "Move functions statistics, native/stats and their probability helpers into statistics/src.",
+      "resolution": "Move functions statistics and their probability helpers into statistics/src.",
       "paths": [
         "expression/src/embeddedDocs/function/statistics",
         "functions/src/statistics",

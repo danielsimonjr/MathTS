@@ -35,6 +35,7 @@ describe('functions-layers', () => {
               { file: './typed/index.js', imports: ['*'], reExport: true },
               { file: './typed/public-type-exports.js', imports: ['*'], reExport: true },
               { file: './factories/index.js', imports: ['*'], reExport: true },
+              { file: './statistics/index.js', imports: ['*'], reExport: true },
               { file: './native/index.js', imports: ['*'], reExport: true },
               { file: './support/index.js', imports: ['*'], reExport: true },
               { file: './typed/unit.js', imports: ['to', 'toBest'], reExport: true },
@@ -262,8 +263,15 @@ describe('functions-layers', () => {
         functions: {
           'functions/src/index.ts': {
             internalDependencies: [
+              { file: './statistics/index.js', imports: ['*'], reExport: true },
               { file: './native/index.js', imports: ['*'], reExport: true },
               { file: './composite/index.js', imports: ['*'], reExport: true },
+            ],
+          },
+          'functions/src/statistics/index.ts': {
+            internalDependencies: [
+              { file: './moments.js', imports: ['moment'], reExport: true },
+              { file: '../typed/special.js', imports: ['lgamma'], reExport: true },
             ],
           },
           'functions/src/native/index.ts': {
@@ -297,6 +305,7 @@ describe('functions-layers', () => {
     assert.deepEqual(result.barrelReexportsOutsideLayer, [
       'functions/src/composite/index.ts -> functions/src/numeric/fsolve.ts',
       'functions/src/native/index.ts -> functions/src/descriptive-stats.ts',
+      'functions/src/statistics/index.ts -> functions/src/typed/special.ts',
     ]);
     assert.deepEqual(result.directIndexExports, []);
   });

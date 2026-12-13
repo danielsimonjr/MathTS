@@ -12,7 +12,7 @@ import { vectorCoordinates, type ScientificVector } from '@danielsimonjr/mathts-
 import { nativeMatrixRows, type NativeMatrixInput } from '../../matrix/native-matrix-rows.js';
 import { pairwiseDot, sumSquaredDeviations } from '@danielsimonjr/mathts-core';
 import { matMul as matmul } from '@danielsimonjr/mathts-matrix';
-import { studentTTwoSidedP } from '../stats/distribution-functions.js';
+import { studentTTwoSidedP } from '../../statistics/distribution-functions.js';
 
 /** Options for `ols`. */
 export interface OlsOptions {
