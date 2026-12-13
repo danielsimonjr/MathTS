@@ -14,7 +14,7 @@ import type { CompiledExpression, MathNode } from '@danielsimonjr/mathts-express
 import { keywords } from '@danielsimonjr/mathts-expression';
 import type { PhysicsEvaluateOptions } from '@danielsimonjr/mathts-functions';
 import { createMap } from '@danielsimonjr/mathts-core/internal';
-import { remapMathjsSandboxEvaluateError } from './mathjs-sandbox-errors.js';
+import { remapMathjsSandboxEvaluateError } from './errors/mathjs-sandbox-errors.js';
 
 type ScopedParse = (expr: string) => MathNode;
 

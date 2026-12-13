@@ -11,9 +11,9 @@
  * @packageDocumentation
  */
 import type * as mathFunctions from '@danielsimonjr/mathts-functions';
-import { arityDescriptor } from './constructors-without-new.js';
-import { withNamedTypedErrors } from './error-mapping.js';
-import { createSelectedCompatInstance } from './selected-compat-instance.js';
+import { arityDescriptor } from './instance/constructors-without-new.js';
+import { withNamedTypedErrors } from './errors/error-mapping.js';
+import { createSelectedCompatInstance } from './instance/selected-compat-instance.js';
 import {
   setCartesianDependencies,
   setDifferenceDependencies,
@@ -25,7 +25,7 @@ import {
   setSizeDependencies,
   setSymDifferenceDependencies,
   setUnionDependencies,
-} from './native-factory-exports.js';
+} from './factories/native-factory-exports.js';
 
 /** Named set operations that use mathjs factory ordering. */
 export type MathjsFactorySetOps = Pick<

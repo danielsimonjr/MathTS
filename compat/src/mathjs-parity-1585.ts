@@ -7,7 +7,7 @@
 import { isConstantNode, parse as nativeParse } from '@danielsimonjr/mathts-functions';
 import { copyDispatchProperties } from './function-metadata.js';
 import { adoptCompatMatrix } from './compat-matrix-model.js';
-import { compatMatrixConstructors } from './instance-symbols.js';
+import { compatMatrixConstructors } from './instance/instance-symbols.js';
 
 interface ParityConfig {
   relTol?: number;

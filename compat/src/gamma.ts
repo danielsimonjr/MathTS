@@ -14,10 +14,10 @@ import {
 } from '@danielsimonjr/mathts-core';
 import { gamma, lgamma } from '@danielsimonjr/mathts-functions';
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
-import { BigNumber, compatDecimalResult } from './bignumber.js';
-import { createDefaultCompatRegistry } from './compat-dispatch-registry.js';
-import { withNamedTypedErrors } from './error-mapping.js';
-import { CompatComplexBase, toCompatComplex } from './mathjs-complex-prototype.js';
+import { BigNumber, compatDecimalResult } from './bignumber/bignumber.js';
+import { createDefaultCompatRegistry } from './dispatch/compat-dispatch-registry.js';
+import { withNamedTypedErrors } from './errors/error-mapping.js';
+import { CompatComplexBase, toCompatComplex } from './complex/mathjs-complex-prototype.js';
 
 // mathjs 15.3.0 Lanczos g and coefficients (plain/number/probability.js gammaG / gammaP).
 const LANCZOS_P =

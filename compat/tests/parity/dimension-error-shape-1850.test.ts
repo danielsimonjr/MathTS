@@ -1,7 +1,7 @@
 import { DimensionError as NativeError } from '@danielsimonjr/mathts-core/internal';
 import { all as oracleAll, create as createOracle, lup as oracleLup } from 'mathjs';
 import * as mathjs from 'mathjs';
-import { toMathjsError } from '../../src/error-mapping.js';
+import { toMathjsError } from '../../src/errors/error-mapping.js';
 import { sweepPool } from './sweep.js';
 import { describe, expect, it } from 'vitest';
 import {

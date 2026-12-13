@@ -12,10 +12,13 @@
  *
  * One name per line, in sorted order.
  */
-import { arityDescriptor } from './constructors-without-new.js';
-import type { CompatDerivative, CompatResolve, CompatSimplify } from './expression-types.js';
+import { arityDescriptor } from './instance/constructors-without-new.js';
+import type { CompatDerivative, CompatResolve, CompatSimplify } from './types/expression-types.js';
 import * as mathFunctions from '@danielsimonjr/mathts-functions';
-import { defaultInstanceMember, defaultInstanceObject } from './named-instance-exports.js';
+import {
+  defaultInstanceMember,
+  defaultInstanceObject,
+} from './factories/named-instance-exports.js';
 import { nodesOnlySimplifyConstant } from './symbolic-algebra.js';
 
 function namedNodeFolder(): (...args: unknown[]) => unknown {

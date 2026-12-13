@@ -1,5 +1,5 @@
-import { createProjectedFactory as factory } from './compat-factory-boundary.js';
-import { withNamedTypedErrors } from './error-mapping.js';
+import { createProjectedFactory as factory } from './factories/compat-factory-boundary.js';
+import { withNamedTypedErrors } from './errors/error-mapping.js';
 import { setFunctionMetadata } from './function-metadata.js';
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import { flatten as nativeFlatten } from '@danielsimonjr/mathts-functions';

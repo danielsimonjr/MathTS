@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { create, all } from '../src/index.js';
-import { normalizeCompatFormatOptions } from '../src/fraction-format-parity.js';
-import { compatReplacer } from '../src/serialization.js';
+import { normalizeCompatFormatOptions } from '../src/fraction/fraction-format-parity.js';
+import { compatReplacer } from '../src/serialization/serialization.js';
 
 describe('G20 coverage branches (#1575)', () => {
   it('a compat Fraction serializes with the mathjs JSON shape', () => {

@@ -2,7 +2,7 @@ import * as compat from '@danielsimonjr/mathts-compat';
 import { DomainError, NumericError, ParseError } from '@danielsimonjr/mathts-core/internal';
 import * as mathjs from 'mathjs';
 import { expect, it } from 'vitest';
-import { COMPAT_INTERNAL_NAMES } from '../../src/internal-names.generated.js';
+import { COMPAT_INTERNAL_NAMES } from '../../src/instance/internal-names.generated.js';
 import { buildPool, sweepPool, type Lib } from './sweep.js';
 import { ALL_GAPS } from './known-gaps/index.js';
 

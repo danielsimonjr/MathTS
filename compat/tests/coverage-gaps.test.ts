@@ -1,7 +1,7 @@
 /**
  * Coverage-gap tests for the compat shims.
  *
- * Each test targets a real, previously-untested branch in `compat/src/shims.ts`
+ * Each test targets a real, previously-untested branch in `compat/src/factories/shims.ts`
  * and asserts the mathjs-compatible behaviour (pass-through identity, empty
  * constructors, determinant edge cases, matrix-object `size`). These are
  * behavioural assertions, not coverage stunts.

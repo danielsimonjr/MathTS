@@ -16,7 +16,7 @@ import {
   keepSurface,
 } from './mathjs-parity-g02.js';
 import type { Fraction as CompatFractionType } from '@danielsimonjr/mathts-core';
-import type { CompatBigNumberInstance as CompatBigNumberType } from './bignumber.js';
+import type { CompatBigNumberInstance as CompatBigNumberType } from './bignumber/bignumber.js';
 
 type AnyFn = (...args: unknown[]) => unknown;
 

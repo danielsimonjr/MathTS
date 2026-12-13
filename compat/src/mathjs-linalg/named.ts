@@ -10,8 +10,8 @@
  * linear-algebra scope, so the typings of the package do not change with the implementation.
  */
 import type * as mathFunctions from '@danielsimonjr/mathts-functions';
-import type { CollectionMatrix, MathArray, MathCollection } from '../collection-types.js';
-import type * as shims from '../shims.js';
+import type { CollectionMatrix, MathArray, MathCollection } from '../types/collection-types.js';
+import type * as shims from '../factories/shims.js';
 import { compatLinalg } from './index.js';
 import type { Fn } from './types.js';
 
@@ -144,7 +144,7 @@ export const qr = compatLinalg.qr as unknown as Decompose<QRDecomposition> &
   typeof mathFunctions.qr;
 export const rotate = compatLinalg.rotate as unknown as typeof mathFunctions.rotate;
 export const rotationMatrix =
-  compatLinalg.rotationMatrix as unknown as import('../collection-types.js').CompatRotationMatrix;
+  compatLinalg.rotationMatrix as unknown as import('../types/collection-types.js').CompatRotationMatrix;
 export const schur = compatLinalg.schur as Decompose<SchurDecomposition> & Fn;
 export const slu = compatLinalg.slu as unknown as CompatSlu;
 export const sqrtm = compatLinalg.sqrtm as unknown as typeof mathFunctions.sqrtm;

@@ -11,13 +11,13 @@
  * Never assign onto `factory_compatBridge.constructors.Unit`.
  */
 
-import { NEW_OPERATOR_MESSAGE } from './constructors-without-new.js';
-import { toMathjsError } from './error-mapping.js';
+import { NEW_OPERATOR_MESSAGE } from './instance/constructors-without-new.js';
+import { toMathjsError } from './errors/error-mapping.js';
 import { defineLazyTypedSurface } from './function-metadata.js';
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
 import { Complex, isUnit } from '@danielsimonjr/mathts-core';
 import { bigintToNumber, deepMap, isCollection } from '@danielsimonjr/mathts-core/internal';
-import { compatJsonTag } from './json-type-key.js';
+import { compatJsonTag } from './serialization/json-type-key.js';
 import {
   MATHJS_PREFIX_GROUPS,
   MATHJS_UNIT_NAMES,

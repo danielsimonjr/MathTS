@@ -4,7 +4,7 @@
  * is what locks them: each name is imported as a type from the compat entry.
  */
 import { describe, expect, it } from 'vitest';
-import type { MathJsInstance } from '../src/instance-core.js';
+import type { MathJsInstance } from '../src/instance/instance-core.js';
 import type {
   BaseUnit,
   CreateUnitOptions,

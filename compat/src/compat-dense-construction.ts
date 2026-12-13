@@ -4,9 +4,9 @@ import {
   getMatrixProperty,
   namedMatrixTarget,
   NEW_OPERATOR_MESSAGE,
-} from './constructors-without-new.js';
+} from './instance/constructors-without-new.js';
 import { setFunctionMetadata } from './function-metadata.js';
-import { instanceSymbols } from './instance-symbols.js';
+import { instanceSymbols } from './instance/instance-symbols.js';
 import {
   MATRIX_RESULT_PROTOTYPE,
   namedDenseFactoryParents,

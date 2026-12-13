@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import * as oracle from 'mathjs';
 import { create, all } from '../src/index.js';
-import { fraction } from '../src/shims.js';
+import { fraction } from '../src/factories/shims.js';
 import { Fraction } from '@danielsimonjr/mathts-core';
 
 type UnitOut = { toString(): string; toNumber(): number };

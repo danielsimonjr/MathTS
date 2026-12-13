@@ -4,8 +4,8 @@
  */
 
 import { setFunctionMetadata } from './function-metadata.js';
-import { toMathjsError } from './error-mapping.js';
-import { callbackTyped, typedElementCallback } from './matrix-callback-errors.js';
+import { toMathjsError } from './errors/error-mapping.js';
+import { callbackTyped, typedElementCallback } from './errors/matrix-callback-errors.js';
 import { isMatrix as coreIsMatrix } from '@danielsimonjr/mathts-core';
 import {
   arraySize,
@@ -22,7 +22,7 @@ import {
   NEW_OPERATOR_MESSAGE,
   newOperatorGuard,
   type CompatClass,
-} from './constructors-without-new.js';
+} from './instance/constructors-without-new.js';
 import {
   G09_MATRIX_SUBSET_PATCHED,
   installG09BridgeMatrixSubsetPatch,
@@ -32,7 +32,7 @@ import {
   forwardSubsetArgs,
   applySubsetGetMatrixShape,
 } from './mathjs-parity-1785-surfaces.js';
-import { compatJsonTag } from './json-type-key.js';
+import { compatJsonTag } from './serialization/json-type-key.js';
 import { wrapCompatSparseMatrixClass } from './compat-sparse-matrix.js';
 import {
   bindCompatMatrixInterface,

@@ -10,11 +10,11 @@ import {
   flatten,
   isIndex,
 } from '@danielsimonjr/mathts-core/internal';
-import { createDefaultCompatRegistry } from './compat-dispatch-registry.js';
-import { withMathjsErrors } from './error-mapping.js';
+import { createDefaultCompatRegistry } from './dispatch/compat-dispatch-registry.js';
+import { withMathjsErrors } from './errors/error-mapping.js';
 import { defineLazyTypedSurface } from './function-metadata.js';
-import { callbackTyped, typedElementCallback } from './matrix-callback-errors.js';
-import { isMathjsFraction, mathjsFractionClass } from './mathjs-fraction-class.js';
+import { callbackTyped, typedElementCallback } from './errors/matrix-callback-errors.js';
+import { isMathjsFraction, mathjsFractionClass } from './fraction/mathjs-fraction-class.js';
 import {
   inheritMatrixDatatype,
   promoteToCompatMatrix,

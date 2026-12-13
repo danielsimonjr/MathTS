@@ -1,8 +1,8 @@
-import type { CompatFactoryInput } from './compat-types.js';
-import type { MathJSConfig } from './config-types.js';
-import { createCompatInstance, type MathInstance } from './instance-core.js';
+import type { CompatFactoryInput } from './types/compat-types.js';
+import type { MathJSConfig } from './types/config-types.js';
+import { createCompatInstance, type MathInstance } from './instance/instance-core.js';
 
-export type { MathJsFunctionName } from './instance-core.js';
+export type { MathJsFunctionName } from './instance/instance-core.js';
 
 export type {
   MathArray,
@@ -14,7 +14,7 @@ export type {
   MatrixStorageFormat,
   MatrixFromFunctionCallback,
   NoLiteralType,
-} from './collection-types.js';
+} from './types/collection-types.js';
 export type {
   EvalFunction,
   MapLike,
@@ -31,10 +31,10 @@ export type {
   Simplify,
   SimplifyContext,
   SimplifyRule,
-} from './expression-types.js';
+} from './types/expression-types.js';
 export { default } from './public-exports.js';
 export * from './public-exports.js';
-export { help } from './named-help.js';
+export { help } from './help/named-help.js';
 
 /** Create a compatibility instance from a selection of factories or from all factories. */
 export function create(

@@ -7,7 +7,7 @@ import { BigNumber as CompatBigNumber, create, all, bignumberDependencies } from
  */
 import { describe, it, expect } from 'vitest';
 import type { BigNumber } from '@danielsimonjr/mathts-core';
-import { bignumber, fraction, matrix } from '../src/shims.js';
+import { bignumber, fraction, matrix } from '../src/factories/shims.js';
 
 // Type fixtures: each line compiles only when a scalar call returns BigNumber.
 // #1587: `bignumber` takes one argument, as in mathjs, so a `map(bignumber)`

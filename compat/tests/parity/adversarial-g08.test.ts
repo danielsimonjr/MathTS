@@ -15,7 +15,7 @@ import { pair } from './oracle.js';
  *
  * Each `it` FAILS on the PR head. None is skipped.
  *
- * Compat fixes: `compat/src/complex-js-inverse-hyperbolic.ts` ports complex.js
+ * Compat fixes: `compat/src/complex/complex-js-inverse-hyperbolic.ts` ports complex.js
  * 2.4.2 `sqrt`/`log`/`asin` and the inverse hyperbolic family; instance overrides
  * in `compat/src/index.ts` route parity names through those adapters (native
  * `core`/`functions` unchanged per G08 policy).

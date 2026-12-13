@@ -2,7 +2,7 @@ import * as compat from '@danielsimonjr/mathts-compat';
 import * as mathjs from 'mathjs';
 import Decimal from 'decimal.js';
 import { describe, expect, it, vi } from 'vitest';
-import { nativeRationalPower } from '../../src/compat-bignumber-trig.js';
+import { nativeRationalPower } from '../../src/bignumber/compat-bignumber-trig.js';
 
 // Inexact BigNumber powers with exponent ±0.5 round the exact integer root natively when its
 // five rounding digits are clear of a rounding boundary (#2416). Each case compares with the

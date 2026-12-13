@@ -6,8 +6,8 @@
  * instance Unit class — never `instanceSymbols.Unit` or core.
  */
 import { isBigNumber } from '@danielsimonjr/mathts-core';
-import { BigNumber as CompatBigNumber } from './bignumber.js';
-import { isMathjsFraction, mathjsFractionClass } from './mathjs-fraction-class.js';
+import { BigNumber as CompatBigNumber } from './bignumber/bignumber.js';
+import { isMathjsFraction, mathjsFractionClass } from './fraction/mathjs-fraction-class.js';
 
 type UnitConvertersHost = {
   typeConverters: Record<string, (x: unknown) => unknown>;

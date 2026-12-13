@@ -22,9 +22,9 @@
  * @packageDocumentation
  */
 
-import { toMathjsError } from './error-mapping.js';
+import { toMathjsError } from './errors/error-mapping.js';
 import { isBigNumber } from '@danielsimonjr/mathts-core';
-import { isMathjsIdentifierValue, toMathjsTypedError } from './mathjs-typed-errors.js';
+import { isMathjsIdentifierValue, toMathjsTypedError } from './errors/mathjs-typed-errors.js';
 import * as internalFactories from '@danielsimonjr/mathts-functions/internal/factories';
 
 type Scalar = unknown;

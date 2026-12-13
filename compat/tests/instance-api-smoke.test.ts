@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { create, all } from '../src/index.js';
-import { createCompatRandomInstance } from '../src/mathjs-parity-errors.js';
+import { createCompatRandomInstance } from '../src/errors/mathjs-parity-errors.js';
 
 describe('instance-api smoke', () => {
   it('marks compat instances and guards random arity', () => {

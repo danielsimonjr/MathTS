@@ -92,7 +92,7 @@ export async function generatePhysicalExports() {
     "import type { UnitInstance } from '@danielsimonjr/mathts-core';",
     "import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';",
     "import { MATHJS_UNIT_CONSTANTS } from './parity-names.generated.js';",
-    "import { readCompatibilityDefaults } from './compat-default-config.js';",
+    "import { readCompatibilityDefaults } from './types/compat-default-config.js';",
     "import { ownCompatUnitJson } from './mathjs-unit.js';",
     '',
     'let constantUnit: typeof factory_compatBridge.constructors.Unit | undefined;',

@@ -5,7 +5,7 @@ import { describe, it, expect } from 'vitest';
 import { Fraction as CoreFraction } from '@danielsimonjr/mathts-core';
 import * as mathjs from 'mathjs';
 import { create, all, BigNumber } from '../src/index.js';
-import { compatReplacer, reviveInstanceValue } from '../src/serialization.js';
+import { compatReplacer, reviveInstanceValue } from '../src/serialization/serialization.js';
 
 describe('#1782 JSON serialization', () => {
   const math = create(all);

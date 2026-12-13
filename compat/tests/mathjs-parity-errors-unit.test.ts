@@ -5,7 +5,7 @@ import {
   createCompatNumeric,
   createCompatRandomInstance,
   withMatrixMapHintOnUnary,
-} from '../src/mathjs-parity-errors.js';
+} from '../src/errors/mathjs-parity-errors.js';
 
 describe('mathjs-parity-errors adapters', () => {
   it('withMatrixMapHintOnUnary suggests map() for matrix callbacks', () => {

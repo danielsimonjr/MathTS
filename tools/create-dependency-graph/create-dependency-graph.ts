@@ -4028,7 +4028,7 @@ function collectImportedLocalNames(code: string): Set<string> {
 
 /** `export const NAME = someIdentifier;` (optional type annotation) where the
  *  RHS is a BARE identifier bound by an `import` elsewhere in the file — a
- *  delegation/re-export, not an independent body (e.g. `compat/src/shims.ts`'s
+ *  delegation/re-export, not an independent body (e.g. `compat/src/factories/shims.ts`'s
  *  `export const abs = _abs;`, `_abs` imported as `abs as _abs`). */
 function isAliasDelegationBody(
   code: string,

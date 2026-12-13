@@ -3,7 +3,7 @@
  */
 
 import { isUnit } from '@danielsimonjr/mathts-core';
-import { withMathjsErrors } from './error-mapping.js';
+import { withMathjsErrors } from './errors/error-mapping.js';
 import { hasSparseArrayCells } from './sparse-structural-zero.js';
 import {
   setFunctionMetadata,
@@ -23,7 +23,7 @@ import type {
   MathCollection,
   MathScalarType,
   MatrixStorageFormat,
-} from './collection-types.js';
+} from './types/collection-types.js';
 import {
   SparseMatrix as NativeSparseMatrix,
   isDenseMatrix,
@@ -35,7 +35,7 @@ import {
   installMathjsTypedErrors,
   isMathjsIdentifierValue,
   type TypedRegistryLike,
-} from './mathjs-typed-errors.js';
+} from './errors/mathjs-typed-errors.js';
 import {
   isCompatWrappedMatrix,
   promoteToCompatMatrix,

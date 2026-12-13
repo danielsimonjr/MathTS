@@ -1,5 +1,5 @@
 import type { createParse } from '@danielsimonjr/mathts-expression';
-import { withMathjsErrors } from './error-mapping.js';
+import { withMathjsErrors } from './errors/error-mapping.js';
 
 type ParseTyped = (
   name: string,

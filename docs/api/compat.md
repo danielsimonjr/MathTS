@@ -128,7 +128,7 @@ On a `create(all)` instance, `equal`, `unequal`, `larger`, `largerEq`, `smaller`
 `compare`, `compareNatural`, `compareText`, `deepEqual`, `equalText`, `equalScalar` and `min`,
 `max`, `sum`, `prod`, `mean`, `median`, `mode`, `mad`, `variance`, `std`, `cumsum`,
 `quantileSeq`, `corr` come from the mathjs kernel of the instance
-(`compat/src/mathjs-kernel.ts`): the activated mathjs factories, built on first use on a
+(`compat/src/dispatch/mathjs-kernel.ts`): the activated mathjs factories, built on first use on a
 typed-function registry that holds the mathjs types, in the mathjs order, with the mathjs
 conversions. The statistics follow the mathjs 15.3.0 source statement by statement
 (`compat/src/mathjs-statistics.ts`). So a call gives the mathjs result and, when it has no
@@ -408,7 +408,7 @@ async function parallelSum(data) {
 
 `create(all)` routes **Unit–Unit** comparisons for `equal`, `unequal`, `equalScalar`,
 `deepEqual`, `compare`, `larger`, `smaller`, `largerEq`, and `smallerEq` through thin
-the mathjs kernel (`compat/src/mathjs-kernel.ts`, #1788). They use the activated mathjs
+the mathjs kernel (`compat/src/dispatch/mathjs-kernel.ts`, #1788). They use the activated mathjs
 factories so results match mathjs 15.3.0 (for
 example `50cm == 0.5m` under `number: 'BigNumber'`, dimension mismatches throw
 `Cannot compare units with different base`, and `deepEqual` of two Units follows

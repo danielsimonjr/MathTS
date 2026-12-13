@@ -24,7 +24,7 @@ import type { MathNode } from '@danielsimonjr/mathts-expression';
 import type { JsonTypeTag } from '@danielsimonjr/mathts-core/internal';
 import { compatExpressionView } from './compat-expression-view.js';
 import { nameUndefinedFunction } from './compat-function-node-callback.js';
-import { compatJsonTag } from './json-type-key.js';
+import { compatJsonTag } from './serialization/json-type-key.js';
 
 /** AST node constructors wired to one compat instance parse/compile scope (#1786). */
 export type CompatExpressionNodeConstructors = Record<string, new (...args: unknown[]) => MathNode>;

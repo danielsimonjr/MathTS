@@ -7,7 +7,7 @@ import { format, resolveConfig } from 'prettier';
 import { runGenerator } from './generated-file.mjs';
 
 const packageDir = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const output = resolve(packageDir, 'src/factory-diagnostic-order.generated.ts');
+const output = resolve(packageDir, 'src/factories/factory-diagnostic-order.generated.ts');
 const require = createRequire(resolve(packageDir, 'package.json'));
 
 function missing(read) {

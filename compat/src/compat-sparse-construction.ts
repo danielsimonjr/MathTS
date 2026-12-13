@@ -5,7 +5,7 @@ import {
 } from './compat-matrix-ownership.js';
 import { withSparseBignumber } from './compat-sparse-matrix.js';
 import { nearlyEqual } from '@danielsimonjr/mathts-core/internal';
-import type { MathJSConfig } from './config-types.js';
+import type { MathJSConfig } from './types/config-types.js';
 import {
   DenseMatrix as NativeDenseMatrix,
   SparseMatrix as NativeSparseMatrix,
@@ -16,10 +16,10 @@ import {
   getMatrixProperty,
   namedMatrixTarget,
   NEW_OPERATOR_MESSAGE,
-} from './constructors-without-new.js';
+} from './instance/constructors-without-new.js';
 import { sparseSwapRows } from './mathjs-linalg/sparse-swap-rows.js';
 import { setFunctionMetadata } from './function-metadata.js';
-import { instanceSymbols } from './instance-symbols.js';
+import { instanceSymbols } from './instance/instance-symbols.js';
 
 type ReadTolerances = () => Pick<MathJSConfig, 'relTol' | 'absTol'>;
 

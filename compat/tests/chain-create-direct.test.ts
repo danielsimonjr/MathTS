@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { create, all } from '../src/index.js';
-import { createChain } from '../src/chain-create.js';
+import { createChain } from '../src/instance/chain-create.js';
 
 describe('chain-create direct coverage (#1575)', () => {
   it('exercises proxies, import forwarding, and chain entry points', () => {

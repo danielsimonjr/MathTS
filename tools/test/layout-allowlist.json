@@ -24,6 +24,10 @@
       "reason": "Compat reference reports and native parity test inputs are scoped separately.",
       "paths": ["compat/docs/baseline", "functions/tests/native-parity/baseline"]
     },
+    "bignumber": {
+      "reason": "compat's mathjs BigNumber adapters (instance, trig, foreign decimal) and core's BigNumber factory substrate share the BigNumber domain name in different packages.",
+      "paths": ["compat/src/bignumber", "core/src/factory-substrate/bignumber"]
+    },
     "bitwise": {
       "reason": "Embedded help mirrors the factories and the WASM bridge adapts the same operations.",
       "paths": [
@@ -37,8 +41,12 @@
       "paths": ["expression/src/embeddedDocs/function/combinatorics", "functions/src/combinatorics"]
     },
     "complex": {
-      "reason": "Embedded help mirrors the complex factories.",
-      "paths": ["expression/src/embeddedDocs/function/complex", "functions/src/complex"]
+      "reason": "Embedded help mirrors the complex factories, and compat's mathjs Complex adapters group under the same domain name.",
+      "paths": [
+        "compat/src/complex",
+        "expression/src/embeddedDocs/function/complex",
+        "functions/src/complex"
+      ]
     },
     "core": {
       "reason": "Documentation, embedded help and benchmarks mirror the core package.",
@@ -78,6 +86,10 @@
     "expression": {
       "reason": "Embedded help mirrors the expression package.",
       "paths": ["expression", "expression/src/embeddedDocs/function/expression"]
+    },
+    "factories": {
+      "reason": "compat's factory and named-export wiring for the mathjs surface and functions' activated mathjs factories are both factory layers, one per package.",
+      "paths": ["compat/src/factories", "functions/src/factories"]
     },
     "factorization": {
       "reason": "Tests mirror the factorization implementation.",
@@ -254,6 +266,7 @@
       "reason": "Local types and their tests belong to each package.",
       "paths": [
         "assembly/src/types",
+        "compat/src/types",
         "core/src/types",
         "core/tests/types",
         "functions/types",

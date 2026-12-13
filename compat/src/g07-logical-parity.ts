@@ -8,10 +8,16 @@
  */
 import * as mathFunctions from '@danielsimonjr/mathts-functions';
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
-import { createAnd, createNot, createNullish, createOr, createXor } from './all-factories.js';
-import { BigNumber } from './bignumber.js';
-import { CompatComplexBase } from './mathjs-complex-prototype.js';
-import { mathjsFractionClass } from './mathjs-fraction-class.js';
+import {
+  createAnd,
+  createNot,
+  createNullish,
+  createOr,
+  createXor,
+} from './factories/all-factories.js';
+import { BigNumber } from './bignumber/bignumber.js';
+import { CompatComplexBase } from './complex/mathjs-complex-prototype.js';
+import { mathjsFractionClass } from './fraction/mathjs-fraction-class.js';
 import type { CompatMatrixCtors } from './compat-matrix-model.js';
 import { createTyped } from './mathjs-linalg/typed.js';
 

@@ -1,8 +1,8 @@
 import { setFunctionMetadata } from './function-metadata.js';
 import { type to as NativeTo } from '@danielsimonjr/mathts-functions';
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
-import { withMathjsErrors, withNamedTypedErrors } from './error-mapping.js';
-import { matrix } from './shims.js';
+import { withMathjsErrors, withNamedTypedErrors } from './errors/error-mapping.js';
+import { matrix } from './factories/shims.js';
 
 function createUnitConversion(): typeof NativeTo {
   const typed = factory_compatBridge.createCompatTyped();

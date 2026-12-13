@@ -1,8 +1,8 @@
 import { bignumber as nativeBignumber, matrix } from '@danielsimonjr/mathts-functions';
-import { createCompatBignumberShim } from '../../src/bignumber.js';
+import { createCompatBignumberShim } from '../../src/bignumber/bignumber.js';
 import * as oracle from 'mathjs';
 import { expect, it } from 'vitest';
-import { createInstanceBigNumberClass } from '../../src/compat-bignumber-instance.js';
+import { createInstanceBigNumberClass } from '../../src/bignumber/compat-bignumber-instance.js';
 
 it('routes Decimal constructor operations through the native bridge', () => {
   const Decimal = createInstanceBigNumberClass(() => ({ precision: 8 }));

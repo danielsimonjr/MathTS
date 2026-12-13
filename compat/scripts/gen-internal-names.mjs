@@ -1,4 +1,4 @@
-// Writes compat/src/internal-names.generated.ts: the internal names of the functions
+// Writes compat/src/instance/internal-names.generated.ts: the internal names of the functions
 // namespace, sorted (#1216). compat `create` does not surface these names, the
 // expression scope of a compat instance does not resolve them, and the `MathInstance`
 // type omits them. An internal name has the shape `factory_<name>` or ALL_CAPS. The
@@ -13,7 +13,7 @@ import { mathjsParityNames } from './gen-parity-names.mjs';
 
 const SCRIPT_PATH = fileURLToPath(import.meta.url);
 const COMPAT_DIR = resolve(dirname(SCRIPT_PATH), '..');
-const OUTPUT_PATH = resolve(COMPAT_DIR, 'src/internal-names.generated.ts');
+const OUTPUT_PATH = resolve(COMPAT_DIR, 'src/instance/internal-names.generated.ts');
 
 /** The shape of an internal name: `factory_*` or ALL_CAPS. */
 const INTERNAL_NAME_SHAPE = /^(?:factory_|[A-Z][A-Z0-9_]*$)/;

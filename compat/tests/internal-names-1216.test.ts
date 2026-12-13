@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import * as oracle from 'mathjs';
 import * as mathFunctions from '@danielsimonjr/mathts-functions';
 import { all, create, type MathInstance } from '../src/index.js';
-import { COMPAT_INTERNAL_NAMES } from '../src/internal-names.generated.js';
+import { COMPAT_INTERNAL_NAMES } from '../src/instance/internal-names.generated.js';
 import { mathjsNames } from '../src/parity-names.generated.js';
 
 const INTERNAL = new Set<string>(COMPAT_INTERNAL_NAMES);

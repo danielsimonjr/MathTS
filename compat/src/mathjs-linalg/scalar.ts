@@ -13,20 +13,23 @@
 import { isBigNumber, isUnit, type UnitInstance } from '@danielsimonjr/mathts-core';
 import { deepMap } from '@danielsimonjr/mathts-core/internal';
 import type { runWithConfig } from '@danielsimonjr/mathts-functions';
-import * as allFactories from '../all-factories.js';
-import { BigNumber as CompatBigNumber } from '../bignumber.js';
-import { COMPAT_BIGNUMBER_TRIG, createCompatBigNumberTrigWrap } from '../compat-bignumber-trig.js';
+import * as allFactories from '../factories/all-factories.js';
+import { BigNumber as CompatBigNumber } from '../bignumber/bignumber.js';
+import {
+  COMPAT_BIGNUMBER_TRIG,
+  createCompatBigNumberTrigWrap,
+} from '../bignumber/compat-bignumber-trig.js';
 import {
   complexJsAdd,
   complexJsDivide,
   complexJsMultiply,
   complexJsSubtract,
-} from '../mathjs-complex.js';
-import { copyTrigFunctionSurface } from '../compat-trig-complex.js';
+} from '../complex/mathjs-complex.js';
+import { copyTrigFunctionSurface } from '../complex/compat-trig-complex.js';
 import {
   complexJsSqrt as complexJsSqrtPair,
   hypotComplexJs,
-} from '../complex-js-inverse-hyperbolic.js';
+} from '../complex/complex-js-inverse-hyperbolic.js';
 import { factory, type Fn, type LinalgFactory, type Typed } from './types.js';
 
 interface ComplexValue {

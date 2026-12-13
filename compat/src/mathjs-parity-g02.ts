@@ -1,5 +1,5 @@
-import { toMathjsTypedError } from './mathjs-typed-errors.js';
-import { FRACTION_TO_BIGNUMBER_ERROR } from './fraction-conversion-diagnostic.js';
+import { toMathjsTypedError } from './errors/mathjs-typed-errors.js';
+import { FRACTION_TO_BIGNUMBER_ERROR } from './fraction/fraction-conversion-diagnostic.js';
 /**
  * G02 — mathjs-parity adapters over the mathjs-shaped factories (#1550, #1583,
  * #1587, #1588).
@@ -13,18 +13,18 @@ import { FRACTION_TO_BIGNUMBER_ERROR } from './fraction-conversion-diagnostic.js
 
 import { setFunctionShape, withLazyTypedSurface } from './function-metadata.js';
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
-import { withNamedTypedErrors } from './error-mapping.js';
-import { compatDecimalAtan2Boundary } from './compat-bignumber-trig.js';
+import { withNamedTypedErrors } from './errors/error-mapping.js';
+import { compatDecimalAtan2Boundary } from './bignumber/compat-bignumber-trig.js';
 import {
   BigNumber as CompatBigNumber,
   compatDecimalResult,
   compatDecimalText,
   promoteBooleanScalarsForBigNumber,
-} from './bignumber.js';
+} from './bignumber/bignumber.js';
 import { isBigNumber, isComplex, isFraction } from '@danielsimonjr/mathts-core';
-import { isBigNumberLike } from './foreign-decimal.js';
+import { isBigNumberLike } from './bignumber/foreign-decimal.js';
 import type { Fraction as CompatFractionType } from '@danielsimonjr/mathts-core';
-import type { CompatBigNumberInstance as CompatBigNumberType } from './bignumber.js';
+import type { CompatBigNumberInstance as CompatBigNumberType } from './bignumber/bignumber.js';
 
 type UnaryLike = (...args: never[]) => unknown;
 

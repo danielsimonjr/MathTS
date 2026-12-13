@@ -4,8 +4,8 @@
  */
 
 import { setFunctionMetadata } from './function-metadata.js';
-import { toMathjsError } from './error-mapping.js';
-import { callbackTyped, typedElementCallback } from './matrix-callback-errors.js';
+import { toMathjsError } from './errors/error-mapping.js';
+import { callbackTyped, typedElementCallback } from './errors/matrix-callback-errors.js';
 import { DimensionError, isBigNumber } from '@danielsimonjr/mathts-core';
 import {
   arraySize,
@@ -17,17 +17,17 @@ import {
 } from '@danielsimonjr/mathts-core/internal';
 import { numeric } from '@danielsimonjr/mathts-functions';
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
-import { compatDecimalResult } from './bignumber.js';
-import { compatJsonTag } from './json-type-key.js';
+import { compatDecimalResult } from './bignumber/bignumber.js';
+import { compatJsonTag } from './serialization/json-type-key.js';
 import { matrixResultPrototype, MATRIX_RESULT_PROTOTYPE } from './compat-matrix-ownership.js';
-import { CompatComplexBase } from './mathjs-complex-prototype.js';
+import { CompatComplexBase } from './complex/mathjs-complex-prototype.js';
 import {
   COMPAT_MATRIX_WRAPPER,
   ownMatrixStatics,
   ownMatrixResults,
 } from './compat-matrix-model.js';
-import { NEW_OPERATOR_MESSAGE } from './constructors-without-new.js';
-import { mathjsFractionClass } from './mathjs-fraction-class.js';
+import { NEW_OPERATOR_MESSAGE } from './instance/constructors-without-new.js';
+import { mathjsFractionClass } from './fraction/mathjs-fraction-class.js';
 import {
   assertSparseCellStorable,
   assertSparseDataStorable,

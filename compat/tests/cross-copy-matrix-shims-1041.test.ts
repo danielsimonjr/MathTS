@@ -5,7 +5,7 @@
  */
 import { beforeAll, describe, expect, it } from 'vitest';
 import * as m1 from '@danielsimonjr/mathts-matrix';
-import { det, matrix, transpose } from '../src/shims.js';
+import { det, matrix, transpose } from '../src/factories/shims.js';
 import { add } from '../src/index.js';
 import * as oracle from 'mathjs';
 
