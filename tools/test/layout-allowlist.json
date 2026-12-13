@@ -165,6 +165,16 @@
       "reason": "Embedded help mirrors the set factories.",
       "paths": ["expression/src/embeddedDocs/function/set", "functions/src/set"]
     },
+    "signal": {
+      "reason": "The signal package wraps the functions implementation. Tests and embedded help mirror the domain, and the WASM bridge adapts its operations.",
+      "paths": [
+        "expression/src/embeddedDocs/function/signal",
+        "functions/src/signal",
+        "functions/src/wasm/signal",
+        "functions/tests/signal",
+        "signal"
+      ]
+    },
     "sparse": {
       "reason": "Algebra owns the CSparse port and matrix owns sparse matrix tests.",
       "paths": ["functions/src/algebra/sparse", "matrix/tests/sparse"]
@@ -310,17 +320,6 @@
       "targetPR": "14",
       "resolution": "Consolidate refactoring documents in docs/archive/refactoring.",
       "paths": ["docs/archive/refactoring", "docs/refactoring"]
-    },
-    "signal": {
-      "targetPR": "9",
-      "resolution": "Move native/signal to signal/src and keep the WASM bridge.",
-      "paths": [
-        "expression/src/embeddedDocs/function/signal",
-        "functions/src/native/signal",
-        "functions/src/wasm/signal",
-        "functions/tests/signal",
-        "signal"
-      ]
     },
     "special": {
       "targetPR": "10-12",

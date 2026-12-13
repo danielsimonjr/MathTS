@@ -10,17 +10,17 @@
  *
  * @packageDocumentation
  */
-import { nativeMatrixRows, type NativeMatrixInput } from '../../matrix/native-matrix-rows.js';
+import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import {
   matrixVector,
   vectorResult,
   optionalVectorTransform,
   type OutputMatrix,
-} from '../../shared/vector-transform.js';
+} from '../shared/vector-transform.js';
 import { vectorMatrixEntries, type VectorMatrix } from '@danielsimonjr/mathts-matrix/internal';
 import { fftExactFloat64 } from './fft-core-f64.js';
-import { windowFunction } from '../../typed/signal.js';
+import { windowFunction } from '../typed/signal.js';
 import {
   segmentOffset,
   windowFunctionCore,

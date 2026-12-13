@@ -1,4 +1,4 @@
-# Challenge: #2682 slice 21 (PR #2744, filter design to `native/signal`)
+# Challenge: #2682 slice 21 (PR #2744, filter design moved to the native layer, now in `signal/filter-design.ts`)
 
 Refs #2682, Refs #1855. Challenger pass on head `d5ef1dc65`.
 

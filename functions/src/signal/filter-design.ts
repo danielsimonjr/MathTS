@@ -1,6 +1,7 @@
 import { mathTyped } from '@danielsimonjr/mathts-core';
-import { matrixVector, vectorResult, type OutputMatrix } from '../../shared/vector-transform.js';
+import { matrixVector, vectorResult, type OutputMatrix } from '../shared/vector-transform.js';
 import {
+  assertAllocSize,
   numberVector,
   type VectorMatrix,
   vectorMatrixEntries,
@@ -13,7 +14,7 @@ import {
  * `scipy.signal`. `butter` reuses the core `Complex` type for the analog-pole bilinear-transform pipeline.
  */
 import { Complex } from '@danielsimonjr/mathts-core';
-import { assertAllocSize, assertLoopOrder } from '../../utils/limits.js';
+import { assertLoopOrder } from '../utils/limits.js';
 
 /** A real coefficient or sample vector. */
 export type Vec = readonly number[] | Float64Array;

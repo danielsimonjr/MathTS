@@ -136,21 +136,14 @@ export {
 
 // Signal processing functions (parallel-first)
 export * from './signal.js';
-export { firls, remez, savgol, wiener, deconvolve } from '../native/signal/fir-smoothing.js';
-export { zpk2sos, sosfilt, bilinear } from '../native/signal/iir-design.js';
+export { firls, remez, savgol, wiener, deconvolve } from '../signal/fir-smoothing.js';
+export { zpk2sos, sosfilt, bilinear } from '../signal/iir-design.js';
 export { chirpZExpression as chirpZTransform } from './chirp-z-expression.js';
-export { cwt, idwt, wavedec, waverec } from '../native/signal/wavelets.js';
-export {
-  findPeaks,
-  peakWidths,
-  csd,
-  coherence,
-  stft,
-  istft,
-} from '../native/signal/spectral-peaks.js';
+export { cwt, idwt, wavedec, waverec } from '../signal/wavelets.js';
+export { findPeaks, peakWidths, csd, coherence, stft, istft } from '../signal/spectral-peaks.js';
 export { typedSignal } from './signal.js';
 
-export { chirp, squareWave, sawtooth, gaussPulse, sweepPoly } from '../native/signal/waveforms.js';
+export { chirp, squareWave, sawtooth, gaussPulse, sweepPoly } from '../signal/waveforms.js';
 
 // Bitwise functions (Int32Array elementwise via ComputePool)
 export * from './bitwise.js';
@@ -304,7 +297,7 @@ export {
   ss2tf,
   sos2tf,
   cont2discrete,
-} from '../native/signal/system-response.js';
+} from '../signal/system-response.js';
 
 // Distribution objects (factory functions returning Distribution objects)
 export * from './dist-objects.js';
@@ -356,7 +349,7 @@ export {
   correlationMatrixExpression as corrcoef,
 } from './covariance-expressions.js';
 
-export { lfilter } from '../native/signal/filter-design.js';
+export { lfilter } from '../signal/filter-design.js';
 export { lfilterZi, filtfilt, decimate } from '../composite/signal-filter-extra.js';
 export { fftn } from '../composite/fft-helpers.js';
 export { bsplineFit, bsplineEval } from '../native/numeric/bspline.js';

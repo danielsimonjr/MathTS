@@ -35,6 +35,7 @@ describe('functions-layers', () => {
               { file: './typed/index.js', imports: ['*'], reExport: true },
               { file: './typed/public-type-exports.js', imports: ['*'], reExport: true },
               { file: './factories/index.js', imports: ['*'], reExport: true },
+              { file: './signal/index.js', imports: ['*'], reExport: true },
               { file: './statistics/index.js', imports: ['*'], reExport: true },
               { file: './native/index.js', imports: ['*'], reExport: true },
               { file: './support/index.js', imports: ['*'], reExport: true },
@@ -92,7 +93,15 @@ describe('functions-layers', () => {
         },
         'functions/shared': {
           'functions/src/shared/scope.ts': {
-            internalDependencies: [{ file: '../typed/typed-bridge.js', imports: ['init'] }],
+            internalDependencies: [
+              { file: '../typed/typed-bridge.js', imports: ['init'] },
+              { file: '../signal/dtw.js', imports: ['dtw'] },
+            ],
+          },
+        },
+        'functions/signal': {
+          'functions/src/signal/conv.ts': {
+            internalDependencies: [{ file: '../factories/index.js', imports: ['fft'] }],
           },
         },
         'functions/native': {
@@ -111,10 +120,12 @@ describe('functions-layers', () => {
       'functions/src/factories/index.ts -> functions/src/typed/arithmetic.ts',
     ]);
     assert.deepEqual(result.sharedImportsLayer, [
+      'functions/src/shared/scope.ts -> functions/src/signal/dtw.ts',
       'functions/src/shared/scope.ts -> functions/src/typed/typed-bridge.ts',
     ]);
     assert.deepEqual(result.nativeImportsFactories, [
       'functions/src/native/numeric/fsolve.ts -> functions/src/factories/index.ts',
+      'functions/src/signal/conv.ts -> functions/src/factories/index.ts',
     ]);
   });
 
@@ -263,9 +274,16 @@ describe('functions-layers', () => {
         functions: {
           'functions/src/index.ts': {
             internalDependencies: [
+              { file: './signal/index.js', imports: ['*'], reExport: true },
               { file: './statistics/index.js', imports: ['*'], reExport: true },
               { file: './native/index.js', imports: ['*'], reExport: true },
               { file: './composite/index.js', imports: ['*'], reExport: true },
+            ],
+          },
+          'functions/src/signal/index.ts': {
+            internalDependencies: [
+              { file: './dtw.js', imports: ['dtw'], reExport: true },
+              { file: '../typed/signal.js', imports: ['dwt'], reExport: true },
             ],
           },
           'functions/src/statistics/index.ts': {
@@ -276,7 +294,7 @@ describe('functions-layers', () => {
           },
           'functions/src/native/index.ts': {
             internalDependencies: [
-              { file: './signal/fft.js', imports: ['fft'], reExport: true },
+              { file: './numeric/fsolve.js', imports: ['fsolve'], reExport: true },
               { file: '../descriptive-stats.js', imports: ['gmean'], reExport: true },
             ],
           },
@@ -289,9 +307,9 @@ describe('functions-layers', () => {
           'functions/src/composite/clustering-extra.ts': {
             internalDependencies: [{ file: './linalg-extra.js', imports: ['laplacianMatrix'] }],
           },
-          'functions/src/native/signal/iir-design.ts': {
+          'functions/src/signal/iir-design.ts': {
             internalDependencies: [
-              { file: '../../composite/signal-filter-extra.js', imports: ['butter'] },
+              { file: '../composite/signal-filter-extra.js', imports: ['butter'] },
             ],
           },
         },
@@ -300,11 +318,12 @@ describe('functions-layers', () => {
 
     const result = analyzeFunctionsLayers(graph);
     assert.deepEqual(result.layerImportsComposite, [
-      'functions/src/native/signal/iir-design.ts -> functions/src/composite/signal-filter-extra.ts',
+      'functions/src/signal/iir-design.ts -> functions/src/composite/signal-filter-extra.ts',
     ]);
     assert.deepEqual(result.barrelReexportsOutsideLayer, [
       'functions/src/composite/index.ts -> functions/src/numeric/fsolve.ts',
       'functions/src/native/index.ts -> functions/src/descriptive-stats.ts',
+      'functions/src/signal/index.ts -> functions/src/typed/signal.ts',
       'functions/src/statistics/index.ts -> functions/src/typed/special.ts',
     ]);
     assert.deepEqual(result.directIndexExports, []);

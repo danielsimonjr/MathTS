@@ -17,7 +17,7 @@
  * convention, matching scipy's `ellipk`/`ellipj`).
  */
 import { NumericError } from '@danielsimonjr/mathts-core/internal';
-import { nativeMatrixRows, type NativeMatrixInput } from '../../matrix/native-matrix-rows.js';
+import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 import { mathTyped, Complex, isComplex } from '@danielsimonjr/mathts-core';
 import {
   analogToDigital,
@@ -30,20 +30,20 @@ import {
   type FilterBtype,
 } from './filter-design.js';
 import { lfilter } from './filter-design.js';
-import { ellipticKScalar } from '../../wasm/special/scalars.js';
-import { jacobiCN, jacobiDN, jacobiSN } from '../special/jacobi-elliptic.js';
+import { ellipticKScalar } from '../wasm/special/scalars.js';
+import { jacobiCN, jacobiDN, jacobiSN } from '../native/special/jacobi-elliptic.js';
 import {
   matrixVector,
   vectorResult,
   matrixResult,
   type OutputMatrix,
-} from '../../shared/vector-transform.js';
+} from '../shared/vector-transform.js';
 import {
   vectorMatrixEntries,
   type VectorMatrix,
   numberVector,
 } from '@danielsimonjr/mathts-matrix/internal';
-import { assertLoopOrder } from '../../utils/limits.js';
+import { assertLoopOrder } from '../utils/limits.js';
 
 type Vec = readonly number[] | Float64Array;
 

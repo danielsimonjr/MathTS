@@ -15,6 +15,7 @@ export type * from './typed/public-type-exports.js';
 
 // Native plain TypeScript modules (without mathTyped dispatch)
 export * from './native/index.js';
+export * from './signal/index.js';
 export * from './statistics/index.js';
 
 // Composite modules built on factory-made functions (stats, linalg extras,
