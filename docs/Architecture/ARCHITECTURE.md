@@ -67,6 +67,11 @@ It imports core modules and `typed-function`. Downstream packages access it thro
 `@danielsimonjr/mathts-core/factory-substrate`. The functions package injects the configuration
 runner and event emitter, and supplies concrete matrix constructors at activation time.
 
+The native decimal helpers live in `core/src/decimal/`: the exact bigint `integerSqrt` and the
+BigNumber power and trigonometric kernels that reproduce the digits of decimal.js 10. They are
+exported through `@danielsimonjr/mathts-core/internal` only. compat calls the kernels, and
+`functions` re-exports `integerSqrt` in its number-theory API.
+
 ### 1. Type System
 
 Three native numeric types with full method sets:

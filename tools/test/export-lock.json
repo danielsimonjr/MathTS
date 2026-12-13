@@ -1149,8 +1149,26 @@
       "MemoizedFunction": {
         "kind": "type"
       },
+      "NATIVE_CIRCULAR_TRIG_MAX_PRECISION": {
+        "kind": "number"
+      },
+      "NATIVE_HYPERBOLIC_TRIG_MAX_PRECISION": {
+        "kind": "number"
+      },
+      "NATIVE_INVERSE_TRIG_MAX_PRECISION": {
+        "kind": "number"
+      },
       "NATIVE_MATRIX_BRAND": {
         "kind": "symbol"
+      },
+      "NativeForwardCircularTrigName": {
+        "kind": "type"
+      },
+      "NativeForwardHyperbolicTrigName": {
+        "kind": "type"
+      },
+      "NativeInverseTrigName": {
+        "kind": "type"
       },
       "NestedArray": {
         "kind": "type"
@@ -1608,6 +1626,9 @@
       "initial": {
         "kind": "function"
       },
+      "integerSqrt": {
+        "kind": "function"
+      },
       "isArray": {
         "kind": "function"
       },
@@ -1816,6 +1837,18 @@
         "kind": "function"
       },
       "multiplyNumber": {
+        "kind": "function"
+      },
+      "nativeDecimalPow": {
+        "kind": "function"
+      },
+      "nativeForwardCircularTrig": {
+        "kind": "function"
+      },
+      "nativeForwardHyperbolicTrig": {
+        "kind": "function"
+      },
+      "nativeInverseTrig": {
         "kind": "function"
       },
       "nearlyEqual": {

@@ -11,7 +11,7 @@ import {
   type NativeForwardCircularTrigName,
   type NativeForwardHyperbolicTrigName,
   type NativeInverseTrigName,
-} from '../../src/native-decimal-trig.js';
+} from '@danielsimonjr/mathts-core/internal';
 
 // Direct checks of the native inverse-trig kernel (#2416) against the Decimal methods of the
 // pinned mathjs BigNumber. A native result must equal Decimal's digits exactly; `undefined`

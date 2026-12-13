@@ -63,6 +63,26 @@ export type {
 // The one bigint greatest common divisor of the monorepo (non-negative for any signs).
 export { gcdBigInt } from './types/bigint-gcd.js';
 
+// The native decimal helpers (#2416, moved from compat in #2757): the exact bigint
+// integer square root and the BigNumber power and trigonometric kernels that
+// reproduce the digits of decimal.js 10. compat uses the kernels; functions
+// re-exports `integerSqrt` as part of its public number-theory API.
+export {
+  integerSqrt,
+  nativeDecimalPow,
+  NATIVE_CIRCULAR_TRIG_MAX_PRECISION,
+  NATIVE_HYPERBOLIC_TRIG_MAX_PRECISION,
+  NATIVE_INVERSE_TRIG_MAX_PRECISION,
+  nativeForwardCircularTrig,
+  nativeForwardHyperbolicTrig,
+  nativeInverseTrig,
+} from './decimal/index.js';
+export type {
+  NativeForwardCircularTrigName,
+  NativeForwardHyperbolicTrigName,
+  NativeInverseTrigName,
+} from './decimal/index.js';
+
 // Dependency factories and their DAG loader. The callable factory accepts
 // both indexed dependency records and named dependency interfaces.
 export * from './factory.js';

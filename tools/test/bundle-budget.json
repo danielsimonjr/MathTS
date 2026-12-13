@@ -7,7 +7,7 @@
     "packages/workerpool/dist/worker.js": 26624,
     "packages/workerpool/package.json": 2816,
     "core/dist/index.js": 335872,
-    "core/dist/internal.js": 327680,
+    "core/dist/internal.js": 344064,
     "core/dist/factory-substrate.js": 294912,
     "core/dist/types/decimal-fields.js": 3584,
     "core/package.json": 2304,

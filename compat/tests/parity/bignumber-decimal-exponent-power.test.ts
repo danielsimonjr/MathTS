@@ -2,7 +2,7 @@ import * as compat from '@danielsimonjr/mathts-compat';
 import * as mathjs from 'mathjs';
 import Decimal from 'decimal.js';
 import { describe, expect, it, vi } from 'vitest';
-import { nativeDecimalPow } from '../../src/native-decimal-pow.js';
+import { nativeDecimalPow } from '@danielsimonjr/mathts-core/internal';
 
 // BigNumber powers whose exponent has a reduced denominator above 25 (0.37, -13.123457, ...) are
 // evaluated natively as exp(y ln x) in fixed point, when the five rounding digits are clear of
