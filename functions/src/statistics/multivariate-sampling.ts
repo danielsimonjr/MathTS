@@ -22,13 +22,13 @@ import {
   type ScientificVector,
   type VectorMatrix,
 } from '@danielsimonjr/mathts-matrix/internal';
-import { matrixVector, matrixResult, type OutputMatrix } from '../../shared/vector-transform.js';
-import { nativeMatrixRows, type NativeMatrixInput } from '../../matrix/native-matrix-rows.js';
-import { cholesky } from '../../typed/matrix-ops.js';
-import { createRng } from '../../probability/util/seededRNG.js';
-import { gammaSampleRng, normalSampleRng } from '../../probability/util/gammaSample.js';
+import { matrixVector, matrixResult, type OutputMatrix } from '../shared/vector-transform.js';
+import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
+import { cholesky } from '../typed/matrix-ops.js';
+import { createRng } from '../probability/util/seededRNG.js';
+import { gammaSampleRng, normalSampleRng } from '../probability/util/gammaSample.js';
 import { lgammaNumber, notSquareError } from '@danielsimonjr/mathts-core/internal';
-import { assertAllocSize } from '../../utils/limits.js';
+import { assertAllocSize } from '@danielsimonjr/mathts-matrix/internal';
 
 /** Options for the multivariate samplers (shared shape with mvnSample). */
 export interface SampleSeedOptions {

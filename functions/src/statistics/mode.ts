@@ -1,11 +1,13 @@
 import { factory } from '@danielsimonjr/mathts-core/internal';
 import {
   type TypedFunction,
+  factoryChecks,
   factoryTypeOf as typeOf,
 } from '@danielsimonjr/mathts-core/factory-substrate';
-import { isMatrix } from '../utils/is.js';
 import { flattenForStatistics } from './numeric-data.js';
 import { type FloatTyped } from '@danielsimonjr/mathts-matrix/internal';
+
+const { isMatrix } = factoryChecks;
 
 // Type definitions for mode
 interface MatrixType {

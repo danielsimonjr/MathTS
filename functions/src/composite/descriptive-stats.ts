@@ -15,7 +15,7 @@ import { mathTyped } from '@danielsimonjr/mathts-core';
  *   - `zscore` uses population std (`ddof=0`); `sem` uses sample std (`ddof=1`).
  */
 import { unaryVectorTransform } from '../shared/vector-transform.js';
-import { rankdata } from '../native/stats/moments.js';
+import { rankdata } from '../statistics/moments.js';
 import {
   hasNaN,
   numberVector,
@@ -25,13 +25,13 @@ import {
 import { mean as _mean, std as _std, sum as _sum } from '@danielsimonjr/mathts-arithmetic/internal';
 import { deviationSums, scaledDeviationSums } from '@danielsimonjr/mathts-core/factory-substrate';
 import { quantileSeq as _quantileSeqRaw } from '../factories/index.js';
-import { studentTCDF as _studentTCDF } from '../native/stats/distribution-functions.js';
+import { studentTCDF as _studentTCDF } from '../statistics/distribution-functions.js';
 import { betaincScalar } from '../wasm/special/scalars.js';
 import {
   fitLineScaled,
   linregressFromFit,
   unscaleLinregress,
-} from '../native/stats/regression-extra.js';
+} from '../statistics/regression-extra.js';
 import { normalCDF as _normalCDF } from '../typed/distributions.js';
 import { kendallPExact, kendallShouldUseExact } from '../kendall-exact.js';
 import { assertAllocSize } from '../utils/limits.js';
@@ -556,7 +556,7 @@ export function describe(
   const variance = plain.m2 / (n - 1);
   // The std of the sample, and the skewness and the kurtosis, keep every digit when the squares
   // are subnormal or the powers leave the range (#1280): see `momentInput` in
-  // `native/stats/moments.ts`. A sample of one value keeps the NaN variance, so its std stays NaN.
+  // `statistics/moments.ts`. A sample of one value keeps the NaN variance, so its std stays NaN.
   const std =
     n > 1 && !(plain.m2 >= SQUARES_SAFE_MIN && plain.m2 < Infinity)
       ? stdSample(a)
