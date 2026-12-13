@@ -60,13 +60,15 @@ describe('N1: the variance and std of Complex data are real (NumPy), not mathjs 
 });
 
 describe('N2: the published variance/std overloads keep their number returns', () => {
-  const generated = readFileSync(
-    join(HERE, '..', 'types', 'public-overloads.generated.d.ts'),
-    'utf8'
-  );
+  const host = readFileSync(join(HERE, '..', 'types', 'public-overloads.generated.d.ts'), 'utf8');
+
+  const generated = readFileSync(join(HERE, '../../arithmetic/src/overloads.generated.ts'), 'utf8');
 
   /** The `export interface <name>Callable { ... }` block of the generated file. */
   const blockOf = (name: string): string => {
+    expect(host).toContain(
+      `export type { ${name}Callable, Public${name} } from '@danielsimonjr/mathts-arithmetic/internal';`
+    );
     const start = generated.indexOf(`export interface ${name}Callable {`);
     expect(start, `${name}Callable is generated`).toBeGreaterThanOrEqual(0);
     const end = generated.indexOf('\n}', start);

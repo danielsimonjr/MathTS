@@ -36,7 +36,7 @@
  * @returns The created typed-function
  */
 
-import { Fraction as CoreFraction } from '../types/fraction.js';
+import { Fraction as CoreFraction } from '@danielsimonjr/mathts-core';
 import { bigintToNumber } from '../typed/number-input.js';
 import typedFunction from 'typed-function';
 import { factory } from '../factory.js';

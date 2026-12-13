@@ -15,7 +15,7 @@ import {
 import { isComplex, isMatrix } from '../utils/is.js';
 import { createUtil } from './simplify/util.js';
 import type { MathNode, ConstantNode, ArrayNode, OperatorNode } from '../utils/node.js';
-import { fractionNumDen } from '../arithmetic/fraction-num.js';
+import { fractionNumDen } from '@danielsimonjr/mathts-arithmetic/internal';
 
 /** Core `Fraction` (or compatible) injected by the factory scope */
 interface FractionLike {

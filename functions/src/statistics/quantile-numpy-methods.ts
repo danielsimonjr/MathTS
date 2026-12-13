@@ -1,4 +1,4 @@
-import { readSkip } from './numeric-data.js';
+import { readSkip } from '@danielsimonjr/mathts-matrix/internal';
 import { minFrom, quickSelectInPlace } from '@danielsimonjr/mathts-core/factory-substrate';
 
 /**

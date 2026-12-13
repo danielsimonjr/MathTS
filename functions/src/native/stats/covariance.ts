@@ -8,14 +8,14 @@
  */
 import { divideByScale, powerOfTwoScaleOf, SQUARES_SAFE_MIN } from '@danielsimonjr/mathts-core';
 import { nativeMatrixRows, type NativeMatrixInput } from '../../matrix/native-matrix-rows.js';
-import { mean as _mean } from '../../typed/arithmetic.js';
-import { matrixVector, matrixResult, type OutputMatrix } from '../../shared/vector-transform.js';
 import {
   collectionSize,
-  vectorMatrixEntries,
-  type VectorMatrix,
   numberVector,
-} from '../../shared/number-matrix.js';
+  type VectorMatrix,
+  vectorMatrixEntries,
+} from '@danielsimonjr/mathts-matrix/internal';
+import { mean as _mean } from '@danielsimonjr/mathts-arithmetic/internal';
+import { matrixVector, matrixResult, type OutputMatrix } from '../../shared/vector-transform.js';
 
 type Vec = readonly number[] | Float64Array;
 

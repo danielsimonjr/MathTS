@@ -1,4 +1,4 @@
-import { BigNumber } from '../../types/bignumber.js';
+import { BigNumber } from '@danielsimonjr/mathts-core';
 
 // The literal patterns of decimal.js 10.6: `parseDecimal` reads an unsigned decimal literal, and
 // `parseOther` reads the radix literals.

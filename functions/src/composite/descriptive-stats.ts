@@ -16,7 +16,13 @@ import { mathTyped } from '@danielsimonjr/mathts-core';
  */
 import { unaryVectorTransform } from '../shared/vector-transform.js';
 import { rankdata } from '../native/stats/moments.js';
-import { mean as _mean, std as _std, sum as _sum } from '../typed/arithmetic.js';
+import {
+  hasNaN,
+  numberVector,
+  readSkip,
+  type VectorMatrix,
+} from '@danielsimonjr/mathts-matrix/internal';
+import { mean as _mean, std as _std, sum as _sum } from '@danielsimonjr/mathts-arithmetic/internal';
 import { deviationSums, scaledDeviationSums } from '@danielsimonjr/mathts-core/factory-substrate';
 import { quantileSeq as _quantileSeqRaw } from '../factories/index.js';
 import { studentTCDF as _studentTCDF } from '../native/stats/distribution-functions.js';
@@ -28,9 +34,7 @@ import {
 } from '../native/stats/regression-extra.js';
 import { normalCDF as _normalCDF } from '../typed/distributions.js';
 import { kendallPExact, kendallShouldUseExact } from '../kendall-exact.js';
-import { type VectorMatrix, hasNaN, numberVector } from '../shared/number-matrix.js';
 import { assertAllocSize } from '../utils/limits.js';
-import { readSkip } from '../statistics/numeric-data.js';
 import { SQUARES_SAFE_MIN } from '@danielsimonjr/mathts-core';
 
 const _quantileSeq = _quantileSeqRaw as (

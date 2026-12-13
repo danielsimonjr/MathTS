@@ -10,10 +10,14 @@
 import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 import { DenseMatrix, lu, matrixSchur } from '@danielsimonjr/mathts-matrix';
 import { inv as _invRaw, eigs as _eigsRaw, qr as _qrRaw } from '../factories/index.js';
-import { multiply as _multiplyRaw } from '../typed/arithmetic.js';
+import { multiply as _multiplyRaw } from '@danielsimonjr/mathts-arithmetic/internal';
+import {
+  numberVector,
+  type VectorMatrix,
+  vectorMatrixEntries,
+} from '@danielsimonjr/mathts-matrix/internal';
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import { matrixResult, matrixVector, type OutputMatrix } from '../shared/vector-transform.js';
-import { vectorMatrixEntries, type VectorMatrix, numberVector } from '../shared/number-matrix.js';
 import { assertAllocSize } from '../utils/limits.js';
 
 const _inv = _invRaw as unknown as (m: number[][]) => number[][];

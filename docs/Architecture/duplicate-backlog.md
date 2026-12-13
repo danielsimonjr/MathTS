@@ -118,8 +118,8 @@ follow-up slice. No behavior change expected — verify against the matrix-layer
 
 Names: `sinh`, `cosh`, `tanh`, `asinh`, `acosh`, `atanh`, `cbrt`, `log2`, `log10`, `log1p`, `expm1`, `sign`.
 
-The established Bucket-C pattern: `core/src/number.ts` (and `core/src/arithmetic/scalar.ts`) own the
-**hot `number` primitive** (kept inline for V8 inlining), and `functions/src/typed/arithmetic.ts and trigonometry/src/trigonometry.ts`
+The established Bucket-C pattern: `core/src/number.ts` (and `core/src/scalar-arithmetic/scalar.ts`) own the
+**hot `number` primitive** (kept inline for V8 inlining), and `arithmetic/src/arithmetic.ts and trigonometry/src/trigonometry.ts`
 register a `mathTyped` dispatch that handles the **rich types** (`BigNumber`/`Complex`/`Fraction`) and should
 delegate the `number` case to the core primitive. This is the same temperature-split already applied to
 `round`/`pow`/`equal` (Bucket C slice 1, which fixed 3 real BigNumber bugs). **Disposition:** delegate the
@@ -153,7 +153,7 @@ allocation models (functions = simple single-pointer `__new(n,2)`; matrix = AS m
 ## 4. workerpool capability caps — **RESOLVED 2026-07-18 (allowlist; both are distinct, not consolidatable)**
 
 Names: `canUseWasm`, `canUseSharedMemory` (`packages/workerpool/src/index.ts` vs
-`…/workerpool-browser-shim.ts`), `initializePool`, `terminatePool` (`functions/src/typed/arithmetic.ts` vs
+`…/workerpool-browser-shim.ts`), `initializePool`, `terminatePool` (`arithmetic/src/arithmetic.ts` vs
 `packages/workerpool/src/index.ts`).
 
 **Decision (Daniel): allowlist — this is a local dedup within existing structure, independent of #27.**
@@ -164,7 +164,7 @@ Names: `canUseWasm`, `canUseSharedMemory` (`packages/workerpool/src/index.ts` vs
   targets — intentional environment split. Allowlisted.
 - **`initializePool` / `terminatePool`** — **distinct-by-target, NOT a reimplementation** (RFL R4 catch):
   the original dedup hypothesis ("functions delegates to workerpool's") does **not hold**. Verified —
-  `functions/src/typed/arithmetic.ts`'s versions are thin wrappers over the **`computePool`** singleton (a
+  `arithmetic/src/arithmetic.ts`'s versions are thin wrappers over the **`computePool`** singleton (a
   `ComputePool` from `@danielsimonjr/mathts-parallel`, the pool functions' own parallel matmul/transpose/
   matvec/outer actually use), while `packages/workerpool/src/index.ts`'s operate on the **`mathWorkerPool`**
   singleton (a `MathWorkerPool`). `ComputePool` wraps its _own_ `MathWorkerPool` instance, distinct from

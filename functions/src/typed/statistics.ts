@@ -12,7 +12,13 @@
  * @packageDocumentation
  */
 
-import { vectorCoordinates, type ScientificVector } from '../shared/number-matrix.js';
+import {
+  assertNumberScalar,
+  hasNaN,
+  normalizationFromSecondArg,
+  type ScientificVector,
+  vectorCoordinates,
+} from '@danielsimonjr/mathts-matrix/internal';
 import { unaryVectorTransform } from '../shared/vector-transform.js';
 import { mathTyped, neumaierCumsum, norm2, SQUARES_SAFE_MIN } from '@danielsimonjr/mathts-core';
 import { computePool } from '@danielsimonjr/mathts-parallel';
@@ -23,8 +29,6 @@ import {
   quickSelectInPlace,
 } from '@danielsimonjr/mathts-core/factory-substrate';
 import { assertAllocSize } from '../utils/limits.js';
-import { assertNumberScalar, hasNaN } from '../shared/number-matrix.js';
-import { normalizationFromSecondArg } from '../statistics/numeric-data.js';
 
 // =============================================================================
 // AssemblyScript-Compatible Type Aliases

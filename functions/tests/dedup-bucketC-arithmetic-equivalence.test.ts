@@ -3,7 +3,7 @@
  *
  * The public typed dispatchers `pow`/`round`/`fix`/`equal` (functions/src/typed/
  * arithmetic.ts) used to RE-IMPLEMENT their rich-type (BigNumber/Fraction/Complex)
- * scalar policy inline, and those copies DIVERGED from `core/src/arithmetic/scalar.ts`
+ * scalar policy inline, and those copies DIVERGED from `core/src/scalar-arithmetic/scalar.ts`
  * into three live public-API bugs:
  *
  *   pow(bignumber(2), 0.5)  -> 1     (should be ~1.4142)  — unguarded a.pow(0.5)
@@ -296,8 +296,8 @@ describe('Bucket C — typed dispatcher ≡ core scalar primitive', () => {
 // ---------------------------------------------------------------------------
 // Slice 2 — the remaining core-backed scalar ops: add / subtract / multiply /
 // divide / abs (the full inventory of ops appearing BOTH as a plain primitive
-// in core/src/arithmetic/scalar.ts AND as a mathTyped dispatcher case in
-// functions/src/typed/arithmetic.ts, excluding slice 1's pow/round/equal/fix).
+// in core/src/scalar-arithmetic/scalar.ts AND as a mathTyped dispatcher case in
+// arithmetic/src/arithmetic.ts, excluding slice 1's pow/round/equal/fix).
 //
 // DELEGATE-vs-GUARD-BY-TEST RULE (stated, not just applied): slice 1 found real
 // bugs in pow/round/fix/equal because the typed dispatcher's rich-type case

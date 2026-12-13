@@ -41,13 +41,15 @@ import {
   factoryIsSparseMatrix as isSparseMatrix,
 } from '@danielsimonjr/mathts-core/factory-substrate';
 import { isMatrix as isPublicMatrix } from '../utils/matrix-predicates.js';
-import { denseOfSize } from '@danielsimonjr/mathts-matrix/internal';
 import {
+  denseOfSize,
+  collectionBinaryRows,
   tolEqualBigNumber,
   tolEqualComplex,
   tolEqualNumber,
-} from '../relational/live-tolerance.js';
-import { collectionBinaryRows, unitSiValue, unitsEqual } from './collection-binary.js';
+  unitSiValue,
+  unitsEqual,
+} from '@danielsimonjr/mathts-matrix/internal';
 import {
   isDenseMatrix as isNativeDense,
   isSparseMatrix as isNativeSparse,

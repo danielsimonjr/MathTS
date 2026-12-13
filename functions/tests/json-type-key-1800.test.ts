@@ -21,7 +21,7 @@ import {
   sparse,
   unit,
 } from '../src/index.js';
-import { factoryScope } from '../src/shared/scope.js';
+import { factoryScope } from '@danielsimonjr/mathts-arithmetic/internal';
 import { createResultSet } from '@danielsimonjr/mathts-core/factory-substrate';
 
 type Tagged = Record<string, unknown>;

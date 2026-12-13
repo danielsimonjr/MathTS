@@ -21,7 +21,7 @@ import {
   vectorCoordinates,
   type ScientificVector,
   type VectorMatrix,
-} from '../../shared/number-matrix.js';
+} from '@danielsimonjr/mathts-matrix/internal';
 import { matrixVector, matrixResult, type OutputMatrix } from '../../shared/vector-transform.js';
 import { nativeMatrixRows, type NativeMatrixInput } from '../../matrix/native-matrix-rows.js';
 import { cholesky } from '../../typed/matrix-ops.js';

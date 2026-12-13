@@ -49,8 +49,8 @@ describe('#1551 Fraction sign / integer fields (native factories)', () => {
       '../../core/src/factory-substrate/is-positive.ts',
       '../../core/src/factory-substrate/is-negative.ts',
       '../../core/src/factory-substrate/is-integer.ts',
-      'arithmetic/fix.ts',
-      'arithmetic/pow.ts',
+      '../../arithmetic/src/arith-factories/fix.ts',
+      '../../arithmetic/src/arith-factories/pow.ts',
     ];
     for (const rel of files) {
       const source = readFileSync(join(srcRoot, rel), 'utf8');

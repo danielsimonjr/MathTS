@@ -4,7 +4,7 @@ import * as internalFactories from '../../src/factories/internal.js';
 import * as core from '@danielsimonjr/mathts-core';
 import * as mathjs from 'mathjs';
 import { factory_compatBridge } from '../../src/factories/index.js';
-import { factoryScope } from '../../src/shared/scope.js';
+import { factoryScope } from '@danielsimonjr/mathts-arithmetic/internal';
 import type { FactoryFunction } from '@danielsimonjr/mathts-core/internal';
 
 /**

@@ -9,7 +9,7 @@ import { pairwiseDot } from '@danielsimonjr/mathts-core';
 import { solvePivoted } from './solve-pivoted.js';
 import { centralDifferenceGradient, numericJacobian } from './numeric-jacobian.js';
 
-import { vectorCoordinates, type VectorMatrix } from '../../shared/number-matrix.js';
+import { vectorCoordinates, type VectorMatrix } from '@danielsimonjr/mathts-matrix/internal';
 
 /**
  * Result of `nelderMead` and `gradientDescent`: the best point `x`,

@@ -1,17 +1,12 @@
+import { unorderedComplex } from './complex-order.js';
 import {
   nearlyEqualBigNumber as bigNearlyEqual,
   nearlyEqual,
   factory,
   type ConfigOptions,
 } from '@danielsimonjr/mathts-core/internal';
-import {
-  createMatAlgo03xDSf,
-  createMatAlgo12xSfs,
-  createMatAlgo05xSfSf,
-  createMatrixAlgorithmSuite,
-  type TypedFunction,
-  type AlgorithmFunction,
-} from '@danielsimonjr/mathts-core/factory-substrate';
+import type { TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
+import { comparisonRows } from '@danielsimonjr/mathts-matrix/internal';
 import { createCompareUnits } from './compareUnits.js';
 
 // Type definitions for compare
@@ -62,13 +57,6 @@ export const createCompare = /* #__PURE__ */ factory(
   name,
   dependencies,
   ({ typed, config, matrix, BigNumber, Fraction, DenseMatrix }: CompareDependencies) => {
-    const matAlgo03xDSf = createMatAlgo03xDSf({ typed });
-    const matAlgo05xSfSf = createMatAlgo05xSfSf({ typed });
-    const matAlgo12xSfs = createMatAlgo12xSfs({ typed, DenseMatrix });
-    const matrixAlgorithmSuite = createMatrixAlgorithmSuite({
-      typed,
-      matrix,
-    });
     const compareUnits = createCompareUnits({ typed });
 
     /**
@@ -133,16 +121,10 @@ export const createCompare = /* #__PURE__ */ factory(
           return new Fraction(x.compare(y));
         },
 
-        'Complex, Complex': function (): never {
-          throw new TypeError('No ordering relation is defined for complex numbers');
-        },
+        'Complex, Complex': unorderedComplex,
       },
       compareUnits,
-      matrixAlgorithmSuite({
-        SS: matAlgo05xSfSf as unknown as AlgorithmFunction,
-        DS: matAlgo03xDSf as unknown as AlgorithmFunction,
-        Ss: matAlgo12xSfs as unknown as AlgorithmFunction,
-      })
+      comparisonRows(typed, matrix, DenseMatrix)
     );
   }
 );

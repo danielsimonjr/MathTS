@@ -24,6 +24,7 @@ The figures in this section come from `docs/Architecture/dependency-graph.json` 
 
 ```
 typed-function --> core --> matrix --> trigonometry --> functions
+core, matrix, parallel --> arithmetic --> functions
 workerpool, core --> parallel
 parallel, gpu --> matrix
 core --> expression
@@ -36,11 +37,11 @@ Focused re-export packages (leaf; each depends only on the package it re-exports
                core       --> numbers, units
                expression --> parser, ast, evaluator
                matrix     --> linalg
-               functions  --> arithmetic, statistics, signal
+               functions  --> statistics, signal
 ```
 
-The trigonometry package imports core and matrix. Its internal entry shares
-factory creators with functions. The nine focused re-export packages remain
+Arithmetic and trigonometry own typed operations and share their factory
+creators with functions through their internal entries. The eight focused re-export packages remain
 leaves. Run `bun run docs:deps` for the full cross-package import table in
 `DEPENDENCY_GRAPH.md`.
 
@@ -327,14 +328,15 @@ mathjs `createTyped` instance, enabling factories from both layers to interopera
 
 Most packages run `tsdown src/index.ts --format esm`, then `tsc -p tsconfig.dts.json` to emit declarations. Exceptions:
 
-| Package           | Build Variation                                       |
-| ----------------- | ----------------------------------------------------- |
-| core, plot        | No entry argument for `tsdown`                        |
-| functions, matrix | Also runs `scripts/copy-wasm.mjs`                     |
-| parallel          | Two entries (`index.ts`, `matrix.worker.ts`)          |
-| workerpool        | Two entries, then `scripts/postbuild.mjs`             |
-| workbook          | Three entries (`index.ts`, `cli.ts`, `run-worker.ts`) |
-| assembly          | AssemblyScript (`asc`) only                           |
+| Package                  | Build Variation                                       |
+| ------------------------ | ----------------------------------------------------- |
+| arithmetic, trigonometry | Root and internal entries                             |
+| core, plot               | No entry argument for `tsdown`                        |
+| functions, matrix        | Also runs `scripts/copy-wasm.mjs`                     |
+| parallel                 | Two entries (`index.ts`, `matrix.worker.ts`)          |
+| workerpool               | Two entries, then `scripts/postbuild.mjs`             |
+| workbook                 | Three entries (`index.ts`, `cli.ts`, `run-worker.ts`) |
+| assembly                 | AssemblyScript (`asc`) only                           |
 
 Turbo tasks: `test` and `typecheck` depend on `["^build", "build"]` (upstream packages
 and each package's own `build` — tests import built `dist/`). `expression#typecheck`
@@ -343,9 +345,8 @@ also waits on `matrix` and `functions` builds.
 ## Module Summary
 
 The generated `DEPENDENCY_GRAPH.md` lists active and dormant files per package.
-Run `bun run docs:deps` to refresh it. The typed trigonometry implementation
-and its factories count toward the trigonometry package, and shared collection
-kernels count toward matrix.
+Run `bun run docs:deps` to refresh it. Typed arithmetic and trigonometry count toward
+their respective packages. Shared collection kernels count toward matrix.
 
 ## Verification
 

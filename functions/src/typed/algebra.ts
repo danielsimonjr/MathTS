@@ -11,12 +11,13 @@
  */
 
 import { mathTyped } from '@danielsimonjr/mathts-core';
+import { euclidSnap, factoryScope } from '@danielsimonjr/mathts-arithmetic/internal';
 import {
   numberVector,
-  vectorCoordinates,
-  type VectorMatrix,
   type ScientificVector,
-} from '../shared/number-matrix.js';
+  type VectorMatrix,
+  vectorCoordinates,
+} from '@danielsimonjr/mathts-matrix/internal';
 import {
   binaryVectorTransform,
   matrixVector,
@@ -46,7 +47,6 @@ import {
   factorMultivariateString,
 } from './factorization/index.js';
 import { polyGcdZ } from './factorization/integer-poly.js';
-import { euclidSnap } from './euclid.js';
 import { toSamples } from '@danielsimonjr/mathts-core/factory-substrate';
 import { renderPolynomial } from './render-polynomial.js';
 import {
@@ -56,7 +56,6 @@ import {
   polynomialSizeMessage,
 } from './polynomial-limits.js';
 import { derivativeOfAdditiveTerms } from './string-derivative.js';
-import { factoryScope } from '../shared/scope.js';
 import {
   rewriteCalls,
   topLevelFactors,

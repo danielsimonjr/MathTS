@@ -1,4 +1,5 @@
-import { BigNumber, decimalRoundingFromCode } from '../../types/bignumber.js';
+import { BigNumber } from '@danielsimonjr/mathts-core';
+import { decimalRoundingFromCode } from '@danielsimonjr/mathts-core/internal';
 
 /** Run synchronous BigNumber operations with local precision and a numeric decimal rounding code. */
 export function runWithBigNumberConfig<T>(precision: number, code: number, fn: () => T): T {

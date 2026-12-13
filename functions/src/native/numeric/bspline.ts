@@ -34,7 +34,7 @@ import {
   vectorMatrixEntries,
   numberVector,
   type VectorMatrix,
-} from '../../shared/number-matrix.js';
+} from '@danielsimonjr/mathts-matrix/internal';
 import { linsolve, leastSquares } from '../../typed/numeric.js';
 
 type f64 = number;

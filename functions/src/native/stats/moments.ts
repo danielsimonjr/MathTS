@@ -4,9 +4,9 @@
  * composites and the hypothesis tests both import them from here.
  */
 import { divideByScale, scaleForVariance } from '@danielsimonjr/mathts-core';
-import { mean as _mean } from '../../typed/arithmetic.js';
+import { hasNaN, numberVector, type VectorMatrix } from '@danielsimonjr/mathts-matrix/internal';
+import { mean as _mean } from '@danielsimonjr/mathts-arithmetic/internal';
 import { unaryVectorTransform } from '../../shared/vector-transform.js';
-import { hasNaN, numberVector, type VectorMatrix } from '../../shared/number-matrix.js';
 
 type Vec = readonly number[] | Float64Array;
 

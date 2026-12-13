@@ -24,7 +24,7 @@ import {
   vectorCoordinates,
   type ScientificVector,
   type VectorMatrix,
-} from '../../shared/number-matrix.js';
+} from '@danielsimonjr/mathts-matrix/internal';
 import { nativeMatrixRows, type NativeMatrixInput } from '../../matrix/native-matrix-rows.js';
 import { dwt } from '../../typed/signal.js';
 import { idwtPeriodization } from './wavelet-filters.js';

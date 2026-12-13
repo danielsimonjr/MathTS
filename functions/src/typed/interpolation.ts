@@ -32,7 +32,7 @@ import {
   legendreBasisRow,
 } from '../wasm/poly/wasm-bridge.js';
 import { solveAugmentedNormalEquations } from './normal-equations-solve.js';
-import { vectorCoordinates, type ScientificVector } from '../shared/number-matrix.js';
+import { vectorCoordinates, type ScientificVector } from '@danielsimonjr/mathts-matrix/internal';
 import { binaryVectorTransform } from '../shared/vector-transform.js';
 import { toSamples } from '@danielsimonjr/mathts-core/factory-substrate';
 

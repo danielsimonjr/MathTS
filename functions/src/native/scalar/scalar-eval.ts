@@ -43,7 +43,7 @@ import {
   sqrt,
   subtract,
   tanh,
-} from '../../typed/arithmetic.js';
+} from '@danielsimonjr/mathts-arithmetic/internal';
 import { atan, cos, sin, tan } from '@danielsimonjr/mathts-trigonometry';
 
 /** Scope for {@link evaluateScalar}. Caller bindings win over literal names. */

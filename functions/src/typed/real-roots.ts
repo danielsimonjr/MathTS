@@ -5,7 +5,7 @@
  * `[1, 0, -4]` is `1 - 4x^2` (roots +-1/2); `[-4, 0, 1]` is `x^2 - 4` (roots +-2).
  */
 import { polyval } from './algebra.js';
-import { numberVector, type VectorMatrix } from '../shared/number-matrix.js';
+import { numberVector, type VectorMatrix } from '@danielsimonjr/mathts-matrix/internal';
 import {
   matrixResult,
   matrixVector,

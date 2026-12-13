@@ -45,7 +45,7 @@ AssemblyScript WASM backend where SIMD wins, and an experimental WebGPU tier —
    (parenthesised numbers are src/*.ts file counts)
 
    Thin re-export surfaces (1 file each): parser · ast · evaluator · units ·
-   numbers · linalg · arithmetic · statistics · signal
+   numbers · linalg · statistics · signal
 ```
 
 ---
@@ -142,6 +142,11 @@ the helper does not double it). Empty min/max return NaN. Public `matrix` /
 the factory/registry system. "All libraries build on core." Seeded streams:
 `createSeededRng`, `mulberry32`, and `boxMuller` in `core/src/numeric/rng.ts`.
 
+The core internal entries use ESM package self-references to share public numeric
+constructors and scalar operations. The Unit factory and the internal entry receive
+the same cached scalar dependencies. The development build preserves whitespace
+and function names in all three entries.
+
 ```typescript
 // Numeric types (with type guards + constants)
 export class Complex        // bigint-free f64 complex
@@ -193,6 +198,12 @@ export class WASMBackend          // AssemblyScript (manager SIMD matmul; decomp
 export class GPUBackend           // experimental WebGPU compute (re-exports the gpu foundation)
 export class WasmLoader           // per-package loader (SHA-384 verify via core/internal)
 ```
+
+The separate `/internal` entry exposes the matrix and linear algebra factories in
+`matrix/src/matrix-factories/`. They receive scalar operations through factory dependencies.
+Both the standalone arithmetic package and the functions host use the same bridge classes,
+sparse products and matrix input checks. The internal build imports native constructors and
+solvers from the already built public entry.
 
 Decompositions (`matrix/src/operations/*`) are the maintained, oracle-pinned primitives that the `functions`
 factory layer routes to (the "prefer the accelerated primitive" pattern). Nested-array helpers `matMul` and
@@ -262,11 +273,11 @@ op name into `shouldParallelize` so per-op `'never'` entries govern.
 
 **Purpose**: The math-function library — hundreds of functions via typed dispatch, spanning arithmetic,
 trigonometry, statistics, signal processing, linear algebra, calculus, optimization, ML, graph algorithms, and
-special functions. The largest package (478 src files).
+special functions. The host imports arithmetic and trigonometry from their domain packages.
 
 ```typescript
 // Single active graph reachable from src/index.ts, in three layers:
-//   typed/       parallel-first typed implementations (arithmetic, statistics, signal, cas)
+//   typed/       parallel-first typed implementations (statistics, signal, cas)
 //   factories/   activated mathjs-derived factory functions (algebra, type, utils, …) using core/src/kernels/number
 //   wasm/        JS-side *Dispatch bridges + WasmLoader (backend is assembly/src)
 //                bridges/common.ts: asReadReturned / withAsTyped (f64 id 5, 8 B; i32 id 6, 4 B;
@@ -396,6 +407,17 @@ Depends on `core`, `functions`, `expression`.
 
 ---
 
+## Arithmetic
+
+`@danielsimonjr/mathts-arithmetic` depends on core, matrix and parallel. Its root re-exports 46 bindings, including `typedArithmetic`. The functions host shares these bindings, factory creators and the activated scope through `/internal`.
+
+Arithmetic uses the matrix factories for division, powers, norms and dot products.
+Its typed reductions handle numeric data directly and use scalar folds for exact inputs
+when loaded alone. During activation, functions registers the full reduction factories from
+`functions/src/statistics/` and installs the comparison and complex factories from
+`functions/src/relational/` and `functions/src/complex/` into the shared scope. This preserves
+the identity of the typed exports across both entry points.
+
 ## Trigonometry
 
 `@danielsimonjr/mathts-trigonometry` depends on core and matrix. Its 20 root bindings include the typed functions and `typedTrigonometry`. The functions package imports those bindings and uses the factory creators from `/internal`.
@@ -413,7 +435,6 @@ no duplicated implementation. They let consumers install a focused domain.
 | `@danielsimonjr/mathts-units`      | `core`          | `Unit` / dimensional analysis        |
 | `@danielsimonjr/mathts-numbers`    | `core`          | `Complex` / `Fraction` / `BigNumber` |
 | `@danielsimonjr/mathts-linalg`     | `matrix`        | matrix decompositions                |
-| `@danielsimonjr/mathts-arithmetic` | `functions`     | arithmetic domain                    |
 | `@danielsimonjr/mathts-statistics` | `functions`     | statistics domain                    |
 | `@danielsimonjr/mathts-signal`     | `functions`     | signal-processing domain             |
 
@@ -437,12 +458,13 @@ core
     │     ├── tensor
     │     │     └── autograd ── (also → core)
     │     └── compat ── parallel · functions ── (also → core)
+    ├── arithmetic ── matrix · parallel
     ├── trigonometry ── matrix
-    ├── functions ── trigonometry · matrix · parallel · expression · gpu
+    ├── functions ── arithmetic · trigonometry · matrix · parallel · expression · gpu
     │     ├── workbook ── expression · plot ── (also → core)
     │     └── plot ── expression ── (also → core)
     ├── numbers · units          (re-export core)
-    └── arithmetic · statistics · signal   (re-export functions)
+    └── statistics · signal   (re-export functions)
 
 gpu          ← matrix                 (shared WebGPU foundation)
 assembly     → mathts-as.wasm         (built artifact loaded by functions + matrix)

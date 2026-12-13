@@ -1,7 +1,7 @@
 import { boxForScalarConversion } from '@danielsimonjr/mathts-matrix/internal';
 import { type BigNumber, Fraction, mathTyped } from '@danielsimonjr/mathts-core';
 import { deepMap } from '@danielsimonjr/mathts-core/internal';
-import { fractionNumDen } from '../arithmetic/fraction-num.js';
+import { fractionNumDen } from '@danielsimonjr/mathts-arithmetic/internal';
 
 /**
  * Build a typed numerator or denominator function for scalars and collections. Shared by

@@ -1,8 +1,11 @@
 import { NumericError, factory } from '@danielsimonjr/mathts-core/internal';
 import { isZeroEntry, type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 import { densifyForSolver } from '@danielsimonjr/mathts-matrix';
-import { createSolveValidation } from './utils/solveValidation.js';
-import { createSolveNumberOps, type SolveNumberOps } from './utils/solveNumberOps.js';
+import {
+  createSolveNumberOps,
+  createSolveValidation,
+  type SolveNumberOps,
+} from '@danielsimonjr/mathts-matrix/internal';
 
 // Type definitions
 interface MatrixConstructor {

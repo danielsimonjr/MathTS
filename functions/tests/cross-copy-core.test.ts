@@ -14,7 +14,7 @@ import { beforeAll, describe, expect, it, vi } from 'vitest';
 import * as core1 from '@danielsimonjr/mathts-core';
 import { add, divide, multiply, subtract, zpk2sos } from '../src/index.js';
 import '../src/factories/index.js';
-import { factoryScope } from '../src/shared/scope.js';
+import { factoryScope } from '@danielsimonjr/mathts-arithmetic/internal';
 
 type Core = typeof core1;
 

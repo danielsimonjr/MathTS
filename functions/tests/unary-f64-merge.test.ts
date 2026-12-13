@@ -22,7 +22,7 @@ import {
   expm1,
   sinh,
   tanh,
-} from '../src/typed/arithmetic.js';
+} from '@danielsimonjr/mathts-arithmetic/internal';
 import {
   asin,
   acos,

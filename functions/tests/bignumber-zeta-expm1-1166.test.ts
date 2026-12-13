@@ -10,7 +10,7 @@ import { BigNumber } from '@danielsimonjr/mathts-core';
 import { create, all } from '@danielsimonjr/mathts-compat';
 import * as f from '../src/index.js';
 import * as factories from '../src/factories/internal.js';
-import { expm1 as typedExpm1 } from '../src/typed/arithmetic.js';
+import { expm1 as typedExpm1 } from '@danielsimonjr/mathts-arithmetic/internal';
 
 type AnyFn = (...args: unknown[]) => unknown;
 const fn = (name: string): AnyFn => {

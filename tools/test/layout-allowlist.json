@@ -4,6 +4,10 @@
     "functions/src/native": "pending"
   },
   "accepted": {
+    "arithmetic": {
+      "reason": "Top-level arithmetic package and expression embeddedDocs help category mirror (benign mirror per #2757 D4).",
+      "paths": ["arithmetic", "expression/src/embeddedDocs/function/arithmetic"]
+    },
     "audit": {
       "reason": "Assembly audit tests and repository audit documents serve different purposes.",
       "paths": ["assembly/tests/audit", "docs/audit"]
@@ -195,15 +199,12 @@
     "utils": {
       "reason": "Helpers are scoped to their parent modules, including embedded help.",
       "paths": [
+        "arithmetic/src/arith-factories/utils",
         "core/src/types/matrix/utils",
         "expression/src/embeddedDocs/function/utils",
         "expression/src/node/utils",
         "expression/src/transform/utils",
         "expression/src/utils",
-        "functions/src/algebra/solver/utils",
-        "functions/src/arithmetic/utils",
-        "functions/src/matrix/utils",
-        "functions/src/statistics/utils",
         "functions/src/utils"
       ]
     },
@@ -230,17 +231,6 @@
         "assembly/src/algebra",
         "expression/src/embeddedDocs/function/algebra",
         "functions/src/algebra"
-      ]
-    },
-    "arithmetic": {
-      "targetPR": "6, 13",
-      "resolution": "Move functions arithmetic to arithmetic/src and rename core arithmetic to scalar-arithmetic.",
-      "paths": [
-        "arithmetic",
-        "core/src/arithmetic",
-        "core/tests/arithmetic",
-        "expression/src/embeddedDocs/function/arithmetic",
-        "functions/src/arithmetic"
       ]
     },
     "benchmark": {

@@ -3,7 +3,10 @@ import {
   factoryIsDenseMatrix as isDenseMatrix,
   factoryIsSparseMatrix as isSparseMatrix,
 } from '@danielsimonjr/mathts-core/factory-substrate';
-import { isBadLuFactorPivot, LUSOLVE_SINGULAR_MESSAGE } from './pivot-tolerance.js';
+import {
+  isBadLuFactorPivot,
+  LUSOLVE_SINGULAR_MESSAGE,
+} from '@danielsimonjr/mathts-matrix/internal';
 
 interface DenseMatrix {
   _data: unknown[][];

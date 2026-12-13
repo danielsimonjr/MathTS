@@ -1,20 +1,6 @@
-import { factory, deepMap } from '@danielsimonjr/mathts-core/internal';
-import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
-import type { Matrix } from '../types.js';
-
-// Type definitions for imaginary part operation
-interface BigNumberType {
-  mul(x: number): BigNumberType;
-}
-
-interface FractionType {
-  mul(x: number): FractionType;
-}
-
-interface ComplexType {
-  im: number;
-}
-
+import { factory } from '@danielsimonjr/mathts-core/internal';
+import type { TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
+import { complexRows } from '@danielsimonjr/mathts-matrix/internal';
 interface ImDependencies {
   typed: TypedFunction;
 }
@@ -50,15 +36,5 @@ export const createIm = /* #__PURE__ */ factory(name, dependencies, ({ typed }: 
    *            A complex number or array with complex numbers
    * @return {number | BigNumber | Array | Matrix} The imaginary part of x
    */
-  return typed(name, {
-    number: (): number => 0,
-    'BigNumber | Fraction': (x: BigNumberType | FractionType): BigNumberType | FractionType =>
-      x.mul(0),
-    Complex: (x: ComplexType): number => x.im,
-    'Array | Matrix': typed.referToSelf(
-      (self: TypedFunction) =>
-        (x: unknown[] | Matrix): unknown[] | Matrix =>
-          deepMap(x, self) as unknown[] | Matrix
-    ),
-  });
+  return complexRows(typed, name);
 });

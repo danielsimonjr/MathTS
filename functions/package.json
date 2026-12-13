@@ -63,6 +63,7 @@
     "build:prod": "node scripts/gen-public-overloads.mjs && tsdown --minify && tsc -p tsconfig.dts.json && node scripts/copy-public-types.mjs && node scripts/copy-wasm.mjs && node ../tools/ensure-js-sourcemaps.mjs"
   },
   "dependencies": {
+    "@danielsimonjr/mathts-arithmetic": "^0.2.4",
     "@danielsimonjr/mathts-core": "^0.30.3",
     "@danielsimonjr/mathts-expression": "^0.14.5",
     "@danielsimonjr/mathts-gpu": "^0.4.1",

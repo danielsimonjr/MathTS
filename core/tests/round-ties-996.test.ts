@@ -18,7 +18,7 @@ import {
   roundNumberTolExact,
   roundNumberWide,
 } from '../src/number.js';
-import { round } from '../src/arithmetic/scalar.js';
+import { round } from '../src/scalar-arithmetic/scalar.js';
 import { BigNumber } from '../src/types/bignumber.js';
 import { Complex } from '../src/types/complex.js';
 import { Fraction } from '../src/types/fraction.js';

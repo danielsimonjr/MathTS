@@ -5,7 +5,7 @@
  * algebra, statistics, set operations, signal processing, and more.
  */
 import { describe, it, expect } from 'vitest';
-import { factoryScope } from '../src/shared/scope.js';
+import { factoryScope } from '@danielsimonjr/mathts-arithmetic/internal';
 
 // set ops moved from factories/ to typed/ — import from the typed layer
 import {
@@ -300,7 +300,7 @@ describe('Tier 15: Algebra and norm', () => {
   it('factory_norm should be a function', () => {
     expect(typeof factory_norm).toBe('function');
     // Note: factory norm expects mathjs Matrix objects, not plain arrays
-    // The typed norm from typed/arithmetic.ts handles plain arrays/Float64Arrays
+    // The typed norm from arithmetic/src/arithmetic.ts handles plain arrays/Float64Arrays
   });
 
   it('rationalize should be a function', () => {

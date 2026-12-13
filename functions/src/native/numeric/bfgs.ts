@@ -26,7 +26,7 @@
  * @packageDocumentation
  */
 
-import { vectorCoordinates, type ScientificVector } from '../../shared/number-matrix.js';
+import { vectorCoordinates, type ScientificVector } from '@danielsimonjr/mathts-matrix/internal';
 import { centralDifferenceGradient } from './numeric-jacobian.js';
 
 type f64 = number;

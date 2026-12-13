@@ -3,7 +3,7 @@
  *
  * @packageDocumentation
  */
-import { numberVector } from '../../shared/number-matrix.js';
+import { numberVector } from '@danielsimonjr/mathts-matrix/internal';
 
 type Vec = readonly number[] | Float64Array;
 

@@ -8,17 +8,17 @@ import { nativeMatrixRows, type NativeMatrixInput } from '../../matrix/native-ma
  * `{ statistic, pValue, … }` shape used in `typed/hypothesis.ts`.
  */
 import { mathTyped, divideByScale, scaleForVariance } from '@danielsimonjr/mathts-core';
-import { variance as _variance, mean as _mean } from '../../typed/arithmetic.js';
-import { skewness, kurtosis, rankdata } from './moments.js';
-import { chiSquaredSF, fCDF, fSF } from './distribution-functions.js';
-import { normalCDF as _normalCDF, normalPDF as _normalPDF } from '../../typed/distributions.js';
-import { lgamma as _lgamma } from '../../typed/special.js';
 import {
   assertNumberScalar,
   hasNaN,
   numberVector,
   type VectorMatrix,
-} from '../../shared/number-matrix.js';
+} from '@danielsimonjr/mathts-matrix/internal';
+import { mean as _mean, variance as _variance } from '@danielsimonjr/mathts-arithmetic/internal';
+import { skewness, kurtosis, rankdata } from './moments.js';
+import { chiSquaredSF, fCDF, fSF } from './distribution-functions.js';
+import { normalCDF as _normalCDF, normalPDF as _normalPDF } from '../../typed/distributions.js';
+import { lgamma as _lgamma } from '../../typed/special.js';
 import { assertLoopOrder } from '../../utils/limits.js';
 
 type Vec = readonly number[] | Float64Array;

@@ -3,7 +3,7 @@
  * 2026-11-04, Batch A).
  */
 import { mathTyped } from '@danielsimonjr/mathts-core';
-import { hasNaN, numberVector, type VectorMatrix } from '../../shared/number-matrix.js';
+import { hasNaN, numberVector, type VectorMatrix } from '@danielsimonjr/mathts-matrix/internal';
 type Vec = readonly number[] | Float64Array | VectorMatrix;
 
 /**

@@ -18,9 +18,72 @@
 // =============================================================================
 
 // Arithmetic functions (includes parallel Float64Array support)
-export * from './arithmetic.js';
+export {
+  add,
+  subtract,
+  multiply,
+  divide,
+  unaryMinus,
+  unaryPlus,
+  abs,
+  sign,
+  pow,
+  sqrt,
+  square,
+  cube,
+  cbrt,
+  nthRoot,
+  exp,
+  log,
+  log10,
+  log2,
+  log1p,
+  expm1,
+  round,
+  floor,
+  ceil,
+  fix,
+  mod,
+  gcd,
+  lcm,
+  xgcd,
+  norm,
+  sinh,
+  cosh,
+  tanh,
+  equal,
+  smaller,
+  larger,
+  smallerEq,
+  largerEq,
+  compare,
+  min,
+  max,
+  sum,
+  mean,
+  variance,
+  std,
+  dot,
+  typedArithmetic,
+} from '@danielsimonjr/mathts-arithmetic';
 export { num, den } from './fraction-parts.js';
-export { typedArithmetic } from './arithmetic.js';
+export {
+  floorDivide,
+  fsum,
+  nanmean,
+  nanvariance,
+  nanstd,
+  matmul,
+  transpose,
+  matvec,
+  outer,
+  initializePool,
+  terminatePool,
+  shouldParallelize,
+  getComputePool,
+  type GcdFunction,
+  type VarNormalization,
+} from '@danielsimonjr/mathts-arithmetic/internal';
 
 // Typed trigonometry is owned by its domain package.
 
@@ -208,7 +271,7 @@ export { typedUnit } from './unit.js';
 // Combined Exports
 // =============================================================================
 
-import { typedArithmetic } from './arithmetic.js';
+import { typedArithmetic } from '@danielsimonjr/mathts-arithmetic/internal';
 import { typedTrigonometry } from '@danielsimonjr/mathts-trigonometry';
 import { typedStatistics } from './statistics.js';
 import { typedSignal } from './signal.js';

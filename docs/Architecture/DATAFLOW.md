@@ -321,8 +321,8 @@ math.add(a, b)
      - Duck-typing is NOT used here (native path only)
   5. Returns typed result
 
-Note: The valuable synced mathjs factories (functions/src/{arithmetic,algebra,
-type,utils,...}/) are **activated** — wired into the live graph via
+The arithmetic factories are activated by arithmetic/src/activate.ts. Other
+mathjs factories (functions/src/{algebra,type,utils,...}/) are wired via
 functions/src/factories/index.ts (re-exported from index.ts) and registered
 through the factory path. The dormant, unreachable synced remnant is no longer in
 the tree (see CLAUDE.md's "Syncing from mathjs" section).

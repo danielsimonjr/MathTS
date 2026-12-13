@@ -58,7 +58,7 @@ inventory the code was checked against
 Wave 0 would wire the public dense product and flat `matmul` through the thresholds
 already measured in code (WASM GEMM at 13_824 flops, pool matmul at 7_077_888
 multiply-adds). **As of 2026-12-09, Wave 0 is not shipped:** `matrix/src/types/dense/arithmetic.ts`
-still calls `gemmF64`, and `functions/src/typed/arithmetic.ts` `matmul` stays on
+still calls `gemmF64`, and `arithmetic/src/arithmetic.ts` `matmul` stays on
 `matmulSequential`. Later waves add import-free AssemblyScript only for ranked
 kernels, pool fan-out only where copy cost is paid back, and WebGPU only where
 `enableGpu()` and the per-kernel size cut amortize the transfer. It sits beside

@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import fc from 'fast-check';
 
-import { abs, add, multiply, norm } from '../src/typed/arithmetic.js';
+import { abs, add, multiply, norm } from '@danielsimonjr/mathts-arithmetic/internal';
 import { qr } from '../src/factories/index.js';
 import { shapiroWilkTest } from '../src/typed/hypothesis.js';
 import {

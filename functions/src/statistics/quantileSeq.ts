@@ -7,7 +7,8 @@ import {
   type TypedFunction,
 } from '@danielsimonjr/mathts-core/factory-substrate';
 import { assertLoopOrder } from '../utils/limits.js';
-import { exactOrder, isFloatTyped, type FloatTyped } from './numeric-data.js';
+import { exactOrder } from './numeric-data.js';
+import { isFloatTyped, type FloatTyped } from '@danielsimonjr/mathts-matrix/internal';
 import {
   NUMBER_ARITH,
   blendNumber,

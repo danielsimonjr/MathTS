@@ -626,12 +626,17 @@ Each is a single `mathTyped` function resolving ~20 overloads spanning
 (parallel via `computePool`), broadcasting nested arrays, dense/sparse matrix
 element-wise ops, and variadic `any, any, ...any` forms.
 
-### Trigonometry
+### Arithmetic
+
+`@danielsimonjr/mathts-arithmetic` depends on core, matrix and parallel. Its 46 root bindings are
+`add`/`subtract`/`multiply`/`divide`/`unaryMinus`/`unaryPlus`, `abs`/`sign`/`pow`/`sqrt`/`square`/`cube`/`cbrt`/`nthRoot`, `exp`/`log`/`log10`/`log2`/`log1p`/`expm1`, `round`/`floor`/`ceil`/`fix`, `mod`/`gcd`/`lcm`/`xgcd`, `norm`, `sinh`/`cosh`/`tanh`, comparisons, `min`/`max`/`sum`/`mean`/`variance`/`std`/`dot`, `typedArithmetic`. Functions shares the same bindings and imports the factory creators through `/internal`.
+
+## Trigonometry
 
 `sin`, `cos`, `tan`, `csc`, `sec`, `cot`, `asin`, `acos`, `atan`, `atan2`, `acsc`,
 `asec`, `acot`, `acoth`, `acsch`, `asech`, `asinh`, `acosh`, `atanh`, `toRadians`,
 `toDegrees`, `hypot`, `typedTrigonometry`. (Hyperbolic `sinh`/`cosh`/`tanh` live
-in `typed/arithmetic.ts`.)
+in `arithmetic/src/arithmetic.ts`.)
 
 ### Statistics — descriptive
 
@@ -1071,11 +1076,16 @@ plot itself): they coerce workbook value types and delegate rendering to plot's
 
 ---
 
+## Arithmetic
+
+`@danielsimonjr/mathts-arithmetic` depends on core, matrix and parallel. Its 46 root bindings are
+`add`/`subtract`/`multiply`/`divide`/`unaryMinus`/`unaryPlus`, `abs`/`sign`/`pow`/`sqrt`/`square`/`cube`/`cbrt`/`nthRoot`, `exp`/`log`/`log10`/`log2`/`log1p`/`expm1`, `round`/`floor`/`ceil`/`fix`, `mod`/`gcd`/`lcm`/`xgcd`, `norm`, `sinh`/`cosh`/`tanh`, comparisons, `min`/`max`/`sum`/`mean`/`variance`/`std`/`dot`, `typedArithmetic`. Functions shares the same bindings and imports the factory creators through `/internal`.
+
 ## Trigonometry
 
 `@danielsimonjr/mathts-trigonometry` depends on core and matrix. Its 20 root bindings include the typed functions and `typedTrigonometry`. The functions package imports those bindings and uses the factory creators from `/internal`.
 
-## Focused re-export packages (9)
+## Focused re-export packages (8)
 
 Each is a single `src/index.ts` re-exporting from exactly one parent package — no
 implementation of its own. Versions track independently.
@@ -1088,7 +1098,6 @@ implementation of its own. Versions track independently.
 | `mathts-units` (0.1.14)      | core            | `Unit`, `isUnit`, `isUnitValue`, `DimensionMismatchError`, `UnitParseError`, `DIMENSIONLESS`, `dim`, `BASE_UNITS`/`DERIVED_UNITS`/`ALL_UNITS`, `UNIT_ALIASES`, `getUnitDef`, `SI_PREFIXES`, `BEST_PREFIXES`, `getPrefix`; types `Dimensions`, `UnitDef`                                                                                                                                                                              |
 | `mathts-numbers` (0.1.14)    | core            | `Complex`/`Fraction`/`BigNumber` + their guards and constants; types `IComplex`, `IFraction`, `IBigNumber`, `BigNumberConfig`, `RoundingMode`                                                                                                                                                                                                                                                                                        |
 | `mathts-linalg` (0.1.18)     | matrix          | `eig`/`eigvals`/`powerIteration`, `svd`/`singularValues`/`pinv`/`lowRankApprox`/`cond`/`norm2`/`normFro`, WASM-shim variants (`eigWasm`/`svdWasm`/…), DenseMatrix primitives (`matrixPinv`/`qr`/`lu`/`cholesky`), matrix functions (`matrixExpm`/`Logm`/`Sqrtm`/`Schur`), + decomposition types. The maintained oracle-pinned layer                                                                                                  |
-| `mathts-arithmetic` (0.1.44) | functions       | `add`/`subtract`/`multiply`/`divide`/`unaryMinus`/`unaryPlus`, `abs`/`sign`/`pow`/`sqrt`/`square`/`cube`/`cbrt`/`nthRoot`, `exp`/`log`/`log10`/`log2`/`log1p`/`expm1`, `round`/`floor`/`ceil`/`fix`, `mod`/`gcd`/`lcm`/`xgcd`, `norm`, `sinh`/`cosh`/`tanh`, comparisons, `min`/`max`/`sum`/`mean`/`variance`/`std`/`dot`, `typedArithmetic`                                                                                         |
 | `mathts-statistics` (0.3.27) | functions       | The largest re-export package: descriptive stats, parallel-first stats + selection (`quickSelect`/`medianSelect`/…), distribution objects + PDF/CDF/quantile surface, hypothesis tests, probability/combinatorics, regression/time-series/clustering, plus result types. Every function is externally-oracle-pinned in the `functions` test suite                                                                                    |
 | `mathts-signal` (0.1.44)     | functions       | `parallelFFT`/`IFFT`/`FFTMagnitude`/`FFTPower`/`Conv`/`XCorr`/`AutoCorr`, `crossCorrelation`/`autoCorrelation`, `groupDelay`/`unwrapPhase`, `dct`/`idct`/`dst`/`idst`/`dwt`, `fourier`/`invFourier`, `hilbertTransform`, `periodogram`, `lowpass`/`highpass`/`bandpassFilter`, `resample`/`medfilt`/`windowFunction`, `convolve`/`correlate`, `welchPSD`/`bartlettPSD`/`multiTaperPSD`, `goertzel`, `chirpZTransform`, `typedSignal` |
 

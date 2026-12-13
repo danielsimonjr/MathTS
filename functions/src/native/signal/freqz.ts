@@ -2,7 +2,7 @@ import { factory } from '@danielsimonjr/mathts-core/internal';
 import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
 import type { Matrix, Complex } from '../../types.js';
 import { assertAllocSize } from '../../utils/limits.js';
-import { collectionSize } from '../../shared/number-matrix.js';
+import { collectionSize } from '@danielsimonjr/mathts-matrix/internal';
 
 interface FreqzDependencies {
   typed: TypedFunction;

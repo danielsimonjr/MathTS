@@ -5,7 +5,7 @@ import * as functionsPkg from '@danielsimonjr/mathts-functions';
 import * as factories from '@danielsimonjr/mathts-functions/internal/factories';
 import { SparseMatrix, DenseMatrix } from '@danielsimonjr/mathts-matrix';
 import { mathTyped } from '@danielsimonjr/mathts-core';
-import { factoryScope } from '../src/shared/scope.js';
+import { factoryScope } from '@danielsimonjr/mathts-arithmetic/internal';
 import {
   BridgeSparseMatrix,
   adaptSparse,

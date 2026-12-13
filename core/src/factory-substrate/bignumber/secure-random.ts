@@ -1,4 +1,4 @@
-import { BigNumber } from '../../types/bignumber.js';
+import { BigNumber } from '@danielsimonjr/mathts-core';
 
 /** Resolve the platform's cryptographic random provider or report a Decimal error. */
 function decimalCryptoProvider(): Crypto {

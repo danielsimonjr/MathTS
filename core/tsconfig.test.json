@@ -1,6 +1,10 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": {
+    "paths": {
+      "@danielsimonjr/mathts-core": ["./src/index.ts"],
+      "@danielsimonjr/mathts-core/internal": ["./src/internal.ts"]
+    },
     "noEmit": true,
     "rootDir": "."
   },

@@ -12,12 +12,15 @@ import {
   vectorResult,
   type OutputMatrix,
 } from '../../shared/vector-transform.js';
-import { vectorMatrixEntries, type VectorMatrix } from '../../shared/number-matrix.js';
+import {
+  numberVector,
+  type VectorMatrix,
+  vectorMatrixEntries,
+} from '@danielsimonjr/mathts-matrix/internal';
 import { NumericError } from '@danielsimonjr/mathts-core/internal';
 import { sinc } from './filter-design.js';
 import { convDirect } from './conv.js';
 import { remezExchange, type RemezType } from './remez-exchange.js';
-import { numberVector } from '../../shared/number-matrix.js';
 import { assertAllocSize, assertLoopOrder } from '../../utils/limits.js';
 
 type Vec = readonly number[] | Float64Array;

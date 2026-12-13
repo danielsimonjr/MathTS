@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 
-import { norm } from '../src/typed/arithmetic.js';
+import { norm } from '@danielsimonjr/mathts-arithmetic/internal';
 import { matrix } from '../src/factories/index.js';
 
 /**

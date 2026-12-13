@@ -49,11 +49,14 @@ interface Scope {
 
 import { readJsonTypeTag } from '@danielsimonjr/mathts-core/internal';
 import { bindLivePhysicalConstants } from '@danielsimonjr/mathts-core/factory-substrate';
-import type { BridgeMatrix } from '../../types/bridge-matrix.js';
-import { factoryScope } from '../shared/scope.js';
+import {
+  factoryScope,
+  matrixWithNumber,
+  nativeRoundingResult,
+} from '@danielsimonjr/mathts-arithmetic/internal';
+import { type BridgeMatrix } from '@danielsimonjr/mathts-matrix/internal';
 import * as activatedFactories from './index.js';
 import * as typedFns from '../typed/expression-eval-barrel.js';
-import { matrixWithNumber, nativeRoundingResult } from '../typed/rounding-matrix-result.js';
 
 /**
  * Symbols that build or evaluate other expressions, or that are the typed-function

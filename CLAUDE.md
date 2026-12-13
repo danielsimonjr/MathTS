@@ -79,6 +79,8 @@ assembly/                  # @danielsimonjr/mathts-wasm - AssemblyScript WASM (t
 compat/                    # @danielsimonjr/mathts-compat - mathjs API compatibility shim
 plot/                      # @danielsimonjr/mathts-plot - 2D/3D plotting (SVG/TikZ + PNG/PDF render bridge; workbook chart adapter)
 
+arithmetic/                # @danielsimonjr/mathts-arithmetic - typed arithmetic and leaf factories (./internal)
+trigonometry/              # @danielsimonjr/mathts-trigonometry - typed trigonometry and leaf factories (./internal)
 # Focused re-export packages (thin entry points; no duplicated implementation):
 parser/                    # @danielsimonjr/mathts-parser - expression parser surface (re-exports expression)
 ast/                       # @danielsimonjr/mathts-ast - expression AST node constructors (re-exports expression)
@@ -86,8 +88,6 @@ evaluator/                 # @danielsimonjr/mathts-evaluator - compile/evaluate 
 units/                     # @danielsimonjr/mathts-units - Unit / dimensional analysis (re-exports core)
 numbers/                   # @danielsimonjr/mathts-numbers - Complex/Fraction/BigNumber (re-exports core)
 linalg/                    # @danielsimonjr/mathts-linalg - matrix decompositions (re-exports matrix)
-arithmetic/                # @danielsimonjr/mathts-arithmetic - arithmetic domain (re-exports functions)
-trigonometry/              # @danielsimonjr/mathts-trigonometry - typed trigonometry and leaf factories (./internal)
 statistics/                # @danielsimonjr/mathts-statistics - statistics domain (re-exports functions)
 signal/                    # @danielsimonjr/mathts-signal - signal-processing domain (re-exports functions)
 ```
@@ -103,8 +103,9 @@ expression  → core
 matrix      → core, parallel, gpu
 tensor      → core, matrix
 autograd    → core, tensor
+arithmetic → core, matrix, parallel
 trigonometry → core, matrix
-functions   → core, matrix, parallel, expression, gpu, trigonometry
+functions   → core, matrix, parallel, expression, gpu, arithmetic, trigonometry
 workbook    → core, functions, expression, plot
 compat      → core, matrix, parallel, functions
 plot        → core, functions, expression
@@ -113,10 +114,11 @@ plot        → core, functions, expression
 typed-function ← core
 workerpool     ← parallel                         # test-only/devDependency on core
 #                                                  (worker-numerics parity); published worker does not import core
-core           ← expression, matrix, trigonometry, tensor, autograd, functions, workbook, compat, plot, parallel
-parallel       ← matrix, functions, compat
+core           ← expression, matrix, arithmetic, trigonometry, tensor, autograd, functions, workbook, compat, plot, parallel
+parallel       ← matrix, arithmetic, functions, compat
 expression     ← functions, plot, workbook
-matrix         ← tensor, trigonometry, functions, compat
+matrix         ← tensor, arithmetic, trigonometry, functions, compat
+arithmetic     ← functions
 trigonometry   ← functions
 tensor         ← autograd
 gpu            ← matrix, functions
@@ -125,7 +127,7 @@ gpu            ← matrix, functions
 core       ← numbers, units
 expression ← parser, ast, evaluator
 matrix     ← linalg
-functions  ← arithmetic, statistics, signal
+functions  ← statistics, signal
 ```
 
 > Generated, always-current form: `docs/Architecture/DEPENDENCY_GRAPH.md` (`bun run docs:deps` writes it; the
@@ -147,18 +149,19 @@ Every package builds JS with tsdown and declarations with tsc: `tsdown src/index
 
 Everything remaining in `functions/src/` is reachable from `functions/src/index.ts` — there is **one** active code graph, not the old active/dormant split:
 
+- **Arithmetic** lives in `arithmetic/src/`. The root and the functions host re-export the same typed functions from `/internal`. The shared factory scope, activated arithmetic and `arith-factories/` creators live there. Matrix solvers and collection helpers come from `@danielsimonjr/mathts-matrix/internal`. The functions host registers its statistics and relational factories when it loads.
 - **Trigonometry** lives in `trigonometry/src/`. Its root re-exports the typed operations from its own `/internal` entry. Functions imports those same objects and uses the internal factory creators. Shared collection kernels and the matrix bridge live in `matrix/src/` behind `/internal`.
-- **Typed functions** (`functions/src/typed/`): parallel-first implementations using `@danielsimonjr/mathts-core` typed dispatch (e.g. `arithmetic.ts`, `statistics.ts`, `signal.ts`, `cas.ts`). Exported directly from `index.ts`.
-- **Activated mathjs factories** (`functions/src/factories/index.ts` + the category dirs it imports — `arithmetic/`, `algebra/`, `type/`, `utils/`, etc.): factory-pattern functions that originated from the mathjs fork and have since been **wired into the live graph** via `factories/index.ts` (re-exported from `index.ts`). These ARE built and shipped.
+- **Typed functions** (`functions/src/typed/`): parallel-first implementations using `@danielsimonjr/mathts-core` typed dispatch (e.g. `statistics.ts`, `signal.ts`, `cas.ts`). Exported directly from `index.ts`.
+- **Activated mathjs factories** (`functions/src/factories/index.ts` + the category dirs it imports — `algebra/`, `type/`, `utils/`, etc.): factory-pattern functions that originated from the mathjs fork and have since been **wired into the live graph** via `factories/index.ts` (re-exported from `index.ts`). These ARE built and shipped.
 - **WASM bridges** (`functions/src/wasm/`): the `*Dispatch`/`wasm-bridge.ts` bridges imported by `typed/` (`elementwise/`, `special/`, `sort/`, `signal/`, `poly/`, `interpolation/`, `bitwise/`), the shared `bridges/common.ts`, the canonical `special/scalars.ts` (imported by both `typed/special.ts` and the special bridge), plus `WasmLoader.ts` / `integrity.ts` / `resolve.ts`. The real WASM backend is `assembly/src/` (built by `npm run build:wasm`); these are only the JS-side dispatch/loader surface.
 
 > **History (2026-06-27 dormant purge):** functions/ previously carried a large _second_ layer — unexported, unreachable synced-mathjs code that the (now-dead) `.ts→.ts` sync model dumped in. After the mathjs TS-split broke syncing, that dormant remnant was deleted: **455 files / ~58.6k LOC** across `functions/` + `core/`, the largest single chunk being the entire dead `functions/src/expression/` mirror (313 files — the real expression evaluator lives in the `expression` package, wired via `factories/evaluate.ts`). A handful of legacy synced files were KEPT because they are exercised by their own direct tests (`functions/src/signal/{fft,conv}.ts`, `core/src/factory-substrate/bignumber/decimal.ts`).
 
 > **History (2026-06-27 vestigial WASM-source purge):** a _second_ dead layer under `functions/src/wasm/` — pre-migration AssemblyScript source written as `.ts` (using AS intrinsics `usize`/`i32`/`f64`/`load`/`store`/`v128`) — was deleted: **26 files / ~14k LOC** (`matrix/`, `algebra/`, `complex/`, `geometry/`, `logical/`, `numeric/`, `plain/`, `relational/`, `set/`, `signal/{fft,processing}.ts`, `simd/`, `special/functions.ts`, `statistics/`, `string/`, `utils/workPtrValidation.ts`) plus the `wasm/index.ts` aggregator that re-exported them. They were unreachable from `functions/src/index.ts` and only soft-imported by the `tests/wasm/typescript-integration.test.ts` skip-on-fail smoke test (since trimmed). The real WASM backend is `assembly/src/`; these `.ts` copies generated ~9k false `no-undef` lint warnings on AS intrinsics.
 
-`functions/tsconfig.json` now uses `strict: true` (flipped 2026-06-27). The former ~430 strict-mode violations across the active graph (activated factories like `arithmetic/floor.ts`, `algebra/simplify.ts`, plus the path-mapped `expression`/`core` sources) were fixed honestly — no blanket `any`/`@ts-ignore`. The single largest root cause was typed-function dispatch: the published `SignatureFunction` (`(...args: unknown[]) => unknown`) rejected concrete-typed implementations under `strictFunctionTypes` (params are contravariant); the fix introduced `MathTSTyped`/`SignatureImpl` in `core/src/typed/mathts-typed.ts` (and mirrored input-position types in `core/src/factory-substrate/typed.ts`) using the `never[]` top-type for "any function" in input positions, collapsing ~300 errors. The remainder were genuine null-safety guards / narrowing (and two CSparse port typos in `csChol`/`csSqr` fixed at root).
+`functions/tsconfig.json` now uses `strict: true` (flipped 2026-06-27). The former ~430 strict-mode violations across the active graph (activated factories like `arithmetic/src/arith-factories/floor.ts`, `algebra/simplify.ts`, plus the path-mapped `expression`/`core` sources) were fixed honestly — no blanket `any`/`@ts-ignore`. The single largest root cause was typed-function dispatch: the published `SignatureFunction` (`(...args: unknown[]) => unknown`) rejected concrete-typed implementations under `strictFunctionTypes` (params are contravariant); the fix introduced `MathTSTyped`/`SignatureImpl` in `core/src/typed/mathts-typed.ts` (and mirrored input-position types in `core/src/factory-substrate/typed.ts`) using the `never[]` top-type for "any function" in input positions, collapsing ~300 errors. The remainder were genuine null-safety guards / narrowing (and two CSparse port typos in `csChol`/`csSqr` fixed at root).
 
-Import shared factories, matrix algorithms, numeric helpers and the configuration view from `@danielsimonjr/mathts-core/factory-substrate`. They live in `core/src/factory-substrate/` alongside the shared helpers in `core/src/`. The functions host supplies the matrix bridge, event emitter and seeded configuration scope. Matrix input checks, vector transforms, complex promotion and sparse products live in `functions/src/shared/` alongside the bridge and scope. Keep `functions/src/arithmetic/` independent of `typed/`. Relative imports use `.js`.
+Import shared factories, matrix algorithms, numeric helpers and the configuration view from `@danielsimonjr/mathts-core/factory-substrate`. They live in `core/src/factory-substrate/` alongside the shared helpers in `core/src/`. The functions host supplies the event emitter and seeded configuration scope. Matrix input checks, complex promotion and sparse products live in `arithmetic/src/` alongside the factory scope. Vector transforms remain in `functions/src/shared/`. Relative imports use `.js`.
 
 ### `@danielsimonjr/mathts-core` Exports
 
@@ -240,7 +243,8 @@ separate future project. Key source files in `workbook/src/`:
 - `matrix/tests/` - DenseMatrix, SparseMatrix, backends (JS, WASM, GPU), SVD/eig decompositions
 - `tensor/tests/` - rank-N Tensor construction and ops
 - `autograd/tests/` - forward-mode DualTensor, reverse-mode Tape/TapedTensor
-- `functions/tests/` - typed arithmetic, signal processing (FFT, convolution), parallel ops, WASM SHA-384 integrity
+- `arithmetic/tests/` - standalone typed arithmetic and factory integration
+- `functions/tests/` - arithmetic identity, signal processing (FFT, convolution), parallel ops, WASM SHA-384 integrity
 - `parallel/tests/` - ComputePool, chunking, threshold strategies, elementwise/matmul, WorkerPool timeout
 - `compat/tests/` - compatibility layer
 - `expression/tests/` - compile, evaluate, `security/sandbox.test.ts` (regression guard for safe-access)
@@ -353,7 +357,7 @@ Publishing is CI when releases are enabled. On every push to `main`, `.github/wo
 
 ## Turbo Caching
 
-Turbo caches build/test outputs in `.turbo/cache/` (Turbo 2). `matrix#build` and `functions#build` also depend on `@danielsimonjr/mathts-wasm#build`, which orders them after `asc` and folds the wasm build's hash into theirs; a cache hit restores `assembly/build/` too. `typecheck` depends on **`["^build", "build"]`** as well: its tests import the package by name, which resolves to its own `dist/`, so the package's `build` must not clean `dist/` while its `tsc` reads it. `expression#typecheck` also waits for the `matrix` and `functions` builds, because its test tsconfig compiles `../functions/src`, which imports their built declarations. `functions#test`, `functions#test:coverage` and `functions#typecheck` also wait for the `compat`, `statistics`, `units` and `arithmetic` builds: the tests, the G17 type fixtures and the files of `tsconfig.test.json` import those packages, which depend on `functions`, so no `^build` edge orders their builds before the task, and a concurrent build rewrote `statistics/dist` while `tsc` read it. `expression#test` and `expression#test:coverage` wait for the `functions` build: three tests import it, and `expression` does not depend on it. `node tools/test/check-typecheck-graph.mjs` reads the resolved graph (`turbo run typecheck test test:coverage --dry=json`) and fails on a missing edge. It derives the builds that a test reads from the `tests/` folder, the `tsconfig.test.json` and the `vitest.config.ts` of each package. A failure names up to three files that read the build: a quoted specifier of a workspace package (`import`, `import()`, `require`, a tsconfig `paths` key) and a `<workspace dir>/dist` path. A relative string that resolves into the `src`, `dist` or `build` folder of another package is a read too, and it requires that package's build, whose closure holds the builds of its dependencies. The scan reads text, so a `dist` path that a test builds at run time from parts is not seen. The root `tests/` folder is not a task: `bun run test` runs `vitest run` on it after `turbo run test` has ended. `node --test tools/test/check-typecheck-graph.test.mjs` pins the checker; CI runs both. `test` and `test:coverage` depend on **`["^build", "build"]`** — a package's own `build` runs before its tests, so `dist/` artifacts (e.g. the co-located `mathts-as.wasm` that `matrix`/`functions` load) exist; without this, a cold `npm run test` fails the wasm-resolution guards (ENOENT on the un-built binary). Use `--force` to bypass cache when debugging stale results.
+Turbo caches build/test outputs in `.turbo/cache/` (Turbo 2). `matrix#build` and `functions#build` also depend on `@danielsimonjr/mathts-wasm#build`, which orders them after `asc` and folds the wasm build's hash into theirs; a cache hit restores `assembly/build/` too. `typecheck` depends on **`["^build", "build"]`** as well: its tests import the package by name, which resolves to its own `dist/`, so the package's `build` must not clean `dist/` while its `tsc` reads it. `expression#typecheck` also waits for the `matrix` and `functions` builds, because its test tsconfig compiles `../functions/src`, which imports their built declarations. `functions#test`, `functions#test:coverage` and `functions#typecheck` also wait for the `compat`, `statistics` and `units` builds: the tests, the G17 type fixtures and the files of `tsconfig.test.json` import those packages, which depend on `functions`, so no `^build` edge orders their builds before the task, and a concurrent build rewrote `statistics/dist` while `tsc` read it. `expression#test` and `expression#test:coverage` wait for the `functions` build: three tests import it, and `expression` does not depend on it. `node tools/test/check-typecheck-graph.mjs` reads the resolved graph (`turbo run typecheck test test:coverage --dry=json`) and fails on a missing edge. It derives the builds that a test reads from the `tests/` folder, the `tsconfig.test.json` and the `vitest.config.ts` of each package. A failure names up to three files that read the build: a quoted specifier of a workspace package (`import`, `import()`, `require`, a tsconfig `paths` key) and a `<workspace dir>/dist` path. A relative string that resolves into the `src`, `dist` or `build` folder of another package is a read too, and it requires that package's build, whose closure holds the builds of its dependencies. The scan reads text, so a `dist` path that a test builds at run time from parts is not seen. The root `tests/` folder is not a task: `bun run test` runs `vitest run` on it after `turbo run test` has ended. `node --test tools/test/check-typecheck-graph.test.mjs` pins the checker; CI runs both. `test` and `test:coverage` depend on **`["^build", "build"]`** — a package's own `build` runs before its tests, so `dist/` artifacts (e.g. the co-located `mathts-as.wasm` that `matrix`/`functions` load) exist; without this, a cold `npm run test` fails the wasm-resolution guards (ENOENT on the un-built binary). Use `--force` to bypass cache when debugging stale results.
 
 ## Sprint Planning
 

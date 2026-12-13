@@ -17,7 +17,7 @@ import {
   type BetweennessRestartResult,
 } from '../src/index.js';
 import { aggregateRestartVectors } from '../src/typed/aggregate-restart.js';
-import { euclidSnap } from '../src/typed/euclid.js';
+import { euclidSnap } from '@danielsimonjr/mathts-arithmetic/internal';
 import { kernelSource } from '../src/typed/parallel-map.js';
 import {
   _lgamma,

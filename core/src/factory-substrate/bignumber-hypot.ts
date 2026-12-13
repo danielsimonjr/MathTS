@@ -1,4 +1,4 @@
-import { BigNumber } from '../types/bignumber.js';
+import { BigNumber } from '@danielsimonjr/mathts-core';
 import { SQUARES_SAFE_MIN } from '../numeric/stable.js';
 
 /**

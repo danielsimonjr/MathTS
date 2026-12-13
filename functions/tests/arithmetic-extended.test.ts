@@ -6,7 +6,7 @@
 
 import { describe, it, expect } from 'vitest';
 import { Fraction } from '@danielsimonjr/mathts-core';
-import { gcd, lcm, mod, xgcd, nthRoot, norm } from '../src/typed/arithmetic.js';
+import { gcd, lcm, mod, xgcd, nthRoot, norm } from '@danielsimonjr/mathts-arithmetic/internal';
 import { hypot } from '@danielsimonjr/mathts-trigonometry';
 
 describe('Extended Arithmetic Functions (Sprint 18)', () => {

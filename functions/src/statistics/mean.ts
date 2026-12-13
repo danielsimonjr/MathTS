@@ -1,12 +1,12 @@
+import { accumulateScalars } from '@danielsimonjr/mathts-matrix/internal';
 import {
   containsCollections,
-  deepForEach,
   reduce,
   arraySize,
   factory,
 } from '@danielsimonjr/mathts-core/internal';
 import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
-import { improveErrorMessage } from './utils/improveErrorMessage.js';
+import { improveErrorMessage } from './improveErrorMessage.js';
 
 // Type definitions for mean
 interface MatrixType {
@@ -110,19 +110,7 @@ export const createMean = /* #__PURE__ */ factory(
      * @private
      */
     function _mean(array: unknown[] | MatrixType): unknown {
-      let sum: unknown;
-      let num = 0;
-
-      deepForEach(array, function (value: unknown) {
-        try {
-          const x = toValue(value);
-          sum = sum === undefined ? x : add(sum, x);
-          num++;
-        } catch (err) {
-          throw improveErrorMessage(err, 'mean', value);
-        }
-      });
-
+      const { sum, num } = accumulateScalars(array, 'mean', add, parseNumberWithConfig);
       if (num === 0) {
         throw new Error('Cannot calculate the mean of an empty array');
       }

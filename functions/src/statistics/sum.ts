@@ -1,6 +1,6 @@
+import { accumulateScalars } from '@danielsimonjr/mathts-matrix/internal';
 import {
   containsCollections,
-  deepForEach,
   reduce,
   factory,
   type ConfigOptions,
@@ -10,7 +10,7 @@ import {
   type TypedFunction,
 } from '@danielsimonjr/mathts-core/factory-substrate';
 import { pairwiseSum } from '@danielsimonjr/mathts-core';
-import { improveErrorMessage } from './utils/improveErrorMessage.js';
+import { improveErrorMessage } from './improveErrorMessage.js';
 import { rejectMisusedIndexedSum } from './sum-indexed-guard.js';
 
 // Minimum array length for WASM to be beneficial
@@ -126,25 +126,8 @@ export const createSum = /* #__PURE__ */ factory(
       }
 
       // JavaScript fallback for mixed types, BigNumber, Complex, etc.
-      let sum: unknown;
-
-      deepForEach(array, function (value: unknown) {
-        try {
-          // Pre-convert string inputs BEFORE addition
-          const converted = typeof value === 'string' ? parseNumberWithConfig(value) : value;
-
-          sum = sum === undefined ? converted : add(sum, converted);
-        } catch (err) {
-          throw improveErrorMessage(err, 'sum', value);
-        }
-      });
-
-      // Return 0 (in configured type) for empty arrays
-      if (sum === undefined) {
-        sum = numeric(0, config.number);
-      }
-
-      return sum;
+      const { sum } = accumulateScalars(array, 'sum', add, parseNumberWithConfig);
+      return sum === undefined ? numeric(0, config.number) : sum;
     }
 
     /**

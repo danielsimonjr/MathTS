@@ -16,11 +16,16 @@ import {
   isNativeMatrix,
   isSparseMatrix as nativeSparse,
 } from '@danielsimonjr/mathts-matrix';
-import { collectionSize, type VectorMatrix } from '../shared/number-matrix.js';
+import {
+  collectionSize,
+  type VectorMatrix,
+  boxedOfNative,
+  denseOfSize,
+  sparseOfSize,
+} from '@danielsimonjr/mathts-matrix/internal';
 import { isMatrix } from '../utils/is.js';
 import { arraySize, validate } from '@danielsimonjr/mathts-core/internal';
 import { factoryIsSparseMatrix as isSparseMatrix } from '@danielsimonjr/mathts-core/factory-substrate';
-import { boxedOfNative, denseOfSize, sparseOfSize } from '@danielsimonjr/mathts-matrix/internal';
 import {
   fftshift as fftshiftGeneric,
   ifftshift as ifftshiftGeneric,

@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 
 import { Complex } from '@danielsimonjr/mathts-core';
-import { add, multiply, subtract } from '../src/typed/arithmetic.js';
+import { add, multiply, subtract } from '@danielsimonjr/mathts-arithmetic/internal';
 import { matrix, sparse } from '../src/factories/index.js';
 
 /**

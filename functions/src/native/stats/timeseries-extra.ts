@@ -10,11 +10,10 @@ import {
   powerOfTwoScaleOf,
   SQUARES_SAFE_MIN,
 } from '@danielsimonjr/mathts-core';
-import { mean as _mean } from '../../typed/arithmetic.js';
-import { numberVector } from '../../shared/number-matrix.js';
+import { mean as _mean } from '@danielsimonjr/mathts-arithmetic/internal';
+import { numberVector, type VectorMatrix } from '@danielsimonjr/mathts-matrix/internal';
 
 import { unaryVectorTransform, type OutputMatrix } from '../../shared/vector-transform.js';
-import type { VectorMatrix } from '../../shared/number-matrix.js';
 
 type Vec = readonly number[] | Float64Array;
 const mean = (x: number[]): number => _mean(x) as number;

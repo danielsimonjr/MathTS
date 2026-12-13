@@ -13,7 +13,7 @@ import {
   usolveAll,
 } from '../src/factories/index.js';
 import { linsolve } from '../src/typed/numeric.js';
-import { LUSOLVE_SINGULAR_MESSAGE } from '../src/algebra/solver/pivot-tolerance.js';
+import { LUSOLVE_SINGULAR_MESSAGE } from '@danielsimonjr/mathts-matrix/internal';
 
 const singularRe = /singular/i;
 
