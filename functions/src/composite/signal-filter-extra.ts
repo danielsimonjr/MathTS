@@ -4,8 +4,8 @@
  * kernels they share live in `native/signal/filter-design.ts`.
  */
 import { NumericError } from '@danielsimonjr/mathts-core/internal';
-import { binaryVectorTransform, unaryVectorTransform } from '../typed/vector-transform.js';
-import { numberVector } from '../typed/number-matrix.js';
+import { binaryVectorTransform, unaryVectorTransform } from '../shared/vector-transform.js';
+import { numberVector } from '../shared/number-matrix.js';
 import { inv } from '../factories/index.js';
 import { companion } from './linalg-extra.js';
 import {

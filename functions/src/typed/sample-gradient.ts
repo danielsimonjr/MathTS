@@ -1,7 +1,7 @@
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import { gradient as sampleGradient } from '../native/numeric/calculus-extra.js';
-import { vectorCoordinates, type VectorMatrix } from './number-matrix.js';
-import { vectorResult } from './vector-transform.js';
+import { vectorCoordinates, type VectorMatrix } from '../shared/number-matrix.js';
+import { vectorResult } from '../shared/vector-transform.js';
 
 type Samples = readonly number[] | Float64Array;
 type Grid = number | Samples | VectorMatrix;

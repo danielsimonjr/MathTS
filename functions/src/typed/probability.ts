@@ -62,7 +62,7 @@ import {
   isNativeMatrix,
   isSparseMatrix as isNativeSparse,
 } from '@danielsimonjr/mathts-matrix';
-import { collectionSize, type VectorMatrix } from './number-matrix.js';
+import { collectionSize, type VectorMatrix } from '../shared/number-matrix.js';
 import { multinomialExact } from '../probability/multinomial-exact.js';
 
 type CountCollection = unknown[] | Matrix | DenseMatrix | SparseMatrix;

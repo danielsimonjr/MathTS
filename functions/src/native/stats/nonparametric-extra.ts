@@ -11,8 +11,8 @@ import {
   numberVector,
   vectorMatrixEntries,
   type VectorMatrix,
-} from '../../typed/number-matrix.js';
-import { matrixVector } from '../../typed/vector-transform.js';
+} from '../../shared/number-matrix.js';
+import { matrixVector } from '../../shared/vector-transform.js';
 import { nativeMatrixRows, type NativeMatrixInput } from '../../matrix/native-matrix-rows.js';
 import { medianOf as median } from './robust-stats.js';
 

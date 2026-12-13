@@ -18,8 +18,8 @@
  * @packageDocumentation
  */
 import { mathTyped } from '@danielsimonjr/mathts-core';
-import { matrixVector } from '../../typed/vector-transform.js';
-import { vectorCoordinates, type VectorMatrix } from '../../typed/number-matrix.js';
+import { matrixVector } from '../../shared/vector-transform.js';
+import { vectorCoordinates, type VectorMatrix } from '../../shared/number-matrix.js';
 
 import { mean as _mean, std as _std } from '../../typed/arithmetic.js';
 import { digamma as _digamma, lgamma as _lgamma } from '../../typed/special.js';

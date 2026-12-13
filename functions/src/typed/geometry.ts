@@ -15,8 +15,8 @@ import {
   matrixVector,
   vectorResult,
   type OutputMatrix,
-} from './vector-transform.js';
-import { vectorCoordinates, type ScientificVector } from './number-matrix.js';
+} from '../shared/vector-transform.js';
+import { vectorCoordinates, type ScientificVector } from '../shared/number-matrix.js';
 import { nativeMatrixRows, type NativeMatrixInput } from '../matrix/native-matrix-rows.js';
 import {
   mathTyped,

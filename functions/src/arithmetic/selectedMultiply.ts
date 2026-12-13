@@ -5,7 +5,7 @@ import {
   createMatAlgo14xDs,
 } from '@danielsimonjr/mathts-core/factory-substrate';
 import { BridgeDenseMatrix, BridgeSparseMatrix } from '../shared/matrix-bridge.js';
-import { cscProduct } from '../typed/sparse-product.js';
+import { cscProduct } from '../shared/sparse-product.js';
 import { isMatrix } from '../utils/is.js';
 import { multiplyMatrixEntries } from './matrix-product.js';
 

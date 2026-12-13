@@ -18,11 +18,20 @@ Every public export of `@danielsimonjr/mathts-functions` belongs to one declared
 | `src/cas/`         | Computer algebra (`solve`, `integrate`, `limit`, `taylor`, `laplace`, `symbolicIntegral`, `realRoots`, ...) built on the expression evaluator; its own layer because the evaluator reads the `typed/` barrel. May import `typed/`, `native/`, `factories/` and `shared/`; no other layer may import it (rule 6).                                                      | `.` (`src/index.ts`, via `src/cas/index.ts`)                |
 | `src/factories/`   | MathJS-compatible factory ports consumed by `@danielsimonjr/mathts-compat`.                                                                                                                                                                                                                                                                                           | `./internal/factories` (internal subpath; removed from `.`) |
 | `src/support/`     | Non-mathematical support exports (`config-api`, `help`, `importFactory`, `utils/is`, `utils/matrix-predicates`, `WasmLoader`, core’s `ArgumentsError`, `native-chain`, physical constants, `front-export`, `matrix-index-api`) and the expression entry points re-exported from `factories/evaluate` (`evaluate`, `parse`, `compile`, `parser`, ...).                 | `.` (`src/index.ts`)                                        |
-| `src/shared/`      | Internal infrastructure shared by both `typed/` and `factories/` (`scope`, `matrix-bridge`, `sparse-adapter`, `fraction-part`).                                                                                                                                                                                                                                       | Not publicly re-exported                                    |
+| `src/shared/`      | Internal infrastructure for typed dispatch, native functions and factories.                                                                                                                                                                                                                                                                                           | Not publicly re-exported                                    |
 
 The dependency loader, typed factory, configuration view, operator table, chain and unit factories, matrix algorithms and BigNumber helpers live in `core/src/factory-substrate/`. They use structural types for injected constructors. Import them through `@danielsimonjr/mathts-core/factory-substrate`.
 
 The functions host binds `bindFactoryCreator` to its event emitter and `runWithConfig`. The latter coordinates configuration overlays with the seeded random generator. Matrix storage, sparse conversion and native chaining depend on higher layers and stay here. The three hot guards in `src/utils/is.ts` stay local for inlining.
+
+The following helpers stay in `functions/src/shared/` because each depends on `@danielsimonjr/mathts-matrix`, directly or through the factory scope (#2757).
+
+- `number-matrix.ts` validates arrays and reads native matrix inputs.
+- `vector-transform.ts` uses the matrix bridge to preserve vector orientation and storage.
+- `complex-promotion.ts` reads the live configuration from `scope.ts`, which registers matrix types.
+- `sparse-product.ts` uses the sparse adapter to multiply native and factory matrices.
+
+`src/arithmetic/` has no dependency on `src/typed/`. Fraction arithmetic and polynomial factorization both use `gcdBigInt` from core's internal entry point. The factories and `typedArithmetic` share the extended GCD implementation in `src/arithmetic/xgcd.ts`.
 
 Shared number kernels live in `core/src/kernels/number/`. Factories, typed dispatch and worker kernels import them through `@danielsimonjr/mathts-core/internal`.
 

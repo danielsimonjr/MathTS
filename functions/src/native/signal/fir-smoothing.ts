@@ -11,13 +11,13 @@ import {
   matrixVector,
   vectorResult,
   type OutputMatrix,
-} from '../../typed/vector-transform.js';
-import { vectorMatrixEntries, type VectorMatrix } from '../../typed/number-matrix.js';
+} from '../../shared/vector-transform.js';
+import { vectorMatrixEntries, type VectorMatrix } from '../../shared/number-matrix.js';
 import { NumericError } from '@danielsimonjr/mathts-core/internal';
 import { sinc } from './filter-design.js';
 import { convDirect } from './conv.js';
 import { remezExchange, type RemezType } from './remez-exchange.js';
-import { numberVector } from '../../typed/number-matrix.js';
+import { numberVector } from '../../shared/number-matrix.js';
 import { assertAllocSize, assertLoopOrder } from '../../utils/limits.js';
 
 type Vec = readonly number[] | Float64Array;

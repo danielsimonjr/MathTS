@@ -21,8 +21,8 @@ import {
   vectorCoordinates,
   type ScientificVector,
   type VectorMatrix,
-} from '../../typed/number-matrix.js';
-import { matrixVector, matrixResult, type OutputMatrix } from '../../typed/vector-transform.js';
+} from '../../shared/number-matrix.js';
+import { matrixVector, matrixResult, type OutputMatrix } from '../../shared/vector-transform.js';
 import { nativeMatrixRows, type NativeMatrixInput } from '../../matrix/native-matrix-rows.js';
 import { cholesky } from '../../typed/matrix-ops.js';
 import { createRng } from '../../probability/util/seededRNG.js';

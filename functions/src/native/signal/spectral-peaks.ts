@@ -17,8 +17,8 @@ import {
   vectorResult,
   optionalVectorTransform,
   type OutputMatrix,
-} from '../../typed/vector-transform.js';
-import { vectorMatrixEntries, type VectorMatrix } from '../../typed/number-matrix.js';
+} from '../../shared/vector-transform.js';
+import { vectorMatrixEntries, type VectorMatrix } from '../../shared/number-matrix.js';
 import { fftExactFloat64 } from './fft-core-f64.js';
 import { windowFunction } from '../../typed/signal.js';
 import {

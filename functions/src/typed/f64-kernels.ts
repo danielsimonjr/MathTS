@@ -15,7 +15,7 @@ import {
 } from '@danielsimonjr/mathts-matrix';
 import { deepMap } from '@danielsimonjr/mathts-core/internal';
 import { assertAllocSize } from '../utils/limits.js';
-import { collectionSize, isNumberMatrix } from './number-matrix.js';
+import { collectionSize, isNumberMatrix } from '../shared/number-matrix.js';
 import {
   elementwiseUnaryDispatch,
   type WasmElementwiseOp,

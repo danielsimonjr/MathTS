@@ -15,7 +15,7 @@
  * statsmodels' `GLM.fit` initialization (`mustart = y + 0.1` for Poisson,
  * `mustart = y` for Gamma) and unit-deviance formulas.
  */
-import { vectorCoordinates, type ScientificVector } from '../../typed/number-matrix.js';
+import { vectorCoordinates, type ScientificVector } from '../../shared/number-matrix.js';
 import { nativeMatrixRows, type NativeMatrixInput } from '../../matrix/native-matrix-rows.js';
 import { linsolve } from '../../typed/numeric.js';
 

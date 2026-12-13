@@ -94,6 +94,7 @@ input-position param types). Trust the **export surface in
 
 | You want…                                                                                  | Look in                                                                         |
 | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------- |
+| Matrix input checks, vector transforms, complex promotion and sparse products              | `functions/src/shared/`                                                         |
 | Shared factory loader, matrix algorithms, config view and BigNumber helpers                | `core/src/factory-substrate` via `@danielsimonjr/mathts-core/factory-substrate` |
 | Numeric types (Complex/Fraction/BigNumber), typed-function, factory                        | `core/src/`                                                                     |
 | Dense/Sparse matrix, JS/WASM/GPU backends, BackendManager, decompositions                  | `matrix/src/`                                                                   |

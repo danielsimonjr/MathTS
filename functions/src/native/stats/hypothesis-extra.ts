@@ -18,7 +18,7 @@ import {
   hasNaN,
   numberVector,
   type VectorMatrix,
-} from '../../typed/number-matrix.js';
+} from '../../shared/number-matrix.js';
 import { assertLoopOrder } from '../../utils/limits.js';
 
 type Vec = readonly number[] | Float64Array;

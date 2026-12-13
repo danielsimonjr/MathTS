@@ -2,7 +2,7 @@
  * Geodesy / spherical-geometry connectors (Wave C / bridge C7).
  * Bridges geometry ↔ trigonometry — distances on a sphere, not a plane.
  */
-import { binaryVectorTransform } from '../typed/vector-transform.js';
+import { binaryVectorTransform } from '../shared/vector-transform.js';
 
 import { toRadians as _toRadians } from '../typed/trigonometry.js';
 

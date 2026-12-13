@@ -40,14 +40,14 @@ import {
   type ScientificVector,
   type VectorMatrix,
   vectorCoordinates,
-} from './number-matrix.js';
+} from '../shared/number-matrix.js';
 import {
   binaryVectorTransform,
   matrixResult,
   matrixVector,
   vectorResult,
   type OutputMatrix,
-} from './vector-transform.js';
+} from '../shared/vector-transform.js';
 import { factoryScope } from '../shared/scope.js';
 import {
   optimizerBounds,

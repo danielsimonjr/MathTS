@@ -5,8 +5,8 @@
  */
 import { divideByScale, scaleForVariance } from '@danielsimonjr/mathts-core';
 import { mean as _mean } from '../../typed/arithmetic.js';
-import { unaryVectorTransform } from '../../typed/vector-transform.js';
-import { hasNaN, numberVector, type VectorMatrix } from '../../typed/number-matrix.js';
+import { unaryVectorTransform } from '../../shared/vector-transform.js';
+import { hasNaN, numberVector, type VectorMatrix } from '../../shared/number-matrix.js';
 
 type Vec = readonly number[] | Float64Array;
 

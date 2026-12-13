@@ -14,7 +14,7 @@ import { mathTyped } from '@danielsimonjr/mathts-core';
  *   - `kurtosis` returns excess kurtosis (SciPy `fisher=true`) by default.
  *   - `zscore` uses population std (`ddof=0`); `sem` uses sample std (`ddof=1`).
  */
-import { unaryVectorTransform } from '../typed/vector-transform.js';
+import { unaryVectorTransform } from '../shared/vector-transform.js';
 import { rankdata } from '../native/stats/moments.js';
 import { mean as _mean, std as _std, sum as _sum } from '../typed/arithmetic.js';
 import { deviationSums, scaledDeviationSums } from '@danielsimonjr/mathts-core/factory-substrate';
@@ -28,7 +28,7 @@ import {
 } from '../native/stats/regression-extra.js';
 import { normalCDF as _normalCDF } from '../typed/distributions.js';
 import { kendallPExact, kendallShouldUseExact } from '../kendall-exact.js';
-import { type VectorMatrix, hasNaN, numberVector } from '../typed/number-matrix.js';
+import { type VectorMatrix, hasNaN, numberVector } from '../shared/number-matrix.js';
 import { assertAllocSize } from '../utils/limits.js';
 import { readSkip } from '../statistics/numeric-data.js';
 import { SQUARES_SAFE_MIN } from '@danielsimonjr/mathts-core';

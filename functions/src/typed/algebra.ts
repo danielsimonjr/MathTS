@@ -16,7 +16,7 @@ import {
   vectorCoordinates,
   type VectorMatrix,
   type ScientificVector,
-} from './number-matrix.js';
+} from '../shared/number-matrix.js';
 import {
   binaryVectorTransform,
   matrixVector,
@@ -24,7 +24,7 @@ import {
   optionalVectorTransform,
   unaryVectorTransform,
   type OutputMatrix,
-} from './vector-transform.js';
+} from '../shared/vector-transform.js';
 import {
   polyMulDispatch,
   polyDivModDispatch,

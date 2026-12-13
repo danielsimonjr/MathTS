@@ -52,7 +52,7 @@ import {
   isDenseMatrix as isNativeDense,
   isSparseMatrix as isNativeSparse,
 } from '@danielsimonjr/mathts-matrix';
-import { matrixResult } from './vector-transform.js';
+import { matrixResult } from '../shared/vector-transform.js';
 
 // =============================================================================
 // Internal helpers
