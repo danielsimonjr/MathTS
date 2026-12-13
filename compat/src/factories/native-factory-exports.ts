@@ -1,12 +1,12 @@
-import { createCompatFilledShape } from '../compat-filled-shape.js';
+import { createCompatFilledShape } from '../matrix/compat-filled-shape.js';
 import { createCompatResultSet } from '../serialization/compat-result-set.js';
 import { setFunctionMetadata } from '../function-metadata.js';
-import { withParseSignatureErrors } from '../compat-parse-signatures.js';
+import { withParseSignatureErrors } from '../expression/compat-parse-signatures.js';
 import { diagnosticDependencies } from './factory-diagnostic-dependencies.js';
 import { createParse as createExpressionParse } from '@danielsimonjr/mathts-expression';
 import { createProjectedFactory as factory, projectFactory } from './compat-factory-boundary.js';
 import { withMathjsTypedArity } from '../dispatch/compat-typed-arity.js';
-import { createCompatArg } from '../mathjs-parity-g02.js';
+import { createCompatArg } from '../parity/mathjs-parity-g02.js';
 import { DenseMatrix } from '@danielsimonjr/mathts-matrix';
 import { BigNumber } from '../bignumber/bignumber.js';
 import {
@@ -16,7 +16,7 @@ import {
 import type { MathJSConfig } from '../types/config-types.js';
 import { mathjsFractionClass } from '../fraction/mathjs-fraction-class.js';
 import { compatFractionFnExport } from '../fraction/mathjs-compat-fraction.js';
-import { createTyped as createMathjsRegistry } from '../mathjs-linalg/typed.js';
+import { createTyped as createMathjsRegistry } from '../linear-algebra/typed.js';
 import {
   installMathjsFactoryTypedErrors,
   toMathjsTypedError,
@@ -33,7 +33,7 @@ import {
   isEmptyStatisticsInput,
   type SignatureContext,
 } from '../dispatch/mathjs-dispatch-signatures.js';
-import { createMathjsSymbolicEqual } from '../mathjs-parity-1585.js';
+import { createMathjsSymbolicEqual } from '../parity/mathjs-parity-1585.js';
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
 import { compatHelpDocForSearch, createCompatHelpClass } from '../help/compat-help.js';
 import { assertDependencies, type JsonTypeTag } from '@danielsimonjr/mathts-core/internal';
@@ -41,26 +41,29 @@ import { runWithMathjsErrors } from '../errors/error-mapping.js';
 import {
   ownSelectedImmutableDenseResults,
   wrapCompatFibonacciHeapClass,
-} from '../compat-matrix-model.js';
-import { namedDenseFactoryParents, withMatrixOwnership } from '../compat-matrix-ownership.js';
-import { wrapCompatSpa } from '../compat-spa.js';
+} from '../matrix/compat-matrix-model.js';
+import {
+  namedDenseFactoryParents,
+  withMatrixOwnership,
+} from '../matrix/compat-matrix-ownership.js';
+import { wrapCompatSpa } from '../matrix/compat-spa.js';
 import { compatJsonTag } from '../serialization/json-type-key.js';
 import { instanceSymbols } from '../instance/instance-symbols.js';
-import { withQuantileTransformSignatures } from '../g13-transforms.js';
-import { createCompatPartitionSelect as mathjsCreatePartitionSelect } from '../compat-partition-select.js';
-import { createCompatFlatten as mathjsCreateFlatten } from '../compat-flatten.js';
-import { createDet as scopedDet } from '../mathjs-linalg/det-inv.js';
+import { withQuantileTransformSignatures } from '../expression/g13-transforms.js';
+import { createCompatPartitionSelect as mathjsCreatePartitionSelect } from '../matrix/compat-partition-select.js';
+import { createCompatFlatten as mathjsCreateFlatten } from '../matrix/compat-flatten.js';
+import { createDet as scopedDet } from '../linear-algebra/det-inv.js';
 import {
   createLusolve as scopedLusolve,
   createUsolve as scopedUsolve,
-} from '../mathjs-linalg/solve.js';
-import { createMathjsMedian, createMathjsQuantileSeq } from '../mathjs-statistics.js';
-import { createMathjsSolveODE } from '../mathjs-solveode.js';
+} from '../linear-algebra/solve.js';
+import { createMathjsMedian, createMathjsQuantileSeq } from '../statistics/mathjs-statistics.js';
+import { createMathjsSolveODE } from '../ode/mathjs-solveode.js';
 
 import { compatReplacer as replacer, reviveWithClasses } from '../serialization/serialization.js';
 import { compatSignalFactory } from '../dispatch/compat-signal-dispatch.js';
 import { createConcatForShim } from '../dispatch/compat-concat-typed.js';
-import { nameUndefinedFunction } from '../compat-function-node-callback.js';
+import { nameUndefinedFunction } from '../expression/compat-function-node-callback.js';
 
 const fractionPart: typeof factory_compatBridge.fractionPart = factory_compatBridge.fractionPart;
 function projectedFactories() {

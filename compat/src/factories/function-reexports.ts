@@ -197,4 +197,4 @@ export {
 
 export { namedCompatNthRoots as nthRoots } from '../complex/complex-results.js';
 
-export { compatPartitionSelect as partitionSelect } from '../compat-partition-select.js';
+export { compatPartitionSelect as partitionSelect } from '../matrix/compat-partition-select.js';

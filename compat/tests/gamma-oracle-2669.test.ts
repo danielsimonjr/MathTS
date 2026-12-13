@@ -3,7 +3,7 @@
  *
  * Each case runs on a mathjs instance (the oracle) and on a compat instance, and the two
  * outcomes must render to the same string: the value with its constructor name, or the
- * error class and message. The cases pin the three paths that `compat/src/gamma.ts` keeps
+ * error class and message. The cases pin the three paths that `compat/src/statistics/gamma.ts` keeps
  * from mathjs (real reflection, the BigNumber factorial product, n - 1 rounded to the
  * precision) and the delegated native kernels around them.
  */

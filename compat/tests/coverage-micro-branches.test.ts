@@ -1,6 +1,9 @@
 import { describe, it, expect } from 'vitest';
 import { create, all } from '../src/index.js';
-import { isMultiStatementExpression, wrapBlockArrayAsResultSet } from '../src/g12-mathjs-parity.js';
+import {
+  isMultiStatementExpression,
+  wrapBlockArrayAsResultSet,
+} from '../src/parity/g12-mathjs-parity.js';
 import { createCompatHelpEvaluate } from '../src/help/help-evaluate.js';
 import { chainTypedFromInstance } from '../src/instance/chain-create.js';
 import { Parser, evaluate, parse } from '../src/factories/named-instance-exports.js';

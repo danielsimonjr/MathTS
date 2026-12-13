@@ -3,15 +3,15 @@
  */
 import { describe, it, expect } from 'vitest';
 import { create, all } from '../src/index.js';
+import { createCompatMatrixClass } from '../src/matrix/compat-matrix-model.js';
 import {
-  createCompatMatrixClass,
   promoteToCompatMatrix,
   bindCompatMatrixPromotion,
   type CompatMatrixCtors,
-} from '../src/compat-matrix-model.js';
-import { setCompatSparseBignumberFactory } from '../src/compat-sparse-matrix.js';
-import { createCompatReshape } from '../src/mathjs-parity-1785-surfaces.js';
-import { createCompatSubsetG09 } from '../src/mathjs-parity-g09.js';
+} from '../src/matrix/compat-matrix-promotion.js';
+import { setCompatSparseBignumberFactory } from '../src/matrix/compat-sparse-matrix.js';
+import { createCompatReshape } from '../src/parity/mathjs-parity-1785-surfaces.js';
+import { createCompatSubsetG09 } from '../src/parity/mathjs-parity-g09.js';
 import * as mathFunctions from '@danielsimonjr/mathts-functions';
 
 const math = create(all);

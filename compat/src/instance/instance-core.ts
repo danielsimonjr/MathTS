@@ -4,8 +4,8 @@ import {
   COMPAT_MATRIX_WRAPPER,
   ownCompatMatrixResult,
   withMatrixOwnership,
-} from '../compat-matrix-ownership.js';
-import { createCompatGamma } from '../gamma.js';
+} from '../matrix/compat-matrix-ownership.js';
+import { createCompatGamma } from '../statistics/gamma.js';
 import { NEW_OPERATOR_MESSAGE } from './constructors-without-new.js';
 import type {
   CompatDerivative,
@@ -13,8 +13,8 @@ import type {
   CompatParse,
   CompatResolve,
 } from '../types/expression-types.js';
-import { withMatrixConstructorSignatures } from '../compat-matrix-factory.js';
-import { withShapeBigintDimensions, type ShapeRegistry } from '../compat-shape-bigint.js';
+import { withMatrixConstructorSignatures } from '../matrix/compat-matrix-factory.js';
+import { withShapeBigintDimensions, type ShapeRegistry } from '../matrix/compat-shape-bigint.js';
 import {
   namedHasNumericValue,
   namedIsBounded,
@@ -27,7 +27,7 @@ import {
   copyDispatchProperties,
   copyFunctionSurface,
 } from '../function-metadata.js';
-import { deferSetFunction, isLazySetOperation } from '../mathjs-parity-set.js';
+import { deferSetFunction, isLazySetOperation } from '../parity/mathjs-parity-set.js';
 import type { CompatUnitFunction } from '../types/compat-unit-function-type.js';
 import { createSelectedCompatInstance } from './selected-compat-instance.js';
 import type {
@@ -37,19 +37,19 @@ import type {
 } from '../types/compat-vector-callback-types.js';
 import type { CompatConcat } from '../types/compat-concat-types.js';
 import { createConcatForShim } from '../dispatch/compat-concat-typed.js';
-import { compatTo } from '../compat-unit-conversion.js';
+import { compatTo } from '../units/compat-unit-conversion.js';
 import {
   namedCompatMatrixFromColumns,
   namedCompatMatrixFromRows,
-} from '../named-matrix-builders.js';
-import { createFreshCompatMatrixClass } from '../compat-matrix-model.js';
+} from '../matrix/named-matrix-builders.js';
+import { createFreshCompatMatrixClass } from '../matrix/compat-matrix-model.js';
 import {
   compatMatrixConstructors,
   createCompatCollectionSymbols,
   instanceSymbols,
 } from './instance-symbols.js';
-import { compatPartitionSelect } from '../compat-partition-select.js';
-import { compatFlatten } from '../compat-flatten.js';
+import { compatPartitionSelect } from '../matrix/compat-partition-select.js';
+import { compatFlatten } from '../matrix/compat-flatten.js';
 import { readCompatibilityDefaults } from '../types/compat-default-config.js';
 import {
   bindDefaultBigNumberConfig,
@@ -58,7 +58,7 @@ import {
 } from '../bignumber/compat-instance-bignumber-source.js';
 import * as allFactories from '../factories/all-factories.js';
 import { isBigNumberLike } from '../bignumber/foreign-decimal.js';
-import { createTyped as createRelationalTyped } from '../mathjs-linalg/typed.js';
+import { createTyped as createRelationalTyped } from '../linear-algebra/typed.js';
 import {
   toMathjsTypedError,
   type TypedErrorBoundaryOptions,
@@ -91,8 +91,8 @@ import {
   createCompatReshape,
   guardCompatRangeZeroStep,
   normalizeCompatRotationMatrix,
-} from '../mathjs-parity-1785-surfaces.js';
-import { TRANSFORM_KEYS } from '../g13-transforms.js';
+} from '../parity/mathjs-parity-1785-surfaces.js';
+import { TRANSFORM_KEYS } from '../expression/g13-transforms.js';
 import { applyG08CompatOverrides } from '../complex/g08-inverse-hyperbolic-compat.js';
 import { createCompatAtan2 } from '../dispatch/compat-atan2-sparse.js';
 import {
@@ -102,7 +102,7 @@ import {
 import { decimalRoundingFromCode } from '@danielsimonjr/mathts-core/internal';
 import { createCompatTrigOverrides } from '../complex/compat-trig-overrides.js';
 import { compatFreqz, compatZpk2tf } from '../dispatch/compat-signal-factories.js';
-import { mathjsNames, type MathJsRuntimeName } from '../parity-names.generated.js';
+import { mathjsNames, type MathJsRuntimeName } from '../parity/parity-names.generated.js';
 import { COMPAT_INTERNAL_NAMES, type CompatInternalName } from './internal-names.generated.js';
 import { createPrototypeLevels, definePrototypeAccessor } from './instance-layout.js';
 import { UNARY_NUMBER_FAST_PATH, type UnaryNumberFastPath } from '../dispatch/unary-fast-path.js';
@@ -139,18 +139,18 @@ import {
   subset as namedSubset,
 } from '../errors/error-boundary-exports.js';
 import { bindInstanceSerialization } from '../serialization/serialization.js';
-import { parseMathjsNumberLiteral } from '../mathjs-number-literal.js';
-import { wrapCompatUnitSources } from '../mathjs-unit.js';
-import { patchCompatUnitDenormalize } from '../patch-unit-denormalize.js';
-import { createG07LogicalParity } from '../g07-logical-parity.js';
-import { createCompatBernoulli } from '../mathjs-parity-g06.js';
+import { parseMathjsNumberLiteral } from '../expression/mathjs-number-literal.js';
+import { wrapCompatUnitSources } from '../units/mathjs-unit.js';
+import { patchCompatUnitDenormalize } from '../units/patch-unit-denormalize.js';
+import { createG07LogicalParity } from '../parity/g07-logical-parity.js';
+import { createCompatBernoulli } from '../parity/mathjs-parity-g06.js';
 import {
   compatLinalg,
   isNativeMatrix,
   LINALG_NAMES,
   mapLinalgResult,
   promoteMatrixResult,
-} from '../mathjs-linalg/index.js';
+} from '../linear-algebra/index.js';
 import { namedCompatNthRoots } from '../complex/complex-results.js';
 import { namedCompatAcosh, namedCompatAsech } from '../complex/named-complex-trig.js';
 import * as mathFunctions from '@danielsimonjr/mathts-functions';
@@ -167,22 +167,30 @@ import {
   withIdentityValidation,
   withFractionRejection,
   isMatrixLikeValue,
-} from '../mathjs-parity-g02.js';
+} from '../parity/mathjs-parity-g02.js';
 import {
-  inheritMatrixDatatype,
-  isCompatWrappedMatrix,
   adoptCompatMatrix,
   removeCompatImmutableOwnMarkers,
+} from '../matrix/compat-matrix-model.js';
+import { isCompatWrappedMatrix } from '../matrix/compat-matrix-ownership.js';
+import {
+  inheritMatrixDatatype,
   type CompatMatrixCtors,
   promoteToCompatMatrix,
-} from '../compat-matrix-model.js';
+} from '../matrix/compat-matrix-promotion.js';
 import { createCompatNumeric, createCompatRandomInstance } from '../errors/mathjs-parity-errors.js';
 import { isComplex } from '@danielsimonjr/mathts-core';
-import { createCompatSubsetG09, installG09BridgeMatrixSubsetPatch } from '../mathjs-parity-g09.js';
-import { createSymbolicAlgebra, registerNodesOnlySimplifyConstant } from '../symbolic-algebra.js';
-import { rebuildWithNodeClasses } from '../compat-node-rebuild.js';
-import { compatMathjsSolveODE } from '../mathjs-parity-g05.js';
-import { createCompatGeometry } from '../mathjs-geometry-parity.js';
+import {
+  createCompatSubsetG09,
+  installG09BridgeMatrixSubsetPatch,
+} from '../parity/mathjs-parity-g09.js';
+import {
+  createSymbolicAlgebra,
+  registerNodesOnlySimplifyConstant,
+} from '../expression/symbolic-algebra.js';
+import { rebuildWithNodeClasses } from '../expression/compat-node-rebuild.js';
+import { compatMathjsSolveODE } from '../parity/mathjs-parity-g05.js';
+import { createCompatGeometry } from '../geometry/mathjs-geometry-parity.js';
 import {
   compareText as namedCompareText,
   combinations as namedCombinations,
@@ -219,13 +227,13 @@ import {
   type KernelBinding,
   type KernelResolver,
 } from '../dispatch/mathjs-kernel.js';
-import { mathjsStatisticsOverrides } from '../mathjs-statistics.js';
+import { mathjsStatisticsOverrides } from '../statistics/mathjs-statistics.js';
 import { sharedKernelFunction } from '../dispatch/mathjs-shared-kernel.js';
-import { bindSparseCellZeroTest } from '../sparse-structural-zero.js';
+import { bindSparseCellZeroTest } from '../matrix/sparse-structural-zero.js';
 import {
   withSparseConstructorTolerance,
   withSparseFactoryTolerance,
-} from '../compat-sparse-construction.js';
+} from '../matrix/compat-sparse-construction.js';
 import type {
   MathJSConfig,
   FunctionsRuntimeConfig as RuntimeConfig,
@@ -271,17 +279,17 @@ type CompatInstanceCreateInput = CompatFactoryInput | Partial<MathJSConfig>;
  * MathTS instance with mathjs-compatible API
  */
 interface MathInstanceOverrides {
-  eigs: typeof import('../mathjs-linalg/named.js').eigs;
-  lup: typeof import('../mathjs-linalg/named.js').lup;
-  slu: typeof import('../mathjs-linalg/named.js').slu;
-  qr: typeof import('../mathjs-linalg/named.js').qr;
-  lsolve: import('../mathjs-linalg/named.js').CompatTriangularSolve;
-  usolve: import('../mathjs-linalg/named.js').CompatTriangularSolve;
-  lsolveAll: import('../mathjs-linalg/named.js').CompatTriangularSolveAll;
-  usolveAll: import('../mathjs-linalg/named.js').CompatTriangularSolveAll;
-  lusolve: import('../mathjs-linalg/named.js').CompatLusolve;
+  eigs: typeof import('../linear-algebra/named.js').eigs;
+  lup: typeof import('../linear-algebra/named.js').lup;
+  slu: typeof import('../linear-algebra/named.js').slu;
+  qr: typeof import('../linear-algebra/named.js').qr;
+  lsolve: import('../linear-algebra/named.js').CompatTriangularSolve;
+  usolve: import('../linear-algebra/named.js').CompatTriangularSolve;
+  lsolveAll: import('../linear-algebra/named.js').CompatTriangularSolveAll;
+  usolveAll: import('../linear-algebra/named.js').CompatTriangularSolveAll;
+  lusolve: import('../linear-algebra/named.js').CompatLusolve;
   createUnit: import('../types/config-types.js').CompatCreateUnit;
-  schur: typeof import('../mathjs-linalg/named.js').schur & typeof mathFunctions.schur;
+  schur: typeof import('../linear-algebra/named.js').schur & typeof mathFunctions.schur;
 
   rotationMatrix: import('../types/collection-types.js').CompatRotationMatrix;
   diff: import('../types/collection-types.js').CompatNumberDiff;
@@ -1803,7 +1811,7 @@ export function createCompatInstance(
     ),
   });
   flat.Unit = localUnits.Unit;
-  // #1791 / #1843: the mathjs 15.3.0 linear algebra (see mathjs-linalg/scope.ts).
+  // #1791 / #1843: the mathjs 15.3.0 linear algebra (see linear-algebra/scope.ts).
   // The BigNumbers of a part become the BigNumbers of the instance; `map` of a matrix gives
   // the class below the compat class, so the matrix is promoted again after it.
   const finishLinalgPart = (part: unknown, receiverOwner?: object): unknown => {

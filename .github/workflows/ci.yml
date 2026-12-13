@@ -172,10 +172,13 @@ jobs:
           node --test tools/test/classify-pr-changes.test.mjs
           node --test tools/test/docs-only-ci-guard.test.mjs
 
+      # challenger-pr1753 fails on any runtime import cycle in compat/src (and pins the
+      # docs-only manifest guard and three bundle-budget checks). It reads source files only.
       - name: Tracked directory layout
         run: |
           node --test tools/test/check-layout.test.mjs
           node tools/test/check-layout.mjs
+          node --test tools/test/challenger-pr1753.test.mjs
 
       # The dependency-graph reports in docs/Architecture are generated and not committed
       # (.gitignore names them), so a clean checkout has none of them. This step writes them and

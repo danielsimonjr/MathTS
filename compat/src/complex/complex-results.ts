@@ -1,11 +1,11 @@
 import { nthRoots } from '@danielsimonjr/mathts-functions';
 import { BigNumber } from '../bignumber/bignumber.js';
 import { DenseMatrix } from '@danielsimonjr/mathts-matrix';
-import { createTyped } from '../mathjs-linalg/typed.js';
+import { createTyped } from '../linear-algebra/typed.js';
 import { mathjsFractionClass } from '../fraction/mathjs-fraction-class.js';
 import { CompatComplexBase, toCompatComplex } from './mathjs-complex-prototype.js';
 import type { Complex as CoreComplex } from '@danielsimonjr/mathts-core';
-import { keepSurface } from '../mathjs-parity-g02.js';
+import { keepSurface } from '../parity/mathjs-parity-g02.js';
 
 /** Keep native dispatch and typed-function metadata while returning compatibility-owned Complex values. */
 export function withCompatComplexResults<F extends (...args: never[]) => unknown>(fn: F): F {

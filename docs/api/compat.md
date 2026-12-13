@@ -82,12 +82,12 @@ math.config({ precision: 128 });
 
 ### `eigs` (#1561)
 
-On `create(all)`, `eigs` is the mathjs 15.3.0 factory (precision options, non-unit eigenvector scale, magnitude-ordered values). The native `@danielsimonjr/mathts-functions` export keeps the corrected orthes/hqr2 solver with unit-normalized vectors and ignores a numeric-only `precision` knob. The factory port lives in `compat/src/mathjs-linalg/` (`eigs.ts`, `eigs-real-symmetric.ts`, `eigs-complex.ts`; compat-only; not a critical-library change).
+On `create(all)`, `eigs` is the mathjs 15.3.0 factory (precision options, non-unit eigenvector scale, magnitude-ordered values). The native `@danielsimonjr/mathts-functions` export keeps the corrected orthes/hqr2 solver with unit-normalized vectors and ignores a numeric-only `precision` knob. The factory port lives in `compat/src/linear-algebra/` (`eigs.ts`, `eigs-real-symmetric.ts`, `eigs-complex.ts`; compat-only; not a critical-library change).
 
 ### `schur`, `sylvester`, `lyap` and `solveODE` (#1553, #1584)
 
 On `create(all)` these four run the mathjs 15.3.0 algorithms ported in-tree in
-`compat/src/mathjs-linalg/` (`schur`, `sylvester`, `lyap`) and `compat/src/mathjs-solveode.ts` (`solveODE`), re-exported by `compat/src/mathjs-parity-g05.ts`
+`compat/src/linear-algebra/` (`schur`, `sylvester`, `lyap`) and `compat/src/ode/mathjs-solveode.ts` (`solveODE`), re-exported by `compat/src/parity/mathjs-parity-g05.ts`
 own implementations):
 
 - `schur` is mathjs's unshifted QR iteration (`qr`, then `R·Q`, until the L2 norm
@@ -97,7 +97,7 @@ own implementations):
   accepts BigNumber matrices (#1553): every step runs on the entries, so a
   BigNumber input returns BigNumber entries.
 - `sylvester` and `lyap` are ports of the mathjs factories
-  (`compat/src/mathjs-linalg/schur-sylvester.ts`) wired to that `schur`, so BigNumber
+  (`compat/src/linear-algebra/schur-sylvester.ts`) wired to that `schur`, so BigNumber
   matrices flow through and match the oracle (#1553).
 - `solveODE` is a port of the mathjs adaptive Runge-Kutta factory; its initial
   step is `(tEnd - tStart) / 1` unless `firstStep` is given (#1584).
@@ -116,7 +116,7 @@ Native MathTS differences (import the names from
   rule (Jacobi `eigs` with lexicographic `<` on `abs` when sorting eigenvalues),
   not the corrected MathTS `norm`/`eigs` ordering. The adapter computes that
   2-norm in-tree via `createRealSymmetric({ lexicographicAbsSort: true })` in
-  `compat/src/mathjs-linalg/eigs-real-symmetric.ts`. A native
+  `compat/src/linear-algebra/eigs-real-symmetric.ts`. A native
   `@danielsimonjr/mathts-matrix` `DenseMatrix` argument to `schur` runs the same
   mathjs QR iteration as array input (not the native Francis path). Complex
   matrices use the same in-tree Householder QR / Schur loop (no `mathjs`
@@ -131,7 +131,7 @@ On a `create(all)` instance, `equal`, `unequal`, `larger`, `largerEq`, `smaller`
 (`compat/src/dispatch/mathjs-kernel.ts`): the activated mathjs factories, built on first use on a
 typed-function registry that holds the mathjs types, in the mathjs order, with the mathjs
 conversions. The statistics follow the mathjs 15.3.0 source statement by statement
-(`compat/src/mathjs-statistics.ts`). So a call gives the mathjs result and, when it has no
+(`compat/src/statistics/mathjs-statistics.ts`). So a call gives the mathjs result and, when it has no
 signature, the mathjs error: `relTol` / `absTol` of the instance apply to every compare,
 `prod(A, dim)` and `median(A, dim)` throw `... is not yet supported`, `std([1, NaN])` is NaN,
 a dimension out of range is an `IndexError`. The expression language uses the same
@@ -447,7 +447,7 @@ See [Migration Guide](../migration/guide.md) for complete details.
 
 `create(all)` on `@danielsimonjr/mathts-compat` matches mathjs 15.3.0 for
 `zeta`, `symbolicEqual`, and `range` (including mathjs quirks), via adapters in
-`compat/src/mathjs-parity-1585.ts`. Importing the same names from
+`compat/src/parity/mathjs-parity-1585.ts`. Importing the same names from
 `@danielsimonjr/mathts-functions` keeps the more accurate MathTS behavior.
 Pinned by `compat/tests/parity/g18-parity.test.ts`. (#1585)
 

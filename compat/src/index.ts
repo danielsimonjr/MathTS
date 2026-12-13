@@ -49,4 +49,4 @@ export type {
   QRDecomposition,
   SchurDecomposition,
   SLUDecomposition,
-} from './mathjs-linalg/named.js';
+} from './linear-algebra/named.js';

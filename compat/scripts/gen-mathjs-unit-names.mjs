@@ -1,4 +1,4 @@
-// Writes compat/src/mathjs-unit-names.generated.ts: mathjs 15.3.0 `Unit.UNITS`
+// Writes compat/src/units/mathjs-unit-names.generated.ts: mathjs 15.3.0 `Unit.UNITS`
 // keys plus the prefix *group* each unit uses. Prefixed valueless forms are
 // derived at runtime; this is not a cartesian product of every prefix×unit.
 // mathjs is not a runtime dependency of compat, so the data is committed.
@@ -10,7 +10,7 @@ import { isEntryPoint, runGenerator } from './generated-file.mjs';
 
 const SCRIPT_PATH = fileURLToPath(import.meta.url);
 const COMPAT_DIR = resolve(dirname(SCRIPT_PATH), '..');
-const OUTPUT_PATH = resolve(COMPAT_DIR, 'src/mathjs-unit-names.generated.ts');
+const OUTPUT_PATH = resolve(COMPAT_DIR, 'src/units/mathjs-unit-names.generated.ts');
 
 /**
  * Read mathjs 15.3.0 unit names and prefix-group membership.
@@ -50,7 +50,7 @@ export function mathjsUnitSurface() {
 }
 
 /**
- * Render `compat/src/mathjs-unit-names.generated.ts`.
+ * Render `compat/src/units/mathjs-unit-names.generated.ts`.
  * @returns Generated TypeScript module text.
  */
 export function generate() {

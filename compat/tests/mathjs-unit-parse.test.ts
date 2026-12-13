@@ -3,7 +3,7 @@
  */
 import { describe, it, expect } from 'vitest';
 import { create, all } from '../src/index.js';
-import { createMathjsUnitParse, type MathjsUnitParseHost } from '../src/mathjs-unit-parse.js';
+import { createMathjsUnitParse, type MathjsUnitParseHost } from '../src/units/mathjs-unit-parse.js';
 
 type UnitClass = {
   parse(text: string, options?: { allowNoUnits?: boolean }): { value: unknown; toString(): string };

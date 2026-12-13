@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { Unit } from '@danielsimonjr/mathts-core';
 import { evaluate } from '@danielsimonjr/mathts-functions';
 import { all, create } from '../src/index.js';
-import { wrapCompatUnitConstructor } from '../src/mathjs-unit.js';
+import { wrapCompatUnitConstructor } from '../src/units/mathjs-unit.js';
 
 const repoRoot = resolve(fileURLToPath(new URL('../..', import.meta.url)));
 

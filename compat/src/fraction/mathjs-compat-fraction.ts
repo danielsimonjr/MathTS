@@ -10,7 +10,7 @@ import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/f
 import { isDenseMatrix, isSparseMatrix } from '@danielsimonjr/mathts-matrix';
 import { setFunctionMetadata } from '../function-metadata.js';
 import { toMathjsTypedError } from '../errors/mathjs-typed-errors.js';
-import { isBigNumberLike, isOwnBigNumber } from '../mathjs-parity-g02.js';
+import { isBigNumberLike, isOwnBigNumber } from '../parity/mathjs-parity-g02.js';
 import {
   isMathjsFraction,
   mathjsFractionClass,

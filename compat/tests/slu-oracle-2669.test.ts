@@ -7,7 +7,7 @@
  * pairs, valid and invalid (104 calls): compat equals mathjs on every value, type and error;
  * native differs on 24: a singular or rectangular matrix throws `NumericError`/`RangeError`
  * where mathjs throws the TypeError of reading `L` of `null`, and Fraction entries are
- * rejected. So the factory in `src/mathjs-linalg/products.ts` stays (differs by design); it
+ * rejected. So the factory in `src/linear-algebra/products.ts` stays (differs by design); it
  * already runs the native CSparse kernels (`csSqr`, `csLu`) on the instance scalars.
  */
 import { describe, expect, it } from 'vitest';

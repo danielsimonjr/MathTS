@@ -19,7 +19,7 @@ import { keepsUnaryBigNumberOwner } from '../bignumber/bignumber.js';
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
 import { isDenseMatrix, isSparseMatrix } from '@danielsimonjr/mathts-matrix';
 import type { InstanceConfigScope } from '../bignumber/compat-bignumber-instance.js';
-import { isBigNumberLike } from '../mathjs-parity-g02.js';
+import { isBigNumberLike } from '../parity/mathjs-parity-g02.js';
 import { UNARY_NUMBER_FAST_PATH, type UnaryNumberFastPath } from './unary-fast-path.js';
 import { editSignatureTable, type SignatureContext } from './mathjs-dispatch-signatures.js';
 import { installMathjsFactoryTypedErrors } from '../errors/mathjs-typed-errors.js';
@@ -27,7 +27,7 @@ import { installMathjsFactoryTypedErrors } from '../errors/mathjs-typed-errors.j
 /**
  * The 45 arithmetic and bitwise functions of mathjs that the instance builds from the mathjs
  * factories. Four of them (`multiply`, `divide`, `pow`, `norm`) are functions of the mathjs
- * linear-algebra scope (`mathjs-linalg/`, #1791): the instance takes those from there, and
+ * linear-algebra scope (`linear-algebra/`, #1791): the instance takes those from there, and
  * the bundle builds them only as dependencies of its own functions.
  */
 export const MATHJS_DISPATCH_NAMES: readonly string[] = [

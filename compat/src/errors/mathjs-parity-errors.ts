@@ -19,7 +19,7 @@ import {
   isOwnBigNumber,
   keepSurface,
   tooManyArgumentsError,
-} from '../mathjs-parity-g02.js';
+} from '../parity/mathjs-parity-g02.js';
 import { isBigNumber } from '@danielsimonjr/mathts-core';
 
 function isRangeLike(value: unknown): boolean {

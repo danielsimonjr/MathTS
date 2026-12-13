@@ -1,5 +1,11 @@
-import { createNamedDenseMatrix, type NamedDenseMatrix } from '../compat-dense-construction.js';
-import { createNamedSparseMatrix, type NamedSparseMatrix } from '../compat-sparse-construction.js';
+import {
+  createNamedDenseMatrix,
+  type NamedDenseMatrix,
+} from '../matrix/compat-dense-construction.js';
+import {
+  createNamedSparseMatrix,
+  type NamedSparseMatrix,
+} from '../matrix/compat-sparse-construction.js';
 import { moduleDefaults } from './named-compat-defaults.js';
 
 export const namedSparseTolerance = () => moduleDefaults;

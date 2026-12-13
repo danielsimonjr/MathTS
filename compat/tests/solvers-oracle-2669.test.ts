@@ -8,7 +8,7 @@
  * and error; native differs on 2,328 of them (beyond the matrix class): a 1e-300 pivot counts
  * as singular, `lusolve` returns -0, rejects NaN, throws `NumericError` for a singular system
  * with a zero right-hand side that mathjs solves, and words square/dimension errors
- * differently. So the port in `src/mathjs-linalg/solve.ts` stays (differs by design); this
+ * differently. So the port in `src/linear-algebra/solve.ts` stays (differs by design); this
  * file pins the compat agreement and the native differences.
  */
 import { describe, expect, it } from 'vitest';

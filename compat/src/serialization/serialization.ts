@@ -8,7 +8,7 @@ import { isMathjsFraction } from '../fraction/mathjs-fraction-class.js';
 import { reviver as nativeReviver } from '@danielsimonjr/mathts-functions';
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
 import { instanceSymbols } from '../instance/instance-symbols.js';
-import { ownCompatMatrixResult } from '../compat-matrix-ownership.js';
+import { ownCompatMatrixResult } from '../matrix/compat-matrix-ownership.js';
 
 /** Serialize MathTS numeric values in MathJS's JSON representation. */
 function replacer(this: unknown, key: string, value: unknown): unknown {

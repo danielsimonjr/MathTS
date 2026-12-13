@@ -1,6 +1,10 @@
 import { describe, it, expect } from 'vitest';
 import { create, all } from '../../src/index.js';
-import { tooFewArgumentsError, withFixedArity, withMaxArity } from '../../src/mathjs-parity-g02.js';
+import {
+  tooFewArgumentsError,
+  withFixedArity,
+  withMaxArity,
+} from '../../src/parity/mathjs-parity-g02.js';
 
 const echo = (...args: unknown[]): unknown => args;
 const first = (...args: unknown[]): unknown => args[0];

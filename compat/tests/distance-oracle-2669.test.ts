@@ -14,7 +14,7 @@
  * - a string argument: mathjs labels it `identifier | string`;
  * - BigNumber coordinates and Matrix points: native rejects arguments built by another
  *   instance's classes, mathjs computes them.
- * So the port in `src/mathjs-geometry-parity.ts` stays (differs by design); this file pins
+ * So the port in `src/geometry/mathjs-geometry-parity.ts` stays (differs by design); this file pins
  * the agreement, every difference, and compat's equality with mathjs.
  */
 import { describe, expect, it } from 'vitest';

@@ -1,4 +1,4 @@
-import { createCompatFilledShape } from '../compat-filled-shape.js';
+import { createCompatFilledShape } from '../matrix/compat-filled-shape.js';
 import type { MathjsComplexValue } from '../complex/mathjs-complex-class.js';
 import { withNamedTypedErrors } from '../errors/error-mapping.js';
 import { withMathjsArity } from '../instance/constructors-without-new.js';
@@ -26,7 +26,11 @@ import {
   type CompatExtremum,
   type CompatSum,
 } from '../types/compat-statistics-types.js';
-import { keepSurface, tooFewArgumentsError, tooManyArgumentsError } from '../mathjs-parity-g02.js';
+import {
+  keepSurface,
+  tooFewArgumentsError,
+  tooManyArgumentsError,
+} from '../parity/mathjs-parity-g02.js';
 /**
  * mathjs Compatibility Shims
  *
@@ -120,8 +124,11 @@ import {
   factory_compatBridge,
   factory_fix as _factoryFix,
 } from '@danielsimonjr/mathts-functions/internal/factories';
-import { inheritMatrixDatatype, promoteToCompatMatrix } from '../compat-matrix-model.js';
-import { createCompatMatrixFactory, createCompatSparseFactory } from '../compat-matrix-factory.js';
+import { inheritMatrixDatatype, promoteToCompatMatrix } from '../matrix/compat-matrix-promotion.js';
+import {
+  createCompatMatrixFactory,
+  createCompatSparseFactory,
+} from '../matrix/compat-matrix-factory.js';
 import { compatMatrixConstructors, instanceSymbols } from '../instance/instance-symbols.js';
 import {
   wrapUnaryForMathjsFraction,
@@ -132,7 +139,7 @@ import {
   compatFractionIsZero,
 } from '../fraction/mathjs-fraction-unary-predicates.js';
 import { UNARY_NUMBER_FAST_PATH, type UnaryNumberFastPath } from '../dispatch/unary-fast-path.js';
-import { sanitizeSparseNestedInput } from '../compat-sparse-matrix.js';
+import { sanitizeSparseNestedInput } from '../matrix/compat-sparse-matrix.js';
 import {
   DenseMatrix,
   SparseMatrix,

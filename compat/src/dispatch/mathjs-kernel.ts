@@ -19,9 +19,10 @@ import { isMathjsFactory } from '../instance/create-factory-validation.js';
 import type { MathJSConfig } from '../types/config-types.js';
 import type { KernelResolver } from '../types/compat-types.js';
 import * as factoryExports from '../factories/all-factories.js';
-import { isCompatWrappedMatrix, promoteToCompatMatrix } from '../compat-matrix-model.js';
+import { isCompatWrappedMatrix } from '../matrix/compat-matrix-ownership.js';
+import { promoteToCompatMatrix } from '../matrix/compat-matrix-promotion.js';
 import { toCompatComplex } from '../complex/mathjs-complex-prototype.js';
-import { createTyped as createCompatibilityTyped } from '../mathjs-linalg/typed.js';
+import { createTyped as createCompatibilityTyped } from '../linear-algebra/typed.js';
 import { isMathjsFraction } from '../fraction/mathjs-fraction-class.js';
 
 /** A mathjs factory: its function name, its dependency names and its constructor. */
